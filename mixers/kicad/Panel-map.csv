@@ -1,0 +1,82 @@
+module,panel_id,symbol_refs,x_mm,y_mm,function
+B-MIX,sig1,D5 D6,32.45,13.27,Input 1 · pre-mute L/R level · green open / red muted / dark silent
+B-MIX,in1L,J1,5.75,18,AC input 1 · L / mono
+B-MIX,in1R,J2,17.57,18,AC input 1 · R
+B-MIX,mode1,SW1,28.05,18,Channel 1 · ON / OFF / TEMP
+B-MIX,vol1,RV1,44.6,18,Channel 1 level
+B-MIX,sig2,D11 D12,32.45,29.27,Input 2 · pre-mute L/R level · green open / red muted / dark silent
+B-MIX,in2L,J3,5.75,34,AC input 2 · L / mono
+B-MIX,in2R,J4,17.57,34,AC input 2 · R
+B-MIX,mode2,SW2,28.05,34,Channel 2 · ON / OFF / TEMP
+B-MIX,vol2,RV2,44.6,34,Channel 2 level
+B-MIX,sig3,D17 D18,32.45,45.27,Input 3 · pre-mute L/R level · green open / red muted / dark silent
+B-MIX,in3L,J5,5.75,50,AC input 3 · L / mono
+B-MIX,in3R,J6,17.57,50,AC input 3 · R
+B-MIX,mode3,SW3,28.05,50,Channel 3 · ON / OFF / TEMP
+B-MIX,vol3,RV3,44.6,50,Channel 3 level
+B-MIX,sig4,D23 D24,32.45,61.27,Input 4 · pre-mute L/R level · green open / red muted / dark silent
+B-MIX,in4L,J7,5.75,66,AC input 4 · L / mono
+B-MIX,in4R,J8,17.57,66,AC input 4 · R
+B-MIX,mode4,SW4,28.05,66,Channel 4 · ON / OFF / TEMP
+B-MIX,vol4,RV4,44.6,66,Channel 4 level
+B-MIX,sig5,D29 D30,32.45,77.27,Input 5 · pre-mute L/R level · green open / red muted / dark silent
+B-MIX,in5L,J9,5.75,82,AC input 5 · L / mono
+B-MIX,in5R,J10,17.57,82,AC input 5 · R
+B-MIX,mode5,SW5,28.05,82,Channel 5 · ON / OFF / TEMP
+B-MIX,vol5,RV5,44.6,82,Channel 5 level
+B-MIX,sig6,D35 D36,32.45,93.27,Input 6 · pre-mute L/R level · green open / red muted / dark silent
+B-MIX,in6L,J11,5.75,98,AC input 6 · L / mono
+B-MIX,in6R,J12,17.57,98,AC input 6 · R
+B-MIX,mode6,SW6,28.05,98,Channel 6 · ON / OFF / TEMP
+B-MIX,vol6,RV6,44.6,98,Channel 6 level
+B-MIX,mainL,J13,5.75,112.58,Mix output L
+B-MIX,meterL,D39,11.66,108.62,OUT L · signal
+B-MIX,mainR,J14,17.57,112.58,Mix output R
+B-MIX,meterR,D42,23.48,108.62,OUT R · signal
+B-MIX,hpjack,J15,30.35,112.58,Headphones · 3.5 mm stereo TRS
+B-MIX,phones,RV7,44.6,112.58,Headphone volume
+B-SEND,aux1A,RV1,12.6,18,Channel 1 → send A
+B-SEND,aux1B,RV2,35.4,18,Channel 1 → send B
+B-SEND,aux1C,RV3,58.2,18,Channel 1 → send C
+B-SEND,aux2A,RV4,12.6,34,Channel 2 → send A
+B-SEND,aux2B,RV5,35.4,34,Channel 2 → send B
+B-SEND,aux2C,RV6,58.2,34,Channel 2 → send C
+B-SEND,aux3A,RV7,12.6,50,Channel 3 → send A
+B-SEND,aux3B,RV8,35.4,50,Channel 3 → send B
+B-SEND,aux3C,RV9,58.2,50,Channel 3 → send C
+B-SEND,aux4A,RV10,12.6,66,Channel 4 → send A
+B-SEND,aux4B,RV11,35.4,66,Channel 4 → send B
+B-SEND,aux4C,RV12,58.2,66,Channel 4 → send C
+B-SEND,aux5A,RV13,12.6,82,Channel 5 → send A
+B-SEND,aux5B,RV14,35.4,82,Channel 5 → send B
+B-SEND,aux5C,RV15,58.2,82,Channel 5 → send C
+B-SEND,aux6A,RV16,12.6,98,Channel 6 → send A
+B-SEND,aux6B,RV17,35.4,98,Channel 6 → send B
+B-SEND,aux6C,RV18,58.2,98,Channel 6 → send C
+B-SEND,outAL,J1,6.7,112.58,Send A output L
+B-SEND,outAR,J2,18.5,112.58,Send A output R
+B-SEND,meterA,D5,12.6,116.62,Send A signal
+B-SEND,outBL,J3,29.5,112.58,Send B output L
+B-SEND,outBR,J4,41.3,112.58,Send B output R
+B-SEND,meterB,D10,35.4,116.62,Send B signal
+B-SEND,outCL,J5,52.3,112.58,Send C output L
+B-SEND,outCR,J6,64.1,112.58,Send C output R
+B-SEND,meterC,D15,58.2,116.62,Send C signal
+B-CV,bal1,RV1,6.76,18,Channel 1 balance
+B-CV,bcv1,J1,23.15,18,Channel 1 · BAL CV
+B-CV,vca1,J2,34.1,18,Channel 1 · VCA CV
+B-CV,bal2,RV2,6.76,34,Channel 2 balance
+B-CV,bcv2,J3,23.15,34,Channel 2 · BAL CV
+B-CV,vca2,J4,34.1,34,Channel 2 · VCA CV
+B-CV,bal3,RV3,6.76,50,Channel 3 balance
+B-CV,bcv3,J5,23.15,50,Channel 3 · BAL CV
+B-CV,vca3,J6,34.1,50,Channel 3 · VCA CV
+B-CV,bal4,RV4,6.76,66,Channel 4 balance
+B-CV,bcv4,J7,23.15,66,Channel 4 · BAL CV
+B-CV,vca4,J8,34.1,66,Channel 4 · VCA CV
+B-CV,bal5,RV5,6.76,82,Channel 5 balance
+B-CV,bcv5,J9,23.15,82,Channel 5 · BAL CV
+B-CV,vca5,J10,34.1,82,Channel 5 · VCA CV
+B-CV,bal6,RV6,6.76,98,Channel 6 balance
+B-CV,bcv6,J11,23.15,98,Channel 6 · BAL CV
+B-CV,vca6,J12,34.1,98,Channel 6 · VCA CV

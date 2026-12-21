@@ -1,0 +1,22 @@
+KiCad 10.0.5   /   A2.0    •    Schematic review
+
+B-MIX    14 sheets, 480 parts, 344 nets including NC, 1465 pins, 36 panel sites. Unassigned footprints J15, SW1, SW2, SW3, SW4, SW5, SW6, U30.
+B-SEND    10 sheets, 242 parts, 196 nets including NC, 858 pins, 27 panel sites. Unassigned footprints none.
+B-CV    10 sheets, 281 parts, 165 nets including NC, 781 pins, 18 panel sites. Unassigned footprints none.
+B-CV   3360 ideal command checks across all channels passed. Maximum difference 1.64e-14 V before the cable resistors. This is floating-point agreement only.
+All three default ERC checks passed with zero errors and zero warnings.
+81 matching panel sites and 194 header pins across one of each design.
+
+Separate ngspice model   /   12 × 12 stereo plus main
+Four settings × 25 excitations × 52 output readings = 5,200 checks.
+
+pattern 24 individual sources and 1 coherent test, 52 taps each. Max residual 6.081191650686435e-06 V
+coherent MAIN L/R ['7.49962', '7.49962']
+identity 24 individual sources and 1 coherent test, 52 taps each. Max residual 5.037496249471474e-06 V
+coherent MAIN L/R ['7.49962', '7.49962']
+silent 24 individual sources and 1 coherent test, 52 taps each. Max residual 5.037496249471474e-06 V
+coherent MAIN L/R ['7.49962', '7.49962']
+unity 24 individual sources and 1 coherent test, 52 taps each. Max residual 5.937293788171871e-06 V
+coherent MAIN L/R ['7.49962', '7.49962']
+
+These are ideal functional checks. No physical unit was built or measured.

@@ -1,0 +1,110 @@
+* B:CV + B:MIX A2  /  one stereo control pair  /  study 01
+* Run ngspice -b control.cir in a writable directory.
+* Quasistatic DC only. Ideal 0..5 V limiting op amps and DC selectors.
+* CV values are effective voltages at the connectors, not audio.
+* K 0..5 V = balance pot wiper. BAL -5..5 V, normal 0.
+* VCA 0..5 V, normal +5. M=1 selects mute. FIT=0 removes B:CV.
+* No model of protection, supply faults, noise or real IC limits.
+Vrail v5 0 5
+Rhalf1 v5 mid 10k
+Rhalf2 mid 0 10k
+Chalf mid 0 1u
+Vknob kn 0 2.5
+Vbal bal 0 0
+Vvca vca 0 5
+Vmute m 0 0
+Vfit fit 0 1
+.subckt rr p n y
+Bo y 0 V=min(5,max(0,1e6*V(p,n)))
+.ends rr
+.options gminsteps=0
+* B:CV  /  one of six identical control rows
+X1 kn k k rr
+* Left attenuation, PL = clip(2K + BAL - 5)
+R01 k bp 150k
+R02 bal bp 300k
+R03 v5 bp 100k
+R04 bp 0 150k
+R05 pl bn 300k
+R06 v5 bn 75k
+R07 bn 0 100k
+X2 bp bn pl rr
+* Right attenuation, PR = clip(5 - 2K - BAL)
+R08 k cn 150k
+R09 bal cn 300k
+R10 v5 cn 100k
+R11 cn 0 300k
+R12 pr cn 300k
+X3 mid cn pr rr
+* Common attenuation A = clip(5 - VCA)
+R13 vca dn 300k
+R14 v5 dn 100k
+R15 dn 0 100k
+R16 atten dn 300k
+X4 mid dn atten rr
+* Send independent attenuation demands. DL,DR = clip(A + PL,PR)
+R17 atten lp 100k
+R18 pl lp 100k
+R19 ln 0 100k
+R20 dl ln 100k
+X5 lp ln dl rr
+R21 atten rp 100k
+R22 pr rp 100k
+R23 rn 0 100k
+R24 dr rn 100k
+X6 rp rn dr rr
+R25 dl el 100
+R26 dr er 100
+* Mixer receives at a short local keyed header, control only.
+* 100k pull-downs ensure no added attenuation with expander absent.
+.model cable sw(Ron=0.01 Roff=1e12 Vt=0.5 Vh=0.01)
+SlinkL el linkl fit 0 cable
+SlinkR er linkr fit 0 cable
+RpdL linkl 0 100k
+RpdR linkr 0 100k
+* Two SPDT DC paths. 100 ohms is a model assumption.
+Bnot nm 0 V=1-V(m)
+.model sel sw(Ron=100 Roff=1e12 Vt=0.5 Vh=0.01)
+S0L linkl sl nm 0 sel
+S1L v5 sl m 0 sel
+S0R linkr sr nm 0 sel
+S1R v5 sr m 0 sel
+* RC response is part of the future bench study. Only DC checked here.
+RinL sl nl 10k
+RgL nl 0 19.6k
+CL nl 0 220n
+X7 nl vcl vcl rr
+RinR sr nr 10k
+RgR nr 0 19.6k
+CR nr 0 220n
+X8 nr vcr vcr rr
+RloadL vcl 0 10k
+RloadR vcr 0 10k
+* Nominal mV/dB only. These numbers are not measured mute rejection.
+BdbL dbl 0 V=-V(vcl)/0.033
+BdbR dbr 0 V=-V(vcr)/0.033
+.control
+set noaskquit
+set numdgt=9
+echo K BAL VCA M FIT VCL VCR dBL dBR > control.txt
+foreach fitval 1 0
+ alter Vfit=$fitval
+ foreach mv 0 1
+  alter Vmute=$mv
+  foreach kv 0 2.5 5
+   alter Vknob=$kv
+   foreach bv -5 -1 0 1 5
+    alter Vbal=$bv
+    foreach vv 0 2.5 5 10
+     alter Vvca=$vv
+     op
+     echo $kv $bv $vv $mv $fitval $&v(vcl) $&v(vcr) $&v(dbl) $&v(dbr) >> control.txt
+     destroy all
+    end
+   end
+  end
+ end
+end
+quit
+.endc
+.end

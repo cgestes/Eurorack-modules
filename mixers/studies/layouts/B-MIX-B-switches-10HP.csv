@@ -1,0 +1,36 @@
+panel,id,function,part,x_mm,y_mm,front_diameter_mm,envelope_left_mm,envelope_top_mm,envelope_right_mm,envelope_bottom_mm
+B:MIX,sig1,Input 1 · pre-mute signal,led,48.88,13.27,2.5,48.08,11.82,49.68,14.72
+B:MIX,in1L,AC input 1 · L / mono,jack,5.75,18,10,0.75,10.1,10.75,24.5
+B:MIX,in1R,AC input 1 · R,jack,17.57,18,10,12.57,10.1,22.57,24.5
+B:MIX,mode1,Channel 1 · ON / OFF / TEMP,switch,44.54,18,9.3,41.14,11.5,47.94,24.5
+B:MIX,vol1,Channel 1 level,pot,29.52,18,9.0,24.42,11.64,40.67,24.36
+B:MIX,sig2,Input 2 · pre-mute signal,led,48.88,29.27,2.5,48.08,27.82,49.68,30.72
+B:MIX,in2L,AC input 2 · L / mono,jack,5.75,34,10,0.75,26.1,10.75,40.5
+B:MIX,in2R,AC input 2 · R,jack,17.57,34,10,12.57,26.1,22.57,40.5
+B:MIX,mode2,Channel 2 · ON / OFF / TEMP,switch,44.54,34,9.3,41.14,27.5,47.94,40.5
+B:MIX,vol2,Channel 2 level,pot,29.52,34,9.0,24.42,27.64,40.67,40.36
+B:MIX,sig3,Input 3 · pre-mute signal,led,48.88,45.27,2.5,48.08,43.82,49.68,46.72
+B:MIX,in3L,AC input 3 · L / mono,jack,5.75,50,10,0.75,42.1,10.75,56.5
+B:MIX,in3R,AC input 3 · R,jack,17.57,50,10,12.57,42.1,22.57,56.5
+B:MIX,mode3,Channel 3 · ON / OFF / TEMP,switch,44.54,50,9.3,41.14,43.5,47.94,56.5
+B:MIX,vol3,Channel 3 level,pot,29.52,50,9.0,24.42,43.64,40.67,56.36
+B:MIX,sig4,Input 4 · pre-mute signal,led,48.88,61.27,2.5,48.08,59.82,49.68,62.72
+B:MIX,in4L,AC input 4 · L / mono,jack,5.75,66,10,0.75,58.1,10.75,72.5
+B:MIX,in4R,AC input 4 · R,jack,17.57,66,10,12.57,58.1,22.57,72.5
+B:MIX,mode4,Channel 4 · ON / OFF / TEMP,switch,44.54,66,9.3,41.14,59.5,47.94,72.5
+B:MIX,vol4,Channel 4 level,pot,29.52,66,9.0,24.42,59.64,40.67,72.36
+B:MIX,sig5,Input 5 · pre-mute signal,led,48.88,77.27,2.5,48.08,75.82,49.68,78.72
+B:MIX,in5L,AC input 5 · L / mono,jack,5.75,82,10,0.75,74.1,10.75,88.5
+B:MIX,in5R,AC input 5 · R,jack,17.57,82,10,12.57,74.1,22.57,88.5
+B:MIX,mode5,Channel 5 · ON / OFF / TEMP,switch,44.54,82,9.3,41.14,75.5,47.94,88.5
+B:MIX,vol5,Channel 5 level,pot,29.52,82,9.0,24.42,75.64,40.67,88.36
+B:MIX,sig6,Input 6 · pre-mute signal,led,48.88,93.27,2.5,48.08,91.82,49.68,94.72
+B:MIX,in6L,AC input 6 · L / mono,jack,5.75,98,10,0.75,90.1,10.75,104.5
+B:MIX,in6R,AC input 6 · R,jack,17.57,98,10,12.57,90.1,22.57,104.5
+B:MIX,mode6,Channel 6 · ON / OFF / TEMP,switch,44.54,98,9.3,41.14,91.5,47.94,104.5
+B:MIX,vol6,Channel 6 level,pot,29.52,98,9.0,24.42,91.64,40.67,104.36
+B:MIX,mainL,Mix output L,jack,5.75,112.58,10,0.75,104.68,10.75,119.08
+B:MIX,mainR,Mix output R,jack,17.57,112.58,10,12.57,104.68,22.57,119.08
+B:MIX,meter,Mix output signal,led,11.66,116.48,2.5,10.86,115.03,12.46,117.93
+B:MIX,hpjack,Headphones · 3.5 mm stereo TRS,jack,44.54,112.58,10,39.29,105.65,49.79,119.03
+B:MIX,phones,Headphone volume,pot,27.98,112.58,9.0,22.88,106.22,39.13,118.94

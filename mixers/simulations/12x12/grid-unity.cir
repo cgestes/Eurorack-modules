@@ -1,0 +1,631 @@
+* 12 x 12 stereo link study plus main. DC is used only to trace ideal small-signal gains.
+* Each bus adds its local terms at 1/8 and carries incoming UP at unity.
+* Unity input/output buffers, one inverting summer, then one inverter.
+.subckt accumulate up a b c d e f down
+Ebuf bup 0 up 0 1
+Rup bup n 10k
+R0 a n 80k
+R1 b n 80k
+R2 c n 80k
+R3 d n 80k
+R4 e n 80k
+R5 f n 80k
+Rsum mix n 10k
+Esum mix 0 0 n 1e7
+Rinv mix n2 10k
+Rfb down n2 10k
+Epol down 0 0 n2 1e7
+.ends accumulate
+V1L in1L 0 0
+V1R in1R 0 0
+V2L in2L 0 0
+V2R in2R 0 0
+V3L in3L 0 0
+V3R in3R 0 0
+V4L in4L 0 0
+V4R in4R 0 0
+V5L in5L 0 0
+V5R in5R 0 0
+V6L in6L 0 0
+V6R in6R 0 0
+V7L in7L 0 0
+V7R in7R 0 0
+V8L in8L 0 0
+V8R in8R 0 0
+V9L in9L 0 0
+V9R in9R 0 0
+V10L in10L 0 0
+V10R in10R 0 0
+V11L in11L 0 0
+V11R in11R 0 0
+V12L in12L 0 0
+V12R in12R 0 0
+Erow1L_0 row1L_0 0 in1L 0 1
+Etap1aL tap1aL 0 row1L_0 0 1.000000
+Etap1bL tap1bL 0 row1L_0 0 1.000000
+Etap1cL tap1cL 0 row1L_0 0 1.000000
+Erow2L_0 row2L_0 0 in2L 0 1
+Etap2aL tap2aL 0 row2L_0 0 1.000000
+Etap2bL tap2bL 0 row2L_0 0 1.000000
+Etap2cL tap2cL 0 row2L_0 0 1.000000
+Erow3L_0 row3L_0 0 in3L 0 1
+Etap3aL tap3aL 0 row3L_0 0 1.000000
+Etap3bL tap3bL 0 row3L_0 0 1.000000
+Etap3cL tap3cL 0 row3L_0 0 1.000000
+Erow4L_0 row4L_0 0 in4L 0 1
+Etap4aL tap4aL 0 row4L_0 0 1.000000
+Etap4bL tap4bL 0 row4L_0 0 1.000000
+Etap4cL tap4cL 0 row4L_0 0 1.000000
+Erow5L_0 row5L_0 0 in5L 0 1
+Etap5aL tap5aL 0 row5L_0 0 1.000000
+Etap5bL tap5bL 0 row5L_0 0 1.000000
+Etap5cL tap5cL 0 row5L_0 0 1.000000
+Erow6L_0 row6L_0 0 in6L 0 1
+Etap6aL tap6aL 0 row6L_0 0 1.000000
+Etap6bL tap6bL 0 row6L_0 0 1.000000
+Etap6cL tap6cL 0 row6L_0 0 1.000000
+Erow1L_1 row1L_1 0 row1L_0 0 1
+Etap1dL tap1dL 0 row1L_1 0 1.000000
+Etap1eL tap1eL 0 row1L_1 0 1.000000
+Etap1fL tap1fL 0 row1L_1 0 1.000000
+Erow2L_1 row2L_1 0 row2L_0 0 1
+Etap2dL tap2dL 0 row2L_1 0 1.000000
+Etap2eL tap2eL 0 row2L_1 0 1.000000
+Etap2fL tap2fL 0 row2L_1 0 1.000000
+Erow3L_1 row3L_1 0 row3L_0 0 1
+Etap3dL tap3dL 0 row3L_1 0 1.000000
+Etap3eL tap3eL 0 row3L_1 0 1.000000
+Etap3fL tap3fL 0 row3L_1 0 1.000000
+Erow4L_1 row4L_1 0 row4L_0 0 1
+Etap4dL tap4dL 0 row4L_1 0 1.000000
+Etap4eL tap4eL 0 row4L_1 0 1.000000
+Etap4fL tap4fL 0 row4L_1 0 1.000000
+Erow5L_1 row5L_1 0 row5L_0 0 1
+Etap5dL tap5dL 0 row5L_1 0 1.000000
+Etap5eL tap5eL 0 row5L_1 0 1.000000
+Etap5fL tap5fL 0 row5L_1 0 1.000000
+Erow6L_1 row6L_1 0 row6L_0 0 1
+Etap6dL tap6dL 0 row6L_1 0 1.000000
+Etap6eL tap6eL 0 row6L_1 0 1.000000
+Etap6fL tap6fL 0 row6L_1 0 1.000000
+Erow1L_2 row1L_2 0 row1L_1 0 1
+Etap1gL tap1gL 0 row1L_2 0 1.000000
+Etap1hL tap1hL 0 row1L_2 0 1.000000
+Etap1iL tap1iL 0 row1L_2 0 1.000000
+Erow2L_2 row2L_2 0 row2L_1 0 1
+Etap2gL tap2gL 0 row2L_2 0 1.000000
+Etap2hL tap2hL 0 row2L_2 0 1.000000
+Etap2iL tap2iL 0 row2L_2 0 1.000000
+Erow3L_2 row3L_2 0 row3L_1 0 1
+Etap3gL tap3gL 0 row3L_2 0 1.000000
+Etap3hL tap3hL 0 row3L_2 0 1.000000
+Etap3iL tap3iL 0 row3L_2 0 1.000000
+Erow4L_2 row4L_2 0 row4L_1 0 1
+Etap4gL tap4gL 0 row4L_2 0 1.000000
+Etap4hL tap4hL 0 row4L_2 0 1.000000
+Etap4iL tap4iL 0 row4L_2 0 1.000000
+Erow5L_2 row5L_2 0 row5L_1 0 1
+Etap5gL tap5gL 0 row5L_2 0 1.000000
+Etap5hL tap5hL 0 row5L_2 0 1.000000
+Etap5iL tap5iL 0 row5L_2 0 1.000000
+Erow6L_2 row6L_2 0 row6L_1 0 1
+Etap6gL tap6gL 0 row6L_2 0 1.000000
+Etap6hL tap6hL 0 row6L_2 0 1.000000
+Etap6iL tap6iL 0 row6L_2 0 1.000000
+Erow1L_3 row1L_3 0 row1L_2 0 1
+Etap1jL tap1jL 0 row1L_3 0 1.000000
+Etap1kL tap1kL 0 row1L_3 0 1.000000
+Etap1lL tap1lL 0 row1L_3 0 1.000000
+Erow2L_3 row2L_3 0 row2L_2 0 1
+Etap2jL tap2jL 0 row2L_3 0 1.000000
+Etap2kL tap2kL 0 row2L_3 0 1.000000
+Etap2lL tap2lL 0 row2L_3 0 1.000000
+Erow3L_3 row3L_3 0 row3L_2 0 1
+Etap3jL tap3jL 0 row3L_3 0 1.000000
+Etap3kL tap3kL 0 row3L_3 0 1.000000
+Etap3lL tap3lL 0 row3L_3 0 1.000000
+Erow4L_3 row4L_3 0 row4L_2 0 1
+Etap4jL tap4jL 0 row4L_3 0 1.000000
+Etap4kL tap4kL 0 row4L_3 0 1.000000
+Etap4lL tap4lL 0 row4L_3 0 1.000000
+Erow5L_3 row5L_3 0 row5L_2 0 1
+Etap5jL tap5jL 0 row5L_3 0 1.000000
+Etap5kL tap5kL 0 row5L_3 0 1.000000
+Etap5lL tap5lL 0 row5L_3 0 1.000000
+Erow6L_3 row6L_3 0 row6L_2 0 1
+Etap6jL tap6jL 0 row6L_3 0 1.000000
+Etap6kL tap6kL 0 row6L_3 0 1.000000
+Etap6lL tap6lL 0 row6L_3 0 1.000000
+X1mainL 0 in1L in2L in3L in4L in5L in6L out1mainL accumulate
+X1aL 0 tap1aL tap2aL tap3aL tap4aL tap5aL tap6aL out1aL accumulate
+X1bL 0 tap1bL tap2bL tap3bL tap4bL tap5bL tap6bL out1bL accumulate
+X1cL 0 tap1cL tap2cL tap3cL tap4cL tap5cL tap6cL out1cL accumulate
+X1dL 0 tap1dL tap2dL tap3dL tap4dL tap5dL tap6dL out1dL accumulate
+X1eL 0 tap1eL tap2eL tap3eL tap4eL tap5eL tap6eL out1eL accumulate
+X1fL 0 tap1fL tap2fL tap3fL tap4fL tap5fL tap6fL out1fL accumulate
+X1gL 0 tap1gL tap2gL tap3gL tap4gL tap5gL tap6gL out1gL accumulate
+X1hL 0 tap1hL tap2hL tap3hL tap4hL tap5hL tap6hL out1hL accumulate
+X1iL 0 tap1iL tap2iL tap3iL tap4iL tap5iL tap6iL out1iL accumulate
+X1jL 0 tap1jL tap2jL tap3jL tap4jL tap5jL tap6jL out1jL accumulate
+X1kL 0 tap1kL tap2kL tap3kL tap4kL tap5kL tap6kL out1kL accumulate
+X1lL 0 tap1lL tap2lL tap3lL tap4lL tap5lL tap6lL out1lL accumulate
+Erow1R_0 row1R_0 0 in1R 0 1
+Etap1aR tap1aR 0 row1R_0 0 1.000000
+Etap1bR tap1bR 0 row1R_0 0 1.000000
+Etap1cR tap1cR 0 row1R_0 0 1.000000
+Erow2R_0 row2R_0 0 in2R 0 1
+Etap2aR tap2aR 0 row2R_0 0 1.000000
+Etap2bR tap2bR 0 row2R_0 0 1.000000
+Etap2cR tap2cR 0 row2R_0 0 1.000000
+Erow3R_0 row3R_0 0 in3R 0 1
+Etap3aR tap3aR 0 row3R_0 0 1.000000
+Etap3bR tap3bR 0 row3R_0 0 1.000000
+Etap3cR tap3cR 0 row3R_0 0 1.000000
+Erow4R_0 row4R_0 0 in4R 0 1
+Etap4aR tap4aR 0 row4R_0 0 1.000000
+Etap4bR tap4bR 0 row4R_0 0 1.000000
+Etap4cR tap4cR 0 row4R_0 0 1.000000
+Erow5R_0 row5R_0 0 in5R 0 1
+Etap5aR tap5aR 0 row5R_0 0 1.000000
+Etap5bR tap5bR 0 row5R_0 0 1.000000
+Etap5cR tap5cR 0 row5R_0 0 1.000000
+Erow6R_0 row6R_0 0 in6R 0 1
+Etap6aR tap6aR 0 row6R_0 0 1.000000
+Etap6bR tap6bR 0 row6R_0 0 1.000000
+Etap6cR tap6cR 0 row6R_0 0 1.000000
+Erow1R_1 row1R_1 0 row1R_0 0 1
+Etap1dR tap1dR 0 row1R_1 0 1.000000
+Etap1eR tap1eR 0 row1R_1 0 1.000000
+Etap1fR tap1fR 0 row1R_1 0 1.000000
+Erow2R_1 row2R_1 0 row2R_0 0 1
+Etap2dR tap2dR 0 row2R_1 0 1.000000
+Etap2eR tap2eR 0 row2R_1 0 1.000000
+Etap2fR tap2fR 0 row2R_1 0 1.000000
+Erow3R_1 row3R_1 0 row3R_0 0 1
+Etap3dR tap3dR 0 row3R_1 0 1.000000
+Etap3eR tap3eR 0 row3R_1 0 1.000000
+Etap3fR tap3fR 0 row3R_1 0 1.000000
+Erow4R_1 row4R_1 0 row4R_0 0 1
+Etap4dR tap4dR 0 row4R_1 0 1.000000
+Etap4eR tap4eR 0 row4R_1 0 1.000000
+Etap4fR tap4fR 0 row4R_1 0 1.000000
+Erow5R_1 row5R_1 0 row5R_0 0 1
+Etap5dR tap5dR 0 row5R_1 0 1.000000
+Etap5eR tap5eR 0 row5R_1 0 1.000000
+Etap5fR tap5fR 0 row5R_1 0 1.000000
+Erow6R_1 row6R_1 0 row6R_0 0 1
+Etap6dR tap6dR 0 row6R_1 0 1.000000
+Etap6eR tap6eR 0 row6R_1 0 1.000000
+Etap6fR tap6fR 0 row6R_1 0 1.000000
+Erow1R_2 row1R_2 0 row1R_1 0 1
+Etap1gR tap1gR 0 row1R_2 0 1.000000
+Etap1hR tap1hR 0 row1R_2 0 1.000000
+Etap1iR tap1iR 0 row1R_2 0 1.000000
+Erow2R_2 row2R_2 0 row2R_1 0 1
+Etap2gR tap2gR 0 row2R_2 0 1.000000
+Etap2hR tap2hR 0 row2R_2 0 1.000000
+Etap2iR tap2iR 0 row2R_2 0 1.000000
+Erow3R_2 row3R_2 0 row3R_1 0 1
+Etap3gR tap3gR 0 row3R_2 0 1.000000
+Etap3hR tap3hR 0 row3R_2 0 1.000000
+Etap3iR tap3iR 0 row3R_2 0 1.000000
+Erow4R_2 row4R_2 0 row4R_1 0 1
+Etap4gR tap4gR 0 row4R_2 0 1.000000
+Etap4hR tap4hR 0 row4R_2 0 1.000000
+Etap4iR tap4iR 0 row4R_2 0 1.000000
+Erow5R_2 row5R_2 0 row5R_1 0 1
+Etap5gR tap5gR 0 row5R_2 0 1.000000
+Etap5hR tap5hR 0 row5R_2 0 1.000000
+Etap5iR tap5iR 0 row5R_2 0 1.000000
+Erow6R_2 row6R_2 0 row6R_1 0 1
+Etap6gR tap6gR 0 row6R_2 0 1.000000
+Etap6hR tap6hR 0 row6R_2 0 1.000000
+Etap6iR tap6iR 0 row6R_2 0 1.000000
+Erow1R_3 row1R_3 0 row1R_2 0 1
+Etap1jR tap1jR 0 row1R_3 0 1.000000
+Etap1kR tap1kR 0 row1R_3 0 1.000000
+Etap1lR tap1lR 0 row1R_3 0 1.000000
+Erow2R_3 row2R_3 0 row2R_2 0 1
+Etap2jR tap2jR 0 row2R_3 0 1.000000
+Etap2kR tap2kR 0 row2R_3 0 1.000000
+Etap2lR tap2lR 0 row2R_3 0 1.000000
+Erow3R_3 row3R_3 0 row3R_2 0 1
+Etap3jR tap3jR 0 row3R_3 0 1.000000
+Etap3kR tap3kR 0 row3R_3 0 1.000000
+Etap3lR tap3lR 0 row3R_3 0 1.000000
+Erow4R_3 row4R_3 0 row4R_2 0 1
+Etap4jR tap4jR 0 row4R_3 0 1.000000
+Etap4kR tap4kR 0 row4R_3 0 1.000000
+Etap4lR tap4lR 0 row4R_3 0 1.000000
+Erow5R_3 row5R_3 0 row5R_2 0 1
+Etap5jR tap5jR 0 row5R_3 0 1.000000
+Etap5kR tap5kR 0 row5R_3 0 1.000000
+Etap5lR tap5lR 0 row5R_3 0 1.000000
+Erow6R_3 row6R_3 0 row6R_2 0 1
+Etap6jR tap6jR 0 row6R_3 0 1.000000
+Etap6kR tap6kR 0 row6R_3 0 1.000000
+Etap6lR tap6lR 0 row6R_3 0 1.000000
+X1mainR 0 in1R in2R in3R in4R in5R in6R out1mainR accumulate
+X1aR 0 tap1aR tap2aR tap3aR tap4aR tap5aR tap6aR out1aR accumulate
+X1bR 0 tap1bR tap2bR tap3bR tap4bR tap5bR tap6bR out1bR accumulate
+X1cR 0 tap1cR tap2cR tap3cR tap4cR tap5cR tap6cR out1cR accumulate
+X1dR 0 tap1dR tap2dR tap3dR tap4dR tap5dR tap6dR out1dR accumulate
+X1eR 0 tap1eR tap2eR tap3eR tap4eR tap5eR tap6eR out1eR accumulate
+X1fR 0 tap1fR tap2fR tap3fR tap4fR tap5fR tap6fR out1fR accumulate
+X1gR 0 tap1gR tap2gR tap3gR tap4gR tap5gR tap6gR out1gR accumulate
+X1hR 0 tap1hR tap2hR tap3hR tap4hR tap5hR tap6hR out1hR accumulate
+X1iR 0 tap1iR tap2iR tap3iR tap4iR tap5iR tap6iR out1iR accumulate
+X1jR 0 tap1jR tap2jR tap3jR tap4jR tap5jR tap6jR out1jR accumulate
+X1kR 0 tap1kR tap2kR tap3kR tap4kR tap5kR tap6kR out1kR accumulate
+X1lR 0 tap1lR tap2lR tap3lR tap4lR tap5lR tap6lR out1lR accumulate
+Erow7L_0 row7L_0 0 in7L 0 1
+Etap7aL tap7aL 0 row7L_0 0 1.000000
+Etap7bL tap7bL 0 row7L_0 0 1.000000
+Etap7cL tap7cL 0 row7L_0 0 1.000000
+Erow8L_0 row8L_0 0 in8L 0 1
+Etap8aL tap8aL 0 row8L_0 0 1.000000
+Etap8bL tap8bL 0 row8L_0 0 1.000000
+Etap8cL tap8cL 0 row8L_0 0 1.000000
+Erow9L_0 row9L_0 0 in9L 0 1
+Etap9aL tap9aL 0 row9L_0 0 1.000000
+Etap9bL tap9bL 0 row9L_0 0 1.000000
+Etap9cL tap9cL 0 row9L_0 0 1.000000
+Erow10L_0 row10L_0 0 in10L 0 1
+Etap10aL tap10aL 0 row10L_0 0 1.000000
+Etap10bL tap10bL 0 row10L_0 0 1.000000
+Etap10cL tap10cL 0 row10L_0 0 1.000000
+Erow11L_0 row11L_0 0 in11L 0 1
+Etap11aL tap11aL 0 row11L_0 0 1.000000
+Etap11bL tap11bL 0 row11L_0 0 1.000000
+Etap11cL tap11cL 0 row11L_0 0 1.000000
+Erow12L_0 row12L_0 0 in12L 0 1
+Etap12aL tap12aL 0 row12L_0 0 1.000000
+Etap12bL tap12bL 0 row12L_0 0 1.000000
+Etap12cL tap12cL 0 row12L_0 0 1.000000
+Erow7L_1 row7L_1 0 row7L_0 0 1
+Etap7dL tap7dL 0 row7L_1 0 1.000000
+Etap7eL tap7eL 0 row7L_1 0 1.000000
+Etap7fL tap7fL 0 row7L_1 0 1.000000
+Erow8L_1 row8L_1 0 row8L_0 0 1
+Etap8dL tap8dL 0 row8L_1 0 1.000000
+Etap8eL tap8eL 0 row8L_1 0 1.000000
+Etap8fL tap8fL 0 row8L_1 0 1.000000
+Erow9L_1 row9L_1 0 row9L_0 0 1
+Etap9dL tap9dL 0 row9L_1 0 1.000000
+Etap9eL tap9eL 0 row9L_1 0 1.000000
+Etap9fL tap9fL 0 row9L_1 0 1.000000
+Erow10L_1 row10L_1 0 row10L_0 0 1
+Etap10dL tap10dL 0 row10L_1 0 1.000000
+Etap10eL tap10eL 0 row10L_1 0 1.000000
+Etap10fL tap10fL 0 row10L_1 0 1.000000
+Erow11L_1 row11L_1 0 row11L_0 0 1
+Etap11dL tap11dL 0 row11L_1 0 1.000000
+Etap11eL tap11eL 0 row11L_1 0 1.000000
+Etap11fL tap11fL 0 row11L_1 0 1.000000
+Erow12L_1 row12L_1 0 row12L_0 0 1
+Etap12dL tap12dL 0 row12L_1 0 1.000000
+Etap12eL tap12eL 0 row12L_1 0 1.000000
+Etap12fL tap12fL 0 row12L_1 0 1.000000
+Erow7L_2 row7L_2 0 row7L_1 0 1
+Etap7gL tap7gL 0 row7L_2 0 1.000000
+Etap7hL tap7hL 0 row7L_2 0 1.000000
+Etap7iL tap7iL 0 row7L_2 0 1.000000
+Erow8L_2 row8L_2 0 row8L_1 0 1
+Etap8gL tap8gL 0 row8L_2 0 1.000000
+Etap8hL tap8hL 0 row8L_2 0 1.000000
+Etap8iL tap8iL 0 row8L_2 0 1.000000
+Erow9L_2 row9L_2 0 row9L_1 0 1
+Etap9gL tap9gL 0 row9L_2 0 1.000000
+Etap9hL tap9hL 0 row9L_2 0 1.000000
+Etap9iL tap9iL 0 row9L_2 0 1.000000
+Erow10L_2 row10L_2 0 row10L_1 0 1
+Etap10gL tap10gL 0 row10L_2 0 1.000000
+Etap10hL tap10hL 0 row10L_2 0 1.000000
+Etap10iL tap10iL 0 row10L_2 0 1.000000
+Erow11L_2 row11L_2 0 row11L_1 0 1
+Etap11gL tap11gL 0 row11L_2 0 1.000000
+Etap11hL tap11hL 0 row11L_2 0 1.000000
+Etap11iL tap11iL 0 row11L_2 0 1.000000
+Erow12L_2 row12L_2 0 row12L_1 0 1
+Etap12gL tap12gL 0 row12L_2 0 1.000000
+Etap12hL tap12hL 0 row12L_2 0 1.000000
+Etap12iL tap12iL 0 row12L_2 0 1.000000
+Erow7L_3 row7L_3 0 row7L_2 0 1
+Etap7jL tap7jL 0 row7L_3 0 1.000000
+Etap7kL tap7kL 0 row7L_3 0 1.000000
+Etap7lL tap7lL 0 row7L_3 0 1.000000
+Erow8L_3 row8L_3 0 row8L_2 0 1
+Etap8jL tap8jL 0 row8L_3 0 1.000000
+Etap8kL tap8kL 0 row8L_3 0 1.000000
+Etap8lL tap8lL 0 row8L_3 0 1.000000
+Erow9L_3 row9L_3 0 row9L_2 0 1
+Etap9jL tap9jL 0 row9L_3 0 1.000000
+Etap9kL tap9kL 0 row9L_3 0 1.000000
+Etap9lL tap9lL 0 row9L_3 0 1.000000
+Erow10L_3 row10L_3 0 row10L_2 0 1
+Etap10jL tap10jL 0 row10L_3 0 1.000000
+Etap10kL tap10kL 0 row10L_3 0 1.000000
+Etap10lL tap10lL 0 row10L_3 0 1.000000
+Erow11L_3 row11L_3 0 row11L_2 0 1
+Etap11jL tap11jL 0 row11L_3 0 1.000000
+Etap11kL tap11kL 0 row11L_3 0 1.000000
+Etap11lL tap11lL 0 row11L_3 0 1.000000
+Erow12L_3 row12L_3 0 row12L_2 0 1
+Etap12jL tap12jL 0 row12L_3 0 1.000000
+Etap12kL tap12kL 0 row12L_3 0 1.000000
+Etap12lL tap12lL 0 row12L_3 0 1.000000
+X2mainL out1mainL in7L in8L in9L in10L in11L in12L out2mainL accumulate
+X2aL out1aL tap7aL tap8aL tap9aL tap10aL tap11aL tap12aL out2aL accumulate
+X2bL out1bL tap7bL tap8bL tap9bL tap10bL tap11bL tap12bL out2bL accumulate
+X2cL out1cL tap7cL tap8cL tap9cL tap10cL tap11cL tap12cL out2cL accumulate
+X2dL out1dL tap7dL tap8dL tap9dL tap10dL tap11dL tap12dL out2dL accumulate
+X2eL out1eL tap7eL tap8eL tap9eL tap10eL tap11eL tap12eL out2eL accumulate
+X2fL out1fL tap7fL tap8fL tap9fL tap10fL tap11fL tap12fL out2fL accumulate
+X2gL out1gL tap7gL tap8gL tap9gL tap10gL tap11gL tap12gL out2gL accumulate
+X2hL out1hL tap7hL tap8hL tap9hL tap10hL tap11hL tap12hL out2hL accumulate
+X2iL out1iL tap7iL tap8iL tap9iL tap10iL tap11iL tap12iL out2iL accumulate
+X2jL out1jL tap7jL tap8jL tap9jL tap10jL tap11jL tap12jL out2jL accumulate
+X2kL out1kL tap7kL tap8kL tap9kL tap10kL tap11kL tap12kL out2kL accumulate
+X2lL out1lL tap7lL tap8lL tap9lL tap10lL tap11lL tap12lL out2lL accumulate
+Erow7R_0 row7R_0 0 in7R 0 1
+Etap7aR tap7aR 0 row7R_0 0 1.000000
+Etap7bR tap7bR 0 row7R_0 0 1.000000
+Etap7cR tap7cR 0 row7R_0 0 1.000000
+Erow8R_0 row8R_0 0 in8R 0 1
+Etap8aR tap8aR 0 row8R_0 0 1.000000
+Etap8bR tap8bR 0 row8R_0 0 1.000000
+Etap8cR tap8cR 0 row8R_0 0 1.000000
+Erow9R_0 row9R_0 0 in9R 0 1
+Etap9aR tap9aR 0 row9R_0 0 1.000000
+Etap9bR tap9bR 0 row9R_0 0 1.000000
+Etap9cR tap9cR 0 row9R_0 0 1.000000
+Erow10R_0 row10R_0 0 in10R 0 1
+Etap10aR tap10aR 0 row10R_0 0 1.000000
+Etap10bR tap10bR 0 row10R_0 0 1.000000
+Etap10cR tap10cR 0 row10R_0 0 1.000000
+Erow11R_0 row11R_0 0 in11R 0 1
+Etap11aR tap11aR 0 row11R_0 0 1.000000
+Etap11bR tap11bR 0 row11R_0 0 1.000000
+Etap11cR tap11cR 0 row11R_0 0 1.000000
+Erow12R_0 row12R_0 0 in12R 0 1
+Etap12aR tap12aR 0 row12R_0 0 1.000000
+Etap12bR tap12bR 0 row12R_0 0 1.000000
+Etap12cR tap12cR 0 row12R_0 0 1.000000
+Erow7R_1 row7R_1 0 row7R_0 0 1
+Etap7dR tap7dR 0 row7R_1 0 1.000000
+Etap7eR tap7eR 0 row7R_1 0 1.000000
+Etap7fR tap7fR 0 row7R_1 0 1.000000
+Erow8R_1 row8R_1 0 row8R_0 0 1
+Etap8dR tap8dR 0 row8R_1 0 1.000000
+Etap8eR tap8eR 0 row8R_1 0 1.000000
+Etap8fR tap8fR 0 row8R_1 0 1.000000
+Erow9R_1 row9R_1 0 row9R_0 0 1
+Etap9dR tap9dR 0 row9R_1 0 1.000000
+Etap9eR tap9eR 0 row9R_1 0 1.000000
+Etap9fR tap9fR 0 row9R_1 0 1.000000
+Erow10R_1 row10R_1 0 row10R_0 0 1
+Etap10dR tap10dR 0 row10R_1 0 1.000000
+Etap10eR tap10eR 0 row10R_1 0 1.000000
+Etap10fR tap10fR 0 row10R_1 0 1.000000
+Erow11R_1 row11R_1 0 row11R_0 0 1
+Etap11dR tap11dR 0 row11R_1 0 1.000000
+Etap11eR tap11eR 0 row11R_1 0 1.000000
+Etap11fR tap11fR 0 row11R_1 0 1.000000
+Erow12R_1 row12R_1 0 row12R_0 0 1
+Etap12dR tap12dR 0 row12R_1 0 1.000000
+Etap12eR tap12eR 0 row12R_1 0 1.000000
+Etap12fR tap12fR 0 row12R_1 0 1.000000
+Erow7R_2 row7R_2 0 row7R_1 0 1
+Etap7gR tap7gR 0 row7R_2 0 1.000000
+Etap7hR tap7hR 0 row7R_2 0 1.000000
+Etap7iR tap7iR 0 row7R_2 0 1.000000
+Erow8R_2 row8R_2 0 row8R_1 0 1
+Etap8gR tap8gR 0 row8R_2 0 1.000000
+Etap8hR tap8hR 0 row8R_2 0 1.000000
+Etap8iR tap8iR 0 row8R_2 0 1.000000
+Erow9R_2 row9R_2 0 row9R_1 0 1
+Etap9gR tap9gR 0 row9R_2 0 1.000000
+Etap9hR tap9hR 0 row9R_2 0 1.000000
+Etap9iR tap9iR 0 row9R_2 0 1.000000
+Erow10R_2 row10R_2 0 row10R_1 0 1
+Etap10gR tap10gR 0 row10R_2 0 1.000000
+Etap10hR tap10hR 0 row10R_2 0 1.000000
+Etap10iR tap10iR 0 row10R_2 0 1.000000
+Erow11R_2 row11R_2 0 row11R_1 0 1
+Etap11gR tap11gR 0 row11R_2 0 1.000000
+Etap11hR tap11hR 0 row11R_2 0 1.000000
+Etap11iR tap11iR 0 row11R_2 0 1.000000
+Erow12R_2 row12R_2 0 row12R_1 0 1
+Etap12gR tap12gR 0 row12R_2 0 1.000000
+Etap12hR tap12hR 0 row12R_2 0 1.000000
+Etap12iR tap12iR 0 row12R_2 0 1.000000
+Erow7R_3 row7R_3 0 row7R_2 0 1
+Etap7jR tap7jR 0 row7R_3 0 1.000000
+Etap7kR tap7kR 0 row7R_3 0 1.000000
+Etap7lR tap7lR 0 row7R_3 0 1.000000
+Erow8R_3 row8R_3 0 row8R_2 0 1
+Etap8jR tap8jR 0 row8R_3 0 1.000000
+Etap8kR tap8kR 0 row8R_3 0 1.000000
+Etap8lR tap8lR 0 row8R_3 0 1.000000
+Erow9R_3 row9R_3 0 row9R_2 0 1
+Etap9jR tap9jR 0 row9R_3 0 1.000000
+Etap9kR tap9kR 0 row9R_3 0 1.000000
+Etap9lR tap9lR 0 row9R_3 0 1.000000
+Erow10R_3 row10R_3 0 row10R_2 0 1
+Etap10jR tap10jR 0 row10R_3 0 1.000000
+Etap10kR tap10kR 0 row10R_3 0 1.000000
+Etap10lR tap10lR 0 row10R_3 0 1.000000
+Erow11R_3 row11R_3 0 row11R_2 0 1
+Etap11jR tap11jR 0 row11R_3 0 1.000000
+Etap11kR tap11kR 0 row11R_3 0 1.000000
+Etap11lR tap11lR 0 row11R_3 0 1.000000
+Erow12R_3 row12R_3 0 row12R_2 0 1
+Etap12jR tap12jR 0 row12R_3 0 1.000000
+Etap12kR tap12kR 0 row12R_3 0 1.000000
+Etap12lR tap12lR 0 row12R_3 0 1.000000
+X2mainR out1mainR in7R in8R in9R in10R in11R in12R out2mainR accumulate
+X2aR out1aR tap7aR tap8aR tap9aR tap10aR tap11aR tap12aR out2aR accumulate
+X2bR out1bR tap7bR tap8bR tap9bR tap10bR tap11bR tap12bR out2bR accumulate
+X2cR out1cR tap7cR tap8cR tap9cR tap10cR tap11cR tap12cR out2cR accumulate
+X2dR out1dR tap7dR tap8dR tap9dR tap10dR tap11dR tap12dR out2dR accumulate
+X2eR out1eR tap7eR tap8eR tap9eR tap10eR tap11eR tap12eR out2eR accumulate
+X2fR out1fR tap7fR tap8fR tap9fR tap10fR tap11fR tap12fR out2fR accumulate
+X2gR out1gR tap7gR tap8gR tap9gR tap10gR tap11gR tap12gR out2gR accumulate
+X2hR out1hR tap7hR tap8hR tap9hR tap10hR tap11hR tap12hR out2hR accumulate
+X2iR out1iR tap7iR tap8iR tap9iR tap10iR tap11iR tap12iR out2iR accumulate
+X2jR out1jR tap7jR tap8jR tap9jR tap10jR tap11jR tap12jR out2jR accumulate
+X2kR out1kR tap7kR tap8kR tap9kR tap10kR tap11kR tap12kR out2kR accumulate
+X2lR out1lR tap7lR tap8lR tap9lR tap10lR tap11lR tap12lR out2lR accumulate
+.control
+set numdgt=9
+echo source out1mainL out1mainR out1aL out1aR out1bL out1bR out1cL out1cR out1dL out1dR out1eL out1eR out1fL out1fR out1gL out1gR out1hL out1hR out1iL out1iR out1jL out1jR out1kL out1kR out1lL out1lR out2mainL out2mainR out2aL out2aR out2bL out2bR out2cL out2cR out2dL out2dR out2eL out2eR out2fL out2fR out2gL out2gR out2hL out2hR out2iL out2iR out2jL out2jR out2kL out2kR out2lL out2lR > grid-unity.txt
+alter V1L=1
+op
+echo 1L $&v(out1mainL) $&v(out1mainR) $&v(out1aL) $&v(out1aR) $&v(out1bL) $&v(out1bR) $&v(out1cL) $&v(out1cR) $&v(out1dL) $&v(out1dR) $&v(out1eL) $&v(out1eR) $&v(out1fL) $&v(out1fR) $&v(out1gL) $&v(out1gR) $&v(out1hL) $&v(out1hR) $&v(out1iL) $&v(out1iR) $&v(out1jL) $&v(out1jR) $&v(out1kL) $&v(out1kR) $&v(out1lL) $&v(out1lR) $&v(out2mainL) $&v(out2mainR) $&v(out2aL) $&v(out2aR) $&v(out2bL) $&v(out2bR) $&v(out2cL) $&v(out2cR) $&v(out2dL) $&v(out2dR) $&v(out2eL) $&v(out2eR) $&v(out2fL) $&v(out2fR) $&v(out2gL) $&v(out2gR) $&v(out2hL) $&v(out2hR) $&v(out2iL) $&v(out2iR) $&v(out2jL) $&v(out2jR) $&v(out2kL) $&v(out2kR) $&v(out2lL) $&v(out2lR) >> grid-unity.txt
+destroy all
+alter V1L=0
+alter V1R=1
+op
+echo 1R $&v(out1mainL) $&v(out1mainR) $&v(out1aL) $&v(out1aR) $&v(out1bL) $&v(out1bR) $&v(out1cL) $&v(out1cR) $&v(out1dL) $&v(out1dR) $&v(out1eL) $&v(out1eR) $&v(out1fL) $&v(out1fR) $&v(out1gL) $&v(out1gR) $&v(out1hL) $&v(out1hR) $&v(out1iL) $&v(out1iR) $&v(out1jL) $&v(out1jR) $&v(out1kL) $&v(out1kR) $&v(out1lL) $&v(out1lR) $&v(out2mainL) $&v(out2mainR) $&v(out2aL) $&v(out2aR) $&v(out2bL) $&v(out2bR) $&v(out2cL) $&v(out2cR) $&v(out2dL) $&v(out2dR) $&v(out2eL) $&v(out2eR) $&v(out2fL) $&v(out2fR) $&v(out2gL) $&v(out2gR) $&v(out2hL) $&v(out2hR) $&v(out2iL) $&v(out2iR) $&v(out2jL) $&v(out2jR) $&v(out2kL) $&v(out2kR) $&v(out2lL) $&v(out2lR) >> grid-unity.txt
+destroy all
+alter V1R=0
+alter V2L=1
+op
+echo 2L $&v(out1mainL) $&v(out1mainR) $&v(out1aL) $&v(out1aR) $&v(out1bL) $&v(out1bR) $&v(out1cL) $&v(out1cR) $&v(out1dL) $&v(out1dR) $&v(out1eL) $&v(out1eR) $&v(out1fL) $&v(out1fR) $&v(out1gL) $&v(out1gR) $&v(out1hL) $&v(out1hR) $&v(out1iL) $&v(out1iR) $&v(out1jL) $&v(out1jR) $&v(out1kL) $&v(out1kR) $&v(out1lL) $&v(out1lR) $&v(out2mainL) $&v(out2mainR) $&v(out2aL) $&v(out2aR) $&v(out2bL) $&v(out2bR) $&v(out2cL) $&v(out2cR) $&v(out2dL) $&v(out2dR) $&v(out2eL) $&v(out2eR) $&v(out2fL) $&v(out2fR) $&v(out2gL) $&v(out2gR) $&v(out2hL) $&v(out2hR) $&v(out2iL) $&v(out2iR) $&v(out2jL) $&v(out2jR) $&v(out2kL) $&v(out2kR) $&v(out2lL) $&v(out2lR) >> grid-unity.txt
+destroy all
+alter V2L=0
+alter V2R=1
+op
+echo 2R $&v(out1mainL) $&v(out1mainR) $&v(out1aL) $&v(out1aR) $&v(out1bL) $&v(out1bR) $&v(out1cL) $&v(out1cR) $&v(out1dL) $&v(out1dR) $&v(out1eL) $&v(out1eR) $&v(out1fL) $&v(out1fR) $&v(out1gL) $&v(out1gR) $&v(out1hL) $&v(out1hR) $&v(out1iL) $&v(out1iR) $&v(out1jL) $&v(out1jR) $&v(out1kL) $&v(out1kR) $&v(out1lL) $&v(out1lR) $&v(out2mainL) $&v(out2mainR) $&v(out2aL) $&v(out2aR) $&v(out2bL) $&v(out2bR) $&v(out2cL) $&v(out2cR) $&v(out2dL) $&v(out2dR) $&v(out2eL) $&v(out2eR) $&v(out2fL) $&v(out2fR) $&v(out2gL) $&v(out2gR) $&v(out2hL) $&v(out2hR) $&v(out2iL) $&v(out2iR) $&v(out2jL) $&v(out2jR) $&v(out2kL) $&v(out2kR) $&v(out2lL) $&v(out2lR) >> grid-unity.txt
+destroy all
+alter V2R=0
+alter V3L=1
+op
+echo 3L $&v(out1mainL) $&v(out1mainR) $&v(out1aL) $&v(out1aR) $&v(out1bL) $&v(out1bR) $&v(out1cL) $&v(out1cR) $&v(out1dL) $&v(out1dR) $&v(out1eL) $&v(out1eR) $&v(out1fL) $&v(out1fR) $&v(out1gL) $&v(out1gR) $&v(out1hL) $&v(out1hR) $&v(out1iL) $&v(out1iR) $&v(out1jL) $&v(out1jR) $&v(out1kL) $&v(out1kR) $&v(out1lL) $&v(out1lR) $&v(out2mainL) $&v(out2mainR) $&v(out2aL) $&v(out2aR) $&v(out2bL) $&v(out2bR) $&v(out2cL) $&v(out2cR) $&v(out2dL) $&v(out2dR) $&v(out2eL) $&v(out2eR) $&v(out2fL) $&v(out2fR) $&v(out2gL) $&v(out2gR) $&v(out2hL) $&v(out2hR) $&v(out2iL) $&v(out2iR) $&v(out2jL) $&v(out2jR) $&v(out2kL) $&v(out2kR) $&v(out2lL) $&v(out2lR) >> grid-unity.txt
+destroy all
+alter V3L=0
+alter V3R=1
+op
+echo 3R $&v(out1mainL) $&v(out1mainR) $&v(out1aL) $&v(out1aR) $&v(out1bL) $&v(out1bR) $&v(out1cL) $&v(out1cR) $&v(out1dL) $&v(out1dR) $&v(out1eL) $&v(out1eR) $&v(out1fL) $&v(out1fR) $&v(out1gL) $&v(out1gR) $&v(out1hL) $&v(out1hR) $&v(out1iL) $&v(out1iR) $&v(out1jL) $&v(out1jR) $&v(out1kL) $&v(out1kR) $&v(out1lL) $&v(out1lR) $&v(out2mainL) $&v(out2mainR) $&v(out2aL) $&v(out2aR) $&v(out2bL) $&v(out2bR) $&v(out2cL) $&v(out2cR) $&v(out2dL) $&v(out2dR) $&v(out2eL) $&v(out2eR) $&v(out2fL) $&v(out2fR) $&v(out2gL) $&v(out2gR) $&v(out2hL) $&v(out2hR) $&v(out2iL) $&v(out2iR) $&v(out2jL) $&v(out2jR) $&v(out2kL) $&v(out2kR) $&v(out2lL) $&v(out2lR) >> grid-unity.txt
+destroy all
+alter V3R=0
+alter V4L=1
+op
+echo 4L $&v(out1mainL) $&v(out1mainR) $&v(out1aL) $&v(out1aR) $&v(out1bL) $&v(out1bR) $&v(out1cL) $&v(out1cR) $&v(out1dL) $&v(out1dR) $&v(out1eL) $&v(out1eR) $&v(out1fL) $&v(out1fR) $&v(out1gL) $&v(out1gR) $&v(out1hL) $&v(out1hR) $&v(out1iL) $&v(out1iR) $&v(out1jL) $&v(out1jR) $&v(out1kL) $&v(out1kR) $&v(out1lL) $&v(out1lR) $&v(out2mainL) $&v(out2mainR) $&v(out2aL) $&v(out2aR) $&v(out2bL) $&v(out2bR) $&v(out2cL) $&v(out2cR) $&v(out2dL) $&v(out2dR) $&v(out2eL) $&v(out2eR) $&v(out2fL) $&v(out2fR) $&v(out2gL) $&v(out2gR) $&v(out2hL) $&v(out2hR) $&v(out2iL) $&v(out2iR) $&v(out2jL) $&v(out2jR) $&v(out2kL) $&v(out2kR) $&v(out2lL) $&v(out2lR) >> grid-unity.txt
+destroy all
+alter V4L=0
+alter V4R=1
+op
+echo 4R $&v(out1mainL) $&v(out1mainR) $&v(out1aL) $&v(out1aR) $&v(out1bL) $&v(out1bR) $&v(out1cL) $&v(out1cR) $&v(out1dL) $&v(out1dR) $&v(out1eL) $&v(out1eR) $&v(out1fL) $&v(out1fR) $&v(out1gL) $&v(out1gR) $&v(out1hL) $&v(out1hR) $&v(out1iL) $&v(out1iR) $&v(out1jL) $&v(out1jR) $&v(out1kL) $&v(out1kR) $&v(out1lL) $&v(out1lR) $&v(out2mainL) $&v(out2mainR) $&v(out2aL) $&v(out2aR) $&v(out2bL) $&v(out2bR) $&v(out2cL) $&v(out2cR) $&v(out2dL) $&v(out2dR) $&v(out2eL) $&v(out2eR) $&v(out2fL) $&v(out2fR) $&v(out2gL) $&v(out2gR) $&v(out2hL) $&v(out2hR) $&v(out2iL) $&v(out2iR) $&v(out2jL) $&v(out2jR) $&v(out2kL) $&v(out2kR) $&v(out2lL) $&v(out2lR) >> grid-unity.txt
+destroy all
+alter V4R=0
+alter V5L=1
+op
+echo 5L $&v(out1mainL) $&v(out1mainR) $&v(out1aL) $&v(out1aR) $&v(out1bL) $&v(out1bR) $&v(out1cL) $&v(out1cR) $&v(out1dL) $&v(out1dR) $&v(out1eL) $&v(out1eR) $&v(out1fL) $&v(out1fR) $&v(out1gL) $&v(out1gR) $&v(out1hL) $&v(out1hR) $&v(out1iL) $&v(out1iR) $&v(out1jL) $&v(out1jR) $&v(out1kL) $&v(out1kR) $&v(out1lL) $&v(out1lR) $&v(out2mainL) $&v(out2mainR) $&v(out2aL) $&v(out2aR) $&v(out2bL) $&v(out2bR) $&v(out2cL) $&v(out2cR) $&v(out2dL) $&v(out2dR) $&v(out2eL) $&v(out2eR) $&v(out2fL) $&v(out2fR) $&v(out2gL) $&v(out2gR) $&v(out2hL) $&v(out2hR) $&v(out2iL) $&v(out2iR) $&v(out2jL) $&v(out2jR) $&v(out2kL) $&v(out2kR) $&v(out2lL) $&v(out2lR) >> grid-unity.txt
+destroy all
+alter V5L=0
+alter V5R=1
+op
+echo 5R $&v(out1mainL) $&v(out1mainR) $&v(out1aL) $&v(out1aR) $&v(out1bL) $&v(out1bR) $&v(out1cL) $&v(out1cR) $&v(out1dL) $&v(out1dR) $&v(out1eL) $&v(out1eR) $&v(out1fL) $&v(out1fR) $&v(out1gL) $&v(out1gR) $&v(out1hL) $&v(out1hR) $&v(out1iL) $&v(out1iR) $&v(out1jL) $&v(out1jR) $&v(out1kL) $&v(out1kR) $&v(out1lL) $&v(out1lR) $&v(out2mainL) $&v(out2mainR) $&v(out2aL) $&v(out2aR) $&v(out2bL) $&v(out2bR) $&v(out2cL) $&v(out2cR) $&v(out2dL) $&v(out2dR) $&v(out2eL) $&v(out2eR) $&v(out2fL) $&v(out2fR) $&v(out2gL) $&v(out2gR) $&v(out2hL) $&v(out2hR) $&v(out2iL) $&v(out2iR) $&v(out2jL) $&v(out2jR) $&v(out2kL) $&v(out2kR) $&v(out2lL) $&v(out2lR) >> grid-unity.txt
+destroy all
+alter V5R=0
+alter V6L=1
+op
+echo 6L $&v(out1mainL) $&v(out1mainR) $&v(out1aL) $&v(out1aR) $&v(out1bL) $&v(out1bR) $&v(out1cL) $&v(out1cR) $&v(out1dL) $&v(out1dR) $&v(out1eL) $&v(out1eR) $&v(out1fL) $&v(out1fR) $&v(out1gL) $&v(out1gR) $&v(out1hL) $&v(out1hR) $&v(out1iL) $&v(out1iR) $&v(out1jL) $&v(out1jR) $&v(out1kL) $&v(out1kR) $&v(out1lL) $&v(out1lR) $&v(out2mainL) $&v(out2mainR) $&v(out2aL) $&v(out2aR) $&v(out2bL) $&v(out2bR) $&v(out2cL) $&v(out2cR) $&v(out2dL) $&v(out2dR) $&v(out2eL) $&v(out2eR) $&v(out2fL) $&v(out2fR) $&v(out2gL) $&v(out2gR) $&v(out2hL) $&v(out2hR) $&v(out2iL) $&v(out2iR) $&v(out2jL) $&v(out2jR) $&v(out2kL) $&v(out2kR) $&v(out2lL) $&v(out2lR) >> grid-unity.txt
+destroy all
+alter V6L=0
+alter V6R=1
+op
+echo 6R $&v(out1mainL) $&v(out1mainR) $&v(out1aL) $&v(out1aR) $&v(out1bL) $&v(out1bR) $&v(out1cL) $&v(out1cR) $&v(out1dL) $&v(out1dR) $&v(out1eL) $&v(out1eR) $&v(out1fL) $&v(out1fR) $&v(out1gL) $&v(out1gR) $&v(out1hL) $&v(out1hR) $&v(out1iL) $&v(out1iR) $&v(out1jL) $&v(out1jR) $&v(out1kL) $&v(out1kR) $&v(out1lL) $&v(out1lR) $&v(out2mainL) $&v(out2mainR) $&v(out2aL) $&v(out2aR) $&v(out2bL) $&v(out2bR) $&v(out2cL) $&v(out2cR) $&v(out2dL) $&v(out2dR) $&v(out2eL) $&v(out2eR) $&v(out2fL) $&v(out2fR) $&v(out2gL) $&v(out2gR) $&v(out2hL) $&v(out2hR) $&v(out2iL) $&v(out2iR) $&v(out2jL) $&v(out2jR) $&v(out2kL) $&v(out2kR) $&v(out2lL) $&v(out2lR) >> grid-unity.txt
+destroy all
+alter V6R=0
+alter V7L=1
+op
+echo 7L $&v(out1mainL) $&v(out1mainR) $&v(out1aL) $&v(out1aR) $&v(out1bL) $&v(out1bR) $&v(out1cL) $&v(out1cR) $&v(out1dL) $&v(out1dR) $&v(out1eL) $&v(out1eR) $&v(out1fL) $&v(out1fR) $&v(out1gL) $&v(out1gR) $&v(out1hL) $&v(out1hR) $&v(out1iL) $&v(out1iR) $&v(out1jL) $&v(out1jR) $&v(out1kL) $&v(out1kR) $&v(out1lL) $&v(out1lR) $&v(out2mainL) $&v(out2mainR) $&v(out2aL) $&v(out2aR) $&v(out2bL) $&v(out2bR) $&v(out2cL) $&v(out2cR) $&v(out2dL) $&v(out2dR) $&v(out2eL) $&v(out2eR) $&v(out2fL) $&v(out2fR) $&v(out2gL) $&v(out2gR) $&v(out2hL) $&v(out2hR) $&v(out2iL) $&v(out2iR) $&v(out2jL) $&v(out2jR) $&v(out2kL) $&v(out2kR) $&v(out2lL) $&v(out2lR) >> grid-unity.txt
+destroy all
+alter V7L=0
+alter V7R=1
+op
+echo 7R $&v(out1mainL) $&v(out1mainR) $&v(out1aL) $&v(out1aR) $&v(out1bL) $&v(out1bR) $&v(out1cL) $&v(out1cR) $&v(out1dL) $&v(out1dR) $&v(out1eL) $&v(out1eR) $&v(out1fL) $&v(out1fR) $&v(out1gL) $&v(out1gR) $&v(out1hL) $&v(out1hR) $&v(out1iL) $&v(out1iR) $&v(out1jL) $&v(out1jR) $&v(out1kL) $&v(out1kR) $&v(out1lL) $&v(out1lR) $&v(out2mainL) $&v(out2mainR) $&v(out2aL) $&v(out2aR) $&v(out2bL) $&v(out2bR) $&v(out2cL) $&v(out2cR) $&v(out2dL) $&v(out2dR) $&v(out2eL) $&v(out2eR) $&v(out2fL) $&v(out2fR) $&v(out2gL) $&v(out2gR) $&v(out2hL) $&v(out2hR) $&v(out2iL) $&v(out2iR) $&v(out2jL) $&v(out2jR) $&v(out2kL) $&v(out2kR) $&v(out2lL) $&v(out2lR) >> grid-unity.txt
+destroy all
+alter V7R=0
+alter V8L=1
+op
+echo 8L $&v(out1mainL) $&v(out1mainR) $&v(out1aL) $&v(out1aR) $&v(out1bL) $&v(out1bR) $&v(out1cL) $&v(out1cR) $&v(out1dL) $&v(out1dR) $&v(out1eL) $&v(out1eR) $&v(out1fL) $&v(out1fR) $&v(out1gL) $&v(out1gR) $&v(out1hL) $&v(out1hR) $&v(out1iL) $&v(out1iR) $&v(out1jL) $&v(out1jR) $&v(out1kL) $&v(out1kR) $&v(out1lL) $&v(out1lR) $&v(out2mainL) $&v(out2mainR) $&v(out2aL) $&v(out2aR) $&v(out2bL) $&v(out2bR) $&v(out2cL) $&v(out2cR) $&v(out2dL) $&v(out2dR) $&v(out2eL) $&v(out2eR) $&v(out2fL) $&v(out2fR) $&v(out2gL) $&v(out2gR) $&v(out2hL) $&v(out2hR) $&v(out2iL) $&v(out2iR) $&v(out2jL) $&v(out2jR) $&v(out2kL) $&v(out2kR) $&v(out2lL) $&v(out2lR) >> grid-unity.txt
+destroy all
+alter V8L=0
+alter V8R=1
+op
+echo 8R $&v(out1mainL) $&v(out1mainR) $&v(out1aL) $&v(out1aR) $&v(out1bL) $&v(out1bR) $&v(out1cL) $&v(out1cR) $&v(out1dL) $&v(out1dR) $&v(out1eL) $&v(out1eR) $&v(out1fL) $&v(out1fR) $&v(out1gL) $&v(out1gR) $&v(out1hL) $&v(out1hR) $&v(out1iL) $&v(out1iR) $&v(out1jL) $&v(out1jR) $&v(out1kL) $&v(out1kR) $&v(out1lL) $&v(out1lR) $&v(out2mainL) $&v(out2mainR) $&v(out2aL) $&v(out2aR) $&v(out2bL) $&v(out2bR) $&v(out2cL) $&v(out2cR) $&v(out2dL) $&v(out2dR) $&v(out2eL) $&v(out2eR) $&v(out2fL) $&v(out2fR) $&v(out2gL) $&v(out2gR) $&v(out2hL) $&v(out2hR) $&v(out2iL) $&v(out2iR) $&v(out2jL) $&v(out2jR) $&v(out2kL) $&v(out2kR) $&v(out2lL) $&v(out2lR) >> grid-unity.txt
+destroy all
+alter V8R=0
+alter V9L=1
+op
+echo 9L $&v(out1mainL) $&v(out1mainR) $&v(out1aL) $&v(out1aR) $&v(out1bL) $&v(out1bR) $&v(out1cL) $&v(out1cR) $&v(out1dL) $&v(out1dR) $&v(out1eL) $&v(out1eR) $&v(out1fL) $&v(out1fR) $&v(out1gL) $&v(out1gR) $&v(out1hL) $&v(out1hR) $&v(out1iL) $&v(out1iR) $&v(out1jL) $&v(out1jR) $&v(out1kL) $&v(out1kR) $&v(out1lL) $&v(out1lR) $&v(out2mainL) $&v(out2mainR) $&v(out2aL) $&v(out2aR) $&v(out2bL) $&v(out2bR) $&v(out2cL) $&v(out2cR) $&v(out2dL) $&v(out2dR) $&v(out2eL) $&v(out2eR) $&v(out2fL) $&v(out2fR) $&v(out2gL) $&v(out2gR) $&v(out2hL) $&v(out2hR) $&v(out2iL) $&v(out2iR) $&v(out2jL) $&v(out2jR) $&v(out2kL) $&v(out2kR) $&v(out2lL) $&v(out2lR) >> grid-unity.txt
+destroy all
+alter V9L=0
+alter V9R=1
+op
+echo 9R $&v(out1mainL) $&v(out1mainR) $&v(out1aL) $&v(out1aR) $&v(out1bL) $&v(out1bR) $&v(out1cL) $&v(out1cR) $&v(out1dL) $&v(out1dR) $&v(out1eL) $&v(out1eR) $&v(out1fL) $&v(out1fR) $&v(out1gL) $&v(out1gR) $&v(out1hL) $&v(out1hR) $&v(out1iL) $&v(out1iR) $&v(out1jL) $&v(out1jR) $&v(out1kL) $&v(out1kR) $&v(out1lL) $&v(out1lR) $&v(out2mainL) $&v(out2mainR) $&v(out2aL) $&v(out2aR) $&v(out2bL) $&v(out2bR) $&v(out2cL) $&v(out2cR) $&v(out2dL) $&v(out2dR) $&v(out2eL) $&v(out2eR) $&v(out2fL) $&v(out2fR) $&v(out2gL) $&v(out2gR) $&v(out2hL) $&v(out2hR) $&v(out2iL) $&v(out2iR) $&v(out2jL) $&v(out2jR) $&v(out2kL) $&v(out2kR) $&v(out2lL) $&v(out2lR) >> grid-unity.txt
+destroy all
+alter V9R=0
+alter V10L=1
+op
+echo 10L $&v(out1mainL) $&v(out1mainR) $&v(out1aL) $&v(out1aR) $&v(out1bL) $&v(out1bR) $&v(out1cL) $&v(out1cR) $&v(out1dL) $&v(out1dR) $&v(out1eL) $&v(out1eR) $&v(out1fL) $&v(out1fR) $&v(out1gL) $&v(out1gR) $&v(out1hL) $&v(out1hR) $&v(out1iL) $&v(out1iR) $&v(out1jL) $&v(out1jR) $&v(out1kL) $&v(out1kR) $&v(out1lL) $&v(out1lR) $&v(out2mainL) $&v(out2mainR) $&v(out2aL) $&v(out2aR) $&v(out2bL) $&v(out2bR) $&v(out2cL) $&v(out2cR) $&v(out2dL) $&v(out2dR) $&v(out2eL) $&v(out2eR) $&v(out2fL) $&v(out2fR) $&v(out2gL) $&v(out2gR) $&v(out2hL) $&v(out2hR) $&v(out2iL) $&v(out2iR) $&v(out2jL) $&v(out2jR) $&v(out2kL) $&v(out2kR) $&v(out2lL) $&v(out2lR) >> grid-unity.txt
+destroy all
+alter V10L=0
+alter V10R=1
+op
+echo 10R $&v(out1mainL) $&v(out1mainR) $&v(out1aL) $&v(out1aR) $&v(out1bL) $&v(out1bR) $&v(out1cL) $&v(out1cR) $&v(out1dL) $&v(out1dR) $&v(out1eL) $&v(out1eR) $&v(out1fL) $&v(out1fR) $&v(out1gL) $&v(out1gR) $&v(out1hL) $&v(out1hR) $&v(out1iL) $&v(out1iR) $&v(out1jL) $&v(out1jR) $&v(out1kL) $&v(out1kR) $&v(out1lL) $&v(out1lR) $&v(out2mainL) $&v(out2mainR) $&v(out2aL) $&v(out2aR) $&v(out2bL) $&v(out2bR) $&v(out2cL) $&v(out2cR) $&v(out2dL) $&v(out2dR) $&v(out2eL) $&v(out2eR) $&v(out2fL) $&v(out2fR) $&v(out2gL) $&v(out2gR) $&v(out2hL) $&v(out2hR) $&v(out2iL) $&v(out2iR) $&v(out2jL) $&v(out2jR) $&v(out2kL) $&v(out2kR) $&v(out2lL) $&v(out2lR) >> grid-unity.txt
+destroy all
+alter V10R=0
+alter V11L=1
+op
+echo 11L $&v(out1mainL) $&v(out1mainR) $&v(out1aL) $&v(out1aR) $&v(out1bL) $&v(out1bR) $&v(out1cL) $&v(out1cR) $&v(out1dL) $&v(out1dR) $&v(out1eL) $&v(out1eR) $&v(out1fL) $&v(out1fR) $&v(out1gL) $&v(out1gR) $&v(out1hL) $&v(out1hR) $&v(out1iL) $&v(out1iR) $&v(out1jL) $&v(out1jR) $&v(out1kL) $&v(out1kR) $&v(out1lL) $&v(out1lR) $&v(out2mainL) $&v(out2mainR) $&v(out2aL) $&v(out2aR) $&v(out2bL) $&v(out2bR) $&v(out2cL) $&v(out2cR) $&v(out2dL) $&v(out2dR) $&v(out2eL) $&v(out2eR) $&v(out2fL) $&v(out2fR) $&v(out2gL) $&v(out2gR) $&v(out2hL) $&v(out2hR) $&v(out2iL) $&v(out2iR) $&v(out2jL) $&v(out2jR) $&v(out2kL) $&v(out2kR) $&v(out2lL) $&v(out2lR) >> grid-unity.txt
+destroy all
+alter V11L=0
+alter V11R=1
+op
+echo 11R $&v(out1mainL) $&v(out1mainR) $&v(out1aL) $&v(out1aR) $&v(out1bL) $&v(out1bR) $&v(out1cL) $&v(out1cR) $&v(out1dL) $&v(out1dR) $&v(out1eL) $&v(out1eR) $&v(out1fL) $&v(out1fR) $&v(out1gL) $&v(out1gR) $&v(out1hL) $&v(out1hR) $&v(out1iL) $&v(out1iR) $&v(out1jL) $&v(out1jR) $&v(out1kL) $&v(out1kR) $&v(out1lL) $&v(out1lR) $&v(out2mainL) $&v(out2mainR) $&v(out2aL) $&v(out2aR) $&v(out2bL) $&v(out2bR) $&v(out2cL) $&v(out2cR) $&v(out2dL) $&v(out2dR) $&v(out2eL) $&v(out2eR) $&v(out2fL) $&v(out2fR) $&v(out2gL) $&v(out2gR) $&v(out2hL) $&v(out2hR) $&v(out2iL) $&v(out2iR) $&v(out2jL) $&v(out2jR) $&v(out2kL) $&v(out2kR) $&v(out2lL) $&v(out2lR) >> grid-unity.txt
+destroy all
+alter V11R=0
+alter V12L=1
+op
+echo 12L $&v(out1mainL) $&v(out1mainR) $&v(out1aL) $&v(out1aR) $&v(out1bL) $&v(out1bR) $&v(out1cL) $&v(out1cR) $&v(out1dL) $&v(out1dR) $&v(out1eL) $&v(out1eR) $&v(out1fL) $&v(out1fR) $&v(out1gL) $&v(out1gR) $&v(out1hL) $&v(out1hR) $&v(out1iL) $&v(out1iR) $&v(out1jL) $&v(out1jR) $&v(out1kL) $&v(out1kR) $&v(out1lL) $&v(out1lR) $&v(out2mainL) $&v(out2mainR) $&v(out2aL) $&v(out2aR) $&v(out2bL) $&v(out2bR) $&v(out2cL) $&v(out2cR) $&v(out2dL) $&v(out2dR) $&v(out2eL) $&v(out2eR) $&v(out2fL) $&v(out2fR) $&v(out2gL) $&v(out2gR) $&v(out2hL) $&v(out2hR) $&v(out2iL) $&v(out2iR) $&v(out2jL) $&v(out2jR) $&v(out2kL) $&v(out2kR) $&v(out2lL) $&v(out2lR) >> grid-unity.txt
+destroy all
+alter V12L=0
+alter V12R=1
+op
+echo 12R $&v(out1mainL) $&v(out1mainR) $&v(out1aL) $&v(out1aR) $&v(out1bL) $&v(out1bR) $&v(out1cL) $&v(out1cR) $&v(out1dL) $&v(out1dR) $&v(out1eL) $&v(out1eR) $&v(out1fL) $&v(out1fR) $&v(out1gL) $&v(out1gR) $&v(out1hL) $&v(out1hR) $&v(out1iL) $&v(out1iR) $&v(out1jL) $&v(out1jR) $&v(out1kL) $&v(out1kR) $&v(out1lL) $&v(out1lR) $&v(out2mainL) $&v(out2mainR) $&v(out2aL) $&v(out2aR) $&v(out2bL) $&v(out2bR) $&v(out2cL) $&v(out2cR) $&v(out2dL) $&v(out2dR) $&v(out2eL) $&v(out2eR) $&v(out2fL) $&v(out2fR) $&v(out2gL) $&v(out2gR) $&v(out2hL) $&v(out2hR) $&v(out2iL) $&v(out2iR) $&v(out2jL) $&v(out2jR) $&v(out2kL) $&v(out2kR) $&v(out2lL) $&v(out2lR) >> grid-unity.txt
+destroy all
+alter V12R=0
+alter V1L=5
+alter V1R=5
+alter V2L=5
+alter V2R=5
+alter V3L=5
+alter V3R=5
+alter V4L=5
+alter V4R=5
+alter V5L=5
+alter V5R=5
+alter V6L=5
+alter V6R=5
+alter V7L=5
+alter V7R=5
+alter V8L=5
+alter V8R=5
+alter V9L=5
+alter V9R=5
+alter V10L=5
+alter V10R=5
+alter V11L=5
+alter V11R=5
+alter V12L=5
+alter V12R=5
+op
+echo peak $&v(out1mainL) $&v(out1mainR) $&v(out1aL) $&v(out1aR) $&v(out1bL) $&v(out1bR) $&v(out1cL) $&v(out1cR) $&v(out1dL) $&v(out1dR) $&v(out1eL) $&v(out1eR) $&v(out1fL) $&v(out1fR) $&v(out1gL) $&v(out1gR) $&v(out1hL) $&v(out1hR) $&v(out1iL) $&v(out1iR) $&v(out1jL) $&v(out1jR) $&v(out1kL) $&v(out1kR) $&v(out1lL) $&v(out1lR) $&v(out2mainL) $&v(out2mainR) $&v(out2aL) $&v(out2aR) $&v(out2bL) $&v(out2bR) $&v(out2cL) $&v(out2cR) $&v(out2dL) $&v(out2dR) $&v(out2eL) $&v(out2eR) $&v(out2fL) $&v(out2fR) $&v(out2gL) $&v(out2gR) $&v(out2hL) $&v(out2hR) $&v(out2iL) $&v(out2iR) $&v(out2jL) $&v(out2jR) $&v(out2kL) $&v(out2kR) $&v(out2lL) $&v(out2lR) >> grid-unity.txt
+destroy all
+quit
+.endc
+.end
