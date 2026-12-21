@@ -13,6 +13,9 @@ SLUGS=[m['id'] for m in json.loads((ROOT/'collection.json').read_text())['module
 
 def note(p):
     k,v=p['kind'],p['value']
+    if k=='R' and p.get('power_rating_w'):
+        return ('1%, 0805, '+str(p['power_rating_w'])+' W. Vishay '+p['manufacturer_part_number']+
+                '; output series resistor. Retain the higher rating when substituting; check thermal derating.')
     if k=='LOGIC':return 'TI '+v+'; exact package in Footprint column. 4000B CMOS on protected +12 V; do not substitute 74HC logic. Pin 1 and package width matter.'
     if k=='VACTROL':return 'Advanced Photonix NSL-32, LED pads 1 anode / 2 cathode; LDR 3/4. Form leads to Luna_NSL-32 footprint (3.81 mm LED pitch versus nominal 3.30 mm). Verify actual part and slew range; 470n may need reducing to 100n as NLC describes.'
     if k=='R':return '1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M.'
@@ -122,11 +125,13 @@ def collection(refresh=None):
                 if 'Thonkiconn' in fp:value='PJ301M-12'
                 if 'Alpha_RD901F' in fp and value.startswith('B100k'):value='B100k'
                 if fp=='Arcore:D_MiniMELF_AssemblyOnly':fp='Diode_SMD:D_MiniMELF'
-                key=(value,fp);g=grouped[key];g['qty']+=int(r['Quantity']);g['modules'][slug]+=int(r['Quantity'])
+                # Different assembly requirements, such as output resistor
+                # power ratings, must stay separate in the shopping list.
+                key=(value,fp,r['Notes']);g=grouped[key];g['qty']+=int(r['Quantity']);g['modules'][slug]+=int(r['Quantity'])
                 if r['Notes']:g['notes'].add(r['Notes'])
     with (ROOT/'collection-bom.csv').open('w',newline='') as f:
         w=csv.writer(f);w.writerow(['Value','Footprint','Total quantity','Modules','Notes'])
-        for (value,fp),g in sorted(grouped.items()):w.writerow([value,fp,g['qty'],'; '.join(m+':'+str(q) for m,q in g['modules'].items()),' | '.join(sorted(g['notes']))])
+        for (value,fp,_),g in sorted(grouped.items()):w.writerow([value,fp,g['qty'],'; '.join(m+':'+str(q) for m,q in g['modules'].items()),' | '.join(sorted(g['notes']))])
     print('BOMs, fit sheets, collection preview and combined BOM written.')
 
 if __name__=='__main__':collection(set(sys.argv[1:]) if len(sys.argv)>1 else None)

@@ -1,0 +1,136 @@
+{
+  "method": "Shortest-resistance trace graph, 35 um copper, resistivity 1.724e-5 ohm mm; actual IC supply pins from native power_in types.",
+  "limitations": "Ideal pads and vias; excludes connector, diode, ground return, temperature and loaded-driver behavior. Not a power-integrity simulation.",
+  "hardware_verified": false,
+  "modules": {
+    "beat-freqs": {
+      "board_sha256": "865d29871032eda5f9b2e2e6251f90a3b706febd36fbee90cfa5f3ebf91c8d82",
+      "rails": {
+        "+12V": {
+          "source": "D901.1",
+          "trace_length_mm_by_width": {
+            "0.3": 10.653,
+            "0.4": 1.266,
+            "0.5": 264.987
+          },
+          "ic_supply_trace_resistance_ohms": {
+            "U1.8": 0.107237,
+            "U4.16": 0.049133,
+            "U3.16": 0.106877,
+            "U5.16": 0.096946,
+            "U2.14": 0.071881
+          },
+          "maximum_to_ic_ohms": 0.107237,
+          "excluded_rail_connected_non_supply_pins": {
+            "U3.11": 0.110734,
+            "U2.1": 0.075097,
+            "U2.9": 0.075017
+          }
+        },
+        "-12V": {
+          "source": "D902.2",
+          "trace_length_mm_by_width": {
+            "0.3": 1.951,
+            "0.5": 131.218
+          },
+          "ic_supply_trace_resistance_ohms": {
+            "U1.4": 0.122868
+          },
+          "maximum_to_ic_ohms": 0.122868,
+          "excluded_rail_connected_non_supply_pins": {}
+        }
+      }
+    },
+    "bindubba": {
+      "board_sha256": "eae0fdb25a6a63976c5144592d185cef99e93f3c71ddc82e09a905b5aaeacabe",
+      "rails": {
+        "+12V": {
+          "source": "D901.1",
+          "trace_length_mm_by_width": {
+            "0.3": 30.317,
+            "0.5": 379.873
+          },
+          "ic_supply_trace_resistance_ohms": {
+            "U10.16": 0.110756,
+            "U6.8": 0.055089,
+            "U17.14": 0.127741,
+            "U15.14": 0.069885,
+            "U4.8": 0.080676,
+            "U12.16": 0.076951,
+            "U2.8": 0.138579,
+            "U16.14": 0.111219,
+            "U1.8": 0.141899,
+            "U11.16": 0.138778,
+            "U13.16": 0.058286,
+            "U5.8": 0.046173,
+            "U3.8": 0.135776,
+            "U14.14": 0.03347
+          },
+          "maximum_to_ic_ohms": 0.141899,
+          "excluded_rail_connected_non_supply_pins": {
+            "U10.9": 0.129615,
+            "U12.3": 0.081845,
+            "U11.9": 0.106632,
+            "U13.3": 0.063159,
+            "U13.13": 0.059478
+          }
+        },
+        "-12V": {
+          "source": "D902.2",
+          "trace_length_mm_by_width": {
+            "0.3": 12.763,
+            "0.5": 259.742
+          },
+          "ic_supply_trace_resistance_ohms": {
+            "U6.4": 0.024052,
+            "U4.4": 0.103805,
+            "U2.4": 0.187073,
+            "U1.4": 0.173319,
+            "U5.4": 0.032267,
+            "U3.4": 0.201656
+          },
+          "maximum_to_ic_ohms": 0.201656,
+          "excluded_rail_connected_non_supply_pins": {}
+        }
+      }
+    },
+    "divide-and-conquer": {
+      "board_sha256": "933afefc2dd6279f4602636ceaca100db4998b621edf8b8cc389356bcf8551f3",
+      "rails": {
+        "+12V": {
+          "source": "D901.1",
+          "trace_length_mm_by_width": {
+            "0.3": 21.414,
+            "0.5": 237.408
+          },
+          "ic_supply_trace_resistance_ohms": {
+            "U1.8": 0.102078,
+            "U4.14": 0.077528,
+            "U8.14": 0.13944,
+            "U2.8": 0.033047,
+            "U5.14": 0.091037,
+            "U9.14": 0.141692,
+            "U7.14": 0.121229,
+            "U6.14": 0.111238,
+            "U3.14": 0.033231
+          },
+          "maximum_to_ic_ohms": 0.141692,
+          "excluded_rail_connected_non_supply_pins": {}
+        },
+        "-12V": {
+          "source": "D902.2",
+          "trace_length_mm_by_width": {
+            "0.3": 4.919,
+            "0.5": 65.073
+          },
+          "ic_supply_trace_resistance_ohms": {
+            "U1.4": 0.043817,
+            "U2.4": 0.014907
+          },
+          "maximum_to_ic_ohms": 0.043817,
+          "excluded_rail_connected_non_supply_pins": {}
+        }
+      }
+    }
+  }
+}

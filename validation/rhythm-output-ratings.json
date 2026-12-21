@@ -1,0 +1,385 @@
+{
+  "rail_envelope_v": 12.6,
+  "resistor_tolerance_fraction": 0.01,
+  "method": "V^2 / (R * (1 - tolerance)); ignores beneficial driver and protection drops.",
+  "limits": "Ground shorts only; resistor thermal derating and real driver/board temperature require bench checks.",
+  "hardware_verified": false,
+  "higher_rated_parts": 35,
+  "modules": {
+    "beat-freqs": {
+      "native_netlist_sha256": "4f2bd0a0fc244a3cb715f1178fd3ed49909838eaa305780dcdad2885cc0a815c",
+      "bom_sha256": "06b8e0e9843f557302471e2b249341023378ec2d3023ef90f57c2bbaacaebfb4",
+      "outputs": [
+        {
+          "jack": "J101",
+          "series_resistor": "R103",
+          "resistance_ohms": 2200,
+          "short_to_ground_bound_w": 0.072893,
+          "specified_rating_w": 0.125
+        },
+        {
+          "jack": "J102",
+          "series_resistor": "R106",
+          "resistance_ohms": 2200,
+          "short_to_ground_bound_w": 0.072893,
+          "specified_rating_w": 0.125
+        },
+        {
+          "jack": "J103",
+          "series_resistor": "R109",
+          "resistance_ohms": 2200,
+          "short_to_ground_bound_w": 0.072893,
+          "specified_rating_w": 0.125
+        },
+        {
+          "jack": "J104",
+          "series_resistor": "R112",
+          "resistance_ohms": 2200,
+          "short_to_ground_bound_w": 0.072893,
+          "specified_rating_w": 0.125
+        },
+        {
+          "jack": "J105",
+          "series_resistor": "R115",
+          "resistance_ohms": 2200,
+          "short_to_ground_bound_w": 0.072893,
+          "specified_rating_w": 0.125
+        },
+        {
+          "jack": "J106",
+          "series_resistor": "R118",
+          "resistance_ohms": 2200,
+          "short_to_ground_bound_w": 0.072893,
+          "specified_rating_w": 0.125
+        },
+        {
+          "jack": "J107",
+          "series_resistor": "R121",
+          "resistance_ohms": 2200,
+          "short_to_ground_bound_w": 0.072893,
+          "specified_rating_w": 0.125
+        },
+        {
+          "jack": "J108",
+          "series_resistor": "R124",
+          "resistance_ohms": 2200,
+          "short_to_ground_bound_w": 0.072893,
+          "specified_rating_w": 0.125
+        },
+        {
+          "jack": "J109",
+          "series_resistor": "R127",
+          "resistance_ohms": 2200,
+          "short_to_ground_bound_w": 0.072893,
+          "specified_rating_w": 0.125
+        },
+        {
+          "jack": "J110",
+          "series_resistor": "R130",
+          "resistance_ohms": 2200,
+          "short_to_ground_bound_w": 0.072893,
+          "specified_rating_w": 0.125
+        },
+        {
+          "jack": "J111",
+          "series_resistor": "R133",
+          "resistance_ohms": 2200,
+          "short_to_ground_bound_w": 0.072893,
+          "specified_rating_w": 0.125
+        },
+        {
+          "jack": "J112",
+          "series_resistor": "R136",
+          "resistance_ohms": 2200,
+          "short_to_ground_bound_w": 0.072893,
+          "specified_rating_w": 0.125
+        },
+        {
+          "jack": "J113",
+          "series_resistor": "R139",
+          "resistance_ohms": 2200,
+          "short_to_ground_bound_w": 0.072893,
+          "specified_rating_w": 0.125
+        },
+        {
+          "jack": "J114",
+          "series_resistor": "R142",
+          "resistance_ohms": 2200,
+          "short_to_ground_bound_w": 0.072893,
+          "specified_rating_w": 0.125
+        },
+        {
+          "jack": "J115",
+          "series_resistor": "R145",
+          "resistance_ohms": 2200,
+          "short_to_ground_bound_w": 0.072893,
+          "specified_rating_w": 0.125
+        },
+        {
+          "jack": "J116",
+          "series_resistor": "R148",
+          "resistance_ohms": 2200,
+          "short_to_ground_bound_w": 0.072893,
+          "specified_rating_w": 0.125
+        }
+      ]
+    },
+    "bindubba": {
+      "native_netlist_sha256": "e151fd8aa7a219f86b1d82b17194494ac005cb623e9f195069fd7abf886899b3",
+      "bom_sha256": "1314ec8191a17594bbabdc5abf9dc404ceb63effaeef68e20210a2bfbf7f7c3a",
+      "outputs": [
+        {
+          "jack": "J101",
+          "series_resistor": "R103",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J102",
+          "series_resistor": "R106",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J103",
+          "series_resistor": "R109",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J104",
+          "series_resistor": "R112",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J105",
+          "series_resistor": "R115",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J106",
+          "series_resistor": "R118",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J107",
+          "series_resistor": "R121",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J108",
+          "series_resistor": "R124",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J109",
+          "series_resistor": "R127",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J110",
+          "series_resistor": "R130",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J111",
+          "series_resistor": "R133",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J112",
+          "series_resistor": "R136",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J113",
+          "series_resistor": "R139",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J114",
+          "series_resistor": "R142",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J115",
+          "series_resistor": "R145",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J116",
+          "series_resistor": "R148",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J21",
+          "series_resistor": "R301",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J22",
+          "series_resistor": "R302",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J23",
+          "series_resistor": "R303",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J24",
+          "series_resistor": "R321",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J25",
+          "series_resistor": "R331",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        }
+      ]
+    },
+    "divide-and-conquer": {
+      "native_netlist_sha256": "28f6e610e8fd8c12c514d99a22e845a3b28df6595ccd3b6f072bc82f07f1299c",
+      "bom_sha256": "4e682a99b61d2a7c5c6ea0847de0991233196fc3b27faf6de25c6111c64bb611",
+      "outputs": [
+        {
+          "jack": "J101",
+          "series_resistor": "R103",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J102",
+          "series_resistor": "R106",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J103",
+          "series_resistor": "R109",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J104",
+          "series_resistor": "R112",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J105",
+          "series_resistor": "R115",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J106",
+          "series_resistor": "R118",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J107",
+          "series_resistor": "R121",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J108",
+          "series_resistor": "R124",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J109",
+          "series_resistor": "R127",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J110",
+          "series_resistor": "R130",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J111",
+          "series_resistor": "R133",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J112",
+          "series_resistor": "R136",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J113",
+          "series_resistor": "R139",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        },
+        {
+          "jack": "J114",
+          "series_resistor": "R142",
+          "resistance_ohms": 1000,
+          "short_to_ground_bound_w": 0.160364,
+          "specified_rating_w": 0.5
+        }
+      ]
+    }
+  }
+}

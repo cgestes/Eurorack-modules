@@ -1,0 +1,438 @@
+{
+  "capture": {
+    "beat-freqs": {
+      "native_netlist_sha256": "4f2bd0a0fc244a3cb715f1178fd3ed49909838eaa305780dcdad2885cc0a815c",
+      "connected_pins_checked": 344,
+      "components": 130
+    },
+    "bindubba": {
+      "native_netlist_sha256": "e151fd8aa7a219f86b1d82b17194494ac005cb623e9f195069fd7abf886899b3",
+      "connected_pins_checked": 682,
+      "components": 244
+    },
+    "divide-and-conquer": {
+      "native_netlist_sha256": "28f6e610e8fd8c12c514d99a22e845a3b28df6595ccd3b6f072bc82f07f1299c",
+      "connected_pins_checked": 359,
+      "components": 121
+    }
+  },
+  "static_function_checks": {
+    "beat-freqs": {
+      "counter_states_checked": 16,
+      "source_decoder_pin_map_matches": true,
+      "unused_preset_inputs_held_low": true
+    },
+    "bindubba": {
+      "row_column_states_checked": 16,
+      "one_correct_gate_per_step": true,
+      "source_asymmetric_preset_map_matches": true
+    },
+    "divide-and-conquer": {
+      "binary_chain_pin_mapping_matches_div2_through_div256": true,
+      "three_input_normals_verified": true,
+      "unused_flip_flop_inputs_held_low": true
+    }
+  },
+  "divider_simulation": {
+    "native_netlist_sha256": "28f6e610e8fd8c12c514d99a22e845a3b28df6595ccd3b6f072bc82f07f1299c",
+    "odd_dividers": [
+      {
+        "clock": "IN3_CLK",
+        "all_local_initial_states_tested": 4,
+        "states": [
+          {
+            "initial_bits": [
+              0,
+              0
+            ],
+            "outputs": {
+              "DIV1_5": {
+                "mean_division": 1.5,
+                "minimum_period_ticks": 3000,
+                "maximum_period_ticks": 3000
+              },
+              "DIV3": {
+                "mean_division": 3.0,
+                "minimum_period_ticks": 6000,
+                "maximum_period_ticks": 6000
+              }
+            }
+          },
+          {
+            "initial_bits": [
+              0,
+              1
+            ],
+            "outputs": {
+              "DIV1_5": {
+                "mean_division": 1.5,
+                "minimum_period_ticks": 3000,
+                "maximum_period_ticks": 3000
+              },
+              "DIV3": {
+                "mean_division": 3.0,
+                "minimum_period_ticks": 6000,
+                "maximum_period_ticks": 6000
+              }
+            }
+          },
+          {
+            "initial_bits": [
+              1,
+              0
+            ],
+            "outputs": {
+              "DIV1_5": {
+                "mean_division": 1.5,
+                "minimum_period_ticks": 3000,
+                "maximum_period_ticks": 3000
+              },
+              "DIV3": {
+                "mean_division": 3.0,
+                "minimum_period_ticks": 6000,
+                "maximum_period_ticks": 6000
+              }
+            }
+          },
+          {
+            "initial_bits": [
+              1,
+              1
+            ],
+            "outputs": {
+              "DIV1_5": {
+                "mean_division": 1.5,
+                "minimum_period_ticks": 3000,
+                "maximum_period_ticks": 3000
+              },
+              "DIV3": {
+                "mean_division": 3.0,
+                "minimum_period_ticks": 6000,
+                "maximum_period_ticks": 6000
+              }
+            }
+          }
+        ]
+      },
+      {
+        "clock": "IN5_CLK",
+        "all_local_initial_states_tested": 8,
+        "states": [
+          {
+            "initial_bits": [
+              0,
+              0,
+              0
+            ],
+            "outputs": {
+              "DIV2_5": {
+                "mean_division": 2.5,
+                "minimum_period_ticks": 5000,
+                "maximum_period_ticks": 5000
+              },
+              "DIV5": {
+                "mean_division": 5.0,
+                "minimum_period_ticks": 10000,
+                "maximum_period_ticks": 10000
+              }
+            }
+          },
+          {
+            "initial_bits": [
+              0,
+              0,
+              1
+            ],
+            "outputs": {
+              "DIV2_5": {
+                "mean_division": 2.5,
+                "minimum_period_ticks": 5000,
+                "maximum_period_ticks": 5000
+              },
+              "DIV5": {
+                "mean_division": 5.0,
+                "minimum_period_ticks": 10000,
+                "maximum_period_ticks": 10000
+              }
+            }
+          },
+          {
+            "initial_bits": [
+              0,
+              1,
+              0
+            ],
+            "outputs": {
+              "DIV2_5": {
+                "mean_division": 2.5,
+                "minimum_period_ticks": 5000,
+                "maximum_period_ticks": 5000
+              },
+              "DIV5": {
+                "mean_division": 5.0,
+                "minimum_period_ticks": 10000,
+                "maximum_period_ticks": 10000
+              }
+            }
+          },
+          {
+            "initial_bits": [
+              0,
+              1,
+              1
+            ],
+            "outputs": {
+              "DIV2_5": {
+                "mean_division": 2.5,
+                "minimum_period_ticks": 5000,
+                "maximum_period_ticks": 5000
+              },
+              "DIV5": {
+                "mean_division": 5.0,
+                "minimum_period_ticks": 10000,
+                "maximum_period_ticks": 10000
+              }
+            }
+          },
+          {
+            "initial_bits": [
+              1,
+              0,
+              0
+            ],
+            "outputs": {
+              "DIV2_5": {
+                "mean_division": 2.5,
+                "minimum_period_ticks": 5000,
+                "maximum_period_ticks": 5000
+              },
+              "DIV5": {
+                "mean_division": 5.0,
+                "minimum_period_ticks": 10000,
+                "maximum_period_ticks": 10000
+              }
+            }
+          },
+          {
+            "initial_bits": [
+              1,
+              0,
+              1
+            ],
+            "outputs": {
+              "DIV2_5": {
+                "mean_division": 2.5,
+                "minimum_period_ticks": 5000,
+                "maximum_period_ticks": 5000
+              },
+              "DIV5": {
+                "mean_division": 5.0,
+                "minimum_period_ticks": 10000,
+                "maximum_period_ticks": 10000
+              }
+            }
+          },
+          {
+            "initial_bits": [
+              1,
+              1,
+              0
+            ],
+            "outputs": {
+              "DIV2_5": {
+                "mean_division": 2.5,
+                "minimum_period_ticks": 5000,
+                "maximum_period_ticks": 5000
+              },
+              "DIV5": {
+                "mean_division": 5.0,
+                "minimum_period_ticks": 10000,
+                "maximum_period_ticks": 10000
+              }
+            }
+          },
+          {
+            "initial_bits": [
+              1,
+              1,
+              1
+            ],
+            "outputs": {
+              "DIV2_5": {
+                "mean_division": 2.5,
+                "minimum_period_ticks": 5000,
+                "maximum_period_ticks": 5000
+              },
+              "DIV5": {
+                "mean_division": 5.0,
+                "minimum_period_ticks": 10000,
+                "maximum_period_ticks": 10000
+              }
+            }
+          }
+        ]
+      },
+      {
+        "clock": "IN7_CLK",
+        "all_local_initial_states_tested": 8,
+        "states": [
+          {
+            "initial_bits": [
+              0,
+              0,
+              0
+            ],
+            "outputs": {
+              "DIV3_5": {
+                "mean_division": 3.5,
+                "minimum_period_ticks": 7000,
+                "maximum_period_ticks": 7000
+              },
+              "DIV7": {
+                "mean_division": 7.0,
+                "minimum_period_ticks": 14000,
+                "maximum_period_ticks": 14000
+              }
+            }
+          },
+          {
+            "initial_bits": [
+              0,
+              0,
+              1
+            ],
+            "outputs": {
+              "DIV3_5": {
+                "mean_division": 3.5,
+                "minimum_period_ticks": 7000,
+                "maximum_period_ticks": 7000
+              },
+              "DIV7": {
+                "mean_division": 7.0,
+                "minimum_period_ticks": 14000,
+                "maximum_period_ticks": 14000
+              }
+            }
+          },
+          {
+            "initial_bits": [
+              0,
+              1,
+              0
+            ],
+            "outputs": {
+              "DIV3_5": {
+                "mean_division": 3.5,
+                "minimum_period_ticks": 7000,
+                "maximum_period_ticks": 7000
+              },
+              "DIV7": {
+                "mean_division": 7.0,
+                "minimum_period_ticks": 14000,
+                "maximum_period_ticks": 14000
+              }
+            }
+          },
+          {
+            "initial_bits": [
+              0,
+              1,
+              1
+            ],
+            "outputs": {
+              "DIV3_5": {
+                "mean_division": 3.5,
+                "minimum_period_ticks": 7000,
+                "maximum_period_ticks": 7000
+              },
+              "DIV7": {
+                "mean_division": 7.0,
+                "minimum_period_ticks": 14000,
+                "maximum_period_ticks": 14000
+              }
+            }
+          },
+          {
+            "initial_bits": [
+              1,
+              0,
+              0
+            ],
+            "outputs": {
+              "DIV3_5": {
+                "mean_division": 3.5,
+                "minimum_period_ticks": 7000,
+                "maximum_period_ticks": 7000
+              },
+              "DIV7": {
+                "mean_division": 7.0,
+                "minimum_period_ticks": 14000,
+                "maximum_period_ticks": 14000
+              }
+            }
+          },
+          {
+            "initial_bits": [
+              1,
+              0,
+              1
+            ],
+            "outputs": {
+              "DIV3_5": {
+                "mean_division": 3.5,
+                "minimum_period_ticks": 7000,
+                "maximum_period_ticks": 7000
+              },
+              "DIV7": {
+                "mean_division": 7.0,
+                "minimum_period_ticks": 14000,
+                "maximum_period_ticks": 14000
+              }
+            }
+          },
+          {
+            "initial_bits": [
+              1,
+              1,
+              0
+            ],
+            "outputs": {
+              "DIV3_5": {
+                "mean_division": 3.5,
+                "minimum_period_ticks": 7000,
+                "maximum_period_ticks": 7000
+              },
+              "DIV7": {
+                "mean_division": 7.0,
+                "minimum_period_ticks": 14000,
+                "maximum_period_ticks": 14000
+              }
+            }
+          },
+          {
+            "initial_bits": [
+              1,
+              1,
+              1
+            ],
+            "outputs": {
+              "DIV3_5": {
+                "mean_division": 3.5,
+                "minimum_period_ticks": 7000,
+                "maximum_period_ticks": 7000
+              },
+              "DIV7": {
+                "mean_division": 7.0,
+                "minimum_period_ticks": 14000,
+                "maximum_period_ticks": 14000
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "model": "Ideal event-delayed XOR and D flip-flops; clock period 2000 arbitrary units, XOR delay 2, flip-flop delay 3.",
+    "hardware_verified": false
+  },
+  "hardware_verified": false
+}

@@ -59,6 +59,9 @@ Shared requirements for all our PCB designs.
 
 ## Footprints and assembly
 
+- Keep ordinary via holes out of SMD solder pads. Tenting does not fill a hole, and the pad's solder-mask opening can expose a nominally tented via. Require at least **0.15 mm drilled-hole-edge to SMD-pad-edge clearance**, including same-net and locked vias; target 0.20 mm for planned local returns. With a 0.60/0.30 mm via, the 0.15 mm minimum also prevents its copper annulus overlapping the pad. Filled/capped via-in-pad requires an explicitly specified fabrication process.
+- Enforce this in a native custom DRC rule and an independent pad-polygon/via-hole check on the **final** board. Bind the report to the board hash and refuse fabrication export if the report is missing, stale or failing. Recheck after importing an autorouter session; pre-existing fixed vias can cause a router to allow via-in-pad globally.
+- Check output-series resistor dissipation for a sustained short to ground, using the intended rail envelope and resistor tolerance. Record an appropriate power rating and thermal derating in the BOM; keep different ratings separate in the combined shopping list even when resistance and footprint match.
 - Verify symbol-to-pad pin mapping, polarity and dimensions against the exact purchased part's drawing, including jack normals, transistor pinouts and potentiometer wipers.
 - Record a toggle's **lever-position/contact truth table**. Lever direction usually opposes the closed terminal pair; label the physical up/down states spatially and check the actual purchased switch with a meter before soldering. Confirm centre-off action separately.
 - Provide legible component references on the assembly side wherever space allows. If dense placement requires references in assembly drawings instead, supply current mirrored rear and front drawings with unambiguous orientation, values and pin-1/polarity marks; record that assembly depends on those drawings.

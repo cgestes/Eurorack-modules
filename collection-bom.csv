@@ -1,15 +1,19 @@
 Value,Footprint,Total quantity,Modules,Notes
 100M,Resistor_SMD:R_0805_2012Metric,1,triple-sloth:1,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
-100k,Resistor_SMD:R_0805_2012Metric,218,hypster:18; triple-sloth:14; bongo-fury:21; lets-splosh:60; choral-generator:36; valmorification:13; beat-freqs:5; bindubba:41; divide-and-conquer:10,"1%, 0805, >=0.125 W | 1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+100k,Resistor_SMD:R_0805_2012Metric,21,bongo-fury:21,"1%, 0805, >=0.125 W"
+100k,Resistor_SMD:R_0805_2012Metric,197,hypster:18; triple-sloth:14; lets-splosh:60; choral-generator:36; valmorification:13; beat-freqs:5; bindubba:41; divide-and-conquer:10,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
 100k DC,Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical,3,choral-generator:3,"Bourns 3296W vertical, rear access; pin 2 wiper. Adjustment required."
 100k GAIN,Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical,3,choral-generator:3,"Bourns 3296W vertical, rear access; pin 2 wiper. Adjustment required."
-100n,Capacitor_SMD:C_0805_2012Metric,124,hypster:16; triple-sloth:10; bongo-fury:18; lets-splosh:8; choral-generator:29; razors:4; valmorification:2; beat-freqs:6; bindubba:20; divide-and-conquer:11,">=25 V; timing caps in groups of three per voice | Nonpolar MLCC; >=25 V (50 V where specified); C0G for pF/nF timing/filter parts, X7R for uF. Check effective capacitance under bias."
+100n,Capacitor_SMD:C_0805_2012Metric,18,bongo-fury:18,>=25 V; timing caps in groups of three per voice
+100n,Capacitor_SMD:C_0805_2012Metric,106,hypster:16; triple-sloth:10; lets-splosh:8; choral-generator:29; razors:4; valmorification:2; beat-freqs:6; bindubba:20; divide-and-conquer:11,"Nonpolar MLCC; >=25 V (50 V where specified); C0G for pF/nF timing/filter parts, X7R for uF. Check effective capacitance under bias."
 10M,Resistor_SMD:R_0805_2012Metric,5,triple-sloth:4; valmorification:1,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
-10k,Resistor_SMD:R_0805_2012Metric,94,hypster:6; bongo-fury:3; lets-splosh:16; choral-generator:9; razors:18; valmorification:1; beat-freqs:3; bindubba:24; divide-and-conquer:14,"1%, 0805, >=0.125 W | 1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+10k,Resistor_SMD:R_0805_2012Metric,3,bongo-fury:3,"1%, 0805, >=0.125 W"
+10k,Resistor_SMD:R_0805_2012Metric,91,hypster:6; lets-splosh:16; choral-generator:9; razors:18; valmorification:1; beat-freqs:3; bindubba:24; divide-and-conquer:14,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
 10k BAL,Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical,3,choral-generator:3,"Bourns 3296W vertical, rear access; pin 2 wiper. Adjustment required."
 10n,Capacitor_SMD:C_0805_2012Metric,3,bongo-fury:3,"C0G preferred, >=25 V"
 10u 25V,Capacitor_SMD:C_0805_2012Metric,18,triple-sloth:14; choral-generator:4,"Nonpolar MLCC; >=25 V (50 V where specified); C0G for pF/nF timing/filter parts, X7R for uF. Check effective capacitance under bias."
-10u 50V,Capacitor_SMD:C_0805_2012Metric,21,hypster:2; triple-sloth:2; bongo-fury:2; lets-splosh:2; choral-generator:3; razors:2; valmorification:2; beat-freqs:2; bindubba:2; divide-and-conquer:2,"Nonpolar MLCC; >=25 V (50 V where specified); C0G for pF/nF timing/filter parts, X7R for uF. Check effective capacitance under bias. | Nonpolar X7R MLCC; check effective capacitance at 12 V"
+10u 50V,Capacitor_SMD:C_0805_2012Metric,19,hypster:2; triple-sloth:2; lets-splosh:2; choral-generator:3; razors:2; valmorification:2; beat-freqs:2; bindubba:2; divide-and-conquer:2,"Nonpolar MLCC; >=25 V (50 V where specified); C0G for pF/nF timing/filter parts, X7R for uF. Check effective capacitance under bias."
+10u 50V,Capacitor_SMD:C_0805_2012Metric,2,bongo-fury:2,Nonpolar X7R MLCC; check effective capacitance at 12 V
 120k,Resistor_SMD:R_0805_2012Metric,3,hypster:3,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
 12k,Resistor_SMD:R_0805_2012Metric,3,choral-generator:3,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
 150k,Resistor_SMD:R_0805_2012Metric,3,choral-generator:3,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
@@ -17,7 +21,9 @@ Value,Footprint,Total quantity,Modules,Notes
 180k,Resistor_SMD:R_0805_2012Metric,2,hypster:2,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
 18k,Resistor_SMD:R_0805_2012Metric,5,hypster:2; choral-generator:3,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
 1M,Resistor_SMD:R_0805_2012Metric,9,hypster:2; triple-sloth:4; choral-generator:3,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
-1k,Resistor_SMD:R_0805_2012Metric,131,hypster:16; triple-sloth:10; bongo-fury:6; lets-splosh:16; choral-generator:7; razors:6; valmorification:3; bindubba:39; divide-and-conquer:28,"1%, 0805, >=0.125 W | 1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+1k,Resistor_SMD:R_0805_2012Metric,35,bindubba:21; divide-and-conquer:14,"1%, 0805, 0.5 W. Vishay CRCW08051K00FKEAHP; output series resistor. Retain the higher rating when substituting; check thermal derating."
+1k,Resistor_SMD:R_0805_2012Metric,6,bongo-fury:6,"1%, 0805, >=0.125 W"
+1k,Resistor_SMD:R_0805_2012Metric,90,hypster:16; triple-sloth:10; lets-splosh:16; choral-generator:7; razors:6; valmorification:3; bindubba:18; divide-and-conquer:14,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
 1k8,Resistor_SMD:R_0805_2012Metric,7,choral-generator:6; valmorification:1,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
 1n C0G,Capacitor_SMD:C_0805_2012Metric,7,hypster:4; choral-generator:3,"Nonpolar MLCC; >=25 V (50 V where specified); C0G for pF/nF timing/filter parts, X7R for uF. Check effective capacitance under bias."
 1u,Capacitor_SMD:C_0805_2012Metric,9,triple-sloth:9,"Nonpolar MLCC; >=25 V (50 V where specified); C0G for pF/nF timing/filter parts, X7R for uF. Check effective capacitance under bias."
@@ -39,7 +45,8 @@ Value,Footprint,Total quantity,Modules,Notes
 39k,Resistor_SMD:R_0805_2012Metric,1,hypster:1,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
 3k3,Resistor_SMD:R_0805_2012Metric,6,choral-generator:3; valmorification:3,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
 3mm RED,LED_THT:LED_D3.0mm,57,lets-splosh:16; valmorification:1; beat-freqs:16; bindubba:16; divide-and-conquer:8,"3 mm diffused red; pad 1 cathode, pad 2 anode. Negative rectifier indicators have reversed polarity."
-470k,Resistor_SMD:R_0805_2012Metric,6,hypster:1; triple-sloth:2; bongo-fury:3,"1%, 0805, >=0.125 W | 1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+470k,Resistor_SMD:R_0805_2012Metric,3,bongo-fury:3,"1%, 0805, >=0.125 W"
+470k,Resistor_SMD:R_0805_2012Metric,3,hypster:1; triple-sloth:2,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
 470n,Capacitor_SMD:C_0805_2012Metric,2,bindubba:2,"Nonpolar 470n X7R MLCC, >=25 V; starting slew capacitor value. NLC suggests 100n if the selected vactrol makes slew excessive. Check effective capacitance under bias."
 47k,Resistor_SMD:R_0805_2012Metric,13,hypster:2; choral-generator:7; razors:2; bindubba:2,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
 47p C0G,Capacitor_SMD:C_0805_2012Metric,3,choral-generator:3,"Nonpolar MLCC; >=25 V (50 V where specified); C0G for pF/nF timing/filter parts, X7R for uF. Check effective capacitance under bias."
@@ -53,7 +60,8 @@ Value,Footprint,Total quantity,Modules,Notes
 6M8,Resistor_SMD:R_0805_2012Metric,1,triple-sloth:1,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
 75k,Resistor_SMD:R_0805_2012Metric,3,bongo-fury:3,"1%, 0805, >=0.125 W"
 82k,Resistor_SMD:R_0805_2012Metric,9,hypster:6; choral-generator:3,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
-B100k,Arcore:Alpha_RD901F_A1848,41,hypster:7; triple-sloth:1; bongo-fury:6; choral-generator:9; bindubba:18,"Alpha RD901F vertical 9 mm family, linear 100k, 6.35 mm shaft. B100k: Tayda A-1848. Verify B10k purchased variant against footprint. | Alpha RD901F-40-15R1-B100K-00D; Tayda A-1848; 6.35 mm shaft"
+B100k,Arcore:Alpha_RD901F_A1848,35,hypster:7; triple-sloth:1; choral-generator:9; bindubba:18,"Alpha RD901F vertical 9 mm family, linear 100k, 6.35 mm shaft. B100k: Tayda A-1848. Verify B10k purchased variant against footprint."
+B100k,Arcore:Alpha_RD901F_A1848,6,bongo-fury:6,Alpha RD901F-40-15R1-B100K-00D; Tayda A-1848; 6.35 mm shaft
 B100k,Arcore:Alpha_RD901F_A4729,8,razors:4; valmorification:4,"Alpha RD901F-40-15K-B100K, Tayda A-4729; 6 mm T18 spline; use knobs at most 10 mm diameter, or bare splined shafts. Seat height 10 mm."
 B10k,Arcore:Alpha_RD901F_A1848,1,triple-sloth:1,"Alpha RD901F vertical 9 mm family, linear 10k, 6.35 mm shaft. B100k: Tayda A-1848. Verify B10k purchased variant against footprint."
 BAL1,TestPoint:TestPoint_Pad_D1.0mm,1,choral-generator:1,Bare copper test pad; no component to buy.
@@ -71,20 +79,26 @@ CD4070BM96,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,1,beat-freqs:1,TI CD4070BM96; ex
 CD4070BPWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1,divide-and-conquer:1,TI CD4070BPWR; exact package in Footprint column. 4000B CMOS on protected +12 V; do not substitute 74HC logic. Pin 1 and package width matter.
 CD4081BM96,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,4,bindubba:4,TI CD4081BM96; exact package in Footprint column. 4000B CMOS on protected +12 V; do not substitute 74HC logic. Pin 1 and package width matter.
 CD4555BM96,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm,2,beat-freqs:2,TI CD4555BM96; exact package in Footprint column. 4000B CMOS on protected +12 V; do not substitute 74HC logic. Pin 1 and package width matter.
-EURORACK 10,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,8,hypster:1; triple-sloth:1; bongo-fury:1; lets-splosh:1; choral-generator:1; beat-freqs:1; bindubba:1; divide-and-conquer:1,Keyed IDC 2x5 / 2.54 mm. Cable red stripe at pin 1: -12V.
+EURORACK 10,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,1,bongo-fury:1,
+EURORACK 10,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,7,hypster:1; triple-sloth:1; lets-splosh:1; choral-generator:1; beat-freqs:1; bindubba:1; divide-and-conquer:1,Keyed IDC 2x5 / 2.54 mm. Cable red stripe at pin 1: -12V.
 EURORACK 10 UNSHROUDED,Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical,2,razors:1; valmorification:1,"Unshrouded 2x5 / 2.54 mm header, rear mount. Cable red stripe at pins 1/2: -12V; verify orientation. Boxed IDC headers do not fit this footprint."
 L78L05_SO8,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,1,choral-generator:1,L78L05 SO-8 pinout; not a 7805 TO-220 or a 78L05 SOT-89.
-LL4148,Diode_SMD:D_MiniMELF,60,hypster:9; triple-sloth:2; bongo-fury:6; lets-splosh:16; choral-generator:9; razors:4; beat-freqs:2; bindubba:8; divide-and-conquer:4,LL4148 MiniMELF; pad 1 cathode.
+LL4148,Diode_SMD:D_MiniMELF,6,bongo-fury:6,
+LL4148,Diode_SMD:D_MiniMELF,54,hypster:9; triple-sloth:2; lets-splosh:16; choral-generator:9; razors:4; beat-freqs:2; bindubba:8; divide-and-conquer:4,LL4148 MiniMELF; pad 1 cathode.
 LM13700,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm,6,hypster:3; choral-generator:3,Exact package in Footprint column; orient by pin 1.
 MBR0540,Diode_SMD:D_SOD-123,4,razors:2; valmorification:2,"MBR0540 40 V / 0.5 A, SOD-123, series reverse-polarity protection; pad 1 cathode."
 MMBFJ309LT1G,Package_TO_SOT_SMD:SOT-23,3,choral-generator:3,"MMBFJ309LT1G SOT-23: 1 D, 2 S, 3 G; do not substitute a different pinout."
 NSL-32,OptoDevice:Luna_NSL-32,2,bindubba:2,"Advanced Photonix NSL-32, LED pads 1 anode / 2 cathode; LDR 3/4. Form leads to Luna_NSL-32 footprint (3.81 mm LED pitch versus nominal 3.30 mm). Verify actual part and slew range; 470n may need reducing to 100n as NLC describes."
 ON-OFF-ON,Arcore:Toggle_SPDT_4.7mm,3,choral-generator:3,"Tayda A-5108 MTS-103; 4.7 mm pitch, M6 bushing; nominal 0.5 mm spacer."
 ON-ON,Arcore:Toggle_SPDT_4.7mm,2,hypster:2,"Tayda A-4567 MTS-102; 4.7 mm pitch, M6 bushing; nominal 0.5 mm spacer."
-PJ301M-12,Arcore:Thonkiconn_PJ301M12,143,hypster:11; triple-sloth:13; bongo-fury:9; lets-splosh:20; choral-generator:13; razors:6; valmorification:6; beat-freqs:18; bindubba:29; divide-and-conquer:18,PJ301M-12; fit panel first; nominal 1 mm spacer to match 10 mm pot height | Thonk PJ301M-12 exact drawing; nominal 1 mm spacer to match 10 mm pot seat height.
-SS14,Diode_SMD:D_SMA,16,hypster:2; triple-sloth:2; bongo-fury:2; lets-splosh:2; choral-generator:2; beat-freqs:2; bindubba:2; divide-and-conquer:2,"40 V / 1 A Schottky, SMA / DO-214AC | SS14 40 V / 1 A, SMA / DO-214AC, series reverse-polarity protection."
-TL072,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,27,triple-sloth:2; bongo-fury:3; lets-splosh:4; choral-generator:8; razors:1; beat-freqs:1; bindubba:6; divide-and-conquer:2,Exact package in Footprint column; orient by pin 1.
+PJ301M-12,Arcore:Thonkiconn_PJ301M12,9,bongo-fury:9,PJ301M-12; fit panel first; nominal 1 mm spacer to match 10 mm pot height
+PJ301M-12,Arcore:Thonkiconn_PJ301M12,134,hypster:11; triple-sloth:13; lets-splosh:20; choral-generator:13; razors:6; valmorification:6; beat-freqs:18; bindubba:29; divide-and-conquer:18,Thonk PJ301M-12 exact drawing; nominal 1 mm spacer to match 10 mm pot seat height.
+SS14,Diode_SMD:D_SMA,2,bongo-fury:2,"40 V / 1 A Schottky, SMA / DO-214AC"
+SS14,Diode_SMD:D_SMA,14,hypster:2; triple-sloth:2; lets-splosh:2; choral-generator:2; beat-freqs:2; bindubba:2; divide-and-conquer:2,"SS14 40 V / 1 A, SMA / DO-214AC, series reverse-polarity protection."
+TL072,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,3,bongo-fury:3,
+TL072,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,24,triple-sloth:2; lets-splosh:4; choral-generator:8; razors:1; beat-freqs:1; bindubba:6; divide-and-conquer:2,Exact package in Footprint column; orient by pin 1.
 TL074,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,10,hypster:5; triple-sloth:3; razors:1; valmorification:1,Exact package in Footprint column; orient by pin 1.
 V3207D,Package_DIP:DIP-8_W7.62mm,3,choral-generator:3,"Coolaudio V3207D DIP-8; socket on rear. Pin 1 GND, pin 5 +5V. Check alternate MN3207 datasheet before substitution."
 ZMM4V7,Diode_SMD:D_MiniMELF,6,hypster:6,"ZMM4V7 / 4.7 V Zener in MiniMELF, pad 1 cathode."
-ZMM5V1,Diode_SMD:D_MiniMELF,8,bongo-fury:4; razors:4,"ZMM5V1 / 5.1 V Zener in MiniMELF, pad 1 cathode. Do not mix with LL4148."
+ZMM5V1,Diode_SMD:D_MiniMELF,4,bongo-fury:4,
+ZMM5V1,Diode_SMD:D_MiniMELF,4,razors:4,"ZMM5V1 / 5.1 V Zener in MiniMELF, pad 1 cathode. Do not mix with LL4148."

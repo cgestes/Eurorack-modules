@@ -1,0 +1,116 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-21T12:20:50",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.5",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/6e4ae07f-5989-580e-9449-34cfe0a3c3e3",
+            "violations": []
+        },
+        {
+            "path": "/Clock jump direction inputs 1/",
+            "uuid_path": "/6e4ae07f-5989-580e-9449-34cfe0a3c3e3/c22ef208-b00f-5d57-a074-b6f9bbd9736b",
+            "violations": []
+        },
+        {
+            "path": "/Clock jump direction inputs 2/",
+            "uuid_path": "/6e4ae07f-5989-580e-9449-34cfe0a3c3e3/21709423-6986-5ccb-9070-9ff634c24260",
+            "violations": []
+        },
+        {
+            "path": "/Cross-coupled counters 1/",
+            "uuid_path": "/6e4ae07f-5989-580e-9449-34cfe0a3c3e3/01d047da-1a25-50aa-b6d2-e5b4ee7d5734",
+            "violations": []
+        },
+        {
+            "path": "/Row drive and column selection 1/",
+            "uuid_path": "/6e4ae07f-5989-580e-9449-34cfe0a3c3e3/1108f284-78fa-52d2-9374-24a14d28b28d",
+            "violations": []
+        },
+        {
+            "path": "/Step row 1 1/",
+            "uuid_path": "/6e4ae07f-5989-580e-9449-34cfe0a3c3e3/c1a22623-d2c7-51fa-80ed-842b6ccd4b6e",
+            "violations": []
+        },
+        {
+            "path": "/Step row 1 2/",
+            "uuid_path": "/6e4ae07f-5989-580e-9449-34cfe0a3c3e3/5d970154-9bbc-537e-85f5-6c84071225bc",
+            "violations": []
+        },
+        {
+            "path": "/Step row 2 1/",
+            "uuid_path": "/6e4ae07f-5989-580e-9449-34cfe0a3c3e3/4101ac54-d0db-5fad-a6f9-775bd48adb7b",
+            "violations": []
+        },
+        {
+            "path": "/Step row 2 2/",
+            "uuid_path": "/6e4ae07f-5989-580e-9449-34cfe0a3c3e3/eaa3df9f-8031-5f4f-8eea-af1341214422",
+            "violations": []
+        },
+        {
+            "path": "/Step row 3 1/",
+            "uuid_path": "/6e4ae07f-5989-580e-9449-34cfe0a3c3e3/95216160-2056-5498-bf89-d3263bff717f",
+            "violations": []
+        },
+        {
+            "path": "/Step row 3 2/",
+            "uuid_path": "/6e4ae07f-5989-580e-9449-34cfe0a3c3e3/86ba8e9f-b834-514b-826e-c25154a5e465",
+            "violations": []
+        },
+        {
+            "path": "/Step row 4 1/",
+            "uuid_path": "/6e4ae07f-5989-580e-9449-34cfe0a3c3e3/f4121ade-f710-57f8-82c4-3b1eaba869cb",
+            "violations": []
+        },
+        {
+            "path": "/Step row 4 2/",
+            "uuid_path": "/6e4ae07f-5989-580e-9449-34cfe0a3c3e3/e9c6125a-a711-5fbe-b546-5368ea552002",
+            "violations": []
+        },
+        {
+            "path": "/Power 1/",
+            "uuid_path": "/6e4ae07f-5989-580e-9449-34cfe0a3c3e3/d5300966-64c9-51c9-bd7c-7335fc3e66d0",
+            "violations": []
+        },
+        {
+            "path": "/CV sum and outputs 1/",
+            "uuid_path": "/6e4ae07f-5989-580e-9449-34cfe0a3c3e3/1388c5f5-96c6-50f4-9090-c4c15524afb0",
+            "violations": []
+        },
+        {
+            "path": "/Vactrol slew 1 1/",
+            "uuid_path": "/6e4ae07f-5989-580e-9449-34cfe0a3c3e3/35b5f17e-8a4a-5865-9e02-9ded40e6f185",
+            "violations": []
+        },
+        {
+            "path": "/Vactrol slew 2 1/",
+            "uuid_path": "/6e4ae07f-5989-580e-9449-34cfe0a3c3e3/4abc30db-d80e-5777-830b-95d08120a8c1",
+            "violations": []
+        }
+    ],
+    "source": "bindubba.kicad_sch"
+}

@@ -2,6 +2,8 @@
 
 [PCB design guidelines](PCB-DESIGN.md) define the requirements for all our designs.
 
+**Fabrication hold for the three rhythm additions in `38e902f`:** a [second review](RHYTHM-DESIGN-REVIEW.md) found via holes in SMD solder pads that default DRC missed. The copper revision and its added clearance checks must pass before these boards are ordered.
+
 Ten NLC-based **A0 engineering prototypes**, with our own native KiCad electronics and matched panels. The family follows `bambam.eng.branding/blanks-de-dingue`: opaque black mask, exposed ENIG gold and white DIN lettering. Each module keeps its original HP width. All ten panels carry a visible **NLC** front credit alongside MODUL.ARCORE.
 
 **[Open the collection preview](preview/index.html)** · [Panel PNG](preview/collection-panels.png) · [Combined BOM](collection-bom.csv)

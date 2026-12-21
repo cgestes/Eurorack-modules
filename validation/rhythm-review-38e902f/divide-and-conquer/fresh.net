@@ -1,0 +1,4192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/Users/cgestes/src/eurozic/Eurorack-modules/divide-and-conquer/electronics/divide-and-conquer.kicad_sch</source>
+    <date>2026-12-21T12:23:36</date>
+    <tool>Eeschema 10.0.5</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>DIVIDE &amp; CONQUER / OVERVIEW</title>
+        <company>MODUL.ARCORE</company>
+        <rev>A0 prototype</rev>
+        <date>2026-12-21</date>
+        <source>divide-and-conquer.kicad_sch</source>
+        <comment number="1" value="Circuit: Andrew Fitch / Nonlinearcircuits. New PCB and panel: MODUL.ARCORE."/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="2" name="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/">
+      <title_block>
+        <title>DIVIDE &amp; CONQUER / CLOCK COMPARATORS</title>
+        <company>MODUL.ARCORE</company>
+        <rev>A0 prototype</rev>
+        <date>2026-12-21</date>
+        <source>sheet-2.kicad_sch</source>
+        <comment number="1" value="Circuit: Andrew Fitch / Nonlinearcircuits. New PCB and panel: MODUL.ARCORE."/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="3" name="/Binary divider 1/" tstamps="/18187098-512f-578c-8801-5a796cd96565/">
+      <title_block>
+        <title>DIVIDE &amp; CONQUER / BINARY DIVIDER</title>
+        <company>MODUL.ARCORE</company>
+        <rev>A0 prototype</rev>
+        <date>2026-12-21</date>
+        <source>sheet-3.kicad_sch</source>
+        <comment number="1" value="Circuit: Andrew Fitch / Nonlinearcircuits. New PCB and panel: MODUL.ARCORE."/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="4" name="/Divide by three 1/" tstamps="/afe083e2-f920-549b-91af-8be85c5dd371/">
+      <title_block>
+        <title>DIVIDE &amp; CONQUER / DIVIDE BY THREE</title>
+        <company>MODUL.ARCORE</company>
+        <rev>A0 prototype</rev>
+        <date>2026-12-21</date>
+        <source>sheet-4.kicad_sch</source>
+        <comment number="1" value="Circuit: Andrew Fitch / Nonlinearcircuits. New PCB and panel: MODUL.ARCORE."/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="5" name="/Divide by five 1/" tstamps="/92024118-f1e3-51ad-bbab-831b0db94976/">
+      <title_block>
+        <title>DIVIDE &amp; CONQUER / DIVIDE BY FIVE</title>
+        <company>MODUL.ARCORE</company>
+        <rev>A0 prototype</rev>
+        <date>2026-12-21</date>
+        <source>sheet-5.kicad_sch</source>
+        <comment number="1" value="Circuit: Andrew Fitch / Nonlinearcircuits. New PCB and panel: MODUL.ARCORE."/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="6" name="/Divide by seven 1/" tstamps="/5957e90f-bb47-510f-a271-95027ad9f833/">
+      <title_block>
+        <title>DIVIDE &amp; CONQUER / DIVIDE BY SEVEN</title>
+        <company>MODUL.ARCORE</company>
+        <rev>A0 prototype</rev>
+        <date>2026-12-21</date>
+        <source>sheet-6.kicad_sch</source>
+        <comment number="1" value="Circuit: Andrew Fitch / Nonlinearcircuits. New PCB and panel: MODUL.ARCORE."/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="7" name="/Power 1/" tstamps="/e93d0c26-3f84-5210-b7d6-7167dfe45c8a/">
+      <title_block>
+        <title>DIVIDE &amp; CONQUER / POWER</title>
+        <company>MODUL.ARCORE</company>
+        <rev>A0 prototype</rev>
+        <date>2026-12-21</date>
+        <source>sheet-7.kicad_sch</source>
+        <comment number="1" value="Circuit: Andrew Fitch / Nonlinearcircuits. New PCB and panel: MODUL.ARCORE."/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="8" name="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/">
+      <title_block>
+        <title>DIVIDE &amp; CONQUER / BINARY OUTPUTS</title>
+        <company>MODUL.ARCORE</company>
+        <rev>A0 prototype</rev>
+        <date>2026-12-21</date>
+        <source>sheet-8.kicad_sch</source>
+        <comment number="1" value="Circuit: Andrew Fitch / Nonlinearcircuits. New PCB and panel: MODUL.ARCORE."/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="9" name="/Binary outputs 2/" tstamps="/aab0d460-3f15-572a-9cd4-53f79f68a592/">
+      <title_block>
+        <title>DIVIDE &amp; CONQUER / BINARY OUTPUTS</title>
+        <company>MODUL.ARCORE</company>
+        <rev>A0 prototype</rev>
+        <date>2026-12-21</date>
+        <source>sheet-9.kicad_sch</source>
+        <comment number="1" value="Circuit: Andrew Fitch / Nonlinearcircuits. New PCB and panel: MODUL.ARCORE."/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="10" name="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/">
+      <title_block>
+        <title>DIVIDE &amp; CONQUER / ODD OUTPUTS</title>
+        <company>MODUL.ARCORE</company>
+        <rev>A0 prototype</rev>
+        <date>2026-12-21</date>
+        <source>sheet-10.kicad_sch</source>
+        <comment number="1" value="Circuit: Andrew Fitch / Nonlinearcircuits. New PCB and panel: MODUL.ARCORE."/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="D1">
+      <value>LL4148</value>
+      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <fields>
+        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D" description="Diode"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>16fffaaa-d96c-5c93-a4ef-ac4854dac111</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D2">
+      <value>LL4148</value>
+      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <fields>
+        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D" description="Diode"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>4b7871a9-b768-5002-95ee-5c7c0248c69a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D3">
+      <value>LL4148</value>
+      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <fields>
+        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D" description="Diode"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>c4e2e9da-a896-5a30-83b0-a77d7a49e6de</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D4">
+      <value>LL4148</value>
+      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <fields>
+        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D" description="Diode"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>d7008afd-f2dd-5f18-ab6e-95776259f565</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J10">
+      <value>IN</value>
+      <footprint>Arcore:Thonkiconn_PJ301M12</footprint>
+      <fields>
+        <field name="Footprint">Arcore:Thonkiconn_PJ301M12</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Audio" part="AudioJack2_SwitchT" description="Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="audio jack receptacle mono headphones phone TS connector"/>
+      <property name="ki_fp_filters" value="Jack*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>2ea170a2-2819-5358-821e-ada5bafe9f4a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="S"/>
+            <pin num="T"/>
+            <pin num="TN"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J11">
+      <value>IN</value>
+      <footprint>Arcore:Thonkiconn_PJ301M12</footprint>
+      <fields>
+        <field name="Footprint">Arcore:Thonkiconn_PJ301M12</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Audio" part="AudioJack2_SwitchT" description="Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="audio jack receptacle mono headphones phone TS connector"/>
+      <property name="ki_fp_filters" value="Jack*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>1100f3a9-2907-5db2-9509-b1afa21a935b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="S"/>
+            <pin num="T"/>
+            <pin num="TN"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J12">
+      <value>IN</value>
+      <footprint>Arcore:Thonkiconn_PJ301M12</footprint>
+      <fields>
+        <field name="Footprint">Arcore:Thonkiconn_PJ301M12</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Audio" part="AudioJack2_SwitchT" description="Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="audio jack receptacle mono headphones phone TS connector"/>
+      <property name="ki_fp_filters" value="Jack*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>d56f6b92-9b4d-586d-a447-68fd7fe6d7b1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="S"/>
+            <pin num="T"/>
+            <pin num="TN"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J13">
+      <value>IN</value>
+      <footprint>Arcore:Thonkiconn_PJ301M12</footprint>
+      <fields>
+        <field name="Footprint">Arcore:Thonkiconn_PJ301M12</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Audio" part="AudioJack2_SwitchT" description="Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="audio jack receptacle mono headphones phone TS connector"/>
+      <property name="ki_fp_filters" value="Jack*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>18bd607d-b98e-584b-bce1-ff0ba800cda8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="S"/>
+            <pin num="T"/>
+            <pin num="TN"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R10">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>86903057-788a-5864-8c48-d07c2a44361a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R11">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>0c506c75-e287-5529-b98c-412d9d57ee8b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R20">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>d8d8a578-f5b2-5dcd-bb32-308c7827f259</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R21">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>fe340220-befe-5241-8058-ac8780ee3c85</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R30">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>d4d426cf-e936-5c3f-9c29-b25a19e43f91</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R31">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>56b1b88c-db72-5f73-b5f0-29148e378128</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R32">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>8368d8b1-fa71-5681-ba34-6233267770c7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R33">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>623672bf-30aa-5a08-b687-ca2125d230d1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R34">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>bf4f8036-3a49-5508-bda9-22f1c31eb087</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R35">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>1f7b6326-e6b7-5b54-8f3a-069727062e41</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R36">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>08efc401-a131-504b-8807-fb4f81daa408</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R37">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>cc7daabe-46a1-5597-8d3b-8c2544a0c767</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R38">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>cf574b7a-34ae-5904-bc8d-501122e4eb72</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R39">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>bdd05ed9-b922-56fb-8c47-576f27bf9464</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R40">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>a78740cc-ade9-51f3-983d-1223eb7803b0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R41">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>20dcb0c9-b042-5aaa-b239-180fb9a33cca</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>TL072</value>
+      <footprint>Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
+      <fields>
+        <field name="Footprint">Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Amplifier_Operational" part="TL072" description="Dual Low-Noise JFET-Input Operational Amplifiers, DIP-8/SOIC-8"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="dual opamp"/>
+      <property name="ki_fp_filters" value="SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* TO*99* OnSemi*Micro8* TSSOP*3x3mm*P0.65mm* TSSOP*4.4x3mm*P0.65mm* MSOP*3x3mm*P0.65mm* SSOP*3.9x4.9mm*P0.635mm* LFCSP*2x2mm*P0.5mm* *SIP* SOIC*5.3x6.2mm*P1.27mm*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>8c646028-be54-567d-a020-15367d65d5a5 4493f97d-cb10-5a57-b2f7-3585b3bd1606</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+        <unit name="B">
+          <pins>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+          </pins>
+        </unit>
+        <unit name="C">
+          <pins>
+            <pin num="8"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>TL072</value>
+      <footprint>Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
+      <fields>
+        <field name="Footprint">Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Amplifier_Operational" part="TL072" description="Dual Low-Noise JFET-Input Operational Amplifiers, DIP-8/SOIC-8"/>
+      <property name="Sheetname" value="Clock comparators 1"/>
+      <property name="Sheetfile" value="sheet-2.kicad_sch"/>
+      <property name="ki_keywords" value="dual opamp"/>
+      <property name="ki_fp_filters" value="SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* TO*99* OnSemi*Micro8* TSSOP*3x3mm*P0.65mm* TSSOP*4.4x3mm*P0.65mm* MSOP*3x3mm*P0.65mm* SSOP*3.9x4.9mm*P0.635mm* LFCSP*2x2mm*P0.5mm* *SIP* SOIC*5.3x6.2mm*P1.27mm*"/>
+      <sheetpath names="/Clock comparators 1/" tstamps="/254748da-6d6a-555b-a344-1240e64e119f/"/>
+      <tstamps>a208d8bc-1f4a-53f0-9bee-f47c98eea691 026686ea-810e-5b43-b09c-d67fee95e26d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+        <unit name="B">
+          <pins>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+          </pins>
+        </unit>
+        <unit name="C">
+          <pins>
+            <pin num="8"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U3">
+      <value>CD4024BM96</value>
+      <footprint>Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</footprint>
+      <description>TI CD4024BM96; 4000B CMOS on protected +12V. Do not substitute 74HC logic.</description>
+      <fields>
+        <field name="Footprint">Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">TI CD4024BM96; 4000B CMOS on protected +12V. Do not substitute 74HC logic.</field>
+      </fields>
+      <libsource lib="4xxx_IEEE" part="4024" description=""/>
+      <property name="Sheetname" value="Binary divider 1"/>
+      <property name="Sheetfile" value="sheet-3.kicad_sch"/>
+      <sheetpath names="/Binary divider 1/" tstamps="/18187098-512f-578c-8801-5a796cd96565/"/>
+      <tstamps>88bba2e1-1033-5370-9fa1-735f374e014b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="14"/>
+            <pin num="7"/>
+            <pin num="12"/>
+            <pin num="11"/>
+            <pin num="9"/>
+            <pin num="6"/>
+            <pin num="5"/>
+            <pin num="4"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U4">
+      <value>CD4013BM96</value>
+      <footprint>Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</footprint>
+      <description>TI CD4013BM96; 4000B CMOS on protected +12V. Do not substitute 74HC logic.</description>
+      <fields>
+        <field name="Footprint">Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">TI CD4013BM96; 4000B CMOS on protected +12V. Do not substitute 74HC logic.</field>
+      </fields>
+      <libsource lib="4xxx" part="4013" description="Dual D  FlipFlop, Set &amp; reset"/>
+      <property name="Sheetname" value="Binary divider 1"/>
+      <property name="Sheetfile" value="sheet-3.kicad_sch"/>
+      <property name="ki_keywords" value="CMOS DFF"/>
+      <property name="ki_fp_filters" value="DIP*W7.62mm* SOIC*3.9x9.9mm*P1.27mm* TSSOP*4.4x5mm*P0.65mm*"/>
+      <sheetpath names="/Binary divider 1/" tstamps="/18187098-512f-578c-8801-5a796cd96565/"/>
+      <tstamps>d3bd05a9-558f-57c1-bf85-1830a7383820 02a6d834-8e9d-5c54-b0a5-ad9a7bea506b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="5"/>
+            <pin num="3"/>
+            <pin num="6"/>
+            <pin num="4"/>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+        <unit name="B">
+          <pins>
+            <pin num="9"/>
+            <pin num="11"/>
+            <pin num="8"/>
+            <pin num="10"/>
+            <pin num="13"/>
+            <pin num="12"/>
+          </pins>
+        </unit>
+        <unit name="C">
+          <pins>
+            <pin num="14"/>
+            <pin num="7"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U5">
+      <value>CD4013BM96</value>
+      <footprint>Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</footprint>
+      <description>TI CD4013BM96; 4000B CMOS on protected +12V. Do not substitute 74HC logic.</description>
+      <fields>
+        <field name="Footprint">Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">TI CD4013BM96; 4000B CMOS on protected +12V. Do not substitute 74HC logic.</field>
+      </fields>
+      <libsource lib="4xxx" part="4013" description="Dual D  FlipFlop, Set &amp; reset"/>
+      <property name="Sheetname" value="Divide by three 1"/>
+      <property name="Sheetfile" value="sheet-4.kicad_sch"/>
+      <property name="ki_keywords" value="CMOS DFF"/>
+      <property name="ki_fp_filters" value="DIP*W7.62mm* SOIC*3.9x9.9mm*P1.27mm* TSSOP*4.4x5mm*P0.65mm*"/>
+      <sheetpath names="/Divide by three 1/" tstamps="/afe083e2-f920-549b-91af-8be85c5dd371/"/>
+      <tstamps>f2ecdd0f-d958-5489-b2cd-d2ef5709f7c1 7d669802-ef78-5954-97bd-1db86fbb0fc5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="5"/>
+            <pin num="3"/>
+            <pin num="6"/>
+            <pin num="4"/>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+        <unit name="B">
+          <pins>
+            <pin num="9"/>
+            <pin num="11"/>
+            <pin num="8"/>
+            <pin num="10"/>
+            <pin num="13"/>
+            <pin num="12"/>
+          </pins>
+        </unit>
+        <unit name="C">
+          <pins>
+            <pin num="14"/>
+            <pin num="7"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U9">
+      <value>CD4070BPWR</value>
+      <footprint>Package_SO:TSSOP-14_4.4x5mm_P0.65mm</footprint>
+      <description>TI CD4070BPWR; 4000B CMOS on protected +12V. Do not substitute 74HC logic.</description>
+      <fields>
+        <field name="Footprint">Package_SO:TSSOP-14_4.4x5mm_P0.65mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">TI CD4070BPWR; 4000B CMOS on protected +12V. Do not substitute 74HC logic.</field>
+      </fields>
+      <libsource lib="4xxx" part="4070" description="Quad Xor 2 inputs"/>
+      <property name="Sheetname" value="Divide by three 1"/>
+      <property name="Sheetfile" value="sheet-4.kicad_sch"/>
+      <property name="ki_keywords" value="CMOS XOR2"/>
+      <property name="ki_fp_filters" value="DIP?14*"/>
+      <sheetpath names="/Divide by three 1/" tstamps="/afe083e2-f920-549b-91af-8be85c5dd371/"/>
+      <tstamps>e1d6f364-a365-57bf-8f1e-9f026754203f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+        <unit name="B">
+          <pins>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+        <unit name="C">
+          <pins>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+          </pins>
+        </unit>
+        <unit name="D">
+          <pins>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="11"/>
+          </pins>
+        </unit>
+        <unit name="E">
+          <pins>
+            <pin num="14"/>
+            <pin num="7"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U6">
+      <value>CD4013BM96</value>
+      <footprint>Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</footprint>
+      <description>TI CD4013BM96; 4000B CMOS on protected +12V. Do not substitute 74HC logic.</description>
+      <fields>
+        <field name="Footprint">Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">TI CD4013BM96; 4000B CMOS on protected +12V. Do not substitute 74HC logic.</field>
+      </fields>
+      <libsource lib="4xxx" part="4013" description="Dual D  FlipFlop, Set &amp; reset"/>
+      <property name="Sheetname" value="Divide by five 1"/>
+      <property name="Sheetfile" value="sheet-5.kicad_sch"/>
+      <property name="ki_keywords" value="CMOS DFF"/>
+      <property name="ki_fp_filters" value="DIP*W7.62mm* SOIC*3.9x9.9mm*P1.27mm* TSSOP*4.4x5mm*P0.65mm*"/>
+      <sheetpath names="/Divide by five 1/" tstamps="/92024118-f1e3-51ad-bbab-831b0db94976/"/>
+      <tstamps>8484e1c9-a468-5df8-ab2a-5e72a94eaa3c 3ed3db2a-cb02-5cef-9f13-ce7ac33ac73d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="5"/>
+            <pin num="3"/>
+            <pin num="6"/>
+            <pin num="4"/>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+        <unit name="B">
+          <pins>
+            <pin num="9"/>
+            <pin num="11"/>
+            <pin num="8"/>
+            <pin num="10"/>
+            <pin num="13"/>
+            <pin num="12"/>
+          </pins>
+        </unit>
+        <unit name="C">
+          <pins>
+            <pin num="14"/>
+            <pin num="7"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U7">
+      <value>CD4013BM96</value>
+      <footprint>Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</footprint>
+      <description>TI CD4013BM96; 4000B CMOS on protected +12V. Do not substitute 74HC logic.</description>
+      <fields>
+        <field name="Footprint">Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">TI CD4013BM96; 4000B CMOS on protected +12V. Do not substitute 74HC logic.</field>
+      </fields>
+      <libsource lib="4xxx" part="4013" description="Dual D  FlipFlop, Set &amp; reset"/>
+      <property name="Sheetname" value="Divide by five 1"/>
+      <property name="Sheetfile" value="sheet-5.kicad_sch"/>
+      <property name="ki_keywords" value="CMOS DFF"/>
+      <property name="ki_fp_filters" value="DIP*W7.62mm* SOIC*3.9x9.9mm*P1.27mm* TSSOP*4.4x5mm*P0.65mm*"/>
+      <sheetpath names="/Divide by five 1/" tstamps="/92024118-f1e3-51ad-bbab-831b0db94976/"/>
+      <tstamps>503fb9c0-38d3-5c4c-bf5b-40429e1b57b3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="5"/>
+            <pin num="3"/>
+            <pin num="6"/>
+            <pin num="4"/>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+        <unit name="B">
+          <pins>
+            <pin num="9"/>
+            <pin num="11"/>
+            <pin num="8"/>
+            <pin num="10"/>
+            <pin num="13"/>
+            <pin num="12"/>
+          </pins>
+        </unit>
+        <unit name="C">
+          <pins>
+            <pin num="14"/>
+            <pin num="7"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U8">
+      <value>CD4013BM96</value>
+      <footprint>Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</footprint>
+      <description>TI CD4013BM96; 4000B CMOS on protected +12V. Do not substitute 74HC logic.</description>
+      <fields>
+        <field name="Footprint">Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">TI CD4013BM96; 4000B CMOS on protected +12V. Do not substitute 74HC logic.</field>
+      </fields>
+      <libsource lib="4xxx" part="4013" description="Dual D  FlipFlop, Set &amp; reset"/>
+      <property name="Sheetname" value="Divide by seven 1"/>
+      <property name="Sheetfile" value="sheet-6.kicad_sch"/>
+      <property name="ki_keywords" value="CMOS DFF"/>
+      <property name="ki_fp_filters" value="DIP*W7.62mm* SOIC*3.9x9.9mm*P1.27mm* TSSOP*4.4x5mm*P0.65mm*"/>
+      <sheetpath names="/Divide by seven 1/" tstamps="/5957e90f-bb47-510f-a271-95027ad9f833/"/>
+      <tstamps>e637357d-f9e2-56d4-beaf-908d31830d66 748a5aa4-ca0c-5269-9aa8-e603376f2a64</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="5"/>
+            <pin num="3"/>
+            <pin num="6"/>
+            <pin num="4"/>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+        <unit name="B">
+          <pins>
+            <pin num="9"/>
+            <pin num="11"/>
+            <pin num="8"/>
+            <pin num="10"/>
+            <pin num="13"/>
+            <pin num="12"/>
+          </pins>
+        </unit>
+        <unit name="C">
+          <pins>
+            <pin num="14"/>
+            <pin num="7"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C901">
+      <value>10u 50V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Power 1"/>
+      <property name="Sheetfile" value="sheet-7.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power 1/" tstamps="/e93d0c26-3f84-5210-b7d6-7167dfe45c8a/"/>
+      <tstamps>62b7f013-359f-598d-a708-5076d412ce2d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C902">
+      <value>10u 50V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Power 1"/>
+      <property name="Sheetfile" value="sheet-7.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power 1/" tstamps="/e93d0c26-3f84-5210-b7d6-7167dfe45c8a/"/>
+      <tstamps>190514f9-e904-589f-a853-7835af558fa9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C911">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Power 1"/>
+      <property name="Sheetfile" value="sheet-7.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power 1/" tstamps="/e93d0c26-3f84-5210-b7d6-7167dfe45c8a/"/>
+      <tstamps>156edc3a-ab58-5ede-a4ec-792b6a9a923d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C912">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Power 1"/>
+      <property name="Sheetfile" value="sheet-7.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power 1/" tstamps="/e93d0c26-3f84-5210-b7d6-7167dfe45c8a/"/>
+      <tstamps>ecedfd84-9460-5128-8bc5-e05c7453c3ce</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C913">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Power 1"/>
+      <property name="Sheetfile" value="sheet-7.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power 1/" tstamps="/e93d0c26-3f84-5210-b7d6-7167dfe45c8a/"/>
+      <tstamps>abfbd6a5-6129-5808-aa93-ef73850c4791</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C914">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Power 1"/>
+      <property name="Sheetfile" value="sheet-7.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power 1/" tstamps="/e93d0c26-3f84-5210-b7d6-7167dfe45c8a/"/>
+      <tstamps>23c3f743-4e6f-5320-aa6e-4963bafa9066</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C915">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Power 1"/>
+      <property name="Sheetfile" value="sheet-7.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power 1/" tstamps="/e93d0c26-3f84-5210-b7d6-7167dfe45c8a/"/>
+      <tstamps>5790eead-b045-56cc-8f54-d5dc98509c3c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C916">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Power 1"/>
+      <property name="Sheetfile" value="sheet-7.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power 1/" tstamps="/e93d0c26-3f84-5210-b7d6-7167dfe45c8a/"/>
+      <tstamps>f072d26c-2a3e-552f-a6a3-90e15ebb1d84</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C917">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Power 1"/>
+      <property name="Sheetfile" value="sheet-7.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power 1/" tstamps="/e93d0c26-3f84-5210-b7d6-7167dfe45c8a/"/>
+      <tstamps>a675c756-8256-5310-8960-f60fb30535a0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C918">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Power 1"/>
+      <property name="Sheetfile" value="sheet-7.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power 1/" tstamps="/e93d0c26-3f84-5210-b7d6-7167dfe45c8a/"/>
+      <tstamps>9169f698-7b62-5ce9-8428-e4edabcaa88c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C919">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Power 1"/>
+      <property name="Sheetfile" value="sheet-7.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power 1/" tstamps="/e93d0c26-3f84-5210-b7d6-7167dfe45c8a/"/>
+      <tstamps>25d0da9c-7cb8-5055-a445-eb1a4b7bee86</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C920">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Power 1"/>
+      <property name="Sheetfile" value="sheet-7.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power 1/" tstamps="/e93d0c26-3f84-5210-b7d6-7167dfe45c8a/"/>
+      <tstamps>77fee2bf-fb57-5d5b-a735-90e7cfe7417d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C921">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Power 1"/>
+      <property name="Sheetfile" value="sheet-7.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Power 1/" tstamps="/e93d0c26-3f84-5210-b7d6-7167dfe45c8a/"/>
+      <tstamps>12d2fb65-7b09-5f9c-9c8c-7ffc3101d59b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D901">
+      <value>SS14</value>
+      <footprint>Diode_SMD:D_SMA</footprint>
+      <fields>
+        <field name="Footprint">Diode_SMD:D_SMA</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D_Schottky" description="Schottky diode"/>
+      <property name="Sheetname" value="Power 1"/>
+      <property name="Sheetfile" value="sheet-7.kicad_sch"/>
+      <property name="ki_keywords" value="diode Schottky"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Power 1/" tstamps="/e93d0c26-3f84-5210-b7d6-7167dfe45c8a/"/>
+      <tstamps>c078d5c9-b611-5331-8fe5-92c86901dc1a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D902">
+      <value>SS14</value>
+      <footprint>Diode_SMD:D_SMA</footprint>
+      <fields>
+        <field name="Footprint">Diode_SMD:D_SMA</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D_Schottky" description="Schottky diode"/>
+      <property name="Sheetname" value="Power 1"/>
+      <property name="Sheetfile" value="sheet-7.kicad_sch"/>
+      <property name="ki_keywords" value="diode Schottky"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Power 1/" tstamps="/e93d0c26-3f84-5210-b7d6-7167dfe45c8a/"/>
+      <tstamps>5fa38609-9784-57bd-bf9c-880836d7050b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>EURORACK 10</value>
+      <footprint>Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Footprint">Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_02x05_Odd_Even" description="Generic connector, double row, 02x05, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="Power 1"/>
+      <property name="Sheetfile" value="sheet-7.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_2x??_*"/>
+      <sheetpath names="/Power 1/" tstamps="/e93d0c26-3f84-5210-b7d6-7167dfe45c8a/"/>
+      <tstamps>aad4f6b9-1fb1-544e-acb6-d7ef28565832</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="5"/>
+            <pin num="7"/>
+            <pin num="9"/>
+            <pin num="2"/>
+            <pin num="4"/>
+            <pin num="6"/>
+            <pin num="8"/>
+            <pin num="10"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D101">
+      <value>3mm RED</value>
+      <footprint>LED_THT:LED_D3.0mm</footprint>
+      <fields>
+        <field name="Footprint">LED_THT:LED_D3.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="LED" description="Light emitting diode"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="LED diode"/>
+      <property name="ki_fp_filters" value="LED* LED_SMD:* LED_THT:*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>19c42104-bfba-5af2-aa0e-d3606b625ffb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D102">
+      <value>3mm RED</value>
+      <footprint>LED_THT:LED_D3.0mm</footprint>
+      <fields>
+        <field name="Footprint">LED_THT:LED_D3.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="LED" description="Light emitting diode"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="LED diode"/>
+      <property name="ki_fp_filters" value="LED* LED_SMD:* LED_THT:*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>f5ab93ad-10d6-5438-89b9-3b8350f5f3a0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D104">
+      <value>3mm RED</value>
+      <footprint>LED_THT:LED_D3.0mm</footprint>
+      <fields>
+        <field name="Footprint">LED_THT:LED_D3.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="LED" description="Light emitting diode"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="LED diode"/>
+      <property name="ki_fp_filters" value="LED* LED_SMD:* LED_THT:*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>ef3b0848-f7e6-599e-9a55-9d840bb60df9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D105">
+      <value>3mm RED</value>
+      <footprint>LED_THT:LED_D3.0mm</footprint>
+      <fields>
+        <field name="Footprint">LED_THT:LED_D3.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="LED" description="Light emitting diode"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="LED diode"/>
+      <property name="ki_fp_filters" value="LED* LED_SMD:* LED_THT:*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>426191b4-754f-5132-86af-bbcaa1e32182</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J101">
+      <value>2</value>
+      <footprint>Arcore:Thonkiconn_PJ301M12</footprint>
+      <fields>
+        <field name="Footprint">Arcore:Thonkiconn_PJ301M12</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Audio" part="AudioJack2_SwitchT" description="Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="audio jack receptacle mono headphones phone TS connector"/>
+      <property name="ki_fp_filters" value="Jack*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>46cf8832-8cc6-573f-94c3-77b77db43b5d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="S"/>
+            <pin num="T"/>
+            <pin num="TN"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J102">
+      <value>4</value>
+      <footprint>Arcore:Thonkiconn_PJ301M12</footprint>
+      <fields>
+        <field name="Footprint">Arcore:Thonkiconn_PJ301M12</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Audio" part="AudioJack2_SwitchT" description="Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="audio jack receptacle mono headphones phone TS connector"/>
+      <property name="ki_fp_filters" value="Jack*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>fe58ab72-8930-5c1f-8736-4e0cef707191</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="S"/>
+            <pin num="T"/>
+            <pin num="TN"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J103">
+      <value>8</value>
+      <footprint>Arcore:Thonkiconn_PJ301M12</footprint>
+      <fields>
+        <field name="Footprint">Arcore:Thonkiconn_PJ301M12</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Audio" part="AudioJack2_SwitchT" description="Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="audio jack receptacle mono headphones phone TS connector"/>
+      <property name="ki_fp_filters" value="Jack*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>42a43a85-ac4e-54f3-91a7-7a5d8464b83f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="S"/>
+            <pin num="T"/>
+            <pin num="TN"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J104">
+      <value>16</value>
+      <footprint>Arcore:Thonkiconn_PJ301M12</footprint>
+      <fields>
+        <field name="Footprint">Arcore:Thonkiconn_PJ301M12</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Audio" part="AudioJack2_SwitchT" description="Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="audio jack receptacle mono headphones phone TS connector"/>
+      <property name="ki_fp_filters" value="Jack*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>ee460b52-e81f-51ec-adaf-c7ceaee1c8fd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="S"/>
+            <pin num="T"/>
+            <pin num="TN"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J105">
+      <value>32</value>
+      <footprint>Arcore:Thonkiconn_PJ301M12</footprint>
+      <fields>
+        <field name="Footprint">Arcore:Thonkiconn_PJ301M12</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Audio" part="AudioJack2_SwitchT" description="Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="audio jack receptacle mono headphones phone TS connector"/>
+      <property name="ki_fp_filters" value="Jack*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>83818521-c32d-544c-b81d-73f431fee598</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="S"/>
+            <pin num="T"/>
+            <pin num="TN"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J106">
+      <value>64</value>
+      <footprint>Arcore:Thonkiconn_PJ301M12</footprint>
+      <fields>
+        <field name="Footprint">Arcore:Thonkiconn_PJ301M12</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Audio" part="AudioJack2_SwitchT" description="Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="audio jack receptacle mono headphones phone TS connector"/>
+      <property name="ki_fp_filters" value="Jack*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>805b93ca-8590-5727-aa76-2f0300da10ad</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="S"/>
+            <pin num="T"/>
+            <pin num="TN"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q1">
+      <value>BC847</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_BJT" part="BC847" description="0.1A Ic, 45V Vce, NPN Transistor, SOT-23"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="NPN Small Signal Transistor"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>59f4d175-38c3-5e7f-a5c6-966480f42fd9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q2">
+      <value>BC847</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_BJT" part="BC847" description="0.1A Ic, 45V Vce, NPN Transistor, SOT-23"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="NPN Small Signal Transistor"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>2a26eafe-d94c-5021-96d3-20f0aba74ed6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q3">
+      <value>BC847</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_BJT" part="BC847" description="0.1A Ic, 45V Vce, NPN Transistor, SOT-23"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="NPN Small Signal Transistor"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>f098546d-fa7d-590f-8591-15496f693c7c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q4">
+      <value>BC847</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_BJT" part="BC847" description="0.1A Ic, 45V Vce, NPN Transistor, SOT-23"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="NPN Small Signal Transistor"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>2b2a30a3-2051-5c44-986b-957c7305935f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q5">
+      <value>BC847</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_BJT" part="BC847" description="0.1A Ic, 45V Vce, NPN Transistor, SOT-23"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="NPN Small Signal Transistor"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>693c92a8-4c1c-5fd4-94da-9fb0107e9e6d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q6">
+      <value>BC847</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_BJT" part="BC847" description="0.1A Ic, 45V Vce, NPN Transistor, SOT-23"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="NPN Small Signal Transistor"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>ee132ac8-cdde-559e-946b-b31821a42f1b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q7">
+      <value>BC847</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_BJT" part="BC847" description="0.1A Ic, 45V Vce, NPN Transistor, SOT-23"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="NPN Small Signal Transistor"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>853fff3a-9320-505f-89ee-a4d0b4bdaff3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R103">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>77c1929a-10c0-5daf-a7f3-e88a2abd1bf6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R104">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>b38ca38a-9d56-5b5d-88f8-fca7da9d8fba</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R105">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>128029f4-7333-5e75-8b43-7dbdc54af271</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R106">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>10718ef3-8853-5ee9-8c30-eac65928c827</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R107">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>5efab199-b978-5c37-b33e-9a546978b467</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R108">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>65e79d8b-ba56-580b-a359-9835c366adc1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R109">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>b64280e8-a39c-5c08-b500-cbd7883fea9e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R110">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>a6756c81-edca-517e-91ef-6c2c636cb33b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R112">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>b18f2767-e56c-5d10-b4a9-1a0702a33b1a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R113">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>fcefddde-7bd3-5062-a352-e3991feda495</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R114">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>cd775910-bee7-52ac-87fb-f2938fd31c4d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R115">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>08e6922a-2081-54a7-9cdf-8b56bd662c95</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R116">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>73e6a826-9464-59f0-9671-cd13f0b8de8c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R117">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>9b6ca4a3-8202-51b6-b5ea-39cac8fd2157</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R118">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>1534cda9-1d38-55bb-b994-c5dc7ea0c438</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R119">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>3451a663-cd1d-570e-aab5-e65e98df519a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R121">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>c8420ab7-cdae-572a-9994-db60798d9013</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R122">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Binary outputs 1"/>
+      <property name="Sheetfile" value="sheet-8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Binary outputs 1/" tstamps="/3bd2a7ad-86f3-5978-b4ea-f84b96112632/"/>
+      <tstamps>e8ea9747-fe73-53a0-a8d4-d9caefb55f8a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D107">
+      <value>3mm RED</value>
+      <footprint>LED_THT:LED_D3.0mm</footprint>
+      <fields>
+        <field name="Footprint">LED_THT:LED_D3.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="LED" description="Light emitting diode"/>
+      <property name="Sheetname" value="Binary outputs 2"/>
+      <property name="Sheetfile" value="sheet-9.kicad_sch"/>
+      <property name="ki_keywords" value="LED diode"/>
+      <property name="ki_fp_filters" value="LED* LED_SMD:* LED_THT:*"/>
+      <sheetpath names="/Binary outputs 2/" tstamps="/aab0d460-3f15-572a-9cd4-53f79f68a592/"/>
+      <tstamps>24200fae-e5f9-5ed6-9220-0ee3196d65d3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J107">
+      <value>128</value>
+      <footprint>Arcore:Thonkiconn_PJ301M12</footprint>
+      <fields>
+        <field name="Footprint">Arcore:Thonkiconn_PJ301M12</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Audio" part="AudioJack2_SwitchT" description="Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"/>
+      <property name="Sheetname" value="Binary outputs 2"/>
+      <property name="Sheetfile" value="sheet-9.kicad_sch"/>
+      <property name="ki_keywords" value="audio jack receptacle mono headphones phone TS connector"/>
+      <property name="ki_fp_filters" value="Jack*"/>
+      <sheetpath names="/Binary outputs 2/" tstamps="/aab0d460-3f15-572a-9cd4-53f79f68a592/"/>
+      <tstamps>57353a75-79a3-5625-9359-5b52ce89a9a2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="S"/>
+            <pin num="T"/>
+            <pin num="TN"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J108">
+      <value>256</value>
+      <footprint>Arcore:Thonkiconn_PJ301M12</footprint>
+      <fields>
+        <field name="Footprint">Arcore:Thonkiconn_PJ301M12</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Audio" part="AudioJack2_SwitchT" description="Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"/>
+      <property name="Sheetname" value="Binary outputs 2"/>
+      <property name="Sheetfile" value="sheet-9.kicad_sch"/>
+      <property name="ki_keywords" value="audio jack receptacle mono headphones phone TS connector"/>
+      <property name="ki_fp_filters" value="Jack*"/>
+      <sheetpath names="/Binary outputs 2/" tstamps="/aab0d460-3f15-572a-9cd4-53f79f68a592/"/>
+      <tstamps>a2e73c5d-bc17-5e63-a2e5-526c2a2393d2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="S"/>
+            <pin num="T"/>
+            <pin num="TN"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q8">
+      <value>BC847</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_BJT" part="BC847" description="0.1A Ic, 45V Vce, NPN Transistor, SOT-23"/>
+      <property name="Sheetname" value="Binary outputs 2"/>
+      <property name="Sheetfile" value="sheet-9.kicad_sch"/>
+      <property name="ki_keywords" value="NPN Small Signal Transistor"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/Binary outputs 2/" tstamps="/aab0d460-3f15-572a-9cd4-53f79f68a592/"/>
+      <tstamps>467ef9a5-de7c-5266-8616-26469b160341</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R123">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Binary outputs 2"/>
+      <property name="Sheetfile" value="sheet-9.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Binary outputs 2/" tstamps="/aab0d460-3f15-572a-9cd4-53f79f68a592/"/>
+      <tstamps>9c4941ad-c4de-51db-b9dc-4fbc7b639504</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R124">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Binary outputs 2"/>
+      <property name="Sheetfile" value="sheet-9.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Binary outputs 2/" tstamps="/aab0d460-3f15-572a-9cd4-53f79f68a592/"/>
+      <tstamps>5c1e98a8-1c77-5c46-a97d-3f45a09c3b5b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R125">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Binary outputs 2"/>
+      <property name="Sheetfile" value="sheet-9.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Binary outputs 2/" tstamps="/aab0d460-3f15-572a-9cd4-53f79f68a592/"/>
+      <tstamps>5b337ebc-bad3-599e-8bbb-fad02985d2fd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D109">
+      <value>3mm RED</value>
+      <footprint>LED_THT:LED_D3.0mm</footprint>
+      <fields>
+        <field name="Footprint">LED_THT:LED_D3.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="LED" description="Light emitting diode"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="LED diode"/>
+      <property name="ki_fp_filters" value="LED* LED_SMD:* LED_THT:*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>2b5532f5-3ffe-551c-aa67-ecc74e654a6b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D111">
+      <value>3mm RED</value>
+      <footprint>LED_THT:LED_D3.0mm</footprint>
+      <fields>
+        <field name="Footprint">LED_THT:LED_D3.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="LED" description="Light emitting diode"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="LED diode"/>
+      <property name="ki_fp_filters" value="LED* LED_SMD:* LED_THT:*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>5bf82ded-b2a6-5682-88a1-d294badb0ecd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D113">
+      <value>3mm RED</value>
+      <footprint>LED_THT:LED_D3.0mm</footprint>
+      <fields>
+        <field name="Footprint">LED_THT:LED_D3.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="LED" description="Light emitting diode"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="LED diode"/>
+      <property name="ki_fp_filters" value="LED* LED_SMD:* LED_THT:*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>a01d9fd1-3a9c-5035-8da5-218a29f98e35</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J109">
+      <value>1.5</value>
+      <footprint>Arcore:Thonkiconn_PJ301M12</footprint>
+      <fields>
+        <field name="Footprint">Arcore:Thonkiconn_PJ301M12</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Audio" part="AudioJack2_SwitchT" description="Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="audio jack receptacle mono headphones phone TS connector"/>
+      <property name="ki_fp_filters" value="Jack*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>9a959358-8e27-53a7-a804-1d0b5a01a249</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="S"/>
+            <pin num="T"/>
+            <pin num="TN"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J110">
+      <value>3</value>
+      <footprint>Arcore:Thonkiconn_PJ301M12</footprint>
+      <fields>
+        <field name="Footprint">Arcore:Thonkiconn_PJ301M12</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Audio" part="AudioJack2_SwitchT" description="Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="audio jack receptacle mono headphones phone TS connector"/>
+      <property name="ki_fp_filters" value="Jack*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>35f92dd8-64cb-5c5c-a61b-38ee7cb24c13</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="S"/>
+            <pin num="T"/>
+            <pin num="TN"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J111">
+      <value>2.5</value>
+      <footprint>Arcore:Thonkiconn_PJ301M12</footprint>
+      <fields>
+        <field name="Footprint">Arcore:Thonkiconn_PJ301M12</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Audio" part="AudioJack2_SwitchT" description="Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="audio jack receptacle mono headphones phone TS connector"/>
+      <property name="ki_fp_filters" value="Jack*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>9eb043eb-0c6f-5434-8a35-93b9946599bf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="S"/>
+            <pin num="T"/>
+            <pin num="TN"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J112">
+      <value>5</value>
+      <footprint>Arcore:Thonkiconn_PJ301M12</footprint>
+      <fields>
+        <field name="Footprint">Arcore:Thonkiconn_PJ301M12</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Audio" part="AudioJack2_SwitchT" description="Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="audio jack receptacle mono headphones phone TS connector"/>
+      <property name="ki_fp_filters" value="Jack*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>40974da3-88e4-59b8-908c-2bc56d31400a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="S"/>
+            <pin num="T"/>
+            <pin num="TN"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J113">
+      <value>3.5</value>
+      <footprint>Arcore:Thonkiconn_PJ301M12</footprint>
+      <fields>
+        <field name="Footprint">Arcore:Thonkiconn_PJ301M12</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Audio" part="AudioJack2_SwitchT" description="Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="audio jack receptacle mono headphones phone TS connector"/>
+      <property name="ki_fp_filters" value="Jack*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>6cab9c75-b50b-5514-8bfe-49ba8bf6bc0b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="S"/>
+            <pin num="T"/>
+            <pin num="TN"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J114">
+      <value>7</value>
+      <footprint>Arcore:Thonkiconn_PJ301M12</footprint>
+      <fields>
+        <field name="Footprint">Arcore:Thonkiconn_PJ301M12</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Audio" part="AudioJack2_SwitchT" description="Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="audio jack receptacle mono headphones phone TS connector"/>
+      <property name="ki_fp_filters" value="Jack*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>212c7e0f-7fa3-5ddc-9065-8c5043c18820</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="S"/>
+            <pin num="T"/>
+            <pin num="TN"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q9">
+      <value>BC847</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_BJT" part="BC847" description="0.1A Ic, 45V Vce, NPN Transistor, SOT-23"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="NPN Small Signal Transistor"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>3851d3d8-7d8c-5be2-aeac-7e0b7ba551ad</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q10">
+      <value>BC847</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_BJT" part="BC847" description="0.1A Ic, 45V Vce, NPN Transistor, SOT-23"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="NPN Small Signal Transistor"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>af0f2de2-7215-550e-82cf-85f1b9923c47</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q11">
+      <value>BC847</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_BJT" part="BC847" description="0.1A Ic, 45V Vce, NPN Transistor, SOT-23"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="NPN Small Signal Transistor"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>1a9ac565-34dc-5c37-b809-dcb29c92634c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q12">
+      <value>BC847</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_BJT" part="BC847" description="0.1A Ic, 45V Vce, NPN Transistor, SOT-23"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="NPN Small Signal Transistor"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>1d0d92df-289e-50e3-9099-8031a590c129</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q13">
+      <value>BC847</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_BJT" part="BC847" description="0.1A Ic, 45V Vce, NPN Transistor, SOT-23"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="NPN Small Signal Transistor"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>8c850893-24fd-5a37-baa5-93a8479ef082</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q14">
+      <value>BC847</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_BJT" part="BC847" description="0.1A Ic, 45V Vce, NPN Transistor, SOT-23"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="NPN Small Signal Transistor"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>9fb451c6-7ad3-5bba-9ffa-163b5ae2289a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R127">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>ae7c038c-45c5-5649-807c-56e85a0f209e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R128">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>bd51b0e8-da8c-54fa-b0c6-f54b79882e63</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R129">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>3f4adad4-0220-5c98-980d-4554f8f370e3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R130">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>8df35141-64b2-51e5-b115-a7e7f34c39ce</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R131">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>e8d70ab9-c47d-520f-903a-fa808826151a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R133">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>5a4c7fa0-b40e-5231-98e8-43ff5dc26560</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R134">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>009531aa-99be-56c0-9e0a-45de43a7f8f0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R135">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>f349521d-310a-502f-8c43-2e3aa65c8f6d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R136">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>e760b60f-3339-5e40-ab00-835dea8f4f2c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R137">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>30b7fd97-cb28-5e21-b57b-7fc2db7c64bf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R139">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>3bbf3ce0-62e4-598b-ac3a-aa19b8ae7006</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R140">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>0b4c265b-cb3a-5326-b532-cca7e042cdb3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R141">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>e6703e5b-2c0a-574c-b4a3-c8c532c5589a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R142">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>082044af-8315-56b7-b453-36157fa6a5f3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R143">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Odd outputs 1"/>
+      <property name="Sheetfile" value="sheet-10.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Odd outputs 1/" tstamps="/12646e30-f6ea-5253-a7cb-84aa3fc55e5b/"/>
+      <tstamps>e5cf6675-5cc9-556a-8d2f-bc39059c63a7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="4xxx" part="4013">
+      <description>Dual D  FlipFlop, Set &amp; reset</description>
+      <docs>http://www.onsemi.com/pub/Collateral/MC14013B-D.PDF</docs>
+      <footprints>
+        <fp>DIP*W7.62mm*</fp>
+        <fp>SOIC*3.9x9.9mm*P1.27mm*</fp>
+        <fp>TSSOP*4.4x5mm*P0.65mm*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">4013</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">http://www.onsemi.com/pub/Collateral/MC14013B-D.PDF</field>
+        <field name="Description">Dual D  FlipFlop, Set &amp; reset</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Q" type="output"/>
+        <pin num="2" name="~{Q}" type="output"/>
+        <pin num="3" name="C" type="input"/>
+        <pin num="4" name="R" type="input"/>
+        <pin num="5" name="D" type="input"/>
+        <pin num="6" name="S" type="input"/>
+        <pin num="7" name="VSS" type="power_in"/>
+        <pin num="8" name="S" type="input"/>
+        <pin num="9" name="D" type="input"/>
+        <pin num="10" name="R" type="input"/>
+        <pin num="11" name="C" type="input"/>
+        <pin num="12" name="~{Q}" type="output"/>
+        <pin num="13" name="Q" type="output"/>
+        <pin num="14" name="VDD" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="4xxx" part="4070">
+      <description>Quad Xor 2 inputs</description>
+      <docs>http://www.intersil.com/content/dam/Intersil/documents/cd40/cd4070bms-77bms.pdf</docs>
+      <footprints>
+        <fp>DIP?14*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">4070</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">http://www.intersil.com/content/dam/Intersil/documents/cd40/cd4070bms-77bms.pdf</field>
+        <field name="Description">Quad Xor 2 inputs</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="input"/>
+        <pin num="2" name="" type="input"/>
+        <pin num="3" name="" type="output"/>
+        <pin num="4" name="" type="output"/>
+        <pin num="5" name="" type="input"/>
+        <pin num="6" name="" type="input"/>
+        <pin num="7" name="VSS" type="power_in"/>
+        <pin num="8" name="" type="input"/>
+        <pin num="9" name="" type="input"/>
+        <pin num="10" name="" type="output"/>
+        <pin num="11" name="" type="output"/>
+        <pin num="12" name="" type="input"/>
+        <pin num="13" name="" type="input"/>
+        <pin num="14" name="VDD" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="4xxx_IEEE" part="4024">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">4024</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~{CLK}" type="input"/>
+        <pin num="2" name="MR" type="input"/>
+        <pin num="3" name="Q6" type="output"/>
+        <pin num="4" name="Q5" type="output"/>
+        <pin num="5" name="Q4" type="output"/>
+        <pin num="6" name="Q3" type="output"/>
+        <pin num="7" name="VSS" type="power_in"/>
+        <pin num="9" name="Q2" type="output"/>
+        <pin num="11" name="Q1" type="output"/>
+        <pin num="12" name="Q0" type="output"/>
+        <pin num="14" name="VDD" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Amplifier_Operational" part="TL072">
+      <description>Dual Low-Noise JFET-Input Operational Amplifiers, DIP-8/SOIC-8</description>
+      <docs>http://www.ti.com/lit/ds/symlink/tl071.pdf</docs>
+      <footprints>
+        <fp>SOIC*3.9x4.9mm*P1.27mm*</fp>
+        <fp>DIP*W7.62mm*</fp>
+        <fp>TO*99*</fp>
+        <fp>OnSemi*Micro8*</fp>
+        <fp>TSSOP*3x3mm*P0.65mm*</fp>
+        <fp>TSSOP*4.4x3mm*P0.65mm*</fp>
+        <fp>MSOP*3x3mm*P0.65mm*</fp>
+        <fp>SSOP*3.9x4.9mm*P0.635mm*</fp>
+        <fp>LFCSP*2x2mm*P0.5mm*</fp>
+        <fp>*SIP*</fp>
+        <fp>SOIC*5.3x6.2mm*P1.27mm*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TL072</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">http://www.ti.com/lit/ds/symlink/tl071.pdf</field>
+        <field name="Description">Dual Low-Noise JFET-Input Operational Amplifiers, DIP-8/SOIC-8</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="output"/>
+        <pin num="2" name="-" type="input"/>
+        <pin num="3" name="+" type="input"/>
+        <pin num="4" name="V-" type="power_in"/>
+        <pin num="5" name="+" type="input"/>
+        <pin num="6" name="-" type="input"/>
+        <pin num="7" name="" type="output"/>
+        <pin num="8" name="V+" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Audio" part="AudioJack2_SwitchT">
+      <description>Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)</description>
+      <footprints>
+        <fp>Jack*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">AudioJack2_SwitchT</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)</field>
+      </fields>
+      <pins>
+        <pin num="S" name="" type="passive"/>
+        <pin num="T" name="" type="passive"/>
+        <pin num="TN" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_02x05_Odd_Even">
+      <description>Generic connector, double row, 02x05, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_2x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_02x05_Odd_Even</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, double row, 02x05, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+        <pin num="6" name="Pin_6" type="passive"/>
+        <pin num="7" name="Pin_7" type="passive"/>
+        <pin num="8" name="Pin_8" type="passive"/>
+        <pin num="9" name="Pin_9" type="passive"/>
+        <pin num="10" name="Pin_10" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="C">
+      <description>Unpolarized capacitor</description>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="D">
+      <description>Diode</description>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Diode</field>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="D_Schottky">
+      <description>Schottky diode</description>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D_Schottky</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Schottky diode</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="LED">
+      <description>Light emitting diode</description>
+      <footprints>
+        <fp>LED*</fp>
+        <fp>LED_SMD:*</fp>
+        <fp>LED_THT:*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">LED</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Light emitting diode</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Transistor_BJT" part="BC847">
+      <description>0.1A Ic, 45V Vce, NPN Transistor, SOT-23</description>
+      <docs>http://www.infineon.com/dgdl/Infineon-BC847SERIES_BC848SERIES_BC849SERIES_BC850SERIES-DS-v01_01-en.pdf?fileId=db3a304314dca389011541d4630a1657</docs>
+      <footprints>
+        <fp>SOT?23*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">BC847</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">http://www.infineon.com/dgdl/Infineon-BC847SERIES_BC848SERIES_BC849SERIES_BC850SERIES-DS-v01_01-en.pdf?fileId=db3a304314dca389011541d4630a1657</field>
+        <field name="Description">0.1A Ic, 45V Vce, NPN Transistor, SOT-23</field>
+        <field name="Sim.Device">NPN</field>
+        <field name="Sim.Pins">1=B 2=E 3=C</field>
+      </fields>
+      <pins>
+        <pin num="1" name="B" type="input"/>
+        <pin num="2" name="E" type="passive"/>
+        <pin num="3" name="C" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="4xxx">
+      <uri>${KICAD10_SYMBOL_DIR}/4xxx.kicad_sym</uri>
+    </library>
+    <library logical="4xxx_IEEE">
+      <uri>${KICAD10_SYMBOL_DIR}/4xxx_IEEE.kicad_sym</uri>
+    </library>
+    <library logical="Amplifier_Operational">
+      <uri>${KICAD10_SYMBOL_DIR}/Amplifier_Operational.kicad_sym</uri>
+    </library>
+    <library logical="Connector_Audio">
+      <uri>${KICAD10_SYMBOL_DIR}/Connector_Audio.kicad_sym</uri>
+    </library>
+    <library logical="Connector_Generic">
+      <uri>${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_sym</uri>
+    </library>
+    <library logical="Device">
+      <uri>${KICAD10_SYMBOL_DIR}/Device.kicad_sym</uri>
+    </library>
+    <library logical="Transistor_BJT">
+      <uri>${KICAD10_SYMBOL_DIR}/Transistor_BJT.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="+12V" class="Power">
+      <node ref="C901" pin="1" pintype="passive"/>
+      <node ref="C911" pin="1" pintype="passive"/>
+      <node ref="C913" pin="1" pintype="passive"/>
+      <node ref="C915" pin="1" pintype="passive"/>
+      <node ref="C916" pin="1" pintype="passive"/>
+      <node ref="C917" pin="1" pintype="passive"/>
+      <node ref="C918" pin="1" pintype="passive"/>
+      <node ref="C919" pin="1" pintype="passive"/>
+      <node ref="C920" pin="1" pintype="passive"/>
+      <node ref="C921" pin="1" pintype="passive"/>
+      <node ref="D901" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="Q1" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="Q10" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="Q11" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="Q12" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="Q13" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="Q14" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="Q2" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="Q3" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="Q4" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="Q5" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="Q6" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="Q7" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="Q8" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="Q9" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="R20" pin="1" pintype="passive"/>
+      <node ref="U1" pin="8" pinfunction="V+_8" pintype="power_in"/>
+      <node ref="U2" pin="8" pinfunction="V+_8" pintype="power_in"/>
+      <node ref="U3" pin="14" pinfunction="VDD_14" pintype="power_in"/>
+      <node ref="U4" pin="14" pinfunction="VDD_14" pintype="power_in"/>
+      <node ref="U5" pin="14" pinfunction="VDD_14" pintype="power_in"/>
+      <node ref="U6" pin="14" pinfunction="VDD_14" pintype="power_in"/>
+      <node ref="U7" pin="14" pinfunction="VDD_14" pintype="power_in"/>
+      <node ref="U8" pin="14" pinfunction="VDD_14" pintype="power_in"/>
+      <node ref="U9" pin="14" pinfunction="VDD_14" pintype="power_in"/>
+    </net>
+    <net code="2" name="-12V" class="Power">
+      <node ref="C902" pin="1" pintype="passive"/>
+      <node ref="C912" pin="1" pintype="passive"/>
+      <node ref="C914" pin="1" pintype="passive"/>
+      <node ref="D902" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="V-_4" pintype="power_in"/>
+      <node ref="U2" pin="4" pinfunction="V-_4" pintype="power_in"/>
+    </net>
+    <net code="3" name="CLK3_XOR" class="Default">
+      <node ref="U5" pin="3" pinfunction="C_3" pintype="input"/>
+      <node ref="U9" pin="11" pintype="output"/>
+    </net>
+    <net code="4" name="CLK5_XOR_A" class="Default">
+      <node ref="U6" pin="3" pinfunction="C_3" pintype="input"/>
+      <node ref="U9" pin="3" pintype="output"/>
+    </net>
+    <net code="5" name="CLK5_XOR_C" class="Default">
+      <node ref="U7" pin="3" pinfunction="C_3" pintype="input"/>
+      <node ref="U9" pin="4" pintype="output"/>
+    </net>
+    <net code="6" name="CLK7_XOR" class="Default">
+      <node ref="U7" pin="11" pinfunction="C_11" pintype="input"/>
+      <node ref="U9" pin="10" pintype="output"/>
+    </net>
+    <net code="7" name="DIV1_5" class="Default">
+      <node ref="Q9" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="U5" pin="2" pinfunction="~{Q}_2" pintype="output"/>
+      <node ref="U5" pin="5" pinfunction="D_5" pintype="input"/>
+    </net>
+    <net code="8" name="DIV2" class="Default">
+      <node ref="Q1" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="U3" pin="12" pinfunction="Q0_12" pintype="output"/>
+    </net>
+    <net code="9" name="DIV2_5" class="Default">
+      <node ref="Q11" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="U6" pin="11" pinfunction="C_11" pintype="input"/>
+      <node ref="U7" pin="1" pinfunction="Q_1" pintype="output"/>
+    </net>
+    <net code="10" name="DIV3" class="Default">
+      <node ref="Q10" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="U5" pin="13" pinfunction="Q_13" pintype="output"/>
+      <node ref="U9" pin="12" pintype="input"/>
+    </net>
+    <net code="11" name="DIV3_5" class="Default">
+      <node ref="Q13" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="U8" pin="12" pinfunction="~{Q}_12" pintype="output"/>
+      <node ref="U8" pin="9" pinfunction="D_9" pintype="input"/>
+    </net>
+    <net code="12" name="DIV4" class="Default">
+      <node ref="Q2" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="U3" pin="11" pinfunction="Q1_11" pintype="output"/>
+    </net>
+    <net code="13" name="DIV5" class="Default">
+      <node ref="Q12" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="U6" pin="13" pinfunction="Q_13" pintype="output"/>
+      <node ref="U9" pin="1" pintype="input"/>
+      <node ref="U9" pin="5" pintype="input"/>
+    </net>
+    <net code="14" name="DIV7" class="Default">
+      <node ref="Q14" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="U8" pin="1" pinfunction="Q_1" pintype="output"/>
+    </net>
+    <net code="15" name="DIV8" class="Default">
+      <node ref="Q3" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="U3" pin="9" pinfunction="Q2_9" pintype="output"/>
+    </net>
+    <net code="16" name="DIV16" class="Default">
+      <node ref="Q4" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="U3" pin="6" pinfunction="Q3_6" pintype="output"/>
+    </net>
+    <net code="17" name="DIV32" class="Default">
+      <node ref="Q5" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="U3" pin="5" pinfunction="Q4_5" pintype="output"/>
+    </net>
+    <net code="18" name="DIV64" class="Default">
+      <node ref="Q6" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="U3" pin="4" pinfunction="Q5_4" pintype="output"/>
+    </net>
+    <net code="19" name="DIV128" class="Default">
+      <node ref="Q7" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="U3" pin="3" pinfunction="Q6_3" pintype="output"/>
+      <node ref="U4" pin="3" pinfunction="C_3" pintype="input"/>
+    </net>
+    <net code="20" name="DIV256" class="Default">
+      <node ref="Q8" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="U4" pin="1" pinfunction="Q_1" pintype="output"/>
+    </net>
+    <net code="21" name="FIVE_A" class="Default">
+      <node ref="U6" pin="1" pinfunction="Q_1" pintype="output"/>
+      <node ref="U9" pin="6" pintype="input"/>
+    </net>
+    <net code="22" name="FIVE_NA" class="Default">
+      <node ref="U6" pin="2" pinfunction="~{Q}_2" pintype="output"/>
+      <node ref="U6" pin="5" pinfunction="D_5" pintype="input"/>
+    </net>
+    <net code="23" name="FIVE_NB" class="Default">
+      <node ref="U6" pin="12" pinfunction="~{Q}_12" pintype="output"/>
+      <node ref="U6" pin="9" pinfunction="D_9" pintype="input"/>
+    </net>
+    <net code="24" name="FIVE_NC" class="Default">
+      <node ref="U7" pin="2" pinfunction="~{Q}_2" pintype="output"/>
+      <node ref="U7" pin="5" pinfunction="D_5" pintype="input"/>
+    </net>
+    <net code="25" name="G1_EMIT" class="Default">
+      <node ref="Q1" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="R103" pin="1" pintype="passive"/>
+      <node ref="R105" pin="1" pintype="passive"/>
+    </net>
+    <net code="26" name="G1_LED" class="Default">
+      <node ref="D101" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R105" pin="2" pintype="passive"/>
+    </net>
+    <net code="27" name="G1_OUT" class="Default">
+      <node ref="J101" pin="T" pintype="passive"/>
+      <node ref="R103" pin="2" pintype="passive"/>
+      <node ref="R104" pin="1" pintype="passive"/>
+    </net>
+    <net code="28" name="G2_EMIT" class="Default">
+      <node ref="Q2" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="R106" pin="1" pintype="passive"/>
+      <node ref="R108" pin="1" pintype="passive"/>
+    </net>
+    <net code="29" name="G2_LED" class="Default">
+      <node ref="D102" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R108" pin="2" pintype="passive"/>
+    </net>
+    <net code="30" name="G2_OUT" class="Default">
+      <node ref="J102" pin="T" pintype="passive"/>
+      <node ref="R106" pin="2" pintype="passive"/>
+      <node ref="R107" pin="1" pintype="passive"/>
+    </net>
+    <net code="31" name="G3_EMIT" class="Default">
+      <node ref="Q3" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="R109" pin="1" pintype="passive"/>
+    </net>
+    <net code="32" name="G3_OUT" class="Default">
+      <node ref="J103" pin="T" pintype="passive"/>
+      <node ref="R109" pin="2" pintype="passive"/>
+      <node ref="R110" pin="1" pintype="passive"/>
+    </net>
+    <net code="33" name="G4_EMIT" class="Default">
+      <node ref="Q4" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="R112" pin="1" pintype="passive"/>
+      <node ref="R114" pin="1" pintype="passive"/>
+    </net>
+    <net code="34" name="G4_LED" class="Default">
+      <node ref="D104" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R114" pin="2" pintype="passive"/>
+    </net>
+    <net code="35" name="G4_OUT" class="Default">
+      <node ref="J104" pin="T" pintype="passive"/>
+      <node ref="R112" pin="2" pintype="passive"/>
+      <node ref="R113" pin="1" pintype="passive"/>
+    </net>
+    <net code="36" name="G5_EMIT" class="Default">
+      <node ref="Q5" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="R115" pin="1" pintype="passive"/>
+      <node ref="R117" pin="1" pintype="passive"/>
+    </net>
+    <net code="37" name="G5_LED" class="Default">
+      <node ref="D105" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R117" pin="2" pintype="passive"/>
+    </net>
+    <net code="38" name="G5_OUT" class="Default">
+      <node ref="J105" pin="T" pintype="passive"/>
+      <node ref="R115" pin="2" pintype="passive"/>
+      <node ref="R116" pin="1" pintype="passive"/>
+    </net>
+    <net code="39" name="G6_EMIT" class="Default">
+      <node ref="Q6" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="R118" pin="1" pintype="passive"/>
+    </net>
+    <net code="40" name="G6_OUT" class="Default">
+      <node ref="J106" pin="T" pintype="passive"/>
+      <node ref="R118" pin="2" pintype="passive"/>
+      <node ref="R119" pin="1" pintype="passive"/>
+    </net>
+    <net code="41" name="G7_EMIT" class="Default">
+      <node ref="Q7" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="R121" pin="1" pintype="passive"/>
+      <node ref="R123" pin="1" pintype="passive"/>
+    </net>
+    <net code="42" name="G7_LED" class="Default">
+      <node ref="D107" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R123" pin="2" pintype="passive"/>
+    </net>
+    <net code="43" name="G7_OUT" class="Default">
+      <node ref="J107" pin="T" pintype="passive"/>
+      <node ref="R121" pin="2" pintype="passive"/>
+      <node ref="R122" pin="1" pintype="passive"/>
+    </net>
+    <net code="44" name="G8_EMIT" class="Default">
+      <node ref="Q8" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="R124" pin="1" pintype="passive"/>
+    </net>
+    <net code="45" name="G8_OUT" class="Default">
+      <node ref="J108" pin="T" pintype="passive"/>
+      <node ref="R124" pin="2" pintype="passive"/>
+      <node ref="R125" pin="1" pintype="passive"/>
+    </net>
+    <net code="46" name="G9_EMIT" class="Default">
+      <node ref="Q9" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="R127" pin="1" pintype="passive"/>
+      <node ref="R129" pin="1" pintype="passive"/>
+    </net>
+    <net code="47" name="G9_LED" class="Default">
+      <node ref="D109" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R129" pin="2" pintype="passive"/>
+    </net>
+    <net code="48" name="G9_OUT" class="Default">
+      <node ref="J109" pin="T" pintype="passive"/>
+      <node ref="R127" pin="2" pintype="passive"/>
+      <node ref="R128" pin="1" pintype="passive"/>
+    </net>
+    <net code="49" name="G10_EMIT" class="Default">
+      <node ref="Q10" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="R130" pin="1" pintype="passive"/>
+    </net>
+    <net code="50" name="G10_OUT" class="Default">
+      <node ref="J110" pin="T" pintype="passive"/>
+      <node ref="R130" pin="2" pintype="passive"/>
+      <node ref="R131" pin="1" pintype="passive"/>
+    </net>
+    <net code="51" name="G11_EMIT" class="Default">
+      <node ref="Q11" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="R133" pin="1" pintype="passive"/>
+      <node ref="R135" pin="1" pintype="passive"/>
+    </net>
+    <net code="52" name="G11_LED" class="Default">
+      <node ref="D111" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R135" pin="2" pintype="passive"/>
+    </net>
+    <net code="53" name="G11_OUT" class="Default">
+      <node ref="J111" pin="T" pintype="passive"/>
+      <node ref="R133" pin="2" pintype="passive"/>
+      <node ref="R134" pin="1" pintype="passive"/>
+    </net>
+    <net code="54" name="G12_EMIT" class="Default">
+      <node ref="Q12" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="R136" pin="1" pintype="passive"/>
+    </net>
+    <net code="55" name="G12_OUT" class="Default">
+      <node ref="J112" pin="T" pintype="passive"/>
+      <node ref="R136" pin="2" pintype="passive"/>
+      <node ref="R137" pin="1" pintype="passive"/>
+    </net>
+    <net code="56" name="G13_EMIT" class="Default">
+      <node ref="Q13" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="R139" pin="1" pintype="passive"/>
+      <node ref="R141" pin="1" pintype="passive"/>
+    </net>
+    <net code="57" name="G13_LED" class="Default">
+      <node ref="D113" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R141" pin="2" pintype="passive"/>
+    </net>
+    <net code="58" name="G13_OUT" class="Default">
+      <node ref="J113" pin="T" pintype="passive"/>
+      <node ref="R139" pin="2" pintype="passive"/>
+      <node ref="R140" pin="1" pintype="passive"/>
+    </net>
+    <net code="59" name="G14_EMIT" class="Default">
+      <node ref="Q14" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="R142" pin="1" pintype="passive"/>
+    </net>
+    <net code="60" name="G14_OUT" class="Default">
+      <node ref="J114" pin="T" pintype="passive"/>
+      <node ref="R142" pin="2" pintype="passive"/>
+      <node ref="R143" pin="1" pintype="passive"/>
+    </net>
+    <net code="61" name="GND" class="Default">
+      <node ref="C901" pin="2" pintype="passive"/>
+      <node ref="C902" pin="2" pintype="passive"/>
+      <node ref="C911" pin="2" pintype="passive"/>
+      <node ref="C912" pin="2" pintype="passive"/>
+      <node ref="C913" pin="2" pintype="passive"/>
+      <node ref="C914" pin="2" pintype="passive"/>
+      <node ref="C915" pin="2" pintype="passive"/>
+      <node ref="C916" pin="2" pintype="passive"/>
+      <node ref="C917" pin="2" pintype="passive"/>
+      <node ref="C918" pin="2" pintype="passive"/>
+      <node ref="C919" pin="2" pintype="passive"/>
+      <node ref="C920" pin="2" pintype="passive"/>
+      <node ref="C921" pin="2" pintype="passive"/>
+      <node ref="D101" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D102" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D104" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D105" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D107" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D109" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D111" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D113" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="J1" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="J1" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
+      <node ref="J1" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
+      <node ref="J1" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
+      <node ref="J1" pin="7" pinfunction="Pin_7_7" pintype="passive"/>
+      <node ref="J1" pin="8" pinfunction="Pin_8_8" pintype="passive"/>
+      <node ref="J10" pin="S" pintype="passive"/>
+      <node ref="J10" pin="TN" pintype="passive"/>
+      <node ref="J101" pin="S" pintype="passive"/>
+      <node ref="J102" pin="S" pintype="passive"/>
+      <node ref="J103" pin="S" pintype="passive"/>
+      <node ref="J104" pin="S" pintype="passive"/>
+      <node ref="J105" pin="S" pintype="passive"/>
+      <node ref="J106" pin="S" pintype="passive"/>
+      <node ref="J107" pin="S" pintype="passive"/>
+      <node ref="J108" pin="S" pintype="passive"/>
+      <node ref="J109" pin="S" pintype="passive"/>
+      <node ref="J11" pin="S" pintype="passive"/>
+      <node ref="J110" pin="S" pintype="passive"/>
+      <node ref="J111" pin="S" pintype="passive"/>
+      <node ref="J112" pin="S" pintype="passive"/>
+      <node ref="J113" pin="S" pintype="passive"/>
+      <node ref="J114" pin="S" pintype="passive"/>
+      <node ref="J12" pin="S" pintype="passive"/>
+      <node ref="J13" pin="S" pintype="passive"/>
+      <node ref="R104" pin="2" pintype="passive"/>
+      <node ref="R107" pin="2" pintype="passive"/>
+      <node ref="R11" pin="2" pintype="passive"/>
+      <node ref="R110" pin="2" pintype="passive"/>
+      <node ref="R113" pin="2" pintype="passive"/>
+      <node ref="R116" pin="2" pintype="passive"/>
+      <node ref="R119" pin="2" pintype="passive"/>
+      <node ref="R122" pin="2" pintype="passive"/>
+      <node ref="R125" pin="2" pintype="passive"/>
+      <node ref="R128" pin="2" pintype="passive"/>
+      <node ref="R131" pin="2" pintype="passive"/>
+      <node ref="R134" pin="2" pintype="passive"/>
+      <node ref="R137" pin="2" pintype="passive"/>
+      <node ref="R140" pin="2" pintype="passive"/>
+      <node ref="R143" pin="2" pintype="passive"/>
+      <node ref="R21" pin="2" pintype="passive"/>
+      <node ref="R31" pin="2" pintype="passive"/>
+      <node ref="R32" pin="2" pintype="passive"/>
+      <node ref="R34" pin="2" pintype="passive"/>
+      <node ref="R35" pin="2" pintype="passive"/>
+      <node ref="R37" pin="2" pintype="passive"/>
+      <node ref="R38" pin="2" pintype="passive"/>
+      <node ref="R40" pin="2" pintype="passive"/>
+      <node ref="R41" pin="2" pintype="passive"/>
+      <node ref="U3" pin="2" pinfunction="MR_2" pintype="input"/>
+      <node ref="U3" pin="7" pinfunction="VSS_7" pintype="power_in"/>
+      <node ref="U4" pin="10" pinfunction="R_10" pintype="input"/>
+      <node ref="U4" pin="11" pinfunction="C_11" pintype="input"/>
+      <node ref="U4" pin="4" pinfunction="R_4" pintype="input"/>
+      <node ref="U4" pin="6" pinfunction="S_6" pintype="input"/>
+      <node ref="U4" pin="7" pinfunction="VSS_7" pintype="power_in"/>
+      <node ref="U4" pin="8" pinfunction="S_8" pintype="input"/>
+      <node ref="U4" pin="9" pinfunction="D_9" pintype="input"/>
+      <node ref="U5" pin="10" pinfunction="R_10" pintype="input"/>
+      <node ref="U5" pin="4" pinfunction="R_4" pintype="input"/>
+      <node ref="U5" pin="6" pinfunction="S_6" pintype="input"/>
+      <node ref="U5" pin="7" pinfunction="VSS_7" pintype="power_in"/>
+      <node ref="U5" pin="8" pinfunction="S_8" pintype="input"/>
+      <node ref="U6" pin="10" pinfunction="R_10" pintype="input"/>
+      <node ref="U6" pin="4" pinfunction="R_4" pintype="input"/>
+      <node ref="U6" pin="6" pinfunction="S_6" pintype="input"/>
+      <node ref="U6" pin="7" pinfunction="VSS_7" pintype="power_in"/>
+      <node ref="U6" pin="8" pinfunction="S_8" pintype="input"/>
+      <node ref="U7" pin="10" pinfunction="R_10" pintype="input"/>
+      <node ref="U7" pin="4" pinfunction="R_4" pintype="input"/>
+      <node ref="U7" pin="6" pinfunction="S_6" pintype="input"/>
+      <node ref="U7" pin="7" pinfunction="VSS_7" pintype="power_in"/>
+      <node ref="U7" pin="8" pinfunction="S_8" pintype="input"/>
+      <node ref="U8" pin="10" pinfunction="R_10" pintype="input"/>
+      <node ref="U8" pin="4" pinfunction="R_4" pintype="input"/>
+      <node ref="U8" pin="6" pinfunction="S_6" pintype="input"/>
+      <node ref="U8" pin="7" pinfunction="VSS_7" pintype="power_in"/>
+      <node ref="U8" pin="8" pinfunction="S_8" pintype="input"/>
+      <node ref="U9" pin="7" pinfunction="VSS_7" pintype="power_in"/>
+    </net>
+    <net code="62" name="IN2" class="Default">
+      <node ref="J10" pin="T" pintype="passive"/>
+      <node ref="J11" pin="TN" pintype="passive"/>
+      <node ref="J12" pin="TN" pintype="passive"/>
+      <node ref="J13" pin="TN" pintype="passive"/>
+      <node ref="R30" pin="1" pintype="passive"/>
+    </net>
+    <net code="63" name="IN2_AMP" class="Default">
+      <node ref="D1" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="U1" pin="1" pintype="output"/>
+    </net>
+    <net code="64" name="IN2_CLK" class="Default">
+      <node ref="D1" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="R32" pin="1" pintype="passive"/>
+      <node ref="U3" pin="1" pinfunction="~{CLK}_1" pintype="input"/>
+    </net>
+    <net code="65" name="IN2_S" class="Default">
+      <node ref="R30" pin="2" pintype="passive"/>
+      <node ref="R31" pin="1" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="-_2" pintype="input"/>
+    </net>
+    <net code="66" name="IN3" class="Default">
+      <node ref="J11" pin="T" pintype="passive"/>
+      <node ref="R33" pin="1" pintype="passive"/>
+    </net>
+    <net code="67" name="IN3_AMP" class="Default">
+      <node ref="D2" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="U1" pin="7" pintype="output"/>
+    </net>
+    <net code="68" name="IN3_CLK" class="Default">
+      <node ref="D2" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="R35" pin="1" pintype="passive"/>
+      <node ref="U9" pin="13" pintype="input"/>
+    </net>
+    <net code="69" name="IN3_S" class="Default">
+      <node ref="R33" pin="2" pintype="passive"/>
+      <node ref="R34" pin="1" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="+_5" pintype="input"/>
+    </net>
+    <net code="70" name="IN5" class="Default">
+      <node ref="J12" pin="T" pintype="passive"/>
+      <node ref="R36" pin="1" pintype="passive"/>
+    </net>
+    <net code="71" name="IN5_AMP" class="Default">
+      <node ref="D3" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="U2" pin="1" pintype="output"/>
+    </net>
+    <net code="72" name="IN5_CLK" class="Default">
+      <node ref="D3" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="R38" pin="1" pintype="passive"/>
+      <node ref="U9" pin="2" pintype="input"/>
+    </net>
+    <net code="73" name="IN5_S" class="Default">
+      <node ref="R36" pin="2" pintype="passive"/>
+      <node ref="R37" pin="1" pintype="passive"/>
+      <node ref="U2" pin="3" pinfunction="+_3" pintype="input"/>
+    </net>
+    <net code="74" name="IN7" class="Default">
+      <node ref="J13" pin="T" pintype="passive"/>
+      <node ref="R39" pin="1" pintype="passive"/>
+    </net>
+    <net code="75" name="IN7_AMP" class="Default">
+      <node ref="D4" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="U2" pin="7" pintype="output"/>
+    </net>
+    <net code="76" name="IN7_CLK" class="Default">
+      <node ref="D4" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="R41" pin="1" pintype="passive"/>
+      <node ref="U9" pin="9" pintype="input"/>
+    </net>
+    <net code="77" name="IN7_S" class="Default">
+      <node ref="R39" pin="2" pintype="passive"/>
+      <node ref="R40" pin="1" pintype="passive"/>
+      <node ref="U2" pin="5" pinfunction="+_5" pintype="input"/>
+    </net>
+    <net code="78" name="N256" class="Default">
+      <node ref="U4" pin="2" pinfunction="~{Q}_2" pintype="output"/>
+      <node ref="U4" pin="5" pinfunction="D_5" pintype="input"/>
+    </net>
+    <net code="79" name="RAW_N" class="Power">
+      <node ref="D902" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+    </net>
+    <net code="80" name="RAW_P" class="Power">
+      <node ref="D901" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="J1" pin="10" pinfunction="Pin_10_10" pintype="passive"/>
+      <node ref="J1" pin="9" pinfunction="Pin_9_9" pintype="passive"/>
+    </net>
+    <net code="81" name="REF1" class="Default">
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="R11" pin="1" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="+_3" pintype="input"/>
+      <node ref="U1" pin="6" pinfunction="-_6" pintype="input"/>
+    </net>
+    <net code="82" name="REF2" class="Default">
+      <node ref="R20" pin="2" pintype="passive"/>
+      <node ref="R21" pin="1" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="-_2" pintype="input"/>
+      <node ref="U2" pin="6" pinfunction="-_6" pintype="input"/>
+    </net>
+    <net code="83" name="SEVEN_A" class="Default">
+      <node ref="U7" pin="13" pinfunction="Q_13" pintype="output"/>
+      <node ref="U8" pin="11" pinfunction="C_11" pintype="input"/>
+    </net>
+    <net code="84" name="SEVEN_C" class="Default">
+      <node ref="U8" pin="13" pinfunction="Q_13" pintype="output"/>
+      <node ref="U8" pin="3" pinfunction="C_3" pintype="input"/>
+    </net>
+    <net code="85" name="SEVEN_NA" class="Default">
+      <node ref="U7" pin="12" pinfunction="~{Q}_12" pintype="output"/>
+      <node ref="U7" pin="9" pinfunction="D_9" pintype="input"/>
+    </net>
+    <net code="86" name="SEVEN_NB" class="Default">
+      <node ref="U8" pin="2" pinfunction="~{Q}_2" pintype="output"/>
+      <node ref="U8" pin="5" pinfunction="D_5" pintype="input"/>
+      <node ref="U9" pin="8" pintype="input"/>
+    </net>
+    <net code="87" name="THREE_A" class="Default">
+      <node ref="U5" pin="1" pinfunction="Q_1" pintype="output"/>
+      <node ref="U5" pin="11" pinfunction="C_11" pintype="input"/>
+    </net>
+    <net code="88" name="THREE_N" class="Default">
+      <node ref="U5" pin="12" pinfunction="~{Q}_12" pintype="output"/>
+      <node ref="U5" pin="9" pinfunction="D_9" pintype="input"/>
+    </net>
+    <net code="89" name="unconnected-(J101-PadTN)" class="Default">
+      <node ref="J101" pin="TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="90" name="unconnected-(J102-PadTN)" class="Default">
+      <node ref="J102" pin="TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="91" name="unconnected-(J103-PadTN)" class="Default">
+      <node ref="J103" pin="TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="92" name="unconnected-(J104-PadTN)" class="Default">
+      <node ref="J104" pin="TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="93" name="unconnected-(J105-PadTN)" class="Default">
+      <node ref="J105" pin="TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="94" name="unconnected-(J106-PadTN)" class="Default">
+      <node ref="J106" pin="TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="95" name="unconnected-(J107-PadTN)" class="Default">
+      <node ref="J107" pin="TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="96" name="unconnected-(J108-PadTN)" class="Default">
+      <node ref="J108" pin="TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="97" name="unconnected-(J109-PadTN)" class="Default">
+      <node ref="J109" pin="TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="98" name="unconnected-(J110-PadTN)" class="Default">
+      <node ref="J110" pin="TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="99" name="unconnected-(J111-PadTN)" class="Default">
+      <node ref="J111" pin="TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="100" name="unconnected-(J112-PadTN)" class="Default">
+      <node ref="J112" pin="TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="101" name="unconnected-(J113-PadTN)" class="Default">
+      <node ref="J113" pin="TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="102" name="unconnected-(J114-PadTN)" class="Default">
+      <node ref="J114" pin="TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="103" name="unconnected-(U4B-Q-Pad13)" class="Default">
+      <node ref="U4" pin="13" pinfunction="Q_13" pintype="output+no_connect"/>
+    </net>
+    <net code="104" name="unconnected-(U4B-~{Q}-Pad12)" class="Default">
+      <node ref="U4" pin="12" pinfunction="~{Q}_12" pintype="output+no_connect"/>
+    </net>
+  </nets>
+</export>

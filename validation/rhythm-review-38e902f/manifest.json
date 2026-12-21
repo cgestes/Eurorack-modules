@@ -1,0 +1,309 @@
+{
+  "baseline_commit": "38e902f0ba0d93f6a46a95a25e922a3a0bb6e31b5f16295ca19c1937dbac07d3",
+  "review_date": "2026-12-21",
+  "scope": [
+    "beat-freqs",
+    "bindubba",
+    "divide-and-conquer"
+  ],
+  "fabrication_status": "HOLD: baseline via holes intersect SMD pads; copper reroute pending.",
+  "hardware_verified": false,
+  "native_and_source_input_sha256": {
+    "beat-freqs/electronics/beat-freqs.kicad_pcb": "865d29871032eda5f9b2e2e6251f90a3b706febd36fbee90cfa5f3ebf91c8d82",
+    "beat-freqs/electronics/beat-freqs.kicad_pro": "6735fd012cc4180b84edc1f3c22c1552d900cd6cf495a3f1944449b5fdb47690",
+    "beat-freqs/panel/beat-freqs-panel.kicad_pcb": "be153c6ce0ffdffef59195f3b0b9a9bde4db966da3d2547b73f8189d7fe7b9ba",
+    "beat-freqs/reference/build-and-bom.pdf": "9dc495e5e202b2fca3ef9611b9853edf101e98cd143e515b8b4fbcff3ec0d313",
+    "beat-freqs/electronics/beat-freqs.kicad_sch": "43b216841f122f568a89ea62c011b2b83cf435122407f02cf995d653588371c4",
+    "beat-freqs/electronics/sheet-2.kicad_sch": "f2ecd21d575e2c22e1f9d61dcc54ac8dcc20fda9b68a083effd44f523246f2c7",
+    "beat-freqs/electronics/sheet-3.kicad_sch": "10f39778911c430d212d353f33c1cd6e18d7b92c9e0d840ca62a38b3fe379269",
+    "beat-freqs/electronics/sheet-4.kicad_sch": "2be8d5877aeb5a8c788b563b56de0cb9b6690ea18ee3679408e8e59df4e68589",
+    "beat-freqs/electronics/sheet-5.kicad_sch": "15b1749a1cc900af6d9854d0139895e53dc984d7d144db0c3fb555a3b4b54a49",
+    "beat-freqs/electronics/sheet-6.kicad_sch": "a425e561d8cb87e741b86295b03119dc991680d7bde7115b99a1586a19c18a86",
+    "beat-freqs/electronics/sheet-7.kicad_sch": "1ffbedb8150e6f45212ed52cd32033bdffe0d2b4c798bdefd4a64452eed62eac",
+    "beat-freqs/electronics/sheet-8.kicad_sch": "71ed7c445ac94608adcc03f0a88e510de941af697d97d1c5699a786a1ceef9ab",
+    "beat-freqs/electronics/sheet-9.kicad_sch": "e4b4576b9500f51771fd235412788655f2db95a5513c8fc755487cc980aa3c37",
+    "bindubba/electronics/bindubba.kicad_pcb": "eae0fdb25a6a63976c5144592d185cef99e93f3c71ddc82e09a905b5aaeacabe",
+    "bindubba/electronics/bindubba.kicad_pro": "d79d4ce5e6370d7877a445b6b8f1baa51573e06842bed4ce11014d38b44accdf",
+    "bindubba/panel/bindubba-panel.kicad_pcb": "7c48e8309f21072c55b71788856f75ed9e6b3ad5ab72dd2dfc8af963a36c1007",
+    "bindubba/reference/build-and-bom.pdf": "46e4990d985c3f46b8688d6cea9b3f8699bee27aa9583f4b0387603bf27e29be",
+    "bindubba/electronics/bindubba.kicad_sch": "b14f7094006e79f9e88a64410ff171fe82808b27d6db6f62a042db9322e8f930",
+    "bindubba/electronics/sheet-10.kicad_sch": "6bb6fa2e0faa382183c71ba09facf0762143d46e0291a7ba8480608f9fa4b9d8",
+    "bindubba/electronics/sheet-11.kicad_sch": "ae762f4df8a42340e0e8cec0c017956a34587092ca5114fa4cccad8c84c808d6",
+    "bindubba/electronics/sheet-12.kicad_sch": "f5656ee4031e5c50abffd775384780a16d06d7f9bd9a97a93a57de9ce311c240",
+    "bindubba/electronics/sheet-13.kicad_sch": "c973962523c5783a61d12bd130d4ba5a97cc900ffaddaf2a8d52761f3a78fec3",
+    "bindubba/electronics/sheet-14.kicad_sch": "d0d32e41ae376851ad8701f068fbc77cfcb602a3cf92d29c1439538122441f07",
+    "bindubba/electronics/sheet-15.kicad_sch": "e6b304562ef4abc05a910fb32ff23f7a61da01e16ee0fbf6ade0bb57eb40db5b",
+    "bindubba/electronics/sheet-16.kicad_sch": "67697cc24a78c16bf1572a290c4a9a6f289a15f034ad1292fc0c9d500c3309fb",
+    "bindubba/electronics/sheet-17.kicad_sch": "4850f839ef628af8d5d98be68963288c65b75d757039d894eb070ceb2181a769",
+    "bindubba/electronics/sheet-2.kicad_sch": "a478d8daf9f220db1438b3f5cb1d8e20249aef5acdf7f73b13134bb928e24914",
+    "bindubba/electronics/sheet-3.kicad_sch": "6f7a323e87da6fea87271ec18a95f2473f8254d2b4f89dd88e45187398403fb2",
+    "bindubba/electronics/sheet-4.kicad_sch": "a3230816591b1daa3b09b2302dbf0ee09f7e17828d50d39ab41c8e9fade815e4",
+    "bindubba/electronics/sheet-5.kicad_sch": "2415ef239bc5f556d6e832e234ce1de174e91f9aa46afda951233d972ea90d64",
+    "bindubba/electronics/sheet-6.kicad_sch": "8849d951a23cb0192bfb5a27e455bc07a6f2b391863b2de4a9733d7a943550d5",
+    "bindubba/electronics/sheet-7.kicad_sch": "6c7c712e211004d13db3ea78accd568132c1069022e1e55f135ea19d555c2b82",
+    "bindubba/electronics/sheet-8.kicad_sch": "4a8a45ab7d66977acd5129702a2923dce1dd148ea5240d65128e2b90a067f949",
+    "bindubba/electronics/sheet-9.kicad_sch": "c73585e23e613b52deb6791d73b631a2b6159198a38eddf97307b0486477656c",
+    "divide-and-conquer/electronics/divide-and-conquer.kicad_pcb": "933afefc2dd6279f4602636ceaca100db4998b621edf8b8cc389356bcf8551f3",
+    "divide-and-conquer/electronics/divide-and-conquer.kicad_pro": "bd435af3e190e10283c52d65ce7972b1dca6f22ba3fee73b65fefa7bd88a1a7a",
+    "divide-and-conquer/panel/divide-and-conquer-panel.kicad_pcb": "271df983304f1a1ae4269aa7a7df16d3c0bac6ae8c7a4877a4326af3153f2dc6",
+    "divide-and-conquer/reference/build-and-bom.pdf": "382462363dcd15f33e3dc94e38b8057e991356dafd84ed4af530f28d35719d46",
+    "divide-and-conquer/electronics/divide-and-conquer.kicad_sch": "762d90c558954f65e6d67f4ff864cd536a9c5b739c083ae50ba2fce2f7c12813",
+    "divide-and-conquer/electronics/sheet-10.kicad_sch": "86679d58cf4fd73d65097bbe61576b40dbe1e23fdb758c78f86eb412000778d0",
+    "divide-and-conquer/electronics/sheet-2.kicad_sch": "ac490039c256db1669af45fc1ddde3af0f35b57abc6bf4e1a64d671d3b1d81ac",
+    "divide-and-conquer/electronics/sheet-3.kicad_sch": "c5a728f94c976e0fec17be08913976ff02419bd988b04f8949eecdfff6eb6a45",
+    "divide-and-conquer/electronics/sheet-4.kicad_sch": "4c9584a0379276c5233a08a2fe0afda7fcca5df9cddf6b947c4a085ad4b46459",
+    "divide-and-conquer/electronics/sheet-5.kicad_sch": "e481d67e0387cc4c5b3597eb45959a49e9f069951103d4b01f123fa4126e6f19",
+    "divide-and-conquer/electronics/sheet-6.kicad_sch": "c191d7e5acec6b40a32f7dd28dc02c52bbc3d3f8e52808fec20016a93aa980e8",
+    "divide-and-conquer/electronics/sheet-7.kicad_sch": "553912e19e62041bfb7754fe9b3740af3dca2e99f903615dacd41861b728b173",
+    "divide-and-conquer/electronics/sheet-8.kicad_sch": "4a592de3d4e399fd414ecdd4306cc52ef7112e4399e027849fd7f70cdbd5f66a",
+    "divide-and-conquer/electronics/sheet-9.kicad_sch": "0fba2d1459abf173e19580955474ab34d7b98370284439cd5426bfae797f3b2f"
+  },
+  "fresh_native_reports": {
+    "beat-freqs": {
+      "erc": {
+        "findings": 0,
+        "report": "validation/rhythm-review-38e902f/beat-freqs/erc.json"
+      },
+      "drc": {
+        "findings": 0,
+        "report": "validation/rhythm-review-38e902f/beat-freqs/drc.json"
+      },
+      "panel-drc": {
+        "findings": 0,
+        "report": "validation/rhythm-review-38e902f/beat-freqs/panel-drc.json"
+      }
+    },
+    "bindubba": {
+      "erc": {
+        "findings": 0,
+        "report": "validation/rhythm-review-38e902f/bindubba/erc.json"
+      },
+      "drc": {
+        "findings": 0,
+        "report": "validation/rhythm-review-38e902f/bindubba/drc.json"
+      },
+      "panel-drc": {
+        "findings": 0,
+        "report": "validation/rhythm-review-38e902f/bindubba/panel-drc.json"
+      }
+    },
+    "divide-and-conquer": {
+      "erc": {
+        "findings": 0,
+        "report": "validation/rhythm-review-38e902f/divide-and-conquer/erc.json"
+      },
+      "drc": {
+        "findings": 0,
+        "report": "validation/rhythm-review-38e902f/divide-and-conquer/drc.json"
+      },
+      "panel-drc": {
+        "findings": 0,
+        "report": "validation/rhythm-review-38e902f/divide-and-conquer/panel-drc.json"
+      }
+    }
+  },
+  "references": [
+    {
+      "module": "beat-freqs",
+      "url": "https://www.nonlinearcircuits.com/s/BEAT-FREQS-Build-and-BOM.pdf",
+      "checked_on": "2026-12-21",
+      "resolved_url": "https://static1.squarespace.com/static/5e6e99e8bd2f8a6de8454feb/t/63651aa8611cf552ee2b78f3/1667570349072/BEAT+FREQS+Build+and+BOM.pdf",
+      "path": "beat-freqs/reference/build-and-bom.pdf",
+      "sha256": "9dc495e5e202b2fca3ef9611b9853edf101e98cd143e515b8b4fbcff3ec0d313",
+      "bytes": 927734,
+      "pages": 6,
+      "status": "downloaded"
+    },
+    {
+      "module": "beat-freqs",
+      "url": "https://www.nonlinearcircuits.com/s/Beat-Freqs-panel.pdf",
+      "checked_on": "2026-12-21",
+      "resolved_url": "https://static1.squarespace.com/static/5e6e99e8bd2f8a6de8454feb/t/63651ac6716b49779ac5c039/1667570374736/Beat+Freqs+panel.pdf",
+      "path": "beat-freqs/reference/panel-template.pdf",
+      "sha256": "90dba0609ed55b692e2f4ef27b1b5d18530ec768d647e9cac84c3fd9ae1c0c2d",
+      "bytes": 5408,
+      "pages": 2,
+      "status": "downloaded"
+    },
+    {
+      "module": "bindubba",
+      "url": "https://www.nonlinearcircuits.com/s/bindubba_sequencer_build_and_bom.pdf",
+      "checked_on": "2026-12-21",
+      "resolved_url": "https://static1.squarespace.com/static/5e6e99e8bd2f8a6de8454feb/t/5e78014e28dc473dd31e6512/1584922974167/bindubba_sequencer_build_and_bom.pdf",
+      "path": "bindubba/reference/build-and-bom.pdf",
+      "sha256": "46e4990d985c3f46b8688d6cea9b3f8699bee27aa9583f4b0387603bf27e29be",
+      "bytes": 794164,
+      "pages": 5,
+      "status": "downloaded"
+    },
+    {
+      "module": "bindubba",
+      "url": "https://www.nonlinearcircuits.com/s/bindubba_panel_template.pdf",
+      "checked_on": "2026-12-21",
+      "resolved_url": "https://static1.squarespace.com/static/5e6e99e8bd2f8a6de8454feb/t/5e78016e7531ce4dfe5b8c2c/1584922990941/bindubba_panel_template.pdf",
+      "path": "bindubba/reference/panel-template.pdf",
+      "sha256": "30bda82bfc038ad6d5e7e2291ff777eeae2b249638c71090ba0ed4a24935b5ac",
+      "bytes": 21452,
+      "pages": 2,
+      "status": "downloaded"
+    },
+    {
+      "module": "divide-and-conquer",
+      "url": "https://www.nonlinearcircuits.com/s/Divide-Conquer-build-and-BOM.pdf",
+      "checked_on": "2026-12-21",
+      "resolved_url": "https://static1.squarespace.com/static/5e6e99e8bd2f8a6de8454feb/t/5f96812d586eae39615e1d84/1603698999366/Divide+%26+Conquer+build+and+BOM.pdf",
+      "path": "divide-and-conquer/reference/build-and-bom.pdf",
+      "sha256": "382462363dcd15f33e3dc94e38b8057e991356dafd84ed4af530f28d35719d46",
+      "bytes": 1052484,
+      "pages": 7,
+      "status": "downloaded"
+    },
+    {
+      "module": "divide-and-conquer",
+      "url": "https://www.nonlinearcircuits.com/s/divide_conquer_panel_template.pdf",
+      "checked_on": "2026-12-21",
+      "resolved_url": "https://static1.squarespace.com/static/5e6e99e8bd2f8a6de8454feb/t/5e77f73a683f0c72e537b32c/1584920378894/divide_conquer_panel_template.pdf",
+      "path": "divide-and-conquer/reference/panel-template.pdf",
+      "sha256": "d8a643901b0cdbda6035397ff6fa68f9c2d20bc1a24a976218f0745151bfee37",
+      "bytes": 6046,
+      "pages": 1,
+      "status": "downloaded"
+    },
+    {
+      "module": "rhythm-shared",
+      "url": "https://www.advancedphotonix.com/wp-content/uploads/2022/03/DS-NSL-32.pdf",
+      "checked_on": "2026-12-21",
+      "resolved_url": "https://www.advancedphotonix.com/wp-content/uploads/2022/03/DS-NSL-32.pdf",
+      "path": "reference/datasheets/NSL-32.pdf",
+      "sha256": "96bc0990efd7da562034e439c497b4a8eb199d9e2db33985671b4bbe2415894b",
+      "bytes": 774702,
+      "status": "downloaded",
+      "pages": 3
+    },
+    {
+      "module": "rhythm-shared",
+      "url": "https://www.ti.com/lit/ds/symlink/cd4013b.pdf",
+      "checked_on": "2026-12-21",
+      "resolved_url": "https://www.ti.com/lit/ds/symlink/cd4013b.pdf",
+      "path": "reference/datasheets/cd4013b.pdf",
+      "sha256": "426ea8a5c9f8f4d01e34d55d389a8b9d4c6d35ff0bb6f663f3c01b3e009d44ff",
+      "bytes": 1437687,
+      "status": "downloaded",
+      "pages": 31
+    },
+    {
+      "module": "rhythm-shared",
+      "url": "https://www.ti.com/lit/ds/symlink/cd40193b.pdf",
+      "checked_on": "2026-12-21",
+      "resolved_url": "https://www.ti.com/lit/ds/symlink/cd40193b.pdf",
+      "path": "reference/datasheets/cd40193b.pdf",
+      "sha256": "457d83d9490c7bd542494fc36cb1c02e260904b80b7fb6ece1f05312c1669b6b",
+      "bytes": 908602,
+      "status": "downloaded",
+      "pages": 19
+    },
+    {
+      "module": "rhythm-shared",
+      "url": "https://www.ti.com/lit/ds/symlink/cd4024b.pdf",
+      "checked_on": "2026-12-21",
+      "resolved_url": "https://www.ti.com/lit/ds/symlink/cd4024b.pdf",
+      "path": "reference/datasheets/cd4024b.pdf",
+      "sha256": "c2958f409ce73be973a70a19b28087c04e8d2efe910e4e4a137410441ebf5b9f",
+      "bytes": 1527033,
+      "status": "downloaded",
+      "pages": 30
+    },
+    {
+      "module": "rhythm-shared",
+      "url": "https://www.ti.com/lit/ds/symlink/cd4029b.pdf",
+      "checked_on": "2026-12-21",
+      "resolved_url": "https://www.ti.com/lit/ds/symlink/cd4029b.pdf",
+      "path": "reference/datasheets/cd4029b.pdf",
+      "sha256": "35f28b5aeaf00b47fca8e5151968d969256492938223aae2b29aa33b02413908",
+      "bytes": 1017867,
+      "status": "downloaded",
+      "pages": 21
+    },
+    {
+      "module": "rhythm-shared",
+      "url": "https://www.ti.com/lit/ds/symlink/cd4052b.pdf",
+      "checked_on": "2026-12-21",
+      "resolved_url": "https://www.ti.com/lit/ds/symlink/cd4052b.pdf",
+      "path": "reference/datasheets/cd4052b.pdf",
+      "sha256": "f8e437523a059347d0a9ab4ee729b2334303681f334aeb896067d6e0af78e52d",
+      "bytes": 1725627,
+      "status": "downloaded",
+      "pages": 39
+    },
+    {
+      "module": "rhythm-shared",
+      "url": "https://www.ti.com/lit/ds/symlink/cd4070b.pdf",
+      "checked_on": "2026-12-21",
+      "resolved_url": "https://www.ti.com/lit/ds/symlink/cd4070b.pdf",
+      "path": "reference/datasheets/cd4070b.pdf",
+      "sha256": "2c6477df1a6cc4c1418346099d389479030f76cfaf70e3274a830f96eb059cec",
+      "bytes": 1366230,
+      "status": "downloaded",
+      "pages": 34
+    },
+    {
+      "module": "rhythm-shared",
+      "url": "https://www.ti.com/lit/ds/symlink/cd4081b.pdf",
+      "checked_on": "2026-12-21",
+      "resolved_url": "https://www.ti.com/lit/ds/symlink/cd4081b.pdf",
+      "path": "reference/datasheets/cd4081b.pdf",
+      "sha256": "239c48fa7c2851eea234e39e603ceecf02d9af8db50e33a1ff0cc07a7866a509",
+      "bytes": 1555677,
+      "status": "downloaded",
+      "pages": 34
+    },
+    {
+      "module": "rhythm-shared",
+      "url": "https://www.ti.com/lit/ds/symlink/cd4555b.pdf",
+      "checked_on": "2026-12-21",
+      "resolved_url": "https://www.ti.com/lit/ds/symlink/cd4555b.pdf",
+      "path": "reference/datasheets/cd4555b.pdf",
+      "sha256": "03b4cae948cc648d54394998fdbd2c3bca5e2c2e562b0441166dc00bc3cb5b00",
+      "bytes": 1003349,
+      "status": "downloaded",
+      "pages": 21
+    },
+    {
+      "path": "validation/rhythm-review-38e902f/references/crcwhpe3.pdf",
+      "url": "https://www.vishay.com/docs/20043/crcwhpe3.pdf",
+      "checked_on": "2026-12-21",
+      "sha256": "015ca0f48a0185ea504af05d0a156b4b481a4a9f89e7c976dbe6a3d9db6bbf82"
+    }
+  ],
+  "via_measurement": {
+    "pad_outline_maximum_error_mm": 0.001,
+    "pad_approximation": "ERROR_OUTSIDE",
+    "contact_tolerance_mm": 0.001,
+    "geometry": "Native copper pads on F.Cu/B.Cu, all SMD pads and all vias, including same-net/locked."
+  },
+  "historical_reports": {
+    "note": "Frozen baseline evidence. These passing CAD and package checks do not approve the known via-in-pad defect."
+  },
+  "files_sha256": {
+    "beat-freqs/drc.json": "9abcdc606bfe7511b5a2d37eb825ebf9c49223be5eab66913ccd09c244f00ee6",
+    "beat-freqs/erc.json": "97c27fb4adb60fb9617d3fbc2b588f6677e23e04cbe18fb62b6dcc706ce9622f",
+    "beat-freqs/fresh.net": "bb0b169690a330aff87be639ff48562d22c705df3dc71e40072a63ae0ef03883",
+    "beat-freqs/panel-drc.json": "d27635c30cf43dbafe4f8470ede1dbd21919d97e5278376e4d9acde1d885ca07",
+    "bindubba/drc.json": "924b6dbd34bb1f8b7fe8b7f76efe421c591cdde8d30de3f285e95c6e44f5016d",
+    "bindubba/erc.json": "b1db17a6cf8a5cfe4064db1a5cd6e2fbf74b202608f45a2a7cec21fecf613a63",
+    "bindubba/fresh.net": "8ebb74321a424d33c8009116ea50c6b35abf942b5dcf1c308d9e9e80b58b6fc3",
+    "bindubba/panel-drc.json": "42e709ef886a50c03bc616eb0b2d8f914c3f7e3a684bf58719b19a27f3bab6ec",
+    "collection-checks.json": "57b186538d82f72e1ecaf648cbe9cec531c546b90222d490359bf3ac8b8f15f0",
+    "divide-and-conquer/drc.json": "fc3dea518abcf9335b7bdf1d95363f6dc46a1faddbbc446e59188e9fc710e544",
+    "divide-and-conquer/erc.json": "71f01bc959c38082a77a0da946104e113d62cd9de135810697eaf1d88f7bbdf2",
+    "divide-and-conquer/fresh.net": "f2d89fa78acc2c37b51cd579867ede48f55c86e2b3c3978a55e920b9bc3ee56f",
+    "divide-and-conquer/panel-drc.json": "2480ab003db8b51cabc02c7d1e318f423f4eb59d547fcbbcedd7b57524dde15f",
+    "measurement/export_via_pad_geometry.py": "f4953674e6230e6d32cdea1f69387b62f69b3b8b7ff3b2d88c3dbe06e5207a55",
+    "measurement/measure_via_pad_geometry.py": "c3b2ad46564ef54ccf7f583e0c40e536e3142e8f091ec8aadbf93630393e8526",
+    "netlist-equivalence.json": "5fb8f50ec818907722ae0143b009eb234eb37460f1260f996ce38b88db8745b0",
+    "power-resistance.json": "3199a37d99fc2c8f17b9b97f1fd36db56a303ee92eeaf106b10f304480e8196b",
+    "references/crcwhpe3.pdf": "015ca0f48a0185ea504af05d0a156b4b481a4a9f89e7c976dbe6a3d9db6bbf82",
+    "rhythm-logic.json": "584ab6497aecbc7c7b5384c6877ce89686cc062896b048ace40543a9bafb19e2",
+    "via-pad-contacts.json": "83096ec3a068cf71bdd9621c5014558a312d02afa7d2cb8b11c2c4f214b411a7"
+  }
+}

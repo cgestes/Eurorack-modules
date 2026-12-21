@@ -1,5 +1,7 @@
 # Rhythm additions / 2026-12-21
 
+**Second-review correction:** the boards committed in `38e902f` have ordinary via holes in SMD pads despite passing the default DRC. They require a via-clearance revision before fabrication. See [RHYTHM-DESIGN-REVIEW.md](RHYTHM-DESIGN-REVIEW.md) for the confirmed finding, output-resistor BOM correction and current closure requirements. The measurements below describe the initial committed layout.
+
 Three new NLC-based A0 engineering prototypes join the existing seven: **Beat Freqs 8 HP, Bindubba 28 HP and Divide & Conquer 8 HP**. The collection is **110 HP**. All three are native KiCad schematic / two-layer electronics / matched FR-4 panel pairs with NLC front credit and the established MODUL.ARCORE black, ENIG gold and white DIN artwork.
 
 This review covers the three additions. [REVIEW-FOLLOWUP.md](REVIEW-FOLLOWUP.md), [LAYOUT-REVISION.md](LAYOUT-REVISION.md) and [DESIGN-REVIEW.md](DESIGN-REVIEW.md) retain the history and measurements of the previous seven modules; their electronics and panel boards are unchanged by this addition.

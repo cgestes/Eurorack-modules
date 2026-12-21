@@ -10,6 +10,7 @@ CD4024 outputs feed /2, /4, /8, /16, /32, /64 and /128; a CD4013 toggle adds /25
 |---|---|
 | Older schematic annotates three TL072s; four amplifier units are drawn | **Two TL072s**, agreeing with the BOM |
 | Output drawing labels 4k7/4k7; version 4 BOM and PCB use 1k | **1k/1k** output pairs |
+| Output resistor ratings | The fourteen upper 1k gate series resistors use **Vishay CRCW08051K00FKEAHP, 0.5 W**; the lower divider resistors retain their existing rating. See the [second review](../RHYTHM-DESIGN-REVIEW.md) |
 | XOR package | **CD4070BPWR TSSOP-14, 0.65 mm pitch** for our placement; other logic is narrow SOIC |
 | Unused CD4013 half | D, clock, reset and set held low; outputs NC |
 | Bypassing | Eleven 100n capacitors: seven logic VDD pins and four op-amp supply pins, versus seven in the source BOM |

@@ -24,6 +24,7 @@ Two independent **NSL-32** vactrols retain the source slew mechanism: buffered C
 | Vactrol | Specified NSL-32 instead of an unspecified homemade LED/LDR. Form leads to the KiCad Luna_NSL-32 footprint; LED lead pitch is 3.81 mm versus datasheet nominal 3.30 mm. Pad 1 anode, 2 cathode, 3/4 LDR |
 | Slew capacitor | Start with 470n; NLC suggests 100n when the actual LDR makes slew excessive. No slew range is guaranteed before measurement |
 | Bypassing | Twenty 100n capacitors: eight logic VDD pins and twelve TL072 supply pins, versus twelve in the source BOM |
+| Output resistor ratings | The sixteen 1k gate series resistors and five 1k analogue output series resistors use **Vishay CRCW08051K00FKEAHP, 0.5 W**. Resistance and footprints are unchanged; see the [second review](../RHYTHM-DESIGN-REVIEW.md) for the short-to-ground calculation |
 | Power / construction | Keyed header, SS14 series protection on both rails, 10uF 50 V bulk per rail and rear −12V label; one electronics PCB |
 
 TI CMOS datasheets and the NSL-32 mechanical drawing are saved in [shared references](../reference/datasheets/README.md). NSL-32 off-resistance, speed and part variation differ from the guide's hand-built vactrol; this is a deliberate prototype choice, not a claim of identical slew response.

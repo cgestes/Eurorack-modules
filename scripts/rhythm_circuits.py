@@ -38,6 +38,17 @@ def logic_power(m,ref,part):
     unit=3 if part=='4013' else 5
     logic(m,ref,part,{7:'GND',14:'+12V'},unit,'Power')
 
+def output_ratings(m):
+    """Specify assembly ratings separately from electrical resistor values."""
+    output_nets={m.parts[c['ref']]['pins']['T'] for c in m.controls
+                 if c['kind']=='jack' and c.get('output')}
+    for part in m.parts.values():
+        nets=set(part['pins'].values())
+        if part['kind']=='R' and part['value']=='1k' and 'GND' not in nets and nets & output_nets:
+            part['power_rating_w']=.5
+            part['manufacturer_part_number']='CRCW08051K00FKEAHP'
+    return m
+
 def buffer(m,n,net,x,y,label,value='1k',led=None,led_value='10k'):
     """NLC NPN emitter follower, divided gate output, optional separate LED."""
     e=f'G{n}_EMIT';out=f'G{n}_OUT'
@@ -99,7 +110,7 @@ def beat_freqs():
       '220pF C0G pulse capacitors; 2k2 gate dividers and LED resistors.',
       'Series SS14 protection on both rails; local bypass at each supply pin.',
       'Power-on counter state and closely coincident inputs remain hardware tests.']
-    m.finish();return m
+    m.finish();return output_ratings(m)
 
 def divide_conquer():
     m=Circuit('divide-and-conquer','DIVIDE & CONQUER',8,40.3)
@@ -154,7 +165,7 @@ def divide_conquer():
       'Binary clock comparator inverts; odd clock comparators do not.',
       'IN normals from the first input to all three odd sections.',
       'Unused CD4013 inputs held low; all local logic supply returns stitched.']
-    m.finish();return m
+    m.finish();return output_ratings(m)
 
 def bindubba():
     m=Circuit('bindubba','BINDUBBA',28,142.0)
@@ -235,7 +246,7 @@ def bindubba():
       'NSL-32 vactrol footprints; start with 470n and select after bench tests.',
       'SLEW clockwise increases slew; positive CV reduces slew.',
       'Own PCB/panel pair: not a drop-in panel for any NLC board revision.']
-    m.finish();return m
+    m.finish();return output_ratings(m)
 
 BUILDERS={'beat-freqs':beat_freqs,'bindubba':bindubba,'divide-and-conquer':divide_conquer}
 

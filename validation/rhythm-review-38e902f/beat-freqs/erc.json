@@ -1,0 +1,76 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-21T12:20:41",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.5",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/979a4833-93a7-5e54-85d4-686e846c8092",
+            "violations": []
+        },
+        {
+            "path": "/Input comparators 1/",
+            "uuid_path": "/979a4833-93a7-5e54-85d4-686e846c8092/1505945a-9417-59ef-bf33-c21dab2e3291",
+            "violations": []
+        },
+        {
+            "path": "/Edge pulses and up-down counter 1/",
+            "uuid_path": "/979a4833-93a7-5e54-85d4-686e846c8092/1b730f7d-d410-5763-8ff7-8b84ecf2c9b8",
+            "violations": []
+        },
+        {
+            "path": "/Power 1/",
+            "uuid_path": "/979a4833-93a7-5e54-85d4-686e846c8092/b3894391-a81d-5331-9621-1fbc8615776d",
+            "violations": []
+        },
+        {
+            "path": "/Four decoder banks 1/",
+            "uuid_path": "/979a4833-93a7-5e54-85d4-686e846c8092/c879e45c-893c-52b3-9cff-67be6d5168a1",
+            "violations": []
+        },
+        {
+            "path": "/Bank 1 outputs 1/",
+            "uuid_path": "/979a4833-93a7-5e54-85d4-686e846c8092/6614c90d-d44c-59df-a2eb-b6b2488a632a",
+            "violations": []
+        },
+        {
+            "path": "/Bank 2 outputs 1/",
+            "uuid_path": "/979a4833-93a7-5e54-85d4-686e846c8092/8c9fc7af-bf90-50e5-9dcd-d3f9999696ca",
+            "violations": []
+        },
+        {
+            "path": "/Bank 3 outputs 1/",
+            "uuid_path": "/979a4833-93a7-5e54-85d4-686e846c8092/05a1ff9e-55f1-543f-8479-359e0b837763",
+            "violations": []
+        },
+        {
+            "path": "/Bank 4 outputs 1/",
+            "uuid_path": "/979a4833-93a7-5e54-85d4-686e846c8092/f847a602-11db-5184-9f5c-9e941bf2a270",
+            "violations": []
+        }
+    ],
+    "source": "beat-freqs.kicad_sch"
+}
