@@ -1,8 +1,8 @@
 [
   {
     "action": "remove_stranded_thermal",
-    "reference": "J14",
-    "pad": "S"
+    "reference": "D102",
+    "pad": "1"
   },
   {
     "action": "remove_stranded_thermal",
@@ -11,113 +11,59 @@
   },
   {
     "action": "remove_stranded_thermal",
-    "reference": "RV3",
-    "pad": "1"
-  },
-  {
-    "action": "remove_stranded_thermal",
-    "reference": "J12",
-    "pad": "S"
-  },
-  {
-    "action": "remove_stranded_thermal",
-    "reference": "D114",
-    "pad": "1"
-  },
-  {
-    "action": "remove_stranded_thermal",
-    "reference": "RV7",
-    "pad": "1"
-  },
-  {
-    "action": "remove_stranded_thermal",
-    "reference": "D110",
-    "pad": "1"
-  },
-  {
-    "action": "remove_stranded_thermal",
-    "reference": "J11",
-    "pad": "S"
-  },
-  {
-    "action": "remove_stranded_thermal",
-    "reference": "J11",
-    "pad": "TN"
-  },
-  {
-    "action": "remove_stranded_thermal",
-    "reference": "RV16",
-    "pad": "1"
-  },
-  {
-    "action": "remove_stranded_thermal",
-    "reference": "D106",
-    "pad": "1"
-  },
-  {
-    "action": "remove_stranded_thermal",
-    "reference": "RV15",
-    "pad": "1"
-  },
-  {
-    "action": "remove_stranded_thermal",
     "reference": "J14",
-    "pad": "S"
-  },
-  {
-    "action": "remove_stranded_thermal",
-    "reference": "RV2",
-    "pad": "1"
-  },
-  {
-    "action": "remove_stranded_thermal",
-    "reference": "RV3",
-    "pad": "1"
-  },
-  {
-    "action": "remove_stranded_thermal",
-    "reference": "J12",
-    "pad": "S"
-  },
-  {
-    "action": "remove_stranded_thermal",
-    "reference": "D114",
-    "pad": "1"
-  },
-  {
-    "action": "remove_stranded_thermal",
-    "reference": "RV7",
-    "pad": "1"
-  },
-  {
-    "action": "remove_stranded_thermal",
-    "reference": "D110",
-    "pad": "1"
-  },
-  {
-    "action": "remove_stranded_thermal",
-    "reference": "J11",
-    "pad": "S"
-  },
-  {
-    "action": "remove_stranded_thermal",
-    "reference": "J11",
     "pad": "TN"
   },
   {
     "action": "remove_stranded_thermal",
-    "reference": "RV16",
+    "reference": "D111",
     "pad": "1"
   },
   {
     "action": "remove_stranded_thermal",
-    "reference": "D106",
+    "reference": "D113",
     "pad": "1"
   },
   {
     "action": "remove_stranded_thermal",
-    "reference": "RV15",
+    "reference": "RV8",
     "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "D107",
+    "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "D109",
+    "pad": "1"
+  },
+  {
+    "action": "reviewed_vertex",
+    "endpoints_updated": 2,
+    "net": "X_CLOCK_S",
+    "from_mm": [
+      93.7232,
+      144.4219
+    ],
+    "to_mm": [
+      93.695,
+      144.4219
+    ]
+  },
+  {
+    "action": "reviewed_vertex",
+    "endpoints_updated": 2,
+    "net": "X_CLOCK_S",
+    "from_mm": [
+      93.7232,
+      144.745
+    ],
+    "to_mm": [
+      93.695,
+      144.745
+    ]
   },
   {
     "action": "reviewed_vertex",
@@ -131,5 +77,113 @@
       115.5742,
       108.7625
     ]
+  },
+  {
+    "action": "reviewed_vertex",
+    "endpoints_updated": 2,
+    "net": "ROW_GATE3",
+    "from_mm": [
+      107.9732,
+      121.1526
+    ],
+    "to_mm": [
+      107.945,
+      121.1526
+    ]
+  },
+  {
+    "action": "reviewed_vertex",
+    "endpoints_updated": 2,
+    "net": "ROW_GATE3",
+    "from_mm": [
+      107.9732,
+      120.85
+    ],
+    "to_mm": [
+      107.945,
+      120.85
+    ]
+  },
+  {
+    "action": "reviewed_vertex",
+    "endpoints_updated": 2,
+    "net": "GND",
+    "from_mm": [
+      113.3181,
+      64.6475
+    ],
+    "to_mm": [
+      113.3181,
+      64.655
+    ]
+  },
+  {
+    "action": "reviewed_vertex",
+    "endpoints_updated": 2,
+    "net": "GND",
+    "from_mm": [
+      113.6762,
+      64.6475
+    ],
+    "to_mm": [
+      113.6762,
+      64.655
+    ]
+  },
+  {
+    "action": "reviewed_vertex",
+    "endpoints_updated": 3,
+    "net": "G3_EMIT",
+    "from_mm": [
+      96.24,
+      69.3007
+    ],
+    "to_mm": [
+      96.24,
+      69.3307
+    ],
+    "move_via": true
+  },
+  {
+    "action": "reviewed_vertex",
+    "endpoints_updated": 3,
+    "net": "COL_GATE2",
+    "from_mm": [
+      92.6758,
+      68.1855
+    ],
+    "to_mm": [
+      92.7058,
+      68.1855
+    ],
+    "move_via": true
+  },
+  {
+    "action": "reviewed_vertex",
+    "endpoints_updated": 3,
+    "net": "STEP7_G",
+    "from_mm": [
+      93.8003,
+      83.7835
+    ],
+    "to_mm": [
+      93.8303,
+      83.7829
+    ],
+    "move_via": true
+  },
+  {
+    "action": "reviewed_vertex",
+    "endpoints_updated": 3,
+    "net": "G16_EMIT",
+    "from_mm": [
+      95.9116,
+      123.9009
+    ],
+    "to_mm": [
+      95.9116,
+      123.9069
+    ],
+    "move_via": true
   }
 ]

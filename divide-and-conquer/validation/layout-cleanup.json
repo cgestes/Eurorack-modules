@@ -1,64 +1,8 @@
 [
   {
     "action": "remove_stranded_thermal",
-    "reference": "J103",
+    "reference": "J110",
     "pad": "S"
-  },
-  {
-    "action": "remove_stranded_thermal",
-    "reference": "J102",
-    "pad": "S"
-  },
-  {
-    "action": "remove_stranded_thermal",
-    "reference": "J105",
-    "pad": "S"
-  },
-  {
-    "action": "remove_router_stub",
-    "net": "+12V",
-    "from_mm": [
-      74.3568,
-      92.683075
-    ],
-    "to_mm": [
-      74.3568,
-      92.6831
-    ]
-  },
-  {
-    "action": "remove_router_stub",
-    "net": "+12V",
-    "from_mm": [
-      83.4518,
-      96.9083
-    ],
-    "to_mm": [
-      83.451788,
-      96.9083
-    ]
-  },
-  {
-    "action": "move_edge_vertex",
-    "from_mm": [
-      61.0701,
-      62.3123
-    ],
-    "to_mm": [
-      61.105,
-      62.3123
-    ]
-  },
-  {
-    "action": "move_edge_vertex",
-    "from_mm": [
-      61.0701,
-      102.2597
-    ],
-    "to_mm": [
-      61.105,
-      102.2597
-    ]
   },
   {
     "action": "remove_stranded_thermal",
@@ -66,142 +10,29 @@
     "pad": "S"
   },
   {
-    "action": "remove_stranded_thermal",
-    "reference": "J102",
-    "pad": "S"
-  },
-  {
-    "action": "remove_stranded_thermal",
-    "reference": "J105",
-    "pad": "S"
-  },
-  {
     "action": "reviewed_vertex",
     "endpoints_updated": 2,
-    "net": "FIVE_A",
+    "net": "THREE_N",
     "from_mm": [
-      74.6624,
-      115.3538
+      82.1669,
+      90.5579
     ],
     "to_mm": [
-      74.6624,
-      115.4138
+      82.145,
+      90.5579
     ]
   },
   {
     "action": "reviewed_vertex",
     "endpoints_updated": 2,
-    "net": "FIVE_A",
+    "net": "THREE_N",
     "from_mm": [
-      74.5862,
-      115.3538
+      82.1669,
+      90.33
     ],
     "to_mm": [
-      74.5862,
-      115.4138
-    ]
-  },
-  {
-    "action": "remove_router_stub",
-    "net": "+12V",
-    "from_mm": [
-      74.3568,
-      92.6831
-    ],
-    "to_mm": [
-      74.3568,
-      92.6832
-    ]
-  },
-  {
-    "action": "reviewed_vertex",
-    "endpoints_updated": 2,
-    "net": "FIVE_A",
-    "from_mm": [
-      74.6624,
-      115.4138
-    ],
-    "to_mm": [
-      74.5874,
-      115.4138
-    ]
-  },
-  {
-    "action": "reviewed_vertex",
-    "endpoints_updated": 2,
-    "net": "FIVE_A",
-    "from_mm": [
-      74.5862,
-      115.4138
-    ],
-    "to_mm": [
-      74.5112,
-      115.4138
-    ]
-  },
-  {
-    "action": "reviewed_vertex",
-    "endpoints_updated": 2,
-    "net": "FIVE_A",
-    "from_mm": [
-      74.9162,
-      115.1
-    ],
-    "to_mm": [
-      74.9012,
-      115.1
-    ]
-  },
-  {
-    "action": "reviewed_shorter_ground_return",
-    "endpoints_updated": 5,
-    "purpose": "U6 ground",
-    "from_mm": [
-      75.14,
-      115.725
-    ],
-    "to_mm": [
-      75.34,
-      115.725
-    ]
-  },
-  {
-    "action": "reviewed_vertex",
-    "endpoints_updated": 2,
-    "net": "FIVE_A",
-    "from_mm": [
-      74.5874,
-      115.4138
-    ],
-    "to_mm": [
-      74.6624,
-      115.4138
-    ]
-  },
-  {
-    "action": "reviewed_vertex",
-    "endpoints_updated": 2,
-    "net": "FIVE_A",
-    "from_mm": [
-      74.5112,
-      115.4138
-    ],
-    "to_mm": [
-      74.5862,
-      115.4138
-    ]
-  },
-  {
-    "action": "reviewed_vertex",
-    "endpoints_updated": 2,
-    "net": "FIVE_A",
-    "from_mm": [
-      74.9012,
-      115.1
-    ],
-    "to_mm": [
-      74.9162,
-      115.1
+      82.145,
+      90.33
     ]
   }
 ]

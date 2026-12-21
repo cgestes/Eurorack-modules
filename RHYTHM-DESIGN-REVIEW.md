@@ -1,12 +1,12 @@
 # Second review: Beat Freqs, Bindubba, Divide & Conquer
 
-Reviewed baseline: **`38e902f`**, 2026-12-21. This review covers the three new modules. The other seven are undergoing a separate revision and are not newly approved here.
+Reviewed baseline: **`38e902f`**, 2026-12-21, with the copper follow-up identified by the native board hashes in [acceptance.json](validation/rhythm-via-revision/acceptance.json). This review covers the three new modules. The other seven are undergoing a separate revision and are not newly approved here.
 
-**Do not order the three baseline boards yet.** No source-to-capture circuit error was found in this pass, but the assembly review found ordinary via holes inside SMD pads. The default ERC/DRC/parity checks passing did not cover that defect.
+**Fabrication remains on hold.** The baseline solder-pad vias are corrected in the delivered copper and pass independent checks. The shared rebuild, export-refusal and collection guards are not integrated yet. No source-to-capture circuit error was found in this review, and no hardware has been tested.
 
 ## Findings and disposition
 
-### P1 — Via holes in SMD solder pads: open, reroute in progress
+### P1 — Via holes in SMD solder pads: copper fixed; shared enforcement pending
 
 The parallel Claude review identified this issue; a separate KiCad pad-polygon/drill measurement confirms it. On the baseline boards:
 
@@ -20,7 +20,19 @@ These are unique via counts, using native pad outlines approximated outward to 1
 
 The boards specify tenting but not filling or capping. A pad's mask aperture exposes a via hole that intersects it, so tenting alone does not remove the solder-wicking risk. Some local-return vias were placed too close to the solder pad; the router also enabled via-in-pad based on the input board.
 
-Claude is revising copper in a separate checkout while preserving parts, positions, nets, 0.50 mm supply routing and rear markings. Closure requires **at least 0.15 mm hole-edge to SMD-pad-edge clearance**, with 0.20 mm targeted for fixed returns. A native custom rule and an independent geometry check must both pass on the final board. The export path must reject missing, stale or failing evidence. This finding stays open until the revised native boards, reports and matching fabrication ZIPs are delivered and checked.
+Claude delivered rerouted boards and matching exports. The independent follow-up verifies unchanged component values, footprints, placement, pad nets, markings, schematics, project rules, BOMs and panels. The supply class remains 0.50 mm; the updated power reports list its local narrower branches and escape segments.
+
+| Module | Total vias | Conservative minimum hole-to-pad clearance | Hole/annulus intersections | Fresh DRC / unrouted / parity |
+| --- | ---: | ---: | ---: | --- |
+| Beat Freqs | 151 | 0.1534 mm | 0 / 0 | 0 / 0 / 0 |
+| Bindubba | 347 | 0.1514 mm | 0 / 0 | 0 / 0 / 0 |
+| Divide & Conquer | 148 | 0.1602 mm | 0 / 0 | 0 / 0 / 0 |
+
+These minima use native copper-pad polygons approximated **outward** at 0.001 mm, measured without a clearance tolerance and rounded down to 0.0001 mm. Every via meets the 0.15 mm minimum; planned locked ground vias meet the 0.20 mm target. The original delivery report used an inward polygon approximation and slightly overstated two corner gaps. Its saved minima have been replaced with the conservative measurements above. The corrected shared guard remains in Claude's scratch copy pending integration.
+
+All three native `.kicad_dru` files enforce `no_via_in_smd_pad`. As a negative control, applying the identical rule to the old Beat Freqs board produces **65 hole-clearance violations**, including a locked same-net ground via. The isolated control also reports missing footprint-library findings, recorded separately from the rule failures. All six current electronics/panel ZIP hashes and every archived file match their fabrication manifests and exported files. The [acceptance evidence](validation/rhythm-via-revision/acceptance.json) binds these results to the exact boards.
+
+**Remaining closure requirements:** integrate the conservative `via_rules.py` check, autorouter configuration, `check_layout.py`, export refusal and collection validation. Demonstrate rejection of missing, stale and failing clearance evidence, and regenerate the reports through that integrated path. Until then, regeneration can lose the added check even though the delivered boards pass; the fabrication hold remains open.
 
 ### P2 — Output resistor power specification: fixed in BOM
 
@@ -40,7 +52,7 @@ The saved NLC diagrams were compared with the native capture: Beat Freqs' Schmit
 
 Fresh ERC, electronics DRC with schematic parity, and panel DRC report zero findings for each baseline module. Fresh XML exports match both committed XML copies in component values, footprints and every net endpoint. The logic regression passes all 20 local starting states of the odd dividers. All 20 baseline fabrication ZIPs still match their native boards. **These passing results coexist with the via defect above.** Reports and hashes are retained in [the review evidence](validation/rhythm-review-38e902f/manifest.json).
 
-The local bypass geometry and sensitive routes remain as measured in the [addition review](RHYTHM-ADDITIONS.md). Those measurements need refreshing after the reroute. A 35 µm copper, trace-only resistance estimate is also saved; it excludes pad/via, connector, diode, return-plane and temperature effects and is not a loaded power-integrity simulation.
+The [addition review](RHYTHM-ADDITIONS.md) now records the rerouted sensitive nets, return-via counts and power-width exceptions. Bypass placement and the fixed analogue/divider routes remain unchanged. Bindubba's X/Y clock traces are longer, with two vias each; their timing remains a hardware check. The saved 35 µm copper resistance estimate in the baseline evidence describes the old routing only and must not be used for the revision. It excludes pad/via, connector, diode, return-plane and temperature effects and is not a loaded power-integrity simulation.
 
 ## Remaining prototype checks
 
@@ -49,4 +61,4 @@ The local bypass geometry and sensitive routes remain as measured in the [additi
 - Divide & Conquer: ratios, phase, duty cycles and clock limits on the purchased CMOS parts.
 - All three: physical control/plug/washer fit, current-limited power-up, reversed-cable protection and output-short thermal measurements. Dense rear assembly requires the mirrored assembly drawing **and BOM**.
 
-The corrected BOM does not release the current copper for fabrication. No physical assembly, electrical performance or production readiness is claimed.
+The corrected copper and BOM do not close the shared-tooling fabrication hold. No physical assembly, electrical performance or production readiness is claimed.

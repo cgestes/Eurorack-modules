@@ -1,40 +1,6 @@
 {
-  "ses_sha256": "2cad74c0d58ffad3748c68e7ac18c18d92d250177ed11a0757d3b7cc41f45954",
-  "reason": "Move a short emitter-follower route away from the adjacent LED resistor pad after enforcing 0.20 mm minimum tracks.",
-  "vertices": [
-    {
-      "net": "G7_EMIT",
-      "from_mm": [
-        84.9079,
-        86.3704
-      ],
-      "to_mm": [
-        84.95,
-        86.3704
-      ]
-    },
-    {
-      "net": "G7_EMIT",
-      "from_mm": [
-        84.9079,
-        86.725
-      ],
-      "to_mm": [
-        84.95,
-        86.725
-      ]
-    },
-    {
-      "net": "G7_EMIT",
-      "from_mm": [
-        84.9079,
-        86.9142
-      ],
-      "to_mm": [
-        84.95,
-        86.9142
-      ]
-    }
-  ],
+  "ses_sha256": "cddd413c9470a4bf16cb3af0f61e678a8afa9a7fcdb0a97d722b71da9a7ee425",
+  "reason": "Rerouted without vias in solder pads; no coordinate corrections needed so far.",
+  "vertices": [],
   "track_widths": []
 }

@@ -1,0 +1,1802 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-21T12:58:56",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.5",
+    "schematic_parity": [],
+    "source": "beat-freqs.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.1250 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 88.595,
+                        "y": 143.325
+                    },
+                    "uuid": "69917501-8e80-4d67-9bb4-198b20a3c392"
+                },
+                {
+                    "description": "Pad 2 [GND] of C916 on B.Cu",
+                    "pos": {
+                        "x": 88.595,
+                        "y": 144.325
+                    },
+                    "uuid": "4e6ec7df-effb-4720-a1c9-a5bb231333a4"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.1250 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 82.655,
+                        "y": 154.225
+                    },
+                    "uuid": "b0ebc88a-7427-4691-81f7-782d23693626"
+                },
+                {
+                    "description": "Pad 2 [GND] of C911 on B.Cu",
+                    "pos": {
+                        "x": 83.655,
+                        "y": 154.225
+                    },
+                    "uuid": "68ae7f7b-2acb-4ef5-8254-490b271ec463"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.1250 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 88.595,
+                        "y": 99.075
+                    },
+                    "uuid": "d8877d8f-a71c-4e47-a719-1dc26b20cd7c"
+                },
+                {
+                    "description": "Pad 2 [GND] of C915 on B.Cu",
+                    "pos": {
+                        "x": 88.595,
+                        "y": 100.075
+                    },
+                    "uuid": "22174513-075f-45b1-b558-d90faaf15775"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.1250 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 87.96,
+                        "y": 120.825
+                    },
+                    "uuid": "dbf3e761-b24d-4175-95b2-0440be2ea7c6"
+                },
+                {
+                    "description": "Pad 2 [GND] of C913 on B.Cu",
+                    "pos": {
+                        "x": 87.96,
+                        "y": 121.825
+                    },
+                    "uuid": "0f325a8f-638e-4d5e-8462-67cacc38d9c8"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [G13_LED] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 84.0375,
+                        "y": 138.25
+                    },
+                    "uuid": "ca85f89a-fe3d-4c31-ba1f-68276c1ac85e"
+                },
+                {
+                    "description": "Pad 2 [G13_LED] of R141 on B.Cu",
+                    "pos": {
+                        "x": 84.0375,
+                        "y": 138.25
+                    },
+                    "uuid": "a153a1d2-5fd0-4adb-bc51-bb445bff5c1b"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [G6_OUT] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 76.45,
+                        "y": 89.1625
+                    },
+                    "uuid": "091faa48-a0f0-4f89-bc4e-85611887e23d"
+                },
+                {
+                    "description": "Pad 1 [G6_OUT] of R119 on B.Cu",
+                    "pos": {
+                        "x": 76.45,
+                        "y": 89.1625
+                    },
+                    "uuid": "04e7c50f-9fb4-48e1-9ff0-4ad66e2adeb2"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [G6_OUT] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 77.3625,
+                        "y": 94.25
+                    },
+                    "uuid": "3d69a35b-d5bc-4595-a6fc-a2123f7a5e54"
+                },
+                {
+                    "description": "Pad 2 [G6_OUT] of R118 on B.Cu",
+                    "pos": {
+                        "x": 77.3625,
+                        "y": 94.25
+                    },
+                    "uuid": "def5b05e-b9ba-4b14-91ad-5d24ab46ba2a"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [G16_OUT] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 66.95,
+                        "y": 143.8375
+                    },
+                    "uuid": "791867fb-45fe-40f5-96bc-6c3c25c169d6"
+                },
+                {
+                    "description": "Pad 1 [G16_OUT] of R149 on B.Cu",
+                    "pos": {
+                        "x": 66.95,
+                        "y": 143.8375
+                    },
+                    "uuid": "e940a325-2991-41b2-9214-d04964d11682"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [G16_OUT] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 66.1125,
+                        "y": 137.75
+                    },
+                    "uuid": "b2bfad99-503f-486d-8da6-17c8a21100dd"
+                },
+                {
+                    "description": "Pad 2 [G16_OUT] of R148 on B.Cu",
+                    "pos": {
+                        "x": 66.1125,
+                        "y": 137.75
+                    },
+                    "uuid": "192f2e6d-9d9b-4c6b-8533-48b6ee47745a"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [G8_LED] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 76.6125,
+                        "y": 81.5
+                    },
+                    "uuid": "e2e414c7-3fac-47cf-877c-a67700800b10"
+                },
+                {
+                    "description": "Pad 2 [G8_LED] of R126 on B.Cu",
+                    "pos": {
+                        "x": 76.6125,
+                        "y": 81.5
+                    },
+                    "uuid": "0ed09c20-a5f1-4913-b53e-4f4510ed7531"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [G13_OUT] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 71.7875,
+                        "y": 137.75
+                    },
+                    "uuid": "f7429b6d-7a75-44cd-a7e2-cda5a3408fc6"
+                },
+                {
+                    "description": "Pad 1 [G13_OUT] of R140 on B.Cu",
+                    "pos": {
+                        "x": 71.7875,
+                        "y": 137.75
+                    },
+                    "uuid": "7281288f-f38a-4600-b4b8-540d6267fbd9"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [G1_OUT] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 79.2875,
+                        "y": 72.5
+                    },
+                    "uuid": "3c22738d-127a-4449-8930-93a3c6000bbc"
+                },
+                {
+                    "description": "Pad 1 [G1_OUT] of R104 on B.Cu",
+                    "pos": {
+                        "x": 79.2875,
+                        "y": 72.5
+                    },
+                    "uuid": "ad0bce4e-8c93-486a-ba3b-95c4e4ddee60"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [G1_OUT] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 81.1125,
+                        "y": 66.5
+                    },
+                    "uuid": "6e85455f-2dea-46ab-a06c-5164dd209b28"
+                },
+                {
+                    "description": "Pad 2 [G1_OUT] of R103 on B.Cu",
+                    "pos": {
+                        "x": 81.1125,
+                        "y": 66.5
+                    },
+                    "uuid": "b1d347a9-afcd-4ee4-882a-ab99f99d97b7"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [G12_OUT] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 95.95,
+                        "y": 112.0875
+                    },
+                    "uuid": "ade3ced3-dae3-44e6-95b4-ca9b90a00c16"
+                },
+                {
+                    "description": "Pad 2 [G12_OUT] of R136 on B.Cu",
+                    "pos": {
+                        "x": 95.95,
+                        "y": 112.0875
+                    },
+                    "uuid": "7a69d5e5-a4c0-4843-ac36-8883bfe57ed5"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [G11_LED] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 86.5375,
+                        "y": 102.75
+                    },
+                    "uuid": "19eac742-8e28-42b9-8bf5-49ffb2f14eab"
+                },
+                {
+                    "description": "Pad 2 [G11_LED] of R135 on B.Cu",
+                    "pos": {
+                        "x": 86.5375,
+                        "y": 102.75
+                    },
+                    "uuid": "dea0f464-6042-41d8-8550-09bd84137aaf"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [G15_OUT] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 93.5375,
+                        "y": 137.75
+                    },
+                    "uuid": "5dab814f-351e-4857-b32a-27cb36abf305"
+                },
+                {
+                    "description": "Pad 1 [G15_OUT] of R146 on B.Cu",
+                    "pos": {
+                        "x": 93.5375,
+                        "y": 137.75
+                    },
+                    "uuid": "8173ea59-50a8-48da-b654-dc7b2fdf4550"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0525 mm)",
+            "items": [
+                {
+                    "description": "Via [CLK1] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 85.5606,
+                        "y": 125.0985
+                    },
+                    "uuid": "495cc7b2-d359-45bb-8102-d60679e76a76"
+                },
+                {
+                    "description": "Pad 1 [CLK1] of R9 on B.Cu",
+                    "pos": {
+                        "x": 86.0375,
+                        "y": 124.25
+                    },
+                    "uuid": "b0fe7144-d425-4559-9e3d-2ce64ca845d9"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [CLK1] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 78.45,
+                        "y": 138.5
+                    },
+                    "uuid": "d5e0913c-5946-452a-bd0e-3868cf0dfd29"
+                },
+                {
+                    "description": "Pad 1 [CLK1] of D1 on B.Cu",
+                    "pos": {
+                        "x": 78.45,
+                        "y": 138.5
+                    },
+                    "uuid": "03581f31-e1a7-4e0c-91ff-9ee2808e918f"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [+12V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 86.695,
+                        "y": 100.075
+                    },
+                    "uuid": "03248692-fb5c-4bfd-8aeb-27843334cd59"
+                },
+                {
+                    "description": "Pad 1 [+12V] of C915 on B.Cu",
+                    "pos": {
+                        "x": 86.695,
+                        "y": 100.075
+                    },
+                    "uuid": "7d6c7779-eb53-4467-8fa3-2dc4017735e3"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [+12V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 71.7875,
+                        "y": 149.75
+                    },
+                    "uuid": "0e0d4eb7-0b64-4340-9be7-c845cbe593c7"
+                },
+                {
+                    "description": "Pad 1 [+12V] of R1 on B.Cu",
+                    "pos": {
+                        "x": 71.7875,
+                        "y": 149.75
+                    },
+                    "uuid": "e36488ae-8fc8-4b92-9dea-3f81d78a242e"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [+12V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 86.695,
+                        "y": 144.325
+                    },
+                    "uuid": "3dd837ad-1f01-46de-8923-88feed4cf499"
+                },
+                {
+                    "description": "Pad 1 [+12V] of C916 on B.Cu",
+                    "pos": {
+                        "x": 86.695,
+                        "y": 144.325
+                    },
+                    "uuid": "666dda39-f555-447a-b68d-17abc5bcc1a7"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [+12V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 86.95,
+                        "y": 90.3125
+                    },
+                    "uuid": "47439087-235f-4bba-939f-1fb1ac7d12fe"
+                },
+                {
+                    "description": "Pad 3 [+12V] of Q5 on B.Cu",
+                    "pos": {
+                        "x": 86.95,
+                        "y": 90.3125
+                    },
+                    "uuid": "ad97eaef-7dd7-4ec2-aacd-84efdf3379b1"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [+12V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 86.95,
+                        "y": 67.8125
+                    },
+                    "uuid": "7a0d86df-9937-45c2-b979-0d3e56cbecaa"
+                },
+                {
+                    "description": "Pad 3 [+12V] of Q2 on B.Cu",
+                    "pos": {
+                        "x": 86.95,
+                        "y": 67.8125
+                    },
+                    "uuid": "1f013367-9cdf-4324-8021-62bd4d7483bc"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [+12V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 86.95,
+                        "y": 112.0625
+                    },
+                    "uuid": "9a98c20b-e132-4564-9ef0-dfa584fd937b"
+                },
+                {
+                    "description": "Pad 3 [+12V] of Q10 on B.Cu",
+                    "pos": {
+                        "x": 86.95,
+                        "y": 112.0625
+                    },
+                    "uuid": "64830fb8-33e6-4428-b618-f99d0543e11c"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [+12V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 86.95,
+                        "y": 133.8125
+                    },
+                    "uuid": "bfe0c0bc-1b95-4d06-a6b6-ee1e67c46eab"
+                },
+                {
+                    "description": "Pad 3 [+12V] of Q13 on B.Cu",
+                    "pos": {
+                        "x": 86.95,
+                        "y": 133.8125
+                    },
+                    "uuid": "ff683831-781c-40d6-96a4-e86fb63261a2"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [+12V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 86.06,
+                        "y": 121.825
+                    },
+                    "uuid": "d50e997d-9dcd-4f28-8161-2c1478c68920"
+                },
+                {
+                    "description": "Pad 1 [+12V] of C913 on B.Cu",
+                    "pos": {
+                        "x": 86.06,
+                        "y": 121.825
+                    },
+                    "uuid": "3492525e-2665-4dcc-ac29-7348c410e717"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [+12V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 73.6375,
+                        "y": 68.75
+                    },
+                    "uuid": "f276affc-bc2b-4b21-b06a-af126ac04655"
+                },
+                {
+                    "description": "Pad 3 [+12V] of Q4 on B.Cu",
+                    "pos": {
+                        "x": 73.6375,
+                        "y": 68.75
+                    },
+                    "uuid": "c01d762c-4014-4017-98a1-0994a943bcb1"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [+12V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 77.66,
+                        "y": 121.775
+                    },
+                    "uuid": "f594a093-39cc-4f79-8a8e-eeddd1edd9ec"
+                },
+                {
+                    "description": "Pad 9 [+12V] of U2 on B.Cu",
+                    "pos": {
+                        "x": 77.66,
+                        "y": 121.775
+                    },
+                    "uuid": "1cf12d01-95f8-4daf-99e0-0cb05475985b"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [IN1_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 71.3625,
+                        "y": 156.25
+                    },
+                    "uuid": "b5b79df3-8a18-4e3c-aadf-176c5aedb321"
+                },
+                {
+                    "description": "Pad 2 [IN1_P] of R6 on B.Cu",
+                    "pos": {
+                        "x": 71.3625,
+                        "y": 156.25
+                    },
+                    "uuid": "868beebe-b5a6-44bf-b78d-c912613df955"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [IN2_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 88.0375,
+                        "y": 150.25
+                    },
+                    "uuid": "2d3514e9-568b-441f-8034-0e3817a837a6"
+                },
+                {
+                    "description": "Pad 2 [IN2_P] of R10 on B.Cu",
+                    "pos": {
+                        "x": 88.0375,
+                        "y": 150.25
+                    },
+                    "uuid": "15ea4f85-5305-489a-b576-96499ee0abec"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [IN2_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 77.545,
+                        "y": 152.275
+                    },
+                    "uuid": "3af86ad8-a179-4226-883f-668823a3ef9b"
+                },
+                {
+                    "description": "Pad 5 [IN2_P] of U1 on B.Cu",
+                    "pos": {
+                        "x": 77.545,
+                        "y": 152.275
+                    },
+                    "uuid": "e19ec123-5680-4f3a-abcd-ea1329d46b27"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [G11_EMIT] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 71.7625,
+                        "y": 112.05
+                    },
+                    "uuid": "890d1a6d-e958-44db-87c0-9217736d57c4"
+                },
+                {
+                    "description": "Pad 2 [G11_EMIT] of Q11 on B.Cu",
+                    "pos": {
+                        "x": 71.7625,
+                        "y": 112.05
+                    },
+                    "uuid": "870bca07-765a-453e-be8d-d9020bbf2ccd"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [BIT0] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 84.645,
+                        "y": 104.975
+                    },
+                    "uuid": "faef2356-380e-49f1-b664-2cf08476f9a5"
+                },
+                {
+                    "description": "Pad 1 [BIT0] of U4 on B.Cu",
+                    "pos": {
+                        "x": 84.645,
+                        "y": 104.975
+                    },
+                    "uuid": "11d479c8-74a2-4c21-939c-3b15311570a1"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [BIT1] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 74.6952,
+                        "y": 123.125
+                    },
+                    "uuid": "70cf0dec-6f9d-4567-b4ac-2e21ab49e72e"
+                },
+                {
+                    "description": "Pad 2 [BIT1] of U3 on B.Cu",
+                    "pos": {
+                        "x": 73.8125,
+                        "y": 123.125
+                    },
+                    "uuid": "67e8db8b-f499-46d0-babd-5fd6ae55d764"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [BIT1] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 80.835,
+                        "y": 144.275
+                    },
+                    "uuid": "f579b00d-1643-4400-9b31-815137bb22d4"
+                },
+                {
+                    "description": "Pad 13 [BIT1] of U5 on B.Cu",
+                    "pos": {
+                        "x": 80.835,
+                        "y": 144.275
+                    },
+                    "uuid": "465b3cec-05cc-4a37-8101-e653fc3966eb"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [BANK1_0] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 79.2625,
+                        "y": 79.45
+                    },
+                    "uuid": "48e73d90-cc78-4e82-89f4-2c923ecbc404"
+                },
+                {
+                    "description": "Pad 1 [BANK1_0] of Q1 on B.Cu",
+                    "pos": {
+                        "x": 79.2625,
+                        "y": 79.45
+                    },
+                    "uuid": "e1f98caa-b74a-4c93-87a5-f88db996e8c8"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [BANK1_0] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 80.835,
+                        "y": 104.975
+                    },
+                    "uuid": "eaaf8a66-16cc-42e1-872a-0b99010f6255"
+                },
+                {
+                    "description": "Pad 4 [BANK1_0] of U4 on B.Cu",
+                    "pos": {
+                        "x": 80.835,
+                        "y": 104.975
+                    },
+                    "uuid": "c59272a4-fb4b-4ee9-a97e-cfbc453ae59a"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [BANK1_1] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 79.565,
+                        "y": 104.975
+                    },
+                    "uuid": "762f322b-01a9-42b0-9df0-8f94ffac1b57"
+                },
+                {
+                    "description": "Pad 5 [BANK1_1] of U4 on B.Cu",
+                    "pos": {
+                        "x": 79.565,
+                        "y": 104.975
+                    },
+                    "uuid": "ae33c933-3a18-42d6-b5b6-f43f9b8f40ac"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [BANK1_1] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 87.9,
+                        "y": 69.6875
+                    },
+                    "uuid": "ebe87803-ac52-4e3d-bde9-a1e80acc3b21"
+                },
+                {
+                    "description": "Pad 1 [BANK1_1] of Q2 on B.Cu",
+                    "pos": {
+                        "x": 87.9,
+                        "y": 69.6875
+                    },
+                    "uuid": "964933c1-c7c7-4605-9378-5167004ebb71"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [BANK1_2] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 79.2625,
+                        "y": 83.2
+                    },
+                    "uuid": "608df4aa-9177-4eff-8160-0fb589811371"
+                },
+                {
+                    "description": "Pad 1 [BANK1_2] of Q3 on B.Cu",
+                    "pos": {
+                        "x": 79.2625,
+                        "y": 83.2
+                    },
+                    "uuid": "8fd673c1-27e5-4b11-8e83-aede99402372"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [BANK1_2] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 78.295,
+                        "y": 104.975
+                    },
+                    "uuid": "e068540d-a922-4ff0-beea-9f1a68555c3e"
+                },
+                {
+                    "description": "Pad 6 [BANK1_2] of U4 on B.Cu",
+                    "pos": {
+                        "x": 78.295,
+                        "y": 104.975
+                    },
+                    "uuid": "4f3a169a-7859-4838-95af-ff9146a217a2"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [BANK1_3] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 71.7625,
+                        "y": 69.7
+                    },
+                    "uuid": "39a23b2e-774c-4757-a96c-483058b34564"
+                },
+                {
+                    "description": "Pad 1 [BANK1_3] of Q4 on B.Cu",
+                    "pos": {
+                        "x": 71.7625,
+                        "y": 69.7
+                    },
+                    "uuid": "01f5e817-3439-411b-a70f-bf4c4fef2242"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [BANK1_3] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 77.025,
+                        "y": 104.975
+                    },
+                    "uuid": "f21b029d-de4c-4c87-92ef-d7df4c2e9174"
+                },
+                {
+                    "description": "Pad 7 [BANK1_3] of U4 on B.Cu",
+                    "pos": {
+                        "x": 77.025,
+                        "y": 104.975
+                    },
+                    "uuid": "d08c6e8a-9204-49a1-8b1a-f55142ad279f"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [BANK2_3] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 67.2625,
+                        "y": 92.2
+                    },
+                    "uuid": "4f190eb6-d9d3-4a7c-bd96-1f13bd0bdf38"
+                },
+                {
+                    "description": "Pad 1 [BANK2_3] of Q8 on B.Cu",
+                    "pos": {
+                        "x": 67.2625,
+                        "y": 92.2
+                    },
+                    "uuid": "c2f8f37f-8bac-4b27-8ac8-40c40c045e8b"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0160 mm)",
+            "items": [
+                {
+                    "description": "Via [BANK2_0] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 80.031,
+                        "y": 99.559
+                    },
+                    "uuid": "adf2fb17-d4f5-4f65-88ec-7b944dd8042e"
+                },
+                {
+                    "description": "Pad 12 [BANK2_0] of U4 on B.Cu",
+                    "pos": {
+                        "x": 79.565,
+                        "y": 100.025
+                    },
+                    "uuid": "b4ea997f-a03f-4413-b16a-c3bfd8fdb1e0"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [G2_EMIT] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 83.95,
+                        "y": 66.6625
+                    },
+                    "uuid": "0f1aabf2-a39e-4c42-a2f7-991e758bfc9e"
+                },
+                {
+                    "description": "Pad 1 [G2_EMIT] of R108 on B.Cu",
+                    "pos": {
+                        "x": 83.95,
+                        "y": 66.6625
+                    },
+                    "uuid": "12085cfe-ea07-455f-83af-3321ec94e1ff"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [G2_EMIT] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 76.45,
+                        "y": 74.1625
+                    },
+                    "uuid": "8eba2483-a936-44a4-adf7-d3fab7f278d5"
+                },
+                {
+                    "description": "Pad 1 [G2_EMIT] of R106 on B.Cu",
+                    "pos": {
+                        "x": 76.45,
+                        "y": 74.1625
+                    },
+                    "uuid": "cc44ae52-1e0c-4824-a7f1-a06d6d141e01"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [G7_EMIT] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 71.7875,
+                        "y": 94.25
+                    },
+                    "uuid": "0739eab4-4e06-4b2b-ad18-baa948378b09"
+                },
+                {
+                    "description": "Pad 1 [G7_EMIT] of R123 on B.Cu",
+                    "pos": {
+                        "x": 71.7875,
+                        "y": 94.25
+                    },
+                    "uuid": "25a979e2-2529-4362-9c13-d5f15dbee3ba"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [G1_EMIT] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 79.2875,
+                        "y": 66.5
+                    },
+                    "uuid": "10f336c2-0b23-462b-baf6-20ecc8f4925f"
+                },
+                {
+                    "description": "Pad 1 [G1_EMIT] of R103 on B.Cu",
+                    "pos": {
+                        "x": 79.2875,
+                        "y": 66.5
+                    },
+                    "uuid": "86e42fe6-b948-422b-a688-5ba7efb31943"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [G1_EMIT] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 79.2625,
+                        "y": 77.55
+                    },
+                    "uuid": "b1c8fa33-c778-4084-853f-e3532641755e"
+                },
+                {
+                    "description": "Pad 2 [G1_EMIT] of Q1 on B.Cu",
+                    "pos": {
+                        "x": 79.2625,
+                        "y": 77.55
+                    },
+                    "uuid": "8198f9b7-028e-47af-959f-4505cfb14d71"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [BANK3_1] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 79.565,
+                        "y": 149.225
+                    },
+                    "uuid": "7b44c101-b47e-4a44-9cb4-89f16ad41b5e"
+                },
+                {
+                    "description": "Pad 5 [BANK3_1] of U5 on B.Cu",
+                    "pos": {
+                        "x": 79.565,
+                        "y": 149.225
+                    },
+                    "uuid": "b99de442-a405-4732-aa65-57b42c31e5a4"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.1393 mm)",
+            "items": [
+                {
+                    "description": "Via [BANK4_0] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 88.4893,
+                        "y": 135.4288
+                    },
+                    "uuid": "2e942100-aeaf-4f34-9bd1-073abbcd5abc"
+                },
+                {
+                    "description": "Pad 1 [BANK4_0] of Q13 on B.Cu",
+                    "pos": {
+                        "x": 87.9,
+                        "y": 135.6875
+                    },
+                    "uuid": "4be0d631-7f59-4d09-95d9-121d6b639a6c"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [BANK4_0] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 79.565,
+                        "y": 144.275
+                    },
+                    "uuid": "38c04cb0-e108-4ffb-888e-53998ca9530e"
+                },
+                {
+                    "description": "Pad 12 [BANK4_0] of U5 on B.Cu",
+                    "pos": {
+                        "x": 79.565,
+                        "y": 144.275
+                    },
+                    "uuid": "fac13bbf-4338-4e4d-8e92-91db4cc390ed"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [G16_EMIT] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 63.0375,
+                        "y": 143.75
+                    },
+                    "uuid": "e200a1e9-5a81-40ec-a30f-5f919270fd09"
+                },
+                {
+                    "description": "Pad 1 [G16_EMIT] of R150 on B.Cu",
+                    "pos": {
+                        "x": 63.0375,
+                        "y": 143.75
+                    },
+                    "uuid": "05963aba-6896-4189-8472-8d9fe7d34d75"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [G12_EMIT] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 95.95,
+                        "y": 113.9125
+                    },
+                    "uuid": "13ceabdf-2af3-47d8-a379-e4c5ede7c4fb"
+                },
+                {
+                    "description": "Pad 1 [G12_EMIT] of R136 on B.Cu",
+                    "pos": {
+                        "x": 95.95,
+                        "y": 113.9125
+                    },
+                    "uuid": "fbdaf3e8-ed89-4042-a072-d9201c82d026"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [G12_EMIT] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 90.45,
+                        "y": 105.1625
+                    },
+                    "uuid": "46079a23-1840-48e2-924b-0bf1fbaf87e0"
+                },
+                {
+                    "description": "Pad 1 [G12_EMIT] of R138 on B.Cu",
+                    "pos": {
+                        "x": 90.45,
+                        "y": 105.1625
+                    },
+                    "uuid": "584b0785-04fb-4047-abf8-715c19216285"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [G12_EMIT] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 89.75,
+                        "y": 113.9375
+                    },
+                    "uuid": "9b872600-9b24-4524-9434-52984c709404"
+                },
+                {
+                    "description": "Pad 2 [G12_EMIT] of Q12 on B.Cu",
+                    "pos": {
+                        "x": 89.75,
+                        "y": 113.9375
+                    },
+                    "uuid": "5fd233b4-1fbc-453e-9ede-ed5d2c3f3566"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [BANK4_2] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 91.65,
+                        "y": 135.6875
+                    },
+                    "uuid": "283e23d5-6c40-4c3b-9c63-a00abe4ccf56"
+                },
+                {
+                    "description": "Pad 1 [BANK4_2] of Q15 on B.Cu",
+                    "pos": {
+                        "x": 91.65,
+                        "y": 135.6875
+                    },
+                    "uuid": "0b2064c8-ca2e-47ba-bd27-635a70e9f744"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [BANK4_2] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 77.025,
+                        "y": 144.275
+                    },
+                    "uuid": "826e6046-56e8-41cd-8883-a70e765ad641"
+                },
+                {
+                    "description": "Pad 10 [BANK4_2] of U5 on B.Cu",
+                    "pos": {
+                        "x": 77.025,
+                        "y": 144.275
+                    },
+                    "uuid": "01f26b83-256c-4591-bcf2-5b03d9c153e8"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [COUNT2] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 80.2,
+                        "y": 121.775
+                    },
+                    "uuid": "d1c0220f-abee-4cb8-8143-01ffbbf0620b"
+                },
+                {
+                    "description": "Pad 11 [COUNT2] of U2 on B.Cu",
+                    "pos": {
+                        "x": 80.2,
+                        "y": 121.775
+                    },
+                    "uuid": "20f91263-9174-4721-92a3-a0259c1ce68f"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [INV1] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 80.3625,
+                        "y": 132.75
+                    },
+                    "uuid": "5f639441-c8cb-4c25-889f-b97c9fec6f31"
+                },
+                {
+                    "description": "Pad 1 [INV1] of R21 on B.Cu",
+                    "pos": {
+                        "x": 80.3625,
+                        "y": 132.75
+                    },
+                    "uuid": "f5561a5a-f31f-4021-9c4a-37bacca89d3e"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [INV1] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 81.47,
+                        "y": 126.725
+                    },
+                    "uuid": "fa1ff077-f2e6-4cf6-8045-3bc0f67661b2"
+                },
+                {
+                    "description": "Pad 3 [INV1] of U2 on B.Cu",
+                    "pos": {
+                        "x": 81.47,
+                        "y": 126.725
+                    },
+                    "uuid": "24174f22-71e2-4639-b7f4-c217d3b89c29"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [BANK3_3] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 91.65,
+                        "y": 113.9375
+                    },
+                    "uuid": "9b7749aa-7282-440b-8823-fb8e24acfb0d"
+                },
+                {
+                    "description": "Pad 1 [BANK3_3] of Q12 on B.Cu",
+                    "pos": {
+                        "x": 91.65,
+                        "y": 113.9375
+                    },
+                    "uuid": "540fd493-8cde-46d7-9705-fb83a6f7a217"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [BANK3_3] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 77.025,
+                        "y": 149.225
+                    },
+                    "uuid": "c5c6abdf-decd-4151-ad7b-72d1c4c66730"
+                },
+                {
+                    "description": "Pad 7 [BANK3_3] of U5 on B.Cu",
+                    "pos": {
+                        "x": 77.025,
+                        "y": 149.225
+                    },
+                    "uuid": "3dc9ac47-7cc7-4cbc-a300-3c1fa3965d4e"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'no_via_in_smd_pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Via [BANK4_3] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 67.2625,
+                        "y": 135.7
+                    },
+                    "uuid": "58e46951-14e4-41e5-85d5-738cc70f1bae"
+                },
+                {
+                    "description": "Pad 1 [BANK4_3] of Q16 on B.Cu",
+                    "pos": {
+                        "x": 67.2625,
+                        "y": 135.7
+                    },
+                    "uuid": "f0d9b1e7-63b7-42bf-90ba-86e70a77f478"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Arcore'",
+            "items": [
+                {
+                    "description": "Footprint J109",
+                    "pos": {
+                        "x": 67.6,
+                        "y": 108.0
+                    },
+                    "uuid": "0da35c96-2c57-4e9f-89d7-4345d95b712a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Arcore'",
+            "items": [
+                {
+                    "description": "Footprint J107",
+                    "pos": {
+                        "x": 92.7,
+                        "y": 86.0
+                    },
+                    "uuid": "179472ac-bb82-42dc-888e-a7c5c333706b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Arcore'",
+            "items": [
+                {
+                    "description": "Footprint J102",
+                    "pos": {
+                        "x": 67.6,
+                        "y": 75.0
+                    },
+                    "uuid": "35366453-0943-4465-9879-5a76628c6344"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Arcore'",
+            "items": [
+                {
+                    "description": "Footprint J108",
+                    "pos": {
+                        "x": 92.7,
+                        "y": 97.0
+                    },
+                    "uuid": "42fa86b4-245a-4646-83ef-ff9161971d4e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Arcore'",
+            "items": [
+                {
+                    "description": "Footprint J110",
+                    "pos": {
+                        "x": 67.6,
+                        "y": 119.0
+                    },
+                    "uuid": "4fb75c92-e156-48c4-9c36-08646df75b8d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Arcore'",
+            "items": [
+                {
+                    "description": "Footprint J106",
+                    "pos": {
+                        "x": 67.6,
+                        "y": 97.0
+                    },
+                    "uuid": "537d4460-0117-4d5f-9978-f7f932ecde0c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Arcore'",
+            "items": [
+                {
+                    "description": "Footprint J116",
+                    "pos": {
+                        "x": 92.7,
+                        "y": 141.0
+                    },
+                    "uuid": "59fde5f8-443c-48f5-9107-120d00a0ba8b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Arcore'",
+            "items": [
+                {
+                    "description": "Footprint J113",
+                    "pos": {
+                        "x": 67.6,
+                        "y": 130.0
+                    },
+                    "uuid": "7d22299f-1e25-4b16-a9b0-0afa7960f453"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Arcore'",
+            "items": [
+                {
+                    "description": "Footprint J105",
+                    "pos": {
+                        "x": 67.6,
+                        "y": 86.0
+                    },
+                    "uuid": "7da28daf-c0a6-426e-9eb0-4548bbbe5969"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Arcore'",
+            "items": [
+                {
+                    "description": "Footprint J12",
+                    "pos": {
+                        "x": 92.7,
+                        "y": 153.0
+                    },
+                    "uuid": "816a8389-62da-40e9-8fbd-85f2d3f00666"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Arcore'",
+            "items": [
+                {
+                    "description": "Footprint J101",
+                    "pos": {
+                        "x": 67.6,
+                        "y": 64.0
+                    },
+                    "uuid": "89a68b5a-6dcd-49d6-9908-6f1b9c238b69"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Arcore'",
+            "items": [
+                {
+                    "description": "Footprint J11",
+                    "pos": {
+                        "x": 67.6,
+                        "y": 153.0
+                    },
+                    "uuid": "9829d396-bbc5-43a4-aae4-3194894ce880"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Arcore'",
+            "items": [
+                {
+                    "description": "Footprint J111",
+                    "pos": {
+                        "x": 92.7,
+                        "y": 108.0
+                    },
+                    "uuid": "af7b79d6-ef6d-44f2-ad19-8aa19776e1c8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Arcore'",
+            "items": [
+                {
+                    "description": "Footprint J114",
+                    "pos": {
+                        "x": 67.6,
+                        "y": 141.0
+                    },
+                    "uuid": "b1d7b3fe-f0c2-4a2b-81d2-c842d487b3e9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Arcore'",
+            "items": [
+                {
+                    "description": "Footprint J103",
+                    "pos": {
+                        "x": 92.7,
+                        "y": 64.0
+                    },
+                    "uuid": "d5087cb9-7313-4d6b-89d5-fa4a86bf95cc"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Arcore'",
+            "items": [
+                {
+                    "description": "Footprint J112",
+                    "pos": {
+                        "x": 92.7,
+                        "y": 119.0
+                    },
+                    "uuid": "e6147dcd-8513-45d1-a8fd-9c81cd6a77de"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Arcore'",
+            "items": [
+                {
+                    "description": "Footprint J104",
+                    "pos": {
+                        "x": 92.7,
+                        "y": 75.0
+                    },
+                    "uuid": "ef6d6b9b-1029-47a6-b922-48b83270db6a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Arcore'",
+            "items": [
+                {
+                    "description": "Footprint J115",
+                    "pos": {
+                        "x": 92.7,
+                        "y": 130.0
+                    },
+                    "uuid": "f90f8be4-2a85-4d91-acf6-f2045daba577"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        }
+    ]
+}

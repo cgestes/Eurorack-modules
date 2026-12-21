@@ -1,6 +1,6 @@
 # Rhythm additions / 2026-12-21
 
-**Second-review correction:** the boards committed in `38e902f` have ordinary via holes in SMD pads despite passing the default DRC. They require a via-clearance revision before fabrication. See [RHYTHM-DESIGN-REVIEW.md](RHYTHM-DESIGN-REVIEW.md) for the confirmed finding, output-resistor BOM correction and current closure requirements. The measurements below describe the initial committed layout.
+**Second-review correction:** the boards committed in `38e902f` had ordinary via holes in SMD pads despite passing the default DRC. The delivered copper revision passes the added native rule and independent clearance check. Fabrication remains on hold until the shared rebuild/export/collection guards are integrated. See [RHYTHM-DESIGN-REVIEW.md](RHYTHM-DESIGN-REVIEW.md) for the evidence and closure requirements. The measurements below describe the revised boards identified in [acceptance.json](validation/rhythm-via-revision/acceptance.json).
 
 Three new NLC-based A0 engineering prototypes join the existing seven: **Beat Freqs 8 HP, Bindubba 28 HP and Divide & Conquer 8 HP**. The collection is **110 HP**. All three are native KiCad schematic / two-layer electronics / matched FR-4 panel pairs with NLC front credit and the established MODUL.ARCORE black, ENIG gold and white DIN artwork.
 
@@ -21,16 +21,16 @@ All three have **zero ERC, electronics DRC, panel DRC, unrouted and schematic-pa
 | Module | Parts / sheets | Local 100n bypasses | Longest supply-pin-to-cap pad distance | Ground vias |
 | --- | ---: | ---: | ---: | ---: |
 | Beat Freqs | 130 / 9 | 6 | 2.301 mm | 11 |
-| Bindubba | 244 / 17 | 20 | 2.451 mm | 36 |
-| Divide & Conquer | 121 / 10 | 11 | 3.081 mm | 23 |
+| Bindubba | 244 / 17 | 20 | 2.451 mm | 31 |
+| Divide & Conquer | 121 / 10 | 11 | 3.081 mm | 18 |
 
 Distances are pad-centre measurements on the delivered copper, not IC-body estimates. All local bypass and critical routes match the reviewed placement manifest, and each required return via reaches filled front ground. The native-board hashes in the layout/power reports and fabrication manifests identify the exact measured revision.
 
-Bindubba's analogue placement was revised after the first routed review: `CV_SUM` is now **13.412 mm**, `CV_REINV` 5.022 mm, and the two slew capacitor nodes 12.321 / 20.888 mm, all without vias. The first candidate had a 99 mm summing trace and is not delivered. X/Y clock nets measure 32.180 / 37.325 mm with 4 / 2 vias; their timing still needs a hardware check.
+Bindubba's analogue placement was revised after the first routed review: `CV_SUM` is now **13.412 mm**, `CV_REINV` 5.022 mm, and the two slew capacitor nodes 12.321 / 20.888 mm, all without vias. The first candidate had a 99 mm summing trace and is not delivered. After the via-clearance reroute, X/Y clock nets measure 38.792 / 41.445 mm with 2 / 2 vias (previously 32.180 / 37.325 mm with 4 / 2 vias); their timing still needs a hardware check.
 
-Divide & Conquer's XOR IC was moved toward its flip-flop loads and the four feedback-clock routes fixed before general routing. They measure **27.130 / 8.913 / 20.135 / 17.620 mm**, with 0 / 0 / 0 / 2 vias respectively. A reviewed 0.20 mm move of U6's ground via toward pin 7 shortens its direct return from 1.00 to 0.80 mm and provides clearance for an adjacent TSSOP escape. The native DRC and filled-ground checks pass after that correction. Beat Freqs' two RC delay nodes measure 13.194 / 9.345 mm without vias; its two counter-clock nets measure 7.429 / 7.485 mm with 0 / 2 vias.
+Divide & Conquer's XOR IC was moved toward its flip-flop loads and the four feedback-clock routes fixed before general routing. They remain **27.130 / 8.913 / 20.135 / 17.620 mm**, with 0 / 0 / 0 / 2 vias respectively. Its revised fixed ground vias meet at least 0.20 mm hole-to-pad clearance; the old U6 return adjustment is superseded. Beat Freqs' two RC delay nodes now measure 8.778 / 7.213 mm without vias; its two counter-clock nets measure 7.584 / 8.179 mm, both without vias. Native DRC and filled-ground return checks pass on the revised boards.
 
-Main 0.50 mm rail routing totals 448.389 mm (Beat), 734.867 mm (Bindubba) and 349.789 mm (Divide & Conquer). Fixed local supply branches use 0.30 mm. Beat has two approximately 0.40 mm escape segments, the longest 1.133 mm; Divide & Conquer has two 0.30 mm escape segments, the longest 0.569 mm. Bindubba has no unlocked supply necks below 0.50 mm. The power reports retain each segment's coordinates and width; these measurements are not a current-capacity or noise qualification.
+Main 0.50 mm rail routing now totals 480.993 mm (Beat), 787.489 mm (Bindubba) and 408.690 mm (Divide & Conquer). Fixed local supply branches use 0.30 mm. The reroute has short 0.375 mm supply necks: 3.844 mm total on Beat's RAW_P input, 1.411 mm total on Bindubba's +12V, and 0.305 mm total on Divide & Conquer's +12V. Beat also retains two approximately 0.40 mm escape segments, the longest 1.133 mm. These are documented exceptions to the preferred 0.50 mm width. The power reports retain each segment's coordinates and width; these measurements are not a current-capacity or noise qualification.
 
 Each supply has series polarity protection, bulk capacitance and a local 100n bypass. Logic capacitors target the actual VDD pin; tying a logic input to the same rail does not make that input a valid bypass target. The placement and independent native-netlist audits now distinguish these cases explicitly. Local supply/return tracks are fixed at 0.30 mm, each bypass has a ground return via, and every logic IC has an additional local VSS return via. Main supply routing uses a 0.50 mm preferred width, with measured necks recorded separately. Rear −12V markings are checked against connector bodies and actual copper-pad clearance.
 

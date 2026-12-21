@@ -678,7 +678,7 @@
         ],
         [
           28.595,
-          59.075
+          59.0
         ]
       ],
       "width": 0.3,
@@ -710,7 +710,7 @@
         ],
         [
           28.595,
-          103.325
+          103.25
         ]
       ],
       "width": 0.3,
@@ -742,7 +742,7 @@
         ],
         [
           27.96,
-          80.825
+          80.75
         ]
       ],
       "width": 0.3,
@@ -805,8 +805,8 @@
           114.22500000000001
         ],
         [
-          22.655,
-          114.22500000000001
+          22.58,
+          114.225
         ]
       ],
       "width": 0.3,
@@ -915,7 +915,7 @@
       "net": "GND",
       "at": [
         28.595,
-        59.075
+        59.0
       ],
       "purpose": "C915 return"
     },
@@ -923,7 +923,7 @@
       "net": "GND",
       "at": [
         28.595,
-        103.325
+        103.25
       ],
       "purpose": "C916 return"
     },
@@ -931,7 +931,7 @@
       "net": "GND",
       "at": [
         27.96,
-        80.825
+        80.75
       ],
       "purpose": "C913 return"
     },
@@ -946,8 +946,8 @@
     {
       "net": "GND",
       "at": [
-        22.655,
-        114.22500000000001
+        22.58,
+        114.225
       ],
       "purpose": "C911 return"
     },
@@ -1001,7 +1001,7 @@
       "supply_pad_distance_mm": 2.0506,
       "return_via_mm": [
         28.595,
-        59.075
+        59.0
       ]
     },
     {
@@ -1012,7 +1012,7 @@
       "supply_pad_distance_mm": 2.0506,
       "return_via_mm": [
         28.595,
-        103.325
+        103.25
       ]
     },
     {
@@ -1023,7 +1023,7 @@
       "supply_pad_distance_mm": 2.0506,
       "return_via_mm": [
         27.96,
-        80.825
+        80.75
       ]
     },
     {
@@ -1044,7 +1044,7 @@
       "capacitor": "C911",
       "supply_pad_distance_mm": 2.3005,
       "return_via_mm": [
-        22.655,
+        22.58,
         114.225
       ]
     },
@@ -1101,5 +1101,392 @@
       "side": "B.Silkscreen",
       "mirrored_for_rear_view": true
     }
-  ]
+  ],
+  "critical_routes": [
+    {
+      "net": "DELAY1",
+      "points": [
+        [
+          18.93,
+          86.725
+        ],
+        [
+          19.0,
+          86.7
+        ]
+      ],
+      "width": 0.2,
+      "layer": "B.Cu",
+      "purpose": "critical pad escape"
+    },
+    {
+      "net": "DELAY1",
+      "points": [
+        [
+          16.45,
+          89.3
+        ],
+        [
+          16.4,
+          89.3
+        ]
+      ],
+      "width": 0.2,
+      "layer": "B.Cu",
+      "purpose": "critical pad escape"
+    },
+    {
+      "net": "DELAY1",
+      "points": [
+        [
+          18.537499999999998,
+          92.75
+        ],
+        [
+          18.6,
+          92.7
+        ]
+      ],
+      "width": 0.2,
+      "layer": "B.Cu",
+      "purpose": "critical pad escape"
+    },
+    {
+      "net": "DELAY1",
+      "points": [
+        [
+          16.4,
+          89.3
+        ],
+        [
+          17.6,
+          88.1
+        ],
+        [
+          18.4,
+          88.1
+        ],
+        [
+          18.4,
+          87.5
+        ],
+        [
+          18.6,
+          87.3
+        ],
+        [
+          18.6,
+          87.1
+        ],
+        [
+          19.0,
+          86.7
+        ]
+      ],
+      "width": 0.2,
+      "layer": "B.Cu",
+      "purpose": "sensitive net"
+    },
+    {
+      "net": "DELAY1",
+      "points": [
+        [
+          18.6,
+          92.7
+        ],
+        [
+          18.2,
+          92.3
+        ],
+        [
+          18.2,
+          92.1
+        ],
+        [
+          18.0,
+          91.9
+        ],
+        [
+          18.0,
+          91.7
+        ],
+        [
+          17.6,
+          91.3
+        ],
+        [
+          17.6,
+          90.3
+        ],
+        [
+          16.6,
+          89.3
+        ],
+        [
+          16.4,
+          89.3
+        ]
+      ],
+      "width": 0.2,
+      "layer": "B.Cu",
+      "purpose": "sensitive net"
+    },
+    {
+      "net": "DELAY2",
+      "points": [
+        [
+          22.74,
+          81.775
+        ],
+        [
+          22.8,
+          81.7
+        ]
+      ],
+      "width": 0.2,
+      "layer": "B.Cu",
+      "purpose": "critical pad escape"
+    },
+    {
+      "net": "DELAY2",
+      "points": [
+        [
+          23.95,
+          79.2
+        ],
+        [
+          24.0,
+          79.1
+        ]
+      ],
+      "width": 0.2,
+      "layer": "B.Cu",
+      "purpose": "critical pad escape"
+    },
+    {
+      "net": "DELAY2",
+      "points": [
+        [
+          21.8625,
+          76.25
+        ],
+        [
+          21.8,
+          76.3
+        ]
+      ],
+      "width": 0.2,
+      "layer": "B.Cu",
+      "purpose": "critical pad escape"
+    },
+    {
+      "net": "DELAY2",
+      "points": [
+        [
+          24.0,
+          79.1
+        ],
+        [
+          23.6,
+          79.5
+        ],
+        [
+          23.6,
+          79.7
+        ],
+        [
+          23.4,
+          79.9
+        ],
+        [
+          23.4,
+          80.1
+        ],
+        [
+          23.0,
+          80.5
+        ],
+        [
+          23.0,
+          81.5
+        ],
+        [
+          22.8,
+          81.7
+        ]
+      ],
+      "width": 0.2,
+      "layer": "B.Cu",
+      "purpose": "sensitive net"
+    },
+    {
+      "net": "DELAY2",
+      "points": [
+        [
+          21.8,
+          76.3
+        ],
+        [
+          22.2,
+          76.7
+        ],
+        [
+          22.2,
+          76.9
+        ],
+        [
+          22.4,
+          77.1
+        ],
+        [
+          22.4,
+          77.3
+        ],
+        [
+          22.8,
+          77.7
+        ],
+        [
+          22.8,
+          78.3
+        ],
+        [
+          23.8,
+          79.3
+        ]
+      ],
+      "width": 0.2,
+      "layer": "B.Cu",
+      "purpose": "sensitive net"
+    },
+    {
+      "net": "COUNT1",
+      "points": [
+        [
+          20.2,
+          86.725
+        ],
+        [
+          20.2,
+          86.7
+        ]
+      ],
+      "width": 0.2,
+      "layer": "B.Cu",
+      "purpose": "critical pad escape"
+    },
+    {
+      "net": "COUNT1",
+      "points": [
+        [
+          13.8125,
+          85.075
+        ],
+        [
+          13.8,
+          85.1
+        ]
+      ],
+      "width": 0.2,
+      "layer": "B.Cu",
+      "purpose": "critical pad escape"
+    },
+    {
+      "net": "COUNT1",
+      "points": [
+        [
+          13.8,
+          85.1
+        ],
+        [
+          18.6,
+          85.1
+        ],
+        [
+          18.8,
+          85.3
+        ],
+        [
+          19.6,
+          85.3
+        ],
+        [
+          19.6,
+          86.1
+        ],
+        [
+          20.2,
+          86.7
+        ]
+      ],
+      "width": 0.2,
+      "layer": "B.Cu",
+      "purpose": "sensitive net"
+    },
+    {
+      "net": "COUNT2",
+      "points": [
+        [
+          20.2,
+          81.775
+        ],
+        [
+          20.2,
+          81.7
+        ]
+      ],
+      "width": 0.2,
+      "layer": "B.Cu",
+      "purpose": "critical pad escape"
+    },
+    {
+      "net": "COUNT2",
+      "points": [
+        [
+          13.8125,
+          84.425
+        ],
+        [
+          13.8,
+          84.5
+        ]
+      ],
+      "width": 0.2,
+      "layer": "B.Cu",
+      "purpose": "critical pad escape"
+    },
+    {
+      "net": "COUNT2",
+      "points": [
+        [
+          13.8,
+          84.5
+        ],
+        [
+          17.4,
+          84.5
+        ],
+        [
+          18.8,
+          83.1
+        ],
+        [
+          19.6,
+          83.1
+        ],
+        [
+          19.6,
+          82.3
+        ],
+        [
+          20.2,
+          81.7
+        ]
+      ],
+      "width": 0.2,
+      "layer": "B.Cu",
+      "purpose": "sensitive net"
+    }
+  ],
+  "critical_vias": []
 }

@@ -1,6 +1,18 @@
 {
-  "board_sha256": "933afefc2dd6279f4602636ceaca100db4998b621edf8b8cc389356bcf8551f3",
+  "board_sha256": "f7ac87e8376a925547c8622edfc12f0a5158b1cc7334066145aab846411500b5",
   "all_local_supply_and_return_tracks_preserved": true,
+  "solder_pad_vias": {
+    "vias": 148,
+    "minimum_required_hole_to_pad_mm": 0.15,
+    "tightest_hole_to_smd_pad_mm": 0.1602,
+    "vias_in_smd_pads": 0,
+    "offenders": [],
+    "pad_polygon_error_mode": "ERROR_OUTSIDE",
+    "pad_polygon_max_error_mm": 0.001,
+    "comparison_tolerance_mm": 0,
+    "reported_clearance_rounding": "down to 0.0001 mm",
+    "independent_review_evidence": "validation/rhythm-via-revision/acceptance.json"
+  },
   "all_fixed_critical_tracks_preserved": true,
   "bypass_connections": [
     {
@@ -11,7 +23,7 @@
       "supply_pad_distance_mm": 2.0506,
       "return_via_mm": [
         23.46,
-        26.075
+        26.0
       ],
       "native_pad_distance_mm": 2.0506,
       "direct_same_side_connection_verified": true
@@ -24,7 +36,7 @@
       "supply_pad_distance_mm": 2.0506,
       "return_via_mm": [
         27.71,
-        36.825
+        36.75
       ],
       "native_pad_distance_mm": 2.0506,
       "direct_same_side_connection_verified": true
@@ -36,7 +48,7 @@
       "capacitor": "C918",
       "supply_pad_distance_mm": 2.0506,
       "return_via_mm": [
-        22.475,
+        22.4,
         59.76
       ],
       "native_pad_distance_mm": 2.0506,
@@ -50,7 +62,7 @@
       "supply_pad_distance_mm": 2.0506,
       "return_via_mm": [
         27.71,
-        69.825
+        69.75
       ],
       "native_pad_distance_mm": 2.0506,
       "direct_same_side_connection_verified": true
@@ -63,7 +75,7 @@
       "supply_pad_distance_mm": 2.0506,
       "return_via_mm": [
         27.71,
-        80.825
+        80.75
       ],
       "native_pad_distance_mm": 2.0506,
       "direct_same_side_connection_verified": true
@@ -76,7 +88,7 @@
       "supply_pad_distance_mm": 2.3005,
       "return_via_mm": [
         26.875,
-        96.86
+        96.785
       ],
       "native_pad_distance_mm": 2.3005,
       "direct_same_side_connection_verified": true
@@ -101,7 +113,7 @@
       "capacitor": "C911",
       "supply_pad_distance_mm": 2.5505,
       "return_via_mm": [
-        14.475,
+        14.4,
         50.805
       ],
       "native_pad_distance_mm": 2.5505,
@@ -128,7 +140,7 @@
       "supply_pad_distance_mm": 3.081,
       "return_via_mm": [
         27.375,
-        25.955
+        25.88
       ],
       "native_pad_distance_mm": 3.081,
       "direct_same_side_connection_verified": true

@@ -1,12 +1,27 @@
 {
-  "board_sha256": "865d29871032eda5f9b2e2e6251f90a3b706febd36fbee90cfa5f3ebf91c8d82",
+  "board_sha256": "1a06564bb77fbc89178548a16ca590a474a61ffa922b9f2590dc867e86e909f8",
   "preferred_power_width_mm": 0.5,
   "power_length_mm_by_width": {
     "0.3": 12.604,
-    "0.4": 1.266,
-    "0.5": 448.389
+    "0.375": 3.844,
+    "0.4": 1.135,
+    "0.5": 480.993
   },
   "unlocked_narrow_segments": [
+    {
+      "net": "RAW_P",
+      "layer": "B.Cu",
+      "width_mm": 0.375,
+      "length_mm": 3.8444,
+      "from_mm": [
+        76.4281,
+        54.4008
+      ],
+      "to_mm": [
+        79.1465,
+        57.1192
+      ]
+    },
     {
       "net": "+12V",
       "layer": "B.Cu",
@@ -25,10 +40,10 @@
       "net": "+12V",
       "layer": "B.Cu",
       "width_mm": 0.3998,
-      "length_mm": 0.1336,
+      "length_mm": 0.0025,
       "from_mm": [
-        68.182,
-        122.3805
+        68.0893,
+        122.4732
       ],
       "to_mm": [
         68.0875,

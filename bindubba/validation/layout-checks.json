@@ -1,6 +1,18 @@
 {
-  "board_sha256": "eae0fdb25a6a63976c5144592d185cef99e93f3c71ddc82e09a905b5aaeacabe",
+  "board_sha256": "e60674d529819ac151c062a65de0f7c326aef8a605dacb7749bd21337f9f9acf",
   "all_local_supply_and_return_tracks_preserved": true,
+  "solder_pad_vias": {
+    "vias": 347,
+    "minimum_required_hole_to_pad_mm": 0.15,
+    "tightest_hole_to_smd_pad_mm": 0.1514,
+    "vias_in_smd_pads": 0,
+    "offenders": [],
+    "pad_polygon_error_mode": "ERROR_OUTSIDE",
+    "pad_polygon_max_error_mm": 0.001,
+    "comparison_tolerance_mm": 0,
+    "reported_clearance_rounding": "down to 0.0001 mm",
+    "independent_review_evidence": "validation/rhythm-via-revision/acceptance.json"
+  },
   "all_fixed_critical_tracks_preserved": true,
   "bypass_connections": [
     {
@@ -10,7 +22,7 @@
       "capacitor": "C917",
       "supply_pad_distance_mm": 2.0012,
       "return_via_mm": [
-        46.025,
+        45.95,
         86.955
       ],
       "native_pad_distance_mm": 2.0012,
@@ -37,7 +49,7 @@
       "supply_pad_distance_mm": 2.0506,
       "return_via_mm": [
         49.595,
-        64.325
+        64.25
       ],
       "native_pad_distance_mm": 2.0506,
       "direct_same_side_connection_verified": true
@@ -50,7 +62,7 @@
       "supply_pad_distance_mm": 2.0506,
       "return_via_mm": [
         49.595,
-        47.075
+        47.0
       ],
       "native_pad_distance_mm": 2.0506,
       "direct_same_side_connection_verified": true
@@ -63,7 +75,7 @@
       "supply_pad_distance_mm": 2.0506,
       "return_via_mm": [
         49.71,
-        26.075
+        26.0
       ],
       "native_pad_distance_mm": 2.0506,
       "direct_same_side_connection_verified": true
@@ -76,7 +88,7 @@
       "supply_pad_distance_mm": 2.3005,
       "return_via_mm": [
         56.375,
-        46.86
+        46.785
       ],
       "native_pad_distance_mm": 2.3005,
       "direct_same_side_connection_verified": true
@@ -88,7 +100,7 @@
       "capacitor": "C923",
       "supply_pad_distance_mm": 2.0506,
       "return_via_mm": [
-        53.475,
+        53.4,
         66.51
       ],
       "native_pad_distance_mm": 2.0506,
@@ -102,7 +114,7 @@
       "supply_pad_distance_mm": 2.3005,
       "return_via_mm": [
         58.375,
-        84.11
+        84.035
       ],
       "native_pad_distance_mm": 2.3005,
       "direct_same_side_connection_verified": true
@@ -114,7 +126,7 @@
       "capacitor": "C911",
       "supply_pad_distance_mm": 2.0506,
       "return_via_mm": [
-        38.975,
+        38.9,
         112.105
       ],
       "native_pad_distance_mm": 2.0506,
@@ -128,7 +140,7 @@
       "supply_pad_distance_mm": 2.2456,
       "return_via_mm": [
         36.425,
-        101.145
+        101.045
       ],
       "native_pad_distance_mm": 2.2456,
       "direct_same_side_connection_verified": true
@@ -140,7 +152,7 @@
       "capacitor": "C913",
       "supply_pad_distance_mm": 2.3005,
       "return_via_mm": [
-        52.155,
+        52.08,
         105.425
       ],
       "native_pad_distance_mm": 2.3005,
@@ -153,7 +165,7 @@
       "capacitor": "C914",
       "supply_pad_distance_mm": 2.3005,
       "return_via_mm": [
-        46.095,
+        46.02,
         116.425
       ],
       "native_pad_distance_mm": 2.3005,
@@ -166,7 +178,7 @@
       "capacitor": "C915",
       "supply_pad_distance_mm": 2.3005,
       "return_via_mm": [
-        63.655,
+        63.58,
         99.425
       ],
       "native_pad_distance_mm": 2.3005,
@@ -179,7 +191,7 @@
       "capacitor": "C916",
       "supply_pad_distance_mm": 2.3648,
       "return_via_mm": [
-        58.095,
+        58.02,
         110.425
       ],
       "native_pad_distance_mm": 2.3648,
@@ -192,7 +204,7 @@
       "capacitor": "C925",
       "supply_pad_distance_mm": 2.4505,
       "return_via_mm": [
-        33.905,
+        33.83,
         57.425
       ],
       "native_pad_distance_mm": 2.4505,
@@ -218,7 +230,7 @@
       "capacitor": "C927",
       "supply_pad_distance_mm": 2.0506,
       "return_via_mm": [
-        93.725,
+        93.65,
         33.105
       ],
       "native_pad_distance_mm": 2.0506,
@@ -231,7 +243,7 @@
       "capacitor": "C928",
       "supply_pad_distance_mm": 1.9506,
       "return_via_mm": [
-        88.775,
+        88.7,
         21.495
       ],
       "native_pad_distance_mm": 1.9506,
@@ -245,7 +257,7 @@
       "supply_pad_distance_mm": 2.3087,
       "return_via_mm": [
         101.625,
-        20.455
+        20.38
       ],
       "native_pad_distance_mm": 2.3087,
       "direct_same_side_connection_verified": true
@@ -257,7 +269,7 @@
       "capacitor": "C930",
       "supply_pad_distance_mm": 1.9506,
       "return_via_mm": [
-        91.525,
+        91.45,
         13.995
       ],
       "native_pad_distance_mm": 1.9506,
@@ -429,14 +441,16 @@
       "purpose": "U10 ground",
       "via_present": true,
       "filled_ground_layers": [
-        "F.Cu"
+        "F.Cu",
+        "B.Cu"
       ]
     },
     {
       "purpose": "U11 ground",
       "via_present": true,
       "filled_ground_layers": [
-        "F.Cu"
+        "F.Cu",
+        "B.Cu"
       ]
     },
     {
@@ -467,14 +481,16 @@
       "purpose": "U15 ground",
       "via_present": true,
       "filled_ground_layers": [
-        "F.Cu"
+        "F.Cu",
+        "B.Cu"
       ]
     },
     {
       "purpose": "U16 ground",
       "via_present": true,
       "filled_ground_layers": [
-        "F.Cu"
+        "F.Cu",
+        "B.Cu"
       ]
     },
     {
@@ -504,11 +520,11 @@
       "vias": 0
     },
     "X_CLOCK_LOGIC": {
-      "length_mm": 32.18,
-      "vias": 4
+      "length_mm": 38.792,
+      "vias": 2
     },
     "Y_CLOCK_LOGIC": {
-      "length_mm": 37.325,
+      "length_mm": 41.445,
       "vias": 2
     }
   },

@@ -1,6 +1,18 @@
 {
-  "board_sha256": "865d29871032eda5f9b2e2e6251f90a3b706febd36fbee90cfa5f3ebf91c8d82",
+  "board_sha256": "1a06564bb77fbc89178548a16ca590a474a61ffa922b9f2590dc867e86e909f8",
   "all_local_supply_and_return_tracks_preserved": true,
+  "solder_pad_vias": {
+    "vias": 151,
+    "minimum_required_hole_to_pad_mm": 0.15,
+    "tightest_hole_to_smd_pad_mm": 0.1534,
+    "vias_in_smd_pads": 0,
+    "offenders": [],
+    "pad_polygon_error_mode": "ERROR_OUTSIDE",
+    "pad_polygon_max_error_mm": 0.001,
+    "comparison_tolerance_mm": 0,
+    "reported_clearance_rounding": "down to 0.0001 mm",
+    "independent_review_evidence": "validation/rhythm-via-revision/acceptance.json"
+  },
   "all_fixed_critical_tracks_preserved": true,
   "bypass_connections": [
     {
@@ -11,7 +23,7 @@
       "supply_pad_distance_mm": 2.0506,
       "return_via_mm": [
         28.595,
-        59.075
+        59.0
       ],
       "native_pad_distance_mm": 2.0506,
       "direct_same_side_connection_verified": true
@@ -24,7 +36,7 @@
       "supply_pad_distance_mm": 2.0506,
       "return_via_mm": [
         28.595,
-        103.325
+        103.25
       ],
       "native_pad_distance_mm": 2.0506,
       "direct_same_side_connection_verified": true
@@ -37,7 +49,7 @@
       "supply_pad_distance_mm": 2.0506,
       "return_via_mm": [
         27.96,
-        80.825
+        80.75
       ],
       "native_pad_distance_mm": 2.0506,
       "direct_same_side_connection_verified": true
@@ -62,7 +74,7 @@
       "capacitor": "C911",
       "supply_pad_distance_mm": 2.3005,
       "return_via_mm": [
-        22.655,
+        22.58,
         114.225
       ],
       "native_pad_distance_mm": 2.3005,
@@ -166,20 +178,20 @@
   ],
   "critical_nets": {
     "DELAY1": {
-      "length_mm": 13.194,
+      "length_mm": 8.778,
       "vias": 0
     },
     "DELAY2": {
-      "length_mm": 9.345,
+      "length_mm": 7.213,
       "vias": 0
     },
     "COUNT1": {
-      "length_mm": 7.429,
+      "length_mm": 7.584,
       "vias": 0
     },
     "COUNT2": {
-      "length_mm": 7.485,
-      "vias": 2
+      "length_mm": 8.179,
+      "vias": 0
     }
   },
   "analogue_performance_measured": false

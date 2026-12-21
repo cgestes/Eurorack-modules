@@ -1,42 +1,29 @@
 {
-  "ses_sha256": "93dbbfe3349caddb35cf71567138eb60645c4b9ea0d73ffa67bd5dfd4e227c8c",
-  "reason": "Keep the FIVE_A 0.20 mm pad escape clear of TSSOP pad 5. Shift the neighbouring U6 ground via 0.20 mm toward its supply pin, shortening that fixed return from 1.00 to 0.80 mm and clearing the pad escape. Native DRC and filled-ground checks are required.",
+  "ses_sha256": "6c1c0642d3ba531b1f41e72bda00a6581084158bc80a295233ee6a39ff9096f3",
+  "reason": "Move the THREE_N corner clear of U5 pin 10 after enforcing the 0.20 mm minimum trace width. Native clearance is checked again.",
   "vertices": [
     {
-      "net": "FIVE_A",
+      "net": "THREE_N",
       "from_mm": [
-        74.6624,
-        115.3538
+        82.1669,
+        90.5579
       ],
       "to_mm": [
-        74.6624,
-        115.4138
+        82.145,
+        90.5579
       ]
     },
     {
-      "net": "FIVE_A",
+      "net": "THREE_N",
       "from_mm": [
-        74.5862,
-        115.3538
+        82.1669,
+        90.33
       ],
       "to_mm": [
-        74.5862,
-        115.4138
+        82.145,
+        90.33
       ]
     }
   ],
-  "track_widths": [],
-  "ground_returns": [
-    {
-      "purpose": "U6 ground",
-      "from_mm": [
-        75.14,
-        115.725
-      ],
-      "to_mm": [
-        75.34,
-        115.725
-      ]
-    }
-  ]
+  "track_widths": []
 }
