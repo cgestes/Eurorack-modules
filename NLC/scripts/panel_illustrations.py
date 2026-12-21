@@ -88,12 +88,24 @@ class Drawing:
 
     def regions(self, clip):
         # Clip centre lines before buffering. This keeps round, constant-width
-        # ends beside controls instead of acute fragments repaired into blobs.
+        # ends beside controls instead of acute fragments repaired into blobs,
+        # and drops tiny clipped dust fragments from longer background strokes.
         caches={}
+        def keep_parts(geom, min_len):
+            if geom.is_empty:return []
+            if isinstance(geom, LineString):
+                return [geom] if geom.length>=min_len else []
+            if hasattr(geom, 'geoms'):
+                out=[]
+                for g in geom.geoms:out.extend(keep_parts(g, min_len))
+                return out
+            return []
         for line,width,ink in self.strokes:
             if width not in caches:caches[width]=clip.buffer(-width/2-.06)
-            line=line.intersection(caches[width])
-            self.add(line.buffer(width/2,quad_segs=8),ink)
+            min_len=1.4 if line.length>=2.0 else 0.0
+            parts=keep_parts(line.intersection(caches[width]), min_len)
+            if parts:
+                self.add(unary_union(parts).buffer(width/2,quad_segs=8),ink)
         return {key:region(unary_union(shapes)) if shapes else db.Region()
                 for key,shapes in self.shapes.items()}
 
@@ -325,6 +337,10 @@ def embellish(d, gold, white, allowed):
     label_guard=db.Region()
     for word in offset(white,650).each_merged():
         label_guard.insert(word.bbox())
+    if d['slug']=='choral-generator':
+        # Keep the left chamber borders clear of the gold 1 / 2 / 3 row numerals.
+        for y in (24,44,64):
+            label_guard+=region(box(2.7,y-2.5,6.2,y+2.3))
     mark_guard=offset(gold,380)
     field=field-label_guard-mark_guard
     polygons=[]

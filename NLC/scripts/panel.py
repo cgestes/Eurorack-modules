@@ -36,7 +36,7 @@ def artwork(d):
     for c in d['controls']:
         x,y,k,label=c['x'],c['y'],c['kind'],c['label']
         if k=='pot':
-            white+=lettering(label,x+c.get('label_dx',0),y+c.get('label_dy',-(7.8 if d['hp']==4 else 8.3)),1.9 if d['hp']==4 else 2.1,c.get('label_width',min(15,max(3,len(label)*1.12))),gap=c.get('label_gap',0))
+            white+=lettering(label,x+c.get('label_dx',0),y+c.get('label_dy',-(7.8 if d['hp']==4 else 8.3)),1.9 if d['hp']==4 else 2.1,c.get('label_width',min(15,max(3,len(label)*1.12))),gap=c.get('label_gap',.18))
             for a in range(135,406,30):
                 t=math.radians(a);r1,r2=(5.65,6.35) if d['hp']==4 else (7,7.7)
                 gold+=base.curve([x+r1*math.cos(t),x+r2*math.cos(t)],[y+r1*math.sin(t),y+r2*math.sin(t)],.24)
@@ -48,10 +48,10 @@ def artwork(d):
                     white+=lettering(c['down_label'],x+6.6,y+3.1,2.5,2)
                 else:
                     if label and label not in (c['up_label'],c['down_label']):
-                        white+=lettering(label,x,y-8,2.1,min(12,max(5,len(label)*1.1)))
-                    white+=lettering(c['up_label'],x+7.1,y-3.1,1.9,4.6)
-                    white+=lettering(c['down_label'],x+7.1,y+3.1,1.9,4.6)
-            else:white+=lettering(label,x,y-8,2.1,min(12,max(5,len(label)*1.1)))
+                        white+=lettering(label,x,y-8,2.1,min(12,max(5,len(label)*1.1)),gap=.18)
+                    white+=lettering(c['up_label'],x+7.1,y-3.1,1.9,4.6,gap=.18)
+                    white+=lettering(c['down_label'],x+7.1,y+3.1,1.9,4.6,gap=.18)
+            else:white+=lettering(label,x,y-8,2.1,min(12,max(5,len(label)*1.1)),gap=.18)
             gold+=base.curve([x-5,x-5],[y-2,y+2],.24)
             gold+=base.curve([x+5,x+5],[y-2,y+2],.24)
         elif k=='jack':
@@ -73,13 +73,13 @@ def artwork(d):
                 # shared function header plus row identities clears both nuts.
                 if c['ref'] in ('J10','J11','J12','J31'):
                     heading='SLEW CV' if c['ref']=='J31' else label[2:]
-                    white+=lettering(heading,x,y-6.2,1.8,len(heading)*.95)
+                    white+=lettering(heading,x,y-6.2,1.8,len(heading)*.95,gap=.18)
                 row='1' if c['ref']=='J31' else '2' if c['ref']=='J32' else label[0]
                 white+=lettering(row,x+7.5,y+.7,2,1.4)
                 label=''
             lx=x+c.get('label_dx',0);ly=y+c['label_dy'] if 'label_dy' in c else ly
             size=c.get('label_size',size);lw=c.get('label_width',lw)
-            if label:white+=lettering(label,lx,ly,size,lw,gap=c.get('label_gap',0))
+            if label:white+=lettering(label,lx,ly,size,lw,gap=c.get('label_gap',.18))
             if c.get('output'):
                 r=c.get('outline_radius',4.2 if d['hp']==4 else 4.4 if (d['slug']=='choral-generator' and c['label']=='OUT ALL') else 4.9)
                 gold+=region(box(x-r,y-r,x+r,y+r).boundary.buffer(.13))

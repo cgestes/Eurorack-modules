@@ -37,7 +37,7 @@ def artwork():
     gold+=tagline('HIT / RING / REPEAT',WIDTH/2,12.5,WIDTH-4)
     for i,(py,jy) in enumerate(zip(POT_Y,JACK_Y),1):
         for label,x in zip(('ENV','FREQ'),POT_X):
-            white+=lettering(label,x,py-7.9,2.1,4.0 if label=='ENV' else 5.2)
+            white+=lettering(label,x,py-7.9,2.1,4.0 if label=='ENV' else 5.2,gap=.18)
             # Tick marks outline the performance range without filling the panel.
             for a in range(135,406,30):
                 t=math.radians(a)
@@ -45,7 +45,7 @@ def artwork():
                 gold+=curve([x+r1*math.cos(t),x+r2*math.cos(t)],[py+r1*math.sin(t),py+r2*math.sin(t)],.24)
         gold+=lettering(f'{i:02}',20.15,py+.85,3.8,4.0)
         for label,x in zip(('TRIG','CV','OUT'),JACK_X):
-            white+=lettering(label,x,jy-5.8,2.1,5.0 if label=='TRIG' else 3.0 if label=='CV' else 4.1)
+            white+=lettering(label,x,jy-5.8,2.1,5.0 if label=='TRIG' else 3.0 if label=='CV' else 4.1,gap=.18)
         gold+=region(Point(LED_X,jy).buffer(3.35).difference(Point(LED_X,jy).buffer(3.09)))
         # Output jacks carry a gold frame; all input labels remain white.
         gold+=region(box(JACK_X[2]-4.8,jy-4.8,JACK_X[2]+4.8,jy+4.8).boundary.buffer(.13))
