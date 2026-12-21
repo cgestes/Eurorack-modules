@@ -1,27 +1,26 @@
-* A2.4 isolated output meter & peak warning (4k7 pre-diode + BAS70WS + 20k/47n envelope, 20k/10k TRIP = 1.667 V).
-* Positive 5 V pulse stays green; negative and positive 10.5 V pulses assert red and recover.
-Vcc v5 0 5
+* Output meter detector and peak warning. A 5 V pulse stays green. A 10.5 V pulse of either sign shows red and clears.
+.include values.inc
+Vcc v5 0 {vcc}
 Vs sig 0 PWL(0 0 1m 0 1.01m 5 5m 5 5.01m 0 10m 0 10.01m -10.5 14m -10.5 14.01m 0 100m 0 100.01m 10.5 104m 10.5 104.01m 0 200m 0)
 Epos p 0 sig 0 1
 Eneg n 0 0 sig 1
-.model Dsch D(IS=2e-7 N=1.05 RS=10)
-Rp p pd 4.7k
-Rn n nd 4.7k
-Dp pd pk Dsch
-Dn nd pk Dsch
-Rdet pk env 20k
-Cdet env 0 47n
-Renv env 0 570k
-Rhi pk sense 470k
-Rlo sense 0 100k
-Rup v5 ref 20k
-Rdn ref 0 10k
-Cref ref 0 100n
-Soc oc 0 sense ref comp
+R1 p pd {r_mout}
+R2 n nd {r_mout}
+D1 pd pk Dsch
+D2 nd pk Dsch
+R3 pk env {r_matt}
+C1 env 0 {c_met}
+R4 env 0 {r_divt+r_divb}
+R5 pk sense {r_divt}
+R6 sense 0 {r_divb}
+R7 v5 ref {r_tript}
+R8 ref 0 {r_tripb}
+C2 ref 0 {c_trip}
+S1 oc 0 sense ref comp
 .model comp sw(ron=20 roff=1e10 vt=0 vh=1m)
-Rdis oc hold 1k
-Rhold v5 hold 470k
-Chold hold 0 47n
+R9 oc hold {r_dis}
+R10 v5 hold {r_hold}
+C3 hold 0 {c_hold}
 .control
 tran 5u 200m
 meas tran low_level find v(hold) at=4m

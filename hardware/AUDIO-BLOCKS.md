@@ -1,9 +1,9 @@
 # Reusable Eurorack audio circuit blocks
 
-Vetted analog building blocks distilled from [B:MIX A2.4](../mixers/kicad/README.md), datasheet audits, and SPICE verification. Use these as starting points for future clean-audio Eurorack modules so pinout traps, noise regressions, and link crosstalk do not repeat.
+Vetted analog building blocks distilled from [B:MIX A2.5](../mixers/kicad/README.md), datasheet audits, and SPICE verification. Use these as starting points for future clean-audio Eurorack modules so pinout traps, noise regressions, and link crosstalk do not repeat.
 
 > [!NOTE]
-> All numbers below are derived from manufacturer datasheets and idealized ngspice simulations (`B:MIX A2.4`). Hardware bench verification (noise floor, THD, thermal rise, and mute thump) is still required on the first prototype build.
+> All numbers below are derived from manufacturer datasheets and idealized ngspice simulations (`B:MIX A2.5`). Hardware bench verification (noise floor, THD, thermal rise, and mute thump) is still required on the first prototype build.
 
 ---
 
@@ -20,21 +20,38 @@ Jack -> 2.2k -> [150p C0G to GND] -> 4.7uF/50V X7R (1206)
      -> OPA1679 I/V (20k || 68p C0G) -> 10k summing bus (OPA1679, 10k || 22p C0G)
 ```
 
-* **Single-gang level pot driving VCA CV:** Use one linear `B10k` pot (`CW = GND`, `CCW = +5C`, `1 kΩ` wiper shunt to `GND`, `10 kΩ / 100 nF` de-scratch filter) buffered by **`TLV9064`** (`±0.3 mV` typ / `±1.6 mV` max offset) into a `G = 2.00` (`10 kΩ / 10 kΩ || 68 pF C0G`, `3× 100 kΩ` inputs) `SSI2164` `VC` summer (`−33 mV/dB`, `0..+5 V` → `0..+3.33 V` = `−101 dB`).
+* **Single-gang level pot driving VCA CV:** Use one linear `B100k` pot (`CW = GND`, `CCW = +5C`, `10 kΩ` wiper shunt to `GND`, `10 kΩ / 100 nF` de-scratch filter) buffered by **`TLV9064`** (`±0.3 mV` typ / `±1.6 mV` max offset) into a `G = 2.00` (`10 kΩ / 10 kΩ || 68 pF C0G`, `3× 100 kΩ` inputs) `SSI2164` `VC` summer (`−33 mV/dB`, `0..+5 V` → `0..+3.33 V` = `−101 dB`).
   * Eliminates dual-gang Alpha pot tracking errors (`±2–3 dB`) and mechanical wiper scratchiness.
   * `G = 2.00` `TLV9064` (`0.026 dB` typ op-amp offset) + `0.1%` resistors + `SSI2164` matching (`~0.07 dB` typ) give **`~0.07 dB` typical** stereo L/R tracking (do **not** use `MCP6004` `±4.5 mV` in a CV summer).
-  * **Always fit small `C0G` feedback capacitors on fast op-amps (`OPA1679` 16 MHz, `TLV9064` 10 MHz):** With `10–200 kΩ` resistors, `~10 pF` of input/stray capacitance pulls phase margin down to `~10°` unless compensated. Fit **`10 pF C0G`** across `20–200 kΩ` feedback resistors, **`22 pF C0G`** across `10 kΩ` audio inverters, and **`68 pF C0G`** across `10 kΩ` CV summers (`≥ 78°` phase margin, all corners `> 100 kHz`).
-  * Taper with `1 kΩ` shunt: `0% −101.0 dB`, `25% −26.4 dB`, `50% −14.4 dB`, `75% −8.8 dB`, `90% −5.3 dB`, `100% 0.0 dB`.
+  * **Always fit small `C0G` feedback capacitors on fast op-amps (`OPA1679` 16 MHz, `TLV9064` 10 MHz):** With `10–200 kΩ` resistors, `~10 pF` of input/stray capacitance pulls phase margin down to `~10°` unless compensated. Fit **`10 pF C0G`** across `47–200 kΩ` feedback resistors, **`22 pF C0G`** across `10 kΩ` audio inverters, and **`68 pF C0G`** across `10 kΩ` CV summers and `20 kΩ` I/V converters. That gives a phase margin of about `60°` or more, starting from the `55°` (`TLV9064`) and about `60°` (`OPA1679`) these parts have at unity gain.
+  * **Check the track current, not only the curve.** A `B10k` with a `1 kΩ` shunt has the same curve, but near the low end about `5.5 mA` crosses a short piece of track. That equals `300 mW` on the full track, against a `50 mW` rating. `B100k + 10 kΩ` stays at `30 mW`.
+  * Taper with `10 kΩ` shunt: `0% −101.0 dB`, `25% −26.4 dB`, `50% −14.4 dB`, `75% −8.8 dB`, `90% −5.3 dB`, `100% 0.0 dB`.
 * **Keep `SSI2164` in Class AB (`Pin 1` open):**
   * At Eurorack `10 Vpp` into `20 kΩ`, Class A (`1.0 mA` mode current) degrades 6-channel bus SNR by ~`11 dB` (`~89 dB` vs `~100 dB` in Class AB) while barely moving THD (`~0.11%` vs `~0.125%`).
   * Keep `R_IN = R_FB = 20 kΩ` (or `15 kΩ`—`SSI2164` handles `1 mA` peak, 2× legacy `SSM2164`) for ~`3 dB` better SNR than legacy `33 kΩ` designs.
 * **AC coupling capacitor:** Do **not** spec `1 µF C0G` in `1206` (not manufactured/stockable). Use **`4.7 µF / 50 V X7R` (`1206`)**: into `68 kΩ`, `f_c = 0.50 Hz`, keeping AC voltage drop across the ceramic below `2.4%` at `20 Hz` so voltage-coefficient distortion stays negligible.
 * **Avoid `OPA4991` (and other RRIO CMOS op-amps) as audio followers:** Their complementary N/P input pair transition lands around `V+ − 1.5..2 V` (`+9.6..+10.5 V` on `±12 V`), right where hot Eurorack peaks swing. Use inverting `OPA1679` stages (zero common-mode swing, full rail-to-rail output headroom).
-* **Isolated meter taps:** Never hang a `2.2 kΩ / 100 nF` passive diode peak detector straight on an audio op-amp output. Put at least **`4.7 kΩ` before each `BAS70WS` diode** (plus `18 kΩ` into `47 nF` envelope) to cap peak nonlinear current to `< 0.4 mA`, or buffer with a high-Z op-amp tap.
+* **Isolated meter taps:** Never hang a `2.2 kΩ / 100 nF` passive diode peak detector straight on an audio op-amp output. Put **`20 kΩ` before each `BAS70WS` diode** into a `47 nF` envelope. Peak current stays near `0.5 mA`. If a comparator must see the peak before the envelope, split it: `4.7 kΩ` per diode, the tap, then `20 kΩ`.
 * **Fixed Eurorack outputs:** `470 Ω / 0.5 W` (`1206`) handles a sustained dead short at `±12.5 V` (`336 mW < 500 mW`, `27 mA < 50 mA` `OPA1679` limit) with stronger drive into downstream mixers than `1 kΩ` (`0805` `1 kΩ` exceeds standard 125 mW ratings under a sustained short).
 
 ### When to step up from `SSI2164` + `OPA1679`
-* **Master bus VCA / dynamics / 2-channel mastering strip:** Use **`THAT2180`** (pre-trimmed Blackmer VCA, `< 0.001%` THD) + `OPA1656`/`OPA1612`, or **parallel 2× `SSI2164` cells** per side (`−3 dB` VCA noise) if space allows.
+* **Master bus VCA / dynamics / 2-channel mastering strip:** Use **`THAT2180`** (pre-trimmed Blackmer VCA, [`0.005%` typical THD](https://thatcorp.com/?p=580)) + `OPA1656`/`OPA1612`, or **parallel 2× `SSI2164` cells** per side (`−3 dB` VCA noise) if space allows.
+
+---
+
+### Gentle VCA law with a fast close (used in `B:CV A2.5`)
+
+An exponential VCA driven straight from a 0–5 V input is unusable by hand: at `20 dB/V`, an envelope at `4 V` is already at `−20 dB`. One op-amp gives a gentler law that still closes fully:
+
+```text
+CV (0..5 V, clamped) -> 1M  -----------------> op-amp (−), 100k || 10p feedback, (+) at 0.82 V
+CV                   -> 6.8k -> BAS70WS (K) ->      out: 0 V = unity, +5 V = off
+```
+
+* The `1 MΩ` leg gives `2 dB` per volt. Below about `0.7 V` the diode conducts and the `6.8 kΩ` leg closes the VCA: `4 V −1.7 dB`, `2.5 V −4.6 dB`, `1 V −7.5 dB`, `0.5 V −25 dB`, `0 V −98 dB`.
+* Add a second pair of legs for a balance control. The two attenuations add.
+* Set the `(+)` reference slightly low, so the output rests firmly at `0 V` at full level.
+* Clamp the CV input to `+5 V` (`2.2 kΩ` and a `BAS70WS`). Otherwise a `10 V` envelope cancels the other legs and undoes a hard pan.
 
 ---
 
@@ -52,9 +69,9 @@ Toggle (DW9) -> 10k pull-up + 1k / 220n (to +5C!) debounce -> 74HC14 (LIVE / MUT
 
 * **Why asymmetric RC:** Driving a `−33 mV/dB` exponential VCA with a plain symmetric RC closes ~8× faster than it opens (causing sub-bass clicks on mute-close). The `BAS70WS + 6.8 kΩ` discharge branch balances both transitions:
   * **Close to `−20 dB`:** `3.22 ms` (`−60 dB` in `13.0 ms`) — click-free on 50 Hz bass and drones.
-  * **Open to `−20 dB`:** `1.18 ms` (`−3 dB` in `3.27 ms`) — responsive for momentary `TEMP` unmutes.
+  * **Open to `−20 dB`:** `1.3 ms` (`−3 dB` in `7 ms`, `−1 dB` in `22 ms`) — responsive for momentary `TEMP` unmutes. The end is slow because the diode stops conducting below about `0.2 V`. Use a diode model fitted to the datasheet curve, or the simulation looks twice as fast.
 * **Decouple from external VCA CV:** External modulation (`B:CV`) takes a separate fast `4.7 kΩ` pulldown + `1 kΩ / 10 nF` (`16 kHz`, `~25 µs` step) + `100 kΩ` summing leg into the `G = 2.00` `VC` summer (limiting any unpowered-module fault current to `52 µA << 10 mA` ESD rating, with no analog switch IC required).
-* **Power-up mute speed:** Tie the `220 nF` switch-debounce capacitor to **`+5C`** instead of `GND` so muted channels boot with `@MUTE = +5C` from `t = 0` (`150 kΩ × 100 nF` ramps to `−49.1 dB` at 10 ms and `−97.4 dB` at 50 ms, with `0.002 dB` live idle bias).
+* **Power-up mute speed:** Tie the `220 nF` switch-debounce capacitor to **`+5C`** instead of `GND` so muted channels boot with `@MUTE = +5C` from `t = 0` (`150 kΩ × 100 nF` ramps to `−49.1 dB` at 10 ms and `−97.4 dB` at 50 ms, with `0.15 dB` left `49 ms` after opening).
 * **Keep pre-VCA DC offset low:** Any DC voltage at the VCA input gets modulated into a thump when muting silence. AC-couple ahead of the VCA and minimize pre-VCA stages (one `OPA1679` before `SSI2164`).
 
 ### Alternatives compared
@@ -69,14 +86,14 @@ Toggle (DW9) -> 10k pull-up + 1k / 220n (to +5C!) debounce -> 74HC14 (LIVE / MUT
 
 For a Eurorack mixer or output module, a passive log pot directly into a high-current audio op-amp is the practical sweet spot: tiny footprint, zero extra VCA/relay current draw, effortless soldering, and cleaner than any extra active stage.
 
-### Default clean topology (used in `B:MIX A2.3.3`)
+### Default clean topology (used in `B:MIX A2.5`)
 
 ```text
-Main Bus -> 4.7uF/50V X7R (1206) -> 10k -> Dual A10k pot (100k wiper shunt to GND)
+Main Bus -> 4.7uF/50V X7R (1206) -> 20k -> Dual A10k pot (100k wiper shunt to GND)
          -> OPA1688 (SOIC-8 unity follower) -> 22R / 0.5W (1206) -> 3.5 mm TRS jack
 ```
 
-* **Level & current budgeting on `±12 V`:** `4.7 µF` into `10 kΩ + A10k` gives `f_c = 1.8 Hz` (`−0.03 dB` at `20 Hz`). Full-CW gain is **`−11.3 dB` into `32 Ω`** (`31 mW` @ `5 Vpk`, `44 mA pk`) and **`−7.5 dB` into `250 Ω`** (`10 mW` @ `5 Vpk`).
+* **Level & current budgeting on `±12 V`:** Full-CW gain is **`−14.9 dB` into `32 Ω`** and **`−11.1 dB` into `250 Ω`**. **Size the series resistor for the clipped bus, not for `5 Vpk`:** `20 kΩ` gives `63 mA` peak into `32 Ω` at an `11.2 V` bus peak, below the `75 mA` limit. `10 kΩ` would ask for about `99 mA` and distort first in the headphone amplifier.
 * **Why `OPA1688` in standard `SOIC-8` (`±75 mA`, `−110 dB` THD+N, `±10 pA` CMOS input bias):** Standard dual op-amp pinout (`1=OUTA, 2=−INA, 3=+INA, 4=V−, 5=+INB, 6=−INB, 7=OUTB, 8=V+`), zero pot-wiper DC offset scratchiness, and plenty of headroom on `±12 V`. A budget drop-in alternative is `NJM4556A` (`SOIC-8`, `±70 mA`, bipolar).
 * **Why `22 Ω / 0.5 W` (`1206`) series output resistors:** Isolates headphone cable capacitance so the unity follower stays unconditionally stable, keeps frequency-response tilt negligible on `32–300 Ω` studio headphones, and limits dead-short dissipation to `124 mW` at `OPA1688`'s `±75 mA` current limit (`<< 500 mW`).
 * **Trade-off:** No power-on pop relay — unplug headphones before switching the rack on/off, and accept normal dual-pot L/R tracking (`±1–2 dB`) on cue monitoring.
@@ -102,8 +119,10 @@ Main Bus -> 4.7uF/50V X7R (1206) -> 10k -> Dual A10k pot (100k wiper shunt to GN
 * **Negative rail (`−12 V`):** `RAW_N` -> **`SI2304DDS`** (N-FET SOT-23, `+30 V`, `±20 V` `V_GS`: `3 = D` to `RAW_N`, `2 = S` to `PROT_N`, `1 = G` to `GND`) -> `600 Ω @ 100 MHz` ferrite bead (`0805`) -> `−12A` + **`47 µF / 25 V` electrolytic (`+` pin 1 to `GND`, `−` pin 2 to `−12A`!)** + `10 µF` (`1210`) + `100 nF`.
 * `< 25 mV` drop (recovers `~0.8 Vpp` headroom over `SS14` Schottkys) and damped electrolytic + ferrite filtering rejects switching-PSU hash without LC hot-plug ringing.
 
-### Inter-board differential audio links (zero shared-reference crosstalk)
+### Inter-board audio links with ground sensing
 * Interleave every ribbon signal pin with `GND` on the even pins (`2, 4, 6, ...`).
-* Tie the dedicated ground-sense reference pin (`UP_REF`) **directly to `GND` (`0 Ω`) at the source board**—never put a single shared `100 Ω` resistor at the source (a shared `100 Ω` couples `−53 dB` L→R crosstalk on a `22 kΩ` link).
-* Place a **separate `100 Ω` matching resistor in series with each receiver's `UP_REF` (`−`) leg** (`0.1%` matched `22 kΩ` or `47 kΩ` `OPA1679` diff amp) plus **matched `10 pF C0G` across feedback AND from `(+)` to `GND`** for stability and high-frequency CMRR (ideal simulated design target `< −115 dB` crosstalk, `> 90 dB` CMRR; actual board layout will set the measured figure).
+* Tie the ground-sense pin (`UP_REF`) **directly to `GND` at the source board**. A shared `100 Ω` resistor there couples left into right at about `−53 dB`.
+* **No separate receiver is needed when the signal goes into a bus.** A bus already has an inverting sum followed by an inverter. Feed the link into the inverter: signal through `20 kΩ` to its `+` input with `10 kΩ` to `GND`, and `UP_REF` through `10 kΩ` to its `−` input, next to the `10 kΩ` from the sum. The output is `sum + UP − UP_REF`. This saves one op-amp per channel and lowers the noise.
+  * Cost: about `50 dB` of ground rejection, against `57–68 dB` for a matched `0.1%` differential receiver. Use a real receiver when the two boards have separate supplies.
+* **Hold `UP_REF` with `100 Ω` to local `GND`** when several channels share it. If the pin floats because no cable is fitted, treble leaks between them through their `−` inputs: `−64 dB` at `20 kHz` for two channels with `10 kΩ` legs. With `100 Ω` it is `−98 dB`.
 * Use **4-layer PCBs** for dense audio boards so unbroken ground/rail planes isolate summing junctions, `SSI2164` current inputs, relay/LED returns, and thermal vias.

@@ -1,40 +1,38 @@
-* A2.4 decoupled clickless mute slew (direct from 74HC14) + fast B:CV path + G=2.00 TLV9064 summer.
-* 33 mV/dB SSI2164 control law. 1 ms starts TEMP (unmute), 51 ms ends TEMP (mute).
-Vcc v5 0 5
-Ven live 0 PULSE(0 5 1m 10n 10n 50m 120m)
-Boff mute 0 V=5-V(live)
-.model Dsch D(IS=2e-7 N=1.05 RS=10)
+* Click-free mute ramp, fast B:CV path and gain-control sum. Ideal amplifiers, BAS70 model from values.inc.
+* 1 ms starts TEMP (unmute). 51 ms ends it (mute).
+.include values.inc
+Ven live 0 PULSE(0 {vcc} 1m 10n 10n 50m 120m)
+Bmute mute 0 V={vcc}-V(live)
 .subckt channel mute demand vc
-* Fast B:CV input: 4k7 pulldown + 1k/10n LPF -> 100k summing leg
-Rpd demand 0 4.7k
-Rfast demand fcv 1k
-Cfast fcv 0 10n
-Rcv fcv plus 100k
-* Direct 74HC14 @MUTE (0..5 V) -> asymmetric clickless slew (150k close, BAS70WS+6k8 open, 100n) -> TLV9064
-Rclose mute mlp 150k
-Dopen mlp dmid Dsch
-Ropen dmid mute 6.8k
-Cslew mlp 0 100n
-Emute vmute 0 mlp 0 1
-* Panel level at CW (0 V)
-Vlvl vlvl 0 0
-Rlvl vlvl plus 100k
-Rmute vmute plus 100k
-* TLV9064 summer G = 1 + 10k/10k = 2.00 (68p C0G feedback comp)
-Rfb vc minus 10k
-Cfb vc minus 68p
-Rg minus 0 10k
-Esum vc 0 plus minus 1e6
-Rssi vc 0 10k
+* B:CV input
+R1 demand 0 {r_cvpd}
+R2 demand fcv {r_cvf}
+C1 fcv 0 {c_cvf}
+R3 fcv plus {r_leg}
+* Mute ramp from the 74HC14
+R4 mute ramp {r_close}
+D1 ramp mid Dsch
+R5 mid mute {r_open}
+C2 ramp 0 {c_slew}
+E1 vmute 0 ramp 0 1
+R6 vmute plus {r_leg}
+* Level knob at maximum (0 V)
+R7 0 plus {r_leg}
+* Sum with a gain of 2
+R8 vc minus {r_sumg}
+C3 vc minus {c_sumg}
+R9 minus 0 {r_sumg}
+E2 vc 0 plus minus 1e6
 .ends channel
+* B:MIX alone, then with a B:CV at 0 V
 Xsolo mute open_cmd bare channel
 Xlink mute driven_cmd fit channel
-R30 driven_cmd 0 100
-* Separate fast B:CV step test (0 -> 5 V -> 0 V at 20 ms while LIVE)
+Rlink driven_cmd 0 {r_link}
+* B:CV step from 0 to 5 V and back while live
 Vstep step_cmd 0 PULSE(0 5 20m 1u 1u 5m 100m)
-Rstep step_cmd step_in 100
-Vmute_lo mute_lo 0 0
-Xfast mute_lo step_in fast_vc channel
+Rstep step_cmd step_in {r_link}
+Vlow low 0 0
+Xfast low step_in fast_vc channel
 .control
 tran 10u 80m
 meas tran bare_to_20 WHEN v(bare)=0.660 fall=1

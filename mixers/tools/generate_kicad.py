@@ -1,525 +1,312 @@
-"""Generate the three KiCad projects (A2.4) in a new directory without touching hand-edited files."""
+"""Generate the B:MIX, B:SEND and B:CV KiCad projects in a new directory.
+
+Circuits only. Values live in values.py and the drawing engine in schematic.py.
+"""
 from pathlib import Path
-import json, uuid, collections, sys
-if len(sys.argv)!=2:
- raise SystemExit("Usage: python3 generate_kicad.py NEW_DIRECTORY")
-DEST=Path(sys.argv[1]).resolve()
-DEST.mkdir(parents=True,exist_ok=False)
-TMP=DEST/'metadata'
-TMP.mkdir()
-K='A2'
-def uid(k):return str(uuid.uuid5(uuid.NAMESPACE_URL,'modul.arcore/A2/r02/'+k))
-def n(v):return str(round(v*1.27,5))
-def pt(x,y):return n(x)+' '+n(y)
-def q(s):return json.dumps(str(s),ensure_ascii=False)
-def fx(sz=1,just='',hide=False,bold=False):
- return f'(effects (font (size {pt(sz,sz)})'+(' (bold yes)'if bold else '')+')'+(f' (justify {just})' if just else '')+(' (hide yes)' if hide else '')+')'
-def prop(name,value,x,y,hidden=False,just='',sz=1):
- return f'(property {q(name)} {q(value)} (at {pt(x,y)} 0) {fx(sz,just,hidden)})'
-def lp(x,y):return pt(x,-y)
-def poly(*xy,w=.18,f='none'):
- return '(polyline (pts '+' '.join(f'(xy {lp(x,y)})'for x,y in xy)+f') (stroke (width {w})(type default))(fill (type {f})))'
-def rect(x,y,X,Y):
- return f'(rectangle (start {lp(x,y)}) (end {lp(X,Y)}) (stroke(width 0.22)(type default))(fill(type background)))'
-def circ(x,y,r,fill='none'):return f'(circle (center {lp(x,y)})(radius {n(r)})(stroke(width 0.18)(type default))(fill(type {fill})))'
-def pin(num,name,x,y,ang=0,e='passive',leng=2):return (str(num),name,x,y,ang,e,leng)
-def pspec(p):
- num,name,x,y,ang,e,leng=p
- return f'(pin {e} line (at {lp(x,y)} {ang})(length {n(leng)})(name {q(name)} {fx(.84)})(number {q(num)} {fx(.78)}))'
-DB={}
-def reg(name,pfx,units,foot='',hidden=False,show=False,refpos=(0,-6),valpos=(0,6),src=''):
- DB[name]=dict(name=name,pfx=pfx,units=units,foot=foot,hidden=hidden,show=show,r=refpos,v=valpos,src=src)
-def libitem(key,cached=False):
- d=DB[key];name=d['name'];pfx=d['pfx']
- nm='(pin_names (offset 0.72)'+(' (hide yes)' if not d['show'] else '')+')'
- a=f'(symbol {q((K+":" if cached else "")+name)} '+('(pin_numbers (hide yes))' if d['hidden'] else '')+nm
- a+=' (exclude_from_sim no)(in_bom yes)(on_board yes)'
- for k,v,pos,h in [('Reference',pfx,d['r'],False),('Value',name,d['v'],False),('Footprint',d['foot'],(0,0),True),('Datasheet',d['src'],(0,0),True)]:
-  a+=prop(k,v,pos[0],-pos[1],h)
- for u,(g,ps) in enumerate(d['units'],1):
-  a+=f'(symbol "{name}_{u}_1" {g} '+''.join(pspec(p) for p in ps)+')'
- return a+')'
-RFP='Resistor_SMD:R_0603_1608Metric'
-CFP='Capacitor_SMD:C_0603_1608Metric'
-DFP='Diode_SMD:D_SOD-323'
-SO='Package_SO:SOIC-'
-def passive(st,typ,shape,fp,nums=(1,2),extent=4,leng=2,side=''):
- for vert in [False,True]:
-  ort=lambda x,y:(-y,x) if vert else (x,y)
-  geom=shape(ort)
-  reg(st+('V' if vert else ''),typ,[(geom,[pin(nums[0],'~',*ort(-extent,0),270 if vert else 0,leng=leng),pin(nums[1],'~',*ort(extent,0),90 if vert else 180,leng=leng)])],fp,True,False,(4,-1)if vert else(0,-3.3),(4,1)if vert else(0,-1.7))
-passive('R','R',lambda t:rect(*t(-2,-.76),*t(2,.76)),RFP)
-passive('FB','FB',lambda t:rect(*t(-2,-.9),*t(2,.9))+poly(t(-1.6,.9),t(1.6,-.9),w=.26),'Inductor_SMD:L_0805_2012Metric')
-for pol in [False,True]:
- passive('CP' if pol else 'C','C',lambda t:poly(t(-1,-1.5),t(-1,1.5),w=.38)+poly(t(1,-1.5),t(1,1.5),w=.38)+(poly(t(-2.6,-1.35),t(-1.6,-1.35))+poly(t(-2.1,-1.85),t(-2.1,-.85)) if pol else ''),'Capacitor_SMD:CP_Elec_6.3x5.4' if pol else CFP,leng=3)
-# Polarized electrolytic with pin 2 (-) at top and pin 1 (+) at bottom, for -12V shunt to GND.
-def _cpn_geom():
- t=lambda x,y:(-y,x)
- return poly(t(-1,-1.5),t(-1,1.5),w=.38)+poly(t(1,-1.5),t(1,1.5),w=.38)+poly(t(1.6,-1.35),t(2.6,-1.35))+poly(t(2.1,-1.85),t(2.1,-.85))
-reg('CPVN','C',[(_cpn_geom(),[pin(2,'~',0,-4,270,leng=3),pin(1,'~',0,4,90,leng=3)])],'Capacitor_SMD:CP_Elec_6.3x5.4',True,False,(4,-1),(4,1))
-def diode(t):return poly(t(-1,-1.18),t(1,0),t(-1,1.18),t(-1,-1.18),f='outline')+poly(t(1,-1.3),t(1,1.3),w=.34)
-passive('D','D',diode,DFP,(2,1),leng=3)
-# Reversed horizontal diode (K left pin 1, A right pin 2).
-reg('DR','D',[(diode(lambda x,y:(-x,y)),[pin(1,'~',-4,0,0,leng=3),pin(2,'~',4,0,180,leng=3)])],DFP,True,False,(0,-3.3),(0,-1.7))
-reg('Lamp','D',[(diode(lambda a,b:(a,b))+poly((-.6,-1.4),(.7,-2.7),(.15,-2.62))+poly((.7,-1.2),(2,-2.5),(1.4,-2.45)),[pin(2,'A',-4,0,leng=3),pin(1,'K',4,0,180,leng=3)])],'LED_SMD:LED_0402_1005Metric',True,False,(0,2.1),(0,3.8))
-def opunit(a,b,c):
- return (poly((-5,-5.7),(-5,5.7),(5,0),(-5,-5.7),w=.25,f='background'),[pin(a,'−',-8,-3,0,'input',3),pin(b,'+',-8,3,0,'input',3),pin(c,'~',8,0,180,'output',3)])
-def powunit(p,m,extras=[]):
- pins=[pin(p,'V+',-7,-3,0,'power_in'),pin(m,'V−',-7,3,0,'power_in')]
- for no,lab,y,typ in extras:pins.append(pin(no,lab,7,y,180,typ))
- return rect(-5,-5,5,5),pins
-quad=[opunit(*v)for v in [(2,3,1),(6,5,7),(9,10,8),(13,12,14)]]+[powunit(4,11)]
-# Standard SOIC-8 dual op-amp pinout: 1=OUTA, 2=-INA, 3=+INA, 4=V-, 5=+INB, 6=-INB, 7=OUTB, 8=V+
-dual=[opunit(2,3,1),opunit(6,5,7),powunit(8,4)]
-reg('OPA1679','U',quad,'Package_SO:TSSOP-14_4.4x5mm_P0.65mm',False,True,(0,-7.2),(0,-5.6),'https://www.ti.com/product/OPA1679')
-reg('TLV9064','U',quad,SO+'14_3.9x8.7mm_P1.27mm',False,True,(0,-7.2),(0,-5.6),'https://www.ti.com/lit/ds/symlink/tlv9064.pdf')
-reg('OPA1688','U',dual,SO+'8_3.9x4.9mm_P1.27mm',False,True,(0,-7.2),(0,-5.6),'https://www.ti.com/product/OPA1688')
-def vca(inp,ctl,out):
- return rect(-6,-5,6,5),[pin(inp,'IN',-8,-3,0,'input'),pin(ctl,'VC',-8,3,0,'input'),pin(out,'IO',8,0,180,'output')]
-reg('SSI2164','U',[vca(*v) for v in [(2,3,4),(7,6,5),(10,11,12),(15,14,13)]]+[powunit(16,9,[(8,'G',-3,'power_in'),(1,'AB',3,'passive')])],SO+'16_3.9x9.9mm_P1.27mm',False,True,(0,-8),(0,-6.4),'https://www.soundsemiconductor.com/downloads/ssi2164datasheet.pdf')
-pa='passive';pi='power_in';inp='input'
-def comp(a,b,c):
- g,ps=opunit(a,b,c)
- ps[-1]=pin(c,'OC',8,0,180,'open_collector',3)
- return g,ps
-reg('TLV1702','U',[comp(2,3,1),comp(6,5,7),powunit(8,4)],'Package_SO:VSSOP-8_3x3mm_P0.65mm',False,True,(0,-7.2),(0,-5.6),'https://www.ti.com/lit/ds/symlink/tlv1702.pdf')
-def inv(i,o):
- return poly((-3,-3),(-3,3),(2,0),(-3,-3),f='background')+circ(2.5,0,.5)+poly((-2.5,.9),(-1,.9),(-1,-.9),(0,-.9))+poly((-2.5,.9),(-1.8,.9),(-1.8,-.9),(0,-.9)),[pin(i,'~',-6,0,0,'input',3),pin(o,'~',6,0,180,'output',3)]
-reg('74HC14','U',[inv(*p) for p in [(1,2),(3,4),(5,6),(9,8),(11,10),(13,12)]]+[powunit(14,7)],SO+'14_3.9x8.7mm_P1.27mm',False,True,(0,-5.5),(0,-3.9),'https://www.ti.com/product/SN74HC14')
-def pot(off):
- return rect(-1,-3,1,3)+poly((4,0),(1.2,0),(2,-.6),(2,.6),(1.2,0),f='outline'),[pin(off+3,'CW',0,-6,270,leng=3),pin(off+1,'CCW',0,6,90,leng=3),pin(off+2,'W',7,0,180,leng=3)]
-for du in [False,True]:reg('Dual' if du else 'Pot','RV',[pot(0),pot(3)] if du else [pot(0)],'MixerLocal:Alpha_T18_'+('dual' if du else 'single'),False,False,(-5,-1),(-5,1))
-reg('Jack','J',[(rect(-5,-6,5,6),[pin('T','T',8,-4,180,leng=3),pin('TN','TN',8,0,180,leng=3),pin('S','S',8,4,180,leng=3)])],'MixerLocal:PJ301M12',False,True,(0,-9),(0,-7.3))
-reg('TRS','J',[(rect(-5,-6,5,6),[pin('T','L',-8,-4,leng=3),pin('R','R',-8,0,leng=3),pin('S','S',-8,4,leng=3)])],'MixerLocal:PJ366ST',False,True,(0,-9),(0,-7.3))
-reg('SP3','SW',[(poly((-4,0),(3,-3))+circ(3,-3,.4)+circ(3,3,.4)+circ(-4,0,.4),[pin(1,'ON',6,-3,180,leng=3),pin(3,'TEMP',6,3,180,leng=3),pin(2,'COM',-6,0)])],'MixerLocal:DW9',False,False,(0,-6),(0,-4.5))
-reg('MMBT3904','Q',[(poly((-1.5,-3),(-1.5,3),w=.5)+poly((-1.5,-1),(2,-3))+poly((-1.5,1),(2,3),(.5,2.85),(1.15,1.74),(2,3),f='outline'),[pin(1,'B',-5,0,leng=3.5),pin(2,'E',2,6,90,leng=3),pin(3,'C',2,-6,270,leng=3)])],'Package_TO_SOT_SMD:SOT-23',False,False,(8,-1),(8,1))
-# Horizontal SOT-23 series reverse-polarity MOSFETs: pin 3=D left (RAW), pin 2=S right (PROT), pin 1=G bottom (GND).
-for name,src in [('SI2307CDS','https://www.vishay.com/docs/68768/si2307cds.pdf'),('SI2304DDS','https://www.vishay.com/docs/65175/si2304dds.pdf')]:
- reg(name,'Q',[(rect(-3,-2.2,3,2.2),[pin(3,'D',-6,0,0,pa,3),pin(2,'S',6,0,180,pa,3),pin(1,'G',0,5,90,pa,2.8)])],'Package_TO_SOT_SMD:SOT-23',False,True,(0,-5.4),(0,-3.8),src)
-reg('L78M05','U',[(rect(-6,-5,6,5),[pin(1,'IN',-9,0,0,'power_in',3),pin(2,'G',0,8,90,'power_in',3),pin(3,'OUT',9,0,180,'power_out',3)])],'Package_TO_SOT_SMD:TO-252-2',False,True,(0,-8),(0,-6.4),'https://www.st.com/resource/en/datasheet/l78m.pdf')
-reg('Feed','PWR',[(poly((0,0),(-1.8,-1),(0,-2),(1.8,-1),(0,0)),[pin(1,'~',0,0,90,'power_out',0)])],'',True,False,(0,-5),(0,-3.5))
-for rows in [3,5,7,12,13]:
- a=2*(rows-1)
- ps=[]
- for i in range(rows):ps.extend([pin(2*i+1,'~',-6,i*4-a,leng=3),pin(2*i+2,'~',6,i*4-a,180,leng=3)])
- reg('IDC'+str(rows),'J',[(rect(-3,-a-2,3,a+2),ps)],f'Connector_IDC:IDC-Header_2x{rows:02d}_P2.54mm_Vertical',False,False,(0,-a-6),(0,-a-4))
-V='@+12A';M='@-12A';G='@GND';F='@+5C'
-class Page:
- def __init__(self,b,name,caption,info):
-  self.b=b;self.name=name;self.title=caption; self.info=info;self.page=len(b.pages)+1
-  self.u=uid(b.name+'/'+name);self.path='/'+(self.u if self.page==1 else b.pages[0].u+'/'+uid(self.u+'/link'))
-  b.pages.append(self);self.lib={};self.items=[]; self.edges=[];self.seq=0;self.ports=[]
-  self.txt(14,15,caption,2.1,True);self.txt(14,20,info,1.14)
-  self.txt(315,15,b.name+'    /    '+str(self.page).zfill(2),1.55,True,'right')
-  self.line(14,24,315,24)
- def id(self):self.seq+=1;return uid(self.u+str(self.seq))
- def line(self,x,y,X,Y):
-  self.items.append(f'(polyline (pts(xy {pt(x,y)})(xy {pt(X,Y)}))(stroke(width .22)(type solid)(color 96 125 130 1))(fill(type none))(uuid "{self.id()}"))')
- def txt(self,x,y,s,sz=1.15,bold=False,just='left'):
-  self.items.append(f'(text {q(s)} (exclude_from_sim no)(at {pt(x,y)} 0){fx(sz,just,False,bold)}(uuid "{self.id()}"))')
- def heading(self,x,y,t):self.txt(x,y,t,1.28,True)
- def wire(self,*pts):
-  for a,b in zip(pts,pts[1:]):
-   if a!=b:
-    assert a[0]==b[0]or a[1]==b[1],(a,b)
-    self.edges.append((a,b))
- def nc(self,x,y):
-  self.items.append(f'(no_connect (at {pt(x,y)})(uuid "{self.id()}"))')
- def label(self,x,y,net,side=1):
-  if net==None:self.nc(x,y);return
-  gl=net[0]=='@'
-  prefix='global_label' if gl else 'label'
-  data='(shape bidirectional)' if gl else ''
-  self.ports.append((x,y))
-  self.items.append(f'({prefix} {q(net.lstrip("@"))} {data}(at {pt(x,y)} {0 if side>0 else 180}){fx(.94,"left" if side>0 else "right")}(uuid "{self.id()}"))')
- def left(self,x,y,net,l=4):
-  if net==None:self.nc(x,y);return
-  self.wire((x,y),(x-l,y));self.label(x-l,y,net,-1)
- def right(self,x,y,net,l=4):
-  if net==None:self.nc(x,y);return
-  self.wire((x,y),(x+l,y));self.label(x+l,y,net,1)
- def obj(self,k,x,y,v=None,ref=None,u=1,fp=None,rp=None,vp=None,hide=False,dnp=False):
-  d=DB[k];self.lib[k]=True
-  if ref is None:ref=self.b.new(d['pfx'])
-  if v is None:v=k
-  if fp==None:fp=d['foot']
-  f=ref.startswith('PWR')
-  if f:ref='#'+ref
-  inst=self.id()
-  a=f'(symbol (lib_id "{K}:{k}") (at {pt(x,y)} 0)(unit {u})(exclude_from_sim no)(in_bom {"no" if (f or dnp) else "yes"})(on_board yes)(dnp {"yes" if dnp else "no"})(uuid "{inst}")'
-  for key,val,off in [('Reference',ref,rp or d['r']),('Value',v,vp or d['v'])]:
-   a+=prop(key,val,x+off[0],y+off[1],hide or f,'left' if (k in ['RV','CV','CPV','CPVN','DV','DVU','MMBT3904'] and off[0]>0) else 'right' if k in ['Pot','Dual'] else '',.93 if key=='Value' else .96)
-  a+=prop('Footprint',fp,x,y,True)+prop('Datasheet',d['src'],x,y,True)
-  for no,lab,ox,oy,ang,e,z in d['units'][u-1][1]:
-   self.ports.append((x+ox,y+oy))
-   a+=f'(pin "{no}"(uuid "{self.id()}"))'
-   if not f:
-    assert no not in self.b.parts[ref]['pins'],(k,ref,u,no)
-    self.b.parts[ref]['pins'].append(no)
-  if not f:self.b.parts[ref].update(symbol=k,value=v,fp=fp)
-  a+=f'(instances (project "{self.b.name}"(path "{self.path}"(reference "{ref}")(unit {u})))) )'
-  self.items.append(a)
-  return ref
- def unit(self,k,x,y,**kwargs):
-  ref,u=self.b.slot(k)
-  return self.obj(k,x,y,ref=ref,u=u,**kwargs)
- def passive(self,k,x,y,v,vert=False,**kw):
-  return self.obj(k+('V' if vert else ''),x,y,v,**kw)
- def R(self,x,y,v,vert=False,**kw):return self.passive('R',x,y,v,vert,**kw)
- def C(self,x,y,v,vert=False,**kw):return self.passive('C',x,y,v,vert,**kw)
- def shunt(self,x,y,typ,val,end=G,dist=8,**kw):
-  self.wire((x,y),(x,y+dist-4));self.passive(typ,x,y+dist,val,True,**kw);self.wire((x,y+dist+4),(x,y+dist+7));self.label(x,y+dist+7,end)
- def follow(self,x,y,k='OPA1679',src='',dest=''):
-  r=self.unit(k,x,y)
-  self.wire((x+8,y),(x+11,y),(x+11,y-11),(x-11,y-11),(x-11,y-3),(x-8,y-3))
-  if src:self.left(x-8,y+3,src,6)
-  if dest:self.right(x+11,y,dest)
-  return r
- def feedback(self,x,y,rf,cf=None):
-  self.wire((x-8,y-3),(x-13,y-3),(x-13,y-13),(x-4,y-13))
-  self.wire((x+4,y-13),(x+12,y-13),(x+12,y),(x+8,y))
-  self.R(x,y-13,rf)
-  if cf:
-   self.C(x,y-21,cf)
-   self.wire((x-13,y-13),(x-13,y-21),(x-4,y-21))
-   self.wire((x+12,y-13),(x+12,y-21),(x+4,y-21))
- def invert(self,x,y,rin='10k',rf='10k',k='OPA1679',src='',dest='',cf=None):
-  self.unit(k,x,y);self.feedback(x,y,rf,cf);self.R(x-23,y-3,rin)
-  self.wire((x-19,y-3),(x-13,y-3));self.left(x-8,y+3,G)
-  if src:self.left(x-27,y-3,src)
-  if dest:self.right(x+12,y,dest)
- def diff(self,x,y,sig,ref,r='22k',k='OPA1679',dest='',cf='10p C0G'):
-  # Unity-gain differential receiver with per-receiver 100R matching + balanced C0G feedback/shunt caps for HF CMRR & stability.
-  self.unit(k,x,y);self.feedback(x,y,r,cf)
-  self.R(x-35,y-3,'100R');self.left(x-39,y-3,ref);self.wire((x-31,y-3),(x-27,y-3))
-  self.R(x-23,y-3,r);self.wire((x-19,y-3),(x-13,y-3))
-  self.R(x-23,y+3,r);self.wire((x-19,y+3),(x-8,y+3));self.left(x-27,y+3,sig)
-  self.shunt(x-16,y+3,'R',r,dist=9)
-  if cf:
-   self.wire((x-10,y+3),(x-10,y+8));self.passive('C',x-10,y+12,cf,True,rp=(3,-1),vp=(3,1))
-   self.wire((x-10,y+16),(x-10,y+19),(x-16,y+19))
-  if dest:self.right(x+12,y,dest)
- def sheet(self,child,x,y):
-  self.items.append(f'(sheet (at {pt(x,y)})(size {pt(130,12)})(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(stroke(width 0.28)(type default))(fill(color 224 238 236 0.5))(uuid "{uid(child.u+"/link")}")'+prop('Sheetname',child.name,x,y-1.6,False,'left')+prop('Sheetfile',child.name+'.kicad_sch',x,y+14,True,'left')+f'(instances(project "{self.b.name}"(path "{self.path}"(page "{child.page}")))))')
-  self.txt(x+4,y+6,str(child.page).zfill(2)+'    '+child.title,1.18,True)
- def render(self):
-  points=set(self.ports+[t for seg in self.edges for t in seg])
-  edges=set();deg=collections.Counter()
-  for a,b in self.edges:
-   (x,y),(X,Y)=sorted((a,b))
-   pp=sorted(t for t in points if x<=t[0]<=X and y<=t[1]<=Y)
-   for e in zip(pp,pp[1:]):edges.add(e)
-  for a,b in sorted(edges):
-   self.items.append(f'(wire(pts(xy {pt(*a)})(xy {pt(*b)}))(stroke(width 0)(type default))(uuid "{self.id()}"))')
-   deg[a]+=1;deg[b]+=1
-  for a,c in deg.items():
-   if c>=3:self.items.append(f'(junction(at {pt(*a)})(diameter 0)(color 0 0 0 0)(uuid "{self.id()}"))')
-  s=f'''(kicad_sch(version 20250114)(generator "eeschema")(generator_version "9.0")(uuid "{self.u}")(paper "A3")(title_block(title "{self.b.name}   /   {self.name.replace(chr(95),chr(32)) if self.page>1 else 'Sheet index'}")(rev "A2.4")(company "B:MIX   /   A2")(comment 1 "OPA1679 + SSI2164 AB + TLV9064"))\n(lib_symbols\n'''
-  s+='\n'.join(libitem(k,True) for k in self.lib)+')\n'+'\n'.join(self.items)
-  if self.page==1:s+='\n(sheet_instances (path "/"(page "1")))'
-  return s+')\n'
+import json
+import sys
+import values as v
+from schematic import Board, DB, F, G, M, Page, V
 
-def local_footprints(project):
- (project/'fp-lib-table').write_text('(fp_lib_table (version 7) (lib (name "MixerLocal")(type "KiCad")(uri "${KIPRJMOD}/MixerLocal.pretty")(options "")(descr "Mixer prototype footprints")))\n')
- local=project/'MixerLocal.pretty'
- local.mkdir()
- wanted={
-  'B-MIX':('DW9.kicad_mod','PJ366ST.kicad_mod','PJ301M12.kicad_mod','Alpha_T18_single.kicad_mod','Alpha_T18_dual.kicad_mod','Tayda_RV9312NO_T18.kicad_mod'),
-  'B-SEND':('PJ301M12.kicad_mod','Alpha_T18_dual.kicad_mod'),
-  'B-CV':('PJ301M12.kicad_mod','Alpha_T18_single.kicad_mod','Tayda_RV9312NO_T18.kicad_mod'),
- }[project.name]
- src_dir=Path(__file__).resolve().parents[2]/'hardware/Panel.pretty'
- for file in wanted:
-  (local/file).write_bytes((src_dir/file).read_bytes())
+PAIRS=[i+s for i in '123456' for s in 'LR']
+BUF='OPA1679'
+CTL='TLV9064'
+R1206='Resistor_SMD:R_1206_3216Metric'
+C1206='Capacitor_SMD:C_1206_3216Metric'
+C1210='Capacitor_SMD:C_1210_3225Metric'
 
-class Board:
- def __init__(self,name,txt):
-  self.name=name;self.pages=[];self.seq=collections.Counter();self.packages=[];self.parts=collections.defaultdict(lambda:dict(pins=[]))
-  self.root=Page(self,name,txt,'A2.4   /   Pure OPA1679 + SSI2164 Class AB     •     Open a child sheet in KiCad. Named ports carry signals between sheets.')
-  self.jacks=[];self.mechanic={}
- def new(self,p):self.seq[p]+=1;return str(p)+str(self.seq[p])
- def slot(self,k):
-  lim=len(DB[k]['units'])-1
-  for t in self.packages:
-   if t[0]==k and t[2]<lim:break
-  else:
-   t=[k,self.new('U'),0]
-   self.packages.append(t)
-  t[2]+=1;return t[1],t[2]
- def save(self):
-  p=DEST/self.name;p.mkdir(exist_ok=True,parents=True)
-  local_footprints(p)
-  for i,t in enumerate(self.pages[1:]):self.root.sheet(t,16+(i%2)*155,36+(i//2)*20)
-  for t in self.pages:(p/(t.name+'.kicad_sch')).write_text(t.render())
-  lib=sorted(set(k for t in self.pages for k in t.lib))
-  (p/'A2.kicad_sym').write_text('(kicad_symbol_lib(version 20241209)(generator "kicad_symbol_editor")\n'+'\n'.join(libitem(k) for k in lib)+')\n')
-  (p/'sym-lib-table').write_text('(sym_lib_table (version 7)\n(lib (name "A2")(type "KiCad")(uri "${KIPRJMOD}/A2.kicad_sym")(options "")(descr "A2 local symbols"))\n)\n')
-  (p/(self.name+'.kicad_pro')).write_text(json.dumps({'meta':{'filename':self.name+'.kicad_pro','version':1},'schematic':{'annotate_start_num':0},'sheets':[[t.u if t.page==1 else uid(t.u+'/link'),t.name if t.page>1 else 'Root'] for t in self.pages]},indent=2))
-  (TMP/(self.name+'.json')).write_text(json.dumps(self.parts))
-  (TMP/(self.name+'-map.json')).write_text(json.dumps(self.mechanic))
-  print(self.name,len(self.pages),'sheets',len(self.parts),'parts',self.seq)
 def note(p,x,y,title,*lines):
  p.heading(x,y,title)
  for i,t in enumerate(lines):p.txt(x,y+5+i*4,t,1.05)
+
 def jack(p,x,y,key,val,tip,tn):
  p.b.mechanic[key]=p.obj('Jack',x,y,val)
  p.right(x+8,y-4,tip);p.right(x+8,y,tn);p.right(x+8,y+4,G)
+
+def chip_power(p,x,y,chip,pitch=12):
+ """Supply pins and 100 nF per rail for one chip."""
+ k=chip['kind'];count=len(DB[k]['units'])
+ assert chip['used']==count-1,chip
+ single=k in ('TLV9064','74HC14','TLV1702')
+ rails=[F] if single else [V,M]
+ p.obj(k,x,y,ref=chip['ref'],u=count,rp=(0,-8),vp=(0,-6.4))
+ p.left(x-7,y-3,rails[0]);p.left(x-7,y+3,G if single else M)
+ if k=='SSI2164':
+  p.right(x+7,y-3,G,2);p.nc(x+7,y+3)
+ for e,s in enumerate(rails):
+  X=x+(19 if k=='SSI2164' else 14)+pitch*e
+  p.C(X,y,v.C_BYP,True,rp=(2,-1),vp=(2,1))
+  p.wire((X,y-4),(X,y-6));p.label(X,y-6,s)
+  p.wire((X,y+4),(X,y+6));p.label(X,y+6,G)
+
+def tile_power(p,*places,pitch=12):
+ """chip_power for every chip that lives entirely on this sheet."""
+ chips=[c for c in p.b.packages if c['tile']==p.tile]
+ assert len(chips)==len(places)
+ for c,(x,y) in zip(chips,places):chip_power(p,x,y,c,pitch)
+
+def led(p,x,y,signals,key,colours,r_in,at,attack=None,peak=None,name='LVL'):
+ """Peak detector and LED driver. (x,y) is the first signal, at is the op-amp centre.
+
+ r_in isolates the audio from each diode. With a peak tap, attack sets the envelope after it.
+ The emitter resistor sets the LED current, so the LEDs need no resistor of their own."""
+ for j,s in enumerate(signals):
+  h=y+7*j
+  p.left(x,h,s);p.R(x+4,h,r_in);p.wire((x+8,h),(x+9,h));p.passive('D',x+13,h,v.DIODE);p.wire((x+17,h),(x+20,h))
+  if j:p.wire((x+20,h-7),(x+20,h))
+ n=x+24
+ if attack:
+  p.wire((x+20,y),(x+20,y-5));p.label(x+20,y-5,peak)
+  p.R(x+28,y,attack);p.wire((x+20,y),(x+24,y));n=x+36;p.wire((x+32,y),(n,y))
+ else:p.wire((x+20,y),(n,y))
+ p.shunt(n,y,'C',v.C_MET);p.wire((n,y),(n+14,y))
+ p.R(n+18,y,v.R_DIVT);p.wire((n+22,y),(n+29,y));p.shunt(n+26,y,'R',v.R_DIVB);p.label(n+29,y,name)
+ X,Y=at
+ p.unit(CTL,X,Y,common=True);p.left(X-8,Y+3,name)
+ p.R(X+15,Y,v.R_BASE);p.wire((X+8,Y),(X+11,Y));p.wire((X+19,Y),(X+23,Y))
+ p.obj('MMBT3904',X+28,Y)
+ p.wire((X-8,Y-3),(X-11,Y-3),(X-11,Y-11),(X+21,Y-11),(X+21,Y+9),(X+30,Y+9),(X+30,Y+6))
+ p.R(X+30,Y+15,v.R_EMIT,True);p.wire((X+30,Y+9),(X+30,Y+11));p.right(X+30,Y+19,G)
+ p.wire((X+30,Y+9),(X+40,Y+9));p.R(X+44,Y+9,v.R_DARK);p.right(X+48,Y+9,F)
+ lamps=[]
+ for j,(colour,net) in enumerate(colours):
+  h=Y-13-9*j
+  p.left(X+42,h,net);lamps.append(p.obj('Lamp',X+46,h,colour));p.wire((X+50,h),(X+54,h),(X+54,Y-6))
+ p.wire((X+54,Y-6),(X+30,Y-6))
+ p.b.mechanic[key]=' '.join(lamps)
+
+# B:MIX
+
 def cell(p,x,y,ctrl):
- # x,y is SSI2164 input pin. 20k/20k (Class AB default, ~100 dB 6-ch bus SNR).
- p.unit('SSI2164',x+8,y+3)
- p.R(x-16,y,'20k');p.wire((x-12,y),(x,y))
- p.R(x-10,y+7,'220R',True,rp=(-6,-1),vp=(-6,1))
- p.C(x-10,y+17,'1n2 C0G',True,rp=(-6,-1),vp=(-6,1))
+ """SSI2164 cell and its current-to-voltage op-amp. (x,y) is the signal input pin."""
+ p.unit('SSI2164',x+8,y+3,common=True)
+ p.R(x-16,y,v.R_VCA);p.wire((x-12,y),(x,y))
+ p.R(x-10,y+7,v.R_SNUB,True,rp=(-6,-1),vp=(-6,1))
+ p.C(x-10,y+17,v.C_SNUB,True,rp=(-6,-1),vp=(-6,1))
  p.wire((x-10,y),(x-10,y+3));p.wire((x-10,y+11),(x-10,y+13));p.left(x-10,y+21,G)
- p.wire((x,y+6),(x-3,y+6),(x-3,y+12));p.label(x-3,y+12,ctrl)
+ p.left(x,y+6,ctrl)
  xo=x+44;yo=y+6
- p.unit('OPA1679',xo,yo);p.feedback(xo,yo,'20k','68p C0G')
+ p.unit(BUF,xo,yo);p.feedback(xo,yo,v.R_VCA,v.C_IV)
  p.wire((x+16,y+3),(xo-13,y+3));p.left(xo-8,yo+3,G)
  return xo+12,yo
 
-def mixrow(b,i):
- p=Page(b,'Channel_'+i,'Input '+i+'    /    Inverting OPA1679, SSI2164 VCA and single-gang CV level','L normals to R. Pure inverting OPA1679 path (zero CM swing). Single-gang B10k + TLV9064 (G=2.00) sums level, clickless mute, and fast B:CV directly.')
- p.heading(15,30,'01     AC input & OPA1679 inverter');p.heading(135,30,'02     SSI2164 Class AB VCA & I/V')
+def channel(b,i):
+ p=Page(b,'Channel_'+i,'Stereo channel    /    Input buffer, VCA, level, mute and meter','One sheet, six copies. L normals to R. The level knob, the mute ramp and B:CV add up as decibels of attenuation.',file='Channel',tile=int(i),left=('CV',))
+ p.heading(15,30,'01     AC input and inverting buffer');p.heading(112,30,'02     SSI2164 Class AB VCA')
  for j,s in enumerate('LR'):
   y=55+42*j;t=i+s
-  b.mechanic['in'+t]=p.obj('Jack',21,y+4,'IN '+t)
+  b.mechanic['in'+t]=p.obj('Jack',21,y+4,'IN '+s)
   p.right(29,y+4,G if not j else 'MONO');p.right(29,y+8,G)
   p.wire((29,y),(38,y))
   if not j:p.label(30,y,'MONO')
-  p.R(42,y,'2k2');p.wire((46,y),(54,y))
-  p.shunt(50,y,'C','150p C0G',dist=7)
-  p.C(58,y,'4u7/50V X7R',fp='Capacitor_SMD:C_1206_3216Metric')
-  p.wire((62,y),(72,y))
-  p.invert(99,y+3,'68k','68k','OPA1679',cf='10p C0G')
-  p.wire((111,y+3),(117,y+3));p.label(117,y+3,'@N'+t)
-  p.wire((117,y+3),(138,y+3))
-  o,h=cell(p,158,y+3,'VC_'+s);p.right(o,h,'@POST'+t)
+  p.R(42,y,v.R_RF);p.wire((46,y),(54,y))
+  p.shunt(50,y,'C',v.C_RF,dist=7)
+  p.C(58,y,v.C_AC,fp=C1206);p.wire((62,y),(64,y))
+  p.invert(91,y+3,v.R_IN,v.R_IN,cf=v.C_IN)
+  p.wire((103,y+3),(118,y+3));p.label(105,y+3,'N_'+s)
+  o,h=cell(p,138,y+3,'VC_'+s);p.right(o,h,f'>POST_{s}=POST{t}')
+
+ p.heading(224,30,'03     Input meter, before level and mute')
+ led(p,236,40,['N_L','N_R'],'sig'+i,[('GREEN','LIVE'),('RED','MUTE')],v.R_MIN,(246,82))
  p.line(14,122,315,122)
- p.heading(15,128,'03     ON / OFF / (TEMP) + Level pot');p.heading(115,128,'04     Clickless mute slew & fast B:CV LPF');p.heading(222,128,'05     Log-domain VC_L / VC_R sum (G=2)')
- # Debounced ON/OFF/(TEMP) switch (220n to +5C boots muted channels straight into mute at t=0)
+
+ p.heading(15,128,'04     ON / OFF / (TEMP) switch and level knob')
+ # The debounce capacitor returns to +5C so a muted channel is muted from power-up.
  b.mechanic['mode'+i]=p.obj('SP3',35,144,'ON-OFF-(ON)')
  p.right(41,141,G);p.right(41,147,G)
  p.wire((29,144),(21,144),(21,158),(28,158))
- p.R(21,135,'10k',True);p.wire((21,139),(21,144));p.left(21,131,F)
- p.R(32,158,'1k');p.wire((36,158),(54,158));p.shunt(42,158,'C','220n',end=F,dist=7)
- p.unit('74HC14',60,158);p.unit('74HC14',84,158)
- p.wire((66,158),(78,158));p.wire((71,158),(71,151));p.label(71,151,'@LIVE'+i)
- p.right(90,158,'@MUTE'+i)
- # Single-gang B10k level pot (+5C to GND) -> 1k shunt -> 10k/100n LPF -> TLV9064 follower (V_LVL)
- b.mechanic['vol'+i]=p.obj('Pot',27,188,'B10k')
+ p.R(21,135,v.R_PULL,True);p.wire((21,139),(21,144));p.left(21,131,F)
+ p.R(32,158,v.R_DEB);p.wire((36,158),(54,158));p.shunt(42,158,'C',v.C_DEB,end=F,dist=7)
+ p.unit('74HC14',60,158,common=True);p.unit('74HC14',84,158,common=True)
+ p.wire((66,158),(78,158));p.wire((71,158),(71,151));p.label(71,151,'LIVE')
+ p.right(90,158,'MUTE')
+ b.mechanic['vol'+i]=p.obj('Pot',27,188,v.POT_LEVEL)
  p.left(27,182,G);p.left(27,194,F)
- p.wire((34,188),(48,188));p.shunt(41,188,'R','1k',dist=7)
- p.R(52,188,'10k');p.wire((56,188),(74,188));p.shunt(62,188,'C','100n',dist=7)
- p.follow(82,185,'TLV9064',dest='V_LVL')
- # Asymmetric clickless mute slew directly from 74HC14 @MUTE (150k close 3.4ms, BAS70WS+6k8 open 1.1ms -> 100n -> TLV9064)
- p.R(144,154,'150k');p.left(128,154,'@MUTE'+i);p.wire((128,154),(140,154));p.wire((148,154),(166,154))
- p.wire((132,154),(132,144),(135,144));p.obj('DR',139,144,'BAS70WS');p.wire((143,144),(147,144))
- p.R(151,144,'6k8');p.wire((155,144),(160,144),(160,154))
- p.shunt(162,154,'C','100n',dist=6)
- p.follow(184,151,'TLV9064',dest='V_MUTE');p.wire((166,154),(176,154))
- # Fast 16 kHz B:CV inputs (4k7 pulldown for standalone open cable, 1k/10n LPF; 100k into summer caps any fault current to <50 uA)
+ p.wire((34,188),(48,188));p.shunt(41,188,'R',v.R_TAPER,dist=7)
+ p.R(52,188,v.R_LVL);p.wire((56,188),(74,188));p.shunt(62,188,'C',v.C_LVL,dist=7)
+ p.follow(82,185,CTL,dest='V_LVL')
+
+ p.heading(115,128,'05     Click-free mute ramp and B:CV input')
+ p.R(144,154,v.R_CLOSE);p.left(132,154,'MUTE');p.wire((132,154),(140,154));p.wire((148,154),(176,154))
+ p.wire((134,154),(134,144),(135,144));p.obj('DR',139,144,v.DIODE);p.wire((143,144),(147,144))
+ p.R(151,144,v.R_OPEN);p.wire((155,144),(160,144),(160,154))
+ p.shunt(162,154,'C',v.C_SLEW,dist=6)
+ p.follow(184,151,CTL,dest='V_MUTE')
  for j,s in enumerate('LR'):
   yd=178+j*20
-  p.left(128,yd,'@CV'+i+s);p.wire((128,yd),(142,yd));p.shunt(134,yd,'R','4k7',dist=6)
-  p.R(146,yd,'1k');p.wire((150,yd),(168,yd));p.shunt(158,yd,'C','10n',dist=6)
+  p.left(128,yd,f'<CV_{s}=CV{i}{s}');p.wire((128,yd),(142,yd));p.shunt(134,yd,'R',v.R_CVPD,dist=6)
+  p.R(146,yd,v.R_CVF);p.wire((150,yd),(168,yd));p.shunt(158,yd,'C',v.C_CVF,dist=6)
   p.label(168,yd,'FCV_'+s)
- # VC_L and VC_R log-domain summers (3 x 100k into TLV9064 G=2.00 = 10k/10k || 68p C0G -> 0..3.33 V = 0..-101 dB)
- for j,s in enumerate('LR'):
-  ys=152+j*36
-  p.R(237,ys-2,'100k');p.left(233,ys-2,'FCV_'+s);p.wire((241,ys-2),(247,ys-2),(247,ys+6))
-  p.R(237,ys+6,'100k');p.left(233,ys+6,'V_LVL');p.wire((241,ys+6),(271,ys+6))
-  p.R(237,ys+14,'100k');p.left(233,ys+14,'V_MUTE');p.wire((241,ys+14),(247,ys+14),(247,ys+6))
-  p.unit('TLV9064',279,ys+3);p.feedback(279,ys+3,'10k','68p C0G')
-  p.R(260,ys,'10k');p.left(256,ys,G);p.wire((264,ys),(266,ys))
-  p.right(291,ys+3,'VC_'+s)
- p.txt(16,214,'0.1% resistors in 68k/20k audio stages and 100k/10k VC summers. G=2.00 TLV9064 + SSI2164 gives ~0.08 dB typical L/R tracking.',.95)
 
-def led(p,x,y,signals,key,dual=None):
- # 4k7 isolation BEFORE each BAS70WS diode limits bus transient load to <0.4mA (< -112dB THD).
- p.heading(x-12,y-19,key.upper()+'    /    '+('Input '+dual if dual else 'Output'))
- for j,s in enumerate(signals):
-  h=y-9+6*j
-  p.R(x-1,h,'4k7');p.left(x-5,h,s);p.wire((x+3,h),(x+5,h))
-  p.passive('D',x+9,h,'BAS70WS')
-  p.wire((x+13,h),(x+17,h))
-  if j:p.wire((x+17,h-6),(x+17,h))
- p.wire((x+17,y-9),(x+20,y-9));p.R(x+24,y-9,'20k')
- if not dual:
-  p.wire((x+17,y-9),(x+17,y-14));p.label(x+17,y-14,'@PK_'+key[-1])
- p.wire((x+28,y-9),(x+44,y-9))
- p.shunt(x+31,y-9,'C','47n',dist=12)
- p.R(x+44,y-2,'470k',True,rp=(-5,-1),vp=(-5,1))
- p.wire((x+44,y-9),(x+44,y-6));p.wire((x+44,y+2),(x+44,y+7),(x+55,y+7))
- p.shunt(x+44,y+7,'R','100k')
- p.unit('TLV9064',x+63,y+4)
- p.R(x+78,y+4,'1k');p.wire((x+71,y+4),(x+74,y+4))
- p.obj('MMBT3904',x+91,y+4);p.wire((x+82,y+4),(x+86,y+4))
- p.wire((x+55,y+1),(x+52,y+1),(x+52,y-8),(x+84,y-8),(x+84,y+12),(x+93,y+12),(x+93,y+10))
- p.R(x+93,y+18,'1k',True);p.wire((x+93,y+12),(x+93,y+14));p.right(x+93,y+22,G)
- p.wire((x+93,y+12),(x+105,y+12));p.R(x+109,y+12,'470k');p.right(x+113,y+12,F)
- leds=[]
- for j,color in enumerate(['GREEN','RED'] if dual else ['GREEN']):
-  h=y-13+9*j
-  p.R(x+108,h,'330R')
-  p.left(x+104,h,('@MUTE' if j else '@LIVE')+dual if dual else '@OK_'+key[-1])
-  leds.append(p.obj('Lamp',x+118,h,color))
-  p.wire((x+112,h),(x+114,h));p.wire((x+122,h),(x+126,h))
- p.wire((x+126,y-13),(x+126,y+4),(x+107,y+4),(x+107,y-2),(x+93,y-2))
- p.b.mechanic[key]=' '.join(leds)
+ p.heading(222,128,'06     Gain control sum')
+ for j,s in enumerate('LR'):
+  ys=147+j*35
+  for h,net in [(-2,'FCV_'+s),(6,'V_LVL'),(14,'V_MUTE')]:
+   p.R(237,ys+h,v.R_LEG);p.left(233,ys+h,net);p.wire((241,ys+h),(245,ys+h),(245,ys+6))
+  p.wire((245,ys+6),(279,ys+6))
+  p.unit(CTL,287,ys+3);p.feedback(287,ys+3,v.R_SUMG,v.C_SUMG)
+  p.R(266,ys,v.R_SUMG);p.left(262,ys,G);p.wire((270,ys),(274,ys))
+  p.right(299,ys+3,'VC_'+s)
+ p.txt(16,214,'Use 0.1% resistors in the 68k, 20k and gain-sum positions. They set the left/right match.',.95)
+ tile_power(p,(241,112),(290,112),pitch=9)
+
+def summer(b,c):
+ """One stereo bus. Used for the B:MIX main bus and, as a shared sheet, for the three B:SEND banks."""
+ mix=c=='M'
+ r,cf=(v.R_MAIN,v.C_MAIN) if mix else (v.R_SEND,v.C_SEND)
+ def io(way,inner,outer):return '@'+outer if mix else f'{way}{inner}={outer}'
+ if mix:p=Page(b,'Main_sum','Main bus    /    Local sum, link from the row above, outputs','The second op-amp adds UP minus UP_REF, so ground noise between rows cancels without a separate receiver.')
+ else:p=Page(b,'Bank_'+c,'Send bus    /    Local sum, link from the row above, outputs','One sheet, three copies. The second op-amp adds UP minus UP_REF, so ground noise between rows cancels without a separate receiver.',file='Bank',tile=4+'ABC'.index(c),left=('S',))
+ for j,s in enumerate('LR'):
+  x=154*j;t=c+s;bus='@BUS_'+s if mix else 'BUS_'+s;neg='NEG_'+s
+  p.heading(x+16,31,'LEFT' if not j else 'RIGHT')
+  for i in range(6):
+   y=48+i*8
+   p.left(x+36,y,io('<',f'S{i+1}{s}',f'POST{i+1}{s}' if mix else f'S{i+1}{t}'))
+   p.R(x+40,y,r);p.wire((x+44,y),(x+62,y))
+  p.wire((x+62,48),(x+62,88))
+  p.unit(BUF,x+75,71);p.feedback(x+75,71,r,cf)
+  p.wire((x+67,74),(x+65,74),(x+65,80));p.label(x+65,80,G)
+  p.wire((x+87,71),(x+103,71));p.label(x+90,71,neg)
+  p.unit(BUF,x+128,74);p.feedback(x+128,74,v.R_BUS,v.C_BUS)
+  p.R(x+107,71,v.R_BUS);p.wire((x+111,71),(x+115,71))
+  p.R(x+107,64,v.R_BUS);p.left(x+103,64,'@UP_REF',3);p.wire((x+111,64),(x+115,64),(x+115,71))
+  p.R(x+107,77,v.R_UP);p.left(x+103,77,io('<','UP_'+s,'UP'+t),3);p.wire((x+111,77),(x+120,77))
+  p.shunt(x+115,77,'R',v.R_UPG)
+  p.right(x+140,74,bus)
+  p.R(x+44,108,v.R_LINK);p.left(x+40,108,bus);p.right(x+48,108,io('>','DN_'+s,'DN'+t))
+  p.R(x+86,108,v.R_OUT,fp=R1206);p.left(x+82,108,bus);p.right(x+90,108,'OUT_'+s)
+  jack(p,x+122,112,('main'+s if mix else 'out'+t),'OUT '+s,'OUT_'+s,None)
+ p.line(14,124,315,124)
+ if mix:
+  for j,s in enumerate('LR'):
+   p.heading(154*j+16,130,'METER   '+s)
+   led(p,154*j+30,142,['NEG_'+s,'@BUS_'+s],'meter'+s,[('GREEN','@OK_'+s)],v.R_MOUT,(154*j+94,172),v.R_MATT,'@PK_'+s,'LVL_'+s)
+ else:
+  p.heading(16,130,'METER')
+  led(p,30,142,['NEG_L','BUS_L','NEG_R','BUS_R'],'meter'+c,[('GREEN',f'<OK=OK_{c}')],v.R_MOUT,(94,172),v.R_MATT,f'>PK=PK_{c}')
+  note(p,176,130,'Notes','One window per stereo bus. The louder side sets it.','On a lower row, BUS includes the row above. NEG shows this row only.')
+  tile_power(p,(196,165))
+ p.txt(16,204,'Use 0.1% resistors in the sum and in both 10k legs of the second op-amp.',.95)
+
+def headphones(b):
+ p=Page(b,'Headphones','Headphones    /    Volume, buffer and output','Passive volume control, OPA1688 follower and 22 ohm output resistors.')
+ for j,s in enumerate('LR'):
+  y=58+j*46
+  p.C(34,y-6,v.C_AC,fp=C1206)
+  p.left(30,y-6,'@BUS_'+s);p.wire((38,y-6),(54,y-6))
+  p.R(58,y-6,v.R_PH);p.wire((62,y-6),(84,y-6))
+  ref=p.obj('Dual',84,y,v.POT_AUDIO,ref=b.mechanic.get('phones'),u=j+1);b.mechanic['phones']=ref
+  p.left(84,y+6,G)
+  p.wire((91,y),(136,y));p.shunt(106,y,'R',v.R_PHW,dist=8)
+  p.follow(144,y-3,'OPA1688')
+  p.wire((155,y-3),(170,y-3));p.R(174,y-3,v.R_PHO,fp=R1206);p.right(178,y-3,'PH_'+s)
+ b.mechanic['hpjack']=p.obj('TRS',268,80,'TRS 3.5')
+ for j,s in enumerate(['PH_L','PH_R',G]):p.left(260,76+4*j,s)
+ note(p,16,144,'Before use','No relay and no limiter. Unplug the headphones before switching the rack on or off.',f'{v.R_PH} keeps the current below the OPA1688 limit of 75 mA into 32 ohm, up to bus clipping.','Test on 32 ohm and 250 ohm dummy loads before wearing headphones.')
 
 def indicators(b):
- p=Page(b,'Overload','Output windows    /    Peak warning','A rectified bus peak above ~9.9 V blanks the green envelope and lights red. Isolated by 4k7 before each detector diode.')
+ p=Page(b,'Overload','Peak warning    /    Bus overload detector','A bus peak near 9.9 V turns the green window off and the red one on for a moment.')
  p.heading(16,32,'01     Common threshold')
- p.R(47,45,'20k');p.left(43,45,F);p.wire((51,45),(83,45));p.label(83,45,'TRIP')
- p.shunt(58,45,'R','10k');p.shunt(70,45,'C','100n')
- note(p,105,38,'Trigger and hold','TRIP is 1.667 V nominal. 470k / 100k maps ~9.50 V at PK to TRIP (~9.9 V on bus, ~1.5 dB below clip).','The open collector discharges the hold capacitor. The Schmitt input sets release.','A peak warning is advisory. It does not measure distortion or limit the signal.')
+ p.R(47,45,v.R_TRIPT);p.left(43,45,F);p.wire((51,45),(83,45));p.label(83,45,'TRIP')
+ p.shunt(58,45,'R',v.R_TRIPB);p.shunt(70,45,'C',v.C_TRIP)
+ note(p,105,38,'Trigger and hold','The open collector discharges the hold capacitor. The Schmitt input sets the release.','The warning is advisory. It does not measure distortion or limit the signal.')
  keys='LR' if b.name=='B-MIX' else 'ABC'
  for j,s in enumerate(keys):
   y=84+41*j
   p.heading(15,y-13,'OUTPUT   '+s)
-  p.R(42,y-3,'470k');p.left(38,y-3,'@PK_'+s)
-  p.wire((46,y-3),(82,y-3));p.shunt(56,y-3,'R','100k')
-  p.unit('TLV1702',90,y)
-  p.left(82,y+3,'TRIP')
-  p.R(112,y,'1k');p.wire((98,y),(108,y));p.wire((116,y),(152,y))
-  p.R(126,y-8,'470k',True);p.left(126,y-12,F);p.wire((126,y-4),(126,y))
-  p.shunt(137,y,'C','47n')
+  p.R(42,y-3,v.R_DIVT);p.left(38,y-3,'@PK_'+s)
+  p.wire((46,y-3),(82,y-3));p.shunt(56,y-3,'R',v.R_DIVB)
+  p.unit('TLV1702',90,y);p.left(82,y+3,'TRIP')
+  p.R(112,y,v.R_DIS);p.wire((98,y),(108,y));p.wire((116,y),(152,y))
+  p.R(126,y-8,v.R_HOLD,True);p.left(126,y-12,F);p.wire((126,y-4),(126,y))
+  p.shunt(137,y,'C',v.C_HOLD)
   p.unit('74HC14',158,y);p.unit('74HC14',200,y);p.wire((164,y),(194,y))
   p.right(206,y,'@OK_'+s)
-  p.wire((180,y),(180,y+11),(218,y+11));p.R(222,y+11,'1k')
+  p.wire((180,y),(180,y+11),(218,y+11));p.R(222,y+11,v.R_RED)
   p.wire((226,y+11),(240,y+11))
   red=p.obj('Lamp',244,y+11,'RED');p.right(248,y+11,G)
   b.mechanic['meter'+s]+=' '+red
-  p.txt(260,y,'Green = bus envelope')
-  p.txt(260,y+6,'Red = recent peak')
+  p.txt(260,y,'Green = bus level');p.txt(260,y+6,'Red = recent peak')
  if len(keys)==2:
   for x in (74,127):
    p.unit('74HC14',x,180);p.left(x-6,180,G);p.nc(x+6,180)
   p.txt(54,193,'Spare logic inputs held low.')
  else:
-  p.unit('TLV1702',88,207);p.left(80,204,G);p.left(80,210,'TRIP');p.nc(96,207)
-  p.txt(110,207,'Spare comparator held inactive.')
+  p.unit('TLV1702',88,209);p.left(80,206,G);p.left(80,212,'TRIP');p.nc(96,209)
+  p.follow(150,209,CTL,src='TRIP')
+  p.txt(175,206,'Spare comparator and op-amp, parked on TRIP.')
 
-def mixmeters(b):
- p=Page(b,'Input_meters','Input indicators    /    Pre-level, isolated half-wave detection','4k7 resistors precede every BAS70WS diode to isolate audio op-amps from nonlinear peak-charging pulses. Taps @N1L..@N6R directly.')
- for j in range(6):
-  i=str(j+1)
-  led(p,28+j%2*154,51+j//2*57,['@N'+i+s for s in 'LR'],'sig'+i,i)
- note(p,16,199,'Meter behaviour','Live and TEMP use green. Muted audio uses red. 470k emitter pull keeps the sink dark at silence.')
+# B:SEND
 
-def summer(b,c):
- mix=c=='M'
- ratio='10k' if mix else '47k'
- dr='20k' if mix else '47k'
- p=Page(b,'Main_sum' if mix else 'Bank_'+c,('Main' if mix else 'Send '+c)+'    /    Differential UP receiver, summing and link outputs','UP uses an impedance-balanced differential receiver (OPA1679) to reject inter-row ground hum. Fixed unity main/send outputs use 470R 0.5W resistors.')
- # Shared UP_REF pulldown for unpatched top-row boards (one per sheet).
- if mix or c=='A':
-  p.R(20,132,'100k',True);p.left(20,128,'@UP_REF');p.left(20,136,G)
- for j,s in enumerate('LR'):
-  x=154*j;t=c+s
-  p.heading(x+16,31,('LEFT' if not j else 'RIGHT')+'     /     '+('MAIN' if mix else 'BUS '+c))
-  p.diff(x+54,47,'@UP'+t,'@UP_REF',r=dr,k='OPA1679')
-  p.R(x+71,47,ratio);p.wire((x+66,47),(x+67,47))
-  p.wire((x+75,47),(x+77,47),(x+77,109))
-  for i in range(6):
-   y=69+i*8
-   p.R(x+55,y,ratio);p.wire((x+59,y),(x+77,y))
-   p.left(x+51,y,('@POST'+str(i+1)+s) if mix else '@S'+str(i+1)+t)
-  p.unit('OPA1679',x+90,89)
-  p.feedback(x+90,89,ratio,'22p C0G' if mix else '10p C0G')
-  p.wire((x+82,92),(x+80,92),(x+80,98));p.label(x+80,98,G)
-  p.invert(x+134,92,cf='22p C0G')
-  p.wire((x+102,89),(x+107,89))
-  neg='NEG_'+s
-  pos=('@BUS_'+s) if mix else 'BUS_'+s
-  p.wire((x+104,89),(x+104,100));p.label(x+104,100,neg)
-  p.right(x+146,92,pos)
-  p.R(x+53,126,'100R');p.left(x+49,126,pos);p.right(x+57,126,'@DN'+t)
-  p.R(x+109,122,'470R / 0.5W',fp='Resistor_SMD:R_1206_3216Metric')
-  p.left(x+105,122,pos);p.right(x+113,122,'OUT_'+s)
-  jack(p,x+136,126,('main'+s if mix else 'out'+t),'OUT '+t,'OUT_'+s,None)
-  if mix:led(p,x+28,166,[neg,pos],'meter'+s)
- if not mix:
-  led(p,28,166,['NEG_L','BUS_L','NEG_R','BUS_R'],'meter'+c)
-  note(p,176,154,'One dual-colour window per stereo bus','The louder side sets the envelope. The indicator includes the UP contribution.','47k differential UP receivers reject inter-row bus-board ground loops.','Fit 0.1% resistors in the differential and summing networks.')
- p.txt(16,198,f'Match {dr} diff and {ratio} summing resistors to 0.1%. 470R 0.5W output resistors handle continuous shorts at +/-12 V safely.')
-
-def phones(b):
- p=Page(b,'Headphones','Headphones    /    Dual A10k volume, OPA1688 (SOIC-8) buffer & 22R output','Simple passive AC-coupled A10k attenuator -> OPA1688 SOIC-8 unity follower -> 22R / 0.5W -> TRS 3.5.')
- p.heading(16,36,'01     AC coupling, dual A10k attenuator, OPA1688 (SOIC-8) follower & 22R / 0.5W output')
- for j,s in enumerate('LR'):
-  y=68+j*46
-  p.C(34,y-6,'4u7/50V X7R',fp='Capacitor_SMD:C_1206_3216Metric')
-  p.left(30,y-6,'@BUS_'+s);p.wire((38,y-6),(54,y-6))
-  p.R(58,y-6,'10k');p.wire((62,y-6),(84,y-6))
-  ref=p.obj('Dual',84,y,'A10k',ref=b.mechanic.get('phones'),u=j+1);b.mechanic['phones']=ref
-  p.left(84,y+6,G)
-  p.wire((91,y),(136,y));p.shunt(106,y,'R','100k',dist=8)
-  p.follow(144,y-3,'OPA1688')
-  p.R(174,y-3,'22R / 0.5W',fp='Resistor_SMD:R_1206_3216Metric')
-  p.wire((155,y-3),(170,y-3));p.wire((178,y-3),(210,y-3))
-  p.shunt(192,y-3,'R','100k',dist=8);p.label(210,y-3,'PH_'+s)
- b.mechanic['hpjack']=p.obj('TRS',268,90,'TRS 3.5')
- for j,s in enumerate(['PH_L','PH_R',G]):p.left(260,86+4*j,s)
- note(p,16,154,'Simple headphone output notes','4.7 uF + 10k into A10k (100k wiper shunt): f_c = 1.8 Hz, CW gain -11.3 dB @ 32R (31 mW @ 5 Vpk) / -7.5 dB @ 250R (10 mW @ 5 Vpk).','OPA1688 in standard SOIC-8 (1=OUTA, 2=-INA, 3=+INA, 4=-12A, 5=+INB, 6=-INB, 7=OUTB, 8=+12A) gives +/-75 mA drive and cable stability via 22R / 0.5W.','Unplug headphones before powering the rack (no output relay). Test on 32R and 250R dummy loads before wearing headphones.')
-
-def sendrows(b,start):
- p=Page(b,'Sends_'+str(start)+'_'+str(start+1),'Rows '+str(start)+' and '+str(start+1)+'    /    OPA1679 buffers and three stereo sends','Left and right stay separate. Pure OPA1679 row followers (4.5 nV/rtHz, zero crossover distortion) pass buffered row audio onward.')
+def sends(b,start):
+ p=Page(b,f'Sends_{start}_{start+1}','Two stereo rows    /    Buffers and three stereo sends','One sheet, three copies. Each row is buffered, passed on, and tapped by its three send knobs.',file='Sends',tile=(start+1)//2,left=('IN','THRU'))
  for l in range(2):
-  i=str(start+l)
-  p.heading(15,31+l*86,'ROW  '+i+'     /     OPA1679 buffer and repeat')
+  i=str(start+l);k=str(l+1)
+  p.heading(15,31+l*86,'ROW   '+k)
   if l:p.line(14,111,315,111)
   for j,s in enumerate('LR'):
    y=48+l*86+j*35;t=i+s
-   p.follow(44,y,'OPA1679')
-   p.left(36,y+3,'@IN'+t,10);p.shunt(30,y+3,'R','1M')
-   p.R(74,y,'100R')
-   p.wire((55,y),(70,y));p.right(78,y,'@THRU'+t)
-   p.wire((61,y),(61,y+10));p.label(61,y+10,'TAP_'+s+i)
+   p.follow(44,y,BUF)
+   p.left(36,y+3,f'<IN_{k}{s}=IN{t}',10);p.shunt(30,y+3,'R',v.R_ROWPD)
+   p.R(74,y,v.R_LINK)
+   p.wire((55,y),(70,y));p.right(78,y,f'>THRU_{k}{s}=THRU{t}')
+   p.wire((61,y),(61,y+10));p.label(61,y+10,f'TAP_{k}{s}')
    for a,c in enumerate('ABC'):
-    x=114+a*68;key='aux'+i+c
+    x=118+a*56;key='aux'+i+c
     if not j:p.heading(x-12,31+l*86,'BUS '+c)
-    ref=p.obj('Dual',x,y,'A10k',ref=b.mechanic.get(key),u=j+1);b.mechanic[key]=ref
-    p.left(x,y-6,'TAP_'+s+i);p.left(x,y+6,G)
-    p.right(x+7,y,'@S'+i+c+s,10)
- p.txt(16,195,'Each 10k wiper feeds its own 47k summing resistor. Buffered row audio continues onward independent of send settings.')
+    ref=p.obj('Dual',x,y,v.POT_AUDIO,ref=b.mechanic.get(key),u=j+1);b.mechanic[key]=ref
+    p.left(x,y-6,f'TAP_{k}{s}');p.left(x,y+6,G)
+    p.right(x+7,y,f'>S{k}_{c}{s}=S{i}{c}{s}',8)
+ tile_power(p,(284,64),pitch=9)
+
+# B:CV
 
 def network(p,x,y,name,plus,minus,feedback,out,cmd=None):
- p.heading(x-57,y-26 if len(minus)==4 else y-17 if y==138 else y-22,name)
- p.unit('TLV9064',x,y);p.feedback(x,y,feedback,'10p C0G')
- for a,v in enumerate([minus,plus]):
+ """Op-amp with resistor inputs. An input written (net, r, True) has a diode that conducts only when net is low."""
+ p.heading(x-57,y-32,name)
+ p.unit(CTL,x,y);p.feedback(x,y,feedback,v.C_CTL)
+ for a,inputs in enumerate([minus,plus]):
   s=2*a-1
-  if isinstance(v,str):
-   p.left(x-8,y+3*s,v)
+  if isinstance(inputs,str):
+   p.left(x-8,y+3*s,inputs)
    continue
-  for j,(net,r) in enumerate(v):
-   h=y+s*(3+j*6)
-   p.R(x-38,h,r)
-   p.left(x-42,h,net)
-   p.wire((x-34,h),(x-25,h))
+  for j,(net,r,*knee) in enumerate(inputs):
+   h=y+s*(3+j*7);X=x-46
+   p.R(X,h,r);p.left(X-4,h,net)
+   if knee:
+    p.wire((X+4,h),(X+6,h));p.obj('DR',X+10,h,v.DIODE);p.wire((X+14,h),(x-25,h))
+   else:p.wire((X+4,h),(x-25,h))
    if j:p.wire((x-25,h),(x-25,y+s*3))
   p.wire((x-25,y+s*3),(x-(8 if a else 13),y+s*3))
  if not cmd:p.right(x+12,y,out)
  else:
-  p.R(x+20,y,'100R');p.wire((x+12,y),(x+16,y));p.right(x+24,y,cmd)
+  p.R(x+20,y,v.R_LINK);p.wire((x+12,y),(x+16,y));p.right(x+24,y,cmd)
 
-def cvrow(b,i):
- p=Page(b,'Control_'+i,'Channel '+i+'    /    One-quad balance and exponential VCA commands','4 op-amps per channel (1 x TLV9064). 0 to +5 V attenuation commands: -49.5 dB hard pan, -98.9 dB VCA off (20 dB/V).')
- p.heading(15,31,'01     Balance pot & CV jacks')
- b.mechanic['bal'+i]=p.obj('Pot',31,48,'B10k')
+def control(b,i):
+ p=Page(b,'Control_'+i,'Balance and VCA control    /    One TLV9064 per channel','One sheet, six copies. The output is an attenuation command: 0 V is unity, +5 V is off.',file='Control',tile=int(i))
+ p.heading(15,31,'01     Balance knob and CV jacks')
+ b.mechanic['bal'+i]=p.obj('Pot',31,48,v.POT_BAL)
  p.left(31,42,F);p.left(31,54,G);p.right(38,48,'K')
- jack(p,99,47,'bcv'+i,'BAL '+i,'BAL',G)
- jack(p,139,47,'vca'+i,'VCA '+i,'VCA','NORM')
- p.R(150,57,'470R');p.left(146,57,F);p.right(154,57,'NORM')
- note(p,176,35,'Ideal commands (1 x TLV9064 per channel, 0 to +5 V)','PL = clip(K + 0.5 BAL - 2.5)     PR = clip(2.5 - K - 0.5 BAL)     [0..-50 dB pan]','DL = clip(5 - VCA + PL)          DR = clip(5 - VCA + PR)          [0..-99 dB VCA]','VCA is 0..+5 V (normalled +5 V = unity). BAL is -5..+5 V (normalled 0 V = centre).')
+ jack(p,72,47,'bcv'+i,'BAL','BAL',G)
+ jack(p,112,47,'vca'+i,'VCA','VCA','NORM')
+ p.R(121,59,v.R_NORM);p.left(117,59,F);p.right(125,59,'NORM')
+ # Voltages above +5 V are clamped, so a hot envelope cannot cancel the balance.
+ p.R(148,43,v.R_CLAMP);p.left(144,43,'VCA');p.wire((152,43),(166,43));p.label(166,43,'VC')
+ p.wire((158,43),(158,46));p.obj('DVD',158,50,v.DIODE);p.wire((158,54),(158,57));p.label(158,57,F)
+ note(p,190,35,'Law','GL = 10 - 2K - BAL and GR = 2K + BAL, both limited to 0 to +5 V. +5 V is full level.','Each command adds 2 dB per volt below +5 V on VCA and on GL or GR.','Below about 0.7 V the diode legs take over and close the VCA.','VCA: 0 to +5 V, unplugged = +5 V. BAL: -5 to +5 V, unplugged = centre.')
  p.line(14,66,315,66)
- network(p,92,106,'02     Left pan attenuation (PL)',[('K','100k'),('BAL','200k'),(F,'100k')],[(F,'100k')],'150k','PL')
- network(p,228,106,'03     Right pan attenuation (PR)','@VREF',[('K','100k'),('BAL','200k'),(F,'200k')],'100k','PR')
- network(p,92,168,'04     Command L (DL)',[(F,'100k'),('PL','100k')],[('VCA','100k')],'100k','DL','@CV'+i+'L')
- network(p,228,168,'05     Command R (DR)',[(F,'100k'),('PR','100k')],[('VCA','100k')],'100k','DR','@CV'+i+'R')
- p.txt(16,204,'Fit 0.1% resistors in 100k / 150k / 200k stages. All four sections share one TLV9064 quad (zero idle sections across all 6 channels).',.95)
+ network(p,92,106,'02     Left gain (GL)','@VMID',[('K',v.R_K),('BAL',v.R_BAL)],v.R_PANF,'GL')
+ network(p,212,106,'03     Right gain (GR)',[('K',v.R_K),('BAL',v.R_BAL)],[(G,v.R_K)],v.R_PANF,'GR')
+ for x,s,n in [(92,'L','04'),(212,'R','05')]:
+  g='G'+s
+  network(p,x,168,f'{n}     Command {s}','@VKNEE',[('VC',v.R_SLOPE),(g,v.R_SLOPE),('VC',v.R_KNEEV,True),(g,v.R_KNEEG,True)],v.R_CMD,'D'+s,f'>CV_{s}=CV{i}{s}')
+ p.txt(16,204,'Use 0.1% resistors in the gain stages and 1% or better for the 1M legs.',.95)
+ tile_power(p,(286,106))
 
-def hdr(p,x,y,tag,signals):
+# Common sheets
+
+def header(p,x,y,tag,signals):
  rows=len(signals);r=p.obj('IDC'+str(rows),x,y,tag)
  nets=[]
  for i,sig in enumerate(signals):
@@ -527,122 +314,117 @@ def hdr(p,x,y,tag,signals):
   p.left(x-6,h,sig);p.right(x+6,h,G);nets.extend([sig,G])
  p.b.jacks.append((r,tag,nets))
 
+def divider(p,x,y,top,bottom,net,trim=None):
+ p.R(x,y,top,True);p.R(x,y+20,bottom,True)
+ p.left(x,y-4,F);p.left(x,y+24,G);p.wire((x,y+4),(x,y+16));p.wire((x,y+10),(x+36,y+10))
+ if trim:p.shunt(x+12,y+10,'R',trim)
+ p.shunt(x+24,y+10,'C',v.C_REF);p.label(x+36,y+10,net)
+
+def ref_tie(p,x,y):
+ p.R(x,y,v.R_REFPD,True);p.left(x,y-4,'@UP_REF');p.left(x,y+4,G)
+ p.txt(x-14,y+10,'Holds UP_REF when no cable is fitted',.95)
+
 def links(b):
  mix=b.name=='B-MIX';cv=b.name=='B-CV'
- p=Page(b,'Harness','Rear links    /    Keyed voltage & differential sum ports','Use short pin-for-pin cables with pin 1 marked. Even pins return to ground. Vertical SUM/MAIN links carry impedance-balanced AGND_REF on their final odd pin.')
- pairs=[str(i)+s for i in range(1,7)for s in 'LR']
+ p=Page(b,'Harness','Rear links    /    Keyed cables between modules','Use short pin-for-pin cables with pin 1 marked. Even pins return to ground.')
  if mix:
-  hdr(p,41,73,'CV IN',['@CV'+t for t in pairs]+[G])
-  hdr(p,115,73,'ROW OUT',['@THRU'+t for t in pairs])
-  for j,t in enumerate(pairs):
+  header(p,41,73,'CV IN',['@CV'+t for t in PAIRS]+[G])
+  header(p,115,73,'ROW OUT',['@THRU'+t for t in PAIRS])
+  for j,t in enumerate(PAIRS):
    x=186+(j//6)*70;y=51+j%6*10
-   p.R(x,y,'100R');p.left(x-4,y,'@POST'+t);p.right(x+4,y,'@THRU'+t)
-  hdr(p,41,146,'MAIN UP',['@UPML','@UPMR','@UP_REF'])
-  hdr(p,115,146,'MAIN DOWN',['@DNML','@DNMR',G])
-  note(p,165,128,'12 × 12   /   Two mixers, eight send tiles, up to two control boards','ROW OUT feeds the first B:SEND in this row. Only local post-fader channels travel right.','MAIN UP receives differential (UPML/R - UP_REF) with per-receiver 100R matching (< -115 dB crosstalk).','MAIN DOWN ties pin 5 directly to local GND (zero shared-resistor crosstalk).','CV IN is dedicated to one B:CV. Leave open for standalone single-gang level and clickless mutes.')
+   p.R(x,y,v.R_LINK);p.left(x-4,y,'@POST'+t);p.right(x+4,y,'@THRU'+t)
+  header(p,41,146,'MAIN UP',['@UPML','@UPMR','@UP_REF'])
+  header(p,115,146,'MAIN DOWN',['@DNML','@DNMR',G])
+  ref_tie(p,78,146)
+  note(p,165,128,'Links','ROW OUT feeds the first B:SEND of this row. It carries the channels after level, balance and mute.','MAIN UP pin 5 senses the ground of the mixer above. MAIN DOWN pin 5 is this ground.','CV IN is for one B:CV. Leave it open to use the mixer alone.')
  elif cv:
-  hdr(p,46,74,'CV OUT',['@CV'+t for t in pairs]+[G])
-  note(p,89,43,'Local commands','Connect CV OUT directly to the adjacent B:MIX CV IN. Use one controller per group of six channels.','Each odd signal pin carries an attenuation demand. The final pair and all even pins are returns.','Use a common case supply. Check ground errors and power sequencing before testing the VCA law.')
-  p.heading(89,86,'Shared reference     /     1.667 V (5/3 V) nominal')
-  p.R(110,104,'20k',True);p.R(110,124,'10k',True)
-  p.left(110,100,F);p.left(110,128,G);p.wire((110,108),(110,120));p.wire((110,114),(146,114))
-  p.shunt(128,114,'C','1u')
-  p.label(146,114,'@VREF')
-  note(p,172,101,'Reference load','Drives only the six high-Z CMOS (+) inputs of PR stages (total load < 10 pA).','1 uF bypass keeps inter-channel AC coupling below -120 dB without needing a buffer.')
+  header(p,46,74,'CV OUT',['@CV'+t for t in PAIRS]+[G])
+  note(p,89,43,'Commands','Connect CV OUT to CV IN of the B:MIX beside it. One controller serves six channels.','Both modules must share the same case supply.')
+  p.heading(89,72,'References')
+  divider(p,110,88,v.R_MIDT,v.R_MIDB,'@VMID')
+  divider(p,206,88,v.R_KNT,v.R_KNB,'@VKNEE',v.R_KNTRIM)
+  note(p,89,136,'Loading','Both dividers drive op-amp inputs only, so they need no buffer.','The 1M trims VKNEE slightly low. The commands then rest firmly at 0 V at full level.')
  else:
-  hdr(p,41,73,'ROW IN',['@IN'+t for t in pairs])
-  hdr(p,115,73,'ROW OUT',['@THRU'+t for t in pairs])
-  hdr(p,41,149,'SUM UP',['@UP'+c+a for c in 'ABC' for a in 'LR']+['@UP_REF'])
-  hdr(p,115,149,'SUM DOWN',['@DN'+c+a for c in 'ABC' for a in 'LR']+[G])
-  note(p,168,51,'Across the rack','Patch B:MIX ROW OUT to B:SEND ROW IN. Continue right from each ROW OUT.','The OPA1679 pass-through is buffered ahead of all send pots. Terminate by leaving ROW OUT open.','One bank contributes three stereo destinations. Four banks address sends A through L.')
-  note(p,168,130,'Down the rack','From the tile directly above, connect SUM DOWN to this SUM UP. Keep banks aligned.','Pin 13 ties directly to upstream GND; each receiver has its own 100R matching resistor (< -115 dB crosstalk).','An unconnected ROW IN contributes silence. UP can still pass to the front outputs.')
+  header(p,41,73,'ROW IN',['@IN'+t for t in PAIRS])
+  header(p,115,73,'ROW OUT',['@THRU'+t for t in PAIRS])
+  header(p,41,149,'SUM UP',['@UP'+c+a for c in 'ABC' for a in 'LR']+['@UP_REF'])
+  header(p,115,149,'SUM DOWN',['@DN'+c+a for c in 'ABC' for a in 'LR']+[G])
+  ref_tie(p,78,149)
+  note(p,168,51,'Across the rack','Patch B:MIX ROW OUT to ROW IN. Continue right from each ROW OUT.','One bank adds three stereo destinations. Four banks give sends A to L.')
+  note(p,168,130,'Down the rack','Connect SUM DOWN of the tile above to this SUM UP. Keep banks aligned.','SUM UP pin 13 senses the ground of the tile above. SUM DOWN pin 13 is this ground.','An open ROW IN adds silence. UP still reaches the front outputs.')
  p.line(14,179,315,179)
- note(p,16,184,'Cable orientation','IDC numbering is by pin, independent of panel orientation. Do not join outputs. Power off before changing internal cables.','Allow for the height and bend radius of each keyed header. Verify rear connector clearance in layout.')
+ note(p,16,184,'Cables','Never join two outputs. Power off before changing an internal cable.','Check the height and bend radius of each keyed header during layout.')
 
-def power(b):
+def supply(b):
  cv=b.name=='B-CV'
- p=Page(b,'Supply','Power entry    /    MOSFET polarity protection, ferrite + electrolytic bulk','SI2307CDS (P-FET) and SI2304DDS (N-FET) give <25 mV drop reverse protection (+/-20 V Vgs). Ferrites + 47 uF electrolytics damp SMPS hash.')
- p.heading(16,33,'01     Eurorack 2 × 5 & MOSFET protection')
+ p=Page(b,'Supply','Power entry    /    Polarity protection, filtering and +5 V','Series MOSFETs block reversed power. Ferrites and electrolytics keep supply hash out.')
+ p.heading(16,33,'01     Eurorack power and MOSFET protection')
  r=p.obj('IDC5',32,61,'POWER')
- for i,v in enumerate([None if cv else 'RAW_N',G,G,G,'RAW_P']):
-  p.left(26,53+i*4,v);p.right(38,53+i*4,v)
+ for i,net in enumerate([None if cv else 'RAW_N',G,G,G,'RAW_P']):
+  p.left(26,53+i*4,net);p.right(38,53+i*4,net)
  b.jacks.append((r,'POWER',[None if cv else 'RAW_N']*2+[G]*6+['RAW_P']*2))
- # Positive rail: RAW_P -> SI2307CDS (3=D, 2=S, 1=G=GND) -> FB -> +12A + 47u Elec + 10u + 100n
- p.obj('SI2307CDS',64,46)
- p.left(58,46,'RAW_P');p.wire((64,51),(64,55));p.label(64,55,G)
- p.wire((70,46),(76,46));p.passive('FB',80,46,'600R@100MHz')
- p.wire((84,46),(146,46));p.label(146,46,V)
- p.shunt(98,46,'CP','47u/25V Elec',dist=9)
- p.shunt(116,46,'C','10u/25V',dist=9,fp='Capacitor_SMD:C_1210_3225Metric')
- p.shunt(132,46,'C','100n',dist=9)
- p.obj('Feed',88,46)
- if not cv:
-  # Negative rail: RAW_N -> SI2304DDS (3=D, 2=S, 1=G=GND) -> FB -> -12A + 47u Elec (pin 2 to -12A, pin 1 to GND!) + 10u + 100n
-  p.obj('SI2304DDS',64,84)
-  p.left(58,84,'RAW_N');p.wire((64,89),(64,93));p.label(64,93,G)
-  p.wire((70,84),(76,84));p.passive('FB',80,84,'600R@100MHz')
-  p.wire((84,84),(146,84));p.label(146,84,M)
-  # Polarized electrolytic oriented with (-) pin 2 on -12A and (+) pin 1 on GND!
-  p.wire((98,84),(98,89));p.obj('CPVN',98,93,'47u/25V Elec');p.wire((98,97),(98,100));p.label(98,100,G)
-  p.shunt(116,84,'C','10u/25V',dist=9,fp='Capacitor_SMD:C_1210_3225Metric')
-  p.shunt(132,84,'C','100n',dist=9)
-  p.obj('Feed',88,84)
+ for y,q,raw,rail in [(46,'SI2307CDS','RAW_P',V)]+([] if cv else [(84,'SI2304DDS','RAW_N',M)]):
+  p.obj(q,64,y);p.left(58,y,raw);p.wire((64,y+5),(64,y+9));p.label(64,y+9,G)
+  p.wire((70,y),(76,y));p.passive('FB',80,y,v.FERRITE)
+  p.wire((84,y),(146,y));p.label(146,y,rail)
+  if rail==V:p.shunt(98,y,'CP',v.C_ELEC,dist=9)
+  else:  # + to ground, - to -12 V
+   p.wire((98,y),(98,y+5));p.obj('CPVN',98,y+9,v.C_ELEC);p.wire((98,y+13),(98,y+16));p.label(98,y+16,G)
+  p.shunt(116,y,'C',v.C_BULK,dist=9,fp=C1210)
+  p.shunt(132,y,'C',v.C_BYP,dist=9)
+  p.obj('Feed',88,y)
  p.obj('Feed',30,89);p.left(30,89,G)
- p.heading(160,33,'02     Local regulated rail')
+ p.heading(160,33,'02     Local +5 V')
  p.obj('L78M05',211,52,'L78M05CDT');p.wire((176,52),(202,52));p.label(176,52,V,-1)
  p.wire((220,52),(252,52));p.label(252,52,F);p.right(211,60,G)
- for a,val in [(183,'1u'),(195,'100n'),(230,'100n'),(243,'1u')]:p.shunt(a,52,'C',val)
- p.R(274,59,'470R',True);p.left(274,55,F);p.left(274,63,G)
- p.txt(261,71,'5 V minimum load (~10.6 mA)')
- note(p,163,85,'Layout check','Verify -12A electrolytic polarity (+ to GND, - to -12A). Allow copper for L78M05 dissipation.','Keep LED and headphone returns separated from summing and SSI2164 ground nodes.' if b.name=='B-MIX' else 'Route shared ground with low impedance. Keep local 5 V loops compact.')
- if cv:note(p,16,103,'Single positive feed','The negative supply pins are intentionally open. Derive all commands locally.')
- p.line(14,117,315,117)
- note(p,16,125,'03     Unused amplifier sections','Dual-rail followers idle at ground. Single-rail followers idle near mid-supply.')
- idle=[]
- for k,r,count in b.packages:
-  idle.extend([k]*(len(DB[k]['units'])-1-count))
- if 'TLV9064' in idle and not cv:
-  p.R(41,152,'10k',True);p.R(41,169,'10k',True);p.left(41,148,F);p.left(41,173,G)
-  p.wire((41,156),(41,165));p.right(41,160,'HALF')
- for a,k in enumerate(idle):
-  assert k in ['TLV9064','OPA1679','OPA1688']
-  p.follow(87+a%5*49,158+a//5*32,k,src=('@MID' if cv else 'HALF') if k=='TLV9064' else G)
- if not idle:p.txt(16,146,'Every signal section is in use.')
- for idx in range(0,len(b.packages),30):
-  p=Page(b,'Bypass_'+str(1+idx//30),'Supply pins & local bypass    /    Group '+str(1+idx//30),'Place 100 nF at each rail pin pair. SSI2164 pin 1 (AB) is left open for Class AB (~100 dB 6-channel bus SNR).')
-  for a,(k,r,count) in enumerate(b.packages[idx:idx+30]):
-   assert count==len(DB[k]['units'])-1
-   x=31+(a%5)*60;y=40+(a//5)*28
-   single=k in ['TLV9064','74HC14','TLV1702']
-   pp,mm=(F,G) if single else (V,M)
-   p.obj(k,x,y,ref=r,u=count+1,rp=(0,-8),vp=(0,-6.4))
-   p.left(x-7,y-3,pp);p.left(x-7,y+3,mm)
-   if k.startswith('SSI'):
-    p.right(x+7,y-3,G,2)
-    p.nc(x+7,y+3)
-   for e,s in enumerate([pp]if single else [pp,mm]):
-    X=x+19+12*e
-    p.C(X,y,'100n',True,rp=(2,-1),vp=(2,1))
-    p.wire((X,y-4),(X,y-7));p.label(X,y-7,s)
-    p.wire((X,y+4),(X,y+7));p.label(X,y+7,G)
+ for a,val in [(183,v.C_REG),(195,v.C_BYP),(230,v.C_BYP),(243,v.C_REG)]:p.shunt(a,52,'C',val)
+ p.R(274,59,v.R_PRELOAD,True);p.left(274,55,F);p.left(274,63,G)
+ p.txt(261,71,'Minimum load')
+ note(p,163,85,'Layout','Check the -12 V electrolytic: + to ground, - to -12 V. Give the regulator copper.','Keep LED and headphone returns away from the summing and SSI2164 grounds.' if b.name=='B-MIX' else 'Keep the +5 V loops short.')
+ if cv:note(p,16,103,'Single supply','The -12 V pins are open on purpose.')
+ assert all(c['used']==len(DB[c['kind']]['units'])-1 for c in b.packages),'every chip section must be used or parked'
+ chips=[c for c in b.packages if c['tile'] is None]
+ if not chips:return
+ p=Page(b,'Bypass','Supply pins and bypass    /    Chips shared between sheets','Place each 100 nF at its rail pin. Chips that belong to one channel or bank have theirs on that sheet.')
+ for a,c in enumerate(chips):chip_power(p,31+(a%5)*60,44+(a//5)*30,c)
 
-def build():
- for name,title,notes in [('B-MIX','Six-channel stereo mixer    /    A2.4    •    10 HP',('Pure OPA1679 + SSI2164 Class AB (20k, ~100 dB SNR) + TLV9064 G=2 CV summers + single-gang B10k channel pots.','Differential MAIN UP (20k, per-receiver 100R + 10p C0G). Simple dual A10k -> OPA1688 SOIC-8 -> 22R headphones. No TMUX/relay.')),
- ('B-SEND','Stereo send matrix    /    6 × 3    •    14 HP',('Pure OPA1679 row buffers and 47k differential SUM UP receivers (per-receiver 100R + 10p C0G matching). 470R 0.5W outputs.','Move right for more destinations. Move down for more inputs. Pin 13 ties straight to upstream GND.')),
- ('B-CV','Six-channel balance and VCA controller    /    8 HP',('Lean 1-quad-per-channel TLV9064 architecture (6 ICs total): -50 dB hard pan, -99 dB exponential VCA, 10p C0G compensated.','VCA is nominally 0 to +5 V with +5 V normal. BAL is nominally −5 to +5 V with ground normal.'))]:
-  b=Board(name,title)
-  if name=='B-MIX':
-   for i in '123456':mixrow(b,i)
-   mixmeters(b);summer(b,'M');phones(b);indicators(b)
-  if name=='B-SEND':
-   for j in [1,3,5]:sendrows(b,j)
-   for c in 'ABC':summer(b,c)
-   indicators(b)
-  if name=='B-CV':
-   for i in '123456':cvrow(b,i)
-  links(b);power(b)
-  note(b.root,16,195 if name=='B-MIX' else 177,'LINKING     /     '+name,*notes)
-  b.root.txt(16,213 if name=='B-MIX' else 195,'A2.4    •    Lean factorized architecture. All OPA1679 and TLV9064 gain stages C0G-compensated (>=75 deg PM).',1.1)
-  b.save()
-  (TMP/(b.name+'-hdr.json')).write_text(json.dumps(b.jacks))
-if __name__=='__main__':build()
+INFO='Open a child sheet in KiCad. Channels, banks and sends are shared sheets: edit one copy and all copies change.'
+
+def index(b,rows,notes):
+ """Index sheet: rows of (y, column pitch, box width, pages)."""
+ for y,pitch,w,pages in rows:
+  for n,c in enumerate(pages):b.root.sheet(c,16+(18 if c.io else 0)+n*pitch,y,w)
+ note(b.root,16,190,b.name.replace('-',':')+'    '+v.REV,*notes)
+
+def build(dest):
+ dest.mkdir(parents=True,exist_ok=False)
+ meta={}
+ b=Board('B-MIX','Six-channel stereo mixer    /    10 HP',INFO)
+ for i in '123456':channel(b,i)
+ summer(b,'M');headphones(b);indicators(b);links(b);supply(b)
+ q=b.pages[1:]
+ index(b,[(40,104,56,q[:3]),(72,104,56,q[3:6]),(108,155,130,q[6:8]),(130,155,130,q[8:10]),(152,155,130,q[10:])],
+  ('Class AB SSI2164 VCAs between OPA1679 stages. TLV9064 for control. No master level pot.','Everything a channel needs is on its own sheet, so its board layout can be repeated six times.'))
+ b.save(dest,meta)
+ b=Board('B-SEND','Stereo send matrix, 6 x 3    /    14 HP',INFO)
+ for j in (1,3,5):sends(b,j)
+ for c in 'ABC':summer(b,c)
+ indicators(b);links(b);supply(b)
+ q=b.pages[1:]
+ index(b,[(36,104,56,q[:3]),(100,104,56,q[3:6]),(166,76,70,q[6:])],
+  ('Move right for more destinations. Move down for more inputs.',))
+ b.save(dest,meta)
+ b=Board('B-CV','Six-channel balance and VCA controller    /    8 HP',INFO)
+ for i in '123456':control(b,i)
+ links(b);supply(b)
+ q=b.pages[1:]
+ index(b,[(40,104,56,q[:3]),(72,104,56,q[3:6]),(108,155,130,q[6:])],
+  ('Connects to the B:MIX beside it. One TLV9064 per channel.',))
+ b.save(dest,meta)
+ return meta
+
+if __name__=='__main__':
+ if len(sys.argv)!=2:raise SystemExit('Usage: python3 generate_kicad.py NEW_DIRECTORY')
+ dest=Path(sys.argv[1]).resolve()
+ meta=build(dest)
+ (dest/'baseline.json').write_text(json.dumps(meta))

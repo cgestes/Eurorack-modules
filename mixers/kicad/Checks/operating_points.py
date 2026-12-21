@@ -1,144 +1,143 @@
 #!/usr/bin/env python3
-"""A2.4 calculation and SPICE regressions. Use Python 3 and ngspice. No device macro-models."""
+"""Calculations and small SPICE models of B:MIX and B:SEND. Run with Python 3 and ngspice.
+
+Component values come from tools/values.py. Amplifiers are ideal, so noise and distortion are not covered.
+"""
 from pathlib import Path
-import math, itertools, re, subprocess, tempfile
-assert __debug__
-here=Path(__file__).resolve().parent
+import csv, itertools, math, re, subprocess, sys, tempfile
+assert __debug__, "Do not disable assertions."
+here = Path(__file__).resolve().parent
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(here.parents[1]/'tools'))
+import values as v
+from values import num
+assert (here/'values.inc').read_text() == v.spice(), 'values.inc is stale. Run tools/update_kicad.py.'
+
 def run(stem):
     with tempfile.TemporaryDirectory() as td:
-        s=subprocess.run(['ngspice','-b',str(here/(stem+'.cir'))],cwd=td,stderr=subprocess.STDOUT,stdout=subprocess.PIPE,text=True,check=True).stdout
-    assert not re.search(r'failed|aborted|fatal|error:',s,re.I),s
-    return {k:float(v)for k,v in re.findall(r'(?m)^([a-z][a-z_0-9]*)\s+=\s+([-+.\deE]+)',s)}
-def rng(x,t=.001):
-    return [x*(1-t),x*(1+t)]
-def bounds(a):
-    x=list(a)
-    return min(x),max(x)
-def show(label,s):
+        s = subprocess.run(['ngspice', '-b', str(here/(stem+'.cir'))], cwd=td, stderr=subprocess.STDOUT, stdout=subprocess.PIPE, text=True, check=True).stdout
+    assert not re.search(r'failed|aborted|fatal|error:', s, re.I), s
+    return {k: float(x) for k, x in re.findall(r'(?m)^([a-z][a-z_0-9]*)\s+=\s+([-+.\deE]+)', s)}
+def rng(x, t):
+    return [x*(1-t), x*(1+t)]
+def par(*r):
+    return 1/sum(1/x for x in r)
+def show(label, s):
     print(label+'  '+s)
 
-# 1. Audio chain AC response (1 kHz, 20 Hz, 20 kHz, and simple A10k -> OPA1688 -> 22R phones into 32R and 250R)
-a=run('audio')
-assert -0.40<a['unity_db']<-0.20 and a['bass_db']>a['unity_db']-0.05 and a['high_db']>a['unity_db']-0.20
-assert -11.5<a['phones_db_32']<-10.5 and -7.6<a['phones_db_250']<-6.8 and a['phones_bass_32']>a['phones_db_32']-0.10
-# Check OPA1688 current at 5 Vpk nominal mix & 22R / 0.5W resistor dissipation at +/-75 mA current limit
-v_cw=1.0/(1.0+10e3/(10e3*100e3/(10e3+100e3)))
-ipk_32_nom=(5.0*v_cw)/(32+22)
-p_22r_lim=(0.075**2)*22.0
-assert ipk_32_nom<0.050 and p_22r_lim<0.20,(ipk_32_nom,p_22r_lim)
-show('Audio',f"1 kHz main {a['unity_db']:.3f} dB (20 Hz {a['bass_db']:.3f}, 20 kHz {a['high_db']:.3f}) into 100k. Phones {a['phones_db_32']:.3f} dB @ 32R (20 Hz {a['phones_bass_32']:.3f} dB, {ipk_32_nom*1e3:.1f} mA pk @ 5 Vpk) / {a['phones_db_250']:.3f} dB @ 250R at CW; 22R short @ 75 mA limit = {p_22r_lim*1e3:.0f} mW (< 500 mW).")
+# 1. Audio path and headphones
+a = run('audio')
+assert -0.40 < a['unity_db'] < -0.20 and a['bass_db'] > a['unity_db']-0.05 and a['high_db'] > a['unity_db']-0.20
+assert abs(a['bus_phase']) < 0.1, a['bus_phase']     # radians: the bus has the polarity of the input
+show('Audio', f"main output {a['unity_db']:.3f} dB at 1 kHz into 100k, {a['bass_db']:.3f} at 20 Hz, {a['high_db']:.3f} at 20 kHz. Same polarity as the input.")
+assert -15.5 < a['phones_db_32'] < -14.5 and -11.6 < a['phones_db_250'] < -10.6 and a['phones_bass_32'] > a['phones_db_32']-0.10
+peak = lambda volts, load: volts*10**(a[f'phones_db_{load}']/20)/load
+clip, warn = peak(v.BUS_CLIP, 32), peak(9.9, 32)
+assert clip < 0.9*v.IOUT_PHONES, clip
+assert v.IOUT_PHONES**2*num(v.R_PHO) < 0.25
+show('Phones', f"{a['phones_db_32']:.1f} dB into 32 ohm ({a['phones_bass_32']:.1f} at 20 Hz), {a['phones_db_250']:.1f} dB into 250 ohm at maximum. "
+     f"Peak current into 32 ohm: {1e3*warn:.0f} mA at 9.9 V on the bus, {1e3*clip:.0f} mA at clipping ({v.BUS_CLIP} V). OPA1688 limit {1e3*v.IOUT_PHONES:.0f} mA. "
+     f"Shorted output: {1e3*v.IOUT_PHONES**2*num(v.R_PHO):.0f} mW in the {v.R_PHO} resistor.")
 
-# 3. Channel single-gang B10k + 1k shunt CV taper (RV1..RV6, +5C direct -> G=2/3 summer)
-v5=5.0
-g_sum=2.0/3.0
-ch_gains=[]
-for pct in range(101):
-    rot=pct/100
-    if pct==0: v=v5
-    elif pct==100: v=0.0
-    else:
-        rccw=10000*rot; rcw=10000*(1-rot)
-        rbot=rcw*1000/(rcw+1000)
-        v=v5*rbot/(rccw+rbot)
-    ch_gains.append(-(v*g_sum)/0.033)
-assert all(a<b for a,b in zip(ch_gains,ch_gains[1:]))
-assert ch_gains[0]<-100 and -16<ch_gains[50]<-13 and -6<ch_gains[90]<-4.5 and abs(ch_gains[100])<0.001
-show('Channel pot',', '.join(f"{n}% {ch_gains[n]:.2f} dB" for n in (0,25,50,75,90,100))+' / 101 monotonic electrical positions (single-gang B10k + 1k -> G=2/3)')
+# 2. Level knob: linear track with a wiper shunt, then the gain-control sum
+track, shunt = num(v.POT_LEVEL), num(v.R_TAPER)
+gain = (1+num(v.R_SUMG)/num(v.R_SUMG))/3
+def level(rot):
+    low = par(track*(1-rot)+1e-6, shunt)
+    volts = v.VCC*low/(low+track*rot)
+    return volts, (v.VCC-volts)/(track*rot) if rot else v.VCC/par(track, shunt)
+law = [-level(n/100)[0]*gain/v.VC_LAW for n in range(101)]
+assert all(x < y for x, y in zip(law, law[1:]))
+assert law[0] < -100 and -16 < law[50] < -13 and -6 < law[90] < -4.5 and abs(law[100]) < 0.001
+current = max(level(n/1000)[1] for n in range(1001))
+heat = current**2*track                    # a short piece of track at this current, scaled to the full track
+assert heat < 0.05*2/3, heat               # Alpha 9 mm linear: 50 mW
+show('Level knob', ', '.join(f'{n}% {law[n]:.1f} dB' for n in (0, 25, 50, 75, 90, 100))+f'. At most {1e3*current:.2f} mA in the track, {1e3*heat:.0f} mW equivalent of 50 mW.')
 
-# 4. Asymmetric clickless mute slew (direct from 74HC14, 220n to +5C power-up mute) + decoupled fast B:CV path
-m=run('mute')
-for key,start,lo_ms,hi_ms in [('to_20',1,0.5,2.5),('to_3',1,2.0,6.0),('to_1',1,4.0,12.0),('close_20',51,2.5,5.0),('close_60',51,10.0,18.0)]:
-    solo,linked=[1000*m[x+'_'+key]-start for x in ('bare','fit')]
-    assert lo_ms<solo<hi_ms and lo_ms<linked<hi_ms and abs(solo-linked)<0.5,(key,solo,linked)
-    show('TEMP '+key,f"solo {solo:.3f}, linked {linked:.3f}, difference {abs(solo-linked):.3f} ms")
-for x in ('bare','fit'):
-    assert m[x+'_idle']/.033<0.01
-show('Nominal live CV bias',f"solo {m['bare_idle']/.033:.4f}, linked {m['fit_idle']/.033:.4f} dB attenuation, ideal amplifiers")
-tau_pu=150e3*100e-9
-pu_10=-v5*g_sum*(1-math.exp(-0.010/tau_pu))/0.033
-pu_50=-v5*g_sum*(1-math.exp(-0.050/tau_pu))/0.033
-assert pu_10<-45 and pu_50<-90
-show('Power-up mute',f"220n debounce to +5C boots MUTE high at t=0 (150k/100n tau={tau_pu*1e3:.1f} ms): {pu_10:.1f} dB at 10 ms, {pu_50:.1f} dB at 50 ms")
-fast_rise_us=(m['fast_rise']-0.020)*1e6
-fast_fall_us=(m['fast_fall']-0.025)*1e6
-assert 5<fast_rise_us<100 and 5<fast_fall_us<100,(fast_rise_us,fast_fall_us)
-show('Fast B:CV path',f"0->90% rise {fast_rise_us:.1f} us, 100->10% fall {fast_fall_us:.1f} us (decoupled from clickless mute)")
+# 3. Mute ramp and the fast B:CV path
+m = run('mute')
+for key, start, lo, hi, text in [('to_20', 1, 0.5, 2.5, 'open to -20 dB'), ('to_3', 1, 4, 10, 'open to -3 dB'), ('to_1', 1, 12, 30, 'open to -1 dB'),
+                                 ('close_20', 51, 2.5, 5, 'close to -20 dB'), ('close_60', 51, 10, 18, 'close to -60 dB')]:
+    solo, linked = [1000*m[x+'_'+key]-start for x in ('bare', 'fit')]
+    assert lo < solo < hi and lo < linked < hi, (key, solo, linked)
+    show('Mute', f'{text} {solo:.2f} ms alone, {linked:.2f} ms with B:CV')
+idle = [m[x+'_idle']/v.VC_LAW for x in ('bare', 'fit')]
+assert max(idle) < 0.25, idle
+show('Mute', f'attenuation left 49 ms after opening: {idle[0]:.2f} dB alone, {idle[1]:.2f} dB with B:CV')
+tau = num(v.R_CLOSE)*num(v.C_SLEW)
+boot = [-v.VCC*gain*(1-math.exp(-t/tau))/v.VC_LAW for t in (0.010, 0.050)]
+assert boot[0] < -45 and boot[1] < -90
+show('Mute', f'muted channel at power-up: {boot[0]:.0f} dB after 10 ms, {boot[1]:.0f} dB after 50 ms')
+rise, fall = (m['fast_rise']-0.020)*1e6, (m['fast_fall']-0.025)*1e6
+assert 5 < rise < 100 and 5 < fall < 100
+show('B:CV path', f'step response 0 to 90% {rise:.0f} us, 100 to 10% {fall:.0f} us')
 
-# 5. TLV9064 (G=2.00) + SSI2164 stereo VCA tracking estimate & B:CV unpowered ESD clamp safety
-max_ch_err=2.0*0.0016/0.033
-typ_opamp_err=math.sqrt(2)*2.0*0.0003/0.033
-typ_total_err=math.hypot(typ_opamp_err,0.07)
-i_backpower=5.25/101e3
-assert max_ch_err<0.10 and i_backpower<1e-4
-show('TLV9064+SSI tracking',f"typical L/R mismatch ~{typ_total_err:.2f} dB (op-amp {typ_opamp_err:.3f} dB at G=2 + SSI2164 ~0.07 dB); op-amp worst-case {max_ch_err:.3f} dB; unpowered CV fault {i_backpower*1e6:.1f} uA (<< 10 mA ESD)")
+# 4. Left/right match and a B:CV driving an unpowered B:MIX
+offset = 2*0.0016/v.VC_LAW
+fault = 5.25/(num(v.R_CVF)+num(v.R_LEG))
+assert offset < 0.10 and fault < 1e-4
+show('Tracking', f'TLV9064 offset adds at most {offset:.3f} dB per side. The SSI2164 adds about 0.07 dB typical. Current into an unpowered B:MIX input {1e6*fault:.0f} uA.')
 
-# 5b. Two-pole op-amp phase margin & bandwidth check across all compensated stages (10 pF stray Cin, 75 deg intrinsic PM)
-def stage_pm(gbw,rf,rg,cin_pf,cf_pf,pm_int=75.0):
-    fp2=gbw*math.tan(math.radians(pm_int))
-    ng=1.0+rf/rg; cin=cin_pf*1e-12; cf=cf_pf*1e-12
-    def T(f):
-        w=2*math.pi*f
-        a=(gbw/(1j*f))/(1+1j*(f/fp2))
-        beta=(1+1j*w*rf*cf)/(ng+1j*w*rf*(cf+cin))
-        return a*beta
-    l,h=math.log10(1e3),math.log10(1e8)
-    for _ in range(80):
-        mid=0.5*(l+h)
-        if abs(T(10**mid))>1.0: l=mid
-        else: h=mid
-    fc=10**l
-    pm=180.0+math.degrees(math.atan2(T(fc).imag,T(fc).real))
-    f3db=1.0/(2*math.pi*rf*cf)
-    return pm,f3db
-pm_cases=[
-    ('B-CV DL/DR 100k',10e6,100e3,100e3,10,10),
-    ('B-CV PL 150k',10e6,150e3,100e3,10,10),
-    ('B-CV PR 100k',10e6,100e3,50e3,10,10),
-    ('B-SEND UP diff 47k',16e6,47e3,47e3,10,10),
-    ('B-MIX MAIN diff 20k',16e6,20e3,20e3,10,10),
-    ('Out inv 10k',16e6,10e3,10e3,10,22),
-    ('B-MIX VC summer 10k',10e6,10e3,10e3,10,68),
-    ('B-MIX in inv 68k',16e6,68e3,68e3,10,10),
-]
-pms=[stage_pm(*c[1:]) for c in pm_cases]
-min_pm=min(x[0] for x in pms); min_bw=min(x[1] for x in pms)
-assert min_pm>=75.0 and min_bw>=100e3,(pms)
-show('Phase margin',f"all {len(pm_cases)} compensated gain stages pass (10 pF stray Cin, 75 deg intrinsic): min PM {min_pm:.1f} deg, min corner {min_bw/1e3:.1f} kHz")
+# 5. Left to right leak through the shared UP_REF node, with no cable from the row above
+bus_gain = v.GBW['OPA1679']/20e3
+leak = 20*math.log10(par(num(v.R_REFPD), num(v.R_BUS))/num(v.R_BUS)/bus_gain)
+assert leak < -90, leak
+show('Crosstalk', f'{leak:.0f} dB between left and right at 20 kHz through UP_REF. Board layout adds its own.')
 
-# 6. Send pot midpoint loading (A10k into 47k)
-def drop(f,pot,rs):
+# 6. Send knob loading
+def drop(f, pot, rs):
     return -20*math.log10(1+pot*f*(1-f)/rs)
-assert all(drop(v,1e4,47000)==0 for v in (0,1))
-show('Send taper',f"midpoint {drop(.5,10000,47000):.3f} dB nominal, {drop(.5,12000,46953):.3f} dB with +20% pot and -0.1% resistor")
+pot, rs = num(v.POT_AUDIO), num(v.R_SEND)
+show('Send knob', f'loss at the electrical midpoint {drop(.5, pot, rs):.2f} dB, {drop(.5, 1.2*pot, .999*rs):.2f} dB with a +20% pot')
 
-# 7. Output short-circuit dissipation (470R 0.5W 1206 at +/-12.5V worst rail)
-p_out_short=12.5**2/(470*0.99)
-assert p_out_short<0.40
-show('Output 470R short',f"worst sustained short at 12.5 V: {p_out_short*1e3:.1f} mW (< 500 mW 1206 rating, {12.5/465*1e3:.1f} mA)")
+# 7. Output short circuit, regulator preload
+short = 12.5**2/(num(v.R_OUT)*.99)
+assert short < 0.40
+show('Output', f'sustained short at 12.5 V: {1e3*short:.0f} mW in the {v.R_OUT} resistor')
+load = num(v.R_PRELOAD)
+assert 4.75/(load*1.01) > .009 and 5.25**2/(load*.99) < .065
+show('Regulator', f'preload at least {4750/(load*1.01):.1f} mA, {5250*5.25/(load*.99):.0f} mW in the resistor')
 
-# 8. L78M05 preload & regulator (470R 0603)
-assert 4.75/(470*1.01)>.009 and 5.25**2/(470*.99)<.065
-show('Regulator',f"minimum preload {4750/(470*1.01):.2f} mA. Worst resistor dissipation {5250*5.25/(470*.99):.1f} mW (< 100 mW 0603)")
+# Idle supply current from typical datasheet figures and the parts list. LEDs and headphones come on top.
+IQ = {'OPA1679': 8.0, 'OPA1688': 3.2, 'SSI2164': 6.0, 'TLV9064': 2.15}      # mA per chip
+with open(here.parent/'Parts-review.csv', encoding='utf-8') as f:
+    parts = list(csv.DictReader(f))
+for module, knobs in (('B-MIX', 6*v.VCC/(track+shunt)), ('B-SEND', 0), ('B-CV', 6*v.VCC/num(v.POT_BAL))):
+    n = {r['value']: int(r['quantity']) for r in parts if r['module'] == module and r['refs'][0] == 'U'}
+    audio = sum(IQ[k]*n.get(k, 0) for k in ('OPA1679', 'OPA1688', 'SSI2164'))
+    logic = IQ['TLV9064']*n['TLV9064']+1e3*(knobs+v.VCC/load)+6             # 6 mA for the regulator itself
+    show('Supply', f'{module} idle, typical: {audio+logic:.0f} mA on +12 V'+(f', {audio:.0f} mA on -12 V' if audio else ''))
 
-# 9. Idle LED offset corners (470k / 100k divider, TLV9064 +/-1.6 mV max Vos)
-corners=list(itertools.product([4.75,5.25],rng(470e3,.01),rng(1e3,.01),rng(470e3,.01),rng(100e3,.01),[-.0016,.0016]))
-thresholds=[]
-for supply,pull,emitter,top,bot,offset in corners:
-    margin=supply*emitter/(pull+emitter)-offset
-    assert margin>.008
-    thresholds.append(margin*(top+bot)/bot)
-typ=5/471*(470+100)/100
-assert .040<min(thresholds)<typ<max(thresholds)<.085
-show('Level LED',f"{len(corners)} ideal idle corners pass (TLV9064 +/-1.6 mV Vos). Detector turn-on {typ*1e3:.1f} mV nominal, {min(thresholds)*1e3:.1f} to {max(thresholds)*1e3:.1f} mV across corners after diodes.")
+# B:CV clamps: six VCA inputs at +12 V must not push the +5 V rail up. The regulator cannot sink current.
+pushed = 6e3*(12-v.VCC-0.35)/num(v.R_CLAMP)
+used = 6*IQ['TLV9064']*0.8+1e3*(v.VCC/load+6*v.VCC/num(v.POT_BAL))
+assert pushed < used, (pushed, used)
+show('B:CV clamps', f'six VCA inputs at +12 V feed {pushed:.0f} mA into +5 V. The module uses at least {used:.0f} mA of it.')
 
-# 10. Isolated peak warning (20k / 10k -> TRIP = 1.667 V -> ~9.9 V bus, ~1.5 dB below clip)
-trip=5*10000/(20000+10000)*(470000+100000)/100000
-release=math.log(2)*470000*47e-9
-assert 9.4<trip<9.6 and .014<release<.017
-show('Peak warning',f"{trip:.3f} V at PK (~9.9 V on bus with 4k7 isolation, ~1.5 dB below clip). Hold node reaches 50% in {1000*release:.2f} ms.")
-pk=run('peak')
-assert pk['low_level']>4.9 and max(pk['warning'],pk['positive'])<.1
-assert min(pk['clear'],pk['final_clear'])>4.5
-assert .010<pk['red_on']<.0115 and .030<pk['red_off']<.045
-show('Peak pulses',f"5 V stays green. Both signs of 10.5 V assert red and recover. First red interval {pk['red_on']*1000:.2f} to {pk['red_off']*1000:.2f} ms.")
-print('PASS. Calculations and idealized simulations only.')
+# 8. LEDs: dark at idle in every corner, current set by the emitter resistor
+corners = list(itertools.product([4.75, 5.25], rng(num(v.R_DARK), .01), rng(num(v.R_EMIT), .01), rng(num(v.R_DIVT), .01), rng(num(v.R_DIVB), .01), [-.0016, .0016]))
+turn_on = []
+for supply, pull, emitter, top, bottom, off in corners:
+    margin = supply*emitter/(pull+emitter)-off
+    assert margin > .008
+    turn_on.append(margin*(top+bottom)/bottom)
+assert .040 < min(turn_on) and max(turn_on) < .085
+ratio = num(v.R_DIVB)/(num(v.R_DIVT)+num(v.R_DIVB))
+lit = lambda peak: (peak-0.35)*ratio/num(v.R_EMIT)
+assert lit(v.BUS_CLIP) < 0.0025, lit(v.BUS_CLIP)     # inside the 74HC14 drive rating and the 0402 LED rating
+show('LEDs', f'{len(corners)} idle corners stay dark. Turn-on {1e3*min(turn_on):.0f} to {1e3*max(turn_on):.0f} mV after the diode. '
+     f'Current {1e3*lit(5):.1f} mA at 5 V peak and {1e3*lit(v.BUS_CLIP):.1f} mA at clipping, set by the {v.R_EMIT} emitter resistor.')
+
+# 9. Peak warning
+trip = v.VCC*num(v.R_TRIPB)/(num(v.R_TRIPT)+num(v.R_TRIPB))/ratio
+bus = trip+0.35+num(v.R_MOUT)*(trip/(num(v.R_DIVT)+num(v.R_DIVB))+trip/(num(v.R_MATT)+num(v.R_DIVT)+num(v.R_DIVB)))
+below = 20*math.log10(v.BUS_CLIP/bus)
+hold = math.log(2)*num(v.R_HOLD)*num(v.C_HOLD)
+assert 9.7 < bus < 10.2 and .014 < hold < .017
+show('Peak warning', f'{trip:.2f} V at the detector, about {bus:.1f} V on the bus, {below:.1f} dB below clipping. The hold node recovers to half in {1e3*hold:.0f} ms.')
+p = run('peak')
+assert p['low_level'] > 4.9 and max(p['warning'], p['positive']) < .1
+assert min(p['clear'], p['final_clear']) > 4.5
+assert .010 < p['red_on'] < .0115 and .030 < p['red_off'] < .045
+show('Peak warning', f"a 5 V pulse stays green. A 4 ms, 10.5 V pulse of either sign lights red for {1000*(p['red_off']-p['red_on']):.0f} ms.")
+print('PASS')

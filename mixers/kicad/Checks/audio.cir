@@ -1,52 +1,51 @@
-* Ideal one-side full-level review of B:MIX A2.3.3.
-* Pure OPA1679 inverting channel (4u7 X7R coupling) + SSI2164 Class AB (20k/20k) + Main 10k sum + 470R out.
-* Simple headphones: @BUS -> 4.7u X7R -> 10k -> Dual A10k (CW, 100k wiper shunt) -> OPA1688 (SOIC-8) -> 22R / 0.5W -> TRS.
+* B:MIX signal path, one side, all controls fully up. Ideal amplifiers.
+* Jack, input buffer, SSI2164 cell, main bus, 470R output, and headphones into 32 and 250 ohm.
+.include values.inc
 Vin jack 0 dc 0 ac 1
-R1 jack rf 2.2k
-Crf rf 0 150p
-C1 rf a 4.7u
-R2 a invn 68k
-Rf1 n invn 68k
-Cf1 n invn 10p
-Einv n 0 0 invn 1e7
-R5 n iin 20k
+* Input buffer
+R1 jack rf {r_rf}
+C1 rf 0 {c_rf}
+C2 rf a {c_ac}
+R2 a inn {r_in}
+R3 n inn {r_in}
+C3 n inn {c_in}
+E1 n 0 0 inn 1e7
+* VCA cell at unity gain. The SSI2164 inverts, so its output current leaves the I/V node.
+R4 n iin {r_vca}
 Vsense iin 0 0
-F2164 0 iv Vsense 1
-R7 post iv 20k
-C3 post iv 68p
-Eiv post 0 0 iv 1e7
-* Main bus (6 channels + UP -> 10k summer + 10k/10k polarity inverter + 470R out)
-Rsum1 post sum 10k
-Rother sum 0 2k
-Rup sum 0 10k
-Rfbm neg sum 10k
-Cfbm neg sum 22p
-Es neg 0 0 sum 1e7
-Rinv1 neg rest 10k
-Rinv2 bus rest 10k
-Cinv2 bus rest 22p
-Ep bus 0 0 rest 1e7
-Rout bus out 470
+F1 0 iv Vsense 1
+R5 post iv {r_vca}
+C4 post iv {c_iv}
+E2 post 0 0 iv 1e7
+* Local sum of six channels, five of them silent
+R6 post sum {r_main}
+R7 sum 0 {r_main/5}
+R8 neg sum {r_main}
+C5 neg sum {c_main}
+E3 neg 0 0 sum 1e7
+* Second op-amp with UP and UP_REF open
+R9 neg rest {r_bus}
+R10 bus rest {r_bus}
+C6 bus rest {c_bus}
+E4 bus 0 0 rest 1e7
+R11 bus out {r_out}
 Rload out 0 100k
-* Headphones: AC coupled 4.7u -> 10k -> A10k pot (CW = 10k to GND) || 100k -> OPA1688 -> 22R -> 32R / 250R
-Chp bus hpa 4.7u
-Rhp1 hpa hpw 10k
-Rpot hpw 0 10k
-Rshunt hpw 0 100k
-Ebuf phdrv 0 hpw 0 1
-R213 phdrv hp32 22
-R214a hp32 0 100k
-Rdummy32 hp32 0 32
-* Parallel 250 ohm headphone test branch
-Ebuf2 phdrv2 0 hpw 0 1
-R213b phdrv2 hp250 22
-R214b hp250 0 100k
-Rdummy250 hp250 0 250
+* Headphones, volume at maximum
+C7 bus hpa {c_ac}
+R12 hpa wiper {r_ph}
+R13 wiper 0 {pot_audio}
+R14 wiper 0 {r_phw}
+E5 drive 0 wiper 0 1
+R15 drive hp32 {r_pho}
+R32 hp32 0 32
+R16 drive hp250 {r_pho}
+R250 hp250 0 250
 .control
 ac dec 100 1 1meg
 meas ac unity_db FIND vdb(out) AT=1000
 meas ac bass_db FIND vdb(out) AT=20
 meas ac high_db FIND vdb(out) AT=20000
+meas ac bus_phase FIND vp(bus) AT=1000
 meas ac phones_db_32 FIND vdb(hp32) AT=1000
 meas ac phones_db_250 FIND vdb(hp250) AT=1000
 meas ac phones_bass_32 FIND vdb(hp32) AT=20

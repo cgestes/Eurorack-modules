@@ -1,54 +1,111 @@
-# B:MIX A2.4 · Stereo mixer and linked sends
+# B:MIX A2.5 · Stereo mixer and linked sends
 
-**Schematic ready for 4-layer prototype layout.** See [hardware preparation](../PREPARATION.md) and [1:1 fit study](Checks/fit.svg).
+**Schematic ready for a 4-layer prototype layout.** Nothing has been built or measured yet. See [hardware preparation](../PREPARATION.md) and the [1:1 fit study](Checks/fit.svg).
 
-**A2.4 lean, factorized audio-grade revision.** Pure `OPA1679` + `SSI2164` Class AB (`20 kΩ`, ~100 dB 6-channel bus SNR, pin 1 open) + `TLV9064` control with **`C0G` feedback compensation (`10 pF`/`22 pF`/`68 pF`) on every gain stage (`≥ 78°` phase margin)**, single-gang `B10k` channel pots driving `G = 2.00` `TLV9064` CV summers (`100 kΩ / 10 kΩ`), direct `74HC14` clickless mutes (no `TMUX1574` or `LTC2909`) + fast `16 kHz` `B:CV` path, `4.7 kΩ`-isolated meters, differential `20 kΩ`/`47 kΩ` `UP` receivers, simple `Dual A10k -> OPA1688 SOIC-8 -> 22 Ω / 0.5 W` headphones, fixed unity `470 Ω / 0.5 W` outputs, MOSFET polarity protection + ferrite/electrolytic bulk filtering, and a 1-quad-per-channel `B:CV` (`6 × TLV9064`).
+[All 33 sheets](B-MIX-A2-schematics.pdf) · [Test results](Checks/results.txt) · [Panel references](Panel-map.csv) · [Header pinout](Connector-pinout.csv) · [Parts review](Parts-review.csv)
 
-[All 35 sheets](B-MIX-A2-schematics.pdf) · [Test results](Checks/results.txt) · [Panel references](Panel-map.csv) · [Header pinout](Connector-pinout.csv) · [Parts review](Parts-review.csv)
+| Open in KiCad | Review PDF | Pages | Files | Parts | Idle current, typical |
+|---|---|---:|---:|---:|---|
+| [B:MIX · 10 HP](B-MIX/B-MIX.kicad_pro) | [Stereo mixer](B-MIX/B-MIX.pdf) | 13 | 8 | 580 | 111 mA on +12 V, 77 mA on −12 V |
+| [B:SEND · 14 HP](B-SEND/B-SEND.kicad_pro) | [Stereo sends](B-SEND/B-SEND.pdf) | 11 | 7 | 267 | 67 mA on +12 V, 48 mA on −12 V |
+| [B:CV · 8 HP](B-CV/B-CV.kicad_pro) | [Balance and VCA](B-CV/B-CV.pdf) | 9 | 4 | 230 | 33 mA on +12 V |
 
-| Open in KiCad | Review PDF | Sheets | Parts per module |
-|---|---|---:|---:|
-| [B:MIX · 10 HP](B-MIX/B-MIX.kicad_pro) | [Stereo mixer](B-MIX/B-MIX.pdf) | 14 | 615 |
-| [B:SEND · 14 HP](B-SEND/B-SEND.kicad_pro) | [Stereo sends](B-SEND/B-SEND.pdf) | 11 | 308 |
-| [B:CV · 8 HP](B-CV/B-CV.kicad_pro) | [Balance and VCA](B-CV/B-CV.pdf) | 10 | 190 |
+Keep the folders intact. Each project has its own symbol library and panel footprints. Every part has a footprint, and its pads are checked against KiCad 10. The current figures come from typical datasheet values. LEDs and headphones add to them.
 
-Keep the folders intact. Each project includes a local symbol library, candidate panel footprints and a root sheet with a hierarchy index. Counts include passives, panel parts and headers (46 unique passive/semi BOM lines across all three modules). All footprints are assigned and pad-checked against KiCad 10. Plan roughly **~145 mA on `+12 V`** and **~85 mA on `−12 V`** idle per B:MIX, and **~25 mA on `+12 V`** per B:CV.
+## What changed in A2.5
 
-## Signal path and meters
+| Change | Why |
+|---|---|
+| Level knobs are B100k with a 10 kΩ shunt (were B10k with 1 kΩ) | Same curve. The old values could overload the 50 mW track near the low end |
+| New balance and VCA law on B:CV | 4 V on a VCA input used to give −20 dB, and an envelope above 7.5 V cancelled a hard pan |
+| Headphone series resistors are 20 kΩ (were 10 kΩ) | Keeps the OPA1688 below its 75 mA limit into 32 Ω up to bus clipping |
+| The link from the row above enters each bus at its second op-amp | One op-amp less per bus side, and less noise on the sends |
+| 330 Ω LED resistors, headphone bleeds and some meter resistors removed | The emitter resistor already sets the LED current |
+| Channels, sends, banks and controls are shared sheets | One file per block. Copies cannot drift apart |
+| All values live in [values.py](../tools/values.py) | The generator, the checks and the SPICE models read the same numbers |
 
-On B:MIX sheets 2–7, the left jack feeds the right normal until R is patched. Each side passes through `2.2 kΩ` + `150 pF C0G` RF filter + `4.7 µF / 50 V X7R` (`1206`, `f_c = 0.5 Hz`, `< 2.4%` voltage drop at 20 Hz) into a `68 kΩ / 68 kΩ || 10 pF C0G` inverting `OPA1679` stage (zero common-mode swing, full `±11.4 V` headroom). That feeds `20 kΩ` into a Class AB [SSI2164](https://www.soundsemiconductor.com/downloads/ssi2164datasheet.pdf) cell (pin 1 open: ~100 dB 6-channel bus SNR, ~0.125% THD at 10 Vpp) and `20 kΩ || 68 pF C0G` `OPA1679` I/V converter. Each stereo channel packs cleanly into exactly **1× `OPA1679` quad** and **1× `TLV9064` quad**.
+## Part numbers
 
-Each channel level knob (`RV1–RV6`) is a **single-gang `B10k` pot** (`CW = GND`, `CCW = +5C`, `1 kΩ` wiper shunt to `GND`, `10 kΩ / 100 nF` filter: `-26.4 dB @ 25%`, `-14.4 dB @ 50%`, `-5.3 dB @ 90%`, `0 dB @ 100%`) buffered into a `G = 2.00` (`10 kΩ / 10 kΩ || 68 pF C0G`, `3× 100 kΩ` inputs) [TLV9064](https://www.ti.com/lit/ds/symlink/tlv9064.pdf) summer alongside the clickless mute ramp and fast external `B:CV` demand. Lowering summer noise gain to `2.00` trims op-amp offset error to `0.026 dB` typ (`0.097 dB` worst case), giving **~0.07 dB typical** L/R tracking with `SSI2164` matching and `0.1%` resistors.
+Copy 1 of a shared sheet numbers its parts 101, 102 and so on. Copy 2 starts at 201. A part has the same last two digits in every copy, so R105, R205 and R605 do the same job. Parts that belong to the whole module, or to several copies, start at 701. On B:SEND, copies 1–3 are the row pairs and copies 4–6 are banks A–C.
 
-Every input and output meter places **`4.7 kΩ` before each `BAS70WS` detector diode** (`20 kΩ` into `47 nF`, `470 kΩ / 100 kΩ` divider), capping nonlinear transient current drawn from audio op-amps to `< 0.4 mA`. Input presence meters tap `@N1L..@N6R` half-wave directly (no extra phase-inverter ICs); output meters detect full-wave across both main/send polarities. A `470 kΩ` pull-up against `1 kΩ` sets ~10.6 mV idle emitter bias across all eleven level detectors (60.5 mV nominal turn-on after diodes). Peak overload compares `@PK` against `1.667 V` (`20 kΩ / 10 kΩ` -> `9.50 V` at PK, `~9.9 V` on the internal bus, `~1.5 dB` below clip) with `15.3 ms` 50% release and `1 kΩ` red LED drive.
+## Signal path
 
-## Unity gain, differential UP links and send loading
+Sheets 2–7 of B:MIX are the six channels. Each one holds everything the channel needs, including its level meter and supply pins.
 
-B:MIX sheet 9 uses an impedance-balanced `20 kΩ` (0.1%) `OPA1679` **differential receiver** on `MAIN UP`, with `MAIN DOWN` Pin 5 tied directly to upstream `GND`, a **separate `100 Ω` matching resistor at each receiver's `UP_REF` (`−`) leg**, and **matched `10 pF C0G` feedback and `(+)`-to-`GND` capacitors** (ideal simulated design target `< -115 dB` crosstalk and `> 90 dB` CMRR; actual PCB layout sets the measured value). `10 kΩ` summing + `22 pF C0G` feedback and a `10 kΩ / 10 kΩ || 22 pF C0G` polarity inverter feed `470 Ω / 0.5 W` (`1206`, continuous-short safe at `±12.5 V`) fixed unity outputs (no master level pot). B:SEND uses pure `OPA1679` row followers, `47 kΩ` differential `SUM UP` receivers with per-receiver `100 Ω` + `10 pF C0G` matching, `47 kΩ` summing (`10 pF C0G`), `10 kΩ || 22 pF C0G` inverters, and `470 Ω / 0.5 W` outputs.
+1. The left jack feeds the right one until something is plugged into R. A 2.2 kΩ and 150 pF filter blocks radio frequencies, and 4.7 µF removes DC (0.5 Hz corner).
+2. An inverting OPA1679 stage with 68 kΩ resistors drives a [SSI2164](https://www.soundsemiconductor.com/downloads/ssi2164datasheet.pdf) cell through 20 kΩ. Pin 1 stays open for Class AB.
+3. A second OPA1679 stage turns the cell current back into a voltage. The full path keeps the polarity of the input.
+4. The channel then goes to the main bus and, through 100 Ω, to the row link. Sends are therefore after level, balance and mute.
 
-## Power, clickless mutes and fast B:CV link
+Three voltages add up as decibels of attenuation: the level knob, the mute ramp and the B:CV command. A [TLV9064](https://www.ti.com/lit/ds/symlink/tlv9064.pdf) sums them with a gain of 2 into the 33 mV/dB control input.
 
-Each module uses **MOSFET reverse-polarity protection** (`SI2307CDS` P-FET on `+12 V`, `SI2304DDS` N-FET on `-12 V`, `±20 V` `V_GS`, `< 25 mV` drop), `600 Ω @ 100 MHz` ferrite beads, and damped `47 µF / 25 V` aluminum electrolytic + `10 µF` + `100 nF` bulk filtering (with `-12A` electrolytic oriented `+` to `GND`, `-` to `-12A`), plus a local [L78M05CDT](https://www.st.com/resource/en/datasheet/l78m.pdf#page=7) with `470 Ω` preload (`≥ 10 mA`, `< 60 mW` in 0603).
+| Level knob | 0% | 25% | 50% | 75% | 90% | 100% |
+|---|---:|---:|---:|---:|---:|---:|
+| Gain | −101 dB | −26.4 dB | −14.4 dB | −8.8 dB | −5.3 dB | 0 dB |
 
-On B:MIX, `SW1–SW6` (`ON-OFF-(ON)`) use `10 kΩ` pull-up + `1 kΩ / 220 nF` debounce (with `220 nF` tied to `+5C` so muted channels boot straight into `@MUTE = +5C` at `t = 0`: `−49 dB` by 10 ms and `−97 dB` by 50 ms) into `74HC14`. `@MUTE` drives a dedicated **asymmetric clickless slew network** (`150 kΩ` close || `BAS70WS + 6.8 kΩ` open into `100 nF`, buffered by `TLV9064`), giving `3.22 ms` close to `-20 dB` and `1.18 ms` open to `-20 dB` with `0.002 dB` idle bias. External `B:CV` inputs (`CV1L..6R`) bypass the mute filter via a `4.7 kΩ` pulldown + fast `1 kΩ / 10 nF` (`16 kHz`, `~25 µs` step) filter and `100 kΩ` summing resistor (capping any unpowered-module fault current to `52 µA << 10 mA` ESD rating, eliminating `TMUX1574` and `LTC2909`).
+Main and send outputs have a fixed gain of 1 (−0.3 dB from input jack to output jack) and a 470 Ω, 0.5 W series resistor that survives a permanent short.
 
-| Simulated TEMP event from the control edge | Standalone | B:CV at 0 V |
+## Links between rows
+
+On each bus, the first op-amp sums the six local channels. The second one restores the polarity and adds UP minus UP_REF, where UP_REF is the ground of the module above. Ground noise between the two rows is rejected by about 50 dB, and tolerance of 0.1% parts can move that by a few dB. The earlier separate receiver reached 57 to 68 dB in the same model, at the cost of one more op-amp per side and more noise.
+
+R775 on B:MIX and R718 on B:SEND tie UP_REF to ground with 100 Ω. Without it, a module with no cable from above would leak treble between left and right (−64 dB at 20 kHz instead of −98 dB).
+
+Each row down costs 0.03 dB. Each bank to the right costs 0.001 dB.
+
+## Mute
+
+SW101 to SW601 are ON-OFF-(ON) toggles, debounced into a 74HC14. The mute ramp closes through 150 kΩ and opens faster through a diode and 6.8 kΩ. The debounce capacitor returns to +5 V, so a muted channel is silent from power-up: −49 dB after 10 ms, −97 dB after 50 ms.
+
+| Simulated from the switch edge | B:MIX alone | With B:CV |
 |---|---:|---:|
-| Open to −20 dB | 1.18 ms | 1.17 ms |
-| Open to −3 dB | 3.27 ms | 3.24 ms |
-| Open to −1 dB | 6.56 ms | 6.50 ms |
-| Close to −20 dB | 3.22 ms | 3.28 ms |
-| Close to −60 dB | 13.01 ms | 13.31 ms |
+| Open to −20 dB | 1.3 ms | 1.3 ms |
+| Open to −3 dB | 7.0 ms | 6.8 ms |
+| Open to −1 dB | 21.6 ms | 21.3 ms |
+| Close to −20 dB | 3.2 ms | 3.3 ms |
+| Close to −60 dB | 13.1 ms | 13.4 ms |
+
+The last decibels are slow because the diode stops conducting. B:CV signals bypass the ramp and settle in about 25 µs.
+
+## Meters
+
+Input LEDs show the level before the knob and the mute: green when the channel is on, red when it is muted, dark without signal. Output LEDs are green and turn red for a moment when the bus peaks near 10 V, about 1 dB below clipping. The LED current follows the level, up to about 2 mA.
+
+On a lower row the output LED watches the complete mix, but it sees negative peaks only from its own row. A negative peak from the row above can go unnoticed there. The row above shows its own peaks.
 
 ## Headphones
 
-Sheet 10 drives the headphone output directly from the non-inverted main bus (`@BUS_L`/`@BUS_R`): `4.7 µF / 50 V X7R` (`1206`, `f_c = 1.8 Hz`) -> `10 kΩ` -> **Dual `A10k` pot** (`RV7`, `100 kΩ` wiper-to-`GND` fail-safe) -> [OPA1688](https://www.ti.com/lit/ds/symlink/opa1688.pdf) unity-gain buffer in standard **`SOIC-8`** (`1=OUTA, 2=−INA, 3=+INA, 4=−12A, 5=+INB, 6=−INB, 7=OUTB, 8=+12A`; `±75 mA` output current) -> **`22 Ω / 0.5 W`** (`1206`) series resistors -> `3.5 mm` TRS jack (`J15`, `100 kΩ` bleed to `GND`). Full-CW gain is **`−11.3 dB` into `32 Ω`** (`31 mW` @ `5 Vpk`, `44 mA pk`) and **`−7.5 dB` into `250 Ω`** (`10 mW` @ `5 Vpk`), and a dead short at `OPA1688`'s `±75 mA` current limit dissipates only `124 mW` in the `22 Ω / 0.5 W` resistor.
+Sheet 9: main bus, 4.7 µF, 20 kΩ, dual A10k volume knob RV701, [OPA1688](https://www.ti.com/lit/ds/symlink/opa1688.pdf) in SOIC-8, 22 Ω, jack J703. At maximum the gain is −14.9 dB into 32 Ω and −11.1 dB into 250 Ω. Peak current into 32 Ω is 55 mA at the peak warning and 63 mA at bus clipping, below the 75 mA limit. Loads below 32 Ω can exceed it.
 
-**Unplug headphones before powering the rack (no output relay), and test on 32 Ω and 250 Ω dummy loads before wearing headphones.** The design has no limiter.
+**There is no relay and no limiter. Unplug headphones before switching the rack on or off. Test on 32 Ω and 250 Ω dummy loads before wearing headphones.**
+
+## B:CV behaviour
+
+K is the balance knob voltage, 0 to +5 V. BAL takes −5 to +5 V and rests at the centre when nothing is plugged in. VCA takes 0 to +5 V and rests at +5 V. Higher voltages are clamped, so a hot envelope is safe and does not disturb the balance.
+
+Each channel uses one TLV9064:
+
+- `GL = 10 − 2K − BAL` and `GR = 2K + BAL`, both limited to 0 to +5 V.
+- Each side then loses 2 dB per volt below +5 V, for VCA and for GL or GR. Below about 0.7 V, two diode legs take over and close the VCA quickly.
+
+| VCA input | 5 V | 4 V | 2.5 V | 1 V | 0.5 V | 0 V |
+|---|---:|---:|---:|---:|---:|---:|
+| Gain | 0 dB | −1.7 dB | −4.6 dB | −7.5 dB | −25 dB | −98 dB |
+
+| Balance knob, clockwise | 50% | 60% | 75% | 90% | 95% | 100% |
+|---|---:|---:|---:|---:|---:|---:|
+| Left | 0 dB | −1.6 dB | −4.5 dB | −7.5 dB | −21 dB | −98 dB |
+| Right | 0 dB | 0 dB | 0 dB | 0 dB | 0 dB | 0 dB |
+
+These figures are simulated from the netlist at 27 °C. Between 10 and 50 °C the gentle part moves by less than 0.1 dB. The steep part moves by several dB, for example −21 to −30 dB at 0.5 V. The last tenth of the knob is steep, so left and right can differ by about 3 dB there.
+
+## Power
+
+Series MOSFETs (SI2307CDS and SI2304DDS) block reversed power. Each rail has a ferrite bead, 47 µF, 10 µF and 100 nF. A local [L78M05](https://www.st.com/resource/en/datasheet/l78m.pdf#page=7) makes +5 V, with a 470 Ω minimum load. Note the −12 V electrolytic: + goes to ground.
 
 ## Build up to 12 × 12 stereo
 
-A row can be just B-MIX. B-CV and every B-SEND are optional. The full example uses two mixers, eight send modules and two controllers. Each row occupies 74 HP with its controller, or 66 HP without it. A through L are stereo destinations in addition to the main pair.
+A row can be just B:MIX. B:CV and every B:SEND are optional. The full example uses two mixers, eight send modules and two controllers. Each row takes 74 HP with its controller, or 66 HP without it. A to L are stereo destinations in addition to the main pair.
 
 ```text
 1–6    B:CV → B:MIX → A B C → D E F → G H I → J K L
@@ -57,42 +114,43 @@ A row can be just B-MIX. B-CV and every B-SEND are optional. The full example us
               MAIN     A–C     D–F     G–I     J–L
 ```
 
-All four B-SEND boards in a row use the same schematic. The panel names A, B and C are local to each board. Read the complete mixes from the bottom. The upper main, phones and send outputs monitor just the upper row. Every new row adds its own six local terms at the chosen channel and send gains and carries the incoming sum at nominal unity. The 100 Ω and 1 MΩ link terminations give a small additional attenuation per hop. The horizontal path contains only local, post-level, post-balance, post-mute audio.
+The names A, B and C are local to each B:SEND. Read the complete mixes from the bottom row. The upper outputs and headphones carry only the upper row.
 
-| Cable | Source | Destination | Pins | Count in full example |
+| Cable | From | To | Pins | Count in the full example |
 |---|---|---|---:|---:|
-| Control | B-CV J13 | Adjacent B-MIX J16 | 26 | 2 |
-| Row audio | B-MIX J17 or previous B-SEND J8 | Next B-SEND J7 | 24 | 8 |
-| Main | Upper B-MIX J19 | Lower B-MIX J18 | 6 | 1 |
-| Send sums | Upper B-SEND J10 | B-SEND J9 immediately below | 14 | 4 |
+| Control | B:CV J701 | B:MIX J704 beside it | 26 | 2 |
+| Row audio | B:MIX J705 or previous B:SEND J702 | Next B:SEND J701 | 24 | 8 |
+| Main | Upper B:MIX J707 | Lower B:MIX J706 | 6 | 1 |
+| Send sums | Upper B:SEND J704 | B:SEND J703 below | 14 | 4 |
 
-Use short, keyed, straight-through IDC cables with pin 1 marked. All even signal-header pins return to ground. The final pair on the control, main and send-sum headers is also ground. Leave unused inputs and final outputs open. Power off before changing the harness. Never join two driven outputs. The independent 10-pin power headers are B-MIX J20, B-SEND J11 and B-CV J14. Only B-CV leaves the negative supply pins unused. Confirm every rail and key orientation before applying power.
-
-## B-CV behaviour
-
-Each pot sets K from `0` to `+5 V`. The `BAL` input is nominally `−5` to `+5 V` with a ground normal. The `VCA` input is nominally `0` to `+5 V` with a `+5 V` normal through `470 Ω`. Every channel uses **one single `TLV9064` quad** (6 ICs total across 6 channels, zero idle sections, with a passive `20 kΩ / 10 kΩ + 1 µF` `@VREF = 1.667 V` reference driving only high-Z CMOS inputs): `PL = clip(K + 0.5·BAL − 2.5)` and `PR = clip(2.5 − K − 0.5·BAL)` (`0` to `−50 dB` hard pan), summed with `5 − VCA` (`DL = clip(5 − VCA + PL)`, `DR = clip(5 − VCA + PR)`, `0` to `−99 dB` textbook exponential VCA at `20 dB/V`). All audio stays on B-MIX.
+Use short, keyed, pin-for-pin IDC cables with pin 1 marked. All even pins are ground. Leave unused headers open. Never join two driven outputs. Power off before changing a cable. The 10-pin power headers are B:MIX J708, B:SEND J705 and B:CV J702. Check every rail and the key before applying power.
 
 ## Before layout
 
-- Review the reported schematic issues first. Check the provisional DW9 and PJ366ST assignments on B:MIX against the exact parts. Confirm switch direction, TRS contacts, pot slots and package dimensions.
-- Check every optical centre, dual emitter, pot, jack, cable exit and rear header in a physical mockup. Coordinates use the upper left viewed from the front.
-- Prototype a stereo channel, a loaded send, the meter and the headphone path first. Check offsets, centre balance, VCA tracking near zero, control recovery from saturation, simultaneous mute and thermal margin. Use matched 0.1% ratios in the audio summers, monitor dividers and CV arithmetic.
-- Verify keyed power connectors, diode orientation, rail paths, bypass placement and return currents against the repository PCB guidelines.
+- Confirm the DW9 and PJ366ST footprints against the exact parts: switch direction, jack contacts, pot slots and package size.
+- Check every optical centre, LED pair, pot, jack, cable exit and rear header on a physical mockup.
+- Lay out one channel and repeat it six times. The shared sheet makes this possible.
+- Prototype one channel, one loaded send, one meter and the headphones first. Check offsets, centre balance, the VCA near zero, mute and heat.
+- Use 0.1% resistors in the audio sums, the gain-control sums and the B:CV gain stages.
 
 ## Verification
 
-KiCad 10.0.5 exported all 35 sheets. Default ERC reported zero errors and zero warnings for each module. The [original reports](Checks/) list the default ignored categories. See the [recorded results](Checks/results.txt).
+To rebuild the projects, tables, PDFs and results from the sources, and run every check:
 
-From this folder with Python 3, KiCad 10 and ngspice installed, run the following in a POSIX shell. Set KICAD_CLI and KICAD10_FOOTPRINT_DIR for nonstandard installations. The latter enables checks against the installed standard footprints.
+```sh
+python3 ../tools/update_kicad.py
+```
+
+It needs KiCad 10, ngspice and pdfunite, and takes about 20 seconds. It replaces the schematics, so it stops if this folder has uncommitted changes. To run only the checks:
 
 ```sh
 python3 Checks/verify.py
 python3 Checks/operating_points.py
-checks="$PWD/Checks"
-scratch="$(mktemp -d)"
-(cd "$scratch" && python3 "$checks/linked.py")
+checks="$PWD/Checks"; (cd "$(mktemp -d)" && python3 "$checks/linked.py")
 ```
 
-- [verify.py](Checks/verify.py) works on temporary copies. It checks ERC, fresh XML netlists, reference and pin sets, part values, assigned footprint pins, supplies, meters, audio and control paths, 81 panel sites and 194 cable pins. The 3,360 ideal B:CV arithmetic checks stop before the cable resistors. Review the baseline separately for intentional edits.
-- [operating_points.py](Checks/operating_points.py) runs the three simplified SPICE models (`audio`, `mute`, `peak`) and checks phase margins, power and component limits.
-- [linked.py](Checks/linked.py) writes its generated files in the scratch directory. Four patterns, 25 excitations and 52 observations give 5,200 comparisons for the 12 × 12 stereo grid. This model includes cable resistors, receivers and send wiper loads. Its ideal amplifiers cannot predict clipping or stability.
+- [verify.py](Checks/verify.py) exports fresh netlists. It checks ERC, every signal path, supply pins, footprints, 81 panel sites and 194 cable pins. It calculates the phase margin of every op-amp stage with gain, and simulates the B:CV law from the netlist.
+- [operating_points.py](Checks/operating_points.py) covers levels, currents, mute timing, LEDs, crosstalk and supply current.
+- [linked.py](Checks/linked.py) simulates the full 12 × 12 grid: 5,200 gains, crosstalk and ground rejection.
+
+The lowest phase margin is 60°. It assumes 60° at unity gain for the OPA1679, a cautious reading of its datasheet plot and not a guaranteed value. The LED drivers are not included, because their feedback passes through a transistor. A separate simulation gave 37° to 49° for them. The models do not predict noise, distortion or layout effects. Set KICAD_CLI and KICAD10_FOOTPRINT_DIR if KiCad is not in its default folder.
