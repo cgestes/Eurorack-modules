@@ -71,7 +71,7 @@ The sources are the unmodified PDFs in each `reference/` directory, with downloa
 
 Shared mechanical changes: our own front-control/rear-component layouts, selected Alpha pots / PJ301M-12 jacks / toggle footprints, different control coordinates and matched 1.6 mm FR-4 panels. Where NLC used stacked boards, the inter-board headers are omitted. These panels are **not replacements for NLC PCBs**, despite retaining the HP widths.
 
-Shared power policy: two fitted series Schottky diodes on every design. Hypster, Sloth, Bongo, Splosh and Choral use SS14; Razors and Valmorification retain MBR0540. This implements the mandatory [polarity-protection rule](PCB-DESIGN.md). A diode's forward drop reduces the internal rail magnitude compared with a build that bypasses protection, which can slightly affect headroom and rail-derived control ranges. Keyed connectors supplement protection; the two 4 HP designs use unshrouded headers.
+Shared power policy: two fitted series Schottky diodes on every design. Hypster, Sloth, Bongo, Splosh and Choral use SS14; Razors and Valmorification retain MBR0540. This implements the mandatory [polarity-protection rule](../PCB-DESIGN.md). A diode's forward drop reduces the internal rail magnitude compared with a build that bypasses protection, which can slightly affect headroom and rail-derived control ranges. Keyed connectors supplement protection; the two 4 HP designs use unshrouded headers.
 
 ## What was verified
 

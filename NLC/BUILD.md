@@ -1,10 +1,12 @@
 # Rebuilding the shared-generator A0 projects
 
-The native CAD files are the deliverables and can be edited directly in KiCad 10. Generators overwrite them, including manual edits. Keep a copy before regeneration. Bongo Fury has its own existing [build instructions](bongo-fury/BUILD.md); the root generators do not rebuild it.
+Run the commands below from this `NLC/` directory. From the repository root, activate the existing environment with `source .venv/bin/activate`, then `cd NLC`. Alternatively, use `../.venv/bin/python` here for commands that require the project venv. Keep KiCad's bundled Python for commands that use `pcbnew`.
 
-Review generated placement before routing and the final routed board against the [shared PCB design checks](PCB-DESIGN.md) before fabrication. In particular, verify bypass capacitors at the actual IC supply pins, their return loops and sensitive timing/clock routes. The generators and automated CAD checks do not complete this manual review.
+The native CAD files are the deliverables and can be edited directly in KiCad 10. Generators overwrite them, including manual edits. Keep a copy before regeneration. Bongo Fury has its own existing [build instructions](bongo-fury/BUILD.md); the shared collection generators do not rebuild it.
 
-On this Mac, use KiCad CLI at `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli` and KiCad Python at `/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3`. Panel/review tools use `.venv` with [requirements](bongo-fury/requirements.txt), Cairo and the system DIN Condensed/Alternate fonts. Set `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib` for Cairo here. No font installation is needed to open the existing polygon artwork.
+Review generated placement before routing and the final routed board against the [shared PCB design checks](../PCB-DESIGN.md) before fabrication. In particular, verify bypass capacitors at the actual IC supply pins, their return loops and sensitive timing/clock routes. The generators and automated CAD checks do not complete this manual review.
+
+On this Mac, use KiCad CLI at `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli` and KiCad Python at `/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3`. Panel/review tools use the repository's `.venv` with [requirements](bongo-fury/requirements.txt), Cairo and the system DIN Condensed/Alternate fonts. Set `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib` for Cairo here. No font installation is needed to open the existing polygon artwork.
 
 For `hypster`, `triple-sloth`, `lets-splosh`, `choral-generator`, `razors` and `valmorification`, in order:
 

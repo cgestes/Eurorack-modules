@@ -1,0 +1,66 @@
+{
+  "baseline_commit": "aa46f4e",
+  "previous_collection_root": ".",
+  "collection_root": "NLC",
+  "native_cad_library_tables_and_fabrication_zips_checked": 183,
+  "all_checked_files_byte_identical": true,
+  "native_checks": {
+    "hypster": {
+      "erc": 0,
+      "pcb-drc": 0,
+      "panel-drc": 0
+    },
+    "triple-sloth": {
+      "erc": 0,
+      "pcb-drc": 0,
+      "panel-drc": 0
+    },
+    "bongo-fury": {
+      "erc": 0,
+      "pcb-drc": 0,
+      "panel-drc": 0
+    },
+    "lets-splosh": {
+      "erc": 0,
+      "pcb-drc": 0,
+      "panel-drc": 0
+    },
+    "choral-generator": {
+      "erc": 0,
+      "pcb-drc": 0,
+      "panel-drc": 0
+    },
+    "razors": {
+      "erc": 0,
+      "pcb-drc": 0,
+      "panel-drc": 0
+    },
+    "valmorification": {
+      "erc": 0,
+      "pcb-drc": 0,
+      "panel-drc": 0
+    },
+    "beat-freqs": {
+      "erc": 0,
+      "pcb-drc": 0,
+      "panel-drc": 0
+    },
+    "bindubba": {
+      "erc": 0,
+      "pcb-drc": 0,
+      "panel-drc": 0
+    },
+    "divide-and-conquer": {
+      "erc": 0,
+      "pcb-drc": 0,
+      "panel-drc": 0
+    }
+  },
+  "native_check_method": "KiCad CLI sch erc, pcb drc --schematic-parity and panel pcb drc from relocated files; zero violations, unconnected items and parity errors. No refill or save.",
+  "collection_check_passed": true,
+  "markdown_links": {
+    "checked": 338,
+    "missing": []
+  },
+  "browser_preview_verified_at": "http://127.0.0.1:8766/NLC/preview/index.html"
+}

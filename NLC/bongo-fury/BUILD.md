@@ -1,6 +1,6 @@
 # Build order
 
-Run from the repository root. Preserve manual KiCad edits first: generation is destructive to generated outputs.
+Run from the `NLC/` collection directory, one level above this module. Activate the repository's existing `.venv` before changing into `NLC/`, or invoke `../.venv/bin/python` for venv commands. Preserve manual KiCad edits first: generation is destructive to generated outputs.
 
 1. Create a Python 3.12 virtual environment and install `bongo-fury/requirements.txt`.
 2. Run `python3 bongo-fury/scripts/build_schematic.py`. Export the schematic netlist using `kicad-cli sch export netlist --format kicadxml -o bongo-fury/electronics/bongo-fury.net bongo-fury/electronics/bongo-fury.kicad_sch`.
