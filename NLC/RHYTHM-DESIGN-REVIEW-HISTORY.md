@@ -2,6 +2,8 @@
 
 **Historical snapshot before the approved 110 mm resize and Bindubba NLC-layout revision.** The status statements and measurements below describe that earlier revision. See [RHYTHM-DESIGN-REVIEW.md](RHYTHM-DESIGN-REVIEW.md) for current disposition and delivered board hashes.
 
+**Later correction:** the statements below that no source-to-capture or transcription error was found are wrong for Divide & Conquer. Its /7 feedback used /Q instead of Q; see the [circuit review](divide-and-conquer/circuit-review.md).
+
 Reviewed baseline: **`38e902f`**, 2026-12-21, with the copper follow-up identified by the native board hashes in [acceptance.json](validation/rhythm-via-revision/acceptance.json). This review covers the three new modules. The other seven are undergoing a separate revision and are not newly approved here.
 
 **Fabrication remains on hold for mechanical fit, panel legibility and shared-tooling delivery.** All three electronics boards are 113 mm tall, and Divide & Conquer's `64`, `128` and `256` labels touch or overlap. These checks were missed in the earlier reviews. The via correction still passes its independent checks; it does not resolve these separate defects. No source-to-capture circuit error was found in this three-module review, and no hardware has been tested.

@@ -2,7 +2,7 @@
 
 The three rhythm boards now use the approved **110 mm** electronics height. Bindubba is rerouted around the NLC control arrangement at **28 HP**. Beat Freqs and Divide & Conquer remain **8 HP**. The seven-module circuit/layout corrections and shared via guards are committed in `d259446`; their electronics are unchanged by this artwork revision.
 
-The earlier rail-height, via-in-pad and divider-label defects are corrected in CAD. **These are A0 prototypes, with no hardware qualification.** Exact native boards, reports and export hashes are recorded in [the current revision evidence](validation/rhythm-nlc-layout-review.json). The [earlier review](RHYTHM-DESIGN-REVIEW-HISTORY.md) retains the original findings, measurements, source comparisons and negative-control evidence.
+The earlier rail-height, via-in-pad and divider-label defects are corrected in CAD. **These are A0 prototypes, with no hardware qualification.** The 110 mm revision's boards, reports and export hashes are recorded in [its revision evidence](validation/rhythm-nlc-layout-review.json). That file predates the Divide & Conquer /7 correction below and the later panel re-exports; current hashes are in each module's `validation/fabrication-files.json` and in [collection-checks.json](validation/collection-checks.json). The [earlier review](RHYTHM-DESIGN-REVIEW-HISTORY.md) retains the original findings, measurements, source comparisons and negative-control evidence.
 
 ## Findings and disposition
 
@@ -13,6 +13,7 @@ The earlier rail-height, via-in-pad and divider-label defects are corrected in C
 | Shared guard and seven-board delivery | Delivered together in `d259446`. The guards remain active during the current reroute and exports. |
 | Divide & Conquer `64`, `128`, `256` glyph collisions | Legends use explicit character gaps on the inner side of the jack columns. Native/plot and preview inspection cover the final artwork. Closely paired LED rings retain drill clearance. A real 1:1 print and assembly fit remain prototype checks. |
 | Output resistor rating too low | The 35 affected Bindubba/Divide & Conquer series resistors still specify CRCW08051K00FKEAHP, 0.5 W. Values and footprints are unchanged. The native-netlist/BOM rating check covers all 51 rhythm output resistors. |
+| Divide & Conquer /7 feedback taken from /Q instead of Q | Found after the 110 mm revision, and missed by both earlier reviews. The ratio was correct but /7 rose half a clock late. U9 pin 8 now connects to U8 pin 1, as on NLC's schematic and PCB. Only the DIV7 and SEVEN_NB copper changed: one via moved, and the via count stays at 160. `check_rhythm_logic.py` now also requires /3, /5 and /7 to rise with the input clock, and rejects the old netlist. See the [circuit review](divide-and-conquer/circuit-review.md). |
 | Missing paste exports | All current electronics ZIPs include F.Paste and B.Paste. |
 
 ## Circuit preservation and Bindubba routing

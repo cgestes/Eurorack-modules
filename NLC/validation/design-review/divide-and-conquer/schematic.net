@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/private/tmp/claude-501/-Users-cgestes-src-eurozic-Eurorack-modules/d58d27c1-7394-43e0-9bf3-22c4ecb22c89/scratchpad/rr/divide-and-conquer/electronics/divide-and-conquer.kicad_sch</source>
-    <date>2026-12-21T12:40:19</date>
+    <source>/private/tmp/claude-501/-Users-cgestes-src-eurozic-Eurorack-modules/a592ffd3-2e74-4bfa-9443-e97ba75ece64/scratchpad/work/NLC/divide-and-conquer/electronics/divide-and-conquer.kicad_sch</source>
+    <date>2026-12-21T20:04:33</date>
     <tool>Eeschema 10.0.5</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -3704,6 +3704,7 @@
     <net code="14" name="DIV7" class="Default">
       <node ref="Q14" pin="1" pinfunction="B_1" pintype="input"/>
       <node ref="U8" pin="1" pinfunction="Q_1" pintype="output"/>
+      <node ref="U9" pin="8" pintype="input"/>
     </net>
     <net code="15" name="DIV8" class="Default">
       <node ref="Q3" pin="1" pinfunction="B_1" pintype="input"/>
@@ -4130,7 +4131,6 @@
     <net code="86" name="SEVEN_NB" class="Default">
       <node ref="U8" pin="2" pinfunction="~{Q}_2" pintype="output"/>
       <node ref="U8" pin="5" pinfunction="D_5" pintype="input"/>
-      <node ref="U9" pin="8" pintype="input"/>
     </net>
     <net code="87" name="THREE_A" class="Default">
       <node ref="U5" pin="1" pinfunction="Q_1" pintype="output"/>

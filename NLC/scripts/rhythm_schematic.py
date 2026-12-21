@@ -77,7 +77,7 @@ def odd(sheet,m,blocks,which):
         positions={('U9',3):(63.5,114.3,0),('U7',2):(152.4,114.3,0),('U8',2):(254,114.3,0),('U8',1):(355.6,114.3,0)}
         toggles=[('U7',2,152.4,114.3),('U8',2,254,114.3),('U8',1,355.6,114.3)]
         links=[(('U9',10),('U7',11)),(('U7',13),('U8',11)),(('U8',13),('U8',3))]
-        feedback=[(('U8',2),('U9',8),190.5)]
+        feedback=[(('U8',1),('U9',8),190.5)]
     q=Scene(sheet,m,blocks,positions)
     for args in toggles:q.toggle(*args)
     for a,b in links:q.link(a,b)

@@ -11,7 +11,7 @@
       "components": 244
     },
     "divide-and-conquer": {
-      "native_netlist_sha256": "f6b10ae007183914ba3cf46d436c55ef91160d88beaded184dddae4703e2a794",
+      "native_netlist_sha256": "f6bcc94ae308afc07fec780987d8b9092818f6f5c40fd24df7ccf38f9d19aa6c",
       "connected_pins_checked": 359,
       "components": 121
     }
@@ -34,7 +34,7 @@
     }
   },
   "divider_simulation": {
-    "native_netlist_sha256": "f6b10ae007183914ba3cf46d436c55ef91160d88beaded184dddae4703e2a794",
+    "native_netlist_sha256": "f6bcc94ae308afc07fec780987d8b9092818f6f5c40fd24df7ccf38f9d19aa6c",
     "odd_dividers": [
       {
         "clock": "IN3_CLK",
@@ -47,11 +47,18 @@
             ],
             "outputs": {
               "DIV1_5": {
+                "output_rises_on_clock_edge": [
+                  "falling",
+                  "rising"
+                ],
                 "mean_division": 1.5,
                 "minimum_period_ticks": 3000,
                 "maximum_period_ticks": 3000
               },
               "DIV3": {
+                "output_rises_on_clock_edge": [
+                  "rising"
+                ],
                 "mean_division": 3.0,
                 "minimum_period_ticks": 6000,
                 "maximum_period_ticks": 6000
@@ -65,11 +72,18 @@
             ],
             "outputs": {
               "DIV1_5": {
+                "output_rises_on_clock_edge": [
+                  "falling",
+                  "rising"
+                ],
                 "mean_division": 1.5,
                 "minimum_period_ticks": 3000,
                 "maximum_period_ticks": 3000
               },
               "DIV3": {
+                "output_rises_on_clock_edge": [
+                  "rising"
+                ],
                 "mean_division": 3.0,
                 "minimum_period_ticks": 6000,
                 "maximum_period_ticks": 6000
@@ -83,11 +97,18 @@
             ],
             "outputs": {
               "DIV1_5": {
+                "output_rises_on_clock_edge": [
+                  "falling",
+                  "rising"
+                ],
                 "mean_division": 1.5,
                 "minimum_period_ticks": 3000,
                 "maximum_period_ticks": 3000
               },
               "DIV3": {
+                "output_rises_on_clock_edge": [
+                  "rising"
+                ],
                 "mean_division": 3.0,
                 "minimum_period_ticks": 6000,
                 "maximum_period_ticks": 6000
@@ -101,11 +122,18 @@
             ],
             "outputs": {
               "DIV1_5": {
+                "output_rises_on_clock_edge": [
+                  "falling",
+                  "rising"
+                ],
                 "mean_division": 1.5,
                 "minimum_period_ticks": 3000,
                 "maximum_period_ticks": 3000
               },
               "DIV3": {
+                "output_rises_on_clock_edge": [
+                  "rising"
+                ],
                 "mean_division": 3.0,
                 "minimum_period_ticks": 6000,
                 "maximum_period_ticks": 6000
@@ -126,11 +154,18 @@
             ],
             "outputs": {
               "DIV2_5": {
+                "output_rises_on_clock_edge": [
+                  "falling",
+                  "rising"
+                ],
                 "mean_division": 2.5,
                 "minimum_period_ticks": 5000,
                 "maximum_period_ticks": 5000
               },
               "DIV5": {
+                "output_rises_on_clock_edge": [
+                  "rising"
+                ],
                 "mean_division": 5.0,
                 "minimum_period_ticks": 10000,
                 "maximum_period_ticks": 10000
@@ -145,11 +180,18 @@
             ],
             "outputs": {
               "DIV2_5": {
+                "output_rises_on_clock_edge": [
+                  "falling",
+                  "rising"
+                ],
                 "mean_division": 2.5,
                 "minimum_period_ticks": 5000,
                 "maximum_period_ticks": 5000
               },
               "DIV5": {
+                "output_rises_on_clock_edge": [
+                  "rising"
+                ],
                 "mean_division": 5.0,
                 "minimum_period_ticks": 10000,
                 "maximum_period_ticks": 10000
@@ -164,11 +206,18 @@
             ],
             "outputs": {
               "DIV2_5": {
+                "output_rises_on_clock_edge": [
+                  "falling",
+                  "rising"
+                ],
                 "mean_division": 2.5,
                 "minimum_period_ticks": 5000,
                 "maximum_period_ticks": 5000
               },
               "DIV5": {
+                "output_rises_on_clock_edge": [
+                  "rising"
+                ],
                 "mean_division": 5.0,
                 "minimum_period_ticks": 10000,
                 "maximum_period_ticks": 10000
@@ -183,11 +232,18 @@
             ],
             "outputs": {
               "DIV2_5": {
+                "output_rises_on_clock_edge": [
+                  "falling",
+                  "rising"
+                ],
                 "mean_division": 2.5,
                 "minimum_period_ticks": 5000,
                 "maximum_period_ticks": 5000
               },
               "DIV5": {
+                "output_rises_on_clock_edge": [
+                  "rising"
+                ],
                 "mean_division": 5.0,
                 "minimum_period_ticks": 10000,
                 "maximum_period_ticks": 10000
@@ -202,11 +258,18 @@
             ],
             "outputs": {
               "DIV2_5": {
+                "output_rises_on_clock_edge": [
+                  "falling",
+                  "rising"
+                ],
                 "mean_division": 2.5,
                 "minimum_period_ticks": 5000,
                 "maximum_period_ticks": 5000
               },
               "DIV5": {
+                "output_rises_on_clock_edge": [
+                  "rising"
+                ],
                 "mean_division": 5.0,
                 "minimum_period_ticks": 10000,
                 "maximum_period_ticks": 10000
@@ -221,11 +284,18 @@
             ],
             "outputs": {
               "DIV2_5": {
+                "output_rises_on_clock_edge": [
+                  "falling",
+                  "rising"
+                ],
                 "mean_division": 2.5,
                 "minimum_period_ticks": 5000,
                 "maximum_period_ticks": 5000
               },
               "DIV5": {
+                "output_rises_on_clock_edge": [
+                  "rising"
+                ],
                 "mean_division": 5.0,
                 "minimum_period_ticks": 10000,
                 "maximum_period_ticks": 10000
@@ -240,11 +310,18 @@
             ],
             "outputs": {
               "DIV2_5": {
+                "output_rises_on_clock_edge": [
+                  "falling",
+                  "rising"
+                ],
                 "mean_division": 2.5,
                 "minimum_period_ticks": 5000,
                 "maximum_period_ticks": 5000
               },
               "DIV5": {
+                "output_rises_on_clock_edge": [
+                  "rising"
+                ],
                 "mean_division": 5.0,
                 "minimum_period_ticks": 10000,
                 "maximum_period_ticks": 10000
@@ -259,11 +336,18 @@
             ],
             "outputs": {
               "DIV2_5": {
+                "output_rises_on_clock_edge": [
+                  "falling",
+                  "rising"
+                ],
                 "mean_division": 2.5,
                 "minimum_period_ticks": 5000,
                 "maximum_period_ticks": 5000
               },
               "DIV5": {
+                "output_rises_on_clock_edge": [
+                  "rising"
+                ],
                 "mean_division": 5.0,
                 "minimum_period_ticks": 10000,
                 "maximum_period_ticks": 10000
@@ -284,11 +368,18 @@
             ],
             "outputs": {
               "DIV3_5": {
+                "output_rises_on_clock_edge": [
+                  "falling",
+                  "rising"
+                ],
                 "mean_division": 3.5,
                 "minimum_period_ticks": 7000,
                 "maximum_period_ticks": 7000
               },
               "DIV7": {
+                "output_rises_on_clock_edge": [
+                  "rising"
+                ],
                 "mean_division": 7.0,
                 "minimum_period_ticks": 14000,
                 "maximum_period_ticks": 14000
@@ -303,11 +394,18 @@
             ],
             "outputs": {
               "DIV3_5": {
+                "output_rises_on_clock_edge": [
+                  "falling",
+                  "rising"
+                ],
                 "mean_division": 3.5,
                 "minimum_period_ticks": 7000,
                 "maximum_period_ticks": 7000
               },
               "DIV7": {
+                "output_rises_on_clock_edge": [
+                  "rising"
+                ],
                 "mean_division": 7.0,
                 "minimum_period_ticks": 14000,
                 "maximum_period_ticks": 14000
@@ -322,11 +420,18 @@
             ],
             "outputs": {
               "DIV3_5": {
+                "output_rises_on_clock_edge": [
+                  "falling",
+                  "rising"
+                ],
                 "mean_division": 3.5,
                 "minimum_period_ticks": 7000,
                 "maximum_period_ticks": 7000
               },
               "DIV7": {
+                "output_rises_on_clock_edge": [
+                  "rising"
+                ],
                 "mean_division": 7.0,
                 "minimum_period_ticks": 14000,
                 "maximum_period_ticks": 14000
@@ -341,11 +446,18 @@
             ],
             "outputs": {
               "DIV3_5": {
+                "output_rises_on_clock_edge": [
+                  "falling",
+                  "rising"
+                ],
                 "mean_division": 3.5,
                 "minimum_period_ticks": 7000,
                 "maximum_period_ticks": 7000
               },
               "DIV7": {
+                "output_rises_on_clock_edge": [
+                  "rising"
+                ],
                 "mean_division": 7.0,
                 "minimum_period_ticks": 14000,
                 "maximum_period_ticks": 14000
@@ -360,11 +472,18 @@
             ],
             "outputs": {
               "DIV3_5": {
+                "output_rises_on_clock_edge": [
+                  "falling",
+                  "rising"
+                ],
                 "mean_division": 3.5,
                 "minimum_period_ticks": 7000,
                 "maximum_period_ticks": 7000
               },
               "DIV7": {
+                "output_rises_on_clock_edge": [
+                  "rising"
+                ],
                 "mean_division": 7.0,
                 "minimum_period_ticks": 14000,
                 "maximum_period_ticks": 14000
@@ -379,11 +498,18 @@
             ],
             "outputs": {
               "DIV3_5": {
+                "output_rises_on_clock_edge": [
+                  "falling",
+                  "rising"
+                ],
                 "mean_division": 3.5,
                 "minimum_period_ticks": 7000,
                 "maximum_period_ticks": 7000
               },
               "DIV7": {
+                "output_rises_on_clock_edge": [
+                  "rising"
+                ],
                 "mean_division": 7.0,
                 "minimum_period_ticks": 14000,
                 "maximum_period_ticks": 14000
@@ -398,11 +524,18 @@
             ],
             "outputs": {
               "DIV3_5": {
+                "output_rises_on_clock_edge": [
+                  "falling",
+                  "rising"
+                ],
                 "mean_division": 3.5,
                 "minimum_period_ticks": 7000,
                 "maximum_period_ticks": 7000
               },
               "DIV7": {
+                "output_rises_on_clock_edge": [
+                  "rising"
+                ],
                 "mean_division": 7.0,
                 "minimum_period_ticks": 14000,
                 "maximum_period_ticks": 14000
@@ -417,11 +550,18 @@
             ],
             "outputs": {
               "DIV3_5": {
+                "output_rises_on_clock_edge": [
+                  "falling",
+                  "rising"
+                ],
                 "mean_division": 3.5,
                 "minimum_period_ticks": 7000,
                 "maximum_period_ticks": 7000
               },
               "DIV7": {
+                "output_rises_on_clock_edge": [
+                  "rising"
+                ],
                 "mean_division": 7.0,
                 "minimum_period_ticks": 14000,
                 "maximum_period_ticks": 14000

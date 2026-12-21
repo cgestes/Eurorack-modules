@@ -159,7 +159,7 @@ def divide_conquer():
     ff(m,'U6',2,'DIV2_5','FIVE_NB','DIV5','FIVE_NB')
     ff(m,'U7',1,'CLK5_XOR_C','FIVE_NC','DIV2_5','FIVE_NC')
     m.group='Divide by seven';m.centres[m.group]=[20,94]
-    gate(m,'U9','4070',3,'SEVEN_NB','IN7_CLK','CLK7_XOR')
+    gate(m,'U9','4070',3,'DIV7','IN7_CLK','CLK7_XOR')
     ff(m,'U7',2,'CLK7_XOR','SEVEN_NA','SEVEN_A','SEVEN_NA')
     ff(m,'U8',1,'SEVEN_C','SEVEN_NB','DIV7','SEVEN_NB')
     ff(m,'U8',2,'SEVEN_A','DIV3_5','SEVEN_C','DIV3_5')
