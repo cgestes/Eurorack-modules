@@ -26,14 +26,14 @@
 
           (instances (project "razors" (path "/42615d45-6583-5e9a-a2e5-37b5281d2214/77d33993-6210-5d8b-b24e-5c3db07220de" (reference "D902") (unit 1)))) ) (wire (pts (xy 149.86 48.26) (xy 146.05 48.26)) (stroke (width 0) (type default)) (uuid "5c31438b-3f5d-5985-a497-87eb08e7bc1f")) (global_label "RAW_N" (at 146.05 48.26 0) (shape input) (effects (font (size 0.9 0.9)) (justify right bottom)) (uuid "941219b5-1a88-591e-a5ab-3d5fe67abc4f")) (wire (pts (xy 157.48 48.26) (xy 161.29 48.26)) (stroke (width 0) (type default)) (uuid "ad83789f-71d9-50e0-91ae-97a272c66f2d")) (global_label "-12V" (at 161.29 48.26 0) (shape input) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "f8901e00-77ed-5167-8b88-4ce1edda4b9c")) (symbol (lib_id "Device:C") (at 205.74 48.26 0) (unit 1)
           (in_bom yes) (on_board yes) (dnp no) (uuid "8127160c-45ba-539c-94ff-f8a926bfe953") (property "Reference" "C901" (at 210.74 46.66 0) (effects (font (size 1.0 1.0)) (justify left)))
-(property "Value" "10u 50V" (at 210.74 49.86 0) (effects (font (size 1.0 1.0)) (justify left)))
+(property "Value" "10u 25V" (at 210.74 49.86 0) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 205.74 48.26 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Datasheet" "" (at 205.74 48.26 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Description" "" (at 205.74 48.26 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 
           (instances (project "razors" (path "/42615d45-6583-5e9a-a2e5-37b5281d2214/77d33993-6210-5d8b-b24e-5c3db07220de" (reference "C901") (unit 1)))) ) (wire (pts (xy 205.74 44.45) (xy 205.74 40.64)) (stroke (width 0) (type default)) (uuid "3473a1b8-fce4-5114-abac-eeab4ea4b402")) (global_label "+12V" (at 205.74 40.64 0) (shape input) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "9f8244bd-5b38-5826-8906-6b2d3dd7452f")) (wire (pts (xy 205.74 52.07) (xy 205.74 55.88)) (stroke (width 0) (type default)) (uuid "c364e09e-94c3-5108-b587-daaf04ea3a98")) (global_label "GND" (at 205.74 55.88 0) (shape input) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "5dc4095e-bdd7-57ad-94de-e902936fd090")) (symbol (lib_id "Device:C") (at 257.81 48.26 0) (unit 1)
           (in_bom yes) (on_board yes) (dnp no) (uuid "40968181-9d34-57ca-8ea1-65eca8f05b83") (property "Reference" "C902" (at 262.81 46.66 0) (effects (font (size 1.0 1.0)) (justify left)))
-(property "Value" "10u 50V" (at 262.81 49.86 0) (effects (font (size 1.0 1.0)) (justify left)))
+(property "Value" "10u 25V" (at 262.81 49.86 0) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 257.81 48.26 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Datasheet" "" (at 257.81 48.26 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Description" "" (at 257.81 48.26 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))

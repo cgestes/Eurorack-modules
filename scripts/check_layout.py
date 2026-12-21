@@ -10,6 +10,7 @@ import math
 import sys
 import pcbnew as p
 from layout_constraints import point
+from via_rules import measure,require_rule
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -27,6 +28,9 @@ def check(slug,staged=False):
     root=ROOT/slug
     board_path=(ROOT/'tmp/layout-revision/work'/slug if staged else root)/'electronics'/(slug+'.kicad_pcb')
     b=p.LoadBoard(str(board_path));fps={f.GetReference():f for f in b.GetFootprints()}
+    require_rule(board_path.parent,slug)
+    solder_pad_vias=measure(b) # Independent of the DRC rule.
+    assert not solder_pad_vias['offenders'],(slug,'vias in solder pads',solder_pad_vias['vias_in_smd_pads'],solder_pad_vias['offenders'][:10])
     spec=json.loads((root/'layout-constraints.json').read_text())
     design=json.loads((root/'design.json').read_text()) if (root/'design.json').exists() else {'parts':{}}
     tracks={};vias={};net_stats={}
@@ -78,6 +82,7 @@ def check(slug,staged=False):
         assert math.dist(mm(fps[ref].GetPosition()),[x,y])<.001,(slug,ref,'placement drift')
     result={'board_sha256':hashlib.sha256(board_path.read_bytes()).hexdigest(),
             'all_local_supply_and_return_tracks_preserved':True,
+            'solder_pad_vias':solder_pad_vias,
             'all_fixed_critical_tracks_preserved':True,'bypass_connections':measurements,
             'return_vias':returns,'critical_nets':critical,'analogue_performance_measured':False}
     out=(ROOT/'tmp/layout-revision'/(slug+'-layout-check.json')) if staged else root/'validation/layout-checks.json'

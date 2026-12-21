@@ -7,7 +7,7 @@
 ## Design
 
 - Panel: **60.60 × 128.50 mm**, 1.6 mm FR-4, black opaque solder mask, white lettering and exposed ENIG accents.
-- Electronics: 59.20 × 113.00 mm, two layers, 1.6 mm FR-4. Front-view offset from panel top-left: (0.70, 7.00) mm. Front controls; rear SMD components and power connector.
+- Electronics: 59.20 × 108.50 mm, two layers, 1.6 mm FR-4. Front-view offset from panel top-left: (0.70, 10.00) mm (10.0 mm top and bottom rail clearance). Front controls; rear SMD components and power connector.
 - 171 component positions across 10 schematic sheets. Identical named nets connect across sheets; the overview links each circuit group. [Control positions](control-map.csv) and [placed component positions](output/component-positions.csv) are included.
 - Source circuit: **Ian Fritz / Nonlinearcircuits Eurorack adaptation**. Original [build guide/BOM](reference/build-and-bom.pdf) and [panel template](reference/panel-template.pdf) are retained unchanged. These independent layouts do not imply NLC endorsement.
 

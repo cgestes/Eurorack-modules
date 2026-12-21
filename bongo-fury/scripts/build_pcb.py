@@ -61,7 +61,7 @@ def main():
         n=p.NETINFO_ITEM(b,net.attrib['name']);b.Add(n)
         for node in net.findall('node'):pads[(node.attrib['ref'],node.attrib['pin'])]=n
     comps={c.attrib['ref']:c for c in netlist.findall('./components/comp')}
-    placements={'J1':(20.15,12,90,'B'),'D1':(4.5,11,0,'B'),'D2':(35.8,11,0,'B'),'C1':(4.5,15,0,'B'),'C2':(35.8,15,0,'B')}
+    placements={'J1':(20.15,15.6,90,'B'),'D1':(4.5,14.5,0,'B'),'D2':(35.8,14.5,0,'B'),'C1':(4.5,18.0,0,'B'),'C2':(35.8,18.0,0,'B')}
     small={
       'R1':(4,-6),'R2':(9,-6),'C1':(4,-2),'C2':(9,-2),
       'D1':(11,2),'D2':(11,5),'R3':(15,10),'R4':(20,-5),
@@ -109,13 +109,15 @@ def main():
     e=p.PCB_SHAPE(b);e.SetShape(p.SHAPE_T_RECT);e.SetStart(pos(x,y));e.SetEnd(pos(x+w,y+h));e.SetLayer(p.Edge_Cuts);e.SetWidth(p.FromMM(.05));b.Add(e)
     def text(t,x,y,size,layer):
         a=p.PCB_TEXT(b);a.SetText(t);a.SetPosition(pos(x,y));a.SetTextSize(v(size,size));a.SetTextThickness(p.FromMM(.15));a.SetLayer(layer);a.SetMirrored(layer==p.B_SilkS);b.Add(a)
-    text('BONGO FURY / A0',20.15,117.5,1,p.F_SilkS)
-    text('MODUL.ARCORE',20.15,119.1,.8,p.F_SilkS)
-    text('-12V RED',20.15,8.2,.8,p.F_SilkS)
+    text('BONGO FURY / A0',25.1,116.3,.8,p.F_SilkS)
+    text('MODUL.ARCORE',25.1,117.6,.8,p.F_SilkS)
+    text('-12V RED',20.15,10.9,.8,p.F_SilkS)
     for i,y in enumerate(POT_Y,1):text(str(i),20.15,y-4,1.2,p.F_SilkS)
     b.BuildListOfNets();b.BuildConnectivity()
     sys.path.insert(0,str(ROOT.parent/'scripts'))
     from layout_constraints import apply_constraints
+    from via_rules import write_rule
+    write_rule(OUT,'bongo-fury')
     if apply_constraints(b,'bongo-fury'):
         spec=json.loads((ROOT/'layout-constraints.json').read_text())
         for ref,(x,y,a) in spec['positions'].items():

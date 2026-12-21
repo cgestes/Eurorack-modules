@@ -14,10 +14,10 @@
   "jacks": 6,
   "transistor_types_cross_checked_against_source_pcb_page": 5,
   "source_pcb_mapping_power_header_at_top": {
-    "Q1": "Upper right BC847; base RATE_B, emitter DRIVE, collector GND",
-    "Q2": "Upper left BC857; base RISE_B, emitter DRIVE, collector GND",
-    "Q3": "Lower left BC847; base FALL_B, emitter DRIVE, collector INT_SUM",
-    "Q4": "Lower right BC857; base RATE_B, emitter DRIVE, collector INT_SUM"
+    "Q1": "Lower right BC857 (PNP); base RATE_B, emitter DRIVE, collector GND",
+    "Q2": "Lower left BC847 (NPN); base RISE_B, emitter DRIVE, collector GND",
+    "Q3": "Upper left BC857 (PNP); base FALL_B, emitter DRIVE, collector INT_SUM",
+    "Q4": "Upper right BC847 (NPN); base RATE_B, emitter DRIVE, collector INT_SUM"
   },
   "intentional_changes_documented_in": "circuit-review.md",
   "analogue_function_verified_on_bench": false

@@ -3,7 +3,7 @@ References,Quantity,Value,Footprint,Fit A0,Notes
 "C101,C103,C104,C105,C106,C107,C201,C203,C204,C205,C206,C207,C301,C303,C304,C305,C306,C307",18,100n,Capacitor_SMD:C_0805_2012Metric,YES,>=25 V; timing caps in groups of three per voice
 "R101,R201,R301",3,10k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W"
 "C102,C202,C302",3,10n,Capacitor_SMD:C_0805_2012Metric,YES,"C0G preferred, >=25 V"
-"C1,C2",2,10u / 50V,Capacitor_SMD:C_0805_2012Metric,YES,Nonpolar X7R MLCC; check effective capacitance at 12 V
+"C1,C2",2,10u 25V,Capacitor_SMD:C_0805_2012Metric,YES,Nonpolar 10uF >=25 V X5R/X7R MLCC in 0805; check effective capacitance at 12 V
 "R111,R112,R211,R212,R311,R312",6,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W"
 "R110,R210,R310",3,470k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W"
 "D103,D203,D303",3,5mm RED,LED_THT:LED_D5.0mm,YES,"Diffused red LED; nonlinear element, forward characteristic affects tuning"

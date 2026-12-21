@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/Users/cgestes/src/eurozic/Eurorack-modules/bongo-fury/electronics/bongo-fury.kicad_sch</source>
-    <date>2026-12-21T03:05:37</date>
+    <date>2026-12-21T13:15:06</date>
     <tool>Eeschema 10.0.5</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -79,7 +79,7 @@
   </design>
   <components>
     <comp ref="C1">
-      <value>10u / 50V</value>
+      <value>10u 25V</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
@@ -103,7 +103,7 @@
       </units>
     </comp>
     <comp ref="C2">
-      <value>10u / 50V</value>
+      <value>10u 25V</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
@@ -2723,7 +2723,6 @@
     <net code="10" name="/Voice1/ENV" class="Default">
       <node ref="R104" pin="2" pintype="passive"/>
       <node ref="RV101" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="RV101" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
     <net code="11" name="/Voice1/FREQ_W" class="Default">
       <node ref="R107" pin="1" pintype="passive"/>
@@ -2739,6 +2738,7 @@
       <node ref="C105" pin="1" pintype="passive"/>
       <node ref="R106" pin="2" pintype="passive"/>
       <node ref="R109" pin="1" pintype="passive"/>
+      <node ref="RV101" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="RV101" pin="3" pinfunction="3_3" pintype="passive"/>
       <node ref="U101" pin="1" pintype="output"/>
     </net>
@@ -2804,7 +2804,6 @@
     <net code="26" name="/Voice2/ENV" class="Default">
       <node ref="R204" pin="2" pintype="passive"/>
       <node ref="RV201" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="RV201" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
     <net code="27" name="/Voice2/FREQ_W" class="Default">
       <node ref="R207" pin="1" pintype="passive"/>
@@ -2820,6 +2819,7 @@
       <node ref="C205" pin="1" pintype="passive"/>
       <node ref="R206" pin="2" pintype="passive"/>
       <node ref="R209" pin="1" pintype="passive"/>
+      <node ref="RV201" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="RV201" pin="3" pinfunction="3_3" pintype="passive"/>
       <node ref="U201" pin="1" pintype="output"/>
     </net>
@@ -2885,7 +2885,6 @@
     <net code="42" name="/Voice3/ENV" class="Default">
       <node ref="R304" pin="2" pintype="passive"/>
       <node ref="RV301" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="RV301" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
     <net code="43" name="/Voice3/FREQ_W" class="Default">
       <node ref="R307" pin="1" pintype="passive"/>
@@ -2901,6 +2900,7 @@
       <node ref="C305" pin="1" pintype="passive"/>
       <node ref="R306" pin="2" pintype="passive"/>
       <node ref="R309" pin="1" pintype="passive"/>
+      <node ref="RV301" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="RV301" pin="3" pinfunction="3_3" pintype="passive"/>
       <node ref="U301" pin="1" pintype="output"/>
     </net>
@@ -2972,17 +2972,14 @@
       <node ref="J101" pin="S" pintype="passive"/>
       <node ref="J101" pin="TN" pintype="passive"/>
       <node ref="J102" pin="S" pintype="passive"/>
-      <node ref="J102" pin="TN" pintype="passive"/>
       <node ref="J103" pin="S" pintype="passive"/>
       <node ref="J201" pin="S" pintype="passive"/>
       <node ref="J201" pin="TN" pintype="passive"/>
       <node ref="J202" pin="S" pintype="passive"/>
-      <node ref="J202" pin="TN" pintype="passive"/>
       <node ref="J203" pin="S" pintype="passive"/>
       <node ref="J301" pin="S" pintype="passive"/>
       <node ref="J301" pin="TN" pintype="passive"/>
       <node ref="J302" pin="S" pintype="passive"/>
-      <node ref="J302" pin="TN" pintype="passive"/>
       <node ref="J303" pin="S" pintype="passive"/>
       <node ref="R102" pin="2" pintype="passive"/>
       <node ref="R202" pin="2" pintype="passive"/>
@@ -2997,13 +2994,22 @@
       <node ref="U301" pin="3" pinfunction="+_3" pintype="input"/>
       <node ref="U301" pin="5" pinfunction="+_5" pintype="input"/>
     </net>
-    <net code="54" name="unconnected-(J103-PadTN)" class="Default">
+    <net code="54" name="unconnected-(J102-PadTN)" class="Default">
+      <node ref="J102" pin="TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="55" name="unconnected-(J103-PadTN)" class="Default">
       <node ref="J103" pin="TN" pintype="passive+no_connect"/>
     </net>
-    <net code="55" name="unconnected-(J203-PadTN)" class="Default">
+    <net code="56" name="unconnected-(J202-PadTN)" class="Default">
+      <node ref="J202" pin="TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="57" name="unconnected-(J203-PadTN)" class="Default">
       <node ref="J203" pin="TN" pintype="passive+no_connect"/>
     </net>
-    <net code="56" name="unconnected-(J303-PadTN)" class="Default">
+    <net code="58" name="unconnected-(J302-PadTN)" class="Default">
+      <node ref="J302" pin="TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="59" name="unconnected-(J303-PadTN)" class="Default">
       <node ref="J303" pin="TN" pintype="passive+no_connect"/>
     </net>
   </nets>

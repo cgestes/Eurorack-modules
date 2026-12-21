@@ -1,6 +1,17 @@
 {
-  "board_sha256": "ae627d4620f7e00f9e470f1f37365c2276ee74de180e6188a1be45b31f7ff5a1",
+  "board_sha256": "4cea448095799d91dc19b9a0e89bbd02366b578e43412dfa7d1ade8ae1e1da8b",
   "all_local_supply_and_return_tracks_preserved": true,
+  "solder_pad_vias": {
+    "vias": 48,
+    "smd_pads": 90,
+    "minimum_required_hole_to_pad_mm": 0.15,
+    "pad_polygon_error_mode": "ERROR_OUTSIDE",
+    "pad_polygon_max_error_mm": 0.001,
+    "comparison_tolerance_mm": 0,
+    "tightest_hole_to_smd_pad_mm": 0.1545,
+    "vias_in_smd_pads": 0,
+    "offenders": []
+  },
   "all_fixed_critical_tracks_preserved": true,
   "bypass_connections": [
     {
@@ -8,12 +19,12 @@
       "pin": "4",
       "rail": "+12V",
       "capacitor": "C911",
-      "supply_pad_distance_mm": 2.7281,
+      "supply_pad_distance_mm": 2.9967,
       "return_via_mm": [
-        1.875,
-        66.55
+        1.775,
+        70.05
       ],
-      "native_pad_distance_mm": 2.7281,
+      "native_pad_distance_mm": 2.9967,
       "direct_same_side_connection_verified": true
     },
     {
@@ -21,12 +32,12 @@
       "pin": "11",
       "rail": "-12V",
       "capacitor": "C912",
-      "supply_pad_distance_mm": 2.7212,
+      "supply_pad_distance_mm": 3.0871,
       "return_via_mm": [
-        13.725,
-        64.9
+        18.225,
+        70.05
       ],
-      "native_pad_distance_mm": 2.7212,
+      "native_pad_distance_mm": 3.0871,
       "direct_same_side_connection_verified": true
     }
   ],
@@ -41,6 +52,30 @@
     },
     {
       "purpose": "C912 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "stitch_0_0",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "stitch_1_0",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "stitch_1_1",
       "via_present": true,
       "filled_ground_layers": [
         "F.Cu",

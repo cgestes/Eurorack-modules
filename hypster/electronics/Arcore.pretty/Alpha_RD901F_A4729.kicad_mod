@@ -1,0 +1,187 @@
+(footprint "Alpha_RD901F_A4729"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Alpha RD901F-40-15K-B100K / Tayda A-4729. Alpha series drawing RD901F-40-00D: 2.5mm signal pitch at y=7.5, brackets x=+/-5.7. 6mm T18 spline, 10mm seat. Origin=shaft; pin 1 CCW, 3 CW.")
+	(property "Reference" "REF**"
+		(at 0 -6.8 0)
+		(layer "F.SilkS")
+		(uuid "af69de7e-632d-4fef-865d-eb0e487c5e12")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Alpha_RD901F_A4729"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9d209394-0ce0-466c-9c65-56cb66572ba2")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "16432db4-0978-42e9-89ca-b7deb4a2a552")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "14cfa512-e0f1-44cb-b397-01d385777e27")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -6.3 -5.1)
+		(end 6.3 -5.1)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "9917d7d7-89ca-49fb-a8d2-2d2ac01d8b2f")
+	)
+	(fp_line
+		(start -6.3 8.7)
+		(end -6.3 -5.1)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "2530ce3e-aaaa-4a6f-9a36-142e693abed1")
+	)
+	(fp_line
+		(start 6.3 -5.1)
+		(end 6.3 8.7)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "7cc95231-7262-4736-8d61-d0b6d2450b1c")
+	)
+	(fp_line
+		(start 6.3 8.7)
+		(end -6.3 8.7)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "c0874ad6-6ca7-4ce4-96b4-049a4e32eae2")
+	)
+	(fp_line
+		(start -4.75 -4.85)
+		(end 4.75 -4.85)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "308ea214-cd30-44aa-8ccd-f9cc34f3bb6b")
+	)
+	(fp_line
+		(start -4.75 6.5)
+		(end -4.75 -4.85)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "000bac1f-b3c9-499d-a106-9bb48a8d106f")
+	)
+	(fp_line
+		(start 4.75 -4.85)
+		(end 4.75 6.5)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "517d4ec6-7013-4562-b9f0-d6e1c7b74a37")
+	)
+	(fp_line
+		(start 4.75 6.5)
+		(end -4.75 6.5)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "7337004c-66f0-46ac-a9a9-be72774b1a85")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "d39bc052-34b1-48dc-9680-2e909c3ab8f6")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "" thru_hole oval
+		(at -5.7 0)
+		(size 2.5 1.8)
+		(drill oval 1.8 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "71e457db-e2d2-4636-930a-4774b1c12753")
+	)
+	(pad "" thru_hole oval
+		(at 5.7 0)
+		(size 2.5 1.8)
+		(drill oval 1.8 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "aa9cb287-3286-4381-83d1-e134469295c4")
+	)
+	(pad "1" thru_hole circle
+		(at -2.5 7.5)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "e865266b-54b4-449b-a5b0-fe807a42535d")
+	)
+	(pad "2" thru_hole circle
+		(at 0 7.5)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "e894bafb-3918-437c-b077-4a3be40f053a")
+	)
+	(pad "3" thru_hole circle
+		(at 2.5 7.5)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "715c995a-473b-4207-a1a2-524d4fe3f0e3")
+	)
+	(embedded_fonts no)
+)

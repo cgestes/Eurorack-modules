@@ -7,7 +7,7 @@
 ## Design
 
 - Panel: **19.90 × 128.50 mm**, 1.6 mm FR-4, opaque black solder mask, white DIN lettering and exposed ENIG accents. One rail slot at each end, centred 7.50 mm from the left edge when viewed from the front.
-- Electronics: **18.50 × 113.00 mm**, two copper layers, 1.6 mm FR-4. Offset from panel top-left: (0.70, 7.00) mm. Front controls; rear SMD components and power connector.
+- Electronics: **18.50 × 108.50 mm**, two copper layers, 1.6 mm FR-4. Offset from panel top-left: (0.70, 10.00) mm (10.0 mm top and bottom rail clearance). Front controls; rear SMD components and power connector.
 - 57 fitted components across five native schematic sheets. Identical named nets connect across sheets; the overview links each group. [Control positions](control-map.csv) and [component positions](output/component-positions.csv) are included.
 - Four B100k pots and six switched mono jacks. Jacks use two columns at 9.9 mm pitch; pots use 15 mm vertical pitch.
 - Circuit: Andrew Fitch / Nonlinearcircuits. Unmodified [build/BOM](reference/build-and-bom.pdf) and [panel template](reference/panel-template.pdf) are saved. This is a new PCB/panel pair; compatibility with original NLC boards is not claimed.

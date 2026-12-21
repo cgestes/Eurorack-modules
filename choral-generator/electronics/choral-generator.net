@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/Users/cgestes/src/eurozic/Eurorack-modules/choral-generator/electronics/choral-generator.kicad_sch</source>
-    <date>2026-12-21T00:54:53</date>
+    <date>2026-12-21T12:25:32</date>
     <tool>Eeschema 10.0.5</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -1105,7 +1105,7 @@
       <property name="ki_keywords" value="CMOS"/>
       <property name="ki_fp_filters" value="DIP?14*"/>
       <sheetpath names="/Channel 1 clock 1/" tstamps="/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d/"/>
-      <tstamps>51caf808-46f4-54de-91cb-542cffa39dd5 a735fc6a-99e4-582a-9342-c03408f0a359 48c1636b-cff4-592d-a8f8-f35521145a18</tstamps>
+      <tstamps>a735fc6a-99e4-582a-9342-c03408f0a359 51caf808-46f4-54de-91cb-542cffa39dd5 48c1636b-cff4-592d-a8f8-f35521145a18</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4723,7 +4723,7 @@
       <property name="ki_keywords" value="CMOS"/>
       <property name="ki_fp_filters" value="DIP?14*"/>
       <sheetpath names="/Channel 3 clock 1/" tstamps="/2697ef83-1dd4-53d2-9686-5991fbe427c6/"/>
-      <tstamps>d55e21c5-d2b3-535c-bce8-93d5c59adeb8 d3fa5337-fe8f-5c5f-b6c7-5a5f7dbae188 18e9508c-2b45-5ffe-aa47-4fffdf161a98</tstamps>
+      <tstamps>d3fa5337-fe8f-5c5f-b6c7-5a5f7dbae188 d55e21c5-d2b3-535c-bce8-93d5c59adeb8 18e9508c-2b45-5ffe-aa47-4fffdf161a98</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -5741,7 +5741,7 @@
       </units>
     </comp>
     <comp ref="C401">
-      <value>10u 50V</value>
+      <value>10u 25V</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
@@ -5988,7 +5988,7 @@
       </units>
     </comp>
     <comp ref="C901">
-      <value>10u 50V</value>
+      <value>10u 25V</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
@@ -6012,7 +6012,7 @@
       </units>
     </comp>
     <comp ref="C902">
-      <value>10u 50V</value>
+      <value>10u 25V</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
@@ -7473,6 +7473,7 @@
     </net>
     <net code="53" name="CH1_VPO" class="Default">
       <node ref="J103" pin="T" pintype="passive"/>
+      <node ref="J203" pin="TN" pintype="passive"/>
       <node ref="R104" pin="1" pintype="passive"/>
     </net>
     <net code="54" name="CH2_AINAMP" class="Default">
@@ -7718,6 +7719,7 @@
     </net>
     <net code="103" name="CH2_VPO" class="Default">
       <node ref="J203" pin="T" pintype="passive"/>
+      <node ref="J303" pin="TN" pintype="passive"/>
       <node ref="R204" pin="1" pintype="passive"/>
     </net>
     <net code="104" name="CH3_AINAMP" class="Default">
@@ -8022,12 +8024,10 @@
       <node ref="J201" pin="S" pintype="passive"/>
       <node ref="J202" pin="S" pintype="passive"/>
       <node ref="J203" pin="S" pintype="passive"/>
-      <node ref="J203" pin="TN" pintype="passive"/>
       <node ref="J204" pin="S" pintype="passive"/>
       <node ref="J301" pin="S" pintype="passive"/>
       <node ref="J302" pin="S" pintype="passive"/>
       <node ref="J303" pin="S" pintype="passive"/>
-      <node ref="J303" pin="TN" pintype="passive"/>
       <node ref="J304" pin="S" pintype="passive"/>
       <node ref="J400" pin="S" pintype="passive"/>
       <node ref="Q102" pin="2" pinfunction="E_2" pintype="passive"/>

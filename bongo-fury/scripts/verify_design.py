@@ -32,7 +32,7 @@ def board():
         assert net(f'D{i*100+1}','2')=='GND'
         assert net(f'D{i*100+3}','1')=='GND'
         assert net(f'D{i*100+4}','1')==net(f'D{i*100+5}','1')
-        assert net(f'RV{i*100+1}','1')==net(f'RV{i*100+1}','2')
+        assert net(f'RV{i*100+1}','2')==net(f'RV{i*100+1}','3')
         assert net(f'RV{i*100+2}','3')=='+12V'
         assert net(f'RV{i*100+2}','1')=='GND'
     mask=0

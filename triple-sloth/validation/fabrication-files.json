@@ -1,32 +1,34 @@
 {
   "electronics": {
-    "board_sha256": "e96f10647ec9098946811331bdff246aae294c85d809be492e6bb63f6a31bdf7",
-    "zip_sha256": "3bb10e733126c7fcd3ad0672959d449e456bc504f05b7b310c38065c238e423f",
+    "board_sha256": "ea776246a738203146fb64363fe9f6d0c58f3ea8429f0ce11fff0922eb5f176c",
+    "zip_sha256": "c74c60b0303d65bd4f3b17fc03344cbac006b3da42a361ea009c494b45b6d725",
     "files": {
-      "triple-sloth-Edge_Cuts.gm1": "2cc7dcc390eedfab429e219b37cd91279df4334a990ad7527c44adb278ba2413",
-      "triple-sloth-B_Mask.gbs": "a1db78385436ff73631d120d109be856bbaf4c80c85e48beb72b9c574d3ae9c8",
-      "triple-sloth-F_Silkscreen.gto": "be68e3f33e300179bb86e9bd116e50bcb9b689ef88bb561ccfa3ad623feca8bb",
-      "triple-sloth-B_Silkscreen.gbo": "4e76cea9e958d66bc976da46d18bd76784be4a85dd6f094258c030411fd571cc",
-      "triple-sloth-B_Cu.gbl": "851a05205c7164e41d110fc6c28a12ac375d99c5768fc98bbd71a1825fe583f8",
-      "triple-sloth-F_Cu.gtl": "80d922e196598ae0627f3de6501725656e9135865017ee2e621e3981acac58e5",
-      "triple-sloth-PTH.drl": "4b27a11679177abe2820704f41dd5ab58be4c28302c59ce174448f5a9c457b8b",
-      "triple-sloth-NPTH.drl": "87c66e78d1fab117fb8113b74e6abe5f6e03c9447688ba778da6402a061a9b43",
-      "triple-sloth-F_Mask.gts": "4192e08da7252bc90b675e267730cf8af4eb8ff04434e4f878879fc3ba1bdd7b"
+      "triple-sloth-Edge_Cuts.gm1": "6f89400ae230ab702b6036bd77d7e538d96a83818d30cb21bc994164226bcdc1",
+      "triple-sloth-B_Paste.gbp": "4df403efa2e79bc6d09f497fee5b8a1d9668d09051f7084a3319623f5e21b410",
+      "triple-sloth-B_Mask.gbs": "20f1a6c50593fda4ab3766900825e004cbc048562ec6b3573896ecd50ea1de45",
+      "triple-sloth-F_Silkscreen.gto": "6f65d23bc039342dd751396732bea95c1eabdc2747b2279c06acaa58b45fc325",
+      "triple-sloth-B_Silkscreen.gbo": "9571dcd6d47b0da2c46d7cf7cde7976db4cecc70ff897c74612c3dffcf76d458",
+      "triple-sloth-B_Cu.gbl": "fb9abad59859354fd0ead9feb423022557e950c58b4731d85eccbb5560f4a9b9",
+      "triple-sloth-F_Cu.gtl": "665ae1a078d15089dcec6d490ca146910d755994c879f5d95163371ef96270fe",
+      "triple-sloth-PTH.drl": "4d90e240c9200791db9045d5168bdeb909d573df2804147989be0eb19be3bb0b",
+      "triple-sloth-NPTH.drl": "4fed952c36db83595ca75a4f2ce9a9d9af746fdf593becd6d44cf1f52a639aa2",
+      "triple-sloth-F_Paste.gtp": "3523d79c1a3754d55f7424266b5f9821a13816993da313b88e8b87f3f2dbafe2",
+      "triple-sloth-F_Mask.gts": "9377e0b66fc8afac44c8f492f4d7c385d73ba7bd3fc7fb12b6a3a9fca9702863"
     }
   },
   "panel": {
-    "board_sha256": "ebf66e93ccce0a7a42958803b37f0492c20918ba5942960741c2f843cca183ca",
-    "zip_sha256": "3cf8e7e70c77f7f4272347e049ae5a42fded21061a447d6708e000f37e1a1550",
+    "board_sha256": "0c4c5cbfce984f781659db2138e24fdcda8af19df909657461154019ee145039",
+    "zip_sha256": "601ad56f9077790049ac3a72dbc2c4721eb48f08da2073db6a93cb315b496174",
     "files": {
-      "triple-sloth-panel-NPTH.drl": "48da42af784d8d1f1402e2f159dbcecfdeaa4ff56881314cc6991e170d338cab",
-      "triple-sloth-panel-F_Cu.gtl": "846dbf53562fca6394d094483fe702b95907e2116d2dfcd28638453e87ed7557",
-      "triple-sloth-panel-B_Cu.gbl": "f306bf9441bfb9d25e6ec953f985e41401a6e722c52d2a04f0198c6160dae445",
-      "triple-sloth-panel-B_Silkscreen.gbo": "4c5254f5b49811c454ca3dc5e13f38213c5fc644db887c017a08f5da6252a690",
-      "triple-sloth-panel-B_Mask.gbs": "57315d896df47085d24a2e2711bbf298d1897564a247e32c92f3e66ec2408fd1",
-      "triple-sloth-panel-F_Silkscreen.gto": "77492e5b5baa353d703ae0fe5a1204c8d7e6ee34895b91616d0381fd7d03dba9",
-      "triple-sloth-panel-Edge_Cuts.gm1": "0a5b4909c6193982dd6481b7611597d06741d87ba58ac8d1d6ce15231ffad5a7",
-      "triple-sloth-panel-PTH.drl": "c009c4be7b25c2a372d50cd392f7ab186f668836a8dd39bf044c1248c131183b",
-      "triple-sloth-panel-F_Mask.gts": "1ba6e2273311a05fa7694b3f4b6443c96c7d6fba2ed8ca4349f5fe91ca1640a8"
+      "triple-sloth-panel-NPTH.drl": "473b4e558fc32e88db5cb212e1059abfd4165bf82079f226a146b856f6039dbf",
+      "triple-sloth-panel-F_Cu.gtl": "db8518dbcfd5f998f24a2ea13f521da0369a1858006d292fc7e1be3869ff3227",
+      "triple-sloth-panel-B_Cu.gbl": "00ec407874bfd4bf558b634d69a47c13dc9f6eb0993d3c53c06566a0da456c58",
+      "triple-sloth-panel-B_Silkscreen.gbo": "344603745bb11755581cc7b1f99074fcfcff6f5871af2e68f0c5cad5f74e9766",
+      "triple-sloth-panel-B_Mask.gbs": "c20e9c0c233cea9f513668beba4594977b350c432491be9457e381d041227521",
+      "triple-sloth-panel-F_Silkscreen.gto": "ad039319bcdac6177917e45469a8c32a90dc5ec7477c7262850340f6388391db",
+      "triple-sloth-panel-Edge_Cuts.gm1": "939fa9c79cd277e0000e1b65fc145c2a1df07ac8fbaedd6d07524fcdfc16e898",
+      "triple-sloth-panel-PTH.drl": "66d49435729ebce72315c8ec110d858beb7cca769c3bd857b37e9c6c09f23ee6",
+      "triple-sloth-panel-F_Mask.gts": "bfe9ed61e3e63748649799ac3e32080b68587d20902239b7e62ba16b0b69cb6b"
     }
   }
 }

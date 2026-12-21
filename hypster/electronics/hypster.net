@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/Users/cgestes/src/eurozic/Eurorack-modules/hypster/electronics/hypster.kicad_sch</source>
-    <date>2026-12-21T01:18:45</date>
+    <date>2026-12-21T12:25:07</date>
     <tool>Eeschema 10.0.5</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -4039,7 +4039,7 @@
       </units>
     </comp>
     <comp ref="C901">
-      <value>10u 50V</value>
+      <value>10u 25V</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
@@ -4063,7 +4063,7 @@
       </units>
     </comp>
     <comp ref="C902">
-      <value>10u 50V</value>
+      <value>10u 25V</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
@@ -5205,12 +5205,12 @@
     <net code="42" name="SHAPE_A" class="Default">
       <node ref="R94" pin="2" pintype="passive"/>
       <node ref="R95" pin="1" pintype="passive"/>
-      <node ref="SW1" pin="1" pinfunction="A_1" pintype="passive"/>
+      <node ref="SW1" pin="3" pinfunction="C_3" pintype="passive"/>
     </net>
     <net code="43" name="SHAPE_B" class="Default">
       <node ref="R95" pin="2" pintype="passive"/>
       <node ref="R96" pin="2" pintype="passive"/>
-      <node ref="SW1" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="SW1" pin="1" pinfunction="A_1" pintype="passive"/>
     </net>
     <net code="44" name="SHAPE_COMMON" class="Default">
       <node ref="R97" pin="1" pintype="passive"/>
@@ -5300,7 +5300,7 @@
     <net code="61" name="WILD" class="Default">
       <node ref="D8" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="D9" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="SW2" pin="1" pinfunction="A_1" pintype="passive"/>
+      <node ref="SW2" pin="3" pinfunction="C_3" pintype="passive"/>
     </net>
     <net code="62" name="WILD_R" class="Default">
       <node ref="D8" pin="1" pinfunction="K_1" pintype="passive"/>
@@ -5576,8 +5576,8 @@
     <net code="118" name="unconnected-(J114-PadTN)" class="Default">
       <node ref="J114" pin="TN" pintype="passive+no_connect"/>
     </net>
-    <net code="119" name="unconnected-(SW2-C-Pad3)" class="Default">
-      <node ref="SW2" pin="3" pinfunction="C_3" pintype="passive+no_connect"/>
+    <net code="119" name="unconnected-(SW2-A-Pad1)" class="Default">
+      <node ref="SW2" pin="1" pinfunction="A_1" pintype="passive+no_connect"/>
     </net>
     <net code="120" name="unconnected-(U6-Pad8)" class="Default">
       <node ref="U6" pin="8" pintype="output+no_connect"/>

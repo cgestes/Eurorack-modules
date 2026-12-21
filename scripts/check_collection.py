@@ -2,6 +2,7 @@
 from pathlib import Path
 from zipfile import ZipFile
 import hashlib,json
+from via_rules import require_clear
 
 ROOT=Path(__file__).resolve().parents[1]
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -30,6 +31,7 @@ def main():
         board=root/'electronics'/(slug+'.kicad_pcb')
         for filename in ('layout-checks.json','power-layout-checks.json'):
             d=json.loads((v/filename).read_text());assert d['board_sha256']==sha(board),(slug,filename,'stale measurement')
+        require_clear(root,slug)
         geometry=json.loads((v/'panel-geometry.json').read_text())
         assert geometry['front_credit']=='NLC'
         assert geometry['size_mm'][1]==collection['constraints']['panel_height_mm']

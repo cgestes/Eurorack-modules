@@ -7,7 +7,7 @@
 ## Design
 
 - Panel: **40.30 × 128.50 mm**, 1.6 mm FR-4, black opaque solder mask, white lettering and exposed ENIG accents.
-- Electronics: 38.90 × 113.00 mm, two layers, 1.6 mm FR-4. Front-view offset from panel top-left: (0.70, 7.00) mm. Front controls; rear SMD components and power connector.
+- Electronics: 38.90 × 108.50 mm, two layers, 1.6 mm FR-4. Front-view offset from panel top-left: (0.70, 10.00) mm (10.0 mm top and bottom rail clearance). Front controls; rear SMD components and power connector.
 - 111 component positions across 6 schematic sheets. Identical named nets connect across sheets; the overview links each circuit group. [Control positions](control-map.csv) and [placed component positions](output/component-positions.csv) are included.
 - Source circuit: **Andrew Fitch / Nonlinearcircuits**. Original [build guide/BOM](reference/build-and-bom.pdf) and [panel template](reference/panel-template.pdf) are retained unchanged. These independent layouts do not imply NLC endorsement.
 
@@ -24,7 +24,7 @@ All resistor quantities were reconciled against the source BOM; source-dependent
 
 Use the [front](output/pdf/assembly-F.pdf) and [rear](output/pdf/assembly-B.pdf) assembly drawings for references and polarity; dense references are on fabrication layers. Rear drawings are mirrored to show the soldering side. The position CSV uses KiCad board coordinates and must be checked by an assembler before automated placement.
 
-Print the fit sheet at 100% and measure its scale. Dry-fit the exact purchased controls, LEDs, nuts, knobs, washers and rail screws. Pots use the Alpha RD901F vertical family; jacks use the exact Thonk PJ301M-12 geometry. The nominal pot seat is 10 mm above the PCB, jack 9 mm and toggle 9.5 mm: start with **1 mm jack spacers and 0.5 mm toggle spacers**, and verify pin protrusion and seating. Remove a pot locator lug if present. Mount controls loosely to the panel, align the PCB, then solder without forcing the board to bend.
+Print the fit sheet at 100% and measure its scale. Dry-fit the exact purchased controls, LEDs, nuts, knobs, washers and rail screws. Pots use the Alpha RD901F vertical family; jacks use the exact Thonk PJ301M-12 geometry. The nominal pot seat is 10 mm above the PCB and the jack seat is 9 mm: start with **1 mm jack spacers**, and verify pin protrusion and seating. Remove a pot locator lug if present. Mount controls loosely to the panel, align the PCB, then solder without forcing the board to bend.
 
 Fit SMD parts first. Confirm diode bands, IC pin 1, transistor pinouts and power-header orientation using the assembly drawings. Power-header pins 1/2 are -12V, 3–8 GND and 9/10 +12V. First power-up should use current-limited ±12V supplies. Measure rails, current draw and DC outputs before connecting other modules. Follow the source guide's module-specific setup; no bench current or performance measurements are claimed here.
 

@@ -6,9 +6,9 @@
   "height": 128.5,
   "board": [
     0.7,
-    7,
+    10.0,
     18.5,
-    113
+    108.5
   ],
   "credit": "Andrew Fitch / Nonlinearcircuits",
   "controls": [
@@ -16,7 +16,7 @@
       "ref": "RV1",
       "kind": "pot",
       "x": 9.95,
-      "y": 24,
+      "y": 25.4,
       "label": "FREQ",
       "hole": 7.5,
       "knob_diameter": 10
@@ -25,7 +25,7 @@
       "ref": "RV2",
       "kind": "pot",
       "x": 9.95,
-      "y": 39,
+      "y": 39.5,
       "label": "FREQ CV",
       "hole": 7.5,
       "knob_diameter": 10
@@ -34,7 +34,7 @@
       "ref": "RV3",
       "kind": "pot",
       "x": 9.95,
-      "y": 54,
+      "y": 53.6,
       "label": "RISE",
       "hole": 7.5,
       "knob_diameter": 10
@@ -43,7 +43,7 @@
       "ref": "RV4",
       "kind": "pot",
       "x": 9.95,
-      "y": 69,
+      "y": 67.7,
       "label": "FALL",
       "hole": 7.5,
       "knob_diameter": 10
@@ -52,7 +52,7 @@
       "ref": "J10",
       "kind": "jack",
       "x": 5,
-      "y": 84,
+      "y": 82.8,
       "label": "GATE",
       "hole": 6.4,
       "output": false
@@ -61,7 +61,7 @@
       "ref": "J11",
       "kind": "jack",
       "x": 14.9,
-      "y": 84,
+      "y": 82.8,
       "label": "FREQ",
       "hole": 6.4,
       "output": false
@@ -70,7 +70,7 @@
       "ref": "J12",
       "kind": "jack",
       "x": 5,
-      "y": 98,
+      "y": 96.8,
       "label": "RISE",
       "hole": 6.4,
       "output": false
@@ -79,7 +79,7 @@
       "ref": "J13",
       "kind": "jack",
       "x": 14.9,
-      "y": 98,
+      "y": 96.8,
       "label": "FALL",
       "hole": 6.4,
       "output": false
@@ -88,7 +88,7 @@
       "ref": "J14",
       "kind": "jack",
       "x": 5,
-      "y": 112,
+      "y": 110.8,
       "label": "OUT",
       "hole": 6.4,
       "output": true
@@ -97,7 +97,7 @@
       "ref": "J15",
       "kind": "jack",
       "x": 14.9,
-      "y": 112,
+      "y": 110.8,
       "label": "INV",
       "hole": 6.4,
       "output": true
@@ -106,7 +106,7 @@
       "ref": "D1",
       "kind": "led",
       "x": 3.5,
-      "y": 16.3,
+      "y": 18.0,
       "label": "",
       "hole": 3.2
     }
@@ -844,7 +844,7 @@
     },
     "C901": {
       "kind": "C",
-      "value": "10u 50V",
+      "value": "10u 25V",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "lib": "Device:C",
       "pins": {
@@ -859,7 +859,7 @@
     },
     "C902": {
       "kind": "C",
-      "value": "10u 50V",
+      "value": "10u 25V",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "lib": "Device:C",
       "pins": {
@@ -908,7 +908,7 @@
   "sheet_count": 5,
   "power_connector": {
     "x": 9.95,
-    "y": 11.5,
+    "y": 13.0,
     "rotation": 90,
     "unshrouded": true
   }

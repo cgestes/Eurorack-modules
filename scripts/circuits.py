@@ -1,6 +1,14 @@
 """Circuit transcriptions. NLC source PDFs are saved in each reference folder."""
 from model import Circuit,FP,bbd_symbol
 
+def standardize_first7(m,header_y=15.6):
+    """Keep PCB height <=108.5 mm (10 mm top/bottom rail clearance) and stockable 25V 0805 bulk caps."""
+    m.board=[0.7,10.0,round(m.width-1.4,2),108.5]
+    for ref in ('C901','C902'):
+        if ref in m.parts:m.parts[ref]['value']='10u 25V'
+    if not m.power_connector:
+        m.power_connector={'x':round(m.width/2,2),'y':header_y,'rotation':90}
+
 def splosh():
     m=Circuit('lets-splosh',"LET'S SPLOSH",12,60.6)
     combos=[('CT','NB'),('CN','TB'),('CB','TN'),('CTN','B'),('CTB','N'),('CNB','T'),('TNB','C'),('CTNB','')]
@@ -28,34 +36,36 @@ def splosh():
             m.jack(f'J{n+k+1}',out,x,28+row*25,g+sgn,output=True)
             rn+=1;led=f'L{i+1}{k}';m.r(rn,'10k',node,led)
             m.led(f'D{n+3+k}',led,x,39+row*25,bipolar=False,negative=k==1)
-    m.notes=['Eight differential rectifiers, sixteen outputs.','60 x 100k mixing / feedback resistors as source BOM.','Local 100n IC bypass capacitors added.']
-    m.finish();return m
+    m.notes=['Eight differential rectifiers, sixteen outputs.','60 x 100k mixing / feedback resistors as source BOM.','Use superbright 3 mm LEDs for 10k drive; local 100n bypasses added.']
+    m.finish();standardize_first7(m);return m
 
 def sloth():
     m=Circuit('triple-sloth','TRIPLE SLOTH',8,40.3)
+    # Match NLC panel column order: APATHY (left), INERTIA (centre), TORPOR (right),
+    # so each pot and CV jack sits directly above its own column.
     definitions=[
-      dict(label='INERTIA',p='I',u='U1',buf=('U2',1),R=(1,2,3,6,7,8,9),val=('10M','10M','10M','100k','220k','68M','100M'),caps=(1,3,2),bank=range(4,8),rx=4,ry=5,rg=11,rz=37,rzz=46,ledr=10,x=32.3),
-      dict(label='APATHY',p='A',u='U3',buf=('U5',1),R=(13,14,16,17,20,21,22),val=('1M','1M','1M','100k','100k','6M8','10M'),caps=(9,10,11),bank=range(12,17),rx=15,ry=19,rg=18,rz=36,rzz=47,ledr=23,x=20.15),
-      dict(label='TORPOR',p='T',u='U4',buf=('U5',2),R=(24,25,26,28,29,30,31),val=('100k','100k','100k','100k','100k','1M','4M7'),caps=(17,18,19),bank=range(20,25),rx=27,ry=32,rg=None,rz=35,rzz=None,ledr=33,x=8),
+      dict(label='INERTIA',p='I',u='U1',buf=('U2',1),R=(1,2,3,6,7,8,9),val=('10M','10M','10M','100k','220k','68M','100M'),caps=(1,3,2),bank=range(4,8),rx=4,ry=5,rg=11,rz=37,rzz=46,ledr=10,x=20.15),
+      dict(label='APATHY',p='A',u='U3',buf=('U5',1),R=(13,14,16,17,20,21,22),val=('1M','1M','1M','100k','100k','6M8','10M'),caps=(9,10,11),bank=range(12,17),rx=15,ry=19,rg=18,rz=36,rzz=47,ledr=23,x=8),
+      dict(label='TORPOR',p='T',u='U4',buf=('U5',2),R=(24,25,26,28,29,30,31),val=('100k','100k','100k','100k','100k','1M','4M7'),caps=(17,18,19),bank=range(20,25),rx=27,ry=32,rg=None,rz=35,rzz=None,ledr=33,x=32.3),
     ]
     for d in definitions:
-        p=d['p'];g=d['label'];m.group=g;m.centres[g]=[20.15,90 if p=='I' else 59 if p=='A' else 28]
+        p=d['p'];g=d['label'];m.group=g;m.centres[g]=[20.15,88 if p=='I' else 58 if p=='A' else 30]
         net=lambda s:p+'_'+s
         a,b,c,ri,rf,rn,rl=d['R'];vals=d['val']
         m.r(a,vals[0],net('SUM1'),net('FB') if p!='I' else net('SLOW'))
         if p!='I':
-            x=30.15 if p=='A' else 10.15;rv='RV1' if p=='A' else 'RV2'
+            x=10.15 if p=='A' else 30.15;rv='RV1' if p=='A' else 'RV2'
             m.pot(rv,'B100k' if p=='A' else 'B10k',net('FB'),net('SLOW'),net('SLOW'),x,25,g)
             rcv=12 if p=='A' else 34;m.r(rcv,'470k',net('CV'),net('SUM3'))
             m.jack('J'+str(rcv),net('CV'),x,43,g+' CV')
-            m.controls[-1]['rotation']=90 if p=='T' else 270
+            m.controls[-1]['rotation']=90 if p=='A' else 270
         m.r(b,vals[1],net('XRAW'),net('SLOW'));m.r(c,vals[2],net('SLOW'),net('SUM2'))
         m.r(ri,vals[3],net('YRAW'),net('SUM3'));m.r(rf,vals[4],net('SUM3'),net('ZRAW'))
         m.r(rn,vals[5],net('ZRAW'),net('SUM1'))
         m.r(rl,vals[6],net('SAT'),net('LIMIT') if p=='A' else net('SUM1'))
         if p=='A':m.r(48,'4M7',net('LIMIT'),net('SUM1'))
-        for cnum in d['caps'][:2]:m.c(cnum,'1u',net('SUM1'),net('XRAW'))
-        m.c(d['caps'][2],'1u',net('SUM2'),net('YRAW'))
+        for cnum in d['caps'][:2]:m.c(cnum,'1u 25V',net('SUM1'),net('XRAW'))
+        m.c(d['caps'][2],'1u 25V',net('SUM2'),net('YRAW'))
         for cnum in d['bank']:m.c(cnum,'10u 25V',net('SLOW'),'GND')
         for unit,minus,out in [(1,'SUM1','XRAW'),(2,'SUM2','YRAW'),(3,'SUM3','ZRAW'),(4,'ZRAW','SAT')]:
             m.op(d['u'],unit,'GND',net(minus),net(out),'TL074')
@@ -68,16 +78,17 @@ def sloth():
         m.r(d['ledr'],'1k',net('ZBUF'),net('LED'))
         m.led('D'+str(d['ledr']),net('LED'),d['x'],53)
         for k,(label,y) in enumerate(zip('XYZ',(64,80,96))):m.jack(f'J{100+ord(p)+k*10}',net(label),d['x'],y,label,output=True)
-    m.group='Difference rectifier';m.centres[m.group]=[20.15,109]
+    m.group='Difference rectifier';m.centres[m.group]=[20.15,108]
     for n,a,b in [(40,'I_Z','DIFF_N'),(41,'A_Z','DIFF_N'),(42,'T_Z','DIFF_P'),(45,'DIFF_P','GND'),(38,'DIFF_N','POS'),(39,'DIFF_N','NEG')]:m.r(n,'100k',a,b)
     m.op('U2',2,'DIFF_P','DIFF_N','DIFF_AMP')
     # Current build-guide correction: these two orientations are opposite
     # the old v2 PCB / schematic output labels.
     m.d(1,'DIFF_AMP','POS');m.d(2,'NEG','DIFF_AMP')
     m.r(43,'1k','POS','PLUS');m.r(44,'1k','NEG','MINUS')
-    m.jack('J43','PLUS',8,112,'+',output=True);m.jack('J44','MINUS',32.3,112,'-',output=True)
-    m.notes=['R7 = 220k per current source correction.','Torpor B10k; Apathy B100k. No Inertia control.','Rectifier diode correction applied; 1k LED resistors.','100n bypass at each IC rail; 2 x 10u power bulk.']
-    m.finish();return m
+    m.jack('J44','MINUS',8,112,'-',output=True);m.controls[-1]['rotation']=90
+    m.jack('J43','PLUS',32.3,112,'+',output=True);m.controls[-1]['rotation']=270
+    m.notes=['R7 = 220k per current source correction.','Apathy (L) / Inertia (C) / Torpor (R) panel order matches NLC.','Rectifier diode correction applied; 1k LED resistors.','100n bypass at each IC rail; 2 x 10u 25V power bulk.']
+    m.finish();standardize_first7(m);return m
 
 def hypster():
     m=Circuit('hypster','HYPSTER',12,60.6,'Ian Fritz / Nonlinearcircuits Eurorack adaptation')
@@ -142,16 +153,20 @@ def hypster():
     for row in [(94,'220k','X_RP','SHAPE_A'),(95,'100k','SHAPE_A','SHAPE_B'),(96,'82k','Y_RP','SHAPE_B'),
                 (97,'470k','SHAPE_COMMON','WILD_R'),(98,'82k','WILD_R','X_INV')]:m.r(*row)
     m.d(8,'WILD','WILD_R');m.d(9,'WILD_R','WILD')
-    m.switch('SW1','SHAPE_A','SHAPE_COMMON','SHAPE_B',10.3,64,'SHAPE')
-    m.switch('SW2','WILD','SHAPE_COMMON',None,50.3,64,'WILD')
-    m.controls[-1].update(up_label='MILD',down_label='WILD')
+    # Opposite-throw MTS-102: lever UP closes 2-3, lever DOWN closes 1-2.
+    # Match NLC panel throw directions: SW1 UP=SQUIRRELY (SHAPE_A), DOWN=CURLY (SHAPE_B);
+    # SW2 UP=WILD, DOWN=MILD (disconnected).
+    m.switch('SW1','SHAPE_B','SHAPE_COMMON','SHAPE_A',10.3,64,'SHAPE')
+    m.controls[-1].update(up_label='SQUIR',down_label='CURLY')
+    m.switch('SW2',None,'SHAPE_COMMON','WILD',50.3,64,'WILD')
+    m.controls[-1].update(up_label='WILD',down_label='MILD')
     m.notes=['NLC two-switch shape option; optional limiter fitted.','Author paper resolves repeated R61/R65 labels.','All pots B100k; LEDs bipolar, two pins.','Local 100n bypass at every IC supply pin.']
     m.parts['D106']['footprint']='Arcore:D_MiniMELF_AssemblyOnly'
-    m.finish();return m
+    m.finish();standardize_first7(m);return m
 
 def choral():
     bbd_symbol()
-    m=Circuit('choral-generator','CHORAL GENERATOR',18,91.3)
+    m=Circuit('choral-generator','CHORAL GENERATOR',18,91.1)
     for i in range(1,4):
         n=i*100;net=lambda s:f'CH{i}_{s}'
         g=f'Channel {i} clock';m.group=g;m.centres[g]=[18,25+(i-1)*31]
@@ -159,7 +174,7 @@ def choral():
         m.pot(f'RV{n+1}','B100k','-12V',net('DELAY_W'),'+12V',13, y, 'DELAY')
         m.pot(f'RV{n+2}','B100k','GND',net('CV_W'),net('CV'),35,y,'CV')
         for k,(label,s,x) in enumerate([('IN','IN',13),('CV','CV',35),('1V','VPO',57),('OUT','OUT',79)]):
-            normal=(f'CH{i-1}_{s}' if i>1 and s in ('IN','CV') else 'GND')
+            normal=(f'CH{i-1}_{s}' if i>1 and s in ('IN','CV','VPO') else 'GND')
             m.jack(f'J{n+k+1}',net(s),x,88+(i-1)*12,f'{label} {i}',normal=normal,output=s=='OUT')
             m.controls[-1]['rotation']=90
         def r(k,val,a,b):return m.r(n+k,val,net(a) if a not in ('GND','+12V','-12V','+5V') else a,net(b) if b not in ('GND','+12V','-12V','+5V') else b)
@@ -203,18 +218,18 @@ def choral():
         m.pot(f'RV{n+3}','B100k','GND',net('REGEN_W'),net('RAW'),57,y,'REGEN')
         m.switch(f'SW{i}',net('REGEN_POS'),net('REGEN_COM'),net('REGEN_NEG'),79,y,'+ / -',three=True)
         m.controls[-1].update(up_label='-',down_label='+',centre_label='OFF')
-    m.group='Mix and 5V supply';m.centres[m.group]=[63,111]
+    m.group='Mix and 5V supply';m.centres[m.group]=[45.5,48]
     for i in range(1,4):m.r(400+i,'100k',f'CH{i}_RAW','MIXSUM')
     m.r(404,'47k','MIXRAW','MIXSUM');m.r(405,'1k','MIXRAW','MIXOUT');m.op('U72',2,'GND','MIXSUM','MIXRAW')
     m.jack('J400','MIXOUT',79,76,'OUT ALL',output=True);m.controls[-1]['rotation']=90
     m.add('REG','U90','L78L05_SO8',{'1':'+5V','2':'GND','3':'GND','4':None,'5':None,'6':'GND','7':'GND','8':'+12V'},lib='Regulator_Linear:L78L05_SO8',fp=FP['TL072'])
-    m.c(401,'10u 50V','+12V','GND');m.c(402,'10u 25V','+5V','GND');m.c(403,'100n','+5V','GND')
-    m.notes=['15k input feedback / 82k bias per corrected BOM.','Three regen switches, as panel and circuit drawing.','22R isolation at five parallel clock drivers/channel.','V3207: pin 1 GND, pin 5 +5V. Socket on rear.','Three trimmers/channel: BAL, DC and GAIN.']
-    m.finish();return m
+    m.c(401,'10u 25V','+12V','GND');m.c(402,'10u 25V','+5V','GND');m.c(403,'100n','+5V','GND')
+    m.notes=['15k input feedback / 82k bias per corrected BOM.','Three regen switches; IN, CV and 1V normal 1->2->3.','22R isolation at five parallel clock drivers/channel.','V3207: pin 1 GND, pin 5 +5V. Socket on rear.','Three trimmers/channel: BAL, DC and GAIN.']
+    m.finish();standardize_first7(m);return m
 
-def compact_power(m):
+def compact_power(m,header_y=13.2):
     """The source's unshrouded 2x5 fits 4 HP; a boxed IDC header does not."""
-    m.power_connector={'x':m.width/2,'y':11.5,'rotation':90,'unshrouded':True}
+    m.power_connector={'x':m.width/2,'y':header_y,'rotation':90,'unshrouded':True}
     m.parts['J1'].update(value='EURORACK 10 UNSHROUDED',footprint='Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical')
     for ref in ('D901','D902'):
         m.parts[ref].update(value='MBR0540',footprint='Diode_SMD:D_SOD-123')
@@ -228,8 +243,8 @@ def razors():
     for i in (1,2):
         n=i*100;net=lambda s:f'RAZ{i}_'+s
         m.group=f'Razor {i}';m.centres[m.group]=[9.95,35 if i==1 else 68]
-        m.pot(f'RV{i*2-1}','B100k',net('BIAS_N'),net('OFFSET'),net('BIAS_P'),9.95,24 if i==1 else 54,f'RAZOR {i}')
-        m.pot(f'RV{i*2}','B100k','GND',net('CV_W'),net('CV'),9.95,39 if i==1 else 69,f'CV {i}')
+        m.pot(f'RV{i*2-1}','B100k',net('BIAS_N'),net('OFFSET'),net('BIAS_P'),9.95,25.0 if i==1 else 53.4,f'RAZOR {i}')
+        m.pot(f'RV{i*2}','B100k','GND',net('CV_W'),net('CV'),9.95,39.2 if i==1 else 67.6,f'CV {i}')
         for r,v,a,b in [(1,'10k','+12V',net('BIAS_P')),(2,'10k','-12V',net('BIAS_N')),
           (3,'10k',net('CV_W'),net('OFFSET')),(4,'10k',net('DIODE'),net('TOP_N')),
           (5,'10k',net('IN'),net('TOP_P')),(6,'10k',net('IN'),net('BOTTOM_N')),
@@ -245,9 +260,9 @@ def razors():
         m.d(n+3,net('CLIP'),net('ZENER_K'),'ZMM5V1')
         m.d(n+4,'GND',net('ZENER_K'),'ZMM5V1')
         x=5 if i==1 else 14.9
-        m.jack(f'J{i*10}',net('IN'),x,84,f'IN {i}',normal=None if i==1 else 'IN2_NORMAL')
-        m.jack(f'J{i*10+1}',net('CV'),x,98,f'CV {i}',normal=None if i==1 else 'CV2_NORMAL')
-        m.jack(f'J{i*10+2}',net('OUT'),x,112,f'OUT {i}',output=True)
+        m.jack(f'J{i*10}',net('IN'),x,82.7,f'IN {i}',normal=None if i==1 else 'IN2_NORMAL')
+        m.jack(f'J{i*10+1}',net('CV'),x,96.7,f'CV {i}',normal=None if i==1 else 'CV2_NORMAL')
+        m.jack(f'J{i*10+2}',net('OUT'),x,110.7,f'OUT {i}',output=True)
     m.r(301,'1k','RAZ1_CLIP','IN2_NORMAL','Normal connections')
     m.r(302,'1k','RAZ1_CV','CV2_NORMAL','Normal connections')
     m.notes=['Two Razor stages; OUT 1 -> IN 2 and CV 1 -> CV 2 normals.',
@@ -255,25 +270,25 @@ def razors():
       'All source signal resistor values and quantities preserved.',
       'Four local 100n IC rail bypass capacitors added.',
       'Unshrouded power header: check -12V stripe orientation.']
-    m.finish();compact_power(m);return m
+    m.finish();compact_power(m,13.5);standardize_first7(m);return m
 
 def valmorification():
     m=Circuit('valmorification','VALMORIFICATION',4,19.9)
     m.group='Rate and slope controls';m.centres[m.group]=[9.95,42]
-    m.pot('RV1','B100k','-12V','FREQ_W','+12V',9.95,24,'FREQ')
-    m.pot('RV2','B100k','GND','FREQ_CVW','FREQ_CV',9.95,39,'FREQ CV')
-    m.pot('RV3','B100k','GND','RISE_W','RISE_CV',9.95,54,'RISE')
-    m.pot('RV4','B100k','GND','FALL_W','FALL_CV',9.95,69,'FALL')
+    m.pot('RV1','B100k','-12V','FREQ_W','+12V',9.95,25.4,'FREQ')
+    m.pot('RV2','B100k','GND','FREQ_CVW','FREQ_CV',9.95,39.5,'FREQ CV')
+    m.pot('RV3','B100k','GND','RISE_W','RISE_CV',9.95,53.6,'RISE')
+    m.pot('RV4','B100k','GND','FALL_W','FALL_CV',9.95,67.7,'FALL')
     # 100k normal-bias resistors follow the source PCB and BOM; the old
     # schematic shows 10k here. The other ten-kilohm resistor is R12.
     for row in [(1,'100k','+12V','RISE_NORMAL'),(2,'100k','+12V','FALL_NORMAL'),
       (3,'100k','RISE_W','RISE_B'),(4,'3k3','RISE_B','GND'),
       (5,'100k','FALL_W','FALL_B'),(6,'3k3','FALL_B','GND'),
       (7,'100k','FREQ_W','RATE_B'),(8,'100k','FREQ_CVW','RATE_B'),(9,'1k8','RATE_B','GND')]:m.r(*row)
-    m.jack('J10','GATE',5,84,'GATE',normal='CYCLE')
-    m.jack('J11','FREQ_CV',14.9,84,'FREQ')
-    m.jack('J12','RISE_CV',5,98,'RISE',normal='RISE_NORMAL')
-    m.jack('J13','FALL_CV',14.9,98,'FALL',normal='FALL_NORMAL')
+    m.jack('J10','GATE',5,82.8,'GATE',normal='CYCLE')
+    m.jack('J11','FREQ_CV',14.9,82.8,'FREQ')
+    m.jack('J12','RISE_CV',5,96.8,'RISE',normal='RISE_NORMAL')
+    m.jack('J13','FALL_CV',14.9,96.8,'FALL',normal='FALL_NORMAL')
     m.group='Slope core';m.centres[m.group]=[9.95,66]
     for row in [(10,'100k','GATE','GND'),(11,'100k','GATE','SERVO_N'),
       (12,'10k','SERVO','DRIVE'),(13,'10M','SERVO_N','COMPENSATION'),
@@ -297,15 +312,15 @@ def valmorification():
       (24,'3k3','ENV','LED')]:m.r(*row)
     m.op('U1',3,'HYSTERESIS','THRESHOLD','SCHMITT','TL074')
     m.op('U1',4,'GND','INV_SUM','INV','TL074')
-    m.jack('J14','OUT',5,112,'OUT',output=True)
-    m.jack('J15','INV_OUT',14.9,112,'INV',output=True)
-    m.led('D1','LED',3.5,16.3,bipolar=False)
+    m.jack('J14','OUT',5,110.8,'OUT',output=True)
+    m.jack('J15','INV_OUT',14.9,110.8,'INV',output=True)
+    m.led('D1','LED',3.5,18.0,bipolar=False)
     m.notes=['Unpatched GATE cycles; external gate or slew signal breaks normal.',
       'Rise/fall jacks switch respective pots to CV attenuation.',
       'R1/R2 = 100k per source PCB/BOM (old schematic: 10k).',
       '22n integrator / 22p compensation / 3k3 LED resistor.',
       'Two 100n bypass capacitors added; unshrouded power header.']
-    m.finish();compact_power(m);return m
+    m.finish();compact_power(m,13.0);standardize_first7(m);return m
 
 BUILDERS={'hypster':hypster,'triple-sloth':sloth,'lets-splosh':splosh,'choral-generator':choral,'razors':razors,'valmorification':valmorification}
 

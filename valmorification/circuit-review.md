@@ -24,12 +24,12 @@ The Schmitt output returns through 1k to the GATE jack's normal contact, enablin
 | 1k / 1k8 / 3k3 | 3 / 1 / 3 | Includes the 3k3 LED resistor |
 | 10k / 100k / 220k / 10M | 1 / 13 / 2 / 1 | Matches PCB/BOM; see R1/R2 above |
 | 22pF / 22nF | 1 / 1 | C0G dielectric selected |
-| 10uF rail capacitors | 2 | 50 V X7R selected; source requires at least 25 V |
+| 10uF rail capacitors | 2 | >=25 V 0805 MLCC (X5R/X7R), per source |
 | TL074 / BC847 / BC857 | 1 / 2 / 2 | Matches source |
 | B100k pots / switched jacks / red LED | 4 / 6 / 1 | 3 mm LED |
 | MBR0540 series protection | 2 | SOD-123, as source |
 | 100nF bypass capacitors | 2 | Added, one per IC rail |
 
-The source's inter-board headers are omitted on this one-PCB layout. The rear power header is an unshrouded 2x5; boxed IDC headers do not fit. Alpha A-4729 pots use 6 mm T18 splines and knobs no larger than 10 mm. The panel adds a defined aperture for the 3 mm LED; its source template does not mark one. The new panel is not claimed to fit an original NLC board.
+The source's inter-board headers are omitted on this one-PCB layout. The rear power header is an unshrouded 2x5; boxed IDC headers do not fit. Alpha A-4729 pots use 6 mm T18 splines and knobs no larger than 10 mm. The panel places `OUT` on the bottom-left and `INV` on the bottom-right (reversed left-to-right relative to NLC's panel) and adds a defined 3.2 mm aperture for the red LED `D1` centred at `(3.5, 18.0)` mm (clear of `RV1` and the top power header). Note an inherited NLC caveat: `D1` is driven directly from bipolar `ENV` through `3k3` without an antiparallel diode, exposing it to `-6.6 V` to `-10.5 V` reverse bias (current-limited to `<2 mA`). Rear silkscreen labels identify `Q1:857`, `Q2:847`, `Q3:857`, `Q4:847`, `U1`, `D901` and `D902`. The new panel is not claimed to fit an original NLC board.
 
 Bench checks still required: rails/current, free-running waveform, rate and slope ranges, external gate response, stepped-input slew, rise/fall CV attenuation, inverse-output polarity and LED indication. No measured timing range, audio behaviour, accuracy or stability is claimed.

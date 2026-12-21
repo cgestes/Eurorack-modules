@@ -1,10 +1,10 @@
 References,Quantity,Value,Footprint,Fit A0,Notes
-"C911,C912,C913,C914",4,100n,Capacitor_SMD:C_0805_2012Metric,YES,"Nonpolar MLCC; >=25 V (50 V where specified); C0G for pF/nF timing/filter parts, X7R for uF. Check effective capacitance under bias."
-"R101,R102,R103,R104,R105,R106,R107,R110,R111,R201,R202,R203,R204,R205,R206,R207,R210,R211",18,10k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
-"C901,C902",2,10u 50V,Capacitor_SMD:C_0805_2012Metric,YES,"Nonpolar MLCC; >=25 V (50 V where specified); C0G for pF/nF timing/filter parts, X7R for uF. Check effective capacitance under bias."
-"R112,R113,R212,R213,R301,R302",6,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
-"R109,R209",2,22k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
-"R108,R208",2,47k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"C911,C912,C913,C914",4,100n,Capacitor_SMD:C_0805_2012Metric,YES,"Nonpolar MLCC, >=25 V X7R, 0805."
+"R101,R102,R103,R104,R105,R106,R107,R110,R111,R201,R202,R203,R204,R205,R206,R207,R210,R211",18,10k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W."
+"C901,C902",2,10u 25V,Capacitor_SMD:C_0805_2012Metric,YES,Nonpolar 10uF >=25 V X5R/X7R MLCC in 0805 (e.g. Murata GRM21BR61E106KA73L or Taiyo Yuden TMK212BBJ106MG-T). Check effective capacitance under DC bias.
+"R112,R113,R212,R213,R301,R302",6,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W."
+"R109,R209",2,22k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W."
+"R108,R208",2,47k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W."
 "RV1,RV2,RV3,RV4",4,B100k,Arcore:Alpha_RD901F_A4729,YES,"Alpha RD901F-40-15K-B100K, Tayda A-4729; 6 mm T18 spline; use knobs at most 10 mm diameter, or bare splined shafts. Seat height 10 mm."
 J1,1,EURORACK 10 UNSHROUDED,Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical,YES,"Unshrouded 2x5 / 2.54 mm header, rear mount. Cable red stripe at pins 1/2: -12V; verify orientation. Boxed IDC headers do not fit this footprint."
 "D101,D102,D201,D202",4,LL4148,Diode_SMD:D_MiniMELF,YES,LL4148 MiniMELF; pad 1 cathode.

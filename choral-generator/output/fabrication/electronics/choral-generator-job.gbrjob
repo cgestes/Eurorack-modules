@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.5"
     },
-    "CreationDate": "2026-12-21T03:06:17+01:00"
+    "CreationDate": "2026-12-21T13:16:48+01:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -14,8 +14,8 @@
       "Revision": "A0 engineering prototype"
     },
     "Size": {
-      "X": 89.95,
-      "Y": 113.05
+      "X": 89.75,
+      "Y": 108.55
     },
     "LayerNumber": 2,
     "BoardThickness": 1.6,
@@ -41,6 +41,16 @@
     {
       "Path": "choral-generator-B_Cu.gbl",
       "FileFunction": "Copper,L2,Bot",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "choral-generator-F_Paste.gtp",
+      "FileFunction": "SolderPaste,Top",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "choral-generator-B_Paste.gbp",
+      "FileFunction": "SolderPaste,Bot",
       "FilePolarity": "Positive"
     },
     {

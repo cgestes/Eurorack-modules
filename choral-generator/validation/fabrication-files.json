@@ -1,32 +1,34 @@
 {
   "electronics": {
-    "board_sha256": "297ad008689069321f9abe28a6ea92cddd1f957f83f3ed35e47b3fa07f65261d",
-    "zip_sha256": "cd0928dc22e3d278ca896e49f5df3ac6f491db05f4463aee727e9f95cd99c532",
+    "board_sha256": "0f0c90b9bfc2fedac0c0be30f081c92f6006a9777225b435191462160b1893c1",
+    "zip_sha256": "e4af61be24128dbb9449c00389cc93e628b9714290351246efde3bcd7f1ff144",
     "files": {
-      "choral-generator-Edge_Cuts.gm1": "77f75d646eefe97f1bab5669a96f4cb5f88da8062aeb969734aeeb83a5e07d2c",
-      "choral-generator-F_Mask.gts": "63172eccb449b42fb84e73a9f28c81bbed1fe6c3a4c14f664b8b93a4993e5915",
-      "choral-generator-B_Mask.gbs": "9d9ecd73bef29f965adc425f66d37104005e29c2cc313d2009508044edb08755",
-      "choral-generator-F_Silkscreen.gto": "c322a16886762573cc6acab6646b455abdf29d73681f3d8ac0f44dfe6e9d83ce",
-      "choral-generator-B_Silkscreen.gbo": "aa4ba5df641965982b29344f5b38ae7505957a48f466edc0db8aa008b58e9217",
-      "choral-generator-F_Cu.gtl": "2c869833b59c655e6f38ce5a0b2cc54811d99f18b08e82b9cd97bd13077f41b1",
-      "choral-generator-PTH.drl": "f6d3dde268d235a620c10ceca407b1d705b234c03f5aeed55c71d006daa5d8d6",
-      "choral-generator-NPTH.drl": "e0957e8b5a93334c98592669fb1451a8ae301f23218a3b37f979bc95f7f41c8c",
-      "choral-generator-B_Cu.gbl": "0c757824e040f12b2d395e3dfc60523c88b23ced9403e3fe54a23f78cdc7e88a"
+      "choral-generator-Edge_Cuts.gm1": "8a6689830256f228a71a31b57ea7eec4e699e6d38ed29b696780d2a00ab4b320",
+      "choral-generator-F_Mask.gts": "a726515983dcb12ec130f3d8e5d1794f24684cf219f3667c3f53333ccb0b4803",
+      "choral-generator-F_Paste.gtp": "91276920230c72037d4e4620c29b7ea1bb2e636eb993c4d8a773736db09d6c8f",
+      "choral-generator-B_Paste.gbp": "218c69683e61cf600a73842549172f50af6358c243283e36b68bd07d4434adb5",
+      "choral-generator-B_Mask.gbs": "88d74d6c248dad89dfa3e662f53984dc7de0fd649ea32b33c5d398a23c3b89de",
+      "choral-generator-F_Silkscreen.gto": "5236755a4de0ff332b99066ab09f7154586f60eee8592d72bfed0383c6658076",
+      "choral-generator-B_Silkscreen.gbo": "13d4db3614193b52092333da6eed243a07590f48d6f7f740d45dc842031023ae",
+      "choral-generator-F_Cu.gtl": "0d22372c66f46b0523d577c6f28bf313b46cfed27132cd63c2459b458e35b831",
+      "choral-generator-PTH.drl": "cecfc17c9ecda11dfc5507cb68bcbe46c5c431dabd6bf5701594dcb480c2b6fa",
+      "choral-generator-NPTH.drl": "b2d61edc42e8a6be2b9a0bf5578e0eea8419c1cfcf47066380a42ea2ddfd2c9e",
+      "choral-generator-B_Cu.gbl": "888a32bb1b8541a34c1dc0cc7c0e01fefdb282715c70c69f6c575f37d7f8fcf4"
     }
   },
   "panel": {
-    "board_sha256": "0f1a6802fea5d9a2310b3773947e1ed8c45196321925db7423ef2e1e0eaa29d1",
-    "zip_sha256": "8dbc1ae547d5ce7d471220b805b339a02b04993af4b6c96548438191423d848d",
+    "board_sha256": "7bbb81e9cbc30574558e024f0eeead0d2ca1166aef48fb2db37e121dee47c4f1",
+    "zip_sha256": "f1f3ae9632f84d7fb553299e5380b35f54210ade63abd939e70ed79e0ce9e0a1",
     "files": {
-      "choral-generator-panel-B_Cu.gbl": "8572e02738fbdef07b54dc40ba396134a59d65959d1f0ef4811b8afba9f2dedc",
-      "choral-generator-panel-F_Cu.gtl": "6f29287c9c53317edfa9a345970aa36a98b5b21f5be732f793215145b17a86de",
-      "choral-generator-panel-NPTH.drl": "0d465dc7fa740816f4e4347294dca2565f8fdb8d85f289572aff500b31b945f9",
-      "choral-generator-panel-B_Mask.gbs": "270ca5fc362da81d765b0480daaca8be9b6bb20957a13382b58b1c4453205c99",
-      "choral-generator-panel-F_Silkscreen.gto": "fc541556abecb715cbea703428f6a713a5718929961e700940fc67a1a5095320",
-      "choral-generator-panel-B_Silkscreen.gbo": "92cb0536ad0bf2f86634fc6a9479c570cef62dddd6da453288f5a14009d5d94c",
-      "choral-generator-panel-PTH.drl": "871677ee41a7fbd263c2dfab8d97750d2045f170ebb5ce7f2db8d975d102f7b0",
-      "choral-generator-panel-F_Mask.gts": "25928ba2df18e320e3225cd352884f1300277ad98a1328226f1279677d41bcf9",
-      "choral-generator-panel-Edge_Cuts.gm1": "66124e93c227f4b23b7961c0457ce46a378892938313d4cca06408b775b4fb4e"
+      "choral-generator-panel-B_Cu.gbl": "9fadf52478a0988112ad2fda46080bf8691f6d0a9c209124b6d6cbff5e085782",
+      "choral-generator-panel-F_Cu.gtl": "6c71b687e63ce78e0db2b6b8e9eae84d37874e6576b3669dacd6ba7d6040e183",
+      "choral-generator-panel-NPTH.drl": "97f908a615624e572c296c99f15178f5de2ab26a132e002318dce1df7746b2a2",
+      "choral-generator-panel-B_Mask.gbs": "bea0652197a212d4fbee3859739424c6617f5c20d4fc1ebb94b877987a4d9f99",
+      "choral-generator-panel-F_Silkscreen.gto": "e36a7f545047a664dad2376c9863afb619bc695d32d7c335577d53a6e0866dd1",
+      "choral-generator-panel-B_Silkscreen.gbo": "cbc395b180585616831221e75a341cdcedcd539cf71b370cdb1763e75eb62790",
+      "choral-generator-panel-PTH.drl": "50ff12fb3af1608731acd22dd005fff91b7e69baa61958548e942ada3bd7964a",
+      "choral-generator-panel-F_Mask.gts": "f7ca153e664e0b6228a5b0761585449c768a1cda9d3c47c91cd07e67852bf9db",
+      "choral-generator-panel-Edge_Cuts.gm1": "aa08a0f847f22982a3908379e07636bcb9cf3dd2c5af8f72c93341afb3a49c8e"
     }
   }
 }

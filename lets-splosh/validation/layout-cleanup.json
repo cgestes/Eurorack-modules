@@ -8,5 +8,37 @@
     "action": "remove_stranded_thermal",
     "reference": "D603",
     "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J601",
+    "pad": "S"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "D303",
+    "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J1",
+    "pad": "3"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J1",
+    "pad": "4"
+  },
+  {
+    "action": "remove_router_stub",
+    "net": "+12V",
+    "from_mm": [
+      85.837,
+      87.290913
+    ],
+    "to_mm": [
+      85.837,
+      87.2909
+    ]
   }
 ]

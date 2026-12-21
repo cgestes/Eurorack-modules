@@ -5,6 +5,7 @@ import shutil
 import sys
 import pcbnew as p
 from layout_constraints import apply_constraints, point
+from via_rules import write_rule
 
 ROOT=Path(__file__).resolve().parents[1]
 REMOVED=[]  # Keep KiCad SWIG wrappers alive while their parent boards are in use.
@@ -21,6 +22,7 @@ def restore_rules(slug, original_bytes=None):
     source=ROOT/slug/'electronics'/name
     if original_bytes is not None:source.write_bytes(original_bytes)
     shutil.copyfile(source,directory(slug)/name)
+    write_rule(directory(slug),slug) # Staged DRC must apply it too.
 
 
 def prepare(slug):

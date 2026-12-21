@@ -6,9 +6,9 @@
   "height": 128.5,
   "board": [
     0.7,
-    7,
+    10.0,
     59.2,
-    113
+    108.5
   ],
   "credit": "Ian Fritz / Nonlinearcircuits Eurorack adaptation",
   "controls": [
@@ -216,7 +216,9 @@
       "x": 10.3,
       "y": 64,
       "label": "SHAPE",
-      "hole": 6.5
+      "hole": 6.5,
+      "up_label": "SQUIR",
+      "down_label": "CURLY"
     },
     {
       "ref": "SW2",
@@ -225,8 +227,8 @@
       "y": 64,
       "label": "WILD",
       "hole": 6.5,
-      "up_label": "MILD",
-      "down_label": "WILD"
+      "up_label": "WILD",
+      "down_label": "MILD"
     }
   ],
   "groups": {
@@ -2612,9 +2614,9 @@
       "footprint": "Arcore:Toggle_SPDT_4.7mm",
       "lib": "Switch:SW_SPDT",
       "pins": {
-        "1": "SHAPE_A",
+        "1": "SHAPE_B",
         "2": "SHAPE_COMMON",
-        "3": "SHAPE_B"
+        "3": "SHAPE_A"
       },
       "group": "Shape switches",
       "description": "",
@@ -2628,9 +2630,9 @@
       "footprint": "Arcore:Toggle_SPDT_4.7mm",
       "lib": "Switch:SW_SPDT",
       "pins": {
-        "1": "WILD",
+        "1": null,
         "2": "SHAPE_COMMON",
-        "3": null
+        "3": "WILD"
       },
       "group": "Shape switches",
       "description": "",
@@ -2693,7 +2695,7 @@
     },
     "C901": {
       "kind": "C",
-      "value": "10u 50V",
+      "value": "10u 25V",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "lib": "Device:C",
       "pins": {
@@ -2708,7 +2710,7 @@
     },
     "C902": {
       "kind": "C",
-      "value": "10u 50V",
+      "value": "10u 25V",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "lib": "Device:C",
       "pins": {
@@ -2978,5 +2980,10 @@
       "path": "/abd19e77-32d9-5be1-abb7-e67ff0a211f8/8192ed18-fc8f-5dd2-9f90-de6bf38c8afb"
     }
   },
-  "sheet_count": 10
+  "sheet_count": 10,
+  "power_connector": {
+    "x": 30.3,
+    "y": 15.6,
+    "rotation": 90
+  }
 }

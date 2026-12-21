@@ -4,9 +4,9 @@
   "both_power_rails_series_protected": true,
   "raw_power_nodes": {
     "RAW_N": [
-      "D2:1",
       "J1:1",
-      "J1:2"
+      "J1:2",
+      "D2:1"
     ],
     "RAW_P": [
       "J1:9",
@@ -37,22 +37,29 @@
       "capacitor": "C106",
       "ic": "U101",
       "rail": "+12V",
-      "rail_pad_centre_distance_mm": 1.801
+      "rail_pad_centre_distance_mm": 2.051
     },
     {
       "capacitor": "C206",
       "ic": "U201",
       "rail": "+12V",
-      "rail_pad_centre_distance_mm": 1.801
+      "rail_pad_centre_distance_mm": 2.051
     },
     {
       "capacitor": "C306",
       "ic": "U301",
       "rail": "+12V",
-      "rail_pad_centre_distance_mm": 1.801
+      "rail_pad_centre_distance_mm": 2.051
     }
   ],
   "nearest_available_100n": [
+    {
+      "ic": "U201",
+      "supply_pin": "4",
+      "rail": "-12V",
+      "nearest_100n": "C207",
+      "pad_centre_distance_mm": 2.215
+    },
     {
       "ic": "U301",
       "supply_pin": "4",
@@ -69,121 +76,114 @@
     },
     {
       "ic": "U201",
-      "supply_pin": "4",
-      "rail": "-12V",
-      "nearest_100n": "C207",
-      "pad_centre_distance_mm": 2.215
+      "supply_pin": "8",
+      "rail": "+12V",
+      "nearest_100n": "C206",
+      "pad_centre_distance_mm": 2.051
     },
     {
       "ic": "U301",
       "supply_pin": "8",
       "rail": "+12V",
       "nearest_100n": "C306",
-      "pad_centre_distance_mm": 1.801
+      "pad_centre_distance_mm": 2.051
     },
     {
       "ic": "U101",
       "supply_pin": "8",
       "rail": "+12V",
       "nearest_100n": "C106",
-      "pad_centre_distance_mm": 1.801
-    },
-    {
-      "ic": "U201",
-      "supply_pin": "8",
-      "rail": "+12V",
-      "nearest_100n": "C206",
-      "pad_centre_distance_mm": 1.801
+      "pad_centre_distance_mm": 2.051
     }
   ],
   "opposite_side_lead_courtyard_intersections": [],
   "routed_net_geometry": {
     "+12V": {
-      "track_length_mm": 179.77,
-      "vias": 4
+      "track_length_mm": 145.518,
+      "vias": 6
     },
     "-12V": {
-      "track_length_mm": 110.607,
+      "track_length_mm": 101.003,
       "vias": 3
     },
     "/RAW_N": {
-      "track_length_mm": 10.268,
+      "track_length_mm": 10.293,
       "vias": 0
     },
     "/RAW_P": {
-      "track_length_mm": 10.168,
+      "track_length_mm": 10.193,
       "vias": 0
     },
     "/Voice1/AMP_IN": {
-      "track_length_mm": 7.043,
+      "track_length_mm": 6.696,
       "vias": 0
     },
     "/Voice1/AMP_OUT": {
-      "track_length_mm": 19.489,
-      "vias": 3
+      "track_length_mm": 20.381,
+      "vias": 0
     },
     "/Voice1/CLIP": {
       "track_length_mm": 10.242,
       "vias": 0
     },
     "/Voice1/CV": {
-      "track_length_mm": 6.029,
+      "track_length_mm": 6.219,
       "vias": 0
     },
     "/Voice1/EDGE": {
-      "track_length_mm": 9.033,
+      "track_length_mm": 7.638,
       "vias": 0
     },
     "/Voice1/ENV": {
-      "track_length_mm": 5.411,
+      "track_length_mm": 4.027,
       "vias": 0
     },
     "/Voice1/FREQ_W": {
-      "track_length_mm": 5.717,
+      "track_length_mm": 2.876,
       "vias": 0
     },
     "/Voice1/LP": {
-      "track_length_mm": 14.311,
+      "track_length_mm": 10.617,
       "vias": 0
     },
     "/Voice1/OSC": {
-      "track_length_mm": 30.68,
-      "vias": 1
+      "track_length_mm": 28.321,
+      "vias": 0
     },
     "/Voice1/OUT": {
       "track_length_mm": 10.944,
       "vias": 0
     },
     "/Voice1/RECT": {
-      "track_length_mm": 7.148,
+      "track_length_mm": 8.116,
       "vias": 0
     },
     "/Voice1/SUM": {
-      "track_length_mm": 27.655,
-      "vias": 0
+      "track_length_mm": 26.793,
+      "vias": 2
     },
     "/Voice1/TRIG": {
-      "track_length_mm": 19.297,
+      "track_length_mm": 8.311,
       "vias": 1
     },
     "/Voice1/T_C": {
-      "track_length_mm": 28.102,
+      "track_length_mm": 25.711,
       "vias": 1
     },
     "/Voice1/T_R": {
-      "track_length_mm": 13.848,
+      "track_length_mm": 11.304,
       "vias": 0
     },
     "/Voice1/Z_MID": {
-      "track_length_mm": 10.005,
+      "track_length_mm": 9.978,
       "vias": 0
     },
     "/Voice2/AMP_IN": {
-      "track_length_mm": 10.494,
+      "track_length_mm": 6.76,
       "vias": 0
     },
     "/Voice2/AMP_OUT": {
-      "track_length_mm": 18.945,
+      "track_length_mm": 23.442,
       "vias": 2
     },
     "/Voice2/CLIP": {
@@ -191,15 +191,15 @@
       "vias": 0
     },
     "/Voice2/CV": {
-      "track_length_mm": 6.029,
+      "track_length_mm": 5.529,
       "vias": 0
     },
     "/Voice2/EDGE": {
-      "track_length_mm": 9.033,
-      "vias": 2
+      "track_length_mm": 8.825,
+      "vias": 0
     },
     "/Voice2/ENV": {
-      "track_length_mm": 24.053,
+      "track_length_mm": 23.561,
       "vias": 0
     },
     "/Voice2/FREQ_W": {
@@ -211,7 +211,7 @@
       "vias": 0
     },
     "/Voice2/OSC": {
-      "track_length_mm": 30.263,
+      "track_length_mm": 41.596,
       "vias": 0
     },
     "/Voice2/OUT": {
@@ -219,52 +219,52 @@
       "vias": 0
     },
     "/Voice2/RECT": {
-      "track_length_mm": 7.168,
+      "track_length_mm": 8.116,
       "vias": 0
     },
     "/Voice2/SUM": {
-      "track_length_mm": 45.975,
+      "track_length_mm": 38.124,
       "vias": 2
     },
     "/Voice2/TRIG": {
-      "track_length_mm": 19.297,
+      "track_length_mm": 19.721,
       "vias": 1
     },
     "/Voice2/T_C": {
-      "track_length_mm": 26.597,
+      "track_length_mm": 30.173,
       "vias": 0
     },
     "/Voice2/T_R": {
-      "track_length_mm": 13.01,
-      "vias": 2
+      "track_length_mm": 8.946,
+      "vias": 0
     },
     "/Voice2/Z_MID": {
-      "track_length_mm": 9.986,
+      "track_length_mm": 10.375,
       "vias": 0
     },
     "/Voice3/AMP_IN": {
-      "track_length_mm": 6.949,
+      "track_length_mm": 6.696,
       "vias": 0
     },
     "/Voice3/AMP_OUT": {
-      "track_length_mm": 22.922,
-      "vias": 2
+      "track_length_mm": 15.803,
+      "vias": 0
     },
     "/Voice3/CLIP": {
-      "track_length_mm": 10.242,
-      "vias": 2
+      "track_length_mm": 13.068,
+      "vias": 0
     },
     "/Voice3/CV": {
-      "track_length_mm": 6.029,
+      "track_length_mm": 5.529,
       "vias": 0
     },
     "/Voice3/EDGE": {
-      "track_length_mm": 12.927,
-      "vias": 2
+      "track_length_mm": 9.033,
+      "vias": 0
     },
     "/Voice3/ENV": {
-      "track_length_mm": 22.927,
-      "vias": 1
+      "track_length_mm": 27.934,
+      "vias": 0
     },
     "/Voice3/FREQ_W": {
       "track_length_mm": 5.717,
@@ -275,40 +275,40 @@
       "vias": 0
     },
     "/Voice3/OSC": {
-      "track_length_mm": 36.694,
-      "vias": 0
+      "track_length_mm": 70.161,
+      "vias": 1
     },
     "/Voice3/OUT": {
       "track_length_mm": 10.944,
       "vias": 0
     },
     "/Voice3/RECT": {
-      "track_length_mm": 7.163,
+      "track_length_mm": 8.116,
       "vias": 0
     },
     "/Voice3/SUM": {
-      "track_length_mm": 41.659,
-      "vias": 3
+      "track_length_mm": 38.113,
+      "vias": 0
     },
     "/Voice3/TRIG": {
-      "track_length_mm": 19.297,
+      "track_length_mm": 19.788,
       "vias": 1
     },
     "/Voice3/T_C": {
-      "track_length_mm": 28.102,
-      "vias": 1
+      "track_length_mm": 29.62,
+      "vias": 2
     },
     "/Voice3/T_R": {
       "track_length_mm": 8.946,
       "vias": 0
     },
     "/Voice3/Z_MID": {
-      "track_length_mm": 10.014,
+      "track_length_mm": 3.207,
       "vias": 0
     },
     "GND": {
-      "track_length_mm": 425.26,
-      "vias": 8
+      "track_length_mm": 488.848,
+      "vias": 23
     }
   },
   "physical_fit_verified": false,

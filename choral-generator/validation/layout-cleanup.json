@@ -54,5 +54,42 @@
       114.8221,
       131.8148
     ]
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "RV203",
+    "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "RV102",
+    "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J1",
+    "pad": "4"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J1",
+    "pad": "8"
+  },
+  {
+    "action": "remove_router_stub",
+    "net": "+12V",
+    "from_mm": [
+      83.450667,
+      60.207333
+    ],
+    "to_mm": [
+      83.4506,
+      60.2074
+    ]
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J1",
+    "pad": "6"
   }
 ]

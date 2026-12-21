@@ -6,8 +6,8 @@
 
 ## Design
 
-- Panel: **91.30 × 128.50 mm**, 1.6 mm FR-4, black opaque solder mask, white lettering and exposed ENIG accents.
-- Electronics: 89.90 × 113.00 mm, two layers, 1.6 mm FR-4. Front-view offset from panel top-left: (0.70, 7.00) mm. Front controls; rear SMD components and power connector.
+- Panel: **91.10 × 128.50 mm** (Doepfer lists 91.30 mm for 18 HP; this panel is 0.20 mm narrower), 1.6 mm FR-4, black opaque solder mask, white lettering and exposed ENIG accents.
+- Electronics: 89.70 × 108.50 mm, two layers, 1.6 mm FR-4. Front-view offset from panel top-left: (0.70, 10.00) mm (10.0 mm top and bottom rail clearance). Front controls; rear SMD components, trimmers, BBD sockets and power connector.
 - 252 component positions across 16 schematic sheets. Identical named nets connect across sheets; the overview links each circuit group. [Control positions](control-map.csv) and [placed component positions](output/component-positions.csv) are included.
 - Source circuit: **Andrew Fitch / Nonlinearcircuits**. Original [build guide/BOM](reference/build-and-bom.pdf) and [panel template](reference/panel-template.pdf) are retained unchanged. These independent layouts do not imply NLC endorsement.
 

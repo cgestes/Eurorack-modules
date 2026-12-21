@@ -1,32 +1,34 @@
 {
   "electronics": {
-    "board_sha256": "d9628a3ca84feb1ea1fa052edc9890ffbe43e89b2b8f74fb95f0bd12ad9bca2b",
-    "zip_sha256": "cbf4b42db9a70c578e4665ef90d16b6c993ce01ff4a93bdc581e34d694e11eb0",
+    "board_sha256": "31c36d29d0f8da376e29731a1b35685c5e281c363f277c175a7ceb2db97e00ed",
+    "zip_sha256": "fbb3b661d90216da92b3f4f0c933d976ebd15e7b059469a226177e42e53c60f5",
     "files": {
-      "hypster-F_Mask.gts": "857d605e9f8afe90a6ec5a78fe4fcdd271615d97fb11aff2e3caf7965bec48ab",
-      "hypster-PTH.drl": "8c62f8b8ab6ae9a9912a9d9523bb9dc4628616486dc0f9d3e443df7da9447400",
-      "hypster-B_Cu.gbl": "9f754222b372919253fbd0fdd2d40c2d7b2e505247ba745cb61acd63f2e4031b",
-      "hypster-F_Silkscreen.gto": "92b450a47b166f981aee1c0cb25553d8d00beacc823e61e719b7eaa3f5a02abe",
-      "hypster-B_Silkscreen.gbo": "6119262e7a30c50bc3c5d0940a20310581d829b5559defb57c086e1ec0d26f2d",
-      "hypster-F_Cu.gtl": "32e6276babb7bce0e074ee81c8756652e489068f8b324259d1977833bde0bf23",
-      "hypster-NPTH.drl": "c9a5871d54ae504f5fe6c7116b614ea4791e8150438eb574c16d63fb2a766393",
-      "hypster-B_Mask.gbs": "13692ad35424ae965b4d45c579a8887a6e66fa0e2dae477a800ec65d17d20cf4",
-      "hypster-Edge_Cuts.gm1": "0b4203fcb34601d8b148e85542f39ffbe65e84477a4ec90d87c649676ac6be10"
+      "hypster-F_Mask.gts": "5072e1d3404d0116f2e0380627e20d524700a7a7f37dc2aaf9357507db297597",
+      "hypster-PTH.drl": "e95de0eceb340f69fac0eeef4bf3549864da0e9663d1733af76e6ba56de98a22",
+      "hypster-B_Paste.gbp": "cbfc1efedb583bdd5a2402229b6805ea13aba23a4ca25073d8879c18cc0b157a",
+      "hypster-B_Cu.gbl": "abf81e96ed1f29d3f1f646df83ec386a9e478b22ab4956b3395c59e4336d98e2",
+      "hypster-F_Silkscreen.gto": "1a846ffbc875e614515cd4f3f9346fb82aebeaf2b109985d70cca0565f5799f6",
+      "hypster-B_Silkscreen.gbo": "9088d2f3955154846f8151085cb3238bc0a7d4823b3e43c3fc9500a26e27d7d4",
+      "hypster-F_Paste.gtp": "6005b1ba01a7dba4556131afb86642ece8b81da110be10797ab0010697b61ed8",
+      "hypster-F_Cu.gtl": "2869cba5795e4b99ba910e731f0ba34ce7ee23043c305c24c14eab93d663a827",
+      "hypster-NPTH.drl": "1496b53cc8c93a87c732940c2312267a7efc6e856136c20913b0f848c4e46602",
+      "hypster-B_Mask.gbs": "4e173194a295a6f97f3c694b84f2b62f5aa1a9cf27cd87bd52d62992b993ac71",
+      "hypster-Edge_Cuts.gm1": "3b386a54cd7e1927bce5769fce19150750f1bf30d191eb8899fb3db4f829fb8f"
     }
   },
   "panel": {
-    "board_sha256": "035a535d40bc4b4d8f54fb4787f5789a28d66695b95704c7b2fecadb8069f87d",
-    "zip_sha256": "78b6911a839196b504c43672bc7b446e29e00265139288b71e58b6f8e8300047",
+    "board_sha256": "f82e9cf0f2ee64acc5b0c8c41c9a69569470c5f43b838be0f4eff992162a8944",
+    "zip_sha256": "3efa5d52222b99648aa170f2183f2934371f823878f6d6738bc1e3d469203b29",
     "files": {
-      "hypster-panel-F_Silkscreen.gto": "3078b09726a7719adc17efdcbed702d22b70d045a9aa11d19d88e637e4b251b0",
-      "hypster-panel-B_Silkscreen.gbo": "85ca0fb89759f38335bdcabb8c3a1a49a7f9cc22d968f1763d6ec1d320793d53",
-      "hypster-panel-PTH.drl": "bee8141e0332eae1b27039dd76db7d63401c01e93bcf8a3f364e96360afee699",
-      "hypster-panel-Edge_Cuts.gm1": "054eee03f1fd18ef21aa1823a96c64204051c0c4f129d415c4912b066ed049b1",
-      "hypster-panel-B_Mask.gbs": "6ab458c93bfaf3b5275e6beaa4d3ddc77a0993189f2e8262cb378aa6a6231745",
-      "hypster-panel-B_Cu.gbl": "77e469c654a7468700e4382a794d6804e93f80a1e7d55fc43b7d2ea783dcd5c7",
-      "hypster-panel-F_Mask.gts": "50489c6e91a3de75e6aa64dbb508bf5d2fe654a27f7e5ba85fa9e21cf143b285",
-      "hypster-panel-F_Cu.gtl": "c5e4f64714a6f7b0a2bc522416a053d5be9163ed55aef8f8081581388dcc8fcf",
-      "hypster-panel-NPTH.drl": "2ccbe8fa603dd3fdb0c10aa1eec26d02930697f4f02417d0c49b96562909dd7d"
+      "hypster-panel-F_Silkscreen.gto": "88bfda41337689747a7668f0033ff949a172b8c1811b4997c68e641d5cd3ef20",
+      "hypster-panel-B_Silkscreen.gbo": "335685e95aa7449b8943cec4e292854893f1eabd5ab46eb697a91e3a15840a78",
+      "hypster-panel-PTH.drl": "e68b3e38f6552612ccb0dcb510ce2c1859cdb6d6b30afd6462a877be226aec02",
+      "hypster-panel-Edge_Cuts.gm1": "4ce46af47efef139f3d25e098d5b19ce5bcd63a0f73500e2445e4ee495b120d8",
+      "hypster-panel-B_Mask.gbs": "3e675fb512a07ca36aef5eb6d228776025e7cd55af97318df0005fb1d8be7b6c",
+      "hypster-panel-B_Cu.gbl": "8ed120a2dd029991e92d08be4bfcedf72577edbc1bfdd3e3ce24ecbce8ea6402",
+      "hypster-panel-F_Mask.gts": "f4806d1439d5a1d857a4965644d334e98513105c19b85354a4597c04ba67c400",
+      "hypster-panel-F_Cu.gtl": "16eed26438040dd070847a78f686842148d7e38852dcce396f0d6a84c3b53feb",
+      "hypster-panel-NPTH.drl": "82d18f1737be09710dbeb82e0fdc0377edc59d3d4e64291ead3af9de7809d441"
     }
   }
 }

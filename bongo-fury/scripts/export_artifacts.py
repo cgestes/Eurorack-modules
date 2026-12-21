@@ -4,8 +4,11 @@ import hashlib
 import json
 import os
 import subprocess
+import sys
 from zipfile import ZipFile,ZIP_DEFLATED
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT.parent/'scripts'))
+from via_rules import require_clear
 CLI=os.environ.get('KICAD_CLI','/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli')
 
 def run(*args):
@@ -16,6 +19,7 @@ def run(*args):
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def main():
+    require_clear(ROOT,'bongo-fury')
     for kind in ('erc','pcb-drc','panel-drc'):
         r=json.loads((ROOT/'validation'/f'{kind}.json').read_text())
         if kind=='erc':assert not any(s['violations'] for s in r['sheets'])
@@ -23,10 +27,12 @@ def main():
     result={}
     for name,file in [('electronics',ROOT/'electronics/bongo-fury.kicad_pcb'),('panel',ROOT/'panel/bongo-fury-panel.kicad_pcb')]:
         out=ROOT/'output/fabrication'/name;out.mkdir(parents=True,exist_ok=True)
-        run('pcb','export','gerbers','-l','F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts','-o',str(out)+os.sep,str(file))
+        layers='F.Cu,B.Cu,F.Mask,B.Mask,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts' if name=='electronics' else 'F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts'
+        run('pcb','export','gerbers','-l',layers,'-o',str(out)+os.sep,str(file))
         run('pcb','export','drill','--excellon-separate-th','--excellon-oval-format','alternate','--generate-map','--map-format','pdf','-o',str(out)+os.sep,str(file))
         zpath=out.parent/f'bongo-fury-{name}-A0-PROTOTYPE.zip'
-        files=[p for p in out.iterdir() if p.suffix in ('.gtl','.gbl','.gts','.gbs','.gto','.gbo','.gm1','.drl','.gbr')]
+        exts=('.gtl','.gbl','.gts','.gbs','.gtp','.gbp','.gto','.gbo','.gm1','.drl','.gbr') if name=='electronics' else ('.gtl','.gbl','.gts','.gbs','.gto','.gbo','.gm1','.drl','.gbr')
+        files=[p for p in out.iterdir() if p.suffix in exts]
         assert len(files)>=8
         with ZipFile(zpath,'w',ZIP_DEFLATED) as z:
             for f in sorted(files):z.write(f,f.name)

@@ -142,7 +142,7 @@ def voice(i,root):
     ref=add('U',1,'TL072',156,75,{'1':'OSC','2':'SUM','3':'GND'})
     s.symbol('Amplifier_Operational:TL072',ref,'TL072',241,75,{'5':'GND','6':'AMP_IN','7':'AMP_OUT'},FP['U'],unit=2)
     add('R',4,'75k',155,51,{'1':'SUM','2':'ENV'},90)
-    add('POT',1,'B100k ENV',191,51,{'1':'ENV','2':'ENV','3':'OSC'})
+    add('POT',1,'B100k ENV',191,51,{'1':'ENV','2':'OSC','3':'OSC'})
     add('R',5,'100k',125,137,{'1':'SUM','2':'T_R'},90)
     add('R',6,'100k',174,137,{'1':'T_R','2':'OSC'},90)
     add('C',3,'100n',151,160,{'1':'T_R','2':'GND'})
@@ -151,7 +151,7 @@ def voice(i,root):
     add('LED',3,'5mm RED',157,178,{'1':'GND','2':'T_C'},90)
     add('POT',2,'B100k FREQ',25,140,{'1':'GND','2':'FREQ_W','3':'+12V'})
     add('R',7,'100k',77,140,{'1':'FREQ_W','2':'T_C'},90)
-    add('JACK',2,'CV',24,174,{'T':'CV','TN':'GND','S':'GND'})
+    add('JACK',2,'CV',24,174,{'T':'CV','TN':None,'S':'GND'})
     add('R',8,'100k',77,174,{'1':'CV','2':'T_C'},90)
     add('R',9,'100k',193,78,{'1':'OSC','2':'AMP_IN'},90)
     add('R',10,'470k',241,51,{'1':'AMP_IN','2':'AMP_OUT'},90)
@@ -161,7 +161,7 @@ def voice(i,root):
     add('Z',5,'ZMM5V1',254,128,{'1':'Z_MID','2':'GND'},90)
     add('JACK',3,'OUT',254,156,{'T':'OUT','TN':None,'S':'GND'})
     s.symbol('Amplifier_Operational:TL072',ref,'TL072',191,102,{'4':'-12V','8':'+12V'},FP['U'],unit=3)
-    s.note('C103/104/105 equivalent: fit all three 100n.\nLED is part of the oscillator, not a status buffer.\nENV wiper is strapped to terminal 1.',18,193,0.95)
+    s.note('C103/104/105 equivalent: fit all three 100n.\nLED is part of the oscillator, not a status buffer.\nENV wiper is strapped to terminal 3 (CW = longer decay).',18,193,0.95)
     s.note('5V1 pair: ~+/-5.8 V typical.\n'+('DNP on voice 3 by default.' if i==3 else 'Fitted by default.'),218,180,1)
     s.save()
     root.items.append(f'''(sheet (at 25 {44+i*28}) (size 68 19) (stroke (width 0.254) (type default)) (fill (color 0 0 0 0))
@@ -180,8 +180,8 @@ def main():
     root.symbol('Connector_Generic:Conn_02x05_Odd_Even','J1','EURORACK 10',140,49,{str(p):'RAW_N' if p<3 else 'RAW_P' if p>8 else 'GND' for p in range(1,11)},FP['POWER'])
     root.symbol('Device:D_Schottky','D1','SS14',187,43,{'1':'+12V','2':'RAW_P'},FP['SCHOTTKY'])
     root.symbol('Device:D_Schottky','D2','SS14',187,68,{'1':'RAW_N','2':'-12V'},FP['SCHOTTKY'])
-    root.symbol('Device:C','C1','10u / 50V',235,43,{'1':'+12V','2':'GND'},FP['C'])
-    root.symbol('Device:C','C2','10u / 50V',267,68,{'1':'GND','2':'-12V'},FP['C'])
+    root.symbol('Device:C','C1','10u 25V',235,43,{'1':'+12V','2':'GND'},FP['C'])
+    root.symbol('Device:C','C2','10u 25V',267,68,{'1':'GND','2':'-12V'},FP['C'])
     for k,net in enumerate(('+12V','GND','-12V')):
         root.symbol('power:PWR_FLAG',f'#FLG0{k+1}','PWR_FLAG',213+25*k,92,{'1':net})
     root.note('Pin 1/2 = -12 V / red stripe. Pin 9/10 = +12 V.\nSS14 series protection on both rails.\nNo 5 V rail. 100n at each IC supply pin.',120,109,1.15)
@@ -190,10 +190,10 @@ def main():
             ref=f'C{i*100+6+k}'
             root.symbol('Device:C',ref,'100n',136+50*(i-1),140+30*k,{'1':net,'2':'GND'},FP['C'],desc=f'Local bypass for U{i*100+1}')
         voice(i,root)
-    root.note('C1/C2: X7R 50 V MLCC, nonpolar.\nUse regulated +/-12 V Eurorack power.\nPrototype bring-up with current limiting.',20,181,1.05)
+    root.note('C1/C2: >=25 V 0805 MLCC (e.g. X5R/X7R), nonpolar.\nUse regulated +/-12 V Eurorack power.\nPrototype bring-up with current limiting.',20,181,1.05)
     root.save()
     (ROOT/'components.json').write_text(json.dumps(PARTS,indent=2)+'\n')
-    rules={'min_clearance':0.2,'min_track_width':0.25,'min_copper_edge_clearance':0.3,'min_hole_clearance':0.25,'min_via_diameter':0.6,'min_through_hole_diameter':0.3,'min_silk_clearance':0.15,'min_text_thickness':0.15}
+    rules={'min_clearance':0.2,'min_track_width':0.2,'min_copper_edge_clearance':0.3,'min_hole_clearance':0.25,'min_via_diameter':0.6,'min_through_hole_diameter':0.3,'min_silk_clearance':0.15,'min_text_thickness':0.15}
     pro={'meta':{'filename':'bongo-fury.kicad_pro','version':1},'board':{'design_settings':{'rules':rules,'meta':{'version':2}}},'net_settings':{'classes':[{'name':'Default','clearance':0.2,'track_width':0.25,'via_diameter':0.65,'via_drill':0.3,'microvia_diameter':0.3,'microvia_drill':0.1,'diff_pair_width':0.25,'diff_pair_gap':0.2,'diff_pair_via_gap':0.25}],'meta':{'version':3}}}
     (OUT/'bongo-fury.kicad_pro').write_text(json.dumps(pro,indent=2)+'\n')
     libs=set(k.split(':')[0] for k in FP.values() if not k.startswith('Bongo:'))

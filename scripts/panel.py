@@ -41,6 +41,8 @@ def artwork(d):
                     white+=lettering(c['up_label'],x+6.6,y-3.1,2.5,2)
                     white+=lettering(c['down_label'],x+6.6,y+3.1,2.5,2)
                 else:
+                    if label and label not in (c['up_label'],c['down_label']):
+                        white+=lettering(label,x,y-8,2.1,min(12,max(5,len(label)*1.1)))
                     white+=lettering(c['up_label'],x+7.1,y-3.1,1.9,4.6)
                     white+=lettering(c['down_label'],x+7.1,y+3.1,1.9,4.6)
             else:white+=lettering(label,x,y-8,2.1,min(12,max(5,len(label)*1.1)))
@@ -69,10 +71,14 @@ def artwork(d):
         elif k=='led':
             r=c['hole']/2+.65;gold+=region(Point(x,y).buffer(r+.13).difference(Point(x,y).buffer(r-.13)))
     if d['slug']=='triple-sloth':
-        for x,t in ((8,'T'),(20.15,'A'),(32.3,'I')):gold+=lettering(t,x,49.7,2.5,1.5)
+        for x,t in ((8,'A'),(20.15,'I'),(32.3,'T')):gold+=lettering(t,x,49.2,2,1.3) # Clear of the CV nut above and the LED ring below.
     if d['slug']=='choral-generator':
         for i,y in enumerate((88,100,112),1):gold+=lettering(str(i),4.5,y+1.1,3.2,2.4)
         for i,y in enumerate((24,44,64),1):gold+=lettering(str(i),4.5,y+1.1,3.2,2.4)
+        for x in (13,35,57):
+            for ymid in (94,106):
+                gold+=base.curve([x,x],[ymid-1.1,ymid+1.0],.26)
+                gold+=base.curve([x-.85,x,x+.85],[ymid+.15,ymid+1.1,ymid+.15],.26)
     # A quiet family mark occupies the final free band on every width.
     white+=lettering('NLC',2.5 if d['hp']==4 else 3.5,121.35,1.9 if d['hp']==4 else 2.2,3 if d['hp']==4 else 4)
     white+=lettering('MODUL.ARCORE',12.25 if d['hp']==4 else w/2+1,121.35,2.3 if d['hp']==4 else 3.4,12.9 if d['hp']==4 else 18.3,gap=.20)

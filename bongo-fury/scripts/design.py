@@ -1,6 +1,6 @@
 """Single source for panel and control PCB coordinates (mm, front view)."""
 WIDTH, HEIGHT = 40.3, 128.5
-BOARD = (0.7, 7.0, 38.9, 113.0)
+BOARD = (0.7, 10.0, 38.9, 108.5)
 POT_X = (10.15, 30.15)
 JACK_X = (5.5, 15.2, 34.8)
 LED_X = 25.1

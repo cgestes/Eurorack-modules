@@ -85,7 +85,7 @@ class Planner:
 
     def fits(self, ref, loc, occupied=None):
         x,y,a = loc; geom = self.geom(ref,a)
-        bb = shifted(geom['court'],x,y,.13)
+        bb = shifted(geom['court'],x,y,.16)
         if bb[0]<self.bounds[0] or bb[1]<self.bounds[1] or bb[2]>self.bounds[2] or bb[3]>self.bounds[3]:
             return False
         if any(overlap(bb,o) for o in (self.occupied if occupied is None else occupied)):
@@ -97,19 +97,24 @@ class Planner:
 
     def add(self, ref, loc):
         self.placed[ref] = list(loc)
-        self.occupied.append(shifted(self.geom(ref,loc[2])['court'],loc[0],loc[1],.13))
+        self.occupied.append(shifted(self.geom(ref,loc[2])['court'],loc[0],loc[1],.16))
 
     def clear_line(self, a, b, net, pads, width=.25):
         return not any(p['net'] != net and segment_hits(a,b,shifted(p['bbox'],0,0,.205+width/2)) for p in pads)
 
     def ground_via(self, pad, allpads):
         a = (pad['x'],pad['y']); choices = []
-        for length in (1.0,1.25,1.5,1.75):
+        for length in (1.1,1.25,1.4,1.55,1.75,2.0):
             for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):
                 b = (a[0]+dx*length,a[1]+dy*length)
                 if any(math.hypot(b[0]-v['at'][0],b[1]-v['at'][1])<.7 for v in self.vias):continue
                 if not (self.bounds[0]+.1<b[0]<self.bounds[2]-.1 and self.bounds[1]+.1<b[1]<self.bounds[3]-.1):continue
-                if any((p['net']!='GND' or p['through']) and overlap([b[0]-.51,b[1]-.51,b[0]+.51,b[1]+.51],p['bbox']) for p in allpads):continue
+                # Keep via copper (>=0.30 mm radius + 0.10 mm clearance = 0.40 mm) off ALL SMD pads,
+                # including same-net GND pads, so Freerouting never enables via_in_pad.
+                if any(overlap([b[0]-(.51 if p['net']!='GND' or p['through'] else .40),
+                                b[1]-(.51 if p['net']!='GND' or p['through'] else .40),
+                                b[0]+(.51 if p['net']!='GND' or p['through'] else .40),
+                                b[1]+(.51 if p['net']!='GND' or p['through'] else .40)],p['bbox']) for p in allpads):continue
                 if not self.clear_line(a,b,'GND',allpads):continue
                 choices.append((length,b))
         return min(choices)[1] if choices else None
@@ -163,6 +168,8 @@ class Planner:
             loads=[next(p for p in self.pads(r,self.placed[r]) if p['pin']==pin)
                    for r,pin in [('U5','3'),('U6','3'),('U7','3'),('U7','11')]]
             target=[sum(p[k] for p in loads)/len(loads) for k in ('x','y')]
+        if self.slug=='choral-generator' and ref=='U90':
+            target=[45.5,48.0]
         if self.slug=='choral-generator' and ref in ('U14','U24','U34'):
             bbd='U'+str(int(ref[1:])+1)
             pads=[p for p in self.pads(bbd,self.placed[bbd]) if p['pin'] in ('2','6')]
@@ -239,19 +246,48 @@ class Planner:
         # Local ground stitching at the CMOS and BBD ground pins supplements
         # each capacitor's return via; op-amp signal-ground pins are not returns.
         if self.slug=='choral-generator':
-            for ref in ('U14','U24','U34','U15','U25','U35'):
-                pin='7' if ref.endswith('4') else '1'
+            for ref in ('U14','U24','U34','U15','U25','U35','U90'):
+                pin='7' if ref.endswith('4') else '2' if ref=='U90' else '1'
                 pad=next(p for p in self.pads(ref,self.placed[ref]) if p['pin']==pin)
                 via=self.ground_via(pad,self.allpads())
                 if via:
                     self.seed.append({'net':'GND','points':[(pad['x'],pad['y']),via],'width':.30,'layer':'B.Cu','purpose':ref+' ground'})
                     self.vias.append({'net':'GND','at':via,'purpose':ref+' ground'})
+            # Second thermal ground via on opposite side of U90 (pins 6/7).
+            pad=next(p for p in self.pads('U90',self.placed['U90']) if p['pin']=='6')
+            via=self.ground_via(pad,self.allpads())
+            if via:
+                self.seed.append({'net':'GND','points':[(pad['x'],pad['y']),via],'width':.30,'layer':'B.Cu','purpose':'U90 thermal ground'})
+                self.vias.append({'net':'GND','at':via,'purpose':'U90 thermal ground'})
         for ref,pin in self.d.get('ground_pins',{}).items():
             pad=next(p for p in self.pads(ref,self.placed[ref]) if p['pin']==pin)
             via=self.ground_via(pad,self.allpads())
             if via is None:raise RuntimeError('No local logic ground via for '+ref)
             self.seed.append({'net':'GND','points':[(pad['x'],pad['y']),via],'width':.30,'layer':'B.Cu','purpose':ref+' ground'})
             self.vias.append({'net':'GND','at':via,'purpose':ref+' ground'})
+        # Add distributed ground-plane stitching vias on the first-seven boards so
+        # F.Cu and B.Cu ground pours are stitched across the full board height.
+        if self.slug in ('hypster','triple-sloth','bongo-fury','lets-splosh','choral-generator','razors','valmorification'):
+            allp=self.allpads()
+            bx,by,bw,bh=self.d['bounds']
+            nx=2 if bw<25 else 3 if bw<50 else 4
+            ny=5 if bw<25 else 6
+            for ix in range(nx):
+                for iy in range(ny):
+                    tx=bx+2.2+(bw-4.4)*(ix/(max(1,nx-1)))
+                    ty=by+8.0+(bh-16.0)*(iy/(max(1,ny-1)))
+                    best=None
+                    for dx in np.arange(-3.0,3.01,1.0):
+                        for dy in np.arange(-3.0,3.01,1.0):
+                            vx,vy=round(tx+dx,3),round(ty+dy,3)
+                            if not (bx+1.2<vx<bx+bw-1.2 and by+1.2<vy<by+bh-1.2):continue
+                            if any(math.hypot(vx-v['at'][0],vy-v['at'][1])<4.0 for v in self.vias):continue
+                            if any(overlap([vx-.85,vy-.85,vx+.85,vy+.85],p['bbox']) for p in allp):continue
+                            if any(overlap([vx-.55,vy-.55,vx+.55,vy+.55],o) for o in self.occupied):continue
+                            d=math.hypot(dx,dy)
+                            if best is None or d<best[0]:best=(d,[vx,vy])
+                    if best:
+                        self.vias.append({'net':'GND','at':best[1],'purpose':f'stitch_{ix}_{iy}'})
         result={'revision':'A0 layout correction','positions':self.placed,'local_routes':self.seed,
                 'ground_vias':self.vias,'bypass_connections':self.bypasses,'critical_nets':self.critical_nets,
                 'geometry_only':True,'native_drc_required':True,

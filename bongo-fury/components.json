@@ -20,7 +20,7 @@
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107",
     "pcb_placement": {
       "x": 20.15,
-      "y": 12,
+      "y": 15.6,
       "rotation": 90,
       "side": "B"
     }
@@ -38,7 +38,7 @@
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107",
     "pcb_placement": {
       "x": 5.45,
-      "y": 10.75,
+      "y": 14.25,
       "rotation": 0,
       "side": "B"
     }
@@ -56,13 +56,13 @@
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107",
     "pcb_placement": {
       "x": 34.95,
-      "y": 10.75,
+      "y": 14.25,
       "rotation": 0,
       "side": "B"
     }
   },
   "C1": {
-    "value": "10u / 50V",
+    "value": "10u 25V",
     "footprint": "Capacitor_SMD:C_0805_2012Metric",
     "pins": {
       "1": "+12V",
@@ -74,13 +74,13 @@
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107",
     "pcb_placement": {
       "x": 4.5,
-      "y": 15.0,
+      "y": 18.0,
       "rotation": 0,
       "side": "B"
     }
   },
   "C2": {
-    "value": "10u / 50V",
+    "value": "10u 25V",
     "footprint": "Capacitor_SMD:C_0805_2012Metric",
     "pins": {
       "1": "GND",
@@ -92,7 +92,7 @@
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107",
     "pcb_placement": {
       "x": 35.8,
-      "y": 15.0,
+      "y": 18.0,
       "rotation": 0,
       "side": "B"
     }
@@ -110,7 +110,7 @@
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107",
     "pcb_placement": {
       "x": 22.675,
-      "y": 33.655,
+      "y": 33.905,
       "rotation": 270,
       "side": "B"
     }
@@ -164,9 +164,9 @@
     "uuid": "3d879de4-5584-5f5b-817d-2482a8a3d249",
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107/fab584ad-93f9-5647-8bd5-2b7a30e54000",
     "pcb_placement": {
-      "x": 4.0,
-      "y": 18.0,
-      "rotation": 0,
+      "x": 6.45,
+      "y": 27.25,
+      "rotation": 90,
       "side": "B"
     }
   },
@@ -182,9 +182,9 @@
     "uuid": "098736b0-06f0-50f5-81e4-e190982ab88c",
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107/fab584ad-93f9-5647-8bd5-2b7a30e54000",
     "pcb_placement": {
-      "x": 6.95,
-      "y": 18.75,
-      "rotation": 270,
+      "x": 7.95,
+      "y": 19.75,
+      "rotation": 90,
       "side": "B"
     }
   },
@@ -218,8 +218,8 @@
     "uuid": "65bad839-9d16-5569-8c4c-7ba1243e243b",
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107/fab584ad-93f9-5647-8bd5-2b7a30e54000",
     "pcb_placement": {
-      "x": 9.0,
-      "y": 22.0,
+      "x": 7.95,
+      "y": 23.25,
       "rotation": 0,
       "side": "B"
     }
@@ -272,9 +272,9 @@
     "uuid": "a1d02526-a1f2-5f52-a47a-70129316290a",
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107/fab584ad-93f9-5647-8bd5-2b7a30e54000",
     "pcb_placement": {
-      "x": 14.95,
-      "y": 29.25,
-      "rotation": 270,
+      "x": 15.95,
+      "y": 33.25,
+      "rotation": 0,
       "side": "B"
     }
   },
@@ -325,7 +325,7 @@
     "footprint": "Bongo:Alpha_RD901F_A1848",
     "pins": {
       "1": "ENV",
-      "2": "ENV",
+      "2": "OSC",
       "3": "OSC"
     },
     "dnp": false,
@@ -369,9 +369,9 @@
     "uuid": "f1fe2d62-72cc-5013-a127-c9c07d2071b3",
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107/fab584ad-93f9-5647-8bd5-2b7a30e54000",
     "pcb_placement": {
-      "x": 34.0,
-      "y": 18.0,
-      "rotation": 0,
+      "x": 31.45,
+      "y": 24.25,
+      "rotation": 270,
       "side": "B"
     }
   },
@@ -387,8 +387,8 @@
     "uuid": "c1bb82d3-0c08-577a-9e1c-71f188f702f5",
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107/fab584ad-93f9-5647-8bd5-2b7a30e54000",
     "pcb_placement": {
-      "x": 28.0,
-      "y": 22.0,
+      "x": 27.95,
+      "y": 23.25,
       "rotation": 0,
       "side": "B"
     }
@@ -478,9 +478,9 @@
     "uuid": "641154a0-06b3-52ff-90f2-817005b5765b",
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107/fab584ad-93f9-5647-8bd5-2b7a30e54000",
     "pcb_placement": {
-      "x": 34.0,
-      "y": 27.0,
-      "rotation": 0,
+      "x": 31.45,
+      "y": 28.25,
+      "rotation": 90,
       "side": "B"
     }
   },
@@ -489,7 +489,7 @@
     "footprint": "Bongo:Thonkiconn_PJ301M12",
     "pins": {
       "T": "CV",
-      "TN": "GND",
+      "TN": null,
       "S": "GND"
     },
     "dnp": false,
@@ -515,7 +515,7 @@
     "uuid": "82c4bac5-55b3-569f-8c20-4440e7ea49d4",
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107/fab584ad-93f9-5647-8bd5-2b7a30e54000",
     "pcb_placement": {
-      "x": 21.45,
+      "x": 20.95,
       "y": 37.75,
       "rotation": 0,
       "side": "B"
@@ -534,7 +534,7 @@
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107/fab584ad-93f9-5647-8bd5-2b7a30e54000",
     "pcb_placement": {
       "x": 25.95,
-      "y": 28.25,
+      "y": 28.75,
       "rotation": 180,
       "side": "B"
     }
@@ -661,7 +661,7 @@
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107",
     "pcb_placement": {
       "x": 22.675,
-      "y": 67.655,
+      "y": 67.905,
       "rotation": 270,
       "side": "B"
     }
@@ -823,9 +823,9 @@
     "uuid": "3aae6eb5-31dd-55ad-8fae-a3d4281b3816",
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107/2ed324a8-cd6c-5d30-ad1b-b242e7a9958a",
     "pcb_placement": {
-      "x": 14.95,
-      "y": 63.25,
-      "rotation": 270,
+      "x": 15.95,
+      "y": 67.25,
+      "rotation": 0,
       "side": "B"
     }
   },
@@ -876,7 +876,7 @@
     "footprint": "Bongo:Alpha_RD901F_A1848",
     "pins": {
       "1": "ENV",
-      "2": "ENV",
+      "2": "OSC",
       "3": "OSC"
     },
     "dnp": false,
@@ -1040,7 +1040,7 @@
     "footprint": "Bongo:Thonkiconn_PJ301M12",
     "pins": {
       "T": "CV",
-      "TN": "GND",
+      "TN": null,
       "S": "GND"
     },
     "dnp": false,
@@ -1066,7 +1066,7 @@
     "uuid": "f8b1b1f0-7240-54b5-abfd-01922e0d62e5",
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107/2ed324a8-cd6c-5d30-ad1b-b242e7a9958a",
     "pcb_placement": {
-      "x": 21.45,
+      "x": 20.95,
       "y": 71.75,
       "rotation": 0,
       "side": "B"
@@ -1085,7 +1085,7 @@
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107/2ed324a8-cd6c-5d30-ad1b-b242e7a9958a",
     "pcb_placement": {
       "x": 25.95,
-      "y": 62.25,
+      "y": 62.75,
       "rotation": 180,
       "side": "B"
     }
@@ -1212,7 +1212,7 @@
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107",
     "pcb_placement": {
       "x": 22.675,
-      "y": 101.655,
+      "y": 101.905,
       "rotation": 270,
       "side": "B"
     }
@@ -1374,9 +1374,9 @@
     "uuid": "a869f115-7322-5a0f-b6a4-6a1ccdda6e5f",
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107/7d8c34cf-9be5-5132-bf02-486afe9607d0",
     "pcb_placement": {
-      "x": 14.95,
-      "y": 97.25,
-      "rotation": 270,
+      "x": 15.95,
+      "y": 101.25,
+      "rotation": 0,
       "side": "B"
     }
   },
@@ -1427,7 +1427,7 @@
     "footprint": "Bongo:Alpha_RD901F_A1848",
     "pins": {
       "1": "ENV",
-      "2": "ENV",
+      "2": "OSC",
       "3": "OSC"
     },
     "dnp": false,
@@ -1591,7 +1591,7 @@
     "footprint": "Bongo:Thonkiconn_PJ301M12",
     "pins": {
       "T": "CV",
-      "TN": "GND",
+      "TN": null,
       "S": "GND"
     },
     "dnp": false,
@@ -1617,7 +1617,7 @@
     "uuid": "22d93230-7f0b-57d9-ace8-0364a2ea7a7a",
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107/7d8c34cf-9be5-5132-bf02-486afe9607d0",
     "pcb_placement": {
-      "x": 21.45,
+      "x": 20.95,
       "y": 105.75,
       "rotation": 0,
       "side": "B"
@@ -1636,7 +1636,7 @@
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107/7d8c34cf-9be5-5132-bf02-486afe9607d0",
     "pcb_placement": {
       "x": 25.95,
-      "y": 96.25,
+      "y": 96.75,
       "rotation": 180,
       "side": "B"
     }
@@ -1671,9 +1671,9 @@
     "uuid": "318528e5-4ecc-575c-acb8-fda0f2b0115c",
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107/7d8c34cf-9be5-5132-bf02-486afe9607d0",
     "pcb_placement": {
-      "x": 21.0,
-      "y": 113.0,
-      "rotation": 0,
+      "x": 21.45,
+      "y": 109.75,
+      "rotation": 270,
       "side": "B"
     }
   },
@@ -1707,8 +1707,8 @@
     "uuid": "7e91f37f-32c0-596d-958e-10ef963838f7",
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107/7d8c34cf-9be5-5132-bf02-486afe9607d0",
     "pcb_placement": {
-      "x": 20.0,
-      "y": 117.0,
+      "x": 19.95,
+      "y": 116.25,
       "rotation": 0,
       "side": "B"
     }
@@ -1725,8 +1725,8 @@
     "uuid": "2fc6e059-2292-5532-8df0-1b1431e1fdcf",
     "path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107/7d8c34cf-9be5-5132-bf02-486afe9607d0",
     "pcb_placement": {
-      "x": 29.0,
-      "y": 117.0,
+      "x": 20.45,
+      "y": 113.25,
       "rotation": 0,
       "side": "B"
     }

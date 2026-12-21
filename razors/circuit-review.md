@@ -12,7 +12,7 @@ The mixer drives a 1k resistor, a back-to-back 5.1 V Zener limiter and another 1
 | LL4148 / 5.1 V Zener | 4 / 4 | Matches source |
 | TL074 / TL072 | 1 / 1 | Matches source |
 | B100k pots / mono switched jacks | 4 / 6 | Matches source |
-| 10uF rail capacitors | 2 | 50 V X7R selected; source requires at least 25 V |
+| 10uF rail capacitors | 2 | >=25 V 0805 MLCC (X5R/X7R), per source |
 | MBR0540 series protection | 2 | SOD-123, as source |
 | 100nF bypass capacitors | 4 | Added, one per IC rail |
 

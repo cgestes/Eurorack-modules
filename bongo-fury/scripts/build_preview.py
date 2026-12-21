@@ -25,7 +25,7 @@ def bom():
             if fp.startswith('Resistor'):note='1%, 0805, >=0.125 W'
             if value=='100n':note='>=25 V; timing caps in groups of three per voice'
             if value=='10n':note='C0G preferred, >=25 V'
-            if value=='10u / 50V':note='Nonpolar X7R MLCC; check effective capacitance at 12 V'
+            if value.startswith('10u'):note='Nonpolar 10uF >=25 V X5R/X7R MLCC in 0805; check effective capacitance at 12 V'
             if value.startswith('B100k'):note='Alpha RD901F-40-15R1-B100K-00D; Tayda A-1848; 6.35 mm shaft'
             if fp.startswith('Bongo:Thonk'):note='PJ301M-12; fit panel first; nominal 1 mm spacer to match 10 mm pot height'
             if value=='5mm RED':note='Diffused red LED; nonlinear element, forward characteristic affects tuning'
@@ -53,7 +53,7 @@ def pdf():
     rows=[('Rail slots','7.45 / 32.85','3.00 / 125.50','5.00 x 3.25'),('ENV shafts','10.15','24 / 58 / 92','7.50 dia'),('FREQ shafts','30.15','24 / 58 / 92','7.50 dia'),('TRIG jacks','5.50','41 / 75 / 109','6.40 dia'),('CV jacks','15.20','41 / 75 / 109','6.40 dia'),('LEDs','25.10','41 / 75 / 109','5.20 dia'),('OUT jacks','34.80','41 / 75 / 109','6.40 dia')]
     for j,row in enumerate([('Aperture','X','Y','Size')]+rows):
         for x,t in zip((141,174,208,250),row):c.drawString(x*mm,(154-j*7)*mm,t)
-    notes=['PCB: 38.90 x 113.00 mm; starts at panel (0.70, 7.00).',
+    notes=['PCB: 38.90 x 108.50 mm; starts at panel (0.70, 10.00).',
            'Pot pitch: 20 mm. Preview assumes 12.5 mm knobs.',
            'Pot body/shaft-seat height: nominal 10 mm above PCB.',
            'Thonkiconn jack body: nominal 9 mm above PCB.',

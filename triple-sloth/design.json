@@ -6,16 +6,16 @@
   "height": 128.5,
   "board": [
     0.7,
-    7,
+    10.0,
     38.9,
-    113
+    108.5
   ],
   "credit": "Andrew Fitch / Nonlinearcircuits",
   "controls": [
     {
       "ref": "D10",
       "kind": "led",
-      "x": 32.3,
+      "x": 20.15,
       "y": 53,
       "label": "",
       "hole": 5.2
@@ -23,7 +23,7 @@
     {
       "ref": "J173",
       "kind": "jack",
-      "x": 32.3,
+      "x": 20.15,
       "y": 64,
       "label": "X",
       "hole": 6.4,
@@ -32,7 +32,7 @@
     {
       "ref": "J183",
       "kind": "jack",
-      "x": 32.3,
+      "x": 20.15,
       "y": 80,
       "label": "Y",
       "hole": 6.4,
@@ -41,7 +41,7 @@
     {
       "ref": "J193",
       "kind": "jack",
-      "x": 32.3,
+      "x": 20.15,
       "y": 96,
       "label": "Z",
       "hole": 6.4,
@@ -50,7 +50,7 @@
     {
       "ref": "RV1",
       "kind": "pot",
-      "x": 30.15,
+      "x": 10.15,
       "y": 25,
       "label": "APATHY",
       "hole": 7.5
@@ -58,17 +58,17 @@
     {
       "ref": "J12",
       "kind": "jack",
-      "x": 30.15,
+      "x": 10.15,
       "y": 43,
       "label": "APATHY CV",
       "hole": 6.4,
       "output": false,
-      "rotation": 270
+      "rotation": 90
     },
     {
       "ref": "D23",
       "kind": "led",
-      "x": 20.15,
+      "x": 8,
       "y": 53,
       "label": "",
       "hole": 5.2
@@ -76,7 +76,7 @@
     {
       "ref": "J165",
       "kind": "jack",
-      "x": 20.15,
+      "x": 8,
       "y": 64,
       "label": "X",
       "hole": 6.4,
@@ -85,7 +85,7 @@
     {
       "ref": "J175",
       "kind": "jack",
-      "x": 20.15,
+      "x": 8,
       "y": 80,
       "label": "Y",
       "hole": 6.4,
@@ -94,7 +94,7 @@
     {
       "ref": "J185",
       "kind": "jack",
-      "x": 20.15,
+      "x": 8,
       "y": 96,
       "label": "Z",
       "hole": 6.4,
@@ -103,7 +103,7 @@
     {
       "ref": "RV2",
       "kind": "pot",
-      "x": 10.15,
+      "x": 30.15,
       "y": 25,
       "label": "TORPOR",
       "hole": 7.5
@@ -111,17 +111,17 @@
     {
       "ref": "J34",
       "kind": "jack",
-      "x": 10.15,
+      "x": 30.15,
       "y": 43,
       "label": "TORPOR CV",
       "hole": 6.4,
       "output": false,
-      "rotation": 90
+      "rotation": 270
     },
     {
       "ref": "D33",
       "kind": "led",
-      "x": 8,
+      "x": 32.3,
       "y": 53,
       "label": "",
       "hole": 5.2
@@ -129,7 +129,7 @@
     {
       "ref": "J184",
       "kind": "jack",
-      "x": 8,
+      "x": 32.3,
       "y": 64,
       "label": "X",
       "hole": 6.4,
@@ -138,7 +138,7 @@
     {
       "ref": "J194",
       "kind": "jack",
-      "x": 8,
+      "x": 32.3,
       "y": 80,
       "label": "Y",
       "hole": 6.4,
@@ -147,54 +147,56 @@
     {
       "ref": "J204",
       "kind": "jack",
-      "x": 8,
+      "x": 32.3,
       "y": 96,
       "label": "Z",
       "hole": 6.4,
       "output": true
     },
     {
-      "ref": "J43",
+      "ref": "J44",
       "kind": "jack",
       "x": 8,
       "y": 112,
-      "label": "+",
+      "label": "-",
       "hole": 6.4,
-      "output": true
+      "output": true,
+      "rotation": 90
     },
     {
-      "ref": "J44",
+      "ref": "J43",
       "kind": "jack",
       "x": 32.3,
       "y": 112,
-      "label": "-",
+      "label": "+",
       "hole": 6.4,
-      "output": true
+      "output": true,
+      "rotation": 270
     }
   ],
   "groups": {
     "INERTIA": [
       20.15,
-      90
+      88
     ],
     "APATHY": [
       20.15,
-      59
+      58
     ],
     "TORPOR": [
       20.15,
-      28
+      30
     ],
     "Difference rectifier": [
       20.15,
-      109
+      108
     ]
   },
   "notes": [
     "R7 = 220k per current source correction.",
-    "Torpor B10k; Apathy B100k. No Inertia control.",
+    "Apathy (L) / Inertia (C) / Torpor (R) panel order matches NLC.",
     "Rectifier diode correction applied; 1k LED resistors.",
-    "100n bypass at each IC rail; 2 x 10u power bulk."
+    "100n bypass at each IC rail; 2 x 10u 25V power bulk."
   ],
   "parts": {
     "R1": {
@@ -304,7 +306,7 @@
     },
     "C1": {
       "kind": "C",
-      "value": "1u",
+      "value": "1u 25V",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "lib": "Device:C",
       "pins": {
@@ -319,7 +321,7 @@
     },
     "C3": {
       "kind": "C",
-      "value": "1u",
+      "value": "1u 25V",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "lib": "Device:C",
       "pins": {
@@ -334,7 +336,7 @@
     },
     "C2": {
       "kind": "C",
-      "value": "1u",
+      "value": "1u 25V",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "lib": "Device:C",
       "pins": {
@@ -777,7 +779,7 @@
     },
     "C9": {
       "kind": "C",
-      "value": "1u",
+      "value": "1u 25V",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "lib": "Device:C",
       "pins": {
@@ -792,7 +794,7 @@
     },
     "C10": {
       "kind": "C",
-      "value": "1u",
+      "value": "1u 25V",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "lib": "Device:C",
       "pins": {
@@ -807,7 +809,7 @@
     },
     "C11": {
       "kind": "C",
-      "value": "1u",
+      "value": "1u 25V",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "lib": "Device:C",
       "pins": {
@@ -1250,7 +1252,7 @@
     },
     "C17": {
       "kind": "C",
-      "value": "1u",
+      "value": "1u 25V",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "lib": "Device:C",
       "pins": {
@@ -1265,7 +1267,7 @@
     },
     "C18": {
       "kind": "C",
-      "value": "1u",
+      "value": "1u 25V",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "lib": "Device:C",
       "pins": {
@@ -1280,7 +1282,7 @@
     },
     "C19": {
       "kind": "C",
-      "value": "1u",
+      "value": "1u 25V",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "lib": "Device:C",
       "pins": {
@@ -1668,22 +1670,6 @@
       "uuid": "5eeac28a-1964-5989-a318-db6689db51b9",
       "path": "/1e71d6a4-fd3a-5b22-a9cd-434506c4ed71/b293d891-6e81-5112-80f0-a89dfd6243ce"
     },
-    "J43": {
-      "kind": "JACK",
-      "value": "+",
-      "footprint": "Arcore:Thonkiconn_PJ301M12",
-      "lib": "Connector_Audio:AudioJack2_SwitchT",
-      "pins": {
-        "T": "PLUS",
-        "TN": null,
-        "S": "GND"
-      },
-      "group": "Difference rectifier",
-      "description": "",
-      "dnp": false,
-      "uuid": "27868af3-580f-52c4-9bde-a73040b0556f",
-      "path": "/1e71d6a4-fd3a-5b22-a9cd-434506c4ed71/b293d891-6e81-5112-80f0-a89dfd6243ce"
-    },
     "J44": {
       "kind": "JACK",
       "value": "-",
@@ -1698,6 +1684,22 @@
       "description": "",
       "dnp": false,
       "uuid": "2dad3084-55a8-50c4-bda9-51cf074663c4",
+      "path": "/1e71d6a4-fd3a-5b22-a9cd-434506c4ed71/b293d891-6e81-5112-80f0-a89dfd6243ce"
+    },
+    "J43": {
+      "kind": "JACK",
+      "value": "+",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "PLUS",
+        "TN": null,
+        "S": "GND"
+      },
+      "group": "Difference rectifier",
+      "description": "",
+      "dnp": false,
+      "uuid": "27868af3-580f-52c4-9bde-a73040b0556f",
       "path": "/1e71d6a4-fd3a-5b22-a9cd-434506c4ed71/b293d891-6e81-5112-80f0-a89dfd6243ce"
     },
     "J1": {
@@ -1755,7 +1757,7 @@
     },
     "C901": {
       "kind": "C",
-      "value": "10u 50V",
+      "value": "10u 25V",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "lib": "Device:C",
       "pins": {
@@ -1770,7 +1772,7 @@
     },
     "C902": {
       "kind": "C",
-      "value": "10u 50V",
+      "value": "10u 25V",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "lib": "Device:C",
       "pins": {
@@ -1944,5 +1946,10 @@
       "path": "/1e71d6a4-fd3a-5b22-a9cd-434506c4ed71/cf30f703-bd29-5f80-95e8-e8b1e9e9d8eb"
     }
   },
-  "sheet_count": 6
+  "sheet_count": 6,
+  "power_connector": {
+    "x": 20.15,
+    "y": 15.6,
+    "rotation": 90
+  }
 }

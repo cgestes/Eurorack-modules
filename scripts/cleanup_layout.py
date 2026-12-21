@@ -110,13 +110,23 @@ def main(slug,native=False):
                 assert not t.IsLocked()
                 t.SetWidth(p.FromMM(correction['width_mm']));log.append({'action':'reviewed_trace_width',**correction})
         for correction in fixes.get('vertices',[]):
-            old=tuple(p.FromMM(v) for v in correction['from_mm']);new=p.VECTOR2I(*[p.FromMM(v) for v in correction['to_mm']])
+            # FromMM truncates: 64.6475 mm becomes 64647499 nm and silently
+            # misses the vertex. Round, and refuse a correction that matches nothing.
+            old=tuple(round(v*1e6) for v in correction['from_mm']);new=p.VECTOR2I(*[round(v*1e6) for v in correction['to_mm']])
             count=0
             for t in b.GetTracks():
-                if t.GetNetname()!=correction['net'] or isinstance(t,p.PCB_VIA):continue
+                if t.GetNetname()!=correction['net']:continue
+                if isinstance(t,p.PCB_VIA):
+                    if correction.get('move_via') and key(t.GetPosition())==old:
+                        assert not t.IsLocked();t.SetPosition(new);count+=1
+                    continue
                 for get,setter in ((t.GetStart,t.SetStart),(t.GetEnd,t.SetEnd)):
                     if key(get())==old:
                         assert not t.IsLocked();setter(new);count+=1
+            if not count:
+                # Already applied by an earlier cleanup pass, or a wrong coordinate.
+                assert any(t.GetNetname()==correction['net'] and not isinstance(t,p.PCB_VIA) and key(new) in (key(t.GetStart()),key(t.GetEnd()))
+                           for t in b.GetTracks()),('Vertex correction matches no track',correction)
             if count:log.append({'action':'reviewed_vertex','endpoints_updated':count,**correction})
     p.SaveBoard(str(file),b)
     (ROOT/slug/'layout-constraints.json').write_text(json.dumps(spec,indent=2)+'\n')

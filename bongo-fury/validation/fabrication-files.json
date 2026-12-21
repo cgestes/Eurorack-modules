@@ -1,32 +1,34 @@
 {
   "electronics": {
-    "board_sha256": "329144a5fb7ed41c99a47541b4fe72197ea67342c8ffc45cc4400e4b7cd27c00",
-    "zip_sha256": "1b736cfd8529a652b467218559e1b808877f993cab117a0e3c52bd8a655c0d4f",
+    "board_sha256": "89467e40ec7b4d8a45da65bb73c17f4707ec423d52641701296dad4654c3b827",
+    "zip_sha256": "d9226b17b976de382b379a39a02528e05446d41a6c1920816355f6fdbaa381c6",
     "files": {
-      "bongo-fury-B_Silkscreen.gbo": "6c0d9ede485083d1a080f4a49899ed6cbfb518e4afb7a7308d6a3b1865bca85e",
-      "bongo-fury-F_Silkscreen.gto": "5109a087629c3044d216d0471b677ba508de5d6205cce371963015c6dd037691",
-      "bongo-fury-Edge_Cuts.gm1": "1b07016edcb013d63e714041c1de75c987d77546b9a61a5d7831a92116d2ba6d",
-      "bongo-fury-PTH.drl": "d9a51c0c626de512b521b82cba4660bc781c202e5f7b1fd26b170f46343ed3bc",
-      "bongo-fury-B_Mask.gbs": "cf79ee5b6c1600585e2aed322f9053dd1016958dcc164d1fa274ec31aaba7b06",
-      "bongo-fury-F_Cu.gtl": "e98079ba5df60726a759efede975e7bd116c9545c3d62fd57b6edaba980bc753",
-      "bongo-fury-NPTH.drl": "6266fa060a20a211db9dddf8c9c6bedd6d49c7bcdfd8fb2dfc866788b38b72f0",
-      "bongo-fury-B_Cu.gbl": "6ffae10752cc2ffbdb6810a0e3442d2e8d9409202349939099b449be9b5ebabb",
-      "bongo-fury-F_Mask.gts": "a8e0f90e9e674180685aed51eda91b9b65ae02a8fd4408dc12c6f712f5a31ec4"
+      "bongo-fury-F_Paste.gtp": "6015f774193471e29171cbf001bac0bcd43f55b6f08bcabf7f8c83d42462dacf",
+      "bongo-fury-B_Silkscreen.gbo": "bd42f1ecd648c5f6e238ea4458347f947f65e1c17237ad21b0171ef63f1ef2f5",
+      "bongo-fury-F_Silkscreen.gto": "7837ec415b5f1373c555b8b117100969c65ac48a93da5b0d1c917880ba4400cb",
+      "bongo-fury-Edge_Cuts.gm1": "b33083b9039470ed6d7c3f347aff03c0f25b954e59151ab78b8a30f83d2c2c9e",
+      "bongo-fury-PTH.drl": "d1b4e595d608d8dd2369bb3c524162ec6d0a1eb980ecbb2b9af2d90c9d4ced30",
+      "bongo-fury-B_Mask.gbs": "32aa7f613494b01be7d166ed5fc1378c99b9a3130edd12fe209951527d816d21",
+      "bongo-fury-F_Cu.gtl": "adb39fa609c0972561db47a63cdc0bd9fcca734ea70a5b66be85c200ddbebdb3",
+      "bongo-fury-NPTH.drl": "3e7a8eb7b62708ef3979a8e4a74c32ea8c34a94ce4db96887ffabc4418da0d98",
+      "bongo-fury-B_Cu.gbl": "869bd67f9f788bc8f844feb124fccc4e83b6baed20ea4e6ef13d6c6f4b31e97b",
+      "bongo-fury-F_Mask.gts": "6fa586920faa7061966e13545c1b129d39c9212bffba7f7757030cadf519908e",
+      "bongo-fury-B_Paste.gbp": "86972d19158e2524d0d161c036e474821233127f07fab5814e888036903128bf"
     }
   },
   "panel": {
     "board_sha256": "077a0f9cebd50674e82bf38a5366f0effabfd661f417aa8088ae84903e38f5df",
-    "zip_sha256": "edb70f88734248307253e0df45f4a51a8309c24104187f1d142dba5cb724c41e",
+    "zip_sha256": "de9b91a5f789fff4c5a7f7090bceb9b14099a6edda62892e1242aab6e5659af7",
     "files": {
-      "bongo-fury-panel-F_Silkscreen.gto": "1a131e7d3f506891919de74563d3724f07fa306f954ff7d709151c59890d9b34",
-      "bongo-fury-panel-B_Silkscreen.gbo": "6872ad3007762e8fecbfd4fa1f88ed0b51a66017c5c7a2adf44c059a27b90cdd",
-      "bongo-fury-panel-Edge_Cuts.gm1": "13bd26be24cb9d7fb131e437297ef51331b237df731178f3f4e285b920fd8cd8",
-      "bongo-fury-panel-F_Mask.gts": "f766de56bf08d1b3c6c64e0166d903e87f67799e8b21929b142c4490171eaea7",
-      "bongo-fury-panel-NPTH.drl": "3708e12d0846b215b8252ad05e4fa7a2cad4b8883628ef51f882a803b5a2751e",
-      "bongo-fury-panel-B_Mask.gbs": "9a43eb6901caa91fd748e4da831ab117e217909fb59d73bf6ab900c6d6abf11f",
-      "bongo-fury-panel-F_Cu.gtl": "aa4c55ffb4d122312170933a1539ad2fd2b75561b8d32d8012eaa7f29140d2bb",
-      "bongo-fury-panel-PTH.drl": "b0e3393a68f5747f5c15933355dbf7b804c719c5c2f1d7e853b0a1bad6c8ca38",
-      "bongo-fury-panel-B_Cu.gbl": "be57450c71bff28819c91e556e462e9ffd86ba289aae39595b04c18e3450af3c"
+      "bongo-fury-panel-F_Silkscreen.gto": "35fb42defaa49be59e046ce939174743687f27ca4b37b343bdd54e97c5ea2674",
+      "bongo-fury-panel-B_Silkscreen.gbo": "38561282a967900fba4ab17993e8a8d18fe430cc50e030f02965b6ceb56e0947",
+      "bongo-fury-panel-Edge_Cuts.gm1": "0256494cda6fd7f40bc45ed800edcf022aec0325b29ea6a1342c8aebc24e7b21",
+      "bongo-fury-panel-F_Mask.gts": "e4c9c1293d579d7827c5bc5a84aec3d11b109ac5fe4b8185f58286c27d3e5660",
+      "bongo-fury-panel-NPTH.drl": "6a0661a722144de96065e83e20cd50a11b973cf6f2bb705846c234d4e06e23ba",
+      "bongo-fury-panel-B_Mask.gbs": "e892376348dde2c5a6a8cf02fb327fc7f0a2f4447916c53959042f8101e6699f",
+      "bongo-fury-panel-F_Cu.gtl": "5daba5c30f7eb9e7c4ad1c9cf6abbdd03862805213716111024b0c2bbf2b0919",
+      "bongo-fury-panel-PTH.drl": "5794133e1c7421ea9fac762dc91fde897cb133073c482fe8fb00d42c287f25bc",
+      "bongo-fury-panel-B_Cu.gbl": "d6ac43ec1546bd25cb69bf856cf9253a915c369a5d6bd12d34610919188fb6d0"
     }
   }
 }

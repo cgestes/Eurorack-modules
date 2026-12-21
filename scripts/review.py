@@ -11,26 +11,36 @@ from panel import holes
 ROOT=Path(__file__).resolve().parents[1]
 SLUGS=[m['id'] for m in json.loads((ROOT/'collection.json').read_text())['modules'] if m['implementation_exists']]
 
-def note(p):
+def note(p,slug=''):
     k,v=p['kind'],p['value']
     if k=='R' and p.get('power_rating_w'):
         return ('1%, 0805, '+str(p['power_rating_w'])+' W. Vishay '+p['manufacturer_part_number']+
                 '; output series resistor. Retain the higher rating when substituting; check thermal derating.')
     if k=='LOGIC':return 'TI '+v+'; exact package in Footprint column. 4000B CMOS on protected +12 V; do not substitute 74HC logic. Pin 1 and package width matter.'
     if k=='VACTROL':return 'Advanced Photonix NSL-32, LED pads 1 anode / 2 cathode; LDR 3/4. Form leads to Luna_NSL-32 footprint (3.81 mm LED pitch versus nominal 3.30 mm). Verify actual part and slew range; 470n may need reducing to 100n as NLC describes.'
-    if k=='R':return '1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M.'
+    if k=='R':
+        if v in ('68M','100M'):return '5% or 10% high-ohm, 0805, >=0.125 W (1% standard thick-film stops at 10M). Clean flux thoroughly.'
+        if v in ('4M7','6M8','10M'):return '1%, 0805, >=0.125 W. Clean flux thoroughly for high-impedance nodes.'
+        return '1%, 0805, >=0.125 W.'
     if k=='C' and v=='470n':return 'Nonpolar 470n X7R MLCC, >=25 V; starting slew capacitor value. NLC suggests 100n if the selected vactrol makes slew excessive. Check effective capacitance under bias.'
-    if k=='C':return 'Nonpolar MLCC; >=25 V (50 V where specified); C0G for pF/nF timing/filter parts, X7R for uF. Check effective capacitance under bias.'
+    if k=='C':
+        if v.startswith('10u'):return 'Nonpolar 10uF >=25 V X5R/X7R MLCC in 0805 (e.g. Murata GRM21BR61E106KA73L or Taiyo Yuden TMK212BBJ106MG-T). Check effective capacitance under DC bias.'
+        if v.startswith('1u'):return 'Nonpolar 1uF >=25 V X7R MLCC in 0805 (e.g. Murata GRM219R71E105KA88D).'
+        if 'C0G' in v:return 'C0G/NP0, >=25 V (50 V typical), 0805.'
+        return 'Nonpolar MLCC, >=25 V X7R, 0805.'
     if k=='JACK':return 'Thonk PJ301M-12 exact drawing; nominal 1 mm spacer to match 10 mm pot seat height.'
     if k=='POT':
         if p['footprint'].endswith('A4729'):return 'Alpha RD901F-40-15K-B100K, Tayda A-4729; 6 mm T18 spline; use knobs at most 10 mm diameter, or bare splined shafts. Seat height 10 mm.'
-        return 'Alpha RD901F vertical 9 mm family, linear '+v[1:]+', 6.35 mm shaft. B100k: Tayda A-1848. Verify B10k purchased variant against footprint.'
+        if v=='B10k':return 'Alpha RD901F vertical 9 mm, linear 10k, 6.35 mm shaft (Tayda A-1847 or equivalent). Verify footprint.'
+        return 'Alpha RD901F-40-15R1-B100K-00D, Tayda A-1848; linear 100k, 6.35 mm shaft. Seat height 10 mm.'
     if k=='SWITCH':return 'Tayda '+('A-5108 MTS-103' if v=='ON-OFF-ON' else 'A-4567 MTS-102')+'; 4.7 mm pitch, M6 bushing; nominal 0.5 mm spacer.'
     if k=='TRIM':return 'Bourns 3296W vertical, rear access; pin 2 wiper. Adjustment required.'
-    if k=='BBD':return 'Coolaudio V3207D DIP-8; socket on rear. Pin 1 GND, pin 5 +5V. Check alternate MN3207 datasheet before substitution.'
+    if k=='BBD':return 'Coolaudio V3207D DIP-8; install in rear DIP-8 IC socket (order 3x low-profile DIP-8 sockets separately). Pin 1 GND, pin 5 +5V. Check alternate MN3207 datasheet before substitution.'
     if k=='BILED':return 'Two-lead antiparallel red/green 5 mm LED, NOT a three-lead common-anode/cathode part.'
-    if k=='LED3':return '3 mm diffused red; pad 1 cathode, pad 2 anode. Negative rectifier indicators have reversed polarity.'
-    if k=='Z':return 'ZMM5V1 / 5.1 V Zener in MiniMELF, pad 1 cathode. Do not mix with LL4148.' if v=='ZMM5V1' else 'ZMM4V7 / 4.7 V Zener in MiniMELF, pad 1 cathode.'
+    if k=='LED3':
+        if slug=='lets-splosh':return '3 mm SUPERBRIGHT / high-efficiency red LED (required for 10k drive per NLC); pad 1 cathode, pad 2 anode. Negative rectifier indicators have reversed polarity.'
+        return '3 mm diffused red; pad 1 cathode, pad 2 anode.'
+    if k=='Z':return 'ZMM5V1 / 5.1 V Zener in MiniMELF, pad 1 cathode. Do not mix with LL4148.' if v=='ZMM5V1' else 'ZMM4V7 / 4.7 V Zener in MiniMELF, pad 1 cathode. Do not mix with LL4148.'
     if k=='D':return 'LL4148 MiniMELF; pad 1 cathode.'
     if k=='BJT':return 'BC847 (NPN) / BC857 (PNP), SOT-23: 1 B, 2 E, 3 C.'
     if k=='JFET':return 'MMBFJ309LT1G SOT-23: 1 D, 2 S, 3 G; do not substitute a different pinout.'
@@ -44,7 +54,7 @@ def bom(d):
     root=ROOT/d['slug'];groups=defaultdict(list)
     for ref,p in d['parts'].items():
         value='PJ301M-12' if p['kind']=='JACK' else p['value']
-        groups[(value,p['footprint'],p['dnp'],note(p))].append(ref)
+        groups[(value,p['footprint'],p['dnp'],note(p,d['slug']))].append(ref)
     with (root/'bom.csv').open('w',newline='') as f:
         w=csv.writer(f);w.writerow(['References','Quantity','Value','Footprint','Fit A0','Notes'])
         for (value,fp,dnp,n),refs in sorted(groups.items()):w.writerow([','.join(sorted(refs)),len(refs),value,fp,'NO' if dnp else 'YES',n])
@@ -83,7 +93,7 @@ def fit(d):
         c.setFont('Helvetica',8)
         for dx,t in zip((0,35,60,85),(ref,f'X {x:.2f}',f'Y {y:.2f}',f'{a:.2f} x {b:.2f}')):c.drawString((xx+dx)*mm,yy*mm,t)
     c.setFont('Helvetica',9)
-    notes=[f'PCB: {d["board"][2]:.2f} x {d["board"][3]:.2f} mm, starts at panel (0.70, 7.00). Controls on front; small parts on rear.',
+    notes=[f'PCB: {d["board"][2]:.2f} x {d["board"][3]:.2f} mm, starts at panel ({d["board"][0]:.2f}, {d["board"][1]:.2f}). Controls on front; small parts on rear.',
         'Nominal heights: pot 10 mm, jack 9 mm, toggle 9.5 mm. Provide 1 mm jack / 0.5 mm toggle spacers and verify.',
         'Preview assumes 12.5 mm knobs. Remove pot locator lug if present. Fit panel nuts before soldering control pins.',
         'Use rear assembly drawing for IC orientation and trimmer access. Physical fit and electrical behaviour remain untested.']

@@ -6,9 +6,9 @@
   "height": 128.5,
   "board": [
     0.7,
-    7,
+    10.0,
     59.2,
-    113
+    108.5
   ],
   "credit": "Andrew Fitch / Nonlinearcircuits",
   "controls": [
@@ -358,7 +358,7 @@
   "notes": [
     "Eight differential rectifiers, sixteen outputs.",
     "60 x 100k mixing / feedback resistors as source BOM.",
-    "Local 100n IC bypass capacitors added."
+    "Use superbright 3 mm LEDs for 10k drive; local 100n bypasses added."
   ],
   "parts": {
     "J10": {
@@ -2680,7 +2680,7 @@
     },
     "C901": {
       "kind": "C",
-      "value": "10u 50V",
+      "value": "10u 25V",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "lib": "Device:C",
       "pins": {
@@ -2695,7 +2695,7 @@
     },
     "C902": {
       "kind": "C",
-      "value": "10u 50V",
+      "value": "10u 25V",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "lib": "Device:C",
       "pins": {
@@ -2837,5 +2837,10 @@
       "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/bd2560ff-5f87-54db-b18c-255141744874"
     }
   },
-  "sheet_count": 11
+  "sheet_count": 11,
+  "power_connector": {
+    "x": 30.3,
+    "y": 15.6,
+    "rotation": 90
+  }
 }

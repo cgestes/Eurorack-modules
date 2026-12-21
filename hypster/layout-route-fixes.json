@@ -1,40 +1,18 @@
 {
-  "track_widths": [],
+  "ses_sha256": "c38d9f435db89fb31d23946af92c7c469778d32ce638c057d0f57f6ebd92e500",
+  "reason": "Clear U4 pin 4 (+12V) by the 0.20 mm rule after the general route.",
   "vertices": [
     {
-      "net": "-12V",
+      "net": "Y_NLP",
       "from_mm": [
-        74.3079,
-        84.4896
+        87.1712,
+        125.8358
       ],
       "to_mm": [
-        74.3579,
-        84.4896
-      ]
-    },
-    {
-      "net": "-12V",
-      "from_mm": [
-        74.3079,
-        84.325
-      ],
-      "to_mm": [
-        74.3579,
-        84.325
-      ]
-    },
-    {
-      "net": "DAMP",
-      "from_mm": [
-        75.3558,
-        69.9046
-      ],
-      "to_mm": [
-        75.3558,
-        69.85
+        87.2018,
+        125.8616
       ]
     }
   ],
-  "ses_sha256": "1cd135e6b4919053d3c3550f8bcba43074fe92f735f0999e334670cb11e613fa",
-  "reason": "Native DRC clearance corrections after router import and minimum-width finishing; preserve fixed local connections."
+  "track_widths": []
 }

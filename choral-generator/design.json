@@ -2,13 +2,13 @@
   "slug": "choral-generator",
   "name": "CHORAL GENERATOR",
   "hp": 18,
-  "width": 91.3,
+  "width": 91.1,
   "height": 128.5,
   "board": [
     0.7,
-    7,
-    89.89999999999999,
-    113
+    10.0,
+    89.7,
+    108.5
   ],
   "credit": "Andrew Fitch / Nonlinearcircuits",
   "controls": [
@@ -286,13 +286,13 @@
       87
     ],
     "Mix and 5V supply": [
-      63,
-      111
+      45.5,
+      48
     ]
   },
   "notes": [
     "15k input feedback / 82k bias per corrected BOM.",
-    "Three regen switches, as panel and circuit drawing.",
+    "Three regen switches; IN, CV and 1V normal 1->2->3.",
     "22R isolation at five parallel clock drivers/channel.",
     "V3207: pin 1 GND, pin 5 +5V. Socket on rear.",
     "Three trimmers/channel: BAL, DC and GAIN."
@@ -1499,7 +1499,7 @@
       "lib": "Connector_Audio:AudioJack2_SwitchT",
       "pins": {
         "T": "CH2_VPO",
-        "TN": "GND",
+        "TN": "CH1_VPO",
         "S": "GND"
       },
       "group": "Channel 2 clock",
@@ -2608,7 +2608,7 @@
       "lib": "Connector_Audio:AudioJack2_SwitchT",
       "pins": {
         "T": "CH3_VPO",
-        "TN": "GND",
+        "TN": "CH2_VPO",
         "S": "GND"
       },
       "group": "Channel 3 clock",
@@ -3781,7 +3781,7 @@
     },
     "C401": {
       "kind": "C",
-      "value": "10u 50V",
+      "value": "10u 25V",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "lib": "Device:C",
       "pins": {
@@ -3879,7 +3879,7 @@
     },
     "C901": {
       "kind": "C",
-      "value": "10u 50V",
+      "value": "10u 25V",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "lib": "Device:C",
       "pins": {
@@ -3894,7 +3894,7 @@
     },
     "C902": {
       "kind": "C",
-      "value": "10u 50V",
+      "value": "10u 25V",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "lib": "Device:C",
       "pins": {
@@ -4308,5 +4308,10 @@
       "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/63018af3-beeb-5a03-ab25-6bd81af463ea"
     }
   },
-  "sheet_count": 16
+  "sheet_count": 16,
+  "power_connector": {
+    "x": 45.55,
+    "y": 15.6,
+    "rotation": 90
+  }
 }

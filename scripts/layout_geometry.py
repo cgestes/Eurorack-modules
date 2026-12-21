@@ -15,7 +15,7 @@ def export(slug):
         parts = json.loads((root / 'components.json').read_text())
         controls = [f.GetReference() for f in b.GetFootprints() if not f.IsFlipped()]
         near = {f'C{i}0{j}': f'U{i}01' for i in range(1, 4) for j in (6, 7)}
-        bounds = [.7, 7, 38.9, 113]
+        bounds = [.7, 10.0, 38.9, 108.5]
     else:
         d = json.loads((root / 'design.json').read_text())
         parts, controls, bounds = d['parts'], [c['ref'] for c in d['controls']], d['board']
@@ -42,12 +42,15 @@ def export(slug):
             court = courtyard(f)
             if ref == 'J1':
                 # The boxed header's end latch/silkscreen extends beyond the
-                # nominal courtyard in the bundled footprint.
+                # nominal courtyard; on 4 HP unshrouded headers, reserve extra
+                # clearance for a real female 2x5 IDC plug housing + strain relief.
                 shapes = [box(g.GetBoundingBox()) for g in f.GraphicalItems()
                           if isinstance(g,p.PCB_SHAPE) and g.GetLayer()==p.B_SilkS]
                 for bb in shapes:
                     court=(min(court[0],bb[0]-.15),min(court[1],bb[1]-.15),
                            max(court[2],bb[2]+.15),max(court[3],bb[3]+.15))
+                if 'PinHeader_2x05' in str(f.GetFPID().GetLibItemName()):
+                    court=(court[0]-1.8,court[1]-1.2,court[2]+1.8,court[3]+2.0)
             q['angles'][str(angle)] = {'court': court, 'pads': pads}
         result['parts'][ref] = q
     out = ROOT / 'tmp/layout-revision' / (slug + '-geometry.json')

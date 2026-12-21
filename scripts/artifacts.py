@@ -2,6 +2,7 @@
 from pathlib import Path
 import hashlib,json,os,subprocess,sys
 from zipfile import ZipFile,ZIP_DEFLATED
+from via_rules import require_clear,require_rule
 ROOT=Path(__file__).resolve().parents[1]
 CLI='/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli'
 
@@ -12,6 +13,7 @@ def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 
 def check(slug):
     r=ROOT/slug;v=r/'validation';e=r/'electronics'/slug
+    require_rule(r/'electronics',slug) # Without it, DRC silently accepts vias in solder pads.
     run('sch','erc','--format','json','-o',v/'erc.json',e.with_suffix('.kicad_sch'))
     run('pcb','drc','--format','json','--schematic-parity','--refill-zones','--save-board','-o',v/'pcb-drc.json',e.with_suffix('.kicad_pcb'))
     run('pcb','drc','--format','json','-o',v/'panel-drc.json',r/'panel'/(slug+'-panel.kicad_pcb'))
@@ -30,6 +32,7 @@ def check_panel(slug):
 
 def export(slug,only_panel=False,only_electronics=False):
     root=ROOT/slug;v=root/'validation'
+    if not only_panel:require_clear(root,slug)
     for kind in ('erc','pcb-drc','panel-drc'):
         d=json.loads((v/(kind+'.json')).read_text())
         assert not ([q for sh in d['sheets'] for q in sh['violations']] if kind=='erc' else sum((d[k] for k in ('violations','unconnected_items','schematic_parity')),[])),kind
@@ -41,10 +44,12 @@ def export(slug,only_panel=False,only_electronics=False):
         if only_panel and kind!='panel':continue
         if only_electronics and kind!='electronics':continue
         out=root/'output/fabrication'/kind;out.mkdir(parents=True,exist_ok=True)
-        run('pcb','export','gerbers','-l','F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts','-o',str(out)+os.sep,file)
+        layers='F.Cu,B.Cu,F.Mask,B.Mask,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts' if kind=='electronics' else 'F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts'
+        run('pcb','export','gerbers','-l',layers,'-o',str(out)+os.sep,file)
         run('pcb','export','drill','--excellon-separate-th','--excellon-oval-format','alternate','--generate-map','--map-format','pdf','-o',str(out)+os.sep,file)
         zpath=out.parent/(slug+'-'+kind+'-A0-PROTOTYPE.zip')
-        files=[f for f in out.iterdir() if f.suffix in ('.gtl','.gbl','.gts','.gbs','.gto','.gbo','.gm1','.drl','.gbr')];assert len(files)>=8
+        exts=('.gtl','.gbl','.gts','.gbs','.gtp','.gbp','.gto','.gbo','.gm1','.drl','.gbr') if kind=='electronics' else ('.gtl','.gbl','.gts','.gbs','.gto','.gbo','.gm1','.drl','.gbr')
+        files=[f for f in out.iterdir() if f.suffix in exts];assert len(files)>=8
         with ZipFile(zpath,'w',ZIP_DEFLATED) as z:
             for f in sorted(files):z.write(f,f.name)
         with ZipFile(zpath) as z:assert z.testzip() is None
@@ -56,7 +61,7 @@ def export(slug,only_panel=False,only_electronics=False):
     run('pcb','export','svg','--mode-single','--page-size-mode','2','-l','F.Cu,B.Cu,Edge.Cuts','-o',root/'preview/pcb-copper.svg',file)
     for side in ('F','B'):
         run('pcb','export','pdf','--mode-single','--black-and-white','--scale','0','--sketch-pads-on-fab-layers',*(['--mirror'] if side=='B' else []),'-l',side+'.Fab,'+side+'.CrtYd,'+side+'.Silkscreen,Edge.Cuts','-o',root/'output/pdf'/('assembly-'+side+'.pdf'),file)
-    run('pcb','export','pos','--format','csv','--units','mm','-o',root/'output'/('component-positions.csv'),file)
+    run('pcb','export','pos','--format','csv','--units','mm','--exclude-dnp','-o',root/'output'/('component-positions.csv'),file)
     schematic_pdf='schematic.pdf' if slug=='bongo-fury' else slug+'-schematic.pdf'
     run('sch','export','pdf','-o',root/'output/pdf'/schematic_pdf,root/'electronics'/(slug+'.kicad_sch'))
     (v/'fabrication-files.json').write_text(json.dumps(record,indent=2)+'\n');print(slug,'exports complete',flush=True)

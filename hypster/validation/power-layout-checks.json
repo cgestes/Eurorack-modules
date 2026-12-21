@@ -1,28 +1,22 @@
 {
-  "board_sha256": "d9628a3ca84feb1ea1fa052edc9890ffbe43e89b2b8f74fb95f0bd12ad9bca2b",
-  "baseline_commit": "c7a487a",
-  "signal_and_ground_tracks_unchanged": true,
-  "all_via_geometry_unchanged": true,
-  "power_centrelines_preserved": true,
-  "footprint_positions_and_pad_nets_unchanged": true,
+  "board_sha256": "31c36d29d0f8da376e29731a1b35685c5e281c363f277c175a7ceb2db97e00ed",
+  "preferred_power_width_mm": 0.5,
+  "power_length_mm_by_width": {
+    "0.3": 42.132,
+    "0.5": 457.928
+  },
+  "unlocked_narrow_segments": [],
+  "ground_via_count": 38,
   "rear_minus12_label_visible_in_native_geometry": {
     "text": "-12V",
     "pin": "1",
     "at_mm": [
-      92.63,
-      58.519999
+      98.13,
+      61.62
     ],
     "angle_degrees": 0,
     "side": "B.Silkscreen",
     "mirrored_for_rear_view": true
   },
-  "power_length_mm_by_width": {
-    "0.2": 0.382,
-    "0.25": 117.259,
-    "0.3": 39.666,
-    "0.5": 304.383
-  },
-  "longest_unlocked_narrow_segment_mm": 7.029,
-  "ground_via_count": 21,
   "physical_connector_and_cable_fit_verified": false
 }

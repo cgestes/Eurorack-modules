@@ -7,6 +7,7 @@ from pathlib import Path
 import json, math, sys, shutil, xml.etree.ElementTree as ET
 import pcbnew as p
 from layout_constraints import apply_constraints
+from via_rules import write_rule
 
 ROOT=Path(__file__).resolve().parents[1]
 SHARE=Path('/Applications/KiCad/KiCad.app/Contents/SharedSupport')
@@ -34,6 +35,7 @@ def rules(slug):
     constraints=ROOT/slug/'layout-constraints.json'
     if constraints.exists():d['board']['design_settings']['rules'].update(json.loads(constraints.read_text())['native_design_rules'])
     file.write_text(json.dumps(d,indent=2)+'\n')
+    write_rule(file.parent,slug)
 
 def customs(out):
     dest=out/'Arcore.pretty';dest.mkdir(exist_ok=True)
@@ -152,9 +154,12 @@ def place(slug):
     e=p.PCB_SHAPE(b);e.SetShape(p.SHAPE_T_RECT);e.SetStart(pos(bx,by));e.SetEnd(pos(bx+bw,by+bh));e.SetLayer(p.Edge_Cuts);e.SetWidth(p.FromMM(.05));b.Add(e)
     def text(t,x,y,size,layer):
         a=p.PCB_TEXT(b);a.SetText(t);a.SetPosition(pos(x,y));a.SetTextSize(v(size,size));a.SetTextThickness(p.FromMM(.15));a.SetLayer(layer);a.SetMirrored(layer==p.B_SilkS);b.Add(a)
-    text((d['name'][:3] if d['hp']==4 else d['name'])+' / A0',d['width']/2,8 if d['hp']==4 or slug=='bindubba' else 118.6,.8,p.F_SilkS)
+    title_x=12.2 if d['hp']==4 else d['width']/2
+    title_y=19.2 if d['hp']==4 else by+1.0 if slug=='bindubba' else by+bh-1.2
+    text((d['name'][:3] if d['hp']==4 else d['name'])+' / A0',title_x,title_y,.8,p.F_SilkS)
     pin=next(a for a in h.Pads() if a.GetNumber()=='1');px,py=xy(pin.GetPosition())
-    text('-12' if d['hp']==4 else '-12V RED',px,15.7 if d['hp']==4 else 8.0,.8,p.F_SilkS)
+    label_y=py+2.6 if d['hp']==4 else by+1.0
+    text('-12' if d['hp']==4 else '-12V RED',px,label_y,.8,p.F_SilkS)
     b.BuildListOfNets();b.BuildConnectivity()
     if apply_constraints(b,slug):
         positions=json.loads((root/'layout-constraints.json').read_text())['positions']

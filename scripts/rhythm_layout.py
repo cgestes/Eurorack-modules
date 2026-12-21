@@ -11,9 +11,88 @@ from pcb import rules,route,finalize
 from apply_layout import prepare as stage,directory
 from power_layout import labels,save
 from sexp import parse,dump,children,child,Atom
+from via_rules import write_rule
 
 ROOT=Path(__file__).resolve().parents[1]
-RAILS=('+12V','-12V','RAW_P','RAW_N')
+RAILS=('+12V','-12V','+5V','RAW_P','RAW_N','/RAW_P','/RAW_N')
+
+SERVICE_LABELS={
+    'choral-generator':[
+        ('RV104','BAL1'),('RV105','DC1'),('RV106','GN1'),('TP1','TP1'),
+        ('RV204','BAL2'),('RV205','DC2'),('RV206','GN2'),('TP2','TP2'),
+        ('RV304','BAL3'),('RV305','DC3'),('RV306','GN3'),('TP3','TP3'),
+        ('U15','U15'),('U25','U25'),('U35','U35'),('U90','78L05'),
+        ('D901','D901'),('D902','D902'),
+    ],
+    'valmorification':[
+        ('Q1','Q1:857'),('Q2','Q2:847'),('Q3','Q3:857'),('Q4','Q4:847'),
+        ('U1','U1'),('D901','D901'),('D902','D902'),
+    ],
+    'razors':[
+        ('D103','Z103'),('D104','Z104'),('D203','Z203'),('D204','Z204'),
+        ('D101','D101'),('D102','D102'),('D201','D201'),('D202','D202'),
+        ('U1','U1'),('U2','U2'),('D901','D901'),('D902','D902'),
+    ],
+    'hypster':[
+        ('D101','Z101'),('D102','Z102'),('D103','Z103'),('D104','Z104'),('D105','Z105'),('D106','Z106'),
+        ('Q1','Q1'),('Q2','Q2'),('Q3','Q3'),('Q4','Q4'),
+        ('U1','U1'),('U2','U2'),('U3','U3'),('U4','U4'),('U5','U5'),('U6','U6'),('U7','U7'),('U8','U8'),
+        ('D901','D901'),('D902','D902'),
+    ],
+    'bongo-fury':[
+        ('U101','U101'),('U201','U201'),('U301','U301'),
+        ('D104','Z104'),('D105','Z105'),('D204','Z204'),('D205','Z205'),
+        ('D304','DNP'),('D305','DNP'),('D1','D1'),('D2','D2'),
+    ],
+    'triple-sloth':[
+        ('U1','U1'),('U2','U2'),('U3','U3'),('U4','U4'),('U5','U5'),
+        ('D1','D1'),('D2','D2'),('D901','D901'),('D902','D902'),
+    ],
+    'lets-splosh':[
+        ('U1','U1'),('U2','U2'),('U3','U3'),('U4','U4'),('D901','D901'),('D902','D902'),
+    ],
+}
+
+def add_service_labels(board,slug):
+    from power_layout import bbox,overlap,point,REMOVED
+    targets=SERVICE_LABELS.get(slug,[])
+    if not targets:return []
+    wanted={txt for _,txt in targets}
+    for t in list(board.GetDrawings()):
+        if isinstance(t,p.PCB_TEXT) and t.GetLayer()==p.B_SilkS and t.GetText() in wanted:
+            REMOVED.append(t);board.Remove(t)
+    # Keep silkscreen clear of exposed mask openings, existing B.SilkS, and board edges.
+    # (Allow text over empty masked solder-mask areas beside components; avoid pad openings.)
+    obstacles=[]
+    for f in board.GetFootprints():
+        obstacles+=[bbox(a) for a in f.Pads() if a.IsOnLayer(p.B_Mask)]
+        obstacles+=[bbox(g) for g in f.GraphicalItems() if g.GetLayer()==p.B_SilkS]
+    obstacles+=[bbox(g) for g in board.GetDrawings() if g.GetLayer()==p.B_SilkS]
+    edge=board.GetBoardEdgesBoundingBox()
+    bounds=[p.ToMM(v) for v in (edge.GetX(),edge.GetY(),edge.GetRight(),edge.GetBottom())]
+    fps={f.GetReference():f for f in board.GetFootprints()}
+    placed=[]
+    for ref,txt in targets:
+        f=fps.get(ref)
+        if f is None:continue
+        pads=list(f.Pads())
+        cx=sum(point(a.GetPosition())[0] for a in pads)/len(pads)
+        cy=sum(point(a.GetPosition())[1] for a in pads)/len(pads)
+        t=p.PCB_TEXT(board);t.SetText(txt);t.SetLayer(p.B_SilkS);t.SetMirrored(True)
+        t.SetTextSize(p.VECTOR2I(p.FromMM(.8),p.FromMM(.8)));t.SetTextThickness(p.FromMM(.15))
+        cands=sorted([(cx+dx/2,cy+dy/2,ang) for ang in (0,90) for dx in range(-12,13) for dy in range(-12,13)],
+                     key=lambda q:math.hypot(q[0]-cx,q[1]-cy)+(1.5 if q[2] else 0))
+        chosen=None
+        for x,y,ang in cands:
+            t.SetTextAngle(p.EDA_ANGLE(ang,p.DEGREES_T))
+            t.SetPosition(p.VECTOR2I(p.FromMM(x),p.FromMM(y)));bb=bbox(t)
+            if not (bb[0]>bounds[0]+.35 and bb[1]>bounds[1]+.35 and bb[2]<bounds[2]-.35 and bb[3]<bounds[3]-.35):continue
+            if any(overlap(bb,o,.20) for o in obstacles):continue
+            chosen=[round(x,3),round(y,3),ang];break
+        if chosen:
+            board.Add(t);obstacles.append(bbox(t))
+            placed.append({'ref':ref,'text':txt,'at_mm':chosen[:2],'angle':chosen[2]})
+    return placed
 
 def project_config(slug,raw):
     project=json.loads(raw)
@@ -30,25 +109,63 @@ def prepare(slug):
     dsn=file.with_suffix('.dsn')
     # Specctra's bare quote declaration is not a quoted S-expression string.
     doc=parse(dsn.read_text().replace('(string_quote ")',''));network=child(doc,'network')
-    for c in children(network,'class'):c[:]=[v for v in c if isinstance(v,list) or v not in RAILS]
+    present_rails=[]
+    for c in children(network,'class'):
+        for v in c:
+            if not isinstance(v,list) and str(v) in RAILS and str(v) not in present_rails:
+                present_rails.append(str(v))
+        c[:]=[v for v in c if isinstance(v,list) or str(v) not in RAILS]
     template=children(network,'class')[0];via=child(child(template,'circuit'),'use_via')[1]
     if slug=='divide-and-conquer':child(child(template,'rule'),'width')[1]=Atom('200')
-    network.append([Atom('class'),Atom('Power'),*[Atom(n) for n in RAILS],
-        [Atom('circuit'),[Atom('use_via'),via]],
-        [Atom('rule'),[Atom('width'),Atom('500')],[Atom('clearance'),Atom('200')]]])
+    if present_rails:
+        network.append([Atom('class'),Atom('Power'),*[Atom(n) for n in present_rails],
+            [Atom('circuit'),[Atom('use_via'),via]],
+            [Atom('rule'),[Atom('width'),Atom('500')],[Atom('clearance'),Atom('200')]]])
     dsn.write_text(dump(doc).replace('(parser ', '(parser (string_quote ") ')+'\n')
     # Native project settings and the router exchange must describe the same
     # preferred widths. Local fixed bypass traces are intentionally 0.30 mm.
     source=ROOT/slug/'electronics'
     import shutil
     for ext in ('.kicad_pcb','.kicad_pro','.dsn'):shutil.copyfile(file.with_suffix(ext),source/(slug+ext))
+    write_rule(source,slug)
     print(slug,'prepared with 0.50 mm supply classes and visible rear -12V',flush=True)
 
 def finish(slug):
+    file=ROOT/slug/'electronics'/(slug+'.kicad_pcb')
+    if slug=='bongo-fury':
+        from layout_constraints import point
+        pro=file.with_suffix('.kicad_pro').read_bytes();b=p.LoadBoard(str(file))
+        assert p.ImportSpecctraSES(b,str(file.with_suffix('.ses')))
+        ground_code=next(a.GetNetCode() for f in b.GetFootprints() for a in f.Pads() if a.GetNetname()=='GND')
+        existing={z.GetLayer() for z in b.Zones()}
+        bounds=b.GetBoardEdgesBoundingBox()
+        x,y,w,h=[p.ToMM(v) for v in (bounds.GetX(),bounds.GetY(),bounds.GetWidth(),bounds.GetHeight())]
+        x-=60;y-=40
+        for layer in (p.F_Cu,p.B_Cu):
+            if layer in existing:continue
+            z=p.ZONE(b);z.SetLayer(layer);z.SetNetCode(ground_code);z.SetLocalClearance(p.FromMM(.25))
+            z.SetThermalReliefGap(p.FromMM(.3));z.SetThermalReliefSpokeWidth(p.FromMM(.3));z.SetPadConnection(p.ZONE_CONNECTION_THERMAL);z.SetMinThickness(p.FromMM(.25))
+            poly=z.Outline();poly.NewOutline()
+            for q in ((x+.4,y+.4),(x+w-.4,y+.4),(x+w-.4,y+h-.4),(x+.4,y+h-.4)):poly.Append(point(q).x,point(q).y)
+            b.Add(z)
+        spec=json.loads((ROOT/slug/'layout-constraints.json').read_text())
+        minimum=spec['native_design_rules']['min_track_width']
+        for track in b.GetTracks():
+            if not isinstance(track,p.PCB_VIA) and track.GetWidth()<p.FromMM(minimum):
+                assert not track.IsLocked();track.SetWidth(p.FromMM(minimum))
+        labels(b,spec['rear_power_labels'])
+        svc=add_service_labels(b,slug)
+        save(file,b,project_config(slug,pro))
+        file.write_text(file.read_text().replace('(layers "*.Cu")','(layers "*.Cu" "*.Mask")'))
+        print(slug,'finished with',len(svc),'rear service labels',flush=True)
+        return
     route(slug);finalize(slug)
-    file=ROOT/slug/'electronics'/(slug+'.kicad_pcb');pro=file.with_suffix('.kicad_pro').read_bytes()
+    pro=file.with_suffix('.kicad_pro').read_bytes()
     b=p.LoadBoard(str(file));spec=json.loads((ROOT/slug/'layout-constraints.json').read_text())
-    labels(b,spec['rear_power_labels']);save(file,b,project_config(slug,pro))
+    labels(b,spec['rear_power_labels'])
+    svc=add_service_labels(b,slug)
+    save(file,b,project_config(slug,pro))
+    print(slug,'finished with',len(svc),'rear service labels',flush=True)
 
 def check(slug):
     root=ROOT/slug;file=root/'electronics'/(slug+'.kicad_pcb')

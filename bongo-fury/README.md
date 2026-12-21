@@ -7,7 +7,7 @@
 ## Design
 
 - 40.30 × 128.50 mm panel, four 5.00 × 3.25 mm NPTH mounting slots on the same rail grid as the blanks.
-- 38.90 × 113.00 mm main PCB, offset 0.70 mm right and 7.00 mm down from the panel's upper-left corner, viewed from the front.
+- 38.90 × 108.50 mm main PCB, offset 0.70 mm right and 10.00 mm down from the panel's upper-left corner, viewed from the front (10.0 mm top and bottom rail clearance).
 - Three independent twin-T voices. Each has ENV and FREQ controls, TRIG and CV inputs, an output, and a 5 mm LED that participates in the oscillator.
 - Two-layer, 1.6 mm PCB; through-hole controls on the front and 0805, MiniMELF and SOIC components on the rear. 95 component positions, 93 fitted in the default build.
 - Alpha RD901F-40-15R1-B100K-00D pots and PJ301M-12 Thonkiconn jacks. Their custom footprints use the linked manufacturer drawings; the pot support tabs are 11.4 mm apart. A 3 mm NPTH barrel-clearance hole sits below each jack.
@@ -15,7 +15,7 @@
 
 The original resonator values are retained: each voice has three 100 nF timing capacitors, the 75 kΩ feedback resistor and two B100k pots. The output stage retains the 470 kΩ / 100 kΩ gain network and both 1 kΩ output resistors. Two anti-series ZMM5V1 diodes are fitted on voices 1 and 2. D304 and D305 are **both DNP** on voice 3. The limited output is approximately ±5.8 V, depending on current and diode characteristics; the unclipped voice can approach the op-amp rails. No 1 V/octave tracking is implied.
 
-Relative to the supplied drawing, changes are limited to the mechanical layout, explicit protected power distribution, six local bypass capacitors instead of two shared bypasses, and grounded input normal contacts. There is no digital control, mixed output, additional VCA or buffered LED driver.
+Relative to the supplied drawing, changes are limited to the mechanical layout, explicit protected power distribution, six local bypass capacitors instead of two shared bypasses, grounded TRIG normal contacts (CV normals are left floating as in NLC so unpatched FREQ retains its full sweep without a 2:1 divider dead zone), and ENV wiper strapped to terminal 3 (`OSC`) so turning ENV clockwise lengthens decay into self-oscillation (reversing NLC V2's backwards pot sense). There is no digital control, mixed output, additional VCA or buffered LED driver.
 
 ## What is verified
 
