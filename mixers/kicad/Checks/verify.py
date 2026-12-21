@@ -150,14 +150,16 @@ class Test:
   eq(self.link(a,rf,1),o)
   if cf:eq(self.link(a,cf),o)
   return o
- def diff(self,sig,ref,r,k='OPA1679'):
+ def diff(self,sig,ref,r,k='OPA1679',cf='10p C0G'):
   pl=self.link(sig,r,1)
   eq(self.link(pl,r,1),'GND')
+  if cf:eq(self.link(pl,cf),'GND')
   m,o=one((m_,o_) for p_,m_,o_,kind in self.ops if p_==pl and kind==k)
   # Separate per-receiver 100R matching resistor between ref and r
   ref_mid=self.link(m,r,2)
   eq(self.link(ref_mid,'100R',2),ref)
   eq(self.link(m,r,1),o)
+  if cf:eq(self.link(m,cf),o)
   return o
  def jack(self,key,pin):return self.pin[self.panel[key]][str(pin)]
  def sumtest(self,c,s):
@@ -175,7 +177,7 @@ class Test:
   eq(self.link(tap,ratio,1),neg)
   eq(self.link(tap,'22p C0G' if mix else '10p C0G'),neg)
   if mix:eq(neg,'MAIN_N'+s)
-  pos=self.invert(neg,'10k','10k','OPA1679')
+  pos=self.invert(neg,'10k','10k','OPA1679','22p C0G')
   eq(self.link(pos,'100R'),'DN'+tag)
   key='main'+s if mix else 'out'+tag
   eq(self.link(pos,'470R / 0.5W'),self.jack(key,'T'))
@@ -265,7 +267,7 @@ class Test:
     rf=self.link(src,'2k2');eq(self.link(rf,'150p C0G'),'GND')
     ac=self.link(rf,'4u7/50V X7R')
     eq(self.invert(ac,'68k','68k','OPA1679','10p C0G'),'N'+t)
-    eq(self.invert('N'+t,'100k','100k','OPA1679'),'P'+t)
+    eq(self.invert('N'+t,'100k','100k','OPA1679','10p C0G'),'P'+t)
     vc,post=self.cell('N'+t)
     eq(post,'POST'+t);eq(self.link(post,'100R'),'THRU'+t)
     half=self.link('CV'+t,'1k9');eq(self.link(half,'2k'),'GND')
@@ -275,7 +277,7 @@ class Test:
     sumnode=self.link(fcv,'20k5')
     assert sumnode in self.links(vlvl,'30k1') and sumnode in self.links(vmute,'30k1')
     n=one(m for pl,m,o,k in self.ops if pl==sumnode and o==vc and k=='TLV9064')
-    eq(self.link(n,'23k2'),vc);eq(self.link(n,'10k'),'GND')
+    eq(self.link(n,'23k2'),vc);eq(self.link(n,'10p C0G'),vc);eq(self.link(n,'10k'),'GND')
   self.protect()
   eq(self.jack('phones',3),'GND')
   eq(self.jack('phones',1),'VSPAN');pot=self.jack('phones',2)
@@ -285,6 +287,7 @@ class Test:
   w=self.follow(pot,'TLV9064')
   inv=self.link('VSPAN','10k')
   knee=self.link(inv,'30k')
+  eq(self.link(inv,'10p C0G'),knee)
   assert (w,inv,knee,'TLV9064') in self.ops
   combo=self.link(knee,'10k')
   eq(self.link(w,'16k9'),combo);eq(self.link(combo,'220n'),'GND')
@@ -327,6 +330,12 @@ class Test:
    return val
   def adj(key):return [(ohm(a),n)for a,n,ref,_ in self.adj[key] if ref.startswith('R')]
   amap={o:(pl,m)for pl,m,o,k in self.ops}
+  # Verify every non-follower TLV9064 stage on B-CV has a 10p C0G feedback cap for stability
+  comp_stages=[o for pl,m,o,k in self.ops if m!=o]
+  eq(len(comp_stages),48)
+  for o in comp_stages:
+   _,m=amap[o]
+   eq(self.link(m,'10p C0G'),o)
   ncase=0;worst=0
   for i in '123456':
    eq(self.jack('bal'+i,3),'+5C');eq(self.jack('bal'+i,1),'GND')

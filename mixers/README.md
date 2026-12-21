@@ -1,4 +1,4 @@
-# B:MIX A2.3.1 · Linked stereo mixers
+# B:MIX A2.3.2 · Linked stereo mixers
 
 [All 36 schematic sheets (PDF)](kicad/B-MIX-A2-schematics.pdf) · [Earlier A2.2 schematic bundle (ZIP)](downloads/B-MIX-A2.2-KiCad.zip) · [Circuit notes and cable guide](kicad/README.md)
 
@@ -12,9 +12,9 @@ A standalone six-channel stereo mixer can grow in two directions. Add a send ban
 | B:SEND · 6 × 3 stereo sends | 14 HP | [B-SEND](kicad/B-SEND/B-SEND.kicad_pro) | [11 sheets](kicad/B-SEND/B-SEND.pdf) | [Send](panels/B-SEND-14HP.svg) |
 | B:CV · balance and VCA commands | 8 HP | [B-CV](kicad/B-CV/B-CV.kicad_pro) | [10 sheets](kicad/B-CV/B-CV.pdf) | [Control](panels/B-CV-8HP.svg) |
 
-**A2.3.1 upgrades the audio path to pure OPA1679 + SSI2164/SSI2162 Class AB (`20 kΩ`, ~100 dB 6-channel bus SNR) + TLV9064 control + single-gang `B10k` pots on B:MIX.** Every `OPA4991` is eliminated. B:MIX channels use pure inverting `OPA1679` stages, `4.7 µF / 50 V X7R` coupling with `150 pF C0G` RF filtering, `20 kΩ` VCA scaling with `11.5 kΩ DNP` mode footprints (Class AB default), single-gang `B10k` pots (`1 kΩ` taper shunt) driving `TLV9064` CV summers (`~0.15 dB` 95th-percentile L/R tracking), decoupled clickless mute slewing (`3.39 ms` close to `-20 dB`, `220 kΩ` fast startup pull-up) + fast `16 kHz` B:CV path, `4.7 kΩ` meter isolation, differential `MAIN UP` / `SUM UP` receivers with per-receiver `100 Ω` matching (`< -115 dB` crosstalk, `> 90 dB` CMRR), an AC-coupled headphone stage (`5.6 kΩ` I/V, `-13.1 dB @ 32 Ω`, `4.7 Ω` `OPA1688` WSON-8 DRG + Omron `G6K-2F-Y` gold-contact relay), `470 Ω / 0.5 W` fixed unity outputs (no master level pot), and MOSFET (`SI2307CDS`/`SI2304DDS`) polarity protection + ferrite/electrolytic bulk filtering.
+**A2.3.2 upgrades the audio path to pure OPA1679 + SSI2164/SSI2162 Class AB (`20 kΩ`, ~100 dB 6-channel bus SNR) + TLV9064 control + single-gang `B10k` pots on B:MIX, with `C0G` feedback compensation across every gain stage.** Every `OPA4991` is eliminated. B:MIX channels use pure inverting `OPA1679` stages, `4.7 µF / 50 V X7R` coupling with `150 pF C0G` RF filtering, `20 kΩ` VCA scaling with `11.5 kΩ DNP` mode footprints (Class AB default), single-gang `B10k` pots (`1 kΩ` taper shunt) driving `TLV9064` CV summers (`~0.1 dB` typical L/R tracking including `SSI2164` matching), decoupled clickless mute slewing (`3.39 ms` close to `-20 dB`, `220 kΩ` fast startup pull-up) + fast `16 kHz` B:CV path, `4.7 kΩ` meter isolation, differential `MAIN UP` / `SUM UP` receivers with per-receiver `100 Ω` + `10 pF C0G` matching (design target `< -115 dB` crosstalk in ideal simulation), an AC-coupled headphone stage (`5.6 kΩ` I/V, `-13.4 dB @ 32 Ω`, `4.7 Ω` `OPA1688` WSON-8 DRG + Omron `G6K-2F-Y` gold-contact relay), `470 Ω / 0.5 W` fixed unity outputs (no master level pot), and MOSFET (`SI2307CDS`/`SI2304DDS`) polarity protection + ferrite/electrolytic bulk filtering.
 
-**Schematic ready for 4-layer prototype layout.** See [hardware preparation](PREPARATION.md) and [1:1 fit study](kicad/Checks/fit.svg). Plan ~165–180 mA on `+12 V` and ~100 mA on `−12 V` idle per B:MIX. Hardware build, physical fit, and analogue bench measurements are still pending.
+**Schematic ready for 4-layer prototype layout.** See [hardware preparation](PREPARATION.md) and [1:1 fit study](kicad/Checks/fit.svg). Plan roughly **~190 mA on `+12 V`** and **~100 mA on `−12 V`** idle per B:MIX, and **~50 mA on `+12 V`** per B:CV. Hardware build, physical fit, and analogue bench measurements are still pending.
 
 ## 12 × 12 stereo
 

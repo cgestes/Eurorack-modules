@@ -69,11 +69,48 @@ fast_fall_us=(m['fast_fall']-0.025)*1e6
 assert 5<fast_rise_us<100 and 5<fast_fall_us<100,(fast_rise_us,fast_fall_us)
 show('Fast B:CV path',f"0->90% rise {fast_rise_us:.1f} us, 100->10% fall {fast_fall_us:.1f} us (decoupled from clickless mute)")
 
-# 5. TLV9064 stereo VCA tracking estimate (1.6 mV max Vos x 3.32 gain, rss L vs R)
+# 5. TLV9064 + SSI2164 stereo VCA tracking estimate (SSI2164 ~0.07 dB typ + TLV9064 ~0.043 dB typ)
 max_ch_err=3.32*0.0016/0.033
-typ_lr_err=math.sqrt(2)*3.32*0.0003/0.033
+typ_opamp_err=math.sqrt(2)*3.32*0.0003/0.033
+typ_total_err=math.hypot(typ_opamp_err,0.07)
 assert max_ch_err<0.17
-show('TLV9064 tracking',f"typical L/R Vos mismatch {typ_lr_err:.3f} dB, worst-case per-side {max_ch_err:.3f} dB (1.6 mV max Vos)")
+show('TLV9064+SSI tracking',f"typical L/R mismatch ~{typ_total_err:.2f} dB (op-amp {typ_opamp_err:.3f} dB + SSI2164 ~0.07 dB); op-amp worst-case per-side {max_ch_err:.3f} dB")
+
+# 5b. Two-pole op-amp phase margin & bandwidth check across all compensated stages (10 pF stray Cin, 75 deg intrinsic PM)
+def stage_pm(gbw,rf,rg,cin_pf,cf_pf,pm_int=75.0):
+    # Second pole placed to yield pm_int at unity-gain crossover f=gbw
+    fp2=gbw*math.tan(math.radians(pm_int))
+    ng=1.0+rf/rg; cin=cin_pf*1e-12; cf=cf_pf*1e-12
+    def T(f):
+        w=2*math.pi*f
+        a=(gbw/(1j*f))/(1+1j*(f/fp2))
+        beta=(1+1j*w*rf*cf)/(ng+1j*w*rf*(cf+cin))
+        return a*beta
+    l,h=math.log10(1e3),math.log10(1e8)
+    for _ in range(80):
+        mid=0.5*(l+h)
+        if abs(T(10**mid))>1.0: l=mid
+        else: h=mid
+    fc=10**l
+    pm=180.0+math.degrees(math.atan2(T(fc).imag,T(fc).real))
+    f3db=1.0/(2*math.pi*rf*cf)
+    return pm,f3db
+pm_cases=[
+    ('B-CV cmd 100k',10e6,100e3,100e3,10,10),
+    ('B-MIX meter inv 100k',16e6,100e3,100e3,10,10),
+    ('B-SEND UP diff 47k',16e6,47e3,47e3,10,10),
+    ('B-MIX MAIN diff 22k',16e6,22e3,22e3,10,10),
+    ('Out inv 10k',16e6,10e3,10e3,10,22),
+    ('B-CV 300k stages',10e6,300e3,50e3,10,10),
+    ('B-MIX VC summer 23k2',10e6,23.2e3,10e3,10,10),
+    ('B-MIX HP knee 30k',10e6,30e3,10e3,10,10),
+    ('B-CV knee 40k',10e6,40e3,10e3,10,10),
+    ('B-MIX in inv 68k',16e6,68e3,68e3,10,10),
+]
+pms=[stage_pm(*c[1:]) for c in pm_cases]
+min_pm=min(x[0] for x in pms); min_bw=min(x[1] for x in pms)
+assert min_pm>=65.0 and min_bw>=50e3,(pms)
+show('Phase margin',f"all {len(pm_cases)} compensated gain stages pass (10 pF stray Cin, 75 deg intrinsic): min PM {min_pm:.1f} deg, min corner {min_bw/1e3:.1f} kHz")
 
 # 6. Send pot midpoint loading (A10k into 47k)
 def drop(f,pot,rs):

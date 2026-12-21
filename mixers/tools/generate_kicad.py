@@ -207,13 +207,16 @@ class Page:
   self.wire((x-19,y-3),(x-13,y-3));self.left(x-8,y+3,G)
   if src:self.left(x-27,y-3,src)
   if dest:self.right(x+12,y,dest)
- def diff(self,x,y,sig,ref,r='22k',k='OPA1679',dest=''):
-  # Unity-gain differential receiver with per-receiver 100R matching resistor on ref leg (zero shared-R crosstalk).
-  self.unit(k,x,y);self.feedback(x,y,r)
+ def diff(self,x,y,sig,ref,r='22k',k='OPA1679',dest='',cf='10p C0G'):
+  # Unity-gain differential receiver with per-receiver 100R matching + balanced C0G feedback/shunt caps for HF CMRR & stability.
+  self.unit(k,x,y);self.feedback(x,y,r,cf)
   self.R(x-35,y-3,'100R');self.left(x-39,y-3,ref);self.wire((x-31,y-3),(x-27,y-3))
   self.R(x-23,y-3,r);self.wire((x-19,y-3),(x-13,y-3))
   self.R(x-23,y+3,r);self.wire((x-19,y+3),(x-8,y+3));self.left(x-27,y+3,sig)
-  self.shunt(x-15,y+3,'R',r,dist=9)
+  self.shunt(x-16,y+3,'R',r,dist=9)
+  if cf:
+   self.wire((x-10,y+3),(x-10,y+8));self.passive('C',x-10,y+12,cf,True,rp=(3,-1),vp=(3,1))
+   self.wire((x-10,y+16),(x-10,y+19),(x-16,y+19))
   if dest:self.right(x+12,y,dest)
  def sheet(self,child,x,y):
   self.items.append(f'(sheet (at {pt(x,y)})(size {pt(130,12)})(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(stroke(width 0.28)(type default))(fill(color 224 238 236 0.5))(uuid "{uid(child.u+"/link")}")'+prop('Sheetname',child.name,x,y-1.6,False,'left')+prop('Sheetfile',child.name+'.kicad_sch',x,y+14,True,'left')+f'(instances(project "{self.b.name}"(path "{self.path}"(page "{child.page}")))))')
@@ -230,7 +233,7 @@ class Page:
    deg[a]+=1;deg[b]+=1
   for a,c in deg.items():
    if c>=3:self.items.append(f'(junction(at {pt(*a)})(diameter 0)(color 0 0 0 0)(uuid "{self.id()}"))')
-  s=f'''(kicad_sch(version 20250114)(generator "eeschema")(generator_version "9.0")(uuid "{self.u}")(paper "A3")(title_block(title "{self.b.name}   /   {self.name.replace(chr(95),chr(32)) if self.page>1 else 'Sheet index'}")(rev "A2.3.1")(company "B:MIX   /   A2")(comment 1 "Audio-grade revision  •  OPA1679 + SSI2164 Class AB (20k) + TLV9064 + single-gang pots"))\n(lib_symbols\n'''
+  s=f'''(kicad_sch(version 20250114)(generator "eeschema")(generator_version "9.0")(uuid "{self.u}")(paper "A3")(title_block(title "{self.b.name}   /   {self.name.replace(chr(95),chr(32)) if self.page>1 else 'Sheet index'}")(rev "A2.3.2")(company "B:MIX   /   A2")(comment 1 "OPA1679 + SSI2164 AB + TLV9064"))\n(lib_symbols\n'''
   s+='\n'.join(libitem(k,True) for k in self.lib)+')\n'+'\n'.join(self.items)
   if self.page==1:s+='\n(sheet_instances (path "/"(page "1")))'
   return s+')\n'
@@ -310,8 +313,8 @@ def mixrow(b,i):
   p.wire((111,y+3),(117,y+3));p.label(117,y+3,'@N'+t)
   p.wire((117,y+3),(128,y+3))
   o,h=cell(p,148,y+3,'VC_'+s);p.right(o,h,'@POST'+t)
-  # Side-chain isolated 100k inverter for full-wave input meter (zero audio path impact).
-  p.invert(286,y+3,'100k','100k','OPA1679',src='@N'+t,dest='@P'+t)
+  # Side-chain isolated 100k inverter for full-wave input meter (10p C0G for stability, zero audio path impact).
+  p.invert(286,y+3,'100k','100k','OPA1679',src='@N'+t,dest='@P'+t,cf='10p C0G')
  p.line(14,122,315,122)
  p.heading(15,128,'04     ON / OFF / (TEMP) + Level pot');p.heading(115,128,'05     Protected TMUX + clickless mute slew');p.heading(222,128,'06     Log-domain VC_L / VC_R sum')
  # Debounced ON/OFF/(TEMP) switch
@@ -347,18 +350,18 @@ def mixrow(b,i):
  p.R(151,193,'6k8');p.wire((155,193),(160,193),(160,203))
  p.shunt(162,203,'C','100n',dist=6)
  p.follow(184,200,'TLV9064',dest='V_MUTE');p.wire((164,203),(176,203))
- # VC_L and VC_R log-domain summers (fast 1k+10n B:CV path + V_LVL + V_MUTE -> TLV9064 G=3.32)
+ # VC_L and VC_R log-domain summers (fast 1k+10n B:CV path + V_LVL + V_MUTE -> TLV9064 G=3.32, 10p C0G comp)
  for j,s in enumerate('LR'):
-  ys=148+j*37
+  ys=152+j*36
   p.R(220,ys-6,'1k');p.left(216,ys-6,'GATED_'+s);p.wire((224,ys-6),(233,ys-6))
   p.shunt(228,ys-6,'C','10n',dist=6)
   p.R(237,ys-6,'20k5');p.wire((241,ys-6),(247,ys-6),(247,ys+6))
   p.R(237,ys+6,'30k1');p.left(233,ys+6,'V_LVL');p.wire((241,ys+6),(271,ys+6))
   p.R(237,ys+14,'30k1');p.left(233,ys+14,'V_MUTE');p.wire((241,ys+14),(247,ys+14),(247,ys+6))
-  p.unit('TLV9064',279,ys+3);p.feedback(279,ys+3,'23k2')
+  p.unit('TLV9064',279,ys+3);p.feedback(279,ys+3,'23k2','10p C0G')
   p.R(260,ys,'10k');p.left(256,ys,G);p.wire((264,ys),(266,ys))
   p.right(291,ys+3,'VC_'+s)
- p.txt(16,214,'0.1% resistors in 68k/20k audio stages, 1k9/2k CV dividers, and 20k5/30k1/23k2/10k VC summers. TLV9064 keeps L/R tracking ~0.15 dB (95th pct).',.95)
+ p.txt(16,214,'0.1% resistors in 68k/20k audio stages, 1k9/2k CV dividers, and 20k5/30k1/23k2/10k VC summers. TLV9064 + SSI2164 give ~0.1 dB typ L/R tracking.',.95)
 
 def led(p,x,y,signals,key,dual=None):
  # 4k7 isolation BEFORE each BAS70WS diode limits bus transient load to <0.4mA (< -112dB THD).
@@ -454,7 +457,7 @@ def summer(b,c):
   p.unit('OPA1679',x+90,89)
   p.feedback(x+90,89,ratio,'22p C0G' if mix else '10p C0G')
   p.wire((x+82,92),(x+80,92),(x+80,98));p.label(x+80,98,G)
-  p.invert(x+134,92)
+  p.invert(x+134,92,cf='22p C0G')
   p.wire((x+102,89),(x+107,89))
   neg=('@MAIN_N'+s) if mix else 'NEG_'+s
   pos='BUS_'+s
@@ -480,7 +483,7 @@ def phones(b):
  p.left(92,44,G);p.left(92,56,'@VSPAN')
  p.wire((99,50),(117,50));p.shunt(106,50,'R','1M','@VSPAN')
  p.follow(125,47,'TLV9064',dest='W')
- p.unit('TLV9064',184,51);p.feedback(184,51,'30k')
+ p.unit('TLV9064',184,51);p.feedback(184,51,'30k','10p C0G')
  p.R(162,48,'10k');p.left(158,48,'@VSPAN');p.wire((166,48),(171,48));p.left(176,54,'W');p.right(196,51,'KNEE')
  p.R(229,45,'16k9');p.left(225,45,'W');p.R(229,56,'10k');p.left(225,56,'KNEE')
  p.wire((233,45),(241,45),(241,56),(233,56));p.wire((241,51),(260,51))
@@ -559,7 +562,7 @@ def sendrows(b,start):
 
 def network(p,x,y,name,plus,minus,feedback,out,cmd=None):
  p.heading(x-57,y-26 if len(minus)==4 else y-17 if y==138 else y-22,name)
- p.unit('TLV9064',x,y);p.feedback(x,y,feedback)
+ p.unit('TLV9064',x,y);p.feedback(x,y,feedback,'10p C0G')
  for a,v in enumerate([minus,plus]):
   s=2*a-1
   if isinstance(v,str):
@@ -708,9 +711,9 @@ def power(b):
     p.wire((X,y+4),(X,y+7));p.label(X,y+7,G)
 
 def build():
- for name,title,notes in [('B-MIX','Six-channel stereo mixer    /    A2.3.1    •    10 HP',('Pure OPA1679 + SSI2164 Class AB (20k, ~100 dB SNR) + TLV9064 control + single-gang B10k pots.','Differential MAIN UP with per-receiver 100R matching (< -115 dB crosstalk). Omron G6K-2F-Y relay + 4R7 OPA1688 WSON-8.')),
- ('B-SEND','Stereo send matrix    /    6 × 3    •    14 HP',('Pure OPA1679 row buffers and 47k differential SUM UP receivers (per-receiver 100R matching). 470R 0.5W outputs.','Move right for more destinations. Move down for more inputs. Pin 13 ties straight to upstream GND.')),
- ('B-CV','Six-channel balance and VCA controller    /    8 HP',('Connect this board to the adjacent B:MIX. TLV9064 cuts offset error 3x; B:MIX fast B:CV path (16 kHz) preserves snappy envelopes.','VCA is nominally 0 to +5 V with +5 V normal. BAL is nominally −5 to +5 V with ground normal.'))]:
+ for name,title,notes in [('B-MIX','Six-channel stereo mixer    /    A2.3.2    •    10 HP',('Pure OPA1679 + SSI2164 Class AB (20k, ~100 dB SNR) + TLV9064 control + single-gang B10k pots.','Differential MAIN UP with per-receiver 100R + 10p C0G matching. Omron G6K-2F-Y relay + 4R7 OPA1688 WSON-8.')),
+ ('B-SEND','Stereo send matrix    /    6 × 3    •    14 HP',('Pure OPA1679 row buffers and 47k differential SUM UP receivers (per-receiver 100R + 10p C0G matching). 470R 0.5W outputs.','Move right for more destinations. Move down for more inputs. Pin 13 ties straight to upstream GND.')),
+ ('B-CV','Six-channel balance and VCA controller    /    8 HP',('Connect this board to the adjacent B:MIX. TLV9064 stages compensated with 10p C0G; B:MIX fast B:CV path (16 kHz) preserves snappy envelopes.','VCA is nominally 0 to +5 V with +5 V normal. BAL is nominally −5 to +5 V with ground normal.'))]:
   b=Board(name,title)
   if name=='B-MIX':
    for i in '123456':mixrow(b,i)
@@ -723,7 +726,7 @@ def build():
    for i in '123456':cvrow(b,i)
   links(b);power(b)
   note(b.root,16,195 if name=='B-MIX' else 177,'LINKING     /     '+name,*notes)
-  b.root.txt(16,213 if name=='B-MIX' else 195,'A2.3.1    •    Verified pinouts (OPA1688 WSON-8 DRG, G6K-2F-Y), 4u7 X7R coupling, Class AB DNP R_M, TLV9064, per-receiver 100R link matching.',1.1)
+  b.root.txt(16,213 if name=='B-MIX' else 195,'A2.3.2    •    All OPA1679 and TLV9064 gain stages compensated with C0G feedback capacitors (>=74 deg PM).',1.1)
   b.save()
   (TMP/(b.name+'-hdr.json')).write_text(json.dumps(b.jacks))
 if __name__=='__main__':build()

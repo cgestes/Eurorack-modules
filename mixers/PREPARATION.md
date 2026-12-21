@@ -1,6 +1,6 @@
-# A2.3.1 mixer hardware preparation
+# A2.3.2 mixer hardware preparation
 
-**Schematic draft ready for prototype layout.** Pinouts (`OPA1688` WSON-8 DRG, `G6K-2F-Y`, `TLV9064`, `SI2307CDS`/`SI2304DDS`), coupling capacitors (`4.7 µF / 50 V X7R`), Class AB mode (`11k5 DNP`), per-receiver `100 Ω` link matching, and headphone gain (`5.6 kΩ` I/V) have been audited against datasheets and verified with ERC and ngspice. The active projects contain no electronics boards or fabrication release yet.
+**Schematic draft ready for prototype layout.** Pinouts (`OPA1688` WSON-8 DRG, `G6K-2F-Y`, `TLV9064`, `SI2307CDS`/`SI2304DDS`), `C0G` feedback compensation (`≥ 74°` phase margin across all gain stages), coupling capacitors (`4.7 µF / 50 V X7R`), Class AB mode (`11k5 DNP`), per-receiver `100 Ω` + `10 pF C0G` link matching, and headphone gain (`5.6 kΩ` I/V) have been audited against datasheets and verified with ERC and ngspice. The active projects contain no electronics boards or fabrication release yet.
 
 [Print the A4 fit study](kicad/Checks/fit.svg) · [Panel centres](kicad/Panel-map.csv) · [Part candidates](kicad/Parts-review.csv) · [Shared hardware and NLC findings](../hardware/README.md)
 
@@ -35,7 +35,7 @@ Meter a loose DW9 before mounting. Both outer terminals share ground in the curr
 
 ## Board planning after schematic review
 
-Use **four-layer PCBs** for the audio boards (`B:MIX` and `B:SEND`) so uninterrupted ground and rail planes keep `10 kΩ`/`47 kΩ` summing nodes, `SSI2164` current inputs, relay coil currents, and `OPA1688` WSON-8 thermal vias cleanly separated. Aim for two stacked PCBs per module (four as fallback only if 10 HP density compromises quiet returns or assembly access). Estimate roughly **165–180 mA on +12 V** and **~100 mA on −12 V** idle per `B:MIX` (plus headphone load) when sizing your case PSU.
+Use **four-layer PCBs** for the audio boards (`B:MIX` and `B:SEND`) so uninterrupted ground and rail planes keep `10 kΩ`/`47 kΩ` summing nodes, `SSI2164` current inputs, relay coil currents, and `OPA1688` WSON-8 thermal vias cleanly separated. Aim for two stacked PCBs per module (four as fallback only if 10 HP density compromises quiet returns or assembly access). Plan roughly **~190 mA on +12 V** and **~100 mA on −12 V** idle per `B:MIX` (plus headphone load), and **~50 mA on +12 V** per `B:CV` (reflecting the `TLV9064` quiescent current) when sizing your case PSU.
 
 Keep the six A2 channel rows at 16 mm pitch and use a 110 mm maximum electronics height unless a case-specific fit check supports a different envelope. Recheck rail insertion and rear plug clearance. Review the corrected netlists, shared cable pinout, actual device pin functions and power paths before defining any stack wiring. Electrical rule checks alone cannot resolve the reported schematic issues.
 
