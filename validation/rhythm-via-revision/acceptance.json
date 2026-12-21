@@ -1,7 +1,7 @@
 {
   "review_date": "2026-12-21",
   "previous_review_commit": "92dadb7",
-  "status": "Copper and paste exports accepted. Shared guards pass in the working tree; fabrication hold remains until the reviewed combined guard and seven-module revision is committed.",
+  "status": "FABRICATION HOLD: 113 mm electronics boards exceed the published 110 mm parallel-PCB guidance; Divide and Conquer labels overlap; shared guard delivery is also pending. Via and paste checks passed only.",
   "hardware_verified": false,
   "geometry_method": "KiCad native SMD copper polygons, ERROR_OUTSIDE 0.001 mm; Shapely point-to-polygon distance minus drill radius. All nets and locked vias included.",
   "modules": {
@@ -8133,5 +8133,15 @@
   "paste_export_checks": {
     "path": "validation/rhythm-via-revision/paste-export-checks.json",
     "sha256": "2346244773f479bb8052e8bb4f404c4a01957a767b4b0b57d65f0dbd5a1b2539"
-  }
+  },
+  "open_fabrication_blockers": [
+    "Rail-height fit on all three rhythm boards; resize paused pending user decision.",
+    "Divide and Conquer output-label legibility: 64, 128 and 256.",
+    "Reviewed shared-guard and seven-module revision must be committed and validated."
+  ],
+  "mechanical_blocker_evidence": {
+    "path": "validation/rhythm-mechanical-blockers.json",
+    "sha256": "0ec9c731608b7b5ac49b4a57f24f00ae5f525ff2d8cfa457171f6636c5e68d84"
+  },
+  "physical_fit_verified": false
 }

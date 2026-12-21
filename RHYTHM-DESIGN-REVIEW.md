@@ -2,9 +2,27 @@
 
 Reviewed baseline: **`38e902f`**, 2026-12-21, with the copper follow-up identified by the native board hashes in [acceptance.json](validation/rhythm-via-revision/acceptance.json). This review covers the three new modules. The other seven are undergoing a separate revision and are not newly approved here.
 
-**Fabrication remains on hold.** The baseline solder-pad vias are corrected in the delivered copper and pass independent checks. Shared rebuild, export-refusal and collection guards pass tests in the working tree, but remain uncommitted alongside the separate seven-module revision. No source-to-capture circuit error was found in this three-module review, and no hardware has been tested.
+**Fabrication remains on hold for mechanical fit, panel legibility and shared-tooling delivery.** All three electronics boards are 113 mm tall, and Divide & Conquer's `64`, `128` and `256` labels touch or overlap. These checks were missed in the earlier reviews. The via correction still passes its independent checks; it does not resolve these separate defects. No source-to-capture circuit error was found in this three-module review, and no hardware has been tested.
 
 ## Findings and disposition
+
+### P1 — Rail envelope: open; resize paused
+
+Native Edge.Cuts measurements confirm **113.0 mm** board height, spanning panel **y = 7.00–120.00 mm**, on Beat Freqs, Bindubba and Divide & Conquer. [Elby Designs' mechanical specification](https://www.elby-designs.com/webtek/documents/eurosynth/mechanical_specification.htm) gives **110 mm** as the maximum height for PCBs mounted parallel to the front panel. The boards exceed that general fit envelope by 3 mm; no case-specific fit exception has been demonstrated.
+
+The seven other revised modules use a 108.5 mm envelope at y = 10.00–118.50 mm. Comparing these three boards with that **candidate, not yet approved** envelope finds the following courtyards outside it:
+
+| Module | Affected references |
+| --- | --- |
+| Beat Freqs | J1, R7, R8 |
+| Bindubba | J1, OC1, D902, J22, J23, J24, J25, J31, J32, J115, J116 |
+| Divide & Conquer | J1 |
+
+Bindubba's J22–J25 and J31–J32 pads extend to y = **119.33 mm**, beyond the candidate lower edge by 0.83 mm. Resizing therefore requires coordinated footprint/control placement and routing changes. [The measurement record](validation/rhythm-mechanical-blockers.json) includes native hashes, courtyard and pad extents, and the source citation. The board and panel files remain unchanged. **Do not begin the resize until the pending user decision.** A future correction must preserve the requested 8 / 28 / 8 HP panel sizes and be checked against the selected rails and the full physical stack.
+
+### P2 — Divide & Conquer output-label legibility: open
+
+Visual inspection confirms that the digits in `64` touch and those in `128` and `256` overlap. The defect appears in both the saved panel preview and a [fresh plot of the native panel](validation/rhythm-mechanical/divide-panel-native.png). Correct numeric values in the source and passing minimum-feature/artwork checks do not establish readable lettering. The eventual correction needs distinct glyph spacing, a native/Gerber inspection and a 1:1 print check. No label geometry has been changed in this follow-up.
 
 ### P1 — Via holes in SMD solder pads: copper fixed; shared enforcement delivery pending
 
@@ -36,7 +54,7 @@ The shared implementation now covers rule generation, the autorouter wrapper, na
 
 **17 regression tests pass**, including rounded corners, same-net/locked vias, native DRC, missing/stale/failing or older-method evidence, inconsistent minima, and missing/weakened rules. The collection check verifies all ten working-tree modules and all twenty ZIPs; the rhythm logic and resistor-rating checks also pass. [Working-tree evidence](validation/rhythm-via-revision/working-tree-guard-tests.json) records the exact tested source hashes. These results do not imply those shared sources or the seven revised modules are present in this commit.
 
-**Remaining closure requirements:** review and commit the combined shared-guard and seven-module revision, then validate that committed collection. The guard hooks share files with the other revision, and the old committed seven boards do not pass the new rules. They must be delivered together. The fabrication hold remains open until that happens.
+**Remaining tooling closure requirements:** review and commit the combined shared-guard and seven-module revision, then validate that committed collection. The guard hooks share files with the other revision, and the old committed seven boards do not pass the new rules. They must be delivered together. Closing this tooling item must also leave the separate rail-height and label blockers open until they are resolved.
 
 ### Paste exports: included without copper changes
 
@@ -69,4 +87,4 @@ The [addition review](RHYTHM-ADDITIONS.md) now records the rerouted sensitive ne
 - Divide & Conquer: ratios, phase, duty cycles and clock limits on the purchased CMOS parts.
 - All three: physical control/plug/washer fit, current-limited power-up, reversed-cable protection and output-short thermal measurements. Dense rear assembly requires the mirrored assembly drawing **and BOM**.
 
-The corrected copper and BOM do not close the shared-tooling fabrication hold. No physical assembly, electrical performance or production readiness is claimed.
+The corrected vias, BOM and paste exports do not resolve the rail-height or label defects, and shared-tooling delivery is still pending. No physical assembly, electrical performance or production readiness is claimed.

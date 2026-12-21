@@ -1,0 +1,241 @@
+{
+  "review_date": "2026-12-21",
+  "reviewed_commit": "b9a7ff2",
+  "status": "FABRICATION HOLD: rail-height incompatibility and Divide & Conquer label legibility; resize paused pending user decision.",
+  "modules": {
+    "beat-freqs": {
+      "board_sha256": "1a06564bb77fbc89178548a16ca590a474a61ffa922b9f2590dc867e86e909f8",
+      "board_y_mm": [
+        7.0,
+        120.0
+      ],
+      "height_mm": 113.0,
+      "excess_over_published_110mm_maximum_mm": 3.0,
+      "outside_candidate_108_5mm_courtyard_window": [
+        {
+          "reference": "J1",
+          "courtyard_y_mm_including_line_width": [
+            7.525,
+            17.475
+          ],
+          "pad_y_mm": [
+            10.38,
+            14.62
+          ]
+        },
+        {
+          "reference": "R7",
+          "courtyard_y_mm_including_line_width": [
+            116.775,
+            118.725
+          ],
+          "pad_y_mm": [
+            117.05,
+            118.45
+          ]
+        },
+        {
+          "reference": "R8",
+          "courtyard_y_mm_including_line_width": [
+            115.545,
+            118.955
+          ],
+          "pad_y_mm": [
+            115.825,
+            118.675
+          ]
+        }
+      ],
+      "physical_fit_verified": false
+    },
+    "bindubba": {
+      "board_sha256": "e60674d529819ac151c062a65de0f7c326aef8a605dacb7749bd21337f9f9acf",
+      "board_y_mm": [
+        7.0,
+        120.0
+      ],
+      "height_mm": 113.0,
+      "excess_over_published_110mm_maximum_mm": 3.0,
+      "outside_candidate_108_5mm_courtyard_window": [
+        {
+          "reference": "D902",
+          "courtyard_y_mm_including_line_width": [
+            9.725,
+            13.275
+          ],
+          "pad_y_mm": [
+            10.6,
+            12.4
+          ]
+        },
+        {
+          "reference": "J1",
+          "courtyard_y_mm_including_line_width": [
+            7.525,
+            17.475
+          ],
+          "pad_y_mm": [
+            10.38,
+            14.62
+          ]
+        },
+        {
+          "reference": "J115",
+          "courtyard_y_mm_including_line_width": [
+            110.225,
+            119.775
+          ],
+          "pad_y_mm": [
+            113.5,
+            116.5
+          ]
+        },
+        {
+          "reference": "J116",
+          "courtyard_y_mm_including_line_width": [
+            110.225,
+            119.775
+          ],
+          "pad_y_mm": [
+            113.5,
+            116.5
+          ]
+        },
+        {
+          "reference": "J22",
+          "courtyard_y_mm_including_line_width": [
+            105.725,
+            119.625
+          ],
+          "pad_y_mm": [
+            106.23,
+            119.33
+          ]
+        },
+        {
+          "reference": "J23",
+          "courtyard_y_mm_including_line_width": [
+            105.725,
+            119.625
+          ],
+          "pad_y_mm": [
+            106.23,
+            119.33
+          ]
+        },
+        {
+          "reference": "J24",
+          "courtyard_y_mm_including_line_width": [
+            105.725,
+            119.625
+          ],
+          "pad_y_mm": [
+            106.23,
+            119.33
+          ]
+        },
+        {
+          "reference": "J25",
+          "courtyard_y_mm_including_line_width": [
+            105.725,
+            119.625
+          ],
+          "pad_y_mm": [
+            106.23,
+            119.33
+          ]
+        },
+        {
+          "reference": "J31",
+          "courtyard_y_mm_including_line_width": [
+            105.725,
+            119.625
+          ],
+          "pad_y_mm": [
+            106.23,
+            119.33
+          ]
+        },
+        {
+          "reference": "J32",
+          "courtyard_y_mm_including_line_width": [
+            105.725,
+            119.625
+          ],
+          "pad_y_mm": [
+            106.23,
+            119.33
+          ]
+        },
+        {
+          "reference": "OC1",
+          "courtyard_y_mm_including_line_width": [
+            9.135,
+            16.185
+          ],
+          "pad_y_mm": [
+            9.965,
+            15.345
+          ]
+        }
+      ],
+      "physical_fit_verified": false
+    },
+    "divide-and-conquer": {
+      "board_sha256": "f7ac87e8376a925547c8622edfc12f0a5158b1cc7334066145aab846411500b5",
+      "board_y_mm": [
+        7.0,
+        120.0
+      ],
+      "height_mm": 113.0,
+      "excess_over_published_110mm_maximum_mm": 3.0,
+      "outside_candidate_108_5mm_courtyard_window": [
+        {
+          "reference": "J1",
+          "courtyard_y_mm_including_line_width": [
+            7.525,
+            17.475
+          ],
+          "pad_y_mm": [
+            10.38,
+            14.62
+          ]
+        }
+      ],
+      "physical_fit_verified": false
+    }
+  },
+  "source": {
+    "title": "Elby Designs EuroSynth Mechanical Specification",
+    "url": "https://www.elby-designs.com/webtek/documents/eurosynth/mechanical_specification.htm",
+    "section": "PCB Dimensions",
+    "verified_on": "2026-12-21",
+    "parallel_pcb_maximum_height_mm": 110
+  },
+  "candidate_envelope": {
+    "panel_y_mm": [
+      10.0,
+      118.5
+    ],
+    "height_mm": 108.5,
+    "approved": false,
+    "purpose": "Read-only comparison with the 108.5 mm envelope used by the seven other revised modules; not a resize instruction."
+  },
+  "measurement": "Native Edge.Cuts rectangle centerline; courtyard bounding boxes include drawing stroke; KiCad coordinates translated by PCB origin (60,40) mm.",
+  "label_review": {
+    "module": "divide-and-conquer",
+    "preview_path": "divide-and-conquer/preview/panel-bare.png",
+    "preview_sha256": "7d3b367279fae1832d7693194bf736e1d93f852edd1e8e4bef6224d1b27edf72",
+    "panel_sha256": "271df983304f1a1ae4269aa7a7df16d3c0bac6ae8c7a4877a4326af3153f2dc6",
+    "method": "Visual inspection of the saved unmodified preview and a fresh KiCad export of native F.Cu/F.Silkscreen/Edge.Cuts.",
+    "findings": {
+      "64": "digits touch",
+      "128": "digits overlap and are unreadable",
+      "256": "digits overlap and are unreadable"
+    },
+    "native_plotted_glyph_review_still_required_for_fix": true,
+    "native_plot_path": "validation/rhythm-mechanical/divide-panel-native.png",
+    "native_plot_sha256": "ba6e8b7404219bbfc0c67745ff6c030267f0865492687aa342c01237cc65c642"
+  },
+  "design_or_fabrication_files_changed": false
+}
