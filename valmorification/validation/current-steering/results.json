@@ -1,0 +1,75 @@
+{
+  "native_netlist_sha256": "8b4aea83843b3c592ccbf0ef69aa844a3988d95a8ef6481e2aecf0314f9b0f94",
+  "method": "DC half-cycles: servo held at +/-8 V through 10k; summing node held at 0 V; one control base raised by 20 mV.",
+  "models": "Generic complementary BJT models: IS=1e-14 A, BF=200, VAF=100 V. Not manufacturer models.",
+  "limitations": "Control-current direction only; no full oscillator, op-amp, leakage, noise, timing or hardware qualification.",
+  "native_transistor_values": {
+    "Q1": "BC857",
+    "Q2": "BC847",
+    "Q3": "BC857",
+    "Q4": "BC847"
+  },
+  "variants": {
+    "original_A0": {
+      "rise": {
+        "integrator_current_A": {
+          "rest": 0.000366708,
+          "FREQ": 0.000231999,
+          "RISE": 0.000366708,
+          "FALL": 0.000502594
+        },
+        "relative_slope_magnitude": {
+          "rest": 1.0,
+          "FREQ": 0.632653,
+          "RISE": 1.0,
+          "FALL": 1.370556
+        }
+      },
+      "fall": {
+        "integrator_current_A": {
+          "rest": -0.0003667079,
+          "FREQ": -0.0002313735,
+          "RISE": -0.0005012383,
+          "FALL": -0.0003667079
+        },
+        "relative_slope_magnitude": {
+          "rest": 1.0,
+          "FREQ": 0.630948,
+          "RISE": 1.36686,
+          "FALL": 1.0
+        }
+      }
+    },
+    "corrected": {
+      "rise": {
+        "integrator_current_A": {
+          "rest": 0.000366708,
+          "FREQ": 0.000502594,
+          "RISE": 0.000231999,
+          "FALL": 0.000366708
+        },
+        "relative_slope_magnitude": {
+          "rest": 1.0,
+          "FREQ": 1.370556,
+          "RISE": 0.632653,
+          "FALL": 1.0
+        }
+      },
+      "fall": {
+        "integrator_current_A": {
+          "rest": -0.0003667079,
+          "FREQ": -0.0005012383,
+          "RISE": -0.0003667079,
+          "FALL": -0.0002313735
+        },
+        "relative_slope_magnitude": {
+          "rest": 1.0,
+          "FREQ": 1.36686,
+          "RISE": 1.0,
+          "FALL": 0.630948
+        }
+      }
+    }
+  },
+  "expected_control_directions_pass": true
+}

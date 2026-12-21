@@ -1,5 +1,7 @@
 # Layout correction — 2026-12-21
 
+This report describes the layout-only change in `c7a487a` against `a10bcb3`. It did **not** correct the Valmorification transistor error subsequently identified by Claude. See [REVIEW-FOLLOWUP.md](REVIEW-FOLLOWUP.md) for that correction and the later power/legend changes. The distances and sensitive-route measurements below remain applicable; current hashes and exports are recorded by the latest validation reports.
+
 All seven electronics layouts have been revised and rerouted. The 75 IC rail-to-ground 100n capacitors now connect directly beside their assigned supply pads, with short ground tracks to nearby vias. Choral Generator's regulator input/output capacitors also moved beside U90. Triple Sloth's nine summing nets and Choral's timing/clock nets were routed before the general signals and locked during autorouting.
 
 The native schematics, circuit values, panel sizes, front controls and NLC credits are unchanged from baseline commit `a10bcb3`. Both incoming rails remain electrically protected. The [source-circuit review](DESIGN-REVIEW.md) documents the deliberate differences from NLC.

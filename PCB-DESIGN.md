@@ -10,6 +10,22 @@ Shared requirements for all our PCB designs.
 - Include the protection components in the schematic, PCB layout and BOM.
 - Keyed connectors and clear polarity markings supplement electrical protection; they do not replace it.
 - Check connector pin numbering, diode orientation and the actual PCB power paths. Protection parts must be fitted, with no unintended bypass around them.
+- Put a readable **-12V / pin-1 marking on the connector side**, outside the installed connector body and cable exit. Check the mirrored rear artwork, real pin groups and visibility with the selected header. A front-only mark is insufficient for a rear connector, especially an unshrouded one.
+
+## Circuit transcription and readability
+
+- Reconcile device **type and polarity**, not only pin numbers and BOM totals. A pair of NPN/PNP swaps can retain the correct total quantities and pass every connectivity check while changing the circuit function.
+- Cross-check ambiguous source symbols against the labelled PCB, manufacturer pinout and expected circuit action. Record which source transistor maps to each new reference; do not treat an arrow interpretation or a second copy of the same capture as independent evidence.
+- Check control direction, normalled inputs, feedback signs and limiting behaviour. Use a focused simulation or calculation where it distinguishes competing interpretations, and state its models and limits. It does not replace prototype testing.
+- Draw critical feedback and current-steering sections with visible connections and signal flow. Global labels are useful between blocks but an all-label grid makes functional review harder. Preserve a clear source-to-capture mapping and verify the netlist after any presentation-only redraw.
+- When a review was wrong, correct its claims and affected outputs explicitly. ERC/DRC/parity verify internal consistency, not fidelity to an external source or intended function.
+
+## Supply distribution and ground returns
+
+- Plan rail trunks for expected shared current and allowable voltage drop; default to **at least 0.50 mm** for these small two-layer Eurorack designs. Check the longest loaded paths, copper thickness and protection/regulator drop. Trace resistance alone does not establish supply quality.
+- Use short, documented necks where fine-pitch pads or clearance require them; widen the clear part of the route. Record residual narrow sections and their effect instead of silently routing the whole supply like a signal. Keep local bypass connections short even when a wider trunk would require a detour.
+- Provide local ground-layer connections at bypass capacitors and IC returns, plus stitching where it helps continuity. Inspect the **filled copper** after final routing: a via near a capacitor is ineffective if it lands in an isolated island or across a return-path slot.
+- Refill zones and repeat DRC, fixed-route and return checks after widening rails. Wider supply tracks can cut ground pours or starve thermal reliefs. Do not waive these effects to meet a width target.
 
 ## IC supply bypassing
 
@@ -39,13 +55,17 @@ Shared requirements for all our PCB designs.
 ## Footprints and assembly
 
 - Verify symbol-to-pad pin mapping, polarity and dimensions against the exact purchased part's drawing, including jack normals, transistor pinouts and potentiometer wipers.
+- Record a toggle's **lever-position/contact truth table**. Lever direction usually opposes the closed terminal pair; label the physical up/down states spatially and check the actual purchased switch with a meter before soldering. Confirm centre-off action separately.
+- Provide legible component references on the assembly side wherever space allows. If dense placement requires references in assembly drawings instead, supply current mirrored rear and front drawings with unambiguous orientation, values and pin-1/polarity marks; record that assembly depends on those drawings.
 - Check through-hole lead clearance beneath components on the opposite side, plus sockets, cable plugs and trimmer access. A 2D courtyard check alone does not establish assembled clearance.
 - Dry-fit the intended controls, spacers, nuts, knobs and panel/PCB stack. Check seat heights, lead protrusion, board edges and neighbouring-module clearance.
 
 ## Layout review before fabrication
 
 - [ ] Source circuit, BOM corrections, optional/DNP parts and deliberate deviations are reconciled and documented.
+- [ ] Transistor types, feedback/control directions and toggle contact states have an independent functional/source check; ambiguous evidence and simulation limits are recorded.
 - [ ] Both supply protections, every IC's bypass placement/return loop, and sensitive analogue/clock routes have been manually reviewed on the final layout.
+- [ ] Supply widths, narrow-section exceptions and estimated loaded voltage drops are reviewed; rear power markings are visible with the connector installed.
 - [ ] Exact footprints, assembly clearances and exported panel mounting holes have been checked.
 - [ ] Fresh native ERC, PCB/panel DRC and schematic parity pass; PCB pads agree with the captured schematic. Investigate reported issues rather than suppressing them to obtain a pass.
 - [ ] Fabrication files, assembly drawings and BOM match the reviewed revision. Regenerate affected exports after changes.

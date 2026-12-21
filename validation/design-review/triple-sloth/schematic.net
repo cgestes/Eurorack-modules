@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/Users/cgestes/src/eurozic/Eurorack-modules/triple-sloth/electronics/triple-sloth.kicad_sch</source>
-    <date>2026-12-21T02:34:28</date>
+    <date>2026-12-21T03:05:29</date>
     <tool>Eeschema 10.0.5</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -3158,7 +3158,7 @@
     </library>
   </libraries>
   <nets>
-    <net code="1" name="+12V" class="Default">
+    <net code="1" name="+12V" class="Power,Default">
       <node ref="C901" pin="1" pintype="passive"/>
       <node ref="C911" pin="1" pintype="passive"/>
       <node ref="C913" pin="1" pintype="passive"/>
@@ -3172,7 +3172,7 @@
       <node ref="U4" pin="4" pinfunction="V+_4" pintype="power_in"/>
       <node ref="U5" pin="8" pinfunction="V+_8" pintype="power_in"/>
     </net>
-    <net code="2" name="-12V" class="Default">
+    <net code="2" name="-12V" class="Power,Default">
       <node ref="C902" pin="1" pintype="passive"/>
       <node ref="C912" pin="1" pintype="passive"/>
       <node ref="C914" pin="1" pintype="passive"/>
@@ -3457,12 +3457,12 @@
       <node ref="R38" pin="2" pintype="passive"/>
       <node ref="R43" pin="1" pintype="passive"/>
     </net>
-    <net code="40" name="RAW_N" class="Default">
+    <net code="40" name="RAW_N" class="Power,Default">
       <node ref="D902" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="J1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
     </net>
-    <net code="41" name="RAW_P" class="Default">
+    <net code="41" name="RAW_P" class="Power,Default">
       <node ref="D901" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="J1" pin="10" pinfunction="Pin_10_10" pintype="passive"/>
       <node ref="J1" pin="9" pinfunction="Pin_9_9" pintype="passive"/>

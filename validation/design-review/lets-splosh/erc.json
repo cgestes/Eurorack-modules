@@ -1,86 +1,86 @@
 {
-  "$schema": "https://schemas.kicad.org/erc.v1.json",
-  "coordinate_units": "mm",
-  "date": "2026-12-21T02:30:18",
-  "ignored_checks": [
-    {
-      "description": "Global label only appears once in the schematic",
-      "key": "single_global_label"
-    },
-    {
-      "description": "Four connection points are joined together",
-      "key": "four_way_junction"
-    },
-    {
-      "description": "SPICE model issue",
-      "key": "simulation_model_issue"
-    },
-    {
-      "description": "Assigned footprint doesn't match footprint filters",
-      "key": "footprint_filter"
-    }
-  ],
-  "included_severities": [
-    "error",
-    "warning"
-  ],
-  "kicad_version": "10.0.5",
-  "sheets": [
-    {
-      "path": "/",
-      "uuid_path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b",
-      "violations": []
-    },
-    {
-      "path": "/Inputs 1/",
-      "uuid_path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/67bdbef5-d92b-5771-89cf-574534c24c8d",
-      "violations": []
-    },
-    {
-      "path": "/CT/NB 1/",
-      "uuid_path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/c91a33c9-c3e3-5444-95c2-e011d567f70f",
-      "violations": []
-    },
-    {
-      "path": "/CN/TB 1/",
-      "uuid_path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/607f046b-1d02-52b7-a836-dbfd72a5463c",
-      "violations": []
-    },
-    {
-      "path": "/CB/TN 1/",
-      "uuid_path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/79fc0a40-f862-5093-919f-10061510e87c",
-      "violations": []
-    },
-    {
-      "path": "/CTN/B 1/",
-      "uuid_path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/06624823-1c97-55d2-97c3-67854ee1ce73",
-      "violations": []
-    },
-    {
-      "path": "/CTB/N 1/",
-      "uuid_path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/1178d549-e1b9-58f5-8f5c-bd27e82499cf",
-      "violations": []
-    },
-    {
-      "path": "/CNB/T 1/",
-      "uuid_path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/ab252c0c-64a0-575e-abc3-38d1db87118a",
-      "violations": []
-    },
-    {
-      "path": "/TNB/C 1/",
-      "uuid_path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/09d4ae0c-ebdb-5afd-a2d0-d2f4c041ad15",
-      "violations": []
-    },
-    {
-      "path": "/CTNB 1/",
-      "uuid_path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/f2c77e5f-9d8b-57fd-8492-1a37b0570c86",
-      "violations": []
-    },
-    {
-      "path": "/Power 1/",
-      "uuid_path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/bd2560ff-5f87-54db-b18c-255141744874",
-      "violations": []
-    }
-  ],
-  "source": "lets-splosh.kicad_sch"
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-21T03:05:33",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.5",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b",
+            "violations": []
+        },
+        {
+            "path": "/Inputs 1/",
+            "uuid_path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/67bdbef5-d92b-5771-89cf-574534c24c8d",
+            "violations": []
+        },
+        {
+            "path": "/CT/NB 1/",
+            "uuid_path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/c91a33c9-c3e3-5444-95c2-e011d567f70f",
+            "violations": []
+        },
+        {
+            "path": "/CN/TB 1/",
+            "uuid_path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/607f046b-1d02-52b7-a836-dbfd72a5463c",
+            "violations": []
+        },
+        {
+            "path": "/CB/TN 1/",
+            "uuid_path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/79fc0a40-f862-5093-919f-10061510e87c",
+            "violations": []
+        },
+        {
+            "path": "/CTN/B 1/",
+            "uuid_path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/06624823-1c97-55d2-97c3-67854ee1ce73",
+            "violations": []
+        },
+        {
+            "path": "/CTB/N 1/",
+            "uuid_path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/1178d549-e1b9-58f5-8f5c-bd27e82499cf",
+            "violations": []
+        },
+        {
+            "path": "/CNB/T 1/",
+            "uuid_path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/ab252c0c-64a0-575e-abc3-38d1db87118a",
+            "violations": []
+        },
+        {
+            "path": "/TNB/C 1/",
+            "uuid_path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/09d4ae0c-ebdb-5afd-a2d0-d2f4c041ad15",
+            "violations": []
+        },
+        {
+            "path": "/CTNB 1/",
+            "uuid_path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/f2c77e5f-9d8b-57fd-8492-1a37b0570c86",
+            "violations": []
+        },
+        {
+            "path": "/Power 1/",
+            "uuid_path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/bd2560ff-5f87-54db-b18c-255141744874",
+            "violations": []
+        }
+    ],
+    "source": "lets-splosh.kicad_sch"
 }

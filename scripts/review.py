@@ -43,8 +43,8 @@ def bom(d):
         w=csv.writer(f);w.writerow(['References','Quantity','Value','Footprint','Fit A0','Notes'])
         for (value,fp,dnp,n),refs in sorted(groups.items()):w.writerow([','.join(sorted(refs)),len(refs),value,fp,'NO' if dnp else 'YES',n])
     with (root/'control-map.csv').open('w',newline='') as f:
-        w=csv.writer(f);w.writerow(['Reference','Type','Label','X mm','Y mm','Hole mm','PCB rotation degrees'])
-        for c in d['controls']:w.writerow([c['ref'],c['kind'],c['label'],c['x'],c['y'],c['hole'],c.get('rotation',0)])
+        w=csv.writer(f);w.writerow(['Reference','Type','Label','X mm','Y mm','Hole mm','PCB rotation degrees','Lever up','Lever centre','Lever down'])
+        for c in d['controls']:w.writerow([c['ref'],c['kind'],c['label'],c['x'],c['y'],c['hole'],c.get('rotation',0),c.get('up_label',''),c.get('centre_label',''),c.get('down_label','')])
 
 def fit(d):
     root=ROOT/d['slug'];w,h=d['width'],d['height'];c=canvas.Canvas(str(root/'output/pdf/panel-fit-check.pdf'),pagesize=landscape(A4))

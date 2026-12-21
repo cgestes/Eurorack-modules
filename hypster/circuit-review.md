@@ -8,4 +8,6 @@ The six OTA current-setting resistors feed LM13700 bias pins, as clarified in th
 
 Seven linear B100k pots, two ON-ON switches, eleven jacks and four two-pin bipolar LEDs retain the source functions. SHAPE uses the two-switch option from the NLC drawing. The output columns are U, Z, Y and X; the lower row is their inversion. The panel omits repeated letters on that row and marks each with a minus sign. The D106 Zener footprint retains standard MiniMELF copper but omits its crowded silkscreen outline; use the rear assembly drawing and cathode mark on the part.
 
+SW2's lever **up** closes pads 2–3, leaving the extra nonlinear branch disconnected: **MILD**. Lever **down** closes pads 1–2 and connects WILD: **WILD**. The panel now places these labels at the corresponding lever ends instead of implying that the upper position is wild. The saved MTS-102 drawing shows the lever opposite the closed throw. Confirm this contact action on the purchased switches before soldering; pin 1 is the upper PCB terminal in the front view. No switch copper or holes changed.
+
 At bring-up, check bipolar output swings and inversion first. Exercise gain, damping, rate, their CV controls and both switches. Compare slow and audio-rate behaviour with the source design. Clipping, cycle range and chaos characteristics have not been measured on this layout.

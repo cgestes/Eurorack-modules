@@ -1,0 +1,68 @@
+{
+  "method": "Estimate nominal trace-only resistance, not a loaded power-integrity model.\n\nReads power_layout.py geometry exports. Uses 35 um copper, 1.724e-5 ohm-mm\nresistivity, zero pad/via resistance and shortest resistive copper paths.\nPad contacts use bounding boxes; copper junctions are approximated as ideal.\nDoes not include shared load currents, temperature, diode or regulator drop,\nconnector/contact impedance, return-plane impedance or high-frequency effects.",
+  "baseline_commit": "c7a487a",
+  "baseline_board_sha256": "cd9a3b9d4c19959eaf7a0d1d34af26d16a1eee5dea7f1f0094eed724205cf554",
+  "revised_board_sha256": "63e9965a7537132dd24264629ec05460a6ec6067e613c9c1c9ccb373d261cfa4",
+  "before": {
+    "+12V": {
+      "source": "D901.1",
+      "trace_length_mm_by_width": {
+        "0.25": 92.224,
+        "0.3": 8.202
+      },
+      "ic_supply_trace_resistance_ohms": {
+        "U1.8": 0.015342,
+        "U2.8": 0.063466,
+        "U4.8": 0.164643,
+        "U3.8": 0.113068
+      },
+      "maximum_to_ic_ohms": 0.164643
+    },
+    "-12V": {
+      "source": "D902.2",
+      "trace_length_mm_by_width": {
+        "0.25": 119.891,
+        "0.3": 9.202
+      },
+      "ic_supply_trace_resistance_ohms": {
+        "U1.4": 0.091519,
+        "U2.4": 0.141241,
+        "U4.4": 0.232189,
+        "U3.4": 0.191544
+      },
+      "maximum_to_ic_ohms": 0.232189
+    }
+  },
+  "revised": {
+    "+12V": {
+      "source": "D901.1",
+      "trace_length_mm_by_width": {
+        "0.25": 3.398,
+        "0.3": 8.202,
+        "0.5": 88.827
+      },
+      "ic_supply_trace_resistance_ohms": {
+        "U1.8": 0.010276,
+        "U2.8": 0.034338,
+        "U4.8": 0.085545,
+        "U3.8": 0.059139
+      },
+      "maximum_to_ic_ohms": 0.085545
+    },
+    "-12V": {
+      "source": "D902.2",
+      "trace_length_mm_by_width": {
+        "0.25": 28.15,
+        "0.3": 9.202,
+        "0.5": 91.741
+      },
+      "ic_supply_trace_resistance_ohms": {
+        "U1.4": 0.064995,
+        "U2.4": 0.099752,
+        "U4.4": 0.143748,
+        "U3.4": 0.124904
+      },
+      "maximum_to_ic_ohms": 0.143748
+    }
+  }
+}

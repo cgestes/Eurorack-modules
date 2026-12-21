@@ -126,10 +126,15 @@ class Circuit:
                 sheetid=sch.uid(name+'-instance')
                 sheet=sch.Sheet(name,self.title+' / '+group.upper(),f'/{overview.id}/{sheetid}')
                 sheet.note(self.title+' / '+group.upper(),20,17,2)
-                sheet.note('Named-node schematic. Identical net names connect on every sheet. Component references match the BOM.',20,25,1)
-                for i,u in enumerate(blocks[start:start+35]):
-                    p=self.parts[u['ref']];x=50+(i%7)*52;y=48+(i//7)*43
-                    sheet.symbol(u['lib'],u['ref'],p['value'],x,y,u['nets'],p['footprint'],unit=u['unit'],desc=p['description'],dnp=p['dnp'])
+                if self.slug=='valmorification' and group=='Slope core':
+                    from valmor_schematic import draw
+                    sheet.note('Connected current-steering core. Named nodes also connect to the control and output sheets.',20,25,1)
+                    draw(sheet,self,blocks[start:start+35])
+                else:
+                    sheet.note('Named-node schematic. Identical net names connect on every sheet. Component references match the BOM.',20,25,1)
+                    for i,u in enumerate(blocks[start:start+35]):
+                        p=self.parts[u['ref']];x=50+(i%7)*52;y=48+(i//7)*43
+                        sheet.symbol(u['lib'],u['ref'],p['value'],x,y,u['nets'],p['footprint'],unit=u['unit'],desc=p['description'],dnp=p['dnp'])
                 sheet.save()
                 x=20+((page-2)//8)*125;y=54+((page-2)%8)*24
                 overview.items.append(f'''(sheet (at {x} {y}) (size 112 18) (stroke (width 0.254) (type default)) (fill (color 0 0 0 0))

@@ -1,61 +1,61 @@
 {
-  "$schema": "https://schemas.kicad.org/erc.v1.json",
-  "coordinate_units": "mm",
-  "date": "2026-12-21T02:30:04",
-  "ignored_checks": [
-    {
-      "description": "Global label only appears once in the schematic",
-      "key": "single_global_label"
-    },
-    {
-      "description": "Four connection points are joined together",
-      "key": "four_way_junction"
-    },
-    {
-      "description": "SPICE model issue",
-      "key": "simulation_model_issue"
-    },
-    {
-      "description": "Assigned footprint doesn't match footprint filters",
-      "key": "footprint_filter"
-    }
-  ],
-  "included_severities": [
-    "error",
-    "warning"
-  ],
-  "kicad_version": "10.0.5",
-  "sheets": [
-    {
-      "path": "/",
-      "uuid_path": "/1e71d6a4-fd3a-5b22-a9cd-434506c4ed71",
-      "violations": []
-    },
-    {
-      "path": "/INERTIA 1/",
-      "uuid_path": "/1e71d6a4-fd3a-5b22-a9cd-434506c4ed71/bacc84f5-1a84-55e4-9304-a6f72742bae5",
-      "violations": []
-    },
-    {
-      "path": "/APATHY 1/",
-      "uuid_path": "/1e71d6a4-fd3a-5b22-a9cd-434506c4ed71/aa7a77a9-67c6-57d7-9fc5-1727dd3c24ff",
-      "violations": []
-    },
-    {
-      "path": "/TORPOR 1/",
-      "uuid_path": "/1e71d6a4-fd3a-5b22-a9cd-434506c4ed71/f97f0b22-d2b3-5202-b8b4-f771867f5451",
-      "violations": []
-    },
-    {
-      "path": "/Difference rectifier 1/",
-      "uuid_path": "/1e71d6a4-fd3a-5b22-a9cd-434506c4ed71/b293d891-6e81-5112-80f0-a89dfd6243ce",
-      "violations": []
-    },
-    {
-      "path": "/Power 1/",
-      "uuid_path": "/1e71d6a4-fd3a-5b22-a9cd-434506c4ed71/cf30f703-bd29-5f80-95e8-e8b1e9e9d8eb",
-      "violations": []
-    }
-  ],
-  "source": "triple-sloth.kicad_sch"
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-21T03:05:23",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.5",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/1e71d6a4-fd3a-5b22-a9cd-434506c4ed71",
+            "violations": []
+        },
+        {
+            "path": "/INERTIA 1/",
+            "uuid_path": "/1e71d6a4-fd3a-5b22-a9cd-434506c4ed71/bacc84f5-1a84-55e4-9304-a6f72742bae5",
+            "violations": []
+        },
+        {
+            "path": "/APATHY 1/",
+            "uuid_path": "/1e71d6a4-fd3a-5b22-a9cd-434506c4ed71/aa7a77a9-67c6-57d7-9fc5-1727dd3c24ff",
+            "violations": []
+        },
+        {
+            "path": "/TORPOR 1/",
+            "uuid_path": "/1e71d6a4-fd3a-5b22-a9cd-434506c4ed71/f97f0b22-d2b3-5202-b8b4-f771867f5451",
+            "violations": []
+        },
+        {
+            "path": "/Difference rectifier 1/",
+            "uuid_path": "/1e71d6a4-fd3a-5b22-a9cd-434506c4ed71/b293d891-6e81-5112-80f0-a89dfd6243ce",
+            "violations": []
+        },
+        {
+            "path": "/Power 1/",
+            "uuid_path": "/1e71d6a4-fd3a-5b22-a9cd-434506c4ed71/cf30f703-bd29-5f80-95e8-e8b1e9e9d8eb",
+            "violations": []
+        }
+    ],
+    "source": "triple-sloth.kicad_sch"
 }

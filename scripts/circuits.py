@@ -144,6 +144,7 @@ def hypster():
     m.d(8,'WILD','WILD_R');m.d(9,'WILD_R','WILD')
     m.switch('SW1','SHAPE_A','SHAPE_COMMON','SHAPE_B',10.3,64,'SHAPE')
     m.switch('SW2','WILD','SHAPE_COMMON',None,50.3,64,'WILD')
+    m.controls[-1].update(up_label='MILD',down_label='WILD')
     m.notes=['NLC two-switch shape option; optional limiter fitted.','Author paper resolves repeated R61/R65 labels.','All pots B100k; LEDs bipolar, two pins.','Local 100n bypass at every IC supply pin.']
     m.parts['D106']['footprint']='Arcore:D_MiniMELF_AssemblyOnly'
     m.finish();return m
@@ -201,6 +202,7 @@ def choral():
         m.op(opref,opunit,'GND',net('FINT'),net('RAW'));m.c(n+2,'1n C0G',net('FINT'),net('RAW'))
         m.pot(f'RV{n+3}','B100k','GND',net('REGEN_W'),net('RAW'),57,y,'REGEN')
         m.switch(f'SW{i}',net('REGEN_POS'),net('REGEN_COM'),net('REGEN_NEG'),79,y,'+ / -',three=True)
+        m.controls[-1].update(up_label='-',down_label='+',centre_label='OFF')
     m.group='Mix and 5V supply';m.centres[m.group]=[63,111]
     for i in range(1,4):m.r(400+i,'100k',f'CH{i}_RAW','MIXSUM')
     m.r(404,'47k','MIXRAW','MIXSUM');m.r(405,'1k','MIXRAW','MIXOUT');m.op('U72',2,'GND','MIXSUM','MIXRAW')
@@ -278,12 +280,14 @@ def valmorification():
       (14,'220k','ENV','SERVO_P')]:m.r(*row)
     m.c(1,'22p C0G','COMPENSATION','SERVO')
     m.op('U1',1,'SERVO_P','SERVO_N','SERVO','TL074')
-    # Source page 4, rotated upright: upper pair NPN; lower pair PNP.
-    # All four emitters join DRIVE; left collectors GND, right INT_SUM.
-    m.bjt(1,False,'RATE_B','DRIVE','GND')
-    m.bjt(2,True,'RISE_B','DRIVE','GND')
-    m.bjt(3,False,'FALL_B','DRIVE','INT_SUM')
-    m.bjt(4,True,'RATE_B','DRIVE','INT_SUM')
+    # Follow the labelled PCB on source page 5 and current-steering function;
+    # the hollow arrowheads on page 4 led to the reversed A0 interpretation.
+    # Q2/Q4 sink current during rise; Q1/Q3 source current during fall.
+    # All emitters join DRIVE; Q1/Q2 shunt to GND, Q3/Q4 feed INT_SUM.
+    m.bjt(1,True,'RATE_B','DRIVE','GND')
+    m.bjt(2,False,'RISE_B','DRIVE','GND')
+    m.bjt(3,True,'FALL_B','DRIVE','INT_SUM')
+    m.bjt(4,False,'RATE_B','DRIVE','INT_SUM')
     m.op('U1',2,'GND','INT_SUM','ENV','TL074');m.c(2,'22n C0G','INT_SUM','ENV')
     m.group='Cycle and outputs';m.centres[m.group]=[9.95,96]
     for row in [(15,'100k','ENV','THRESHOLD'),(16,'100k','THRESHOLD','GND'),

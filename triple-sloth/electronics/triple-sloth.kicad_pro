@@ -284,6 +284,22 @@
         "tuning_profile": "",
         "via_diameter": 0.65,
         "via_drill": 0.3
+      },
+      {
+        "clearance": 0.2,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.25,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Power",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2147483647,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
+        "tuning_profile": "",
+        "via_diameter": 0.65,
+        "via_drill": 0.3
       }
     ],
     "meta": {
@@ -291,7 +307,36 @@
     },
     "net_colors": null,
     "netclass_assignments": null,
-    "netclass_patterns": []
+    "netclass_patterns": [
+      {
+        "netclass": "Power",
+        "pattern": "+12V"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+5V"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "-12V"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/RAW_N"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/RAW_P"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "RAW_N"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "RAW_P"
+      }
+    ]
   },
   "pcbnew": {
     "last_paths": {

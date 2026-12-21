@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/Users/cgestes/src/eurozic/Eurorack-modules/valmorification/electronics/valmorification.kicad_sch</source>
-    <date>2026-12-21T01:29:24</date>
+    <date>2026-12-21T03:03:48</date>
     <tool>Eeschema 10.0.5</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -565,17 +565,17 @@
       </units>
     </comp>
     <comp ref="Q1">
-      <value>BC847</value>
+      <value>BC857</value>
       <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
       <fields>
         <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="Transistor_BJT" part="BC847" description="0.1A Ic, 45V Vce, NPN Transistor, SOT-23"/>
+      <libsource lib="Transistor_BJT" part="BC857" description="0.1A Ic, 45V Vce, PNP Transistor, SOT-23"/>
       <property name="Sheetname" value="Slope core 1"/>
       <property name="Sheetfile" value="sheet-3.kicad_sch"/>
-      <property name="ki_keywords" value="NPN Small Signal Transistor"/>
+      <property name="ki_keywords" value="PNP transistor"/>
       <property name="ki_fp_filters" value="SOT?23*"/>
       <sheetpath names="/Slope core 1/" tstamps="/43e0bd36-6482-58d4-8cfb-05e6a2d06205/"/>
       <tstamps>bb4940db-bce8-575c-910c-1f75de476380</tstamps>
@@ -590,17 +590,17 @@
       </units>
     </comp>
     <comp ref="Q2">
-      <value>BC857</value>
+      <value>BC847</value>
       <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
       <fields>
         <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="Transistor_BJT" part="BC857" description="0.1A Ic, 45V Vce, PNP Transistor, SOT-23"/>
+      <libsource lib="Transistor_BJT" part="BC847" description="0.1A Ic, 45V Vce, NPN Transistor, SOT-23"/>
       <property name="Sheetname" value="Slope core 1"/>
       <property name="Sheetfile" value="sheet-3.kicad_sch"/>
-      <property name="ki_keywords" value="PNP transistor"/>
+      <property name="ki_keywords" value="NPN Small Signal Transistor"/>
       <property name="ki_fp_filters" value="SOT?23*"/>
       <sheetpath names="/Slope core 1/" tstamps="/43e0bd36-6482-58d4-8cfb-05e6a2d06205/"/>
       <tstamps>0ea7e890-3d8e-57a9-b0de-3cf735e7647f</tstamps>
@@ -615,17 +615,17 @@
       </units>
     </comp>
     <comp ref="Q3">
-      <value>BC847</value>
+      <value>BC857</value>
       <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
       <fields>
         <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="Transistor_BJT" part="BC847" description="0.1A Ic, 45V Vce, NPN Transistor, SOT-23"/>
+      <libsource lib="Transistor_BJT" part="BC857" description="0.1A Ic, 45V Vce, PNP Transistor, SOT-23"/>
       <property name="Sheetname" value="Slope core 1"/>
       <property name="Sheetfile" value="sheet-3.kicad_sch"/>
-      <property name="ki_keywords" value="NPN Small Signal Transistor"/>
+      <property name="ki_keywords" value="PNP transistor"/>
       <property name="ki_fp_filters" value="SOT?23*"/>
       <sheetpath names="/Slope core 1/" tstamps="/43e0bd36-6482-58d4-8cfb-05e6a2d06205/"/>
       <tstamps>0333799f-e124-5657-8126-be4b67459b7e</tstamps>
@@ -640,17 +640,17 @@
       </units>
     </comp>
     <comp ref="Q4">
-      <value>BC857</value>
+      <value>BC847</value>
       <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
       <fields>
         <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="Transistor_BJT" part="BC857" description="0.1A Ic, 45V Vce, PNP Transistor, SOT-23"/>
+      <libsource lib="Transistor_BJT" part="BC847" description="0.1A Ic, 45V Vce, NPN Transistor, SOT-23"/>
       <property name="Sheetname" value="Slope core 1"/>
       <property name="Sheetfile" value="sheet-3.kicad_sch"/>
-      <property name="ki_keywords" value="PNP transistor"/>
+      <property name="ki_keywords" value="NPN Small Signal Transistor"/>
       <property name="ki_fp_filters" value="SOT?23*"/>
       <sheetpath names="/Slope core 1/" tstamps="/43e0bd36-6482-58d4-8cfb-05e6a2d06205/"/>
       <tstamps>bbac855d-d28d-522f-b44e-172af25252e3</tstamps>

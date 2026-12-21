@@ -32,7 +32,15 @@ def artwork(d):
                 t=math.radians(a);r1,r2=(5.65,6.35) if d['hp']==4 else (7,7.7)
                 gold+=base.curve([x+r1*math.cos(t),x+r2*math.cos(t)],[y+r1*math.sin(t),y+r2*math.sin(t)],.24)
         elif k=='switch':
-            white+=lettering(label,x,y-8,2.1,min(12,max(5,len(label)*1.1)))
+            if 'up_label' in c:
+                # Spatial legends describe lever position, not terminal position.
+                if d['slug']=='choral-generator':
+                    white+=lettering(c['up_label'],x+6.6,y-3.1,2.5,2)
+                    white+=lettering(c['down_label'],x+6.6,y+3.1,2.5,2)
+                else:
+                    white+=lettering(c['up_label'],x+7.1,y-3.1,1.9,4.6)
+                    white+=lettering(c['down_label'],x+7.1,y+3.1,1.9,4.6)
+            else:white+=lettering(label,x,y-8,2.1,min(12,max(5,len(label)*1.1)))
             gold+=base.curve([x-5,x-5],[y-2,y+2],.24)
             gold+=base.curve([x+5,x+5],[y-2,y+2],.24)
         elif k=='jack':

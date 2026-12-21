@@ -1,20 +1,19 @@
 {
   "checked_on": "2026-12-21",
   "page": "preview/index.html",
-  "html_sha256": "afdb553047a1fbc096f44d616c40b4ac613bc09a75958f4faa8fe4f141f68a42",
+  "html_sha256": "3434ccd244f05786754ddf2b74c109f683312c520a60b13c9f3bb330188deedb",
   "browser": "Orca embedded browser",
   "desktop": {
     "viewport": [
-      1440,
+      1500,
       1100
     ],
-    "body_width": 1440,
-    "all_seven_panel_images_loaded": true,
-    "selected_modules_checked": [
-      "razors",
-      "valmorification"
-    ],
-    "review_link": "../DESIGN-REVIEW.md",
+    "body_width": 1500,
+    "document_horizontal_overflow": false,
+    "all_images_loaded": true,
+    "selected": "CHORAL GENERATOR",
+    "review_notice_present": true,
+    "rack_scrolls_horizontally": false,
     "screenshot": "preview/browser-desktop.png"
   },
   "mobile": {
@@ -23,10 +22,24 @@
       844
     ],
     "body_width": 390,
-    "all_seven_panel_images_loaded": true,
-    "rack_scrolls_horizontally": true,
+    "document_horizontal_overflow": false,
+    "all_images_loaded": true,
+    "selected": "CHORAL GENERATOR",
     "review_notice_present": true,
-    "selected_module": "valmorification",
+    "rack_scrolls_horizontally": true,
     "screenshot": "preview/browser-mobile.png"
+  },
+  "checked_interactions": [
+    "With hardware",
+    "Bare panels",
+    "PCB copper",
+    "Valmorification selection",
+    "Choral Generator selection"
+  ],
+  "bongo_preview": {
+    "html_sha256": "0c33e0d9e9b4ee9f26c030df4f7f49a9febede4f3c46bdfa92f08d831fc07e44",
+    "all_images_loaded": true,
+    "document_horizontal_overflow": false,
+    "screenshot": "bongo-fury/preview/design-review.png"
   }
 }

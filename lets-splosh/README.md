@@ -35,6 +35,8 @@ Saved KiCad 10.0.5 reports show **zero ERC violations, PCB DRC violations, panel
 
 [Electronics ZIP](output/fabrication/lets-splosh-electronics-A0-PROTOTYPE.zip) · [Panel ZIP](output/fabrication/lets-splosh-panel-A0-PROTOTYPE.zip)
 
-Each ZIP is a separate **prototype** fabrication order: two copper layers, 1 oz, 1.6 mm FR-4. Electronics use 0.25 mm main tracks, at least 0.20 mm pin escapes, 0.20 mm minimum clearance, 0.30 mm drill vias and at least 0.30 mm copper-to-edge clearance. Preserve plated control slots and NPTH barrel holes. Panel finish: opaque black mask, white legend, ENIG; retain decorative copper islands and request no added front order markings. Excellon slots use G85; drill-map PDFs are outside the ZIP. No order has been placed.
+Each ZIP is a separate **prototype** fabrication order: two copper layers, 1 oz, 1.6 mm FR-4. Electronics use 0.25 mm main signal tracks, 0.50 mm supply routing with documented clearance necks, 0.30 mm local bypass tracks, at least 0.25 mm pin escapes, 0.20 mm minimum clearance, 0.30 mm drill vias and at least 0.30 mm copper-to-edge clearance. Preserve plated control slots and NPTH barrel holes. Panel finish: opaque black mask, white legend, ENIG; retain decorative copper islands and request no added front order markings. Excellon slots use G85; drill-map PDFs are outside the ZIP. No order has been placed.
 
 Native files can be opened and edited directly. The shared [generator instructions](../BUILD.md) describe regeneration; generators overwrite manual CAD edits, and replacing placement invalidates old routing.
+
+The [review follow-up](../REVIEW-FOLLOWUP.md) records the remaining narrow supply sections and trace-resistance estimates. The rear **-12V** marking identifies the cable stripe end outside the header body; check the real plug before power-up. Dense component references still rely on the current front/rear assembly PDFs.

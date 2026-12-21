@@ -1,51 +1,51 @@
 {
-  "$schema": "https://schemas.kicad.org/erc.v1.json",
-  "coordinate_units": "mm",
-  "date": "2026-12-21T02:30:11",
-  "ignored_checks": [
-    {
-      "description": "Global label only appears once in the schematic",
-      "key": "single_global_label"
-    },
-    {
-      "description": "Four connection points are joined together",
-      "key": "four_way_junction"
-    },
-    {
-      "description": "SPICE model issue",
-      "key": "simulation_model_issue"
-    },
-    {
-      "description": "Assigned footprint doesn't match footprint filters",
-      "key": "footprint_filter"
-    }
-  ],
-  "included_severities": [
-    "error",
-    "warning"
-  ],
-  "kicad_version": "10.0.5",
-  "sheets": [
-    {
-      "path": "/",
-      "uuid_path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107",
-      "violations": []
-    },
-    {
-      "path": "/Voice1/",
-      "uuid_path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107/fab584ad-93f9-5647-8bd5-2b7a30e54000",
-      "violations": []
-    },
-    {
-      "path": "/Voice2/",
-      "uuid_path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107/2ed324a8-cd6c-5d30-ad1b-b242e7a9958a",
-      "violations": []
-    },
-    {
-      "path": "/Voice3/",
-      "uuid_path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107/7d8c34cf-9be5-5132-bf02-486afe9607d0",
-      "violations": []
-    }
-  ],
-  "source": "bongo-fury.kicad_sch"
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-21T03:05:31",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.5",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107",
+            "violations": []
+        },
+        {
+            "path": "/Voice1/",
+            "uuid_path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107/fab584ad-93f9-5647-8bd5-2b7a30e54000",
+            "violations": []
+        },
+        {
+            "path": "/Voice2/",
+            "uuid_path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107/2ed324a8-cd6c-5d30-ad1b-b242e7a9958a",
+            "violations": []
+        },
+        {
+            "path": "/Voice3/",
+            "uuid_path": "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107/7d8c34cf-9be5-5132-bf02-486afe9607d0",
+            "violations": []
+        }
+    ],
+    "source": "bongo-fury.kicad_sch"
 }

@@ -1,111 +1,111 @@
 {
-  "$schema": "https://schemas.kicad.org/erc.v1.json",
-  "coordinate_units": "mm",
-  "date": "2026-12-21T02:34:28",
-  "ignored_checks": [
-    {
-      "description": "Global label only appears once in the schematic",
-      "key": "single_global_label"
-    },
-    {
-      "description": "Four connection points are joined together",
-      "key": "four_way_junction"
-    },
-    {
-      "description": "SPICE model issue",
-      "key": "simulation_model_issue"
-    },
-    {
-      "description": "Assigned footprint doesn't match footprint filters",
-      "key": "footprint_filter"
-    }
-  ],
-  "included_severities": [
-    "error",
-    "warning"
-  ],
-  "kicad_version": "10.0.5",
-  "sheets": [
-    {
-      "path": "/",
-      "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52",
-      "violations": []
-    },
-    {
-      "path": "/Channel 1 clock 1/",
-      "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d",
-      "violations": []
-    },
-    {
-      "path": "/Channel 1 clock 2/",
-      "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/55d0b9a3-d768-574c-aa79-34e7ff3a9d71",
-      "violations": []
-    },
-    {
-      "path": "/Channel 1 delay 1/",
-      "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/ac462010-76cf-55cc-91f0-0c6a1be1a7cc",
-      "violations": []
-    },
-    {
-      "path": "/Channel 1 filter 1/",
-      "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/8468de39-f92a-57d7-a780-9347aad10c60",
-      "violations": []
-    },
-    {
-      "path": "/Channel 2 clock 1/",
-      "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51",
-      "violations": []
-    },
-    {
-      "path": "/Channel 2 clock 2/",
-      "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/b0aeaf76-5daa-5a14-86fb-224d278794c0",
-      "violations": []
-    },
-    {
-      "path": "/Channel 2 delay 1/",
-      "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1fc3fe66-e711-53f5-9142-3cb7361a329a",
-      "violations": []
-    },
-    {
-      "path": "/Channel 2 filter 1/",
-      "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/07d8d31c-c1bf-58d9-896c-d10fecc495e0",
-      "violations": []
-    },
-    {
-      "path": "/Channel 3 clock 1/",
-      "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6",
-      "violations": []
-    },
-    {
-      "path": "/Channel 3 clock 2/",
-      "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/39aebe94-6028-535a-8073-97d5d290dc9b",
-      "violations": []
-    },
-    {
-      "path": "/Channel 3 delay 1/",
-      "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/7c01c2a5-3cf3-51c4-a8b5-bf824395eaf0",
-      "violations": []
-    },
-    {
-      "path": "/Channel 3 filter 1/",
-      "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/c1a3490f-dc13-507b-88ca-a1789cb57414",
-      "violations": []
-    },
-    {
-      "path": "/Mix and 5V supply 1/",
-      "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/e7b3593b-714e-5fd2-bd25-e3426e761d96",
-      "violations": []
-    },
-    {
-      "path": "/Power 1/",
-      "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/49d9c97e-0b23-528d-a2af-df92a6931b03",
-      "violations": []
-    },
-    {
-      "path": "/Power 2/",
-      "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/63018af3-beeb-5a03-ab25-6bd81af463ea",
-      "violations": []
-    }
-  ],
-  "source": "choral-generator.kicad_sch"
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-21T03:05:39",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.5",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52",
+            "violations": []
+        },
+        {
+            "path": "/Channel 1 clock 1/",
+            "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d",
+            "violations": []
+        },
+        {
+            "path": "/Channel 1 clock 2/",
+            "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/55d0b9a3-d768-574c-aa79-34e7ff3a9d71",
+            "violations": []
+        },
+        {
+            "path": "/Channel 1 delay 1/",
+            "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/ac462010-76cf-55cc-91f0-0c6a1be1a7cc",
+            "violations": []
+        },
+        {
+            "path": "/Channel 1 filter 1/",
+            "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/8468de39-f92a-57d7-a780-9347aad10c60",
+            "violations": []
+        },
+        {
+            "path": "/Channel 2 clock 1/",
+            "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51",
+            "violations": []
+        },
+        {
+            "path": "/Channel 2 clock 2/",
+            "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/b0aeaf76-5daa-5a14-86fb-224d278794c0",
+            "violations": []
+        },
+        {
+            "path": "/Channel 2 delay 1/",
+            "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1fc3fe66-e711-53f5-9142-3cb7361a329a",
+            "violations": []
+        },
+        {
+            "path": "/Channel 2 filter 1/",
+            "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/07d8d31c-c1bf-58d9-896c-d10fecc495e0",
+            "violations": []
+        },
+        {
+            "path": "/Channel 3 clock 1/",
+            "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6",
+            "violations": []
+        },
+        {
+            "path": "/Channel 3 clock 2/",
+            "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/39aebe94-6028-535a-8073-97d5d290dc9b",
+            "violations": []
+        },
+        {
+            "path": "/Channel 3 delay 1/",
+            "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/7c01c2a5-3cf3-51c4-a8b5-bf824395eaf0",
+            "violations": []
+        },
+        {
+            "path": "/Channel 3 filter 1/",
+            "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/c1a3490f-dc13-507b-88ca-a1789cb57414",
+            "violations": []
+        },
+        {
+            "path": "/Mix and 5V supply 1/",
+            "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/e7b3593b-714e-5fd2-bd25-e3426e761d96",
+            "violations": []
+        },
+        {
+            "path": "/Power 1/",
+            "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/49d9c97e-0b23-528d-a2af-df92a6931b03",
+            "violations": []
+        },
+        {
+            "path": "/Power 2/",
+            "uuid_path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/63018af3-beeb-5a03-ab25-6bd81af463ea",
+            "violations": []
+        }
+    ],
+    "source": "choral-generator.kicad_sch"
 }

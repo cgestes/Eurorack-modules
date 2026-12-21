@@ -4,9 +4,18 @@ Source: Andrew Fitch / Nonlinearcircuits, [build/BOM](reference/build-and-bom.pd
 
 **Rise/fall normal-bias resistors are 100k.** The schematic labels the two resistors from +12 V to the rise/fall jack normals as 10k. The PCB drawing labels those positions 100k, and the BOM calls for thirteen 100k resistors and only one 10k. This A0 follows the PCB/BOM: R1 and R2 are 100k; R12, the servo-output resistor, is 10k. This choice reconciles every source signal-resistor quantity. The bias value affects the unpatched control range and needs confirmation on the physical prototype.
 
-The four-transistor core uses two BC847 NPNs and two BC857 PNPs with SOT-23 pin order **1 base, 2 emitter, 3 collector**. In the source schematic rotated upright, the upper pair are NPN and the lower pair PNP. All four emitters join DRIVE. Q1/Q2 collectors connect to ground; Q3/Q4 collectors connect to the integrator's summing node. Q1/Q4 bases share RATE_B; Q2 receives RISE_B and Q3 receives FALL_B. The 22nF integrating capacitor and the series 10M/22pF servo compensation network are preserved.
+**Correction to the initial review:** commits `a10bcb3` and `c7a487a` had all four transistor types reversed. The previous claim that PCB tracing confirmed those types was wrong. The source schematic's hollow arrowheads are ambiguous; the labelled PCB on page 5 and the current-steering function establish the assignments below. BC847 is NPN and BC857 is PNP; both use SOT-23 **1 base, 2 emitter, 3 collector**. No pad or net changes are required.
 
-The source's hollow arrowheads were cross-checked against the PCB tracks on page 5, with the power header at the top. The upper-right BC847 corresponds to Q1, upper-left BC857 to Q2, lower-left BC847 to Q3 and lower-right BC857 to Q4. The right-hand pair share the rate base node; the upper pair's collectors join ground and the lower pair's collectors join the integrator input. This independently confirms the captured transistor types and pin connections.
+| Our reference | Correct type | Base | Collector | NLC page 5 position, header at top |
+|---|---|---|---|---|
+| Q1 | **BC857 / PNP** | RATE_B | GND | Lower right |
+| Q2 | **BC847 / NPN** | RISE_B | GND | Lower left |
+| Q3 | **BC857 / PNP** | FALL_B | INT_SUM | Upper left |
+| Q4 | **BC847 / NPN** | RATE_B | INT_SUM | Upper right |
+
+All emitters join DRIVE. For a rising envelope, Q4 sinks integrator current and Q2 diverts it to ground. Raising RATE_B increases the slope; raising RISE_B reduces it and lengthens the rise. For a falling envelope, Q3 sources integrator current and Q1 diverts it to ground. Raising RATE_B reduces diversion and speeds the fall; raising FALL_B reduces integrator current and lengthens the fall. The 22nF integrating capacitor and series 10M/22pF servo compensation network are preserved.
+
+The [DC current-steering regression](../scripts/check_valmor_core.py) reads transistor types and pin nets from fresh native KiCad XML and exercises both assignments with generic complementary BJT models. The [saved results](validation/current-steering/results.json) reproduce the old reversed frequency direction and exchanged rise/fall effects, then check the corrected directions. This is a fixed-servo half-cycle test, **not a full oscillator simulation**, calibrated timing prediction or hardware qualification. The schematic, PCB values, BOM and assembly drawings must all use the corrected reference assignments; the total remains two of each transistor type.
 
 The Schmitt output returns through 1k to the GATE jack's normal contact, enabling free-running operation when GATE is empty. An inserted cable breaks this feedback for external gate/slew operation. Rise/fall CV normals supply the associated pot tops through R1/R2; patching changes each pot to external-CV attenuation. FREQ CV normals to ground. OUT and INV are separately protected by 1k; the red LED is driven from the internal envelope through 3k3.
 

@@ -1,81 +1,81 @@
 {
-  "$schema": "https://schemas.kicad.org/erc.v1.json",
-  "coordinate_units": "mm",
-  "date": "2026-12-21T02:29:55",
-  "ignored_checks": [
-    {
-      "description": "Global label only appears once in the schematic",
-      "key": "single_global_label"
-    },
-    {
-      "description": "Four connection points are joined together",
-      "key": "four_way_junction"
-    },
-    {
-      "description": "SPICE model issue",
-      "key": "simulation_model_issue"
-    },
-    {
-      "description": "Assigned footprint doesn't match footprint filters",
-      "key": "footprint_filter"
-    }
-  ],
-  "included_severities": [
-    "error",
-    "warning"
-  ],
-  "kicad_version": "10.0.5",
-  "sheets": [
-    {
-      "path": "/",
-      "uuid_path": "/abd19e77-32d9-5be1-abb7-e67ff0a211f8",
-      "violations": []
-    },
-    {
-      "path": "/CV and current control 1/",
-      "uuid_path": "/abd19e77-32d9-5be1-abb7-e67ff0a211f8/6b0e1325-493d-5575-be0b-b97830674595",
-      "violations": []
-    },
-    {
-      "path": "/CV and current control 2/",
-      "uuid_path": "/abd19e77-32d9-5be1-abb7-e67ff0a211f8/7a857cf2-b3f8-5faf-9f56-543082dc4b34",
-      "violations": []
-    },
-    {
-      "path": "/U resonator 1/",
-      "uuid_path": "/abd19e77-32d9-5be1-abb7-e67ff0a211f8/5219b764-b0ed-51d7-bed9-d4ee655cd19b",
-      "violations": []
-    },
-    {
-      "path": "/U resonator 2/",
-      "uuid_path": "/abd19e77-32d9-5be1-abb7-e67ff0a211f8/3421d90d-c59c-5126-9db2-d23166c5bf3b",
-      "violations": []
-    },
-    {
-      "path": "/Z resonator 1/",
-      "uuid_path": "/abd19e77-32d9-5be1-abb7-e67ff0a211f8/d3c84646-66ff-56cc-9679-792109246a73",
-      "violations": []
-    },
-    {
-      "path": "/Y resonator 1/",
-      "uuid_path": "/abd19e77-32d9-5be1-abb7-e67ff0a211f8/00185b3a-92f8-50b0-88c9-24c45445e431",
-      "violations": []
-    },
-    {
-      "path": "/X resonator 1/",
-      "uuid_path": "/abd19e77-32d9-5be1-abb7-e67ff0a211f8/e4f0a0e2-52f8-5957-be68-1f9e7bb7e962",
-      "violations": []
-    },
-    {
-      "path": "/Shape switches 1/",
-      "uuid_path": "/abd19e77-32d9-5be1-abb7-e67ff0a211f8/f3569623-c4e8-5b99-85c0-f1307801813d",
-      "violations": []
-    },
-    {
-      "path": "/Power 1/",
-      "uuid_path": "/abd19e77-32d9-5be1-abb7-e67ff0a211f8/8192ed18-fc8f-5dd2-9f90-de6bf38c8afb",
-      "violations": []
-    }
-  ],
-  "source": "hypster.kicad_sch"
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-21T03:05:23",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.5",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/abd19e77-32d9-5be1-abb7-e67ff0a211f8",
+            "violations": []
+        },
+        {
+            "path": "/CV and current control 1/",
+            "uuid_path": "/abd19e77-32d9-5be1-abb7-e67ff0a211f8/6b0e1325-493d-5575-be0b-b97830674595",
+            "violations": []
+        },
+        {
+            "path": "/CV and current control 2/",
+            "uuid_path": "/abd19e77-32d9-5be1-abb7-e67ff0a211f8/7a857cf2-b3f8-5faf-9f56-543082dc4b34",
+            "violations": []
+        },
+        {
+            "path": "/U resonator 1/",
+            "uuid_path": "/abd19e77-32d9-5be1-abb7-e67ff0a211f8/5219b764-b0ed-51d7-bed9-d4ee655cd19b",
+            "violations": []
+        },
+        {
+            "path": "/U resonator 2/",
+            "uuid_path": "/abd19e77-32d9-5be1-abb7-e67ff0a211f8/3421d90d-c59c-5126-9db2-d23166c5bf3b",
+            "violations": []
+        },
+        {
+            "path": "/Z resonator 1/",
+            "uuid_path": "/abd19e77-32d9-5be1-abb7-e67ff0a211f8/d3c84646-66ff-56cc-9679-792109246a73",
+            "violations": []
+        },
+        {
+            "path": "/Y resonator 1/",
+            "uuid_path": "/abd19e77-32d9-5be1-abb7-e67ff0a211f8/00185b3a-92f8-50b0-88c9-24c45445e431",
+            "violations": []
+        },
+        {
+            "path": "/X resonator 1/",
+            "uuid_path": "/abd19e77-32d9-5be1-abb7-e67ff0a211f8/e4f0a0e2-52f8-5957-be68-1f9e7bb7e962",
+            "violations": []
+        },
+        {
+            "path": "/Shape switches 1/",
+            "uuid_path": "/abd19e77-32d9-5be1-abb7-e67ff0a211f8/f3569623-c4e8-5b99-85c0-f1307801813d",
+            "violations": []
+        },
+        {
+            "path": "/Power 1/",
+            "uuid_path": "/abd19e77-32d9-5be1-abb7-e67ff0a211f8/8192ed18-fc8f-5dd2-9f90-de6bf38c8afb",
+            "violations": []
+        }
+    ],
+    "source": "hypster.kicad_sch"
 }

@@ -70,7 +70,7 @@ class Sheet:
     def line(self,x,y,x2,y2):
         self.items.append(f'(polyline (pts (xy {x} {y}) (xy {x2} {y2})) (stroke (width 0.254) (type default)) (uuid {q(self.unique())}))')
 
-    def symbol(self,lib,ref,value,x,y,nets,footprint='',unit=1,angle=0,dnp=False,desc=''):
+    def symbol(self,lib,ref,value,x,y,nets,footprint='',unit=1,angle=0,dnp=False,desc='',auto_labels=True,property_dx=0):
         x,y=round(round(x/1.27)*1.27,5),round(round(y/1.27)*1.27,5)
         self.symbols[lib]=library(lib)
         symid=uid(ref+':'+str(unit))
@@ -82,11 +82,13 @@ class Sheet:
         vertical=(lib in ('Device:R','Device:C','Device:R_Potentiometer') and angle==0) or (lib in ('Device:D','Device:D_Zener','Device:LED') and angle==90)
         positions=[('Reference',ref,x+5 if vertical else x,y-1.6 if vertical else y-4.8),('Value',value,x+5 if vertical else x,y+1.6 if vertical else y+4.8),('Footprint',footprint,x,y),('Datasheet','',x,y),('Description',desc,x,y)]
         for key,val,px,py in positions:
+            if key in ('Reference','Value'):px+=property_dx
             hide=' (hide yes)' if key not in ('Reference','Value') or ref.startswith('#') else ''
             p+=f'(property {q(key)} {q(val)} (at {px} {py} {angle}){hide} (effects (font (size 1.0 1.0))'+(' (justify left)' if vertical else '')+'))\n'
         self.items.append(f'''(symbol (lib_id {q(lib)}) (at {x} {y} {angle}) (unit {unit})
           (in_bom {'no' if ref.startswith('#') else 'yes'}) (on_board yes) (dnp {'yes' if dnp else 'no'}) (uuid {q(symid)}) {p}
           (instances (project {q(PROJECT)} (path {q(self.path)} (reference {q(ref)}) (unit {unit})))) )''')
+        pin_positions={}
         for sub in children(self.symbols[lib],'symbol'):
             un=int(sub[1].split('_')[-2])
             if un not in (0,unit): continue
@@ -97,10 +99,12 @@ class Sheet:
                 a=math.radians(angle)
                 sx=round(x+px*math.cos(a)-py*math.sin(a),5)
                 sy=round(y-px*math.sin(a)-py*math.cos(a),5)
+                pin_positions[num]=(sx,sy)
                 net=nets[num]
                 if net is None:
                     self.items.append(f'(no_connect (at {sx} {sy}) (uuid {q(self.unique())}))')
                     continue
+                if not auto_labels:continue
                 a=math.radians(pa+angle)
                 ex,ey=round(sx-3.81*math.cos(a),5),round(sy+3.81*math.sin(a),5)
                 self.items.append(f'(wire (pts (xy {sx} {sy}) (xy {ex} {ey})) (stroke (width 0) (type default)) (uuid {q(self.unique())}))')
@@ -111,6 +115,7 @@ class Sheet:
                 la=0
                 justify='right bottom' if ex<sx-.01 else 'left bottom'
                 self.items.append(f'({tag} {q(net)} (at {ex} {ey} {la}){shape} (effects (font (size 0.9 0.9)) (justify {justify})) (uuid {q(self.unique())}))')
+        return pin_positions
 
     def save(self):
         text=f'''(kicad_sch (version 20250114) (generator "modul_arcore_generator")

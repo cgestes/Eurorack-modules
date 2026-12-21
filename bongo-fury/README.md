@@ -43,7 +43,7 @@ A hardware shopping list beyond the electronic BOM: six 6.35 mm shaft knobs (12.
 Each ZIP is a **separate PCB order**, with front/back copper, masks, white legends, outline and separate plated/non-plated drill files. The panel's PTH file is empty by design. Excellon slots use G85. Drill-map PDFs are outside the ZIPs. These are reviewable prototype exports, not a released production design; no order has been placed.
 
 - **Panel:** two-layer FR-4, 1.6 mm, 1 oz, **opaque black solder mask, white legend, ENIG**. Preserve all isolated decorative copper and mask openings. No copper-coloured ink or transparent mask is required. Request no added order markings on the front. Back artwork contains design attribution.
-- **Electronics:** two-layer FR-4, 1.6 mm, 1 oz; 0.25 mm general routing, 0.30 mm local bypass connections, 0.20 mm minimum track/clearance and 0.60 / 0.30 mm vias. The 3D image uses KiCad's default green mask; mask colour is an ordering choice. NPTH barrel holes and plated control slots must be retained. Use the BOM and a PCB fabrication-layer view for assembly; dense component references are on fabrication layers rather than all printed on the board.
+- **Electronics:** two-layer FR-4, 1.6 mm, 1 oz; 0.25 mm general routing, 0.50 mm supply routing with documented clearance necks, 0.30 mm local bypass connections, 0.20 mm minimum track/clearance and 0.60 / 0.30 mm vias. The 3D image uses KiCad's default green mask; mask colour is an ordering choice. NPTH barrel holes and plated control slots must be retained. Use the BOM and a PCB fabrication-layer view for assembly; dense component references are on fabrication layers rather than all printed on the board.
 
 ## Editing and rebuilding
 
@@ -67,3 +67,5 @@ The ordered build steps are documented in [BUILD.md](BUILD.md). Existing native 
 The electronics are a new layout of the credited NLC circuit, not a new claim of circuit authorship. Upstream artwork, documentation and library rights are not relicensed here.
 
 The [layout correction](../LAYOUT-REVISION.md) moves all six 100n bypasses beside their TL072 supply pads, with direct copper and nearby ground vias. Updated native checks and fabrication exports cover this revision.
+
+The [review follow-up](../REVIEW-FOLLOWUP.md) records the remaining narrow supply sections and trace-resistance estimates. A rear **-12V** marking now identifies the power-header stripe end.
