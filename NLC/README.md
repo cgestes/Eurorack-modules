@@ -1,5 +1,7 @@
 # MODUL.ARCORE / NLC modules
 
+**Pot fit warning.** The current electronics PCBs use 11.40 mm bracket centres at 50 Alpha pot sites. Review the [seven affected modules and slot dimensions](../hardware/README.md#existing-nlc-fit-risk) before ordering.
+
 [NLC PCB design notes](PCB-DESIGN.md) record this collection's dimensions and checks. The [shared PCB design guidelines](../PCB-DESIGN.md) apply to all our designs.
 
 **Rhythm layout revision:** Beat Freqs, Bindubba and Divide & Conquer now have **110 mm electronics boards**. Bindubba uses NLC's 22 mm control grid and 12 mm gate pitch at 28 HP, with rerouted copper. All ten panels have individual [illustrations derived from our Blanks de dingue visual language](PANEL-ARTWORK.md). The [review](RHYTHM-DESIGN-REVIEW.md) records the original defects and their disposition. These remain untested A0 prototypes.

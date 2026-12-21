@@ -1,5 +1,7 @@
 # NLC PCB design notes
 
+**Pot fit warning.** The current electronics PCBs use 11.40 mm bracket centres at 50 Alpha pot sites. Review the [seven affected modules and slot dimensions](../hardware/README.md#existing-nlc-fit-risk) before ordering.
+
 These notes apply to the ten NLC-based modules in this directory. Follow the [shared PCB design guidelines](../PCB-DESIGN.md), including electrical reverse-polarity protection on both Eurorack supply rails, bypass placement and return-path review, and the prohibition on ordinary vias in SMD solder pads.
 
 ## Board and panel dimensions

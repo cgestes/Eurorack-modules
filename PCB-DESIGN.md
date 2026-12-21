@@ -2,6 +2,15 @@
 
 Shared requirements for all our PCB designs.
 
+## Standard panel parts
+
+For all modules, favour [Thonk and Tayda panel parts](hardware/README.md) with the following specifications.
+
+- Choose vertical 9 mm T18 spline pots. Prefer B10K or B100K for linear controls and A10K or A100K for audio taper. Use Thonk Alpha single or dual gang, or Tayda A-5622 and A-5623 for matching single linear controls. Preserve the circuit's resistance, taper and gang count.
+- Check **bracket centres** separately from the outside span. Alpha single uses 9.60 mm centres. Alpha dual and Tayda RV9312NO use 9.50 mm with different slot widths. Run the [footprint check](hardware/README.md#read-only-checks) before fabrication and dry-fit the exact ordered variant.
+- Use Thonkiconn mono jacks with a normalled tip and green stereo Thonkiconns for TRS. Keep clearance under the barrel.
+- Use Dailywell DW9 where SPDT ON–OFF–(ON) is required. Verify mechanical fit, maintained end, open centre and momentary return.
+
 ## Power polarity protection
 
 **Always include electrical reverse-polarity protection at the power input.** This applies to every new design and revision, including designs adapted from existing circuits.
