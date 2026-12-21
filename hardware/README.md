@@ -1,6 +1,6 @@
 # Panel hardware
 
-Use [Panel.pretty](Panel.pretty/) for candidate parts. The KiCad footprints use the shaft, barrel or toggle centre as their origin. The mixer generator copies the relevant files into each project. Keep the active schematic's resistance, taper, gang count and switch action when choosing a supplier.
+Use [Panel.pretty](Panel.pretty/) for candidate parts. The KiCad footprints use the shaft, barrel or toggle centre as their origin. The mixer generator copies the relevant files into each project. Keep the active schematic's resistance, taper, gang count and switch action when choosing a supplier. See [AUDIO-BLOCKS.md](AUDIO-BLOCKS.md) for reusable clean-audio circuit blocks and verified IC pinouts.
 
 ## Preferred stock
 
