@@ -4,7 +4,7 @@
 
 [KiCad electronics](electronics/divide-and-conquer.kicad_pro) · [Panel PCB](panel/divide-and-conquer-panel.kicad_pcb) · [Collection preview](../preview/index.html) · [BOM](bom.csv) · [Control map](control-map.csv) · [Circuit review](circuit-review.md)
 
-The paired panel is 40.3 × 128.5 mm, 1.6 mm FR-4, black mask / ENIG gold / white DIN, with **NLC** front credit. All eighteen jacks and eight LEDs retain their functions. Keyed header, series protection on both rails, local bypasses and rear −12V mark.
+The paired panel is 40.3 × 128.5 mm, 1.6 mm FR-4, black mask / ENIG gold / white DIN, with **NLC** front credit. The electronics PCB is 38.90 × 110.00 mm, offset (0.70, 9.25) mm from the panel top-left. All eighteen jacks and eight LEDs retain their functions. Keyed header, series protection on both rails, local bypasses and rear −12V mark.
 
 The version 4 BOM/PCB resolves older drawing discrepancies: two TL072s and 1k/1k output pairs. Our XOR is **CD4070BPWR TSSOP-14**; the counter and flip-flops use narrow SOIC. Connected schematic sheets make the three odd-divider feedback paths reviewable.
 

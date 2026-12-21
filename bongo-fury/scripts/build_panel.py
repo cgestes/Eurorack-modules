@@ -18,6 +18,8 @@ import cairosvg
 from design import *
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT.parent/'scripts'))
+from panel_illustrations import embellish, tagline
 GOLD='#f2c168';WHITE='#f7f5eb';BLACK='#101112'
 
 def path(r):
@@ -31,8 +33,8 @@ def curve(x,y,w=.23): return region(LineString(list(zip(x,y))).buffer(w/2,quad_s
 
 def artwork():
     gold,white=db.Region(),db.Region()
-    white+=lettering('BONGO FURY',WIDTH/2,12.0,5.25,30.5)
-    gold+=region(box(4,14.2,36.3,14.45))
+    white+=lettering('BONGO FURY',WIDTH/2,9.2,4.8,27)
+    gold+=tagline('HIT / RING / REPEAT',WIDTH/2,12.5,WIDTH-4)
     for i,(py,jy) in enumerate(zip(POT_Y,JACK_Y),1):
         for label,x in zip(('ENV','FREQ'),POT_X):
             white+=lettering(label,x,py-7.9,2.1,4.0 if label=='ENV' else 5.2)
@@ -47,13 +49,6 @@ def artwork():
         gold+=region(Point(LED_X,jy).buffer(3.35).difference(Point(LED_X,jy).buffer(3.09)))
         # Output jacks carry a gold frame; all input labels remain white.
         gold+=region(box(JACK_X[2]-4.8,jy-4.8,JACK_X[2]+4.8,jy+4.8).boundary.buffer(.13))
-        # Three superposed decaying waveforms echo the collection's signal fields.
-        for row in range(3):
-            xs=[3.5+k*33.3/160 for k in range(161)]
-            ys=[jy+6.0+row*.55-0.35*math.exp(-((x-20.15)/8)**2)*math.sin((x-20.15)*1.3) for x in xs]
-            shape=curve(xs,ys,.19)
-            if row==1:white+=shape
-            else:gold+=shape
     white+=lettering('NLC',3.5,121.35,2.2,4)
     white+=lettering('MODUL.ARCORE',21.0,121.35,3.4,18.3,gap=.20)
     for y in (119.15,120.1,121.05):gold+=region(Point(9.8,y).buffer(.25))
@@ -65,8 +60,12 @@ def artwork():
     allowed=region(keep.difference(unary_union(holes_geo)))
     white=repair(white & allowed,150)
     gold=repair((gold & allowed)-offset(white,200),150)
-    copper=repair(offset(gold,110)&allowed,153)
-    return copper,gold,white
+    controls=[]
+    for i,(py,jy) in enumerate(zip(POT_Y,JACK_Y),1):
+        controls += [dict(kind='pot',x=x,y=py,hole=7.5) for x in POT_X]
+        controls += [dict(kind='jack',x=x,y=jy,hole=6.4) for x in JACK_X]
+        controls += [dict(kind='led',x=LED_X,y=jy,hole=5.2)]
+    return embellish(dict(slug='bongo-fury',width=WIDTH,controls=controls),gold,white,allowed)
 
 def hole_svg(fill):
     return ''.join(f'<rect x="{x-w/2}" y="{y-h/2}" width="{w}" height="{h}" rx="{h/2}" fill="{fill}"/>' for _,x,y,w,h in holes())

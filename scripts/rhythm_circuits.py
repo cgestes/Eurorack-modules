@@ -8,6 +8,9 @@ from model import Circuit
 SO14='Package_SO:SOIC-14_3.9x8.7mm_P1.27mm'
 SO16='Package_SO:SOIC-16_3.9x9.9mm_P1.27mm'
 NS16='Package_SO:SOIC-16W_5.3x10.2mm_P1.27mm'
+# Header body 0.65 mm inside the board top and clear of the parts below it.
+HEADER_Y=14.4
+
 GATE_PINS={1:(1,2,3),2:(5,6,4),3:(8,9,10),4:(12,13,11)}
 
 def logic(m,ref,part,pins,unit=1,group=None):
@@ -59,12 +62,21 @@ def buffer(m,n,net,x,y,label,value='1k',led=None,led_value='10k'):
         m.controls[-1].update(x=7.6 if x<20 else 32.7,label_dx=-5.7 if x<20 else 5.7,label_dy=.7,
                              label_width=min(1.8,len(label)*.9),label_size=1.8,outline_radius=4.5,
                              rotation=90 if x<20 else 270)
+    if m.slug=='beat-freqs':
+        m.controls[-1].update(label_width=2.2,label_size=2.1,label_gap=.2)
+    if m.slug=='divide-and-conquer':
+        # Up to three digits need 2.6 mm with a real gap, more than the outer
+        # margin offers: use the strip between jack outline and LED ring.
+        wide=len(label)>1
+        m.controls[-1].update(label_dx=6.175 if x<20 else -6.175,label_size=1.9,label_gap=.2 if wide else 0,
+                             label_width=(2.2 if '.' in label else round(2.6*len(label)/3,3)) if wide else .95)
     if led:
         m.r(102+3*n,led_value,e,f'G{n}_LED')
         m.led('D'+str(100+n),f'G{n}_LED',*led,bipolar=False)
 
 def beat_freqs():
     m=Circuit('beat-freqs','BEAT FREQS',8,40.3)
+    m.power_connector={'x':20.15,'y':HEADER_Y,'rotation':90}
     m.group='Input comparators';m.centres[m.group]=[20,107]
     m.r(1,'100k','+12V','REF');m.r(2,'10k','REF','GND')
     for i,x in ((1,7.6),(2,32.7)):
@@ -114,6 +126,7 @@ def beat_freqs():
 
 def divide_conquer():
     m=Circuit('divide-and-conquer','DIVIDE & CONQUER',8,40.3)
+    m.power_connector={'x':20.15,'y':HEADER_Y,'rotation':90}
     # Nine rows per column: the complete binary chain on the left; three
     # normalled odd-divider groups on the right, with every ratio printed.
     m.group='Clock comparators';m.centres[m.group]=[20,35]
@@ -169,17 +182,21 @@ def divide_conquer():
 
 def bindubba():
     m=Circuit('bindubba','BINDUBBA',28,142.0)
-    m.power_connector={'x':114,'y':12.5,'rotation':90}
+    m.power_connector={'x':114,'y':HEADER_Y,'rotation':90}
     # Six comparators replace the obsolete mixed TL074/TL072 annotation in
     # the drawing with three duals, agreeing with the six-TL072 source BOM.
+    # NLC front template: 22 mm knob grid, paired X/Y inputs below,
+    # two columns of gates and a separate slew/CV strip at the right.
+    # Horizontal jack bodies retain the source centres while keeping the
+    # solder tails inside our 110 mm electronics outline.
     m.group='Clock jump direction inputs';m.centres[m.group]=[40,101]
     for axis,base in [('X',0),('Y',1)]:
         m.r(1+base*2,'100k','+12V',axis+'_REF')
         m.r(2+base*2,'10k',axis+'_REF','GND')
         for j,fn in enumerate(('CLOCK','JUMP','DIR')):
             i=base*3+j;net=axis+'_'+fn;n=10+i*3
-            m.jack('J'+str(10+i),net,8+12*(j*2+base),98,axis+' '+fn)
-            m.controls[-1].update(label_size=1.8,label_width=len(axis+' '+fn)*.8)
+            m.jack('J'+str(10+i),net,8.4+22*j,102.25+10*base,axis+' '+fn)
+            m.controls[-1].update(rotation=90,label_size=1.8,label_width=len(axis+' '+fn)*.8)
             m.r(n,'10k',net,net+'_S');m.r(n+1,'100k',net+'_S','GND')
             m.op('U'+str(1+i//2),i%2+1,axis+'_REF' if fn=='DIR' else net+'_S',
                  net+'_S' if fn=='DIR' else axis+'_REF',net+'_AMP')
@@ -205,25 +222,28 @@ def bindubba():
     for i in range(4):
         m.r(80+i,'100k',f'COL_GATE{i}','GND');m.r(84+i,'100k',f'ROW_GATE{i}','GND')
     for row in range(4):
-        m.group=f'Step row {row+1}';m.centres[m.group]=[42,24+19*row]
+        m.group=f'Step row {row+1}';m.centres[m.group]=[42,18.55+22*row]
         for col in range(4):
-            n=4*row+col+1;x=12+20*col;y=24+19*row
+            # The selected Alpha bracket lands need a 0.95 mm inward shift
+            # of the left matrix; all 22 mm pitches remain the NLC spacing.
+            n=4*row+col+1;x=8.4+22*col;y=18.55+22*row
             m.pot('RV'+str(n),'B100k','GND',f'STEP{n}_W',f'ROW_DRIVE{row}',x,y,str(n))
-            m.controls[-1].update(label_width=len(str(n))*1.1)
+            m.controls[-1].update(label_dx=11,label_dy=-5.6,label_width=len(str(n))*1.35,label_gap=.2 if n>9 else 0)
             m.r(50+n,'100k',f'STEP{n}_W',f'COL_SUM{col}')
             gate(m,'U'+str(14+row),'4081',col+1,f'ROW_GATE{row}',f'COL_GATE{col}',f'STEP{n}_G')
-            buffer(m,n,f'STEP{n}_G',104 if n%2 else 128,38+11*((n-1)//2),str(n),led=(x+9,y-6))
+            buffer(m,n,f'STEP{n}_G',97 if n<=8 else 115,25+12*((n-1)%8),str(n),led=(x+11,y))
             for c in m.controls:
-                if c['ref']=='J'+str(100+n):c.update(label_dx=7,label_dy=.7,label_width=len(str(n))*1.1,label_size=2,outline_radius=4.5,rotation=90)
+                if c['ref']=='J'+str(100+n):c.update(label_dx=7,label_dy=.7,label_width=len(str(n))*1.2,label_size=2,label_gap=.2 if n>9 else 0,outline_radius=4.5,rotation=90)
     for ref in ('U14','U15','U16','U17'):logic_power(m,ref,'4081')
     m.group='CV sum and outputs';m.centres[m.group]=[55,107]
     m.op('U4',1,'GND','CV_SUM','CV_INV');m.r(90,'100k','CV_INV','CV_SUM')
     m.op('U4',2,'GND','CV_REINV','CV_POS');m.r(91,'100k','CV_INV','CV_REINV');m.r(92,'100k','CV_POS','CV_REINV')
-    for n,raw,net,x,y,label in [(1,'CV_INV','INV_OUT',80,98,'INV'),
-                               (2,'CV_POS','CV_OUT1',32,112,'CV 1'),(3,'CV_POS','CV_OUT2',44,112,'CV 2')]:
+    for n,raw,net,x,y,label in [(1,'CV_INV','INV_OUT',133,109,'INV'),
+                               (2,'CV_POS','CV_OUT1',133,85,'CV 1'),(3,'CV_POS','CV_OUT2',133,97,'CV 2')]:
         m.r(300+n,'1k',raw,net);m.jack('J'+str(20+n),net,x,y,label,output=True)
+        m.controls[-1].update(rotation=90,label_size=1.8)
     for i in (1,2):
-        m.group=f'Vactrol slew {i}';m.centres[m.group]=[92+24*(i-1),27]
+        m.group=f'Vactrol slew {i}';m.centres[m.group]=[125,30+30*(i-1)]
         n=310+10*i;s=f'SLEW{i}'
         m.op('U5',i,'CV_POS',s+'_DRIVE',s+'_DRIVE')
         m.r(n,'1k',s+'_DRIVE',s+'_RIN')
@@ -233,15 +253,19 @@ def bindubba():
         m.c(i,'470n',s+'_CAP','GND')
         m.op('U6',i,s+'_CAP',s+'_BUF',s+'_BUF')
         m.r(n+1,'1k',s+'_BUF',s+'_OUT')
-        m.jack('J'+str(23+i),s+'_OUT',44+12*i,112,'SLEW '+str(i),output=True)
-        m.pot('RV'+str(16+i),'B100k','+12V',s+'_W',s+'_LOW',104+24*(i-1),24,'SLEW '+str(i))
+        m.jack('J'+str(23+i),s+'_OUT',133,33+30*(i-1),'SLEW '+str(i),output=True)
+        m.controls[-1].update(rotation=90,label_size=1.8)
+        m.pot('RV'+str(16+i),'B100k','+12V',s+'_W',s+'_LOW',133,18.55+30*(i-1),'SLEW '+str(i))
         m.d(6+i,s+'_LOW','GND')
         m.r(n+2,'47k',s+'_W',s+'_B');m.r(n+3,'22k',s+'_CV',s+'_B')
         m.r(n+4,'4k7',s+'_B','GND');m.r(n+5,'4k7',s+'_E','GND')
         m.bjt(16+i,False,s+'_B',s+'_E',s+'_C')
-        m.jack('J'+str(30+i),s+'_CV',8+12*(i-1),112,'S'+str(i)+' CV')
+        m.jack('J'+str(30+i),s+'_CV',74.4,102.25+10*(i-1),'S'+str(i)+' CV')
+        m.controls[-1].update(rotation=90,label_size=1.8)
     m.notes=['28 HP Eurorack Bindubba, using the current linked build guide.',
       '4x4 controls, 16 gates; horizontal/vertical clock, jump and direction.',
+      'NLC control layout: 22 mm knob grid, 12 mm gate pitch; 110 mm electronics height.',
+      'Left control matrix shifted 0.95 mm inward for Alpha bracket-pad edge clearance.',
       'Six TL072 duals; schematic preset feedback retained, including Y bit swap.',
       'NSL-32 vactrol footprints; start with 470n and select after bench tests.',
       'SLEW clockwise increases slew; positive CV reduces slew.',

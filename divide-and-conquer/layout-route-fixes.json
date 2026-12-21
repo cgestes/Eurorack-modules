@@ -1,27 +1,27 @@
 {
-  "ses_sha256": "6c1c0642d3ba531b1f41e72bda00a6581084158bc80a295233ee6a39ff9096f3",
-  "reason": "Move the THREE_N corner clear of U5 pin 10 after enforcing the 0.20 mm minimum trace width. Native clearance is checked again.",
+  "ses_sha256": "536335d6772dcaef98cdab09dabf3b8e50eda04f63f80814b27d20f0ef5ee8d7",
+  "reason": "110 mm reroute: move one GND track 0.04 mm away from IN7_S after its board-edge correction, by the 0.20 mm rule.",
   "vertices": [
     {
-      "net": "THREE_N",
+      "net": "GND",
       "from_mm": [
-        82.1669,
-        90.5579
+        98.8286,
+        63.0955
       ],
       "to_mm": [
-        82.145,
-        90.5579
+        98.79,
+        63.0955
       ]
     },
     {
-      "net": "THREE_N",
+      "net": "GND",
       "from_mm": [
-        82.1669,
-        90.33
+        98.8286,
+        67.2089
       ],
       "to_mm": [
-        82.145,
-        90.33
+        98.79,
+        67.2089
       ]
     }
   ],

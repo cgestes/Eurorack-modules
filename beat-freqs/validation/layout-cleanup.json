@@ -1,17 +1,22 @@
 [
   {
     "action": "remove_stranded_thermal",
-    "reference": "D103",
+    "reference": "D112",
     "pad": "1"
   },
   {
     "action": "remove_stranded_thermal",
-    "reference": "J116",
+    "reference": "D109",
+    "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J106",
     "pad": "S"
   },
   {
     "action": "remove_stranded_thermal",
-    "reference": "D115",
+    "reference": "D102",
     "pad": "1"
   },
   {
@@ -21,12 +26,44 @@
   },
   {
     "action": "remove_stranded_thermal",
-    "reference": "D108",
-    "pad": "1"
+    "reference": "J108",
+    "pad": "S"
   },
   {
-    "action": "remove_stranded_thermal",
-    "reference": "J115",
-    "pad": "S"
+    "action": "move_edge_vertex",
+    "from_mm": [
+      61.295,
+      153.9795
+    ],
+    "to_mm": [
+      61.30499999999999,
+      153.9795
+    ]
+  },
+  {
+    "action": "reviewed_vertex",
+    "endpoints_updated": 2,
+    "net": "G7_EMIT",
+    "from_mm": [
+      84.9079,
+      86.9142
+    ],
+    "to_mm": [
+      84.935,
+      86.887
+    ]
+  },
+  {
+    "action": "reviewed_vertex",
+    "endpoints_updated": 2,
+    "net": "G7_EMIT",
+    "from_mm": [
+      85.0858,
+      87.0921
+    ],
+    "to_mm": [
+      85.112,
+      87.066
+    ]
   }
 ]

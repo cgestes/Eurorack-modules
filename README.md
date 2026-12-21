@@ -2,7 +2,7 @@
 
 [PCB design guidelines](PCB-DESIGN.md) define the requirements for all our designs.
 
-**Fabrication hold for the three rhythm additions:** their electronics boards are **113 mm tall**, exceeding the published 110 mm guidance for PCBs parallel to the panel. Divide & Conquer also has touching/overlapping `64`, `128` and `256` labels. These newly confirmed blockers are independent of the corrected vias. The [review](RHYTHM-DESIGN-REVIEW.md) records the measurements; resizing is paused pending the user decision. Shared guards pass 17 working-tree tests but also await delivery with the separate seven-module revision.
+**Rhythm layout revision:** Beat Freqs, Bindubba and Divide & Conquer now have **110 mm electronics boards**. Bindubba uses NLC's 22 mm control grid and 12 mm gate pitch at 28 HP, with rerouted copper. All ten panels have individual [illustrations derived from our Blanks de dingue visual language](PANEL-ARTWORK.md). The [review](RHYTHM-DESIGN-REVIEW.md) records the original defects and their disposition. These remain untested A0 prototypes.
 
 Ten NLC-based **A0 engineering prototypes**, with our own native KiCad electronics and matched panels. The family follows `bambam.eng.branding/blanks-de-dingue`: opaque black mask, exposed ENIG gold and white DIN lettering. Each module keeps its original HP width. All ten panels carry a visible **NLC** front credit alongside MODUL.ARCORE.
 

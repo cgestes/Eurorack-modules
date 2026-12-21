@@ -1,7 +1,32 @@
 [
   {
     "action": "remove_stranded_thermal",
-    "reference": "J110",
+    "reference": "J101",
+    "pad": "S"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J102",
+    "pad": "S"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J101",
+    "pad": "S"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "D107",
+    "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J12",
+    "pad": "S"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J105",
     "pad": "S"
   },
   {
@@ -10,29 +35,83 @@
     "pad": "S"
   },
   {
-    "action": "reviewed_vertex",
-    "endpoints_updated": 2,
-    "net": "THREE_N",
+    "action": "remove_stranded_thermal",
+    "reference": "J1",
+    "pad": "3"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J1",
+    "pad": "4"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J1",
+    "pad": "5"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J1",
+    "pad": "7"
+  },
+  {
+    "action": "remove_router_stub",
+    "net": "+12V",
     "from_mm": [
-      82.1669,
-      90.5579
+      83.4518,
+      96.9083
     ],
     "to_mm": [
-      82.145,
-      90.5579
+      83.451788,
+      96.9083
+    ]
+  },
+  {
+    "action": "move_edge_vertex",
+    "from_mm": [
+      99.2382,
+      61.107
+    ],
+    "to_mm": [
+      99.19500000000001,
+      61.107
+    ]
+  },
+  {
+    "action": "move_edge_vertex",
+    "from_mm": [
+      99.2382,
+      82.2197
+    ],
+    "to_mm": [
+      99.19500000000001,
+      82.2197
     ]
   },
   {
     "action": "reviewed_vertex",
     "endpoints_updated": 2,
-    "net": "THREE_N",
+    "net": "GND",
     "from_mm": [
-      82.1669,
-      90.33
+      98.8286,
+      63.0955
     ],
     "to_mm": [
-      82.145,
-      90.33
+      98.79,
+      63.0955
+    ]
+  },
+  {
+    "action": "reviewed_vertex",
+    "endpoints_updated": 2,
+    "net": "GND",
+    "from_mm": [
+      98.8286,
+      67.2089
+    ],
+    "to_mm": [
+      98.79,
+      67.2089
     ]
   }
 ]

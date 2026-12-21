@@ -185,5 +185,91 @@
       123.9069
     ],
     "move_via": true
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J14",
+    "pad": "TN"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J11",
+    "pad": "TN"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "D109",
+    "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "D113",
+    "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "D110",
+    "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "D102",
+    "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "RV7",
+    "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "D105",
+    "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "RV15",
+    "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J105",
+    "pad": "S"
+  },
+  {
+    "action": "remove_router_stub",
+    "net": "+12V",
+    "from_mm": [
+      104.3315,
+      140.0545
+    ],
+    "to_mm": [
+      104.2258,
+      139.9488
+    ]
+  },
+  {
+    "action": "remove_router_stub",
+    "net": "+12V",
+    "from_mm": [
+      106.253587,
+      86.242972
+    ],
+    "to_mm": [
+      106.2536,
+      86.243
+    ]
+  },
+  {
+    "action": "remove_router_stub",
+    "net": "+12V",
+    "from_mm": [
+      103.52568,
+      139.47698
+    ],
+    "to_mm": [
+      103.4708,
+      139.4221
+    ]
   }
 ]

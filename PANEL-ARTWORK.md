@@ -1,0 +1,24 @@
+# MODUL.ARCORE illustrated panel family
+
+The panels extend the mechanical drawings and flowing signal patterns of `bambam.eng.branding/blanks-de-dingue`. They use opaque black solder mask, exposed ENIG gold and white DIN lettering. The drawings are original vector geometry in [panel_illustrations.py](scripts/panel_illustrations.py), exported into native KiCad polygons and manufacturing layers. Dark copper relief in the preview is illustrative; its visibility depends on the fabricator's black mask.
+
+| Module | Drawing |
+| --- | --- |
+| Hypster | Interlocked orbital ribbons |
+| Triple Sloth | Three slowly wandering contour fields |
+| Bongo Fury | Three struck resonator chambers |
+| Let's Splosh | Liquid mixing vessels and ripples |
+| Choral Generator | Three coupled resonant chambers |
+| Razors | Twin serrated blades |
+| Valmorification | Folded rise and fall contours |
+| Beat Freqs | Four mechanical escapements |
+| Bindubba | A woven sequence field and two gate rollers |
+| Divide & Conquer | A branching clock-splitting machine |
+
+White legends, control scales, output frames, NLC credit and the MODUL.ARCORE wordmark remain functional landmarks. Decorations leave quiet areas around lettering and hardware. Line centre paths are clipped before they are thickened, preserving round ends beside controls. Minimum-feature cleanup is followed by a hard aperture-clearance boundary and native panel DRC. This avoids treating a passing feature-width check as proof of hole clearance or readable glyphs.
+
+All HP widths and rail slots are retained. The nine panels other than Bindubba keep their previous control-hole centres. Bindubba keeps its 28 HP, 142.0 × 128.5 mm panel and follows the saved [NLC template](bindubba/reference/panel-template.pdf): a 22 mm square pot grid, gate columns at x = 97 / 115 mm on 12 mm pitch, paired X/Y inputs below, and a separate slew/CV strip at x = 133 mm. The left pot/input grid is shifted 0.95 mm inward from the rounded source coordinates so the selected Alpha bracket lands clear our PCB edge. Its electronics are 110 mm tall. This is a matched MODUL.ARCORE PCB/panel pair, not a replacement panel for an NLC PCB.
+
+The [offline preview](preview/index.html) switches between assembled, bare and copper views. [The PNG overview](preview/collection-panels.png) is available without an interactive viewer. Previews and 1:1 fit sheets are generated from the same control coordinates as the panel holes. Print Bindubba's fit sheet on A3 landscape at 100%; the other sheets use A4 landscape. Actual controls, washers, cables and the chosen case still require a physical dry fit.
+
+Rebuild with the artwork-only workflow in [BUILD.md](BUILD.md). Inspect both the finished preview and exported native/Gerber geometry, particularly the `64`, `128` and `256` divider legends and the letters/digits beside Beat Freqs outputs. Re-run panel DRC, geometry, drill/rail and collection checks before committing exports.

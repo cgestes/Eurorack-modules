@@ -1,0 +1,277 @@
+{
+  "review_date": "2026-12-21",
+  "baseline_commit": "d259446d48dfc151f8c6baa2c7cd6a5c71a091a0cd799d2e0e8a798814cbb830",
+  "status": "CAD revision checked; prototype hardware untested",
+  "hardware_verified": false,
+  "physical_fit_verified": false,
+  "modules": {
+    "beat-freqs": {
+      "board_sha256": "bce74c49e4a2016667dcb34ab80efc5333cc00be9629c806cec06359c4a04ecb",
+      "panel_sha256": "847b9df766d9255337aa1ed3e9f8dcc9f1dfca23ca56498861c94c9055f2028e",
+      "electrical_fields_unchanged_from_baseline": true,
+      "component_count": 130,
+      "controls_aligned_to_panel": 34,
+      "mechanical_envelope": {
+        "board_sha256": "bce74c49e4a2016667dcb34ab80efc5333cc00be9629c806cec06359c4a04ecb",
+        "outline_mm": [
+          0.7,
+          9.25,
+          38.9,
+          110.0
+        ],
+        "maximum_height_mm": 110,
+        "minimum_body_or_pad_to_top_bottom_edge_mm": 0.575,
+        "minimum_courtyard_to_top_bottom_edge_mm": 0.175,
+        "body_side_overhang_within_panel": [],
+        "outside_envelope": [],
+        "passed": true,
+        "physical_fit_verified": false,
+        "method": "Native Edge.Cuts centreline; pads inside PCB, both-side Fab body outlines inside PCB height and panel width. Bounding boxes include strokes. Courtyard assembly margin is recorded separately."
+      },
+      "solder_pad_vias": {
+        "vias": 156,
+        "smd_pads": 266,
+        "minimum_required_hole_to_pad_mm": 0.15,
+        "pad_polygon_error_mode": "ERROR_OUTSIDE",
+        "pad_polygon_max_error_mm": 0.001,
+        "comparison_tolerance_mm": 0,
+        "tightest_hole_to_smd_pad_mm": 0.15,
+        "vias_in_smd_pads": 0,
+        "offenders": []
+      },
+      "critical_nets": {
+        "DELAY1": {
+          "length_mm": 8.782,
+          "vias": 0
+        },
+        "DELAY2": {
+          "length_mm": 7.379,
+          "vias": 0
+        },
+        "COUNT1": {
+          "length_mm": 7.632,
+          "vias": 0
+        },
+        "COUNT2": {
+          "length_mm": 8.047,
+          "vias": 0
+        }
+      },
+      "longest_bypass_pad_distance_mm": 2.3005,
+      "ground_vias": 11,
+      "fabrication": {
+        "electronics": {
+          "board_sha256": "bce74c49e4a2016667dcb34ab80efc5333cc00be9629c806cec06359c4a04ecb",
+          "zip_sha256": "edfd9c110297b98a0c37d7d01b4739595c4709dfed2295bed1b061e640255806"
+        },
+        "panel": {
+          "board_sha256": "847b9df766d9255337aa1ed3e9f8dcc9f1dfca23ca56498861c94c9055f2028e",
+          "zip_sha256": "9033bd2aa0496a566e7d21d55cbe50d32a7e069f1d0c4a45747de18c5c838e98"
+        }
+      },
+      "native_audit_sha256": "defcea7fa6a05033fda85b6eec7e9cf16f7985aa4187d035d799a8f942fe389f"
+    },
+    "bindubba": {
+      "board_sha256": "eb9970d2fe64305f6eadfb4932f9a691be3bdc295232c6838c2921b343bdb653",
+      "panel_sha256": "28e908a3ef51a37f74a2c0b1bd2c1b0673a8f49357dea8562e3323ca3a6121ac",
+      "electrical_fields_unchanged_from_baseline": true,
+      "component_count": 244,
+      "controls_aligned_to_panel": 63,
+      "mechanical_envelope": {
+        "board_sha256": "eb9970d2fe64305f6eadfb4932f9a691be3bdc295232c6838c2921b343bdb653",
+        "outline_mm": [
+          0.7,
+          9.25,
+          140.6,
+          110.0
+        ],
+        "maximum_height_mm": 110,
+        "minimum_body_or_pad_to_top_bottom_edge_mm": 0.65,
+        "minimum_courtyard_to_top_bottom_edge_mm": 0.175,
+        "body_side_overhang_within_panel": [],
+        "outside_envelope": [],
+        "passed": true,
+        "physical_fit_verified": false,
+        "method": "Native Edge.Cuts centreline; pads inside PCB, both-side Fab body outlines inside PCB height and panel width. Bounding boxes include strokes. Courtyard assembly margin is recorded separately."
+      },
+      "solder_pad_vias": {
+        "vias": 340,
+        "smd_pads": 514,
+        "minimum_required_hole_to_pad_mm": 0.15,
+        "pad_polygon_error_mode": "ERROR_OUTSIDE",
+        "pad_polygon_max_error_mm": 0.001,
+        "comparison_tolerance_mm": 0,
+        "tightest_hole_to_smd_pad_mm": 0.1515,
+        "vias_in_smd_pads": 0,
+        "offenders": []
+      },
+      "critical_nets": {
+        "CV_SUM": {
+          "length_mm": 13.376,
+          "vias": 0
+        },
+        "CV_REINV": {
+          "length_mm": 6.874,
+          "vias": 0
+        },
+        "SLEW1_CAP": {
+          "length_mm": 9.407,
+          "vias": 0
+        },
+        "SLEW2_CAP": {
+          "length_mm": 16.813,
+          "vias": 0
+        },
+        "X_CLOCK_LOGIC": {
+          "length_mm": 11.614,
+          "vias": 0
+        },
+        "Y_CLOCK_LOGIC": {
+          "length_mm": 9.503,
+          "vias": 0
+        }
+      },
+      "longest_bypass_pad_distance_mm": 2.7735,
+      "ground_vias": 36,
+      "fabrication": {
+        "electronics": {
+          "board_sha256": "eb9970d2fe64305f6eadfb4932f9a691be3bdc295232c6838c2921b343bdb653",
+          "zip_sha256": "8820577e45be456a45a4564862d8356cb311a1f00039dc1bf3b4ea514474ba8a"
+        },
+        "panel": {
+          "board_sha256": "28e908a3ef51a37f74a2c0b1bd2c1b0673a8f49357dea8562e3323ca3a6121ac",
+          "zip_sha256": "a7dbaa9f1df0ca75418b1bd28456d4ce2978ff2beb6a89524251ebf6cc4e904a"
+        }
+      },
+      "native_audit_sha256": "3f257b89d33d9969f611b3378c0c0e838f88461b3f2b10fd9c577be3a461b794"
+    },
+    "divide-and-conquer": {
+      "board_sha256": "2975bcdfaa9f710d307af63e9ce090428f6b60e5192433f1476c04588bd54bd0",
+      "panel_sha256": "5a6dec56fb971fbe739631a9c3de385727e75713b2e13fc8e13358fc8ba4cd52",
+      "electrical_fields_unchanged_from_baseline": true,
+      "component_count": 121,
+      "controls_aligned_to_panel": 26,
+      "mechanical_envelope": {
+        "board_sha256": "2975bcdfaa9f710d307af63e9ce090428f6b60e5192433f1476c04588bd54bd0",
+        "outline_mm": [
+          0.7,
+          9.25,
+          38.9,
+          110.0
+        ],
+        "maximum_height_mm": 110,
+        "minimum_body_or_pad_to_top_bottom_edge_mm": 0.65,
+        "minimum_courtyard_to_top_bottom_edge_mm": 0.175,
+        "body_side_overhang_within_panel": [],
+        "outside_envelope": [],
+        "passed": true,
+        "physical_fit_verified": false,
+        "method": "Native Edge.Cuts centreline; pads inside PCB, both-side Fab body outlines inside PCB height and panel width. Bounding boxes include strokes. Courtyard assembly margin is recorded separately."
+      },
+      "solder_pad_vias": {
+        "vias": 160,
+        "smd_pads": 298,
+        "minimum_required_hole_to_pad_mm": 0.15,
+        "pad_polygon_error_mode": "ERROR_OUTSIDE",
+        "pad_polygon_max_error_mm": 0.001,
+        "comparison_tolerance_mm": 0,
+        "tightest_hole_to_smd_pad_mm": 0.1538,
+        "vias_in_smd_pads": 0,
+        "offenders": []
+      },
+      "critical_nets": {
+        "CLK3_XOR": {
+          "length_mm": 27.225,
+          "vias": 0
+        },
+        "CLK5_XOR_A": {
+          "length_mm": 8.863,
+          "vias": 0
+        },
+        "CLK5_XOR_C": {
+          "length_mm": 20.267,
+          "vias": 0
+        },
+        "CLK7_XOR": {
+          "length_mm": 17.599,
+          "vias": 2
+        }
+      },
+      "longest_bypass_pad_distance_mm": 3.081,
+      "ground_vias": 18,
+      "fabrication": {
+        "electronics": {
+          "board_sha256": "2975bcdfaa9f710d307af63e9ce090428f6b60e5192433f1476c04588bd54bd0",
+          "zip_sha256": "c95bde271406ac783ba64df776bc27fc3b100e00093298022a26b39461d49ac6"
+        },
+        "panel": {
+          "board_sha256": "5a6dec56fb971fbe739631a9c3de385727e75713b2e13fc8e13358fc8ba4cd52",
+          "zip_sha256": "4cf04bc7cdb99c896c68bad5b550b1380b9cfbb5e69d7757ffd62b30f53ef329"
+        }
+      },
+      "native_audit_sha256": "c74a4fecde5da3986725ae9b80a2f45c30429b74c78964a1097c0c1d59b24cd3"
+    }
+  },
+  "panel_family": "PANEL-ARTWORK.md",
+  "shared_via_guard_delivered_in": "d259446",
+  "mechanical_negative_controls": [
+    {
+      "case": "113 mm board",
+      "refused": true,
+      "reason": "('beat-freqs', 'exceeds 110 mm rail envelope', [0.7, 9.25, 38.9, 113.0])"
+    },
+    {
+      "case": "body above rail envelope",
+      "refused": true,
+      "reason": "('beat-freqs', [{'reference': 'R1', 'overhang_mm': 1.95}])"
+    }
+  ],
+  "mechanical_guard_source_sha256": "7734af3297ad29cff649ea9bae69b653570dc5b552c54199def2899ae6789a14",
+  "mechanical_negative_control_source_sha256": "808a54555eddf825c2fd6bb3ac90d1822332b9f782c0e141baf07fdf39716e3d",
+  "bindubba_layout": {
+    "hp": 28,
+    "panel_mm": [
+      142,
+      128.5
+    ],
+    "pot_pitch_mm": [
+      22,
+      22
+    ],
+    "gate_pitch_mm": 12,
+    "gate_columns_x_mm": [
+      97,
+      115
+    ],
+    "slew_strip_x_mm": 133,
+    "left_grid_inward_shift_from_rounded_template_mm": 0.95,
+    "panel_template_sha256": "30bda82bfc038ad6d5e7e2291ff777eeae2b249638c71090ba0ed4a24935b5ac"
+  },
+  "preview_review": {
+    "html_sha256": "bfda7432a0538e7f7ac3cd05d2f8de3a145941d4a74d5684d4d4646d89bb0a9b",
+    "collection_png_sha256": "74922bc59fc4f3c9c1a62bbf784b371f4cac7a76f609fc0c4ffeda8cd2ea0ba0",
+    "browser_url": "http://127.0.0.1:8766/preview/index.html",
+    "observed": [
+      "10 panel images loaded",
+      "Bindubba selection shows 244 parts / 340 vias",
+      "assembled, bare and copper views switch",
+      "native copper image loads",
+      "browser console has no entries"
+    ],
+    "fit_pdf_renders_inspected": [
+      "bindubba A3 page 1",
+      "divide-and-conquer A4 page 1"
+    ],
+    "divider_native_plot": "validation/rhythm-mechanical/divide-panel-110mm-native.svg",
+    "divider_native_plot_sha256": "0de18339230675ab5bfe1c17ca62437a301098679f943350eefff2171424c33a",
+    "divider_numeric_glyphs_inspected": [
+      "64",
+      "128",
+      "256"
+    ],
+    "physical_print_checked": false
+  },
+  "collection_check_sha256": "0c92cb5a32505aa5a14c1dd09f57ea76019db10e0995f6a77eef530b9ec9acca",
+  "rhythm_logic_sha256": "460f446fe7b848d40b893b19290a2d29635564dc6c5a5b2f30beafee38a72ce3",
+  "rhythm_output_ratings_sha256": "799c37607eebc62b50f8b00668296e45dacda2b5148bdfa8f6d1dd3e138d1b7e"
+}

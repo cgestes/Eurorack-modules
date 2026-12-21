@@ -1,0 +1,12 @@
+[
+  {
+    "case": "113 mm board",
+    "refused": true,
+    "reason": "('beat-freqs', 'exceeds 110 mm rail envelope', [0.7, 9.25, 38.9, 113.0])"
+  },
+  {
+    "case": "body above rail envelope",
+    "refused": true,
+    "reason": "('beat-freqs', [{'reference': 'R1', 'overhang_mm': 1.95}])"
+  }
+]

@@ -1,7 +1,7 @@
 {
   "review_date": "2026-12-21",
   "previous_review_commit": "92dadb7",
-  "status": "FABRICATION HOLD: 113 mm electronics boards exceed the published 110 mm parallel-PCB guidance; Divide and Conquer labels overlap; shared guard delivery is also pending. Via and paste checks passed only.",
+  "status": "Superseded by the 110 mm / NLC-layout revision; retain the earlier measurements as history.",
   "hardware_verified": false,
   "geometry_method": "KiCad native SMD copper polygons, ERROR_OUTSIDE 0.001 mm; Shapely point-to-polygon distance minus drill radius. All nets and locked vias included.",
   "modules": {
@@ -8143,5 +8143,7 @@
     "path": "validation/rhythm-mechanical-blockers.json",
     "sha256": "0ec9c731608b7b5ac49b4a57f24f00ae5f525ff2d8cfa457171f6636c5e68d84"
   },
-  "physical_fit_verified": false
+  "physical_fit_verified": false,
+  "record_role": "Historical via-only revision evidence; module hashes and pending items below describe that earlier snapshot.",
+  "current_review_evidence": "validation/rhythm-nlc-layout-review.json"
 }

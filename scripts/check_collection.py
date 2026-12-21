@@ -29,8 +29,10 @@ def main():
                     assert hashlib.sha256(z.read(name)).hexdigest()==digest
                     assert sha(root/'output/fabrication'/kind/name)==digest
         board=root/'electronics'/(slug+'.kicad_pcb')
-        for filename in ('layout-checks.json','power-layout-checks.json'):
+        for filename in ('layout-checks.json','power-layout-checks.json','mechanical-envelope.json'):
             d=json.loads((v/filename).read_text());assert d['board_sha256']==sha(board),(slug,filename,'stale measurement')
+            if filename=='mechanical-envelope.json':
+                assert d['passed'] and not d['outside_envelope'] and d['outline_mm'][3]<=110,(slug,'mechanical envelope')
         require_clear(root,slug)
         geometry=json.loads((v/'panel-geometry.json').read_text())
         assert geometry['front_credit']=='NLC'

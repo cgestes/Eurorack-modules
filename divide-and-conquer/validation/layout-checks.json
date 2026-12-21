@@ -1,14 +1,14 @@
 {
-  "board_sha256": "f7ac87e8376a925547c8622edfc12f0a5158b1cc7334066145aab846411500b5",
+  "board_sha256": "2975bcdfaa9f710d307af63e9ce090428f6b60e5192433f1476c04588bd54bd0",
   "all_local_supply_and_return_tracks_preserved": true,
   "solder_pad_vias": {
-    "vias": 148,
+    "vias": 160,
     "smd_pads": 298,
     "minimum_required_hole_to_pad_mm": 0.15,
     "pad_polygon_error_mode": "ERROR_OUTSIDE",
     "pad_polygon_max_error_mm": 0.001,
     "comparison_tolerance_mm": 0,
-    "tightest_hole_to_smd_pad_mm": 0.1602,
+    "tightest_hole_to_smd_pad_mm": 0.1538,
     "vias_in_smd_pads": 0,
     "offenders": []
   },
@@ -138,7 +138,7 @@
       "capacitor": "C913",
       "supply_pad_distance_mm": 3.081,
       "return_via_mm": [
-        27.375,
+        27.225,
         25.88
       ],
       "native_pad_distance_mm": 3.081,
@@ -151,7 +151,7 @@
       "capacitor": "C914",
       "supply_pad_distance_mm": 2.4505,
       "return_via_mm": [
-        13.125,
+        12.975,
         20.895
       ],
       "native_pad_distance_mm": 2.4505,
@@ -232,22 +232,6 @@
       ]
     },
     {
-      "purpose": "C913 return",
-      "via_present": true,
-      "filled_ground_layers": [
-        "F.Cu",
-        "B.Cu"
-      ]
-    },
-    {
-      "purpose": "C914 return",
-      "via_present": true,
-      "filled_ground_layers": [
-        "F.Cu",
-        "B.Cu"
-      ]
-    },
-    {
       "purpose": "U3 ground",
       "via_present": true,
       "filled_ground_layers": [
@@ -302,23 +286,39 @@
         "F.Cu",
         "B.Cu"
       ]
+    },
+    {
+      "purpose": "C913 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "C914 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
     }
   ],
   "critical_nets": {
     "CLK3_XOR": {
-      "length_mm": 27.13,
+      "length_mm": 27.225,
       "vias": 0
     },
     "CLK5_XOR_A": {
-      "length_mm": 8.913,
+      "length_mm": 8.863,
       "vias": 0
     },
     "CLK5_XOR_C": {
-      "length_mm": 20.135,
+      "length_mm": 20.267,
       "vias": 0
     },
     "CLK7_XOR": {
-      "length_mm": 17.62,
+      "length_mm": 17.599,
       "vias": 2
     }
   },

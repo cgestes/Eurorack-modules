@@ -1,6 +1,29 @@
 {
-  "ses_sha256": "cddd413c9470a4bf16cb3af0f61e678a8afa9a7fcdb0a97d722b71da9a7ee425",
-  "reason": "Rerouted without vias in solder pads; no coordinate corrections needed so far.",
-  "vertices": [],
+  "ses_sha256": "b48030612138965b3de3268157676b00e12e91a4109469ef75a76776ce96dd7a",
+  "reason": "110 mm reroute: move one G7_EMIT corner 0.04 mm clear of R117 pad 2, by the 0.20 mm rule.",
+  "vertices": [
+    {
+      "net": "G7_EMIT",
+      "from_mm": [
+        84.9079,
+        86.9142
+      ],
+      "to_mm": [
+        84.935,
+        86.887
+      ]
+    },
+    {
+      "net": "G7_EMIT",
+      "from_mm": [
+        85.0858,
+        87.0921
+      ],
+      "to_mm": [
+        85.112,
+        87.066
+      ]
+    }
+  ],
   "track_widths": []
 }

@@ -10,6 +10,7 @@ from klayout import db
 from shapely import Point,LineString,box
 from shapely.ops import unary_union
 import cairosvg
+from panel_illustrations import embellish,TITLES,MOTIFS,tagline
 
 def holes(d):
     # Fixed threaded rails use x = 7.5 + n * 5.08 mm, not the 4 HP centre.
@@ -25,12 +26,17 @@ def artwork(d):
     elif d['slug']=='divide-and-conquer':
         white+=lettering('DIVIDE &',w/2,8.4,3.1,17)
         white+=lettering('CONQUER',w/2,12.0,3.1,17)
-    else:white+=lettering(d['name'],w/2,11.8,4 if d['hp']==4 else 5.25,min(w-4 if d['hp']==4 else w-10,len(d['name'])*2.65))
-    gold+=region(box(4,13.4,w-4,13.65))
+    else:
+        white+=lettering(d['name'],w/2,7.6 if d['slug']=='bindubba' else 9.2,
+                         4 if d['hp']==4 else 4.8,
+                         min(w-4 if d['hp']==4 else w-10,len(d['name'])*2.65))
+        subtitle=TITLES[d['slug']][1]
+        if subtitle:
+            gold+=tagline(subtitle,w/2,10.2 if d['slug']=='bindubba' else 12.5,w-4)
     for c in d['controls']:
         x,y,k,label=c['x'],c['y'],c['kind'],c['label']
         if k=='pot':
-            white+=lettering(label,x,y-(7.8 if d['hp']==4 else 8.3),1.9 if d['hp']==4 else 2.1,c.get('label_width',min(15,max(3,len(label)*1.12))))
+            white+=lettering(label,x+c.get('label_dx',0),y+c.get('label_dy',-(7.8 if d['hp']==4 else 8.3)),1.9 if d['hp']==4 else 2.1,c.get('label_width',min(15,max(3,len(label)*1.12))),gap=c.get('label_gap',0))
             for a in range(135,406,30):
                 t=math.radians(a);r1,r2=(5.65,6.35) if d['hp']==4 else (7,7.7)
                 gold+=base.curve([x+r1*math.cos(t),x+r2*math.cos(t)],[y+r1*math.sin(t),y+r2*math.sin(t)],.24)
@@ -62,14 +68,27 @@ def artwork(d):
                     lw=max(2.5,len(label)*1.1);ly=82.2
                 else:ly=70.7;lw=8
             if d['slug']=='lets-splosh':size=1.95;lw=min(9.6,max(2,len(label)*1.18))
+            if d['slug']=='bindubba' and c['ref'] in ('J10','J11','J12','J13','J14','J15','J31','J32'):
+                # The NLC paired input layout has 10 mm between rows. A
+                # shared function header plus row identities clears both nuts.
+                if c['ref'] in ('J10','J11','J12','J31'):
+                    heading='SLEW CV' if c['ref']=='J31' else label[2:]
+                    white+=lettering(heading,x,y-6.2,1.8,len(heading)*.95)
+                row='1' if c['ref']=='J31' else '2' if c['ref']=='J32' else label[0]
+                white+=lettering(row,x+7.5,y+.7,2,1.4)
+                label=''
             lx=x+c.get('label_dx',0);ly=y+c['label_dy'] if 'label_dy' in c else ly
             size=c.get('label_size',size);lw=c.get('label_width',lw)
-            if label:white+=lettering(label,lx,ly,size,lw)
+            if label:white+=lettering(label,lx,ly,size,lw,gap=c.get('label_gap',0))
             if c.get('output'):
-                r=c.get('outline_radius',4.4 if (d['slug']=='choral-generator' and c['label']=='OUT ALL') or d['hp']==4 else 4.9)
+                r=c.get('outline_radius',4.2 if d['hp']==4 else 4.4 if (d['slug']=='choral-generator' and c['label']=='OUT ALL') else 4.9)
                 gold+=region(box(x-r,y-r,x+r,y+r).boundary.buffer(.13))
         elif k=='led':
-            r=c['hole']/2+.65;gold+=region(Point(x,y).buffer(r+.13).difference(Point(x,y).buffer(r-.13)))
+            # Closely paired divider LEDs need a 0.20 mm ring: its inner
+            # edge clears the drill keepout and adjacent rings stay distinct.
+            r=c['hole']/2+(.67 if d['slug']=='divide-and-conquer' else .65)
+            half=.10 if d['slug']=='divide-and-conquer' else .13
+            gold+=region(Point(x,y).buffer(r+half).difference(Point(x,y).buffer(r-half)))
     if d['slug']=='triple-sloth':
         for x,t in ((8,'A'),(20.15,'I'),(32.3,'T')):gold+=lettering(t,x,49.2,2,1.3) # Clear of the CV nut above and the LED ring below.
     if d['slug']=='choral-generator':
@@ -83,10 +102,11 @@ def artwork(d):
     white+=lettering('NLC',2.5 if d['hp']==4 else 3.5,121.35,1.9 if d['hp']==4 else 2.2,3 if d['hp']==4 else 4)
     white+=lettering('MODUL.ARCORE',12.25 if d['hp']==4 else w/2+1,121.35,2.3 if d['hp']==4 else 3.4,12.9 if d['hp']==4 else 18.3,gap=.20)
     for y in (119.15,120.1,121.05):gold+=region(Point(4.9 if d['hp']==4 else w/2-10.35,y).buffer(.25))
-    hole_geo=[LineString([(x-(a-b)/2,y),(x+(a-b)/2,y)]).buffer(b/2+.55,quad_segs=48) for _,x,y,a,b in holes(d)]
+    hole_margin=.55
+    hole_geo=[LineString([(x-(a-b)/2,y),(x+(a-b)/2,y)]).buffer(b/2+hole_margin,quad_segs=48) for _,x,y,a,b in holes(d)]
     allowed=region(box(.6,.6,w-.6,h-.6).difference(unary_union(hole_geo)))
-    white=repair(white&allowed,150);gold=repair((gold&allowed)-offset(white,200),150);copper=repair((offset(gold,110)&allowed)|gold,153)
-    return copper,gold,white
+    white=repair(white&allowed,150);gold=repair((gold&allowed)-offset(white,200),150)
+    return embellish(d,gold,white,allowed)
 
 def hardware(d):
     out=[]
@@ -142,7 +162,7 @@ def main(slug):
     for name,assembled in [('panel-assembled',True),('panel-bare',False)]:
         s=svg(d,cu,gold,white,assembled);(root/'preview'/(name+'.svg')).write_text(s)
         cairosvg.svg2png(bytestring=s.encode(),write_to=str(root/'preview'/(name+'.png')),output_height=1799)
-    report={'size_mm':[d['width'],d['height']],'front_credit':'NLC','apertures':[{'name':n,'center_mm':[x,y],'size_mm':[w,h]} for n,x,y,w,h in holes(d)],'copper_defects_153um':defects(cu,153).count(),'mask_defects_150um':defects(gold,150).count(),'silk_defects_150um':defects(white,150).count(),'mask_without_copper_area_mm2':(gold-cu).area()/1e6,'silk_mask_clearance_150um':white.separation_check(gold,150).count()}
+    report={'size_mm':[d['width'],d['height']],'front_credit':'NLC','illustration':MOTIFS[d['slug']],'apertures':[{'name':n,'center_mm':[x,y],'size_mm':[w,h]} for n,x,y,w,h in holes(d)],'copper_defects_153um':defects(cu,153).count(),'mask_defects_150um':defects(gold,150).count(),'silk_defects_150um':defects(white,150).count(),'mask_without_copper_area_mm2':(gold-cu).area()/1e6,'silk_mask_clearance_150um':white.separation_check(gold,150).count()}
     (root/'validation/panel-geometry.json').write_text(json.dumps(report,indent=2)+'\n');print(slug,{k:v for k,v in report.items() if k!='apertures'},flush=True)
 
 if __name__=='__main__':

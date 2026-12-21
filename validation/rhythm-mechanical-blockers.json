@@ -1,8 +1,35 @@
 {
   "review_date": "2026-12-21",
   "reviewed_commit": "b9a7ff2",
-  "status": "FABRICATION HOLD: rail-height incompatibility and Divide & Conquer label legibility; resize paused pending user decision.",
-  "modules": {
+  "status": "Original CAD blockers resolved by the approved 110 mm revision; physical prototype fit unverified.",
+  "source": {
+    "title": "Elby Designs EuroSynth Mechanical Specification",
+    "url": "https://www.elby-designs.com/webtek/documents/eurosynth/mechanical_specification.htm",
+    "section": "PCB Dimensions",
+    "verified_on": "2026-12-21",
+    "parallel_pcb_maximum_height_mm": 110
+  },
+  "candidate_envelope": {
+    "panel_y_mm": [
+      10.0,
+      118.5
+    ],
+    "height_mm": 108.5,
+    "approved": false,
+    "purpose": "Read-only comparison with the 108.5 mm envelope used by the seven other revised modules; not a resize instruction."
+  },
+  "measurement": "Native Edge.Cuts rectangle centerline; courtyard bounding boxes include drawing stroke; KiCad coordinates translated by PCB origin (60,40) mm.",
+  "design_or_fabrication_files_changed": false,
+  "record_role": "Historical measurements of the pre-resize boards; current resolution follows.",
+  "resolution": {
+    "evidence": "validation/rhythm-nlc-layout-review.json",
+    "approved_height_mm": 110,
+    "all_three_native_heights_mm": 110,
+    "divider_glyphs_distinct_in_preview_and_native_plot": true,
+    "physical_fit_verified": false,
+    "physical_print_checked": false
+  },
+  "historical_modules": {
     "beat-freqs": {
       "board_sha256": "1a06564bb77fbc89178548a16ca590a474a61ffa922b9f2590dc867e86e909f8",
       "board_y_mm": [
@@ -205,24 +232,7 @@
       "physical_fit_verified": false
     }
   },
-  "source": {
-    "title": "Elby Designs EuroSynth Mechanical Specification",
-    "url": "https://www.elby-designs.com/webtek/documents/eurosynth/mechanical_specification.htm",
-    "section": "PCB Dimensions",
-    "verified_on": "2026-12-21",
-    "parallel_pcb_maximum_height_mm": 110
-  },
-  "candidate_envelope": {
-    "panel_y_mm": [
-      10.0,
-      118.5
-    ],
-    "height_mm": 108.5,
-    "approved": false,
-    "purpose": "Read-only comparison with the 108.5 mm envelope used by the seven other revised modules; not a resize instruction."
-  },
-  "measurement": "Native Edge.Cuts rectangle centerline; courtyard bounding boxes include drawing stroke; KiCad coordinates translated by PCB origin (60,40) mm.",
-  "label_review": {
+  "historical_label_review": {
     "module": "divide-and-conquer",
     "preview_path": "divide-and-conquer/preview/panel-bare.png",
     "preview_sha256": "7d3b367279fae1832d7693194bf736e1d93f852edd1e8e4bef6224d1b27edf72",
@@ -237,5 +247,48 @@
     "native_plot_path": "validation/rhythm-mechanical/divide-panel-native.png",
     "native_plot_sha256": "ba6e8b7404219bbfc0c67745ff6c030267f0865492687aa342c01237cc65c642"
   },
-  "design_or_fabrication_files_changed": false
+  "modules": {
+    "beat-freqs": {
+      "board_sha256": "bce74c49e4a2016667dcb34ab80efc5333cc00be9629c806cec06359c4a04ecb",
+      "board_y_mm": [
+        9.25,
+        119.25
+      ],
+      "height_mm": 110.0,
+      "native_envelope_check_passed": true,
+      "physical_fit_verified": false
+    },
+    "bindubba": {
+      "board_sha256": "eb9970d2fe64305f6eadfb4932f9a691be3bdc295232c6838c2921b343bdb653",
+      "board_y_mm": [
+        9.25,
+        119.25
+      ],
+      "height_mm": 110.0,
+      "native_envelope_check_passed": true,
+      "physical_fit_verified": false
+    },
+    "divide-and-conquer": {
+      "board_sha256": "2975bcdfaa9f710d307af63e9ce090428f6b60e5192433f1476c04588bd54bd0",
+      "board_y_mm": [
+        9.25,
+        119.25
+      ],
+      "height_mm": 110.0,
+      "native_envelope_check_passed": true,
+      "physical_fit_verified": false
+    }
+  },
+  "label_review": {
+    "module": "divide-and-conquer",
+    "panel_sha256": "5a6dec56fb971fbe739631a9c3de385727e75713b2e13fc8e13358fc8ba4cd52",
+    "native_plot_path": "validation/rhythm-mechanical/divide-panel-110mm-native.svg",
+    "native_plot_sha256": "0de18339230675ab5bfe1c17ca62437a301098679f943350eefff2171424c33a",
+    "findings": {
+      "64": "distinct glyphs",
+      "128": "distinct glyphs",
+      "256": "distinct glyphs"
+    },
+    "physical_print_checked": false
+  }
 }

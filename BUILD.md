@@ -21,6 +21,10 @@ For `hypster`, `triple-sloth`, `lets-splosh`, `choral-generator`, `razors` and `
 
 For artwork-only changes, run the panel generator, then `scripts/artifacts.py check_panel <slug>` and `scripts/artifacts.py export_panel <slug>`, followed by panel plot verification and review generation. This refreshes only the panel fabrication package and keeps the existing electronics package. Bongo Fury uses its own panel/preview/verification generators; the shared `check_panel` and `export_panel` commands support it. All ten front panels include an NLC credit beside the MODUL.ARCORE footer.
 
+The illustrated family is defined in `scripts/panel_illustrations.py`, used by both panel generators. See [PANEL-ARTWORK.md](PANEL-ARTWORK.md) for the motifs, materials and Bindubba geometry. After any electronics outline or placement revision, run KiCad Python `scripts/check_mechanical_envelope.py` on the final saved boards. It checks native height (maximum 110 mm), pad containment and body geometry against the rail/panel envelope; courtyard margins are recorded separately. `check_collection.py` requires this evidence to match each board hash. It does not replace checking the actual case, cable and assembly depth.
+
+After changing the mechanical guard, run KiCad Python `scripts/test_mechanical_envelope.py`. Its native-board negative controls require rejection of both a declared/native 113 mm board and a component moved above the rail envelope.
+
 Native PCB/SCH files and reports are authoritative for the delivered A0. Router results require KiCad finishing and independent checks: router “0 violations” alone is not sufficient. The saved source BOM reviews explain deliberate electrical changes; bench verification remains outstanding.
 
 Valmorification's slope-core sheet is drawn with connected wires by `scripts/valmor_schematic.py`. A redraw must preserve every exported pin net, not merely pass ERC. Other sheets still use the named-node capture format. The current-steering regression uses generic BJT models and fixed servo voltages; it is not a full oscillator simulation.

@@ -164,6 +164,11 @@ class Planner:
         if self.slug=='bindubba' and ref=='U4':
             pad=next(p for p in self.pads('U12',self.placed['U12']) if p['pin']=='13')
             target=[pad['x'],pad['y']]
+        if self.slug=='bindubba' and ref in ('U5','U6'):
+            # Put the two slew capacitor inputs beside the open corridor at
+            # the matrix edge, where the vactrol through-hole leads fit.
+            # The far-right control strip is too crowded for those leads.
+            target=[84,44 if ref=='U5' else 55]
         if self.slug=='divide-and-conquer' and ref=='U9':
             loads=[next(p for p in self.pads(r,self.placed[r]) if p['pin']==pin)
                    for r,pin in [('U5','3'),('U6','3'),('U7','3'),('U7','11')]]

@@ -28,7 +28,7 @@ class Circuit:
         self.slug,self.title,self.hp,self.width,self.credit=slug,title,hp,width,credit
         self.parts={};self.units=[];self.controls=[];self.notes=[];self.centres={}
         self.rseq=900;self.cseq=900
-        self.board=[.7,7,width-1.4,113]
+        self.board=[.7,9.25,width-1.4,110] # 110 mm standard height, centred on the 128.5 mm panel.
         self.power_connector={}
         self.group='Power'
 

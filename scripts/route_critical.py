@@ -112,10 +112,12 @@ class Router:
             if blocked[layer,node[0],node[1]]:raise RuntimeError('Blocked escape at '+net+' '+pad['ref']+':'+pad['pin'])
             nodes.append(node)
         tree={nodes[0]};connected=[0];pending=list(range(1,len(nodes)));paths=[]
-        allow_vias=('CLK' in net or '_C1' in net or '_C2' in net)
+        allow_vias=('CLK' in net or '_CLOCK_LOGIC' in net or '_C1' in net or '_C2' in net)
         while pending:
             i=min(pending,key=lambda i:min(math.dist(nodes[i][:2],nodes[j][:2]) for j in connected))
-            path=self.path(nodes[i],tree,blocked,via,allow_vias)
+            path=self.path(nodes[i],tree,blocked,via,False if net.endswith('_CLOCK_LOGIC') else allow_vias)
+            if path is None and net.endswith('_CLOCK_LOGIC'):
+                path=self.path(nodes[i],tree,blocked,via,True)
             if path is None:raise RuntimeError('No short route for '+net+' at '+pads[i]['ref'])
             paths.append(path);tree.update(path);connected.append(i);pending.remove(i)
         newroutes=[];newvias=[]
@@ -143,7 +145,6 @@ class Router:
 
     def run(self):
         nets=self.spec['critical_nets']
-        if self.slug=='bindubba':nets=[n for n in nets if n in ('CV_SUM','CV_REINV','SLEW1_CAP','SLEW2_CAP')]
         if self.slug=='choral-generator':
             # Keep each driver's short series-resistor connection first;
             # route the shared clock branches around those local connections.

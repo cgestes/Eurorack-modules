@@ -6,9 +6,9 @@
   "height": 128.5,
   "board": [
     0.7,
-    7,
+    9.25,
     38.9,
-    113
+    110
   ],
   "credit": "Andrew Fitch / Nonlinearcircuits",
   "controls": [
@@ -68,12 +68,13 @@
       "label": "2",
       "hole": 6.4,
       "output": true,
-      "label_dx": -5.7,
+      "label_dx": 6.175,
       "label_dy": 0.7,
-      "label_width": 0.9,
-      "label_size": 1.8,
+      "label_width": 0.95,
+      "label_size": 1.9,
       "outline_radius": 4.5,
-      "rotation": 90
+      "rotation": 90,
+      "label_gap": 0
     },
     {
       "ref": "D101",
@@ -91,12 +92,13 @@
       "label": "4",
       "hole": 6.4,
       "output": true,
-      "label_dx": -5.7,
+      "label_dx": 6.175,
       "label_dy": 0.7,
-      "label_width": 0.9,
-      "label_size": 1.8,
+      "label_width": 0.95,
+      "label_size": 1.9,
       "outline_radius": 4.5,
-      "rotation": 90
+      "rotation": 90,
+      "label_gap": 0
     },
     {
       "ref": "D102",
@@ -114,12 +116,13 @@
       "label": "8",
       "hole": 6.4,
       "output": true,
-      "label_dx": -5.7,
+      "label_dx": 6.175,
       "label_dy": 0.7,
-      "label_width": 0.9,
-      "label_size": 1.8,
+      "label_width": 0.95,
+      "label_size": 1.9,
       "outline_radius": 4.5,
-      "rotation": 90
+      "rotation": 90,
+      "label_gap": 0
     },
     {
       "ref": "J104",
@@ -129,12 +132,13 @@
       "label": "16",
       "hole": 6.4,
       "output": true,
-      "label_dx": -5.7,
+      "label_dx": 6.175,
       "label_dy": 0.7,
-      "label_width": 1.8,
-      "label_size": 1.8,
+      "label_width": 1.733,
+      "label_size": 1.9,
       "outline_radius": 4.5,
-      "rotation": 90
+      "rotation": 90,
+      "label_gap": 0.2
     },
     {
       "ref": "D104",
@@ -152,12 +156,13 @@
       "label": "32",
       "hole": 6.4,
       "output": true,
-      "label_dx": -5.7,
+      "label_dx": 6.175,
       "label_dy": 0.7,
-      "label_width": 1.8,
-      "label_size": 1.8,
+      "label_width": 1.733,
+      "label_size": 1.9,
       "outline_radius": 4.5,
-      "rotation": 90
+      "rotation": 90,
+      "label_gap": 0.2
     },
     {
       "ref": "D105",
@@ -175,12 +180,13 @@
       "label": "64",
       "hole": 6.4,
       "output": true,
-      "label_dx": -5.7,
+      "label_dx": 6.175,
       "label_dy": 0.7,
-      "label_width": 1.8,
-      "label_size": 1.8,
+      "label_width": 1.733,
+      "label_size": 1.9,
       "outline_radius": 4.5,
-      "rotation": 90
+      "rotation": 90,
+      "label_gap": 0.2
     },
     {
       "ref": "J107",
@@ -190,12 +196,13 @@
       "label": "128",
       "hole": 6.4,
       "output": true,
-      "label_dx": -5.7,
+      "label_dx": 6.175,
       "label_dy": 0.7,
-      "label_width": 1.8,
-      "label_size": 1.8,
+      "label_width": 2.6,
+      "label_size": 1.9,
       "outline_radius": 4.5,
-      "rotation": 90
+      "rotation": 90,
+      "label_gap": 0.2
     },
     {
       "ref": "D107",
@@ -213,12 +220,13 @@
       "label": "256",
       "hole": 6.4,
       "output": true,
-      "label_dx": -5.7,
+      "label_dx": 6.175,
       "label_dy": 0.7,
-      "label_width": 1.8,
-      "label_size": 1.8,
+      "label_width": 2.6,
+      "label_size": 1.9,
       "outline_radius": 4.5,
-      "rotation": 90
+      "rotation": 90,
+      "label_gap": 0.2
     },
     {
       "ref": "J109",
@@ -228,12 +236,13 @@
       "label": "1.5",
       "hole": 6.4,
       "output": true,
-      "label_dx": 5.7,
+      "label_dx": -6.175,
       "label_dy": 0.7,
-      "label_width": 1.8,
-      "label_size": 1.8,
+      "label_width": 2.2,
+      "label_size": 1.9,
       "outline_radius": 4.5,
-      "rotation": 270
+      "rotation": 270,
+      "label_gap": 0.2
     },
     {
       "ref": "D109",
@@ -251,12 +260,13 @@
       "label": "3",
       "hole": 6.4,
       "output": true,
-      "label_dx": 5.7,
+      "label_dx": -6.175,
       "label_dy": 0.7,
-      "label_width": 0.9,
-      "label_size": 1.8,
+      "label_width": 0.95,
+      "label_size": 1.9,
       "outline_radius": 4.5,
-      "rotation": 270
+      "rotation": 270,
+      "label_gap": 0
     },
     {
       "ref": "J111",
@@ -266,12 +276,13 @@
       "label": "2.5",
       "hole": 6.4,
       "output": true,
-      "label_dx": 5.7,
+      "label_dx": -6.175,
       "label_dy": 0.7,
-      "label_width": 1.8,
-      "label_size": 1.8,
+      "label_width": 2.2,
+      "label_size": 1.9,
       "outline_radius": 4.5,
-      "rotation": 270
+      "rotation": 270,
+      "label_gap": 0.2
     },
     {
       "ref": "D111",
@@ -289,12 +300,13 @@
       "label": "5",
       "hole": 6.4,
       "output": true,
-      "label_dx": 5.7,
+      "label_dx": -6.175,
       "label_dy": 0.7,
-      "label_width": 0.9,
-      "label_size": 1.8,
+      "label_width": 0.95,
+      "label_size": 1.9,
       "outline_radius": 4.5,
-      "rotation": 270
+      "rotation": 270,
+      "label_gap": 0
     },
     {
       "ref": "J113",
@@ -304,12 +316,13 @@
       "label": "3.5",
       "hole": 6.4,
       "output": true,
-      "label_dx": 5.7,
+      "label_dx": -6.175,
       "label_dy": 0.7,
-      "label_width": 1.8,
-      "label_size": 1.8,
+      "label_width": 2.2,
+      "label_size": 1.9,
       "outline_radius": 4.5,
-      "rotation": 270
+      "rotation": 270,
+      "label_gap": 0.2
     },
     {
       "ref": "D113",
@@ -327,12 +340,13 @@
       "label": "7",
       "hole": 6.4,
       "output": true,
-      "label_dx": 5.7,
+      "label_dx": -6.175,
       "label_dy": 0.7,
-      "label_width": 0.9,
-      "label_size": 1.8,
+      "label_width": 0.95,
+      "label_size": 1.9,
       "outline_radius": 4.5,
-      "rotation": 270
+      "rotation": 270,
+      "label_gap": 0
     }
   ],
   "groups": {
@@ -1021,10 +1035,10 @@
       "group": "Binary outputs",
       "description": "",
       "dnp": false,
-      "uuid": "77c1929a-10c0-5daf-a7f3-e88a2abd1bf6",
-      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/3bd2a7ad-86f3-5978-b4ea-f84b96112632",
       "power_rating_w": 0.5,
-      "manufacturer_part_number": "CRCW08051K00FKEAHP"
+      "manufacturer_part_number": "CRCW08051K00FKEAHP",
+      "uuid": "77c1929a-10c0-5daf-a7f3-e88a2abd1bf6",
+      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/3bd2a7ad-86f3-5978-b4ea-f84b96112632"
     },
     "R104": {
       "kind": "R",
@@ -1115,10 +1129,10 @@
       "group": "Binary outputs",
       "description": "",
       "dnp": false,
-      "uuid": "10718ef3-8853-5ee9-8c30-eac65928c827",
-      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/3bd2a7ad-86f3-5978-b4ea-f84b96112632",
       "power_rating_w": 0.5,
-      "manufacturer_part_number": "CRCW08051K00FKEAHP"
+      "manufacturer_part_number": "CRCW08051K00FKEAHP",
+      "uuid": "10718ef3-8853-5ee9-8c30-eac65928c827",
+      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/3bd2a7ad-86f3-5978-b4ea-f84b96112632"
     },
     "R107": {
       "kind": "R",
@@ -1209,10 +1223,10 @@
       "group": "Binary outputs",
       "description": "",
       "dnp": false,
-      "uuid": "b64280e8-a39c-5c08-b500-cbd7883fea9e",
-      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/3bd2a7ad-86f3-5978-b4ea-f84b96112632",
       "power_rating_w": 0.5,
-      "manufacturer_part_number": "CRCW08051K00FKEAHP"
+      "manufacturer_part_number": "CRCW08051K00FKEAHP",
+      "uuid": "b64280e8-a39c-5c08-b500-cbd7883fea9e",
+      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/3bd2a7ad-86f3-5978-b4ea-f84b96112632"
     },
     "R110": {
       "kind": "R",
@@ -1273,10 +1287,10 @@
       "group": "Binary outputs",
       "description": "",
       "dnp": false,
-      "uuid": "b18f2767-e56c-5d10-b4a9-1a0702a33b1a",
-      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/3bd2a7ad-86f3-5978-b4ea-f84b96112632",
       "power_rating_w": 0.5,
-      "manufacturer_part_number": "CRCW08051K00FKEAHP"
+      "manufacturer_part_number": "CRCW08051K00FKEAHP",
+      "uuid": "b18f2767-e56c-5d10-b4a9-1a0702a33b1a",
+      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/3bd2a7ad-86f3-5978-b4ea-f84b96112632"
     },
     "R113": {
       "kind": "R",
@@ -1367,10 +1381,10 @@
       "group": "Binary outputs",
       "description": "",
       "dnp": false,
-      "uuid": "08e6922a-2081-54a7-9cdf-8b56bd662c95",
-      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/3bd2a7ad-86f3-5978-b4ea-f84b96112632",
       "power_rating_w": 0.5,
-      "manufacturer_part_number": "CRCW08051K00FKEAHP"
+      "manufacturer_part_number": "CRCW08051K00FKEAHP",
+      "uuid": "08e6922a-2081-54a7-9cdf-8b56bd662c95",
+      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/3bd2a7ad-86f3-5978-b4ea-f84b96112632"
     },
     "R116": {
       "kind": "R",
@@ -1461,10 +1475,10 @@
       "group": "Binary outputs",
       "description": "",
       "dnp": false,
-      "uuid": "1534cda9-1d38-55bb-b994-c5dc7ea0c438",
-      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/3bd2a7ad-86f3-5978-b4ea-f84b96112632",
       "power_rating_w": 0.5,
-      "manufacturer_part_number": "CRCW08051K00FKEAHP"
+      "manufacturer_part_number": "CRCW08051K00FKEAHP",
+      "uuid": "1534cda9-1d38-55bb-b994-c5dc7ea0c438",
+      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/3bd2a7ad-86f3-5978-b4ea-f84b96112632"
     },
     "R119": {
       "kind": "R",
@@ -1525,10 +1539,10 @@
       "group": "Binary outputs",
       "description": "",
       "dnp": false,
-      "uuid": "c8420ab7-cdae-572a-9994-db60798d9013",
-      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/3bd2a7ad-86f3-5978-b4ea-f84b96112632",
       "power_rating_w": 0.5,
-      "manufacturer_part_number": "CRCW08051K00FKEAHP"
+      "manufacturer_part_number": "CRCW08051K00FKEAHP",
+      "uuid": "c8420ab7-cdae-572a-9994-db60798d9013",
+      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/3bd2a7ad-86f3-5978-b4ea-f84b96112632"
     },
     "R122": {
       "kind": "R",
@@ -1619,10 +1633,10 @@
       "group": "Binary outputs",
       "description": "",
       "dnp": false,
-      "uuid": "5c1e98a8-1c77-5c46-a97d-3f45a09c3b5b",
-      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/aab0d460-3f15-572a-9cd4-53f79f68a592",
       "power_rating_w": 0.5,
-      "manufacturer_part_number": "CRCW08051K00FKEAHP"
+      "manufacturer_part_number": "CRCW08051K00FKEAHP",
+      "uuid": "5c1e98a8-1c77-5c46-a97d-3f45a09c3b5b",
+      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/aab0d460-3f15-572a-9cd4-53f79f68a592"
     },
     "R125": {
       "kind": "R",
@@ -1683,10 +1697,10 @@
       "group": "Odd outputs",
       "description": "",
       "dnp": false,
-      "uuid": "ae7c038c-45c5-5649-807c-56e85a0f209e",
-      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/12646e30-f6ea-5253-a7cb-84aa3fc55e5b",
       "power_rating_w": 0.5,
-      "manufacturer_part_number": "CRCW08051K00FKEAHP"
+      "manufacturer_part_number": "CRCW08051K00FKEAHP",
+      "uuid": "ae7c038c-45c5-5649-807c-56e85a0f209e",
+      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/12646e30-f6ea-5253-a7cb-84aa3fc55e5b"
     },
     "R128": {
       "kind": "R",
@@ -1777,10 +1791,10 @@
       "group": "Odd outputs",
       "description": "",
       "dnp": false,
-      "uuid": "8df35141-64b2-51e5-b115-a7e7f34c39ce",
-      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/12646e30-f6ea-5253-a7cb-84aa3fc55e5b",
       "power_rating_w": 0.5,
-      "manufacturer_part_number": "CRCW08051K00FKEAHP"
+      "manufacturer_part_number": "CRCW08051K00FKEAHP",
+      "uuid": "8df35141-64b2-51e5-b115-a7e7f34c39ce",
+      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/12646e30-f6ea-5253-a7cb-84aa3fc55e5b"
     },
     "R131": {
       "kind": "R",
@@ -1841,10 +1855,10 @@
       "group": "Odd outputs",
       "description": "",
       "dnp": false,
-      "uuid": "5a4c7fa0-b40e-5231-98e8-43ff5dc26560",
-      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/12646e30-f6ea-5253-a7cb-84aa3fc55e5b",
       "power_rating_w": 0.5,
-      "manufacturer_part_number": "CRCW08051K00FKEAHP"
+      "manufacturer_part_number": "CRCW08051K00FKEAHP",
+      "uuid": "5a4c7fa0-b40e-5231-98e8-43ff5dc26560",
+      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/12646e30-f6ea-5253-a7cb-84aa3fc55e5b"
     },
     "R134": {
       "kind": "R",
@@ -1935,10 +1949,10 @@
       "group": "Odd outputs",
       "description": "",
       "dnp": false,
-      "uuid": "e760b60f-3339-5e40-ab00-835dea8f4f2c",
-      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/12646e30-f6ea-5253-a7cb-84aa3fc55e5b",
       "power_rating_w": 0.5,
-      "manufacturer_part_number": "CRCW08051K00FKEAHP"
+      "manufacturer_part_number": "CRCW08051K00FKEAHP",
+      "uuid": "e760b60f-3339-5e40-ab00-835dea8f4f2c",
+      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/12646e30-f6ea-5253-a7cb-84aa3fc55e5b"
     },
     "R137": {
       "kind": "R",
@@ -1999,10 +2013,10 @@
       "group": "Odd outputs",
       "description": "",
       "dnp": false,
-      "uuid": "3bbf3ce0-62e4-598b-ac3a-aa19b8ae7006",
-      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/12646e30-f6ea-5253-a7cb-84aa3fc55e5b",
       "power_rating_w": 0.5,
-      "manufacturer_part_number": "CRCW08051K00FKEAHP"
+      "manufacturer_part_number": "CRCW08051K00FKEAHP",
+      "uuid": "3bbf3ce0-62e4-598b-ac3a-aa19b8ae7006",
+      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/12646e30-f6ea-5253-a7cb-84aa3fc55e5b"
     },
     "R140": {
       "kind": "R",
@@ -2093,10 +2107,10 @@
       "group": "Odd outputs",
       "description": "",
       "dnp": false,
-      "uuid": "082044af-8315-56b7-b453-36157fa6a5f3",
-      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/12646e30-f6ea-5253-a7cb-84aa3fc55e5b",
       "power_rating_w": 0.5,
-      "manufacturer_part_number": "CRCW08051K00FKEAHP"
+      "manufacturer_part_number": "CRCW08051K00FKEAHP",
+      "uuid": "082044af-8315-56b7-b453-36157fa6a5f3",
+      "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/12646e30-f6ea-5253-a7cb-84aa3fc55e5b"
     },
     "R143": {
       "kind": "R",
@@ -2389,5 +2403,10 @@
       "path": "/614b51b0-69ec-51e9-aba5-aff015d68174/e93d0c26-3f84-5210-b7d6-7167dfe45c8a"
     }
   },
-  "sheet_count": 10
+  "sheet_count": 10,
+  "power_connector": {
+    "x": 20.15,
+    "y": 14.4,
+    "rotation": 90
+  }
 }

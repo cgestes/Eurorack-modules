@@ -2,6 +2,8 @@
 
 Source: Andrew Fitch / Nonlinearcircuits, [Bindubba build/BOM](reference/build-and-bom.pdf) and [28 HP Eurorack panel template](reference/panel-template.pdf). This is the 4×4 sequencer with sixteen step gates, independent X/Y clock, jump and direction inputs, two positive CV outputs, one inverted CV output and two voltage-controlled slew outputs. Our panel is not interchangeable with NLC board revisions.
 
+The later mechanical revision adopts the NLC 22 mm pot grid, 12 mm gate pitch and control grouping on a 110 mm board. The 0.95 mm inward offset of the left grid clears our Alpha bracket pads. This revision changes placement, routing and artwork; it preserves every component value, footprint and connected pin. Native reports and [the revision review](../RHYTHM-DESIGN-REVIEW.md) identify the delivered board.
+
 Six TL072 duals implement the twelve amplifiers in the drawing; its older mixed TL074/TL072 annotations and repeated unit labels are repartitioned by function, agreeing with the six-TL072 BOM. Clock/jump comparators are non-inverting and direction comparators invert, so unpatched direction inputs count upward. Each input keeps the source 10k/100k network and LL4148/100k CMOS interface.
 
 The CD4029 preset wiring is copied from the schematic's actual wires, including its asymmetry. Source U3 is our U10 (X), source U6 is our U11 (Y). With Q1…Q4 denoting bits 0…3:
