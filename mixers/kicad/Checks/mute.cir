@@ -1,48 +1,40 @@
-* A2.3 decoupled clickless mute slew + fast B:CV path.
+* A2.4 decoupled clickless mute slew (direct from 74HC14) + fast B:CV path + G=2.00 TLV9064 summer.
 * 33 mV/dB SSI2164 control law. 1 ms starts TEMP (unmute), 51 ms ends TEMP (mute).
 Vcc v5 0 5
-Vspan vspan 0 3.3108
 Ven live 0 PULSE(0 5 1m 10n 10n 50m 120m)
 Boff mute 0 V=5-V(live)
-.model sel SW(Ron=3 Roff=1e11 Vt=2.5 Vh=0.1)
 .model Dsch D(IS=2e-7 N=1.05 RS=10)
-.subckt channel vspan live mute demand vc
-* External CV 1k9 / 2k divider + TMUX pole + fast 1k/10n filter + 20k5 summing leg
-R16 demand half 1.9k
-R17 half 0 2k
-Scv1 half gated live 0 sel
-Scv2 0 gated mute 0 sel
-Rfast gated fcv 1k
+.subckt channel mute demand vc
+* Fast B:CV input: 4k7 pulldown + 1k/10n LPF -> 100k summing leg
+Rpd demand 0 4.7k
+Rfast demand fcv 1k
 Cfast fcv 0 10n
-Rcv fcv plus 20.5k
-* Dedicated mute pole + 220k fast startup pull-up + asymmetric clickless slew (150k close, BAS70WS+6k8 open, 100n)
-Sm1 0 mraw live 0 sel
-Sm2 vspan mraw mute 0 sel
-Rpull vspan mraw 220k
-Rclose mraw mlp 150k
+Rcv fcv plus 100k
+* Direct 74HC14 @MUTE (0..5 V) -> asymmetric clickless slew (150k close, BAS70WS+6k8 open, 100n) -> TLV9064
+Rclose mute mlp 150k
 Dopen mlp dmid Dsch
-Ropen dmid mraw 6.8k
+Ropen dmid mute 6.8k
 Cslew mlp 0 100n
 Emute vmute 0 mlp 0 1
 * Panel level at CW (0 V)
 Vlvl vlvl 0 0
-Rlvl vlvl plus 30.1k
-Rmute vmute plus 30.1k
-* MCP6004 summer G = 1 + 23.2k/10k = 3.32
-Rfb vc minus 23.2k
+Rlvl vlvl plus 100k
+Rmute vmute plus 100k
+* TLV9064 summer G = 1 + 10k/10k = 2.00 (68p C0G feedback comp)
+Rfb vc minus 10k
+Cfb vc minus 68p
 Rg minus 0 10k
 Esum vc 0 plus minus 1e6
 Rssi vc 0 10k
 .ends channel
-Xsolo vspan live mute open_cmd bare channel
-Xlink vspan live mute driven_cmd fit channel
+Xsolo mute open_cmd bare channel
+Xlink mute driven_cmd fit channel
 R30 driven_cmd 0 100
-* Separate fast B:CV step test (0 -> 2.5 V -> 0 V at 20 ms while LIVE)
+* Separate fast B:CV step test (0 -> 5 V -> 0 V at 20 ms while LIVE)
 Vstep step_cmd 0 PULSE(0 5 20m 1u 1u 5m 100m)
 Rstep step_cmd step_in 100
-Vlive_hi live_hi 0 5
 Vmute_lo mute_lo 0 0
-Xfast vspan live_hi mute_lo step_in fast_vc channel
+Xfast mute_lo step_in fast_vc channel
 .control
 tran 10u 80m
 meas tran bare_to_20 WHEN v(bare)=0.660 fall=1
@@ -57,7 +49,7 @@ meas tran bare_close_60 WHEN v(bare)=1.980 rise=1
 meas tran fit_close_60 WHEN v(fit)=1.980 rise=1
 meas tran bare_idle find v(bare) at=50m
 meas tran fit_idle find v(fit) at=50m
-meas tran fast_rise WHEN v(fast_vc)=3.00 rise=1
+meas tran fast_rise WHEN v(fast_vc)=2.90 rise=1
 meas tran fast_fall WHEN v(fast_vc)=0.33 fall=1
 quit
 .endc

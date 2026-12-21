@@ -1,13 +1,13 @@
-"""Generate and run a two-row, four-send-bank proof (A2.3.1) with TRUE shared UP_REF wire per link, per-receiver 100R matching, loaded 10k wipers, 100R/1M row links, CMRR and crosstalk assertions."""
+"""Generate and run a two-row, four-send-bank proof (A2.4) with TRUE shared UP_REF wire per link, per-receiver 100R matching, loaded 10k wipers, 100R/1M row links, CMRR and crosstalk assertions."""
 from pathlib import Path
 import subprocess,csv,math
 hop_row=1e6/(1e6+100)
-hop_up_main=22000/(22000+100)
+hop_up_main=20000/(20000+100)
 hop_up_send=47000/(47000+100)
 for case in ('pattern','identity','silent','unity'):
- net=['* 12 x 12 stereo link study (A2.3.1) with shared UP_REF bus wire + per-receiver 100R matching.',
+ net=['* 12 x 12 stereo link study (A2.4) with shared UP_REF bus wire + per-receiver 100R matching.',
  '* Tests 50 mV inter-row ground-offset CMRR AND inter-channel crosstalk across the shared reference wire.',
- '.subckt accumulate up up_ref_bus a b c d e f down params: rs=10k rd=22k',
+ '.subckt accumulate up up_ref_bus a b c d e f down params: rs=10k rd=20k',
  'Rfeed up vup 100',
  'Rmatch up_ref_bus vref 100',
  'Rdp vup dp {rd}','Rdg dp 0 {rd}',
@@ -54,7 +54,7 @@ for case in ('pattern','identity','silent','unity'):
      upref='ref_main' if bus=='main' else f'ref_s{(dst.index(bus)-1)//3}'
     local=' '.join((f'in{j}{side}' if bus=='main' else f'tap{j}{bus}{side}')for j in range(row*6-5,row*6+1))
     rs='10k' if bus=='main' else '47k'
-    rd='22k' if bus=='main' else '47k'
+    rd='20k' if bus=='main' else '47k'
     net+=[f'X{row}{bus}{side} {up} {upref} {local} out{row}{bus}{side} accumulate rs={rs} rd={rd}']
  out=[(r,b,s)for r in [1,2] for b in dst for s in 'LR']
  net+=['.control','set numdgt=9','echo source '+' '.join(f'out{r}{b}{s}'for r,b,s in out)+f' > grid-{case}.txt']

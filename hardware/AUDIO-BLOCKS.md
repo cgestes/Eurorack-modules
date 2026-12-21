@@ -1,9 +1,9 @@
 # Reusable Eurorack audio circuit blocks
 
-Vetted analog building blocks distilled from [B:MIX A2.3.3](../mixers/kicad/README.md), datasheet audits, and SPICE verification. Use these as starting points for future clean-audio Eurorack modules so pinout traps, noise regressions, and link crosstalk do not repeat.
+Vetted analog building blocks distilled from [B:MIX A2.4](../mixers/kicad/README.md), datasheet audits, and SPICE verification. Use these as starting points for future clean-audio Eurorack modules so pinout traps, noise regressions, and link crosstalk do not repeat.
 
 > [!NOTE]
-> All numbers below are derived from manufacturer datasheets and idealized ngspice simulations (`B:MIX A2.3.3`). Hardware bench verification (noise floor, THD, thermal rise, and mute thump) is still required on the first prototype build.
+> All numbers below are derived from manufacturer datasheets and idealized ngspice simulations (`B:MIX A2.4`). Hardware bench verification (noise floor, THD, thermal rise, and mute thump) is still required on the first prototype build.
 
 ---
 
@@ -20,12 +20,12 @@ Jack -> 2.2k -> [150p C0G to GND] -> 4.7uF/50V X7R (1206)
      -> OPA1679 I/V (20k || 68p C0G) -> 10k summing bus (OPA1679, 10k || 22p C0G)
 ```
 
-* **Single-gang level pot driving VCA CV:** Use one linear `B10k` pot (`CW = GND`, `CCW = VSPAN = 3.311 V`, `1 kΩ` wiper shunt to `GND`, `10 kΩ / 100 nF` de-scratch filter) buffered by **`TLV9064`** (`±0.3 mV` typ / `±1.6 mV` max offset) into the `SSI2164` `VC` summer (`−33 mV/dB`).
+* **Single-gang level pot driving VCA CV:** Use one linear `B10k` pot (`CW = GND`, `CCW = +5C`, `1 kΩ` wiper shunt to `GND`, `10 kΩ / 100 nF` de-scratch filter) buffered by **`TLV9064`** (`±0.3 mV` typ / `±1.6 mV` max offset) into a `G = 2.00` (`10 kΩ / 10 kΩ || 68 pF C0G`, `3× 100 kΩ` inputs) `SSI2164` `VC` summer (`−33 mV/dB`, `0..+5 V` → `0..+3.33 V` = `−101 dB`).
   * Eliminates dual-gang Alpha pot tracking errors (`±2–3 dB`) and mechanical wiper scratchiness.
-  * `TLV9064` + `0.1%` resistors + `SSI2164` matching (`~0.07 dB` typ) give **`~0.1 dB` typical** stereo L/R tracking (`~0.15–0.2 dB` 95th percentile; do **not** use `MCP6004` `±4.5 mV` in a gain-3.3 CV summer—that degrades tracking to `~0.4 dB`).
-  * **Always fit small `C0G` feedback capacitors on fast op-amps (`OPA1679` 16 MHz, `TLV9064` 10 MHz):** With `10–300 kΩ` resistors, `~10 pF` of input/stray capacitance pulls phase margin down to `~10°` unless compensated. Fit **`10 pF C0G`** across `22–300 kΩ` feedback resistors and **`22 pF C0G`** across `10 kΩ` inverters (`> 74°` phase margin, all corners `> 50 kHz`).
-  * Taper with `1 kΩ` shunt: `0% −100.3 dB`, `25% −26.2 dB`, `50% −14.3 dB`, `75% −8.7 dB`, `90% −5.3 dB`, `100% 0.0 dB`.
-* **Keep `SSI2164` in Class AB by default (`Pin 1` open / `11.5 kΩ` DNP):**
+  * `G = 2.00` `TLV9064` (`0.026 dB` typ op-amp offset) + `0.1%` resistors + `SSI2164` matching (`~0.07 dB` typ) give **`~0.07 dB` typical** stereo L/R tracking (do **not** use `MCP6004` `±4.5 mV` in a CV summer).
+  * **Always fit small `C0G` feedback capacitors on fast op-amps (`OPA1679` 16 MHz, `TLV9064` 10 MHz):** With `10–200 kΩ` resistors, `~10 pF` of input/stray capacitance pulls phase margin down to `~10°` unless compensated. Fit **`10 pF C0G`** across `20–200 kΩ` feedback resistors, **`22 pF C0G`** across `10 kΩ` audio inverters, and **`68 pF C0G`** across `10 kΩ` CV summers (`≥ 78°` phase margin, all corners `> 100 kHz`).
+  * Taper with `1 kΩ` shunt: `0% −101.0 dB`, `25% −26.4 dB`, `50% −14.4 dB`, `75% −8.8 dB`, `90% −5.3 dB`, `100% 0.0 dB`.
+* **Keep `SSI2164` in Class AB (`Pin 1` open):**
   * At Eurorack `10 Vpp` into `20 kΩ`, Class A (`1.0 mA` mode current) degrades 6-channel bus SNR by ~`11 dB` (`~89 dB` vs `~100 dB` in Class AB) while barely moving THD (`~0.11%` vs `~0.125%`).
   * Keep `R_IN = R_FB = 20 kΩ` (or `15 kΩ`—`SSI2164` handles `1 mA` peak, 2× legacy `SSM2164`) for ~`3 dB` better SNR than legacy `33 kΩ` designs.
 * **AC coupling capacitor:** Do **not** spec `1 µF C0G` in `1206` (not manufactured/stockable). Use **`4.7 µF / 50 V X7R` (`1206`)**: into `68 kΩ`, `f_c = 0.50 Hz`, keeping AC voltage drop across the ceramic below `2.4%` at `20 Hz` so voltage-coefficient distortion stays negligible.
@@ -45,17 +45,16 @@ Soft-ramping an exponential VCA over **3–6 ms** (decoupled from fast external 
 ### Reference topology
 
 ```text
-Toggle (DW9) -> 10k pull-up + 1k / 220n debounce -> 74HC14 (LIVE / MUTE)
-             -> TMUX1574 (GND vs VSPAN=3.31V; 220k pull-up to VSPAN when DISABLED)
+Toggle (DW9) -> 10k pull-up + 1k / 220n (to +5C!) debounce -> 74HC14 (LIVE / MUTE)
              -> [150k close || (BAS70WS + 6.8k open)] -> 100nF to GND
-             -> TLV9064 follower -> summed into SSI2164 VC
+             -> TLV9064 follower -> 100k into G=2.00 SSI2164 VC summer
 ```
 
 * **Why asymmetric RC:** Driving a `−33 mV/dB` exponential VCA with a plain symmetric RC closes ~8× faster than it opens (causing sub-bass clicks on mute-close). The `BAS70WS + 6.8 kΩ` discharge branch balances both transitions:
-  * **Close to `−20 dB`:** `3.39 ms` (`−60 dB` in `14.0 ms`) — click-free on 50 Hz bass and drones.
-  * **Open to `−20 dB`:** `1.21 ms` (`−3 dB` in `3.81 ms`) — responsive for momentary `TEMP` unmutes.
-* **Decouple from external VCA CV:** External modulation (`B:CV`) takes a separate fast `1 kΩ / 10 nF` (`16 kHz`, `~45 µs` step) leg into the log-domain `VC` summer so percussive 1 ms envelopes stay sharp.
-* **Power-up mute speed:** Use a **`220 kΩ`** (not `2.2 MΩ`) fail-safe pull-up to `VSPAN` when `TMUX1574` is disabled during startup: pulls muted channels to `−23.8 dB` by `10 ms` and `−74.4 dB` by `50 ms` while adding only `0.004 dB` live idle attenuation.
+  * **Close to `−20 dB`:** `3.22 ms` (`−60 dB` in `13.0 ms`) — click-free on 50 Hz bass and drones.
+  * **Open to `−20 dB`:** `1.18 ms` (`−3 dB` in `3.27 ms`) — responsive for momentary `TEMP` unmutes.
+* **Decouple from external VCA CV:** External modulation (`B:CV`) takes a separate fast `4.7 kΩ` pulldown + `1 kΩ / 10 nF` (`16 kHz`, `~25 µs` step) + `100 kΩ` summing leg into the `G = 2.00` `VC` summer (limiting any unpowered-module fault current to `52 µA << 10 mA` ESD rating, with no analog switch IC required).
+* **Power-up mute speed:** Tie the `220 nF` switch-debounce capacitor to **`+5C`** instead of `GND` so muted channels boot with `@MUTE = +5C` from `t = 0` (`150 kΩ × 100 nF` ramps to `−49.1 dB` at 10 ms and `−97.4 dB` at 50 ms, with `0.002 dB` live idle bias).
 * **Keep pre-VCA DC offset low:** Any DC voltage at the VCA input gets modulated into a thump when muting silence. AC-couple ahead of the VCA and minimize pre-VCA stages (one `OPA1679` before `SSI2164`).
 
 ### Alternatives compared

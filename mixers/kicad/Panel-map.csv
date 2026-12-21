@@ -1,38 +1,38 @@
 module,panel_id,symbol_refs,x_mm,y_mm,function
-B-MIX,sig1,D11 D12,32.45,13.27,Input 1 · pre-mute L/R level · green open / red muted / dark silent
+B-MIX,sig1,D9 D10,32.45,13.27,Input 1 · pre-mute L/R level · green open / red muted / dark silent
 B-MIX,in1L,J1,5.75,18,AC input 1 · L / mono
 B-MIX,in1R,J2,17.57,18,AC input 1 · R
 B-MIX,mode1,SW1,28.05,18,Channel 1 · ON / OFF / TEMP
 B-MIX,vol1,RV1,44.6,18,Channel 1 level
-B-MIX,sig2,D17 D18,32.45,29.27,Input 2 · pre-mute L/R level · green open / red muted / dark silent
+B-MIX,sig2,D13 D14,32.45,29.27,Input 2 · pre-mute L/R level · green open / red muted / dark silent
 B-MIX,in2L,J3,5.75,34,AC input 2 · L / mono
 B-MIX,in2R,J4,17.57,34,AC input 2 · R
 B-MIX,mode2,SW2,28.05,34,Channel 2 · ON / OFF / TEMP
 B-MIX,vol2,RV2,44.6,34,Channel 2 level
-B-MIX,sig3,D23 D24,32.45,45.27,Input 3 · pre-mute L/R level · green open / red muted / dark silent
+B-MIX,sig3,D17 D18,32.45,45.27,Input 3 · pre-mute L/R level · green open / red muted / dark silent
 B-MIX,in3L,J5,5.75,50,AC input 3 · L / mono
 B-MIX,in3R,J6,17.57,50,AC input 3 · R
 B-MIX,mode3,SW3,28.05,50,Channel 3 · ON / OFF / TEMP
 B-MIX,vol3,RV3,44.6,50,Channel 3 level
-B-MIX,sig4,D29 D30,32.45,61.27,Input 4 · pre-mute L/R level · green open / red muted / dark silent
+B-MIX,sig4,D21 D22,32.45,61.27,Input 4 · pre-mute L/R level · green open / red muted / dark silent
 B-MIX,in4L,J7,5.75,66,AC input 4 · L / mono
 B-MIX,in4R,J8,17.57,66,AC input 4 · R
 B-MIX,mode4,SW4,28.05,66,Channel 4 · ON / OFF / TEMP
 B-MIX,vol4,RV4,44.6,66,Channel 4 level
-B-MIX,sig5,D35 D36,32.45,77.27,Input 5 · pre-mute L/R level · green open / red muted / dark silent
+B-MIX,sig5,D25 D26,32.45,77.27,Input 5 · pre-mute L/R level · green open / red muted / dark silent
 B-MIX,in5L,J9,5.75,82,AC input 5 · L / mono
 B-MIX,in5R,J10,17.57,82,AC input 5 · R
 B-MIX,mode5,SW5,28.05,82,Channel 5 · ON / OFF / TEMP
 B-MIX,vol5,RV5,44.6,82,Channel 5 level
-B-MIX,sig6,D41 D42,32.45,93.27,Input 6 · pre-mute L/R level · green open / red muted / dark silent
+B-MIX,sig6,D29 D30,32.45,93.27,Input 6 · pre-mute L/R level · green open / red muted / dark silent
 B-MIX,in6L,J11,5.75,98,AC input 6 · L / mono
 B-MIX,in6R,J12,17.57,98,AC input 6 · R
 B-MIX,mode6,SW6,28.05,98,Channel 6 · ON / OFF / TEMP
 B-MIX,vol6,RV6,44.6,98,Channel 6 level
 B-MIX,mainL,J13,5.75,112.58,Mix output L
-B-MIX,meterL,D45 D50,11.66,108.62,"Output L / green level, red peak warning"
+B-MIX,meterL,D33 D37,11.66,108.62,"Output L / green level, red peak warning"
 B-MIX,mainR,J14,17.57,112.58,Mix output R
-B-MIX,meterR,D48 D51,23.48,108.62,"Output R / green level, red peak warning"
+B-MIX,meterR,D36 D38,23.48,108.62,"Output R / green level, red peak warning"
 B-MIX,hpjack,J15,30.35,112.58,Headphones · 3.5 mm stereo TRS
 B-MIX,phones,RV7,44.6,112.58,Headphone volume
 B-SEND,aux1A,RV1,12.6,18,Channel 1 → send A

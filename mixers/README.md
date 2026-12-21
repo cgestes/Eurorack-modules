@@ -1,6 +1,6 @@
-# B:MIX A2.3.3 · Linked stereo mixers
+# B:MIX A2.4 · Linked stereo mixers
 
-[All 36 schematic sheets (PDF)](kicad/B-MIX-A2-schematics.pdf) · [Earlier A2.2 schematic bundle (ZIP)](downloads/B-MIX-A2.2-KiCad.zip) · [Circuit notes and cable guide](kicad/README.md)
+[All 35 schematic sheets (PDF)](kicad/B-MIX-A2-schematics.pdf) · [Earlier A2.2 schematic bundle (ZIP)](downloads/B-MIX-A2.2-KiCad.zip) · [Circuit notes and cable guide](kicad/README.md)
 
 ![A2 mixer with the balance and VCA controller and stereo sends](panels/B-MIX-A2-rack.png)
 
@@ -8,13 +8,13 @@ A standalone six-channel stereo mixer can grow in two directions. Add a send ban
 
 | Module | Width | KiCad project | Schematic | Panel |
 |---|---:|---|---|---|
-| B:MIX · 6 stereo channels, main and phones | 10 HP | [B-MIX](kicad/B-MIX/B-MIX.kicad_pro) | [15 sheets](kicad/B-MIX/B-MIX.pdf) | [A2](panels/B-MIX-A2.svg) |
+| B:MIX · 6 stereo channels, main and phones | 10 HP | [B-MIX](kicad/B-MIX/B-MIX.kicad_pro) | [14 sheets](kicad/B-MIX/B-MIX.pdf) | [A2](panels/B-MIX-A2.svg) |
 | B:SEND · 6 × 3 stereo sends | 14 HP | [B-SEND](kicad/B-SEND/B-SEND.kicad_pro) | [11 sheets](kicad/B-SEND/B-SEND.pdf) | [Send](panels/B-SEND-14HP.svg) |
 | B:CV · balance and VCA commands | 8 HP | [B-CV](kicad/B-CV/B-CV.kicad_pro) | [10 sheets](kicad/B-CV/B-CV.pdf) | [Control](panels/B-CV-8HP.svg) |
 
-**A2.3.3 upgrades the audio path to pure OPA1679 + SSI2164 Class AB (`20 kΩ`, ~100 dB 6-channel bus SNR) + TLV9064 control + single-gang `B10k` channel pots on B:MIX, with `C0G` feedback compensation across every gain stage and a clean, simple headphone output.** Every `OPA4991` is eliminated. B:MIX channels use pure inverting `OPA1679` stages, `4.7 µF / 50 V X7R` coupling with `150 pF C0G` RF filtering, `20 kΩ` VCA scaling with `11.5 kΩ DNP` mode footprints (Class AB default), single-gang `B10k` channel pots (`1 kΩ` taper shunt) driving `TLV9064` CV summers (`~0.1 dB` typical L/R tracking including `SSI2164` matching), decoupled clickless mute slewing (`3.39 ms` close to `-20 dB`, `220 kΩ` fast startup pull-up) + fast `16 kHz` B:CV path, `4.7 kΩ` meter isolation, differential `MAIN UP` / `SUM UP` receivers with per-receiver `100 Ω` + `10 pF C0G` matching (design target `< -115 dB` crosstalk in ideal simulation), a simple AC-coupled headphone output (`4.7 µF X7R -> 10 kΩ -> Dual A10k -> OPA1688 SOIC-8 -> 22 Ω / 0.5 W -> TRS`, `-11.3 dB @ 32 Ω` / `-7.5 dB @ 250 Ω`), `470 Ω / 0.5 W` fixed unity outputs (no master level pot), and MOSFET (`SI2307CDS`/`SI2304DDS`) polarity protection + ferrite/electrolytic bulk filtering.
+**A2.4 is a lean, factorized clean-audio architecture built around pure `OPA1679` + `SSI2164` Class AB (`20 kΩ`, ~100 dB 6-channel bus SNR) + `TLV9064` control, using just 46 unique passive/semi BOM lines across all three modules.** Every `B:MIX` channel uses exactly **1× `OPA1679` quad** (two pure inverting `68 kΩ` inputs + two `20 kΩ` `SSI2164` I/V converters) and **1× `TLV9064` quad** (single-gang `B10k` level buffer, asymmetric clickless mute buffer, and two `G = 2.00` log-domain `VC` summers giving `~0.07 dB` typical L/R tracking with `SSI2164`), with half-wave `4.7 kΩ`-isolated input meters, differential `20 kΩ`/`47 kΩ` `UP` links (per-receiver `100 Ω` + `10 pF C0G`, `< −115 dB` simulated crosstalk target), a simple AC-coupled headphone stage (`Dual A10k -> OPA1688 SOIC-8 -> 22 Ω / 0.5 W -> TRS`), `470 Ω / 0.5 W` fixed unity outputs (no master level pot), and MOSFET (`SI2307CDS`/`SI2304DDS`) polarity protection + ferrite/electrolytic bulk filtering. `B:CV` uses **1× `TLV9064` quad per channel** (`6` op-amp ICs total, 0 idle sections) for `−50 dB` hard pan and `−99 dB` exponential VCA control.
 
-**Schematic ready for 4-layer prototype layout.** See [hardware preparation](PREPARATION.md) and [1:1 fit study](kicad/Checks/fit.svg). Plan roughly **~165 mA on `+12 V`** and **~100 mA on `−12 V`** idle per B:MIX, and **~50 mA on `+12 V`** per B:CV. Hardware build, physical fit, and analogue bench measurements are still pending.
+**Schematic ready for 4-layer prototype layout.** See [hardware preparation](PREPARATION.md) and [1:1 fit study](kicad/Checks/fit.svg). Plan roughly **~145 mA on `+12 V`** and **~85 mA on `−12 V`** idle per B:MIX, and **~25 mA on `+12 V`** per B:CV. Hardware build, physical fit, and analogue bench measurements are still pending.
 
 ## 12 × 12 stereo
 

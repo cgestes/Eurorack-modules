@@ -1,6 +1,6 @@
-# A2.3.3 mixer hardware preparation
+# A2.4 mixer hardware preparation
 
-**Schematic draft ready for prototype layout.** Pinouts (`OPA1688` standard SOIC-8, `TLV9064`, `SI2307CDS`/`SI2304DDS`, `LTC2909ITS8-5`), `C0G` feedback compensation (`≥ 74°` phase margin across all gain stages), coupling capacitors (`4.7 µF / 50 V X7R`), Class AB mode (`11k5 DNP`), per-receiver `100 Ω` + `10 pF C0G` link matching, and the simplified headphone output (`Dual A10k -> OPA1688 SOIC-8 -> 22 Ω / 0.5 W`) have been audited against datasheets and verified with ERC and ngspice. The active projects contain no electronics boards or fabrication release yet.
+**Lean, factorized schematic draft ready for prototype layout.** `A2.4` eliminates `TMUX1574`, `LTC2909`, `2N7002`, `BAT54WS`, the 12 side-chain input-meter inverters, and the `B-CV` knee op-amps, cutting unique passive/semi BOM lines from 69 to 46 while keeping pure `OPA1679` + `SSI2164` Class AB audio, single-gang `B10k` channel pots (`G = 2.00` `TLV9064` summers), decoupled clickless mutes + fast `B:CV`, differential links, `C0G` feedback compensation (`≥ 78°` PM), and the simple `Dual A10k -> OPA1688 SOIC-8 -> 22 Ω / 0.5 W` headphone output. The active projects contain no electronics boards or fabrication release yet.
 
 [Print the A4 fit study](kicad/Checks/fit.svg) · [Panel centres](kicad/Panel-map.csv) · [Part candidates](kicad/Parts-review.csv) · [Shared hardware and NLC findings](../hardware/README.md)
 
@@ -35,7 +35,7 @@ Meter a loose DW9 before mounting. Both outer terminals share ground in the curr
 
 ## Board planning after schematic review
 
-Use **four-layer PCBs** for the audio boards (`B:MIX` and `B:SEND`) so uninterrupted ground and rail planes keep `10 kΩ`/`47 kΩ` summing nodes, `SSI2164` current inputs, and LED/headphone returns cleanly separated. Aim for two stacked PCBs per module (four as fallback only if 10 HP density compromises quiet returns or assembly access). Plan roughly **~165 mA on +12 V** and **~100 mA on −12 V** idle per `B:MIX` (plus headphone load), and **~50 mA on +12 V** per `B:CV` (reflecting the `TLV9064` quiescent current) when sizing your case PSU.
+Use **four-layer PCBs** for the audio boards (`B:MIX` and `B:SEND`) so uninterrupted ground and rail planes keep `10 kΩ`/`47 kΩ` summing nodes, `SSI2164` current inputs, and LED/headphone returns cleanly separated. With `A2.4` down to **25 ICs on `B:MIX`** and **7 ICs on `B:CV`**, a two-board stack per module is comfortable even in 10 HP / 8 HP. Plan roughly **~145 mA on +12 V** and **~85 mA on −12 V** idle per `B:MIX` (plus headphone load), and **~25 mA on +12 V** per `B:CV` when sizing your case PSU.
 
 Keep the six A2 channel rows at 16 mm pitch and use a 110 mm maximum electronics height unless a case-specific fit check supports a different envelope. Recheck rail insertion and rear plug clearance. Review the corrected netlists, shared cable pinout, actual device pin functions and power paths before defining any stack wiring. Electrical rule checks alone cannot resolve the reported schematic issues.
 
