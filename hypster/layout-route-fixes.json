@@ -1,0 +1,40 @@
+{
+  "track_widths": [],
+  "vertices": [
+    {
+      "net": "-12V",
+      "from_mm": [
+        74.3079,
+        84.4896
+      ],
+      "to_mm": [
+        74.3579,
+        84.4896
+      ]
+    },
+    {
+      "net": "-12V",
+      "from_mm": [
+        74.3079,
+        84.325
+      ],
+      "to_mm": [
+        74.3579,
+        84.325
+      ]
+    },
+    {
+      "net": "DAMP",
+      "from_mm": [
+        75.3558,
+        69.9046
+      ],
+      "to_mm": [
+        75.3558,
+        69.85
+      ]
+    }
+  ],
+  "ses_sha256": "1cd135e6b4919053d3c3550f8bcba43074fe92f735f0999e334670cb11e613fa",
+  "reason": "Native DRC clearance corrections after router import and minimum-width finishing; preserve fixed local connections."
+}

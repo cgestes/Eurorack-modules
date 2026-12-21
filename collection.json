@@ -34,7 +34,7 @@
       "preview": "preview/index.html",
       "physical_fit_verified": false,
       "bench_audio_verified": false,
-      "layout_review_status": "bypass_placement_review_pending"
+      "layout_review_status": "layout_corrected_CAD_verified_bench_pending"
     },
     {
       "id": "triple-sloth",
@@ -50,7 +50,7 @@
       "preview": "preview/index.html",
       "physical_fit_verified": false,
       "bench_audio_verified": false,
-      "layout_review_status": "revision_recommended"
+      "layout_review_status": "layout_corrected_CAD_verified_bench_pending"
     },
     {
       "id": "bongo-fury",
@@ -65,7 +65,7 @@
       "physical_fit_verified": false,
       "bench_audio_verified": false,
       "reference_directory": "bongo-fury/reference",
-      "layout_review_status": "bypass_placement_review_pending"
+      "layout_review_status": "layout_corrected_CAD_verified_bench_pending"
     },
     {
       "id": "lets-splosh",
@@ -80,7 +80,7 @@
       "preview": "preview/index.html",
       "physical_fit_verified": false,
       "bench_audio_verified": false,
-      "layout_review_status": "bypass_placement_review_pending"
+      "layout_review_status": "layout_corrected_CAD_verified_bench_pending"
     },
     {
       "id": "choral-generator",
@@ -95,7 +95,7 @@
       "preview": "preview/index.html",
       "physical_fit_verified": false,
       "bench_audio_verified": false,
-      "layout_review_status": "revision_recommended"
+      "layout_review_status": "layout_corrected_CAD_verified_bench_pending"
     },
     {
       "id": "razors",
@@ -110,7 +110,7 @@
       "preview": "preview/index.html",
       "physical_fit_verified": false,
       "bench_audio_verified": false,
-      "layout_review_status": "bypass_placement_review_pending"
+      "layout_review_status": "layout_corrected_CAD_verified_bench_pending"
     },
     {
       "id": "valmorification",
@@ -125,11 +125,12 @@
       "preview": "preview/index.html",
       "physical_fit_verified": false,
       "bench_audio_verified": false,
-      "layout_review_status": "bypass_placement_review_pending"
+      "layout_review_status": "layout_corrected_CAD_verified_bench_pending"
     }
   ],
   "preview": "preview/index.html",
   "combined_bom": "collection-bom.csv",
   "prototype_build_pending": true,
-  "design_review": "DESIGN-REVIEW.md"
+  "design_review": "DESIGN-REVIEW.md",
+  "layout_revision": "LAYOUT-REVISION.md"
 }

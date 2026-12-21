@@ -1,0 +1,113 @@
+[
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "RV34",
+    "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J10",
+    "pad": "S"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "D113",
+    "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J114",
+    "pad": "S"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "D112",
+    "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "U2",
+    "pad": "10"
+  },
+  {
+    "action": "remove_router_stub",
+    "net": "+12V",
+    "from_mm": [
+      82.22209,
+      74.22601
+    ],
+    "to_mm": [
+      82.1981,
+      74.25
+    ]
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "RV34",
+    "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J10",
+    "pad": "S"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "D113",
+    "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J114",
+    "pad": "S"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "D112",
+    "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "U2",
+    "pad": "10"
+  },
+  {
+    "action": "reviewed_vertex",
+    "endpoints_updated": 2,
+    "net": "-12V",
+    "from_mm": [
+      74.3079,
+      84.4896
+    ],
+    "to_mm": [
+      74.3579,
+      84.4896
+    ]
+  },
+  {
+    "action": "reviewed_vertex",
+    "endpoints_updated": 2,
+    "net": "-12V",
+    "from_mm": [
+      74.3079,
+      84.325
+    ],
+    "to_mm": [
+      74.3579,
+      84.325
+    ]
+  },
+  {
+    "action": "reviewed_vertex",
+    "endpoints_updated": 2,
+    "net": "DAMP",
+    "from_mm": [
+      75.3558,
+      69.9046
+    ],
+    "to_mm": [
+      75.3558,
+      69.85
+    ]
+  }
+]

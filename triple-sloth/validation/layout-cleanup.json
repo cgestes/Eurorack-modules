@@ -1,0 +1,44 @@
+[
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J12",
+    "pad": "S"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J183",
+    "pad": "S"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J173",
+    "pad": "S"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J183",
+    "pad": "S"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J173",
+    "pad": "S"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "D23",
+    "pad": "1"
+  },
+  {
+    "action": "remove_router_stub",
+    "net": "+12V",
+    "from_mm": [
+      87.392,
+      127.788098
+    ],
+    "to_mm": [
+      87.392,
+      127.7881
+    ]
+  }
+]

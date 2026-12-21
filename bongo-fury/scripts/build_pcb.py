@@ -114,7 +114,17 @@ def main():
     text('-12V RED',20.15,8.2,.8,p.F_SilkS)
     for i,y in enumerate(POT_Y,1):text(str(i),20.15,y-4,1.2,p.F_SilkS)
     b.BuildListOfNets();b.BuildConnectivity()
+    sys.path.insert(0,str(ROOT.parent/'scripts'))
+    from layout_constraints import apply_constraints
+    if apply_constraints(b,'bongo-fury'):
+        spec=json.loads((ROOT/'layout-constraints.json').read_text())
+        for ref,(x,y,a) in spec['positions'].items():
+            if ref!='J1':manifest[ref]['pcb_placement']={'x':x,'y':y,'rotation':a,'side':'F' if ref.startswith(('RV','J')) or ref in ('D103','D203','D303') else 'B'}
     p.SaveBoard(str(OUT/'bongo-fury.kicad_pcb'),b)
+    if (ROOT/'layout-constraints.json').exists():
+        pro=OUT/'bongo-fury.kicad_pro';settings=json.loads(pro.read_text())
+        settings.setdefault('board',{}).setdefault('design_settings',{})['rules']=spec['native_design_rules']
+        pro.write_text(json.dumps(settings,indent=2)+'\n')
     assert p.ExportSpecctraDSN(b,str(OUT/'bongo-fury.dsn'))
     dsn=OUT/'bongo-fury.dsn'
     dsn.write_text(dsn.read_text().replace('(width 200)','(width 250)').replace('(clearance 50 (type smd_smd))','(clearance 200 (type smd_smd))'))

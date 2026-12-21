@@ -1,0 +1,46 @@
+{
+  "browser": "Orca embedded browser",
+  "pages": {
+    "preview/index.html": {
+      "html_sha256": "6feaa034573792f1d29ef9b7a502b65954f58bad9c9c40d6dc718bf0d108480b",
+      "desktop_viewport": [
+        1440,
+        1100
+      ],
+      "mobile_viewport": [
+        390,
+        844
+      ],
+      "all_images_loaded": true,
+      "document_horizontal_overflow": false,
+      "checked_interactions": [
+        "PCB copper",
+        "Choral Generator selection",
+        "mobile rack horizontal scrolling area"
+      ]
+    },
+    "bongo-fury/preview/index.html": {
+      "html_sha256": "e4e46668ca9356e9fe343e97cab84fc890d8391a3756a0d6a066783cc982ee03",
+      "desktop_viewport": [
+        1440,
+        1100
+      ],
+      "mobile_viewport": [
+        390,
+        844
+      ],
+      "all_images_loaded": true,
+      "document_horizontal_overflow": false,
+      "checked_interactions": [
+        "Bare panel",
+        "Show hole centres"
+      ]
+    }
+  },
+  "screenshots": [
+    "preview/browser-desktop.png",
+    "preview/browser-mobile.png",
+    "bongo-fury/preview/design-review.png"
+  ],
+  "hardware_tested": false
+}

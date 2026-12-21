@@ -10,4 +10,4 @@ Torpor uses B10k, Apathy B100k; there is no Inertia pot. Three TL074s and two TL
 
 Clean flux from high-impedance nodes carefully, especially around the 68M/100M resistors. Leakage and MLCC effective capacitance can change the very slow behaviour. Check X/Y/Z and difference outputs, both CV inputs and pot response; allow enough observation time for Inertia. No oscillation-period measurements are claimed yet.
 
-The [2026-12-21 layout review](../DESIGN-REVIEW.md) recommends shortening the first summing nodes and improving bypass placement before fabrication. Native route measurements and remaining qualification work are recorded there; matching nominal values and passing DRC do not establish the slow periods on a new layout.
+The [layout correction](../LAYOUT-REVISION.md) shortens the first summing nodes to 13.3–20.6 mm and routes all nine summing nets without vias. Bypass capacitors now connect directly at the IC supply pins. Clean and dry the assembled board before measuring leakage and slow periods; capacitor selection and measured rate qualification remain outstanding. Passing CAD checks does not establish the multi-minute periods.

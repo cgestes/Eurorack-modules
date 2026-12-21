@@ -1,0 +1,95 @@
+{
+  "board_sha256": "646a7870b6572021636b46a5dc2acfb2e8578d667e023969ca8af06c21ed932b",
+  "all_local_supply_and_return_tracks_preserved": true,
+  "all_fixed_critical_tracks_preserved": true,
+  "bypass_connections": [
+    {
+      "ic": "U1",
+      "pin": "4",
+      "rail": "+12V",
+      "capacitor": "C911",
+      "supply_pad_distance_mm": 2.7281,
+      "return_via_mm": [
+        1.875,
+        36.55
+      ],
+      "native_pad_distance_mm": 2.7281,
+      "direct_same_side_connection_verified": true
+    },
+    {
+      "ic": "U1",
+      "pin": "11",
+      "rail": "-12V",
+      "capacitor": "C912",
+      "supply_pad_distance_mm": 2.7212,
+      "return_via_mm": [
+        13.725,
+        34.9
+      ],
+      "native_pad_distance_mm": 2.7212,
+      "direct_same_side_connection_verified": true
+    },
+    {
+      "ic": "U2",
+      "pin": "8",
+      "rail": "+12V",
+      "capacitor": "C913",
+      "supply_pad_distance_mm": 2.3005,
+      "return_via_mm": [
+        16.375,
+        28.205
+      ],
+      "native_pad_distance_mm": 2.3005,
+      "direct_same_side_connection_verified": true
+    },
+    {
+      "ic": "U2",
+      "pin": "4",
+      "rail": "-12V",
+      "capacitor": "C914",
+      "supply_pad_distance_mm": 1.9506,
+      "return_via_mm": [
+        6.275,
+        21.495
+      ],
+      "native_pad_distance_mm": 1.9506,
+      "direct_same_side_connection_verified": true
+    }
+  ],
+  "return_vias": [
+    {
+      "purpose": "C911 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "C912 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "C913 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "C914 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    }
+  ],
+  "critical_nets": {},
+  "analogue_performance_measured": false
+}

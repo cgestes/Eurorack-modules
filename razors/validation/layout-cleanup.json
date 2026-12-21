@@ -1,0 +1,117 @@
+[
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J1",
+    "pad": "4"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J1",
+    "pad": "6"
+  },
+  {
+    "action": "remove_router_stub",
+    "net": "+12V",
+    "from_mm": [
+      73.9325,
+      69.18
+    ],
+    "to_mm": [
+      73.325,
+      69.18
+    ]
+  },
+  {
+    "action": "move_edge_vertex",
+    "from_mm": [
+      61.2796,
+      87.0846
+    ],
+    "to_mm": [
+      61.31,
+      87.0846
+    ]
+  },
+  {
+    "action": "move_edge_vertex",
+    "from_mm": [
+      78.7759,
+      137.0628
+    ],
+    "to_mm": [
+      78.765,
+      137.0628
+    ]
+  },
+  {
+    "action": "move_edge_vertex",
+    "from_mm": [
+      78.7759,
+      69.7047
+    ],
+    "to_mm": [
+      78.765,
+      69.7047
+    ]
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "CV2_NORMAL",
+    "layer": "F.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "CV2_NORMAL",
+    "layer": "F.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "CV2_NORMAL",
+    "layer": "F.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "CV2_NORMAL",
+    "layer": "F.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "CV2_NORMAL",
+    "layer": "F.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "CV2_NORMAL",
+    "layer": "F.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "CV2_NORMAL",
+    "layer": "F.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "CV2_NORMAL",
+    "layer": "F.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "CV2_NORMAL",
+    "layer": "F.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "CV2_NORMAL",
+    "layer": "F.Cu",
+    "width_mm": 0.2
+  }
+]

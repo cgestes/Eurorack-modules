@@ -28,7 +28,7 @@ def check_panel(slug):
     assert not errors,errors
     print(slug,'panel-drc',len(errors),flush=True)
 
-def export(slug,only_panel=False):
+def export(slug,only_panel=False,only_electronics=False):
     root=ROOT/slug;v=root/'validation'
     for kind in ('erc','pcb-drc','panel-drc'):
         d=json.loads((v/(kind+'.json')).read_text())
@@ -36,9 +36,10 @@ def export(slug,only_panel=False):
     geo=json.loads((v/'panel-geometry.json').read_text())
     for k in ('copper_defects_153um','mask_defects_150um','silk_defects_150um','silk_mask_clearance_150um'):assert geo[k]==0,(slug,k)
     assert geo['mask_without_copper_area_mm2']<.001 # 1um polygon quantization at repaired edges
-    record=json.loads((v/'fabrication-files.json').read_text()) if only_panel else {}
+    record=json.loads((v/'fabrication-files.json').read_text()) if only_panel or only_electronics else {}
     for kind,file in [('electronics',root/'electronics'/(slug+'.kicad_pcb')),('panel',root/'panel'/(slug+'-panel.kicad_pcb'))]:
         if only_panel and kind!='panel':continue
+        if only_electronics and kind!='electronics':continue
         out=root/'output/fabrication'/kind;out.mkdir(parents=True,exist_ok=True)
         run('pcb','export','gerbers','-l','F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts','-o',str(out)+os.sep,file)
         run('pcb','export','drill','--excellon-separate-th','--excellon-oval-format','alternate','--generate-map','--map-format','pdf','-o',str(out)+os.sep,file)
@@ -56,10 +57,12 @@ def export(slug,only_panel=False):
     for side in ('F','B'):
         run('pcb','export','pdf','--mode-single','--black-and-white','--sketch-pads-on-fab-layers',*(['--mirror'] if side=='B' else []),'-l',side+'.Fab,'+side+'.CrtYd,Edge.Cuts','-o',root/'output/pdf'/('assembly-'+side+'.pdf'),file)
     run('pcb','export','pos','--format','csv','--units','mm','-o',root/'output'/('component-positions.csv'),file)
-    run('sch','export','pdf','-o',root/'output/pdf'/(slug+'-schematic.pdf'),root/'electronics'/(slug+'.kicad_sch'))
+    schematic_pdf='schematic.pdf' if slug=='bongo-fury' else slug+'-schematic.pdf'
+    run('sch','export','pdf','-o',root/'output/pdf'/schematic_pdf,root/'electronics'/(slug+'.kicad_sch'))
     (v/'fabrication-files.json').write_text(json.dumps(record,indent=2)+'\n');print(slug,'exports complete',flush=True)
 
 def export_panel(slug):export(slug,only_panel=True)
+def export_electronics(slug):export(slug,only_electronics=True)
 
 if __name__=='__main__':
     for slug in sys.argv[2:]:globals()[sys.argv[1]](slug)

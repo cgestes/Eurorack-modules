@@ -1,0 +1,58 @@
+[
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J201",
+    "pad": "S"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J301",
+    "pad": "S"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J102",
+    "pad": "TN"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "U11",
+    "pad": "6"
+  },
+  {
+    "action": "remove_router_stub",
+    "net": "+12V",
+    "from_mm": [
+      76.585899,
+      61.915596
+    ],
+    "to_mm": [
+      76.5859,
+      61.9156
+    ]
+  },
+  {
+    "action": "remove_router_stub",
+    "net": "+12V",
+    "from_mm": [
+      114.5588,
+      131.551494
+    ],
+    "to_mm": [
+      114.5588,
+      131.5515
+    ]
+  },
+  {
+    "action": "remove_router_stub",
+    "net": "+12V",
+    "from_mm": [
+      114.5588,
+      131.5515
+    ],
+    "to_mm": [
+      114.8221,
+      131.8148
+    ]
+  }
+]

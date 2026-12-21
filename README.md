@@ -18,14 +18,14 @@ Seven NLC-based **A0 engineering prototypes**, with our own native KiCad electro
 
 **66 HP total, 3U, 128.5 mm panel height.** Triple Sloth is the current 8 HP version. These are new PCB/panel pairs; compatibility with original NLC boards is not claimed. The two 4 HP designs use 10 mm maximum knobs on 6 mm T18 spline pots and unshrouded power headers.
 
-Each project includes its saved source build/BOM PDFs, captured schematic, routed two-layer PCB, panel PCB, BOM, control map, schematic PDF, 1:1 fit sheet and separate electronics/panel fabrication ZIPs. The six additions also include front/rear assembly PDFs. The browser preview is self-contained and works offline; links to CAD/PDF files use the repository's relative paths.
+Each project includes its saved source build/BOM PDFs, captured schematic, routed two-layer PCB, panel PCB, BOM, control map, schematic PDF, 1:1 fit sheet and separate electronics/panel fabrication ZIPs. All seven include front/rear assembly PDFs. The browser preview is self-contained and works offline; links to CAD/PDF files use the repository's relative paths.
 
 All seven saved KiCad reports pass **ERC, PCB DRC, panel DRC and schematic parity**, with **zero unrouted items**. Independent checks cover pad nets, panel alignment and Gerber/Excellon panel exports. Source corrections and deliberate changes are recorded in each module's circuit review, including Valmorification's 100k rise/fall normal-bias resistors per the source PCB/BOM.
 
-**[Design review — 2026-12-21](DESIGN-REVIEW.md):** no definite core-circuit transcription error found; the two 4 HP mounting-slot errors are fixed. Electronics placement still needs revision, especially Choral Generator's clocks/bypassing and Triple Sloth's high-impedance nodes. Bypass capacitors need a pin-specific placement pass across the collection. CAD checks do not qualify analogue behaviour.
+**[Design review — 2026-12-21](DESIGN-REVIEW.md):** no definite core-circuit transcription error found; the two 4 HP mounting-slot errors are fixed. The [layout correction](LAYOUT-REVISION.md) places bypasses at their actual supply pins on all seven boards, shortens Choral's timing/clock routes and removes vias from Sloth's nine summing nodes. Regenerated electronics exports match the revised native boards. CAD checks do not qualify analogue behaviour.
 
 **Physical fit, current consumption, power-up and audio remain untested.** The ZIPs are prototype exports, not a released production design. No boards have been ordered. Print the fit sheets and dry-fit the exact controls and spacers before ordering or soldering a batch.
 
-Circuit credits: Andrew Fitch / Nonlinearcircuits; Hypster by Ian Fritz. Independent MODUL.ARCORE layouts and artwork, based on the user's Blanks de dingue branding. The original five electronics layouts are retained; their panels and fabrication exports now include the NLC front credit.
+Circuit credits: Andrew Fitch / Nonlinearcircuits; Hypster by Ian Fritz. Independent MODUL.ARCORE layouts and artwork, based on the user's Blanks de dingue branding. Every panel retains the NLC front credit and its original HP width.
 
 [Collection scope and sources](COLLECTION.md) · [Reference download records](reference-index.json) · [Machine-readable collection](collection.json) · [Generator instructions](BUILD.md)

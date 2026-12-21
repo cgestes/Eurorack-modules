@@ -92,7 +92,7 @@ def collection():
     out=ROOT/'preview';out.mkdir(exist_ok=True);data=[];ims=[]
     for slug in SLUGS:
         root=ROOT/slug
-        if slug=='bongo-fury':d={'slug':slug,'name':'BONGO FURY','hp':8,'width':40.3,'credit':'Andrew Fitch / Nonlinearcircuits','notes':['Existing Bongo Fury A0 design retained.']}
+        if slug=='bongo-fury':d={'slug':slug,'name':'BONGO FURY','hp':8,'width':40.3,'credit':'Andrew Fitch / Nonlinearcircuits','notes':['Bongo Fury A0 with revised local bypass placement and routing.']}
         else:d=json.loads((root/'design.json').read_text());bom(d);fit(d)
         check=json.loads((root/'validation/board-checks.json').read_text())
         for kind in ('erc','pcb-drc','panel-drc'):

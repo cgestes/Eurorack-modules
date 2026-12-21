@@ -6,7 +6,7 @@ The BOM says four regen switches, but its circuit drawing and panel have three. 
 
 The CD40106 bank preserves the source's cascaded/parallel clock-driver topology. **Five 22R series resistors per channel** isolate the parallel driver outputs before they join CLK1/CLK2; these fifteen resistors are an explicit addition. Same-input CMOS drivers can be paralleled as in the source; these resistors are our circuit choice, not a required correction to NLC. Check clock levels, transitions and clock feedthrough on hardware; the change is not bench validated.
 
-The [2026-12-21 layout review](../DESIGN-REVIEW.md) recommends revision before fabrication: the 47p timing nodes and clock routes are long, and some BBD/CMOS bypass capacitors are far from their supply pins. The NLC operating range also extends beyond the V3207 datasheet's recommended clock range. ERC/DRC passing does not close these issues.
+The [layout correction](../LAYOUT-REVISION.md) groups the clock drivers with their BBDs, shortens the three 47p timing nets to 2.1–2.8 mm without vias, and gives each IC direct local bypass connections. Clock levels, feedthrough and stability still need bench measurements. The inherited NLC operating range extends beyond the V3207 datasheet's recommended clock range; passing ERC/DRC does not qualify that wider range.
 
 Decoupling is redistributed: seven total 10uF capacitors and 29 × 100nF, versus eight of each in the source BOM. The V3207 pinout is 1 GND, 2 CP1, 3 audio in, 4 VGG, 5 +5V, 6 CP2, 7/8 audio outputs. The MMBFJ309LT1G footprint is 1 drain, 2 source, 3 gate. Verify alternate BBD/FET parts against their own datasheets before substitution.
 

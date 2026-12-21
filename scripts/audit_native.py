@@ -7,6 +7,7 @@ from pathlib import Path
 from collections import defaultdict
 import json
 import math
+import sys
 import xml.etree.ElementTree as ET
 import pcbnew as p
 
@@ -32,9 +33,10 @@ def overlap(a, b):
     return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
 
 
-def audit(slug):
+def audit(slug, staged=False):
     root = ROOT / slug
-    b = p.LoadBoard(str(root / 'electronics' / (slug + '.kicad_pcb')))
+    board_root = ROOT / 'tmp/layout-revision/work' / slug if staged else root
+    b = p.LoadBoard(str(board_root / 'electronics' / (slug + '.kicad_pcb')))
     fps = {f.GetReference(): f for f in b.GetFootprints()}
     xml = ET.parse(ROOT / 'validation/design-review' / slug / 'schematic.net').getroot()
     components = {c.attrib['ref']: c for c in xml.findall('./components/comp')}
@@ -162,14 +164,15 @@ def audit(slug):
               'opposite_side_lead_courtyard_intersections': collisions,
               'routed_net_geometry': dict(sorted(nets.items())),
               'physical_fit_verified': False, 'analogue_function_verified': False}
-    out = ROOT / 'validation/design-review' / slug / 'native-audit.json'
+    out = (ROOT / 'tmp/layout-revision' / (slug + '-native-audit.json') if staged
+           else ROOT / 'validation/design-review' / slug / 'native-audit.json')
     out.write_text(json.dumps(report, indent=2) + '\n')
     print(slug, 'net/value/footprint mismatches:', len(mismatches), 'protected:', power_ok,
           'cross-side intersections:', len(collisions),
           'largest bypass pad distances:', bypass and report['decoupling_placement'][:2], flush=True)
-    assert not mismatches and power_ok, slug
+    assert not mismatches and power_ok and not collisions, slug
 
 
 if __name__ == '__main__':
-    for slug in SLUGS:
-        audit(slug)
+    for slug in [s for s in sys.argv[1:] if s != '--staged'] or SLUGS:
+        audit(slug, '--staged' in sys.argv)

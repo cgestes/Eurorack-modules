@@ -38,7 +38,7 @@ Use the current **8 HP** module with Torpor, Apathy and Inertia. The current gui
 
 ### Bongo Fury
 
-The existing **8 HP A0** design is the first collection member. Its four-sheet schematic, routed main PCB, panel, BOM, fit sheet, fabrication exports and browser preview are in [bongo-fury/](bongo-fury/README.md). Its saved ERC/DRC reports pass; physical assembly and audio are still untested. Its electronics are retained; its panel now includes the NLC front credit.
+The existing **8 HP A0** design is the first collection member. Its four-sheet schematic, routed main PCB, panel, BOM, fit sheet, fabrication exports and browser preview are in [bongo-fury/](bongo-fury/README.md). Its saved ERC/DRC reports pass; physical assembly and audio are still untested. Its schematic is retained; the [layout correction](LAYOUT-REVISION.md) improves local bypassing, and its panel includes the NLC front credit.
 
 ### Let's Splosh
 

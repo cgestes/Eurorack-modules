@@ -1,0 +1,53 @@
+{
+  "board_sha256": "483dc02e4c8f0049cf4ce7433ba0a86f8855ea742a9c63d38272379a0365b93d",
+  "all_local_supply_and_return_tracks_preserved": true,
+  "all_fixed_critical_tracks_preserved": true,
+  "bypass_connections": [
+    {
+      "ic": "U1",
+      "pin": "4",
+      "rail": "+12V",
+      "capacitor": "C911",
+      "supply_pad_distance_mm": 2.7281,
+      "return_via_mm": [
+        1.875,
+        66.55
+      ],
+      "native_pad_distance_mm": 2.7281,
+      "direct_same_side_connection_verified": true
+    },
+    {
+      "ic": "U1",
+      "pin": "11",
+      "rail": "-12V",
+      "capacitor": "C912",
+      "supply_pad_distance_mm": 2.7212,
+      "return_via_mm": [
+        13.725,
+        64.9
+      ],
+      "native_pad_distance_mm": 2.7212,
+      "direct_same_side_connection_verified": true
+    }
+  ],
+  "return_vias": [
+    {
+      "purpose": "C911 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "C912 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    }
+  ],
+  "critical_nets": {},
+  "analogue_performance_measured": false
+}

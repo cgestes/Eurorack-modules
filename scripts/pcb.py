@@ -6,6 +6,7 @@ The deterministic placer keeps rear courtyards clear of control solder pads.
 from pathlib import Path
 import json, math, sys, shutil, xml.etree.ElementTree as ET
 import pcbnew as p
+from layout_constraints import apply_constraints
 
 ROOT=Path(__file__).resolve().parents[1]
 SHARE=Path('/Applications/KiCad/KiCad.app/Contents/SharedSupport')
@@ -30,6 +31,8 @@ def rules(slug):
     # pcbnew's standalone board writer otherwise emits its default project rules.
     file=ROOT/slug/'electronics'/(slug+'.kicad_pro');d=json.loads(file.read_text())
     d.setdefault('board',{}).setdefault('design_settings',{}).setdefault('rules',{}).update({'min_clearance':.2,'min_track_width':.2,'min_copper_edge_clearance':.3,'min_hole_clearance':.25,'min_via_diameter':.6,'min_through_hole_diameter':.3,'min_silk_clearance':.15,'min_text_thickness':.15})
+    constraints=ROOT/slug/'layout-constraints.json'
+    if constraints.exists():d['board']['design_settings']['rules'].update(json.loads(constraints.read_text())['native_design_rules'])
     file.write_text(json.dumps(d,indent=2)+'\n')
 
 def customs(out):
@@ -152,7 +155,11 @@ def place(slug):
     text((d['name'][:3] if d['hp']==4 else d['name'])+' / A0',d['width']/2,8 if d['hp']==4 else 118.6,.8,p.F_SilkS)
     pin=next(a for a in h.Pads() if a.GetNumber()=='1');px,py=xy(pin.GetPosition())
     text('-12' if d['hp']==4 else '-12V RED',px,15.7 if d['hp']==4 else 8.0,.8,p.F_SilkS)
-    b.BuildListOfNets();b.BuildConnectivity();file=out/(slug+'.kicad_pcb');p.SaveBoard(str(file),b)
+    b.BuildListOfNets();b.BuildConnectivity()
+    if apply_constraints(b,slug):
+        positions=json.loads((root/'layout-constraints.json').read_text())['positions']
+        placements={ref:{'x':q[0],'y':q[1],'rotation':q[2],'side':'F' if ref in ctrl else 'B'} for ref,q in positions.items()}
+    file=out/(slug+'.kicad_pcb');p.SaveBoard(str(file),b)
     file.write_text(file.read_text().replace('(layers "*.Cu")','(layers "*.Cu" "*.Mask")'))
     assert p.ExportSpecctraDSN(b,str(file.with_suffix('.dsn')))
     ds=file.with_suffix('.dsn');ds.write_text(ds.read_text().replace('(width 200)','(width 250)').replace('(clearance 50 (type smd_smd))','(clearance 200 (type smd_smd))'))
@@ -186,6 +193,18 @@ def finalize(slug):
             if field.GetName()=='Description':field.SetText(spec['parts'][f.GetReference()].get('description',''))
     for item in b.GetDrawings():
         if isinstance(item,p.PCB_TEXT) and item.GetTextSize().y<p.FromMM(.8):item.SetTextSize(v(.8,.8))
+    constraints=root/'layout-constraints.json'
+    if constraints.exists():
+        # Revised layouts use explicit fixed routes and separate DRC-driven
+        # cleanup. Do not apply coordinate edits from the original A0 router.
+        minimum=json.loads(constraints.read_text())['native_design_rules']['min_track_width']
+        for track in b.GetTracks():
+            if not isinstance(track,p.PCB_VIA) and track.GetWidth()<p.FromMM(minimum):
+                assert not track.IsLocked(),'Review an undersized fixed track'
+                track.SetWidth(p.FromMM(minimum));changed+=1
+        p.SaveBoard(str(file),b);rules(slug)
+        print(slug,'widened',changed,'router neck segments; run native DRC and cleanup_layout next')
+        return
     for t in b.GetTracks():
         if not isinstance(t,p.PCB_VIA) and t.GetWidth()<p.FromMM(.2):t.SetWidth(p.FromMM(.2));changed+=1
     # Fully routed pads do not need an additional isolated zone island.
@@ -206,7 +225,7 @@ def finalize(slug):
             xx,yy=xy(getter());nx=min(max(xx,x+radius+.31),x+w-radius-.31);ny=min(max(yy,y+radius+.31),y+h-radius-.31)
             if abs(nx-xx)>1e-6 or abs(ny-yy)>1e-6:setter(pos(nx,ny));edge_moves+=1
     corrections=root/'routing-adjustments.json'
-    if corrections.exists():
+    if corrections.exists() and not (root/'layout-constraints.json').exists():
         adjustments=json.loads(corrections.read_text())
         for change in adjustments.get('vertices',[]):
             old=tuple(change['from']);new=change['to']
