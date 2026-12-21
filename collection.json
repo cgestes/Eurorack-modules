@@ -1,7 +1,7 @@
 {
   "collection": "MODUL.ARCORE / NLC designs",
   "scope_date": "2026-12-21",
-  "total_hp": 66,
+  "total_hp": 110,
   "constraints": {
     "preserve_source_hp_width": true,
     "panel_height_mm": 128.5,
@@ -126,11 +126,57 @@
       "physical_fit_verified": false,
       "bench_audio_verified": false,
       "layout_review_status": "layout_corrected_CAD_verified_bench_pending"
+    },
+    {
+      "id": "beat-freqs",
+      "name": "Beat Freqs",
+      "width_hp": 8,
+      "source_url": "https://www.nonlinearcircuits.com/modules/p/beatfreqs",
+      "status": "A0_engineering_prototype",
+      "implementation_exists": true,
+      "reference_directory": "beat-freqs/reference",
+      "electronics_project": "beat-freqs/electronics/beat-freqs.kicad_pro",
+      "panel_board": "beat-freqs/panel/beat-freqs-panel.kicad_pcb",
+      "preview": "preview/index.html",
+      "physical_fit_verified": false,
+      "bench_audio_verified": false,
+      "layout_review_status": "layout_corrected_CAD_verified_bench_pending"
+    },
+    {
+      "id": "bindubba",
+      "name": "Bindubba",
+      "width_hp": 28,
+      "source_url": "https://www.nonlinearcircuits.com/modules/p/bindubba",
+      "status": "A0_engineering_prototype",
+      "implementation_exists": true,
+      "reference_directory": "bindubba/reference",
+      "electronics_project": "bindubba/electronics/bindubba.kicad_pro",
+      "panel_board": "bindubba/panel/bindubba-panel.kicad_pcb",
+      "preview": "preview/index.html",
+      "physical_fit_verified": false,
+      "bench_audio_verified": false,
+      "layout_review_status": "layout_corrected_CAD_verified_bench_pending"
+    },
+    {
+      "id": "divide-and-conquer",
+      "name": "Divide & Conquer",
+      "width_hp": 8,
+      "source_url": "https://www.nonlinearcircuits.com/modules/p/divide-and-conquer",
+      "status": "A0_engineering_prototype",
+      "implementation_exists": true,
+      "reference_directory": "divide-and-conquer/reference",
+      "electronics_project": "divide-and-conquer/electronics/divide-and-conquer.kicad_pro",
+      "panel_board": "divide-and-conquer/panel/divide-and-conquer-panel.kicad_pcb",
+      "preview": "preview/index.html",
+      "physical_fit_verified": false,
+      "bench_audio_verified": false,
+      "layout_review_status": "layout_corrected_CAD_verified_bench_pending"
     }
   ],
   "preview": "preview/index.html",
   "combined_bom": "collection-bom.csv",
   "prototype_build_pending": true,
   "design_review": "DESIGN-REVIEW.md",
-  "layout_revision": "LAYOUT-REVISION.md"
+  "layout_revision": "LAYOUT-REVISION.md",
+  "rhythm_additions_review": "RHYTHM-ADDITIONS.md"
 }

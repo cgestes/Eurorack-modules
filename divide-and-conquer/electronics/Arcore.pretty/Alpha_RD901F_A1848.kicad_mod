@@ -1,0 +1,187 @@
+(footprint "Alpha_RD901F_A1848"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Alpha RD901F-40-15R1-B100K-00D / Tayda A-1848 drawing SLH-21-433. Origin = shaft. Pin 1 CCW, 3 CW.")
+	(property "Reference" "REF**"
+		(at 0 -6.8 0)
+		(layer "F.SilkS")
+		(uuid "87dbdbdb-62ff-4254-8365-febb9fc4d8a4")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Alpha_RD901F_A1848"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "49a70270-07d8-462a-85da-5936a5e1106b")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e2e0fca4-c2c8-466f-8b2a-7d0fbd79b6b6")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9787d7ed-fcb4-49da-978b-89bd4ed66e10")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -6.3 -5.1)
+		(end 6.3 -5.1)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "a8b3ceaa-b0b7-4b7d-a250-77bdbda9984e")
+	)
+	(fp_line
+		(start -6.3 8.7)
+		(end -6.3 -5.1)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "7a8353e1-13d7-41d1-b3fd-3754451d2822")
+	)
+	(fp_line
+		(start 6.3 -5.1)
+		(end 6.3 8.7)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "643485af-5ab5-47bb-83c7-ebc27606b543")
+	)
+	(fp_line
+		(start 6.3 8.7)
+		(end -6.3 8.7)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "b68d4699-91c8-438f-895a-d69fd62ddda7")
+	)
+	(fp_line
+		(start -4.75 -4.85)
+		(end 4.75 -4.85)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "62c41ca8-47f7-498d-a18a-21b45d254d84")
+	)
+	(fp_line
+		(start -4.75 6.5)
+		(end -4.75 -4.85)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "31b1a68c-6551-4fa6-bc69-f70e5eef79e0")
+	)
+	(fp_line
+		(start 4.75 -4.85)
+		(end 4.75 6.5)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "e0e148e4-4ca9-46b6-8c88-1437444ac6eb")
+	)
+	(fp_line
+		(start 4.75 6.5)
+		(end -4.75 6.5)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "77298b28-ca63-4bf5-86d1-5fee3c786e27")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "8265e3f2-c357-4514-b65a-83ec2762775a")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "" thru_hole oval
+		(at -5.7 0)
+		(size 2.5 1.8)
+		(drill oval 1.8 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "3ca7e9fb-ac2b-4e0f-a6cd-2c6495f9d6e7")
+	)
+	(pad "" thru_hole oval
+		(at 5.7 0)
+		(size 2.5 1.8)
+		(drill oval 1.8 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "e3376a62-0c7b-4791-b1f0-3d8157eb95c5")
+	)
+	(pad "1" thru_hole circle
+		(at -2.5 7.5)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "3c579fa0-2b9a-4995-b02e-1b9e89e66c05")
+	)
+	(pad "2" thru_hole circle
+		(at 0 7.5)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "8ca4e7ea-7bd9-48a9-8f83-edd99f739aac")
+	)
+	(pad "3" thru_hole circle
+		(at 2.5 7.5)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "41d8c86e-f79f-4990-8d5c-2b5a58bc16c1")
+	)
+	(embedded_fonts no)
+)

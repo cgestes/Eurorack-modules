@@ -1,0 +1,13 @@
+# DIVIDE & CONQUER / MODUL.ARCORE
+
+**8 HP A0 engineering prototype**, based on Andrew Fitch / NLC. Binary /2 through /256 and three independent odd-divider sections provide /1.5, /3, /2.5, /5, /3.5 and /7. The main clock normals to the three other inputs.
+
+[KiCad electronics](electronics/divide-and-conquer.kicad_pro) · [Panel PCB](panel/divide-and-conquer-panel.kicad_pcb) · [Collection preview](../preview/index.html) · [BOM](bom.csv) · [Control map](control-map.csv) · [Circuit review](circuit-review.md)
+
+The paired panel is 40.3 × 128.5 mm, 1.6 mm FR-4, black mask / ENIG gold / white DIN, with **NLC** front credit. All eighteen jacks and eight LEDs retain their functions. Keyed header, series protection on both rails, local bypasses and rear −12V mark.
+
+The version 4 BOM/PCB resolves older drawing discrepancies: two TL072s and 1k/1k output pairs. Our XOR is **CD4070BPWR TSSOP-14**; the counter and flip-flops use narrow SOIC. Connected schematic sheets make the three odd-divider feedback paths reviewable.
+
+[Schematic PDF](output/pdf/divide-and-conquer-schematic.pdf) · [A4 1:1 fit sheet](output/pdf/panel-fit-check.pdf) · [Front assembly](output/pdf/assembly-F.pdf) · [Rear assembly](output/pdf/assembly-B.pdf) · [Prototype fabrication files](output/fabrication/)
+
+CAD and ideal logic checks are recorded in [the addition review](../RHYTHM-ADDITIONS.md). Real clock limits, duty cycles, startup phase, output levels, fit and power-up remain untested. Print the fit sheet and dry-fit the exact controls and cable plugs before a batch build.

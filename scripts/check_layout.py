@@ -28,6 +28,7 @@ def check(slug,staged=False):
     board_path=(ROOT/'tmp/layout-revision/work'/slug if staged else root)/'electronics'/(slug+'.kicad_pcb')
     b=p.LoadBoard(str(board_path));fps={f.GetReference():f for f in b.GetFootprints()}
     spec=json.loads((root/'layout-constraints.json').read_text())
+    design=json.loads((root/'design.json').read_text()) if (root/'design.json').exists() else {'parts':{}}
     tracks={};vias={};net_stats={}
     for t in b.GetTracks():
         net=t.GetNetname();stats=net_stats.setdefault(net,{'length_mm':0.,'vias':0})
@@ -62,6 +63,8 @@ def check(slug,staged=False):
     assert all(r['via_present'] and 'F.Cu' in r['filled_ground_layers'] for r in returns),(slug,'return via lacks front ground fill',returns)
     measurements=[]
     for item in spec['bypass_connections']:
+        power_pin=design['parts'].get(item['ic'],{}).get('supply_pins',{}).get(item['rail'])
+        assert power_pin is None or power_pin==item['pin'],(slug,item,'bypass targets a tied logic input instead of the supply pin')
         icpad=next(a for a in fps[item['ic']].Pads() if a.GetNumber()==item['pin'])
         cappad=next(a for a in fps[item['capacitor']].Pads() if a.GetNetname()==item['rail'])
         length=math.dist(mm(icpad.GetPosition()),mm(cappad.GetPosition()))

@@ -23,6 +23,8 @@ def export(slug):
     if slug == 'choral-generator':
         near.update(C401='U90', C402='U90', C403='U90')
     result = {'slug': slug, 'bounds': bounds, 'controls': controls, 'near': near, 'parts': {}}
+    result['ground_pins']={ref:part['ground_pin'] for ref,part in parts.items() if part.get('ground_pin')}
+    result['supply_pins']={ref:part['supply_pins'] for ref,part in parts.items() if part.get('supply_pins')}
     for f in b.GetFootprints():
         ref = f.GetReference()
         x, y = xy(f.GetPosition())

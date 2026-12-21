@@ -1,0 +1,42 @@
+{
+  "ses_sha256": "93dbbfe3349caddb35cf71567138eb60645c4b9ea0d73ffa67bd5dfd4e227c8c",
+  "reason": "Keep the FIVE_A 0.20 mm pad escape clear of TSSOP pad 5. Shift the neighbouring U6 ground via 0.20 mm toward its supply pin, shortening that fixed return from 1.00 to 0.80 mm and clearing the pad escape. Native DRC and filled-ground checks are required.",
+  "vertices": [
+    {
+      "net": "FIVE_A",
+      "from_mm": [
+        74.6624,
+        115.3538
+      ],
+      "to_mm": [
+        74.6624,
+        115.4138
+      ]
+    },
+    {
+      "net": "FIVE_A",
+      "from_mm": [
+        74.5862,
+        115.3538
+      ],
+      "to_mm": [
+        74.5862,
+        115.4138
+      ]
+    }
+  ],
+  "track_widths": [],
+  "ground_returns": [
+    {
+      "purpose": "U6 ground",
+      "from_mm": [
+        75.14,
+        115.725
+      ],
+      "to_mm": [
+        75.34,
+        115.725
+      ]
+    }
+  ]
+}

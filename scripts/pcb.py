@@ -152,7 +152,7 @@ def place(slug):
     e=p.PCB_SHAPE(b);e.SetShape(p.SHAPE_T_RECT);e.SetStart(pos(bx,by));e.SetEnd(pos(bx+bw,by+bh));e.SetLayer(p.Edge_Cuts);e.SetWidth(p.FromMM(.05));b.Add(e)
     def text(t,x,y,size,layer):
         a=p.PCB_TEXT(b);a.SetText(t);a.SetPosition(pos(x,y));a.SetTextSize(v(size,size));a.SetTextThickness(p.FromMM(.15));a.SetLayer(layer);a.SetMirrored(layer==p.B_SilkS);b.Add(a)
-    text((d['name'][:3] if d['hp']==4 else d['name'])+' / A0',d['width']/2,8 if d['hp']==4 else 118.6,.8,p.F_SilkS)
+    text((d['name'][:3] if d['hp']==4 else d['name'])+' / A0',d['width']/2,8 if d['hp']==4 or slug=='bindubba' else 118.6,.8,p.F_SilkS)
     pin=next(a for a in h.Pads() if a.GetNumber()=='1');px,py=xy(pin.GetPosition())
     text('-12' if d['hp']==4 else '-12V RED',px,15.7 if d['hp']==4 else 8.0,.8,p.F_SilkS)
     b.BuildListOfNets();b.BuildConnectivity()

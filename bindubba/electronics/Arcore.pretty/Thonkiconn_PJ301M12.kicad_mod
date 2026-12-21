@@ -1,0 +1,179 @@
+(footprint "Thonkiconn_PJ301M12"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Thonk PJ301M-12 datasheet top view. T=-4.92, TN=+3.38, S=+6.48; 3mm barrel clearance NPTH. Check purchased jack variant.")
+	(property "Reference" "REF**"
+		(at 0 -6.8 0)
+		(layer "F.SilkS")
+		(uuid "1c02d392-c86c-49cb-a7e6-03c4544fdc09")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Thonkiconn_PJ301M12"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4f6b3207-27d4-4b2c-ad77-c34e8ff10e88")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "950c46b1-aca5-4164-ac05-176ae3f4c9fe")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f6195264-0808-4d7f-8faa-4db4ef86f840")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -4.75 -6.25)
+		(end 4.75 -6.25)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "644f2017-c721-43b0-9991-0dd355d34cab")
+	)
+	(fp_line
+		(start -4.75 7.6)
+		(end -4.75 -6.25)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "8c527bc8-9bd9-4a0d-b4d6-6858f0daa591")
+	)
+	(fp_line
+		(start 4.75 -6.25)
+		(end 4.75 7.6)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "ba5ed1a5-0d8e-4004-a039-ab04f2f565a3")
+	)
+	(fp_line
+		(start 4.75 7.6)
+		(end -4.75 7.6)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "67b295f8-8019-4b5d-b3c8-b35907ba4d1b")
+	)
+	(fp_line
+		(start -4.5 -6)
+		(end 4.5 -6)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "5c548205-7ce3-415f-80cd-22d7abcfcf55")
+	)
+	(fp_line
+		(start -4.5 4.5)
+		(end -4.5 -6)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "ba3bc838-ecbc-4a45-abba-f20e1c567a6d")
+	)
+	(fp_line
+		(start 4.5 -6)
+		(end 4.5 4.5)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "bf4e0813-91b6-4cf0-9f4c-b63ba0cb4624")
+	)
+	(fp_line
+		(start 4.5 4.5)
+		(end -4.5 4.5)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "6d61c0af-483d-4d62-9b07-5f374f42a229")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 -2.8 0)
+		(layer "F.Fab")
+		(uuid "8171a801-299e-4b68-81b7-2c0a9ca3ddb4")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "" np_thru_hole circle
+		(at 0 0)
+		(size 3 3)
+		(drill 3)
+		(layers "*.Cu" "*.Mask")
+		(uuid "bbb37b94-76d1-4d99-b121-0bb3f38f304a")
+	)
+	(pad "S" thru_hole oval
+		(at 0 6.48)
+		(size 2.6 1.7)
+		(drill oval 1.8 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "60d9f4c2-8bf6-4acb-9421-bbbdd7e1cb1d")
+	)
+	(pad "T" thru_hole oval
+		(at 0 -4.92)
+		(size 2.6 1.7)
+		(drill oval 1.8 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "fd27b13b-28a8-4d9d-9a81-6c18fe3261eb")
+	)
+	(pad "TN" thru_hole oval
+		(at 0 3.38)
+		(size 2.6 1.7)
+		(drill oval 1.8 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "30882729-ae18-43d1-926b-da10443c1828")
+	)
+	(embedded_fonts no)
+)

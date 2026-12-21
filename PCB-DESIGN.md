@@ -31,6 +31,8 @@ Shared requirements for all our PCB designs.
 
 **Place bypass capacitors as close as practicable to the actual IC supply pins.** Proximity to the package centre does not establish correct placement.
 
+- Identify supply pins by the device datasheet and native symbol pin type. CMOS inputs tied high, preset enables and analogue-switch common pins may share the supply net; they are **not** substitute bypass targets. Placement manifests must record the actual VDD/VCC pin number, and an independent netlist check must verify it.
+
 - Check every IC supply rail against its datasheet, including both positive and negative rails on bipolar ICs. Use the specified capacitor values, types and connections; regulator input/output capacitors also have device-specific requirements.
 - Place the IC and its bypass capacitors together before routing signals. Prefer the same PCB side and a direct, short connection between the capacitor's supply pad and the IC supply pad.
 - Inspect the complete high-frequency current loop, including the capacitor's ground connection and the IC's return path. Keep it short and compact; minimise detours and unnecessary layer changes, and avoid routing the return across gaps in the ground plane.
@@ -39,6 +41,9 @@ Shared requirements for all our PCB designs.
 - Repeat this check after automatic placement, autorouting or manual edits. ERC and DRC do not establish adequate bypass placement.
 
 ## Timing, clock and high-impedance nodes
+
+- Check the exact CMOS family and ordering suffix against supply voltage, pinout and physical package. Narrow SOIC, wide SOIC and TSSOP are not interchangeable footprints; 74HC is not a substitute for 4000B logic on a 12 V rail. Hold every unused CMOS input at a defined level.
+- For counters and dividers, verify feedback pin maps, all output ratios, edge polarity, preset/reset behaviour and jack normals. Ideal logic simulation should include initial states; real propagation delays, slow input edges and coincident clocks still require bench measurements. Keep those claims separate.
 
 - Identify sensitive nets before placement. Group timing/feedback components around their associated IC pins; minimise critical trace lengths, branches, exposed node area and vias.
 - Keep clock drivers, damping components and loads together. Review return paths and separation from audio and high-impedance inputs to limit coupling.

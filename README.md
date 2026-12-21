@@ -2,7 +2,7 @@
 
 [PCB design guidelines](PCB-DESIGN.md) define the requirements for all our designs.
 
-Seven NLC-based **A0 engineering prototypes**, with our own native KiCad electronics and matched panels. The family follows `bambam.eng.branding/blanks-de-dingue`: opaque black mask, exposed ENIG gold and white DIN lettering. Each module keeps its original HP width. All seven panels carry a visible **NLC** front credit alongside MODUL.ARCORE.
+Ten NLC-based **A0 engineering prototypes**, with our own native KiCad electronics and matched panels. The family follows `bambam.eng.branding/blanks-de-dingue`: opaque black mask, exposed ENIG gold and white DIN lettering. Each module keeps its original HP width. All ten panels carry a visible **NLC** front credit alongside MODUL.ARCORE.
 
 **[Open the collection preview](preview/index.html)** · [Panel PNG](preview/collection-panels.png) · [Combined BOM](collection-bom.csv)
 
@@ -15,12 +15,17 @@ Seven NLC-based **A0 engineering prototypes**, with our own native KiCad electro
 | [Choral Generator](choral-generator/README.md) | 18 HP | Three BBD chorus channels | [KiCad](choral-generator/electronics/choral-generator.kicad_pro) | 252 |
 | [Razors](razors/README.md) | 4 HP | Two voltage-controlled harmonic generators | [KiCad](razors/electronics/razors.kicad_pro) | 57 |
 | [Valmorification](valmorification/README.md) | 4 HP | Slope, envelope, slew and cycling function generator | [KiCad](valmorification/electronics/valmorification.kicad_pro) | 49 |
+| [Beat Freqs](beat-freqs/README.md) | 8 HP | Two-clock counter with sixteen decoded gates | [KiCad](beat-freqs/electronics/beat-freqs.kicad_pro) | 130 |
+| [Bindubba](bindubba/README.md) | 28 HP | 4×4 sequencer with two vactrol slew channels | [KiCad](bindubba/electronics/bindubba.kicad_pro) | 244 |
+| [Divide & Conquer](divide-and-conquer/README.md) | 8 HP | Binary and odd/fractional clock dividers | [KiCad](divide-and-conquer/electronics/divide-and-conquer.kicad_pro) | 121 |
 
-**66 HP total, 3U, 128.5 mm panel height.** Triple Sloth is the current 8 HP version. These are new PCB/panel pairs; compatibility with original NLC boards is not claimed. The two 4 HP designs use 10 mm maximum knobs on 6 mm T18 spline pots and unshrouded power headers.
+**110 HP total, 3U, 128.5 mm panel height.** Triple Sloth is the current 8 HP version. These are new PCB/panel pairs; compatibility with original NLC boards is not claimed. The two 4 HP designs use 10 mm maximum knobs on 6 mm T18 spline pots and unshrouded power headers.
 
-Each project includes its saved source build/BOM PDFs, captured schematic, routed two-layer PCB, panel PCB, BOM, control map, schematic PDF, 1:1 fit sheet and separate electronics/panel fabrication ZIPs. All seven include front/rear assembly PDFs. The browser preview is self-contained and works offline; links to CAD/PDF files use the repository's relative paths.
+Each project includes its saved source build/BOM PDFs, captured schematic, routed two-layer PCB, panel PCB, BOM, control map, schematic PDF, 1:1 fit sheet and separate electronics/panel fabrication ZIPs. All ten include front/rear assembly PDFs. The browser preview is self-contained and works offline; links to CAD/PDF files use the repository's relative paths.
 
-All seven saved KiCad reports pass **ERC, PCB DRC, panel DRC and schematic parity**, with **zero unrouted items**. Independent checks cover pad nets, panel alignment and Gerber/Excellon panel exports. Source corrections and deliberate changes are recorded in each module's circuit review, including Valmorification's 100k rise/fall normal-bias resistors per the source PCB/BOM.
+All ten saved KiCad reports pass **ERC, PCB DRC, panel DRC and schematic parity**, with **zero unrouted items**. Independent checks cover pad nets, panel alignment and Gerber/Excellon panel exports. Source corrections and deliberate changes are recorded in each module's circuit review, including Valmorification's 100k rise/fall normal-bias resistors per the source PCB/BOM.
+
+**[Rhythm additions](RHYTHM-ADDITIONS.md):** Beat Freqs, Bindubba and Divide & Conquer retain their source widths and NLC front credit. Native-netlist logic checks cover decoder/gate mapping, jack normals and odd-divider ratios. Exact IC packages and source BOM discrepancies are recorded per module. Bindubba's fit sheet uses **A3**, and its NSL-32 lead forming and slew range need prototype verification.
 
 **[Review follow-up — 2026-12-21](REVIEW-FOLLOWUP.md):** the initial review missed four reversed transistor types in Valmorification. Q1/Q3 are now BC857, Q2/Q4 BC847; a targeted DC simulation checks control direction. Supply routing and rear polarity markings are revised, and Hypster/Choral switch legends indicate lever direction. The [earlier layout correction](LAYOUT-REVISION.md) places bypasses at their supply pins, shortens Choral's timing/clock routes and removes vias from Sloth's nine summing nodes. Both 4 HP mounting slots are corrected. CAD checks and the limited simulation do not qualify analogue behaviour.
 

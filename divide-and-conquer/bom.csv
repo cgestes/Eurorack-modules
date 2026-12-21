@@ -1,0 +1,16 @@
+References,Quantity,Value,Footprint,Fit A0,Notes
+"R10,R20,R31,R32,R34,R35,R37,R38,R40,R41",10,100k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"C911,C912,C913,C914,C915,C916,C917,C918,C919,C920,C921",11,100n,Capacitor_SMD:C_0805_2012Metric,YES,"Nonpolar MLCC; >=25 V (50 V where specified); C0G for pF/nF timing/filter parts, X7R for uF. Check effective capacitance under bias."
+"R105,R108,R11,R114,R117,R123,R129,R135,R141,R21,R30,R33,R36,R39",14,10k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"C901,C902",2,10u 50V,Capacitor_SMD:C_0805_2012Metric,YES,"Nonpolar MLCC; >=25 V (50 V where specified); C0G for pF/nF timing/filter parts, X7R for uF. Check effective capacitance under bias."
+"R103,R104,R106,R107,R109,R110,R112,R113,R115,R116,R118,R119,R121,R122,R124,R125,R127,R128,R130,R131,R133,R134,R136,R137,R139,R140,R142,R143",28,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"D101,D102,D104,D105,D107,D109,D111,D113",8,3mm RED,LED_THT:LED_D3.0mm,YES,"3 mm diffused red; pad 1 cathode, pad 2 anode. Negative rectifier indicators have reversed polarity."
+"Q1,Q10,Q11,Q12,Q13,Q14,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9",14,BC847,Package_TO_SOT_SMD:SOT-23,YES,"BC847 (NPN) / BC857 (PNP), SOT-23: 1 B, 2 E, 3 C."
+"U4,U5,U6,U7,U8",5,CD4013BM96,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,YES,TI CD4013BM96; exact package in Footprint column. 4000B CMOS on protected +12 V; do not substitute 74HC logic. Pin 1 and package width matter.
+U3,1,CD4024BM96,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,YES,TI CD4024BM96; exact package in Footprint column. 4000B CMOS on protected +12 V; do not substitute 74HC logic. Pin 1 and package width matter.
+U9,1,CD4070BPWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,YES,TI CD4070BPWR; exact package in Footprint column. 4000B CMOS on protected +12 V; do not substitute 74HC logic. Pin 1 and package width matter.
+J1,1,EURORACK 10,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,YES,Keyed IDC 2x5 / 2.54 mm. Cable red stripe at pin 1: -12V.
+"D1,D2,D3,D4",4,LL4148,Diode_SMD:D_MiniMELF,YES,LL4148 MiniMELF; pad 1 cathode.
+"J10,J101,J102,J103,J104,J105,J106,J107,J108,J109,J11,J110,J111,J112,J113,J114,J12,J13",18,PJ301M-12,Arcore:Thonkiconn_PJ301M12,YES,Thonk PJ301M-12 exact drawing; nominal 1 mm spacer to match 10 mm pot seat height.
+"D901,D902",2,SS14,Diode_SMD:D_SMA,YES,"SS14 40 V / 1 A, SMA / DO-214AC, series reverse-polarity protection."
+"U1,U2",2,TL072,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,YES,Exact package in Footprint column; orient by pin 1.

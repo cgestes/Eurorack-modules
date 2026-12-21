@@ -55,7 +55,7 @@ def export(slug,only_panel=False,only_electronics=False):
     file=root/'electronics'/(slug+'.kicad_pcb')
     run('pcb','export','svg','--mode-single','--page-size-mode','2','-l','F.Cu,B.Cu,Edge.Cuts','-o',root/'preview/pcb-copper.svg',file)
     for side in ('F','B'):
-        run('pcb','export','pdf','--mode-single','--black-and-white','--sketch-pads-on-fab-layers',*(['--mirror'] if side=='B' else []),'-l',side+'.Fab,'+side+'.CrtYd,'+side+'.Silkscreen,Edge.Cuts','-o',root/'output/pdf'/('assembly-'+side+'.pdf'),file)
+        run('pcb','export','pdf','--mode-single','--black-and-white','--scale','0','--sketch-pads-on-fab-layers',*(['--mirror'] if side=='B' else []),'-l',side+'.Fab,'+side+'.CrtYd,'+side+'.Silkscreen,Edge.Cuts','-o',root/'output/pdf'/('assembly-'+side+'.pdf'),file)
     run('pcb','export','pos','--format','csv','--units','mm','-o',root/'output'/('component-positions.csv'),file)
     schematic_pdf='schematic.pdf' if slug=='bongo-fury' else slug+'-schematic.pdf'
     run('sch','export','pdf','-o',root/'output/pdf'/schematic_pdf,root/'electronics'/(slug+'.kicad_sch'))

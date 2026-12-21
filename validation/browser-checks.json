@@ -1,7 +1,7 @@
 {
   "checked_on": "2026-12-21",
   "page": "preview/index.html",
-  "html_sha256": "3434ccd244f05786754ddf2b74c109f683312c520a60b13c9f3bb330188deedb",
+  "html_sha256": "d959123f86e07befe5bff4ca81a9ff2d467b41f14ab9552cc40369c3e276764f",
   "browser": "Orca embedded browser",
   "desktop": {
     "viewport": [
@@ -11,7 +11,10 @@
     "body_width": 1500,
     "document_horizontal_overflow": false,
     "all_images_loaded": true,
-    "selected": "CHORAL GENERATOR",
+    "selected": "BINDUBBA",
+    "module_count": 10,
+    "badge": "110 HP \u00b7 A0 prototypes",
+    "mode": "assembled",
     "review_notice_present": true,
     "rack_scrolls_horizontally": false,
     "screenshot": "preview/browser-desktop.png"
@@ -24,17 +27,51 @@
     "body_width": 390,
     "document_horizontal_overflow": false,
     "all_images_loaded": true,
-    "selected": "CHORAL GENERATOR",
+    "selected": "BINDUBBA",
+    "module_count": 10,
+    "badge": "110 HP \u00b7 A0 prototypes",
+    "mode": "assembled",
     "review_notice_present": true,
     "rack_scrolls_horizontally": true,
     "screenshot": "preview/browser-mobile.png"
   },
   "checked_interactions": [
-    "With hardware",
-    "Bare panels",
-    "PCB copper",
-    "Valmorification selection",
-    "Choral Generator selection"
+    {
+      "name": "BEAT FREQS",
+      "mode": "assembled",
+      "imagesLoaded": true,
+      "copperVisible": false
+    },
+    {
+      "name": "DIVIDE & CONQUER",
+      "mode": "assembled",
+      "imagesLoaded": true,
+      "copperVisible": false
+    },
+    {
+      "name": "BINDUBBA",
+      "mode": "assembled",
+      "imagesLoaded": true,
+      "copperVisible": false
+    },
+    {
+      "name": "BINDUBBA",
+      "mode": "bare",
+      "imagesLoaded": true,
+      "copperVisible": false
+    },
+    {
+      "name": "BINDUBBA",
+      "mode": "copper",
+      "imagesLoaded": true,
+      "copperVisible": true
+    },
+    {
+      "name": "BINDUBBA",
+      "mode": "assembled",
+      "imagesLoaded": true,
+      "copperVisible": false
+    }
   ],
   "bongo_preview": {
     "html_sha256": "0c33e0d9e9b4ee9f26c030df4f7f49a9febede4f3c46bdfa92f08d831fc07e44",

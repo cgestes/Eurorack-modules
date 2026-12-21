@@ -92,6 +92,7 @@ class Sheet:
         for sub in children(self.symbols[lib],'symbol'):
             un=int(sub[1].split('_')[-2])
             if un not in (0,unit): continue
+            if int(sub[1].split('_')[-1])>1: continue  # Alternate De Morgan body.
             for pin in children(sub,'pin'):
                 num=child(pin,'number')[1]
                 if num not in nets: continue

@@ -1,0 +1,41 @@
+# Rhythm additions / 2026-12-21
+
+Three new NLC-based A0 engineering prototypes join the existing seven: **Beat Freqs 8 HP, Bindubba 28 HP and Divide & Conquer 8 HP**. The collection is **110 HP**. All three are native KiCad schematic / two-layer electronics / matched FR-4 panel pairs with NLC front credit and the established MODUL.ARCORE black, ENIG gold and white DIN artwork.
+
+This review covers the three additions. [REVIEW-FOLLOWUP.md](REVIEW-FOLLOWUP.md), [LAYOUT-REVISION.md](LAYOUT-REVISION.md) and [DESIGN-REVIEW.md](DESIGN-REVIEW.md) retain the history and measurements of the previous seven modules; their electronics and panel boards are unchanged by this addition.
+
+## Source choices
+
+- [Beat Freqs](beat-freqs/circuit-review.md) follows the October 2022 BEAT FREQS circuit. TSSOP-16 CD40193 and narrow SOIC-16 CD4555 packages fit the single-board arrangement. Unused preset data inputs are tied low. The RC pulse-shaping values and output divider/LED values remain as drawn.
+- [Bindubba](bindubba/circuit-review.md) preserves the asymmetric counter preset feedback, 4×4 matrix and two vactrol slew stages. Six TL072s follow the source BOM; resistor/diode counts follow the actual schematic where the BOM disagrees. NSL-32 footprints replace unspecified homemade vactrols, requiring lead forming and a measured slew-capacitor choice. Print its fit sheet on A3 at 100%.
+- [Divide & Conquer](divide-and-conquer/circuit-review.md) follows the source feedback topology, with two TL072s and 1k/1k output pairs per the version 4 BOM/PCB. Its CD4070 uses TSSOP-14. All binary and fractional/odd outputs are labelled, and the main clock normals to the three odd-section inputs.
+
+Official build/BOM and panel PDFs are saved unchanged in each module's reference directory; manufacturer logic/vactrol datasheets are in [shared references](reference/datasheets/README.md). [reference-index.json](reference-index.json) records their URLs and hashes. The generated BOMs describe **our** exact packages and quantities; the NLC BOMs cannot be substituted without checking the differences.
+
+## Validation and layout
+
+All three have **zero ERC, electronics DRC, panel DRC, unrouted and schematic-parity findings**, without exclusions or relaxed minimum rules. Independent native-netlist audits report no value, footprint or connected-pin mismatch, confirm both protected rails, and find no opposite-side through-hole lead / component-courtyard intersections. All 123 controls align with the corresponding panel holes. Exported panel artwork, drills and M3 rail slots are independently re-read and verified.
+
+| Module | Parts / sheets | Local 100n bypasses | Longest supply-pin-to-cap pad distance | Ground vias |
+| --- | ---: | ---: | ---: | ---: |
+| Beat Freqs | 130 / 9 | 6 | 2.301 mm | 11 |
+| Bindubba | 244 / 17 | 20 | 2.451 mm | 36 |
+| Divide & Conquer | 121 / 10 | 11 | 3.081 mm | 23 |
+
+Distances are pad-centre measurements on the delivered copper, not IC-body estimates. All local bypass and critical routes match the reviewed placement manifest, and each required return via reaches filled front ground. The native-board hashes in the layout/power reports and fabrication manifests identify the exact measured revision.
+
+Bindubba's analogue placement was revised after the first routed review: `CV_SUM` is now **13.412 mm**, `CV_REINV` 5.022 mm, and the two slew capacitor nodes 12.321 / 20.888 mm, all without vias. The first candidate had a 99 mm summing trace and is not delivered. X/Y clock nets measure 32.180 / 37.325 mm with 4 / 2 vias; their timing still needs a hardware check.
+
+Divide & Conquer's XOR IC was moved toward its flip-flop loads and the four feedback-clock routes fixed before general routing. They measure **27.130 / 8.913 / 20.135 / 17.620 mm**, with 0 / 0 / 0 / 2 vias respectively. A reviewed 0.20 mm move of U6's ground via toward pin 7 shortens its direct return from 1.00 to 0.80 mm and provides clearance for an adjacent TSSOP escape. The native DRC and filled-ground checks pass after that correction. Beat Freqs' two RC delay nodes measure 13.194 / 9.345 mm without vias; its two counter-clock nets measure 7.429 / 7.485 mm with 0 / 2 vias.
+
+Main 0.50 mm rail routing totals 448.389 mm (Beat), 734.867 mm (Bindubba) and 349.789 mm (Divide & Conquer). Fixed local supply branches use 0.30 mm. Beat has two approximately 0.40 mm escape segments, the longest 1.133 mm; Divide & Conquer has two 0.30 mm escape segments, the longest 0.569 mm. Bindubba has no unlocked supply necks below 0.50 mm. The power reports retain each segment's coordinates and width; these measurements are not a current-capacity or noise qualification.
+
+Each supply has series polarity protection, bulk capacitance and a local 100n bypass. Logic capacitors target the actual VDD pin; tying a logic input to the same rail does not make that input a valid bypass target. The placement and independent native-netlist audits now distinguish these cases explicitly. Local supply/return tracks are fixed at 0.30 mm, each bypass has a ground return via, and every logic IC has an additional local VSS return via. Main supply routing uses a 0.50 mm preferred width, with measured necks recorded separately. Rear −12V markings are checked against connector bodies and actual copper-pad clearance.
+
+The functional check in [scripts/check_rhythm_logic.py](scripts/check_rhythm_logic.py) reads exported KiCad nets. It checks all captured connected pins/values, actual power pin types, Beat Freqs decoder banks over all 16 counter words, Bindubba one-of-sixteen gate mapping and preset pins, Divide & Conquer normals and binary chain, and the three odd-divider feedback networks. The ideal event model checks all **20 local initial states** across /3, /5 and /7 and both integer/fractional companion outputs. [validation/rhythm-logic.json](validation/rhythm-logic.json) records the inputs and results.
+
+The key pulse, odd-divider and vactrol-slew schematic sheets use connected wires. Remaining groups use named nets. Every redraw is checked against the native netlist so graphical changes cannot silently change connectivity.
+
+## Prototype status
+
+**No boards are built or ordered.** CAD checks and ideal logic tests do not establish physical fit, propagation-delay behaviour, analogue performance, input thresholds, output drive, current consumption or reliable power-up. Beat Freqs needs coincident-clock/pulse-width tests; Divide & Conquer needs all ratios/phase/duty cycles checked on real parts; Bindubba needs jump timing, CV tracking and actual vactrol slew measurements. Exact controls, plug bodies, nuts, spacers, vactrol leads and power cable must be dry-fitted. Fabrication ZIPs are explicitly labelled A0 PROTOTYPE.

@@ -103,8 +103,12 @@ class Circuit:
                 self.add(typ,ref,typ,{'10':'GND','9':None},'Power',2)
             elif typ=='CMOS':
                 self.add('CMOS',ref,'CD40106B',{'7':'GND','14':'+5V'},'Power',7,lib='4xxx:40106')
+            elif typ=='LOGIC':
+                # The builder supplies the exact device's power unit/pin map.
+                # These 4000B-series parts run from the protected positive rail.
+                assert '+12V' in p['pins'].values() and 'GND' in p['pins'].values(),ref
             else: continue
-            rails=('+5V',) if typ=='CMOS' else ('+12V','-12V')
+            rails=('+5V',) if typ=='CMOS' else ('+12V',) if typ=='LOGIC' else ('+12V','-12V')
             for rail in rails:
                 self.cseq+=1;rr=self.c(self.cseq,'100n',rail,'GND','Power')
                 self.parts[rr]['near']=ref
@@ -126,7 +130,13 @@ class Circuit:
                 sheetid=sch.uid(name+'-instance')
                 sheet=sch.Sheet(name,self.title+' / '+group.upper(),f'/{overview.id}/{sheetid}')
                 sheet.note(self.title+' / '+group.upper(),20,17,2)
-                if self.slug=='valmorification' and group=='Slope core':
+                connected=False
+                if self.slug in ('beat-freqs','bindubba','divide-and-conquer'):
+                    from rhythm_schematic import draw as draw_rhythm
+                    connected=draw_rhythm(sheet,self,blocks[start:start+35],group)
+                if connected:
+                    sheet.note('Connected functional core. Named ports link to other sheets; references match the BOM.',20,25,1)
+                elif self.slug=='valmorification' and group=='Slope core':
                     from valmor_schematic import draw
                     sheet.note('Connected current-steering core. Named nodes also connect to the control and output sheets.',20,25,1)
                     draw(sheet,self,blocks[start:start+35])

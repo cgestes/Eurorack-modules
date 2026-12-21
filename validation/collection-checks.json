@@ -151,5 +151,68 @@
       "bench_audio_verified": false
     },
     "native_board_sha256": "ae627d4620f7e00f9e470f1f37365c2276ee74de180e6188a1be45b31f7ff5a1"
+  },
+  "beat-freqs": {
+    "reports": {
+      "erc": 0,
+      "pcb-drc": 0,
+      "panel-drc": 0
+    },
+    "fabrication_hashes_match": true,
+    "front_panel_credit": "NLC",
+    "board_checks": {
+      "components": 130,
+      "controls_aligned_to_panel": 34,
+      "all_pad_nets_match_captured_schematic": true,
+      "solder_mask_opened_through_hole_pads": 114,
+      "track_and_via_items": 1433,
+      "vias": 146,
+      "ground_zones": 2,
+      "physical_fit_verified": false,
+      "bench_audio_verified": false
+    },
+    "native_board_sha256": "865d29871032eda5f9b2e2e6251f90a3b706febd36fbee90cfa5f3ebf91c8d82"
+  },
+  "bindubba": {
+    "reports": {
+      "erc": 0,
+      "pcb-drc": 0,
+      "panel-drc": 0
+    },
+    "fabrication_hashes_match": true,
+    "front_panel_credit": "NLC",
+    "board_checks": {
+      "components": 244,
+      "controls_aligned_to_panel": 63,
+      "all_pad_nets_match_captured_schematic": true,
+      "solder_mask_opened_through_hole_pads": 256,
+      "track_and_via_items": 3072,
+      "vias": 342,
+      "ground_zones": 2,
+      "physical_fit_verified": false,
+      "bench_audio_verified": false
+    },
+    "native_board_sha256": "eae0fdb25a6a63976c5144592d185cef99e93f3c71ddc82e09a905b5aaeacabe"
+  },
+  "divide-and-conquer": {
+    "reports": {
+      "erc": 0,
+      "pcb-drc": 0,
+      "panel-drc": 0
+    },
+    "fabrication_hashes_match": true,
+    "front_panel_credit": "NLC",
+    "board_checks": {
+      "components": 121,
+      "controls_aligned_to_panel": 26,
+      "all_pad_nets_match_captured_schematic": true,
+      "solder_mask_opened_through_hole_pads": 98,
+      "track_and_via_items": 1441,
+      "vias": 166,
+      "ground_zones": 2,
+      "physical_fit_verified": false,
+      "bench_audio_verified": false
+    },
+    "native_board_sha256": "933afefc2dd6279f4602636ceaca100db4998b621edf8b8cc389356bcf8551f3"
   }
 }

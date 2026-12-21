@@ -1,0 +1,11 @@
+{
+  "tool": "Freerouting 2.6.0",
+  "dsn_sha256": "ce04ce44fb052816a197640a3d56597bb84f7ffe60bec415875b0548260af547",
+  "ses_sha256": "befc68e03924f8c704314b2c593cfdafd10d024e9b241d0f933cc10f9e3e36bc",
+  "maximum_routing_passes": 80,
+  "optimizer_enabled": false,
+  "optimizer_threads": 2,
+  "preferred_signal_width_mm": 0.25,
+  "preferred_supply_width_mm": 0.5,
+  "kicad_finishing_and_final_native_drc_required": true
+}

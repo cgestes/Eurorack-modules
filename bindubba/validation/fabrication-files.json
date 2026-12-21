@@ -1,0 +1,32 @@
+{
+  "electronics": {
+    "board_sha256": "eae0fdb25a6a63976c5144592d185cef99e93f3c71ddc82e09a905b5aaeacabe",
+    "zip_sha256": "971932a97d2a3717f0ad219172bf784dab230699959dc2debd313ed27ed9243e",
+    "files": {
+      "bindubba-F_Mask.gts": "a47cfe444ac79dbc39155c796f8b2f0467fbd0b337a22c26588c184229096287",
+      "bindubba-Edge_Cuts.gm1": "3bb39f6a2b59b0247a5f13c942f78333f320e1a63c57e536261c8e2717f29f22",
+      "bindubba-PTH.drl": "df4d6a37d12775686f6f355f7a602665bb3c4d1caf0d00ca5bbaba4d3e9cf5e3",
+      "bindubba-B_Silkscreen.gbo": "61d26d2505cdebd279cb0051eb8a52adee1a8af4d864672fb0bd07d574384121",
+      "bindubba-B_Cu.gbl": "0a7c8d2f790de27ff9af962b9236739221df56102fae60424ea9aef80caef04e",
+      "bindubba-B_Mask.gbs": "9c933e970464b2a1dffdb1f129ee912a3e986f98d1ea6fb5209725f641113d85",
+      "bindubba-F_Silkscreen.gto": "d09bceade9fd3029a3d08a41232c2e7afb0c6bb5fb48a303899117130f671caf",
+      "bindubba-F_Cu.gtl": "39e7a25bcd61ecea2abba293f2e4661952deeec87dcd74624d208de16571b766",
+      "bindubba-NPTH.drl": "c9b1e907edf4dc5d9c77eb44f5b6a1ec8bb947e893c910452ca1c8b16bad7130"
+    }
+  },
+  "panel": {
+    "board_sha256": "7c48e8309f21072c55b71788856f75ed9e6b3ad5ab72dd2dfc8af963a36c1007",
+    "zip_sha256": "feaa96683c5ee36da11693ca3cd2c2220208108d5cf19820fac941ae1e8e994b",
+    "files": {
+      "bindubba-panel-B_Mask.gbs": "8b458cc6d1c685a1406f3d037842475adafc3361a7dbd514c49ad4de5cd99827",
+      "bindubba-panel-F_Silkscreen.gto": "5eae52b8a10821f8117d2e591797cd96cc9c607dd923be1adb34d89f0d2d3f6a",
+      "bindubba-panel-B_Silkscreen.gbo": "caae689ac34720c9d301dddbc1208e109cf166242b760f1ea5222e472acbd88a",
+      "bindubba-panel-F_Mask.gts": "8b6a5b6f9603c46386dec921364ac372b0b8541b04f3bc4eb3cbb2f06cc2a061",
+      "bindubba-panel-PTH.drl": "40039f32029b79f75b5ab55a3518e1fc36a7c95c76dec8331c4eb0ca91941f6e",
+      "bindubba-panel-Edge_Cuts.gm1": "8192e3ebde651838894bcfabae3ba4c578ca56f6d30c0b5b0166aa63a2b2e52f",
+      "bindubba-panel-B_Cu.gbl": "3db0600a93f9607ea7d478559ee949626cfdc9bc4993a365083bbaa1d7dfc267",
+      "bindubba-panel-NPTH.drl": "c23b71d540f870f7ac9eb23dc5e5ab30dce7242cd13decc4373edb0c416a861e",
+      "bindubba-panel-F_Cu.gtl": "19438d441ace9f2a3e4b0e50566125dd2f427b6ba10e204795de8ad3de3ce5f5"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "board_sha256": "933afefc2dd6279f4602636ceaca100db4998b621edf8b8cc389356bcf8551f3",
+  "preferred_power_width_mm": 0.5,
+  "power_length_mm_by_width": {
+    "0.3": 26.332,
+    "0.5": 349.789
+  },
+  "unlocked_narrow_segments": [
+    {
+      "net": "+12V",
+      "layer": "B.Cu",
+      "width_mm": 0.3,
+      "length_mm": 0.5685,
+      "from_mm": [
+        62.1376,
+        104.1
+      ],
+      "to_mm": [
+        62.5396,
+        103.698
+      ]
+    },
+    {
+      "net": "+12V",
+      "layer": "B.Cu",
+      "width_mm": 0.3,
+      "length_mm": 0.4594,
+      "from_mm": [
+        61.6782,
+        104.1
+      ],
+      "to_mm": [
+        62.1376,
+        104.1
+      ]
+    }
+  ],
+  "ground_via_count": 23,
+  "rear_minus12_label_visible_in_native_geometry": {
+    "text": "-12V",
+    "pin": "1",
+    "at_mm": [
+      85.73,
+      60.519999
+    ],
+    "angle_degrees": 90,
+    "side": "B.Silkscreen",
+    "mirrored_for_rear_view": true
+  },
+  "physical_connector_and_cable_fit_verified": false
+}

@@ -7,6 +7,7 @@ the board has no unrouted connections; every change is recorded for review.
 from pathlib import Path
 import json
 import hashlib
+import math
 import sys
 import pcbnew as p
 from apply_layout import directory, restore_rules, REMOVED, ROOT
@@ -44,16 +45,25 @@ def main(slug,native=False):
                             'to_mm':[p.ToMM(v) for v in key(t.GetEnd())]})
                 REMOVED.append(t);b.Remove(t)
     if any(v['type']=='copper_edge_clearance' for v in d['violations']):
+        edge_items={i['uuid'] for v in d['violations'] if v['type']=='copper_edge_clearance' for i in v['items']}
+        affected=set()
+        for t in b.GetTracks():
+            if t.m_Uuid.AsString() in edge_items:
+                affected.update(key(q) for q in ([t.GetPosition()] if isinstance(t,p.PCB_VIA) else [t.GetStart(),t.GetEnd()]))
         bounds=b.GetBoardEdgesBoundingBox()
         x,y,w,h=[p.ToMM(v) for v in (bounds.GetX(),bounds.GetY(),bounds.GetWidth(),bounds.GetHeight())]
         radius={}
         for t in b.GetTracks():
+            width=t.GetWidth(p.F_Cu) if isinstance(t,p.PCB_VIA) else t.GetWidth()
             for q in ([t.GetPosition()] if isinstance(t,p.PCB_VIA) else [t.GetStart(),t.GetEnd()]):
-                radius[key(q)]=max(radius.get(key(q),0),p.ToMM(t.GetWidth())/2)
+                radius[key(q)]=max(radius.get(key(q),0),p.ToMM(width)/2)
         moved={}
         for old,r in radius.items():
+            if old not in affected:continue
             xx,yy=map(p.ToMM,old)
-            nx=min(max(xx,x+r+.31),x+w-r-.31);ny=min(max(yy,y+r+.31),y+h-r-.31)
+            # The edge bounding box includes the drawing stroke. Leave an
+            # extra 0.03 mm beyond the 0.30 mm copper-to-outline rule.
+            nx=min(max(xx,x+r+.33),x+w-r-.33);ny=min(max(yy,y+r+.33),y+h-r-.33)
             if abs(nx-xx)>1e-6 or abs(ny-yy)>1e-6:
                 moved[old]=p.VECTOR2I(p.FromMM(nx),p.FromMM(ny))
                 log.append({'action':'move_edge_vertex','from_mm':[xx,yy],'to_mm':[nx,ny]})
@@ -70,6 +80,29 @@ def main(slug,native=False):
     if corrections.exists():
         fixes=json.loads(corrections.read_text())
         assert hashlib.sha256(file.with_suffix('.ses').read_bytes()).hexdigest()==fixes['ses_sha256'],'Review coordinate corrections for this new router session'
+        for correction in fixes.get('ground_returns',[]):
+            old_mm=correction['from_mm'];new_mm=correction['to_mm']
+            assert math.dist(old_mm,new_mm)<=.25,'Review substantial return-loop changes separately'
+            old=tuple(p.FromMM(v) for v in old_mm);new=p.VECTOR2I(*[p.FromMM(v) for v in new_mm])
+            old_local=[round(v-o,5) for v,o in zip(old_mm,(60,40))]
+            new_local=[round(v-o,5) for v,o in zip(new_mm,(60,40))]
+            via=next(v for v in spec['ground_vias'] if v['purpose']==correction['purpose'])
+            assert via['net']=='GND' and via['at'] in (old_local,new_local)
+            local=next(r for r in spec['local_routes'] if r['purpose']==correction['purpose'])
+            assert local['net']=='GND' and len(local['points'])==2
+            anchor=next(q for q in local['points'] if q not in (old_local,new_local))
+            assert math.dist(anchor,new_local)<=math.dist(anchor,old_local),'Do not lengthen this local ground return'
+            moved=0
+            for t in b.GetTracks():
+                if t.GetNetname()!='GND':continue
+                if isinstance(t,p.PCB_VIA):
+                    if key(t.GetPosition())==old:t.SetPosition(new);moved+=1
+                else:
+                    for get,setter in ((t.GetStart,t.SetStart),(t.GetEnd,t.SetEnd)):
+                        if key(get())==old:setter(new);moved+=1
+            via['at']=new_local
+            local['points']=[new_local if q==old_local else q for q in local['points']]
+            if moved:log.append({'action':'reviewed_shorter_ground_return','endpoints_updated':moved,**correction})
         for correction in fixes.get('track_widths',[]):
             for t in b.GetTracks():
                 if isinstance(t,p.PCB_VIA) or t.GetNetname()!=correction['net'] or b.GetLayerName(t.GetLayer())!=correction['layer']:continue
@@ -86,6 +119,7 @@ def main(slug,native=False):
                         assert not t.IsLocked();setter(new);count+=1
             if count:log.append({'action':'reviewed_vertex','endpoints_updated':count,**correction})
     p.SaveBoard(str(file),b)
+    (ROOT/slug/'layout-constraints.json').write_text(json.dumps(spec,indent=2)+'\n')
     if native:file.with_suffix('.kicad_pro').write_bytes(project_bytes)
     else:restore_rules(slug)
     out=ROOT/slug/'validation/layout-cleanup.json' if native else ROOT/'tmp/layout-revision'/(slug+'-cleanup.json')

@@ -1,0 +1,19 @@
+References,Quantity,Value,Footprint,Fit A0,Notes
+"R1,R11,R13,R7,R9",5,100k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"C911,C912,C913,C914,C915,C916",6,100n,Capacitor_SMD:C_0805_2012Metric,YES,"Nonpolar MLCC; >=25 V (50 V where specified); C0G for pF/nF timing/filter parts, X7R for uF. Check effective capacitance under bias."
+"R10,R2,R6",3,10k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"C901,C902",2,10u 50V,Capacitor_SMD:C_0805_2012Metric,YES,"Nonpolar MLCC; >=25 V (50 V where specified); C0G for pF/nF timing/filter parts, X7R for uF. Check effective capacitance under bias."
+"R21,R22",2,220,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"C1,C2",2,220p C0G,Capacitor_SMD:C_0805_2012Metric,YES,"Nonpolar MLCC; >=25 V (50 V where specified); C0G for pF/nF timing/filter parts, X7R for uF. Check effective capacitance under bias."
+"R12,R8",2,2M2,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"R103,R104,R105,R106,R107,R108,R109,R110,R111,R112,R113,R114,R115,R116,R117,R118,R119,R120,R121,R122,R123,R124,R125,R126,R127,R128,R129,R130,R131,R132,R133,R134,R135,R136,R137,R138,R139,R140,R141,R142,R143,R144,R145,R146,R147,R148,R149,R150",48,2k2,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"D101,D102,D103,D104,D105,D106,D107,D108,D109,D110,D111,D112,D113,D114,D115,D116",16,3mm RED,LED_THT:LED_D3.0mm,YES,"3 mm diffused red; pad 1 cathode, pad 2 anode. Negative rectifier indicators have reversed polarity."
+"Q1,Q10,Q11,Q12,Q13,Q14,Q15,Q16,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9",16,BC847,Package_TO_SOT_SMD:SOT-23,YES,"BC847 (NPN) / BC857 (PNP), SOT-23: 1 B, 2 E, 3 C."
+U3,1,CD40193BPWR,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,YES,TI CD40193BPWR; exact package in Footprint column. 4000B CMOS on protected +12 V; do not substitute 74HC logic. Pin 1 and package width matter.
+U2,1,CD4070BM96,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,YES,TI CD4070BM96; exact package in Footprint column. 4000B CMOS on protected +12 V; do not substitute 74HC logic. Pin 1 and package width matter.
+"U4,U5",2,CD4555BM96,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm,YES,TI CD4555BM96; exact package in Footprint column. 4000B CMOS on protected +12 V; do not substitute 74HC logic. Pin 1 and package width matter.
+J1,1,EURORACK 10,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,YES,Keyed IDC 2x5 / 2.54 mm. Cable red stripe at pin 1: -12V.
+"D1,D2",2,LL4148,Diode_SMD:D_MiniMELF,YES,LL4148 MiniMELF; pad 1 cathode.
+"J101,J102,J103,J104,J105,J106,J107,J108,J109,J11,J110,J111,J112,J113,J114,J115,J116,J12",18,PJ301M-12,Arcore:Thonkiconn_PJ301M12,YES,Thonk PJ301M-12 exact drawing; nominal 1 mm spacer to match 10 mm pot seat height.
+"D901,D902",2,SS14,Diode_SMD:D_SMA,YES,"SS14 40 V / 1 A, SMA / DO-214AC, series reverse-polarity protection."
+U1,1,TL072,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,YES,Exact package in Footprint column; orient by pin 1.

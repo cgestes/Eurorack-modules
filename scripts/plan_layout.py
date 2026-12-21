@@ -53,6 +53,9 @@ class Planner:
         if slug == 'choral-generator':
             self.critical_nets = [f'CH{i}_{suffix}' for i in range(1,4)
                 for suffix in ('TIMEC','TANK','CLK1','CLK2','C1A','C1B','C2A','C2B','C2C')]
+        if slug=='beat-freqs':self.critical_nets=['DELAY1','DELAY2','COUNT1','COUNT2']
+        if slug=='divide-and-conquer':self.critical_nets=['CLK3_XOR','CLK5_XOR_A','CLK5_XOR_C','CLK7_XOR']
+        if slug=='bindubba':self.critical_nets=['CV_SUM','CV_REINV','SLEW1_CAP','SLEW2_CAP','X_CLOCK_LOGIC','Y_CLOCK_LOGIC']
         self.net_weights = {n:12 for n in self.critical_nets}
         if slug == 'choral-generator':
             for i in range(1,4):
@@ -82,7 +85,7 @@ class Planner:
 
     def fits(self, ref, loc, occupied=None):
         x,y,a = loc; geom = self.geom(ref,a)
-        bb = shifted(geom['court'],x,y,.10)
+        bb = shifted(geom['court'],x,y,.13)
         if bb[0]<self.bounds[0] or bb[1]<self.bounds[1] or bb[2]>self.bounds[2] or bb[3]>self.bounds[3]:
             return False
         if any(overlap(bb,o) for o in (self.occupied if occupied is None else occupied)):
@@ -94,7 +97,7 @@ class Planner:
 
     def add(self, ref, loc):
         self.placed[ref] = list(loc)
-        self.occupied.append(shifted(self.geom(ref,loc[2])['court'],loc[0],loc[1],.10))
+        self.occupied.append(shifted(self.geom(ref,loc[2])['court'],loc[0],loc[1],.13))
 
     def clear_line(self, a, b, net, pads, width=.25):
         return not any(p['net'] != net and segment_hits(a,b,shifted(p['bbox'],0,0,.205+width/2)) for p in pads)
@@ -104,6 +107,7 @@ class Planner:
         for length in (1.0,1.25,1.5,1.75):
             for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):
                 b = (a[0]+dx*length,a[1]+dy*length)
+                if any(math.hypot(b[0]-v['at'][0],b[1]-v['at'][1])<.7 for v in self.vias):continue
                 if not (self.bounds[0]+.1<b[0]<self.bounds[2]-.1 and self.bounds[1]+.1<b[1]<self.bounds[3]-.1):continue
                 if any((p['net']!='GND' or p['through']) and overlap([b[0]-.51,b[1]-.51,b[0]+.51,b[1]+.51],p['bbox']) for p in allpads):continue
                 if not self.clear_line(a,b,'GND',allpads):continue
@@ -111,12 +115,13 @@ class Planner:
         return min(choices)[1] if choices else None
 
     def cap_bundle(self, ic, loc, caprefs):
-        placed = {ic:loc}; occupied = self.occupied+[shifted(self.geom(ic,loc[2])['court'],loc[0],loc[1],.10)]
+        placed = {ic:loc}; occupied = self.occupied+[shifted(self.geom(ic,loc[2])['court'],loc[0],loc[1],.13)]
         routes, caps, vias = [],[],[]
         for cap in sorted(caprefs,key=lambda r:(not self.parts[r]['value'].startswith('100n'),r)):
             cp0 = self.geom(cap,0)['pads']
             rail = next(p['net'] for p in cp0 if p['net'] in RAILS-{'GND'})
-            pin = next(p for p in self.pads(ic,loc) if p['net']==rail)
+            supply_pin=self.d.get('supply_pins',{}).get(ic,{}).get(rail)
+            pin = next(p for p in self.pads(ic,loc) if p['net']==rail and (supply_pin is None or p['pin']==supply_pin))
             a = (pin['x'],pin['y']); best = None
             pads = self.allpads(placed)
             max_distance = 3.2 if self.parts[cap]['value'].startswith('100n') else 5.0
@@ -140,7 +145,7 @@ class Planner:
                         best=(gap,q,target,gp,via)
             if best is None:return None
             gap,q,target,gp,via=best
-            placed[cap]=q;occupied.append(shifted(self.geom(cap,q[2])['court'],q[0],q[1],.10))
+            placed[cap]=q;occupied.append(shifted(self.geom(cap,q[2])['court'],q[0],q[1],.13))
             occupied.append([via[0]-.35,via[1]-.35,via[0]+.35,via[1]+.35])
             routes += [{'net':rail,'points':[a,target],'width':.30,'layer':'B.Cu','purpose':cap+' supply'},
                        {'net':'GND','points':[(gp['x'],gp['y']),via],'width':.30,'layer':'B.Cu','purpose':cap+' return'}]
@@ -151,6 +156,13 @@ class Planner:
 
     def place_ic(self, ref):
         original=self.original(ref); target=original[:2]
+        if self.slug=='bindubba' and ref=='U4':
+            pad=next(p for p in self.pads('U12',self.placed['U12']) if p['pin']=='13')
+            target=[pad['x'],pad['y']]
+        if self.slug=='divide-and-conquer' and ref=='U9':
+            loads=[next(p for p in self.pads(r,self.placed[r]) if p['pin']==pin)
+                   for r,pin in [('U5','3'),('U6','3'),('U7','3'),('U7','11')]]
+            target=[sum(p[k] for p in loads)/len(loads) for k in ('x','y')]
         if self.slug=='choral-generator' and ref in ('U14','U24','U34'):
             bbd='U'+str(int(ref[1:])+1)
             pads=[p for p in self.pads(bbd,self.placed[bbd]) if p['pin'] in ('2','6')]
@@ -216,6 +228,8 @@ class Planner:
         elif self.slug=='triple-sloth':
             critical=[r for r in self.parts if r not in self.placed and any(p['net'] in self.critical_nets for p in self.geom(r,0)['pads'])]
             critical.sort(key=lambda r:(not r.startswith('C'),r))
+        elif self.slug=='beat-freqs':critical=['C1','C2','R21','R22']
+        elif self.slug=='bindubba':critical=['OC1','OC2','C1','C2','R90','R91','R92']
         for ref in critical:self.place_part(ref,True)
         remaining=[r for r in self.parts if r not in self.placed]
         def part_rank(r):
@@ -232,6 +246,12 @@ class Planner:
                 if via:
                     self.seed.append({'net':'GND','points':[(pad['x'],pad['y']),via],'width':.30,'layer':'B.Cu','purpose':ref+' ground'})
                     self.vias.append({'net':'GND','at':via,'purpose':ref+' ground'})
+        for ref,pin in self.d.get('ground_pins',{}).items():
+            pad=next(p for p in self.pads(ref,self.placed[ref]) if p['pin']==pin)
+            via=self.ground_via(pad,self.allpads())
+            if via is None:raise RuntimeError('No local logic ground via for '+ref)
+            self.seed.append({'net':'GND','points':[(pad['x'],pad['y']),via],'width':.30,'layer':'B.Cu','purpose':ref+' ground'})
+            self.vias.append({'net':'GND','at':via,'purpose':ref+' ground'})
         result={'revision':'A0 layout correction','positions':self.placed,'local_routes':self.seed,
                 'ground_vias':self.vias,'bypass_connections':self.bypasses,'critical_nets':self.critical_nets,
                 'geometry_only':True,'native_drc_required':True,

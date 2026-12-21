@@ -41,9 +41,11 @@ def audit(slug, staged=False):
     xml = ET.parse(ROOT / 'validation/design-review' / slug / 'schematic.net').getroot()
     components = {c.attrib['ref']: c for c in xml.findall('./components/comp')}
     expected = {}
+    power_pins = defaultdict(set)
     for net in xml.findall('./nets/net'):
         for node in net.findall('node'):
             expected[(node.attrib['ref'], node.attrib['pin'])] = net.attrib['name']
+            if node.attrib.get('pintype')=='power_in':power_pins[node.attrib['ref']].add(node.attrib['pin'])
     mismatches = []
     actual = {}
     for ref, f in fps.items():
@@ -97,7 +99,7 @@ def audit(slug, staged=False):
             rail = cp.GetNetname()
             if rail not in ('+12V', '-12V', '+5V'):
                 continue
-            supply = [ip for ip in fps[ic].Pads() if ip.GetNetname() == rail]
+            supply = [ip for ip in fps[ic].Pads() if ip.GetNetname() == rail and ip.GetNumber() in power_pins[ic]]
             assert supply, (slug, cap, ic, rail)
             gap = min(distance(point(cp.GetPosition()), point(ip.GetPosition())) for ip in supply)
             bypass.append({'capacitor': cap, 'ic': ic, 'rail': rail,
@@ -121,7 +123,7 @@ def audit(slug, staged=False):
             continue
         for pad in f.Pads():
             rail = pad.GetNetname()
-            if rail not in eligible:
+            if rail not in eligible or pad.GetNumber() not in power_pins[ref]:
                 continue
             dist, cap = min((distance(point(pad.GetPosition()), point(cp.GetPosition())), cr)
                             for cr, cp in eligible[rail])

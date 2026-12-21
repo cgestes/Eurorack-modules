@@ -1,10 +1,10 @@
-# MODUL.ARCORE / seven NLC modules
+# MODUL.ARCORE / ten NLC modules
 
-Scope recorded on 2026-12-21: make our own KiCad electronics and panels for **Hypster, Triple Sloth, Bongo Fury, Let's Splosh, Choral Generator, Razors and Valmorification**, preserving each module's original HP width. The collection occupies **66 HP**.
+Scope recorded on 2026-12-21: make our own KiCad electronics and panels for **Hypster, Triple Sloth, Bongo Fury, Let's Splosh, Choral Generator, Razors, Valmorification, Beat Freqs, Bindubba and Divide & Conquer**, preserving each module's original HP width. The collection occupies **110 HP**.
 
 ## Shared design direction
 
-- 3U Eurorack, nominal panel height 128.5 mm. Preserve the 12 / 8 / 8 / 12 / 18 / 4 / 4 HP widths listed below; compare exact outlines and rail mounting centres with the saved NLC templates before releasing each design.
+- 3U Eurorack, nominal panel height 128.5 mm. Preserve the 12 / 8 / 8 / 12 / 18 / 4 / 4 / 8 / 28 / 8 HP widths listed below; compare exact outlines and rail mounting centres with the saved NLC templates before releasing each design.
 - MODUL.ARCORE branding from `~/src/eurozic/bambam.eng.branding/blanks-de-dingue`: opaque black mask, exposed ENIG gold accents, white DIN lettering and signal-inspired geometric artwork.
 - Continue the Bongo Fury A0 panel material choice: 1.6 mm FR-4. Keep functional labels and control groupings legible when patched.
 - Preserve the original circuit functions, controls, inputs, outputs and normalled connections. Record electrical changes explicitly in each module's notes.
@@ -25,6 +25,9 @@ Preserving HP width defines the rack envelope. Compatibility with an original NL
 | Choral Generator | 18 HP | [Choral Generator](https://www.nonlinearcircuits.com/modules/p/choralgen) | [Build/BOM](choral-generator/reference/build-and-bom.pdf) | [Template](choral-generator/reference/panel-template.pdf) | A0 engineering prototype |
 | Razors | 4 HP | [Razors](https://www.nonlinearcircuits.com/modules/p/razors) | [Build/BOM](razors/reference/build-and-bom.pdf) | [Template](razors/reference/panel-template.pdf) | A0 engineering prototype |
 | Valmorification | 4 HP | [Valmorification](https://www.nonlinearcircuits.com/modules/p/valmorification) | [Build/BOM](valmorification/reference/build-and-bom.pdf) | [Template](valmorification/reference/panel-template.pdf) | A0 engineering prototype |
+| Beat Freqs | 8 HP | [NLC](https://www.nonlinearcircuits.com/modules/p/beatfreqs) | [Build/BOM](beat-freqs/reference/build-and-bom.pdf) | [Template](beat-freqs/reference/panel-template.pdf) | A0 engineering prototype |
+| Bindubba | 28 HP | [NLC](https://www.nonlinearcircuits.com/modules/p/bindubba) | [Build/BOM](bindubba/reference/build-and-bom.pdf) | [Template](bindubba/reference/panel-template.pdf) | A0 engineering prototype |
+| Divide & Conquer | 8 HP | [NLC](https://www.nonlinearcircuits.com/modules/p/divide-and-conquer) | [Build/BOM](divide-and-conquer/reference/build-and-bom.pdf) | [Template](divide-and-conquer/reference/panel-template.pdf) | A0 engineering prototype |
 
 The saved PDFs are unmodified references. [reference-index.json](reference-index.json) records the source and resolved URLs, retrieval date, page counts, sizes and SHA-256 file hashes. [collection.json](collection.json) records widths and current project state separately from those source files.
 
@@ -56,11 +59,15 @@ Two Razor channels in **4 HP**, with four pots and six jacks. Preserve OUT 1-to-
 
 Slope/envelope/function generator in **4 HP**, with four pots, six jacks and a 3 mm LED. GATE normals to the cycle feedback; rise/fall CV jacks switch the corresponding pots to external attenuation. R1/R2 normal-bias resistors are 100k, following the source PCB/BOM where the older schematic says 10k. See the [circuit review](valmorification/circuit-review.md).
 
-Both 4 HP designs use Alpha A-4729 pots with 6 mm T18 spline shafts and 10 mm maximum knob diameter. All seven panels now include a visible NLC front credit beside the MODUL.ARCORE footer; the back also credits the source circuit. The original five electronics layouts remain unchanged.
+Both 4 HP designs use Alpha A-4729 pots with 6 mm T18 spline shafts and 10 mm maximum knob diameter. All ten panels now include a visible NLC front credit beside the MODUL.ARCORE footer; the back also credits the source circuit. The earlier seven modules retain their delivered layout revisions.
+
+### Rhythm additions
+
+**Beat Freqs (8 HP)** uses the October 2022 BEAT FREQS circuit, two clock inputs and sixteen decoded outputs. **Bindubba (28 HP)** retains the 4×4 CV/gate matrix, X/Y clock/jump/direction and two vactrol slew channels. **Divide & Conquer (8 HP)** includes all fourteen binary and fractional/odd outputs, with the three odd inputs normalled to the main input. All use their own matched panel and single electronics PCB. See [RHYTHM-ADDITIONS.md](RHYTHM-ADDITIONS.md) and each circuit review for package choices, source discrepancies and validation limits.
 
 ## Implementation sequence
 
-All seven A0 drafts are implemented. The following sequence was used for the six additions and remains the process for revisions:
+All ten A0 drafts are implemented. The following process applies to additions and revisions:
 
 For each module:
 
@@ -69,4 +76,4 @@ For each module:
 3. Place and route the electronics with the chosen physical parts, then check ERC, DRC, schematic parity, panel alignment and fabrication exports.
 4. Build and measure a prototype before marking physical fit or circuit behaviour verified.
 
-All seven now have native KiCad electronics and panel projects, routed boards, prototype fabrication exports, BOMs and printable fit sheets. Saved ERC/DRC/parity reports pass. The [collection preview](preview/index.html) shows all seven together; [BUILD.md](BUILD.md) describes the shared generators. Physical builds and bench verification are pending. No boards have been ordered.
+All ten now have native KiCad electronics and panel projects, routed boards, prototype fabrication exports, BOMs and printable fit sheets. Saved ERC/DRC/parity reports pass. The [collection preview](preview/index.html) shows all ten together; [BUILD.md](BUILD.md) describes the shared generators. Physical builds and bench verification are pending. No boards have been ordered.

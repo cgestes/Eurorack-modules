@@ -4,16 +4,19 @@ from collections import defaultdict
 import base64,csv,html,json,sys
 from reportlab.pdfgen import canvas
 from reportlab.lib.units import mm
-from reportlab.lib.pagesizes import A4,landscape
+from reportlab.lib.pagesizes import A4,A3,landscape
 from reportlab.lib.utils import ImageReader
 from PIL import Image
 from panel import holes
 ROOT=Path(__file__).resolve().parents[1]
-SLUGS=['hypster','triple-sloth','bongo-fury','lets-splosh','choral-generator','razors','valmorification']
+SLUGS=[m['id'] for m in json.loads((ROOT/'collection.json').read_text())['modules'] if m['implementation_exists']]
 
 def note(p):
     k,v=p['kind'],p['value']
+    if k=='LOGIC':return 'TI '+v+'; exact package in Footprint column. 4000B CMOS on protected +12 V; do not substitute 74HC logic. Pin 1 and package width matter.'
+    if k=='VACTROL':return 'Advanced Photonix NSL-32, LED pads 1 anode / 2 cathode; LDR 3/4. Form leads to Luna_NSL-32 footprint (3.81 mm LED pitch versus nominal 3.30 mm). Verify actual part and slew range; 470n may need reducing to 100n as NLC describes.'
     if k=='R':return '1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M.'
+    if k=='C' and v=='470n':return 'Nonpolar 470n X7R MLCC, >=25 V; starting slew capacitor value. NLC suggests 100n if the selected vactrol makes slew excessive. Check effective capacitance under bias.'
     if k=='C':return 'Nonpolar MLCC; >=25 V (50 V where specified); C0G for pF/nF timing/filter parts, X7R for uF. Check effective capacitance under bias.'
     if k=='JACK':return 'Thonk PJ301M-12 exact drawing; nominal 1 mm spacer to match 10 mm pot seat height.'
     if k=='POT':
@@ -47,12 +50,14 @@ def bom(d):
         for c in d['controls']:w.writerow([c['ref'],c['kind'],c['label'],c['x'],c['y'],c['hole'],c.get('rotation',0),c.get('up_label',''),c.get('centre_label',''),c.get('down_label','')])
 
 def fit(d):
-    root=ROOT/d['slug'];w,h=d['width'],d['height'];c=canvas.Canvas(str(root/'output/pdf/panel-fit-check.pdf'),pagesize=landscape(A4))
+    root=ROOT/d['slug'];w,h=d['width'],d['height'];paper=A3 if w>120 else A4
+    c=canvas.Canvas(str(root/'output/pdf/panel-fit-check.pdf'),pagesize=landscape(paper))
     c.setTitle(d['name']+' / 1:1 fit check')
+    if paper==A3:c.translate(39*mm,43.5*mm)
     def heading(sub):
         c.setFont('Helvetica-Bold',17);c.drawString(18*mm,192*mm,d['name']+' / '+str(d['hp'])+' HP')
         c.setFont('Helvetica',10);c.drawString(18*mm,183*mm,sub)
-    heading('A0 prototype. Print at 100%, no fit-to-page. Verify the 100 mm scale before using this drawing.')
+    heading('A0 prototype. '+('A3' if paper==A3 else 'A4')+' landscape, print at 100%, no fit-to-page. Verify the 100 mm scale.')
     bx,by=20,38;c.setLineWidth(.2*mm);c.rect(bx*mm,by*mm,w*mm,h*mm)
     for name,x,y,a,b in holes(d):
         c.roundRect((bx+x-a/2)*mm,(by+h-y-b/2)*mm,a*mm,b*mm,min(a,b)/2*mm)
@@ -66,7 +71,9 @@ def fit(d):
     c.drawString(54*mm,18*mm,'100 mm scale')
     c.drawString(138*mm,23*mm,'Dry fit real controls, washers, knobs and rail hardware before soldering.')
     c.drawString(138*mm,18*mm,'Own paired PCB/panel; not a replacement panel for an NLC PCB.')
-    c.showPage();heading('Aperture centres / front view / origin at the upper-left corner / millimetres')
+    c.showPage()
+    if paper==A3:c.translate(0,43.5*mm)
+    heading('Aperture centres / front view / origin at the upper-left corner / millimetres')
     entries=holes(d)
     for i,(ref,x,y,a,b) in enumerate(entries):
         col=i//24;row=i%24;xx=20+col*128;yy=167-row*5.2
@@ -88,12 +95,14 @@ def image_data(path):
     mime='image/svg+xml' if path.suffix=='.svg' else 'image/png'
     return 'data:'+mime+';base64,'+base64.b64encode(path.read_bytes()).decode()
 
-def collection():
+def collection(refresh=None):
     out=ROOT/'preview';out.mkdir(exist_ok=True);data=[];ims=[]
     for slug in SLUGS:
         root=ROOT/slug
         if slug=='bongo-fury':d={'slug':slug,'name':'BONGO FURY','hp':8,'width':40.3,'credit':'Andrew Fitch / Nonlinearcircuits','notes':['Bongo Fury A0 with revised local bypass placement and routing.']}
-        else:d=json.loads((root/'design.json').read_text());bom(d);fit(d)
+        else:
+            d=json.loads((root/'design.json').read_text())
+            if refresh is None or slug in refresh:bom(d);fit(d)
         check=json.loads((root/'validation/board-checks.json').read_text())
         for kind in ('erc','pcb-drc','panel-drc'):
             report=json.loads((root/'validation'/(kind+'.json')).read_text())
@@ -120,4 +129,4 @@ def collection():
         for (value,fp),g in sorted(grouped.items()):w.writerow([value,fp,g['qty'],'; '.join(m+':'+str(q) for m,q in g['modules'].items()),' | '.join(sorted(g['notes']))])
     print('BOMs, fit sheets, collection preview and combined BOM written.')
 
-if __name__=='__main__':collection()
+if __name__=='__main__':collection(set(sys.argv[1:]) if len(sys.argv)>1 else None)

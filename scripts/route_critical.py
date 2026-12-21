@@ -143,6 +143,7 @@ class Router:
 
     def run(self):
         nets=self.spec['critical_nets']
+        if self.slug=='bindubba':nets=[n for n in nets if n in ('CV_SUM','CV_REINV','SLEW1_CAP','SLEW2_CAP')]
         if self.slug=='choral-generator':
             # Keep each driver's short series-resistor connection first;
             # route the shared clock branches around those local connections.

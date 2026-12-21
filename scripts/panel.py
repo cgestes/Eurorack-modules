@@ -22,12 +22,15 @@ def artwork(d):
     if d['slug']=='valmorification':
         white+=lettering('VALMORI',w/2,8.7,2.7,w-4)
         white+=lettering('FICATION',w/2,11.8,2.7,w-4)
+    elif d['slug']=='divide-and-conquer':
+        white+=lettering('DIVIDE &',w/2,8.4,3.1,17)
+        white+=lettering('CONQUER',w/2,12.0,3.1,17)
     else:white+=lettering(d['name'],w/2,11.8,4 if d['hp']==4 else 5.25,min(w-4 if d['hp']==4 else w-10,len(d['name'])*2.65))
     gold+=region(box(4,13.4,w-4,13.65))
     for c in d['controls']:
         x,y,k,label=c['x'],c['y'],c['kind'],c['label']
         if k=='pot':
-            white+=lettering(label,x,y-(7.8 if d['hp']==4 else 8.3),1.9 if d['hp']==4 else 2.1,min(15,max(3,len(label)*1.12)))
+            white+=lettering(label,x,y-(7.8 if d['hp']==4 else 8.3),1.9 if d['hp']==4 else 2.1,c.get('label_width',min(15,max(3,len(label)*1.12))))
             for a in range(135,406,30):
                 t=math.radians(a);r1,r2=(5.65,6.35) if d['hp']==4 else (7,7.7)
                 gold+=base.curve([x+r1*math.cos(t),x+r2*math.cos(t)],[y+r1*math.sin(t),y+r2*math.sin(t)],.24)
@@ -57,9 +60,11 @@ def artwork(d):
                     lw=max(2.5,len(label)*1.1);ly=82.2
                 else:ly=70.7;lw=8
             if d['slug']=='lets-splosh':size=1.95;lw=min(9.6,max(2,len(label)*1.18))
-            if label:white+=lettering(label,x,ly,size,lw)
+            lx=x+c.get('label_dx',0);ly=y+c['label_dy'] if 'label_dy' in c else ly
+            size=c.get('label_size',size);lw=c.get('label_width',lw)
+            if label:white+=lettering(label,lx,ly,size,lw)
             if c.get('output'):
-                r=4.4 if (d['slug']=='choral-generator' and c['label']=='OUT ALL') or d['hp']==4 else 4.9
+                r=c.get('outline_radius',4.4 if (d['slug']=='choral-generator' and c['label']=='OUT ALL') or d['hp']==4 else 4.9)
                 gold+=region(box(x-r,y-r,x+r,y+r).boundary.buffer(.13))
         elif k=='led':
             r=c['hole']/2+.65;gold+=region(Point(x,y).buffer(r+.13).difference(Point(x,y).buffer(r-.13)))
@@ -109,6 +114,10 @@ def kicad(d,cu,gold,white):
         s.append(f'(footprint "PanelAperture" (layer "F.Cu") (uuid "{uid(name+str(i))}") (at {50+x} {50+y}) (attr board_only exclude_from_pos_files exclude_from_bom) (pad "" np_thru_hole {shape} (at 0 0) (size {a} {b}) (drill {drill}) (layers "*.Cu" "*.Mask")))')
     back=lettering('MODUL.ARCORE / '+d['name'],w/2,15,2,min(w-8,52))
     back+=lettering('NLC CIRCUIT / A0 PROTOTYPE',w/2,18,1.8,min(w-8,32))
+    if slug=='bindubba':
+        # Row-one LEDs occupy y=18; keep rear credit clear of their holes.
+        back=lettering('MODUL.ARCORE / '+d['name'],w/2,8.5,2,52)
+        back+=lettering('NLC CIRCUIT / A0 PROTOTYPE',w/2,11,1.8,32)
     if d['hp']==4:
         back=lettering('MODUL.ARCORE',w/2,8.5,1.8,w-4)
         back+=lettering('NLC / A0',w/2,11,1.8,10)
