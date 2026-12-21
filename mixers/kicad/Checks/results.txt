@@ -1,22 +1,41 @@
-KiCad 10.0.5   /   A2.0    •    Schematic review
+B:MIX A2.2   |   Computed results only. No bench measurements.
 
-B-MIX    14 sheets, 480 parts, 344 nets including NC, 1465 pins, 36 panel sites. Unassigned footprints J15, SW1, SW2, SW3, SW4, SW5, SW6, U30.
-B-SEND    10 sheets, 242 parts, 196 nets including NC, 858 pins, 27 panel sites. Unassigned footprints none.
-B-CV    10 sheets, 281 parts, 165 nets including NC, 781 pins, 18 panel sites. Unassigned footprints none.
+KiCad 10.0.5 and verify.py
+B-MIX  ** ERC messages: 0  Errors 0  Warnings 0
+B-SEND  ** ERC messages: 0  Errors 0  Warnings 0
+B-CV  ** ERC messages: 0  Errors 0  Warnings 0
+B-MIX    15 sheets, 582 parts, 406 nets including NC, 1728 pins, 36 panel sites. Unassigned footprints J15, SW1, SW2, SW3, SW4, SW5, SW6, U32.
+B-SEND    11 sheets, 249 parts, 180 nets including NC, 788 pins, 27 panel sites. Unassigned footprints none.
+B-CV    10 sheets, 282 parts, 165 nets including NC, 783 pins, 18 panel sites. Unassigned footprints none.
 B-CV   3360 ideal command checks across all channels passed. Maximum difference 1.64e-14 V before the cable resistors. This is floating-point agreement only.
-All three default ERC checks passed with zero errors and zero warnings.
-81 matching panel sites and 194 header pins across one of each design.
+PASS 81 panel sites 194 header pins
 
-Separate ngspice model   /   12 × 12 stereo plus main
-Four settings × 25 excitations × 52 output readings = 5,200 checks.
+ngspice 47 and operating_points.py
+Audio  1 kHz main -0.276 dB into 100k. Phones -19.864 dB into 32 ohms at CW.
+Phones  0% -100.33 dB, 25% -28.11 dB, 50% -18.69 dB, 75% -9.38 dB, 90% -3.76 dB, 100% -0.00 dB / 101 monotonic electrical positions
+TEMP to_20  solo 2.409, linked 2.353, difference 0.056 ms
+TEMP to_3  solo 5.266, linked 5.127, difference 0.139 ms
+TEMP to_1  solo 6.994, linked 6.768, difference 0.226 ms
+TEMP close_20  solo 0.312, linked 0.313, difference 0.001 ms
+TEMP close_60  solo 1.282, linked 1.283, difference 0.001 ms
+Nominal live CV bias  solo 0.092, linked 0.046 dB attenuation, ideal amplifiers
+Send taper  midpoint -0.450 dB nominal, -0.538 dB with +20% pot and -0.1% resistor
+TMUX1574  maximum 2.653 V on CV input with +50 mV ground error and 5.25 V source. Min positive range limit during ramp 3.0 V, off 3.6 V.
+Rail thresholds  positive 9.880 .. 10.220 V, negative -10.502 .. -9.500 V, control 4.35 .. 4.50 V
+PhotoMOS  enabled LED current 5.69 .. 16.41 mA under the stated assumptions
+Regulator  minimum preload 5.17 mA. Worst resistor dissipation 30.6 mW
+Supervisor  54 ideal logic timing cases. No transition or transient suppression guarantee.
+Level LED  64 ideal idle corners pass. Detector turn-on 59.6 mV nominal, 29.8 to 90.6 mV across corners after the diodes.
+Peak warning  7.895 V after diodes. Hold node reaches 50% in 15.31 ms.
+Peak pulses  5 V stays green. Both signs of 9 V assert red and recover. First red interval 10.07 to 35.52 ms at illustrative logic thresholds.
+PASS. Calculations and idealized simulations only.
 
-pattern 24 individual sources and 1 coherent test, 52 taps each. Max residual 6.081191650686435e-06 V
-coherent MAIN L/R ['7.49962', '7.49962']
-identity 24 individual sources and 1 coherent test, 52 taps each. Max residual 5.037496249471474e-06 V
-coherent MAIN L/R ['7.49962', '7.49962']
-silent 24 individual sources and 1 coherent test, 52 taps each. Max residual 5.037496249471474e-06 V
-coherent MAIN L/R ['7.49962', '7.49962']
-unity 24 individual sources and 1 coherent test, 52 taps each. Max residual 5.937293788171871e-06 V
-coherent MAIN L/R ['7.49962', '7.49962']
-
-These are ideal functional checks. No physical unit was built or measured.
+12 x 12 stereo grid, linked.py, 5200 comparisons
+pattern 24 individual sources and 1 coherent test, 52 taps each. Max residual 1.0029997000060575e-05 V
+coherent MAIN L/R ['5.99969', '5.99969']
+identity 24 individual sources and 1 coherent test, 52 taps each. Max residual 1.0029997000060575e-05 V
+coherent MAIN L/R ['5.99969', '5.99969']
+silent 24 individual sources and 1 coherent test, 52 taps each. Max residual 1.0029997000060575e-05 V
+coherent MAIN L/R ['5.99969', '5.99969']
+unity 24 individual sources and 1 coherent test, 52 taps each. Max residual 1.074983503279725e-05 V
+coherent MAIN L/R ['5.99969', '5.99969']

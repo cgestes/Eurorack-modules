@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression checks against the A2.0 reference mapping. Run with Python 3 and KiCad 10."""
+"""Regression checks against the A2.2 reference mapping. Run with Python 3 and KiCad 10."""
 import itertools, csv, subprocess, json, os, re, collections, tempfile, shutil
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -35,7 +35,7 @@ class Test:
   parts={t.get('ref'):t for t in d.findall('.//components/comp')}
   eq(set(parts),set(self.design))
   self.val={k:v.findtext('value') for k,v in parts.items()}
-  self.pin=p=collections.defaultdict(dict);self.adj=collections.defaultdict(list);self.ops=[];self.mux={};self.vca={};self.inv={}
+  self.pin=p=collections.defaultdict(dict);self.adj=collections.defaultdict(list);self.ops=[];self.mux={};self.vca={};self.inv={};self.oc={}
   for n in d.findall('.//nets/net'):
    name=n.get('name')
    assert len(n)>1 or name.startswith('unconnected-'),(m,name)
@@ -49,9 +49,9 @@ class Test:
    eq(v,self.design[ref]['value']);eq(fp,self.design[ref]['fp'])
    eq(set(p[ref]),set(self.design[ref]['pins']))
    a=p[ref]
-   if fp and LIBBASE.is_dir():
+   if fp and (LIBBASE.is_dir() or fp.startswith('MixerLocal:')):
     lib,foot=fp.split(':')
-    land=LIBBASE/(lib+'.pretty')/(foot+'.kicad_mod')
+    land=(DEST/m if lib=='MixerLocal' else LIBBASE)/(lib+'.pretty')/(foot+'.kicad_mod')
     eq(set(re.findall(r'\(pad "([^"]+)"',land.read_text())),set(a))
    elif not fp:fps.add(ref)
    group[v,fp].append(ref)
@@ -69,16 +69,22 @@ class Test:
     for i,j,k in ([(2,3,4),(7,6,5),(10,11,12),(15,14,13)] if v=='SSI2164'else [(2,3,4),(9,8,7)]):
      inn,ctl,out=get(i,j,k)
      self.vca[inn]=(ctl,out,v)
-   if v=='74HC4053':
-    eq(get(16,8,7,6),('+5C','GND','GND','GND'))
-    for i,j,k,l in [(12,13,11,14),(2,1,10,15),(5,3,9,4)]:
-     self.mux[a[str(i)]]=get(j,k,l)
+   if v=='TMUX1574':
+    eq(get(16,8,15),('+5C','GND','DISABLE'))
+    eq(get(9,10,11,12,13,14),('GND',)*6)
+    for i,j,z in [(2,3,4),(5,6,7)]:self.mux[a[str(i)]]=get(j,1,z)
+   if v=='TLV1702':
+    eq(get(8,4),('+5C','GND'))
+    for i,j,k in [(2,3,1),(6,5,7)]:self.oc[a[str(i)]]=get(j,k)
    if v=='74HC14':
     eq(get(14,7),('+5C','GND'))
     for i,j in [(1,2),(3,4),(5,6),(9,8),(11,10),(13,12)]:self.inv[a[str(i)]]=a[str(j)]
-   if v=='L78M05':eq(get(1,2,3),('+12A','GND','+5C'))
+   if v=='L78M05CDT':eq(get(1,2,3),('+12A','GND','+5C'))
    if typ in ['Jack','TRS']:eq(a['S'],'GND')
    if typ=='Dual':eq(get(1,4),('GND','GND'))
+  eq(self.link('+5C','910R'),'GND')
+  eq(self.link('/Supply/RAW_P','SS14',2),'+12A')
+  if m!='B-CV':eq(self.link('/Supply/RAW_N','SS14',1),'-12A')
   for (v,fp),refs in sorted(group.items(),key=lambda z:nat(z[1][0])):
    note='Select part and assign footprint' if not fp else 'Verify panel and pin orientation' if refs[0].startswith(('J','RV'))else ''
    bom.append([m,len(refs),v,fp,' '.join(sorted(refs,key=nat)),note])
@@ -116,13 +122,15 @@ class Test:
   mix=self.m=='B-MIX';tag=c+s
   eq(self.link('UP'+tag,'1M'),'GND')
   buf=self.follow('UP'+tag,'OPA4991')
-  tap=self.link(buf,'10k')
+  ratio='10k' if mix else '47k'
+  tap=self.link(buf,ratio)
   for i in '123456':
    src='POST'+i+s if mix else 'S'+i+tag
-   eq(self.link(src,'80k'),tap)
-  eq(sum(a=='80k'for a,*_ in self.adj[tap]),6)
+   eq(self.link(src,ratio,1),tap)
+  eq(sum(a==ratio for a,*_ in self.adj[tap]),8)
   neg=one(o for pl,m,o,k in self.ops if pl=='GND' and m==tap)
-  eq(self.link(tap,'10k',1),neg)
+  eq(self.link(tap,ratio,1),neg)
+  eq(self.link(tap,'22p' if mix else '10p'),neg)
   if mix:eq(neg,'MAIN_N'+s)
   pos=self.invert(neg,'10k','10k')
   eq(self.link(pos,'100R'),'DN'+tag)
@@ -137,10 +145,47 @@ class Test:
   emit,drive=one((m,o)for pl,m,o,k in self.ops if pl==tap and k=='MCP6004')
   q=one(t for r,t in self.pin.items()if r.startswith('Q')and t['1']==self.link(drive,'1k'))
   eq(q['2'],emit);eq(self.link(emit,'1k'),'GND')
+  eq(self.link(emit,'470k'),'+5C')
   for j,led in enumerate(self.panel[site].split()):
    eq(self.val[led],['GREEN','RED'][j])
-   eq(self.pin[led]['1'],q['3'])
-   eq(self.link(self.pin[led]['2'],'330R'),('MUTE' if j else 'LIVE')+i if i else '+5C')
+   if i or not j:
+    eq(self.pin[led]['1'],q['3'])
+    eq(self.link(self.pin[led]['2'],'330R'),('MUTE' if j else 'LIVE')+i if i else 'OK_'+site[-1])
+   else:
+    eq(env,'PK_'+site[-1])
+    sense=self.link(env,'470k')
+    eq(self.link(sense,'100k'),'GND')
+    ref,oc=self.oc[sense]
+    eq(self.link(ref,'26k1'),'+5C');eq(self.link(ref,'10k'),'GND')
+    hold=self.link(oc,'1k')
+    eq(self.link(hold,'470k'),'+5C');eq(self.link(hold,'47n'),'GND')
+    red=self.inv[hold]
+    eq(self.inv[red],'OK_'+site[-1])
+    eq(self.pin[led]['1'],'GND')
+    eq(self.link(red,'1k5'),self.pin[led]['2'])
+ def part(self,value):
+  return self.pin[one(r for r,v in self.val.items() if v==value)]
+ def protect(self):
+  u=self.part('LTC2909ITS8-5')
+  eq([u[x]for x in '467'],['GND','+5C','GND']);eq(norm(u['8']),'NC')
+  eq(self.link(u['1'],'191k'),'+12A');eq(self.link(u['1'],'10k'),'GND')
+  eq(self.link(u['2'],'210k'),'-12A');eq(self.link(u['2'],'10k'),u['3'])
+  eq(self.link(u['2'],'BAT54WS',1),'GND')
+  eq(self.link(u['5'],'15k'),'+5C');eq(self.link(u['5'],'470k'),'GND')
+  eq(self.part('2N7002'),{'1':u['5'],'2':'GND','3':'DISABLE'})
+  eq(self.link('DISABLE','10k'),'+5C')
+  relay=self.part('AQW212S')
+  eq(relay['2'],relay['3']);eq(relay['4'],'DISABLE')
+  eq(self.link(relay['1'],'200R'),'+5C')
+  eq(self.link('VMUTE','2k',2),'+5C');eq(self.link('VMUTE','2k',1),'GND')
+  eq(self.link('VMUTE','22u/10V'),'GND')
+  for s,a,b in [('L','8','7'),('R','6','5')]:
+   eq((relay[a],relay[b]),('DRV_'+s,'PH_'+s))
+   eq(self.link(relay[a],'100k'),'GND');eq(self.link(relay[b],'100k'),'GND')
+   eq(relay[b],self.jack('hpjack','T'if s=='L'else'R'))
+   eq(len(self.adj[relay[b]]),1)
+  eq(len(self.mux),12)
+  eq(len([1 for v in self.val.values()if v=='TMUX1574']),6)
 
  def cell(self,n,phone=False):
   vin=self.link(n,'22k'if phone else '33k',1)
@@ -165,19 +210,35 @@ class Test:
     eq(self.jack('vol'+i,3+3*a),'N'+t)
     vc,post=self.cell(self.follow(self.jack('vol'+i,2+3*a),'OPA4991'))
     eq(post,'POST'+t);eq(self.link(post,'100R'),'THRU'+t)
-    hi,sel,z=self.mux['CV'+t]
-    eq((hi,sel),('+5C','MUTE'+i));eq(self.link('CV'+t,'100k'),'GND')
-    diff=self.link(z,'10k')
-    eq(self.link(diff,'19k6'),'GND');eq(self.link(diff,'220n'),'GND')
-    eq(self.follow(diff,'MCP6004'),vc)
+    half=self.link('CV'+t,'1k9')
+    eq(self.link(half,'2k'),'GND')
+    hi,sel,z=self.mux[half]
+    eq((hi,sel),('VMUTE','MUTE'+i));eq(self.link(z,'2M2'),'VMUTE')
+    diff=self.link(z,'43k')
+    eq(self.link(diff,'33n'),'GND')
+    fin=self.link(diff,'10k')
+    n=one(m for pl,m,o,k in self.ops if pl==fin and o==vc and k=='MCP6004')
+    eq(self.link(n,'3k32'),vc);eq(self.link(n,'10k'),'GND')
+  self.protect()
   eq(self.jack('phones',3),'GND')
-  phvc=self.follow(self.link(self.jack('phones',2),'10k'),'MCP6004')
+  span=self.jack('phones',1);pot=self.jack('phones',2)
+  eq(self.link(pot,'1M'),span)
+  raw=one(pl for pl,m,o,k in self.ops if m==o==span)
+  eq(self.link(raw,'10k'),'+5C');eq(self.link(raw,'19k6'),'GND')
+  w=self.follow(pot,'MCP6004')
+  inv=self.link(span,'10k')
+  knee=self.link(inv,'30k')
+  assert (w,inv,knee,'MCP6004') in self.ops
+  combo=self.link(knee,'10k')
+  eq(self.link(w,'16k9'),combo);eq(self.link(combo,'220n'),'GND')
+  phvc=self.follow(combo,'MCP6004')
   for s in 'LR':
    bus,neg=self.sumtest('M',s)
    self.metertest([bus,neg],'meter'+s)
    vc,out=self.cell(neg,True);eq(vc,phvc)
-   eq(self.link(self.follow(out,'OPA1688'),'33R / 0.25W'),self.jack('hpjack','T'if s=='L'else'R'))
+   eq(self.link(self.follow(out,'OPA1688'),'33R / 0.25W'),'DRV_'+s)
  def send(self):
+  eq(sum(z=='OPA4991' for z in self.val.values()),5)
   for t in pairs:
    eq(self.link('IN'+t,'1M'),'GND')
    buf=self.follow('IN'+t,'OPA4991')
@@ -185,7 +246,7 @@ class Test:
    i,s=t;offset='LR'.index(s)*3
    for c in 'ABC':
     eq(self.jack('aux'+i+c,3+offset),buf)
-    eq(self.follow(self.jack('aux'+i+c,2+offset),'OPA4991'),'S'+i+c+s)
+    eq(self.jack('aux'+i+c,2+offset),'S'+i+c+s)
   for c in 'ABC':
    outs=[z for s in 'LR' for z in self.sumtest(c,s)]
    self.metertest(outs,'meter'+c)

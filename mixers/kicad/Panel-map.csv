@@ -30,9 +30,9 @@ B-MIX,in6R,J12,17.57,98,AC input 6 · R
 B-MIX,mode6,SW6,28.05,98,Channel 6 · ON / OFF / TEMP
 B-MIX,vol6,RV6,44.6,98,Channel 6 level
 B-MIX,mainL,J13,5.75,112.58,Mix output L
-B-MIX,meterL,D39,11.66,108.62,OUT L · signal
+B-MIX,meterL,D39 D44,11.66,108.62,"Output L / green level, red peak warning"
 B-MIX,mainR,J14,17.57,112.58,Mix output R
-B-MIX,meterR,D42,23.48,108.62,OUT R · signal
+B-MIX,meterR,D42 D45,23.48,108.62,"Output R / green level, red peak warning"
 B-MIX,hpjack,J15,30.35,112.58,Headphones · 3.5 mm stereo TRS
 B-MIX,phones,RV7,44.6,112.58,Headphone volume
 B-SEND,aux1A,RV1,12.6,18,Channel 1 → send A
@@ -55,13 +55,13 @@ B-SEND,aux6B,RV17,35.4,98,Channel 6 → send B
 B-SEND,aux6C,RV18,58.2,98,Channel 6 → send C
 B-SEND,outAL,J1,6.7,112.58,Send A output L
 B-SEND,outAR,J2,18.5,112.58,Send A output R
-B-SEND,meterA,D5,12.6,116.62,Send A signal
+B-SEND,meterA,D5 D16,12.6,116.62,"Output A / green level, red peak warning"
 B-SEND,outBL,J3,29.5,112.58,Send B output L
 B-SEND,outBR,J4,41.3,112.58,Send B output R
-B-SEND,meterB,D10,35.4,116.62,Send B signal
+B-SEND,meterB,D10 D17,35.4,116.62,"Output B / green level, red peak warning"
 B-SEND,outCL,J5,52.3,112.58,Send C output L
 B-SEND,outCR,J6,64.1,112.58,Send C output R
-B-SEND,meterC,D15,58.2,116.62,Send C signal
+B-SEND,meterC,D15 D18,58.2,116.62,"Output C / green level, red peak warning"
 B-CV,bal1,RV1,6.76,18,Channel 1 balance
 B-CV,bcv1,J1,23.15,18,Channel 1 · BAL CV
 B-CV,vca1,J2,34.1,18,Channel 1 · VCA CV

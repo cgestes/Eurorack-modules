@@ -1,0 +1,59 @@
+* Ideal one-side full-level review of B:MIX, A2.1 and A2.2 in parallel.
+* Switch represented by on resistance only. Passive names label functions, not designators.
+* 1 V AC source, zero source impedance. Midband pot at CW, nominal 0 dB VCA.
+* Ideal current transfer and buffers. Finite-gain 1e7 amplifiers, no clipping.
+* No models for meter conduction, noise, cable capacitance, jack contacts,
+* op-amp bandwidth, overload, offsets, control feedthrough or gain matching.
+Vin jack 0 dc 0 ac 1
+R1 jack a 2.2k
+C1 a b 1u
+R2 b 0 100k
+E1 p 0 b 0 1
+R4 p sn 10k
+R3 n sn 10k
+E2 n 0 0 sn 1e7
+E3 w 0 n 0 1
+R5 w iin 33k
+Vsense iin 0 0
+F2164 0 iv Vsense 1
+R7 post iv 33k
+C3 post iv 47p
+E4 post 0 0 iv 1e7
+.subckt main post out hp params: rsw=0.83
+R171 post sum 10k
+Rother sum 0 2k
+R170 sum 0 10k
+R177 neg sum 10k
+C61 neg sum 22p
+Es neg 0 0 sum 1e7
+R179 neg rest 10k
+R178 bus rest 10k
+Ep bus 0 0 rest 1e7
+R181 bus out 1k
+Rload out 0 100k
+R210 neg phi 22k
+Vph phi 0 0
+F2162 0 phiv Vph 1
+R212 phpre phiv 4.7k
+C67 phpre phiv 100p
+Eph phpre 0 0 phiv 1e7
+Ebuf phdrv 0 phpre 0 1
+R213 phdrv pre 33
+Rbleed pre 0 100k
+Rclosed pre hp {rsw}
+R214 hp 0 100k
+Rdummy hp 0 32
+.ends main
+Xold post baseline hpold main rsw=1m
+Xcandidate post updated hprev main rsw=0.83
+.control
+ac dec 100 1 1meg
+meas ac original_db FIND vdb(baseline) AT=1000
+meas ac unity_db FIND vdb(updated) AT=1000
+meas ac bass_db FIND vdb(updated) AT=20
+meas ac high_db FIND vdb(updated) AT=20000
+meas ac phones_db_32 FIND vdb(hprev) AT=1000
+meas ac phones_old_db_32 FIND vdb(hpold) AT=1000
+quit
+.endc
+.end

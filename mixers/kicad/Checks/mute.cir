@@ -1,0 +1,44 @@
+* A2.2 control timing. Switch delay and resistance simplified, no reference loading from other channels.
+* Use the typical 33 mV/dB SSI control law. A zero command is the linked maximum-volume case.
+* 1 ms starts TEMP. 36 ms ends TEMP.
+Vcc v5 0 5
+Ven live 0 PULSE(0 5 1m 10n 10n 35m 100m)
+Boff mute 0 V=5-V(live)
+.model sel SW(Ron=3 Roff=1e11 Vt=2.5 Vh=0.1)
+.subckt channel vcc live mute demand ctl
+Rtop vcc vm 2k
+Rbot vm 0 2k
+Cvm vm 0 22u
+R16 demand half 1.9k
+R17 half 0 2k
+S1 half z live 0 sel
+S2 vm z mute 0 sel
+R18 vm z 2.2meg
+R19 z lp 43k
+C9 lp 0 33n
+R20 lp plus 10k
+R21 ctl minus 3.32k
+R22 minus 0 10k
+Ebuf ctl 0 plus minus 1e6
+Rvc ctl 0 10k
+.ends channel
+Xloose v5 live mute open_cmd bare channel
+Xfit v5 live mute driven_cmd fit channel
+R30 driven_cmd 0 100
+.control
+tran 1u 45m
+meas tran bare_to_20 WHEN v(bare)=0.660 fall=1
+meas tran fit_to_20 WHEN v(fit)=0.660 fall=1
+meas tran bare_to_3 WHEN v(bare)=0.099 fall=1
+meas tran fit_to_3 WHEN v(fit)=0.099 fall=1
+meas tran bare_to_1 WHEN v(bare)=0.033 fall=1
+meas tran fit_to_1 WHEN v(fit)=0.033 fall=1
+meas tran bare_close_20 WHEN v(bare)=0.66 rise=1
+meas tran fit_close_20 WHEN v(fit)=0.66 rise=1
+meas tran bare_close_60 WHEN v(bare)=1.98 rise=1
+meas tran fit_close_60 WHEN v(fit)=1.98 rise=1
+meas tran bare_idle find v(bare) at=35m
+meas tran fit_idle find v(fit) at=35m
+quit
+.endc
+.end

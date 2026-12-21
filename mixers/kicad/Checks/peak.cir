@@ -1,0 +1,32 @@
+* Output meter. Approximate a 0.30 V detector drop, 5 V logic, no actual device curves.
+* A positive 5 V pulse followed by negative and positive 9 V pulses. Both phases reach the same detector.
+Vcc v5 0 5
+Vs sig 0 PWL(0 0 1m 0 1.01m 5 5m 5 5.01m 0 10m 0 10.01m -9 14m -9 14.01m 0 100m 0 100.01m 9 104m 9 104.01m 0 200m 0)
+Bpk src 0 V=max(0,abs(v(sig))-0.30)
+Sdet src pk src pk ideal
+.model ideal sw(ron=1 roff=1e10 vt=0 vh=1u)
+Rdet pk env 2.2k
+Cdet env 0 100n
+Renv env 0 219k
+Rhi pk sense 470k
+Rlo sense 0 100k
+Rup v5 ref 26.1k
+Rdn ref 0 10k
+Cref ref 0 100n
+Soc oc 0 sense ref comp
+.model comp sw(ron=20 roff=1e10 vt=0 vh=1m)
+Rdis oc hold 1k
+Rhold v5 hold 470k
+Chold hold 0 47n
+.control
+tran 5u 200m
+meas tran low_level find v(hold) at=4m
+meas tran warning find v(hold) at=12m
+meas tran clear find v(hold) at=95m
+meas tran positive find v(hold) at=102m
+meas tran final_clear find v(hold) at=195m
+meas tran red_on when v(hold)=1.5 fall=1
+meas tran red_off when v(hold)=3.0 rise=1
+quit
+.endc
+.end

@@ -69,9 +69,28 @@ def vca(inp,ctl,out):
  return rect(-6,-5,6,5),[pin(inp,'IN',-8,-3,0,'input'),pin(ctl,'VC',-8,3,0,'input'),pin(out,'IO',8,0,180,'output')]
 for name,vs,pow,fp in [('SSI2164',[(2,3,4),(7,6,5),(10,11,12),(15,14,13)],(16,9,8),SO+'16_3.9x9.9mm_P1.27mm'),('SSI2162',[(2,3,4),(9,8,7)],(10,6,5),'')]:
  reg(name,'U',[vca(*v) for v in vs]+[powunit(pow[0],pow[1],[(pow[2],'G',-3,'power_in'),(1,'AB',3,'passive')])],fp,False,True,(0,-8),(0,-6.4),'https://www.soundsemiconductor.com/downloads/'+name.lower()+'datasheet.pdf')
-def mux(a,b,z,s):
- return rect(-5,-6,5,6),[pin(a,'0',-8,-4,0,'passive',3),pin(b,'1',-8,0,0,'passive',3),pin(s,'S',-8,4,0,'input',3),pin(z,'Z',8,0,180,'passive',3)]
-reg('74HC4053','U',[mux(12,13,14,11),mux(2,1,15,10),mux(5,3,4,9),powunit(16,8,[(7,'EE',-3,'power_in'),(6,'EN̅',3,'input')])],SO+'16_3.9x9.9mm_P1.27mm',False,True,(0,-9),(0,-7.3),'https://assets.nexperia.com/documents/data-sheet/74HC_HCT4053.pdf')
+# One TMUX per stereo row. SEL and active-low enable are shared across its four poles.
+def ic(name,xw,yh,left,right,fp,source):
+ ps=[]
+ for side,items in [(-1,left),(1,right)]:
+  for no,lab,y,kind in items:ps.append(pin(no,lab,side*(xw+3),y,0 if side==-1 else 180,kind,3))
+ reg(name,'U',[(rect(-xw,-yh,xw,yh),ps)],fp,False,True,(0,-yh-3.4),(0,-yh-1.7),source)
+pa='passive';pi='power_in';inp='input'
+ic('TMUX1574',9,18,[(1,'SEL',-15,inp),(2,'S1A',-10,pa),(3,'S1B',-6,pa),(5,'S2A',0,pa),(6,'S2B',4,pa),(16,'VDD',10,pi),(8,'GND',15,pi)],
+ [(15,'EN_L',-15,inp),(4,'D1',-10,pa),(7,'D2',0,pa),(11,'S3A',4,pa),(10,'S3B',6,pa),(9,'D3',8,pa),(14,'S4A',11,pa),(13,'S4B',13,pa),(12,'D4',15,pa)],
+ 'Package_SO:TSSOP-16_4.4x5mm_P0.65mm','https://www.ti.com/lit/ds/symlink/tmux1574.pdf')
+ic('LTC2909ITS8-5',9,12,[(1,'ADJ1',-9,inp),(2,'ADJ2',-3,inp),(3,'REF',3,'output'),(4,'GND',9,pi)],
+ [(6,'VCC',-9,pi),(8,'SEL',-3,pa),(7,'TMR',3,pa),(5,'RST_L',9,'open_collector')],
+ 'Package_TO_SOT_SMD:TSOT-23-8','https://www.analog.com/media/en/technical-documentation/data-sheets/2909fb.pdf')
+ic('AQW212S',9,12,[(1,'A1',-9,pa),(2,'K1',-3,pa),(3,'A2',3,pa),(4,'K2',9,pa)],
+ [(8,'SW1',-9,pa),(7,'SW1',-3,pa),(6,'SW2',3,pa),(5,'SW2',9,pa)],
+ 'MixerLocal:AQW212S','https://industry.panasonic.com/global/en/products/control/relay/photomos/number/aqw212s')
+def comp(a,b,c):
+ g,ps=opunit(a,b,c)
+ ps[-1]=pin(c,'OC',8,0,180,'open_collector',3)
+ return g,ps
+reg('TLV1702','U',[comp(2,3,1),comp(6,5,7),powunit(8,4)],'Package_SO:VSSOP-8_3x3mm_P0.65mm',False,True,(0,-7.2),(0,-5.6),'https://www.ti.com/lit/ds/symlink/tlv1702.pdf')
+
 def inv(i,o):
  return poly((-3,-3),(-3,3),(2,0),(-3,-3),f='background')+circ(2.5,0,.5)+poly((-2.5,.9),(-1,.9),(-1,-.9),(0,-.9))+poly((-2.5,.9),(-1.8,.9),(-1.8,-.9),(0,-.9)),[pin(i,'~',-6,0,0,'input',3),pin(o,'~',6,0,180,'output',3)]
 reg('74HC14','U',[inv(*p) for p in [(1,2),(3,4),(5,6),(9,8),(11,10),(13,12)]]+[powunit(14,7)],SO+'14_3.9x8.7mm_P1.27mm',False,True,(0,-5.5),(0,-3.9),'https://www.ti.com/product/SN74HC14')
@@ -82,6 +101,7 @@ reg('Jack','J',[(rect(-5,-6,5,6),[pin('T','T',8,-4,180,leng=3),pin('TN','TN',8,0
 reg('TRS','J',[(rect(-5,-6,5,6),[pin('T','L',-8,-4,leng=3),pin('R','R',-8,0,leng=3),pin('S','S',-8,4,leng=3)])],'',False,True,(0,-9),(0,-7.3))
 reg('SP3','SW',[(poly((-4,0),(3,-3))+circ(3,-3,.4)+circ(3,3,.4)+circ(-4,0,.4),[pin(1,'ON',6,-3,180,leng=3),pin(3,'TEMP',6,3,180,leng=3),pin(2,'COM',-6,0)])],'',False,False,(0,-6),(0,-4.5))
 reg('MMBT3904','Q',[(poly((-1.5,-3),(-1.5,3),w=.5)+poly((-1.5,-1),(2,-3))+poly((-1.5,1),(2,3),(.5,2.85),(1.15,1.74),(2,3),f='outline'),[pin(1,'B',-5,0,leng=3.5),pin(2,'E',2,6,90,leng=3),pin(3,'C',2,-6,270,leng=3)])],'Package_TO_SOT_SMD:SOT-23',False,False,(8,-1),(8,1))
+reg('2N7002','Q',[(poly((-1.5,-3),(-1.5,3),w=.35)+poly((-5,0),(-1.5,0))+poly((-.6,-3),(-.6,-1.6))+poly((-.6,-.8),(-.6,.8))+poly((-.6,1.6),(-.6,3))+poly((-.6,-2.4),(2,-2.4),(2,-3))+poly((-.6,2.4),(2,2.4),(2,3))+poly((2,2.4),(2,0),(-.6,0),(.7,-.6),(.7,.6),(-.6,0)),[pin(1,'G',-5,0,leng=2),pin(2,'S',2,6,90,leng=3),pin(3,'D',2,-6,270,leng=3)])],'Package_TO_SOT_SMD:SOT-23',False,False,(8,-1),(8,1))
 reg('L78M05','U',[(rect(-6,-5,6,5),[pin(1,'IN',-9,0,0,'power_in',3),pin(2,'G',0,8,90,'power_in',3),pin(3,'OUT',9,0,180,'power_out',3)])],'Package_TO_SOT_SMD:TO-252-2',False,True,(0,-8),(0,-6.4),'https://www.st.com/resource/en/datasheet/l78m.pdf')
 reg('Feed','PWR',[(poly((0,0),(-1.8,-1),(0,-2),(1.8,-1),(0,0)),[pin(1,'~',0,0,90,'power_out',0)])],'',True,False,(0,-5),(0,-3.5))
 for rows in [3,5,7,12,13]:
@@ -189,15 +209,34 @@ class Page:
    deg[a]+=1;deg[b]+=1
   for a,c in deg.items():
    if c>=3:self.items.append(f'(junction(at {pt(*a)})(diameter 0)(color 0 0 0 0)(uuid "{self.id()}"))')
-  s=f'''(kicad_sch(version 20250114)(generator "eeschema")(generator_version "9.0")(uuid "{self.u}")(paper "A3")(title_block(title "{self.b.name}   /   {self.name.replace(chr(95),chr(32)) if self.page>1 else 'Sheet index'}")(rev "A2.0")(company "B:MIX   /   A2")(comment 1 "Engineering draft  •  verify before layout"))\n(lib_symbols\n'''
+  s=f'''(kicad_sch(version 20250114)(generator "eeschema")(generator_version "9.0")(uuid "{self.u}")(paper "A3")(title_block(title "{self.b.name}   /   {self.name.replace(chr(95),chr(32)) if self.page>1 else 'Sheet index'}")(rev "A2.2")(company "B:MIX   /   A2")(comment 1 "Engineering draft  •  verify before layout"))\n(lib_symbols\n'''
   s+='\n'.join(libitem(k,True) for k in self.lib)+')\n'+'\n'.join(self.items)
   if self.page==1:s+='\n(sheet_instances (path "/"(page "1")))'
   return s+')\n'
 
+def relay_land(project):
+ # Panasonic PhotoMOS GU SOP8, recommended pad drawing, page 6.
+ (project/'fp-lib-table').write_text('(fp_lib_table (version 7) (lib (name "MixerLocal")(type "KiCad")(uri "${KIPRJMOD}/MixerLocal.pretty")(options "")(descr "Mixer relay land pattern")))\n')
+ local=project/'MixerLocal.pretty'
+ local.mkdir()
+ lines=['(footprint "AQW212S" (version 20240108) (generator "pcbnew") (layer "F.Cu")',
+        ' (descr "Panasonic AQW212S PhotoMOS GU SOP8 Form A, pad centres 6 mm apart, 2.54 mm pitch")',
+        ' (attr smd)',
+        ' (fp_text reference "U**" (at 0 -5.8) (layer "F.SilkS") (effects (font (size 1 1)(thickness 0.15))))',
+        ' (fp_text value "AQW212S" (at 0 5.8)(layer "F.Fab")(effects (font (size 1 1)(thickness 0.15))))',
+        ' (fp_rect (start -2.2 -4.685)(end 2.2 4.685)(stroke(width 0.1)(type default))(fill none)(layer "F.Fab"))',
+        ' (fp_circle (center -1.4 -3.8)(end -1.1 -3.8)(stroke(width 0.12)(type default))(fill none)(layer "F.Fab"))',
+        ' (fp_rect (start -3.95 -5.05)(end 3.95 5.05)(stroke(width 0.05)(type default))(fill none)(layer "F.CrtYd"))',
+        ' (fp_rect (start -1.98 -4.8)(end 1.98 4.8)(stroke(width 0.12)(type default))(fill none)(layer "F.SilkS"))',
+        ' (fp_circle (center -3 -4.75)(end -2.88 -4.75)(stroke(width 0.12)(type default))(fill solid)(layer "F.SilkS"))']
+ for i in range(4):
+  for no,x in [(i+1,-3),(8-i,3)]:
+   lines.append(f' (pad "{no}" smd rect (at {x} {(-3.81+i*2.54):.2f})(size 1.2 0.8)(layers "F.Cu" "F.Paste" "F.Mask"))')
+ (local/'AQW212S.kicad_mod').write_text('\n'.join(lines+[')','']))
 class Board:
  def __init__(self,name,txt):
   self.name=name;self.pages=[];self.seq=collections.Counter();self.packages=[];self.parts=collections.defaultdict(lambda:dict(pins=[]))
-  self.root=Page(self,name,txt,'A2.0   /   Circuit draft     •     Open a child sheet in KiCad. Named ports carry signals between sheets.')
+  self.root=Page(self,name,txt,'A2.2   /   Circuit draft     •     Open a child sheet in KiCad. Named ports carry signals between sheets.')
   self.jacks=[];self.mechanic={}
  def new(self,p):self.seq[p]+=1;return str(p)+str(self.seq[p])
  def slot(self,k):
@@ -210,6 +249,7 @@ class Board:
   t[2]+=1;return t[1],t[2]
  def save(self):
   p=DEST/self.name;p.mkdir(exist_ok=True,parents=True)
+  if self.name=='B-MIX':relay_land(p)
   for i,t in enumerate(self.pages[1:]):self.root.sheet(t,16+(i%2)*155,36+(i//2)*20)
   for t in self.pages:(p/(t.name+'.kicad_sch')).write_text(t.render())
   lib=sorted(set(k for t in self.pages for k in t.lib))
@@ -268,19 +308,26 @@ def mixrow(b,i):
  p.unit('74HC14',63,165);p.unit('74HC14',90,165)
  p.wire((69,165),(84,165));p.wire((74,165),(74,157));p.label(74,157,'@LIVE'+i)
  p.right(96,165,'@MUTE'+i)
- note(p,16,188,'Switch action','Both throws pull COM low. Centre OFF selects +5C on both muxes.','LIVE and MUTE also select the colour at the detector.')
+ note(p,16,185,'Switch action','Both throws pull COM low. Centre OFF selects the mute reference.','The supervisor isolates the selector during power transitions.')
+ p.obj('TMUX1574',165,161)
+ for dy,net in [(-15,'@MUTE'+i),(-10,'HALF_L'),(-6,'@VMUTE'),(0,'HALF_R'),(4,'@VMUTE'),(10,F),(15,G)]:p.left(153,161+dy,net)
+ for dy,net in [(-15,'@DISABLE'),(-10,'SEL_L'),(0,'SEL_R')]:p.right(177,161+dy,net)
+ for dy in [4,6,8,11,13,15]:p.wire((177,161+dy),(182,161+dy))
+ p.wire((182,165),(182,176));p.right(182,176,G)
+ p.C(155,191,'100n');p.left(151,191,F);p.right(159,191,G)
  for j,s in enumerate('LR'):
-  y=146+34*j;t=i+s
-  p.unit('74HC4053',168,y)
-  p.left(160,y-4,'@CV'+t);p.left(160,y,F);p.left(160,y+4,'@MUTE'+i)
-  p.R(132,y,'100k',True)
-  p.left(132,y-4,'@CV'+t);p.left(132,y+4,G)
-  p.R(188,y,'10k')
-  p.wire((176,y),(184,y));p.wire((192,y),(226,y))
-  p.shunt(198,y,'R','19k6');p.shunt(211,y,'C','220n')
-  p.follow(234,y-3,'MCP6004',dest='VC_'+s)
- note(p,261,145,'No control cable','The 100k pull-down selects nominal','unity when this row is live.')
- note(p,261,179,'Control response','About 1.46 ms with a low impedance','command. Check actual mute depth.')
+  y=145+j*29
+  p.R(121,y,'1k9');p.left(117,y,'@CV'+i+s);p.wire((125,y),(130,y));p.label(130,y,'HALF_'+s)
+  p.shunt(128,y,'R','2k')
+  p.R(209,y-1,'2M2',True);p.left(209,y-5,'@VMUTE')
+  p.wire((209,y+3),(209,y+7),(220,y+7));p.left(209,y+7,'SEL_'+s)
+  p.R(224,y+7,'43k');p.wire((228,y+7),(240,y+7));p.shunt(233,y+7,'C','33n')
+  p.R(244,y+7,'10k');p.wire((248,y+7),(267,y+7))
+  p.unit('MCP6004',275,y+4);p.feedback(275,y+4,'3k32');p.R(253,y+1,'10k')
+  p.left(249,y+1,G);p.wire((257,y+1),(262,y+1));p.right(287,y+4,'VC_'+s)
+ p.txt(21,207,'B:CV adds 100R before the 1k9 / 2k divider. The buffer restores the command scale at gain 1.332.',.99)
+ p.txt(21,211,'The 2M2 bias requests mute when disabled. Unused poles are grounded. Fit 0.1% divider parts.',.99)
+
 def led(p,x,y,signals,key,dual=None):
  # extent -12 to +125, y-18 to y+23
  p.heading(x-12,y-19,key.upper()+'    /    '+('Input '+dual if dual else 'Output'))
@@ -290,6 +337,8 @@ def led(p,x,y,signals,key,dual=None):
   p.wire((x+9,h),(x+14,h))
   if j:p.wire((x+14,h-6),(x+14,h))
  p.wire((x+14,y-9),(x+18,y-9));p.R(x+22,y-9,'2k2')
+ if not dual:
+  p.wire((x+14,y-9),(x+14,y-14));p.label(x+14,y-14,'@PK_'+key[-1])
  p.wire((x+26,y-9),(x+44,y-9))
  p.shunt(x+29,y-9,'C','100n',dist=12)
  p.R(x+44,y-2,'180k',True,rp=(-5,-1),vp=(-5,1))
@@ -301,38 +350,74 @@ def led(p,x,y,signals,key,dual=None):
  p.wire((x+55,y+1),(x+52,y+1),(x+52,y-8),(x+84,y-8),(x+84,y+12),(x+93,y+12),(x+93,y+10))
  # route emitter feedback clear of the base resistor termination
  p.R(x+93,y+18,'1k',True);p.wire((x+93,y+12),(x+93,y+14));p.right(x+93,y+22,G)
+ # About 10.6 mV at the emitter with the transistor off overcomes small positive op-amp offsets.
+ p.wire((x+93,y+12),(x+105,y+12));p.R(x+109,y+12,'470k');p.right(x+113,y+12,F)
  leds=[]
  for j,color in enumerate(['GREEN','RED'] if dual else ['GREEN']):
   h=y-13+9*j
   p.R(x+108,h,'330R')
-  p.left(x+104,h,('@MUTE' if j else '@LIVE')+dual if dual else F)
+  p.left(x+104,h,('@MUTE' if j else '@LIVE')+dual if dual else '@OK_'+key[-1])
   leds.append(p.obj('Lamp',x+118,h,color))
   p.wire((x+112,h),(x+114,h));p.wire((x+122,h),(x+126,h))
  p.wire((x+126,y-13),(x+126,y+4),(x+107,y+4),(x+107,y-2),(x+93,y-2))
  p.b.mechanic[key]=' '.join(leds)
+def indicators(b):
+ p=Page(b,'Overload','Output windows    /    Peak warning','A rectified bus peak above the threshold blanks the green envelope and lights red. Check the threshold and pulse width on actual hardware.')
+ p.heading(16,32,'01     Common threshold')
+ p.R(47,45,'26k1');p.left(43,45,F);p.wire((51,45),(83,45));p.label(83,45,'TRIP')
+ p.shunt(58,45,'R','10k');p.shunt(70,45,'C','100n')
+ note(p,105,38,'Trigger and hold','TRIP is 1.385 V nominal. A 470k / 100k divider maps 7.9 V after the detector diodes to TRIP.','The open collector discharges the hold capacitor. The Schmitt input sets the release point.','A peak warning is advisory. It does not measure distortion or limit the signal.')
+ keys='LR' if b.name=='B-MIX' else 'ABC'
+ for j,s in enumerate(keys):
+  y=84+41*j
+  p.heading(15,y-13,'OUTPUT   '+s)
+  p.R(42,y-3,'470k');p.left(38,y-3,'@PK_'+s)
+  p.wire((46,y-3),(82,y-3));p.shunt(56,y-3,'R','100k')
+  p.unit('TLV1702',90,y)
+  p.left(82,y+3,'TRIP')
+  p.R(112,y,'1k');p.wire((98,y),(108,y));p.wire((116,y),(152,y))
+  p.R(126,y-8,'470k',True);p.left(126,y-12,F);p.wire((126,y-4),(126,y))
+  p.shunt(137,y,'C','47n')
+  p.unit('74HC14',158,y);p.unit('74HC14',200,y);p.wire((164,y),(194,y))
+  p.right(206,y,'@OK_'+s)
+  p.wire((180,y),(180,y+11),(218,y+11));p.R(222,y+11,'1k5')
+  p.wire((226,y+11),(240,y+11))
+  red=p.obj('Lamp',244,y+11,'RED');p.right(248,y+11,G)
+  b.mechanic['meter'+s]+=' '+red
+  p.txt(260,y,'Green = bus envelope')
+  p.txt(260,y+6,'Red = recent peak')
+ if len(keys)==2:
+  for x in (74,127):
+   p.unit('74HC14',x,180);p.left(x-6,180,G);p.nc(x+6,180)
+  p.txt(54,193,'Spare logic inputs held low.')
+ else:
+  p.unit('TLV1702',88,207);p.left(80,204,G);p.left(80,210,'TRIP');p.nc(96,207)
+  p.txt(110,207,'Spare comparator held inactive.')
+
 def mixmeters(b):
  p=Page(b,'Input_meters','Input indicators    /    Pre-level, full-wave detection','A diode OR monitors both phases on both sides. Red and green share the same current sink. Use two emitters under one diffuser per input.')
  for j in range(6):
   i=str(j+1)
   led(p,28+j%2*154,51+j//2*57,['@'+a+i+s for s in 'LR' for a in 'PN'],'sig'+i,i)
- note(p,16,199,'Meter behaviour','No signal gives nominally zero current. Live and TEMP use green. Muted audio uses red. Check idle glow, colour matching and peak recovery on hardware.')
+ note(p,16,199,'Meter behaviour','Live and TEMP use green. Muted audio uses red. The 470k bias keeps the sink off near silence. Check idle glow and colour matching.')
 
 def summer(b,c):
  mix=c=='M'
- p=Page(b,'Main_sum' if mix else 'Bank_'+c,('Main' if mix else 'Send '+c)+'    /    Stereo summing and link outputs','Each side adds UP at unity and six local channels at one eighth. The second inverter restores polarity. DOWN is independent of the front jack load.')
+ ratio='10k' if mix else '47k'
+ p=Page(b,'Main_sum' if mix else 'Bank_'+c,('Main' if mix else 'Send '+c)+'    /    Stereo summing and link outputs','UP and six local channels each sum at unity. The second inverter restores polarity. DOWN is independent of the front jack load.')
  for j,s in enumerate('LR'):
   x=154*j;t=c+s
   p.heading(x+16,31,('LEFT' if not j else 'RIGHT')+'     /     '+('MAIN' if mix else 'BUS '+c))
   p.follow(x+44,46)
   p.left(x+36,49,'@UP'+t,10);p.shunt(x+30,49,'R','1M')
-  p.R(x+65,46,'10k');p.wire((x+55,46),(x+61,46))
+  p.R(x+65,46,ratio);p.wire((x+55,46),(x+61,46))
   p.wire((x+69,46),(x+77,46),(x+77,105))
   for i in range(6):
    y=65+i*8
-   p.R(x+55,y,'80k');p.wire((x+59,y),(x+77,y))
+   p.R(x+55,y,ratio);p.wire((x+59,y),(x+77,y))
    p.left(x+51,y,('@POST'+str(i+1)+s) if mix else '@S'+str(i+1)+t)
   p.unit('OPA1679',x+90,85)
-  p.feedback(x+90,85,'10k','22p')
+  p.feedback(x+90,85,ratio,'22p' if mix else '10p')
   p.wire((x+82,88),(x+80,88),(x+80,94));p.label(x+80,94,G)
   p.invert(x+134,88)
   p.wire((x+102,85),(x+107,85))
@@ -347,18 +432,26 @@ def summer(b,c):
   if mix:led(p,x+28,164,[neg,pos],'meter'+s)
  if not mix:
   led(p,28,164,['NEG_L','BUS_L','NEG_R','BUS_R'],'meter'+c)
-  note(p,176,154,'One output indicator per stereo bus','The brighter side sets the envelope. The indicator includes the UP contribution.','The front pair on the lowest module carries the complete column sum.','Use matching banks for every vertical link.')
- p.txt(16,196,'Match the 80k and 10k paths to 0.1%. Keep each summing node short. Confirm stability and gain with actual cable and output loads.')
+  note(p,176,154,'One dual-colour window per stereo bus','The louder side sets the envelope. The indicator includes the UP contribution.','The front pair on the lowest module carries the complete column sum.','Use matching banks for every vertical link.')
+ p.txt(16,196,f'Match the {ratio} summing network to 0.1%. Set mix headroom with channel levels. Check the upper and lower sums separately for clipping.')
 def phones(b):
  p=Page(b,'Headphones','Headphones    /    Independent stereo level','The pot generates a common control voltage. The negative phase of the main sum drives two separate VCA cells. The driver restores the output phase.')
- p.heading(16,32,'01     Single front pot, shared control ramp')
- p.R(41,49,'10k',True);p.R(41,66,'19k6',True);p.left(41,45,F);p.left(41,70,G);p.wire((41,53),(41,62));p.wire((41,57),(68,57))
- p.follow(76,54,'MCP6004');p.wire((87,54),(99,54),(99,63),(118,63),(118,60))
- b.mechanic['phones']=p.obj('Pot',118,54,'B10k')
- p.left(118,48,G);p.R(141,54,'10k');p.wire((125,54),(137,54))
- p.wire((145,54),(170,54));p.shunt(153,54,'C','220n')
- p.follow(178,51,'MCP6004',dest='PH_VC')
- note(p,228,45,'Clockwise increases loudness','CW gives 0 V at the control pin. CCW gives about 3.31 V.','Target maximum gain before the series resistors is 4.7 / 22.','The main output and send levels are independent of this knob.')
+ p.heading(16,31,'01     Shared two-slope control')
+ p.R(28,45,'10k',True);p.R(28,62,'19k6',True);p.left(28,41,F);p.left(28,66,G)
+ p.wire((28,49),(28,58));p.wire((28,53),(48,53))
+ p.follow(56,50,'MCP6004',dest='SPAN')
+ b.mechanic['phones']=p.obj('Pot',92,50,'B10k')
+ p.left(92,44,G);p.left(92,56,'SPAN')
+ p.wire((99,50),(117,50));p.shunt(106,50,'R','1M','SPAN')
+ p.follow(125,47,'MCP6004',dest='W')
+ p.unit('MCP6004',184,51);p.feedback(184,51,'30k')
+ p.R(162,48,'10k');p.left(158,48,'SPAN');p.wire((166,48),(171,48));p.left(176,54,'W');p.right(196,51,'KNEE')
+ p.R(229,45,'16k9');p.left(225,45,'W');p.R(229,56,'10k');p.left(225,56,'KNEE')
+ p.wire((233,45),(241,45),(241,56),(233,56));p.wire((241,51),(260,51))
+ p.shunt(249,51,'C','220n')
+ p.follow(268,48,'MCP6004',dest='PH_VC')
+ p.txt(16,73,'CW increases level. The knee is at 25% travel. Midpoint targets about -19 dB. A broken wiper is pulled toward mute. The main and sends remain independent.')
+
  p.line(14,79,315,79);p.heading(16,86,'02     Stereo attenuation, I/V and headphone buffers')
  for j,s in enumerate('LR'):
   y=110+j*47
@@ -367,10 +460,43 @@ def phones(b):
   p.follow(177,h-3,'OPA1688')
   p.R(206,h-3,'33R / 0.25W',fp='Resistor_SMD:R_1206_3216Metric')
   p.wire((188,h-3),(202,h-3));p.wire((210,h-3),(227,h-3))
-  p.shunt(218,h-3,'R','100k');p.label(227,h-3,'PH_'+s)
+  p.shunt(218,h-3,'R','100k');p.label(227,h-3,'@DRV_'+s)
  b.mechanic['hpjack']=p.obj('TRS',282,137,'TRS 3.5')
- for j,s in enumerate(['PH_L','PH_R',G]):p.left(274,133+4*j,s)
- note(p,16,191,'Bench test first','Use dummy loads for DC, start-up, shutdown, short and plug-in tests. This direct-coupled draft has no turn-on blanking or limiter. Select the socket before layout.')
+ for j,s in enumerate(['@PH_L','@PH_R',G]):p.left(274,133+4*j,s)
+ for j,s in enumerate('LR'):
+  x=259+j*35
+  p.R(x,166,'100k',True);p.left(x,162,'@PH_'+s);p.left(x,170,G)
+ p.txt(245,182,'See Protection for both series contacts.')
+ note(p,16,191,'Bench test first','Use dummy loads for DC, start-up, shutdown, short and plug-in tests. The rail monitor enables both contacts after the delay. This path has no limiter.')
+def protection(b):
+ p=Page(b,'Protection','Rail supervision    /    Headphone and control isolation','Both contacts are normally open. The supervisor releases RESET only after the control rail and both protected audio rails have been stable.')
+ p.heading(16,33,'01     Audio rail thresholds');p.heading(103,33,'02     Triple supervisor');p.heading(195,33,'03     Active-low enable')
+ p.R(41,49,'191k');p.left(37,49,V);p.wire((45,49),(67,49));p.label(67,49,'SNS_P')
+ p.shunt(53,49,'R','10k')
+ p.R(41,87,'210k');p.left(37,87,M);p.wire((45,87),(72,87));p.label(72,87,'SNS_N')
+ p.shunt(53,87,'R','10k','REF_1V')
+ p.passive('D',28,103,'BAT54WS');p.left(24,103,G);p.right(32,103,'SNS_N')
+ p.obj('LTC2909ITS8-5',124,70)
+ for dy,net in [(-9,'SNS_P'),(-3,'SNS_N'),(3,'REF_1V'),(9,G)]:p.left(112,70+dy,net)
+ for dy,net in [(-9,F),(-3,None),(3,G),(9,'READY')]:p.right(136,70+dy,net)
+ p.C(121,95,'100n');p.left(117,95,F);p.right(125,95,G)
+ p.R(219,61,'15k',True);p.left(219,57,F);p.wire((219,65),(219,79),(244,79));p.left(219,79,'READY')
+ p.shunt(219,79,'R','470k')
+ p.obj('2N7002',249,79);p.right(251,85,G)
+ p.R(251,52,'10k',True);p.left(251,48,F);p.wire((251,56),(251,73));p.right(251,64,'@DISABLE')
+ p.txt(16,112,'Fit 0.1% sense pairs. Nominal trips +10.05 V and -10.0 V. The diode clamps ADJ2 if the negative rail arrives first.')
+ p.txt(16,117,'SEL left open selects opposite polarities. TMR grounded gives 200 ms nominal. DISABLE high isolates both the VCA commands and headphone loads.')
+ p.line(14,124,315,124)
+ p.heading(16,133,'04     Stereo PhotoMOS disconnect')
+ p.obj('AQW212S',106,163)
+ p.R(63,154,'200R');p.left(59,154,F);p.wire((67,154),(94,154))
+ p.wire((94,160),(83,160),(83,166),(94,166));p.left(94,172,'@DISABLE')
+ for dy,net in [(-9,'@DRV_L'),(-3,'@PH_L'),(3,'@DRV_R'),(9,'@PH_R')]:p.right(118,163+dy,net)
+ note(p,162,143,'Independent power interlock','The series LEDs share one current. Both contacts open on loss of drive.','The 33R resistors stay on the amplifier side of the contacts.','Test DC, power ramps and fast interruptions with dummy loads before listening.')
+ note(p,162,172,'Control reference','VMUTE is half of the 5 V rail. The 22 uF capacitor supports simultaneous switching.')
+ p.R(38,187,'2k');p.left(34,187,F);p.wire((42,187),(74,187));p.label(74,187,'@VMUTE')
+ p.shunt(50,187,'R','2k');p.shunt(63,187,'C','22u/10V',fp='Capacitor_SMD:C_1210_3225Metric')
+
 def sendrows(b,start):
  p=Page(b,'Sends_'+str(start)+'_'+str(start+1),'Rows '+str(start)+' and '+str(start+1)+'    /    Three stereo sends each','Left and right stay separate. Each pair of wipers belongs to one dual pot. The right link always passes the original buffered row audio onward.')
  for l in range(2):
@@ -389,9 +515,8 @@ def sendrows(b,start):
     if not j:p.heading(x-12,31+l*86,'BUS '+c)
     ref=p.obj('Dual',x,y,'A10k',ref=b.mechanic.get(key),u=j+1);b.mechanic[key]=ref
     p.left(x,y-6,'TAP_'+s+i);p.left(x,y+6,G)
-    p.follow(x+29,y-3,dest='@S'+i+c+s)
-    p.wire((x+7,y),(x+21,y))
- p.txt(16,201,'Each local tap sees three 10k tracks. Check the follower at full scale with all three installed and the next module connected.')
+    p.right(x+7,y,'@S'+i+c+s,10)
+ p.txt(16,195,'Each 10k wiper feeds its own 47k summing resistor. The buffered row signal continues to the next bank independent of the pot settings.')
 
 def network(p,x,y,name,plus,minus,feedback,out,cmd=None):
  p.heading(x-57,y-26 if len(minus)==4 else y-17 if y==138 else y-22,name)
@@ -430,7 +555,7 @@ def cvrow(b,i):
   network(p,x,138,'0'+str(j+5)+'     Knee for '+s,s,[(F,'10k')],'40k','H'+s)
  for j,s in enumerate('LR'):
   network(p,76+j*101,181,'0'+str(j+8)+'     Command '+s,[('A','750k'),('HA','100k'),('P'+s,'750k'),('HP'+s,'100k')],[(G,'100k')],'100k','D'+s,'@CV'+i+s)
- note(p,221,167,'Interface to B:MIX','Use matched 0.1% resistor ratios in the arithmetic stages.','The two 100R outputs feed only the adjacent mixer.','No audio or supply travels over this harness.','Check centre errors, saturation recovery and CV limits on the bench.')
+ note(p,221,167,'Interface to B:MIX','Use matched 0.1% resistor ratios in the arithmetic stages.','Each 100R output completes a 1:2 divider on B:MIX.','No audio or supply travels over this harness.','Check centre errors, saturation recovery and CV limits on the bench.')
 def hdr(p,x,y,tag,signals):
  rows=len(signals);r=p.obj('IDC'+str(rows),x,y,tag)
  nets=[]
@@ -488,9 +613,11 @@ def power(b):
   p.obj('Feed',101 if not j else 86,y)
  p.obj('Feed',35,89);p.left(35,89,G)
  p.heading(160,33,'02     Local regulated rail')
- p.obj('L78M05',211,52);p.wire((176,52),(202,52));p.label(176,52,V,-1)
+ p.obj('L78M05',211,52,'L78M05CDT');p.wire((176,52),(202,52));p.label(176,52,V,-1)
  p.wire((220,52),(252,52));p.label(252,52,F);p.right(211,60,G)
  for a,val in [(183,'1u'),(195,'100n'),(230,'100n'),(243,'1u')]:p.shunt(a,52,'C',val)
+ p.R(274,59,'910R',True);p.left(274,55,F);p.left(274,63,G)
+ p.txt(261,71,'5 V minimum load, 1%')
  note(p,163,85,'Layout check','Allow copper for regulator dissipation. Use 25 V or higher rail capacitors and check effective capacitance.','Keep the headphone and indicator returns away from sensitive audio nodes.' if b.name=='B-MIX' else 'Route shared ground with low impedance. Keep the local 5 V loops compact.')
  if cv:note(p,16,103,'Single positive feed','The negative supply pins are intentionally open. Derive all commands locally.')
  p.line(14,117,315,117)
@@ -506,37 +633,38 @@ def power(b):
   p.follow(87+a%5*49,158+a//5*32,k,src=('@MID' if cv else 'HALF') if k=='MCP6004' else G)
  if not idle:p.txt(16,146,'Every signal section is in use.')
  for idx in range(0,len(b.packages),30):
-  p=Page(b,'Bypass_'+str(1+idx//30),'Supply pins and local bypass    /    Group '+str(1+idx//30),'Place 100 nF at each rail pin pair. Route short returns. SSI mode pins are open for Class AB. CMOS switches use ground for VEE and enable.')
+  p=Page(b,'Bypass_'+str(1+idx//30),'Supply pins and local bypass    /    Group '+str(1+idx//30),'Place 100 nF at each rail pin pair. Route short returns. SSI mode pins are open for Class AB. Comparator and logic supplies use +5C.')
   for a,(k,r,count) in enumerate(b.packages[idx:idx+30]):
    assert count==len(DB[k]['units'])-1
    x=31+(a%5)*60;y=40+(a//5)*28
-   single=k in ['MCP6004','74HC14','74HC4053']
+   single=k in ['MCP6004','74HC14','TLV1702']
    pp,mm=(F,G) if single else (V,M)
    p.obj(k,x,y,ref=r,u=count+1,rp=(0,-8),vp=(0,-6.4))
    p.left(x-7,y-3,pp);p.left(x-7,y+3,mm)
-   if k.startswith('SSI') or k=='74HC4053':
-    p.right(x+7,y-3,G,2);p.right(x+7,y+3,G if k=='74HC4053' else None,2)
+   if k.startswith('SSI'):
+    p.right(x+7,y-3,G,2);p.right(x+7,y+3,None,2)
    for e,s in enumerate([pp]if single else [pp,mm]):
     X=x+19+12*e
     p.C(X,y,'100n',True,rp=(2,-1),vp=(2,1))
     p.wire((X,y-4),(X,y-7));p.label(X,y-7,s)
     p.wire((X,y+4),(X,y+7));p.label(X,y+7,G)
 def build():
- for name,title,notes in [('B-MIX','Six-channel stereo mixer    /    A2    •    10 HP',('ROW OUT carries only this group of six channels. MAIN DOWN and the phones include the previous main sum.','Fit B:CV for external attenuation and balance. Without it, ON and TEMP restore the gain set at the panel.')),
+ for name,title,notes in [('B-MIX','Six-channel stereo mixer    /    A2.2    •    10 HP',('ROW OUT carries only this group of six channels. MAIN DOWN and the phones include the previous main sum.','Fit B:CV for external attenuation and balance. Without it, ON and TEMP restore the gain set at the panel.')),
  ('B-SEND','Stereo send matrix    /    6 × 3    •    14 HP',('Move right for more destinations. Move down for more inputs. Use only one UP source for each matching column.','Each knob sets one stereo crosspoint. UP is added once per bank and stays out of the horizontal path.')),
  ('B-CV','Six-channel balance and VCA controller    /    8 HP',('Connect this board to the adjacent B:MIX. The B:MIX contains the actual gain cells.','VCA is nominally 0 to +5 V with +5 V normal. BAL is nominally −5 to +5 V with ground normal.'))]:
   b=Board(name,title)
   if name=='B-MIX':
    for i in '123456':mixrow(b,i)
-   mixmeters(b);summer(b,'M');phones(b)
+   mixmeters(b);summer(b,'M');phones(b);protection(b);indicators(b)
   if name=='B-SEND':
    for j in [1,3,5]:sendrows(b,j)
    for c in 'ABC':summer(b,c)
+   indicators(b)
   if name=='B-CV':
    for i in '123456':cvrow(b,i)
   links(b);power(b)
-  note(b.root,16,177,'LINKING     /     '+name,*notes)
-  b.root.txt(16,195,'A2.0    •    Preliminary circuits for review. Panel fit, current, noise, headroom and component choices remain open.',1.1)
+  note(b.root,16,195 if name=='B-MIX' else 177,'LINKING     /     '+name,*notes)
+  b.root.txt(16,213 if name=='B-MIX' else 195,'A2.2    •    Preliminary circuits for review. Panel fit, current, noise, headroom and component choices remain open.',1.1)
   b.save()
   (TMP/(b.name+'-hdr.json')).write_text(json.dumps(b.jacks))
 if __name__=='__main__':build()

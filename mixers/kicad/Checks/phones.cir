@@ -1,0 +1,33 @@
+* A2.2 PHONES piecewise control. Normalized clockwise travel is the sweep variable.
+* Ideal 0..5 V output clamps, grounded 5k load per SSI2162 control.
+Vcc vcc 0 5
+Vk rot 0 0
+Rup vcc mid 10k
+Rdn mid 0 19.6k
+Esp span 0 mid 0 1
+Rp1 span raw R=max(0.001,10000*v(rot))
+Rp2 raw 0 R=max(0.001,10000*(1-v(rot)))
+Rfail span raw 1meg
+Epot w 0 raw 0 1
+Rk1 span neg 10k
+Rk2 knee neg 30k
+Bk knee 0 V=min(5,max(0,1e5*(V(w)-V(neg))))
+R1 w mix 16.9k
+R2 knee mix 10k
+Cf mix 0 220n
+Ectl ctl 0 mix 0 1
+Rsl ctl 0 5k
+Rsr ctl 0 5k
+Bdb gain 0 V=-V(ctl)/0.033
+.control
+dc Vk 0 1 .01
+meas dc gain_0 FIND v(gain) AT=0
+meas dc gain_25 FIND v(gain) AT=.25
+meas dc gain_50 FIND v(gain) AT=.50
+meas dc gain_75 FIND v(gain) AT=.75
+meas dc gain_90 FIND v(gain) AT=.90
+meas dc gain_100 FIND v(gain) AT=1
+print v(gain)
+quit
+.endc
+.end
