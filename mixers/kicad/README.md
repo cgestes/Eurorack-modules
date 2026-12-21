@@ -1,18 +1,18 @@
-# B:MIX A2.3.2 · Stereo mixer and linked sends
+# B:MIX A2.3.3 · Stereo mixer and linked sends
 
 **Schematic ready for 4-layer prototype layout.** See [hardware preparation](../PREPARATION.md) and [1:1 fit study](Checks/fit.svg).
 
-**A2.3.2 audio-grade schematic revision.** Pure `OPA1679` + `SSI2164`/`SSI2162` Class AB (`20 kΩ`, ~100 dB 6-channel bus SNR, `11.5 kΩ DNP` mode footprints) + `TLV9064` control (`±1.6 mV` max offset) with **`C0G` feedback compensation (`10 pF`/`22 pF`) on every gain stage (`≥ 74°` phase margin)**, single-gang `B10k` level pots on `B:MIX` driving the VCA CV directly, fixed unity main/send outputs (`470 Ω / 0.5 W`, no master level pot), `4.7 µF / 50 V X7R` AC coupling, decoupled clickless mutes (`220 kΩ` startup pull-up) + fast `16 kHz` B:CV path, `4.7 kΩ` meter isolation, differential `MAIN UP`/`SUM UP` receivers with per-receiver `100 Ω` + `10 pF C0G` matching, verified Omron `G6K-2F-Y` relay + `OPA1688` WSON-8 DRG (`5.6 kΩ` I/V, `4.7 Ω` out), and MOSFET (`SI2307CDS`/`SI2304DDS`) polarity protection + ferrite/electrolytic bulk filtering.
+**A2.3.3 audio-grade schematic revision.** Pure `OPA1679` + `SSI2164` Class AB (`20 kΩ`, ~100 dB 6-channel bus SNR, `11.5 kΩ DNP` mode footprints) + `TLV9064` control (`±1.6 mV` max offset) with **`C0G` feedback compensation (`10 pF`/`22 pF`) on every gain stage (`≥ 74°` phase margin)**, single-gang `B10k` channel level pots on `B:MIX` driving the VCA CV directly, fixed unity main/send outputs (`470 Ω / 0.5 W`, no master level pot), `4.7 µF / 50 V X7R` AC coupling, decoupled clickless mutes (`220 kΩ` startup pull-up) + fast `16 kHz` B:CV path, `4.7 kΩ` meter isolation, differential `MAIN UP`/`SUM UP` receivers with per-receiver `100 Ω` + `10 pF C0G` matching, a simple AC-coupled headphone output (`Dual A10k -> OPA1688 SOIC-8 -> 22 Ω / 0.5 W -> TRS`), and MOSFET (`SI2307CDS`/`SI2304DDS`) polarity protection + ferrite/electrolytic bulk filtering.
 
 [All 36 sheets](B-MIX-A2-schematics.pdf) · [Test results](Checks/results.txt) · [Panel references](Panel-map.csv) · [Header pinout](Connector-pinout.csv) · [Parts review](Parts-review.csv)
 
 | Open in KiCad | Review PDF | Sheets | Parts per module |
 |---|---|---:|---:|
-| [B:MIX · 10 HP](B-MIX/B-MIX.kicad_pro) | [Stereo mixer](B-MIX/B-MIX.pdf) | 15 | 754 |
+| [B:MIX · 10 HP](B-MIX/B-MIX.kicad_pro) | [Stereo mixer](B-MIX/B-MIX.pdf) | 15 | 735 |
 | [B:SEND · 14 HP](B-SEND/B-SEND.kicad_pro) | [Stereo sends](B-SEND/B-SEND.pdf) | 11 | 308 |
 | [B:CV · 8 HP](B-CV/B-CV.kicad_pro) | [Balance and VCA](B-CV/B-CV.pdf) | 10 | 332 |
 
-Keep the folders intact. Each project includes a local symbol library, candidate panel footprints and a root sheet with a hierarchy index. Counts include passives (including 4 DNP mode-resistor sites on B:MIX), panel parts and headers. All footprints are assigned and pad-checked against KiCad 10. Plan roughly **~190 mA on `+12 V`** and **~100 mA on `−12 V`** idle per B:MIX, and **~50 mA on `+12 V`** per B:CV.
+Keep the folders intact. Each project includes a local symbol library, candidate panel footprints and a root sheet with a hierarchy index. Counts include passives (including 3 DNP mode-resistor sites on B:MIX), panel parts and headers. All footprints are assigned and pad-checked against KiCad 10. Plan roughly **~165 mA on `+12 V`** and **~100 mA on `−12 V`** idle per B:MIX, and **~50 mA on `+12 V`** per B:CV.
 
 ## Signal path and meters
 
@@ -42,9 +42,9 @@ On B:MIX, `SW1–SW6` (`ON-OFF-(ON)`) use `10 kΩ` pull-up + `1 kΩ / 220 nF` de
 
 ## Headphones
 
-Sheet 10 shares the buffered `@VSPAN` (`3.311 V`) two-slope control (`1 MΩ` open-wiper mute fail-safe) driving an AC-coupled (`4.7 µF / 50 V X7R`) Class AB [SSI2162](https://www.soundsemiconductor.com/downloads/ssi2162datasheet.pdf) (`22 kΩ` in, `110 Ω + 2.2 nF C0G` comp, `5.6 kΩ || 82 pF C0G` I/V -> `-13.1 dB @ 32 Ω` / `-12.1 dB @ 250 Ω`, keeping 10 Vpk main peaks at `69 mA pk`, below `OPA1688`'s `75 mA` limit). An [OPA1688](https://www.ti.com/lit/ds/symlink/opa1688.pdf) in thermally enhanced **`WSON-8-1EP` (DRG)** (verified DRG pinout: `1=+INA, 2=V+, 3=V−, 4=+INB, 5=−INB, 6=OUTB, 7=OUTA, 8=−INA, 9=EP=−12A`) drives `4.7 Ω / 0.25 W` series resistors into an **Omron `G6K-2F-Y`** 5 V gold-contact DPDT relay (verified pinout: `1=K+, 8=K−, 3/6=COM, 4/5=NO, 2/7=NC`; NC contacts ground `PH_L/PH_R` during startup, shutdown, and faults, with `BAT54WS` flyback clamp across the 21 mA coil). The [LTC2909ITS8-5](https://www.analog.com/media/en/technical-documentation/data-sheets/2909fb.pdf) triple rail monitor (`+10.05 V`, `-10.0 V`, `+4.425 V`, 200 ms delay) controls `2N7002` `Q9` (`@DISABLE`).
+Sheet 10 keeps the shared `@VSPAN` (`3.311 V`) reference buffer for channel level pots `RV1–RV6` and clickless mutes, and drives the headphone output directly from the non-inverted main bus (`@BUS_L`/`@BUS_R`): `4.7 µF / 50 V X7R` (`1206`, `f_c = 1.8 Hz`) -> `10 kΩ` -> **Dual `A10k` pot** (`RV7`, `100 kΩ` wiper-to-`GND` fail-safe) -> [OPA1688](https://www.ti.com/lit/ds/symlink/opa1688.pdf) unity-gain buffer in standard **`SOIC-8`** (`1=OUTA, 2=−INA, 3=+INA, 4=−12A, 5=+INB, 6=−INB, 7=OUTB, 8=+12A`; `±75 mA` output current) -> **`22 Ω / 0.5 W`** (`1206`) series resistors -> `3.5 mm` TRS jack (`J15`, `100 kΩ` bleed to `GND`). Full-CW gain is **`−11.3 dB` into `32 Ω`** (`31 mW` @ `5 Vpk`, `44 mA pk`) and **`−7.5 dB` into `250 Ω`** (`10 mW` @ `5 Vpk`), and a dead short at `OPA1688`'s `±75 mA` current limit dissipates only `124 mW` in the `22 Ω / 0.5 W` resistor. Sheet 11 keeps the [LTC2909ITS8-5](https://www.analog.com/media/en/technical-documentation/data-sheets/2909fb.pdf) triple rail monitor (`+10.05 V`, `-10.0 V`, `+4.425 V`, 200 ms delay) + `2N7002` `Q9` (`@DISABLE`) solely to protect the six `TMUX1574` switches during power sequencing.
 
-**Use 32 Ω and 250 Ω dummy loads before connecting headphones.** Measure DC, startup, abrupt rail loss, slow ramps, short interruptions, plug insertion, shorts, maximum level, distortion and driver temperature. The rail monitor cannot sense output DC or guarantee silent switching. The design has no limiter.
+**Unplug headphones before powering the rack (no output relay), and test on 32 Ω and 250 Ω dummy loads before wearing headphones.** The design has no limiter.
 
 ## Build up to 12 × 12 stereo
 
@@ -74,7 +74,7 @@ Each pot sets K from 0 to 5 V. The BAL input is nominally −5 to +5 V with a gr
 
 ## Before layout
 
-- Review the reported schematic issues first. Check the provisional DW9, PJ366ST and SSI2162 assignments on B:MIX against the exact parts. Confirm switch direction, TRS contacts, pot slots and package dimensions.
+- Review the reported schematic issues first. Check the provisional DW9 and PJ366ST assignments on B:MIX against the exact parts. Confirm switch direction, TRS contacts, pot slots and package dimensions.
 - Check every optical centre, dual emitter, pot, jack, cable exit and rear header in a physical mockup. Coordinates use the upper left viewed from the front.
 - Prototype a stereo channel, a loaded send, the meter and the headphone path first. Check offsets, centre balance, VCA tracking near zero, control recovery from saturation, simultaneous mute and thermal margin. Use matched 0.1% ratios in the audio summers, monitor dividers and CV arithmetic.
 - Verify keyed power connectors, diode orientation, rail paths, bypass placement and return currents against the repository PCB guidelines.
@@ -94,5 +94,5 @@ scratch="$(mktemp -d)"
 ```
 
 - [verify.py](Checks/verify.py) works on temporary copies. It checks ERC, fresh XML netlists, reference and pin sets, part values, assigned footprint pins, supplies, meters, audio and control paths, 81 panel sites and 194 cable pins. The 3,360 ideal B:CV arithmetic checks stop before the cable resistors. Review the baseline separately for intentional edits.
-- [operating_points.py](Checks/operating_points.py) runs the four simplified SPICE models and checks power and component limits. The 54 sequencing cases exercise an ideal timer truth table. They omit real supply waveforms, contact lag and audio transients.
+- [operating_points.py](Checks/operating_points.py) runs the three simplified SPICE models (`audio`, `mute`, `peak`) and checks phase margins, power and component limits. The 54 sequencing cases exercise an ideal timer truth table. They omit real supply waveforms and audio transients.
 - [linked.py](Checks/linked.py) writes its generated files in the scratch directory. Four patterns, 25 excitations and 52 observations give 5,200 comparisons for the 12 × 12 stereo grid. This model includes cable resistors, receivers and send wiper loads. Its ideal amplifiers cannot predict clipping or stability.

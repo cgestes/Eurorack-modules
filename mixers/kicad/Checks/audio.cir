@@ -1,6 +1,6 @@
-* Ideal one-side full-level review of B:MIX A2.3.1.
+* Ideal one-side full-level review of B:MIX A2.3.3.
 * Pure OPA1679 inverting channel (4u7 X7R coupling) + SSI2164 Class AB (20k/20k) + Main 10k sum + 470R out.
-* AC-coupled SSI2162 (22k/5k6) + OPA1688 (WSON-8 DRG) + 4.7R + G6K-2F-Y (0.05R) headphones.
+* Simple headphones: @BUS -> 4.7u X7R -> 10k -> Dual A10k (CW, 100k wiper shunt) -> OPA1688 (SOIC-8) -> 22R / 0.5W -> TRS.
 Vin jack 0 dc 0 ac 1
 R1 jack rf 2.2k
 Crf rf 0 150p
@@ -28,24 +28,18 @@ Cinv2 bus rest 22p
 Ep bus 0 0 rest 1e7
 Rout bus out 470
 Rload out 0 100k
-* Headphones: AC coupled 4.7u -> 22k -> SSI2162 -> 5.6k || 82p -> OPA1688 -> 4.7R -> G6K (0.05R)
-Chp neg hpa 4.7u
-R210 hpa phi 22k
-Vph phi 0 0
-F2162 0 phiv Vph 1
-R212 phpre phiv 5.6k
-C67 phpre phiv 82p
-Eph phpre 0 0 phiv 1e7
-Ebuf phdrv 0 phpre 0 1
-R213 phdrv pre 4.7
-Rbleed pre 0 100k
-Rrel32 pre hp32 0.05
+* Headphones: AC coupled 4.7u -> 10k -> A10k pot (CW = 10k to GND) || 100k -> OPA1688 -> 22R -> 32R / 250R
+Chp bus hpa 4.7u
+Rhp1 hpa hpw 10k
+Rpot hpw 0 10k
+Rshunt hpw 0 100k
+Ebuf phdrv 0 hpw 0 1
+R213 phdrv hp32 22
 R214a hp32 0 100k
 Rdummy32 hp32 0 32
 * Parallel 250 ohm headphone test branch
-Ebuf2 phdrv2 0 phpre 0 1
-R213b phdrv2 pre2 4.7
-Rrel250 pre2 hp250 0.05
+Ebuf2 phdrv2 0 hpw 0 1
+R213b phdrv2 hp250 22
 R214b hp250 0 100k
 Rdummy250 hp250 0 250
 .control

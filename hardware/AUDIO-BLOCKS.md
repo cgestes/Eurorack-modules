@@ -1,9 +1,9 @@
 # Reusable Eurorack audio circuit blocks
 
-Vetted analog building blocks distilled from [B:MIX A2.3.1](../mixers/kicad/README.md), datasheet audits, and SPICE verification. Use these as starting points for future clean-audio Eurorack modules so pinout traps, noise regressions, and link crosstalk do not repeat.
+Vetted analog building blocks distilled from [B:MIX A2.3.3](../mixers/kicad/README.md), datasheet audits, and SPICE verification. Use these as starting points for future clean-audio Eurorack modules so pinout traps, noise regressions, and link crosstalk do not repeat.
 
 > [!NOTE]
-> All numbers below are derived from manufacturer datasheets and idealized ngspice simulations (`B:MIX A2.3.1`). Hardware bench verification (noise floor, THD, thermal rise, relay timing, and mute thump) is still required on the first prototype build.
+> All numbers below are derived from manufacturer datasheets and idealized ngspice simulations (`B:MIX A2.3.3`). Hardware bench verification (noise floor, THD, thermal rise, and mute thump) is still required on the first prototype build.
 
 ---
 
@@ -66,34 +66,33 @@ Toggle (DW9) -> 10k pull-up + 1k / 220n debounce -> 74HC14 (LIVE / MUTE)
 
 ---
 
-## 3. Headphone output stage (`SSI2162` + `OPA1688` + `G6K-2F-Y` + `LTC2909`)
+## 3. Headphone output stage (`Dual A10k` + `OPA1688` SOIC-8 + `22 Ω`)
 
-### Reference topology
+For a Eurorack mixer or output module, a passive log pot directly into a high-current audio op-amp is the practical sweet spot: tiny footprint, zero extra VCA/relay current draw, effortless soldering, and cleaner than any extra active stage.
+
+### Default clean topology (used in `B:MIX A2.3.3`)
 
 ```text
-Main Bus -> 4.7uF/50V X7R -> 22k -> SSI2162 (Class AB, 110R + 2.2nF C0G comp)
-         -> OPA1679 I/V (5.6k || 82p C0G) -> OPA1688 (WSON-8 DRG, EP -> -12A)
-         -> 4.7R / 0.25W -> Omron G6K-2F-Y DPDT relay -> 3.5 mm TRS jack
+Main Bus -> 4.7uF/50V X7R (1206) -> 10k -> Dual A10k pot (100k wiper shunt to GND)
+         -> OPA1688 (SOIC-8 unity follower) -> 22R / 0.5W (1206) -> 3.5 mm TRS jack
 ```
 
-* **Level & current budgeting on `±12 V`:** With `22 kΩ / 5.6 kΩ` and `4.7 Ω` series resistance, CW gain is **`−13.4 dB` into `32 Ω`** (`19 mW` @ `5 Vpk`, `69 mA pk` @ `10 Vpk`—safely below `OPA1688`'s `±75 mA` current limit) and **`−12.3 dB` into `250 Ω`**. Output impedance is `~4.8 Ω` (clean damping and flat response from 32 Ω to 300 Ω).
-* **Zero-distortion mechanical relay mute:** **Omron `G6K-2F-Y`** (5 V single-side stable DPDT, bifurcated gold-alloy contacts `~50 mΩ`, `21 mA` coil driven by `2N7002` with `BAT54WS` flyback diode) eliminates PhotoMOS `R_ON` modulation distortion and actively grounds `PH_L`/`PH_R` via its NC contacts whenever power is off, ramping, or faulted.
-* **Triple-rail supervisor:** **`LTC2909ITS8-5`** monitors `+12A` (`+10.05 V`), `−12A` (`−10.0 V`, `BAT54WS` clamp if `−12 V` arrives first), and `+5C` (`+4.425 V`) with a `200 ms` startup delay and instant release on rail drop.
-* **Two-slope volume pot with fail-safe:** Single-gang `B10k` pot + `1 MΩ` pull-up to `VSPAN` (mutes safely if a wiper ever opens) -> `TLV9064` two-slope network (`−28.1 dB @ 25%`, `−18.7 dB @ 50%`, `−9.4 dB @ 75%`, `0 dB @ 100%`).
+* **Level & current budgeting on `±12 V`:** `4.7 µF` into `10 kΩ + A10k` gives `f_c = 1.8 Hz` (`−0.03 dB` at `20 Hz`). Full-CW gain is **`−11.3 dB` into `32 Ω`** (`31 mW` @ `5 Vpk`, `44 mA pk`) and **`−7.5 dB` into `250 Ω`** (`10 mW` @ `5 Vpk`).
+* **Why `OPA1688` in standard `SOIC-8` (`±75 mA`, `−110 dB` THD+N, `±10 pA` CMOS input bias):** Standard dual op-amp pinout (`1=OUTA, 2=−INA, 3=+INA, 4=V−, 5=+INB, 6=−INB, 7=OUTB, 8=V+`), zero pot-wiper DC offset scratchiness, and plenty of headroom on `±12 V`. A budget drop-in alternative is `NJM4556A` (`SOIC-8`, `±70 mA`, bipolar).
+* **Why `22 Ω / 0.5 W` (`1206`) series output resistors:** Isolates headphone cable capacitance so the unity follower stays unconditionally stable, keeps frequency-response tilt negligible on `32–300 Ω` studio headphones, and limits dead-short dissipation to `124 mW` at `OPA1688`'s `±75 mA` current limit (`<< 500 mW`).
+* **Trade-off:** No power-on pop relay — unplug headphones before switching the rack on/off, and accept normal dual-pot L/R tracking (`±1–2 dB`) on cue monitoring.
 
-### Verified pinout traps (check every layout!)
+### Optional hi-fi / anti-thump upgrades (for a dedicated studio/IEM headphone module)
+* **High-current / low-Z IEM driver:** Upgrade `OPA1688` to **TI `OPA1622`** (`VSON-10 DRC`, **`+145 / −130 mA`**, **`−119 dB` THD+N @ 100 mW / 32 Ω**, `±18 V` supplies, `4.7 Ω` series resistor—note its exposed thermal pad connects to **`V−`**, never `GND`). Avoid `TPA6120A2` in cramped Eurorack unless space and heat dissipation allow it.
+* **Zero-thump mechanical mute relay:** Add an **Omron `G6K-2F-Y`** (`5 V` / `21 mA` single-side stable DPDT, bifurcated gold-alloy contacts `~50 mΩ`, `BAT54WS` flyback diode) driven by an **`LTC2909ITS8-5`** triple-rail supervisor (`200 ms` startup delay) so NC contacts short `PH_L`/`PH_R` to `GND` during power-up/down.
 
 > [!CAUTION]
-> Both parts below have non-obvious pinouts that caused schematic bugs in an earlier draft—verify directly against the datasheet drawings before any PCB layout.
-
-| Part & Package | Verified Datasheet Pinout | Trap to Avoid |
-|---|---|---|
-| **`OPA1688` WSON-8 (`DRG`)** | `1 = +IN A`, `2 = V+`, `3 = V−`, `4 = +IN B`, `5 = −IN B`, `6 = OUT B`, `7 = OUT A`, `8 = −IN A`, `9 (EP) = V−` | **Not pin-compatible with SOIC-8 (`D`)**! Thermal pad (`EP`) connects to **`V−` (`−12A`)**, never `GND`. |
-| **Omron `G6K-2F-Y` (5 V)** | `1 = Coil +` (`+5C`), `8 = Coil −` (`Q9`), `3 = COM1`, `4 = NO1`, `2 = NC1`, `6 = COM2`, `5 = NO2`, `7 = NC2` | Coil is **polarized** (`1 = +`, `8 = −`); swapping COM (`3,6`) and NO (`4,5`) shorts the amp to ground at rest. |
-
-### When to step up the headphone driver
-* **Dedicated standalone headphone/monitoring module (16 Ω IEMs, high SPL, or dual jacks):** Upgrade `OPA1688` (`±75 mA`, `−110 dB` THD+N) to **TI `OPA1622`** (`VSON-10 DRC`, **`+145 / −130 mA`**, **`−119 dB` THD+N @ 100 mW / 32 Ω**, `±18 V` supplies—note its exposed thermal pad also connects to **`V−`**, never `GND`). Keep the same `SSI2162` + `4.7 Ω` + `G6K-2F-Y` + `LTC2909` wrapper.
-* Avoid `TPA6120A2` in compact Eurorack unless space and heat dissipation allow it (runs hot on `±12 V`, requires `≥ 10 Ω` output resistors, strict CFA layout).
+> **Verified pinout traps if using the optional WSON / relay upgrades:** Both parts below have non-obvious pinouts that caused bugs in an earlier draft—verify directly against the datasheet drawings before layout.
+>
+> | Part & Package | Verified Datasheet Pinout | Trap to Avoid |
+> |---|---|---|
+> | **`OPA1688` WSON-8 (`DRG`)** | `1 = +IN A`, `2 = V+`, `3 = V−`, `4 = +IN B`, `5 = −IN B`, `6 = OUT B`, `7 = OUT A`, `8 = −IN A`, `9 (EP) = V−` | **Not pin-compatible with SOIC-8 (`D`)**! Thermal pad (`EP`) connects to **`V−` (`−12A`)**, never `GND`. |
+> | **Omron `G6K-2F-Y` (5 V)** | `1 = Coil +` (`+5C`), `8 = Coil −` (`Q9`), `3 = COM1`, `4 = NO1`, `2 = NC1`, `6 = COM2`, `5 = NO2`, `7 = NC2` | Coil is **polarized** (`1 = +`, `8 = −`); swapping COM (`3,6`) and NO (`4,5`) shorts the amp to ground at rest. |
 
 ---
 

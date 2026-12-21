@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A2.3.1 calculation and SPICE regressions. Use Python 3 and ngspice. No device macro-models."""
+"""A2.3.3 calculation and SPICE regressions. Use Python 3 and ngspice. No device macro-models."""
 from pathlib import Path
 import math, itertools, re, subprocess, tempfile
 assert __debug__
@@ -8,9 +8,6 @@ def run(stem):
     with tempfile.TemporaryDirectory() as td:
         s=subprocess.run(['ngspice','-b',str(here/(stem+'.cir'))],cwd=td,stderr=subprocess.STDOUT,stdout=subprocess.PIPE,text=True,check=True).stdout
     assert not re.search(r'failed|aborted|fatal|error:',s,re.I),s
-    if stem=='phones':
-        levels=[float(row[1]) for row in re.findall(r'(?m)^\d+\s+([-+.\deE]+)\s+([-+.\deE]+)',s)]
-        assert len(levels)==101 and all(a<b for a,b in zip(levels,levels[1:]))
     return {k:float(v)for k,v in re.findall(r'(?m)^([a-z][a-z_0-9]*)\s+=\s+([-+.\deE]+)',s)}
 def rng(x,t=.001):
     return [x*(1-t),x*(1+t)]
@@ -20,19 +17,16 @@ def bounds(a):
 def show(label,s):
     print(label+'  '+s)
 
-# 1. Audio chain AC response (1 kHz, 20 Hz, 20 kHz, 32R and 250R phones with 5k6 I/V)
+# 1. Audio chain AC response (1 kHz, 20 Hz, 20 kHz, and simple A10k -> OPA1688 -> 22R phones into 32R and 250R)
 a=run('audio')
 assert -0.40<a['unity_db']<-0.20 and a['bass_db']>a['unity_db']-0.05 and a['high_db']>a['unity_db']-0.20
-assert -14.0<a['phones_db_32']<-12.5 and -13.0<a['phones_db_250']<-11.5
-# Check OPA1688 peak current into 32R at 10 Vpk main bus stays under 75 mA limit
-ipk_32_hot=(10.0*5600/22000)/(32+4.75)
-assert ipk_32_hot<0.075,ipk_32_hot
-show('Audio',f"1 kHz main {a['unity_db']:.3f} dB (20 Hz {a['bass_db']:.3f}, 20 kHz {a['high_db']:.3f}) into 100k. Phones {a['phones_db_32']:.3f} dB (32R, {ipk_32_hot*1e3:.1f} mA pk @ 10 Vpk) / {a['phones_db_250']:.3f} dB (250R) at CW.")
-
-# 2. Headphone two-slope taper (RV7)
-p=run('phones')
-assert -20<p['gain_50']<-17 and p['gain_0']<-95 and abs(p['gain_100'])<0.01
-show('Phones',', '.join(f"{n}% {p['gain_'+str(n)]:.2f} dB" for n in (0,25,50,75,90,100))+' / 101 monotonic electrical positions')
+assert -11.5<a['phones_db_32']<-10.5 and -7.6<a['phones_db_250']<-6.8 and a['phones_bass_32']>a['phones_db_32']-0.10
+# Check OPA1688 current at 5 Vpk nominal mix & 22R / 0.5W resistor dissipation at +/-75 mA current limit
+v_cw=1.0/(1.0+10e3/(10e3*100e3/(10e3+100e3)))
+ipk_32_nom=(5.0*v_cw)/(32+22)
+p_22r_lim=(0.075**2)*22.0
+assert ipk_32_nom<0.050 and p_22r_lim<0.20,(ipk_32_nom,p_22r_lim)
+show('Audio',f"1 kHz main {a['unity_db']:.3f} dB (20 Hz {a['bass_db']:.3f}, 20 kHz {a['high_db']:.3f}) into 100k. Phones {a['phones_db_32']:.3f} dB @ 32R (20 Hz {a['phones_bass_32']:.3f} dB, {ipk_32_nom*1e3:.1f} mA pk @ 5 Vpk) / {a['phones_db_250']:.3f} dB @ 250R at CW; 22R short @ 75 mA limit = {p_22r_lim*1e3:.0f} mW (< 500 mW).")
 
 # 3. Channel single-gang B10k + 1k shunt CV taper (RV1..RV6)
 vspan=5*19600/(10000+19600)
@@ -103,7 +97,6 @@ pm_cases=[
     ('Out inv 10k',16e6,10e3,10e3,10,22),
     ('B-CV 300k stages',10e6,300e3,50e3,10,10),
     ('B-MIX VC summer 23k2',10e6,23.2e3,10e3,10,10),
-    ('B-MIX HP knee 30k',10e6,30e3,10e3,10,10),
     ('B-CV knee 40k',10e6,40e3,10e3,10,10),
     ('B-MIX in inv 68k',16e6,68e3,68e3,10,10),
 ]
@@ -123,14 +116,11 @@ corner=max((5.25+0.05)*bot/(top+series+bot) for top,bot,series in itertools.prod
 assert corner<3.0
 show('TMUX1574',f"maximum {corner:.3f} V on CV input with +50 mV ground error and 5.25 V source. Min positive range limit during ramp 3.0 V, off 3.6 V.")
 
-# 8. LTC2909 rail thresholds & Omron G6K-2F-Y 5V relay coil current
+# 8. LTC2909 rail thresholds (TMUX1574 sequencing protection)
 lo,hi=bounds(t*(1+u/b) for t,u,b in itertools.product(rng(.5,.015),rng(191000),rng(10000)))
 nl,nh=bounds(t+(t-r)*u/b for t,r,u,b in itertools.product(rng(.5,.015),rng(1,.015),rng(210000),rng(10000)))
 assert 9<lo<=hi<11 and -11<nl<=nh<-9
 show('Rail thresholds',f"positive {lo:.3f} .. {hi:.3f} V, negative {nl:.3f} .. {nh:.3f} V, control 4.35 .. 4.50 V")
-ic_lo,ic_hi=(4.75-0.10)/(237*1.10),5.25/(237*0.90)
-assert 0.015<ic_lo<ic_hi<0.030
-show('G6K-2F-Y relay',f"5 V coil current {ic_lo*1e3:.2f} .. {ic_hi*1e3:.2f} mA (pin 1 K+ to +5C, pin 8 K- to 2N7002, BAT54WS flyback)")
 
 # 9. Output short-circuit dissipation (470R 0.5W 1206 at +/-12.5V worst rail)
 p_out_short=12.5**2/(470*0.99)

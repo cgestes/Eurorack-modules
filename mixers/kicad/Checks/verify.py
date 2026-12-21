@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression checks against the A2.3.1 reference mapping. Run with Python 3 and KiCad 10."""
+"""Regression checks against the A2.3.3 reference mapping. Run with Python 3 and KiCad 10."""
 import itertools, csv, subprocess, json, os, re, collections, tempfile, shutil
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -64,18 +64,19 @@ class Test:
    def get(*nums):return tuple(a[str(x)]for x in nums)
    if v in ['OPA1679','TLV9064','OPA1688']:
     if v=='OPA1688':
-     # Exact TI OPA1688 WSON-8 (DRG) pinout: 1=+INA, 2=V+, 3=V-, 4=+INB, 5=-INB, 6=OUTB, 7=OUTA, 8=-INA, 9=EP(V-)
-     eq(get(2,3,9),('+12A','-12A','-12A'))
-     for i,j,k in [(1,8,7),(4,5,6)]:
+     # Standard TI OPA1688 SOIC-8 (D) pinout: 1=OUTA, 2=-INA, 3=+INA, 4=V-, 5=+INB, 6=-INB, 7=OUTB, 8=V+
+     eq(get(8,4),('+12A','-12A'))
+     for i,j,k in [(3,2,1),(5,6,7)]:
       self.ops.append((*get(i,j,k),v))
     else:
      eq(get(4,11),('+5C','GND') if v=='TLV9064' else ('+12A','-12A'))
      for i,j,k in [(3,2,1),(5,6,7),(10,9,8),(12,13,14)]:
       self.ops.append((*get(i,j,k),v))
    if v.startswith('SSI'):
-    eq(get(16,9,8) if v=='SSI2164'else get(10,6,5),('+12A','-12A','GND'))
+    eq(v,'SSI2164')
+    eq(get(16,9,8),('+12A','-12A','GND'))
     self.ssi_ab.append(a['1'])
-    for i,j,k in ([(2,3,4),(7,6,5),(10,11,12),(15,14,13)] if v=='SSI2164'else [(2,3,4),(9,8,7)]):
+    for i,j,k in [(2,3,4),(7,6,5),(10,11,12),(15,14,13)]:
      inn,ctl,out=get(i,j,k)
      self.vca[inn]=(ctl,out,v)
    if v=='TMUX1574':
@@ -176,8 +177,8 @@ class Test:
   neg=one(o for pl,m,o,k in self.ops if pl=='GND' and m==tap and k=='OPA1679')
   eq(self.link(tap,ratio,1),neg)
   eq(self.link(tap,'22p C0G' if mix else '10p C0G'),neg)
-  if mix:eq(neg,'MAIN_N'+s)
   pos=self.invert(neg,'10k','10k','OPA1679','22p C0G')
+  if mix:eq(pos,'BUS_'+s)
   eq(self.link(pos,'100R'),'DN'+tag)
   key='main'+s if mix else 'out'+tag
   eq(self.link(pos,'470R / 0.5W'),self.jack(key,'T'))
@@ -219,25 +220,18 @@ class Test:
   eq(self.link(u['5'],'15k'),'+5C');eq(self.link(u['5'],'470k'),'GND')
   eq(self.part('2N7002'),{'1':u['5'],'2':'GND','3':'DISABLE'})
   eq(self.link('DISABLE','10k'),'+5C')
-  # Exact Omron G6K-2F-Y datasheet pinout: 1=K+, 8=K-, 3/6=COM, 4/5=NO, 2/7=NC
-  relay=self.part('G6K-2F-Y')
-  eq((relay['1'],relay['8']),('+5C','DISABLE'))
-  eq(self.link('DISABLE','BAT54WS',2),'+5C')
-  for s,no,com,nc in [('L','4','3','2'),('R','5','6','7')]:
-   eq((relay[no],relay[com],relay[nc]),('DRV_'+s,'PH_'+s,'GND'))
-   eq(self.link(relay[no],'100k'),'GND');eq(self.link(relay[com],'100k'),'GND')
-   eq(relay[com],self.jack('hpjack','T'if s=='L'else'R'))
-   eq(len(self.adj[relay[com]]),1)
+  assert 'G6K-2F-Y' not in self.val.values()
+  assert 'SSI2162' not in self.val.values()
   eq(len([1 for v in self.val.values()if v=='TMUX1574']),6)
 
- def cell(self,n,phone=False):
-  vin=self.link(n,'22k'if phone else '20k',1)
+ def cell(self,n):
+  vin=self.link(n,'20k',1)
   ctl,out,v=self.vca[vin]
-  eq(v,'SSI2162' if phone else 'SSI2164')
-  eq(self.link(self.link(vin,'110R'if phone else '220R'),'2n2 C0G'if phone else '1n2 C0G'),'GND')
+  eq(v,'SSI2164')
+  eq(self.link(self.link(vin,'220R'),'1n2 C0G'),'GND')
   o=one(o for pl,m,o,k in self.ops if pl=='GND' and m==out and k=='OPA1679')
-  eq(self.link(out,'5k6' if phone else '20k'),o)
-  eq(self.link(out,'82p C0G' if phone else '68p C0G'),o)
+  eq(self.link(out,'20k'),o)
+  eq(self.link(out,'68p C0G'),o)
   return ctl,o
 
  def mix(self):
@@ -279,25 +273,23 @@ class Test:
     n=one(m for pl,m,o,k in self.ops if pl==sumnode and o==vc and k=='TLV9064')
     eq(self.link(n,'23k2'),vc);eq(self.link(n,'10p C0G'),vc);eq(self.link(n,'10k'),'GND')
   self.protect()
-  eq(self.jack('phones',3),'GND')
-  eq(self.jack('phones',1),'VSPAN');pot=self.jack('phones',2)
-  eq(self.link(pot,'1M'),'VSPAN')
   raw=one(pl for pl,m,o,k in self.ops if m==o=='VSPAN' and k=='TLV9064')
   eq(self.link(raw,'10k'),'+5C');eq(self.link(raw,'19k6'),'GND');eq(self.link(raw,'100n'),'GND')
-  w=self.follow(pot,'TLV9064')
-  inv=self.link('VSPAN','10k')
-  knee=self.link(inv,'30k')
-  eq(self.link(inv,'10p C0G'),knee)
-  assert (w,inv,knee,'TLV9064') in self.ops
-  combo=self.link(knee,'10k')
-  eq(self.link(w,'16k9'),combo);eq(self.link(combo,'220n'),'GND')
-  phvc=self.follow(combo,'TLV9064')
+  eq(self.val[self.panel['phones']],'A10k')
+  eq(len(self.pin[self.panel['phones']]),6)
   for s in 'LR':
    bus,neg=self.sumtest('M',s)
    self.metertest([bus,neg],'meter'+s)
-   hp_ac=self.link(neg,'4u7/50V X7R')
-   vc,out=self.cell(hp_ac,True);eq(vc,phvc)
-   eq(self.link(self.follow(out,'OPA1688'),'4R7 / 0.25W'),'DRV_'+s)
+   off='LR'.index(s)*3
+   hp_ac=self.link(bus,'4u7/50V X7R')
+   eq(self.link(hp_ac,'10k'),self.jack('phones',3+off))
+   eq(self.jack('phones',1+off),'GND')
+   wiper=self.jack('phones',2+off)
+   eq(self.link(wiper,'100k'),'GND')
+   buf=self.follow(wiper,'OPA1688')
+   ph=self.link(buf,'22R / 0.5W')
+   eq(self.link(ph,'100k'),'GND')
+   eq(ph,self.jack('hpjack','T' if s=='L' else 'R'))
 
  def send(self):
   eq(sum(z=='OPA1679' for z in self.val.values()),8)

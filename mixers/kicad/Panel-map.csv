@@ -30,9 +30,9 @@ B-MIX,in6R,J12,17.57,98,AC input 6 · R
 B-MIX,mode6,SW6,28.05,98,Channel 6 · ON / OFF / TEMP
 B-MIX,vol6,RV6,44.6,98,Channel 6 level
 B-MIX,mainL,J13,5.75,112.58,Mix output L
-B-MIX,meterL,D45 D51,11.66,108.62,"Output L / green level, red peak warning"
+B-MIX,meterL,D45 D50,11.66,108.62,"Output L / green level, red peak warning"
 B-MIX,mainR,J14,17.57,112.58,Mix output R
-B-MIX,meterR,D48 D52,23.48,108.62,"Output R / green level, red peak warning"
+B-MIX,meterR,D48 D51,23.48,108.62,"Output R / green level, red peak warning"
 B-MIX,hpjack,J15,30.35,112.58,Headphones · 3.5 mm stereo TRS
 B-MIX,phones,RV7,44.6,112.58,Headphone volume
 B-SEND,aux1A,RV1,12.6,18,Channel 1 → send A
