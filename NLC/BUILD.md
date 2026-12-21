@@ -4,7 +4,7 @@ Run the commands below from this `NLC/` directory. From the repository root, act
 
 The native CAD files are the deliverables and can be edited directly in KiCad 10. Generators overwrite them, including manual edits. Keep a copy before regeneration. Bongo Fury has its own existing [build instructions](bongo-fury/BUILD.md); the shared collection generators do not rebuild it.
 
-Review generated placement before routing and the final routed board against the [shared PCB design checks](../PCB-DESIGN.md) before fabrication. In particular, verify bypass capacitors at the actual IC supply pins, their return loops and sensitive timing/clock routes. The generators and automated CAD checks do not complete this manual review.
+Review generated placement before routing and the final routed board against the [NLC PCB design notes](PCB-DESIGN.md) and [shared PCB design checks](../PCB-DESIGN.md) before fabrication. In particular, verify bypass capacitors at the actual IC supply pins, their return loops and sensitive timing/clock routes. The generators and automated CAD checks do not complete this manual review.
 
 On this Mac, use KiCad CLI at `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli` and KiCad Python at `/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3`. Panel/review tools use the repository's `.venv` with [requirements](bongo-fury/requirements.txt), Cairo and the system DIN Condensed/Alternate fonts. Set `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib` for Cairo here. No font installation is needed to open the existing polygon artwork.
 

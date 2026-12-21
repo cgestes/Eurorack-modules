@@ -1,0 +1,26 @@
+# NLC PCB design notes
+
+These notes apply to the ten NLC-based modules in this directory. Follow the [shared PCB design guidelines](../PCB-DESIGN.md), including electrical reverse-polarity protection on both Eurorack supply rails, bypass placement and return-path review, and the prohibition on ordinary vias in SMD solder pads.
+
+## Board and panel dimensions
+
+Keep each module's original NLC HP width. All panels are 128.5 mm tall; the [collection index](README.md) lists individual widths and projects.
+
+| Electronics boards | Height | Panel-relative Y envelope |
+|---|---:|---|
+| Beat Freqs, Bindubba, Divide & Conquer | 110 mm | 9.25–119.25 mm |
+| Hypster, Triple Sloth, Bongo Fury, Let's Splosh, Choral Generator, Razors, Valmorification | 108.5 mm | 10.00–118.50 mm |
+
+The 110 mm boards leave 1.25 mm at each end of a 112.5 mm rail opening. The [rhythm design review](RHYTHM-DESIGN-REVIEW.md) records the height corrections and Bindubba's NLC control spacing. Check the actual case and assembled hardware before treating fit as verified.
+
+Inspect Divide & Conquer's `64`, `128` and `256` labels in the plotted panel and on a 1:1 print. Distinct glyphs and spacing are required after width fitting; geometry checks alone do not establish legibility.
+
+## Collection checks
+
+Run commands from this `NLC/` directory using the interpreters and sequence in [BUILD.md](BUILD.md).
+
+- Run `scripts/check_mechanical_envelope.py` with KiCad Python after the final board save. It measures the native outline, pad and body envelope and records evidence tied to the board hash.
+- Run `scripts/check_collection.py` to verify the collection's native reports, measured-board hashes and fabrication ZIP contents.
+- Keep each module's `.kicad_dru`, final layout measurements and export evidence together. The shared via guard and exporters enforce the method and clearance requirements described in the repository's PCB design guidelines.
+
+The [initial design review](DESIGN-REVIEW.md), [review follow-up](REVIEW-FOLLOWUP.md) and [rhythm design review](RHYTHM-DESIGN-REVIEW.md) record the source comparisons, corrections and remaining prototype checks. CAD validation does not establish physical fit or measured hardware performance.
