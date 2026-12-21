@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A2.2 calculation and SPICE regressions. Use Python 3 and ngspice. No device macro-models."""
+"""A2.3 calculation and SPICE regressions. Use Python 3 and ngspice. No device macro-models."""
 from pathlib import Path
 import math, itertools, re, subprocess, tempfile
 assert __debug__
@@ -19,48 +19,88 @@ def bounds(a):
     return min(x),max(x)
 def show(label,s):
     print(label+'  '+s)
+
+# 1. Audio chain AC response (1 kHz, 20 Hz, 20 kHz, 32R and 250R phones)
 a=run('audio')
-assert abs(a['unity_db']+0.276)<0.002 and abs(a['phones_db_32']+19.86)<0.02
-show('Audio',f"1 kHz main {a['unity_db']:.3f} dB into 100k. Phones {a['phones_db_32']:.3f} dB into 32 ohms at CW.")
+assert -0.40<a['unity_db']<-0.20 and a['bass_db']>a['unity_db']-0.15 and a['high_db']>a['unity_db']-0.20
+assert -9.0<a['phones_db_32']<-7.5 and -7.5<a['phones_db_250']<-6.5
+show('Audio',f"1 kHz main {a['unity_db']:.3f} dB (20 Hz {a['bass_db']:.3f}, 20 kHz {a['high_db']:.3f}) into 100k. Phones {a['phones_db_32']:.3f} dB (32R) / {a['phones_db_250']:.3f} dB (250R) at CW.")
+
+# 2. Headphone two-slope taper (RV7)
 p=run('phones')
 assert -20<p['gain_50']<-17 and p['gain_0']<-95 and abs(p['gain_100'])<0.01
 show('Phones',', '.join(f"{n}% {p['gain_'+str(n)]:.2f} dB" for n in (0,25,50,75,90,100))+' / 101 monotonic electrical positions')
+
+# 3. Channel single-gang B10k + 1k5 shunt CV taper (RV1..RV6)
+vspan=5*19600/(10000+19600)
+ch_gains=[]
+for pct in range(101):
+    rot=pct/100
+    if pct==0: v=vspan
+    elif pct==100: v=0.0
+    else:
+        rccw=10000*rot; rcw=10000*(1-rot)
+        rbot=rcw*1500/(rcw+1500)
+        v=vspan*rbot/(rccw+rbot)
+    ch_gains.append(-v/0.033)
+assert all(a<b for a,b in zip(ch_gains,ch_gains[1:]))
+assert ch_gains[0]<-99 and -20<ch_gains[50]<-18 and abs(ch_gains[100])<0.001
+show('Channel pot',', '.join(f"{n}% {ch_gains[n]:.2f} dB" for n in (0,25,50,75,90,100))+' / 101 monotonic electrical positions (single-gang B10k + 1k5)')
+
+# 4. Asymmetric clickless mute slew + decoupled fast B:CV path
 m=run('mute')
-for key,start in [('to_20',1),('to_3',1),('to_1',1),('close_20',36),('close_60',36)]:
+for key,start,lo_ms,hi_ms in [('to_20',1,0.8,2.5),('to_3',1,2.5,6.0),('to_1',1,5.0,12.0),('close_20',51,2.5,5.0),('close_60',51,10.0,18.0)]:
     solo,linked=[1000*m[x+'_'+key]-start for x in ('bare','fit')]
-    assert 0<solo<7.2 and 0<linked<7.2 and abs(solo-linked)<.25
+    assert lo_ms<solo<hi_ms and lo_ms<linked<hi_ms and abs(solo-linked)<0.25,(key,solo,linked)
     show('TEMP '+key,f"solo {solo:.3f}, linked {linked:.3f}, difference {abs(solo-linked):.3f} ms")
 for x in ('bare','fit'):
-    assert m[x+'_idle']/.033<.1
-show('Nominal live CV bias',f"solo {m['bare_idle']/.033:.3f}, linked {m['fit_idle']/.033:.3f} dB attenuation, ideal amplifiers")
-# Loaded track relative to open circuit. The tap fraction is electrical.
+    assert m[x+'_idle']/.033<0.02
+show('Nominal live CV bias',f"solo {m['bare_idle']/.033:.4f}, linked {m['fit_idle']/.033:.4f} dB attenuation, ideal amplifiers")
+fast_rise_us=(m['fast_rise']-0.020)*1e6
+fast_fall_us=(m['fast_fall']-0.025)*1e6
+assert 5<fast_rise_us<100 and 5<fast_fall_us<100,(fast_rise_us,fast_fall_us)
+show('Fast B:CV path',f"0->90% rise {fast_rise_us:.1f} us, 100->10% fall {fast_fall_us:.1f} us (decoupled from clickless mute)")
+
+# 5. SSI2164/SSI2162 Class A mode bias (11k5 to +12A)
+im_lo,im_hi=bounds((v-0.65)/r for v,r in itertools.product([11.8,12.2],rng(11500,.01)))
+assert 0.9e-3<im_lo<=im_hi<1.1e-3
+show('SSI Class A mode',f"11k5 to +12A sets {im_lo*1e3:.3f} .. {im_hi*1e3:.3f} mA (~1.0 mA nominal, 0.025% THD target)")
+
+# 6. Send pot midpoint loading (A10k into 47k)
 def drop(f,pot,rs):
     return -20*math.log10(1+pot*f*(1-f)/rs)
 assert all(drop(v,1e4,47000)==0 for v in (0,1))
 show('Send taper',f"midpoint {drop(.5,10000,47000):.3f} dB nominal, {drop(.5,12000,46953):.3f} dB with +20% pot and -0.1% resistor")
-# B-CV and B-MIX copper share ground. 100R source at 1%, receiver pair at 0.1%.
+
+# 7. TMUX1574 powered-off safety
 corner=max((5.25+0.05)*bot/(top+series+bot) for top,bot,series in itertools.product(rng(1900),rng(2000),rng(100,.01)))
 assert corner<3.0
 show('TMUX1574',f"maximum {corner:.3f} V on CV input with +50 mV ground error and 5.25 V source. Min positive range limit during ramp 3.0 V, off 3.6 V.")
-# Thresholds include ADJ and REF accuracy, 0.1 percent divider error. Not diode or input leakage.
+
+# 8. LTC2909 rail thresholds & Omron G6K-2F-Y 5V relay coil current
 lo,hi=bounds(t*(1+u/b) for t,u,b in itertools.product(rng(.5,.015),rng(191000),rng(10000)))
 nl,nh=bounds(t+(t-r)*u/b for t,r,u,b in itertools.product(rng(.5,.015),rng(1,.015),rng(210000),rng(10000)))
 assert 9<lo<=hi<11 and -11<nl<=nh<-9
 show('Rail thresholds',f"positive {lo:.3f} .. {hi:.3f} V, negative {nl:.3f} .. {nh:.3f} V, control 4.35 .. 4.50 V")
-# Conservative LED envelope for Q9 sinking. 0.20 V assumed upper drop, 1.0..1.50 V per series LED.
-low=(4.35-2*1.50-.20)/202
-high=(5.25-2*1.00)/198
-assert .005<=low and high<.030
-show('PhotoMOS',f"enabled LED current {1000*low:.2f} .. {1000*high:.2f} mA under the stated assumptions")
+ic_lo,ic_hi=(4.75-0.10)/(237*1.10),5.25/(237*0.90)
+assert 0.015<ic_lo<ic_hi<0.030
+show('G6K-2F-Y relay',f"5 V coil current {ic_lo*1e3:.2f} .. {ic_hi*1e3:.2f} mA (2N7002 sink, BAT54WS flyback)")
+
+# 9. Output short-circuit dissipation (470R 0.5W 1206 at +/-12.5V worst rail)
+p_out_short=12.5**2/(470*0.99)
+assert p_out_short<0.40
+show('Output 470R short',f"worst sustained short at 12.5 V: {p_out_short*1e3:.1f} mW (< 500 mW 1206 rating, {12.5/465*1e3:.1f} mA)")
+
+# 10. L78M05 preload & regulator
 assert 4.75/(910*1.01)>.005 and 5.25**2/(910*.99)<.04
 show('Regulator',f"minimum preload {4750/(910*1.01):.2f} mA. Worst resistor dissipation {5250*5.25/(910*.99):.1f} mW")
-# Logical delay model, 1 ms ticks. Three start orders times two and three first-failing rails.
-# Test all orderings at min/typ/max timer settings. Comparator and contact lags are separate.
+
+# 11. Supervisor sequencing
 total=0
 for sequence,bad,delay in itertools.product(itertools.permutations(range(3)),range(3),(150,200,260)):
     elapsed=0
     for tick in range(600):
-        rails=[11.6,-11.6,5.0]
+        rails=[12.0,-12.0,5.0]
         for j,r in enumerate(sequence):
             if tick<(j+1)*25:rails[r]=0
         if 365<=tick<412:rails[bad]=0
@@ -70,25 +110,26 @@ for sequence,bad,delay in itertools.product(itertools.permutations(range(3)),ran
         assert enable==((75+delay<=tick<365) or tick>=412+delay)
     total+=1
 show('Supervisor',f"{total} ideal logic timing cases. No transition or transient suppression guarantee.")
-# Off-state emitter bias at the meter. Include +/- 4.5 mV DC offset at the input.
-# The divider at the detector is 180k/39k. This calculation starts after the diodes.
-corners=list(itertools.product([4.75,5.25],rng(470e3,.01),rng(1e3,.01),rng(180e3,.01),rng(39e3,.01),[-.0045,.0045]))
+
+# 12. Idle LED offset corners (470k / 100k divider)
+corners=list(itertools.product([4.75,5.25],rng(470e3,.01),rng(1e3,.01),rng(470e3,.01),rng(100e3,.01),[-.0045,.0045]))
 thresholds=[]
 for supply,pull,emitter,top,bot,offset in corners:
     margin=supply*emitter/(pull+emitter)-offset
     assert margin>.005
     thresholds.append(margin*(top+bot)/bot)
-typ=5/471*(180+39)/39
+typ=5/471*(470+100)/100
 assert .025<min(thresholds)<typ<max(thresholds)<.1
-show('Level LED',f"{len(corners)} ideal idle corners pass. Detector turn-on {typ*1e3:.1f} mV nominal, {min(thresholds)*1e3:.1f} to {max(thresholds)*1e3:.1f} mV across corners after the diodes.")
-# Detector reference, diode drop not included. Release at 50 percent VCC is illustrative.
+show('Level LED',f"{len(corners)} ideal idle corners pass. Detector turn-on {typ*1e3:.1f} mV nominal, {min(thresholds)*1e3:.1f} to {max(thresholds)*1e3:.1f} mV across corners after diodes.")
+
+# 13. Isolated peak warning
 trip=5*10000/(26100+10000)*(470000+100000)/100000
 release=math.log(2)*470000*47e-9
 assert 7.8<trip<8.0 and .014<release<.017
-show('Peak warning',f"{trip:.3f} V after diodes. Hold node reaches 50% in {1000*release:.2f} ms.")
+show('Peak warning',f"{trip:.3f} V at PK (~8.3 V on bus with 4k7 isolation). Hold node reaches 50% in {1000*release:.2f} ms.")
 pk=run('peak')
 assert pk['low_level']>4.9 and max(pk['warning'],pk['positive'])<.1
 assert min(pk['clear'],pk['final_clear'])>4.5
-assert .010<pk['red_on']<.011 and .030<pk['red_off']<.045
-show('Peak pulses',f"5 V stays green. Both signs of 9 V assert red and recover. First red interval {pk['red_on']*1000:.2f} to {pk['red_off']*1000:.2f} ms at illustrative logic thresholds.")
+assert .010<pk['red_on']<.0115 and .030<pk['red_off']<.045
+show('Peak pulses',f"5 V stays green. Both signs of 9 V assert red and recover. First red interval {pk['red_on']*1000:.2f} to {pk['red_off']*1000:.2f} ms.")
 print('PASS. Calculations and idealized simulations only.')

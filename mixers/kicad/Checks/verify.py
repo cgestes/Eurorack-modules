@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression checks against the A2.2 reference mapping. Run with Python 3 and KiCad 10."""
+"""Regression checks against the A2.3 reference mapping. Run with Python 3 and KiCad 10."""
 import itertools, csv, subprocess, json, os, re, collections, tempfile, shutil
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -27,6 +27,7 @@ harness=[['module','ref','function','pins','pin','net']]
 bom=[['module','quantity','value','candidate footprint','refs','confirmation']]
 report=[]
 pairs=[i+s for i in '123456'for s in 'LR']
+
 class Test:
  def __init__(self,m):
   self.m=m
@@ -35,7 +36,8 @@ class Test:
   parts={t.get('ref'):t for t in d.findall('.//components/comp')}
   eq(set(parts),set(self.design))
   self.val={k:v.findtext('value') for k,v in parts.items()}
-  self.pin=p=collections.defaultdict(dict);self.adj=collections.defaultdict(list);self.ops=[];self.mux={};self.vca={};self.inv={};self.oc={}
+  assert 'OPA4991' not in self.val.values(), (m, 'OPA4991 must be eliminated')
+  self.pin=p=collections.defaultdict(dict);self.adj=collections.defaultdict(list);self.ops=[];self.mux={};self.vca={};self.inv={};self.oc={};self.ssi_ab=[]
   for n in d.findall('.//nets/net'):
    name=n.get('name')
    assert len(n)>1 or name.startswith('unconnected-'),(m,name)
@@ -56,23 +58,26 @@ class Test:
    elif not fp:fps.add(ref)
    group[v,fp].append(ref)
    typ=t.find('libsource').get('part')
-   if typ in ['R','RV','C','CV','Lamp','D']:
+   if typ in ['R','RV','C','CV','CP','CPV','CPVN','FB','FBV','Lamp','D','DR','DV','DVU']:
     for e,o in [('1','2'),('2','1')]:self.adj[a[e]].append((v,a[o],ref,e))
    def get(*nums):return tuple(a[str(x)]for x in nums)
-   if v in ['OPA4991','OPA1679','MCP6004','OPA1688']:
-    eq(get(8,4) if v=='OPA1688'else get(4,11),('+5C','GND') if v=='MCP6004' else ('+12A','-12A'))
+   if v in ['OPA1679','MCP6004','OPA1688']:
+    if v=='OPA1688':
+     eq(get(8,4,9),('+12A','-12A','-12A')) # WSON-8 EP pin 9 tied to V- (-12A)
+    else:
+     eq(get(4,11),('+5C','GND') if v=='MCP6004' else ('+12A','-12A'))
     for i,j,k in [(3,2,1),(5,6,7),(10,9,8),(12,13,14)][:2 if v=='OPA1688' else 4]:
      self.ops.append((*get(i,j,k),v))
    if v.startswith('SSI'):
     eq(get(16,9,8) if v=='SSI2164'else get(10,6,5),('+12A','-12A','GND'))
-    eq(norm(a['1']),'NC')
+    self.ssi_ab.append(a['1'])
     for i,j,k in ([(2,3,4),(7,6,5),(10,11,12),(15,14,13)] if v=='SSI2164'else [(2,3,4),(9,8,7)]):
      inn,ctl,out=get(i,j,k)
      self.vca[inn]=(ctl,out,v)
    if v=='TMUX1574':
     eq(get(16,8,15),('+5C','GND','DISABLE'))
-    eq(get(9,10,11,12,13,14),('GND',)*6)
-    for i,j,z in [(2,3,4),(5,6,7)]:self.mux[a[str(i)]]=get(j,1,z)
+    eq(get(14,13,12),('GND','GND','GND')) # Pole 4 unused, grounded
+    for i,j,z in [(2,3,4),(5,6,7),(11,10,9)]:self.mux[a[str(z)]]=get(i,j,1)
    if v=='TLV1702':
     eq(get(8,4),('+5C','GND'))
     for i,j,k in [(2,3,1),(6,5,7)]:self.oc[a[str(i)]]=get(j,k)
@@ -82,13 +87,26 @@ class Test:
    if v=='L78M05CDT':eq(get(1,2,3),('+12A','GND','+5C'))
    if typ in ['Jack','TRS']:eq(a['S'],'GND')
    if typ=='Dual':eq(get(1,4),('GND','GND'))
+  # Verify SSI Class A mode bias resistors (pin 1 -> 11k5 -> +12A)
+  for ab in self.ssi_ab:
+   eq(self.link(ab,'11k5'),'+12A')
+  # Verify MOSFET reverse-polarity protection, ferrite beads, and polarized bulk electrolytics
   eq(self.link('+5C','910R'),'GND')
-  eq(self.link('/Supply/RAW_P','SS14',2),'+12A')
-  if m!='B-CV':eq(self.link('/Supply/RAW_N','SS14',1),'-12A')
+  pfet=self.part('SI2307CDS')
+  eq((pfet['1'],pfet['3']),('GND','/Supply/RAW_P'))
+  eq(self.link(pfet['2'],'600R@100MHz'),'+12A')
+  # Positive bulk electrolytic: pin 1 (+) on +12A, pin 2 (-) on GND
+  eq(self.link('+12A','47u/25V Elec',1),'GND')
+  if m!='B-CV':
+   nfet=self.part('SI2304DS')
+   eq((nfet['1'],nfet['3']),('GND','/Supply/RAW_N'))
+   eq(self.link(nfet['2'],'600R@100MHz'),'-12A')
+   # CRITICAL: Negative bulk electrolytic polarity: pin 2 (-) on -12A, pin 1 (+) on GND!
+   eq(self.link('-12A','47u/25V Elec',2),'GND')
   for (v,fp),refs in sorted(group.items(),key=lambda z:nat(z[1][0])):
    note='Select part and assign footprint' if not fp else 'Verify panel and pin orientation' if refs[0].startswith(('J','RV'))else ''
    bom.append([m,len(refs),v,fp,' '.join(sorted(refs,key=nat)),note])
-  eq(fps,{'SW1','SW2','SW3','SW4','SW5','SW6',self.panel['hpjack'],one(k for k in parts if self.val[k]=='SSI2162')} if m=='B-MIX' else set())
+  eq(fps,set())
   mechrows=[r for r in csv.DictReader(open(DEST/'Panel-map.csv',encoding='utf-8')) if r['module']==m]
   eq(set(self.panel),set(r['panel_id']for r in mechrows))
   for r in mechrows:
@@ -101,47 +119,70 @@ class Test:
    eq(nets,[(s or 'NC').lstrip('@')for s in signals])
    if tag!='POWER':
     eq(nets[1::2],['GND']*(len(nets)//2))
-    names={'CV IN':['CV'+x for x in pairs]+['GND'],'CV OUT':['CV'+x for x in pairs]+['GND'],'ROW OUT':['THRU'+x for x in pairs],'ROW IN':['IN'+x for x in pairs],'SUM UP':['UP'+c+s for c in 'ABC' for s in 'LR']+['GND'],'SUM DOWN':['DN'+c+s for c in 'ABC'for s in 'LR']+['GND'],'MAIN UP':['UPML','UPMR','GND'],'MAIN DOWN':['DNML','DNMR','GND']}
+    names={
+     'CV IN':['CV'+x for x in pairs]+['GND'],
+     'CV OUT':['CV'+x for x in pairs]+['GND'],
+     'ROW OUT':['THRU'+x for x in pairs],
+     'ROW IN':['IN'+x for x in pairs],
+     'SUM UP':['UP'+c+s for c in 'ABC' for s in 'LR']+['UP_REF'],
+     'SUM DOWN':['DN'+c+s for c in 'ABC' for s in 'LR']+['DN_REF'],
+     'MAIN UP':['UPML','UPMR','UP_REF'],
+     'MAIN DOWN':['DNML','DNMR','DN_REF'],
+    }
     eq(nets[::2],names[tag])
    else:
     eq(nets,(['NC']*2 if m=='B-CV' else ['RAW_N']*2)+['GND']*6+['RAW_P']*2)
    for j,net in enumerate(nets,1):harness.append([m,ref,tag,len(nets),j,net])
   assert 'Errors 0  Warnings 0' in (TMP/(m+'.erc')).read_text()
   report.append(f"{m}    {len(d.findall('.//design/sheet'))} sheets, {len(parts)} parts, {len(d.findall('.//nets/net'))} nets including NC, {sum(map(len,p.values()))} pins, {len(mechrows)} panel sites. Unassigned footprints {', '.join(sorted(fps,key=nat))or 'none'}.")
+
  def link(self,x,v,pin=None):
   return one(n for a,n,ref,h in self.adj[x] if a==v and (not pin or h==str(pin)))
+ def links(self,x,v,pin=None):
+  return [n for a,n,ref,h in self.adj[x] if a==v and (not pin or h==str(pin))]
  def follow(self,src,k):
   return one(o for pl,m,o,v in self.ops if pl==src and m==o and v==k)
- def invert(self,src,rin,rf):
+ def invert(self,src,rin,rf,k='OPA1679',cf=None):
   a=self.link(src,rin,1)
-  o=one(o for pl,neg,o,k in self.ops if pl=='GND' and neg==a)
+  o=one(o for pl,neg,o,kind in self.ops if pl=='GND' and neg==a and kind==k)
   eq(self.link(a,rf,1),o)
+  if cf:eq(self.link(a,cf),o)
+  return o
+ def diff(self,sig,ref,r,k='OPA1679'):
+  pl=self.link(sig,r,1)
+  eq(self.link(pl,r,1),'GND')
+  m,o=one((m_,o_) for p_,m_,o_,kind in self.ops if p_==pl and kind==k)
+  eq(self.link(m,r,2),ref)
+  eq(self.link(m,r,1),o)
   return o
  def jack(self,key,pin):return self.pin[self.panel[key]][str(pin)]
  def sumtest(self,c,s):
   mix=self.m=='B-MIX';tag=c+s
-  eq(self.link('UP'+tag,'1M'),'GND')
-  buf=self.follow('UP'+tag,'OPA4991')
   ratio='10k' if mix else '47k'
-  tap=self.link(buf,ratio)
+  dr='22k' if mix else '47k'
+  eq(self.link('UP_REF','100k'),'GND')
+  buf=self.diff('UP'+tag,'UP_REF',dr,'OPA1679')
+  tap=self.link(buf,ratio,1)
   for i in '123456':
    src='POST'+i+s if mix else 'S'+i+tag
    eq(self.link(src,ratio,1),tap)
   eq(sum(a==ratio for a,*_ in self.adj[tap]),8)
-  neg=one(o for pl,m,o,k in self.ops if pl=='GND' and m==tap)
+  neg=one(o for pl,m,o,k in self.ops if pl=='GND' and m==tap and k=='OPA1679')
   eq(self.link(tap,ratio,1),neg)
-  eq(self.link(tap,'22p' if mix else '10p'),neg)
+  eq(self.link(tap,'22p C0G' if mix else '10p C0G'),neg)
   if mix:eq(neg,'MAIN_N'+s)
-  pos=self.invert(neg,'10k','10k')
+  pos=self.invert(neg,'10k','10k','OPA1679')
   eq(self.link(pos,'100R'),'DN'+tag)
+  eq(self.link('DN_REF','100R'),'GND')
   key='main'+s if mix else 'out'+tag
-  eq(self.link(pos,'1k'),self.jack(key,'T'))
+  eq(self.link(pos,'470R / 0.5W'),self.jack(key,'T'))
   eq(norm(self.jack(key,'TN')),'NC')
   return pos,neg
  def metertest(self,sources,site,i=None):
-  env=one(set(self.link(n,'BAS70WS',2) for n in sources))
-  top=self.link(env,'2k2');eq(self.link(top,'100n'),'GND')
-  tap=self.link(top,'180k');eq(self.link(tap,'39k'),'GND')
+  # 4k7 isolation BEFORE each BAS70WS diode
+  env=one(set(self.link(self.link(n,'4k7',1),'BAS70WS',2) for n in sources))
+  top=self.link(env,'18k');eq(self.link(top,'47n'),'GND')
+  tap=self.link(top,'470k');eq(self.link(tap,'100k'),'GND')
   emit,drive=one((m,o)for pl,m,o,k in self.ops if pl==tap and k=='MCP6004')
   q=one(t for r,t in self.pin.items()if r.startswith('Q')and t['1']==self.link(drive,'1k'))
   eq(q['2'],emit);eq(self.link(emit,'1k'),'GND')
@@ -174,59 +215,77 @@ class Test:
   eq(self.link(u['5'],'15k'),'+5C');eq(self.link(u['5'],'470k'),'GND')
   eq(self.part('2N7002'),{'1':u['5'],'2':'GND','3':'DISABLE'})
   eq(self.link('DISABLE','10k'),'+5C')
-  relay=self.part('AQW212S')
-  eq(relay['2'],relay['3']);eq(relay['4'],'DISABLE')
-  eq(self.link(relay['1'],'200R'),'+5C')
-  eq(self.link('VMUTE','2k',2),'+5C');eq(self.link('VMUTE','2k',1),'GND')
-  eq(self.link('VMUTE','22u/10V'),'GND')
-  for s,a,b in [('L','8','7'),('R','6','5')]:
-   eq((relay[a],relay[b]),('DRV_'+s,'PH_'+s))
-   eq(self.link(relay[a],'100k'),'GND');eq(self.link(relay[b],'100k'),'GND')
-   eq(relay[b],self.jack('hpjack','T'if s=='L'else'R'))
-   eq(len(self.adj[relay[b]]),1)
-  eq(len(self.mux),12)
+  # Omron G6K-2F-Y DPDT gold-contact relay + BAT54WS flyback diode
+  relay=self.part('G6K-2F-Y')
+  eq((relay['8'],relay['1']),('+5C','DISABLE'))
+  eq(self.link('DISABLE','BAT54WS',2),'+5C') # Flyback: anode=DISABLE, cathode=+5C
+  for s,no,com,nc in [('L','3','4','2'),('R','6','5','7')]:
+   eq((relay[no],relay[com],relay[nc]),('DRV_'+s,'PH_'+s,'GND'))
+   eq(self.link(relay[no],'100k'),'GND');eq(self.link(relay[com],'100k'),'GND')
+   eq(relay[com],self.jack('hpjack','T'if s=='L'else'R'))
+   eq(len(self.adj[relay[com]]),1)
   eq(len([1 for v in self.val.values()if v=='TMUX1574']),6)
 
  def cell(self,n,phone=False):
-  vin=self.link(n,'22k'if phone else '33k',1)
+  vin=self.link(n,'22k'if phone else '20k',1)
   ctl,out,v=self.vca[vin]
   eq(v,'SSI2162' if phone else 'SSI2164')
-  eq(self.link(self.link(vin,'110R'if phone else '220R'),'2n5'if phone else '1n2'),'GND')
-  o=one(o for pl,m,o,k in self.ops if pl=='GND' and m==out)
-  eq(self.link(out,'4k7' if phone else '33k'),o)
+  eq(self.link(self.link(vin,'110R'if phone else '220R'),'2n2 C0G'if phone else '1n2 C0G'),'GND')
+  o=one(o for pl,m,o,k in self.ops if pl=='GND' and m==out and k=='OPA1679')
+  eq(self.link(out,'10k' if phone else '20k'),o)
+  eq(self.link(out,'47p C0G' if phone else '68p C0G'),o)
   return ctl,o
+
  def mix(self):
+  # Verify ZERO dual pots on B-MIX!
+  assert all(self.val[self.panel['vol'+i]]=='B10k' for i in '123456')
+  assert all(len(self.pin[self.panel['vol'+i]])==3 for i in '123456')
   for i in '123456':
    eq(self.jack('in'+i+'L','TN'),'GND');eq(self.jack('in'+i+'R','TN'),self.jack('in'+i+'L','T'))
    for j in ('1','3'):eq(self.jack('mode'+i,j),'GND')
    sw=self.jack('mode'+i,'2')
-   eq(self.link(sw,'10k'),'+5C');eq(self.inv[sw],'LIVE'+i);eq(self.inv['LIVE'+i],'MUTE'+i)
+   eq(self.link(sw,'10k'),'+5C')
+   swf=self.link(sw,'1k');eq(self.link(swf,'220n'),'GND')
+   eq(self.inv[swf],'LIVE'+i);eq(self.inv['LIVE'+i],'MUTE'+i)
+   # Single-gang B10k level pot -> 1k5 shunt -> 10k/100n -> MCP6004 follower
+   eq((self.jack('vol'+i,3),self.jack('vol'+i,1)),('GND','VSPAN'))
+   w=self.jack('vol'+i,2);eq(self.link(w,'1k5'),'GND')
+   wf=self.link(w,'10k');eq(self.link(wf,'100n'),'GND')
+   vlvl=self.follow(wf,'MCP6004')
+   # Dedicated clickless mute slew
+   mraw=f'/Channel_{i}/MUTE_RAW'
+   eq(self.mux[mraw],('GND','VSPAN','MUTE'+i))
+   eq(self.link(mraw,'2M2'),'VSPAN')
+   mlp=self.link(mraw,'150k')
+   eq(self.link(self.link(mraw,'BAS70WS',1),'6k8'),mlp) # Cathode on mraw -> fast discharge (open)
+   eq(self.link(mlp,'100n'),'GND')
+   vmute=self.follow(mlp,'MCP6004')
    self.metertest([a+i+s for s in 'LR' for a in 'PN'],'sig'+i,i)
-   for a,s in enumerate('LR'):
+   for s in 'LR':
     t=i+s;src=self.jack('in'+t,'T')
-    raw=self.link(self.link(src,'2k2'),'1u/25V')
-    eq(self.link(raw,'100k'),'GND');eq(self.follow(raw,'OPA4991'),'P'+t)
-    eq(self.invert('P'+t,'10k','10k'),'N'+t)
-    eq(self.jack('vol'+i,3+3*a),'N'+t)
-    vc,post=self.cell(self.follow(self.jack('vol'+i,2+3*a),'OPA4991'))
+    rf=self.link(src,'2k2');eq(self.link(rf,'150p C0G'),'GND')
+    ac=self.link(rf,'1u/25V C0G')
+    eq(self.invert(ac,'68k','68k','OPA1679','10p C0G'),'N'+t)
+    eq(self.invert('N'+t,'100k','100k','OPA1679'),'P'+t)
+    vc,post=self.cell('N'+t)
     eq(post,'POST'+t);eq(self.link(post,'100R'),'THRU'+t)
-    half=self.link('CV'+t,'1k9')
-    eq(self.link(half,'2k'),'GND')
-    hi,sel,z=self.mux[half]
-    eq((hi,sel),('VMUTE','MUTE'+i));eq(self.link(z,'2M2'),'VMUTE')
-    diff=self.link(z,'43k')
-    eq(self.link(diff,'33n'),'GND')
-    fin=self.link(diff,'10k')
-    n=one(m for pl,m,o,k in self.ops if pl==fin and o==vc and k=='MCP6004')
-    eq(self.link(n,'3k32'),vc);eq(self.link(n,'10k'),'GND')
+    half=self.link('CV'+t,'1k9');eq(self.link(half,'2k'),'GND')
+    gated=f'/Channel_{i}/GATED_{s}'
+    eq(self.mux[gated],(half,'GND','MUTE'+i))
+    fcv=self.link(gated,'1k');eq(self.link(fcv,'10n'),'GND')
+    sumnode=self.link(fcv,'20k5')
+    assert sumnode in self.links(vlvl,'30k1') and sumnode in self.links(vmute,'30k1')
+    n=one(m for pl,m,o,k in self.ops if pl==sumnode and o==vc and k=='MCP6004')
+    eq(self.link(n,'23k2'),vc);eq(self.link(n,'10k'),'GND')
   self.protect()
+  # Shared VSPAN + two-slope PHONES control
   eq(self.jack('phones',3),'GND')
-  span=self.jack('phones',1);pot=self.jack('phones',2)
-  eq(self.link(pot,'1M'),span)
-  raw=one(pl for pl,m,o,k in self.ops if m==o==span)
-  eq(self.link(raw,'10k'),'+5C');eq(self.link(raw,'19k6'),'GND')
+  eq(self.jack('phones',1),'VSPAN');pot=self.jack('phones',2)
+  eq(self.link(pot,'1M'),'VSPAN')
+  raw=one(pl for pl,m,o,k in self.ops if m==o=='VSPAN' and k=='MCP6004')
+  eq(self.link(raw,'10k'),'+5C');eq(self.link(raw,'19k6'),'GND');eq(self.link(raw,'100n'),'GND')
   w=self.follow(pot,'MCP6004')
-  inv=self.link(span,'10k')
+  inv=self.link('VSPAN','10k')
   knee=self.link(inv,'30k')
   assert (w,inv,knee,'MCP6004') in self.ops
   combo=self.link(knee,'10k')
@@ -235,13 +294,15 @@ class Test:
   for s in 'LR':
    bus,neg=self.sumtest('M',s)
    self.metertest([bus,neg],'meter'+s)
-   vc,out=self.cell(neg,True);eq(vc,phvc)
-   eq(self.link(self.follow(out,'OPA1688'),'33R / 0.25W'),'DRV_'+s)
+   hp_ac=self.link(neg,'1u/25V C0G')
+   vc,out=self.cell(hp_ac,True);eq(vc,phvc)
+   eq(self.link(self.follow(out,'OPA1688'),'4R7 / 0.25W'),'DRV_'+s)
+
  def send(self):
-  eq(sum(z=='OPA4991' for z in self.val.values()),5)
+  eq(sum(z=='OPA1679' for z in self.val.values()),8)
   for t in pairs:
    eq(self.link('IN'+t,'1M'),'GND')
-   buf=self.follow('IN'+t,'OPA4991')
+   buf=self.follow('IN'+t,'OPA1679')
    eq(self.link(buf,'100R'),'THRU'+t)
    i,s=t;offset='LR'.index(s)*3
    for c in 'ABC':
@@ -250,6 +311,7 @@ class Test:
   for c in 'ABC':
    outs=[z for s in 'LR' for z in self.sumtest(c,s)]
    self.metertest(outs,'meter'+c)
+
  def cv(self):
   def clip(x):return min(5,max(0,x))
   def T(x):return (x+7.5*clip(5*x-20))/8.5
@@ -281,6 +343,7 @@ class Test:
      assert diff<1e-8,(diff,i,s,k,bal,vca,nominal,solve(src))
      ncase+=1;worst=max(worst,diff)
   report.append(f'B-CV   {ncase} ideal command checks across all channels passed. Maximum difference {worst:.3g} V before the cable resistors. This is floating-point agreement only.')
+
 if __name__=='__main__':
  if not LIBBASE.is_dir(): print('No footprint library found. Skipping physical pad-number comparisons.')
  with tempfile.TemporaryDirectory() as td:

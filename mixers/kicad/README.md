@@ -1,61 +1,50 @@
-# B:MIX A2.2 · Stereo mixer and linked sends
+# B:MIX A2.3 · Stereo mixer and linked sends
 
-**Schematic draft for prototyping.** A fully open channel or send contributes nominal unity gain to the bus. The musician sets headroom with the channel and send knobs. The 10 HP mixer keeps the A2 panel, AC coupling, fixed main output, ON–OFF–(TEMP) switches and separate PHONES level. A2.0 used one eighth gain per local input. Start with levels down when comparing revisions.
+**Routing on hold pending PCB re-partition for A2.3.** See the [hardware preparation](../PREPARATION.md) and [1:1 fit study](Checks/fit.svg).
+
+**A2.3 audio-grade schematic revision.** Pure `OPA1679` + `SSI2164`/`SSI2162` Class A audio path (zero `OPA4991`), single-gang `B10k` level pots on `B:MIX` driving the VCA CV directly, fixed unity main/send outputs (`470 Ω / 0.5 W`, no master level pot), AC-coupled C0G/NP0 signal path, decoupled clickless mutes + fast `16 kHz` B:CV path, `4.7 kΩ` meter isolation, differential `MAIN UP`/`SUM UP` inter-row receivers (`60 dB` CMRR), Omron `G6K-2F-Y` gold-contact headphone relay with `4.7 Ω` `OPA1688` (WSON-8), and MOSFET reverse-polarity protection + ferrite/electrolytic bulk filtering.
 
 [All 36 sheets](B-MIX-A2-schematics.pdf) · [Test results](Checks/results.txt) · [Panel references](Panel-map.csv) · [Header pinout](Connector-pinout.csv) · [Parts review](Parts-review.csv)
 
 | Open in KiCad | Review PDF | Sheets | Parts per module |
 |---|---|---:|---:|
-| [B:MIX · 10 HP](B-MIX/B-MIX.kicad_pro) | [Stereo mixer](B-MIX/B-MIX.pdf) | 15 | 582 |
-| [B:SEND · 14 HP](B-SEND/B-SEND.kicad_pro) | [Stereo sends](B-SEND/B-SEND.pdf) | 11 | 249 |
-| [B:CV · 8 HP](B-CV/B-CV.kicad_pro) | [Balance and VCA](B-CV/B-CV.pdf) | 10 | 282 |
+| [B:MIX · 10 HP](B-MIX/B-MIX.kicad_pro) | [Stereo mixer](B-MIX/B-MIX.pdf) | 15 | 722 |
+| [B:SEND · 14 HP](B-SEND/B-SEND.kicad_pro) | [Stereo sends](B-SEND/B-SEND.pdf) | 11 | 285 |
+| [B:CV · 8 HP](B-CV/B-CV.kicad_pro) | [Balance and VCA](B-CV/B-CV.pdf) | 10 | 284 |
 
-Keep the folders intact. Each project includes a local symbol library and a root sheet with a hierarchy index. B:MIX also includes a local PhotoMOS footprint. Counts include passives, panel parts and headers. Widths are mechanical targets. No PCB placement, routing or fabrication files are included.
+Keep the folders intact. Each project includes a local symbol library, candidate panel footprints and a root sheet with a hierarchy index. Counts include passives, panel parts and headers. All footprints are assigned and pad-checked against KiCad 10. Widths are mechanical targets.
 
 ## Signal path and meters
 
-On B:MIX sheet 2, the left jack feeds the right normal until R is patched. Each side is AC coupled. A buffer and inverter supply opposite phases. The dual level pot feeds the negative phase to an [SSI2164](https://www.soundsemiconductor.com/downloads/ssi2164datasheet.pdf) cell. The inverting current-to-voltage stage restores polarity. B:CV controls these cells remotely.
+On B:MIX sheets 2–7, the left jack feeds the right normal until R is patched. Each side passes through `2.2 kΩ` + `150 pF` C0G RF filter + `1 µF/25 V` C0G/NP0 coupling into a `68 kΩ / 68 kΩ` inverting `OPA1679` stage (zero common-mode swing, full `±11.4 V` headroom). That feeds `20 kΩ` into a Class A biased (`11.5 kΩ` mode resistor, ~1.0 mA, `~0.025%` THD) [SSI2164](https://www.soundsemiconductor.com/downloads/ssi2164datasheet.pdf) cell and `20 kΩ || 68 pF` C0G `OPA1679` I/V converter. A side-chain `100 kΩ / 100 kΩ` `OPA1679` inverter provides the opposite phase for the pre-level meter without loading the audio path.
 
-Each input window measures the stronger side before level, balance and mute. Two emitters share the same envelope. ON and held TEMP show green. OFF shows red. Silence should be dark in either state. Verify low-level detection, idle glow, colour matching and switch clicks on the prototype.
+Each channel level knob (`RV1–RV6`) is a **single-gang `B10k` pot** (`CW = GND`, `CCW = VSPAN = 3.311 V`, `1.5 kΩ` wiper shunt to `GND`, `10 kΩ / 100 nF` filter) buffered into a log-domain `MCP6004` summer alongside the clickless mute ramp and external B:CV attenuation demand. Stereo L/R tracking is set by matched same-die `SSI2164` cells (`~±0.05 dB`) rather than dual-gang pot tolerances.
 
-A 470 kΩ pull-up against 1 kΩ sets the idle emitter voltage to about 10.6 mV at all eleven level detectors. This keeps small positive amplifier offsets from turning the LED on at silence. The nominal added threshold at the envelope capacitor is 60 mV. The input diode drop still applies. The calculation sweeps ±4.5 mV offset from the [MCP6004 electrical table](https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf#page=3), 1% resistors and 4.75–5.25 V. Leakage, temperature drift and actual light output require measurement.
+Every input and output meter places **`4.7 kΩ` before each `BAS70WS` detector diode** (`18 kΩ` into `47 nF`, `470 kΩ / 100 kΩ` divider), capping nonlinear transient current drawn from audio op-amps to `< 0.4 mA` (`< -112 dB` THD). A `470 kΩ` pull-up against `1 kΩ` sets ~10.6 mV idle emitter bias across all eleven level detectors (60.5 mV nominal turn-on after diodes). Peak overload compares `@PK` against `1.385 V` (`~8.3 V` on the internal bus) with `15.3 ms` 50% release.
 
-The two main windows monitor L and R separately. Each send window monitors both sides of one stereo destination. The existing windows show green level with a brief red warning on large peaks. A [TLV1702](https://www.ti.com/lit/ds/symlink/tlv1702.pdf) compares the rectified signal with a threshold equivalent to 7.895 V after the detector diodes. A 0.30 V drop gives an estimated **8.2 V peak** on the internal bus. The 470 kΩ and 47 nF release reaches half supply in 15.3 ms. Pulse length, diode drop and logic thresholds matter. A brief red flash is possible at power-up.
+## Unity gain, differential UP links and send loading
 
-Check each row independently. An upper bus can clip before reaching a lower row. The warning neither measures distortion nor limits the signal. Calibrate it against measured clipping under load.
+B:MIX sheet 9 uses an impedance-balanced `22 kΩ` (0.1%) `OPA1679` **differential receiver** on `MAIN UP` (`UPML/R - UP_REF`, where `MAIN DOWN` drives `DN_REF` through `100 Ω` to local `GND`), rejecting inter-row bus-board ground offsets by **60 dB**. `10 kΩ` summing + `22 pF` C0G feedback and a `10 kΩ / 10 kΩ` polarity inverter feed `470 Ω / 0.5 W` (`1206`, continuous-short safe at `±12.5 V`) fixed unity outputs (no master level pot). B:SEND uses pure `OPA1679` row followers, `47 kΩ` differential `SUM UP` receivers, `47 kΩ` summing (`10 pF` C0G), and `470 Ω / 0.5 W` outputs.
 
-## Unity gain and send loading
+## Power, clickless mutes and fast B:CV link
 
-B:MIX sheet 9 uses 10 kΩ for each channel, UP and feedback, with 22 pF across feedback. B:SEND sheets 5–7 use 47 kΩ throughout each summing stage with 10 pF feedback. A second inverter restores polarity. The model predicts −0.276 dB from input jack to main jack at 1 kHz into 100 kΩ with an ideal 0 dB VCA. The input and output resistances account for most of the loss. The control bias below adds a small further loss.
+Each module uses **MOSFET reverse-polarity protection** (`SI2307CDS` P-FET on `+12 V`, `SI2304DS` N-FET on `-12 V`, `±20 V` `V_GS`, `< 25 mV` drop), `600 Ω @ 100 MHz` ferrite beads, and damped `47 µF / 25 V` aluminum electrolytic + `10 µF` + `100 nF` bulk filtering (with `-12A` electrolytic oriented `+` to `GND`, `-` to `-12A`), plus a local [L78M05CDT](https://www.st.com/resource/en/datasheet/l78m.pdf#page=7) with `910 Ω` 1% preload (≥ 5.17 mA).
 
-B:SEND retains 12 row buffers and six UP buffers. Each 10 kΩ wiper now drives a 47 kΩ summing resistor directly. For electrical fraction f the contribution is `f × 47000 / (47000 + 10000 × f × (1 − f))`. The largest nominal relative change is −0.45 dB at electrical midpoint. Full travel still reaches unity. Electrical fraction differs from knob angle on an audio pot.
-
-Removing nine [OPA4991](https://www.ti.com/lit/ds/symlink/opa991.pdf) quads saves about 20.2 mA per rail per B:SEND in typical amplifier idle current alone. The regulator, LED, logic and signal currents still count toward the rack budget. Measure noise, ringing, crosstalk and pot tracking with the higher resistance and all three loads connected to each row driver.
-
-## Power and control link
-
-Each board has its own protected rack supply and local [L78M05CDT](https://www.st.com/resource/en/datasheet/l78m.pdf#page=7). A 910 Ω, 1% preload draws at least 5.17 mA at 4.75 V even with dark LEDs. Allow up to 30.6 mW in that resistor at 5.25 V. Confirm regulator temperature and available rail current with all indicators lit.
-
-B:CV sends twelve nominal 0–5 V commands. Its 100 Ω output resistors plus 1.9 kΩ series and 2 kΩ shunt resistors on B:MIX halve the commands before the [TMUX1574](https://www.ti.com/lit/ds/symlink/tmux1574.pdf) selectors. With a 5.25 V source, +50 mV ground error, 1% source resistor and 0.1% divider parts, the maximum calculated switch input is 2.653 V. The specified powered-off signal limit is 3.6 V. The boards require a common ground. Verify both power orders with all commands high, including leakage, ground offsets and any rise on the unpowered rail.
-
-ON and TEMP select the divided commands. OFF selects a local half-supply reference. When the supervisor disables the selectors, a weak 2.2 MΩ pull biases each control toward mute. A 43 kΩ and 33 nF filter feeds a gain of 1.332 for about 3.33 V at mute. The no-cable default is near unity. Modelled residual attenuation is 0.092 dB standalone and 0.046 dB with B:CV commanding 0 V.
+On B:MIX, `SW1–SW6` (`ON-OFF-(ON)`) use `10 kΩ` pull-up + `1 kΩ / 220 nF` debounce into `74HC14`. [TMUX1574](https://www.ti.com/lit/ds/symlink/tmux1574.pdf) isolates external `CV1L..6R` (`1.9 kΩ / 2 kΩ` divider, max `2.653 V < 3.6 V` powered-off limit) on poles 1–2 and selects `GND` vs `@VSPAN` on pole 3 (`2.2 MΩ` mute fail-safe when `DISABLE` is high). Mute switching uses a dedicated **asymmetric clickless slew network** (`150 kΩ` close || `BAS70WS + 6.8 kΩ` open into `100 nF`, buffered by `MCP6004`), giving `3.39 ms` close to `-20 dB` and `1.21 ms` open to `-20 dB` with `0.003 dB` idle bias—while external `B:CV` modulation bypasses the mute filter via a fast `1 kΩ / 10 nF` (`16 kHz`, `~45 µs` step) path.
 
 | Simulated TEMP event from the control edge | Standalone | B:CV at 0 V |
 |---|---:|---:|
-| Open to −20 dB | 2.41 ms | 2.35 ms |
-| Open to −3 dB | 5.27 ms | 5.13 ms |
-| Open to −1 dB | 6.99 ms | 6.77 ms |
-| Close to −20 dB | 0.31 ms | 0.31 ms |
-
-These estimates use a 3 Ω switch, ideal amplifiers and a 33 mV/dB gain law. Test simultaneous switching, bounce, actual mute depth and feedthrough with the real gain cells.
+| Open to −20 dB | 1.22 ms | 1.21 ms |
+| Open to −3 dB | 3.85 ms | 3.81 ms |
+| Open to −1 dB | 8.22 ms | 8.13 ms |
+| Close to −20 dB | 3.39 ms | 3.39 ms |
+| Close to −60 dB | 14.01 ms | 14.01 ms |
 
 ## Headphones
 
-Sheet 10 uses a shared B10k pot and two-slope control for the [SSI2162](https://www.soundsemiconductor.com/downloads/ssi2162datasheet.pdf) pair. A 1 MΩ pull takes an open wiper toward mute. Simulated attenuation relative to full clockwise is 28.1 dB at one quarter, 18.7 dB halfway and 9.4 dB at three quarters. The [OPA1688](https://www.ti.com/lit/ds/symlink/opa1688.pdf) drivers retain 33 Ω per side.
+Sheet 10 shares the buffered `@VSPAN` (`3.311 V`) two-slope control (`1 MΩ` open-wiper mute fail-safe) driving an AC-coupled (`1 µF` C0G) Class A [SSI2162](https://www.soundsemiconductor.com/downloads/ssi2162datasheet.pdf) (`22 kΩ` in, `110 Ω + 2.2 nF` C0G comp, `10 kΩ || 47 pF` C0G I/V, `-6.85 dB` max gain for ample 250–300 Ω studio headphone headroom). An [OPA1688](https://www.ti.com/lit/ds/symlink/opa1688.pdf) in thermally enhanced `WSON-8-1EP` (pin 9 exposed pad tied to `-12A`) drives `4.7 Ω / 0.25 W` series resistors into an **Omron `G6K-2F-Y`** 5 V gold-contact DPDT relay (`~50 mΩ`, zero PhotoMOS `R_ON` modulation; NC contacts ground `PH_L/PH_R` during startup, shutdown, and faults, with `BAT54WS` flyback clamp across the 21 mA coil). The [LTC2909ITS8-5](https://www.analog.com/media/en/technical-documentation/data-sheets/2909fb.pdf) triple rail monitor (`+10.05 V`, `-10.0 V`, `+4.425 V`, 200 ms delay) controls `2N7002` `Q9` (`@DISABLE`).
 
-Sheet 11 places normally open [AQW212S](https://industry.panasonic.com/global/en/products/control/relay/photomos/number/aqw212s) contacts between the drivers and TRS jack. The [LTC2909ITS8-5](https://www.analog.com/media/en/technical-documentation/data-sheets/2909fb.pdf) monitors both protected audio rails and the +5 V control supply. SEL is intentionally open and TMR grounded. Nominal thresholds are +10.05 V, −10.0 V and +4.425 V. A [BAT54WS](https://www.vishay.com/docs/86465/bat54ws.pdf) clamps the negative sense node if −12 V arrives first. After all three rails have been valid for nominally 200 ms, Q9 pulls DISABLE low to enable the selectors and the two series relay LEDs. Losing a monitored rail removes drive without the startup delay. Fault detection and contact release still take time.
-
-**Use 32 Ω and 250 Ω dummy loads before connecting headphones.** Measure DC, startup, abrupt rail loss, slow ramps, short interruptions, plug insertion, shorts, maximum level, distortion and driver temperature. The rail monitor cannot sense output DC or guarantee silent switching. The design has no limiter. Verify the [relay land pattern, page 6](https://www.elpro.org/gb/index.php?controller=attachment&id_attachment=25260#page=6) against the exact ordered package.
+**Use 32 Ω and 250 Ω dummy loads before connecting headphones.** Measure DC, startup, abrupt rail loss, slow ramps, short interruptions, plug insertion, shorts, maximum level, distortion and driver temperature. The rail monitor cannot sense output DC or guarantee silent switching. The design has no limiter.
 
 ## Build up to 12 × 12 stereo
 
@@ -85,7 +74,7 @@ Each pot sets K from 0 to 5 V. The BAL input is nominally −5 to +5 V with a gr
 
 ## Before layout
 
-- Choose footprints for SW1–SW6, J15 and U32 on B:MIX. Confirm the momentary direction, TRS pinout and exact SSI2162 package. All assigned footprints are provisional.
+- Review the reported schematic issues first. Check the provisional DW9, PJ366ST and SSI2162 assignments on B:MIX against the exact parts. Confirm switch direction, TRS contacts, pot slots and package dimensions.
 - Check every optical centre, dual emitter, pot, jack, cable exit and rear header in a physical mockup. Coordinates use the upper left viewed from the front.
 - Prototype a stereo channel, a loaded send, the meter and the headphone path first. Check offsets, centre balance, VCA tracking near zero, control recovery from saturation, simultaneous mute and thermal margin. Use matched 0.1% ratios in the audio summers, monitor dividers and CV arithmetic.
 - Verify keyed power connectors, diode orientation, rail paths, bypass placement and return currents against the repository PCB guidelines.

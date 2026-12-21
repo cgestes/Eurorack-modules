@@ -1,13 +1,17 @@
-* Output meter. Approximate a 0.30 V detector drop, 5 V logic, no actual device curves.
-* A positive 5 V pulse followed by negative and positive 9 V pulses. Both phases reach the same detector.
+* A2.3 isolated output meter & peak warning (4k7 pre-diode + BAS70WS + 18k/47n envelope).
+* Positive 5 V pulse stays green; negative and positive 9 V pulses assert red and recover.
 Vcc v5 0 5
 Vs sig 0 PWL(0 0 1m 0 1.01m 5 5m 5 5.01m 0 10m 0 10.01m -9 14m -9 14.01m 0 100m 0 100.01m 9 104m 9 104.01m 0 200m 0)
-Bpk src 0 V=max(0,abs(v(sig))-0.30)
-Sdet src pk src pk ideal
-.model ideal sw(ron=1 roff=1e10 vt=0 vh=1u)
-Rdet pk env 2.2k
-Cdet env 0 100n
-Renv env 0 219k
+Epos p 0 sig 0 1
+Eneg n 0 0 sig 1
+.model Dsch D(IS=2e-7 N=1.05 RS=10)
+Rp p pd 4.7k
+Rn n nd 4.7k
+Dp pd pk Dsch
+Dn nd pk Dsch
+Rdet pk env 18k
+Cdet env 0 47n
+Renv env 0 570k
 Rhi pk sense 470k
 Rlo sense 0 100k
 Rup v5 ref 26.1k
