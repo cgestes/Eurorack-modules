@@ -1,4 +1,4 @@
-# B:MIX A2.5 · Linked stereo mixers
+# B:MIX A2.6 · Linked stereo mixers
 
 [All 33 schematic pages (PDF)](kicad/B-MIX-A2-schematics.pdf) · [Earlier A2.2 schematic bundle (ZIP)](downloads/B-MIX-A2.2-KiCad.zip) · [Circuit notes and cable guide](kicad/README.md)
 
@@ -12,7 +12,7 @@ A standalone six-channel stereo mixer can grow in two directions. Add a send ban
 | B:SEND · 6 × 3 stereo sends | 14 HP | [B-SEND](kicad/B-SEND/B-SEND.kicad_pro) | [11 pages](kicad/B-SEND/B-SEND.pdf) | [Send](panels/B-SEND-14HP.svg) |
 | B:CV · balance and VCA commands | 8 HP | [B-CV](kicad/B-CV/B-CV.kicad_pro) | [9 pages](kicad/B-CV/B-CV.pdf) | [Control](panels/B-CV-8HP.svg) |
 
-**A2.5** uses three main chips: OPA1679 for audio, SSI2164 (Class AB) for the VCAs and TLV9064 for control. Each stereo channel takes one OPA1679, one TLV9064 and half an SSI2164. Sends are taken after level, balance and mute. All three modules together use 45 different passives and semiconductors. See [what changed in A2.5](kicad/README.md#what-changed-in-a25).
+**A2.6** uses three main chips: OPA1679 for audio, SSI2164 (Class AB) for the VCAs and TLV9064 for control. Each stereo channel takes one OPA1679, one TLV9064 and half an SSI2164. Sends are taken after level, balance and mute. All three modules together use 46 different passives and semiconductors. See [what changed in A2.6](kicad/README.md#what-changed-in-a26).
 
 **Schematic ready for a 4-layer prototype layout.** See [hardware preparation](PREPARATION.md) and the [1:1 fit study](kicad/Checks/fit.svg). Typical idle current is 111 mA on +12 V and 77 mA on −12 V for B:MIX, 67 and 48 mA for B:SEND, and 33 mA on +12 V for B:CV. Nothing has been built or measured yet.
 

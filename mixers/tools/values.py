@@ -5,7 +5,7 @@ Change a value here, then run tools/update_kicad.py.
 """
 import re
 
-REV = 'A2.5'
+REV = 'A2.6'
 
 # Audio input: jack -> RF filter -> AC coupling -> inverting buffer
 R_RF, C_RF = '2k2', '150p C0G'
@@ -70,6 +70,7 @@ C_REF = '1u'
 
 # Supply and shared parts
 DIODE = 'BAS70WS'
+CLAMP = 'BAS70-04'              # two BAS70 in series: 1 = low side, 2 = high side, 3 = the clamped signal
 FERRITE = '600R@100MHz'
 C_ELEC, C_BULK, C_REG, C_BYP = '47u/25V Elec', '10u/25V', '1u', '100n'
 R_PRELOAD = '470R'

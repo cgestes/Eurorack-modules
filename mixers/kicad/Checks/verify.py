@@ -5,7 +5,7 @@ Reads fresh netlists, so it tests what KiCad sees and not what the generator mea
   1. ERC, part numbers, values, pins and footprints against baseline.json
   2. Every signal path from jack to jack, supply pins, meters and cable headers
   3. Phase margin of every op-amp stage
-  4. The B:CV law, simulated from its own netlist into the B:MIX input
+  4. The B:CV law, simulated from its own netlist into the B:MIX input, and its op-amp inputs against the rails
 """
 import cmath, collections, csv, json, math, os, re, shutil, subprocess, sys, tempfile
 import xml.etree.ElementTree as ET
@@ -46,7 +46,7 @@ class Module:
    for e in n:
     assert e.get('pin') not in self.pin[e.get('ref')]
     self.pin[e.get('ref')][e.get('pin')]=name
-  self.adj=collections.defaultdict(list);self.ops=[];self.vca={};self.inv={};self.oc={}
+  self.adj=collections.defaultdict(list);self.diodes=[];self.ops=[];self.vca={};self.inv={};self.oc={}
   group=collections.defaultdict(list);rails=collections.Counter()
   for ref,t in parts.items():
    val=self.val[ref];fp=t.findtext('footprint') or '';a=self.pin[ref]
@@ -57,7 +57,8 @@ class Module:
     land=(project if lib=='MixerLocal' else LIBBASE)/(lib+'.pretty')/(foot+'.kicad_mod')
     eq(set(re.findall(r'\(pad "([^"]+)"',land.read_text())),set(a))
    group[val,fp].append(ref)
-   if ref[0] in 'RCDF' and ref[1]!='V':
+   if ref[0]=='D':self.diodes+=[(a['1'],a['3']),(a['3'],a['2'])] if val==v.CLAMP else [(a['2'],a['1'])]   # anode, cathode
+   if ref[0] in 'RCDF' and ref[1]!='V' and val!=v.CLAMP:
     eq(len(a),2)
     for e,o in ('12','21'):self.adj[a[e]].append((val,a[o],ref,e))
    def get(*nums):return tuple(a[str(x)] for x in nums)
@@ -236,7 +237,7 @@ class Module:
    eq((self.jack('bal'+i,3),self.jack('bal'+i,1)),('+5C','GND'))
    eq(self.jack('bcv'+i,'TN'),'GND');eq(self.link(self.jack('vca'+i,'TN'),v.R_NORM),'+5C')
    vc=self.link(self.jack('vca'+i,'T'),v.R_CLAMP)
-   assert '+5C' in self.links(vc,v.DIODE,2) and 'GND' in self.links(vc,v.DIODE,1)
+   eq(sorted(d for d in self.diodes if vc in d),sorted([('GND',vc),(vc,'+5C')]))
   return law(self)
 
  def margins(self):
@@ -278,13 +279,16 @@ def law(t):
  # Numbered nodes: KiCad net names differ only in + and - at an op-amp, which SPICE names cannot hold.
  node={n:f'n{j}' for j,n in enumerate(sorted({n for p in t.pin.values() for n in p.values()}))}
  node.update({'GND':'0','+5C':'v5'});name=node.__getitem__
- net=['* B:CV from its exported netlist',v.spice(),'V5 v5 0 {vcc}','.subckt amp p n o','B1 o 0 V=2.5*(1+tanh((V(p)-V(n))*4000))','.ends',
+ net=['* B:CV from its exported netlist',v.spice(),'V5 v5 0 {vcc}','.global v5',
+  # The inputs have diodes to both rails, like the real chip. The diode figures are typical silicon, not TI data.
+  '.model Desd D(IS=1e-15 N=1 RS=20)','.subckt amp p n o','B1 o 0 V=2.5*(1+tanh((V(p)-V(n))*4000))',
+  *[f'D{x}{y} {y} {x} Desd' for x,y in (('p','0'),('n','0'),('v5','p'),('v5','n'))],'.ends',
   'Vk k 0 0.5','Vvca vca 0 5','Vbal bal 0 0','.options reltol=1e-5']
  for ref,p in t.pin.items():
   val=t.val[ref]
   if ref[0]=='R' and ref[1]!='V':net.append(f'{ref} {name(p["1"])} {name(p["2"])} {num(val)}')
-  if ref[0]=='D':net.append(f'{ref} {name(p["2"])} {name(p["1"])} Dsch')
   if val==CTL:net+=[f'X{ref}_{o} {name(p[str(a)])} {name(p[str(b)])} {name(p[str(o)])} amp' for a,b,o in QUAD]
+ net+=[f'D{j} {name(a)} {name(k)} Dsch' for j,(a,k) in enumerate(t.diodes)]
  for i in '123456':
   ccw,w,cw=(name(t.jack('bal'+i,x)) for x in '123')
   net+=[f'Rcw{i} {cw} {w} R=\'{num(v.POT_BAL)}*max(1e-4,1-V(k))\'',f'Rccw{i} {w} {ccw} R=\'{num(v.POT_BAL)}*max(1e-4,V(k))\'']
@@ -293,34 +297,37 @@ def law(t):
    net+=[f'Rplug{key}{i} {src} {tip} 0.01',f'Rnorm{key}{i} {tip} {tn} 1e9']
   net+=[f'Rload{i}{s} {name("CV"+i+s)} 0 {{r_cvpd}}' for s in 'LR']
  points=[(k/20,0,None) for k in range(21)]+[(.5,0,x/10) for x in range(0,51)]
- points+=[(k,0,x) for k in (0,.5,.75,1) for x in (-10,-5,0,1,2.5,5,8,10,12)]+[(k,b,x) for k in (0,.25,.5,1) for b in (-5,-2.5,2.5,5) for x in (None,2.5)]
+ points+=[(k,0,x) for k in (0,.5,.75,1) for x in (-12,-5,0,1,2.5,5,8,10,12)]+[(k,b,x) for k in (0,.25,.5,1) for b in (-5,-2.5,2.5,5) for x in (None,2.5)]
  plugged=lambda on:[f'alter Rplugvca{i} {.01 if on else 1e9}' for i in '123456']+[f'alter Rnormvca{i} {1e9 if on else .01}' for i in '123456']
  # One run per temperature. The points without a VCA cable come first.
  points.sort(key=lambda q:q[2] is not None)
  outs=' '.join(f'$&v({name("CV"+x)})' for x in PAIRS)
+ inputs=' '.join(f'$&v({name(x)})' for x in sorted({x for p,n,*_ in t.ops for x in (p,n)}))
  def run(temp):
   c=['.control','set numdgt=9',*plugged(False)];on=False
   for k,b,x in points:
    if x is not None and not on:c+=plugged(True);on=True
-   c+=[f'alter Vk={k}',f'alter Vbal={b}',*([f'alter Vvca={x}'] if on else []),'op',f'echo POINT {outs}','destroy all']
+   c+=[f'alter Vk={k}',f'alter Vbal={b}',*([f'alter Vvca={x}'] if on else []),'op',f'echo POINT {outs}',f'echo INPUT {inputs}','destroy all']
   with tempfile.TemporaryDirectory() as td:
    f=Path(td)/'law.cir';f.write_text('\n'.join(net+[f'.temp {temp}',*c,'quit','.endc','.end'])+'\n')
    text=subprocess.run(['ngspice','-b',str(f)],capture_output=True,text=True).stdout
-  rows=[[float(x) for x in l.split()[1:]] for l in text.splitlines() if l.startswith('POINT')]
-  eq((len(rows),{len(r) for r in rows}),(len(points),{12}))
+  rows,pins=([[float(x) for x in l.split()[1:]] for l in text.splitlines() if l.startswith(tag)] for tag in ('POINT','INPUT'))
+  eq((len(rows),{len(r) for r in rows}),(len(points),{12}));eq((len(pins),{len(r) for r in pins}),(len(points),{len(inputs.split())}))
   # B:MIX: filter resistor, three equal legs, gain-control sum, then the SSI2164 law
   leg=num(v.R_LEG);g=(1/(leg+num(v.R_CVF)))/(1/(leg+num(v.R_CVF))+2/leg)*(1+num(v.R_SUMG)/num(v.R_SUMG))/v.VC_LAW
-  return {p:[-x*g for x in r] for p,r in zip(points,rows)}
+  return {p:[-x*g for x in r]+[min(q),max(q)] for p,r,q in zip(points,rows,pins)}
  temps=(10,27,50)
  with ThreadPoolExecutor(3) as pool:res=dict(zip(temps,pool.map(run,temps)))
  for temp,r in res.items():
   for p,row in r.items():   # all six channels agree
-   assert max(row[0::2])-min(row[0::2])<.01 and max(row[1::2])-min(row[1::2])<.01,(temp,p,row)
+   assert max(row[0:12:2])-min(row[0:12:2])<.01 and max(row[1:12:2])-min(row[1:12:2])<.01,(temp,p,row)
+   k,b,x=p
+   if 2*v.VCC*k+b>=0:assert -.1<row[12] and row[13]<v.VCC+.1,(temp,p,row[12:],'op-amp input outside its supply')
+   if x is not None and x<=0:assert max(row[:12])<-90,(temp,p,row)
   db=lambda k,b=0,x=None:r[k,b,x][:2]
   assert min(db(.5))>-.05 and min(db(.5,0,5))>-.05,(temp,db(.5))
   for x,lo,hi in ((4,-2.05,-1.35),(2.5,-5,-4.25),(1,-8,-7.1)):
    assert lo<min(db(.5,0,x))<=max(db(.5,0,x))<hi,(temp,x,db(.5,0,x))
-  assert max(db(.5,0,0))<-90 and max(db(.5,0,-10))<-90,(temp,db(.5,0,0),db(.5,0,-10))
   for off,k in ((0,1),(1,0)):       # clockwise turns left down
    for x in (5,8,10,12):
     q=db(k,0,x);assert q[off]<-90 and q[1-off]>-.2,(temp,k,x,q)
@@ -333,7 +340,8 @@ def law(t):
   assert max(abs(a-b) for a,b in zip(db(.5,5),db(1)))<1.5,(db(.5,5),db(1))
  r=res[27];f=lambda *p:'/'.join(f'{x+0:.1f}' for x in r[p][:2])
  return (f'B-CV law from the netlist, {3*12*len(points)} outputs at 10, 27 and 50 C. L/R in dB: rest {f(.5,0,None)}; VCA 4 V {f(.5,0,4.)}, 2.5 V {f(.5,0,2.5)}, '
-  f'1 V {f(.5,0,1.)}, 0.5 V {f(.5,0,.5)}, 0 V {f(.5,0,0.)}; balance 60% {f(.6,0,None)}, 75% {f(.75,0,None)}, 90% {f(.9,0,None)}, 100% {f(1.,0,None)}; 100% with VCA 12 V {f(1,0,12)}')
+  f'1 V {f(.5,0,1.)}, 0.5 V {f(.5,0,.5)}, 0 V {f(.5,0,0.)}; balance 60% {f(.6,0,None)}, 75% {f(.75,0,None)}, 90% {f(.9,0,None)}, 100% {f(1.,0,None)}; 100% with VCA 12 V {f(1,0,12)}\n'
+  f'B-CV op-amp inputs: at least {min(q[12] for r in res.values() for p,q in r.items() if p[1]>=0)+0:.2f} V with VCA from -12 to +12 V. {r[0,-5,None][12]:.2f} V at GR with the knob fully left and BAL at -5 V, see the breadboard list.')
 
 def export(m,tmp):
  """ERC and netlist from a temporary copy of one project."""

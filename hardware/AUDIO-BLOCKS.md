@@ -1,9 +1,9 @@
 # Reusable Eurorack audio circuit blocks
 
-Vetted analog building blocks distilled from [B:MIX A2.5](../mixers/kicad/README.md), datasheet audits, and SPICE verification. Use these as starting points for future clean-audio Eurorack modules so pinout traps, noise regressions, and link crosstalk do not repeat.
+Vetted analog building blocks distilled from [B:MIX A2.6](../mixers/kicad/README.md), datasheet audits, and SPICE verification. Use these as starting points for future clean-audio Eurorack modules so pinout traps, noise regressions, and link crosstalk do not repeat.
 
 > [!NOTE]
-> All numbers below are derived from manufacturer datasheets and idealized ngspice simulations (`B:MIX A2.5`). Hardware bench verification (noise floor, THD, thermal rise, and mute thump) is still required on the first prototype build.
+> All numbers below are derived from manufacturer datasheets and idealized ngspice simulations (`B:MIX A2.6`). Hardware bench verification (noise floor, THD, thermal rise, and mute thump) is still required on the first prototype build.
 
 ---
 
@@ -39,7 +39,7 @@ Jack -> 2.2k -> [150p C0G to GND] -> 4.7uF/50V X7R (1206)
 
 ---
 
-### Gentle VCA law with a fast close (used in `B:CV A2.5`)
+### Gentle VCA law with a fast close (used in `B:CV A2.6`)
 
 An exponential VCA driven straight from a 0–5 V input is unusable by hand: at `20 dB/V`, an envelope at `4 V` is already at `−20 dB`. One op-amp gives a gentler law that still closes fully:
 
@@ -51,7 +51,7 @@ CV                   -> 6.8k -> BAS70WS (K) ->      out: 0 V = unity, +5 V = off
 * The `1 MΩ` leg gives `2 dB` per volt. Below about `0.7 V` the diode conducts and the `6.8 kΩ` leg closes the VCA: `4 V −1.7 dB`, `2.5 V −4.6 dB`, `1 V −7.5 dB`, `0.5 V −25 dB`, `0 V −98 dB`.
 * Add a second pair of legs for a balance control. The two attenuations add.
 * Set the `(+)` reference slightly low, so the output rests firmly at `0 V` at full level.
-* Clamp the CV input to both `+5 V` and `GND` (`2.2 kΩ` and two `BAS70WS` diodes). That stops a `10 V` envelope from cancelling a hard pan and keeps bipolar `±10 V` LFOs off the op-amp ESD diodes.
+* Clamp the CV input to both `+5 V` and `GND` (`2.2 kΩ` and one dual `BAS70-04`: pin 1 to `GND`, pin 2 to `+5 V`, pin 3 to the signal). That stops a `10 V` envelope from cancelling a hard pan and keeps bipolar LFOs off the op-amp ESD diodes. Doepfer describes [the same clamp](https://doepfer.de/DIY/a100_diy.htm). Check that the `+5 V` rail uses more current than the clamps can feed into it.
 
 ---
 
@@ -86,7 +86,7 @@ Toggle (DW9) -> 10k pull-up + 1k / 220n (to +5C!) debounce -> 74HC14 (LIVE / MUT
 
 For a Eurorack mixer or output module, a passive log pot directly into a high-current audio op-amp is the practical sweet spot: tiny footprint, zero extra VCA/relay current draw, effortless soldering, and cleaner than any extra active stage.
 
-### Default clean topology (used in `B:MIX A2.5`)
+### Default clean topology (used in `B:MIX A2.6`)
 
 ```text
 Main Bus -> 4.7uF/50V X7R (1206) -> 20k -> Dual A10k pot (100k wiper shunt to GND)
