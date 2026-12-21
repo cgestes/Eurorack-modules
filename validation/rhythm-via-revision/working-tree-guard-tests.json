@@ -1,0 +1,127 @@
+{
+  "exit_code": 0,
+  "tested_source_sha256": {
+    "scripts/via_rules.py": "7fd95ee759dce55a9be69b2f9566b73432a77f7c17693d208c394d67ae98d6cf",
+    "scripts/test_via_rules.py": "dd821dcc325ba381facd6f4606331c6b24c0eda6368cff13f4091280ce62a69b",
+    "scripts/autoroute.py": "165c976d5ed1ef1ccdc7b422e2edb44e153024cf12ad51fffe0f53b5b0b169d1",
+    "scripts/artifacts.py": "5487fca960f486a2935c51b62e8bcec33f6fd13256eaaa7258de0cbe79afc10f",
+    "scripts/check_layout.py": "1e7210451fc93f09457a8ad0f4a44e94a54f02f4d6a88ada8326693a0e31525c",
+    "scripts/check_collection.py": "1e11fc02b3b46aec9fc23ca56d2c2a37f019fc947abea17c4fb043182b781241",
+    "bongo-fury/scripts/export_artifacts.py": "207eca33f06807f25c7099155e5a32d0b32322f89ef34613417fa8b68f71e474"
+  },
+  "working_tree_only": true,
+  "review_date": "2026-12-21",
+  "tests_passed": 17,
+  "status": "Tested working-tree code; shared guard sources are not included in this export-only commit.",
+  "command": "KiCad Python scripts/test_via_rules.py",
+  "covered_refusals": [
+    "missing/stale/failing evidence",
+    "altered or missing method fields",
+    "invalid, nonfinite or insufficient minimum",
+    "missing or nonempty offenders",
+    "missing/altered rule",
+    "router via permissions"
+  ],
+  "additional_checks": [
+    "rounded pad corners",
+    "same-net and locked vias",
+    "native DRC",
+    "Bongo exporter entry point"
+  ],
+  "working_tree_collection": {
+    "hypster": {
+      "native_board_sha256": "31c36d29d0f8da376e29731a1b35685c5e281c363f277c175a7ceb2db97e00ed",
+      "stored_native_reports": {
+        "erc": 0,
+        "pcb-drc": 0,
+        "panel-drc": 0
+      },
+      "fabrication_hashes_match": true
+    },
+    "triple-sloth": {
+      "native_board_sha256": "ea776246a738203146fb64363fe9f6d0c58f3ea8429f0ce11fff0922eb5f176c",
+      "stored_native_reports": {
+        "erc": 0,
+        "pcb-drc": 0,
+        "panel-drc": 0
+      },
+      "fabrication_hashes_match": true
+    },
+    "bongo-fury": {
+      "native_board_sha256": "89467e40ec7b4d8a45da65bb73c17f4707ec423d52641701296dad4654c3b827",
+      "stored_native_reports": {
+        "erc": 0,
+        "pcb-drc": 0,
+        "panel-drc": 0
+      },
+      "fabrication_hashes_match": true
+    },
+    "lets-splosh": {
+      "native_board_sha256": "5bdf38aab9397dacb8d7b12a8a2a8a1ef58ea7899e58882fe3365b1c916d7e86",
+      "stored_native_reports": {
+        "erc": 0,
+        "pcb-drc": 0,
+        "panel-drc": 0
+      },
+      "fabrication_hashes_match": true
+    },
+    "choral-generator": {
+      "native_board_sha256": "0f0c90b9bfc2fedac0c0be30f081c92f6006a9777225b435191462160b1893c1",
+      "stored_native_reports": {
+        "erc": 0,
+        "pcb-drc": 0,
+        "panel-drc": 0
+      },
+      "fabrication_hashes_match": true
+    },
+    "razors": {
+      "native_board_sha256": "0a0be5a606b37f48526f923f5cda0893b7decbc6c39fdc6f10b75fe3517fd5ca",
+      "stored_native_reports": {
+        "erc": 0,
+        "pcb-drc": 0,
+        "panel-drc": 0
+      },
+      "fabrication_hashes_match": true
+    },
+    "valmorification": {
+      "native_board_sha256": "4cea448095799d91dc19b9a0e89bbd02366b578e43412dfa7d1ade8ae1e1da8b",
+      "stored_native_reports": {
+        "erc": 0,
+        "pcb-drc": 0,
+        "panel-drc": 0
+      },
+      "fabrication_hashes_match": true
+    },
+    "beat-freqs": {
+      "native_board_sha256": "1a06564bb77fbc89178548a16ca590a474a61ffa922b9f2590dc867e86e909f8",
+      "stored_native_reports": {
+        "erc": 0,
+        "pcb-drc": 0,
+        "panel-drc": 0
+      },
+      "fabrication_hashes_match": true
+    },
+    "bindubba": {
+      "native_board_sha256": "e60674d529819ac151c062a65de0f7c326aef8a605dacb7749bd21337f9f9acf",
+      "stored_native_reports": {
+        "erc": 0,
+        "pcb-drc": 0,
+        "panel-drc": 0
+      },
+      "fabrication_hashes_match": true
+    },
+    "divide-and-conquer": {
+      "native_board_sha256": "f7ac87e8376a925547c8622edfc12f0a5158b1cc7334066145aab846411500b5",
+      "stored_native_reports": {
+        "erc": 0,
+        "pcb-drc": 0,
+        "panel-drc": 0
+      },
+      "fabrication_hashes_match": true
+    }
+  },
+  "collection_check_note": "All ten working-tree modules and all twenty ZIPs passed. Seven revised modules and shared code remain uncommitted in a separate review lane.",
+  "rhythm_logic_check_passed": true,
+  "rhythm_output_ratings_check_passed": true,
+  "hardware_verified": false
+}

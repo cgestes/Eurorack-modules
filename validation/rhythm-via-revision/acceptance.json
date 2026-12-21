@@ -1,7 +1,7 @@
 {
   "review_date": "2026-12-21",
   "previous_review_commit": "92dadb7",
-  "status": "Copper revision accepted; fabrication hold remains until shared rebuild/export/collection guards are integrated and tested.",
+  "status": "Copper and paste exports accepted. Shared guards pass in the working tree; fabrication hold remains until the reviewed combined guard and seven-module revision is committed.",
   "hardware_verified": false,
   "geometry_method": "KiCad native SMD copper polygons, ERROR_OUTSIDE 0.001 mm; Shapely point-to-polygon distance minus drill radius. All nets and locked vias included.",
   "modules": {
@@ -20,7 +20,7 @@
       "fresh_drc_violations": 0,
       "fresh_unrouted": 0,
       "fresh_schematic_parity_issues": 0,
-      "layout_report_sha256": "af29c857d5300db2e70b6130df8e072d38139a9d9924679f9bfef83873ad6069",
+      "layout_report_sha256": "944263471da990dc262d7a3f5d666adea0c4d6c6b291c350b9c164b60493684a",
       "power_report_sha256": "e22febb235a50a1dd265b51c1a5d4c59582d00c56103dc6b81d713bc502a822e",
       "bypass_connections": 6,
       "maximum_supply_to_bypass_pad_distance_mm": 2.3005,
@@ -68,17 +68,19 @@
       "fabrication": {
         "electronics": {
           "board_sha256": "1a06564bb77fbc89178548a16ca590a474a61ffa922b9f2590dc867e86e909f8",
-          "zip_sha256": "f2399b3f4ca7f9cd8ee36da9179d62c69932a1e54c5731997f85a60492f0b3b2",
+          "zip_sha256": "68fd7ce88c9e9b7499c3177151d1415080974d4d312a162aa9e00f259c6ef45f",
           "files": {
-            "beat-freqs-PTH.drl": "8313a4a47c3a34735cc6bbe9bd2c60fc99cb2c9d5c862f9dbed2ca13633f051a",
-            "beat-freqs-B_Mask.gbs": "e5e8580c50114273f57ab2819bccee368fab2791b470c49a5369e546b0cd6fb6",
-            "beat-freqs-B_Silkscreen.gbo": "90065b263084873a35defed1d4a0b1499f20bfc9f6ee12f3bdaed9b65082f85d",
-            "beat-freqs-F_Silkscreen.gto": "c66e0ee98c9bc37891071d06158cc987f742da5cca663fe5fb281afa36927329",
-            "beat-freqs-F_Mask.gts": "87062dc34c0b4e6dd0297452f2eb1e1d36413179d31d6221a1e5a952ca8bc471",
-            "beat-freqs-B_Cu.gbl": "39d7957229cadaf6d83c4524c077222a9c45904757460db9a27845052545b5ee",
-            "beat-freqs-NPTH.drl": "ad4bb646b969945d149cedaa91595c92bc3e67e0291177e4733196775edb9b79",
-            "beat-freqs-F_Cu.gtl": "7e3b89a28978b5da685484e92b87885f5720c4486b1b9133a83fa7772c4e2b6a",
-            "beat-freqs-Edge_Cuts.gm1": "1f9b7326a74736ef5cf4d3e429424292bfed32d506caa314af7600ce01ce8414"
+            "beat-freqs-F_Paste.gtp": "76a06a6da91e38dde0b6b0d9d6f704e93aa7c405bd2df843eeeb72b6b432b734",
+            "beat-freqs-PTH.drl": "0d1992715df1932632a3a4a9cbdb3374a8e42a0693bb7581249ae326794706cc",
+            "beat-freqs-B_Mask.gbs": "8c8b4a79e51daed93d525a5485a5e96ca28bd6052bb83eb18d7b85c74b03a5e9",
+            "beat-freqs-B_Silkscreen.gbo": "83d4047791e38f39854059d6a17c037ba5ccaecca0c9845af0e78bd20e363d44",
+            "beat-freqs-F_Silkscreen.gto": "773775be22d66b86577f16299de98aa94da501b84ba35783411c57c91546b303",
+            "beat-freqs-B_Paste.gbp": "81b0fde7ddaba3811b718f5a85bedd783ab162430a65217812448c6166ee8f77",
+            "beat-freqs-F_Mask.gts": "c4360cb0e324f591263e02ef62999e30a1a811d8ec827df5f7468dc01c963d54",
+            "beat-freqs-B_Cu.gbl": "670dd6adb0c400b4a944050838c7fcf06a33788d508e2ca52fe4baf1542e1b6a",
+            "beat-freqs-NPTH.drl": "a67108fbf0aed82bce77e5345a561efa3f230a5563b8081adb30f65d54e85685",
+            "beat-freqs-F_Cu.gtl": "f6a1f113bc2c360bb4db9bff0156c2688dc56afaac9f236956ec76f9946f219d",
+            "beat-freqs-Edge_Cuts.gm1": "4c804f29355b99fb0e4718453075accb84ae513ee09be30c9a86834e8b6d02e5"
           }
         },
         "panel": {
@@ -1910,7 +1912,22 @@
           "locked": false,
           "nearest_hole_to_pad_mm": 1.007336
         }
-      ]
+      ],
+      "electronics_paste_layers": [
+        "F.Paste",
+        "B.Paste"
+      ],
+      "integrated_guard_measurement": {
+        "vias": 151,
+        "smd_pads": 266,
+        "minimum_required_hole_to_pad_mm": 0.15,
+        "pad_polygon_error_mode": "ERROR_OUTSIDE",
+        "pad_polygon_max_error_mm": 0.001,
+        "comparison_tolerance_mm": 0,
+        "tightest_hole_to_smd_pad_mm": 0.1534,
+        "vias_in_smd_pads": 0,
+        "offenders": []
+      }
     },
     "bindubba": {
       "board_sha256": "e60674d529819ac151c062a65de0f7c326aef8a605dacb7749bd21337f9f9acf",
@@ -1927,7 +1944,7 @@
       "fresh_drc_violations": 0,
       "fresh_unrouted": 0,
       "fresh_schematic_parity_issues": 0,
-      "layout_report_sha256": "89954afb6a2fb646d15f8de0258f864383f25cee31ed2742a0ce930aa10b7f4b",
+      "layout_report_sha256": "72c38bc3bd912a1899501a553c5f83ae43ae2f4e809ef28337449bb53cff0efd",
       "power_report_sha256": "0ddfea302ea53cc40b2b8ac96ecbe2ab636ac84c8d1caf8e8e1822fbf919b79b",
       "bypass_connections": 20,
       "maximum_supply_to_bypass_pad_distance_mm": 2.4505,
@@ -1991,17 +2008,19 @@
       "fabrication": {
         "electronics": {
           "board_sha256": "e60674d529819ac151c062a65de0f7c326aef8a605dacb7749bd21337f9f9acf",
-          "zip_sha256": "16e35c6bcfbebeeaf2fcbb4812ade1e5ae9c00dc616fcc086b42bdcd5c60fa84",
+          "zip_sha256": "36fc2f59e023139ad919a9d12db2ce28123c40216a7703c77f4a83e9132266a3",
           "files": {
-            "bindubba-F_Mask.gts": "1b4268570cc20788b35d12a220487317717398d199ace4e64d2eaa51f97fe2b4",
-            "bindubba-Edge_Cuts.gm1": "5cddc691767608c6294c75c95ed6b0876fd9286e3b5e3348e8a083643465c21c",
-            "bindubba-PTH.drl": "ec8531d59818585bd24d7c01360693e10e97d48bb32cf7104f3b530e289402fd",
-            "bindubba-B_Silkscreen.gbo": "f59fa953facab0f5f4c7aec7ad67c7e3546c664839b192b5415f128e2df3fb06",
-            "bindubba-B_Cu.gbl": "c7cc3b58cb82d86f8cb833066aea4761fca47df2b6cbe1d008e2757b9e1c5648",
-            "bindubba-B_Mask.gbs": "3689bf55d0347c450752c4cd71a0c540935da76003b2009ec58714b9edd75c0f",
-            "bindubba-F_Silkscreen.gto": "d3ba8ac7c09e82231ca5af1498331a86c7006426898297dddb3adfe290644bc4",
-            "bindubba-F_Cu.gtl": "94dceaf0c51dbe619c45d3facef8a81331204997bbb03c15bc5f627dceaf63d3",
-            "bindubba-NPTH.drl": "aaef1f3bf3b0fce06a24623eda725099e774a9cba5751f0e80a8af789bbdef18"
+            "bindubba-F_Mask.gts": "fb0571e68f11654e80ed2bd946c9699c9316583dd95829b7c51caf78e501330d",
+            "bindubba-Edge_Cuts.gm1": "6c916af69650246ae9470d5db27bb0e48c209af57c4dde51a6109f1ea7d240dd",
+            "bindubba-F_Paste.gtp": "1b61755b1899ccd18d71e295aa6f6521df6181b58e8cccf9d9d8a329a1137a63",
+            "bindubba-PTH.drl": "32dce1e30e8fde5ac1c9cabc283691047c3f9b604451d000ff0fd5278b13ec95",
+            "bindubba-B_Paste.gbp": "733671a6bbbc6dde547f898def7e4af8cd2131f977dd83eae6d61db363ea9bd5",
+            "bindubba-B_Silkscreen.gbo": "56d6bb1c854d0dd40520cc8a6482fbc5480de499fe62c7ae185631f2c47d86ca",
+            "bindubba-B_Cu.gbl": "a261877016346ecfa49a2df7131c77db0233cf663c6490c93b88822169641b95",
+            "bindubba-B_Mask.gbs": "8b4d5388f00dc4d6c864f1ff581cfdba804195784ab6ead82805c71b4172a733",
+            "bindubba-F_Silkscreen.gto": "2187c5acb07d4527121a67a92622b2a2c5a7791f6cfcf7e3ba5a8ad3235e8b3e",
+            "bindubba-F_Cu.gtl": "67656ee0ecd77fe73ca08136fee1094959aa8d409bde6d07e68f681bf041bc17",
+            "bindubba-NPTH.drl": "0b2fb4239e1a470c42308d1e34c6f7ecb1e121f69bf2ca33210fe51548489886"
           }
         },
         "panel": {
@@ -6185,7 +6204,22 @@
           "locked": false,
           "nearest_hole_to_pad_mm": 0.169801
         }
-      ]
+      ],
+      "electronics_paste_layers": [
+        "F.Paste",
+        "B.Paste"
+      ],
+      "integrated_guard_measurement": {
+        "vias": 347,
+        "smd_pads": 514,
+        "minimum_required_hole_to_pad_mm": 0.15,
+        "pad_polygon_error_mode": "ERROR_OUTSIDE",
+        "pad_polygon_max_error_mm": 0.001,
+        "comparison_tolerance_mm": 0,
+        "tightest_hole_to_smd_pad_mm": 0.1514,
+        "vias_in_smd_pads": 0,
+        "offenders": []
+      }
     },
     "divide-and-conquer": {
       "board_sha256": "f7ac87e8376a925547c8622edfc12f0a5158b1cc7334066145aab846411500b5",
@@ -6202,7 +6236,7 @@
       "fresh_drc_violations": 0,
       "fresh_unrouted": 0,
       "fresh_schematic_parity_issues": 0,
-      "layout_report_sha256": "90dc4abcc005c7e12eb677d4b4ca8712bd74eb4b481827d53d78b23bfa41109a",
+      "layout_report_sha256": "2ae361fd619b617a06ea4851074f97e54d109b1019fc0cb56a0d91c7aededbcf",
       "power_report_sha256": "d847766c50ba591fd23e4f6dab8c34f639e9c11f7b42575e8c8ea56278a8a585",
       "bypass_connections": 11,
       "maximum_supply_to_bypass_pad_distance_mm": 3.081,
@@ -6251,17 +6285,19 @@
       "fabrication": {
         "electronics": {
           "board_sha256": "f7ac87e8376a925547c8622edfc12f0a5158b1cc7334066145aab846411500b5",
-          "zip_sha256": "166188a12b72df46cc0dee807ba34499e1d98e2cee176dcf01ed9aea666fef3b",
+          "zip_sha256": "7a945b744391ecb55873279b68f54268c082c241d4ed6457e6ba0f5aabb7228a",
           "files": {
-            "divide-and-conquer-PTH.drl": "8cba2ab23d9e797761164d5b46c8554ca418b0d2e871f1009900bfaa54ac4dfc",
-            "divide-and-conquer-F_Cu.gtl": "82899a0955c21bf71a3ccc727632ceac5657ab0a4a1e8195bd5fb7d5c2c18e3f",
-            "divide-and-conquer-F_Mask.gts": "3eb6fa5cc3a002c59de0d21f9770fb97075bbf4836baf12883807b0105aa085a",
-            "divide-and-conquer-NPTH.drl": "067de03ea3f0d0fc5214c71751c40c3bd9d44120d0fe8ab9dcd217fabaea2d20",
-            "divide-and-conquer-B_Cu.gbl": "b4ad5b57252389f4d92bc24a560d24d316d02d10c3c26acf40742dbf4139143b",
-            "divide-and-conquer-F_Silkscreen.gto": "5fed6a409a1af73a19294d955a5e8fb107d08cc3d959e4e270985d2284c99610",
-            "divide-and-conquer-Edge_Cuts.gm1": "e2ed2a8159ebb8c6c56f8436a1224bc8990edb0535c5b750110df469b96f51c1",
-            "divide-and-conquer-B_Silkscreen.gbo": "3e4d2c82c8da5aaf059d4400170f26642d8923decb0abcfb2b5fc0d1b26f1fb3",
-            "divide-and-conquer-B_Mask.gbs": "f08bb197a59b29f6bca6c21119b128e459f400431349e06090ccad89d03e9147"
+            "divide-and-conquer-PTH.drl": "bc8c68c4e3297be1fe1ddb5edc9d4b90f859d9edb3a9e2d811eb1d6bbb6014d6",
+            "divide-and-conquer-F_Cu.gtl": "f9f0c9cd2f08cd76b1bc6116bf3f85bba11f78a81c652102b4d87c5237b9b7fb",
+            "divide-and-conquer-F_Mask.gts": "6a28735abf9871229970bf70f33f416c0cb47a3edcb375ae2dd2558225521cb2",
+            "divide-and-conquer-NPTH.drl": "ca272bd0a2a8d104a42bdcae1afb39a773cee8f366977efc1c9c42ad4e35f28f",
+            "divide-and-conquer-B_Cu.gbl": "dce9ade484487d7aedf5fc29d2530d53a3c3b51ccd3fcfa307775c79a1a13018",
+            "divide-and-conquer-F_Paste.gtp": "dee50d766d358f3c6ba2b02cc0c6e5ad5af3a1ba5b035b7dd197bbc94bd94f57",
+            "divide-and-conquer-F_Silkscreen.gto": "4ec9c45f2f8937e422e647d18f71c0300a7f4cce7a3c36c3cd0aa4b0608ec0af",
+            "divide-and-conquer-Edge_Cuts.gm1": "a1666adc32c892295cb988b9c9f60ae720ca734867f19a21b36fb9a0694be023",
+            "divide-and-conquer-B_Silkscreen.gbo": "27e6050299b8e6db141b111aa356847d5bf8e01e25a9f50dcfeff5a467b1d252",
+            "divide-and-conquer-B_Mask.gbs": "fea77940e1dcee36930d7bd5adaaee23788dc213bb93f85eb073c426ffc8ec24",
+            "divide-and-conquer-B_Paste.gbp": "3e79ffa680dcc053a49d5819969d6d5fd6a13e1d4a83e07075bf4030ac42cd90"
           }
         },
         "panel": {
@@ -8057,7 +8093,22 @@
           "locked": false,
           "nearest_hole_to_pad_mm": 0.353401
         }
-      ]
+      ],
+      "electronics_paste_layers": [
+        "F.Paste",
+        "B.Paste"
+      ],
+      "integrated_guard_measurement": {
+        "vias": 148,
+        "smd_pads": 298,
+        "minimum_required_hole_to_pad_mm": 0.15,
+        "pad_polygon_error_mode": "ERROR_OUTSIDE",
+        "pad_polygon_max_error_mm": 0.001,
+        "comparison_tolerance_mm": 0,
+        "tightest_hole_to_smd_pad_mm": 0.1602,
+        "vias_in_smd_pads": 0,
+        "offenders": []
+      }
     }
   },
   "negative_control": {
@@ -8070,10 +8121,17 @@
     "note": "The isolated control lacks the project footprint libraries, producing 18 library findings; only the 65 named-rule hole-clearance failures are the negative-control result."
   },
   "automation_pending": [
-    "via_rules.py",
-    "autoroute.py",
-    "check_layout.py via guard",
-    "artifacts.py missing/stale/failing-check refusal",
-    "check_collection.py clearance/hash validation"
-  ]
+    "Commit the reviewed shared guards together with the separate seven-module revision.",
+    "Validate the resulting committed collection before closing the tooling hold."
+  ],
+  "export_update": "Electronics ZIPs regenerated with F.Paste and B.Paste; native boards and panel exports unchanged from f68b732.",
+  "tooling_tests": {
+    "path": "validation/rhythm-via-revision/working-tree-guard-tests.json",
+    "sha256": "28a3221f9e3ae86f604369ec824b7d9ac972c3fc4f3ac7662829cab908731e22",
+    "working_tree_only": true
+  },
+  "paste_export_checks": {
+    "path": "validation/rhythm-via-revision/paste-export-checks.json",
+    "sha256": "2346244773f479bb8052e8bb4f404c4a01957a767b4b0b57d65f0dbd5a1b2539"
+  }
 }

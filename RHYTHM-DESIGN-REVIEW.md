@@ -2,11 +2,11 @@
 
 Reviewed baseline: **`38e902f`**, 2026-12-21, with the copper follow-up identified by the native board hashes in [acceptance.json](validation/rhythm-via-revision/acceptance.json). This review covers the three new modules. The other seven are undergoing a separate revision and are not newly approved here.
 
-**Fabrication remains on hold.** The baseline solder-pad vias are corrected in the delivered copper and pass independent checks. The shared rebuild, export-refusal and collection guards are not integrated yet. No source-to-capture circuit error was found in this review, and no hardware has been tested.
+**Fabrication remains on hold.** The baseline solder-pad vias are corrected in the delivered copper and pass independent checks. Shared rebuild, export-refusal and collection guards pass tests in the working tree, but remain uncommitted alongside the separate seven-module revision. No source-to-capture circuit error was found in this three-module review, and no hardware has been tested.
 
 ## Findings and disposition
 
-### P1 — Via holes in SMD solder pads: copper fixed; shared enforcement pending
+### P1 — Via holes in SMD solder pads: copper fixed; shared enforcement delivery pending
 
 The parallel Claude review identified this issue; a separate KiCad pad-polygon/drill measurement confirms it. On the baseline boards:
 
@@ -28,11 +28,19 @@ Claude delivered rerouted boards and matching exports. The independent follow-up
 | Bindubba | 347 | 0.1514 mm | 0 / 0 | 0 / 0 / 0 |
 | Divide & Conquer | 148 | 0.1602 mm | 0 / 0 | 0 / 0 / 0 |
 
-These minima use native copper-pad polygons approximated **outward** at 0.001 mm, measured without a clearance tolerance and rounded down to 0.0001 mm. Every via meets the 0.15 mm minimum; planned locked ground vias meet the 0.20 mm target. The original delivery report used an inward polygon approximation and slightly overstated two corner gaps. Its saved minima have been replaced with the conservative measurements above. The corrected shared guard remains in Claude's scratch copy pending integration.
+These minima use native copper-pad polygons approximated **outward** at 0.001 mm, measured without a clearance tolerance and rounded down to 0.0001 mm. Every via meets the 0.15 mm minimum; planned locked ground vias meet the 0.20 mm target. The original delivery report used an inward polygon approximation and slightly overstated two corner gaps. The three layout reports have now been regenerated through the corrected shared guard in the main working tree; that guard's source delivery remains pending.
 
 All three native `.kicad_dru` files enforce `no_via_in_smd_pad`. As a negative control, applying the identical rule to the old Beat Freqs board produces **65 hole-clearance violations**, including a locked same-net ground via. The isolated control also reports missing footprint-library findings, recorded separately from the rule failures. All six current electronics/panel ZIP hashes and every archived file match their fabrication manifests and exported files. The [acceptance evidence](validation/rhythm-via-revision/acceptance.json) binds these results to the exact boards.
 
-**Remaining closure requirements:** integrate the conservative `via_rules.py` check, autorouter configuration, `check_layout.py`, export refusal and collection validation. Demonstrate rejection of missing, stale and failing clearance evidence, and regenerate the reports through that integrated path. Until then, regeneration can lose the added check even though the delivered boards pass; the fabrication hold remains open.
+The shared implementation now covers rule generation, the autorouter wrapper, native layout measurements, both exporters (including Bongo's separate entry point), and collection validation. Review found three further acceptance gaps: reports with a nonzero tolerance, a changed polygon error or a below-limit minimum could pass despite claiming zero offenders. Those gaps are corrected in the working tree. All four method fields must match, the offender list must be present and empty, and a reported minimum must be finite and meet the limit. Missing or invalid minima also fail, except a null minimum when no via/pad pair exists.
+
+**17 regression tests pass**, including rounded corners, same-net/locked vias, native DRC, missing/stale/failing or older-method evidence, inconsistent minima, and missing/weakened rules. The collection check verifies all ten working-tree modules and all twenty ZIPs; the rhythm logic and resistor-rating checks also pass. [Working-tree evidence](validation/rhythm-via-revision/working-tree-guard-tests.json) records the exact tested source hashes. These results do not imply those shared sources or the seven revised modules are present in this commit.
+
+**Remaining closure requirements:** review and commit the combined shared-guard and seven-module revision, then validate that committed collection. The guard hooks share files with the other revision, and the old committed seven boards do not pass the new rules. They must be delivered together. The fabrication hold remains open until that happens.
+
+### Paste exports: included without copper changes
+
+The three electronics ZIPs now include **F.Paste and B.Paste**, matching the export format of the seven other revised modules. Their native boards retain the hashes accepted in `f68b732`, and panel exports are unchanged. Every pre-existing Gerber/drill member is byte-identical after removing creation-date comments; only the two paste members were added. [Paste-export evidence](validation/rhythm-via-revision/paste-export-checks.json) and the acceptance record contain the new ZIP hashes. Paste layers provide stencil data; they do not qualify assembly or hardware performance.
 
 ### P2 — Output resistor power specification: fixed in BOM
 
