@@ -1,0 +1,49 @@
+{
+  "description": "KiCad DRC-guided finishing of router neckdowns and edge tracks. Millimetres in panel coordinates. Apply after importing this A0 SES only.",
+  "vertices": [
+    {
+      "net": "GND",
+      "from": [
+        10.4362,
+        90.65
+      ],
+      "to": [
+        10.3862,
+        90.65
+      ]
+    },
+    {
+      "net": "GND",
+      "from": [
+        10.4362,
+        90.2501
+      ],
+      "to": [
+        10.3862,
+        90.2501
+      ]
+    },
+    {
+      "net": "I_SUM1",
+      "from": [
+        22.402,
+        93.9232
+      ],
+      "to": [
+        22.402,
+        93.9832
+      ]
+    },
+    {
+      "net": "I_SUM1",
+      "from": [
+        22.3438,
+        93.9232
+      ],
+      "to": [
+        22.3438,
+        93.9832
+      ]
+    }
+  ]
+}

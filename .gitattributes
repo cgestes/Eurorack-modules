@@ -1,0 +1,9 @@
+# Preserve fabrication/reference bytes and avoid treating ASCII-encoded PDFs as text.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.zip binary
+# Generated router/SVG files contain harmless trailing spaces; CSV uses CRLF.
+*.ses -whitespace
+*.svg -whitespace
+*.csv whitespace=trailing-space,space-before-tab,cr-at-eol

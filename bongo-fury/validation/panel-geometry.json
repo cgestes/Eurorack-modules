@@ -1,0 +1,256 @@
+{
+  "size_mm": [
+    40.3,
+    128.5
+  ],
+  "apertures": [
+    {
+      "name": "rail",
+      "center_mm": [
+        7.45,
+        3.0
+      ],
+      "size_mm": [
+        5.0,
+        3.25
+      ]
+    },
+    {
+      "name": "rail",
+      "center_mm": [
+        32.85,
+        3.0
+      ],
+      "size_mm": [
+        5.0,
+        3.25
+      ]
+    },
+    {
+      "name": "rail",
+      "center_mm": [
+        7.45,
+        125.5
+      ],
+      "size_mm": [
+        5.0,
+        3.25
+      ]
+    },
+    {
+      "name": "rail",
+      "center_mm": [
+        32.85,
+        125.5
+      ],
+      "size_mm": [
+        5.0,
+        3.25
+      ]
+    },
+    {
+      "name": "1-ENV",
+      "center_mm": [
+        10.15,
+        24.0
+      ],
+      "size_mm": [
+        7.5,
+        7.5
+      ]
+    },
+    {
+      "name": "1-FREQ",
+      "center_mm": [
+        30.15,
+        24.0
+      ],
+      "size_mm": [
+        7.5,
+        7.5
+      ]
+    },
+    {
+      "name": "1-TRIG",
+      "center_mm": [
+        5.5,
+        41.0
+      ],
+      "size_mm": [
+        6.4,
+        6.4
+      ]
+    },
+    {
+      "name": "1-CV",
+      "center_mm": [
+        15.2,
+        41.0
+      ],
+      "size_mm": [
+        6.4,
+        6.4
+      ]
+    },
+    {
+      "name": "1-OUT",
+      "center_mm": [
+        34.8,
+        41.0
+      ],
+      "size_mm": [
+        6.4,
+        6.4
+      ]
+    },
+    {
+      "name": "1-LED",
+      "center_mm": [
+        25.1,
+        41.0
+      ],
+      "size_mm": [
+        5.2,
+        5.2
+      ]
+    },
+    {
+      "name": "2-ENV",
+      "center_mm": [
+        10.15,
+        58.0
+      ],
+      "size_mm": [
+        7.5,
+        7.5
+      ]
+    },
+    {
+      "name": "2-FREQ",
+      "center_mm": [
+        30.15,
+        58.0
+      ],
+      "size_mm": [
+        7.5,
+        7.5
+      ]
+    },
+    {
+      "name": "2-TRIG",
+      "center_mm": [
+        5.5,
+        75.0
+      ],
+      "size_mm": [
+        6.4,
+        6.4
+      ]
+    },
+    {
+      "name": "2-CV",
+      "center_mm": [
+        15.2,
+        75.0
+      ],
+      "size_mm": [
+        6.4,
+        6.4
+      ]
+    },
+    {
+      "name": "2-OUT",
+      "center_mm": [
+        34.8,
+        75.0
+      ],
+      "size_mm": [
+        6.4,
+        6.4
+      ]
+    },
+    {
+      "name": "2-LED",
+      "center_mm": [
+        25.1,
+        75.0
+      ],
+      "size_mm": [
+        5.2,
+        5.2
+      ]
+    },
+    {
+      "name": "3-ENV",
+      "center_mm": [
+        10.15,
+        92.0
+      ],
+      "size_mm": [
+        7.5,
+        7.5
+      ]
+    },
+    {
+      "name": "3-FREQ",
+      "center_mm": [
+        30.15,
+        92.0
+      ],
+      "size_mm": [
+        7.5,
+        7.5
+      ]
+    },
+    {
+      "name": "3-TRIG",
+      "center_mm": [
+        5.5,
+        109.0
+      ],
+      "size_mm": [
+        6.4,
+        6.4
+      ]
+    },
+    {
+      "name": "3-CV",
+      "center_mm": [
+        15.2,
+        109.0
+      ],
+      "size_mm": [
+        6.4,
+        6.4
+      ]
+    },
+    {
+      "name": "3-OUT",
+      "center_mm": [
+        34.8,
+        109.0
+      ],
+      "size_mm": [
+        6.4,
+        6.4
+      ]
+    },
+    {
+      "name": "3-LED",
+      "center_mm": [
+        25.1,
+        109.0
+      ],
+      "size_mm": [
+        5.2,
+        5.2
+      ]
+    }
+  ],
+  "copper_defects_153um": 0,
+  "mask_defects_150um": 0,
+  "silk_defects_150um": 0,
+  "mask_without_copper_area_mm2": 0.0,
+  "silk_mask_clearance_150um": 0,
+  "front_credit": "NLC"
+}

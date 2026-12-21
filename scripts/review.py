@@ -1,0 +1,123 @@
+"""BOMs, 1:1 fit drawings and the self-contained collection review page."""
+from pathlib import Path
+from collections import defaultdict
+import base64,csv,html,json,sys
+from reportlab.pdfgen import canvas
+from reportlab.lib.units import mm
+from reportlab.lib.pagesizes import A4,landscape
+from reportlab.lib.utils import ImageReader
+from PIL import Image
+from panel import holes
+ROOT=Path(__file__).resolve().parents[1]
+SLUGS=['hypster','triple-sloth','bongo-fury','lets-splosh','choral-generator','razors','valmorification']
+
+def note(p):
+    k,v=p['kind'],p['value']
+    if k=='R':return '1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M.'
+    if k=='C':return 'Nonpolar MLCC; >=25 V (50 V where specified); C0G for pF/nF timing/filter parts, X7R for uF. Check effective capacitance under bias.'
+    if k=='JACK':return 'Thonk PJ301M-12 exact drawing; nominal 1 mm spacer to match 10 mm pot seat height.'
+    if k=='POT':
+        if p['footprint'].endswith('A4729'):return 'Alpha RD901F-40-15K-B100K, Tayda A-4729; 6 mm T18 spline; use knobs at most 10 mm diameter, or bare splined shafts. Seat height 10 mm.'
+        return 'Alpha RD901F vertical 9 mm family, linear '+v[1:]+', 6.35 mm shaft. B100k: Tayda A-1848. Verify B10k purchased variant against footprint.'
+    if k=='SWITCH':return 'Tayda '+('A-5108 MTS-103' if v=='ON-OFF-ON' else 'A-4567 MTS-102')+'; 4.7 mm pitch, M6 bushing; nominal 0.5 mm spacer.'
+    if k=='TRIM':return 'Bourns 3296W vertical, rear access; pin 2 wiper. Adjustment required.'
+    if k=='BBD':return 'Coolaudio V3207D DIP-8; socket on rear. Pin 1 GND, pin 5 +5V. Check alternate MN3207 datasheet before substitution.'
+    if k=='BILED':return 'Two-lead antiparallel red/green 5 mm LED, NOT a three-lead common-anode/cathode part.'
+    if k=='LED3':return '3 mm diffused red; pad 1 cathode, pad 2 anode. Negative rectifier indicators have reversed polarity.'
+    if k=='Z':return 'ZMM5V1 / 5.1 V Zener in MiniMELF, pad 1 cathode. Do not mix with LL4148.' if v=='ZMM5V1' else 'ZMM4V7 / 4.7 V Zener in MiniMELF, pad 1 cathode.'
+    if k=='D':return 'LL4148 MiniMELF; pad 1 cathode.'
+    if k=='BJT':return 'BC847 (NPN) / BC857 (PNP), SOT-23: 1 B, 2 E, 3 C.'
+    if k=='JFET':return 'MMBFJ309LT1G SOT-23: 1 D, 2 S, 3 G; do not substitute a different pinout.'
+    if k=='POWER':return 'Unshrouded 2x5 / 2.54 mm header, rear mount. Cable red stripe at pins 1/2: -12V; verify orientation. Boxed IDC headers do not fit this footprint.' if 'UNSHROUDED' in v else 'Keyed IDC 2x5 / 2.54 mm. Cable red stripe at pin 1: -12V.'
+    if k=='SCHOTTKY':return 'MBR0540 40 V / 0.5 A, SOD-123, series reverse-polarity protection; pad 1 cathode.' if v=='MBR0540' else 'SS14 40 V / 1 A, SMA / DO-214AC, series reverse-polarity protection.'
+    if k=='REG':return 'L78L05 SO-8 pinout; not a 7805 TO-220 or a 78L05 SOT-89.'
+    if k=='TP':return 'Bare copper test pad; no component to buy.'
+    return 'Exact package in Footprint column; orient by pin 1.'
+
+def bom(d):
+    root=ROOT/d['slug'];groups=defaultdict(list)
+    for ref,p in d['parts'].items():
+        value='PJ301M-12' if p['kind']=='JACK' else p['value']
+        groups[(value,p['footprint'],p['dnp'],note(p))].append(ref)
+    with (root/'bom.csv').open('w',newline='') as f:
+        w=csv.writer(f);w.writerow(['References','Quantity','Value','Footprint','Fit A0','Notes'])
+        for (value,fp,dnp,n),refs in sorted(groups.items()):w.writerow([','.join(sorted(refs)),len(refs),value,fp,'NO' if dnp else 'YES',n])
+    with (root/'control-map.csv').open('w',newline='') as f:
+        w=csv.writer(f);w.writerow(['Reference','Type','Label','X mm','Y mm','Hole mm','PCB rotation degrees'])
+        for c in d['controls']:w.writerow([c['ref'],c['kind'],c['label'],c['x'],c['y'],c['hole'],c.get('rotation',0)])
+
+def fit(d):
+    root=ROOT/d['slug'];w,h=d['width'],d['height'];c=canvas.Canvas(str(root/'output/pdf/panel-fit-check.pdf'),pagesize=landscape(A4))
+    c.setTitle(d['name']+' / 1:1 fit check')
+    def heading(sub):
+        c.setFont('Helvetica-Bold',17);c.drawString(18*mm,192*mm,d['name']+' / '+str(d['hp'])+' HP')
+        c.setFont('Helvetica',10);c.drawString(18*mm,183*mm,sub)
+    heading('A0 prototype. Print at 100%, no fit-to-page. Verify the 100 mm scale before using this drawing.')
+    bx,by=20,38;c.setLineWidth(.2*mm);c.rect(bx*mm,by*mm,w*mm,h*mm)
+    for name,x,y,a,b in holes(d):
+        c.roundRect((bx+x-a/2)*mm,(by+h-y-b/2)*mm,a*mm,b*mm,min(a,b)/2*mm)
+        c.line((bx+x-1)*mm,(by+h-y)*mm,(bx+x+1)*mm,(by+h-y)*mm)
+        c.line((bx+x)*mm,(by+h-y-1)*mm,(bx+x)*mm,(by+h-y+1)*mm)
+    c.drawImage(ImageReader(str(root/'preview/panel-bare.png')),(bx+w+18)*mm,by*mm,width=w*mm,height=h*mm)
+    c.setFont('Helvetica',8);c.drawString(bx*mm,33*mm,f'{w:.2f} x {h:.2f} mm / 1.60 mm FR-4')
+    c.drawString((bx+w+18)*mm,(30 if d['hp']==4 else 33)*mm,'Artwork / illustrative finish')
+    c.line(20*mm,24*mm,120*mm,24*mm)
+    for x in range(20,121,10):c.line(x*mm,22*mm,x*mm,26*mm)
+    c.drawString(54*mm,18*mm,'100 mm scale')
+    c.drawString(138*mm,23*mm,'Dry fit real controls, washers, knobs and rail hardware before soldering.')
+    c.drawString(138*mm,18*mm,'Own paired PCB/panel; not a replacement panel for an NLC PCB.')
+    c.showPage();heading('Aperture centres / front view / origin at the upper-left corner / millimetres')
+    entries=holes(d)
+    for i,(ref,x,y,a,b) in enumerate(entries):
+        col=i//24;row=i%24;xx=20+col*128;yy=167-row*5.2
+        c.setFont('Helvetica',8)
+        for dx,t in zip((0,35,60,85),(ref,f'X {x:.2f}',f'Y {y:.2f}',f'{a:.2f} x {b:.2f}')):c.drawString((xx+dx)*mm,yy*mm,t)
+    c.setFont('Helvetica',9)
+    notes=[f'PCB: {d["board"][2]:.2f} x {d["board"][3]:.2f} mm, starts at panel (0.70, 7.00). Controls on front; small parts on rear.',
+        'Nominal heights: pot 10 mm, jack 9 mm, toggle 9.5 mm. Provide 1 mm jack / 0.5 mm toggle spacers and verify.',
+        'Preview assumes 12.5 mm knobs. Remove pot locator lug if present. Fit panel nuts before soldering control pins.',
+        'Use rear assembly drawing for IC orientation and trimmer access. Physical fit and electrical behaviour remain untested.']
+    if d['hp']==4:
+        notes[1]='Alpha A-4729 pots: 10 mm seat / 6 mm T18 spline. Thonk PJ301M-12 jacks: 9 mm seat + nominal 1 mm spacer.'
+        notes[2]='Knobs: 10 mm diameter maximum. Two-column jacks: 9.9 mm pitch. Dry-fit nuts, cables and rack screws.'
+        notes[3]='Rear 2x5 power header is UNSHROUDED. Red stripe goes to -12V pins 1/2. Physical fit and audio remain untested.'
+    for i,t in enumerate(notes):c.drawString(20*mm,(29-5*i)*mm,t)
+    c.save()
+
+def image_data(path):
+    mime='image/svg+xml' if path.suffix=='.svg' else 'image/png'
+    return 'data:'+mime+';base64,'+base64.b64encode(path.read_bytes()).decode()
+
+def collection():
+    out=ROOT/'preview';out.mkdir(exist_ok=True);data=[];ims=[]
+    for slug in SLUGS:
+        root=ROOT/slug
+        if slug=='bongo-fury':d={'slug':slug,'name':'BONGO FURY','hp':8,'width':40.3,'credit':'Andrew Fitch / Nonlinearcircuits','notes':['Existing Bongo Fury A0 design retained.']}
+        else:d=json.loads((root/'design.json').read_text());bom(d);fit(d)
+        check=json.loads((root/'validation/board-checks.json').read_text())
+        for kind in ('erc','pcb-drc','panel-drc'):
+            report=json.loads((root/'validation'/(kind+'.json')).read_text())
+            assert not ([q for sh in report['sheets'] for q in sh['violations']] if kind=='erc' else sum((report[k] for k in ('violations','unconnected_items','schematic_parity')),[])),(slug,kind)
+        data.append({**{k:d[k] for k in ('slug','name','hp','width','credit','notes')},'checks':check,'assembled':image_data(root/'preview/panel-assembled.svg'),'bare':image_data(root/'preview/panel-bare.svg'),'copper':image_data(root/'preview/pcb-copper.svg')})
+        im=Image.open(root/'preview/panel-assembled.png').convert('RGB');im.thumbnail((1200,900));ims.append(im)
+    im=Image.new('RGB',(sum(i.width for i in ims)+(len(ims)+1)*12,924),'#272a28');x=12
+    for a in ims:im.paste(a,(x,12));x+=a.width+12
+    im.save(out/'collection-panels.png')
+    template=(ROOT/'scripts/review.template.html').read_text();(out/'index.html').write_text(template.replace('@@DATA@@',json.dumps(data).replace('</','<\\/')))
+    grouped=defaultdict(lambda:{'qty':0,'modules':defaultdict(int),'notes':set()})
+    for slug in SLUGS:
+        with (ROOT/slug/'bom.csv').open() as f:
+            for r in csv.DictReader(f):
+                if r['Fit A0']!='YES':continue
+                value=r['Value'].replace(' / ',' ');fp=r['Footprint'].replace('Bongo:','Arcore:')
+                if 'Thonkiconn' in fp:value='PJ301M-12'
+                if 'Alpha_RD901F' in fp and value.startswith('B100k'):value='B100k'
+                if fp=='Arcore:D_MiniMELF_AssemblyOnly':fp='Diode_SMD:D_MiniMELF'
+                key=(value,fp);g=grouped[key];g['qty']+=int(r['Quantity']);g['modules'][slug]+=int(r['Quantity'])
+                if r['Notes']:g['notes'].add(r['Notes'])
+    with (ROOT/'collection-bom.csv').open('w',newline='') as f:
+        w=csv.writer(f);w.writerow(['Value','Footprint','Total quantity','Modules','Notes'])
+        for (value,fp),g in sorted(grouped.items()):w.writerow([value,fp,g['qty'],'; '.join(m+':'+str(q) for m,q in g['modules'].items()),' | '.join(sorted(g['notes']))])
+    print('BOMs, fit sheets, collection preview and combined BOM written.')
+
+if __name__=='__main__':collection()

@@ -1,0 +1,32 @@
+{
+  "electronics": {
+    "board_sha256": "5c65125361c5acd323e360643b99f42621b30a25705e45d35b25cb3ead8780e6",
+    "zip_sha256": "7e3bf22cccb4035a75b9fd1b591cf58c1666626406138a31101dd56e13a68e60",
+    "files": {
+      "razors-B_Mask.gbs": "0b2a5aef86a9a9af33afa318dc3ed35783478bf144dc67f0c5291c8d76158294",
+      "razors-Edge_Cuts.gm1": "4e67d1b86d8342ed4dc3f7df315192f08489808f79d6d1de85e05116575da461",
+      "razors-B_Cu.gbl": "d27953b86d31965ffce09d2778f58fb806f36b8b48752c1c4b0553fad3e66099",
+      "razors-PTH.drl": "c148269e0b1262faa8e8eff04aac17baef91d4e924eb39473b74804fb0f43a3a",
+      "razors-NPTH.drl": "4707a65818cdceca8f8b49cdbfaa38f7abfff1d928d0eb9069339b03de53c04e",
+      "razors-F_Cu.gtl": "0f18640b6d13b1370e4b35ea3d7743154439e6f4b4bc1661f5246e7a00a2ef0f",
+      "razors-F_Mask.gts": "efcef3afb41e88ad9523e5e32ce351b0ff879a89738288997762041366a8aff8",
+      "razors-B_Silkscreen.gbo": "5635876eddd2da7b1ebab56ee15a195af8258257c9a8c387cac4ed80710600bd",
+      "razors-F_Silkscreen.gto": "04ed9ec77f1fb7cf40f3238609cf61c9575cdec808593b4630e616eccf06ec3e"
+    }
+  },
+  "panel": {
+    "board_sha256": "1e7b18506cf9eb941cf4df1c93b4316571f8bd6e8a39c06c1e8eb8d1e752f2bb",
+    "zip_sha256": "cdf65869a514085b70b6559447c76a3d5aa0ad1d40cfe395dd6b2b5838155786",
+    "files": {
+      "razors-panel-B_Mask.gbs": "f5dc460fa1fc62cc665653ff9e010751ec9bafa42ae624e79aaf60a5ea721850",
+      "razors-panel-B_Cu.gbl": "3b67b2998375a728fc8f170ceb3f6dbab72cbf0a6ece9d365cdf52f604beb403",
+      "razors-panel-NPTH.drl": "945c5144e0f467f2aa327c887abab0ab52f2ce758ac6ed474565dfc28158654d",
+      "razors-panel-F_Cu.gtl": "745c6384f6585df3eb14d7dce0344c6e8e69d9f42f66e740225c85cc54bfa222",
+      "razors-panel-F_Silkscreen.gto": "c9b18393968a5627eeb17699457a37555f7d3fb0f4b1ee73e621d785d51a1318",
+      "razors-panel-B_Silkscreen.gbo": "870de02f509ac5d64b6ba762e5903af9ad3a765805b19bb73de8ec3e0a017f72",
+      "razors-panel-F_Mask.gts": "4f8322f8f96ab99c1100ef9bb218c96885996a86b6ee99afe87f81fc8790efe1",
+      "razors-panel-PTH.drl": "4df348379a6b0198212c87a76769d4e413d2709efb182e0ebfebb2c4ae46af45",
+      "razors-panel-Edge_Cuts.gm1": "8a8551f2a70ee129eb51222410c027fe2482b6c2a6db105a69c71df12309831d"
+    }
+  }
+}

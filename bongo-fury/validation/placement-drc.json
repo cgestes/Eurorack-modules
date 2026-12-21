@@ -1,0 +1,4062 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-21T00:15:06",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.5",
+    "schematic_parity": [],
+    "source": "bongo-fury.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of C101 on B.Cu",
+                    "pos": {
+                        "x": 64.95,
+                        "y": 62.0
+                    },
+                    "uuid": "fc3bac70-dc17-4ea1-9bf3-c3f7b6938675"
+                },
+                {
+                    "description": "Pad 2 [GND] of R102 on B.Cu",
+                    "pos": {
+                        "x": 69.9125,
+                        "y": 58.0
+                    },
+                    "uuid": "3c14ed04-446d-43d9-9b42-0d3dfb9a5796"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of C201 on B.Cu",
+                    "pos": {
+                        "x": 64.95,
+                        "y": 96.0
+                    },
+                    "uuid": "071cbe5a-1fd7-40ba-8284-b56c9f4ad05f"
+                },
+                {
+                    "description": "Pad 2 [GND] of R202 on B.Cu",
+                    "pos": {
+                        "x": 69.9125,
+                        "y": 92.0
+                    },
+                    "uuid": "4cdfce52-5240-4dfc-bb89-a8db6757ef66"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad TN [GND] of J101",
+                    "pos": {
+                        "x": 65.5,
+                        "y": 84.38
+                    },
+                    "uuid": "62b273ab-c710-40a0-b860-e6b304374c0a"
+                },
+                {
+                    "description": "PTH pad S [GND] of J101",
+                    "pos": {
+                        "x": 65.5,
+                        "y": 87.48
+                    },
+                    "uuid": "fa1694ad-f7cd-4b37-83db-89a963d18966"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad S [GND] of J101",
+                    "pos": {
+                        "x": 65.5,
+                        "y": 87.48
+                    },
+                    "uuid": "fa1694ad-f7cd-4b37-83db-89a963d18966"
+                },
+                {
+                    "description": "Pad 2 [GND] of R202 on B.Cu",
+                    "pos": {
+                        "x": 69.9125,
+                        "y": 92.0
+                    },
+                    "uuid": "4cdfce52-5240-4dfc-bb89-a8db6757ef66"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad S [GND] of J201",
+                    "pos": {
+                        "x": 65.5,
+                        "y": 121.48
+                    },
+                    "uuid": "3907afea-d4fb-437c-9c10-ecc9e5d229d3"
+                },
+                {
+                    "description": "PTH pad TN [GND] of J201",
+                    "pos": {
+                        "x": 65.5,
+                        "y": 118.38
+                    },
+                    "uuid": "451dec6c-ddff-4d24-a92f-5a04fd26581b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad S [GND] of J301",
+                    "pos": {
+                        "x": 65.5,
+                        "y": 155.48
+                    },
+                    "uuid": "9f70e186-f377-4998-8d0e-103fe21b7596"
+                },
+                {
+                    "description": "PTH pad TN [GND] of J301",
+                    "pos": {
+                        "x": 65.5,
+                        "y": 152.38
+                    },
+                    "uuid": "ad54b702-624e-49a1-b4d9-776f76b659e0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of R102 on B.Cu",
+                    "pos": {
+                        "x": 69.9125,
+                        "y": 58.0
+                    },
+                    "uuid": "3c14ed04-446d-43d9-9b42-0d3dfb9a5796"
+                },
+                {
+                    "description": "Pad 2 [GND] of C1 on B.Cu",
+                    "pos": {
+                        "x": 65.45,
+                        "y": 55.0
+                    },
+                    "uuid": "369fe289-4c44-488b-9ca2-8552ec1181d0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of R302 on B.Cu",
+                    "pos": {
+                        "x": 69.9125,
+                        "y": 126.0
+                    },
+                    "uuid": "79a829da-8965-4a4a-ae4a-6c1968b99afc"
+                },
+                {
+                    "description": "PTH pad S [GND] of J201",
+                    "pos": {
+                        "x": 65.5,
+                        "y": 121.48
+                    },
+                    "uuid": "3907afea-d4fb-437c-9c10-ecc9e5d229d3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of R302 on B.Cu",
+                    "pos": {
+                        "x": 69.9125,
+                        "y": 126.0
+                    },
+                    "uuid": "79a829da-8965-4a4a-ae4a-6c1968b99afc"
+                },
+                {
+                    "description": "Pad 2 [GND] of C301 on B.Cu",
+                    "pos": {
+                        "x": 64.95,
+                        "y": 130.0
+                    },
+                    "uuid": "b8186cb4-5509-47a4-b554-9006747e61a3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of R302 on B.Cu",
+                    "pos": {
+                        "x": 69.9125,
+                        "y": 126.0
+                    },
+                    "uuid": "79a829da-8965-4a4a-ae4a-6c1968b99afc"
+                },
+                {
+                    "description": "PTH pad S [GND] of J202",
+                    "pos": {
+                        "x": 75.2,
+                        "y": 121.48
+                    },
+                    "uuid": "f9640c72-9c58-4317-9130-e16c125c7062"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of D101 on B.Cu",
+                    "pos": {
+                        "x": 72.75,
+                        "y": 66.0
+                    },
+                    "uuid": "0cc953a3-94bd-45f8-83e3-5d56d244efe1"
+                },
+                {
+                    "description": "Pad 2 [GND] of R102 on B.Cu",
+                    "pos": {
+                        "x": 69.9125,
+                        "y": 58.0
+                    },
+                    "uuid": "3c14ed04-446d-43d9-9b42-0d3dfb9a5796"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of D201 on B.Cu",
+                    "pos": {
+                        "x": 72.75,
+                        "y": 100.0
+                    },
+                    "uuid": "caaad461-fb50-4e36-bb18-21bcf27c4dfa"
+                },
+                {
+                    "description": "Pad 2 [GND] of R202 on B.Cu",
+                    "pos": {
+                        "x": 69.9125,
+                        "y": 92.0
+                    },
+                    "uuid": "4cdfce52-5240-4dfc-bb89-a8db6757ef66"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of D301 on B.Cu",
+                    "pos": {
+                        "x": 72.75,
+                        "y": 134.0
+                    },
+                    "uuid": "f148c91f-d6c4-4f5a-9e37-93b286b77fbb"
+                },
+                {
+                    "description": "Pad 3 [GND] of U301 on B.Cu",
+                    "pos": {
+                        "x": 77.675,
+                        "y": 136.365
+                    },
+                    "uuid": "07e4bd0d-ed92-4b1a-98a9-78a5f31418af"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of D301 on B.Cu",
+                    "pos": {
+                        "x": 72.75,
+                        "y": 134.0
+                    },
+                    "uuid": "f148c91f-d6c4-4f5a-9e37-93b286b77fbb"
+                },
+                {
+                    "description": "Pad 2 [GND] of R302 on B.Cu",
+                    "pos": {
+                        "x": 69.9125,
+                        "y": 126.0
+                    },
+                    "uuid": "79a829da-8965-4a4a-ae4a-6c1968b99afc"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad S [GND] of J102",
+                    "pos": {
+                        "x": 75.2,
+                        "y": 87.48
+                    },
+                    "uuid": "867b1415-5ca6-4085-b0bb-f5ba97bd3474"
+                },
+                {
+                    "description": "PTH pad TN [GND] of J102",
+                    "pos": {
+                        "x": 75.2,
+                        "y": 84.38
+                    },
+                    "uuid": "b715fad1-caa7-4efc-a2e6-e05a1bdcae34"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad S [GND] of J102",
+                    "pos": {
+                        "x": 75.2,
+                        "y": 87.48
+                    },
+                    "uuid": "867b1415-5ca6-4085-b0bb-f5ba97bd3474"
+                },
+                {
+                    "description": "Pad 2 [GND] of R202 on B.Cu",
+                    "pos": {
+                        "x": 69.9125,
+                        "y": 92.0
+                    },
+                    "uuid": "4cdfce52-5240-4dfc-bb89-a8db6757ef66"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad TN [GND] of J202",
+                    "pos": {
+                        "x": 75.2,
+                        "y": 118.38
+                    },
+                    "uuid": "d8619ab9-e4c8-4f85-8156-193b2f950a77"
+                },
+                {
+                    "description": "PTH pad S [GND] of J202",
+                    "pos": {
+                        "x": 75.2,
+                        "y": 121.48
+                    },
+                    "uuid": "f9640c72-9c58-4317-9130-e16c125c7062"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad TN [GND] of J302",
+                    "pos": {
+                        "x": 75.2,
+                        "y": 152.38
+                    },
+                    "uuid": "efdddd0d-2d77-4e0b-a685-4c13203cf997"
+                },
+                {
+                    "description": "PTH pad 1 [GND] of D303",
+                    "pos": {
+                        "x": 83.83,
+                        "y": 149.0
+                    },
+                    "uuid": "9970868f-b736-4bac-b693-52830c8ec8a3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad S [GND] of J302",
+                    "pos": {
+                        "x": 75.2,
+                        "y": 155.48
+                    },
+                    "uuid": "dafceeee-7c80-4ca5-be82-42ceae388559"
+                },
+                {
+                    "description": "PTH pad TN [GND] of J302",
+                    "pos": {
+                        "x": 75.2,
+                        "y": 152.38
+                    },
+                    "uuid": "efdddd0d-2d77-4e0b-a685-4c13203cf997"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad S [GND] of J302",
+                    "pos": {
+                        "x": 75.2,
+                        "y": 155.48
+                    },
+                    "uuid": "dafceeee-7c80-4ca5-be82-42ceae388559"
+                },
+                {
+                    "description": "PTH pad S [GND] of J301",
+                    "pos": {
+                        "x": 65.5,
+                        "y": 155.48
+                    },
+                    "uuid": "9f70e186-f377-4998-8d0e-103fe21b7596"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 8 [GND] of J1",
+                    "pos": {
+                        "x": 77.609999,
+                        "y": 50.729999
+                    },
+                    "uuid": "5f189425-1000-4226-8f38-7165792b06ca"
+                },
+                {
+                    "description": "PTH pad 7 [GND] of J1",
+                    "pos": {
+                        "x": 77.609999,
+                        "y": 53.269999
+                    },
+                    "uuid": "28a4b0fd-632b-46d6-b812-70e66b7ccf19"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 7 [GND] of J1",
+                    "pos": {
+                        "x": 77.609999,
+                        "y": 53.269999
+                    },
+                    "uuid": "28a4b0fd-632b-46d6-b812-70e66b7ccf19"
+                },
+                {
+                    "description": "Pad 2 [GND] of R102 on B.Cu",
+                    "pos": {
+                        "x": 69.9125,
+                        "y": 58.0
+                    },
+                    "uuid": "3c14ed04-446d-43d9-9b42-0d3dfb9a5796"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [GND] of U101 on B.Cu",
+                    "pos": {
+                        "x": 77.675,
+                        "y": 68.365
+                    },
+                    "uuid": "812a7599-21ce-46b3-895a-9d5e5567a908"
+                },
+                {
+                    "description": "Pad 5 [GND] of U101 on B.Cu",
+                    "pos": {
+                        "x": 82.625,
+                        "y": 67.095
+                    },
+                    "uuid": "2d8d6f02-1c44-42a7-aec0-e3f669c1966a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [GND] of U101 on B.Cu",
+                    "pos": {
+                        "x": 77.675,
+                        "y": 68.365
+                    },
+                    "uuid": "812a7599-21ce-46b3-895a-9d5e5567a908"
+                },
+                {
+                    "description": "Pad 2 [GND] of D101 on B.Cu",
+                    "pos": {
+                        "x": 72.75,
+                        "y": 66.0
+                    },
+                    "uuid": "0cc953a3-94bd-45f8-83e3-5d56d244efe1"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [GND] of U201 on B.Cu",
+                    "pos": {
+                        "x": 77.675,
+                        "y": 102.365
+                    },
+                    "uuid": "056262e1-272b-4ab9-952d-4d1776bc625d"
+                },
+                {
+                    "description": "Pad 2 [GND] of D201 on B.Cu",
+                    "pos": {
+                        "x": 72.75,
+                        "y": 100.0
+                    },
+                    "uuid": "caaad461-fb50-4e36-bb18-21bcf27c4dfa"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [GND] of U301 on B.Cu",
+                    "pos": {
+                        "x": 77.675,
+                        "y": 136.365
+                    },
+                    "uuid": "07e4bd0d-ed92-4b1a-98a9-78a5f31418af"
+                },
+                {
+                    "description": "Pad 5 [GND] of U301 on B.Cu",
+                    "pos": {
+                        "x": 82.625,
+                        "y": 135.095
+                    },
+                    "uuid": "2418a8e6-bbe5-4363-9196-b5e0cecd4b7b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 5 [GND] of J1",
+                    "pos": {
+                        "x": 80.149999,
+                        "y": 53.269999
+                    },
+                    "uuid": "bc2e2980-955a-48a0-89a5-95f5747009d0"
+                },
+                {
+                    "description": "PTH pad 7 [GND] of J1",
+                    "pos": {
+                        "x": 77.609999,
+                        "y": 53.269999
+                    },
+                    "uuid": "28a4b0fd-632b-46d6-b812-70e66b7ccf19"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of C106 on B.Cu",
+                    "pos": {
+                        "x": 80.95,
+                        "y": 63.0
+                    },
+                    "uuid": "e8df8c9b-08e4-4bdb-85e6-b75a7b5e1737"
+                },
+                {
+                    "description": "Pad 5 [GND] of U101 on B.Cu",
+                    "pos": {
+                        "x": 82.625,
+                        "y": 67.095
+                    },
+                    "uuid": "2d8d6f02-1c44-42a7-aec0-e3f669c1966a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 5 [GND] of U101 on B.Cu",
+                    "pos": {
+                        "x": 82.625,
+                        "y": 67.095
+                    },
+                    "uuid": "2d8d6f02-1c44-42a7-aec0-e3f669c1966a"
+                },
+                {
+                    "description": "Pad 2 [GND] of C107 on B.Cu",
+                    "pos": {
+                        "x": 88.95,
+                        "y": 69.0
+                    },
+                    "uuid": "e7a5744e-55a0-422a-a7e0-e645f7a4ba3d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 5 [GND] of U201 on B.Cu",
+                    "pos": {
+                        "x": 82.625,
+                        "y": 101.095
+                    },
+                    "uuid": "6e811e33-6fce-409f-871e-ea77517a9e36"
+                },
+                {
+                    "description": "Pad 2 [GND] of C206 on B.Cu",
+                    "pos": {
+                        "x": 80.95,
+                        "y": 97.0
+                    },
+                    "uuid": "cdef8a43-8755-4a3f-a6c5-0828cbbf2a7d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 5 [GND] of U201 on B.Cu",
+                    "pos": {
+                        "x": 82.625,
+                        "y": 101.095
+                    },
+                    "uuid": "6e811e33-6fce-409f-871e-ea77517a9e36"
+                },
+                {
+                    "description": "Pad 3 [GND] of U201 on B.Cu",
+                    "pos": {
+                        "x": 77.675,
+                        "y": 102.365
+                    },
+                    "uuid": "056262e1-272b-4ab9-952d-4d1776bc625d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 5 [GND] of U201 on B.Cu",
+                    "pos": {
+                        "x": 82.625,
+                        "y": 101.095
+                    },
+                    "uuid": "6e811e33-6fce-409f-871e-ea77517a9e36"
+                },
+                {
+                    "description": "Pad 2 [GND] of C207 on B.Cu",
+                    "pos": {
+                        "x": 88.95,
+                        "y": 103.0
+                    },
+                    "uuid": "dfc23b0c-f67e-45fe-a8c2-0e562174a886"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 5 [GND] of U301 on B.Cu",
+                    "pos": {
+                        "x": 82.625,
+                        "y": 135.095
+                    },
+                    "uuid": "2418a8e6-bbe5-4363-9196-b5e0cecd4b7b"
+                },
+                {
+                    "description": "Pad 2 [GND] of C306 on B.Cu",
+                    "pos": {
+                        "x": 80.95,
+                        "y": 131.0
+                    },
+                    "uuid": "b1619212-4ada-4302-81ce-e456516667c8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 4 [GND] of J1",
+                    "pos": {
+                        "x": 82.689999,
+                        "y": 50.729999
+                    },
+                    "uuid": "770aa1f1-0129-469d-b720-577a7ac17cde"
+                },
+                {
+                    "description": "PTH pad 6 [GND] of J1",
+                    "pos": {
+                        "x": 80.149999,
+                        "y": 50.729999
+                    },
+                    "uuid": "7fe1da47-8f3e-44ae-a3db-18e386f1734f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 3 [GND] of J1",
+                    "pos": {
+                        "x": 82.689999,
+                        "y": 53.269999
+                    },
+                    "uuid": "3fdc9c06-6beb-4bef-b9d7-ffbcbdc2fdd9"
+                },
+                {
+                    "description": "PTH pad 5 [GND] of J1",
+                    "pos": {
+                        "x": 80.149999,
+                        "y": 53.269999
+                    },
+                    "uuid": "bc2e2980-955a-48a0-89a5-95f5747009d0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 3 [GND] of J1",
+                    "pos": {
+                        "x": 82.689999,
+                        "y": 53.269999
+                    },
+                    "uuid": "3fdc9c06-6beb-4bef-b9d7-ffbcbdc2fdd9"
+                },
+                {
+                    "description": "PTH pad 4 [GND] of J1",
+                    "pos": {
+                        "x": 82.689999,
+                        "y": 50.729999
+                    },
+                    "uuid": "770aa1f1-0129-469d-b720-577a7ac17cde"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 1 [GND] of D103",
+                    "pos": {
+                        "x": 83.83,
+                        "y": 81.0
+                    },
+                    "uuid": "8cbc483c-47bf-4745-b49a-1d495a0e7d13"
+                },
+                {
+                    "description": "PTH pad TN [GND] of J102",
+                    "pos": {
+                        "x": 75.2,
+                        "y": 84.38
+                    },
+                    "uuid": "b715fad1-caa7-4efc-a2e6-e05a1bdcae34"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 1 [GND] of D203",
+                    "pos": {
+                        "x": 83.83,
+                        "y": 115.0
+                    },
+                    "uuid": "60878451-7dc8-46d7-a518-94f097ee34d1"
+                },
+                {
+                    "description": "PTH pad TN [GND] of J202",
+                    "pos": {
+                        "x": 75.2,
+                        "y": 118.38
+                    },
+                    "uuid": "d8619ab9-e4c8-4f85-8156-193b2f950a77"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 1 [GND] of RV102",
+                    "pos": {
+                        "x": 87.65,
+                        "y": 71.5
+                    },
+                    "uuid": "5caeb69d-de7c-48ae-8a7c-ec9e63a7f554"
+                },
+                {
+                    "description": "Pad 2 [GND] of C107 on B.Cu",
+                    "pos": {
+                        "x": 88.95,
+                        "y": 69.0
+                    },
+                    "uuid": "e7a5744e-55a0-422a-a7e0-e645f7a4ba3d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 1 [GND] of RV102",
+                    "pos": {
+                        "x": 87.65,
+                        "y": 71.5
+                    },
+                    "uuid": "5caeb69d-de7c-48ae-8a7c-ec9e63a7f554"
+                },
+                {
+                    "description": "PTH pad 1 [GND] of D103",
+                    "pos": {
+                        "x": 83.83,
+                        "y": 81.0
+                    },
+                    "uuid": "8cbc483c-47bf-4745-b49a-1d495a0e7d13"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 1 [GND] of RV202",
+                    "pos": {
+                        "x": 87.65,
+                        "y": 105.5
+                    },
+                    "uuid": "db70b5d0-c49e-4a00-a07c-096951e7b9f7"
+                },
+                {
+                    "description": "Pad 2 [GND] of C207 on B.Cu",
+                    "pos": {
+                        "x": 88.95,
+                        "y": 103.0
+                    },
+                    "uuid": "dfc23b0c-f67e-45fe-a8c2-0e562174a886"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 1 [GND] of RV202",
+                    "pos": {
+                        "x": 87.65,
+                        "y": 105.5
+                    },
+                    "uuid": "db70b5d0-c49e-4a00-a07c-096951e7b9f7"
+                },
+                {
+                    "description": "PTH pad 1 [GND] of D203",
+                    "pos": {
+                        "x": 83.83,
+                        "y": 115.0
+                    },
+                    "uuid": "60878451-7dc8-46d7-a518-94f097ee34d1"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 1 [GND] of RV302",
+                    "pos": {
+                        "x": 87.65,
+                        "y": 139.5
+                    },
+                    "uuid": "e7129a77-ff43-4f67-bc28-2bef63aee87f"
+                },
+                {
+                    "description": "PTH pad 1 [GND] of D303",
+                    "pos": {
+                        "x": 83.83,
+                        "y": 149.0
+                    },
+                    "uuid": "9970868f-b736-4bac-b693-52830c8ec8a3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of C103 on B.Cu",
+                    "pos": {
+                        "x": 88.95,
+                        "y": 62.0
+                    },
+                    "uuid": "95b5a0a8-737a-4dd4-9d12-9cb30e1a11a2"
+                },
+                {
+                    "description": "Pad 2 [GND] of C107 on B.Cu",
+                    "pos": {
+                        "x": 88.95,
+                        "y": 69.0
+                    },
+                    "uuid": "e7a5744e-55a0-422a-a7e0-e645f7a4ba3d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of C203 on B.Cu",
+                    "pos": {
+                        "x": 88.95,
+                        "y": 96.0
+                    },
+                    "uuid": "9d79a515-2430-4cfd-8a63-22a1a56267ba"
+                },
+                {
+                    "description": "Pad 2 [GND] of C207 on B.Cu",
+                    "pos": {
+                        "x": 88.95,
+                        "y": 103.0
+                    },
+                    "uuid": "dfc23b0c-f67e-45fe-a8c2-0e562174a886"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of C203 on B.Cu",
+                    "pos": {
+                        "x": 88.95,
+                        "y": 96.0
+                    },
+                    "uuid": "9d79a515-2430-4cfd-8a63-22a1a56267ba"
+                },
+                {
+                    "description": "Pad 2 [GND] of D105 on B.Cu",
+                    "pos": {
+                        "x": 90.75,
+                        "y": 89.0
+                    },
+                    "uuid": "ed1bb4b8-637e-4ace-8d0c-6e99f4ba6791"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of C307 on B.Cu",
+                    "pos": {
+                        "x": 88.95,
+                        "y": 137.0
+                    },
+                    "uuid": "17cd53c3-83e8-4c96-b14c-4421494569f1"
+                },
+                {
+                    "description": "PTH pad 1 [GND] of RV302",
+                    "pos": {
+                        "x": 87.65,
+                        "y": 139.5
+                    },
+                    "uuid": "e7129a77-ff43-4f67-bc28-2bef63aee87f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of C307 on B.Cu",
+                    "pos": {
+                        "x": 88.95,
+                        "y": 137.0
+                    },
+                    "uuid": "17cd53c3-83e8-4c96-b14c-4421494569f1"
+                },
+                {
+                    "description": "Pad 5 [GND] of U301 on B.Cu",
+                    "pos": {
+                        "x": 82.625,
+                        "y": 135.095
+                    },
+                    "uuid": "2418a8e6-bbe5-4363-9196-b5e0cecd4b7b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of C307 on B.Cu",
+                    "pos": {
+                        "x": 88.95,
+                        "y": 137.0
+                    },
+                    "uuid": "17cd53c3-83e8-4c96-b14c-4421494569f1"
+                },
+                {
+                    "description": "Pad 2 [GND] of C303 on B.Cu",
+                    "pos": {
+                        "x": 88.95,
+                        "y": 130.0
+                    },
+                    "uuid": "21a3e77a-454d-4f07-83d2-76c664762ac6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of D105 on B.Cu",
+                    "pos": {
+                        "x": 90.75,
+                        "y": 89.0
+                    },
+                    "uuid": "ed1bb4b8-637e-4ace-8d0c-6e99f4ba6791"
+                },
+                {
+                    "description": "PTH pad S [GND] of J103",
+                    "pos": {
+                        "x": 94.8,
+                        "y": 87.48
+                    },
+                    "uuid": "ccb094ac-e58a-4bf1-88d5-14c3203dffc9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of D205 on B.Cu",
+                    "pos": {
+                        "x": 90.75,
+                        "y": 123.0
+                    },
+                    "uuid": "40f3ca98-f80f-495d-8039-8540a3af7cfd"
+                },
+                {
+                    "description": "Pad 2 [GND] of C303 on B.Cu",
+                    "pos": {
+                        "x": 88.95,
+                        "y": 130.0
+                    },
+                    "uuid": "21a3e77a-454d-4f07-83d2-76c664762ac6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of D305 on B.Cu",
+                    "pos": {
+                        "x": 90.75,
+                        "y": 157.0
+                    },
+                    "uuid": "3cdb245f-e991-4b64-be39-3a6046b5866d"
+                },
+                {
+                    "description": "PTH pad S [GND] of J303",
+                    "pos": {
+                        "x": 94.8,
+                        "y": 155.48
+                    },
+                    "uuid": "cb197aa5-54a7-4bcc-9fbb-253f35a4ed51"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of D305 on B.Cu",
+                    "pos": {
+                        "x": 90.75,
+                        "y": 157.0
+                    },
+                    "uuid": "3cdb245f-e991-4b64-be39-3a6046b5866d"
+                },
+                {
+                    "description": "PTH pad 1 [GND] of D303",
+                    "pos": {
+                        "x": 83.83,
+                        "y": 149.0
+                    },
+                    "uuid": "9970868f-b736-4bac-b693-52830c8ec8a3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad S [GND] of J203",
+                    "pos": {
+                        "x": 94.8,
+                        "y": 121.48
+                    },
+                    "uuid": "10db5b1e-2390-4e75-811a-caa1894f28fa"
+                },
+                {
+                    "description": "Pad 2 [GND] of D205 on B.Cu",
+                    "pos": {
+                        "x": 90.75,
+                        "y": 123.0
+                    },
+                    "uuid": "40f3ca98-f80f-495d-8039-8540a3af7cfd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [GND] of C2 on B.Cu",
+                    "pos": {
+                        "x": 94.85,
+                        "y": 55.0
+                    },
+                    "uuid": "efbb8eea-a354-46de-8acd-74c6870dff15"
+                },
+                {
+                    "description": "Pad 2 [GND] of C103 on B.Cu",
+                    "pos": {
+                        "x": 88.95,
+                        "y": 62.0
+                    },
+                    "uuid": "95b5a0a8-737a-4dd4-9d12-9cb30e1a11a2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad T [/Voice3/CV] of J302",
+                    "pos": {
+                        "x": 75.2,
+                        "y": 144.08
+                    },
+                    "uuid": "ffd3556a-67c0-4c4b-9b90-d86d0f60842d"
+                },
+                {
+                    "description": "Pad 1 [/Voice3/CV] of R308 on B.Cu",
+                    "pos": {
+                        "x": 93.0875,
+                        "y": 142.0
+                    },
+                    "uuid": "875e131b-f8b2-4c22-a54f-3cfa5edcb96a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice1/TRIG] of R101 on B.Cu",
+                    "pos": {
+                        "x": 63.0875,
+                        "y": 58.0
+                    },
+                    "uuid": "b522f90a-14d6-4633-af7b-e82e00dce347"
+                },
+                {
+                    "description": "PTH pad T [/Voice1/TRIG] of J101",
+                    "pos": {
+                        "x": 65.5,
+                        "y": 76.08
+                    },
+                    "uuid": "98aab5ab-e4eb-45c5-b815-2be5ac5e7345"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice1/OUT] of R112 on B.Cu",
+                    "pos": {
+                        "x": 89.9125,
+                        "y": 85.0
+                    },
+                    "uuid": "fe849a17-cbd8-4d43-9066-ca9b8071589d"
+                },
+                {
+                    "description": "PTH pad T [/Voice1/OUT] of J103",
+                    "pos": {
+                        "x": 94.8,
+                        "y": 76.08
+                    },
+                    "uuid": "8ef1f97f-897d-4660-b1ca-d5e1279db60d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 2 [/Voice3/T_C] of D303",
+                    "pos": {
+                        "x": 86.37,
+                        "y": 149.0
+                    },
+                    "uuid": "9f306d74-b3b9-41d1-beb8-2e8be0c862a1"
+                },
+                {
+                    "description": "Pad 2 [/Voice3/T_C] of R308 on B.Cu",
+                    "pos": {
+                        "x": 94.9125,
+                        "y": 142.0
+                    },
+                    "uuid": "16fbfa2f-7f95-4ed9-9680-3f338c318a74"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice3/T_C] of R307 on B.Cu",
+                    "pos": {
+                        "x": 94.9125,
+                        "y": 135.0
+                    },
+                    "uuid": "d8e60062-8e7e-468d-8f75-653b6bfa2eb2"
+                },
+                {
+                    "description": "Pad 2 [/Voice3/T_C] of C304 on B.Cu",
+                    "pos": {
+                        "x": 94.95,
+                        "y": 130.0
+                    },
+                    "uuid": "f8a9b3f5-422a-41c3-935a-7f1e996828df"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice3/T_C] of R307 on B.Cu",
+                    "pos": {
+                        "x": 94.9125,
+                        "y": 135.0
+                    },
+                    "uuid": "d8e60062-8e7e-468d-8f75-653b6bfa2eb2"
+                },
+                {
+                    "description": "Pad 2 [/Voice3/T_C] of C305 on B.Cu",
+                    "pos": {
+                        "x": 88.95,
+                        "y": 134.0
+                    },
+                    "uuid": "61c7354d-f7ad-48d0-b05e-59564bcabc34"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice3/T_C] of R308 on B.Cu",
+                    "pos": {
+                        "x": 94.9125,
+                        "y": 142.0
+                    },
+                    "uuid": "16fbfa2f-7f95-4ed9-9680-3f338c318a74"
+                },
+                {
+                    "description": "Pad 2 [/Voice3/T_C] of R307 on B.Cu",
+                    "pos": {
+                        "x": 94.9125,
+                        "y": 135.0
+                    },
+                    "uuid": "d8e60062-8e7e-468d-8f75-653b6bfa2eb2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad T [/Voice2/CV] of J202",
+                    "pos": {
+                        "x": 75.2,
+                        "y": 110.08
+                    },
+                    "uuid": "91cce5a9-ac81-4431-9b54-de5a0ed42784"
+                },
+                {
+                    "description": "Pad 1 [/Voice2/CV] of R208 on B.Cu",
+                    "pos": {
+                        "x": 93.0875,
+                        "y": 108.0
+                    },
+                    "uuid": "36d81d28-89fe-4be7-b437-cc6a8c275757"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 2 [/Voice3/FREQ_W] of RV302",
+                    "pos": {
+                        "x": 90.15,
+                        "y": 139.5
+                    },
+                    "uuid": "c0dd4807-d5c6-4106-a39c-f343cdd57135"
+                },
+                {
+                    "description": "Pad 1 [/Voice3/FREQ_W] of R307 on B.Cu",
+                    "pos": {
+                        "x": 93.0875,
+                        "y": 135.0
+                    },
+                    "uuid": "3c2e57cf-608c-43f8-897a-e61e7a19937b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [+12V] of D1 on B.Cu",
+                    "pos": {
+                        "x": 62.5,
+                        "y": 51.0
+                    },
+                    "uuid": "9ba01425-ab9b-4055-aa87-3ec2dd39fa5c"
+                },
+                {
+                    "description": "Pad 1 [+12V] of C1 on B.Cu",
+                    "pos": {
+                        "x": 63.55,
+                        "y": 55.0
+                    },
+                    "uuid": "3151a68e-a9ed-403f-81db-cd7bc552ff2d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [+12V] of C106 on B.Cu",
+                    "pos": {
+                        "x": 79.05,
+                        "y": 63.0
+                    },
+                    "uuid": "2a217b23-7660-4a36-9802-09bfc1b0cef7"
+                },
+                {
+                    "description": "Pad 1 [+12V] of C1 on B.Cu",
+                    "pos": {
+                        "x": 63.55,
+                        "y": 55.0
+                    },
+                    "uuid": "3151a68e-a9ed-403f-81db-cd7bc552ff2d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [+12V] of C206 on B.Cu",
+                    "pos": {
+                        "x": 79.05,
+                        "y": 97.0
+                    },
+                    "uuid": "876d8989-b152-4f88-a6f1-1b703e45f181"
+                },
+                {
+                    "description": "Pad 8 [+12V] of U201 on B.Cu",
+                    "pos": {
+                        "x": 82.625,
+                        "y": 104.905
+                    },
+                    "uuid": "6c925f84-b43d-4853-9929-51e281a7e356"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [+12V] of C206 on B.Cu",
+                    "pos": {
+                        "x": 79.05,
+                        "y": 97.0
+                    },
+                    "uuid": "876d8989-b152-4f88-a6f1-1b703e45f181"
+                },
+                {
+                    "description": "Pad 8 [+12V] of U101 on B.Cu",
+                    "pos": {
+                        "x": 82.625,
+                        "y": 70.905
+                    },
+                    "uuid": "612dfffa-d396-42fa-9611-eecc76cc7fc9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [+12V] of C306 on B.Cu",
+                    "pos": {
+                        "x": 79.05,
+                        "y": 131.0
+                    },
+                    "uuid": "cd4b8aca-4f25-4c00-adc5-e7ea9ce1bb56"
+                },
+                {
+                    "description": "Pad 8 [+12V] of U301 on B.Cu",
+                    "pos": {
+                        "x": 82.625,
+                        "y": 138.905
+                    },
+                    "uuid": "b4087d06-df9e-43ce-ab71-d22107281fac"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [+12V] of C306 on B.Cu",
+                    "pos": {
+                        "x": 79.05,
+                        "y": 131.0
+                    },
+                    "uuid": "cd4b8aca-4f25-4c00-adc5-e7ea9ce1bb56"
+                },
+                {
+                    "description": "Pad 8 [+12V] of U201 on B.Cu",
+                    "pos": {
+                        "x": 82.625,
+                        "y": 104.905
+                    },
+                    "uuid": "6c925f84-b43d-4853-9929-51e281a7e356"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 8 [+12V] of U101 on B.Cu",
+                    "pos": {
+                        "x": 82.625,
+                        "y": 70.905
+                    },
+                    "uuid": "612dfffa-d396-42fa-9611-eecc76cc7fc9"
+                },
+                {
+                    "description": "Pad 1 [+12V] of C106 on B.Cu",
+                    "pos": {
+                        "x": 79.05,
+                        "y": 63.0
+                    },
+                    "uuid": "2a217b23-7660-4a36-9802-09bfc1b0cef7"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 8 [+12V] of U201 on B.Cu",
+                    "pos": {
+                        "x": 82.625,
+                        "y": 104.905
+                    },
+                    "uuid": "6c925f84-b43d-4853-9929-51e281a7e356"
+                },
+                {
+                    "description": "PTH pad 3 [+12V] of RV202",
+                    "pos": {
+                        "x": 92.65,
+                        "y": 105.5
+                    },
+                    "uuid": "386a6ab2-6cbc-432c-b655-063daa4e9f6b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 8 [+12V] of U301 on B.Cu",
+                    "pos": {
+                        "x": 82.625,
+                        "y": 138.905
+                    },
+                    "uuid": "b4087d06-df9e-43ce-ab71-d22107281fac"
+                },
+                {
+                    "description": "PTH pad 3 [+12V] of RV302",
+                    "pos": {
+                        "x": 92.65,
+                        "y": 139.5
+                    },
+                    "uuid": "e4bd00f1-b2e6-40c2-9cf2-42ecaf7e1e84"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 3 [+12V] of RV102",
+                    "pos": {
+                        "x": 92.65,
+                        "y": 71.5
+                    },
+                    "uuid": "79dadb1b-c91e-427f-9c1a-1e6d74ca6a9d"
+                },
+                {
+                    "description": "Pad 8 [+12V] of U101 on B.Cu",
+                    "pos": {
+                        "x": 82.625,
+                        "y": 70.905
+                    },
+                    "uuid": "612dfffa-d396-42fa-9611-eecc76cc7fc9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 2 [/Voice1/T_C] of D103",
+                    "pos": {
+                        "x": 86.37,
+                        "y": 81.0
+                    },
+                    "uuid": "ddd9d36a-1c63-46ff-8502-52b035c79078"
+                },
+                {
+                    "description": "Pad 2 [/Voice1/T_C] of R108 on B.Cu",
+                    "pos": {
+                        "x": 94.9125,
+                        "y": 74.0
+                    },
+                    "uuid": "ea82c578-6586-487b-86b0-05c56dc14739"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice1/T_C] of R107 on B.Cu",
+                    "pos": {
+                        "x": 94.9125,
+                        "y": 67.0
+                    },
+                    "uuid": "35db2526-30fe-45ce-a879-d82e937828e4"
+                },
+                {
+                    "description": "Pad 2 [/Voice1/T_C] of C104 on B.Cu",
+                    "pos": {
+                        "x": 94.95,
+                        "y": 62.0
+                    },
+                    "uuid": "54cac51b-8ff1-4ab8-9199-a26a980e6b68"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice1/T_C] of R107 on B.Cu",
+                    "pos": {
+                        "x": 94.9125,
+                        "y": 67.0
+                    },
+                    "uuid": "35db2526-30fe-45ce-a879-d82e937828e4"
+                },
+                {
+                    "description": "Pad 2 [/Voice1/T_C] of C105 on B.Cu",
+                    "pos": {
+                        "x": 88.95,
+                        "y": 66.0
+                    },
+                    "uuid": "b2dc4fb8-18e5-4258-b1a0-742b772f0995"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice1/T_C] of R108 on B.Cu",
+                    "pos": {
+                        "x": 94.9125,
+                        "y": 74.0
+                    },
+                    "uuid": "ea82c578-6586-487b-86b0-05c56dc14739"
+                },
+                {
+                    "description": "Pad 2 [/Voice1/T_C] of R107 on B.Cu",
+                    "pos": {
+                        "x": 94.9125,
+                        "y": 67.0
+                    },
+                    "uuid": "35db2526-30fe-45ce-a879-d82e937828e4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 1 [/Voice1/ENV] of RV101",
+                    "pos": {
+                        "x": 67.65,
+                        "y": 71.5
+                    },
+                    "uuid": "7f0e80b7-3360-4f83-83f2-422e0d574204"
+                },
+                {
+                    "description": "PTH pad 2 [/Voice1/ENV] of RV101",
+                    "pos": {
+                        "x": 70.15,
+                        "y": 71.5
+                    },
+                    "uuid": "8426e8e6-5802-49e6-bfef-1d2533e52f1c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 2 [/Voice1/ENV] of RV101",
+                    "pos": {
+                        "x": 70.15,
+                        "y": 71.5
+                    },
+                    "uuid": "8426e8e6-5802-49e6-bfef-1d2533e52f1c"
+                },
+                {
+                    "description": "Pad 2 [/Voice1/ENV] of R104 on B.Cu",
+                    "pos": {
+                        "x": 80.9125,
+                        "y": 59.0
+                    },
+                    "uuid": "185b299d-d235-4423-817d-db2cc0f92592"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 3 [/Voice1/OSC] of RV101",
+                    "pos": {
+                        "x": 72.65,
+                        "y": 71.5
+                    },
+                    "uuid": "f3c85a94-5e54-4661-a459-86a14f050cbe"
+                },
+                {
+                    "description": "Pad 1 [/Voice1/OSC] of U101 on B.Cu",
+                    "pos": {
+                        "x": 77.675,
+                        "y": 70.905
+                    },
+                    "uuid": "c0fb1c87-74f0-4c96-9382-f066d9a7f825"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice1/OSC] of U101 on B.Cu",
+                    "pos": {
+                        "x": 77.675,
+                        "y": 70.905
+                    },
+                    "uuid": "c0fb1c87-74f0-4c96-9382-f066d9a7f825"
+                },
+                {
+                    "description": "Pad 1 [/Voice1/OSC] of R109 on B.Cu",
+                    "pos": {
+                        "x": 84.0875,
+                        "y": 74.0
+                    },
+                    "uuid": "1997b6c3-5763-4742-a258-962934327f0c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice1/OSC] of R109 on B.Cu",
+                    "pos": {
+                        "x": 84.0875,
+                        "y": 74.0
+                    },
+                    "uuid": "1997b6c3-5763-4742-a258-962934327f0c"
+                },
+                {
+                    "description": "Pad 1 [/Voice1/OSC] of C105 on B.Cu",
+                    "pos": {
+                        "x": 87.05,
+                        "y": 66.0
+                    },
+                    "uuid": "00cf9530-3d06-40e1-8560-2e30fb428255"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice1/OSC] of C105 on B.Cu",
+                    "pos": {
+                        "x": 87.05,
+                        "y": 66.0
+                    },
+                    "uuid": "00cf9530-3d06-40e1-8560-2e30fb428255"
+                },
+                {
+                    "description": "Pad 2 [/Voice1/OSC] of R106 on B.Cu",
+                    "pos": {
+                        "x": 94.9125,
+                        "y": 58.0
+                    },
+                    "uuid": "f61f985a-f09e-487f-afde-0f566ca4aa56"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad T [/Voice1/CV] of J102",
+                    "pos": {
+                        "x": 75.2,
+                        "y": 76.08
+                    },
+                    "uuid": "66012711-c7f7-4b97-9140-99af81f05353"
+                },
+                {
+                    "description": "Pad 1 [/Voice1/CV] of R108 on B.Cu",
+                    "pos": {
+                        "x": 93.0875,
+                        "y": 74.0
+                    },
+                    "uuid": "2314a41d-5b53-4776-ba44-e515a3b2b381"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice3/TRIG] of R301 on B.Cu",
+                    "pos": {
+                        "x": 63.0875,
+                        "y": 126.0
+                    },
+                    "uuid": "2e2a1bdf-67f7-4c00-8626-d858ea3fa2b7"
+                },
+                {
+                    "description": "PTH pad T [/Voice3/TRIG] of J301",
+                    "pos": {
+                        "x": 65.5,
+                        "y": 144.08
+                    },
+                    "uuid": "d811c8dc-61a1-41b1-ae19-91cd54684613"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 2 [/Voice2/T_C] of D203",
+                    "pos": {
+                        "x": 86.37,
+                        "y": 115.0
+                    },
+                    "uuid": "47f40aab-f13c-42fc-9ca1-fca3e822c754"
+                },
+                {
+                    "description": "Pad 2 [/Voice2/T_C] of R208 on B.Cu",
+                    "pos": {
+                        "x": 94.9125,
+                        "y": 108.0
+                    },
+                    "uuid": "9c7534d0-f34e-4e4b-b77c-4db05ab6da54"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice2/T_C] of R207 on B.Cu",
+                    "pos": {
+                        "x": 94.9125,
+                        "y": 101.0
+                    },
+                    "uuid": "54c085ae-45c7-4653-b805-11078f5a0159"
+                },
+                {
+                    "description": "Pad 2 [/Voice2/T_C] of C204 on B.Cu",
+                    "pos": {
+                        "x": 94.95,
+                        "y": 96.0
+                    },
+                    "uuid": "2c4b9b38-ce9f-435e-8014-a47a7daa47ef"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice2/T_C] of R207 on B.Cu",
+                    "pos": {
+                        "x": 94.9125,
+                        "y": 101.0
+                    },
+                    "uuid": "54c085ae-45c7-4653-b805-11078f5a0159"
+                },
+                {
+                    "description": "Pad 2 [/Voice2/T_C] of C205 on B.Cu",
+                    "pos": {
+                        "x": 88.95,
+                        "y": 100.0
+                    },
+                    "uuid": "adc20d7c-c825-4352-9e20-ac790216f6d2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice2/T_C] of R208 on B.Cu",
+                    "pos": {
+                        "x": 94.9125,
+                        "y": 108.0
+                    },
+                    "uuid": "9c7534d0-f34e-4e4b-b77c-4db05ab6da54"
+                },
+                {
+                    "description": "Pad 2 [/Voice2/T_C] of R207 on B.Cu",
+                    "pos": {
+                        "x": 94.9125,
+                        "y": 101.0
+                    },
+                    "uuid": "54c085ae-45c7-4653-b805-11078f5a0159"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice3/OUT] of R312 on B.Cu",
+                    "pos": {
+                        "x": 89.9125,
+                        "y": 153.0
+                    },
+                    "uuid": "9244bd67-32cc-4cfb-9ffb-0e608ea171ce"
+                },
+                {
+                    "description": "PTH pad T [/Voice3/OUT] of J303",
+                    "pos": {
+                        "x": 94.8,
+                        "y": 144.08
+                    },
+                    "uuid": "31895d96-c30e-4602-833b-61333621b1bd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 1 [/Voice2/ENV] of RV201",
+                    "pos": {
+                        "x": 67.65,
+                        "y": 105.5
+                    },
+                    "uuid": "d767527a-0e1c-4983-a687-f92bf37fcfda"
+                },
+                {
+                    "description": "PTH pad 2 [/Voice2/ENV] of RV201",
+                    "pos": {
+                        "x": 70.15,
+                        "y": 105.5
+                    },
+                    "uuid": "0e0c84ed-c3cb-4b49-ac97-15501b94bd64"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 2 [/Voice2/ENV] of RV201",
+                    "pos": {
+                        "x": 70.15,
+                        "y": 105.5
+                    },
+                    "uuid": "0e0c84ed-c3cb-4b49-ac97-15501b94bd64"
+                },
+                {
+                    "description": "Pad 2 [/Voice2/ENV] of R204 on B.Cu",
+                    "pos": {
+                        "x": 80.9125,
+                        "y": 93.0
+                    },
+                    "uuid": "8bb81940-cf3e-4038-b43e-4f6c88a24c01"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 3 [/Voice2/OSC] of RV201",
+                    "pos": {
+                        "x": 72.65,
+                        "y": 105.5
+                    },
+                    "uuid": "0008a658-c060-41ec-ad58-741a05da9e4d"
+                },
+                {
+                    "description": "Pad 1 [/Voice2/OSC] of U201 on B.Cu",
+                    "pos": {
+                        "x": 77.675,
+                        "y": 104.905
+                    },
+                    "uuid": "0df0deb8-9709-4590-b328-7be223a07515"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice2/OSC] of U201 on B.Cu",
+                    "pos": {
+                        "x": 77.675,
+                        "y": 104.905
+                    },
+                    "uuid": "0df0deb8-9709-4590-b328-7be223a07515"
+                },
+                {
+                    "description": "Pad 1 [/Voice2/OSC] of R209 on B.Cu",
+                    "pos": {
+                        "x": 84.0875,
+                        "y": 108.0
+                    },
+                    "uuid": "4572272f-2199-4f4b-a204-ae85fd11798d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice2/OSC] of R209 on B.Cu",
+                    "pos": {
+                        "x": 84.0875,
+                        "y": 108.0
+                    },
+                    "uuid": "4572272f-2199-4f4b-a204-ae85fd11798d"
+                },
+                {
+                    "description": "Pad 1 [/Voice2/OSC] of C205 on B.Cu",
+                    "pos": {
+                        "x": 87.05,
+                        "y": 100.0
+                    },
+                    "uuid": "6e172f55-3dcd-448c-bee3-45fdb129c89e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice2/OSC] of C205 on B.Cu",
+                    "pos": {
+                        "x": 87.05,
+                        "y": 100.0
+                    },
+                    "uuid": "6e172f55-3dcd-448c-bee3-45fdb129c89e"
+                },
+                {
+                    "description": "Pad 2 [/Voice2/OSC] of R206 on B.Cu",
+                    "pos": {
+                        "x": 94.9125,
+                        "y": 92.0
+                    },
+                    "uuid": "961bed22-ebfd-48a3-a957-af489c90dde0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 1 [/Voice3/ENV] of RV301",
+                    "pos": {
+                        "x": 67.65,
+                        "y": 139.5
+                    },
+                    "uuid": "78b70d33-215b-4b2b-bd1b-0c2e65a84f3e"
+                },
+                {
+                    "description": "PTH pad 2 [/Voice3/ENV] of RV301",
+                    "pos": {
+                        "x": 70.15,
+                        "y": 139.5
+                    },
+                    "uuid": "73fa1248-110c-4c07-8f22-6eb0e49c921a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 2 [/Voice3/ENV] of RV301",
+                    "pos": {
+                        "x": 70.15,
+                        "y": 139.5
+                    },
+                    "uuid": "73fa1248-110c-4c07-8f22-6eb0e49c921a"
+                },
+                {
+                    "description": "Pad 2 [/Voice3/ENV] of R304 on B.Cu",
+                    "pos": {
+                        "x": 80.9125,
+                        "y": 127.0
+                    },
+                    "uuid": "b11f7dbb-38b4-468d-b50d-3b1ce7560e20"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 3 [/Voice3/OSC] of RV301",
+                    "pos": {
+                        "x": 72.65,
+                        "y": 139.5
+                    },
+                    "uuid": "f4791329-87dd-4d0c-bd86-211b5fbd96ae"
+                },
+                {
+                    "description": "Pad 1 [/Voice3/OSC] of U301 on B.Cu",
+                    "pos": {
+                        "x": 77.675,
+                        "y": 138.905
+                    },
+                    "uuid": "be3aec67-a11d-4567-92c2-d73bc5a64632"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice3/OSC] of U301 on B.Cu",
+                    "pos": {
+                        "x": 77.675,
+                        "y": 138.905
+                    },
+                    "uuid": "be3aec67-a11d-4567-92c2-d73bc5a64632"
+                },
+                {
+                    "description": "Pad 1 [/Voice3/OSC] of R309 on B.Cu",
+                    "pos": {
+                        "x": 84.0875,
+                        "y": 142.0
+                    },
+                    "uuid": "2592b2f7-f349-4dd7-afaa-f561a267b3a5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice3/OSC] of R309 on B.Cu",
+                    "pos": {
+                        "x": 84.0875,
+                        "y": 142.0
+                    },
+                    "uuid": "2592b2f7-f349-4dd7-afaa-f561a267b3a5"
+                },
+                {
+                    "description": "Pad 1 [/Voice3/OSC] of C305 on B.Cu",
+                    "pos": {
+                        "x": 87.05,
+                        "y": 134.0
+                    },
+                    "uuid": "6efade4b-54e9-4582-9dd1-6c437c05241b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice3/OSC] of C305 on B.Cu",
+                    "pos": {
+                        "x": 87.05,
+                        "y": 134.0
+                    },
+                    "uuid": "6efade4b-54e9-4582-9dd1-6c437c05241b"
+                },
+                {
+                    "description": "Pad 2 [/Voice3/OSC] of R306 on B.Cu",
+                    "pos": {
+                        "x": 94.9125,
+                        "y": 126.0
+                    },
+                    "uuid": "27d49e19-fddb-459d-bc7f-025303f40909"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 2 [/Voice2/FREQ_W] of RV202",
+                    "pos": {
+                        "x": 90.15,
+                        "y": 105.5
+                    },
+                    "uuid": "ce83037b-cf11-4f4c-b495-2ec292d849ed"
+                },
+                {
+                    "description": "Pad 1 [/Voice2/FREQ_W] of R207 on B.Cu",
+                    "pos": {
+                        "x": 93.0875,
+                        "y": 101.0
+                    },
+                    "uuid": "8de79a1b-e72f-46fd-88c4-2ab33d305d9d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 2 [/Voice1/FREQ_W] of RV102",
+                    "pos": {
+                        "x": 90.15,
+                        "y": 71.5
+                    },
+                    "uuid": "4007c5fb-9559-4615-b916-8d1f53e090f4"
+                },
+                {
+                    "description": "Pad 1 [/Voice1/FREQ_W] of R107 on B.Cu",
+                    "pos": {
+                        "x": 93.0875,
+                        "y": 67.0
+                    },
+                    "uuid": "d8a8f7d8-68f0-49be-b972-4fc894f18486"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice2/OUT] of R212 on B.Cu",
+                    "pos": {
+                        "x": 89.9125,
+                        "y": 119.0
+                    },
+                    "uuid": "82cc7b45-b950-4aa8-89e7-8353f5b6c20a"
+                },
+                {
+                    "description": "PTH pad T [/Voice2/OUT] of J203",
+                    "pos": {
+                        "x": 94.8,
+                        "y": 110.08
+                    },
+                    "uuid": "7a49c7a3-af79-420a-86a0-19f750dcd027"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice2/TRIG] of R201 on B.Cu",
+                    "pos": {
+                        "x": 63.0875,
+                        "y": 92.0
+                    },
+                    "uuid": "f7f5c66f-ce2d-4243-9b09-5415a9a80da2"
+                },
+                {
+                    "description": "PTH pad T [/Voice2/TRIG] of J201",
+                    "pos": {
+                        "x": 65.5,
+                        "y": 110.08
+                    },
+                    "uuid": "a641a0e3-6bf3-49e3-a2eb-026afb368310"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice2/EDGE] of D201 on B.Cu",
+                    "pos": {
+                        "x": 69.25,
+                        "y": 100.0
+                    },
+                    "uuid": "3ac223d9-7f9d-486b-95c5-70304c5f973b"
+                },
+                {
+                    "description": "Pad 2 [/Voice2/EDGE] of D202 on B.Cu",
+                    "pos": {
+                        "x": 72.75,
+                        "y": 103.0
+                    },
+                    "uuid": "adfc866d-6b49-4e44-a8dd-8dbeed500a49"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice2/EDGE] of C202 on B.Cu",
+                    "pos": {
+                        "x": 69.95,
+                        "y": 96.0
+                    },
+                    "uuid": "141a1123-a0e2-4525-beac-1de62747911d"
+                },
+                {
+                    "description": "Pad 1 [/Voice2/EDGE] of D201 on B.Cu",
+                    "pos": {
+                        "x": 69.25,
+                        "y": 100.0
+                    },
+                    "uuid": "3ac223d9-7f9d-486b-95c5-70304c5f973b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice1/LP] of R101 on B.Cu",
+                    "pos": {
+                        "x": 64.9125,
+                        "y": 58.0
+                    },
+                    "uuid": "721082a8-557e-4200-951d-4cdee18e19a0"
+                },
+                {
+                    "description": "Pad 1 [/Voice1/LP] of C101 on B.Cu",
+                    "pos": {
+                        "x": 63.05,
+                        "y": 62.0
+                    },
+                    "uuid": "037ff5e2-2ca7-46ff-817b-b374cf499a71"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice1/LP] of C102 on B.Cu",
+                    "pos": {
+                        "x": 68.05,
+                        "y": 62.0
+                    },
+                    "uuid": "fea0d2ec-1b13-4fa9-a391-029dd9f293d7"
+                },
+                {
+                    "description": "Pad 1 [/Voice1/LP] of R102 on B.Cu",
+                    "pos": {
+                        "x": 68.0875,
+                        "y": 58.0
+                    },
+                    "uuid": "f320bba5-e622-4079-b002-814a173e3277"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice1/LP] of R102 on B.Cu",
+                    "pos": {
+                        "x": 68.0875,
+                        "y": 58.0
+                    },
+                    "uuid": "f320bba5-e622-4079-b002-814a173e3277"
+                },
+                {
+                    "description": "Pad 2 [/Voice1/LP] of R101 on B.Cu",
+                    "pos": {
+                        "x": 64.9125,
+                        "y": 58.0
+                    },
+                    "uuid": "721082a8-557e-4200-951d-4cdee18e19a0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice3/LP] of R301 on B.Cu",
+                    "pos": {
+                        "x": 64.9125,
+                        "y": 126.0
+                    },
+                    "uuid": "d2562615-089c-4e86-a1e0-ddbafce67213"
+                },
+                {
+                    "description": "Pad 1 [/Voice3/LP] of C301 on B.Cu",
+                    "pos": {
+                        "x": 63.05,
+                        "y": 130.0
+                    },
+                    "uuid": "17190bbc-b588-4627-9502-60b01b208e9e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice3/LP] of C302 on B.Cu",
+                    "pos": {
+                        "x": 68.05,
+                        "y": 130.0
+                    },
+                    "uuid": "665f4b7b-e817-4514-9bcb-5cffe918ea9b"
+                },
+                {
+                    "description": "Pad 1 [/Voice3/LP] of R302 on B.Cu",
+                    "pos": {
+                        "x": 68.0875,
+                        "y": 126.0
+                    },
+                    "uuid": "a838f9bf-ca55-4c37-8afb-c39f54d786c7"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice3/LP] of R302 on B.Cu",
+                    "pos": {
+                        "x": 68.0875,
+                        "y": 126.0
+                    },
+                    "uuid": "a838f9bf-ca55-4c37-8afb-c39f54d786c7"
+                },
+                {
+                    "description": "Pad 2 [/Voice3/LP] of R301 on B.Cu",
+                    "pos": {
+                        "x": 64.9125,
+                        "y": 126.0
+                    },
+                    "uuid": "d2562615-089c-4e86-a1e0-ddbafce67213"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice3/EDGE] of D301 on B.Cu",
+                    "pos": {
+                        "x": 69.25,
+                        "y": 134.0
+                    },
+                    "uuid": "a40e047a-99e2-4c00-a41e-9fd70469570d"
+                },
+                {
+                    "description": "Pad 2 [/Voice3/EDGE] of D302 on B.Cu",
+                    "pos": {
+                        "x": 72.75,
+                        "y": 137.0
+                    },
+                    "uuid": "0b74fd74-0675-48b1-aba8-29f801c944ae"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice3/EDGE] of C302 on B.Cu",
+                    "pos": {
+                        "x": 69.95,
+                        "y": 130.0
+                    },
+                    "uuid": "8458ac7a-af2e-4376-8bdb-bd3809ca3f54"
+                },
+                {
+                    "description": "Pad 1 [/Voice3/EDGE] of D301 on B.Cu",
+                    "pos": {
+                        "x": 69.25,
+                        "y": 134.0
+                    },
+                    "uuid": "a40e047a-99e2-4c00-a41e-9fd70469570d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice1/Z_MID] of D104 on B.Cu",
+                    "pos": {
+                        "x": 78.25,
+                        "y": 89.0
+                    },
+                    "uuid": "60ba8824-b468-4120-b3a4-ae9c9ab833f4"
+                },
+                {
+                    "description": "Pad 1 [/Voice1/Z_MID] of D105 on B.Cu",
+                    "pos": {
+                        "x": 87.25,
+                        "y": 89.0
+                    },
+                    "uuid": "95c4b3d2-2752-404f-992c-7deead143fc4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice1/CLIP] of R111 on B.Cu",
+                    "pos": {
+                        "x": 81.9125,
+                        "y": 85.0
+                    },
+                    "uuid": "02d84a7b-e261-4ca6-89de-c700ed7d7d4d"
+                },
+                {
+                    "description": "Pad 2 [/Voice1/CLIP] of D104 on B.Cu",
+                    "pos": {
+                        "x": 81.75,
+                        "y": 89.0
+                    },
+                    "uuid": "620050f1-37b0-4fd8-96a6-abf6d6d27d42"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice1/CLIP] of R112 on B.Cu",
+                    "pos": {
+                        "x": 88.0875,
+                        "y": 85.0
+                    },
+                    "uuid": "2ea95247-2001-4ab1-b9e2-673bc9720ff2"
+                },
+                {
+                    "description": "Pad 2 [/Voice1/CLIP] of R111 on B.Cu",
+                    "pos": {
+                        "x": 81.9125,
+                        "y": 85.0
+                    },
+                    "uuid": "02d84a7b-e261-4ca6-89de-c700ed7d7d4d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice1/SUM] of U101 on B.Cu",
+                    "pos": {
+                        "x": 77.675,
+                        "y": 69.635
+                    },
+                    "uuid": "141ec572-aaaf-4428-8722-d23df9145e21"
+                },
+                {
+                    "description": "Pad 2 [/Voice1/SUM] of R103 on B.Cu",
+                    "pos": {
+                        "x": 75.9125,
+                        "y": 74.0
+                    },
+                    "uuid": "00e43c2d-71a4-4618-80f6-58c039147a0b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice1/SUM] of R104 on B.Cu",
+                    "pos": {
+                        "x": 79.0875,
+                        "y": 59.0
+                    },
+                    "uuid": "3e8701bb-2f51-42d6-b2d2-06bcbe0cfef1"
+                },
+                {
+                    "description": "Pad 2 [/Voice1/SUM] of U101 on B.Cu",
+                    "pos": {
+                        "x": 77.675,
+                        "y": 69.635
+                    },
+                    "uuid": "141ec572-aaaf-4428-8722-d23df9145e21"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice1/SUM] of R105 on B.Cu",
+                    "pos": {
+                        "x": 87.0875,
+                        "y": 58.0
+                    },
+                    "uuid": "044b1b47-8b01-4366-9137-c53fe4259626"
+                },
+                {
+                    "description": "Pad 1 [/Voice1/SUM] of R104 on B.Cu",
+                    "pos": {
+                        "x": 79.0875,
+                        "y": 59.0
+                    },
+                    "uuid": "3e8701bb-2f51-42d6-b2d2-06bcbe0cfef1"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice1/SUM] of C104 on B.Cu",
+                    "pos": {
+                        "x": 93.05,
+                        "y": 62.0
+                    },
+                    "uuid": "9886c9c9-b27c-4d81-adc3-610309628b25"
+                },
+                {
+                    "description": "Pad 1 [/Voice1/SUM] of R105 on B.Cu",
+                    "pos": {
+                        "x": 87.0875,
+                        "y": 58.0
+                    },
+                    "uuid": "044b1b47-8b01-4366-9137-c53fe4259626"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice2/SUM] of U201 on B.Cu",
+                    "pos": {
+                        "x": 77.675,
+                        "y": 103.635
+                    },
+                    "uuid": "bae219d2-cdcd-4563-9e0a-cea910938692"
+                },
+                {
+                    "description": "Pad 2 [/Voice2/SUM] of R203 on B.Cu",
+                    "pos": {
+                        "x": 75.9125,
+                        "y": 108.0
+                    },
+                    "uuid": "1bdba527-3520-4470-962f-dba9df896dbe"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice2/SUM] of R204 on B.Cu",
+                    "pos": {
+                        "x": 79.0875,
+                        "y": 93.0
+                    },
+                    "uuid": "4aa543e6-d32d-43ee-a8f7-646e0380340a"
+                },
+                {
+                    "description": "Pad 2 [/Voice2/SUM] of U201 on B.Cu",
+                    "pos": {
+                        "x": 77.675,
+                        "y": 103.635
+                    },
+                    "uuid": "bae219d2-cdcd-4563-9e0a-cea910938692"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice2/SUM] of R205 on B.Cu",
+                    "pos": {
+                        "x": 87.0875,
+                        "y": 92.0
+                    },
+                    "uuid": "aad1c338-824f-4e7e-b110-32683ad79d0b"
+                },
+                {
+                    "description": "Pad 1 [/Voice2/SUM] of R204 on B.Cu",
+                    "pos": {
+                        "x": 79.0875,
+                        "y": 93.0
+                    },
+                    "uuid": "4aa543e6-d32d-43ee-a8f7-646e0380340a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice2/SUM] of C204 on B.Cu",
+                    "pos": {
+                        "x": 93.05,
+                        "y": 96.0
+                    },
+                    "uuid": "a58630fc-d5f7-45de-b70e-689dc2d1e63f"
+                },
+                {
+                    "description": "Pad 1 [/Voice2/SUM] of R205 on B.Cu",
+                    "pos": {
+                        "x": 87.0875,
+                        "y": 92.0
+                    },
+                    "uuid": "aad1c338-824f-4e7e-b110-32683ad79d0b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 2 [/RAW_N] of J1",
+                    "pos": {
+                        "x": 85.229999,
+                        "y": 50.729999
+                    },
+                    "uuid": "ce0ac0f5-5f5a-4d41-b196-08f0d7ecb2a9"
+                },
+                {
+                    "description": "PTH pad 1 [/RAW_N] of J1",
+                    "pos": {
+                        "x": 85.229999,
+                        "y": 53.269999
+                    },
+                    "uuid": "1fd2e0d9-9908-4df8-a50c-2ab2149c2d2b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/RAW_N] of D2 on B.Cu",
+                    "pos": {
+                        "x": 93.8,
+                        "y": 51.0
+                    },
+                    "uuid": "6974dd2d-5eb1-4a6d-b8bc-3c7b9c12c51b"
+                },
+                {
+                    "description": "PTH pad 2 [/RAW_N] of J1",
+                    "pos": {
+                        "x": 85.229999,
+                        "y": 50.729999
+                    },
+                    "uuid": "ce0ac0f5-5f5a-4d41-b196-08f0d7ecb2a9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 4 [-12V] of U201 on B.Cu",
+                    "pos": {
+                        "x": 77.675,
+                        "y": 101.095
+                    },
+                    "uuid": "a9c67233-ca3f-44f2-8661-ec47852653c0"
+                },
+                {
+                    "description": "Pad 1 [-12V] of C207 on B.Cu",
+                    "pos": {
+                        "x": 87.05,
+                        "y": 103.0
+                    },
+                    "uuid": "a9354b2b-c90a-43f8-8e3f-442fc8416ee0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 4 [-12V] of U301 on B.Cu",
+                    "pos": {
+                        "x": 77.675,
+                        "y": 135.095
+                    },
+                    "uuid": "37af9d20-61d4-4628-bb74-c73460725a44"
+                },
+                {
+                    "description": "Pad 1 [-12V] of C307 on B.Cu",
+                    "pos": {
+                        "x": 87.05,
+                        "y": 137.0
+                    },
+                    "uuid": "ac45941e-f574-4903-9c5c-efb8140e5679"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 4 [-12V] of U301 on B.Cu",
+                    "pos": {
+                        "x": 77.675,
+                        "y": 135.095
+                    },
+                    "uuid": "37af9d20-61d4-4628-bb74-c73460725a44"
+                },
+                {
+                    "description": "Pad 1 [-12V] of C207 on B.Cu",
+                    "pos": {
+                        "x": 87.05,
+                        "y": 103.0
+                    },
+                    "uuid": "a9354b2b-c90a-43f8-8e3f-442fc8416ee0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [-12V] of C107 on B.Cu",
+                    "pos": {
+                        "x": 87.05,
+                        "y": 69.0
+                    },
+                    "uuid": "94a4585e-85ba-4930-8380-6da1c3847061"
+                },
+                {
+                    "description": "Pad 4 [-12V] of U101 on B.Cu",
+                    "pos": {
+                        "x": 77.675,
+                        "y": 67.095
+                    },
+                    "uuid": "3913bcb6-9a24-477f-b8ea-9cee49223400"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [-12V] of C107 on B.Cu",
+                    "pos": {
+                        "x": 87.05,
+                        "y": 69.0
+                    },
+                    "uuid": "94a4585e-85ba-4930-8380-6da1c3847061"
+                },
+                {
+                    "description": "Pad 4 [-12V] of U201 on B.Cu",
+                    "pos": {
+                        "x": 77.675,
+                        "y": 101.095
+                    },
+                    "uuid": "a9c67233-ca3f-44f2-8661-ec47852653c0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [-12V] of C2 on B.Cu",
+                    "pos": {
+                        "x": 96.75,
+                        "y": 55.0
+                    },
+                    "uuid": "7582c36d-ff3a-4040-a902-70b1bde10846"
+                },
+                {
+                    "description": "Pad 1 [-12V] of C107 on B.Cu",
+                    "pos": {
+                        "x": 87.05,
+                        "y": 69.0
+                    },
+                    "uuid": "94a4585e-85ba-4930-8380-6da1c3847061"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [-12V] of D2 on B.Cu",
+                    "pos": {
+                        "x": 97.8,
+                        "y": 51.0
+                    },
+                    "uuid": "afd51d5d-4de0-4757-beba-021a2686a749"
+                },
+                {
+                    "description": "Pad 2 [-12V] of C2 on B.Cu",
+                    "pos": {
+                        "x": 96.75,
+                        "y": 55.0
+                    },
+                    "uuid": "7582c36d-ff3a-4040-a902-70b1bde10846"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice2/Z_MID] of D204 on B.Cu",
+                    "pos": {
+                        "x": 78.25,
+                        "y": 123.0
+                    },
+                    "uuid": "8d2e174b-71f5-493d-9d91-f6ce8c28a9ae"
+                },
+                {
+                    "description": "Pad 1 [/Voice2/Z_MID] of D205 on B.Cu",
+                    "pos": {
+                        "x": 87.25,
+                        "y": 123.0
+                    },
+                    "uuid": "88aa7314-9cfc-4ec3-a4e8-d123ceb83e6c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice3/RECT] of D302 on B.Cu",
+                    "pos": {
+                        "x": 69.25,
+                        "y": 137.0
+                    },
+                    "uuid": "0ab3f31a-874c-4e0d-901e-9b8dc7a8c1d2"
+                },
+                {
+                    "description": "Pad 1 [/Voice3/RECT] of R303 on B.Cu",
+                    "pos": {
+                        "x": 74.0875,
+                        "y": 142.0
+                    },
+                    "uuid": "58ee7892-7c3e-44c0-904b-e0bf214e27da"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice3/SUM] of U301 on B.Cu",
+                    "pos": {
+                        "x": 77.675,
+                        "y": 137.635
+                    },
+                    "uuid": "47b6e96b-0b7b-47d3-99c7-836094e3c37f"
+                },
+                {
+                    "description": "Pad 2 [/Voice3/SUM] of R303 on B.Cu",
+                    "pos": {
+                        "x": 75.9125,
+                        "y": 142.0
+                    },
+                    "uuid": "2d5eb016-1bd9-4222-9600-7188f7fad2a2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice3/SUM] of R304 on B.Cu",
+                    "pos": {
+                        "x": 79.0875,
+                        "y": 127.0
+                    },
+                    "uuid": "64b05fc8-db0b-419a-9506-a740a784ba0b"
+                },
+                {
+                    "description": "Pad 2 [/Voice3/SUM] of U301 on B.Cu",
+                    "pos": {
+                        "x": 77.675,
+                        "y": 137.635
+                    },
+                    "uuid": "47b6e96b-0b7b-47d3-99c7-836094e3c37f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice3/SUM] of R305 on B.Cu",
+                    "pos": {
+                        "x": 87.0875,
+                        "y": 126.0
+                    },
+                    "uuid": "fa174d3b-52a6-4096-b894-f1a0e3be3f08"
+                },
+                {
+                    "description": "Pad 1 [/Voice3/SUM] of R304 on B.Cu",
+                    "pos": {
+                        "x": 79.0875,
+                        "y": 127.0
+                    },
+                    "uuid": "64b05fc8-db0b-419a-9506-a740a784ba0b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice3/SUM] of C304 on B.Cu",
+                    "pos": {
+                        "x": 93.05,
+                        "y": 130.0
+                    },
+                    "uuid": "66f0eec6-bef1-4879-be72-595fa54419a5"
+                },
+                {
+                    "description": "Pad 1 [/Voice3/SUM] of R305 on B.Cu",
+                    "pos": {
+                        "x": 87.0875,
+                        "y": 126.0
+                    },
+                    "uuid": "fa174d3b-52a6-4096-b894-f1a0e3be3f08"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice1/T_R] of R105 on B.Cu",
+                    "pos": {
+                        "x": 88.9125,
+                        "y": 58.0
+                    },
+                    "uuid": "8148a37b-df9a-4a47-a084-2db9ed53117e"
+                },
+                {
+                    "description": "Pad 1 [/Voice1/T_R] of C103 on B.Cu",
+                    "pos": {
+                        "x": 87.05,
+                        "y": 62.0
+                    },
+                    "uuid": "ce90bde2-1639-4ca8-a0d4-f8de5d02e63f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice1/T_R] of R106 on B.Cu",
+                    "pos": {
+                        "x": 93.0875,
+                        "y": 58.0
+                    },
+                    "uuid": "bbe8b9d7-87d6-4a22-888e-2bf45ec3e012"
+                },
+                {
+                    "description": "Pad 2 [/Voice1/T_R] of R105 on B.Cu",
+                    "pos": {
+                        "x": 88.9125,
+                        "y": 58.0
+                    },
+                    "uuid": "8148a37b-df9a-4a47-a084-2db9ed53117e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice2/T_R] of R205 on B.Cu",
+                    "pos": {
+                        "x": 88.9125,
+                        "y": 92.0
+                    },
+                    "uuid": "a744a25a-d297-49c6-8fe5-1bb06d4d111f"
+                },
+                {
+                    "description": "Pad 1 [/Voice2/T_R] of C203 on B.Cu",
+                    "pos": {
+                        "x": 87.05,
+                        "y": 96.0
+                    },
+                    "uuid": "ee942daf-9b55-491a-ae33-8c95e7c22fa7"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice2/T_R] of R206 on B.Cu",
+                    "pos": {
+                        "x": 93.0875,
+                        "y": 92.0
+                    },
+                    "uuid": "1287817a-aaa4-4d8d-ae99-492ccc02cabf"
+                },
+                {
+                    "description": "Pad 2 [/Voice2/T_R] of R205 on B.Cu",
+                    "pos": {
+                        "x": 88.9125,
+                        "y": 92.0
+                    },
+                    "uuid": "a744a25a-d297-49c6-8fe5-1bb06d4d111f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice2/RECT] of D202 on B.Cu",
+                    "pos": {
+                        "x": 69.25,
+                        "y": 103.0
+                    },
+                    "uuid": "34767b97-114b-48ee-8fa9-870c1588bccd"
+                },
+                {
+                    "description": "Pad 1 [/Voice2/RECT] of R203 on B.Cu",
+                    "pos": {
+                        "x": 74.0875,
+                        "y": 108.0
+                    },
+                    "uuid": "5573ef2c-93d4-4668-a067-8bdb4701def4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice3/T_R] of R305 on B.Cu",
+                    "pos": {
+                        "x": 88.9125,
+                        "y": 126.0
+                    },
+                    "uuid": "d0f4a835-d679-48fa-9ec1-cae5142f8fed"
+                },
+                {
+                    "description": "Pad 1 [/Voice3/T_R] of C303 on B.Cu",
+                    "pos": {
+                        "x": 87.05,
+                        "y": 130.0
+                    },
+                    "uuid": "eb332a38-1def-4477-8d77-a5c9f7e66a7b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice3/T_R] of R306 on B.Cu",
+                    "pos": {
+                        "x": 93.0875,
+                        "y": 126.0
+                    },
+                    "uuid": "26120890-8ce1-4a17-a353-116509a29cd7"
+                },
+                {
+                    "description": "Pad 2 [/Voice3/T_R] of R305 on B.Cu",
+                    "pos": {
+                        "x": 88.9125,
+                        "y": 126.0
+                    },
+                    "uuid": "d0f4a835-d679-48fa-9ec1-cae5142f8fed"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice1/RECT] of D102 on B.Cu",
+                    "pos": {
+                        "x": 69.25,
+                        "y": 69.0
+                    },
+                    "uuid": "675618a6-1266-4a59-8ba5-a1f223bee091"
+                },
+                {
+                    "description": "Pad 1 [/Voice1/RECT] of R103 on B.Cu",
+                    "pos": {
+                        "x": 74.0875,
+                        "y": 74.0
+                    },
+                    "uuid": "8bcb2ba5-7275-47a8-a644-9097f232db60"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice1/EDGE] of D101 on B.Cu",
+                    "pos": {
+                        "x": 69.25,
+                        "y": 66.0
+                    },
+                    "uuid": "576d327b-4e7c-4d1b-9d83-a2ad415be3a9"
+                },
+                {
+                    "description": "Pad 2 [/Voice1/EDGE] of D102 on B.Cu",
+                    "pos": {
+                        "x": 72.75,
+                        "y": 69.0
+                    },
+                    "uuid": "efaf7563-0164-4e6a-8221-ba3bfc76a48a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice1/EDGE] of C102 on B.Cu",
+                    "pos": {
+                        "x": 69.95,
+                        "y": 62.0
+                    },
+                    "uuid": "558985f2-8a14-4762-9797-f0519858c4a1"
+                },
+                {
+                    "description": "Pad 1 [/Voice1/EDGE] of D101 on B.Cu",
+                    "pos": {
+                        "x": 69.25,
+                        "y": 66.0
+                    },
+                    "uuid": "576d327b-4e7c-4d1b-9d83-a2ad415be3a9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice3/Z_MID] of D304 on B.Cu",
+                    "pos": {
+                        "x": 78.25,
+                        "y": 157.0
+                    },
+                    "uuid": "a9e74d52-1dc1-406d-a562-62f3df613061"
+                },
+                {
+                    "description": "Pad 1 [/Voice3/Z_MID] of D305 on B.Cu",
+                    "pos": {
+                        "x": 87.25,
+                        "y": 157.0
+                    },
+                    "uuid": "ce9d0310-9155-49d7-9aaf-32292a05a748"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice3/CLIP] of R311 on B.Cu",
+                    "pos": {
+                        "x": 81.9125,
+                        "y": 153.0
+                    },
+                    "uuid": "98bfea00-8212-4f1f-88a6-62e1b8f7e8e1"
+                },
+                {
+                    "description": "Pad 2 [/Voice3/CLIP] of D304 on B.Cu",
+                    "pos": {
+                        "x": 81.75,
+                        "y": 157.0
+                    },
+                    "uuid": "948a35ba-5651-4abb-b062-dcf075ed052a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice3/CLIP] of R312 on B.Cu",
+                    "pos": {
+                        "x": 88.0875,
+                        "y": 153.0
+                    },
+                    "uuid": "f1ee0277-a350-4d56-a3c6-0481900f1f05"
+                },
+                {
+                    "description": "Pad 2 [/Voice3/CLIP] of R311 on B.Cu",
+                    "pos": {
+                        "x": 81.9125,
+                        "y": 153.0
+                    },
+                    "uuid": "98bfea00-8212-4f1f-88a6-62e1b8f7e8e1"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice2/AMP_IN] of R210 on B.Cu",
+                    "pos": {
+                        "x": 79.0875,
+                        "y": 109.0
+                    },
+                    "uuid": "88c26641-eedc-4212-a70b-0dc4c85827e6"
+                },
+                {
+                    "description": "Pad 2 [/Voice2/AMP_IN] of R209 on B.Cu",
+                    "pos": {
+                        "x": 85.9125,
+                        "y": 108.0
+                    },
+                    "uuid": "85ca95c7-2b4c-4275-9288-33f56ba1de7e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice2/AMP_IN] of R209 on B.Cu",
+                    "pos": {
+                        "x": 85.9125,
+                        "y": 108.0
+                    },
+                    "uuid": "85ca95c7-2b4c-4275-9288-33f56ba1de7e"
+                },
+                {
+                    "description": "Pad 6 [/Voice2/AMP_IN] of U201 on B.Cu",
+                    "pos": {
+                        "x": 82.625,
+                        "y": 102.365
+                    },
+                    "uuid": "4336c617-7869-4b7b-be46-335f0965a253"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice3/AMP_IN] of R310 on B.Cu",
+                    "pos": {
+                        "x": 79.0875,
+                        "y": 143.0
+                    },
+                    "uuid": "71b2751a-6340-4808-b4b4-ba5ac1427387"
+                },
+                {
+                    "description": "Pad 2 [/Voice3/AMP_IN] of R309 on B.Cu",
+                    "pos": {
+                        "x": 85.9125,
+                        "y": 142.0
+                    },
+                    "uuid": "3cfeefad-5af8-49a1-b9fe-fca9d091591c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice3/AMP_IN] of R309 on B.Cu",
+                    "pos": {
+                        "x": 85.9125,
+                        "y": 142.0
+                    },
+                    "uuid": "3cfeefad-5af8-49a1-b9fe-fca9d091591c"
+                },
+                {
+                    "description": "Pad 6 [/Voice3/AMP_IN] of U301 on B.Cu",
+                    "pos": {
+                        "x": 82.625,
+                        "y": 136.365
+                    },
+                    "uuid": "cf5f41b4-7339-43fc-84a4-a1f00ea000ad"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice3/AMP_OUT] of R310 on B.Cu",
+                    "pos": {
+                        "x": 80.9125,
+                        "y": 143.0
+                    },
+                    "uuid": "d3f2c5bd-46a8-4679-b5c1-d5da43490026"
+                },
+                {
+                    "description": "Pad 1 [/Voice3/AMP_OUT] of R311 on B.Cu",
+                    "pos": {
+                        "x": 80.0875,
+                        "y": 153.0
+                    },
+                    "uuid": "7cf252fc-ffce-4582-9e07-60075f48ff16"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 7 [/Voice3/AMP_OUT] of U301 on B.Cu",
+                    "pos": {
+                        "x": 82.625,
+                        "y": 137.635
+                    },
+                    "uuid": "362feea8-c7de-4e88-9677-f7b4d132330f"
+                },
+                {
+                    "description": "Pad 2 [/Voice3/AMP_OUT] of R310 on B.Cu",
+                    "pos": {
+                        "x": 80.9125,
+                        "y": 143.0
+                    },
+                    "uuid": "d3f2c5bd-46a8-4679-b5c1-d5da43490026"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 10 [/RAW_P] of J1",
+                    "pos": {
+                        "x": 75.069999,
+                        "y": 50.729999
+                    },
+                    "uuid": "678ebbdb-3c36-4cb8-a5f9-9886d35f9a5c"
+                },
+                {
+                    "description": "Pad 2 [/RAW_P] of D1 on B.Cu",
+                    "pos": {
+                        "x": 66.5,
+                        "y": 51.0
+                    },
+                    "uuid": "fe154f07-8b84-4391-9f28-e12e19c7f1d9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 9 [/RAW_P] of J1",
+                    "pos": {
+                        "x": 75.069999,
+                        "y": 53.269999
+                    },
+                    "uuid": "a61ea0fc-b958-45ce-b7b7-12ffa65fef55"
+                },
+                {
+                    "description": "PTH pad 10 [/RAW_P] of J1",
+                    "pos": {
+                        "x": 75.069999,
+                        "y": 50.729999
+                    },
+                    "uuid": "678ebbdb-3c36-4cb8-a5f9-9886d35f9a5c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice2/LP] of R201 on B.Cu",
+                    "pos": {
+                        "x": 64.9125,
+                        "y": 92.0
+                    },
+                    "uuid": "b5408475-f06e-4e0c-aaa6-9385b20bc6e1"
+                },
+                {
+                    "description": "Pad 1 [/Voice2/LP] of C201 on B.Cu",
+                    "pos": {
+                        "x": 63.05,
+                        "y": 96.0
+                    },
+                    "uuid": "51b33f14-0e64-4205-af01-b0f842e8f0cc"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice2/LP] of C202 on B.Cu",
+                    "pos": {
+                        "x": 68.05,
+                        "y": 96.0
+                    },
+                    "uuid": "17c8ee7d-b541-4240-ac3c-5e3248d37d14"
+                },
+                {
+                    "description": "Pad 1 [/Voice2/LP] of R202 on B.Cu",
+                    "pos": {
+                        "x": 68.0875,
+                        "y": 92.0
+                    },
+                    "uuid": "b48e7093-038c-4f39-a673-aa916480e852"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice2/LP] of R202 on B.Cu",
+                    "pos": {
+                        "x": 68.0875,
+                        "y": 92.0
+                    },
+                    "uuid": "b48e7093-038c-4f39-a673-aa916480e852"
+                },
+                {
+                    "description": "Pad 2 [/Voice2/LP] of R201 on B.Cu",
+                    "pos": {
+                        "x": 64.9125,
+                        "y": 92.0
+                    },
+                    "uuid": "b5408475-f06e-4e0c-aaa6-9385b20bc6e1"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice1/AMP_IN] of R110 on B.Cu",
+                    "pos": {
+                        "x": 79.0875,
+                        "y": 75.0
+                    },
+                    "uuid": "331f83c6-c8c8-4352-8d2a-b7aeae5dfbce"
+                },
+                {
+                    "description": "Pad 2 [/Voice1/AMP_IN] of R109 on B.Cu",
+                    "pos": {
+                        "x": 85.9125,
+                        "y": 74.0
+                    },
+                    "uuid": "5440b9b0-ed38-4430-9414-514cd046dd3b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice1/AMP_IN] of R109 on B.Cu",
+                    "pos": {
+                        "x": 85.9125,
+                        "y": 74.0
+                    },
+                    "uuid": "5440b9b0-ed38-4430-9414-514cd046dd3b"
+                },
+                {
+                    "description": "Pad 6 [/Voice1/AMP_IN] of U101 on B.Cu",
+                    "pos": {
+                        "x": 82.625,
+                        "y": 68.365
+                    },
+                    "uuid": "ba3890ab-1375-4f26-9b7a-42f9c56657ab"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice1/AMP_OUT] of R110 on B.Cu",
+                    "pos": {
+                        "x": 80.9125,
+                        "y": 75.0
+                    },
+                    "uuid": "d31cd276-7098-4988-a418-fc2e3d3f480d"
+                },
+                {
+                    "description": "Pad 1 [/Voice1/AMP_OUT] of R111 on B.Cu",
+                    "pos": {
+                        "x": 80.0875,
+                        "y": 85.0
+                    },
+                    "uuid": "e536adfd-a8e4-4f7e-ac79-000aa277be59"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 7 [/Voice1/AMP_OUT] of U101 on B.Cu",
+                    "pos": {
+                        "x": 82.625,
+                        "y": 69.635
+                    },
+                    "uuid": "bfa60575-c323-4cfd-bc1e-c3cc790f4b9d"
+                },
+                {
+                    "description": "Pad 2 [/Voice1/AMP_OUT] of R110 on B.Cu",
+                    "pos": {
+                        "x": 80.9125,
+                        "y": 75.0
+                    },
+                    "uuid": "d31cd276-7098-4988-a418-fc2e3d3f480d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice2/AMP_OUT] of R210 on B.Cu",
+                    "pos": {
+                        "x": 80.9125,
+                        "y": 109.0
+                    },
+                    "uuid": "40507520-37cd-4cb1-8aad-1ce6f829da11"
+                },
+                {
+                    "description": "Pad 1 [/Voice2/AMP_OUT] of R211 on B.Cu",
+                    "pos": {
+                        "x": 80.0875,
+                        "y": 119.0
+                    },
+                    "uuid": "2970145e-a85e-416d-abaa-daf0a8c000be"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 7 [/Voice2/AMP_OUT] of U201 on B.Cu",
+                    "pos": {
+                        "x": 82.625,
+                        "y": 103.635
+                    },
+                    "uuid": "d4506c51-1a40-43be-abdb-4a30e9030b2a"
+                },
+                {
+                    "description": "Pad 2 [/Voice2/AMP_OUT] of R210 on B.Cu",
+                    "pos": {
+                        "x": 80.9125,
+                        "y": 109.0
+                    },
+                    "uuid": "40507520-37cd-4cb1-8aad-1ce6f829da11"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Voice2/CLIP] of R211 on B.Cu",
+                    "pos": {
+                        "x": 81.9125,
+                        "y": 119.0
+                    },
+                    "uuid": "52dcfffd-b6f3-45d6-97eb-af8e763184d4"
+                },
+                {
+                    "description": "Pad 2 [/Voice2/CLIP] of D204 on B.Cu",
+                    "pos": {
+                        "x": 81.75,
+                        "y": 123.0
+                    },
+                    "uuid": "0b79e489-576e-41c3-9b38-16b14b197649"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Voice2/CLIP] of R212 on B.Cu",
+                    "pos": {
+                        "x": 88.0875,
+                        "y": 119.0
+                    },
+                    "uuid": "b8868c1d-7592-43ba-81a9-bec5278d6cc4"
+                },
+                {
+                    "description": "Pad 2 [/Voice2/CLIP] of R211 on B.Cu",
+                    "pos": {
+                        "x": 81.9125,
+                        "y": 119.0
+                    },
+                    "uuid": "52dcfffd-b6f3-45d6-97eb-af8e763184d4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": []
+}

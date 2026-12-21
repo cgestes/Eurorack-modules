@@ -1,0 +1,915 @@
+{
+  "slug": "valmorification",
+  "name": "VALMORIFICATION",
+  "hp": 4,
+  "width": 19.9,
+  "height": 128.5,
+  "board": [
+    0.7,
+    7,
+    18.5,
+    113
+  ],
+  "credit": "Andrew Fitch / Nonlinearcircuits",
+  "controls": [
+    {
+      "ref": "RV1",
+      "kind": "pot",
+      "x": 9.95,
+      "y": 24,
+      "label": "FREQ",
+      "hole": 7.5,
+      "knob_diameter": 10
+    },
+    {
+      "ref": "RV2",
+      "kind": "pot",
+      "x": 9.95,
+      "y": 39,
+      "label": "FREQ CV",
+      "hole": 7.5,
+      "knob_diameter": 10
+    },
+    {
+      "ref": "RV3",
+      "kind": "pot",
+      "x": 9.95,
+      "y": 54,
+      "label": "RISE",
+      "hole": 7.5,
+      "knob_diameter": 10
+    },
+    {
+      "ref": "RV4",
+      "kind": "pot",
+      "x": 9.95,
+      "y": 69,
+      "label": "FALL",
+      "hole": 7.5,
+      "knob_diameter": 10
+    },
+    {
+      "ref": "J10",
+      "kind": "jack",
+      "x": 5,
+      "y": 84,
+      "label": "GATE",
+      "hole": 6.4,
+      "output": false
+    },
+    {
+      "ref": "J11",
+      "kind": "jack",
+      "x": 14.9,
+      "y": 84,
+      "label": "FREQ",
+      "hole": 6.4,
+      "output": false
+    },
+    {
+      "ref": "J12",
+      "kind": "jack",
+      "x": 5,
+      "y": 98,
+      "label": "RISE",
+      "hole": 6.4,
+      "output": false
+    },
+    {
+      "ref": "J13",
+      "kind": "jack",
+      "x": 14.9,
+      "y": 98,
+      "label": "FALL",
+      "hole": 6.4,
+      "output": false
+    },
+    {
+      "ref": "J14",
+      "kind": "jack",
+      "x": 5,
+      "y": 112,
+      "label": "OUT",
+      "hole": 6.4,
+      "output": true
+    },
+    {
+      "ref": "J15",
+      "kind": "jack",
+      "x": 14.9,
+      "y": 112,
+      "label": "INV",
+      "hole": 6.4,
+      "output": true
+    },
+    {
+      "ref": "D1",
+      "kind": "led",
+      "x": 3.5,
+      "y": 16.3,
+      "label": "",
+      "hole": 3.2
+    }
+  ],
+  "groups": {
+    "Rate and slope controls": [
+      9.95,
+      42
+    ],
+    "Slope core": [
+      9.95,
+      66
+    ],
+    "Cycle and outputs": [
+      9.95,
+      96
+    ]
+  },
+  "notes": [
+    "Unpatched GATE cycles; external gate or slew signal breaks normal.",
+    "Rise/fall jacks switch respective pots to CV attenuation.",
+    "R1/R2 = 100k per source PCB/BOM (old schematic: 10k).",
+    "22n integrator / 22p compensation / 3k3 LED resistor.",
+    "Two 100n bypass capacitors added; unshrouded power header."
+  ],
+  "parts": {
+    "RV1": {
+      "kind": "POT",
+      "value": "B100k",
+      "footprint": "Arcore:Alpha_RD901F_A4729",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "-12V",
+        "2": "FREQ_W",
+        "3": "+12V"
+      },
+      "group": "Rate and slope controls",
+      "description": "Alpha RD901F-40-15K-B100K, Tayda A-4729; 6 mm T18 spline; 10 mm maximum knob diameter.",
+      "dnp": false,
+      "uuid": "b89ca31e-02ec-521e-aa1e-c37300cd450f",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/834472d3-3dcb-53dd-8106-7ced4214e654"
+    },
+    "RV2": {
+      "kind": "POT",
+      "value": "B100k",
+      "footprint": "Arcore:Alpha_RD901F_A4729",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "GND",
+        "2": "FREQ_CVW",
+        "3": "FREQ_CV"
+      },
+      "group": "Rate and slope controls",
+      "description": "Alpha RD901F-40-15K-B100K, Tayda A-4729; 6 mm T18 spline; 10 mm maximum knob diameter.",
+      "dnp": false,
+      "uuid": "6b0ea83c-be6c-59e8-baba-f7087c9ee552",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/834472d3-3dcb-53dd-8106-7ced4214e654"
+    },
+    "RV3": {
+      "kind": "POT",
+      "value": "B100k",
+      "footprint": "Arcore:Alpha_RD901F_A4729",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "GND",
+        "2": "RISE_W",
+        "3": "RISE_CV"
+      },
+      "group": "Rate and slope controls",
+      "description": "Alpha RD901F-40-15K-B100K, Tayda A-4729; 6 mm T18 spline; 10 mm maximum knob diameter.",
+      "dnp": false,
+      "uuid": "f444ff25-d180-5c6b-a96c-92acf0481dd9",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/834472d3-3dcb-53dd-8106-7ced4214e654"
+    },
+    "RV4": {
+      "kind": "POT",
+      "value": "B100k",
+      "footprint": "Arcore:Alpha_RD901F_A4729",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "GND",
+        "2": "FALL_W",
+        "3": "FALL_CV"
+      },
+      "group": "Rate and slope controls",
+      "description": "Alpha RD901F-40-15K-B100K, Tayda A-4729; 6 mm T18 spline; 10 mm maximum knob diameter.",
+      "dnp": false,
+      "uuid": "c26b61cc-a672-570d-90f4-546082f9d4bf",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/834472d3-3dcb-53dd-8106-7ced4214e654"
+    },
+    "R1": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "+12V",
+        "2": "RISE_NORMAL"
+      },
+      "group": "Rate and slope controls",
+      "description": "",
+      "dnp": false,
+      "uuid": "2309e72b-5a54-57d0-b8c4-b00607145dd6",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/834472d3-3dcb-53dd-8106-7ced4214e654"
+    },
+    "R2": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "+12V",
+        "2": "FALL_NORMAL"
+      },
+      "group": "Rate and slope controls",
+      "description": "",
+      "dnp": false,
+      "uuid": "515f00b1-9743-5062-8420-87399800045f",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/834472d3-3dcb-53dd-8106-7ced4214e654"
+    },
+    "R3": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RISE_W",
+        "2": "RISE_B"
+      },
+      "group": "Rate and slope controls",
+      "description": "",
+      "dnp": false,
+      "uuid": "bf912dfc-3986-5626-b0bb-1bc3bdacd206",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/834472d3-3dcb-53dd-8106-7ced4214e654"
+    },
+    "R4": {
+      "kind": "R",
+      "value": "3k3",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RISE_B",
+        "2": "GND"
+      },
+      "group": "Rate and slope controls",
+      "description": "",
+      "dnp": false,
+      "uuid": "87a0315b-0571-592b-a1fd-984f4b5aefe5",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/834472d3-3dcb-53dd-8106-7ced4214e654"
+    },
+    "R5": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "FALL_W",
+        "2": "FALL_B"
+      },
+      "group": "Rate and slope controls",
+      "description": "",
+      "dnp": false,
+      "uuid": "ef52dec6-f6ab-5a0b-8b51-e42ebc6ee235",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/834472d3-3dcb-53dd-8106-7ced4214e654"
+    },
+    "R6": {
+      "kind": "R",
+      "value": "3k3",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "FALL_B",
+        "2": "GND"
+      },
+      "group": "Rate and slope controls",
+      "description": "",
+      "dnp": false,
+      "uuid": "7d515652-b29e-51e8-a673-98e05515edb9",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/834472d3-3dcb-53dd-8106-7ced4214e654"
+    },
+    "R7": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "FREQ_W",
+        "2": "RATE_B"
+      },
+      "group": "Rate and slope controls",
+      "description": "",
+      "dnp": false,
+      "uuid": "fd833a53-b498-5ec3-85af-8c74d905e06d",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/834472d3-3dcb-53dd-8106-7ced4214e654"
+    },
+    "R8": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "FREQ_CVW",
+        "2": "RATE_B"
+      },
+      "group": "Rate and slope controls",
+      "description": "",
+      "dnp": false,
+      "uuid": "f3844e1f-0469-5340-80fa-dc5d57664b0a",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/834472d3-3dcb-53dd-8106-7ced4214e654"
+    },
+    "R9": {
+      "kind": "R",
+      "value": "1k8",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RATE_B",
+        "2": "GND"
+      },
+      "group": "Rate and slope controls",
+      "description": "",
+      "dnp": false,
+      "uuid": "963b4fc1-c145-5c42-a1d8-7c1e1d5cea68",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/834472d3-3dcb-53dd-8106-7ced4214e654"
+    },
+    "J10": {
+      "kind": "JACK",
+      "value": "GATE",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "GATE",
+        "TN": "CYCLE",
+        "S": "GND"
+      },
+      "group": "Rate and slope controls",
+      "description": "",
+      "dnp": false,
+      "uuid": "bcec056c-a804-5122-a979-ca6408c66679",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/834472d3-3dcb-53dd-8106-7ced4214e654"
+    },
+    "J11": {
+      "kind": "JACK",
+      "value": "FREQ",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "FREQ_CV",
+        "TN": "GND",
+        "S": "GND"
+      },
+      "group": "Rate and slope controls",
+      "description": "",
+      "dnp": false,
+      "uuid": "16d56c0f-1658-501f-af0f-98a792e6a2fa",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/834472d3-3dcb-53dd-8106-7ced4214e654"
+    },
+    "J12": {
+      "kind": "JACK",
+      "value": "RISE",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "RISE_CV",
+        "TN": "RISE_NORMAL",
+        "S": "GND"
+      },
+      "group": "Rate and slope controls",
+      "description": "",
+      "dnp": false,
+      "uuid": "513cb2e5-021f-5f57-8b55-302683fb95d0",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/834472d3-3dcb-53dd-8106-7ced4214e654"
+    },
+    "J13": {
+      "kind": "JACK",
+      "value": "FALL",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "FALL_CV",
+        "TN": "FALL_NORMAL",
+        "S": "GND"
+      },
+      "group": "Rate and slope controls",
+      "description": "",
+      "dnp": false,
+      "uuid": "360e97b3-31ba-57a6-8936-92ca5b47bbeb",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/834472d3-3dcb-53dd-8106-7ced4214e654"
+    },
+    "R10": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "GATE",
+        "2": "GND"
+      },
+      "group": "Slope core",
+      "description": "",
+      "dnp": false,
+      "uuid": "56661932-e949-5d0b-856d-9bff8805729f",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/43e0bd36-6482-58d4-8cfb-05e6a2d06205"
+    },
+    "R11": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "GATE",
+        "2": "SERVO_N"
+      },
+      "group": "Slope core",
+      "description": "",
+      "dnp": false,
+      "uuid": "b98958d2-01bb-5d73-abae-52b9b5ee9578",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/43e0bd36-6482-58d4-8cfb-05e6a2d06205"
+    },
+    "R12": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "SERVO",
+        "2": "DRIVE"
+      },
+      "group": "Slope core",
+      "description": "",
+      "dnp": false,
+      "uuid": "a6acb399-2f5e-5b0e-b1bf-05565fe866d8",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/43e0bd36-6482-58d4-8cfb-05e6a2d06205"
+    },
+    "R13": {
+      "kind": "R",
+      "value": "10M",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "SERVO_N",
+        "2": "COMPENSATION"
+      },
+      "group": "Slope core",
+      "description": "",
+      "dnp": false,
+      "uuid": "71560fb6-b6c2-5470-a5a1-9f3431ab208c",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/43e0bd36-6482-58d4-8cfb-05e6a2d06205"
+    },
+    "R14": {
+      "kind": "R",
+      "value": "220k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "ENV",
+        "2": "SERVO_P"
+      },
+      "group": "Slope core",
+      "description": "",
+      "dnp": false,
+      "uuid": "d7a60659-0668-5be3-8d0f-e4972f5f3098",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/43e0bd36-6482-58d4-8cfb-05e6a2d06205"
+    },
+    "C1": {
+      "kind": "C",
+      "value": "22p C0G",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "COMPENSATION",
+        "2": "SERVO"
+      },
+      "group": "Slope core",
+      "description": "",
+      "dnp": false,
+      "uuid": "9d6ebf5d-f7e0-57fa-a2ff-04e5e183a32a",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/43e0bd36-6482-58d4-8cfb-05e6a2d06205"
+    },
+    "U1": {
+      "kind": "TL074",
+      "value": "TL074",
+      "footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+      "lib": "Amplifier_Operational:TL074",
+      "pins": {
+        "3": "SERVO_P",
+        "2": "SERVO_N",
+        "1": "SERVO",
+        "5": "GND",
+        "6": "INT_SUM",
+        "7": "ENV",
+        "10": "HYSTERESIS",
+        "9": "THRESHOLD",
+        "8": "SCHMITT",
+        "12": "GND",
+        "13": "INV_SUM",
+        "14": "INV",
+        "4": "+12V",
+        "11": "-12V"
+      },
+      "group": "Slope core",
+      "description": "",
+      "dnp": false,
+      "uuid": "ad035346-50a6-538d-ae38-677e82ac9315",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/43e0bd36-6482-58d4-8cfb-05e6a2d06205"
+    },
+    "Q1": {
+      "kind": "BJT",
+      "value": "BC847",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "lib": "Transistor_BJT:BC847",
+      "pins": {
+        "1": "RATE_B",
+        "2": "DRIVE",
+        "3": "GND"
+      },
+      "group": "Slope core",
+      "description": "",
+      "dnp": false,
+      "uuid": "bb4940db-bce8-575c-910c-1f75de476380",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/43e0bd36-6482-58d4-8cfb-05e6a2d06205"
+    },
+    "Q2": {
+      "kind": "BJT",
+      "value": "BC857",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "lib": "Transistor_BJT:BC857",
+      "pins": {
+        "1": "RISE_B",
+        "2": "DRIVE",
+        "3": "GND"
+      },
+      "group": "Slope core",
+      "description": "",
+      "dnp": false,
+      "uuid": "0ea7e890-3d8e-57a9-b0de-3cf735e7647f",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/43e0bd36-6482-58d4-8cfb-05e6a2d06205"
+    },
+    "Q3": {
+      "kind": "BJT",
+      "value": "BC847",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "lib": "Transistor_BJT:BC847",
+      "pins": {
+        "1": "FALL_B",
+        "2": "DRIVE",
+        "3": "INT_SUM"
+      },
+      "group": "Slope core",
+      "description": "",
+      "dnp": false,
+      "uuid": "0333799f-e124-5657-8126-be4b67459b7e",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/43e0bd36-6482-58d4-8cfb-05e6a2d06205"
+    },
+    "Q4": {
+      "kind": "BJT",
+      "value": "BC857",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "lib": "Transistor_BJT:BC857",
+      "pins": {
+        "1": "RATE_B",
+        "2": "DRIVE",
+        "3": "INT_SUM"
+      },
+      "group": "Slope core",
+      "description": "",
+      "dnp": false,
+      "uuid": "bbac855d-d28d-522f-b44e-172af25252e3",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/43e0bd36-6482-58d4-8cfb-05e6a2d06205"
+    },
+    "C2": {
+      "kind": "C",
+      "value": "22n C0G",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "INT_SUM",
+        "2": "ENV"
+      },
+      "group": "Slope core",
+      "description": "",
+      "dnp": false,
+      "uuid": "92939180-477b-58f7-8a85-ad6bbc259168",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/43e0bd36-6482-58d4-8cfb-05e6a2d06205"
+    },
+    "R15": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "ENV",
+        "2": "THRESHOLD"
+      },
+      "group": "Cycle and outputs",
+      "description": "",
+      "dnp": false,
+      "uuid": "eb9092ed-4d39-55ad-860a-38751dd66d16",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/bf89ae8e-ce82-533b-82aa-f9ff4b4725e6"
+    },
+    "R16": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "THRESHOLD",
+        "2": "GND"
+      },
+      "group": "Cycle and outputs",
+      "description": "",
+      "dnp": false,
+      "uuid": "3aa910c9-3dac-5c10-95bc-868256957cd5",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/bf89ae8e-ce82-533b-82aa-f9ff4b4725e6"
+    },
+    "R17": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "HYSTERESIS",
+        "2": "GND"
+      },
+      "group": "Cycle and outputs",
+      "description": "",
+      "dnp": false,
+      "uuid": "84b5536b-a364-59e8-975a-6aecc4dce173",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/bf89ae8e-ce82-533b-82aa-f9ff4b4725e6"
+    },
+    "R18": {
+      "kind": "R",
+      "value": "220k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "SCHMITT",
+        "2": "HYSTERESIS"
+      },
+      "group": "Cycle and outputs",
+      "description": "",
+      "dnp": false,
+      "uuid": "e3732eda-91bf-5f38-ac93-6193e749fcaf",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/bf89ae8e-ce82-533b-82aa-f9ff4b4725e6"
+    },
+    "R19": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "SCHMITT",
+        "2": "CYCLE"
+      },
+      "group": "Cycle and outputs",
+      "description": "",
+      "dnp": false,
+      "uuid": "74e1406b-3688-5644-8794-90d70b6fbbbf",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/bf89ae8e-ce82-533b-82aa-f9ff4b4725e6"
+    },
+    "R20": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "ENV",
+        "2": "INV_SUM"
+      },
+      "group": "Cycle and outputs",
+      "description": "",
+      "dnp": false,
+      "uuid": "3c27292a-8419-508d-81f4-ba06253ef42f",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/bf89ae8e-ce82-533b-82aa-f9ff4b4725e6"
+    },
+    "R21": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "INV_SUM",
+        "2": "INV"
+      },
+      "group": "Cycle and outputs",
+      "description": "",
+      "dnp": false,
+      "uuid": "65fa7b59-26fa-5f1e-9b8b-784b63563b44",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/bf89ae8e-ce82-533b-82aa-f9ff4b4725e6"
+    },
+    "R22": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "ENV",
+        "2": "OUT"
+      },
+      "group": "Cycle and outputs",
+      "description": "",
+      "dnp": false,
+      "uuid": "3158441e-7d5f-585a-8b11-df3321e49a2c",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/bf89ae8e-ce82-533b-82aa-f9ff4b4725e6"
+    },
+    "R23": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "INV",
+        "2": "INV_OUT"
+      },
+      "group": "Cycle and outputs",
+      "description": "",
+      "dnp": false,
+      "uuid": "1a07789f-3037-500e-a645-1f7bca9e1e02",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/bf89ae8e-ce82-533b-82aa-f9ff4b4725e6"
+    },
+    "R24": {
+      "kind": "R",
+      "value": "3k3",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "ENV",
+        "2": "LED"
+      },
+      "group": "Cycle and outputs",
+      "description": "",
+      "dnp": false,
+      "uuid": "8a8b6d5e-d3f2-59a6-81a8-38148d714c4c",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/bf89ae8e-ce82-533b-82aa-f9ff4b4725e6"
+    },
+    "J14": {
+      "kind": "JACK",
+      "value": "OUT",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "OUT",
+        "TN": null,
+        "S": "GND"
+      },
+      "group": "Cycle and outputs",
+      "description": "",
+      "dnp": false,
+      "uuid": "3e005e10-abf3-5ffc-b950-57ed3b42f235",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/bf89ae8e-ce82-533b-82aa-f9ff4b4725e6"
+    },
+    "J15": {
+      "kind": "JACK",
+      "value": "INV",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "INV_OUT",
+        "TN": null,
+        "S": "GND"
+      },
+      "group": "Cycle and outputs",
+      "description": "",
+      "dnp": false,
+      "uuid": "442104af-ee2e-5f3d-8529-9ed27fd02070",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/bf89ae8e-ce82-533b-82aa-f9ff4b4725e6"
+    },
+    "D1": {
+      "kind": "LED3",
+      "value": "3mm RED",
+      "footprint": "LED_THT:LED_D3.0mm",
+      "lib": "Device:LED",
+      "pins": {
+        "1": "GND",
+        "2": "LED"
+      },
+      "group": "Cycle and outputs",
+      "description": "",
+      "dnp": false,
+      "uuid": "d3b07adc-ea5b-5e4c-a33f-36b08869bbf7",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/bf89ae8e-ce82-533b-82aa-f9ff4b4725e6"
+    },
+    "J1": {
+      "kind": "POWER",
+      "value": "EURORACK 10 UNSHROUDED",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical",
+      "lib": "Connector_Generic:Conn_02x05_Odd_Even",
+      "pins": {
+        "1": "RAW_N",
+        "2": "RAW_N",
+        "3": "GND",
+        "4": "GND",
+        "5": "GND",
+        "6": "GND",
+        "7": "GND",
+        "8": "GND",
+        "9": "RAW_P",
+        "10": "RAW_P"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "uuid": "1999f969-3cc9-5da9-b4ea-f232656bc0cb",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/c4ab22a0-9894-5b9d-813e-efb67b0a27f0"
+    },
+    "D901": {
+      "kind": "SCHOTTKY",
+      "value": "MBR0540",
+      "footprint": "Diode_SMD:D_SOD-123",
+      "lib": "Device:D_Schottky",
+      "pins": {
+        "1": "+12V",
+        "2": "RAW_P"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "uuid": "8837ecd0-61de-5dd9-a9ba-aa75076a8f1b",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/c4ab22a0-9894-5b9d-813e-efb67b0a27f0"
+    },
+    "D902": {
+      "kind": "SCHOTTKY",
+      "value": "MBR0540",
+      "footprint": "Diode_SMD:D_SOD-123",
+      "lib": "Device:D_Schottky",
+      "pins": {
+        "1": "RAW_N",
+        "2": "-12V"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "uuid": "4e220b91-e166-5aa5-be22-f3e966ed12f2",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/c4ab22a0-9894-5b9d-813e-efb67b0a27f0"
+    },
+    "C901": {
+      "kind": "C",
+      "value": "10u 50V",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "uuid": "89d28b1b-6beb-53ad-9357-46b4b2f97486",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/c4ab22a0-9894-5b9d-813e-efb67b0a27f0"
+    },
+    "C902": {
+      "kind": "C",
+      "value": "10u 50V",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "-12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "uuid": "e0999542-da4e-5e8c-8904-17543d14b9e2",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/c4ab22a0-9894-5b9d-813e-efb67b0a27f0"
+    },
+    "C911": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U1",
+      "uuid": "b2ca57d2-6b1a-50e2-a1a4-9a74649766f1",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/c4ab22a0-9894-5b9d-813e-efb67b0a27f0"
+    },
+    "C912": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "-12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U1",
+      "uuid": "f22c2107-285d-5e38-bc0d-a4dc4dcad72a",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/c4ab22a0-9894-5b9d-813e-efb67b0a27f0"
+    }
+  },
+  "sheet_count": 5,
+  "power_connector": {
+    "x": 9.95,
+    "y": 11.5,
+    "rotation": 90,
+    "unshrouded": true
+  }
+}

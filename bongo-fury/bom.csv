@@ -1,0 +1,21 @@
+References,Quantity,Value,Footprint,Fit A0,Notes
+"R102,R103,R105,R106,R107,R108,R109,R202,R203,R205,R206,R207,R208,R209,R302,R303,R305,R306,R307,R308,R309",21,100k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W"
+"C101,C103,C104,C105,C106,C107,C201,C203,C204,C205,C206,C207,C301,C303,C304,C305,C306,C307",18,100n,Capacitor_SMD:C_0805_2012Metric,YES,>=25 V; timing caps in groups of three per voice
+"R101,R201,R301",3,10k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W"
+"C102,C202,C302",3,10n,Capacitor_SMD:C_0805_2012Metric,YES,"C0G preferred, >=25 V"
+"C1,C2",2,10u / 50V,Capacitor_SMD:C_0805_2012Metric,YES,Nonpolar X7R MLCC; check effective capacitance at 12 V
+"R111,R112,R211,R212,R311,R312",6,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W"
+"R110,R210,R310",3,470k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W"
+"D103,D203,D303",3,5mm RED,LED_THT:LED_D5.0mm,YES,"Diffused red LED; nonlinear element, forward characteristic affects tuning"
+"R104,R204,R304",3,75k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W"
+"RV101,RV201,RV301",3,B100k ENV,Bongo:Alpha_RD901F_A1848,YES,Alpha RD901F-40-15R1-B100K-00D; Tayda A-1848; 6.35 mm shaft
+"RV102,RV202,RV302",3,B100k FREQ,Bongo:Alpha_RD901F_A1848,YES,Alpha RD901F-40-15R1-B100K-00D; Tayda A-1848; 6.35 mm shaft
+"J102,J202,J302",3,CV,Bongo:Thonkiconn_PJ301M12,YES,PJ301M-12; fit panel first; nominal 1 mm spacer to match 10 mm pot height
+J1,1,EURORACK 10,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,YES,
+"D101,D102,D201,D202,D301,D302",6,LL4148,Diode_SMD:D_MiniMELF,YES,
+"J103,J203,J303",3,OUT,Bongo:Thonkiconn_PJ301M12,YES,PJ301M-12; fit panel first; nominal 1 mm spacer to match 10 mm pot height
+"D1,D2",2,SS14,Diode_SMD:D_SMA,YES,"40 V / 1 A Schottky, SMA / DO-214AC"
+"U101,U201,U301",3,TL072,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,YES,
+"J101,J201,J301",3,TRIG,Bongo:Thonkiconn_PJ301M12,YES,PJ301M-12; fit panel first; nominal 1 mm spacer to match 10 mm pot height
+"D104,D105,D204,D205",4,ZMM5V1,Diode_SMD:D_MiniMELF,YES,
+"D304,D305",2,ZMM5V1,Diode_SMD:D_MiniMELF,NO,Leave BOTH clipping diodes unpopulated on voice 3; optional later

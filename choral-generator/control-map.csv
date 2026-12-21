@@ -1,0 +1,26 @@
+Reference,Type,Label,X mm,Y mm,Hole mm,PCB rotation degrees
+RV101,pot,DELAY,13,24,7.5,0
+RV102,pot,CV,35,24,7.5,0
+J101,jack,IN 1,13,88,6.4,90
+J102,jack,CV 1,35,88,6.4,90
+J103,jack,1V 1,57,88,6.4,90
+J104,jack,OUT 1,79,88,6.4,90
+RV103,pot,REGEN,57,24,7.5,0
+SW1,switch,+ / -,79,24,6.5,0
+RV201,pot,DELAY,13,44,7.5,0
+RV202,pot,CV,35,44,7.5,0
+J201,jack,IN 2,13,100,6.4,90
+J202,jack,CV 2,35,100,6.4,90
+J203,jack,1V 2,57,100,6.4,90
+J204,jack,OUT 2,79,100,6.4,90
+RV203,pot,REGEN,57,44,7.5,0
+SW2,switch,+ / -,79,44,6.5,0
+RV301,pot,DELAY,13,64,7.5,0
+RV302,pot,CV,35,64,7.5,0
+J301,jack,IN 3,13,112,6.4,90
+J302,jack,CV 3,35,112,6.4,90
+J303,jack,1V 3,57,112,6.4,90
+J304,jack,OUT 3,79,112,6.4,90
+RV303,pot,REGEN,57,64,7.5,0
+SW3,switch,+ / -,79,64,6.5,0
+J400,jack,OUT ALL,79,76,6.4,90

@@ -1,0 +1,2841 @@
+{
+  "slug": "lets-splosh",
+  "name": "LET'S SPLOSH",
+  "hp": 12,
+  "width": 60.6,
+  "height": 128.5,
+  "board": [
+    0.7,
+    7,
+    59.2,
+    113
+  ],
+  "credit": "Andrew Fitch / Nonlinearcircuits",
+  "controls": [
+    {
+      "ref": "J10",
+      "kind": "jack",
+      "x": 6.6,
+      "y": 28,
+      "label": "CUSTARD",
+      "hole": 6.4,
+      "output": false
+    },
+    {
+      "ref": "J11",
+      "kind": "jack",
+      "x": 6.6,
+      "y": 53,
+      "label": "TREACLE",
+      "hole": 6.4,
+      "output": false
+    },
+    {
+      "ref": "J12",
+      "kind": "jack",
+      "x": 6.6,
+      "y": 78,
+      "label": "NATTO",
+      "hole": 6.4,
+      "output": false
+    },
+    {
+      "ref": "J13",
+      "kind": "jack",
+      "x": 6.6,
+      "y": 103,
+      "label": "BATTER",
+      "hole": 6.4,
+      "output": false
+    },
+    {
+      "ref": "J101",
+      "kind": "jack",
+      "x": 18.45,
+      "y": 28,
+      "label": "CT/NB+",
+      "hole": 6.4,
+      "output": true
+    },
+    {
+      "ref": "D103",
+      "kind": "led",
+      "x": 18.45,
+      "y": 39,
+      "label": "",
+      "hole": 3.2
+    },
+    {
+      "ref": "J102",
+      "kind": "jack",
+      "x": 30.3,
+      "y": 28,
+      "label": "CT/NB-",
+      "hole": 6.4,
+      "output": true
+    },
+    {
+      "ref": "D104",
+      "kind": "led",
+      "x": 30.3,
+      "y": 39,
+      "label": "",
+      "hole": 3.2
+    },
+    {
+      "ref": "J201",
+      "kind": "jack",
+      "x": 42.15,
+      "y": 28,
+      "label": "CN/TB+",
+      "hole": 6.4,
+      "output": true
+    },
+    {
+      "ref": "D203",
+      "kind": "led",
+      "x": 42.15,
+      "y": 39,
+      "label": "",
+      "hole": 3.2
+    },
+    {
+      "ref": "J202",
+      "kind": "jack",
+      "x": 54.0,
+      "y": 28,
+      "label": "CN/TB-",
+      "hole": 6.4,
+      "output": true
+    },
+    {
+      "ref": "D204",
+      "kind": "led",
+      "x": 54.0,
+      "y": 39,
+      "label": "",
+      "hole": 3.2
+    },
+    {
+      "ref": "J301",
+      "kind": "jack",
+      "x": 18.45,
+      "y": 53,
+      "label": "CB/TN+",
+      "hole": 6.4,
+      "output": true
+    },
+    {
+      "ref": "D303",
+      "kind": "led",
+      "x": 18.45,
+      "y": 64,
+      "label": "",
+      "hole": 3.2
+    },
+    {
+      "ref": "J302",
+      "kind": "jack",
+      "x": 30.3,
+      "y": 53,
+      "label": "CB/TN-",
+      "hole": 6.4,
+      "output": true
+    },
+    {
+      "ref": "D304",
+      "kind": "led",
+      "x": 30.3,
+      "y": 64,
+      "label": "",
+      "hole": 3.2
+    },
+    {
+      "ref": "J401",
+      "kind": "jack",
+      "x": 42.15,
+      "y": 53,
+      "label": "CTN/B+",
+      "hole": 6.4,
+      "output": true
+    },
+    {
+      "ref": "D403",
+      "kind": "led",
+      "x": 42.15,
+      "y": 64,
+      "label": "",
+      "hole": 3.2
+    },
+    {
+      "ref": "J402",
+      "kind": "jack",
+      "x": 54.0,
+      "y": 53,
+      "label": "CTN/B-",
+      "hole": 6.4,
+      "output": true
+    },
+    {
+      "ref": "D404",
+      "kind": "led",
+      "x": 54.0,
+      "y": 64,
+      "label": "",
+      "hole": 3.2
+    },
+    {
+      "ref": "J501",
+      "kind": "jack",
+      "x": 18.45,
+      "y": 78,
+      "label": "CTB/N+",
+      "hole": 6.4,
+      "output": true
+    },
+    {
+      "ref": "D503",
+      "kind": "led",
+      "x": 18.45,
+      "y": 89,
+      "label": "",
+      "hole": 3.2
+    },
+    {
+      "ref": "J502",
+      "kind": "jack",
+      "x": 30.3,
+      "y": 78,
+      "label": "CTB/N-",
+      "hole": 6.4,
+      "output": true
+    },
+    {
+      "ref": "D504",
+      "kind": "led",
+      "x": 30.3,
+      "y": 89,
+      "label": "",
+      "hole": 3.2
+    },
+    {
+      "ref": "J601",
+      "kind": "jack",
+      "x": 42.15,
+      "y": 78,
+      "label": "CNB/T+",
+      "hole": 6.4,
+      "output": true
+    },
+    {
+      "ref": "D603",
+      "kind": "led",
+      "x": 42.15,
+      "y": 89,
+      "label": "",
+      "hole": 3.2
+    },
+    {
+      "ref": "J602",
+      "kind": "jack",
+      "x": 54.0,
+      "y": 78,
+      "label": "CNB/T-",
+      "hole": 6.4,
+      "output": true
+    },
+    {
+      "ref": "D604",
+      "kind": "led",
+      "x": 54.0,
+      "y": 89,
+      "label": "",
+      "hole": 3.2
+    },
+    {
+      "ref": "J701",
+      "kind": "jack",
+      "x": 18.45,
+      "y": 103,
+      "label": "TNB/C+",
+      "hole": 6.4,
+      "output": true
+    },
+    {
+      "ref": "D703",
+      "kind": "led",
+      "x": 18.45,
+      "y": 114,
+      "label": "",
+      "hole": 3.2
+    },
+    {
+      "ref": "J702",
+      "kind": "jack",
+      "x": 30.3,
+      "y": 103,
+      "label": "TNB/C-",
+      "hole": 6.4,
+      "output": true
+    },
+    {
+      "ref": "D704",
+      "kind": "led",
+      "x": 30.3,
+      "y": 114,
+      "label": "",
+      "hole": 3.2
+    },
+    {
+      "ref": "J801",
+      "kind": "jack",
+      "x": 42.15,
+      "y": 103,
+      "label": "CTNB+",
+      "hole": 6.4,
+      "output": true
+    },
+    {
+      "ref": "D803",
+      "kind": "led",
+      "x": 42.15,
+      "y": 114,
+      "label": "",
+      "hole": 3.2
+    },
+    {
+      "ref": "J802",
+      "kind": "jack",
+      "x": 54.0,
+      "y": 103,
+      "label": "CTNB-",
+      "hole": 6.4,
+      "output": true
+    },
+    {
+      "ref": "D804",
+      "kind": "led",
+      "x": 54.0,
+      "y": 114,
+      "label": "",
+      "hole": 3.2
+    }
+  ],
+  "groups": {
+    "CT/NB": [
+      20,
+      25
+    ],
+    "CN/TB": [
+      44,
+      25
+    ],
+    "CB/TN": [
+      20,
+      50
+    ],
+    "CTN/B": [
+      44,
+      50
+    ],
+    "CTB/N": [
+      20,
+      75
+    ],
+    "CNB/T": [
+      44,
+      75
+    ],
+    "TNB/C": [
+      20,
+      100
+    ],
+    "CTNB": [
+      44,
+      100
+    ]
+  },
+  "notes": [
+    "Eight differential rectifiers, sixteen outputs.",
+    "60 x 100k mixing / feedback resistors as source BOM.",
+    "Local 100n IC bypass capacitors added."
+  ],
+  "parts": {
+    "J10": {
+      "kind": "JACK",
+      "value": "CUSTARD",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "C",
+        "TN": "GND",
+        "S": "GND"
+      },
+      "group": "Inputs",
+      "description": "",
+      "dnp": false,
+      "uuid": "6c7ee5e7-d72e-5a43-a842-3ee3a735fa3a",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/67bdbef5-d92b-5771-89cf-574534c24c8d"
+    },
+    "J11": {
+      "kind": "JACK",
+      "value": "TREACLE",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "T",
+        "TN": "GND",
+        "S": "GND"
+      },
+      "group": "Inputs",
+      "description": "",
+      "dnp": false,
+      "uuid": "5d2be1ce-3c98-5a77-af69-6a4e9d8f4ec7",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/67bdbef5-d92b-5771-89cf-574534c24c8d"
+    },
+    "J12": {
+      "kind": "JACK",
+      "value": "NATTO",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "N",
+        "TN": "GND",
+        "S": "GND"
+      },
+      "group": "Inputs",
+      "description": "",
+      "dnp": false,
+      "uuid": "44a4527b-297a-5e3f-8057-db1813e41d9d",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/67bdbef5-d92b-5771-89cf-574534c24c8d"
+    },
+    "J13": {
+      "kind": "JACK",
+      "value": "BATTER",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "B",
+        "TN": "GND",
+        "S": "GND"
+      },
+      "group": "Inputs",
+      "description": "",
+      "dnp": false,
+      "uuid": "c8afffa4-340c-5c22-835e-ef714fedfb6f",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/67bdbef5-d92b-5771-89cf-574534c24c8d"
+    },
+    "R101": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "C",
+        "2": "P1"
+      },
+      "group": "CT/NB",
+      "description": "",
+      "dnp": false,
+      "uuid": "17645bf7-b58a-5b56-98b4-47cf3cd0b884",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/c91a33c9-c3e3-5444-95c2-e011d567f70f"
+    },
+    "R102": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "T",
+        "2": "P1"
+      },
+      "group": "CT/NB",
+      "description": "",
+      "dnp": false,
+      "uuid": "3c02a0d5-ec95-5473-be5b-8af786fa9010",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/c91a33c9-c3e3-5444-95c2-e011d567f70f"
+    },
+    "R103": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N",
+        "2": "N1"
+      },
+      "group": "CT/NB",
+      "description": "",
+      "dnp": false,
+      "uuid": "2ee602bd-e27d-5a2f-8fe1-6c3ce901ae37",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/c91a33c9-c3e3-5444-95c2-e011d567f70f"
+    },
+    "R104": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "B",
+        "2": "N1"
+      },
+      "group": "CT/NB",
+      "description": "",
+      "dnp": false,
+      "uuid": "58d4e352-e5cd-5474-a6f5-30e186b6c5a9",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/c91a33c9-c3e3-5444-95c2-e011d567f70f"
+    },
+    "R105": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "P1",
+        "2": "GND"
+      },
+      "group": "CT/NB",
+      "description": "",
+      "dnp": false,
+      "uuid": "50738306-3783-518d-a23d-3b22fa7b9d00",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/c91a33c9-c3e3-5444-95c2-e011d567f70f"
+    },
+    "R106": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N1",
+        "2": "POS1"
+      },
+      "group": "CT/NB",
+      "description": "",
+      "dnp": false,
+      "uuid": "a28ca6ab-58c0-5869-b634-5471e9b94acf",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/c91a33c9-c3e3-5444-95c2-e011d567f70f"
+    },
+    "R107": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N1",
+        "2": "NEG1"
+      },
+      "group": "CT/NB",
+      "description": "",
+      "dnp": false,
+      "uuid": "6bf6ab63-159c-5e53-8238-e4cf9aea3c81",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/c91a33c9-c3e3-5444-95c2-e011d567f70f"
+    },
+    "U1": {
+      "kind": "TL072",
+      "value": "TL072",
+      "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "lib": "Amplifier_Operational:TL072",
+      "pins": {
+        "3": "P1",
+        "2": "N1",
+        "1": "A1",
+        "5": "P2",
+        "6": "N2",
+        "7": "A2",
+        "4": "-12V",
+        "8": "+12V"
+      },
+      "group": "CT/NB",
+      "description": "",
+      "dnp": false,
+      "uuid": "f33dc2ca-3e6f-511b-9016-c0789438482e",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/c91a33c9-c3e3-5444-95c2-e011d567f70f"
+    },
+    "D101": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "POS1",
+        "2": "A1"
+      },
+      "group": "CT/NB",
+      "description": "",
+      "dnp": false,
+      "uuid": "c08c5cef-b0b8-5fc3-baa7-fcf8c967606c",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/c91a33c9-c3e3-5444-95c2-e011d567f70f"
+    },
+    "D102": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "A1",
+        "2": "NEG1"
+      },
+      "group": "CT/NB",
+      "description": "",
+      "dnp": false,
+      "uuid": "136e5a75-d1e4-548b-9015-c7685c20e9f1",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/c91a33c9-c3e3-5444-95c2-e011d567f70f"
+    },
+    "R108": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "POS1",
+        "2": "O10"
+      },
+      "group": "CT/NB",
+      "description": "",
+      "dnp": false,
+      "uuid": "f6b29568-736c-5998-ab47-7883d7c6ae42",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/c91a33c9-c3e3-5444-95c2-e011d567f70f"
+    },
+    "J101": {
+      "kind": "JACK",
+      "value": "CT/NB+",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "O10",
+        "TN": null,
+        "S": "GND"
+      },
+      "group": "CT/NB",
+      "description": "",
+      "dnp": false,
+      "uuid": "4413b010-947a-5b3a-b70e-53c558d0e287",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/c91a33c9-c3e3-5444-95c2-e011d567f70f"
+    },
+    "R109": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "POS1",
+        "2": "L10"
+      },
+      "group": "CT/NB",
+      "description": "",
+      "dnp": false,
+      "uuid": "7273cbc2-c5b0-5a9e-8a15-e7705d1bb371",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/c91a33c9-c3e3-5444-95c2-e011d567f70f"
+    },
+    "D103": {
+      "kind": "LED3",
+      "value": "3mm RED",
+      "footprint": "LED_THT:LED_D3.0mm",
+      "lib": "Device:LED",
+      "pins": {
+        "1": "GND",
+        "2": "L10"
+      },
+      "group": "CT/NB",
+      "description": "",
+      "dnp": false,
+      "uuid": "4b253dcc-b94f-5a7e-9c7a-e1886a978860",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/c91a33c9-c3e3-5444-95c2-e011d567f70f"
+    },
+    "R110": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "NEG1",
+        "2": "O11"
+      },
+      "group": "CT/NB",
+      "description": "",
+      "dnp": false,
+      "uuid": "0a6045f7-9916-58b1-ae07-4d174bdde9fa",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/c91a33c9-c3e3-5444-95c2-e011d567f70f"
+    },
+    "J102": {
+      "kind": "JACK",
+      "value": "CT/NB-",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "O11",
+        "TN": null,
+        "S": "GND"
+      },
+      "group": "CT/NB",
+      "description": "",
+      "dnp": false,
+      "uuid": "7d1f6ea4-54a4-58fc-a6c8-6b359788ab9b",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/c91a33c9-c3e3-5444-95c2-e011d567f70f"
+    },
+    "R111": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "NEG1",
+        "2": "L11"
+      },
+      "group": "CT/NB",
+      "description": "",
+      "dnp": false,
+      "uuid": "155ac5f9-fd1f-5af6-825c-a1ec0793d471",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/c91a33c9-c3e3-5444-95c2-e011d567f70f"
+    },
+    "D104": {
+      "kind": "LED3",
+      "value": "3mm RED",
+      "footprint": "LED_THT:LED_D3.0mm",
+      "lib": "Device:LED",
+      "pins": {
+        "1": "L11",
+        "2": "GND"
+      },
+      "group": "CT/NB",
+      "description": "",
+      "dnp": false,
+      "uuid": "82baee14-88d2-5ca4-910d-b3757dd74daf",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/c91a33c9-c3e3-5444-95c2-e011d567f70f"
+    },
+    "R201": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "C",
+        "2": "P2"
+      },
+      "group": "CN/TB",
+      "description": "",
+      "dnp": false,
+      "uuid": "c4c43253-f4b5-595d-8461-eb7eb9824605",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/607f046b-1d02-52b7-a836-dbfd72a5463c"
+    },
+    "R202": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N",
+        "2": "P2"
+      },
+      "group": "CN/TB",
+      "description": "",
+      "dnp": false,
+      "uuid": "bf7b093b-6c3b-5444-af7a-a010b85411e3",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/607f046b-1d02-52b7-a836-dbfd72a5463c"
+    },
+    "R203": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "T",
+        "2": "N2"
+      },
+      "group": "CN/TB",
+      "description": "",
+      "dnp": false,
+      "uuid": "e360742c-08dd-5b2f-967b-c4f45292a1fc",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/607f046b-1d02-52b7-a836-dbfd72a5463c"
+    },
+    "R204": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "B",
+        "2": "N2"
+      },
+      "group": "CN/TB",
+      "description": "",
+      "dnp": false,
+      "uuid": "a7c0f4aa-e086-5a0b-a0f6-4b13eb13548a",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/607f046b-1d02-52b7-a836-dbfd72a5463c"
+    },
+    "R205": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "P2",
+        "2": "GND"
+      },
+      "group": "CN/TB",
+      "description": "",
+      "dnp": false,
+      "uuid": "c7df463e-5318-5fb9-a72b-2ca41e60b2ed",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/607f046b-1d02-52b7-a836-dbfd72a5463c"
+    },
+    "R206": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N2",
+        "2": "POS2"
+      },
+      "group": "CN/TB",
+      "description": "",
+      "dnp": false,
+      "uuid": "9448944e-fa4a-5013-b7f2-550cd3c65c4b",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/607f046b-1d02-52b7-a836-dbfd72a5463c"
+    },
+    "R207": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N2",
+        "2": "NEG2"
+      },
+      "group": "CN/TB",
+      "description": "",
+      "dnp": false,
+      "uuid": "56a2e5bc-3e36-5754-8376-e6c4a5d06c74",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/607f046b-1d02-52b7-a836-dbfd72a5463c"
+    },
+    "D201": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "POS2",
+        "2": "A2"
+      },
+      "group": "CN/TB",
+      "description": "",
+      "dnp": false,
+      "uuid": "e24c52ca-28b1-5afe-9c32-2ebc3cbb89ff",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/607f046b-1d02-52b7-a836-dbfd72a5463c"
+    },
+    "D202": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "A2",
+        "2": "NEG2"
+      },
+      "group": "CN/TB",
+      "description": "",
+      "dnp": false,
+      "uuid": "82381f8f-438e-5100-a65e-854f6b3462f6",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/607f046b-1d02-52b7-a836-dbfd72a5463c"
+    },
+    "R208": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "POS2",
+        "2": "O20"
+      },
+      "group": "CN/TB",
+      "description": "",
+      "dnp": false,
+      "uuid": "66b6c348-aa82-5ec3-8f92-546ccb947aeb",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/607f046b-1d02-52b7-a836-dbfd72a5463c"
+    },
+    "J201": {
+      "kind": "JACK",
+      "value": "CN/TB+",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "O20",
+        "TN": null,
+        "S": "GND"
+      },
+      "group": "CN/TB",
+      "description": "",
+      "dnp": false,
+      "uuid": "f6715df0-2d69-523d-8c8b-c0964e8d9593",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/607f046b-1d02-52b7-a836-dbfd72a5463c"
+    },
+    "R209": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "POS2",
+        "2": "L20"
+      },
+      "group": "CN/TB",
+      "description": "",
+      "dnp": false,
+      "uuid": "e2cf88c8-c774-5129-a919-2bdadf46568c",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/607f046b-1d02-52b7-a836-dbfd72a5463c"
+    },
+    "D203": {
+      "kind": "LED3",
+      "value": "3mm RED",
+      "footprint": "LED_THT:LED_D3.0mm",
+      "lib": "Device:LED",
+      "pins": {
+        "1": "GND",
+        "2": "L20"
+      },
+      "group": "CN/TB",
+      "description": "",
+      "dnp": false,
+      "uuid": "dbc42d1a-0f02-57bf-8c7e-357392968992",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/607f046b-1d02-52b7-a836-dbfd72a5463c"
+    },
+    "R210": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "NEG2",
+        "2": "O21"
+      },
+      "group": "CN/TB",
+      "description": "",
+      "dnp": false,
+      "uuid": "5c3ea4c4-bfce-543a-9cc5-d5e2ad720d4e",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/607f046b-1d02-52b7-a836-dbfd72a5463c"
+    },
+    "J202": {
+      "kind": "JACK",
+      "value": "CN/TB-",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "O21",
+        "TN": null,
+        "S": "GND"
+      },
+      "group": "CN/TB",
+      "description": "",
+      "dnp": false,
+      "uuid": "76df605d-5a14-50bc-b18d-4d138e52b586",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/607f046b-1d02-52b7-a836-dbfd72a5463c"
+    },
+    "R211": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "NEG2",
+        "2": "L21"
+      },
+      "group": "CN/TB",
+      "description": "",
+      "dnp": false,
+      "uuid": "9a569726-2777-5022-bb20-265a25ed032c",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/607f046b-1d02-52b7-a836-dbfd72a5463c"
+    },
+    "D204": {
+      "kind": "LED3",
+      "value": "3mm RED",
+      "footprint": "LED_THT:LED_D3.0mm",
+      "lib": "Device:LED",
+      "pins": {
+        "1": "L21",
+        "2": "GND"
+      },
+      "group": "CN/TB",
+      "description": "",
+      "dnp": false,
+      "uuid": "0c41d6e6-ac5e-5c46-8f14-c97ab1b343f6",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/607f046b-1d02-52b7-a836-dbfd72a5463c"
+    },
+    "R301": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "C",
+        "2": "P3"
+      },
+      "group": "CB/TN",
+      "description": "",
+      "dnp": false,
+      "uuid": "a3b1e14a-6a21-5755-8140-ed1535385717",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/79fc0a40-f862-5093-919f-10061510e87c"
+    },
+    "R302": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "B",
+        "2": "P3"
+      },
+      "group": "CB/TN",
+      "description": "",
+      "dnp": false,
+      "uuid": "ead8435e-d23d-5c8a-9ebd-2352b58af57d",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/79fc0a40-f862-5093-919f-10061510e87c"
+    },
+    "R303": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "T",
+        "2": "N3"
+      },
+      "group": "CB/TN",
+      "description": "",
+      "dnp": false,
+      "uuid": "2e19f8f6-6d21-5b04-8e6d-d89fbc70ccdc",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/79fc0a40-f862-5093-919f-10061510e87c"
+    },
+    "R304": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N",
+        "2": "N3"
+      },
+      "group": "CB/TN",
+      "description": "",
+      "dnp": false,
+      "uuid": "5b3664dd-a01b-53e6-95ec-be121417b1a1",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/79fc0a40-f862-5093-919f-10061510e87c"
+    },
+    "R305": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "P3",
+        "2": "GND"
+      },
+      "group": "CB/TN",
+      "description": "",
+      "dnp": false,
+      "uuid": "634f5dc8-8dee-526c-96f3-f12c0ff16fa0",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/79fc0a40-f862-5093-919f-10061510e87c"
+    },
+    "R306": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N3",
+        "2": "POS3"
+      },
+      "group": "CB/TN",
+      "description": "",
+      "dnp": false,
+      "uuid": "fe3ffe2a-29ad-5fad-aa7d-a9607bfc1c3b",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/79fc0a40-f862-5093-919f-10061510e87c"
+    },
+    "R307": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N3",
+        "2": "NEG3"
+      },
+      "group": "CB/TN",
+      "description": "",
+      "dnp": false,
+      "uuid": "107686f7-6fce-51c4-aa49-b2049438f6b0",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/79fc0a40-f862-5093-919f-10061510e87c"
+    },
+    "U2": {
+      "kind": "TL072",
+      "value": "TL072",
+      "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "lib": "Amplifier_Operational:TL072",
+      "pins": {
+        "3": "P3",
+        "2": "N3",
+        "1": "A3",
+        "5": "P4",
+        "6": "N4",
+        "7": "A4",
+        "4": "-12V",
+        "8": "+12V"
+      },
+      "group": "CB/TN",
+      "description": "",
+      "dnp": false,
+      "uuid": "2333c0e2-c3f6-5b6e-b8df-4721cf22dae1",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/79fc0a40-f862-5093-919f-10061510e87c"
+    },
+    "D301": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "POS3",
+        "2": "A3"
+      },
+      "group": "CB/TN",
+      "description": "",
+      "dnp": false,
+      "uuid": "d55ddb80-7444-5a75-89d1-eeef52725ee1",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/79fc0a40-f862-5093-919f-10061510e87c"
+    },
+    "D302": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "A3",
+        "2": "NEG3"
+      },
+      "group": "CB/TN",
+      "description": "",
+      "dnp": false,
+      "uuid": "1d1da329-7305-56cf-b2e5-e74635be0365",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/79fc0a40-f862-5093-919f-10061510e87c"
+    },
+    "R308": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "POS3",
+        "2": "O30"
+      },
+      "group": "CB/TN",
+      "description": "",
+      "dnp": false,
+      "uuid": "c613fb17-09a9-554b-ad2d-dd1bd6b965ba",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/79fc0a40-f862-5093-919f-10061510e87c"
+    },
+    "J301": {
+      "kind": "JACK",
+      "value": "CB/TN+",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "O30",
+        "TN": null,
+        "S": "GND"
+      },
+      "group": "CB/TN",
+      "description": "",
+      "dnp": false,
+      "uuid": "f6448ea8-3cf0-505c-a774-69e8a93c9733",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/79fc0a40-f862-5093-919f-10061510e87c"
+    },
+    "R309": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "POS3",
+        "2": "L30"
+      },
+      "group": "CB/TN",
+      "description": "",
+      "dnp": false,
+      "uuid": "9e98c504-d592-597f-93e3-fb787a98831e",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/79fc0a40-f862-5093-919f-10061510e87c"
+    },
+    "D303": {
+      "kind": "LED3",
+      "value": "3mm RED",
+      "footprint": "LED_THT:LED_D3.0mm",
+      "lib": "Device:LED",
+      "pins": {
+        "1": "GND",
+        "2": "L30"
+      },
+      "group": "CB/TN",
+      "description": "",
+      "dnp": false,
+      "uuid": "63403bea-3a1a-5048-ac34-c83a5fbd3f17",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/79fc0a40-f862-5093-919f-10061510e87c"
+    },
+    "R310": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "NEG3",
+        "2": "O31"
+      },
+      "group": "CB/TN",
+      "description": "",
+      "dnp": false,
+      "uuid": "16f21ca6-b5c2-50e4-acb0-059c685f655e",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/79fc0a40-f862-5093-919f-10061510e87c"
+    },
+    "J302": {
+      "kind": "JACK",
+      "value": "CB/TN-",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "O31",
+        "TN": null,
+        "S": "GND"
+      },
+      "group": "CB/TN",
+      "description": "",
+      "dnp": false,
+      "uuid": "88146cc4-bbae-5915-9253-3cb71f80a01f",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/79fc0a40-f862-5093-919f-10061510e87c"
+    },
+    "R311": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "NEG3",
+        "2": "L31"
+      },
+      "group": "CB/TN",
+      "description": "",
+      "dnp": false,
+      "uuid": "050efcd8-231d-5d7c-bf72-25812bbbfaf7",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/79fc0a40-f862-5093-919f-10061510e87c"
+    },
+    "D304": {
+      "kind": "LED3",
+      "value": "3mm RED",
+      "footprint": "LED_THT:LED_D3.0mm",
+      "lib": "Device:LED",
+      "pins": {
+        "1": "L31",
+        "2": "GND"
+      },
+      "group": "CB/TN",
+      "description": "",
+      "dnp": false,
+      "uuid": "7ab29091-488c-5230-ac26-97a17876a9db",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/79fc0a40-f862-5093-919f-10061510e87c"
+    },
+    "R401": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "C",
+        "2": "P4"
+      },
+      "group": "CTN/B",
+      "description": "",
+      "dnp": false,
+      "uuid": "c6978523-576e-59e1-bd83-bf90fa156e34",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/06624823-1c97-55d2-97c3-67854ee1ce73"
+    },
+    "R402": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "T",
+        "2": "P4"
+      },
+      "group": "CTN/B",
+      "description": "",
+      "dnp": false,
+      "uuid": "6fb004ca-cf79-5900-8d20-bd303720ecec",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/06624823-1c97-55d2-97c3-67854ee1ce73"
+    },
+    "R403": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N",
+        "2": "P4"
+      },
+      "group": "CTN/B",
+      "description": "",
+      "dnp": false,
+      "uuid": "7efa6ec2-3999-53b5-941a-98d548475e0f",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/06624823-1c97-55d2-97c3-67854ee1ce73"
+    },
+    "R404": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "B",
+        "2": "N4"
+      },
+      "group": "CTN/B",
+      "description": "",
+      "dnp": false,
+      "uuid": "65184d55-b307-5f3b-a334-9c1695143141",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/06624823-1c97-55d2-97c3-67854ee1ce73"
+    },
+    "R405": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N4",
+        "2": "GND"
+      },
+      "group": "CTN/B",
+      "description": "",
+      "dnp": false,
+      "uuid": "dfad4a43-f283-5f31-bdbf-6938eadb2db0",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/06624823-1c97-55d2-97c3-67854ee1ce73"
+    },
+    "R406": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N4",
+        "2": "POS4"
+      },
+      "group": "CTN/B",
+      "description": "",
+      "dnp": false,
+      "uuid": "15b8a0ef-20ee-5544-b742-769bbaa97ac0",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/06624823-1c97-55d2-97c3-67854ee1ce73"
+    },
+    "R407": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N4",
+        "2": "NEG4"
+      },
+      "group": "CTN/B",
+      "description": "",
+      "dnp": false,
+      "uuid": "bfbbf8b2-d326-599c-ae18-958b18709c76",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/06624823-1c97-55d2-97c3-67854ee1ce73"
+    },
+    "D401": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "POS4",
+        "2": "A4"
+      },
+      "group": "CTN/B",
+      "description": "",
+      "dnp": false,
+      "uuid": "c799c714-b8e4-5b42-8094-44efc965d8b7",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/06624823-1c97-55d2-97c3-67854ee1ce73"
+    },
+    "D402": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "A4",
+        "2": "NEG4"
+      },
+      "group": "CTN/B",
+      "description": "",
+      "dnp": false,
+      "uuid": "842b4c22-540a-50d5-aa5f-24a51a7076bf",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/06624823-1c97-55d2-97c3-67854ee1ce73"
+    },
+    "R408": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "POS4",
+        "2": "O40"
+      },
+      "group": "CTN/B",
+      "description": "",
+      "dnp": false,
+      "uuid": "82c2323e-644b-55e4-855b-6a7af355ce6f",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/06624823-1c97-55d2-97c3-67854ee1ce73"
+    },
+    "J401": {
+      "kind": "JACK",
+      "value": "CTN/B+",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "O40",
+        "TN": null,
+        "S": "GND"
+      },
+      "group": "CTN/B",
+      "description": "",
+      "dnp": false,
+      "uuid": "9e6d5d6b-e063-5e3d-bd01-8e6a628f797c",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/06624823-1c97-55d2-97c3-67854ee1ce73"
+    },
+    "R409": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "POS4",
+        "2": "L40"
+      },
+      "group": "CTN/B",
+      "description": "",
+      "dnp": false,
+      "uuid": "b08f3c62-26dc-5f2e-8a74-8794f7475122",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/06624823-1c97-55d2-97c3-67854ee1ce73"
+    },
+    "D403": {
+      "kind": "LED3",
+      "value": "3mm RED",
+      "footprint": "LED_THT:LED_D3.0mm",
+      "lib": "Device:LED",
+      "pins": {
+        "1": "GND",
+        "2": "L40"
+      },
+      "group": "CTN/B",
+      "description": "",
+      "dnp": false,
+      "uuid": "c4c50a70-b6ab-5503-ac84-ed77d351abbe",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/06624823-1c97-55d2-97c3-67854ee1ce73"
+    },
+    "R410": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "NEG4",
+        "2": "O41"
+      },
+      "group": "CTN/B",
+      "description": "",
+      "dnp": false,
+      "uuid": "220e2c82-2cc4-5f28-a8ac-36c9b1f7c1a6",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/06624823-1c97-55d2-97c3-67854ee1ce73"
+    },
+    "J402": {
+      "kind": "JACK",
+      "value": "CTN/B-",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "O41",
+        "TN": null,
+        "S": "GND"
+      },
+      "group": "CTN/B",
+      "description": "",
+      "dnp": false,
+      "uuid": "0bab0899-38ff-55cc-a2a0-fa0516e4e936",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/06624823-1c97-55d2-97c3-67854ee1ce73"
+    },
+    "R411": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "NEG4",
+        "2": "L41"
+      },
+      "group": "CTN/B",
+      "description": "",
+      "dnp": false,
+      "uuid": "c6b2bb37-2055-57ac-90dd-d195b4857796",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/06624823-1c97-55d2-97c3-67854ee1ce73"
+    },
+    "D404": {
+      "kind": "LED3",
+      "value": "3mm RED",
+      "footprint": "LED_THT:LED_D3.0mm",
+      "lib": "Device:LED",
+      "pins": {
+        "1": "L41",
+        "2": "GND"
+      },
+      "group": "CTN/B",
+      "description": "",
+      "dnp": false,
+      "uuid": "43ab3995-0684-5225-9703-c4e6bf6074e9",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/06624823-1c97-55d2-97c3-67854ee1ce73"
+    },
+    "R501": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "C",
+        "2": "P5"
+      },
+      "group": "CTB/N",
+      "description": "",
+      "dnp": false,
+      "uuid": "bc7af62c-c66e-5b01-a53e-62581cfffa66",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/1178d549-e1b9-58f5-8f5c-bd27e82499cf"
+    },
+    "R502": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "T",
+        "2": "P5"
+      },
+      "group": "CTB/N",
+      "description": "",
+      "dnp": false,
+      "uuid": "24685279-55a2-58b9-ac51-3d4be4c1d48a",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/1178d549-e1b9-58f5-8f5c-bd27e82499cf"
+    },
+    "R503": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "B",
+        "2": "P5"
+      },
+      "group": "CTB/N",
+      "description": "",
+      "dnp": false,
+      "uuid": "7162d079-ed9a-56b3-8e3f-af238ff10db6",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/1178d549-e1b9-58f5-8f5c-bd27e82499cf"
+    },
+    "R504": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N",
+        "2": "N5"
+      },
+      "group": "CTB/N",
+      "description": "",
+      "dnp": false,
+      "uuid": "94309179-428c-534e-ad4c-fdd998c16f79",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/1178d549-e1b9-58f5-8f5c-bd27e82499cf"
+    },
+    "R505": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N5",
+        "2": "GND"
+      },
+      "group": "CTB/N",
+      "description": "",
+      "dnp": false,
+      "uuid": "321c15fa-eb95-5489-b6cf-5ec6efd6b4c0",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/1178d549-e1b9-58f5-8f5c-bd27e82499cf"
+    },
+    "R506": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N5",
+        "2": "POS5"
+      },
+      "group": "CTB/N",
+      "description": "",
+      "dnp": false,
+      "uuid": "f7fc616c-0f93-5dab-808d-5bd428aa2a74",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/1178d549-e1b9-58f5-8f5c-bd27e82499cf"
+    },
+    "R507": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N5",
+        "2": "NEG5"
+      },
+      "group": "CTB/N",
+      "description": "",
+      "dnp": false,
+      "uuid": "e2bff525-cb60-5a87-8546-5b9f7a8a5602",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/1178d549-e1b9-58f5-8f5c-bd27e82499cf"
+    },
+    "U3": {
+      "kind": "TL072",
+      "value": "TL072",
+      "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "lib": "Amplifier_Operational:TL072",
+      "pins": {
+        "3": "P5",
+        "2": "N5",
+        "1": "A5",
+        "5": "P6",
+        "6": "N6",
+        "7": "A6",
+        "4": "-12V",
+        "8": "+12V"
+      },
+      "group": "CTB/N",
+      "description": "",
+      "dnp": false,
+      "uuid": "b85b0c75-4198-5994-b492-6ad40a1eb09b",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/1178d549-e1b9-58f5-8f5c-bd27e82499cf"
+    },
+    "D501": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "POS5",
+        "2": "A5"
+      },
+      "group": "CTB/N",
+      "description": "",
+      "dnp": false,
+      "uuid": "983e1746-0c29-5e3a-9ffe-da2cbb1e5ed0",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/1178d549-e1b9-58f5-8f5c-bd27e82499cf"
+    },
+    "D502": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "A5",
+        "2": "NEG5"
+      },
+      "group": "CTB/N",
+      "description": "",
+      "dnp": false,
+      "uuid": "030a1264-95eb-564c-8038-fff3d4a5cd59",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/1178d549-e1b9-58f5-8f5c-bd27e82499cf"
+    },
+    "R508": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "POS5",
+        "2": "O50"
+      },
+      "group": "CTB/N",
+      "description": "",
+      "dnp": false,
+      "uuid": "aac6215d-4d7b-521c-8750-8ef8118d11d8",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/1178d549-e1b9-58f5-8f5c-bd27e82499cf"
+    },
+    "J501": {
+      "kind": "JACK",
+      "value": "CTB/N+",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "O50",
+        "TN": null,
+        "S": "GND"
+      },
+      "group": "CTB/N",
+      "description": "",
+      "dnp": false,
+      "uuid": "bcdc63f8-5ccd-5ec2-8e98-6a222cdfbaf0",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/1178d549-e1b9-58f5-8f5c-bd27e82499cf"
+    },
+    "R509": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "POS5",
+        "2": "L50"
+      },
+      "group": "CTB/N",
+      "description": "",
+      "dnp": false,
+      "uuid": "8fe2f52f-54f9-512b-9dc4-b79ceb2d71d0",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/1178d549-e1b9-58f5-8f5c-bd27e82499cf"
+    },
+    "D503": {
+      "kind": "LED3",
+      "value": "3mm RED",
+      "footprint": "LED_THT:LED_D3.0mm",
+      "lib": "Device:LED",
+      "pins": {
+        "1": "GND",
+        "2": "L50"
+      },
+      "group": "CTB/N",
+      "description": "",
+      "dnp": false,
+      "uuid": "db8636b2-0c2d-5867-b0ad-280e69a2692e",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/1178d549-e1b9-58f5-8f5c-bd27e82499cf"
+    },
+    "R510": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "NEG5",
+        "2": "O51"
+      },
+      "group": "CTB/N",
+      "description": "",
+      "dnp": false,
+      "uuid": "e39f5212-cd54-5050-b239-1edd5d45f097",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/1178d549-e1b9-58f5-8f5c-bd27e82499cf"
+    },
+    "J502": {
+      "kind": "JACK",
+      "value": "CTB/N-",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "O51",
+        "TN": null,
+        "S": "GND"
+      },
+      "group": "CTB/N",
+      "description": "",
+      "dnp": false,
+      "uuid": "9614907e-dbe1-5989-bff1-44d2a4900d97",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/1178d549-e1b9-58f5-8f5c-bd27e82499cf"
+    },
+    "R511": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "NEG5",
+        "2": "L51"
+      },
+      "group": "CTB/N",
+      "description": "",
+      "dnp": false,
+      "uuid": "7749354e-b57c-5e7c-8cec-50b6043e52ee",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/1178d549-e1b9-58f5-8f5c-bd27e82499cf"
+    },
+    "D504": {
+      "kind": "LED3",
+      "value": "3mm RED",
+      "footprint": "LED_THT:LED_D3.0mm",
+      "lib": "Device:LED",
+      "pins": {
+        "1": "L51",
+        "2": "GND"
+      },
+      "group": "CTB/N",
+      "description": "",
+      "dnp": false,
+      "uuid": "ab563753-263a-5332-8587-4a7272658935",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/1178d549-e1b9-58f5-8f5c-bd27e82499cf"
+    },
+    "R601": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "C",
+        "2": "P6"
+      },
+      "group": "CNB/T",
+      "description": "",
+      "dnp": false,
+      "uuid": "a3bc68c6-a0a1-5726-9663-e1507540b672",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/ab252c0c-64a0-575e-abc3-38d1db87118a"
+    },
+    "R602": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N",
+        "2": "P6"
+      },
+      "group": "CNB/T",
+      "description": "",
+      "dnp": false,
+      "uuid": "0d4b2fd8-54a3-55b2-869f-9ce40102683d",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/ab252c0c-64a0-575e-abc3-38d1db87118a"
+    },
+    "R603": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "B",
+        "2": "P6"
+      },
+      "group": "CNB/T",
+      "description": "",
+      "dnp": false,
+      "uuid": "2abffc53-a43f-5ec4-9973-662362f14f90",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/ab252c0c-64a0-575e-abc3-38d1db87118a"
+    },
+    "R604": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "T",
+        "2": "N6"
+      },
+      "group": "CNB/T",
+      "description": "",
+      "dnp": false,
+      "uuid": "e38f7c1c-640e-5c7e-a9c9-f1cfa8b825c4",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/ab252c0c-64a0-575e-abc3-38d1db87118a"
+    },
+    "R605": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N6",
+        "2": "GND"
+      },
+      "group": "CNB/T",
+      "description": "",
+      "dnp": false,
+      "uuid": "88c53914-6d0c-5d1e-ba43-be878889c88d",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/ab252c0c-64a0-575e-abc3-38d1db87118a"
+    },
+    "R606": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N6",
+        "2": "POS6"
+      },
+      "group": "CNB/T",
+      "description": "",
+      "dnp": false,
+      "uuid": "dd81e6ff-d63f-5f8a-b6f4-ac9d8fdcebe8",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/ab252c0c-64a0-575e-abc3-38d1db87118a"
+    },
+    "R607": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N6",
+        "2": "NEG6"
+      },
+      "group": "CNB/T",
+      "description": "",
+      "dnp": false,
+      "uuid": "c59d8142-e8a0-5ae5-89ba-ec57f90a5c2a",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/ab252c0c-64a0-575e-abc3-38d1db87118a"
+    },
+    "D601": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "POS6",
+        "2": "A6"
+      },
+      "group": "CNB/T",
+      "description": "",
+      "dnp": false,
+      "uuid": "3ac59d35-e802-5816-ba51-c035110e1f91",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/ab252c0c-64a0-575e-abc3-38d1db87118a"
+    },
+    "D602": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "A6",
+        "2": "NEG6"
+      },
+      "group": "CNB/T",
+      "description": "",
+      "dnp": false,
+      "uuid": "606b5712-6092-5034-ae6a-699f93bf9487",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/ab252c0c-64a0-575e-abc3-38d1db87118a"
+    },
+    "R608": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "POS6",
+        "2": "O60"
+      },
+      "group": "CNB/T",
+      "description": "",
+      "dnp": false,
+      "uuid": "2b5aca40-b4c1-5897-b9bc-5f50242a19c7",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/ab252c0c-64a0-575e-abc3-38d1db87118a"
+    },
+    "J601": {
+      "kind": "JACK",
+      "value": "CNB/T+",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "O60",
+        "TN": null,
+        "S": "GND"
+      },
+      "group": "CNB/T",
+      "description": "",
+      "dnp": false,
+      "uuid": "daff7ff2-f134-55bb-9e03-170b6bf58cb1",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/ab252c0c-64a0-575e-abc3-38d1db87118a"
+    },
+    "R609": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "POS6",
+        "2": "L60"
+      },
+      "group": "CNB/T",
+      "description": "",
+      "dnp": false,
+      "uuid": "2f2ef250-10a7-5e7f-86d4-299b2e7843ba",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/ab252c0c-64a0-575e-abc3-38d1db87118a"
+    },
+    "D603": {
+      "kind": "LED3",
+      "value": "3mm RED",
+      "footprint": "LED_THT:LED_D3.0mm",
+      "lib": "Device:LED",
+      "pins": {
+        "1": "GND",
+        "2": "L60"
+      },
+      "group": "CNB/T",
+      "description": "",
+      "dnp": false,
+      "uuid": "32a0c19b-9458-5968-ae2d-42c57a4fd97f",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/ab252c0c-64a0-575e-abc3-38d1db87118a"
+    },
+    "R610": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "NEG6",
+        "2": "O61"
+      },
+      "group": "CNB/T",
+      "description": "",
+      "dnp": false,
+      "uuid": "b828c4ee-81ed-583d-b94e-fb593f4f2552",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/ab252c0c-64a0-575e-abc3-38d1db87118a"
+    },
+    "J602": {
+      "kind": "JACK",
+      "value": "CNB/T-",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "O61",
+        "TN": null,
+        "S": "GND"
+      },
+      "group": "CNB/T",
+      "description": "",
+      "dnp": false,
+      "uuid": "b8f17555-a080-58cb-9f02-92f24c7a607d",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/ab252c0c-64a0-575e-abc3-38d1db87118a"
+    },
+    "R611": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "NEG6",
+        "2": "L61"
+      },
+      "group": "CNB/T",
+      "description": "",
+      "dnp": false,
+      "uuid": "70f13204-2b14-5f54-a7f0-bb10b3e7eeb7",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/ab252c0c-64a0-575e-abc3-38d1db87118a"
+    },
+    "D604": {
+      "kind": "LED3",
+      "value": "3mm RED",
+      "footprint": "LED_THT:LED_D3.0mm",
+      "lib": "Device:LED",
+      "pins": {
+        "1": "L61",
+        "2": "GND"
+      },
+      "group": "CNB/T",
+      "description": "",
+      "dnp": false,
+      "uuid": "e6d93bc3-8fce-5aad-beb8-27b85b90425e",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/ab252c0c-64a0-575e-abc3-38d1db87118a"
+    },
+    "R701": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "T",
+        "2": "P7"
+      },
+      "group": "TNB/C",
+      "description": "",
+      "dnp": false,
+      "uuid": "63da31ab-ffbb-525c-97e8-ac3ebec67ee6",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/09d4ae0c-ebdb-5afd-a2d0-d2f4c041ad15"
+    },
+    "R702": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N",
+        "2": "P7"
+      },
+      "group": "TNB/C",
+      "description": "",
+      "dnp": false,
+      "uuid": "1c8dd6b7-f64b-5f43-bd26-219002c05968",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/09d4ae0c-ebdb-5afd-a2d0-d2f4c041ad15"
+    },
+    "R703": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "B",
+        "2": "P7"
+      },
+      "group": "TNB/C",
+      "description": "",
+      "dnp": false,
+      "uuid": "f69c7ee9-aaca-5eff-a4b9-89fa8ba1f0fe",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/09d4ae0c-ebdb-5afd-a2d0-d2f4c041ad15"
+    },
+    "R704": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "C",
+        "2": "N7"
+      },
+      "group": "TNB/C",
+      "description": "",
+      "dnp": false,
+      "uuid": "98ea427d-e258-54b6-aac3-4a554a265a68",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/09d4ae0c-ebdb-5afd-a2d0-d2f4c041ad15"
+    },
+    "R705": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N7",
+        "2": "GND"
+      },
+      "group": "TNB/C",
+      "description": "",
+      "dnp": false,
+      "uuid": "8c86041d-38a3-5c65-a562-bb3e7cb2f0ac",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/09d4ae0c-ebdb-5afd-a2d0-d2f4c041ad15"
+    },
+    "R706": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N7",
+        "2": "POS7"
+      },
+      "group": "TNB/C",
+      "description": "",
+      "dnp": false,
+      "uuid": "29a9741c-9e4b-5e19-91ea-43a3bd13d512",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/09d4ae0c-ebdb-5afd-a2d0-d2f4c041ad15"
+    },
+    "R707": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N7",
+        "2": "NEG7"
+      },
+      "group": "TNB/C",
+      "description": "",
+      "dnp": false,
+      "uuid": "cdd69c52-0bd4-5eb7-9d8b-4b62dc0a3126",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/09d4ae0c-ebdb-5afd-a2d0-d2f4c041ad15"
+    },
+    "U4": {
+      "kind": "TL072",
+      "value": "TL072",
+      "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "lib": "Amplifier_Operational:TL072",
+      "pins": {
+        "3": "P7",
+        "2": "N7",
+        "1": "A7",
+        "5": "P8",
+        "6": "N8",
+        "7": "A8",
+        "4": "-12V",
+        "8": "+12V"
+      },
+      "group": "TNB/C",
+      "description": "",
+      "dnp": false,
+      "uuid": "a8f2e279-248b-5731-804f-db636ee180d6",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/09d4ae0c-ebdb-5afd-a2d0-d2f4c041ad15"
+    },
+    "D701": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "POS7",
+        "2": "A7"
+      },
+      "group": "TNB/C",
+      "description": "",
+      "dnp": false,
+      "uuid": "bfd01bee-d540-5e4a-8df5-3a63c1007e2c",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/09d4ae0c-ebdb-5afd-a2d0-d2f4c041ad15"
+    },
+    "D702": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "A7",
+        "2": "NEG7"
+      },
+      "group": "TNB/C",
+      "description": "",
+      "dnp": false,
+      "uuid": "d3803d60-144b-5a66-8ecc-fd42480b36bf",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/09d4ae0c-ebdb-5afd-a2d0-d2f4c041ad15"
+    },
+    "R708": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "POS7",
+        "2": "O70"
+      },
+      "group": "TNB/C",
+      "description": "",
+      "dnp": false,
+      "uuid": "bf660e3b-0989-52ba-b89f-822b45028842",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/09d4ae0c-ebdb-5afd-a2d0-d2f4c041ad15"
+    },
+    "J701": {
+      "kind": "JACK",
+      "value": "TNB/C+",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "O70",
+        "TN": null,
+        "S": "GND"
+      },
+      "group": "TNB/C",
+      "description": "",
+      "dnp": false,
+      "uuid": "8a6ee032-e4a0-59fb-a5f2-8fc98d89f63b",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/09d4ae0c-ebdb-5afd-a2d0-d2f4c041ad15"
+    },
+    "R709": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "POS7",
+        "2": "L70"
+      },
+      "group": "TNB/C",
+      "description": "",
+      "dnp": false,
+      "uuid": "318a5b5f-f849-51b6-b4f8-709e303ec0cc",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/09d4ae0c-ebdb-5afd-a2d0-d2f4c041ad15"
+    },
+    "D703": {
+      "kind": "LED3",
+      "value": "3mm RED",
+      "footprint": "LED_THT:LED_D3.0mm",
+      "lib": "Device:LED",
+      "pins": {
+        "1": "GND",
+        "2": "L70"
+      },
+      "group": "TNB/C",
+      "description": "",
+      "dnp": false,
+      "uuid": "8881c54f-880e-5f6a-9a23-bea7dc438f81",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/09d4ae0c-ebdb-5afd-a2d0-d2f4c041ad15"
+    },
+    "R710": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "NEG7",
+        "2": "O71"
+      },
+      "group": "TNB/C",
+      "description": "",
+      "dnp": false,
+      "uuid": "821edc4a-91e6-58e7-b95e-3515fd2b65c2",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/09d4ae0c-ebdb-5afd-a2d0-d2f4c041ad15"
+    },
+    "J702": {
+      "kind": "JACK",
+      "value": "TNB/C-",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "O71",
+        "TN": null,
+        "S": "GND"
+      },
+      "group": "TNB/C",
+      "description": "",
+      "dnp": false,
+      "uuid": "4c1323ec-a7a1-57c6-a1bb-34ef50fc44e2",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/09d4ae0c-ebdb-5afd-a2d0-d2f4c041ad15"
+    },
+    "R711": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "NEG7",
+        "2": "L71"
+      },
+      "group": "TNB/C",
+      "description": "",
+      "dnp": false,
+      "uuid": "291a532d-bea3-5069-bc13-f505c65534be",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/09d4ae0c-ebdb-5afd-a2d0-d2f4c041ad15"
+    },
+    "D704": {
+      "kind": "LED3",
+      "value": "3mm RED",
+      "footprint": "LED_THT:LED_D3.0mm",
+      "lib": "Device:LED",
+      "pins": {
+        "1": "L71",
+        "2": "GND"
+      },
+      "group": "TNB/C",
+      "description": "",
+      "dnp": false,
+      "uuid": "844a01b0-9cae-5a23-9bb5-8050e8ce1b5f",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/09d4ae0c-ebdb-5afd-a2d0-d2f4c041ad15"
+    },
+    "R801": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "C",
+        "2": "P8"
+      },
+      "group": "CTNB",
+      "description": "",
+      "dnp": false,
+      "uuid": "efb4beac-ce26-50c5-a5b4-de5208c6e258",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/f2c77e5f-9d8b-57fd-8492-1a37b0570c86"
+    },
+    "R802": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "T",
+        "2": "P8"
+      },
+      "group": "CTNB",
+      "description": "",
+      "dnp": false,
+      "uuid": "111cbccd-3777-5ee6-9599-2c1a82045429",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/f2c77e5f-9d8b-57fd-8492-1a37b0570c86"
+    },
+    "R803": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N",
+        "2": "P8"
+      },
+      "group": "CTNB",
+      "description": "",
+      "dnp": false,
+      "uuid": "154938d7-e895-5165-b2b9-320ae9e103a2",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/f2c77e5f-9d8b-57fd-8492-1a37b0570c86"
+    },
+    "R804": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "B",
+        "2": "P8"
+      },
+      "group": "CTNB",
+      "description": "",
+      "dnp": false,
+      "uuid": "0bf04b9a-29d1-5be1-b3a2-1658f164af37",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/f2c77e5f-9d8b-57fd-8492-1a37b0570c86"
+    },
+    "R805": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "P8",
+        "2": "GND"
+      },
+      "group": "CTNB",
+      "description": "",
+      "dnp": false,
+      "uuid": "58e831a9-f2fc-5b58-8b12-877e25138aa5",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/f2c77e5f-9d8b-57fd-8492-1a37b0570c86"
+    },
+    "R806": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N8",
+        "2": "GND"
+      },
+      "group": "CTNB",
+      "description": "",
+      "dnp": false,
+      "uuid": "411ebf57-e4f6-50ba-bf0a-5e7341132187",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/f2c77e5f-9d8b-57fd-8492-1a37b0570c86"
+    },
+    "R807": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N8",
+        "2": "GND"
+      },
+      "group": "CTNB",
+      "description": "",
+      "dnp": false,
+      "uuid": "87acbbd0-b8fc-5f33-9b80-7763cdcd19fe",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/f2c77e5f-9d8b-57fd-8492-1a37b0570c86"
+    },
+    "R808": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N8",
+        "2": "GND"
+      },
+      "group": "CTNB",
+      "description": "",
+      "dnp": false,
+      "uuid": "3e54fbbb-138b-5d7a-9b24-e02a2019bdfe",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/f2c77e5f-9d8b-57fd-8492-1a37b0570c86"
+    },
+    "R809": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N8",
+        "2": "GND"
+      },
+      "group": "CTNB",
+      "description": "",
+      "dnp": false,
+      "uuid": "93bca701-3605-554d-a51a-1bc5c9c16b5e",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/f2c77e5f-9d8b-57fd-8492-1a37b0570c86"
+    },
+    "R810": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N8",
+        "2": "POS8"
+      },
+      "group": "CTNB",
+      "description": "",
+      "dnp": false,
+      "uuid": "d3bd0cb0-6f6b-5961-8429-461c454a448a",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/f2c77e5f-9d8b-57fd-8492-1a37b0570c86"
+    },
+    "R811": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "N8",
+        "2": "NEG8"
+      },
+      "group": "CTNB",
+      "description": "",
+      "dnp": false,
+      "uuid": "bf0f7380-e956-59d7-9890-b3ad32d00aad",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/f2c77e5f-9d8b-57fd-8492-1a37b0570c86"
+    },
+    "D801": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "POS8",
+        "2": "A8"
+      },
+      "group": "CTNB",
+      "description": "",
+      "dnp": false,
+      "uuid": "1dab04bc-1289-51e4-a6c1-31e4498298ab",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/f2c77e5f-9d8b-57fd-8492-1a37b0570c86"
+    },
+    "D802": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "A8",
+        "2": "NEG8"
+      },
+      "group": "CTNB",
+      "description": "",
+      "dnp": false,
+      "uuid": "50d5be2a-ab93-56c5-9693-7e8df1f1d832",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/f2c77e5f-9d8b-57fd-8492-1a37b0570c86"
+    },
+    "R812": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "POS8",
+        "2": "O80"
+      },
+      "group": "CTNB",
+      "description": "",
+      "dnp": false,
+      "uuid": "0c8767d1-ae7a-5b3e-984f-b42b8fd2473d",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/f2c77e5f-9d8b-57fd-8492-1a37b0570c86"
+    },
+    "J801": {
+      "kind": "JACK",
+      "value": "CTNB+",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "O80",
+        "TN": null,
+        "S": "GND"
+      },
+      "group": "CTNB",
+      "description": "",
+      "dnp": false,
+      "uuid": "34aca0c4-0335-5b40-9ef6-a295929c17d0",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/f2c77e5f-9d8b-57fd-8492-1a37b0570c86"
+    },
+    "R813": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "POS8",
+        "2": "L80"
+      },
+      "group": "CTNB",
+      "description": "",
+      "dnp": false,
+      "uuid": "4c7eaec1-5bcb-5a42-8aa3-279110c2d151",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/f2c77e5f-9d8b-57fd-8492-1a37b0570c86"
+    },
+    "D803": {
+      "kind": "LED3",
+      "value": "3mm RED",
+      "footprint": "LED_THT:LED_D3.0mm",
+      "lib": "Device:LED",
+      "pins": {
+        "1": "GND",
+        "2": "L80"
+      },
+      "group": "CTNB",
+      "description": "",
+      "dnp": false,
+      "uuid": "9384b5ee-3307-564c-86e5-f924ec8df1ed",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/f2c77e5f-9d8b-57fd-8492-1a37b0570c86"
+    },
+    "R814": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "NEG8",
+        "2": "O81"
+      },
+      "group": "CTNB",
+      "description": "",
+      "dnp": false,
+      "uuid": "45eee9b4-a513-593b-8a10-68820fad7adc",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/f2c77e5f-9d8b-57fd-8492-1a37b0570c86"
+    },
+    "J802": {
+      "kind": "JACK",
+      "value": "CTNB-",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "O81",
+        "TN": null,
+        "S": "GND"
+      },
+      "group": "CTNB",
+      "description": "",
+      "dnp": false,
+      "uuid": "3d3ce1bb-2275-5270-b8e1-2b551bb9dedb",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/f2c77e5f-9d8b-57fd-8492-1a37b0570c86"
+    },
+    "R815": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "NEG8",
+        "2": "L81"
+      },
+      "group": "CTNB",
+      "description": "",
+      "dnp": false,
+      "uuid": "ec901d6a-436b-5454-8289-af75d3f4a025",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/f2c77e5f-9d8b-57fd-8492-1a37b0570c86"
+    },
+    "D804": {
+      "kind": "LED3",
+      "value": "3mm RED",
+      "footprint": "LED_THT:LED_D3.0mm",
+      "lib": "Device:LED",
+      "pins": {
+        "1": "L81",
+        "2": "GND"
+      },
+      "group": "CTNB",
+      "description": "",
+      "dnp": false,
+      "uuid": "f26e577c-d3db-518c-86a0-03518d92a180",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/f2c77e5f-9d8b-57fd-8492-1a37b0570c86"
+    },
+    "J1": {
+      "kind": "POWER",
+      "value": "EURORACK 10",
+      "footprint": "Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical",
+      "lib": "Connector_Generic:Conn_02x05_Odd_Even",
+      "pins": {
+        "1": "RAW_N",
+        "2": "RAW_N",
+        "3": "GND",
+        "4": "GND",
+        "5": "GND",
+        "6": "GND",
+        "7": "GND",
+        "8": "GND",
+        "9": "RAW_P",
+        "10": "RAW_P"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "uuid": "0b028345-d5d3-5a8e-90c3-ba7c9043e79f",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/bd2560ff-5f87-54db-b18c-255141744874"
+    },
+    "D901": {
+      "kind": "SCHOTTKY",
+      "value": "SS14",
+      "footprint": "Diode_SMD:D_SMA",
+      "lib": "Device:D_Schottky",
+      "pins": {
+        "1": "+12V",
+        "2": "RAW_P"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "uuid": "c9a4814d-398b-5bd1-9bea-13e1820fb145",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/bd2560ff-5f87-54db-b18c-255141744874"
+    },
+    "D902": {
+      "kind": "SCHOTTKY",
+      "value": "SS14",
+      "footprint": "Diode_SMD:D_SMA",
+      "lib": "Device:D_Schottky",
+      "pins": {
+        "1": "RAW_N",
+        "2": "-12V"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "uuid": "35a97493-cc9f-57c2-ba14-b996e4644dc1",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/bd2560ff-5f87-54db-b18c-255141744874"
+    },
+    "C901": {
+      "kind": "C",
+      "value": "10u 50V",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "uuid": "9f0b23f2-bf61-5042-b41d-d6d62a59542d",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/bd2560ff-5f87-54db-b18c-255141744874"
+    },
+    "C902": {
+      "kind": "C",
+      "value": "10u 50V",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "-12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "uuid": "c3e8270d-df12-5e47-860d-7e85729a7786",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/bd2560ff-5f87-54db-b18c-255141744874"
+    },
+    "C911": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U1",
+      "uuid": "a47429b1-e9ac-5b62-a3df-cce4d70a7887",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/bd2560ff-5f87-54db-b18c-255141744874"
+    },
+    "C912": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "-12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U1",
+      "uuid": "5bf26094-86cf-54bc-a240-62921dcb12c3",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/bd2560ff-5f87-54db-b18c-255141744874"
+    },
+    "C913": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U2",
+      "uuid": "efaf3d11-47b2-50a5-8493-dd1b39342654",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/bd2560ff-5f87-54db-b18c-255141744874"
+    },
+    "C914": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "-12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U2",
+      "uuid": "ccd67b7c-49a0-5b41-af58-ae0004b0898a",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/bd2560ff-5f87-54db-b18c-255141744874"
+    },
+    "C915": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U3",
+      "uuid": "f8e630a8-04c0-570d-8aa2-9a6e4c4f2875",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/bd2560ff-5f87-54db-b18c-255141744874"
+    },
+    "C916": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "-12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U3",
+      "uuid": "403fe680-1b4e-55ea-993e-efe7667f098d",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/bd2560ff-5f87-54db-b18c-255141744874"
+    },
+    "C917": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U4",
+      "uuid": "28590f7d-05fd-55d2-ba91-4ea6723b1b4a",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/bd2560ff-5f87-54db-b18c-255141744874"
+    },
+    "C918": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "-12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U4",
+      "uuid": "cd7896b3-5c51-51bd-9112-c7d4b1e95575",
+      "path": "/28f1f8ae-8647-5f08-9198-f5cd1633666b/bd2560ff-5f87-54db-b18c-255141744874"
+    }
+  },
+  "sheet_count": 11
+}

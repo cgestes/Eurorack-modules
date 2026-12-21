@@ -1,0 +1,25 @@
+Reference,Type,Label,X mm,Y mm,Hole mm,PCB rotation degrees
+RV23,pot,GAIN,10.3,24,7.5,0
+RV25,pot,GAIN CV,10.3,44,7.5,0
+RV27,pot,FINE,30.3,24,7.5,0
+RV34,pot,DAMP,50.3,24,7.5,0
+RV36,pot,DAMP CV,50.3,44,7.5,0
+RV43,pot,RATE,30.3,44,7.5,0
+RV45,pot,RATE CV,30.3,64,7.5,0
+J10,jack,GAIN,10.3,78.5,6.4,90
+J11,jack,RATE,30.3,78.5,6.4,270
+J12,jack,DAMP,50.3,78.5,6.4,270
+D111,led,,8,91,5.2,0
+J101,jack,U,8,99,6.4,90
+J111,jack,-U,8,112,6.4,90
+D112,led,,22.6,91,5.2,0
+J102,jack,Z,22.6,99,6.4,90
+J112,jack,-Z,22.6,112,6.4,90
+D113,led,,38,91,5.2,0
+J103,jack,Y,38,99,6.4,270
+J113,jack,-Y,38,112,6.4,270
+D114,led,,52.6,91,5.2,0
+J104,jack,X,52.6,99,6.4,270
+J114,jack,-X,52.6,112,6.4,270
+SW1,switch,SHAPE,10.3,64,6.5,0
+SW2,switch,WILD,50.3,64,6.5,0

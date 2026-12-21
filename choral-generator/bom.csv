@@ -1,0 +1,44 @@
+References,Quantity,Value,Footprint,Fit A0,Notes
+"R104,R107,R111,R114,R120,R125,R126,R130,R133,R136,R137,R204,R207,R211,R214,R220,R225,R226,R230,R233,R236,R237,R304,R307,R311,R314,R320,R325,R326,R330,R333,R336,R337,R401,R402,R403",36,100k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"RV105,RV205,RV305",3,100k DC,Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical,YES,"Bourns 3296W vertical, rear access; pin 2 wiper. Adjustment required."
+"RV106,RV206,RV306",3,100k GAIN,Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical,YES,"Bourns 3296W vertical, rear access; pin 2 wiper. Adjustment required."
+"C105,C205,C305,C403,C911,C912,C913,C914,C915,C916,C917,C918,C919,C920,C921,C922,C923,C924,C925,C926,C927,C928,C929,C930,C931,C932,C933,C934,C935",29,100n,Capacitor_SMD:C_0805_2012Metric,YES,"Nonpolar MLCC; >=25 V (50 V where specified); C0G for pF/nF timing/filter parts, X7R for uF. Check effective capacitance under bias."
+"R110,R117,R127,R210,R217,R227,R310,R317,R327",9,10k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"RV104,RV204,RV304",3,10k BAL,Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical,YES,"Bourns 3296W vertical, rear access; pin 2 wiper. Adjustment required."
+"C106,C206,C306,C402",4,10u 25V,Capacitor_SMD:C_0805_2012Metric,YES,"Nonpolar MLCC; >=25 V (50 V where specified); C0G for pF/nF timing/filter parts, X7R for uF. Check effective capacitance under bias."
+"C401,C901,C902",3,10u 50V,Capacitor_SMD:C_0805_2012Metric,YES,"Nonpolar MLCC; >=25 V (50 V where specified); C0G for pF/nF timing/filter parts, X7R for uF. Check effective capacitance under bias."
+"R116,R216,R316",3,12k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"R102,R202,R302",3,150k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"R108,R109,R113,R121,R208,R209,R213,R221,R308,R309,R313,R321",12,15k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"R122,R222,R322",3,18k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"R103,R203,R303",3,1M,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"R124,R134,R224,R234,R324,R334,R405",7,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"R105,R106,R205,R206,R305,R306",6,1k8,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"C102,C202,C302",3,1n C0G,Capacitor_SMD:C_0805_2012Metric,YES,"Nonpolar MLCC; >=25 V (50 V where specified); C0G for pF/nF timing/filter parts, X7R for uF. Check effective capacitance under bias."
+"R150,R151,R152,R153,R154,R250,R251,R252,R253,R254,R350,R351,R352,R353,R354",15,22,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"R131,R132,R231,R232,R331,R332",6,220,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"R129,R135,R229,R235,R329,R335",6,22k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"R115,R215,R315",3,300k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"R112,R212,R312",3,30k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"R101,R201,R301",3,33k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"R118,R218,R318",3,3k3,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"R119,R128,R219,R228,R319,R328,R404",7,47k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"C101,C201,C301",3,47p C0G,Capacitor_SMD:C_0805_2012Metric,YES,"Nonpolar MLCC; >=25 V (50 V where specified); C0G for pF/nF timing/filter parts, X7R for uF. Check effective capacitance under bias."
+"R123,R223,R323",3,82k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for values >=10M."
+"RV101,RV102,RV103,RV201,RV202,RV203,RV301,RV302,RV303",9,B100k,Arcore:Alpha_RD901F_A1848,YES,"Alpha RD901F vertical 9 mm family, linear 100k, 6.35 mm shaft. B100k: Tayda A-1848. Verify B10k purchased variant against footprint."
+TP1,1,BAL1,TestPoint:TestPoint_Pad_D1.0mm,YES,Bare copper test pad; no component to buy.
+TP2,1,BAL2,TestPoint:TestPoint_Pad_D1.0mm,YES,Bare copper test pad; no component to buy.
+TP3,1,BAL3,TestPoint:TestPoint_Pad_D1.0mm,YES,Bare copper test pad; no component to buy.
+"Q101,Q201,Q301",3,BC847,Package_TO_SOT_SMD:SOT-23,YES,"BC847 (NPN) / BC857 (PNP), SOT-23: 1 B, 2 E, 3 C."
+"Q102,Q103,Q202,Q203,Q302,Q303",6,BC857,Package_TO_SOT_SMD:SOT-23,YES,"BC847 (NPN) / BC857 (PNP), SOT-23: 1 B, 2 E, 3 C."
+"U14,U24,U34",3,CD40106B,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,YES,Exact package in Footprint column; orient by pin 1.
+J1,1,EURORACK 10,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,YES,Keyed IDC 2x5 / 2.54 mm. Cable red stripe at pin 1: -12V.
+U90,1,L78L05_SO8,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,YES,L78L05 SO-8 pinout; not a 7805 TO-220 or a 78L05 SOT-89.
+"D101,D102,D103,D201,D202,D203,D301,D302,D303",9,LL4148,Diode_SMD:D_MiniMELF,YES,LL4148 MiniMELF; pad 1 cathode.
+"U13,U23,U33",3,LM13700,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm,YES,Exact package in Footprint column; orient by pin 1.
+"Q104,Q204,Q304",3,MMBFJ309LT1G,Package_TO_SOT_SMD:SOT-23,YES,"MMBFJ309LT1G SOT-23: 1 D, 2 S, 3 G; do not substitute a different pinout."
+"SW1,SW2,SW3",3,ON-OFF-ON,Arcore:Toggle_SPDT_4.7mm,YES,"Tayda A-5108 MTS-103; 4.7 mm pitch, M6 bushing; nominal 0.5 mm spacer."
+"J101,J102,J103,J104,J201,J202,J203,J204,J301,J302,J303,J304,J400",13,PJ301M-12,Arcore:Thonkiconn_PJ301M12,YES,Thonk PJ301M-12 exact drawing; nominal 1 mm spacer to match 10 mm pot seat height.
+"D901,D902",2,SS14,Diode_SMD:D_SMA,YES,"SS14 40 V / 1 A, SMA / DO-214AC, series reverse-polarity protection."
+"U11,U12,U21,U22,U31,U32,U71,U72",8,TL072,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,YES,Exact package in Footprint column; orient by pin 1.
+"U15,U25,U35",3,V3207D,Package_DIP:DIP-8_W7.62mm,YES,"Coolaudio V3207D DIP-8; socket on rear. Pin 1 GND, pin 5 +5V. Check alternate MN3207 datasheet before substitution."

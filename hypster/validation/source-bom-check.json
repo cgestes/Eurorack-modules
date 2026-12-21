@@ -1,0 +1,29 @@
+{
+  "source": "reference/build-and-bom.pdf",
+  "resistor_counts": {
+    "220k": 7,
+    "1M": 2,
+    "100k": 18,
+    "120k": 3,
+    "18k": 2,
+    "4k7": 2,
+    "270k": 3,
+    "560k": 1,
+    "68k": 2,
+    "2k": 1,
+    "82k": 6,
+    "220": 12,
+    "10k": 6,
+    "2k2": 4,
+    "33k": 2,
+    "180k": 2,
+    "330k": 2,
+    "1k": 16,
+    "39k": 1,
+    "47k": 2,
+    "470k": 1
+  },
+  "match_after_documented_changes": true,
+  "changes_documented_in": "circuit-review.md",
+  "circuit_function_bench_verified": false
+}

@@ -1,0 +1,4303 @@
+{
+  "slug": "choral-generator",
+  "name": "CHORAL GENERATOR",
+  "hp": 18,
+  "width": 91.3,
+  "height": 128.5,
+  "board": [
+    0.7,
+    7,
+    89.89999999999999,
+    113
+  ],
+  "credit": "Andrew Fitch / Nonlinearcircuits",
+  "controls": [
+    {
+      "ref": "RV101",
+      "kind": "pot",
+      "x": 13,
+      "y": 24,
+      "label": "DELAY",
+      "hole": 7.5
+    },
+    {
+      "ref": "RV102",
+      "kind": "pot",
+      "x": 35,
+      "y": 24,
+      "label": "CV",
+      "hole": 7.5
+    },
+    {
+      "ref": "J101",
+      "kind": "jack",
+      "x": 13,
+      "y": 88,
+      "label": "IN 1",
+      "hole": 6.4,
+      "output": false,
+      "rotation": 90
+    },
+    {
+      "ref": "J102",
+      "kind": "jack",
+      "x": 35,
+      "y": 88,
+      "label": "CV 1",
+      "hole": 6.4,
+      "output": false,
+      "rotation": 90
+    },
+    {
+      "ref": "J103",
+      "kind": "jack",
+      "x": 57,
+      "y": 88,
+      "label": "1V 1",
+      "hole": 6.4,
+      "output": false,
+      "rotation": 90
+    },
+    {
+      "ref": "J104",
+      "kind": "jack",
+      "x": 79,
+      "y": 88,
+      "label": "OUT 1",
+      "hole": 6.4,
+      "output": true,
+      "rotation": 90
+    },
+    {
+      "ref": "RV103",
+      "kind": "pot",
+      "x": 57,
+      "y": 24,
+      "label": "REGEN",
+      "hole": 7.5
+    },
+    {
+      "ref": "SW1",
+      "kind": "switch",
+      "x": 79,
+      "y": 24,
+      "label": "+ / -",
+      "hole": 6.5
+    },
+    {
+      "ref": "RV201",
+      "kind": "pot",
+      "x": 13,
+      "y": 44,
+      "label": "DELAY",
+      "hole": 7.5
+    },
+    {
+      "ref": "RV202",
+      "kind": "pot",
+      "x": 35,
+      "y": 44,
+      "label": "CV",
+      "hole": 7.5
+    },
+    {
+      "ref": "J201",
+      "kind": "jack",
+      "x": 13,
+      "y": 100,
+      "label": "IN 2",
+      "hole": 6.4,
+      "output": false,
+      "rotation": 90
+    },
+    {
+      "ref": "J202",
+      "kind": "jack",
+      "x": 35,
+      "y": 100,
+      "label": "CV 2",
+      "hole": 6.4,
+      "output": false,
+      "rotation": 90
+    },
+    {
+      "ref": "J203",
+      "kind": "jack",
+      "x": 57,
+      "y": 100,
+      "label": "1V 2",
+      "hole": 6.4,
+      "output": false,
+      "rotation": 90
+    },
+    {
+      "ref": "J204",
+      "kind": "jack",
+      "x": 79,
+      "y": 100,
+      "label": "OUT 2",
+      "hole": 6.4,
+      "output": true,
+      "rotation": 90
+    },
+    {
+      "ref": "RV203",
+      "kind": "pot",
+      "x": 57,
+      "y": 44,
+      "label": "REGEN",
+      "hole": 7.5
+    },
+    {
+      "ref": "SW2",
+      "kind": "switch",
+      "x": 79,
+      "y": 44,
+      "label": "+ / -",
+      "hole": 6.5
+    },
+    {
+      "ref": "RV301",
+      "kind": "pot",
+      "x": 13,
+      "y": 64,
+      "label": "DELAY",
+      "hole": 7.5
+    },
+    {
+      "ref": "RV302",
+      "kind": "pot",
+      "x": 35,
+      "y": 64,
+      "label": "CV",
+      "hole": 7.5
+    },
+    {
+      "ref": "J301",
+      "kind": "jack",
+      "x": 13,
+      "y": 112,
+      "label": "IN 3",
+      "hole": 6.4,
+      "output": false,
+      "rotation": 90
+    },
+    {
+      "ref": "J302",
+      "kind": "jack",
+      "x": 35,
+      "y": 112,
+      "label": "CV 3",
+      "hole": 6.4,
+      "output": false,
+      "rotation": 90
+    },
+    {
+      "ref": "J303",
+      "kind": "jack",
+      "x": 57,
+      "y": 112,
+      "label": "1V 3",
+      "hole": 6.4,
+      "output": false,
+      "rotation": 90
+    },
+    {
+      "ref": "J304",
+      "kind": "jack",
+      "x": 79,
+      "y": 112,
+      "label": "OUT 3",
+      "hole": 6.4,
+      "output": true,
+      "rotation": 90
+    },
+    {
+      "ref": "RV303",
+      "kind": "pot",
+      "x": 57,
+      "y": 64,
+      "label": "REGEN",
+      "hole": 7.5
+    },
+    {
+      "ref": "SW3",
+      "kind": "switch",
+      "x": 79,
+      "y": 64,
+      "label": "+ / -",
+      "hole": 6.5
+    },
+    {
+      "ref": "J400",
+      "kind": "jack",
+      "x": 79,
+      "y": 76,
+      "label": "OUT ALL",
+      "hole": 6.4,
+      "output": true,
+      "rotation": 90
+    }
+  ],
+  "groups": {
+    "Channel 1 clock": [
+      18,
+      25
+    ],
+    "Channel 1 delay": [
+      46,
+      25
+    ],
+    "Channel 1 filter": [
+      73,
+      25
+    ],
+    "Channel 2 clock": [
+      18,
+      56
+    ],
+    "Channel 2 delay": [
+      46,
+      56
+    ],
+    "Channel 2 filter": [
+      73,
+      56
+    ],
+    "Channel 3 clock": [
+      18,
+      87
+    ],
+    "Channel 3 delay": [
+      46,
+      87
+    ],
+    "Channel 3 filter": [
+      73,
+      87
+    ],
+    "Mix and 5V supply": [
+      63,
+      111
+    ]
+  },
+  "notes": [
+    "15k input feedback / 82k bias per corrected BOM.",
+    "Three regen switches, as panel and circuit drawing.",
+    "22R isolation at five parallel clock drivers/channel.",
+    "V3207: pin 1 GND, pin 5 +5V. Socket on rear.",
+    "Three trimmers/channel: BAL, DC and GAIN."
+  ],
+  "parts": {
+    "RV101": {
+      "kind": "POT",
+      "value": "B100k",
+      "footprint": "Arcore:Alpha_RD901F_A1848",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "-12V",
+        "2": "CH1_DELAY_W",
+        "3": "+12V"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "5acb2ee1-7ef8-5907-a39b-6870ec8b8d46",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "RV102": {
+      "kind": "POT",
+      "value": "B100k",
+      "footprint": "Arcore:Alpha_RD901F_A1848",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "GND",
+        "2": "CH1_CV_W",
+        "3": "CH1_CV"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "1ebf30b9-235c-518b-b234-37793a218ba1",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "J101": {
+      "kind": "JACK",
+      "value": "IN 1",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "CH1_IN",
+        "TN": "GND",
+        "S": "GND"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "6ad9356a-e954-5a72-a8eb-33a347930411",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "J102": {
+      "kind": "JACK",
+      "value": "CV 1",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "CH1_CV",
+        "TN": "GND",
+        "S": "GND"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "e4359d4f-4e9b-5e1b-b715-55c5ddc03e9f",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "J103": {
+      "kind": "JACK",
+      "value": "1V 1",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "CH1_VPO",
+        "TN": "GND",
+        "S": "GND"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "086fa71a-e612-55a0-8396-9fbb178b1f89",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "J104": {
+      "kind": "JACK",
+      "value": "OUT 1",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "CH1_OUT",
+        "TN": null,
+        "S": "GND"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "a30abbdf-30a8-507d-b6f8-88dbeec4a537",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "R101": {
+      "kind": "R",
+      "value": "33k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_CV_W",
+        "2": "CH1_CSUM"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "b1855243-576e-515b-874d-fea1a3bc2929",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "R102": {
+      "kind": "R",
+      "value": "150k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_DELAY_W",
+        "2": "CH1_CSUM"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "1bf755c9-a490-5824-bf1e-dfbc20f15af0",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "R103": {
+      "kind": "R",
+      "value": "1M",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "-12V",
+        "2": "CH1_CSUM"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "b62517f4-5d8b-5b11-aea2-9ca750996456",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "R104": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_VPO",
+        "2": "CH1_CSUM"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "a11da8f5-1f9a-5c38-9ac9-6dd52aab5c96",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "R105": {
+      "kind": "R",
+      "value": "1k8",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_CAMP",
+        "2": "CH1_CSUM"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "a4e4cb70-d473-50a6-9329-5add50d8df42",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "R106": {
+      "kind": "R",
+      "value": "1k8",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_CPLUS",
+        "2": "GND"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "fdd4a23c-cf05-5364-91c5-4a5e3c2ed3dd",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "R107": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_EXPO",
+        "2": "-12V"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "ad5cd896-c47e-53be-a3bc-146c9918c819",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "R108": {
+      "kind": "R",
+      "value": "15k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_VCUR",
+        "2": "CH1_VBIAS"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "714eb748-fbc0-5706-8939-6596c40735ab",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "R109": {
+      "kind": "R",
+      "value": "15k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_FCUR",
+        "2": "CH1_FBIAS"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "85965fb3-e502-55bc-aa60-8d0cd65ab644",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "R110": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_VMINUS",
+        "2": "GND"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "ed3fc934-622c-501f-98f9-294258273eae",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "R111": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_SQUARE",
+        "2": "CH1_VMINUS"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "545960e3-c925-59c9-a096-b1893538211c",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "R112": {
+      "kind": "R",
+      "value": "30k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_TANK",
+        "2": "CH1_TIMEC"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "2fbaaa9d-671e-5776-bc13-a0c7b295d10b",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "R113": {
+      "kind": "R",
+      "value": "15k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_FETS",
+        "2": "-12V"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "35873da7-a34f-5640-818b-c3a08214c35a",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "R114": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_FETS",
+        "2": "CH1_SP"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "b7219c7e-281e-5dac-ac87-695e2f666e40",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "R115": {
+      "kind": "R",
+      "value": "300k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_SQUARE",
+        "2": "CH1_SP"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "8c36b114-a3e8-57ac-9a3a-6c630c5824a6",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "R116": {
+      "kind": "R",
+      "value": "12k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_CLKD",
+        "2": "CH1_CLKIN"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "80435c25-e9e6-5ad7-9480-363f24d944e5",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "R117": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_CLKIN",
+        "2": "GND"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "c5f63b76-3353-51da-9e5c-137763dff70f",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "U11": {
+      "kind": "TL072",
+      "value": "TL072",
+      "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "lib": "Amplifier_Operational:TL072",
+      "pins": {
+        "3": "CH1_CPLUS",
+        "2": "CH1_CSUM",
+        "1": "CH1_CAMP",
+        "5": "CH1_SP",
+        "6": "GND",
+        "7": "CH1_SQUARE",
+        "4": "-12V",
+        "8": "+12V"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "4062699b-619c-50c1-8bf7-5c06720d19f4",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "Q101": {
+      "kind": "BJT",
+      "value": "BC847",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "lib": "Transistor_BJT:BC847",
+      "pins": {
+        "1": "CH1_CAMP",
+        "2": "CH1_EXPO",
+        "3": "+12V"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "3bfffeac-e318-507a-9c3a-6f1130a8fa70",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "Q102": {
+      "kind": "BJT",
+      "value": "BC857",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "lib": "Transistor_BJT:BC857",
+      "pins": {
+        "1": "CH1_EXPO",
+        "2": "GND",
+        "3": "CH1_VCUR"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "cbb35719-3888-5978-95a1-e42890dc51ad",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "Q103": {
+      "kind": "BJT",
+      "value": "BC857",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "lib": "Transistor_BJT:BC857",
+      "pins": {
+        "1": "CH1_EXPO",
+        "2": "GND",
+        "3": "CH1_FCUR"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "27395be3-1b51-567b-a365-5cd0b913a7ab",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "U13": {
+      "kind": "LM13700",
+      "value": "LM13700",
+      "footprint": "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
+      "lib": "Amplifier_Operational:LM13700",
+      "pins": {
+        "3": "GND",
+        "4": "CH1_VMINUS",
+        "5": "CH1_TANK",
+        "1": "CH1_VBIAS",
+        "2": null,
+        "14": "CH1_FPLUS",
+        "13": "CH1_FMINUS",
+        "12": "CH1_FINT",
+        "16": "CH1_FBIAS",
+        "15": null,
+        "6": "-12V",
+        "11": "+12V",
+        "7": "GND",
+        "8": null,
+        "10": "GND",
+        "9": null
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "39814c70-d163-5dbe-a13f-99d9611766f9",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "Q104": {
+      "kind": "JFET",
+      "value": "MMBFJ309LT1G",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "lib": "Device:Q_NJFET_DSG",
+      "pins": {
+        "1": "+12V",
+        "2": "CH1_FETS",
+        "3": "CH1_TANK"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "2b4e0be6-a6e5-597f-84c2-581e5aae4365",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "C101": {
+      "kind": "C",
+      "value": "47p C0G",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "CH1_TIMEC",
+        "2": "GND"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "c70d041e-4bd0-59d3-b671-7df90310bfbf",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "D101": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "CH1_CLKD",
+        "2": "CH1_SQUARE"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "a16ceaf2-6594-5e01-84f7-550b7898cbc7",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "U14": {
+      "kind": "CMOS",
+      "value": "CD40106B",
+      "footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+      "lib": "4xxx:40106",
+      "pins": {
+        "13": "CH1_CLKIN",
+        "12": "CH1_CLKBUF",
+        "5": "CH1_CLKBUF",
+        "6": "CH1_C2A",
+        "9": "CH1_CLKBUF",
+        "8": "CH1_C2B",
+        "11": "CH1_CLKBUF",
+        "10": "CH1_C2C",
+        "1": "CH1_CLK2",
+        "2": "CH1_C1A",
+        "3": "CH1_CLK2",
+        "4": "CH1_C1B",
+        "7": "GND",
+        "14": "+5V"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "a735fc6a-99e4-582a-9342-c03408f0a359",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1b4c41df-e4ec-51f8-a2af-e7221fbacd1d"
+    },
+    "R150": {
+      "kind": "R",
+      "value": "22",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_C1A",
+        "2": "CH1_CLK1"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "9382ff70-87ab-583a-a510-3f828ba9bf30",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/55d0b9a3-d768-574c-aa79-34e7ff3a9d71"
+    },
+    "R151": {
+      "kind": "R",
+      "value": "22",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_C1B",
+        "2": "CH1_CLK1"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "3af3a475-1eba-5b2a-9bab-2959751592a7",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/55d0b9a3-d768-574c-aa79-34e7ff3a9d71"
+    },
+    "R152": {
+      "kind": "R",
+      "value": "22",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_C2A",
+        "2": "CH1_CLK2"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "6819fbe9-5953-5976-9ffb-4729e1654991",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/55d0b9a3-d768-574c-aa79-34e7ff3a9d71"
+    },
+    "R153": {
+      "kind": "R",
+      "value": "22",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_C2B",
+        "2": "CH1_CLK2"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "685fa7e7-5c88-5678-b51a-67f371fe82ca",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/55d0b9a3-d768-574c-aa79-34e7ff3a9d71"
+    },
+    "R154": {
+      "kind": "R",
+      "value": "22",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_C2C",
+        "2": "CH1_CLK2"
+      },
+      "group": "Channel 1 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "b8a1973d-3e4f-50de-bee3-50a013662a61",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/55d0b9a3-d768-574c-aa79-34e7ff3a9d71"
+    },
+    "U15": {
+      "kind": "BBD",
+      "value": "V3207D",
+      "footprint": "Package_DIP:DIP-8_W7.62mm",
+      "lib": "Arcore:V3207",
+      "pins": {
+        "1": "GND",
+        "2": "CH1_CLK1",
+        "3": "CH1_SAMPLE",
+        "4": "CH1_VGG",
+        "5": "+5V",
+        "6": "CH1_CLK2",
+        "7": "CH1_BBD1",
+        "8": "CH1_BBD2"
+      },
+      "group": "Channel 1 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "fa2ac165-0d8e-5d80-bc71-55808e52045e",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/ac462010-76cf-55cc-91f0-0c6a1be1a7cc"
+    },
+    "R118": {
+      "kind": "R",
+      "value": "3k3",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "+5V",
+        "2": "CH1_VGG"
+      },
+      "group": "Channel 1 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "f1f8b455-3e25-53d1-8d81-7a3137c1679d",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/ac462010-76cf-55cc-91f0-0c6a1be1a7cc"
+    },
+    "R119": {
+      "kind": "R",
+      "value": "47k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_VGG",
+        "2": "GND"
+      },
+      "group": "Channel 1 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "7193de20-a1c8-54c2-9107-cff188f7d2a5",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/ac462010-76cf-55cc-91f0-0c6a1be1a7cc"
+    },
+    "R120": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_IN",
+        "2": "CH1_AINM"
+      },
+      "group": "Channel 1 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "e9cbd686-aa0f-5c5b-9855-06bc401a40fb",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/ac462010-76cf-55cc-91f0-0c6a1be1a7cc"
+    },
+    "R121": {
+      "kind": "R",
+      "value": "15k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_AINAMP",
+        "2": "CH1_AINM"
+      },
+      "group": "Channel 1 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "16dcaf85-20de-574c-a3d5-1cacd145913b",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/ac462010-76cf-55cc-91f0-0c6a1be1a7cc"
+    },
+    "R122": {
+      "kind": "R",
+      "value": "18k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_AINP",
+        "2": "GND"
+      },
+      "group": "Channel 1 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "1d45331d-7567-5460-b942-85841ea1da3a",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/ac462010-76cf-55cc-91f0-0c6a1be1a7cc"
+    },
+    "R123": {
+      "kind": "R",
+      "value": "82k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "-12V",
+        "2": "CH1_AINM"
+      },
+      "group": "Channel 1 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "45e05409-8cef-51f1-86d0-743c02ce1989",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/ac462010-76cf-55cc-91f0-0c6a1be1a7cc"
+    },
+    "R124": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_AINAMP",
+        "2": "CH1_SAMPLE"
+      },
+      "group": "Channel 1 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "e3e01407-47a1-5387-8c9f-a57f9767e8bf",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/ac462010-76cf-55cc-91f0-0c6a1be1a7cc"
+    },
+    "R125": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_BBD1",
+        "2": "GND"
+      },
+      "group": "Channel 1 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "2448bc53-e320-501c-833b-c300ba06c077",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/ac462010-76cf-55cc-91f0-0c6a1be1a7cc"
+    },
+    "R126": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_BBD2",
+        "2": "GND"
+      },
+      "group": "Channel 1 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "45f14aaf-3272-570f-ae76-f2889e65addb",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/ac462010-76cf-55cc-91f0-0c6a1be1a7cc"
+    },
+    "R127": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_BAL",
+        "2": "CH1_OUTSUM"
+      },
+      "group": "Channel 1 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "9af6e62d-f0ca-5e64-95b4-338b749f0ffb",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/ac462010-76cf-55cc-91f0-0c6a1be1a7cc"
+    },
+    "R128": {
+      "kind": "R",
+      "value": "47k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_DC_W",
+        "2": "CH1_OUTSUM"
+      },
+      "group": "Channel 1 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "9f932080-4311-552d-8980-509a88da0dc8",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/ac462010-76cf-55cc-91f0-0c6a1be1a7cc"
+    },
+    "R129": {
+      "kind": "R",
+      "value": "22k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_GAIN_END",
+        "2": "CH1_GAINAMP"
+      },
+      "group": "Channel 1 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "f58a9393-6596-5334-b639-9c347e4a44a2",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/ac462010-76cf-55cc-91f0-0c6a1be1a7cc"
+    },
+    "U12": {
+      "kind": "TL072",
+      "value": "TL072",
+      "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "lib": "Amplifier_Operational:TL072",
+      "pins": {
+        "3": "CH1_AINP",
+        "2": "CH1_AINM",
+        "1": "CH1_AINAMP",
+        "5": "GND",
+        "6": "CH1_OUTSUM",
+        "7": "CH1_GAINAMP",
+        "4": "-12V",
+        "8": "+12V"
+      },
+      "group": "Channel 1 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "0b27c140-a7d2-5891-a6a6-cc0ef5a87239",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/ac462010-76cf-55cc-91f0-0c6a1be1a7cc"
+    },
+    "D102": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "CH1_SAMPLE",
+        "2": "GND"
+      },
+      "group": "Channel 1 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "1bfdbc0a-b102-5628-b10c-f0787f47edd9",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/ac462010-76cf-55cc-91f0-0c6a1be1a7cc"
+    },
+    "D103": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "+5V",
+        "2": "CH1_SAMPLE"
+      },
+      "group": "Channel 1 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "d2970968-7131-501c-832c-8fb336e40d4c",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/ac462010-76cf-55cc-91f0-0c6a1be1a7cc"
+    },
+    "RV104": {
+      "kind": "TRIM",
+      "value": "10k BAL",
+      "footprint": "Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "CH1_BBD1",
+        "2": "CH1_BAL",
+        "3": "CH1_BBD2"
+      },
+      "group": "Channel 1 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "7962224a-1aba-54ac-901f-19b4f874cdb4",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/ac462010-76cf-55cc-91f0-0c6a1be1a7cc"
+    },
+    "RV105": {
+      "kind": "TRIM",
+      "value": "100k DC",
+      "footprint": "Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "-12V",
+        "2": "CH1_DC_W",
+        "3": "+12V"
+      },
+      "group": "Channel 1 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "6cc1da7f-0d62-573f-b207-2e4e67b8fd76",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/ac462010-76cf-55cc-91f0-0c6a1be1a7cc"
+    },
+    "RV106": {
+      "kind": "TRIM",
+      "value": "100k GAIN",
+      "footprint": "Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "CH1_OUTSUM",
+        "2": "CH1_OUTSUM",
+        "3": "CH1_GAIN_END"
+      },
+      "group": "Channel 1 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "71f5cc06-c7c4-59d3-8c08-c4321697690b",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/ac462010-76cf-55cc-91f0-0c6a1be1a7cc"
+    },
+    "TP1": {
+      "kind": "TP",
+      "value": "BAL1",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "lib": "Connector:TestPoint",
+      "pins": {
+        "1": "CH1_BAL"
+      },
+      "group": "Channel 1 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "ebd2f28f-66fe-599a-b732-699efa8c42ae",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/ac462010-76cf-55cc-91f0-0c6a1be1a7cc"
+    },
+    "C105": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+5V",
+        "2": "GND"
+      },
+      "group": "Channel 1 delay",
+      "description": "",
+      "dnp": false,
+      "near": "U15",
+      "uuid": "3712819d-0e5a-5f5a-a222-bea939254cf9",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/ac462010-76cf-55cc-91f0-0c6a1be1a7cc"
+    },
+    "C106": {
+      "kind": "C",
+      "value": "10u 25V",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+5V",
+        "2": "GND"
+      },
+      "group": "Channel 1 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "51a9c831-a39c-50a5-8c68-e957e7c44102",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/ac462010-76cf-55cc-91f0-0c6a1be1a7cc"
+    },
+    "R130": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_GAINAMP",
+        "2": "CH1_FMINUS"
+      },
+      "group": "Channel 1 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "76f43350-1806-50b4-88f9-d6f244112d34",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/8468de39-f92a-57d7-a780-9347aad10c60"
+    },
+    "R131": {
+      "kind": "R",
+      "value": "220",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_FMINUS",
+        "2": "GND"
+      },
+      "group": "Channel 1 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "0d23d77a-45a8-5599-9f43-fe87e27ad96c",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/8468de39-f92a-57d7-a780-9347aad10c60"
+    },
+    "R132": {
+      "kind": "R",
+      "value": "220",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_FPLUS",
+        "2": "GND"
+      },
+      "group": "Channel 1 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "7339b257-6111-5bc3-8a8b-96f22b0e563c",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/8468de39-f92a-57d7-a780-9347aad10c60"
+    },
+    "R133": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_RAW",
+        "2": "CH1_FPLUS"
+      },
+      "group": "Channel 1 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "426fd1ee-0df8-583c-ace1-76aac27df880",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/8468de39-f92a-57d7-a780-9347aad10c60"
+    },
+    "R134": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_RAW",
+        "2": "CH1_OUT"
+      },
+      "group": "Channel 1 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "b3e067c6-5d12-5f12-b448-aa9f578e6473",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/8468de39-f92a-57d7-a780-9347aad10c60"
+    },
+    "R135": {
+      "kind": "R",
+      "value": "22k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_REGEN_W",
+        "2": "CH1_REGEN_COM"
+      },
+      "group": "Channel 1 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "ec66f48a-209f-5a7f-a653-c77913c53802",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/8468de39-f92a-57d7-a780-9347aad10c60"
+    },
+    "R136": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_REGEN_POS",
+        "2": "CH1_AINM"
+      },
+      "group": "Channel 1 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "79c4f6d0-e16b-5509-8d48-93fce69261f8",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/8468de39-f92a-57d7-a780-9347aad10c60"
+    },
+    "R137": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_REGEN_NEG",
+        "2": "CH1_AINP"
+      },
+      "group": "Channel 1 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "163d1335-c32a-507c-bd1d-b80adc272cfd",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/8468de39-f92a-57d7-a780-9347aad10c60"
+    },
+    "U71": {
+      "kind": "TL072",
+      "value": "TL072",
+      "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "lib": "Amplifier_Operational:TL072",
+      "pins": {
+        "3": "GND",
+        "2": "CH1_FINT",
+        "1": "CH1_RAW",
+        "5": "GND",
+        "6": "CH2_FINT",
+        "7": "CH2_RAW",
+        "4": "-12V",
+        "8": "+12V"
+      },
+      "group": "Channel 1 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "b6cc4ddf-89a9-595d-8779-512464c32a57",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/8468de39-f92a-57d7-a780-9347aad10c60"
+    },
+    "C102": {
+      "kind": "C",
+      "value": "1n C0G",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "CH1_FINT",
+        "2": "CH1_RAW"
+      },
+      "group": "Channel 1 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "f7cd2a6c-5506-5ebd-a239-bef41bf99859",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/8468de39-f92a-57d7-a780-9347aad10c60"
+    },
+    "RV103": {
+      "kind": "POT",
+      "value": "B100k",
+      "footprint": "Arcore:Alpha_RD901F_A1848",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "GND",
+        "2": "CH1_REGEN_W",
+        "3": "CH1_RAW"
+      },
+      "group": "Channel 1 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "8a4cdf2f-0a37-5b7c-ac32-ac580090bd51",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/8468de39-f92a-57d7-a780-9347aad10c60"
+    },
+    "SW1": {
+      "kind": "SWITCH",
+      "value": "ON-OFF-ON",
+      "footprint": "Arcore:Toggle_SPDT_4.7mm",
+      "lib": "Switch:SW_SPDT",
+      "pins": {
+        "1": "CH1_REGEN_POS",
+        "2": "CH1_REGEN_COM",
+        "3": "CH1_REGEN_NEG"
+      },
+      "group": "Channel 1 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "8ae14f54-629e-56b7-917b-b2398591edba",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/8468de39-f92a-57d7-a780-9347aad10c60"
+    },
+    "RV201": {
+      "kind": "POT",
+      "value": "B100k",
+      "footprint": "Arcore:Alpha_RD901F_A1848",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "-12V",
+        "2": "CH2_DELAY_W",
+        "3": "+12V"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "b0c28730-7853-5c48-8d84-47135d8855ef",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "RV202": {
+      "kind": "POT",
+      "value": "B100k",
+      "footprint": "Arcore:Alpha_RD901F_A1848",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "GND",
+        "2": "CH2_CV_W",
+        "3": "CH2_CV"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "99bd9211-4058-59ed-b6e5-474be46af3e4",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "J201": {
+      "kind": "JACK",
+      "value": "IN 2",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "CH2_IN",
+        "TN": "CH1_IN",
+        "S": "GND"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "03cdac12-2ac1-59af-9567-4022116f44f0",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "J202": {
+      "kind": "JACK",
+      "value": "CV 2",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "CH2_CV",
+        "TN": "CH1_CV",
+        "S": "GND"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "e5168859-0b93-5249-b979-d7beedf26b02",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "J203": {
+      "kind": "JACK",
+      "value": "1V 2",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "CH2_VPO",
+        "TN": "GND",
+        "S": "GND"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "9e22e6cd-c9b6-5264-b7e4-36bf1977b415",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "J204": {
+      "kind": "JACK",
+      "value": "OUT 2",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "CH2_OUT",
+        "TN": null,
+        "S": "GND"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "a86ff851-2bf6-55f3-92e3-9743735e2cc1",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "R201": {
+      "kind": "R",
+      "value": "33k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_CV_W",
+        "2": "CH2_CSUM"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "b75206cb-d2ff-5ece-8687-6a88b1821148",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "R202": {
+      "kind": "R",
+      "value": "150k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_DELAY_W",
+        "2": "CH2_CSUM"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "bb56dbbe-3263-5411-beec-810dfd36d210",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "R203": {
+      "kind": "R",
+      "value": "1M",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "-12V",
+        "2": "CH2_CSUM"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "68b4d2b8-78cb-5617-875a-bb552977ae1e",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "R204": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_VPO",
+        "2": "CH2_CSUM"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "d933accc-7f15-5957-875a-c4463ed0df01",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "R205": {
+      "kind": "R",
+      "value": "1k8",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_CAMP",
+        "2": "CH2_CSUM"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "81f1b0e0-eedc-5099-9d48-73efe9279b7e",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "R206": {
+      "kind": "R",
+      "value": "1k8",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_CPLUS",
+        "2": "GND"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "dd972a08-00b1-53fc-af31-5be17707e522",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "R207": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_EXPO",
+        "2": "-12V"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "9550a163-5eb2-527a-aff6-a10c45045cc6",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "R208": {
+      "kind": "R",
+      "value": "15k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_VCUR",
+        "2": "CH2_VBIAS"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "3f693054-7c9e-5dbf-a978-13c4c905c9b9",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "R209": {
+      "kind": "R",
+      "value": "15k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_FCUR",
+        "2": "CH2_FBIAS"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "cfe3b100-94ed-58e2-afad-deefda4aa87b",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "R210": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_VMINUS",
+        "2": "GND"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "6f5310c6-6064-5ced-9953-4d5b656ddfbb",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "R211": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_SQUARE",
+        "2": "CH2_VMINUS"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "2436f084-c2ad-59c4-92bc-de1bad8aafac",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "R212": {
+      "kind": "R",
+      "value": "30k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_TANK",
+        "2": "CH2_TIMEC"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "2423266c-d191-5ead-8710-3d71c566f014",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "R213": {
+      "kind": "R",
+      "value": "15k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_FETS",
+        "2": "-12V"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "035be07e-a3ac-5841-a589-7c2aabe910bc",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "R214": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_FETS",
+        "2": "CH2_SP"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "b0a5f4aa-5d40-5cd8-ae23-7dee0547e91f",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "R215": {
+      "kind": "R",
+      "value": "300k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_SQUARE",
+        "2": "CH2_SP"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "72facedf-e725-5a68-8174-a08c3f26ca4d",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "R216": {
+      "kind": "R",
+      "value": "12k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_CLKD",
+        "2": "CH2_CLKIN"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "859cdc53-aeee-58b0-a1ee-0f292d96b23f",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "R217": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_CLKIN",
+        "2": "GND"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "ce1e4d7f-f16a-5b7f-ad8a-094e2bfdf65e",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "U21": {
+      "kind": "TL072",
+      "value": "TL072",
+      "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "lib": "Amplifier_Operational:TL072",
+      "pins": {
+        "3": "CH2_CPLUS",
+        "2": "CH2_CSUM",
+        "1": "CH2_CAMP",
+        "5": "CH2_SP",
+        "6": "GND",
+        "7": "CH2_SQUARE",
+        "4": "-12V",
+        "8": "+12V"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "7214b539-6fcf-5d31-82c4-dff547611f99",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "Q201": {
+      "kind": "BJT",
+      "value": "BC847",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "lib": "Transistor_BJT:BC847",
+      "pins": {
+        "1": "CH2_CAMP",
+        "2": "CH2_EXPO",
+        "3": "+12V"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "bdb1188b-cae1-5bcb-9049-9a903d4a944f",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "Q202": {
+      "kind": "BJT",
+      "value": "BC857",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "lib": "Transistor_BJT:BC857",
+      "pins": {
+        "1": "CH2_EXPO",
+        "2": "GND",
+        "3": "CH2_VCUR"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "69f2b4dd-2a5c-5832-bf6d-86ca50671f72",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "Q203": {
+      "kind": "BJT",
+      "value": "BC857",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "lib": "Transistor_BJT:BC857",
+      "pins": {
+        "1": "CH2_EXPO",
+        "2": "GND",
+        "3": "CH2_FCUR"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "b0ee5cd3-afed-513c-a244-d1ec7c4c40e8",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "U23": {
+      "kind": "LM13700",
+      "value": "LM13700",
+      "footprint": "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
+      "lib": "Amplifier_Operational:LM13700",
+      "pins": {
+        "3": "GND",
+        "4": "CH2_VMINUS",
+        "5": "CH2_TANK",
+        "1": "CH2_VBIAS",
+        "2": null,
+        "14": "CH2_FPLUS",
+        "13": "CH2_FMINUS",
+        "12": "CH2_FINT",
+        "16": "CH2_FBIAS",
+        "15": null,
+        "6": "-12V",
+        "11": "+12V",
+        "7": "GND",
+        "8": null,
+        "10": "GND",
+        "9": null
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "4b24d3e4-1396-5836-b794-9eb3a71ea18d",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "Q204": {
+      "kind": "JFET",
+      "value": "MMBFJ309LT1G",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "lib": "Device:Q_NJFET_DSG",
+      "pins": {
+        "1": "+12V",
+        "2": "CH2_FETS",
+        "3": "CH2_TANK"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "48cd491e-92b0-54ae-bdcc-d3a7b354018a",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "C201": {
+      "kind": "C",
+      "value": "47p C0G",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "CH2_TIMEC",
+        "2": "GND"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "5ad3e1b3-6b10-53cf-8854-9854f457c28b",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "D201": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "CH2_CLKD",
+        "2": "CH2_SQUARE"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "5d8c4293-5652-5a07-ba86-f2b776f32c6c",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "U24": {
+      "kind": "CMOS",
+      "value": "CD40106B",
+      "footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+      "lib": "4xxx:40106",
+      "pins": {
+        "13": "CH2_CLKIN",
+        "12": "CH2_CLKBUF",
+        "5": "CH2_CLKBUF",
+        "6": "CH2_C2A",
+        "9": "CH2_CLKBUF",
+        "8": "CH2_C2B",
+        "11": "CH2_CLKBUF",
+        "10": "CH2_C2C",
+        "1": "CH2_CLK2",
+        "2": "CH2_C1A",
+        "3": "CH2_CLK2",
+        "4": "CH2_C1B",
+        "7": "GND",
+        "14": "+5V"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "79f9c731-acbc-52f4-9864-7e532db7a525",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/bff45979-bd7c-508b-8226-0515bbfcfe51"
+    },
+    "R250": {
+      "kind": "R",
+      "value": "22",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_C1A",
+        "2": "CH2_CLK1"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "4eaf02f7-de9b-5de8-bacb-e1010a37205f",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/b0aeaf76-5daa-5a14-86fb-224d278794c0"
+    },
+    "R251": {
+      "kind": "R",
+      "value": "22",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_C1B",
+        "2": "CH2_CLK1"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "dd1174b4-92df-5485-88fc-574a73880ece",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/b0aeaf76-5daa-5a14-86fb-224d278794c0"
+    },
+    "R252": {
+      "kind": "R",
+      "value": "22",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_C2A",
+        "2": "CH2_CLK2"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "c25ec48c-a1cd-51e1-ace4-df2d9f804fb0",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/b0aeaf76-5daa-5a14-86fb-224d278794c0"
+    },
+    "R253": {
+      "kind": "R",
+      "value": "22",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_C2B",
+        "2": "CH2_CLK2"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "14e092cd-b05c-50d3-bc62-a95878065fec",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/b0aeaf76-5daa-5a14-86fb-224d278794c0"
+    },
+    "R254": {
+      "kind": "R",
+      "value": "22",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_C2C",
+        "2": "CH2_CLK2"
+      },
+      "group": "Channel 2 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "b5017f1a-0101-5ee5-9149-eb0ac2282463",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/b0aeaf76-5daa-5a14-86fb-224d278794c0"
+    },
+    "U25": {
+      "kind": "BBD",
+      "value": "V3207D",
+      "footprint": "Package_DIP:DIP-8_W7.62mm",
+      "lib": "Arcore:V3207",
+      "pins": {
+        "1": "GND",
+        "2": "CH2_CLK1",
+        "3": "CH2_SAMPLE",
+        "4": "CH2_VGG",
+        "5": "+5V",
+        "6": "CH2_CLK2",
+        "7": "CH2_BBD1",
+        "8": "CH2_BBD2"
+      },
+      "group": "Channel 2 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "6e8a66dc-5838-5b78-947d-068e56e13ec2",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1fc3fe66-e711-53f5-9142-3cb7361a329a"
+    },
+    "R218": {
+      "kind": "R",
+      "value": "3k3",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "+5V",
+        "2": "CH2_VGG"
+      },
+      "group": "Channel 2 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "c42b36ca-e91e-52a1-97f7-19eeb770b7fc",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1fc3fe66-e711-53f5-9142-3cb7361a329a"
+    },
+    "R219": {
+      "kind": "R",
+      "value": "47k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_VGG",
+        "2": "GND"
+      },
+      "group": "Channel 2 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "5613bef9-4aa8-5cd4-9d29-07135d2379e6",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1fc3fe66-e711-53f5-9142-3cb7361a329a"
+    },
+    "R220": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_IN",
+        "2": "CH2_AINM"
+      },
+      "group": "Channel 2 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "22ad656d-95a8-5b8a-a862-347f4f72f3d4",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1fc3fe66-e711-53f5-9142-3cb7361a329a"
+    },
+    "R221": {
+      "kind": "R",
+      "value": "15k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_AINAMP",
+        "2": "CH2_AINM"
+      },
+      "group": "Channel 2 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "4c237049-b282-5557-b8b7-954ac2559d82",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1fc3fe66-e711-53f5-9142-3cb7361a329a"
+    },
+    "R222": {
+      "kind": "R",
+      "value": "18k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_AINP",
+        "2": "GND"
+      },
+      "group": "Channel 2 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "11af7dea-05a1-56ca-ac74-eb18cff8e8d0",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1fc3fe66-e711-53f5-9142-3cb7361a329a"
+    },
+    "R223": {
+      "kind": "R",
+      "value": "82k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "-12V",
+        "2": "CH2_AINM"
+      },
+      "group": "Channel 2 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "49b7201f-6a64-553b-ab2a-92373ea123d7",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1fc3fe66-e711-53f5-9142-3cb7361a329a"
+    },
+    "R224": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_AINAMP",
+        "2": "CH2_SAMPLE"
+      },
+      "group": "Channel 2 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "7bf230aa-c6d5-5b34-a171-cf40c3a28d08",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1fc3fe66-e711-53f5-9142-3cb7361a329a"
+    },
+    "R225": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_BBD1",
+        "2": "GND"
+      },
+      "group": "Channel 2 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "164a53d1-2e79-504d-80b6-26ad58c60a9d",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1fc3fe66-e711-53f5-9142-3cb7361a329a"
+    },
+    "R226": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_BBD2",
+        "2": "GND"
+      },
+      "group": "Channel 2 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "506b877c-2eae-59b1-9d64-068376822e63",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1fc3fe66-e711-53f5-9142-3cb7361a329a"
+    },
+    "R227": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_BAL",
+        "2": "CH2_OUTSUM"
+      },
+      "group": "Channel 2 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "ae357a1c-a8b9-5b44-a33f-980ae06c48c6",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1fc3fe66-e711-53f5-9142-3cb7361a329a"
+    },
+    "R228": {
+      "kind": "R",
+      "value": "47k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_DC_W",
+        "2": "CH2_OUTSUM"
+      },
+      "group": "Channel 2 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "37db6e1f-4a89-5c9c-af15-49eb207ead81",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1fc3fe66-e711-53f5-9142-3cb7361a329a"
+    },
+    "R229": {
+      "kind": "R",
+      "value": "22k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_GAIN_END",
+        "2": "CH2_GAINAMP"
+      },
+      "group": "Channel 2 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "56a8dfe0-6af9-5d81-805f-f272425f4ad8",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1fc3fe66-e711-53f5-9142-3cb7361a329a"
+    },
+    "U22": {
+      "kind": "TL072",
+      "value": "TL072",
+      "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "lib": "Amplifier_Operational:TL072",
+      "pins": {
+        "3": "CH2_AINP",
+        "2": "CH2_AINM",
+        "1": "CH2_AINAMP",
+        "5": "GND",
+        "6": "CH2_OUTSUM",
+        "7": "CH2_GAINAMP",
+        "4": "-12V",
+        "8": "+12V"
+      },
+      "group": "Channel 2 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "620efb79-4201-5e4f-a807-f2c766921d2a",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1fc3fe66-e711-53f5-9142-3cb7361a329a"
+    },
+    "D202": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "CH2_SAMPLE",
+        "2": "GND"
+      },
+      "group": "Channel 2 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "a6f3b412-be8f-5341-8956-b03b6716de46",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1fc3fe66-e711-53f5-9142-3cb7361a329a"
+    },
+    "D203": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "+5V",
+        "2": "CH2_SAMPLE"
+      },
+      "group": "Channel 2 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "29191238-3d74-5576-b57b-f5a6be28794d",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1fc3fe66-e711-53f5-9142-3cb7361a329a"
+    },
+    "RV204": {
+      "kind": "TRIM",
+      "value": "10k BAL",
+      "footprint": "Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "CH2_BBD1",
+        "2": "CH2_BAL",
+        "3": "CH2_BBD2"
+      },
+      "group": "Channel 2 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "2a808b09-2f0b-5f8d-981d-ff890e04d43c",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1fc3fe66-e711-53f5-9142-3cb7361a329a"
+    },
+    "RV205": {
+      "kind": "TRIM",
+      "value": "100k DC",
+      "footprint": "Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "-12V",
+        "2": "CH2_DC_W",
+        "3": "+12V"
+      },
+      "group": "Channel 2 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "192be45a-b3bd-55e1-96c3-4871e1b2e4e5",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1fc3fe66-e711-53f5-9142-3cb7361a329a"
+    },
+    "RV206": {
+      "kind": "TRIM",
+      "value": "100k GAIN",
+      "footprint": "Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "CH2_OUTSUM",
+        "2": "CH2_OUTSUM",
+        "3": "CH2_GAIN_END"
+      },
+      "group": "Channel 2 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "363517d5-9ef0-5d85-b2ec-3619cc7f4134",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1fc3fe66-e711-53f5-9142-3cb7361a329a"
+    },
+    "TP2": {
+      "kind": "TP",
+      "value": "BAL2",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "lib": "Connector:TestPoint",
+      "pins": {
+        "1": "CH2_BAL"
+      },
+      "group": "Channel 2 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "249d5e7e-2027-5270-bb18-8aa30cb68116",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1fc3fe66-e711-53f5-9142-3cb7361a329a"
+    },
+    "C205": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+5V",
+        "2": "GND"
+      },
+      "group": "Channel 2 delay",
+      "description": "",
+      "dnp": false,
+      "near": "U25",
+      "uuid": "afee5475-74f3-5669-8ea6-611bef7435a9",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1fc3fe66-e711-53f5-9142-3cb7361a329a"
+    },
+    "C206": {
+      "kind": "C",
+      "value": "10u 25V",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+5V",
+        "2": "GND"
+      },
+      "group": "Channel 2 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "b20cec90-577e-5f2f-bea2-2e6fd46b7730",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/1fc3fe66-e711-53f5-9142-3cb7361a329a"
+    },
+    "R230": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_GAINAMP",
+        "2": "CH2_FMINUS"
+      },
+      "group": "Channel 2 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "6710dc53-8e1a-542d-87ea-60ef55fc418f",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/07d8d31c-c1bf-58d9-896c-d10fecc495e0"
+    },
+    "R231": {
+      "kind": "R",
+      "value": "220",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_FMINUS",
+        "2": "GND"
+      },
+      "group": "Channel 2 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "9a7f9872-ac32-5975-bc50-43715714b7e3",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/07d8d31c-c1bf-58d9-896c-d10fecc495e0"
+    },
+    "R232": {
+      "kind": "R",
+      "value": "220",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_FPLUS",
+        "2": "GND"
+      },
+      "group": "Channel 2 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "310b5fe7-2bf6-5840-a3c2-a754d622e229",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/07d8d31c-c1bf-58d9-896c-d10fecc495e0"
+    },
+    "R233": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_RAW",
+        "2": "CH2_FPLUS"
+      },
+      "group": "Channel 2 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "e6fb7196-bf2e-53c4-933b-273d1fd976b0",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/07d8d31c-c1bf-58d9-896c-d10fecc495e0"
+    },
+    "R234": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_RAW",
+        "2": "CH2_OUT"
+      },
+      "group": "Channel 2 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "9f46e3db-653a-5d02-baa4-15ba6fa43f50",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/07d8d31c-c1bf-58d9-896c-d10fecc495e0"
+    },
+    "R235": {
+      "kind": "R",
+      "value": "22k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_REGEN_W",
+        "2": "CH2_REGEN_COM"
+      },
+      "group": "Channel 2 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "2daeae14-dd84-513b-9f5a-dd87fe6e188a",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/07d8d31c-c1bf-58d9-896c-d10fecc495e0"
+    },
+    "R236": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_REGEN_POS",
+        "2": "CH2_AINM"
+      },
+      "group": "Channel 2 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "999c9b24-90f7-57ee-9c06-6763315a38ae",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/07d8d31c-c1bf-58d9-896c-d10fecc495e0"
+    },
+    "R237": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_REGEN_NEG",
+        "2": "CH2_AINP"
+      },
+      "group": "Channel 2 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "70544ba8-5877-57f9-bfcf-62bba913a1cb",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/07d8d31c-c1bf-58d9-896c-d10fecc495e0"
+    },
+    "C202": {
+      "kind": "C",
+      "value": "1n C0G",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "CH2_FINT",
+        "2": "CH2_RAW"
+      },
+      "group": "Channel 2 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "579cb748-14b2-5f8c-90d7-26a027d693dc",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/07d8d31c-c1bf-58d9-896c-d10fecc495e0"
+    },
+    "RV203": {
+      "kind": "POT",
+      "value": "B100k",
+      "footprint": "Arcore:Alpha_RD901F_A1848",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "GND",
+        "2": "CH2_REGEN_W",
+        "3": "CH2_RAW"
+      },
+      "group": "Channel 2 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "766861a8-9e4a-592e-a956-e202ecbbe243",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/07d8d31c-c1bf-58d9-896c-d10fecc495e0"
+    },
+    "SW2": {
+      "kind": "SWITCH",
+      "value": "ON-OFF-ON",
+      "footprint": "Arcore:Toggle_SPDT_4.7mm",
+      "lib": "Switch:SW_SPDT",
+      "pins": {
+        "1": "CH2_REGEN_POS",
+        "2": "CH2_REGEN_COM",
+        "3": "CH2_REGEN_NEG"
+      },
+      "group": "Channel 2 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "c9acf710-7a7b-533c-ac91-0750ce457b48",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/07d8d31c-c1bf-58d9-896c-d10fecc495e0"
+    },
+    "RV301": {
+      "kind": "POT",
+      "value": "B100k",
+      "footprint": "Arcore:Alpha_RD901F_A1848",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "-12V",
+        "2": "CH3_DELAY_W",
+        "3": "+12V"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "82bb9de6-61d6-5b16-9d1a-2b657f15377b",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "RV302": {
+      "kind": "POT",
+      "value": "B100k",
+      "footprint": "Arcore:Alpha_RD901F_A1848",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "GND",
+        "2": "CH3_CV_W",
+        "3": "CH3_CV"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "7e5aa406-0cab-5cc7-9a94-1827ee1b8e5a",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "J301": {
+      "kind": "JACK",
+      "value": "IN 3",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "CH3_IN",
+        "TN": "CH2_IN",
+        "S": "GND"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "6a0b0079-1938-5bda-ba60-f640fbdda54d",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "J302": {
+      "kind": "JACK",
+      "value": "CV 3",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "CH3_CV",
+        "TN": "CH2_CV",
+        "S": "GND"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "3e548d3d-aadf-5981-98f3-b0cb10937844",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "J303": {
+      "kind": "JACK",
+      "value": "1V 3",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "CH3_VPO",
+        "TN": "GND",
+        "S": "GND"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "cefc13e7-9b55-5343-8b43-123593d4add8",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "J304": {
+      "kind": "JACK",
+      "value": "OUT 3",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "CH3_OUT",
+        "TN": null,
+        "S": "GND"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "a5076b95-60f6-55de-93ba-cf9d0b14f173",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "R301": {
+      "kind": "R",
+      "value": "33k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_CV_W",
+        "2": "CH3_CSUM"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "83ba5ee5-4c32-559f-af84-ecaab196f7a3",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "R302": {
+      "kind": "R",
+      "value": "150k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_DELAY_W",
+        "2": "CH3_CSUM"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "f01809b0-4d0a-584c-bfde-72bcea8c9570",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "R303": {
+      "kind": "R",
+      "value": "1M",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "-12V",
+        "2": "CH3_CSUM"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "d92b9d13-3d44-5c7f-8e4c-3ddae6a326b1",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "R304": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_VPO",
+        "2": "CH3_CSUM"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "c908da8f-48ca-55b3-85ca-c0a9825d1acb",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "R305": {
+      "kind": "R",
+      "value": "1k8",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_CAMP",
+        "2": "CH3_CSUM"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "456b5837-5f27-5200-9f92-b01defdecab5",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "R306": {
+      "kind": "R",
+      "value": "1k8",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_CPLUS",
+        "2": "GND"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "519ed48d-f3f6-5a0d-b3f9-6cd05ba3a74a",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "R307": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_EXPO",
+        "2": "-12V"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "447126fc-9787-5676-b5b6-58756c994cc7",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "R308": {
+      "kind": "R",
+      "value": "15k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_VCUR",
+        "2": "CH3_VBIAS"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "95dd62df-5ff1-54d2-a432-3133f7c67d5b",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "R309": {
+      "kind": "R",
+      "value": "15k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_FCUR",
+        "2": "CH3_FBIAS"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "f7e29dcc-16b9-55da-96ee-9f831f77bc48",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "R310": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_VMINUS",
+        "2": "GND"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "71aa28f6-01b6-5297-a87b-7db119a8b0fe",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "R311": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_SQUARE",
+        "2": "CH3_VMINUS"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "9749d848-8c70-59e7-97e5-9e2c6c164b6c",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "R312": {
+      "kind": "R",
+      "value": "30k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_TANK",
+        "2": "CH3_TIMEC"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "f786f65b-428a-542e-ba09-c84dfefaadcb",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "R313": {
+      "kind": "R",
+      "value": "15k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_FETS",
+        "2": "-12V"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "2e2886af-2bd8-5f18-a2c8-84a929bfd66e",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "R314": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_FETS",
+        "2": "CH3_SP"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "c9d4cf09-e4f3-5d0c-b901-4e0ca0d9e4c7",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "R315": {
+      "kind": "R",
+      "value": "300k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_SQUARE",
+        "2": "CH3_SP"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "95fa119d-df1c-5fbb-8a5d-96cbbc17ff70",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "R316": {
+      "kind": "R",
+      "value": "12k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_CLKD",
+        "2": "CH3_CLKIN"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "b116ffcc-76d2-540f-bd13-87b9cdff423a",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "R317": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_CLKIN",
+        "2": "GND"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "103ff954-f6be-503a-b30e-e45abb251c0d",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "U31": {
+      "kind": "TL072",
+      "value": "TL072",
+      "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "lib": "Amplifier_Operational:TL072",
+      "pins": {
+        "3": "CH3_CPLUS",
+        "2": "CH3_CSUM",
+        "1": "CH3_CAMP",
+        "5": "CH3_SP",
+        "6": "GND",
+        "7": "CH3_SQUARE",
+        "4": "-12V",
+        "8": "+12V"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "6f4af1e7-c639-5323-b4d3-9d099ffddda7",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "Q301": {
+      "kind": "BJT",
+      "value": "BC847",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "lib": "Transistor_BJT:BC847",
+      "pins": {
+        "1": "CH3_CAMP",
+        "2": "CH3_EXPO",
+        "3": "+12V"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "6ff3d42a-2fce-5b2d-8553-d0b0061ef249",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "Q302": {
+      "kind": "BJT",
+      "value": "BC857",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "lib": "Transistor_BJT:BC857",
+      "pins": {
+        "1": "CH3_EXPO",
+        "2": "GND",
+        "3": "CH3_VCUR"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "815c078a-bceb-5db0-9967-1dc472f13feb",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "Q303": {
+      "kind": "BJT",
+      "value": "BC857",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "lib": "Transistor_BJT:BC857",
+      "pins": {
+        "1": "CH3_EXPO",
+        "2": "GND",
+        "3": "CH3_FCUR"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "a67c89be-6b5f-5286-9cd5-972307a1ed8d",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "U33": {
+      "kind": "LM13700",
+      "value": "LM13700",
+      "footprint": "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
+      "lib": "Amplifier_Operational:LM13700",
+      "pins": {
+        "3": "GND",
+        "4": "CH3_VMINUS",
+        "5": "CH3_TANK",
+        "1": "CH3_VBIAS",
+        "2": null,
+        "14": "CH3_FPLUS",
+        "13": "CH3_FMINUS",
+        "12": "CH3_FINT",
+        "16": "CH3_FBIAS",
+        "15": null,
+        "6": "-12V",
+        "11": "+12V",
+        "7": "GND",
+        "8": null,
+        "10": "GND",
+        "9": null
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "aded4420-5379-5551-a1c2-fdbd0e317262",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "Q304": {
+      "kind": "JFET",
+      "value": "MMBFJ309LT1G",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "lib": "Device:Q_NJFET_DSG",
+      "pins": {
+        "1": "+12V",
+        "2": "CH3_FETS",
+        "3": "CH3_TANK"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "c16e8398-3898-5ec4-8423-d7f7fe5fcf8d",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "C301": {
+      "kind": "C",
+      "value": "47p C0G",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "CH3_TIMEC",
+        "2": "GND"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "5a610390-38d7-5387-ade6-c4685566d33f",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "D301": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "CH3_CLKD",
+        "2": "CH3_SQUARE"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "4968874a-d847-5d6c-b761-d798b4cdfa1c",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "U34": {
+      "kind": "CMOS",
+      "value": "CD40106B",
+      "footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+      "lib": "4xxx:40106",
+      "pins": {
+        "13": "CH3_CLKIN",
+        "12": "CH3_CLKBUF",
+        "5": "CH3_CLKBUF",
+        "6": "CH3_C2A",
+        "9": "CH3_CLKBUF",
+        "8": "CH3_C2B",
+        "11": "CH3_CLKBUF",
+        "10": "CH3_C2C",
+        "1": "CH3_CLK2",
+        "2": "CH3_C1A",
+        "3": "CH3_CLK2",
+        "4": "CH3_C1B",
+        "7": "GND",
+        "14": "+5V"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "18e9508c-2b45-5ffe-aa47-4fffdf161a98",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/2697ef83-1dd4-53d2-9686-5991fbe427c6"
+    },
+    "R350": {
+      "kind": "R",
+      "value": "22",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_C1A",
+        "2": "CH3_CLK1"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "08a992c4-e65f-56a0-83a9-bb9f3ffa6379",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/39aebe94-6028-535a-8073-97d5d290dc9b"
+    },
+    "R351": {
+      "kind": "R",
+      "value": "22",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_C1B",
+        "2": "CH3_CLK1"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "bd2830ae-b3b5-5756-9d6d-90c3c2f0a271",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/39aebe94-6028-535a-8073-97d5d290dc9b"
+    },
+    "R352": {
+      "kind": "R",
+      "value": "22",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_C2A",
+        "2": "CH3_CLK2"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "c88fbaba-b945-5a6c-8121-53b321a02ee3",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/39aebe94-6028-535a-8073-97d5d290dc9b"
+    },
+    "R353": {
+      "kind": "R",
+      "value": "22",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_C2B",
+        "2": "CH3_CLK2"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "238664be-427b-5980-b6d1-b24bc8c43b48",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/39aebe94-6028-535a-8073-97d5d290dc9b"
+    },
+    "R354": {
+      "kind": "R",
+      "value": "22",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_C2C",
+        "2": "CH3_CLK2"
+      },
+      "group": "Channel 3 clock",
+      "description": "",
+      "dnp": false,
+      "uuid": "be01bb95-c240-5c15-a59b-64ce7c822702",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/39aebe94-6028-535a-8073-97d5d290dc9b"
+    },
+    "U35": {
+      "kind": "BBD",
+      "value": "V3207D",
+      "footprint": "Package_DIP:DIP-8_W7.62mm",
+      "lib": "Arcore:V3207",
+      "pins": {
+        "1": "GND",
+        "2": "CH3_CLK1",
+        "3": "CH3_SAMPLE",
+        "4": "CH3_VGG",
+        "5": "+5V",
+        "6": "CH3_CLK2",
+        "7": "CH3_BBD1",
+        "8": "CH3_BBD2"
+      },
+      "group": "Channel 3 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "0e8717b9-f7f5-558c-b1c6-30e7303012bd",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/7c01c2a5-3cf3-51c4-a8b5-bf824395eaf0"
+    },
+    "R318": {
+      "kind": "R",
+      "value": "3k3",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "+5V",
+        "2": "CH3_VGG"
+      },
+      "group": "Channel 3 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "2e5cebd9-91a1-57f1-bcd9-8a52ac8a5ab8",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/7c01c2a5-3cf3-51c4-a8b5-bf824395eaf0"
+    },
+    "R319": {
+      "kind": "R",
+      "value": "47k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_VGG",
+        "2": "GND"
+      },
+      "group": "Channel 3 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "535de448-8f72-592b-b770-4385f048906f",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/7c01c2a5-3cf3-51c4-a8b5-bf824395eaf0"
+    },
+    "R320": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_IN",
+        "2": "CH3_AINM"
+      },
+      "group": "Channel 3 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "022df0ea-6e1e-530c-9e24-c330869a83e7",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/7c01c2a5-3cf3-51c4-a8b5-bf824395eaf0"
+    },
+    "R321": {
+      "kind": "R",
+      "value": "15k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_AINAMP",
+        "2": "CH3_AINM"
+      },
+      "group": "Channel 3 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "33da574c-17b4-50a9-a210-6457d589ac5a",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/7c01c2a5-3cf3-51c4-a8b5-bf824395eaf0"
+    },
+    "R322": {
+      "kind": "R",
+      "value": "18k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_AINP",
+        "2": "GND"
+      },
+      "group": "Channel 3 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "47f8196e-aac2-504b-ae63-fd057e7891d3",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/7c01c2a5-3cf3-51c4-a8b5-bf824395eaf0"
+    },
+    "R323": {
+      "kind": "R",
+      "value": "82k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "-12V",
+        "2": "CH3_AINM"
+      },
+      "group": "Channel 3 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "528edf5c-635c-57a1-bf19-e351b9a9a482",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/7c01c2a5-3cf3-51c4-a8b5-bf824395eaf0"
+    },
+    "R324": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_AINAMP",
+        "2": "CH3_SAMPLE"
+      },
+      "group": "Channel 3 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "b078c226-08bd-50ff-83f9-278af629206b",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/7c01c2a5-3cf3-51c4-a8b5-bf824395eaf0"
+    },
+    "R325": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_BBD1",
+        "2": "GND"
+      },
+      "group": "Channel 3 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "f7fc509f-e8f0-5185-8d9c-972cd8c3844e",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/7c01c2a5-3cf3-51c4-a8b5-bf824395eaf0"
+    },
+    "R326": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_BBD2",
+        "2": "GND"
+      },
+      "group": "Channel 3 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "a868d420-b736-551e-97dc-708cd8ca6386",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/7c01c2a5-3cf3-51c4-a8b5-bf824395eaf0"
+    },
+    "R327": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_BAL",
+        "2": "CH3_OUTSUM"
+      },
+      "group": "Channel 3 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "222b99da-a850-5fc3-b99d-f266efef3a94",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/7c01c2a5-3cf3-51c4-a8b5-bf824395eaf0"
+    },
+    "R328": {
+      "kind": "R",
+      "value": "47k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_DC_W",
+        "2": "CH3_OUTSUM"
+      },
+      "group": "Channel 3 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "ed4f7187-d85a-59c0-8cea-394b81a4a9ff",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/7c01c2a5-3cf3-51c4-a8b5-bf824395eaf0"
+    },
+    "R329": {
+      "kind": "R",
+      "value": "22k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_GAIN_END",
+        "2": "CH3_GAINAMP"
+      },
+      "group": "Channel 3 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "a75dd39f-6c1e-5814-9610-6b1815af2924",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/7c01c2a5-3cf3-51c4-a8b5-bf824395eaf0"
+    },
+    "U32": {
+      "kind": "TL072",
+      "value": "TL072",
+      "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "lib": "Amplifier_Operational:TL072",
+      "pins": {
+        "3": "CH3_AINP",
+        "2": "CH3_AINM",
+        "1": "CH3_AINAMP",
+        "5": "GND",
+        "6": "CH3_OUTSUM",
+        "7": "CH3_GAINAMP",
+        "4": "-12V",
+        "8": "+12V"
+      },
+      "group": "Channel 3 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "4c1036a5-332c-554a-8e2b-d6741b0814d6",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/7c01c2a5-3cf3-51c4-a8b5-bf824395eaf0"
+    },
+    "D302": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "CH3_SAMPLE",
+        "2": "GND"
+      },
+      "group": "Channel 3 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "af4c8a8a-c8df-5497-9077-f8176c233dc0",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/7c01c2a5-3cf3-51c4-a8b5-bf824395eaf0"
+    },
+    "D303": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "+5V",
+        "2": "CH3_SAMPLE"
+      },
+      "group": "Channel 3 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "2b1473e5-76c1-5cf3-9d6f-1a7ab655905e",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/7c01c2a5-3cf3-51c4-a8b5-bf824395eaf0"
+    },
+    "RV304": {
+      "kind": "TRIM",
+      "value": "10k BAL",
+      "footprint": "Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "CH3_BBD1",
+        "2": "CH3_BAL",
+        "3": "CH3_BBD2"
+      },
+      "group": "Channel 3 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "2af98c2a-c689-5188-82d8-34ef392adbfe",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/7c01c2a5-3cf3-51c4-a8b5-bf824395eaf0"
+    },
+    "RV305": {
+      "kind": "TRIM",
+      "value": "100k DC",
+      "footprint": "Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "-12V",
+        "2": "CH3_DC_W",
+        "3": "+12V"
+      },
+      "group": "Channel 3 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "5b257e12-1726-59f7-af32-8e5b1cb2d481",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/7c01c2a5-3cf3-51c4-a8b5-bf824395eaf0"
+    },
+    "RV306": {
+      "kind": "TRIM",
+      "value": "100k GAIN",
+      "footprint": "Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "CH3_OUTSUM",
+        "2": "CH3_OUTSUM",
+        "3": "CH3_GAIN_END"
+      },
+      "group": "Channel 3 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "5ece07ee-3fcf-5fbc-97d6-c750abb2fd2a",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/7c01c2a5-3cf3-51c4-a8b5-bf824395eaf0"
+    },
+    "TP3": {
+      "kind": "TP",
+      "value": "BAL3",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "lib": "Connector:TestPoint",
+      "pins": {
+        "1": "CH3_BAL"
+      },
+      "group": "Channel 3 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "5400ac25-43d7-5efd-afac-f2dfa330f635",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/7c01c2a5-3cf3-51c4-a8b5-bf824395eaf0"
+    },
+    "C305": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+5V",
+        "2": "GND"
+      },
+      "group": "Channel 3 delay",
+      "description": "",
+      "dnp": false,
+      "near": "U35",
+      "uuid": "9a40bb55-6671-5140-be08-3e22f72a6bc0",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/7c01c2a5-3cf3-51c4-a8b5-bf824395eaf0"
+    },
+    "C306": {
+      "kind": "C",
+      "value": "10u 25V",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+5V",
+        "2": "GND"
+      },
+      "group": "Channel 3 delay",
+      "description": "",
+      "dnp": false,
+      "uuid": "589faadb-f831-5caf-8291-682957287534",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/7c01c2a5-3cf3-51c4-a8b5-bf824395eaf0"
+    },
+    "R330": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_GAINAMP",
+        "2": "CH3_FMINUS"
+      },
+      "group": "Channel 3 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "b820f077-d87b-5941-ae7a-c69a3b7b10c0",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/c1a3490f-dc13-507b-88ca-a1789cb57414"
+    },
+    "R331": {
+      "kind": "R",
+      "value": "220",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_FMINUS",
+        "2": "GND"
+      },
+      "group": "Channel 3 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "6f4915ec-332d-551c-8bf4-b3a2436d8d7d",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/c1a3490f-dc13-507b-88ca-a1789cb57414"
+    },
+    "R332": {
+      "kind": "R",
+      "value": "220",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_FPLUS",
+        "2": "GND"
+      },
+      "group": "Channel 3 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "b3439a3e-ba9a-5a50-b285-d89b842d84c6",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/c1a3490f-dc13-507b-88ca-a1789cb57414"
+    },
+    "R333": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_RAW",
+        "2": "CH3_FPLUS"
+      },
+      "group": "Channel 3 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "09111903-d5cd-5e67-ba29-26161c492354",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/c1a3490f-dc13-507b-88ca-a1789cb57414"
+    },
+    "R334": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_RAW",
+        "2": "CH3_OUT"
+      },
+      "group": "Channel 3 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "4faa710c-b6d5-5e57-a5d0-d17101039db9",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/c1a3490f-dc13-507b-88ca-a1789cb57414"
+    },
+    "R335": {
+      "kind": "R",
+      "value": "22k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_REGEN_W",
+        "2": "CH3_REGEN_COM"
+      },
+      "group": "Channel 3 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "adf617e6-dd15-55b8-add6-995ec8c6924f",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/c1a3490f-dc13-507b-88ca-a1789cb57414"
+    },
+    "R336": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_REGEN_POS",
+        "2": "CH3_AINM"
+      },
+      "group": "Channel 3 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "dff67c9c-6526-52ac-b43f-bdf18c364843",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/c1a3490f-dc13-507b-88ca-a1789cb57414"
+    },
+    "R337": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_REGEN_NEG",
+        "2": "CH3_AINP"
+      },
+      "group": "Channel 3 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "f35d2202-066c-51c1-adb7-e4614835825c",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/c1a3490f-dc13-507b-88ca-a1789cb57414"
+    },
+    "U72": {
+      "kind": "TL072",
+      "value": "TL072",
+      "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "lib": "Amplifier_Operational:TL072",
+      "pins": {
+        "3": "GND",
+        "2": "CH3_FINT",
+        "1": "CH3_RAW",
+        "5": "GND",
+        "6": "MIXSUM",
+        "7": "MIXRAW",
+        "4": "-12V",
+        "8": "+12V"
+      },
+      "group": "Channel 3 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "c6fc8031-7224-5e18-8d5c-d659bbe1aeaf",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/c1a3490f-dc13-507b-88ca-a1789cb57414"
+    },
+    "C302": {
+      "kind": "C",
+      "value": "1n C0G",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "CH3_FINT",
+        "2": "CH3_RAW"
+      },
+      "group": "Channel 3 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "459dffa8-0771-51a5-9945-2d7ff4cfd7e7",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/c1a3490f-dc13-507b-88ca-a1789cb57414"
+    },
+    "RV303": {
+      "kind": "POT",
+      "value": "B100k",
+      "footprint": "Arcore:Alpha_RD901F_A1848",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "GND",
+        "2": "CH3_REGEN_W",
+        "3": "CH3_RAW"
+      },
+      "group": "Channel 3 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "44d9639d-2db6-58e7-8424-31280311e7f8",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/c1a3490f-dc13-507b-88ca-a1789cb57414"
+    },
+    "SW3": {
+      "kind": "SWITCH",
+      "value": "ON-OFF-ON",
+      "footprint": "Arcore:Toggle_SPDT_4.7mm",
+      "lib": "Switch:SW_SPDT",
+      "pins": {
+        "1": "CH3_REGEN_POS",
+        "2": "CH3_REGEN_COM",
+        "3": "CH3_REGEN_NEG"
+      },
+      "group": "Channel 3 filter",
+      "description": "",
+      "dnp": false,
+      "uuid": "779a2d8d-ca69-56f9-9701-327bfcd803a2",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/c1a3490f-dc13-507b-88ca-a1789cb57414"
+    },
+    "R401": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH1_RAW",
+        "2": "MIXSUM"
+      },
+      "group": "Mix and 5V supply",
+      "description": "",
+      "dnp": false,
+      "uuid": "df89775a-0c6d-5ac7-a902-5552fa06d369",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/e7b3593b-714e-5fd2-bd25-e3426e761d96"
+    },
+    "R402": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH2_RAW",
+        "2": "MIXSUM"
+      },
+      "group": "Mix and 5V supply",
+      "description": "",
+      "dnp": false,
+      "uuid": "ef2e369c-8f5b-5421-b972-9782087baedb",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/e7b3593b-714e-5fd2-bd25-e3426e761d96"
+    },
+    "R403": {
+      "kind": "R",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "CH3_RAW",
+        "2": "MIXSUM"
+      },
+      "group": "Mix and 5V supply",
+      "description": "",
+      "dnp": false,
+      "uuid": "0b4d89e9-2ccd-5086-ae69-3c44dacb40b1",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/e7b3593b-714e-5fd2-bd25-e3426e761d96"
+    },
+    "R404": {
+      "kind": "R",
+      "value": "47k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "MIXRAW",
+        "2": "MIXSUM"
+      },
+      "group": "Mix and 5V supply",
+      "description": "",
+      "dnp": false,
+      "uuid": "c1c7c85c-d036-5277-9f40-d0b8aac64017",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/e7b3593b-714e-5fd2-bd25-e3426e761d96"
+    },
+    "R405": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "MIXRAW",
+        "2": "MIXOUT"
+      },
+      "group": "Mix and 5V supply",
+      "description": "",
+      "dnp": false,
+      "uuid": "3438994e-3fe4-555b-a4b4-b50028da8e41",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/e7b3593b-714e-5fd2-bd25-e3426e761d96"
+    },
+    "J400": {
+      "kind": "JACK",
+      "value": "OUT ALL",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "MIXOUT",
+        "TN": null,
+        "S": "GND"
+      },
+      "group": "Mix and 5V supply",
+      "description": "",
+      "dnp": false,
+      "uuid": "4abbb753-23ad-579a-b8f7-291c53c5124d",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/e7b3593b-714e-5fd2-bd25-e3426e761d96"
+    },
+    "U90": {
+      "kind": "REG",
+      "value": "L78L05_SO8",
+      "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "lib": "Regulator_Linear:L78L05_SO8",
+      "pins": {
+        "1": "+5V",
+        "2": "GND",
+        "3": "GND",
+        "4": null,
+        "5": null,
+        "6": "GND",
+        "7": "GND",
+        "8": "+12V"
+      },
+      "group": "Mix and 5V supply",
+      "description": "",
+      "dnp": false,
+      "uuid": "fe492016-9930-59fd-bf0d-373d27525ec4",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/e7b3593b-714e-5fd2-bd25-e3426e761d96"
+    },
+    "C401": {
+      "kind": "C",
+      "value": "10u 50V",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+12V",
+        "2": "GND"
+      },
+      "group": "Mix and 5V supply",
+      "description": "",
+      "dnp": false,
+      "uuid": "da90da39-2b9c-5510-aba5-21ae0f7634da",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/e7b3593b-714e-5fd2-bd25-e3426e761d96"
+    },
+    "C402": {
+      "kind": "C",
+      "value": "10u 25V",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+5V",
+        "2": "GND"
+      },
+      "group": "Mix and 5V supply",
+      "description": "",
+      "dnp": false,
+      "uuid": "67a2e63d-7661-5140-99fe-3bda124b506d",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/e7b3593b-714e-5fd2-bd25-e3426e761d96"
+    },
+    "C403": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+5V",
+        "2": "GND"
+      },
+      "group": "Mix and 5V supply",
+      "description": "",
+      "dnp": false,
+      "uuid": "98976e88-8595-56ff-99d5-941818997166",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/e7b3593b-714e-5fd2-bd25-e3426e761d96"
+    },
+    "J1": {
+      "kind": "POWER",
+      "value": "EURORACK 10",
+      "footprint": "Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical",
+      "lib": "Connector_Generic:Conn_02x05_Odd_Even",
+      "pins": {
+        "1": "RAW_N",
+        "2": "RAW_N",
+        "3": "GND",
+        "4": "GND",
+        "5": "GND",
+        "6": "GND",
+        "7": "GND",
+        "8": "GND",
+        "9": "RAW_P",
+        "10": "RAW_P"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "uuid": "c5e3bef2-9530-5430-b41c-22078b639884",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/49d9c97e-0b23-528d-a2af-df92a6931b03"
+    },
+    "D901": {
+      "kind": "SCHOTTKY",
+      "value": "SS14",
+      "footprint": "Diode_SMD:D_SMA",
+      "lib": "Device:D_Schottky",
+      "pins": {
+        "1": "+12V",
+        "2": "RAW_P"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "uuid": "574765ef-c3ac-52e8-9757-7cc058f87e18",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/49d9c97e-0b23-528d-a2af-df92a6931b03"
+    },
+    "D902": {
+      "kind": "SCHOTTKY",
+      "value": "SS14",
+      "footprint": "Diode_SMD:D_SMA",
+      "lib": "Device:D_Schottky",
+      "pins": {
+        "1": "RAW_N",
+        "2": "-12V"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "uuid": "921ed858-30b5-5837-a688-1393df00864d",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/49d9c97e-0b23-528d-a2af-df92a6931b03"
+    },
+    "C901": {
+      "kind": "C",
+      "value": "10u 50V",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "uuid": "240b6ac8-2b37-5e4b-951b-ff0e8fa6349e",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/49d9c97e-0b23-528d-a2af-df92a6931b03"
+    },
+    "C902": {
+      "kind": "C",
+      "value": "10u 50V",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "-12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "uuid": "ece58d4b-8b1c-5df9-84d1-70e4be6a3772",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/49d9c97e-0b23-528d-a2af-df92a6931b03"
+    },
+    "C911": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U11",
+      "uuid": "275215ab-7f81-5af4-9a0c-237371d855eb",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/49d9c97e-0b23-528d-a2af-df92a6931b03"
+    },
+    "C912": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "-12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U11",
+      "uuid": "23584123-beb0-5fac-a28b-5d07f82b8dfc",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/49d9c97e-0b23-528d-a2af-df92a6931b03"
+    },
+    "C913": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U13",
+      "uuid": "59ebc89d-b9be-543d-88a2-5448b2f8ca9f",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/49d9c97e-0b23-528d-a2af-df92a6931b03"
+    },
+    "C914": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "-12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U13",
+      "uuid": "aeeeaa06-cf68-5ab9-995f-66463e9d162a",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/49d9c97e-0b23-528d-a2af-df92a6931b03"
+    },
+    "C915": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+5V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U14",
+      "uuid": "65777a5e-c68b-526d-a969-e83b9e8568ed",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/49d9c97e-0b23-528d-a2af-df92a6931b03"
+    },
+    "C916": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U12",
+      "uuid": "907f6e04-a504-5de7-8964-3b55c8f0997c",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/49d9c97e-0b23-528d-a2af-df92a6931b03"
+    },
+    "C917": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "-12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U12",
+      "uuid": "370c0bf9-347d-5e43-8083-4054b23fa1b3",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/49d9c97e-0b23-528d-a2af-df92a6931b03"
+    },
+    "C918": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U71",
+      "uuid": "7a535557-4e2b-5cb4-adf7-a5ad0bd56031",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/49d9c97e-0b23-528d-a2af-df92a6931b03"
+    },
+    "C919": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "-12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U71",
+      "uuid": "b030fcd7-4342-5476-b718-47705f2e25e0",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/49d9c97e-0b23-528d-a2af-df92a6931b03"
+    },
+    "C920": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U21",
+      "uuid": "f4366be5-6979-516b-9f3b-e95681f08678",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/49d9c97e-0b23-528d-a2af-df92a6931b03"
+    },
+    "C921": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "-12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U21",
+      "uuid": "20a4f664-fc3d-58bd-ae65-f08f9fa0bb9d",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/49d9c97e-0b23-528d-a2af-df92a6931b03"
+    },
+    "C922": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U23",
+      "uuid": "4b8d646b-2316-5167-8798-9d227db772a3",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/49d9c97e-0b23-528d-a2af-df92a6931b03"
+    },
+    "C923": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "-12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U23",
+      "uuid": "d6633a15-3565-5928-a128-eae8d80e45da",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/49d9c97e-0b23-528d-a2af-df92a6931b03"
+    },
+    "C924": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+5V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U24",
+      "uuid": "50bd3ec2-8473-5aec-8680-df1a5879ee1d",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/49d9c97e-0b23-528d-a2af-df92a6931b03"
+    },
+    "C925": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U22",
+      "uuid": "4101b9e4-afaa-5684-8722-472e92220817",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/49d9c97e-0b23-528d-a2af-df92a6931b03"
+    },
+    "C926": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "-12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U22",
+      "uuid": "b1d06d92-c33d-580d-afba-bc1389895c10",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/49d9c97e-0b23-528d-a2af-df92a6931b03"
+    },
+    "C927": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U31",
+      "uuid": "5cde08c2-ef68-5076-9d95-a06406a6f3c3",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/63018af3-beeb-5a03-ab25-6bd81af463ea"
+    },
+    "C928": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "-12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U31",
+      "uuid": "e803491f-8030-5ee1-a392-6b0b83791426",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/63018af3-beeb-5a03-ab25-6bd81af463ea"
+    },
+    "C929": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U33",
+      "uuid": "82f0b425-a5af-5b0c-a208-bd04ca92ba09",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/63018af3-beeb-5a03-ab25-6bd81af463ea"
+    },
+    "C930": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "-12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U33",
+      "uuid": "f1459666-f5aa-5a49-9d42-52d182200fb4",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/63018af3-beeb-5a03-ab25-6bd81af463ea"
+    },
+    "C931": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+5V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U34",
+      "uuid": "fe0e5035-72a6-546e-afea-9023fd89ea37",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/63018af3-beeb-5a03-ab25-6bd81af463ea"
+    },
+    "C932": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U32",
+      "uuid": "dad5f656-8df5-5f7c-8e3a-2301964a0307",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/63018af3-beeb-5a03-ab25-6bd81af463ea"
+    },
+    "C933": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "-12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U32",
+      "uuid": "4ed96d99-d716-5940-9db5-4d74e581205e",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/63018af3-beeb-5a03-ab25-6bd81af463ea"
+    },
+    "C934": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U72",
+      "uuid": "96db1961-67b6-5134-bf75-91a49471cf91",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/63018af3-beeb-5a03-ab25-6bd81af463ea"
+    },
+    "C935": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "-12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U72",
+      "uuid": "5c5d920a-8c7f-5c6c-b92c-54c4d02f880d",
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/63018af3-beeb-5a03-ab25-6bd81af463ea"
+    }
+  },
+  "sheet_count": 16
+}

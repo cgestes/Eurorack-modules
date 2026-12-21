@@ -1,0 +1,1027 @@
+{
+  "slug": "razors",
+  "name": "RAZORS",
+  "hp": 4,
+  "width": 19.9,
+  "height": 128.5,
+  "board": [
+    0.7,
+    7,
+    18.5,
+    113
+  ],
+  "credit": "Andrew Fitch / Nonlinearcircuits",
+  "controls": [
+    {
+      "ref": "RV1",
+      "kind": "pot",
+      "x": 9.95,
+      "y": 24,
+      "label": "RAZOR 1",
+      "hole": 7.5,
+      "knob_diameter": 10
+    },
+    {
+      "ref": "RV2",
+      "kind": "pot",
+      "x": 9.95,
+      "y": 39,
+      "label": "CV 1",
+      "hole": 7.5,
+      "knob_diameter": 10
+    },
+    {
+      "ref": "J10",
+      "kind": "jack",
+      "x": 5,
+      "y": 84,
+      "label": "IN 1",
+      "hole": 6.4,
+      "output": false
+    },
+    {
+      "ref": "J11",
+      "kind": "jack",
+      "x": 5,
+      "y": 98,
+      "label": "CV 1",
+      "hole": 6.4,
+      "output": false
+    },
+    {
+      "ref": "J12",
+      "kind": "jack",
+      "x": 5,
+      "y": 112,
+      "label": "OUT 1",
+      "hole": 6.4,
+      "output": true
+    },
+    {
+      "ref": "RV3",
+      "kind": "pot",
+      "x": 9.95,
+      "y": 54,
+      "label": "RAZOR 2",
+      "hole": 7.5,
+      "knob_diameter": 10
+    },
+    {
+      "ref": "RV4",
+      "kind": "pot",
+      "x": 9.95,
+      "y": 69,
+      "label": "CV 2",
+      "hole": 7.5,
+      "knob_diameter": 10
+    },
+    {
+      "ref": "J20",
+      "kind": "jack",
+      "x": 14.9,
+      "y": 84,
+      "label": "IN 2",
+      "hole": 6.4,
+      "output": false
+    },
+    {
+      "ref": "J21",
+      "kind": "jack",
+      "x": 14.9,
+      "y": 98,
+      "label": "CV 2",
+      "hole": 6.4,
+      "output": false
+    },
+    {
+      "ref": "J22",
+      "kind": "jack",
+      "x": 14.9,
+      "y": 112,
+      "label": "OUT 2",
+      "hole": 6.4,
+      "output": true
+    }
+  ],
+  "groups": {
+    "Razor 1": [
+      9.95,
+      35
+    ],
+    "Razor 2": [
+      9.95,
+      68
+    ]
+  },
+  "notes": [
+    "Two Razor stages; OUT 1 -> IN 2 and CV 1 -> CV 2 normals.",
+    "5V1 MiniMELF zeners; LL4148 diodes are separate parts.",
+    "All source signal resistor values and quantities preserved.",
+    "Four local 100n IC rail bypass capacitors added.",
+    "Unshrouded power header: check -12V stripe orientation."
+  ],
+  "parts": {
+    "RV1": {
+      "kind": "POT",
+      "value": "B100k",
+      "footprint": "Arcore:Alpha_RD901F_A4729",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "RAZ1_BIAS_N",
+        "2": "RAZ1_OFFSET",
+        "3": "RAZ1_BIAS_P"
+      },
+      "group": "Razor 1",
+      "description": "Alpha RD901F-40-15K-B100K, Tayda A-4729; 6 mm T18 spline; 10 mm maximum knob diameter.",
+      "dnp": false,
+      "uuid": "db4aa828-c0d6-5333-9f6b-0dec81774579",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+    },
+    "RV2": {
+      "kind": "POT",
+      "value": "B100k",
+      "footprint": "Arcore:Alpha_RD901F_A4729",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "GND",
+        "2": "RAZ1_CV_W",
+        "3": "RAZ1_CV"
+      },
+      "group": "Razor 1",
+      "description": "Alpha RD901F-40-15K-B100K, Tayda A-4729; 6 mm T18 spline; 10 mm maximum knob diameter.",
+      "dnp": false,
+      "uuid": "2c050a3a-e3bf-5fac-8f2a-c854608c283d",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+    },
+    "R101": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "+12V",
+        "2": "RAZ1_BIAS_P"
+      },
+      "group": "Razor 1",
+      "description": "",
+      "dnp": false,
+      "uuid": "437ee45a-1449-5111-ab89-4fb2598f2a4c",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+    },
+    "R102": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "-12V",
+        "2": "RAZ1_BIAS_N"
+      },
+      "group": "Razor 1",
+      "description": "",
+      "dnp": false,
+      "uuid": "f0a1c688-ae18-5ad1-8bb4-aa5924561216",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+    },
+    "R103": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RAZ1_CV_W",
+        "2": "RAZ1_OFFSET"
+      },
+      "group": "Razor 1",
+      "description": "",
+      "dnp": false,
+      "uuid": "a0dbc5b8-428a-504c-bb92-5a89491873ef",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+    },
+    "R104": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RAZ1_DIODE",
+        "2": "RAZ1_TOP_N"
+      },
+      "group": "Razor 1",
+      "description": "",
+      "dnp": false,
+      "uuid": "05f9efa4-c0cf-5377-9240-862487d0bf10",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+    },
+    "R105": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RAZ1_IN",
+        "2": "RAZ1_TOP_P"
+      },
+      "group": "Razor 1",
+      "description": "",
+      "dnp": false,
+      "uuid": "f98b0d20-484b-51db-bbd2-37ef23dd29c3",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+    },
+    "R106": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RAZ1_IN",
+        "2": "RAZ1_BOTTOM_N"
+      },
+      "group": "Razor 1",
+      "description": "",
+      "dnp": false,
+      "uuid": "5521d4fd-7200-5b79-b9cf-b60ed4926f9c",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+    },
+    "R107": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RAZ1_OFFSET",
+        "2": "RAZ1_BOTTOM_P"
+      },
+      "group": "Razor 1",
+      "description": "",
+      "dnp": false,
+      "uuid": "80d04055-10c0-5b37-bc9c-83b224478c89",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+    },
+    "R108": {
+      "kind": "R",
+      "value": "47k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RAZ1_TOP",
+        "2": "RAZ1_SUM"
+      },
+      "group": "Razor 1",
+      "description": "",
+      "dnp": false,
+      "uuid": "1dbe6a21-4c1a-54f8-9f76-4eb1e4bff563",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+    },
+    "R109": {
+      "kind": "R",
+      "value": "22k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RAZ1_BOTTOM",
+        "2": "RAZ1_SUM"
+      },
+      "group": "Razor 1",
+      "description": "",
+      "dnp": false,
+      "uuid": "eed5310b-5c50-58b5-a994-01e8c2b85479",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+    },
+    "R110": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RAZ1_IN",
+        "2": "RAZ1_SUM"
+      },
+      "group": "Razor 1",
+      "description": "",
+      "dnp": false,
+      "uuid": "a29ad905-1601-582b-8f14-d1aa2cc51046",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+    },
+    "R111": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RAZ1_SUM",
+        "2": "RAZ1_MIX"
+      },
+      "group": "Razor 1",
+      "description": "",
+      "dnp": false,
+      "uuid": "434b8065-8a76-565a-9146-f1369e4c0d25",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+    },
+    "R112": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RAZ1_MIX",
+        "2": "RAZ1_CLIP"
+      },
+      "group": "Razor 1",
+      "description": "",
+      "dnp": false,
+      "uuid": "fbbf7db5-1ab5-52cc-be98-253a9a1c9a9e",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+    },
+    "R113": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RAZ1_CLIP",
+        "2": "RAZ1_OUT"
+      },
+      "group": "Razor 1",
+      "description": "",
+      "dnp": false,
+      "uuid": "b3ca059c-6d01-5955-ab8a-70603b44d416",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+    },
+    "D101": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "RAZ1_DIODE",
+        "2": "RAZ1_OFFSET"
+      },
+      "group": "Razor 1",
+      "description": "",
+      "dnp": false,
+      "uuid": "ceda572e-860e-5f4f-a93a-6682bc561037",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+    },
+    "D102": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "RAZ1_OFFSET",
+        "2": "RAZ1_DIODE"
+      },
+      "group": "Razor 1",
+      "description": "",
+      "dnp": false,
+      "uuid": "850f7ae2-0c7a-58e1-a3d4-c37c6d6a012e",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+    },
+    "U1": {
+      "kind": "TL074",
+      "value": "TL074",
+      "footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+      "lib": "Amplifier_Operational:TL074",
+      "pins": {
+        "3": "RAZ1_TOP_P",
+        "2": "RAZ1_TOP_N",
+        "1": "RAZ1_TOP",
+        "5": "RAZ1_BOTTOM_P",
+        "6": "RAZ1_BOTTOM_N",
+        "7": "RAZ1_BOTTOM",
+        "10": "RAZ2_TOP_P",
+        "9": "RAZ2_TOP_N",
+        "8": "RAZ2_TOP",
+        "12": "RAZ2_BOTTOM_P",
+        "13": "RAZ2_BOTTOM_N",
+        "14": "RAZ2_BOTTOM",
+        "4": "+12V",
+        "11": "-12V"
+      },
+      "group": "Razor 1",
+      "description": "",
+      "dnp": false,
+      "uuid": "a57bd7a6-e033-51f6-b1c0-1be29056378a",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+    },
+    "U2": {
+      "kind": "TL072",
+      "value": "TL072",
+      "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "lib": "Amplifier_Operational:TL072",
+      "pins": {
+        "3": "GND",
+        "2": "RAZ1_SUM",
+        "1": "RAZ1_MIX",
+        "5": "GND",
+        "6": "RAZ2_SUM",
+        "7": "RAZ2_MIX",
+        "4": "-12V",
+        "8": "+12V"
+      },
+      "group": "Razor 1",
+      "description": "",
+      "dnp": false,
+      "uuid": "bdb3f452-eb45-5432-b4d1-42ebd444a879",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+    },
+    "D103": {
+      "kind": "Z",
+      "value": "ZMM5V1",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D_Zener",
+      "pins": {
+        "1": "RAZ1_ZENER_K",
+        "2": "RAZ1_CLIP"
+      },
+      "group": "Razor 1",
+      "description": "",
+      "dnp": false,
+      "uuid": "dc29b0d4-735d-53fb-af4d-d134ab4abc87",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+    },
+    "D104": {
+      "kind": "Z",
+      "value": "ZMM5V1",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D_Zener",
+      "pins": {
+        "1": "RAZ1_ZENER_K",
+        "2": "GND"
+      },
+      "group": "Razor 1",
+      "description": "",
+      "dnp": false,
+      "uuid": "9fa5211f-3062-5573-87cf-dd35a9fdc66e",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+    },
+    "J10": {
+      "kind": "JACK",
+      "value": "IN 1",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "RAZ1_IN",
+        "TN": "GND",
+        "S": "GND"
+      },
+      "group": "Razor 1",
+      "description": "",
+      "dnp": false,
+      "uuid": "2215f851-16de-527c-ae55-52c9df9b9bed",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+    },
+    "J11": {
+      "kind": "JACK",
+      "value": "CV 1",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "RAZ1_CV",
+        "TN": "GND",
+        "S": "GND"
+      },
+      "group": "Razor 1",
+      "description": "",
+      "dnp": false,
+      "uuid": "a218ad5f-98a9-52aa-80da-11345b1c257f",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+    },
+    "J12": {
+      "kind": "JACK",
+      "value": "OUT 1",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "RAZ1_OUT",
+        "TN": null,
+        "S": "GND"
+      },
+      "group": "Razor 1",
+      "description": "",
+      "dnp": false,
+      "uuid": "dc06e0ff-91a4-517e-b345-5e80cc6516a0",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+    },
+    "RV3": {
+      "kind": "POT",
+      "value": "B100k",
+      "footprint": "Arcore:Alpha_RD901F_A4729",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "RAZ2_BIAS_N",
+        "2": "RAZ2_OFFSET",
+        "3": "RAZ2_BIAS_P"
+      },
+      "group": "Razor 2",
+      "description": "Alpha RD901F-40-15K-B100K, Tayda A-4729; 6 mm T18 spline; 10 mm maximum knob diameter.",
+      "dnp": false,
+      "uuid": "b80526a4-d29a-58fc-8662-7e2fe4d985ad",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/2bfedec8-c41b-5731-b115-f80a67b2f11d"
+    },
+    "RV4": {
+      "kind": "POT",
+      "value": "B100k",
+      "footprint": "Arcore:Alpha_RD901F_A4729",
+      "lib": "Device:R_Potentiometer",
+      "pins": {
+        "1": "GND",
+        "2": "RAZ2_CV_W",
+        "3": "RAZ2_CV"
+      },
+      "group": "Razor 2",
+      "description": "Alpha RD901F-40-15K-B100K, Tayda A-4729; 6 mm T18 spline; 10 mm maximum knob diameter.",
+      "dnp": false,
+      "uuid": "0f85e869-2050-5f82-ab63-620052fac08d",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/2bfedec8-c41b-5731-b115-f80a67b2f11d"
+    },
+    "R201": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "+12V",
+        "2": "RAZ2_BIAS_P"
+      },
+      "group": "Razor 2",
+      "description": "",
+      "dnp": false,
+      "uuid": "c1c04af2-99a2-5ba6-abb2-1de59efa9e95",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/2bfedec8-c41b-5731-b115-f80a67b2f11d"
+    },
+    "R202": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "-12V",
+        "2": "RAZ2_BIAS_N"
+      },
+      "group": "Razor 2",
+      "description": "",
+      "dnp": false,
+      "uuid": "592f542a-6546-509b-a9a5-f35f2c565941",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/2bfedec8-c41b-5731-b115-f80a67b2f11d"
+    },
+    "R203": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RAZ2_CV_W",
+        "2": "RAZ2_OFFSET"
+      },
+      "group": "Razor 2",
+      "description": "",
+      "dnp": false,
+      "uuid": "023a558f-2026-553d-8b65-06baebbe5fcf",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/2bfedec8-c41b-5731-b115-f80a67b2f11d"
+    },
+    "R204": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RAZ2_DIODE",
+        "2": "RAZ2_TOP_N"
+      },
+      "group": "Razor 2",
+      "description": "",
+      "dnp": false,
+      "uuid": "e6b88039-8dc0-5000-814e-4bebe7a2744b",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/2bfedec8-c41b-5731-b115-f80a67b2f11d"
+    },
+    "R205": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RAZ2_IN",
+        "2": "RAZ2_TOP_P"
+      },
+      "group": "Razor 2",
+      "description": "",
+      "dnp": false,
+      "uuid": "e1fbaea4-a3eb-5a13-a27f-77cb528352ff",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/2bfedec8-c41b-5731-b115-f80a67b2f11d"
+    },
+    "R206": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RAZ2_IN",
+        "2": "RAZ2_BOTTOM_N"
+      },
+      "group": "Razor 2",
+      "description": "",
+      "dnp": false,
+      "uuid": "d638e9b7-61a0-5404-b096-93a4e09467cf",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/2bfedec8-c41b-5731-b115-f80a67b2f11d"
+    },
+    "R207": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RAZ2_OFFSET",
+        "2": "RAZ2_BOTTOM_P"
+      },
+      "group": "Razor 2",
+      "description": "",
+      "dnp": false,
+      "uuid": "8db70bcb-132a-5725-884d-4cc36946717a",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/2bfedec8-c41b-5731-b115-f80a67b2f11d"
+    },
+    "R208": {
+      "kind": "R",
+      "value": "47k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RAZ2_TOP",
+        "2": "RAZ2_SUM"
+      },
+      "group": "Razor 2",
+      "description": "",
+      "dnp": false,
+      "uuid": "55a2b493-e2bb-5bde-b3d2-2eaf2b7a45a5",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/2bfedec8-c41b-5731-b115-f80a67b2f11d"
+    },
+    "R209": {
+      "kind": "R",
+      "value": "22k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RAZ2_BOTTOM",
+        "2": "RAZ2_SUM"
+      },
+      "group": "Razor 2",
+      "description": "",
+      "dnp": false,
+      "uuid": "172e3594-601f-5244-9544-cf816b25923d",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/2bfedec8-c41b-5731-b115-f80a67b2f11d"
+    },
+    "R210": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RAZ2_IN",
+        "2": "RAZ2_SUM"
+      },
+      "group": "Razor 2",
+      "description": "",
+      "dnp": false,
+      "uuid": "7595a3aa-9bf7-58bf-b12e-46108563db55",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/2bfedec8-c41b-5731-b115-f80a67b2f11d"
+    },
+    "R211": {
+      "kind": "R",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RAZ2_SUM",
+        "2": "RAZ2_MIX"
+      },
+      "group": "Razor 2",
+      "description": "",
+      "dnp": false,
+      "uuid": "4fa21eee-39be-55e7-947e-172b73e6114e",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/2bfedec8-c41b-5731-b115-f80a67b2f11d"
+    },
+    "R212": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RAZ2_MIX",
+        "2": "RAZ2_CLIP"
+      },
+      "group": "Razor 2",
+      "description": "",
+      "dnp": false,
+      "uuid": "90889e7a-acfd-5220-a151-a8606c73b13b",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/2bfedec8-c41b-5731-b115-f80a67b2f11d"
+    },
+    "R213": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RAZ2_CLIP",
+        "2": "RAZ2_OUT"
+      },
+      "group": "Razor 2",
+      "description": "",
+      "dnp": false,
+      "uuid": "c5af82be-3f83-5bd9-8627-01e07ea1ccac",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/2bfedec8-c41b-5731-b115-f80a67b2f11d"
+    },
+    "D201": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "RAZ2_DIODE",
+        "2": "RAZ2_OFFSET"
+      },
+      "group": "Razor 2",
+      "description": "",
+      "dnp": false,
+      "uuid": "5a0c820f-7606-56b6-9acf-652e02148bc7",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/2bfedec8-c41b-5731-b115-f80a67b2f11d"
+    },
+    "D202": {
+      "kind": "D",
+      "value": "LL4148",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D",
+      "pins": {
+        "1": "RAZ2_OFFSET",
+        "2": "RAZ2_DIODE"
+      },
+      "group": "Razor 2",
+      "description": "",
+      "dnp": false,
+      "uuid": "27f06741-3f47-5a5c-b808-b1be32ffb80c",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/2bfedec8-c41b-5731-b115-f80a67b2f11d"
+    },
+    "D203": {
+      "kind": "Z",
+      "value": "ZMM5V1",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D_Zener",
+      "pins": {
+        "1": "RAZ2_ZENER_K",
+        "2": "RAZ2_CLIP"
+      },
+      "group": "Razor 2",
+      "description": "",
+      "dnp": false,
+      "uuid": "00d2d76a-242b-591a-902b-de28a3552907",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/2bfedec8-c41b-5731-b115-f80a67b2f11d"
+    },
+    "D204": {
+      "kind": "Z",
+      "value": "ZMM5V1",
+      "footprint": "Diode_SMD:D_MiniMELF",
+      "lib": "Device:D_Zener",
+      "pins": {
+        "1": "RAZ2_ZENER_K",
+        "2": "GND"
+      },
+      "group": "Razor 2",
+      "description": "",
+      "dnp": false,
+      "uuid": "38af3912-722d-5f0c-8da0-a37ccc07235a",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/2bfedec8-c41b-5731-b115-f80a67b2f11d"
+    },
+    "J20": {
+      "kind": "JACK",
+      "value": "IN 2",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "RAZ2_IN",
+        "TN": "IN2_NORMAL",
+        "S": "GND"
+      },
+      "group": "Razor 2",
+      "description": "",
+      "dnp": false,
+      "uuid": "22f5cdb5-7603-5cd2-8886-ebed30773295",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/2bfedec8-c41b-5731-b115-f80a67b2f11d"
+    },
+    "J21": {
+      "kind": "JACK",
+      "value": "CV 2",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "RAZ2_CV",
+        "TN": "CV2_NORMAL",
+        "S": "GND"
+      },
+      "group": "Razor 2",
+      "description": "",
+      "dnp": false,
+      "uuid": "40b557ef-33a7-5a2c-8564-a948a5b8d7d6",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/2bfedec8-c41b-5731-b115-f80a67b2f11d"
+    },
+    "J22": {
+      "kind": "JACK",
+      "value": "OUT 2",
+      "footprint": "Arcore:Thonkiconn_PJ301M12",
+      "lib": "Connector_Audio:AudioJack2_SwitchT",
+      "pins": {
+        "T": "RAZ2_OUT",
+        "TN": null,
+        "S": "GND"
+      },
+      "group": "Razor 2",
+      "description": "",
+      "dnp": false,
+      "uuid": "3cc39588-477e-5d9c-a554-83228c50e523",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/2bfedec8-c41b-5731-b115-f80a67b2f11d"
+    },
+    "R301": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RAZ1_CLIP",
+        "2": "IN2_NORMAL"
+      },
+      "group": "Normal connections",
+      "description": "",
+      "dnp": false,
+      "uuid": "2ed160bc-5e87-5545-8d6b-c4c5d87fcb9a",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/473ebabc-dfe9-5032-8245-21e7e25cf8e8"
+    },
+    "R302": {
+      "kind": "R",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "lib": "Device:R",
+      "pins": {
+        "1": "RAZ1_CV",
+        "2": "CV2_NORMAL"
+      },
+      "group": "Normal connections",
+      "description": "",
+      "dnp": false,
+      "uuid": "6b3e96f4-1e9c-5855-ae55-de38c085fbeb",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/473ebabc-dfe9-5032-8245-21e7e25cf8e8"
+    },
+    "J1": {
+      "kind": "POWER",
+      "value": "EURORACK 10 UNSHROUDED",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical",
+      "lib": "Connector_Generic:Conn_02x05_Odd_Even",
+      "pins": {
+        "1": "RAW_N",
+        "2": "RAW_N",
+        "3": "GND",
+        "4": "GND",
+        "5": "GND",
+        "6": "GND",
+        "7": "GND",
+        "8": "GND",
+        "9": "RAW_P",
+        "10": "RAW_P"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "uuid": "3dd7116b-39cf-5270-82f9-134ba257f760",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/77d33993-6210-5d8b-b24e-5c3db07220de"
+    },
+    "D901": {
+      "kind": "SCHOTTKY",
+      "value": "MBR0540",
+      "footprint": "Diode_SMD:D_SOD-123",
+      "lib": "Device:D_Schottky",
+      "pins": {
+        "1": "+12V",
+        "2": "RAW_P"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "uuid": "ba356487-4a8b-5d04-92be-3d9aa37d911d",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/77d33993-6210-5d8b-b24e-5c3db07220de"
+    },
+    "D902": {
+      "kind": "SCHOTTKY",
+      "value": "MBR0540",
+      "footprint": "Diode_SMD:D_SOD-123",
+      "lib": "Device:D_Schottky",
+      "pins": {
+        "1": "RAW_N",
+        "2": "-12V"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "uuid": "610a0f46-afdd-5339-89c7-5173a35d41b4",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/77d33993-6210-5d8b-b24e-5c3db07220de"
+    },
+    "C901": {
+      "kind": "C",
+      "value": "10u 50V",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "uuid": "8127160c-45ba-539c-94ff-f8a926bfe953",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/77d33993-6210-5d8b-b24e-5c3db07220de"
+    },
+    "C902": {
+      "kind": "C",
+      "value": "10u 50V",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "-12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "uuid": "40968181-9d34-57ca-8ea1-65eca8f05b83",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/77d33993-6210-5d8b-b24e-5c3db07220de"
+    },
+    "C911": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U1",
+      "uuid": "7f44aebc-c28c-513c-be09-10246715b432",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/77d33993-6210-5d8b-b24e-5c3db07220de"
+    },
+    "C912": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "-12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U1",
+      "uuid": "9fc5e28b-777d-5d18-aa54-e9554e4e3e4c",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/77d33993-6210-5d8b-b24e-5c3db07220de"
+    },
+    "C913": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "+12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U2",
+      "uuid": "063c9d44-a2d5-5ab7-a43b-a8337582e7cf",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/77d33993-6210-5d8b-b24e-5c3db07220de"
+    },
+    "C914": {
+      "kind": "C",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "lib": "Device:C",
+      "pins": {
+        "1": "-12V",
+        "2": "GND"
+      },
+      "group": "Power",
+      "description": "",
+      "dnp": false,
+      "near": "U2",
+      "uuid": "5277dcbb-a2bc-58a0-b6a8-18ed4ab0c642",
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/77d33993-6210-5d8b-b24e-5c3db07220de"
+    }
+  },
+  "sheet_count": 5,
+  "power_connector": {
+    "x": 9.95,
+    "y": 11.5,
+    "rotation": 90,
+    "unshrouded": true
+  }
+}

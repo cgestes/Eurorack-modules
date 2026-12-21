@@ -1,0 +1,103 @@
+(footprint "Toggle_SPDT_4.7mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Tayda A-4567 ON-ON / A-5108 ON-OFF-ON drawing. M6 bushing; 4.7mm pitch; 2.4 x 1.2mm slots. Body height 9.5mm.")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "f7435c80-857c-4806-b44a-d974cb80f34f")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "MTS-102 / MTS-103"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e356a962-d1e8-4c2f-b20d-79497c93f3b7")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "80c28df8-126c-4ec7-b756-2b26a75cf1a6")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "451bcd3a-2efa-4343-8951-f4c2989733b6")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -4.2 -6.85)
+		(end 4.2 6.85)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "41e92206-7063-42b9-aad5-0bea55fb0347")
+	)
+	(fp_rect
+		(start -3.95 -6.6)
+		(end 3.95 6.6)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "78e1a89f-8172-4027-860a-a191c3215385")
+	)
+	(pad "1" thru_hole oval
+		(at 0 -4.7)
+		(size 3.2 2)
+		(drill oval 2.4 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "4f0e3ee0-e53e-4859-8d47-1642a9527fc0")
+	)
+	(pad "2" thru_hole oval
+		(at 0 0)
+		(size 3.2 2)
+		(drill oval 2.4 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "c007e0d9-05d5-475f-a790-9143e8126438")
+	)
+	(pad "3" thru_hole oval
+		(at 0 4.7)
+		(size 3.2 2)
+		(drill oval 2.4 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "a15d08d1-cb9c-46fb-80b4-5b14812a9cf2")
+	)
+	(embedded_fonts no)
+)

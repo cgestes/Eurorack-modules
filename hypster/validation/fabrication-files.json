@@ -1,0 +1,32 @@
+{
+  "electronics": {
+    "board_sha256": "6300e3fdc150c11c6e4e96dde45627c7e4e9498aa12bfbefbc8e458b9a38a8ac",
+    "zip_sha256": "982e29443cee145efbc5967b2c11f3e36fd5c0383c2a38b5106e156ab9581d6d",
+    "files": {
+      "hypster-F_Mask.gts": "27fac8f571409c71d1db2effc29eb4618e80ad9d9dff66f4f33395eb22610d9d",
+      "hypster-PTH.drl": "8aca32e7b9df33465c0afd37ec9f172f9535573bdf8e0721623b548179f7d36e",
+      "hypster-B_Cu.gbl": "1505b62e81d91355965e543027b0a116915c4ae58fe8278a61b8bbf0689a12f0",
+      "hypster-F_Silkscreen.gto": "582dad3b1f1bf76f70b3e459c70ae6528c2aa7cd50590e3537eef5f0a08fbd55",
+      "hypster-B_Silkscreen.gbo": "02ea5e1ba1578e08ee73081f425b51d20872603c5dcc29746d0742134c1e29ae",
+      "hypster-F_Cu.gtl": "9bcb3c562a0b18717e6dc181050001f55e0ba80bfb538968944a39721487e3c3",
+      "hypster-NPTH.drl": "d0d236f9dff51e4e90754c9971b79350375865e9c1a012dc4a7960ef96ebb06c",
+      "hypster-B_Mask.gbs": "95fe12cc8451d21ae2d1f35bbd4ba2d9820c89175d99acbdc9b9927cfe25e2c0",
+      "hypster-Edge_Cuts.gm1": "debd5c9955d2d74bcc70aa57e84e4eeb250c17807e7af95cb2ae66f41f9977cf"
+    }
+  },
+  "panel": {
+    "board_sha256": "d715ec2525843898ad6bc10c93c2812fe2b288b730a8487f017b8adc681d7b46",
+    "zip_sha256": "ef3a860ab7a4138ce5eac50c2b7ee5e7188d9237cb94820f9daca6ab0495ba62",
+    "files": {
+      "hypster-panel-F_Silkscreen.gto": "3947a981a771096a792c2e1291e4a0ed089ca339a607cc8c16d65659b62f3139",
+      "hypster-panel-B_Silkscreen.gbo": "3a26eb473c877ab766b6aa053f9f255042de1eeb20499321b8b68e53bdd978c9",
+      "hypster-panel-PTH.drl": "2fba83498878c6eb991afbf8f9271421a3abeef8fbae747fab249f2936c62f43",
+      "hypster-panel-Edge_Cuts.gm1": "fe450e8c2d061c154003c8b81ad5e3303b97c753c203a5dc3aa6189dc5b3701b",
+      "hypster-panel-B_Mask.gbs": "c4b00e84d6cd4347c3d02449bea276ef98869172ea36e86ead7bb9eaaaa1ef4c",
+      "hypster-panel-B_Cu.gbl": "0172ac81d7d6ef296b907b5b1a4dcfbdf0c4855249efe9dfdd9c022bc807482b",
+      "hypster-panel-F_Mask.gts": "45956a57c6b21e329dc60f6a902ea308314b3f57156ca207fcd9937a7265c790",
+      "hypster-panel-F_Cu.gtl": "a2076b25f65fb9c7e6a134317883dd597fde060df073703072d1bc44be5e0d3a",
+      "hypster-panel-NPTH.drl": "95cee86e8856fa1c0fe24df3b9d8c5f697b4ec334c5baa2e7bd6dd936bf1c648"
+    }
+  }
+}

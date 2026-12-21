@@ -1,0 +1,322 @@
+{
+  "size_mm": [
+    60.6,
+    128.5
+  ],
+  "front_credit": "NLC",
+  "apertures": [
+    {
+      "name": "rail",
+      "center_mm": [
+        7.45,
+        3
+      ],
+      "size_mm": [
+        5,
+        3.25
+      ]
+    },
+    {
+      "name": "rail",
+      "center_mm": [
+        53.15,
+        3
+      ],
+      "size_mm": [
+        5,
+        3.25
+      ]
+    },
+    {
+      "name": "rail",
+      "center_mm": [
+        7.45,
+        125.5
+      ],
+      "size_mm": [
+        5,
+        3.25
+      ]
+    },
+    {
+      "name": "rail",
+      "center_mm": [
+        53.15,
+        125.5
+      ],
+      "size_mm": [
+        5,
+        3.25
+      ]
+    },
+    {
+      "name": "RV23",
+      "center_mm": [
+        10.3,
+        24
+      ],
+      "size_mm": [
+        7.5,
+        7.5
+      ]
+    },
+    {
+      "name": "RV25",
+      "center_mm": [
+        10.3,
+        44
+      ],
+      "size_mm": [
+        7.5,
+        7.5
+      ]
+    },
+    {
+      "name": "RV27",
+      "center_mm": [
+        30.3,
+        24
+      ],
+      "size_mm": [
+        7.5,
+        7.5
+      ]
+    },
+    {
+      "name": "RV34",
+      "center_mm": [
+        50.3,
+        24
+      ],
+      "size_mm": [
+        7.5,
+        7.5
+      ]
+    },
+    {
+      "name": "RV36",
+      "center_mm": [
+        50.3,
+        44
+      ],
+      "size_mm": [
+        7.5,
+        7.5
+      ]
+    },
+    {
+      "name": "RV43",
+      "center_mm": [
+        30.3,
+        44
+      ],
+      "size_mm": [
+        7.5,
+        7.5
+      ]
+    },
+    {
+      "name": "RV45",
+      "center_mm": [
+        30.3,
+        64
+      ],
+      "size_mm": [
+        7.5,
+        7.5
+      ]
+    },
+    {
+      "name": "J10",
+      "center_mm": [
+        10.3,
+        78.5
+      ],
+      "size_mm": [
+        6.4,
+        6.4
+      ]
+    },
+    {
+      "name": "J11",
+      "center_mm": [
+        30.3,
+        78.5
+      ],
+      "size_mm": [
+        6.4,
+        6.4
+      ]
+    },
+    {
+      "name": "J12",
+      "center_mm": [
+        50.3,
+        78.5
+      ],
+      "size_mm": [
+        6.4,
+        6.4
+      ]
+    },
+    {
+      "name": "D111",
+      "center_mm": [
+        8,
+        91
+      ],
+      "size_mm": [
+        5.2,
+        5.2
+      ]
+    },
+    {
+      "name": "J101",
+      "center_mm": [
+        8,
+        99
+      ],
+      "size_mm": [
+        6.4,
+        6.4
+      ]
+    },
+    {
+      "name": "J111",
+      "center_mm": [
+        8,
+        112
+      ],
+      "size_mm": [
+        6.4,
+        6.4
+      ]
+    },
+    {
+      "name": "D112",
+      "center_mm": [
+        22.6,
+        91
+      ],
+      "size_mm": [
+        5.2,
+        5.2
+      ]
+    },
+    {
+      "name": "J102",
+      "center_mm": [
+        22.6,
+        99
+      ],
+      "size_mm": [
+        6.4,
+        6.4
+      ]
+    },
+    {
+      "name": "J112",
+      "center_mm": [
+        22.6,
+        112
+      ],
+      "size_mm": [
+        6.4,
+        6.4
+      ]
+    },
+    {
+      "name": "D113",
+      "center_mm": [
+        38,
+        91
+      ],
+      "size_mm": [
+        5.2,
+        5.2
+      ]
+    },
+    {
+      "name": "J103",
+      "center_mm": [
+        38,
+        99
+      ],
+      "size_mm": [
+        6.4,
+        6.4
+      ]
+    },
+    {
+      "name": "J113",
+      "center_mm": [
+        38,
+        112
+      ],
+      "size_mm": [
+        6.4,
+        6.4
+      ]
+    },
+    {
+      "name": "D114",
+      "center_mm": [
+        52.6,
+        91
+      ],
+      "size_mm": [
+        5.2,
+        5.2
+      ]
+    },
+    {
+      "name": "J104",
+      "center_mm": [
+        52.6,
+        99
+      ],
+      "size_mm": [
+        6.4,
+        6.4
+      ]
+    },
+    {
+      "name": "J114",
+      "center_mm": [
+        52.6,
+        112
+      ],
+      "size_mm": [
+        6.4,
+        6.4
+      ]
+    },
+    {
+      "name": "SW1",
+      "center_mm": [
+        10.3,
+        64
+      ],
+      "size_mm": [
+        6.5,
+        6.5
+      ]
+    },
+    {
+      "name": "SW2",
+      "center_mm": [
+        50.3,
+        64
+      ],
+      "size_mm": [
+        6.5,
+        6.5
+      ]
+    }
+  ],
+  "copper_defects_153um": 0,
+  "mask_defects_150um": 0,
+  "silk_defects_150um": 0,
+  "mask_without_copper_area_mm2": 0.0,
+  "silk_mask_clearance_150um": 0
+}

@@ -1,0 +1,11 @@
+{
+  "source": "reference/build-and-bom.pdf",
+  "resistor_counts": {
+    "100k": 60,
+    "1k": 16,
+    "10k": 16
+  },
+  "match_after_documented_changes": true,
+  "changes_documented_in": "circuit-review.md",
+  "circuit_function_bench_verified": false
+}

@@ -1,0 +1,380 @@
+{
+  "components": 111,
+  "native_schematic_to_pcb_mismatches": [],
+  "both_power_rails_series_protected": true,
+  "raw_power_nodes": {
+    "RAW_N": [
+      "D902:1",
+      "J1:1",
+      "J1:2"
+    ],
+    "RAW_P": [
+      "J1:9",
+      "J1:10",
+      "D901:2"
+    ]
+  },
+  "decoupling_placement": [
+    {
+      "capacitor": "C914",
+      "ic": "U2",
+      "rail": "-12V",
+      "rail_pad_centre_distance_mm": 7.784
+    },
+    {
+      "capacitor": "C919",
+      "ic": "U4",
+      "rail": "+12V",
+      "rail_pad_centre_distance_mm": 7.783
+    },
+    {
+      "capacitor": "C920",
+      "ic": "U4",
+      "rail": "-12V",
+      "rail_pad_centre_distance_mm": 7.783
+    },
+    {
+      "capacitor": "C912",
+      "ic": "U1",
+      "rail": "-12V",
+      "rail_pad_centre_distance_mm": 6.909
+    },
+    {
+      "capacitor": "C916",
+      "ic": "U3",
+      "rail": "-12V",
+      "rail_pad_centre_distance_mm": 6.909
+    },
+    {
+      "capacitor": "C911",
+      "ic": "U1",
+      "rail": "+12V",
+      "rail_pad_centre_distance_mm": 6.191
+    },
+    {
+      "capacitor": "C915",
+      "ic": "U3",
+      "rail": "+12V",
+      "rail_pad_centre_distance_mm": 6.191
+    },
+    {
+      "capacitor": "C913",
+      "ic": "U2",
+      "rail": "+12V",
+      "rail_pad_centre_distance_mm": 4.297
+    },
+    {
+      "capacitor": "C917",
+      "ic": "U5",
+      "rail": "+12V",
+      "rail_pad_centre_distance_mm": 3.981
+    },
+    {
+      "capacitor": "C918",
+      "ic": "U5",
+      "rail": "-12V",
+      "rail_pad_centre_distance_mm": 2.935
+    }
+  ],
+  "nearest_available_100n": [
+    {
+      "ic": "U2",
+      "supply_pin": "4",
+      "rail": "-12V",
+      "nearest_100n": "C914",
+      "pad_centre_distance_mm": 7.784
+    },
+    {
+      "ic": "U4",
+      "supply_pin": "4",
+      "rail": "+12V",
+      "nearest_100n": "C919",
+      "pad_centre_distance_mm": 7.783
+    },
+    {
+      "ic": "U4",
+      "supply_pin": "11",
+      "rail": "-12V",
+      "nearest_100n": "C920",
+      "pad_centre_distance_mm": 7.783
+    },
+    {
+      "ic": "U3",
+      "supply_pin": "11",
+      "rail": "-12V",
+      "nearest_100n": "C916",
+      "pad_centre_distance_mm": 6.909
+    },
+    {
+      "ic": "U1",
+      "supply_pin": "11",
+      "rail": "-12V",
+      "nearest_100n": "C912",
+      "pad_centre_distance_mm": 6.909
+    },
+    {
+      "ic": "U3",
+      "supply_pin": "4",
+      "rail": "+12V",
+      "nearest_100n": "C915",
+      "pad_centre_distance_mm": 6.191
+    },
+    {
+      "ic": "U1",
+      "supply_pin": "4",
+      "rail": "+12V",
+      "nearest_100n": "C911",
+      "pad_centre_distance_mm": 6.191
+    },
+    {
+      "ic": "U2",
+      "supply_pin": "8",
+      "rail": "+12V",
+      "nearest_100n": "C913",
+      "pad_centre_distance_mm": 4.297
+    },
+    {
+      "ic": "U5",
+      "supply_pin": "8",
+      "rail": "+12V",
+      "nearest_100n": "C917",
+      "pad_centre_distance_mm": 3.981
+    },
+    {
+      "ic": "U5",
+      "supply_pin": "4",
+      "rail": "-12V",
+      "nearest_100n": "C918",
+      "pad_centre_distance_mm": 2.935
+    }
+  ],
+  "opposite_side_lead_courtyard_intersections": [],
+  "routed_net_geometry": {
+    "+12V": {
+      "track_length_mm": 186.82,
+      "vias": 9
+    },
+    "-12V": {
+      "track_length_mm": 138.489,
+      "vias": 9
+    },
+    "A_CV": {
+      "track_length_mm": 35.663,
+      "vias": 1
+    },
+    "A_FB": {
+      "track_length_mm": 27.716,
+      "vias": 1
+    },
+    "A_LED": {
+      "track_length_mm": 10.491,
+      "vias": 1
+    },
+    "A_LIMIT": {
+      "track_length_mm": 7.632,
+      "vias": 0
+    },
+    "A_SAT": {
+      "track_length_mm": 13.255,
+      "vias": 0
+    },
+    "A_SLOW": {
+      "track_length_mm": 41.962,
+      "vias": 0
+    },
+    "A_SUM1": {
+      "track_length_mm": 60.639,
+      "vias": 5
+    },
+    "A_SUM2": {
+      "track_length_mm": 23.815,
+      "vias": 3
+    },
+    "A_SUM3": {
+      "track_length_mm": 26.096,
+      "vias": 2
+    },
+    "A_X": {
+      "track_length_mm": 14.024,
+      "vias": 1
+    },
+    "A_XRAW": {
+      "track_length_mm": 36.059,
+      "vias": 3
+    },
+    "A_Y": {
+      "track_length_mm": 19.477,
+      "vias": 2
+    },
+    "A_YRAW": {
+      "track_length_mm": 46.127,
+      "vias": 5
+    },
+    "A_Z": {
+      "track_length_mm": 76.165,
+      "vias": 2
+    },
+    "A_ZBUF": {
+      "track_length_mm": 29.769,
+      "vias": 0
+    },
+    "A_ZRAW": {
+      "track_length_mm": 40.822,
+      "vias": 4
+    },
+    "DIFF_AMP": {
+      "track_length_mm": 27.852,
+      "vias": 2
+    },
+    "DIFF_N": {
+      "track_length_mm": 45.836,
+      "vias": 2
+    },
+    "DIFF_P": {
+      "track_length_mm": 27.36,
+      "vias": 3
+    },
+    "GND": {
+      "track_length_mm": 465.815,
+      "vias": 4
+    },
+    "I_LED": {
+      "track_length_mm": 36.628,
+      "vias": 1
+    },
+    "I_SAT": {
+      "track_length_mm": 20.234,
+      "vias": 2
+    },
+    "I_SLOW": {
+      "track_length_mm": 38.17,
+      "vias": 2
+    },
+    "I_SUM1": {
+      "track_length_mm": 41.867,
+      "vias": 3
+    },
+    "I_SUM2": {
+      "track_length_mm": 26.589,
+      "vias": 2
+    },
+    "I_SUM3": {
+      "track_length_mm": 16.816,
+      "vias": 2
+    },
+    "I_X": {
+      "track_length_mm": 53.858,
+      "vias": 1
+    },
+    "I_XRAW": {
+      "track_length_mm": 46.445,
+      "vias": 2
+    },
+    "I_Y": {
+      "track_length_mm": 38.419,
+      "vias": 2
+    },
+    "I_YRAW": {
+      "track_length_mm": 33.749,
+      "vias": 0
+    },
+    "I_Z": {
+      "track_length_mm": 41.925,
+      "vias": 2
+    },
+    "I_ZBUF": {
+      "track_length_mm": 13.669,
+      "vias": 0
+    },
+    "I_ZRAW": {
+      "track_length_mm": 25.496,
+      "vias": 2
+    },
+    "MINUS": {
+      "track_length_mm": 5.767,
+      "vias": 0
+    },
+    "NEG": {
+      "track_length_mm": 6.621,
+      "vias": 0
+    },
+    "PLUS": {
+      "track_length_mm": 13.243,
+      "vias": 0
+    },
+    "POS": {
+      "track_length_mm": 13.783,
+      "vias": 0
+    },
+    "RAW_N": {
+      "track_length_mm": 10.215,
+      "vias": 0
+    },
+    "RAW_P": {
+      "track_length_mm": 12.973,
+      "vias": 0
+    },
+    "T_CV": {
+      "track_length_mm": 10.638,
+      "vias": 0
+    },
+    "T_FB": {
+      "track_length_mm": 27.035,
+      "vias": 1
+    },
+    "T_LED": {
+      "track_length_mm": 16.352,
+      "vias": 0
+    },
+    "T_SAT": {
+      "track_length_mm": 16.831,
+      "vias": 2
+    },
+    "T_SLOW": {
+      "track_length_mm": 89.586,
+      "vias": 1
+    },
+    "T_SUM1": {
+      "track_length_mm": 38.24,
+      "vias": 4
+    },
+    "T_SUM2": {
+      "track_length_mm": 11.033,
+      "vias": 0
+    },
+    "T_SUM3": {
+      "track_length_mm": 34.263,
+      "vias": 3
+    },
+    "T_X": {
+      "track_length_mm": 30.565,
+      "vias": 1
+    },
+    "T_XRAW": {
+      "track_length_mm": 49.436,
+      "vias": 4
+    },
+    "T_Y": {
+      "track_length_mm": 75.598,
+      "vias": 0
+    },
+    "T_YRAW": {
+      "track_length_mm": 41.048,
+      "vias": 3
+    },
+    "T_Z": {
+      "track_length_mm": 101.004,
+      "vias": 3
+    },
+    "T_ZBUF": {
+      "track_length_mm": 30.758,
+      "vias": 2
+    },
+    "T_ZRAW": {
+      "track_length_mm": 48.525,
+      "vias": 4
+    }
+  },
+  "physical_fit_verified": false,
+  "analogue_function_verified": false
+}
