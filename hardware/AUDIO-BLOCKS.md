@@ -51,7 +51,7 @@ CV                   -> 6.8k -> BAS70WS (K) ->      out: 0 V = unity, +5 V = off
 * The `1 MΩ` leg gives `2 dB` per volt. Below about `0.7 V` the diode conducts and the `6.8 kΩ` leg closes the VCA: `4 V −1.7 dB`, `2.5 V −4.6 dB`, `1 V −7.5 dB`, `0.5 V −25 dB`, `0 V −98 dB`.
 * Add a second pair of legs for a balance control. The two attenuations add.
 * Set the `(+)` reference slightly low, so the output rests firmly at `0 V` at full level.
-* Clamp the CV input to `+5 V` (`2.2 kΩ` and a `BAS70WS`). Otherwise a `10 V` envelope cancels the other legs and undoes a hard pan.
+* Clamp the CV input to both `+5 V` and `GND` (`2.2 kΩ` and two `BAS70WS` diodes). That stops a `10 V` envelope from cancelling a hard pan and keeps bipolar `±10 V` LFOs off the op-amp ESD diodes.
 
 ---
 

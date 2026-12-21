@@ -8,7 +8,7 @@
 |---|---|---:|---:|---:|---|
 | [B:MIX · 10 HP](B-MIX/B-MIX.kicad_pro) | [Stereo mixer](B-MIX/B-MIX.pdf) | 13 | 8 | 580 | 111 mA on +12 V, 77 mA on −12 V |
 | [B:SEND · 14 HP](B-SEND/B-SEND.kicad_pro) | [Stereo sends](B-SEND/B-SEND.pdf) | 11 | 7 | 267 | 67 mA on +12 V, 48 mA on −12 V |
-| [B:CV · 8 HP](B-CV/B-CV.kicad_pro) | [Balance and VCA](B-CV/B-CV.pdf) | 9 | 4 | 230 | 33 mA on +12 V |
+| [B:CV · 8 HP](B-CV/B-CV.kicad_pro) | [Balance and VCA](B-CV/B-CV.pdf) | 9 | 4 | 236 | 33 mA on +12 V |
 
 Keep the folders intact. Each project has its own symbol library and panel footprints. Every part has a footprint, and its pads are checked against KiCad 10. The current figures come from typical datasheet values. LEDs and headphones add to them.
 
@@ -81,7 +81,7 @@ Sheet 9: main bus, 4.7 µF, 20 kΩ, dual A10k volume knob RV701, [OPA1688](https
 
 ## B:CV behaviour
 
-K is the balance knob voltage, 0 to +5 V. BAL takes −5 to +5 V and rests at the centre when nothing is plugged in. VCA takes 0 to +5 V and rests at +5 V. Higher voltages are clamped, so a hot envelope is safe and does not disturb the balance.
+K is the balance knob voltage, 0 to +5 V. BAL takes −5 to +5 V and rests at the centre when nothing is plugged in. VCA takes 0 to +5 V and rests at +5 V. Dual Schottky clamps (`2.2 kΩ` + `BAS70WS` to `+5 V` and `GND`) keep hot envelopes and bipolar `±10 V` LFOs safe and off the op-amp ESD diodes.
 
 Each channel uses one TLV9064:
 

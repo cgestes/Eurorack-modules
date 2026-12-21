@@ -291,10 +291,11 @@ def control(b,i):
  jack(p,72,47,'bcv'+i,'BAL','BAL',G)
  jack(p,112,47,'vca'+i,'VCA','VCA','NORM')
  p.R(121,59,v.R_NORM);p.left(117,59,F);p.right(125,59,'NORM')
- # Voltages above +5 V are clamped, so a hot envelope cannot cancel the balance.
- p.R(148,43,v.R_CLAMP);p.left(144,43,'VCA');p.wire((152,43),(166,43));p.label(166,43,'VC')
- p.wire((158,43),(158,46));p.obj('DVD',158,50,v.DIODE);p.wire((158,54),(158,57));p.label(158,57,F)
- note(p,190,35,'Law','GL = 10 - 2K - BAL and GR = 2K + BAL, both limited to 0 to +5 V. +5 V is full level.','Each command adds 2 dB per volt below +5 V on VCA and on GL or GR.','Below about 0.7 V the diode legs take over and close the VCA.','VCA: 0 to +5 V, unplugged = +5 V. BAL: -5 to +5 V, unplugged = centre.')
+ # Voltages above +5 V or below 0 V are clamped, so hot envelopes and bipolar +/-10 V LFOs are safe.
+ p.R(146,43,v.R_CLAMP);p.left(142,43,'VCA');p.wire((150,43),(176,43));p.label(176,43,'VC')
+ p.wire((154,43),(154,46));p.obj('DVD',154,50,v.DIODE);p.wire((154,54),(154,57));p.label(154,57,F)
+ p.wire((170,43),(170,46));p.obj('DVU',170,50,v.DIODE);p.wire((170,54),(170,57));p.label(170,57,G)
+ note(p,192,35,'Law','GL = 10 - 2K - BAL and GR = 2K + BAL, both limited to 0 to +5 V. +5 V is full level.','Each command adds 2 dB per volt below +5 V on VCA and on GL or GR.','Below about 0.7 V the diode legs take over and close the VCA.','VCA: 0 to +5 V (unplugged = +5 V, +/-10 V safe). BAL: -5 to +5 V (unplugged = centre).')
  p.line(14,66,315,66)
  network(p,92,106,'02     Left gain (GL)','@VMID',[('K',v.R_K),('BAL',v.R_BAL)],v.R_PANF,'GL')
  network(p,212,106,'03     Right gain (GR)',[('K',v.R_K),('BAL',v.R_BAL)],[(G,v.R_K)],v.R_PANF,'GR')

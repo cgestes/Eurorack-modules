@@ -1,11 +1,11 @@
 # verify.py (KiCad 10.0.5, ngspice)
 B-MIX    13 sheets, 580 parts, 361 nets including NC, 1534 pins, 36 panel sites
 B-SEND    11 sheets, 267 parts, 189 nets including NC, 802 pins, 27 panel sites
-B-CV    9 sheets, 230 parts, 129 nets including NC, 584 pins, 18 panel sites
+B-CV    9 sheets, 236 parts, 129 nets including NC, 596 pins, 18 panel sites
 B-MIX    lowest phase margin with gain OPA1679 64 deg at 11.9 MHz (POST1L), TLV9064 60 deg at 7.1 MHz (/Channel_1/VC_L)
 B-SEND    lowest phase margin with gain OPA1679 73 deg at 9.1 MHz (/Bank_A/BUS_L)
 B-CV    lowest phase margin with gain TLV9064 70 deg at 4.0 MHz (Net-(C103-Pad2))
-B-CV law from the netlist, 4500 outputs at 10, 27 and 50 C. L/R in dB: rest 0.0/0.0; VCA 4 V -1.7/-1.8, 2.5 V -4.6/-4.7, 1 V -7.5/-7.6, 0.5 V -24.9/-25.0, 0 V -98.3/-98.3; balance 60% -1.6/0.0, 75% -4.5/0.0, 90% -7.5/0.0, 100% -98.3/0.0; 100% with VCA 12 V -98.3/0.0
+B-CV law from the netlist, 5040 outputs at 10, 27 and 50 C. L/R in dB: rest 0.0/0.0; VCA 4 V -1.7/-1.8, 2.5 V -4.6/-4.7, 1 V -7.5/-7.6, 0.5 V -24.9/-25.0, 0 V -98.3/-98.3; balance 60% -1.6/0.0, 75% -4.5/0.0, 90% -7.5/0.0, 100% -98.3/0.0; 100% with VCA 12 V -98.3/0.0
 PASS 81 panel sites 194 header pins
 
 # operating_points.py (ngspice)
@@ -28,7 +28,7 @@ Regulator  preload at least 10.0 mA, 59 mW in the resistor
 Supply  B-MIX idle, typical: 111 mA on +12 V, 77 mA on -12 V
 Supply  B-SEND idle, typical: 67 mA on +12 V, 48 mA on -12 V
 Supply  B-CV idle, typical: 33 mA on +12 V
-B:CV clamps  six VCA inputs at +12 V feed 18 mA into +5 V. The module uses at least 24 mA of it.
+B:CV clamps  six VCA inputs at +12 V feed 18 mA into +5 V (module uses >= 24 mA); -12 V puts 62 mW in 2k2 (< 100 mW 0603).
 LEDs  64 idle corners stay dark. Turn-on 46 to 75 mV after the diode. Current 0.8 mA at 5 V peak and 1.9 mA at clipping, set by the 1k emitter resistor.
 Peak warning  9.50 V at the detector, about 10.0 V on the bus, 1.0 dB below clipping. The hold node recovers to half in 15 ms.
 Peak warning  a 5 V pulse stays green. A 4 ms, 10.5 V pulse of either sign lights red for 23 ms.

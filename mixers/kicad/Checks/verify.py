@@ -235,7 +235,8 @@ class Module:
    eq(self.val[self.panel['bal'+i]],v.POT_BAL)
    eq((self.jack('bal'+i,3),self.jack('bal'+i,1)),('+5C','GND'))
    eq(self.jack('bcv'+i,'TN'),'GND');eq(self.link(self.jack('vca'+i,'TN'),v.R_NORM),'+5C')
-   vc=self.link(self.jack('vca'+i,'T'),v.R_CLAMP);assert '+5C' in self.links(vc,v.DIODE,2)
+   vc=self.link(self.jack('vca'+i,'T'),v.R_CLAMP)
+   assert '+5C' in self.links(vc,v.DIODE,2) and 'GND' in self.links(vc,v.DIODE,1)
   return law(self)
 
  def margins(self):
@@ -292,7 +293,7 @@ def law(t):
    net+=[f'Rplug{key}{i} {src} {tip} 0.01',f'Rnorm{key}{i} {tip} {tn} 1e9']
   net+=[f'Rload{i}{s} {name("CV"+i+s)} 0 {{r_cvpd}}' for s in 'LR']
  points=[(k/20,0,None) for k in range(21)]+[(.5,0,x/10) for x in range(0,51)]
- points+=[(k,0,x) for k in (0,.75,1) for x in (0,1,2.5,5,8,10,12)]+[(k,b,x) for k in (0,.25,.5,1) for b in (-5,-2.5,2.5,5) for x in (None,2.5)]
+ points+=[(k,0,x) for k in (0,.5,.75,1) for x in (-10,-5,0,1,2.5,5,8,10,12)]+[(k,b,x) for k in (0,.25,.5,1) for b in (-5,-2.5,2.5,5) for x in (None,2.5)]
  plugged=lambda on:[f'alter Rplugvca{i} {.01 if on else 1e9}' for i in '123456']+[f'alter Rnormvca{i} {1e9 if on else .01}' for i in '123456']
  # One run per temperature. The points without a VCA cable come first.
  points.sort(key=lambda q:q[2] is not None)
@@ -319,7 +320,7 @@ def law(t):
   assert min(db(.5))>-.05 and min(db(.5,0,5))>-.05,(temp,db(.5))
   for x,lo,hi in ((4,-2.05,-1.35),(2.5,-5,-4.25),(1,-8,-7.1)):
    assert lo<min(db(.5,0,x))<=max(db(.5,0,x))<hi,(temp,x,db(.5,0,x))
-  assert max(db(.5,0,0))<-90,(temp,db(.5,0,0))
+  assert max(db(.5,0,0))<-90 and max(db(.5,0,-10))<-90,(temp,db(.5,0,0),db(.5,0,-10))
   for off,k in ((0,1),(1,0)):       # clockwise turns left down
    for x in (5,8,10,12):
     q=db(k,0,x);assert q[off]<-90 and q[1-off]>-.2,(temp,k,x,q)

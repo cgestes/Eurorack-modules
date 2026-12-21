@@ -108,11 +108,12 @@ for module, knobs in (('B-MIX', 6*v.VCC/(track+shunt)), ('B-SEND', 0), ('B-CV', 
     logic = IQ['TLV9064']*n['TLV9064']+1e3*(knobs+v.VCC/load)+6             # 6 mA for the regulator itself
     show('Supply', f'{module} idle, typical: {audio+logic:.0f} mA on +12 V'+(f', {audio:.0f} mA on -12 V' if audio else ''))
 
-# B:CV clamps: six VCA inputs at +12 V must not push the +5 V rail up. The regulator cannot sink current.
+# B:CV clamps: six VCA inputs at +12 V must not push +5 V up; -12 V must stay inside 0603 resistor rating.
 pushed = 6e3*(12-v.VCC-0.35)/num(v.R_CLAMP)
 used = 6*IQ['TLV9064']*0.8+1e3*(v.VCC/load+6*v.VCC/num(v.POT_BAL))
-assert pushed < used, (pushed, used)
-show('B:CV clamps', f'six VCA inputs at +12 V feed {pushed:.0f} mA into +5 V. The module uses at least {used:.0f} mA of it.')
+clamp_neg_w = (12-0.35)**2/num(v.R_CLAMP)
+assert pushed < used and clamp_neg_w < 0.08, (pushed, used, clamp_neg_w)
+show('B:CV clamps', f'six VCA inputs at +12 V feed {pushed:.0f} mA into +5 V (module uses >= {used:.0f} mA); -12 V puts {1e3*clamp_neg_w:.0f} mW in {v.R_CLAMP} (< 100 mW 0603).')
 
 # 8. LEDs: dark at idle in every corner, current set by the emitter resistor
 corners = list(itertools.product([4.75, 5.25], rng(num(v.R_DARK), .01), rng(num(v.R_EMIT), .01), rng(num(v.R_DIVT), .01), rng(num(v.R_DIVB), .01), [-.0016, .0016]))

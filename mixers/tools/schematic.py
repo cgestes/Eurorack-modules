@@ -71,8 +71,9 @@ passive('D','D',diode,DFP,(2,1),leng=3,top=2.3)
 # Reversed horizontal diode (K left pin 1, A right pin 2).
 reg('DR','D',[(diode(lambda x,y:(-x,y)),[pin(1,'~',-4,0,0,leng=3),pin(2,'~',4,0,180,leng=3)])],DFP,True,False,(0,-3.9),(0,-2.3))
 reg('Lamp','D',[(diode(lambda a,b:(a,b))+poly((-.6,-1.4),(.7,-2.7),(.15,-2.62))+poly((.7,-1.2),(2,-2.5),(1.4,-2.45)),[pin(2,'A',-4,0,leng=3),pin(1,'K',4,0,180,leng=3)])],'LED_SMD:LED_0402_1005Metric',True,False,(0,2.1),(0,3.8))
-# Vertical diode, A (pin 2) on top and K (pin 1) below.
-reg('DVD','D',[(diode(lambda x,y:(y,-x)),[pin(2,'~',0,-4,270,leng=3),pin(1,'~',0,4,90,leng=3)])],DFP,True,False,(4,-1),(4,1))
+# Vertical diodes: DVD has A (pin 2) on top and K (pin 1) below; DVU has K (pin 1) on top and A (pin 2) below.
+reg('DVD','D',[(diode(lambda x,y:(-y,x)),[pin(2,'~',0,-4,270,leng=3),pin(1,'~',0,4,90,leng=3)])],DFP,True,False,(4,-1),(4,1))
+reg('DVU','D',[(diode(lambda x,y:(y,-x)),[pin(1,'~',0,-4,270,leng=3),pin(2,'~',0,4,90,leng=3)])],DFP,True,False,(4,-1),(4,1))
 def opunit(a,b,c):
  return (poly((-5,-5.7),(-5,5.7),(5,0),(-5,-5.7),w=.25,f='background'),[pin(a,'−',-8,-3,0,'input',3),pin(b,'+',-8,3,0,'input',3),pin(c,'~',8,0,180,'output',3)])
 def powunit(p,m,extras=[]):
@@ -171,7 +172,7 @@ class Page:
   inst=self.id()
   a=f'(symbol (lib_id "{K}:{k}") (at {pt(x,y)} 0)(unit UNIT)(exclude_from_sim no)(in_bom {"no" if power else "yes"})(on_board yes)(dnp no)(uuid "{inst}")'
   for key,val,off in [('Reference','REF',rp or d['r']),('Value',v,vp or d['v'])]:
-   a+=prop(key,val,x+off[0],y+off[1],power,'left' if (k in ['RV','CV','CPV','CPVN','DVD','MMBT3904'] and off[0]>0) else 'right' if k in ['Pot','Dual'] else '',.93 if key=='Value' else .96)
+   a+=prop(key,val,x+off[0],y+off[1],power,'left' if (k in ['RV','CV','CPV','CPVN','DVD','DVU','MMBT3904'] and off[0]>0) else 'right' if k in ['Pot','Dual'] else '',.93 if key=='Value' else .96)
   a+=prop('Footprint',fp,x,y,True)+prop('Datasheet',d['src'],x,y,True)
   for n,(_,pins) in enumerate(d['units'],1):
    for no,lab,ox,oy,ang,e,z in pins:
