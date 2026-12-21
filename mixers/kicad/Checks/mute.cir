@@ -15,10 +15,10 @@ Scv2 0 gated mute 0 sel
 Rfast gated fcv 1k
 Cfast fcv 0 10n
 Rcv fcv plus 20.5k
-* Dedicated mute pole + 2M2 fail-safe + asymmetric clickless slew (150k close, BAS70WS+6k8 open, 100n)
+* Dedicated mute pole + 220k fast startup pull-up + asymmetric clickless slew (150k close, BAS70WS+6k8 open, 100n)
 Sm1 0 mraw live 0 sel
 Sm2 vspan mraw mute 0 sel
-Rpull vspan mraw 2.2meg
+Rpull vspan mraw 220k
 Rclose mraw mlp 150k
 Dopen mlp dmid Dsch
 Ropen dmid mraw 6.8k

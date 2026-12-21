@@ -1,10 +1,10 @@
-* Ideal one-side full-level review of B:MIX A2.3.
-* Pure OPA1679 inverting channel + SSI2164 (20k/20k) + Main 10k sum + 470R out.
-* AC-coupled SSI2162 (22k/10k) + OPA1688 + 4.7R + G6K-2F-Y (0.05R) headphones.
+* Ideal one-side full-level review of B:MIX A2.3.1.
+* Pure OPA1679 inverting channel (4u7 X7R coupling) + SSI2164 Class AB (20k/20k) + Main 10k sum + 470R out.
+* AC-coupled SSI2162 (22k/5k6) + OPA1688 (WSON-8 DRG) + 4.7R + G6K-2F-Y (0.05R) headphones.
 Vin jack 0 dc 0 ac 1
 R1 jack rf 2.2k
 Crf rf 0 150p
-C1 rf a 1u
+C1 rf a 4.7u
 R2 a invn 68k
 Rf1 n invn 68k
 Cf1 n invn 10p
@@ -27,13 +27,13 @@ Rinv2 bus rest 10k
 Ep bus 0 0 rest 1e7
 Rout bus out 470
 Rload out 0 100k
-* Headphones: AC coupled 1u -> 22k -> SSI2162 -> 10k || 47p -> OPA1688 -> 4.7R -> G6K (0.05R)
-Chp neg hpa 1u
+* Headphones: AC coupled 4.7u -> 22k -> SSI2162 -> 5.6k || 82p -> OPA1688 -> 4.7R -> G6K (0.05R)
+Chp neg hpa 4.7u
 R210 hpa phi 22k
 Vph phi 0 0
 F2162 0 phiv Vph 1
-R212 phpre phiv 10k
-C67 phpre phiv 47p
+R212 phpre phiv 5.6k
+C67 phpre phiv 82p
 Eph phpre 0 0 phiv 1e7
 Ebuf phdrv 0 phpre 0 1
 R213 phdrv pre 4.7

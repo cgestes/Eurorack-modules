@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A2.3 calculation and SPICE regressions. Use Python 3 and ngspice. No device macro-models."""
+"""A2.3.1 calculation and SPICE regressions. Use Python 3 and ngspice. No device macro-models."""
 from pathlib import Path
 import math, itertools, re, subprocess, tempfile
 assert __debug__
@@ -20,18 +20,21 @@ def bounds(a):
 def show(label,s):
     print(label+'  '+s)
 
-# 1. Audio chain AC response (1 kHz, 20 Hz, 20 kHz, 32R and 250R phones)
+# 1. Audio chain AC response (1 kHz, 20 Hz, 20 kHz, 32R and 250R phones with 5k6 I/V)
 a=run('audio')
-assert -0.40<a['unity_db']<-0.20 and a['bass_db']>a['unity_db']-0.15 and a['high_db']>a['unity_db']-0.20
-assert -9.0<a['phones_db_32']<-7.5 and -7.5<a['phones_db_250']<-6.5
-show('Audio',f"1 kHz main {a['unity_db']:.3f} dB (20 Hz {a['bass_db']:.3f}, 20 kHz {a['high_db']:.3f}) into 100k. Phones {a['phones_db_32']:.3f} dB (32R) / {a['phones_db_250']:.3f} dB (250R) at CW.")
+assert -0.40<a['unity_db']<-0.20 and a['bass_db']>a['unity_db']-0.05 and a['high_db']>a['unity_db']-0.20
+assert -14.0<a['phones_db_32']<-12.5 and -13.0<a['phones_db_250']<-11.5
+# Check OPA1688 peak current into 32R at 10 Vpk main bus stays under 75 mA limit
+ipk_32_hot=(10.0*5600/22000)/(32+4.75)
+assert ipk_32_hot<0.075,ipk_32_hot
+show('Audio',f"1 kHz main {a['unity_db']:.3f} dB (20 Hz {a['bass_db']:.3f}, 20 kHz {a['high_db']:.3f}) into 100k. Phones {a['phones_db_32']:.3f} dB (32R, {ipk_32_hot*1e3:.1f} mA pk @ 10 Vpk) / {a['phones_db_250']:.3f} dB (250R) at CW.")
 
 # 2. Headphone two-slope taper (RV7)
 p=run('phones')
 assert -20<p['gain_50']<-17 and p['gain_0']<-95 and abs(p['gain_100'])<0.01
 show('Phones',', '.join(f"{n}% {p['gain_'+str(n)]:.2f} dB" for n in (0,25,50,75,90,100))+' / 101 monotonic electrical positions')
 
-# 3. Channel single-gang B10k + 1k5 shunt CV taper (RV1..RV6)
+# 3. Channel single-gang B10k + 1k shunt CV taper (RV1..RV6)
 vspan=5*19600/(10000+19600)
 ch_gains=[]
 for pct in range(101):
@@ -40,14 +43,14 @@ for pct in range(101):
     elif pct==100: v=0.0
     else:
         rccw=10000*rot; rcw=10000*(1-rot)
-        rbot=rcw*1500/(rcw+1500)
+        rbot=rcw*1000/(rcw+1000)
         v=vspan*rbot/(rccw+rbot)
     ch_gains.append(-v/0.033)
 assert all(a<b for a,b in zip(ch_gains,ch_gains[1:]))
-assert ch_gains[0]<-99 and -20<ch_gains[50]<-18 and abs(ch_gains[100])<0.001
-show('Channel pot',', '.join(f"{n}% {ch_gains[n]:.2f} dB" for n in (0,25,50,75,90,100))+' / 101 monotonic electrical positions (single-gang B10k + 1k5)')
+assert ch_gains[0]<-99 and -16<ch_gains[50]<-13 and -6<ch_gains[90]<-4.5 and abs(ch_gains[100])<0.001
+show('Channel pot',', '.join(f"{n}% {ch_gains[n]:.2f} dB" for n in (0,25,50,75,90,100))+' / 101 monotonic electrical positions (single-gang B10k + 1k)')
 
-# 4. Asymmetric clickless mute slew + decoupled fast B:CV path
+# 4. Asymmetric clickless mute slew + 220k fast power-up mute + decoupled fast B:CV path
 m=run('mute')
 for key,start,lo_ms,hi_ms in [('to_20',1,0.8,2.5),('to_3',1,2.5,6.0),('to_1',1,5.0,12.0),('close_20',51,2.5,5.0),('close_60',51,10.0,18.0)]:
     solo,linked=[1000*m[x+'_'+key]-start for x in ('bare','fit')]
@@ -56,15 +59,21 @@ for key,start,lo_ms,hi_ms in [('to_20',1,0.8,2.5),('to_3',1,2.5,6.0),('to_1',1,5
 for x in ('bare','fit'):
     assert m[x+'_idle']/.033<0.02
 show('Nominal live CV bias',f"solo {m['bare_idle']/.033:.4f}, linked {m['fit_idle']/.033:.4f} dB attenuation, ideal amplifiers")
+tau_pu=(220e3+150e3)*100e-9
+pu_10=-vspan*(1-math.exp(-0.010/tau_pu))/0.033
+pu_50=-vspan*(1-math.exp(-0.050/tau_pu))/0.033
+assert pu_10<-20 and pu_50<-70
+show('Power-up mute',f"220k pull-up + 150k/100n (tau={tau_pu*1e3:.1f} ms): {pu_10:.1f} dB at 10 ms, {pu_50:.1f} dB at 50 ms")
 fast_rise_us=(m['fast_rise']-0.020)*1e6
 fast_fall_us=(m['fast_fall']-0.025)*1e6
 assert 5<fast_rise_us<100 and 5<fast_fall_us<100,(fast_rise_us,fast_fall_us)
 show('Fast B:CV path',f"0->90% rise {fast_rise_us:.1f} us, 100->10% fall {fast_fall_us:.1f} us (decoupled from clickless mute)")
 
-# 5. SSI2164/SSI2162 Class A mode bias (11k5 to +12A)
-im_lo,im_hi=bounds((v-0.65)/r for v,r in itertools.product([11.8,12.2],rng(11500,.01)))
-assert 0.9e-3<im_lo<=im_hi<1.1e-3
-show('SSI Class A mode',f"11k5 to +12A sets {im_lo*1e3:.3f} .. {im_hi*1e3:.3f} mA (~1.0 mA nominal, 0.025% THD target)")
+# 5. TLV9064 stereo VCA tracking estimate (1.6 mV max Vos x 3.32 gain, rss L vs R)
+max_ch_err=3.32*0.0016/0.033
+typ_lr_err=math.sqrt(2)*3.32*0.0003/0.033
+assert max_ch_err<0.17
+show('TLV9064 tracking',f"typical L/R Vos mismatch {typ_lr_err:.3f} dB, worst-case per-side {max_ch_err:.3f} dB (1.6 mV max Vos)")
 
 # 6. Send pot midpoint loading (A10k into 47k)
 def drop(f,pot,rs):
@@ -84,7 +93,7 @@ assert 9<lo<=hi<11 and -11<nl<=nh<-9
 show('Rail thresholds',f"positive {lo:.3f} .. {hi:.3f} V, negative {nl:.3f} .. {nh:.3f} V, control 4.35 .. 4.50 V")
 ic_lo,ic_hi=(4.75-0.10)/(237*1.10),5.25/(237*0.90)
 assert 0.015<ic_lo<ic_hi<0.030
-show('G6K-2F-Y relay',f"5 V coil current {ic_lo*1e3:.2f} .. {ic_hi*1e3:.2f} mA (2N7002 sink, BAT54WS flyback)")
+show('G6K-2F-Y relay',f"5 V coil current {ic_lo*1e3:.2f} .. {ic_hi*1e3:.2f} mA (pin 1 K+ to +5C, pin 8 K- to 2N7002, BAT54WS flyback)")
 
 # 9. Output short-circuit dissipation (470R 0.5W 1206 at +/-12.5V worst rail)
 p_out_short=12.5**2/(470*0.99)
@@ -111,16 +120,16 @@ for sequence,bad,delay in itertools.product(itertools.permutations(range(3)),ran
     total+=1
 show('Supervisor',f"{total} ideal logic timing cases. No transition or transient suppression guarantee.")
 
-# 12. Idle LED offset corners (470k / 100k divider)
-corners=list(itertools.product([4.75,5.25],rng(470e3,.01),rng(1e3,.01),rng(470e3,.01),rng(100e3,.01),[-.0045,.0045]))
+# 12. Idle LED offset corners (470k / 100k divider, TLV9064 +/-1.6 mV max Vos)
+corners=list(itertools.product([4.75,5.25],rng(470e3,.01),rng(1e3,.01),rng(470e3,.01),rng(100e3,.01),[-.0016,.0016]))
 thresholds=[]
 for supply,pull,emitter,top,bot,offset in corners:
     margin=supply*emitter/(pull+emitter)-offset
-    assert margin>.005
+    assert margin>.008
     thresholds.append(margin*(top+bot)/bot)
 typ=5/471*(470+100)/100
-assert .025<min(thresholds)<typ<max(thresholds)<.1
-show('Level LED',f"{len(corners)} ideal idle corners pass. Detector turn-on {typ*1e3:.1f} mV nominal, {min(thresholds)*1e3:.1f} to {max(thresholds)*1e3:.1f} mV across corners after diodes.")
+assert .040<min(thresholds)<typ<max(thresholds)<.085
+show('Level LED',f"{len(corners)} ideal idle corners pass (TLV9064 +/-1.6 mV Vos). Detector turn-on {typ*1e3:.1f} mV nominal, {min(thresholds)*1e3:.1f} to {max(thresholds)*1e3:.1f} mV across corners after diodes.")
 
 # 13. Isolated peak warning
 trip=5*10000/(26100+10000)*(470000+100000)/100000

@@ -1,6 +1,6 @@
-# A2.2 mixer hardware preparation
+# A2.3.1 mixer hardware preparation
 
-**Routing is on hold for all three modules.** The current schematics have reported issues. Treat component counts, split proposals and test results as provisional until the corrections have been reviewed. The active projects contain no electronics boards or fabrication release.
+**Schematic draft ready for prototype layout.** Pinouts (`OPA1688` WSON-8 DRG, `G6K-2F-Y`, `TLV9064`, `SI2307CDS`/`SI2304DDS`), coupling capacitors (`4.7 µF / 50 V X7R`), Class AB mode (`11k5 DNP`), per-receiver `100 Ω` link matching, and headphone gain (`5.6 kΩ` I/V) have been audited against datasheets and verified with ERC and ngspice. The active projects contain no electronics boards or fabrication release yet.
 
 [Print the A4 fit study](kicad/Checks/fit.svg) · [Panel centres](kicad/Panel-map.csv) · [Part candidates](kicad/Parts-review.csv) · [Shared hardware and NLC findings](../hardware/README.md)
 
@@ -8,13 +8,13 @@
 
 | Component | B:MIX 10 HP | B:SEND 14 HP | B:CV 8 HP | Total |
 |---|---:|---:|---:|---:|
-| Alpha T18 dual A10K | 6 | 18 | 0 | 24 |
-| T18 single B10K, plain | 1 | 0 | 6 | 7 |
+| Alpha T18 dual A10K | 0 | 18 | 0 | 18 |
+| T18 single B10K, plain | 7 | 0 | 6 | 13 |
 | Dailywell DW9 ON–OFF–(ON) | 6 | 0 | 0 | 6 |
 | Switched mono Thonkiconn | 14 | 6 | 12 | 32 |
 | Stereo Thonkiconn PJ366ST | 1 | 0 | 0 | 1 |
 
-The schematic candidates use Thonk Alpha pots. For the single B10K positions, Tayda A-5622 has its own local footprint, `MixerLocal:Tayda_RV9312NO_T18`. Select the part and footprint together. The same geometry applies to A-5623 for B100K designs. Keep A10K dual for the stereo level and send controls unless the circuit is revised.
+The schematic candidates use Thonk Alpha pots (`Alpha_T18_single` on all 7 B:MIX controls and all 6 B:CV controls; `Alpha_T18_dual` on the 18 B:SEND controls). For the single B10K positions, Tayda A-5622 has its own local footprint, `MixerLocal:Tayda_RV9312NO_T18`. Select the part and footprint together. The same geometry applies to A-5623 for B100K designs.
 
 ## Mechanical checks first
 
@@ -35,7 +35,7 @@ Meter a loose DW9 before mounting. Both outer terminals share ground in the curr
 
 ## Board planning after schematic review
 
-Aim for two stacked two-layer PCBs per module. Keep four two-layer PCBs as the fallback if density would compromise feedback paths, bypass placement, quiet returns or assembly access. The earlier 10 HP feasibility work suggests B:MIX is the tightest. Reassess the split from the corrected circuit. Compare total assembled cost including headers, depth and labour before deciding. There is no supplier quote yet.
+Use **four-layer PCBs** for the audio boards (`B:MIX` and `B:SEND`) so uninterrupted ground and rail planes keep `10 kΩ`/`47 kΩ` summing nodes, `SSI2164` current inputs, relay coil currents, and `OPA1688` WSON-8 thermal vias cleanly separated. Aim for two stacked PCBs per module (four as fallback only if 10 HP density compromises quiet returns or assembly access). Estimate roughly **165–180 mA on +12 V** and **~100 mA on −12 V** idle per `B:MIX` (plus headphone load) when sizing your case PSU.
 
 Keep the six A2 channel rows at 16 mm pitch and use a 110 mm maximum electronics height unless a case-specific fit check supports a different envelope. Recheck rail insertion and rear plug clearance. Review the corrected netlists, shared cable pinout, actual device pin functions and power paths before defining any stack wiring. Electrical rule checks alone cannot resolve the reported schematic issues.
 

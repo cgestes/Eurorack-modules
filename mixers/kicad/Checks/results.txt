@@ -1,45 +1,46 @@
-B:MIX A2.3   |   Computed results only. No bench measurements.
+B:MIX A2.3.1   |   Computed results only. No bench measurements.
 
 KiCad 10.0.5 and verify.py
 B-MIX  ** ERC messages: 0  Errors 0  Warnings 0
 B-SEND  ** ERC messages: 0  Errors 0  Warnings 0
 B-CV  ** ERC messages: 0  Errors 0  Warnings 0
-B-MIX    15 sheets, 722 parts, 473 nets including NC, 1981 pins, 36 panel sites. Unassigned footprints none.
-B-SEND    11 sheets, 285 parts, 208 nets including NC, 862 pins, 27 panel sites. Unassigned footprints none.
+B-MIX    15 sheets, 723 parts, 474 nets including NC, 1983 pins, 36 panel sites. Unassigned footprints none.
+B-SEND    11 sheets, 290 parts, 213 nets including NC, 872 pins, 27 panel sites. Unassigned footprints none.
 B-CV    10 sheets, 284 parts, 166 nets including NC, 788 pins, 18 panel sites. Unassigned footprints none.
 B-CV   3360 ideal command checks across all channels passed. Maximum difference 1.64e-14 V before the cable resistors. This is floating-point agreement only.
 PASS 81 panel sites 194 header pins
 
 ** ngspice-47 : Circuit level simulation program and operating_points.py
-Audio  1 kHz main -0.318 dB (20 Hz -0.373, 20 kHz -0.484) into 100k. Phones -8.329 dB (32R) / -7.290 dB (250R) at CW.
+Audio  1 kHz main -0.318 dB (20 Hz -0.320, 20 kHz -0.484) into 100k. Phones -13.365 dB (32R, 69.3 mA pk @ 10 Vpk) / -12.326 dB (250R) at CW.
 Phones  0% -100.33 dB, 25% -28.11 dB, 50% -18.69 dB, 75% -9.38 dB, 90% -3.76 dB, 100% -0.00 dB / 101 monotonic electrical positions
-Channel pot  0% -100.33 dB, 25% -33.44 dB, 50% -18.81 dB, 75% -11.15 dB, 90% -6.27 dB, 100% -0.00 dB / 101 monotonic electrical positions (single-gang B10k + 1k5)
+Channel pot  0% -100.33 dB, 25% -26.17 dB, 50% -14.33 dB, 75% -8.72 dB, 90% -5.28 dB, 100% -0.00 dB / 101 monotonic electrical positions (single-gang B10k + 1k)
 TEMP to_20  solo 1.223, linked 1.207, difference 0.015 ms
-TEMP to_3  solo 3.853, linked 3.808, difference 0.045 ms
-TEMP to_1  solo 8.220, linked 8.129, difference 0.091 ms
+TEMP to_3  solo 3.854, linked 3.809, difference 0.045 ms
+TEMP to_1  solo 8.226, linked 8.135, difference 0.091 ms
 TEMP close_20  solo 3.390, linked 3.390, difference 0.000 ms
 TEMP close_60  solo 14.006, linked 14.006, difference 0.000 ms
-Nominal live CV bias  solo 0.0030, linked 0.0029 dB attenuation, ideal amplifiers
+Nominal live CV bias  solo 0.0042, linked 0.0042 dB attenuation, ideal amplifiers
+Power-up mute  220k pull-up + 150k/100n (tau=37.0 ms): -23.8 dB at 10 ms, -74.4 dB at 50 ms
 Fast B:CV path  0->90% rise 43.9 us, 100->10% fall 45.2 us (decoupled from clickless mute)
-SSI Class A mode  11k5 to +12A sets 0.960 .. 1.014 mA (~1.0 mA nominal, 0.025% THD target)
+TLV9064 tracking  typical L/R Vos mismatch 0.043 dB, worst-case per-side 0.161 dB (1.6 mV max Vos)
 Send taper  midpoint -0.450 dB nominal, -0.538 dB with +20% pot and -0.1% resistor
 TMUX1574  maximum 2.653 V on CV input with +50 mV ground error and 5.25 V source. Min positive range limit during ramp 3.0 V, off 3.6 V.
 Rail thresholds  positive 9.880 .. 10.220 V, negative -10.502 .. -9.500 V, control 4.35 .. 4.50 V
-G6K-2F-Y relay  5 V coil current 17.84 .. 24.61 mA (2N7002 sink, BAT54WS flyback)
+G6K-2F-Y relay  5 V coil current 17.84 .. 24.61 mA (pin 1 K+ to +5C, pin 8 K- to 2N7002, BAT54WS flyback)
 Output 470R short  worst sustained short at 12.5 V: 335.8 mW (< 500 mW 1206 rating, 26.9 mA)
 Regulator  minimum preload 5.17 mA. Worst resistor dissipation 30.6 mW
 Supervisor  54 ideal logic timing cases. No transition or transient suppression guarantee.
-Level LED  64 ideal idle corners pass. Detector turn-on 60.5 mV nominal, 30.2 to 92.0 mV across corners after diodes.
+Level LED  64 ideal idle corners pass (TLV9064 +/-1.6 mV Vos). Detector turn-on 60.5 mV nominal, 46.5 to 75.2 mV across corners after diodes.
 Peak warning  7.895 V at PK (~8.3 V on bus with 4k7 isolation). Hold node reaches 50% in 15.31 ms.
 Peak pulses  5 V stays green. Both signs of 9 V assert red and recover. First red interval 10.42 to 34.50 ms.
 PASS. Calculations and idealized simulations only.
 
-12 x 12 stereo grid + 50 mV inter-row ground offset, linked.py, 5200 comparisons
-pattern 24 individual sources and 1 coherent test, 52 taps each. Max residual 7.542e-06 V | 50 mV gnd-offset leak 49.79 uV (60.0 dB CMRR)
-coherent MAIN L/R ['5.98642', '5.98642']
-identity 24 individual sources and 1 coherent test, 52 taps each. Max residual 5.339e-06 V | 50 mV gnd-offset leak 49.79 uV (60.0 dB CMRR)
-coherent MAIN L/R ['5.98642', '5.98642']
-silent 24 individual sources and 1 coherent test, 52 taps each. Max residual 5.339e-06 V | 50 mV gnd-offset leak 49.79 uV (60.0 dB CMRR)
-coherent MAIN L/R ['5.98642', '5.98642']
-unity 24 individual sources and 1 coherent test, 52 taps each. Max residual 1.203e-05 V | 50 mV gnd-offset leak 49.79 uV (60.0 dB CMRR)
-coherent MAIN L/R ['5.98642', '5.98642']
+12 x 12 stereo grid + shared UP_REF crosstalk & 50 mV ground CMRR, linked.py, 5200 comparisons
+pattern 24 individual + 1 coherent, 52 taps each. Max residual 1.534e-05 V | xtalk -119.0 dB | 50 mV gnd CMRR 108.7 dB
+coherent MAIN L/R ['5.98641', '5.98641']
+identity 24 individual + 1 coherent, 52 taps each. Max residual 1.534e-05 V | xtalk -119.0 dB | 50 mV gnd CMRR 108.7 dB
+coherent MAIN L/R ['5.98641', '5.98641']
+silent 24 individual + 1 coherent, 52 taps each. Max residual 1.534e-05 V | xtalk -119.0 dB | 50 mV gnd CMRR 108.7 dB
+coherent MAIN L/R ['5.98641', '5.98641']
+unity 24 individual + 1 coherent, 52 taps each. Max residual 2.372e-05 V | xtalk -116.0 dB | 50 mV gnd CMRR 108.7 dB
+coherent MAIN L/R ['5.98641', '5.98641']

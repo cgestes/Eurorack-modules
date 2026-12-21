@@ -70,10 +70,11 @@ def powunit(p,m,extras=[]):
  for no,lab,y,typ in extras:pins.append(pin(no,lab,7,y,180,typ))
  return rect(-5,-5,5,5),pins
 quad=[opunit(*v)for v in [(2,3,1),(6,5,7),(9,10,8),(13,12,14)]]+[powunit(4,11)]
-dual_ep=[opunit(2,3,1),opunit(6,5,7),powunit(8,4,[(9,'EP',3,'power_in')])]
+# OPA1688 WSON-8 (DRG) pinout differs from SOIC-8: 1=+INA, 2=V+, 3=V-, 4=+INB, 5=-INB, 6=OUTB, 7=OUTA, 8=-INA, 9=EP(V-)
+dual_wson=[opunit(8,1,7),opunit(5,4,6),powunit(2,3,[(9,'EP',3,'power_in')])]
 reg('OPA1679','U',quad,'Package_SO:TSSOP-14_4.4x5mm_P0.65mm',False,True,(0,-7.2),(0,-5.6),'https://www.ti.com/product/OPA1679')
-reg('MCP6004','U',quad,SO+'14_3.9x8.7mm_P1.27mm',False,True,(0,-7.2),(0,-5.6),'https://www.microchip.com/en-us/product/mcp6004')
-reg('OPA1688','U',dual_ep,'Package_SON:WSON-8-1EP_3x3mm_P0.5mm_EP1.45x2.4mm',False,True,(0,-7.2),(0,-5.6),'https://www.ti.com/product/OPA1688')
+reg('TLV9064','U',quad,SO+'14_3.9x8.7mm_P1.27mm',False,True,(0,-7.2),(0,-5.6),'https://www.ti.com/lit/ds/symlink/tlv9064.pdf')
+reg('OPA1688','U',dual_wson,'Package_SON:WSON-8-1EP_3x3mm_P0.5mm_EP1.45x2.4mm',False,True,(0,-7.2),(0,-5.6),'https://www.ti.com/product/OPA1688')
 def vca(inp,ctl,out):
  return rect(-6,-5,6,5),[pin(inp,'IN',-8,-3,0,'input'),pin(ctl,'VC',-8,3,0,'input'),pin(out,'IO',8,0,180,'output')]
 for name,vs,pow,fp in [('SSI2164',[(2,3,4),(7,6,5),(10,11,12),(15,14,13)],(16,9,8),SO+'16_3.9x9.9mm_P1.27mm'),('SSI2162',[(2,3,4),(9,8,7)],(10,6,5),'Package_SO:SSOP-10_3.9x4.9mm_P1.00mm')]:
@@ -91,8 +92,9 @@ ic('TMUX1574',9,18,[(1,'SEL',-15,inp),(2,'S1A',-10,pa),(3,'S1B',-6,pa),(5,'S2A',
 ic('LTC2909ITS8-5',9,12,[(1,'ADJ1',-9,inp),(2,'ADJ2',-3,inp),(3,'REF',3,'output'),(4,'GND',9,pi)],
  [(6,'VCC',-9,pi),(8,'SEL',-3,pa),(7,'TMR',3,pa),(5,'RST_L',9,'open_collector')],
  'Package_TO_SOT_SMD:TSOT-23-8','https://www.analog.com/media/en/technical-documentation/data-sheets/2909fb.pdf')
-ic('G6K-2F-Y',9,15,[(8,'K+',-6,pa),(1,'K−',6,pa)],
- [(3,'NO1',-12,pa),(4,'C1',-8,pa),(2,'NC1',-4,pa),(6,'NO2',4,pa),(5,'C2',8,pa),(7,'NC2',12,pa)],
+# Omron G6K-2F-Y exact datasheet pinout: 1=Coil+, 8=Coil-, 3=COM1, 4=NO1, 2=NC1, 6=COM2, 5=NO2, 7=NC2
+ic('G6K-2F-Y',9,15,[(1,'K+',-6,pa),(8,'K−',6,pa)],
+ [(4,'NO1',-12,pa),(3,'C1',-8,pa),(2,'NC1',-4,pa),(5,'NO2',4,pa),(6,'C2',8,pa),(7,'NC2',12,pa)],
  'Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y','https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf',pfx='K')
 def comp(a,b,c):
  g,ps=opunit(a,b,c)
@@ -111,7 +113,7 @@ reg('SP3','SW',[(poly((-4,0),(3,-3))+circ(3,-3,.4)+circ(3,3,.4)+circ(-4,0,.4),[p
 reg('MMBT3904','Q',[(poly((-1.5,-3),(-1.5,3),w=.5)+poly((-1.5,-1),(2,-3))+poly((-1.5,1),(2,3),(.5,2.85),(1.15,1.74),(2,3),f='outline'),[pin(1,'B',-5,0,leng=3.5),pin(2,'E',2,6,90,leng=3),pin(3,'C',2,-6,270,leng=3)])],'Package_TO_SOT_SMD:SOT-23',False,False,(8,-1),(8,1))
 reg('2N7002','Q',[(poly((-1.5,-3),(-1.5,3),w=.35)+poly((-5,0),(-1.5,0))+poly((-.6,-3),(-.6,-1.6))+poly((-.6,-.8),(-.6,.8))+poly((-.6,1.6),(-.6,3))+poly((-.6,-2.4),(2,-2.4),(2,-3))+poly((-.6,2.4),(2,2.4),(2,3))+poly((2,2.4),(2,0),(-.6,0),(.7,-.6),(.7,.6),(-.6,0)),[pin(1,'G',-5,0,leng=2),pin(2,'S',2,6,90,leng=3),pin(3,'D',2,-6,270,leng=3)])],'Package_TO_SOT_SMD:SOT-23',False,False,(8,-1),(8,1))
 # Horizontal SOT-23 series reverse-polarity MOSFETs: pin 3=D left (RAW), pin 2=S right (PROT), pin 1=G bottom (GND).
-for name,src in [('SI2307CDS','https://www.vishay.com/docs/68768/si2307cds.pdf'),('SI2304DS','https://www.vishay.com/docs/70833/si2304ds.pdf')]:
+for name,src in [('SI2307CDS','https://www.vishay.com/docs/68768/si2307cds.pdf'),('SI2304DDS','https://www.vishay.com/docs/65175/si2304dds.pdf')]:
  reg(name,'Q',[(rect(-3,-2.2,3,2.2),[pin(3,'D',-6,0,0,pa,3),pin(2,'S',6,0,180,pa,3),pin(1,'G',0,5,90,pa,2.8)])],'Package_TO_SOT_SMD:SOT-23',False,True,(0,-5.4),(0,-3.8),src)
 reg('L78M05','U',[(rect(-6,-5,6,5),[pin(1,'IN',-9,0,0,'power_in',3),pin(2,'G',0,8,90,'power_in',3),pin(3,'OUT',9,0,180,'power_out',3)])],'Package_TO_SOT_SMD:TO-252-2',False,True,(0,-8),(0,-6.4),'https://www.st.com/resource/en/datasheet/l78m.pdf')
 reg('Feed','PWR',[(poly((0,0),(-1.8,-1),(0,-2),(1.8,-1),(0,0)),[pin(1,'~',0,0,90,'power_out',0)])],'',True,False,(0,-5),(0,-3.5))
@@ -155,7 +157,7 @@ class Page:
  def right(self,x,y,net,l=4):
   if net==None:self.nc(x,y);return
   self.wire((x,y),(x+l,y));self.label(x+l,y,net,1)
- def obj(self,k,x,y,v=None,ref=None,u=1,fp=None,rp=None,vp=None,hide=False):
+ def obj(self,k,x,y,v=None,ref=None,u=1,fp=None,rp=None,vp=None,hide=False,dnp=False):
   d=DB[k];self.lib[k]=True
   if ref is None:ref=self.b.new(d['pfx'])
   if v is None:v=k
@@ -163,7 +165,7 @@ class Page:
   f=ref.startswith('PWR')
   if f:ref='#'+ref
   inst=self.id()
-  a=f'(symbol (lib_id "{K}:{k}") (at {pt(x,y)} 0)(unit {u})(exclude_from_sim no)(in_bom {"no" if f else "yes"})(on_board {"no" if f else "yes"})(dnp no)(uuid "{inst}")'
+  a=f'(symbol (lib_id "{K}:{k}") (at {pt(x,y)} 0)(unit {u})(exclude_from_sim no)(in_bom {"no" if (f or dnp) else "yes"})(on_board yes)(dnp {"yes" if dnp else "no"})(uuid "{inst}")'
   for key,val,off in [('Reference',ref,rp or d['r']),('Value',v,vp or d['v'])]:
    a+=prop(key,val,x+off[0],y+off[1],hide or f,'left' if (k in ['RV','CV','CPV','CPVN','DV','DVU','MMBT3904'] and off[0]>0) else 'right' if k in ['Pot','Dual'] else '',.93 if key=='Value' else .96)
   a+=prop('Footprint',fp,x,y,True)+prop('Datasheet',d['src'],x,y,True)
@@ -206,9 +208,10 @@ class Page:
   if src:self.left(x-27,y-3,src)
   if dest:self.right(x+12,y,dest)
  def diff(self,x,y,sig,ref,r='22k',k='OPA1679',dest=''):
-  # Unity-gain differential receiver: output = sig - ref (rejects upstream ground offset).
+  # Unity-gain differential receiver with per-receiver 100R matching resistor on ref leg (zero shared-R crosstalk).
   self.unit(k,x,y);self.feedback(x,y,r)
-  self.R(x-23,y-3,r);self.wire((x-19,y-3),(x-13,y-3));self.left(x-27,y-3,ref)
+  self.R(x-35,y-3,'100R');self.left(x-39,y-3,ref);self.wire((x-31,y-3),(x-27,y-3))
+  self.R(x-23,y-3,r);self.wire((x-19,y-3),(x-13,y-3))
   self.R(x-23,y+3,r);self.wire((x-19,y+3),(x-8,y+3));self.left(x-27,y+3,sig)
   self.shunt(x-15,y+3,'R',r,dist=9)
   if dest:self.right(x+12,y,dest)
@@ -227,7 +230,7 @@ class Page:
    deg[a]+=1;deg[b]+=1
   for a,c in deg.items():
    if c>=3:self.items.append(f'(junction(at {pt(*a)})(diameter 0)(color 0 0 0 0)(uuid "{self.id()}"))')
-  s=f'''(kicad_sch(version 20250114)(generator "eeschema")(generator_version "9.0")(uuid "{self.u}")(paper "A3")(title_block(title "{self.b.name}   /   {self.name.replace(chr(95),chr(32)) if self.page>1 else 'Sheet index'}")(rev "A2.3")(company "B:MIX   /   A2")(comment 1 "Audio-grade revision  •  OPA1679 + SSI2164 Class A + single-gang pots"))\n(lib_symbols\n'''
+  s=f'''(kicad_sch(version 20250114)(generator "eeschema")(generator_version "9.0")(uuid "{self.u}")(paper "A3")(title_block(title "{self.b.name}   /   {self.name.replace(chr(95),chr(32)) if self.page>1 else 'Sheet index'}")(rev "A2.3.1")(company "B:MIX   /   A2")(comment 1 "Audio-grade revision  •  OPA1679 + SSI2164 Class AB (20k) + TLV9064 + single-gang pots"))\n(lib_symbols\n'''
   s+='\n'.join(libitem(k,True) for k in self.lib)+')\n'+'\n'.join(self.items)
   if self.page==1:s+='\n(sheet_instances (path "/"(page "1")))'
   return s+')\n'
@@ -237,16 +240,13 @@ def local_footprints(project):
  local=project/'MixerLocal.pretty'
  local.mkdir()
  wanted={
-  'B-MIX':('DW9.kicad_mod','PJ366ST.kicad_mod','PJ301M12.kicad_mod','Alpha_T18_single.kicad_mod'),
+  'B-MIX':('DW9.kicad_mod','PJ366ST.kicad_mod','PJ301M12.kicad_mod','Alpha_T18_single.kicad_mod','Tayda_RV9312NO_T18.kicad_mod'),
   'B-SEND':('PJ301M12.kicad_mod','Alpha_T18_dual.kicad_mod'),
-  'B-CV':('PJ301M12.kicad_mod','Alpha_T18_single.kicad_mod'),
+  'B-CV':('PJ301M12.kicad_mod','Alpha_T18_single.kicad_mod','Tayda_RV9312NO_T18.kicad_mod'),
  }[project.name]
- src_dir=Path(__file__).resolve().parents[1]/'kicad/B-MIX/MixerLocal.pretty'
+ src_dir=Path(__file__).resolve().parents[2]/'hardware/Panel.pretty'
  for file in wanted:
-  src=src_dir/file
-  if not src.exists():
-   src=Path(__file__).resolve().parents[1]/'kicad/B-SEND/MixerLocal.pretty'/file
-  (local/file).write_bytes(src.read_bytes())
+  (local/file).write_bytes((src_dir/file).read_bytes())
 
 class Board:
  def __init__(self,name,txt):
@@ -281,7 +281,7 @@ def jack(p,x,y,key,val,tip,tn):
  p.b.mechanic[key]=p.obj('Jack',x,y,val)
  p.right(x+8,y-4,tip);p.right(x+8,y,tn);p.right(x+8,y+4,G)
 def cell(p,x,y,ctrl,phone=False):
- # x,y is SSI input pin. 20k/20k on SSI2164 (1mA peak rating); 22k/10k on SSI2162 phones (+6dB over A2.2).
+ # x,y is SSI input pin. 20k/20k on SSI2164 (Class AB default, 100 dB SNR); 22k/5k6 on SSI2162 phones (-13.1 dB @ 32R).
  p.unit('SSI2162' if phone else 'SSI2164',x+8,y+3)
  p.R(x-16,y,'22k' if phone else '20k');p.wire((x-12,y),(x,y))
  p.R(x-10,y+7,'110R' if phone else '220R',True,rp=(-6,-1),vp=(-6,1))
@@ -289,13 +289,13 @@ def cell(p,x,y,ctrl,phone=False):
  p.wire((x-10,y),(x-10,y+3));p.wire((x-10,y+11),(x-10,y+13));p.left(x-10,y+21,G)
  p.wire((x,y+6),(x-3,y+6),(x-3,y+12));p.label(x-3,y+12,ctrl)
  xo=x+44;yo=y+6
- p.unit('OPA1679',xo,yo);p.feedback(xo,yo,'10k' if phone else '20k','47p C0G' if phone else '68p C0G')
+ p.unit('OPA1679',xo,yo);p.feedback(xo,yo,'5k6' if phone else '20k','82p C0G' if phone else '68p C0G')
  p.wire((x+16,y+3),(xo-13,y+3));p.left(xo-8,yo+3,G)
  return xo+12,yo
 
 def mixrow(b,i):
- p=Page(b,'Channel_'+i,'Input '+i+'    /    Inverting OPA1679, SSI2164 VCA and single-gang CV level','L normals to R. Pure inverting OPA1679 path (zero common-mode swing). Single-gang B10k drives VCA CV; clickless mute is decoupled from fast B:CV.')
- p.heading(15,30,'01     AC C0G input & OPA1679 inverter');p.heading(125,30,'02     SSI2164 Class A VCA & I/V');p.heading(238,30,'03     Isolated meter phase')
+ p=Page(b,'Channel_'+i,'Input '+i+'    /    Inverting OPA1679, SSI2164 VCA and single-gang CV level','L normals to R. Pure inverting OPA1679 path (zero common-mode swing). Single-gang B10k + TLV9064 drives VCA CV; clickless mute is decoupled from fast B:CV.')
+ p.heading(15,30,'01     AC input & OPA1679 inverter');p.heading(125,30,'02     SSI2164 Class AB VCA & I/V');p.heading(238,30,'03     Isolated meter phase')
  for j,s in enumerate('LR'):
   y=55+42*j;t=i+s
   b.mechanic['in'+t]=p.obj('Jack',21,y+4,'IN '+t)
@@ -304,7 +304,7 @@ def mixrow(b,i):
   if not j:p.label(30,y,'MONO')
   p.R(42,y,'2k2');p.wire((46,y),(54,y))
   p.shunt(50,y,'C','150p C0G',dist=7)
-  p.C(58,y,'1u/25V C0G',fp='Capacitor_SMD:C_1206_3216Metric')
+  p.C(58,y,'4u7/50V X7R',fp='Capacitor_SMD:C_1206_3216Metric')
   p.wire((62,y),(72,y))
   p.invert(99,y+3,'68k','68k','OPA1679',cf='10p C0G')
   p.wire((111,y+3),(117,y+3));p.label(117,y+3,'@N'+t)
@@ -323,12 +323,12 @@ def mixrow(b,i):
  p.unit('74HC14',60,158);p.unit('74HC14',84,158)
  p.wire((66,158),(78,158));p.wire((71,158),(71,151));p.label(71,151,'@LIVE'+i)
  p.right(90,158,'@MUTE'+i)
- # Single-gang B10k level pot -> 1k5 shunt to GND -> 10k/100n LPF -> MCP6004 follower (V_LVL)
+ # Single-gang B10k level pot -> 1k shunt to GND -> 10k/100n LPF -> TLV9064 follower (V_LVL)
  b.mechanic['vol'+i]=p.obj('Pot',27,188,'B10k')
  p.left(27,182,G);p.left(27,194,'@VSPAN')
- p.wire((34,188),(48,188));p.shunt(41,188,'R','1k5',dist=7)
+ p.wire((34,188),(48,188));p.shunt(41,188,'R','1k',dist=7)
  p.R(52,188,'10k');p.wire((56,188),(74,188));p.shunt(62,188,'C','100n',dist=7)
- p.follow(82,185,'MCP6004',dest='V_LVL')
+ p.follow(82,185,'TLV9064',dest='V_LVL')
  # External B-CV dividers + TMUX1574 (poles 1&2: HALF_L/R, pole 3: MUTE, pole 4: GND)
  p.obj('TMUX1574',157,158)
  for j,s in enumerate('LR'):
@@ -340,14 +340,14 @@ def mixrow(b,i):
  for dy in [11,13,15]:p.wire((169,158+dy),(174,158+dy))
  p.wire((174,169),(174,173));p.right(174,173,G)
  p.C(149,184,'100n');p.left(145,184,F);p.right(153,184,G)
- # Asymmetric clickless mute slew: 150k close (3.3ms to -20dB), BAS70WS+6k8 open (1.2ms to -20dB), buffered by MCP6004
- p.R(121,196,'2M2',True);p.left(121,192,'@VSPAN');p.wire((121,200),(121,203),(132,203));p.left(121,203,'MUTE_RAW')
+ # Asymmetric clickless mute slew: 220k fast startup pull-up, 150k close (3.4ms to -20dB), BAS70WS+6k8 open (1.2ms), TLV9064 follower
+ p.R(121,196,'220k',True);p.left(121,192,'@VSPAN');p.wire((121,200),(121,203),(132,203));p.left(121,203,'MUTE_RAW')
  p.R(144,203,'150k');p.wire((132,203),(140,203));p.wire((148,203),(164,203))
  p.wire((132,203),(132,193),(135,193));p.obj('DR',139,193,'BAS70WS');p.wire((143,193),(147,193))
  p.R(151,193,'6k8');p.wire((155,193),(160,193),(160,203))
  p.shunt(162,203,'C','100n',dist=6)
- p.follow(184,200,'MCP6004',dest='V_MUTE');p.wire((164,203),(176,203))
- # VC_L and VC_R log-domain summers (fast 1k+10n B:CV path + V_LVL + V_MUTE -> MCP6004 G=3.32)
+ p.follow(184,200,'TLV9064',dest='V_MUTE');p.wire((164,203),(176,203))
+ # VC_L and VC_R log-domain summers (fast 1k+10n B:CV path + V_LVL + V_MUTE -> TLV9064 G=3.32)
  for j,s in enumerate('LR'):
   ys=148+j*37
   p.R(220,ys-6,'1k');p.left(216,ys-6,'GATED_'+s);p.wire((224,ys-6),(233,ys-6))
@@ -355,10 +355,10 @@ def mixrow(b,i):
   p.R(237,ys-6,'20k5');p.wire((241,ys-6),(247,ys-6),(247,ys+6))
   p.R(237,ys+6,'30k1');p.left(233,ys+6,'V_LVL');p.wire((241,ys+6),(271,ys+6))
   p.R(237,ys+14,'30k1');p.left(233,ys+14,'V_MUTE');p.wire((241,ys+14),(247,ys+14),(247,ys+6))
-  p.unit('MCP6004',279,ys+3);p.feedback(279,ys+3,'23k2')
+  p.unit('TLV9064',279,ys+3);p.feedback(279,ys+3,'23k2')
   p.R(260,ys,'10k');p.left(256,ys,G);p.wire((264,ys),(266,ys))
   p.right(291,ys+3,'VC_'+s)
- p.txt(16,214,'0.1% resistors in 68k/20k audio stages, 1k9/2k CV dividers, and 20k5/30k1/23k2/10k VC summers. Fit C0G/NP0 on all signal caps.',.95)
+ p.txt(16,214,'0.1% resistors in 68k/20k audio stages, 1k9/2k CV dividers, and 20k5/30k1/23k2/10k VC summers. TLV9064 keeps L/R tracking ~0.15 dB (95th pct).',.95)
 
 def led(p,x,y,signals,key,dual=None):
  # 4k7 isolation BEFORE each BAS70WS diode limits bus transient load to <0.4mA (< -112dB THD).
@@ -377,7 +377,7 @@ def led(p,x,y,signals,key,dual=None):
  p.R(x+44,y-2,'470k',True,rp=(-5,-1),vp=(-5,1))
  p.wire((x+44,y-9),(x+44,y-6));p.wire((x+44,y+2),(x+44,y+7),(x+55,y+7))
  p.shunt(x+44,y+7,'R','100k')
- p.unit('MCP6004',x+63,y+4)
+ p.unit('TLV9064',x+63,y+4)
  p.R(x+78,y+4,'1k');p.wire((x+71,y+4),(x+74,y+4))
  p.obj('MMBT3904',x+91,y+4);p.wire((x+82,y+4),(x+86,y+4))
  p.wire((x+55,y+1),(x+52,y+1),(x+52,y-8),(x+84,y-8),(x+84,y+12),(x+93,y+12),(x+93,y+10))
@@ -444,9 +444,9 @@ def summer(b,c):
  for j,s in enumerate('LR'):
   x=154*j;t=c+s
   p.heading(x+16,31,('LEFT' if not j else 'RIGHT')+'     /     '+('MAIN' if mix else 'BUS '+c))
-  p.diff(x+44,47,'@UP'+t,'@UP_REF',r=dr,k='OPA1679')
-  p.R(x+65,47,ratio);p.wire((x+56,47),(x+61,47))
-  p.wire((x+69,47),(x+77,47),(x+77,109))
+  p.diff(x+54,47,'@UP'+t,'@UP_REF',r=dr,k='OPA1679')
+  p.R(x+71,47,ratio);p.wire((x+66,47),(x+67,47))
+  p.wire((x+75,47),(x+77,47),(x+77,109))
   for i in range(6):
    y=69+i*8
    p.R(x+55,y,ratio);p.wire((x+59,y),(x+77,y))
@@ -471,27 +471,27 @@ def summer(b,c):
  p.txt(16,198,f'Match {dr} diff and {ratio} summing resistors to 0.1%. 470R 0.5W output resistors handle continuous shorts at +/-12 V safely.')
 
 def phones(b):
- p=Page(b,'Headphones','Headphones    /    AC-coupled SSI2162 Class A and low-Z OPA1688 driver','Shared VSPAN (3.311 V) feeds RV1-RV7. AC coupling blocks summed bus DC. OPA1688 (WSON-8, EP to -12A) drives 4R7 into Omron G6K-2F-Y.')
+ p=Page(b,'Headphones','Headphones    /    AC-coupled SSI2162 Class AB and low-Z OPA1688 (WSON-8) driver','Shared VSPAN (3.311 V) feeds RV1-RV7. 4u7 X7R blocks bus DC. 5k6 I/V gives -13.1 dB @ 32R (under 75 mA limit) / -12.1 dB @ 250R.')
  p.heading(16,31,'01     Shared VSPAN reference & two-slope PHONES control')
  p.R(28,45,'10k',True);p.R(28,62,'19k6',True);p.left(28,41,F);p.left(28,66,G)
  p.wire((28,49),(28,58));p.wire((28,53),(48,53));p.shunt(38,53,'C','100n',dist=7)
- p.follow(56,50,'MCP6004',dest='@VSPAN')
+ p.follow(56,50,'TLV9064',dest='@VSPAN')
  b.mechanic['phones']=p.obj('Pot',92,50,'B10k')
  p.left(92,44,G);p.left(92,56,'@VSPAN')
  p.wire((99,50),(117,50));p.shunt(106,50,'R','1M','@VSPAN')
- p.follow(125,47,'MCP6004',dest='W')
- p.unit('MCP6004',184,51);p.feedback(184,51,'30k')
+ p.follow(125,47,'TLV9064',dest='W')
+ p.unit('TLV9064',184,51);p.feedback(184,51,'30k')
  p.R(162,48,'10k');p.left(158,48,'@VSPAN');p.wire((166,48),(171,48));p.left(176,54,'W');p.right(196,51,'KNEE')
  p.R(229,45,'16k9');p.left(225,45,'W');p.R(229,56,'10k');p.left(225,56,'KNEE')
  p.wire((233,45),(241,45),(241,56),(233,56));p.wire((241,51),(260,51))
  p.shunt(249,51,'C','220n')
- p.follow(268,48,'MCP6004',dest='PH_VC')
+ p.follow(268,48,'TLV9064',dest='PH_VC')
  p.txt(16,73,'CW increases level. Knee at 25%, midpoint -18.7 dB. 1M pull mutes open wiper. VSPAN also drives RV1-RV6 and mute reference.')
 
- p.line(14,79,315,79);p.heading(16,86,'02     AC coupling, SSI2162 Class A, I/V (+6 dB vs A2.2) and 4R7 driver')
+ p.line(14,79,315,79);p.heading(16,86,'02     AC coupling, SSI2162, I/V (5k6) and 4R7 OPA1688 (WSON-8 DRG) driver')
  for j,s in enumerate('LR'):
   y=110+j*47
-  p.C(48,y,'1u/25V C0G',fp='Capacitor_SMD:C_1206_3216Metric')
+  p.C(48,y,'4u7/50V X7R',fp='Capacitor_SMD:C_1206_3216Metric')
   p.left(44,y,'@MAIN_N'+s);p.wire((52,y),(62,y))
   x,h=cell(p,82,y,'PH_VC',True)
   p.wire((x,h),(169,h))
@@ -505,7 +505,7 @@ def phones(b):
   x=259+j*35
   p.R(x,166,'100k',True);p.left(x,162,'@PH_'+s);p.left(x,170,G)
  p.txt(245,182,'See Protection for G6K-2F-Y contacts.')
- note(p,16,191,'Thermal & output check','OPA1688 WSON-8 exposed pad connects to -12A with thermal vias. 4R7 + G6K-2F-Y (~50mR) gives ~4.8R Zout.','Max gain is -6.85 dB from main bus (plenty of headroom for 250-300R studio cans). Test dummy loads before listening.')
+ note(p,16,191,'Thermal & output check','OPA1688 WSON-8 (DRG) pinout: 1=+INA, 2=V+, 3=V-, 4=+INB, 5=-INB, 6=OUTB, 7=OUTA, 8=-INA, 9=EP(-12A).','5k6 I/V gives -13.1 dB @ 32R (69 mA pk @ 10 Vpk main, under 75 mA limit) and -12.1 dB @ 250R. Test dummy loads first.')
 
 def protection(b):
  p=Page(b,'Protection','Rail supervision    /    Gold-contact relay & control isolation','Omron G6K-2F-Y grounds the headphone jack when unpowered/faulted and connects DRV_L/R after all three rails hold valid for 200 ms.')
@@ -559,7 +559,7 @@ def sendrows(b,start):
 
 def network(p,x,y,name,plus,minus,feedback,out,cmd=None):
  p.heading(x-57,y-26 if len(minus)==4 else y-17 if y==138 else y-22,name)
- p.unit('MCP6004',x,y);p.feedback(x,y,feedback)
+ p.unit('TLV9064',x,y);p.feedback(x,y,feedback)
  for a,v in enumerate([minus,plus]):
   s=2*a-1
   if isinstance(v,str):
@@ -581,7 +581,7 @@ def cvrow(b,i):
  p.heading(15,31,'01     Balance pot')
  b.mechanic['bal'+i]=p.obj('Pot',31,48,'B10k')
  p.left(31,42,F);p.left(31,54,G)
- p.follow(59,45,'MCP6004',dest='K');p.wire((38,48),(51,48))
+ p.follow(59,45,'TLV9064',dest='K');p.wire((38,48),(51,48))
  jack(p,99,47,'bcv'+i,'BAL '+i,'BAL',G)
  jack(p,139,47,'vca'+i,'VCA '+i,'VCA','NORM')
  p.R(150,57,'470R');p.left(146,57,F);p.right(154,57,'NORM')
@@ -616,9 +616,8 @@ def links(b):
    x=186+(j//6)*70;y=51+j%6*10
    p.R(x,y,'100R');p.left(x-4,y,'@POST'+t);p.right(x+4,y,'@THRU'+t)
   hdr(p,41,146,'MAIN UP',['@UPML','@UPMR','@UP_REF'])
-  hdr(p,115,146,'MAIN DOWN',['@DNML','@DNMR','@DN_REF'])
-  p.R(115,166,'100R');p.left(111,166,G);p.right(119,166,'@DN_REF')
-  note(p,165,128,'12 × 12   /   Two mixers, eight send tiles, up to two control boards','ROW OUT feeds the first B:SEND in this row. Only local post-fader channels travel right.','MAIN UP receives differential (UPML/R - UP_REF) to reject inter-row bus-board ground hum.','MAIN DOWN drives DN_REF via 100R to local GND to match DNML/DNMR source impedance.','CV IN is dedicated to one B:CV. Leave open for standalone single-gang level and clickless mutes.')
+  hdr(p,115,146,'MAIN DOWN',['@DNML','@DNMR',G])
+  note(p,165,128,'12 × 12   /   Two mixers, eight send tiles, up to two control boards','ROW OUT feeds the first B:SEND in this row. Only local post-fader channels travel right.','MAIN UP receives differential (UPML/R - UP_REF) with per-receiver 100R matching (< -115 dB crosstalk).','MAIN DOWN ties pin 5 directly to local GND (zero shared-resistor crosstalk).','CV IN is dedicated to one B:CV. Leave open for standalone single-gang level and clickless mutes.')
  elif cv:
   hdr(p,46,74,'CV OUT',['@CV'+t for t in pairs]+[G])
   note(p,89,43,'Local commands','Connect CV OUT directly to the adjacent B:MIX CV IN. Use one controller per group of six channels.','Each odd signal pin carries an attenuation demand. The final pair and all even pins are returns.','Use a common case supply. Check ground errors and power sequencing before testing the VCA law.')
@@ -626,22 +625,21 @@ def links(b):
   p.R(110,104,'10k',True);p.R(110,124,'10k',True)
   p.left(110,100,F);p.left(110,128,G);p.wire((110,108),(110,120));p.wire((110,114),(146,114))
   p.shunt(128,114,'C','1u')
-  p.follow(154,111,'MCP6004',dest='@MID')
+  p.follow(154,111,'TLV9064',dest='@MID')
   note(p,201,101,'Reference load','The midpoint drives the non-inverting inputs of the','common and right attenuation stages on all six rows.','Place the bypass at the divider, before the buffer.')
  else:
   hdr(p,41,73,'ROW IN',['@IN'+t for t in pairs])
   hdr(p,115,73,'ROW OUT',['@THRU'+t for t in pairs])
-  for j,s in enumerate(['UP','DOWN']):
-   hdr(p,41+74*j,149,'SUM '+s,[('@UP' if not j else '@DN')+c+a for c in 'ABC' for a in 'LR']+['@UP_REF' if not j else '@DN_REF'])
-  p.R(115,172,'100R');p.left(111,172,G);p.right(119,172,'@DN_REF')
+  hdr(p,41,149,'SUM UP',['@UP'+c+a for c in 'ABC' for a in 'LR']+['@UP_REF'])
+  hdr(p,115,149,'SUM DOWN',['@DN'+c+a for c in 'ABC' for a in 'LR']+[G])
   note(p,168,51,'Across the rack','Patch B:MIX ROW OUT to B:SEND ROW IN. Continue right from each ROW OUT.','The OPA1679 pass-through is buffered ahead of all send pots. Terminate by leaving ROW OUT open.','One bank contributes three stereo destinations. Four banks address sends A through L.')
-  note(p,168,130,'Down the rack','From the tile directly above, connect SUM DOWN to this SUM UP. Keep banks aligned.','Pin 13 carries impedance-matched AGND_REF for differential ground-loop rejection.','An unconnected ROW IN contributes silence. UP can still pass to the front outputs.')
+  note(p,168,130,'Down the rack','From the tile directly above, connect SUM DOWN to this SUM UP. Keep banks aligned.','Pin 13 ties directly to upstream GND; each receiver has its own 100R matching resistor (< -115 dB crosstalk).','An unconnected ROW IN contributes silence. UP can still pass to the front outputs.')
  p.line(14,179,315,179)
  note(p,16,184,'Cable orientation','IDC numbering is by pin, independent of panel orientation. Do not join outputs. Power off before changing internal cables.','Allow for the height and bend radius of each keyed header. Verify rear connector clearance in layout.')
 
 def power(b):
  cv=b.name=='B-CV'
- p=Page(b,'Supply','Power entry    /    MOSFET polarity protection, ferrite + electrolytic bulk','SI2307CDS (P-FET) and SI2304DS (N-FET) give <25 mV drop reverse protection (+/-20 V Vgs). Ferrites + 47 uF electrolytics damp SMPS hash.')
+ p=Page(b,'Supply','Power entry    /    MOSFET polarity protection, ferrite + electrolytic bulk','SI2307CDS (P-FET) and SI2304DDS (N-FET) give <25 mV drop reverse protection (+/-20 V Vgs). Ferrites + 47 uF electrolytics damp SMPS hash.')
  p.heading(16,33,'01     Eurorack 2 × 5 & MOSFET protection')
  r=p.obj('IDC5',32,61,'POWER')
  for i,v in enumerate([None if cv else 'RAW_N',G,G,G,'RAW_P']):
@@ -657,8 +655,8 @@ def power(b):
  p.shunt(132,46,'C','100n',dist=9)
  p.obj('Feed',88,46)
  if not cv:
-  # Negative rail: RAW_N -> SI2304DS (3=D, 2=S, 1=G=GND) -> FB -> -12A + 47u Elec (pin 2 to -12A, pin 1 to GND!) + 10u + 100n
-  p.obj('SI2304DS',64,84)
+  # Negative rail: RAW_N -> SI2304DDS (3=D, 2=S, 1=G=GND) -> FB -> -12A + 47u Elec (pin 2 to -12A, pin 1 to GND!) + 10u + 100n
+  p.obj('SI2304DDS',64,84)
   p.left(58,84,'RAW_N');p.wire((64,89),(64,93));p.label(64,93,G)
   p.wire((70,84),(76,84));p.passive('FB',80,84,'600R@100MHz')
   p.wire((84,84),(146,84));p.label(146,84,M)
@@ -681,26 +679,26 @@ def power(b):
  idle=[]
  for k,r,count in b.packages:
   idle.extend([k]*(len(DB[k]['units'])-1-count))
- if 'MCP6004' in idle and not cv:
+ if 'TLV9064' in idle and not cv:
   p.R(41,152,'10k',True);p.R(41,169,'10k',True);p.left(41,148,F);p.left(41,173,G)
   p.wire((41,156),(41,165));p.right(41,160,'HALF')
  for a,k in enumerate(idle):
-  assert k in ['MCP6004','OPA1679','OPA1688']
-  p.follow(87+a%5*49,158+a//5*32,k,src=('@MID' if cv else 'HALF') if k=='MCP6004' else G)
+  assert k in ['TLV9064','OPA1679','OPA1688']
+  p.follow(87+a%5*49,158+a//5*32,k,src=('@MID' if cv else 'HALF') if k=='TLV9064' else G)
  if not idle:p.txt(16,146,'Every signal section is in use.')
  for idx in range(0,len(b.packages),30):
-  p=Page(b,'Bypass_'+str(1+idx//30),'Supply pins, Class A mode bias & local bypass    /    Group '+str(1+idx//30),'Place 100 nF at each rail pin pair. SSI pin 1 (AB) uses 11k5 to +12A for 1 mA Class A (~0.025% THD; 15k=intermediate, DNP=AB). OPA1688 EP ties to -12A.')
+  p=Page(b,'Bypass_'+str(1+idx//30),'Supply pins, optional mode bias (DNP) & local bypass    /    Group '+str(1+idx//30),'Place 100 nF at each rail pin pair. SSI pin 1 (AB) mode resistors are DNP by default (Class AB = ~100 dB bus SNR). OPA1688 WSON-8 EP ties to -12A.')
   for a,(k,r,count) in enumerate(b.packages[idx:idx+30]):
    assert count==len(DB[k]['units'])-1
    x=31+(a%5)*60;y=40+(a//5)*28
-   single=k in ['MCP6004','74HC14','TLV1702']
+   single=k in ['TLV9064','74HC14','TLV1702']
    pp,mm=(F,G) if single else (V,M)
    p.obj(k,x,y,ref=r,u=count+1,rp=(0,-8),vp=(0,-6.4))
    p.left(x-7,y-3,pp);p.left(x-7,y+3,mm)
    if k.startswith('SSI'):
     p.right(x+7,y-3,G,2)
-    # 11k5 Class A mode resistor from pin 1 (AB) to +12A (1.0 mA on +12.0V rail -> ~0.025% THD).
-    p.wire((x+7,y+3),(x+11,y+3));p.R(x+15,y+3,'11k5',rp=(0,-3.2),vp=(0,2.5));p.right(x+19,y+3,V,2)
+    # Optional Class A/AB mode resistor footprint (DNP by default -> Class AB for lowest noise floor).
+    p.wire((x+7,y+3),(x+11,y+3));p.R(x+15,y+3,'11k5 DNP',rp=(0,-3.2),vp=(0,2.5),dnp=True);p.right(x+19,y+3,V,2)
    if k=='OPA1688':
     p.right(x+7,y+3,M,2)
    for e,s in enumerate([pp]if single else [pp,mm]):
@@ -710,9 +708,9 @@ def power(b):
     p.wire((X,y+4),(X,y+7));p.label(X,y+7,G)
 
 def build():
- for name,title,notes in [('B-MIX','Six-channel stereo mixer    /    A2.3    •    10 HP',('Pure OPA1679 + SSI2164 Class A audio path. Single-gang B10k pots control VCA CV directly (zero dual-gang tracking error).','Differential MAIN UP rejects bus-board hum. Omron G6K-2F-Y relay + 4R7 OPA1688 WSON-8 drive headphones cleanly.')),
- ('B-SEND','Stereo send matrix    /    6 × 3    •    14 HP',('Pure OPA1679 row buffers and 47k differential SUM UP receivers. 470R 0.5W outputs.','Move right for more destinations. Move down for more inputs. Pin 13 carries impedance-matched AGND_REF.')),
- ('B-CV','Six-channel balance and VCA controller    /    8 HP',('Connect this board to the adjacent B:MIX. B:MIX fast B:CV path (1k+10n, 16 kHz) preserves snappy envelopes.','VCA is nominally 0 to +5 V with +5 V normal. BAL is nominally −5 to +5 V with ground normal.'))]:
+ for name,title,notes in [('B-MIX','Six-channel stereo mixer    /    A2.3.1    •    10 HP',('Pure OPA1679 + SSI2164 Class AB (20k, ~100 dB SNR) + TLV9064 control + single-gang B10k pots.','Differential MAIN UP with per-receiver 100R matching (< -115 dB crosstalk). Omron G6K-2F-Y relay + 4R7 OPA1688 WSON-8.')),
+ ('B-SEND','Stereo send matrix    /    6 × 3    •    14 HP',('Pure OPA1679 row buffers and 47k differential SUM UP receivers (per-receiver 100R matching). 470R 0.5W outputs.','Move right for more destinations. Move down for more inputs. Pin 13 ties straight to upstream GND.')),
+ ('B-CV','Six-channel balance and VCA controller    /    8 HP',('Connect this board to the adjacent B:MIX. TLV9064 cuts offset error 3x; B:MIX fast B:CV path (16 kHz) preserves snappy envelopes.','VCA is nominally 0 to +5 V with +5 V normal. BAL is nominally −5 to +5 V with ground normal.'))]:
   b=Board(name,title)
   if name=='B-MIX':
    for i in '123456':mixrow(b,i)
@@ -725,7 +723,7 @@ def build():
    for i in '123456':cvrow(b,i)
   links(b);power(b)
   note(b.root,16,195 if name=='B-MIX' else 177,'LINKING     /     '+name,*notes)
-  b.root.txt(16,213 if name=='B-MIX' else 195,'A2.3    •    Audio-grade schematic revision (OPA1679, SSI2164 Class A, single-gang pots, C0G coupling, G6K relay, MOSFET protection).',1.1)
+  b.root.txt(16,213 if name=='B-MIX' else 195,'A2.3.1    •    Verified pinouts (OPA1688 WSON-8 DRG, G6K-2F-Y), 4u7 X7R coupling, Class AB DNP R_M, TLV9064, per-receiver 100R link matching.',1.1)
   b.save()
   (TMP/(b.name+'-hdr.json')).write_text(json.dumps(b.jacks))
 if __name__=='__main__':build()

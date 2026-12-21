@@ -1,14 +1,15 @@
-"""Generate and run a two-row, four-send-bank proof (A2.3) including differential UP receivers, impedance-balanced DN_REF, loaded 10k wipers and 100R/1M row links."""
+"""Generate and run a two-row, four-send-bank proof (A2.3.1) with TRUE shared UP_REF wire per link, per-receiver 100R matching, loaded 10k wipers, 100R/1M row links, CMRR and crosstalk assertions."""
 from pathlib import Path
 import subprocess,csv,math
 hop_row=1e6/(1e6+100)
 hop_up_main=22000/(22000+100)
 hop_up_send=47000/(47000+100)
 for case in ('pattern','identity','silent','unity'):
- net=['* 12 x 12 stereo link study (A2.3) with differential UP receivers + 50 mV inter-row ground offset rejection test.',
- '* Each bus adds local terms at unity and carries incoming differential (UP - UP_REF) at unity.',
- '.subckt accumulate up up_ref a b c d e f down params: rs=10k rd=22k',
- 'Rfeed up vup 100','Rref_src up_ref vref 100','Rref_pd vref 0 100k',
+ net=['* 12 x 12 stereo link study (A2.3.1) with shared UP_REF bus wire + per-receiver 100R matching.',
+ '* Tests 50 mV inter-row ground-offset CMRR AND inter-channel crosstalk across the shared reference wire.',
+ '.subckt accumulate up up_ref_bus a b c d e f down params: rs=10k rd=22k',
+ 'Rfeed up vup 100',
+ 'Rmatch up_ref_bus vref 100',
  'Rdp vup dp {rd}','Rdg dp 0 {rd}',
  'Rdm vref dm {rd}','Rdf bup dm {rd}',
  'Ediff bup 0 dp dm 1e7',
@@ -27,8 +28,12 @@ for case in ('pattern','identity','silent','unity'):
   for j in range(12):
    routes[(i,dst[j+1])]=gain(i,j)
  for key in src:net+=[f'V{key} in{key} 0 0']
- # Row 1 ground offset source (0 V during gain checks, tested at 50 mV separately below)
+ # Row 1 ground offset source (0 V during gain/crosstalk checks, 50 mV during CMRR check)
  net+=['Vgnd1 gnd1 0 0']
+ # ONE shared UP_REF wire (0.05R ribbon conductor resistance + 100k pulldown) per vertical cable (MAIN + 4 B-SEND columns)!
+ net+=['Rw_main gnd1 ref_main 0.05','Rpd_main ref_main 0 100k']
+ for col in range(4):
+  net+=[f'Rw_s{col} gnd1 ref_s{col} 0.05',f'Rpd_s{col} ref_s{col} 0 100k']
  for row in [1,2]:
   for side in 'LR':
    for col in range(4):
@@ -44,9 +49,9 @@ for case in ('pattern','identity','silent','unity'):
     if row==1:
      up='0'; upref='0'
     else:
-     # Add gnd1 common-mode offset identically to both upper output and upper AGND_REF
      net+=[f'Eup_{bus}{side} up_{bus}{side} gnd1 out1{bus}{side} 0 1']
-     up=f'up_{bus}{side}'; upref='gnd1'
+     up=f'up_{bus}{side}'
+     upref='ref_main' if bus=='main' else f'ref_s{(dst.index(bus)-1)//3}'
     local=' '.join((f'in{j}{side}' if bus=='main' else f'tap{j}{bus}{side}')for j in range(row*6-5,row*6+1))
     rs='10k' if bus=='main' else '47k'
     rd='22k' if bus=='main' else '47k'
@@ -58,14 +63,14 @@ for case in ('pattern','identity','silent','unity'):
  for k in src:net+=[f'alter V{k}=1',*read(k),f'alter V{k}=0']
  net+=[f'alter V{k}=0.5' for k in src]
  net+=[*read('peak')]
- # Ground-loop CMRR check: zero audio, 50 mV DC offset between Row 1 and Row 2 ground!
+ # Ground-loop CMRR check: zero audio, 50 mV offset between Row 1 and Row 2 ground
  net+=[f'alter V{k}=0' for k in src]
  net+=['alter Vgnd1=0.05',*read('gnd_offset'),'quit','.endc','.end']
  Path(f'grid-{case}.cir').write_text('\n'.join(net)+'\n')
  subprocess.run(['ngspice','-b',f'grid-{case}.cir'],check=True,capture_output=True)
  rows=[l.split() for l in Path(f'grid-{case}.txt').read_text().splitlines()]
  assert len(rows)==27
- errs=[]
+ errs=[]; max_xtalk=0.0
  for key,*data in rows[1:-1]:
   assert len(data)==len(out)
   for (r,b,s),got in zip(out,data):
@@ -78,18 +83,24 @@ for case in ('pattern','identity','silent','unity'):
      g=1 if b=='main' else routes[i,b]
      loaded=g*47000/(47000+10000*g*(1-g))
      want+=(hop_row**row_hops)*up_gain*(0.5 if key=='peak' else 1)*loaded
-   assert math.isfinite(float(got))
-   errs.append(abs(want-float(got)))
- # Verify 50 mV inter-row ground offset is rejected on all Row 2 outputs!
+   gval=float(got)
+   assert math.isfinite(gval)
+   if key!='peak' and want==0:
+    max_xtalk=max(max_xtalk,abs(gval))
+   errs.append(abs(want-gval))
  gnd_leak=max(abs(float(v)) for v in rows[-1][1:])
- assert gnd_leak<2e-4,(case,gnd_leak) # >48 dB rejection even with 100k pulldown asymmetry
- assert len(errs)==1300 and max(errs)<5e-4,(case,max(errs))
+ # Assert >105 dB crosstalk rejection across shared UP_REF wire AND >90 dB ground-offset CMRR!
+ xtalk_db=20*math.log10(max(max_xtalk,1e-12))
+ cmrr_db=20*math.log10(0.05/max(gnd_leak,1e-12))
+ assert xtalk_db<-105,(case,xtalk_db,max_xtalk)
+ assert cmrr_db>90,(case,cmrr_db,gnd_leak)
+ assert len(errs)==1300 and max(errs)<1e-4,(case,max(errs))
  if case=='pattern':
   assert len(set(routes.values()))==144
   with open('stereo-gains.csv','w') as stream:
    w=csv.writer(stream)
    w.writerow(['input']+[d.upper() for d in dst[1:]])
    for i in range(1,13):w.writerow([i]+[routes[(i,b)] for b in dst[1:]])
- print(case,'24 individual sources and 1 coherent test, 52 taps each. Max residual',f'{max(errs):.3e} V | 50 mV gnd-offset leak {gnd_leak*1e6:.2f} uV ({20*math.log10(0.05/max(gnd_leak,1e-12)):.1f} dB CMRR)')
+ print(f'{case} 24 individual + 1 coherent, 52 taps each. Max residual {max(errs):.3e} V | xtalk {xtalk_db:.1f} dB | 50 mV gnd CMRR {cmrr_db:.1f} dB')
  print('coherent MAIN L/R',rows[-2][27:29])
  with open(f'grid-{case}.csv','w') as stream:csv.writer(stream).writerows(rows)
