@@ -52,8 +52,10 @@ def led(p,x,y,signals,key,colours,r_in,at,attack=None,peak=None,name='LVL'):
  The emitter resistor sets the LED current, so the LEDs need no resistor of their own."""
  for j,s in enumerate(signals):
   h=y+7*j
-  p.left(x,h,s);p.R(x+4,h,r_in);p.wire((x+8,h),(x+9,h));p.passive('D',x+13,h,v.DIODE);p.wire((x+17,h),(x+20,h))
-  if j:p.wire((x+20,h-7),(x+20,h))
+  p.left(x,h,s);p.R(x+4,h,r_in);p.wire((x+8,h),(x+9,h))
+  if j%2:continue
+  p.obj('PairK',x+13,h,v.D_COMK);p.wire((x+17,h),(x+20,h))
+  if j:p.wire((x+20,h-14),(x+20,h))
  n=x+24
  if attack:
   p.wire((x+20,y),(x+20,y-5));p.label(x+20,y-5,peak)
@@ -128,7 +130,8 @@ def channel(b,i):
 
  p.heading(115,128,'05     Click-free mute ramp and B:CV input')
  p.R(144,154,v.R_CLOSE);p.left(132,154,'MUTE');p.wire((132,154),(140,154));p.wire((148,154),(176,154))
- p.wire((134,154),(134,144),(135,144));p.obj('DR',139,144,v.DIODE);p.wire((143,144),(147,144))
+ # Half of a pair, so that every Schottky diode comes from one family.
+ p.wire((134,154),(134,144),(135,144));p.obj('PairKL',139,144,v.D_COMK);p.nc(143,137);p.wire((143,144),(147,144))
  p.R(151,144,v.R_OPEN);p.wire((155,144),(160,144),(160,154))
  p.shunt(162,154,'C',v.C_SLEW,dist=6)
  p.follow(184,151,CTL,dest='V_MUTE')
@@ -263,7 +266,7 @@ def sends(b,start):
 # B:CV
 
 def network(p,x,y,name,plus,minus,feedback,out,cmd=None):
- """Op-amp with resistor inputs. An input written (net, r, True) has a diode that conducts only when net is low."""
+ """Op-amp with resistor inputs. Inputs written (net, r, True) come in twos, with a diode that conducts only when net is low."""
  p.heading(x-57,y-32,name)
  p.unit(CTL,x,y);p.feedback(x,y,feedback,v.C_CTL)
  for a,inputs in enumerate([minus,plus]):
@@ -275,7 +278,9 @@ def network(p,x,y,name,plus,minus,feedback,out,cmd=None):
    h=y+s*(3+j*7);X=x-46
    p.R(X,h,r);p.left(X-4,h,net)
    if knee:
-    p.wire((X+4,h),(X+6,h));p.obj('DR',X+10,h,v.DIODE);p.wire((X+14,h),(x-25,h))
+    p.wire((X+4,h),(X+6,h))
+    if j%2:continue
+    p.obj('PairA',X+10,h,v.D_COMA);p.wire((X+14,h),(x-25,h))
    else:p.wire((X+4,h),(x-25,h))
    if j:p.wire((x-25,h),(x-25,y+s*3))
   p.wire((x-25,y+s*3),(x-(8 if a else 13),y+s*3))
@@ -293,7 +298,7 @@ def control(b,i):
  p.R(121,59,v.R_NORM);p.left(117,59,F);p.right(125,59,'NORM')
  # Holds VC between 0 and +5 V, so a hot envelope cannot cancel the balance and a bipolar LFO just closes the VCA.
  p.R(148,43,v.R_CLAMP);p.left(144,43,'VCA');p.wire((152,43),(172,43));p.label(172,43,'VC')
- p.wire((162,43),(162,46));p.obj('Clamp',162,50,v.CLAMP);p.left(156,50,G,2);p.right(168,50,F,2)
+ p.wire((162,43),(162,46));p.obj('Clamp',162,50,v.D_CLAMP);p.left(156,50,G,2);p.right(168,50,F,2)
  note(p,190,35,'Law','GL = 10 - 2K - BAL and GR = 2K + BAL, both limited to 0 to +5 V. +5 V is full level.','Each command adds 2 dB per volt below +5 V on VCA and on GL or GR.','Below about 0.7 V the diode legs take over and close the VCA.','VCA: 0 to +5 V, unplugged = +5 V, safe to +/-12 V. BAL: -5 to +5 V, unplugged = centre.')
  p.line(14,66,315,66)
  network(p,92,106,'02     Left gain (GL)','@VMID',[('K',v.R_K),('BAL',v.R_BAL)],v.R_PANF,'GL')

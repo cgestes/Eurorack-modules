@@ -1,4 +1,4 @@
-# B:MIX A2.6 · Stereo mixer and linked sends
+# B:MIX A2.7 · Stereo mixer and linked sends
 
 **Schematic ready for a 4-layer prototype layout.** Nothing has been built or measured yet. See [hardware preparation](../PREPARATION.md) and the [1:1 fit study](Checks/fit.svg).
 
@@ -6,11 +6,23 @@
 
 | Open in KiCad | Review PDF | Pages | Files | Parts | Idle current, typical |
 |---|---|---:|---:|---:|---|
-| [B:MIX · 10 HP](B-MIX/B-MIX.kicad_pro) | [Stereo mixer](B-MIX/B-MIX.pdf) | 13 | 8 | 580 | 111 mA on +12 V, 77 mA on −12 V |
-| [B:SEND · 14 HP](B-SEND/B-SEND.kicad_pro) | [Stereo sends](B-SEND/B-SEND.pdf) | 11 | 7 | 267 | 67 mA on +12 V, 48 mA on −12 V |
-| [B:CV · 8 HP](B-CV/B-CV.kicad_pro) | [Balance and VCA](B-CV/B-CV.pdf) | 9 | 4 | 230 | 33 mA on +12 V |
+| [B:MIX · 10 HP](B-MIX/B-MIX.kicad_pro) | [Stereo mixer](B-MIX/B-MIX.pdf) | 13 | 8 | 572 | 111 mA on +12 V, 77 mA on −12 V |
+| [B:SEND · 14 HP](B-SEND/B-SEND.kicad_pro) | [Stereo sends](B-SEND/B-SEND.pdf) | 11 | 7 | 261 | 67 mA on +12 V, 48 mA on −12 V |
+| [B:CV · 8 HP](B-CV/B-CV.kicad_pro) | [Balance and VCA](B-CV/B-CV.pdf) | 9 | 4 | 218 | 33 mA on +12 V |
 
 Keep the folders intact. Each project has its own symbol library and panel footprints. Every part has a footprint, and its pads are checked against KiCad 10. The current figures come from typical datasheet values. LEDs and headphones add to them.
+
+## What changed in A2.7
+
+Every Schottky diode is now half of a SOT-23 pair from [one family](https://www.diodes.com/assets/Datasheets/ds11007.pdf). The connections are the same as in A2.6, with 26 parts less in the three modules.
+
+| Part | Shared pin 3 | Used for |
+|---|---|---|
+| BAS70-04 | middle of two in series | VCA input clamps on B:CV |
+| BAS70-05 | cathodes | all meters, and the mute ramp on B:MIX, which uses one half |
+| BAS70-06 | anodes | the fast-closing legs on B:CV |
+
+**The three parts look alike and are not interchangeable.** Check the reel label before fitting them.
 
 ## What changed in A2.6
 
@@ -142,7 +154,7 @@ Use short, keyed, pin-for-pin IDC cables with pin 1 marked. All even pins are gr
 - Check every optical centre, LED pair, pot, jack, cable exit and rear header on a physical mockup.
 - Lay out one channel and repeat it six times. The shared sheet makes this possible.
 - Prototype one channel, one loaded send, one meter and the headphones first. Check offsets, centre balance, the VCA near zero, mute and heat.
-- On a B:CV breadboard, turn the balance knob fully left and leave VCA unplugged. Sweep BAL from 0 to −5 V, then repeat with 2.5 V on VCA. The left command (CV L) must not move by more than 5 mV, which is 0.1 dB. If it does, add one BAS70WS per channel from ground (anode) to the GR (+) input.
+- On a B:CV breadboard, turn the balance knob fully left and leave VCA unplugged. Sweep BAL from 0 to −5 V, then repeat with 2.5 V on VCA. The left command (CV L) must not move by more than 5 mV, which is 0.1 dB. If it does, add one BAS70-05 per channel with pin 1 on ground and pin 3 on the GR (+) input.
 - Use 0.1% resistors in the audio sums, the gain-control sums and the B:CV gain stages.
 
 ## Verification

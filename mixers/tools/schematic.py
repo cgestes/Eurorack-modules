@@ -50,7 +50,8 @@ def libitem(key,cached=False):
  return a+')'
 RFP='Resistor_SMD:R_0603_1608Metric'
 CFP='Capacitor_SMD:C_0603_1608Metric'
-DFP='Diode_SMD:D_SOD-323'
+DFP='Package_TO_SOT_SMD:SOT-23'
+BAS70='https://www.diodes.com/assets/Datasheets/ds11007.pdf'
 SO='Package_SO:SOIC-'
 def passive(st,typ,shape,fp,nums=(1,2),extent=4,leng=2,top=1.7):
  for vert in [False,True]:
@@ -67,13 +68,20 @@ def _cpn_geom():
  return poly(t(-1,-1.5),t(-1,1.5),w=.38)+poly(t(1,-1.5),t(1,1.5),w=.38)+poly(t(1.6,-1.35),t(2.6,-1.35))+poly(t(2.1,-1.85),t(2.1,-.85))
 reg('CPVN','C',[(_cpn_geom(),[pin(2,'~',0,-4,270,leng=3),pin(1,'~',0,4,90,leng=3)])],'Capacitor_SMD:CP_Elec_6.3x5.4',True,False,(4,-1),(4,1))
 def diode(t):return poly(t(-1,-1.18),t(1,0),t(-1,1.18),t(-1,-1.18),f='outline')+poly(t(1,-1.3),t(1,1.3),w=.34)
-passive('D','D',diode,DFP,(2,1),leng=3,top=2.3)
-# Reversed horizontal diode (K left pin 1, A right pin 2).
-reg('DR','D',[(diode(lambda x,y:(-x,y)),[pin(1,'~',-4,0,0,leng=3),pin(2,'~',4,0,180,leng=3)])],DFP,True,False,(0,-3.9),(0,-2.3))
 reg('Lamp','D',[(diode(lambda a,b:(a,b))+poly((-.6,-1.4),(.7,-2.7),(.15,-2.62))+poly((.7,-1.2),(2,-2.5),(1.4,-2.45)),[pin(2,'A',-4,0,leng=3),pin(1,'K',4,0,180,leng=3)])],'LED_SMD:LED_0402_1005Metric',True,False,(0,2.1),(0,3.8))
 # Two diodes in series that hold pin 3 between pin 1 (left) and pin 2 (right). Same pins as BAT54S in the KiCad library.
 reg('Clamp','D',[(diode(lambda x,y:(x-2.4,y))+diode(lambda x,y:(x+2.4,y))+poly((-1.4,0),(1.4,0))+circ(0,0,.25,'outline')+poly((0,0),(0,-1)),
- [pin(1,'A',-6,0,0,leng=2.6),pin(2,'K',6,0,180,leng=2.6),pin(3,'M',0,-4,270,leng=3)])],'Package_TO_SOT_SMD:SOT-23',True,False,(0,3),(0,4.7),'https://www.diodes.com/assets/Datasheets/ds11007.pdf')
+ [pin(1,'A',-6,0,0,leng=2.6),pin(2,'K',6,0,180,leng=2.6),pin(3,'M',0,-4,270,leng=3)])],DFP,True,False,(0,3),(0,4.7),BAS70)
+def pair(name,common,right,dy):
+ """Two diodes with a shared cathode or anode on pin 3. right: side of pin 3, dy: row of the diode on pin 2."""
+ e=1 if right else -1;d=e if common=='K' else -e
+ g=''.join(diode(lambda x,y:(d*x,y+h))+poly((e,h),(2*e,h)) for h in (0,dy))+poly((2*e,0),(2*e,dy))+circ(2*e,0,.25,'outline')
+ a,b=(0,180) if right else (180,0)
+ top=min(0,dy)
+ reg(name,'D',[(g,[pin(1,'~',-4*e,0,a,leng=3),pin(2,'~',-4*e,dy,a,leng=3),pin(3,'~',4*e,0,b)])],DFP,True,False,(0,top-3.9),(0,top-2.3),BAS70)
+pair('PairK','K',True,7)
+pair('PairKL','K',False,-7)
+pair('PairA','A',True,-7)
 def opunit(a,b,c):
  return (poly((-5,-5.7),(-5,5.7),(5,0),(-5,-5.7),w=.25,f='background'),[pin(a,'−',-8,-3,0,'input',3),pin(b,'+',-8,3,0,'input',3),pin(c,'~',8,0,180,'output',3)])
 def powunit(p,m,extras=[]):

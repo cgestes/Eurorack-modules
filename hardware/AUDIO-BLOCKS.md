@@ -1,9 +1,9 @@
 # Reusable Eurorack audio circuit blocks
 
-Vetted analog building blocks distilled from [B:MIX A2.6](../mixers/kicad/README.md), datasheet audits, and SPICE verification. Use these as starting points for future clean-audio Eurorack modules so pinout traps, noise regressions, and link crosstalk do not repeat.
+Vetted analog building blocks distilled from [B:MIX A2.7](../mixers/kicad/README.md), datasheet audits, and SPICE verification. Use these as starting points for future clean-audio Eurorack modules so pinout traps, noise regressions, and link crosstalk do not repeat.
 
 > [!NOTE]
-> All numbers below are derived from manufacturer datasheets and idealized ngspice simulations (`B:MIX A2.6`). Hardware bench verification (noise floor, THD, thermal rise, and mute thump) is still required on the first prototype build.
+> All numbers below are derived from manufacturer datasheets and idealized ngspice simulations (`B:MIX A2.7`). Hardware bench verification (noise floor, THD, thermal rise, and mute thump) is still required on the first prototype build.
 
 ---
 
@@ -31,7 +31,7 @@ Jack -> 2.2k -> [150p C0G to GND] -> 4.7uF/50V X7R (1206)
   * Keep `R_IN = R_FB = 20 kΩ` (or `15 kΩ`—`SSI2164` handles `1 mA` peak, 2× legacy `SSM2164`) for ~`3 dB` better SNR than legacy `33 kΩ` designs.
 * **AC coupling capacitor:** Do **not** spec `1 µF C0G` in `1206` (not manufactured/stockable). Use **`4.7 µF / 50 V X7R` (`1206`)**: into `68 kΩ`, `f_c = 0.50 Hz`, keeping AC voltage drop across the ceramic below `2.4%` at `20 Hz` so voltage-coefficient distortion stays negligible.
 * **Avoid `OPA4991` (and other RRIO CMOS op-amps) as audio followers:** Their complementary N/P input pair transition lands around `V+ − 1.5..2 V` (`+9.6..+10.5 V` on `±12 V`), right where hot Eurorack peaks swing. Use inverting `OPA1679` stages (zero common-mode swing, full rail-to-rail output headroom).
-* **Isolated meter taps:** Never hang a `2.2 kΩ / 100 nF` passive diode peak detector straight on an audio op-amp output. Put **`20 kΩ` before each `BAS70WS` diode** into a `47 nF` envelope. Peak current stays near `0.5 mA`. If a comparator must see the peak before the envelope, split it: `4.7 kΩ` per diode, the tap, then `20 kΩ`.
+* **Isolated meter taps:** Never hang a `2.2 kΩ / 100 nF` passive diode peak detector straight on an audio op-amp output. Put **`20 kΩ` before each diode of a `BAS70-05` pair** into a `47 nF` envelope. Peak current stays near `0.5 mA`. If a comparator must see the peak before the envelope, split it: `4.7 kΩ` per diode, the tap, then `20 kΩ`.
 * **Fixed Eurorack outputs:** `470 Ω / 0.5 W` (`1206`) handles a sustained dead short at `±12.5 V` (`336 mW < 500 mW`, `27 mA < 50 mA` `OPA1679` limit) with stronger drive into downstream mixers than `1 kΩ` (`0805` `1 kΩ` exceeds standard 125 mW ratings under a sustained short).
 
 ### When to step up from `SSI2164` + `OPA1679`
@@ -39,17 +39,17 @@ Jack -> 2.2k -> [150p C0G to GND] -> 4.7uF/50V X7R (1206)
 
 ---
 
-### Gentle VCA law with a fast close (used in `B:CV A2.6`)
+### Gentle VCA law with a fast close (used in `B:CV A2.7`)
 
 An exponential VCA driven straight from a 0–5 V input is unusable by hand: at `20 dB/V`, an envelope at `4 V` is already at `−20 dB`. One op-amp gives a gentler law that still closes fully:
 
 ```text
 CV (0..5 V, clamped) -> 1M  -----------------> op-amp (−), 100k || 10p feedback, (+) at 0.82 V
-CV                   -> 6.8k -> BAS70WS (K) ->      out: 0 V = unity, +5 V = off
+CV                   -> 6.8k -> BAS70 (K)   ->      out: 0 V = unity, +5 V = off
 ```
 
 * The `1 MΩ` leg gives `2 dB` per volt. Below about `0.7 V` the diode conducts and the `6.8 kΩ` leg closes the VCA: `4 V −1.7 dB`, `2.5 V −4.6 dB`, `1 V −7.5 dB`, `0.5 V −25 dB`, `0 V −98 dB`.
-* Add a second pair of legs for a balance control. The two attenuations add.
+* Add a second pair of legs for a balance control. The two attenuations add, and one `BAS70-06` holds both diodes.
 * Set the `(+)` reference slightly low, so the output rests firmly at `0 V` at full level.
 * Clamp the CV input to both `+5 V` and `GND` (`2.2 kΩ` and one dual `BAS70-04`: pin 1 to `GND`, pin 2 to `+5 V`, pin 3 to the signal). That stops a `10 V` envelope from cancelling a hard pan and keeps bipolar LFOs off the op-amp ESD diodes. Doepfer describes [the same clamp](https://doepfer.de/DIY/a100_diy.htm). Check that the `+5 V` rail uses more current than the clamps can feed into it.
 
@@ -63,11 +63,11 @@ Soft-ramping an exponential VCA over **3–6 ms** (decoupled from fast external 
 
 ```text
 Toggle (DW9) -> 10k pull-up + 1k / 220n (to +5C!) debounce -> 74HC14 (LIVE / MUTE)
-             -> [150k close || (BAS70WS + 6.8k open)] -> 100nF to GND
+             -> [150k close || (BAS70 + 6.8k open)] -> 100nF to GND
              -> TLV9064 follower -> 100k into G=2.00 SSI2164 VC summer
 ```
 
-* **Why asymmetric RC:** Driving a `−33 mV/dB` exponential VCA with a plain symmetric RC closes ~8× faster than it opens (causing sub-bass clicks on mute-close). The `BAS70WS + 6.8 kΩ` discharge branch balances both transitions:
+* **Why asymmetric RC:** Driving a `−33 mV/dB` exponential VCA with a plain symmetric RC closes ~8× faster than it opens (causing sub-bass clicks on mute-close). The `BAS70 + 6.8 kΩ` discharge branch balances both transitions:
   * **Close to `−20 dB`:** `3.22 ms` (`−60 dB` in `13.0 ms`) — click-free on 50 Hz bass and drones.
   * **Open to `−20 dB`:** `1.3 ms` (`−3 dB` in `7 ms`, `−1 dB` in `22 ms`) — responsive for momentary `TEMP` unmutes. The end is slow because the diode stops conducting below about `0.2 V`. Use a diode model fitted to the datasheet curve, or the simulation looks twice as fast.
 * **Decouple from external VCA CV:** External modulation (`B:CV`) takes a separate fast `4.7 kΩ` pulldown + `1 kΩ / 10 nF` (`16 kHz`, `~25 µs` step) + `100 kΩ` summing leg into the `G = 2.00` `VC` summer (limiting any unpowered-module fault current to `52 µA << 10 mA` ESD rating, with no analog switch IC required).
@@ -86,7 +86,7 @@ Toggle (DW9) -> 10k pull-up + 1k / 220n (to +5C!) debounce -> 74HC14 (LIVE / MUT
 
 For a Eurorack mixer or output module, a passive log pot directly into a high-current audio op-amp is the practical sweet spot: tiny footprint, zero extra VCA/relay current draw, effortless soldering, and cleaner than any extra active stage.
 
-### Default clean topology (used in `B:MIX A2.6`)
+### Default clean topology (used in `B:MIX A2.7`)
 
 ```text
 Main Bus -> 4.7uF/50V X7R (1206) -> 20k -> Dual A10k pot (100k wiper shunt to GND)

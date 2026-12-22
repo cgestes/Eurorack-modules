@@ -24,6 +24,7 @@ PAIRS = [i+s for i in '123456' for s in 'LR']
 BUF, CTL = 'OPA1679', 'TLV9064'
 UNITS = {'OPA1688':[(3,2,1),(5,6,7)]}
 QUAD = [(3,2,1),(5,6,7),(10,9,8),(12,13,14)]
+PAIR = {v.D_CLAMP:('13','32'),v.D_COMK:('13','23'),v.D_COMA:('31','32')}   # anode and cathode pins
 
 def nat(r): return re.sub(r'\d+',lambda t:t.group(0).zfill(4),r)
 def eq(x,y): assert x==y,(x,y)
@@ -46,7 +47,7 @@ class Module:
    for e in n:
     assert e.get('pin') not in self.pin[e.get('ref')]
     self.pin[e.get('ref')][e.get('pin')]=name
-  self.adj=collections.defaultdict(list);self.diodes=[];self.ops=[];self.vca={};self.inv={};self.oc={}
+  self.adj=collections.defaultdict(list);self.diodes=[];self.spare=[];self.ops=[];self.vca={};self.inv={};self.oc={}
   group=collections.defaultdict(list);rails=collections.Counter()
   for ref,t in parts.items():
    val=self.val[ref];fp=t.findtext('footprint') or '';a=self.pin[ref]
@@ -57,8 +58,11 @@ class Module:
     land=(project if lib=='MixerLocal' else LIBBASE)/(lib+'.pretty')/(foot+'.kicad_mod')
     eq(set(re.findall(r'\(pad "([^"]+)"',land.read_text())),set(a))
    group[val,fp].append(ref)
-   if ref[0]=='D':self.diodes+=[(a['1'],a['3']),(a['3'],a['2'])] if val==v.CLAMP else [(a['2'],a['1'])]   # anode, cathode
-   if ref[0] in 'RCDF' and ref[1]!='V' and val!=v.CLAMP:
+   for x,y in PAIR.get(val,()):
+    if a[x].startswith('unconnected-'):self.spare.append((val,a[y]));continue
+    self.diodes.append((a[x],a[y]))
+    self.adj[a[x]].append(('diode',a[y],ref,'A'));self.adj[a[y]].append(('diode',a[x],ref,'K'))
+   if ref[0] in 'RCDF' and ref[1]!='V' and val not in PAIR:
     eq(len(a),2)
     for e,o in ('12','21'):self.adj[a[e]].append((val,a[o],ref,e))
    def get(*nums):return tuple(a[str(x)] for x in nums)
@@ -150,8 +154,8 @@ class Module:
 
  def meter(self,sources,site,i=None):
   """Peak detector and LED driver. i is the channel number of an input meter."""
-  env=one({self.link(x,v.DIODE,2) for n in sources for x in self.links(n,v.R_MIN if i else v.R_MOUT) if self.links(x,v.DIODE,2)})
-  eq(len(self.links(env,v.DIODE,1)),len(sources))
+  env=one({self.link(x,'diode','A') for n in sources for x in self.links(n,v.R_MIN if i else v.R_MOUT) if self.links(x,'diode','A')})
+  eq(len(self.links(env,'diode','K')),len(sources))
   top=env if i else self.link(env,v.R_MATT)
   eq(self.link(top,v.C_MET),'GND')
   tap=self.link(top,v.R_DIVT);eq(self.link(tap,v.R_DIVB),'GND')
@@ -191,7 +195,7 @@ class Module:
    filt=one(x for x in ends if x!='GND');eq(self.link(filt,v.C_LVL),'GND')
    level=self.follow(filt,CTL)
    ramp=self.link(mute,v.R_CLOSE);eq(self.link(ramp,v.C_SLEW),'GND')
-   eq(self.link(self.link(mute,v.DIODE,1),v.R_OPEN),ramp)
+   eq(self.link(self.link(mute,'diode','K'),v.R_OPEN),ramp)
    ramp=self.follow(ramp,CTL)
    self.meter([ch+'N_L',ch+'N_R'],'sig'+i,i)
    for s in 'LR':
@@ -210,6 +214,7 @@ class Module:
     eq(sorted(self.links(node,v.R_LEG)),sorted([fcv,level,ramp]))
     neg=one(q for p,q,o,k in self.ops if p==node and o==vc and k==CTL)
     self.feedback(neg,vc,v.R_SUMG,v.C_SUMG);eq(sorted(self.links(neg,v.R_SUMG)),sorted([vc,'GND']))
+  eq(sorted(self.spare),[(v.D_COMK,f'/Channel_{i}/MUTE') for i in '123456'])
   eq(self.val[self.panel['phones']],v.POT_AUDIO)
   for j,s in enumerate('LR'):
    neg,bus=self.bus('M',s,['POST'+i+s for i in '123456'])
@@ -249,7 +254,7 @@ class Module:
    if k not in v.GBW or n==o:continue
    yf=[];yg=[];knee=[]
    for a,x,ref,_ in self.adj[n]:
-    if a==v.DIODE:knee+=[v.num(r) for r,_,q,_ in self.adj[x] if q[0]=='R']
+    if a=='diode':knee+=[v.num(r) for r,_,q,_ in self.adj[x] if q[0]=='R']
     elif ref[0]=='R':(yf if x==o else yg).append(('R',v.num(a)))
     elif ref[0]=='C':(yf if x==o else yg).append(('C',v.num(a)))
    if not yf:drivers+=1;continue

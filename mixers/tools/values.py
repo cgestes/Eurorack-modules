@@ -5,7 +5,7 @@ Change a value here, then run tools/update_kicad.py.
 """
 import re
 
-REV = 'A2.6'
+REV = 'A2.7'
 
 # Audio input: jack -> RF filter -> AC coupling -> inverting buffer
 R_RF, C_RF = '2k2', '150p C0G'
@@ -69,8 +69,10 @@ R_KNT, R_KNB, R_KNTRIM = '100k', '20k', '1M'  # VKNEE = 0.82 V
 C_REF = '1u'
 
 # Supply and shared parts
-DIODE = 'BAS70WS'
-CLAMP = 'BAS70-04'              # two BAS70 in series: 1 = low side, 2 = high side, 3 = the clamped signal
+# Schottky diodes: one family of SOT-23 pairs. The arrows show the current, and pin 3 is the shared pin.
+D_CLAMP = 'BAS70-04'            # 1 -> 3 -> 2, holds pin 3 between the rails on 1 and 2
+D_COMK = 'BAS70-05'             # 1 -> 3 <- 2, common cathode: the higher input wins
+D_COMA = 'BAS70-06'             # 1 <- 3 -> 2, common anode: the lower input wins
 FERRITE = '600R@100MHz'
 C_ELEC, C_BULK, C_REG, C_BYP = '47u/25V Elec', '10u/25V', '1u', '100n'
 R_PRELOAD = '470R'
@@ -80,7 +82,7 @@ VCC = 5.0
 VC_LAW = 0.033          # SSI2164, volts per dB
 IOUT_PHONES = 0.075     # OPA1688 output current
 BUS_CLIP = 11.2         # OPA1679 swing on +/-12 V, estimated
-# BAS70 fitted to the Diodes Inc. DS11007 typical curve: 0.30 V at 0.1 mA, 0.38 V at 1 mA
+# BAS70 family fitted to the Diodes Inc. DS11007 typical curve: 0.30 V at 0.1 mA, 0.38 V at 1 mA
 DIODE_MODEL = 'D(IS=2.9e-9 N=1.09 RS=20 XTI=2 EG=0.69)'
 # Phase margin at unity gain. 55 degrees is in the TLV9064 table. 60 for the OPA1679 is a cautious reading
 # of its phase-margin plot at 50 pF or less, not a guaranteed value.
