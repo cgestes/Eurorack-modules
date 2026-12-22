@@ -6,7 +6,7 @@
 
 **Use the revised Face ZIP with 59 longer plated slots.** The 45 jack slots measure 2.10 × 1.00 mm and the 14 Alpha bracket slots measure 2.30 × 1.10 mm. Both exceed [JLCPCB’s 2:1 minimum](https://jlcpcb.com/capabilities/pcb-capabilities) and leave at least 0.25 mm of nominal copper around each opening. The order check reads the drill tool and G85 endpoints from the ZIP and compares each slot’s dimensions and centre against the hand-fit list.
 
-**Dry-fit the controls before soldering.** Widths and centres are unchanged. The longer Alpha openings exceed the [drawing maximum](../../../hardware/README.md#potentiometer-bracket-geometry) by 0.30 mm. Check that the brackets seat and align the shafts and jacks with the panel before tacking them in place.
+**Dry-fit the controls before soldering.** The [4ms and VCO comparisons](../../../hardware/README.md#eurorack-footprint-references) confirm the single Alpha bracket centres and mono jack contact positions. Each Alpha slot extends 0.25 mm farther at each end than the [nominal PCB opening](../../../hardware/README.md#potentiometer-bracket-geometry), with the same width and centre. Check that the brackets seat and align the shafts and jacks with the panel before tacking them in place.
 
 Recheck [Q704, SI2304DDS-T1-GE3](https://jlcpcb.com/partdetail/C56372) and [U710, LM2903BIDGKR](https://jlcpcb.com/partdetail/C2868210) first. The review on 22 December 2026 reported 73 and 210 pieces respectively. The [parts list](../../tools/pcba/parts.csv) specifies one exact SKU each. No substitutes are approved or stock reserved. [Catalog.csv](Catalog.csv) records assembly eligibility. Confirm stock, stackup, tooling and panel handling in the live quote.
 
