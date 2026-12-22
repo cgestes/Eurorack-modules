@@ -1,5 +1,5 @@
 {
-  "board_sha256": "dac079b3ebbf3fd8aa9a2d32d7b60e422419d62a11c7f6ffca294e26a935e17b",
+  "board_sha256": "4e53ad0f004f3f9fc5a18e7ea64e5718a634a28a8c0593a99e060d5b82a2f442",
   "copper_layers": 4,
   "outline_mm": [
     0.7,
@@ -64,7 +64,7 @@
     ]
   },
   "solder_pad_vias": {
-    "vias": 256,
+    "vias": 251,
     "smd_pads": 448,
     "minimum_required_hole_to_pad_mm": 0.15,
     "pad_polygon_error_mode": "ERROR_OUTSIDE",
@@ -76,9 +76,9 @@
   },
   "in1_solid_gnd_plane": {
     "non_gnd_tracks": 0,
-    "gnd_vias_in_filled_copper": 53
+    "gnd_vias_in_filled_copper": 73
   },
-  "min_pad_to_edge_mm": 0.72,
+  "min_pad_to_edge_mm": 0.52,
   "outside_envelope": [],
   "panel_side_overhang_notes": [],
   "bypass_connections": [
@@ -120,7 +120,7 @@
       "ic_side": "B",
       "cap_side": "B",
       "same_side": true,
-      "pad_distance_mm": 2.0
+      "pad_distance_mm": 2.516
     },
     {
       "ic": "U709",
@@ -164,8 +164,8 @@
     }
   ],
   "power_length_mm_by_width": {
-    "0.3": 13.1,
-    "0.375": 1.5,
-    "0.5": 454.32
+    "0.3": 11.1,
+    "0.375": 1.23,
+    "0.5": 342.08
   }
 }

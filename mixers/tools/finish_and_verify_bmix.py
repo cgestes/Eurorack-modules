@@ -43,6 +43,7 @@ from place_bmix_stack import (
     ORIGIN,
     POWER_NETS,
     STACK_POS,
+    SPACER_HOLES,
     BYPASS_MAP_CONTROL,
     BYPASS_MAP_MAIN,
     MAIN_HAND_SMD,
@@ -52,6 +53,64 @@ from place_bmix_stack import (
     xy,
     write_project_rules,
 )
+
+# Verified JLCPCB/EasyEDA numbered-pad footprint templates (mm, +Y up, viewed from component side)
+# Used to compute exact JLCPCB CPL Mid X, Mid Y, and CCW Rotation for all multi-pin/polarized parts (mixer NE-4, claude NE-7).
+JLC_PADS = {
+    "C141561": {"1": (1.0, -0.95), "2": (1.0, 0.95), "3": (-1.0, 0.0)},  # BAS70-05 SOT-23
+    "C194653": {"1": (1.0, -0.95), "2": (1.0, 0.95), "3": (-1.0, 0.0)},  # SI2307CDS SOT-23
+    "C20526": {"1": (1.0, -0.95), "2": (1.0, 0.95), "3": (-1.0, 0.0)},   # MMBT3904 SOT-23
+    "C56372": {"1": (1.235, -0.95), "2": (1.235, 0.95), "3": (-1.235, 0.0)},  # SI2304DDS SOT-23
+    "C2057264": {  # OPA1679 TSSOP-14
+        "1": (-1.95, -2.78), "2": (-1.3, -2.78), "3": (-0.65, -2.78), "4": (0.0, -2.78),
+        "5": (0.65, -2.78), "6": (1.3, -2.78), "7": (1.95, -2.78), "8": (1.95, 2.78),
+        "9": (1.3, 2.78), "10": (0.65, 2.78), "11": (0.0, 2.78), "12": (-0.65, 2.78),
+        "13": (-1.3, 2.78), "14": (-1.95, 2.78),
+    },
+    "C206212": {  # OPA1688 SOIC-8
+        "1": (-1.905, -2.682), "2": (-0.635, -2.682), "3": (0.635, -2.682), "4": (1.905, -2.682),
+        "5": (1.905, 2.682), "6": (0.635, 2.682), "7": (-0.635, 2.682), "8": (-1.905, 2.682),
+    },
+    "C2868210": {  # LM2903B VSSOP-8
+        "1": (-0.975, -2.2), "2": (-0.325, -2.2), "3": (0.325, -2.2), "4": (0.975, -2.2),
+        "5": (0.975, 2.2), "6": (0.325, 2.2), "7": (-0.325, 2.2), "8": (-0.975, 2.2),
+    },
+    "C388176": {  # TLV9064 SOIC-14
+        "1": (-3.81, -2.619), "2": (-2.54, -2.619), "3": (-1.27, -2.619), "4": (0.0, -2.619),
+        "5": (1.27, -2.619), "6": (2.54, -2.619), "7": (3.81, -2.619), "8": (3.81, 2.619),
+        "9": (2.54, 2.619), "10": (1.27, 2.619), "11": (0.0, 2.619), "12": (-1.27, 2.619),
+        "13": (-2.54, 2.619), "14": (-3.81, 2.619),
+    },
+    "C5605": {  # 74HC14 SOIC-14
+        "1": (-3.81, -2.619), "2": (-2.54, -2.619), "3": (-1.27, -2.619), "4": (0.0, -2.619),
+        "5": (1.27, -2.619), "6": (2.54, -2.619), "7": (3.81, -2.619), "8": (3.81, 2.619),
+        "9": (2.54, 2.619), "10": (1.27, 2.619), "11": (0.0, 2.619), "12": (-1.27, 2.619),
+        "13": (-2.54, 2.619), "14": (-3.81, 2.619),
+    },
+    "C55509": {"1": (-2.288, -2.99), "2": (0.0, 3.31), "3": (2.288, -2.99)},  # L78M05CDT TO-252-2 (body-aligned)
+    "C970677": {"1": (-2.67, 0.0), "2": (2.67, 0.0)},  # 47u/25V CP_Elec_6.3x5.4
+}
+
+HAND_SOLDER_NOTES = {
+    "PinHeader_1x16_P2.00mm_Vertical": "Samtec TW-16-04-G-S-365-120 (3.65 mm elevated 2.00 mm header; mates with SQT for 10.00 mm stack height)",
+    "PinSocket_1x16_P2.00mm_Vertical": "Samtec SQT-116-01-F-S (6.35 mm 2.00 mm socket; mates with TW for 10.00 mm stack height)",
+    "SSI2164": "Thonk SSI2164S (SOIC-16, hand-solder on rear B.Cu before headers)",
+    "GREEN": "LCSC C434449 (2 V yellow-green 0402 LED; pad 1 cathode; G=top)",
+    "RED": "LCSC C130719 (red 0402 LED; pad 1 cathode; R=bottom)",
+}
+
+
+def _fit_jlc_pads(ours, theirs):
+    best = None
+    for angle in (0, 90, 180, 270):
+        c, s = round(math.cos(math.radians(angle))), round(math.sin(math.radians(angle)))
+        turned = {n: (c * x - s * y, s * x + c * y) for n, (x, y) in theirs.items()}
+        dx = sum(ours[n][0] - turned[n][0] for n in ours) / len(ours)
+        dy = sum(ours[n][1] - turned[n][1] for n in ours) / len(ours)
+        worst = max(math.hypot(ours[n][0] - turned[n][0] - dx, ours[n][1] - turned[n][1] - dy) for n in ours)
+        if best is None or worst < best[3]:
+            best = (angle, dx, dy, worst)
+    return best
 
 
 def run_cli(*args):
@@ -66,14 +125,15 @@ def sha256(path):
 
 
 def add_outer_gnd_zones(b, gnd_net):
+    """Add GND copper pours on F.Cu, In2.Cu, and B.Cu with island removal (claude NE-12)."""
     existing = {z.GetLayer() for z in b.Zones()}
-    for layer in (p.F_Cu, p.B_Cu):
+    for layer, clr in ((p.F_Cu, 0.22), (p.In2_Cu, 0.20), (p.B_Cu, 0.22)):
         if layer in existing:
             continue
         z = p.ZONE(b)
         z.SetLayer(layer)
         z.SetNet(gnd_net)
-        z.SetLocalClearance(p.FromMM(0.22))
+        z.SetLocalClearance(p.FromMM(clr))
         z.SetThermalReliefGap(p.FromMM(0.25))
         z.SetThermalReliefSpokeWidth(p.FromMM(0.25))
         z.SetPadConnection(p.ZONE_CONNECTION_THERMAL)
@@ -97,6 +157,8 @@ def sync_pcb_from_schematic(b, proj_dir, stem, is_main):
     comps, _ = load_netlist(proj_dir, stem)
     updated_vals = []
     for f in b.GetFootprints():
+        if f.GetAttributes() & p.FP_BOARD_ONLY:
+            continue
         ref = f.GetReference()
         assert ref in comps, f"{stem}: PCB footprint {ref} missing from schematic"
         info = comps[ref]
@@ -116,6 +178,196 @@ def sync_pcb_from_schematic(b, proj_dir, stem, is_main):
     b.SetTitleBlock(tb)
     if updated_vals:
         print(f"  {stem}: synced {len(updated_vals)} updated value(s) from schematic: {updated_vals}")
+
+
+def patch_main_final_routes(b):
+    """Apply deterministic cleanups for B-MIX-main after SES import (idempotent)."""
+    lmap = {"F.Cu": p.F_Cu, "In2.Cu": p.In2_Cu, "B.Cu": p.B_Cu}
+    nets = {n.GetNetname(): n for n in b.GetNetsByName().values()}
+
+    def add_poly(netname, pts, width):
+        net = nets[netname]
+        for (x1, y1, l1), (x2, y2, l2) in zip(pts, pts[1:]):
+            if l1 != l2:
+                v = p.PCB_VIA(b)
+                v.SetNet(net)
+                v.SetPosition(p.VECTOR2I(p.FromMM(x1), p.FromMM(y1)))
+                v.SetWidth(p.FromMM(0.60))
+                v.SetDrill(p.FromMM(0.30))
+                v.SetViaType(p.VIATYPE_THROUGH)
+                b.Add(v)
+            else:
+                tr = p.PCB_TRACK(b)
+                tr.SetNet(net)
+                tr.SetLayer(lmap[l1])
+                tr.SetStart(p.VECTOR2I(p.FromMM(x1), p.FromMM(y1)))
+                tr.SetEnd(p.VECTOR2I(p.FromMM(x2), p.FromMM(y2)))
+                tr.SetWidth(p.FromMM(width))
+                b.Add(tr)
+
+    # 1. Nudge Net-(U602C-−) F.Cu neck clear of R633.2 (95.39, 141.45) after 0.15 mm widening
+    u602c_old = []
+    for t in list(b.GetTracks()):
+        if not isinstance(t, p.PCB_VIA) and t.GetNetname() == "Net-(U602C-−)" and t.GetLayerName() == "F.Cu":
+            sx, sy = p.ToMM(t.GetStart().x), p.ToMM(t.GetStart().y)
+            ex, ey = p.ToMM(t.GetEnd().x), p.ToMM(t.GetEnd().y)
+            if 95.35 <= min(sx, ex) and max(sx, ex) <= 96.30 and 140.60 <= min(sy, ey) and max(sy, ey) <= 141.50:
+                u602c_old.append(t)
+    if u602c_old and not any(abs(p.ToMM(t.GetStart().x) - 95.75) < 0.01 or abs(p.ToMM(t.GetEnd().x) - 95.75) < 0.01 for t in u602c_old):
+        for t in u602c_old:
+            b.Delete(t)
+        add_poly(
+            "Net-(U602C-−)",
+            [(95.4000, 140.6595, "F.Cu"), (95.7500, 140.6595, "F.Cu"), (96.2285, 141.1380, "F.Cu"), (96.2285, 141.4500, "F.Cu")],
+            0.15,
+        )
+
+    # 2. Complete +12A from U501.4 (77.700, 124.862) -> via (79.20, 123.60) -> B.Cu +12A bus (81.698, 123.700)
+    has_p12_via = any(
+        isinstance(t, p.PCB_VIA) and t.GetNetname() == "+12A" and math.hypot(p.ToMM(t.GetPosition().x) - 79.20, p.ToMM(t.GetPosition().y) - 123.60) < 0.10
+        for t in b.GetTracks()
+    )
+    if not has_p12_via:
+        add_poly(
+            "+12A",
+            [
+                (77.700, 124.862, "F.Cu"),
+                (77.700, 123.100, "F.Cu"),
+                (78.100, 122.700, "F.Cu"),
+                (78.600, 122.700, "F.Cu"),
+                (79.200, 123.300, "F.Cu"),
+                (79.200, 123.600, "F.Cu"),
+                (79.200, 123.600, "B.Cu"),
+                (80.200, 123.600, "B.Cu"),
+                (80.300, 123.700, "B.Cu"),
+                (81.698, 123.700, "B.Cu"),
+            ],
+            0.25,
+        )
+    # Remove any old diagonal tail (81.500,123.700)->(81.698,123.502) and cleanly T-split vertical B.Cu +12A at (81.698, 123.700)
+    for t in list(b.GetTracks()):
+        if not isinstance(t, p.PCB_VIA) and t.GetNetname() == "+12A" and t.GetLayerName() == "B.Cu":
+            sx, sy = p.ToMM(t.GetStart().x), p.ToMM(t.GetStart().y)
+            ex, ey = p.ToMM(t.GetEnd().x), p.ToMM(t.GetEnd().y)
+            if abs(sx - 81.500) < 0.01 and abs(sy - 123.700) < 0.01 and abs(ex - 81.698) < 0.01 and abs(ey - 123.502) < 0.01:
+                t.SetEnd(p.VECTOR2I(p.FromMM(81.698), p.FromMM(123.700)))
+            elif abs(sx - 81.698) < 0.02 and abs(ex - 81.698) < 0.02 and min(sy, ey) < 123.65 and max(sy, ey) > 123.75:
+                w_mm = p.ToMM(t.GetWidth())
+                t.SetEnd(p.VECTOR2I(p.FromMM(sx), p.FromMM(123.700)))
+                add_poly("+12A", [(sx, 123.700, "B.Cu"), (ex, ey, "B.Cu")], w_mm)
+
+    # 3. Relocate C321.2's local GND via (85.325,89.020 -> 85.54,89.48), detour THRU3R In2.Cu (0 extra vias), and route THRU5L R771.2 -> J705.17
+    has_thru5l = any(t.GetNetname() == "THRU5L" for t in b.GetTracks())
+    if not has_thru5l:
+        for t in list(b.GetTracks()):
+            if isinstance(t, p.PCB_VIA) and t.GetNetname() == "GND":
+                pt_v = t.GetPosition()
+                if math.hypot(p.ToMM(pt_v.x) - 85.325, p.ToMM(pt_v.y) - 89.020) < 0.05:
+                    b.Delete(t)
+            elif not isinstance(t, p.PCB_VIA) and t.GetNetname() == "GND" and t.GetLayerName() == "F.Cu":
+                s_v, e_v = t.GetStart(), t.GetEnd()
+                if math.hypot(p.ToMM(e_v.x) - 85.325, p.ToMM(e_v.y) - 89.020) < 0.05 or math.hypot(p.ToMM(s_v.x) - 85.325, p.ToMM(s_v.y) - 89.020) < 0.05:
+                    b.Delete(t)
+            elif not isinstance(t, p.PCB_VIA) and t.GetNetname() == "THRU3R" and t.GetLayerName() == "In2.Cu":
+                if min(p.ToMM(t.GetStart().x), p.ToMM(t.GetEnd().x)) < 90.6:
+                    b.Delete(t)
+        add_poly(
+            "THRU5L",
+            [
+                (83.910, 89.450, "F.Cu"),
+                (84.500, 89.450, "F.Cu"),
+                (84.700, 89.650, "F.Cu"),
+                (84.700, 89.650, "B.Cu"),
+                (84.700, 88.900, "B.Cu"),
+                (84.800, 88.800, "B.Cu"),
+                (84.800, 87.700, "B.Cu"),
+                (85.200, 87.300, "B.Cu"),
+                (85.300, 87.300, "B.Cu"),
+                (85.400, 87.200, "B.Cu"),
+                (85.600, 87.200, "B.Cu"),
+                (86.200, 86.600, "B.Cu"),
+                (86.200, 86.600, "F.Cu"),
+                (87.200, 85.600, "F.Cu"),
+                (87.500, 85.600, "F.Cu"),
+                (87.900, 85.200, "F.Cu"),
+                (87.900, 85.200, "B.Cu"),
+                (89.200, 86.500, "B.Cu"),
+                (89.200, 89.900, "B.Cu"),
+                (89.700, 90.400, "B.Cu"),
+                (89.700, 90.700, "B.Cu"),
+                (89.700, 90.700, "F.Cu"),
+                (90.500, 90.700, "F.Cu"),
+                (90.800, 90.500, "F.Cu"),
+                (91.500, 90.500, "F.Cu"),
+                (91.600, 90.600, "F.Cu"),
+                (94.800, 90.600, "F.Cu"),
+                (94.800, 90.600, "B.Cu"),
+                (94.900, 90.600, "B.Cu"),
+                (97.600, 87.900, "B.Cu"),
+                (98.100, 87.600, "B.Cu"),
+                (98.100, 87.600, "F.Cu"),
+                (98.600, 87.600, "F.Cu"),
+                (103.230, 89.650, "F.Cu"),
+            ],
+            0.15,
+        )
+        add_poly(
+            "THRU3R",
+            [
+                (82.410, 86.630, "In2.Cu"),
+                (82.480, 86.720, "In2.Cu"),
+                (82.480, 86.800, "In2.Cu"),
+                (82.880, 87.200, "In2.Cu"),
+                (82.880, 87.440, "In2.Cu"),
+                (82.960, 87.520, "In2.Cu"),
+                (82.960, 87.600, "In2.Cu"),
+                (83.200, 87.840, "In2.Cu"),
+                (83.280, 87.840, "In2.Cu"),
+                (83.360, 87.920, "In2.Cu"),
+                (83.600, 87.920, "In2.Cu"),
+                (84.480, 88.800, "In2.Cu"),
+                (84.560, 88.800, "In2.Cu"),
+                (84.640, 88.880, "In2.Cu"),
+                (87.680, 88.880, "In2.Cu"),
+                (88.320, 88.240, "In2.Cu"),
+                (88.400, 88.240, "In2.Cu"),
+                (88.480, 88.160, "In2.Cu"),
+                (88.560, 88.160, "In2.Cu"),
+                (88.640, 88.080, "In2.Cu"),
+                (88.800, 88.080, "In2.Cu"),
+                (88.880, 88.000, "In2.Cu"),
+                (88.960, 88.000, "In2.Cu"),
+                (89.040, 87.920, "In2.Cu"),
+                (89.120, 87.920, "In2.Cu"),
+                (89.200, 87.840, "In2.Cu"),
+                (89.280, 87.840, "In2.Cu"),
+                (89.360, 87.760, "In2.Cu"),
+                (89.440, 87.760, "In2.Cu"),
+                (89.520, 87.680, "In2.Cu"),
+                (89.680, 87.680, "In2.Cu"),
+                (89.760, 87.600, "In2.Cu"),
+                (89.840, 87.600, "In2.Cu"),
+                (89.920, 87.520, "In2.Cu"),
+                (90.000, 87.520, "In2.Cu"),
+                (90.080, 87.440, "In2.Cu"),
+                (90.160, 87.440, "In2.Cu"),
+                (90.240, 87.360, "In2.Cu"),
+                (90.320, 87.360, "In2.Cu"),
+                (90.400, 87.280, "In2.Cu"),
+                (90.490, 87.248, "In2.Cu"),
+            ],
+            0.15,
+        )
+        add_poly(
+            "GND",
+            [
+                (86.325, 89.020, "F.Cu"),
+                (86.020, 89.000, "F.Cu"),
+                (85.540, 89.480, "F.Cu"),
+                (85.540, 89.480, "B.Cu"),
+            ],
+            0.20,
+        )
 
 
 def import_and_finish(proj_dir, stem, is_main):
@@ -161,59 +413,19 @@ def import_and_finish(proj_dir, stem, is_main):
             t.SetWidth(p.FromMM(0.15))
             widened += 1
 
-    # Post-widening surgical clearance & MOSFET-to-ferrite link polish:
-    # 1) Control: straighten 0.058 mm Overload_TRIP jog away from U710.4
-    # 2) Main: straighten 0.038 mm POST5L jog away from C604.1, nudge Net-(U402C-−) 0.04 mm away from U402.8,
-    #    and widen the short Q703/Q704-to-ferrite PowerEntry links to 0.45-0.50 mm.
-    def _nudge_pt(t, ox, oy, nx, ny):
-        for getter, setter in ((t.GetStart, t.SetStart), (t.GetEnd, t.SetEnd)):
-            pt = getter()
-            if abs(p.ToMM(pt.x) - ox) < 0.002 and abs(p.ToMM(pt.y) - oy) < 0.002:
-                setter(p.VECTOR2I(p.FromMM(nx), p.FromMM(ny)))
-
-    if not is_main:
-        for t in b.GetTracks():
-            if isinstance(t, p.PCB_TRACK) and t.GetLayer() == p.B_Cu and t.GetNetname() == "Overload_TRIP":
-                _nudge_pt(t, 81.8119, 141.0468, 81.8700, 141.0468)
-                _nudge_pt(t, 81.8119, 141.3000, 81.8700, 141.2419)
-    else:
-        for t in b.GetTracks():
-            if not isinstance(t, p.PCB_TRACK) or t.GetLayer() != p.F_Cu:
-                continue
-            nn = t.GetNetname()
-            if nn == "POST5L":
-                _nudge_pt(t, 80.8903, 125.1368, 80.8524, 125.1368)
-                _nudge_pt(t, 80.8903, 125.2850, 80.8524, 125.2850)
-            elif nn == "Net-(U402C-−)":
-                _nudge_pt(t, 94.3226, 110.3141, 94.2826, 110.3541)
-                _nudge_pt(t, 94.1941, 110.3141, 94.1541, 110.3541)
-                _nudge_pt(t, 94.1714, 110.3368, 94.1541, 110.3541)
-            elif nn == "Net-(Q703-S)":
-                _nudge_pt(t, 95.9840, 132.8035, 95.7840, 132.8035)
-                _nudge_pt(t, 95.9840, 136.4215, 95.7840, 136.4215)
-                t.SetWidth(p.FromMM(0.45))
-            elif nn == "Net-(Q704-S)":
-                t.SetWidth(p.FromMM(0.50))
-        for t in b.GetTracks():
-            if isinstance(t, p.PCB_TRACK) and t.GetNetname() in ("Supply_RAW_P", "Supply_RAW_N"):
-                t.SetWidth(p.FromMM(0.60))
-
-    # Delete any zero-length segments created by collapsing tiny chamfer jogs above
-    for t in list(b.GetTracks()):
-        if not isinstance(t, p.PCB_VIA) and not t.IsLocked() and p.ToMM(t.GetLength()) < 0.005:
-            b.Delete(t)
-            stubs += 1
+    if is_main:
+        patch_main_final_routes(b)
 
     gnd_net = next(n for n in b.GetNetsByName().values() if n.GetNetname() == "GND")
     add_outer_gnd_zones(b, gnd_net)
 
-    # Fill zones now so we can inspect outer-layer GND polygons and drop safe GND stitching vias
+    # Fill zones now so we can inspect GND polygons and drop safe GND stitching vias
     filler = p.ZONE_FILLER(b)
     filler.Fill(b.Zones())
 
-    # Add GND stitching vias into any large outer-layer GND copper polygon (>= 2.0 mm^2) lacking a via/PTH,
-    # strictly respecting >= 0.25 mm hole-to-SMD-pad clearance and >= 0.25 mm clearance to all non-GND copper!
-    smd_pads, pth_pads, non_gnd_segs, all_vias, gnd_anchor_pts = [], [], [], [], []
+    # 1) Drop safe local GND vias near every GND SMD pad > 1.8 mm from an existing GND via/PTH (claude NE-6, mixer NE-2)
+    # 2) Drop safe GND stitching vias into any outer/In2 GND polygon >= 2.0 mm^2 lacking a via/PTH
+    smd_pads, pth_pads, non_gnd_segs, all_vias, gnd_anchor_pts, gnd_smd_pads = [], [], [], [], [], []
     for f in b.GetFootprints():
         for a in f.Pads():
             bb = a.GetBoundingBox()
@@ -226,6 +438,8 @@ def import_and_finish(proj_dir, stem, is_main):
                 pth_pads.append(rect)
             else:
                 smd_pads.append(rect)
+                if a.GetNetname() == "GND":
+                    gnd_smd_pads.append((xy(a.GetPosition()), a.GetLayer()))
     for t in b.GetTracks():
         if isinstance(t, p.PCB_VIA):
             all_vias.append(xy(t.GetPosition()))
@@ -262,11 +476,43 @@ def import_and_finish(proj_dir, stem, is_main):
         for x1, y1, x2, y2, hw in non_gnd_segs:
             if min(x1, x2) - 0.70 > vx or max(x1, x2) + 0.70 < vx or min(y1, y2) - 0.70 > vy or max(y1, y2) + 0.70 < vy:
                 continue
-            if seg_dist(vx, vy, x1, y1, x2, y2) < 0.30 + hw + 0.30:
+            if seg_dist(vx, vy, x1, y1, x2, y2) < 0.30 + hw + 0.36:  # clears even 0.35 mm Feedback/AudioSep nets!
                 return False
         return True
 
     stitched = 0
+    # Pass A: ensure every GND SMD pad has a nearby GND via (< 1.8 mm where clear space exists)
+    gnd_anchor_xy = [xy(pt) for pt in gnd_anchor_pts]
+    for (gx, gy), pad_ly in gnd_smd_pads:
+        if any(math.hypot(gx - ax, gy - ay) < 1.80 for ax, ay in gnd_anchor_xy):
+            continue
+        best = None
+        for dx_i in range(-8, 9):
+            for dy_i in range(-8, 9):
+                vx, vy = round(gx + dx_i * 0.25, 2), round(gy + dy_i * 0.25, 2)
+                d = math.hypot(vx - gx, vy - gy)
+                if d < 0.75 or d > 2.20:
+                    continue
+                if stitch_via_safe(vx, vy):
+                    if best is None or d < best[0]:
+                        best = (d, vx, vy)
+        if best:
+            _, vx, vy = best
+            pt_v = pos(vx, vy)
+            via = p.PCB_VIA(b)
+            via.SetNet(gnd_net)
+            via.SetPosition(pt_v)
+            via.SetWidth(p.FromMM(0.60))
+            via.SetDrill(p.FromMM(0.30))
+            via.SetViaType(p.VIATYPE_THROUGH)
+            via.SetLocked(True)
+            b.Add(via)
+            all_vias.append((vx, vy))
+            gnd_anchor_pts.append(pt_v)
+            gnd_anchor_xy.append((vx, vy))
+            stitched += 1
+
+    # Pass B: stitch any outer/In2 GND copper polygon >= 2.0 mm^2 lacking a GND via/PTH
     for z in b.Zones():
         ly = z.GetLayer()
         if ly == p.In1_Cu:
@@ -282,7 +528,6 @@ def import_and_finish(proj_dir, stem, is_main):
             bb = o.BBox()
             x0, y0 = p.ToMM(bb.GetLeft()) - ORIGIN[0], p.ToMM(bb.GetTop()) - ORIGIN[1]
             x1, y1 = p.ToMM(bb.GetRight()) - ORIGIN[0], p.ToMM(bb.GetBottom()) - ORIGIN[1]
-            placed_one = False
             cx_b, cy_b = (x0 + x1) / 2.0, (y0 + y1) / 2.0
             cands = []
             gx = x0 + 0.5
@@ -307,7 +552,6 @@ def import_and_finish(proj_dir, stem, is_main):
                     all_vias.append((vx, vy))
                     gnd_anchor_pts.append(pt_v)
                     stitched += 1
-                    placed_one = True
                     break
     if stitched:
         filler.Fill(b.Zones())
@@ -406,6 +650,8 @@ def verify_board_engineering(proj_dir, stem, is_main):
     # 3. Strict Single-Side JLCPCB PCBA verification!
     jlc_f, jlc_b, hand_f, hand_b = [], [], [], []
     for ref, f in sorted(fps.items()):
+        if f.GetAttributes() & p.FP_BOARD_ONLY:
+            continue
         side = "B" if f.IsFlipped() else "F"
         fp_id = f.GetFPIDAsString()
         is_tht = bool(f.GetAttributes() & p.FP_THROUGH_HOLE) or any(a.GetAttribute() == p.PAD_ATTRIB_PTH for a in f.Pads())
@@ -455,6 +701,23 @@ def verify_board_engineering(proj_dir, stem, is_main):
                     outside.append((f.GetReference(), "Fab_X", round(g_x, 4)))
     assert not outside, f"{stem}: outside envelope: {outside[:10]}"
     print(f"  {stem}: mechanical envelope PASS ({BOARD_W:.2f} x {BOARD_H:.2f} mm <= 110 mm, min pad-to-edge={min_pad_edge:.3f} mm" + (f", recorded panel-side corner overhang={len(side_panel_overhang)}" if side_panel_overhang else "") + ")")
+
+    # 4b. Plated slot aspect-ratio check (JLCPCB >= 2.0x width per owner decision 41bf2fa)
+    bad_slots = []
+    slot_cnt = 0
+    for f in b.GetFootprints():
+        for pad in f.Pads():
+            if pad.GetAttribute() == p.PAD_ATTRIB_PTH:
+                ds = pad.GetDrillSize()
+                dx, dy = p.ToMM(ds.x), p.ToMM(ds.y)
+                if abs(dx - dy) > 0.05:
+                    slot_cnt += 1
+                    ratio = max(dx, dy) / min(dx, dy)
+                    if ratio < 2.0 - 1e-6:
+                        bad_slots.append((f.GetReference(), pad.GetNumber(), round(max(dx, dy), 3), round(min(dx, dy), 3), round(ratio, 3)))
+    assert not bad_slots, f"{stem}: plated slots shorter than 2.0x width: {bad_slots[:10]}"
+    if slot_cnt:
+        print(f"  {stem}: plated slots PASS ({slot_cnt} slots, all >= 2.0x width)")
 
     # 5. IC bypass verification
     bmap = BYPASS_MAP_MAIN if is_main else BYPASS_MAP_CONTROL
@@ -532,7 +795,12 @@ def verify_stack_mating(b_ctrl, b_main):
             err = math.hypot(cp[0] - mp[0], cp[1] - mp[1])
             max_err = max(max_err, err)
             assert err < 0.002, (href, pin_no, cp, mp, err)
-    print(f"  STACK MATING PASS: all 64 pins across H1..H4 align within {max_err:.5f} mm (Control B.Cu <-> Main F.Cu)")
+    for mh_ref, _, _ in SPACER_HOLES:
+        cp = xy(c_fps[mh_ref].GetPosition())
+        mp = xy(m_fps[mh_ref].GetPosition())
+        err = math.hypot(cp[0] - mp[0], cp[1] - mp[1])
+        assert err < 0.002, (mh_ref, cp, mp, err)
+    print(f"  STACK MATING PASS: all 64 pins across H1..H4 + {len(SPACER_HOLES)} M2.5 spacer holes align within {max_err:.5f} mm (Control B.Cu <-> Main F.Cu)")
 
 
 def export_outputs(proj_dir, stem, is_main, jlc_refs):
@@ -581,39 +849,68 @@ def export_outputs(proj_dir, stem, is_main, jlc_refs):
     full_pos = OUT_ROOT / "output" / f"{stem}-positions.csv"
     run_cli("pcb", "export", "pos", "--format", "csv", "--units", "mm", "--exclude-dnp", "-o", full_pos, pcb_path)
 
-    with full_pos.open(encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-    # JLCPCB CPL (single-side SMT ONLY) & grouped JLCPCB BOM + Hand-Solder list
+    b_exp = p.LoadBoard(str(pcb_path))
     jlc_cpl = out_pcba / f"{stem}-JLCPCB-CPL-{'top' if is_main else 'bottom'}.csv"
     jlc_bom = out_pcba / f"{stem}-JLCPCB-BOM.csv"
     hand_bom = out_pcba / f"{stem}-HAND-SOLDER-BOM.csv"
 
     jlc_groups = collections.defaultdict(list)
     hand_groups = collections.defaultdict(list)
+    worst_pad_err = {}
     with jlc_cpl.open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
-        for r in rows:
-            ref = r["Ref"]
+        for fp in sorted(b_exp.GetFootprints(), key=lambda q: q.GetReference()):
+            if fp.GetAttributes() & p.FP_BOARD_ONLY:
+                continue
+            ref = fp.GetReference()
+            val = fp.GetValue()
+            pkg = str(fp.GetFPID().GetLibItemName())
+            side_str = "bottom" if fp.IsFlipped() else "top"
             if ref in jlc_refs:
-                layer = "Top" if r["Side"].lower() == "top" else "Bottom"
-                w.writerow([ref, f"{r['PosX']}mm", f"{r['PosY']}mm", layer, r["Rot"]])
-                jlc_groups[(r["Val"], r["Package"])].append(ref)
+                lcsc, _ = jlc_parts.JLC.get((val, pkg), ("", ""))
+                flip = -1 if fp.IsFlipped() else 1
+                ours = {}
+                for pad in fp.Pads():
+                    if pad.GetNumber():
+                        pt_p = pad.GetPosition()
+                        ours.setdefault(pad.GetNumber(), []).append((flip * p.ToMM(pt_p.x), -p.ToMM(pt_p.y)))
+                assert all(len(v_l) == 1 for v_l in ours.values()), f"Duplicate pad numbers on {ref}"
+                ours = {k: v_l[0] for k, v_l in ours.items()}
+                if lcsc in JLC_PADS:
+                    theirs = JLC_PADS[lcsc]
+                    assert set(theirs) == set(ours), f"Pad mismatch on {ref} ({lcsc}): {set(ours)} vs {set(theirs)}"
+                    ang, cx, cy, err = _fit_jlc_pads(ours, theirs)
+                    assert err < 0.50, f"Pad fit error too large on {ref} ({lcsc}): {err:.3f} mm"
+                    worst_pad_err[lcsc] = max(worst_pad_err.get(lcsc, 0.0), round(err, 3))
+                    mid_x, mid_y = flip * cx, cy
+                else:
+                    assert len(ours) == 2, f"Missing JLC_PADS template for {ref} ({val}, {pkg}, {lcsc})"
+                    (x0, y0), (x1, y1) = ours["1"], ours["2"]
+                    ang = round(math.degrees(math.atan2(y1 - y0, x1 - x0))) % 180
+                    mid_x, mid_y = flip * ((x0 + x1) / 2.0), (y0 + y1) / 2.0
+                layer = "Bottom" if fp.IsFlipped() else "Top"
+                w.writerow([ref, f"{mid_x:.4f}mm", f"{mid_y:.4f}mm", layer, ang])
+                jlc_groups[(val, pkg)].append(ref)
             else:
-                hand_groups[(r["Val"], r["Package"], r["Side"])].append(ref)
+                hand_groups[(val, pkg, side_str)].append(ref)
 
     with jlc_bom.open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["Comment", "Designator", "Footprint", "JLCPCB Part #", "MPN", "Qty"])
         for (val, pkg), refs in sorted(jlc_groups.items()):
             lcsc, mpn = jlc_parts.JLC.get((val, pkg), ("", ""))
-            w.writerow([val, " ".join(sorted(refs)), pkg, lcsc, mpn, len(refs)])
+            w.writerow([val, ",".join(sorted(refs)), pkg, lcsc, mpn, len(refs)])
 
     with hand_bom.open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["Comment", "Designator", "Footprint", "Side", "Qty"])
-        for (val, pkg, side), refs in sorted(hand_groups.items()):
-            w.writerow([val, " ".join(sorted(refs)), pkg, side, len(refs)])
+        w.writerow(["Comment", "Designator", "Footprint", "Side", "Qty", "Part / Note"])
+        for (val, pkg, side_str), refs in sorted(hand_groups.items()):
+            note = HAND_SOLDER_NOTES.get(pkg) or HAND_SOLDER_NOTES.get(val) or ""
+            w.writerow([val, ",".join(sorted(refs)), pkg, side_str, len(refs), note])
+        if is_main:
+            w.writerow(["M2.5_10mm_Spacer", "MH1,MH2", "MountingHole_2.7mm_M2.5", "between boards", 2, "2x 10 mm M2.5 hex standoff + 4x M2.5 screws (matches 10.00 mm Samtec SQT+TW stack height)"])
+    print(f"  {stem}: JLCPCB CPL pad-fit verified (max error per LCSC={worst_pad_err})")
 
     # 3. Assembly PDFs (front & mirrored rear) + schematic PDF
     for side in ("F", "B"):

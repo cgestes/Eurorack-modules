@@ -60,7 +60,7 @@ S.reg(
 # pin k on Control H_i has the exact same (x, y) panel coordinate as pin k on Main H_i.
 STACK_PINOUT = {
     "H1": [
-        # Corridor A upper (x = 11.66 mm, y = 14..44 mm): Ch 1-3 AC-coupled Audio + +/-12A rails + GND
+        # Corridor A upper (x = 11.66 mm, y = 14..44 mm): Ch 1-3 AC-coupled Audio + dense GND returns
         "GND",
         "Net-(C102-Pad2)",
         "Net-(C107-Pad2)",
@@ -71,12 +71,12 @@ STACK_PINOUT = {
         "Net-(C302-Pad2)",
         "Net-(C307-Pad2)",
         "GND",
-        "+12A",
         "GND",
-        "-12A",
         "GND",
-        "+12A",
-        "-12A",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
     ],
     "H2": [
         # Corridor A lower (x = 11.66 mm, y = 62..92 mm): Ch 4-6 AC-coupled Audio + Main Out + Bus + GND
@@ -117,16 +117,13 @@ STACK_PINOUT = {
         "GND",
     ],
     "H4": [
-        # Corridor B lower (x = 23.80 mm, y = 62..92 mm): Ch 4-6 Mute/Level/Meter + Peak detect + GND
-        "GND",
+        # Corridor B lower (x = 23.80 mm, y = 62..92 mm): Ch 4-6 Mute/Level/Meter + Peak + dedicated +/-12A for U709
         "MUTE4",
         "Net-(U402A-+)",
         "PEAK4",
-        "GND",
         "MUTE5",
         "Net-(U502A-+)",
         "PEAK5",
-        "GND",
         "MUTE6",
         "Net-(U602A-+)",
         "PEAK6",
@@ -134,6 +131,9 @@ STACK_PINOUT = {
         "PK_L",
         "PK_R",
         "GND",
+        "+12A",
+        "GND",
+        "-12A",
     ],
 }
 

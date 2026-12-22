@@ -16,9 +16,13 @@ Use [Panel.pretty](Panel.pretty/) for candidate parts. The KiCad footprints use 
 
 T18 describes the spline. For the Tayda RV9312NO-KQ15A6.0 family, the shaft is 6 mm across and the overall extension is 15 mm including 5 mm of thread. Use a matching knob. Many existing NLC BOM entries specify a 6.35 mm round shaft. Recheck knob fit, diameter, pointer indexing, bushing height, tab clearance and any centre detent when changing series. The 4 HP NLC panels use knobs up to 10 mm in diameter.
 
+Stack_1x36_pins and Stack_1x36_socket are the KiCad 2.54 mm header and socket with 1.7 × 1.4 mm pads, so that two 0.2 mm tracks fit between pins. The B:MIX boards use them.
+
 ## Potentiometer bracket geometry
 
 The drawings dimension the **outside edges** of two equal slots. Subtract one full slot length to get centre spacing. Numbers below are nominal millimetres. Confirm tab shape, plating allowance and the fabricator's finished slot tolerances on a sample.
+
+JLCPCB wants a plated slot [at least twice as long as it is wide](https://jlcpcb.com/capabilities/pcb-capabilities). The slots in the drawings are shorter. Panel.pretty therefore keeps their width and centres and makes them longer: 2.30 × 1.10 mm for the Alpha pots, 2.50 × 1.20 mm for the Tayda pot and 2.10 × 1.00 mm for the jacks.
 
 | Drawing | Outside span | Slot length × width | Centre spacing | Offset from shaft |
 |---|---:|---:|---:|---:|

@@ -46,6 +46,11 @@ STACK_POS = {
     "H4": (23.80, 62.00),
 }
 
+SPACER_HOLES = [
+    ("MH1", 29.00, 26.00),
+    ("MH2", 29.00, 90.00),
+]
+
 DRU_TEXT = """(version 1)
 # Keep drilled vias out of SMD solder pads (>= 0.15 mm drilled hole edge to SMD pad edge).
 (rule "no_via_in_smd_pad"
@@ -60,23 +65,32 @@ AUDIO_SEP_CONTROL = {"OUT_L", "OUT_R"}
 AUDIO_SEP_MAIN = {
     "OUT_L",
     "OUT_R",
-    "THRU1L",
-    "THRU1R",
-    "THRU2L",
-    "THRU2R",
-    "THRU3L",
-    "THRU3R",
-    "THRU4L",
-    "THRU4R",
-    "THRU5L",
-    "THRU5R",
-    "THRU6L",
-    "THRU6R",
     "DNML",
     "DNMR",
     "UPML",
     "UPMR",
     "UP_REF",
+    "PK_L",
+    "PK_R",
+}
+# High-impedance summing & compensation nets kept strictly on F.Cu (0 vias) with >= 0.35 mm spacing in DSN
+FEEDBACK_F_ONLY_MAIN = {
+    *[f"Net-(U{i}01A-−)" for i in range(1, 7)],
+    *[f"Net-(U{i}01C-−)" for i in range(1, 7)],
+    *[f"Net-(C{i}04-Pad1)" for i in range(1, 7)],
+    *[f"Net-(C{i}09-Pad1)" for i in range(1, 7)],
+    "Net-(U708A-−)",
+    "Net-(U708B-−)",
+    "Net-(U708B-+)",
+    "Net-(U708C-−)",
+    "Net-(U708D-−)",
+    "Net-(U708D-+)",
+}
+# SSI2164 B.Cu -> OPA1679 F.Cu virtual-ground & VCA input nets (kept off In2.Cu, >= 0.35 mm spacing in DSN)
+FEEDBACK_FB_MAIN = {
+    *[f"Net-(U{i}01B-−)" for i in range(1, 7)],
+    *[f"Net-(U{i}01D-−)" for i in range(1, 7)],
+    *[f"Net-({u}{ch}-IN)" for u in ("U701", "U704", "U706") for ch in ("A", "B", "C", "D")],
 }
 
 # Bypass maps split by board!
@@ -381,7 +395,9 @@ def export_clean_dsn(
     entry_nets=None,
     audio_sep_nets=None,
     audio_sep_w_um=150,
-    audio_sep_clr_um=280,
+    audio_sep_clr_um=320,
+    fb_f_only_nets=None,
+    fb_fb_nets=None,
 ):
     assert p.ExportSpecctraDSN(b, str(dsn_path))
     txt = dsn_path.read_text()
@@ -389,14 +405,20 @@ def export_clean_dsn(
     txt = txt.replace("(width 250)", f"(width {default_w_um})")
     txt = txt.replace("(clearance 50 (type smd_smd))", f"(clearance {default_clr_um} (type smd_smd))")
     txt = txt.replace("(clearance 200)", f"(clearance {default_clr_um})")
-    if power_nets or entry_nets or audio_sep_nets:
+    if power_nets or entry_nets or audio_sep_nets or fb_f_only_nets or fb_fb_nets:
         sys.path.insert(0, str(MIXERS.parent / "NLC" / "scripts"))
         from sexp import parse, dump, children, child, Atom
 
         doc = parse(txt.replace('(string_quote ")', ""))
         network = child(doc, "network")
-        all_special = set(power_nets or ()) | set(entry_nets or ()) | set(audio_sep_nets or ())
-        present_p, present_e, present_a = [], [], []
+        all_special = (
+            set(power_nets or ())
+            | set(entry_nets or ())
+            | set(audio_sep_nets or ())
+            | set(fb_f_only_nets or ())
+            | set(fb_fb_nets or ())
+        )
+        present_p, present_e, present_a, present_ff, present_fb = [], [], [], [], []
         for c in children(network, "class"):
             for v_item in c:
                 if not isinstance(v_item, list):
@@ -404,9 +426,13 @@ def export_clean_dsn(
                     s = s_raw.strip('"')
                     if s in (power_nets or ()) and s_raw not in present_p:
                         present_p.append(s_raw)
-                    if s in (entry_nets or ()) and s_raw not in present_e:
+                    elif s in (entry_nets or ()) and s_raw not in present_e:
                         present_e.append(s_raw)
-                    if s in (audio_sep_nets or ()) and s_raw not in present_a:
+                    elif s in (fb_f_only_nets or ()) and s_raw not in present_ff:
+                        present_ff.append(s_raw)
+                    elif s in (fb_fb_nets or ()) and s_raw not in present_fb:
+                        present_fb.append(s_raw)
+                    elif s in (audio_sep_nets or ()) and s_raw not in present_a:
                         present_a.append(s_raw)
             c[:] = [v_item for v_item in c if isinstance(v_item, list) or str(v_item).strip('"') not in all_special]
         template = children(network, "class")[0]
@@ -428,7 +454,7 @@ def export_clean_dsn(
                     Atom("PowerEntry"),
                     *[Atom(n) for n in present_e],
                     [Atom("circuit"), [Atom("use_via"), via_name]],
-                    [Atom("rule"), [Atom("width"), Atom("600")], [Atom("clearance"), Atom("200")]],
+                    [Atom("rule"), [Atom("width"), Atom("600")], [Atom("clearance"), Atom("150")]],
                 ]
             )
         if present_a:
@@ -439,6 +465,26 @@ def export_clean_dsn(
                     *[Atom(n) for n in present_a],
                     [Atom("circuit"), [Atom("use_via"), via_name]],
                     [Atom("rule"), [Atom("width"), Atom(str(audio_sep_w_um))], [Atom("clearance"), Atom(str(audio_sep_clr_um))]],
+                ]
+            )
+        if present_ff:
+            network.append(
+                [
+                    Atom("class"),
+                    Atom("FeedbackF"),
+                    *[Atom(n) for n in present_ff],
+                    [Atom("circuit"), [Atom("use_via"), via_name], [Atom("use_layer"), Atom("F.Cu")]],
+                    [Atom("rule"), [Atom("width"), Atom("150")], [Atom("clearance"), Atom("320")]],
+                ]
+            )
+        if present_fb:
+            network.append(
+                [
+                    Atom("class"),
+                    Atom("FeedbackFB"),
+                    *[Atom(n) for n in present_fb],
+                    [Atom("circuit"), [Atom("use_via"), via_name], [Atom("use_layer"), Atom("F.Cu"), Atom("B.Cu")]],
+                    [Atom("rule"), [Atom("width"), Atom("150")], [Atom("clearance"), Atom("320")]],
                 ]
             )
         txt = dump(doc).replace("(parser ", '(parser (string_quote ") ') + "\n"
@@ -598,7 +644,8 @@ def place_single_side_smd_engine(
     anchor_targets = anchor_targets or {}
     locked_from_swap = set(locked_from_swap or ())
     sensitive_nets = set(sensitive_nets or ())
-    bounds = (BOARD_X0 + 0.45, BOARD_Y0 + 0.45, BOARD_X1 - 0.45, BOARD_Y1 - 0.45)
+    # Keep SMT component courtyards >= 1.40 mm from left/right edges and >= 1.20 mm from top/bottom (claude NE-9)
+    bounds = (BOARD_X0 + 1.40, BOARD_Y0 + 1.20, BOARD_X1 - 1.40, BOARD_Y1 - 1.20)
 
     def record(ref, side, x, y, angle, margin=0.06):
         f = fps[ref]
@@ -920,14 +967,46 @@ def place_single_side_smd_engine(
             add_locked_track(b, net_items[rail], layer, ix, iy, rx, ry, 0.30)
             rec["direct_locked_route"] = True
             locked_routes += 1
+        elif not rec["same_side"]:
+            # Opposite-side bypass (SSI2164 on B.Cu <-> bypass cap on F.Cu): drop a dedicated local supply via
+            # right beside the IC supply pin so the bypass loop stays <= 2.5 mm instead of detouring (mixer NE-2)!
+            best_rv = None
+            ic_layer = p.B_Cu if smt_side == "F" else p.F_Cu
+            ic_side_ch = "B" if smt_side == "F" else "F"
+            for dx_i in range(-10, 11):
+                for dy_i in range(-10, 11):
+                    vx, vy = round(ix + dx_i * 0.25, 3), round(iy + dy_i * 0.25, 3)
+                    d_ic = math.hypot(vx - ix, vy - iy)
+                    d_cp = math.hypot(vx - rx, vy - ry)
+                    if d_ic < 0.70 or d_ic > 2.20 or d_cp > 2.40:
+                        continue
+                    if (
+                        via_is_safe(vx, vy)
+                        and segment_clears_other_pads(ic_side_ch, rail, ix, iy, vx, vy)
+                        and segment_clears_other_pads(smt_side, rail, rx, ry, vx, vy)
+                    ):
+                        sc = d_ic + d_cp
+                        if best_rv is None or sc < best_rv[0]:
+                            best_rv = (sc, vx, vy)
+            if best_rv:
+                _, vx, vy = best_rv
+                add_locked_via(b, net_items[rail], vx, vy, 0.60, 0.30)
+                add_locked_track(b, net_items[rail], ic_layer, ix, iy, vx, vy, 0.30)
+                add_locked_track(b, net_items[rail], layer, rx, ry, vx, vy, 0.30)
+                planned_vias.append((vx, vy))
+                rec["direct_locked_route"] = True
+                rec["rail_via_mm"] = [vx, vy]
+                locked_routes += 1
+            else:
+                rec["direct_locked_route"] = False
         else:
             rec["direct_locked_route"] = False
         best_v = None
-        for dx_i in range(-10, 11):
-            for dy_i in range(-10, 11):
+        for dx_i in range(-12, 13):
+            for dy_i in range(-12, 13):
                 vx, vy = round(gx + dx_i * 0.25, 3), round(gy + dy_i * 0.25, 3)
                 d = math.hypot(vx - gx, vy - gy)
-                if d < 0.70 or d > 2.50:
+                if d < 0.65 or d > 2.80:
                     continue
                 if via_is_safe(vx, vy) and segment_clears_other_pads(smt_side, "GND", gx, gy, vx, vy):
                     if best_v is None or d < best_v[0]:
@@ -942,7 +1021,65 @@ def place_single_side_smd_engine(
         else:
             rec["gnd_via_mm"] = None
 
+    # 5. Also add locked local GND vias at bulk caps, stability caps, and IC GND pins (mixer NE-2 & claude NE-6)
+    extra_gnd_refs = {
+        "C712", "C713", "C714", "C715", "C716", "C717", "C718", "C721",
+        "U701", "U704", "U706", "U708", "U702", "U703", "U705", "U707", "U709", "U710", "U711",
+        *[f"U{i}01" for i in range(1, 7)],
+        *[f"U{i}02" for i in range(1, 7)],
+        *[f"C{i}04" for i in range(1, 7)],
+        *[f"C{i}09" for i in range(1, 7)],
+    }
+    for ref in sorted(extra_gnd_refs):
+        if ref not in fps:
+            continue
+        f_g = fps[ref]
+        f_side = "B" if f_g.IsFlipped() else "F"
+        f_layer = p.B_Cu if f_side == "B" else p.F_Cu
+        for pad in f_g.Pads():
+            if pad.GetNetname() != "GND" or pad.GetAttribute() != p.PAD_ATTRIB_SMD:
+                continue
+            gx, gy = xy(pad.GetPosition())
+            if any(math.hypot(gx - px, gy - py) < 1.8 for px, py in planned_vias):
+                continue
+            best_v = None
+            for dx_i in range(-10, 11):
+                for dy_i in range(-10, 11):
+                    vx, vy = round(gx + dx_i * 0.25, 3), round(gy + dy_i * 0.25, 3)
+                    d = math.hypot(vx - gx, vy - gy)
+                    if d < 0.70 or d > 2.40:
+                        continue
+                    if via_is_safe(vx, vy) and segment_clears_other_pads(f_side, "GND", gx, gy, vx, vy):
+                        if best_v is None or d < best_v[0]:
+                            best_v = (d, vx, vy)
+            if best_v:
+                _, vx, vy = best_v
+                add_locked_via(b, net_items["GND"], vx, vy, 0.60, 0.30)
+                add_locked_track(b, net_items["GND"], f_layer, gx, gy, vx, vy, 0.25)
+                planned_vias.append((vx, vy))
+                locked_vias += 1
+
     return bypass_records, locked_routes, locked_vias
+
+
+def add_spacer_holes(b, occ):
+    """Add two matched M2.5 mounting/spacer holes (board-only, excluded from BOM/POS/parity)."""
+    mh_lib = SHARE_FP / "MountingHole.pretty"
+    for ref, mx, my in SPACER_HOLES:
+        mf = p.FootprintLoad(str(mh_lib), "MountingHole_2.7mm_M2.5")
+        assert mf is not None, "Missing MountingHole_2.7mm_M2.5"
+        b.Add(mf)
+        mf.SetFPID(p.LIB_ID("MountingHole", "MountingHole_2.7mm_M2.5"))
+        mf.SetReference(ref)
+        mf.SetValue("M2.5_10mm_Spacer")
+        mf.SetAttributes(mf.GetAttributes() | p.FP_BOARD_ONLY | p.FP_EXCLUDE_FROM_BOM | p.FP_EXCLUDE_FROM_POS_FILES)
+        mf.Reference().SetVisible(False)
+        mf.Value().SetVisible(False)
+        mf.SetPosition(pos(mx, my))
+        # Reserve 2.85 mm radius keepout on BOTH faces for 5.0-5.5 mm hex standoff / screw head
+        kb = (mx - 2.85, my - 2.85, mx + 2.85, my + 2.85)
+        occ["F"].append(kb)
+        occ["B"].append(kb)
 
 
 def place_control_board():
@@ -1006,17 +1143,20 @@ def place_control_board():
         assert abs(p16_xy[1] - (y + 30.0)) < 0.01, (href, p16_xy, y + 30.0)
         record_fixed(href, "B", x, y, fp.GetOrientationDegrees(), margin=0.10)
 
+    # 2b. Matched M2.5 spacer holes (shared X/Y with Main PCB for 10 mm M2.5 standoffs)
+    add_spacer_holes(b, occ)
+
     # 3. Auto-place the 7 Control ICs cleanly on B.Cu right near their connected panel hardware!
     ic_targets = [
         ("U709", 40.5, 106.0),  # OPA1688 Headphones (near RV701 & J703!)
-        ("U710", 23.0, 102.0),  # TLV1702 Peak Comp (near meterL/R & H4!)
+        ("U710", 23.0, 102.0),  # LM2903B Peak Comp (near meterL/R & H4!)
         ("U711", 16.0, 100.0),  # 74HC14 Peak Hold (near meterL/R!)
         ("U703", 32.5, 34.0),   # 74HC14 Mute Ch 1-3 (between SW101-301 and RV101-301!)
         ("U705", 32.5, 82.0),   # 74HC14 Mute Ch 4-6 (between SW401-601 and RV401-601!)
         ("U702", 32.5, 50.0),   # TLV9064 Meter Ch 1-4
         ("U707", 32.5, 96.0),   # TLV9064 Meter Ch 5-6 + Main
     ]
-    bounds = (BOARD_X0 + 0.45, BOARD_Y0 + 0.45, BOARD_X1 - 0.45, BOARD_Y1 - 0.45)
+    bounds = (BOARD_X0 + 1.40, BOARD_Y0 + 1.20, BOARD_X1 - 1.40, BOARD_Y1 - 1.20)
     xs = [round(BOARD_X0 + 0.70 + i * 0.50, 3) for i in range(int((BOARD_W - 1.40) / 0.50) + 1)]
     ys = [round(BOARD_Y0 + 0.70 + j * 0.50, 3) for j in range(int((BOARD_H - 1.40) / 0.50) + 1)]
     grid = [(x, y) for x in xs for y in ys]
@@ -1060,10 +1200,17 @@ def place_control_board():
         if info["side"] == "F" and not comps[r]["fp"].startswith(("MixerLocal:", "LED_SMD:")):
             raise AssertionError(f"Non-LED SMD {r} placed on Control F.Cu!")
 
-    place_safe_silk_text(b, "B:MIX CTRL", 25.0, 10.6, 0.85, p.F_SilkS, search_radius=15.0)
-    place_safe_silk_text(b, "B:MIX CTRL", 34.0, 10.6, 0.85, p.B_SilkS, search_radius=20.0)
+    place_safe_silk_text(b, "B:MIX CTRL", 25.0, 10.6, 1.00, p.F_SilkS, search_radius=15.0)
+    place_safe_silk_text(b, "B:MIX CTRL", 34.0, 10.6, 1.00, p.B_SilkS, search_radius=20.0)
     for href, (x, y) in STACK_POS.items():
-        place_safe_silk_text(b, href, x, y - 2.3, 0.85, p.B_SilkS, search_radius=5.0)
+        place_safe_silk_text(b, href, x, y - 2.3, 1.00, p.B_SilkS, search_radius=5.0)
+    # Mark G (top) and R (bottom) at >= 1.00 mm beside all 8 front 0402 LED pairs (mixer NE-7, claude NE-12)
+    for row in panel_rows:
+        refs = row["symbol_refs"].split()
+        if len(refs) == 2:
+            lx, ly = float(row["x_mm"]), float(row["y_mm"])
+            place_safe_silk_text(b, "G", lx - 2.0, ly - 0.7, 1.00, p.F_SilkS, search_radius=4.5)
+            place_safe_silk_text(b, "R", lx - 2.0, ly + 0.7, 1.00, p.F_SilkS, search_radius=4.5)
 
     b.BuildListOfNets()
     b.BuildConnectivity()
@@ -1120,6 +1267,9 @@ def place_main_board():
         f.SetPosition(pos(x, y))
         record_fixed(href, "F", x, y, 0, margin=0.06)
 
+    # 1b. Matched M2.5 spacer holes (shared X/Y with Control PCB for 10 mm M2.5 standoffs)
+    add_spacer_holes(b, occ)
+
     # 2. Fixed B.Cu rear IDC headers J704..J708 (hand-soldered)
     # Note: with 1x16 H1 (14..44) and H2 (62..92), J704 at y=68.5 puts pin-1 triangle right in the wide open 44..62 gap!
     rear_idc_specs = [
@@ -1155,11 +1305,12 @@ def place_main_board():
         record_fixed(ref, "B", px, py, 0, margin=0.10)
 
     # 4. Fixed 14 JLCPCB ICs on Main F.Cu (identical 16.00 mm channel pitch!)
+    # Shift U712 slightly inward to x=42.30 so its DPAK tab has >= 2.0 mm right-edge margin (claude NE-9)
     ic_specs_f = [
         *[(f"U{i}01", 17.70, 18.00 + 16.0 * (i - 1), 90) for i in range(1, 7)],  # OPA1679 ch 1-6
         *[(f"U{i}02", 30.80, 18.00 + 16.0 * (i - 1), 0) for i in range(1, 7)],   # TLV9064 ch 1-6
         ("U708", 17.70, 106.50, 0),   # OPA1679 Main Sum
-        ("U712", 43.20, 83.50, 0),    # L78M05CDT +5V regulator
+        ("U712", 42.30, 83.50, 0),    # L78M05CDT +5V regulator
     ]
     for ref, cx, cy, ang in ic_specs_f:
         px, py = center_place_footprint(fps[ref], "F", cx, cy, ang)
@@ -1196,23 +1347,26 @@ def place_main_board():
             u712_thermal_vias.append((vx, vy))
 
     # 5. Place ALL remaining 338 JLCPCB SMT parts STRICTLY on Main F.Cu (single-side PCBA!)
-    # Anchor the power-entry cluster directly beside J708 (43.5, 102.0) & U712 (43.2, 83.5),
-    # and anchor the Main Sum virtual-ground resistors/caps tightly around U708 (17.7, 106.5).
+    # Anchor:
+    #  - EVERY channel's 4 op-amp inverting feedback R/C clusters right at its exact U*01 pins (mixer NE-1, claude NE-1/2)
+    #  - EVERY channel's SSI2164 input + RC snubber right over its exact U701/U704/U706 IN pin (mixer NE-1, claude NE-2)
+    #  - Power entry directly beside J708 & U712 (short Supply_RAW + clean star feed to H4 +/-12A for U709, claude NE-5)
+    #  - Main Sum virtual-ground resistors/caps tightly around U708
     main_anchor_targets = {
         # Power entry & filtering right at J708 + U712
-        "Q703": (38.0, 96.5),
-        "FB701": (37.5, 92.5),
-        "Q704": (38.0, 107.5),
-        "FB702": (37.5, 111.0),
-        "C712": (37.5, 74.0),
-        "C713": (37.5, 89.0),
-        "C714": (37.5, 90.5),
-        "C718": (37.5, 84.5),
-        "C715": (36.5, 114.5),
-        "C716": (34.5, 110.5),
-        "C717": (34.5, 108.0),
-        "C721": (37.5, 87.5),
-        "R776": (42.5, 90.0),
+        "Q703": (37.5, 96.5),
+        "FB701": (36.5, 92.5),
+        "Q704": (37.5, 107.5),
+        "FB702": (36.5, 111.0),
+        "C712": (37.5, 73.5),
+        "C713": (36.5, 89.0),
+        "C714": (36.5, 90.5),
+        "C718": (36.5, 84.5),
+        "C715": (33.5, 113.5),
+        "C716": (34.0, 109.5),
+        "C717": (34.0, 107.0),
+        "C721": (36.5, 87.5),
+        "R776": (41.5, 90.0),
         # Main Sum left inverting + non-inverting bank tightly around U708 left pins (14.8, 105.2..107.8)
         "R701": (13.0, 101.0),
         "R702": (13.0, 102.5),
@@ -1245,24 +1399,51 @@ def place_main_board():
         "C704": (24.5, 102.5),
         "R775": (18.5, 101.5),
     }
-    main_sensitive_nets = {
-        "Net-(U708A-−)",
-        "Net-(U708B-−)",
-        "Net-(U708B-+)",
-        "Net-(U708C-−)",
-        "Net-(U708D-−)",
-        "Net-(U708D-+)",
+    ch_fb_tier, ch_vca_tier = [], []
+    ssi_map = {1: ("U701", "2", "7"), 2: ("U701", "10", "15"), 3: ("U704", "2", "7"), 4: ("U704", "10", "15"), 5: ("U706", "2", "7"), 6: ("U706", "10", "15")}
+    for ch in range(1, 7):
+        u_fp = fps[f"U{ch}01"]
+        p2 = xy(next(a for a in u_fp.Pads() if a.GetNumber() == "2").GetPosition())
+        p6 = xy(next(a for a in u_fp.Pads() if a.GetNumber() == "6").GetPosition())
+        p9 = xy(next(a for a in u_fp.Pads() if a.GetNumber() == "9").GetPosition())
+        p13 = xy(next(a for a in u_fp.Pads() if a.GetNumber() == "13").GetPosition())
+        # Anchor all 4 OPA1679 inverting feedback clusters directly at their pin!
+        main_anchor_targets[f"R{ch}02"] = (round(p2[0] - 0.8, 2), round(p2[1] + 1.4, 2))
+        main_anchor_targets[f"C{ch}03"] = (round(p2[0] - 0.3, 2), round(p2[1] + 2.3, 2))
+        main_anchor_targets[f"R{ch}03"] = (round(p2[0] - 1.8, 2), round(p2[1] + 1.4, 2))
+        main_anchor_targets[f"R{ch}06"] = (round(p6[0] + 0.8, 2), round(p6[1] + 1.4, 2))
+        main_anchor_targets[f"C{ch}05"] = (round(p6[0] + 0.8, 2), round(p6[1] + 2.4, 2))
+        main_anchor_targets[f"R{ch}08"] = (round(p9[0] + 0.8, 2), round(p9[1] - 1.4, 2))
+        main_anchor_targets[f"C{ch}08"] = (round(p9[0] + 0.3, 2), round(p9[1] - 2.3, 2))
+        main_anchor_targets[f"R{ch}09"] = (round(p9[0] + 1.8, 2), round(p9[1] - 1.4, 2))
+        main_anchor_targets[f"R{ch}12"] = (round(p13[0] - 0.8, 2), round(p13[1] - 1.4, 2))
+        main_anchor_targets[f"C{ch}10"] = (round(p13[0] - 0.8, 2), round(p13[1] - 2.4, 2))
+        ch_fb_tier.extend([f"R{ch}02", f"C{ch}03", f"R{ch}03", f"R{ch}08", f"C{ch}08", f"R{ch}09", f"R{ch}06", f"C{ch}05", f"R{ch}12", f"C{ch}10"])
+        # Anchor SSI2164 VCA input resistor + 220R/1n2 compensation right over the SSI2164 IN pins on F.Cu!
+        ssi_ref, in_l_pin, in_r_pin = ssi_map[ch]
+        ssi_fp = fps[ssi_ref]
+        pl = xy(next(a for a in ssi_fp.Pads() if a.GetNumber() == in_l_pin).GetPosition())
+        pr = xy(next(a for a in ssi_fp.Pads() if a.GetNumber() == in_r_pin).GetPosition())
+        dx_s = -0.3 if pl[0] < 17.7 else 0.3
+        main_anchor_targets[f"R{ch}04"] = (round(pl[0] + dx_s, 2), round(pl[1], 2))
+        main_anchor_targets[f"R{ch}05"] = (round(pl[0] + dx_s, 2), round(pl[1] - 1.0, 2))
+        main_anchor_targets[f"C{ch}04"] = (round(pl[0] + dx_s, 2), round(pl[1] - 2.0, 2))
+        main_anchor_targets[f"R{ch}10"] = (round(pr[0] + dx_s, 2), round(pr[1], 2))
+        main_anchor_targets[f"R{ch}11"] = (round(pr[0] + dx_s, 2), round(pr[1] + 1.0, 2))
+        main_anchor_targets[f"C{ch}09"] = (round(pr[0] + dx_s, 2), round(pr[1] + 2.0, 2))
+        ch_vca_tier.extend([f"R{ch}04", f"R{ch}05", f"C{ch}04", f"R{ch}10", f"R{ch}11", f"C{ch}09"])
+
+    main_sensitive_nets = FEEDBACK_F_ONLY_MAIN | FEEDBACK_FB_MAIN | {
         "UP_REF",
-        *[f"Net-(U{i}01B-−)" for i in range(1, 7)],
-        *[f"Net-(U{i}01D-−)" for i in range(1, 7)],
         *[f"Channel_{i}_VC_{s}" for i in range(1, 7) for s in ("L", "R")],
-        *[f"Net-({u}{ch}-IN)" for u in ("U701", "U704", "U706") for ch in ("A", "B", "C", "D")],
     }
     crit_main = [
-        # Tier 0: Power entry right at J708 + Main Sum virtual-ground cluster right at U708
+        # Tier 0: ALL 24 OPA1679 inverting feedback clusters + 12 VCA input/compensation snubbers first!
+        ch_fb_tier,
+        ch_vca_tier,
+        # Tier 2: Power entry right at J708 + Main Sum virtual-ground cluster right at U708
         ["Q703", "Q704", "FB701", "FB702", "C715", "C712", "C713", "C716", "C714", "C717", "C718", "C721", "R776"],
         ["C701", "C702", "C703", "C704", "R707", "R721", "R701", "R702", "R703", "R704", "R705", "R706", "R715", "R716", "R717", "R718", "R719", "R720", "R708", "R709", "R710", "R711", "R712", "R722", "R723", "R724", "R725", "R726", "R775", "R713", "R714", "R727", "R728"],
-        [f"{p_ch}{ch}{s}" for ch in range(1, 7) for p_ch, s in (("R", "04"), ("R", "05"), ("C", "04"), ("R", "10"), ("R", "11"), ("C", "09"))],  # VCA snubbers
         [f"R{n}" for n in range(763, 775)],  # ROW OUT 100R
     ]
     byp_main, lr_m, lv_m = place_single_side_smd_engine(
@@ -1290,11 +1471,12 @@ def place_main_board():
             raise AssertionError(f"Unexpected JLCPCB SMD {r} on Main B.Cu!")
 
     minus12_pos = place_safe_silk_text(b, "-12V", 43.50, round(j708_bot + 2.2, 2), 1.0, p.B_SilkS, search_radius=3.5)
-    place_safe_silk_text(b, "B:MIX MAIN", 17.7, 10.7, 0.85, p.F_SilkS, search_radius=18.0)
-    place_safe_silk_text(b, "B:MIX MAIN", 17.7, 10.7, 0.85, p.B_SilkS, search_radius=18.0)
-    # Hand-solder silkscreen labels on Main F.Cu (H1..H4) and Main B.Cu (3x SSI2164 + 5x IDC headers)
+    place_safe_silk_text(b, "B:MIX MAIN", 17.7, 10.7, 1.00, p.F_SilkS, search_radius=18.0)
+    place_safe_silk_text(b, "B:MIX MAIN", 17.7, 10.7, 1.00, p.B_SilkS, search_radius=18.0)
+    # Hand-solder silkscreen labels >= 1.00 mm on Main F.Cu (H1..H4) and Main B.Cu (3x SSI2164 + 5x IDC headers)
     for href, (x, y) in STACK_POS.items():
-        place_safe_silk_text(b, href, x, y - 2.3, 0.80, p.F_SilkS, search_radius=6.0)
+        ty = y - 2.3 if href != "H4" else y + 32.3
+        place_safe_silk_text(b, href, x, ty, 1.00, p.F_SilkS, search_radius=12.0)
     for ref, lx, ly in (
         ("U701", 17.7, 19.6),
         ("U704", 17.7, 51.6),
@@ -1305,7 +1487,7 @@ def place_main_board():
         ("J707", 25.0, 113.0),
         ("J708", 43.5, 90.0),
     ):
-        place_safe_silk_text(b, ref, lx, ly, 0.80, p.B_SilkS, search_radius=8.0)
+        place_safe_silk_text(b, ref, lx, ly, 1.00, p.B_SilkS, search_radius=8.0)
 
     b.BuildListOfNets()
     b.BuildConnectivity()
@@ -1325,7 +1507,9 @@ def place_main_board():
         entry_nets=POWER_ENTRY_NETS,
         audio_sep_nets=AUDIO_SEP_MAIN,
         audio_sep_w_um=150,
-        audio_sep_clr_um=280,
+        audio_sep_clr_um=320,
+        fb_f_only_nets=FEEDBACK_F_ONLY_MAIN,
+        fb_fb_nets=FEEDBACK_FB_MAIN,
     )
     print(f"{stem}: placed {len(fps)} parts (4-layer, 352 SMT strictly on F.Cu, 3x SSI2164 on B.Cu), {lr_m}/{len(byp_main)} bypass routes, {lv_m} GND vias, {len(u712_thermal_vias)} U712 thermal vias")
     stack_pads = {href: {a.GetNumber(): [round(c, 4) for c in xy(a.GetPosition())] for a in fps[href].Pads()} for href in STACK_POS}

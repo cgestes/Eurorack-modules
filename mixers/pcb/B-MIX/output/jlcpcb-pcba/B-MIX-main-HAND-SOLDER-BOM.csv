@@ -1,8 +1,9 @@
-Comment,Designator,Footprint,Side,Qty
-CV IN,J704,IDC-Header_2x13_P2.54mm_Vertical,bottom,1
-MAIN DOWN,J707,IDC-Header_2x03_P2.54mm_Vertical,bottom,1
-MAIN UP,J706,IDC-Header_2x03_P2.54mm_Vertical,bottom,1
-POWER,J708,IDC-Header_2x05_P2.54mm_Vertical,bottom,1
-ROW OUT,J705,IDC-Header_2x12_P2.54mm_Vertical,bottom,1
-SSI2164,U701 U704 U706,SOIC-16_3.9x9.9mm_P1.27mm,bottom,3
-STACK_1x16,H1 H2 H3 H4,PinSocket_1x16_P2.00mm_Vertical,top,4
+Comment,Designator,Footprint,Side,Qty,Part / Note
+CV IN,J704,IDC-Header_2x13_P2.54mm_Vertical,bottom,1,
+MAIN DOWN,J707,IDC-Header_2x03_P2.54mm_Vertical,bottom,1,
+MAIN UP,J706,IDC-Header_2x03_P2.54mm_Vertical,bottom,1,
+POWER,J708,IDC-Header_2x05_P2.54mm_Vertical,bottom,1,
+ROW OUT,J705,IDC-Header_2x12_P2.54mm_Vertical,bottom,1,
+SSI2164,"U701,U704,U706",SOIC-16_3.9x9.9mm_P1.27mm,bottom,3,"Thonk SSI2164S (SOIC-16, hand-solder on rear B.Cu before headers)"
+STACK_1x16,"H1,H2,H3,H4",PinSocket_1x16_P2.00mm_Vertical,top,4,Samtec SQT-116-01-F-S (6.35 mm 2.00 mm socket; mates with TW for 10.00 mm stack height)
+M2.5_10mm_Spacer,"MH1,MH2",MountingHole_2.7mm_M2.5,between boards,2,2x 10 mm M2.5 hex standoff + 4x M2.5 screws (matches 10.00 mm Samtec SQT+TW stack height)

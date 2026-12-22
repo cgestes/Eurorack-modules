@@ -1,5 +1,5 @@
 {
-  "board_sha256": "790f8a4d5e7d6d37ff0dc705c508260ff5f299b7adc401ca87d3c9bb8c25fbda",
+  "board_sha256": "9fffd28d8599e882a8063d4a7d0c5e9a32a5e160d0a380f595e9eaf34a8dd660",
   "copper_layers": 4,
   "outline_mm": [
     0.7,
@@ -28,7 +28,7 @@
     ]
   },
   "solder_pad_vias": {
-    "vias": 433,
+    "vias": 577,
     "smd_pads": 925,
     "minimum_required_hole_to_pad_mm": 0.15,
     "pad_polygon_error_mode": "ERROR_OUTSIDE",
@@ -40,9 +40,9 @@
   },
   "in1_solid_gnd_plane": {
     "non_gnd_tracks": 0,
-    "gnd_vias_in_filled_copper": 59
+    "gnd_vias_in_filled_copper": 137
   },
-  "min_pad_to_edge_mm": 0.88,
+  "min_pad_to_edge_mm": 1.75,
   "outside_envelope": [],
   "panel_side_overhang_notes": [],
   "bypass_connections": [
@@ -328,12 +328,11 @@
     }
   ],
   "power_length_mm_by_width": {
-    "0.25": 0.44,
-    "0.3": 40.66,
-    "0.4": 0.49,
-    "0.45": 5.81,
-    "0.5": 560.68,
-    "0.6": 12.21
+    "0.15": 21.02,
+    "0.25": 6.52,
+    "0.3": 58.07,
+    "0.375": 1.03,
+    "0.5": 567.15
   },
   "rear_minus12_label_mm": [
     43.5,
