@@ -32,6 +32,7 @@ def check(slug,root=None,write=True):
         ref=f.GetReference();part=data['parts'][ref]
         if part.get('dnp'):assert f.IsDNP();dnp.add(ref);continue
         if part['kind']=='TP':bare.add(ref);continue
+        if part.get('manual_smd'):manual.add(ref);continue
         if all(a.GetAttribute()==p.PAD_ATTRIB_SMD for a in f.Pads()):fitted[ref]=f
         else:manual.add(ref)
     cpl=rows(dest/(slug+'-CPL.csv'));bom=rows(dest/(slug+'-BOM.csv'))

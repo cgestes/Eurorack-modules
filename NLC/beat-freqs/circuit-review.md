@@ -8,7 +8,7 @@ The counter bits feed four CD4555 decoder sections. The enable/address triples a
 
 | Item | A0 choice / difference |
 |---|---|
-| Counter | **CD40193BPWR, TSSOP-16, 0.65 mm pitch** instead of the source's wide SOIC option; identical pin functions |
+| Counter | **CD40193BNSR, SO-16-208mil (5.3 mm wide), manual SMD after reflow** matching the original NLC Mouser BOM (`595-CD40193BNSR`); no stencil paste on pads (`Arcore:SOIC-16W_5.3x10.2mm_P1.27mm_NoPaste`) |
 | Decoders | **CD4555BM96, narrow SOIC-16** instead of CD4555BNSR; do not buy a wide package for these pads |
 | XOR / op amp | CD4070BM96 SOIC-14 / TL072 SOIC-8 |
 | Unused preset data | Counter pins 1, 9, 10 and 15 tied to GND; source drawing leaves them unspecified. LOAD stays high and reset low |

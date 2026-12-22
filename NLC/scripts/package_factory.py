@@ -48,9 +48,11 @@ For each module:
 5. Hand-fit the parts in manual-assembly.csv and hardware.csv after reflow.
    Keep NSL-32 vactrols out of reflow and board cleaning. Leave DNPs empty.
 
-Beat Freqs assembly is on sourcing hold: CD40193BPWR / C2653017 was out of
-stock. Catalogue observations are dated 2026-12-22, not reservations. Check
-actual order quantities/spares and JLCPCB Basic/Extended feeder selections.
+All ten modules have zero JLCPCB sourcing holds. On Beat Freqs, U3
+(TI CD40193BNSR, SO-16-208mil, Mouser 595-CD40193BNSR) is excluded from
+factory BOM/CPL with no stencil paste for manual soldering after reflow.
+Catalogue observations are dated 2026-12-22, not reservations. Check actual
+order quantities/spares and JLCPCB Basic/Extended feeder selections.
 
 All ten are unbuilt engineering prototypes. CAD checks passed; physical fit,
 power-up, current, timing/audio, thermals and repeatability remain unqualified.

@@ -7,7 +7,7 @@ from model import Circuit
 
 SO14='Package_SO:SOIC-14_3.9x8.7mm_P1.27mm'
 SO16='Package_SO:SOIC-16_3.9x9.9mm_P1.27mm'
-NS16='Package_SO:SOIC-16W_5.3x10.2mm_P1.27mm'
+NS16='Arcore:SOIC-16W_5.3x10.2mm_P1.27mm_NoPaste'
 # Header body 0.65 mm inside the board top and clear of the parts below it.
 HEADER_Y=14.4
 
@@ -18,11 +18,11 @@ def logic(m,ref,part,pins,unit=1,group=None):
     lib=('4xxx_IEEE:' if ieee else '4xxx:')+part
     package=NS16 if part in ('40193','4555') else SO16 if part in ('4029','4052') else SO14
     mpn='CD'+part+('BNSR' if part in ('40193','4555') else 'BM96')
-    if m.slug=='beat-freqs' and part in ('40193','4555'):
-        # Same TI die/pinout, smaller package to clear the front jack leads
+    if m.slug=='beat-freqs' and part=='4555':
+        # Same TI die/pinout, narrow SOIC-16 to clear the front jack leads
         # in our single-board 8 HP arrangement.
-        package='Package_SO:TSSOP-16_4.4x5mm_P0.65mm' if part=='40193' else SO16
-        mpn='CD40193BPWR' if part=='40193' else 'CD4555BM96'
+        package=SO16
+        mpn='CD4555BM96'
     if m.slug=='divide-and-conquer' and part=='4070':
         package='Package_SO:TSSOP-14_4.4x5mm_P0.65mm';mpn='CD4070BPWR'
     m.add('LOGIC',ref,mpn,pins,group,unit,lib=lib,fp=package,
@@ -99,6 +99,7 @@ def beat_freqs():
     logic(m,'U3','40193',{1:'GND',2:'BIT1',3:'BIT0',4:'COUNT2',5:'COUNT1',
         6:'BIT2',7:'BIT3',8:'GND',9:'GND',10:'GND',11:'+12V',12:None,
         13:None,14:'GND',15:'GND',16:'+12V'})
+    m.parts['U3']['manual_smd']=True
     m.group='Four decoder banks';m.centres[m.group]=[20,57]
     for ref,unit,enable,a,b,bank in [('U4',1,0,1,2,0),('U4',2,1,2,3,1),
                                     ('U5',1,2,3,0,2),('U5',2,3,0,1,3)]:
@@ -118,7 +119,7 @@ def beat_freqs():
                    24+22*bank+11*(j%2),chr(65+bank)+str(j+1),
                    value='2k2',led=ledxy[j],led_value='2k2')
     m.notes=['October 2022 BEAT FREQS, not the older Beat Freq circuit.',
-      'CD40193BPWR TSSOP-16; CD4555BM96 narrow SOIC-16.',
+      'CD40193BNSR SO-16-208mil (manual SMD after reflow); CD4555BM96 narrow SOIC-16.',
       '220pF C0G pulse capacitors; 2k2 gate dividers and LED resistors.',
       'Series SS14 protection on both rails; local bypass at each supply pin.',
       'Power-on counter state and closely coincident inputs remain hardware tests.']

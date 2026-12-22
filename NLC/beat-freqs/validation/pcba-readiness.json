@@ -1,9 +1,9 @@
 {
-  "board_sha256": "58cd7e1d24267c8a73a3f9ff183277b1674691b60053f92d03e50d53b7436bd4",
-  "parts_specification_sha256": "bf3b93c7fef1ddf5881021161642120168c5ed4d524fd19b785a27dbd9b76ddc",
+  "board_sha256": "a5194a4384a20571a49bdd6901e73c02dfe475ae98a5270df93ffd040348611b",
+  "parts_specification_sha256": "f0912966e0753c21a72dde832ce393bbb5f07e82483a47525d501e0b5e27e58b",
   "side": "Bottom",
-  "smt_placements": 95,
-  "manual_placements": 35,
+  "smt_placements": 94,
+  "manual_placements": 36,
   "dnp": [],
   "coordinate_basis": "Absolute KiCad/Gerber origin; X right, Y up. Bottom X is not mirrored.",
   "rotation_basis": {
@@ -202,18 +202,6 @@
     },
     {
       "references": [
-        "U3"
-      ],
-      "mpn": "CD40193BPWR",
-      "lcsc": "C2653017",
-      "quantity_per_board": 1,
-      "observed_stock": 0,
-      "observed_at_utc": "2026-12-22T17:03:28.219612+00:00",
-      "two_boards_plus_five_spares": 7,
-      "sufficient_for_sample_allowance": false
-    },
-    {
-      "references": [
         "U2"
       ],
       "mpn": "CD4070BM96",
@@ -276,31 +264,18 @@
       "sufficient_for_sample_allowance": true
     }
   ],
-  "sourcing_holds": [
-    {
-      "references": [
-        "U3"
-      ],
-      "mpn": "CD40193BPWR",
-      "lcsc": "C2653017",
-      "quantity_per_board": 1,
-      "observed_stock": 0,
-      "observed_at_utc": "2026-12-22T17:03:28.219612+00:00",
-      "two_boards_plus_five_spares": 7,
-      "sufficient_for_sample_allowance": false
-    }
-  ],
+  "sourcing_holds": [],
   "native_geometry_passed": true,
   "vendor_dfm_passed": false,
   "physical_fit_verified": false,
   "bench_qualified": false,
-  "status": "SOURCING HOLD",
+  "status": "Prepared for A0 vendor DFM and placement review; not production released",
   "files": {
     "hardware.csv": "7c7f48a38149e82ca741ee22b7ed699d480e1c8b9d85247036c6bf25b56f8765",
-    "placement-audit.json": "ded7424af62f93730eee10e71f1436fffe1b96ae12435eaaacf9ebfd0b78c1b7",
-    "manual-assembly.csv": "cae9db5c78d8dfbcb705e4230c0065b1005d1d6d5fa64a26a96086eaeb277eec",
-    "README.md": "d2201391741da51e20f56580ef20cd310c0b5307f027866fcc420c8b6124bccd",
-    "beat-freqs-CPL.csv": "f1cd98d7990bc1b7bf3505f62d2fc25658819524476f1430eb55db11c4b363b2",
-    "beat-freqs-BOM.csv": "771b006df58d2f6911089e9afc59c58b0a5c531074da864ef691fd50765eb251"
+    "placement-audit.json": "fd863a73ac7163da3aa1e9f988d3c9c165a8613e2083acaa96eba80789306164",
+    "manual-assembly.csv": "dc8985ce81dc21941a5cf91a6ca0eee007fc399ffcbdf81172859dbe017a1a65",
+    "README.md": "db158ab6fad6736bb6814e2ac1caee1917067f41744e259e24c81f0dacf691a8",
+    "beat-freqs-CPL.csv": "e9558e8e7a3c4474a0002e4852691300bb84160b2b0c0991d7cdfd6b6cb885d7",
+    "beat-freqs-BOM.csv": "fe6b5806e369e6dbe089fb270b2198dfcbf625b28aeba8b4dd68bc4e5be91bea"
   }
 }

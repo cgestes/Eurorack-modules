@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def inspect(board,slug):
     import pcbnew as p
-    issues=[];pots=0;dnp=[];smt=[];manual=[];bare=[];paste=[];drills=[]
+    issues=[];pots=0;dnp=[];manual_smd=[];smt=[];manual=[];bare=[];paste=[];drills=[]
     d=load(slug)
     outputs={d['parts'][c['ref']]['pins']['T'] for c in d['controls'] if c['kind']=='jack' and c.get('output')}
     rated=[]
@@ -36,6 +36,10 @@ def inspect(board,slug):
             if not f.GetAttributes() & p.FP_DNP:issues.append([ref,'DNP attribute missing'])
             if any(a.IsOnLayer(p.F_Paste) or a.IsOnLayer(p.B_Paste) for a in pads):issues.append([ref,'DNP pad has a paste aperture'])
         elif part['kind']=='TP':bare.append(ref)
+        elif part.get('manual_smd'):
+            manual.append(ref);manual_smd.append(ref)
+            if not f.IsFlipped():issues.append([ref,'Manual SMD must be bottom only'])
+            if any(a.IsOnLayer(p.F_Paste) or a.IsOnLayer(p.B_Paste) for a in pads):issues.append([ref,'Manual SMD pad has a paste aperture'])
         elif all(a.GetAttribute()==p.PAD_ATTRIB_SMD for a in pads):
             smt.append(ref)
             if not f.IsFlipped() or any(a.IsOnLayer(p.F_Paste) for a in pads):issues.append([ref,'SMT must be bottom only'])
@@ -49,7 +53,7 @@ def inspect(board,slug):
         if isinstance(t,p.PCB_VIA):drills.append({'plated':True,'centre_mm':[round(p.ToMM(t.GetPosition().x),6),round(-p.ToMM(t.GetPosition().y),6)],'diameter_mm':round(p.ToMM(t.GetDrillValue()),6),'travel_mm':0.0})
     return dict(passed=not issues,issues=issues,alpha_pots=pots,bottom_smt_references=sorted(smt),
                 bottom_paste_pads=paste,drill_features=drills,
-                manual_references=sorted(manual),bare_test_pad_references=sorted(bare),dnp_no_paste_references=sorted(dnp),
+                manual_references=sorted(manual),manual_smd_no_paste_references=sorted(manual_smd),bare_test_pad_references=sorted(bare),dnp_no_paste_references=sorted(dnp),
                 output_1k_0_5W_references=sorted(rated),physical_fit_verified=False,hardware_qualified=False)
 
 def check(slug):

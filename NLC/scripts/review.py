@@ -19,7 +19,9 @@ def note(p,slug=''):
     if k=='R' and p.get('power_rating_w'):
         return ('1%, 0805, '+str(p['power_rating_w'])+' W. Vishay '+p['manufacturer_part_number']+
                 '; output series resistor. Retain the higher rating when substituting; check thermal derating.')
-    if k=='LOGIC':return 'TI '+v+'; exact package in Footprint column. 4000B CMOS on protected +12 V; do not substitute 74HC logic. Pin 1 and package width matter.'
+    if k=='LOGIC':
+        if p.get('manual_smd'):return 'TI '+v+'; exact SO-16-208mil package in Footprint column. 4000B CMOS on protected +12 V; do not substitute 74HC logic. Hand-solder AFTER bottom SMT reflow (no stencil paste on pads; user-sourced e.g. Mouser 595-CD40193BNSR).'
+        return 'TI '+v+'; exact package in Footprint column. 4000B CMOS on protected +12 V; do not substitute 74HC logic. Pin 1 and package width matter.'
     if k=='VACTROL':return 'Advanced Photonix NSL-32, LED pads 1 anode / 2 cathode; LDR 3/4. Hand-solder AFTER reflow and board cleaning; no reflow. Lead solder limit 260 C / 3 s. CdS photocell: commercial compliance requires separate review. Form leads to Luna_NSL-32 footprint (3.81 mm LED pitch versus nominal 3.30 mm). Verify actual slew range; 470n may need reducing to 100n as NLC describes.'
     if k=='R':
         if v in ('68M','100M'):return 'Locked Yageo 5% high-ohm, 0805, 0.125 W. Clean and dry high-impedance nodes using a qualified process before manual controls are fitted; no blanket ultrasonic-cleaning instruction.'
