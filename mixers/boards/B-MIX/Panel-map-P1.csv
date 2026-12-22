@@ -1,0 +1,37 @@
+module,panel_id,symbol_refs,x_mm,y_mm,function
+B-MIX,sig1,D102 D103,32.45,13.27,Input 1 · pre-mute L/R level · green open / red muted / dark silent
+B-MIX,in1L,J101,5.75,18.0,AC input 1 · L / mono
+B-MIX,in1R,J102,17.57,18.0,AC input 1 · R
+B-MIX,mode1,SW101,28.05,18.0,Channel 1 · ON / OFF / TEMP
+B-MIX,vol1,RV101,44.6,18.0,Channel 1 level
+B-MIX,sig2,D202 D203,32.45,29.27,Input 2 · pre-mute L/R level · green open / red muted / dark silent
+B-MIX,in2L,J201,5.75,34.0,AC input 2 · L / mono
+B-MIX,in2R,J202,17.57,34.0,AC input 2 · R
+B-MIX,mode2,SW201,28.05,34.0,Channel 2 · ON / OFF / TEMP
+B-MIX,vol2,RV201,44.6,34.0,Channel 2 level
+B-MIX,sig3,D302 D303,32.45,45.269999999999996,Input 3 · pre-mute L/R level · green open / red muted / dark silent
+B-MIX,in3L,J301,5.75,50.0,AC input 3 · L / mono
+B-MIX,in3R,J302,17.57,50.0,AC input 3 · R
+B-MIX,mode3,SW301,28.05,50.0,Channel 3 · ON / OFF / TEMP
+B-MIX,vol3,RV301,44.6,50.0,Channel 3 level
+B-MIX,sig4,D402 D403,32.45,61.269999999999996,Input 4 · pre-mute L/R level · green open / red muted / dark silent
+B-MIX,in4L,J401,5.75,66.0,AC input 4 · L / mono
+B-MIX,in4R,J402,17.57,66.0,AC input 4 · R
+B-MIX,mode4,SW401,28.05,66.0,Channel 4 · ON / OFF / TEMP
+B-MIX,vol4,RV401,44.6,66.0,Channel 4 level
+B-MIX,sig5,D502 D503,32.45,77.27,Input 5 · pre-mute L/R level · green open / red muted / dark silent
+B-MIX,in5L,J501,5.75,82.0,AC input 5 · L / mono
+B-MIX,in5R,J502,17.57,82.0,AC input 5 · R
+B-MIX,mode5,SW501,28.05,82.0,Channel 5 · ON / OFF / TEMP
+B-MIX,vol5,RV501,44.6,82.0,Channel 5 level
+B-MIX,sig6,D602 D603,32.45,93.27,Input 6 · pre-mute L/R level · green open / red muted / dark silent
+B-MIX,in6L,J601,5.75,98.0,AC input 6 · L / mono
+B-MIX,in6R,J602,17.57,98.0,AC input 6 · R
+B-MIX,mode6,SW601,28.05,98.0,Channel 6 · ON / OFF / TEMP
+B-MIX,vol6,RV601,44.6,98.0,Channel 6 level
+B-MIX,mainL,J701,5.75,112.58,Mix output L
+B-MIX,meterL,D702 D705,11.66,106.25,"Output L / green level, red peak warning"
+B-MIX,mainR,J702,17.57,112.58,Mix output R
+B-MIX,meterR,D704 D706,23.48,106.25,"Output R / green level, red peak warning"
+B-MIX,hpjack,J703,28.05,112.58,Headphones · 3.5 mm stereo TRS
+B-MIX,phones,RV701,44.6,112.58,Headphone volume

@@ -1,6 +1,6 @@
 # B:MIX A2.8 · Stereo mixer and linked sends
 
-**Routing is on hold.** Nothing has been built or measured yet. See [hardware preparation](../PREPARATION.md) and the [1:1 fit study](Checks/fit.svg).
+**[B:MIX P1 is routed for review](../boards/B-MIX/README.md).** Its [panel map](../boards/B-MIX/Panel-map-P1.csv) supersedes three A2 centres for this stack. B:SEND and B:CV remain unrouted. Nothing has been built or measured yet. See [hardware preparation](../PREPARATION.md) and the [1:1 fit study](Checks/fit.svg).
 
 [All 33 sheets](B-MIX-A2-schematics.pdf) · [Test results](Checks/results.txt) · [Panel references](Panel-map.csv) · [Header pinout](Connector-pinout.csv) · [Parts review](Parts-review.csv)
 

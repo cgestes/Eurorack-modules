@@ -1,6 +1,6 @@
 # A2.8 mixer hardware preparation
 
-**Routing is on hold.** The projects contain no boards or fabrication files yet. See [what changed in A2.8](kicad/README.md#what-changed-in-a28).
+**[B:MIX P1 is routed for review](boards/B-MIX/README.md).** Use its [revised panel coordinates](boards/B-MIX/Panel-map-P1.csv) for the headphone jack and both output lights. The earlier fit study below shows A2. B:SEND and B:CV remain unrouted. See [what changed in A2.8](kicad/README.md#what-changed-in-a28).
 
 [Print the A4 fit study](kicad/Checks/fit.svg) · [Panel centres](kicad/Panel-map.csv) · [Part candidates](kicad/Parts-review.csv) · [Shared hardware and NLC findings](../hardware/README.md)
 
@@ -36,7 +36,7 @@ Meter a loose DW9 before mounting. Both outer terminals share ground in the sche
 
 ## Board planning after schematic review
 
-Use **four-layer PCBs** for B:MIX and B:SEND, so that solid ground and rail planes separate the summing nodes and SSI2164 inputs from LED and headphone return currents. B:MIX has 24 chips, B:SEND 11 and B:CV 7. Plan for a two-board stack per module. Typical idle current is 111 mA on +12 V and 77 mA on −12 V per B:MIX (plus LEDs and headphones), 67 and 48 mA per B:SEND, and 33 mA on +12 V per B:CV.
+B:MIX P1 uses a four-layer Engine with a dedicated ground plane and a two-layer Face with ground pours. Check coupling from LED drive and headphone currents in the prototype. Plan for four layers on B:SEND. B:MIX has 24 chips, B:SEND 11 and B:CV 7. Plan for a two-board stack per module. Typical idle current is 111 mA on +12 V and 77 mA on −12 V per B:MIX (plus LEDs and headphones), 67 and 48 mA per B:SEND, and 33 mA on +12 V per B:CV.
 
 Each B:MIX channel is one shared sheet with its own chips, capacitors and meter. Lay out one channel, then repeat the block at the 16 mm row pitch. The SSI2164, 74HC14 and meter op-amp are shared between two or more channels and sit outside the repeated block.
 

@@ -8,13 +8,13 @@ A standalone six-channel stereo mixer can grow in two directions. Add a send ban
 
 | Module | Width | KiCad project | Schematic | Panel |
 |---|---:|---|---|---|
-| B:MIX · 6 stereo channels, main and phones | 10 HP | [B-MIX](kicad/B-MIX/B-MIX.kicad_pro) | [13 pages](kicad/B-MIX/B-MIX.pdf) | [A2](panels/B-MIX-A2.svg) |
+| B:MIX · 6 stereo channels, main and phones | 10 HP | [B-MIX](kicad/B-MIX/B-MIX.kicad_pro) | [13 pages](kicad/B-MIX/B-MIX.pdf) | [P1](boards/B-MIX/B-MIX-P1.svg) |
 | B:SEND · 6 × 3 stereo sends | 14 HP | [B-SEND](kicad/B-SEND/B-SEND.kicad_pro) | [11 pages](kicad/B-SEND/B-SEND.pdf) | [Send](panels/B-SEND-14HP.svg) |
 | B:CV · balance and VCA commands | 8 HP | [B-CV](kicad/B-CV/B-CV.kicad_pro) | [9 pages](kicad/B-CV/B-CV.pdf) | [Control](panels/B-CV-8HP.svg) |
 
 **A2.8** uses three main chips: OPA1679 for audio, SSI2164 (Class AB) for the VCAs and TLV9064 for control. Each stereo channel takes one OPA1679, one TLV9064 and half an SSI2164. Sends are taken after level, balance and mute. All three modules together use 48 different passives and semiconductors. See [what changed in A2.8](kicad/README.md#what-changed-in-a28).
 
-**Routing is on hold.** The headphone drive and output peak detectors have changed. The horizontal row receivers, startup behaviour and extreme balance settings still need review on hardware. See [hardware preparation](PREPARATION.md) and the [1:1 fit study](kicad/Checks/fit.svg). Typical idle current is 111 mA on +12 V and 77 mA on −12 V for B:MIX, 67 and 48 mA for B:SEND, and 33 mA on +12 V for B:CV. Nothing has been built or measured yet.
+**[B:MIX P1 is routed](boards/B-MIX/README.md)** on a two-layer Face and a four-layer Engine. Use the [P1 panel](boards/B-MIX/B-MIX-P1.svg) with these boards. B:SEND and B:CV remain schematic projects. The horizontal row receivers, startup behaviour and extreme balance settings still need review on hardware. See [hardware preparation](PREPARATION.md) and the [1:1 fit study](kicad/Checks/fit.svg). Typical idle current is 111 mA on +12 V and 77 mA on −12 V for B:MIX, 67 and 48 mA for B:SEND, and 33 mA on +12 V for B:CV. Nothing has been built or measured yet.
 
 ## 12 × 12 stereo
 
@@ -31,9 +31,9 @@ Two rows of one B:MIX and four B:SENDs give twelve stereo inputs, twelve indepen
 
 ## Files and revisions
 
-- [Current panels](panels/) contains the A2 artwork, [all 81 centres in millimetres](panels/panel-centres-mm.csv) and the [interactive mixer](panels/B-MIX-A2.html). Download HTML files and open them locally in a browser. These mechanical studies predate the output peak warnings. See the [circuit notes](kicad/README.md) for indicator behaviour.
+- [A2 panel studies](panels/) contains the A2 artwork, [all 81 centres in millimetres](panels/panel-centres-mm.csv) and the [interactive mixer](panels/B-MIX-A2.html). Download HTML files and open them locally in a browser. These mechanical studies predate the output peak warnings. See the [circuit notes](kicad/README.md) for indicator behaviour.
 - [System studies](system/) explains the expansion paths. The original [control and 12 × 6](simulations/control-and-12x6/) and [12 × 12](simulations/12x12/) models document the early design assumptions. Use the [KiCad projects](kicad/) for the current parts and wiring.
-- [Earlier layouts and spacing comparisons](studies/) preserve the alternatives, including the original 10 HP coordinates. Use the A2 drawings in `panels/` for the current layout.
+- [Earlier layouts and spacing comparisons](studies/) preserve the alternatives, including the original 10 HP coordinates. The P1 layout moves the headphone jack and output lights.
 - [Downloads](downloads/) contains the [A2.2 KiCad bundle](downloads/B-MIX-A2.2-KiCad.zip) and earlier archives. The B-MIX-A2-KiCad.zip archive is the original A2.0 design with reduced summing gain.
 
 ## Change the design
