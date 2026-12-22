@@ -15,7 +15,7 @@ from values import num
 
 POT, LINK, PD = num(v.POT_AUDIO), num(v.R_LINK), num(v.R_ROWPD)
 UP = num(v.R_UP)+num(v.R_UPG)
-HOP_ROW, HOP_UP = PD/(PD+LINK), UP/(UP+LINK)
+HOP_ROW, HOP_UP = PD/(PD+LINK+num(v.R_ROW_IN)), UP/(UP+LINK)
 SRC = [str(i)+s for i in range(1, 13) for s in 'LR']
 DST = ['main', *'abcdefghijkl']
 OUT = [(r, b, s) for r in (1, 2) for b in DST for s in 'LR']
@@ -42,7 +42,7 @@ def deck(case, routes):
                     n = (row-1)*6+j
                     h = f'{n}{s}_{col}'
                     feed = f'row{n}{s}_{col-1}' if col else f'in{n}{s}'
-                    net += [f'Rl{h} {feed} port{h} {{r_link}}', f'Rp{h} port{h} 0 {{r_rowpd}}', f'E{h} row{h} 0 port{h} 0 1']
+                    net += [f'Rl{h} {feed} cable{h} {{r_link}}', f'Rrx{h} cable{h} port{h} {{r_row_in}}', f'Rp{h} port{h} 0 {{r_rowpd}}', f'E{h} row{h} 0 port{h} 0 1']
                     for b in DST[1+col*3:4+col*3]:
                         g = routes[n, b]
                         net += [f'Rcw{n}{b}{s} row{h} tap{n}{b}{s} {max(1e-3, POT*(1-g))}', f'Rccw{n}{b}{s} tap{n}{b}{s} 0 {max(1e-3, POT*g)}']
@@ -90,6 +90,9 @@ def study(case):
     return f'{case:9}{25*len(OUT)} gains within {1e6*error:.0f} uV. Crosstalk {crosstalk:.0f} dB. Ground difference between rows rejected by {reject:.1f} dB.'
 
 if __name__ == '__main__':
+    fault=(12-.5)/(.99*(LINK+num(v.R_ROW_IN)))
+    assert fault < .010 and 20*math.log10(HOP_ROW)*4 > -.1
+    print(f'Row input, 12 V source, rail held at 0 V, 0.5 V clamp, -1% resistors: {fault*1e3:.2f} mA per line before pulldown.')
     cases = ('pattern', 'identity', 'silent', 'unity')
     with ThreadPoolExecutor(4) as pool:
         print('\n'.join(pool.map(study, cases)))

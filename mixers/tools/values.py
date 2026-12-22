@@ -5,7 +5,7 @@ Change a value here, then run tools/update_kicad.py.
 """
 import re
 
-REV = 'A2.8'
+REV = 'A2.9'
 
 # Audio input: jack -> RF filter -> AC coupling -> inverting buffer
 R_RF, C_RF = '2k2', '150p C0G'
@@ -39,11 +39,11 @@ R_UP, R_UPG = '20k', '10k'
 R_REFPD = '100R'
 R_LINK = '100R'
 R_OUT = '470R / 0.5W'
-R_ROWPD = '1M'
+R_ROW_IN, R_ROWPD = '2k2', '1M'  # receiver series resistor, then pulldown
 
 # Level indicators and peak warning
 R_MIN = '20k'                   # one per detector diode on the input indicators
-R_MOUT, R_MATT = '4k7', '20k'   # output meters: isolation, then attack after the peak tap
+R_MOUT, R_MATT = '1k', '20k'   # output meters: isolation, then attack after the peak tap
 C_MET = '47n'
 R_DIVT, R_DIVB = '470k', '100k'
 R_BASE, R_EMIT, R_DARK = '1k', '1k', '470k'
@@ -51,7 +51,7 @@ R_TRIPT, R_TRIPB, C_TRIP = '20k', '10k', '100n'
 R_DIS, R_HOLD, C_HOLD, R_RED = '1k', '470k', '47n', '1k'
 
 # Headphones
-R_PH, R_PHW, R_PHO = '20k', '100k', '22R / 0.5W'
+R_PH, R_PHW, R_PHO = '56k', '100k', '22R / 0.5W'
 POT_AUDIO = 'A10k'
 
 # B:CV balance and VCA. GL and GR run from +5 V (unity) to 0 V (off).
@@ -88,7 +88,8 @@ STACK_C = [_G, 'KNOB1', 'PEAK1', 'MUTE1', _G, _F, _G, 'KNOB2', 'PEAK2', 'MUTE2',
 # Device figures used by the calculations
 VCC = 5.0
 VC_LAW = 0.033          # SSI2164, volts per dB
-IOUT_PHONES = 0.075     # OPA1688 output current
+PHONES_IQ = 0.0016      # OPA1688 typical idle current per amplifier
+PHONES_THETA = 116.1    # OPA1688 SOIC-8 reference-board junction-to-ambient, deg C/W
 BUS_CLIP = 11.2         # OPA1679 swing on +/-12 V, estimated
 # BAS70 family fitted to the Diodes Inc. DS11007 typical curve: 0.30 V at 0.1 mA, 0.38 V at 1 mA
 DIODE_MODEL = 'D(IS=2.9e-9 N=1.09 RS=20 XTI=2 EG=0.69)'

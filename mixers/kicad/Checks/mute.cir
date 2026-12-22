@@ -33,8 +33,21 @@ Vstep step_cmd 0 PULSE(0 5 20m 1u 1u 5m 100m)
 Rstep step_cmd step_in {r_link}
 Vlow low 0 0
 Xfast low step_in fast_vc channel
+* From discharged C_SLEW. Command starts at 1 ms. The two drive edges bracket
+* a logic step and a 5 ms ramp. The powered ideal amps do not model rail sequencing.
+Vboot boot 0 PWL(0 0 1m 0 1.00001m {vcc})
+Vslow slow 0 PWL(0 0 1m 0 6m {vcc})
+Xboot boot float_b boot_vc channel
+Xslow slow float_s slow_vc channel
 .control
 tran 10u 80m
+meas tran boot_1 find v(boot_vc) at=2m
+meas tran boot_10 find v(boot_vc) at=11m
+meas tran boot_50 find v(boot_vc) at=51m
+meas tran boot_60 WHEN v(boot_vc)=1.980 rise=1
+meas tran slow_60 WHEN v(slow_vc)=1.980 rise=1
+meas tran boot_90 WHEN v(boot_vc)=2.970 rise=1
+meas tran slow_90 WHEN v(slow_vc)=2.970 rise=1
 meas tran bare_to_20 WHEN v(bare)=0.660 fall=1
 meas tran fit_to_20 WHEN v(fit)=0.660 fall=1
 meas tran bare_to_3 WHEN v(bare)=0.099 fall=1

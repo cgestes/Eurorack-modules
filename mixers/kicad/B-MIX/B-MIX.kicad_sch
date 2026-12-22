@@ -1,4 +1,4 @@
-(kicad_sch(version 20250114)(generator "eeschema")(generator_version "9.0")(uuid "5dd35001-02cc-53b1-8c4d-c11d49118326")(paper "A3")(title_block(title "B-MIX   /   Sheet index")(rev "A2.8")(company "B:MIX family"))
+(kicad_sch(version 20250114)(generator "eeschema")(generator_version "9.0")(uuid "5dd35001-02cc-53b1-8c4d-c11d49118326")(paper "A3")(title_block(title "B-MIX   /   Sheet index")(rev "A2.9")(company "B:MIX family"))
 (lib_symbols
 )
 (text "Six-channel stereo mixer    /    10 HP" (exclude_from_sim no)(at 17.78 19.05 0)(effects (font (size 2.667 2.667) (bold yes)) (justify left))(uuid "66dd91f3-9847-5d03-935e-ba979284a553"))
@@ -79,7 +79,7 @@
 (text "13    Supply pins and bypass    /    Chips shared between sheets" (exclude_from_sim no)(at 222.25 203.2 0)(effects (font (size 1.4986 1.4986) (bold yes)) (justify left))(uuid "f62d663d-d5b5-5ff8-acfd-14ae48e9baa9"))
 (sheet (at 20.32 218.44)(size 165.1 15.24)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(stroke(width 0.28)(type default))(fill(color 224 238 236 0.5))(uuid "883c5f15-03fb-5377-8c7c-33a45e8c0f3c")(property "Sheetname" "Stack" (at 20.32 216.408 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Sheetfile" "Stack.kicad_sch" (at 20.32 236.22 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))(instances(project "B-MIX"(path "/5dd35001-02cc-53b1-8c4d-c11d49118326"(page "14")))))
 (text "14    Board stack    /    Control board to main board" (exclude_from_sim no)(at 25.4 226.06 0)(effects (font (size 1.4986 1.4986) (bold yes)) (justify left))(uuid "6ef5e37a-0397-5b7b-9f16-ad99a3d69d2d"))
-(text "B:MIX    A2.8" (exclude_from_sim no)(at 20.32 241.3 0)(effects (font (size 1.6256 1.6256) (bold yes)) (justify left))(uuid "e6579b5c-7668-5514-824a-c936b7fc5853"))
+(text "B:MIX    A2.9" (exclude_from_sim no)(at 20.32 241.3 0)(effects (font (size 1.6256 1.6256) (bold yes)) (justify left))(uuid "e6579b5c-7668-5514-824a-c936b7fc5853"))
 (text "Class AB SSI2164 VCAs between OPA1679 stages. TLV9064 for control. No master level pot." (exclude_from_sim no)(at 20.32 247.65 0)(effects (font (size 1.3335 1.3335)) (justify left))(uuid "0c76d62e-e245-5175-b536-220e0d402277"))
 (text "Everything a channel needs is on its own sheet, so its board layout can be repeated six times." (exclude_from_sim no)(at 20.32 252.73 0)(effects (font (size 1.3335 1.3335)) (justify left))(uuid "3b45d03c-4b38-5d55-9fed-eeb304f6c7fe"))
 (wire(pts(xy 38.1 49.53)(xy 43.18 49.53))(stroke(width 0)(type default))(uuid "ab7ed34b-0087-5c1d-ab2e-271b0d3e09c5"))

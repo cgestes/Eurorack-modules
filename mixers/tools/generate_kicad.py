@@ -27,7 +27,7 @@ def chip_power(p,x,y,chip,pitch=12):
  """Supply pins and 100 nF per rail for one chip."""
  k=chip['kind'];count=len(DB[k]['units'])
  assert chip['used']==count-1,chip
- single=k in ('TLV9064','74HC14','TLV1702')
+ single=k in ('TLV9064','74HC14','LM2903B')
  rails=[F] if single else [V,M]
  p.obj(k,x,y,ref=chip['ref'],u=count,rp=(0,-8),vp=(0,-6.4))
  p.left(x-7,y-3,rails[0]);p.left(x-7,y+3,G if single else M)
@@ -116,7 +116,7 @@ def channel(b,i):
  p.line(14,122,315,122)
 
  p.heading(15,128,'04     ON / OFF / (TEMP) switch and level knob')
- # The debounce capacitor returns to +5C so a muted channel is muted from power-up.
+ # The debounce capacitor presets the logic. The analog ramp must still charge.
  b.mechanic['mode'+i]=p.obj('SP3',35,144,'ON-OFF-(ON)')
  p.right(41,141,G);p.right(41,147,G)
  p.wire((29,144),(21,144),(21,158),(28,158))
@@ -210,7 +210,7 @@ def headphones(b):
   p.wire((155,y-3),(170,y-3));p.R(174,y-3,v.R_PHO,fp=R1206);p.right(178,y-3,'PH_'+s)
  b.mechanic['hpjack']=p.obj('TRS',268,80,'TRS 3.5')
  for j,s in enumerate(['PH_L','PH_R',G]):p.left(260,76+4*j,s)
- note(p,16,144,'Before use','No relay and no limiter. Unplug the headphones before switching the rack on or off.',f'{v.R_PH} keeps the current below the OPA1688 limit of 75 mA into 32 ohm, up to bus clipping.','Test on 32 ohm and 250 ohm dummy loads before wearing headphones.')
+ note(p,16,144,'Before use','No relay and no limiter. Unplug the headphones before switching the rack on or off.',f'{v.R_PH} per side reduces drive. Check stereo heating at full volume with sustained signals.','Test on 32 ohm and 250 ohm dummy loads before wearing headphones.')
 
 def indicators(b):
  p=Page(b,'Overload','Peak warning    /    Bus overload detector','A bus peak near 9.9 V turns the green window off and the red one on for a moment.')
@@ -224,7 +224,7 @@ def indicators(b):
   p.heading(15,y-13,'OUTPUT   '+s)
   p.R(42,y-3,v.R_DIVT);p.left(38,y-3,'@PK_'+s)
   p.wire((46,y-3),(82,y-3));p.shunt(56,y-3,'R',v.R_DIVB)
-  p.unit('TLV1702',90,y);p.left(82,y+3,'TRIP')
+  p.unit('LM2903B',90,y);p.left(82,y+3,'TRIP')
   p.R(112,y,v.R_DIS);p.wire((98,y),(108,y));p.wire((116,y),(152,y))
   p.R(126,y-8,v.R_HOLD,True);p.left(126,y-12,F);p.wire((126,y-4),(126,y))
   p.shunt(137,y,'C',v.C_HOLD)
@@ -240,7 +240,7 @@ def indicators(b):
    p.unit('74HC14',x,180);p.left(x-6,180,G);p.nc(x+6,180)
   p.txt(54,193,'Spare logic inputs held low.')
  else:
-  p.unit('TLV1702',88,209);p.left(80,206,G);p.left(80,212,'TRIP');p.nc(96,209)
+  p.unit('LM2903B',88,209);p.left(80,206,G);p.left(80,212,'TRIP');p.nc(96,209)
   p.follow(150,209,CTL,src='TRIP')
   p.txt(175,206,'Spare comparator and op-amp, parked on TRIP.')
 
@@ -254,17 +254,19 @@ def sends(b,start):
   if l:p.line(14,111,315,111)
   for j,s in enumerate('LR'):
    y=48+l*86+j*35;t=i+s
-   p.follow(44,y,BUF)
-   p.left(36,y+3,f'<IN_{k}{s}=IN{t}',10);p.shunt(30,y+3,'R',v.R_ROWPD)
+   p.follow(52,y,BUF)
+   p.left(28,y+3,f'<IN_{k}{s}=IN{t}',3);p.wire((36,y+3),(44,y+3));p.shunt(40,y+3,'R',v.R_ROWPD)
    p.R(74,y,v.R_LINK)
-   p.wire((55,y),(70,y));p.right(78,y,f'>THRU_{k}{s}=THRU{t}')
-   p.wire((61,y),(61,y+10));p.label(61,y+10,f'TAP_{k}{s}')
+   p.wire((63,y),(70,y));p.right(78,y,f'>THRU_{k}{s}=THRU{t}')
+   p.wire((66,y),(66,y+10));p.label(66,y+10,f'TAP_{k}{s}')
    for a,c in enumerate('ABC'):
     x=118+a*56;key='aux'+i+c
     if not j:p.heading(x-12,31+l*86,'BUS '+c)
     ref=p.obj('Dual',x,y,v.POT_AUDIO,ref=b.mechanic.get(key),u=j+1);b.mechanic[key]=ref
     p.left(x,y-6,f'TAP_{k}{s}');p.left(x,y+6,G)
     p.right(x+7,y,f'>S{k}_{c}{s}=S{i}{c}{s}',8)
+ # Append receiver resistors so the original pulldown and THRU designators stay stable.
+ for y in (51,86,137,172):p.R(32,y,v.R_ROW_IN)
  tile_power(p,(284,64),pitch=9)
 
 # B:CV

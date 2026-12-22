@@ -73,13 +73,13 @@ class Module:
     eq(get(16,9,8),('+12A','-12A','GND'))
     assert a['1'].startswith('unconnected-')   # Class AB
     for i,c,o in [(2,3,4),(7,6,5),(10,11,12),(15,14,13)]:self.vca[a[str(i)]]=get(c,o)
-   if val=='TLV1702':
+   if val=='LM2903B':
     eq(get(8,4),('+5C','GND'))
     for i,j,k in [(2,3,1),(6,5,7)]:self.oc[a[str(i)]]=get(j,k)
    if val=='74HC14':
     eq(get(14,7),('+5C','GND'))
     for i,j in [(1,2),(3,4),(5,6),(9,8),(11,10),(13,12)]:self.inv[a[str(i)]]=a[str(j)]
-   if ref[0]=='U' and val!='L78M05CDT':rails.update({'+5C'} if val in (CTL,'TLV1702','74HC14') else {'+12A','-12A'})
+   if ref[0]=='U' and val!='L78M05CDT':rails.update({'+5C'} if val in (CTL,'LM2903B','74HC14') else {'+12A','-12A'})
    if val=='L78M05CDT':eq(get(1,2,3),('+12A','GND','+5C'))
    if ref[0]=='J' and 'S' in a:eq(a['S'],'GND')
    if fp.endswith('T18_dual'):eq(get(1,4),('GND','GND'))
@@ -230,8 +230,9 @@ class Module:
   count=collections.Counter(self.val.values());eq((count[BUF],count[CTL]),(6,1))
   for t in PAIRS:
    i,s=t;j=3*'LR'.index(s)
-   eq(self.link('IN'+t,v.R_ROWPD),'GND')
-   buf=self.follow('IN'+t,BUF);eq(self.link(buf,v.R_LINK),'THRU'+t)
+   rx=self.link('IN'+t,v.R_ROW_IN)
+   eq(len(self.adj['IN'+t]),1);eq(self.link(rx,v.R_ROWPD),'GND')
+   buf=self.follow(rx,BUF);eq(self.link(buf,v.R_LINK),'THRU'+t)
    for c in 'ABC':
     eq(self.val[self.panel['aux'+i+c]],v.POT_AUDIO)
     eq((self.jack('aux'+i+c,3+j),self.jack('aux'+i+c,2+j)),(buf,'S'+i+c+s))

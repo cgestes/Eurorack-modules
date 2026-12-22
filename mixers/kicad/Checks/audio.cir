@@ -45,6 +45,7 @@ ac dec 100 1 1meg
 meas ac unity_db FIND vdb(out) AT=1000
 meas ac bass_db FIND vdb(out) AT=20
 meas ac high_db FIND vdb(out) AT=20000
+meas ac bus_db FIND vdb(bus) AT=1000
 meas ac bus_phase FIND vp(bus) AT=1000
 meas ac phones_db_32 FIND vdb(hp32) AT=1000
 meas ac phones_db_250 FIND vdb(hp250) AT=1000

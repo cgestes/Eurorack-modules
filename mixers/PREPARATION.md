@@ -1,6 +1,6 @@
-# A2.8 mixer hardware preparation
+# A2.9 mixer hardware preparation
 
-**B:MIX has [two routed boards](kicad/README.md#b-mix-boards).** B:SEND and B:CV have no boards yet, and no module has fabrication files. See [what changed in A2.8](kicad/README.md#what-changed-in-a28).
+**The B:MIX board files predate A2.9 and do not match it.** B:SEND and B:CV have no boards yet. See [what changed in A2.9](kicad/README.md#what-changed-in-a29).
 
 [Print the A4 fit study](kicad/Checks/fit.svg) · [Panel centres](kicad/Panel-map.csv) · [Part candidates](kicad/Parts-review.csv) · [Shared hardware and NLC findings](../hardware/README.md)
 
@@ -40,7 +40,7 @@ B:MIX follows this plan. It still applies to B:SEND and B:CV.
 
 Use **four-layer PCBs** for B:MIX and B:SEND, so that solid ground and rail planes separate the summing nodes and SSI2164 inputs from LED and headphone return currents. B:MIX has 24 chips, B:SEND 11 and B:CV 7. Plan for a two-board stack per module. Typical idle current is 111 mA on +12 V and 77 mA on −12 V per B:MIX (plus LEDs and headphones), 67 and 48 mA per B:SEND, and 33 mA on +12 V per B:CV.
 
-Each B:MIX channel is one shared sheet with its own chips, capacitors and meter. Lay out one channel, then repeat the block at the 16 mm row pitch. The SSI2164, 74HC14 and meter op-amp are shared between two or more channels and sit outside the repeated block.
+Each B:MIX channel is one shared sheet with its own chips, capacitors and meter. Lay out one channel, then repeat the block at the 16 mm row pitch. The SSI2164, 74HC14 and meter op-amp are shared between two or more channels.
 
 Keep the six A2 channel rows at 16 mm pitch and use a 110 mm maximum electronics height unless a case-specific fit check supports a different envelope. Recheck rail insertion and rear plug clearance. Review the corrected netlists, shared cable pinout, actual device pin functions and power paths before defining any stack wiring. Electrical rule checks alone cannot resolve the reported schematic issues.
 

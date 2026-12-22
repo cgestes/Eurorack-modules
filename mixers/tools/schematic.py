@@ -51,6 +51,10 @@ def libitem(key,cached=False):
 RFP='Resistor_SMD:R_0603_1608Metric'
 CFP='Capacitor_SMD:C_0603_1608Metric'
 DFP='Package_TO_SOT_SMD:SOT-23'
+# B:MIX is machine assembled and uses 0402. The regulator capacitors stay 0603 for their value under DC bias,
+# and the 470 ohm preload for its 53 mW.
+SMALL={RFP:'Resistor_SMD:R_0402_1005Metric',CFP:'Capacitor_SMD:C_0402_1005Metric'}
+KEEP_0603=('1u','470R')
 BAS70='https://www.diodes.com/assets/Datasheets/ds11007.pdf'
 SO='Package_SO:SOIC-'
 def passive(st,typ,shape,fp,nums=(1,2),extent=4,leng=2,top=1.7):
@@ -102,7 +106,7 @@ def comp(a,b,c):
  g,ps=opunit(a,b,c)
  ps[-1]=pin(c,'OC',8,0,180,'open_collector',3)
  return g,ps
-reg('TLV1702','U',[comp(2,3,1),comp(6,5,7),powunit(8,4)],'Package_SO:VSSOP-8_3x3mm_P0.65mm',False,True,(0,-8.2),(0,-6.6),'https://www.ti.com/lit/ds/symlink/tlv1702.pdf')
+reg('LM2903B','U',[comp(2,3,1),comp(6,5,7),powunit(8,4)],'Package_SO:VSSOP-8_3x3mm_P0.65mm',False,True,(0,-8.2),(0,-6.6),'https://www.ti.com/lit/ds/symlink/lm2903b.pdf')
 def inv(i,o):
  return poly((-3,-3),(-3,3),(2,0),(-3,-3),f='background')+circ(2.5,0,.5)+poly((-2.5,.9),(-1,.9),(-1,-.9),(0,-.9))+poly((-2.5,.9),(-1.8,.9),(-1.8,-.9),(0,-.9)),[pin(i,'~',-6,0,0,'input',3),pin(o,'~',6,0,180,'output',3)]
 reg('74HC14','U',[inv(*p) for p in [(1,2),(3,4),(5,6),(9,8),(11,10),(13,12)]]+[powunit(14,7)],SO+'14_3.9x8.7mm_P1.27mm',False,True,(0,-5.5),(0,-3.9),'https://www.ti.com/product/SN74HC14')
@@ -178,7 +182,7 @@ class Page:
   power=d['pfx']=='PWR'
   if ref is None:ref=self.b.new(d['pfx'],self.tile)
   if v is None:v=k
-  if fp is None:fp=d['foot']
+  if fp is None:fp=SMALL.get(d['foot'],d['foot']) if self.b.name=='B-MIX' and v not in KEEP_0603 else d['foot']
   inst=self.id()
   a=f'(symbol (lib_id "{K}:{k}") (at {pt(x,y)} 0)(unit UNIT)(exclude_from_sim no)(in_bom {"no" if power else "yes"})(on_board yes)(dnp no)(uuid "{inst}")'
   for key,val,off in [('Reference','REF',rp or d['r']),('Value',v,vp or d['v'])]:
