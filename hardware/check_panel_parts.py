@@ -11,11 +11,13 @@ import pcbnew as pcb
 HERE = Path(__file__).resolve().parent
 LIB = HERE / "Panel.pretty"
 ROOT = HERE.parent
-# The first dimension is over the OUTSIDE of the two openings.
+# The first dimension is over the OUTSIDE of the two openings in the drawing, which are 1.8 mm long.
+# The third is the longer slot of the footprint. JLCPCB wants a plated slot at least twice as long as wide.
+DRAWN = 1.8
 SPECS = {
-    "Alpha_T18_single": (11.4, 1.1, 1),
-    "Alpha_T18_dual": (11.3, 1.1, 2),
-    "Tayda_RV9312NO_T18": (11.3, 1.2, 1),
+    "Alpha_T18_single": (11.4, 1.1, 2.3, 1),
+    "Alpha_T18_dual": (11.3, 1.1, 2.3, 2),
+    "Tayda_RV9312NO_T18": (11.3, 1.2, 2.5, 1),
 }
 
 
@@ -24,8 +26,8 @@ def mm(q):
 
 
 def check_pot(f, spec):
-    outer, short, gangs = SPECS[spec]
-    pitch = round(outer - 1.8, 2)
+    outer, short, length, gangs = SPECS[spec]
+    pitch = round(outer - DRAWN, 2)
     slots = [a for a in f.Pads() if not a.GetNumber()]
     if len(slots) != 2:
         return "expected two unnumbered bracket slots"
@@ -33,8 +35,8 @@ def check_pot(f, spec):
     actual = round(math.dist(*positions), 4)
     if actual != pitch:
         return f"{actual} mm between slot centres, expected {pitch} mm"
-    if any(sorted(mm(x.GetDrillSize())) != [short, 1.8] for x in slots):
-        return f"expected {short} × 1.8 mm bracket drills"
+    if any(sorted(mm(x.GetDrillSize())) != [short, length] for x in slots):
+        return f"expected {short} × {length} mm bracket drills"
     origin = mm(f.GetPosition())
     if any(round(math.dist(origin, v), 4) != pitch / 2 for v in positions):
         return "brackets off centre"
@@ -97,6 +99,10 @@ def library():
                     failures.append((name, "barrel relief"))
             if pads != expected:
                 failures.append((name, pads))
+        for a in f.Pads():
+            short, length = sorted(mm(a.GetDrillSize()))
+            if length > short and length < 2 * short:
+                failures.append((name, a.GetNumber(), "slot shorter than twice its width"))
         copies = list(
             (ROOT / "mixers/kicad").glob(f"B-*/MixerLocal.pretty/{name}.kicad_mod")
         )

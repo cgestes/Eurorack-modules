@@ -121,13 +121,13 @@ text(13, 175, "Bracket slot centres", 4, ink, 700)
 text(
     13,
     181,
-    "The outside span includes the 1.8 mm slot length. Compare both tabs on a loose part before soldering.",
+    "The slots are longer than in the drawings (1.8 mm), as JLCPCB asks. Compare both tabs on a loose part before soldering.",
     2.75,
 )
 for x, name, t, info in [
-    (40, "Alpha_T18_single", "Alpha single", "9.60 mm   /   1.8 × 1.1"),
-    (105, "Alpha_T18_dual", "Alpha dual", "9.50 mm   /   1.8 × 1.1"),
-    (170, "Tayda_RV9312NO_T18", "Tayda single", "9.50 mm   /   1.8 × 1.2"),
+    (40, "Alpha_T18_single", "Alpha single", "9.60 mm   /   2.3 × 1.1"),
+    (105, "Alpha_T18_dual", "Alpha dual", "9.50 mm   /   2.3 × 1.1"),
+    (170, "Tayda_RV9312NO_T18", "Tayda single", "9.50 mm   /   2.5 × 1.2"),
 ]:
     hardware(name, x, 193, -90)
     text(x, 209, t, 3.1, green, 700, "middle")

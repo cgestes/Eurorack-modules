@@ -326,7 +326,7 @@
       },
       "sense_output_parallel_mm_at_gap_le_0.45": 0
     },
-    "board_sha256": "9ed13b6803d2a4b8662d9ac1f8e1234a710967029a6639354a4fdb415dc0c3a4",
+    "board_sha256": "630f8bef4c25629a3276fea212c2b2028104306a421cd417d22a88b4573bd962",
     "breakaway_holes": 30,
     "carrier_mm": [
       63.73,
@@ -428,16 +428,20 @@
     "order_files_sha256": {
       "Economic/BOM.csv": "a26117afe7a16d5676a6a2d4cc27514c2f62b92b260453dbbb515c367670e16a",
       "Economic/CPL.csv": "072602144f88d91a21527a10b0c3c52782dbb8f86cbb0f6d906513a2a56907f6",
-      "Face-P4-Gerbers.zip": "9e66753167a9f3072cbe171eb440753e5733706c386b1955f2959985ca72c31c"
+      "Face-P4-Gerbers.zip": "7fff7061eb6ecd780aaef965189ed3f6379ae38ba4f1a3e48ddc3af80560d2bb"
     },
-    "parent_sha256": "d912b5a0a5b202d5b47cb3170163a30a5b09ed50c89d39286151a320730c73db",
+    "parent_sha256": "d496c90c4467e538ef7e319151f39f2b9a909e067f1679f58f4cd6a651392750",
     "placements": {
       "Bottom": 147
+    },
+    "plated_slots": {
+      "count": 59,
+      "minimum_nominal_ring_mm": 0.25
     },
     "schematic_components": 191,
     "schematic_parity_issues": 0,
     "tooling_holes": 3,
-    "tracks_vias_sha256": "7e450cc06401f025703c4539ae3592dd3f1a33f08b5d887852690af39cd56bca",
+    "tracks_vias_sha256": "c30e068567bdc7c14239afd7b3f1468d255f2c56c0f1e6c06743f15b17146740",
     "unconnected": 0,
     "via_check": {
       "comparison_tolerance_mm": 0,

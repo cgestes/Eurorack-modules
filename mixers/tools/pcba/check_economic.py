@@ -16,6 +16,46 @@ def rows(path):
         return list(csv.DictReader(stream))
 
 
+def check_slots(drill, name, hand):
+    """Compare KiCad's metric G85 cuts with the P4 hardware in carrier coordinates."""
+
+    def um(mm):
+        return round(float(mm) * 1000)
+
+    jack = (2100, 1000, (6480, 3380, -4920))
+    layout = {
+        "PJ301M12": jack,
+        "PJ366ST": jack,
+        "Alpha_T18_single": (1100, 2300, (4800, -4800)),
+        "Alpha_T18_dual": (1100, 2300, (4750, -4750)),
+    }
+    expected = Counter()
+    for row in hand:
+        if row["Board"] == name and row["Footprint"] in layout:
+            assert row["Side"] == "Top" and float(row["Rotation"]) == 0
+            x, y = um(row["Mid X mm"]), um(row["Mid Y mm"])
+            width, height, offsets = layout[row["Footprint"]]
+            expected.update((x, y + dy, width, height) for dy in offsets)
+    assert sum(expected.values()) == (59 if name == "Face" else 0)
+
+    assert "METRIC" in drill.splitlines()
+    tools = {t: um(d) for t, d in re.findall(r"^(T\d+)C([\d.]+)$", drill, re.M)}
+    actual = Counter()
+    diameter = None
+    for line in drill.splitlines():
+        if re.fullmatch(r"T\d+", line):
+            diameter = tools[line]
+        elif "G85" in line:
+            cut = re.fullmatch(r"X([\d.]+)Y([\d.]+)G85X([\d.]+)Y([\d.]+)", line)
+            assert cut and diameter is not None, line
+            x, y, u, v = map(um, cut.groups())
+            # G85 specifies tool centre travel. Each rounded end adds one radius.
+            dx, dy = abs(u - x), abs(v - y)
+            assert min(dx, dy) == 0 and max(dx, dy) >= diameter >= 500, line
+            actual[(x + u) / 2, (y + v) / 2, diameter + dx, diameter + dy] += 1
+    assert actual == expected, (actual - expected, expected - actual)
+
+
 def check(folder):
     core = json.loads((folder / "Core/Validation.json").read_text())
     reports = json.loads((folder / "Validation.json").read_text())
@@ -94,7 +134,7 @@ def check(folder):
                 centres = Counter((int(x) - int(i), int(y)) for x, y, i in arcs)
                 assert centres == {(37200000, 93350000): 2, (42950000, 13800000): 2}
                 (plated,) = (f for f in z.namelist() if f.endswith("-PTH.drl"))
-                assert z.read(plated).count(b"G85") == (59 if name == "Face" else 0)
+                check_slots(z.read(plated).decode(), name, hand)
             (stencil,) = (f for f in z.namelist() if f.endswith((".gbp", ".gtp")))
             assert stencil.endswith(paste)
             assert set(re.findall(r"%TO\.C,([^*]+)\*%", z.read(stencil).decode())) == machine

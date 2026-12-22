@@ -439,8 +439,59 @@ def unique_copper(rows):
                 yield n, z, *start, *end, max(widths)
 
 
+def face_back_routes(rows):
+    # The 0.1 mm router grid cannot thread the enlarged J302 sleeve and
+    # Channel 3 LVL without crossing layers. Keep the two reviewed B.Cu
+    # paths here, with a 70 µm shift at the R417 dogleg. PEAK4 keeps its
+    # original via and front run. Coordinates are in panel millimetres.
+    r417 = nets.index("Net-(R417-Pad1)") + 1
+    peak4 = nets.index("PEAK4") + 1
+    for row in rows:
+        if row[0] != r417 and not (row[0] == peak4 and row[1] == 1):
+            yield row
+    for n, points in [
+        (
+            r417,
+            [
+                (20.5, 38.2),
+                (20.9, 38.2),
+                (22.3, 39.6),
+                (22.3, 41.9),
+                (21.6, 42.6),
+                (19.5, 42.6),
+                (19.3, 42.8),
+                (19.3, 43.67),
+                (19.0, 43.97),
+                (19.0, 44.1),
+                (18.5, 44.6),
+                (15.4, 44.6),
+                (15.2, 44.8),
+            ],
+        ),
+        (
+            peak4,
+            [
+                (15.3, 42.7),
+                (15.3, 43.0),
+                (12.2, 46.1),
+                (11.5, 46.1),
+                (9.0, 48.6),
+                (9.0, 51.8),
+                (10.5, 53.3),
+            ],
+        ),
+    ]:
+        for a, c in zip(points, points[1:]):
+            start, end = sorted((a, c))
+            yield n, 1, *(x * 10 for x in (*start, *end)), 0
+
+
 records = (tuple(map(int, row.split())) for row in routes)
-for n, z, x1, y1, x2, y2, w in unique_copper(records) if P4 else records:
+if P4:
+    records = unique_copper(records)
+    if name == "Face":
+        records = face_back_routes(records)
+for n, z, x1, y1, x2, y2, w in records:
     if z < 0:
         t = p.PCB_VIA(b)
         t.SetPosition(pos(x1 / 10, y1 / 10))

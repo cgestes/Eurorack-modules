@@ -99,6 +99,22 @@ def components(b):
     }
 
 
+def face_slots(board):
+    """Measure the nominal copper left on both axes of each centred oval."""
+    rings = []
+    for pad in board.GetPads():
+        if pad.GetDrillShape() != p.PAD_DRILL_SHAPE_OBLONG:
+            continue
+        assert pad.GetAttribute() == p.PAD_ATTRIB_PTH and pad.GetShape() == p.PAD_SHAPE_OVAL
+        assert at(pad.GetOffset()) == (0, 0)
+        dx, dy = at(pad.GetDrillSize())
+        px, py = at(pad.GetSize())
+        assert max(dx, dy) >= 2 * min(dx, dy) >= 1_000_000
+        rings.append(min(px - dx, py - dy) / 2e6)
+    assert len(rings) == 59 and min(rings) >= 0.25
+    return {"count": len(rings), "minimum_nominal_ring_mm": min(rings)}
+
+
 def separation(body, other):
     return math.hypot(
         max(0, body[0] - other[2], other[0] - body[2]),
@@ -334,6 +350,8 @@ def verify(name, pos, drc):
     if REV == "P4":
         from audio import check_audio
 
+        if name == "Face":
+            report["plated_slots"] = face_slots(b)
         report["assembly_gaps"] = assembly_gaps(
             name, parts, [xy(g.GetCenter()) for g in mount_holes]
         )

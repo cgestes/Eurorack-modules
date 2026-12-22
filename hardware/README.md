@@ -20,6 +20,8 @@ T18 describes the spline. For the Tayda RV9312NO-KQ15A6.0 family, the shaft is 6
 
 The drawings dimension the **outside edges** of two equal slots. Subtract one full slot length to get centre spacing. Numbers below are nominal millimetres. Confirm tab shape, plating allowance and the fabricator's finished slot tolerances on a sample.
 
+The footprints keep the centres and widths from the drawings. To exceed [JLCPCB’s 2:1 plated-slot minimum](https://jlcpcb.com/capabilities/pcb-capabilities), they use 2.30 × 1.10 mm slots on both Alpha variants, 2.50 × 1.20 mm on the Tayda alternative and 2.10 × 1.00 mm on both Thonkiconn jacks. Lengths include both rounded ends. The Alpha openings are 0.30 mm longer than the drawing’s upper limit. Dry-fit the brackets and align the controls with the panel before soldering.
+
 | Drawing | Outside span | Slot length × width | Centre spacing | Offset from shaft |
 |---|---:|---:|---:|---:|
 | [Alpha single, p. 2](https://www.thonk.co.uk/wp-content/uploads/2017/12/Alpha-9mm-Vertical-T18-RD901F-40-15K-B50K-0057.pdf#page=2) | 11.40 | 1.80 × 1.10 | 9.60 | ±4.80 |

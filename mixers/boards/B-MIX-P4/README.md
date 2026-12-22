@@ -4,7 +4,9 @@
 
 ## Before ordering
 
-**Get fabrication approval for the 59 plated slots on Face.** The inherited jack lands have 30 slots of 1.95 × 1.00 mm and 15 of 1.85 × 1.00 mm. Fourteen pot slots are 1.80 × 1.10 mm. These fall below [JLCPCB’s recommended 2:1 ratio](https://jlcpcb.com/help/article/instructions-for-ordering). The plated drill file contains all 59 G85 slots. If the supplier declines, pause for footprint approval and check actual leads before changing A2.9.
+**Use the revised Face ZIP with 59 longer plated slots.** The 45 jack slots measure 2.10 × 1.00 mm and the 14 Alpha bracket slots measure 2.30 × 1.10 mm. Both exceed [JLCPCB’s 2:1 minimum](https://jlcpcb.com/capabilities/pcb-capabilities) and leave at least 0.25 mm of nominal copper around each opening. The order check reads the drill tool and G85 endpoints from the ZIP and compares each slot’s dimensions and centre against the hand-fit list.
+
+**Dry-fit the controls before soldering.** Widths and centres are unchanged. The longer Alpha openings exceed the [drawing maximum](../../../hardware/README.md#potentiometer-bracket-geometry) by 0.30 mm. Check that the brackets seat and align the shafts and jacks with the panel before tacking them in place.
 
 Recheck [Q704, SI2304DDS-T1-GE3](https://jlcpcb.com/partdetail/C56372) and [U710, LM2903BIDGKR](https://jlcpcb.com/partdetail/C2868210) first. The review on 22 December 2026 reported 73 and 210 pieces respectively. The [parts list](../../tools/pcba/parts.csv) specifies one exact SKU each. No substitutes are approved or stock reserved. [Catalog.csv](Catalog.csv) records assembly eligibility. Confirm stock, stackup, tooling and panel handling in the live quote.
 
@@ -31,7 +33,7 @@ The [service estimate](Cost.csv) uses [JLCPCB’s fee schedule](https://jlcpcb.c
 
 | Measured quantity | P4 at `438395d` | P4 R2 |
 |---|---:|---:|
-| Face track length / vias | 2,581.77 mm / 134 | 2,687.71 mm / 168 |
+| Face track length / vias | 2,581.77 mm / 134 | 2,687.77 mm / 168 |
 | Engine track length / vias | 6,058.21 mm / 480 | 5,856.47 mm / 480 |
 | Face ground vias | 19 | 59 |
 | Headphone wipers L / R | 56.69 / 48.56 mm | 17.73 / 15.40 mm |
@@ -40,6 +42,8 @@ The [service estimate](Cost.csv) uses [JLCPCB’s fee schedule](https://jlcpcb.c
 | Longest SSI2164 input | 3.17 mm | 3.57 mm |
 | Nearest factory pad to SSI2164 pad | 0.59 mm | 1.03 mm |
 | Longest checked bypass or VCA ground return | 1.38 mm rounded up | 0.87 mm rounded up |
+
+The slot revision after `e36e6df` moves only two traces. A 0.07 mm shift on `Net-(R417-Pad1)` clears J302.S on B.Cu and a 0.10 mm shift on `OK_R` clears J502.S on F.Cu. All component and via positions stay fixed. The Engine board and its order files are unchanged.
 
 **Headphones.** U709, C707, C708, C734, C735 and R745–R750 moved to Face B.Cu. R751 belongs to the overload circuit. HPT_L/R are the pot feeds after the 56 kΩ resistors. PH_L/R drive J703 after the 22 Ω resistors. All six paths stay on Face. J709/J711 pins 34–36 carry BUS_L, ground and BUS_R. J710/J712 pins 31–35 carry ground, +12A, ground, −12A and ground. U709 has two 1.80 mm bypass links. Its supply branches start at the filtered rails.
 
@@ -71,6 +75,7 @@ Run from `mixers/`. The parity command builds temporary per-board schematics fro
 export PATH="/Applications/KiCad/KiCad.app/Contents/MacOS:$PATH"
 kp=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
 python3 tools/pcba/check_economic.py
+"$kp" ../hardware/check_panel_parts.py boards/B-MIX-P4/Face/Face.kicad_pcb
 BMIX_ECONOMIC=P4 "$kp" tools/stack/parity.py \
     boards/B-MIX-P4/Face/Face.kicad_pcb boards/B-MIX-P4/Engine/Engine.kicad_pcb
 ```
