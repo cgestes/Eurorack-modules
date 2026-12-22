@@ -10,6 +10,7 @@ here = Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(here.parents[1]/'tools'))
 import values as v
+from stress_check import phone_load, detector_cases
 from values import num
 assert (here/'values.inc').read_text() == v.spice(), 'values.inc is stale. Run tools/update_kicad.py.'
 
@@ -30,14 +31,18 @@ a = run('audio')
 assert -0.40 < a['unity_db'] < -0.20 and a['bass_db'] > a['unity_db']-0.05 and a['high_db'] > a['unity_db']-0.20
 assert abs(a['bus_phase']) < 0.1, a['bus_phase']     # radians: the bus has the polarity of the input
 show('Audio', f"main output {a['unity_db']:.3f} dB at 1 kHz into 100k, {a['bass_db']:.3f} at 20 Hz, {a['high_db']:.3f} at 20 kHz. Same polarity as the input.")
-assert -15.5 < a['phones_db_32'] < -14.5 and -11.6 < a['phones_db_250'] < -10.6 and a['phones_bass_32'] > a['phones_db_32']-0.10
-peak = lambda volts, load: volts*10**(a[f'phones_db_{load}']/20)/load
-clip, warn = peak(v.BUS_CLIP, 32), peak(9.9, 32)
-assert clip < 0.9*v.IOUT_PHONES, clip
-assert v.IOUT_PHONES**2*num(v.R_PHO) < 0.25
-show('Phones', f"{a['phones_db_32']:.1f} dB into 32 ohm ({a['phones_bass_32']:.1f} at 20 Hz), {a['phones_db_250']:.1f} dB into 250 ohm at maximum. "
-     f"Peak current into 32 ohm: {1e3*warn:.0f} mA at 9.9 V on the bus, {1e3*clip:.0f} mA at clipping ({v.BUS_CLIP} V). OPA1688 limit {1e3*v.IOUT_PHONES:.0f} mA. "
-     f"Shorted output: {1e3*v.IOUT_PHONES**2*num(v.R_PHO):.0f} mW in the {v.R_PHO} resistor.")
+assert -22.4 < a['phones_db_32'] < -21.4 and -18.6 < a['phones_db_250'] < -17.6
+assert a['phones_bass_32'] > a['phones_db_32']-0.10
+# Normalize to the actual bus. The two ngspice load cases share an ideal voltage source.
+for load in (32, 250):
+    demand = v.BUS_CLIP*10**((a[f'phones_db_{load}']-a['bus_db'])/20)/load
+    assert math.isclose(demand, phone_load(v.BUS_CLIP, 'sine', load)[0], rel_tol=.001)
+clip, watts, tj = phone_load(v.BUS_CLIP, 'square', 32)
+high, _, hot = phone_load(v.BUS_CLIP, 'square', 32, 1.20)
+assert high < .035 and hot < 135, (high, hot)  # regression bounds for this specific screening case
+show('Phones', f"{a['phones_db_32']:.1f} dB into 32 ohm ({a['phones_bass_32']:.1f} at 20 Hz), {a['phones_db_250']:.1f} dB into 250 ohm at maximum.")
+show('Phones', f"Both channels, {v.BUS_CLIP} Vpk square bus, 32 ohm each, 40 C ambient. Estimated {1e3*clip:.1f} mA/side, {watts:.3f} W package, Tj {tj:.1f} C. "
+     f"With +20% pot: {1e3*high:.1f} mA/side, Tj {hot:.1f} C. Verify on hardware.")
 
 # 2. Level knob: linear track with a wiper shunt, then the gain-control sum
 track, shunt = num(v.POT_LEVEL), num(v.R_TAPER)
@@ -64,10 +69,13 @@ for key, start, lo, hi, text in [('to_20', 1, 0.5, 2.5, 'open to -20 dB'), ('to_
 idle = [m[x+'_idle']/v.VC_LAW for x in ('bare', 'fit')]
 assert max(idle) < 0.25, idle
 show('Mute', f'attenuation left 49 ms after opening: {idle[0]:.2f} dB alone, {idle[1]:.2f} dB with B:CV')
-tau = num(v.R_CLOSE)*num(v.C_SLEW)
-boot = [-v.VCC*gain*(1-math.exp(-t/tau))/v.VC_LAW for t in (0.010, 0.050)]
-assert boot[0] < -45 and boot[1] < -90
-show('Mute', f'muted channel at power-up: {boot[0]:.0f} dB after 10 ms, {boot[1]:.0f} dB after 50 ms')
+boot = [-m[f'boot_{ms}']/v.VC_LAW for ms in (1, 10, 50)]
+assert -8 < boot[0] < -5 and boot[1] < -45 and boot[2] < -90
+show('Startup', f'Empty mute capacitor, step command: {boot[0]:.1f} dB after 1 ms, {boot[1]:.1f} after 10 ms, {boot[2]:.1f} after 50 ms.')
+for target in (60, 90):
+    step, slow = (1000*m[f'{edge}_{target}']-1 for edge in ('boot', 'slow'))
+    assert 0 < step < slow < 40 and 2 < slow-step < 3
+    show('Startup', f'Time to -{target} dB: {step:.1f} ms with step, {slow:.1f} ms with 5 ms ramp. Rail sequencing excluded.')
 rise, fall = (m['fast_rise']-0.020)*1e6, (m['fast_fall']-0.025)*1e6
 assert 5 < rise < 100 and 5 < fall < 100
 show('B:CV path', f'step response 0 to 90% {rise:.0f} us, 100 to 10% {fall:.0f} us')
@@ -141,4 +149,16 @@ assert p['low_level'] > 4.9 and max(p['warning'], p['positive']) < .1
 assert min(p['clear'], p['final_clear']) > 4.5
 assert .010 < p['red_on'] < .0115 and .030 < p['red_off'] < .045
 show('Peak warning', f"a 5 V pulse stays green. A 4 ms, 10.5 V pulse of either sign lights red for {1000*(p['red_off']-p['red_on']):.0f} ms.")
+# Start each pulse with a discharged envelope. A previous loud signal can mask a slow attack.
+cases = [(sign, f'PULSE(0 {sign*10.5} 1m 1u 1u 100u 100m)') for sign in (-1, 1)]
+short_pulses = list(detector_cases(v.R_MOUT, cases))
+assert len(short_pulses) == 2 and all(m > .010 and h < 1.0 for _, m, h in short_pulses), short_pulses
+show('Peak warning', f"Isolated +/-10.5 V, 100 us pulses. Minimum comparator margin {1e3*min(x[1] for x in short_pulses):.1f} mV, "
+     f"worst HOLD minimum {max(x[2] for x in short_pulses):.3f} V in the nominal model.")
+for supply in (4.75, 5.25):
+    pulses = [(pk, f'PULSE(0 {pk} 1m 1u 1u 100u 100m)') for pk in (5, 10.5, v.BUS_CLIP)]
+    low, near, full = detector_cases(v.R_MOUT, pulses, supply)
+    assert low[1] < 0 and low[2] > supply-.1 and full[1] > .01 and full[2] < 1
+    show('Peak warning', f'{supply} V rail, 100 us. Comparator margin {1e3*near[1]:+.1f} mV at 10.5 V and '
+         f'{1e3*full[1]:+.1f} mV at {v.BUS_CLIP} V. Negative means no trip.')
 print('PASS')

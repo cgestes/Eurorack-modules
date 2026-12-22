@@ -1,6 +1,6 @@
-# A2.7 mixer hardware preparation
+# A2.8 mixer hardware preparation
 
-**Schematic ready for prototype layout.** The projects contain no boards or fabrication files yet. See [what changed in A2.7](kicad/README.md#what-changed-in-a27).
+**Routing is on hold.** The projects contain no boards or fabrication files yet. See [what changed in A2.8](kicad/README.md#what-changed-in-a28).
 
 [Print the A4 fit study](kicad/Checks/fit.svg) · [Panel centres](kicad/Panel-map.csv) · [Part candidates](kicad/Parts-review.csv) · [Shared hardware and NLC findings](../hardware/README.md)
 

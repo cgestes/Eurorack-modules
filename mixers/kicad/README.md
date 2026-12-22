@@ -1,16 +1,27 @@
-# B:MIX A2.7 · Stereo mixer and linked sends
+# B:MIX A2.8 · Stereo mixer and linked sends
 
-**Schematic ready for a 4-layer prototype layout.** Nothing has been built or measured yet. See [hardware preparation](../PREPARATION.md) and the [1:1 fit study](Checks/fit.svg).
+**Routing is on hold.** Nothing has been built or measured yet. See [hardware preparation](../PREPARATION.md) and the [1:1 fit study](Checks/fit.svg).
 
 [All 33 sheets](B-MIX-A2-schematics.pdf) · [Test results](Checks/results.txt) · [Panel references](Panel-map.csv) · [Header pinout](Connector-pinout.csv) · [Parts review](Parts-review.csv)
 
 | Open in KiCad | Review PDF | Pages | Files | Parts | Idle current, typical |
 |---|---|---:|---:|---:|---|
 | [B:MIX · 10 HP](B-MIX/B-MIX.kicad_pro) | [Stereo mixer](B-MIX/B-MIX.pdf) | 13 | 8 | 572 | 111 mA on +12 V, 77 mA on −12 V |
-| [B:SEND · 14 HP](B-SEND/B-SEND.kicad_pro) | [Stereo sends](B-SEND/B-SEND.pdf) | 11 | 7 | 261 | 67 mA on +12 V, 48 mA on −12 V |
+| [B:SEND · 14 HP](B-SEND/B-SEND.kicad_pro) | [Stereo sends](B-SEND/B-SEND.pdf) | 11 | 7 | 273 | 67 mA on +12 V, 48 mA on −12 V |
 | [B:CV · 8 HP](B-CV/B-CV.kicad_pro) | [Balance and VCA](B-CV/B-CV.pdf) | 9 | 4 | 218 | 33 mA on +12 V |
 
 Keep the folders intact. Each project has its own symbol library and panel footprints. Every part has a footprint, and its pads are checked against KiCad 10. The current figures come from typical datasheet values. LEDs and headphones add to them.
+
+## What changed in A2.8
+
+The [A2.7 review](../A2.7-REVIEW.md) led to the changes below. The panel parts and cable pinout stay the same.
+
+| Where | Change | Reason |
+|---|---|---|
+| B:MIX R745 and R748 before RV701 | 20 kΩ → 56 kΩ | Reduce heat when driving both headphone channels |
+| B:MIX R729, R730, R737, R738 and B:SEND R429–432, R529–532, R629–632 | 4.7 kΩ → 1 kΩ | Improve the response to short bus peaks |
+
+B:SEND adds 2.2 kΩ in series at each of its twelve ROW IN pins, ahead of the 1 MΩ pulldown and the OPA1679. The 100 Ω transmitter stays in place. A 12 V source would inject about 5 mA per input into a 0.5 V clamp with a dead supply rail. A floating receiver can still be back-powered, especially with several channels active. Keep both modules powered together. The specified input range reaches +10 V on ±12 V rails. Check that limit on hot positive peaks. See [OPA1679, pp. 6, 8, 15–16](https://www.ti.com/lit/ds/symlink/opa1679.pdf#page=15).
 
 ## What changed in A2.7
 
@@ -39,7 +50,7 @@ Only B:CV changes. The other two modules carry the new number so that all three 
 |---|---|
 | Level knobs are B100k with a 10 kΩ shunt (were B10k with 1 kΩ) | Same curve. The old values could overload the 50 mW track near the low end |
 | New balance and VCA law on B:CV | 4 V on a VCA input used to give −20 dB, and an envelope above 7.5 V cancelled a hard pan |
-| Headphone series resistors are 20 kΩ (were 10 kΩ) | Keeps the OPA1688 below its 75 mA limit into 32 Ω up to bus clipping |
+| Headphone series resistors are 20 kΩ (were 10 kΩ) | Reduced drive. The A2.7 review identified further stereo heating and A2.8 changes these to 56 kΩ |
 | The link from the row above enters each bus at its second op-amp | One op-amp less per bus side, and less noise on the sends |
 | 330 Ω LED resistors, headphone bleeds and some meter resistors removed | The emitter resistor already sets the LED current |
 | Channels, sends, banks and controls are shared sheets | One file per block. Copies cannot drift apart |
@@ -72,11 +83,11 @@ On each bus, the first op-amp sums the six local channels. The second one restor
 
 R775 on B:MIX and R718 on B:SEND tie UP_REF to ground with 100 Ω. Without it, a module with no cable from above would leak treble between left and right (−64 dB at 20 kHz instead of −98 dB).
 
-Each row down costs 0.03 dB. Each bank to the right costs 0.001 dB.
+Each row down costs 0.03 dB. Each bank to the right costs 0.020 dB, or 0.080 dB through four banks.
 
 ## Mute
 
-SW101 to SW601 are ON-OFF-(ON) toggles, debounced into a 74HC14. The mute ramp closes through 150 kΩ and opens faster through a diode and 6.8 kΩ. The debounce capacitor returns to +5 V, so a muted channel is silent from power-up: −49 dB after 10 ms, −97 dB after 50 ms.
+SW101 to SW601 are ON-OFF-(ON) toggles, debounced into a 74HC14. The mute ramp closes through 150 kΩ and opens faster through a diode and 6.8 kΩ. The debounce capacitor presets the logic. The analog ramp capacitor still has to charge. At full channel level with an empty capacitor, simulated attenuation after a mute command step is 6.6 dB at 1 ms, 50.0 dB at 10 ms and 99.2 dB at 50 ms. Reaching −60 dB takes 13.1 ms with a step or 15.7 ms with a 5 ms ramp. Reaching −90 dB takes 31.2 or 33.8 ms respectively. The ideal powered amplifiers exclude rail sequencing. Scope the main and headphone outputs on startup, shutdown and brownout before assuming silent power changes.
 
 | Simulated from the switch edge | B:MIX alone | With B:CV |
 |---|---:|---:|
@@ -92,11 +103,15 @@ The last decibels are slow because the diode stops conducting. B:CV signals bypa
 
 Input LEDs show the level before the knob and the mute: green when the channel is on, red when it is muted, dark without signal. Output LEDs are green and turn red for a moment when the bus peaks near 10 V, about 1 dB below clipping. The LED current follows the level, up to about 2 mA.
 
+With a discharged envelope and +5.00 V supply, isolated 100 µs pulses of either polarity at 10.5 V peak pull HOLD down to 0.63 V in the model. At +5.25 V the same pulse misses the threshold. A 100 µs, 11.2 V pulse still triggers at +4.75 V and +5.25 V, all other values nominal. Verify the comparator, Schmitt input and audio loading on the bench.
+
 On a lower row the output LED watches the complete mix, but it sees negative peaks only from its own row. A negative peak from the row above can go unnoticed there. The row above shows its own peaks.
 
 ## Headphones
 
-Sheet 9: main bus, 4.7 µF, 20 kΩ, dual A10k volume knob RV701, [OPA1688](https://www.ti.com/lit/ds/symlink/opa1688.pdf) in SOIC-8, 22 Ω, jack J703. At maximum the gain is −14.9 dB into 32 Ω and −11.1 dB into 250 Ω. Peak current into 32 Ω is 55 mA at the peak warning and 63 mA at bus clipping, below the 75 mA limit. Loads below 32 Ω can exceed it.
+Sheet 9 connects the main bus through 4.7 µF and 56 kΩ to the dual A10k volume knob RV701. Each SOIC-8 [OPA1688](https://www.ti.com/lit/ds/symlink/opa1688.pdf#page=4) output drives J703 through 22 Ω. Maximum jack-to-headphone gain is −21.9 dB into 32 Ω and −18.1 dB into 250 Ω, about 7 dB lower than A2.7. The main and send gains are unchanged.
+
+At full volume, an 11.2 V peak square wave on both buses into two 32 Ω loads requires an estimated 29.0 mA per side. With ±12 V rails, typical idle current, 40 °C ambient and TI's 116.1 °C/W reference board, the stereo package estimate is 0.681 W and 119 °C junction, rising to 128 °C with a +20% pot. These estimates assume linear drive. The ±75 mA figure is typical short-circuit current. The continuous ground-short rating covers only one amplifier per package. Check actual stereo heating in the enclosure.
 
 **There is no relay and no limiter. Unplug headphones before switching the rack on or off. Test on 32 Ω and 250 Ω dummy loads before wearing headphones.**
 
@@ -104,7 +119,9 @@ Sheet 9: main bus, 4.7 µF, 20 kΩ, dual A10k volume knob RV701, [OPA1688](https
 
 K is the balance knob voltage, 0 to +5 V. BAL takes −5 to +5 V and rests at the centre when nothing is plugged in. VCA takes 0 to +5 V and rests at +5 V. A 2.2 kΩ resistor and a dual Schottky diode ([BAS70-04](https://www.diodes.com/assets/Datasheets/ds11007.pdf)) hold it between 0 and +5 V. A hot envelope does not disturb the balance, and the negative half of an LFO just closes the VCA. Voltages from −12 to +12 V are safe.
 
-BAL has no clamp. When `2K + BAL` is negative, for example with the knob fully left and −5 V on BAL, the GR op-amp input sits about 0.6 V below ground. Its internal diode then carries about 16 µA. The [TLV9064](https://www.ti.com/lit/ds/symlink/tlv9064.pdf) allows 10 mA, but whether the left gain moves must be measured, see [Before layout](#before-layout).
+BAL has no external clamp. With the knob fully left and BAL at −5 V the generic diode model gives −0.61 V on GR (+). TI's [TLV9062 model for the TLV9064 family](https://www.ti.com/product/TLV9064#design-tools-simulation) gives −0.37 V and about 19.5 µA of input current. Both models leave the [specified common-mode range](https://www.ti.com/lit/ds/symlink/tlv9064.pdf#page=13), which starts at −0.1 V on this supply.
+
+With reference capacitors initialized, sweeping BAL from 0 to −5 V and back at hard left moved CV L by less than 0.01 mV in TI's model, both with VCA normalled and at 2.5 V. CV R recovered when BAL reached +5 V. TI's model also predicts a 49 mV baseline on CV L with VCA normalled, equivalent to about 1 dB of attenuation in the ideal mixer. Check the absolute level as well as movement. The four independent amplifier models cannot predict interference on a shared die. Keep the [breadboard check](#before-layout).
 
 Each channel uses one TLV9064:
 
@@ -120,7 +137,7 @@ Each channel uses one TLV9064:
 | Left | 0 dB | −1.6 dB | −4.5 dB | −7.5 dB | −21 dB | −98 dB |
 | Right | 0 dB | 0 dB | 0 dB | 0 dB | 0 dB | 0 dB |
 
-These figures are simulated from the netlist at 27 °C. Between 10 and 50 °C the gentle part moves by less than 0.1 dB. The steep part moves by several dB, for example −21 to −30 dB at 0.5 V. The last tenth of the knob is steep, so left and right can differ by about 3 dB there.
+These figures use the simplified amplifier model in verify.py at 27 °C. Between 10 and 50 °C the gentle part moves by less than 0.1 dB. The steep part moves by several dB, for example −21 to −30 dB at 0.5 V. The last tenth of the knob is steep, so left and right can differ by about 3 dB there.
 
 ## Power
 
@@ -154,7 +171,7 @@ Use short, keyed, pin-for-pin IDC cables with pin 1 marked. All even pins are gr
 - Check every optical centre, LED pair, pot, jack, cable exit and rear header on a physical mockup.
 - Lay out one channel and repeat it six times. The shared sheet makes this possible.
 - Prototype one channel, one loaded send, one meter and the headphones first. Check offsets, centre balance, the VCA near zero, mute and heat.
-- On a B:CV breadboard, turn the balance knob fully left and leave VCA unplugged. Sweep BAL from 0 to −5 V, then repeat with 2.5 V on VCA. The left command (CV L) must not move by more than 5 mV, which is 0.1 dB. If it does, add one BAS70-05 per channel with pin 1 on ground and pin 3 on the GR (+) input.
+- On a B:CV breadboard, turn the balance knob fully left and leave VCA unplugged. Sweep BAL from 0 to −5 V, then repeat with 2.5 V on VCA. Measure the baseline first, then verify recovery on return to 0 V and +5 V. The left command (CV L) must not move by more than 5 mV, which is 0.1 dB. If it does, add one BAS70-05 per channel with pin 1 on ground and pin 3 on the GR (+) input.
 - Use 0.1% resistors in the audio sums, the gain-control sums and the B:CV gain stages.
 
 ## Verification
@@ -165,7 +182,7 @@ To rebuild the projects, tables, PDFs and results from the sources, and run ever
 python3 ../tools/update_kicad.py
 ```
 
-It needs KiCad 10, ngspice and pdfunite, and takes about 20 seconds. It replaces the schematics, so it stops if this folder has uncommitted changes. To run only the checks:
+It needs KiCad 10, ngspice and pdfunite, and takes about 20 seconds. It replaces the schematics, so it stops if this folder has uncommitted changes. To run the standard checks from this folder, use the commands below.
 
 ```sh
 python3 Checks/verify.py
@@ -176,5 +193,7 @@ checks="$PWD/Checks"; (cd "$(mktemp -d)" && python3 "$checks/linked.py")
 - [verify.py](Checks/verify.py) exports fresh netlists. It checks ERC, every signal path, supply pins, footprints, 81 panel sites and 194 cable pins. It calculates the phase margin of every op-amp stage with gain, and simulates the B:CV law from the netlist. It also checks that no B:CV op-amp input leaves the supply range, except in the BAL case above.
 - [operating_points.py](Checks/operating_points.py) covers levels, currents, mute timing, LEDs, crosstalk and supply current.
 - [linked.py](Checks/linked.py) simulates the full 12 × 12 grid: 5,200 gains, crosstalk and ground rejection.
+
+For the A2.7 comparison, run `python3 ../tools/stress_check.py`. For the additional BAL transient, download the [TI SBOMAG1E ZIP](https://www.ti.com/lit/zip/sbomag1) and run `python3 Checks/balance_extreme.py /path/to/sbomag1e.zip`. This optional test uses ngspice in PSpice compatibility mode on a fresh KiCad netlist of the first channel. The manufacturer model is separate from the standard suite.
 
 The lowest phase margin is 60°. It assumes 60° at unity gain for the OPA1679, a cautious reading of its datasheet plot and not a guaranteed value. The LED drivers are not included, because their feedback passes through a transistor. A separate simulation gave 37° to 49° for them. The models do not predict noise, distortion or layout effects. Set KICAD_CLI and KICAD10_FOOTPRINT_DIR if KiCad is not in its default folder.

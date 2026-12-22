@@ -35,9 +35,10 @@
 .param r_refpd=100
 .param r_link=100
 .param r_out=470
+.param r_row_in=2200
 .param r_rowpd=1e+06
 .param r_min=20000
-.param r_mout=4700
+.param r_mout=1000
 .param r_matt=20000
 .param c_met=4.7e-08
 .param r_divt=470000
@@ -52,7 +53,7 @@
 .param r_hold=470000
 .param c_hold=4.7e-08
 .param r_red=1000
-.param r_ph=20000
+.param r_ph=56000
 .param r_phw=100000
 .param r_pho=22
 .param pot_audio=10000
