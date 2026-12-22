@@ -53,7 +53,7 @@ python3 tools/update_kicad.py
 
 This replaces the KiCad projects, tables and PDFs, then runs every check and records the [results](kicad/Checks/results.txt). It needs KiCad 10, ngspice and pdfunite, and takes about 20 seconds. It stops if `kicad/` has uncommitted changes, so edits made in KiCad are not lost. See the [verification notes](kicad/README.md#verification) for what is checked and what is not.
 
-After a change to B:MIX, rebuild its two boards as well. This takes about seven minutes:
+After a change to B:MIX, rebuild its two boards as well. This takes about ten minutes:
 
 ```sh
 python3 tools/board/make.py

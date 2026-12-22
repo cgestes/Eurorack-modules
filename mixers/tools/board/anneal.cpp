@@ -18,7 +18,7 @@ struct Part { string name; double box[4]; vector<pair<double,double>> pads; doub
 struct Obs { double r[4]; int sides; };
 static vector<pair<double,double>> W;   // walls: x of a pin row and the cost of a net that crosses it
 struct Net { double w; vector<pair<int,int>> pins; double cost; };
-struct Stripe { int part, pad; double lo, hi, w; };
+struct Stripe { int part, pad; double w; vector<array<double, 4>> boxes; };   // a pin that should be over one of these boxes
 struct Cell { vector<int> parts; double small; };
 static vector<Part> P; static vector<Obs> O; static vector<Net> N; static vector<Stripe> S; static vector<Cell> C;
 static vector<vector<int>> stripesOf; static vector<vector<pair<int,double>>> mates;   // mates: parts that belong on the same side, and the cost if they are not
@@ -77,7 +77,7 @@ static double netCost(const Net &n) {
 static double own(int i) {
   const Part &p = P[i]; double s = p.side ? backCost * (p.box[2] - p.box[0]) * (p.box[3] - p.box[1]) : 0;
   for (auto &m : mates[i]) if (P[m.first].side != p.side) s += m.second;
-  for (int k : stripesOf[i]) { double x = p.pos[S[k].pad].first; s += S[k].w * (max(0., S[k].lo - x) + max(0., x - S[k].hi)); }
+  for (int k : stripesOf[i]) { auto [x, y] = p.pos[S[k].pad]; double e = 1e9; for (auto &q : S[k].boxes) e = min(e, max({0., q[0] - x, x - q[2]}) + max({0., q[1] - y, y - q[3]})); s += S[k].w * e; }
   return s;
 }
 int main(int argc, char **argv) {
@@ -89,7 +89,7 @@ int main(int argc, char **argv) {
     p.pads.resize(k); p.pos.resize(k); for (auto &q : p.pads) cin >> q.first >> q.second; nc = max(nc, p.cell + 1); refresh(p); }
   O.resize(no); for (auto &o : O) { for (double &v : o.r) cin >> v; cin >> o.sides; }
   N.resize(nn); for (int i = 0; i < nn; i++) { int k; cin >> N[i].w >> k; N[i].pins.resize(k); for (auto &q : N[i].pins) { cin >> q.first >> q.second; auto &v = P[q.first].nets; if (find(v.begin(), v.end(), i) == v.end()) v.push_back(i); } }
-  S.resize(ns); stripesOf.resize(np); for (int i = 0; i < ns; i++) { cin >> S[i].part >> S[i].pad >> S[i].lo >> S[i].hi >> S[i].w; stripesOf[S[i].part].push_back(i); }
+  S.resize(ns); stripesOf.resize(np); for (int i = 0; i < ns; i++) { int k; cin >> S[i].part >> S[i].pad >> S[i].w >> k; S[i].boxes.resize(k); for (auto &q : S[i].boxes) for (double &v : q) cin >> v; stripesOf[S[i].part].push_back(i); }
   int nm; cin >> nm; mates.resize(np); while (nm--) { int a, b; double v; cin >> a >> b >> v; mates[a].push_back({b, v}); mates[b].push_back({a, v}); }
   C.resize(nc); for (int i = 0; i < np; i++) if (!P[i].fixedp) C[P[i].cell].parts.push_back(i);
   stamp.assign(np + no, 0); for (int i = 0; i < np; i++) if (!P[i].fixedp) file(i, true);

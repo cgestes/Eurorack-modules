@@ -59,6 +59,28 @@ def save(b, board, folder):
     return file
 
 
+def region(boxes, inner, shrink, without=()):
+    """Touching rectangles joined to one shape each, less the rectangles in without, and cut off at the inner board outline."""
+    x0, y0, x1, y1 = d.OUTLINE
+    shape = p.SHAPE_POLY_SET()
+    for add, (x, y, X, Y) in [(True, q) for q in boxes] + [(False, q) for q in without]:
+        grown = rectangle((x - (x <= x0), y - (y <= y0), X + (X >= x1), Y + (Y >= y1)))     # past the board edge, so that only inner borders shrink
+        shape.BooleanAdd(grown) if add else shape.BooleanSubtract(grown)
+    shape.Deflate(mm(shrink), p.CORNER_STRATEGY_ALLOW_ACUTE_CORNERS, mm(.005))
+    shape.BooleanIntersection(rectangle(inner))
+    return shape
+
+
+def rectangle(box):
+    x, y, X, Y = box
+    shape = p.SHAPE_POLY_SET()
+    shape.NewOutline()
+    for q in ((x, y), (X, y), (X, Y), (x, Y)):
+        v = at(*q)
+        shape.Append(v.x, v.y)
+    return shape
+
+
 def zone(b, name, layer, box, connection=p.ZONE_CONNECTION_THERMAL, priority=0, clearance=.2):
     z = p.ZONE(b)
     z.SetLayer(layer)
@@ -70,12 +92,11 @@ def zone(b, name, layer, box, connection=p.ZONE_CONNECTION_THERMAL, priority=0, 
     z.SetPadConnection(connection)
     z.SetAssignedPriority(priority)
     z.SetIslandRemovalMode(p.ISLAND_REMOVAL_MODE_ALWAYS)
-    outline = z.Outline()
-    outline.NewOutline()
-    x, y, X, Y = box
-    for q in ((x, y), (X, y), (X, Y), (x, Y)):
-        v = at(*q)
-        outline.Append(v.x, v.y)
+    shape = box if isinstance(box, p.SHAPE_POLY_SET) else rectangle(box)
+    for i in range(shape.OutlineCount()):                # copied: the zone owns its outline
+        z.Outline().AddOutline(shape.Outline(i))
+        for h in range(shape.HoleCount(i)):
+            z.Outline().AddHole(shape.Hole(i, h), i)
     b.Add(z)
     return z
 
@@ -123,11 +144,7 @@ def gap(pad, x, y):
 def router_input(b, board):
     """The problem for route.cpp: pads, widths, and the groups of pads that share a way into a plane."""
     x, y, X, Y = d.OUTLINE
-    planes = {'GND': (x, y, X, Y)}
-    if board == 'control':
-        planes['+5C'] = (x, y, X, Y)
-    else:
-        planes.update({name: (lo, y, hi, Y) for name, (lo, hi) in d.STRIPES.items()})
+    planes = {'GND': [(x, y, X, Y)], **d.supply_in2(board)}
     names, pads, members = {}, [], {}
     value = {f.GetReference(): f.GetValue() for f in b.GetFootprints()}
     for f in sorted(b.GetFootprints(), key=lambda f: f.GetReference()):
@@ -149,26 +166,25 @@ def router_input(b, board):
             if q.GetNetname():
                 net = names.setdefault(q.GetNetname(), len(names))
                 members.setdefault(q.GetNetname(), []).append((f.GetReference(), q.GetNumber(), len(pads), through))
-            pads.append((net, mask, int(through), c.x / 1e6 - d.OFFSET[0], c.y / 1e6 - d.OFFSET[1], hx, hy, r))
+            pads.append((net, mask, int(through), int(f.GetReference() in d.TEST_PADS), c.x / 1e6 - d.OFFSET[0], c.y / 1e6 - d.OFFSET[1], hx, hy, r))
     if board == 'main':                                  # already there when the router starts, so it keeps clear of them
-        pads += [(names['GND'], 3, 1, x_, y_, d.VIA / 2, d.VIA / 2, d.VIA / 2) for x_, y_ in tab_vias(b)]
+        pads += [(names['GND'], 3, 1, 0, x_, y_, d.VIA / 2, d.VIA / 2, d.VIA / 2) for x_, y_ in tab_vias(b)]
     widths = [d.TRACK, d.GROUND_TRACK, d.POWER_TRACK, d.WIDE_TRACK]
-    # 2: op-amp and VCA inputs that sum currents, 1: audio, 0: supplies and slow control voltages
-    def tone(name):
-        if name in d.POWER_NETS or name == 'GND' or re.match(r'(/.*/)?(KNOB|CV|LVL|VC\d|V_|LIVE|MONO|OK_|TRIP)', name):
-            return 0
-        return 2 if name.endswith(('-−)', '-IN)')) and any(value[r] in ('OPA1679', 'SSI2164') for r, *_ in members[name]) else 1
+    # 2: quiet, 1: what quiet nodes must not pick up, so audio and the supplies, 0: ground and slow control voltages
     def priority(name):                                  # how much a net insists on a short, straight path
-        if tone(name) == 2:                              # the inputs of the first stage see 68k, so they pick up most
-            return 15 if re.match(r'Net-\(U[1-6]01[AC]-−', name) else 9
+        if d.tone(name) == 2:
+            return d.quietness(name)
+        if name.startswith('/Main_sum/NEG_'):
+            return 2
         return 3 if name.endswith(('-−)', '-IN)')) else 2 if name in d.RAILS else 1
-    out = [' '.join(map(str, (x, y, X - x, Y - y, .1, d.CLEARANCE, d.VIA, d.DRILL, .3, via_rules.MIN_HOLE_TO_PAD_MM + .02, len(widths), *[w / 2 for w in widths]))), str(len(names))]
+    supplies = [q for boxes in d.supply_in2(board).values() for q in boxes]
+    out = [' '.join(map(str, (x, y, X - x, Y - y, .1, d.CLEARANCE, d.VIA, d.DRILL, .3, via_rules.MIN_HOLE_TO_PAD_MM + .02, len(widths), *[w / 2 for w in widths]))),
+           ' '.join(map(str, (d.QUIET_GAP, len(supplies), *[v for q in supplies for v in q]))), str(len(names))]
     for name in names:
         pins = members[name]
         regions, groups = [], []
         if name in planes:
-            u, v, U, V = planes[name]
-            regions = [(u + .8, v + .8, U - .8, V - .8)]
+            regions = [(u + .8, v + .8, U - .8, V - .8) for u, v, U, V in planes[name]]
             left = {(r, n): i for r, n, i, _ in pins}
             if name != 'GND':                # a chip pin and its bypass capacitor go into the plane together
                 for cap, chip in d.BYPASS.items():
@@ -178,10 +194,11 @@ def router_input(b, board):
             for r, n, i, through in pins:
                 if (r, n) in left and not (name == 'GND' and through):
                     own = 10 if name == 'GND' and r in d.BYPASS else 0      # a bypass capacitor gets its own ground via
-                    groups.append((own + 1 if name == 'GND' or r[0] in 'RC' and value[r] not in (values.C_ELEC, values.C_BULK) else 2, [i]))
+                    groups.append((own + 1 if name == 'GND' or r in d.TEST_PADS or r[0] in 'RC' and value[r] not in (values.C_ELEC, values.C_BULK) else 2, [i]))
         elif len(pins) > 1:
+            pins.sort(key=lambda q: q[0] in d.TEST_PADS)
             groups = [(3 if name in d.WIDE_NETS else 2 if name in d.ENTRY_NETS else 0, [i for *_, i, _ in pins])]
-        out.append(' '.join(map(str, (name.replace(' ', '_'), priority(name), int(bool(regions)), tone(name), len(regions), *[v for q in regions for v in q], len(groups),
+        out.append(' '.join(map(str, (name.replace(' ', '_'), priority(name), int(bool(regions)), d.tone(name), d.loudness(name), len(regions), *[v for q in regions for v in q], len(groups),
                                       *[v for c, g in groups for v in (c, len(g), *g)]))))
     out += [str(len(pads))] + [' '.join(map(str, q)) for q in pads]
     return '\n'.join(out) + '\n', list(names)
@@ -266,11 +283,12 @@ def prepare(netlist, placements, board, folder):
     b.Add(edge)
     inner = (x + .4, y + .4, X - .4, Y - .4)
     zone(b, 'GND', p.In1_Cu, inner)
-    if board == 'control':
-        zone(b, '+5C', p.In2_Cu, inner)
-    else:
-        for name, (lo, hi) in d.STRIPES.items():
-            zone(b, name, p.In2_Cu, (max(inner[0], lo + .15), inner[1], min(inner[2], hi - .15), inner[3]))
+    supplies = d.supply_in2(board)
+    for name, boxes in supplies.items():
+        zone(b, name, p.In2_Cu, region(boxes, inner, .15))
+    ground = region([d.OUTLINE], inner, .15, [q for boxes in supplies.values() for q in boxes])
+    for i in range(ground.OutlineCount()):               # one zone for each piece
+        zone(b, 'GND', p.In2_Cu, p.SHAPE_POLY_SET(ground.Outline(i)))
     file = save(b, board, folder)
     b = p.LoadBoard(str(file))
     p.ZONE_FILLER(b).Fill(b.Zones())
@@ -372,6 +390,8 @@ def twin_vias(b):
     for net in d.ENTRY_NETS:
         for via in [t for t in b.GetTracks() if t.Type() == p.PCB_VIA_T and t.GetNetname() == net]:
             c = via.GetPosition()
+            if not any(t.Type() == p.PCB_TRACE_T and t.GetNetname() == net and t.GetWidth() >= mm(d.POWER_TRACK) and t.HitTest(c) for t in b.GetTracks()):
+                continue                                 # this one only leads to a test pad
             free = room_near(b, c, net, 5)
             spots = [p.VECTOR2I(c.x + mm(i * .05), c.y + mm(j * .05)) for i in range(-24, 25) for j in range(-24, 25)]
             spots = sorted((math.dist(s, c), s.x, s.y) for s in spots if mm(.57) <= math.dist(s, c) <= mm(1.2))

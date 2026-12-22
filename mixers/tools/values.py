@@ -85,10 +85,10 @@ STACK_A = ['RF1L', _G, 'RF1R', _G, _G, _G, 'RF2L', _G, 'RF2R', _G, _G, 'RF3L', _
 STACK_C = [_G, 'KNOB1', 'PEAK1', 'MUTE1', _G, _F, _G, 'KNOB2', 'PEAK2', 'MUTE2', _G, _F, _G, 'KNOB3', 'PEAK3', 'MUTE3', _G, _G,
            _G, 'KNOB4', 'PEAK4', 'MUTE4', _G, _F, _G, 'KNOB5', 'PEAK5', 'MUTE5', _P, _N, 'KNOB6', 'PEAK6', 'MUTE6', _G, 'PK_L', 'PK_R']
 
-# Bare copper pads for a probe on B:MIX, TP1 to TP22 in this order. Each is on the net of the same name.
-TEST_POINTS = ['+12A', '-12A', '+5C', 'GND', 'RAW_P', 'RAW_N', 'BUS_L', 'BUS_R', 'PH_L', 'PH_R',
-               *(f'VC{i}{s}' for i in '123456' for s in 'LR')]
-SMALL_TEST_POINTS = ('VC2L', 'VC3L', 'VC4L', 'VC5L')     # 1.0 mm instead of 1.5 mm, where the board has no room
+# Bare copper pads for a probe on the rear of the B:MIX main board. Each is on the net of the same name.
+# TP9 and TP10 were PH_L and PH_R. Those nets never leave the control board, so probe them at the headphone jack.
+TEST_POINTS = {'TP1': '+12A', 'TP2': '-12A', 'TP3': '+5C', 'TP4': 'GND', 'TP5': 'RAW_P', 'TP6': 'RAW_N', 'TP7': 'BUS_L', 'TP8': 'BUS_R',
+               **{f'TP{11 + i}': f'VC{1 + i // 2}{"LR"[i % 2]}' for i in range(12)}}
 
 # Device figures used by the calculations
 VCC = 5.0

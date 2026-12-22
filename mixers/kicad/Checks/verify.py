@@ -110,10 +110,9 @@ class Module:
   eq(self.link(neg,c),out)
 
  def probes(self,parts):
-  """The bare pads TP1 to TP22 of B:MIX. Each is alone on nothing but its own net, and is no part to buy."""
+  """The bare test pads of B:MIX. Each is alone on nothing but its own net, and is no part to buy."""
   refs=sorted((r for r in parts if r.startswith('TP')),key=nat)
-  eq(refs,[f'TP{j}' for j in range(1,len(v.TEST_POINTS)+1)] if self.m=='B-MIX' else [])
-  eq([self.val[r] for r in refs],v.TEST_POINTS if refs else [])
+  eq({r:self.val[r] for r in refs},v.TEST_POINTS if self.m=='B-MIX' else {})
   on=collections.Counter(n for r,a in self.pin.items() if not r.startswith('TP') for n in a.values())
   for r in refs:
    eq(self.pin[r],{'1':self.val[r]});assert on[self.val[r]]>1,(r,'the net has no circuit')

@@ -31,11 +31,11 @@ def pos(item):
     return mm(v.x) - d.OFFSET[0], mm(v.y) - d.OFFSET[1]
 
 
-def copper(b, net):
-    """The vias, the pads and the tracks of a net. Tracks come as {point: [(point, mm of track)]}."""
+def copper(b, net, least=0):
+    """The vias, the pads and the tracks of a net, at least this wide. Tracks come as {point: [(point, mm of track)]}."""
     tracks, vias = [], []
     for t in b.GetTracks():
-        if t.GetNetname() == net:
+        if t.GetNetname() == net and (t.Type() == p.PCB_VIA_T or t.GetWidth() >= round(least * 1e6)):
             (vias if t.Type() == p.PCB_VIA_T else tracks).append(t)
     pads = [(f.GetReference(), q.GetNumber(), q) for f in b.GetFootprints() for q in f.Pads() if q.GetNetname() == net]
     xy = lambda v: (v.x / 1e6, v.y / 1e6)
@@ -105,6 +105,7 @@ def references(b, name):
     vias = [p.SHAPE_CIRCLE(t.GetPosition(), t.GetDrillValue() // 2) for t in b.GetTracks() if t.Type() == p.PCB_VIA_T]
     ink = [(f.GetReference(), f.IsFlipped(), f.Reference().GetEffectiveTextShape()) for f in named]
     ink += [(t.GetText(), t.GetLayer() == p.B_SilkS, t.GetEffectiveTextShape()) for t in b.GetDrawings() if t.GetLayer() in (p.F_SilkS, p.B_SilkS)]
+    ink += [(f.GetValue(), f.IsFlipped(), f.Value().GetEffectiveTextShape()) for f in named if f.GetReference() in d.TEST_PADS]
     edge = b.GetBoardEdgesBoundingBox()
     for i, f in enumerate(named):
         ref, back, shape = ink[i]
@@ -134,19 +135,57 @@ def references(b, name):
 
 
 def test_pads(b, name):
-    """Bare pads on the front, each on the net it is named after, with no solder paste and in no parts list."""
-    out = {}
+    """Bare pads on the rear, each on the net printed beside it, with no solder paste and in no parts list.
+    A probe tip on one of them reaches no other bare copper: that takes 1 mm. Vias are under the solder mask."""
+    out, mask = {}, []
+    assert b.GetDesignSettings().m_TentViasBack and not any(t.Type() == p.PCB_VIA_T and t.GetBackTentingMode() == p.TENTING_MODE_NOT_TENTED for t in b.GetTracks())
     for f in b.GetFootprints():
-        if f.GetReference().startswith('TP'):
-            q, = f.Pads()
-            ref, number = f.GetReference(), int(f.GetReference()[2:])
-            size = mm(q.GetSizeX())
-            assert f.GetValue() == q.GetNetname() == values.TEST_POINTS[number - 1], (ref, f.GetValue(), q.GetNetname())
-            assert q.GetShape() == p.PAD_SHAPE_CIRCLE and size == (1.0 if f.GetValue() in values.SMALL_TEST_POINTS else 1.5) and not q.HasHole(), ref
-            assert not f.IsFlipped() and q.IsOnLayer(p.F_Cu) and q.IsOnLayer(p.F_Mask) and not q.IsOnLayer(p.F_Paste), (ref, 'not a bare pad on the front')
-            assert f.GetAttributes() & p.FP_EXCLUDE_FROM_BOM and f.GetAttributes() & p.FP_EXCLUDE_FROM_POS_FILES, (ref, 'listed as a part')
-            out[ref] = [f.GetValue(), *(round(v, 2) for v in pos(f)), size]
+        mask += [(f.GetReference() + '.' + q.GetNumber(), q.GetEffectiveShape(p.B_Cu)) for q in f.Pads() if q.IsOnLayer(p.B_Mask) or q.HasHole()]
+    for f in b.GetFootprints():
+        ref = f.GetReference()
+        if not ref.startswith('TP'):
+            continue
+        q, = f.Pads()
+        (x, y), net = pos(f), q.GetNetname()
+        assert f.GetValue() == net == values.TEST_POINTS[ref], (ref, f.GetValue(), net)
+        assert q.GetShape() == p.PAD_SHAPE_CIRCLE and mm(q.GetSizeX()) == d.TEST_PAD and not q.HasHole(), ref
+        assert f.IsFlipped() and q.IsOnLayer(p.B_Cu) and q.IsOnLayer(p.B_Mask) and not q.IsOnLayer(p.B_Paste), (ref, 'not a bare pad on the rear')
+        assert f.GetAttributes() & p.FP_EXCLUDE_FROM_BOM and f.GetAttributes() & p.FP_EXCLUDE_FROM_POS_FILES, (ref, 'listed as a part')
+        t = f.Value()
+        assert t.IsVisible() and t.GetLayer() == p.B_SilkS and t.IsMirrored() and t.GetTextAngleDegrees() == 0 and mm(t.GetTextHeight()) == 1, (ref, 'net name not printed')
+        assert labels.apart(labels.rect(t.GetEffectiveTextShape().BBox()), labels.body(f)) < 1, (ref, 'net name is too far away')
+        near = min((mm(s.GetClearance(q.GetEffectiveShape(p.B_Cu))), other) for other, s in mask if other != ref + '.1')
+        assert near[0] >= d.TEST_PAD_CLEAR, (ref, 'a probe could touch', near)
+        u, v, U, V = d.CABLE
+        assert not (u < x < U and v < y < V), (ref, 'under the power cable')
+        out[ref] = [net, round(x, 2), round(y, 2), round(near[0], 2), near[1]]
     return dict(sorted(out.items(), key=lambda v: int(v[0][2:])))
+
+
+def grounded(b, poly):
+    """Per piece of copper: its area, and how many ground vias and ground pins go through it."""
+    holes = [t.GetPosition() for t in b.GetTracks() if t.Type() == p.PCB_VIA_T and t.GetNetname() == 'GND']
+    holes += [q.GetPosition() for f in b.GetFootprints() for q in f.Pads() if q.HasHole() and q.GetNetname() == 'GND']
+    return sorted(([round(abs(poly.Outline(i).Area()) / 1e12, 1), sum(poly.Outline(i).PointInside(h) for h in holes)] for i in range(poly.OutlineCount())), reverse=True)
+
+
+def quiet(b, name):
+    """Distance on In2 from the supplies to the rear copper, vias and pins of the nodes that must not pick anything up."""
+    supplies = [z.GetFilledPolysList(p.In2_Cu) for z in b.Zones() if z.IsOnLayer(p.In2_Cu) and z.GetNetname() != 'GND']
+    copper = [t for t in b.GetTracks() if d.QUIET.fullmatch(t.GetNetname()) and t.IsOnLayer(p.B_Cu)]
+    copper += [q for f in b.GetFootprints() for q in f.Pads() if d.QUIET.fullmatch(q.GetNetname()) and q.IsOnLayer(p.B_Cu)]
+    near, worst = [], None
+    for gap in (d.QUIET_KEEP, d.QUIET_GAP):
+        near = [(t.GetNetname(), *[round(v, 1) for v in pos(t)]) for t in copper if any(s.Collide(t.GetEffectiveShape(p.B_Cu), round(gap * 1e6)) for s in supplies)]
+        worst = worst if worst is not None else near
+    assert not worst, (name, 'a supply is behind a quiet node', worst[:8])
+    vias, length = collections.Counter(), collections.Counter()
+    for t in b.GetTracks():
+        if d.QUIET.fullmatch(t.GetNetname()):
+            vias[t.GetNetname()] += t.Type() == p.PCB_VIA_T
+            length[t.GetNetname()] += mm(t.GetLength()) if t.Type() != p.PCB_VIA_T else 0
+    return dict(nets=len(length), rear_items=len(copper), closest_to_a_supply_mm=f'over {d.QUIET_KEEP}' if near else f'over {d.QUIET_GAP}',
+                vias=sum(vias.values()), longest_mm=sorted(((round(v, 1), n) for n, v in length.items()), reverse=True)[:6])
 
 
 def main(netlist, folder, report):
@@ -269,7 +308,8 @@ def main(netlist, folder, report):
         res['test_pads'] = test_pads(b, name)
         res['references'] = references(b, name)
 
-        # 5. Planes: one GND island on In1, no signal tracks on the inner layers.
+        # 5. Planes: one GND island on In1, no signal tracks on the inner layers. Ground on In2 may be in several pieces,
+        # each tied to In1 by several vias or ground pins.
         inner = [t for t in b.GetTracks() if t.Type() == p.PCB_TRACE_T and t.GetLayer() in (p.In1_Cu, p.In2_Cu)]
         assert not inner, 'track on a plane layer'
         for z in b.Zones():
@@ -277,11 +317,19 @@ def main(netlist, folder, report):
                 if layer in (p.In1_Cu, p.In2_Cu):
                     poly = z.GetFilledPolysList(layer)
                     areas = sorted((abs(poly.Outline(i).Area()) / 1e12 for i in range(poly.OutlineCount())), reverse=True)
+                    planes = res.setdefault('planes', {})
+                    if layer == p.In2_Cu and z.GetNetname() == 'GND':
+                        area, ties = grounded(b, poly)[0]
+                        planes.setdefault('In2.Cu GND', []).append(dict(copper_mm2=round(area), ground_vias_and_pins=ties))
+                        assert ties >= 2 and area / ties < 20, (name, 'ground on In2 is poorly tied', area, ties)
+                    else:
+                        planes[f'{b.GetLayerName(layer)} {z.GetNetname()}'] = dict(copper_mm2=round(areas[0]), stubs_mm2=[round(a, 2) for a in areas[1:]])
                     # A thermal spoke can end up cut off beside a via. That stub is under 0.5 mm2 and joins no parts.
-                    res.setdefault('planes', {})[f'{b.GetLayerName(layer)} {z.GetNetname()}'] = dict(
-                        copper_mm2=round(areas[0]), stubs_mm2=[round(a, 2) for a in areas[1:]])
                     assert max(areas[1:], default=0) < .5, (name, z.GetNetname(), areas)
         assert 'In1.Cu GND' in res['planes']
+
+        # 5b. Quiet nodes: on the rear, and wherever they pass through the board, the copper behind them on In2 is ground.
+        res['quiet_nets'] = quiet(b, name)
 
         # 6. Bypass capacitors: straight distance from capacitor pad to the chip's supply pin and to its ground via,
         # and the track between capacitor and pin.
@@ -321,9 +369,9 @@ def main(netlist, folder, report):
             rail = z.GetNetname()
             if rail in d.RAILS:
                 pins = {(chip, pin[rail]) for chip, pin in ((r, d.SUPPLY.get(parts[r][0], {})) for r in seen if seen[r] == name) if rail in pin}
-                reach = feeds(b, rail, z.GetFilledPolysList(z.GetFirstLayer()))
-                assert pins <= set(reach), (name, rail, pins - set(reach))
-                long += [(round(reach[q], 1), rail, '.'.join(q)) for q in pins]
+                fed = feeds(b, rail, z.GetFilledPolysList(z.GetFirstLayer()))
+                assert pins <= set(fed), (name, rail, pins - set(fed))
+                long += [(round(fed[q], 1), rail, '.'.join(q)) for q in pins]
         res['supply_feed_worst_mm'] = sorted(long, reverse=True)[:6]
         assert max(long)[0] <= d.FEED, sorted(long, reverse=True)[:12]
 
@@ -334,15 +382,20 @@ def main(netlist, folder, report):
                 wide[round(mm(t.GetWidth()), 2)] += mm(t.GetLength())
         res['supply_track_mm_by_width'] = {str(k): round(v, 1) for k, v in sorted(wide.items())}
 
-        # 7b. The entry carries the whole supply current: wide tracks, and never a single via between two layers.
+        # 7b. The entry carries the whole supply current: wide tracks from part to part, and never a single via between two layers.
+        # The thin track to a test pad carries none.
         for net in d.ENTRY_NETS:
             tracks = [t for t in b.GetTracks() if t.GetNetname() == net]
+            if not tracks:
+                continue
+            vias, pads, links = copper(b, net, d.WIDE_TRACK if net in d.WIDE_NETS else d.POWER_TRACK)
+            parts_ = [(r, n) for r, n, _ in pads if r not in d.TEST_PADS]
+            assert set(parts_) <= set(reach(links, parts_[:1])), (name, net, 'a part is on a thin track')
             holes = [pos(t) for t in tracks if t.Type() == p.PCB_VIA_T]
-            lone = [v for i, v in enumerate(holes) if not any(math.dist(v, w) < 1.3 for j, w in enumerate(holes) if j != i)]
+            lone = [pos(v) for i, v in enumerate(vias) if ('via', i) in links and not any(0 < math.dist(pos(v), w) < 1.3 for w in holes)]
             assert not lone, (name, net, 'single via at', lone)
-            if tracks:
-                res.setdefault('supply_entry', {})[net] = dict(vias=len(holes), track_mm=round(sum(mm(t.GetLength()) for t in tracks if t.Type() != p.PCB_VIA_T), 1),
-                                                              narrowest_mm=min(mm(t.GetWidth()) for t in tracks if t.Type() != p.PCB_VIA_T))
+            res.setdefault('supply_entry', {})[net] = dict(vias=len(holes), wide_track_mm=round(sum(mm(t.GetLength()) for t in tracks if t.Type() != p.PCB_VIA_T and mm(t.GetWidth()) >= d.POWER_TRACK), 1),
+                                                          thin_track_mm=round(sum(mm(t.GetLength()) for t in tracks if t.Type() != p.PCB_VIA_T and mm(t.GetWidth()) < d.POWER_TRACK), 1))
 
         # 8. Copper length of the op-amp summing nodes and VCA inputs, the nodes that pick up noise.
         length = collections.Counter()

@@ -1,4 +1,4 @@
-"""KiCad Python: print the reference of every larger part beside it, on free silkscreen.
+"""KiCad Python: print the reference of every larger part beside it, on free silkscreen, and the net name beside every test pad.
 
 Each reference may stand anywhere near its part, upright or turned a quarter to the left. It keeps clear of pads, parts,
 other printing, the screws and the board edge. Together they take the places that leave each one closest to its own part.
@@ -14,13 +14,14 @@ SIZES = (1.0, .8)                                    # letter height in mm, the 
 STROKE = .15                                         # JLCPCB prints no thinner line
 TO_PAD, TO_BODY, TO_PRINT, TO_EDGE = .15, .1, .15, .4
 FAR = 4.0                                            # mm, the farthest a reference may stand from its part
+BESIDE, LINES = 1.3, (-.45, .75)                     # mm from the middle of a test pad to its text, and up or down to the two lines
 SILK, FAB = {'F': p.F_SilkS, 'B': p.B_SilkS}, {'F': p.F_Fab, 'B': p.B_Fab}
 COPPER = {'F': p.F_Cu, 'B': p.B_Cu}
 
 
 def printed(ref):
     """Everything but the small passives, which are only on the placement drawings."""
-    return ref.startswith(('U', 'J', 'D', 'Q', 'SW', 'RV', 'TP')) or ref in d.ELECTROLYTICS
+    return ref.startswith(('U', 'J', 'D', 'Q', 'SW', 'RV')) or ref in d.ELECTROLYTICS
 
 
 def side_of(f):
@@ -76,8 +77,10 @@ def obstacles(b, side):
         for q in f.Pads():
             if q.IsOnLayer(COPPER[side]) or q.HasHole():
                 out.append(rect(q.GetBoundingBox(), TO_PAD))
-        if side_of(f) == side and not f.GetReference().startswith('HOLE') and not f.GetReference().startswith('TP'):
+        if side_of(f) == side and not f.GetReference().startswith('HOLE') and f.GetReference() not in d.TEST_PADS:
             out.append(tuple(v + s * TO_BODY for v, s in zip(body(f), (-1, -1, 1, 1))))
+        if side_of(f) == side and f.GetReference() in d.TEST_PADS:
+            out += [rect(t.GetBoundingBox(), TO_PRINT) for t in (f.Reference(), f.Value())]
         for g in f.GraphicalItems():
             if g.GetLayer() == SILK[side]:
                 if g.GetClass() == 'PCB_SHAPE' and g.GetShape() == p.SHAPE_T_SEGMENT:
@@ -162,8 +165,35 @@ def settle(places, seed=1, rounds=40000):
     return best
 
 
+def write(t, side, size, angle, x, y, to=0):
+    """Print a field with the middle of its letters at x, y. With to = -1 or 1 the letters begin at x and run towards smaller or larger x."""
+    t.SetLayer(SILK[side])
+    t.SetVisible(True)
+    t.SetKeepUpright(False)
+    t.SetTextSize(p.VECTOR2I(round(size * 1e6), round(size * 1e6)))
+    t.SetTextThickness(round(STROKE * 1e6))
+    t.SetHorizJustify(p.GR_TEXT_H_ALIGN_CENTER)
+    t.SetVertJustify(p.GR_TEXT_V_ALIGN_CENTER)
+    t.SetMirrored(side == 'B')
+    t.SetTextAngleDegrees(angle)
+    at = p.VECTOR2I(round((x + d.OFFSET[0]) * 1e6), round((y + d.OFFSET[1]) * 1e6))
+    t.SetPosition(at)
+    box, q = t.GetEffectiveTextShape().BBox(), t.GetPosition()   # letters do not sit exactly on their anchor
+    t.SetPosition(p.VECTOR2I(q.x + at.x - (box.GetRight(), box.Centre().x, box.GetLeft())[to + 1], q.y + at.y - box.Centre().y))
+
+
+def test_pads(b):
+    """The net name of every test pad beside it, and its reference below in smaller letters. All read in one direction."""
+    for f in b.GetFootprints():
+        if f.GetReference() in d.TEST_PADS:
+            x, y, to = d.TEST_PADS[f.GetReference()]
+            for t, size, down in zip((f.Value(), f.Reference()), SIZES, LINES):
+                write(t, side_of(f), size, 0, x + to * BESIDE, y + down, to)
+
+
 def place(b):
     """Put every reference on the silkscreen. Returns the refs that found no room."""
+    test_pads(b)
     lost, report = [], []
     for side in 'FB':
         parts = {f.GetReference(): f for f in b.GetFootprints() if side_of(f) == side and printed(f.GetReference())}
@@ -185,19 +215,6 @@ def place(b):
             if hit:
                 lost.append(r)
         for r, (_, x, y, angle, size, box) in chosen.items():
-            t = parts[r].Reference()
-            t.SetLayer(SILK[side])
-            t.SetVisible(True)
-            t.SetKeepUpright(False)
-            t.SetTextSize(p.VECTOR2I(round(size * 1e6), round(size * 1e6)))
-            t.SetTextThickness(round(STROKE * 1e6))
-            t.SetHorizJustify(p.GR_TEXT_H_ALIGN_CENTER)
-            t.SetVertJustify(p.GR_TEXT_V_ALIGN_CENTER)
-            t.SetMirrored(side == 'B')
-            t.SetTextAngleDegrees(angle)
-            t.SetPosition(p.VECTOR2I(round((x + d.OFFSET[0]) * 1e6), round((y + d.OFFSET[1]) * 1e6)))
-            c = t.GetEffectiveTextShape().BBox().Centre()        # letters do not sit exactly on their anchor
-            q = t.GetPosition()
-            t.SetPosition(p.VECTOR2I(q.x + round((x + d.OFFSET[0]) * 1e6) - c.x, q.y + round((y + d.OFFSET[1]) * 1e6) - c.y))
+            write(parts[r].Reference(), side, size, angle, x, y)
             report.append((round(apart(box, bodies[r]), 2), r, size, angle))
     return sorted(set(lost)), sorted(report, reverse=True)

@@ -73,17 +73,20 @@ def split(ref):
     return kind, int(copy), number
 
 
-# Bare pads for a probe, all on the front copper. place.py finds their places together with the parts.
-TEST_PADS = tuple(f'TP{i}' for i in range(1, len(values.TEST_POINTS) + 1))
-TEST_PADS_CONTROL = ('TP9', 'TP10')       # the headphone outputs never leave the control board
-# Each stands close to this pin. The others stand close to the op-amp that drives their net.
-TEST_PAD_AT = {'TP1': ('C714', '1'), 'TP2': ('C717', '1'), 'TP3': ('U712', '3'), 'TP4': ('C721', '2'), 'TP5': ('Q703', '3'), 'TP6': ('Q704', '3'),
-               'TP9': ('R747', '2'), 'TP10': ('R750', '2')}
+# Bare pads for a probe, on the rear of the main board, where they can be reached while the module runs on the bench.
+# x, y, and on which side of the pad its name is printed: -1 towards smaller x. Each stands where its net passes and few tracks do.
+# The ground pad is between +12 V and +5 V, so that a slipping probe cannot join those two.
+TEST_PADS = {'TP1': (29.5, 113.5, -1), 'TP4': (33.5, 113.5, 1), 'TP3': (39.5, 113.5, 1), 'TP2': (27.0, 84.5, 1),
+             'TP5': (39.5, 78.5, 1), 'TP6': (32.0, 52.4, -1), 'TP7': (31.6, 103.5, -1), 'TP8': (31.6, 106.3, -1),
+             **{f'TP{11 + 2 * i + j}': (x, round(y + 2.8 * j, 1), to) for i, (x, y, to) in enumerate(
+                 ((13.3, 39.5, 1), (13.3, 12.4, 1), (13.3, 74.0, 1), (20.5, 53.0, -1), (39.5, 105.6, 1), (39.5, 98.0, 1))) for j in range(2)}}
+TEST_PAD, TEST_PAD_CLEAR = 1.5, 1.0       # mm across, and to any other bare copper, so that a probe touches only one net
+CABLE = (24.0, 53.3, 49.88, 74.9)         # the ribbon cable leaves the power header to either side. No test pad here
 
 
 def board_of(ref):
     if ref in TEST_PADS:
-        return 'control' if ref in TEST_PADS_CONTROL else 'main'
+        return 'main'
     kind, copy, number = split(ref)
     if copy == 7:
         return 'control' if ref in SHARED_CONTROL else 'main'
@@ -111,7 +114,9 @@ for _i in '123456':
 SUPPLY_CAPS = ('C713', 'C714', 'C716', 'C717', 'C718', 'C719', 'C720', 'C721')
 
 # Loops outside the chips that must stay short: (part, pad) lists with a weight.
-CLOSE = [([('FB701', '2'), ('C712', '1'), ('C713', '1'), ('C714', '1')], 1.5),
+CLOSE = [([('J708', '1'), ('Q704', '3')], 14), ([('Q704', '2'), ('FB702', '1')], 6),      # unprotected -12 V stays beside the power header
+         ([('FB702', '2'), ('C715', '2')], 4), ([('J708', '10'), ('Q703', '3')], 8), ([('Q703', '2'), ('FB701', '1')], 5),
+         ([('FB701', '2'), ('C712', '1'), ('C713', '1'), ('C714', '1')], 1.5),
          ([('FB702', '2'), ('C715', '2'), ('C716', '1'), ('C717', '1')], 1.5),
          ([('U712', '1'), ('C719', '1')], 5), ([('U712', '1'), ('C718', '1')], 3),
          ([('U712', '3'), ('C720', '1')], 5), ([('U712', '3'), ('C721', '1')], 3),
@@ -119,7 +124,7 @@ CLOSE = [([('FB701', '2'), ('C712', '1'), ('C713', '1'), ('C714', '1')], 1.5),
 
 
 # The router's random start. Others were tried: this one gave the least crosstalk.
-ROUTER_SEED = {'control': 1, 'main': 2}
+ROUTER_SEED = {'control': 1, 'main': 11}
 
 
 def stack_y(pin):
@@ -154,13 +159,25 @@ def fixed():
         out[ref] = (cx + 1.27, top, 0, 'B')
     for ref, y in CHIPS_CONTROL.items():
         out[ref] = (11.66, y, 0, 'B')
+    out.update({ref: (x, y, 0, 'B') for ref, (x, y, _) in TEST_PADS.items()})
     return out
 
 
-# Supply regions of the main board on In2, as x ranges. The control board has one +5C plane there.
-# The audio chips stand on the left, so +12 V lies under them. FEED is the longest copper from a chip pin to its plane.
-STRIPES = {'+12A': (0.6, 16.8), '-12A': (16.8, 24.0), '+5C': (24.0, 49.88)}
-FEED = 25.0
+# Copper on In2, as (left, top, right, bottom). Ground fills whatever the supplies leave.
+# The VCAs stand on the rear, so the plane under them is what their inputs and outputs couple to: that has to be ground.
+# The same goes for the volume pot, its wipers and the stack pins of the headphone feed.
+# FEED is the longest copper from a chip pin to its plane.
+_L, _T, _R, _B = OUTLINE
+VCA_BAND = (9.5, STACK_X['J710'])            # on the right as far as the stack row, whose holes break up a plane anyway
+VCA_PINS = (12.1, 20.0)                    # keeps the VCAs clear of both edges
+SUPPLY_IN2 = {'control': {'+5C': [OUTLINE]},
+              'main': {'+12A': [(_L, _T, VCA_BAND[0], _B), (VCA_BAND[0], 110.0, 36.5, _B)],       # with the regulator at the bottom
+                       '-12A': [(VCA_BAND[1], _T, 27.5, 95.0), (27.5, 58.5, 40.5, 68.5)],         # with an arm to the power entry
+                       '+5C': [(27.5, _T, _R, 58.5), (40.5, 58.5, _R, 68.5), (27.5, 68.5, _R, 110.0),
+                               (VCA_BAND[1], 106.5, 27.5, 110.0), (36.5, 110.0, _R, _B)]}}
+GROUND_IN2 = {'control': [(21.5, 95.5, 26.1, 106.6), (31.6, 107.8, _R, _B)], 'main': []}
+QUIET_GAP, QUIET_KEEP = 1.0, .7            # mm of ground on In2 past a quiet track or via on the rear, and the least at a chip pad
+FEED = 30.0
 BYPASS_REACH, BYPASS_GROUND = 2.2, 2.0     # mm, bypass capacitor to the chip's supply pin and to its own ground via
 BYPASS_RUN = 3.0                           # mm of track between them
 
@@ -181,3 +198,43 @@ RESERVED['main'] += [(10.8, y - .7, 12.1, y + .7) for y in (15.0, 36.0, 104.0)]
 
 # Virtual grounds that collect six channels each. Every millimetre picks up noise.
 BUS_NODES = tuple(f'Net-(U708{s}-−)' for s in 'ABCD')
+
+
+# Nodes that must not pick anything up: op-amp and VCA inputs that sum currents, and the feed and the wipers of the headphone volume pot.
+# They run on the front, over the ground plane, or on the rear where In2 is ground too.
+QUIET = re.compile(r'Net-\((U70[146][A-D]-IN|U[1-6]01[A-D]-−|U708[A-D]-−|U708[BD]-\+|RV701[AB]-W)\)|HPT_[LR]')
+
+
+def tone(name):
+    """2: a quiet node, which must not pick anything up. 1: a net that could be heard there. 0: neither."""
+    if name == 'GND' or re.match(r'(/.*/)?(KNOB|LVL|VC\d|V_|LIVE|MONO|OK_|TRIP)', name):
+        return 0
+    return 2 if QUIET.fullmatch(name) else 1
+
+
+def loudness(name):
+    return 2 if name.startswith(('+12', '-12', 'RAW')) else 1
+
+
+def quietness(name):
+    """How little a quiet node may pick up. The inputs of the VCAs come first."""
+    return 25 if name.endswith('-IN)') else 4 if name.startswith(('HPT', 'Net-(RV701')) else 8 if name.startswith('Net-(U708') else 10
+
+
+def cut(box, hole):
+    """What is left of a rectangle without another one, as rectangles that do not overlap."""
+    x, y, X, Y = box
+    u, v, U, V = max(x, hole[0]), max(y, hole[1]), min(X, hole[2]), min(Y, hole[3])
+    if u >= U or v >= V:
+        return [box]
+    return [q for q in ((x, y, X, v), (x, V, X, Y), (x, v, u, V), (U, v, X, V)) if q[0] < q[2] and q[1] < q[3]]
+
+
+def supply_in2(board):
+    """net -> rectangles of its copper on In2."""
+    out = {}
+    for name, boxes in SUPPLY_IN2[board].items():
+        for hole in GROUND_IN2[board]:
+            boxes = [q for box in boxes for q in cut(box, hole)]
+        out[name] = boxes
+    return out

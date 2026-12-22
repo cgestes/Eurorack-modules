@@ -277,7 +277,7 @@ class Page:
 
 PANEL_LIB=Path(__file__).resolve().parents[2]/'hardware/Panel.pretty'
 PANEL_PARTS={
- 'B-MIX':('Stack_1x36_pins','Stack_1x36_socket','DW9','PJ366ST','PJ301M12','Alpha_T18_single','Alpha_T18_dual','Tayda_RV9312NO_T18','TestPad_1.5mm','TestPad_1.0mm'),
+ 'B-MIX':('Stack_1x36_pins','Stack_1x36_socket','DW9','PJ366ST','PJ301M12','Alpha_T18_single','Alpha_T18_dual','Tayda_RV9312NO_T18','TestPad_1.5mm'),
  'B-SEND':('PJ301M12','Alpha_T18_dual'),
  'B-CV':('PJ301M12','Alpha_T18_single','Tayda_RV9312NO_T18'),
 }

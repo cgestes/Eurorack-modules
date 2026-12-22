@@ -411,15 +411,14 @@ def stack(b):
  p.txt(16,201,'Spare pins are grounded, so each audio signal has a ground beside it. Fit both rows before soldering, so that they line up.',.95)
 
 def test_points(b):
- p=Page(b,'Test_points','Test points    /    Bare pads for a probe','Pads only: no part, no solder paste, not in the parts list. The value is the name of the net.')
- names=v.TEST_POINTS
- for k,(title,first,last) in enumerate([('Supplies',0,6),('Buses and headphones',6,10),('Gain control voltages, channels 1 to 6',10,22)]):
+ p=Page(b,'Test_points','Test points    /    Bare pads for a probe','Pads only, on the rear of the main board: no part, no solder paste, not in the parts list. The value is the name of the net.')
+ pads=list(v.TEST_POINTS.items())
+ for k,(title,first,last) in enumerate([('Supplies',0,6),('Main bus',6,8),('Gain control voltages, channels 1 to 6',8,20)]):
   x=30+100*k;p.heading(x-14,34,f'{k+1:02d}     {title}')
-  for j,net in enumerate(names[first:last]):
-   y=44+10*j;p.left(x-4,y,'@'+net)
-   p.obj('TestPoint',x,y,net,ref=f'TP{first+j+1}',fp='MixerLocal:TestPad_1.0mm' if net in v.SMALL_TEST_POINTS else None)
+  for j,(ref,net) in enumerate(pads[first:last]):
+   y=44+10*j;p.left(x-4,y,'@'+net);p.obj('TestPoint',x,y,net,ref=ref)
  note(p,16,176,'Use','RAW_P and RAW_N are ahead of the polarity MOSFETs. BUS is the main bus after the second op-amp.',
-  'VC is the SSI2164 gain control voltage: 0 V is unity gain, 33 mV per dB of attenuation. PH is behind the 22 ohm resistors.')
+  'VC is the SSI2164 gain control voltage: 0 V is unity gain, 33 mV per dB of attenuation. There is no TP9 or TP10: probe the headphone outputs at their jack.')
 
 INFO='Open a child sheet in KiCad. Channels, banks and sends are shared sheets: edit one copy and all copies change.'
 
