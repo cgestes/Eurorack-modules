@@ -22,6 +22,8 @@ Stack_1x36_pins and Stack_1x36_socket are the KiCad 2.54 mm header and socket wi
 
 The drawings dimension the **outside edges** of two equal slots. Subtract one full slot length to get centre spacing. Numbers below are nominal millimetres. Confirm tab shape, plating allowance and the fabricator's finished slot tolerances on a sample.
 
+JLCPCB wants a plated slot [at least twice as long as it is wide](https://jlcpcb.com/capabilities/pcb-capabilities). The slots in the drawings are shorter. Panel.pretty therefore keeps their width and centres and makes them longer: 2.30 × 1.10 mm for the Alpha pots, 2.50 × 1.20 mm for the Tayda pot and 2.10 × 1.00 mm for the jacks.
+
 | Drawing | Outside span | Slot length × width | Centre spacing | Offset from shaft |
 |---|---:|---:|---:|---:|
 | [Alpha single, p. 2](https://www.thonk.co.uk/wp-content/uploads/2017/12/Alpha-9mm-Vertical-T18-RD901F-40-15K-B50K-0057.pdf#page=2) | 11.40 | 1.80 × 1.10 | 9.60 | ±4.80 |

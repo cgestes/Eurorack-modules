@@ -6,24 +6,26 @@
  },
  "panel_sites": 36,
  "control": {
-  "sha256": "2a0dec759b7de9cdd28634a9423abf7f10b5efc799e782b43f6448517e0098c6",
+  "sha256": "a7c4488e8518094c62ea129aee7d65f0bd61cabdad68126b7852a2be4db4759f",
   "size_mm": [
    49.28,
    110.0
   ],
-  "vias": 409,
-  "via_hole_to_pad_mm": 0.169,
-  "via_hole_to_pin_hole_mm": 0.482,
+  "vias": 418,
+  "via_hole_to_pad_mm": 0.1691,
+  "plated_slots": 59,
+  "slot_length_to_width": 2.09,
+  "via_hole_to_pin_hole_mm": 0.514,
   "via_hole_to_via_hole_mm": 0.371,
   "smd_body_to_edge_mm": 2.88,
   "smd_pad_to_edge_mm": 2.87,
   "planes": {
    "In1.Cu GND": {
-    "copper_mm2": 4399,
+    "copper_mm2": 4380,
     "stubs_mm2": []
    },
    "In2.Cu +5C": {
-    "copper_mm2": 4205,
+    "copper_mm2": 4184,
     "stubs_mm2": []
    }
   },
@@ -144,8 +146,8 @@
    ]
   ],
   "supply_track_mm_by_width": {
-   "0.3": 16.9,
-   "0.5": 61.3
+   "0.3": 16.8,
+   "0.5": 58.5
   },
   "summing_nodes": {
    "count": 4,
@@ -168,7 +170,7 @@
     ]
    ]
   },
-  "track_mm": 1709
+  "track_mm": 1711
  },
  "main": {
   "sha256": "5286cbdfdc91391a99a5300fd0dc87a0d5a2105f0efa2e183b5d2be8da207090",

@@ -20,12 +20,13 @@ Two 4-layer boards, 49.28 × 110 mm each, plug together behind the panel. Each b
 
 | Board | Carries | Machine side | Track | Vias |
 |---|---|---|---:|---:|
-| [Control](B-MIX/B-MIX-control.kicad_pcb), behind the panel | Panel parts, input filters, switch logic, meters, headphone amplifier | Rear | 1.7 m | 409 |
+| [Control](B-MIX/B-MIX-control.kicad_pcb), behind the panel | Panel parts, input filters, switch logic, meters, headphone amplifier | Rear | 1.7 m | 418 |
 | [Main](B-MIX/B-MIX-main.kicad_pcb), at the rear | Audio path, VCAs, gain control, main bus, power, cable headers | Front | 4.3 m | 803 |
 
 - **Layers:** signals on the outer two, solid ground on In1. In2 is +5 V on the control board, and +12, −12 and +5 V side by side on the main board, seen from the front. No signal runs on an inner layer.
 - **Rules:** 0.2 mm tracks, 0.15 mm clearance, 0.5/0.3 mm vias, no via in a solder pad. Supplies use 0.5 mm, with 0.3 mm at chip pins. Surface-mount bodies stay 2.5 mm from the board edge.
 - **Supply feeds:** chips take their supply from the planes. On the main board the longest runs from a plane to a chip pin are 19 mm (+5 V, U202), 14 mm (+12 V, U708) and 10 mm (−12 V, U501). The ferrites FB701 and FB702 reach the ±12 V planes through 12 and 6 mm of 0.5 mm track, about 12 and 6 mΩ. Ahead of the ferrites, the raw −12 V track from the power header is 55 mm long and the +12 V one 14 mm.
+- **Slots:** the 59 plated slots of the jacks and pots are at least twice as long as wide, as JLCPCB [asks](https://jlcpcb.com/capabilities/pcb-capabilities): 2.10 × 1.00 mm for the jacks and 2.30 × 1.10 mm for the pots. The part drawings show shorter slots, with the same width and centres.
 - **Stack:** two rows of 36 pins at 2.54 mm carry 40 nets, with a ground beside each input. Nominal gap 11 mm (8.5 mm socket, 2.5 mm header).
 - **Spacers:** two M2.5 holes at x = 29.0 mm, y = 25.9 and 89.9 mm, go through both boards. Fit an 11 mm spacer in each, up to 5 mm across the flats, and fit the screws on the control board before the panel. The holes are not in the schematic.
 - **Bypassing:** every 100 nF is within 2.2 mm of the supply pin it serves, with at most 3 mm of track between them and its own ground via within 2 mm. The six of the SSI2164 sit on the other side of the board, under the chip.
@@ -55,7 +56,7 @@ The files are for JLCPCB. Both boards sit in [one panel](B-MIX/B-MIX-panel.kicad
 
 The green LEDs must be the 2 V yellow-green kind. A 3 V emerald green would not light fully from +5 V.
 
-Solder the LEDs and the three SSI2164 first, then the panel parts, cable headers and stack rows. 47 joints on the control board and 40 on the main board are 0.6 to 1 mm from a 0402 part, so use a fine tip.
+Solder the LEDs and the three SSI2164 first, then the panel parts, cable headers and stack rows. 47 joints on the control board and 40 on the main board are 0.55 to 1 mm from a 0402 part, so use a fine tip.
 
 `tools/board/export.py` writes these files. It stops if a board or the schematic has changed since the last check.
 
@@ -63,7 +64,6 @@ Solder the LEDs and the three SSI2164 first, then the panel parts, cable headers
 
 - Look at the rotation of every chip, diode, transistor and electrolytic in JLCPCB's placement preview. The angles were computed from its footprints, not tested on an order.
 - State two different designs in the order. JLCPCB's Economic assembly [accepts panels with mouse bites](https://jlcpcb.com/capabilities/pcb-assembly-capabilities) up to 250 × 250 mm, and its [price list](https://jlcpcb.com/help/article/pcb-assembly-price) adds $8.18 for the second design. The bare-board surcharge for two designs is not published, so read it in the quote.
-- Ask JLCPCB to accept the 59 plated slots of the jacks and pots. They are 1.6 to 1.95 times as long as wide, and its [guide](https://jlcpcb.com/help/article/instructions-for-ordering) asks for 2 times.
 - Check the stock of Q704 (SI2304DDS, 73 pieces on 22 December 2026) and U710 (LM2903BIDGKR, 210 pieces). For U710, C3659284 and C5665044 are the same chip in the same package. Q704 has no checked alternate.
 - Look through the main-board layout by eye, mainly the VCA inputs and the bus. The longest summing node is 15 mm (U401D), and the longest VCA input is 18 mm (U706B).
 - Dry-fit the stack, the spacers, the panel parts and the cables.

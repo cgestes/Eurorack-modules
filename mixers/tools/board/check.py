@@ -168,6 +168,11 @@ def main(netlist, folder, report):
         near = min((mm(q.GetEffectiveHoleShape().GetClearance(p.SHAPE_CIRCLE(p.VECTOR2I(round((c[0] + d.OFFSET[0]) * 1e6), round((c[1] + d.OFFSET[1]) * 1e6)), 0))) - size / 2, r)
                    for q, r in pins for c, size, _ in drills)
         assert near[0] >= .449, (name, 'a via hole is too close to a pin hole', near)
+        slots = [(max(s) / min(s), f.GetReference(), q.GetNumber()) for f in b.GetFootprints() for q in f.Pads()
+                 if q.GetAttribute() == p.PAD_ATTRIB_PTH for s in [(q.GetDrillSize().x, q.GetDrillSize().y)] if s[0] != s[1]]
+        if slots:                                            # JLCPCB: a plated slot is at least twice as long as wide
+            res['plated_slots'], res['slot_length_to_width'] = len(slots), round(min(slots)[0], 2)
+            assert min(slots)[0] >= 2, (name, 'a plated slot is too short', sorted(slots)[:4])
         drills.sort()
         res['via_hole_to_pin_hole_mm'] = round(near[0], 3)
         res['via_hole_to_via_hole_mm'] = round(min(math.dist(a[0], c[0]) - (a[1] + c[1]) / 2 for i, a in enumerate(drills) for c in drills[i + 1:i + 60]), 3)
