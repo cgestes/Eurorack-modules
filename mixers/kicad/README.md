@@ -4,7 +4,7 @@
 
 Pair only P5 Face with P5 Engine. The [connector assignments](../boards/B-MIX-P5/Core/Stack.csv) changed after P4. The shared 13-page schematic below supplies the circuit for P5. The [P5 project](../boards/B-MIX-P5/B-MIX/B-MIX.kicad_pro) adds the 14th sheet for the two mating rows. On P5, use the [20 Engine rear pads](../boards/B-MIX-P5/Test-points.svg) and J703 tip and ring for the two headphone checks.
 
-**[B:MIX P4 R3](../boards/B-MIX-P4/README.md) implements A2.10.** The [panel map](../boards/B-MIX/Panel-map-P1.csv) still matches A2.9. B:SEND and B:CV remain unrouted. Nothing has been built or measured yet. See [hardware preparation](../PREPARATION.md) and the [1:1 fit study](Checks/fit.svg).
+**[B:MIX P4 R3](../boards/B-MIX-P4/README.md) implements A2.10.** The [panel map](../boards/B-MIX/Panel-map-P1.csv) still matches A2.9. [B:SEND P1](../boards/B-SEND/README.md) and [B:CV P1](../boards/B-CV/README.md) each use one four-layer Economic panel and two stacked boards. Nothing has been built or measured yet. See [hardware preparation](../PREPARATION.md) and the [1:1 fit study](Checks/fit.svg).
 
 [All 33 sheets](B-MIX-A2-schematics.pdf) · [Test results](Checks/results.txt) · [Panel references](Panel-map.csv) · [Header pinout](Connector-pinout.csv) · [Parts review](Parts-review.csv)
 

@@ -8,6 +8,7 @@ RAIL, GAP, TAB = 5, 2, 4.6
 LEFT = {"Face": 7, "Engine": 58.73}
 SIZE = (115.46, H)
 FIDS = [(2.5, 12), (112.96, 17), (2.5, 98)]
+TOOLING = 1.152
 HOLES = [(2.5, 5), (112.96, 5), (112.96, 105)]
 # First stock P4 right edge reversed, then the common break, then Engine right.
 STATIONS = [(16.75, 48.75, 80.75), (9.75, 42, 88.75), (7, 49, 104.75)]
@@ -42,10 +43,12 @@ def process_footprint(dest):
     body = """(attr board_only exclude_from_pos_files exclude_from_bom)
     (fp_text reference "MH1" (at -9 24)(layer "F.SilkS") hide (effects (font (size 1 1)(thickness 0.15))))
     (fp_text value "Tooling" (at -9 26)(layer "F.Fab") hide (effects (font (size 1 1)(thickness 0.15))))"""
+    # Reserve the optical area around each fiducial on the removable rails.
     for x, y in FIDS:
+        body += f'\n(fp_circle (center {x:.5f} {y})(end {x+1.05:.5f} {y})(stroke(width 0.05)(type default))(fill none)(layer "F.CrtYd"))'
         for side in "F":
             body += f'\n(pad "" smd circle (at {x:.5f} {y})(size 1 1)(layers "{side}.Cu" "{side}.Mask")(solder_mask_margin 0.5))'
-    for sites, d, mask in [(HOLES, 1.152, 0.148), (bites(), 0.6, 0)]:
+    for sites, d, mask in [(HOLES, TOOLING, 0.148), (bites(), 0.6, 0)]:
         for x, y in sites:
             body += f'\n(pad "" np_thru_hole circle (at {x:.5f} {y:.5f})(size {d} {d})(drill {d})(layers "*.Cu" "*.Mask")(solder_mask_margin {mask}))'
     (lib / (fn + ".kicad_mod")).write_text(

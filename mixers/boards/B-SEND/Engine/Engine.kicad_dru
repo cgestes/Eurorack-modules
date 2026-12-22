@@ -1,0 +1,12 @@
+(version 1)
+# Written by scripts/via_rules.py; required by scripts/artifacts.py.
+(rule "no_via_in_smd_pad"
+  (condition "A.Type == 'Via' && B.Type == 'Pad' && B.Pad_Type == 'SMD'")
+  (constraint physical_hole_clearance (min 0.15mm)))
+
+(rule "Plated drill to foreign copper"
+ (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+ (constraint hole_clearance (min 0.28mm)))
+(rule "Plated through-hole annular ring"
+ (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+ (constraint annular_width (min 0.15mm)))

@@ -27,6 +27,9 @@ def xy(q):
     return [round(q.x / 1e6 - 100, 6), round(q.y / 1e6 - 40, 6)]
 
 
+REQUIRE_COURTYARDS = False
+
+
 def configure(name):
     folder = OUT / name
     folder.mkdir(exist_ok=True)
@@ -52,6 +55,8 @@ def configure(name):
     for k in ds["rule_severities"]:
         if ds["rule_severities"][k] == "warning":
             ds["rule_severities"][k] = "error"
+    if REQUIRE_COURTYARDS:
+        ds["rule_severities"]["missing_courtyard"] = "error"
     assert ds["drc_exclusions"] == []
     file.with_suffix(".kicad_pro").write_text(json.dumps(template, indent=2) + "\n")
     rules = (P4 / "Engine/Engine.kicad_dru").read_text()

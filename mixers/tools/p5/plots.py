@@ -4,7 +4,7 @@ import re
 import zipfile
 import csv
 from collections import Counter, defaultdict
-from panel import FIDS, HOLES, LEFT, SIZE, SHEET, H, W, bites
+from panel import TOOLING, FIDS, HOLES, LEFT, SIZE, SHEET, H, W, bites
 from boards5 import OUT, p
 from order import run, stencil, units
 from check_economic import check_slots
@@ -14,9 +14,9 @@ def site(x, y):
     return round(x * 1e6), round((H - y) * 1e6)
 
 
-def gerbers(plots, parts, panel):
+def gerbers(plots, parts, panel, probe_count=20):
     probes = list(csv.DictReader((OUT / "Core/Test-points.csv").read_text().splitlines()))
-    assert len(probes) == 20
+    assert len(probes) == probe_count
     for ext in ("gtl", "gbl", "gts", "gbs"):
         data = next(plots.glob("*." + ext)).read_text()
         assert "%FSLAX46Y46*%" in data
@@ -65,7 +65,7 @@ def gerbers(plots, parts, panel):
     assert {min(coords), max(coords)} == {(0, 0), site(SIZE[0], 0)}
 
 
-def drills(plots, manual):
+def drills(plots, manual, slots=59):
     # The original jack and dual-pot offsets all lie on the centreline.
     # Reverse X for the left panel half before evaluating G85 centres and cutter travel.
     drill = next(plots.glob("*-PTH.drl")).read_text()
@@ -78,7 +78,7 @@ def drills(plots, manual):
         for r in manual
         if r["Board"] == "Face"
     ]
-    check_slots(drill, "Face", transformed)
+    check_slots(drill, "Face", transformed, slots)
     raw = next(plots.glob("*-NPTH.drl")).read_text()
     tools = {t: float(d) for t, d in re.findall(r"^(T\d+)C([\d.]+)$", raw, re.M)}
     actual = defaultdict(set)
@@ -88,19 +88,19 @@ def drills(plots, manual):
         m = re.fullmatch(r"X([.\d]+)Y([.\d]+)", line)
         if m:
             actual[tool].add(tuple(round(float(i) * 1e6) for i in m.groups()))
-    assert actual[1.152] == {site(*q) for q in HOLES}
+    assert actual[TOOLING] == {site(*q) for q in HOLES}
     assert actual[0.6] == {site(*q) for q in bites()}
     assert 2.2 not in actual
     return dict(
         plated=len(re.findall(r"^X", drill, re.M)),
         unplated=len(re.findall(r"^X", raw, re.M)),
-        slots=59,
+        slots=slots,
         tooling=3,
         mouse_bites=60,
     )
 
 
-def plot(work, auto, manual, stats):
+def plot(work, auto, manual, stats, product="B-MIX-P5", probes=20, slots=59, flashes=1296):
     folder = OUT / "Order"
     file = OUT / "Panel/Panel.kicad_pcb"
     plots = work / "Gerbers"
@@ -128,17 +128,17 @@ def plot(work, auto, manual, stats):
         str(plots) + "/",
         file,
     )
-    gerbers(plots, auto, p.LoadBoard(str(file)))
-    stats["drills"] = drills(plots, manual)
+    gerbers(plots, auto, p.LoadBoard(str(file)), probes)
+    stats["drills"] = drills(plots, manual, slots)
     assert stencil(work, "Panel", file, plots, auto) == ".gtp"
     stats["paste_flashes"] = sum(len(r["paste"]) for r in auto)
-    assert stats["paste_flashes"] == 1296
+    assert stats["paste_flashes"] == flashes
     files = sorted(f for f in plots.iterdir() if f.suffix != ".gbrjob")
     assert Counter(f.suffix for f in files) == Counter(
         ".gtl .g1 .g2 .gbl .gts .gbs .gto .gbo .gm1 .gtp .drl .drl".split()
     )
     assert all(f.stat().st_size > 100 for f in files)
-    target = folder / "B-MIX-P5-Gerbers.zip"
+    target = folder / f"{product}-Gerbers.zip"
     with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as z:
         for f in files:
             z.write(f, f.name)

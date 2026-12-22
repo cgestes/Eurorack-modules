@@ -1,0 +1,114 @@
+{
+  "assembly": {
+    "angle_corrections": [
+      "D401",
+      "D402",
+      "D501",
+      "D502",
+      "D601",
+      "D602",
+      "U401",
+      "U501",
+      "U601",
+      "Q401",
+      "Q501",
+      "Q601",
+      "Q701",
+      "Q702",
+      "U101",
+      "U201",
+      "U301",
+      "U701",
+      "U702",
+      "U703",
+      "U704"
+    ],
+    "joints": 596,
+    "placements": 238,
+    "unique_parts": 28,
+    "worst_pad_fit_mm": {
+      "C110543": 0.0185,
+      "C141561": 0.0833,
+      "C194653": 0.0833,
+      "C20526": 0.0833,
+      "C2057264": 0.0825,
+      "C388176": 0.144,
+      "C5605": 0.144,
+      "C58069": 0.4335,
+      "C727384": 0.0833,
+      "C970677": 0.13
+    }
+  },
+  "checks": {
+    "Engine": {
+      "bypass_pairs": 12,
+      "ground_vias": 376,
+      "hole_to_smd_mm": 0.295,
+      "layers": 4,
+      "manual": 7,
+      "max_bypass_return_mm": 0.801,
+      "max_return_mm": 2.8,
+      "parts": 134,
+      "pins": 478,
+      "placed": 115,
+      "schematic_parity": 0,
+      "sha256": "f45cc4ff64b00aa2bd0fd8719a757850792bade0c5c67ef5632404a0b3eb4f7f",
+      "track_mm": 2687.061,
+      "unconnected_items": 0,
+      "vias": 444,
+      "violations": 0
+    },
+    "Face": {
+      "bypass_pairs": 6,
+      "ground_vias": 347,
+      "hole_to_smd_mm": 0.2849,
+      "layers": 4,
+      "manual": 32,
+      "max_bypass_return_mm": 0.771,
+      "max_return_mm": 2.9,
+      "parts": 155,
+      "pins": 498,
+      "placed": 123,
+      "schematic_parity": 0,
+      "sha256": "85b328c3f633474352f1b1173a55b879c3b55c8d8e2e3feac58d5211039276b6",
+      "track_mm": 3480.891,
+      "unconnected_items": 0,
+      "vias": 475,
+      "violations": 0
+    },
+    "Panel": {
+      "ground_vias": 723,
+      "hole_to_smd_mm": 0.2849,
+      "layers": 4,
+      "parts": 289,
+      "pins": 976,
+      "schematic_parity": 0,
+      "sha256": "eceeefd50fac7b82402113a28adce3d485eacd05d622558776c85e06bad75e53",
+      "track_mm": 6167.951,
+      "unconnected_items": 0,
+      "vias": 919,
+      "violations": 0
+    }
+  },
+  "drills": {
+    "mouse_bites": 60,
+    "plated": 1311,
+    "slots": 54,
+    "tooling": 3,
+    "unplated": 69
+  },
+  "min_probe_gap_mm": 1.513,
+  "module": "B-SEND",
+  "orders": {
+    "B-SEND-P1-Gerbers.zip": "34e59d60234b1f53add05a927660487b2f5268c65c82d952b8d0a67959a3f097",
+    "BOM.csv": "adc6586813c1dbb91b16e31554557155e370ff917856da779891b72acc9f1344",
+    "CPL.csv": "1e3f83d8958f2569c5483500f4ba562a3176cd41f0a840e46224ecac40fec0a3"
+  },
+  "panel_mm": [
+    156.1,
+    110
+  ],
+  "panel_sites": 27,
+  "paste_flashes": 599,
+  "revision": "P1"
+}

@@ -15,7 +15,10 @@ using namespace std;
 #define SIGNAL_LAYERS 2
 #endif
 // Tenths of a mm. One record per layer and lattice point.
-const int W = 512, H = 1210, N = W * H, L = SIGNAL_LAYERS, INF = 1e9;
+#ifndef GRID_WIDTH
+#define GRID_WIDTH 512
+#endif
+const int W = GRID_WIDTH, H = 1210, N = W * H, L = SIGNAL_LAYERS, INF = 1e9;
 int xy(int id) { return id % N; }
 int X(int id) { return id % W; }
 int Y(int id) { return xy(id) / W; }
@@ -72,7 +75,7 @@ vector<int> dilation[4][4];
 void init() {
   int xmax;
   cin >> xmax;
-  assert(xmax == 500);
+  assert(xmax > 0 && xmax < W - 8);
   for (int i = 0; i < 4; i++)
     for (int j = 0; j < 4; j++) {
       double lim = (i == 3 ? 2.5 : rad[i]) + (j == 3 ? 2.5 : rad[j]) + 1.5;
@@ -82,8 +85,10 @@ void init() {
             dilation[i][j].push_back(x + W * y);
     }
   for (int id = 0; id < N * L; id++) {
-    // Reserve an extra 0.35 mm on the IDC side.
-    double edge = min({X(id) - 5.5, 499.3 - X(id), Y(id) - 92.5, 1192.5 - Y(id)});
+    // Allow room for depanelisation. The original mixer input uses x = 500.
+    double edge = min({X(id) - (xmax == 500 ? 5.5 : 6.5),
+                       (xmax == 500 ? 499.3 : xmax - 5.) - X(id),
+                       Y(id) - 92.5, 1192.5 - Y(id)});
     for (int w = 0; w < 3; w++)
       if (edge < 3.15 + rad[w])
         grid[id].obs(-1, w);
@@ -151,8 +156,9 @@ void init() {
       if (tree.role == Sensitive)
         tree.priority = max(tree.priority, 4);
       // Start at the connector or rail source. Grow the tree in Prim order.
-      auto a = find_if(list.begin(), list.end(), [](auto p) {
-        return p.ref == "FB701.2" || p.ref == "FB702.2" || p.ref == "U712.3" ||
+      auto a = find_if(list.begin(), list.end(), [xmax](auto p) {
+        return (xmax != 500 && p.w == 2 && (p.ref == "U705.3" || p.ref == "U701.3")) ||
+               p.ref == "FB701.2" || p.ref == "FB702.2" || p.ref == "U712.3" ||
                p.ref.substr(0, 5) == "J708." || p.ref == "J709.6" ||
                (audio && (p.ref == "J710.32" || p.ref == "J710.34"));
       });
@@ -168,7 +174,7 @@ void init() {
           assert(it != list.end());
           tree.ends.push_back(*it);
           list.erase(it);
-          if (p.ref[0] == 'U' && !(audio && p.ref == "U712.3"))
+          if (p.ref[0] == 'U' && !(audio && (p.ref == "U712.3" || (xmax != 500 && p.ref.back() == '3'))))
             iter_swap(tree.ends.end() - 2, tree.ends.end() - 1);
         }
         if (list.empty())
@@ -378,8 +384,10 @@ void solve(Tree &t) {
     if (p.plane) {
       if (z >= 0 && !search(t, {p.id + z * N}, p, false)) {
         t.fails = 1;
-        if (!polish)
+        if (!polish) {
+          cerr << "no plane access " << p.ref << endl;
           exit(5);
+        }
         break;
       }
       continue;

@@ -1,0 +1,13 @@
+Board,Side,Reference,Net,X from left mm,Y from top mm,Diameter mm,Gap mm,Nearest
+Engine,Bottom,TP1,+12A,21.8,98.75,1.5,3.5,TP5
+Engine,Bottom,TP2,-12A,21.8,83.75,1.5,1.513,J711
+Engine,Bottom,TP3,+5C,45.8,106.85,1.5,4.5,TP4
+Engine,Bottom,TP4,GND,51.8,106.85,1.5,4.5,TP3
+Engine,Bottom,TP5,/Supply/RAW_P,26.8,98.75,1.5,3.5,TP1
+Engine,Bottom,TP6,/Supply/RAW_N,26.8,88.75,1.5,5.53,J705
+Engine,Bottom,TP7,DNAL,49.8,58.55,1.5,1.85,TP8
+Engine,Bottom,TP8,DNAR,49.8,61.9,1.5,1.85,TP7
+Engine,Bottom,TP9,DNBL,49.8,65.25,1.5,1.85,TP10
+Engine,Bottom,TP10,DNBR,49.8,68.6,1.5,1.85,TP9
+Engine,Bottom,TP11,DNCL,49.8,71.95,1.5,1.85,TP12
+Engine,Bottom,TP12,DNCR,49.8,75.3,1.5,1.85,TP11

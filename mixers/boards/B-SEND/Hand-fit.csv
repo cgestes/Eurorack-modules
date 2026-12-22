@@ -1,0 +1,40 @@
+Board,Reference,Value,Footprint,Side,Rotation,X from left mm,Y from top mm,Part
+Face,D403,GREEN,LED_0402_1005Metric,Top,270.0,11.86,107.37,SZYY0402YG
+Face,D503,GREEN,LED_0402_1005Metric,Top,270.0,34.66,107.37,SZYY0402YG
+Face,D603,GREEN,LED_0402_1005Metric,Top,270.0,57.46,107.37,SZYY0402YG
+Face,D701,RED,LED_0402_1005Metric,Top,270.0,12.94,107.37,NCD0402R1
+Face,D702,RED,LED_0402_1005Metric,Top,270.0,35.74,107.37,NCD0402R1
+Face,D703,RED,LED_0402_1005Metric,Top,270.0,58.54,107.37,NCD0402R1
+Face,J401,OUT L,PJ301M12,Top,0.0,6.5,103.33,
+Face,J402,OUT R,PJ301M12,Top,0.0,18.3,103.33,
+Face,J501,OUT L,PJ301M12,Top,0.0,29.3,103.33,
+Face,J502,OUT R,PJ301M12,Top,0.0,41.1,103.33,
+Face,J601,OUT L,PJ301M12,Top,0.0,52.1,103.33,
+Face,J602,OUT R,PJ301M12,Top,0.0,63.9,103.33,
+Face,J709,Face 1,PinSocket_1x36_P2.54mm_Vertical,Bottom,180.0,18.7,2.75,
+Face,J710,Face 2,PinSocket_1x36_P2.54mm_Vertical,Bottom,180.0,65.8,2.75,
+Face,RV101,A10k,Alpha_T18_dual,Top,0.0,12.4,8.75,
+Face,RV102,A10k,Alpha_T18_dual,Top,0.0,35.2,8.75,
+Face,RV103,A10k,Alpha_T18_dual,Top,0.0,58.0,8.75,
+Face,RV104,A10k,Alpha_T18_dual,Top,0.0,12.4,24.75,
+Face,RV105,A10k,Alpha_T18_dual,Top,0.0,35.2,24.75,
+Face,RV106,A10k,Alpha_T18_dual,Top,0.0,58.0,24.75,
+Face,RV201,A10k,Alpha_T18_dual,Top,0.0,12.4,40.75,
+Face,RV202,A10k,Alpha_T18_dual,Top,0.0,35.2,40.75,
+Face,RV203,A10k,Alpha_T18_dual,Top,0.0,58.0,40.75,
+Face,RV204,A10k,Alpha_T18_dual,Top,0.0,12.4,56.75,
+Face,RV205,A10k,Alpha_T18_dual,Top,0.0,35.2,56.75,
+Face,RV206,A10k,Alpha_T18_dual,Top,0.0,58.0,56.75,
+Face,RV301,A10k,Alpha_T18_dual,Top,0.0,12.4,72.75,
+Face,RV302,A10k,Alpha_T18_dual,Top,0.0,35.2,72.75,
+Face,RV303,A10k,Alpha_T18_dual,Top,0.0,58.0,72.75,
+Face,RV304,A10k,Alpha_T18_dual,Top,0.0,12.4,88.75,
+Face,RV305,A10k,Alpha_T18_dual,Top,0.0,35.2,88.75,
+Face,RV306,A10k,Alpha_T18_dual,Top,0.0,58.0,88.75,
+Engine,J701,ROW IN,IDC-Header_2x12_P2.54mm_Vertical,Bottom,180.0,8.57,9.78,
+Engine,J702,ROW OUT,IDC-Header_2x12_P2.54mm_Vertical,Bottom,180.0,58.07,9.78,
+Engine,J703,SUM UP,IDC-Header_2x07_P2.54mm_Vertical,Bottom,180.0,8.57,59.13,
+Engine,J704,SUM DOWN,IDC-Header_2x07_P2.54mm_Vertical,Bottom,180.0,58.07,59.13,
+Engine,J705,POWER,IDC-Header_2x05_P2.54mm_Vertical,Bottom,180.0,36.47,88.67,
+Engine,J711,Engine 1,PinHeader_1x36_P2.54mm_Vertical,Top,0.0,18.7,2.75,
+Engine,J712,Engine 2,PinHeader_1x36_P2.54mm_Vertical,Top,0.0,65.8,2.75,

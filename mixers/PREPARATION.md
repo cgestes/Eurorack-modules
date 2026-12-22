@@ -1,6 +1,6 @@
 # A2.9 mixer hardware preparation
 
-**[B:MIX P1 is routed for review](boards/B-MIX/README.md).** Use its [revised panel coordinates](boards/B-MIX/Panel-map-P1.csv) for the headphone jack and both output lights. The fit study and all three PCB versions use these centres. B:SEND and B:CV remain unrouted. See [what changed in A2.9](kicad/README.md#what-changed-in-a29).
+**[B:MIX P1 is routed for review](boards/B-MIX/README.md).** Use its [revised panel coordinates](boards/B-MIX/Panel-map-P1.csv) for the headphone jack and both output lights. The fit study and all three PCB versions use these centres. [B:SEND P1](boards/B-SEND/README.md) and [B:CV P1](boards/B-CV/README.md) each use one four-layer Economic panel and two stacked boards. See [what changed in A2.9](kicad/README.md#what-changed-in-a29).
 
 [Print the A4 fit study](kicad/Checks/fit.svg) · [Panel centres](kicad/Panel-map.csv) · [Part candidates](kicad/Parts-review.csv) · [Shared hardware and NLC findings](../hardware/README.md)
 

@@ -1,0 +1,19 @@
+Board,Side,Reference,Net,X from left mm,Y from top mm,Diameter mm,Gap mm,Nearest
+Engine,Bottom,TP1,+12A,25.0,89.15,1.5,6.457,J711
+Engine,Bottom,TP2,+5C,22.8,67.75,1.5,4.222,J711
+Engine,Bottom,TP3,GND,23.8,75.75,1.5,5.257,J711
+Engine,Bottom,TP4,/Supply/RAW_P,32.8,92.75,1.5,7.091,TP1
+Engine,Bottom,TP5,VMID,22.4,7.75,1.5,3.907,J711
+Engine,Bottom,TP6,VKNEE,22.4,55.75,1.5,3.932,J711
+Engine,Bottom,TP7,CV1L,23.0,14.75,1.5,1.65,TP8
+Engine,Bottom,TP8,CV1R,23.0,17.9,1.5,1.65,TP7
+Engine,Bottom,TP9,CV2L,23.0,21.05,1.5,1.65,TP10
+Engine,Bottom,TP10,CV2R,23.0,24.2,1.5,1.65,TP9
+Engine,Bottom,TP11,CV3L,23.0,27.35,1.5,1.65,TP12
+Engine,Bottom,TP12,CV3R,23.0,30.5,1.5,1.65,TP11
+Engine,Bottom,TP13,CV4L,23.0,33.65,1.5,1.65,TP12
+Engine,Bottom,TP14,CV4R,23.0,36.8,1.5,1.65,TP13
+Engine,Bottom,TP15,CV5L,23.0,39.95,1.5,1.65,TP16
+Engine,Bottom,TP16,CV5R,23.0,43.1,1.5,1.65,TP15
+Engine,Bottom,TP17,CV6L,23.0,46.25,1.5,1.65,TP16
+Engine,Bottom,TP18,CV6R,23.0,49.4,1.5,1.65,TP17

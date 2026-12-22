@@ -182,7 +182,7 @@ class Page:
   power=d['pfx']=='PWR'
   if ref is None:ref=self.b.new(d['pfx'],self.tile)
   if v is None:v=k
-  if fp is None:fp=SMALL.get(d['foot'],d['foot']) if self.b.name=='B-MIX' and v not in KEEP_0603 else d['foot']
+  if fp is None:fp=SMALL.get(d['foot'],d['foot']) if (self.b.name=='B-MIX' or getattr(self.b,'small_passives',False)) and v not in KEEP_0603 else d['foot']
   inst=self.id()
   a=f'(symbol (lib_id "{K}:{k}") (at {pt(x,y)} 0)(unit UNIT)(exclude_from_sim no)(in_bom {"no" if power or k=="Probe" else "yes"})(on_board yes)(dnp no)(uuid "{inst}")'
   for key,val,off in [('Reference','REF',rp or d['r']),('Value',v,vp or d['v'])]:

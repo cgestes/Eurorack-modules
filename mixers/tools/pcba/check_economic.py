@@ -16,8 +16,8 @@ def rows(path):
         return list(csv.DictReader(stream))
 
 
-def check_slots(drill, name, hand):
-    """Compare KiCad's metric G85 cuts with the P4 hardware in carrier coordinates."""
+def check_slots(drill, name, hand, face_count=59):
+    """Compare KiCad's metric G85 cuts with panel hardware in carrier coordinates."""
 
     def um(mm):
         return round(float(mm) * 1000)
@@ -32,11 +32,15 @@ def check_slots(drill, name, hand):
     expected = Counter()
     for row in hand:
         if row["Board"] == name and row["Footprint"] in layout:
-            assert row["Side"] == "Top" and float(row["Rotation"]) == 0
+            assert row["Side"] == "Top"
+            # Both Alpha tabs are symmetric about the shaft.
+            assert float(row["Rotation"]) == 0 or (
+                row["Footprint"].startswith("Alpha_") and float(row["Rotation"]) == 180
+            )
             x, y = um(row["Mid X mm"]), um(row["Mid Y mm"])
             width, height, offsets = layout[row["Footprint"]]
             expected.update((x, y + dy, width, height) for dy in offsets)
-    assert sum(expected.values()) == (59 if name == "Face" else 0)
+    assert sum(expected.values()) == (face_count if name == "Face" else 0)
 
     assert "METRIC" in drill.splitlines()
     tools = {t: um(d) for t, d in re.findall(r"^(T\d+)C([\d.]+)$", drill, re.M)}
