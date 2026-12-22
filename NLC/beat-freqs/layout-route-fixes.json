@@ -1,29 +1,17 @@
 {
-  "ses_sha256": "b48030612138965b3de3268157676b00e12e91a4109469ef75a76776ce96dd7a",
-  "reason": "110 mm reroute: move one G7_EMIT corner 0.04 mm clear of R117 pad 2, by the 0.20 mm rule.",
+  "ses_sha256": "c3d34613a69ac703b1846ad0df920cc36cf0a424b1c1b58b95c453d7f4cdd7af",
+  "reason": "Move the short BANK3_2 corner away from adjacent U5 pad 7, preserving the 0.20 mm rule.",
   "vertices": [
     {
-      "net": "G7_EMIT",
+      "net": "BANK3_2",
       "from_mm": [
-        84.9079,
-        86.9142
+        77.5855,
+        148.2851
       ],
       "to_mm": [
-        84.935,
-        86.887
-      ]
-    },
-    {
-      "net": "G7_EMIT",
-      "from_mm": [
-        85.0858,
-        87.0921
-      ],
-      "to_mm": [
-        85.112,
-        87.066
+        77.6055,
+        148.2051
       ]
     }
-  ],
-  "track_widths": []
+  ]
 }

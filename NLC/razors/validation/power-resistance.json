@@ -1,60 +1,31 @@
 {
+  "board_sha256": "79bd5afba13eeedad178d5896446b88bcd379ddf52c09af03604767d0f7831e5",
   "method": "Estimate nominal trace-only resistance, not a loaded power-integrity model.\n\nReads power_layout.py geometry exports. Uses 35 um copper, 1.724e-5 ohm-mm\nresistivity, zero pad/via resistance and shortest resistive copper paths.\nPad contacts use bounding boxes; copper junctions are approximated as ideal.\nDoes not include shared load currents, temperature, diode or regulator drop,\nconnector/contact impedance, return-plane impedance or high-frequency effects.",
-  "baseline_commit": "c7a487a",
-  "baseline_board_sha256": "646a7870b6572021636b46a5dc2acfb2e8578d667e023969ca8af06c21ed932b",
-  "revised_board_sha256": "c22b68f2a58cc8c2e159443cce4f9addadfb33138104ce95f9ab9abc13ee40f3",
-  "before": {
+  "rails": {
     "+12V": {
       "source": "D901.1",
       "trace_length_mm_by_width": {
-        "0.25": 64.716,
-        "0.3": 5.029
+        "0.3": 4.751,
+        "0.5": 95.456
       },
       "ic_supply_trace_resistance_ohms": {
-        "U2.8": 0.036443,
-        "U1.4": 0.043548
+        "U1.4": 0.091143,
+        "U2.8": 0.005466
       },
-      "maximum_to_ic_ohms": 0.043548
+      "maximum_to_ic_ohms": 0.091143
     },
     "-12V": {
       "source": "D902.2",
       "trace_length_mm_by_width": {
-        "0.25": 92.832,
-        "0.3": 4.672
+        "0.3": 4.401,
+        "0.5": 89.104
       },
       "ic_supply_trace_resistance_ohms": {
-        "U2.4": 0.068244,
-        "U1.11": 0.11232
+        "U1.11": 0.073552,
+        "U2.4": 0.035893
       },
-      "maximum_to_ic_ohms": 0.11232
+      "maximum_to_ic_ohms": 0.073552
     }
   },
-  "revised": {
-    "+12V": {
-      "source": "D901.1",
-      "trace_length_mm_by_width": {
-        "0.25": 30.37,
-        "0.3": 5.029,
-        "0.5": 34.346
-      },
-      "ic_supply_trace_resistance_ohms": {
-        "U2.8": 0.030404,
-        "U1.4": 0.024819
-      },
-      "maximum_to_ic_ohms": 0.030404
-    },
-    "-12V": {
-      "source": "D902.2",
-      "trace_length_mm_by_width": {
-        "0.25": 40.743,
-        "0.3": 4.672,
-        "0.5": 52.089
-      },
-      "ic_supply_trace_resistance_ohms": {
-        "U2.4": 0.055999,
-        "U1.11": 0.09477
-      },
-      "maximum_to_ic_ohms": 0.09477
-    }
-  }
+  "hardware_verified": false
 }

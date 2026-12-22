@@ -109,10 +109,10 @@ def beat_freqs():
         logic(m,ref,'4555',pins,unit)
     for bank in range(4):
         m.group=f'Bank {bank+1} outputs';m.centres[m.group]=[20,29+22*bank]
-        # A clockwise diamond corresponds to Q0,Q1,Q2,Q3. Jack legends use
-        # the same A1...D4 identifiers, avoiding an implied spatial pin order.
-        ledxy=[(20.15,24+22*bank),(22.6,29.5+22*bank),
-               (20.15,35+22*bank),(17.7,29.5+22*bank)]
+        # Match the column-major jack positions: top -> TL, left -> BL,
+        # right -> TR, bottom -> BR. Panel digits identify all four explicitly.
+        ledxy=[(20.15,24+22*bank),(17.7,29.5+22*bank),
+               (22.6,29.5+22*bank),(20.15,35+22*bank)]
         for j in range(4):
             buffer(m,bank*4+j+1,f'BANK{bank+1}_{j}',8 if j<2 else 32.3,
                    24+22*bank+11*(j%2),chr(65+bank)+str(j+1),

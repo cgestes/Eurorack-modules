@@ -1,34 +1,34 @@
 {
   "electronics": {
-    "board_sha256": "5bdf38aab9397dacb8d7b12a8a2a8a1ef58ea7899e58882fe3365b1c916d7e86",
-    "zip_sha256": "b6e85dad17951161f67c6b77cf9934904cf32f316b91ae94b4fa60d83b741c2d",
+    "board_sha256": "179d109af66fb5bedba245f251e74f01fe37d514d6184af687f5334cdb9de32d",
+    "zip_sha256": "251525288d06425ae3a3af61815c3c9b69e57ffc81ac7ca2a035d519d8cad2f6",
     "files": {
-      "lets-splosh-B_Mask.gbs": "fc88e6a9fed468b4281a923f86f82a20c8c69a884f8ed88381454df1dce9da7c",
-      "lets-splosh-F_Paste.gtp": "144a4801097a5774368738c91c7e22de6a441a0fc70b62bced6d65ad6c8a0364",
-      "lets-splosh-B_Paste.gbp": "a4eba315b57ffdd8bbfc5952d3ff6f4452c2a18f8f2a743cba3a386e6543020e",
-      "lets-splosh-B_Silkscreen.gbo": "db6e761d390b8a24aaa1d83455e1297a5bc11f314e9ce29ceab93c5aed12d930",
-      "lets-splosh-F_Silkscreen.gto": "45e0a931e8a51c59f75b413a89dffe70fc76ceea6ae72f66d3c6019bd45ff748",
-      "lets-splosh-PTH.drl": "7612175d394a96d5e8b623faa81f81d35134ee2e0cd46d61f3e3c6466402eeca",
-      "lets-splosh-F_Cu.gtl": "47b29a2f5c2cc7c95bd19f40ca4787e851fe36c342e7bbbcb72c71d79e0a7ab5",
-      "lets-splosh-NPTH.drl": "d10e924c9cfaf9e4bda5cfdb467bdd43fddcbcd0c3266038d896af1ba32196cb",
-      "lets-splosh-Edge_Cuts.gm1": "8ffe7ef26003d599e2cb5a41c4fb581ea731ca2c5457c0d9e6ded8d925673efa",
-      "lets-splosh-B_Cu.gbl": "e81830e77e0f400e1db504b8e28bd23b228b5c42175b21c0734c8f94ca05e6fc",
-      "lets-splosh-F_Mask.gts": "ba9a134fbf29bf471e67770458d799cab7f186f30a0e32149770c31254d3675c"
+      "lets-splosh-B_Mask.gbs": "6ba55c18b4d81347d0c6553128a31915a987638ec3029069af968c2ed5957546",
+      "lets-splosh-F_Paste.gtp": "e76003d6f46a7927b8c86e7b8bc8b31165ff2c1932a4bbeeabe8444bfc9c0cea",
+      "lets-splosh-B_Paste.gbp": "7ca41358055a8c1c0ee305444730eb242dfe7d4e5015698cc2653b99cc0a9227",
+      "lets-splosh-B_Silkscreen.gbo": "be462263208bd22dd5a91cd148d43942b4c2f705ff7dc8e6b66c8e48be3ddedb",
+      "lets-splosh-F_Silkscreen.gto": "2ded08042d604c5c1100882379906b5ceac2e639b56335e62438fb55f34d5653",
+      "lets-splosh-PTH.drl": "36b3d45f71e2361c3296ab1103e431cf11baf286ecb23e662434ac790831d0a5",
+      "lets-splosh-F_Cu.gtl": "babc804f6a2e1997f2090378ac9f09b8f6d9e31740f2097322386e6277703727",
+      "lets-splosh-NPTH.drl": "b8e7b5f0e11c06b49fcb665d44bb22ca4a5cd8a8db7e09ecc56a0fa2bd5c668f",
+      "lets-splosh-Edge_Cuts.gm1": "c2892cee901be7081f594392bd43699f7d6efdb208f70ad83c9e8c35ea7b58cd",
+      "lets-splosh-B_Cu.gbl": "809653cf66a7800a8ed138df00c34de27a1255b2dae3ec07da4828630d716f2d",
+      "lets-splosh-F_Mask.gts": "a8aa52de595ab2937a68b33224007f8adc475dac037bf2735fef5c0090722332"
     }
   },
   "panel": {
     "board_sha256": "127563c7d3e1e7fafce8efbe42d399162eb6b52536c29ecfef3881d86124aa78",
-    "zip_sha256": "4a3aa0cb328b6c05f6183d461caa7fd2cae4ce1831e22085c56a7c257c4d3c2f",
+    "zip_sha256": "c3a9221bcd54449c8e3ca0e5bbe1bc6a627421a8fbb153f25ab04ca47370245d",
     "files": {
-      "lets-splosh-panel-PTH.drl": "2246fe42df2c32387cc0a81e1dcbd974689d9d1002f62f9d5a244082a70520a3",
-      "lets-splosh-panel-F_Silkscreen.gto": "22cd81a323aa3386102ee45668892322cd5a28ba3fc486152cb2d0f3da8fbd36",
-      "lets-splosh-panel-B_Silkscreen.gbo": "13df99008b19adc42b9a5a8748cff32f196994a3a49c3a885ff04aae2942685e",
-      "lets-splosh-panel-B_Mask.gbs": "cb27bceac596db215e88dde85286c7e75ee0214d90aff0f950b18d85645aca81",
-      "lets-splosh-panel-F_Cu.gtl": "4757f8a9630be45b4593ddc84ad926d40e1433c260c67871b298363916e47143",
-      "lets-splosh-panel-NPTH.drl": "7e0d90c4ed4ee03f96171095786f3548c968f16e012e684866cf57de9b1858f9",
-      "lets-splosh-panel-B_Cu.gbl": "60683a584138e3ab3ceb786c71acb905dc62843829937876bdb2d7981ef4352f",
-      "lets-splosh-panel-F_Mask.gts": "e544450d03a265b6517d7e7f12235eb3f17172f2e07450d6bb70a284147277ef",
-      "lets-splosh-panel-Edge_Cuts.gm1": "faff6180b725d036e57174f849f1cb6ebc74b1b6bd78edd8395bfeba8ac424b4"
+      "lets-splosh-panel-PTH.drl": "2896de32aa49763a312ec4c6850abbc0c4044986a7de91f7255b9d1a34761b17",
+      "lets-splosh-panel-F_Silkscreen.gto": "57e81b981c6f8cf92c1bad52316d9f0bde006e4956ada2eb9e5715db5e3a5661",
+      "lets-splosh-panel-B_Silkscreen.gbo": "deed35591551eecce02ac9a4345a4b63871183f9b291f14b9ea68a0cdedb8fe6",
+      "lets-splosh-panel-B_Mask.gbs": "74d74b94cba8c8a72e4a6ae93f24e103effa735db7f46ebce42f382ee5bd60c6",
+      "lets-splosh-panel-F_Cu.gtl": "b491d708e08a3077b709de520fe90832837246a6e0f241a7ff489099338312d4",
+      "lets-splosh-panel-NPTH.drl": "562c06feca3ab69f803c5f2da031111e3bc4ab8badd4cdd93e3022be1e36d874",
+      "lets-splosh-panel-B_Cu.gbl": "fe1b71d0275265fd1d26ca05c0f84ae2d138b674be456a7d9ab187d13657747c",
+      "lets-splosh-panel-F_Mask.gts": "075e4522ce1bfce6327084f542f70ed461d5781fdf4d05cbf3a31ea48fb63a98",
+      "lets-splosh-panel-Edge_Cuts.gm1": "df7b7ff5fba0e4ffaa14c7e03844fab6195bd2fbdb72db97b86b60494b356015"
     }
   }
 }

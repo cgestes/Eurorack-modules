@@ -1,0 +1,2028 @@
+{
+  "query": "ZMM4V7",
+  "observed_at_utc": "2026-12-22T17:01:59.955167+00:00",
+  "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
+  "response": {
+    "code": 200,
+    "data": {
+      "componentPageInfo": {
+        "total": 10,
+        "list": [
+          {
+            "componentId": 3057340,
+            "componentLibraryType": "expand",
+            "stockCount": 4017,
+            "componentTypeEn": "Zener Diodes",
+            "erpComponentName": "ZMM5230",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/zener-diodes_jsmsemi-zmm5230_C2857228.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0112
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.0088
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0074
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": 24999,
+                "productPrice": 0.0066
+              },
+              {
+                "startNumber": 25000,
+                "endNumber": 74999,
+                "productPrice": 0.0059
+              },
+              {
+                "startNumber": 75000,
+                "endNumber": -1,
+                "productPrice": 0.0055
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 75000,
+                "endNumber": -1,
+                "productPrice": 0.0053
+              },
+              {
+                "startNumber": 25000,
+                "endNumber": 74999,
+                "productPrice": 0.0057
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0108
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": 24999,
+                "productPrice": 0.0064
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.0085
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0072
+              }
+            ],
+            "firstSortAccessId": "2dc9a747be3d4be78948b03a3063559a",
+            "secondSortAccessId": "8e9fb60235df452fb664abacee3f761d",
+            "canPresaleNumber": 4009,
+            "componentProductType": 0,
+            "mergedComponentCode": "",
+            "urlSuffix": "JSMSEMI-ZMM5230/C2857228",
+            "leastPatchNumber": 20,
+            "lossNumber": 10,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": "",
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2500,
+            "shopCostPrice": 0.028,
+            "preMinPurchaseNum": 1026,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0112,
+            "componentCode": "C2857228",
+            "componentBrandEn": "JSMSEMI",
+            "componentModelEn": "ZMM5230",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822190161320718336-C2857228-front.jpg",
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2401051652_JSMSEMI-ZMM5230_C2857228.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8590196419778023424-C2857228.pdf?response-content-disposition=attachment%3B%20filename%3DC2857228.pdf%3B%20filename%2A%3DUTF-8%27%27C2857228.pdf&x-oss-date=20261222T170159Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=997e6279af4ec7ba994fbf5349bcc94e3855d06f31983215659086bbf03bd41a",
+            "dataManualOfficialLink": "",
+            "componentName": "JSMSEMI ZMM5230",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822190160335601664-C2857228-front.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822190160335601664-C2857228-front.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822190161320718336-C2857228-front.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822190160558170112-C2857228-back.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822190161778302976-C2857228-back.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822190160616480768-C2857228-white.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822190161971650560-C2857228-white.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822190160981385216-C2857228/C2857228-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822190162260787200-C2857228/C2857228-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "MiniMELF",
+            "describe": "1 Independent 1.9k\u03a9 19\u03a9 4.7V 500mW 5uA@2V MiniMELF Zener Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Operating Junction Temperature Range",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Impedance(Zzk)",
+                "attribute_value_name": "1.9k\u03a9"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "1 Independent"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Impedance(Zzt)",
+                "attribute_value_name": "19\u03a9"
+              },
+              {
+                "attribute_name_en": "Zener Voltage(Range)",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Zener Voltage(Nom)",
+                "attribute_value_name": "4.7V"
+              },
+              {
+                "attribute_name_en": "Pd - Power Dissipation",
+                "attribute_value_name": "500mW"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "5uA@2V"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Zener Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>ZMM</span>5230",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 744315,
+            "componentLibraryType": "expand",
+            "stockCount": 4726,
+            "componentTypeEn": "Zener Diodes",
+            "erpComponentName": "ZMM4V7",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/zener-diodes_slkor-slkormicro-elec-zmm4v7_C707193.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0097
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.0077
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0061
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": 24999,
+                "productPrice": 0.0054
+              },
+              {
+                "startNumber": 25000,
+                "endNumber": 49999,
+                "productPrice": 0.0049
+              },
+              {
+                "startNumber": 50000,
+                "endNumber": -1,
+                "productPrice": 0.0046
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.0075
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0059
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0093
+              },
+              {
+                "startNumber": 50000,
+                "endNumber": -1,
+                "productPrice": 0.0044
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": 24999,
+                "productPrice": 0.0052
+              },
+              {
+                "startNumber": 25000,
+                "endNumber": 49999,
+                "productPrice": 0.0047
+              }
+            ],
+            "firstSortAccessId": "2dc9a747be3d4be78948b03a3063559a",
+            "secondSortAccessId": "8e9fb60235df452fb664abacee3f761d",
+            "canPresaleNumber": 4628,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "Slkor_SLKORMICRO_Elec-ZMM4V7/C707193",
+            "leastPatchNumber": 15,
+            "lossNumber": 10,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2500,
+            "shopCostPrice": 0.02209,
+            "preMinPurchaseNum": 1172,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0097,
+            "componentCode": "C707193",
+            "componentBrandEn": "Slkor(SLKORMICRO Elec.)",
+            "componentModelEn": "ZMM4V7",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821934706623500288-C707193-front.jpg",
+            "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Slkor-SLKORMICRO-Elec--ZMM4V7_C707193.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8588906620893585408-C707193.pdf?response-content-disposition=attachment%3B%20filename%3DC707193.pdf%3B%20filename%2A%3DUTF-8%27%27C707193.pdf&x-oss-date=20261222T170159Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=2fc83f9cb015a49dcb5a3cf765a6f5bab527ee9a51fb2c94eb343d0768a269d6",
+            "dataManualOfficialLink": "",
+            "componentName": "Slkor ZMM4V7",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821934705910198272-C707193-front.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821934705910198272-C707193-front.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821934706623500288-C707193-front.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821934706460332032-C707193-back.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821934707680464896-C707193-back.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821934707068231680-C707193-white.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821934708490510336-C707193-white.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821934707323408384-C707193/C707193-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821934707877191680-C707193/C707193-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "LL-34",
+            "describe": "1 Independent 4.4V~5V 4.7V 500mW 500nA 600\u03a9 60\u03a9 LL-34 Zener Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Operating Junction Temperature Range",
+                "attribute_value_name": "-55\u2103~+175\u2103"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "1 Independent"
+              },
+              {
+                "attribute_name_en": "Impedance(Zzk)",
+                "attribute_value_name": "600\u03a9"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Impedance(Zzt)",
+                "attribute_value_name": "60\u03a9"
+              },
+              {
+                "attribute_name_en": "Zener Voltage(Range)",
+                "attribute_value_name": "4.4V~5V"
+              },
+              {
+                "attribute_name_en": "Zener Voltage(Nom)",
+                "attribute_value_name": "4.7V"
+              },
+              {
+                "attribute_name_en": "Pd - Power Dissipation",
+                "attribute_value_name": "500mW"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "500nA"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Zener Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>ZMM4V7</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 3057291,
+            "componentLibraryType": "expand",
+            "stockCount": 15302,
+            "componentTypeEn": "Zener Diodes",
+            "erpComponentName": "ZMM4V7",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/zener-diodes_jsmsemi-zmm4v7_C2857179.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0097
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.0075
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0066
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": 24999,
+                "productPrice": 0.0058
+              },
+              {
+                "startNumber": 25000,
+                "endNumber": 74999,
+                "productPrice": 0.0052
+              },
+              {
+                "startNumber": 75000,
+                "endNumber": -1,
+                "productPrice": 0.0049
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 5000,
+                "endNumber": 24999,
+                "productPrice": 0.0056
+              },
+              {
+                "startNumber": 25000,
+                "endNumber": 74999,
+                "productPrice": 0.005
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0093
+              },
+              {
+                "startNumber": 75000,
+                "endNumber": -1,
+                "productPrice": 0.0047
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.0072
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0063
+              }
+            ],
+            "firstSortAccessId": "2dc9a747be3d4be78948b03a3063559a",
+            "secondSortAccessId": "8e9fb60235df452fb664abacee3f761d",
+            "canPresaleNumber": 15185,
+            "componentProductType": 0,
+            "mergedComponentCode": "",
+            "urlSuffix": "JSMSEMI-ZMM4V7/C2857179",
+            "leastPatchNumber": 15,
+            "lossNumber": 10,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": "",
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2500,
+            "shopCostPrice": 0.025,
+            "preMinPurchaseNum": 1204,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0097,
+            "componentCode": "C2857179",
+            "componentBrandEn": "JSMSEMI",
+            "componentModelEn": "ZMM4V7",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822190577836756992-C2857179/C2857179-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2401051650_JSMSEMI-ZMM4V7_C2857179.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8590196485926662144-C2857179.pdf?response-content-disposition=attachment%3B%20filename%3DC2857179.pdf%3B%20filename%2A%3DUTF-8%27%27C2857179.pdf&x-oss-date=20261222T170159Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=c21a9b6982cfd26c4337a86a1deae8c927e9b89003b9c205f3a5f47960da8411",
+            "dataManualOfficialLink": "",
+            "componentName": "JSMSEMI ZMM4V7",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822190576700235776-C2857179/C2857179-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822190576700235776-C2857179/C2857179-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822190577836756992-C2857179/C2857179-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822190577383636992-C2857179/C2857179-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822190578679537664-C2857179/C2857179-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822190577513795584-C2857179/C2857179-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822190578784669696-C2857179/C2857179-%E7%99%BD.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822190578201661440-C2857179/C2857179-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822190579530711040-C2857179/C2857179-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "LL-34",
+            "describe": "1 Independent 4.4V~5V 4.7V 500mW 500nA@1V 600\u03a9 80\u03a9 LL-34 Zener Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Operating Junction Temperature Range",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "1 Independent"
+              },
+              {
+                "attribute_name_en": "Impedance(Zzk)",
+                "attribute_value_name": "600\u03a9"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Impedance(Zzt)",
+                "attribute_value_name": "80\u03a9"
+              },
+              {
+                "attribute_name_en": "Zener Voltage(Range)",
+                "attribute_value_name": "4.4V~5V"
+              },
+              {
+                "attribute_name_en": "Zener Voltage(Nom)",
+                "attribute_value_name": "4.7V"
+              },
+              {
+                "attribute_name_en": "Pd - Power Dissipation",
+                "attribute_value_name": "500mW"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "500nA@1V"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Zener Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>ZMM4V7</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 3119662,
+            "componentLibraryType": "expand",
+            "stockCount": 31188,
+            "componentTypeEn": "Zener Diodes",
+            "erpComponentName": "ZMM4V7",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/zener-diodes_yongyutai-zmm4v7_C2891743.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 999,
+                "productPrice": 0.0084
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": 2499,
+                "productPrice": 0.0066
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 9999,
+                "productPrice": 0.0059
+              },
+              {
+                "startNumber": 10000,
+                "endNumber": 49999,
+                "productPrice": 0.0053
+              },
+              {
+                "startNumber": 50000,
+                "endNumber": 99999,
+                "productPrice": 0.0048
+              },
+              {
+                "startNumber": 100000,
+                "endNumber": -1,
+                "productPrice": 0.0045
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 10000,
+                "endNumber": 49999,
+                "productPrice": 0.0051
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": 2499,
+                "productPrice": 0.0064
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 999,
+                "productPrice": 0.008
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 9999,
+                "productPrice": 0.0057
+              },
+              {
+                "startNumber": 100000,
+                "endNumber": -1,
+                "productPrice": 0.0044
+              },
+              {
+                "startNumber": 50000,
+                "endNumber": 99999,
+                "productPrice": 0.0046
+              }
+            ],
+            "firstSortAccessId": "2dc9a747be3d4be78948b03a3063559a",
+            "secondSortAccessId": "8e9fb60235df452fb664abacee3f761d",
+            "canPresaleNumber": 30486,
+            "componentProductType": 0,
+            "mergedComponentCode": "",
+            "urlSuffix": "YONGYUTAI-ZMM4V7/C2891743",
+            "leastPatchNumber": 15,
+            "lossNumber": 10,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": "",
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2500,
+            "shopCostPrice": 0.02,
+            "preMinPurchaseNum": 1368,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0084,
+            "componentCode": "C2891743",
+            "componentBrandEn": "YONGYUTAI",
+            "componentModelEn": "ZMM4V7",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822106619060535296-C2891743-front.jpg",
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2109011630_YONGYUTAI-ZMM4V7_C2891743.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8805560682280230912-C2891743.pdf?response-content-disposition=attachment%3B%20filename%3DC2891743.pdf%3B%20filename%2A%3DUTF-8%27%27C2891743.pdf&x-oss-date=20261222T170159Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=e854f7d79138b23f05f1d4558afe4758f62a04316d79399fdd93070b41060235",
+            "dataManualOfficialLink": "",
+            "componentName": "YONGYUTAI ZMM4V7",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822106617793990656-C2891743-front.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822106617793990656-C2891743-front.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822106619060535296-C2891743-front.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822106617869352960-C2891743-back.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822106619384176640-C2891743-back.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822106618071089152-C2891743-white.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822106619291086848-C2891743-white.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822106618083807232-C2891743/C2891743-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822106619194212352-C2891743/C2891743-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "LL-34",
+            "describe": "-55\u2103~+150\u2103 1 Independent 4.4V~5V 4.7V 500mW 500nA@1V 600\u03a9 60\u03a9 LL-34 Zener Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Operating Junction Temperature Range",
+                "attribute_value_name": "-55\u2103~+150\u2103"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "1 Independent"
+              },
+              {
+                "attribute_name_en": "Impedance(Zzk)",
+                "attribute_value_name": "600\u03a9"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Impedance(Zzt)",
+                "attribute_value_name": "60\u03a9"
+              },
+              {
+                "attribute_name_en": "Zener Voltage(Range)",
+                "attribute_value_name": "4.4V~5V"
+              },
+              {
+                "attribute_name_en": "Zener Voltage(Nom)",
+                "attribute_value_name": "4.7V"
+              },
+              {
+                "attribute_name_en": "Pd - Power Dissipation",
+                "attribute_value_name": "500mW"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "500nA@1V"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Zener Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>ZMM4V7</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 6125828,
+            "componentLibraryType": "expand",
+            "stockCount": 112505,
+            "componentTypeEn": "Zener Diodes",
+            "erpComponentName": "ZMM4V7",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/zener-diodes_hxy-mosfet-zmm4v7_C5345991.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 199,
+                "productPrice": 0.0097
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 599,
+                "productPrice": 0.0079
+              },
+              {
+                "startNumber": 600,
+                "endNumber": 2499,
+                "productPrice": 0.0069
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 9999,
+                "productPrice": 0.0054
+              },
+              {
+                "startNumber": 10000,
+                "endNumber": 19999,
+                "productPrice": 0.0048
+              },
+              {
+                "startNumber": 20000,
+                "endNumber": -1,
+                "productPrice": 0.0046
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 600,
+                "endNumber": 2499,
+                "productPrice": 0.0066
+              },
+              {
+                "startNumber": 10000,
+                "endNumber": 19999,
+                "productPrice": 0.0047
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 199,
+                "productPrice": 0.0093
+              },
+              {
+                "startNumber": 20000,
+                "endNumber": -1,
+                "productPrice": 0.0044
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 9999,
+                "productPrice": 0.0052
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 599,
+                "productPrice": 0.0076
+              }
+            ],
+            "firstSortAccessId": "2dc9a747be3d4be78948b03a3063559a",
+            "secondSortAccessId": "8e9fb60235df452fb664abacee3f761d",
+            "canPresaleNumber": 111771,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "HXYMOSFET-ZMM4V7/C5345991",
+            "leastPatchNumber": 20,
+            "lossNumber": 10,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2500,
+            "shopCostPrice": 0.023,
+            "preMinPurchaseNum": 1308,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0097,
+            "componentCode": "C5345991",
+            "componentBrandEn": "HXY MOSFET",
+            "componentModelEn": "ZMM4V7",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822309625554903040-C5345991/C5345991-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2406181519_HXY-MOSFET-ZMM4V7_C5345991.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8757814202101194752-C5345991.pdf?response-content-disposition=attachment%3B%20filename%3DC5345991.pdf%3B%20filename%2A%3DUTF-8%27%27C5345991.pdf&x-oss-date=20261222T170159Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=ae65dfcab71deeec9b44d834119276271a5b33beede7b600e1fbe8acb14f0369",
+            "dataManualOfficialLink": "",
+            "componentName": "HXY MOSFET ZMM4V7",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822309624364126208-C5345991/C5345991-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822309624364126208-C5345991/C5345991-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822309625554903040-C5345991/C5345991-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822309624779771904-C5345991/C5345991-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822309626092589056-C5345991/C5345991-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822309624867442688-C5345991/C5345991-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822309626285252608-C5345991/C5345991-%E7%99%BD.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822309624963371008-C5345991/C5345991-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822309625681682432-C5345991/C5345991-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "LL-34",
+            "describe": "1 Independent 4.4V~5V 4.7V 500mW 500nA@1V 600\u03a9 60\u03a9 LL-34 Zener Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Operating Junction Temperature Range",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "1 Independent"
+              },
+              {
+                "attribute_name_en": "Impedance(Zzk)",
+                "attribute_value_name": "600\u03a9"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Impedance(Zzt)",
+                "attribute_value_name": "60\u03a9"
+              },
+              {
+                "attribute_name_en": "Zener Voltage(Range)",
+                "attribute_value_name": "4.4V~5V"
+              },
+              {
+                "attribute_name_en": "Zener Voltage(Nom)",
+                "attribute_value_name": "4.7V"
+              },
+              {
+                "attribute_name_en": "Pd - Power Dissipation",
+                "attribute_value_name": "500mW"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "500nA@1V"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Zener Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>ZMM4V7</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 58418177,
+            "componentLibraryType": "expand",
+            "stockCount": 1550,
+            "componentTypeEn": "Zener Diodes",
+            "erpComponentName": "ZMM4V7",
+            "componentSource": "shop",
+            "lcscGoodsUrl": null,
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 999,
+                "productPrice": 0.0094
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": 2499,
+                "productPrice": 0.0076
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 9999,
+                "productPrice": 0.0066
+              },
+              {
+                "startNumber": 10000,
+                "endNumber": 49999,
+                "productPrice": 0.0049
+              },
+              {
+                "startNumber": 50000,
+                "endNumber": 99999,
+                "productPrice": 0.0044
+              },
+              {
+                "startNumber": 100000,
+                "endNumber": -1,
+                "productPrice": 0.0041
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 50000,
+                "endNumber": 99999,
+                "productPrice": 0.0042
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 999,
+                "productPrice": 0.009
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": 2499,
+                "productPrice": 0.0073
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 9999,
+                "productPrice": 0.0064
+              },
+              {
+                "startNumber": 100000,
+                "endNumber": -1,
+                "productPrice": 0.0039
+              },
+              {
+                "startNumber": 10000,
+                "endNumber": 49999,
+                "productPrice": 0.0047
+              }
+            ],
+            "firstSortAccessId": null,
+            "secondSortAccessId": null,
+            "canPresaleNumber": 1528,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "Zhengxin-ZMM4V7/C54898577",
+            "leastPatchNumber": 15,
+            "lossNumber": 4,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2500,
+            "shopCostPrice": 0.02,
+            "preMinPurchaseNum": 960,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0094,
+            "componentCode": "C54898577",
+            "componentBrandEn": "Zhengxin",
+            "componentModelEn": "ZMM4V7",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822620760389312512-C54898577-front.jpg",
+            "dataManualUrl": null,
+            "dataManualFileAccessId": "",
+            "dataManualFileAccessIdUrl": null,
+            "dataManualOfficialLink": "",
+            "componentName": "Zhengxin ZMM4V7",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822620759172964352-C54898577-front.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822620759172964352-C54898577-front.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822620760389312512-C54898577-front.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822620759303127040-C54898577-back.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822620760414343168-C54898577-back.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822620759243591680-C54898577-white.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822620760041050112-C54898577-white.jpg",
+                "fileType": 3
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "LL-34",
+            "describe": "LL-34 Zener Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Operating Junction Temperature Range",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "1 Independent"
+              },
+              {
+                "attribute_name_en": "Impedance(Zzk)",
+                "attribute_value_name": "600\u03a9"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Impedance(Zzt)",
+                "attribute_value_name": "60\u03a9"
+              },
+              {
+                "attribute_name_en": "Zener Voltage(Range)",
+                "attribute_value_name": "4.4V~5V"
+              },
+              {
+                "attribute_name_en": "Zener Voltage(Nom)",
+                "attribute_value_name": "4.7V"
+              },
+              {
+                "attribute_name_en": "Pd - Power Dissipation",
+                "attribute_value_name": "500mW"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "500nA@1V"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Zener Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>ZMM4V7</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 60751292,
+            "componentLibraryType": "expand",
+            "stockCount": 2396,
+            "componentTypeEn": "Zener Diodes",
+            "erpComponentName": "ZMM4V7",
+            "componentSource": "shop",
+            "lcscGoodsUrl": null,
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0113
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.0089
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0075
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": 24999,
+                "productPrice": 0.0067
+              },
+              {
+                "startNumber": 25000,
+                "endNumber": 49999,
+                "productPrice": 0.006
+              },
+              {
+                "startNumber": 50000,
+                "endNumber": -1,
+                "productPrice": 0.0057
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 25000,
+                "endNumber": 49999,
+                "productPrice": 0.0058
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.0085
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0109
+              },
+              {
+                "startNumber": 50000,
+                "endNumber": -1,
+                "productPrice": 0.0054
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0072
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": 24999,
+                "productPrice": 0.0065
+              }
+            ],
+            "firstSortAccessId": null,
+            "secondSortAccessId": null,
+            "canPresaleNumber": 2385,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "CTK-ZMM4V7/C56375178",
+            "leastPatchNumber": 15,
+            "lossNumber": 4,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2500,
+            "shopCostPrice": 0.0276,
+            "preMinPurchaseNum": 1014,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0113,
+            "componentCode": "C56375178",
+            "componentBrandEn": "CTK",
+            "componentModelEn": "ZMM4V7",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822713899573972992-C56375178-front.jpg",
+            "dataManualUrl": null,
+            "dataManualFileAccessId": "",
+            "dataManualFileAccessIdUrl": null,
+            "dataManualOfficialLink": "",
+            "componentName": "CTK ZMM4V7",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822713898349236224-C56375178-front.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822713898349236224-C56375178-front.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822713899573972992-C56375178-front.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822713898496036864-C56375178-back.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822713899716169728-C56375178-back.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822713898541764608-C56375178-white.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822713899770560512-C56375178-white.jpg",
+                "fileType": 3
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "LL-34",
+            "describe": "LL-34 Zener Diodes ROHS",
+            "attributes": null,
+            "rankScore": null,
+            "firstSortName": "Zener Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>ZMM4V7</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 8539,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "Zener Diodes",
+            "erpComponentName": "ZMM4V7-M",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/zener-diodes_st-semtech-zmm4v7-m_C8060.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0181
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.0142
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0112
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": 24999,
+                "productPrice": 0.0099
+              },
+              {
+                "startNumber": 25000,
+                "endNumber": 49999,
+                "productPrice": 0.0088
+              },
+              {
+                "startNumber": 50000,
+                "endNumber": -1,
+                "productPrice": 0.0082
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 50000,
+                "endNumber": -1,
+                "productPrice": 0.0079
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.0136
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0175
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0108
+              },
+              {
+                "startNumber": 25000,
+                "endNumber": 49999,
+                "productPrice": 0.0085
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": 24999,
+                "productPrice": 0.0096
+              }
+            ],
+            "firstSortAccessId": "2dc9a747be3d4be78948b03a3063559a",
+            "secondSortAccessId": "8e9fb60235df452fb664abacee3f761d",
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "ST_Semtech-ZMM4V7M/C8060",
+            "leastPatchNumber": 15,
+            "lossNumber": 10,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2500,
+            "shopCostPrice": 0.04463,
+            "preMinPurchaseNum": 499,
+            "minPurchaseNum": 499,
+            "initialPrice": 0.0181,
+            "componentCode": "C8060",
+            "componentBrandEn": "ST(Semtech)",
+            "componentModelEn": "ZMM4V7-M",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821098077147226112-C8060-front.jpg",
+            "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810271812_ST-Semtech-ZMM4V7-M_C8060.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8586172233966899200-C8060.pdf?response-content-disposition=attachment%3B%20filename%3DC8060.pdf%3B%20filename%2A%3DUTF-8%27%27C8060.pdf&x-oss-date=20261222T170159Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=86dc2ef391cdabcbaa7bfbab19b961209bbacdadaf1a20f571104d0cc29e639f",
+            "dataManualOfficialLink": "",
+            "componentName": "ST(Semtech) ZMM4V7-M",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821098075935346688-C8060-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821098075935346688-C8060-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821098077147226112-C8060-front.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821098078245322752-C8060-%25E5%258F%258D%25E9%259D%25A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821098078937923584-C8060-back.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821098080456261632-C8060-%25E5%258C%2585%25E8%25A3%2585.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821098081470742528-C8060-package.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "LL-34",
+            "describe": "1 Independent 4.4V~5V 4.7V 500mW 500nA 600\u03a9 60\u03a9 LL-34 Zener Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Operating Junction Temperature Range",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "1 Independent"
+              },
+              {
+                "attribute_name_en": "Impedance(Zzk)",
+                "attribute_value_name": "600\u03a9"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Impedance(Zzt)",
+                "attribute_value_name": "60\u03a9"
+              },
+              {
+                "attribute_name_en": "Zener Voltage(Range)",
+                "attribute_value_name": "4.4V~5V"
+              },
+              {
+                "attribute_name_en": "Zener Voltage(Nom)",
+                "attribute_value_name": "4.7V"
+              },
+              {
+                "attribute_name_en": "Pd - Power Dissipation",
+                "attribute_value_name": "500mW"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "500nA"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Zener Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>ZMM4V7</span>-M",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 3411871,
+            "componentLibraryType": "expand",
+            "stockCount": 1392,
+            "componentTypeEn": "Zener Diodes",
+            "erpComponentName": "ZMM4V7-MS",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/zener-diodes_msksemi-zmm4v7-ms_C2982193.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0181
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.0147
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0101
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": 24999,
+                "productPrice": 0.0089
+              },
+              {
+                "startNumber": 25000,
+                "endNumber": 49999,
+                "productPrice": 0.0079
+              },
+              {
+                "startNumber": 50000,
+                "endNumber": -1,
+                "productPrice": 0.0073
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 25000,
+                "endNumber": 49999,
+                "productPrice": 0.0076
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0175
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.0141
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0097
+              },
+              {
+                "startNumber": 50000,
+                "endNumber": -1,
+                "productPrice": 0.0071
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": 24999,
+                "productPrice": 0.0086
+              }
+            ],
+            "firstSortAccessId": "2dc9a747be3d4be78948b03a3063559a",
+            "secondSortAccessId": "8e9fb60235df452fb664abacee3f761d",
+            "canPresaleNumber": 1376,
+            "componentProductType": 0,
+            "mergedComponentCode": "",
+            "urlSuffix": "MSKSEMI-ZMM4V7MS/C2982193",
+            "leastPatchNumber": 20,
+            "lossNumber": 10,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": "",
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2500,
+            "shopCostPrice": 0.04,
+            "preMinPurchaseNum": 499,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0181,
+            "componentCode": "C2982193",
+            "componentBrandEn": "MSKSEMI",
+            "componentModelEn": "ZMM4V7-MS",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822224031978618880-C2982193/C2982193-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2403020040_MSKSEMI-ZMM4V7-MS_C2982193.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8590226954063544320-C2982193.pdf?response-content-disposition=attachment%3B%20filename%3DC2982193.pdf%3B%20filename%2A%3DUTF-8%27%27C2982193.pdf&x-oss-date=20261222T170159Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=e20facb0e1e27f32eb6d8e997966b799131d7fdf2d466897690376139f7fe47e",
+            "dataManualOfficialLink": "",
+            "componentName": "MSKSEMI ZMM4V7-MS",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822224031197528064-C2982193/C2982193-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822224031197528064-C2982193/C2982193-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822224031978618880-C2982193/C2982193-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822224031403859968-C2982193/C2982193-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822224033148829696-C2982193/C2982193-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822224031416307712-C2982193/C2982193-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822224032434847744-C2982193/C2982193-%E7%99%BD.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822224031399530496-C2982193/C2982193-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822224032666345472-C2982193/C2982193-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "LL-34",
+            "describe": "1 Independent 4.4V~5V 4.7V 500mW 500nA 600\u03a9 60\u03a9 LL-34 Zener Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Operating Junction Temperature Range",
+                "attribute_value_name": "-55\u2103~+175\u2103"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "1 Independent"
+              },
+              {
+                "attribute_name_en": "Impedance(Zzk)",
+                "attribute_value_name": "600\u03a9"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Impedance(Zzt)",
+                "attribute_value_name": "60\u03a9"
+              },
+              {
+                "attribute_name_en": "Zener Voltage(Range)",
+                "attribute_value_name": "4.4V~5V"
+              },
+              {
+                "attribute_name_en": "Zener Voltage(Nom)",
+                "attribute_value_name": "4.7V"
+              },
+              {
+                "attribute_name_en": "Pd - Power Dissipation",
+                "attribute_value_name": "500mW"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "500nA"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Zener Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>ZMM4V7</span>-MS",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 8566090,
+            "componentLibraryType": "expand",
+            "stockCount": 1282,
+            "componentTypeEn": "Zener Diodes",
+            "erpComponentName": "ZMM4V7PF-M",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/zener-diodes_st-semtech-zmm4v7pf-m_C7497479.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0193
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.0154
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0121
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": 24999,
+                "productPrice": 0.0108
+              },
+              {
+                "startNumber": 25000,
+                "endNumber": 49999,
+                "productPrice": 0.0097
+              },
+              {
+                "startNumber": 50000,
+                "endNumber": -1,
+                "productPrice": 0.0091
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 25000,
+                "endNumber": 49999,
+                "productPrice": 0.0093
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0186
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.0149
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0117
+              },
+              {
+                "startNumber": 50000,
+                "endNumber": -1,
+                "productPrice": 0.0088
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": 24999,
+                "productPrice": 0.0104
+              }
+            ],
+            "firstSortAccessId": "2dc9a747be3d4be78948b03a3063559a",
+            "secondSortAccessId": "8e9fb60235df452fb664abacee3f761d",
+            "canPresaleNumber": 1270,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "ST_Semtech-ZMM4V7PFM/C7497479",
+            "leastPatchNumber": 15,
+            "lossNumber": 4,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2500,
+            "shopCostPrice": 0.04444,
+            "preMinPurchaseNum": 468,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0193,
+            "componentCode": "C7497479",
+            "componentBrandEn": "ST(Semtech)",
+            "componentModelEn": "ZMM4V7PF-M",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822390379525808128-C7497479/C7497479-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2308091126_ST-Semtech-ZMM4V7PF-M_C7497479.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8757131912659902464-C7497479.pdf?response-content-disposition=attachment%3B%20filename%3DC7497479.pdf%3B%20filename%2A%3DUTF-8%27%27C7497479.pdf&x-oss-date=20261222T170159Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=3015e187ff95d64a787223de8665b3d8fa38cc5e6b2dcff772449747ec70f376",
+            "dataManualOfficialLink": "",
+            "componentName": "ST(Semtech) ZMM4V7PF-M",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822390378469658624-C7497479/C7497479-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822390378469658624-C7497479/C7497479-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822390379525808128-C7497479/C7497479-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822390379069034496-C7497479/C7497479-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822390380289036288-C7497479/C7497479-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822390379132493824-C7497479/C7497479-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822390380125323264-C7497479/C7497479-%E7%99%BD.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822390379757035520-C7497479/C7497479-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822390381048610816-C7497479/C7497479-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "LL-34",
+            "describe": "-55\u2103~+175\u2103 1 Independent 4.4V~5V 4.7V 500mW 500nA 600\u03a9 60\u03a9 LL-34 Zener Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Operating Junction Temperature Range",
+                "attribute_value_name": "-55\u2103~+175\u2103"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "1 Independent"
+              },
+              {
+                "attribute_name_en": "Impedance(Zzk)",
+                "attribute_value_name": "600\u03a9"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Impedance(Zzt)",
+                "attribute_value_name": "60\u03a9"
+              },
+              {
+                "attribute_name_en": "Zener Voltage(Range)",
+                "attribute_value_name": "4.4V~5V"
+              },
+              {
+                "attribute_name_en": "Zener Voltage(Nom)",
+                "attribute_value_name": "4.7V"
+              },
+              {
+                "attribute_name_en": "Pd - Power Dissipation",
+                "attribute_value_name": "500mW"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "500nA"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Zener Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>ZMM4V7</span>PF-M",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          }
+        ],
+        "pageNum": 1,
+        "pageSize": 25,
+        "size": 0,
+        "startRow": 0,
+        "endRow": 0,
+        "pages": 1,
+        "prePage": 0,
+        "nextPage": 0,
+        "isFirstPage": false,
+        "isLastPage": false,
+        "hasPreviousPage": false,
+        "hasNextPage": false,
+        "navigatePages": 0,
+        "navigatepageNums": null,
+        "navigateFirstPage": 0,
+        "navigateLastPage": 0
+      },
+      "sortAndCountVoList": null,
+      "presaleTypeList": [],
+      "brandList": [],
+      "basePart": null,
+      "preferredPart": null,
+      "economicPart": null,
+      "standardPart": null,
+      "dataSheetPart": null,
+      "photo": null,
+      "queryString": "ZMM4V7"
+    },
+    "message": null
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "board_sha256": "89467e40ec7b4d8a45da65bb73c17f4707ec423d52641701296dad4654c3b827",
+  "preferred_power_width_mm": 0.5,
+  "power_length_mm_by_width": {
+    "0.3": 12.796,
+    "0.5": 254.211
+  },
+  "unlocked_narrow_segments": [],
+  "ground_via_count": 23,
+  "rear_minus12_label_visible_in_native_geometry": {
+    "text": "-12V",
+    "pin": "1",
+    "at_mm": [
+      91.98,
+      58.12
+    ],
+    "angle_degrees": 90,
+    "side": "B.Silkscreen",
+    "mirrored_for_rear_view": true
+  },
+  "physical_connector_and_cable_fit_verified": false
+}

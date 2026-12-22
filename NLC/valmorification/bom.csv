@@ -1,20 +1,22 @@
-References,Quantity,Value,Footprint,Fit A0,Notes
-"R1,R10,R11,R15,R16,R17,R2,R20,R21,R3,R5,R7,R8",13,100k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W."
-"C911,C912",2,100n,Capacitor_SMD:C_0805_2012Metric,YES,"Nonpolar MLCC, >=25 V X7R, 0805."
-R13,1,10M,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for high-impedance nodes."
-R12,1,10k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W."
-"C901,C902",2,10u 25V,Capacitor_SMD:C_0805_2012Metric,YES,Nonpolar 10uF >=25 V X5R/X7R MLCC in 0805 (e.g. Murata GRM21BR61E106KA73L or Taiyo Yuden TMK212BBJ106MG-T). Check effective capacitance under DC bias.
-"R19,R22,R23",3,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W."
-R9,1,1k8,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W."
-"R14,R18",2,220k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W."
-C2,1,22n C0G,Capacitor_SMD:C_0805_2012Metric,YES,"C0G/NP0, >=25 V (50 V typical), 0805."
-C1,1,22p C0G,Capacitor_SMD:C_0805_2012Metric,YES,"C0G/NP0, >=25 V (50 V typical), 0805."
-"R24,R4,R6",3,3k3,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W."
-D1,1,3mm RED,LED_THT:LED_D3.0mm,YES,"3 mm diffused red; pad 1 cathode, pad 2 anode."
-"RV1,RV2,RV3,RV4",4,B100k,Arcore:Alpha_RD901F_A4729,YES,"Alpha RD901F-40-15K-B100K, Tayda A-4729; 6 mm T18 spline; use knobs at most 10 mm diameter, or bare splined shafts. Seat height 10 mm."
-"Q2,Q4",2,BC847,Package_TO_SOT_SMD:SOT-23,YES,"BC847 (NPN) / BC857 (PNP), SOT-23: 1 B, 2 E, 3 C."
-"Q1,Q3",2,BC857,Package_TO_SOT_SMD:SOT-23,YES,"BC847 (NPN) / BC857 (PNP), SOT-23: 1 B, 2 E, 3 C."
-J1,1,EURORACK 10 UNSHROUDED,Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical,YES,"Unshrouded 2x5 / 2.54 mm header, rear mount. Cable red stripe at pins 1/2: -12V; verify orientation. Boxed IDC headers do not fit this footprint."
-"D901,D902",2,MBR0540,Diode_SMD:D_SOD-123,YES,"MBR0540 40 V / 0.5 A, SOD-123, series reverse-polarity protection; pad 1 cathode."
-"J10,J11,J12,J13,J14,J15",6,PJ301M-12,Arcore:Thonkiconn_PJ301M12,YES,Thonk PJ301M-12 exact drawing; nominal 1 mm spacer to match 10 mm pot seat height.
-U1,1,TL074,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,YES,Exact package in Footprint column; orient by pin 1.
+References,Quantity,Value,Footprint,Fit A0,Notes,Manufacturer,MPN,LCSC Part #,Supplier code,Assembly
+"R1,R10,R11,R15,R16,R17,R2,R20,R21,R3,R5,R7,R8",13,100k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-07100KL,C96346,,Bottom SMT
+"C911,C912",2,100n,Capacitor_SMD:C_0805_2012Metric,YES,"Nonpolar MLCC, >=25 V X7R, 0805.",Murata Electronics,GRM21BR71H104KA01L,C77082,,Bottom SMT
+R13,1,10M,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for high-impedance nodes.",YAGEO,RC0805FR-0710ML,C114525,,Bottom SMT
+R12,1,10k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-0710KL,C84376,,Bottom SMT
+"C901,C902",2,10u 25V,Capacitor_SMD:C_0805_2012Metric,YES,"Murata GRM21BR61E106KA73L only for A0: nonpolar 10uF 25 V X5R 0805. Effective capacitance, leakage and timing must be measured, especially Sloth; no automatic equivalent substitutions.",Murata Electronics,GRM21BR61E106KA73L,C84416,,Bottom SMT
+D2,1,1N4148W,Diode_SMD:D_SOD-123,YES,1N4148W; SOD-123; pad 1 cathode.,Diodes Incorporated,1N4148W-7-F,C83528,,Bottom SMT
+"R22,R23",2,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, 0.5 W. Vishay CRCW08051K00FKEAHP; output series resistor. Retain the higher rating when substituting; check thermal derating.",Vishay Intertech,CRCW08051K00FKEAHP,C844603,,Bottom SMT
+R19,1,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-071KL,C95781,,Bottom SMT
+R9,1,1k8,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-071K8L,C137579,,Bottom SMT
+"R14,R18",2,220k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-07220KL,C137568,,Bottom SMT
+C2,1,22n C0G,Capacitor_SMD:C_0805_2012Metric,YES,"C0G/NP0, >=25 V (50 V typical), 0805.",Murata Electronics,GRM21B5C1H223JA01L,C77069,,Bottom SMT
+C1,1,22p C0G,Capacitor_SMD:C_0805_2012Metric,YES,"C0G/NP0, >=25 V (50 V typical), 0805.",KEMET,C0805C220J5GACTU,C22401914,,Bottom SMT
+"R24,R4,R6",3,3k3,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-073K3L,C114531,,Bottom SMT
+D1,1,3mm RED,LED_THT:LED_D3.0mm,YES,"3 mm diffused red; pad 1 cathode, pad 2 anode.",Kingbright,L-934ID,,,Manual after reflow
+"RV1,RV2,RV3,RV4",4,B100k,Arcore:Alpha_RD901F_A4729,YES,"Alpha RD901F-40-15K-B100K, Tayda A-4729; 6 mm T18 spline; use knobs at most 10 mm diameter, or bare splined shafts. Seat height 10 mm.",Alpha,RD901F-40-15K-B100K,,Tayda A-4729,Manual after reflow
+"Q2,Q4",2,BC847,Package_TO_SOT_SMD:SOT-23,YES,"BC847 (NPN), SOT-23: 1 B, 2 E, 3 C.",Nexperia,"BC847B,215",C57668,,Bottom SMT
+"Q1,Q3",2,BC857,Package_TO_SOT_SMD:SOT-23,YES,"BC857 (PNP), SOT-23: 1 B, 2 E, 3 C.",Nexperia,"BC857B,215",C59205,,Bottom SMT
+J1,1,EURORACK 10 UNSHROUDED,Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical,YES,"Unshrouded 2x5 / 2.54 mm header, rear mount. Cable red stripe at pins 1/2: -12V; verify orientation. Boxed IDC headers do not fit this footprint.",Harwin,M20-9980546,,,Manual after reflow
+"D901,D902",2,MBR0540,Diode_SMD:D_SOD-123,YES,"MBR0540 40 V / 0.5 A, SOD-123, series reverse-polarity protection; pad 1 cathode.",onsemi,MBR0540T1G,C21353,,Bottom SMT
+"J10,J11,J12,J13,J14,J15",6,PJ301M-12,Arcore:Thonkiconn_PJ301M12,YES,"Thonk PJ301M-12; nominal 1 mm insulating spacer to match 10 mm pot seat. With 1.6 mm PCB, nominal pin protrusion is 0.9 mm; dry-fit and qualify solder joints before a batch.",Thonk,PJ301M-12,,Thonkiconn PJ301M-12,Manual after reflow
+U1,1,TL074,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,YES,Genuine JFET-input device; locked manufacturer/MPN and package in BOM. Do not substitute TL07xH or a generic compatible op-amp. Pin 1 matters.,Texas Instruments,TL074CPWR,C96507,,Bottom SMT

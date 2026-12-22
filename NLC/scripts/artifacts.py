@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib,json,os,subprocess,sys
 from zipfile import ZipFile,ZIP_DEFLATED
 from via_rules import require_clear,require_rule
+from check_manufacturing import require as require_manufacturing
 ROOT=Path(__file__).resolve().parents[1]
 CLI='/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli'
 
@@ -32,7 +33,7 @@ def check_panel(slug):
 
 def export(slug,only_panel=False,only_electronics=False):
     root=ROOT/slug;v=root/'validation'
-    if not only_panel:require_clear(root,slug)
+    if not only_panel:require_clear(root,slug);require_manufacturing(root,slug)
     for kind in ('erc','pcb-drc','panel-drc'):
         d=json.loads((v/(kind+'.json')).read_text())
         assert not ([q for sh in d['sheets'] for q in sh['violations']] if kind=='erc' else sum((d[k] for k in ('violations','unconnected_items','schematic_parity')),[])),kind

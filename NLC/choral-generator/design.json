@@ -81,7 +81,7 @@
       "kind": "switch",
       "x": 79,
       "y": 24,
-      "label": "+ / -",
+      "label": "UP - / DOWN +",
       "hole": 6.5,
       "up_label": "-",
       "down_label": "+",
@@ -156,7 +156,7 @@
       "kind": "switch",
       "x": 79,
       "y": 44,
-      "label": "+ / -",
+      "label": "UP - / DOWN +",
       "hole": 6.5,
       "up_label": "-",
       "down_label": "+",
@@ -231,7 +231,7 @@
       "kind": "switch",
       "x": 79,
       "y": 64,
-      "label": "+ / -",
+      "label": "UP - / DOWN +",
       "hole": 6.5,
       "up_label": "-",
       "down_label": "+",
@@ -898,7 +898,7 @@
     "U15": {
       "kind": "BBD",
       "value": "V3207D",
-      "footprint": "Package_DIP:DIP-8_W7.62mm",
+      "footprint": "Package_DIP:DIP-8_W7.62mm_Socket",
       "lib": "Arcore:V3207",
       "pins": {
         "1": "GND",
@@ -1313,7 +1313,9 @@
       "description": "",
       "dnp": false,
       "uuid": "b3e067c6-5d12-5f12-b448-aa9f578e6473",
-      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/8468de39-f92a-57d7-a780-9347aad10c60"
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/8468de39-f92a-57d7-a780-9347aad10c60",
+      "power_rating_w": 0.5,
+      "manufacturer_part_number": "CRCW08051K00FKEAHP"
     },
     "R135": {
       "kind": "R",
@@ -2028,7 +2030,7 @@
     "U25": {
       "kind": "BBD",
       "value": "V3207D",
-      "footprint": "Package_DIP:DIP-8_W7.62mm",
+      "footprint": "Package_DIP:DIP-8_W7.62mm_Socket",
       "lib": "Arcore:V3207",
       "pins": {
         "1": "GND",
@@ -2443,7 +2445,9 @@
       "description": "",
       "dnp": false,
       "uuid": "9f46e3db-653a-5d02-baa4-15ba6fa43f50",
-      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/07d8d31c-c1bf-58d9-896c-d10fecc495e0"
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/07d8d31c-c1bf-58d9-896c-d10fecc495e0",
+      "power_rating_w": 0.5,
+      "manufacturer_part_number": "CRCW08051K00FKEAHP"
     },
     "R235": {
       "kind": "R",
@@ -3137,7 +3141,7 @@
     "U35": {
       "kind": "BBD",
       "value": "V3207D",
-      "footprint": "Package_DIP:DIP-8_W7.62mm",
+      "footprint": "Package_DIP:DIP-8_W7.62mm_Socket",
       "lib": "Arcore:V3207",
       "pins": {
         "1": "GND",
@@ -3552,7 +3556,9 @@
       "description": "",
       "dnp": false,
       "uuid": "4faa710c-b6d5-5e57-a5d0-d17101039db9",
-      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/c1a3490f-dc13-507b-88ca-a1789cb57414"
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/c1a3490f-dc13-507b-88ca-a1789cb57414",
+      "power_rating_w": 0.5,
+      "manufacturer_part_number": "CRCW08051K00FKEAHP"
     },
     "R335": {
       "kind": "R",
@@ -3740,7 +3746,9 @@
       "description": "",
       "dnp": false,
       "uuid": "3438994e-3fe4-555b-a4b4-b50028da8e41",
-      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/e7b3593b-714e-5fd2-bd25-e3426e761d96"
+      "path": "/537928e1-b983-539e-a2c5-7d9c4d4aef52/e7b3593b-714e-5fd2-bd25-e3426e761d96",
+      "power_rating_w": 0.5,
+      "manufacturer_part_number": "CRCW08051K00FKEAHP"
     },
     "J400": {
       "kind": "JACK",

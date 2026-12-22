@@ -26,6 +26,8 @@ def main():
             pins[node.attrib['ref'],node.attrib['pin']]=net.attrib['name']
     actual={r:values[r] for r in refs}
     assert actual=={'Q1':'BC857','Q2':'BC847','Q3':'BC857','Q4':'BC847'},actual
+    assert values['D2']=='1N4148W'
+    assert pins['D2','1']==pins['D1','2'] and pins['D2','2']==pins['D1','1']=='GND','LED protection must be antiparallel'
     out=ROOT/'valmorification/validation/current-steering';out.mkdir(exist_ok=True)
     result={'native_netlist_sha256':hashlib.sha256(native.read_bytes()).hexdigest(),
             'method':'DC half-cycles: servo held at +/-8 V through 10k; summing node held at 0 V; one control base raised by 20 mV.',

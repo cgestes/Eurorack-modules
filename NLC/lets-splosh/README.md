@@ -23,11 +23,11 @@ All resistor quantities were reconciled against the source BOM; source-dependent
 
 Use the [front](output/pdf/assembly-F.pdf) and [rear](output/pdf/assembly-B.pdf) assembly drawings for references and polarity; dense references are on fabrication layers. Rear drawings are mirrored to show the soldering side. The position CSV uses KiCad board coordinates and must be checked by an assembler before automated placement.
 
-Print the fit sheet at 100% and measure its scale. Dry-fit the exact purchased controls, LEDs, nuts, knobs, washers and rail screws. Pots use the Alpha RD901F vertical family; jacks use the exact Thonk PJ301M-12 geometry. The nominal pot seat is 10 mm above the PCB, jack 9 mm and toggle 9.5 mm: start with **1 mm jack spacers and 0.5 mm toggle spacers**, and verify pin protrusion and seating. Remove a pot locator lug if present. Mount controls loosely to the panel, align the PCB, then solder without forcing the board to bend.
+Print the fit sheet at 100% and verify its scale. This board has jacks and LEDs only. Seat the Thonk PJ301M-12 jacks directly on the PCB (9 mm body height); no pot-height spacers or toggle hardware are used. Fit the panel nuts before soldering, and set LED height against the panel. Dry-fit rail screws and patch plugs.
 
-Fit SMD parts first. Confirm diode bands, IC pin 1, transistor pinouts and power-header orientation using the assembly drawings. Power-header pins 1/2 are -12V, 3–8 GND and 9/10 +12V. First power-up should use current-limited ±12V supplies. Measure rails, current draw and DC outputs before connecting other modules. Follow the source guide's module-specific setup; no bench current or performance measurements are claimed here.
+Fit SMD parts first. Confirm diode bands, IC pin 1, power-header orientation using the assembly drawings. Power-header pins 1/2 are -12V, 3–8 GND and 9/10 +12V. First power-up should use current-limited ±12V supplies. Measure rails, current draw and DC outputs before connecting other modules. Follow the source guide's module-specific setup; no bench current or performance measurements are claimed here.
 
-Additional hardware: 12.5 mm maximum knobs for each pot, control nuts/washers, the spacers above, appropriate rack screws and a keyed Eurorack power ribbon. Cable clearance, actual part tolerances, board/panel spacing and rail fit remain unverified.
+Additional hardware: jack nuts/washers, four rack screws/washers matching the rails, and a keyed Eurorack power ribbon. All 16 LEDs install with the cathode on pad 1; copper routing sets the negative-indicator polarity. Cable clearance and actual fit still require a physical prototype.
 
 ## Checks and exports
 
@@ -39,4 +39,8 @@ Each ZIP is a separate **prototype** fabrication order: two copper layers, 1 oz,
 
 Native files can be opened and edited directly. The shared [generator instructions](../BUILD.md) describe regeneration; generators overwrite manual CAD edits, and replacing placement invalidates old routing.
 
-The [review follow-up](../REVIEW-FOLLOWUP.md) records the remaining narrow supply sections and trace-resistance estimates. The rear **-12V** marking identifies the cable stripe end outside the header body; check the real plug before power-up. Dense component references still rely on the current front/rear assembly PDFs.
+The [review follow-up](../REVIEW-FOLLOWUP.md) records the remaining narrow supply sections and trace-resistance estimates. The rear **1/2:-12V** marking identifies the negative supply pin pair outside the header body; check the real plug before power-up. Dense component references still rely on the current front/rear assembly PDFs.
+
+## Bottom-side prototype PCBA
+
+The [JLCPCB BOM/CPL and manual-assembly instructions](output/pcba/README.md) cover bottom-side SMT on this two-layer board. Controls and other listed through-hole parts are installed by hand after reflow. See [collection manufacturing readiness](../MANUFACTURING-READINESS-2026-12-22.md) for sourcing holds, fixed review findings and outstanding fit/bench qualification.

@@ -1,14 +1,14 @@
 {
-  "board_sha256": "0a0be5a606b37f48526f923f5cda0893b7decbc6c39fdc6f10b75fe3517fd5ca",
+  "board_sha256": "79bd5afba13eeedad178d5896446b88bcd379ddf52c09af03604767d0f7831e5",
   "all_local_supply_and_return_tracks_preserved": true,
   "solder_pad_vias": {
-    "vias": 56,
+    "vias": 83,
     "smd_pads": 110,
     "minimum_required_hole_to_pad_mm": 0.15,
     "pad_polygon_error_mode": "ERROR_OUTSIDE",
     "pad_polygon_max_error_mm": 0.001,
     "comparison_tolerance_mm": 0,
-    "tightest_hole_to_smd_pad_mm": 0.1515,
+    "tightest_hole_to_smd_pad_mm": 0.1523,
     "vias_in_smd_pads": 0,
     "offenders": []
   },
@@ -19,12 +19,12 @@
       "pin": "4",
       "rail": "+12V",
       "capacitor": "C911",
-      "supply_pad_distance_mm": 2.9967,
+      "supply_pad_distance_mm": 2.3005,
       "return_via_mm": [
-        1.775,
-        41.55
+        10.0,
+        91.4125
       ],
-      "native_pad_distance_mm": 2.9967,
+      "native_pad_distance_mm": 2.3005,
       "direct_same_side_connection_verified": true
     },
     {
@@ -32,12 +32,12 @@
       "pin": "11",
       "rail": "-12V",
       "capacitor": "C912",
-      "supply_pad_distance_mm": 3.0871,
+      "supply_pad_distance_mm": 2.4505,
       "return_via_mm": [
-        18.225,
-        41.55
+        13.0,
+        77.9375
       ],
-      "native_pad_distance_mm": 3.0871,
+      "native_pad_distance_mm": 2.4505,
       "direct_same_side_connection_verified": true
     },
     {
@@ -45,12 +45,12 @@
       "pin": "8",
       "rail": "+12V",
       "capacitor": "C913",
-      "supply_pad_distance_mm": 2.5505,
+      "supply_pad_distance_mm": 2.4505,
       "return_via_mm": [
-        17.725,
-        29.955
+        11.905,
+        19.325
       ],
-      "native_pad_distance_mm": 2.5505,
+      "native_pad_distance_mm": 2.4505,
       "direct_same_side_connection_verified": true
     },
     {
@@ -60,8 +60,8 @@
       "capacitor": "C914",
       "supply_pad_distance_mm": 1.9506,
       "return_via_mm": [
-        7.275,
-        21.145
+        3.095,
+        29.775
       ],
       "native_pad_distance_mm": 1.9506,
       "direct_same_side_connection_verified": true
@@ -101,7 +101,31 @@
       ]
     },
     {
+      "purpose": "stitch_0_1",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "stitch_0_2",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
       "purpose": "stitch_0_4",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "stitch_1_1",
       "via_present": true,
       "filled_ground_layers": [
         "F.Cu",

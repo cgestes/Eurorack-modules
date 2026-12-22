@@ -124,5 +124,48 @@
     "action": "remove_stranded_thermal",
     "reference": "J11",
     "pad": "S"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "RV23",
+    "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J12",
+    "pad": "S"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "D113",
+    "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "RV23",
+    "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J12",
+    "pad": "S"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "D113",
+    "pad": "1"
+  },
+  {
+    "action": "reviewed_vertex",
+    "endpoints_updated": 2,
+    "net": "X_RP",
+    "from_mm": [
+      77.8637,
+      125.8188
+    ],
+    "to_mm": [
+      77.9437,
+      125.7988
+    ]
   }
 ]

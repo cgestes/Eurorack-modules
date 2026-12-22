@@ -13,3 +13,7 @@ Our BOM follows the source schematic where its component counts disagree with th
 [Schematic PDF](output/pdf/bindubba-schematic.pdf) · [**A3** 1:1 fit sheet](output/pdf/panel-fit-check.pdf) · [Front assembly](output/pdf/assembly-F.pdf) · [Rear assembly](output/pdf/assembly-B.pdf) · [Prototype fabrication files](output/fabrication/)
 
 CAD and static logic checks are recorded in [the addition review](../RHYTHM-ADDITIONS.md). Physical fit, jump timing, CV accuracy, slew range and power-up remain untested. Print the fit sheet on **A3 landscape at 100%**, verify its 100 mm scale, and dry-fit the exact controls, formed vactrol leads, washers and spacers before ordering a batch.
+
+## Bottom-side prototype PCBA
+
+The [JLCPCB BOM/CPL and manual-assembly instructions](output/pcba/README.md) cover bottom-side SMT on this two-layer board. Controls and other listed through-hole parts are installed by hand after reflow. See [collection manufacturing readiness](../MANUFACTURING-READINESS-2026-12-22.md) for sourcing holds, fixed review findings and outstanding fit/bench qualification.

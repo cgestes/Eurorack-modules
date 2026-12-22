@@ -1,0 +1,267 @@
+{
+  "query": "CD4024BM96",
+  "observed_at_utc": "2026-12-22T17:02:20.947858+00:00",
+  "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
+  "response": {
+    "code": 200,
+    "data": {
+      "componentPageInfo": {
+        "total": 1,
+        "list": [
+          {
+            "componentId": 168882,
+            "componentLibraryType": "expand",
+            "stockCount": 4667,
+            "componentTypeEn": "Counters, Dividers",
+            "erpComponentName": "24MHz 7\u4f4d\u4e8c\u8fdb\u5236\u8ba1\u6570\u5668",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/counters-dividers_texas-instruments-cd4024bm96_C157535.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.6138
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 29,
+                "productPrice": 0.5014
+              },
+              {
+                "startNumber": 30,
+                "endNumber": 99,
+                "productPrice": 0.4461
+              },
+              {
+                "startNumber": 100,
+                "endNumber": 499,
+                "productPrice": 0.3891
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.3566
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.3224
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.5912
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 29,
+                "productPrice": 0.483
+              },
+              {
+                "startNumber": 30,
+                "endNumber": 99,
+                "productPrice": 0.4297
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.3435
+              },
+              {
+                "startNumber": 100,
+                "endNumber": 499,
+                "productPrice": 0.3748
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.3105
+              }
+            ],
+            "firstSortAccessId": "4df5ced1315c4bd285a97161ea2bc238",
+            "secondSortAccessId": "c39bec22f5af4595a2fef84b477f6b7a",
+            "canPresaleNumber": 4645,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "TexasInstruments-CD4024BM96/C157535",
+            "leastPatchNumber": 0,
+            "lossNumber": 0,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2500,
+            "shopCostPrice": 1.64913,
+            "preMinPurchaseNum": 18,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.6138,
+            "componentCode": "C157535",
+            "componentBrandEn": "Texas Instruments",
+            "componentModelEn": "CD4024BM96",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821265598357962752-C157535/C157535-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Texas-Instruments-CD4024BM96_C157535.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8586195100007878656-C157535.pdf?response-content-disposition=attachment%3B%20filename%3DC157535.pdf%3B%20filename%2A%3DUTF-8%27%27C157535.pdf&x-oss-date=20261222T170220Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi7P2DPf%2BmO111LCGcBWF004DQch1raiT0zz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qboZ%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWkolSv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIEegC9KKWD5sagAGVGG%2BUSg%2Bca4GT0c3FgTHyyOPrMa3dpWIn98xYYfmh7gHgnmP%2BFpIdMkNF3ixN0GLLJ94MnR3TSmxB6P3iIMMGjEOVLs68g2TaBdOlWIB8LJ07f58Ypkaw08ox8OwunNEId6mR0J%2FkcbbDOnG%2F9J8FUNnJrUXnQtPmNIwjTTwFTyAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jpCGMJu2Tcrmr347NVMGYBm81%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=33f3b2c2d151f381061e48fc62a9a9c3e3cd9a9a9f7ca81b3a7bf813674113f0",
+            "dataManualOfficialLink": "https://www.ti.com/cn/lit/gpn/cd4024b",
+            "componentName": "TI CD4024BM96",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821265597091143680-C157535/C157535-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821265597091143680-C157535/C157535-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821265598357962752-C157535/C157535-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821265599620038656-C157535/C157535-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821265600663879680-C157535/C157535-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821265601335644160-C157535/C157535-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821265602640347136-C157535/C157535-%E7%99%BD.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821265604263813120-C157535/C157535-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821265605501132800-C157535/C157535-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOIC-14",
+            "describe": "-55\u2103~+125\u2103 1 180ns 24MHz 3V~18V 7 Asynchronous Divide-by-2 Falling Edge Up Counter SOIC-14 Counters, Dividers ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "-55\u2103~+125\u2103"
+              },
+              {
+                "attribute_name_en": "Propagation Delay",
+                "attribute_value_name": "180ns"
+              },
+              {
+                "attribute_name_en": "Count Rate",
+                "attribute_value_name": "24MHz"
+              },
+              {
+                "attribute_name_en": "Logic Type",
+                "attribute_value_name": "Divide-by-2"
+              },
+              {
+                "attribute_name_en": "Trigger Type",
+                "attribute_value_name": "Falling Edge"
+              },
+              {
+                "attribute_name_en": "Direction",
+                "attribute_value_name": "Up Counter"
+              },
+              {
+                "attribute_name_en": "Series",
+                "attribute_value_name": "CD4000"
+              },
+              {
+                "attribute_name_en": "Power Dissipation",
+                "attribute_value_name": "500mW"
+              },
+              {
+                "attribute_name_en": "Voltage - Supply",
+                "attribute_value_name": "3V~18V"
+              },
+              {
+                "attribute_name_en": "Features",
+                "attribute_value_name": "Reset function"
+              },
+              {
+                "attribute_name_en": "Number of Elements",
+                "attribute_value_name": "1"
+              },
+              {
+                "attribute_name_en": "Timing",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Reset",
+                "attribute_value_name": "Asynchronous"
+              },
+              {
+                "attribute_name_en": "Resolution",
+                "attribute_value_name": "7"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Counters, Dividers",
+            "secondSortName": "Logic",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>CD4024BM96</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          }
+        ],
+        "pageNum": 1,
+        "pageSize": 25,
+        "size": 0,
+        "startRow": 0,
+        "endRow": 0,
+        "pages": 1,
+        "prePage": 0,
+        "nextPage": 0,
+        "isFirstPage": false,
+        "isLastPage": false,
+        "hasPreviousPage": false,
+        "hasNextPage": false,
+        "navigatePages": 0,
+        "navigatepageNums": null,
+        "navigateFirstPage": 0,
+        "navigateLastPage": 0
+      },
+      "sortAndCountVoList": null,
+      "presaleTypeList": [],
+      "brandList": [],
+      "basePart": null,
+      "preferredPart": null,
+      "economicPart": null,
+      "standardPart": null,
+      "dataSheetPart": null,
+      "photo": null,
+      "queryString": "CD4024BM96"
+    },
+    "message": null
+  }
+}

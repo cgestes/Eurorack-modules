@@ -1,0 +1,218 @@
+{
+  "hypster": {
+    "reports": {
+      "erc": 0,
+      "pcb-drc": 0,
+      "panel-drc": 0
+    },
+    "fabrication_hashes_match": true,
+    "front_panel_credit": "NLC",
+    "board_checks": {
+      "components": 171,
+      "controls_aligned_to_panel": 24,
+      "all_pad_nets_match_captured_schematic": true,
+      "solder_mask_opened_through_hole_pads": 103,
+      "track_and_via_items": 1985,
+      "vias": 241,
+      "ground_zones": 2,
+      "physical_fit_verified": false,
+      "bench_audio_verified": false
+    },
+    "native_board_sha256": "31c36d29d0f8da376e29731a1b35685c5e281c363f277c175a7ceb2db97e00ed"
+  },
+  "triple-sloth": {
+    "reports": {
+      "erc": 0,
+      "pcb-drc": 0,
+      "panel-drc": 0
+    },
+    "fabrication_hashes_match": true,
+    "front_panel_credit": "NLC",
+    "board_checks": {
+      "components": 111,
+      "controls_aligned_to_panel": 18,
+      "all_pad_nets_match_captured_schematic": true,
+      "solder_mask_opened_through_hole_pads": 78,
+      "track_and_via_items": 1147,
+      "vias": 98,
+      "ground_zones": 2,
+      "physical_fit_verified": false,
+      "bench_audio_verified": false
+    },
+    "native_board_sha256": "e665824fa3b166d76be57152b033c31bd45b8ea6acec6ffc5652cbff3fabbaf2"
+  },
+  "bongo-fury": {
+    "reports": {
+      "erc": 0,
+      "pcb-drc": 0,
+      "panel-drc": 0
+    },
+    "fabrication_hashes_match": true,
+    "front_panel_credit": "NLC",
+    "board_checks": {
+      "components": 95,
+      "solder_mask_opened_through_hole_pads": 82,
+      "controls_aligned_to_panel": 18,
+      "jack_barrel_clearance_holes": 9,
+      "DNP": [
+        "D304",
+        "D305"
+      ],
+      "track_and_via_items": 646,
+      "vias": 45,
+      "ground_zones": 2,
+      "power_pinout": "1/2 -12V; 3-8 GND; 9/10 +12V",
+      "polarity_and_pot_wipers_checked": true,
+      "physical_fit_verified": false,
+      "bench_audio_verified": false
+    },
+    "native_board_sha256": "89467e40ec7b4d8a45da65bb73c17f4707ec423d52641701296dad4654c3b827"
+  },
+  "lets-splosh": {
+    "reports": {
+      "erc": 0,
+      "pcb-drc": 0,
+      "panel-drc": 0
+    },
+    "fabrication_hashes_match": true,
+    "front_panel_credit": "NLC",
+    "board_checks": {
+      "components": 161,
+      "controls_aligned_to_panel": 36,
+      "all_pad_nets_match_captured_schematic": true,
+      "solder_mask_opened_through_hole_pads": 122,
+      "track_and_via_items": 1485,
+      "vias": 157,
+      "ground_zones": 2,
+      "physical_fit_verified": false,
+      "bench_audio_verified": false
+    },
+    "native_board_sha256": "5bdf38aab9397dacb8d7b12a8a2a8a1ef58ea7899e58882fe3365b1c916d7e86"
+  },
+  "choral-generator": {
+    "reports": {
+      "erc": 0,
+      "pcb-drc": 0,
+      "panel-drc": 0
+    },
+    "fabrication_hashes_match": true,
+    "front_panel_credit": "NLC",
+    "board_checks": {
+      "components": 252,
+      "controls_aligned_to_panel": 25,
+      "all_pad_nets_match_captured_schematic": true,
+      "solder_mask_opened_through_hole_pads": 167,
+      "track_and_via_items": 2863,
+      "vias": 285,
+      "ground_zones": 2,
+      "physical_fit_verified": false,
+      "bench_audio_verified": false
+    },
+    "native_board_sha256": "0f0c90b9bfc2fedac0c0be30f081c92f6006a9777225b435191462160b1893c1"
+  },
+  "razors": {
+    "reports": {
+      "erc": 0,
+      "pcb-drc": 0,
+      "panel-drc": 0
+    },
+    "fabrication_hashes_match": true,
+    "front_panel_credit": "NLC",
+    "board_checks": {
+      "components": 57,
+      "controls_aligned_to_panel": 10,
+      "all_pad_nets_match_captured_schematic": true,
+      "solder_mask_opened_through_hole_pads": 54,
+      "track_and_via_items": 630,
+      "vias": 56,
+      "ground_zones": 2,
+      "physical_fit_verified": false,
+      "bench_audio_verified": false
+    },
+    "native_board_sha256": "0a0be5a606b37f48526f923f5cda0893b7decbc6c39fdc6f10b75fe3517fd5ca"
+  },
+  "valmorification": {
+    "reports": {
+      "erc": 0,
+      "pcb-drc": 0,
+      "panel-drc": 0
+    },
+    "fabrication_hashes_match": true,
+    "front_panel_credit": "NLC",
+    "board_checks": {
+      "components": 49,
+      "controls_aligned_to_panel": 11,
+      "all_pad_nets_match_captured_schematic": true,
+      "solder_mask_opened_through_hole_pads": 56,
+      "track_and_via_items": 490,
+      "vias": 48,
+      "ground_zones": 2,
+      "physical_fit_verified": false,
+      "bench_audio_verified": false
+    },
+    "native_board_sha256": "4cea448095799d91dc19b9a0e89bbd02366b578e43412dfa7d1ade8ae1e1da8b"
+  },
+  "beat-freqs": {
+    "reports": {
+      "erc": 0,
+      "pcb-drc": 0,
+      "panel-drc": 0
+    },
+    "fabrication_hashes_match": true,
+    "front_panel_credit": "NLC",
+    "board_checks": {
+      "components": 130,
+      "controls_aligned_to_panel": 34,
+      "all_pad_nets_match_captured_schematic": true,
+      "solder_mask_opened_through_hole_pads": 114,
+      "track_and_via_items": 1557,
+      "vias": 156,
+      "ground_zones": 2,
+      "physical_fit_verified": false,
+      "bench_audio_verified": false
+    },
+    "native_board_sha256": "230ba44c2f29389dbdc8bf4e785dd913492fe99ec83008ff4c41fb004ed9abf6"
+  },
+  "bindubba": {
+    "reports": {
+      "erc": 0,
+      "pcb-drc": 0,
+      "panel-drc": 0
+    },
+    "fabrication_hashes_match": true,
+    "front_panel_credit": "NLC",
+    "board_checks": {
+      "components": 244,
+      "controls_aligned_to_panel": 63,
+      "all_pad_nets_match_captured_schematic": true,
+      "solder_mask_opened_through_hole_pads": 256,
+      "track_and_via_items": 3009,
+      "vias": 340,
+      "ground_zones": 2,
+      "physical_fit_verified": false,
+      "bench_audio_verified": false
+    },
+    "native_board_sha256": "f414752a56d89bb50be8d612f3927d63ef29f52a7238e05331fad4270ccc355e"
+  },
+  "divide-and-conquer": {
+    "reports": {
+      "erc": 0,
+      "pcb-drc": 0,
+      "panel-drc": 0
+    },
+    "fabrication_hashes_match": true,
+    "front_panel_credit": "NLC",
+    "board_checks": {
+      "components": 121,
+      "controls_aligned_to_panel": 26,
+      "all_pad_nets_match_captured_schematic": true,
+      "solder_mask_opened_through_hole_pads": 98,
+      "track_and_via_items": 1532,
+      "vias": 160,
+      "ground_zones": 2,
+      "physical_fit_verified": false,
+      "bench_audio_verified": false
+    },
+    "native_board_sha256": "2218e69c460f44aa7d5d2cafb7b27aaf4689bbf9da4265633a676d9dd7dceafa"
+  }
+}

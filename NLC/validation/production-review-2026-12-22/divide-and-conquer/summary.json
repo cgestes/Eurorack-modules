@@ -1,0 +1,79 @@
+{
+  "board_sha256": "2218e69c460f44aa7d5d2cafb7b27aaf4689bbf9da4265633a676d9dd7dceafa",
+  "checks": {
+    "netlist": {
+      "returncode": 0,
+      "command": [
+        "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+        "sch",
+        "export",
+        "netlist",
+        "--format",
+        "kicadxml",
+        "-o",
+        "/tmp/nlc-production-review-20261222-fff91e2/NLC/divide-and-conquer/electronics/divide-and-conquer.net",
+        "/tmp/nlc-production-review-20261222-fff91e2/NLC/divide-and-conquer/electronics/divide-and-conquer.kicad_sch"
+      ]
+    },
+    "erc": {
+      "returncode": 0,
+      "command": [
+        "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+        "sch",
+        "erc",
+        "--severity-all",
+        "--exit-code-violations",
+        "--format",
+        "json",
+        "-o",
+        "/tmp/nlc-production-review-20261222-fff91e2/review-results/divide-and-conquer/erc.json",
+        "/tmp/nlc-production-review-20261222-fff91e2/NLC/divide-and-conquer/electronics/divide-and-conquer.kicad_sch"
+      ],
+      "counts": {
+        "violations": 0
+      }
+    },
+    "pcb-drc": {
+      "returncode": 0,
+      "command": [
+        "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+        "pcb",
+        "drc",
+        "--severity-all",
+        "--schematic-parity",
+        "--exit-code-violations",
+        "--format",
+        "json",
+        "-o",
+        "/tmp/nlc-production-review-20261222-fff91e2/review-results/divide-and-conquer/pcb-drc.json",
+        "/tmp/nlc-production-review-20261222-fff91e2/NLC/divide-and-conquer/electronics/divide-and-conquer.kicad_pcb"
+      ],
+      "counts": {
+        "violations": 0,
+        "unconnected_items": 0,
+        "schematic_parity": 0
+      }
+    },
+    "panel-drc": {
+      "returncode": 0,
+      "command": [
+        "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+        "pcb",
+        "drc",
+        "--severity-all",
+        "--exit-code-violations",
+        "--format",
+        "json",
+        "-o",
+        "/tmp/nlc-production-review-20261222-fff91e2/review-results/divide-and-conquer/panel-drc.json",
+        "/tmp/nlc-production-review-20261222-fff91e2/NLC/divide-and-conquer/panel/divide-and-conquer-panel.kicad_pcb"
+      ],
+      "counts": {
+        "violations": 0,
+        "unconnected_items": 0,
+        "schematic_parity": 0
+      }
+    }
+  },
+  "checked_in_netlist_matches_fresh": true
+}

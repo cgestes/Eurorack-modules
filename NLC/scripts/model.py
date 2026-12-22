@@ -14,7 +14,7 @@ FP = dict(sch.FP, POT='Arcore:Alpha_RD901F_A1848', JACK='Arcore:Thonkiconn_PJ301
           TL074='Package_SO:SOIC-14_3.9x8.7mm_P1.27mm',
           LM13700='Package_SO:SOIC-16_3.9x9.9mm_P1.27mm',
           CMOS='Package_SO:SOIC-14_3.9x8.7mm_P1.27mm',
-          BBD='Package_DIP:DIP-8_W7.62mm',
+          BBD='Package_DIP:DIP-8_W7.62mm_Socket',
           TP='TestPoint:TestPoint_Pad_D1.0mm')
 LIB = {'R':'Device:R', 'C':'Device:C', 'D':'Device:D', 'Z':'Device:D_Zener',
        'LED':'Device:LED','LED3':'Device:LED','BILED':'Device:LED_Dual_Bidirectional',
@@ -22,6 +22,13 @@ LIB = {'R':'Device:R', 'C':'Device:C', 'D':'Device:D', 'Z':'Device:D_Zener',
        'JACK':'Connector_Audio:AudioJack2_SwitchT','SWITCH':'Switch:SW_SPDT',
        'POWER':'Connector_Generic:Conn_02x05_Odd_Even','SCHOTTKY':'Device:D_Schottky',
        'JFET':'Device:Q_NJFET_DSG','TP':'Connector:TestPoint'}
+
+def output_ratings(parts, output_nets):
+    """Keep the resistor value electrical; lock the short-circuit assembly rating."""
+    for part in parts.values():
+        nets=set(part['pins'].values())
+        if part.get('kind')=='R' and part['value']=='1k' and 'GND' not in nets and nets & output_nets:
+            part.update(power_rating_w=.5, manufacturer_part_number='CRCW08051K00FKEAHP')
 
 class Circuit:
     def __init__(self,slug,title,hp,width,credit='Andrew Fitch / Nonlinearcircuits'):
@@ -113,6 +120,8 @@ class Circuit:
             for rail in rails:
                 self.cseq+=1;rr=self.c(self.cseq,'100n',rail,'GND','Power')
                 self.parts[rr]['near']=ref
+        output_ratings(self.parts,{self.parts[c['ref']]['pins']['T'] for c in self.controls
+                                  if c['kind']=='jack' and c.get('output')})
 
     def write(self):
         root=ROOT/self.slug

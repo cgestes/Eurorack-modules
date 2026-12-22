@@ -1,0 +1,455 @@
+{
+  "hypster": {
+    "passed": true,
+    "checks": [
+      "Z inverter feedback and Y inverter output resolve duplicated source references",
+      "Four 1nF C0G integrating capacitors"
+    ],
+    "native_components": {
+      "R64": {
+        "value": "100k",
+        "pins": {
+          "1": "Z_INV",
+          "2": "Z_INVM"
+        }
+      },
+      "R80": {
+        "value": "1k",
+        "pins": {
+          "1": "Y_INV",
+          "2": "Y_NEG"
+        }
+      },
+      "C1": {
+        "value": "1n C0G",
+        "pins": {
+          "1": "U_INT",
+          "2": "U_RAW"
+        }
+      },
+      "C2": {
+        "value": "1n C0G",
+        "pins": {
+          "1": "Z_INT",
+          "2": "Z_RAW"
+        }
+      },
+      "C3": {
+        "value": "1n C0G",
+        "pins": {
+          "1": "Y_INT",
+          "2": "Y_RAW"
+        }
+      },
+      "C4": {
+        "value": "1n C0G",
+        "pins": {
+          "1": "X_INT",
+          "2": "X_RAW"
+        }
+      }
+    },
+    "native_netlist_sha256": "b77164e519c2a7fa9a265f53772d32f94015b26e7d7473d00b71dcb4674c36ea"
+  },
+  "triple-sloth": {
+    "passed": true,
+    "checks": [
+      "Current Inertia correction and Apathy limiting resistor retained",
+      "Both pot wipers tied to CCW terminal",
+      "Corrected rectifier diode branches"
+    ],
+    "native_components": {
+      "R7": {
+        "value": "220k",
+        "pins": {
+          "1": "I_SUM3",
+          "2": "I_ZRAW"
+        }
+      },
+      "R8": {
+        "value": "68M",
+        "pins": {
+          "2": "I_SUM1",
+          "1": "I_ZRAW"
+        }
+      },
+      "R9": {
+        "value": "100M",
+        "pins": {
+          "1": "I_SAT",
+          "2": "I_SUM1"
+        }
+      },
+      "R48": {
+        "value": "4M7",
+        "pins": {
+          "1": "A_LIMIT",
+          "2": "A_SUM1"
+        }
+      },
+      "RV1": {
+        "value": "B100k",
+        "pins": {
+          "1": "A_FB",
+          "2": "A_FB",
+          "3": "A_SLOW"
+        }
+      },
+      "RV2": {
+        "value": "B10k",
+        "pins": {
+          "1": "T_FB",
+          "2": "T_FB",
+          "3": "T_SLOW"
+        }
+      },
+      "D1": {
+        "value": "LL4148",
+        "pins": {
+          "2": "DIFF_AMP",
+          "1": "POS"
+        }
+      },
+      "D2": {
+        "value": "LL4148",
+        "pins": {
+          "1": "DIFF_AMP",
+          "2": "NEG"
+        }
+      }
+    },
+    "native_netlist_sha256": "07102462ad7de758fbe1d7ca167a589e5220f15745ee540608b492e85cff3af6"
+  },
+  "choral-generator": {
+    "passed": true,
+    "checks": [
+      "15k feedback and 82k negative-rail bias on all channels",
+      "15 added 22 ohm clock resistors are present",
+      "IN, CV and 1V normals chain channels 1 to 2 to 3"
+    ],
+    "native_components": {
+      "R121": {
+        "value": "15k",
+        "pins": {
+          "1": "CH1_AINAMP",
+          "2": "CH1_AINM"
+        }
+      },
+      "R123": {
+        "value": "82k",
+        "pins": {
+          "1": "-12V",
+          "2": "CH1_AINM"
+        }
+      },
+      "R150": {
+        "value": "22",
+        "pins": {
+          "1": "CH1_C1A",
+          "2": "CH1_CLK1"
+        }
+      },
+      "R151": {
+        "value": "22",
+        "pins": {
+          "1": "CH1_C1B",
+          "2": "CH1_CLK1"
+        }
+      },
+      "R152": {
+        "value": "22",
+        "pins": {
+          "1": "CH1_C2A",
+          "2": "CH1_CLK2"
+        }
+      },
+      "R153": {
+        "value": "22",
+        "pins": {
+          "1": "CH1_C2B",
+          "2": "CH1_CLK2"
+        }
+      },
+      "R154": {
+        "value": "22",
+        "pins": {
+          "1": "CH1_C2C",
+          "2": "CH1_CLK2"
+        }
+      },
+      "R221": {
+        "value": "15k",
+        "pins": {
+          "1": "CH2_AINAMP",
+          "2": "CH2_AINM"
+        }
+      },
+      "R223": {
+        "value": "82k",
+        "pins": {
+          "1": "-12V",
+          "2": "CH2_AINM"
+        }
+      },
+      "R250": {
+        "value": "22",
+        "pins": {
+          "1": "CH2_C1A",
+          "2": "CH2_CLK1"
+        }
+      },
+      "R251": {
+        "value": "22",
+        "pins": {
+          "1": "CH2_C1B",
+          "2": "CH2_CLK1"
+        }
+      },
+      "R252": {
+        "value": "22",
+        "pins": {
+          "1": "CH2_C2A",
+          "2": "CH2_CLK2"
+        }
+      },
+      "R253": {
+        "value": "22",
+        "pins": {
+          "1": "CH2_C2B",
+          "2": "CH2_CLK2"
+        }
+      },
+      "R254": {
+        "value": "22",
+        "pins": {
+          "1": "CH2_C2C",
+          "2": "CH2_CLK2"
+        }
+      },
+      "R321": {
+        "value": "15k",
+        "pins": {
+          "1": "CH3_AINAMP",
+          "2": "CH3_AINM"
+        }
+      },
+      "R323": {
+        "value": "82k",
+        "pins": {
+          "1": "-12V",
+          "2": "CH3_AINM"
+        }
+      },
+      "R350": {
+        "value": "22",
+        "pins": {
+          "1": "CH3_C1A",
+          "2": "CH3_CLK1"
+        }
+      },
+      "R351": {
+        "value": "22",
+        "pins": {
+          "1": "CH3_C1B",
+          "2": "CH3_CLK1"
+        }
+      },
+      "R352": {
+        "value": "22",
+        "pins": {
+          "1": "CH3_C2A",
+          "2": "CH3_CLK2"
+        }
+      },
+      "R353": {
+        "value": "22",
+        "pins": {
+          "1": "CH3_C2B",
+          "2": "CH3_CLK2"
+        }
+      },
+      "R354": {
+        "value": "22",
+        "pins": {
+          "1": "CH3_C2C",
+          "2": "CH3_CLK2"
+        }
+      },
+      "J103": {
+        "value": "1V 1",
+        "pins": {
+          "T": "CH1_VPO",
+          "S": "GND",
+          "TN": "GND"
+        }
+      },
+      "J203": {
+        "value": "1V 2",
+        "pins": {
+          "TN": "CH1_VPO",
+          "T": "CH2_VPO",
+          "S": "GND"
+        }
+      },
+      "J303": {
+        "value": "1V 3",
+        "pins": {
+          "TN": "CH2_VPO",
+          "T": "CH3_VPO",
+          "S": "GND"
+        }
+      }
+    },
+    "native_netlist_sha256": "be9b89de02a70ebf39b49095af20162f1c6e57dc5f46a0627d1622d33acd90dd"
+  },
+  "valmorification": {
+    "passed": true,
+    "checks": [
+      "Corrected PNP/NPN assignments",
+      "Rise/fall bias follows 100k PCB and BOM",
+      "Documented LED protection added without changing source 3k3 drive"
+    ],
+    "native_components": {
+      "Q1": {
+        "value": "BC857",
+        "pins": {
+          "2": "DRIVE",
+          "3": "GND",
+          "1": "RATE_B"
+        }
+      },
+      "Q2": {
+        "value": "BC847",
+        "pins": {
+          "2": "DRIVE",
+          "3": "GND",
+          "1": "RISE_B"
+        }
+      },
+      "Q3": {
+        "value": "BC857",
+        "pins": {
+          "2": "DRIVE",
+          "1": "FALL_B",
+          "3": "INT_SUM"
+        }
+      },
+      "Q4": {
+        "value": "BC847",
+        "pins": {
+          "2": "DRIVE",
+          "3": "INT_SUM",
+          "1": "RATE_B"
+        }
+      },
+      "D1": {
+        "value": "3mm RED",
+        "pins": {
+          "1": "GND",
+          "2": "LED"
+        }
+      },
+      "D2": {
+        "value": "1N4148W",
+        "pins": {
+          "2": "GND",
+          "1": "LED"
+        }
+      },
+      "R24": {
+        "value": "3k3",
+        "pins": {
+          "1": "ENV",
+          "2": "LED"
+        }
+      },
+      "R1": {
+        "value": "100k",
+        "pins": {
+          "1": "+12V",
+          "2": "RISE_NORMAL"
+        }
+      },
+      "R2": {
+        "value": "100k",
+        "pins": {
+          "1": "+12V",
+          "2": "FALL_NORMAL"
+        }
+      }
+    },
+    "native_netlist_sha256": "67a0d4fc2453d1a7cef252c87ad488469e453eae663e17947e7a244e5ecaaca9"
+  },
+  "bindubba": {
+    "passed": true,
+    "checks": [
+      "Unpatched slew-CV switch contacts are unconnected"
+    ],
+    "native_components": {
+      "J31": {
+        "value": "S1 CV",
+        "pins": {
+          "S": "GND",
+          "T": "SLEW1_CV",
+          "TN": "unconnected-(J31-PadTN)"
+        }
+      },
+      "J32": {
+        "value": "S2 CV",
+        "pins": {
+          "S": "GND",
+          "T": "SLEW2_CV",
+          "TN": "unconnected-(J32-PadTN)"
+        }
+      }
+    },
+    "native_netlist_sha256": "ff20924daaefaf0ff00cd1cc7c82c74549272836691bf04e3b73ace01937cd94"
+  },
+  "divide-and-conquer": {
+    "passed": true,
+    "checks": [
+      "Divide-by-7 XOR feedback from final Q, not inverted Q"
+    ],
+    "native_components": {
+      "U8": {
+        "value": "CD4013BM96",
+        "pins": {
+          "14": "+12V",
+          "12": "DIV3_5",
+          "9": "DIV3_5",
+          "1": "DIV7",
+          "10": "GND",
+          "4": "GND",
+          "6": "GND",
+          "7": "GND",
+          "8": "GND",
+          "11": "SEVEN_A",
+          "13": "SEVEN_C",
+          "3": "SEVEN_C",
+          "2": "SEVEN_NB",
+          "5": "SEVEN_NB"
+        }
+      },
+      "U9": {
+        "value": "CD4070BPWR",
+        "pins": {
+          "14": "+12V",
+          "11": "CLK3_XOR",
+          "3": "CLK5_XOR_A",
+          "4": "CLK5_XOR_C",
+          "10": "CLK7_XOR",
+          "12": "DIV3",
+          "1": "DIV5",
+          "5": "DIV5",
+          "8": "DIV7",
+          "6": "FIVE_A",
+          "7": "GND",
+          "13": "IN3_CLK",
+          "2": "IN5_CLK",
+          "9": "IN7_CLK"
+        }
+      }
+    },
+    "native_netlist_sha256": "04b8a0ca05b90166b2f23c36917b91c96b273f2b33e6b9e109bbb49668e85c1e"
+  }
+}

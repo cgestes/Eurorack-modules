@@ -1,19 +1,12 @@
 {
-  "ses_sha256": "33e32591bc32f0ba3efce3b60a261023e859a7d096131b6297e096194fbc6e8f",
-  "reason": "Move one ENV via away from the RISE_NORMAL track, by the 0.20 mm rule, after the board-edge correction.",
-  "vertices": [
+  "ses_sha256": "be494888f86a6461e00a919f2b925502f8d9daf1cbe06001f15fc189235c5620",
+  "reason": "Retain 0.50 mm supply trunks and 0.20 mm minimum clearance at the board edge. Use permitted 0.20 mm signal escapes and move the supply via away from the adjacent trunk.",
+  "track_widths": [
     {
-      "net": "ENV",
-      "from_mm": [
-        61.7455,
-        95.7454
-      ],
-      "to_mm": [
-        61.7755,
-        95.7454
-      ],
-      "move_via": true
+      "net": "RISE_NORMAL",
+      "layer": "F.Cu",
+      "width_mm": 0.2
     }
   ],
-  "track_widths": []
+  "vertices": []
 }

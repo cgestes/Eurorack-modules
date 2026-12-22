@@ -57,5 +57,103 @@
       61.129999999999995,
       130.1851
     ]
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "RV4",
+    "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "RV3",
+    "pad": "1"
+  },
+  {
+    "action": "move_edge_vertex",
+    "from_mm": [
+      61.2407,
+      76.0589
+    ],
+    "to_mm": [
+      61.254999999999995,
+      76.0589
+    ]
+  },
+  {
+    "action": "move_edge_vertex",
+    "from_mm": [
+      61.2407,
+      117.0629
+    ],
+    "to_mm": [
+      61.254999999999995,
+      117.0629
+    ]
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "RISE_NORMAL",
+    "layer": "F.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "RISE_NORMAL",
+    "layer": "F.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "RISE_NORMAL",
+    "layer": "F.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "RISE_NORMAL",
+    "layer": "F.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "RISE_NORMAL",
+    "layer": "F.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "RISE_NORMAL",
+    "layer": "F.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "RISE_NORMAL",
+    "layer": "F.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "RISE_NORMAL",
+    "layer": "F.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "RISE_NORMAL",
+    "layer": "F.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "RISE_NORMAL",
+    "layer": "F.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "RISE_NORMAL",
+    "layer": "F.Cu",
+    "width_mm": 0.2
   }
 ]

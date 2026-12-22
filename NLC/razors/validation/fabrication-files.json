@@ -1,34 +1,34 @@
 {
   "electronics": {
-    "board_sha256": "0a0be5a606b37f48526f923f5cda0893b7decbc6c39fdc6f10b75fe3517fd5ca",
-    "zip_sha256": "825f59d7d312422bdf9ef5aef2d5930f8b4dd39a54bd8997637223661305a5e7",
+    "board_sha256": "79bd5afba13eeedad178d5896446b88bcd379ddf52c09af03604767d0f7831e5",
+    "zip_sha256": "65cec600415b254a75536838d85f30b5ceff35261bf75365de39261309c118fb",
     "files": {
-      "razors-B_Mask.gbs": "3a98e6df2582b7e3aa4f1635ca9b215f4e08616f81cbe4365f2d68b9c2fbb6eb",
-      "razors-Edge_Cuts.gm1": "d1cbed4a718ea924ba1b46da49c1a202f2a47f338a535cc1db23e52321677910",
-      "razors-B_Cu.gbl": "e09d5f6ecd467d322e8b2f3757bfab8682b2dec57082fc2d77450b5c3ffdf6d2",
-      "razors-PTH.drl": "60f0877c98041b1e3697f2539b157ef7e43a2d0e9cac15a7b3490fb0b5f4eb1a",
-      "razors-NPTH.drl": "a6954bffbbcef79ca59a4432b26cc050e96628272f9c3f407bc9c19ac8ad0fd9",
-      "razors-F_Paste.gtp": "153c37af26ab2552377852a56a84e1081a9de0edbefff477e2113f4d832de5d6",
-      "razors-F_Cu.gtl": "5cb9718be3c13e96475afb10306b83d6284cfa800698626dbd04bf1f30b5ddca",
-      "razors-F_Mask.gts": "75975692222dfcca33fcceacacb6fdc1ac5205839207a07de1af78f0e3f7e8a4",
-      "razors-B_Paste.gbp": "6056a625848d769b801c41c53c7c5768b3c2dfec71c8fbf70c418fc8c46e5bdb",
-      "razors-B_Silkscreen.gbo": "23bb39d555dacaa8299c28cc5321d000db6717448dabd53755645c18a7ae8bfa",
-      "razors-F_Silkscreen.gto": "75f2c664321988d807dd3a086cc48406c056d9206ee3f1fc07b225b4d5cbd644"
+      "razors-B_Mask.gbs": "5d77d38b7d4e66b5cab2fca59934ae5d99d855124d0488ba7e3070161b1dc8e9",
+      "razors-Edge_Cuts.gm1": "769acd13bcb666718ea4d4becf66cd79bcb5a32c7f057bf96843620869466f68",
+      "razors-B_Cu.gbl": "05aa4a79816d092a3094d3bce6d14e678e6a07902fbcbdcf3cbe31ff157bc6a3",
+      "razors-PTH.drl": "ec94a18b101f70108ae614c21b1136e58ba764a233b55627a764d8636ad53f81",
+      "razors-NPTH.drl": "79f9bc89eb9a78315b1f25342b046f37f38d05aa7b310d10804ee55b7e37ea0c",
+      "razors-F_Paste.gtp": "1c4ead951fff7be47c7c7e19b12bd2a3a144218d3716ba3a3c1b7184d7bcfb56",
+      "razors-F_Cu.gtl": "99ce00494a4b2a70bbee6bc4da1416fbcb49733547945f7b35b31b6a3062e15f",
+      "razors-F_Mask.gts": "92ad886d91b9789021fd3aa59506fcf1c2b758c760a38cb56839de6a948ab352",
+      "razors-B_Paste.gbp": "95c5cf2a96e033fbd72082b89d5ce2a2058c1607c48687dbbdec2a32a2d469c2",
+      "razors-B_Silkscreen.gbo": "74348ca69d28e3b85fbc2fc6f4e779426fe83778b2accf7fb78bcd741ba7b785",
+      "razors-F_Silkscreen.gto": "22f1fd3cd7b063367c40630863226dc10a6deb2265dea7d6dd6fb1415db1f90c"
     }
   },
   "panel": {
     "board_sha256": "ec8f6e762566320738fb4152dff3851afc783a453e3d18268a96c4695bb150be",
-    "zip_sha256": "678742446e7036dbf5939c509129c101c3f06902bd06cd94f688a7d2154fb247",
+    "zip_sha256": "ddfddb3ceac1021ca901219a8864edc7918c67a1d240451687509ad5676076ac",
     "files": {
-      "razors-panel-B_Mask.gbs": "25f0c61c41a3c9de56e39146f3408c10fa2e441d812495d418c055348f1e1e4d",
-      "razors-panel-B_Cu.gbl": "ae096503f23c12cdc35ecb845d9b740df54a20d8c1eccf0efd9314b48412ae70",
-      "razors-panel-NPTH.drl": "cae0358cd049bec7a436a5b3906b3e45d2491a39db94d092c42a9f6db0ee27bd",
-      "razors-panel-F_Cu.gtl": "032b86ba0be33c776e9e6b5a140092f30f482038049c97f74eb4edf38c16f7d1",
-      "razors-panel-F_Silkscreen.gto": "d759a5158c101da10cd839e62de18fb55bc7177eb60ed716552227c4463a7c4e",
-      "razors-panel-B_Silkscreen.gbo": "a8d28fb10daff644f81d5e13022df9cbe7326e8c437890dc223c4eef2be15808",
-      "razors-panel-F_Mask.gts": "aacd4ede9ad82edbe08443f4526d0a92789d52f19d822ed13eebcdd154091578",
-      "razors-panel-PTH.drl": "f2c45f87f9c718168dd1f93a3ead707cf04ab6fef387d0cc54444926ea3a0ead",
-      "razors-panel-Edge_Cuts.gm1": "981177cf1ed4d7fe80749412161b363570696ca397116abfd40126daa9f3c0e0"
+      "razors-panel-B_Mask.gbs": "22ba7e7733942f2327f6ae76004aa52d2838f118e8a89b8292902d2ace762c32",
+      "razors-panel-B_Cu.gbl": "404cb7842be1199dc50c9660bf8be331763facce97e69218b82defb733c95119",
+      "razors-panel-NPTH.drl": "318d4e379370634891d0f9644a8f13ee32664aee005b99de67d978fac44ae189",
+      "razors-panel-F_Cu.gtl": "514338de30906e12901f00be0e6344439d7bdfc1394c1cb34a76126baba633da",
+      "razors-panel-F_Silkscreen.gto": "e36565d49c6ad25951e77ea6c69a9a29bf7dc526e4ec0341335c276c434d6f9f",
+      "razors-panel-B_Silkscreen.gbo": "68d351ff302ea9afa777284d559b10aa6a20d901ace3fec8bc7874e4f337dabc",
+      "razors-panel-F_Mask.gts": "110b43265d1429a4debfb0cbcff62a129ad74fef038756864cc98f065c2b8e82",
+      "razors-panel-PTH.drl": "d2d7c6d301282ba061616b0e75ddaeec6d1021c7c35e7410c9c7a6ffb5385e6e",
+      "razors-panel-Edge_Cuts.gm1": "7dab4be67c0fb0e9beec94a7114dd29405c84cf2ae23044d56a52abf8c3b8c66"
     }
   }
 }

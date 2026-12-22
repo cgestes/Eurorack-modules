@@ -346,7 +346,9 @@
       "description": "",
       "dnp": false,
       "uuid": "b3ca059c-6d01-5955-ab8a-70603b44d416",
-      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354",
+      "power_rating_w": 0.5,
+      "manufacturer_part_number": "CRCW08051K00FKEAHP"
     },
     "D101": {
       "kind": "D",
@@ -381,7 +383,7 @@
     "U1": {
       "kind": "TL074",
       "value": "TL074",
-      "footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+      "footprint": "Package_SO:TSSOP-14_4.4x5mm_P0.65mm",
       "lib": "Amplifier_Operational:TL074",
       "pins": {
         "3": "RAZ1_TOP_P",
@@ -400,10 +402,11 @@
         "11": "-12V"
       },
       "group": "Razor 1",
-      "description": "",
+      "description": "TI TL074CPWR, TSSOP-14 PW. Same pin map; do not fit a SOIC or substitute TL074H.",
       "dnp": false,
       "uuid": "a57bd7a6-e033-51f6-b1c0-1be29056378a",
-      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354"
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354",
+      "manufacturer_part_number": "TL074CPWR"
     },
     "U2": {
       "kind": "TL072",
@@ -729,7 +732,9 @@
       "description": "",
       "dnp": false,
       "uuid": "c5af82be-3f83-5bd9-8627-01e07ea1ccac",
-      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/2bfedec8-c41b-5731-b115-f80a67b2f11d"
+      "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/2bfedec8-c41b-5731-b115-f80a67b2f11d",
+      "power_rating_w": 0.5,
+      "manufacturer_part_number": "CRCW08051K00FKEAHP"
     },
     "D201": {
       "kind": "D",

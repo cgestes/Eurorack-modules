@@ -1,0 +1,699 @@
+{
+  "query": "C2012C0G1H223",
+  "observed_at_utc": "2026-12-22T17:05:27.374438+00:00",
+  "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
+  "response": {
+    "code": 200,
+    "data": {
+      "componentPageInfo": {
+        "total": 4,
+        "list": [
+          {
+            "componentId": 319443,
+            "componentLibraryType": "expand",
+            "stockCount": 5736,
+            "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "erpComponentName": "22nF \u00b15% 50V",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_tdk-c2012c0g1h223jt000n_C342593.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.0645
+              },
+              {
+                "startNumber": 50,
+                "endNumber": 149,
+                "productPrice": 0.0513
+              },
+              {
+                "startNumber": 150,
+                "endNumber": 499,
+                "productPrice": 0.0447
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 1999,
+                "productPrice": 0.0398
+              },
+              {
+                "startNumber": 2000,
+                "endNumber": 3999,
+                "productPrice": 0.0359
+              },
+              {
+                "startNumber": 4000,
+                "endNumber": -1,
+                "productPrice": 0.0339
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 50,
+                "endNumber": 149,
+                "productPrice": 0.0494
+              },
+              {
+                "startNumber": 4000,
+                "endNumber": -1,
+                "productPrice": 0.0327
+              },
+              {
+                "startNumber": 150,
+                "endNumber": 499,
+                "productPrice": 0.043
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.0621
+              },
+              {
+                "startNumber": 2000,
+                "endNumber": 3999,
+                "productPrice": 0.0345
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 1999,
+                "productPrice": 0.0383
+              }
+            ],
+            "firstSortAccessId": "1a513feddccb44f5bf49e1f5b9e5ffdb",
+            "secondSortAccessId": "7e74f1d772c74e3d99bc4868d21962f2",
+            "canPresaleNumber": 4785,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "TDK-C2012C0G1H223JT000N/C342593",
+            "leastPatchNumber": 5,
+            "lossNumber": 4,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2000,
+            "shopCostPrice": 0.16875,
+            "preMinPurchaseNum": 202,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0645,
+            "componentCode": "C342593",
+            "componentBrandEn": "TDK",
+            "componentModelEn": "C2012C0G1H223JT000N",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821997717891432448-C342593/C342593-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/1912111437_TDK-C2012C0G1H223JT000N_C342593.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8588930773709688832-C342593.pdf?response-content-disposition=attachment%3B%20filename%3DC342593.pdf%3B%20filename%2A%3DUTF-8%27%27C342593.pdf&x-oss-date=20261222T170527Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=d9cc6acc87f4c5aaa7f5b463f12ec272596355d4b0d6c84b1f1dc232967decae",
+            "dataManualOfficialLink": "",
+            "componentName": "TDK C2012C0G1H223JT000N",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821997717228462080-C342593/C342593-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821997717228462080-C342593/C342593-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821997717891432448-C342593/C342593-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821997717481070592-C342593/C342593-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821997718714195968-C342593/C342593-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821997717333049345-C342593/C342593-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821997718118195200-C342593/C342593-%E7%99%BD.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821997717807276032-C342593/C342593-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821997718730973184-C342593/C342593-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "0805",
+            "describe": "22nF 50V C0G \u00b15% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage Rating",
+                "attribute_value_name": "50V"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "\u00b15%"
+              },
+              {
+                "attribute_name_en": "Capacitance",
+                "attribute_value_name": "22nF"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "C0G"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "secondSortName": "Capacitors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>C2012C0G1H223</span>JT000N",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 4408288,
+            "componentLibraryType": "expand",
+            "stockCount": 3,
+            "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "erpComponentName": "22nF \u00b15% 50V",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_tdk-c2012c0g1h223j125ae_C3839805.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.4298
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 29,
+                "productPrice": 0.3338
+              },
+              {
+                "startNumber": 30,
+                "endNumber": 99,
+                "productPrice": 0.2931
+              },
+              {
+                "startNumber": 100,
+                "endNumber": 499,
+                "productPrice": 0.241
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.2182
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.2052
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.2102
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 29,
+                "productPrice": 0.3215
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.1976
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.414
+              },
+              {
+                "startNumber": 100,
+                "endNumber": 499,
+                "productPrice": 0.2321
+              },
+              {
+                "startNumber": 30,
+                "endNumber": 99,
+                "productPrice": 0.2823
+              }
+            ],
+            "firstSortAccessId": "1a513feddccb44f5bf49e1f5b9e5ffdb",
+            "secondSortAccessId": "7e74f1d772c74e3d99bc4868d21962f2",
+            "canPresaleNumber": 3,
+            "componentProductType": 0,
+            "mergedComponentCode": "",
+            "urlSuffix": "TDK-C2012C0G1H223J125AE/C3839805",
+            "leastPatchNumber": 5,
+            "lossNumber": 0,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": "",
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2000,
+            "shopCostPrice": 1.17,
+            "preMinPurchaseNum": 28,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.4298,
+            "componentCode": "C3839805",
+            "componentBrandEn": "TDK",
+            "componentModelEn": "C2012C0G1H223J125AE",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822096655906754560-C3839805/C3839805-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2401221250_TDK-C2012C0G1H223J125AE_C3839805.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8589784764879171584-C3839805.pdf?response-content-disposition=attachment%3B%20filename%3DC3839805.pdf%3B%20filename%2A%3DUTF-8%27%27C3839805.pdf&x-oss-date=20261222T170527Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=d012faa1cebc123ba33d79036cbaf61833b9f4911e92dd092bf232c0053618ff",
+            "dataManualOfficialLink": "",
+            "componentName": "TDK C2012C0G1H223J125AE",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822096655260426240-C3839805/C3839805-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822096655260426240-C3839805/C3839805-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822096655906754560-C3839805/C3839805-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822096656087384064-C3839805/C3839805-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822096657354063872-C3839805/C3839805-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822096656191291392-C3839805/C3839805-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822096656854532096-C3839805/C3839805-%E7%99%BD.jpg",
+                "fileType": 3
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "0805",
+            "describe": "22nF 50V C0G \u00b15% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage Rating",
+                "attribute_value_name": "50V"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "\u00b15%"
+              },
+              {
+                "attribute_name_en": "Capacitance",
+                "attribute_value_name": "22nF"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "C0G"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "secondSortName": "Capacitors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>C2012C0G1H223</span>J125AE",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 2262303,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "erpComponentName": "22nF \u00b15% 50V",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_tdk-c2012c0g1h223j125aa_C2170238.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.0209
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 29,
+                "productPrice": 0.0204
+              },
+              {
+                "startNumber": 30,
+                "endNumber": 99,
+                "productPrice": 0.0201
+              },
+              {
+                "startNumber": 100,
+                "endNumber": 101,
+                "productPrice": 0.0199
+              },
+              {
+                "startNumber": 102,
+                "endNumber": 103,
+                "productPrice": 0.0199
+              },
+              {
+                "startNumber": 104,
+                "endNumber": -1,
+                "productPrice": 0.0199
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 102,
+                "endNumber": 103,
+                "productPrice": 0.0192
+              },
+              {
+                "startNumber": 100,
+                "endNumber": 101,
+                "productPrice": 0.0192
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 29,
+                "productPrice": 0.0197
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.0201
+              },
+              {
+                "startNumber": 104,
+                "endNumber": -1,
+                "productPrice": 0.0192
+              },
+              {
+                "startNumber": 30,
+                "endNumber": 99,
+                "productPrice": 0.0193
+              }
+            ],
+            "firstSortAccessId": "1a513feddccb44f5bf49e1f5b9e5ffdb",
+            "secondSortAccessId": "7e74f1d772c74e3d99bc4868d21962f2",
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": "",
+            "urlSuffix": "TDK-C2012C0G1H223J125AA/C2170238",
+            "leastPatchNumber": 5,
+            "lossNumber": 4,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": "",
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": "28",
+            "fullReelPrice": null,
+            "encapsulationNumber": 2000,
+            "shopCostPrice": 0.1,
+            "preMinPurchaseNum": 454,
+            "minPurchaseNum": 454,
+            "initialPrice": 0.0199,
+            "componentCode": "C2170238",
+            "componentBrandEn": "TDK",
+            "componentModelEn": "C2012C0G1H223J125AA",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_TDK-C2012C0G1H223J125AA_C2170238.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8558255481861783552-C2170238.pdf?response-content-disposition=attachment%3B%20filename%3DC2170238.pdf%3B%20filename%2A%3DUTF-8%27%27C2170238.pdf&x-oss-date=20261222T170527Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=eaf43c24db21fc2459e067435c5e4c8c0e69cbd425c00458407ace5ffd5b00c0",
+            "dataManualOfficialLink": "",
+            "componentName": "TDK C2012C0G1H223J125AA",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "0805",
+            "describe": "22nF 50V C0G \u00b15% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage Rating",
+                "attribute_value_name": "50V"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "\u00b15%"
+              },
+              {
+                "attribute_name_en": "Capacitance",
+                "attribute_value_name": "22nF"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "C0G"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "secondSortName": "Capacitors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>C2012C0G1H223</span>J125AA",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 4400649,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "erpComponentName": "22nF \u00b110% 50V",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_tdk-c2012c0g1h223k125aa_C3832170.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.0505
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 0.0505
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 199,
+                "productPrice": 0.0505
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.0196
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.0189
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.0186
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.0179
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.0189
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 0.0487
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 199,
+                "productPrice": 0.0487
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.0487
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.0182
+              }
+            ],
+            "firstSortAccessId": "1a513feddccb44f5bf49e1f5b9e5ffdb",
+            "secondSortAccessId": "7e74f1d772c74e3d99bc4868d21962f2",
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "TDK-C2012C0G1H223K125AA/C3832170",
+            "leastPatchNumber": 5,
+            "lossNumber": 5,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2000,
+            "shopCostPrice": 0.0,
+            "preMinPurchaseNum": 179,
+            "minPurchaseNum": 179,
+            "initialPrice": 0.0505,
+            "componentCode": "C3832170",
+            "componentBrandEn": "TDK",
+            "componentModelEn": "C2012C0G1H223K125AA",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2401221242_TDK-C2012C0G1H223K125AA_C3832170.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8603156120869752832-C3832170.pdf?response-content-disposition=attachment%3B%20filename%3DC3832170.pdf%3B%20filename%2A%3DUTF-8%27%27C3832170.pdf&x-oss-date=20261222T170527Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=ca3bdf9f92c35cbf96e4e4e4aa5de3379f20366de1aaab5fbefcd09b30e6e103",
+            "dataManualOfficialLink": "",
+            "componentName": "TDK C2012C0G1H223K125AA",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "0805",
+            "describe": "22nF 50V C0G \u00b110% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage Rating",
+                "attribute_value_name": "50V"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "\u00b110%"
+              },
+              {
+                "attribute_name_en": "Capacitance",
+                "attribute_value_name": "22nF"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "C0G"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "secondSortName": "Capacitors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>C2012C0G1H223</span>K125AA",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          }
+        ],
+        "pageNum": 1,
+        "pageSize": 25,
+        "size": 0,
+        "startRow": 0,
+        "endRow": 0,
+        "pages": 1,
+        "prePage": 0,
+        "nextPage": 0,
+        "isFirstPage": false,
+        "isLastPage": false,
+        "hasPreviousPage": false,
+        "hasNextPage": false,
+        "navigatePages": 0,
+        "navigatepageNums": null,
+        "navigateFirstPage": 0,
+        "navigateLastPage": 0
+      },
+      "sortAndCountVoList": null,
+      "presaleTypeList": [],
+      "brandList": [],
+      "basePart": null,
+      "preferredPart": null,
+      "economicPart": null,
+      "standardPart": null,
+      "dataSheetPart": null,
+      "photo": null,
+      "queryString": "C2012C0G1H223"
+    },
+    "message": null
+  }
+}

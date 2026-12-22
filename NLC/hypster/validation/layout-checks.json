@@ -1,14 +1,14 @@
 {
-  "board_sha256": "31c36d29d0f8da376e29731a1b35685c5e281c363f277c175a7ceb2db97e00ed",
+  "board_sha256": "4359ecaa381c10381d163e3ec02a36d02dec53fe71eba897f2684666190f60a2",
   "all_local_supply_and_return_tracks_preserved": true,
   "solder_pad_vias": {
-    "vias": 241,
+    "vias": 231,
     "smd_pads": 398,
     "minimum_required_hole_to_pad_mm": 0.15,
     "pad_polygon_error_mode": "ERROR_OUTSIDE",
     "pad_polygon_max_error_mm": 0.001,
     "comparison_tolerance_mm": 0,
-    "tightest_hole_to_smd_pad_mm": 0.1512,
+    "tightest_hole_to_smd_pad_mm": 0.15,
     "vias_in_smd_pads": 0,
     "offenders": []
   },
@@ -45,12 +45,12 @@
       "pin": "11",
       "rail": "+12V",
       "capacitor": "C917",
-      "supply_pad_distance_mm": 2.897,
+      "supply_pad_distance_mm": 2.5505,
       "return_via_mm": [
-        18.095,
-        33.075
+        20.905,
+        43.275
       ],
-      "native_pad_distance_mm": 2.897,
+      "native_pad_distance_mm": 2.5505,
       "direct_same_side_connection_verified": true
     },
     {
@@ -58,12 +58,12 @@
       "pin": "6",
       "rail": "-12V",
       "capacitor": "C918",
-      "supply_pad_distance_mm": 2.6443,
+      "supply_pad_distance_mm": 2.4505,
       "return_via_mm": [
-        10.345,
-        43.275
+        17.905,
+        30.325
       ],
-      "native_pad_distance_mm": 2.6443,
+      "native_pad_distance_mm": 2.4505,
       "direct_same_side_connection_verified": true
     },
     {
@@ -97,12 +97,12 @@
       "pin": "4",
       "rail": "+12V",
       "capacitor": "C911",
-      "supply_pad_distance_mm": 2.6725,
+      "supply_pad_distance_mm": 2.7005,
       "return_via_mm": [
-        30.25,
-        41.775
+        22.775,
+        34.8
       ],
-      "native_pad_distance_mm": 2.6725,
+      "native_pad_distance_mm": 2.7005,
       "direct_same_side_connection_verified": true
     },
     {
@@ -110,12 +110,12 @@
       "pin": "11",
       "rail": "-12V",
       "capacitor": "C912",
-      "supply_pad_distance_mm": 2.7281,
+      "supply_pad_distance_mm": 2.5505,
       "return_via_mm": [
-        25.25,
-        28.825
+        35.975,
+        37.8
       ],
-      "native_pad_distance_mm": 2.7281,
+      "native_pad_distance_mm": 2.5505,
       "direct_same_side_connection_verified": true
     },
     {
@@ -402,6 +402,14 @@
     },
     {
       "purpose": "stitch_1_0",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "stitch_1_2",
       "via_present": true,
       "filled_ground_layers": [
         "F.Cu",

@@ -1,0 +1,842 @@
+{
+  "hypster/electronics": {
+    "hypster-B_Cu.gbl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "c22dac48e0e8155cceaf50f74d34c761bd1131f5067f9c25090fb940403cd151"
+    },
+    "hypster-B_Mask.gbs": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "e86aa471904e18d57c50d0f7e9f91866d0fa4ca00b6b7af17567c723fb4305f2"
+    },
+    "hypster-B_Paste.gbp": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "f9fa186d55548e32e65045a89d92cc1c8765aa668010314cfe3006e3b854230c"
+    },
+    "hypster-B_Silkscreen.gbo": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "b3dd70cf6b7f9e848c65e3ff82ee622991229f67735da691aa13a6032a05a8a6"
+    },
+    "hypster-Edge_Cuts.gm1": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "844f40ebbd37ec78d0d26764f872c8490b205d8ae58a656c477ca9b32a20a528"
+    },
+    "hypster-F_Cu.gtl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "da7d3f71c3ecf1a4859eeb66eac773a27e55b2ef0245a48855c8a32e3c42c130"
+    },
+    "hypster-F_Mask.gts": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "b47ae8b1caddf4f763ed027b6972c01bfc18846c796bc50c7d4bbfbaaf15de6c"
+    },
+    "hypster-F_Paste.gtp": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "325d776a71ce64c9bf99de1920b1fdeae645da5d32a64ce7f0c282cce88d3caa"
+    },
+    "hypster-F_Silkscreen.gto": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "7b85e43b9f8379f4dc158d88351110fdac3c146fb75f929537c7917fe172e33f"
+    },
+    "hypster-NPTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "da2dc8333996db16002ad4ad1a7dcae2a05292268d9a3bac42d0f00bcde40f35"
+    },
+    "hypster-PTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "d72b003db040dbddfa1d8da95c5684da38b8815a1117941c8229dcd6a3d25b93"
+    }
+  },
+  "hypster/panel": {
+    "hypster-panel-B_Cu.gbl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "8f6b6892fc37991e2dc28a04840f3f2abd7eb86f0fd7bf111957d3854b8dfd26"
+    },
+    "hypster-panel-B_Mask.gbs": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "8ddf2c633521cefd3835bfeed29fad773e0f0900fadd6535a88d06b1b147f778"
+    },
+    "hypster-panel-B_Silkscreen.gbo": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "a2895d986cb08473eacaa131897c3fce0a703352ed7a8ae24e4f17fc4c820e28"
+    },
+    "hypster-panel-Edge_Cuts.gm1": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "42f0198b79e33a71f9a2c9a663c67c5015f127693b86a8bb17a133ba50ccdbae"
+    },
+    "hypster-panel-F_Cu.gtl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "f7dc96d0121427c8e1cff0ab4876d3c7a2a7e183f592fd5eafb77811d18f293f"
+    },
+    "hypster-panel-F_Mask.gts": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "3034e9b422c0a75ff9270c36b1c80d3b2a7f77b7d90c586bbd625fa0c91a80d1"
+    },
+    "hypster-panel-F_Silkscreen.gto": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "69a92b2ead750c348a0ecc1f930972264a3649fb89d6dc438cc958bf47b9a4bb"
+    },
+    "hypster-panel-NPTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "e0e7593fc269fef929dc37c49fb95d160301da396e36955abdb220f1c36c9cd4"
+    },
+    "hypster-panel-PTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "68ee6e0bcc3a9618e3e41c922a899934fff87d082a45c6c0c25bc1cad7d3edc9"
+    }
+  },
+  "triple-sloth/electronics": {
+    "triple-sloth-B_Cu.gbl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "11ae43fbc47035c9836b1dc4b158415b3b564102a3682ca5bbab342ffe799b41"
+    },
+    "triple-sloth-B_Mask.gbs": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "4faecdce4b88dfadc78d912188beb4f97b7bb26b87e21f99350cb799093f4276"
+    },
+    "triple-sloth-B_Paste.gbp": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "18670c544cec34359a6b35f16feebea6d1c2c83ab491286e94e601770c94667c"
+    },
+    "triple-sloth-B_Silkscreen.gbo": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "4312729778c13d1d0df5e7b75f0972d49b4c98f59f094594c4a8cad2f3be87cd"
+    },
+    "triple-sloth-Edge_Cuts.gm1": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "99de7bf6c5c4c5b9763ebc36b6bf426c54ef5e7721638c3942966a6d97a3a424"
+    },
+    "triple-sloth-F_Cu.gtl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "4a5ea5864e02671a2cdfea4c75551dbff88119ef3b0fe3ece10b28a7565164dc"
+    },
+    "triple-sloth-F_Mask.gts": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "a9928be14de6b7a1349089a0677f3e47efdbd5e4009b3a39a4ad45e84673b8cb"
+    },
+    "triple-sloth-F_Paste.gtp": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "cdc4b351b88ca1f146b96b93cc90ffbd39ac95c2e99d5f900c33ef51db293549"
+    },
+    "triple-sloth-F_Silkscreen.gto": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "3e83e1ed51a88a527ab305470b836312c390659eb35b0f9456e7336f434ea436"
+    },
+    "triple-sloth-NPTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "ae63e52d703f9eac03e0951dbe717660e42448e134a85059564a12e9aa5c6a35"
+    },
+    "triple-sloth-PTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "52dc073500bffb7c038ce966bbd551e5fbc0c78468c84fa4f1065a3715456373"
+    }
+  },
+  "triple-sloth/panel": {
+    "triple-sloth-panel-B_Cu.gbl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "cf0fd15b6572639d1ed103fdfbcf71875d251f81c24996f13b9583304696fea4"
+    },
+    "triple-sloth-panel-B_Mask.gbs": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "7b597a9604fa13836409d46ed081328fcace123398672117ef678d00a2c31a5a"
+    },
+    "triple-sloth-panel-B_Silkscreen.gbo": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "a221314afdcb7ca224fbacde7713b040f30b855baa4034b37184a62543d9d261"
+    },
+    "triple-sloth-panel-Edge_Cuts.gm1": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "e9a1fb162b2255ba2ad323a136feff1f1e3ca3bc7a4ebfa70f681863adebad1c"
+    },
+    "triple-sloth-panel-F_Cu.gtl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "37c8a7854af098f7b829fd797fe7e80ac86c0f0e4fbbe3f0cafc6d40785bdb52"
+    },
+    "triple-sloth-panel-F_Mask.gts": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "71bb38f69ab48eeaab0b846602bcb673e52466052e3fe1e9b8c5beadce4b610d"
+    },
+    "triple-sloth-panel-F_Silkscreen.gto": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "787fee81e37c5112db5028bcf972bcd18eab1054d33410bc9f77c1751f73262d"
+    },
+    "triple-sloth-panel-NPTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "2c328d9273fdda6e8292535c019a9acf4dcb6e240da48aff2508d98bc253ba6e"
+    },
+    "triple-sloth-panel-PTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "68ee6e0bcc3a9618e3e41c922a899934fff87d082a45c6c0c25bc1cad7d3edc9"
+    }
+  },
+  "bongo-fury/electronics": {
+    "bongo-fury-B_Cu.gbl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "178e4d587e183b656f69ddcfd5829ac7430a3d3affb608eadc9cd76416364891"
+    },
+    "bongo-fury-B_Mask.gbs": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "858749ff0103ecd41539d66a31cf14b115fa50fd603445968b95a8e52467ae7f"
+    },
+    "bongo-fury-B_Paste.gbp": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "b1eefb65a15d87cfe5a1fb6b8823e150ef92f3f5f9d58c76e15db228f88d1b2c"
+    },
+    "bongo-fury-B_Silkscreen.gbo": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "3bbae47d8c2f64a667c9f708660e347fd1e44a5e5271866dac64456d8eeecfd6"
+    },
+    "bongo-fury-Edge_Cuts.gm1": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "6265a94a094aa613e0d0a0e9205a6336ae56954a0c3039be5e31126753368d63"
+    },
+    "bongo-fury-F_Cu.gtl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "30e12e0cc943c6eda0978aba92ef9cf6ce8bf836d5a3741db59288ad31dc6a65"
+    },
+    "bongo-fury-F_Mask.gts": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "dbb5d6459c0a5703a51a85b0035cc9e249f62e6ec1e4a4896a15cc28d0553eca"
+    },
+    "bongo-fury-F_Paste.gtp": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "c7bb5cb07a0888e0ae093654031422f7826a3aef68cce83441d2c2da7d6b27c4"
+    },
+    "bongo-fury-F_Silkscreen.gto": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "e9fbc6c52c56a99bd8705d01c852c4db166635cdd177401c811e4f71cda91b2e"
+    },
+    "bongo-fury-NPTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "4a883b0c0107894db67f4008f2c671b6254f75322186020a143e087e900bf34a"
+    },
+    "bongo-fury-PTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "52d6790918d88333bb2d2572e03df89b4675f328c89ac612af7cc90797482939"
+    }
+  },
+  "bongo-fury/panel": {
+    "bongo-fury-panel-B_Cu.gbl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "a5e716be73cfb5a5ed2303407c43628cec54644b66c9bda79535aaf2ce94bd22"
+    },
+    "bongo-fury-panel-B_Mask.gbs": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "caf03da49f0fe0d7c72ba32a5db4c90a72299acf1d4d69a0baa3c467c934eb82"
+    },
+    "bongo-fury-panel-B_Silkscreen.gbo": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "63f75a742fc3655676987ea75e86c8830fa8b8c37c941645cd4af2000b16fb2b"
+    },
+    "bongo-fury-panel-Edge_Cuts.gm1": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "42b9553bef011c42c029ff8120bca134d2a91e0568771fe96235720de2924581"
+    },
+    "bongo-fury-panel-F_Cu.gtl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "6a3d573467b764ac77d2a9c02c89dcda4d54438545cd82eb3d64360f821be50f"
+    },
+    "bongo-fury-panel-F_Mask.gts": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "81c9b73f7f3c3b0755db8257dad59b3ff2126571c39f3bcec331c457c34f76e2"
+    },
+    "bongo-fury-panel-F_Silkscreen.gto": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "327659085d18cfe9dee25cbf7b4b28cd5a230abe371f3f98b1c0c59bd99d1bf4"
+    },
+    "bongo-fury-panel-NPTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "79b4ad732aef2b940e71e04b3f959c4e602a29b6fb3ed4892639715fb2fb2c09"
+    },
+    "bongo-fury-panel-PTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "68ee6e0bcc3a9618e3e41c922a899934fff87d082a45c6c0c25bc1cad7d3edc9"
+    }
+  },
+  "lets-splosh/electronics": {
+    "lets-splosh-B_Cu.gbl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "307220c01c9522656bbd066a7a14f6ce785826f5a4a6293163b5b34482abb89c"
+    },
+    "lets-splosh-B_Mask.gbs": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "54f7744c13ea62f94654994a1dba45f152bceacfe78398adc3ceb52d2bdf8487"
+    },
+    "lets-splosh-B_Paste.gbp": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "f6a3e2436dd7581f603c6361622ab9c21d62dd7361cfea2e723b13a128c16551"
+    },
+    "lets-splosh-B_Silkscreen.gbo": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "6048b6da57e15d9e5a65852b5d88a459099ebaed3f5fbb725dce1d7553ea43bd"
+    },
+    "lets-splosh-Edge_Cuts.gm1": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "72e5938eea1d44963149b6257e19d05ff0a8fcb64e36dbaad3448bc98b005ece"
+    },
+    "lets-splosh-F_Cu.gtl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "ee46a2458358fcbe221fcee0a0c73f4d25567ece08dd1ab7b4eeead03287971e"
+    },
+    "lets-splosh-F_Mask.gts": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "cd46b6c11fbbf06809a988cb46f25e3b35bd36418e636ed43f30a98ff83c16e2"
+    },
+    "lets-splosh-F_Paste.gtp": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "7586efeef02e0ee827b9acffa704181d75fe02921351d28279f485e474735d44"
+    },
+    "lets-splosh-F_Silkscreen.gto": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "1fd0b696706cb6d7763518049c10082d0b4feb46e1f4a52e1a02ee738b8138e7"
+    },
+    "lets-splosh-NPTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "b83afc2bdd09a678b724934b3b1705e3ecaa174b80d9a1ebdedb4d1085f0b998"
+    },
+    "lets-splosh-PTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "c76ab927c779f59f32d22425ada6a1cb1ed789b10009bc98e18730c2ec325e0c"
+    }
+  },
+  "lets-splosh/panel": {
+    "lets-splosh-panel-B_Cu.gbl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "81608e523b8cb231b2af2426ac5f233a50af1aacd32c9e3ade17620c56f2ae3e"
+    },
+    "lets-splosh-panel-B_Mask.gbs": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "1648cba3119f5042402125ac48e0fbdad49336c26bafadb58e9705b31838b9d9"
+    },
+    "lets-splosh-panel-B_Silkscreen.gbo": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "8a388c884bc94aecdd9307c0613207b339c58fcdf917f4799209808fcad861fb"
+    },
+    "lets-splosh-panel-Edge_Cuts.gm1": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "588341acf62fd2455862c56b15894908b92b804a40ae4d0cd648b583985af513"
+    },
+    "lets-splosh-panel-F_Cu.gtl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "b9b93f7d366be651d3a0d2859e80adfdfa5c9bcf4cbc34e37550fb6837bccbb0"
+    },
+    "lets-splosh-panel-F_Mask.gts": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "857424964f5f6ec6976e8e7d045b22d21ac0449a16202d3612678847fc805c60"
+    },
+    "lets-splosh-panel-F_Silkscreen.gto": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "f3314dbc314a3884dd01403804f1bb9e241f6f5c2be608554ba6e5c08c58c36f"
+    },
+    "lets-splosh-panel-NPTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "05af600ad866193fc8b63930eba39132aee88156edd0f02dd1e346841af5aa3b"
+    },
+    "lets-splosh-panel-PTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "68ee6e0bcc3a9618e3e41c922a899934fff87d082a45c6c0c25bc1cad7d3edc9"
+    }
+  },
+  "choral-generator/electronics": {
+    "choral-generator-B_Cu.gbl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "01093ab1cccd0bde9065f5ac9bab5551cec70eca8f0a2222ec19d9c236bf4c60"
+    },
+    "choral-generator-B_Mask.gbs": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "f87b63a30ce82f53f9f5ee3509ee275bd8e53233aad033e41be29b74f3990bff"
+    },
+    "choral-generator-B_Paste.gbp": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "28d6a9eab54bf50b99c871947469024e942f5668fd903f0ca8a7ff035d25ce8e"
+    },
+    "choral-generator-B_Silkscreen.gbo": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "e6ff9ccbe951795a951773397d927e63b177f35ba1d0e978018a3b0258fcc92c"
+    },
+    "choral-generator-Edge_Cuts.gm1": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "2f0534d290e9df1f162e6181511ff1700b5dbbc21d6cdbe8d3caeaa7f55f2d68"
+    },
+    "choral-generator-F_Cu.gtl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "fca1c525677cc82901884cde7133f9de569084c896a83b6fa806d46464abec0b"
+    },
+    "choral-generator-F_Mask.gts": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "1b04c739d79dc3056804cdb54238b610cec97c55499395fb96e243b36d8e7a3b"
+    },
+    "choral-generator-F_Paste.gtp": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "ee11c4941c5aa238da983a6b02b5bbb0e1ac9d15e8bd0bc3830482312122062b"
+    },
+    "choral-generator-F_Silkscreen.gto": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "79f122fc993d31c4468c8c41e23691dd5022e60bbd27e54f4cc38a1922d41b5d"
+    },
+    "choral-generator-NPTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "33d473a50cfe4faa60a59051d299058354ac03913ddd9c28f7e4c7cf425cdb5d"
+    },
+    "choral-generator-PTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "5dc1f6bd23e1e1f524f56bc845e399dc3b5a3fe7dd9777928eb1a11c1114b2d8"
+    }
+  },
+  "choral-generator/panel": {
+    "choral-generator-panel-B_Cu.gbl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "229449839a07b2e5629e72b5431c779ca20af9f07875262664eb02ff5c8d5f78"
+    },
+    "choral-generator-panel-B_Mask.gbs": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "0ee1d4f925ec9467d4498c8bd9a5e2ebf18959b6970cc5fe6f7e4f77c62bc630"
+    },
+    "choral-generator-panel-B_Silkscreen.gbo": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "f47d88cfc9a3161721b3de4d2d0eaf66f387499e89c2874ee372cf9008215fbd"
+    },
+    "choral-generator-panel-Edge_Cuts.gm1": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "d17e90c1b6f82110829be31d4c5292848ef6ddd0f19f4fd79b421c560101ea94"
+    },
+    "choral-generator-panel-F_Cu.gtl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "9c4b3db07a835929f5bf56dbbfb9ffe1f2e8fa8fddfc9bfb010c336aa48e8eac"
+    },
+    "choral-generator-panel-F_Mask.gts": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "4359bd76e34f43d3c69bee107d8b04a046494e026cdb850992d59907a17d8841"
+    },
+    "choral-generator-panel-F_Silkscreen.gto": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "7ad8822cde0df0d322e1f6c24bcc39e87c73daa2d1de59b3d0187631398edce6"
+    },
+    "choral-generator-panel-NPTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "fd1449db4b8a995a0f589f8dce0dbc88d8d04b5a6b53a2081fe312d5b5593852"
+    },
+    "choral-generator-panel-PTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "68ee6e0bcc3a9618e3e41c922a899934fff87d082a45c6c0c25bc1cad7d3edc9"
+    }
+  },
+  "razors/electronics": {
+    "razors-B_Cu.gbl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "96934b6a3722953a2318a29ff848c77598dfd62a006a58db4fbe801a695a3a4f"
+    },
+    "razors-B_Mask.gbs": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "91999f02dabf4c8fa48332090cdf477845bb2c0234a5f7d2faaee238086ad1c9"
+    },
+    "razors-B_Paste.gbp": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "7ce3c9612c56d3cb39ddfbe774389ba5568da11b6b2e30e4bae699624b14721f"
+    },
+    "razors-B_Silkscreen.gbo": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "6aac7403f25380dec412b3fe49667161c0f576905d104b0bd419d604e5ae3c86"
+    },
+    "razors-Edge_Cuts.gm1": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "374b0b37f557ada0beca0c01d65c8bce405348e8402091b9f0b9eb5cb34966a2"
+    },
+    "razors-F_Cu.gtl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "4064f388bddbc7c018c2498402533a2675de0307140f9489af16fee40d98e48a"
+    },
+    "razors-F_Mask.gts": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "430444c1a83271258fdff050078e4067341a2c7fbc89c81d27a8da24026c012e"
+    },
+    "razors-F_Paste.gtp": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "8d0578aacc31619117551d5830407faf7535740b1504f04d07b78617ae442d76"
+    },
+    "razors-F_Silkscreen.gto": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "0aa5ced18ef90cb70365226d4978918a4c4bfaaf0c37a2b2f838ee1734ba32a2"
+    },
+    "razors-NPTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "da5d194f0f9ac3ac12a0de3ce7babf472d76c54e5d9df1befb93f1f26bccf7ce"
+    },
+    "razors-PTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "b0bbdd8b75f670eb1955dfb2d7ba4efec44e21713dc9ff6eb8b2512047edb7cd"
+    }
+  },
+  "razors/panel": {
+    "razors-panel-B_Cu.gbl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "c9a5338496cfb1fdb09f2e955797ca0e7617b2b2a30c9f8836cffd3ce5a19ae1"
+    },
+    "razors-panel-B_Mask.gbs": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "de6a88064fdaea651e139c4c064496fe3f88c80893a7f97a7c363e2b54007c02"
+    },
+    "razors-panel-B_Silkscreen.gbo": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "2f39c7adb51f2dc6f9d2f772926fe5d9753fb7627335a5f697679c384130c7b7"
+    },
+    "razors-panel-Edge_Cuts.gm1": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "1761fa48208c42047da43573f5b06618c21a2c9c165721fed88744014833c497"
+    },
+    "razors-panel-F_Cu.gtl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "454d9af61b48fefa78e843894ab54ad67b853048397b1c83218887aec51e53f5"
+    },
+    "razors-panel-F_Mask.gts": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "bb51f8118b008cdc55fe35e08676882b15376f1dec43cd477d0c75c27bc618e2"
+    },
+    "razors-panel-F_Silkscreen.gto": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "9497fa51bc025e9050b51d6f6b8f9f5a1406043c4a9a3b235148c5cddf338dcc"
+    },
+    "razors-panel-NPTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "b771bc920a9b1b3402287cd9c3318ddd7a4fa4cd9a465113a2c45de4aefad0c2"
+    },
+    "razors-panel-PTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "68ee6e0bcc3a9618e3e41c922a899934fff87d082a45c6c0c25bc1cad7d3edc9"
+    }
+  },
+  "valmorification/electronics": {
+    "valmorification-B_Cu.gbl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "10bcc8066d18ba79da59de6d04b438d40bef1f6d84c7bfa7b4868b630987a483"
+    },
+    "valmorification-B_Mask.gbs": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "aabf13b84710dc8aa1962b4565e17ef5e1078de398a157d478b7e710cb6f5d7c"
+    },
+    "valmorification-B_Paste.gbp": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "dcb57d62378796dc5a8939297fc1640a6e0d1c592aaedc2b7878b1a3a4561fd7"
+    },
+    "valmorification-B_Silkscreen.gbo": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "45e9269e392dda90b4bfd44e21e2592aba11335916d833c24b6c51c22aadc2af"
+    },
+    "valmorification-Edge_Cuts.gm1": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "f4f0808fc0a86ee1020bd7fa40f4a3caa87d17185ee39e52c0a88ed72fc3ff1e"
+    },
+    "valmorification-F_Cu.gtl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "7d1607ba9ea1aae750a2fb41cc04cc617c44d3a50856a2ebe54eecd58167ec41"
+    },
+    "valmorification-F_Mask.gts": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "4fcc4bc1a5d3970b74db78b3c8305654a7944b42a3973bd550ac2427a3956734"
+    },
+    "valmorification-F_Paste.gtp": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "0dfee521ee96a59c117e1a3507ac2e6cca9901d475521af9d36aad4870cd98d3"
+    },
+    "valmorification-F_Silkscreen.gto": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "47033f3f13410ea0611872442aa4eae720aa6dd9e7df866670305f8421537054"
+    },
+    "valmorification-NPTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "c3a96c95921f71ad743b14044dd5cae2afc2cea40993cbdd063e04828665d5bb"
+    },
+    "valmorification-PTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "363abe8189fdc19f2a4912fcc86eb99c4d678b527bac9adf814727e2b9186d56"
+    }
+  },
+  "valmorification/panel": {
+    "valmorification-panel-B_Cu.gbl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "6c4e8ce8a774660569a504fb5a6d701ab5403f1a8504e71bc784453bfe8896f3"
+    },
+    "valmorification-panel-B_Mask.gbs": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "77539fec31cf99e5711f63f1af158e0bf87bb48e8deef2b78684ec92fb78568a"
+    },
+    "valmorification-panel-B_Silkscreen.gbo": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "a16667b24e22fd4aa2832b4891467dbd13439081a7b1b40484db3421d7dad6cf"
+    },
+    "valmorification-panel-Edge_Cuts.gm1": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "50a7028a946d2a25418bd3cfd70348d9bd872e484f6b37e862a40f1051bc4570"
+    },
+    "valmorification-panel-F_Cu.gtl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "400ba35da4b4a48dff2c9cd6526ca57f51bad762cae383053fa127b62a5ab1e2"
+    },
+    "valmorification-panel-F_Mask.gts": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "5be23503106da9805365c9046515d921485ea4e9e93c28e7e66a1b6b8be2820d"
+    },
+    "valmorification-panel-F_Silkscreen.gto": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "50830b412fd1ccb86ac2e941b253e8df7aebd5cdede50405e5ad3fa1464a00d0"
+    },
+    "valmorification-panel-NPTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "7250d671ae1e499144d547b4c3876712dba5959f547b1cc9fa0e080c98d081bb"
+    },
+    "valmorification-panel-PTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "68ee6e0bcc3a9618e3e41c922a899934fff87d082a45c6c0c25bc1cad7d3edc9"
+    }
+  },
+  "beat-freqs/electronics": {
+    "beat-freqs-B_Cu.gbl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "521a5648938af5c3bbcb41ce8ec03f78f91ebceff8d5cc4380c1d6727791deb6"
+    },
+    "beat-freqs-B_Mask.gbs": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "974051abedaac018e957bf0fc352da5e957b65870b57cce498f31c4f0543aeed"
+    },
+    "beat-freqs-B_Paste.gbp": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "d5094aa6b72d4163d23a4c680da27b84fcba83085c9386fc8ce709f302388d90"
+    },
+    "beat-freqs-B_Silkscreen.gbo": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "57667bbe221f43fb92e84d8534f83bfcc7646da4aab7a95f72e7ce70ad7b84ed"
+    },
+    "beat-freqs-Edge_Cuts.gm1": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "8d53366deb862f82994113fb88dddc6a55bf3c8a2f0f89ecee610af58c76925e"
+    },
+    "beat-freqs-F_Cu.gtl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "7683b6f60f20b24e550b1f67b6d454cfd68833f10f0ae566f53809449c1c3184"
+    },
+    "beat-freqs-F_Mask.gts": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "ee51a33e87e20095aac303b13eadab70e9eb2727443212dc5029593848fcb7d2"
+    },
+    "beat-freqs-F_Paste.gtp": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "2e124a7deae3bb32ccfb223f78bde35ae4da4a0bf16ab7a6f50d8410b5876efb"
+    },
+    "beat-freqs-F_Silkscreen.gto": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "9cc364d4e3f093cc4ae73d5ce4a5a98d6a2cfc2c9d683b36ffecbe818b4ede8d"
+    },
+    "beat-freqs-NPTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "e0f99357f366bb8ca3e3acef2a10b61d9bdd260372f60ecef9894bae1bfb5ebf"
+    },
+    "beat-freqs-PTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "016144326fadd3e879ee36b4ade812292859fef8c9f776e47f43dc113304e77b"
+    }
+  },
+  "beat-freqs/panel": {
+    "beat-freqs-panel-B_Cu.gbl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "945583b413b7f15d321d7d1002fabe9ffd1385b234763adbc50f4c283d3f62f9"
+    },
+    "beat-freqs-panel-B_Mask.gbs": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "e41f34120c329e27b2582b23ef6044d074f62cde848ee3e919670de0e3259df3"
+    },
+    "beat-freqs-panel-B_Silkscreen.gbo": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "73115241e3ecceb34112f8fa9a069040aa430a4c966607f81271c98e244c35b7"
+    },
+    "beat-freqs-panel-Edge_Cuts.gm1": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "bff677631e6d0d4914bc49e97434f759f79faee9fc76876b82d72292283b12cb"
+    },
+    "beat-freqs-panel-F_Cu.gtl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "c9e693e428dcbf68209157d64e7666a8eb67b0bfe6002e06755b0367bc282814"
+    },
+    "beat-freqs-panel-F_Mask.gts": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "52a444777165c3a292a338f06dab0b165a37b8a5d4ba626c6c76140979b0e589"
+    },
+    "beat-freqs-panel-F_Silkscreen.gto": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "406495f6ad76d64019e6247f4facf2e66df32938caaa9a0b3944c8181519898b"
+    },
+    "beat-freqs-panel-NPTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "34b1bf27bf4314ffdf15b0071f7e82b486cbc37f1e437a5f31bf3945ad5eb18d"
+    },
+    "beat-freqs-panel-PTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "68ee6e0bcc3a9618e3e41c922a899934fff87d082a45c6c0c25bc1cad7d3edc9"
+    }
+  },
+  "bindubba/electronics": {
+    "bindubba-B_Cu.gbl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "63678cee012c629b867594b6710e1853a449cf79403c940b3efc10985fe3e9f6"
+    },
+    "bindubba-B_Mask.gbs": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "70a5032a879e7f9e22fad17b7430c6a9a73198d613f8134486cf9351c71ea289"
+    },
+    "bindubba-B_Paste.gbp": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "9f779f658e02c9679696c5f5fa30c8a5ca0dc16ea12596dad48ab00998ee5c9b"
+    },
+    "bindubba-B_Silkscreen.gbo": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "25dcd6602b595db186aa7b671d8c917c7605a30dd9f15025ab0ca813fc7c9530"
+    },
+    "bindubba-Edge_Cuts.gm1": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "059083d97711b74d7d42f9471aa6cd4fc4202389e7e2bc36b51a0e00cd11f292"
+    },
+    "bindubba-F_Cu.gtl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "e709e8e8a54a26fe92683efa503fa55345e73350d2b3648600de912fff090bbc"
+    },
+    "bindubba-F_Mask.gts": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "5e6c71f10dd368c28f9be2055602c220c0f33194a2fad2c3e88ca5c7ad541d36"
+    },
+    "bindubba-F_Paste.gtp": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "e5bcbaa286e8049c7ae013472576407ffc91f054cc944fc41ab605f9ba5a4f06"
+    },
+    "bindubba-F_Silkscreen.gto": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "7d34dae69edccec4b4f39307ac2c1dd42606875b462b85cc7b309fa8281e7fe5"
+    },
+    "bindubba-NPTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "2d6c247cce9f518d50d85ef600fcab38c8e9d34320aa684ec374486e4b4ad157"
+    },
+    "bindubba-PTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "bf9431e7f6509593b707c1b54c9a6448e219637b81fc6acec970d70e40c36c79"
+    }
+  },
+  "bindubba/panel": {
+    "bindubba-panel-B_Cu.gbl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "30af0eb23fae7bf54c68814a3acb8443e74e53ae186604f92df43654fd526bca"
+    },
+    "bindubba-panel-B_Mask.gbs": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "3792cb6d9123e590b02f9045fc7ef531f292bf442e390f9068d9be367d3100b1"
+    },
+    "bindubba-panel-B_Silkscreen.gbo": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "144b21f429accbcab5b63ac8820bddd20063a7291300a624ad5673876a1cb312"
+    },
+    "bindubba-panel-Edge_Cuts.gm1": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "ffcbe86f4e3865c8d56933b65bc521d849a6cbb825319aaa920547c640abba07"
+    },
+    "bindubba-panel-F_Cu.gtl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "8a2d67041404cbacf2854f54e66b6a572237b4472960ee7395d3cc0f7e21fda9"
+    },
+    "bindubba-panel-F_Mask.gts": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "1a6e19b2f7a0ffa3f24f6568ac00fdda8d346f1be8ad53984565287112d5931a"
+    },
+    "bindubba-panel-F_Silkscreen.gto": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "63b563b6cfb4514da36411686fdc736933202e0a8843d19f1fa4461a4267c149"
+    },
+    "bindubba-panel-NPTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "0933562ab124d63db9ece37d8195a5d77251d206c139ccd27b3320df3a4eb218"
+    },
+    "bindubba-panel-PTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "68ee6e0bcc3a9618e3e41c922a899934fff87d082a45c6c0c25bc1cad7d3edc9"
+    }
+  },
+  "divide-and-conquer/electronics": {
+    "divide-and-conquer-B_Cu.gbl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "fa5106d51a06fa1d88b6ba2f083e03cc74d9d87ba7b861da16158b713fd51ef9"
+    },
+    "divide-and-conquer-B_Mask.gbs": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "0e5ba622675f7f59c6c15e70ef75a581de82ae9b7634873a0ad64ac37f63dbfe"
+    },
+    "divide-and-conquer-B_Paste.gbp": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "223a3c43c840be5b6d0e18abe881db1e8b45b4712bad5cb5de08b97a92004348"
+    },
+    "divide-and-conquer-B_Silkscreen.gbo": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "02d8d17237d4d4804d7bc0d3f43186245cf706163b63ded8b0ca43b5dfbb863d"
+    },
+    "divide-and-conquer-Edge_Cuts.gm1": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "c8593516191d1f31472e6482805206d732c48ee7a53db9da4b925b693033bef4"
+    },
+    "divide-and-conquer-F_Cu.gtl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "ad36d38a95f2828b77604a938a51359313fe38a7be36c18f90c1c48096670e6c"
+    },
+    "divide-and-conquer-F_Mask.gts": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "afdcb3ab00c3d751aa1927eebfdc8773dd37dc401b499f194e311ef26202793d"
+    },
+    "divide-and-conquer-F_Paste.gtp": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "04185d43ea3b49cbbd5fa7a52f3bf5e1e77c279bbb535084ac39052c38d0f129"
+    },
+    "divide-and-conquer-F_Silkscreen.gto": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "143e6b070e80bcff8710242f5294e4bb67c2f8ff90d94875351ee7ebf2518d43"
+    },
+    "divide-and-conquer-NPTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "24a224bc1bae7613f88be69cd89c56be6a282528aa9701ea9ee98ea51ed5840c"
+    },
+    "divide-and-conquer-PTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "752284704316bcb016f260c9f10bef9e2c9047402f74dbde6af0ab1cd2081e43"
+    }
+  },
+  "divide-and-conquer/panel": {
+    "divide-and-conquer-panel-B_Cu.gbl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "17ea3fe05c85595080cbe00ce7fb4b200b59aea17884257b86fe8e6393964782"
+    },
+    "divide-and-conquer-panel-B_Mask.gbs": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "406a172b8eb26af568809252ee15b84fc94c3f1b44c6850b0ab75d1dd2f3211d"
+    },
+    "divide-and-conquer-panel-B_Silkscreen.gbo": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "9fb9b4134dd7f81f76dc52cec68c4b3ac278f799062d4caf75921ab35bdf7822"
+    },
+    "divide-and-conquer-panel-Edge_Cuts.gm1": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "2d195fc8dd10d462fd85818698319add3ed9c62d9e5c6040397f3d4e1b2fe92a"
+    },
+    "divide-and-conquer-panel-F_Cu.gtl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "ed0dff55231a324a5757a5005e20a1a3689cf5cff9acb2c927b6935aeb863329"
+    },
+    "divide-and-conquer-panel-F_Mask.gts": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "25802a879073ec545bf2f5c910900c363961214ba0d01742c25b620d004ac73a"
+    },
+    "divide-and-conquer-panel-F_Silkscreen.gto": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "a279f5a5f72c151deb7b59e589763f725dab6697791b73c5c9a3b540bce5b092"
+    },
+    "divide-and-conquer-panel-NPTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "f1100168e77c5c658e73fd4f62933e14766f71ab04a198396ee78c0643bdebbb"
+    },
+    "divide-and-conquer-panel-PTH.drl": {
+      "matches_ignoring_creation_timestamps": true,
+      "canonical_sha256": "68ee6e0bcc3a9618e3e41c922a899934fff87d082a45c6c0c25bc1cad7d3edc9"
+    }
+  }
+}

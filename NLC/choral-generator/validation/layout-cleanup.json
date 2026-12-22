@@ -91,5 +91,36 @@
     "action": "remove_stranded_thermal",
     "reference": "J1",
     "pad": "6"
+  },
+  {
+    "action": "reviewed_vertex",
+    "endpoints_updated": 2,
+    "net": "GND",
+    "from_mm": [
+      93.8094,
+      124.1181
+    ],
+    "to_mm": [
+      93.8394,
+      124.0981
+    ]
+  },
+  {
+    "action": "reviewed_vertex",
+    "endpoints_updated": 2,
+    "net": "GND",
+    "from_mm": [
+      93.737,
+      124.0457
+    ],
+    "to_mm": [
+      93.767,
+      124.0257
+    ]
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "RV203",
+    "pad": "1"
   }
 ]

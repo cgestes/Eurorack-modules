@@ -1,0 +1,211 @@
+{
+  "board_sha256": "79bd5afba13eeedad178d5896446b88bcd379ddf52c09af03604767d0f7831e5",
+  "parts_specification_sha256": "28c61579938df55bffe7976e4cb4f871ec1ad942b4131673431c6237b7206fcb",
+  "side": "Bottom",
+  "smt_placements": 46,
+  "manual_placements": 11,
+  "dnp": [],
+  "coordinate_basis": "Absolute KiCad/Gerber origin; X right, Y up. Bottom X is not mirrored.",
+  "rotation_basis": {
+    "algorithm": "(180 - native_angle + package_offset) mod 360",
+    "source": "https://github.com/bennymeg/Fabrication-Toolkit/blob/master/plugins/process.py",
+    "source_blob": "bc28dd36e8ba8887c091e926ebb374dcb8179927",
+    "table": "https://github.com/bennymeg/Fabrication-Toolkit/blob/master/plugins/transformations.csv",
+    "table_blob": "40878ad04b8f0ac427e48085c2440ea26bbd99a9",
+    "vendor_part_specific_placement_approved": false
+  },
+  "sourcing": [
+    {
+      "references": [
+        "C911",
+        "C912",
+        "C913",
+        "C914"
+      ],
+      "mpn": "GRM21BR71H104KA01L",
+      "lcsc": "C77082",
+      "quantity_per_board": 4,
+      "observed_stock": 236527,
+      "observed_at_utc": "2026-12-22T16:57:37.470021+00:00",
+      "two_boards_plus_five_spares": 13,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "R101",
+        "R102",
+        "R103",
+        "R104",
+        "R105",
+        "R106",
+        "R107",
+        "R110",
+        "R111",
+        "R201",
+        "R202",
+        "R203",
+        "R204",
+        "R205",
+        "R206",
+        "R207",
+        "R210",
+        "R211"
+      ],
+      "mpn": "RC0805FR-0710KL",
+      "lcsc": "C84376",
+      "quantity_per_board": 18,
+      "observed_stock": 1691707,
+      "observed_at_utc": "2026-12-22T16:55:34.264608+00:00",
+      "two_boards_plus_five_spares": 41,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "C901",
+        "C902"
+      ],
+      "mpn": "GRM21BR61E106KA73L",
+      "lcsc": "C84416",
+      "quantity_per_board": 2,
+      "observed_stock": 195770,
+      "observed_at_utc": "2026-12-22T16:57:39.890413+00:00",
+      "two_boards_plus_five_spares": 9,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "R113",
+        "R213"
+      ],
+      "mpn": "CRCW08051K00FKEAHP",
+      "lcsc": "C844603",
+      "quantity_per_board": 2,
+      "observed_stock": 14154,
+      "observed_at_utc": "2026-12-22T16:57:35.125416+00:00",
+      "two_boards_plus_five_spares": 9,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "R112",
+        "R212",
+        "R301",
+        "R302"
+      ],
+      "mpn": "RC0805FR-071KL",
+      "lcsc": "C95781",
+      "quantity_per_board": 4,
+      "observed_stock": 4044683,
+      "observed_at_utc": "2026-12-22T16:55:34.812104+00:00",
+      "two_boards_plus_five_spares": 13,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "R109",
+        "R209"
+      ],
+      "mpn": "RC0805FR-0722KL",
+      "lcsc": "C114565",
+      "quantity_per_board": 2,
+      "observed_stock": 159180,
+      "observed_at_utc": "2026-12-22T16:56:49.145038+00:00",
+      "two_boards_plus_five_spares": 9,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "R108",
+        "R208"
+      ],
+      "mpn": "RC0805FR-0747KL",
+      "lcsc": "C126351",
+      "quantity_per_board": 2,
+      "observed_stock": 69470,
+      "observed_at_utc": "2026-12-22T16:57:18.093862+00:00",
+      "two_boards_plus_five_spares": 9,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "D101",
+        "D102",
+        "D201",
+        "D202"
+      ],
+      "mpn": "LL4148-GS08",
+      "lcsc": "C68883",
+      "quantity_per_board": 4,
+      "observed_stock": 292079,
+      "observed_at_utc": "2026-12-22T17:01:57.520540+00:00",
+      "two_boards_plus_five_spares": 13,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "D901",
+        "D902"
+      ],
+      "mpn": "MBR0540T1G",
+      "lcsc": "C21353",
+      "quantity_per_board": 2,
+      "observed_stock": 222555,
+      "observed_at_utc": "2026-12-22T17:02:07.505206+00:00",
+      "two_boards_plus_five_spares": 9,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "U2"
+      ],
+      "mpn": "TL072CDT",
+      "lcsc": "C6961",
+      "quantity_per_board": 1,
+      "observed_stock": 337475,
+      "observed_at_utc": "2026-12-22T17:01:37.202161+00:00",
+      "two_boards_plus_five_spares": 7,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "U1"
+      ],
+      "mpn": "TL074CPWR",
+      "lcsc": "C96507",
+      "quantity_per_board": 1,
+      "observed_stock": 13062,
+      "observed_at_utc": "2026-12-22T17:01:42.201585+00:00",
+      "two_boards_plus_five_spares": 7,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "D103",
+        "D104",
+        "D203",
+        "D204"
+      ],
+      "mpn": "ZMM5V1",
+      "lcsc": "C2857180",
+      "quantity_per_board": 4,
+      "observed_stock": 25343,
+      "observed_at_utc": "2026-12-22T17:02:02.544268+00:00",
+      "two_boards_plus_five_spares": 13,
+      "sufficient_for_sample_allowance": true
+    }
+  ],
+  "sourcing_holds": [],
+  "native_geometry_passed": true,
+  "vendor_dfm_passed": false,
+  "physical_fit_verified": false,
+  "bench_qualified": false,
+  "status": "Prepared for A0 vendor DFM and placement review; not production released",
+  "files": {
+    "hardware.csv": "3ebdf304df578507700bd0aa1a635db7fe1082314ad66a550c9cf341fa7cac94",
+    "placement-audit.json": "b4071af2e0f45e58178f59f9b918ef7e170bbd78eacda6901ae0591d94de86bf",
+    "manual-assembly.csv": "2cb021c2c92d151ba0af19ca66d711451e960ff14ecb858e7dc61cff2282e2bf",
+    "README.md": "e9c236157f02c4dc24bc283555ae5a70ae279f018ccf624689cf2d0c92b35f7f",
+    "razors-CPL.csv": "c2d8bb7e8ad45b3acaeb494fc07c48d80372bacb0d56a779d94f3164d2713949",
+    "razors-BOM.csv": "582c701a24047dd40c95e2a70890a53f7aae8e54edd590d5056631c53cb88ed6"
+  }
+}

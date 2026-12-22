@@ -1,0 +1,659 @@
+{
+  "query": "TL074CPWR",
+  "observed_at_utc": "2026-12-22T17:01:42.201585+00:00",
+  "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
+  "response": {
+    "code": 200,
+    "data": {
+      "componentPageInfo": {
+        "total": 3,
+        "list": [
+          {
+            "componentId": 97712,
+            "componentLibraryType": "expand",
+            "stockCount": 13062,
+            "componentTypeEn": "FET Input Amplifiers",
+            "erpComponentName": "TL07xx \u4f4e\u566a\u58f0JFET\u8f93\u5165\u8fd0\u7b97\u653e\u5927\u5668",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/fet-input-amplifiers_texas-instruments-tl074cpwr_C96507.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.464
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 29,
+                "productPrice": 0.3761
+              },
+              {
+                "startNumber": 30,
+                "endNumber": 99,
+                "productPrice": 0.3386
+              },
+              {
+                "startNumber": 100,
+                "endNumber": 499,
+                "productPrice": 0.2898
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.254
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.241
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.2447
+              },
+              {
+                "startNumber": 100,
+                "endNumber": 499,
+                "productPrice": 0.2792
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.447
+              },
+              {
+                "startNumber": 30,
+                "endNumber": 99,
+                "productPrice": 0.3262
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.2321
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 29,
+                "productPrice": 0.3623
+              }
+            ],
+            "firstSortAccessId": "e3e42cbeca794b379734d72eb85f2f43",
+            "secondSortAccessId": "b3df70ec34f1495caa586ddd02905b03",
+            "canPresaleNumber": 9071,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "TexasInstruments-TL074CPWR/C96507",
+            "leastPatchNumber": 5,
+            "lossNumber": 0,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2000,
+            "shopCostPrice": 1.0799,
+            "preMinPurchaseNum": 24,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.464,
+            "componentCode": "C96507",
+            "componentBrandEn": "Texas Instruments",
+            "componentModelEn": "TL074CPWR",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821383271896829952-C96507/C96507-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_1809291614_Texas-Instruments-TL074CPWR_C96507.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8588883654461804545-C96507.pdf?response-content-disposition=attachment%3B%20filename%3DC96507.pdf%3B%20filename%2A%3DUTF-8%27%27C96507.pdf&x-oss-date=20261222T170142Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=013475f3f64a2d7059356ca89ead46b55d7501b3ee23796b1f444d3bae033011",
+            "dataManualOfficialLink": "https://www.ti.com/cn/lit/gpn/tl074",
+            "componentName": "TI TL074CPWR",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821383270559256576-C96507/C96507-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821383270559256576-C96507/C96507-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821383271896829952-C96507/C96507-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821383272932282368-C96507/C96507-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821383273582804992-C96507/C96507-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821383274912808960-C96507/C96507-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821383276350640128-C96507/C96507-%E7%99%BD.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821383277928239104-C96507/C96507-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821383279249719296-C96507/C96507-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "TSSOP-14",
+            "describe": "-15V~-5V\u30015V~15V 0\u2103~+70\u2103 1.4mA 100pA 13V/us 18nV/\u221aHz@1kHz 18uV/\u2103 3MHz 3mV 65pA 80dB Four channels Short-Circuit  Protection\u3001Built-in compensation\u3001Latch-up suppression TSSOP-14 FET Input Amplifiers ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "0\u2103~+70\u2103"
+              },
+              {
+                "attribute_name_en": "Vos - Input Offset Voltage",
+                "attribute_value_name": "3mV"
+              },
+              {
+                "attribute_name_en": "Input Offset Current(Ios)",
+                "attribute_value_name": "100pA"
+              },
+              {
+                "attribute_name_en": "Output Current",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Input Offset Voltage Drift(Vos TC)",
+                "attribute_value_name": "18uV/\u2103"
+              },
+              {
+                "attribute_name_en": "Single Supply",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Slew Rate",
+                "attribute_value_name": "13V/us"
+              },
+              {
+                "attribute_name_en": "Gain Bandwidth Product",
+                "attribute_value_name": "3MHz"
+              },
+              {
+                "attribute_name_en": "Quiescent Current(Iq)",
+                "attribute_value_name": "1.4mA"
+              },
+              {
+                "attribute_name_en": "Common Mode Rejection Ratio(CMRR)",
+                "attribute_value_name": "80dB"
+              },
+              {
+                "attribute_name_en": "Number of Channels",
+                "attribute_value_name": "Four channels"
+              },
+              {
+                "attribute_name_en": "Noise density(eN)",
+                "attribute_value_name": "18nV/\u221aHz@1kHz"
+              },
+              {
+                "attribute_name_en": "Rail To Rail",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Features",
+                "attribute_value_name": "Short-Circuit  Protection\u3001Built-in compensation\u3001Latch-up suppression"
+              },
+              {
+                "attribute_name_en": "Ib - Input Bias Current",
+                "attribute_value_name": "65pA"
+              },
+              {
+                "attribute_name_en": "Dual Supply",
+                "attribute_value_name": "-15V~-5V\u30015V~15V"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "FET Input Amplifiers",
+            "secondSortName": "Amplifiers/Comparators",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>TL074CPWR</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 2150990,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "FET Input Amplifiers",
+            "erpComponentName": "TL074CPWRG4",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/fet inputamplifiers_texas instruments_tl074cpwrg4_C2059418.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.2706
+              },
+              {
+                "startNumber": 50,
+                "endNumber": 59,
+                "productPrice": 0.2706
+              },
+              {
+                "startNumber": 60,
+                "endNumber": 999,
+                "productPrice": 0.2706
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": 2499,
+                "productPrice": 0.1047
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.1011
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": -1,
+                "productPrice": 0.0992
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 50,
+                "endNumber": 59,
+                "productPrice": 0.2607
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": -1,
+                "productPrice": 0.0955
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": 2499,
+                "productPrice": 0.1009
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.2607
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0974
+              },
+              {
+                "startNumber": 60,
+                "endNumber": 999,
+                "productPrice": 0.2607
+              }
+            ],
+            "firstSortAccessId": "eeff1f6fdd38486c99c44d7d67e917b3",
+            "secondSortAccessId": "7391e1e2b17843b1a8bbaa10a2f605cf",
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": "",
+            "urlSuffix": "TexasInstruments-TL074CPWRG4/C2059418",
+            "leastPatchNumber": 5,
+            "lossNumber": 0,
+            "isBuyComponent": "0",
+            "noBuyReason": "This product is no longer manufactured.",
+            "componentAlternativesCode": "",
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2000,
+            "shopCostPrice": 0.0,
+            "preMinPurchaseNum": 34,
+            "minPurchaseNum": 34,
+            "initialPrice": 0.2706,
+            "componentCode": "C2059418",
+            "componentBrandEn": "Texas Instruments",
+            "componentModelEn": "TL074CPWRG4",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": "https://datasheet.lcsc.com/lcsc/2302211930_Texas-Instruments-TL074CPWRG4_C2059418.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8589883618022752256-C2059418.pdf?response-content-disposition=attachment%3B%20filename%3DC2059418.pdf%3B%20filename%2A%3DUTF-8%27%27C2059418.pdf&x-oss-date=20261222T170142Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=330cfe527422b0e2646749aeebf4ef68ff064a443d4584260166a1ad357c52cc",
+            "dataManualOfficialLink": "https://www.ti.com/cn/lit/gpn/tl074a",
+            "componentName": "TI TL074CPWRG4",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "TSSOP-14",
+            "describe": "-20V~-2.25V\u30012.25V~20V 0\u2103~+70\u2103 100dB 100pA 10mV 18uV/\u2103 2.5mA 200pA 20V/us 26mA 37nV/\u221aHz@1kHz 4 4.5V~40V 5.25MHz Short-Circuit  Protection\u3001EMI filtering/RF suppression TSSOP-14 FET Input Amplifiers ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "0\u2103~+70\u2103"
+              },
+              {
+                "attribute_name_en": "Vos - Input Offset Voltage",
+                "attribute_value_name": "10mV"
+              },
+              {
+                "attribute_name_en": "Input Offset Current(Ios)",
+                "attribute_value_name": "100pA"
+              },
+              {
+                "attribute_name_en": "Output Current",
+                "attribute_value_name": "26mA"
+              },
+              {
+                "attribute_name_en": "Input Offset Voltage Drift(Vos TC)",
+                "attribute_value_name": "18uV/\u2103"
+              },
+              {
+                "attribute_name_en": "Single Supply",
+                "attribute_value_name": "4.5V~40V"
+              },
+              {
+                "attribute_name_en": "Gain Bandwidth Product",
+                "attribute_value_name": "5.25MHz"
+              },
+              {
+                "attribute_name_en": "Slew Rate",
+                "attribute_value_name": "20V/us"
+              },
+              {
+                "attribute_name_en": "Quiescent Current(Iq)",
+                "attribute_value_name": "2.5mA"
+              },
+              {
+                "attribute_name_en": "Common Mode Rejection Ratio(CMRR)",
+                "attribute_value_name": "100dB"
+              },
+              {
+                "attribute_name_en": "Number of Channels",
+                "attribute_value_name": "4"
+              },
+              {
+                "attribute_name_en": "Noise density(eN)",
+                "attribute_value_name": "37nV/\u221aHz@1kHz"
+              },
+              {
+                "attribute_name_en": "Rail To Rail",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Features",
+                "attribute_value_name": "Short-Circuit  Protection\u3001EMI filtering/RF suppression"
+              },
+              {
+                "attribute_name_en": "Ib - Input Bias Current",
+                "attribute_value_name": "200pA"
+              },
+              {
+                "attribute_name_en": "Dual Supply",
+                "attribute_value_name": "-20V~-2.25V\u30012.25V~20V"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "FET Input Amplifiers",
+            "secondSortName": "Amplifiers/Comparators",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>TL074CPWR</span>G4",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 23594826,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "Operational Amplifier",
+            "erpComponentName": "TL074CPWRE4",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/operational-amplifier_texas-instruments-tl074cpwre4_C22163338.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.227
+              },
+              {
+                "startNumber": 50,
+                "endNumber": 59,
+                "productPrice": 0.227
+              },
+              {
+                "startNumber": 60,
+                "endNumber": 999,
+                "productPrice": 0.227
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": 2499,
+                "productPrice": 0.0906
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0876
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": -1,
+                "productPrice": 0.086
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 50,
+                "endNumber": 59,
+                "productPrice": 0.2186
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": -1,
+                "productPrice": 0.0828
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": 2499,
+                "productPrice": 0.0872
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.2186
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0844
+              },
+              {
+                "startNumber": 60,
+                "endNumber": 999,
+                "productPrice": 0.2186
+              }
+            ],
+            "firstSortAccessId": "e3e42cbeca794b379734d72eb85f2f43",
+            "secondSortAccessId": "9001250c3c8d428bbf92232d2998ed62",
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "TexasInstruments-TL074CPWRE4/C22163338",
+            "leastPatchNumber": 5,
+            "lossNumber": 5,
+            "isBuyComponent": "0",
+            "noBuyReason": "This product is no longer manufactured.",
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2000,
+            "shopCostPrice": 0.0,
+            "preMinPurchaseNum": 40,
+            "minPurchaseNum": 40,
+            "initialPrice": 0.227,
+            "componentCode": "C22163338",
+            "componentBrandEn": "Texas Instruments",
+            "componentModelEn": "TL074CPWRE4",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": "",
+            "dataManualFileAccessId": "",
+            "dataManualFileAccessIdUrl": null,
+            "dataManualOfficialLink": "",
+            "componentName": "TI TL074CPWRE4",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "-",
+            "describe": "-15V~-5V\u30015V~15V -40\u2103~+85\u2103 1.4mA 100dB 100pA 13V/us 13mV 18nV/\u221aHz@1kHz 18uV/\u2103 200pA 3MHz 4 - Operational Amplifier ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "-40\u2103~+85\u2103"
+              },
+              {
+                "attribute_name_en": "Vos - Input Offset Voltage",
+                "attribute_value_name": "13mV"
+              },
+              {
+                "attribute_name_en": "Input Offset Current(Ios)",
+                "attribute_value_name": "100pA"
+              },
+              {
+                "attribute_name_en": "Output Current",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Input Offset Voltage Drift(Vos TC)",
+                "attribute_value_name": "18uV/\u2103"
+              },
+              {
+                "attribute_name_en": "Slew Rate",
+                "attribute_value_name": "13V/us"
+              },
+              {
+                "attribute_name_en": "Gain Bandwidth Product",
+                "attribute_value_name": "3MHz"
+              },
+              {
+                "attribute_name_en": "Common Mode Rejection Ratio(CMRR)",
+                "attribute_value_name": "100dB"
+              },
+              {
+                "attribute_name_en": "Rail to Rail",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Number of Channels",
+                "attribute_value_name": "4"
+              },
+              {
+                "attribute_name_en": "Input Voltage Noise Density",
+                "attribute_value_name": "18nV/\u221aHz@1kHz"
+              },
+              {
+                "attribute_name_en": "Quiescent Current",
+                "attribute_value_name": "1.4mA"
+              },
+              {
+                "attribute_name_en": "Ib - Input Bias Current",
+                "attribute_value_name": "200pA"
+              },
+              {
+                "attribute_name_en": "Dual Supply",
+                "attribute_value_name": "-15V~-5V\u30015V~15V"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Operational Amplifier",
+            "secondSortName": "Amplifiers/Comparators",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>TL074CPWR</span>E4",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          }
+        ],
+        "pageNum": 1,
+        "pageSize": 25,
+        "size": 0,
+        "startRow": 0,
+        "endRow": 0,
+        "pages": 1,
+        "prePage": 0,
+        "nextPage": 0,
+        "isFirstPage": false,
+        "isLastPage": false,
+        "hasPreviousPage": false,
+        "hasNextPage": false,
+        "navigatePages": 0,
+        "navigatepageNums": null,
+        "navigateFirstPage": 0,
+        "navigateLastPage": 0
+      },
+      "sortAndCountVoList": null,
+      "presaleTypeList": [],
+      "brandList": [],
+      "basePart": null,
+      "preferredPart": null,
+      "economicPart": null,
+      "standardPart": null,
+      "dataSheetPart": null,
+      "photo": null,
+      "queryString": "TL074CPWR"
+    },
+    "message": null
+  }
+}

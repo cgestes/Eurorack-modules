@@ -1,6 +1,22 @@
 {
-  "gts": 82,
-  "gbs": 252,
-  "PTH": 124,
-  "NPTH": 9
+  "board_sha256": "618eca9c6461548e3e22888242f4796ee7b0ebebf23de6089495db966b74f5bb",
+  "front_paste_apertures": 0,
+  "bottom_paste_apertures": 166,
+  "dnp_sites_without_paste": [
+    "D304",
+    "D305"
+  ],
+  "drill_features": {
+    "PTH": 121,
+    "NPTH": 9
+  },
+  "paste_and_drills_match_native": true,
+  "excellon_coordinate_resolution_mm": 0.001,
+  "maximum_drill_position_roundoff_mm": 0.0007071,
+  "files": {
+    "bongo-fury-F_Paste.gtp": "5f14a4bd042ff806fb7a11341030e6f3b69df8de354b4092341675f83223a562",
+    "bongo-fury-PTH.drl": "4138ca4ee68dec4f626fad9197da54d309b0e7a3e7ba8416b963de5e7388da97",
+    "bongo-fury-NPTH.drl": "ead5e0eedda45d5bac714fc8ad757ffc5f462c8faaa7c9be532959085b241165",
+    "bongo-fury-B_Paste.gbp": "d14f1433b9e43d453b73be6023284e781a16f562a6693ee457dd09c7b8ebdda8"
+  }
 }

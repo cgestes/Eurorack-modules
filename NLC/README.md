@@ -1,6 +1,6 @@
 # MODUL.ARCORE / NLC modules
 
-**Pot fit warning.** The current electronics PCBs use 11.40 mm bracket centres at 50 Alpha pot sites. Review the [seven affected modules and slot dimensions](../hardware/README.md#existing-nlc-fit-risk) before ordering.
+**2026-12-22 correction:** all 50 Alpha bracket pairs now have 9.60 mm centres. Native CAD, drill/paste exports and bottom-side JLC assembly files pass the documented checks. These remain unbuilt A0 prototypes. See [manufacturing readiness and corrected factory files](MANUFACTURING-READINESS-2026-12-22.md).
 
 [NLC PCB design notes](PCB-DESIGN.md) record this collection's dimensions and checks. The [shared PCB design guidelines](../PCB-DESIGN.md) apply to all our designs.
 
@@ -8,7 +8,7 @@
 
 Ten NLC-based **A0 engineering prototypes**, with our own native KiCad electronics and matched panels. The family follows [Blanks de dingue](../blanks/README.md): opaque black mask, exposed ENIG gold and white DIN lettering. Each module keeps its original HP width. All ten panels carry a visible **NLC** front credit alongside MODUL.ARCORE.
 
-**[Open the collection preview](preview/index.html)** · [Panel PNG](preview/collection-panels.png) · [Combined BOM](collection-bom.csv)
+**[Open the collection preview](preview/index.html)** · [Panel PNG](preview/collection-panels.png) · [Combined BOM](collection-bom.csv) · [Hardware list](collection-hardware.csv) · [Factory files — extract first](output/NLC-A0-FACTORY-FILES.zip)
 
 | Module | Width | Circuit | Native project | Parts |
 |---|---:|---|---|---:|
@@ -18,7 +18,7 @@ Ten NLC-based **A0 engineering prototypes**, with our own native KiCad electroni
 | [Let's Splosh](lets-splosh/README.md) | 12 HP | Four inputs, sixteen rectified combinations | [KiCad](lets-splosh/electronics/lets-splosh.kicad_pro) | 161 |
 | [Choral Generator](choral-generator/README.md) | 18 HP | Three BBD chorus channels | [KiCad](choral-generator/electronics/choral-generator.kicad_pro) | 252 |
 | [Razors](razors/README.md) | 4 HP | Two voltage-controlled harmonic generators | [KiCad](razors/electronics/razors.kicad_pro) | 57 |
-| [Valmorification](valmorification/README.md) | 4 HP | Slope, envelope, slew and cycling function generator | [KiCad](valmorification/electronics/valmorification.kicad_pro) | 49 |
+| [Valmorification](valmorification/README.md) | 4 HP | Slope, envelope, slew and cycling function generator | [KiCad](valmorification/electronics/valmorification.kicad_pro) | 50 |
 | [Beat Freqs](beat-freqs/README.md) | 8 HP | Two-clock counter with sixteen decoded gates | [KiCad](beat-freqs/electronics/beat-freqs.kicad_pro) | 130 |
 | [Bindubba](bindubba/README.md) | 28 HP | 4×4 sequencer with two vactrol slew channels | [KiCad](bindubba/electronics/bindubba.kicad_pro) | 244 |
 | [Divide & Conquer](divide-and-conquer/README.md) | 8 HP | Binary and odd/fractional clock dividers | [KiCad](divide-and-conquer/electronics/divide-and-conquer.kicad_pro) | 121 |

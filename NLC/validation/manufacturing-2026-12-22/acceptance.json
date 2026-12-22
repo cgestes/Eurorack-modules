@@ -1,0 +1,262 @@
+{
+  "date": "2026-12-22",
+  "baseline_commit": "fff91e2212ac03fd474b5a561bcb07f9063097971288f79d988b89e716f658c4",
+  "status": "CAD and A0 factory exports checked; no production release",
+  "modules": {
+    "hypster": {
+      "board_sha256": "4359ecaa381c10381d163e3ec02a36d02dec53fe71eba897f2684666190f60a2",
+      "reports": {
+        "erc.json": "f0e7a54b8cbc76fcc193abd9d61b0dce03c1fe0b7dcf390864ccc6962aeea21b",
+        "pcb-drc.json": "b5d8ade3602cc4aff95bf6638a38f5963b286375fc888a6aafb211fb475eb04f",
+        "panel-drc.json": "abeca33fdddf47a46ddff77245c72b9723f51cf5a7642a1df2f91754d2e01ed7",
+        "layout-checks.json": "ca6d415541905196f115f3f6150fa2119c0c293567eaadda9198a0f90b91f8be",
+        "manufacturing-checks.json": "7aee621277bb703306b0d9e753d0b1508b2aebf76c738700a3cf129f010eaaf3",
+        "mechanical-envelope.json": "d246269a6fce1600fc4aca6c04cd117e53f9da5007bb082e789e58727c33e66f",
+        "plotted-pcb.json": "f62c972923edb90e759c6500aa5365e9d9b8a36da9e444e8497b9b1f743b4b4b",
+        "plotted-panel.json": "38c404f5e6e24f3796068fa2f9ccd44ec545ddace44983f851cf1bf2dadb6cd2",
+        "pcba-readiness.json": "15e63e1bc835234fb49507aaad8a9947238ef13d2b8ab590a65af3715d5a99eb",
+        "pcba-file-checks.json": "7e1af87affe4ce920e05c5671a05be82daecd40150fd8dd349674ee1e40a94d3",
+        "power-resistance.json": "a8ec7f0701375cab6687a96a25e2db42c438f3c45aa786475dc98bd5a3497129",
+        "fabrication-files.json": "4ebd047c5ba70b713e5c0e2f6ba7529a47c4c8c8bc9121c5b4e22b7d8fc87729"
+      },
+      "smt_placements": 146,
+      "sourcing_holds": [],
+      "vendor_approval_complete": false,
+      "hardware_qualified": false
+    },
+    "triple-sloth": {
+      "board_sha256": "0b3abd079e5a30f3da8f9ce6a187c5a75397362e7a8191629c22f371f3dc01d2",
+      "reports": {
+        "erc.json": "222d7edd97fe5bcecd753233022786adfed97de396aa1f79c2b3e6c0becd19d7",
+        "pcb-drc.json": "2b495d6745a09e66477060e379f5e12542138a5f3e0475430c0569dacea093c5",
+        "panel-drc.json": "9a1e942f226cc201f0fcc83024a71a33b7d6933d8aac6a7c8c2919e468ec6047",
+        "layout-checks.json": "01b02882925b16f7f7747e22f63f09c07db5845336762ca37f8d0c6a9dc17da8",
+        "manufacturing-checks.json": "921292a951f7a9bc37bb9bc048d5fc5e364987d95f8d79ac13bf1f9d04b9b1c0",
+        "mechanical-envelope.json": "5a858da4f513a5026312028a78cea229de81dc5c48bfdc78f9c9eacfefc0b80e",
+        "plotted-pcb.json": "dd171a0f7022b7955ba9ae84f394d0c3be8a230b71f8b8d65031f9f5aa6448e2",
+        "plotted-panel.json": "b5de800306a9a0ece9d85536a520aa9d33655f08e78b4a2b1e87fe164219f1c2",
+        "pcba-readiness.json": "8d4120cbd7c62fb239437fefefa0c3b5441ba1703cb85b315896eae450a9b15f",
+        "pcba-file-checks.json": "7caaa315213aee881759a317529bb239f084cca665ee136f5fe9ee422cc1b8bd",
+        "power-resistance.json": "9c2fba02de5f163088c79d4b8f1375cf723dead5f46df69d45f967e5e56dbf80",
+        "fabrication-files.json": "fa5eb45438c0403a43cb5cf69c568b33469fc18052f8db34f8bba3ab4624a054"
+      },
+      "smt_placements": 92,
+      "sourcing_holds": [],
+      "vendor_approval_complete": false,
+      "hardware_qualified": false
+    },
+    "bongo-fury": {
+      "board_sha256": "618eca9c6461548e3e22888242f4796ee7b0ebebf23de6089495db966b74f5bb",
+      "reports": {
+        "erc.json": "8dfc2c6f1e702e9aa0c7e5a546fd8d19e6ee2b0fe251ad72919c4ec1b9eac382",
+        "pcb-drc.json": "effd4ea125b1f7365fdb96146ed0cfe4cbbb42ed6ce6b34d86e07e61fa5c4e68",
+        "panel-drc.json": "0fdf48f8ce2f1a967d10dd5fcc865e2363415d5c27d33d1aad3feac3c10bb6de",
+        "layout-checks.json": "d43402af200e413c6a089308638518c251be9fa9fe179e59259cee57ef8f84ab",
+        "manufacturing-checks.json": "d43659ea9a65dce6039135890dab6e9119e38d6744c4bed6cd1848966ac01cdc",
+        "mechanical-envelope.json": "3d0630a978129dee1aaf068bcbc9f00bf70bf7897076c67ea22ca93f6aa4bee6",
+        "plotted-pcb.json": "fa5de77ad1dca12333e391dbe44fbac43ef777b63046174e18c3cc7e025d3c0e",
+        "plotted-panel.json": "83d07d0034dceb14f61f327e123125e3b1cd01a9ecc3ca0932ec115aba71d4a7",
+        "pcba-readiness.json": "dc8137076a7b9c6fbc5aeaa34d6b317f97710b5a8bd524e09d2b7e84d2f7a363",
+        "pcba-file-checks.json": "3b98c02eeb30149261b4013acac22fd348d5159d1926a421e22a73ac00f3f978",
+        "power-resistance.json": "1191f72bd5b0b69c73ac4ff6da436b57e4c310bc1a543fe72918cbbed8ae7b8f",
+        "fabrication-files.json": "5bf9719962b76c2bcd487275dd1625fd362949f6f50ce1939ef31fa30670f113"
+      },
+      "smt_placements": 74,
+      "sourcing_holds": [],
+      "vendor_approval_complete": false,
+      "hardware_qualified": false
+    },
+    "lets-splosh": {
+      "board_sha256": "179d109af66fb5bedba245f251e74f01fe37d514d6184af687f5334cdb9de32d",
+      "reports": {
+        "erc.json": "4123825f7950109bb9e8e127b7b5e54cad53d82ad081e581212d4af00d7b3105",
+        "pcb-drc.json": "ec9e414435fc5758ea2a849762949dc5d1e941407fb004d8aba2384f7dd177ff",
+        "panel-drc.json": "c29afb84220b94515c06b582b351471579930960b4fbed237f2b07f3a472d1b4",
+        "layout-checks.json": "ac830ada2a639f04200914f28d3a056ffc78a4252266b62374d8019722491a54",
+        "manufacturing-checks.json": "01efdd859af918e2d9f234608c1d83a9cbbf0cff1ac7f0617c654b3f670ec28e",
+        "mechanical-envelope.json": "f8f36ff33c00bac0c28191cca61d7a41fd5c77a0e19c10ed169ca809ca875207",
+        "plotted-pcb.json": "3b0d8fccbab2c6bed9ff753c710a1e4a5031d85fae1ae31f74eb1e6711ebbb1d",
+        "plotted-panel.json": "a2308324ac9e2f7d5865aae56dda7a0e2fbd494351c98e5f3400288107773cde",
+        "pcba-readiness.json": "9214826cfea9ce003a9b60f7f67ab882c008075fbb7f65b7b03030049b378e5b",
+        "pcba-file-checks.json": "6a11423a54515133c02d95439b942ec4c51f076a6a0a4e743270ed436119eed6",
+        "power-resistance.json": "843305a81e2e830c809c7535e84641f96d8f1daea0909a8504fa644f623e3b04",
+        "fabrication-files.json": "39e0e5f71f1231f333804c836b572809c4435d8b6019f1717561ea7eab1bd636"
+      },
+      "smt_placements": 124,
+      "sourcing_holds": [],
+      "vendor_approval_complete": false,
+      "hardware_qualified": false
+    },
+    "choral-generator": {
+      "board_sha256": "5ed0e4c36701e2dbbb2c1ca0e3a235e1f8569d5b119f78008ff0d9266f6180ed",
+      "reports": {
+        "erc.json": "84c691bfd9bf8e90d0a13502261382a45fade58b9f7e09b17c6013e476c748c2",
+        "pcb-drc.json": "269257bc0d7cd4b0be23a8918c5b761f2ea0e5db010a2e263198795a8450fc29",
+        "panel-drc.json": "f29fa3ff148f63f3ccb166ac6eb83ffa94bdaf49e856c57dd43513cc00307d3d",
+        "layout-checks.json": "e0e104ddafe8a8f2752b24c8c8056ed49d194e69cae39e1ffe00310321306c80",
+        "manufacturing-checks.json": "e1008797cf366526c4c5d589d04099d7c342f526b0de37e6635823c7695f4f7c",
+        "mechanical-envelope.json": "72c49bde67a171a379e3310e1bb56145c10fcb06d355973daf4efcd3201e1228",
+        "plotted-pcb.json": "070d7223d1f4e017292533ac3387d2668dcc06faabd89594d0ac1702181d2856",
+        "plotted-panel.json": "92479e567c3e8e7366b9a0fe07b8dc44b8c6495ffd54ff622f0ccb4d39366f21",
+        "pcba-readiness.json": "9db17abcb1c9879537091c08768c1d92f5b4393142cdc0960f8d07fd961f68ed",
+        "pcba-file-checks.json": "9a0f2be2a17d5d5b713edd242ce15f0ffe9ae8bdb1fc9e4bca86e7e6b448e621",
+        "power-resistance.json": "64e6d7c2f98b01d5f563ac617081f1ac154c73ee2dc8f74aae4b0a2b9e47dc6f",
+        "fabrication-files.json": "a576aa8b3c3e82158bdd1614c24131c13ba185f3cc304bd04b304dd6f486b9da"
+      },
+      "smt_placements": 211,
+      "sourcing_holds": [],
+      "vendor_approval_complete": false,
+      "hardware_qualified": false
+    },
+    "razors": {
+      "board_sha256": "79bd5afba13eeedad178d5896446b88bcd379ddf52c09af03604767d0f7831e5",
+      "reports": {
+        "erc.json": "bb0f426f97bb7df5b5c7ec73346abe685ad72d335e66584ee31ee51c91aee351",
+        "pcb-drc.json": "9ebe01023b37286738bb1b8d90c5a4d38f2b86e6f0864511b32b78a479014704",
+        "panel-drc.json": "b973064b92364928aae8198db353cfb984a1984b207219611f02e6fa7376d9c6",
+        "layout-checks.json": "9be0c0a0eb5df0a43789ebe26f96ec7e2158c88f1dc1fceace990157088bee09",
+        "manufacturing-checks.json": "c823405024dcb13470f729bf220537f7ee96667e1426a09bf8897dee749bed0c",
+        "mechanical-envelope.json": "13f933f6e80c90a7e782deb51d9f78c4c4c1eed48ab2a4d53482a9836e4a6815",
+        "plotted-pcb.json": "44d7587d282562304245c1ca5dd5612b0c028d5bcdc43ca077aa3eae7b0525c4",
+        "plotted-panel.json": "2094782be4ce8216cf4d9c3e05ae74614d685c10239372f1ecd9849c6203124a",
+        "pcba-readiness.json": "58630b8059190e9e371dc250d06addf47e0e75eab211b37cb8cb1aecb9cc743c",
+        "pcba-file-checks.json": "1aa4e400028198e6e363b31ad4b8e9295e1a492f580fe6fcf95a54881d656ee5",
+        "power-resistance.json": "be6561035f3fc564465adeae94d2a1cb0b780998c9e88f7299293eeb33df3f83",
+        "fabrication-files.json": "ae3d7b0590fd7f64d3f8cb8e973680b3fc97079814efd0c84370b8b9393b6d6c"
+      },
+      "smt_placements": 46,
+      "sourcing_holds": [],
+      "vendor_approval_complete": false,
+      "hardware_qualified": false
+    },
+    "valmorification": {
+      "board_sha256": "d5eb523f796365df0cf6f2466cfca0e3b6b3905ce2aba649736170ac556a132e",
+      "reports": {
+        "erc.json": "eda4d1afee25970b718eb22fd64b95099a6bacd536be6da0b96e40102177cac2",
+        "pcb-drc.json": "a9b090d0ce2be2c21138f3b696ff5701c75dadc9782b93c0c8da63ac2d287726",
+        "panel-drc.json": "7346ddf3cc931a748c03c425a15f44e60e7ac7717c89fc729c960f3a49149fed",
+        "layout-checks.json": "0214376f29c4e0d16b65c41ca23c70259784c12b8853e646221dfc9e11714b14",
+        "manufacturing-checks.json": "92df35368aa2cfb4b56ec42fba0e7622f94e65d4be2dd3690fe769a2ecd2b62b",
+        "mechanical-envelope.json": "41ca16a27a39989a03679ce84f06ba282e80b598e6129298b69de5b967474e9c",
+        "plotted-pcb.json": "448b5ffda1bccba46f25316519184d4f1d37808555d89b91a1580f94bc24e8ae",
+        "plotted-panel.json": "bf51d345b0e11bdddd7da227301b41917b3266f5158889fd1204de266a25d00c",
+        "pcba-readiness.json": "eca9682e0afef4aa0f5b2624be3fea8fcc135b86c9d188202d88ed3cbf31637d",
+        "pcba-file-checks.json": "8116756ec6f9d3f68c79332dbf23adf8ac16c5a34e3104dee609a28e56865cc2",
+        "power-resistance.json": "f92cfbc00fad30366af8d181e30f057df4bccb5dc179472742a81b8b5f4eded3",
+        "fabrication-files.json": "e3d5c6c69499df649c87afa5118d2d9692d6a20d7cff571b1ca571f2c159f1b9"
+      },
+      "smt_placements": 38,
+      "sourcing_holds": [],
+      "vendor_approval_complete": false,
+      "hardware_qualified": false
+    },
+    "beat-freqs": {
+      "board_sha256": "58cd7e1d24267c8a73a3f9ff183277b1674691b60053f92d03e50d53b7436bd4",
+      "reports": {
+        "erc.json": "a820a1e345da6c0d7ab058ad0ed0f76a08180984c192021ce847991f8fa3ab8e",
+        "pcb-drc.json": "64ffb411b9fce4383aea1b40352ba7cdfafe4f01350646ae42a5ea7cf1a289b0",
+        "panel-drc.json": "457c6ba9f8f1a11020de17bf3043d9041778af8a23681758617dd58820fad04e",
+        "layout-checks.json": "bc70d6303078e8f1fa27b025106ddc71f1681a54be30e5d93072f8e05429ea4f",
+        "manufacturing-checks.json": "3877947f8305d5f664460a6b85c35ae858ff7628755ab5ccafb9de59a1d1dd29",
+        "mechanical-envelope.json": "5d5e0ca35d6ccf73ec6e85217189c8b3845ee62efe970cec482a1c6a87ce6e6f",
+        "plotted-pcb.json": "ca56cc0f73d7c8bb47390f182b9c2e75ef7f2a6a6fce9a7da95ab8367953778c",
+        "plotted-panel.json": "e31b2e72b899df790e36ec483d5c3731575a1a4ae050e5421d6c99aec68fc7f9",
+        "pcba-readiness.json": "50df65dbdcf2c6dc640503e5c7629d73cffa27aedefff6abd1214f8b69f1a2a1",
+        "pcba-file-checks.json": "d190ee6026b54069abb38b8456d4b6af8636bb90ee66fb0471dc96519978a8f3",
+        "power-resistance.json": "c5bd77c4ff1587a27793451f78efbbca0c8361896d9a204c8c8e1e657b8e234c",
+        "fabrication-files.json": "0649dba302e6b53bb477f6adec58e0a3e3c60e27b38a50a1ee8a6813dc1c7bf4"
+      },
+      "smt_placements": 95,
+      "sourcing_holds": [
+        {
+          "references": [
+            "U3"
+          ],
+          "mpn": "CD40193BPWR",
+          "lcsc": "C2653017",
+          "quantity_per_board": 1,
+          "observed_stock": 0,
+          "observed_at_utc": "2026-12-22T17:03:28.219612+00:00",
+          "two_boards_plus_five_spares": 7,
+          "sufficient_for_sample_allowance": false
+        }
+      ],
+      "vendor_approval_complete": false,
+      "hardware_qualified": false
+    },
+    "bindubba": {
+      "board_sha256": "889c2bd404db69dfdac4fb1f4482e5c6026edbb0a1ff84efc8c8e231c5df2151",
+      "reports": {
+        "erc.json": "ef7546fde9d3763f8004172e30058a9b188a95e364cc2c8baf34ca042f315ce0",
+        "pcb-drc.json": "9591ec93f092fa2cc13911236073a0ba2fe8f6591d19df88f1629d7ae942079f",
+        "panel-drc.json": "63aaa5c9add97ed304820c2384e0f7fa1f3a0552bfa52be2f3febf9e7deea17f",
+        "layout-checks.json": "f6066a7debe87843301a78f42ff6e2c6578f75bb344e97a0001d2bde128ae901",
+        "manufacturing-checks.json": "26a8d1d00cc511f68d987686e9e73d5e4ed0f0bd508a049bf724e6bf5c709a1d",
+        "mechanical-envelope.json": "4fc16635a8277898fc7a555f098e31cb1ff6de409a46dcb840dfdc6593265509",
+        "plotted-pcb.json": "2654e72deeab3c9c161cdf9aa06844fdc0ada5fc47e7c3f0017eae9d373600ea",
+        "plotted-panel.json": "cbd7ec801a5363a1a25a72118cda2387637a668eaaebb73f64c9464118cafdf4",
+        "pcba-readiness.json": "940e4a9b0c82caa859f4febb8634f9c30101b81f5b94f32dc58ccf8a0cbd050a",
+        "pcba-file-checks.json": "4bc6297b6f64255cf4d19eb9df715b7644bea5f632e7583ff711b8b87459402a",
+        "power-resistance.json": "2c24dbc6bcfb1b66ca53bc0f4066f94d3af2b86dcfc097b1b6fa78f4fd7f8cf9",
+        "fabrication-files.json": "48cc2e2f8987d4a47f2471a9f692f390d8f79d304c143cfc4c271a566c2bc5c5"
+      },
+      "smt_placements": 178,
+      "sourcing_holds": [],
+      "vendor_approval_complete": false,
+      "hardware_qualified": false
+    },
+    "divide-and-conquer": {
+      "board_sha256": "cfe919434e00af5f7573f08b510899a6dc10f6248e69a06d095769e8988be994",
+      "reports": {
+        "erc.json": "447bc955abcf3bc5e1de723132659bde782ed8826a4a9d784b6c7facc527260c",
+        "pcb-drc.json": "3cdfdb6cf85dc67b245b33e916c75cc543dff619dabc83385f2d420d02fbdf53",
+        "panel-drc.json": "022dd94fc3310b6a557bb048bc010360a21d04d2923bf11358a0ae03ee3505f7",
+        "layout-checks.json": "7f9606ff1dc5174cc9c1043d9f00c78a837d6506c990fc4b2e91f46579546d5d",
+        "manufacturing-checks.json": "7ebf03c828b7ed6a9241c6a8fe7890714af2501ead3908a967254628ef3be709",
+        "mechanical-envelope.json": "cba7371486fcf0d5c107051bb2e3f3c69ddcb8b4566708ebfae1d8d1e2fe120e",
+        "plotted-pcb.json": "993e1258528f8fe29cdb205cf1bc514dcc9321d2fcf3a8da9f756028c8582af8",
+        "plotted-panel.json": "7926cd64d1617138164389bcb7e62bfe219b0de14b66e9eb3321b763662d82c6",
+        "pcba-readiness.json": "718224a408110360346315afd9b9e6f33dcef6c656df11195783be9e15b7c9fe",
+        "pcba-file-checks.json": "0b412dc589ebfee9a16fc5a17e0b03cf57d45fde59103a09c4ab53747bdf1f55",
+        "power-resistance.json": "66bc25c47b3fe721d820525ba9fa247a4ca7d332a22f07a11f87a236ba971a51",
+        "fabrication-files.json": "b60871d5b48025256ddac6007da3df70fb8a751de32819229db57fa9a0093309"
+      },
+      "smt_placements": 94,
+      "sourcing_holds": [],
+      "vendor_approval_complete": false,
+      "hardware_qualified": false
+    }
+  },
+  "visual_review": {
+    "native_assembly_pdf_renders": [
+      "choral-generator B",
+      "hypster B",
+      "razors B",
+      "bongo-fury F"
+    ],
+    "collection_preview_in_real_browser": true,
+    "browser": "Brave Browser via native CUA",
+    "url": "http://127.0.0.1:8783/NLC/preview/index.html",
+    "views_checked": [
+      "assembled",
+      "bare",
+      "copper"
+    ],
+    "html_sha256": "9d8eb8178db378174672b4742edaeba289b1c9ff93da6a66912ea77678df4b72",
+    "physical_fit_verified": false
+  },
+  "factory_bundle_sha256": "336d417ae8640e526e2783fb395d3821b9fdc2c444549313d12462044a9fcd4c",
+  "tests": {
+    "test_via_rules.py": {
+      "script_sha256": "28f5a7e188086dddb75144c85fc6ce7be214a049a3c019fd8d465da4ff6f0b20",
+      "tests_passed": 17,
+      "log_sha256": "c6df37d32001b5a27a9e8c33e8fcf40eb373b730f3398b9c45a3975b7885aecb"
+    },
+    "test_manufacturing.py": {
+      "script_sha256": "659bec13debbf7bd1e4307edac24d6facfe62b8d889e190d19e1c1e3117d92c6",
+      "tests_passed": 8,
+      "log_sha256": "325dbc4196a921af649cd128a254e8426a1e065adeaac045498ce59316434d4d"
+    }
+  },
+  "upstream_pdf_refresh": "../production-review-2026-12-22/upstream-source-refresh.json"
+}

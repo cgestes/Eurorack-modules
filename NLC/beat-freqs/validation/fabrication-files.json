@@ -1,34 +1,34 @@
 {
   "electronics": {
-    "board_sha256": "230ba44c2f29389dbdc8bf4e785dd913492fe99ec83008ff4c41fb004ed9abf6",
-    "zip_sha256": "c90338542f4048c47dcb1a59fb7fc695270b295bad1c1e04c1647ca8167479c8",
+    "board_sha256": "58cd7e1d24267c8a73a3f9ff183277b1674691b60053f92d03e50d53b7436bd4",
+    "zip_sha256": "3ff471e9c5199d495f6d353480c20358e64d90178291433d3952f76fe6b494fe",
     "files": {
-      "beat-freqs-F_Paste.gtp": "872a4ac5cd383c5f1def76df87ccc22ac960ad0f37a8a7654a092c920fc6ef9e",
-      "beat-freqs-PTH.drl": "5753a4f994953a90797d85851de90812630fc9de3b9b2d66554bf8c3c0e21241",
-      "beat-freqs-B_Mask.gbs": "d1c0866e5b82425600582e667d0a204edd38fbdcc40eae1259be7b14c7d31ac5",
-      "beat-freqs-B_Silkscreen.gbo": "c3d529a659f4c83715d5d9965cd978fe2578a2dd5e5a3426133a1e33a51886f3",
-      "beat-freqs-F_Silkscreen.gto": "20b29d778084b5b4c7722c481adc2ccfd889fa15373cc2c78f1d4658cb12ca92",
-      "beat-freqs-B_Paste.gbp": "55998d7e3a651f31750ba60b0218b6d827cca75439dca60899a9806000f463a0",
-      "beat-freqs-F_Mask.gts": "e4d2c4f27f6a08e7cab10c93f1e547325c0908167c34212c9191659612ad6642",
-      "beat-freqs-B_Cu.gbl": "fc323f848b71a6f8e8f9d53907a5115a95d40cad5bc61a622e473d80749cf5ea",
-      "beat-freqs-NPTH.drl": "75439908b63ea7e5529b0d35ecdc19177e802c11f801b30c38480023665dccbd",
-      "beat-freqs-F_Cu.gtl": "ec40799f7faa4197f489aed007f3aa7278e977ad14ee6b34accfc9313e983f43",
-      "beat-freqs-Edge_Cuts.gm1": "c0c27387a58a2baf7fb7798584e41f804f5c5b53cdde099d19e2af655c500927"
+      "beat-freqs-F_Paste.gtp": "f9ec03d0ce2b440cc81912845a6ff85c8b77f16540d563fc05d591593bb034bb",
+      "beat-freqs-PTH.drl": "a6fedb5936dcc315f5553b8c965909802e2ed5305642abb3fcb31b0ebfd6593f",
+      "beat-freqs-B_Mask.gbs": "5b7e82da6b7119b4cbf6646b6b5c871e14c2ae3cf2b3d07644f6ba4ed788cd05",
+      "beat-freqs-B_Silkscreen.gbo": "4a9ae1fd60069ff4e18be5d43218308d662f2ffe7f993963456a798d250309ab",
+      "beat-freqs-F_Silkscreen.gto": "5ffab699384448a4ad3a97604b2f442262ea7b408a0cc79603c74fd19783bd61",
+      "beat-freqs-B_Paste.gbp": "d63960e1a93c057289fecdfd62acaafed373d7f9a88140ed55141fc5a1da2f20",
+      "beat-freqs-F_Mask.gts": "0a9e0d34a4546cf7d32867eba39a40c8e3fed616346a284eb3af3d3a060cc30f",
+      "beat-freqs-B_Cu.gbl": "926ffbabf8c1ae8a71b06c83cc4bb915f17dbe778a7d24da7c32bc0b3b43c5a9",
+      "beat-freqs-NPTH.drl": "edb6fd462d349c96b925766244f435a7100a1b3a31569de93ef1a3c6f675a9ed",
+      "beat-freqs-F_Cu.gtl": "ef714a109a4836dfe374ef2241a48b96b47ab0c62a6ad1162c91dca7fa39e996",
+      "beat-freqs-Edge_Cuts.gm1": "ef37025ee413abbf8104820ad26ec1ee1d259c04697ff0298abe910dbf5ebc7c"
     }
   },
   "panel": {
-    "board_sha256": "d01dba0c552f9ea47bce665877cf0870c8ee132cd378b89e1f2c94f3b69c49ce",
-    "zip_sha256": "9ca6ee20194c5bd0b16aea96ab728f58034e3dd80ec92437366def1296ab1f52",
+    "board_sha256": "44d85c9d682b824130586629ad5db0e515851c2881d11978c84ad77be855c96c",
+    "zip_sha256": "bfbea90eb0dfb3fcc9ae8f86bb9d080dad68e38fb1de521edb9c00a047cfd1b7",
     "files": {
-      "beat-freqs-panel-PTH.drl": "04629a6a424e07aca1bfd75735da8e24292eb59f520045153dd89d1278e5872f",
-      "beat-freqs-panel-B_Cu.gbl": "71061aeef5630ac1af00f59bc894429906b7a660b72b318de2e9cc1855d0edce",
-      "beat-freqs-panel-Edge_Cuts.gm1": "92437488233a8982775ee7083aa449647d4a0a480324028cff5537bb32e30df5",
-      "beat-freqs-panel-B_Mask.gbs": "c1688963ed9b838e4a20895dd59859e9fa50938769fbebace7d13d78281dc9c7",
-      "beat-freqs-panel-NPTH.drl": "982272fb998dbcea0df738a06e63fc5d5786284524c1b58b8ced0278e93fa51e",
-      "beat-freqs-panel-F_Cu.gtl": "c913b24aa8127f1a8045c1d52cf7dd7d54dd96ec3a9da15dac1be98b32c63cc4",
-      "beat-freqs-panel-F_Mask.gts": "cf850336dc60b49d5c079c696f2cdc3f25af9a10ab6fab8930e616640d736045",
-      "beat-freqs-panel-B_Silkscreen.gbo": "c6f0f9058b1ac21528caea03adab9634c6d827528a6e59b271fa772f28839c30",
-      "beat-freqs-panel-F_Silkscreen.gto": "1923186b88467eb7816d09a67cda973a93152fa47ab195818d2acd52dc94c28b"
+      "beat-freqs-panel-PTH.drl": "eabc9444b0d192bbe54985d04562ad2f665b12ec828ebd1bf201a4d02b746f17",
+      "beat-freqs-panel-B_Cu.gbl": "f65782ae237ee2d4f1068ea516bdebea211b170171e4c2a19e810989fcaca465",
+      "beat-freqs-panel-Edge_Cuts.gm1": "09bdda46d04920e6a161c159fc0aa740ca806d04efd198560a97dbcbc96f406e",
+      "beat-freqs-panel-B_Mask.gbs": "e08125588000b7142e22d635d7453ee51be773b38f5b99b98faca9ae0b9ca391",
+      "beat-freqs-panel-NPTH.drl": "bab8e9f15b2b0d0ce6b9cf8e098e84f9e7fde2f28eab23a884d408c7d04a8ab2",
+      "beat-freqs-panel-F_Cu.gtl": "4f0fac7656b9fa4d04cf5b4b7022f54a21e4688a4b2f99b8e4dcd6ab6b920ac0",
+      "beat-freqs-panel-F_Mask.gts": "49b40f67542a9c4f9cecda852aaf9ebbb62be531262a0300b771e6db6e233156",
+      "beat-freqs-panel-B_Silkscreen.gbo": "c76472cabf27c80d55668a7c709088d4832200987975f9777fd78f865dbe2811",
+      "beat-freqs-panel-F_Silkscreen.gto": "34b7a3c5f1fbf534476a7a4df5c90000fac9320dd92afc3fc361b48fe68235ad"
     }
   }
 }

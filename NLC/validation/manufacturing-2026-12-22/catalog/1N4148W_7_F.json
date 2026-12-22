@@ -1,0 +1,1499 @@
+{
+  "query": "1N4148W-7-F",
+  "observed_at_utc": "2026-12-22T17:02:10.939532+00:00",
+  "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
+  "response": {
+    "code": 200,
+    "data": {
+      "componentPageInfo": {
+        "total": 9,
+        "list": [
+          {
+            "componentId": 774215,
+            "componentLibraryType": "expand",
+            "stockCount": 253013,
+            "componentTypeEn": "Switching Diodes",
+            "erpComponentName": "1N4148W",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/switching-diodes_twgmc-1n4148w_C727110.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.01
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2999,
+                "productPrice": 0.0082
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 5999,
+                "productPrice": 0.0061
+              },
+              {
+                "startNumber": 6000,
+                "endNumber": 23999,
+                "productPrice": 0.0055
+              },
+              {
+                "startNumber": 24000,
+                "endNumber": 50999,
+                "productPrice": 0.005
+              },
+              {
+                "startNumber": 51000,
+                "endNumber": -1,
+                "productPrice": 0.0047
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 3000,
+                "endNumber": 5999,
+                "productPrice": 0.0059
+              },
+              {
+                "startNumber": 24000,
+                "endNumber": 50999,
+                "productPrice": 0.0048
+              },
+              {
+                "startNumber": 51000,
+                "endNumber": -1,
+                "productPrice": 0.0045
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0097
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2999,
+                "productPrice": 0.0079
+              },
+              {
+                "startNumber": 6000,
+                "endNumber": 23999,
+                "productPrice": 0.0053
+              }
+            ],
+            "firstSortAccessId": "2dc9a747be3d4be78948b03a3063559a",
+            "secondSortAccessId": "9202e2218dba403a9ad1b83ca2494920",
+            "canPresaleNumber": 251515,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "TWGMC-1N4148W/C727110",
+            "leastPatchNumber": 20,
+            "lossNumber": 10,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 3000,
+            "shopCostPrice": 0.021,
+            "preMinPurchaseNum": 1101,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.01,
+            "componentCode": "C727110",
+            "componentBrandEn": "TWGMC",
+            "componentModelEn": "1N4148W",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821862693418553344-C727110-front.jpg",
+            "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2008281134_TWGMC-1N4148W_C727110.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8588893331846152192-C727110.pdf?response-content-disposition=attachment%3B%20filename%3DC727110.pdf%3B%20filename%2A%3DUTF-8%27%27C727110.pdf&x-oss-date=20261222T170210Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=3d3c8fa77a5773079f23e96a8f77c0d040ac63bc412b2ef57cba0b328d19c6ff",
+            "dataManualOfficialLink": "",
+            "componentName": "TWGMC 1N4148W",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821862692667367424-C727110-front.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821862692667367424-C727110-front.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821862693418553344-C727110-front.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821862693523955712-C727110-back.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821862694660341760-C727110-back.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821862693955698688-C727110-white.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821862695234961408-C727110-white.jpg",
+                "fileType": 3
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOD-123",
+            "describe": "-55\u2103~+150\u2103@(Tj) 100V 1uA 300mA 400mW 4A 8ns Independent SOD-123 Switching Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage - Forward(Vf@If)",
+                "attribute_value_name": "1.5V@300mA"
+              },
+              {
+                "attribute_name_en": "Non-Repetitive Peak Forward Surge Current",
+                "attribute_value_name": "4A"
+              },
+              {
+                "attribute_name_en": "Voltage - DC Reverse(Vr)",
+                "attribute_value_name": "100V"
+              },
+              {
+                "attribute_name_en": "Operating Junction Temperature Range",
+                "attribute_value_name": "-55\u2103~+150\u2103"
+              },
+              {
+                "attribute_name_en": "Reverse Recovery Time (trr)",
+                "attribute_value_name": "8ns"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "Standalone"
+              },
+              {
+                "attribute_name_en": "Current - Rectified",
+                "attribute_value_name": "300mA"
+              },
+              {
+                "attribute_name_en": "Pd - Power Dissipation",
+                "attribute_value_name": "400mW"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "1uA"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Switching Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>1N4148W</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 974490,
+            "componentLibraryType": "expand",
+            "stockCount": 65930,
+            "componentTypeEn": "Switching Diodes",
+            "erpComponentName": "1N4148W",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/switching-diodes_fuxinsemi-1n4148w_C908248.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0092
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2999,
+                "productPrice": 0.0073
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 5999,
+                "productPrice": 0.0059
+              },
+              {
+                "startNumber": 6000,
+                "endNumber": 23999,
+                "productPrice": 0.0053
+              },
+              {
+                "startNumber": 24000,
+                "endNumber": 50999,
+                "productPrice": 0.0047
+              },
+              {
+                "startNumber": 51000,
+                "endNumber": -1,
+                "productPrice": 0.0044
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 3000,
+                "endNumber": 5999,
+                "productPrice": 0.0057
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2999,
+                "productPrice": 0.007
+              },
+              {
+                "startNumber": 51000,
+                "endNumber": -1,
+                "productPrice": 0.0043
+              },
+              {
+                "startNumber": 6000,
+                "endNumber": 23999,
+                "productPrice": 0.0051
+              },
+              {
+                "startNumber": 24000,
+                "endNumber": 50999,
+                "productPrice": 0.0045
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0089
+              }
+            ],
+            "firstSortAccessId": "2dc9a747be3d4be78948b03a3063559a",
+            "secondSortAccessId": "9202e2218dba403a9ad1b83ca2494920",
+            "canPresaleNumber": 65744,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "FUXINSEMI-1N4148W/C908248",
+            "leastPatchNumber": 15,
+            "lossNumber": 10,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": true,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 3000,
+            "shopCostPrice": 0.022,
+            "preMinPurchaseNum": 1236,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0092,
+            "componentCode": "C908248",
+            "componentBrandEn": "FUXINSEMI",
+            "componentModelEn": "1N4148W",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821731264672436224-C908248-front.jpg",
+            "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2010271837_FUXINSEMI-1N4148W_C908248.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8588886795454435328-C908248.pdf?response-content-disposition=attachment%3B%20filename%3DC908248.pdf%3B%20filename%2A%3DUTF-8%27%27C908248.pdf&x-oss-date=20261222T170210Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=bcd007bace0e4e1b8e85b30cf21170f0906a95ef4a323c37db61827862859774",
+            "dataManualOfficialLink": "",
+            "componentName": "FUXINSEMI 1N4148W",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821731263435251712-C908248-front.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821731263435251712-C908248-front.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821731264672436224-C908248-front.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821731266022592512-C908248-back.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821731267251933184-C908248-back.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821731268745240577-C908248-white.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821731269906653184-C908248-white.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821731271110283264-C908248/C908248-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821731272360050688-C908248/C908248-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOD-123",
+            "describe": "-55\u2103~+150\u2103@(Tj) 1.25V@150mA 150mA 2.5uA@75V 2A 400mW 75V 8ns Independent SOD-123 Switching Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage - Forward(Vf@If)",
+                "attribute_value_name": "1.25V@150mA"
+              },
+              {
+                "attribute_name_en": "Non-Repetitive Peak Forward Surge Current",
+                "attribute_value_name": "2A"
+              },
+              {
+                "attribute_name_en": "Voltage - DC Reverse(Vr)",
+                "attribute_value_name": "75V"
+              },
+              {
+                "attribute_name_en": "Operating Junction Temperature Range",
+                "attribute_value_name": "-55\u2103~+150\u2103"
+              },
+              {
+                "attribute_name_en": "Reverse Recovery Time (trr)",
+                "attribute_value_name": "8ns"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "Standalone"
+              },
+              {
+                "attribute_name_en": "Current - Rectified",
+                "attribute_value_name": "150mA"
+              },
+              {
+                "attribute_name_en": "Pd - Power Dissipation",
+                "attribute_value_name": "400mW"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "2.5uA@75V"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Switching Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>1N4148W</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 991526,
+            "componentLibraryType": "expand",
+            "stockCount": 1282790,
+            "componentTypeEn": "Switching Diodes",
+            "erpComponentName": "1N4148W",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/switching-diodes_jsmsemi-1n4148w_C917030.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 999,
+                "productPrice": 0.0068
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": 2999,
+                "productPrice": 0.0052
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 8999,
+                "productPrice": 0.0042
+              },
+              {
+                "startNumber": 9000,
+                "endNumber": 44999,
+                "productPrice": 0.0037
+              },
+              {
+                "startNumber": 45000,
+                "endNumber": 89999,
+                "productPrice": 0.0035
+              },
+              {
+                "startNumber": 90000,
+                "endNumber": -1,
+                "productPrice": 0.0034
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 90000,
+                "endNumber": -1,
+                "productPrice": 0.0033
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 999,
+                "productPrice": 0.0065
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": 2999,
+                "productPrice": 0.005
+              },
+              {
+                "startNumber": 45000,
+                "endNumber": 89999,
+                "productPrice": 0.0034
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 8999,
+                "productPrice": 0.0041
+              },
+              {
+                "startNumber": 9000,
+                "endNumber": 44999,
+                "productPrice": 0.0036
+              }
+            ],
+            "firstSortAccessId": "2dc9a747be3d4be78948b03a3063559a",
+            "secondSortAccessId": "9202e2218dba403a9ad1b83ca2494920",
+            "canPresaleNumber": 1274532,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "JSMSEMI-1N4148W/C917030",
+            "leastPatchNumber": 20,
+            "lossNumber": 16,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": true,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 3000,
+            "shopCostPrice": 0.01703,
+            "preMinPurchaseNum": 1736,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0068,
+            "componentCode": "C917030",
+            "componentBrandEn": "JSMSEMI",
+            "componentModelEn": "1N4148W",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821978407429062656-C917030/C917030-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2308071513_JSMSEMI-1N4148W_C917030.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8588917206398734336-C917030.pdf?response-content-disposition=attachment%3B%20filename%3DC917030.pdf%3B%20filename%2A%3DUTF-8%27%27C917030.pdf&x-oss-date=20261222T170210Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=f9803117f0cc099acc6449f6516876bdd5c0239df97bf83ce0971d815e37b488",
+            "dataManualOfficialLink": "",
+            "componentName": "JSMSEMI 1N4148W",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821978406141956096-C917030/C917030-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821978406141956096-C917030/C917030-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821978407429062656-C917030/C917030-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821978406230171648-C917030/C917030-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821978407458967552-C917030/C917030-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821978406606979072-C917030/C917030-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821978407924535296-C917030/C917030-%E7%99%BD.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821978406641213440-C917030/C917030-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821978407634042880-C917030/C917030-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOD-123",
+            "describe": "-55\u2103~+150\u2103 1.25V@150mA 100V 1uA@75V 300mA 400mW 4A 8ns Standalone SOD-123 Switching Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage - Forward(Vf@If)",
+                "attribute_value_name": "1.25V@150mA"
+              },
+              {
+                "attribute_name_en": "Non-Repetitive Peak Forward Surge Current",
+                "attribute_value_name": "4A"
+              },
+              {
+                "attribute_name_en": "Voltage - DC Reverse(Vr)",
+                "attribute_value_name": "100V"
+              },
+              {
+                "attribute_name_en": "Operating Junction Temperature Range",
+                "attribute_value_name": "-55\u2103~+150\u2103"
+              },
+              {
+                "attribute_name_en": "Reverse Recovery Time (trr)",
+                "attribute_value_name": "8ns"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "Standalone"
+              },
+              {
+                "attribute_name_en": "Current - Rectified",
+                "attribute_value_name": "300mA"
+              },
+              {
+                "attribute_name_en": "Pd - Power Dissipation",
+                "attribute_value_name": "400mW"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "1uA@75V"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Switching Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>1N4148W</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 6250635,
+            "componentLibraryType": "expand",
+            "stockCount": 357150,
+            "componentTypeEn": "Switching Diodes",
+            "erpComponentName": "1N4148W",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/switching-diodes_fosan-1n4148w_C5381435.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 999,
+                "productPrice": 0.0064
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": 2999,
+                "productPrice": 0.005
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 8999,
+                "productPrice": 0.0043
+              },
+              {
+                "startNumber": 9000,
+                "endNumber": 50999,
+                "productPrice": 0.0038
+              },
+              {
+                "startNumber": 51000,
+                "endNumber": 98999,
+                "productPrice": 0.0035
+              },
+              {
+                "startNumber": 99000,
+                "endNumber": -1,
+                "productPrice": 0.0032
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1000,
+                "endNumber": 2999,
+                "productPrice": 0.0049
+              },
+              {
+                "startNumber": 9000,
+                "endNumber": 50999,
+                "productPrice": 0.0037
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 8999,
+                "productPrice": 0.0041
+              },
+              {
+                "startNumber": 51000,
+                "endNumber": 98999,
+                "productPrice": 0.0033
+              },
+              {
+                "startNumber": 99000,
+                "endNumber": -1,
+                "productPrice": 0.0031
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 999,
+                "productPrice": 0.0062
+              }
+            ],
+            "firstSortAccessId": "2dc9a747be3d4be78948b03a3063559a",
+            "secondSortAccessId": "9202e2218dba403a9ad1b83ca2494920",
+            "canPresaleNumber": 356379,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "FOSAN-1N4148W/C5381435",
+            "leastPatchNumber": 15,
+            "lossNumber": 4,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 3000,
+            "shopCostPrice": 0.0155,
+            "preMinPurchaseNum": 1805,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0064,
+            "componentCode": "C5381435",
+            "componentBrandEn": "FOSAN",
+            "componentModelEn": "1N4148W",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822303451074387968-C5381435/C5381435-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2303300930_FOSAN-1N4148W_C5381435.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8757317724907417600-C5381435.pdf?response-content-disposition=attachment%3B%20filename%3DC5381435.pdf%3B%20filename%2A%3DUTF-8%27%27C5381435.pdf&x-oss-date=20261222T170210Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=eccb008b53f732b8e3968123b25192e0edacdbb23bd40db7173ba3012aa282ca",
+            "dataManualOfficialLink": "",
+            "componentName": "FOSAN 1N4148W",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822303449820291072-C5381435/C5381435-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822303449820291072-C5381435/C5381435-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822303451074387968-C5381435/C5381435-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822303450264616960-C5381435/C5381435-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822303451674038272-C5381435/C5381435-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822303451422924800-C5381435/C5381435-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822303452882132992-C5381435/C5381435-%E7%99%BD.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822303451770507264-C5381435/C5381435-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822303453205368832-C5381435/C5381435-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOD-123",
+            "describe": "-50\u2103~+150\u2103 1 Independent 1.25V@150mA 1uA@75V 200mA 350mW 75V SOD-123 Switching Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage - Forward(Vf@If)",
+                "attribute_value_name": "1.25V@150mA"
+              },
+              {
+                "attribute_name_en": "Non-Repetitive Peak Forward Surge Current",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Voltage - DC Reverse(Vr)",
+                "attribute_value_name": "75V"
+              },
+              {
+                "attribute_name_en": "Operating Junction Temperature Range",
+                "attribute_value_name": "-65\u2103~+150\u2103"
+              },
+              {
+                "attribute_name_en": "Reverse Recovery Time (trr)",
+                "attribute_value_name": "4ns"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "1 Independent"
+              },
+              {
+                "attribute_name_en": "Current - Rectified",
+                "attribute_value_name": "200mA"
+              },
+              {
+                "attribute_name_en": "Pd - Power Dissipation",
+                "attribute_value_name": "400mW"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "1uA@75V"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Switching Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>1N4148W</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 84693,
+            "componentLibraryType": "expand",
+            "stockCount": 574947,
+            "componentTypeEn": "Switching Diodes",
+            "erpComponentName": "1N4148W-7-F",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/switching-diodes_diodes-incorporated-1n4148w-7-f_C83528.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 199,
+                "productPrice": 0.0287
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 599,
+                "productPrice": 0.0217
+              },
+              {
+                "startNumber": 600,
+                "endNumber": 2999,
+                "productPrice": 0.0186
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 8999,
+                "productPrice": 0.0162
+              },
+              {
+                "startNumber": 9000,
+                "endNumber": 20999,
+                "productPrice": 0.0153
+              },
+              {
+                "startNumber": 21000,
+                "endNumber": -1,
+                "productPrice": 0.0147
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 9000,
+                "endNumber": 20999,
+                "productPrice": 0.0147
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 8999,
+                "productPrice": 0.0156
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 199,
+                "productPrice": 0.0276
+              },
+              {
+                "startNumber": 600,
+                "endNumber": 2999,
+                "productPrice": 0.0179
+              },
+              {
+                "startNumber": 21000,
+                "endNumber": -1,
+                "productPrice": 0.0141
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 599,
+                "productPrice": 0.0209
+              }
+            ],
+            "firstSortAccessId": "2dc9a747be3d4be78948b03a3063559a",
+            "secondSortAccessId": "9202e2218dba403a9ad1b83ca2494920",
+            "canPresaleNumber": 567606,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "DiodesIncorporated-1N4148W_7F/C83528",
+            "leastPatchNumber": 20,
+            "lossNumber": 10,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": true,
+            "estimateDate": "6",
+            "fullReelPrice": null,
+            "encapsulationNumber": 3000,
+            "shopCostPrice": 0.07722,
+            "preMinPurchaseNum": 416,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0287,
+            "componentCode": "C83528",
+            "componentBrandEn": "Diodes Incorporated",
+            "componentModelEn": "1N4148W-7-F",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821152108243066880-C83528-front.jpg",
+            "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_1809282109_Diodes-Incorporated-1N4148W-7-F_C83528.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8560106701518643200-C83528.pdf?response-content-disposition=attachment%3B%20filename%3DC83528.pdf%3B%20filename%2A%3DUTF-8%27%27C83528.pdf&x-oss-date=20261222T170210Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=be118c2fb8e180beab5e2a3223b66de135757248928caef0de63fe5a28ab895f",
+            "dataManualOfficialLink": "",
+            "componentName": "DIODES 1N4148W-7-F",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821152107076370432-C83528-front.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821152107076370432-C83528-front.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821152108243066880-C83528-front.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821152109501222912-C83528-back.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821152111602704384-C83528-back.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821152113037156352-C83528-white.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821152115490144256-C83528-white.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821152116757504000-C83528/C83528-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821152117796876288-C83528/C83528-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOD-123",
+            "describe": "-65\u2103~+150\u2103@(Tj) 1.25V@150mA 100V 1uA@75V 300mA 4ns Standalone SOD-123 Switching Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage - Forward(Vf@If)",
+                "attribute_value_name": "1.25V@150mA"
+              },
+              {
+                "attribute_name_en": "Non-Repetitive Peak Forward Surge Current",
+                "attribute_value_name": "2A"
+              },
+              {
+                "attribute_name_en": "Voltage - DC Reverse(Vr)",
+                "attribute_value_name": "100V"
+              },
+              {
+                "attribute_name_en": "Operating Junction Temperature Range",
+                "attribute_value_name": "-65\u2103~+150\u2103"
+              },
+              {
+                "attribute_name_en": "Reverse Recovery Time (trr)",
+                "attribute_value_name": "4ns"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "Standalone"
+              },
+              {
+                "attribute_name_en": "Current - Rectified",
+                "attribute_value_name": "300mA"
+              },
+              {
+                "attribute_name_en": "Pd - Power Dissipation",
+                "attribute_value_name": "400mW"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "1uA@75V"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Switching Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>1N4148W-7-F</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 60485129,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "SMT",
+            "erpComponentName": "\u3010\u90ae\u5bc4\u4e13\u7528\u30111N4148W-7-F",
+            "componentSource": "shop",
+            "lcscGoodsUrl": null,
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 99,
+                "productPrice": 0.0396
+              },
+              {
+                "startNumber": 100,
+                "endNumber": -1,
+                "productPrice": 0.0204
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 99,
+                "productPrice": 0.0382
+              },
+              {
+                "startNumber": 100,
+                "endNumber": -1,
+                "productPrice": 0.0197
+              }
+            ],
+            "firstSortAccessId": null,
+            "secondSortAccessId": null,
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "JLCPCBAssembly-1N4148W_7F/C9900323121",
+            "leastPatchNumber": 15,
+            "lossNumber": 4,
+            "isBuyComponent": "0",
+            "noBuyReason": "This product is no longer manufactured.",
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 3000,
+            "shopCostPrice": 0.1,
+            "preMinPurchaseNum": 443,
+            "minPurchaseNum": 443,
+            "initialPrice": 0.0204,
+            "componentCode": "C9900323121",
+            "componentBrandEn": "JLCPCB Assembly",
+            "componentModelEn": "1N4148W-7-F",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": null,
+            "dataManualFileAccessId": "",
+            "dataManualFileAccessIdUrl": null,
+            "dataManualOfficialLink": "",
+            "componentName": "JIALICHUANG SMT 1N4148W-7-F",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOD-123",
+            "describe": "SOD-123 SMT ROHS",
+            "attributes": null,
+            "rankScore": null,
+            "firstSortName": "SMT",
+            "secondSortName": "Others",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>1N4148W-7-F</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 44537796,
+            "componentLibraryType": "expand",
+            "stockCount": 5154,
+            "componentTypeEn": "Switching Diodes",
+            "erpComponentName": "1N4148W-7-F-CN",
+            "componentSource": "shop",
+            "lcscGoodsUrl": null,
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 999,
+                "productPrice": 0.0067
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": 2999,
+                "productPrice": 0.0051
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 8999,
+                "productPrice": 0.0042
+              },
+              {
+                "startNumber": 9000,
+                "endNumber": 50999,
+                "productPrice": 0.0037
+              },
+              {
+                "startNumber": 51000,
+                "endNumber": 98999,
+                "productPrice": 0.0035
+              },
+              {
+                "startNumber": 99000,
+                "endNumber": -1,
+                "productPrice": 0.0033
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1000,
+                "endNumber": 2999,
+                "productPrice": 0.0049
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 8999,
+                "productPrice": 0.004
+              },
+              {
+                "startNumber": 99000,
+                "endNumber": -1,
+                "productPrice": 0.0031
+              },
+              {
+                "startNumber": 51000,
+                "endNumber": 98999,
+                "productPrice": 0.0034
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 999,
+                "productPrice": 0.0065
+              },
+              {
+                "startNumber": 9000,
+                "endNumber": 50999,
+                "productPrice": 0.0035
+              }
+            ],
+            "firstSortAccessId": null,
+            "secondSortAccessId": null,
+            "canPresaleNumber": 5132,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "ChipNobo-1N4148W_7_FCN/C42458951",
+            "leastPatchNumber": 15,
+            "lossNumber": 4,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 3000,
+            "shopCostPrice": 0.0185,
+            "preMinPurchaseNum": 1770,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0067,
+            "componentCode": "C42458951",
+            "componentBrandEn": "ChipNobo",
+            "componentModelEn": "1N4148W-7-F-CN",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": null,
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8756304218695045120-C42458951.pdf?response-content-disposition=attachment%3B%20filename%3DC42458951.pdf%3B%20filename%2A%3DUTF-8%27%27C42458951.pdf&x-oss-date=20261222T170210Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=7e0b84cd1239256987b7861f2874b85217ae37fa57ecac2ad5646318f49488d1",
+            "dataManualOfficialLink": "",
+            "componentName": "ChipNobo 1N4148W-7-F-CN",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOD-123",
+            "describe": "SOD-123 Switching Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage - Forward(Vf@If)",
+                "attribute_value_name": "1.25V@100mA"
+              },
+              {
+                "attribute_name_en": "Non-Repetitive Peak Forward Surge Current",
+                "attribute_value_name": "2A"
+              },
+              {
+                "attribute_name_en": "Voltage - DC Reverse(Vr)",
+                "attribute_value_name": "100V"
+              },
+              {
+                "attribute_name_en": "Operating Junction Temperature Range",
+                "attribute_value_name": "-55\u2103~+150\u2103"
+              },
+              {
+                "attribute_name_en": "Reverse Recovery Time (trr)",
+                "attribute_value_name": "4ns"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "1 Independent"
+              },
+              {
+                "attribute_name_en": "Current - Rectified",
+                "attribute_value_name": "150mA"
+              },
+              {
+                "attribute_name_en": "Pd - Power Dissipation",
+                "attribute_value_name": "500mW"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "25nA"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Switching Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>1N4148W-7-F</span>-CN",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 60344447,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "SMT",
+            "erpComponentName": "\u3010\u90ae\u5bc4\u4e13\u7528\u3011D/CD/1N4148W-7-F/GOOD-ARK/100V/0.3A/SOD-123",
+            "componentSource": "shop",
+            "lcscGoodsUrl": null,
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 99,
+                "productPrice": 0.0396
+              },
+              {
+                "startNumber": 100,
+                "endNumber": -1,
+                "productPrice": 0.0204
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 99,
+                "productPrice": 0.0382
+              },
+              {
+                "startNumber": 100,
+                "endNumber": -1,
+                "productPrice": 0.0197
+              }
+            ],
+            "firstSortAccessId": null,
+            "secondSortAccessId": null,
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "C9900318251",
+            "leastPatchNumber": 5,
+            "lossNumber": 4,
+            "isBuyComponent": "0",
+            "noBuyReason": "This product is no longer manufactured.",
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 10,
+            "shopCostPrice": 0.1,
+            "preMinPurchaseNum": 10,
+            "minPurchaseNum": 10,
+            "initialPrice": 0.0396,
+            "componentCode": "C9900318251",
+            "componentBrandEn": "JLCPCB Assembly",
+            "componentModelEn": "D/CD/1N4148W-7-F/GOOD-ARK/100V/0.3A/SOD-123",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": null,
+            "dataManualFileAccessId": "",
+            "dataManualFileAccessIdUrl": null,
+            "dataManualOfficialLink": "",
+            "componentName": "JIALICHUANG SMT D/CD/1N4148W-7-F/GOOD-ARK/100V/0.3A/SOD-123",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOD-123",
+            "describe": "SOD-123 SMT ROHS",
+            "attributes": null,
+            "rankScore": null,
+            "firstSortName": "SMT",
+            "secondSortName": "Others",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "D/CD/<span class='lucene_highlight_class'>1N4148W-7-F</span>/GOOD-ARK/100V/0.3A/SOD-123",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 60361778,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "SMT",
+            "erpComponentName": "\u3010\u90ae\u5bc4\u4e13\u7528\u3011MMSD4148T1G(200mA-100V)/1N4148W-7-F(300mA-100V)/1N4148W(200mA-100V)",
+            "componentSource": "shop",
+            "lcscGoodsUrl": null,
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 99,
+                "productPrice": 0.0396
+              },
+              {
+                "startNumber": 100,
+                "endNumber": -1,
+                "productPrice": 0.0204
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 99,
+                "productPrice": 0.0382
+              },
+              {
+                "startNumber": 100,
+                "endNumber": -1,
+                "productPrice": 0.0197
+              }
+            ],
+            "firstSortAccessId": null,
+            "secondSortAccessId": null,
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "C9900318910",
+            "leastPatchNumber": 15,
+            "lossNumber": 4,
+            "isBuyComponent": "0",
+            "noBuyReason": "This product is no longer manufactured.",
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 3000,
+            "shopCostPrice": 0.1,
+            "preMinPurchaseNum": 443,
+            "minPurchaseNum": 443,
+            "initialPrice": 0.0204,
+            "componentCode": "C9900318910",
+            "componentBrandEn": "JLCPCB Assembly",
+            "componentModelEn": "MMSD4148T1G(200mA-100V)/1N4148W-7-F(300mA-100V)/1N4148W(200mA-100V)",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": null,
+            "dataManualFileAccessId": "",
+            "dataManualFileAccessIdUrl": null,
+            "dataManualOfficialLink": "",
+            "componentName": "JIALICHUANG SMT MMSD4148T1G(200mA-100V)/1N4148W-7-F(300mA-100V)/1N4148W(200mA-100V)",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOD-123",
+            "describe": "SOD-123 SMT ROHS",
+            "attributes": null,
+            "rankScore": null,
+            "firstSortName": "SMT",
+            "secondSortName": "Others",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "MMSD<span class='lucene_highlight_class'>4148</span>T1G(200mA-100V)/<span class='lucene_highlight_class'>1N4148W-7-F</span>(300mA-100V)/<span class='lucene_highlight_class'>1N4148W</span>(200mA-100V)",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          }
+        ],
+        "pageNum": 1,
+        "pageSize": 25,
+        "size": 0,
+        "startRow": 0,
+        "endRow": 0,
+        "pages": 1,
+        "prePage": 0,
+        "nextPage": 0,
+        "isFirstPage": false,
+        "isLastPage": false,
+        "hasPreviousPage": false,
+        "hasNextPage": false,
+        "navigatePages": 0,
+        "navigatepageNums": null,
+        "navigateFirstPage": 0,
+        "navigateLastPage": 0
+      },
+      "sortAndCountVoList": null,
+      "presaleTypeList": [],
+      "brandList": [],
+      "basePart": null,
+      "preferredPart": null,
+      "economicPart": null,
+      "standardPart": null,
+      "dataSheetPart": null,
+      "photo": null,
+      "queryString": "1N4148W-7-F"
+    },
+    "message": null
+  }
+}

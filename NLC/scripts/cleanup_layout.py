@@ -21,6 +21,8 @@ def main(slug,native=False):
     project_bytes=file.with_suffix('.kicad_pro').read_bytes()
     report=ROOT/slug/'validation/pcb-drc.json' if native else ROOT/'tmp/layout-revision'/(slug+'-drc.json')
     d=json.loads(report.read_text());b=p.LoadBoard(str(file));log=[]
+    from route_crossings import apply as apply_crossings
+    log+=apply_crossings(b,slug,file.with_suffix('.ses'))
     spec=json.loads((ROOT/slug/'layout-constraints.json').read_text())
     protected_caps={x['capacitor'] for x in spec['bypass_connections']}
     pads={a.m_Uuid.AsString():(f,a) for f in b.GetFootprints() for a in f.Pads()}

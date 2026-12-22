@@ -1,0 +1,79 @@
+{
+  "board_sha256": "5bdf38aab9397dacb8d7b12a8a2a8a1ef58ea7899e58882fe3365b1c916d7e86",
+  "checks": {
+    "netlist": {
+      "returncode": 0,
+      "command": [
+        "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+        "sch",
+        "export",
+        "netlist",
+        "--format",
+        "kicadxml",
+        "-o",
+        "/tmp/nlc-production-review-20261222-fff91e2/NLC/lets-splosh/electronics/lets-splosh.net",
+        "/tmp/nlc-production-review-20261222-fff91e2/NLC/lets-splosh/electronics/lets-splosh.kicad_sch"
+      ]
+    },
+    "erc": {
+      "returncode": 0,
+      "command": [
+        "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+        "sch",
+        "erc",
+        "--severity-all",
+        "--exit-code-violations",
+        "--format",
+        "json",
+        "-o",
+        "/tmp/nlc-production-review-20261222-fff91e2/review-results/lets-splosh/erc.json",
+        "/tmp/nlc-production-review-20261222-fff91e2/NLC/lets-splosh/electronics/lets-splosh.kicad_sch"
+      ],
+      "counts": {
+        "violations": 0
+      }
+    },
+    "pcb-drc": {
+      "returncode": 0,
+      "command": [
+        "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+        "pcb",
+        "drc",
+        "--severity-all",
+        "--schematic-parity",
+        "--exit-code-violations",
+        "--format",
+        "json",
+        "-o",
+        "/tmp/nlc-production-review-20261222-fff91e2/review-results/lets-splosh/pcb-drc.json",
+        "/tmp/nlc-production-review-20261222-fff91e2/NLC/lets-splosh/electronics/lets-splosh.kicad_pcb"
+      ],
+      "counts": {
+        "violations": 0,
+        "unconnected_items": 0,
+        "schematic_parity": 0
+      }
+    },
+    "panel-drc": {
+      "returncode": 0,
+      "command": [
+        "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+        "pcb",
+        "drc",
+        "--severity-all",
+        "--exit-code-violations",
+        "--format",
+        "json",
+        "-o",
+        "/tmp/nlc-production-review-20261222-fff91e2/review-results/lets-splosh/panel-drc.json",
+        "/tmp/nlc-production-review-20261222-fff91e2/NLC/lets-splosh/panel/lets-splosh-panel.kicad_pcb"
+      ],
+      "counts": {
+        "violations": 0,
+        "unconnected_items": 0,
+        "schematic_parity": 0
+      }
+    }
+  },
+  "checked_in_netlist_matches_fresh": true
+}

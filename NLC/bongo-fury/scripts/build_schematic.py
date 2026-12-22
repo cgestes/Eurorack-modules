@@ -125,7 +125,7 @@ def voice(i,root):
         prefix={'R':'R','C':'C','D':'D','Z':'D','LED':'D','POT':'RV','JACK':'J','U':'U'}[kind]
         lib={'R':'Device:R','C':'Device:C','D':'Device:D','Z':'Device:D_Zener','LED':'Device:LED','POT':'Device:R_Potentiometer','JACK':'Connector_Audio:AudioJack2_SwitchT','U':'Amplifier_Operational:TL072'}[kind]
         ref=f'{prefix}{i*100+n}'
-        s.symbol(lib,ref,val,x,y,nets,FP[kind],angle=angle,dnp=kind=='Z' and i==3)
+        s.symbol(lib,ref,val,x,y,nets,'Bongo:D_MiniMELF_NoPaste' if kind=='Z' and i==3 else FP[kind],angle=angle,dnp=kind=='Z' and i==3)
         return ref
     s.note(f'{i:02} / THREE IDENTICAL TWIN-T VOICES',18,17,2)
     s.note('Every named node connects within this sheet. Power labels connect across sheets.',18,23,1)

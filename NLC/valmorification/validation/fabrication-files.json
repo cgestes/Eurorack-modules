@@ -1,34 +1,34 @@
 {
   "electronics": {
-    "board_sha256": "4cea448095799d91dc19b9a0e89bbd02366b578e43412dfa7d1ade8ae1e1da8b",
-    "zip_sha256": "ca8c40b66c76a33554dd447268ef14bc0faa1f86b39be1576959a3169571e0ca",
+    "board_sha256": "d5eb523f796365df0cf6f2466cfca0e3b6b3905ce2aba649736170ac556a132e",
+    "zip_sha256": "68304f0b3e477de57b47c2a349f1c59d633a63bda4c3468ffc463895cd67680f",
     "files": {
-      "valmorification-F_Mask.gts": "76a3b6f09260d7734cd559f60d6d767c42bedb6a26339128a9bbb8403ca29eaa",
-      "valmorification-F_Silkscreen.gto": "2e1df445dd098b0913b9b992d46a06ddac97b71dcbef82980049511aa5dd6f2d",
-      "valmorification-B_Silkscreen.gbo": "edbfd81135e6e9473f6b4b337fc540ed5c5ad75f93df41c606e9b90082ed3e39",
-      "valmorification-B_Paste.gbp": "d5fe929cd2e74ba7c13bf8217a59b5f8c27014ad47b96a7a4204bd154e5f1f23",
-      "valmorification-B_Mask.gbs": "3223608713c212b441acff049ae55d8f9a8ee72237842644ac7e43e5335d3931",
-      "valmorification-PTH.drl": "f1ed21d5b7e4368858a909bd7f70bf2b592af53a896dd71476aeae96f631269a",
-      "valmorification-F_Paste.gtp": "ba1b55d0cae4faea0efc77def3fd47b626699e84ddfdcf7a61534610792ce7ed",
-      "valmorification-F_Cu.gtl": "0cfb13d90e707f5a1d50d0fe9f3bfe774bf96e4b3ba7cd21464b273b850e206e",
-      "valmorification-NPTH.drl": "8d5fc94e6cd0c3b9097038799661753b22468528d0d4cc032daadb7092e14986",
-      "valmorification-Edge_Cuts.gm1": "2e4ef7561c441a2a4205b0e493a59de3f9ab09682312f7d67b09f5f3b83ba930",
-      "valmorification-B_Cu.gbl": "f59e7b1499864e38bc45b43b43892ef54cede57aad20ee9e17df9775e848d09d"
+      "valmorification-F_Mask.gts": "4d3a6acb3d9e89f63e2446a523ab0a23b725724d4bc73b6f0eeed7b9fa11ad78",
+      "valmorification-F_Silkscreen.gto": "dc5f5cc6666bf8244d1b6567984e56c450a7b4294c83e275dc11c07caa5bbd97",
+      "valmorification-B_Silkscreen.gbo": "be716ba992e97ca2d49c0b81afa0ccbe5db035eecea3369ab32fb96343adf760",
+      "valmorification-B_Paste.gbp": "140a542bd3aa765b9f0e09c1497fc019c004afb1a677a44cc8fd55a35414d7c3",
+      "valmorification-B_Mask.gbs": "35c941fdc58398a89a6037b02268200cb1f6b86309aac35e5ac89ef48b4b32f3",
+      "valmorification-PTH.drl": "ba703c9cdeaa73716c3a778fc1ff5a36a344b99b1fc7300f1ae300523a27256b",
+      "valmorification-F_Paste.gtp": "5d790a7cb1d26baa6c9c4b472fa66bbb88ca42515eedfb79df47e7ce4004310f",
+      "valmorification-F_Cu.gtl": "4964c6409888fa37644f27750efcd3721ff8b6acef50bd9f80b395afd264788b",
+      "valmorification-NPTH.drl": "961ff9865c6336a463c9825ad8a38b54a2d365d6d2aa8d8cbfeb84bc3a9bed5f",
+      "valmorification-Edge_Cuts.gm1": "2211e4f9ec04b9b5f731e4510fe8b52b7b014a705dbf6f865bf6eb886ca3ac9c",
+      "valmorification-B_Cu.gbl": "a2600c6cf87b5d2f372f8a7261d02d1a41f54d5ba2193c2b98940e422221a845"
     }
   },
   "panel": {
     "board_sha256": "302299a5af8ca808120d2aa7aaa6267b3c61bd1cd8fb535e49f2ef90ff50ae53",
-    "zip_sha256": "36044271616121ad54437669b63799ec48bf4fea9803558c4f09434cfb1ad57c",
+    "zip_sha256": "c617b63942d48818c93d8a8fbf03c153cec0a26477a0cd0ec8172a98ce06945e",
     "files": {
-      "valmorification-panel-PTH.drl": "33b6aae4e7b971b69c70e1a884ebb005e274c84fb577277c05533716dda18070",
-      "valmorification-panel-F_Mask.gts": "c973e350b825829405be3a15e6e13dbbfe1c8e14cd130ad40fba06c4b2a73c3e",
-      "valmorification-panel-Edge_Cuts.gm1": "5f9dd9cb5e80a37a1bfcaf958dddeb7ec748b996802acbc8753bc1b011d7f461",
-      "valmorification-panel-B_Cu.gbl": "22d4d53a6e691a15d341918536593840398cf9aaf18f702c2c53ded50278b3bb",
-      "valmorification-panel-B_Silkscreen.gbo": "69c8641cdedf4a1470fb21615406d8dccb62b4ab2a860498f570cfb362d4300c",
-      "valmorification-panel-F_Cu.gtl": "4fb66749a595e9a998eced11218a437360cb10ffdd4a05d59c9ad7f075c57057",
-      "valmorification-panel-NPTH.drl": "67aa1a36a85da569a687df8d6318d336ba48b82e53ca9f892ff70ce5e1902e6a",
-      "valmorification-panel-F_Silkscreen.gto": "26c6ea93d3367b41182f26839daf4e4265d02cf6fb5e1ccd00aa3d8f1d2d2439",
-      "valmorification-panel-B_Mask.gbs": "9d976fdf987bff380c983576362d4c9d24b27a41b8a722a4f6ce592edf000650"
+      "valmorification-panel-PTH.drl": "357932bf9afb23207bcc0d643f28555829af283086c96160f6af5a16c149a470",
+      "valmorification-panel-F_Mask.gts": "3ab19dc7031a4657fc0f8526d8da7ae2ab7020e3d813cb78cd3c59abc547a035",
+      "valmorification-panel-Edge_Cuts.gm1": "912d2f7aa36e72335ddf45d406cec2e1dd22165fc40cbd7aa45ef00f490182d4",
+      "valmorification-panel-B_Cu.gbl": "a5e68950945df8e5c1660d278cf8fe53ad3c227429024b5a277ad4e40a2ba428",
+      "valmorification-panel-B_Silkscreen.gbo": "1de66fc80565d5297deec6684fa2fa05c61fdee17ae70ce343087d7dd237f3d6",
+      "valmorification-panel-F_Cu.gtl": "8e92dff992cc621644a02e33d6fcc80125bb05a8374e16b2ac2d7e9d669c61a9",
+      "valmorification-panel-NPTH.drl": "2cc8e3bcce54db166f7cdff81396b96ed14a3875b7c3a57b21f1d8d274e70225",
+      "valmorification-panel-F_Silkscreen.gto": "de01671c68fd0c50afbb6ab8b541c65a93caaed589bb29333f3f515ec832657a",
+      "valmorification-panel-B_Mask.gbs": "f378c08aaf63de98804d8c0b1aaf10883a6bf9aa97028407c2ced51a487ee2c3"
     }
   }
 }

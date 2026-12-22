@@ -1,0 +1,467 @@
+{
+  "query": "L78L05ACD13TR",
+  "observed_at_utc": "2026-12-22T17:01:54.361386+00:00",
+  "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
+  "response": {
+    "code": 200,
+    "data": {
+      "componentPageInfo": {
+        "total": 2,
+        "list": [
+          {
+            "componentId": 8020,
+            "componentLibraryType": "expand",
+            "stockCount": 300706,
+            "componentTypeEn": "Voltage Regulators - Linear, Low Drop Out (LDO) Regulators",
+            "erpComponentName": "5V 100mA 20V",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/voltage-regulators-linear-low-drop-out-ldo-regulators_stmicroelectronics-l78l05acd13tr_C7543.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 99,
+                "productPrice": 0.0644
+              },
+              {
+                "startNumber": 100,
+                "endNumber": 299,
+                "productPrice": 0.0518
+              },
+              {
+                "startNumber": 300,
+                "endNumber": 2499,
+                "productPrice": 0.0455
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0409
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": 9999,
+                "productPrice": 0.0372
+              },
+              {
+                "startNumber": 10000,
+                "endNumber": -1,
+                "productPrice": 0.0352
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 10000,
+                "endNumber": -1,
+                "productPrice": 0.0339
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0394
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 99,
+                "productPrice": 0.062
+              },
+              {
+                "startNumber": 300,
+                "endNumber": 2499,
+                "productPrice": 0.0438
+              },
+              {
+                "startNumber": 100,
+                "endNumber": 299,
+                "productPrice": 0.0499
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": 9999,
+                "productPrice": 0.0358
+              }
+            ],
+            "firstSortAccessId": "a7ca7be1124b46818df6480f00698e25",
+            "secondSortAccessId": "0bc894ef3cfe4df6b5376bcb5a199f74",
+            "canPresaleNumber": 300263,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "STMicroelectronics-L78L05ACD13TR/C7543",
+            "leastPatchNumber": 0,
+            "lossNumber": 0,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2500,
+            "shopCostPrice": 0.16,
+            "preMinPurchaseNum": 175,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0644,
+            "componentCode": "C7543",
+            "componentBrandEn": "STMicroelectronics",
+            "componentModelEn": "L78L05ACD13TR",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821097120103387136-C7543-front.jpg",
+            "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_STMicroelectronics-L78L05ACD13TR_C7543.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8579714592395608064-C7543.pdf?response-content-disposition=attachment%3B%20filename%3DC7543.pdf%3B%20filename%2A%3DUTF-8%27%27C7543.pdf&x-oss-date=20261222T170154Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi7P2DPf%2BmO111LCGcBWF004DQch1raiT0zz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qboZ%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWkolSv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIEegC9KKWD5sagAGVGG%2BUSg%2Bca4GT0c3FgTHyyOPrMa3dpWIn98xYYfmh7gHgnmP%2BFpIdMkNF3ixN0GLLJ94MnR3TSmxB6P3iIMMGjEOVLs68g2TaBdOlWIB8LJ07f58Ypkaw08ox8OwunNEId6mR0J%2FkcbbDOnG%2F9J8FUNnJrUXnQtPmNIwjTTwFTyAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jpCGMJu2Tcrmr347NVMGYBm81%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=85edea3d43761a3ab0843bdacc1c19b4f977bf69254a45a03d14c945fdf2ba01",
+            "dataManualOfficialLink": "",
+            "componentName": "ST L78L05ACD13TR",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821097119444611072-C7543-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821097119444611072-C7543-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821097120103387136-C7543-front.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821097121584250880-C7543-%25E5%258F%258D%25E9%259D%25A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821097122821840896-C7543-back.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821097124075802624-C7543-%25E7%2599%25BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821097125355200512-C7543-white.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821097126860820480-C7543-%25E5%258C%2585%25E8%25A3%2585.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821097127875162112-C7543-package.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOIC-8",
+            "describe": "0\u2103~+125\u2103@(Tj) 1 1.7V 100mA 20V 40uV 49dB@(120Hz) 5V 6mA Fixed Over Current Protection\u3001Over Temperature Protection\u3001Short Circuit Protection Positive SOIC-8 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Power Supply Rejection Ratio (PSRR)",
+                "attribute_value_name": "49dB@(120Hz)"
+              },
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "0\u2103~+125\u2103@(Tj)"
+              },
+              {
+                "attribute_name_en": "standby current",
+                "attribute_value_name": "6mA"
+              },
+              {
+                "attribute_name_en": "Noise",
+                "attribute_value_name": "40uV"
+              },
+              {
+                "attribute_name_en": "Voltage - Supply",
+                "attribute_value_name": "30V"
+              },
+              {
+                "attribute_name_en": "Output Type",
+                "attribute_value_name": "Fixed"
+              },
+              {
+                "attribute_name_en": "Output Current",
+                "attribute_value_name": "100mA"
+              },
+              {
+                "attribute_name_en": "Output Configuration",
+                "attribute_value_name": "Positive"
+              },
+              {
+                "attribute_name_en": "Features",
+                "attribute_value_name": "Over Current Protection\u3001Short Circuit Protection\u3001Thermal shutdown"
+              },
+              {
+                "attribute_name_en": "Voltage Dropout",
+                "attribute_value_name": "1.7V"
+              },
+              {
+                "attribute_name_en": "Output Voltage",
+                "attribute_value_name": "5V"
+              },
+              {
+                "attribute_name_en": "Number of Outputs",
+                "attribute_value_name": "1"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Voltage Regulators - Linear, Low Drop Out (LDO) Regulators",
+            "secondSortName": "Power Management (PMIC)",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>L78L05ACD13TR</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 20553061,
+            "componentLibraryType": "expand",
+            "stockCount": 1195,
+            "componentTypeEn": "Voltage Regulators - Linear, Low Drop Out (LDO) Regulators",
+            "erpComponentName": "5V 100mA 30V",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/voltage-regulators-linear-low-drop-out-ldo-regulators_msksemi-l78l05acd13tr-ms_C19272796.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.0933
+              },
+              {
+                "startNumber": 50,
+                "endNumber": 149,
+                "productPrice": 0.0738
+              },
+              {
+                "startNumber": 150,
+                "endNumber": 499,
+                "productPrice": 0.064
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.0567
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0508
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": -1,
+                "productPrice": 0.0479
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.049
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": -1,
+                "productPrice": 0.0462
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.0546
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.0899
+              },
+              {
+                "startNumber": 50,
+                "endNumber": 149,
+                "productPrice": 0.0711
+              },
+              {
+                "startNumber": 150,
+                "endNumber": 499,
+                "productPrice": 0.0617
+              }
+            ],
+            "firstSortAccessId": "a7ca7be1124b46818df6480f00698e25",
+            "secondSortAccessId": "0bc894ef3cfe4df6b5376bcb5a199f74",
+            "canPresaleNumber": 1188,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "MSKSEMI-L78L05ACD13TRMS/C19272796",
+            "leastPatchNumber": 0,
+            "lossNumber": 0,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2500,
+            "shopCostPrice": 0.25,
+            "preMinPurchaseNum": 123,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0933,
+            "componentCode": "C19272796",
+            "componentBrandEn": "MSKSEMI",
+            "componentModelEn": "L78L05ACD13TR-MS",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822373727945990144-C19272796/C19272796-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2312081751_MSKSEMI-L78L05ACD13TR-MS_C19272796.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8602938587084308480-C19272796.pdf?response-content-disposition=attachment%3B%20filename%3DC19272796.pdf%3B%20filename%2A%3DUTF-8%27%27C19272796.pdf&x-oss-date=20261222T170154Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi7P2DPf%2BmO111LCGcBWF004DQch1raiT0zz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qboZ%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWkolSv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIEegC9KKWD5sagAGVGG%2BUSg%2Bca4GT0c3FgTHyyOPrMa3dpWIn98xYYfmh7gHgnmP%2BFpIdMkNF3ixN0GLLJ94MnR3TSmxB6P3iIMMGjEOVLs68g2TaBdOlWIB8LJ07f58Ypkaw08ox8OwunNEId6mR0J%2FkcbbDOnG%2F9J8FUNnJrUXnQtPmNIwjTTwFTyAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jpCGMJu2Tcrmr347NVMGYBm81%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=c28870ce529be6806673e84e20cb223cf3a73d34fc2a20e67faa3155a060bee0",
+            "dataManualOfficialLink": "",
+            "componentName": "MSKSEMI L78L05ACD13TR-MS",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822373726990368768-C19272796/C19272796-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822373726990368768-C19272796/C19272796-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822373727945990144-C19272796/C19272796-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822373726981980160-C19272796/C19272796-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822373728273416192-C19272796/C19272796-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822373727401136128-C19272796/C19272796-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822373728646979584-C19272796/C19272796-%E7%99%BD.jpg",
+                "fileType": 3
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOP-8",
+            "describe": "-25\u2103~+85\u2103 1 100mA 30V 3mA 49dB@(120Hz) 5V Fixed Over Current Protection\u3001Over Temperature Protection\u3001Short Circuit Protection Positive SOP-8 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Power Supply Rejection Ratio (PSRR)",
+                "attribute_value_name": "49dB@(120Hz)"
+              },
+              {
+                "attribute_name_en": "standby current",
+                "attribute_value_name": "3mA"
+              },
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "-25\u2103~+85\u2103"
+              },
+              {
+                "attribute_name_en": "Noise",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Output Type",
+                "attribute_value_name": "Fixed"
+              },
+              {
+                "attribute_name_en": "Voltage - Supply",
+                "attribute_value_name": "30V"
+              },
+              {
+                "attribute_name_en": "Output Current",
+                "attribute_value_name": "100mA"
+              },
+              {
+                "attribute_name_en": "Output Configuration",
+                "attribute_value_name": "Positive"
+              },
+              {
+                "attribute_name_en": "Features",
+                "attribute_value_name": "Over Current Protection\u3001Short Circuit Protection\u3001Thermal shutdown"
+              },
+              {
+                "attribute_name_en": "Output Voltage",
+                "attribute_value_name": "5V"
+              },
+              {
+                "attribute_name_en": "Voltage Dropout",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Number of Outputs",
+                "attribute_value_name": "1"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Voltage Regulators - Linear, Low Drop Out (LDO) Regulators",
+            "secondSortName": "Power Management (PMIC)",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>L78L05ACD13TR</span>-MS",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          }
+        ],
+        "pageNum": 1,
+        "pageSize": 25,
+        "size": 0,
+        "startRow": 0,
+        "endRow": 0,
+        "pages": 1,
+        "prePage": 0,
+        "nextPage": 0,
+        "isFirstPage": false,
+        "isLastPage": false,
+        "hasPreviousPage": false,
+        "hasNextPage": false,
+        "navigatePages": 0,
+        "navigatepageNums": null,
+        "navigateFirstPage": 0,
+        "navigateLastPage": 0
+      },
+      "sortAndCountVoList": null,
+      "presaleTypeList": [],
+      "brandList": [],
+      "basePart": null,
+      "preferredPart": null,
+      "economicPart": null,
+      "standardPart": null,
+      "dataSheetPart": null,
+      "photo": null,
+      "queryString": "L78L05ACD13TR"
+    },
+    "message": null
+  }
+}

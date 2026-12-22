@@ -11,3 +11,7 @@ The version 4 BOM/PCB resolves older drawing discrepancies: two TL072s and 1k/1k
 [Schematic PDF](output/pdf/divide-and-conquer-schematic.pdf) · [A4 1:1 fit sheet](output/pdf/panel-fit-check.pdf) · [Front assembly](output/pdf/assembly-F.pdf) · [Rear assembly](output/pdf/assembly-B.pdf) · [Prototype fabrication files](output/fabrication/)
 
 CAD and ideal logic checks are recorded in [the addition review](../RHYTHM-ADDITIONS.md). Real clock limits, duty cycles, startup phase, output levels, fit and power-up remain untested. Print the fit sheet and dry-fit the exact controls and cable plugs before a batch build.
+
+## Bottom-side prototype PCBA
+
+The [JLCPCB BOM/CPL and manual-assembly instructions](output/pcba/README.md) cover bottom-side SMT on this two-layer board. Controls and other listed through-hole parts are installed by hand after reflow. See [collection manufacturing readiness](../MANUFACTURING-READINESS-2026-12-22.md) for sourcing holds, fixed review findings and outstanding fit/bench qualification.

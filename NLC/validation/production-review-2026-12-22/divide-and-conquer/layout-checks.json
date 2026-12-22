@@ -1,0 +1,326 @@
+{
+  "board_sha256": "2218e69c460f44aa7d5d2cafb7b27aaf4689bbf9da4265633a676d9dd7dceafa",
+  "all_local_supply_and_return_tracks_preserved": true,
+  "solder_pad_vias": {
+    "vias": 160,
+    "smd_pads": 298,
+    "minimum_required_hole_to_pad_mm": 0.15,
+    "pad_polygon_error_mode": "ERROR_OUTSIDE",
+    "pad_polygon_max_error_mm": 0.001,
+    "comparison_tolerance_mm": 0,
+    "tightest_hole_to_smd_pad_mm": 0.1538,
+    "vias_in_smd_pads": 0,
+    "offenders": []
+  },
+  "all_fixed_critical_tracks_preserved": true,
+  "bypass_connections": [
+    {
+      "ic": "U3",
+      "pin": "14",
+      "rail": "+12V",
+      "capacitor": "C915",
+      "supply_pad_distance_mm": 2.0506,
+      "return_via_mm": [
+        23.46,
+        26.0
+      ],
+      "native_pad_distance_mm": 2.0506,
+      "direct_same_side_connection_verified": true
+    },
+    {
+      "ic": "U4",
+      "pin": "14",
+      "rail": "+12V",
+      "capacitor": "C916",
+      "supply_pad_distance_mm": 2.0506,
+      "return_via_mm": [
+        27.71,
+        36.75
+      ],
+      "native_pad_distance_mm": 2.0506,
+      "direct_same_side_connection_verified": true
+    },
+    {
+      "ic": "U5",
+      "pin": "14",
+      "rail": "+12V",
+      "capacitor": "C918",
+      "supply_pad_distance_mm": 2.0506,
+      "return_via_mm": [
+        22.4,
+        59.76
+      ],
+      "native_pad_distance_mm": 2.0506,
+      "direct_same_side_connection_verified": true
+    },
+    {
+      "ic": "U6",
+      "pin": "14",
+      "rail": "+12V",
+      "capacitor": "C919",
+      "supply_pad_distance_mm": 2.0506,
+      "return_via_mm": [
+        27.71,
+        69.75
+      ],
+      "native_pad_distance_mm": 2.0506,
+      "direct_same_side_connection_verified": true
+    },
+    {
+      "ic": "U7",
+      "pin": "14",
+      "rail": "+12V",
+      "capacitor": "C920",
+      "supply_pad_distance_mm": 2.0506,
+      "return_via_mm": [
+        27.71,
+        80.75
+      ],
+      "native_pad_distance_mm": 2.0506,
+      "direct_same_side_connection_verified": true
+    },
+    {
+      "ic": "U8",
+      "pin": "14",
+      "rail": "+12V",
+      "capacitor": "C921",
+      "supply_pad_distance_mm": 2.3005,
+      "return_via_mm": [
+        26.875,
+        96.785
+      ],
+      "native_pad_distance_mm": 2.3005,
+      "direct_same_side_connection_verified": true
+    },
+    {
+      "ic": "U9",
+      "pin": "14",
+      "rail": "+12V",
+      "capacitor": "C917",
+      "supply_pad_distance_mm": 2.2006,
+      "return_via_mm": [
+        2.9875,
+        72.35
+      ],
+      "native_pad_distance_mm": 2.2006,
+      "direct_same_side_connection_verified": true
+    },
+    {
+      "ic": "U1",
+      "pin": "8",
+      "rail": "+12V",
+      "capacitor": "C911",
+      "supply_pad_distance_mm": 2.5505,
+      "return_via_mm": [
+        14.4,
+        50.805
+      ],
+      "native_pad_distance_mm": 2.5505,
+      "direct_same_side_connection_verified": true
+    },
+    {
+      "ic": "U1",
+      "pin": "4",
+      "rail": "-12V",
+      "capacitor": "C912",
+      "supply_pad_distance_mm": 2.4683,
+      "return_via_mm": [
+        2.625,
+        49.145
+      ],
+      "native_pad_distance_mm": 2.4683,
+      "direct_same_side_connection_verified": true
+    },
+    {
+      "ic": "U2",
+      "pin": "8",
+      "rail": "+12V",
+      "capacitor": "C913",
+      "supply_pad_distance_mm": 3.081,
+      "return_via_mm": [
+        27.225,
+        25.88
+      ],
+      "native_pad_distance_mm": 3.081,
+      "direct_same_side_connection_verified": true
+    },
+    {
+      "ic": "U2",
+      "pin": "4",
+      "rail": "-12V",
+      "capacitor": "C914",
+      "supply_pad_distance_mm": 2.4505,
+      "return_via_mm": [
+        12.975,
+        20.895
+      ],
+      "native_pad_distance_mm": 2.4505,
+      "direct_same_side_connection_verified": true
+    }
+  ],
+  "return_vias": [
+    {
+      "purpose": "C915 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "C916 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "C918 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "C919 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "C920 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "C921 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "C917 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "C911 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "C912 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "U3 ground",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "U4 ground",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "U9 ground",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "U5 ground",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "U6 ground",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "U7 ground",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "U8 ground",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "C913 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "C914 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    }
+  ],
+  "critical_nets": {
+    "CLK3_XOR": {
+      "length_mm": 27.225,
+      "vias": 0
+    },
+    "CLK5_XOR_A": {
+      "length_mm": 8.863,
+      "vias": 0
+    },
+    "CLK5_XOR_C": {
+      "length_mm": 20.267,
+      "vias": 0
+    },
+    "CLK7_XOR": {
+      "length_mm": 17.599,
+      "vias": 2
+    }
+  },
+  "analogue_performance_measured": false
+}

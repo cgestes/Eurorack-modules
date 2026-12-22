@@ -1,27 +1,15 @@
 {
-  "baseline_commit": "c7a487a",
-  "changes": {
-    "Q3": {
-      "before": "BC847",
-      "after": "BC857"
-    },
-    "Q4": {
-      "before": "BC857",
-      "after": "BC847"
-    },
-    "Q1": {
-      "before": "BC847",
-      "after": "BC857"
-    },
-    "Q2": {
-      "before": "BC857",
-      "after": "BC847"
-    }
+  "native_netlist_sha256": "67a0d4fc2453d1a7cef252c87ad488469e453eae663e17947e7a244e5ecaaca9",
+  "native_component_count": 50,
+  "transistor_types": {
+    "Q1": "BC857",
+    "Q2": "BC847",
+    "Q3": "BC857",
+    "Q4": "BC847"
   },
-  "track_and_via_geometry_unchanged_by_transistor_swap": true,
-  "pin_nets_unchanged": true,
-  "footprints_unchanged": true,
-  "connected_core_redraw_preserves_named_pin_nets": true,
-  "native_netlist_sha256": "8b4aea83843b3c592ccbf0ef69aa844a3988d95a8ef6481e2aecf0314f9b0f94",
-  "native_component_count": 49
+  "expected_control_directions_pass": true,
+  "led_antiparallel_protection": "D2 1N4148W cathode LED, anode GND; checked by check_valmor_core.py",
+  "layout_revised": true,
+  "historical_type_swap_record": "historical/transistor-correction-before-pot-revision.json",
+  "limitations": "Control-current direction only; no full oscillator, op-amp, leakage, noise, timing or hardware qualification."
 }

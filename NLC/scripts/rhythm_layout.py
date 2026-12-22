@@ -9,7 +9,7 @@ from collections import defaultdict
 import pcbnew as p
 from pcb import rules,route,finalize
 from apply_layout import prepare as stage,directory
-from power_layout import labels,save
+from power_layout import labels,save,POWER_LABEL
 from sexp import parse,dump,children,child,Atom
 from via_rules import write_rule
 
@@ -26,22 +26,22 @@ SERVICE_LABELS={
     ],
     'valmorification':[
         ('Q1','Q1:857'),('Q2','Q2:847'),('Q3','Q3:857'),('Q4','Q4:847'),
-        ('U1','U1'),('D901','D901'),('D902','D902'),
+        ('U1','U1'),('D2','D2'),('D901','D901'),('D902','D902'),
     ],
     'razors':[
-        ('D103','Z103'),('D104','Z104'),('D203','Z203'),('D204','Z204'),
+        ('D103','D103'),('D104','D104'),('D203','D203'),('D204','D204'),
         ('D101','D101'),('D102','D102'),('D201','D201'),('D202','D202'),
         ('U1','U1'),('U2','U2'),('D901','D901'),('D902','D902'),
     ],
     'hypster':[
-        ('D101','Z101'),('D102','Z102'),('D103','Z103'),('D104','Z104'),('D105','Z105'),('D106','Z106'),
+        ('D101','D101'),('D102','D102'),('D103','D103'),('D104','D104'),('D105','D105'),('D106','D106'),
         ('Q1','Q1'),('Q2','Q2'),('Q3','Q3'),('Q4','Q4'),
         ('U1','U1'),('U2','U2'),('U3','U3'),('U4','U4'),('U5','U5'),('U6','U6'),('U7','U7'),('U8','U8'),
         ('D901','D901'),('D902','D902'),
     ],
     'bongo-fury':[
         ('U101','U101'),('U201','U201'),('U301','U301'),
-        ('D104','Z104'),('D105','Z105'),('D204','Z204'),('D205','Z205'),
+        ('D104','D104'),('D105','D105'),('D204','D204'),('D205','D205'),
         ('D304','DNP'),('D305','DNP'),('D1','D1'),('D2','D2'),
     ],
     'triple-sloth':[
@@ -57,16 +57,19 @@ def add_service_labels(board,slug):
     from power_layout import bbox,overlap,point,REMOVED
     targets=SERVICE_LABELS.get(slug,[])
     if not targets:return []
-    wanted={txt for _,txt in targets}
+    wanted={txt for _,txt in targets}|{'Z'+ref[1:] for ref,_ in targets if ref.startswith('D')}
     for t in list(board.GetDrawings()):
         if isinstance(t,p.PCB_TEXT) and t.GetLayer()==p.B_SilkS and t.GetText() in wanted:
             REMOVED.append(t);board.Remove(t)
-    # Keep silkscreen clear of exposed mask openings, existing B.SilkS, and board edges.
-    # (Allow text over empty masked solder-mask areas beside components; avoid pad openings.)
+    # Service labels must remain readable after population, including under
+    # assembly-PDF overlays; never put them beneath a rear component body.
     obstacles=[]
     for f in board.GetFootprints():
         obstacles+=[bbox(a) for a in f.Pads() if a.IsOnLayer(p.B_Mask)]
         obstacles+=[bbox(g) for g in f.GraphicalItems() if g.GetLayer()==p.B_SilkS]
+        if f.IsFlipped():
+            courts=[bbox(g) for g in f.GraphicalItems() if g.GetLayer()==p.B_CrtYd]
+            if courts:obstacles.append([min(q[0] for q in courts),min(q[1] for q in courts),max(q[2] for q in courts),max(q[3] for q in courts)])
     obstacles+=[bbox(g) for g in board.GetDrawings() if g.GetLayer()==p.B_SilkS]
     edge=board.GetBoardEdgesBoundingBox()
     bounds=[p.ToMM(v) for v in (edge.GetX(),edge.GetY(),edge.GetRight(),edge.GetBottom())]
@@ -80,7 +83,7 @@ def add_service_labels(board,slug):
         cy=sum(point(a.GetPosition())[1] for a in pads)/len(pads)
         t=p.PCB_TEXT(board);t.SetText(txt);t.SetLayer(p.B_SilkS);t.SetMirrored(True)
         t.SetTextSize(p.VECTOR2I(p.FromMM(.8),p.FromMM(.8)));t.SetTextThickness(p.FromMM(.15))
-        cands=sorted([(cx+dx/2,cy+dy/2,ang) for ang in (0,90) for dx in range(-12,13) for dy in range(-12,13)],
+        cands=sorted([(cx+dx/2,cy+dy/2,ang) for ang in (0,90) for dx in range(-24,25) for dy in range(-24,25)],
                      key=lambda q:math.hypot(q[0]-cx,q[1]-cy)+(1.5 if q[2] else 0))
         chosen=None
         for x,y,ang in cands:
@@ -92,6 +95,7 @@ def add_service_labels(board,slug):
         if chosen:
             board.Add(t);obstacles.append(bbox(t))
             placed.append({'ref':ref,'text':txt,'at_mm':chosen[:2],'angle':chosen[2]})
+        else:raise RuntimeError('No readable rear service label for '+slug+' '+ref)
     return placed
 
 def project_config(slug,raw):
@@ -103,7 +107,7 @@ def project_config(slug,raw):
 def prepare(slug):
     stage(slug)
     file=directory(slug)/(slug+'.kicad_pcb');pro=project_config(slug,file.with_suffix('.kicad_pro').read_bytes())
-    b=p.LoadBoard(str(file));markings=labels(b);save(file,b,pro)
+    b=p.LoadBoard(str(file));add_service_labels(b,slug);markings=labels(b);save(file,b,pro)
     spec=json.loads((ROOT/slug/'layout-constraints.json').read_text());spec['rear_power_labels']=markings
     (ROOT/slug/'layout-constraints.json').write_text(json.dumps(spec,indent=2)+'\n')
     dsn=file.with_suffix('.dsn')
@@ -153,7 +157,8 @@ def finish(slug):
         for track in b.GetTracks():
             if not isinstance(track,p.PCB_VIA) and track.GetWidth()<p.FromMM(minimum):
                 assert not track.IsLocked();track.SetWidth(p.FromMM(minimum))
-        labels(b,spec['rear_power_labels'])
+        spec['rear_power_labels']=labels(b)
+        (ROOT/slug/'layout-constraints.json').write_text(json.dumps(spec,indent=2)+'\n')
         svc=add_service_labels(b,slug)
         save(file,b,project_config(slug,pro))
         file.write_text(file.read_text().replace('(layers "*.Cu")','(layers "*.Cu" "*.Mask")'))
@@ -162,10 +167,28 @@ def finish(slug):
     route(slug);finalize(slug)
     pro=file.with_suffix('.kicad_pro').read_bytes()
     b=p.LoadBoard(str(file));spec=json.loads((ROOT/slug/'layout-constraints.json').read_text())
-    labels(b,spec['rear_power_labels'])
+    from route_crossings import apply as apply_crossings
+    apply_crossings(b,slug,file.with_suffix('.ses'))
+    spec['rear_power_labels']=labels(b)
+    (ROOT/slug/'layout-constraints.json').write_text(json.dumps(spec,indent=2)+'\n')
     svc=add_service_labels(b,slug)
     save(file,b,project_config(slug,pro))
     print(slug,'finished with',len(svc),'rear service labels',flush=True)
+
+def relabel(slug):
+    """Refresh assembly markings without touching routed copper."""
+    file=ROOT/slug/'electronics'/(slug+'.kicad_pcb')
+    pro=file.with_suffix('.kicad_pro').read_bytes();b=p.LoadBoard(str(file))
+    if slug=='bongo-fury':
+        for t in b.GetDrawings():
+            if isinstance(t,p.PCB_TEXT) and t.GetLayer()==p.F_SilkS and t.GetText()=='-12V RED':
+                t.SetPosition(p.VECTOR2I(p.FromMM(85.23),p.FromMM(50.9)))
+    spec=json.loads((ROOT/slug/'layout-constraints.json').read_text())
+    spec['rear_power_labels']=labels(b)
+    svc=add_service_labels(b,slug)
+    save(file,b,pro)
+    (ROOT/slug/'layout-constraints.json').write_text(json.dumps(spec,indent=2)+'\n')
+    print(slug,'refreshed power and',len(svc),'service markings',flush=True)
 
 def check(slug):
     root=ROOT/slug;file=root/'electronics'/(slug+'.kicad_pcb')
@@ -173,7 +196,7 @@ def check(slug):
     project=json.loads(file.with_suffix('.kicad_pro').read_text())
     power=next(c for c in project['net_settings']['classes'] if c['name']=='Power')
     assert abs(power['track_width']-.5)<1e-6
-    texts=[t for t in b.GetDrawings() if isinstance(t,p.PCB_TEXT) and t.GetLayer()==p.B_SilkS and t.GetText()=='-12V']
+    texts=[t for t in b.GetDrawings() if isinstance(t,p.PCB_TEXT) and t.GetLayer()==p.B_SilkS and t.GetText()==POWER_LABEL]
     assert len(texts)==1 and texts[0].IsMirrored()
     label=spec['rear_power_labels'][0];t=texts[0]
     assert math.dist([p.ToMM(t.GetPosition().x),p.ToMM(t.GetPosition().y)],label['at_mm'])<.002

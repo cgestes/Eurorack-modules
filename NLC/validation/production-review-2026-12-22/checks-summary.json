@@ -1,0 +1,153 @@
+{
+  "audit-native": {
+    "returncode": 0,
+    "command": [
+      "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3",
+      "/tmp/nlc-production-review-20261222-fff91e2/NLC/scripts/audit_native.py",
+      "hypster",
+      "triple-sloth",
+      "bongo-fury",
+      "lets-splosh",
+      "choral-generator",
+      "razors",
+      "valmorification",
+      "beat-freqs",
+      "bindubba",
+      "divide-and-conquer"
+    ]
+  },
+  "layout": {
+    "returncode": 0,
+    "command": [
+      "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3",
+      "/tmp/nlc-production-review-20261222-fff91e2/NLC/scripts/check_layout.py",
+      "hypster",
+      "triple-sloth",
+      "bongo-fury",
+      "lets-splosh",
+      "choral-generator",
+      "razors",
+      "valmorification",
+      "beat-freqs",
+      "bindubba",
+      "divide-and-conquer"
+    ]
+  },
+  "mechanical": {
+    "returncode": 0,
+    "command": [
+      "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3",
+      "/tmp/nlc-production-review-20261222-fff91e2/NLC/scripts/check_mechanical_envelope.py",
+      "hypster",
+      "triple-sloth",
+      "bongo-fury",
+      "lets-splosh",
+      "choral-generator",
+      "razors",
+      "valmorification",
+      "beat-freqs",
+      "bindubba",
+      "divide-and-conquer"
+    ]
+  },
+  "power": {
+    "returncode": 0,
+    "command": [
+      "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3",
+      "/tmp/nlc-production-review-20261222-fff91e2/NLC/scripts/rhythm_layout.py",
+      "check",
+      "hypster",
+      "triple-sloth",
+      "bongo-fury",
+      "lets-splosh",
+      "choral-generator",
+      "razors",
+      "valmorification",
+      "beat-freqs",
+      "bindubba",
+      "divide-and-conquer"
+    ]
+  },
+  "panel-plots": {
+    "returncode": 1,
+    "command": [
+      "/Users/cgestes/src/eurozic/Eurorack-modules/.venv/bin/python",
+      "/tmp/nlc-production-review-20261222-fff91e2/NLC/scripts/verify_plots.py",
+      "hypster",
+      "triple-sloth",
+      "bongo-fury",
+      "lets-splosh",
+      "choral-generator",
+      "razors",
+      "valmorification",
+      "beat-freqs",
+      "bindubba",
+      "divide-and-conquer"
+    ]
+  },
+  "panel-rails": {
+    "returncode": 0,
+    "command": [
+      "/Users/cgestes/src/eurozic/Eurorack-modules/.venv/bin/python",
+      "/tmp/nlc-production-review-20261222-fff91e2/NLC/scripts/audit_panel_rails.py"
+    ]
+  },
+  "rhythm-logic": {
+    "returncode": 0,
+    "command": [
+      "/Users/cgestes/src/eurozic/Eurorack-modules/.venv/bin/python",
+      "/tmp/nlc-production-review-20261222-fff91e2/NLC/scripts/check_rhythm_logic.py"
+    ]
+  },
+  "output-ratings": {
+    "returncode": 0,
+    "command": [
+      "/Users/cgestes/src/eurozic/Eurorack-modules/.venv/bin/python",
+      "/tmp/nlc-production-review-20261222-fff91e2/NLC/scripts/check_rhythm_output_ratings.py"
+    ]
+  },
+  "valmor-core": {
+    "returncode": 0,
+    "command": [
+      "/Users/cgestes/src/eurozic/Eurorack-modules/.venv/bin/python",
+      "/tmp/nlc-production-review-20261222-fff91e2/NLC/scripts/check_valmor_core.py"
+    ]
+  },
+  "via-guard-tests": {
+    "returncode": 0,
+    "command": [
+      "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3",
+      "/tmp/nlc-production-review-20261222-fff91e2/NLC/scripts/test_via_rules.py"
+    ]
+  },
+  "collection": {
+    "returncode": 0,
+    "command": [
+      "/Users/cgestes/src/eurozic/Eurorack-modules/.venv/bin/python",
+      "/tmp/nlc-production-review-20261222-fff91e2/NLC/scripts/check_collection.py"
+    ]
+  },
+  "panel-plots-bongo": {
+    "returncode": 0,
+    "command": [
+      "/Users/cgestes/src/eurozic/Eurorack-modules/.venv/bin/python",
+      "/tmp/nlc-production-review-20261222-fff91e2/NLC/bongo-fury/scripts/verify_design.py"
+    ]
+  },
+  "panel-plots-nine": {
+    "returncode": 0,
+    "command": [
+      "/Users/cgestes/src/eurozic/Eurorack-modules/.venv/bin/python",
+      "/tmp/nlc-production-review-20261222-fff91e2/NLC/scripts/verify_plots.py",
+      "hypster",
+      "triple-sloth",
+      "lets-splosh",
+      "choral-generator",
+      "razors",
+      "valmorification",
+      "beat-freqs",
+      "bindubba",
+      "divide-and-conquer"
+    ]
+  }
+}

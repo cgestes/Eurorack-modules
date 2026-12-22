@@ -11,3 +11,7 @@ Use **CD40193BPWR TSSOP-16** and **CD4555BM96 narrow SOIC-16** exactly as listed
 [Schematic PDF](output/pdf/beat-freqs-schematic.pdf) · [A4 1:1 fit sheet](output/pdf/panel-fit-check.pdf) · [Front assembly](output/pdf/assembly-F.pdf) · [Rear assembly](output/pdf/assembly-B.pdf) · [Prototype fabrication files](output/fabrication/)
 
 CAD and logic validation are recorded in [the addition review](../RHYTHM-ADDITIONS.md). Physical fit, power-up, pulse timing, coincident-input behaviour and output loading remain untested. No production release or NLC replacement-panel compatibility is claimed.
+
+## Bottom-side prototype PCBA
+
+The [JLCPCB BOM/CPL and manual-assembly instructions](output/pcba/README.md) cover bottom-side SMT on this two-layer board. Controls and other listed through-hole parts are installed by hand after reflow. See [collection manufacturing readiness](../MANUFACTURING-READINESS-2026-12-22.md) for sourcing holds, fixed review findings and outstanding fit/bench qualification.

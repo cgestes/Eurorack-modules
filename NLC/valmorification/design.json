@@ -129,7 +129,7 @@
     "Unpatched GATE cycles; external gate or slew signal breaks normal.",
     "Rise/fall jacks switch respective pots to CV attenuation.",
     "R1/R2 = 100k per source PCB/BOM (old schematic: 10k).",
-    "22n integrator / 22p compensation / 3k3 LED resistor.",
+    "22n integrator / 22p compensation / 3k3 LED resistor; D2 protects the indicator against reverse voltage.",
     "Two 100n bypass capacitors added; unshrouded power header."
   ],
   "parts": {
@@ -489,7 +489,7 @@
     "U1": {
       "kind": "TL074",
       "value": "TL074",
-      "footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+      "footprint": "Package_SO:TSSOP-14_4.4x5mm_P0.65mm",
       "lib": "Amplifier_Operational:TL074",
       "pins": {
         "3": "SERVO_P",
@@ -508,10 +508,11 @@
         "11": "-12V"
       },
       "group": "Slope core",
-      "description": "",
+      "description": "TI TL074CPWR, TSSOP-14 PW. Same pin map; do not fit a SOIC or substitute TL074H.",
       "dnp": false,
       "uuid": "ad035346-50a6-538d-ae38-677e82ac9315",
-      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/43e0bd36-6482-58d4-8cfb-05e6a2d06205"
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/43e0bd36-6482-58d4-8cfb-05e6a2d06205",
+      "manufacturer_part_number": "TL074CPWR"
     },
     "Q1": {
       "kind": "BJT",
@@ -709,6 +710,8 @@
       "group": "Cycle and outputs",
       "description": "",
       "dnp": false,
+      "power_rating_w": 0.5,
+      "manufacturer_part_number": "CRCW08051K00FKEAHP",
       "uuid": "3158441e-7d5f-585a-8b11-df3321e49a2c",
       "path": "/483b52ae-4fb4-559a-b01e-39487198275e/bf89ae8e-ce82-533b-82aa-f9ff4b4725e6"
     },
@@ -724,6 +727,8 @@
       "group": "Cycle and outputs",
       "description": "",
       "dnp": false,
+      "power_rating_w": 0.5,
+      "manufacturer_part_number": "CRCW08051K00FKEAHP",
       "uuid": "1a07789f-3037-500e-a645-1f7bca9e1e02",
       "path": "/483b52ae-4fb4-559a-b01e-39487198275e/bf89ae8e-ce82-533b-82aa-f9ff4b4725e6"
     },
@@ -787,6 +792,21 @@
       "description": "",
       "dnp": false,
       "uuid": "d3b07adc-ea5b-5e4c-a33f-36b08869bbf7",
+      "path": "/483b52ae-4fb4-559a-b01e-39487198275e/bf89ae8e-ce82-533b-82aa-f9ff4b4725e6"
+    },
+    "D2": {
+      "kind": "D",
+      "value": "1N4148W",
+      "footprint": "Diode_SMD:D_SOD-123",
+      "lib": "Device:D",
+      "pins": {
+        "1": "LED",
+        "2": "GND"
+      },
+      "group": "Cycle and outputs",
+      "description": "Antiparallel protection for D1; limits reverse LED voltage during negative ENV swings.",
+      "dnp": false,
+      "uuid": "712e8ff6-20d6-5f07-94f3-1e613d8779a3",
       "path": "/483b52ae-4fb4-559a-b01e-39487198275e/bf89ae8e-ce82-533b-82aa-f9ff4b4725e6"
     },
     "J1": {

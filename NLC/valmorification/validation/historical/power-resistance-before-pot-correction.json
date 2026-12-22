@@ -1,0 +1,56 @@
+{
+  "method": "Estimate nominal trace-only resistance, not a loaded power-integrity model.\n\nReads power_layout.py geometry exports. Uses 35 um copper, 1.724e-5 ohm-mm\nresistivity, zero pad/via resistance and shortest resistive copper paths.\nPad contacts use bounding boxes; copper junctions are approximated as ideal.\nDoes not include shared load currents, temperature, diode or regulator drop,\nconnector/contact impedance, return-plane impedance or high-frequency effects.",
+  "baseline_commit": "c7a487a",
+  "baseline_board_sha256": "483dc02e4c8f0049cf4ce7433ba0a86f8855ea742a9c63d38272379a0365b93d",
+  "revised_board_sha256": "ae627d4620f7e00f9e470f1f37365c2276ee74de180e6188a1be45b31f7ff5a1",
+  "before": {
+    "+12V": {
+      "source": "D901.1",
+      "trace_length_mm_by_width": {
+        "0.25": 67.022,
+        "0.3": 2.728
+      },
+      "ic_supply_trace_resistance_ohms": {
+        "U1.4": 0.104966
+      },
+      "maximum_to_ic_ohms": 0.104966
+    },
+    "-12V": {
+      "source": "D902.2",
+      "trace_length_mm_by_width": {
+        "0.25": 72.214,
+        "0.3": 2.721
+      },
+      "ic_supply_trace_resistance_ohms": {
+        "U1.11": 0.113678
+      },
+      "maximum_to_ic_ohms": 0.113678
+    }
+  },
+  "revised": {
+    "+12V": {
+      "source": "D901.1",
+      "trace_length_mm_by_width": {
+        "0.25": 19.98,
+        "0.3": 2.728,
+        "0.5": 47.042
+      },
+      "ic_supply_trace_resistance_ohms": {
+        "U1.4": 0.064213
+      },
+      "maximum_to_ic_ohms": 0.064213
+    },
+    "-12V": {
+      "source": "D902.2",
+      "trace_length_mm_by_width": {
+        "0.25": 23.94,
+        "0.3": 2.721,
+        "0.5": 48.274
+      },
+      "ic_supply_trace_resistance_ohms": {
+        "U1.11": 0.075331
+      },
+      "maximum_to_ic_ohms": 0.075331
+    }
+  }
+}

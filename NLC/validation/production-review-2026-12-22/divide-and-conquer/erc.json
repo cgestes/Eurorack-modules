@@ -1,0 +1,82 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-22T17:16:44",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.5",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/614b51b0-69ec-51e9-aba5-aff015d68174",
+            "violations": []
+        },
+        {
+            "path": "/Clock comparators 1/",
+            "uuid_path": "/614b51b0-69ec-51e9-aba5-aff015d68174/254748da-6d6a-555b-a344-1240e64e119f",
+            "violations": []
+        },
+        {
+            "path": "/Binary divider 1/",
+            "uuid_path": "/614b51b0-69ec-51e9-aba5-aff015d68174/18187098-512f-578c-8801-5a796cd96565",
+            "violations": []
+        },
+        {
+            "path": "/Divide by three 1/",
+            "uuid_path": "/614b51b0-69ec-51e9-aba5-aff015d68174/afe083e2-f920-549b-91af-8be85c5dd371",
+            "violations": []
+        },
+        {
+            "path": "/Divide by five 1/",
+            "uuid_path": "/614b51b0-69ec-51e9-aba5-aff015d68174/92024118-f1e3-51ad-bbab-831b0db94976",
+            "violations": []
+        },
+        {
+            "path": "/Divide by seven 1/",
+            "uuid_path": "/614b51b0-69ec-51e9-aba5-aff015d68174/5957e90f-bb47-510f-a271-95027ad9f833",
+            "violations": []
+        },
+        {
+            "path": "/Power 1/",
+            "uuid_path": "/614b51b0-69ec-51e9-aba5-aff015d68174/e93d0c26-3f84-5210-b7d6-7167dfe45c8a",
+            "violations": []
+        },
+        {
+            "path": "/Binary outputs 1/",
+            "uuid_path": "/614b51b0-69ec-51e9-aba5-aff015d68174/3bd2a7ad-86f3-5978-b4ea-f84b96112632",
+            "violations": []
+        },
+        {
+            "path": "/Binary outputs 2/",
+            "uuid_path": "/614b51b0-69ec-51e9-aba5-aff015d68174/aab0d460-3f15-572a-9cd4-53f79f68a592",
+            "violations": []
+        },
+        {
+            "path": "/Odd outputs 1/",
+            "uuid_path": "/614b51b0-69ec-51e9-aba5-aff015d68174/12646e30-f6ea-5253-a7cb-84aa3fc55e5b",
+            "violations": []
+        }
+    ],
+    "source": "divide-and-conquer.kicad_sch"
+}

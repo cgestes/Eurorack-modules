@@ -1,0 +1,1272 @@
+{
+  "query": "TL072CDT",
+  "observed_at_utc": "2026-12-22T17:01:37.202161+00:00",
+  "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
+  "response": {
+    "code": 200,
+    "data": {
+      "componentPageInfo": {
+        "total": 6,
+        "list": [
+          {
+            "componentId": 7433,
+            "componentLibraryType": "base",
+            "stockCount": 337475,
+            "componentTypeEn": "FET Input Amplifiers",
+            "erpComponentName": "\u4f4e\u566a\u58f0JFET\u53cc\u8fd0\u7b97\u653e\u5927\u5668",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/fet-input-amplifiers_stmicroelectronics-tl072cdt_C6961.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.1629
+              },
+              {
+                "startNumber": 50,
+                "endNumber": 149,
+                "productPrice": 0.1287
+              },
+              {
+                "startNumber": 150,
+                "endNumber": 499,
+                "productPrice": 0.1119
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.0971
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0845
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": -1,
+                "productPrice": 0.0821
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.157
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0814
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": -1,
+                "productPrice": 0.0791
+              },
+              {
+                "startNumber": 50,
+                "endNumber": 149,
+                "productPrice": 0.1239
+              },
+              {
+                "startNumber": 150,
+                "endNumber": 499,
+                "productPrice": 0.1078
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.0935
+              }
+            ],
+            "firstSortAccessId": "e3e42cbeca794b379734d72eb85f2f43",
+            "secondSortAccessId": "b3df70ec34f1495caa586ddd02905b03",
+            "canPresaleNumber": 323927,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "STMicroelectronics-TL072CDT/C6961",
+            "leastPatchNumber": 0,
+            "lossNumber": 0,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2500,
+            "shopCostPrice": 0.42686,
+            "preMinPurchaseNum": 71,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.1629,
+            "componentCode": "C6961",
+            "componentBrandEn": "STMicroelectronics",
+            "componentModelEn": "TL072CDT",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821148471856316416-C6961/C6961-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_1809051915_STMicroelectronics-TL072CDT_C6961.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8567021770910547968-C6961.pdf?response-content-disposition=attachment%3B%20filename%3DC6961.pdf%3B%20filename%2A%3DUTF-8%27%27C6961.pdf&x-oss-date=20261222T170137Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=2627922090b1d8da39a31516559a862656f548fea628f095a7d1b240d07589d8",
+            "dataManualOfficialLink": "",
+            "componentName": "ST TL072CDT",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821148470514819072-C6961/C6961-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821148470514819072-C6961/C6961-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821148471856316416-C6961/C6961-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821148473110413312-C6961/C6961-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821148474137477120-C6961/C6961-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821148474847399936-C696100/C696100-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821148476130856960-C696100/C696100-%E7%99%BD.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821148477385089024-C6961/C6961-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821148478621728768-C6961/C6961-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SO-8",
+            "describe": "0\u2103~+70\u2103 1.4mA 10uV/\u2103 15nV/\u221aHz@1kHz 16V/us 2 20pA 3mV 40mA 4MHz 5pA 6V~36V 86dB Short-Circuit  Protection\u3001Built-in compensation\u3001Latch-up suppression SO-8 FET Input Amplifiers ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "0\u2103~+70\u2103"
+              },
+              {
+                "attribute_name_en": "Vos - Input Offset Voltage",
+                "attribute_value_name": "3mV"
+              },
+              {
+                "attribute_name_en": "Input Offset Current(Ios)",
+                "attribute_value_name": "5pA"
+              },
+              {
+                "attribute_name_en": "Output Current",
+                "attribute_value_name": "40mA"
+              },
+              {
+                "attribute_name_en": "Input Offset Voltage Drift(Vos TC)",
+                "attribute_value_name": "10uV/\u2103"
+              },
+              {
+                "attribute_name_en": "Single Supply",
+                "attribute_value_name": "6V~36V"
+              },
+              {
+                "attribute_name_en": "Slew Rate",
+                "attribute_value_name": "16V/us"
+              },
+              {
+                "attribute_name_en": "Gain Bandwidth Product",
+                "attribute_value_name": "4MHz"
+              },
+              {
+                "attribute_name_en": "Quiescent Current(Iq)",
+                "attribute_value_name": "1.4mA"
+              },
+              {
+                "attribute_name_en": "Common Mode Rejection Ratio(CMRR)",
+                "attribute_value_name": "86dB"
+              },
+              {
+                "attribute_name_en": "Number of Channels",
+                "attribute_value_name": "2"
+              },
+              {
+                "attribute_name_en": "Noise density(eN)",
+                "attribute_value_name": "15nV/\u221aHz@1kHz"
+              },
+              {
+                "attribute_name_en": "Rail To Rail",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Features",
+                "attribute_value_name": "Short-Circuit  Protection\u3001Built-in compensation\u3001Latch-up suppression"
+              },
+              {
+                "attribute_name_en": "Ib - Input Bias Current",
+                "attribute_value_name": "20pA"
+              },
+              {
+                "attribute_name_en": "Dual Supply",
+                "attribute_value_name": "-"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "FET Input Amplifiers",
+            "secondSortName": "Amplifiers/Comparators",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>TL072CDT</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 3290656,
+            "componentLibraryType": "expand",
+            "stockCount": 585,
+            "componentTypeEn": "Operational Amplifier",
+            "erpComponentName": "\u5355\u7535\u6e903.0 V\u81f336 V\u8fd0\u7b97\u653e\u5927\u5668",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/operational-amplifier_htcsemi-ht8072arz_C2937056.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.133
+              },
+              {
+                "startNumber": 50,
+                "endNumber": 149,
+                "productPrice": 0.1057
+              },
+              {
+                "startNumber": 150,
+                "endNumber": 999,
+                "productPrice": 0.092
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": 1999,
+                "productPrice": 0.0818
+              },
+              {
+                "startNumber": 2000,
+                "endNumber": 4999,
+                "productPrice": 0.0736
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": -1,
+                "productPrice": 0.0694
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 5000,
+                "endNumber": -1,
+                "productPrice": 0.0669
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.1282
+              },
+              {
+                "startNumber": 150,
+                "endNumber": 999,
+                "productPrice": 0.0886
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": 1999,
+                "productPrice": 0.0788
+              },
+              {
+                "startNumber": 2000,
+                "endNumber": 4999,
+                "productPrice": 0.0709
+              },
+              {
+                "startNumber": 50,
+                "endNumber": 149,
+                "productPrice": 0.1018
+              }
+            ],
+            "firstSortAccessId": "e3e42cbeca794b379734d72eb85f2f43",
+            "secondSortAccessId": "9001250c3c8d428bbf92232d2998ed62",
+            "canPresaleNumber": 585,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "HTCSEMI-HT8072ARZ/C2937056",
+            "leastPatchNumber": 0,
+            "lossNumber": 0,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 1000,
+            "shopCostPrice": 0.35,
+            "preMinPurchaseNum": 86,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.133,
+            "componentCode": "C2937056",
+            "componentBrandEn": "HTCSEMI",
+            "componentModelEn": "HT8072ARZ",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822085208258629632-C2937056/C2937056-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2201121800_HTCSEMI-HT8072ARZ_C2937056.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8588954743285039104-C2937056.pdf?response-content-disposition=attachment%3B%20filename%3DC2937056.pdf%3B%20filename%2A%3DUTF-8%27%27C2937056.pdf&x-oss-date=20261222T170137Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=5593810267a9b7bcdcd58e38022febc885921fb61aec86981281bc0691dce67d",
+            "dataManualOfficialLink": "",
+            "componentName": "HTCSEMI HT8072ARZ",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822085206891831296-C2937056/C2937056-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822085206891831296-C2937056/C2937056-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822085208258629632-C2937056/C2937056-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822085207759781888-C2937056/C2937056-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822085208997371904-C2937056/C2937056-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822085207528280064-C2937056/C2937056-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822085208141463552-C2937056/C2937056-%E7%99%BD.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822085207797665792-C2937056/C2937056-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822085208996827136-C2937056/C2937056-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOP-8",
+            "describe": "-15\u2103~+125\u2103 1.6mA 10mV/\u2103 13V/us 2 30mA 32nV/\u221aHz@1kHz 3V~36V 3mV 4.5MHz 50nA 700nA 97dB ESD protection SOP-8 Operational Amplifier ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "-15\u2103~+125\u2103"
+              },
+              {
+                "attribute_name_en": "Vos - Input Offset Voltage",
+                "attribute_value_name": "3mV"
+              },
+              {
+                "attribute_name_en": "Input Offset Current(Ios)",
+                "attribute_value_name": "50nA"
+              },
+              {
+                "attribute_name_en": "Output Current",
+                "attribute_value_name": "30mA"
+              },
+              {
+                "attribute_name_en": "Input Offset Voltage Drift(Vos TC)",
+                "attribute_value_name": "10mV/\u2103"
+              },
+              {
+                "attribute_name_en": "Slew Rate",
+                "attribute_value_name": "13V/us"
+              },
+              {
+                "attribute_name_en": "Gain Bandwidth Product",
+                "attribute_value_name": "4.5MHz"
+              },
+              {
+                "attribute_name_en": "Single supply",
+                "attribute_value_name": "3V~36V"
+              },
+              {
+                "attribute_name_en": "Common Mode Rejection Ratio(CMRR)",
+                "attribute_value_name": "97dB"
+              },
+              {
+                "attribute_name_en": "Rail to Rail",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Number of Channels",
+                "attribute_value_name": "2"
+              },
+              {
+                "attribute_name_en": "Input Voltage Noise Density",
+                "attribute_value_name": "32nV/\u221aHz@1kHz"
+              },
+              {
+                "attribute_name_en": "Quiescent Current",
+                "attribute_value_name": "1.6mA"
+              },
+              {
+                "attribute_name_en": "Features",
+                "attribute_value_name": "ESD Protection"
+              },
+              {
+                "attribute_name_en": "Ib - Input Bias Current",
+                "attribute_value_name": "700nA"
+              },
+              {
+                "attribute_name_en": "Dual Supply",
+                "attribute_value_name": "-"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Operational Amplifier",
+            "secondSortName": "Amplifiers/Comparators",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "HT8<span class='lucene_highlight_class'>072</span>ARZ",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 20404327,
+            "componentLibraryType": "expand",
+            "stockCount": 1638,
+            "componentTypeEn": "Operational Amplifier",
+            "erpComponentName": "\u4f4e\u529f\u8017\uff0c\u53cc\u8defJFET\u8fd0\u7b97\u653e\u5927\u5668",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/operational-amplifier_zhhxdz-hx072-s_C19186071.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.0989
+              },
+              {
+                "startNumber": 50,
+                "endNumber": 149,
+                "productPrice": 0.0785
+              },
+              {
+                "startNumber": 150,
+                "endNumber": 499,
+                "productPrice": 0.0684
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.0608
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0547
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": -1,
+                "productPrice": 0.0517
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.0585
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": -1,
+                "productPrice": 0.0498
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.0952
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0527
+              },
+              {
+                "startNumber": 150,
+                "endNumber": 499,
+                "productPrice": 0.0659
+              },
+              {
+                "startNumber": 50,
+                "endNumber": 149,
+                "productPrice": 0.0756
+              }
+            ],
+            "firstSortAccessId": "e3e42cbeca794b379734d72eb85f2f43",
+            "secondSortAccessId": "9001250c3c8d428bbf92232d2998ed62",
+            "canPresaleNumber": 1638,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "ZHHXDZ-HX072S/C19186071",
+            "leastPatchNumber": 0,
+            "lossNumber": 0,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2500,
+            "shopCostPrice": 0.26,
+            "preMinPurchaseNum": 115,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0989,
+            "componentCode": "C19186071",
+            "componentBrandEn": "ZHHXDZ",
+            "componentModelEn": "HX072-S",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822431990091988992-C19186071/C19186071-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2311032119_ZHHXDZ-HX072-S_C19186071.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8603104680377663488-C19186071.pdf?response-content-disposition=attachment%3B%20filename%3DC19186071.pdf%3B%20filename%2A%3DUTF-8%27%27C19186071.pdf&x-oss-date=20261222T170137Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=ca1e9cb9b45c9745cd6fe3c68c907b6a88ed365b3ee8b22142225daceaf4a96c",
+            "dataManualOfficialLink": "",
+            "componentName": "ZHHXDZ HX072-S",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822431988678918144-C19186071/C19186071-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822431988678918144-C19186071/C19186071-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822431990091988992-C19186071/C19186071-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822431988687441920-C19186071/C19186071-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822431990063173632-C19186071/C19186071-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822431988779307008-C19186071/C19186071-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822431989999984640-C19186071/C19186071-%E7%99%BD.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822431988934770688-C19186071/C19186071-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822431990210109440-C19186071/C19186071-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOP-8",
+            "describe": "-16V~-1.5V\u30011.5V~16V 0\u2103~+70\u2103 10mA 150nA 2 3V~32V 3mA 500nA 65dB 7uV/\u2103 9mV Built-in compensation SOP-8 Operational Amplifier ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "0\u2103~+70\u2103"
+              },
+              {
+                "attribute_name_en": "Vos - Input Offset Voltage",
+                "attribute_value_name": "9mV"
+              },
+              {
+                "attribute_name_en": "Input Offset Current(Ios)",
+                "attribute_value_name": "150nA"
+              },
+              {
+                "attribute_name_en": "Output Current",
+                "attribute_value_name": "10mA"
+              },
+              {
+                "attribute_name_en": "Input Offset Voltage Drift(Vos TC)",
+                "attribute_value_name": "7uV/\u2103"
+              },
+              {
+                "attribute_name_en": "Slew Rate",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Gain Bandwidth Product",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Single supply",
+                "attribute_value_name": "3V~32V"
+              },
+              {
+                "attribute_name_en": "Common Mode Rejection Ratio(CMRR)",
+                "attribute_value_name": "65dB"
+              },
+              {
+                "attribute_name_en": "Rail to Rail",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Number of Channels",
+                "attribute_value_name": "2"
+              },
+              {
+                "attribute_name_en": "Input Voltage Noise Density",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Quiescent Current",
+                "attribute_value_name": "3mA"
+              },
+              {
+                "attribute_name_en": "Features",
+                "attribute_value_name": "Built-in compensation"
+              },
+              {
+                "attribute_name_en": "Ib - Input Bias Current",
+                "attribute_value_name": "500nA"
+              },
+              {
+                "attribute_name_en": "Dual Supply",
+                "attribute_value_name": "-16V~-1.5V\u30011.5V~16V"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Operational Amplifier",
+            "secondSortName": "Amplifiers/Comparators",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "HX<span class='lucene_highlight_class'>072</span>-S",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 20521859,
+            "componentLibraryType": "expand",
+            "stockCount": 100,
+            "componentTypeEn": "Operational Amplifier",
+            "erpComponentName": "\u9ad8\u901f J\u2011FET \u53cc\u901a\u9053\u8fd0\u653e\uff0c\u4f4e\u504f\u79fb\u504f\u7f6e\uff0c\u5178\u578b\u9759\u6001\u529f\u8017 1.4mA",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/operational-amplifier_xblw-tl072cdtr-xblw_C19267468.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.1708
+              },
+              {
+                "startNumber": 50,
+                "endNumber": 149,
+                "productPrice": 0.1339
+              },
+              {
+                "startNumber": 150,
+                "endNumber": 499,
+                "productPrice": 0.1181
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.0984
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0896
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": -1,
+                "productPrice": 0.0844
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.0863
+              },
+              {
+                "startNumber": 150,
+                "endNumber": 499,
+                "productPrice": 0.1137
+              },
+              {
+                "startNumber": 50,
+                "endNumber": 149,
+                "productPrice": 0.1289
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.1646
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": -1,
+                "productPrice": 0.0813
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.0948
+              }
+            ],
+            "firstSortAccessId": "e3e42cbeca794b379734d72eb85f2f43",
+            "secondSortAccessId": "9001250c3c8d428bbf92232d2998ed62",
+            "canPresaleNumber": 100,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "XBLW-TL072CDTR_XBLW/C19267468",
+            "leastPatchNumber": 0,
+            "lossNumber": 0,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2500,
+            "shopCostPrice": 0.45,
+            "preMinPurchaseNum": 68,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.1708,
+            "componentCode": "C19267468",
+            "componentBrandEn": "XBLW",
+            "componentModelEn": "TL072CDTR(XBLW)",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822376189915308032-C19267468/C19267468-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2311271010_XBLW-TL072CDTR-XBLW_C19267468.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8602964529437286400-C19267468.pdf?response-content-disposition=attachment%3B%20filename%3DC19267468.pdf%3B%20filename%2A%3DUTF-8%27%27C19267468.pdf&x-oss-date=20261222T170137Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=a690890ed6091d94feba4d4078d81d0a63323cd702f272e057917c0d211865b7",
+            "dataManualOfficialLink": "",
+            "componentName": "XBLW TL072CDTR(XBLW)",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822376188631171072-C19267468/C19267468-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822376188631171072-C19267468/C19267468-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822376189915308032-C19267468/C19267468-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822376188824244224-C19267468/C19267468-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822376190179139584-C19267468/C19267468-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822376189831012352-C19267468/C19267468-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822376191043166208-C19267468/C19267468-%E7%99%BD.jpg",
+                "fileType": 3
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOP-8",
+            "describe": "-18V~18V 0\u2103~+70\u2103 1.4mA 1.5pA 10mV 13V/us 2 2.5nA 3MHz 85dB SOP-8 Operational Amplifier ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "0\u2103~+70\u2103"
+              },
+              {
+                "attribute_name_en": "Vos - Input Offset Voltage",
+                "attribute_value_name": "10mV"
+              },
+              {
+                "attribute_name_en": "Input Offset Current(Ios)",
+                "attribute_value_name": "1.5pA"
+              },
+              {
+                "attribute_name_en": "Output Current",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Input Offset Voltage Drift(Vos TC)",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Slew Rate",
+                "attribute_value_name": "13V/us"
+              },
+              {
+                "attribute_name_en": "Gain Bandwidth Product",
+                "attribute_value_name": "3MHz"
+              },
+              {
+                "attribute_name_en": "Single supply",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Common Mode Rejection Ratio(CMRR)",
+                "attribute_value_name": "85dB"
+              },
+              {
+                "attribute_name_en": "Rail to Rail",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Number of Channels",
+                "attribute_value_name": "2"
+              },
+              {
+                "attribute_name_en": "Input Voltage Noise Density",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Quiescent Current",
+                "attribute_value_name": "1.4mA"
+              },
+              {
+                "attribute_name_en": "Features",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Ib - Input Bias Current",
+                "attribute_value_name": "2.5nA"
+              },
+              {
+                "attribute_name_en": "Dual Supply",
+                "attribute_value_name": "-18V~18V"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Operational Amplifier",
+            "secondSortName": "Amplifiers/Comparators",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>TL072CDT</span>R(XBLW)",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 22168517,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "New Arrivals",
+            "erpComponentName": "TL072CDT",
+            "componentSource": "shop",
+            "lcscGoodsUrl": null,
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 99,
+                "productPrice": 0.0396
+              },
+              {
+                "startNumber": 100,
+                "endNumber": -1,
+                "productPrice": 0.0204
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 99,
+                "productPrice": 0.0382
+              },
+              {
+                "startNumber": 100,
+                "endNumber": -1,
+                "productPrice": 0.0197
+              }
+            ],
+            "firstSortAccessId": "3db4bff6cfd743f6af1575bf175e9774",
+            "secondSortAccessId": "cfa9bf2378174788abc09e74d45d5b30",
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "JLCPCBAssembly-TL072CDT/C9900088267",
+            "leastPatchNumber": 0,
+            "lossNumber": 0,
+            "isBuyComponent": "0",
+            "noBuyReason": "This product is no longer manufactured.",
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 1000,
+            "shopCostPrice": 0.1,
+            "preMinPurchaseNum": 443,
+            "minPurchaseNum": 443,
+            "initialPrice": 0.0204,
+            "componentCode": "C9900088267",
+            "componentBrandEn": "JLCPCB Assembly",
+            "componentModelEn": "TL072CDT",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": null,
+            "dataManualFileAccessId": "",
+            "dataManualFileAccessIdUrl": null,
+            "dataManualOfficialLink": "",
+            "componentName": "JIALICHUANG SMT TL072CDT",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "8-SOIC",
+            "describe": "8-SOIC New Arrivals ROHS",
+            "attributes": null,
+            "rankScore": null,
+            "firstSortName": "New Arrivals",
+            "secondSortName": "Others",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>TL072CDT</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 61115235,
+            "componentLibraryType": "expand",
+            "stockCount": 2480,
+            "componentTypeEn": "FET Input Amplifiers",
+            "erpComponentName": "TL072CDT-TUDI",
+            "componentSource": "shop",
+            "lcscGoodsUrl": null,
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.1497
+              },
+              {
+                "startNumber": 50,
+                "endNumber": 149,
+                "productPrice": 0.1189
+              },
+              {
+                "startNumber": 150,
+                "endNumber": 499,
+                "productPrice": 0.1036
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.092
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 3999,
+                "productPrice": 0.0827
+              },
+              {
+                "startNumber": 4000,
+                "endNumber": -1,
+                "productPrice": 0.0782
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 2500,
+                "endNumber": 3999,
+                "productPrice": 0.0797
+              },
+              {
+                "startNumber": 50,
+                "endNumber": 149,
+                "productPrice": 0.1145
+              },
+              {
+                "startNumber": 150,
+                "endNumber": 499,
+                "productPrice": 0.0998
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.1442
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.0886
+              },
+              {
+                "startNumber": 4000,
+                "endNumber": -1,
+                "productPrice": 0.0753
+              }
+            ],
+            "firstSortAccessId": null,
+            "secondSortAccessId": null,
+            "canPresaleNumber": 2480,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "Tudi-TL072CDTTUDI/C56622613",
+            "leastPatchNumber": 2,
+            "lossNumber": 0,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 4000,
+            "shopCostPrice": 0.39375,
+            "preMinPurchaseNum": 76,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.1497,
+            "componentCode": "C56622613",
+            "componentBrandEn": "Tudi",
+            "componentModelEn": "TL072CDT-TUDI",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822730286987591680-C56622613-front.jpg",
+            "dataManualUrl": null,
+            "dataManualFileAccessId": "",
+            "dataManualFileAccessIdUrl": null,
+            "dataManualOfficialLink": "",
+            "componentName": "Tudi TL072CDT-TUDI",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822730285800738816-C56622613-front.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822730285800738816-C56622613-front.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822730286987591680-C56622613-front.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822730285863927808-C56622613-back.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822730287046856704-C56622613-back.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822730285724565504-C56622613-white.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822730286085275648-C56622613-white.jpg",
+                "fileType": 3
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOP-8",
+            "describe": "SOP-8 FET Input Amplifiers ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "0\u2103~+70\u2103"
+              },
+              {
+                "attribute_name_en": "Vos - Input Offset Voltage",
+                "attribute_value_name": "3mV"
+              },
+              {
+                "attribute_name_en": "Input Offset Current(Ios)",
+                "attribute_value_name": "5pA"
+              },
+              {
+                "attribute_name_en": "Output Current",
+                "attribute_value_name": "40mA"
+              },
+              {
+                "attribute_name_en": "Input Offset Voltage Drift(Vos TC)",
+                "attribute_value_name": "10uV/\u2103"
+              },
+              {
+                "attribute_name_en": "Single Supply",
+                "attribute_value_name": "6V~36V"
+              },
+              {
+                "attribute_name_en": "Slew Rate",
+                "attribute_value_name": "16V/us"
+              },
+              {
+                "attribute_name_en": "Gain Bandwidth Product",
+                "attribute_value_name": "4MHz"
+              },
+              {
+                "attribute_name_en": "Quiescent Current(Iq)",
+                "attribute_value_name": "1.4mA"
+              },
+              {
+                "attribute_name_en": "Common Mode Rejection Ratio(CMRR)",
+                "attribute_value_name": "86dB"
+              },
+              {
+                "attribute_name_en": "Number of Channels",
+                "attribute_value_name": "2"
+              },
+              {
+                "attribute_name_en": "Noise density(eN)",
+                "attribute_value_name": "15nV/\u221aHz@1kHz"
+              },
+              {
+                "attribute_name_en": "Features",
+                "attribute_value_name": "Short-Circuit  Protection\u3001Built-in compensation\u3001\u95e9\u9501\u514d\u75ab"
+              },
+              {
+                "attribute_name_en": "Ib - Input Bias Current",
+                "attribute_value_name": "20pA"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "FET Input Amplifiers",
+            "secondSortName": "Amplifiers/Comparators",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>TL072CDT</span>-TUDI",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          }
+        ],
+        "pageNum": 1,
+        "pageSize": 25,
+        "size": 0,
+        "startRow": 0,
+        "endRow": 0,
+        "pages": 1,
+        "prePage": 0,
+        "nextPage": 0,
+        "isFirstPage": false,
+        "isLastPage": false,
+        "hasPreviousPage": false,
+        "hasNextPage": false,
+        "navigatePages": 0,
+        "navigatepageNums": null,
+        "navigateFirstPage": 0,
+        "navigateLastPage": 0
+      },
+      "sortAndCountVoList": null,
+      "presaleTypeList": [],
+      "brandList": [],
+      "basePart": null,
+      "preferredPart": null,
+      "economicPart": null,
+      "standardPart": null,
+      "dataSheetPart": null,
+      "photo": null,
+      "queryString": "TL072CDT"
+    },
+    "message": null
+  }
+}

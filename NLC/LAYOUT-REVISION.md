@@ -1,6 +1,6 @@
 # Layout correction — 2026-12-21
 
-This report describes the layout-only change in `c7a487a` against `a10bcb3`. It did **not** correct the Valmorification transistor error subsequently identified by Claude. See [REVIEW-FOLLOWUP.md](REVIEW-FOLLOWUP.md) for that correction and the later power/legend changes. The boards have been rerouted since, so the distances and route lengths below describe `c7a487a`; see [current values](#current-values) for those that changed. Current hashes and exports are recorded by the latest validation reports.
+This report describes the layout-only change in `c7a487a` against `a10bcb3`. It did **not** correct the Valmorification transistor error subsequently identified by Claude. See [REVIEW-FOLLOWUP.md](REVIEW-FOLLOWUP.md) for that correction and the later power/legend changes. The boards have been rerouted since, so the distances and route lengths below describe `c7a487a`; see [the subsequent 2026-12-21 snapshot](#2026-12-21-snapshot) for those that changed. Current hashes and exports are recorded by the latest validation reports.
 
 All seven electronics layouts have been revised and rerouted. The 75 IC rail-to-ground 100n capacitors now connect directly beside their assigned supply pads, with short ground tracks to nearby vias. Choral Generator's regulator input/output capacitors also moved beside U90. Triple Sloth's nine summing nets and Choral's timing/clock nets were routed before the general signals and locked during autorouting.
 
@@ -52,11 +52,11 @@ All nine SUM1/SUM2/SUM3 nets use the rear copper with zero vias and retain the o
 
 The CMOS drivers, 22R output resistors and BBD loads are grouped. All fifteen individual driver-to-resistor nets stay on one side without vias; their total lengths range from 2.6 to 9.8 mm. Timing and tank nodes also have no vias. CH1_TANK is a documented compromise: 15.951 → 17.483 mm while bringing the shared package and its bypassing into the revised arrangement. CH2_TANK and CH3_TANK shorten to 8.970 and 6.865 mm. These local returns and shorter routes do not establish clock/audio isolation; crosstalk, ringing and the added 22R values remain bench questions.
 
-## Current values
+## 2026-12-21 snapshot
 
-Measured on the delivered boards from each `validation/design-review/<module>/native-audit.json`, and for U90 from `choral-generator/validation/layout-checks.json`. Values not listed here are unchanged from the tables above.
+Historical values before the pot/socket revision, measured from each `validation/design-review/<module>/native-audit.json`, and for U90 from `choral-generator/validation/layout-checks.json`. For current board hashes and measurements, see [manufacturing readiness and corrected factory files](MANUFACTURING-READINESS-2026-12-22.md).
 
-| Measurement | `c7a487a` | Delivered |
+| Measurement | `c7a487a` | 2026-12-21 |
 |---|---:|---:|
 | Let's Splosh, worst bypass distance | 2.301 mm | 2.319 mm |
 | Choral Generator, worst bypass distance | 3.183 mm | 3.087 mm |

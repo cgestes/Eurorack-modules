@@ -1,0 +1,79 @@
+{
+  "board_sha256": "31c36d29d0f8da376e29731a1b35685c5e281c363f277c175a7ceb2db97e00ed",
+  "checks": {
+    "netlist": {
+      "returncode": 0,
+      "command": [
+        "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+        "sch",
+        "export",
+        "netlist",
+        "--format",
+        "kicadxml",
+        "-o",
+        "/tmp/nlc-production-review-20261222-fff91e2/NLC/hypster/electronics/hypster.net",
+        "/tmp/nlc-production-review-20261222-fff91e2/NLC/hypster/electronics/hypster.kicad_sch"
+      ]
+    },
+    "erc": {
+      "returncode": 0,
+      "command": [
+        "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+        "sch",
+        "erc",
+        "--severity-all",
+        "--exit-code-violations",
+        "--format",
+        "json",
+        "-o",
+        "/tmp/nlc-production-review-20261222-fff91e2/review-results/hypster/erc.json",
+        "/tmp/nlc-production-review-20261222-fff91e2/NLC/hypster/electronics/hypster.kicad_sch"
+      ],
+      "counts": {
+        "violations": 0
+      }
+    },
+    "pcb-drc": {
+      "returncode": 0,
+      "command": [
+        "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+        "pcb",
+        "drc",
+        "--severity-all",
+        "--schematic-parity",
+        "--exit-code-violations",
+        "--format",
+        "json",
+        "-o",
+        "/tmp/nlc-production-review-20261222-fff91e2/review-results/hypster/pcb-drc.json",
+        "/tmp/nlc-production-review-20261222-fff91e2/NLC/hypster/electronics/hypster.kicad_pcb"
+      ],
+      "counts": {
+        "violations": 0,
+        "unconnected_items": 0,
+        "schematic_parity": 0
+      }
+    },
+    "panel-drc": {
+      "returncode": 0,
+      "command": [
+        "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+        "pcb",
+        "drc",
+        "--severity-all",
+        "--exit-code-violations",
+        "--format",
+        "json",
+        "-o",
+        "/tmp/nlc-production-review-20261222-fff91e2/review-results/hypster/panel-drc.json",
+        "/tmp/nlc-production-review-20261222-fff91e2/NLC/hypster/panel/hypster-panel.kicad_pcb"
+      ],
+      "counts": {
+        "violations": 0,
+        "unconnected_items": 0,
+        "schematic_parity": 0
+      }
+    }
+  },
+  "checked_in_netlist_matches_fresh": true
+}

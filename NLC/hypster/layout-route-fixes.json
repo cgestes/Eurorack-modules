@@ -1,18 +1,17 @@
 {
-  "ses_sha256": "c38d9f435db89fb31d23946af92c7c469778d32ce638c057d0f57f6ebd92e500",
-  "reason": "Clear U4 pin 4 (+12V) by the 0.20 mm rule after the general route.",
+  "ses_sha256": "55ef654716bb895e23e68470323b972ddbc0238466f2ad4727538cc86d5cbc36",
+  "reason": "Move the short router corner away from the adjacent IC pin; retain the 0.20 mm clearance rule. Recheck native DRC.",
   "vertices": [
     {
-      "net": "Y_NLP",
+      "net": "X_RP",
       "from_mm": [
-        87.1712,
-        125.8358
+        77.8637,
+        125.8188
       ],
       "to_mm": [
-        87.2018,
-        125.8616
+        77.9437,
+        125.7988
       ]
     }
-  ],
-  "track_widths": []
+  ]
 }

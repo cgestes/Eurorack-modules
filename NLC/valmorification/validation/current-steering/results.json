@@ -1,5 +1,5 @@
 {
-  "native_netlist_sha256": "4808887d4204deb40b958c72f7afdef4f792d4b6b8e6cd08887b84d632c56162",
+  "native_netlist_sha256": "67a0d4fc2453d1a7cef252c87ad488469e453eae663e17947e7a244e5ecaaca9",
   "method": "DC half-cycles: servo held at +/-8 V through 10k; summing node held at 0 V; one control base raised by 20 mV.",
   "models": "Generic complementary BJT models: IS=1e-14 A, BF=200, VAF=100 V. Not manufacturer models.",
   "limitations": "Control-current direction only; no full oscillator, op-amp, leakage, noise, timing or hardware qualification.",

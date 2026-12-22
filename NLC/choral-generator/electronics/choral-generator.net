@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/Users/cgestes/src/eurozic/Eurorack-modules/choral-generator/electronics/choral-generator.kicad_sch</source>
-    <date>2026-12-21T12:25:32</date>
+    <source>/Users/cgestes/src/eurozic/Eurorack-modules/NLC/choral-generator/electronics/choral-generator.kicad_sch</source>
+    <date>2026-12-22T17:50:47</date>
     <tool>Eeschema 10.0.5</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -1793,9 +1793,9 @@
     </comp>
     <comp ref="U15">
       <value>V3207D</value>
-      <footprint>Package_DIP:DIP-8_W7.62mm</footprint>
+      <footprint>Package_DIP:DIP-8_W7.62mm_Socket</footprint>
       <fields>
-        <field name="Footprint">Package_DIP:DIP-8_W7.62mm</field>
+        <field name="Footprint">Package_DIP:DIP-8_W7.62mm_Socket</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -3621,9 +3621,9 @@
     </comp>
     <comp ref="U25">
       <value>V3207D</value>
-      <footprint>Package_DIP:DIP-8_W7.62mm</footprint>
+      <footprint>Package_DIP:DIP-8_W7.62mm_Socket</footprint>
       <fields>
-        <field name="Footprint">Package_DIP:DIP-8_W7.62mm</field>
+        <field name="Footprint">Package_DIP:DIP-8_W7.62mm_Socket</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -5411,9 +5411,9 @@
     </comp>
     <comp ref="U35">
       <value>V3207D</value>
-      <footprint>Package_DIP:DIP-8_W7.62mm</footprint>
+      <footprint>Package_DIP:DIP-8_W7.62mm_Socket</footprint>
       <fields>
-        <field name="Footprint">Package_DIP:DIP-8_W7.62mm</field>
+        <field name="Footprint">Package_DIP:DIP-8_W7.62mm_Socket</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -7120,7 +7120,7 @@
     </library>
   </libraries>
   <nets>
-    <net code="1" name="+5V" class="Default">
+    <net code="1" name="+5V" class="Power">
       <node ref="C105" pin="1" pintype="passive"/>
       <node ref="C106" pin="1" pintype="passive"/>
       <node ref="C205" pin="1" pintype="passive"/>
@@ -7146,7 +7146,7 @@
       <node ref="U35" pin="5" pinfunction="VDD_5" pintype="power_in"/>
       <node ref="U90" pin="1" pinfunction="OUT_1" pintype="power_out"/>
     </net>
-    <net code="2" name="+12V" class="Default">
+    <net code="2" name="+12V" class="Power">
       <node ref="C401" pin="1" pintype="passive"/>
       <node ref="C901" pin="1" pintype="passive"/>
       <node ref="C911" pin="1" pintype="passive"/>
@@ -7186,7 +7186,7 @@
       <node ref="U72" pin="8" pinfunction="V+_8" pintype="power_in"/>
       <node ref="U90" pin="8" pinfunction="IN_8" pintype="power_in"/>
     </net>
-    <net code="3" name="-12V" class="Default">
+    <net code="3" name="-12V" class="Power">
       <node ref="C902" pin="1" pintype="passive"/>
       <node ref="C912" pin="1" pintype="passive"/>
       <node ref="C914" pin="1" pintype="passive"/>
@@ -8115,12 +8115,12 @@
       <node ref="R404" pin="2" pintype="passive"/>
       <node ref="U72" pin="6" pinfunction="-_6" pintype="input"/>
     </net>
-    <net code="158" name="RAW_N" class="Default">
+    <net code="158" name="RAW_N" class="Power">
       <node ref="D902" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="J1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
     </net>
-    <net code="159" name="RAW_P" class="Default">
+    <net code="159" name="RAW_P" class="Power">
       <node ref="D901" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="J1" pin="10" pinfunction="Pin_10_10" pintype="passive"/>
       <node ref="J1" pin="9" pinfunction="Pin_9_9" pintype="passive"/>

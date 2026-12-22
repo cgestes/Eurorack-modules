@@ -1,0 +1,19 @@
+{
+  "source_build_bom_sha256": "bf82b09e81bca3638915f2d70f77c6bd3d2af7532fe1e0fea4eca10628e811f5",
+  "live_source_observed_identical_on": "2026-12-22",
+  "source_url": "https://static1.squarespace.com/static/5e6e99e8bd2f8a6de8454feb/t/601a48660e93e75d43ee255b/1612335210165/Choral+Generator+Build+and+BOM.pdf",
+  "method": "Manual upstream schematic/build-guide comparison and targeted native checks; upstream has no machine-readable CAD/netlist for equivalence.",
+  "intentional_changes_documented_in": "circuit-review.md",
+  "native_netlist_sha256": "be9b89de02a70ebf39b49095af20162f1c6e57dc5f46a0627d1622d33acd90dd",
+  "source_corrections": [
+    "15k feedback / 82k bias per Paul A. correction",
+    "Three regen switches from drawing/panel, despite four in source BOM"
+  ],
+  "layout_changes": [
+    "9.6 mm Alpha bracket centres",
+    "Rear DIP-8 socket courtyards for ASSMANN A 08-LC-TT",
+    "Separate channel trimmer bands and power-cable exit exclusion",
+    "Hash-bound CH3 clock layer crossing"
+  ],
+  "analogue_function_verified_on_bench": false
+}

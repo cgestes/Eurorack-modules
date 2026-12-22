@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/Users/cgestes/src/eurozic/Eurorack-modules/razors/electronics/razors.kicad_sch</source>
-    <date>2026-12-21T12:31:22</date>
+    <source>/Users/cgestes/src/eurozic/Eurorack-modules/NLC/razors/electronics/razors.kicad_sch</source>
+    <date>2026-12-22T17:49:38</date>
     <tool>Eeschema 10.0.5</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -633,11 +633,12 @@
     </comp>
     <comp ref="U1">
       <value>TL074</value>
-      <footprint>Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</footprint>
+      <footprint>Package_SO:TSSOP-14_4.4x5mm_P0.65mm</footprint>
+      <description>TI TL074CPWR, TSSOP-14 PW. Same pin map; do not fit a SOIC or substitute TL074H.</description>
       <fields>
-        <field name="Footprint">Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</field>
+        <field name="Footprint">Package_SO:TSSOP-14_4.4x5mm_P0.65mm</field>
         <field name="Datasheet"/>
-        <field name="Description"/>
+        <field name="Description">TI TL074CPWR, TSSOP-14 PW. Same pin map; do not fit a SOIC or substitute TL074H.</field>
       </fields>
       <libsource lib="Amplifier_Operational" part="TL074" description="Quad Low-Noise JFET-Input Operational Amplifiers, DIP-14/SOIC-14"/>
       <property name="Sheetname" value="Razor 1 1"/>
@@ -1774,7 +1775,7 @@
     </library>
   </libraries>
   <nets>
-    <net code="1" name="+12V" class="Default">
+    <net code="1" name="+12V" class="Power">
       <node ref="C901" pin="1" pintype="passive"/>
       <node ref="C911" pin="1" pintype="passive"/>
       <node ref="C913" pin="1" pintype="passive"/>
@@ -1784,7 +1785,7 @@
       <node ref="U1" pin="4" pinfunction="V+_4" pintype="power_in"/>
       <node ref="U2" pin="8" pinfunction="V+_8" pintype="power_in"/>
     </net>
-    <net code="2" name="-12V" class="Default">
+    <net code="2" name="-12V" class="Power">
       <node ref="C902" pin="1" pintype="passive"/>
       <node ref="C912" pin="1" pintype="passive"/>
       <node ref="C914" pin="1" pintype="passive"/>
@@ -1830,12 +1831,12 @@
       <node ref="J20" pin="TN" pintype="passive"/>
       <node ref="R301" pin="2" pintype="passive"/>
     </net>
-    <net code="6" name="RAW_N" class="Default">
+    <net code="6" name="RAW_N" class="Power">
       <node ref="D902" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="J1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
     </net>
-    <net code="7" name="RAW_P" class="Default">
+    <net code="7" name="RAW_P" class="Power">
       <node ref="D901" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="J1" pin="10" pinfunction="Pin_10_10" pintype="passive"/>
       <node ref="J1" pin="9" pinfunction="Pin_9_9" pintype="passive"/>

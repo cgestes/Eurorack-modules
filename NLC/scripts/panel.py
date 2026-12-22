@@ -90,7 +90,11 @@ def artwork(d):
             half=.10 if d['slug']=='divide-and-conquer' else .13
             gold+=region(Point(x,y).buffer(r+half).difference(Point(x,y).buffer(r-half)))
     if d['slug']=='triple-sloth':
-        for x,t in ((8,'A'),(20.15,'I'),(32.3,'T')):gold+=lettering(t,x,49.2,2,1.3) # Clear of the CV nut above and the LED ring below.
+        for x,t in ((8,'A'),(20.15,'INERTIA'),(32.3,'T')):gold+=lettering(t,x,49.2,1.8 if len(t)>1 else 2,7.8 if len(t)>1 else 1.3)
+    if d['slug']=='beat-freqs':
+        for bank in range(4):
+            for label,x,y in [('1',24.0,24),('2',14.0,29.5),('3',26.3,29.5),('4',16.3,35)]:
+                white+=lettering(label,x,y+22*bank+.65,1.6,1.05,gap=.18)
     if d['slug']=='choral-generator':
         for i,y in enumerate((88,100,112),1):gold+=lettering(str(i),4.5,y+1.1,3.2,2.4)
         for i,y in enumerate((24,44,64),1):gold+=lettering(str(i),4.5,y+1.1,3.2,2.4)

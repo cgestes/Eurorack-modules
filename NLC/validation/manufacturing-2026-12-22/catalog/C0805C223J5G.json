@@ -1,0 +1,1426 @@
+{
+  "query": "C0805C223J5G",
+  "observed_at_utc": "2026-12-22T17:04:46.954090+00:00",
+  "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
+  "response": {
+    "code": 200,
+    "data": {
+      "componentPageInfo": {
+        "total": 9,
+        "list": [
+          {
+            "componentId": 20844825,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "erpComponentName": "22nF \u00b15% 50V",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_kemet-c0805c223j5gec_C19557212.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.1879
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 0.1879
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 199,
+                "productPrice": 0.1879
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.0749
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.0725
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.0712
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.0686
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.0722
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 0.181
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 199,
+                "productPrice": 0.181
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.181
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.0698
+              }
+            ],
+            "firstSortAccessId": "1a513feddccb44f5bf49e1f5b9e5ffdb",
+            "secondSortAccessId": "7e74f1d772c74e3d99bc4868d21962f2",
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "KEMET-C0805C223J5GEC/C19557212",
+            "leastPatchNumber": 5,
+            "lossNumber": 0,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 10000,
+            "shopCostPrice": 0.0,
+            "preMinPurchaseNum": 49,
+            "minPurchaseNum": 49,
+            "initialPrice": 0.1879,
+            "componentCode": "C19557212",
+            "componentBrandEn": "KEMET",
+            "componentModelEn": "C0805C223J5GEC",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": "",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8600743785823821824-C19557212.pdf?response-content-disposition=attachment%3B%20filename%3DC19557212.pdf%3B%20filename%2A%3DUTF-8%27%27C19557212.pdf&x-oss-date=20261222T170446Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=2262394998022d15f725ff807445319e66d871547783a144c5a8b54c9501cc54",
+            "dataManualOfficialLink": "",
+            "componentName": "KEMET C0805C223J5GEC",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "0805",
+            "describe": "22nF 50V C0G\u3001NP0 \u00b15% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage Rating",
+                "attribute_value_name": "50V"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "\u00b15%"
+              },
+              {
+                "attribute_name_en": "Capacitance",
+                "attribute_value_name": "22nF"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "C0G\u3001NP0"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "secondSortName": "Capacitors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>C0805C223J5G</span>EC",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 2259771,
+            "componentLibraryType": "expand",
+            "stockCount": 1,
+            "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "erpComponentName": "22nF \u00b15% 50V",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_kemet-c0805c223j5gactu_C2167719.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.2345
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 29,
+                "productPrice": 0.2296
+              },
+              {
+                "startNumber": 30,
+                "endNumber": 99,
+                "productPrice": 0.2247
+              },
+              {
+                "startNumber": 100,
+                "endNumber": 101,
+                "productPrice": 0.2214
+              },
+              {
+                "startNumber": 102,
+                "endNumber": 103,
+                "productPrice": 0.2214
+              },
+              {
+                "startNumber": 104,
+                "endNumber": -1,
+                "productPrice": 0.2214
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 102,
+                "endNumber": 103,
+                "productPrice": 0.2133
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 29,
+                "productPrice": 0.2212
+              },
+              {
+                "startNumber": 100,
+                "endNumber": 101,
+                "productPrice": 0.2133
+              },
+              {
+                "startNumber": 30,
+                "endNumber": 99,
+                "productPrice": 0.2165
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.2259
+              },
+              {
+                "startNumber": 104,
+                "endNumber": -1,
+                "productPrice": 0.2133
+              }
+            ],
+            "firstSortAccessId": "1a513feddccb44f5bf49e1f5b9e5ffdb",
+            "secondSortAccessId": "7e74f1d772c74e3d99bc4868d21962f2",
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": "",
+            "urlSuffix": "KEMET-C0805C223J5GACTU/C2167719",
+            "leastPatchNumber": 5,
+            "lossNumber": 0,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": "",
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2500,
+            "shopCostPrice": 1.2386,
+            "preMinPurchaseNum": 41,
+            "minPurchaseNum": 41,
+            "initialPrice": 0.2247,
+            "componentCode": "C2167719",
+            "componentBrandEn": "KEMET",
+            "componentModelEn": "C0805C223J5GACTU",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822503023784615936-C2167719-front.jpg",
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_KEMET-C0805C223J5GACTU_C2167719.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8589945593809707008-C2167719.pdf?response-content-disposition=attachment%3B%20filename%3DC2167719.pdf%3B%20filename%2A%3DUTF-8%27%27C2167719.pdf&x-oss-date=20261222T170446Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=cd409ec66e0d7e975608d0c87a1b9d8156cadbcaf0c002b62ed3cd897811ad47",
+            "dataManualOfficialLink": "",
+            "componentName": "KEMET C0805C223J5GACTU",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822503022639435776-C2167719-front.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822503022639435776-C2167719-front.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822503023784615936-C2167719-front.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822503023134228480-C2167719-back.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822503024330149888-C2167719-back.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822503023478706176-C2167719-white.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822503024707227648-C2167719-white.jpg",
+                "fileType": 3
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "0805",
+            "describe": "22nF 50V C0G \u00b15% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage Rating",
+                "attribute_value_name": "50V"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "\u00b15%"
+              },
+              {
+                "attribute_name_en": "Capacitance",
+                "attribute_value_name": "22nF"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "C0G"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "secondSortName": "Capacitors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>C0805C223J5G</span>ACTU",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 3575883,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "erpComponentName": "22nF 50V",
+            "componentSource": "shop",
+            "lcscGoodsUrl": null,
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.1016
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 0.1016
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 199,
+                "productPrice": 0.1016
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.0394
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.038
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.0373
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.038
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.036
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 0.0979
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 199,
+                "productPrice": 0.0979
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.0979
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.0366
+              }
+            ],
+            "firstSortAccessId": "3db4bff6cfd743f6af1575bf175e9774",
+            "secondSortAccessId": "cfa9bf2378174788abc09e74d45d5b30",
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "KEMET-C0805C223J5GECTU/C3033251",
+            "leastPatchNumber": 5,
+            "lossNumber": 4,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 3000,
+            "shopCostPrice": 0.1,
+            "preMinPurchaseNum": 89,
+            "minPurchaseNum": 89,
+            "initialPrice": 0.1016,
+            "componentCode": "C3033251",
+            "componentBrandEn": "KEMET",
+            "componentModelEn": "C0805C223J5GECTU",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": null,
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8589041742661869568-C3033251.pdf?response-content-disposition=attachment%3B%20filename%3DC3033251.pdf%3B%20filename%2A%3DUTF-8%27%27C3033251.pdf&x-oss-date=20261222T170446Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=6a2f8b72d3537da2f498e709f29c89d7cd8346d73153e55aedc8ae6f1d41f4a6",
+            "dataManualOfficialLink": "",
+            "componentName": "KEMET C0805C223J5GECTU",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "0805",
+            "describe": "22nF 50V C0G 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage Rating",
+                "attribute_value_name": "50V"
+              },
+              {
+                "attribute_name_en": "Capacitance",
+                "attribute_value_name": "22nF"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "C0G"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "secondSortName": "Capacitors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>C0805C223J5G</span>ECTU",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 2270847,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "erpComponentName": "22nF \u00b15% 50V",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_kemet-c0805c223j5gacauto_C2178780.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.3468
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 29,
+                "productPrice": 0.3386
+              },
+              {
+                "startNumber": 30,
+                "endNumber": 99,
+                "productPrice": 0.3338
+              },
+              {
+                "startNumber": 100,
+                "endNumber": 101,
+                "productPrice": 0.3289
+              },
+              {
+                "startNumber": 102,
+                "endNumber": 103,
+                "productPrice": 0.3289
+              },
+              {
+                "startNumber": 104,
+                "endNumber": -1,
+                "productPrice": 0.3289
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 102,
+                "endNumber": 103,
+                "productPrice": 0.3168
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 29,
+                "productPrice": 0.3262
+              },
+              {
+                "startNumber": 100,
+                "endNumber": 101,
+                "productPrice": 0.3168
+              },
+              {
+                "startNumber": 30,
+                "endNumber": 99,
+                "productPrice": 0.3215
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.3341
+              },
+              {
+                "startNumber": 104,
+                "endNumber": -1,
+                "productPrice": 0.3168
+              }
+            ],
+            "firstSortAccessId": "1a513feddccb44f5bf49e1f5b9e5ffdb",
+            "secondSortAccessId": "7e74f1d772c74e3d99bc4868d21962f2",
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": "",
+            "urlSuffix": "KEMET-C0805C223J5GACAUTO/C2178780",
+            "leastPatchNumber": 5,
+            "lossNumber": 0,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": "",
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2500,
+            "shopCostPrice": 1.5565,
+            "preMinPurchaseNum": 27,
+            "minPurchaseNum": 27,
+            "initialPrice": 0.3386,
+            "componentCode": "C2178780",
+            "componentBrandEn": "KEMET",
+            "componentModelEn": "C0805C223J5GACAUTO",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822127279337472000-C2178780/C2178780-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_KEMET-C0805C223J5GACAUTO_C2178780.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8589927714502176768-C2178780.pdf?response-content-disposition=attachment%3B%20filename%3DC2178780.pdf%3B%20filename%2A%3DUTF-8%27%27C2178780.pdf&x-oss-date=20261222T170446Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=f82df5c1756c3094ac51d9be2405ee274b6d9835c1a7a8c3914fdef52b06cac0",
+            "dataManualOfficialLink": "",
+            "componentName": "KEMET C0805C223J5GACAUTO",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822127278310408192-C2178780/C2178780-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822127278310408192-C2178780/C2178780-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822127279337472000-C2178780/C2178780-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822127278369673216-C2178780/C2178780-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822127279720103936-C2178780/C2178780-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822127278263730176-C2178780/C2178780-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822127278902214657-C2178780/C2178780-%E7%99%BD.jpg",
+                "fileType": 3
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "0805",
+            "describe": "22nF 50V C0G \u00b15% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage Rating",
+                "attribute_value_name": "50V"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "\u00b15%"
+              },
+              {
+                "attribute_name_en": "Capacitance",
+                "attribute_value_name": "22nF"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "C0G"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "secondSortName": "Capacitors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>C0805C223J5G</span>ACAUTO",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 2292373,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "erpComponentName": "22nF \u00b15% 50V",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_kemet-c0805c223j5gec7800_C2200302.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.0753
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 0.0753
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 199,
+                "productPrice": 0.0753
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.0292
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.0282
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.0276
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.0266
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.0281
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 0.0725
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 199,
+                "productPrice": 0.0725
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.0725
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.0272
+              }
+            ],
+            "firstSortAccessId": "1a513feddccb44f5bf49e1f5b9e5ffdb",
+            "secondSortAccessId": "7e74f1d772c74e3d99bc4868d21962f2",
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": "",
+            "urlSuffix": "KEMET-C0805C223J5GEC7800/C2200302",
+            "leastPatchNumber": 5,
+            "lossNumber": 4,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": "",
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2500,
+            "shopCostPrice": 0.0,
+            "preMinPurchaseNum": 120,
+            "minPurchaseNum": 120,
+            "initialPrice": 0.0753,
+            "componentCode": "C2200302",
+            "componentBrandEn": "KEMET",
+            "componentModelEn": "C0805C223J5GEC7800",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_KEMET-C0805C223J5GEC7800_C2200302.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8589916608928903168-C2200302.pdf?response-content-disposition=attachment%3B%20filename%3DC2200302.pdf%3B%20filename%2A%3DUTF-8%27%27C2200302.pdf&x-oss-date=20261222T170446Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=bb54a4d9972b190f134e21dfafce15190413134e25fa9b44d9b94207a93028b0",
+            "dataManualOfficialLink": "",
+            "componentName": "KEMET C0805C223J5GEC7800",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "0805",
+            "describe": "22nF 50V C0G \u00b15% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage Rating",
+                "attribute_value_name": "50V"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "\u00b15%"
+              },
+              {
+                "attribute_name_en": "Capacitance",
+                "attribute_value_name": "22nF"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "C0G"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "secondSortName": "Capacitors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>C0805C223J5G</span>EC7800",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 2302606,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "erpComponentName": "22nF \u00b15% 50V",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_kemet-c0805c223j5gecauto_C2210533.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.035
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 0.035
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 199,
+                "productPrice": 0.035
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.0136
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.0131
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.0129
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.0124
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.0131
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 0.0338
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 199,
+                "productPrice": 0.0338
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.0338
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.0126
+              }
+            ],
+            "firstSortAccessId": "1a513feddccb44f5bf49e1f5b9e5ffdb",
+            "secondSortAccessId": "7e74f1d772c74e3d99bc4868d21962f2",
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": "",
+            "urlSuffix": "KEMET-C0805C223J5GECAUTO/C2210533",
+            "leastPatchNumber": 5,
+            "lossNumber": 4,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": "",
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2500,
+            "shopCostPrice": 0.0,
+            "preMinPurchaseNum": 689,
+            "minPurchaseNum": 689,
+            "initialPrice": 0.0131,
+            "componentCode": "C2210533",
+            "componentBrandEn": "KEMET",
+            "componentModelEn": "C0805C223J5GECAUTO",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_KEMET-C0805C223J5GECAUTO_C2210533.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8589949892853460992-C2210533.pdf?response-content-disposition=attachment%3B%20filename%3DC2210533.pdf%3B%20filename%2A%3DUTF-8%27%27C2210533.pdf&x-oss-date=20261222T170446Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=d54b5b5e5040a1c9c24f57ead132f9ec11ddd3149f920df521ffa8f773f6e220",
+            "dataManualOfficialLink": "",
+            "componentName": "KEMET C0805C223J5GECAUTO",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "0805",
+            "describe": "22nF 50V C0G \u00b15% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage Rating",
+                "attribute_value_name": "50V"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "\u00b15%"
+              },
+              {
+                "attribute_name_en": "Capacitance",
+                "attribute_value_name": "22nF"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "C0G"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "secondSortName": "Capacitors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>C0805C223J5G</span>ECAUTO",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 4450748,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "erpComponentName": "22nF \u00b15% 50V",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_kemet-c0805c223j5gec7210_C3882220.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.0883
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 0.0883
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 199,
+                "productPrice": 0.0883
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.0342
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.0329
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.0324
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.0313
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.033
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 0.085
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 199,
+                "productPrice": 0.085
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.085
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.0317
+              }
+            ],
+            "firstSortAccessId": "1a513feddccb44f5bf49e1f5b9e5ffdb",
+            "secondSortAccessId": "7e74f1d772c74e3d99bc4868d21962f2",
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "KEMET-C0805C223J5GEC7210/C3882220",
+            "leastPatchNumber": 5,
+            "lossNumber": 2,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 10000,
+            "shopCostPrice": 0.0,
+            "preMinPurchaseNum": 103,
+            "minPurchaseNum": 103,
+            "initialPrice": 0.0883,
+            "componentCode": "C3882220",
+            "componentBrandEn": "KEMET",
+            "componentModelEn": "C0805C223J5GEC7210",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2401181545_KEMET-C0805C223J5GEC7210_C3882220.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8590400653232275456-C3882220.pdf?response-content-disposition=attachment%3B%20filename%3DC3882220.pdf%3B%20filename%2A%3DUTF-8%27%27C3882220.pdf&x-oss-date=20261222T170446Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=2289590dc278a525b9e045c574d013e94efd8f345a9687a4387d80bd138c9cb1",
+            "dataManualOfficialLink": "",
+            "componentName": "KEMET C0805C223J5GEC7210",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "0805",
+            "describe": "22nF 50V C0G \u00b15% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage Rating",
+                "attribute_value_name": "50V"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "\u00b15%"
+              },
+              {
+                "attribute_name_en": "Capacitance",
+                "attribute_value_name": "22nF"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "C0G"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "secondSortName": "Capacitors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>C0805C223J5G</span>EC7210",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 4455894,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "erpComponentName": "22nF \u00b15% 50V",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_kemet-c0805c223j5gac7800_C3887366.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.2099
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 0.2099
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 199,
+                "productPrice": 0.2099
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.0813
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.0784
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.077
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.0742
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.0783
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 0.2022
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 199,
+                "productPrice": 0.2022
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.2022
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.0755
+              }
+            ],
+            "firstSortAccessId": "1a513feddccb44f5bf49e1f5b9e5ffdb",
+            "secondSortAccessId": "7e74f1d772c74e3d99bc4868d21962f2",
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "KEMET-C0805C223J5GAC7800/C3887366",
+            "leastPatchNumber": 5,
+            "lossNumber": 0,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2500,
+            "shopCostPrice": 0.0,
+            "preMinPurchaseNum": 43,
+            "minPurchaseNum": 43,
+            "initialPrice": 0.2099,
+            "componentCode": "C3887366",
+            "componentBrandEn": "KEMET",
+            "componentModelEn": "C0805C223J5GAC7800",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2401181602_KEMET-C0805C223J5GAC7800_C3887366.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8590308624708247552-C3887366.pdf?response-content-disposition=attachment%3B%20filename%3DC3887366.pdf%3B%20filename%2A%3DUTF-8%27%27C3887366.pdf&x-oss-date=20261222T170446Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=b10ad64a9fdc4cdb34c08ee5ea7ae6e05ce4094de438b0d76c57d58d0b14527e",
+            "dataManualOfficialLink": "",
+            "componentName": "KEMET C0805C223J5GAC7800",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "0805",
+            "describe": "22nF 50V C0G \u00b15% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage Rating",
+                "attribute_value_name": "50V"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "\u00b15%"
+              },
+              {
+                "attribute_name_en": "Capacitance",
+                "attribute_value_name": "22nF"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "C0G"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "secondSortName": "Capacitors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>C0805C223J5G</span>AC7800",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 2299934,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "erpComponentName": "22nF \u00b15% 50V",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_kemet-c0805c223j5gecauto7210_C2207861.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.0333
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 0.0333
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 199,
+                "productPrice": 0.0333
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.0129
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.0125
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.0122
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.0118
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.0124
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 0.032
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 199,
+                "productPrice": 0.032
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.032
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.012
+              }
+            ],
+            "firstSortAccessId": "1a513feddccb44f5bf49e1f5b9e5ffdb",
+            "secondSortAccessId": "7e74f1d772c74e3d99bc4868d21962f2",
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": "",
+            "urlSuffix": "KEMET-C0805C223J5GECAUTO7210/C2207861",
+            "leastPatchNumber": 5,
+            "lossNumber": 4,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": "",
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 10000,
+            "shopCostPrice": 0.0,
+            "preMinPurchaseNum": 722,
+            "minPurchaseNum": 722,
+            "initialPrice": 0.0125,
+            "componentCode": "C2207861",
+            "componentBrandEn": "KEMET",
+            "componentModelEn": "C0805C223J5GECAUTO7210",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_KEMET-C0805C223J5GECAUTO7210_C2207861.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8589953910073810944-C2207861.pdf?response-content-disposition=attachment%3B%20filename%3DC2207861.pdf%3B%20filename%2A%3DUTF-8%27%27C2207861.pdf&x-oss-date=20261222T170446Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=a8ea71e06acf6f35196f9631fde8b301a5cb2b50d39dddd24ae031abf9a409b4",
+            "dataManualOfficialLink": "",
+            "componentName": "KEMET C0805C223J5GECAUTO7210",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "0805",
+            "describe": "22nF 50V \u00b15% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage Rating",
+                "attribute_value_name": "50V"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "\u00b15%"
+              },
+              {
+                "attribute_name_en": "Capacitance",
+                "attribute_value_name": "22nF"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "-"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "secondSortName": "Capacitors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>C0805C223J5G</span>ECAUTO7210",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          }
+        ],
+        "pageNum": 1,
+        "pageSize": 25,
+        "size": 0,
+        "startRow": 0,
+        "endRow": 0,
+        "pages": 1,
+        "prePage": 0,
+        "nextPage": 0,
+        "isFirstPage": false,
+        "isLastPage": false,
+        "hasPreviousPage": false,
+        "hasNextPage": false,
+        "navigatePages": 0,
+        "navigatepageNums": null,
+        "navigateFirstPage": 0,
+        "navigateLastPage": 0
+      },
+      "sortAndCountVoList": null,
+      "presaleTypeList": [],
+      "brandList": [],
+      "basePart": null,
+      "preferredPart": null,
+      "economicPart": null,
+      "standardPart": null,
+      "dataSheetPart": null,
+      "photo": null,
+      "queryString": "C0805C223J5G"
+    },
+    "message": null
+  }
+}

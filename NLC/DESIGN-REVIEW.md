@@ -1,5 +1,7 @@
 # Schematic, PCB and panel review — 2026-12-21
 
+> Historical review. The 2026-12-22 manufacturing revision supersedes its footprint, assembly-file and layout status. See [manufacturing readiness and corrected factory files](MANUFACTURING-READINESS-2026-12-22.md) for the current disposition; hardware qualification remains open.
+
 **The seven A0 designs are electrically consistent in KiCad, but are not yet qualified hardware. The initial review missed a real Valmorification circuit error.** Q1/Q3 must be BC857 and Q2/Q4 BC847; all four types were reversed in `a10bcb3` and `c7a487a`. The [review follow-up](REVIEW-FOLLOWUP.md) records the correction, a targeted current-steering regression, wider supply routing and connector-side polarity markings. The [earlier layout revision](LAYOUT-REVISION.md) addressed bypass placement and sensitive routes. Do not treat the fabrication ZIPs as production releases.
 
 This review covers Hypster, Triple Sloth, Bongo Fury, Let's Splosh, Choral Generator, Razors and Valmorification. All preserve their source HP widths, all panels credit NLC, and every power input has fitted series reverse-polarity protection on both supply rails.

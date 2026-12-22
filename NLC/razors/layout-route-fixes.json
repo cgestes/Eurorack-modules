@@ -1,0 +1,25 @@
+{
+  "ses_sha256": "e6ed0867fc07133d129f37edbffa388495b7a72a19a1f32ef9e2a3108b2c920a",
+  "reason": "Retain 0.50 mm supply trunks and 0.20 mm minimum clearance at the board edge. Use permitted 0.20 mm signal escapes and move the supply via away from the adjacent trunk.",
+  "track_widths": [
+    {
+      "net": "RAZ1_BOTTOM_N",
+      "layer": "B.Cu",
+      "width_mm": 0.2
+    }
+  ],
+  "vertices": [
+    {
+      "net": "+12V",
+      "from_mm": [
+        77.8497,
+        67.4949
+      ],
+      "to_mm": [
+        77.7997,
+        67.4449
+      ],
+      "move_via": true
+    }
+  ]
+}

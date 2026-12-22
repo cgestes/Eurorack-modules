@@ -18,6 +18,12 @@ def pos(x,y): return v(ORIGIN[0]+x,ORIGIN[1]+y)
 
 def customs():
     dest=OUT/'Bongo.pretty';dest.mkdir(exist_ok=True)
+    diode=p.FootprintLoad(str(SHARE/'footprints/Diode_SMD.pretty'),'D_MiniMELF')
+    diode.SetFPID(p.LIB_ID('Bongo','D_MiniMELF_NoPaste'))
+    diode.SetLibDescription('DNP option: standard MiniMELF copper and mask, no stencil apertures.')
+    for a in diode.Pads():
+        layers=a.GetLayerSet();layers.RemoveLayer(p.F_Paste);layers.RemoveLayer(p.B_Paste);a.SetLayerSet(layers)
+    p.PCB_IO_KICAD_SEXPR().FootprintSave(str(dest),diode)
     for kind in ('pot','jack'):
         name='Alpha_RD901F_A1848' if kind=='pot' else 'Thonkiconn_PJ301M12'
         f=p.FOOTPRINT(None)
@@ -35,7 +41,9 @@ def customs():
             f.SetLibDescription('Alpha RD901F-40-15R1-B100K-00D / Tayda A-1848 drawing SLH-21-433. Origin = shaft. Pin 1 CCW, 3 CW.')
             rect(-4.75,-4.85,4.75,6.5,p.F_Fab);rect(-6.3,-5.1,6.3,8.7,p.F_CrtYd)
             for n,x in enumerate((-2.5,0,2.5),1):pad(str(n),x,7.5,1.8,1.8,1,1)
-            for x in (-5.7,5.7):pad('',x,0,2.5,1.8,1.8,1.1)
+            # 11.4 mm is the OUTSIDE span of the 1.8 mm slots in Alpha's
+            # drawing; the bracket centres are 9.6 mm apart.
+            for x in (-4.8,4.8):pad('',x,0,2.5,1.8,1.8,1.1)
         else:
             f.SetLibDescription('Thonk PJ301M-12 datasheet top view. T=-4.92, TN=+3.38, S=+6.48; 3mm barrel clearance NPTH. Check purchased jack variant.')
             rect(-4.5,-6,4.5,4.5,p.F_Fab);rect(-4.75,-6.25,4.75,7.6,p.F_CrtYd)
@@ -43,6 +51,9 @@ def customs():
             pad('',0,0,3,3,3,3,True)
         f.Reference().SetPosition(v(0,-6.8));f.Reference().SetTextSize(v(.8,.8));f.Reference().SetTextThickness(p.FromMM(.15))
         f.Value().SetVisible(False)
+        sys.path.insert(0,str(ROOT.parent/'scripts'))
+        from pcb import control_fab_label
+        control_fab_label(f)
         p.PCB_IO_KICAD_SEXPR().FootprintSave(str(dest),f)
         # Explicit solder-mask apertures are required on all control pads.
         saved=dest/(name+'.kicad_mod')
@@ -99,7 +110,10 @@ def main():
         else:f.SetPosition(pos(x,y))
         f.Reference().SetTextSize(v(.7,.7));f.Reference().SetTextThickness(p.FromMM(.15));f.Reference().SetVisible(False)
         f.Value().SetVisible(False)
-        if info['dnp']:f.SetAttributes(f.GetAttributes()|p.FP_DNP)
+        if info['dnp']:
+            f.SetAttributes(f.GetAttributes()|p.FP_DNP)
+            for a in f.Pads():
+                layers=a.GetLayerSet();layers.RemoveLayer(p.F_Paste);layers.RemoveLayer(p.B_Paste);a.SetLayerSet(layers)
         for pad in f.Pads():
             n=pads.get((ref,pad.GetNumber()))
             if n:pad.SetNet(n)
@@ -111,7 +125,7 @@ def main():
         a=p.PCB_TEXT(b);a.SetText(t);a.SetPosition(pos(x,y));a.SetTextSize(v(size,size));a.SetTextThickness(p.FromMM(.15));a.SetLayer(layer);a.SetMirrored(layer==p.B_SilkS);b.Add(a)
     text('BONGO FURY / A0',25.1,116.3,.8,p.F_SilkS)
     text('MODUL.ARCORE',25.1,117.6,.8,p.F_SilkS)
-    text('-12V RED',20.15,10.9,.8,p.F_SilkS)
+    text('-12V RED',25.23,10.9,.8,p.F_SilkS)
     for i,y in enumerate(POT_Y,1):text(str(i),20.15,y-4,1.2,p.F_SilkS)
     b.BuildListOfNets();b.BuildConnectivity()
     sys.path.insert(0,str(ROOT.parent/'scripts'))

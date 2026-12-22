@@ -3,11 +3,11 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Alpha RD901F-40-15K-B100K / Tayda A-4729. Alpha series drawing RD901F-40-00D: 2.5mm signal pitch at y=7.5, brackets x=+/-5.7. 6mm T18 spline, 10mm seat. Origin=shaft; pin 1 CCW, 3 CW.")
+	(descr "Alpha RD901F-40-15K-B100K / Tayda A-4729. Alpha series drawing RD901F-40-00D: 2.5mm signal pitch at y=7.5, bracket centres x=+/-4.8 (11.4mm outside slot span). 6mm T18 spline, 10mm seat. Origin=shaft; pin 1 CCW, 3 CW.")
 	(property "Reference" "REF**"
 		(at 0 -6.8 0)
 		(layer "F.SilkS")
-		(uuid "af69de7e-632d-4fef-865d-eb0e487c5e12")
+		(uuid "8a404879-64f9-4ba3-a85b-826ad58ad1e2")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -19,7 +19,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "9d209394-0ce0-466c-9c65-56cb66572ba2")
+		(uuid "ec6ea2ad-9a3d-45ac-9442-d7449322b775")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -30,7 +30,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "16432db4-0978-42e9-89ca-b7deb4a2a552")
+		(uuid "56e0e394-66fb-42a5-978a-beed21c5aee0")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -41,7 +41,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "14cfa512-e0f1-44cb-b397-01d385777e27")
+		(uuid "2dcd57dc-86db-406f-9a16-b90d2d690764")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -58,7 +58,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "9917d7d7-89ca-49fb-a8d2-2d2ac01d8b2f")
+		(uuid "8c3c7c70-52ee-49ed-9353-dc93b7d20083")
 	)
 	(fp_line
 		(start -6.3 8.7)
@@ -68,7 +68,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "2530ce3e-aaaa-4a6f-9a36-142e693abed1")
+		(uuid "615c9415-b9ee-41d6-877b-77ea525c4863")
 	)
 	(fp_line
 		(start 6.3 -5.1)
@@ -78,7 +78,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "7cc95231-7262-4736-8d61-d0b6d2450b1c")
+		(uuid "376e3833-2f6b-4755-9066-d7794f204670")
 	)
 	(fp_line
 		(start 6.3 8.7)
@@ -88,7 +88,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "c0874ad6-6ca7-4ce4-96b4-049a4e32eae2")
+		(uuid "eac9d984-f03d-4280-9a1c-2ff3eecb02e8")
 	)
 	(fp_line
 		(start -4.75 -4.85)
@@ -98,7 +98,7 @@
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "308ea214-cd30-44aa-8ccd-f9cc34f3bb6b")
+		(uuid "fa37197f-ff68-41cf-96ba-890dcad4ea3a")
 	)
 	(fp_line
 		(start -4.75 6.5)
@@ -108,7 +108,7 @@
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "000bac1f-b3c9-499d-a106-9bb48a8d106f")
+		(uuid "ba80746a-84c3-449a-b956-8e5ec7d08a02")
 	)
 	(fp_line
 		(start 4.75 -4.85)
@@ -118,7 +118,7 @@
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "517d4ec6-7013-4562-b9f0-d6e1c7b74a37")
+		(uuid "825249c2-c959-43f3-80ad-5409932e9390")
 	)
 	(fp_line
 		(start 4.75 6.5)
@@ -128,12 +128,12 @@
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "7337004c-66f0-46ac-a9a9-be72774b1a85")
+		(uuid "1685b908-e391-48df-ae0b-ef2179f8fa4d")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "d39bc052-34b1-48dc-9680-2e909c3ab8f6")
+		(uuid "52bba6d6-9e8c-4cfc-aaca-afe7d76992f7")
 		(effects
 			(font
 				(size 0.9 0.9)
@@ -142,22 +142,22 @@
 		)
 	)
 	(pad "" thru_hole oval
-		(at -5.7 0)
+		(at -4.8 0)
 		(size 2.5 1.8)
 		(drill oval 1.8 1.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "71e457db-e2d2-4636-930a-4774b1c12753")
+		(uuid "687a0eb7-1d08-4c3f-b463-ebb07f9ee6a8")
 	)
 	(pad "" thru_hole oval
-		(at 5.7 0)
+		(at 4.8 0)
 		(size 2.5 1.8)
 		(drill oval 1.8 1.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "aa9cb287-3286-4381-83d1-e134469295c4")
+		(uuid "2c02c382-6839-4684-8833-b7885e3bf143")
 	)
 	(pad "1" thru_hole circle
 		(at -2.5 7.5)
@@ -165,7 +165,7 @@
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "e865266b-54b4-449b-a5b0-fe807a42535d")
+		(uuid "0a78a0bd-acfb-4f16-9891-215b86584725")
 	)
 	(pad "2" thru_hole circle
 		(at 0 7.5)
@@ -173,7 +173,7 @@
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "e894bafb-3918-437c-b077-4a3be40f053a")
+		(uuid "e7a6dd5f-1b4c-49d7-8ec4-ea1f9478a620")
 	)
 	(pad "3" thru_hole circle
 		(at 2.5 7.5)
@@ -181,7 +181,7 @@
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "715c995a-473b-4207-a1a2-524d4fe3f0e3")
+		(uuid "58f4d978-f1ec-419c-be3e-098c4dcf733b")
 	)
 	(embedded_fonts no)
 )

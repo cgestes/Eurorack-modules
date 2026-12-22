@@ -1,21 +1,20 @@
-References,Quantity,Value,Footprint,Fit A0,Notes
-"R102,R103,R105,R106,R107,R108,R109,R202,R203,R205,R206,R207,R208,R209,R302,R303,R305,R306,R307,R308,R309",21,100k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W"
-"C101,C103,C104,C105,C106,C107,C201,C203,C204,C205,C206,C207,C301,C303,C304,C305,C306,C307",18,100n,Capacitor_SMD:C_0805_2012Metric,YES,>=25 V; timing caps in groups of three per voice
-"R101,R201,R301",3,10k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W"
-"C102,C202,C302",3,10n,Capacitor_SMD:C_0805_2012Metric,YES,"C0G preferred, >=25 V"
-"C1,C2",2,10u 25V,Capacitor_SMD:C_0805_2012Metric,YES,Nonpolar 10uF >=25 V X5R/X7R MLCC in 0805; check effective capacitance at 12 V
-"R111,R112,R211,R212,R311,R312",6,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W"
-"R110,R210,R310",3,470k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W"
-"D103,D203,D303",3,5mm RED,LED_THT:LED_D5.0mm,YES,"Diffused red LED; nonlinear element, forward characteristic affects tuning"
-"R104,R204,R304",3,75k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W"
-"RV101,RV201,RV301",3,B100k ENV,Bongo:Alpha_RD901F_A1848,YES,Alpha RD901F-40-15R1-B100K-00D; Tayda A-1848; 6.35 mm shaft
-"RV102,RV202,RV302",3,B100k FREQ,Bongo:Alpha_RD901F_A1848,YES,Alpha RD901F-40-15R1-B100K-00D; Tayda A-1848; 6.35 mm shaft
-"J102,J202,J302",3,CV,Bongo:Thonkiconn_PJ301M12,YES,PJ301M-12; fit panel first; nominal 1 mm spacer to match 10 mm pot height
-J1,1,EURORACK 10,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,YES,
-"D101,D102,D201,D202,D301,D302",6,LL4148,Diode_SMD:D_MiniMELF,YES,
-"J103,J203,J303",3,OUT,Bongo:Thonkiconn_PJ301M12,YES,PJ301M-12; fit panel first; nominal 1 mm spacer to match 10 mm pot height
-"D1,D2",2,SS14,Diode_SMD:D_SMA,YES,"40 V / 1 A Schottky, SMA / DO-214AC"
-"U101,U201,U301",3,TL072,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,YES,
-"J101,J201,J301",3,TRIG,Bongo:Thonkiconn_PJ301M12,YES,PJ301M-12; fit panel first; nominal 1 mm spacer to match 10 mm pot height
-"D104,D105,D204,D205",4,ZMM5V1,Diode_SMD:D_MiniMELF,YES,
-"D304,D305",2,ZMM5V1,Diode_SMD:D_MiniMELF,NO,Leave BOTH clipping diodes unpopulated on voice 3; optional later
+References,Quantity,Value,Footprint,Fit A0,Notes,Manufacturer,MPN,LCSC Part #,Supplier code,Assembly
+"R102,R103,R105,R106,R107,R108,R109,R202,R203,R205,R206,R207,R208,R209,R302,R303,R305,R306,R307,R308,R309",21,100k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-07100KL,C96346,,Bottom SMT
+"C101,C103,C104,C105,C106,C107,C201,C203,C204,C205,C206,C207,C301,C303,C304,C305,C306,C307",18,100n,Capacitor_SMD:C_0805_2012Metric,YES,"Nonpolar MLCC, >=25 V X7R, 0805.",Murata Electronics,GRM21BR71H104KA01L,C77082,,Bottom SMT
+"R101,R201,R301",3,10k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-0710KL,C84376,,Bottom SMT
+"C102,C202,C302",3,10n,Capacitor_SMD:C_0805_2012Metric,YES,"Locked 10nF 25 V C0G, 0805; Bongo trigger-edge coupling capacitors.",KEMET,C0805C103J3GACAUTO,C3869180,,Bottom SMT
+"C1,C2",2,10u 25V,Capacitor_SMD:C_0805_2012Metric,YES,"Murata GRM21BR61E106KA73L only for A0: nonpolar 10uF 25 V X5R 0805. Effective capacitance, leakage and timing must be measured, especially Sloth; no automatic equivalent substitutions.",Murata Electronics,GRM21BR61E106KA73L,C84416,,Bottom SMT
+"R112,R212,R312",3,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, 0.5 W. Vishay CRCW08051K00FKEAHP; output series resistor. Retain the higher rating when substituting; check thermal derating.",Vishay Intertech,CRCW08051K00FKEAHP,C844603,,Bottom SMT
+"R111,R211,R311",3,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-071KL,C95781,,Bottom SMT
+"R110,R210,R310",3,470k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-07470KL,C89104,,Bottom SMT
+"D103,D203,D303",3,5mm RED,LED_THT:LED_D5.0mm,YES,5 mm diffused red LED; nonlinear circuit element. Forward characteristic affects tuning; cathode to pad 1.,Kingbright,L-53HD,,,Manual after reflow
+"R104,R204,R304",3,75k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-0775KL,C137491,,Bottom SMT
+"RV101,RV201,RV301",3,B100k ENV,Bongo:Alpha_RD901F_A1848,YES,"Alpha RD901F-40-15R1-B100K-00D, Tayda A-1848; linear 100k, 6.35 mm shaft. Seat height 10 mm.",Alpha,RD901F-40-15R1-B100K-00D,,Tayda A-1848,Manual after reflow
+"RV102,RV202,RV302",3,B100k FREQ,Bongo:Alpha_RD901F_A1848,YES,"Alpha RD901F-40-15R1-B100K-00D, Tayda A-1848; linear 100k, 6.35 mm shaft. Seat height 10 mm.",Alpha,RD901F-40-15R1-B100K-00D,,Tayda A-1848,Manual after reflow
+J1,1,EURORACK 10,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,YES,Keyed IDC 2x5 / 2.54 mm. Cable red stripe at pin 1: -12V.,,2x5 2.54mm keyed box header; 0.64mm pins,,Supplier lock pending physical fit,Manual after reflow
+"D101,D102,D201,D202,D301,D302",6,LL4148,Diode_SMD:D_MiniMELF,YES,LL4148; MiniMELF; pad 1 cathode.,Vishay Intertech,LL4148-GS08,C68883,,Bottom SMT
+"J101,J102,J103,J201,J202,J203,J301,J302,J303",9,PJ301M-12,Bongo:Thonkiconn_PJ301M12,YES,"Thonk PJ301M-12; nominal 1 mm insulating spacer to match 10 mm pot seat. With 1.6 mm PCB, nominal pin protrusion is 0.9 mm; dry-fit and qualify solder joints before a batch.",Thonk,PJ301M-12,,Thonkiconn PJ301M-12,Manual after reflow
+"D1,D2",2,SS14,Diode_SMD:D_SMA,YES,"SS14 40 V / 1 A, SMA / DO-214AC, series reverse-polarity protection.",Vishay Intertech,SS14-E3/61T,C47460,,Bottom SMT
+"U101,U201,U301",3,TL072,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,YES,Genuine JFET-input device; locked manufacturer/MPN and package in BOM. Do not substitute TL07xH or a generic compatible op-amp. Pin 1 matters.,STMicroelectronics,TL072CDT,C6961,,Bottom SMT
+"D304,D305",2,ZMM5V1,Bongo:D_MiniMELF_NoPaste,NO,Do not fit in A0. Copper/mask retained for the option; no paste apertures. Hand-fit only if deliberately enabling the option.,JSMSEMI,ZMM5V1,C2857180,,DNP
+"D104,D105,D204,D205",4,ZMM5V1,Diode_SMD:D_MiniMELF,YES,"ZMM5V1 / 5.1 V Zener in MiniMELF, pad 1 cathode. Do not mix with LL4148.",JSMSEMI,ZMM5V1,C2857180,,Bottom SMT

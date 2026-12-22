@@ -1,0 +1,42 @@
+{
+  "board_sha256": "4cea448095799d91dc19b9a0e89bbd02366b578e43412dfa7d1ade8ae1e1da8b",
+  "outline_mm": [
+    0.7,
+    10.0,
+    18.5,
+    108.5
+  ],
+  "maximum_height_mm": 110,
+  "minimum_body_or_pad_to_top_bottom_edge_mm": 0.37,
+  "minimum_courtyard_to_top_bottom_edge_mm": -0.075,
+  "body_side_overhang_within_panel": [
+    {
+      "reference": "J12",
+      "overhang_mm": 0.26
+    },
+    {
+      "reference": "J10",
+      "overhang_mm": 0.26
+    },
+    {
+      "reference": "J13",
+      "overhang_mm": 0.26
+    },
+    {
+      "reference": "J11",
+      "overhang_mm": 0.26
+    },
+    {
+      "reference": "J14",
+      "overhang_mm": 0.26
+    },
+    {
+      "reference": "J15",
+      "overhang_mm": 0.26
+    }
+  ],
+  "outside_envelope": [],
+  "passed": true,
+  "physical_fit_verified": false,
+  "method": "Native Edge.Cuts centreline; pads inside PCB, both-side Fab body outlines inside PCB height and panel width. Bounding boxes include strokes. Courtyard assembly margin is recorded separately."
+}

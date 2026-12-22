@@ -1,0 +1,197 @@
+{
+  "board_sha256": "230ba44c2f29389dbdc8bf4e785dd913492fe99ec83008ff4c41fb004ed9abf6",
+  "all_local_supply_and_return_tracks_preserved": true,
+  "solder_pad_vias": {
+    "vias": 156,
+    "smd_pads": 266,
+    "minimum_required_hole_to_pad_mm": 0.15,
+    "pad_polygon_error_mode": "ERROR_OUTSIDE",
+    "pad_polygon_max_error_mm": 0.001,
+    "comparison_tolerance_mm": 0,
+    "tightest_hole_to_smd_pad_mm": 0.15,
+    "vias_in_smd_pads": 0,
+    "offenders": []
+  },
+  "all_fixed_critical_tracks_preserved": true,
+  "bypass_connections": [
+    {
+      "ic": "U4",
+      "pin": "16",
+      "rail": "+12V",
+      "capacitor": "C915",
+      "supply_pad_distance_mm": 2.0506,
+      "return_via_mm": [
+        28.595,
+        59.0
+      ],
+      "native_pad_distance_mm": 2.0506,
+      "direct_same_side_connection_verified": true
+    },
+    {
+      "ic": "U5",
+      "pin": "16",
+      "rail": "+12V",
+      "capacitor": "C916",
+      "supply_pad_distance_mm": 2.0506,
+      "return_via_mm": [
+        28.595,
+        103.25
+      ],
+      "native_pad_distance_mm": 2.0506,
+      "direct_same_side_connection_verified": true
+    },
+    {
+      "ic": "U2",
+      "pin": "14",
+      "rail": "+12V",
+      "capacitor": "C913",
+      "supply_pad_distance_mm": 2.0506,
+      "return_via_mm": [
+        27.96,
+        80.75
+      ],
+      "native_pad_distance_mm": 2.0506,
+      "direct_same_side_connection_verified": true
+    },
+    {
+      "ic": "U3",
+      "pin": "16",
+      "rail": "+12V",
+      "capacitor": "C914",
+      "supply_pad_distance_mm": 2.2006,
+      "return_via_mm": [
+        2.9875,
+        82.525
+      ],
+      "native_pad_distance_mm": 2.2006,
+      "direct_same_side_connection_verified": true
+    },
+    {
+      "ic": "U1",
+      "pin": "8",
+      "rail": "+12V",
+      "capacitor": "C911",
+      "supply_pad_distance_mm": 2.3005,
+      "return_via_mm": [
+        22.58,
+        114.225
+      ],
+      "native_pad_distance_mm": 2.3005,
+      "direct_same_side_connection_verified": true
+    },
+    {
+      "ic": "U1",
+      "pin": "4",
+      "rail": "-12V",
+      "capacitor": "C912",
+      "supply_pad_distance_mm": 1.9506,
+      "return_via_mm": [
+        12.695,
+        117.275
+      ],
+      "native_pad_distance_mm": 1.9506,
+      "direct_same_side_connection_verified": true
+    }
+  ],
+  "return_vias": [
+    {
+      "purpose": "C915 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "C916 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "C913 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "C914 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "C911 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "C912 return",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "U2 ground",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "U3 ground",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "U4 ground",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "U5 ground",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    }
+  ],
+  "critical_nets": {
+    "DELAY1": {
+      "length_mm": 8.782,
+      "vias": 0
+    },
+    "DELAY2": {
+      "length_mm": 7.379,
+      "vias": 0
+    },
+    "COUNT1": {
+      "length_mm": 7.632,
+      "vias": 0
+    },
+    "COUNT2": {
+      "length_mm": 8.047,
+      "vias": 0
+    }
+  },
+  "analogue_performance_measured": false
+}

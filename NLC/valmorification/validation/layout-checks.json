@@ -1,14 +1,14 @@
 {
-  "board_sha256": "4cea448095799d91dc19b9a0e89bbd02366b578e43412dfa7d1ade8ae1e1da8b",
+  "board_sha256": "d5eb523f796365df0cf6f2466cfca0e3b6b3905ce2aba649736170ac556a132e",
   "all_local_supply_and_return_tracks_preserved": true,
   "solder_pad_vias": {
-    "vias": 48,
-    "smd_pads": 90,
+    "vias": 47,
+    "smd_pads": 92,
     "minimum_required_hole_to_pad_mm": 0.15,
     "pad_polygon_error_mode": "ERROR_OUTSIDE",
     "pad_polygon_max_error_mm": 0.001,
     "comparison_tolerance_mm": 0,
-    "tightest_hole_to_smd_pad_mm": 0.1545,
+    "tightest_hole_to_smd_pad_mm": 0.15,
     "vias_in_smd_pads": 0,
     "offenders": []
   },
@@ -19,12 +19,12 @@
       "pin": "4",
       "rail": "+12V",
       "capacitor": "C911",
-      "supply_pad_distance_mm": 2.9967,
+      "supply_pad_distance_mm": 2.3005,
       "return_via_mm": [
-        1.775,
-        70.05
+        10.0,
+        91.4125
       ],
-      "native_pad_distance_mm": 2.9967,
+      "native_pad_distance_mm": 2.3005,
       "direct_same_side_connection_verified": true
     },
     {
@@ -32,12 +32,12 @@
       "pin": "11",
       "rail": "-12V",
       "capacitor": "C912",
-      "supply_pad_distance_mm": 3.0871,
+      "supply_pad_distance_mm": 2.4505,
       "return_via_mm": [
-        18.225,
-        70.05
+        13.0,
+        77.9375
       ],
-      "native_pad_distance_mm": 3.0871,
+      "native_pad_distance_mm": 2.4505,
       "direct_same_side_connection_verified": true
     }
   ],
@@ -67,6 +67,22 @@
       ]
     },
     {
+      "purpose": "stitch_0_1",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "stitch_0_2",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
       "purpose": "stitch_1_0",
       "via_present": true,
       "filled_ground_layers": [
@@ -76,6 +92,14 @@
     },
     {
       "purpose": "stitch_1_1",
+      "via_present": true,
+      "filled_ground_layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "purpose": "stitch_1_2",
       "via_present": true,
       "filled_ground_layers": [
         "F.Cu",

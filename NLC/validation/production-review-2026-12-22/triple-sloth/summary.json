@@ -1,0 +1,79 @@
+{
+  "board_sha256": "e665824fa3b166d76be57152b033c31bd45b8ea6acec6ffc5652cbff3fabbaf2",
+  "checks": {
+    "netlist": {
+      "returncode": 0,
+      "command": [
+        "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+        "sch",
+        "export",
+        "netlist",
+        "--format",
+        "kicadxml",
+        "-o",
+        "/tmp/nlc-production-review-20261222-fff91e2/NLC/triple-sloth/electronics/triple-sloth.net",
+        "/tmp/nlc-production-review-20261222-fff91e2/NLC/triple-sloth/electronics/triple-sloth.kicad_sch"
+      ]
+    },
+    "erc": {
+      "returncode": 0,
+      "command": [
+        "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+        "sch",
+        "erc",
+        "--severity-all",
+        "--exit-code-violations",
+        "--format",
+        "json",
+        "-o",
+        "/tmp/nlc-production-review-20261222-fff91e2/review-results/triple-sloth/erc.json",
+        "/tmp/nlc-production-review-20261222-fff91e2/NLC/triple-sloth/electronics/triple-sloth.kicad_sch"
+      ],
+      "counts": {
+        "violations": 0
+      }
+    },
+    "pcb-drc": {
+      "returncode": 0,
+      "command": [
+        "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+        "pcb",
+        "drc",
+        "--severity-all",
+        "--schematic-parity",
+        "--exit-code-violations",
+        "--format",
+        "json",
+        "-o",
+        "/tmp/nlc-production-review-20261222-fff91e2/review-results/triple-sloth/pcb-drc.json",
+        "/tmp/nlc-production-review-20261222-fff91e2/NLC/triple-sloth/electronics/triple-sloth.kicad_pcb"
+      ],
+      "counts": {
+        "violations": 0,
+        "unconnected_items": 0,
+        "schematic_parity": 0
+      }
+    },
+    "panel-drc": {
+      "returncode": 0,
+      "command": [
+        "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+        "pcb",
+        "drc",
+        "--severity-all",
+        "--exit-code-violations",
+        "--format",
+        "json",
+        "-o",
+        "/tmp/nlc-production-review-20261222-fff91e2/review-results/triple-sloth/panel-drc.json",
+        "/tmp/nlc-production-review-20261222-fff91e2/NLC/triple-sloth/panel/triple-sloth-panel.kicad_pcb"
+      ],
+      "counts": {
+        "violations": 0,
+        "unconnected_items": 0,
+        "schematic_parity": 0
+      }
+    }
+  },
+  "checked_in_netlist_matches_fresh": true
+}

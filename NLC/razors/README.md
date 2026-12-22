@@ -9,7 +9,7 @@
 - Panel: **19.90 × 128.50 mm**, 1.6 mm FR-4, opaque black solder mask, white DIN lettering and exposed ENIG accents. One rail slot at each end, centred 7.50 mm from the left edge when viewed from the front.
 - Electronics: **18.50 × 108.50 mm**, two copper layers, 1.6 mm FR-4. Offset from panel top-left: (0.70, 10.00) mm (10.0 mm top and bottom rail clearance). Front controls; rear SMD components and power connector.
 - 57 fitted components across five native schematic sheets. Identical named nets connect across sheets; the overview links each group. [Control positions](control-map.csv) and [component positions](output/component-positions.csv) are included.
-- Four B100k pots and six switched mono jacks. Jacks use two columns at 9.9 mm pitch; pots use 15 mm vertical pitch.
+- Four B100k pots and six switched mono jacks. Jacks use two columns at 9.9 mm pitch; pots use 14.2 mm vertical pitch.
 - Circuit: Andrew Fitch / Nonlinearcircuits. Unmodified [build/BOM](reference/build-and-bom.pdf) and [panel template](reference/panel-template.pdf) are saved. This is a new PCB/panel pair; compatibility with original NLC boards is not claimed.
 
 ## Circuit decisions
@@ -42,4 +42,8 @@ Each ZIP is a separate **prototype** fabrication: two layers, 1 oz copper, 1.6 m
 
 [Generator instructions](../BUILD.md). Native projects are editable directly; regeneration overwrites manual edits and changed placement invalidates old routing.
 
-The [review follow-up](../REVIEW-FOLLOWUP.md) records the remaining narrow supply sections and trace-resistance estimates. The rear **-12V** marking identifies the cable stripe end outside the header body; check the real plug before power-up. Dense component references still rely on the current front/rear assembly PDFs.
+The [review follow-up](../REVIEW-FOLLOWUP.md) records the remaining narrow supply sections and trace-resistance estimates. The rear **1/2:-12V** marking identifies the negative supply pin pair outside the header body; check the real plug before power-up. Dense component references still rely on the current front/rear assembly PDFs.
+
+## Bottom-side prototype PCBA
+
+The [JLCPCB BOM/CPL and manual-assembly instructions](output/pcba/README.md) cover bottom-side SMT on this two-layer board. Controls and other listed through-hole parts are installed by hand after reflow. See [collection manufacturing readiness](../MANUFACTURING-READINESS-2026-12-22.md) for sourcing holds, fixed review findings and outstanding fit/bench qualification.

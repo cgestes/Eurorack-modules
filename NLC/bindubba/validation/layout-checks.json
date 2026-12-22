@@ -1,14 +1,14 @@
 {
-  "board_sha256": "f414752a56d89bb50be8d612f3927d63ef29f52a7238e05331fad4270ccc355e",
+  "board_sha256": "889c2bd404db69dfdac4fb1f4482e5c6026edbb0a1ff84efc8c8e231c5df2151",
   "all_local_supply_and_return_tracks_preserved": true,
   "solder_pad_vias": {
-    "vias": 340,
+    "vias": 365,
     "smd_pads": 514,
     "minimum_required_hole_to_pad_mm": 0.15,
     "pad_polygon_error_mode": "ERROR_OUTSIDE",
     "pad_polygon_max_error_mm": 0.001,
     "comparison_tolerance_mm": 0,
-    "tightest_hole_to_smd_pad_mm": 0.1515,
+    "tightest_hole_to_smd_pad_mm": 0.15,
     "vias_in_smd_pads": 0,
     "offenders": []
   },
@@ -32,12 +32,12 @@
       "pin": "16",
       "rail": "+12V",
       "capacitor": "C918",
-      "supply_pad_distance_mm": 2.5505,
+      "supply_pad_distance_mm": 2.0506,
       "return_via_mm": [
-        60.475,
-        89.495
+        61.945,
+        76.575
       ],
-      "native_pad_distance_mm": 2.5505,
+      "native_pad_distance_mm": 2.0506,
       "direct_same_side_connection_verified": true
     },
     {
@@ -110,12 +110,12 @@
       "pin": "14",
       "rail": "+12V",
       "capacitor": "C924",
-      "supply_pad_distance_mm": 2.0506,
+      "supply_pad_distance_mm": 2.7005,
       "return_via_mm": [
-        50.81,
-        76.575
+        48.81,
+        73.825
       ],
-      "native_pad_distance_mm": 2.0506,
+      "native_pad_distance_mm": 2.7005,
       "direct_same_side_connection_verified": true
     },
     {
@@ -503,7 +503,7 @@
   ],
   "critical_nets": {
     "CV_SUM": {
-      "length_mm": 13.376,
+      "length_mm": 13.79,
       "vias": 0
     },
     "CV_REINV": {
@@ -523,7 +523,7 @@
       "vias": 0
     },
     "Y_CLOCK_LOGIC": {
-      "length_mm": 9.503,
+      "length_mm": 19.273,
       "vias": 0
     }
   },

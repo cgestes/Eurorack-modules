@@ -10,7 +10,7 @@
 - 38.90 × 108.50 mm main PCB, offset 0.70 mm right and 10.00 mm down from the panel's upper-left corner, viewed from the front (10.0 mm top and bottom rail clearance).
 - Three independent twin-T voices. Each has ENV and FREQ controls, TRIG and CV inputs, an output, and a 5 mm LED that participates in the oscillator.
 - Two-layer, 1.6 mm PCB; through-hole controls on the front and 0805, MiniMELF and SOIC components on the rear. 95 component positions, 93 fitted in the default build.
-- Alpha RD901F-40-15R1-B100K-00D pots and PJ301M-12 Thonkiconn jacks. Their custom footprints use the linked manufacturer drawings; the pot support tabs are 11.4 mm apart. A 3 mm NPTH barrel-clearance hole sits below each jack.
+- Alpha RD901F-40-15R1-B100K-00D pots and PJ301M-12 Thonkiconn jacks. Their custom footprints use the linked manufacturer drawings; the pot bracket-slot centres are 9.6 mm apart (11.4 mm is the outside span). A 3 mm NPTH barrel-clearance hole sits below each jack.
 - Keyed 10-pin ±12 V Eurorack power. SS14 series reverse-polarity diodes on both rails, two 10 µF bulk capacitors, and a 100 nF bypass for each supply pin of each TL072. Both copper layers have ground fills.
 
 The original resonator values are retained: each voice has three 100 nF timing capacitors, the 75 kΩ feedback resistor and two B100k pots. The output stage retains the 470 kΩ / 100 kΩ gain network and both 1 kΩ output resistors. Two anti-series ZMM5V1 diodes are fitted on voices 1 and 2. D304 and D305 are **both DNP** on voice 3. The limited output is approximately ±5.8 V, depending on current and diode characteristics; the unclipped voice can approach the op-amp rails. No 1 V/octave tracking is implied.
@@ -31,7 +31,7 @@ The checks additionally compare the 18 control centres to the panel, confirm nin
 2. The Alpha drawing gives a nominal 10 mm PCB-to-body-front height; the Thonk jack body is nominally 9 mm. Start with **1 mm insulating spacers under the jacks**, then check the actual height and remaining solder-pin protrusion. Do not bend the board to force the controls into a common plane. Remove any pot locating lug that would interfere; no anti-rotation hole is provided.
 3. Fit the SMD components first. Diode **pad 1 is the cathode**, including the ZMM5V1 pairs. Align the SOIC pin-1 mark. C1/C2 are nonpolar MLCCs, not electrolytics.
 4. Fit the controls loosely through the panel, including the LEDs. Tighten the nuts gently, confirm alignment and clearance, then solder the pins. Route the LED leads with their cathode on the square pad. Verify each LED's own pin polarity before assembly.
-5. Pin 1/2 of J1 is −12 V / red stripe; pins 3–8 are ground; pins 9/10 are +12 V. Pin 1 is at panel coordinates (25.23, 13.27) mm in the front projection. Check the cable and keyed header together.
+5. Pin 1/2 of J1 is −12 V / red stripe; pins 3–8 are ground; pins 9/10 are +12 V. Pin 1 is at panel coordinates (25.23, 16.87) mm in the front projection. Check the cable and keyed header together.
 6. With power disconnected, inspect joints and check for rail-to-ground shorts. First power-up should use a current-limited ±12 V supply. Confirm the protected rails at TL072 pins 8 and 4 before connecting other modules. Trigger each voice, sweep ENV/FREQ/CV and compare the limited and unclipped outputs on an oscilloscope.
 
 A hardware shopping list beyond the electronic BOM: six 6.35 mm shaft knobs (12.5 mm maximum as drawn), nine suitable 1 mm jack spacers, the pots' and jacks' nuts/washers, an appropriate 10-to-16-pin Eurorack power ribbon and four rack screws matching your rails. Those items have not been purchased or fit-tested.
@@ -68,4 +68,8 @@ The electronics are a new layout of the credited NLC circuit, not a new claim of
 
 The [layout correction](../LAYOUT-REVISION.md) moves all six 100n bypasses beside their TL072 supply pads, with direct copper and nearby ground vias. Updated native checks and fabrication exports cover this revision.
 
-The [review follow-up](../REVIEW-FOLLOWUP.md) records the remaining narrow supply sections and trace-resistance estimates. A rear **-12V** marking now identifies the power-header stripe end.
+The [review follow-up](../REVIEW-FOLLOWUP.md) records the remaining narrow supply sections and trace-resistance estimates. A rear **1/2:-12V** marking now identifies the negative supply pin pair.
+
+## Bottom-side prototype PCBA
+
+The [JLCPCB BOM/CPL and manual-assembly instructions](output/pcba/README.md) cover bottom-side SMT on this two-layer board. Controls and other listed through-hole parts are installed by hand after reflow. See [collection manufacturing readiness](../MANUFACTURING-READINESS-2026-12-22.md) for sourcing holds, fixed review findings and outstanding fit/bench qualification.

@@ -41,7 +41,7 @@ def customs(out):
     dest=out/'Arcore.pretty';dest.mkdir(exist_ok=True)
     for name in ('Alpha_RD901F_A1848','Thonkiconn_PJ301M12'):
         shutil.copyfile(ROOT/'bongo-fury/electronics/Bongo.pretty'/(name+'.kicad_mod'),dest/(name+'.kicad_mod'))
-    spline=(dest/'Alpha_RD901F_A1848.kicad_mod').read_text().replace('Alpha_RD901F_A1848','Alpha_RD901F_A4729').replace('Alpha RD901F-40-15R1-B100K-00D / Tayda A-1848 drawing SLH-21-433. Origin = shaft. Pin 1 CCW, 3 CW.','Alpha RD901F-40-15K-B100K / Tayda A-4729. Alpha series drawing RD901F-40-00D: 2.5mm signal pitch at y=7.5, brackets x=+/-5.7. 6mm T18 spline, 10mm seat. Origin=shaft; pin 1 CCW, 3 CW.')
+    spline=(dest/'Alpha_RD901F_A1848.kicad_mod').read_text().replace('Alpha_RD901F_A1848','Alpha_RD901F_A4729').replace('Alpha RD901F-40-15R1-B100K-00D / Tayda A-1848 drawing SLH-21-433. Origin = shaft. Pin 1 CCW, 3 CW.','Alpha RD901F-40-15K-B100K / Tayda A-4729. Alpha series drawing RD901F-40-00D: 2.5mm signal pitch at y=7.5, bracket centres x=+/-4.8 (11.4mm outside slot span). 6mm T18 spline, 10mm seat. Origin=shaft; pin 1 CCW, 3 CW.')
     (dest/'Alpha_RD901F_A4729.kicad_mod').write_text(spline)
     for name in ('Alpha_RD901F_A1848','Alpha_RD901F_A4729','Thonkiconn_PJ301M12'):
         fp=p.FootprintLoad(str(dest),name);control_fab_label(fp);p.PCB_IO_KICAD_SEXPR().FootprintSave(str(dest),fp)

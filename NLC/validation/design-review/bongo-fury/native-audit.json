@@ -99,11 +99,11 @@
   "opposite_side_lead_courtyard_intersections": [],
   "routed_net_geometry": {
     "+12V": {
-      "track_length_mm": 145.518,
+      "track_length_mm": 143.876,
       "vias": 6
     },
     "-12V": {
-      "track_length_mm": 101.003,
+      "track_length_mm": 101.95,
       "vias": 3
     },
     "/RAW_N": {
@@ -119,8 +119,8 @@
       "vias": 0
     },
     "/Voice1/AMP_OUT": {
-      "track_length_mm": 20.381,
-      "vias": 0
+      "track_length_mm": 22.932,
+      "vias": 2
     },
     "/Voice1/CLIP": {
       "track_length_mm": 10.242,
@@ -131,7 +131,7 @@
       "vias": 0
     },
     "/Voice1/EDGE": {
-      "track_length_mm": 7.638,
+      "track_length_mm": 7.658,
       "vias": 0
     },
     "/Voice1/ENV": {
@@ -143,11 +143,11 @@
       "vias": 0
     },
     "/Voice1/LP": {
-      "track_length_mm": 10.617,
+      "track_length_mm": 11.896,
       "vias": 0
     },
     "/Voice1/OSC": {
-      "track_length_mm": 28.321,
+      "track_length_mm": 28.357,
       "vias": 0
     },
     "/Voice1/OUT": {
@@ -155,7 +155,7 @@
       "vias": 0
     },
     "/Voice1/RECT": {
-      "track_length_mm": 8.116,
+      "track_length_mm": 8.271,
       "vias": 0
     },
     "/Voice1/SUM": {
@@ -167,15 +167,15 @@
       "vias": 1
     },
     "/Voice1/T_C": {
-      "track_length_mm": 25.711,
-      "vias": 1
+      "track_length_mm": 24.206,
+      "vias": 0
     },
     "/Voice1/T_R": {
-      "track_length_mm": 11.304,
+      "track_length_mm": 11.305,
       "vias": 0
     },
     "/Voice1/Z_MID": {
-      "track_length_mm": 9.978,
+      "track_length_mm": 9.986,
       "vias": 0
     },
     "/Voice2/AMP_IN": {
@@ -183,7 +183,7 @@
       "vias": 0
     },
     "/Voice2/AMP_OUT": {
-      "track_length_mm": 23.442,
+      "track_length_mm": 23.513,
       "vias": 2
     },
     "/Voice2/CLIP": {
@@ -195,11 +195,11 @@
       "vias": 0
     },
     "/Voice2/EDGE": {
-      "track_length_mm": 8.825,
-      "vias": 0
+      "track_length_mm": 10.493,
+      "vias": 2
     },
     "/Voice2/ENV": {
-      "track_length_mm": 23.561,
+      "track_length_mm": 21.81,
       "vias": 0
     },
     "/Voice2/FREQ_W": {
@@ -211,7 +211,7 @@
       "vias": 0
     },
     "/Voice2/OSC": {
-      "track_length_mm": 41.596,
+      "track_length_mm": 41.133,
       "vias": 0
     },
     "/Voice2/OUT": {
@@ -219,11 +219,11 @@
       "vias": 0
     },
     "/Voice2/RECT": {
-      "track_length_mm": 8.116,
+      "track_length_mm": 8.195,
       "vias": 0
     },
     "/Voice2/SUM": {
-      "track_length_mm": 38.124,
+      "track_length_mm": 38.157,
       "vias": 2
     },
     "/Voice2/TRIG": {
@@ -239,7 +239,7 @@
       "vias": 0
     },
     "/Voice2/Z_MID": {
-      "track_length_mm": 10.375,
+      "track_length_mm": 10.015,
       "vias": 0
     },
     "/Voice3/AMP_IN": {
@@ -247,7 +247,7 @@
       "vias": 0
     },
     "/Voice3/AMP_OUT": {
-      "track_length_mm": 15.803,
+      "track_length_mm": 18.384,
       "vias": 0
     },
     "/Voice3/CLIP": {
@@ -263,7 +263,7 @@
       "vias": 0
     },
     "/Voice3/ENV": {
-      "track_length_mm": 27.934,
+      "track_length_mm": 28.265,
       "vias": 0
     },
     "/Voice3/FREQ_W": {
@@ -275,28 +275,28 @@
       "vias": 0
     },
     "/Voice3/OSC": {
-      "track_length_mm": 70.161,
-      "vias": 1
+      "track_length_mm": 42.805,
+      "vias": 0
     },
     "/Voice3/OUT": {
       "track_length_mm": 10.944,
       "vias": 0
     },
     "/Voice3/RECT": {
-      "track_length_mm": 8.116,
+      "track_length_mm": 8.181,
       "vias": 0
     },
     "/Voice3/SUM": {
-      "track_length_mm": 38.113,
-      "vias": 0
+      "track_length_mm": 37.491,
+      "vias": 3
     },
     "/Voice3/TRIG": {
       "track_length_mm": 19.788,
       "vias": 1
     },
     "/Voice3/T_C": {
-      "track_length_mm": 29.62,
-      "vias": 2
+      "track_length_mm": 28.602,
+      "vias": 1
     },
     "/Voice3/T_R": {
       "track_length_mm": 8.946,
@@ -307,8 +307,8 @@
       "vias": 0
     },
     "GND": {
-      "track_length_mm": 488.848,
-      "vias": 23
+      "track_length_mm": 501.976,
+      "vias": 22
     }
   },
   "physical_fit_verified": false,

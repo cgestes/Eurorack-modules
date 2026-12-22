@@ -3,6 +3,8 @@ from pathlib import Path
 from zipfile import ZipFile
 import hashlib,json
 from via_rules import require_clear
+from check_manufacturing import require as require_manufacturing
+from check_pcba import require as require_pcba
 
 ROOT=Path(__file__).resolve().parents[1]
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -34,14 +36,18 @@ def main():
             if filename=='mechanical-envelope.json':
                 assert d['passed'] and not d['outside_envelope'] and d['outline_mm'][3]<=110,(slug,'mechanical envelope')
         require_clear(root,slug)
+        require_manufacturing(root,slug)
+        require_pcba(root,slug)
+        for filename in ('plotted-pcb.json','power-resistance.json'):
+            d=json.loads((v/filename).read_text());assert d['board_sha256']==sha(board),(slug,filename,'stale measurement')
+        plotted=json.loads((v/'plotted-pcb.json').read_text())
+        for name,digest in plotted['files'].items():assert sha(root/'output/fabrication/electronics'/name)==digest
         geometry=json.loads((v/'panel-geometry.json').read_text())
         assert geometry['front_credit']=='NLC'
         assert geometry['size_mm'][1]==collection['constraints']['panel_height_mm']
         checks=json.loads((v/'board-checks.json').read_text())
         documents=['README.md','bom.csv','output/pdf/panel-fit-check.pdf','output/pdf/assembly-F.pdf','output/pdf/assembly-B.pdf']
-        # Bongo predates the shared generator and keeps its capture/control
-        # review in README/BUILD and the collection DESIGN-REVIEW document.
-        documents+=['BUILD.md'] if slug=='bongo-fury' else ['circuit-review.md','control-map.csv']
+        documents+=['circuit-review.md','control-map.csv']
         for rel in documents:
             assert (root/rel).is_file(),(slug,rel)
         result[slug]={'reports':reports,'fabrication_hashes_match':True,'front_panel_credit':'NLC',

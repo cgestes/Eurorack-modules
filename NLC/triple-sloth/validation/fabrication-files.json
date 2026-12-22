@@ -1,34 +1,34 @@
 {
   "electronics": {
-    "board_sha256": "e665824fa3b166d76be57152b033c31bd45b8ea6acec6ffc5652cbff3fabbaf2",
-    "zip_sha256": "b13ea26a40a6dd8ab9c5ec7aa3becfa2c4fa28c82afa6437218eb92725a168d9",
+    "board_sha256": "0b3abd079e5a30f3da8f9ce6a187c5a75397362e7a8191629c22f371f3dc01d2",
+    "zip_sha256": "5814d8608a61aa9d311312ac5ffed64217516c6ba2083eea127f83d2afb41da4",
     "files": {
-      "triple-sloth-Edge_Cuts.gm1": "e7c52b53c3d0d076d94e0cb994e1d82ca39167a98022e6e9d947eab1c71b5f23",
-      "triple-sloth-B_Paste.gbp": "8979260e647eac41ed1902f61a2138c00d53a9f8483cb017b71038423a1c7702",
-      "triple-sloth-B_Mask.gbs": "97a1d2bd2abb201fcd51c2472ac7fb75f0dabf01467a6869cb2e80682ddf65fc",
-      "triple-sloth-F_Silkscreen.gto": "785d756b70113b0c5cb81a164498c9c8f7ed9bdb2057caf350d928a61915cd8f",
-      "triple-sloth-B_Silkscreen.gbo": "64a399b06746c43e53d5564aa5e4ee020c9b205d768e1a4f395c530a6087767c",
-      "triple-sloth-B_Cu.gbl": "2644b3177d07c29ee4fc2460429517bea0b431377fe1f97b86a43c1ec278b0a5",
-      "triple-sloth-F_Cu.gtl": "11924a0ef70367267e845b6c0d8e3d477fd9b2be2120f6295a33999e8f8af4a1",
-      "triple-sloth-PTH.drl": "bed9b8cbced41e99a5db00f541b9bf6f43e05bc95d3439d35a5c01b1d54ae8ea",
-      "triple-sloth-NPTH.drl": "29c2d0d7a0004b6dec14121a40e74762c66818598ce6011393dc5469149725e8",
-      "triple-sloth-F_Paste.gtp": "994e24f0ea16a7522ae11ff7097d6690e4f36cd386e620974966b9ca255bf7bc",
-      "triple-sloth-F_Mask.gts": "a3ccbd179abbc65234e534bb1c5589697de0e5ce2f7c8bd66cd53074e6883ae1"
+      "triple-sloth-Edge_Cuts.gm1": "b9039b32f78f82c526de0aa6f7b0f5b8afed6b180c526bd19eb36bfc710b0432",
+      "triple-sloth-B_Paste.gbp": "5f05ea447a417c5ea705be404516aa06f9871b7df1653077fe8126dfbc822158",
+      "triple-sloth-B_Mask.gbs": "a8a25fae0d94bb0ec9b7e2277d6d2abf09486cdf6c1a75a12b5aa4bdea48a3fd",
+      "triple-sloth-F_Silkscreen.gto": "128dfc19b20677db06c757c52498b49691ceddaa30cf5824b95a85ce4af64dab",
+      "triple-sloth-B_Silkscreen.gbo": "0fe168fcda0f1cfb7df2ebace0306ef0e4677cc09b40986b5dabf42485332e3a",
+      "triple-sloth-B_Cu.gbl": "76ccbf0cd24e3577141ab3b4f03cf248132987dd1870df4d0d58410a57745cf0",
+      "triple-sloth-F_Cu.gtl": "18d577cf55785e1f03377d08095c695ec7ab895615480122c0c0f0c301d0e52b",
+      "triple-sloth-PTH.drl": "4f205a657309b6418b1db49684ef0ba09bc23892eb29a696c55627921b200349",
+      "triple-sloth-NPTH.drl": "fbbaa2522c92048b3debc05ef982d07540a3df5759df93899c36c85c559db247",
+      "triple-sloth-F_Paste.gtp": "e74dfcc0d34422177420a4c181145ffb57f11618c84d458c9db2e11d7993003a",
+      "triple-sloth-F_Mask.gts": "5c8e6e4eedad6743fc114d3052e3edf0870b333b2663d38a185a67962cb2a6c7"
     }
   },
   "panel": {
-    "board_sha256": "9788ed19d0349e59fb6d71d0b104a67211486e618162f9402ec5496ad4c4592d",
-    "zip_sha256": "15f1ef26f23acf36e90d4e0ced3245671d21a47993e0e275081fa05cfd32b89f",
+    "board_sha256": "9c502a099975c1c7132d56883e23e3527eeb01a8b856bfdb8fb7f9d6009b03a2",
+    "zip_sha256": "08bf4bf3894aa912110e0c8a5d5fbd701036e6e9491527dd5993cc0e5fcc25d2",
     "files": {
-      "triple-sloth-panel-NPTH.drl": "42183c5e044d612531e70ac486877ea23675a95683a2e30b465a6b50e654efb2",
-      "triple-sloth-panel-F_Cu.gtl": "864bf1da4f30b85d422f7a3362879e500848389f01f1b456a405bf2cc60fb4a5",
-      "triple-sloth-panel-B_Cu.gbl": "f84e809b34682cf88866c2fae1411062f20b8680688ef7b784f4f544abce16a9",
-      "triple-sloth-panel-B_Silkscreen.gbo": "8d7ad2fe85663a1411a1819ce6157b4c8e885008d87a2c0260c407dd4395bd85",
-      "triple-sloth-panel-B_Mask.gbs": "5d9ea037c25aba86a06fa16db4b19ab79b44fbd997d4aaa1829f86c9acd21e2a",
-      "triple-sloth-panel-F_Silkscreen.gto": "a747d29187649d761047fb049fdb113d0f76829b2255986fa385a402d4f0f5c3",
-      "triple-sloth-panel-Edge_Cuts.gm1": "d00fd4075708ecddcfa77c7f1d605ecfe0a15dda18b18fd5290928bc354778c0",
-      "triple-sloth-panel-PTH.drl": "d186a7ade79ed2935504b0a2fc944f4248f953458932ce899783961328d37298",
-      "triple-sloth-panel-F_Mask.gts": "58ace689e6867b8c445d6272352000373dd757d8d13c7a40076f430c199ac7e5"
+      "triple-sloth-panel-NPTH.drl": "79a1b7bc7d3568543a5604a7d6445bb1cee661efb252b74ad4d5280f3b9f3491",
+      "triple-sloth-panel-F_Cu.gtl": "c2ac706f71d574d8bf527746b8196ba68344d9a3e02a9f74de3b8188f0966f5f",
+      "triple-sloth-panel-B_Cu.gbl": "9aecae931f61d317192f1c09c3b1724ddfd6ffa63366640f12087649545970fb",
+      "triple-sloth-panel-B_Silkscreen.gbo": "6770b1a12b7f2d3c86ec22a25217b99b3afb8846973726f55def2b248ee39a64",
+      "triple-sloth-panel-B_Mask.gbs": "8c59f466ac1ddbcd12d616418ee7b4ffc98ae2650eea8d452020df950306e583",
+      "triple-sloth-panel-F_Silkscreen.gto": "9ef4f63d79e0f251c5e01e58a5b6648d735f6e49c0d0db981e1966cad7aeff22",
+      "triple-sloth-panel-Edge_Cuts.gm1": "786c968fcd41acbc8c6f0e9b3d2424904f18a32f046626ae5c8c5a0c98043965",
+      "triple-sloth-panel-PTH.drl": "fad98cdf9de7c9f5f0ef8ad3fe0f644977f408ba62acffebbe37ebe649edc804",
+      "triple-sloth-panel-F_Mask.gts": "b9101a49d9196a29257ee0f178d8d9e9011d209774e72086cba0a5b942acf679"
     }
   }
 }

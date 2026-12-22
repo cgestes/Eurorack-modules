@@ -1,0 +1,79 @@
+{
+  "npth_count": 30,
+  "outline_matches": true,
+  "layers": {
+    "gtl": {
+      "area_mm2": 990.743682,
+      "relative_difference_from_source": 1.7158829382953446e-07,
+      "aperture_flashes": 0
+    },
+    "gts": {
+      "area_mm2": 600.198317,
+      "relative_difference_from_source": 2.18261187825235e-07,
+      "aperture_flashes": 30
+    },
+    "gto": {
+      "area_mm2": 96.616227,
+      "relative_difference_from_source": 5.785795005908756e-06,
+      "aperture_flashes": 0
+    }
+  },
+  "rail_grid": {
+    "drill_sha256": "e711d1c64d8fbe6f6cb9f0e69631f17a595209810ebcb70e9c8e2102da02f631",
+    "reference": "https://www.doepfer.de/a100_man/A100FP.gif",
+    "screw_diameter_mm": 3.0,
+    "minimum_nominal_clearance_mm": 0.1,
+    "slots": [
+      {
+        "slot_centre_mm": [
+          7.45,
+          3.0
+        ],
+        "rail_grid_screw_centre_mm": [
+          7.5,
+          3.0
+        ],
+        "nominal_m3_radial_clearance_mm": 0.125,
+        "fits": true
+      },
+      {
+        "slot_centre_mm": [
+          7.45,
+          125.5
+        ],
+        "rail_grid_screw_centre_mm": [
+          7.5,
+          125.5
+        ],
+        "nominal_m3_radial_clearance_mm": 0.125,
+        "fits": true
+      },
+      {
+        "slot_centre_mm": [
+          32.85,
+          3.0
+        ],
+        "rail_grid_screw_centre_mm": [
+          32.9,
+          3.0
+        ],
+        "nominal_m3_radial_clearance_mm": 0.125,
+        "fits": true
+      },
+      {
+        "slot_centre_mm": [
+          32.85,
+          125.5
+        ],
+        "rail_grid_screw_centre_mm": [
+          32.9,
+          125.5
+        ],
+        "nominal_m3_radial_clearance_mm": 0.125,
+        "fits": true
+      }
+    ],
+    "expected_slot_count": 4,
+    "passed": true
+  }
+}

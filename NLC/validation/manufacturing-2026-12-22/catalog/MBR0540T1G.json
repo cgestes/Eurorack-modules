@@ -1,0 +1,2064 @@
+{
+  "query": "MBR0540T1G",
+  "observed_at_utc": "2026-12-22T17:02:07.505206+00:00",
+  "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
+  "response": {
+    "code": 200,
+    "data": {
+      "componentPageInfo": {
+        "total": 11,
+        "list": [
+          {
+            "componentId": 22070,
+            "componentLibraryType": "expand",
+            "stockCount": 222555,
+            "componentTypeEn": "Schottky Diodes",
+            "erpComponentName": "MBR0540T1G",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/schottky-diodes_onsemi-mbr0540t1g_C21353.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 99,
+                "productPrice": 0.0538
+              },
+              {
+                "startNumber": 100,
+                "endNumber": 299,
+                "productPrice": 0.0422
+              },
+              {
+                "startNumber": 300,
+                "endNumber": 2999,
+                "productPrice": 0.0364
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 5999,
+                "productPrice": 0.0315
+              },
+              {
+                "startNumber": 6000,
+                "endNumber": 8999,
+                "productPrice": 0.0297
+              },
+              {
+                "startNumber": 9000,
+                "endNumber": -1,
+                "productPrice": 0.0285
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 3000,
+                "endNumber": 5999,
+                "productPrice": 0.0303
+              },
+              {
+                "startNumber": 100,
+                "endNumber": 299,
+                "productPrice": 0.0407
+              },
+              {
+                "startNumber": 300,
+                "endNumber": 2999,
+                "productPrice": 0.035
+              },
+              {
+                "startNumber": 6000,
+                "endNumber": 8999,
+                "productPrice": 0.0286
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 99,
+                "productPrice": 0.0518
+              },
+              {
+                "startNumber": 9000,
+                "endNumber": -1,
+                "productPrice": 0.0275
+              }
+            ],
+            "firstSortAccessId": "2dc9a747be3d4be78948b03a3063559a",
+            "secondSortAccessId": "8c33c764fe0c4284aa9a8a0e84b8be11",
+            "canPresaleNumber": 219732,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "onsemi-MBR0540T1G/C21353",
+            "leastPatchNumber": 5,
+            "lossNumber": 4,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": true,
+            "estimateDate": "11",
+            "fullReelPrice": null,
+            "encapsulationNumber": 3000,
+            "shopCostPrice": 0.16839,
+            "preMinPurchaseNum": 214,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0538,
+            "componentCode": "C21353",
+            "componentBrandEn": "onsemi",
+            "componentModelEn": "MBR0540T1G",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821113653000908800-C21353-front.jpg",
+            "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2409302135_onsemi-MBR0540T1G_C21353.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8586172830505033728-C21353.pdf?response-content-disposition=attachment%3B%20filename%3DC21353.pdf%3B%20filename%2A%3DUTF-8%27%27C21353.pdf&x-oss-date=20261222T170207Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=469c55fec6220c93e1c2db27092144ebdb25a7f2e20cc37e4f524b61eb667a35",
+            "dataManualOfficialLink": "",
+            "componentName": "onsemi MBR0540T1G",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821113651902816256-C21353-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821113651902816256-C21353-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821113653000908800-C21353-front.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821113653693104128-C21353-%25E5%258F%258D%25E9%259D%25A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821113654917435392-C21353-back.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821113655656308736-C21353-%25E7%2599%25BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821113657044897792-C21353-white.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821113658315497472-C21353-%25E5%258C%2585%25E8%25A3%2585.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821113659342561280-C21353-package.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOD-123",
+            "describe": "-55\u2103~+150\u2103 1 Independent 20uA@40V 40V 5.5A 500mA 510mV@500mA SOD-123 Schottky Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage - Forward(Vf@If)",
+                "attribute_value_name": "510mV@500mA"
+              },
+              {
+                "attribute_name_en": "Non-Repetitive Peak Forward Surge Current",
+                "attribute_value_name": "5.5A"
+              },
+              {
+                "attribute_name_en": "Voltage - DC Reverse(Vr)",
+                "attribute_value_name": "40V"
+              },
+              {
+                "attribute_name_en": "Operating Junction Temperature Range",
+                "attribute_value_name": "-55\u2103~+150\u2103"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "1 Independent"
+              },
+              {
+                "attribute_name_en": "Current - Rectified",
+                "attribute_value_name": "500mA"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "20uA@40V"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Schottky Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>MBR0540T1G</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 79681,
+            "componentLibraryType": "expand",
+            "stockCount": 22792,
+            "componentTypeEn": "Schottky Diodes",
+            "erpComponentName": "LMBR0540T1G",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/schottky-diodes_lrc-lmbr0540t1g_C78545.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 99,
+                "productPrice": 0.0479
+              },
+              {
+                "startNumber": 100,
+                "endNumber": 299,
+                "productPrice": 0.0372
+              },
+              {
+                "startNumber": 300,
+                "endNumber": 2999,
+                "productPrice": 0.0318
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 5999,
+                "productPrice": 0.0269
+              },
+              {
+                "startNumber": 6000,
+                "endNumber": 8999,
+                "productPrice": 0.0237
+              },
+              {
+                "startNumber": 9000,
+                "endNumber": -1,
+                "productPrice": 0.022
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 99,
+                "productPrice": 0.0462
+              },
+              {
+                "startNumber": 100,
+                "endNumber": 299,
+                "productPrice": 0.0358
+              },
+              {
+                "startNumber": 6000,
+                "endNumber": 8999,
+                "productPrice": 0.0228
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 5999,
+                "productPrice": 0.0259
+              },
+              {
+                "startNumber": 300,
+                "endNumber": 2999,
+                "productPrice": 0.0306
+              },
+              {
+                "startNumber": 9000,
+                "endNumber": -1,
+                "productPrice": 0.0212
+              }
+            ],
+            "firstSortAccessId": "2dc9a747be3d4be78948b03a3063559a",
+            "secondSortAccessId": "8c33c764fe0c4284aa9a8a0e84b8be11",
+            "canPresaleNumber": 22633,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "LRC-LMBR0540T1G/C78545",
+            "leastPatchNumber": 15,
+            "lossNumber": 4,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 3000,
+            "shopCostPrice": 0.10026,
+            "preMinPurchaseNum": 243,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0479,
+            "componentCode": "C78545",
+            "componentBrandEn": "LRC",
+            "componentModelEn": "LMBR0540T1G",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821131197359034368-C78545-front.jpg",
+            "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_1809200018_LRC-LMBR0540T1G_C78545.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8586175998341615616-C78545.pdf?response-content-disposition=attachment%3B%20filename%3DC78545.pdf%3B%20filename%2A%3DUTF-8%27%27C78545.pdf&x-oss-date=20261222T170207Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=50f6ba70ea5ac1d8cd5ebb7961955183b3bed9f8cc246e5796d3b576418313cc",
+            "dataManualOfficialLink": "",
+            "componentName": "LRC LMBR0540T1G",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821131196822433792-C78545-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821131196822433792-C78545-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821131197359034368-C78545-front.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821131198072741888-C78545-%25E5%258F%258D%25E9%259D%25A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821131199272452096-C78545-back.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821131200468099072-C78545-%25E7%2599%25BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821131201881579520-C78545-white.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821131203181268992-C78545-%25E5%258C%2585%25E8%25A3%2585.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821131204674850816-C78545-package.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOD-123",
+            "describe": "-55\u2103~+150\u2103 1 Independent 10uA 40V 5.5A 500mA 550mV SOD-123 Schottky Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage - Forward(Vf@If)",
+                "attribute_value_name": "550mV"
+              },
+              {
+                "attribute_name_en": "Power Dissipation",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Non-Repetitive Peak Forward Surge Current",
+                "attribute_value_name": "5.5A"
+              },
+              {
+                "attribute_name_en": "Voltage - DC Reverse(Vr)",
+                "attribute_value_name": "40V"
+              },
+              {
+                "attribute_name_en": "Operating Junction Temperature Range",
+                "attribute_value_name": "-55\u2103~+150\u2103"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "1 Independent"
+              },
+              {
+                "attribute_name_en": "Current - Rectified",
+                "attribute_value_name": "500mA"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "10uA"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Schottky Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "L<span class='lucene_highlight_class'>MBR0540T1G</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 3531052,
+            "componentLibraryType": "expand",
+            "stockCount": 24401,
+            "componentTypeEn": "Schottky Diodes",
+            "erpComponentName": "MBR0540T1G",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/schottky-diodes_fuxinsemi-mbr0540t1g_C3018524.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 199,
+                "productPrice": 0.0272
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 599,
+                "productPrice": 0.0219
+              },
+              {
+                "startNumber": 600,
+                "endNumber": 2999,
+                "productPrice": 0.0189
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 8999,
+                "productPrice": 0.0173
+              },
+              {
+                "startNumber": 9000,
+                "endNumber": 20999,
+                "productPrice": 0.0157
+              },
+              {
+                "startNumber": 21000,
+                "endNumber": -1,
+                "productPrice": 0.0149
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 199,
+                "productPrice": 0.0262
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 599,
+                "productPrice": 0.0211
+              },
+              {
+                "startNumber": 600,
+                "endNumber": 2999,
+                "productPrice": 0.0182
+              },
+              {
+                "startNumber": 21000,
+                "endNumber": -1,
+                "productPrice": 0.0143
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 8999,
+                "productPrice": 0.0167
+              },
+              {
+                "startNumber": 9000,
+                "endNumber": 20999,
+                "productPrice": 0.0151
+              }
+            ],
+            "firstSortAccessId": "2dc9a747be3d4be78948b03a3063559a",
+            "secondSortAccessId": "8c33c764fe0c4284aa9a8a0e84b8be11",
+            "canPresaleNumber": 24214,
+            "componentProductType": 0,
+            "mergedComponentCode": "",
+            "urlSuffix": "FUXINSEMI-MBR0540T1G/C3018524",
+            "leastPatchNumber": 20,
+            "lossNumber": 8,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": "",
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 3000,
+            "shopCostPrice": 0.06,
+            "preMinPurchaseNum": 412,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0272,
+            "componentCode": "C3018524",
+            "componentBrandEn": "FUXINSEMI",
+            "componentModelEn": "MBR0540T1G",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822109952668868608-C3018524/C3018524-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2205161616_FUXINSEMI-MBR0540T1G_C3018524.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8589835799610097664-C3018524.pdf?response-content-disposition=attachment%3B%20filename%3DC3018524.pdf%3B%20filename%2A%3DUTF-8%27%27C3018524.pdf&x-oss-date=20261222T170207Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=6a533cf9b1163d7322969cccba222ac2697dcee0ee2d0358477dd9bd4838f618",
+            "dataManualOfficialLink": "",
+            "componentName": "FUXINSEMI MBR0540T1G",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822109951904419840-C3018524/C3018524-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822109951904419840-C3018524/C3018524-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822109952668868608-C3018524/C3018524-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822109952303284224-C3018524/C3018524-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822109953792942080-C3018524/C3018524-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822109952328994816-C3018524/C3018524-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822109954580791296-C3018524/C3018524-%E7%99%BD.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822109952932700160-C3018524/C3018524-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822109954827984896-C3018524/C3018524-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOD-123",
+            "describe": "-55\u2103~+125\u2103 1 Independent 20uA@40V 40V 500mA 620mV@1A SOD-123 Schottky Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage - Forward(Vf@If)",
+                "attribute_value_name": "620mV@1A"
+              },
+              {
+                "attribute_name_en": "Power Dissipation",
+                "attribute_value_name": "500mW"
+              },
+              {
+                "attribute_name_en": "Non-Repetitive Peak Forward Surge Current",
+                "attribute_value_name": "5.5A"
+              },
+              {
+                "attribute_name_en": "Voltage - DC Reverse(Vr)",
+                "attribute_value_name": "40V"
+              },
+              {
+                "attribute_name_en": "Operating Junction Temperature Range",
+                "attribute_value_name": "-55\u2103~+125\u2103"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "1 Independent"
+              },
+              {
+                "attribute_name_en": "Current - Rectified",
+                "attribute_value_name": "500mA"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "20uA@40V"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Schottky Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>MBR0540T1G</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 6239865,
+            "componentLibraryType": "expand",
+            "stockCount": 5754,
+            "componentTypeEn": "Schottky Diodes",
+            "erpComponentName": "MBR0540T1G",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/schottky-diodes_tokmas-mbr0540t1g_C5377813.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 199,
+                "productPrice": 0.0315
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 599,
+                "productPrice": 0.0253
+              },
+              {
+                "startNumber": 600,
+                "endNumber": 2999,
+                "productPrice": 0.0219
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 8999,
+                "productPrice": 0.0162
+              },
+              {
+                "startNumber": 9000,
+                "endNumber": 20999,
+                "productPrice": 0.0145
+              },
+              {
+                "startNumber": 21000,
+                "endNumber": -1,
+                "productPrice": 0.0135
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 199,
+                "productPrice": 0.0303
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 599,
+                "productPrice": 0.0244
+              },
+              {
+                "startNumber": 600,
+                "endNumber": 2999,
+                "productPrice": 0.0211
+              },
+              {
+                "startNumber": 9000,
+                "endNumber": 20999,
+                "productPrice": 0.0139
+              },
+              {
+                "startNumber": 21000,
+                "endNumber": -1,
+                "productPrice": 0.013
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 8999,
+                "productPrice": 0.0157
+              }
+            ],
+            "firstSortAccessId": "2dc9a747be3d4be78948b03a3063559a",
+            "secondSortAccessId": "8c33c764fe0c4284aa9a8a0e84b8be11",
+            "canPresaleNumber": 5749,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "Tokmas-MBR0540T1G/C5377813",
+            "leastPatchNumber": 15,
+            "lossNumber": 4,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 3000,
+            "shopCostPrice": 0.06986,
+            "preMinPurchaseNum": 357,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0315,
+            "componentCode": "C5377813",
+            "componentBrandEn": "Tokmas",
+            "componentModelEn": "MBR0540T1G",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822451590879887360-C5377813/C5377813-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2312211646_Tokmas-MBR0540T1G_C5377813.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8603164786239172608-C5377813.pdf?response-content-disposition=attachment%3B%20filename%3DC5377813.pdf%3B%20filename%2A%3DUTF-8%27%27C5377813.pdf&x-oss-date=20261222T170207Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=a7b50da10deebecc45e636f19ecd6a67001643cc42107d46a4e6bd1d2d23f6a6",
+            "dataManualOfficialLink": "",
+            "componentName": "Tokmas MBR0540T1G",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822451589743775744-C5377813/C5377813-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822451589743775744-C5377813/C5377813-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822451590879887360-C5377813/C5377813-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822451590100156416-C5377813/C5377813-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822451591101915136-C5377813/C5377813-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822451590079455232-C5377813/C5377813-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822451591216111616-C5377813/C5377813-%E7%99%BD.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822451590435426304-C5377813/C5377813-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822451591685328896-C5377813/C5377813-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOD-123FL",
+            "describe": "-55\u2103~+150\u2103 1 Independent 1A 300uA@40V 40A 40V 550mV@1A SOD-123FL Schottky Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage - Forward(Vf@If)",
+                "attribute_value_name": "550mV@1A"
+              },
+              {
+                "attribute_name_en": "Power Dissipation",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Non-Repetitive Peak Forward Surge Current",
+                "attribute_value_name": "40A"
+              },
+              {
+                "attribute_name_en": "Voltage - DC Reverse(Vr)",
+                "attribute_value_name": "40V"
+              },
+              {
+                "attribute_name_en": "Operating Junction Temperature Range",
+                "attribute_value_name": "-55\u2103~+150\u2103"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "1 Independent"
+              },
+              {
+                "attribute_name_en": "Current - Rectified",
+                "attribute_value_name": "1A"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "300uA@40V"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Schottky Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>MBR0540T1G</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 6258186,
+            "componentLibraryType": "expand",
+            "stockCount": 2594,
+            "componentTypeEn": "Schottky Diodes",
+            "erpComponentName": "S-LMBR0540T1G",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/schottky-diodes_lrc-s-lmbr0540t1g_C5383047.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 99,
+                "productPrice": 0.0525
+              },
+              {
+                "startNumber": 100,
+                "endNumber": 299,
+                "productPrice": 0.0437
+              },
+              {
+                "startNumber": 300,
+                "endNumber": 2999,
+                "productPrice": 0.0391
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 5999,
+                "productPrice": 0.0271
+              },
+              {
+                "startNumber": 6000,
+                "endNumber": 8999,
+                "productPrice": 0.0245
+              },
+              {
+                "startNumber": 9000,
+                "endNumber": -1,
+                "productPrice": 0.023
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 100,
+                "endNumber": 299,
+                "productPrice": 0.0421
+              },
+              {
+                "startNumber": 9000,
+                "endNumber": -1,
+                "productPrice": 0.0222
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 99,
+                "productPrice": 0.0505
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 5999,
+                "productPrice": 0.0261
+              },
+              {
+                "startNumber": 6000,
+                "endNumber": 8999,
+                "productPrice": 0.0236
+              },
+              {
+                "startNumber": 300,
+                "endNumber": 2999,
+                "productPrice": 0.0377
+              }
+            ],
+            "firstSortAccessId": "2dc9a747be3d4be78948b03a3063559a",
+            "secondSortAccessId": "8c33c764fe0c4284aa9a8a0e84b8be11",
+            "canPresaleNumber": 2594,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "LRC-SLMBR0540T1G/C5383047",
+            "leastPatchNumber": 5,
+            "lossNumber": 4,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 3000,
+            "shopCostPrice": 0.11305,
+            "preMinPurchaseNum": 207,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0525,
+            "componentCode": "C5383047",
+            "componentBrandEn": "LRC",
+            "componentModelEn": "S-LMBR0540T1G",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822452438460104704-C5383047/C5383047-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "",
+            "dataManualFileAccessId": "",
+            "dataManualFileAccessIdUrl": null,
+            "dataManualOfficialLink": "",
+            "componentName": "LRC S-LMBR0540T1G",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822452437492170752-C5383047/C5383047-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822452437492170752-C5383047/C5383047-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822452438460104704-C5383047/C5383047-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822452437470248960-C5383047/C5383047-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822452438150537216-C5383047/C5383047-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822452438007795712-C5383047/C5383047-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822452439051501568-C5383047/C5383047-%E7%99%BD.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822452438356467712-C5383047/C5383047-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822452439639515136-C5383047/C5383047-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOD-123",
+            "describe": "SOD-123 Schottky Diodes ROHS",
+            "attributes": null,
+            "rankScore": null,
+            "firstSortName": "Schottky Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "S-L<span class='lucene_highlight_class'>MBR0540T1G</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 21156911,
+            "componentLibraryType": "expand",
+            "stockCount": 1426,
+            "componentTypeEn": "Schottky Diodes",
+            "erpComponentName": "MBR0540T1G",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/schottky-diodes_tech-public-mbr0540t1g_C19829616.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 199,
+                "productPrice": 0.0256
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 599,
+                "productPrice": 0.0204
+              },
+              {
+                "startNumber": 600,
+                "endNumber": 2999,
+                "productPrice": 0.0175
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 8999,
+                "productPrice": 0.0157
+              },
+              {
+                "startNumber": 9000,
+                "endNumber": 20999,
+                "productPrice": 0.0142
+              },
+              {
+                "startNumber": 21000,
+                "endNumber": -1,
+                "productPrice": 0.0134
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 199,
+                "productPrice": 0.0247
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 599,
+                "productPrice": 0.0197
+              },
+              {
+                "startNumber": 600,
+                "endNumber": 2999,
+                "productPrice": 0.0168
+              },
+              {
+                "startNumber": 9000,
+                "endNumber": 20999,
+                "productPrice": 0.0137
+              },
+              {
+                "startNumber": 21000,
+                "endNumber": -1,
+                "productPrice": 0.0129
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 8999,
+                "productPrice": 0.0151
+              }
+            ],
+            "firstSortAccessId": "2dc9a747be3d4be78948b03a3063559a",
+            "secondSortAccessId": "8c33c764fe0c4284aa9a8a0e84b8be11",
+            "canPresaleNumber": 1425,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "TECHPUBLIC-MBR0540T1G/C19829616",
+            "leastPatchNumber": 15,
+            "lossNumber": 4,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 3000,
+            "shopCostPrice": 0.06,
+            "preMinPurchaseNum": 443,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0256,
+            "componentCode": "C19829616",
+            "componentBrandEn": "TECH PUBLIC",
+            "componentModelEn": "MBR0540T1G",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822334047443861504-C19829616/C19829616-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2401191740_TECH-PUBLIC-MBR0540T1G_C19829616.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8590917139279278080-C19829616.pdf?response-content-disposition=attachment%3B%20filename%3DC19829616.pdf%3B%20filename%2A%3DUTF-8%27%27C19829616.pdf&x-oss-date=20261222T170207Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=ec52af6aeb534f526d8d8bd0c6da4f769ebabd7ffb846247b9f39513efd3f744",
+            "dataManualOfficialLink": "",
+            "componentName": "TECH PUBLIC MBR0540T1G",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822334046215610368-C19829616/C19829616-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822334046215610368-C19829616/C19829616-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822334047443861504-C19829616/C19829616-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822334046462529536-C19829616/C19829616-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822334047775621120-C19829616/C19829616-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822334046244155392-C19829616/C19829616-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822334046911729664-C19829616/C19829616-%E7%99%BD.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822334046957187072-C19829616/C19829616-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822334047632875520-C19829616/C19829616-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOD-123",
+            "describe": "1 Independent 20uA@20V 40V 5.5A 500mA 620mV@0.5A SOD-123 Schottky Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage - Forward(Vf@If)",
+                "attribute_value_name": "620mV@0.5A"
+              },
+              {
+                "attribute_name_en": "Power Dissipation",
+                "attribute_value_name": "500mW"
+              },
+              {
+                "attribute_name_en": "Non-Repetitive Peak Forward Surge Current",
+                "attribute_value_name": "5.5A"
+              },
+              {
+                "attribute_name_en": "Voltage - DC Reverse(Vr)",
+                "attribute_value_name": "40V"
+              },
+              {
+                "attribute_name_en": "Operating Junction Temperature Range",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "1 Independent"
+              },
+              {
+                "attribute_name_en": "Current - Rectified",
+                "attribute_value_name": "500mA"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "20uA@20V"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Schottky Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>MBR0540T1G</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 21968540,
+            "componentLibraryType": "expand",
+            "stockCount": 1274,
+            "componentTypeEn": "Schottky Diodes",
+            "erpComponentName": "MBR0540T1G",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/schottky-diodes_hxy-mosfet-mbr0540t1g_C20611940.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 199,
+                "productPrice": 0.0237
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 599,
+                "productPrice": 0.0189
+              },
+              {
+                "startNumber": 600,
+                "endNumber": 2999,
+                "productPrice": 0.0163
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 8999,
+                "productPrice": 0.014
+              },
+              {
+                "startNumber": 9000,
+                "endNumber": 20999,
+                "productPrice": 0.0127
+              },
+              {
+                "startNumber": 21000,
+                "endNumber": -1,
+                "productPrice": 0.0119
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 199,
+                "productPrice": 0.0228
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 599,
+                "productPrice": 0.0182
+              },
+              {
+                "startNumber": 600,
+                "endNumber": 2999,
+                "productPrice": 0.0157
+              },
+              {
+                "startNumber": 9000,
+                "endNumber": 20999,
+                "productPrice": 0.0122
+              },
+              {
+                "startNumber": 21000,
+                "endNumber": -1,
+                "productPrice": 0.0115
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 8999,
+                "productPrice": 0.0135
+              }
+            ],
+            "firstSortAccessId": "2dc9a747be3d4be78948b03a3063559a",
+            "secondSortAccessId": "8c33c764fe0c4284aa9a8a0e84b8be11",
+            "canPresaleNumber": 1214,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "HXYMOSFET-MBR0540T1G/C20611940",
+            "leastPatchNumber": 15,
+            "lossNumber": 4,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 3000,
+            "shopCostPrice": 0.054,
+            "preMinPurchaseNum": 478,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0237,
+            "componentCode": "C20611940",
+            "componentBrandEn": "HXY MOSFET",
+            "componentModelEn": "MBR0540T1G",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822316165679554560-C20611940/C20611940-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2401261512_HXY-MOSFET-MBR0540T1G_C20611940.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8757170671472521216-C20611940.pdf?response-content-disposition=attachment%3B%20filename%3DC20611940.pdf%3B%20filename%2A%3DUTF-8%27%27C20611940.pdf&x-oss-date=20261222T170207Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=aad1c35cefb6bb836d52ae56f87dc0de44837d188fd217938dfcf3cc40667e42",
+            "dataManualOfficialLink": "",
+            "componentName": "HXY MOSFET MBR0540T1G",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822316164927959040-C20611940/C20611940-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822316164927959040-C20611940/C20611940-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822316165679554560-C20611940/C20611940-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822316165590523904-C20611940/C20611940-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822316166346039296-C20611940/C20611940-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822316166395965440-C20611940/C20611940-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822316167185309696-C20611940/C20611940-%E7%99%BD.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822316166706614272-C20611940/C20611940-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822316167944343552-C20611940/C20611940-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOD-123",
+            "describe": "-40\u2103~+125\u2103 40V 5.5A 500mA 550mV@500mA Independent SOD-123 Schottky Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage - Forward(Vf@If)",
+                "attribute_value_name": "550mV@500mA"
+              },
+              {
+                "attribute_name_en": "Power Dissipation",
+                "attribute_value_name": "410mW"
+              },
+              {
+                "attribute_name_en": "Non-Repetitive Peak Forward Surge Current",
+                "attribute_value_name": "5.5A"
+              },
+              {
+                "attribute_name_en": "Voltage - DC Reverse(Vr)",
+                "attribute_value_name": "40V"
+              },
+              {
+                "attribute_name_en": "Operating Junction Temperature Range",
+                "attribute_value_name": "-40\u2103~+125\u2103"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "Standalone"
+              },
+              {
+                "attribute_name_en": "Current - Rectified",
+                "attribute_value_name": "500mA"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "80uA@40V"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Schottky Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>MBR0540T1G</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 29373150,
+            "componentLibraryType": "expand",
+            "stockCount": 265,
+            "componentTypeEn": "Schottky Diodes",
+            "erpComponentName": "MBR0540T1G",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/schottky-diodes_dowo-mbr0540t1g_C27636115.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0178
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2999,
+                "productPrice": 0.0145
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 5999,
+                "productPrice": 0.0101
+              },
+              {
+                "startNumber": 6000,
+                "endNumber": 23999,
+                "productPrice": 0.009
+              },
+              {
+                "startNumber": 24000,
+                "endNumber": 50999,
+                "productPrice": 0.0081
+              },
+              {
+                "startNumber": 51000,
+                "endNumber": -1,
+                "productPrice": 0.0076
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 500,
+                "endNumber": 2999,
+                "productPrice": 0.014
+              },
+              {
+                "startNumber": 24000,
+                "endNumber": 50999,
+                "productPrice": 0.0078
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 5999,
+                "productPrice": 0.0097
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0171
+              },
+              {
+                "startNumber": 6000,
+                "endNumber": 23999,
+                "productPrice": 0.0087
+              },
+              {
+                "startNumber": 51000,
+                "endNumber": -1,
+                "productPrice": 0.0073
+              }
+            ],
+            "firstSortAccessId": "2dc9a747be3d4be78948b03a3063559a",
+            "secondSortAccessId": "8c33c764fe0c4284aa9a8a0e84b8be11",
+            "canPresaleNumber": 189,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "DOWO-MBR0540T1G/C27636115",
+            "leastPatchNumber": 15,
+            "lossNumber": 4,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 3000,
+            "shopCostPrice": 0.037,
+            "preMinPurchaseNum": 623,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0178,
+            "componentCode": "C27636115",
+            "componentBrandEn": "DOWO",
+            "componentModelEn": "MBR0540T1G",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822483881731670016-C27636115/C27636115-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2407091539_DOWO-MBR0540T1G_C27636115.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8603395478784790528-C27636115.pdf?response-content-disposition=attachment%3B%20filename%3DC27636115.pdf%3B%20filename%2A%3DUTF-8%27%27C27636115.pdf&x-oss-date=20261222T170207Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=2deb946c98c201c04f2b0502da71767809c84bb2ef424cf20271383b5c3bcb2a",
+            "dataManualOfficialLink": "",
+            "componentName": "DOWO MBR0540T1G",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822483880414793728-C27636115/C27636115-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822483880414793728-C27636115/C27636115-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822483881731670016-C27636115/C27636115-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822483880868052992-C27636115/C27636115-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822483882042728448-C27636115/C27636115-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822483880783622144-C27636115/C27636115-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822483881425485824-C27636115/C27636115-%E7%99%BD.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822483881492594688-C27636115/C27636115-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822483882784440320-C27636115/C27636115-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOD-123",
+            "describe": "1 Independent 20uA@40V 40V 500mA 510mV@0.5A 5A SOD-123 Schottky Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage - Forward(Vf@If)",
+                "attribute_value_name": "510mV@0.5A"
+              },
+              {
+                "attribute_name_en": "Non-Repetitive Peak Forward Surge Current",
+                "attribute_value_name": "5A"
+              },
+              {
+                "attribute_name_en": "Voltage - DC Reverse(Vr)",
+                "attribute_value_name": "40V"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "1 Independent"
+              },
+              {
+                "attribute_name_en": "Current - Rectified",
+                "attribute_value_name": "500mA"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "20uA@40V"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Schottky Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>MBR0540T1G</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 44306266,
+            "componentLibraryType": "expand",
+            "stockCount": 31997,
+            "componentTypeEn": "Schottky Diodes",
+            "erpComponentName": "MBR0540T1G",
+            "componentSource": "shop",
+            "lcscGoodsUrl": null,
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0186
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2999,
+                "productPrice": 0.0146
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 5999,
+                "productPrice": 0.0124
+              },
+              {
+                "startNumber": 6000,
+                "endNumber": 23999,
+                "productPrice": 0.0111
+              },
+              {
+                "startNumber": 24000,
+                "endNumber": 50999,
+                "productPrice": 0.01
+              },
+              {
+                "startNumber": 51000,
+                "endNumber": -1,
+                "productPrice": 0.0094
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 24000,
+                "endNumber": 50999,
+                "productPrice": 0.0096
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2999,
+                "productPrice": 0.0141
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 5999,
+                "productPrice": 0.012
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0179
+              },
+              {
+                "startNumber": 6000,
+                "endNumber": 23999,
+                "productPrice": 0.0107
+              },
+              {
+                "startNumber": 51000,
+                "endNumber": -1,
+                "productPrice": 0.009
+              }
+            ],
+            "firstSortAccessId": null,
+            "secondSortAccessId": null,
+            "canPresaleNumber": 31968,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "GOODWORK-MBR0540T1G/C42385147",
+            "leastPatchNumber": 15,
+            "lossNumber": 4,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 3000,
+            "shopCostPrice": 0.045,
+            "preMinPurchaseNum": 486,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0186,
+            "componentCode": "C42385147",
+            "componentBrandEn": "GOODWORK",
+            "componentModelEn": "MBR0540T1G",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": null,
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8757815149157720064-C42385147.pdf?response-content-disposition=attachment%3B%20filename%3DC42385147.pdf%3B%20filename%2A%3DUTF-8%27%27C42385147.pdf&x-oss-date=20261222T170207Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=8aac1884ac9620e3daab6b33bc552e0fbe15ffedff390dbb6a1aa772aacbec47",
+            "dataManualOfficialLink": "",
+            "componentName": "GOODWORK MBR0540T1G",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOD-123",
+            "describe": "SOD-123 Schottky Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage - Forward(Vf@If)",
+                "attribute_value_name": "620mV@1A"
+              },
+              {
+                "attribute_name_en": "Power Dissipation",
+                "attribute_value_name": "500mW"
+              },
+              {
+                "attribute_name_en": "Non-Repetitive Peak Forward Surge Current",
+                "attribute_value_name": "5.5A"
+              },
+              {
+                "attribute_name_en": "Voltage - DC Reverse(Vr)",
+                "attribute_value_name": "40V"
+              },
+              {
+                "attribute_name_en": "Operating Junction Temperature Range",
+                "attribute_value_name": "-50\u2103~+150\u2103"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "Standalone"
+              },
+              {
+                "attribute_name_en": "Current - Rectified",
+                "attribute_value_name": "500mA"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "10uA@20V"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Schottky Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>MBR0540T1G</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 21885470,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "Diodes - General Purpose",
+            "erpComponentName": "XMBR0540T1G",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/diodes-general-purpose_flip-electronics-xmbr0540t1g_C20546172.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.3137
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 0.3137
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 199,
+                "productPrice": 0.3137
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.1252
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.121
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.1189
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.1145
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.1206
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 0.3022
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 199,
+                "productPrice": 0.3022
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.3022
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.1166
+              }
+            ],
+            "firstSortAccessId": "2dc9a747be3d4be78948b03a3063559a",
+            "secondSortAccessId": "eee0037aea5346c3802686f5f68f26f6",
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "FlipElectronics-XMBR0540T1G/C20546172",
+            "leastPatchNumber": 5,
+            "lossNumber": 5,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2273,
+            "shopCostPrice": 0.0,
+            "preMinPurchaseNum": 29,
+            "minPurchaseNum": 29,
+            "initialPrice": 0.3137,
+            "componentCode": "C20546172",
+            "componentBrandEn": "Flip Electronics",
+            "componentModelEn": "XMBR0540T1G",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": "",
+            "dataManualFileAccessId": "",
+            "dataManualFileAccessIdUrl": null,
+            "dataManualOfficialLink": "",
+            "componentName": "Flip Electronics XMBR0540T1G",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "-",
+            "describe": "- Diodes - General Purpose ROHS",
+            "attributes": null,
+            "rankScore": null,
+            "firstSortName": "Diodes - General Purpose",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "X<span class='lucene_highlight_class'>MBR0540T1G</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 52861935,
+            "componentLibraryType": "expand",
+            "stockCount": 2836,
+            "componentTypeEn": "Schottky Diodes",
+            "erpComponentName": "MBR0540T1G-MS",
+            "componentSource": "shop",
+            "lcscGoodsUrl": null,
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 199,
+                "productPrice": 0.0362
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 599,
+                "productPrice": 0.0292
+              },
+              {
+                "startNumber": 600,
+                "endNumber": 2999,
+                "productPrice": 0.0253
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 8999,
+                "productPrice": 0.0194
+              },
+              {
+                "startNumber": 9000,
+                "endNumber": 20999,
+                "productPrice": 0.0173
+              },
+              {
+                "startNumber": 21000,
+                "endNumber": -1,
+                "productPrice": 0.0162
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 199,
+                "productPrice": 0.0349
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 599,
+                "productPrice": 0.0281
+              },
+              {
+                "startNumber": 9000,
+                "endNumber": 20999,
+                "productPrice": 0.0167
+              },
+              {
+                "startNumber": 600,
+                "endNumber": 2999,
+                "productPrice": 0.0244
+              },
+              {
+                "startNumber": 21000,
+                "endNumber": -1,
+                "productPrice": 0.0156
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 8999,
+                "productPrice": 0.0187
+              }
+            ],
+            "firstSortAccessId": null,
+            "secondSortAccessId": null,
+            "canPresaleNumber": 2836,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "MSKSEMI-MBR0540T1GMS/C50275683",
+            "leastPatchNumber": 5,
+            "lossNumber": 4,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 3000,
+            "shopCostPrice": 0.08,
+            "preMinPurchaseNum": 309,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0362,
+            "componentCode": "C50275683",
+            "componentBrandEn": "MSKSEMI",
+            "componentModelEn": "MBR0540T1G-MS",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": null,
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8756642846440988672-C50275683.pdf?response-content-disposition=attachment%3B%20filename%3DC50275683.pdf%3B%20filename%2A%3DUTF-8%27%27C50275683.pdf&x-oss-date=20261222T170207Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=59d818fdcc942a94b9a6c1c3ae43e8b77779d0e2e20d4d805961bdf154dbc727",
+            "dataManualOfficialLink": "",
+            "componentName": "MSKSEMI MBR0540T1G-MS",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOD-123",
+            "describe": "-65\u2103~+125\u2103 1 Independent 2A 350mA 40V 5uA@10V 600mV@200mA SOD-123 Schottky Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage - Forward(Vf@If)",
+                "attribute_value_name": "600mV@200mA"
+              },
+              {
+                "attribute_name_en": "Power Dissipation",
+                "attribute_value_name": "400mW"
+              },
+              {
+                "attribute_name_en": "Non-Repetitive Peak Forward Surge Current",
+                "attribute_value_name": "2A"
+              },
+              {
+                "attribute_name_en": "Voltage - DC Reverse(Vr)",
+                "attribute_value_name": "40V"
+              },
+              {
+                "attribute_name_en": "Operating Junction Temperature Range",
+                "attribute_value_name": "-65\u2103~+125\u2103"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "1 Independent"
+              },
+              {
+                "attribute_name_en": "Current - Rectified",
+                "attribute_value_name": "350mA"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "5uA@10V"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Schottky Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>MBR0540T1G</span>-MS",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          }
+        ],
+        "pageNum": 1,
+        "pageSize": 25,
+        "size": 0,
+        "startRow": 0,
+        "endRow": 0,
+        "pages": 1,
+        "prePage": 0,
+        "nextPage": 0,
+        "isFirstPage": false,
+        "isLastPage": false,
+        "hasPreviousPage": false,
+        "hasNextPage": false,
+        "navigatePages": 0,
+        "navigatepageNums": null,
+        "navigateFirstPage": 0,
+        "navigateLastPage": 0
+      },
+      "sortAndCountVoList": null,
+      "presaleTypeList": [],
+      "brandList": [],
+      "basePart": null,
+      "preferredPart": null,
+      "economicPart": null,
+      "standardPart": null,
+      "dataSheetPart": null,
+      "photo": null,
+      "queryString": "MBR0540T1G"
+    },
+    "message": null
+  }
+}

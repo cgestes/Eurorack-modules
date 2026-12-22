@@ -1,0 +1,784 @@
+[
+  {
+    "reference": "C901",
+    "mpn": "GRM21BR61E106KA73L",
+    "lcsc": "C84416",
+    "native_angle_degrees": 90.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 90.0,
+    "centre_mm": [
+      77.45,
+      -63.75
+    ],
+    "native_pad_1_mm": [
+      77.45,
+      -64.7
+    ],
+    "pad_1_net": "+12V"
+  },
+  {
+    "reference": "C902",
+    "mpn": "GRM21BR61E106KA73L",
+    "lcsc": "C84416",
+    "native_angle_degrees": 90.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 90.0,
+    "centre_mm": [
+      62.45,
+      -66.75
+    ],
+    "native_pad_1_mm": [
+      62.45,
+      -67.7
+    ],
+    "pad_1_net": "-12V"
+  },
+  {
+    "reference": "C911",
+    "mpn": "GRM21BR71H104KA01L",
+    "lcsc": "C77082",
+    "native_angle_degrees": -90.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 270.0,
+    "centre_mm": [
+      70.0,
+      -129.3625
+    ],
+    "native_pad_1_mm": [
+      70.0,
+      -128.4125
+    ],
+    "pad_1_net": "+12V"
+  },
+  {
+    "reference": "C912",
+    "mpn": "GRM21BR71H104KA01L",
+    "lcsc": "C77082",
+    "native_angle_degrees": 0.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 180.0,
+    "centre_mm": [
+      70.95,
+      -117.9375
+    ],
+    "native_pad_1_mm": [
+      70.0,
+      -117.9375
+    ],
+    "pad_1_net": "-12V"
+  },
+  {
+    "reference": "C913",
+    "mpn": "GRM21BR71H104KA01L",
+    "lcsc": "C77082",
+    "native_angle_degrees": 90.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 90.0,
+    "centre_mm": [
+      71.905,
+      -61.375
+    ],
+    "native_pad_1_mm": [
+      71.905,
+      -62.325
+    ],
+    "pad_1_net": "+12V"
+  },
+  {
+    "reference": "C914",
+    "mpn": "GRM21BR71H104KA01L",
+    "lcsc": "C77082",
+    "native_angle_degrees": 180.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 0.0,
+    "centre_mm": [
+      65.144999,
+      -69.775
+    ],
+    "native_pad_1_mm": [
+      66.094999,
+      -69.775
+    ],
+    "pad_1_net": "-12V"
+  },
+  {
+    "reference": "D101",
+    "mpn": "LL4148-GS08",
+    "lcsc": "C68883",
+    "native_angle_degrees": 90.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 90.0,
+    "centre_mm": [
+      75.45,
+      -74.25
+    ],
+    "native_pad_1_mm": [
+      75.45,
+      -76.0
+    ],
+    "pad_1_net": "RAZ1_DIODE"
+  },
+  {
+    "reference": "D102",
+    "mpn": "LL4148-GS08",
+    "lcsc": "C68883",
+    "native_angle_degrees": -90.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 270.0,
+    "centre_mm": [
+      64.45,
+      -73.75
+    ],
+    "native_pad_1_mm": [
+      64.45,
+      -72.0
+    ],
+    "pad_1_net": "RAZ1_OFFSET"
+  },
+  {
+    "reference": "D103",
+    "mpn": "ZMM5V1",
+    "lcsc": "C2857180",
+    "native_angle_degrees": 90.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 90.0,
+    "centre_mm": [
+      75.45,
+      -85.75
+    ],
+    "native_pad_1_mm": [
+      75.45,
+      -87.5
+    ],
+    "pad_1_net": "RAZ1_ZENER_K"
+  },
+  {
+    "reference": "D104",
+    "mpn": "ZMM5V1",
+    "lcsc": "C2857180",
+    "native_angle_degrees": 180.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 0.0,
+    "centre_mm": [
+      73.45,
+      -90.25
+    ],
+    "native_pad_1_mm": [
+      75.2,
+      -90.25
+    ],
+    "pad_1_net": "RAZ1_ZENER_K"
+  },
+  {
+    "reference": "D201",
+    "mpn": "LL4148-GS08",
+    "lcsc": "C68883",
+    "native_angle_degrees": 0.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 180.0,
+    "centre_mm": [
+      69.7,
+      -107.75
+    ],
+    "native_pad_1_mm": [
+      67.95,
+      -107.75
+    ],
+    "pad_1_net": "RAZ2_DIODE"
+  },
+  {
+    "reference": "D202",
+    "mpn": "LL4148-GS08",
+    "lcsc": "C68883",
+    "native_angle_degrees": 0.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 180.0,
+    "centre_mm": [
+      69.7,
+      -104.75
+    ],
+    "native_pad_1_mm": [
+      67.95,
+      -104.75
+    ],
+    "pad_1_net": "RAZ2_OFFSET"
+  },
+  {
+    "reference": "D203",
+    "mpn": "ZMM5V1",
+    "lcsc": "C2857180",
+    "native_angle_degrees": 0.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 180.0,
+    "centre_mm": [
+      69.7,
+      -110.75
+    ],
+    "native_pad_1_mm": [
+      67.95,
+      -110.75
+    ],
+    "pad_1_net": "RAZ2_ZENER_K"
+  },
+  {
+    "reference": "D204",
+    "mpn": "ZMM5V1",
+    "lcsc": "C2857180",
+    "native_angle_degrees": 0.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 180.0,
+    "centre_mm": [
+      75.7,
+      -110.75
+    ],
+    "native_pad_1_mm": [
+      73.95,
+      -110.75
+    ],
+    "pad_1_net": "RAZ2_ZENER_K"
+  },
+  {
+    "reference": "D901",
+    "mpn": "MBR0540T1G",
+    "lcsc": "C21353",
+    "native_angle_degrees": 180.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 0.0,
+    "centre_mm": [
+      67.45,
+      -60.25
+    ],
+    "native_pad_1_mm": [
+      69.1,
+      -60.25
+    ],
+    "pad_1_net": "+12V"
+  },
+  {
+    "reference": "D902",
+    "mpn": "MBR0540T1G",
+    "lcsc": "C21353",
+    "native_angle_degrees": 0.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 180.0,
+    "centre_mm": [
+      75.95,
+      -60.25
+    ],
+    "native_pad_1_mm": [
+      74.3,
+      -60.25
+    ],
+    "pad_1_net": "RAW_N"
+  },
+  {
+    "reference": "R101",
+    "mpn": "RC0805FR-0710KL",
+    "lcsc": "C84376",
+    "native_angle_degrees": -90.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 270.0,
+    "centre_mm": [
+      73.95,
+      -69.25
+    ],
+    "native_pad_1_mm": [
+      73.95,
+      -68.3375
+    ],
+    "pad_1_net": "+12V"
+  },
+  {
+    "reference": "R102",
+    "mpn": "RC0805FR-0710KL",
+    "lcsc": "C84376",
+    "native_angle_degrees": 90.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 90.0,
+    "centre_mm": [
+      64.95,
+      -84.75
+    ],
+    "native_pad_1_mm": [
+      64.95,
+      -85.6625
+    ],
+    "pad_1_net": "-12V"
+  },
+  {
+    "reference": "R103",
+    "mpn": "RC0805FR-0710KL",
+    "lcsc": "C84376",
+    "native_angle_degrees": 180.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 0.0,
+    "centre_mm": [
+      68.45,
+      -89.25
+    ],
+    "native_pad_1_mm": [
+      69.3625,
+      -89.25
+    ],
+    "pad_1_net": "RAZ1_CV_W"
+  },
+  {
+    "reference": "R104",
+    "mpn": "RC0805FR-0710KL",
+    "lcsc": "C84376",
+    "native_angle_degrees": -90.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 270.0,
+    "centre_mm": [
+      62.45,
+      -84.75
+    ],
+    "native_pad_1_mm": [
+      62.45,
+      -83.8375
+    ],
+    "pad_1_net": "RAZ1_DIODE"
+  },
+  {
+    "reference": "R105",
+    "mpn": "RC0805FR-0710KL",
+    "lcsc": "C84376",
+    "native_angle_degrees": 0.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 180.0,
+    "centre_mm": [
+      63.95,
+      -115.25
+    ],
+    "native_pad_1_mm": [
+      63.0375,
+      -115.25
+    ],
+    "pad_1_net": "RAZ1_IN"
+  },
+  {
+    "reference": "R106",
+    "mpn": "RC0805FR-0710KL",
+    "lcsc": "C84376",
+    "native_angle_degrees": 90.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 90.0,
+    "centre_mm": [
+      64.45,
+      -88.75
+    ],
+    "native_pad_1_mm": [
+      64.45,
+      -89.6625
+    ],
+    "pad_1_net": "RAZ1_IN"
+  },
+  {
+    "reference": "R107",
+    "mpn": "RC0805FR-0710KL",
+    "lcsc": "C84376",
+    "native_angle_degrees": 90.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 90.0,
+    "centre_mm": [
+      69.45,
+      -92.25
+    ],
+    "native_pad_1_mm": [
+      69.45,
+      -93.1625
+    ],
+    "pad_1_net": "RAZ1_OFFSET"
+  },
+  {
+    "reference": "R108",
+    "mpn": "RC0805FR-0747KL",
+    "lcsc": "C126351",
+    "native_angle_degrees": 90.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 90.0,
+    "centre_mm": [
+      62.45,
+      -61.75
+    ],
+    "native_pad_1_mm": [
+      62.45,
+      -62.6625
+    ],
+    "pad_1_net": "RAZ1_TOP"
+  },
+  {
+    "reference": "R109",
+    "mpn": "RC0805FR-0722KL",
+    "lcsc": "C114565",
+    "native_angle_degrees": 0.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 180.0,
+    "centre_mm": [
+      69.7,
+      -95.75
+    ],
+    "native_pad_1_mm": [
+      68.7875,
+      -95.75
+    ],
+    "pad_1_net": "RAZ1_BOTTOM"
+  },
+  {
+    "reference": "R110",
+    "mpn": "RC0805FR-0710KL",
+    "lcsc": "C84376",
+    "native_angle_degrees": 0.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 180.0,
+    "centre_mm": [
+      65.95,
+      -95.75
+    ],
+    "native_pad_1_mm": [
+      65.0375,
+      -95.75
+    ],
+    "pad_1_net": "RAZ1_IN"
+  },
+  {
+    "reference": "R111",
+    "mpn": "RC0805FR-0710KL",
+    "lcsc": "C84376",
+    "native_angle_degrees": 0.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 180.0,
+    "centre_mm": [
+      71.45,
+      -75.25
+    ],
+    "native_pad_1_mm": [
+      70.5375,
+      -75.25
+    ],
+    "pad_1_net": "RAZ1_SUM"
+  },
+  {
+    "reference": "R112",
+    "mpn": "RC0805FR-071KL",
+    "lcsc": "C95781",
+    "native_angle_degrees": 0.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 180.0,
+    "centre_mm": [
+      75.95,
+      -95.75
+    ],
+    "native_pad_1_mm": [
+      75.0375,
+      -95.75
+    ],
+    "pad_1_net": "RAZ1_MIX"
+  },
+  {
+    "reference": "R113",
+    "mpn": "CRCW08051K00FKEAHP",
+    "lcsc": "C844603",
+    "native_angle_degrees": -90.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 270.0,
+    "centre_mm": [
+      75.95,
+      -98.75
+    ],
+    "native_pad_1_mm": [
+      75.95,
+      -97.8375
+    ],
+    "pad_1_net": "RAZ1_CLIP"
+  },
+  {
+    "reference": "R201",
+    "mpn": "RC0805FR-0710KL",
+    "lcsc": "C84376",
+    "native_angle_degrees": 90.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 90.0,
+    "centre_mm": [
+      74.2,
+      -104.0
+    ],
+    "native_pad_1_mm": [
+      74.2,
+      -104.9125
+    ],
+    "pad_1_net": "+12V"
+  },
+  {
+    "reference": "R202",
+    "mpn": "RC0805FR-0710KL",
+    "lcsc": "C84376",
+    "native_angle_degrees": 90.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 90.0,
+    "centre_mm": [
+      65.2,
+      -104.0
+    ],
+    "native_pad_1_mm": [
+      65.2,
+      -104.9125
+    ],
+    "pad_1_net": "-12V"
+  },
+  {
+    "reference": "R203",
+    "mpn": "RC0805FR-0710KL",
+    "lcsc": "C84376",
+    "native_angle_degrees": 0.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 180.0,
+    "centre_mm": [
+      64.45,
+      -110.0
+    ],
+    "native_pad_1_mm": [
+      63.5375,
+      -110.0
+    ],
+    "pad_1_net": "RAZ2_CV_W"
+  },
+  {
+    "reference": "R204",
+    "mpn": "RC0805FR-0710KL",
+    "lcsc": "C84376",
+    "native_angle_degrees": 90.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 90.0,
+    "centre_mm": [
+      72.95,
+      -97.75
+    ],
+    "native_pad_1_mm": [
+      72.95,
+      -98.6625
+    ],
+    "pad_1_net": "RAZ2_DIODE"
+  },
+  {
+    "reference": "R205",
+    "mpn": "RC0805FR-0710KL",
+    "lcsc": "C84376",
+    "native_angle_degrees": 90.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 90.0,
+    "centre_mm": [
+      74.95,
+      -114.75
+    ],
+    "native_pad_1_mm": [
+      74.95,
+      -115.6625
+    ],
+    "pad_1_net": "RAZ2_IN"
+  },
+  {
+    "reference": "R206",
+    "mpn": "RC0805FR-0710KL",
+    "lcsc": "C84376",
+    "native_angle_degrees": -90.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 270.0,
+    "centre_mm": [
+      77.45,
+      -114.75
+    ],
+    "native_pad_1_mm": [
+      77.45,
+      -113.8375
+    ],
+    "pad_1_net": "RAZ2_IN"
+  },
+  {
+    "reference": "R207",
+    "mpn": "RC0805FR-0710KL",
+    "lcsc": "C84376",
+    "native_angle_degrees": 0.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 180.0,
+    "centre_mm": [
+      69.95,
+      -98.25
+    ],
+    "native_pad_1_mm": [
+      69.0375,
+      -98.25
+    ],
+    "pad_1_net": "RAZ2_OFFSET"
+  },
+  {
+    "reference": "R208",
+    "mpn": "RC0805FR-0747KL",
+    "lcsc": "C126351",
+    "native_angle_degrees": 90.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 90.0,
+    "centre_mm": [
+      62.95,
+      -96.75
+    ],
+    "native_pad_1_mm": [
+      62.95,
+      -97.6625
+    ],
+    "pad_1_net": "RAZ2_TOP"
+  },
+  {
+    "reference": "R209",
+    "mpn": "RC0805FR-0722KL",
+    "lcsc": "C114565",
+    "native_angle_degrees": 180.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 0.0,
+    "centre_mm": [
+      65.95,
+      -98.25
+    ],
+    "native_pad_1_mm": [
+      66.8625,
+      -98.25
+    ],
+    "pad_1_net": "RAZ2_BOTTOM"
+  },
+  {
+    "reference": "R210",
+    "mpn": "RC0805FR-0710KL",
+    "lcsc": "C84376",
+    "native_angle_degrees": 90.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 90.0,
+    "centre_mm": [
+      77.45,
+      -107.25
+    ],
+    "native_pad_1_mm": [
+      77.45,
+      -108.1625
+    ],
+    "pad_1_net": "RAZ2_IN"
+  },
+  {
+    "reference": "R211",
+    "mpn": "RC0805FR-0710KL",
+    "lcsc": "C84376",
+    "native_angle_degrees": 180.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 0.0,
+    "centre_mm": [
+      63.95,
+      -100.75
+    ],
+    "native_pad_1_mm": [
+      64.8625,
+      -100.75
+    ],
+    "pad_1_net": "RAZ2_SUM"
+  },
+  {
+    "reference": "R212",
+    "mpn": "RC0805FR-071KL",
+    "lcsc": "C95781",
+    "native_angle_degrees": -90.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 270.0,
+    "centre_mm": [
+      62.45,
+      -103.75
+    ],
+    "native_pad_1_mm": [
+      62.45,
+      -102.8375
+    ],
+    "pad_1_net": "RAZ2_MIX"
+  },
+  {
+    "reference": "R213",
+    "mpn": "CRCW08051K00FKEAHP",
+    "lcsc": "C844603",
+    "native_angle_degrees": -90.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 270.0,
+    "centre_mm": [
+      71.95,
+      -133.25
+    ],
+    "native_pad_1_mm": [
+      71.95,
+      -132.3375
+    ],
+    "pad_1_net": "RAZ2_CLIP"
+  },
+  {
+    "reference": "R301",
+    "mpn": "RC0805FR-071KL",
+    "lcsc": "C95781",
+    "native_angle_degrees": -90.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 270.0,
+    "centre_mm": [
+      76.95,
+      -102.75
+    ],
+    "native_pad_1_mm": [
+      76.95,
+      -101.8375
+    ],
+    "pad_1_net": "RAZ1_CLIP"
+  },
+  {
+    "reference": "R302",
+    "mpn": "RC0805FR-071KL",
+    "lcsc": "C95781",
+    "native_angle_degrees": 0.0,
+    "package_offset_degrees": 0,
+    "cpl_rotation_degrees": 180.0,
+    "centre_mm": [
+      68.45,
+      -133.75
+    ],
+    "native_pad_1_mm": [
+      67.5375,
+      -133.75
+    ],
+    "pad_1_net": "RAZ1_CV"
+  },
+  {
+    "reference": "U1",
+    "mpn": "TL074CPWR",
+    "lcsc": "C96507",
+    "native_angle_degrees": 90.0,
+    "package_offset_degrees": 270,
+    "cpl_rotation_degrees": 0.0,
+    "centre_mm": [
+      69.95,
+      -123.25
+    ],
+    "native_pad_1_mm": [
+      71.9,
+      -126.1125
+    ],
+    "pad_1_net": "RAZ1_TOP"
+  },
+  {
+    "reference": "U2",
+    "mpn": "TL072CDT",
+    "lcsc": "C6961",
+    "native_angle_degrees": 90.0,
+    "package_offset_degrees": 270,
+    "cpl_rotation_degrees": 0.0,
+    "centre_mm": [
+      69.95,
+      -67.25
+    ],
+    "native_pad_1_mm": [
+      71.855,
+      -69.725
+    ],
+    "pad_1_net": "RAZ1_MIX"
+  }
+]

@@ -1,0 +1,430 @@
+{
+  "query": "MMBFJ309LT1G",
+  "observed_at_utc": "2026-12-22T17:01:51.944251+00:00",
+  "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
+  "response": {
+    "code": 200,
+    "data": {
+      "componentPageInfo": {
+        "total": 2,
+        "list": [
+          {
+            "componentId": 59049,
+            "componentLibraryType": "expand",
+            "stockCount": 25907,
+            "componentTypeEn": "JFETs",
+            "erpComponentName": "MMBFJ309LT1G",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/jfets_onsemi-mmbfj309lt1g_C58012.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.165
+              },
+              {
+                "startNumber": 50,
+                "endNumber": 149,
+                "productPrice": 0.128
+              },
+              {
+                "startNumber": 150,
+                "endNumber": 499,
+                "productPrice": 0.112
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2999,
+                "productPrice": 0.0922
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 5999,
+                "productPrice": 0.0834
+              },
+              {
+                "startNumber": 6000,
+                "endNumber": -1,
+                "productPrice": 0.078
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 3000,
+                "endNumber": 5999,
+                "productPrice": 0.0803
+              },
+              {
+                "startNumber": 6000,
+                "endNumber": -1,
+                "productPrice": 0.0752
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2999,
+                "productPrice": 0.0888
+              },
+              {
+                "startNumber": 150,
+                "endNumber": 499,
+                "productPrice": 0.1079
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.159
+              },
+              {
+                "startNumber": 50,
+                "endNumber": 149,
+                "productPrice": 0.1233
+              }
+            ],
+            "firstSortAccessId": "af6f8457ec9d400e9ccbfa9dd9889152",
+            "secondSortAccessId": "8a2f84b796a34c98b8a29f234f3b0de9",
+            "canPresaleNumber": 25846,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "onsemi-MMBFJ309LT1G/C58012",
+            "leastPatchNumber": 5,
+            "lossNumber": 2,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": true,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 3000,
+            "shopCostPrice": 0.45207,
+            "preMinPurchaseNum": 71,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.165,
+            "componentCode": "C58012",
+            "componentBrandEn": "onsemi",
+            "componentModelEn": "MMBFJ309LT1G",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821191195259838464-C58012/C58012-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810301520_onsemi-MMBFJ309LT1G_C58012.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8586179621704642560-C58012.pdf?response-content-disposition=attachment%3B%20filename%3DC58012.pdf%3B%20filename%2A%3DUTF-8%27%27C58012.pdf&x-oss-date=20261222T170151Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=cd14345c9be2d219cdfc5235b34e09dfdda3d7262d158e3c5694d4e4af5377f9",
+            "dataManualOfficialLink": "",
+            "componentName": "onsemi MMBFJ309LT1G",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821191193967722496-C58012/C58012-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821191193967722496-C58012/C58012-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821191195259838464-C58012/C58012-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821191196568051712-C58012/C58012-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821191197830811648-C58012/C58012-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821191199118598144-C58012/C58012-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821191200389062656-C58012/C58012-%E7%99%BD.jpg",
+                "fileType": 3
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOT-23",
+            "describe": "SOT-23 JFETs ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "-55\u2103~+150\u2103"
+              },
+              {
+                "attribute_name_en": "Ciss-Input Capacitance",
+                "attribute_value_name": "5pF"
+              },
+              {
+                "attribute_name_en": "Configuration",
+                "attribute_value_name": "Standalone"
+              },
+              {
+                "attribute_name_en": "Drain Current (Idss)",
+                "attribute_value_name": "30mA"
+              },
+              {
+                "attribute_name_en": "Number",
+                "attribute_value_name": "1 N-channel"
+              },
+              {
+                "attribute_name_en": "FET Type",
+                "attribute_value_name": "N-Channel"
+              },
+              {
+                "attribute_name_en": "Reverse Transfer Capacitance (Crss)",
+                "attribute_value_name": "2.5pF"
+              },
+              {
+                "attribute_name_en": "Gate-Source Breakdown Voltage (Vgss)",
+                "attribute_value_name": "25V"
+              },
+              {
+                "attribute_name_en": "Output Capacitance(Coss)",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Pd - Power Dissipation",
+                "attribute_value_name": "225mW"
+              },
+              {
+                "attribute_name_en": "RDS(on)",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Gate-Source Cutoff Voltage (VGS(off))",
+                "attribute_value_name": "4V"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "JFETs",
+            "secondSortName": "Transistors/Thyristors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>MMBFJ309LT1G</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 959765,
+            "componentLibraryType": "expand",
+            "stockCount": 6289,
+            "componentTypeEn": "JFETs",
+            "erpComponentName": "SMMBFJ309LT1G",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/jfets_onsemi-smmbfj309lt1g_C894336.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.3396
+              },
+              {
+                "startNumber": 50,
+                "endNumber": 149,
+                "productPrice": 0.2633
+              },
+              {
+                "startNumber": 150,
+                "endNumber": 499,
+                "productPrice": 0.2306
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2999,
+                "productPrice": 0.1897
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 5999,
+                "productPrice": 0.1715
+              },
+              {
+                "startNumber": 6000,
+                "endNumber": -1,
+                "productPrice": 0.1607
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 6000,
+                "endNumber": -1,
+                "productPrice": 0.1548
+              },
+              {
+                "startNumber": 50,
+                "endNumber": 149,
+                "productPrice": 0.2536
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.3271
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 5999,
+                "productPrice": 0.1653
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2999,
+                "productPrice": 0.1827
+              },
+              {
+                "startNumber": 150,
+                "endNumber": 499,
+                "productPrice": 0.2221
+              }
+            ],
+            "firstSortAccessId": "af6f8457ec9d400e9ccbfa9dd9889152",
+            "secondSortAccessId": "8a2f84b796a34c98b8a29f234f3b0de9",
+            "canPresaleNumber": 6289,
+            "componentProductType": 0,
+            "mergedComponentCode": "",
+            "urlSuffix": "onsemi-SMMBFJ309LT1G/C894336",
+            "leastPatchNumber": 5,
+            "lossNumber": 0,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": "",
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 3000,
+            "shopCostPrice": 0.93057,
+            "preMinPurchaseNum": 27,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.3396,
+            "componentCode": "C894336",
+            "componentBrandEn": "onsemi",
+            "componentModelEn": "SMMBFJ309LT1G",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2210202201_onsemi-SMMBFJ309LT1G_C894336.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8589986719333449728-C894336.pdf?response-content-disposition=attachment%3B%20filename%3DC894336.pdf%3B%20filename%2A%3DUTF-8%27%27C894336.pdf&x-oss-date=20261222T170151Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi6zTfODzvqsW9K%2BgcET90ng6Tr1Hp4HqpDz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qfcY%2FBoA557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWmouWv1XAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkIDneu6aKWD5sagAG1oefzMy8B7l5oEMOJ1UT4bPt5I29%2BBwHgcWfK9LPxFU53ln49oirPmtloglw4%2Bywv6T%2BKffpzUH%2BXJsKUG%2FtjkM0FN9Q4r491FWe%2Bbv4jB8SRu%2BejqUQ0uNu4c%2FxpvdoYF%2BzGQ9tRZPPdYWssrLPWbQMkdycY1jywT2PfNDWVIiAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jof7ZGSt7CmKrbL6xoB2kHDAF%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=982c4f46ce05fcce227bef255fca16590180fa1f2ba55fb7c7f5aea3a56c4da3",
+            "dataManualOfficialLink": "",
+            "componentName": "onsemi SMMBFJ309LT1G",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOT-23-3",
+            "describe": "-55\u2103~+150\u2103 1 N-channel 1V 225mW 25V 30mA 5pF N-Channel SOT-23-3 JFETs ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "-55\u2103~+150\u2103"
+              },
+              {
+                "attribute_name_en": "Ciss-Input Capacitance",
+                "attribute_value_name": "5pF"
+              },
+              {
+                "attribute_name_en": "Drain Current (Idss)",
+                "attribute_value_name": "30mA"
+              },
+              {
+                "attribute_name_en": "Configuration",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Number",
+                "attribute_value_name": "1 N-channel"
+              },
+              {
+                "attribute_name_en": "FET Type",
+                "attribute_value_name": "N-Channel"
+              },
+              {
+                "attribute_name_en": "Reverse Transfer Capacitance (Crss)",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Gate-Source Breakdown Voltage (Vgss)",
+                "attribute_value_name": "25V"
+              },
+              {
+                "attribute_name_en": "Output Capacitance(Coss)",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Pd - Power Dissipation",
+                "attribute_value_name": "225mW"
+              },
+              {
+                "attribute_name_en": "RDS(on)",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Gate-Source Cutoff Voltage (VGS(off))",
+                "attribute_value_name": "1V"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "JFETs",
+            "secondSortName": "Transistors/Thyristors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "S<span class='lucene_highlight_class'>MMBFJ309LT1G</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          }
+        ],
+        "pageNum": 1,
+        "pageSize": 25,
+        "size": 0,
+        "startRow": 0,
+        "endRow": 0,
+        "pages": 1,
+        "prePage": 0,
+        "nextPage": 0,
+        "isFirstPage": false,
+        "isLastPage": false,
+        "hasPreviousPage": false,
+        "hasNextPage": false,
+        "navigatePages": 0,
+        "navigatepageNums": null,
+        "navigateFirstPage": 0,
+        "navigateLastPage": 0
+      },
+      "sortAndCountVoList": null,
+      "presaleTypeList": [],
+      "brandList": [],
+      "basePart": null,
+      "preferredPart": null,
+      "economicPart": null,
+      "standardPart": null,
+      "dataSheetPart": null,
+      "photo": null,
+      "queryString": "MMBFJ309LT1G"
+    },
+    "message": null
+  }
+}

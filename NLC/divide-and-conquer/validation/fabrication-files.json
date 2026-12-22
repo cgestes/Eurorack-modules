@@ -1,34 +1,34 @@
 {
   "electronics": {
-    "board_sha256": "2218e69c460f44aa7d5d2cafb7b27aaf4689bbf9da4265633a676d9dd7dceafa",
-    "zip_sha256": "1035c17e47de39ffd6a6e73627c29e1f0ccd8a7b3dde9b2d992bc0aa777c0251",
+    "board_sha256": "cfe919434e00af5f7573f08b510899a6dc10f6248e69a06d095769e8988be994",
+    "zip_sha256": "dc7366147a79602d2ba292c48d7b1583c2bc1fdbfd19f4ed274f0bc1547c9d74",
     "files": {
-      "divide-and-conquer-PTH.drl": "43143f14bff7a49c26d0ef6c8698ccfc6e9353fe33c2b2da31de5d1e578bcee3",
-      "divide-and-conquer-F_Cu.gtl": "10ff26994f90027e5b44a9a79315befd6432a1ac52a011b156b779ae20c2772d",
-      "divide-and-conquer-F_Mask.gts": "e75c291f7b8d2b78a8fede254ef80d0d92e807be29863d812e2c741c3266c2ac",
-      "divide-and-conquer-NPTH.drl": "8c2b6fcb1c3d991fb8639b6111d7522f48c7147af3594c3e75131072313ee599",
-      "divide-and-conquer-B_Cu.gbl": "ce34e0aa5bba4be254cf04d21365276e79edaadc972bd6c34de8a0fb6b8b696b",
-      "divide-and-conquer-F_Paste.gtp": "4539a82241b949da47e6ef8050e434306f8d78755febdc24d120d139f9505709",
-      "divide-and-conquer-F_Silkscreen.gto": "21851c140f0de7cc6bc12379ba4a240e05a6d4be41a47cdf5fa3f4115b463f33",
-      "divide-and-conquer-Edge_Cuts.gm1": "37af1dd8e5b0bde8f6f23c0e234d6f1189176d8f16c3ebeeca40baa72f93cf4c",
-      "divide-and-conquer-B_Silkscreen.gbo": "72e4e28f232988e70c348bcce6c34f42a2af4de80d2a95e80bf6f30635657bc7",
-      "divide-and-conquer-B_Mask.gbs": "d283e71f28fce9bf8952fd8b3a7b8bdcbe4c72ec5401a41d2a1c649a5d90b1b0",
-      "divide-and-conquer-B_Paste.gbp": "880926189fdba73c2ff85e33c1beb2b3fb81a93aa7937dfe27f13aed55c97b78"
+      "divide-and-conquer-PTH.drl": "bd8c5fe6748ef22d8de447e5cc1e85fa9e326b9707cfa02a52e6a6bad872fd56",
+      "divide-and-conquer-F_Cu.gtl": "d93169a9101017228daa2d1bb6ee60f7b623604fe3c7bcc8338b64459a822324",
+      "divide-and-conquer-F_Mask.gts": "44cf79aa9ec1a7d2b084cdd7948dee8919e6662d67757dba145291d7f1c6fa48",
+      "divide-and-conquer-NPTH.drl": "1a97a930906fa7538f114e9377acb1815255e2bec59651d278dd86314c0a0236",
+      "divide-and-conquer-B_Cu.gbl": "a65085dd2ae3eea8ddfc27241f56f12b318622149768ad32d248018d29895e9c",
+      "divide-and-conquer-F_Paste.gtp": "2ac0622fbe7ede38cc6c70e13803aa95c2b581d5625168c277a59cdc7faa6704",
+      "divide-and-conquer-F_Silkscreen.gto": "21f867086f4a13b456d5530ce2af3b3a1093755b6c276a83b0e7cb068a11bfd4",
+      "divide-and-conquer-Edge_Cuts.gm1": "f3487fd6a21b26f58cf86a525c9214f7c0ea1ff1ce1f6234a10a03aed93214b9",
+      "divide-and-conquer-B_Silkscreen.gbo": "f1862848c6a166c0eda9eec4181b4f3823fa16c0c4dd26a66ea6747dce7b7b51",
+      "divide-and-conquer-B_Mask.gbs": "d4d5b4871536ef1121cfaff399e565ada3d5555d76ad64debbd95f5cfae89c22",
+      "divide-and-conquer-B_Paste.gbp": "43f6db9f1a345dc6b840f481ac05fb8dd9dfdb9d2400d1adfeb5ad7293fd7ef2"
     }
   },
   "panel": {
     "board_sha256": "4104cd9398e123dacbb07f06fcdd448cb4dfc2032ef7a3cf670e622140ae081c",
-    "zip_sha256": "6f3a0c77da11c9b07adab560b8a6cd09648ad0a94dee3d317e34019020b5ba3e",
+    "zip_sha256": "86e29107b29b79fd1c1fcecac3136b10806b28c7eceb575ed16f7a30c5cc199b",
     "files": {
-      "divide-and-conquer-panel-NPTH.drl": "e711d1c64d8fbe6f6cb9f0e69631f17a595209810ebcb70e9c8e2102da02f631",
-      "divide-and-conquer-panel-F_Cu.gtl": "c7fe5ec4b182a4fc414bd42185c3e28e5912cf84faa939d9d9e0c64a3ca0a00e",
-      "divide-and-conquer-panel-F_Mask.gts": "d69bce8848d05f5ae47b2504e93397002eca8e020b9cea9e29c56aa39cf05818",
-      "divide-and-conquer-panel-B_Cu.gbl": "048b3ca16d58ef94326a8f1030b76902c3cd818e25a96a60ad5be3beb5fa6786",
-      "divide-and-conquer-panel-PTH.drl": "d2085e127a03060a3f446b5da3d40b1214db1310d20169cb725fddc154a29c36",
-      "divide-and-conquer-panel-B_Mask.gbs": "343726d5b9cc466971a99050e61233a2228f63f4a9cc3072d671c2b590e3e99c",
-      "divide-and-conquer-panel-Edge_Cuts.gm1": "a3ce28708e98a483f2f3bdfdb81a755dfb5192a81550f770acc995b4e003af25",
-      "divide-and-conquer-panel-B_Silkscreen.gbo": "61419f45a45d32bec5030f633156daa8ac1bf8d09d74b2a862843718a95297a9",
-      "divide-and-conquer-panel-F_Silkscreen.gto": "02aba08304d3297c793ba9651330b2c579144bc260eff7fb1f9275f2ed38f20d"
+      "divide-and-conquer-panel-NPTH.drl": "3aa7434d6bfc6af20f874f6700be87b8a90e79b5a3a415c286e39d9f12ca8e3d",
+      "divide-and-conquer-panel-F_Cu.gtl": "5d4126807174d37b8a7a76433705e778236065aa1f9de32afc3712f845596ab2",
+      "divide-and-conquer-panel-F_Mask.gts": "e67dbceeec69ce4a40764c5ba0658755aeeebc2c4741737c71027215c59b146d",
+      "divide-and-conquer-panel-B_Cu.gbl": "71190d71ab4a88449c148b6f83e4d6d66618d7dc3a7432fecad28314cccf2555",
+      "divide-and-conquer-panel-PTH.drl": "8bad87e701d118b1e757bfdbd8ce699053bff3cd1d5aeccd2be9bd02c9073bb2",
+      "divide-and-conquer-panel-B_Mask.gbs": "79e26838b7f6cc66486f452bf8944c25be143d98947d6322783cbcd7c5f6edfb",
+      "divide-and-conquer-panel-Edge_Cuts.gm1": "2a7efec2ce1581abcb2bd073187f7a2bdebd7ce33147d3a2e841209786000e14",
+      "divide-and-conquer-panel-B_Silkscreen.gbo": "36a57643d2ec657554fa5ed8c4c9580ad4a1f362dff6c87513b9132cb0a8f657",
+      "divide-and-conquer-panel-F_Silkscreen.gto": "7d7dd5d91715dc50960d3850f29818b2533bee4ab9c14dc89ef1b8bc46b07558"
     }
   }
 }

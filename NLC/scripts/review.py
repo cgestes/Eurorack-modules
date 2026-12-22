@@ -8,56 +8,65 @@ from reportlab.lib.pagesizes import A4,A3,landscape
 from reportlab.lib.utils import ImageReader
 from PIL import Image
 from panel import holes
+from assembly_data import load as load_design
+from assembly_parts import selection,manual
 ROOT=Path(__file__).resolve().parents[1]
 SLUGS=[m['id'] for m in json.loads((ROOT/'collection.json').read_text())['modules'] if m['implementation_exists']]
 
 def note(p,slug=''):
     k,v=p['kind'],p['value']
+    if p.get('dnp'):return 'Do not fit in A0. Copper/mask retained for the option; no paste apertures. Hand-fit only if deliberately enabling the option.'
     if k=='R' and p.get('power_rating_w'):
         return ('1%, 0805, '+str(p['power_rating_w'])+' W. Vishay '+p['manufacturer_part_number']+
                 '; output series resistor. Retain the higher rating when substituting; check thermal derating.')
     if k=='LOGIC':return 'TI '+v+'; exact package in Footprint column. 4000B CMOS on protected +12 V; do not substitute 74HC logic. Pin 1 and package width matter.'
-    if k=='VACTROL':return 'Advanced Photonix NSL-32, LED pads 1 anode / 2 cathode; LDR 3/4. Form leads to Luna_NSL-32 footprint (3.81 mm LED pitch versus nominal 3.30 mm). Verify actual part and slew range; 470n may need reducing to 100n as NLC describes.'
+    if k=='VACTROL':return 'Advanced Photonix NSL-32, LED pads 1 anode / 2 cathode; LDR 3/4. Hand-solder AFTER reflow and board cleaning; no reflow. Lead solder limit 260 C / 3 s. CdS photocell: commercial compliance requires separate review. Form leads to Luna_NSL-32 footprint (3.81 mm LED pitch versus nominal 3.30 mm). Verify actual slew range; 470n may need reducing to 100n as NLC describes.'
     if k=='R':
-        if v in ('68M','100M'):return '5% or 10% high-ohm, 0805, >=0.125 W (1% standard thick-film stops at 10M). Clean flux thoroughly.'
+        if v in ('68M','100M'):return 'Locked Yageo 5% high-ohm, 0805, 0.125 W. Clean and dry high-impedance nodes using a qualified process before manual controls are fitted; no blanket ultrasonic-cleaning instruction.'
         if v in ('4M7','6M8','10M'):return '1%, 0805, >=0.125 W. Clean flux thoroughly for high-impedance nodes.'
         return '1%, 0805, >=0.125 W.'
     if k=='C' and v=='470n':return 'Nonpolar 470n X7R MLCC, >=25 V; starting slew capacitor value. NLC suggests 100n if the selected vactrol makes slew excessive. Check effective capacitance under bias.'
     if k=='C':
-        if v.startswith('10u'):return 'Nonpolar 10uF >=25 V X5R/X7R MLCC in 0805 (e.g. Murata GRM21BR61E106KA73L or Taiyo Yuden TMK212BBJ106MG-T). Check effective capacitance under DC bias.'
-        if v.startswith('1u'):return 'Nonpolar 1uF >=25 V X7R MLCC in 0805 (e.g. Murata GRM219R71E105KA88D).'
+        if v.startswith('10u'):return 'Murata GRM21BR61E106KA73L only for A0: nonpolar 10uF 25 V X5R 0805. Effective capacitance, leakage and timing must be measured, especially Sloth; no automatic equivalent substitutions.'
+        if v.startswith('1u'):return 'Murata GRM219R71E105KA88D: nonpolar 1uF 25 V X7R 0805.'
+        if v=='10n':return 'Locked 10nF 25 V C0G, 0805; Bongo trigger-edge coupling capacitors.'
         if 'C0G' in v:return 'C0G/NP0, >=25 V (50 V typical), 0805.'
         return 'Nonpolar MLCC, >=25 V X7R, 0805.'
-    if k=='JACK':return 'Thonk PJ301M-12 exact drawing; nominal 1 mm spacer to match 10 mm pot seat height.'
+    if k=='JACK':
+        return ('Thonk PJ301M-12; 9 mm seat. Seat directly on PCB; no pot-height spacer.' if slug in ('lets-splosh','beat-freqs','divide-and-conquer') else
+                'Thonk PJ301M-12; nominal 1 mm insulating spacer to match 10 mm pot seat. With 1.6 mm PCB, nominal pin protrusion is 0.9 mm; dry-fit and qualify solder joints before a batch.')
     if k=='POT':
         if p['footprint'].endswith('A4729'):return 'Alpha RD901F-40-15K-B100K, Tayda A-4729; 6 mm T18 spline; use knobs at most 10 mm diameter, or bare splined shafts. Seat height 10 mm.'
         if v=='B10k':return 'Alpha RD901F vertical 9 mm, linear 10k, 6.35 mm shaft (Tayda A-1847 or equivalent). Verify footprint.'
         return 'Alpha RD901F-40-15R1-B100K-00D, Tayda A-1848; linear 100k, 6.35 mm shaft. Seat height 10 mm.'
     if k=='SWITCH':return 'Tayda '+('A-5108 MTS-103' if v=='ON-OFF-ON' else 'A-4567 MTS-102')+'; 4.7 mm pitch, M6 bushing; nominal 0.5 mm spacer.'
     if k=='TRIM':return 'Bourns 3296W vertical, rear access; pin 2 wiper. Adjustment required.'
-    if k=='BBD':return 'Coolaudio V3207D DIP-8; install in rear DIP-8 IC socket (order 3x low-profile DIP-8 sockets separately). Pin 1 GND, pin 5 +5V. Check alternate MN3207 datasheet before substitution.'
+    if k=='BBD':return 'Coolaudio V3207D DIP-8; rear ASSMANN A 08-LC-TT socket (separate hardware BOM row). Pin 1 GND, pin 5 +5V. Dry-fit selected socket; no wide-flange substitutions. Insert IC after soldering/cleaning.'
     if k=='BILED':return 'Two-lead antiparallel red/green 5 mm LED, NOT a three-lead common-anode/cathode part.'
+    if k=='LED5':return '5 mm diffused red LED; nonlinear circuit element. Forward characteristic affects tuning; cathode to pad 1.'
     if k=='LED3':
-        if slug=='lets-splosh':return '3 mm SUPERBRIGHT / high-efficiency red LED (required for 10k drive per NLC); pad 1 cathode, pad 2 anode. Negative rectifier indicators have reversed polarity.'
+        if slug=='lets-splosh':return '3 mm SUPERBRIGHT / high-efficiency red LED (10k drive); ALL 16 LEDs: cathode to pad 1, anode to pad 2. Negative indication is wired in the copper; do not reverse the component.'
         return '3 mm diffused red; pad 1 cathode, pad 2 anode.'
     if k=='Z':return 'ZMM5V1 / 5.1 V Zener in MiniMELF, pad 1 cathode. Do not mix with LL4148.' if v=='ZMM5V1' else 'ZMM4V7 / 4.7 V Zener in MiniMELF, pad 1 cathode. Do not mix with LL4148.'
-    if k=='D':return 'LL4148 MiniMELF; pad 1 cathode.'
-    if k=='BJT':return 'BC847 (NPN) / BC857 (PNP), SOT-23: 1 B, 2 E, 3 C.'
+    if k=='D':return v+'; '+('SOD-123' if 'SOD-123' in p['footprint'] else 'MiniMELF')+'; pad 1 cathode.'
+    if k=='BJT':return v+(' (PNP)' if v=='BC857' else ' (NPN)')+', SOT-23: 1 B, 2 E, 3 C.'
     if k=='JFET':return 'MMBFJ309LT1G SOT-23: 1 D, 2 S, 3 G; do not substitute a different pinout.'
     if k=='POWER':return 'Unshrouded 2x5 / 2.54 mm header, rear mount. Cable red stripe at pins 1/2: -12V; verify orientation. Boxed IDC headers do not fit this footprint.' if 'UNSHROUDED' in v else 'Keyed IDC 2x5 / 2.54 mm. Cable red stripe at pin 1: -12V.'
     if k=='SCHOTTKY':return 'MBR0540 40 V / 0.5 A, SOD-123, series reverse-polarity protection; pad 1 cathode.' if v=='MBR0540' else 'SS14 40 V / 1 A, SMA / DO-214AC, series reverse-polarity protection.'
     if k=='REG':return 'L78L05 SO-8 pinout; not a 7805 TO-220 or a 78L05 SOT-89.'
     if k=='TP':return 'Bare copper test pad; no component to buy.'
+    if k in ('TL072','TL074'):return 'Genuine JFET-input device; locked manufacturer/MPN and package in BOM. Do not substitute TL07xH or a generic compatible op-amp. Pin 1 matters.'
     return 'Exact package in Footprint column; orient by pin 1.'
 
 def bom(d):
     root=ROOT/d['slug'];groups=defaultdict(list)
     for ref,p in d['parts'].items():
         value='PJ301M-12' if p['kind']=='JACK' else p['value']
-        groups[(value,p['footprint'],p['dnp'],note(p,d['slug']))].append(ref)
+        chosen=selection(p) or manual(p,d['slug'])
+        groups[(value,p['footprint'],p['dnp'],note(p,d['slug']),chosen['manufacturer'],chosen['mpn'],chosen.get('lcsc',''),chosen.get('supplier_code',''),chosen.get('assembly','Bottom SMT'))].append(ref)
     with (root/'bom.csv').open('w',newline='') as f:
-        w=csv.writer(f);w.writerow(['References','Quantity','Value','Footprint','Fit A0','Notes'])
-        for (value,fp,dnp,n),refs in sorted(groups.items()):w.writerow([','.join(sorted(refs)),len(refs),value,fp,'NO' if dnp else 'YES',n])
+        w=csv.writer(f);w.writerow(['References','Quantity','Value','Footprint','Fit A0','Notes','Manufacturer','MPN','LCSC Part #','Supplier code','Assembly'])
+        for (value,fp,dnp,n,mfr,mpn,lcsc,code,assembly),refs in sorted(groups.items()):w.writerow([','.join(sorted(refs)),len(refs),value,fp,'NO' if dnp else 'YES',n,mfr,mpn,lcsc,code,'DNP' if dnp else assembly])
     with (root/'control-map.csv').open('w',newline='') as f:
         w=csv.writer(f);w.writerow(['Reference','Type','Label','X mm','Y mm','Hole mm','PCB rotation degrees','Lever up','Lever centre','Lever down'])
         for c in d['controls']:w.writerow([c['ref'],c['kind'],c['label'],c['x'],c['y'],c['hole'],c.get('rotation',0),c.get('up_label',''),c.get('centre_label',''),c.get('down_label','')])
@@ -101,6 +110,9 @@ def fit(d):
         notes[1]='Alpha A-4729 pots: 10 mm seat / 6 mm T18 spline. Thonk PJ301M-12 jacks: 9 mm seat + nominal 1 mm spacer.'
         notes[2]='Knobs: 10 mm diameter maximum. Two-column jacks: 9.9 mm pitch. Dry-fit nuts, cables and rack screws.'
         notes[3]='Rear 2x5 power header is UNSHROUDED. Red stripe goes to -12V pins 1/2. Physical fit and audio remain untested.'
+    if not any(p['kind']=='POT' for p in d['parts'].values()):
+        notes[1]='Thonk PJ301M-12 jacks: 9 mm seat, mounted directly on PCB; no pot-height spacers.'
+        notes[2]='Fit panel nuts before soldering jack pins. Set LED height against the panel. Dry-fit rack hardware.'
     for i,t in enumerate(notes):c.drawString(20*mm,(29-5*i)*mm,t)
     c.save()
 
@@ -112,10 +124,8 @@ def collection(refresh=None):
     out=ROOT/'preview';out.mkdir(exist_ok=True);data=[];ims=[]
     for slug in SLUGS:
         root=ROOT/slug
-        if slug=='bongo-fury':d={'slug':slug,'name':'BONGO FURY','hp':8,'width':40.3,'credit':'Andrew Fitch / Nonlinearcircuits','notes':['Bongo Fury A0 with revised local bypass placement and routing.']}
-        else:
-            d=json.loads((root/'design.json').read_text())
-            if refresh is None or slug in refresh:bom(d);fit(d)
+        d=load_design(slug)
+        if refresh is None or slug in refresh:bom(d);fit(d)
         check=json.loads((root/'validation/board-checks.json').read_text())
         for kind in ('erc','pcb-drc','panel-drc'):
             report=json.loads((root/'validation'/(kind+'.json')).read_text())
@@ -130,18 +140,29 @@ def collection(refresh=None):
     for slug in SLUGS:
         with (ROOT/slug/'bom.csv').open() as f:
             for r in csv.DictReader(f):
-                if r['Fit A0']!='YES':continue
+                if r['Fit A0']!='YES' or r['Assembly'].startswith('Bare test pad'):continue
                 value=r['Value'].replace(' / ',' ');fp=r['Footprint'].replace('Bongo:','Arcore:')
                 if 'Thonkiconn' in fp:value='PJ301M-12'
                 if 'Alpha_RD901F' in fp and value.startswith('B100k'):value='B100k'
                 if fp=='Arcore:D_MiniMELF_AssemblyOnly':fp='Diode_SMD:D_MiniMELF'
                 # Different assembly requirements, such as output resistor
                 # power ratings, must stay separate in the shopping list.
-                key=(value,fp,r['Notes']);g=grouped[key];g['qty']+=int(r['Quantity']);g['modules'][slug]+=int(r['Quantity'])
+                key=(value,fp,r['Notes'],r['Manufacturer'],r['MPN'],r['LCSC Part #'],r['Supplier code'],r['Assembly']);g=grouped[key];g['qty']+=int(r['Quantity']);g['modules'][slug]+=int(r['Quantity'])
                 if r['Notes']:g['notes'].add(r['Notes'])
     with (ROOT/'collection-bom.csv').open('w',newline='') as f:
-        w=csv.writer(f);w.writerow(['Value','Footprint','Total quantity','Modules','Notes'])
-        for (value,fp,_),g in sorted(grouped.items()):w.writerow([value,fp,g['qty'],'; '.join(m+':'+str(q) for m,q in g['modules'].items()),' | '.join(sorted(g['notes']))])
+        w=csv.writer(f);w.writerow(['Value','Footprint','Total quantity','Modules','Notes','Manufacturer','MPN','LCSC Part #','Supplier code','Assembly'])
+        for (value,fp,_,mfr,mpn,lcsc,code,assembly),g in sorted(grouped.items()):w.writerow([value,fp,g['qty'],'; '.join(m+':'+str(q) for m,q in g['modules'].items()),' | '.join(sorted(g['notes'])),mfr,mpn,lcsc,code,assembly])
+    hardware=defaultdict(lambda:{'qty':0,'modules':[],'notes':set()})
+    for slug in SLUGS:
+        source=ROOT/slug/'output/pcba/hardware.csv'
+        if not source.exists():continue
+        with source.open(encoding='utf-8-sig',newline='') as f:
+            for row in csv.DictReader(f):
+                g=hardware[(row['Item'],row['MPN or specification'])];g['qty']+=int(row['Quantity'])
+                g['modules'].append(slug+':'+row['Quantity']);g['notes'].add(row['Notes'])
+    with (ROOT/'collection-hardware.csv').open('w',newline='') as f:
+        w=csv.writer(f);w.writerow(['Item','Total quantity','MPN or specification','Modules','Notes'])
+        for (item,spec),g in sorted(hardware.items()):w.writerow([item,g['qty'],spec,'; '.join(g['modules']),' | '.join(sorted(g['notes']))])
     print('BOMs, fit sheets, collection preview and combined BOM written.')
 
 if __name__=='__main__':collection(set(sys.argv[1:]) if len(sys.argv)>1 else None)

@@ -41,4 +41,8 @@ Each ZIP is a separate **prototype** fabrication order: two copper layers, 1 oz,
 
 Native files can be opened and edited directly. The shared [generator instructions](../BUILD.md) describe regeneration; generators overwrite manual CAD edits, and replacing placement invalidates old routing.
 
-The [review follow-up](../REVIEW-FOLLOWUP.md) records the remaining narrow supply sections and trace-resistance estimates. The rear **-12V** marking identifies the cable stripe end outside the header body; check the real plug before power-up. Dense component references still rely on the current front/rear assembly PDFs.
+The [review follow-up](../REVIEW-FOLLOWUP.md) records the remaining narrow supply sections and trace-resistance estimates. The rear **1/2:-12V** marking identifies the negative supply pin pair outside the header body; check the real plug before power-up. Dense component references still rely on the current front/rear assembly PDFs.
+
+## Bottom-side prototype PCBA
+
+The [JLCPCB BOM/CPL and manual-assembly instructions](output/pcba/README.md) cover bottom-side SMT on this two-layer board. Controls and other listed through-hole parts are installed by hand after reflow. See [collection manufacturing readiness](../MANUFACTURING-READINESS-2026-12-22.md) for sourcing holds, fixed review findings and outstanding fit/bench qualification.

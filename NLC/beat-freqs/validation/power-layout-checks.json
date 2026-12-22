@@ -1,11 +1,10 @@
 {
-  "board_sha256": "230ba44c2f29389dbdc8bf4e785dd913492fe99ec83008ff4c41fb004ed9abf6",
+  "board_sha256": "58cd7e1d24267c8a73a3f9ff183277b1674691b60053f92d03e50d53b7436bd4",
   "preferred_power_width_mm": 0.5,
   "power_length_mm_by_width": {
     "0.3": 12.604,
-    "0.375": 0.549,
-    "0.4": 1.4,
-    "0.5": 485.995
+    "0.4": 1.135,
+    "0.5": 468.889
   },
   "unlocked_narrow_segments": [
     {
@@ -25,52 +24,24 @@
     {
       "net": "+12V",
       "layer": "B.Cu",
-      "width_mm": 0.375,
-      "length_mm": 0.3386,
-      "from_mm": [
-        64.8193,
-        123.675
-      ],
-      "to_mm": [
-        64.8193,
-        123.3364
-      ]
-    },
-    {
-      "net": "+12V",
-      "layer": "B.Cu",
       "width_mm": 0.3998,
-      "length_mm": 0.2671,
+      "length_mm": 0.0025,
       "from_mm": [
-        68.2764,
-        122.2861
+        68.0893,
+        122.4732
       ],
       "to_mm": [
         68.0875,
         122.475
       ]
-    },
-    {
-      "net": "+12V",
-      "layer": "B.Cu",
-      "width_mm": 0.375,
-      "length_mm": 0.2106,
-      "from_mm": [
-        64.8193,
-        123.3364
-      ],
-      "to_mm": [
-        64.9682,
-        123.1875
-      ]
     }
   ],
   "ground_via_count": 11,
   "rear_minus12_label_visible_in_native_geometry": {
-    "text": "-12V",
+    "text": "1/2:-12V",
     "pin": "1",
     "at_mm": [
-      85.23,
+      85.48,
       61.42
     ],
     "angle_degrees": 0,

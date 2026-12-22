@@ -1,0 +1,79 @@
+{
+  "board_sha256": "230ba44c2f29389dbdc8bf4e785dd913492fe99ec83008ff4c41fb004ed9abf6",
+  "checks": {
+    "netlist": {
+      "returncode": 0,
+      "command": [
+        "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+        "sch",
+        "export",
+        "netlist",
+        "--format",
+        "kicadxml",
+        "-o",
+        "/tmp/nlc-production-review-20261222-fff91e2/NLC/beat-freqs/electronics/beat-freqs.net",
+        "/tmp/nlc-production-review-20261222-fff91e2/NLC/beat-freqs/electronics/beat-freqs.kicad_sch"
+      ]
+    },
+    "erc": {
+      "returncode": 0,
+      "command": [
+        "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+        "sch",
+        "erc",
+        "--severity-all",
+        "--exit-code-violations",
+        "--format",
+        "json",
+        "-o",
+        "/tmp/nlc-production-review-20261222-fff91e2/review-results/beat-freqs/erc.json",
+        "/tmp/nlc-production-review-20261222-fff91e2/NLC/beat-freqs/electronics/beat-freqs.kicad_sch"
+      ],
+      "counts": {
+        "violations": 0
+      }
+    },
+    "pcb-drc": {
+      "returncode": 0,
+      "command": [
+        "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+        "pcb",
+        "drc",
+        "--severity-all",
+        "--schematic-parity",
+        "--exit-code-violations",
+        "--format",
+        "json",
+        "-o",
+        "/tmp/nlc-production-review-20261222-fff91e2/review-results/beat-freqs/pcb-drc.json",
+        "/tmp/nlc-production-review-20261222-fff91e2/NLC/beat-freqs/electronics/beat-freqs.kicad_pcb"
+      ],
+      "counts": {
+        "violations": 0,
+        "unconnected_items": 0,
+        "schematic_parity": 0
+      }
+    },
+    "panel-drc": {
+      "returncode": 0,
+      "command": [
+        "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+        "pcb",
+        "drc",
+        "--severity-all",
+        "--exit-code-violations",
+        "--format",
+        "json",
+        "-o",
+        "/tmp/nlc-production-review-20261222-fff91e2/review-results/beat-freqs/panel-drc.json",
+        "/tmp/nlc-production-review-20261222-fff91e2/NLC/beat-freqs/panel/beat-freqs-panel.kicad_pcb"
+      ],
+      "counts": {
+        "violations": 0,
+        "unconnected_items": 0,
+        "schematic_parity": 0
+      }
+    }
+  },
+  "checked_in_netlist_matches_fresh": true
+}

@@ -1,5 +1,7 @@
 # Independent-review corrections — 2026-12-21
 
+> Historical review. The 2026-12-22 manufacturing revision supersedes its footprint, assembly-file and layout status. See [manufacturing readiness and corrected factory files](MANUFACTURING-READINESS-2026-12-22.md) for the current disposition; hardware qualification remains open.
+
 **Claude correctly identified a Valmorification circuit error that the initial review missed.** Q1/Q3 are now BC857 PNP and Q2/Q4 BC847 NPN. The earlier PCB interpretation was wrong; matching BOM totals, ERC, DRC and schematic parity did not establish the correct transistor assignments. All seven designs remain unbuilt A0 engineering prototypes, not production releases.
 
 Claude reviewed `a10bcb3`. The bypass, ground-return and sensitive-route corrections had already landed separately in `c7a487a`; its Valmorification transistor types were still wrong. This follow-up preserves those layout improvements and addresses the remaining circuit, power-routing and marking findings.

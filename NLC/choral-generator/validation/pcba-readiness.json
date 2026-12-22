@@ -1,0 +1,596 @@
+{
+  "board_sha256": "5ed0e4c36701e2dbbb2c1ca0e3a235e1f8569d5b119f78008ff0d9266f6180ed",
+  "parts_specification_sha256": "28c61579938df55bffe7976e4cb4f871ec1ad942b4131673431c6237b7206fcb",
+  "side": "Bottom",
+  "smt_placements": 211,
+  "manual_placements": 38,
+  "dnp": [],
+  "coordinate_basis": "Absolute KiCad/Gerber origin; X right, Y up. Bottom X is not mirrored.",
+  "rotation_basis": {
+    "algorithm": "(180 - native_angle + package_offset) mod 360",
+    "source": "https://github.com/bennymeg/Fabrication-Toolkit/blob/master/plugins/process.py",
+    "source_blob": "bc28dd36e8ba8887c091e926ebb374dcb8179927",
+    "table": "https://github.com/bennymeg/Fabrication-Toolkit/blob/master/plugins/transformations.csv",
+    "table_blob": "40878ad04b8f0ac427e48085c2440ea26bbd99a9",
+    "vendor_part_specific_placement_approved": false
+  },
+  "sourcing": [
+    {
+      "references": [
+        "R104",
+        "R107",
+        "R111",
+        "R114",
+        "R120",
+        "R125",
+        "R126",
+        "R130",
+        "R133",
+        "R136",
+        "R137",
+        "R204",
+        "R207",
+        "R211",
+        "R214",
+        "R220",
+        "R225",
+        "R226",
+        "R230",
+        "R233",
+        "R236",
+        "R237",
+        "R304",
+        "R307",
+        "R311",
+        "R314",
+        "R320",
+        "R325",
+        "R326",
+        "R330",
+        "R333",
+        "R336",
+        "R337",
+        "R401",
+        "R402",
+        "R403"
+      ],
+      "mpn": "RC0805FR-07100KL",
+      "lcsc": "C96346",
+      "quantity_per_board": 36,
+      "observed_stock": 3213442,
+      "observed_at_utc": "2026-12-22T16:55:34.079096+00:00",
+      "two_boards_plus_five_spares": 77,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "C105",
+        "C205",
+        "C305",
+        "C403",
+        "C911",
+        "C912",
+        "C913",
+        "C914",
+        "C915",
+        "C916",
+        "C917",
+        "C918",
+        "C919",
+        "C920",
+        "C921",
+        "C922",
+        "C923",
+        "C924",
+        "C925",
+        "C926",
+        "C927",
+        "C928",
+        "C929",
+        "C930",
+        "C931",
+        "C932",
+        "C933",
+        "C934",
+        "C935"
+      ],
+      "mpn": "GRM21BR71H104KA01L",
+      "lcsc": "C77082",
+      "quantity_per_board": 29,
+      "observed_stock": 236527,
+      "observed_at_utc": "2026-12-22T16:57:37.470021+00:00",
+      "two_boards_plus_five_spares": 63,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "R110",
+        "R117",
+        "R127",
+        "R210",
+        "R217",
+        "R227",
+        "R310",
+        "R317",
+        "R327"
+      ],
+      "mpn": "RC0805FR-0710KL",
+      "lcsc": "C84376",
+      "quantity_per_board": 9,
+      "observed_stock": 1691707,
+      "observed_at_utc": "2026-12-22T16:55:34.264608+00:00",
+      "two_boards_plus_five_spares": 23,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "C106",
+        "C206",
+        "C306",
+        "C401",
+        "C402",
+        "C901",
+        "C902"
+      ],
+      "mpn": "GRM21BR61E106KA73L",
+      "lcsc": "C84416",
+      "quantity_per_board": 7,
+      "observed_stock": 195770,
+      "observed_at_utc": "2026-12-22T16:57:39.890413+00:00",
+      "two_boards_plus_five_spares": 19,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "R116",
+        "R216",
+        "R316"
+      ],
+      "mpn": "RC0805FR-0712KL",
+      "lcsc": "C114556",
+      "quantity_per_board": 3,
+      "observed_stock": 175275,
+      "observed_at_utc": "2026-12-22T16:55:34.331782+00:00",
+      "two_boards_plus_five_spares": 11,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "R102",
+        "R202",
+        "R302"
+      ],
+      "mpn": "RC0805FR-07150KL",
+      "lcsc": "C114558",
+      "quantity_per_board": 3,
+      "observed_stock": 416927,
+      "observed_at_utc": "2026-12-22T16:55:34.377644+00:00",
+      "two_boards_plus_five_spares": 11,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "R108",
+        "R109",
+        "R113",
+        "R121",
+        "R208",
+        "R209",
+        "R213",
+        "R221",
+        "R308",
+        "R309",
+        "R313",
+        "R321"
+      ],
+      "mpn": "RC0805FR-0715KL",
+      "lcsc": "C114559",
+      "quantity_per_board": 12,
+      "observed_stock": 24571,
+      "observed_at_utc": "2026-12-22T16:55:34.439984+00:00",
+      "two_boards_plus_five_spares": 29,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "R122",
+        "R222",
+        "R322"
+      ],
+      "mpn": "RC0805FR-0718KL",
+      "lcsc": "C114522",
+      "quantity_per_board": 3,
+      "observed_stock": 62148,
+      "observed_at_utc": "2026-12-22T16:55:34.645411+00:00",
+      "two_boards_plus_five_spares": 11,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "R103",
+        "R203",
+        "R303"
+      ],
+      "mpn": "RC0805FR-071ML",
+      "lcsc": "C107700",
+      "quantity_per_board": 3,
+      "observed_stock": 1446355,
+      "observed_at_utc": "2026-12-22T16:56:44.519668+00:00",
+      "two_boards_plus_five_spares": 11,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "R134",
+        "R234",
+        "R334",
+        "R405"
+      ],
+      "mpn": "CRCW08051K00FKEAHP",
+      "lcsc": "C844603",
+      "quantity_per_board": 4,
+      "observed_stock": 14154,
+      "observed_at_utc": "2026-12-22T16:57:35.125416+00:00",
+      "two_boards_plus_five_spares": 13,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "R124",
+        "R224",
+        "R324"
+      ],
+      "mpn": "RC0805FR-071KL",
+      "lcsc": "C95781",
+      "quantity_per_board": 3,
+      "observed_stock": 4044683,
+      "observed_at_utc": "2026-12-22T16:55:34.812104+00:00",
+      "two_boards_plus_five_spares": 11,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "R105",
+        "R106",
+        "R205",
+        "R206",
+        "R305",
+        "R306"
+      ],
+      "mpn": "RC0805FR-071K8L",
+      "lcsc": "C137579",
+      "quantity_per_board": 6,
+      "observed_stock": 110427,
+      "observed_at_utc": "2026-12-22T16:55:34.965761+00:00",
+      "two_boards_plus_five_spares": 17,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "C102",
+        "C202",
+        "C302"
+      ],
+      "mpn": "C0805C102J5GACTU",
+      "lcsc": "C2167084",
+      "quantity_per_board": 3,
+      "observed_stock": 320,
+      "observed_at_utc": "2026-12-22T17:01:30.117943+00:00",
+      "two_boards_plus_five_spares": 11,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "R150",
+        "R151",
+        "R152",
+        "R153",
+        "R154",
+        "R250",
+        "R251",
+        "R252",
+        "R253",
+        "R254",
+        "R350",
+        "R351",
+        "R352",
+        "R353",
+        "R354"
+      ],
+      "mpn": "RC0805FR-0722RL",
+      "lcsc": "C107702",
+      "quantity_per_board": 15,
+      "observed_stock": 863095,
+      "observed_at_utc": "2026-12-22T16:55:35.070132+00:00",
+      "two_boards_plus_five_spares": 35,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "R131",
+        "R132",
+        "R231",
+        "R232",
+        "R331",
+        "R332"
+      ],
+      "mpn": "RC0805FR-07220RL",
+      "lcsc": "C114519",
+      "quantity_per_board": 6,
+      "observed_stock": 232753,
+      "observed_at_utc": "2026-12-22T16:55:35.318868+00:00",
+      "two_boards_plus_five_spares": 17,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "R129",
+        "R135",
+        "R229",
+        "R235",
+        "R329",
+        "R335"
+      ],
+      "mpn": "RC0805FR-0722KL",
+      "lcsc": "C114565",
+      "quantity_per_board": 6,
+      "observed_stock": 159180,
+      "observed_at_utc": "2026-12-22T16:56:49.145038+00:00",
+      "two_boards_plus_five_spares": 17,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "R115",
+        "R215",
+        "R315"
+      ],
+      "mpn": "RC0805FR-07300KL",
+      "lcsc": "C114530",
+      "quantity_per_board": 3,
+      "observed_stock": 105722,
+      "observed_at_utc": "2026-12-22T16:57:01.162248+00:00",
+      "two_boards_plus_five_spares": 11,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "R112",
+        "R212",
+        "R312"
+      ],
+      "mpn": "RC0805FR-0730KL",
+      "lcsc": "C126352",
+      "quantity_per_board": 3,
+      "observed_stock": 293741,
+      "observed_at_utc": "2026-12-22T16:57:03.487909+00:00",
+      "two_boards_plus_five_spares": 11,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "R101",
+        "R201",
+        "R301"
+      ],
+      "mpn": "RC0805FR-0733KL",
+      "lcsc": "C141696",
+      "quantity_per_board": 3,
+      "observed_stock": 89803,
+      "observed_at_utc": "2026-12-22T16:57:08.374574+00:00",
+      "two_boards_plus_five_spares": 11,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "R118",
+        "R218",
+        "R318"
+      ],
+      "mpn": "RC0805FR-073K3L",
+      "lcsc": "C114531",
+      "quantity_per_board": 3,
+      "observed_stock": 151748,
+      "observed_at_utc": "2026-12-22T16:57:13.179997+00:00",
+      "two_boards_plus_five_spares": 11,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "R119",
+        "R128",
+        "R219",
+        "R228",
+        "R319",
+        "R328",
+        "R404"
+      ],
+      "mpn": "RC0805FR-0747KL",
+      "lcsc": "C126351",
+      "quantity_per_board": 7,
+      "observed_stock": 69470,
+      "observed_at_utc": "2026-12-22T16:57:18.093862+00:00",
+      "two_boards_plus_five_spares": 19,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "C101",
+        "C201",
+        "C301"
+      ],
+      "mpn": "C0805C470J5GACTU",
+      "lcsc": "C452755",
+      "quantity_per_board": 3,
+      "observed_stock": 1984,
+      "observed_at_utc": "2026-12-22T17:01:25.233059+00:00",
+      "two_boards_plus_five_spares": 11,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "R123",
+        "R223",
+        "R323"
+      ],
+      "mpn": "RC0805FR-0782KL",
+      "lcsc": "C137489",
+      "quantity_per_board": 3,
+      "observed_stock": 19732,
+      "observed_at_utc": "2026-12-22T16:57:32.504553+00:00",
+      "two_boards_plus_five_spares": 11,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "Q101",
+        "Q201",
+        "Q301"
+      ],
+      "mpn": "BC847B,215",
+      "lcsc": "C57668",
+      "quantity_per_board": 3,
+      "observed_stock": 413966,
+      "observed_at_utc": "2026-12-22T17:01:47.021700+00:00",
+      "two_boards_plus_five_spares": 11,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "Q102",
+        "Q103",
+        "Q202",
+        "Q203",
+        "Q302",
+        "Q303"
+      ],
+      "mpn": "BC857B,215",
+      "lcsc": "C59205",
+      "quantity_per_board": 6,
+      "observed_stock": 138186,
+      "observed_at_utc": "2026-12-22T17:01:49.441781+00:00",
+      "two_boards_plus_five_spares": 17,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "U14",
+        "U24",
+        "U34"
+      ],
+      "mpn": "CD40106BM",
+      "lcsc": "C28847",
+      "quantity_per_board": 3,
+      "observed_stock": 1520,
+      "observed_at_utc": "2026-12-22T17:20:03.802440+00:00",
+      "two_boards_plus_five_spares": 11,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "U90"
+      ],
+      "mpn": "L78L05ACD13TR",
+      "lcsc": "C7543",
+      "quantity_per_board": 1,
+      "observed_stock": 300706,
+      "observed_at_utc": "2026-12-22T17:01:54.361386+00:00",
+      "two_boards_plus_five_spares": 7,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "D101",
+        "D102",
+        "D103",
+        "D201",
+        "D202",
+        "D203",
+        "D301",
+        "D302",
+        "D303"
+      ],
+      "mpn": "LL4148-GS08",
+      "lcsc": "C68883",
+      "quantity_per_board": 9,
+      "observed_stock": 292079,
+      "observed_at_utc": "2026-12-22T17:01:57.520540+00:00",
+      "two_boards_plus_five_spares": 23,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "U13",
+        "U23",
+        "U33"
+      ],
+      "mpn": "LM13700MX/NOPB",
+      "lcsc": "C174050",
+      "quantity_per_board": 3,
+      "observed_stock": 5094,
+      "observed_at_utc": "2026-12-22T17:01:44.724640+00:00",
+      "two_boards_plus_five_spares": 11,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "Q104",
+        "Q204",
+        "Q304"
+      ],
+      "mpn": "MMBFJ309LT1G",
+      "lcsc": "C58012",
+      "quantity_per_board": 3,
+      "observed_stock": 25907,
+      "observed_at_utc": "2026-12-22T17:01:51.944251+00:00",
+      "two_boards_plus_five_spares": 11,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "D901",
+        "D902"
+      ],
+      "mpn": "SS14-E3/61T",
+      "lcsc": "C47460",
+      "quantity_per_board": 2,
+      "observed_stock": 39551,
+      "observed_at_utc": "2026-12-22T17:03:25.946250+00:00",
+      "two_boards_plus_five_spares": 9,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "U11",
+        "U12",
+        "U21",
+        "U22",
+        "U31",
+        "U32",
+        "U71",
+        "U72"
+      ],
+      "mpn": "TL072CDT",
+      "lcsc": "C6961",
+      "quantity_per_board": 8,
+      "observed_stock": 337475,
+      "observed_at_utc": "2026-12-22T17:01:37.202161+00:00",
+      "two_boards_plus_five_spares": 21,
+      "sufficient_for_sample_allowance": true
+    }
+  ],
+  "sourcing_holds": [],
+  "native_geometry_passed": true,
+  "vendor_dfm_passed": false,
+  "physical_fit_verified": false,
+  "bench_qualified": false,
+  "status": "Prepared for A0 vendor DFM and placement review; not production released",
+  "files": {
+    "choral-generator-BOM.csv": "46b917642a6c383efde61ca262f05baabf032be99206d0de340c66d077b69972",
+    "choral-generator-CPL.csv": "3de709f12c78a1c8904fe946a19e7b8bfa7d85757d141b1dafa0c93ede078ae5",
+    "hardware.csv": "24a542cef8f3536dc0aed370c8e05a893208e0fc4673c717754b98be513264b4",
+    "placement-audit.json": "23617099933476ee979b4db19b93c10daa406faa2371ef11f5da8e2372a4411c",
+    "manual-assembly.csv": "e04fab9d34570ad8a544ddb4d71fc5d2da0975b6d097eb5419ea60500d259eb2",
+    "README.md": "d47f6caca9d4c1f38e57882f24905585f00e1458f8908910baa8f1bbaabdf783"
+  }
+}

@@ -1,0 +1,4824 @@
+{
+  "passed": true,
+  "issues": [],
+  "alpha_pots": 0,
+  "bottom_smt_references": [
+    "C1",
+    "C2",
+    "C901",
+    "C902",
+    "C911",
+    "C912",
+    "C913",
+    "C914",
+    "C915",
+    "C916",
+    "D1",
+    "D2",
+    "D901",
+    "D902",
+    "Q1",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q5",
+    "Q6",
+    "Q7",
+    "Q8",
+    "Q9",
+    "R1",
+    "R10",
+    "R103",
+    "R104",
+    "R105",
+    "R106",
+    "R107",
+    "R108",
+    "R109",
+    "R11",
+    "R110",
+    "R111",
+    "R112",
+    "R113",
+    "R114",
+    "R115",
+    "R116",
+    "R117",
+    "R118",
+    "R119",
+    "R12",
+    "R120",
+    "R121",
+    "R122",
+    "R123",
+    "R124",
+    "R125",
+    "R126",
+    "R127",
+    "R128",
+    "R129",
+    "R13",
+    "R130",
+    "R131",
+    "R132",
+    "R133",
+    "R134",
+    "R135",
+    "R136",
+    "R137",
+    "R138",
+    "R139",
+    "R140",
+    "R141",
+    "R142",
+    "R143",
+    "R144",
+    "R145",
+    "R146",
+    "R147",
+    "R148",
+    "R149",
+    "R150",
+    "R2",
+    "R21",
+    "R22",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "U1",
+    "U2",
+    "U3",
+    "U4",
+    "U5"
+  ],
+  "bottom_paste_pads": [
+    {
+      "reference": "R22",
+      "pin": "1",
+      "centre_mm": [
+        80.0375,
+        -116.25
+      ]
+    },
+    {
+      "reference": "R22",
+      "pin": "2",
+      "centre_mm": [
+        81.8625,
+        -116.25
+      ]
+    },
+    {
+      "reference": "Q8",
+      "pin": "1",
+      "centre_mm": [
+        67.2625,
+        -92.2
+      ]
+    },
+    {
+      "reference": "Q8",
+      "pin": "2",
+      "centre_mm": [
+        67.2625,
+        -90.3
+      ]
+    },
+    {
+      "reference": "Q8",
+      "pin": "3",
+      "centre_mm": [
+        69.1375,
+        -91.25
+      ]
+    },
+    {
+      "reference": "R13",
+      "pin": "1",
+      "centre_mm": [
+        92.2,
+        -147.6625
+      ]
+    },
+    {
+      "reference": "R13",
+      "pin": "2",
+      "centre_mm": [
+        92.2,
+        -145.8375
+      ]
+    },
+    {
+      "reference": "R123",
+      "pin": "1",
+      "centre_mm": [
+        71.7875,
+        -94.25
+      ]
+    },
+    {
+      "reference": "R123",
+      "pin": "2",
+      "centre_mm": [
+        73.6125,
+        -94.25
+      ]
+    },
+    {
+      "reference": "R133",
+      "pin": "1",
+      "centre_mm": [
+        86.5375,
+        -105.25
+      ]
+    },
+    {
+      "reference": "R133",
+      "pin": "2",
+      "centre_mm": [
+        88.3625,
+        -105.25
+      ]
+    },
+    {
+      "reference": "R104",
+      "pin": "1",
+      "centre_mm": [
+        79.2875,
+        -72.5
+      ]
+    },
+    {
+      "reference": "R104",
+      "pin": "2",
+      "centre_mm": [
+        81.1125,
+        -72.5
+      ]
+    },
+    {
+      "reference": "R150",
+      "pin": "1",
+      "centre_mm": [
+        63.0375,
+        -143.75
+      ]
+    },
+    {
+      "reference": "R150",
+      "pin": "2",
+      "centre_mm": [
+        64.8625,
+        -143.75
+      ]
+    },
+    {
+      "reference": "C915",
+      "pin": "1",
+      "centre_mm": [
+        86.695,
+        -100.075
+      ]
+    },
+    {
+      "reference": "C915",
+      "pin": "2",
+      "centre_mm": [
+        88.595,
+        -100.075
+      ]
+    },
+    {
+      "reference": "R9",
+      "pin": "1",
+      "centre_mm": [
+        86.0375,
+        -124.25
+      ]
+    },
+    {
+      "reference": "R9",
+      "pin": "2",
+      "centre_mm": [
+        87.8625,
+        -124.25
+      ]
+    },
+    {
+      "reference": "R128",
+      "pin": "1",
+      "centre_mm": [
+        83.95,
+        -111.1625
+      ]
+    },
+    {
+      "reference": "R128",
+      "pin": "2",
+      "centre_mm": [
+        83.95,
+        -109.3375
+      ]
+    },
+    {
+      "reference": "R146",
+      "pin": "1",
+      "centre_mm": [
+        93.5375,
+        -137.75
+      ]
+    },
+    {
+      "reference": "R146",
+      "pin": "2",
+      "centre_mm": [
+        95.3625,
+        -137.75
+      ]
+    },
+    {
+      "reference": "R148",
+      "pin": "1",
+      "centre_mm": [
+        64.2875,
+        -137.75
+      ]
+    },
+    {
+      "reference": "R148",
+      "pin": "2",
+      "centre_mm": [
+        66.1125,
+        -137.75
+      ]
+    },
+    {
+      "reference": "C912",
+      "pin": "1",
+      "centre_mm": [
+        75.595,
+        -157.275
+      ]
+    },
+    {
+      "reference": "C912",
+      "pin": "2",
+      "centre_mm": [
+        73.695,
+        -157.275
+      ]
+    },
+    {
+      "reference": "R107",
+      "pin": "1",
+      "centre_mm": [
+        83.95,
+        -74.1625
+      ]
+    },
+    {
+      "reference": "R107",
+      "pin": "2",
+      "centre_mm": [
+        83.95,
+        -72.3375
+      ]
+    },
+    {
+      "reference": "R134",
+      "pin": "1",
+      "centre_mm": [
+        93.7,
+        -113.9125
+      ]
+    },
+    {
+      "reference": "R134",
+      "pin": "2",
+      "centre_mm": [
+        93.7,
+        -112.0875
+      ]
+    },
+    {
+      "reference": "C914",
+      "pin": "1",
+      "centre_mm": [
+        65.8875,
+        -122.525
+      ]
+    },
+    {
+      "reference": "C914",
+      "pin": "2",
+      "centre_mm": [
+        63.9875,
+        -122.525
+      ]
+    },
+    {
+      "reference": "R115",
+      "pin": "1",
+      "centre_mm": [
+        79.2875,
+        -89.0
+      ]
+    },
+    {
+      "reference": "R115",
+      "pin": "2",
+      "centre_mm": [
+        81.1125,
+        -89.0
+      ]
+    },
+    {
+      "reference": "R11",
+      "pin": "1",
+      "centre_mm": [
+        88.3625,
+        -147.75
+      ]
+    },
+    {
+      "reference": "R11",
+      "pin": "2",
+      "centre_mm": [
+        86.5375,
+        -147.75
+      ]
+    },
+    {
+      "reference": "R122",
+      "pin": "1",
+      "centre_mm": [
+        76.45,
+        -85.4125
+      ]
+    },
+    {
+      "reference": "R122",
+      "pin": "2",
+      "centre_mm": [
+        76.45,
+        -83.5875
+      ]
+    },
+    {
+      "reference": "Q13",
+      "pin": "1",
+      "centre_mm": [
+        87.9,
+        -135.6875
+      ]
+    },
+    {
+      "reference": "Q13",
+      "pin": "2",
+      "centre_mm": [
+        86.0,
+        -135.6875
+      ]
+    },
+    {
+      "reference": "Q13",
+      "pin": "3",
+      "centre_mm": [
+        86.95,
+        -133.8125
+      ]
+    },
+    {
+      "reference": "Q7",
+      "pin": "1",
+      "centre_mm": [
+        91.65,
+        -92.1875
+      ]
+    },
+    {
+      "reference": "Q7",
+      "pin": "2",
+      "centre_mm": [
+        89.75,
+        -92.1875
+      ]
+    },
+    {
+      "reference": "Q7",
+      "pin": "3",
+      "centre_mm": [
+        90.7,
+        -90.3125
+      ]
+    },
+    {
+      "reference": "R149",
+      "pin": "1",
+      "centre_mm": [
+        66.95,
+        -143.8375
+      ]
+    },
+    {
+      "reference": "R149",
+      "pin": "2",
+      "centre_mm": [
+        66.95,
+        -145.6625
+      ]
+    },
+    {
+      "reference": "C916",
+      "pin": "1",
+      "centre_mm": [
+        86.695,
+        -144.325
+      ]
+    },
+    {
+      "reference": "C916",
+      "pin": "2",
+      "centre_mm": [
+        88.595,
+        -144.325
+      ]
+    },
+    {
+      "reference": "Q5",
+      "pin": "1",
+      "centre_mm": [
+        87.9,
+        -92.1875
+      ]
+    },
+    {
+      "reference": "Q5",
+      "pin": "2",
+      "centre_mm": [
+        86.0,
+        -92.1875
+      ]
+    },
+    {
+      "reference": "Q5",
+      "pin": "3",
+      "centre_mm": [
+        86.95,
+        -90.3125
+      ]
+    },
+    {
+      "reference": "Q2",
+      "pin": "1",
+      "centre_mm": [
+        87.9,
+        -69.6875
+      ]
+    },
+    {
+      "reference": "Q2",
+      "pin": "2",
+      "centre_mm": [
+        86.0,
+        -69.6875
+      ]
+    },
+    {
+      "reference": "Q2",
+      "pin": "3",
+      "centre_mm": [
+        86.95,
+        -67.8125
+      ]
+    },
+    {
+      "reference": "R109",
+      "pin": "1",
+      "centre_mm": [
+        89.95,
+        -69.6625
+      ]
+    },
+    {
+      "reference": "R109",
+      "pin": "2",
+      "centre_mm": [
+        89.95,
+        -67.8375
+      ]
+    },
+    {
+      "reference": "R110",
+      "pin": "1",
+      "centre_mm": [
+        92.2,
+        -69.6625
+      ]
+    },
+    {
+      "reference": "R110",
+      "pin": "2",
+      "centre_mm": [
+        92.2,
+        -67.8375
+      ]
+    },
+    {
+      "reference": "Q14",
+      "pin": "1",
+      "centre_mm": [
+        71.7625,
+        -135.7
+      ]
+    },
+    {
+      "reference": "Q14",
+      "pin": "2",
+      "centre_mm": [
+        71.7625,
+        -133.8
+      ]
+    },
+    {
+      "reference": "Q14",
+      "pin": "3",
+      "centre_mm": [
+        73.6375,
+        -134.75
+      ]
+    },
+    {
+      "reference": "U2",
+      "pin": "1",
+      "centre_mm": [
+        84.01,
+        -126.725
+      ]
+    },
+    {
+      "reference": "U2",
+      "pin": "2",
+      "centre_mm": [
+        82.74,
+        -126.725
+      ]
+    },
+    {
+      "reference": "U2",
+      "pin": "3",
+      "centre_mm": [
+        81.47,
+        -126.725
+      ]
+    },
+    {
+      "reference": "U2",
+      "pin": "4",
+      "centre_mm": [
+        80.2,
+        -126.725
+      ]
+    },
+    {
+      "reference": "U2",
+      "pin": "5",
+      "centre_mm": [
+        78.93,
+        -126.725
+      ]
+    },
+    {
+      "reference": "U2",
+      "pin": "6",
+      "centre_mm": [
+        77.66,
+        -126.725
+      ]
+    },
+    {
+      "reference": "U2",
+      "pin": "7",
+      "centre_mm": [
+        76.39,
+        -126.725
+      ]
+    },
+    {
+      "reference": "U2",
+      "pin": "8",
+      "centre_mm": [
+        76.39,
+        -121.775
+      ]
+    },
+    {
+      "reference": "U2",
+      "pin": "9",
+      "centre_mm": [
+        77.66,
+        -121.775
+      ]
+    },
+    {
+      "reference": "U2",
+      "pin": "10",
+      "centre_mm": [
+        78.93,
+        -121.775
+      ]
+    },
+    {
+      "reference": "U2",
+      "pin": "11",
+      "centre_mm": [
+        80.2,
+        -121.775
+      ]
+    },
+    {
+      "reference": "U2",
+      "pin": "12",
+      "centre_mm": [
+        81.47,
+        -121.775
+      ]
+    },
+    {
+      "reference": "U2",
+      "pin": "13",
+      "centre_mm": [
+        82.74,
+        -121.775
+      ]
+    },
+    {
+      "reference": "U2",
+      "pin": "14",
+      "centre_mm": [
+        84.01,
+        -121.775
+      ]
+    },
+    {
+      "reference": "R138",
+      "pin": "1",
+      "centre_mm": [
+        90.45,
+        -105.1625
+      ]
+    },
+    {
+      "reference": "R138",
+      "pin": "2",
+      "centre_mm": [
+        90.45,
+        -103.3375
+      ]
+    },
+    {
+      "reference": "D1",
+      "pin": "1",
+      "centre_mm": [
+        78.45,
+        -138.5
+      ]
+    },
+    {
+      "reference": "D1",
+      "pin": "2",
+      "centre_mm": [
+        81.95,
+        -138.5
+      ]
+    },
+    {
+      "reference": "R136",
+      "pin": "1",
+      "centre_mm": [
+        95.95,
+        -113.9125
+      ]
+    },
+    {
+      "reference": "R136",
+      "pin": "2",
+      "centre_mm": [
+        95.95,
+        -112.0875
+      ]
+    },
+    {
+      "reference": "Q3",
+      "pin": "1",
+      "centre_mm": [
+        79.2625,
+        -83.2
+      ]
+    },
+    {
+      "reference": "Q3",
+      "pin": "2",
+      "centre_mm": [
+        79.2625,
+        -81.3
+      ]
+    },
+    {
+      "reference": "Q3",
+      "pin": "3",
+      "centre_mm": [
+        81.1375,
+        -82.25
+      ]
+    },
+    {
+      "reference": "R121",
+      "pin": "1",
+      "centre_mm": [
+        83.95,
+        -85.4125
+      ]
+    },
+    {
+      "reference": "R121",
+      "pin": "2",
+      "centre_mm": [
+        83.95,
+        -83.5875
+      ]
+    },
+    {
+      "reference": "R112",
+      "pin": "1",
+      "centre_mm": [
+        76.45,
+        -77.9125
+      ]
+    },
+    {
+      "reference": "R112",
+      "pin": "2",
+      "centre_mm": [
+        76.45,
+        -76.0875
+      ]
+    },
+    {
+      "reference": "R142",
+      "pin": "1",
+      "centre_mm": [
+        68.0375,
+        -137.75
+      ]
+    },
+    {
+      "reference": "R142",
+      "pin": "2",
+      "centre_mm": [
+        69.8625,
+        -137.75
+      ]
+    },
+    {
+      "reference": "R8",
+      "pin": "1",
+      "centre_mm": [
+        87.45,
+        -156.3375
+      ]
+    },
+    {
+      "reference": "R8",
+      "pin": "2",
+      "centre_mm": [
+        87.45,
+        -158.1625
+      ]
+    },
+    {
+      "reference": "R6",
+      "pin": "1",
+      "centre_mm": [
+        69.5375,
+        -156.25
+      ]
+    },
+    {
+      "reference": "R6",
+      "pin": "2",
+      "centre_mm": [
+        71.3625,
+        -156.25
+      ]
+    },
+    {
+      "reference": "R139",
+      "pin": "1",
+      "centre_mm": [
+        83.95,
+        -132.6625
+      ]
+    },
+    {
+      "reference": "R139",
+      "pin": "2",
+      "centre_mm": [
+        83.95,
+        -130.8375
+      ]
+    },
+    {
+      "reference": "Q16",
+      "pin": "1",
+      "centre_mm": [
+        67.2625,
+        -135.7
+      ]
+    },
+    {
+      "reference": "Q16",
+      "pin": "2",
+      "centre_mm": [
+        67.2625,
+        -133.8
+      ]
+    },
+    {
+      "reference": "Q16",
+      "pin": "3",
+      "centre_mm": [
+        69.1375,
+        -134.75
+      ]
+    },
+    {
+      "reference": "R124",
+      "pin": "1",
+      "centre_mm": [
+        93.7,
+        -92.1625
+      ]
+    },
+    {
+      "reference": "R124",
+      "pin": "2",
+      "centre_mm": [
+        93.7,
+        -90.3375
+      ]
+    },
+    {
+      "reference": "Q6",
+      "pin": "1",
+      "centre_mm": [
+        71.7625,
+        -92.2
+      ]
+    },
+    {
+      "reference": "Q6",
+      "pin": "2",
+      "centre_mm": [
+        71.7625,
+        -90.3
+      ]
+    },
+    {
+      "reference": "Q6",
+      "pin": "3",
+      "centre_mm": [
+        73.6375,
+        -91.25
+      ]
+    },
+    {
+      "reference": "R117",
+      "pin": "1",
+      "centre_mm": [
+        83.95,
+        -89.1625
+      ]
+    },
+    {
+      "reference": "R117",
+      "pin": "2",
+      "centre_mm": [
+        83.95,
+        -87.3375
+      ]
+    },
+    {
+      "reference": "R126",
+      "pin": "1",
+      "centre_mm": [
+        74.7875,
+        -81.5
+      ]
+    },
+    {
+      "reference": "R126",
+      "pin": "2",
+      "centre_mm": [
+        76.6125,
+        -81.5
+      ]
+    },
+    {
+      "reference": "C1",
+      "pin": "1",
+      "centre_mm": [
+        76.45,
+        -129.3
+      ]
+    },
+    {
+      "reference": "C1",
+      "pin": "2",
+      "centre_mm": [
+        76.45,
+        -131.2
+      ]
+    },
+    {
+      "reference": "U3",
+      "pin": "1",
+      "centre_mm": [
+        73.8125,
+        -122.475
+      ]
+    },
+    {
+      "reference": "U3",
+      "pin": "2",
+      "centre_mm": [
+        73.8125,
+        -123.125
+      ]
+    },
+    {
+      "reference": "U3",
+      "pin": "3",
+      "centre_mm": [
+        73.8125,
+        -123.775
+      ]
+    },
+    {
+      "reference": "U3",
+      "pin": "4",
+      "centre_mm": [
+        73.8125,
+        -124.425
+      ]
+    },
+    {
+      "reference": "U3",
+      "pin": "5",
+      "centre_mm": [
+        73.8125,
+        -125.075
+      ]
+    },
+    {
+      "reference": "U3",
+      "pin": "6",
+      "centre_mm": [
+        73.8125,
+        -125.725
+      ]
+    },
+    {
+      "reference": "U3",
+      "pin": "7",
+      "centre_mm": [
+        73.8125,
+        -126.375
+      ]
+    },
+    {
+      "reference": "U3",
+      "pin": "8",
+      "centre_mm": [
+        73.8125,
+        -127.025
+      ]
+    },
+    {
+      "reference": "U3",
+      "pin": "9",
+      "centre_mm": [
+        68.0875,
+        -127.025
+      ]
+    },
+    {
+      "reference": "U3",
+      "pin": "10",
+      "centre_mm": [
+        68.0875,
+        -126.375
+      ]
+    },
+    {
+      "reference": "U3",
+      "pin": "11",
+      "centre_mm": [
+        68.0875,
+        -125.725
+      ]
+    },
+    {
+      "reference": "U3",
+      "pin": "12",
+      "centre_mm": [
+        68.0875,
+        -125.075
+      ]
+    },
+    {
+      "reference": "U3",
+      "pin": "13",
+      "centre_mm": [
+        68.0875,
+        -124.425
+      ]
+    },
+    {
+      "reference": "U3",
+      "pin": "14",
+      "centre_mm": [
+        68.0875,
+        -123.775
+      ]
+    },
+    {
+      "reference": "U3",
+      "pin": "15",
+      "centre_mm": [
+        68.0875,
+        -123.125
+      ]
+    },
+    {
+      "reference": "U3",
+      "pin": "16",
+      "centre_mm": [
+        68.0875,
+        -122.475
+      ]
+    },
+    {
+      "reference": "R145",
+      "pin": "1",
+      "centre_mm": [
+        95.95,
+        -135.6625
+      ]
+    },
+    {
+      "reference": "R145",
+      "pin": "2",
+      "centre_mm": [
+        95.95,
+        -133.8375
+      ]
+    },
+    {
+      "reference": "R111",
+      "pin": "1",
+      "centre_mm": [
+        71.7875,
+        -71.75
+      ]
+    },
+    {
+      "reference": "R111",
+      "pin": "2",
+      "centre_mm": [
+        73.6125,
+        -71.75
+      ]
+    },
+    {
+      "reference": "Q15",
+      "pin": "1",
+      "centre_mm": [
+        91.65,
+        -135.6875
+      ]
+    },
+    {
+      "reference": "Q15",
+      "pin": "2",
+      "centre_mm": [
+        89.75,
+        -135.6875
+      ]
+    },
+    {
+      "reference": "Q15",
+      "pin": "3",
+      "centre_mm": [
+        90.7,
+        -133.8125
+      ]
+    },
+    {
+      "reference": "U1",
+      "pin": "1",
+      "centre_mm": [
+        81.355,
+        -157.225
+      ]
+    },
+    {
+      "reference": "U1",
+      "pin": "2",
+      "centre_mm": [
+        80.085,
+        -157.225
+      ]
+    },
+    {
+      "reference": "U1",
+      "pin": "3",
+      "centre_mm": [
+        78.815,
+        -157.225
+      ]
+    },
+    {
+      "reference": "U1",
+      "pin": "4",
+      "centre_mm": [
+        77.545,
+        -157.225
+      ]
+    },
+    {
+      "reference": "U1",
+      "pin": "5",
+      "centre_mm": [
+        77.545,
+        -152.275
+      ]
+    },
+    {
+      "reference": "U1",
+      "pin": "6",
+      "centre_mm": [
+        78.815,
+        -152.275
+      ]
+    },
+    {
+      "reference": "U1",
+      "pin": "7",
+      "centre_mm": [
+        80.085,
+        -152.275
+      ]
+    },
+    {
+      "reference": "U1",
+      "pin": "8",
+      "centre_mm": [
+        81.355,
+        -152.275
+      ]
+    },
+    {
+      "reference": "D902",
+      "pin": "1",
+      "centre_mm": [
+        66.7,
+        -58.0
+      ]
+    },
+    {
+      "reference": "D902",
+      "pin": "2",
+      "centre_mm": [
+        66.7,
+        -54.0
+      ]
+    },
+    {
+      "reference": "C911",
+      "pin": "1",
+      "centre_mm": [
+        83.655,
+        -152.325
+      ]
+    },
+    {
+      "reference": "C911",
+      "pin": "2",
+      "centre_mm": [
+        83.655,
+        -154.225
+      ]
+    },
+    {
+      "reference": "R135",
+      "pin": "1",
+      "centre_mm": [
+        88.3625,
+        -102.75
+      ]
+    },
+    {
+      "reference": "R135",
+      "pin": "2",
+      "centre_mm": [
+        86.5375,
+        -102.75
+      ]
+    },
+    {
+      "reference": "R141",
+      "pin": "1",
+      "centre_mm": [
+        85.8625,
+        -138.25
+      ]
+    },
+    {
+      "reference": "R141",
+      "pin": "2",
+      "centre_mm": [
+        84.0375,
+        -138.25
+      ]
+    },
+    {
+      "reference": "R7",
+      "pin": "1",
+      "centre_mm": [
+        83.5375,
+        -157.75
+      ]
+    },
+    {
+      "reference": "R7",
+      "pin": "2",
+      "centre_mm": [
+        85.3625,
+        -157.75
+      ]
+    },
+    {
+      "reference": "D2",
+      "pin": "1",
+      "centre_mm": [
+        73.45,
+        -144.0
+      ]
+    },
+    {
+      "reference": "D2",
+      "pin": "2",
+      "centre_mm": [
+        73.45,
+        -147.5
+      ]
+    },
+    {
+      "reference": "R137",
+      "pin": "1",
+      "centre_mm": [
+        93.5375,
+        -116.0
+      ]
+    },
+    {
+      "reference": "R137",
+      "pin": "2",
+      "centre_mm": [
+        95.3625,
+        -116.0
+      ]
+    },
+    {
+      "reference": "R103",
+      "pin": "1",
+      "centre_mm": [
+        79.2875,
+        -66.5
+      ]
+    },
+    {
+      "reference": "R103",
+      "pin": "2",
+      "centre_mm": [
+        81.1125,
+        -66.5
+      ]
+    },
+    {
+      "reference": "R12",
+      "pin": "1",
+      "centre_mm": [
+        70.95,
+        -145.8375
+      ]
+    },
+    {
+      "reference": "R12",
+      "pin": "2",
+      "centre_mm": [
+        70.95,
+        -147.6625
+      ]
+    },
+    {
+      "reference": "R113",
+      "pin": "1",
+      "centre_mm": [
+        83.95,
+        -77.9125
+      ]
+    },
+    {
+      "reference": "R113",
+      "pin": "2",
+      "centre_mm": [
+        83.95,
+        -76.0875
+      ]
+    },
+    {
+      "reference": "Q1",
+      "pin": "1",
+      "centre_mm": [
+        79.2625,
+        -79.45
+      ]
+    },
+    {
+      "reference": "Q1",
+      "pin": "2",
+      "centre_mm": [
+        79.2625,
+        -77.55
+      ]
+    },
+    {
+      "reference": "Q1",
+      "pin": "3",
+      "centre_mm": [
+        81.1375,
+        -78.5
+      ]
+    },
+    {
+      "reference": "C913",
+      "pin": "1",
+      "centre_mm": [
+        86.06,
+        -121.825
+      ]
+    },
+    {
+      "reference": "C913",
+      "pin": "2",
+      "centre_mm": [
+        87.96,
+        -121.825
+      ]
+    },
+    {
+      "reference": "R108",
+      "pin": "1",
+      "centre_mm": [
+        83.95,
+        -66.6625
+      ]
+    },
+    {
+      "reference": "R108",
+      "pin": "2",
+      "centre_mm": [
+        83.95,
+        -64.8375
+      ]
+    },
+    {
+      "reference": "Q9",
+      "pin": "1",
+      "centre_mm": [
+        67.2625,
+        -113.95
+      ]
+    },
+    {
+      "reference": "Q9",
+      "pin": "2",
+      "centre_mm": [
+        67.2625,
+        -112.05
+      ]
+    },
+    {
+      "reference": "Q9",
+      "pin": "3",
+      "centre_mm": [
+        69.1375,
+        -113.0
+      ]
+    },
+    {
+      "reference": "R120",
+      "pin": "1",
+      "centre_mm": [
+        83.95,
+        -95.9125
+      ]
+    },
+    {
+      "reference": "R120",
+      "pin": "2",
+      "centre_mm": [
+        83.95,
+        -94.0875
+      ]
+    },
+    {
+      "reference": "Q4",
+      "pin": "1",
+      "centre_mm": [
+        71.7625,
+        -69.7
+      ]
+    },
+    {
+      "reference": "Q4",
+      "pin": "2",
+      "centre_mm": [
+        71.7625,
+        -67.8
+      ]
+    },
+    {
+      "reference": "Q4",
+      "pin": "3",
+      "centre_mm": [
+        73.6375,
+        -68.75
+      ]
+    },
+    {
+      "reference": "R132",
+      "pin": "1",
+      "centre_mm": [
+        87.8625,
+        -116.25
+      ]
+    },
+    {
+      "reference": "R132",
+      "pin": "2",
+      "centre_mm": [
+        86.0375,
+        -116.25
+      ]
+    },
+    {
+      "reference": "R130",
+      "pin": "1",
+      "centre_mm": [
+        75.5375,
+        -116.0
+      ]
+    },
+    {
+      "reference": "R130",
+      "pin": "2",
+      "centre_mm": [
+        77.3625,
+        -116.0
+      ]
+    },
+    {
+      "reference": "U5",
+      "pin": "1",
+      "centre_mm": [
+        84.645,
+        -149.225
+      ]
+    },
+    {
+      "reference": "U5",
+      "pin": "2",
+      "centre_mm": [
+        83.375,
+        -149.225
+      ]
+    },
+    {
+      "reference": "U5",
+      "pin": "3",
+      "centre_mm": [
+        82.105,
+        -149.225
+      ]
+    },
+    {
+      "reference": "U5",
+      "pin": "4",
+      "centre_mm": [
+        80.835,
+        -149.225
+      ]
+    },
+    {
+      "reference": "U5",
+      "pin": "5",
+      "centre_mm": [
+        79.565,
+        -149.225
+      ]
+    },
+    {
+      "reference": "U5",
+      "pin": "6",
+      "centre_mm": [
+        78.295,
+        -149.225
+      ]
+    },
+    {
+      "reference": "U5",
+      "pin": "7",
+      "centre_mm": [
+        77.025,
+        -149.225
+      ]
+    },
+    {
+      "reference": "U5",
+      "pin": "8",
+      "centre_mm": [
+        75.755,
+        -149.225
+      ]
+    },
+    {
+      "reference": "U5",
+      "pin": "9",
+      "centre_mm": [
+        75.755,
+        -144.275
+      ]
+    },
+    {
+      "reference": "U5",
+      "pin": "10",
+      "centre_mm": [
+        77.025,
+        -144.275
+      ]
+    },
+    {
+      "reference": "U5",
+      "pin": "11",
+      "centre_mm": [
+        78.295,
+        -144.275
+      ]
+    },
+    {
+      "reference": "U5",
+      "pin": "12",
+      "centre_mm": [
+        79.565,
+        -144.275
+      ]
+    },
+    {
+      "reference": "U5",
+      "pin": "13",
+      "centre_mm": [
+        80.835,
+        -144.275
+      ]
+    },
+    {
+      "reference": "U5",
+      "pin": "14",
+      "centre_mm": [
+        82.105,
+        -144.275
+      ]
+    },
+    {
+      "reference": "U5",
+      "pin": "15",
+      "centre_mm": [
+        83.375,
+        -144.275
+      ]
+    },
+    {
+      "reference": "U5",
+      "pin": "16",
+      "centre_mm": [
+        84.645,
+        -144.275
+      ]
+    },
+    {
+      "reference": "Q10",
+      "pin": "1",
+      "centre_mm": [
+        87.9,
+        -113.9375
+      ]
+    },
+    {
+      "reference": "Q10",
+      "pin": "2",
+      "centre_mm": [
+        86.0,
+        -113.9375
+      ]
+    },
+    {
+      "reference": "Q10",
+      "pin": "3",
+      "centre_mm": [
+        86.95,
+        -112.0625
+      ]
+    },
+    {
+      "reference": "C2",
+      "pin": "1",
+      "centre_mm": [
+        83.95,
+        -119.2
+      ]
+    },
+    {
+      "reference": "C2",
+      "pin": "2",
+      "centre_mm": [
+        83.95,
+        -117.3
+      ]
+    },
+    {
+      "reference": "R116",
+      "pin": "1",
+      "centre_mm": [
+        79.2875,
+        -94.25
+      ]
+    },
+    {
+      "reference": "R116",
+      "pin": "2",
+      "centre_mm": [
+        81.1125,
+        -94.25
+      ]
+    },
+    {
+      "reference": "D901",
+      "pin": "1",
+      "centre_mm": [
+        93.7,
+        -58.0
+      ]
+    },
+    {
+      "reference": "D901",
+      "pin": "2",
+      "centre_mm": [
+        93.7,
+        -54.0
+      ]
+    },
+    {
+      "reference": "R118",
+      "pin": "1",
+      "centre_mm": [
+        75.5375,
+        -94.25
+      ]
+    },
+    {
+      "reference": "R118",
+      "pin": "2",
+      "centre_mm": [
+        77.3625,
+        -94.25
+      ]
+    },
+    {
+      "reference": "R127",
+      "pin": "1",
+      "centre_mm": [
+        79.2875,
+        -110.75
+      ]
+    },
+    {
+      "reference": "R127",
+      "pin": "2",
+      "centre_mm": [
+        81.1125,
+        -110.75
+      ]
+    },
+    {
+      "reference": "R106",
+      "pin": "1",
+      "centre_mm": [
+        76.45,
+        -74.1625
+      ]
+    },
+    {
+      "reference": "R106",
+      "pin": "2",
+      "centre_mm": [
+        76.45,
+        -72.3375
+      ]
+    },
+    {
+      "reference": "R10",
+      "pin": "1",
+      "centre_mm": [
+        89.8625,
+        -150.25
+      ]
+    },
+    {
+      "reference": "R10",
+      "pin": "2",
+      "centre_mm": [
+        88.0375,
+        -150.25
+      ]
+    },
+    {
+      "reference": "R2",
+      "pin": "1",
+      "centre_mm": [
+        68.0375,
+        -149.75
+      ]
+    },
+    {
+      "reference": "R2",
+      "pin": "2",
+      "centre_mm": [
+        69.8625,
+        -149.75
+      ]
+    },
+    {
+      "reference": "R131",
+      "pin": "1",
+      "centre_mm": [
+        73.3625,
+        -116.25
+      ]
+    },
+    {
+      "reference": "R131",
+      "pin": "2",
+      "centre_mm": [
+        71.5375,
+        -116.25
+      ]
+    },
+    {
+      "reference": "R129",
+      "pin": "1",
+      "centre_mm": [
+        76.45,
+        -110.9125
+      ]
+    },
+    {
+      "reference": "R129",
+      "pin": "2",
+      "centre_mm": [
+        76.45,
+        -109.0875
+      ]
+    },
+    {
+      "reference": "R1",
+      "pin": "1",
+      "centre_mm": [
+        71.7875,
+        -149.75
+      ]
+    },
+    {
+      "reference": "R1",
+      "pin": "2",
+      "centre_mm": [
+        73.6125,
+        -149.75
+      ]
+    },
+    {
+      "reference": "Q11",
+      "pin": "1",
+      "centre_mm": [
+        71.7625,
+        -113.95
+      ]
+    },
+    {
+      "reference": "Q11",
+      "pin": "2",
+      "centre_mm": [
+        71.7625,
+        -112.05
+      ]
+    },
+    {
+      "reference": "Q11",
+      "pin": "3",
+      "centre_mm": [
+        73.6375,
+        -113.0
+      ]
+    },
+    {
+      "reference": "R105",
+      "pin": "1",
+      "centre_mm": [
+        76.45,
+        -66.6625
+      ]
+    },
+    {
+      "reference": "R105",
+      "pin": "2",
+      "centre_mm": [
+        76.45,
+        -64.8375
+      ]
+    },
+    {
+      "reference": "R143",
+      "pin": "1",
+      "centre_mm": [
+        64.45,
+        -135.6625
+      ]
+    },
+    {
+      "reference": "R143",
+      "pin": "2",
+      "centre_mm": [
+        64.45,
+        -133.8375
+      ]
+    },
+    {
+      "reference": "R114",
+      "pin": "1",
+      "centre_mm": [
+        68.95,
+        -69.6625
+      ]
+    },
+    {
+      "reference": "R114",
+      "pin": "2",
+      "centre_mm": [
+        68.95,
+        -67.8375
+      ]
+    },
+    {
+      "reference": "R147",
+      "pin": "1",
+      "centre_mm": [
+        89.8625,
+        -138.25
+      ]
+    },
+    {
+      "reference": "R147",
+      "pin": "2",
+      "centre_mm": [
+        88.0375,
+        -138.25
+      ]
+    },
+    {
+      "reference": "R140",
+      "pin": "1",
+      "centre_mm": [
+        71.7875,
+        -137.75
+      ]
+    },
+    {
+      "reference": "R140",
+      "pin": "2",
+      "centre_mm": [
+        73.6125,
+        -137.75
+      ]
+    },
+    {
+      "reference": "R125",
+      "pin": "1",
+      "centre_mm": [
+        95.95,
+        -92.1625
+      ]
+    },
+    {
+      "reference": "R125",
+      "pin": "2",
+      "centre_mm": [
+        95.95,
+        -90.3375
+      ]
+    },
+    {
+      "reference": "R144",
+      "pin": "1",
+      "centre_mm": [
+        93.7,
+        -135.6625
+      ]
+    },
+    {
+      "reference": "R144",
+      "pin": "2",
+      "centre_mm": [
+        93.7,
+        -133.8375
+      ]
+    },
+    {
+      "reference": "R119",
+      "pin": "1",
+      "centre_mm": [
+        76.45,
+        -89.1625
+      ]
+    },
+    {
+      "reference": "R119",
+      "pin": "2",
+      "centre_mm": [
+        76.45,
+        -87.3375
+      ]
+    },
+    {
+      "reference": "C901",
+      "pin": "1",
+      "centre_mm": [
+        79.25,
+        -60.5
+      ]
+    },
+    {
+      "reference": "C901",
+      "pin": "2",
+      "centre_mm": [
+        81.15,
+        -60.5
+      ]
+    },
+    {
+      "reference": "Q12",
+      "pin": "1",
+      "centre_mm": [
+        91.65,
+        -113.9375
+      ]
+    },
+    {
+      "reference": "Q12",
+      "pin": "2",
+      "centre_mm": [
+        89.75,
+        -113.9375
+      ]
+    },
+    {
+      "reference": "Q12",
+      "pin": "3",
+      "centre_mm": [
+        90.7,
+        -112.0625
+      ]
+    },
+    {
+      "reference": "R21",
+      "pin": "1",
+      "centre_mm": [
+        80.3625,
+        -132.75
+      ]
+    },
+    {
+      "reference": "R21",
+      "pin": "2",
+      "centre_mm": [
+        78.5375,
+        -132.75
+      ]
+    },
+    {
+      "reference": "C902",
+      "pin": "1",
+      "centre_mm": [
+        75.5,
+        -60.5
+      ]
+    },
+    {
+      "reference": "C902",
+      "pin": "2",
+      "centre_mm": [
+        77.4,
+        -60.5
+      ]
+    },
+    {
+      "reference": "U4",
+      "pin": "1",
+      "centre_mm": [
+        84.645,
+        -104.975
+      ]
+    },
+    {
+      "reference": "U4",
+      "pin": "2",
+      "centre_mm": [
+        83.375,
+        -104.975
+      ]
+    },
+    {
+      "reference": "U4",
+      "pin": "3",
+      "centre_mm": [
+        82.105,
+        -104.975
+      ]
+    },
+    {
+      "reference": "U4",
+      "pin": "4",
+      "centre_mm": [
+        80.835,
+        -104.975
+      ]
+    },
+    {
+      "reference": "U4",
+      "pin": "5",
+      "centre_mm": [
+        79.565,
+        -104.975
+      ]
+    },
+    {
+      "reference": "U4",
+      "pin": "6",
+      "centre_mm": [
+        78.295,
+        -104.975
+      ]
+    },
+    {
+      "reference": "U4",
+      "pin": "7",
+      "centre_mm": [
+        77.025,
+        -104.975
+      ]
+    },
+    {
+      "reference": "U4",
+      "pin": "8",
+      "centre_mm": [
+        75.755,
+        -104.975
+      ]
+    },
+    {
+      "reference": "U4",
+      "pin": "9",
+      "centre_mm": [
+        75.755,
+        -100.025
+      ]
+    },
+    {
+      "reference": "U4",
+      "pin": "10",
+      "centre_mm": [
+        77.025,
+        -100.025
+      ]
+    },
+    {
+      "reference": "U4",
+      "pin": "11",
+      "centre_mm": [
+        78.295,
+        -100.025
+      ]
+    },
+    {
+      "reference": "U4",
+      "pin": "12",
+      "centre_mm": [
+        79.565,
+        -100.025
+      ]
+    },
+    {
+      "reference": "U4",
+      "pin": "13",
+      "centre_mm": [
+        80.835,
+        -100.025
+      ]
+    },
+    {
+      "reference": "U4",
+      "pin": "14",
+      "centre_mm": [
+        82.105,
+        -100.025
+      ]
+    },
+    {
+      "reference": "U4",
+      "pin": "15",
+      "centre_mm": [
+        83.375,
+        -100.025
+      ]
+    },
+    {
+      "reference": "U4",
+      "pin": "16",
+      "centre_mm": [
+        84.645,
+        -100.025
+      ]
+    }
+  ],
+  "drill_features": [
+    {
+      "plated": true,
+      "centre_mm": [
+        81.33,
+        -135.5
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        83.87,
+        -135.5
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        76.43,
+        -135.5
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        78.97,
+        -135.5
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        78.88,
+        -119.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        81.42,
+        -119.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        78.88,
+        -108.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        81.42,
+        -108.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": false,
+      "centre_mm": [
+        67.6,
+        -97.0
+      ],
+      "diameter_mm": 3.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        74.08,
+        -97.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        62.68,
+        -97.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        70.98,
+        -97.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": false,
+      "centre_mm": [
+        67.6,
+        -108.0
+      ],
+      "diameter_mm": 3.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        74.08,
+        -108.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        62.68,
+        -108.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        70.98,
+        -108.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        81.33,
+        -69.5
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        83.87,
+        -69.5
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        76.43,
+        -113.5
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        78.97,
+        -113.5
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": false,
+      "centre_mm": [
+        67.6,
+        -119.0
+      ],
+      "diameter_mm": 3.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        74.08,
+        -119.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        62.68,
+        -119.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        70.98,
+        -119.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        78.88,
+        -75.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        81.42,
+        -75.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": false,
+      "centre_mm": [
+        67.6,
+        -86.0
+      ],
+      "diameter_mm": 3.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        74.08,
+        -86.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        62.68,
+        -86.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        70.98,
+        -86.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": false,
+      "centre_mm": [
+        92.7,
+        -86.0
+      ],
+      "diameter_mm": 3.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        86.22,
+        -86.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        97.62,
+        -86.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        89.32,
+        -86.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        78.88,
+        -97.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        81.42,
+        -97.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        78.88,
+        -130.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        81.42,
+        -130.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": false,
+      "centre_mm": [
+        92.7,
+        -108.0
+      ],
+      "diameter_mm": 3.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        86.22,
+        -108.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        97.62,
+        -108.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        89.32,
+        -108.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        81.33,
+        -113.5
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        83.87,
+        -113.5
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": false,
+      "centre_mm": [
+        92.7,
+        -119.0
+      ],
+      "diameter_mm": 3.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        86.22,
+        -119.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        97.62,
+        -119.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        89.32,
+        -119.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        76.43,
+        -91.5
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        78.97,
+        -91.5
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        78.88,
+        -141.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        81.42,
+        -141.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": false,
+      "centre_mm": [
+        67.6,
+        -64.0
+      ],
+      "diameter_mm": 3.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        74.08,
+        -64.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        62.68,
+        -64.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        70.98,
+        -64.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        81.33,
+        -91.5
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        83.87,
+        -91.5
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        76.43,
+        -69.5
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        78.97,
+        -69.5
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": false,
+      "centre_mm": [
+        67.6,
+        -75.0
+      ],
+      "diameter_mm": 3.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        74.08,
+        -75.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        62.68,
+        -75.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        70.98,
+        -75.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": false,
+      "centre_mm": [
+        67.6,
+        -153.0
+      ],
+      "diameter_mm": 3.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        74.08,
+        -153.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        62.68,
+        -153.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        70.98,
+        -153.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": false,
+      "centre_mm": [
+        92.7,
+        -130.0
+      ],
+      "diameter_mm": 3.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        86.22,
+        -130.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        97.62,
+        -130.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        89.32,
+        -130.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": false,
+      "centre_mm": [
+        92.7,
+        -153.0
+      ],
+      "diameter_mm": 3.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        86.22,
+        -153.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        97.62,
+        -153.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        89.32,
+        -153.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": false,
+      "centre_mm": [
+        92.7,
+        -97.0
+      ],
+      "diameter_mm": 3.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        86.22,
+        -97.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        97.62,
+        -97.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        89.32,
+        -97.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        78.88,
+        -86.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        81.42,
+        -86.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": false,
+      "centre_mm": [
+        92.7,
+        -64.0
+      ],
+      "diameter_mm": 3.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        86.22,
+        -64.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        97.62,
+        -64.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        89.32,
+        -64.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        78.88,
+        -64.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        81.42,
+        -64.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": false,
+      "centre_mm": [
+        92.7,
+        -141.0
+      ],
+      "diameter_mm": 3.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        86.22,
+        -141.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        97.62,
+        -141.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        89.32,
+        -141.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": false,
+      "centre_mm": [
+        92.7,
+        -75.0
+      ],
+      "diameter_mm": 3.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        86.22,
+        -75.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        97.62,
+        -75.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        89.32,
+        -75.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": false,
+      "centre_mm": [
+        67.6,
+        -141.0
+      ],
+      "diameter_mm": 3.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        74.08,
+        -141.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        62.68,
+        -141.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        70.98,
+        -141.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": false,
+      "centre_mm": [
+        67.6,
+        -130.0
+      ],
+      "diameter_mm": 3.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        74.08,
+        -130.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        62.68,
+        -130.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        70.98,
+        -130.0
+      ],
+      "diameter_mm": 0.9,
+      "travel_mm": 0.9
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        85.23,
+        -55.67
+      ],
+      "diameter_mm": 1.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        85.23,
+        -53.13
+      ],
+      "diameter_mm": 1.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        82.69,
+        -55.67
+      ],
+      "diameter_mm": 1.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        82.69,
+        -53.13
+      ],
+      "diameter_mm": 1.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        80.15,
+        -55.67
+      ],
+      "diameter_mm": 1.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        80.15,
+        -53.13
+      ],
+      "diameter_mm": 1.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        77.61,
+        -55.67
+      ],
+      "diameter_mm": 1.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        77.61,
+        -53.13
+      ],
+      "diameter_mm": 1.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        75.07,
+        -55.67
+      ],
+      "diameter_mm": 1.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        75.07,
+        -53.13
+      ],
+      "diameter_mm": 1.0,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        87.96,
+        -120.75
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        81.9951,
+        -109.8025
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        72.695,
+        -157.275
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        62.9875,
+        -122.525
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        74.755,
+        -104.975
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        73.8125,
+        -128.025
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        88.595,
+        -143.25
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        75.39,
+        -126.725
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        88.595,
+        -99.0
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        82.58,
+        -154.225
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        74.755,
+        -149.225
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        85.0164,
+        -139.1768
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        86.3365,
+        -137.0071
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        85.0289,
+        -133.3664
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        86.2443,
+        -104.0
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        78.2815,
+        -71.8052
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        74.5965,
+        -68.0162
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        80.0444,
+        -93.4931
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        79.9849,
+        -87.8724
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        79.6402,
+        -87.4028
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        78.1138,
+        -89.8702
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        77.3731,
+        -82.7039
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        82.2802,
+        -132.3086
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        83.87,
+        -106.9256
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        95.193,
+        -111.3305
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        82.04,
+        -93.4428
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        75.4757,
+        -82.5776
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        73.0694,
+        -88.3227
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        73.1172,
+        -93.0326
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        82.155,
+        -66.6325
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        84.9153,
+        -73.5922
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        77.6301,
+        -80.9667
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        75.9889,
+        -80.3559
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        84.9153,
+        -81.1631
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        62.4161,
+        -77.7705
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        94.3701,
+        -138.4697
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        66.1894,
+        -143.0769
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        68.7552,
+        -145.3826
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        86.3535,
+        -146.5176
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        79.5879,
+        -147.1474
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        69.0137,
+        -138.4508
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        83.2029,
+        -131.5846
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        80.7698,
+        -131.5179
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        70.8842,
+        -138.3563
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        91.5084,
+        -89.9709
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        82.0333,
+        -83.5736
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        74.6465,
+        -82.5205
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        90.5717,
+        -84.8848
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        75.5368,
+        -121.5353
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        87.551,
+        -67.2115
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        84.1041,
+        -81.0596
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        71.8796,
+        -134.75
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        73.0576,
+        -69.4064
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        88.4495,
+        -61.7294
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        72.605,
+        -150.4317
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        71.8137,
+        -113.0
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        70.2754,
+        -126.5567
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        89.9255,
+        -112.0625
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        84.8951,
+        -88.2576
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        83.7423,
+        -125.2775
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        85.4798,
+        -102.2405
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        83.7423,
+        -123.2166
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        72.3619,
+        -91.2791
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        77.8125,
+        -62.1625
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        87.6503,
+        -145.3827
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        89.9255,
+        -133.8125
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        76.0373,
+        -119.5198
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        74.6178,
+        -144.2099
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        88.4422,
+        -154.7524
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        80.9887,
+        -123.5684
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        76.8873,
+        -120.6433
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        91.1781,
+        -147.6625
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        79.4763,
+        -153.6505
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        88.1716,
+        -90.6913
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        85.0166,
+        -84.5278
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        84.8883,
+        -97.8523
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        70.5796,
+        -94.627
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        85.5432,
+        -95.0279
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        71.3272,
+        -98.8892
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        82.4667,
+        -111.3881
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        85.4968,
+        -104.7977
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        81.8084,
+        -128.6214
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        79.4248,
+        -138.7867
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        76.5073,
+        -128.2945
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        80.5549,
+        -128.1826
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        78.8514,
+        -128.5876
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        85.23,
+        -50.9278
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        67.9571,
+        -55.2571
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        73.6375,
+        -155.9882
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        87.4801,
+        -151.2248
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        76.945,
+        -151.675
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        74.9848,
+        -148.1357
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        77.5977,
+        -101.2299
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        85.2739,
+        -101.3277
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        84.1066,
+        -97.6323
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        85.6224,
+        -93.9389
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        87.5432,
+        -71.941
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        79.0422,
+        -106.0663
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        85.2025,
+        -98.6421
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        89.4513,
+        -94.7126
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        78.2807,
+        -73.4882
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        82.2337,
+        -71.8422
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        81.9051,
+        -79.7891
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        76.7785,
+        -79.8942
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        74.4303,
+        -70.7778
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        74.7817,
+        -138.2577
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        88.222,
+        -133.0034
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        84.0104,
+        -139.4893
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        73.1616,
+        -133.9401
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        90.5878,
+        -106.0092
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        90.5878,
+        -113.5905
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        83.4141,
+        -155.6918
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        83.7926,
+        -140.3425
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        80.5071,
+        -103.2197
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        80.1616,
+        -83.8852
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        75.4084,
+        -141.7289
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        67.8914,
+        -136.3289
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        65.7303,
+        -132.9634
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        74.0629,
+        -133.0594
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        76.1937,
+        -106.9125
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        74.9808,
+        -123.1592
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        81.3847,
+        -146.0004
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        72.5304,
+        -123.2806
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        96.5414,
+        -131.8128
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        91.0344,
+        -110.2743
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        96.8597,
+        -134.7735
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        84.645,
+        -106.2723
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        77.3724,
+        -123.7051
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        95.24,
+        -142.3788
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        83.2425,
+        -150.7118
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        71.1051,
+        -124.9738
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        70.2354,
+        -124.1041
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        69.7857,
+        -106.8722
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        74.9106,
+        -125.8842
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        76.9562,
+        -132.9116
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        77.6621,
+        -142.3221
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        75.8167,
+        -133.5422
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        82.6571,
+        -146.3727
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        78.1631,
+        -101.8027
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        77.4402,
+        -141.8062
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        72.5753,
+        -126.0311
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        76.1281,
+        -141.3523
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        91.5567,
+        -137.1364
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        92.1491,
+        -138.3169
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        94.7773,
+        -143.3669
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        79.9186,
+        -155.9363
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        68.9154,
+        -150.5199
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        75.1258,
+        -151.1435
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        70.6395,
+        -150.8145
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        78.4578,
+        -150.7347
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        75.5755,
+        -146.899
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        74.5318,
+        -78.5334
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        74.0702,
+        -66.7992
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        80.3855,
+        -80.7033
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        81.3089,
+        -103.8258
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        65.521,
+        -116.3115
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        72.178,
+        -146.117
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        68.1126,
+        -93.9572
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        71.5725,
+        -70.521
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        87.4499,
+        -127.7051
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        87.2766,
+        -114.5609
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        81.6909,
+        -147.5509
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        90.5115,
+        -127.0886
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        64.7795,
+        -124.8588
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        69.2149,
+        -148.575
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        76.091,
+        -147.5257
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        64.7795,
+        -118.7114
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        78.6896,
+        -155.7135
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        91.274,
+        -114.9363
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    }
+  ],
+  "manual_references": [
+    "D101",
+    "D102",
+    "D103",
+    "D104",
+    "D105",
+    "D106",
+    "D107",
+    "D108",
+    "D109",
+    "D110",
+    "D111",
+    "D112",
+    "D113",
+    "D114",
+    "D115",
+    "D116",
+    "J1",
+    "J101",
+    "J102",
+    "J103",
+    "J104",
+    "J105",
+    "J106",
+    "J107",
+    "J108",
+    "J109",
+    "J11",
+    "J110",
+    "J111",
+    "J112",
+    "J113",
+    "J114",
+    "J115",
+    "J116",
+    "J12"
+  ],
+  "bare_test_pad_references": [],
+  "dnp_no_paste_references": [],
+  "output_1k_0_5W_references": [],
+  "physical_fit_verified": false,
+  "hardware_qualified": false,
+  "board_sha256": "58cd7e1d24267c8a73a3f9ff183277b1674691b60053f92d03e50d53b7436bd4"
+}

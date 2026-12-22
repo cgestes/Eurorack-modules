@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/Users/cgestes/src/eurozic/Eurorack-modules/valmorification/electronics/valmorification.kicad_sch</source>
-    <date>2026-12-21T12:32:33</date>
+    <source>/Users/cgestes/src/eurozic/Eurorack-modules/NLC/valmorification/electronics/valmorification.kicad_sch</source>
+    <date>2026-12-22T17:49:38</date>
     <tool>Eeschema 10.0.5</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -786,11 +786,12 @@
     </comp>
     <comp ref="U1">
       <value>TL074</value>
-      <footprint>Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</footprint>
+      <footprint>Package_SO:TSSOP-14_4.4x5mm_P0.65mm</footprint>
+      <description>TI TL074CPWR, TSSOP-14 PW. Same pin map; do not fit a SOIC or substitute TL074H.</description>
       <fields>
-        <field name="Footprint">Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</field>
+        <field name="Footprint">Package_SO:TSSOP-14_4.4x5mm_P0.65mm</field>
         <field name="Datasheet"/>
-        <field name="Description"/>
+        <field name="Description">TI TL074CPWR, TSSOP-14 PW. Same pin map; do not fit a SOIC or substitute TL074H.</field>
       </fields>
       <libsource lib="Amplifier_Operational" part="TL074" description="Quad Low-Noise JFET-Input Operational Amplifiers, DIP-14/SOIC-14"/>
       <property name="Sheetname" value="Slope core 1"/>
@@ -851,6 +852,31 @@
       <property name="ki_fp_filters" value="LED* LED_SMD:* LED_THT:*"/>
       <sheetpath names="/Cycle and outputs 1/" tstamps="/bf89ae8e-ce82-533b-82aa-f9ff4b4725e6/"/>
       <tstamps>d3b07adc-ea5b-5e4c-a33f-36b08869bbf7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D2">
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <description>Antiparallel protection for D1; limits reverse LED voltage during negative ENV swings.</description>
+      <fields>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description">Antiparallel protection for D1; limits reverse LED voltage during negative ENV swings.</field>
+      </fields>
+      <libsource lib="Device" part="D" description="Diode"/>
+      <property name="Sheetname" value="Cycle and outputs 1"/>
+      <property name="Sheetfile" value="sheet-4.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Cycle and outputs 1/" tstamps="/bf89ae8e-ce82-533b-82aa-f9ff4b4725e6/"/>
+      <tstamps>712e8ff6-20d6-5f07-94f3-1e613d8779a3</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1422,6 +1448,28 @@
         <pin num="2" name="" type="passive"/>
       </pins>
     </libpart>
+    <libpart lib="Device" part="D">
+      <description>Diode</description>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Diode</field>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
     <libpart lib="Device" part="D_Schottky">
       <description>Schottky diode</description>
       <footprints>
@@ -1561,7 +1609,7 @@
     </library>
   </libraries>
   <nets>
-    <net code="1" name="+12V" class="Default">
+    <net code="1" name="+12V" class="Power">
       <node ref="C901" pin="1" pintype="passive"/>
       <node ref="C911" pin="1" pintype="passive"/>
       <node ref="D901" pin="1" pinfunction="K_1" pintype="passive"/>
@@ -1570,7 +1618,7 @@
       <node ref="RV1" pin="3" pinfunction="3_3" pintype="passive"/>
       <node ref="U1" pin="4" pinfunction="V+_4" pintype="power_in"/>
     </net>
-    <net code="2" name="-12V" class="Default">
+    <net code="2" name="-12V" class="Power">
       <node ref="C902" pin="1" pintype="passive"/>
       <node ref="C912" pin="1" pintype="passive"/>
       <node ref="D902" pin="2" pinfunction="A_2" pintype="passive"/>
@@ -1641,6 +1689,7 @@
       <node ref="C911" pin="2" pintype="passive"/>
       <node ref="C912" pin="2" pintype="passive"/>
       <node ref="D1" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D2" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="J1" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="J1" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
       <node ref="J1" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
@@ -1695,6 +1744,7 @@
     </net>
     <net code="21" name="LED" class="Default">
       <node ref="D1" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="D2" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="R24" pin="2" pintype="passive"/>
     </net>
     <net code="22" name="OUT" class="Default">
@@ -1708,12 +1758,12 @@
       <node ref="R8" pin="2" pintype="passive"/>
       <node ref="R9" pin="1" pintype="passive"/>
     </net>
-    <net code="24" name="RAW_N" class="Default">
+    <net code="24" name="RAW_N" class="Power">
       <node ref="D902" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="J1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
     </net>
-    <net code="25" name="RAW_P" class="Default">
+    <net code="25" name="RAW_P" class="Power">
       <node ref="D901" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="J1" pin="10" pinfunction="Pin_10_10" pintype="passive"/>
       <node ref="J1" pin="9" pinfunction="Pin_9_9" pintype="passive"/>

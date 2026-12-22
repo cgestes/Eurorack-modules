@@ -1,0 +1,74 @@
+{
+  "ses_sha256": "ebf8cbd07458c278c694e7ca818ff53d4e85e8b8f141e0f4ead7daa2a09d44ff",
+  "vertices": [
+    {
+      "net": "GND",
+      "from_mm": [
+        93.8094,
+        124.1181
+      ],
+      "to_mm": [
+        93.8394,
+        124.0981
+      ]
+    },
+    {
+      "net": "GND",
+      "from_mm": [
+        93.737,
+        124.0457
+      ],
+      "to_mm": [
+        93.767,
+        124.0257
+      ]
+    }
+  ],
+  "crossings": [
+    {
+      "reason": "Free U34.5 common clock-buffer input escape, preserving the existing lower clock via.",
+      "change_layer": [
+        {
+          "net": "CH3_CLK2",
+          "from_mm": [
+            98.6,
+            115.1
+          ],
+          "to_mm": [
+            98.6,
+            119.9
+          ],
+          "old_layer": "B.Cu",
+          "new_layer": "F.Cu",
+          "width_mm": 0.2
+        }
+      ],
+      "add_vias": [
+        {
+          "net": "CH3_CLK2",
+          "at_mm": [
+            98.6,
+            115.1
+          ],
+          "diameter_mm": 0.6,
+          "drill_mm": 0.3
+        }
+      ],
+      "add_tracks": [
+        {
+          "net": "CH3_CLKBUF",
+          "from_mm": [
+            96.975,
+            116.98
+          ],
+          "to_mm": [
+            100.6209,
+            116.98
+          ],
+          "layer": "B.Cu",
+          "width_mm": 0.2
+        }
+      ]
+    }
+  ]
+}

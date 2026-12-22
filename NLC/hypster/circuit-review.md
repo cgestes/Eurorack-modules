@@ -11,3 +11,5 @@ Seven linear B100k pots, two ON-ON switches, eleven jacks and four two-pin bipol
 Both toggle switches match NLC's physical lever directions with opposite-throw MTS-102 switches (lever up closes pads 2–3, lever down closes pads 1–2): **SW1 (`SHAPE`)** is **SQUIR** (Squirrely, `SHAPE_A`) up and **CURLY** (`SHAPE_B`) down; **SW2 (`WILD`)** is **WILD** up and **MILD** (disconnected) down. Confirm contact action on the purchased switches before soldering; pin 1 is the upper PCB terminal in the front view.
 
 At bring-up, check bipolar output swings and inversion first. Exercise gain, damping, rate, their CV controls and both switches. Compare slow and audio-rate behaviour with the source design. Clipping, cycle range and chaos characteristics have not been measured on this layout.
+
+Assembly revision 2026-12-22: seven corrected Alpha footprints (9.60 mm bracket centres), rerouted copper, 0.5 W output 1k resistors and rear diode labels D101-D106 matching the BOM. RV27 is explicitly labelled **GAIN FINE** above the RATE column; its electrical function remains fine gain control.

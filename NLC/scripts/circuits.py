@@ -96,7 +96,7 @@ def hypster():
     m.group='CV and current control';m.centres[m.group]=[28,30]
     for ref,ccw,w,cw,x,y,label in [
       ('RV23','GND','GAIN_W','+12V',10.3,24,'GAIN'),('RV25','GND','GAIN_CVW','GAIN_CV',10.3,44,'GAIN CV'),
-      ('RV27','GND','FINE_W','+12V',30.3,24,'FINE'),('RV34','GND','DAMP_W','+12V',50.3,24,'DAMP'),
+      ('RV27','GND','FINE_W','+12V',30.3,24,'GAIN FINE'),('RV34','GND','DAMP_W','+12V',50.3,24,'DAMP'),
       ('RV36','GND','DAMP_CVW','DAMP_CV',50.3,44,'DAMP CV'),('RV43','-12V','RATE_W','GND',30.3,44,'RATE'),
       ('RV45','GND','RATE_CVW','RATE_CV',30.3,64,'RATE CV')]:m.pot(ref,'B100k',ccw,w,cw,x,y,label)
     for ref,net,x,label in [('J10','GAIN_CV',10.3,'GAIN'),('J11','RATE_CV',30.3,'RATE'),('J12','DAMP_CV',50.3,'DAMP')]:
@@ -217,7 +217,7 @@ def choral():
         opref,opunit=('U71',i) if i<3 else ('U72',1)
         m.op(opref,opunit,'GND',net('FINT'),net('RAW'));m.c(n+2,'1n C0G',net('FINT'),net('RAW'))
         m.pot(f'RV{n+3}','B100k','GND',net('REGEN_W'),net('RAW'),57,y,'REGEN')
-        m.switch(f'SW{i}',net('REGEN_POS'),net('REGEN_COM'),net('REGEN_NEG'),79,y,'+ / -',three=True)
+        m.switch(f'SW{i}',net('REGEN_POS'),net('REGEN_COM'),net('REGEN_NEG'),79,y,'UP - / DOWN +',three=True)
         m.controls[-1].update(up_label='-',down_label='+',centre_label='OFF')
     m.group='Mix and 5V supply';m.centres[m.group]=[45.5,48]
     for i in range(1,4):m.r(400+i,'100k',f'CH{i}_RAW','MIXSUM')
@@ -234,6 +234,12 @@ def compact_power(m,header_y=13.2):
     m.parts['J1'].update(value='EURORACK 10 UNSHROUDED',footprint='Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical')
     for ref in ('D901','D902'):
         m.parts[ref].update(value='MBR0540',footprint='Diode_SMD:D_SOD-123')
+    # The corrected Alpha bracket holes leave insufficient cross-side
+    # courtyard clearance for a SOIC-14 below the 4 HP pot column.
+    # TI PW is the same 14-pin circuit in TSSOP, mounted transverse to it.
+    m.parts['U1'].update(footprint='Package_SO:TSSOP-14_4.4x5mm_P0.65mm',
+                         manufacturer_part_number='TL074CPWR',
+                         description='TI TL074CPWR, TSSOP-14 PW. Same pin map; do not fit a SOIC or substitute TL074H.')
     for control in m.controls:
         if control['kind']=='pot':
             control['knob_diameter']=10
@@ -316,10 +322,13 @@ def valmorification():
     m.jack('J14','OUT',5,110.8,'OUT',output=True)
     m.jack('J15','INV_OUT',14.9,110.8,'INV',output=True)
     m.led('D1','LED',3.5,18.0,bipolar=False)
+    m.add('D','D2','1N4148W',{'1':'LED','2':'GND'},
+          fp='Diode_SMD:D_SOD-123',
+          description='Antiparallel protection for D1; limits reverse LED voltage during negative ENV swings.')
     m.notes=['Unpatched GATE cycles; external gate or slew signal breaks normal.',
       'Rise/fall jacks switch respective pots to CV attenuation.',
       'R1/R2 = 100k per source PCB/BOM (old schematic: 10k).',
-      '22n integrator / 22p compensation / 3k3 LED resistor.',
+      '22n integrator / 22p compensation / 3k3 LED resistor; D2 protects the indicator against reverse voltage.',
       'Two 100n bypass capacitors added; unshrouded power header.']
     m.finish();compact_power(m,13.0);standardize_first7(m);return m
 

@@ -30,7 +30,7 @@ The signal terminals have 2.50 mm pitch. The first row is 7.50 mm from the shaft
 
 ## Existing NLC fit risk
 
-**Hold the seven affected electronics designs for a bracket fit check before ordering.** Readback of the A0 electronics PCBs found 11.40 mm between the slot centres at all 50 Alpha sites. The [Alpha A-1848 drawing](https://www.taydaelectronics.com/datasheets/files/A-1848alpha.pdf) and [RD901F family drawing, p. 5](../NLC/hardware/reference/alpha-rd901f-series.pdf#page=5) indicate 9.60 mm. Each slot is 0.90 mm too far from the shaft relative to that pattern. Tayda A-5623 would require a 0.95 mm shift per side and a different slot width. The signal pitch and 7.50 mm row offset agree.
+**Corrected in CAD on 2026-12-22; physical fit remains unverified.** Earlier readback of the A0 electronics PCBs found 11.40 mm between the slot centres at all 50 Alpha sites. The [Alpha A-1848 drawing](https://www.taydaelectronics.com/datasheets/files/A-1848alpha.pdf) and [RD901F family drawing, p. 5](../NLC/hardware/reference/alpha-rd901f-series.pdf#page=5) indicate 9.60 mm. Each old slot was 0.90 mm too far from the shaft relative to that pattern. Tayda A-5623 would require a 0.95 mm shift per side and a different slot width. The signal pitch and 7.50 mm row offset agree.
 
 | Existing module | B100K sites | B10K sites |
 |---|---:|---:|
@@ -42,7 +42,7 @@ The signal terminals have 2.50 mm pitch. The first row is 7.50 mm from the shaft
 | Triple Sloth | 1 | 1 |
 | Valmorification | 4 | 0 |
 
-Beat Freqs, Divide & Conquer and Let's Splosh have no matching pot sites. The NLC electronics, generators, fabrication packages and BOMs remain unchanged. The issue originates in the ±5.70 mm bracket positions in [Bongo Fury's generator](../NLC/bongo-fury/scripts/build_pcb.py) and the [shared footprint copies](../NLC/scripts/pcb.py). Future corrections must include the sources, library files, embedded board footprints and regenerated drill files. Check trace clearance and run the complete CAD checks again after moving plated slots. Verify with a physical sample.
+Beat Freqs, Divide & Conquer and Let's Splosh have no pot sites. All 50 affected embedded footprints, generators and local libraries now use ±4.80 mm bracket centres. Copper was rerouted, native DRC/parity and the conservative via guard pass, and Gerber/Excellon packages were regenerated. `check_panel_parts.py --nlc` now passes. See [the manufacturing revision](../NLC/MANUFACTURING-READINESS-2026-12-22.md). A real pot/jack/spacer and panel dry fit is still required; CAD checks do not qualify purchased-part tolerances.
 
 ## Jacks and switches
 
@@ -52,7 +52,7 @@ The DW9 is a candidate based on the [DW2 family land drawing](https://www.thonk.
 
 ## Read-only checks
 
-Use KiCad 10 Python from the repository root. The first invocation checks the shared candidates and their mixer copies. The second additionally checks the embedded pot sites on every NLC electronics board and returns a failure for the A0 discrepancy. Individual board paths can also be supplied.
+Use KiCad 10 Python from the repository root. The first invocation checks the shared candidates and their mixer copies. The second additionally checks the embedded pot sites on every NLC electronics board and rejects the original bracket-spacing error. Individual board paths can also be supplied.
 
 ```sh
 kp=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3

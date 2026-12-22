@@ -114,8 +114,11 @@ class EntryPoints(unittest.TestCase):
         script=Path(__file__).resolve().parents[1]/'bongo-fury/scripts/export_artifacts.py';space=runpy.run_path(str(script));seen=[]
         class Stop(Exception):pass
         def gate(root,slug):seen.append(slug);raise Stop
-        space['main'].__globals__['require_clear']=gate
-        with self.assertRaises(Stop):space['main']()
+        shared=space['export'].__globals__;original=shared['require_clear']
+        shared['require_clear']=gate
+        try:
+            with self.assertRaises(Stop):space['main']()
+        finally:shared['require_clear']=original
         self.assertEqual(seen,['bongo-fury'])
 
 

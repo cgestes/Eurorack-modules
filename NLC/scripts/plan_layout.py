@@ -90,6 +90,12 @@ class Planner:
             return False
         if any(overlap(bb,o) for o in (self.occupied if occupied is None else occupied)):
             return False
+        if self.slug=='choral-generator' and ref.startswith('RV') and not self.parts[ref]['front']:
+            # Keep tall rear trimmers out of the shrouded header's cable exit
+            # and with their own channel. Low SMT parts may sit below the ribbon.
+            if overlap(bb,[37.5,19.5,53.5,39.5]):return False
+            channel=int(ref[2:])//100
+            if not (16+20*(channel-1)<=loc[1]<=39+20*(channel-1)):return False
         for pad in geom['pads']:
             if pad['through'] and any(overlap(shifted(pad['bbox'],x,y,.15),b) for b in self.front):
                 return False

@@ -1,14 +1,14 @@
 {
-  "board_sha256": "e665824fa3b166d76be57152b033c31bd45b8ea6acec6ffc5652cbff3fabbaf2",
+  "board_sha256": "0b3abd079e5a30f3da8f9ce6a187c5a75397362e7a8191629c22f371f3dc01d2",
   "all_local_supply_and_return_tracks_preserved": true,
   "solder_pad_vias": {
-    "vias": 98,
+    "vias": 106,
     "smd_pads": 232,
     "minimum_required_hole_to_pad_mm": 0.15,
     "pad_polygon_error_mode": "ERROR_OUTSIDE",
     "pad_polygon_max_error_mm": 0.001,
     "comparison_tolerance_mm": 0,
-    "tightest_hole_to_smd_pad_mm": 0.1544,
+    "tightest_hole_to_smd_pad_mm": 0.1504,
     "vias_in_smd_pads": 0,
     "offenders": []
   },
@@ -373,7 +373,7 @@
       "vias": 0
     },
     "T_SUM3": {
-      "length_mm": 10.161,
+      "length_mm": 11.475,
       "vias": 0
     }
   },

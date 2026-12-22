@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/Users/cgestes/src/eurozic/Eurorack-modules/razors/electronics/razors.kicad_sch</source>
-    <date>2026-12-21T13:15:07</date>
+    <source>/Users/cgestes/src/eurozic/Eurorack-modules/NLC/razors/electronics/razors.kicad_sch</source>
+    <date>2026-12-22T18:05:30</date>
     <tool>Eeschema 10.0.5</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -633,11 +633,12 @@
     </comp>
     <comp ref="U1">
       <value>TL074</value>
-      <footprint>Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</footprint>
+      <footprint>Package_SO:TSSOP-14_4.4x5mm_P0.65mm</footprint>
+      <description>TI TL074CPWR, TSSOP-14 PW. Same pin map; do not fit a SOIC or substitute TL074H.</description>
       <fields>
-        <field name="Footprint">Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</field>
+        <field name="Footprint">Package_SO:TSSOP-14_4.4x5mm_P0.65mm</field>
         <field name="Datasheet"/>
-        <field name="Description"/>
+        <field name="Description">TI TL074CPWR, TSSOP-14 PW. Same pin map; do not fit a SOIC or substitute TL074H.</field>
       </fields>
       <libsource lib="Amplifier_Operational" part="TL074" description="Quad Low-Noise JFET-Input Operational Amplifiers, DIP-14/SOIC-14"/>
       <property name="Sheetname" value="Razor 1 1"/>

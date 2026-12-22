@@ -124,5 +124,105 @@
       78.595,
       108.9857
     ]
+  },
+  {
+    "action": "move_edge_vertex",
+    "from_mm": [
+      61.1046,
+      90.7286
+    ],
+    "to_mm": [
+      61.129999999999995,
+      90.7286
+    ]
+  },
+  {
+    "action": "move_edge_vertex",
+    "from_mm": [
+      61.1046,
+      124.3352
+    ],
+    "to_mm": [
+      61.129999999999995,
+      124.3352
+    ]
+  },
+  {
+    "action": "move_edge_vertex",
+    "from_mm": [
+      78.6575,
+      61.3075
+    ],
+    "to_mm": [
+      78.645,
+      61.3075
+    ]
+  },
+  {
+    "action": "move_edge_vertex",
+    "from_mm": [
+      78.6575,
+      67.7502
+    ],
+    "to_mm": [
+      78.645,
+      67.7502
+    ]
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "RAZ1_BOTTOM_N",
+    "layer": "B.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "RAZ1_BOTTOM_N",
+    "layer": "B.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "RAZ1_BOTTOM_N",
+    "layer": "B.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "RAZ1_BOTTOM_N",
+    "layer": "B.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "RAZ1_BOTTOM_N",
+    "layer": "B.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "RAZ1_BOTTOM_N",
+    "layer": "B.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_trace_width",
+    "net": "RAZ1_BOTTOM_N",
+    "layer": "B.Cu",
+    "width_mm": 0.2
+  },
+  {
+    "action": "reviewed_vertex",
+    "endpoints_updated": 3,
+    "net": "+12V",
+    "from_mm": [
+      77.8497,
+      67.4949
+    ],
+    "to_mm": [
+      77.7997,
+      67.4449
+    ],
+    "move_via": true
   }
 ]

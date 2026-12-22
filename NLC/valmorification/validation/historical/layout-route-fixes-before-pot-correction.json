@@ -1,0 +1,19 @@
+{
+  "ses_sha256": "33e32591bc32f0ba3efce3b60a261023e859a7d096131b6297e096194fbc6e8f",
+  "reason": "Move one ENV via away from the RISE_NORMAL track, by the 0.20 mm rule, after the board-edge correction.",
+  "vertices": [
+    {
+      "net": "ENV",
+      "from_mm": [
+        61.7455,
+        95.7454
+      ],
+      "to_mm": [
+        61.7755,
+        95.7454
+      ],
+      "move_via": true
+    }
+  ],
+  "track_widths": []
+}
