@@ -1,5 +1,9 @@
 # B:MIX A2.10 · Linked stereo mixers
 
+**[B:MIX P5 · A2.10 production layout](boards/B-MIX-P5/README.md)** uses one four-layer Economic panel. [Factory ZIP](boards/B-MIX-P5/Order/B-MIX-P5-Gerbers.zip) · [BOM](boards/B-MIX-P5/Order/BOM.csv) · [Top placement](boards/B-MIX-P5/Order/CPL.csv) · [Schematic with Stack](boards/B-MIX-P5/B-MIX/B-MIX.pdf) · [Preview](boards/B-MIX-P5/Preview.png)
+
+Pair only P5 Face with P5 Engine. The [connector assignments](boards/B-MIX-P5/Core/Stack.csv) changed after P4. The shared 13-page schematic below supplies the circuit for P5. The [P5 project](boards/B-MIX-P5/B-MIX/B-MIX.kicad_pro) adds the 14th sheet for the two mating rows.
+
 [All 33 schematic pages (PDF)](kicad/B-MIX-A2-schematics.pdf) · [Earlier A2.2 schematic bundle (ZIP)](downloads/B-MIX-A2.2-KiCad.zip) · [Circuit notes and cable guide](kicad/README.md)
 
 ![A2 mixer with the balance and VCA controller and stereo sends](panels/B-MIX-A2-rack.png)
