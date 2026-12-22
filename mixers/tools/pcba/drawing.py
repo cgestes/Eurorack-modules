@@ -2,7 +2,7 @@
 
 from html import escape
 
-from carrier import OUT, H, W
+from carrier import OUT, REV, SINGLE, H, W
 from pricing import ECONOMIC
 
 
@@ -38,6 +38,8 @@ def draw(name, parts):
             ref = r["ref"]
             value = r["value"]
             category = 2 if not r["auto"] else int(side != ECONOMIC[name])
+            if SINGLE and not r["auto"]:
+                category = 1 if r["smd"] else 2
             counts[category] += 1
             left, top, right, bottom = r["box"]
             width = right - left
@@ -104,11 +106,17 @@ def draw(name, parts):
         '<svg xmlns="http://www.w3.org/2000/svg" width="232mm" height="280mm" viewBox="0 0 116 140" font-family="Helvetica,Arial,sans-serif" fill="#192d39">',
         '<rect width="116" height="140" fill="#f3f5f4"/>',
         caption(5, 6.6, 3.2, "B:MIX   /   " + name, 700),
-        caption(111, 6.45, 1.4, "P2     /     ASSEMBLY MAP", 700, 'text-anchor="end"'),
+        caption(111, 6.45, 1.4, f"{REV}     /     ASSEMBLY MAP", 700, 'text-anchor="end"'),
     ]
     for x, label, col in zip(
         [5, 36, 81],
-        ["Both assembly tiers", "Standard only · hand-fit on Economic", "Always hand-fit"],
+        ["Economic SMT", "Hand-fit SMT", "Hand-fit through-hole"]
+        if SINGLE
+        else [
+            "Both assembly tiers",
+            "Standard only · hand-fit on Economic",
+            "Always hand-fit",
+        ],
         colors,
     ):
         doc.append(

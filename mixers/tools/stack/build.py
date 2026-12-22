@@ -1,14 +1,15 @@
-"""Generate and validate a new P1 board pair without overwriting existing files."""
+"""Generate and validate a new board pair without overwriting existing files."""
 
 import argparse
 import csv
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
-from layout import BASE, NAMES, OUT, fixed
+from layout import BASE, NAMES, ROOT, fixed
 
 
 def run(*args, **kwargs):
@@ -31,11 +32,26 @@ def build(work, opts):
         work / "mix.xml",
         BASE / "B-MIX.kicad_sch",
     )
-    run(sys.executable, here / "panel.py")
+    economic = os.environ.get("BMIX_ECONOMIC") == "1"
+    original = ROOT / "boards" / "B-MIX"
+    if economic:
+        if opts.place:
+            raise ValueError("P3 uses the reviewed single-side placement in Core/Assembly.csv")
+        source_dir = ROOT / "boards" / "B-MIX-P3" / "Core"
+        shutil.copytree(
+            original / "Face",
+            dest / "Face",
+            ignore=shutil.ignore_patterns("*.kicad_prl", "*.lck", "*-backups"),
+        )
+    else:
+        source_dir = original
+        run(sys.executable, here / "panel.py")
     compiler = os.environ.get("CXX", "clang++")
     if opts.place:
         run(compiler, "-std=c++17", "-O3", here / "place.cpp", "-o", work / "place")
     for i, name in enumerate(NAMES):
+        if economic and name == "Face":
+            continue
         layers = (2, 4)[i]
         board = dest / name / (name + ".kicad_pcb")
 
@@ -63,11 +79,18 @@ def build(work, opts):
                     run(work / "place", i, (42, 39)[i], stdin=source, stdout=stream)
             else:
                 locked = fixed()
-                with (OUT / "Assembly.csv").open() as src:
+                with (source_dir / "Assembly.csv").open() as src:
                     for row in list(csv.reader(src))[1:]:
                         group, r, _, side, x, y, angle, _ = row
                         if group == name and r not in locked:
-                            print(r, x, y, int(float(angle)) % 360, int(side == "B"), file=stream)
+                            print(
+                                r,
+                                x,
+                                y,
+                                int(float(angle)) % 360,
+                                int(side == "B"),
+                                file=stream,
+                            )
         generate("exchange")
         run(
             compiler,

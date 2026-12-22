@@ -9,7 +9,7 @@ import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from carrier import FIDS, HOLES, OUT, STATIONS, WIDTH, H, M, bites
+from carrier import FIDS, HOLES, OUT, REV, SINGLE, STATIONS, WIDTH, H, M, bites
 from drawing import draw
 from pricing import ECONOMIC, PARTS, report
 from verify import sha, verify
@@ -35,7 +35,12 @@ def placement(folder, parts):
         folder / "BOM.csv",
         ["Comment", "Designator", "Footprint", "JLCPCB Part #"],
         [
-            [value, ",".join(refs), PARTS[value]["Footprint"], PARTS[value]["JLCPCB Part #"]]
+            [
+                value,
+                ",".join(refs),
+                PARTS[value]["Footprint"],
+                PARTS[value]["JLCPCB Part #"],
+            ]
             for value, refs in sorted(by_sku.items())
         ],
     )
@@ -104,6 +109,45 @@ def check_plots(folder, name, parts):
     return count
 
 
+def stencil(work, name, file, plots, parts):
+    """Plot only the selected machine side. Keep the saved library footprints intact."""
+    side, extension = ("B", ".gbp") if name == "Face" else ("F", ".gtp")
+
+    # Front LEDs are on the other side. The three SSI2164s share the factory side.
+    def omit(match):
+        fp = match.group(0)
+        if '(property "Value" "SSI2164"' in fp:
+            assert fp.count(' "F.Paste"') == 16
+            return fp.replace(' "F.Paste"', "")
+        return fp
+
+    temporary = work / file.name
+    temporary.write_text(re.sub(r"(?ms)^\t\(footprint .*?^\t\)\n", omit, file.read_text()))
+    run(
+        "export",
+        "gerbers",
+        "--use-drill-file-origin",
+        "--layers",
+        side + ".Paste",
+        "-o",
+        str(plots) + "/",
+        temporary,
+    )
+    data = next(plots.glob("*" + extension)).read_text()
+    actual = Counter()
+    ref = None
+    for line in data.splitlines():
+        if line == "%TD*%":
+            ref = None
+        if tag := re.fullmatch(r"%TO.C,([^*]+)\*%", line):
+            ref = tag[1]
+        if site := re.fullmatch(r"X(-?\d+)Y(-?\d+)D03\*", line):
+            actual[ref, (int(site[1]), int(site[2]))] += 1
+    expected = Counter((r["ref"], units(x, y)) for r in parts for x, y in r["paste"])
+    assert actual == expected and {ref for ref, _ in actual} == {r["ref"] for r in parts}
+    return extension
+
+
 def plot(work, name, file, folder, parts):
     plots = work / "Gerbers"
     plots.mkdir()
@@ -132,13 +176,24 @@ def plot(work, name, file, folder, parts):
         file,
     )
     n = check_plots(plots, name, parts)
+    paste = stencil(work, name, file, plots, parts) if SINGLE else None
     files = sorted(f for f in plots.iterdir() if f.suffix != ".gbrjob")
-    extensions = [".gtl", ".gbl", ".gts", ".gbs", ".gto", ".gbo", ".gm1", ".drl", ".drl"] + (
-        [".g1", ".g2"] if inner else []
-    )
+    extensions = [
+        ".gtl",
+        ".gbl",
+        ".gts",
+        ".gbs",
+        ".gto",
+        ".gbo",
+        ".gm1",
+        ".drl",
+        ".drl",
+    ] + ([".g1", ".g2"] if inner else [])
+    if paste:
+        extensions.append(paste)
     assert Counter(f.suffix for f in files) == Counter(extensions)
     assert all(f.stat().st_size > 100 for f in files)
-    target = folder / (name + "-P2-Gerbers.zip")
+    target = folder / (f"{name}-{REV}-Gerbers.zip")
     with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as z:
         for f in files:
             z.write(f, f.name)
@@ -186,7 +241,7 @@ def main():
             draw(name, parts)
             auto = boards[name] = [r for r in parts if r["auto"]]
             folder = OUT / "Orders" / name
-            for tier in ["Standard", "Economic"]:
+            for tier in ["Economic"] if SINGLE else ["Standard", "Economic"]:
                 entries = [r for r in auto if tier == "Standard" or r["side"] == ECONOMIC[name]]
                 checks[tier] = placement(folder / tier, entries)
             for r in parts:
@@ -195,7 +250,7 @@ def main():
                 manual.append(
                     [
                         name,
-                        "Economic only" if r["auto"] else "Both tiers",
+                        "Economic" if SINGLE else "Economic only" if r["auto"] else "Both tiers",
                         r["ref"],
                         r["value"],
                         r["foot"],
@@ -208,13 +263,17 @@ def main():
                 )
             assert sha(file) == checks["board_sha256"]
             checks["confirmed_smt_pad_flashes"] = plot(work, name, file, folder, auto)
+            if SINGLE:
+                checks["confirmed_paste_apertures"] = sum(len(r["paste"]) for r in auto)
             checks["order_files_sha256"] = {
                 str(path.relative_to(folder)): sha(path)
                 for path in sorted(folder.rglob("*"))
                 if path.is_file()
             }
             audit[name] = checks
-    assert {r["value"] for entries in boards.values() for r in entries} == set(PARTS)
+    assert {r["value"] for entries in boards.values() for r in entries} == set(PARTS) - (
+        {"GREEN", "RED"} if SINGLE else set()
+    )
     write(
         OUT / "Hand-fit.csv",
         [
@@ -231,6 +290,8 @@ def main():
         ],
         manual,
     )
+    if SINGLE:
+        assert len(manual) == 56
     report(boards)
     (OUT / "Validation.json").write_text(json.dumps(audit, indent=2, sort_keys=True) + "\n")
 

@@ -1,0 +1,164 @@
+{
+  "boards": {
+    "Engine": {
+      "board_sha256": "7ecfc39a063c83fda1cc1625f85ecd29ddfd1262719d2c2171ec1c655b74a7b3",
+      "drc_violations": 0,
+      "footprints": 394,
+      "graphic_bounds_mm": {
+        "courtyard": [
+          0.025,
+          9.495,
+          49.825,
+          119.005
+        ],
+        "fab": [
+          0.5,
+          9.9375,
+          49.5,
+          118.6625
+        ]
+      },
+      "ground_fills": {
+        "B.Cu": {
+          "mm2": 3814.96,
+          "regions": 28
+        },
+        "F.Cu": {
+          "mm2": 2369.47,
+          "regions": 67
+        },
+        "In1.Cu": {
+          "mm2": 4901.01,
+          "regions": 1
+        },
+        "In2.Cu": {
+          "mm2": 3778.68,
+          "regions": 25
+        }
+      },
+      "kicad": "10.0.5",
+      "layers": 4,
+      "main_inverting_nodes_mm": {
+        "Net-(U708A-−)": 19.07,
+        "Net-(U708C-−)": 18.205
+      },
+      "numbered_pads": 1151,
+      "outline_mm": [
+        49.73,
+        110.0
+      ],
+      "solder_pad_vias": {
+        "comparison_tolerance_mm": 0,
+        "minimum_required_hole_to_pad_mm": 0.15,
+        "offenders": [],
+        "pad_polygon_error_mode": "ERROR_OUTSIDE",
+        "pad_polygon_max_error_mm": 0.001,
+        "smd_pads": 1007,
+        "tightest_hole_to_smd_pad_mm": 0.28,
+        "vias": 552,
+        "vias_in_smd_pads": 0
+      },
+      "supply_copper": {
+        "+12A": {
+          "220um_mm": 22.266,
+          "500um_mm": 206.753
+        },
+        "+5C": {
+          "220um_mm": 20.867,
+          "500um_mm": 228.167
+        },
+        "-12A": {
+          "220um_mm": 20.541,
+          "500um_mm": 177.382
+        },
+        "/Supply/RAW_N": {
+          "500um_mm": 7.384
+        },
+        "/Supply/RAW_P": {
+          "500um_mm": 8.394
+        },
+        "Net-(Q703-S)": {
+          "500um_mm": 7.314
+        },
+        "Net-(Q704-S)": {
+          "500um_mm": 4.821
+        }
+      },
+      "trace_length_mm": {
+        "B.Cu": 1737.521,
+        "F.Cu": 2845.488,
+        "In2.Cu": 1847.593
+      },
+      "tracks_vias_sha256": "0040dda05b23be868f2e105c57cca8a2e8f399cfa51df4d9a9011c69bd59b412",
+      "unconnected": 0
+    },
+    "Face": {
+      "board_sha256": "99a064b3a3f714d3e6ce83b907d3d87daf42bc799953d286f1388c9f7b5f1970",
+      "drc_violations": 0,
+      "footprints": 182,
+      "graphic_bounds_mm": {
+        "courtyard": [
+          0.975,
+          10.175,
+          49.725,
+          119.755
+        ],
+        "fab": [
+          1.2,
+          10.68,
+          49.5,
+          118.63
+        ]
+      },
+      "ground_fills": {
+        "B.Cu": {
+          "mm2": 3778.67,
+          "regions": 6
+        },
+        "F.Cu": {
+          "mm2": 4207.36,
+          "regions": 7
+        }
+      },
+      "kicad": "10.0.5",
+      "layers": 2,
+      "main_inverting_nodes_mm": {},
+      "numbered_pads": 525,
+      "outline_mm": [
+        49.73,
+        110.0
+      ],
+      "solder_pad_vias": {
+        "comparison_tolerance_mm": 0,
+        "minimum_required_hole_to_pad_mm": 0.15,
+        "offenders": [],
+        "pad_polygon_error_mode": "ERROR_OUTSIDE",
+        "pad_polygon_max_error_mm": 0.001,
+        "smd_pads": 366,
+        "tightest_hole_to_smd_pad_mm": 0.29,
+        "vias": 133,
+        "vias_in_smd_pads": 0
+      },
+      "supply_copper": {
+        "+5C": {
+          "220um_mm": 7.524,
+          "500um_mm": 252.859
+        }
+      },
+      "trace_length_mm": {
+        "B.Cu": 1535.926,
+        "F.Cu": 1052.749
+      },
+      "tracks_vias_sha256": "5423decdf7113f7ec00af34c5183a4f96e698a77d5a338cab8311a3d3b578d97",
+      "unconnected": 0
+    }
+  },
+  "direct_bypasses": 36,
+  "erc_violations": 0,
+  "matching_stack_contacts": 72,
+  "max_direct_bypass_mm": 2.3828,
+  "schematic": "B-MIX A2.8",
+  "schematic_footprints": 572,
+  "schematic_netlist_sha256": "195903dcd82a99153a84a67cd90f9d8decaf5fa4d129ee03ff41b1b9b81d0638",
+  "schematic_pads": 1532
+}

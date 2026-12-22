@@ -3,7 +3,7 @@
 import csv
 from pathlib import Path
 
-from carrier import OUT
+from carrier import OUT, SINGLE
 
 PARTS = {
     row["Value"]: row
@@ -20,7 +20,7 @@ OPTIONS = [
 
 def quote(boards, qty):
     """Assume one feeder per distinct SKU per board. Count numbered SMD pads."""
-    for face, engine in OPTIONS:
+    for face, engine in OPTIONS[:1] if SINGLE else OPTIONS:
         setup = feeders = fixtures = joints = placed = 0
         for board, tier in [("Face", face), ("Engine", engine)]:
             std = tier == "Standard"
@@ -87,6 +87,8 @@ def report(boards):
         )
         for q in (2, 5, 10, 20, 50):
             writer.writerows(quote(boards, q))
+    if SINGLE:
+        return
     import json
 
     template = Path(__file__).with_name("price-template.html").read_text()

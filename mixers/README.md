@@ -16,6 +16,8 @@ A standalone six-channel stereo mixer can grow in two directions. Add a send ban
 
 **[B:MIX P1 is routed](boards/B-MIX/README.md)** on a two-layer Face and a four-layer Engine. Use the [P1 panel](boards/B-MIX/B-MIX-P1.svg) with these boards. B:SEND and B:CV remain schematic projects. The horizontal row receivers, startup behaviour and extreme balance settings still need review on hardware. See [hardware preparation](PREPARATION.md) and the [1:1 fit study](kicad/Checks/fit.svg). Typical idle current is 111 mA on +12 V and 77 mA on −12 V for B:MIX, 67 and 48 mA for B:SEND, and 33 mA on +12 V for B:CV. Nothing has been built or measured yet.
 
+**[B:MIX P3 · Economic assembly on both boards](boards/B-MIX-P3/README.md)** · [Board preview](boards/B-MIX-P3/Preview.png) · [19 SMT and 37 through-hole parts to fit by hand](boards/B-MIX-P3/Hand-fit.csv)
+
 [B:MIX P2 factory assembly trial](boards/B-MIX-P2/README.md) · [Assembly cost calculator](boards/B-MIX-P2/Cost.html) · [Framed board preview](boards/B-MIX-P2/Preview.png)
 
 ## 12 × 12 stereo

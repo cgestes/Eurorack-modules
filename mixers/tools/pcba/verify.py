@@ -1,4 +1,4 @@
-"""Audit P2 against the validated two-board P1 stack before plotting anything."""
+"""Audit the carrier pair against the validated unframed stack before plotting anything."""
 
 import csv
 import hashlib
@@ -9,8 +9,7 @@ import sys
 from collections import Counter
 
 import pcbnew as p
-
-from carrier import BASE, FIDS, HOLES, OUT, P1, WIDTH, H, M, W, X, Y, bites
+from carrier import BASE, FIDS, HOLES, OUT, SINGLE, SOURCE, WIDTH, H, M, W, X, Y, bites
 from pricing import PARTS
 
 sys.path.insert(0, str(BASE.parent / "NLC" / "scripts"))
@@ -47,7 +46,14 @@ def copper(b):
             tracks.append((n, "via", at(t.GetPosition()), t.GetDrillValue(), t.GetWidth(p.F_Cu)))
         else:
             tracks.append(
-                (n, "trace", t.GetLayer(), at(t.GetStart()), at(t.GetEnd()), t.GetWidth())
+                (
+                    n,
+                    "trace",
+                    t.GetLayer(),
+                    at(t.GetStart()),
+                    at(t.GetEnd()),
+                    t.GetWidth(),
+                )
             )
     return hashlib.sha256(json.dumps(sorted(tracks)).encode()).hexdigest()
 
@@ -129,18 +135,18 @@ def clearance(parts):
 
 def verify(name, pos, drc):
     file = OUT / name / (name + ".kicad_pcb")
-    parent = P1 / name / file.name
-    p1 = json.loads((P1 / "Validation.json").read_text())["boards"][name]
-    assert p1["board_sha256"] == sha(parent)
+    parent = SOURCE / name / file.name
+    core = json.loads((SOURCE / "Validation.json").read_text())["boards"][name]
+    assert core["board_sha256"] == sha(parent)
     old = p.LoadBoard(str(parent))
     b = p.LoadBoard(str(file))
     assert components(old) == components(b)
-    assert len(b.GetFootprints()) == p1["footprints"] + 1
-    assert b.GetCopperLayerCount() == p1["layers"]
-    assert copper(b) == p1["tracks_vias_sha256"]
+    assert len(b.GetFootprints()) == core["footprints"] + 1
+    assert b.GetCopperLayerCount() == core["layers"]
+    assert copper(b) == core["tracks_vias_sha256"]
     assert not drc["violations"] and not drc["unconnected_items"]
     via_rules.require_rule(OUT / name, name)
-    assert sha(OUT / name / (name + ".kicad_dru")) == sha(P1 / name / (name + ".kicad_dru"))
+    assert sha(OUT / name / (name + ".kicad_dru")) == sha(SOURCE / name / (name + ".kicad_dru"))
     evidence = via_rules.measure(b)
     assert evidence["vias_in_smd_pads"] == 0 and evidence["tightest_hole_to_smd_pad_mm"] >= 0.15
     assert xy(b.GetDesignSettings().GetAuxOrigin()) == (-M, H)
@@ -186,7 +192,7 @@ def verify(name, pos, drc):
         origin = xy(f.GetPosition())
         rot = f.GetOrientationDegrees() % 360
         smd = bool(f.GetAttributes() & p.FP_SMD)
-        auto = smd and val != "SSI2164"
+        auto = smd and val != "SSI2164" and not (SINGLE and val in ("GREEN", "RED"))
         foot = str(f.GetFPID().GetLibItemName())
         assert (ref in index) == auto, ref
         x = round(origin[0] + M, 5)
@@ -222,17 +228,35 @@ def verify(name, pos, drc):
                 "auto": auto,
                 "joints": len(pins),
                 "pads": pads,
+                "paste": [
+                    xy(a.GetPosition())
+                    for a in f.Pads()
+                    if a.IsOnLayer(p.B_Paste if f.IsFlipped() else p.F_Paste)
+                ],
                 "box": box,
             }
         )
-    assert len(index) == (152 if name == "Face" else 384)
+    assert len(index) == ((136 if SINGLE else 152) if name == "Face" else 384)
+    if SINGLE:
+        assert {r["side"] for r in parts if r["auto"]} == (
+            {"Bottom"} if name == "Face" else {"Top"}
+        )
+        assert Counter(r["value"] for r in parts if r["smd"] and not r["auto"]) == (
+            Counter(GREEN=8, RED=8) if name == "Face" else Counter(SSI2164=3)
+        )
     checks = clearance(parts)
-    print(name, len(index), "placements", sum(s["joints"] for s in parts if s["auto"]), "joints")
+    print(
+        name,
+        len(index),
+        "placements",
+        sum(s["joints"] for s in parts if s["auto"]),
+        "joints",
+    )
     report = {
         "board_sha256": sha(file),
         "parent_sha256": sha(parent),
         "tracks_vias_sha256": copper(b),
-        "p1_footprints_and_copper_match": True,
+        ("core_footprints_and_copper_match" if SINGLE else "p1_footprints_and_copper_match"): True,
         "unconnected": 0,
         "drc_violations": 0,
         "via_check": evidence,
