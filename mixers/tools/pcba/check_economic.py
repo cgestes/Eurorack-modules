@@ -80,6 +80,14 @@ def check(folder):
     assert core["erc_violations"] == 0 and core["matching_stack_contacts"] == 72
     catalog = {r["JLCPCB Part #"]: r for r in rows(folder / "Catalog.csv")}
     assert all("Economic" in r["PCBA type"] for r in catalog.values())
+    if revision == "P4":
+        parts = rows(Path(__file__).with_name("parts.csv"))
+        for r in parts:
+            if r["Value"] in {"RED", "GREEN"}:
+                continue
+            entry = catalog[r["JLCPCB Part #"]]
+            assert (entry["Value"], entry["Source"]) == (r["Value"], r["Source"])
+            assert entry["Catalog title"].startswith(r["MPN"])
     assembly = rows(folder / "Core/Assembly.csv")
     hand = rows(folder / "Hand-fit.csv")
     assert len(assembly) == 576 and len(hand) == 56
@@ -118,7 +126,10 @@ def check(folder):
             assert max(report["Economic"]["worst_pad_fit_mm"].values()) < 0.5
             skus = {r["Designator"]: r["JLCPCB Part #"] for r in items}
             if name == "Engine":
-                assert skus["Q704"] == "C56372" and skus["U710"] == "C2868210"
+                assert skus["Q703"] == "C141561" and skus["Q704"] == "C727384"
+                assert skus["U710"] == "C110543" and skus["U712"] == "C58069"
+                angles = {r["Designator"]: int(r["Rotation"]) for r in positions}
+                assert angles["U712"] == 0 and angles["Q704"] == angles["U710"] == 270
         assert Counter(ref for r in items for ref in r["Designator"].split(",")) == Counter(machine)
         for r in items:
             sku = r["JLCPCB Part #"]

@@ -8,7 +8,19 @@
 
 **Dry-fit the controls before soldering.** The [4ms and VCO comparisons](../../../hardware/README.md#eurorack-footprint-references) confirm the single Alpha bracket centres and mono jack contact positions. Each Alpha slot extends 0.25 mm farther at each end than the [nominal PCB opening](../../../hardware/README.md#potentiometer-bracket-geometry), with the same width and centre. Check that the brackets seat and align the shafts and jacks with the panel before tacking them in place.
 
-Recheck [Q704, SI2304DDS-T1-GE3](https://jlcpcb.com/partdetail/C56372) and [U710, LM2903BIDGKR](https://jlcpcb.com/partdetail/C2868210) first. The review on 22 December 2026 reported 73 and 210 pieces respectively. The [parts list](../../tools/pcba/parts.csv) specifies one exact SKU each. No substitutes are approved or stock reserved. [Catalog.csv](Catalog.csv) records assembly eligibility. Confirm stock, stackup, tooling and panel handling in the live quote.
+**Order by JLCPCB part number.** The schematic values and BOM comments retain the A2.9 lookup names. The [parts list](../../tools/pcba/parts.csv) and [catalog](Catalog.csv) identify the actual components. The 22 December 2026 stock check found 43,374 of Q704 and 15,604 of U710. Confirm stock, stackup, tooling and panel handling in the live quote. No inventory is reserved.
+
+| Board | BOM comment | Order part | JLCPCB |
+|---|---|---|---|
+| Engine Q704 | SI2304DDS | Vishay SI2306BDS-T1-E3 | [C727384](https://jlcpcb.com/partdetail/C727384) |
+| Engine U710 | LM2903B | TI LM2903DGKR | [C110543](https://jlcpcb.com/partdetail/C110543) |
+| Engine U712 | L78M05CDT | ST L78M05ABDT-TR | [C58069](https://jlcpcb.com/partdetail/C58069) |
+| Engine | 10p C0G | CL05C100JB5NNNC | [C32949](https://jlcpcb.com/partdetail/C32949) |
+| Face | 220n | CL05B224KO5NNNC | [C16772](https://jlcpcb.com/partdetail/C16772) |
+| Face and Engine | 4u7/50V X7R | 1206B475K500NT | [C29823](https://jlcpcb.com/partdetail/C29823) |
+| Engine | 68p C0G | CL05C680JB5NNNC | [C14441](https://jlcpcb.com/partdetail/C14441) |
+
+Keep Vishay SI2307CDS-T1-GE3 (C141561) on Q703. U710 has wider offset and input bias limits than the B version. Check the peak light threshold and response to short pulses on the prototype.
 
 ## Factory files
 
@@ -21,11 +33,13 @@ Use two separate [single-sided Economic](https://jlcpcb.com/capabilities/pcb-ass
 
 Both carriers are 63.73 × 110 mm, one design per carrier, 1.6 mm green FR4. Two 5 mm rails and two 2 mm gaps replace the previous 14 mm rails and 2 mm gaps. The finished boards are 49.73 × 110 mm.
 
-The [service estimate](Cost.csv) uses [JLCPCB’s fee schedule](https://jlcpcb.com/help/article/pcb-assembly-price). One additional extended feeder adds $3.07 per batch. Assembly for two mixers moves from $124.87 to $127.94 and five from $131.07 to $134.14. These figures exclude PCBs, components, mechanical hardware, shipping and taxes. Double-sided Standard would add setup and stencil cost while leaving the three SSI2164s to fit by hand.
+The [service estimate](Cost.csv) uses [JLCPCB’s fee schedule](https://jlcpcb.com/help/article/pcb-assembly-price) and the [Preferred exemption](https://jlcpcb.com/help/article/pcb-assembly-faqs). The two orders have 8 and 15 chargeable feeders. Six fewer loads at $3.07 save $18.42 per batch because both boards use the 4u7. A further $15.35 correction reflects the existing Preferred 150k, 470k, 56k and 6k8 parts, with 470k on both boards. Estimated assembly is $94.17 for two mixers or $100.37 for five, excluding PCBs, components, mechanical hardware, shipping and taxes.
 
 ![P4 R2 KiCad model views of the trimmed boards](Preview.png)
 
-**Check the [placement preview](https://jlcpcb.com/help/article/how-to-check-and-confirm-parts-placement-before-assembly) before releasing assembly.** CPL positions use the lower-left carrier origin in top view. Angles use the fitted side. The [template data](../../tools/pcba/jlc-pads.json) from `75894f0` match pad numbers for directional parts. Relative to raw KiCad angles, the export corrects 13 Face and 26 Engine parts. U709 moved to Face, accounting for the difference from the original 12 and 27. Confirm bottom mirroring, pin 1, diodes, Q704 lead alignment (largest pad fit residual at 0.397 mm) and U712 tab orientation. The U712 template uses body alignment with a 2.05 mm shift from the KiCad origin. Check C712 positive at +12A and C715 positive at ground.
+**Check the [placement preview](https://jlcpcb.com/help/article/how-to-check-and-confirm-parts-placement-before-assembly) before releasing assembly.** CPL positions use the lower-left carrier origin in top view. Angles use the fitted side. The [templates](../../tools/pcba/jlc-pads.json) correct 13 Face and 25 Engine angles relative to KiCad. Confirm bottom mirroring, pin 1, diodes, Q704, U710 and U712. Check C712 positive at +12A and C715 positive at ground.
+
+The new supplier footprints were checked against the [JLCEDA](https://lceda.cn/) and [EasyEDA](https://easyeda.com/) official library previews. The four capacitors retain their footprint IDs. U712 at 0° has pin 1 on +12A, pin 3 on +5C and supplier tab 4 on KiCad pad 2 (GND). The tab pad centres differ by 0.434 mm because the two land patterns use different lengths. Both lead contact outlines and the full tab contact fit the board lands.
 
 ## Copper changes from P4
 

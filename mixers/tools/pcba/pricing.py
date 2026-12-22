@@ -16,6 +16,7 @@ PARTS = {
 assert JLC == {
     (value, row["Footprint"]): (row["JLCPCB Part #"], row["MPN"]) for value, row in PARTS.items()
 }, "Assembly candidates differ from the A2.9 manufacturer part map"
+assert {row["Tier"] for row in PARTS.values()} <= {"Basic", "Preferred", "Extended"}
 ECONOMIC = {"Face": "Bottom", "Engine": "Top"}
 OPTIONS = [
     ("Economic", "Economic"),

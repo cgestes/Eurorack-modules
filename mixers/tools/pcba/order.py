@@ -33,7 +33,8 @@ def write(file, headers, rows):
 
 def supplier_positions(parts):
     """Fit the numbered JLC lands in a right-handed view of the populated side."""
-    # Templates from mixer-claude-routing 75894f0, tools/board/jlc-pads.json.
+    # Original templates from 75894f0. New supplier package UUIDs identify
+    # the JLCPCB viewer footprints, with centres in mm and Y pointing up.
     templates = json.loads(Path(__file__).with_name("jlc-pads.json").read_text())
     rows, changes, errors = [], [], {}
     for r in parts:
@@ -43,7 +44,10 @@ def supplier_positions(parts):
         pads = {n: (sign * (M + x), H - y) for n, x, y, *_ in r["pads"] if n}
         assert len(pads) == r["joints"], ref
         if sku in templates:
-            lands = templates[sku]["pads"]
+            template = templates[sku]
+            mapping = template.get("kicad_pads", {})
+            lands = {mapping.get(n, n): xy for n, xy in template["pads"].items()}
+            assert len(lands) == len(template["pads"]), (ref, sku)
             assert pads.keys() == lands.keys(), (ref, sku)
             trials = []
             for angle, turn in enumerate((1, 1j, -1, -1j)):

@@ -26,21 +26,20 @@
         "U602",
         "U708",
         "U710",
-        "U711",
-        "U712"
+        "U711"
       ],
       "joints": 931,
       "placements": 373,
       "unique_parts": 31,
       "worst_pad_fit_mm": {
+        "C110543": 0.0185,
         "C141561": 0.0833,
         "C194653": 0.0833,
         "C2057264": 0.0825,
-        "C2868210": 0.0875,
         "C388176": 0.144,
-        "C55509": 0.008,
         "C5605": 0.144,
-        "C56372": 0.3967,
+        "C58069": 0.4335,
+        "C727384": 0.0833,
         "C970677": 0.13
       }
     },
@@ -252,8 +251,8 @@
     "kicad": "10.0.5",
     "manual": 10,
     "order_files_sha256": {
-      "Economic/BOM.csv": "29ce27e256678baa3e39e89826fefbddb023f9dab9c63204306ba5e4054ceb2d",
-      "Economic/CPL.csv": "4e6ede8388d090711e494462933f0ef085bb73dfb0476524e0bf9438a6ebe4c3",
+      "Economic/BOM.csv": "e474784e94133931a72b89aae3d4f4d4557e6e1cb6d9231df65e9723da7bb5fc",
+      "Economic/CPL.csv": "e360989193462d24e05cec042cc76e65c52713990c7eeec57b8d0c62e48ec989",
       "Engine-P4-Gerbers.zip": "0a92354861ac95be533011fc4202a47138534b382cd5f46a022b2bab538c3d47"
     },
     "parent_sha256": "e72fd01daac8dcf9f25419c64088c3242f67af8ec543fbe4f467468cda7ff67c",
@@ -426,7 +425,7 @@
     "kicad": "10.0.5",
     "manual": 46,
     "order_files_sha256": {
-      "Economic/BOM.csv": "a26117afe7a16d5676a6a2d4cc27514c2f62b92b260453dbbb515c367670e16a",
+      "Economic/BOM.csv": "e0ce632962c8024e33b88a8b434b185029dcb4a2a66d952d9892e9e3db209480",
       "Economic/CPL.csv": "072602144f88d91a21527a10b0c3c52782dbb8f86cbb0f6d906513a2a56907f6",
       "Face-P4-Gerbers.zip": "7fff7061eb6ecd780aaef965189ed3f6379ae38ba4f1a3e48ddc3af80560d2bb"
     },
