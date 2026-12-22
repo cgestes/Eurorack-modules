@@ -1,0 +1,138 @@
+# Blanks de dingue
+
+**JLCPCB production** · 19 reversible 3U blanks in 15 widths. Choose one ZIP per blank. Each contains both faces and uses the front design for its filename.
+
+[Compare both finishes](jlcpcb/finishes.html) · [Ordering guide](jlcpcb/README.md) · [Finish coupon](jlcpcb/sample/production/finish-coupon-revJ1.zip)
+
+- [**J1 · Gold hatch**](jlcpcb/01-hatch/production) uses gold lines to shade larger shapes.
+- [**J3 · Black relief**](jlcpcb/03-relief/production) keeps the shading under black mask, with exposed gold accents.
+
+![JLCPCB editions of Magnet and La vie c'est bam bam](jlcpcb/finishes.png)
+
+## All designs
+
+Click either face to preview it, or [compare Convection and Compression side by side](jlcpcb/finishes.html#convection-compression). The three 1 HP designs are individual boards in both finishes.
+
+| HP | Front | Reverse | Width (mm) | Gold hatch | Black relief |
+|---:|---|---|---:|---|---|
+| 1 | [Arc](jlcpcb/finishes.html#arc-1hp) | [Corona](jlcpcb/finishes.html#corona) | 4.8 | [J1 ZIP](jlcpcb/01-hatch/production/arc-1hp-revJ1.zip) | [J3 ZIP](jlcpcb/03-relief/production/arc-1hp-revJ3.zip) |
+| 1 | [Chain](jlcpcb/finishes.html#chain-1hp) | [Weave](jlcpcb/finishes.html#weave) | 4.8 | [J1 ZIP](jlcpcb/01-hatch/production/chain-1hp-revJ1.zip) | [J3 ZIP](jlcpcb/03-relief/production/chain-1hp-revJ3.zip) |
+| 1 | [Pulse](jlcpcb/finishes.html#pulse-1hp) | [Echo](jlcpcb/finishes.html#echo) | 4.8 | [J1 ZIP](jlcpcb/01-hatch/production/pulse-1hp-revJ1.zip) | [J3 ZIP](jlcpcb/03-relief/production/pulse-1hp-revJ3.zip) |
+| 2 | [Bambam](jlcpcb/finishes.html#bambam-2hp) | [Ratchet](jlcpcb/finishes.html#ratchet) | 9.8 | [J1 ZIP](jlcpcb/01-hatch/production/bambam-2hp-revJ1.zip) | [J3 ZIP](jlcpcb/03-relief/production/bambam-2hp-revJ3.zip) |
+| 2 | [La vie c'est bam bam](jlcpcb/finishes.html#la-vie-cest-bam-bam-2hp) | [Double beat](jlcpcb/finishes.html#double-beat) | 9.8 | [J1 ZIP](jlcpcb/01-hatch/production/la-vie-cest-bam-bam-2hp-revJ1.zip) | [J3 ZIP](jlcpcb/03-relief/production/la-vie-cest-bam-bam-2hp-revJ3.zip) |
+| 2 | [Big Kick](jlcpcb/finishes.html#big-kick-2hp) | [Shockwave](jlcpcb/finishes.html#shockwave) | 9.8 | [J1 ZIP](jlcpcb/01-hatch/production/big-kick-2hp-revJ1.zip) | [J3 ZIP](jlcpcb/03-relief/production/big-kick-2hp-revJ3.zip) |
+| 3 | [Pressure Washer](jlcpcb/finishes.html#washer-3hp) | [Jet](jlcpcb/finishes.html#jet) | 14.9 | [J1 ZIP](jlcpcb/01-hatch/production/washer-3hp-revJ1.zip) | [J3 ZIP](jlcpcb/03-relief/production/washer-3hp-revJ3.zip) |
+| 4 | [Grinder](jlcpcb/finishes.html#grinder-4hp) | [Spin](jlcpcb/finishes.html#spin) | 20.0 | [J1 ZIP](jlcpcb/01-hatch/production/grinder-4hp-revJ1.zip) | [J3 ZIP](jlcpcb/03-relief/production/grinder-4hp-revJ3.zip) |
+| 5 | [Shredder](jlcpcb/finishes.html#shredder-5hp) | [Fray](jlcpcb/finishes.html#fray) | 25.1 | [J1 ZIP](jlcpcb/01-hatch/production/shredder-5hp-revJ1.zip) | [J3 ZIP](jlcpcb/03-relief/production/shredder-5hp-revJ3.zip) |
+| 6 | [Hazmat](jlcpcb/finishes.html#hazmat-6hp) | [Decay](jlcpcb/finishes.html#decay) | 30.0 | [J1 ZIP](jlcpcb/01-hatch/production/hazmat-6hp-revJ1.zip) | [J3 ZIP](jlcpcb/03-relief/production/hazmat-6hp-revJ3.zip) |
+| 7 | [Magnet](jlcpcb/finishes.html#magnet-7hp) | [Flux](jlcpcb/finishes.html#flux) | 35.2 | [J1 ZIP](jlcpcb/01-hatch/production/magnet-7hp-revJ1.zip) | [J3 ZIP](jlcpcb/03-relief/production/magnet-7hp-revJ3.zip) |
+| 8 | [Jackhammer](jlcpcb/finishes.html#jackhammer-8hp) | [Impact](jlcpcb/finishes.html#impact) | 40.3 | [J1 ZIP](jlcpcb/01-hatch/production/jackhammer-8hp-revJ1.zip) | [J3 ZIP](jlcpcb/03-relief/production/jackhammer-8hp-revJ3.zip) |
+| 10 | [Incinerator](jlcpcb/finishes.html#incinerator-10hp) | [Convection](jlcpcb/finishes.html#convection) | 50.5 | [J1 ZIP](jlcpcb/01-hatch/production/incinerator-10hp-revJ1.zip) | [J3 ZIP](jlcpcb/03-relief/production/incinerator-10hp-revJ3.zip) |
+| 12 | [Compactor](jlcpcb/finishes.html#compactor-12hp) | [Compression](jlcpcb/finishes.html#compression) | 60.6 | [J1 ZIP](jlcpcb/01-hatch/production/compactor-12hp-revJ1.zip) | [J3 ZIP](jlcpcb/03-relief/production/compactor-12hp-revJ3.zip) |
+| 14 | [BRU(I)TALE](jlcpcb/finishes.html#bruitale-14hp) | [Resonance](jlcpcb/finishes.html#resonance) | 70.8 | [J1 ZIP](jlcpcb/01-hatch/production/bruitale-14hp-revJ1.zip) | [J3 ZIP](jlcpcb/03-relief/production/bruitale-14hp-revJ3.zip) |
+| 16 | [Wrecking Ball](jlcpcb/finishes.html#wrecking-ball-16hp) | [Pendulum](jlcpcb/finishes.html#pendulum) | 80.9 | [J1 ZIP](jlcpcb/01-hatch/production/wrecking-ball-16hp-revJ1.zip) | [J3 ZIP](jlcpcb/03-relief/production/wrecking-ball-16hp-revJ3.zip) |
+| 18 | [Meat Grinder](jlcpcb/finishes.html#meat-grinder-18hp) | [Auger](jlcpcb/finishes.html#auger) | 91.1 | [J1 ZIP](jlcpcb/01-hatch/production/meat-grinder-18hp-revJ1.zip) | [J3 ZIP](jlcpcb/03-relief/production/meat-grinder-18hp-revJ3.zip) |
+| 20 | [Dumpster Fire](jlcpcb/finishes.html#dumpster-fire-20hp) | [Flare](jlcpcb/finishes.html#flare) | 101.3 | [J1 ZIP](jlcpcb/01-hatch/production/dumpster-fire-20hp-revJ1.zip) | [J3 ZIP](jlcpcb/03-relief/production/dumpster-fire-20hp-revJ3.zip) |
+| 24 | [Waste Sorter](jlcpcb/finishes.html#waste-sorter-24hp) | [Four Channels](jlcpcb/finishes.html#four-channels) | 121.6 | [J1 ZIP](jlcpcb/01-hatch/production/waste-sorter-24hp-revJ1.zip) | [J3 ZIP](jlcpcb/03-relief/production/waste-sorter-24hp-revJ3.zip) |
+
+Each blank is 128.5 mm tall. Upload the chosen ZIP as a single PCB. See the [JLCPCB production notes](jlcpcb/README.md#ordering) for finish settings, marking and placement checks.
+
+---
+
+## Original artwork · Rev A
+
+19 reversible 3U Eurorack blanks in 15 widths. Open the [full collection at actual size](output/pdf/blanks-de-dingue-1to1.pdf) or go straight to the [fabrication ZIPs](production). Print on A4 landscape at 100%, with short-edge duplex. Measure the 100 mm scale before checking fit on your rails.
+
+![La vie c'est bam bam and Double beat, shown sideways](la-vie-cest-bam-bam-2hp/landscape.png)
+
+The three 2 HP blanks are distinct. **La vie c'est bam bam** reads up the panel, with white lettering and two gold accents. Its reverse carries two bursts of sound. [Bambam](bambam-2hp/front-back.png) has stacked letters and a zigzag reverse. [Big Kick](big-kick-2hp/front-back.png) draws the same slogan as a waveform reading down the panel: LA, VIE and C'EST are small blips, and each BAM is a clipped kick drum that fills the full width. Its reverse, Shockwave, shows the kick as pressure fronts that get fatter and further apart.
+
+### Rev A files
+
+Every title opens the front and back preview. Choose one ZIP per blank. The [optional 1 HP frame](#three-strips-on-one-frame) is a separate job for fabricators that add support tabs.
+
+| HP | Front | Reverse | Width (mm) | Fabrication |
+|---:|---|---|---:|---|
+| 1 | [Arc](arc-1hp/front-back.png) | Corona | 5.0 | [ZIP](production/arc-1hp-revA.zip) |
+| 1 | [Chain](chain-1hp/front-back.png) | Weave | 5.0 | [ZIP](production/chain-1hp-revA.zip) |
+| 1 | [Pulse](pulse-1hp/front-back.png) | Echo | 5.0 | [ZIP](production/pulse-1hp-revA.zip) |
+| 2 | [Bambam](bambam-2hp/front-back.png) | Ratchet | 9.8 | [ZIP](production/bambam-2hp-revA.zip) |
+| 2 | [La vie c'est bam bam](la-vie-cest-bam-bam-2hp/front-back.png) | Double beat | 9.8 | [ZIP](production/la-vie-cest-bam-bam-2hp-revA.zip) |
+| 2 | [Big Kick](big-kick-2hp/front-back.png) | Shockwave | 9.8 | [ZIP](production/big-kick-2hp-revA.zip) |
+| 3 | [Pressure Washer](washer-3hp/front-back.png) | Jet | 14.9 | [ZIP](production/washer-3hp-revA.zip) |
+| 4 | [Grinder](grinder-4hp/front-back.png) | Spin | 20.0 | [ZIP](production/grinder-4hp-revA.zip) |
+| 5 | [Shredder](shredder-5hp/front-back.png) | Fray | 25.1 | [ZIP](production/shredder-5hp-revA.zip) |
+| 6 | [Hazmat](hazmat-6hp/front-back.png) | Decay | 30.0 | [ZIP](production/hazmat-6hp-revA.zip) |
+| 7 | [Magnet](magnet-7hp/front-back.png) | Flux | 35.2 | [ZIP](production/magnet-7hp-revA.zip) |
+| 8 | [Jackhammer](jackhammer-8hp/front-back.png) | Impact | 40.3 | [ZIP](production/jackhammer-8hp-revA.zip) |
+| 10 | [Incinerator](incinerator-10hp/front-back.png) | Convection | 50.5 | [ZIP](production/incinerator-10hp-revA.zip) |
+| 12 | [Compactor](compactor-12hp/front-back.png) | Compression | 60.6 | [ZIP](production/compactor-12hp-revA.zip) |
+| 14 | [BRU(I)TALE](bruitale-14hp/front-back.png) | Resonance | 70.8 | [ZIP](production/bruitale-14hp-revA.zip) |
+| 16 | [Wrecking Ball](wrecking-ball-16hp/front-back.png) | Pendulum | 80.9 | [ZIP](production/wrecking-ball-16hp-revA.zip) |
+| 18 | [Meat Grinder](meat-grinder-18hp/front-back.png) | Auger | 91.3 | [ZIP](production/meat-grinder-18hp-revA.zip) |
+| 20 | [Dumpster Fire](dumpster-fire-20hp/front-back.png) | Flare | 101.3 | [ZIP](production/dumpster-fire-20hp-revA.zip) |
+| 24 | [Waste Sorter](waste-sorter-24hp/front-back.png) | Four Channels | 121.6 | [ZIP](production/waste-sorter-24hp-revA.zip) |
+| Test | [Finish coupon](finish-coupon/front-back.png) | Detail samples | 40.3 | [ZIP](production/finish-coupon-revA.zip) |
+
+[1 HP details](one-hp.png) · [1 through 7 HP](narrow.png) · [8, 12 and 14 HP](gerber-proof.png) · [10, 16, 18, 20 and 24 HP](wide.png)
+
+### Rev A fit and fabrication
+
+All finished blanks are 128.5 mm tall. The [finish coupon](finish-coupon/front-back.png) is 40.3 × 43 mm. Use the coupon to confirm copper and gold contrast in your rack lighting, the fine intersections and the horizontal mounting pitch. Look for four distinct bars in each sample. Physical fit and finish remain untested.
+
+The target is [OSH Park After Dark](https://docs.oshpark.com/services/afterdark/), nominal 1.6 mm with two 1 oz copper layers. Select **black FR-4, clear mask, ENIG and white legend on both sides**. An opaque mask would obscure the copper. Check the outline, drilling, back orientation and any added fabrication marks before ordering.
+
+Widths follow the [Doepfer A-100 table](https://doepfer.de/a100_man/a100m_e.htm) where listed. For 3, 5, 7 and 24 HP, the chosen width allows 0.30 to 0.36 mm below the nominal pitch. All mounting centres align with the 5.08 mm rail grid and are 3 mm from the top and bottom.
+
+- 1 HP has one centred round hole per rail. Each 2 HP design offers two 3.40 mm round positions per rail. Pick one position on each rail to avoid crowding the screw heads.
+- 3 and 5 HP have one central 5.00 × 3.25 mm slot per rail. 4 HP has two shorter 4.00 × 3.25 mm slots per rail with 1.08 mm between them.
+- 6 HP and up use four 5.00 × 3.25 mm slots. All holes are non-plated.
+
+## Standalone 1 HP strips
+
+Each board is 5.00 × 128.50 mm. The two Ø3.40 mm non-plated holes lie on the centreline, 3 mm from each end. The collection check compares the six plotted artwork layers of every individual board with its position in the frame, including the mirrored order on the reverse.
+
+Rev A leaves just 0.08 mm of nominal clearance in a 5.08 mm rack pitch. [Standard routing tolerance](https://jlcpcb.com/capabilities/pcb-capabilities) is ±0.20 mm, so a finished strip could exceed one pitch. Check fit with the neighbouring modules and screw heads. Both [4.80 mm JLCPCB versions](jlcpcb/README.md#three-individual-1-hp-boards) give extra clearance. The [fabricator may need to review long, narrow boards](https://jlcpcb.com/help/article/pcb-dimensions).
+
+## Three strips on one frame
+
+[Fabrication ZIP for the three 1 HP strips](production/strips-1hp-revA.zip) · [Frame preview](strips-1hp/front-back.png) · [KiCad board](strips-1hp/strips-1hp.kicad_pcb)
+
+Each strip is 5.00 × 128.50 mm. The three front faces run left to right as Arc, Chain and Pulse. Turn the whole frame over and the visible order becomes Echo, Weave and Corona. The same three dots near each end take the place of lettering.
+
+[OSH Park After Dark](https://docs.oshpark.com/services/afterdark/) lists a minimum standalone width of 6.35 mm. For that service, use the carrier ZIP. It contains a 38 × 145.5 mm panel with a 5.5 mm sacrificial frame and 3 mm routing gaps. Its five nested outline loops describe the outside of the frame, its opening and the three strips. The six round drills are for mounting.
+
+**Confirm automatic support tabs with the fabricator before ordering.** This design relies on the [OSH Park panel service](https://docs.oshpark.com/troubleshooting/panelized-designs/) to add them. Its web preview may hide internal cutouts. A different fabricator must understand the nested contours as three separate parts within a carrier and add appropriate routing tabs.
+
+Trim the tabs flush before fitting. Only 0.08 mm of nominal width is available beyond the finished 5.00 mm strip in a single 5.08 mm pitch. Check fit with the neighbouring modules, including screw heads and washers. A head wider than 5 mm will overhang the strip. Use the correct thread for your rails. The two holes on each strip have a 3.40 mm diameter, leaving 0.80 mm of board on either side. Avoid bending the strip during removal or overtightening its screws.
+
+## How the four finishes work
+
+| Visible finish | Board geometry |
+| --- | --- |
+| Black | Clear solder mask over black FR-4, with no copper or ink |
+| Copper | Copper beneath clear solder mask |
+| Gold | Copper overlapping a mask opening, finished with ENIG |
+| White | Silkscreen printed over the mask |
+
+The reverse patterns are original generative drawings inspired by [Book of Shapes](https://bookofshapes.com/). The [approved artwork](reference/six-faces.png) remains separate from the fabrication proof. The board generator outlines the type, thins long dense curves and closes tiny gaps or pinholes locally. Tight crossings can become solid patches. The rendering assumes exact registration. The target service allows up to 0.0762 mm of mask alignment variation, so the finest gold edges can show a copper fringe. Physical appearance and fit remain untested.
+
+## Fabrication files and checks
+
+Each ZIP contains the front and back copper (`.gtl`, `.gbl`), mask openings (`.gts`, `.gbs`), white ink (`.gto`, `.gbo`), perimeter (`.gm1`) and a metric Excellon file (`.drl`) with round drills or [G85 slots](https://docs.oshpark.com/troubleshooting/cutouts-and-slots/). Follow the [KiCad export settings](https://docs.oshpark.com/design-tools/kicad/generating-kicad-gerbers/) for alternate drill mode if plotting by hand.
+
+[checks.json](checks.json) records the board and ZIP hashes, mechanical dimensions, KiCad check results and individual layer measurements. The build reopens each ZIP, checks the perimeter and drill coordinates, and compares each plotted artwork layer against its prepared geometry. It rejects a symmetric difference of 0.1% or more of the plotted area. Both PNGs and print proofs use the re-read artwork.
+
+The additional geometry checks use a 1 µm grid. They test opposing edges below 45 degrees and all gaps between separate islands, with limits of 0.153 mm for copper, 0.102 mm for mask and 0.127 mm for silk. Artwork stays at least 0.50 mm from the perimeter and slots, with at least 0.10 mm between silk and mask openings. These checks cover decorative polygons that electrical DRC can miss. The fabricator's own review and a physical sample are still needed.
+
+## Editing and rebuilding
+
+Each board project sits directly in this folder with its own KiCad files, preview and check report. The artwork is stored as polygons in KiCad. [signals.py](signals.py) generates the face-on SVGs for the illustrated projects, except for the original 8, 12 and 14 HP designs, which use [vector-studies](vector-studies). [sizes.py](sizes.py) and [boards.py](boards.py) hold the mechanical definitions. Rebuilding replaces generated SVGs and KiCad files, so preserve any direct edits first.
+
+Use Python 3.12, KiCad CLI (tested with 10.0.5), the Cairo shared library and the DIN Condensed Bold and DIN Alternate Bold fonts. Set `DIN_DIR` if the TTF files are outside the macOS supplemental fonts directory. From this folder, run
+
+```sh
+uv run --python 3.12 --no-project --with-requirements requirements.txt python build.py --output /tmp/blanks-rebuild
+```
+
+Omit `--output` to update this collection in place. Use `--only la-vie-cest-bam-bam-2hp` for the new board alone or `--proof-only` to regenerate the combined proofs from existing verified archives. KiCad adds timestamps to exported layers, so ZIP hashes can differ across builds.

@@ -5,7 +5,7 @@ Scope recorded on 2026-12-21: make our own KiCad electronics and panels for **Hy
 ## Shared design direction
 
 - 3U Eurorack, nominal panel height 128.5 mm. Preserve the 12 / 8 / 8 / 12 / 18 / 4 / 4 / 8 / 28 / 8 HP widths listed below; compare exact outlines and rail mounting centres with the saved NLC templates before releasing each design.
-- MODUL.ARCORE branding from `~/src/eurozic/bambam.eng.branding/blanks-de-dingue`: opaque black mask, exposed ENIG gold accents, white DIN lettering and signal-inspired geometric artwork.
+- MODUL.ARCORE branding from [Blanks de dingue](../blanks/README.md): opaque black mask, exposed ENIG gold accents, white DIN lettering and signal-inspired geometric artwork.
 - Continue the Bongo Fury A0 panel material choice: 1.6 mm FR-4. Keep functional labels and control groupings legible when patched.
 - Preserve the original circuit functions, controls, inputs, outputs and normalled connections. Record electrical changes explicitly in each module's notes.
 - Use separate native KiCad electronics and panel projects, with a shared coordinate definition per module. Choose one PCB or a board stack after reviewing each circuit's density and mechanical clearances.

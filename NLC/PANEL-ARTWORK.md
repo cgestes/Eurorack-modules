@@ -1,6 +1,6 @@
 # MODUL.ARCORE illustrated panel family
 
-The panels extend the mechanical drawings and flowing signal patterns of `bambam.eng.branding/blanks-de-dingue`. They use opaque black solder mask, exposed ENIG gold and white DIN lettering. The drawings are original vector geometry in [panel_illustrations.py](scripts/panel_illustrations.py), exported into native KiCad polygons and manufacturing layers. Dark copper relief in the preview is illustrative; its visibility depends on the fabricator's black mask.
+The panels extend the mechanical drawings and flowing signal patterns of [Blanks de dingue](../blanks/README.md). They use opaque black solder mask, exposed ENIG gold and white DIN lettering. The drawings are original vector geometry in [panel_illustrations.py](scripts/panel_illustrations.py), exported into native KiCad polygons and manufacturing layers. Dark copper relief in the preview is illustrative; its visibility depends on the fabricator's black mask.
 
 | Module | Drawing |
 | --- | --- |

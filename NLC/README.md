@@ -6,7 +6,7 @@
 
 **Rhythm layout revision:** Beat Freqs, Bindubba and Divide & Conquer now have **110 mm electronics boards**. Bindubba uses NLC's 22 mm control grid and 12 mm gate pitch at 28 HP, with rerouted copper. All ten panels have individual [illustrations derived from our Blanks de dingue visual language](PANEL-ARTWORK.md). The [review](RHYTHM-DESIGN-REVIEW.md) records the original defects and their disposition. These remain untested A0 prototypes.
 
-Ten NLC-based **A0 engineering prototypes**, with our own native KiCad electronics and matched panels. The family follows `bambam.eng.branding/blanks-de-dingue`: opaque black mask, exposed ENIG gold and white DIN lettering. Each module keeps its original HP width. All ten panels carry a visible **NLC** front credit alongside MODUL.ARCORE.
+Ten NLC-based **A0 engineering prototypes**, with our own native KiCad electronics and matched panels. The family follows [Blanks de dingue](../blanks/README.md): opaque black mask, exposed ENIG gold and white DIN lettering. Each module keeps its original HP width. All ten panels carry a visible **NLC** front credit alongside MODUL.ARCORE.
 
 **[Open the collection preview](preview/index.html)** · [Panel PNG](preview/collection-panels.png) · [Combined BOM](collection-bom.csv)
 

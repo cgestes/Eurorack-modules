@@ -1,0 +1,227 @@
+{
+  "size_mm": [
+    38,
+    145.5
+  ],
+  "npth_mm": [
+    3.4,
+    3.4
+  ],
+  "centres_mm_from_upper_left": [
+    [
+      11.0,
+      11.5
+    ],
+    [
+      11.0,
+      134.0
+    ],
+    [
+      19.0,
+      11.5
+    ],
+    [
+      19.0,
+      134.0
+    ],
+    [
+      27.0,
+      11.5
+    ],
+    [
+      27.0,
+      134.0
+    ]
+  ],
+  "kicad_version": "10.0.5",
+  "drc_violations": 0,
+  "unconnected_items": 0,
+  "kicad_pcb_sha256": "15d4515a1dc4dce4c19154f88396923152514c615b69182e0d814c4373c76d28",
+  "zip_sha256": "4ff8941fda0921a6c45a50c867e4cc88e54097d184a5f098a3616ae1a3ec389a",
+  "plots": {
+    "F": {
+      "Cu": {
+        "area_mm2": 350.654,
+        "xor_vs_source_mm2": 0.00337,
+        "min_check_um": 153,
+        "feature_errors": 0
+      },
+      "Mask": {
+        "area_mm2": 189.654,
+        "xor_vs_source_mm2": 0.00114,
+        "min_check_um": 102,
+        "feature_errors": 0
+      },
+      "SilkS": {
+        "area_mm2": 70.538,
+        "xor_vs_source_mm2": 0.00084,
+        "min_check_um": 127,
+        "feature_errors": 0
+      },
+      "gold_mm2": 167.234,
+      "silk_to_mask_at_least_um": 100
+    },
+    "B": {
+      "Cu": {
+        "area_mm2": 254.72,
+        "xor_vs_source_mm2": 0.00399,
+        "min_check_um": 153,
+        "feature_errors": 0
+      },
+      "Mask": {
+        "area_mm2": 115.889,
+        "xor_vs_source_mm2": 0.0001,
+        "min_check_um": 102,
+        "feature_errors": 0
+      },
+      "SilkS": {
+        "area_mm2": 122.377,
+        "xor_vs_source_mm2": 0.00117,
+        "min_check_um": 127,
+        "feature_errors": 0
+      },
+      "gold_mm2": 91.526,
+      "silk_to_mask_at_least_um": 100
+    }
+  },
+  "strips": {
+    "arc-1hp": {
+      "F": {
+        "Cu": {
+          "area_mm2": 118.243,
+          "xor_vs_source_mm2": 0.0,
+          "min_check_um": 153,
+          "feature_errors": 0
+        },
+        "Mask": {
+          "area_mm2": 87.848,
+          "xor_vs_source_mm2": 0.00086,
+          "min_check_um": 102,
+          "feature_errors": 0
+        },
+        "SilkS": {
+          "area_mm2": 15.722,
+          "xor_vs_source_mm2": 0.00015,
+          "min_check_um": 127,
+          "feature_errors": 0
+        },
+        "gold_mm2": 79.159,
+        "silk_to_mask_at_least_um": 100
+      },
+      "B": {
+        "Cu": {
+          "area_mm2": 72.17,
+          "xor_vs_source_mm2": 0.00087,
+          "min_check_um": 153,
+          "feature_errors": 0
+        },
+        "Mask": {
+          "area_mm2": 24.695,
+          "xor_vs_source_mm2": 4e-05,
+          "min_check_um": 102,
+          "feature_errors": 0
+        },
+        "SilkS": {
+          "area_mm2": 46.976,
+          "xor_vs_source_mm2": 0.00052,
+          "min_check_um": 127,
+          "feature_errors": 0
+        },
+        "gold_mm2": 20.528,
+        "silk_to_mask_at_least_um": 100
+      }
+    },
+    "chain-1hp": {
+      "F": {
+        "Cu": {
+          "area_mm2": 174.087,
+          "xor_vs_source_mm2": 0.00337,
+          "min_check_um": 153,
+          "feature_errors": 0
+        },
+        "Mask": {
+          "area_mm2": 66.624,
+          "xor_vs_source_mm2": 0.00028,
+          "min_check_um": 102,
+          "feature_errors": 0
+        },
+        "SilkS": {
+          "area_mm2": 35.23,
+          "xor_vs_source_mm2": 0.00069,
+          "min_check_um": 127,
+          "feature_errors": 0
+        },
+        "gold_mm2": 59.124,
+        "silk_to_mask_at_least_um": 100
+      },
+      "B": {
+        "Cu": {
+          "area_mm2": 96.208,
+          "xor_vs_source_mm2": 0.00201,
+          "min_check_um": 153,
+          "feature_errors": 0
+        },
+        "Mask": {
+          "area_mm2": 48.156,
+          "xor_vs_source_mm2": 0.0,
+          "min_check_um": 102,
+          "feature_errors": 0
+        },
+        "SilkS": {
+          "area_mm2": 50.111,
+          "xor_vs_source_mm2": 0.00048,
+          "min_check_um": 127,
+          "feature_errors": 0
+        },
+        "gold_mm2": 39.205,
+        "silk_to_mask_at_least_um": 100
+      }
+    },
+    "pulse-1hp": {
+      "F": {
+        "Cu": {
+          "area_mm2": 58.323,
+          "xor_vs_source_mm2": 0.0,
+          "min_check_um": 153,
+          "feature_errors": 0
+        },
+        "Mask": {
+          "area_mm2": 35.182,
+          "xor_vs_source_mm2": 0.0,
+          "min_check_um": 102,
+          "feature_errors": 0
+        },
+        "SilkS": {
+          "area_mm2": 19.586,
+          "xor_vs_source_mm2": 0.0,
+          "min_check_um": 127,
+          "feature_errors": 0
+        },
+        "gold_mm2": 28.951,
+        "silk_to_mask_at_least_um": 100
+      },
+      "B": {
+        "Cu": {
+          "area_mm2": 86.342,
+          "xor_vs_source_mm2": 0.00112,
+          "min_check_um": 153,
+          "feature_errors": 0
+        },
+        "Mask": {
+          "area_mm2": 43.038,
+          "xor_vs_source_mm2": 5e-05,
+          "min_check_um": 102,
+          "feature_errors": 0
+        },
+        "SilkS": {
+          "area_mm2": 25.289,
+          "xor_vs_source_mm2": 0.00017,
+          "min_check_um": 127,
+          "feature_errors": 0
+        },
+        "gold_mm2": 31.793,
+        "silk_to_mask_at_least_um": 100
+      }
+    }
+  }
+}

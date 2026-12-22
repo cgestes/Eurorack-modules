@@ -1,0 +1,71 @@
+{
+  "size_mm": [
+    25.1,
+    128.5
+  ],
+  "npth_mm": [
+    5,
+    3.25
+  ],
+  "centres_mm_from_upper_left": [
+    [
+      12.55,
+      3
+    ],
+    [
+      12.55,
+      125.5
+    ]
+  ],
+  "kicad_version": "10.0.5",
+  "drc_violations": 0,
+  "unconnected_items": 0,
+  "kicad_pcb_sha256": "fae21b3273aec4a304b9995876dd9873848fd04c397022330121f8cb99a0beae",
+  "zip_sha256": "f89b9441db3b4d9df5b7af5b1420bf9f5b38874a0441deb6a4de7315312a9715",
+  "plots": {
+    "F": {
+      "Cu": {
+        "area_mm2": 404.729,
+        "xor_vs_source_mm2": 0.0085,
+        "min_check_um": 153,
+        "feature_errors": 0
+      },
+      "Mask": {
+        "area_mm2": 196.538,
+        "xor_vs_source_mm2": 0.00224,
+        "min_check_um": 102,
+        "feature_errors": 0
+      },
+      "SilkS": {
+        "area_mm2": 170.386,
+        "xor_vs_source_mm2": 0.00015,
+        "min_check_um": 127,
+        "feature_errors": 0
+      },
+      "gold_mm2": 172.568,
+      "silk_to_mask_at_least_um": 100
+    },
+    "B": {
+      "Cu": {
+        "area_mm2": 410.949,
+        "xor_vs_source_mm2": 0.00455,
+        "min_check_um": 153,
+        "feature_errors": 0
+      },
+      "Mask": {
+        "area_mm2": 72.955,
+        "xor_vs_source_mm2": 0.0,
+        "min_check_um": 102,
+        "feature_errors": 0
+      },
+      "SilkS": {
+        "area_mm2": 264.792,
+        "xor_vs_source_mm2": 0.00283,
+        "min_check_um": 127,
+        "feature_errors": 0
+      },
+      "gold_mm2": 59.565,
+      "silk_to_mask_at_least_um": 100
+    }
+  }
+}

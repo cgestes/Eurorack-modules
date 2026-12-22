@@ -1,6 +1,6 @@
 # Bongo Fury / MODUL.ARCORE
 
-**A0 engineering prototype.** A new 8 HP PCB and panel for the three-voice Nonlinearcircuits Bongo Fury circuit. The panel follows the DIN lettering, black mask, ENIG gold and white signal patterns of `bambam.eng.branding/blanks-de-dingue`. These two boards form a new mechanical pair; this panel is not dimensioned as a replacement for the original NLC PCB.
+**A0 engineering prototype.** A new 8 HP PCB and panel for the three-voice Nonlinearcircuits Bongo Fury circuit. The panel follows the DIN lettering, black mask, ENIG gold and white signal patterns of [Blanks de dingue](../../blanks/README.md). These two boards form a new mechanical pair; this panel is not dimensioned as a replacement for the original NLC PCB.
 
 [Browser preview](preview/index.html) · [KiCad project](electronics/bongo-fury.kicad_pro) · [Panel board](panel/bongo-fury-panel.kicad_pcb) · [Schematics](output/pdf/schematic.pdf) · [1:1 fit check](output/pdf/panel-fit-check.pdf) · [BOM](bom.csv)
 
@@ -62,7 +62,7 @@ The ordered build steps are documented in [BUILD.md](BUILD.md). Existing native 
 - Circuit: **Andrew Fitch / Nonlinearcircuits**, [Bongo Fury module](https://www.nonlinearcircuits.com/modules/p/bongo-fury), [build guide/BOM](https://static1.squarespace.com/static/5e6e99e8bd2f8a6de8454feb/t/6061dec0741cbf1c805956d3/1617026756309/Bongo+Fury+Build+and+BOM.pdf), page 3. Original files are retained in `reference/`; their authorship is unchanged.
 - Control dimensions: [Alpha A-1848 drawing](https://www.taydaelectronics.com/datasheets/files/A-1848alpha.pdf) and [Thonkiconn PJ301M-12 drawing](https://www.thonk.co.uk/wp-content/uploads/2014/02/Thonkiconn_Jack_Datasheet.pdf).
 - Panel envelope: [Doepfer A-100 construction dimensions](https://doepfer.de/a100_man/a100m_e.htm).
-- Visual direction and vendored geometry/type helpers: the user's `~/src/eurozic/bambam.eng.branding/blanks-de-dingue`. Original branding files were only read. [Vendor notes](scripts/vendor/README.md).
+- Visual direction and vendored geometry/type helpers: [Blanks de dingue](../../blanks/README.md). Those files were only read. [Vendor notes](scripts/vendor/README.md).
 
 The electronics are a new layout of the credited NLC circuit, not a new claim of circuit authorship. Upstream artwork, documentation and library rights are not relicensed here.
 
