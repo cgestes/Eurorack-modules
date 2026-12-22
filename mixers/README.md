@@ -1,6 +1,6 @@
-# B:MIX A2.7 · Linked stereo mixers
+# B:MIX A2.8 · Linked stereo mixers
 
-[All 33 schematic pages (PDF)](kicad/B-MIX-A2-schematics.pdf) · [Earlier A2.2 schematic bundle (ZIP)](downloads/B-MIX-A2.2-KiCad.zip) · [Circuit notes and cable guide](kicad/README.md)
+[All 34 schematic pages (PDF)](kicad/B-MIX-A2-schematics.pdf) · [Earlier A2.2 schematic bundle (ZIP)](downloads/B-MIX-A2.2-KiCad.zip) · [Circuit notes and cable guide](kicad/README.md)
 
 ![A2 mixer with the balance and VCA controller and stereo sends](panels/B-MIX-A2-rack.png)
 
@@ -8,13 +8,13 @@ A standalone six-channel stereo mixer can grow in two directions. Add a send ban
 
 | Module | Width | KiCad project | Schematic | Panel |
 |---|---:|---|---|---|
-| B:MIX · 6 stereo channels, main and phones | 10 HP | [B-MIX](kicad/B-MIX/B-MIX.kicad_pro) | [13 pages](kicad/B-MIX/B-MIX.pdf) | [A2](panels/B-MIX-A2.svg) |
+| B:MIX · 6 stereo channels, main and phones | 10 HP | [B-MIX](kicad/B-MIX/B-MIX.kicad_pro) | [14 pages](kicad/B-MIX/B-MIX.pdf) | [A2](panels/B-MIX-A2.svg) |
 | B:SEND · 6 × 3 stereo sends | 14 HP | [B-SEND](kicad/B-SEND/B-SEND.kicad_pro) | [11 pages](kicad/B-SEND/B-SEND.pdf) | [Send](panels/B-SEND-14HP.svg) |
 | B:CV · balance and VCA commands | 8 HP | [B-CV](kicad/B-CV/B-CV.kicad_pro) | [9 pages](kicad/B-CV/B-CV.pdf) | [Control](panels/B-CV-8HP.svg) |
 
-**A2.7** uses three main chips: OPA1679 for audio, SSI2164 (Class AB) for the VCAs and TLV9064 for control. Each stereo channel takes one OPA1679, one TLV9064 and half an SSI2164. Sends are taken after level, balance and mute. All three modules together use 47 different passives and semiconductors. See [what changed in A2.7](kicad/README.md#what-changed-in-a27).
+**A2.8** uses three main chips: OPA1679 for audio, SSI2164 (Class AB) for the VCAs and TLV9064 for control. Each stereo channel takes one OPA1679, one TLV9064 and half an SSI2164. Sends are taken after level, balance and mute. All three modules together use 47 different passives and semiconductors. See [what changed in A2.8](kicad/README.md#what-changed-in-a28).
 
-**Schematic ready for a 4-layer prototype layout.** See [hardware preparation](PREPARATION.md) and the [1:1 fit study](kicad/Checks/fit.svg). Typical idle current is 111 mA on +12 V and 77 mA on −12 V for B:MIX, 67 and 48 mA for B:SEND, and 33 mA on +12 V for B:CV. Nothing has been built or measured yet.
+**B:MIX is laid out and routed** as a stack of two 4-layer boards, see [the boards](kicad/README.md#b-mix-boards). B:SEND and B:CV are schematics only. See [hardware preparation](PREPARATION.md) and the [1:1 fit study](kicad/Checks/fit.svg). Typical idle current is 111 mA on +12 V and 77 mA on −12 V for B:MIX, 67 and 48 mA for B:SEND, and 33 mA on +12 V for B:CV. Nothing has been built or measured yet.
 
 ## 12 × 12 stereo
 
@@ -45,12 +45,19 @@ Edit the sources, then rebuild:
 | [tools/values.py](tools/values.py) | Every component value and design constant |
 | [tools/generate_kicad.py](tools/generate_kicad.py) | The circuits |
 | [tools/schematic.py](tools/schematic.py) | The drawing engine: symbols, shared sheets, part numbers |
+| [tools/board/](tools/board/) | The B:MIX boards: fixed positions, placement, router and checks |
 
 ```sh
 python3 tools/update_kicad.py
 ```
 
 This replaces the KiCad projects, tables and PDFs, then runs every check and records the [results](kicad/Checks/results.txt). It needs KiCad 10, ngspice and pdfunite, and takes about 20 seconds. It stops if `kicad/` has uncommitted changes, so edits made in KiCad are not lost. See the [verification notes](kicad/README.md#verification) for what is checked and what is not.
+
+After a change to B:MIX, rebuild its two boards as well. This takes about a minute:
+
+```sh
+python3 tools/board/make.py
+```
 
 To look at a draft without touching the projects, give a new directory. Both commands refuse to overwrite an existing one.
 

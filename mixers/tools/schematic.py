@@ -123,6 +123,8 @@ for rows in [3,5,7,12,13]:
  ps=[]
  for i in range(rows):ps.extend([pin(2*i+1,'~',-6,i*4-a,leng=3),pin(2*i+2,'~',6,i*4-a,180,leng=3)])
  reg('IDC'+str(rows),'J',[(rect(-3,-a-2,3,a+2),ps)],f'Connector_IDC:IDC-Header_2x{rows:02d}_P2.54mm_Vertical',False,False,(0,-a-6),(0,-a-4))
+for key,foot in [('StackPin','pins'),('StackSocket','socket')]:   # one row of the board-to-board stack
+ reg(key,'J',[(rect(-3,-72,3,72),[pin(i+1,'~',-6,i*4-70,leng=3) for i in range(36)])],'MixerLocal:Stack_1x36_'+foot,False,False,(0,-76),(0,-74))
 V='@+12A';M='@-12A';G='@GND';F='@+5C'
 COMMON=7
 
@@ -269,7 +271,7 @@ class Page:
 
 PANEL_LIB=Path(__file__).resolve().parents[2]/'hardware/Panel.pretty'
 PANEL_PARTS={
- 'B-MIX':('DW9','PJ366ST','PJ301M12','Alpha_T18_single','Alpha_T18_dual','Tayda_RV9312NO_T18'),
+ 'B-MIX':('Stack_1x36_pins','Stack_1x36_socket','DW9','PJ366ST','PJ301M12','Alpha_T18_single','Alpha_T18_dual','Tayda_RV9312NO_T18'),
  'B-SEND':('PJ301M12','Alpha_T18_dual'),
  'B-CV':('PJ301M12','Alpha_T18_single','Tayda_RV9312NO_T18'),
 }

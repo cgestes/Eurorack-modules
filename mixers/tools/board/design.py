@@ -1,0 +1,110 @@
+"""Physical design of the two B:MIX boards: which part goes where, fixed positions, rules.
+
+Coordinates are panel millimetres seen from the front, as in Panel-map.csv. Both boards use them,
+so a stack pin has the same position on the control board and on the main board.
+"""
+import csv
+import re
+from pathlib import Path
+
+MIXERS = Path(__file__).resolve().parents[2]
+PROJECT = MIXERS / 'kicad/B-MIX'
+BOARDS = ('control', 'main')
+LAYERS = ('F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu')
+OUTLINE = (0.6, 9.25, 49.88, 119.25)      # left, top, right, bottom: 110 mm high, inside the 10 HP panel
+OFFSET = (100.0, 40.0)                    # panel origin on the KiCad sheet
+
+TRACK, CLEARANCE, POWER_TRACK, GROUND_TRACK = 0.2, 0.15, 0.5, 0.3
+VIA, DRILL = 0.6, 0.3
+RAILS = ('+12A', '-12A', '+5C')
+POWER_NETS = RAILS + ('/Supply/RAW_P', '/Supply/RAW_N', 'Net-(Q703-S)', 'Net-(Q704-S)')
+
+# Everything on the control board. The rest is on the main board.
+CHANNEL_CONTROL = ('J01 J02 SW01 RV01 D02 D03 R01 C01 R07 C06 R20 R21 C12 R22 '
+                   'C11 R15 R16 R17 R18 R19 Q01').split()
+SHARED_CONTROL = ('J701 J702 J703 RV701 J709 J711 D702 D704 D705 D706 Q701 Q702 '
+                  'U702 U703 U705 U707 U709 U710 U711 C705 C706 C709 C710 C711 '
+                  'C724 C725 C728 C731 C734 C735 C736 C737 '
+                  'R731 R732 R733 R734 R735 R736 R739 R740 R741 R742 R743 R744 R746 R747 R749 R750 '
+                  'R751 R752 R753 R754 R755 R756 R757 R758 R759 R760 R761 R762').split()
+
+
+def split(ref):
+    kind, copy, number = re.match(r'([A-Z]+)(\d)(\d\d)$', ref).groups()
+    return kind, int(copy), number
+
+
+def board_of(ref):
+    kind, copy, number = split(ref)
+    if copy == 7:
+        return 'control' if ref in SHARED_CONTROL else 'main'
+    return 'control' if kind + number in CHANNEL_CONTROL else 'main'
+
+
+# Each 100 nF, the chip it serves and its supply pin.
+SUPPLY = {'OPA1679': {'+12A': '4', '-12A': '11'}, 'SSI2164': {'+12A': '16', '-12A': '9'},
+          'OPA1688': {'+12A': '8', '-12A': '4'}, 'TLV9064': {'+5C': '4'},
+          '74HC14': {'+5C': '14'}, 'TLV1702': {'+5C': '8'}}
+GROUND = {'TLV9064': '11', '74HC14': '7', 'TLV1702': '4', 'SSI2164': '8'}
+BYPASS = {'C722': 'U701', 'C723': 'U701', 'C724': 'U702', 'C725': 'U703', 'C726': 'U704', 'C727': 'U704',
+          'C728': 'U705', 'C729': 'U706', 'C730': 'U706', 'C731': 'U707', 'C732': 'U708', 'C733': 'U708',
+          'C734': 'U709', 'C735': 'U709', 'C736': 'U710', 'C737': 'U711'}
+for _i in '123456':
+    BYPASS.update({f'C{_i}19': f'U{_i}01', f'C{_i}20': f'U{_i}01', f'C{_i}21': f'U{_i}02'})
+
+# Loops outside the chips that must stay short: (part, pad) lists with a weight.
+CLOSE = [([('FB701', '2'), ('C712', '1'), ('C713', '1'), ('C714', '1')], 1.5),
+         ([('FB702', '2'), ('C715', '2'), ('C716', '1'), ('C717', '1')], 1.5),
+         ([('U712', '1'), ('C719', '1')], 5), ([('U712', '1'), ('C718', '1')], 3),
+         ([('U712', '3'), ('C720', '1')], 5), ([('U712', '3'), ('C721', '1')], 3),
+         ([('U712', '3'), ('R776', '1')], 1), ([('C714', '1'), ('U712', '1')], .5)]
+
+
+def stack_y(pin):
+    return 14.0 + 2.54 * (pin - 1)
+
+
+# The gap between the two jack columns is the only place on the control board that takes a SOIC-14.
+CHIPS_CONTROL = {'U703': 26.0, 'U702': 40.0, 'U705': 66.0, 'U707': 88.0, 'U711': 109.0}
+
+STACK_X = {'J709': 23.8, 'J710': 23.8, 'J711': 34.8, 'J712': 34.8}
+
+
+def fixed():
+    """ref -> (x, y, angle, side). x, y is the footprint origin."""
+    out = {}
+    with open(MIXERS / 'kicad/Panel-map.csv', encoding='utf-8') as f:
+        for row in csv.DictReader(f):
+            if row['module'] != 'B-MIX':
+                continue
+            refs = row['symbol_refs'].split()
+            x, y = float(row['x_mm']), float(row['y_mm'])
+            if refs[0][0] == 'D':
+                for ref, dx in zip(refs, (-.52, .52)):    # green and red share one window
+                    out[ref] = (x + dx, y, 90, 'F')
+            else:
+                out[refs[0]] = (x, y, 0, 'F')
+    for ref, x in STACK_X.items():
+        out[ref] = (x, stack_y(1), 0, 'B' if ref in ('J709', 'J711') else 'F')
+    # Cable headers on the rear, seen from the front. Pad 1 is the origin and even pins lie towards -x.
+    for ref, cx, top in (('J706', 6.0, 15.0), ('J704', 6.0, 36.0), ('J707', 6.0, 104.0),
+                         ('J705', 43.8, 15.0), ('J708', 43.8, 59.0)):
+        out[ref] = (cx + 1.27, top, 0, 'B')
+    for ref, y in CHIPS_CONTROL.items():
+        out[ref] = (11.66, y, 0, 'B')
+    return out
+
+
+# Supply regions of the main board on In2, as x ranges. The control board has one +5C plane there.
+STRIPES = {'+5C': (0.6, 16.0), '-12A': (16.0, 31.5), '+12A': (31.5, 49.88)}
+
+# Silkscreen, x and y in panel millimetres.
+TITLE = {'control': (30.0, 10.5), 'main': (9.0, 116.6)}
+MARKS = {'control': [],
+         'main': [(43.8, 49.8, 'ROW OUT', 1.0), (43.8, 52.2, '-12V  PIN 1', 1.0), (43.8, 76.0, 'POWER', 1.0),
+                  (6.0, 26.9, 'MAIN UP', 1.0), (6.0, 29.2, 'CV IN', 1.0), (6.0, 97.0, 'MAIN DOWN', 1.0)]}
+# Kept free of parts on the rear, so that these labels stay readable.
+RESERVED = {'control': [], 'main': [(38.8, 48.7, 48.8, 53.3), (39.8, 75.0, 47.8, 77.0), (1.0, 25.9, 11.0, 30.2), (1.0, 96.0, 11.0, 98.0)]}
+
+# Virtual grounds that collect six channels each. Every millimetre picks up noise.
+BUS_NODES = tuple(f'Net-(U708{s}-−)' for s in 'ABCD')

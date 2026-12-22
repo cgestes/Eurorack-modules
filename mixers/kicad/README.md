@@ -1,16 +1,51 @@
-# B:MIX A2.7 · Stereo mixer and linked sends
+# B:MIX A2.8 · Stereo mixer and linked sends
 
-**Schematic ready for a 4-layer prototype layout.** Nothing has been built or measured yet. See [hardware preparation](../PREPARATION.md) and the [1:1 fit study](Checks/fit.svg).
+**B:MIX has two routed boards. B:SEND and B:CV are ready for layout.** Nothing has been built or measured yet. See [hardware preparation](../PREPARATION.md) and the [1:1 fit study](Checks/fit.svg).
 
-[All 33 sheets](B-MIX-A2-schematics.pdf) · [Test results](Checks/results.txt) · [Panel references](Panel-map.csv) · [Header pinout](Connector-pinout.csv) · [Parts review](Parts-review.csv)
+[All 34 sheets](B-MIX-A2-schematics.pdf) · [Test results](Checks/results.txt) · [Panel references](Panel-map.csv) · [Header pinout](Connector-pinout.csv) · [Parts review](Parts-review.csv)
 
 | Open in KiCad | Review PDF | Pages | Files | Parts | Idle current, typical |
 |---|---|---:|---:|---:|---|
-| [B:MIX · 10 HP](B-MIX/B-MIX.kicad_pro) | [Stereo mixer](B-MIX/B-MIX.pdf) | 13 | 8 | 572 | 111 mA on +12 V, 77 mA on −12 V |
+| [B:MIX · 10 HP](B-MIX/B-MIX.kicad_pro) | [Stereo mixer](B-MIX/B-MIX.pdf) | 14 | 9 | 576 | 111 mA on +12 V, 77 mA on −12 V |
 | [B:SEND · 14 HP](B-SEND/B-SEND.kicad_pro) | [Stereo sends](B-SEND/B-SEND.pdf) | 11 | 7 | 261 | 67 mA on +12 V, 48 mA on −12 V |
 | [B:CV · 8 HP](B-CV/B-CV.kicad_pro) | [Balance and VCA](B-CV/B-CV.pdf) | 9 | 4 | 218 | 33 mA on +12 V |
 
 Keep the folders intact. Each project has its own symbol library and panel footprints. Every part has a footprint, and its pads are checked against KiCad 10. The current figures come from typical datasheet values. LEDs and headphones add to them.
+
+## B:MIX boards
+
+![Control board, front and rear, then main board, front and rear](B-MIX/boards.png)
+
+Two 4-layer boards, 49.28 × 110 mm each, plug together behind the panel.
+
+| Board | Carries | Track | Vias |
+|---|---|---:|---:|
+| [Control](B-MIX/B-MIX-control.kicad_pcb), behind the panel | Panel parts, input filters, switch logic, meters, headphone amplifier | 1.7 m | 397 |
+| [Main](B-MIX/B-MIX-main.kicad_pcb), at the rear | Audio path, VCAs, gain control, main bus, power, cable headers | 3.8 m | 735 |
+
+- **Layers:** signals on the outer two, solid ground on In1. In2 is +5 V on the control board, and +5, −12 and +12 V side by side on the main board. No signal runs on an inner layer.
+- **Rules:** 0.2 mm tracks, 0.15 mm clearance, 0.6/0.3 mm vias, no via in a solder pad. Supplies use 0.5 mm, with 0.3 mm at chip pins.
+- **Stack:** two rows of 36 pins at 2.54 mm carry 40 nets, with a ground beside each input. Nominal gap 11 mm (8.5 mm socket, 2.5 mm header).
+- **Repeat:** the layout of channels 1 and 2 is used three times on the main board. The tracks are not identical.
+
+[DRC](Checks/B-MIX-boards.drc.txt) finds nothing on either board at any severity. The [board report](Checks/B-MIX-boards.json) shows that the two boards together have every part, value and pad net of the schematic, and that the stack pins meet.
+
+**Check before ordering:**
+
+- Look through the main-board layout by eye, mainly the VCA inputs and the bus. No tool here predicts crosstalk or noise.
+- Bypass capacitors on several OPA1679 chips (U101 to U601) sit 4.0 to 4.6 mm from the supply pin, because the socket row takes the nearer space. Nine others are on the opposite side of their chip. All go straight into the planes.
+- Dry-fit the stack, the panel parts and the four cables. The two 36-pin rows also hold the boards together, so decide whether a spacer is needed.
+- Small parts have no printed names. They are on the F.Fab and B.Fab layers.
+
+## What changed in A2.8
+
+| Change | Why |
+|---|---|
+| New Stack sheet with J709 to J712 | B:MIX needs two boards. The circuit is unchanged |
+| Headphone jack J703 moves 2.30 mm left, to x = 28.05 mm | The second pin row of RV701 ran under its body, so the two parts could not both be fitted |
+| OUT L and OUT R lights move up 2.22 mm, to y = 106.40 mm | Makes room for the moved jack |
+
+Only B:MIX changes. The rack picture and the system drawings still show the old jack position.
 
 ## What changed in A2.7
 
@@ -149,6 +184,8 @@ The names A, B and C are local to each B:SEND. Read the complete mixes from the 
 Use short, keyed, pin-for-pin IDC cables with pin 1 marked. All even pins are ground. Leave unused headers open. Never join two driven outputs. Power off before changing a cable. The 10-pin power headers are B:MIX J708, B:SEND J705 and B:CV J702. Check every rail and the key before applying power.
 
 ## Before layout
+
+These points were open before the B:MIX layout and still need real parts or a breadboard.
 
 - Confirm the DW9 and PJ366ST footprints against the exact parts: switch direction, jack contacts, pot slots and package size.
 - Check every optical centre, LED pair, pot, jack, cable exit and rear header on a physical mockup.

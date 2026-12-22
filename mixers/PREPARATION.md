@@ -1,6 +1,6 @@
-# A2.7 mixer hardware preparation
+# A2.8 mixer hardware preparation
 
-**Schematic ready for prototype layout.** The projects contain no boards or fabrication files yet. See [what changed in A2.7](kicad/README.md#what-changed-in-a27).
+**B:MIX has [two routed boards](kicad/README.md#b-mix-boards).** B:SEND and B:CV have no boards yet, and no module has fabrication files. See [what changed in A2.8](kicad/README.md#what-changed-in-a28).
 
 [Print the A4 fit study](kicad/Checks/fit.svg) · [Panel centres](kicad/Panel-map.csv) · [Part candidates](kicad/Parts-review.csv) · [Shared hardware and NLC findings](../hardware/README.md)
 
@@ -24,7 +24,7 @@ Print at 100% and check both 50 mm scales. This is a front view from the A2 pane
 - **B:MIX** has only 5.88 mm from pot centre to the right panel edge. A nominal 12 mm washer overhangs by 0.12 mm. Try a smaller washer, check nut and knob clearance, then test access to all six toggles with plugs installed. Verify that a T18 knob indexes correctly with the pin rows facing sideways.
 - **B:CV** has 10.95 mm between adjacent jack centres. Two nominal 9 mm bodies leave a 1.95 mm gap. A 1.70 mm stack pad in that gap would leave 0.25 mm total before tolerances. Keep that area clear until soldering and header access are proven.
 - **B:SEND** needs matched left and right operation through the full travel of each dual pot. Check the two rows of contacts, tab slots and knob clearance.
-- Start with a nominal 10 mm pot seat and 9 mm jack body. Check jack spacers, protruding pins, DW9 seating height and LED alignment on actual parts before fixing board spacing. Test headphone jack J703 with a TRS plug. Sleeve is ground, ring is right and tip is left. Check dual-pot `RV701` body depth at the bottom of B:MIX.
+- Start with a nominal 10 mm pot seat and 9 mm jack body. Check jack spacers, protruding pins, DW9 seating height and LED alignment on actual parts before fixing board spacing. Test headphone jack J703 with a TRS plug. Sleeve is ground, ring is right and tip is left. Check dual-pot `RV701` beside it: its second pin row is 1.5 mm from the nominal jack body.
 
 | DW9 lever, viewed from the front | Expected contact with proposed orientation | Action |
 |---|---|---|
@@ -35,6 +35,8 @@ Print at 100% and check both 50 mm scales. This is a front view from the A2 pane
 Meter a loose DW9 before mounting. Both outer terminals share ground in the schematic. This makes the maintained end a mechanical assembly choice. The [DW2 drawing](https://www.thonk.co.uk/wp-content/uploads/2017/05/DW2-SPDT-ON-OFF-ON-2MS3T1B1M2QES.pdf) is a family reference only.
 
 ## Board planning after schematic review
+
+B:MIX follows this plan. It still applies to B:SEND and B:CV.
 
 Use **four-layer PCBs** for B:MIX and B:SEND, so that solid ground and rail planes separate the summing nodes and SSI2164 inputs from LED and headphone return currents. B:MIX has 24 chips, B:SEND 11 and B:CV 7. Plan for a two-board stack per module. Typical idle current is 111 mA on +12 V and 77 mA on −12 V per B:MIX (plus LEDs and headphones), 67 and 48 mA per B:SEND, and 33 mA on +12 V per B:CV.
 
