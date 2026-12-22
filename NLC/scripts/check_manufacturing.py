@@ -26,6 +26,11 @@ def inspect(board,slug):
             pots+=1;slots=[a for a in pads if a.GetNumber()=='']
             xy=sorted((round(p.ToMM(a.GetFPRelativePosition().x),4),round(p.ToMM(a.GetFPRelativePosition().y),4)) for a in slots)
             if xy!=[(-4.8,0.0),(4.8,0.0)]:issues.append([ref,'Alpha bracket centres must be +/-4.8 mm',xy])
+            for a in slots:
+                ds=sorted(round(p.ToMM(v),4) for v in (a.GetDrillSize().x,a.GetDrillSize().y))
+                ps=sorted(round(p.ToMM(v),4) for v in (a.GetSize().x,a.GetSize().y))
+                if ds[1]<2*ds[0]-1e-6 or ds!=[1.1,2.2]:issues.append([ref,'Alpha bracket slot must be 2.2 x 1.1 mm (>=2:1 plated-slot ratio)',ds])
+                if (ps[0]-ds[0])/2<.18-1e-6 or (ps[1]-ds[1])/2<.18-1e-6:issues.append([ref,'Alpha bracket pad annular ring below 0.18 mm',ps,ds])
         if part.get('dnp'):
             dnp.append(ref)
             if not f.GetAttributes() & p.FP_DNP:issues.append([ref,'DNP attribute missing'])

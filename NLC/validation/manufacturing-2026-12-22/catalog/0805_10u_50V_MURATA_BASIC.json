@@ -1,0 +1,218 @@
+{
+  "query": "C440198",
+  "observed_at_utc": "2026-12-22T22:45:41.654683+00:00",
+  "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
+  "response": {
+    "code": 200,
+    "data": {
+      "componentPageInfo": {
+        "total": 1,
+        "list": [
+          {
+            "componentId": 439567,
+            "componentLibraryType": "base",
+            "stockCount": 1489574,
+            "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "erpComponentName": "10uF \u00b110% 50V",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_murata-electronics-grm21br61h106ke43l_C440198.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.1599
+              },
+              {
+                "startNumber": 50,
+                "endNumber": 149,
+                "productPrice": 0.1269
+              },
+              {
+                "startNumber": 150,
+                "endNumber": 499,
+                "productPrice": 0.1106
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2999,
+                "productPrice": 0.0963
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 5999,
+                "productPrice": 0.0884
+              },
+              {
+                "startNumber": 6000,
+                "endNumber": -1,
+                "productPrice": 0.086
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 3000,
+                "endNumber": 5999,
+                "productPrice": 0.0852
+              },
+              {
+                "startNumber": 50,
+                "endNumber": 149,
+                "productPrice": 0.1222
+              },
+              {
+                "startNumber": 6000,
+                "endNumber": -1,
+                "productPrice": 0.0828
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2999,
+                "productPrice": 0.0927
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.154
+              },
+              {
+                "startNumber": 150,
+                "endNumber": 499,
+                "productPrice": 0.1065
+              }
+            ],
+            "firstSortAccessId": "1a513feddccb44f5bf49e1f5b9e5ffdb",
+            "secondSortAccessId": "7e74f1d772c74e3d99bc4868d21962f2",
+            "canPresaleNumber": 1160779,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "439567-GRM21BR61H106KE43L/C440198",
+            "leastPatchNumber": 5,
+            "lossNumber": 3,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": true,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 3000,
+            "shopCostPrice": 0.40612,
+            "preMinPurchaseNum": 72,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.1599,
+            "componentCode": "C440198",
+            "componentBrandEn": "Murata Electronics",
+            "componentModelEn": "GRM21BR61H106KE43L",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821440777180536832-C440198/C440198-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2411041759_Murata-Electronics-GRM21BR61H106KE43L_C440198.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8588884955174330368-C440198.pdf?response-content-disposition=attachment%3B%20filename%3DC440198.pdf%3B%20filename%2A%3DUTF-8%27%27C440198.pdf&x-oss-date=20261222T224541Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi7OMCOPkjJRn1rK8cGzJvTYdNfdkma3csjz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qbtZu2AD557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWkptSvo%2FAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkISCJyfaKWD5sagAEV7VUORBYJ9vo%2FSVv4veRJSLzVv07k%2BnpI%2BmSCQNnln77INuJU%2FYeqWK5Wx31BtalEm6MR3MiueeNvzd4VdHK6Ja8SqggwMljc2F9lAJc3T9%2B6jDedo0TqttNi%2FMB6F3eTPOk9OKE2RnzOX5C7oouq8I3qFzAqKzwkjhyKzAFn%2FCAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jp9CYPaKFapWrJxY6H9xHvhwP%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=93488ccab69934ce06a0a6f34deb9bc42d363fb609d2777a49136f8de0164fca",
+            "dataManualOfficialLink": "",
+            "componentName": "muRata GRM21BR61H106KE43L",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821440775901003776-C440198/C440198-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821440775901003776-C440198/C440198-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821440777180536832-C440198/C440198-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821440778422050816-C440198/C440198-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821440779634614272-C440198/C440198-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821440780943237120-C440198/C440198-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821440782192594944-C440198/C440198-%E7%99%BD.jpg",
+                "fileType": 3
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "0805",
+            "describe": "10uF 50V X5R \u00b110% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage Rating",
+                "attribute_value_name": "50V"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "\u00b110%"
+              },
+              {
+                "attribute_name_en": "Capacitance",
+                "attribute_value_name": "10uF"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "X5R"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "secondSortName": "Capacitors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": null,
+            "componentCodeHigh": "<span class='lucene_highlight_class'>C440198</span>",
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          }
+        ],
+        "pageNum": 1,
+        "pageSize": 10,
+        "size": 0,
+        "startRow": 0,
+        "endRow": 0,
+        "pages": 1,
+        "prePage": 0,
+        "nextPage": 0,
+        "isFirstPage": false,
+        "isLastPage": false,
+        "hasPreviousPage": false,
+        "hasNextPage": false,
+        "navigatePages": 0,
+        "navigatepageNums": null,
+        "navigateFirstPage": 0,
+        "navigateLastPage": 0
+      },
+      "sortAndCountVoList": null,
+      "presaleTypeList": [],
+      "brandList": [],
+      "basePart": null,
+      "preferredPart": null,
+      "economicPart": null,
+      "standardPart": null,
+      "dataSheetPart": null,
+      "photo": null,
+      "queryString": "C440198"
+    },
+    "message": null
+  }
+}

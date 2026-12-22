@@ -42,8 +42,10 @@ def customs():
             rect(-4.75,-4.85,4.75,6.5,p.F_Fab);rect(-6.3,-5.1,6.3,8.7,p.F_CrtYd)
             for n,x in enumerate((-2.5,0,2.5),1):pad(str(n),x,7.5,1.8,1.8,1,1)
             # 11.4 mm is the OUTSIDE span of the 1.8 mm slots in Alpha's
-            # drawing; the bracket centres are 9.6 mm apart.
-            for x in (-4.8,4.8):pad('',x,0,2.5,1.8,1.8,1.1)
+            # drawing; the bracket centres are 9.6 mm apart. Use 2.2 x 1.1 mm
+            # slots (JLCPCB >=2:1 plated-slot ratio) with 2.6 x 1.8 mm pads
+            # (0.20 mm end annular ring, above JLCPCB's 0.18 mm minimum).
+            for x in (-4.8,4.8):pad('',x,0,2.6,1.8,2.2,1.1)
         else:
             f.SetLibDescription('Thonk PJ301M-12 datasheet top view. T=-4.92, TN=+3.38, S=+6.48; 3mm barrel clearance NPTH. Check purchased jack variant.')
             rect(-4.5,-6,4.5,4.5,p.F_Fab);rect(-4.75,-6.25,4.75,7.6,p.F_CrtYd)

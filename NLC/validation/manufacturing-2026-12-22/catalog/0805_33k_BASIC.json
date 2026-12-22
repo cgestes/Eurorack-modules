@@ -1,0 +1,461 @@
+{
+  "query": "C17633",
+  "observed_at_utc": "2026-12-22T22:45:33.260695+00:00",
+  "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
+  "response": {
+    "code": 200,
+    "data": {
+      "componentPageInfo": {
+        "total": 3,
+        "list": [
+          {
+            "componentId": 18321,
+            "componentLibraryType": "base",
+            "stockCount": 535134,
+            "componentTypeEn": "Chip Resistor - Surface Mount",
+            "erpComponentName": "\u539a\u819c\u7535\u963b 33k\u03a9 \u00b11% 125mW",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0805w8f3302t5e_C17633.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 999,
+                "productPrice": 0.0028
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": 4999,
+                "productPrice": 0.0021
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": 9999,
+                "productPrice": 0.0018
+              },
+              {
+                "startNumber": 10000,
+                "endNumber": 49999,
+                "productPrice": 0.0016
+              },
+              {
+                "startNumber": 50000,
+                "endNumber": 50199,
+                "productPrice": 0.0014
+              },
+              {
+                "startNumber": 50200,
+                "endNumber": -1,
+                "productPrice": 0.0014
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 5000,
+                "endNumber": 9999,
+                "productPrice": 0.0017
+              },
+              {
+                "startNumber": 50000,
+                "endNumber": 50199,
+                "productPrice": 0.0014
+              },
+              {
+                "startNumber": 50200,
+                "endNumber": -1,
+                "productPrice": 0.0014
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 999,
+                "productPrice": 0.0027
+              },
+              {
+                "startNumber": 10000,
+                "endNumber": 49999,
+                "productPrice": 0.0016
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": 4999,
+                "productPrice": 0.0021
+              }
+            ],
+            "firstSortAccessId": "b97df1fd049743c0a0330513eac35a72",
+            "secondSortAccessId": "a49341812cad4b0bafa2ddd547a82bd4",
+            "canPresaleNumber": 460900,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "18321-0805W8F3302T5E/C17633",
+            "leastPatchNumber": 20,
+            "lossNumber": 10,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": true,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 5000,
+            "shopCostPrice": 0.00578,
+            "preMinPurchaseNum": 4297,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0028,
+            "componentCode": "C17633",
+            "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+            "componentModelEn": "0805W8F3302T5E",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088168884576256-C17633-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+            "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2205311830_UNI-ROYAL-Uniroyal-Elec-0805W8F3302T5E_C17633.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8579706572601556992-C17633.pdf?response-content-disposition=attachment%3B%20filename%3DC17633.pdf%3B%20filename%2A%3DUTF-8%27%27C17633.pdf&x-oss-date=20261222T224533Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi7OMCOPkjJRn1rK8cGzJvTYdNfdkma3csjz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qbtZu2AD557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWkptSvo%2FAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkISCJyfaKWD5sagAEV7VUORBYJ9vo%2FSVv4veRJSLzVv07k%2BnpI%2BmSCQNnln77INuJU%2FYeqWK5Wx31BtalEm6MR3MiueeNvzd4VdHK6Ja8SqggwMljc2F9lAJc3T9%2B6jDedo0TqttNi%2FMB6F3eTPOk9OKE2RnzOX5C7oouq8I3qFzAqKzwkjhyKzAFn%2FCAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jp9CYPaKFapWrJxY6H9xHvhwP%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=bfcfee97766aa35eb87bda2258c793945c19b4783e8b6f93e44f65a790872a49",
+            "dataManualOfficialLink": "",
+            "componentName": "UNI-ROYAL 0805W8F3302T5E",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088167558631424-C17633-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088167558631424-C17633-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088168884576256-C17633-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088170222014464-C17633-%25E5%258F%258D%25E9%259D%25A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088171488694272-C17633-back.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088172826812416-C17633-%25E7%2599%25BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088174005411840-C17633-%25E7%2599%25BD.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088175284948992-C17633-%25E5%258C%2585%25E8%25A3%2585.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088176311603200-C17633-%25E5%258C%2585%25E8%25A3%2585.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "0805",
+            "describe": "-55\u2103~+155\u2103 125mW 150V 33k\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Resistance",
+                "attribute_value_name": "33k\u03a9"
+              },
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "-55\u2103~+155\u2103"
+              },
+              {
+                "attribute_name_en": "Power(Watts)",
+                "attribute_value_name": "125mW"
+              },
+              {
+                "attribute_name_en": "Type",
+                "attribute_value_name": "Thick Film Resistor"
+              },
+              {
+                "attribute_name_en": "Voltage-Supply(Max)",
+                "attribute_value_name": "150V"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "\u00b11%"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "\u00b1100ppm/\u2103"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Chip Resistor - Surface Mount",
+            "secondSortName": "Resistors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": null,
+            "componentCodeHigh": "<span class='lucene_highlight_class'>C17633</span>",
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 22015240,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "New Arrivals",
+            "erpComponentName": "C17633",
+            "componentSource": "shop",
+            "lcscGoodsUrl": null,
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 99,
+                "productPrice": 0.0396
+              },
+              {
+                "startNumber": 100,
+                "endNumber": -1,
+                "productPrice": 0.0204
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 99,
+                "productPrice": 0.0382
+              },
+              {
+                "startNumber": 100,
+                "endNumber": -1,
+                "productPrice": 0.0197
+              }
+            ],
+            "firstSortAccessId": null,
+            "secondSortAccessId": null,
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "UNI_ROYAL_Uniroyal_Elec-C17633/C20622503",
+            "leastPatchNumber": 5,
+            "lossNumber": 4,
+            "isBuyComponent": "0",
+            "noBuyReason": "This product is no longer manufactured.",
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 3000,
+            "shopCostPrice": 0.1,
+            "preMinPurchaseNum": 443,
+            "minPurchaseNum": 443,
+            "initialPrice": 0.0204,
+            "componentCode": "C20622503",
+            "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+            "componentModelEn": "C17633",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": null,
+            "dataManualFileAccessId": "",
+            "dataManualFileAccessIdUrl": null,
+            "dataManualOfficialLink": "",
+            "componentName": "UNI-ROYAL C17633",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "R0805",
+            "describe": "R0805 New Arrivals ROHS",
+            "attributes": null,
+            "rankScore": null,
+            "firstSortName": "New Arrivals",
+            "secondSortName": "Others",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>C17633</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 21309777,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "Optoelectronics Accessories",
+            "erpComponentName": "C17633_STRADA-2X2-DB",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/optoelectronics-accessories_ledil-c17633-strada-2x2-db_C19980463.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 6.015
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 6.015
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 159,
+                "productPrice": 6.015
+              },
+              {
+                "startNumber": 160,
+                "endNumber": 479,
+                "productPrice": 2.4011
+              },
+              {
+                "startNumber": 480,
+                "endNumber": 959,
+                "productPrice": 2.3198
+              },
+              {
+                "startNumber": 960,
+                "endNumber": -1,
+                "productPrice": 2.2807
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 960,
+                "endNumber": -1,
+                "productPrice": 2.197
+              },
+              {
+                "startNumber": 160,
+                "endNumber": 479,
+                "productPrice": 2.313
+              },
+              {
+                "startNumber": 480,
+                "endNumber": 959,
+                "productPrice": 2.2346
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 5.7943
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 5.7943
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 159,
+                "productPrice": 5.7943
+              }
+            ],
+            "firstSortAccessId": "2a1317eec5064bbb856a96033019985f",
+            "secondSortAccessId": "364b2ffeb54c4ca29fc726c363bb4ed2",
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "Ledil-C17633_STRADA_2X2DB/C19980463",
+            "leastPatchNumber": 0,
+            "lossNumber": 0,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 160,
+            "shopCostPrice": 0.0,
+            "preMinPurchaseNum": 2,
+            "minPurchaseNum": 2,
+            "initialPrice": 6.015,
+            "componentCode": "C19980463",
+            "componentBrandEn": "Ledil",
+            "componentModelEn": "C17633_STRADA-2X2-DB",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2401251055_Ledil-C17633-STRADA-2X2-DB_C19980463.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8603679580494712832-C19980463.pdf?response-content-disposition=attachment%3B%20filename%3DC19980463.pdf%3B%20filename%2A%3DUTF-8%27%27C19980463.pdf&x-oss-date=20261222T224533Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi7OMCOPkjJRn1rK8cGzJvTYdNfdkma3csjz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qbtZu2AD557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWkptSvo%2FAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkISCJyfaKWD5sagAEV7VUORBYJ9vo%2FSVv4veRJSLzVv07k%2BnpI%2BmSCQNnln77INuJU%2FYeqWK5Wx31BtalEm6MR3MiueeNvzd4VdHK6Ja8SqggwMljc2F9lAJc3T9%2B6jDedo0TqttNi%2FMB6F3eTPOk9OKE2RnzOX5C7oouq8I3qFzAqKzwkjhyKzAFn%2FCAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jp9CYPaKFapWrJxY6H9xHvhwP%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=079a4d030a322c0fe8d1845015697154d032381cfeec7adcefac2b2dfa69fc07",
+            "dataManualOfficialLink": "",
+            "componentName": "Ledil C17633_STRADA-2X2-DB",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "-",
+            "describe": "- Optoelectronics Accessories ROHS",
+            "attributes": null,
+            "rankScore": null,
+            "firstSortName": "Optoelectronics Accessories",
+            "secondSortName": "Optoelectronics",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>C17633</span>_STRADA-2X2-DB",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          }
+        ],
+        "pageNum": 1,
+        "pageSize": 10,
+        "size": 0,
+        "startRow": 0,
+        "endRow": 0,
+        "pages": 1,
+        "prePage": 0,
+        "nextPage": 0,
+        "isFirstPage": false,
+        "isLastPage": false,
+        "hasPreviousPage": false,
+        "hasNextPage": false,
+        "navigatePages": 0,
+        "navigatepageNums": null,
+        "navigateFirstPage": 0,
+        "navigateLastPage": 0
+      },
+      "sortAndCountVoList": null,
+      "presaleTypeList": [],
+      "brandList": [],
+      "basePart": null,
+      "preferredPart": null,
+      "economicPart": null,
+      "standardPart": null,
+      "dataSheetPart": null,
+      "photo": null,
+      "queryString": "C17633"
+    },
+    "message": null
+  }
+}

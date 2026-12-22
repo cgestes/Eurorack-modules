@@ -1,6 +1,6 @@
 {
   "board_sha256": "58cd7e1d24267c8a73a3f9ff183277b1674691b60053f92d03e50d53b7436bd4",
-  "parts_specification_sha256": "28c61579938df55bffe7976e4cb4f871ec1ad942b4131673431c6237b7206fcb",
+  "parts_specification_sha256": "bf3b93c7fef1ddf5881021161642120168c5ed4d524fd19b785a27dbd9b76ddc",
   "side": "Bottom",
   "smt_placements": 95,
   "manual_placements": 35,
@@ -23,11 +23,11 @@
         "R7",
         "R9"
       ],
-      "mpn": "RC0805FR-07100KL",
-      "lcsc": "C96346",
+      "mpn": "0805W8F1003T5E",
+      "lcsc": "C149504",
       "quantity_per_board": 5,
-      "observed_stock": 3213442,
-      "observed_at_utc": "2026-12-22T16:55:34.079096+00:00",
+      "observed_stock": 3583220,
+      "observed_at_utc": "2026-12-22T22:45:34.747202+00:00",
       "two_boards_plus_five_spares": 15,
       "sufficient_for_sample_allowance": true
     },
@@ -40,11 +40,11 @@
         "C915",
         "C916"
       ],
-      "mpn": "GRM21BR71H104KA01L",
-      "lcsc": "C77082",
+      "mpn": "CC0805KRX7R9BB104",
+      "lcsc": "C49678",
       "quantity_per_board": 6,
-      "observed_stock": 236527,
-      "observed_at_utc": "2026-12-22T16:57:37.470021+00:00",
+      "observed_stock": 12871705,
+      "observed_at_utc": "2026-12-22T22:45:38.620438+00:00",
       "two_boards_plus_five_spares": 17,
       "sufficient_for_sample_allowance": true
     },
@@ -54,11 +54,11 @@
         "R2",
         "R6"
       ],
-      "mpn": "RC0805FR-0710KL",
-      "lcsc": "C84376",
+      "mpn": "0805W8F1002T5E",
+      "lcsc": "C17414",
       "quantity_per_board": 3,
-      "observed_stock": 1691707,
-      "observed_at_utc": "2026-12-22T16:55:34.264608+00:00",
+      "observed_stock": 36202542,
+      "observed_at_utc": "2026-12-22T22:45:30.787863+00:00",
       "two_boards_plus_five_spares": 11,
       "sufficient_for_sample_allowance": true
     },
@@ -67,11 +67,11 @@
         "C901",
         "C902"
       ],
-      "mpn": "GRM21BR61E106KA73L",
-      "lcsc": "C84416",
+      "mpn": "GRM21BR61H106KE43L",
+      "lcsc": "C440198",
       "quantity_per_board": 2,
-      "observed_stock": 195770,
-      "observed_at_utc": "2026-12-22T16:57:39.890413+00:00",
+      "observed_stock": 1489574,
+      "observed_at_utc": "2026-12-22T22:45:41.654683+00:00",
       "two_boards_plus_five_spares": 9,
       "sufficient_for_sample_allowance": true
     },
@@ -80,11 +80,11 @@
         "R21",
         "R22"
       ],
-      "mpn": "RC0805FR-07220RL",
-      "lcsc": "C114519",
+      "mpn": "0805W8F2200T5E",
+      "lcsc": "C17557",
       "quantity_per_board": 2,
-      "observed_stock": 232753,
-      "observed_at_utc": "2026-12-22T16:55:35.318868+00:00",
+      "observed_stock": 821695,
+      "observed_at_utc": "2026-12-22T22:45:26.902323+00:00",
       "two_boards_plus_five_spares": 9,
       "sufficient_for_sample_allowance": true
     },
@@ -165,11 +165,11 @@
         "R149",
         "R150"
       ],
-      "mpn": "RC0805FR-072K2L",
-      "lcsc": "C114561",
+      "mpn": "0805W8F2201T5E",
+      "lcsc": "C17520",
       "quantity_per_board": 48,
-      "observed_stock": 1438722,
-      "observed_at_utc": "2026-12-22T16:56:58.743810+00:00",
+      "observed_stock": 2195460,
+      "observed_at_utc": "2026-12-22T22:45:28.896299+00:00",
       "two_boards_plus_five_spares": 101,
       "sufficient_for_sample_allowance": true
     },
@@ -255,11 +255,11 @@
         "D901",
         "D902"
       ],
-      "mpn": "SS14-E3/61T",
-      "lcsc": "C47460",
+      "mpn": "SS14",
+      "lcsc": "C2480",
       "quantity_per_board": 2,
-      "observed_stock": 39551,
-      "observed_at_utc": "2026-12-22T17:03:25.946250+00:00",
+      "observed_stock": 2696154,
+      "observed_at_utc": "2026-12-22T22:45:44.901126+00:00",
       "two_boards_plus_five_spares": 9,
       "sufficient_for_sample_allowance": true
     },
@@ -297,10 +297,10 @@
   "status": "SOURCING HOLD",
   "files": {
     "hardware.csv": "7c7f48a38149e82ca741ee22b7ed699d480e1c8b9d85247036c6bf25b56f8765",
-    "placement-audit.json": "af4e0475f40031b96875e53f61cc25b54c8c8fe84fd0ef94ab604e6b7995a4f1",
+    "placement-audit.json": "ded7424af62f93730eee10e71f1436fffe1b96ae12435eaaacf9ebfd0b78c1b7",
     "manual-assembly.csv": "cae9db5c78d8dfbcb705e4230c0065b1005d1d6d5fa64a26a96086eaeb277eec",
     "README.md": "d2201391741da51e20f56580ef20cd310c0b5307f027866fcc420c8b6124bccd",
     "beat-freqs-CPL.csv": "f1cd98d7990bc1b7bf3505f62d2fc25658819524476f1430eb55db11c4b363b2",
-    "beat-freqs-BOM.csv": "05dc50e10430ecf51b25b4ba8f232e029606710d932f646736466d1f210b8f4a"
+    "beat-freqs-BOM.csv": "771b006df58d2f6911089e9afc59c58b0a5c531074da864ef691fd50765eb251"
   }
 }

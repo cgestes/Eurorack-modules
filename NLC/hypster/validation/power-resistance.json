@@ -1,42 +1,42 @@
 {
-  "board_sha256": "4359ecaa381c10381d163e3ec02a36d02dec53fe71eba897f2684666190f60a2",
+  "board_sha256": "fd00dc282ea4ee0347abaab489754a3a9b9363c4601397f675bc626819479e67",
   "method": "Estimate nominal trace-only resistance, not a loaded power-integrity model.\n\nReads power_layout.py geometry exports. Uses 35 um copper, 1.724e-5 ohm-mm\nresistivity, zero pad/via resistance and shortest resistive copper paths.\nPad contacts use bounding boxes; copper junctions are approximated as ideal.\nDoes not include shared load currents, temperature, diode or regulator drop,\nconnector/contact impedance, return-plane impedance or high-frequency effects.",
   "rails": {
     "+12V": {
       "source": "D901.1",
       "trace_length_mm_by_width": {
         "0.3": 20.569,
-        "0.5": 187.737
+        "0.5": 187.774
       },
       "ic_supply_trace_resistance_ohms": {
-        "U2.4": 0.07836,
-        "U6.11": 0.053468,
-        "U7.11": 0.044408,
-        "U8.11": 0.090833,
-        "U5.4": 0.115262,
-        "U4.4": 0.096754,
-        "U1.4": 0.05182,
+        "U2.4": 0.078388,
+        "U6.11": 0.053497,
+        "U7.11": 0.044437,
+        "U8.11": 0.090862,
+        "U5.4": 0.115291,
+        "U4.4": 0.096783,
+        "U1.4": 0.051856,
         "U3.4": 0.036866
       },
-      "maximum_to_ic_ohms": 0.115262
+      "maximum_to_ic_ohms": 0.115291
     },
     "-12V": {
       "source": "D902.2",
       "trace_length_mm_by_width": {
         "0.3": 20.873,
-        "0.5": 207.968
+        "0.5": 208.038
       },
       "ic_supply_trace_resistance_ohms": {
-        "U2.11": 0.082101,
-        "U6.6": 0.066166,
+        "U2.11": 0.082351,
+        "U6.6": 0.066416,
         "U7.6": 0.053773,
-        "U8.6": 0.106425,
-        "U5.11": 0.11867,
-        "U4.11": 0.129936,
-        "U1.11": 0.089371,
-        "U3.11": 0.102453
+        "U8.6": 0.106675,
+        "U5.11": 0.118921,
+        "U4.11": 0.130187,
+        "U1.11": 0.089622,
+        "U3.11": 0.102703
       },
-      "maximum_to_ic_ohms": 0.129936
+      "maximum_to_ic_ohms": 0.130187
     }
   },
   "hardware_verified": false

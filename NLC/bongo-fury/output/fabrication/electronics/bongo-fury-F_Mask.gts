@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,10.0.5*%
-%TF.CreationDate,2026-12-22T18:16:32+01:00*%
+%TF.CreationDate,2026-12-22T23:57:36+01:00*%
 %TF.ProjectId,bongo-fury,626f6e67-6f2d-4667-9572-792e6b696361,A0 prototype*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Soldermask,Top*%
 %TF.FilePolarity,Negative*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.5) date 2026-12-22 18:16:32*
+G04 Created by KiCad (PCBNEW 10.0.5) date 2026-12-22 23:57:36*
 %MOMM*%
 %LPD*%
 G01*
@@ -31,7 +31,7 @@ G04 Aperture macros list*
 G04 Aperture macros list end*
 %ADD10C,3.000000*%
 %ADD11O,2.600000X1.700000*%
-%ADD12O,2.500000X1.800000*%
+%ADD12O,2.600000X1.800000*%
 %ADD13C,1.800000*%
 %ADD14R,1.800000X1.800000*%
 %ADD15RoundRect,0.250000X0.600000X-0.600000X0.600000X0.600000X-0.600000X0.600000X-0.600000X-0.600000X0*%

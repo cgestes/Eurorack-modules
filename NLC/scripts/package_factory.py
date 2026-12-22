@@ -49,8 +49,8 @@ For each module:
    Keep NSL-32 vactrols out of reflow and board cleaning. Leave DNPs empty.
 
 Beat Freqs assembly is on sourcing hold: CD40193BPWR / C2653017 was out of
-stock. Bongo's selected 10n C0G part had only 13 available. Catalogue observations
-are dated 2026-12-22, not reservations. Check actual order quantities/spares.
+stock. Catalogue observations are dated 2026-12-22, not reservations. Check
+actual order quantities/spares and JLCPCB Basic/Extended feeder selections.
 
 All ten are unbuilt engineering prototypes. CAD checks passed; physical fit,
 power-up, current, timing/audio, thermals and repeatability remain unqualified.

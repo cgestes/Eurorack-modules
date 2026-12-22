@@ -27,9 +27,9 @@ def note(p,slug=''):
         return '1%, 0805, >=0.125 W.'
     if k=='C' and v=='470n':return 'Nonpolar 470n X7R MLCC, >=25 V; starting slew capacitor value. NLC suggests 100n if the selected vactrol makes slew excessive. Check effective capacitance under bias.'
     if k=='C':
-        if v.startswith('10u'):return 'Murata GRM21BR61E106KA73L only for A0: nonpolar 10uF 25 V X5R 0805. Effective capacitance, leakage and timing must be measured, especially Sloth; no automatic equivalent substitutions.'
-        if v.startswith('1u'):return 'Murata GRM219R71E105KA88D: nonpolar 1uF 25 V X7R 0805.'
-        if v=='10n':return 'Locked 10nF 25 V C0G, 0805; Bongo trigger-edge coupling capacitors.'
+        if v.startswith('10u'):return 'Murata GRM21BR61H106KE43L (JLCPCB Basic): nonpolar 10uF 50 V X5R 0805. Effective capacitance, leakage and timing must be measured, especially Sloth; no automatic equivalent substitutions.'
+        if v.startswith('1u'):return 'Samsung CL21B105KBFNNNE (JLCPCB Basic): nonpolar 1uF 50 V X7R 0805.'
+        if v=='10n':return 'Locked YAGEO CC0805JKNPO9BN103: 10nF 50 V NP0/C0G, 0805; Bongo trigger-edge coupling capacitors.'
         if 'C0G' in v:return 'C0G/NP0, >=25 V (50 V typical), 0805.'
         return 'Nonpolar MLCC, >=25 V X7R, 0805.'
     if k=='JACK':
@@ -52,7 +52,7 @@ def note(p,slug=''):
     if k=='BJT':return v+(' (PNP)' if v=='BC857' else ' (NPN)')+', SOT-23: 1 B, 2 E, 3 C.'
     if k=='JFET':return 'MMBFJ309LT1G SOT-23: 1 D, 2 S, 3 G; do not substitute a different pinout.'
     if k=='POWER':return 'Unshrouded 2x5 / 2.54 mm header, rear mount. Cable red stripe at pins 1/2: -12V; verify orientation. Boxed IDC headers do not fit this footprint.' if 'UNSHROUDED' in v else 'Keyed IDC 2x5 / 2.54 mm. Cable red stripe at pin 1: -12V.'
-    if k=='SCHOTTKY':return 'MBR0540 40 V / 0.5 A, SOD-123, series reverse-polarity protection; pad 1 cathode.' if v=='MBR0540' else 'SS14 40 V / 1 A, SMA / DO-214AC, series reverse-polarity protection.'
+    if k=='SCHOTTKY':return 'B5819W SL (JLCPCB Basic) 40 V / 1 A, SOD-123, drop-in for 0.5 A MBR0540; series reverse-polarity protection, pad 1 cathode.' if v=='MBR0540' else 'SS14 40 V / 1 A, SMA / DO-214AC, series reverse-polarity protection.'
     if k=='REG':return 'L78L05 SO-8 pinout; not a 7805 TO-220 or a 78L05 SOT-89.'
     if k=='TP':return 'Bare copper test pad; no component to buy.'
     if k in ('TL072','TL074'):return 'Genuine JFET-input device; locked manufacturer/MPN and package in BOM. Do not substitute TL07xH or a generic compatible op-amp. Pin 1 matters.'

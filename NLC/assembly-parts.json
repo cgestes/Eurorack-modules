@@ -14,7 +14,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/BC847B_215.json",
       "catalog_receipt_sha256": "3f855f18f5bad79cab7814c723171e2cbc43543bbb7aeb7805d6778f9d69a79a",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/bipolar-bjt_nexperia-bc847b-215_C57668.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/bipolar-bjt_nexperia-bc847b-215_C57668.html",
+      "library_type": "expand"
     },
     "BJT|BC857": {
       "manufacturer": "Nexperia",
@@ -27,7 +28,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/BC857B_215.json",
       "catalog_receipt_sha256": "b1ba63a22212542555f6e6aedf6f51c9b192d52a63368f3cbb61ebf5d00c5981",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/bipolar-bjt_nexperia-bc857b-215_C59205.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/bipolar-bjt_nexperia-bc857b-215_C59205.html",
+      "library_type": "expand"
     },
     "CMOS|CD40106B": {
       "manufacturer": "Texas Instruments",
@@ -42,46 +44,51 @@
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
       "purchase_url": "https://www.lcsc.com/product-detail/C28847.html",
       "manufacturer_equivalence_source": "https://www.ti.com/product/CD40106B/part-details/CD40106BM",
-      "selection_note": "TI identifies BM and BM96 as identical SOIC-14 devices with different carrier packaging. C28847 is stocked; no pinout, circuit or footprint change."
+      "selection_note": "TI identifies BM and BM96 as identical SOIC-14 devices with different carrier packaging. C28847 is stocked; no pinout, circuit or footprint change.",
+      "library_type": "expand"
     },
     "C|100n": {
-      "manufacturer": "Murata Electronics",
-      "mpn": "GRM21BR71H104KA01L",
-      "lcsc": "C77082",
+      "manufacturer": "YAGEO",
+      "mpn": "CC0805KRX7R9BB104",
+      "lcsc": "C49678",
       "package": "0805",
+      "library_type": "base",
       "specification": "100nF 50V X7R \u00b110% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
-      "observed_stock": 236527,
-      "observed_at_utc": "2026-12-22T16:57:37.470021+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/GRM21BR71H104KA01L.json",
-      "catalog_receipt_sha256": "0af3450219003e3b955fdb19ee938634221ff2cbed973564d801d3778cdbcfcc",
+      "observed_stock": 12871705,
+      "observed_at_utc": "2026-12-22T22:45:38.620438+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_100n_X7R_BASIC.json",
+      "catalog_receipt_sha256": "496ae130f5b8ef6234041fe84adcc1daef195b4656d5a208a742597a4b56583d",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_murata-electronics-grm21br71h104ka01l_C77082.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_yageo-cc0805krx7r9bb104_C49678.html"
     },
     "C|10n": {
-      "manufacturer": "KEMET",
-      "mpn": "C0805C103J3GACAUTO",
-      "lcsc": "C3869180",
+      "manufacturer": "YAGEO",
+      "mpn": "CC0805JKNPO9BN103",
+      "lcsc": "C527201",
       "package": "0805",
-      "specification": "10nF 25V C0G \u00b15% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
-      "observed_stock": 13,
-      "observed_at_utc": "2026-12-22T17:05:32.304452+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/C0805C103J3GACAUTO.json",
-      "catalog_receipt_sha256": "a5fb493acc93a1bb8c18967afa92fe55309389ad4eabdf19e939022ecffd6f76",
+      "library_type": "expand",
+      "specification": "10nF 50V NP0 \u00b15% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "observed_stock": 12387,
+      "observed_at_utc": "2026-12-22T22:45:43.137120+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_10n_50V_NPO_YAGEO.json",
+      "catalog_receipt_sha256": "adeb6b7c380821c7853234e2b052ac956dea79565f3afe2215124a5d11086e0f",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_kemet-c0805c103j3gacauto_C3869180.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_yageo-cc0805jknpo9bn103_C527201.html"
     },
     "C|10u 25V": {
       "manufacturer": "Murata Electronics",
-      "mpn": "GRM21BR61E106KA73L",
-      "lcsc": "C84416",
+      "mpn": "GRM21BR61H106KE43L",
+      "lcsc": "C440198",
       "package": "0805",
-      "specification": "10uF 25V X5R \u00b110% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
-      "observed_stock": 195770,
-      "observed_at_utc": "2026-12-22T16:57:39.890413+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/GRM21BR61E106KA73L.json",
-      "catalog_receipt_sha256": "ce0e854376c5f20461dcf45668ec5d6b61ea0abf167ccbe565631c7bda4167a1",
+      "library_type": "base",
+      "specification": "10uF 50V X5R \u00b110% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "observed_stock": 1489574,
+      "observed_at_utc": "2026-12-22T22:45:41.654683+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_10u_50V_MURATA_BASIC.json",
+      "catalog_receipt_sha256": "633414d6c9d015de6a97d82ae7fd51fe8f402e54dbbf3562f21cc7d0f527061f",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_murata-electronics-grm21br61e106ka73l_C84416.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_murata-electronics-grm21br61h106ke43l_C440198.html",
+      "selection_note": "Murata GRM21BR61H106KE43L (10uF 50V X5R 0805, JLCPCB Basic): same Murata GRM21BR6 family as 25V GRM21BR61E106KA73L with higher 50V rating."
     },
     "C|1n C0G": {
       "manufacturer": "KEMET",
@@ -94,20 +101,22 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/C0805C102J5GACTU.json",
       "catalog_receipt_sha256": "20200dd5531d4628b7ffd003507d7e66bba183766028f7aa4a826fdfeacd6a3e",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_kemet-c0805c102j5gactu_C2167084.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_kemet-c0805c102j5gactu_C2167084.html",
+      "library_type": "expand"
     },
     "C|1u 25V": {
-      "manufacturer": "Murata Electronics",
-      "mpn": "GRM219R71E105KA88D",
-      "lcsc": "C86035",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL21B105KBFNNNE",
+      "lcsc": "C28323",
       "package": "0805",
-      "specification": "1uF 25V X7R \u00b110% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
-      "observed_stock": 6400,
-      "observed_at_utc": "2026-12-22T16:57:42.212911+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/GRM219R71E105KA88D.json",
-      "catalog_receipt_sha256": "08056bf2a18afd784088b068943c8ba23ba03aaf3e01a30709c8a223a01eb6b7",
+      "library_type": "base",
+      "specification": "1uF 50V X7R \u00b110% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "observed_stock": 4892373,
+      "observed_at_utc": "2026-12-22T22:45:41.053457+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_1u_50V_X7R_BASIC.json",
+      "catalog_receipt_sha256": "4147997f49be44c39c1f41ac98b80b29a320af62b97ae968fd7e1d47995f5e4c",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_murata-electronics-grm219r71e105ka88d_C86035.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_samsung-electro-mechanics-cl21b105kbfnnne_C28323.html"
     },
     "C|220p C0G": {
       "manufacturer": "YAGEO",
@@ -120,7 +129,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/CC0805JRNPO9BN221.json",
       "catalog_receipt_sha256": "462da426d6a49dfa05fe9523a44a6aaff36424e6498544f7358736408730aaf0",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_yageo-cc0805jrnpo9bn221_C107112.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_yageo-cc0805jrnpo9bn221_C107112.html",
+      "library_type": "expand"
     },
     "C|22n C0G": {
       "manufacturer": "Murata Electronics",
@@ -133,59 +143,64 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/GRM21B5C1H223JA01L.json",
       "catalog_receipt_sha256": "0e4571d088db54ef5b67024abfe30652ec496a16272fedafca2653d0aef59967",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_murata-electronics-grm21b5c1h223ja01l_C77069.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_murata-electronics-grm21b5c1h223ja01l_C77069.html",
+      "library_type": "expand"
     },
     "C|22p C0G": {
-      "manufacturer": "KEMET",
-      "mpn": "C0805C220J5GACTU",
-      "lcsc": "C22401914",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL21C220JBANNNC",
+      "lcsc": "C1804",
       "package": "0805",
+      "library_type": "base",
       "specification": "22pF 50V C0G \u00b15% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
-      "observed_stock": 7813,
-      "observed_at_utc": "2026-12-22T16:57:46.760795+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/C0805C220J5GACTU.json",
-      "catalog_receipt_sha256": "a7efa7d945bf1add37805856449db8b2f6448b3991c787f5cb82c3b7d45fdaaa",
+      "observed_stock": 538624,
+      "observed_at_utc": "2026-12-22T22:45:42.804273+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_22p_C0G_BASIC.json",
+      "catalog_receipt_sha256": "a6443c3c9191e8cd5fc83ae8b73dca6b556bec78c1edbffe780de65cd6332300",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/C22401914.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_samsung-electro-mechanics-cl21c220jbannnc_C1804.html"
     },
     "C|470n": {
-      "manufacturer": "YAGEO",
-      "mpn": "CC0805KKX7R9BB474",
-      "lcsc": "C106843",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL21B474KBFNNNE",
+      "lcsc": "C13967",
       "package": "0805",
+      "library_type": "base",
       "specification": "470nF 50V X7R \u00b110% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
-      "observed_stock": 910600,
-      "observed_at_utc": "2026-12-22T17:03:46.662632+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_470nF_X7R.json",
-      "catalog_receipt_sha256": "34e63054b042a98ede23692426e11200659dd650b4df69ffef3df3701a322855",
+      "observed_stock": 537132,
+      "observed_at_utc": "2026-12-22T22:45:39.157523+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_470n_X7R_BASIC.json",
+      "catalog_receipt_sha256": "d5fe38f1990f17a20950d8a7044ae7963086385ef4d0cea9726b7720f9c9083f",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_yageo-cc0805kkx7r9bb474_C106843.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_samsung-electro-mechanics-cl21b474kbfnnne_C13967.html"
     },
     "C|47p C0G": {
-      "manufacturer": "KEMET",
-      "mpn": "C0805C470J5GACTU",
-      "lcsc": "C452755",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL21C470JBANNNC",
+      "lcsc": "C14857",
       "package": "0805",
+      "library_type": "base",
       "specification": "47pF 50V C0G \u00b15% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
-      "observed_stock": 1984,
-      "observed_at_utc": "2026-12-22T17:01:25.233059+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/C0805C470J5GACTU.json",
-      "catalog_receipt_sha256": "3a6f4ff5591bfd0aafab997cc412668b27d32b6d1dde236e0e1a341e77a95bcc",
+      "observed_stock": 176836,
+      "observed_at_utc": "2026-12-22T22:45:42.117097+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_47p_C0G_BASIC.json",
+      "catalog_receipt_sha256": "9f90c135314dba65d995830d6511ae7cf1c8b2f9755c6a38ce9b6c8a1841a135",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/C452755.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_samsung-electro-mechanics-cl21c470jbannnc_C14857.html"
     },
     "D|1N4148W": {
-      "manufacturer": "Diodes Incorporated",
-      "mpn": "1N4148W-7-F",
-      "lcsc": "C83528",
+      "manufacturer": "ST(Semtech)",
+      "mpn": "1N4148W",
+      "lcsc": "C81598",
       "package": "SOD-123",
-      "specification": "-65\u2103~+150\u2103@(Tj) 1.25V@150mA 100V 1uA@75V 300mA 4ns Standalone SOD-123 Switching Diodes ROHS",
-      "observed_stock": 574947,
-      "observed_at_utc": "2026-12-22T17:02:10.939532+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/1N4148W_7_F.json",
-      "catalog_receipt_sha256": "00efd5d2a62272aed4d79222216eb8aa8cd5c4bf3951a39cb382a99663a9e9d8",
+      "library_type": "base",
+      "specification": "150mA 1A 1V@50mA 1uA@75V 400mW 4ns 75V Independent SOD-123 Switching Diodes ROHS",
+      "observed_stock": 2878975,
+      "observed_at_utc": "2026-12-22T22:45:44.284131+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/1N4148W_BASIC.json",
+      "catalog_receipt_sha256": "08b41f475a2a22ad4eecb615a95ea366aba48a035e01abc99fa457d984a96b4b",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/switching-diodes_diodes-incorporated-1n4148w-7-f_C83528.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/switching-diodes_st-semtech-1n4148w_C81598.html"
     },
     "D|LL4148": {
       "manufacturer": "Vishay Intertech",
@@ -198,7 +213,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/LL4148.json",
       "catalog_receipt_sha256": "f403dfcd0bdd8b4fafa12d25dd091ac82035c743f8b792ee8537087e0aad0de0",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/switching-diodes_vishay-intertech-ll4148-gs08_C68883.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/switching-diodes_vishay-intertech-ll4148-gs08_C68883.html",
+      "library_type": "expand"
     },
     "JFET|MMBFJ309LT1G": {
       "manufacturer": "onsemi",
@@ -211,7 +227,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/MMBFJ309LT1G.json",
       "catalog_receipt_sha256": "d3577654608340734635593da65c493a8c25ddb04ea6485be424875fb50178ad",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/jfets_onsemi-mmbfj309lt1g_C58012.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/jfets_onsemi-mmbfj309lt1g_C58012.html",
+      "library_type": "expand"
     },
     "LM13700|LM13700": {
       "manufacturer": "Texas Instruments",
@@ -224,7 +241,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/LM13700MX_NOPB.json",
       "catalog_receipt_sha256": "80293788225ec8f08c3983faee2a471be7620c6c08b8e08a3ed79109a205359b",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://lcsc.com/product-detail/General-Purpose-Amplifiers_Texas-Instruments-TI-LM13700MX-NOPB_C174050.html"
+      "purchase_url": "https://lcsc.com/product-detail/General-Purpose-Amplifiers_Texas-Instruments-TI-LM13700MX-NOPB_C174050.html",
+      "library_type": "expand"
     },
     "LOGIC|CD4013BM96": {
       "manufacturer": "Texas Instruments",
@@ -237,7 +255,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/CD4013BM96.json",
       "catalog_receipt_sha256": "4adde79276bd41b9bf19decd3fe42ddfac28253e55091f3fe8484dd592944714",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/flip-flops_texas-instruments-cd4013bm96_C13527.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/flip-flops_texas-instruments-cd4013bm96_C13527.html",
+      "library_type": "expand"
     },
     "LOGIC|CD40193BPWR": {
       "manufacturer": "Texas Instruments",
@@ -250,7 +269,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/CD40193BPW.json",
       "catalog_receipt_sha256": "a80f21c86e8eab50b0a20b37c5e5c72ac87e8bca33bf28a5323a93ba76872aa5",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/counters-dividers_texas-instruments-cd40193bpwr_C2653017.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/counters-dividers_texas-instruments-cd40193bpwr_C2653017.html",
+      "library_type": "expand"
     },
     "LOGIC|CD4024BM96": {
       "manufacturer": "Texas Instruments",
@@ -263,7 +283,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/CD4024BM96.json",
       "catalog_receipt_sha256": "a9a407a701d5c9463be81c0b55e58711a61d6eb47e148c1d79b1bcd484e8d7c6",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/counters-dividers_texas-instruments-cd4024bm96_C157535.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/counters-dividers_texas-instruments-cd4024bm96_C157535.html",
+      "library_type": "expand"
     },
     "LOGIC|CD4029BM96": {
       "manufacturer": "Texas Instruments",
@@ -276,7 +297,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/CD4029BM96.json",
       "catalog_receipt_sha256": "32061c63988c53dda9c3c0357f14e15811540f094ddb01cb7647a21cc3ad1355",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/counters-dividers_texas-instruments-cd4029bm96_C2675479.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/counters-dividers_texas-instruments-cd4029bm96_C2675479.html",
+      "library_type": "expand"
     },
     "LOGIC|CD4052BM96": {
       "manufacturer": "Texas Instruments",
@@ -289,7 +311,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/CD4052BM96.json",
       "catalog_receipt_sha256": "96a304c3f08538efd19821596bd12d366e84acb7cee9ed4ab54665922f61226b",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/analog-switches-multiplexers_texas-instruments-cd4052bm96_C6521.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/analog-switches-multiplexers_texas-instruments-cd4052bm96_C6521.html",
+      "library_type": "expand"
     },
     "LOGIC|CD4070BM96": {
       "manufacturer": "Texas Instruments",
@@ -302,7 +325,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/CD4070BM96.json",
       "catalog_receipt_sha256": "28d3229ef5951791522b8407993846b025e6ae219c27ae5bef580c7f8ba86c57",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/logic-gates_texas-instruments-cd4070bm96_C28329.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/logic-gates_texas-instruments-cd4070bm96_C28329.html",
+      "library_type": "expand"
     },
     "LOGIC|CD4070BPWR": {
       "manufacturer": "Texas Instruments",
@@ -315,7 +339,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/CD4070BPWR.json",
       "catalog_receipt_sha256": "33288f381e032aa714144dadcea066c3e77431c9768f061e5fc0bdca4b15e9e0",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/logic-gates_texas-instruments-cd4070bpwr_C2865674.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/logic-gates_texas-instruments-cd4070bpwr_C2865674.html",
+      "library_type": "expand"
     },
     "LOGIC|CD4081BM96": {
       "manufacturer": "Texas Instruments",
@@ -328,7 +353,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/CD4081BM96.json",
       "catalog_receipt_sha256": "c684160221b78dbc15ee015d712da4d38283b9b1378970afd8c8b3445409ec0f",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/logic-gates_texas-instruments-cd4081bm96_C40551.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/logic-gates_texas-instruments-cd4081bm96_C40551.html",
+      "library_type": "expand"
     },
     "LOGIC|CD4555BM96": {
       "manufacturer": "Texas Instruments",
@@ -341,7 +367,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/CD4555BM96.json",
       "catalog_receipt_sha256": "6ffe852bcc36ba62464e26225a96892e3deedc6c46712e8a14463f52ab00ecd4",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/signal-switches-multiplexers-decoders_texas-instruments-cd4555bm96_C2674736.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/signal-switches-multiplexers-decoders_texas-instruments-cd4555bm96_C2674736.html",
+      "library_type": "expand"
     },
     "REG|L78L05_SO8": {
       "manufacturer": "STMicroelectronics",
@@ -354,7 +381,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/L78L05ACD13TR.json",
       "catalog_receipt_sha256": "8c9c865df0cc3f77be47736a7043a353d72efa2f9b0cc282e0c8d4707c9c493e",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/voltage-regulators-linear-low-drop-out-ldo-regulators_stmicroelectronics-l78l05acd13tr_C7543.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/voltage-regulators-linear-low-drop-out-ldo-regulators_stmicroelectronics-l78l05acd13tr_C7543.html",
+      "library_type": "expand"
     },
     "R|100M": {
       "manufacturer": "YAGEO",
@@ -367,20 +395,22 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_100M.json",
       "catalog_receipt_sha256": "ec38f09b62f5d23cc1112620fc662604f50bd98b0b51f61ddc37d743cbe6db87",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805jr-07100ml_C137480.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805jr-07100ml_C137480.html",
+      "library_type": "expand"
     },
     "R|100k": {
-      "manufacturer": "YAGEO",
-      "mpn": "RC0805FR-07100KL",
-      "lcsc": "C96346",
+      "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+      "mpn": "0805W8F1003T5E",
+      "lcsc": "C149504",
       "package": "0805",
+      "library_type": "base",
       "specification": "-55\u2103~+155\u2103 100k\u03a9 125mW 150V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
-      "observed_stock": 3213442,
-      "observed_at_utc": "2026-12-22T16:55:34.079096+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_07100KL.json",
-      "catalog_receipt_sha256": "bb20fa248c66e2cbbf444ce63dc60169b55e94c57555599e6bb09a45e83aea70",
+      "observed_stock": 3583220,
+      "observed_at_utc": "2026-12-22T22:45:34.747202+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_100k_BASIC.json",
+      "catalog_receipt_sha256": "6e83f533e326d5d94f1dbe37b4b9dde8e87adc3a426413ffe63f2adbc6f76054",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-07100kl_C96346.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0805w8f1003t5e_C149504.html"
     },
     "R|10M": {
       "manufacturer": "YAGEO",
@@ -393,20 +423,22 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_0710ML.json",
       "catalog_receipt_sha256": "6156490fd50bcc0853ef682377c98c800ce09145e4051ef8234c2bc47fd4cafb",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-0710ml_C114525.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-0710ml_C114525.html",
+      "library_type": "expand"
     },
     "R|10k": {
-      "manufacturer": "YAGEO",
-      "mpn": "RC0805FR-0710KL",
-      "lcsc": "C84376",
+      "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+      "mpn": "0805W8F1002T5E",
+      "lcsc": "C17414",
       "package": "0805",
+      "library_type": "base",
       "specification": "-55\u2103~+155\u2103 10k\u03a9 125mW 150V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
-      "observed_stock": 1691707,
-      "observed_at_utc": "2026-12-22T16:55:34.264608+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_0710KL.json",
-      "catalog_receipt_sha256": "a9ea1ff9c91ba21e7e194de2c9c3056edb1b6e6b59d4ba2ee27fc98ffd9b29e5",
+      "observed_stock": 36202542,
+      "observed_at_utc": "2026-12-22T22:45:30.787863+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_10k_BASIC.json",
+      "catalog_receipt_sha256": "599d16701557cfcedec0418c3d112c28c9a14f1fac4bb087def81b8edea9e06f",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-0710kl_C84376.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0805w8f1002t5e_C17414.html"
     },
     "R|120k": {
       "manufacturer": "YAGEO",
@@ -419,46 +451,50 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_07120KL.json",
       "catalog_receipt_sha256": "e32021e8dacaa9e716d89b21ee41896cd9de51db5f160823ea1d763166242eb3",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-07120kl_C114524.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-07120kl_C114524.html",
+      "library_type": "expand"
     },
     "R|12k": {
-      "manufacturer": "YAGEO",
-      "mpn": "RC0805FR-0712KL",
-      "lcsc": "C114556",
+      "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+      "mpn": "0805W8F1202T5E",
+      "lcsc": "C17444",
       "package": "0805",
+      "library_type": "base",
       "specification": "-55\u2103~+155\u2103 125mW 12k\u03a9 150V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
-      "observed_stock": 175275,
-      "observed_at_utc": "2026-12-22T16:55:34.331782+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_0712KL.json",
-      "catalog_receipt_sha256": "d040d0c4787f3088a7e284bf291f4cb062a07b5a1c5ae1c4979cf90246b98b2d",
+      "observed_stock": 548115,
+      "observed_at_utc": "2026-12-22T22:45:31.270341+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_12k_BASIC.json",
+      "catalog_receipt_sha256": "7f124a46499723dfbd3c470e96291d42bd6b0163260a59d0af892c71a0affcc3",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-0712kl_C114556.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0805w8f1202t5e_C17444.html"
     },
     "R|150k": {
-      "manufacturer": "YAGEO",
-      "mpn": "RC0805FR-07150KL",
-      "lcsc": "C114558",
+      "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+      "mpn": "0805W8F1503T5E",
+      "lcsc": "C17470",
       "package": "0805",
+      "library_type": "base",
       "specification": "-55\u2103~+155\u2103 125mW 150V 150k\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
-      "observed_stock": 416927,
-      "observed_at_utc": "2026-12-22T16:55:34.377644+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_07150KL.json",
-      "catalog_receipt_sha256": "284254cc5f5c210fc8354423cff9630ab80deeec3cda258e8e870ffb381e5ef1",
+      "observed_stock": 583512,
+      "observed_at_utc": "2026-12-22T22:45:35.322453+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_150k_BASIC.json",
+      "catalog_receipt_sha256": "ddba4e9fbf6615859a5fc7444c05e28a9aeeee86211e21d67beb00aeb7f52938",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-07150kl_C114558.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0805w8f1503t5e_C17470.html"
     },
     "R|15k": {
-      "manufacturer": "YAGEO",
-      "mpn": "RC0805FR-0715KL",
-      "lcsc": "C114559",
+      "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+      "mpn": "0805W8F1502T5E",
+      "lcsc": "C17475",
       "package": "0805",
+      "library_type": "base",
       "specification": "-55\u2103~+155\u2103 125mW 150V 15k\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
-      "observed_stock": 24571,
-      "observed_at_utc": "2026-12-22T16:55:34.439984+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_0715KL.json",
-      "catalog_receipt_sha256": "846d64d9505b53e3415ab9709ce294f1241dd2fd1d116f10a23e0be80a29a272",
+      "observed_stock": 752558,
+      "observed_at_utc": "2026-12-22T22:45:31.930235+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_15k_BASIC.json",
+      "catalog_receipt_sha256": "fd8283d1adb5bf65c7db97d03e5e8f6e72f32fd0e495c9968843dd3d3cb7503e",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-0715kl_C114559.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0805w8f1502t5e_C17475.html"
     },
     "R|180k": {
       "manufacturer": "YAGEO",
@@ -471,7 +507,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_07180KL.json",
       "catalog_receipt_sha256": "8f6a1d189aec1d8752fbca0f43fd65ca7763c984542cf542eb0ba1c6694c2088",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-07180kl_C137586.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-07180kl_C137586.html",
+      "library_type": "expand"
     },
     "R|18k": {
       "manufacturer": "YAGEO",
@@ -484,33 +521,36 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_0718KL.json",
       "catalog_receipt_sha256": "50a9010353048662e3a4e28173535e4a235ae8c6c8705a335e3ea151a14f8ea4",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-0718kl_C114522.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-0718kl_C114522.html",
+      "library_type": "expand"
     },
     "R|1M": {
-      "manufacturer": "YAGEO",
-      "mpn": "RC0805FR-071ML",
-      "lcsc": "C107700",
+      "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+      "mpn": "0805W8F1004T5E",
+      "lcsc": "C17514",
       "package": "0805",
+      "library_type": "base",
       "specification": "-55\u2103~+155\u2103 125mW 150V 1M\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
-      "observed_stock": 1446355,
-      "observed_at_utc": "2026-12-22T16:56:44.519668+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_071ML.json",
-      "catalog_receipt_sha256": "4a1550b9c1f2e6c255bdb077eda883933cc6228754370682a057d571601dd317",
+      "observed_stock": 1740722,
+      "observed_at_utc": "2026-12-22T22:45:37.337373+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_1M_BASIC.json",
+      "catalog_receipt_sha256": "a9f3a99151c1e998642385e64fba53de22b3ed290e31d6171be9a258fec07e53",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-071ml_C107700.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0805w8f1004t5e_C17514.html"
     },
     "R|1k": {
-      "manufacturer": "YAGEO",
-      "mpn": "RC0805FR-071KL",
-      "lcsc": "C95781",
+      "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+      "mpn": "0805W8F1001T5E",
+      "lcsc": "C17513",
       "package": "0805",
+      "library_type": "base",
       "specification": "-55\u2103~+155\u2103 125mW 150V 1k\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
-      "observed_stock": 4044683,
-      "observed_at_utc": "2026-12-22T16:55:34.812104+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_071KL.json",
-      "catalog_receipt_sha256": "723f617ffd8102e0b05037e608de7f06d2bea2281edc7387349bd521772e0254",
+      "observed_stock": 32382498,
+      "observed_at_utc": "2026-12-22T22:45:27.599084+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_1k_BASIC.json",
+      "catalog_receipt_sha256": "0c172b8d459538ce74f5b81e8bfd3d6fa105ecd335140e7c207e70edc098d63e",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-071kl_C95781.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0805w8f1001t5e_C17513.html"
     },
     "R|1k8": {
       "manufacturer": "YAGEO",
@@ -523,7 +563,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_071K8L.json",
       "catalog_receipt_sha256": "60af8c118fd18e877c617fc5ea0a4acb3659903c794781685257ca4035c6fd75",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-071k8l_C137579.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-071k8l_C137579.html",
+      "library_type": "expand"
     },
     "R|1k|0.5W": {
       "manufacturer": "Vishay Intertech",
@@ -536,59 +577,64 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/CRCW08051K00FKEAHP.json",
       "catalog_receipt_sha256": "6d41c17e0fdaa99959b006a3d4f6af9332788d48042f55d2ce937945e4470565",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_vishay-intertech-crcw08051k00fkeahp_C844603.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_vishay-intertech-crcw08051k00fkeahp_C844603.html",
+      "library_type": "expand"
     },
     "R|22": {
-      "manufacturer": "YAGEO",
-      "mpn": "RC0805FR-0722RL",
-      "lcsc": "C107702",
+      "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+      "mpn": "0805W8F220JT5E",
+      "lcsc": "C17561",
       "package": "0805",
+      "library_type": "base",
       "specification": "-55\u2103~+155\u2103 125mW 150V 22\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
-      "observed_stock": 863095,
-      "observed_at_utc": "2026-12-22T16:55:35.070132+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_0722RL.json",
-      "catalog_receipt_sha256": "c57dcd26b5ea2d7d13e6eecc9cab499ae3074855dc480e0a926336add4e5efe6",
+      "observed_stock": 919743,
+      "observed_at_utc": "2026-12-22T22:45:26.405211+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_22R_BASIC.json",
+      "catalog_receipt_sha256": "eae2bfa00fc2cb245b72d5a2807421bc7fe8e14e027305f8bffead8f8ce58889",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-0722rl_C107702.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0805w8f220jt5e_C17561.html"
     },
     "R|220": {
-      "manufacturer": "YAGEO",
-      "mpn": "RC0805FR-07220RL",
-      "lcsc": "C114519",
+      "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+      "mpn": "0805W8F2200T5E",
+      "lcsc": "C17557",
       "package": "0805",
+      "library_type": "base",
       "specification": "-55\u2103~+155\u2103 125mW 150V 220\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
-      "observed_stock": 232753,
-      "observed_at_utc": "2026-12-22T16:55:35.318868+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_07220RL.json",
-      "catalog_receipt_sha256": "6705e690e8c0824bda57d22a5c072325325521e96aa75a38c1830f0fedc6dca7",
+      "observed_stock": 821695,
+      "observed_at_utc": "2026-12-22T22:45:26.902323+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_220R_BASIC.json",
+      "catalog_receipt_sha256": "e9e72c5b299901cb6b01c28fa895128f1449a95d1b4b155abb38b3c6e6440d81",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-07220rl_C114519.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0805w8f2200t5e_C17557.html"
     },
     "R|220k": {
-      "manufacturer": "YAGEO",
-      "mpn": "RC0805FR-07220KL",
-      "lcsc": "C137568",
+      "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+      "mpn": "0805W8F2203T5E",
+      "lcsc": "C17556",
       "package": "0805",
+      "library_type": "base",
       "specification": "-55\u2103~+155\u2103 125mW 150V 220k\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
-      "observed_stock": 14758,
-      "observed_at_utc": "2026-12-22T16:56:46.820905+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_07220KL.json",
-      "catalog_receipt_sha256": "29eb23070bdbb76af75b766d1433e945406ef6f0d0ee179dc96b55dff17cb275",
+      "observed_stock": 333778,
+      "observed_at_utc": "2026-12-22T22:45:36.005184+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_220k_BASIC.json",
+      "catalog_receipt_sha256": "6365c0b6bc68f7d266241a20c6faceef75b6d4df02de930f868a8db5026236ff",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-07220kl_C137568.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0805w8f2203t5e_C17556.html"
     },
     "R|22k": {
-      "manufacturer": "YAGEO",
-      "mpn": "RC0805FR-0722KL",
-      "lcsc": "C114565",
+      "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+      "mpn": "0805W8F2202T5E",
+      "lcsc": "C17560",
       "package": "0805",
+      "library_type": "base",
       "specification": "-55\u2103~+155\u2103 125mW 150V 22k\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
-      "observed_stock": 159180,
-      "observed_at_utc": "2026-12-22T16:56:49.145038+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_0722KL.json",
-      "catalog_receipt_sha256": "c30b8f6f6f50f330925008887fedc5478f24447d18cbc3a25623d28bf06cd9b0",
+      "observed_stock": 873954,
+      "observed_at_utc": "2026-12-22T22:45:32.397544+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_22k_BASIC.json",
+      "catalog_receipt_sha256": "8e922e751b914a857189a636b47d346a34b66707d7fcc390dbe99b6a6d2d35a6",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-0722kl_C114565.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0805w8f2202t5e_C17560.html"
     },
     "R|270k": {
       "manufacturer": "YAGEO",
@@ -601,7 +647,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_07270KL.json",
       "catalog_receipt_sha256": "05e55143de953a15255d8e4a1e7ca6c681421bfd84105a42185d233c3c5dfbc7",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-07270kl_C137559.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-07270kl_C137559.html",
+      "library_type": "expand"
     },
     "R|2M2": {
       "manufacturer": "YAGEO",
@@ -614,33 +661,36 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_072M2L.json",
       "catalog_receipt_sha256": "42963724641076c828df51e36328da6d735d28d464fc252b475e628589bbd70a",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-072m2l_C137552.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-072m2l_C137552.html",
+      "library_type": "expand"
     },
     "R|2k": {
-      "manufacturer": "YAGEO",
-      "mpn": "RC0805FR-072KL",
-      "lcsc": "C114572",
+      "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+      "mpn": "0805W8F2001T5E",
+      "lcsc": "C17604",
       "package": "0805",
+      "library_type": "base",
       "specification": "-55\u2103~+155\u2103 125mW 150V 2k\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
-      "observed_stock": 543715,
-      "observed_at_utc": "2026-12-22T16:56:56.051088+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_072KL.json",
-      "catalog_receipt_sha256": "73bcdd3030220ce3b23fd755e902a68c95e281d036184a18260de1da148ca576",
+      "observed_stock": 3732848,
+      "observed_at_utc": "2026-12-22T22:45:28.187686+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_2k_BASIC.json",
+      "catalog_receipt_sha256": "19945728f306c46eef327f9be42202368cc9a43ec59eecce9b30740157c2e6ef",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-072kl_C114572.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0805w8f2001t5e_C17604.html"
     },
     "R|2k2": {
-      "manufacturer": "YAGEO",
-      "mpn": "RC0805FR-072K2L",
-      "lcsc": "C114561",
+      "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+      "mpn": "0805W8F2201T5E",
+      "lcsc": "C17520",
       "package": "0805",
+      "library_type": "base",
       "specification": "-55\u2103~+155\u2103 125mW 150V 2.2k\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
-      "observed_stock": 1438722,
-      "observed_at_utc": "2026-12-22T16:56:58.743810+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_072K2L.json",
-      "catalog_receipt_sha256": "a218292c18e1b260a8187f7941262037306020d2755e585d6135a3b2cbd62496",
+      "observed_stock": 2195460,
+      "observed_at_utc": "2026-12-22T22:45:28.896299+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_2k2_BASIC.json",
+      "catalog_receipt_sha256": "998e7b3ef3f422edf6b828f1337adf291388a5a700d6aad6c13b5338371ff668",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-072k2l_C114561.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0805w8f2201t5e_C17520.html"
     },
     "R|300k": {
       "manufacturer": "YAGEO",
@@ -653,20 +703,22 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_07300KL.json",
       "catalog_receipt_sha256": "2a9e8f0025cdc0070760e5c7dbea040b7f7df8164a000a9f8f94fb3173d1b6a5",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-07300kl_C114530.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-07300kl_C114530.html",
+      "library_type": "expand"
     },
     "R|30k": {
-      "manufacturer": "YAGEO",
-      "mpn": "RC0805FR-0730KL",
-      "lcsc": "C126352",
+      "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+      "mpn": "0805W8F3002T5E",
+      "lcsc": "C17621",
       "package": "0805",
+      "library_type": "base",
       "specification": "-55\u2103~+155\u2103 125mW 150V 30k\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
-      "observed_stock": 293741,
-      "observed_at_utc": "2026-12-22T16:57:03.487909+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_0730KL.json",
-      "catalog_receipt_sha256": "ae3b401eaa55753ac7cf8c2a74cbd082f1aa3263b1bb18bc5d4b70786875d81e",
+      "observed_stock": 385873,
+      "observed_at_utc": "2026-12-22T22:45:32.846376+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_30k_BASIC.json",
+      "catalog_receipt_sha256": "dcf4535d60c0d583163fa3ed5b9411ee6693d6ba5fb909e30db89109efe088de",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-0730kl_C126352.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0805w8f3002t5e_C17621.html"
     },
     "R|330k": {
       "manufacturer": "YAGEO",
@@ -679,20 +731,22 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_07330KL.json",
       "catalog_receipt_sha256": "047cf3a1cfb783a59cd08725386570a0a0873fca819e4201601e7aebee873927",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-07330kl_C114528.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-07330kl_C114528.html",
+      "library_type": "expand"
     },
     "R|33k": {
-      "manufacturer": "YAGEO",
-      "mpn": "RC0805FR-0733KL",
-      "lcsc": "C141696",
+      "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+      "mpn": "0805W8F3302T5E",
+      "lcsc": "C17633",
       "package": "0805",
+      "library_type": "base",
       "specification": "-55\u2103~+155\u2103 125mW 150V 33k\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
-      "observed_stock": 89803,
-      "observed_at_utc": "2026-12-22T16:57:08.374574+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_0733KL.json",
-      "catalog_receipt_sha256": "448d83c2d2ecf968581ba68c315249c4fce4ddecb9dc8b5b54a1aa06b24dea08",
+      "observed_stock": 535134,
+      "observed_at_utc": "2026-12-22T22:45:33.260695+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_33k_BASIC.json",
+      "catalog_receipt_sha256": "d4cae1a836cce3caf27041d36bee6f1def1d63e94553cb857d31828aca42d4ba",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-0733kl_C141696.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0805w8f3302t5e_C17633.html"
     },
     "R|39k": {
       "manufacturer": "YAGEO",
@@ -705,46 +759,50 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_0739KL.json",
       "catalog_receipt_sha256": "c63ea6d4dbfba282ef45afd6594d896a87b030bb06d1962055a74e495e728cde",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-0739kl_C113306.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-0739kl_C113306.html",
+      "library_type": "expand"
     },
     "R|3k3": {
-      "manufacturer": "YAGEO",
-      "mpn": "RC0805FR-073K3L",
-      "lcsc": "C114531",
+      "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+      "mpn": "0805W8F3301T5E",
+      "lcsc": "C26010",
       "package": "0805",
+      "library_type": "base",
       "specification": "-55\u2103~+155\u2103 125mW 150V 3.3k\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
-      "observed_stock": 151748,
-      "observed_at_utc": "2026-12-22T16:57:13.179997+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_073K3L.json",
-      "catalog_receipt_sha256": "7f816af9dc706273ff76aa049724d8e2ce5caae7f8a714c0abb964c7a1df5c4d",
+      "observed_stock": 1252721,
+      "observed_at_utc": "2026-12-22T22:45:29.396209+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_3k3_BASIC.json",
+      "catalog_receipt_sha256": "3067af8ce08f2ca4fd2cd421dd4478280aff835984c24ebe30adf5ba3ca4e541",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-073k3l_C114531.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0805w8f3301t5e_C26010.html"
     },
     "R|470k": {
-      "manufacturer": "YAGEO",
-      "mpn": "RC0805FR-07470KL",
-      "lcsc": "C89104",
+      "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+      "mpn": "0805W8F4703T5E",
+      "lcsc": "C17709",
       "package": "0805",
+      "library_type": "base",
       "specification": "-55\u2103~+155\u2103 125mW 150V 470k\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
-      "observed_stock": 83966,
-      "observed_at_utc": "2026-12-22T16:57:15.628282+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_07470KL.json",
-      "catalog_receipt_sha256": "d7600c1784c80502b977b5ba22aa099d7f7c8c77311eb395daa7fe3527723c4a",
+      "observed_stock": 366307,
+      "observed_at_utc": "2026-12-22T22:45:36.700084+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_470k_BASIC.json",
+      "catalog_receipt_sha256": "30cab95d37f3245a767ac64a32e13fd544c6babc9660df6a1e904f7a6412c227",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-07470kl_C89104.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0805w8f4703t5e_C17709.html"
     },
     "R|47k": {
-      "manufacturer": "YAGEO",
-      "mpn": "RC0805FR-0747KL",
-      "lcsc": "C126351",
+      "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+      "mpn": "0805W8F4702T5E",
+      "lcsc": "C17713",
       "package": "0805",
+      "library_type": "base",
       "specification": "-55\u2103~+155\u2103 125mW 150V 47k\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
-      "observed_stock": 69470,
-      "observed_at_utc": "2026-12-22T16:57:18.093862+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_0747KL.json",
-      "catalog_receipt_sha256": "12d363a0e45ad0cbbffdf7c2e30f289bddbb9d782a1ef93d708ef476679ba698",
+      "observed_stock": 1028023,
+      "observed_at_utc": "2026-12-22T22:45:33.717868+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_47k_BASIC.json",
+      "catalog_receipt_sha256": "1d130802bd545f88333a371f8b1b191169b8263d6e61f7d915af5245d1fe32b3",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip resistor - surface mount_yageo_rc0805fr-0747kl_C126351.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0805w8f4702t5e_C17713.html"
     },
     "R|4M7": {
       "manufacturer": "YAGEO",
@@ -757,33 +815,36 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_074M7L.json",
       "catalog_receipt_sha256": "51682269f1e95c72c517ec5d28fc8295ed8b3b9434802e3bf352f8c70ddc1874",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-074m7l_C137515.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-074m7l_C137515.html",
+      "library_type": "expand"
     },
     "R|4k7": {
-      "manufacturer": "YAGEO",
-      "mpn": "RC0805FR-074K7L",
-      "lcsc": "C60816",
+      "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+      "mpn": "0805W8F4701T5E",
+      "lcsc": "C17673",
       "package": "0805",
+      "library_type": "base",
       "specification": "-55\u2103~+155\u2103 125mW 150V 4.7k\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
-      "observed_stock": 305397,
-      "observed_at_utc": "2026-12-22T16:57:22.854293+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_074K7L.json",
-      "catalog_receipt_sha256": "0642bbaa6d6a4a75f23f8f4d7fe995149ead615eed765cec4e06be53723bcc91",
+      "observed_stock": 5005126,
+      "observed_at_utc": "2026-12-22T22:45:29.891483+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_4k7_BASIC.json",
+      "catalog_receipt_sha256": "2dc96131f89eed368cd3cd759fc552fcde91ad269ee3bfb461c0aff1629350f2",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-074k7l_C60816.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0805w8f4701t5e_C17673.html"
     },
     "R|560k": {
-      "manufacturer": "YAGEO",
-      "mpn": "RC0805FR-07560KL",
-      "lcsc": "C185286",
+      "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+      "mpn": "0805W8F5603T5E",
+      "lcsc": "C15785",
       "package": "0805",
+      "library_type": "expand",
       "specification": "-55\u2103~+155\u2103 125mW 150V 560k\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
-      "observed_stock": 20,
-      "observed_at_utc": "2026-12-22T16:57:25.277687+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_07560KL.json",
-      "catalog_receipt_sha256": "7ca1ec2d9db0655bea3c845fdc0c3b4389b3cda2f09d75f10cf059dc16be1035",
+      "observed_stock": 41462,
+      "observed_at_utc": "2026-12-22T22:45:38.210704+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_560k_UNIROYAL.json",
+      "catalog_receipt_sha256": "ae976ac334fc7aacbb460ba0f48ca62be3e5d1da06515c511960b72c7b8633f2",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-07560kl_C185286.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0805w8f5603t5e_C15785.html"
     },
     "R|68M": {
       "manufacturer": "YAGEO",
@@ -796,20 +857,22 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_68M.json",
       "catalog_receipt_sha256": "a9b41b889a506352785fc4781a91cfa413f41b11849e29c96668052419273ae3",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805jr-0768ml_C483215.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805jr-0768ml_C483215.html",
+      "library_type": "expand"
     },
     "R|68k": {
-      "manufacturer": "YAGEO",
-      "mpn": "RC0805FR-0768KL",
-      "lcsc": "C114548",
+      "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+      "mpn": "0805W8F6802T5E",
+      "lcsc": "C17801",
       "package": "0805",
+      "library_type": "base",
       "specification": "-55\u2103~+155\u2103 125mW 150V 68k\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
-      "observed_stock": 50322,
-      "observed_at_utc": "2026-12-22T16:57:27.603745+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_0768KL.json",
-      "catalog_receipt_sha256": "5dcef29c165c65d5c74d3bcbc6ff4c49f82c1be11e4f3f00fb77e18235cb41f1",
+      "observed_stock": 275435,
+      "observed_at_utc": "2026-12-22T22:45:34.269174+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/0805_68k_BASIC.json",
+      "catalog_receipt_sha256": "c5da450053b2824da06f609d8370bcaab0cc7c8ba802ce9bbacae9d3dc8da3d5",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-0768kl_C114548.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0805w8f6802t5e_C17801.html"
     },
     "R|6M8": {
       "manufacturer": "YAGEO",
@@ -822,7 +885,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_076M8L.json",
       "catalog_receipt_sha256": "8f8bc3fb7c4bfdcad786ed97a698e7eaf8135359b1fc856e5de6f232b407010e",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-076m8l_C137495.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-076m8l_C137495.html",
+      "library_type": "expand"
     },
     "R|75k": {
       "manufacturer": "YAGEO",
@@ -835,7 +899,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_0775KL.json",
       "catalog_receipt_sha256": "26049ebb3ecf629a607e4627d7221f2a5002e871771e1693f75bd0958017f2d9",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-0775kl_C137491.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-0775kl_C137491.html",
+      "library_type": "expand"
     },
     "R|82k": {
       "manufacturer": "YAGEO",
@@ -848,33 +913,37 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/RC0805FR_0782KL.json",
       "catalog_receipt_sha256": "97184826ac69c0aa95f61327201b6d414e9b7ec390b68b0b62c3461ffead09c2",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-0782kl_C137489.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_yageo-rc0805fr-0782kl_C137489.html",
+      "library_type": "expand"
     },
     "SCHOTTKY|MBR0540": {
-      "manufacturer": "onsemi",
-      "mpn": "MBR0540T1G",
-      "lcsc": "C21353",
+      "manufacturer": "Jiangsu Changjing Electronics Technology Co., Ltd.",
+      "mpn": "B5819W SL",
+      "lcsc": "C8598",
       "package": "SOD-123",
-      "specification": "-55\u2103~+150\u2103 1 Independent 20uA@40V 40V 5.5A 500mA 510mV@500mA SOD-123 Schottky Diodes ROHS",
-      "observed_stock": 222555,
-      "observed_at_utc": "2026-12-22T17:02:07.505206+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/MBR0540T1G.json",
-      "catalog_receipt_sha256": "ecc3541dd3e7aaecd2de2e97c68b8b270c641593a67f8610076fa2eecb8e3699",
+      "library_type": "base",
+      "specification": "1A 40V 600mV@1A 9A Independent SOD-123 Schottky Diodes ROHS",
+      "observed_stock": 1474347,
+      "observed_at_utc": "2026-12-22T22:45:45.582276+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/B5819W_SOD123_BASIC.json",
+      "catalog_receipt_sha256": "165c614c1e5ad5f413c5a6a6a56fcf88585cc96007a8d296a4c011f18a797c46",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/schottky-diodes_onsemi-mbr0540t1g_C21353.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/schottky-diodes_jiangsu-changjing-electronics-technology-co-ltd-b5819w-sl_C8598.html",
+      "selection_note": "Drop-in SOD-123 40V 1A Schottky (JLCPCB Basic) replacing 0.5A MBR0540; same pad-1 cathode pinout and higher current margin."
     },
     "SCHOTTKY|SS14": {
-      "manufacturer": "Vishay Intertech",
-      "mpn": "SS14-E3/61T",
-      "lcsc": "C47460",
+      "manufacturer": "MDD(Microdiode Semiconductor)",
+      "mpn": "SS14",
+      "lcsc": "C2480",
       "package": "SMA(DO-214AC)",
-      "specification": "-65\u2103~+150\u2103 1 Independent 1A 200uA@40V 40A 40V 500mV@1A SMA(DO-214AC) Schottky Diodes ROHS",
-      "observed_stock": 39551,
-      "observed_at_utc": "2026-12-22T17:03:25.946250+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/SS14_E3_61T.json",
-      "catalog_receipt_sha256": "775d72be8e5d5ac38796af2651225d2803e5f80dc11bb2e2719309c874774436",
+      "library_type": "base",
+      "specification": "-55\u2103~+150\u2103 1A 25A 300uA@40V 40V 550mV@1A Independent SMA(DO-214AC) Schottky Diodes ROHS",
+      "observed_stock": 2696154,
+      "observed_at_utc": "2026-12-22T22:45:44.901126+00:00",
+      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/SS14_BASIC.json",
+      "catalog_receipt_sha256": "b5bbe08f4440e1f95cf0e29a441cad39429c385ac096793602d83c84b14ff2ca",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/schottky-diodes_vishay-intertech-ss14-e3-61t_C47460.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/schottky-diodes_mdd-microdiode-semiconductor-ss14_C2480.html"
     },
     "TL072|TL072": {
       "manufacturer": "STMicroelectronics",
@@ -887,7 +956,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/TL072CDT.json",
       "catalog_receipt_sha256": "5d790214b4184d49407627607c2ca894ae0166146d08f53b2e300bd51ef38f3f",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/fet-input-amplifiers_stmicroelectronics-tl072cdt_C6961.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/fet-input-amplifiers_stmicroelectronics-tl072cdt_C6961.html",
+      "library_type": "base"
     },
     "TL074|SOIC": {
       "manufacturer": "STMicroelectronics",
@@ -900,7 +970,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/TL074CDT.json",
       "catalog_receipt_sha256": "975331876af7549e1cc8f6ad15539d8209cf3519d74f4d53f3296fbb1839f401",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/fet-input-amplifiers_stmicroelectronics-tl074cdt_C6963.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/fet-input-amplifiers_stmicroelectronics-tl074cdt_C6963.html",
+      "library_type": "expand"
     },
     "TL074|TSSOP": {
       "manufacturer": "Texas Instruments",
@@ -913,7 +984,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/TL074CPWR.json",
       "catalog_receipt_sha256": "c1f9ff53bc2e70686b1ae85d53affa037e7fbbffa956bd5c0f565a4101cf1cb6",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/fet-input-amplifiers_texas-instruments-tl074cpwr_C96507.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/fet-input-amplifiers_texas-instruments-tl074cpwr_C96507.html",
+      "library_type": "expand"
     },
     "Z|ZMM4V7": {
       "manufacturer": "JSMSEMI",
@@ -926,7 +998,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/ZMM4V7.json",
       "catalog_receipt_sha256": "45463999ef9360eb07ae21f7aa0dab355b915eb99b3eeee1649e9d6a010a1280",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/zener-diodes_jsmsemi-zmm4v7_C2857179.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/zener-diodes_jsmsemi-zmm4v7_C2857179.html",
+      "library_type": "expand"
     },
     "Z|ZMM5V1": {
       "manufacturer": "JSMSEMI",
@@ -939,7 +1012,8 @@
       "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/ZMM5V1.json",
       "catalog_receipt_sha256": "92de8c4599835a1401965ce949723766e71c9c9db3c29ba02e2c42692b73d459",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/zener-diodes_jsmsemi-zmm5v1_C2857180.html"
+      "purchase_url": "https://www.lcsc.com/product-detail/zener-diodes_jsmsemi-zmm5v1_C2857180.html",
+      "library_type": "expand"
     }
   }
 }
