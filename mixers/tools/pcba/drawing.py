@@ -118,7 +118,7 @@ def draw(name, parts):
             111,
             6.45,
             1.4,
-            ("P4 R2" if REV == "P4" else REV) + "     /     ASSEMBLY MAP",
+            ("P4 R3" if REV == "P4" else REV) + "     /     ASSEMBLY MAP",
             700,
             'text-anchor="end"',
         ),

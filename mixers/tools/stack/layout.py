@@ -17,6 +17,17 @@ EDGE = (0.20, 9.25, 49.93, 119.25)
 POS = (100.0, 40.0)
 RAILS = ("GND", "+5C", "+12A", "-12A")
 RAW = ("/Supply/RAW_P", "/Supply/RAW_N", "Net-(Q703-S)", "Net-(Q704-S)")
+TEST_NETS = {
+    f"TP{i}": net
+    for i, net in enumerate(
+        [
+            "+12A", "-12A", "+5C", "GND", "/Supply/RAW_P", "/Supply/RAW_N",
+            "BUS_L", "BUS_R", "/Headphones/PH_L", "/Headphones/PH_R",
+            *(f"/Channel_{ch}/VC_{side}" for ch in range(1, 7) for side in "LR"),
+        ],
+        1,
+    )
+}
 # Jacks and RF termination, level controls, gating and meter drive.
 FRONT = {
     "J01",
@@ -66,6 +77,8 @@ MOUNTS = ((30.4, 25.9), (36.15, 105.45)) if P4 else ()
 
 
 def side(r):
+    if r in TEST_NETS:
+        return int(r not in ("TP9", "TP10"))
     prefix, row, idx = re.fullmatch(r"([A-Z]+)(\d)(\d\d)", r).groups()
     return int(r not in SHARED if row == "7" else prefix + idx not in FRONT)
 
@@ -80,7 +93,14 @@ def read(xml):
     for net in d.findall(".//nets/net"):
         for node in net:
             pins[node.get("ref")][node.get("pin")] = net.get("name")
-    assert set(parts) == set(pins) and len(parts) == 572
+    assert set(parts) == set(pins) and len(parts) == 572 + len(TEST_NETS)
+    for r, net in TEST_NETS.items():
+        diameter = "1.0" if r == "TP6" else "1.5"
+        assert pins[r] == {"1": net} and parts[r] == (
+            net.split("/")[-1], f"MixerLocal:TestPad_{diameter}mm"
+        ), (r, pins[r], parts[r])
+        if not P4:
+            del pins[r], parts[r]
     groups = [{r for r in parts if side(r) == i} for i in (0, 1)]
     common = set.intersection(*[{n for r in group for n in pins[r].values()} for group in groups])
     a = []

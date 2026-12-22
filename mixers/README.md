@@ -1,4 +1,4 @@
-# B:MIX A2.9 · Linked stereo mixers
+# B:MIX A2.10 · Linked stereo mixers
 
 [All 33 schematic pages (PDF)](kicad/B-MIX-A2-schematics.pdf) · [Earlier A2.2 schematic bundle (ZIP)](downloads/B-MIX-A2.2-KiCad.zip) · [Circuit notes and cable guide](kicad/README.md)
 
@@ -12,11 +12,11 @@ A standalone six-channel stereo mixer can grow in two directions. Add a send ban
 | B:SEND · 6 × 3 stereo sends | 14 HP | [B-SEND](kicad/B-SEND/B-SEND.kicad_pro) | [11 pages](kicad/B-SEND/B-SEND.pdf) | [Send](panels/B-SEND-14HP.svg) |
 | B:CV · balance and VCA commands | 8 HP | [B-CV](kicad/B-CV/B-CV.kicad_pro) | [9 pages](kicad/B-CV/B-CV.pdf) | [Control](panels/B-CV-8HP.svg) |
 
-**A2.9** uses OPA1679 for audio, SSI2164 (Class AB) for the VCAs and TLV9064 for control. Each stereo channel takes one OPA1679, one TLV9064 and half an SSI2164. Sends are taken after level, balance and mute. All three modules together use 48 different passives and semiconductors. See [what changed in A2.9](kicad/README.md#what-changed-in-a29).
+**A2.10** adds [22 exposed test pads](boards/B-MIX-P4/Test-points.svg) to the A2.9 mixer circuit. B:SEND and B:CV stay at A2.9. B:MIX uses OPA1679 for audio, SSI2164 (Class AB) for the VCAs and TLV9064 for control. Each stereo channel takes one OPA1679, one TLV9064 and half an SSI2164. Sends are taken after level, balance and mute. All three modules together use 48 different passives and semiconductors. See [what changed in A2.9](kicad/README.md#what-changed-in-a29).
 
-**[B:MIX P1 is routed](boards/B-MIX/README.md)** on a two-layer Face and a four-layer Engine. All variants use the [same A2.9 panel](boards/B-MIX/B-MIX-P1.svg). P1 through P3 share the [original stack](boards/B-MIX/Stack.csv). **Use P4 R2 only as a matched pair.** Its [new stack](boards/B-MIX-P4/Core/Stack.csv) carries ±12 V on two former pot contacts. See the [P1–P3 routing comparison](boards/B-MIX/A2.9-report.md). B:SEND and B:CV remain schematic projects. The horizontal row receivers, startup behaviour and extreme balance settings still need review on hardware. See [hardware preparation](PREPARATION.md) and the [1:1 fit study](kicad/Checks/fit.svg). Typical idle current is 111 mA on +12 V and 77 mA on −12 V for B:MIX, 67 and 48 mA for B:SEND, and 33 mA on +12 V for B:CV. Nothing has been built or measured yet.
+**[B:MIX P1 is routed](boards/B-MIX/README.md)** on a two-layer Face and a four-layer Engine. All variants use the [same A2.9 panel](boards/B-MIX/B-MIX-P1.svg). P1 through P3 share the [original stack](boards/B-MIX/Stack.csv). **Use P4 R3 only as a matched pair.** Its [new stack](boards/B-MIX-P4/Core/Stack.csv) carries ±12 V on two former pot contacts. See the [P1–P3 routing comparison](boards/B-MIX/A2.9-report.md). B:SEND and B:CV remain schematic projects. The horizontal row receivers, startup behaviour and extreme balance settings still need review on hardware. See [hardware preparation](PREPARATION.md) and the [1:1 fit study](kicad/Checks/fit.svg). Typical idle current is 111 mA on +12 V and 77 mA on −12 V for B:MIX, 67 and 48 mA for B:SEND, and 33 mA on +12 V for B:CV. Nothing has been built or measured yet.
 
-**[B:MIX P4 R2 · Economic assembly on both boards](boards/B-MIX-P4/README.md)** · [Rerouted audio and supply paths](boards/B-MIX-P4/Routing.png) · [Board preview](boards/B-MIX-P4/Preview.png) · [19 SMT and 37 through-hole parts to fit by hand](boards/B-MIX-P4/Hand-fit.csv)
+**[B:MIX P4 R3 · Economic assembly on both boards](boards/B-MIX-P4/README.md)** · [Rerouted audio and supply paths](boards/B-MIX-P4/Routing.png) · [Board preview](boards/B-MIX-P4/Preview.png) · [19 SMT and 37 through-hole parts to fit by hand](boards/B-MIX-P4/Hand-fit.csv)
 
 [Previous P3 Economic layout](boards/B-MIX-P3/README.md) · [Board preview](boards/B-MIX-P3/Preview.png) · [19 SMT and 37 through-hole parts to fit by hand](boards/B-MIX-P3/Hand-fit.csv)
 

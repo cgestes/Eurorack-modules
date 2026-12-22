@@ -78,7 +78,7 @@
         "max_mm": 0.8544,
         "pads": 45
       },
-      "ground_vias": 149,
+      "ground_vias": 283,
       "meter_output_parallel_mm_at_gap_le_0.45": 0,
       "mix_inverting": {
         "layer": "F.Cu",
@@ -88,9 +88,9 @@
         "vias": 0
       },
       "pads_reached_without_220um_stubs": {
-        "+12A": 16,
-        "+5C": 16,
-        "-12A": 14
+        "+12A": 17,
+        "+5C": 17,
+        "-12A": 15
       },
       "regulator_tab_vias": 8,
       "reviewed_parallel_mm_at_gap_le_0.45": {
@@ -111,7 +111,7 @@
         "vias": 0
       }
     },
-    "board_sha256": "0cf646949c7ba89665f925094e5fff01b7740b45d5c60840859a7c50823a54ed",
+    "board_sha256": "608321ff03f00d55aeb6af831661cf8e5da12df45eae07612284a10a4b07dd57",
     "breakaway_holes": 30,
     "carrier_mm": [
       63.73,
@@ -253,16 +253,28 @@
     "order_files_sha256": {
       "Economic/BOM.csv": "e474784e94133931a72b89aae3d4f4d4557e6e1cb6d9231df65e9723da7bb5fc",
       "Economic/CPL.csv": "e360989193462d24e05cec042cc76e65c52713990c7eeec57b8d0c62e48ec989",
-      "Engine-P4-Gerbers.zip": "0a92354861ac95be533011fc4202a47138534b382cd5f46a022b2bab538c3d47"
+      "Engine-P4-Gerbers.zip": "842d1322302e29270ccd6c35fd6a2f1e1deace68003f2dc39418e5a210c43afc"
     },
-    "parent_sha256": "e72fd01daac8dcf9f25419c64088c3242f67af8ec543fbe4f467468cda7ff67c",
+    "parent_sha256": "6d8bfc2fa8d46e3f9f143197672d91f396003ad9ee09709e4c3f09156934fcf9",
     "placements": {
       "Top": 373
     },
-    "schematic_components": 381,
+    "production": {
+      "added_ground_stitches": 134,
+      "max_return_mm": 2.8636,
+      "over_3mm": 0,
+      "printed_references": {
+        "B.Silkscreen": 5,
+        "F.Silkscreen": 55
+      },
+      "signal_layer_changes": 265,
+      "test_points": 20,
+      "vias": 617
+    },
+    "schematic_components": 401,
     "schematic_parity_issues": 0,
     "tooling_holes": 3,
-    "tracks_vias_sha256": "d386253022dac6445386300e29bb09be37ef9eebed27dfe725690d40ced0fde5",
+    "tracks_vias_sha256": "e9054ec9654718d86c170c897f9afab5dd5a53ce8ab3a16df6dc7f6f51785aae",
     "unconnected": 0,
     "via_check": {
       "comparison_tolerance_mm": 0,
@@ -270,9 +282,9 @@
       "offenders": [],
       "pad_polygon_error_mode": "ERROR_OUTSIDE",
       "pad_polygon_max_error_mm": 0.001,
-      "smd_pads": 985,
-      "tightest_hole_to_smd_pad_mm": 0.28,
-      "vias": 480,
+      "smd_pads": 1005,
+      "tightest_hole_to_smd_pad_mm": 0.275,
+      "vias": 617,
       "vias_in_smd_pads": 0
     }
   },
@@ -309,12 +321,12 @@
       "mount_2_centre_to_part_mm": 2.4021
     },
     "audio_checks": {
-      "ground_pad_to_hole_max_mm": 3.7389,
+      "ground_pad_to_hole_max_mm": 2.8657,
       "ground_returns": {
         "max_mm": 0.8654,
         "pads": 6
       },
-      "ground_vias": 59,
+      "ground_vias": 160,
       "jack_L_mm": 2.6456,
       "jack_R_mm": 8.5184,
       "meter_output_parallel_mm_at_gap_le_0.45": 0,
@@ -323,9 +335,11 @@
         "+5C": 32,
         "-12A": 1
       },
+      "probe_L_mm": 6.25,
+      "probe_R_mm": 4.1441,
       "sense_output_parallel_mm_at_gap_le_0.45": 0
     },
-    "board_sha256": "630f8bef4c25629a3276fea212c2b2028104306a421cd417d22a88b4573bd962",
+    "board_sha256": "fcc66e367955eb18911afcb3205744b1c1e81c630b81689466e761be78a95d43",
     "breakaway_holes": 30,
     "carrier_mm": [
       63.73,
@@ -427,9 +441,9 @@
     "order_files_sha256": {
       "Economic/BOM.csv": "e0ce632962c8024e33b88a8b434b185029dcb4a2a66d952d9892e9e3db209480",
       "Economic/CPL.csv": "072602144f88d91a21527a10b0c3c52782dbb8f86cbb0f6d906513a2a56907f6",
-      "Face-P4-Gerbers.zip": "7fff7061eb6ecd780aaef965189ed3f6379ae38ba4f1a3e48ddc3af80560d2bb"
+      "Face-P4-Gerbers.zip": "03a013ed6332ce54b945cc041ec7f42791526ff3fa5bd3f0d9dc75d68dd09015"
     },
-    "parent_sha256": "d496c90c4467e538ef7e319151f39f2b9a909e067f1679f58f4cd6a651392750",
+    "parent_sha256": "e61d1421e87c4ebf672cab192df6a8197f0bac4f751528df017e9e80d8b3df04",
     "placements": {
       "Bottom": 147
     },
@@ -437,10 +451,22 @@
       "count": 59,
       "minimum_nominal_ring_mm": 0.25
     },
-    "schematic_components": 191,
+    "production": {
+      "added_ground_stitches": 101,
+      "max_return_mm": 2.9841,
+      "over_3mm": 0,
+      "printed_references": {
+        "B.Silkscreen": 21,
+        "F.Silkscreen": 46
+      },
+      "signal_layer_changes": 87,
+      "test_points": 2,
+      "vias": 269
+    },
+    "schematic_components": 193,
     "schematic_parity_issues": 0,
     "tooling_holes": 3,
-    "tracks_vias_sha256": "c30e068567bdc7c14239afd7b3f1468d255f2c56c0f1e6c06743f15b17146740",
+    "tracks_vias_sha256": "687a21f782204956b8dbbed9f094cfab47f80ad831641d58cbc8b4239ff03d29",
     "unconnected": 0,
     "via_check": {
       "comparison_tolerance_mm": 0,
@@ -448,9 +474,9 @@
       "offenders": [],
       "pad_polygon_error_mode": "ERROR_OUTSIDE",
       "pad_polygon_max_error_mm": 0.001,
-      "smd_pads": 400,
+      "smd_pads": 402,
       "tightest_hole_to_smd_pad_mm": 0.2849,
-      "vias": 168,
+      "vias": 269,
       "vias_in_smd_pads": 0
     }
   }

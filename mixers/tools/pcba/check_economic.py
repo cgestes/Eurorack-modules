@@ -81,6 +81,12 @@ def check(folder):
     catalog = {r["JLCPCB Part #"]: r for r in rows(folder / "Catalog.csv")}
     assert all("Economic" in r["PCBA type"] for r in catalog.values())
     if revision == "P4":
+        probes = rows(folder / "Core/Test-points.csv")
+        assert [r["Reference"] for r in probes] == [f"TP{i}" for i in range(1, 23)]
+        for r in probes:
+            assert r["Board"] == ("Face" if r["Reference"] in ("TP9", "TP10") else "Engine")
+            assert r["Side"] == "Top"
+            assert float(r["Diameter mm"]) == (1.0 if r["Reference"] == "TP6" else 1.5)
         parts = rows(Path(__file__).with_name("parts.csv"))
         for r in parts:
             if r["Value"] in {"RED", "GREEN"}:
@@ -122,6 +128,12 @@ def check(folder):
         assert machine.isdisjoint(manual) and machine | manual == all_parts
         items = rows(bom)
         if revision == "P4":
+            assert not any(r.startswith("TP") for r in all_parts)
+            assert report["production"] == parent["production"]
+            checks = report["production"]
+            assert checks["over_3mm"] == 0 and checks["max_return_mm"] <= 3
+            assert checks["test_points"] == (2 if name == "Face" else 20)
+            assert sum(checks["printed_references"].values()) == (67 if name == "Face" else 60)
             assert len(manual) == (46 if name == "Face" else 10)
             assert max(report["Economic"]["worst_pad_fit_mm"].values()) < 0.5
             skus = {r["Designator"]: r["JLCPCB Part #"] for r in items}

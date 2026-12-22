@@ -8,7 +8,7 @@ import tempfile
 import uuid
 from pathlib import Path
 
-from layout import BASE, NAMES, P4, read
+from layout import BASE, NAMES, P4, TEST_NETS, read
 
 
 def project(folder, name, xml):
@@ -36,7 +36,7 @@ def project(folder, name, xml):
         if not refs or refs[0].startswith("#"):
             return line
         ref = refs[channel - 1] if channel else refs[0]
-        assert ref in parts and "(on_board yes)" in line, ref
+        assert (ref in parts or (not P4 and ref in TEST_NETS)) and "(on_board yes)" in line, ref
         if ref not in active:
             return line.replace("(on_board yes)", "(on_board no)")
         assigned.add(ref)

@@ -52,7 +52,8 @@ datasheets = {
     c.get("ref"): c.findtext("datasheet") or ""
     for c in ET.parse(folder / "mix.xml").findall(".//components/comp")
 }
-refs = sorted(groups[i])
+# P4 uses the same base route as R2. The probes are added by production.py.
+refs = sorted(r for r in groups[i] if not r.startswith("TP"))
 nets = sorted({n for r in refs for n in pins[r].values()})
 
 

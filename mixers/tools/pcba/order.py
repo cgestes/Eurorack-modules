@@ -11,7 +11,7 @@ import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from carrier import FIDS, HOLES, OUT, REV, SINGLE, STATIONS, WIDTH, H, M, bites
+from carrier import FIDS, HOLES, OUT, REV, SINGLE, SOURCE, STATIONS, WIDTH, H, M, bites
 from drawing import draw
 from pricing import ECONOMIC, PARTS, report
 from verify import sha, verify
@@ -74,7 +74,7 @@ def hand_note(r):
     ref = r["ref"]
     if ref in ("J709", "J710", "J711", "J712"):
         part = "SSQ-136-01-G-S" if ref in ("J709", "J710") else "TSW-136-07-G-S"
-        return f"Samtec {part} / 11.05 mm nominal mated gap / P4 R2 pair only"
+        return f"Samtec {part} / 11.05 mm nominal mated gap / P4 R3 pair only"
     if r["value"] == "SSI2164":
         return "Fit first on Engine under magnification"
     if r["value"] in ("RED", "GREEN"):
@@ -149,6 +149,13 @@ def check_plots(folder, name, parts):
                     points[(int(site[1]), int(site[2]))] = ap
             for fid in FIDS:
                 assert float(apertures[points[units(*fid)]]) == dia
+            if REV == "P4" and side == "Top":
+                with (SOURCE / "Test-points.csv").open() as stream:
+                    probes = [r for r in csv.DictReader(stream) if r["Board"] == name]
+                assert len(probes) == (2 if name == "Face" else 20)
+                for r in probes:
+                    pt = units(float(r["X from left mm"]), float(r["Y from top mm"]))
+                    assert float(apertures[points[pt]]) == float(r["Diameter mm"]), (layer, r)
             if layer == cu:
                 for r in parts:
                     if r["side"] == side:

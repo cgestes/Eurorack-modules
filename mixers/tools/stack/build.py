@@ -108,6 +108,9 @@ def build(work, opts):
         drc()
         run(sys.executable, here / "stitch.py", board)
         drc()
+        if P4:
+            run(sys.executable, here / "production.py", board)
+            drc()
     run(sys.executable, here / "check.py")
 
 

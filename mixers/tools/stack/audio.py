@@ -241,10 +241,12 @@ def check_audio(file):
         result["ground_pad_to_hole_max_mm"] = round(gap / 1e6, 4)
         for side in "LR":
             output = segments["/Headphones/PH_" + side]
-            assert output and all(layer == p.B_Cu for layer, _ in output)
-            total = sum(math.hypot(x - u, y - v) for _, (x, y, u, v, _) in output)
-            assert total < 10e6
-            result["jack_" + side + "_mm"] = round(total / 1e6, 4)
+            # The original jack connection stays on B.Cu. Only the probe
+            # branch leaves the through-hole jack on top copper.
+            for layer, label, limit in [(p.B_Cu, "jack_", 10), (p.F_Cu, "probe_", 6.3)]:
+                total = sum(math.hypot(x - u, y - v) for l, (x, y, u, v, _) in output if l == layer)
+                assert 0 < total < limit * 1e6
+                result[label + side + "_mm"] = round(total / 1e6, 4)
     else:
         # A visible annulus alone does not establish a thermal path. Verify
         # straight filled copper from both rows to the tab and the inner plane.

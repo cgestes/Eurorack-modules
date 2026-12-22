@@ -260,6 +260,9 @@ def verify(name, pos, drc):
         ref = f.GetReference()
         if ref == "MH1":
             continue
+        if ref.startswith("TP"):
+            assert REV == "P4" and ref not in index
+            continue
         val = f.GetValue()
         side = "Bottom" if f.IsFlipped() else "Top"
         origin = xy(f.GetPosition())
@@ -349,6 +352,7 @@ def verify(name, pos, drc):
     }
     if REV == "P4":
         from audio import check_audio
+        from production import verify_production
 
         if name == "Face":
             report["plated_slots"] = face_slots(b)
@@ -356,5 +360,7 @@ def verify(name, pos, drc):
             name, parts, [xy(g.GetCenter()) for g in mount_holes]
         )
         report["audio_checks"] = check_audio(file)
+        report["production"] = verify_production(b, name)
+        assert report["production"] == core["production"]
         assert report["audio_checks"] == core["audio_checks"]
     return parts, report

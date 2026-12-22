@@ -64,8 +64,8 @@ def process_footprint(name, dest):
         f'(footprint "{fn}" (version 20240108)(generator "pcbnew")(layer "F.Cu")\n{body}\n)\n'
     )
     table = (
-        (SOURCE / "Face" / "fp-lib-table").read_text()
-        if name == "Face"
+        (SOURCE / name / "fp-lib-table").read_text()
+        if name == "Face" or REV == "P4"
         else "(fp_lib_table (version 7))"
     )
     (dest / "fp-lib-table").write_text(
@@ -106,7 +106,7 @@ def outline(name):
             ("F", "TOP", ""),
             ("B", "BOTTOM", "(justify mirror)"),
         ]:
-            rev = REV + (" R2" if REV == "P4" else "")
+            rev = REV + (" R3" if REV == "P4" else "")
             label = f"B:MIX  /  {name.upper()}  {rev}    /    {face}    /    REMOVE RAIL"
             pieces.append(
                 f'(gr_text "{label}" (at {pt(edge + sign * CENTRE, H / 2)} 90)(layer "{side}.SilkS")(effects (font (size 1.05 1.05)(thickness 0.18)){mirror}))'
@@ -119,7 +119,7 @@ def build(name):
     dest.mkdir(exist_ok=True, parents=True)
     for ext in (".kicad_pro", ".kicad_dru"):
         shutil.copyfile(SOURCE / name / (name + ext), dest / (name + ext))
-    if name == "Face":
+    if name == "Face" or REV == "P4":
         shutil.copytree(
             SOURCE / name / "MixerLocal.pretty",
             dest / "MixerLocal.pretty",
@@ -127,10 +127,11 @@ def build(name):
         )
     file = dest / (name + ".kicad_pcb")
     s = (SOURCE / name / file.name).read_text()
-    job_rev = "P4 R2" if REV == "P4" else REV
+    sch = "A2.10" if REV == "P4" else "A2.9"
+    job_rev = "P4 R3" if REV == "P4" else REV
     core_rev = job_rev if REV == "P4" else "P1"
-    assert f'(rev "A2.9   {core_rev}")' in s
-    s = s.replace(f'(rev "A2.9   {core_rev}")', f'(rev "A2.9   {job_rev}   PCBA")')
+    assert f'(rev "{sch}   {core_rev}")' in s
+    s = s.replace(f'(rev "{sch}   {core_rev}")', f'(rev "{sch}   {job_rev}   PCBA")')
     assert "(aux_axis_origin" not in s
     s = s.replace("(setup\n", f"(setup\n\t\t(aux_axis_origin {pt(-M, H)})\n", 1)
     # The four straight sides are the only board lines on the unframed board.

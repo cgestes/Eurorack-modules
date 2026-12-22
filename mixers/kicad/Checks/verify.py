@@ -57,7 +57,11 @@ class Module:
    if lib=='MixerLocal' or LIBBASE.is_dir():
     land=(project if lib=='MixerLocal' else LIBBASE)/(lib+'.pretty')/(foot+'.kicad_mod')
     eq(set(re.findall(r'\(pad "([^"]+)"',land.read_text())),set(a))
-   group[val,fp].append(ref)
+   if ref.startswith('TP'):
+    assert m=='B-MIX' and set(a)=={'1'}
+    assert t.find("property[@name='exclude_from_bom']") is not None
+    eq(val,a['1'].split('/')[-1])
+   else:group[val,fp].append(ref)
    for x,y in PAIR.get(val,()):
     if a[x].startswith('unconnected-'):self.spare.append((val,a[y]));continue
     self.diodes.append((a[x],a[y]))
@@ -89,7 +93,9 @@ class Module:
   self.bom=[[m,len(refs),val,fp,' '.join(sorted(refs,key=nat)),
    'Verify panel and pin orientation' if refs[0].startswith(('J','RV')) else ''] for (val,fp),refs in sorted(group.items(),key=lambda z:nat(z[1][0]))]
   self.headers(fixtures[m+'-hdr'])
-  self.count=f"{len(d.findall('.//design/sheet'))} sheets, {len(parts)} parts, {len(nets)} nets including NC, {sum(map(len,self.pin.values()))} pins, {len(self.panel)} panel sites"
+  probes=sum(r.startswith('TP') for r in parts)
+  extra=f" and {probes} test pads" if probes else ""
+  self.count=f"{len(d.findall('.//design/sheet'))} sheets, {len(parts)-probes} parts{extra}, {len(nets)} nets including NC, {sum(map(len,self.pin.values()))} pins, {len(self.panel)} panel sites"
 
  # Net tracing. A part is named by its value, and pin selects its end on net x.
  def links(self,x,val,pin=None):

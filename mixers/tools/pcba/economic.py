@@ -43,8 +43,11 @@ def main():
             shutil.copyfile(core / name, tables / name)
         if rev == "P4":
             from check_economic import check
+            from probes import draw_probes
 
+            shutil.copyfile(core / "Test-points.csv", tables / "Test-points.csv")
             check(target)
+            draw_probes(target)
 
 
 if __name__ == "__main__":

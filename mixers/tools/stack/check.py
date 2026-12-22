@@ -11,6 +11,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import parity
+from production import verify_production
 import pcbnew as p
 from audio import check_audio, route_length
 from layout import (
@@ -24,6 +25,7 @@ from layout import (
     RAILS,
     RAW,
     ROOT,
+    TEST_NETS,
     bypass,
     fixed,
     read,
@@ -68,14 +70,15 @@ def main(work):
     run("sch", "export", "netlist", "--format", "kicadxml", "-o", work / "mix.xml", src)
     parts, pins, groups = read(work / "mix.xml")
     if P4:
-        # Compare with P1 after normalizing only the four local connector rows.
-        original_pins = dict(pins)
+        # Compare with P1 without the A2.10 probes and with P1's connector rows.
+        original_pins = {r: v for r, v in pins.items() if r not in TEST_NETS}
+        original_parts = {r: parts[r] for r in original_pins}
         with (ROOT / "boards/B-MIX/Stack.csv").open() as stream:
             for row in csv.DictReader(stream):
                 for side in NAMES:
                     original_pins[row[side]] = {**original_pins[row[side]], row["Pin"]: row["Net"]}
     summary = {
-        "schematic": "B-MIX A2.9",
+        "schematic": "B-MIX A2.10" if P4 else "B-MIX A2.9",
         "erc_violations": 0,
         "schematic_footprints": len(parts) - 4,
         "schematic_netlist_sha256": hashlib.sha256(
@@ -109,7 +112,7 @@ def main(work):
     ]
     if P4:
         summary["p1_stack_normalized_sha256"] = hashlib.sha256(
-            json.dumps([parts, original_pins], sort_keys=True).encode()
+            json.dumps([original_parts, original_pins], sort_keys=True).encode()
         ).hexdigest()
     stack = [["Face", "Engine", "Pin", "Net", "X mm", "Y mm"]]
     locked = fixed()
@@ -244,7 +247,10 @@ def main(work):
                 assert l == p.F_Cu
                 summing[n] += length(a, c)
             if n in RAILS[1:] + RAW:
-                assert w in (220000, 500000)
+                if P4 and n in (RAW[0], RAW[2]) and l == p.In2_Cu:
+                    assert w == 800000
+                else:
+                    assert w in (220000, 500000)
                 rails[n][str(w // 1000) + "um_mm"] += length(a, c)
                 # P4 keeps only the wider conductor where a trunk and
                 # a local bypass coincide on the way into a pad.
@@ -292,6 +298,7 @@ def main(work):
             "main_inverting_nodes_mm": {n: round(v, 3) for n, v in summing.items()},
         }
         if P4:
+            summary["boards"][name]["production"] = verify_production(b, name)
             summary["boards"][name]["audio_checks"] = check_audio(file)
     assert seen == set(parts)
     for a, b in [("J709", "J711"), ("J710", "J712")]:
@@ -308,7 +315,15 @@ def main(work):
     )
     table("Bypass.csv", bypasses)
     table("Stack.csv", stack)
-    table("Assembly.csv", assembly)
+    table("Assembly.csv", [row for row in assembly if row[1] not in TEST_NETS])
+    if P4:
+        probes = {row[1]: row for row in assembly if row[1] in TEST_NETS}
+        table("Test-points.csv", [
+            ["Reference", "Net", "Board", "Side", "Diameter mm", "X from left mm", "Y from top mm"],
+            *[[r, net, probes[r][0], "Top", 1.0 if r == "TP6" else 1.5,
+               round(probes[r][4] - EDGE[0], 3), round(probes[r][5] - EDGE[1], 3)]
+              for r, net in TEST_NETS.items()],
+        ])
     (OUT / "Validation.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
     )

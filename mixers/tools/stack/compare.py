@@ -6,6 +6,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pcbnew as p
+from layout import TEST_NETS, side
 
 BOARDS = Path(__file__).resolve().parents[2] / "boards"
 STACK = {"J709", "J710", "J711", "J712"}
@@ -51,6 +52,8 @@ def compare(xml):
             board = p.LoadBoard(str(BOARDS / folder / name / (name + ".kicad_pcb")))
             for fp in board.GetFootprints():
                 ref = fp.GetReference()
+                if ref in TEST_NETS:
+                    assert folder == "B-MIX-P4" and ("Face", "Engine")[side(ref)] == name
                 if ref == "MH1" and folder != "B-MIX":
                     assert all(not a.GetNetname() for a in fp.Pads())
                     continue
@@ -67,6 +70,11 @@ def compare(xml):
                     key = ref, pad.GetNumber()
                     assert key not in pads
                     pads[key] = pad.GetNetname()
+        if folder == "B-MIX-P4":
+            for ref, net in TEST_NETS.items():
+                assert pads.pop((ref, "1")) == net
+                size = "1.0" if ref == "TP6" else "1.5"
+                assert seen.pop(ref) == (net.split("/")[-1], f"MixerLocal:TestPad_{size}mm")
         assert seen.keys() == parts.keys() | STACK
         for ref, part in parts.items():
             assert seen[ref] == part, (folder, ref, seen[ref], part)
@@ -82,6 +90,8 @@ def compare(xml):
             "schematic pins,",
             len(stack),
             "stack pins",
+            len(TEST_NETS) if folder == "B-MIX-P4" else 0,
+            "additional probe pads",
         )
 
 

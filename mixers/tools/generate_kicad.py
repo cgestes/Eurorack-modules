@@ -94,6 +94,12 @@ def cell(p,x,y,ctrl):
  p.wire((x+16,y+3),(xo-13,y+3));p.left(xo-8,yo+3,G)
  return xo+12,yo
 
+def probe(p,number,x,y,net):
+ # Local labels preserve the original hierarchical net names and channel instances.
+ fp='MixerLocal:TestPad_1.0mm' if number==6 else None
+ p.obj('Probe',x,y,net.lstrip('@'),ref=f'TP{number}',fp=fp)
+ p.left(x-3,y,net)
+
 def channel(b,i):
  p=Page(b,'Channel_'+i,'Stereo channel    /    Input buffer, VCA, level, mute and meter','One sheet, six copies. L normals to R. The level knob, the mute ramp and B:CV add up as decibels of attenuation.',file='Channel',tile=int(i),left=('CV',))
  p.heading(15,30,'01     AC input and inverting buffer');p.heading(112,30,'02     SSI2164 Class AB VCA')
@@ -156,6 +162,8 @@ def channel(b,i):
   p.right(299,ys+3,'VC_'+s)
  p.txt(16,214,'Use 0.1% resistors in the 68k, 20k and gain-sum positions. They set the left/right match.',.95)
  tile_power(p,(241,112),(290,112),pitch=9)
+ for j,s in enumerate('LR'):
+  probe(p,9+2*int(i)+j,300,159+35*j,'VC_'+s)
 
 def summer(b,c):
  """One stereo bus. Used for the B:MIX main bus and, as a shared sheet, for the three B:SEND banks."""
@@ -210,6 +218,9 @@ def headphones(b):
   p.wire((155,y-3),(170,y-3));p.R(174,y-3,v.R_PHO,fp=R1206);p.right(178,y-3,'PH_'+s)
  b.mechanic['hpjack']=p.obj('TRS',268,80,'TRS 3.5')
  for j,s in enumerate(['PH_L','PH_R',G]):p.left(260,76+4*j,s)
+ for j,s in enumerate('LR'):
+  probe(p,7+j,49,66+46*j,'@BUS_'+s)
+  probe(p,9+j,208,55+46*j,'PH_'+s)
  note(p,16,144,'Before use','No relay and no limiter. Unplug the headphones before switching the rack on or off.',f'{v.R_PH} per side reduces drive. Check stereo heating at full volume with sustained signals.','Test on 32 ohm and 250 ohm dummy loads before wearing headphones.')
 
 def indicators(b):
@@ -391,6 +402,10 @@ def supply(b):
  for a,val in [(183,v.C_REG),(195,v.C_BYP),(230,v.C_BYP),(243,v.C_REG)]:p.shunt(a,52,'C',val)
  p.R(274,59,v.R_PRELOAD,True);p.left(274,55,F);p.left(274,63,G)
  p.txt(261,71,'Minimum load')
+ if b.name=='B-MIX':
+  p.heading(16,117,'Bench checks    /    Probe before stacking')
+  for j,net in enumerate((V,M,F,G,'RAW_P','RAW_N')):
+   probe(p,j+1,36+(j%3)*38,126+13*(j//3),net)
  note(p,163,85,'Layout','Check the -12 V electrolytic: + to ground, - to -12 V. Give the regulator copper.','Keep LED and headphone returns away from the summing and SSI2164 grounds.' if b.name=='B-MIX' else 'Keep the +5 V loops short.')
  if cv:note(p,16,103,'Single supply','The -12 V pins are open on purpose.')
  assert all(c['used']==len(DB[c['kind']]['units'])-1 for c in b.packages),'every chip section must be used or parked'
@@ -405,7 +420,7 @@ def index(b,rows,notes):
  """Index sheet: rows of (y, column pitch, box width, pages)."""
  for y,pitch,w,pages in rows:
   for n,c in enumerate(pages):b.root.sheet(c,16+(18 if c.io else 0)+n*pitch,y,w)
- note(b.root,16,190,b.name.replace('-',':')+'    '+v.REV,*notes)
+ note(b.root,16,190,b.name.replace('-',':')+'    '+(v.MIX_REV if b.name=='B-MIX' else v.REV),*notes)
 
 def build(dest):
  dest.mkdir(parents=True,exist_ok=False)
