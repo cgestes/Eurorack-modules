@@ -1,0 +1,186 @@
+============ P5 p5-engine test pads 20 on ['B.Cu'] attrs [(False, False, True, True, False, False)]
+   test pads on the other board: []
+  TP1   +12A   value +12A   panel (16.40, 100.30) dia 1.50 shape 0  other-net copper 0.28 mm (track POST6R); pour 0.18 mm GND; nearest exposed pad 3.14 mm (J711.36 BUS_R); nearest rear part 5.68 mm (J707); mask opening ['C,1.500000']
+          silk board     "+12A" at 3.05 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner )
+          silk Reference "TP1" at 3.39 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP1)
+  TP2   -12A   value -12A   panel (23.60, 98.30) dia 1.50 shape 0  other-net copper 0.16 mm (track PK_R); pour 0.18 mm GND; nearest exposed pad 1.90 mm (TP21.1 VC6L); nearest rear part 12.88 mm (J707); mask opening ['C,1.500000']
+          silk Reference "TP2" at 3.09 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP2)
+          silk board     "-12A" at 3.27 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner )
+  TP3   +5C    value +5C    panel (30.70, 67.80) dia 1.50 shape 0  other-net copper 0.28 mm (via GND); pour 0.18 mm GND; nearest exposed pad 2.35 mm (J712.23 Net-(C705-Pad1)); nearest rear part 7.14 mm (J704); mask opening ['C,1.500000']
+          silk board     "+5C" at 3.16 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner )
+          silk Reference "TP3" at 3.16 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP3)
+  TP4   GND    value GND    panel (23.10, 67.80) dia 1.50 shape 0  other-net copper 0.18 mm (track POST3R); pour none within 1 mm; nearest exposed pad 6.10 mm (TP3.1 +5C); nearest rear part 12.41 mm (J706); mask opening ['C,1.500000']
+          silk board     "GND" at 3.16 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner )
+          silk Reference "TP4" at 3.16 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP4)
+  TP5   RAW_P  value RAW_P  panel (43.00, 106.10) dia 1.50 shape 0  other-net copper 0.17 mm (via GND); pour 0.18 mm GND; nearest exposed pad 7.92 mm (J712.36 GND); nearest rear part 3.62 mm (J708); mask opening ['C,1.500000']
+          silk board     "POWER" at 2.69 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner )
+          silk Reference "TP5" at 3.55 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP5)
+  TP6   RAW_N  value RAW_N  panel (42.60, 75.20) dia 1.50 shape 0  other-net copper 1.40 mm (via +12A); pour 0.18 mm GND; nearest exposed pad 6.35 mm (J712.26 Net-(D706-A)); nearest rear part 4.32 mm (J708); mask opening ['C,1.500000']
+          silk Reference "TP6" at 3.55 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP6)
+          silk board     "RAW_N" at 3.55 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner )
+  TP7   BUS_L  value BUS_L  panel (14.50, 116.80) dia 1.50 shape 0  other-net copper 0.57 mm (track PK_L); pour 0.18 mm GND; nearest exposed pad 13.06 mm (TP8.1 BUS_R); nearest rear part 9.30 mm (J707); mask opening ['C,1.500000']
+          silk Reference "TP7" at 3.55 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP7)
+          silk board     "BUS_L" at 3.55 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner )
+  TP8   BUS_R  value BUS_R  panel (28.80, 113.40) dia 1.50 shape 0  other-net copper 0.36 mm (via GND); pour 0.18 mm GND; nearest exposed pad 11.93 mm (J712.36 GND); nearest rear part 14.34 mm (J708); mask opening ['C,1.500000']
+          silk Reference "TP8" at 3.55 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP8)
+          silk board     "BUS_R" at 3.55 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner )
+  TP11  VC1L   value VC_L   panel (30.00, 22.30) dia 1.50 shape 0  other-net copper 0.40 mm (track +5C); pour 0.18 mm GND; nearest exposed pad 3.05 mm (J712.5 GND); nearest rear part 7.80 mm (J704); mask opening ['C,1.500000']
+          silk Reference "TP11" at 3.11 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP11)
+          silk board     "VC1L" at 3.11 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner )
+  TP12  VC1R   value VC_R   panel (20.30, 21.60) dia 1.50 shape 0  other-net copper 0.20 mm (track +5C); pour 0.18 mm GND; nearest exposed pad 5.40 mm (TP13.1 VC2L); nearest rear part 9.66 mm (J705); mask opening ['C,1.500000']
+          silk Reference "TP12" at 3.11 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP12)
+          silk board     "VC1R" at 3.11 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner )
+  TP13  VC2L   value VC_L   panel (20.00, 28.50) dia 1.50 shape 0  other-net copper 1.06 mm (via GND); pour 0.18 mm GND; nearest exposed pad 5.40 mm (TP12.1 VC1R); nearest rear part 9.28 mm (J705); mask opening ['C,1.500000']
+          silk Reference "TP13" at 3.11 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP13)
+          silk board     "VC2L" at 3.11 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner )
+  TP14  VC2R   value VC_R   panel (30.40, 28.50) dia 1.50 shape 0  other-net copper 0.50 mm (via GND); pour 0.18 mm GND; nearest exposed pad 2.67 mm (J712.7 Net-(U202A-+)); nearest rear part 7.20 mm (J704); mask opening ['C,1.500000']
+          silk Reference "TP14" at 3.11 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP14)
+          silk board     "VC2R" at 3.11 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner )
+  TP15  VC3L   value VC_L   panel (24.50, 54.70) dia 1.50 shape 0  other-net copper 1.38 mm (track PEAK3); pour 0.18 mm GND; nearest exposed pad 4.20 mm (TP16.1 VC3R); nearest rear part 13.10 mm (J704); mask opening ['C,1.500000']
+          silk Reference "TP15" at 3.11 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP15)
+          silk board     "VC3L" at 3.11 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner )
+  TP16  VC3R   value VC_R   panel (30.20, 54.70) dia 1.50 shape 0  other-net copper 0.20 mm (via GND); pour 0.18 mm GND; nearest exposed pad 2.85 mm (J712.18 GND); nearest rear part 7.41 mm (J704); mask opening ['C,1.500000']
+          silk Reference "TP16" at 2.73 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP16)
+          silk board     "VC3R" at 2.73 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner )
+  TP17  VC4L   value VC_L   panel (21.00, 60.20) dia 1.50 shape 0  other-net copper 0.27 mm (track POST3R); pour 0.18 mm GND; nearest exposed pad 4.74 mm (TP15.1 VC3L); nearest rear part 10.28 mm (J705); mask opening ['C,1.500000']
+          silk Reference "TP17" at 3.11 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP17)
+          silk board     "VC4L" at 3.11 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner )
+  TP18  VC4R   value VC_R   panel (30.80, 60.20) dia 1.50 shape 0  other-net copper 0.20 mm (track +12A); pour 0.18 mm GND; nearest exposed pad 2.25 mm (J712.20 GND); nearest rear part 6.80 mm (J704); mask opening ['C,1.500000']
+          silk Reference "TP18" at 3.11 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP18)
+          silk board     "VC4R" at 3.11 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner )
+  TP19  VC5L   value VC_L   panel (22.00, 88.80) dia 1.50 shape 0  other-net copper 0.16 mm (track Net-(D501-Pad2)); pour 0.18 mm GND; nearest exposed pad 4.61 mm (TP21.1 VC6L); nearest rear part 11.57 mm (J707); mask opening ['C,1.500000']
+          silk Reference "TP19" at 3.11 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP19)
+          silk board     "VC5L" at 3.11 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner )
+  TP20  VC5R   value VC_R   panel (27.30, 82.10) dia 1.50 shape 0  other-net copper 0.17 mm (via PEAK5); pour 0.18 mm GND; nearest exposed pad 5.75 mm (J712.29 Net-(U602B-+)); nearest rear part 10.30 mm (J708); mask opening ['C,1.500000']
+          silk board     "VC5R" at 3.11 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner )
+          silk Reference "TP20" at 3.11 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP20)
+  TP21  VC6L   value VC_L   panel (23.00, 94.90) dia 1.50 shape 0  other-net copper 0.16 mm (track PK_R); pour 0.18 mm GND; nearest exposed pad 1.90 mm (TP2.1 -12A); nearest rear part 12.28 mm (J707); mask opening ['C,1.500000']
+          silk Reference "TP21" at 3.11 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP21)
+          silk board     "VC6L" at 3.11 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner )
+  TP22  VC6R   value VC_R   panel (31.50, 98.00) dia 1.50 shape 0  other-net copper 0.98 mm (track PK_R); pour 0.18 mm GND; nearest exposed pad 1.55 mm (J712.35 GND); nearest rear part 6.10 mm (J708); mask opening ['C,1.500000']
+          silk Reference "TP22" at 3.11 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP22)
+          silk board     "VC6R" at 3.11 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner )
+   smallest gap to other-net copper: 0.16 mm; smallest gap to another exposed pad: 1.55 mm; bottom paste file in ZIP: none
+   rear-side parts: [('J704', 'CV IN', 'IDC-Header_2x13_P2.54mm_Vertical'), ('J705', 'ROW OUT', 'IDC-Header_2x12_P2.54mm_Vertical'), ('J706', 'MAIN UP', 'IDC-Header_2x03_P2.54mm_Vertical'), ('J707', 'MAIN DOWN', 'IDC-Header_2x03_P2.54mm_Vertical'), ('J708', 'POWER', 'IDC-Header_2x05_P2.54mm_Vertical')]
+   J708 POWER      10 pins at panel x 42.08..44.62, y 85.92..96.08 (long axis y); ribbon 12.7 mm wide leaves along x; courtyard [38.35, 80.27, 48.34, 101.72]
+        TP1 +12A lies in the strip of this cable, 27.0 mm left (panel -x) of the header centre line (board side)
+        TP2 -12A lies in the strip of this cable, 19.8 mm left (panel -x) of the header centre line (board side)
+        TP19 VC5L lies in the strip of this cable, 21.4 mm left (panel -x) of the header centre line (board side)
+        TP20 VC5R lies in the strip of this cable, 16.1 mm left (panel -x) of the header centre line (board side)
+        TP21 VC6L lies in the strip of this cable, 20.4 mm left (panel -x) of the header centre line (board side)
+        TP22 VC6R lies in the strip of this cable, 11.9 mm left (panel -x) of the header centre line (board side)
+   J704 CV IN      26 pins at panel x 42.08..44.62, y 29.76..60.24 (long axis y); ribbon 33.0 mm wide leaves along x; courtyard [38.35, 24.11, 48.34, 65.88]
+        TP13 VC2L lies in the strip of this cable, 23.4 mm left (panel -x) of the header centre line (board side)
+        TP14 VC2R lies in the strip of this cable, 13.0 mm left (panel -x) of the header centre line (board side)
+        TP15 VC3L lies in the strip of this cable, 18.9 mm left (panel -x) of the header centre line (board side)
+        TP16 VC3R lies in the strip of this cable, 13.2 mm left (panel -x) of the header centre line (board side)
+        TP17 VC4L lies in the strip of this cable, 22.4 mm left (panel -x) of the header centre line (board side)
+        TP18 VC4R lies in the strip of this cable, 12.6 mm left (panel -x) of the header centre line (board side)
+   J707 MAIN DOWN  6 pins at panel x 3.70..6.24, y 97.09..102.17 (long axis y); ribbon 7.6 mm wide leaves along x; courtyard [-0.02, 91.44, 9.97, 107.82]
+        TP1 +12A lies in the strip of this cable, 11.4 mm right (panel +x) of the header centre line (board side)
+        TP2 -12A lies in the strip of this cable, 18.6 mm right (panel +x) of the header centre line (board side)
+        TP5 RAW_P lies in the strip of this cable, 38.0 mm right (panel +x) of the header centre line (board side)
+        TP21 VC6L lies in the strip of this cable, 18.0 mm right (panel +x) of the header centre line (board side)
+        TP22 VC6R lies in the strip of this cable, 26.5 mm right (panel +x) of the header centre line (board side)
+   J706 MAIN UP    6 pins at panel x 3.70..6.24, y 74.23..79.31 (long axis y); ribbon 7.6 mm wide leaves along x; courtyard [-0.02, 68.58, 9.97, 84.96]
+        TP6 RAW_N lies in the strip of this cable, 37.6 mm right (panel +x) of the header centre line (board side)
+        TP20 VC5R lies in the strip of this cable, 22.3 mm right (panel +x) of the header centre line (board side)
+   J705 ROW OUT    24 pins at panel x 3.70..6.24, y 28.51..56.45 (long axis y); ribbon 30.5 mm wide leaves along x; courtyard [-0.02, 22.86, 9.97, 62.09]
+        TP13 VC2L lies in the strip of this cable, 15.0 mm right (panel +x) of the header centre line (board side)
+        TP14 VC2R lies in the strip of this cable, 25.4 mm right (panel +x) of the header centre line (board side)
+        TP15 VC3L lies in the strip of this cable, 19.5 mm right (panel +x) of the header centre line (board side)
+        TP16 VC3R lies in the strip of this cable, 25.2 mm right (panel +x) of the header centre line (board side)
+        TP17 VC4L lies in the strip of this cable, 16.0 mm right (panel +x) of the header centre line (board side)
+        TP18 VC4R lies in the strip of this cable, 25.8 mm right (panel +x) of the header centre line (board side)
+   board edge x 0.17..49.95
+============ CL cl-main test pads 20 on ['B.Cu'] attrs [(False, False, True, True, False, False)]
+   test pads on the other board: []
+  TP1   +12A   value +12A   panel (29.50, 113.50) dia 1.50 shape 0  other-net copper 1.24 mm (via GND); pour 0.23 mm GND; nearest exposed pad 2.50 mm (TP4.1 GND); nearest rear part 17.76 mm (J707); mask opening ['C,1.500000']
+          silk Reference "TP1" at 2.51 mm from the pad centre, height 0.80, line 0.15, angle 0.0, mirrored True (owner TP1)
+          silk board     "B:MIX MAIN  A2.10" at 3.14 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner )
+  TP2   -12A   value -12A   panel (27.00, 84.50) dia 1.50 shape 0  other-net copper 0.18 mm (track BUS_L); pour 0.23 mm GND; nearest exposed pad 1.60 mm (J710.29 RF6R); nearest rear part 8.08 mm (U706); mask opening ['C,1.500000']
+          silk Reference "TP2" at 2.44 mm from the pad centre, height 0.80, line 0.15, angle 0.0, mirrored True (owner TP2)
+          silk Value     "-12A" at 3.30 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP2)
+  TP3   +5C    value +5C    panel (39.50, 113.50) dia 1.50 shape 0  other-net copper 0.81 mm (via GND); pour 0.23 mm GND; nearest exposed pad 3.60 mm (TP20.1 VC5R); nearest rear part 25.33 mm (U706); mask opening ['C,1.500000']
+          silk Reference "TP3" at 2.44 mm from the pad centre, height 0.80, line 0.15, angle 0.0, mirrored True (owner TP3)
+          silk Value     "+5C" at 2.81 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP3)
+  TP4   GND    value GND    panel (33.50, 113.50) dia 1.50 shape 0  other-net copper 0.57 mm (via +12A); pour none within 1 mm; nearest exposed pad 2.50 mm (TP1.1 +12A); nearest rear part 20.83 mm (U706); mask opening ['C,1.500000']
+          silk Reference "TP4" at 2.48 mm from the pad centre, height 0.80, line 0.15, angle 0.0, mirrored True (owner TP4)
+          silk Value     "GND" at 2.74 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP4)
+  TP5   RAW_P  value RAW_P  panel (39.50, 78.50) dia 1.50 shape 0  other-net copper 1.23 mm (via GND); pour 0.23 mm GND; nearest exposed pad 3.11 mm (J712.26 KNOB5); nearest rear part 2.95 mm (J708); mask opening ['C,1.500000']
+          silk Reference "TP5" at 2.44 mm from the pad centre, height 0.80, line 0.15, angle 0.0, mirrored True (owner TP5)
+          silk Reference "J708" at 3.27 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner J708)
+  TP6   RAW_N  value RAW_N  panel (32.00, 52.40) dia 1.50 shape 0  other-net copper 0.19 mm (track POST2R); pour 0.23 mm GND; nearest exposed pad 1.20 mm (J712.16 MUTE3); nearest rear part 6.12 mm (J708); mask opening ['C,1.500000']
+          silk Reference "TP6" at 2.51 mm from the pad centre, height 0.80, line 0.15, angle 0.0, mirrored True (owner TP6)
+          silk Value     "RAW_N" at 3.57 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP6)
+  TP7   BUS_L  value BUS_L  panel (31.60, 103.50) dia 1.50 shape 0  other-net copper 0.55 mm (via /Channel_5/FCV_L); pour 0.23 mm GND; nearest exposed pad 1.30 mm (TP8.1 BUS_R); nearest rear part 13.39 mm (U706); mask opening ['C,1.500000']
+          silk Reference "TP7" at 2.51 mm from the pad centre, height 0.80, line 0.15, angle 0.0, mirrored True (owner TP7)
+          silk Value     "BUS_L" at 3.45 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP7)
+  TP8   BUS_R  value BUS_R  panel (31.60, 106.30) dia 1.50 shape 0  other-net copper 0.18 mm (track PK_R); pour 0.23 mm GND; nearest exposed pad 1.30 mm (TP7.1 BUS_L); nearest rear part 14.72 mm (U706); mask opening ['C,1.500000']
+          silk Reference "TP8" at 2.51 mm from the pad centre, height 0.80, line 0.15, angle 0.0, mirrored True (owner TP8)
+          silk Reference "TP7" at 3.12 mm from the pad centre, height 0.80, line 0.15, angle 0.0, mirrored True (owner TP7)
+  TP11  VC1L   value VC1L   panel (13.30, 39.50) dia 1.50 shape 0  other-net copper 0.18 mm (track UP_REF); pour 0.23 mm GND; nearest exposed pad 1.30 mm (TP12.1 VC1R); nearest rear part 1.56 mm (J704); mask opening ['C,1.500000']
+          silk Reference "TP11" at 2.80 mm from the pad centre, height 0.80, line 0.15, angle 0.0, mirrored True (owner TP11)
+          silk Value     "VC1L" at 3.12 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP11)
+  TP12  VC1R   value VC1R   panel (13.30, 42.30) dia 1.50 shape 0  other-net copper 0.90 mm (track UP_REF); pour 0.23 mm GND; nearest exposed pad 1.30 mm (TP11.1 VC1L); nearest rear part 1.56 mm (J704); mask opening ['C,1.500000']
+          silk Reference "TP12" at 2.80 mm from the pad centre, height 0.80, line 0.15, angle 0.0, mirrored True (owner TP12)
+          silk Value     "VC1R" at 3.12 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP12)
+  TP13  VC2L   value VC2L   panel (13.30, 12.40) dia 1.50 shape 0  other-net copper 0.20 mm (track +12A); pour 0.23 mm GND; nearest exposed pad 1.30 mm (TP14.1 VC2R); nearest rear part 1.56 mm (J706); mask opening ['C,1.500000']
+          silk Reference "TP13" at 2.80 mm from the pad centre, height 0.80, line 0.15, angle 0.0, mirrored True (owner TP13)
+          silk Value     "VC2L" at 3.12 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP13)
+  TP14  VC2R   value VC2R   panel (13.30, 15.20) dia 1.50 shape 0  other-net copper 0.17 mm (track +12A); pour 0.23 mm GND; nearest exposed pad 1.30 mm (TP13.1 VC2L); nearest rear part 1.14 mm (U701); mask opening ['C,1.500000']
+          silk Reference "TP14" at 2.84 mm from the pad centre, height 0.80, line 0.15, angle 0.0, mirrored True (owner TP14)
+          silk Reference "J706" at 2.97 mm from the pad centre, height 1.00, line 0.15, angle 90.0, mirrored True (owner J706)
+  TP15  VC3L   value VC3L   panel (13.30, 74.00) dia 1.50 shape 0  other-net copper 0.30 mm (track CV6R); pour 0.23 mm GND; nearest exposed pad 1.30 mm (TP16.1 VC3R); nearest rear part 2.22 mm (J704); mask opening ['C,1.500000']
+          silk Reference "TP15" at 2.80 mm from the pad centre, height 0.80, line 0.15, angle 0.0, mirrored True (owner TP15)
+          silk Value     "VC3L" at 3.12 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP15)
+  TP16  VC3R   value VC3R   panel (13.30, 76.80) dia 1.50 shape 0  other-net copper 0.20 mm (track POST5R); pour 0.23 mm GND; nearest exposed pad 1.30 mm (TP15.1 VC3L); nearest rear part 4.46 mm (J704); mask opening ['C,1.500000']
+          silk Reference "TP16" at 2.80 mm from the pad centre, height 0.80, line 0.15, angle 0.0, mirrored True (owner TP16)
+          silk Value     "VC3R" at 3.12 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP16)
+  TP17  VC4L   value VC4L   panel (20.50, 53.00) dia 1.50 shape 0  other-net copper 0.18 mm (track RF4L); pour 0.23 mm GND; nearest exposed pad 1.30 mm (TP18.1 VC4R); nearest rear part 3.88 mm (U704); mask opening ['C,1.500000']
+          silk Reference "TP17" at 2.88 mm from the pad centre, height 0.80, line 0.15, angle 0.0, mirrored True (owner TP17)
+          silk Value     "VC4L" at 3.11 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP17)
+  TP18  VC4R   value VC4R   panel (20.50, 55.80) dia 1.50 shape 0  other-net copper 0.18 mm (track /Channel_4/N_L); pour 0.23 mm GND; nearest exposed pad 1.30 mm (TP17.1 VC4L); nearest rear part 1.33 mm (U704); mask opening ['C,1.500000']
+          silk Reference "TP18" at 2.88 mm from the pad centre, height 0.80, line 0.15, angle 0.0, mirrored True (owner TP18)
+          silk Value     "VC4R" at 3.21 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP18)
+  TP19  VC5L   value VC5L   panel (39.50, 105.60) dia 1.50 shape 0  other-net copper 0.18 mm (track Net-(U502D-+)); pour 0.23 mm GND; nearest exposed pad 1.30 mm (TP20.1 VC5R); nearest rear part 21.50 mm (U706); mask opening ['C,1.500000']
+          silk Reference "TP19" at 2.80 mm from the pad centre, height 0.80, line 0.15, angle 0.0, mirrored True (owner TP19)
+          silk Value     "VC5L" at 3.12 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP19)
+  TP20  VC5R   value VC5R   panel (39.50, 108.40) dia 1.50 shape 0  other-net copper 0.17 mm (via /Channel_5/V_MUTE); pour 0.23 mm GND; nearest exposed pad 1.30 mm (TP19.1 VC5L); nearest rear part 22.62 mm (U706); mask opening ['C,1.500000']
+          silk Reference "TP20" at 2.80 mm from the pad centre, height 0.80, line 0.15, angle 0.0, mirrored True (owner TP20)
+          silk Value     "VC5R" at 3.12 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP20)
+  TP21  VC6L   value VC6L   panel (39.50, 98.00) dia 1.50 shape 0  other-net copper 0.18 mm (track MUTE6); pour 0.23 mm GND; nearest exposed pad 1.30 mm (TP22.1 VC6R); nearest rear part 20.11 mm (U706); mask opening ['C,1.500000']
+          silk Reference "TP21" at 2.80 mm from the pad centre, height 0.80, line 0.15, angle 0.0, mirrored True (owner TP21)
+          silk Value     "VC6L" at 3.12 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP21)
+  TP22  VC6R   value VC6R   panel (39.50, 100.80) dia 1.50 shape 0  other-net copper 0.17 mm (via /Channel_5/V_MUTE); pour 0.23 mm GND; nearest exposed pad 1.30 mm (TP21.1 VC6L); nearest rear part 20.31 mm (U706); mask opening ['C,1.500000']
+          silk Reference "TP22" at 2.80 mm from the pad centre, height 0.80, line 0.15, angle 0.0, mirrored True (owner TP22)
+          silk Value     "VC6R" at 3.12 mm from the pad centre, height 1.00, line 0.15, angle 0.0, mirrored True (owner TP22)
+   smallest gap to other-net copper: 0.17 mm; smallest gap to another exposed pad: 1.20 mm; bottom paste file in ZIP: none
+   rear-side parts: [('J704', 'CV IN', 'IDC-Header_2x13_P2.54mm_Vertical'), ('J705', 'ROW OUT', 'IDC-Header_2x12_P2.54mm_Vertical'), ('J706', 'MAIN UP', 'IDC-Header_2x03_P2.54mm_Vertical'), ('J707', 'MAIN DOWN', 'IDC-Header_2x03_P2.54mm_Vertical'), ('J708', 'POWER', 'IDC-Header_2x05_P2.54mm_Vertical'), ('U701', 'SSI2164', 'SOIC-16_3.9x9.9mm_P1.27mm'), ('U704', 'SSI2164', 'SOIC-16_3.9x9.9mm_P1.27mm'), ('U706', 'SSI2164', 'SOIC-16_3.9x9.9mm_P1.27mm')]
+   J704 CV IN      26 pins at panel x 4.73..7.27, y 36.00..66.48 (long axis y); ribbon 33.0 mm wide leaves along x; courtyard [1.0, 30.35, 10.99, 72.12]
+        TP6 RAW_N lies in the strip of this cable, 26.0 mm right (panel +x) of the header centre line (board side)
+        TP11 VC1L lies in the strip of this cable, 7.3 mm right (panel +x) of the header centre line (board side)
+        TP12 VC1R lies in the strip of this cable, 7.3 mm right (panel +x) of the header centre line (board side)
+        TP17 VC4L lies in the strip of this cable, 14.5 mm right (panel +x) of the header centre line (board side)
+        TP18 VC4R lies in the strip of this cable, 14.5 mm right (panel +x) of the header centre line (board side)
+   J708 POWER      10 pins at panel x 42.53..45.07, y 59.00..69.16 (long axis y); ribbon 12.7 mm wide leaves along x; courtyard [38.81, 53.35, 48.79, 74.8]
+        TP15 VC3L lies in the strip of this cable, 30.5 mm left (panel -x) of the header centre line (board side)
+        TP18 VC4R lies in the strip of this cable, 23.3 mm left (panel -x) of the header centre line (board side)
+   J705 ROW OUT    24 pins at panel x 42.53..45.07, y 15.00..42.94 (long axis y); ribbon 30.5 mm wide leaves along x; courtyard [38.81, 9.35, 48.79, 48.58]
+        TP11 VC1L lies in the strip of this cable, 30.5 mm left (panel -x) of the header centre line (board side)
+        TP12 VC1R lies in the strip of this cable, 30.5 mm left (panel -x) of the header centre line (board side)
+        TP13 VC2L lies in the strip of this cable, 30.5 mm left (panel -x) of the header centre line (board side)
+        TP14 VC2R lies in the strip of this cable, 30.5 mm left (panel -x) of the header centre line (board side)
+   J706 MAIN UP    6 pins at panel x 4.73..7.27, y 15.00..20.08 (long axis y); ribbon 7.6 mm wide leaves along x; courtyard [1.0, 9.35, 10.99, 25.73]
+        TP13 VC2L lies in the strip of this cable, 7.3 mm right (panel +x) of the header centre line (board side)
+        TP14 VC2R lies in the strip of this cable, 7.3 mm right (panel +x) of the header centre line (board side)
+   J707 MAIN DOWN  6 pins at panel x 4.73..7.27, y 104.00..109.08 (long axis y); ribbon 7.6 mm wide leaves along x; courtyard [1.0, 98.35, 10.99, 114.73]
+        TP1 +12A lies in the strip of this cable, 23.5 mm right (panel +x) of the header centre line (board side)
+        TP3 +5C lies in the strip of this cable, 33.5 mm right (panel +x) of the header centre line (board side)
+        TP4 GND lies in the strip of this cable, 27.5 mm right (panel +x) of the header centre line (board side)
+        TP7 BUS_L lies in the strip of this cable, 25.6 mm right (panel +x) of the header centre line (board side)
+        TP8 BUS_R lies in the strip of this cable, 25.6 mm right (panel +x) of the header centre line (board side)
+        TP19 VC5L lies in the strip of this cable, 33.5 mm right (panel +x) of the header centre line (board side)
+        TP20 VC5R lies in the strip of this cable, 33.5 mm right (panel +x) of the header centre line (board side)
+        TP22 VC6R lies in the strip of this cable, 33.5 mm right (panel +x) of the header centre line (board side)
+   board edge x 0.55..49.93

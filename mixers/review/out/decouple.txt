@@ -1,0 +1,28 @@
+================ P5
+IC supply pins: 34; nearest 100n pad, straight line: max 2.16 mean 1.95 mm
+pins whose capacitor is reached only through a plane or pour (no track path on the net): 0
+track path pin to capacitor: max 2.11 mean 1.75 mm; paths that use a via: 0 of 34
+capacitor ground pad to nearest ground via: max 0.87 mean 0.79 mm
+capacitors on the opposite side of the board from the chip: []
+   Engine U711 74HC14 pin 14 +5C -> C737  straight 2.00  path 2.11 mm, 0 via, min w 0.22  gnd via 0.72
+   Engine U502 TLV9064 pin 4 +5C -> C521  straight 1.98  path 2.07 mm, 0 via, min w 0.22  gnd via 0.77
+   Engine U302 TLV9064 pin 4 +5C -> C321  straight 1.98  path 2.07 mm, 0 via, min w 0.22  gnd via 0.77
+   Engine U102 TLV9064 pin 4 +5C -> C121  straight 1.98  path 2.07 mm, 0 via, min w 0.22  gnd via 0.77
+   Engine U701 SSI2164 pin 16 +12A -> C722  straight 1.98  path 2.00 mm, 0 via, min w 0.22  gnd via 0.77
+   Engine U704 SSI2164 pin 16 +12A -> C726  straight 1.98  path 2.00 mm, 0 via, min w 0.22  gnd via 0.77
+   Engine U706 SSI2164 pin 16 +12A -> C729  straight 1.98  path 2.00 mm, 0 via, min w 0.22  gnd via 0.82
+   Face U703 74HC14 pin 14 +5C -> C725  straight 1.91  path 1.90 mm, 0 via, min w 0.22  gnd via 0.86
+================ CL
+IC supply pins: 34; nearest 100n pad, straight line: max 2.16 mean 1.51 mm
+pins whose capacitor is reached only through a plane or pour (no track path on the net): 0
+track path pin to capacitor: max 2.83 mean 1.06 mm; paths that use a via: 6 of 34
+capacitor ground pad to nearest ground via: max 1.06 mean 0.70 mm
+capacitors on the opposite side of the board from the chip: [('U701', 'C722'), ('U701', 'C723'), ('U704', 'C726'), ('U704', 'C727'), ('U706', 'C729'), ('U706', 'C730')]
+   main U706 SSI2164 pin 9 -12A -> C730  straight 0.06  path 2.83 mm, 1 via, min w 0.30  gnd via 0.69
+   main U704 SSI2164 pin 9 -12A -> C727  straight 0.15  path 1.98 mm, 1 via, min w 0.30  gnd via 1.06
+   main U704 SSI2164 pin 16 +12A -> C726  straight 0.11  path 1.31 mm, 1 via, min w 0.30  gnd via 0.69
+   main U701 SSI2164 pin 9 -12A -> C723  straight 0.04  path 1.31 mm, 1 via, min w 0.30  gnd via 0.69
+   control U702 TLV9064 pin 4 +5C -> C724  straight 2.16  path 1.17 mm, 0 via, min w 0.30  gnd via 0.68
+   control U711 74HC14 pin 14 +5C -> C737  straight 1.59  path 1.14 mm, 0 via, min w 0.30  gnd via 0.67
+   control U707 TLV9064 pin 4 +5C -> C731  straight 2.16  path 1.12 mm, 0 via, min w 0.30  gnd via 0.69
+   control U709 OPA1688 pin 8 +12A -> C734  straight 1.52  path 1.10 mm, 0 via, min w 0.20  gnd via 0.69

@@ -1,0 +1,124 @@
+============ p5-face
+track widths: [(0.15, 1187), (0.22, 9), (0.5, 169)]
+vias (dia, drill): [((0.5, 0.25), 281)]
+plated holes, by footprint (pad size, drill, smallest ring, count):
+   ring 0.250  pad (2.6, 1.65) drill (2.1, 1.0)  PJ301M12 x42  e.g. J202.S
+   ring 0.250  pad (1.8, 2.8) drill (1.1, 2.3)  Alpha_T18_single x12  e.g. RV101.
+   ring 0.250  pad (2.6, 1.65) drill (2.1, 1.0)  PJ366ST x3  e.g. J703.R
+   ring 0.250  pad (1.8, 2.8) drill (1.1, 2.3)  Alpha_T18_dual x2  e.g. RV701.
+   ring 0.350  pad (1.8, 1.8) drill (1.1, 1.1)  DW9 x18  e.g. SW201.1
+   ring 0.350  pad (1.7, 1.7) drill (1.0, 1.0)  PinSocket_1x36_P2.54mm_Vertical x72  e.g. J710.1
+   ring 0.375  pad (1.75, 1.75) drill (1.0, 1.0)  Alpha_T18_single x18  e.g. RV101.1
+   ring 0.375  pad (1.75, 1.75) drill (1.0, 1.0)  Alpha_T18_dual x6  e.g. RV701.1
+non-plated holes: [((3.0, 3.0), 15)]
+closest drilled holes, edge to edge: {'npth-pth': (1.38, 'J402.', 'J402.TN', [117.57, 106.0]), 'npth-via': (0.368, 'via', 'J302.', [115.6, 90.3]), 'pth-pth': (1.44, 'SW601.1', 'SW601.2', [128.05, 140.54]), 'pth-via': (0.574, 'via', 'J302.TN', [116.5, 87.7]), 'via-via': (0.408, 'via', 'via', [121.7, 146.4])}
+closest other-net track to a hole edge: {'npth hole to track': (0.207, 'J602.', 'OK_L', 'In2.Cu', [117.57, 138.0]), 'pth hole to track': (0.405, 'J202.TN', 'GND', 'B.Cu', [117.02, 70.62]), 'via hole to track': (0.283, 'via', '+5C', 'B.Cu', [125.45, 137.0])}
+closest track to Edge.Cuts (board file outline only): 0.575 ('Net-(C707-Pad2)', 'B.Cu', [126.5, 158.0])  edge items 4
+silk texts: 78 total, 65 references; sizes (h, thickness): [((1.0, 0.15), 78)]
+   reference angles by layer: {('F.Silkscreen', 90): 23, ('F.Silkscreen', 0): 21, ('B.Silkscreen', 0): 13, ('B.Silkscreen', 90): 8}
+   footprints 193, with visible silk reference 65
+   other silk text: [(('F.Silkscreen', 'G'), 6), (('F.Silkscreen', 'R'), 6), (('F.Silkscreen', 'B:MIX P5'), 1)]
+============ p5-engine
+track widths: [(0.15, 2622), (0.22, 51), (0.5, 272), (0.8, 9)]
+vias (dia, drill): [((0.5, 0.25), 645)]
+plated holes, by footprint (pad size, drill, smallest ring, count):
+   ring 0.350  pad (1.7, 1.7) drill (1.0, 1.0)  PinHeader_1x36_P2.54mm_Vertical x72  e.g. J711.1
+   ring 0.350  pad (1.7, 1.7) drill (1.0, 1.0)  IDC-Header_2x05_P2.54mm_Vertical x10  e.g. J708.1
+   ring 0.350  pad (1.7, 1.7) drill (1.0, 1.0)  IDC-Header_2x13_P2.54mm_Vertical x26  e.g. J704.1
+   ring 0.350  pad (1.7, 1.7) drill (1.0, 1.0)  IDC-Header_2x03_P2.54mm_Vertical x12  e.g. J707.1
+   ring 0.350  pad (1.7, 1.7) drill (1.0, 1.0)  IDC-Header_2x12_P2.54mm_Vertical x24  e.g. J705.1
+non-plated holes: []
+closest drilled holes, edge to edge: {'pth-pth': (1.54, 'J712.8', 'J712.9', [134.65, 69.78]), 'pth-via': (0.63, 'via', 'J711.28', [112.3, 119.5]), 'via-via': (0.35, 'via', 'via', [136.6, 131.45])}
+closest other-net track to a hole edge: {'pth hole to track': (0.505, 'J711.28', '/Channel_5/N_R', 'F.Cu', [111.66, 120.58]), 'via hole to track': (0.277, 'via', '/Channel_1/N_L', 'In2.Cu', [119.17, 56.4])}
+closest track to Edge.Cuts (board file outline only): 0.475 ('POST1L', 'F.Cu', [101.7, 52.7])  edge items 4
+silk texts: 87 total, 60 references; sizes (h, thickness): [((1.0, 0.15), 86), ((1.05, 0.15), 1)]
+   reference angles by layer: {('F.Silkscreen', 0): 19, ('F.Silkscreen', 90): 16, ('B.Silkscreen', 0): 22, ('B.Silkscreen', 90): 3}
+   footprints 403, with visible silk reference 60
+   other silk text: [(('B.Silkscreen', 'BUS_L'), 1), (('B.Silkscreen', 'VC2L'), 1), (('B.Silkscreen', 'VC1R'), 1), (('B.Silkscreen', 'VC4L'), 1), (('B.Silkscreen', 'VC5L'), 1), (('B.Silkscreen', '+12A'), 1), (('B.Silkscreen', 'VC6L'), 1), (('B.Silkscreen', 'GND'), 1), (('B.Silkscreen', '-12A'), 1), (('B.Silkscreen', 'VC3L'), 1), (('B.Silkscreen', 'VC5R'), 1), (('B.Silkscreen', 'BUS_R'), 1)]
+============ p5-panel
+track widths: [(0.15, 3809), (0.22, 60), (0.5, 441), (0.8, 9)]
+vias (dia, drill): [((0.5, 0.25), 926)]
+plated holes, by footprint (pad size, drill, smallest ring, count):
+   ring 0.250  pad (2.6, 1.65) drill (2.1, 1.0)  PJ301M12 x42  e.g. J202.S
+   ring 0.250  pad (1.8, 2.8) drill (1.1, 2.3)  Alpha_T18_single x12  e.g. RV101.
+   ring 0.250  pad (2.6, 1.65) drill (2.1, 1.0)  PJ366ST x3  e.g. J703.R
+   ring 0.250  pad (1.8, 2.8) drill (1.1, 2.3)  Alpha_T18_dual x2  e.g. RV701.
+   ring 0.350  pad (1.7, 1.7) drill (1.0, 1.0)  PinHeader_1x36_P2.54mm_Vertical x72  e.g. J711.1
+   ring 0.350  pad (1.7, 1.7) drill (1.0, 1.0)  PinSocket_1x36_P2.54mm_Vertical x72  e.g. J710.1
+   ring 0.350  pad (1.7, 1.7) drill (1.0, 1.0)  IDC-Header_2x05_P2.54mm_Vertical x10  e.g. J708.1
+   ring 0.350  pad (1.7, 1.7) drill (1.0, 1.0)  IDC-Header_2x13_P2.54mm_Vertical x26  e.g. J704.1
+   ring 0.350  pad (1.8, 1.8) drill (1.1, 1.1)  DW9 x18  e.g. SW201.1
+   ring 0.350  pad (1.7, 1.7) drill (1.0, 1.0)  IDC-Header_2x03_P2.54mm_Vertical x12  e.g. J707.1
+   ring 0.350  pad (1.7, 1.7) drill (1.0, 1.0)  IDC-Header_2x12_P2.54mm_Vertical x24  e.g. J705.1
+   ring 0.375  pad (1.75, 1.75) drill (1.0, 1.0)  Alpha_T18_single x18  e.g. RV101.1
+   ring 0.375  pad (1.75, 1.75) drill (1.0, 1.0)  Alpha_T18_dual x6  e.g. RV701.1
+non-plated holes: [((0.6, 0.6), 60), ((1.15, 1.15), 3), ((3.0, 3.0), 15)]
+closest drilled holes, edge to edge: {'npth-npth': (0.35, 'MH1.', 'MH1.', [116.83, 128.75]), 'npth-pth': (1.38, 'J302.', 'J302.TN', [99.36, 80.75]), 'npth-via': (0.368, 'via', 'J302.', [101.33, 81.05]), 'pth-pth': (1.44, 'SW601.1', 'SW601.2', [88.88, 131.29]), 'pth-via': (0.574, 'via', 'J302.TN', [100.43, 78.45]), 'via-via': (0.35, 'via', 'via', [157.53, 122.75])}
+closest other-net track to a hole edge: {'npth hole to track': (0.207, 'J602.', 'F_OK_L', 'In1.Cu', [99.36, 128.75]), 'pth hole to track': (0.405, 'J202.TN', 'F_GND', 'F.Cu', [99.91, 61.37]), 'via hole to track': (0.277, 'via', 'E_POST3R', 'In2.Cu', [141.6, 128.0])}
+closest track to Edge.Cuts (board file outline only): 0.475 ('E_POST1L', 'F.Cu', [135.53, 40.55])  edge items 52
+silk texts: 165 total, 125 references; sizes (h, thickness): [((1.0, 0.15), 164), ((1.05, 0.15), 1)]
+   reference angles by layer: {('F.Silkscreen', 0): 32, ('F.Silkscreen', 90): 24, ('B.Silkscreen', 0): 43, ('B.Silkscreen', 90): 26}
+   footprints 597, with visible silk reference 125
+   other silk text: [(('B.Silkscreen', 'G'), 6), (('B.Silkscreen', 'R'), 6), (('B.Silkscreen', 'BUS_L'), 1), (('B.Silkscreen', 'VC2L'), 1), (('B.Silkscreen', 'VC1R'), 1), (('B.Silkscreen', 'VC4L'), 1), (('B.Silkscreen', 'VC5L'), 1), (('B.Silkscreen', '+12A'), 1), (('B.Silkscreen', 'VC6L'), 1), (('B.Silkscreen', 'GND'), 1), (('B.Silkscreen', '-12A'), 1), (('B.Silkscreen', 'VC3L'), 1)]
+============ cl-control
+track widths: [(0.2, 1139), (0.3, 120)]
+vias (dia, drill): [((0.5, 0.3), 415)]
+plated holes, by footprint (pad size, drill, smallest ring, count):
+   ring 0.200  pad (1.7, 1.4) drill (1.0, 1.0)  Stack_1x36_pins x72  e.g. J711.1
+   ring 0.250  pad (1.8, 2.8) drill (1.1, 2.3)  Alpha_T18_single x12  e.g. RV301.
+   ring 0.250  pad (2.6, 1.65) drill (2.1, 1.0)  PJ301M12 x42  e.g. J502.S
+   ring 0.250  pad (2.6, 1.65) drill (2.1, 1.0)  PJ366ST x3  e.g. J703.R
+   ring 0.250  pad (1.8, 2.8) drill (1.1, 2.3)  Alpha_T18_dual x2  e.g. RV701.
+   ring 0.350  pad (1.8, 1.8) drill (1.1, 1.1)  DW9 x18  e.g. SW201.1
+   ring 0.375  pad (1.75, 1.75) drill (1.0, 1.0)  Alpha_T18_single x18  e.g. RV301.1
+   ring 0.375  pad (1.75, 1.75) drill (1.0, 1.0)  Alpha_T18_dual x6  e.g. RV701.1
+non-plated holes: [((2.7, 2.7), 2), ((3.0, 3.0), 15)]
+closest drilled holes, edge to edge: {'npth-pth': (1.38, 'J502.', 'J502.TN', [117.57, 122.0]), 'npth-via': (0.368, 'via', 'J502.', [119.4, 121.15]), 'pth-pth': (1.304, 'RV601.3', 'J711.35', [137.1, 140.5]), 'pth-via': (0.48, 'via', 'J709.15', [124.9, 89.3]), 'via-via': (0.371, 'via', 'via', [137.9, 116.45])}
+closest other-net track to a hole edge: {'npth hole to track': (0.263, 'J202.', '/Channel_3/LIVE', 'F.Cu', [117.57, 74.0]), 'pth hole to track': (0.37, 'J709.14', 'Net-(D302-K)', 'F.Cu', [123.8, 87.02]), 'via hole to track': (0.28, 'via', 'RF6L', 'F.Cu', [119.5, 128.3])}
+closest track to Edge.Cuts (board file outline only): 2.4 ('OUT_R', 'F.Cu', [121.7, 153.25])  edge items 4
+silk texts: 78 total, 61 references; sizes (h, thickness): [((0.8, 0.15), 6), ((1.0, 0.15), 72)]
+   reference angles by layer: {('F.Silkscreen', 0): 32, ('F.Silkscreen', 90): 12, ('B.Silkscreen', 90): 7, ('B.Silkscreen', 0): 10}
+   footprints 188, with visible silk reference 61
+   other silk text: [(('F.Silkscreen', 'G'), 8), (('F.Silkscreen', 'R'), 8), (('B.Silkscreen', 'B:MIX CONTROL  A2.10'), 1)]
+============ cl-main
+track widths: [(0.2, 3675), (0.3, 434), (0.5, 35), (1.0, 8)]
+vias (dia, drill): [((0.5, 0.3), 837)]
+plated holes, by footprint (pad size, drill, smallest ring, count):
+   ring 0.200  pad (1.7, 1.4) drill (1.0, 1.0)  Stack_1x36_socket x72  e.g. J710.1
+   ring 0.350  pad (1.7, 1.7) drill (1.0, 1.0)  IDC-Header_2x13_P2.54mm_Vertical x26  e.g. J704.1
+   ring 0.350  pad (1.7, 1.7) drill (1.0, 1.0)  IDC-Header_2x05_P2.54mm_Vertical x10  e.g. J708.1
+   ring 0.350  pad (1.7, 1.7) drill (1.0, 1.0)  IDC-Header_2x12_P2.54mm_Vertical x24  e.g. J705.1
+   ring 0.350  pad (1.7, 1.7) drill (1.0, 1.0)  IDC-Header_2x03_P2.54mm_Vertical x12  e.g. J706.1
+non-plated holes: [((2.7, 2.7), 2)]
+closest drilled holes, edge to edge: {'npth-pth': (3.958, 'J712.31', 'HOLE4.', [134.8, 130.2]), 'npth-via': (1.671, 'via', 'HOLE4.', [126.5, 127.95]), 'pth-pth': (1.54, 'J706.5', 'J706.6', [107.27, 60.08]), 'pth-via': (0.468, 'via', 'J710.11', [124.8, 79.9]), 'via-via': (0.27, 'via', 'via', [140.2, 106.25])}
+closest other-net track to a hole edge: {'npth hole to track': (1.57, 'HOLE4.', 'CV5L', 'F.Cu', [129.0, 129.9]), 'pth hole to track': (0.37, 'J710.9', 'POST1L', 'B.Cu', [123.8, 74.32]), 'via hole to track': (0.25, 'via', '/Channel_1/N_L', 'F.Cu', [118.2, 66.05])}
+closest track to Edge.Cuts (board file outline only): 1.2 ('POST5L', 'B.Cu', [101.9, 89.95])  edge items 4
+silk texts: 89 total, 62 references; sizes (h, thickness): [((0.8, 0.15), 27), ((1.0, 0.15), 62)]
+   reference angles by layer: {('F.Silkscreen', 90): 16, ('F.Silkscreen', 0): 18, ('B.Silkscreen', 0): 27, ('B.Silkscreen', 90): 1}
+   footprints 412, with visible silk reference 62
+   other silk text: [(('B.Silkscreen', 'VC5L'), 1), (('B.Silkscreen', 'VC3R'), 1), (('B.Silkscreen', 'VC6R'), 1), (('B.Silkscreen', 'BUS_L'), 1), (('B.Silkscreen', 'VC2L'), 1), (('B.Silkscreen', 'VC4L'), 1), (('B.Silkscreen', 'VC1L'), 1), (('B.Silkscreen', 'GND'), 1), (('B.Silkscreen', 'BUS_R'), 1), (('B.Silkscreen', '+5C'), 1), (('B.Silkscreen', 'VC3L'), 1), (('B.Silkscreen', '-12A'), 1)]
+============ cl-panel
+track widths: [(0.2, 4814), (0.3, 554), (0.5, 35), (1.0, 8)]
+vias (dia, drill): [((0.5, 0.3), 1252)]
+plated holes, by footprint (pad size, drill, smallest ring, count):
+   ring 0.200  pad (1.7, 1.4) drill (1.0, 1.0)  Stack_1x36_pins x72  e.g. J711.1
+   ring 0.200  pad (1.7, 1.4) drill (1.0, 1.0)  Stack_1x36_socket x72  e.g. J710.1
+   ring 0.250  pad (1.8, 2.8) drill (1.1, 2.3)  Alpha_T18_single x12  e.g. RV301.
+   ring 0.250  pad (2.6, 1.65) drill (2.1, 1.0)  PJ301M12 x42  e.g. J502.S
+   ring 0.250  pad (2.6, 1.65) drill (2.1, 1.0)  PJ366ST x3  e.g. J703.R
+   ring 0.250  pad (1.8, 2.8) drill (1.1, 2.3)  Alpha_T18_dual x2  e.g. RV701.
+   ring 0.350  pad (1.7, 1.7) drill (1.0, 1.0)  IDC-Header_2x13_P2.54mm_Vertical x26  e.g. J704.1
+   ring 0.350  pad (1.8, 1.8) drill (1.1, 1.1)  DW9 x18  e.g. SW201.1
+   ring 0.350  pad (1.7, 1.7) drill (1.0, 1.0)  IDC-Header_2x05_P2.54mm_Vertical x10  e.g. J708.1
+   ring 0.350  pad (1.7, 1.7) drill (1.0, 1.0)  IDC-Header_2x12_P2.54mm_Vertical x24  e.g. J705.1
+   ring 0.350  pad (1.7, 1.7) drill (1.0, 1.0)  IDC-Header_2x03_P2.54mm_Vertical x12  e.g. J706.1
+   ring 0.375  pad (1.75, 1.75) drill (1.0, 1.0)  Alpha_T18_single x18  e.g. RV301.1
+   ring 0.375  pad (1.75, 1.75) drill (1.0, 1.0)  Alpha_T18_dual x6  e.g. RV701.1
+non-plated holes: [((0.6, 0.6), 60), ((2.0, 2.0), 4), ((2.7, 2.7), 4), ((3.0, 3.0), 15)]
+closest drilled holes, edge to edge: {'npth-npth': (0.4, 'BITE2.', 'BITE2.', [66.85, 96.0]), 'npth-pth': (1.38, 'J401.', 'J401.TN', [111.13, 96.75]), 'npth-via': (0.368, 'via', 'J502.', [97.48, 111.9]), 'pth-pth': (1.304, 'J711.35', 'RV601.3', [82.08, 131.11]), 'pth-via': (0.468, 'via', 'J710.26', [142.48, 108.75]), 'via-via': (0.27, 'via', 'via', [157.43, 91.95])}
+closest other-net track to a hole edge: {'npth hole to track': (0.263, 'J602.', 'C:RF6R', 'F.Cu', [99.31, 128.75]), 'pth hole to track': (0.37, 'J710.9', 'M:POST1L', 'B.Cu', [141.48, 65.07]), 'via hole to track': (0.25, 'via', 'M:Net-(U201B-−)', 'B.Cu', [134.08, 50.1])}
+closest track to Edge.Cuts (board file outline only): 1.2 ('M:POST5L', 'B.Cu', [119.58, 101.0])  edge items 52
+silk texts: 169 total, 123 references; sizes (h, thickness): [((0.8, 0.15), 33), ((1.0, 0.15), 134), ((1.2, 0.18), 2)]
+   reference angles by layer: {('F.Silkscreen', 90): 16, ('F.Silkscreen', 270): 7, ('F.Silkscreen', 0): 28, ('B.Silkscreen', 0): 59, ('B.Silkscreen', 270): 12, ('B.Silkscreen', 90): 1}
+   footprints 619, with visible silk reference 123
+   other silk text: [(('B.Silkscreen', 'R'), 8), (('B.Silkscreen', 'G'), 8), (('B.Silkscreen', 'VC5L'), 1), (('B.Silkscreen', 'VC3R'), 1), (('B.Silkscreen', 'VC6R'), 1), (('B.Silkscreen', 'BUS_L'), 1), (('B.Silkscreen', 'VC2L'), 1), (('B.Silkscreen', 'VC4L'), 1), (('B.Silkscreen', 'VC1L'), 1), (('B.Silkscreen', 'GND'), 1), (('B.Silkscreen', 'BUS_R'), 1), (('B.Silkscreen', '+5C'), 1)]

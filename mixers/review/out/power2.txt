@@ -1,0 +1,30 @@
+================ P5
+capacitors between a rail and ground: 44 {'100n': 38, '47u/25V Elec': 2, '10u/25V': 2, '1u': 2}
+  ground pad centre to nearest ground via centre: max 1.30 mm, mean 0.83 mm; over 1.0 mm: [('C715', 1.3), ('C713', 1.02), ('C712', 1.3), ('C716', 1.03)]
+  ground pad joined to a ground via by its own track: 44 of 44 (track max 21.59 mm); the others sit in the ground pour: 0; neither: []
+  track from pad to its via over 2 mm: [('C735', 21.59, 'nearest via 0.87'), ('C734', 7.11, 'nearest via 0.87'), ('C728', 15.66, 'nearest via 0.86'), ('C725', 2.8, 'nearest via 0.86')]
+     Engine   C715   47u/25V Elec   -12A  F.Cu  via centre 1.30 mm from pad centre, 0.50 from pad edge, track to via 1.30 mm, pour at pad True
+     Engine   C712   47u/25V Elec   +12A  F.Cu  via centre 1.30 mm from pad centre, 0.50 from pad edge, track to via 1.30 mm, pour at pad True
+     Engine   C716   10u/25V        -12A  F.Cu  via centre 1.03 mm from pad centre, 0.45 from pad edge, track to via 1.00 mm, pour at pad True
+     Engine   C713   10u/25V        +12A  F.Cu  via centre 1.02 mm from pad centre, 0.45 from pad edge, track to via 1.00 mm, pour at pad True
+     Engine   C717   100n           -12A  F.Cu  via centre 0.99 mm from pad centre, 0.57 from pad edge, track to via 0.85 mm, pour at pad True
+     Engine   C718   1u             +12A  F.Cu  via centre 0.92 mm from pad centre, 0.47 from pad edge, track to via 0.90 mm, pour at pad True
+supply pins of chips: 36
+  +12A  12 pins; track from pin to the first via into a +12A pour: max 31.5 mm (Engine U708 pin 4), mean 10.9 mm; pins with no such via by track: ['U709']; narrowest stub 0.15 mm
+  -12A  11 pins; track from pin to the first via into a -12A pour: max 28.2 mm (Engine U708 pin 11), mean 7.5 mm; pins with no such via by track: ['U709']; narrowest stub 0.22 mm
+  +5C   13 pins; track from pin to the first via into a +5C pour: max 70.3 mm (Engine U102 pin 4), mean 36.8 mm; pins with no such via by track: []; narrowest stub 0.22 mm
+================ CL
+capacitors between a rail and ground: 44 {'100n': 38, '10u/25V': 2, '1u': 2, '47u/25V Elec': 2}
+  ground pad centre to nearest ground via centre: max 1.89 mm, mean 0.78 mm; over 1.0 mm: [('C716', 1.05), ('C712', 1.89), ('C715', 1.89), ('C727', 1.06)]
+  ground pad joined to a ground via by its own track: 44 of 44 (track max 1.90 mm); the others sit in the ground pour: 0; neither: []
+  track from pad to its via over 2 mm: []
+     main     C712   47u/25V Elec   +12A  F.Cu  via centre 1.89 mm from pad centre, 0.35 from pad edge, track to via 0.40 mm, pour at pad True
+     main     C715   47u/25V Elec   -12A  F.Cu  via centre 1.89 mm from pad centre, 0.35 from pad edge, track to via 0.40 mm, pour at pad True
+     main     C727   100n           -12A  F.Cu  via centre 1.06 mm from pad centre, 0.67 from pad edge, track to via 0.82 mm, pour at pad False
+     main     C716   10u/25V        -12A  F.Cu  via centre 1.05 mm from pad centre, 0.35 from pad edge, track to via 1.70 mm, pour at pad True
+     main     C722   100n           +12A  F.Cu  via centre 0.97 mm from pad centre, 0.56 from pad edge, track to via 0.71 mm, pour at pad True
+     main     C721   1u             +5C   F.Cu  via centre 0.94 mm from pad centre, 0.29 from pad edge, track to via 0.42 mm, pour at pad True
+supply pins of chips: 36
+  +12A  12 pins; track from pin to the first via into a +12A pour: max 22.6 mm (main U708 pin 4), mean 9.6 mm; pins with no such via by track: ['U709']; narrowest stub 0.20 mm
+  -12A  11 pins; track from pin to the first via into a -12A pour: max 28.6 mm (main U501 pin 11), mean 11.6 mm; pins with no such via by track: ['U709']; narrowest stub 0.20 mm
+  +5C   13 pins; track from pin to the first via into a +5C pour: max 30.1 mm (main U202 pin 4), mean 4.7 mm; pins with no such via by track: []; narrowest stub 0.30 mm

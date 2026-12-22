@@ -1,0 +1,19 @@
+plate 10x10 mm over ground, step 0.100: to ground 19.906 pF, total 19.906 pF; parallel-plate formula without fringe 18.516 pF (ratio 1.075)
+plate 10x10 mm over ground, step 0.050: to ground 19.824 pF, total 19.824 pF; parallel-plate formula without fringe 18.516 pF (ratio 1.071)
+pair of 0.2 mm tracks, 0.2 mm gap, 10 mm, step 0.100: mutual 0.0639 pF, to ground 0.4778 pF
+pair of 0.2 mm tracks, 0.2 mm gap, 10 mm, step 0.050: mutual 0.0867 pF, to ground 0.6454 pF
+pair of 0.2 mm tracks, 0.2 mm gap, 10 mm, step 0.035: mutual 0.0908 pF, to ground 0.7221 pF
+pair of 0.2 mm tracks, 0.2 mm gap, 10 mm, step 0.025: mutual 0.1013 pF, to ground 0.7309 pF
+p5-engine  Net-(U706A-IN)   <- POST3R           base (2 mm, 0.05) 0.00240 pF | margin 2 step 0.035: 0.00253 pF (+0.5 dB) | margin 4 step 0.05: 0.00230 pF (-0.4 dB)
+p5-engine  Net-(U706D-IN)   <- +12A             base (2 mm, 0.05) 0.00504 pF | margin 2 step 0.035: 0.00512 pF (+0.1 dB) | margin 4 step 0.05: 0.00464 pF (-0.7 dB)
+p5-engine  Net-(U301B-−)    <- +5C              base (2 mm, 0.05) 0.01811 pF | margin 2 step 0.035: 0.01663 pF (-0.7 dB) | margin 4 step 0.05: 0.01787 pF (-0.1 dB)
+p5-engine  Net-(U708D-+)    <- BUS_L            base (2 mm, 0.05) 0.01600 pF | margin 2 step 0.035: 0.01751 pF (+0.8 dB) | margin 4 step 0.05: 0.01578 pF (-0.1 dB)
+p5-engine  Net-(U202C-+)    <- +5C              base (2 mm, 0.05) 0.46376 pF | margin 2 step 0.035: 0.47304 pF (+0.2 dB) | margin 4 step 0.05: 0.46383 pF (+0.0 dB)
+p5-engine  Net-(U201C-−)    <- +5C              base (2 mm, 0.05) 0.00725 pF | margin 2 step 0.035: 0.00793 pF (+0.8 dB) | margin 4 step 0.05: 0.00700 pF (-0.3 dB)
+cl-main    Net-(U701C-IN)   <- -12A             base (2 mm, 0.05) 0.00535 pF | margin 2 step 0.035: 0.00550 pF (+0.2 dB) | margin 4 step 0.05: 0.00468 pF (-1.2 dB)
+cl-main    Net-(U704D-IN)   <- /Channel_3/N_L   base (2 mm, 0.05) 0.00469 pF | margin 2 step 0.035: 0.00496 pF (+0.5 dB) | margin 4 step 0.05: 0.00416 pF (-1.0 dB)
+cl-main    Net-(U301B-−)    <- +12A             base (2 mm, 0.05) 0.00946 pF | margin 2 step 0.035: 0.01003 pF (+0.5 dB) | margin 4 step 0.05: 0.00904 pF (-0.4 dB)
+cl-main    Net-(U708B-+)    <- +12A             base (2 mm, 0.05) 0.02186 pF | margin 2 step 0.035: 0.01859 pF (-1.4 dB) | margin 4 step 0.05: 0.02158 pF (-0.1 dB)
+cl-main    Net-(U502D-+)    <- +5C              base (2 mm, 0.05) 0.62474 pF | margin 2 step 0.035: 0.64229 pF (+0.2 dB) | margin 4 step 0.05: 0.62439 pF (-0.0 dB)
+cl-main    Net-(U201A-−)    <- +12A             base (2 mm, 0.05) 0.00701 pF | margin 2 step 0.035: 0.00754 pF (+0.6 dB) | margin 4 step 0.05: 0.00651 pF (-0.6 dB)
+cl-main    Net-(U202C-+)    <- +12A             base (2 mm, 0.05) 0.57496 pF | margin 2 step 0.035: 0.57217 pF (-0.0 dB) | margin 4 step 0.05: 0.57503 pF (+0.0 dB)

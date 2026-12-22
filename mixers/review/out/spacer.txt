@@ -1,0 +1,40 @@
+== p5-face spacer holes []
+== p5-engine spacer holes []
+== cl-control spacer holes [('HOLE1', [29.0, 25.9], 'dia 2.70'), ('HOLE2', [29.0, 89.9], 'dia 2.70')]
+   hole at panel (29.00, 25.90) radius 1.35
+      nearest courtyard B.Cu   3.18 mm from the centre (1.83 from the hole edge)  R221
+      nearest courtyard F.Cu   3.40 mm from the centre (2.05 from the hole edge)  D202
+      nearest pad       B.Cu   3.38 mm from the centre (2.03 from the hole edge)  R221.2
+      nearest pad       F.Cu   3.68 mm from the centre (2.33 from the hole edge)  D202.2
+      nearest pad       all    4.35 mm from the centre (3.00 from the hole edge)  J709.6
+      nearest track     B.Cu   2.92 mm from the centre (1.57 from the hole edge)  PEAK1
+      nearest track     F.Cu   2.93 mm from the centre (1.58 from the hole edge)  MUTE2
+      nearest via       all    2.92 mm from the centre (1.57 from the hole edge)  GND
+   hole at panel (29.00, 89.90) radius 1.35
+      nearest courtyard B.Cu   3.24 mm from the centre (1.89 from the hole edge)  C606
+      nearest courtyard F.Cu   3.40 mm from the centre (2.05 from the hole edge)  D602
+      nearest pad       B.Cu   3.50 mm from the centre (2.15 from the hole edge)  C606.2
+      nearest pad       F.Cu   3.68 mm from the centre (2.33 from the hole edge)  D602.2
+      nearest pad       all    4.35 mm from the centre (3.00 from the hole edge)  J709.31
+      nearest track     B.Cu   2.92 mm from the centre (1.57 from the hole edge)  PEAK6
+      nearest track     F.Cu   2.92 mm from the centre (1.57 from the hole edge)  /Channel_6/LIVE
+      nearest via       all    2.94 mm from the centre (1.59 from the hole edge)  GND
+== cl-main spacer holes [('HOLE3', [29.0, 25.9], 'dia 2.70'), ('HOLE4', [29.0, 89.9], 'dia 2.70')]
+   hole at panel (29.00, 25.90) radius 1.35
+      nearest courtyard B.Cu   7.86 mm from the centre (6.51 from the hole edge)  U701
+      nearest courtyard F.Cu   3.28 mm from the centre (1.93 from the hole edge)  R764
+      nearest pad       B.Cu   8.15 mm from the centre (6.80 from the hole edge)  U701.15
+      nearest pad       F.Cu   3.49 mm from the centre (2.14 from the hole edge)  C214.1
+      nearest pad       all    4.35 mm from the centre (3.00 from the hole edge)  J710.6
+      nearest track     B.Cu   2.92 mm from the centre (1.57 from the hole edge)  KNOB1
+      nearest track     F.Cu   2.92 mm from the centre (1.57 from the hole edge)  /Channel_1/N_R
+      nearest via       all    2.93 mm from the centre (1.58 from the hole edge)  RF2R
+   hole at panel (29.00, 89.90) radius 1.35
+      nearest courtyard B.Cu   4.46 mm from the centre (3.11 from the hole edge)  TP2
+      nearest courtyard F.Cu   3.06 mm from the centre (1.71 from the hole edge)  C716
+      nearest pad       B.Cu   4.82 mm from the centre (3.47 from the hole edge)  TP2.1
+      nearest pad       F.Cu   3.35 mm from the centre (2.00 from the hole edge)  C716.2
+      nearest pad       all    4.35 mm from the centre (3.00 from the hole edge)  J710.31
+      nearest track     B.Cu   2.92 mm from the centre (1.57 from the hole edge)  BUS_L
+      nearest track     F.Cu   2.92 mm from the centre (1.57 from the hole edge)  CV5L
+      nearest via       all    2.92 mm from the centre (1.57 from the hole edge)  CV5L

@@ -1,0 +1,26 @@
+== p5-face machine pads 362 sides ['B.Cu']
+   led  joints soldered on F.Cu: nearest machine pad 9000000000.00 mm (D503.1 to None); joints 32
+   tht  joints soldered on B.Cu: nearest machine pad 0.25 mm (J703.T to R747.2); joints 87
+        under 0.8 mm: 30  [(0.25, 'J703.T', 'R747.2'), (0.55, 'RV101.3', 'D104.3'), (0.55, 'RV201.3', 'D304.1'), (0.65, 'J302.S', 'R415.1'), (0.67, 'J102.T', 'U703.10'), (0.67, 'J202.T', 'U702.13'), (0.67, 'J302.TN', 'U702.8'), (0.67, 'J402.T', 'U705.10')]
+   tht  joints soldered on F.Cu: nearest machine pad 9000000000.00 mm (J710.1 to None); joints 72
+== p5-engine machine pads 935 sides ['F.Cu']
+   tht  joints soldered on B.Cu: nearest machine pad 9000000000.00 mm (J711.1 to None); joints 72
+   tht  joints soldered on F.Cu: nearest machine pad 0.26 mm (J707.6 to R773.1); joints 72
+        under 0.8 mm: 43  [(0.26, 'J707.6', 'R773.1'), (0.6, 'J705.1', 'C202.1'), (0.6, 'J705.11', 'C307.2'), (0.6, 'J705.13', 'C307.2'), (0.6, 'J705.15', 'C307.1'), (0.6, 'J705.17', 'C402.2'), (0.6, 'J705.19', 'C402.1'), (0.6, 'J705.21', 'C407.2')]
+   vca  joints soldered on F.Cu: nearest machine pad 1.03 mm (U701.9 to R205.2); joints 48
+    U701 Package_SO:SOIC-16_3.9x9.9mm_P1.27mm F.Cu [120.75, 66.0] rot -90.0 pad [1.95, 0.6]
+    U704 Package_SO:SOIC-16_3.9x9.9mm_P1.27mm F.Cu [120.75, 98.0] rot -90.0 pad [1.95, 0.6]
+    U706 Package_SO:SOIC-16_3.9x9.9mm_P1.27mm F.Cu [120.75, 130.0] rot -90.0 pad [1.95, 0.6]
+== cl-control machine pads 360 sides ['B.Cu']
+   led  joints soldered on F.Cu: nearest machine pad 9000000000.00 mm (D602.1 to None); joints 32
+   tht  joints soldered on B.Cu: nearest machine pad 0.59 mm (J402.T to C506.1); joints 87
+        under 0.8 mm: 38  [(0.59, 'J402.T', 'C506.1'), (0.6, 'J202.T', 'C724.1'), (0.6, 'J302.T', 'C401.1'), (0.6, 'J502.T', 'C731.1'), (0.6, 'RV201.2', 'R222.1'), (0.6, 'RV201.3', 'R222.2'), (0.6, 'RV301.1', 'R322.1'), (0.61, 'J301.S', 'R318.1')]
+   tht  joints soldered on F.Cu: nearest machine pad 9000000000.00 mm (J711.1 to None); joints 72
+== cl-main machine pads 937 sides ['F.Cu']
+   tht  joints soldered on B.Cu: nearest machine pad 9000000000.00 mm (J710.1 to None); joints 72
+   tht  joints soldered on F.Cu: nearest machine pad 0.60 mm (J706.5 to R234.1); joints 72
+        under 0.8 mm: 40  [(0.6, 'J705.20', 'R769.2'), (0.6, 'J705.22', 'R434.1'), (0.6, 'J705.24', 'R432.1'), (0.6, 'J706.5', 'R234.1'), (0.64, 'J705.18', 'R769.2'), (0.66, 'J704.1', 'R126.1'), (0.66, 'J704.11', 'R128.1'), (0.66, 'J704.21', 'R306.1')]
+   vca  joints soldered on B.Cu: nearest machine pad 9000000000.00 mm (U704.1 to None); joints 48
+    U704 Package_SO:SOIC-16_3.9x9.9mm_P1.27mm B.Cu [115.5, 102.7] rot 0.0 pad [1.95, 0.6]
+    U706 Package_SO:SOIC-16_3.9x9.9mm_P1.27mm B.Cu [114.9, 132.6] rot 0.0 pad [1.95, 0.6]
+    U701 Package_SO:SOIC-16_3.9x9.9mm_P1.27mm B.Cu [117.4, 62.3] rot 0.0 pad [1.95, 0.6]

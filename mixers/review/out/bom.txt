@@ -1,0 +1,11 @@
+== P5: placement rows 520, all on ['Top']; largest position error against the panel 0.729 mm; BOM lines 40, parts 520, distinct part numbers 40
+   surface-mount footprints on the panel that are not in the placement file (hand-fitted): 19 Counter({'D': 16, 'U': 3})
+   through-hole parts on the panel: 37 {'PinHeader_1x36_P2.54mm_Vertical': 2, 'PinSocket_1x36_P2.54mm_Vertical': 2, 'PJ301M12': 14, 'IDC-Header_2x05_P2.54mm_Vertical': 1, 'Alpha_T18_single': 6, 'IDC-Header_2x13_P2.54mm_Vertical': 1, 'DW9': 6, 'PJ366ST': 1, 'IDC-Header_2x03_P2.54mm_Vertical': 2, 'Alpha_T18_dual': 1, 'IDC-Header_2x12_P2.54mm_Vertical': 1}
+   hand list file: 56 rows; hand joints 383; machine-soldered pads 1293
+== CL: placement rows 520, all on ['Top']; largest position error against the panel 0.657 mm; BOM lines 40, parts 520, distinct part numbers 40
+   surface-mount footprints on the panel that are not in the placement file (hand-fitted): 22 Counter({'D': 16, 'FID': 3, 'U': 3})
+   through-hole parts on the panel: 37 {'Stack_1x36_pins': 2, 'Stack_1x36_socket': 2, 'IDC-Header_2x13_P2.54mm_Vertical': 1, 'Alpha_T18_single': 6, 'DW9': 6, 'PJ301M12': 14, 'IDC-Header_2x05_P2.54mm_Vertical': 1, 'IDC-Header_2x12_P2.54mm_Vertical': 1, 'IDC-Header_2x03_P2.54mm_Vertical': 2, 'PJ366ST': 1, 'Alpha_T18_dual': 1}
+   hand list file: 20 rows; hand joints 386; machine-soldered pads 1293
+== BOM against BOM: refs only in P5 [], only in CL []
+   references with a different part number: 0
+   part numbers: True 40 40

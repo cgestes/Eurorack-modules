@@ -1,0 +1,36 @@
+========== P5  gap 11.0 mm
+  front board, rear side: 248 items; tallest 1.90 mm (J202.S PJ301M12)
+     PJ301M12 tail 1.90, Alpha_T18_single tail 1.90, DW9 tail 1.90, PJ366ST tail 1.90, Alpha_T18_dual tail 1.90, C_1206_3216Metric body 1.80, SOIC-14_3.9x8.7mm_P1.27mm body 1.75, SOIC-8_3.9x4.9mm_P1.27mm body 1.75, SOT-23 body 1.12, R_1206_3216Metric body 0.65, C_0402_1005Metric body 0.55, R_0402_1005Metric body 0.40
+  rear board, front side: 448 items; tallest 5.80 mm (C715 CP_Elec_6.3x5.4)
+     CP_Elec_6.3x5.4 body 5.80, C_1210_3225Metric body 2.70, TO-252-2 body 2.40, C_1206_3216Metric body 1.80, SOIC-14_3.9x8.7mm_P1.27mm body 1.75, SOIC-16_3.9x9.9mm_P1.27mm body 1.75, IDC-Header_2x05_P2.54mm_Vertical tail 1.40, IDC-Header_2x13_P2.54mm_Vertical tail 1.40, IDC-Header_2x03_P2.54mm_Vertical tail 1.40, IDC-Header_2x12_P2.54mm_Vertical tail 1.40, TSSOP-14_4.4x5mm_P0.65mm body 1.20, SOT-23 body 1.12, VSSOP-8_3x3mm_P0.65mm body 1.10, L_0805_2012Metric body 1.05, C_0603_1608Metric body 0.90, R_1206_3216Metric body 0.65, C_0402_1005Metric body 0.55, R_0603_1608Metric body 0.55, R_0402_1005Metric body 0.40
+  facing pairs that overlap in plan: 472; five tallest sums:
+     7.70 mm = RV501. (tail, 1.90) + C712 (body, 5.80); overlap 2.80 x 2.80 mm; free 3.30 mm
+     7.70 mm = RV601. (tail, 1.90) + C715 (body, 5.80); overlap 2.80 x 2.80 mm; free 3.30 mm
+     7.70 mm = RV601.2 (tail, 1.90) + C715 (body, 5.80); overlap 1.14 x 1.37 mm; free 3.30 mm
+     7.70 mm = RV601.3 (tail, 1.90) + C715 (body, 5.80); overlap 1.14 x 1.75 mm; free 3.30 mm
+     6.92 mm = D604 (body, 1.12) + C712 (body, 5.80); overlap 3.49 x 2.67 mm; free 4.08 mm
+     opposite C715 (5.80 mm): [(1.9, 'RV601.3', 'tail'), (1.9, 'RV601.2', 'tail'), (1.9, 'RV601.', 'tail')]
+     opposite C712 (5.80 mm): [(1.9, 'RV501.', 'tail'), (1.12, 'D604', 'body'), (0.4, 'R525', 'body'), (0.4, 'R522', 'body')]
+     opposite C713 (2.70 mm): [(1.9, 'RV501.3', 'tail'), (1.9, 'RV501.2', 'tail'), (1.9, 'RV501.1', 'tail'), (1.12, 'D604', 'body')]
+     p5-face J710 PinSocket_1x36_P2.54mm_Vertical on B.Cu: x 134.65, y 52.00 to 140.90
+     p5-face J709 PinSocket_1x36_P2.54mm_Vertical on B.Cu: x 111.66, y 52.00 to 140.90
+     p5-engine J711 PinHeader_1x36_P2.54mm_Vertical on F.Cu: x 111.66, y 52.00 to 140.90
+     p5-engine J712 PinHeader_1x36_P2.54mm_Vertical on F.Cu: x 134.65, y 52.00 to 140.90
+========== Claude's  gap 11.0 mm
+  front board, rear side: 241 items; tallest 1.90 mm (RV301. Alpha_T18_single)
+     Alpha_T18_single tail 1.90, DW9 tail 1.90, PJ301M12 tail 1.90, PJ366ST tail 1.90, Alpha_T18_dual tail 1.90, SOIC-14_3.9x8.7mm_P1.27mm body 1.75, SOIC-8_3.9x4.9mm_P1.27mm body 1.75, SOT-23 body 1.12, VSSOP-8_3x3mm_P0.65mm body 1.10, R_1206_3216Metric body 0.65, C_0402_1005Metric body 0.55, R_0402_1005Metric body 0.40
+  rear board, front side: 452 items; tallest 5.80 mm (C712 CP_Elec_6.3x5.4)
+     CP_Elec_6.3x5.4 body 5.80, C_1210_3225Metric body 2.70, TO-252-2 body 2.40, C_1206_3216Metric body 1.80, SOIC-14_3.9x8.7mm_P1.27mm body 1.75, IDC-Header_2x13_P2.54mm_Vertical tail 1.40, IDC-Header_2x05_P2.54mm_Vertical tail 1.40, IDC-Header_2x12_P2.54mm_Vertical tail 1.40, IDC-Header_2x03_P2.54mm_Vertical tail 1.40, TSSOP-14_4.4x5mm_P0.65mm body 1.20, SOT-23 body 1.12, L_0805_2012Metric body 1.05, C_0603_1608Metric body 0.90, R_1206_3216Metric body 0.65, R_0603_1608Metric body 0.55, C_0402_1005Metric body 0.55, R_0402_1005Metric body 0.40
+  facing pairs that overlap in plan: 514; five tallest sums:
+     7.70 mm = RV401. (tail, 1.90) + C715 (body, 5.80); overlap 2.80 x 1.30 mm; free 3.30 mm
+     7.70 mm = RV501. (tail, 1.90) + C715 (body, 5.80); overlap 2.80 x 2.30 mm; free 3.30 mm
+     7.70 mm = RV701.1 (tail, 1.90) + C712 (body, 5.80); overlap 1.75 x 1.25 mm; free 3.30 mm
+     7.70 mm = RV701.2 (tail, 1.90) + C712 (body, 5.80); overlap 1.75 x 1.75 mm; free 3.30 mm
+     7.70 mm = RV701.3 (tail, 1.90) + C712 (body, 5.80); overlap 1.75 x 1.75 mm; free 3.30 mm
+     opposite C712 (5.80 mm): [(1.9, 'RV701.6', 'tail'), (1.9, 'RV701.5', 'tail'), (1.9, 'RV701.4', 'tail'), (1.9, 'RV701.3', 'tail')]
+     opposite C715 (5.80 mm): [(1.9, 'RV501.', 'tail'), (1.9, 'RV401.', 'tail'), (0.4, 'R522', 'body')]
+     opposite C716 (2.70 mm): [(1.9, 'SW501.2', 'tail'), (1.9, 'SW501.1', 'tail'), (0.55, 'C606', 'body'), (0.4, 'R517', 'body')]
+     cl-control J711 Stack_1x36_pins on B.Cu: x 134.80, y 54.00 to 142.90
+     cl-control J709 Stack_1x36_pins on B.Cu: x 123.80, y 54.00 to 142.90
+     cl-main J710 Stack_1x36_socket on F.Cu: x 123.80, y 54.00 to 142.90
+     cl-main J712 Stack_1x36_socket on F.Cu: x 134.80, y 54.00 to 142.90

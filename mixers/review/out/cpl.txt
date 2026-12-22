@@ -1,0 +1,36 @@
+== P5 panel CPL rows 520 BOM refs 520 dupes [] in BOM not CPL [] in CPL not BOM []
+   offset (dx, y+cy, y-cy) most common [((-60.0, 150.0, 26.9), 6), ((-60.0, 150.0, -81.9), 6), ((-60.0, 150.0, -127.25), 6)]
+   board side vs CPL layer {('Top', 'Top'): 520} problems []
+      CP_Elec_6.3x5.4                  Top    rotation CPL-board: {0: 2}
+      C_0402_1005Metric                Top    rotation CPL-board: {0: 81, 180: 62}
+      C_0603_1608Metric                Top    rotation CPL-board: {0: 1, 180: 1}
+      C_1206_3216Metric                Top    rotation CPL-board: {180: 6, 0: 8}
+      C_1210_3225Metric                Top    rotation CPL-board: {0: 1, 180: 1}
+      L_0805_2012Metric                Top    rotation CPL-board: {180: 2}
+      R_0402_1005Metric                Top    rotation CPL-board: {0: 143, 180: 162}
+      R_0603_1608Metric                Top    rotation CPL-board: {0: 1}
+      R_1206_3216Metric                Top    rotation CPL-board: {180: 4}
+      SOIC-14_3.9x8.7mm_P1.27mm        Top    rotation CPL-board: {270: 11}
+      SOIC-8_3.9x4.9mm_P1.27mm         Top    rotation CPL-board: {270: 1}
+      SOT-23                           Top    rotation CPL-board: {180: 24}
+      TO-252-2                         Top    rotation CPL-board: {0: 1}
+      TSSOP-14_4.4x5mm_P0.65mm         Top    rotation CPL-board: {270: 7}
+      VSSOP-8_3x3mm_P0.65mm            Top    rotation CPL-board: {270: 1}
+== CL panel CPL rows 520 BOM refs 520 dupes [] in BOM not CPL [] in CPL not BOM []
+   offset (dx, y+cy, y-cy) most common [((-60.0, 150.0, -55.9), 5), ((-60.0, 150.0, -32.7), 4), ((-60.0, 150.0, -25.7), 4)]
+   board side vs CPL layer {('Top', 'Top'): 520} problems []
+      CP_Elec_6.3x5.4                  Top    rotation CPL-board: {0: 2}
+      C_0402_1005Metric                Top    rotation CPL-board: {0: 83, 180: 60}
+      C_0603_1608Metric                Top    rotation CPL-board: {0: 2}
+      C_1206_3216Metric                Top    rotation CPL-board: {180: 7, 0: 7}
+      C_1210_3225Metric                Top    rotation CPL-board: {180: 2}
+      L_0805_2012Metric                Top    rotation CPL-board: {180: 2}
+      R_0402_1005Metric                Top    rotation CPL-board: {180: 122, 0: 183}
+      R_0603_1608Metric                Top    rotation CPL-board: {0: 1}
+      R_1206_3216Metric                Top    rotation CPL-board: {0: 4}
+      SOIC-14_3.9x8.7mm_P1.27mm        Top    rotation CPL-board: {270: 11}
+      SOIC-8_3.9x4.9mm_P1.27mm         Top    rotation CPL-board: {270: 1}
+      SOT-23                           Top    rotation CPL-board: {180: 24}
+      TO-252-2                         Top    rotation CPL-board: {0: 1}
+      TSSOP-14_4.4x5mm_P0.65mm         Top    rotation CPL-board: {270: 7}
+      VSSOP-8_3x3mm_P0.65mm            Top    rotation CPL-board: {270: 1}

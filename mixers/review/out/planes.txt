@@ -1,0 +1,131 @@
+================ P5
+ Face board 49.73 x 110.00 mm = 5470 mm2; ground vias 171 of 281; ground via density 3.1 per cm2
+   F.Cu    GND   fill  4386 mm2 (80% of board); copper islands 7 (largest [4260, 63, 31, 10] mm2); voids 84
+        void  219.4 mm2,  30.3 x  52.6 mm at panel (10.7, 12.0)
+        void  169.7 mm2,  19.4 x  47.9 mm at panel (20.0, 67.0)
+        void  122.0 mm2,  49.8 x 110.1 mm at panel (0.2, 9.2) (reaches the board edge)
+        void   64.4 mm2,  19.8 x  20.2 mm at panel (9.4, 29.7)
+   B.Cu    GND   fill  3841 mm2 (70% of board); copper islands 9 (largest [3656, 93, 42, 19] mm2); voids 64
+        void  430.1 mm2,  37.1 x  42.4 mm at panel (4.3, 13.5)
+        void  363.6 mm2,  37.8 x  38.5 mm at panel (4.3, 56.7)
+        void  167.1 mm2,  49.8 x 110.1 mm at panel (0.2, 9.2) (reaches the board edge)
+        void  111.7 mm2,  25.8 x  17.2 mm at panel (12.8, 87.6)
+   In1.Cu  GND   fill  4755 mm2 (87% of board); copper islands 1 (largest [4745] mm2); voids 210
+        void  122.0 mm2,  49.8 x 110.1 mm at panel (0.2, 9.2) (reaches the board edge)
+        void    9.1 mm2,   3.4 x   3.4 mm at panel (26.4, 110.9)
+        void    9.1 mm2,   3.4 x   3.4 mm at panel (15.9, 110.9)
+        void    9.1 mm2,   3.4 x   3.4 mm at panel (15.9, 96.4)
+   In2.Cu  GND   fill  3114 mm2 (57% of board); copper islands 63 (largest [3019, 37, 3, 3] mm2); voids 118
+        void 1881.4 mm2,  38.0 x  98.3 mm at panel (11.5, 9.9)
+        void  122.0 mm2,  49.8 x 110.1 mm at panel (0.2, 9.2) (reaches the board edge)
+        void    9.1 mm2,   3.4 x   3.4 mm at panel (26.4, 110.9)
+        void    9.1 mm2,   3.4 x   3.4 mm at panel (15.9, 110.9)
+   In2.Cu  +5C   fill  1487 mm2 (27% of board); copper islands 1 (largest [1482] mm2); voids 87
+        void 3770.6 mm2,  49.8 x 110.1 mm at panel (0.2, 9.2) (reaches the board edge)
+        void   12.5 mm2,   4.7 x   4.7 mm at panel (33.6, 17.0)
+        void    7.1 mm2,   3.2 x   3.2 mm at panel (43.5, 59.7)
+        void    7.0 mm2,   3.0 x   3.2 mm at panel (43.5, 37.2)
+ Engine board 49.73 x 110.00 mm = 5470 mm2; ground vias 291 of 645; ground via density 5.3 per cm2
+   F.Cu    GND   fill  2908 mm2 (53% of board); copper islands 90 (largest [568, 383, 266, 241] mm2); voids 38
+        void 2435.0 mm2,  49.8 x 110.1 mm at panel (0.2, 9.2) (reaches the board edge)
+        void   14.7 mm2,   8.3 x   3.4 mm at panel (20.5, 67.2)
+        void   13.0 mm2,   2.5 x   9.8 mm at panel (46.7, 86.4)
+        void    7.4 mm2,   3.3 x   3.5 mm at panel (25.3, 37.7)
+   B.Cu    GND   fill  4076 mm2 (75% of board); copper islands 33 (largest [2802, 295, 167, 118] mm2); voids 110
+        void 1056.3 mm2,  49.8 x 110.1 mm at panel (0.2, 9.2) (reaches the board edge)
+        void  126.3 mm2,  34.0 x  25.3 mm at panel (6.2, 14.0)
+        void   19.8 mm2,  12.5 x  10.1 mm at panel (25.3, 25.2)
+        void   15.5 mm2,   6.3 x   8.5 mm at panel (32.3, 38.2)
+   In1.Cu  GND   fill  4930 mm2 (90% of board); copper islands 1 (largest [4916] mm2); voids 386
+        void  118.0 mm2,  49.8 x 110.1 mm at panel (0.2, 9.2) (reaches the board edge)
+        void    7.6 mm2,   2.0 x   4.6 mm at panel (5.3, 27.5)
+        void    6.9 mm2,   2.0 x   4.6 mm at panel (5.3, 35.2)
+        void    4.0 mm2,   2.0 x   2.1 mm at panel (43.7, 28.8)
+   In2.Cu  +5C   fill   636 mm2 (12% of board); copper islands 2 (largest [627, 4] mm2); voids 51
+        void 4710.8 mm2,  49.8 x 110.1 mm at panel (0.2, 9.2) (reaches the board edge)
+        void   17.6 mm2,   3.1 x  17.1 mm at panel (37.6, 61.8)
+        void   17.1 mm2,   3.7 x   8.4 mm at panel (43.6, 44.0)
+        void   11.5 mm2,   2.7 x  10.7 mm at panel (43.1, 20.1)
+   In2.Cu  +12A  fill   564 mm2 (10% of board); copper islands 3 (largest [498, 46, 21] mm2); voids 19
+        void 4901.2 mm2,  49.8 x 110.1 mm at panel (0.2, 9.2) (reaches the board edge)
+        void    2.0 mm2,   1.6 x   1.7 mm at panel (27.2, 37.5)
+        void    1.4 mm2,   1.1 x   1.7 mm at panel (27.2, 34.5)
+        void    1.4 mm2,   1.6 x   1.0 mm at panel (24.6, 25.8)
+   In2.Cu  GND   fill  2092 mm2 (38% of board); copper islands 205 (largest [875, 89, 74, 63] mm2); voids 42
+        void 3247.6 mm2,  48.7 x 107.0 mm at panel (0.8, 9.9)
+        void  118.0 mm2,  49.8 x 110.1 mm at panel (0.2, 9.2) (reaches the board edge)
+        void    9.0 mm2,   4.6 x   5.7 mm at panel (38.5, 91.4)
+        void    3.9 mm2,   2.0 x   2.0 mm at panel (43.7, 85.0)
+   In2.Cu  -12A  fill   622 mm2 (11% of board); copper islands 3 (largest [587, 22, 10] mm2); voids 24
+        void 4811.2 mm2,  49.8 x 110.1 mm at panel (0.2, 9.2) (reaches the board edge)
+        void    3.7 mm2,   2.2 x   2.2 mm at panel (10.6, 49.1)
+        void    3.7 mm2,   2.2 x   2.2 mm at panel (10.6, 36.3)
+        void    3.7 mm2,   2.2 x   2.2 mm at panel (10.6, 54.2)
+================ CL
+ control board 49.28 x 110.00 mm = 5421 mm2; ground vias 286 of 415; ground via density 5.3 per cm2
+   F.Cu    GND   fill  3848 mm2 (71% of board); copper islands 25 (largest [3302, 157, 83, 51] mm2); voids 117
+        void  506.7 mm2,  33.9 x  60.8 mm at panel (4.3, 57.8)
+        void  378.7 mm2,  33.9 x  43.6 mm at panel (4.3, 12.4)
+        void  148.8 mm2,  49.4 x 110.1 mm at panel (0.6, 9.2) (reaches the board edge)
+        void   67.0 mm2,  19.7 x  19.3 mm at panel (22.8, 96.9)
+   B.Cu    GND   fill  3526 mm2 (65% of board); copper islands 30 (largest [3188, 41, 37, 32] mm2); voids 201
+        void 1254.8 mm2,  37.0 x 105.6 mm at panel (4.0, 13.0)
+        void  148.8 mm2,  49.4 x 110.1 mm at panel (0.6, 9.2) (reaches the board edge)
+        void   22.0 mm2,   2.9 x  12.2 mm at panel (8.0, 73.9)
+        void   16.7 mm2,   7.4 x   4.9 mm at panel (33.6, 111.6)
+   In1.Cu  GND   fill  4381 mm2 (81% of board); copper islands 1 (largest [4378] mm2); voids 283
+        void  148.8 mm2,  49.4 x 110.1 mm at panel (0.6, 9.2) (reaches the board edge)
+        void   15.4 mm2,   3.5 x   6.2 mm at panel (15.9, 45.7)
+        void   10.3 mm2,   4.4 x   3.6 mm at panel (15.0, 96.2)
+        void    9.7 mm2,   3.5 x   3.5 mm at panel (15.9, 110.9)
+   In2.Cu  GND   fill    35 mm2 ( 1% of board); copper islands 2 (largest [160, 35] mm2); voids 14
+        void 5209.8 mm2,  49.4 x 110.1 mm at panel (0.6, 9.2) (reaches the board edge)
+        void    4.6 mm2,   2.1 x   2.9 mm at panel (36.1, 108.4)
+        void    3.6 mm2,   2.1 x   2.2 mm at panel (36.1, 114.1)
+        void    3.6 mm2,   2.1 x   2.2 mm at panel (36.1, 111.6)
+   In2.Cu  +5C   fill  3984 mm2 (74% of board); copper islands 1 (largest [3973] mm2); voids 401
+        void  347.3 mm2,  49.4 x 110.1 mm at panel (0.6, 9.2) (reaches the board edge)
+        void   58.0 mm2,   5.6 x  12.3 mm at panel (20.7, 94.4)
+        void   16.6 mm2,   4.1 x   6.2 mm at panel (15.9, 45.7)
+        void   15.4 mm2,   3.6 x   6.1 mm at panel (26.3, 108.2)
+   In2.Cu  GND   fill   161 mm2 ( 3% of board); copper islands 2 (largest [160, 35] mm2); voids 14
+        void 5209.8 mm2,  49.4 x 110.1 mm at panel (0.6, 9.2) (reaches the board edge)
+        void    4.6 mm2,   2.1 x   2.9 mm at panel (36.1, 108.4)
+        void    3.6 mm2,   2.1 x   2.2 mm at panel (36.1, 114.1)
+        void    3.6 mm2,   2.1 x   2.2 mm at panel (36.1, 111.6)
+ main board 49.28 x 110.00 mm = 5421 mm2; ground vias 362 of 837; ground via density 6.7 per cm2
+   F.Cu    GND   fill  2233 mm2 (41% of board); copper islands 169 (largest [1186, 65, 59, 39] mm2); voids 146
+        void 2989.8 mm2,  46.0 x 105.2 mm at panel (2.0, 10.6)
+        void  142.8 mm2,  49.4 x 110.1 mm at panel (0.6, 9.2) (reaches the board edge)
+        void    9.8 mm2,   5.6 x   3.4 mm at panel (17.1, 113.2)
+        void    8.2 mm2,   3.9 x   2.6 mm at panel (32.3, 111.8)
+   B.Cu    GND   fill  2967 mm2 (55% of board); copper islands 132 (largest [1707, 66, 61, 55] mm2); voids 50
+        void 2263.8 mm2,  46.0 x  98.6 mm at panel (1.6, 11.5)
+        void  142.8 mm2,  49.4 x 110.1 mm at panel (0.6, 9.2) (reaches the board edge)
+        void   24.8 mm2,  27.2 x   6.7 mm at panel (10.6, 10.5)
+        void    8.1 mm2,   3.3 x   3.2 mm at panel (27.4, 88.4)
+   In1.Cu  GND   fill  4543 mm2 (84% of board); copper islands 1 (largest [4525] mm2); voids 493
+        void  142.8 mm2,  49.4 x 110.1 mm at panel (0.6, 9.2) (reaches the board edge)
+        void    8.4 mm2,   2.2 x   4.7 mm at panel (44.0, 14.0)
+        void    8.3 mm2,   2.8 x   4.7 mm at panel (6.3, 60.3)
+        void    8.2 mm2,   3.0 x   4.4 mm at panel (22.8, 84.2)
+   In2.Cu  GND   fill  1270 mm2 (23% of board); copper islands 1 (largest [1261] mm2); voids 152
+        void 4042.2 mm2,  49.4 x 110.1 mm at panel (0.6, 9.2) (reaches the board edge)
+        void    3.1 mm2,   2.1 x   1.8 mm at panel (22.8, 102.1)
+        void    3.1 mm2,   2.1 x   1.8 mm at panel (22.8, 96.9)
+        void    2.6 mm2,   2.2 x   2.1 mm at panel (20.3, 65.3)
+   In2.Cu  -12A  fill   317 mm2 ( 6% of board); copper islands 1 (largest [315] mm2); voids 34
+        void 5090.3 mm2,  49.4 x 110.1 mm at panel (0.6, 9.2) (reaches the board edge)
+        void    3.8 mm2,   2.4 x   2.4 mm at panel (33.5, 64.0)
+        void    3.7 mm2,   2.4 x   2.3 mm at panel (33.5, 61.0)
+        void    1.4 mm2,   1.9 x   1.1 mm at panel (28.2, 62.5)
+   In2.Cu  +5C   fill  1774 mm2 (33% of board); copper islands 1 (largest [1760] mm2); voids 248
+        void 3289.0 mm2,  49.4 x 110.1 mm at panel (0.6, 9.2) (reaches the board edge)
+        void   12.9 mm2,   5.3 x   4.7 mm at panel (40.9, 36.8)
+        void    8.4 mm2,   2.2 x   4.7 mm at panel (44.0, 14.0)
+        void    7.5 mm2,   2.1 x   4.7 mm at panel (41.5, 19.0)
+   In2.Cu  +12A  fill   923 mm2 (17% of board); copper islands 1 (largest [924] mm2); voids 115
+        void 4305.0 mm2,  49.4 x 110.1 mm at panel (0.6, 9.2) (reaches the board edge)
+        void   12.3 mm2,   2.8 x   7.2 mm at panel (6.3, 45.2)
+        void   12.3 mm2,   2.3 x   8.1 mm at panel (3.7, 60.1)
+        void    8.9 mm2,   2.3 x   5.3 mm at panel (6.1, 13.4)

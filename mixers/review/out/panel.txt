@@ -1,0 +1,14 @@
+== p5-panel footprints 597 tracks 4319 vias 926 edge bbox [59.95, 39.95, 175.51, 150.05] size 115.56 x 110.10 mm
+  p5-face: mirrored (turned over), x mirror sum 216.930, y + -9.250; footprint sides (board, panel) {('F.Cu', 'B.Cu'): 44, ('B.Cu', 'F.Cu'): 149}
+     compared {'footprints': 193, 'pads': 582, 'tracks': 1365, 'vias': 281} ; not found on the panel: none ; zone fill area differences over 0.5 mm2: {('F_GND', 'B.Cu'): -0.85, ('F_GND', 'F.Cu'): -0.85, ('F_GND', 'In2.Cu'): -0.85, ('F_GND', 'In1.Cu'): -2.79}
+  p5-engine: translated, x shift 18.530, y + -9.250; footprint sides (board, panel) {('F.Cu', 'F.Cu'): 378, ('B.Cu', 'B.Cu'): 25}
+     compared {'footprints': 403, 'pads': 1147, 'tracks': 2954, 'vias': 645} ; not found on the panel: none ; zone fill area differences over 0.5 mm2: {('E_GND', 'F.Cu'): -5.79, ('E_GND', 'B.Cu'): -5.79, ('E_GND', 'In1.Cu'): -5.79, ('E_GND', 'In2.Cu'): -11.28}
+  panel items that belong to neither board: tracks 0, vias 0, footprints 1 [('P5_Rails', 1)]
+  p5-face nets 150, panel names 150, merged by the renaming: none
+  p5-engine nets 261, panel names 261, merged by the renaming: none
+== cl-panel footprints 619 tracks 5411 vias 1252 edge bbox [59.95, 39.95, 174.61, 150.05] size 114.66 x 110.10 mm
+  cl-control: mirrored (turned over), x mirror sum 216.880, y + -9.250; footprint sides (board, panel) {('F.Cu', 'B.Cu'): 46, ('B.Cu', 'F.Cu'): 142}
+     compared {'footprints': 188, 'pads': 582, 'tracks': 1259, 'vias': 415} ; not found on the panel: none ; zone fill area differences over 0.5 mm2: none
+  cl-main: translated, x shift 17.680, y + -9.250; footprint sides (board, panel) {('F.Cu', 'F.Cu'): 384, ('B.Cu', 'B.Cu'): 28}
+     compared {'footprints': 412, 'pads': 1151, 'tracks': 4152, 'vias': 837} ; not found on the panel: none ; zone fill area differences over 0.5 mm2: none
+  panel items that belong to neither board: tracks 0, vias 0, footprints 19 [('', 16), ('Fiducial_1mm_Mask2mm', 3)]

@@ -1,0 +1,28 @@
+== p5
+   Panel-B_Cu.gbl                   31679 lines  identical to the re-export
+   Panel-B_Mask.gbs                   753 lines  identical to the re-export
+   Panel-B_Silkscreen.gbo            8724 lines  identical to the re-export
+   Panel-Edge_Cuts.gm1                119 lines  identical to the re-export
+   Panel-F_Cu.gtl                   63943 lines  identical to the re-export
+   Panel-F_Mask.gts                  3500 lines  identical to the re-export
+   Panel-F_Paste.gtp              lines 2869 / 2927  DIFFERENT. flashes 1296 / 1344; only in ZIP 0, only in re-export 48
+        only in re-export: 48 x RoundRect,0.150000X-0.150000X0.825000X-0.150000X-0.825000X0.150000X-0.825000X0.150000X0.825000X0  e.g. [(83.725, 95.725), (82.455, 95.725), (81.185, 95.725)]
+        other lines equal: False
+   Panel-F_Silkscreen.gto            8756 lines  identical to the re-export
+   Panel-In1_Cu.g1                  42105 lines  identical to the re-export
+   Panel-In2_Cu.g2                  54070 lines  identical to the re-export
+   Panel-NPTH.drl                      97 lines  identical to the re-export
+   Panel-PTH.drl                     1323 lines  identical to the re-export
+== cl
+   B-MIX-panel-B_Cu.gbl             47470 lines  identical to the re-export
+   B-MIX-panel-B_Mask.gbs             871 lines  identical to the re-export
+   B-MIX-panel-B_Silkscreen.gbo      9424 lines  identical to the re-export
+   B-MIX-panel-Edge_Cuts.gm1          119 lines  identical to the re-export
+   B-MIX-panel-F_Cu.gtl             77212 lines  identical to the re-export
+   B-MIX-panel-F_Mask.gts            3494 lines  identical to the re-export
+   B-MIX-panel-F_Paste.gtp           2852 lines  identical to the re-export
+   B-MIX-panel-F_Silkscreen.gto      8771 lines  identical to the re-export
+   B-MIX-panel-In1_Cu.g1            72820 lines  identical to the re-export
+   B-MIX-panel-In2_Cu.g2            74299 lines  identical to the re-export
+   B-MIX-panel-NPTH.drl               105 lines  identical to the re-export
+   B-MIX-panel-PTH.drl               1649 lines  identical to the re-export
