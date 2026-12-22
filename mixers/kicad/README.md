@@ -58,13 +58,22 @@ The green LEDs must be the 2 V yellow-green kind. A 3 V emerald green would not 
 
 Solder the LEDs and the three SSI2164 first, then the panel parts, cable headers and stack rows. 47 joints on the control board and 40 on the main board are 0.55 to 1 mm from a 0402 part, so use a fine tip.
 
+**Ordered under another name than in the schematic:**
+
+| Part | Schematic | Ordered | Why |
+|---|---|---|---|
+| Q704 | SI2304DDS | SI2306BDS (C727384) | JLCPCB had 73 of the first and 43,374 of the second on 22 December 2026 |
+| U710 | LM2903B | LM2903 (C110543) | JLCPCB had 210 of the first and 15,604 of the second |
+| U712 | L78M05CDT | L78M05ABDT (C58069) | No setup fee, and a tighter +5 V |
+
+They have the same pins and pads. The LM2903 has wider limits than the LM2903B. By calculation, this moves the point where the output light turns red by up to 1.5%, or 3% over the full temperature range.
+
 `tools/board/export.py` writes these files. It stops if a board or the schematic has changed since the last check.
 
 **Check before ordering:**
 
-- Look at the rotation of every chip, diode, transistor and electrolytic in JLCPCB's placement preview. The angles were computed from its footprints, not tested on an order.
+- Look at the rotation of every chip, diode, transistor and electrolytic in JLCPCB's placement preview. The angles were computed from its footprints, not tested on an order. U712 matters most: JLCPCB draws the new part turned by 90° from the old one.
 - State two different designs in the order. JLCPCB's Economic assembly [accepts panels with mouse bites](https://jlcpcb.com/capabilities/pcb-assembly-capabilities) up to 250 × 250 mm, and its [price list](https://jlcpcb.com/help/article/pcb-assembly-price) adds $8.18 for the second design. The bare-board surcharge for two designs is not published, so read it in the quote.
-- Check the stock of Q704 (SI2304DDS, 73 pieces on 22 December 2026) and U710 (LM2903BIDGKR, 210 pieces). For U710, C3659284 and C5665044 are the same chip in the same package. Q704 has no checked alternate.
 - Look through the main-board layout by eye, mainly the VCA inputs and the bus. The longest summing node is 15 mm (U401D), and the longest VCA input is 18 mm (U706B).
 - Dry-fit the stack, the spacers, the panel parts and the cables.
 - Small parts have no printed names. They are on the F.Fab and B.Fab layers.
