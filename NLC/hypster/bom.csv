@@ -1,29 +1,29 @@
 References,Quantity,Value,Footprint,Fit A0,Notes,Manufacturer,MPN,LCSC Part #,Supplier code,Assembly
-"R10,R16,R17,R30,R39,R53,R54,R61,R64,R68,R76,R79,R8,R82,R84,R91,R92,R95",18,100k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-07100KL,C96346,,Bottom SMT
-"C911,C912,C913,C914,C915,C916,C917,C918,C919,C920,C921,C922,C923,C924,C925,C926",16,100n,Capacitor_SMD:C_0805_2012Metric,YES,"Nonpolar MLCC, >=25 V X7R, 0805.",Murata Electronics,GRM21BR71H104KA01L,C77082,,Bottom SMT
-"R14,R22,R4,R58,R73,R88",6,10k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-0710KL,C84376,,Bottom SMT
-"C901,C902",2,10u 25V,Capacitor_SMD:C_0805_2012Metric,YES,"Murata GRM21BR61E106KA73L only for A0: nonpolar 10uF 25 V X5R 0805. Effective capacitance, leakage and timing must be measured, especially Sloth; no automatic equivalent substitutions.",Murata Electronics,GRM21BR61E106KA73L,C84416,,Bottom SMT
+"R10,R16,R17,R30,R39,R53,R54,R61,R64,R68,R76,R79,R8,R82,R84,R91,R92,R95",18,100k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1003T5E,C149504,,Bottom SMT
+"C911,C912,C913,C914,C915,C916,C917,C918,C919,C920,C921,C922,C923,C924,C925,C926",16,100n,Capacitor_SMD:C_0805_2012Metric,YES,"Nonpolar MLCC, >=25 V X7R, 0805.",YAGEO,CC0805KRX7R9BB104,C49678,,Bottom SMT
+"R14,R22,R4,R58,R73,R88",6,10k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1002T5E,C17414,,Bottom SMT
+"C901,C902",2,10u 25V,Capacitor_SMD:C_0805_2012Metric,YES,"Murata GRM21BR61H106KE43L (JLCPCB Basic): nonpolar 10uF 50 V X5R 0805. Effective capacitance, leakage and timing must be measured, especially Sloth; no automatic equivalent substitutions.",Murata Electronics,GRM21BR61H106KE43L,C440198,,Bottom SMT
 "R31,R40,R49",3,120k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-07120KL,C114524,,Bottom SMT
 "R19,R67",2,180k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-07180KL,C137586,,Bottom SMT
 "R32,R41",2,18k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-0718KL,C114522,,Bottom SMT
-"R28,R29",2,1M,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-071ML,C107700,,Bottom SMT
+"R28,R29",2,1M,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1004T5E,C17514,,Bottom SMT
 "R15,R18,R60,R65,R75,R80,R90,R93",8,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, 0.5 W. Vishay CRCW08051K00FKEAHP; output series resistor. Retain the higher rating when substituting; check thermal derating.",Vishay Intertech,CRCW08051K00FKEAHP,C844603,,Bottom SMT
-"R101,R102,R103,R104,R62,R63,R77,R78",8,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-071KL,C95781,,Bottom SMT
+"R101,R102,R103,R104,R62,R63,R77,R78",8,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1001T5E,C17513,,Bottom SMT
 "C1,C2,C3,C4",4,1n C0G,Capacitor_SMD:C_0805_2012Metric,YES,"C0G/NP0, >=25 V (50 V typical), 0805.",KEMET,C0805C102J5GACTU,C2167084,,Bottom SMT
-"R12,R13,R2,R20,R21,R3,R56,R57,R71,R72,R86,R87",12,220,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-07220RL,C114519,,Bottom SMT
-"R24,R26,R5,R74,R83,R9,R94",7,220k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-07220KL,C137568,,Bottom SMT
+"R12,R13,R2,R20,R21,R3,R56,R57,R71,R72,R86,R87",12,220,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F2200T5E,C17557,,Bottom SMT
+"R24,R26,R5,R74,R83,R9,R94",7,220k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F2203T5E,C17556,,Bottom SMT
 "R35,R37,R47",3,270k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-07270KL,C137559,,Bottom SMT
-R48,1,2k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-072KL,C114572,,Bottom SMT
-"R50,R6,R66,R81",4,2k2,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-072K2L,C114561,,Bottom SMT
+R48,1,2k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F2001T5E,C17604,,Bottom SMT
+"R50,R6,R66,R81",4,2k2,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F2201T5E,C17520,,Bottom SMT
 "R52,R89",2,330k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-07330KL,C114528,,Bottom SMT
-"R51,R7",2,33k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-0733KL,C141696,,Bottom SMT
+"R51,R7",2,33k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F3302T5E,C17633,,Bottom SMT
 R69,1,39k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-0739KL,C113306,,Bottom SMT
-R97,1,470k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-07470KL,C89104,,Bottom SMT
-"R70,R85",2,47k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-0747KL,C126351,,Bottom SMT
-"R33,R42",2,4k7,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-074K7L,C60816,,Bottom SMT
-R38,1,560k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-07560KL,C185286,,Bottom SMT
+R97,1,470k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F4703T5E,C17709,,Bottom SMT
+"R70,R85",2,47k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F4702T5E,C17713,,Bottom SMT
+"R33,R42",2,4k7,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F4701T5E,C17673,,Bottom SMT
+R38,1,560k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F5603T5E,C15785,,Bottom SMT
 "D111,D112,D113,D114",4,5mm RED/GREEN 2-PIN,LED_THT:LED_D5.0mm,YES,"Two-lead antiparallel red/green 5 mm LED, NOT a three-lead common-anode/cathode part.",Kingbright,L-57EGW,,,Manual after reflow
-"R44,R46",2,68k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-0768KL,C114548,,Bottom SMT
+"R44,R46",2,68k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F6802T5E,C17801,,Bottom SMT
 "R1,R11,R55,R59,R96,R98",6,82k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-0782KL,C137489,,Bottom SMT
 "RV23,RV25,RV27,RV34,RV36,RV43,RV45",7,B100k,Arcore:Alpha_RD901F_A1848,YES,"Alpha RD901F-40-15R1-B100K-00D, Tayda A-1848; linear 100k, 6.35 mm shaft. Seat height 10 mm.",Alpha,RD901F-40-15R1-B100K-00D,,Tayda A-1848,Manual after reflow
 Q3,1,BC847,Package_TO_SOT_SMD:SOT-23,YES,"BC847 (NPN), SOT-23: 1 B, 2 E, 3 C.",Nexperia,"BC847B,215",C57668,,Bottom SMT
@@ -33,7 +33,7 @@ J1,1,EURORACK 10,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,YES,Keyed IDC 2x
 "U6,U7,U8",3,LM13700,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm,YES,Exact package in Footprint column; orient by pin 1.,Texas Instruments,LM13700MX/NOPB,C174050,,Bottom SMT
 "SW1,SW2",2,ON-ON,Arcore:Toggle_SPDT_4.7mm,YES,"Tayda A-4567 MTS-102; 4.7 mm pitch, M6 bushing; nominal 0.5 mm spacer.",Tayda supplied,MTS-102,,Tayda A-4567,Manual after reflow
 "J10,J101,J102,J103,J104,J11,J111,J112,J113,J114,J12",11,PJ301M-12,Arcore:Thonkiconn_PJ301M12,YES,"Thonk PJ301M-12; nominal 1 mm insulating spacer to match 10 mm pot seat. With 1.6 mm PCB, nominal pin protrusion is 0.9 mm; dry-fit and qualify solder joints before a batch.",Thonk,PJ301M-12,,Thonkiconn PJ301M-12,Manual after reflow
-"D901,D902",2,SS14,Diode_SMD:D_SMA,YES,"SS14 40 V / 1 A, SMA / DO-214AC, series reverse-polarity protection.",Vishay Intertech,SS14-E3/61T,C47460,,Bottom SMT
+"D901,D902",2,SS14,Diode_SMD:D_SMA,YES,"SS14 40 V / 1 A, SMA / DO-214AC, series reverse-polarity protection.",MDD(Microdiode Semiconductor),SS14,C2480,,Bottom SMT
 "U1,U2,U3,U4,U5",5,TL074,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,YES,Genuine JFET-input device; locked manufacturer/MPN and package in BOM. Do not substitute TL07xH or a generic compatible op-amp. Pin 1 matters.,STMicroelectronics,TL074CDT,C6963,,Bottom SMT
 D106,1,ZMM4V7,Arcore:D_MiniMELF_AssemblyOnly,YES,"ZMM4V7 / 4.7 V Zener in MiniMELF, pad 1 cathode. Do not mix with LL4148.",JSMSEMI,ZMM4V7,C2857179,,Bottom SMT
 "D101,D102,D103,D104,D105",5,ZMM4V7,Diode_SMD:D_MiniMELF,YES,"ZMM4V7 / 4.7 V Zener in MiniMELF, pad 1 cathode. Do not mix with LL4148.",JSMSEMI,ZMM4V7,C2857179,,Bottom SMT

@@ -19,11 +19,11 @@ SPECS = {
     "Alpha_T18_dual": (11.3, 1.1, 2.3, 2),
     "Tayda_RV9312NO_T18": (11.3, 1.2, 2.5, 1),
 }
-# NLC A0 uses the drawn length at the same bracket centres as the mixer single.
+# NLC A0 uses 2.2 x 1.1 mm plated slots (>=2:1 ratio) at the same 9.6 mm bracket centres.
 BOARD_SPECS = {
     **SPECS,
-    "Alpha_RD901F_A1848": (11.4, 1.1, DRAWN, 1),
-    "Alpha_RD901F_A4729": (11.4, 1.1, DRAWN, 1),
+    "Alpha_RD901F_A1848": (11.4, 1.1, 2.2, 1),
+    "Alpha_RD901F_A4729": (11.4, 1.1, 2.2, 1),
 }
 
 

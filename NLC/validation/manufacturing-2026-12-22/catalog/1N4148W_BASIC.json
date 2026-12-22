@@ -1,0 +1,247 @@
+{
+  "query": "C81598",
+  "observed_at_utc": "2026-12-22T22:45:44.284131+00:00",
+  "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
+  "response": {
+    "code": 200,
+    "data": {
+      "componentPageInfo": {
+        "total": 1,
+        "list": [
+          {
+            "componentId": 82750,
+            "componentLibraryType": "base",
+            "stockCount": 2878975,
+            "componentTypeEn": "Switching Diodes",
+            "erpComponentName": "1N4148W",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/switching-diodes_st-semtech-1n4148w_C81598.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0122
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2999,
+                "productPrice": 0.0096
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 5999,
+                "productPrice": 0.0074
+              },
+              {
+                "startNumber": 6000,
+                "endNumber": 23999,
+                "productPrice": 0.0065
+              },
+              {
+                "startNumber": 24000,
+                "endNumber": 50999,
+                "productPrice": 0.0062
+              },
+              {
+                "startNumber": 51000,
+                "endNumber": -1,
+                "productPrice": 0.006
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 3000,
+                "endNumber": 5999,
+                "productPrice": 0.0071
+              },
+              {
+                "startNumber": 24000,
+                "endNumber": 50999,
+                "productPrice": 0.006
+              },
+              {
+                "startNumber": 51000,
+                "endNumber": -1,
+                "productPrice": 0.0057
+              },
+              {
+                "startNumber": 6000,
+                "endNumber": 23999,
+                "productPrice": 0.0063
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2999,
+                "productPrice": 0.0093
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0118
+              }
+            ],
+            "firstSortAccessId": "2dc9a747be3d4be78948b03a3063559a",
+            "secondSortAccessId": "9202e2218dba403a9ad1b83ca2494920",
+            "canPresaleNumber": 2500468,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "ST_Semtech-1N4148W/C81598",
+            "leastPatchNumber": 15,
+            "lossNumber": 14,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": true,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 3000,
+            "shopCostPrice": 0.02961,
+            "preMinPurchaseNum": 940,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0122,
+            "componentCode": "C81598",
+            "componentBrandEn": "ST(Semtech)",
+            "componentModelEn": "1N4148W",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821133025829064704-C81598-front.jpg",
+            "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_1811061725_ST-Semtech-1N4148W_C81598.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8586176324164079616-C81598.pdf?response-content-disposition=attachment%3B%20filename%3DC81598.pdf%3B%20filename%2A%3DUTF-8%27%27C81598.pdf&x-oss-date=20261222T224544Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi7OMCOPkjJRn1rK8cGzJvTYdNfdkma3csjz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qbtZu2AD557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWkptSvo%2FAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkISCJyfaKWD5sagAEV7VUORBYJ9vo%2FSVv4veRJSLzVv07k%2BnpI%2BmSCQNnln77INuJU%2FYeqWK5Wx31BtalEm6MR3MiueeNvzd4VdHK6Ja8SqggwMljc2F9lAJc3T9%2B6jDedo0TqttNi%2FMB6F3eTPOk9OKE2RnzOX5C7oouq8I3qFzAqKzwkjhyKzAFn%2FCAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jp9CYPaKFapWrJxY6H9xHvhwP%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=b4e9bed4f1c876b916e493142a2eb2e1b13e264d440e0c4a4b17af18db51c858",
+            "dataManualOfficialLink": "",
+            "componentName": "ST(Semtech) 1N4148W",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821133025182461952-C81598-front.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821133025182461952-C81598-front.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821133025829064704-C81598-front.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821133027091140608-C81598-back.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821133028354035712-C81598-back.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821133030060572672-C81598-white.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821133031306551296-C81598-white.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821133032825163777-C81598-%25E5%258C%2585%25E8%25A3%2585.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821133034301284352-C81598-package.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOD-123",
+            "describe": "150mA 1A 1V@50mA 1uA@75V 400mW 4ns 75V Independent SOD-123 Switching Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage - Forward(Vf@If)",
+                "attribute_value_name": "1V@50mA"
+              },
+              {
+                "attribute_name_en": "Non-Repetitive Peak Forward Surge Current",
+                "attribute_value_name": "1A"
+              },
+              {
+                "attribute_name_en": "Voltage - DC Reverse(Vr)",
+                "attribute_value_name": "75V"
+              },
+              {
+                "attribute_name_en": "Operating Junction Temperature Range",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Reverse Recovery Time (trr)",
+                "attribute_value_name": "4ns"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "Standalone"
+              },
+              {
+                "attribute_name_en": "Current - Rectified",
+                "attribute_value_name": "150mA"
+              },
+              {
+                "attribute_name_en": "Pd - Power Dissipation",
+                "attribute_value_name": "400mW"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "1uA@75V"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Switching Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": null,
+            "componentCodeHigh": "<span class='lucene_highlight_class'>C81598</span>",
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          }
+        ],
+        "pageNum": 1,
+        "pageSize": 10,
+        "size": 0,
+        "startRow": 0,
+        "endRow": 0,
+        "pages": 1,
+        "prePage": 0,
+        "nextPage": 0,
+        "isFirstPage": false,
+        "isLastPage": false,
+        "hasPreviousPage": false,
+        "hasNextPage": false,
+        "navigatePages": 0,
+        "navigatepageNums": null,
+        "navigateFirstPage": 0,
+        "navigateLastPage": 0
+      },
+      "sortAndCountVoList": null,
+      "presaleTypeList": [],
+      "brandList": [],
+      "basePart": null,
+      "preferredPart": null,
+      "economicPart": null,
+      "standardPart": null,
+      "dataSheetPart": null,
+      "photo": null,
+      "queryString": "C81598"
+    },
+    "message": null
+  }
+}

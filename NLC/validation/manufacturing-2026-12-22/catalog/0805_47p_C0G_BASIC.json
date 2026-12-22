@@ -1,0 +1,218 @@
+{
+  "query": "C14857",
+  "observed_at_utc": "2026-12-22T22:45:42.117097+00:00",
+  "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
+  "response": {
+    "code": 200,
+    "data": {
+      "componentPageInfo": {
+        "total": 1,
+        "list": [
+          {
+            "componentId": 15529,
+            "componentLibraryType": "base",
+            "stockCount": 176836,
+            "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "erpComponentName": "47pF \u00b15% 50V",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_samsung-electro-mechanics-cl21c470jbannnc_C14857.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 199,
+                "productPrice": 0.0094
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 599,
+                "productPrice": 0.0075
+              },
+              {
+                "startNumber": 600,
+                "endNumber": 3999,
+                "productPrice": 0.0064
+              },
+              {
+                "startNumber": 4000,
+                "endNumber": 7999,
+                "productPrice": 0.0055
+              },
+              {
+                "startNumber": 8000,
+                "endNumber": 19999,
+                "productPrice": 0.005
+              },
+              {
+                "startNumber": 20000,
+                "endNumber": -1,
+                "productPrice": 0.0047
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 4000,
+                "endNumber": 7999,
+                "productPrice": 0.0053
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 199,
+                "productPrice": 0.0091
+              },
+              {
+                "startNumber": 600,
+                "endNumber": 3999,
+                "productPrice": 0.0062
+              },
+              {
+                "startNumber": 8000,
+                "endNumber": 19999,
+                "productPrice": 0.0048
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 599,
+                "productPrice": 0.0072
+              },
+              {
+                "startNumber": 20000,
+                "endNumber": -1,
+                "productPrice": 0.0045
+              }
+            ],
+            "firstSortAccessId": "1a513feddccb44f5bf49e1f5b9e5ffdb",
+            "secondSortAccessId": "7e74f1d772c74e3d99bc4868d21962f2",
+            "canPresaleNumber": 154124,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "15529-CL21C470JBANNNC/C14857",
+            "leastPatchNumber": 20,
+            "lossNumber": 10,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": true,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 4000,
+            "shopCostPrice": 0.02211,
+            "preMinPurchaseNum": 1410,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0094,
+            "componentCode": "C14857",
+            "componentBrandEn": "Samsung Electro-Mechanics",
+            "componentModelEn": "CL21C470JBANNNC",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088866875211776-C14857-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+            "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL21C470JBANNNC_C14857.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8579706849194524672-C14857.pdf?response-content-disposition=attachment%3B%20filename%3DC14857.pdf%3B%20filename%2A%3DUTF-8%27%27C14857.pdf&x-oss-date=20261222T224542Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi7OMCOPkjJRn1rK8cGzJvTYdNfdkma3csjz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qbtZu2AD557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWkptSvo%2FAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkISCJyfaKWD5sagAEV7VUORBYJ9vo%2FSVv4veRJSLzVv07k%2BnpI%2BmSCQNnln77INuJU%2FYeqWK5Wx31BtalEm6MR3MiueeNvzd4VdHK6Ja8SqggwMljc2F9lAJc3T9%2B6jDedo0TqttNi%2FMB6F3eTPOk9OKE2RnzOX5C7oouq8I3qFzAqKzwkjhyKzAFn%2FCAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jp9CYPaKFapWrJxY6H9xHvhwP%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=b41e72d652e4b2febc8bd794c7c7d87fdfe7eb7e7385a18a95a4726d3cdd914d",
+            "dataManualOfficialLink": "",
+            "componentName": "Samsung Electro-Mechanics CL21C470JBANNNC",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088866140528640-C14857-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088866140528640-C14857-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088866875211776-C14857-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088868255272960-C14857-%25E5%258F%258D%25E9%259D%25A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088869610033152-C14857-back.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088870678765568-C14857-%25E5%258C%2585%25E8%25A3%2585.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088871392202752-C14857-%25E5%258C%2585%25E8%25A3%2585.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "0805",
+            "describe": "47pF 50V C0G \u00b15% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage Rating",
+                "attribute_value_name": "50V"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "\u00b15%"
+              },
+              {
+                "attribute_name_en": "Capacitance",
+                "attribute_value_name": "47pF"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "C0G"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "secondSortName": "Capacitors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": null,
+            "componentCodeHigh": "<span class='lucene_highlight_class'>C14857</span>",
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          }
+        ],
+        "pageNum": 1,
+        "pageSize": 10,
+        "size": 0,
+        "startRow": 0,
+        "endRow": 0,
+        "pages": 1,
+        "prePage": 0,
+        "nextPage": 0,
+        "isFirstPage": false,
+        "isLastPage": false,
+        "hasPreviousPage": false,
+        "hasNextPage": false,
+        "navigatePages": 0,
+        "navigatepageNums": null,
+        "navigateFirstPage": 0,
+        "navigateLastPage": 0
+      },
+      "sortAndCountVoList": null,
+      "presaleTypeList": [],
+      "brandList": [],
+      "basePart": null,
+      "preferredPart": null,
+      "economicPart": null,
+      "standardPart": null,
+      "dataSheetPart": null,
+      "photo": null,
+      "queryString": "C14857"
+    },
+    "message": null
+  }
+}

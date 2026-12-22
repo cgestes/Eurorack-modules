@@ -1,15 +1,15 @@
 References,Quantity,Value,Footprint,Fit A0,Notes,Manufacturer,MPN,LCSC Part #,Supplier code,Assembly
-"C911,C912,C913,C914",4,100n,Capacitor_SMD:C_0805_2012Metric,YES,"Nonpolar MLCC, >=25 V X7R, 0805.",Murata Electronics,GRM21BR71H104KA01L,C77082,,Bottom SMT
-"R101,R102,R103,R104,R105,R106,R107,R110,R111,R201,R202,R203,R204,R205,R206,R207,R210,R211",18,10k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-0710KL,C84376,,Bottom SMT
-"C901,C902",2,10u 25V,Capacitor_SMD:C_0805_2012Metric,YES,"Murata GRM21BR61E106KA73L only for A0: nonpolar 10uF 25 V X5R 0805. Effective capacitance, leakage and timing must be measured, especially Sloth; no automatic equivalent substitutions.",Murata Electronics,GRM21BR61E106KA73L,C84416,,Bottom SMT
+"C911,C912,C913,C914",4,100n,Capacitor_SMD:C_0805_2012Metric,YES,"Nonpolar MLCC, >=25 V X7R, 0805.",YAGEO,CC0805KRX7R9BB104,C49678,,Bottom SMT
+"R101,R102,R103,R104,R105,R106,R107,R110,R111,R201,R202,R203,R204,R205,R206,R207,R210,R211",18,10k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1002T5E,C17414,,Bottom SMT
+"C901,C902",2,10u 25V,Capacitor_SMD:C_0805_2012Metric,YES,"Murata GRM21BR61H106KE43L (JLCPCB Basic): nonpolar 10uF 50 V X5R 0805. Effective capacitance, leakage and timing must be measured, especially Sloth; no automatic equivalent substitutions.",Murata Electronics,GRM21BR61H106KE43L,C440198,,Bottom SMT
 "R113,R213",2,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, 0.5 W. Vishay CRCW08051K00FKEAHP; output series resistor. Retain the higher rating when substituting; check thermal derating.",Vishay Intertech,CRCW08051K00FKEAHP,C844603,,Bottom SMT
-"R112,R212,R301,R302",4,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-071KL,C95781,,Bottom SMT
-"R109,R209",2,22k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-0722KL,C114565,,Bottom SMT
-"R108,R208",2,47k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-0747KL,C126351,,Bottom SMT
+"R112,R212,R301,R302",4,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1001T5E,C17513,,Bottom SMT
+"R109,R209",2,22k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F2202T5E,C17560,,Bottom SMT
+"R108,R208",2,47k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F4702T5E,C17713,,Bottom SMT
 "RV1,RV2,RV3,RV4",4,B100k,Arcore:Alpha_RD901F_A4729,YES,"Alpha RD901F-40-15K-B100K, Tayda A-4729; 6 mm T18 spline; use knobs at most 10 mm diameter, or bare splined shafts. Seat height 10 mm.",Alpha,RD901F-40-15K-B100K,,Tayda A-4729,Manual after reflow
 J1,1,EURORACK 10 UNSHROUDED,Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical,YES,"Unshrouded 2x5 / 2.54 mm header, rear mount. Cable red stripe at pins 1/2: -12V; verify orientation. Boxed IDC headers do not fit this footprint.",Harwin,M20-9980546,,,Manual after reflow
 "D101,D102,D201,D202",4,LL4148,Diode_SMD:D_MiniMELF,YES,LL4148; MiniMELF; pad 1 cathode.,Vishay Intertech,LL4148-GS08,C68883,,Bottom SMT
-"D901,D902",2,MBR0540,Diode_SMD:D_SOD-123,YES,"MBR0540 40 V / 0.5 A, SOD-123, series reverse-polarity protection; pad 1 cathode.",onsemi,MBR0540T1G,C21353,,Bottom SMT
+"D901,D902",2,MBR0540,Diode_SMD:D_SOD-123,YES,"B5819W SL (JLCPCB Basic) 40 V / 1 A, SOD-123, drop-in for 0.5 A MBR0540; series reverse-polarity protection, pad 1 cathode.","Jiangsu Changjing Electronics Technology Co., Ltd.",B5819W SL,C8598,,Bottom SMT
 "J10,J11,J12,J20,J21,J22",6,PJ301M-12,Arcore:Thonkiconn_PJ301M12,YES,"Thonk PJ301M-12; nominal 1 mm insulating spacer to match 10 mm pot seat. With 1.6 mm PCB, nominal pin protrusion is 0.9 mm; dry-fit and qualify solder joints before a batch.",Thonk,PJ301M-12,,Thonkiconn PJ301M-12,Manual after reflow
 U2,1,TL072,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,YES,Genuine JFET-input device; locked manufacturer/MPN and package in BOM. Do not substitute TL07xH or a generic compatible op-amp. Pin 1 matters.,STMicroelectronics,TL072CDT,C6961,,Bottom SMT
 U1,1,TL074,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,YES,Genuine JFET-input device; locked manufacturer/MPN and package in BOM. Do not substitute TL07xH or a generic compatible op-amp. Pin 1 matters.,Texas Instruments,TL074CPWR,C96507,,Bottom SMT

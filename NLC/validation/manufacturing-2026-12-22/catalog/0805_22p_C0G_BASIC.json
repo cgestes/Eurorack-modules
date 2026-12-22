@@ -1,0 +1,1741 @@
+{
+  "query": "C1804",
+  "observed_at_utc": "2026-12-22T22:45:42.804273+00:00",
+  "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
+  "response": {
+    "code": 200,
+    "data": {
+      "componentPageInfo": {
+        "total": 78,
+        "list": [
+          {
+            "componentId": 2156,
+            "componentLibraryType": "base",
+            "stockCount": 538624,
+            "componentTypeEn": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "erpComponentName": "22pF \u00b15% 50V",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_samsung-electro-mechanics-cl21c220jbannnc_C1804.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 999,
+                "productPrice": 0.0079
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": 3999,
+                "productPrice": 0.0063
+              },
+              {
+                "startNumber": 4000,
+                "endNumber": 7999,
+                "productPrice": 0.0048
+              },
+              {
+                "startNumber": 8000,
+                "endNumber": 47999,
+                "productPrice": 0.0042
+              },
+              {
+                "startNumber": 48000,
+                "endNumber": 99999,
+                "productPrice": 0.0038
+              },
+              {
+                "startNumber": 100000,
+                "endNumber": -1,
+                "productPrice": 0.0035
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 100000,
+                "endNumber": -1,
+                "productPrice": 0.0034
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": 3999,
+                "productPrice": 0.0061
+              },
+              {
+                "startNumber": 4000,
+                "endNumber": 7999,
+                "productPrice": 0.0046
+              },
+              {
+                "startNumber": 8000,
+                "endNumber": 47999,
+                "productPrice": 0.0041
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 999,
+                "productPrice": 0.0076
+              },
+              {
+                "startNumber": 48000,
+                "endNumber": 99999,
+                "productPrice": 0.0036
+              }
+            ],
+            "firstSortAccessId": "1a513feddccb44f5bf49e1f5b9e5ffdb",
+            "secondSortAccessId": "7e74f1d772c74e3d99bc4868d21962f2",
+            "canPresaleNumber": 441402,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "2156-CL21C220JBANNNC/C1804",
+            "leastPatchNumber": 20,
+            "lossNumber": 10,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": true,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 4000,
+            "shopCostPrice": 0.01811,
+            "preMinPurchaseNum": 1433,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0079,
+            "componentCode": "C1804",
+            "componentBrandEn": "Samsung Electro-Mechanics",
+            "componentModelEn": "CL21C220JBANNNC",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088814173507584-C1804-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+            "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL21C220JBANNNC_C1804.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8579706825203105792-C1804.pdf?response-content-disposition=attachment%3B%20filename%3DC1804.pdf%3B%20filename%2A%3DUTF-8%27%27C1804.pdf&x-oss-date=20261222T224542Z&x-oss-expires=1799&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi7OMCOPkjJRn1rK8cGzJvTYdNfdkma3csjz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qbtZu2AD557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWkptSvo%2FAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkISCJyfaKWD5sagAEV7VUORBYJ9vo%2FSVv4veRJSLzVv07k%2BnpI%2BmSCQNnln77INuJU%2FYeqWK5Wx31BtalEm6MR3MiueeNvzd4VdHK6Ja8SqggwMljc2F9lAJc3T9%2B6jDedo0TqttNi%2FMB6F3eTPOk9OKE2RnzOX5C7oouq8I3qFzAqKzwkjhyKzAFn%2FCAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jp9CYPaKFapWrJxY6H9xHvhwP%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=b3709d3ea801be2b488411532da10570b60f2aeccefe290eaf65c8c5c16eb8f5",
+            "dataManualOfficialLink": "",
+            "componentName": "Samsung Electro-Mechanics CL21C220JBANNNC",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088813480906752-C1804-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088813480906752-C1804-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088814173507584-C1804-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088815474016256-C1804-%25E5%258F%258D%25E9%259D%25A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088816820658176-C1804-back.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088818170953728-C1804-%25E7%2599%25BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088819471048704-C1804-%25E7%2599%25BD.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088820804567040-C1804-%25E5%258C%2585%25E8%25A3%2585.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088822239563776-C1804-%25E5%258C%2585%25E8%25A3%2585.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "0805",
+            "describe": "22pF 50V C0G \u00b15% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Voltage Rating",
+                "attribute_value_name": "50V"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "\u00b15%"
+              },
+              {
+                "attribute_name_en": "Capacitance",
+                "attribute_value_name": "22pF"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "C0G"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+            "secondSortName": "Capacitors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": null,
+            "componentCodeHigh": "<span class='lucene_highlight_class'>C1804</span>",
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 219250,
+            "componentLibraryType": "expand",
+            "stockCount": 167,
+            "componentTypeEn": "Chip Resistor - Surface Mount",
+            "erpComponentName": "\u8584\u819c\u7535\u963b 1.8M\u03a9 \u00b11% 125mW",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_viking-tech-arg05ftc1804_C218414.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.009
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 1499,
+                "productPrice": 0.0072
+              },
+              {
+                "startNumber": 1500,
+                "endNumber": 4999,
+                "productPrice": 0.0062
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": 24999,
+                "productPrice": 0.0053
+              },
+              {
+                "startNumber": 25000,
+                "endNumber": 49999,
+                "productPrice": 0.0048
+              },
+              {
+                "startNumber": 50000,
+                "endNumber": -1,
+                "productPrice": 0.0045
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 25000,
+                "endNumber": 49999,
+                "productPrice": 0.0046
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": 24999,
+                "productPrice": 0.0051
+              },
+              {
+                "startNumber": 1500,
+                "endNumber": 4999,
+                "productPrice": 0.0059
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0087
+              },
+              {
+                "startNumber": 50000,
+                "endNumber": -1,
+                "productPrice": 0.0043
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 1499,
+                "productPrice": 0.0069
+              }
+            ],
+            "firstSortAccessId": "b97df1fd049743c0a0330513eac35a72",
+            "secondSortAccessId": "a49341812cad4b0bafa2ddd547a82bd4",
+            "canPresaleNumber": 156,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "VikingTech-ARG05FTC1804/C218414",
+            "leastPatchNumber": 20,
+            "lossNumber": 10,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 5000,
+            "shopCostPrice": 0.021,
+            "preMinPurchaseNum": 1254,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.009,
+            "componentCode": "C218414",
+            "componentBrandEn": "Viking Tech",
+            "componentModelEn": "ARG05FTC1804",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821927470648123392-C218414/C218414-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Viking-Tech-ARG05FTC1804_C218414.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8588905104187797504-C218414.pdf?response-content-disposition=attachment%3B%20filename%3DC218414.pdf%3B%20filename%2A%3DUTF-8%27%27C218414.pdf&x-oss-date=20261222T224542Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi7OMCOPkjJRn1rK8cGzJvTYdNfdkma3csjz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qbtZu2AD557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWkptSvo%2FAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkISCJyfaKWD5sagAEV7VUORBYJ9vo%2FSVv4veRJSLzVv07k%2BnpI%2BmSCQNnln77INuJU%2FYeqWK5Wx31BtalEm6MR3MiueeNvzd4VdHK6Ja8SqggwMljc2F9lAJc3T9%2B6jDedo0TqttNi%2FMB6F3eTPOk9OKE2RnzOX5C7oouq8I3qFzAqKzwkjhyKzAFn%2FCAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jp9CYPaKFapWrJxY6H9xHvhwP%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=4193a9e3637ae109f3c0f898d750a4615ed52efe41fd1972abb83db5eb982271",
+            "dataManualOfficialLink": "",
+            "componentName": "Viking ARG05FTC1804",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821927469423251456-C218414/C218414-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821927469423251456-C218414/C218414-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821927470648123392-C218414/C218414-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821927469435293696-C218414/C218414-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821927470127894528-C218414/C218414-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821927470282813440-C218414/C218414-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821927470941589504-C218414/C218414-%E7%99%BD.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821927470535286784-C218414/C218414-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821927471885717504-C218414/C218414-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "0805",
+            "describe": "-55\u2103~+155\u2103 1.8M\u03a9 125mW 150V Thin Film Resistor \u00b11% \u00b125ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Resistance",
+                "attribute_value_name": "1.8M\u03a9"
+              },
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "-55\u2103~+155\u2103"
+              },
+              {
+                "attribute_name_en": "Power(Watts)",
+                "attribute_value_name": "125mW"
+              },
+              {
+                "attribute_name_en": "Type",
+                "attribute_value_name": "Thin Film Resistor"
+              },
+              {
+                "attribute_name_en": "Voltage-Supply(Max)",
+                "attribute_value_name": "150V"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "\u00b11%"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "\u00b125ppm/\u2103"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Chip Resistor - Surface Mount",
+            "secondSortName": "Resistors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "ARG05FT<span class='lucene_highlight_class'>C1804</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 2977261,
+            "componentLibraryType": "expand",
+            "stockCount": 4140,
+            "componentTypeEn": "Chip Resistor - Surface Mount",
+            "erpComponentName": "\u8584\u819c\u7535\u963b 1.8M\u03a9 \u00b10.5% 125mW",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_viking-tech-arg05dtc1804_C2828792.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0115
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 1499,
+                "productPrice": 0.009
+              },
+              {
+                "startNumber": 1500,
+                "endNumber": 4999,
+                "productPrice": 0.0076
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": 24999,
+                "productPrice": 0.0065
+              },
+              {
+                "startNumber": 25000,
+                "endNumber": 49999,
+                "productPrice": 0.0058
+              },
+              {
+                "startNumber": 50000,
+                "endNumber": -1,
+                "productPrice": 0.0055
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.011
+              },
+              {
+                "startNumber": 1500,
+                "endNumber": 4999,
+                "productPrice": 0.0074
+              },
+              {
+                "startNumber": 25000,
+                "endNumber": 49999,
+                "productPrice": 0.0056
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 1499,
+                "productPrice": 0.0087
+              },
+              {
+                "startNumber": 50000,
+                "endNumber": -1,
+                "productPrice": 0.0053
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": 24999,
+                "productPrice": 0.0063
+              }
+            ],
+            "firstSortAccessId": "b97df1fd049743c0a0330513eac35a72",
+            "secondSortAccessId": "a49341812cad4b0bafa2ddd547a82bd4",
+            "canPresaleNumber": 3088,
+            "componentProductType": 0,
+            "mergedComponentCode": "",
+            "urlSuffix": "VikingTech-ARG05DTC1804/C2828792",
+            "leastPatchNumber": 20,
+            "lossNumber": 10,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": "",
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 5000,
+            "shopCostPrice": 0.024,
+            "preMinPurchaseNum": 1003,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0115,
+            "componentCode": "C2828792",
+            "componentBrandEn": "Viking Tech",
+            "componentModelEn": "ARG05DTC1804",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822229079458848768-C2828792/C2828792-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_Viking-Tech-ARG05DTC1804_C2828792.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8590228709035835392-C2828792.pdf?response-content-disposition=attachment%3B%20filename%3DC2828792.pdf%3B%20filename%2A%3DUTF-8%27%27C2828792.pdf&x-oss-date=20261222T224542Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi7OMCOPkjJRn1rK8cGzJvTYdNfdkma3csjz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qbtZu2AD557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWkptSvo%2FAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkISCJyfaKWD5sagAEV7VUORBYJ9vo%2FSVv4veRJSLzVv07k%2BnpI%2BmSCQNnln77INuJU%2FYeqWK5Wx31BtalEm6MR3MiueeNvzd4VdHK6Ja8SqggwMljc2F9lAJc3T9%2B6jDedo0TqttNi%2FMB6F3eTPOk9OKE2RnzOX5C7oouq8I3qFzAqKzwkjhyKzAFn%2FCAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jp9CYPaKFapWrJxY6H9xHvhwP%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=36289e3ce0a27aa7deefb41d587d93134fd82134e2dc67f3f5c276a6d99579fb",
+            "dataManualOfficialLink": "",
+            "componentName": "Viking ARG05DTC1804",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822229078812110848-C2828792/C2828792-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822229078812110848-C2828792/C2828792-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822229079458848768-C2828792/C2828792-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822229079278084096-C2828792/C2828792-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822229080591175680-C2828792/C2828792-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822229079248588800-C2828792/C2828792-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822229080607678464-C2828792/C2828792-%E7%99%BD.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822229080179589120-C2828792/C2828792-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822229081514057728-C2828792/C2828792-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "0805",
+            "describe": "-55\u2103~+155\u2103 1.8M\u03a9 125mW 150V Thin Film Resistor \u00b10.5% \u00b125ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Resistance",
+                "attribute_value_name": "1.8M\u03a9"
+              },
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "-55\u2103~+155\u2103"
+              },
+              {
+                "attribute_name_en": "Power(Watts)",
+                "attribute_value_name": "125mW"
+              },
+              {
+                "attribute_name_en": "Type",
+                "attribute_value_name": "Thin Film Resistor"
+              },
+              {
+                "attribute_name_en": "Voltage-Supply(Max)",
+                "attribute_value_name": "150V"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "\u00b10.5%"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "\u00b125ppm/\u2103"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Chip Resistor - Surface Mount",
+            "secondSortName": "Resistors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "ARG05DT<span class='lucene_highlight_class'>C1804</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 3748661,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "AC-DC Controllers and Regulators",
+            "erpComponentName": "8V~12V",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/dc-dc-converters_texas-instruments-ucc1804j883b_C3186720.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 2.7886
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 29,
+                "productPrice": 2.7886
+              },
+              {
+                "startNumber": 30,
+                "endNumber": 199,
+                "productPrice": 2.7886
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 1.0793
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 1.0419
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 1.0223
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.9848
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 1.0397
+              },
+              {
+                "startNumber": 30,
+                "endNumber": 199,
+                "productPrice": 2.6862
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 2.6862
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 1.0036
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 29,
+                "productPrice": 2.6862
+              }
+            ],
+            "firstSortAccessId": "a7ca7be1124b46818df6480f00698e25",
+            "secondSortAccessId": "9023cccfe13e4581b60de0d6c025e808",
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "TexasInstruments-UCC1804J883B/C3186720",
+            "leastPatchNumber": 0,
+            "lossNumber": 0,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 1,
+            "shopCostPrice": 0.0,
+            "preMinPurchaseNum": 1,
+            "minPurchaseNum": 1,
+            "initialPrice": 2.7886,
+            "componentCode": "C3186720",
+            "componentBrandEn": "Texas Instruments",
+            "componentModelEn": "UCC1804J883B",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2302282230_Texas-Instruments-UCC1804J883B_C3186720.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8600703013275521024-C3186720.pdf?response-content-disposition=attachment%3B%20filename%3DC3186720.pdf%3B%20filename%2A%3DUTF-8%27%27C3186720.pdf&x-oss-date=20261222T224542Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi7OMCOPkjJRn1rK8cGzJvTYdNfdkma3csjz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qbtZu2AD557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWkptSvo%2FAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkISCJyfaKWD5sagAEV7VUORBYJ9vo%2FSVv4veRJSLzVv07k%2BnpI%2BmSCQNnln77INuJU%2FYeqWK5Wx31BtalEm6MR3MiueeNvzd4VdHK6Ja8SqggwMljc2F9lAJc3T9%2B6jDedo0TqttNi%2FMB6F3eTPOk9OKE2RnzOX5C7oouq8I3qFzAqKzwkjhyKzAFn%2FCAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jp9CYPaKFapWrJxY6H9xHvhwP%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=5a571467af8460c4280faa4976495f08b3dc8dbb5ddcd54e687e6decbc4b9d9f",
+            "dataManualOfficialLink": "https://www.ti.com/cn/lit/gpn/ucc2805",
+            "componentName": "TI UCC1804J883B",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "-",
+            "describe": "-55\u2103~+125\u2103 46kHz~52kHz 8V~12V External - AC-DC Controllers and Regulators ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "-55\u2103~+125\u2103"
+              },
+              {
+                "attribute_name_en": "Function",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Synchronous Rectifier",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Frequency - Switching",
+                "attribute_value_name": "46kHz~52kHz"
+              },
+              {
+                "attribute_name_en": "Voltage - Supply",
+                "attribute_value_name": "8V~12V"
+              },
+              {
+                "attribute_name_en": "Output Type",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Output Current",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Quiescent Current",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Features",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Switch tube (built-in/external)",
+                "attribute_value_name": "External"
+              },
+              {
+                "attribute_name_en": "Topology",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Output Voltage",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Number of Outputs",
+                "attribute_value_name": "-"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "AC-DC Controllers and Regulators",
+            "secondSortName": "Power Management (PMIC)",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "UC<span class='lucene_highlight_class'>C1804</span>J883B",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 1498432,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "Through Hole Resistors",
+            "erpComponentName": "\u91d1\u5c5e\u819c\u7535\u963b 1.8M\u03a9 \u00b11% 125mW",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/through-hole-resistors_vishay-intertech-rn55c1804fb14_C1408137.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 1.0419
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 29,
+                "productPrice": 1.0419
+              },
+              {
+                "startNumber": 30,
+                "endNumber": 199,
+                "productPrice": 1.0419
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.4038
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.3891
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.3826
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.3686
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.3889
+              },
+              {
+                "startNumber": 30,
+                "endNumber": 199,
+                "productPrice": 1.0036
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 1.0036
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.3748
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 29,
+                "productPrice": 1.0036
+              }
+            ],
+            "firstSortAccessId": "b97df1fd049743c0a0330513eac35a72",
+            "secondSortAccessId": "9ef82dc9906941e99c40ada887595824",
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "VishayIntertech-RN55C1804FB14/C1408137",
+            "leastPatchNumber": 0,
+            "lossNumber": 0,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 100,
+            "shopCostPrice": 0.0,
+            "preMinPurchaseNum": 9,
+            "minPurchaseNum": 9,
+            "initialPrice": 1.0419,
+            "componentCode": "C1408137",
+            "componentBrandEn": "Vishay Intertech",
+            "componentModelEn": "RN55C1804FB14",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_Vishay-Intertech-RN55C1804FB14_C1408137.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8589017687108698113-C1408137.pdf?response-content-disposition=attachment%3B%20filename%3DC1408137.pdf%3B%20filename%2A%3DUTF-8%27%27C1408137.pdf&x-oss-date=20261222T224542Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi7OMCOPkjJRn1rK8cGzJvTYdNfdkma3csjz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qbtZu2AD557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWkptSvo%2FAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkISCJyfaKWD5sagAEV7VUORBYJ9vo%2FSVv4veRJSLzVv07k%2BnpI%2BmSCQNnln77INuJU%2FYeqWK5Wx31BtalEm6MR3MiueeNvzd4VdHK6Ja8SqggwMljc2F9lAJc3T9%2B6jDedo0TqttNi%2FMB6F3eTPOk9OKE2RnzOX5C7oouq8I3qFzAqKzwkjhyKzAFn%2FCAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jp9CYPaKFapWrJxY6H9xHvhwP%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=2c985335c632f712d028edc1b9290f7b33f27856ef395cab7cc94bcf1bdee578",
+            "dataManualOfficialLink": "",
+            "componentName": "VISHAY RN55C1804FB14",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "Plugin,D2.3xL6.1mm",
+            "describe": "-65\u2103~+175\u2103 1.8M\u03a9 125mW Metal Film Resistor \u00b11% \u00b150ppm/\u2103 \u63d2\u4ef6,D2.3xL6.1mm Through Hole Resistors",
+            "attributes": [
+              {
+                "attribute_name_en": "Resistance",
+                "attribute_value_name": "1.8M\u03a9"
+              },
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "-65\u2103~+175\u2103"
+              },
+              {
+                "attribute_name_en": "Power(Watts)",
+                "attribute_value_name": "125mW"
+              },
+              {
+                "attribute_name_en": "Type",
+                "attribute_value_name": "Metal Film Resistor"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "\u00b11%"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "\u00b150ppm/\u2103"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Through Hole Resistors",
+            "secondSortName": "Resistors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "RN55<span class='lucene_highlight_class'>C1804</span>FB14",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 0,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 6649034,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "Chip Resistor - Surface Mount",
+            "erpComponentName": "\u539a\u819c\u7535\u963b 1.8M\u03a9 \u00b10.1% 250mW",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_kamaya-rgc1-8c1804btp_C5723812.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.2457
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 0.2457
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 199,
+                "productPrice": 0.2457
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.098
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.0948
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.0932
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.0897
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.0945
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 0.2367
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 199,
+                "productPrice": 0.2367
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.2367
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.0913
+              }
+            ],
+            "firstSortAccessId": "b97df1fd049743c0a0330513eac35a72",
+            "secondSortAccessId": "a49341812cad4b0bafa2ddd547a82bd4",
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "KAMAYA-RGC18C1804BTP/C5723812",
+            "leastPatchNumber": 5,
+            "lossNumber": 0,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 5000,
+            "shopCostPrice": 0.0,
+            "preMinPurchaseNum": 37,
+            "minPurchaseNum": 37,
+            "initialPrice": 0.2457,
+            "componentCode": "C5723812",
+            "componentBrandEn": "KAMAYA",
+            "componentModelEn": "RGC1/8C1804BTP",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2312021023_KAMAYA-RGC1-8C1804BTP_C5723812.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8602745296380448768-C5723812.pdf?response-content-disposition=attachment%3B%20filename%3DC5723812.pdf%3B%20filename%2A%3DUTF-8%27%27C5723812.pdf&x-oss-date=20261222T224542Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi7OMCOPkjJRn1rK8cGzJvTYdNfdkma3csjz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qbtZu2AD557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWkptSvo%2FAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkISCJyfaKWD5sagAEV7VUORBYJ9vo%2FSVv4veRJSLzVv07k%2BnpI%2BmSCQNnln77INuJU%2FYeqWK5Wx31BtalEm6MR3MiueeNvzd4VdHK6Ja8SqggwMljc2F9lAJc3T9%2B6jDedo0TqttNi%2FMB6F3eTPOk9OKE2RnzOX5C7oouq8I3qFzAqKzwkjhyKzAFn%2FCAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jp9CYPaKFapWrJxY6H9xHvhwP%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=9ea61969f744b50cd0fd744d444210c41b7af4b2101cb1a23373c98e084f994d",
+            "dataManualOfficialLink": "",
+            "componentName": "KAMAYA RGC1/8C1804BTP",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "1206",
+            "describe": "-55\u2103~+155\u2103 1.8M\u03a9 250mW Thick Film Resistor \u00b10.1% \u00b150ppm/\u2103 1206 Chip Resistor - Surface Mount ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Resistance",
+                "attribute_value_name": "1.8M\u03a9"
+              },
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "-55\u2103~+155\u2103"
+              },
+              {
+                "attribute_name_en": "Power(Watts)",
+                "attribute_value_name": "250mW"
+              },
+              {
+                "attribute_name_en": "Type",
+                "attribute_value_name": "Thick Film Resistor"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "\u00b10.1%"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "\u00b150ppm/\u2103"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Chip Resistor - Surface Mount",
+            "secondSortName": "Resistors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "RGC1/8<span class='lucene_highlight_class'>C1804</span>BTP",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 7337263,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "Chip Resistor - Surface Mount",
+            "erpComponentName": "\u539a\u819c\u7535\u963b 1.8M\u03a9 \u00b10.5% 250mW",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_kamaya-rgc1-8c1804dtp_C6386757.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.1184
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 0.1184
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 199,
+                "productPrice": 0.1184
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.0473
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.0456
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.045
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.0433
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.0455
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 0.1141
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 199,
+                "productPrice": 0.1141
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.1141
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.044
+              }
+            ],
+            "firstSortAccessId": "b97df1fd049743c0a0330513eac35a72",
+            "secondSortAccessId": "a49341812cad4b0bafa2ddd547a82bd4",
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "KAMAYA-RGC18C1804DTP/C6386757",
+            "leastPatchNumber": 5,
+            "lossNumber": 5,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 5000,
+            "shopCostPrice": 0.0,
+            "preMinPurchaseNum": 77,
+            "minPurchaseNum": 77,
+            "initialPrice": 0.1184,
+            "componentCode": "C6386757",
+            "componentBrandEn": "KAMAYA",
+            "componentModelEn": "RGC1/8C1804DTP",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2312110610_KAMAYA-RGC1-8C1804DTP_C6386757.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8601103847616503808-C6386757.pdf?response-content-disposition=attachment%3B%20filename%3DC6386757.pdf%3B%20filename%2A%3DUTF-8%27%27C6386757.pdf&x-oss-date=20261222T224542Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi7OMCOPkjJRn1rK8cGzJvTYdNfdkma3csjz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qbtZu2AD557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWkptSvo%2FAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkISCJyfaKWD5sagAEV7VUORBYJ9vo%2FSVv4veRJSLzVv07k%2BnpI%2BmSCQNnln77INuJU%2FYeqWK5Wx31BtalEm6MR3MiueeNvzd4VdHK6Ja8SqggwMljc2F9lAJc3T9%2B6jDedo0TqttNi%2FMB6F3eTPOk9OKE2RnzOX5C7oouq8I3qFzAqKzwkjhyKzAFn%2FCAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jp9CYPaKFapWrJxY6H9xHvhwP%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=3a329e14ad259eb31ff34b4cb585362800b1477b1bde6afbcfdf77803181b3a3",
+            "dataManualOfficialLink": "",
+            "componentName": "KAMAYA RGC1/8C1804DTP",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "1206",
+            "describe": "-55\u2103~+155\u2103 1.8M\u03a9 250mW Thick Film Resistor \u00b10.5% \u00b150ppm/\u2103 1206 Chip Resistor - Surface Mount ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Resistance",
+                "attribute_value_name": "1.8M\u03a9"
+              },
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "-55\u2103~+155\u2103"
+              },
+              {
+                "attribute_name_en": "Power(Watts)",
+                "attribute_value_name": "250mW"
+              },
+              {
+                "attribute_name_en": "Type",
+                "attribute_value_name": "Thick Film Resistor"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "\u00b10.5%"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "\u00b150ppm/\u2103"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Chip Resistor - Surface Mount",
+            "secondSortName": "Resistors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "RGC1/8<span class='lucene_highlight_class'>C1804</span>DTP",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 7938840,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "Chip Resistor - Surface Mount",
+            "erpComponentName": "\u539a\u819c\u7535\u963b 1.8M\u03a9 \u00b11% 250mW",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_kamaya-rgc1-8c1804ftp_C6972909.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.079
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 0.079
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 199,
+                "productPrice": 0.079
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.0315
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.0305
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.03
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 0.0289
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 0.0303
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 0.0761
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 199,
+                "productPrice": 0.0761
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 0.0761
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 0.0294
+              }
+            ],
+            "firstSortAccessId": "b97df1fd049743c0a0330513eac35a72",
+            "secondSortAccessId": "a49341812cad4b0bafa2ddd547a82bd4",
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "KAMAYA-RGC18C1804FTP/C6972909",
+            "leastPatchNumber": 5,
+            "lossNumber": 5,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 5000,
+            "shopCostPrice": 0.0,
+            "preMinPurchaseNum": 115,
+            "minPurchaseNum": 115,
+            "initialPrice": 0.079,
+            "componentCode": "C6972909",
+            "componentBrandEn": "KAMAYA",
+            "componentModelEn": "RGC1/8C1804FTP",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2312271330_KAMAYA-RGC1-8C1804FTP_C6972909.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8600590347039100928-C6972909.pdf?response-content-disposition=attachment%3B%20filename%3DC6972909.pdf%3B%20filename%2A%3DUTF-8%27%27C6972909.pdf&x-oss-date=20261222T224542Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi7OMCOPkjJRn1rK8cGzJvTYdNfdkma3csjz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qbtZu2AD557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWkptSvo%2FAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkISCJyfaKWD5sagAEV7VUORBYJ9vo%2FSVv4veRJSLzVv07k%2BnpI%2BmSCQNnln77INuJU%2FYeqWK5Wx31BtalEm6MR3MiueeNvzd4VdHK6Ja8SqggwMljc2F9lAJc3T9%2B6jDedo0TqttNi%2FMB6F3eTPOk9OKE2RnzOX5C7oouq8I3qFzAqKzwkjhyKzAFn%2FCAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jp9CYPaKFapWrJxY6H9xHvhwP%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=7df2865e7a90d60ee2e566e23a08eb97677f027089b6cb9cf075572e9522d71a",
+            "dataManualOfficialLink": "",
+            "componentName": "KAMAYA RGC1/8C1804FTP",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "1206",
+            "describe": "-55\u2103~+155\u2103 1.8M\u03a9 250mW Thick Film Resistor \u00b11% \u00b150ppm/\u2103 1206 Chip Resistor - Surface Mount ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Resistance",
+                "attribute_value_name": "1.8M\u03a9"
+              },
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "-55\u2103~+155\u2103"
+              },
+              {
+                "attribute_name_en": "Power(Watts)",
+                "attribute_value_name": "250mW"
+              },
+              {
+                "attribute_name_en": "Type",
+                "attribute_value_name": "Thick Film Resistor"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "\u00b11%"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "\u00b150ppm/\u2103"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Chip Resistor - Surface Mount",
+            "secondSortName": "Resistors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "RGC1/8<span class='lucene_highlight_class'>C1804</span>FTP",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 1534916,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "Through Hole Resistors",
+            "erpComponentName": "\u91d1\u5c5e\u819c\u7535\u963b 1.8M\u03a9 \u00b12% 250mW",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/through-hole-resistors_vishay-intertech-rlr07c1804gsb14_C1444595.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 3.4055
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 29,
+                "productPrice": 3.4055
+              },
+              {
+                "startNumber": 30,
+                "endNumber": 199,
+                "productPrice": 3.4055
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 1.3186
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 1.273
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 1.2502
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 1.2044
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 1.2702
+              },
+              {
+                "startNumber": 30,
+                "endNumber": 199,
+                "productPrice": 3.2806
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 3.2806
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 1.2263
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 29,
+                "productPrice": 3.2806
+              }
+            ],
+            "firstSortAccessId": "b97df1fd049743c0a0330513eac35a72",
+            "secondSortAccessId": "9ef82dc9906941e99c40ada887595824",
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "VishayIntertech-RLR07C1804GSB14/C1444595",
+            "leastPatchNumber": 0,
+            "lossNumber": 0,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 100,
+            "shopCostPrice": 0.0,
+            "preMinPurchaseNum": 3,
+            "minPurchaseNum": 3,
+            "initialPrice": 3.4055,
+            "componentCode": "C1444595",
+            "componentBrandEn": "Vishay Intertech",
+            "componentModelEn": "RLR07C1804GSB14",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_Vishay-Intertech-RLR07C1804GSB14_C1444595.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8589022209713590272-C1444595.pdf?response-content-disposition=attachment%3B%20filename%3DC1444595.pdf%3B%20filename%2A%3DUTF-8%27%27C1444595.pdf&x-oss-date=20261222T224542Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi7OMCOPkjJRn1rK8cGzJvTYdNfdkma3csjz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qbtZu2AD557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWkptSvo%2FAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkISCJyfaKWD5sagAEV7VUORBYJ9vo%2FSVv4veRJSLzVv07k%2BnpI%2BmSCQNnln77INuJU%2FYeqWK5Wx31BtalEm6MR3MiueeNvzd4VdHK6Ja8SqggwMljc2F9lAJc3T9%2B6jDedo0TqttNi%2FMB6F3eTPOk9OKE2RnzOX5C7oouq8I3qFzAqKzwkjhyKzAFn%2FCAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jp9CYPaKFapWrJxY6H9xHvhwP%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=f4405b8e4848766b5edd4f2c5b7bcb07bee1b97d6b6f1b0ad1476ff0e4a70dd2",
+            "dataManualOfficialLink": "",
+            "componentName": "VISHAY RLR07C1804GSB14",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "Plugin,D2.3xL6.4mm",
+            "describe": "-65\u2103~+150\u2103 1.8M\u03a9 250mW Metal Film Resistor \u00b1100ppm/\u2103 \u00b12% \u63d2\u4ef6,D2.3xL6.4mm Through Hole Resistors",
+            "attributes": [
+              {
+                "attribute_name_en": "Resistance",
+                "attribute_value_name": "1.8M\u03a9"
+              },
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "-65\u2103~+150\u2103"
+              },
+              {
+                "attribute_name_en": "Power(Watts)",
+                "attribute_value_name": "250mW"
+              },
+              {
+                "attribute_name_en": "Type",
+                "attribute_value_name": "Metal Film Resistor"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "\u00b12%"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "\u00b1100ppm/\u2103"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Through Hole Resistors",
+            "secondSortName": "Resistors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "RLR07<span class='lucene_highlight_class'>C1804</span>GSB14",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 0,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 1534919,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "Through Hole Resistors",
+            "erpComponentName": "\u91d1\u5c5e\u819c\u7535\u963b 1.8M\u03a9 \u00b12% 250mW",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/through-hole-resistors_vishay-intertech-rlr07c1804grb14_C1444598.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 3.4055
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 29,
+                "productPrice": 3.4055
+              },
+              {
+                "startNumber": 30,
+                "endNumber": 199,
+                "productPrice": 3.4055
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 1.3186
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 1.273
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 1.2502
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 1.2044
+              },
+              {
+                "startNumber": 200,
+                "endNumber": 499,
+                "productPrice": 1.2702
+              },
+              {
+                "startNumber": 30,
+                "endNumber": 199,
+                "productPrice": 3.2806
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 3.2806
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 1.2263
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 29,
+                "productPrice": 3.2806
+              }
+            ],
+            "firstSortAccessId": "b97df1fd049743c0a0330513eac35a72",
+            "secondSortAccessId": "9ef82dc9906941e99c40ada887595824",
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "VishayIntertech-RLR07C1804GRB14/C1444598",
+            "leastPatchNumber": 0,
+            "lossNumber": 0,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 100,
+            "shopCostPrice": 0.0,
+            "preMinPurchaseNum": 3,
+            "minPurchaseNum": 3,
+            "initialPrice": 3.4055,
+            "componentCode": "C1444598",
+            "componentBrandEn": "Vishay Intertech",
+            "componentModelEn": "RLR07C1804GRB14",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_Vishay-Intertech-RLR07C1804GRB14_C1444598.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualFileAccessIdUrl": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8589022257138585600-C1444598.pdf?response-content-disposition=attachment%3B%20filename%3DC1444598.pdf%3B%20filename%2A%3DUTF-8%27%27C1444598.pdf&x-oss-date=20261222T224542Z&x-oss-expires=1800&x-oss-security-token=CAISgAN1q6Ft5B2yfSjIi7OMCOPkjJRn1rK8cGzJvTYdNfdkma3csjz2IHhMdHJsAOodtv0%2FmmhT6PkclqRLcbhpcmfjV%2BZHzLB8qbtZu2AD557b16cNrbH4M4H6aXeirtuwDsz9SNTCALjPD3nPii50x5bjaDymRCbLGJaViJlhHLN1Ow6jdmhpCctxLAlvo9NgFxm3D%2Fu2NQPwiWf9FVdhvhEG6Vly8qOi2MaRmFy8yFTx0b0SvJ%2BjYMrmPctoN9JnSdC5mfdzau3a1TJ84gRD0a5wkaVA1zbDs5bfISEIuUzebreLqY03dV4mOvdqIcMe8qigz88fk%2FfIioH6xyxKOexoSCnFTOiiupCcQLPyao9jLu6iayqViY7QaIOTqQohZmkAMwVOasAsI3Ngh4zF97Qt0cVNkXO9gWfLI8DtuMleWkptSvo%2FAJSgc5lCkRRYwGs1287ugXlSQzo890KPDAEovaKCnZ2ZSfh7Y4sNknI6i%2Bfc2Se2MIkISCJyfaKWD5sagAEV7VUORBYJ9vo%2FSVv4veRJSLzVv07k%2BnpI%2BmSCQNnln77INuJU%2FYeqWK5Wx31BtalEm6MR3MiueeNvzd4VdHK6Ja8SqggwMljc2F9lAJc3T9%2B6jDedo0TqttNi%2FMB6F3eTPOk9OKE2RnzOX5C7oouq8I3qFzAqKzwkjhyKzAFn%2FCAA&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=STS.jp9CYPaKFapWrJxY6H9xHvhwP%2F20261222%2Feu-central-1%2Foss%2Faliyun_v4_request&x-oss-signature=68775889d170d17b9bb635b7637930e90de6360460381e1263e2a30dfea882b9",
+            "dataManualOfficialLink": "",
+            "componentName": "VISHAY RLR07C1804GRB14",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "Plugin,D2.3xL6.4mm",
+            "describe": "-65\u2103~+150\u2103 1.8M\u03a9 250mW Metal Film Resistor \u00b1100ppm/\u2103 \u00b12% \u63d2\u4ef6,D2.3xL6.4mm Through Hole Resistors",
+            "attributes": [
+              {
+                "attribute_name_en": "Resistance",
+                "attribute_value_name": "1.8M\u03a9"
+              },
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "-65\u2103~+150\u2103"
+              },
+              {
+                "attribute_name_en": "Power(Watts)",
+                "attribute_value_name": "250mW"
+              },
+              {
+                "attribute_name_en": "Type",
+                "attribute_value_name": "Metal Film Resistor"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "\u00b12%"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "\u00b1100ppm/\u2103"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Through Hole Resistors",
+            "secondSortName": "Resistors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "RLR07<span class='lucene_highlight_class'>C1804</span>GRB14",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 0,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          }
+        ],
+        "pageNum": 1,
+        "pageSize": 10,
+        "size": 0,
+        "startRow": 0,
+        "endRow": 0,
+        "pages": 8,
+        "prePage": 0,
+        "nextPage": 0,
+        "isFirstPage": false,
+        "isLastPage": false,
+        "hasPreviousPage": false,
+        "hasNextPage": false,
+        "navigatePages": 0,
+        "navigatepageNums": null,
+        "navigateFirstPage": 0,
+        "navigateLastPage": 0
+      },
+      "sortAndCountVoList": null,
+      "presaleTypeList": [],
+      "brandList": [],
+      "basePart": null,
+      "preferredPart": null,
+      "economicPart": null,
+      "standardPart": null,
+      "dataSheetPart": null,
+      "photo": null,
+      "queryString": "C1804"
+    },
+    "message": null
+  }
+}
