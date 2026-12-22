@@ -1,6 +1,6 @@
 # Layout correction — 2026-12-21
 
-This report describes the layout-only change in `c7a487a` against `a10bcb3`. It did **not** correct the Valmorification transistor error subsequently identified by Claude. See [REVIEW-FOLLOWUP.md](REVIEW-FOLLOWUP.md) for that correction and the later power/legend changes. The distances and sensitive-route measurements below remain applicable; current hashes and exports are recorded by the latest validation reports.
+This report describes the layout-only change in `c7a487a` against `a10bcb3`. It did **not** correct the Valmorification transistor error subsequently identified by Claude. See [REVIEW-FOLLOWUP.md](REVIEW-FOLLOWUP.md) for that correction and the later power/legend changes. The boards have been rerouted since, so the distances and route lengths below describe `c7a487a`; see [current values](#current-values) for those that changed. Current hashes and exports are recorded by the latest validation reports.
 
 All seven electronics layouts have been revised and rerouted. The 75 IC rail-to-ground 100n capacitors now connect directly beside their assigned supply pads, with short ground tracks to nearby vias. Choral Generator's regulator input/output capacitors also moved beside U90. Triple Sloth's nine summing nets and Choral's timing/clock nets were routed before the general signals and locked during autorouting.
 
@@ -52,6 +52,30 @@ All nine SUM1/SUM2/SUM3 nets use the rear copper with zero vias and retain the o
 
 The CMOS drivers, 22R output resistors and BBD loads are grouped. All fifteen individual driver-to-resistor nets stay on one side without vias; their total lengths range from 2.6 to 9.8 mm. Timing and tank nodes also have no vias. CH1_TANK is a documented compromise: 15.951 → 17.483 mm while bringing the shared package and its bypassing into the revised arrangement. CH2_TANK and CH3_TANK shorten to 8.970 and 6.865 mm. These local returns and shorter routes do not establish clock/audio isolation; crosstalk, ringing and the added 22R values remain bench questions.
 
+## Current values
+
+Measured on the delivered boards from each `validation/design-review/<module>/native-audit.json`, and for U90 from `choral-generator/validation/layout-checks.json`. Values not listed here are unchanged from the tables above.
+
+| Measurement | `c7a487a` | Delivered |
+|---|---:|---:|
+| Let's Splosh, worst bypass distance | 2.301 mm | 2.319 mm |
+| Choral Generator, worst bypass distance | 3.183 mm | 3.087 mm |
+| Razors, worst bypass distance | 2.728 mm | 3.087 mm |
+| Valmorification, worst bypass distance | 2.728 mm | 3.087 mm |
+| Choral U90, 10u input capacitor | 2.062 mm | 2.000 mm |
+| Choral U90, 100n output bypass | 2.451 mm | 2.051 mm |
+| Choral U90, 10u output capacitor | 4.697 mm | 2.693 mm |
+| Triple Sloth I_SUM1 | 14.664 mm / 0 vias | 14.923 mm / 0 vias |
+| Triple Sloth A_SUM1 | 20.621 mm / 0 vias | 21.088 mm / 0 vias |
+| CH1_TIMEC | 2.789 mm / 0 vias | 2.744 mm / 0 vias |
+| CH1_CLK1 | 13.752 mm / 0 vias | 33.514 mm / 0 vias |
+| CH1_CLK2 | 32.309 mm / 2 vias | 40.841 mm / 0 vias |
+| CH1_TANK | 17.483 mm | 7.824 mm |
+| CH2_CLK1 | 24.431 mm / 0 vias | 27.301 mm / 0 vias |
+| CH2_CLK2 | 53.243 mm / 0 vias | 44.729 mm / 0 vias |
+| CH3_CLK1 | 24.099 mm / 0 vias | 24.147 mm / 0 vias |
+| CH3_CLK2 | 38.041 mm / 0 vias | 44.686 mm / 2 vias |
+
 ## Verification and delivered files
 
 - Fresh native KiCad ERC, electronics/panel DRC and schematic parity pass on all seven, with zero unrouted items and no new exclusions. Original project design rules are preserved.
@@ -61,7 +85,7 @@ The CMOS drivers, 22R output resistors and BBD loads are grouped. All fifteen in
 - Native Gerbers, Excellon drills/maps, electronics ZIPs, assembly PDFs, position CSVs and copper previews were regenerated. All fourteen ZIPs match their manifests and native-board hashes. Corrected panel files are preserved.
 - The seven native local-route plots and the refreshed copper/browser previews were inspected. Native plots use a front projection of rear parts; unrelated traces and fills are omitted from the local-route plots for readability. Assembly rear PDFs are mirrored for solder-side viewing.
 
-[Before/after measurements](validation/design-review/layout-revision.json) · [Native checks](validation/design-review/native-checks.json) · [Fabrication hashes](validation/design-review/fabrication-snapshot.json) · [All seven local-route plots](preview/layout-corrections.png) · [Offline collection preview](preview/index.html)
+[Before/after measurements](validation/design-review/layout-revision.json) · [Native checks](validation/design-review/native-checks.json) · [Fabrication hashes at that revision](validation/design-review/fabrication-snapshot.json) · [All seven local-route plots](preview/layout-corrections.png) · [Offline collection preview](preview/index.html)
 
 The reviewed positions and fixed tracks are saved in each `layout-constraints.json`, and both PCB generator paths apply them before routing. Recorded DRC cleanup removes redundant router stubs and isolated thermal contacts; the bypass pads retain their ground connections. Small clearance corrections on Hypster and Razors are bound to their specific router-session hashes. See [BUILD.md](BUILD.md) for reproduction and revision commands.
 

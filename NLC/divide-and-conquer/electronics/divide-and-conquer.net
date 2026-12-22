@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/private/tmp/claude-501/-Users-cgestes-src-eurozic-Eurorack-modules/d58d27c1-7394-43e0-9bf3-22c4ecb22c89/scratchpad/r110/repo/divide-and-conquer/electronics/divide-and-conquer.kicad_sch</source>
-    <date>2026-12-21T14:34:45</date>
+    <source>/private/tmp/claude-501/-Users-cgestes-src-eurozic-Eurorack-modules/a592ffd3-2e74-4bfa-9443-e97ba75ece64/scratchpad/work/NLC/divide-and-conquer/electronics/divide-and-conquer.kicad_sch</source>
+    <date>2026-12-21T20:03:18</date>
     <tool>Eeschema 10.0.5</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -3605,7 +3605,7 @@
     </library>
   </libraries>
   <nets>
-    <net code="1" name="+12V" class="Default">
+    <net code="1" name="+12V" class="Power">
       <node ref="C901" pin="1" pintype="passive"/>
       <node ref="C911" pin="1" pintype="passive"/>
       <node ref="C913" pin="1" pintype="passive"/>
@@ -3643,7 +3643,7 @@
       <node ref="U8" pin="14" pinfunction="VDD_14" pintype="power_in"/>
       <node ref="U9" pin="14" pinfunction="VDD_14" pintype="power_in"/>
     </net>
-    <net code="2" name="-12V" class="Default">
+    <net code="2" name="-12V" class="Power">
       <node ref="C902" pin="1" pintype="passive"/>
       <node ref="C912" pin="1" pintype="passive"/>
       <node ref="C914" pin="1" pintype="passive"/>
@@ -3704,6 +3704,7 @@
     <net code="14" name="DIV7" class="Default">
       <node ref="Q14" pin="1" pinfunction="B_1" pintype="input"/>
       <node ref="U8" pin="1" pinfunction="Q_1" pintype="output"/>
+      <node ref="U9" pin="8" pintype="input"/>
     </net>
     <net code="15" name="DIV8" class="Default">
       <node ref="Q3" pin="1" pinfunction="B_1" pintype="input"/>
@@ -4093,12 +4094,12 @@
       <node ref="U4" pin="2" pinfunction="~{Q}_2" pintype="output"/>
       <node ref="U4" pin="5" pinfunction="D_5" pintype="input"/>
     </net>
-    <net code="79" name="RAW_N" class="Default">
+    <net code="79" name="RAW_N" class="Power">
       <node ref="D902" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="J1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
     </net>
-    <net code="80" name="RAW_P" class="Default">
+    <net code="80" name="RAW_P" class="Power">
       <node ref="D901" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="J1" pin="10" pinfunction="Pin_10_10" pintype="passive"/>
       <node ref="J1" pin="9" pinfunction="Pin_9_9" pintype="passive"/>
@@ -4130,7 +4131,6 @@
     <net code="86" name="SEVEN_NB" class="Default">
       <node ref="U8" pin="2" pinfunction="~{Q}_2" pintype="output"/>
       <node ref="U8" pin="5" pinfunction="D_5" pintype="input"/>
-      <node ref="U9" pin="8" pintype="input"/>
     </net>
     <net code="87" name="THREE_A" class="Default">
       <node ref="U5" pin="1" pinfunction="Q_1" pintype="output"/>

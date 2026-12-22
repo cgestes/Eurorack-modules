@@ -1,8 +1,9 @@
 """Functional logic checks from exported KiCad nets, independent of placement.
 
-Ideal event-delayed gates and flip-flops check divider ratios and recovery from
-each local digital state. They do not model analogue thresholds, metastability,
-propagation spread, signal loading or the physical module's maximum frequency.
+Ideal event-delayed gates and flip-flops check divider ratios, output edge
+polarity and recovery from each local digital state. They do not model analogue
+thresholds, metastability, propagation spread, signal loading or the physical
+module's maximum frequency.
 """
 from collections import defaultdict
 from pathlib import Path
@@ -61,7 +62,12 @@ def dividers():
                 # average frequency remains the specified rational ratio.
                 got=(edges[-1]-edges[0])/(len(edges)-1)/2000
                 assert abs(got-ratio)<.015,(clock,bits,net,got,ratio)
-                measured[net]={'mean_division':round(got,6),'minimum_period_ticks':min(periods),'maximum_period_ticks':max(periods)}
+                # Odd ticks raise the clock, even ticks lower it. A ratio test
+                # alone passes when the feedback XOR is taken from /Q instead
+                # of Q, which moves every output gate half a clock late.
+                polarity={'rising' if t//1000%2 else 'falling' for t in edges}
+                if ratio==int(ratio):assert polarity=={'rising'},(clock,bits,net,'output must rise with its input clock',polarity)
+                measured[net]={'output_rises_on_clock_edge':sorted(polarity),'mean_division':round(got,6),'minimum_period_ticks':min(periods),'maximum_period_ticks':max(periods)}
             state_results.append({'initial_bits':bits,'outputs':measured})
         results.append({'clock':clock,'all_local_initial_states_tested':len(state_results),'states':state_results})
     return {'native_netlist_sha256':hashlib.sha256(file.read_bytes()).hexdigest(),'odd_dividers':results,
@@ -132,4 +138,4 @@ if __name__=='__main__':
     results={'capture':{slug:capture(slug) for slug in ('beat-freqs','bindubba','divide-and-conquer')},
              'static_function_checks':static_logic(),'divider_simulation':dividers(),'hardware_verified':False}
     out=ROOT/'validation/rhythm-logic.json';out.write_text(json.dumps(results,indent=2)+'\n')
-    print('Native capture, decoder/gate mapping, jack normals and odd-divider ratios passed; all 20 local divider starting states tested.')
+    print('Native capture, decoder/gate mapping, jack normals, odd-divider ratios and integer-output edge polarity passed; all 20 local divider starting states tested.')

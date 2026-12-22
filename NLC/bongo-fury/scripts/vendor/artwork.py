@@ -90,12 +90,16 @@ def lettering(text, x, y, size, width, face="din", *, gap=0):
         # Tiny production marks need a physical gap between the outlines.
         # Font side bearings around the dot are too narrow after etch cleanup.
         bounds = [f["glyf"][n] for n in names]
-        unit = (width - (len(names) - 1) * gap) / sum(g.xMax - g.xMin for g in bounds)
+        spans = [
+            (g.xMin, g.xMax) if hasattr(g, "xMin") else (0, glyphs[n].width)
+            for g, n in zip(bounds, names)
+        ]
+        unit = (width - (len(names) - 1) * gap) / sum(hi - lo for lo, hi in spans)
     start = x - width / 2
     outlines = db.Region()
     for i, name in enumerate(names):
         if gap:
-            start -= bounds[i].xMin * unit
+            start -= spans[i][0] * unit
         pen = Flatten(glyphs, 0.002 * em / size)
         glyphs[name].draw(pen)
         glyph = db.Region()
@@ -106,7 +110,7 @@ def lettering(text, x, y, size, width, face="din", *, gap=0):
             glyph ^= region(contour.buffer(0))
         outlines += glyph
         if gap:
-            start += bounds[i].xMax * unit + gap
+            start += spans[i][1] * unit + gap
         else:
             start += (glyphs[name].width + tracking) * unit
     return outlines.merged()

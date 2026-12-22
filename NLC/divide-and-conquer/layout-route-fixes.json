@@ -1,6 +1,6 @@
 {
-  "ses_sha256": "536335d6772dcaef98cdab09dabf3b8e50eda04f63f80814b27d20f0ef5ee8d7",
-  "reason": "110 mm reroute: move one GND track 0.04 mm away from IN7_S after its board-edge correction, by the 0.20 mm rule.",
+  "ses_sha256": "4470fc0b254f8c5120320641a3f244ac82fb38789aef7aea7c1f64f5a3410dfa",
+  "reason": "110 mm reroute: move one GND track 0.04 mm away from IN7_S after its board-edge correction, by the 0.20 mm rule. The session also carries one hand-made net change after routing: the /7 feedback run to U9.8 now starts at U8.1 (Q, DIV7) through a via at (80.4, 136.6899) instead of U8.2 (/Q, SEVEN_NB). No other wire was changed.",
   "vertices": [
     {
       "net": "GND",

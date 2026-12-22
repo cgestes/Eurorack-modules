@@ -15,6 +15,8 @@ The simulation uses generic complementary BJTs and fixed servo voltages. It chec
 
 ## Power distribution and rear markings
 
+**This section records the `daa6d28` layout.** All seven boards have since been rerouted with 0.50 mm supplies from the start, so the widths, necks, resistance estimates and `power-layout.json` plans below do not describe the delivered boards. Current widths and necks are in each `validation/power-layout-checks.json`. The resistance estimates have not been repeated.
+
 All seven now use a preferred **0.50 mm Power net class**, and unlocked supply tracks are widened where clearance permits. Narrow portions are retained only where needed; clear portions of long segments are widened separately. The fixed 0.30 mm bypass supply/return connections, all signal/ground tracks, all vias, footprint positions and pad nets are preserved against `c7a487a`. Native DRC was rerun after widening and refilling both planes. Let's Splosh J1 pad 8 now connects directly to the ground plane because widening left an incomplete thermal relief; this needs adequate heat when soldering the header.
 
 **Not every power trace is 0.50 mm.** Crowded corridors and pad escapes remain at 0.20/0.25 mm, alongside the locked 0.30 mm local bypass tracks. Each module's `power-layout.json` records the actual exceptions and replay geometry. The longest figures below are individual narrow unlocked segments, not total source-to-load narrow lengths.
@@ -39,10 +41,10 @@ The [power-layout checker](scripts/check_power_layout.py) verifies the delivered
 
 | Control | Lever up | Centre | Lever down |
 |---|---|---|---|
-| Hypster SW2 | MILD: pads 2–3, branch disconnected | — | WILD: pads 1–2, nonlinear branch connected |
+| Hypster SW2 | WILD: pads 2–3, nonlinear branch connected | — | MILD: pads 1–2, branch disconnected |
 | Choral SW1–3 | − feedback: pads 2–3 | OFF | + feedback: pads 1–2 |
 
-The new panel legends follow these physical positions. The MTS-102 drawing shows opposite-throw action; the saved MTS-103 sheet does not specify electrical action. Check the exact purchased switches with a continuity meter before soldering, then verify feedback sign on Choral. Panel sizes, holes, control positions and NLC credits are unchanged.
+SW2 was rewired after this follow-up in `d259446`, and an earlier version of this table still listed the old, opposite positions; the table now matches the delivered board, panel and [circuit review](hypster/circuit-review.md). The panel legends follow these physical positions. The MTS-102 drawing shows opposite-throw action; the saved MTS-103 sheet does not specify electrical action. Check the exact purchased switches with a continuity meter before soldering, then verify feedback sign on Choral. Panel sizes, holes, control positions and NLC credits are unchanged.
 
 Dense component reference labels still rely on the front and mirrored rear assembly PDFs. Adding every reference to these crowded boards would require a separate placement/legibility pass; this remains an assembly limitation. The Valmorification core is now connected and readable, but the other capture sheets still use net-labelled grids. A full redraw of all seven schematics has not been performed.
 
@@ -50,8 +52,8 @@ Dense component reference labels still rely on the front and mirrored rear assem
 
 - All seven: fresh native ERC, electronics DRC with refill/save and schematic parity, panel DRC, zero unrouted items and no new exclusions.
 - Independent native XML-to-PCB audit: zero component/value/footprint/pin-net mismatches; both protected raw-power paths confirmed; no opposite-side through-hole-pad/courtyard intersections.
-- All 77 fixed capacitor supply connections and 83 specified ground-return vias remain intact, with filled front ground contact. Total GND via counts are 21 / 10 / 8 / 8 / 41 / 6 / 2 in collection order. This is geometry evidence, not an impedance measurement.
+- All 77 fixed capacitor supply connections and 83 specified ground-return vias remained intact at that revision, with filled front ground contact. Total GND via counts were 21 / 10 / 8 / 8 / 41 / 6 / 2 in collection order. This is geometry evidence, not an impedance measurement.
 - Hypster/Choral exported panel artwork and drilling rechecked; all seven exported mounting-slot pairs still pass the fixed rail-grid check. Native preview and PDF renders inspected.
-- Electronics exports for all seven and both changed panel packages regenerated. All fourteen ZIPs, members and native-board hashes checked against the [fabrication snapshot](validation/design-review/fabrication-snapshot.json). The offline browser preview and BOMs are refreshed.
+- Electronics exports for all seven and both changed panel packages regenerated. All fourteen ZIPs, members and native-board hashes checked against the [fabrication snapshot](validation/design-review/fabrication-snapshot.json) of that revision. Current hashes are in [collection-checks.json](validation/collection-checks.json) and each `validation/fabrication-files.json`. The offline browser preview and BOMs are refreshed.
 
 The [design rules](../PCB-DESIGN.md) now require independent polarity/function checks, supply-path review, connector-side markings, lever/contact truth tables and readable critical sections. **No boards have been ordered or bench-tested.** Exact part selection, physical fit, current-limited bring-up, reverse-power behaviour, thermal behaviour, timing, Choral calibration/clock feedthrough and audio comparisons remain open. No measured equivalence to NLC hardware is claimed.
