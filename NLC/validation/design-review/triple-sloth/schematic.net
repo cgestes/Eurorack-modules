@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/Users/cgestes/src/eurozic/Eurorack-modules/triple-sloth/electronics/triple-sloth.kicad_sch</source>
-    <date>2026-12-21T13:15:05</date>
+    <source>/Users/cgestes/src/eurozic/Eurorack-modules/NLC/triple-sloth/electronics/triple-sloth.kicad_sch</source>
+    <date>2026-12-22T00:52:55</date>
     <tool>Eeschema 10.0.5</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -3193,6 +3193,7 @@
     <net code="4" name="A_FB" class="Default">
       <node ref="R13" pin="2" pintype="passive"/>
       <node ref="RV1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="RV1" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
     <net code="5" name="A_LED" class="Default">
       <node ref="D23" pin="2" pinfunction="AK_2" pintype="input"/>
@@ -3214,7 +3215,6 @@
       <node ref="C16" pin="1" pintype="passive"/>
       <node ref="R14" pin="2" pintype="passive"/>
       <node ref="R16" pin="1" pintype="passive"/>
-      <node ref="RV1" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="RV1" pin="3" pinfunction="3_3" pintype="passive"/>
     </net>
     <net code="9" name="A_SUM1" class="Default">
@@ -3474,6 +3474,7 @@
     <net code="43" name="T_FB" class="Default">
       <node ref="R24" pin="2" pintype="passive"/>
       <node ref="RV2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="RV2" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
     <net code="44" name="T_LED" class="Default">
       <node ref="D33" pin="2" pinfunction="AK_2" pintype="input"/>
@@ -3491,7 +3492,6 @@
       <node ref="C24" pin="1" pintype="passive"/>
       <node ref="R25" pin="2" pintype="passive"/>
       <node ref="R26" pin="1" pintype="passive"/>
-      <node ref="RV2" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="RV2" pin="3" pinfunction="3_3" pintype="passive"/>
     </net>
     <net code="47" name="T_SUM1" class="Default">

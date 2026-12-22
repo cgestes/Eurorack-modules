@@ -2,7 +2,7 @@
 
 **Historical snapshot before the approved 110 mm resize and Bindubba NLC-layout revision.** The status statements and measurements below describe that earlier revision. See [RHYTHM-DESIGN-REVIEW.md](RHYTHM-DESIGN-REVIEW.md) for current disposition and delivered board hashes.
 
-**Later correction:** the statements below that no source-to-capture or transcription error was found are wrong for Divide & Conquer. Its /7 feedback used /Q instead of Q; see the [circuit review](divide-and-conquer/circuit-review.md).
+**Later correction:** the statements below that no source-to-capture or transcription error was found are wrong for Divide & Conquer. Its /7 feedback used /Q instead of Q; see the [circuit review](divide-and-conquer/circuit-review.md). They are also wrong for Bindubba, whose slew CV jacks grounded switch contacts that NLC leaves open; see its [circuit review](bindubba/circuit-review.md).
 
 Reviewed baseline: **`38e902f`**, 2026-12-21, with the copper follow-up identified by the native board hashes in [acceptance.json](validation/rhythm-via-revision/acceptance.json). This review covers the three new modules. The other seven are undergoing a separate revision and are not newly approved here.
 

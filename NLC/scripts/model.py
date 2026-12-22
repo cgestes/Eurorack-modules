@@ -64,8 +64,9 @@ class Circuit:
     def pot(self,ref,value,ccw,wiper,cw,x,y,label,group=None):
         self.add('POT',ref,value,{'1':ccw,'2':wiper,'3':cw},group)
         self.controls.append({'ref':ref,'kind':'pot','x':x,'y':y,'label':label,'hole':7.5})
-    def jack(self,ref,net,x,y,label,normal=None,output=False,group=None):
-        self.add('JACK',ref,label,{'T':net,'TN':None if output else (normal or 'GND'),'S':'GND'},group)
+    def jack(self,ref,net,x,y,label,normal=None,output=False,group=None,open_switch=False):
+        # Unpatched inputs are grounded unless the source leaves the switch contact open.
+        self.add('JACK',ref,label,{'T':net,'TN':None if output or open_switch else (normal or 'GND'),'S':'GND'},group)
         self.controls.append({'ref':ref,'kind':'jack','x':x,'y':y,'label':label,'hole':6.4,'output':output})
     def led(self,ref,net,x,y,bipolar=True,negative=False,group=None):
         typ='BILED' if bipolar else 'LED3'
@@ -82,7 +83,7 @@ class Circuit:
         self.add('POWER','J1','EURORACK 10', {i:'RAW_N' if i<3 else 'RAW_P' if i>8 else 'GND' for i in range(1,11)},'Power')
         self.add('SCHOTTKY','D901','SS14',{'1':'+12V','2':'RAW_P'},'Power')
         self.add('SCHOTTKY','D902','SS14',{'1':'RAW_N','2':'-12V'},'Power')
-        self.c(901,'10u 50V','+12V','GND','Power');self.c(902,'10u 50V','-12V','GND','Power')
+        self.c(901,'10u 25V','+12V','GND','Power');self.c(902,'10u 25V','-12V','GND','Power')
         self.cseq=910
 
     def finish(self):

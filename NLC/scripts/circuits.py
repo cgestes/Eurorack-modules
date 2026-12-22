@@ -55,7 +55,8 @@ def sloth():
         m.r(a,vals[0],net('SUM1'),net('FB') if p!='I' else net('SLOW'))
         if p!='I':
             x=10.15 if p=='A' else 30.15;rv='RV1' if p=='A' else 'RV2'
-            m.pot(rv,'B100k' if p=='A' else 'B10k',net('FB'),net('SLOW'),net('SLOW'),x,25,g)
+            # Wiper tied to the CCW end, as on NLC's version 22: clockwise lowers resistance.
+            m.pot(rv,'B100k' if p=='A' else 'B10k',net('FB'),net('FB'),net('SLOW'),x,25,g)
             rcv=12 if p=='A' else 34;m.r(rcv,'470k',net('CV'),net('SUM3'))
             m.jack('J'+str(rcv),net('CV'),x,43,g+' CV')
             m.controls[-1]['rotation']=90 if p=='A' else 270

@@ -16,7 +16,7 @@ CD4024 outputs feed /2, /4, /8, /16, /32, /64 and /128; a CD4013 toggle adds /25
 | XOR package | **CD4070BPWR TSSOP-14, 0.65 mm pitch** for our placement; other logic is narrow SOIC |
 | Unused CD4013 half | D, clock, reset and set held low; outputs NC |
 | Bypassing | Eleven 100n capacitors: seven logic VDD pins and four op-amp supply pins, versus seven in the source BOM |
-| Power / construction | Keyed header, two SS14 protection diodes, 10uF 50 V bulk per rail, rear −12V mark; one electronics PCB |
+| Power / construction | Keyed header, two SS14 protection diodes, 10uF 25 V bulk per rail, rear −12V mark; one electronics PCB |
 | Panel | All ratios printed, including /64; original 8 HP width retained |
 
 The XOR package sits among the three odd-divider sections. Its four clock-output nets are routed and fixed before general routing to prevent long detours. See the [addition review](../RHYTHM-ADDITIONS.md) for measured final lengths and via counts.

@@ -124,7 +124,7 @@ def hypster(p, d):
         p.line(pts,.24,'white' if i in (0,6,12) else 'gold' if i%3 else 'relief')
     for x in (2.1,w-2.1):
         p.line([(x,18),(x,114)],.3)
-        for y in (19.5,83.5,115.5):p.screw(x,y,.65)
+        for y in (19.5,83.5):p.screw(x,y,.65)
 
 
 def sloth(p, d):
@@ -250,7 +250,7 @@ def beat(p, d):
                     (w/2+side*11,y+5.5),(w/2+side*7.7,y+5.5)],.35)
         p.hatch(box(w/2-7.0,y-1.0,w/2+7.0,y+1.0),step=1.1,width=.25)
     for x in (2.9,w-2.9):
-        p.screw(x,18,.65);p.screw(x,105.5,.65)
+        p.screw(x,18,.65)
 
 
 def divide(p, d):
@@ -311,6 +311,20 @@ ARTISTS = {'hypster':hypster,'triple-sloth':sloth,'bongo-fury':bongo,
            'divide-and-conquer':divide}
 
 
+def jack_outline(d, c):
+    """Half side of the square gold outline drawn round an output jack."""
+    choral_mix=d['slug']=='choral-generator' and c['label']=='OUT ALL'
+    return c.get('outline_radius', 4.2 if d['hp']==4 else 4.4 if choral_mix else 4.9)
+
+
+def label_boxes(white, margin):
+    """One box per label, words included, grown by margin micrometres."""
+    boxes=db.Region()
+    for word in offset(white,650).each_merged():
+        boxes.insert(word.bbox().enlarged(margin-650,margin-650))
+    return boxes
+
+
 def tagline(text, x, y, max_width):
     words=text.split(); widths=[len(w)*1.4 for w in words]
     total=sum(widths)+1.2*(len(words)-1)
@@ -330,13 +344,14 @@ def embellish(d, gold, white, allowed):
         radius={'pot':c.get('knob_diameter',12.5)/2+.75,'jack':4.7,
                 'switch':4.7,'led':c['hole']/2+.8}[c['kind']]
         bodies.append(Point(c['x'],c['y']).buffer(radius,quad_segs=32))
+        if c['kind']=='jack' and c.get('output'):
+            # Ornament stops at the outline; none is left loose inside it.
+            r=jack_outline(d,c);bodies.append(box(c['x']-r,c['y']-r,c['x']+r,c['y']+r))
     field=region(box(.9,14.9 if d['slug']!='bindubba' else 12.5,
                      d['width']-.9,117.7).difference(unary_union(bodies))) & allowed
     # Leave whole labels quiet: a merged offset protects counters and gaps,
     # while the slightly larger mark keepout separates ornament from scales.
-    label_guard=db.Region()
-    for word in offset(white,650).each_merged():
-        label_guard.insert(word.bbox())
+    label_guard=label_boxes(white,650)
     if d['slug']=='choral-generator':
         # Keep the left chamber borders clear of the gold 1 / 2 / 3 row numerals.
         for y in (24,44,64):
@@ -350,7 +365,8 @@ def embellish(d, gold, white, allowed):
     art=drawing.regions(unary_union(polygons))
     # A single exposed-metal engraving avoids fine mask slivers at crossed
     # decorative lines; white remains the functional legend colour.
-    art_gold=clean(art['gold']|art['white'],170,170,153)
+    art_gold=clean(art['gold']|art['white'],170,170,153).merged()
+    art_gold=art_gold.with_area(0,round(.25*U*U),True) # Drop specks left by clipping.
     gold_source=gold|art_gold
     for separation in (350,500,700,1000):
         gold=repair(gold_source-offset(white,separation),150)

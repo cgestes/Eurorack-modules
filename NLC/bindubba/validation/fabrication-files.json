@@ -1,34 +1,34 @@
 {
   "electronics": {
-    "board_sha256": "eb9970d2fe64305f6eadfb4932f9a691be3bdc295232c6838c2921b343bdb653",
-    "zip_sha256": "8820577e45be456a45a4564862d8356cb311a1f00039dc1bf3b4ea514474ba8a",
+    "board_sha256": "f414752a56d89bb50be8d612f3927d63ef29f52a7238e05331fad4270ccc355e",
+    "zip_sha256": "ab8cef80c636d9582cf3b91038f566b37a8d043fcd60f8635b2a7e79206777e2",
     "files": {
-      "bindubba-F_Mask.gts": "7e6c83fee43fc8e7e58078e170ae4a5e7c096a2ff11b39e11ad74f017f7815b7",
-      "bindubba-Edge_Cuts.gm1": "f9b2527e4927d9e484ef15834a74b1390aacda1ac57d2b06491c26d2f124f368",
-      "bindubba-F_Paste.gtp": "801cddf4be9b518fe25ae89b26775f9874ec39b54b639bc45926d17239791e28",
-      "bindubba-PTH.drl": "78bd3f13dc7b7219463e8c0c2011e1da4de9fa849d07829686606673385056ab",
-      "bindubba-B_Paste.gbp": "665bddb64db7cdd89cd19e20f201c69477210a3b48148a6d701019a5b9495f44",
-      "bindubba-B_Silkscreen.gbo": "e7cbfb7aa45e23d806e8f2e420e16510e6a55f4ac3791bfd8da5e4e600afba36",
-      "bindubba-B_Cu.gbl": "5f37396aa33d66283e6ec1493cbb5025c9fa7a550a756c9dcfb7a6fe4bc40b7b",
-      "bindubba-B_Mask.gbs": "32d58b8da4cfa0bc29f89e49c4164de404ac99e1c2b31daf4fd75897f239a4c4",
-      "bindubba-F_Silkscreen.gto": "4f0c114f4b31da27af591326048dd988edb759902e504cf17a70c6d8be6420b6",
-      "bindubba-F_Cu.gtl": "4fcb520e8341cd412cd770bc1fee1b11e1c0196051d4eab74696a3f25148c929",
-      "bindubba-NPTH.drl": "dbc816f735195d924ec045c16191511445d2a10c65464f3e961df79db186b60d"
+      "bindubba-F_Mask.gts": "ae38a1acd3419c231a2f1b0740ba40f69123fc448cbef4422733597c3c204bff",
+      "bindubba-Edge_Cuts.gm1": "eaad0230e04a6166a662daf7365d59fc37c70a8d17092a6cda169dc67c857404",
+      "bindubba-F_Paste.gtp": "73d3853c07c07e92f2db52ad5220b9fef1b3b209032b5d8a77913f8fc0b93813",
+      "bindubba-PTH.drl": "941a12026278fba359973397ed1f4f07ca7a9a027d76deb46e6285a0e871142b",
+      "bindubba-B_Paste.gbp": "ba4628e4d38b6b144a6c239eb33207d757a3707e1e96a38b812b4357481e42d2",
+      "bindubba-B_Silkscreen.gbo": "c2ff16bdd3641fc09e5f91e99a2b5ceaef28f3d6ead742b0314d8a699770be85",
+      "bindubba-B_Cu.gbl": "dd64d9e43fb88316c952fac8f75f75271ca955fc0fa5b8837bc08e43fa1c4ec0",
+      "bindubba-B_Mask.gbs": "fc5f8808b65642e8b76294e60519abba57df850a6398027731f1bcb6327e1e5f",
+      "bindubba-F_Silkscreen.gto": "15f353ce3abfcf55a669effc0be6c86f9cb81fc1460e992affbe2a7cb6808c10",
+      "bindubba-F_Cu.gtl": "93c534adcc2952c00f8d31d63b0431afb8026c08e9a27e6f3f63e502b748f5d4",
+      "bindubba-NPTH.drl": "d907a985ee89ce29603f018c3282409033c8b3305cc866b06246d13ce812dba6"
     }
   },
   "panel": {
-    "board_sha256": "157a226805401319d2914f492ca735a6f04ddd64b5f5350cb6e8425e6a15f944",
-    "zip_sha256": "8df80d4573487021362499b77130d5edebbff5c75740772e523a41444ccc36bc",
+    "board_sha256": "405fa73e05ea1d5742ce67e556f0c42dee93a34139a3d251dda607d398cfbd4a",
+    "zip_sha256": "d6805eb3db218940851cc4feb1080e73e3c34bffbc29eda5d03228827e16cc63",
     "files": {
-      "bindubba-panel-B_Mask.gbs": "d7b40a4b51b6b0eaf5c431011033e0275fe588eec5c8d31e76060acd5f539dbd",
-      "bindubba-panel-F_Silkscreen.gto": "5ff26c66f1a04b3429e6400adcd34a67494dcee7b8c5005ac8f72cbc13be6da4",
-      "bindubba-panel-B_Silkscreen.gbo": "f330c0d599891bf422dca6cde56f85d242db41f275072e3544a4199758019ec0",
-      "bindubba-panel-F_Mask.gts": "db55f079ff5894a893df1d0ef484675d83419b01adc87a170c1e26a38745e909",
-      "bindubba-panel-PTH.drl": "ec6159a33c6d26fe2ce9d4600b3dc5a286a35d9cb27ede405ddeef1cb7cc93c2",
-      "bindubba-panel-Edge_Cuts.gm1": "111be6228ce64dfb18c2cf914cf49ebd6cab79676ab27a85112795c450c0a21a",
-      "bindubba-panel-B_Cu.gbl": "9a43520be9afe027fd310eef51153acfef2f9f143da049e7cb51b094cbd7a346",
-      "bindubba-panel-NPTH.drl": "8779a58cf7f3065739d8f3b289339b62e6c517b53f46343322ab238963d7e5c2",
-      "bindubba-panel-F_Cu.gtl": "509a3223dcf7c5583e1add279156d76df941848b163edcc8d9ad2f54fd6c0a13"
+      "bindubba-panel-B_Mask.gbs": "9240bd08e59a925adffce8590af03d79b0c2393b34e07c65c27ad6646e5579ca",
+      "bindubba-panel-F_Silkscreen.gto": "6926117920fd9de59eb187fc2b2fd8a639410913d3c7ff8774007097dff642cf",
+      "bindubba-panel-B_Silkscreen.gbo": "9a5df192cc43547887e52c38f70004701ca5ef0cbdbb50bd535429e4923f23b8",
+      "bindubba-panel-F_Mask.gts": "0619fc9cd37ad4a2f404536844393ef244d5583e489af26caf46def24d63c6fa",
+      "bindubba-panel-PTH.drl": "0d7e85662afe9929c0dbe17e600fe1fa5a3c3c30c406a8ebb9e255190534b7bf",
+      "bindubba-panel-Edge_Cuts.gm1": "ea891d7220d0cdd3b0c61e1b724085b205ff7ea5a1ffb79ee314cb06d4596abf",
+      "bindubba-panel-B_Cu.gbl": "c8f1e3ceacb7106dd1409d93e6b195c76542554039468521c3b7e6fcacf4b6d7",
+      "bindubba-panel-NPTH.drl": "aa0b0bb889515389ebfe29dea9ae5148f4909e903c7c019d717b773451fc5e6a",
+      "bindubba-panel-F_Cu.gtl": "2a3613edd2fa6012e711b501ca52b6c7ffc355817809941e6325403fbd7d8e4b"
     }
   }
 }

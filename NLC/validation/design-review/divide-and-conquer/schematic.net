@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/private/tmp/claude-501/-Users-cgestes-src-eurozic-Eurorack-modules/a592ffd3-2e74-4bfa-9443-e97ba75ece64/scratchpad/work/NLC/divide-and-conquer/electronics/divide-and-conquer.kicad_sch</source>
-    <date>2026-12-21T20:04:33</date>
+    <source>/Users/cgestes/src/eurozic/Eurorack-modules/NLC/divide-and-conquer/electronics/divide-and-conquer.kicad_sch</source>
+    <date>2026-12-22T00:52:56</date>
     <tool>Eeschema 10.0.5</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -1153,7 +1153,7 @@
       </units>
     </comp>
     <comp ref="C901">
-      <value>10u 50V</value>
+      <value>10u 25V</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
@@ -1177,7 +1177,7 @@
       </units>
     </comp>
     <comp ref="C902">
-      <value>10u 50V</value>
+      <value>10u 25V</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>

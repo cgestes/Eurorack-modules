@@ -125,7 +125,9 @@ def static_logic():
                 for a,b,out in ((1,2,3),(5,6,4),(8,9,10),(12,13,11)):state[p[ref][out]]=state[p[ref][a]]&state[p[ref][b]]
             active=[n for n in range(1,17) if state[p['Q'+str(n)][1]]]
             assert active==[row*4+col+1],(row,col,active)
-    result['bindubba']={'row_column_states_checked':16,'one_correct_gate_per_step':True,'source_asymmetric_preset_map_matches':True}
+    # Grounding these switch contacts loads the slew transistors when unpatched.
+    for ref in ('J31','J32'):assert p[ref]['TN'].startswith('unconnected-'),(ref,'slew CV switch contact must stay open')
+    result['bindubba']={'slew_cv_switch_contacts_open':True,'row_column_states_checked':16,'one_correct_gate_per_step':True,'source_asymmetric_preset_map_matches':True}
     file,values,p=read('divide-and-conquer')
     for n,pin in enumerate((12,11,9,6,5,4,3),1):assert p['Q'+str(n)][1]==p['U3'][pin]
     assert p['U4'][3]==p['U3'][3] and p['U4'][5]==p['U4'][2] and p['Q8'][1]==p['U4'][1]

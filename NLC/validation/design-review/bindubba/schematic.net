@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/Users/cgestes/src/eurozic/Eurorack-modules/bindubba/electronics/bindubba.kicad_sch</source>
-    <date>2026-12-21T15:16:50</date>
+    <source>/Users/cgestes/src/eurozic/Eurorack-modules/NLC/bindubba/electronics/bindubba.kicad_sch</source>
+    <date>2026-12-22T00:52:56</date>
     <tool>Eeschema 10.0.5</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -4929,7 +4929,7 @@
       </units>
     </comp>
     <comp ref="C901">
-      <value>10u 50V</value>
+      <value>10u 25V</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
@@ -4953,7 +4953,7 @@
       </units>
     </comp>
     <comp ref="C902">
-      <value>10u 50V</value>
+      <value>10u 25V</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
@@ -7337,9 +7337,7 @@
       <node ref="J24" pin="S" pintype="passive"/>
       <node ref="J25" pin="S" pintype="passive"/>
       <node ref="J31" pin="S" pintype="passive"/>
-      <node ref="J31" pin="TN" pintype="passive"/>
       <node ref="J32" pin="S" pintype="passive"/>
-      <node ref="J32" pin="TN" pintype="passive"/>
       <node ref="R104" pin="2" pintype="passive"/>
       <node ref="R107" pin="2" pintype="passive"/>
       <node ref="R11" pin="2" pintype="passive"/>
@@ -7888,58 +7886,64 @@
     <net code="169" name="unconnected-(J25-PadTN)" class="Default">
       <node ref="J25" pin="TN" pintype="passive+no_connect"/>
     </net>
-    <net code="170" name="unconnected-(J101-PadTN)" class="Default">
+    <net code="170" name="unconnected-(J31-PadTN)" class="Default">
+      <node ref="J31" pin="TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="171" name="unconnected-(J32-PadTN)" class="Default">
+      <node ref="J32" pin="TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="172" name="unconnected-(J101-PadTN)" class="Default">
       <node ref="J101" pin="TN" pintype="passive+no_connect"/>
     </net>
-    <net code="171" name="unconnected-(J102-PadTN)" class="Default">
+    <net code="173" name="unconnected-(J102-PadTN)" class="Default">
       <node ref="J102" pin="TN" pintype="passive+no_connect"/>
     </net>
-    <net code="172" name="unconnected-(J103-PadTN)" class="Default">
+    <net code="174" name="unconnected-(J103-PadTN)" class="Default">
       <node ref="J103" pin="TN" pintype="passive+no_connect"/>
     </net>
-    <net code="173" name="unconnected-(J104-PadTN)" class="Default">
+    <net code="175" name="unconnected-(J104-PadTN)" class="Default">
       <node ref="J104" pin="TN" pintype="passive+no_connect"/>
     </net>
-    <net code="174" name="unconnected-(J105-PadTN)" class="Default">
+    <net code="176" name="unconnected-(J105-PadTN)" class="Default">
       <node ref="J105" pin="TN" pintype="passive+no_connect"/>
     </net>
-    <net code="175" name="unconnected-(J106-PadTN)" class="Default">
+    <net code="177" name="unconnected-(J106-PadTN)" class="Default">
       <node ref="J106" pin="TN" pintype="passive+no_connect"/>
     </net>
-    <net code="176" name="unconnected-(J107-PadTN)" class="Default">
+    <net code="178" name="unconnected-(J107-PadTN)" class="Default">
       <node ref="J107" pin="TN" pintype="passive+no_connect"/>
     </net>
-    <net code="177" name="unconnected-(J108-PadTN)" class="Default">
+    <net code="179" name="unconnected-(J108-PadTN)" class="Default">
       <node ref="J108" pin="TN" pintype="passive+no_connect"/>
     </net>
-    <net code="178" name="unconnected-(J109-PadTN)" class="Default">
+    <net code="180" name="unconnected-(J109-PadTN)" class="Default">
       <node ref="J109" pin="TN" pintype="passive+no_connect"/>
     </net>
-    <net code="179" name="unconnected-(J110-PadTN)" class="Default">
+    <net code="181" name="unconnected-(J110-PadTN)" class="Default">
       <node ref="J110" pin="TN" pintype="passive+no_connect"/>
     </net>
-    <net code="180" name="unconnected-(J111-PadTN)" class="Default">
+    <net code="182" name="unconnected-(J111-PadTN)" class="Default">
       <node ref="J111" pin="TN" pintype="passive+no_connect"/>
     </net>
-    <net code="181" name="unconnected-(J112-PadTN)" class="Default">
+    <net code="183" name="unconnected-(J112-PadTN)" class="Default">
       <node ref="J112" pin="TN" pintype="passive+no_connect"/>
     </net>
-    <net code="182" name="unconnected-(J113-PadTN)" class="Default">
+    <net code="184" name="unconnected-(J113-PadTN)" class="Default">
       <node ref="J113" pin="TN" pintype="passive+no_connect"/>
     </net>
-    <net code="183" name="unconnected-(J114-PadTN)" class="Default">
+    <net code="185" name="unconnected-(J114-PadTN)" class="Default">
       <node ref="J114" pin="TN" pintype="passive+no_connect"/>
     </net>
-    <net code="184" name="unconnected-(J115-PadTN)" class="Default">
+    <net code="186" name="unconnected-(J115-PadTN)" class="Default">
       <node ref="J115" pin="TN" pintype="passive+no_connect"/>
     </net>
-    <net code="185" name="unconnected-(J116-PadTN)" class="Default">
+    <net code="187" name="unconnected-(J116-PadTN)" class="Default">
       <node ref="J116" pin="TN" pintype="passive+no_connect"/>
     </net>
-    <net code="186" name="unconnected-(U10-Cout-Pad7)" class="Default">
+    <net code="188" name="unconnected-(U10-Cout-Pad7)" class="Default">
       <node ref="U10" pin="7" pinfunction="Cout_7" pintype="output+no_connect"/>
     </net>
-    <net code="187" name="unconnected-(U11-Cout-Pad7)" class="Default">
+    <net code="189" name="unconnected-(U11-Cout-Pad7)" class="Default">
       <node ref="U11" pin="7" pinfunction="Cout_7" pintype="output+no_connect"/>
     </net>
   </nets>

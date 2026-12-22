@@ -69,7 +69,7 @@ def buffer(m,n,net,x,y,label,value='1k',led=None,led_value='10k'):
         # margin offers: use the strip between jack outline and LED ring.
         wide=len(label)>1
         m.controls[-1].update(label_dx=6.175 if x<20 else -6.175,label_size=1.9,label_gap=.2 if wide else 0,
-                             label_width=(2.2 if '.' in label else round(2.6*len(label)/3,3)) if wide else .95)
+                             label_width=(2.2 if '.' in label else 2.35 if len(label)==3 else 1.733) if wide else .95)
     if led:
         m.r(102+3*n,led_value,e,f'G{n}_LED')
         m.led('D'+str(100+n),f'G{n}_LED',*led,bipolar=False)
@@ -260,7 +260,9 @@ def bindubba():
         m.r(n+2,'47k',s+'_W',s+'_B');m.r(n+3,'22k',s+'_CV',s+'_B')
         m.r(n+4,'4k7',s+'_B','GND');m.r(n+5,'4k7',s+'_E','GND')
         m.bjt(16+i,False,s+'_B',s+'_E',s+'_C')
-        m.jack('J'+str(30+i),s+'_CV',74.4,102.25+10*(i-1),'S'+str(i)+' CV')
+        # As on NLC's PCB: a grounded switch contact would load the base through 22k
+        # and cut the unpatched LED current, so the fastest slew would be slower.
+        m.jack('J'+str(30+i),s+'_CV',74.4,102.25+10*(i-1),'S'+str(i)+' CV',open_switch=True)
         m.controls[-1].update(rotation=90,label_size=1.8)
     m.notes=['28 HP Eurorack Bindubba, using the current linked build guide.',
       '4x4 controls, 16 gates; horizontal/vertical clock, jump and direction.',

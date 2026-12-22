@@ -1,17 +1,17 @@
 {
   "capture": {
     "beat-freqs": {
-      "native_netlist_sha256": "7f4aff9141ed1342dc4ec3656efbe0dd7509bacf1f3615009ff7be64315f2615",
+      "native_netlist_sha256": "1fc1029aaf6bb30dd052e0619b10e3a04b7cacd1e91a0fc0f9782bf9f84c5c53",
       "connected_pins_checked": 344,
       "components": 130
     },
     "bindubba": {
-      "native_netlist_sha256": "e151fd8aa7a219f86b1d82b17194494ac005cb623e9f195069fd7abf886899b3",
-      "connected_pins_checked": 682,
+      "native_netlist_sha256": "b29970a31796b378d67f17aabbd70cb4a37598600bf2f07ecc5ab8ab1ccf9b1e",
+      "connected_pins_checked": 680,
       "components": 244
     },
     "divide-and-conquer": {
-      "native_netlist_sha256": "f6bcc94ae308afc07fec780987d8b9092818f6f5c40fd24df7ccf38f9d19aa6c",
+      "native_netlist_sha256": "04b8a0ca05b90166b2f23c36917b91c96b273f2b33e6b9e109bbb49668e85c1e",
       "connected_pins_checked": 359,
       "components": 121
     }
@@ -23,6 +23,7 @@
       "unused_preset_inputs_held_low": true
     },
     "bindubba": {
+      "slew_cv_switch_contacts_open": true,
       "row_column_states_checked": 16,
       "one_correct_gate_per_step": true,
       "source_asymmetric_preset_map_matches": true
@@ -34,7 +35,7 @@
     }
   },
   "divider_simulation": {
-    "native_netlist_sha256": "f6bcc94ae308afc07fec780987d8b9092818f6f5c40fd24df7ccf38f9d19aa6c",
+    "native_netlist_sha256": "04b8a0ca05b90166b2f23c36917b91c96b273f2b33e6b9e109bbb49668e85c1e",
     "odd_dividers": [
       {
         "clock": "IN3_CLK",

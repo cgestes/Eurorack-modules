@@ -1,6 +1,6 @@
 {
-  "ses_sha256": "bdced00a8c7a184ccf11436e744d18e1cb38abd6693159b6e7fd6d6353ee1526",
-  "reason": "Clear the C915 ground pad by the 0.20 mm rule after the general route.",
+  "ses_sha256": "fd757465a8a86c5b6a04cac3805225f076f34eef9eb196411c91f4009a8274f9",
+  "reason": "Clear the C915 ground pad by the 0.20 mm rule after the general route. The session also carries one hand-made net change after routing: the RV1 and RV2 wipers now join the CCW pin (A_FB, T_FB) instead of the CW pin, as on NLC version 22. Only the short links between the pot pins and the RV2.3 to R25 run changed.",
   "vertices": [
     {
       "net": "A_Y",

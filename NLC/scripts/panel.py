@@ -10,7 +10,7 @@ from klayout import db
 from shapely import Point,LineString,box
 from shapely.ops import unary_union
 import cairosvg
-from panel_illustrations import embellish,TITLES,MOTIFS,tagline
+from panel_illustrations import embellish,jack_outline,label_boxes,TITLES,MOTIFS,tagline
 
 def holes(d):
     # Fixed threaded rails use x = 7.5 + n * 5.08 mm, not the 4 HP centre.
@@ -19,7 +19,7 @@ def holes(d):
     return out+[(c['ref'],c['x'],c['y'],c['hole'],c['hole']) for c in d['controls']]
 
 def artwork(d):
-    w,h=d['width'],d['height'];gold,white=db.Region(),db.Region()
+    w,h=d['width'],d['height'];gold,white,outlines=db.Region(),db.Region(),db.Region()
     if d['slug']=='valmorification':
         white+=lettering('VALMORI',w/2,8.7,2.7,w-4)
         white+=lettering('FICATION',w/2,11.8,2.7,w-4)
@@ -81,8 +81,8 @@ def artwork(d):
             size=c.get('label_size',size);lw=c.get('label_width',lw)
             if label:white+=lettering(label,lx,ly,size,lw,gap=c.get('label_gap',.18))
             if c.get('output'):
-                r=c.get('outline_radius',4.2 if d['hp']==4 else 4.4 if (d['slug']=='choral-generator' and c['label']=='OUT ALL') else 4.9)
-                gold+=region(box(x-r,y-r,x+r,y+r).boundary.buffer(.13))
+                r=jack_outline(d,c)
+                outlines+=region(box(x-r,y-r,x+r,y+r).boundary.buffer(.13))
         elif k=='led':
             # Closely paired divider LEDs need a 0.20 mm ring: its inner
             # edge clears the drill keepout and adjacent rings stay distinct.
@@ -105,7 +105,13 @@ def artwork(d):
     hole_margin=.55
     hole_geo=[LineString([(x-(a-b)/2,y),(x+(a-b)/2,y)]).buffer(b/2+hole_margin,quad_segs=48) for _,x,y,a,b in holes(d)]
     allowed=region(box(.6,.6,w-.6,h-.6).difference(unary_union(hole_geo)))
-    white=repair(white&allowed,150);gold=repair((gold&allowed)-offset(white,200),150)
+    white=repair(white&allowed,150)
+    # Break jack outlines squarely around a whole label, not around its glyphs.
+    # Where a label only shaves the 0.26 mm line, open the line fully there.
+    labels=label_boxes(white,360);outlines=(outlines-labels).merged()
+    shaved=outlines-outlines.sized(-125,2).sized(125,2)
+    gold+=outlines-shaved.interacting(labels)
+    gold=repair((gold&allowed)-offset(white,200),150)
     return embellish(d,gold,white,allowed)
 
 def hardware(d):

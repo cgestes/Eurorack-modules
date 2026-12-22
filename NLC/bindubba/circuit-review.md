@@ -17,7 +17,7 @@ Both counters run in binary mode with carry-in low. Jump drives preset enable; d
 
 The Y CD4052 powers a row of four B100k pots; the X CD4052 selects a column of wiper sums through sixteen 100k resistors. Their second halves provide row/column gate selects. Four CD4081s form sixteen AND combinations, then BC847/1k/1k gate buffers and 10k LED resistors. The CV sum is inverted and reinverted with 100k resistors; each output has 1k series resistance. Row-major panel numbers 1–16 map to their matching LED, pot and gate.
 
-Two independent **NSL-32** vactrols retain the source slew mechanism: buffered CV through 1k and the LDR into 470n to ground, followed by another buffer and 1k output. Their LED current sinks retain BC847, 47k pot feed, 22k CV feed and 4k7 base/emitter resistors. Clockwise SLEW reduces LED current and increases slew; positive CV does the reverse. Each pot bottom has its own LL4148 clamp.
+Two independent **NSL-32** vactrols retain the source slew mechanism: buffered CV through 1k and the LDR into 470n to ground, followed by another buffer and 1k output. Their LED current sinks retain BC847, 47k pot feed, 22k CV feed and 4k7 base/emitter resistors. Clockwise SLEW reduces LED current and increases slew; positive CV does the reverse. Each pot bottom has its own LL4148 clamp. The switch contacts of the two **slew CV jacks (J31, J32) stay open**, as on NLC's PCB: the CV feeds the transistor base through 22k, so grounding an unpatched jack would take base current away. An earlier version of this board grounded them. In simulation that cut the unpatched LED current at the fastest setting from about 105 to 70 µA.
 
 | Source discrepancy or change | A0 resolution |
 |---|---|
@@ -27,7 +27,7 @@ Two independent **NSL-32** vactrols retain the source slew mechanism: buffered C
 | Slew capacitor | Start with 470n; NLC suggests 100n when the actual LDR makes slew excessive. No slew range is guaranteed before measurement |
 | Bypassing | Twenty 100n capacitors: eight logic VDD pins and twelve TL072 supply pins, versus twelve in the source BOM |
 | Output resistor ratings | The sixteen 1k gate series resistors and five 1k analogue output series resistors use **Vishay CRCW08051K00FKEAHP, 0.5 W**. Resistance and footprints are unchanged; see the [second review](../RHYTHM-DESIGN-REVIEW.md) for the short-to-ground calculation |
-| Power / construction | Keyed header, SS14 series protection on both rails, 10uF 50 V bulk per rail and rear −12V label; one electronics PCB |
+| Power / construction | Keyed header, SS14 series protection on both rails, 10uF 25 V bulk per rail and rear −12V label; one electronics PCB |
 
 TI CMOS datasheets and the NSL-32 mechanical drawing are saved in [shared references](../reference/datasheets/README.md). NSL-32 off-resistance, speed and part variation differ from the guide's hand-built vactrol; this is a deliberate prototype choice, not a claim of identical slew response.
 

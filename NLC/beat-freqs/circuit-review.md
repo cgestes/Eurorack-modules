@@ -13,7 +13,7 @@ The counter bits feed four CD4555 decoder sections. The enable/address triples a
 | XOR / op amp | CD4070BM96 SOIC-14 / TL072 SOIC-8 |
 | Unused preset data | Counter pins 1, 9, 10 and 15 tied to GND; source drawing leaves them unspecified. LOAD stays high and reset low |
 | Bypassing | Six 100n capacitors: each of four logic VDD pins and both TL072 supply pins, versus four in the source BOM |
-| Power | Keyed 10-pin header; SS14 series protection on both rails, two 10uF 50 V bulk capacitors and rear −12V marking |
+| Power | Keyed 10-pin header; SS14 series protection on both rails, two 10uF 25 V bulk capacitors and rear −12V marking |
 | Construction | One electronics PCB, front jacks/LEDs and rear small parts; source inter-board headers omitted |
 
 The pin-map check tests all 16 counter words against the decoder enables, addresses and physical transistor bases. It does **not** simulate the analogue input comparators, RC pulse widths, logic propagation delays or simultaneous up/down clocks. Counter startup phase is unspecified, as in the source.

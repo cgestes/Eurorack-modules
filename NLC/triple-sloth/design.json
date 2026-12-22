@@ -632,7 +632,7 @@
       "lib": "Device:R_Potentiometer",
       "pins": {
         "1": "A_FB",
-        "2": "A_SLOW",
+        "2": "A_FB",
         "3": "A_SLOW"
       },
       "group": "APATHY",
@@ -1120,7 +1120,7 @@
       "lib": "Device:R_Potentiometer",
       "pins": {
         "1": "T_FB",
-        "2": "T_SLOW",
+        "2": "T_FB",
         "3": "T_SLOW"
       },
       "group": "TORPOR",

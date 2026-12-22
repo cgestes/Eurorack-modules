@@ -11,9 +11,8 @@ Value,Footprint,Total quantity,Modules,Notes
 10k,Resistor_SMD:R_0805_2012Metric,91,hypster:6; lets-splosh:16; choral-generator:9; razors:18; valmorification:1; beat-freqs:3; bindubba:24; divide-and-conquer:14,"1%, 0805, >=0.125 W."
 10k BAL,Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical,3,choral-generator:3,"Bourns 3296W vertical, rear access; pin 2 wiper. Adjustment required."
 10n,Capacitor_SMD:C_0805_2012Metric,3,bongo-fury:3,"C0G preferred, >=25 V"
-10u 25V,Capacitor_SMD:C_0805_2012Metric,31,hypster:2; triple-sloth:16; lets-splosh:2; choral-generator:7; razors:2; valmorification:2,Nonpolar 10uF >=25 V X5R/X7R MLCC in 0805 (e.g. Murata GRM21BR61E106KA73L or Taiyo Yuden TMK212BBJ106MG-T). Check effective capacitance under DC bias.
+10u 25V,Capacitor_SMD:C_0805_2012Metric,37,hypster:2; triple-sloth:16; lets-splosh:2; choral-generator:7; razors:2; valmorification:2; beat-freqs:2; bindubba:2; divide-and-conquer:2,Nonpolar 10uF >=25 V X5R/X7R MLCC in 0805 (e.g. Murata GRM21BR61E106KA73L or Taiyo Yuden TMK212BBJ106MG-T). Check effective capacitance under DC bias.
 10u 25V,Capacitor_SMD:C_0805_2012Metric,2,bongo-fury:2,Nonpolar 10uF >=25 V X5R/X7R MLCC in 0805; check effective capacitance at 12 V
-10u 50V,Capacitor_SMD:C_0805_2012Metric,6,beat-freqs:2; bindubba:2; divide-and-conquer:2,Nonpolar 10uF >=25 V X5R/X7R MLCC in 0805 (e.g. Murata GRM21BR61E106KA73L or Taiyo Yuden TMK212BBJ106MG-T). Check effective capacitance under DC bias.
 120k,Resistor_SMD:R_0805_2012Metric,3,hypster:3,"1%, 0805, >=0.125 W."
 12k,Resistor_SMD:R_0805_2012Metric,3,choral-generator:3,"1%, 0805, >=0.125 W."
 150k,Resistor_SMD:R_0805_2012Metric,3,choral-generator:3,"1%, 0805, >=0.125 W."
