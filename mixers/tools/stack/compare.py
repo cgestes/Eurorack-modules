@@ -1,0 +1,82 @@
+"""Compare every saved B:MIX PCB pair with an independent A2.9 KiCad XML export."""
+
+import argparse
+import csv
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import pcbnew as p
+
+BOARDS = Path(__file__).resolve().parents[2] / "boards"
+STACK = {"J709", "J710", "J711", "J712"}
+
+
+def compare(xml):
+    schematic = ET.parse(xml)
+    parts = {
+        c.get("ref"): (c.findtext("value"), c.findtext("footprint"))
+        for c in schematic.findall(".//components/comp")
+    }
+    nets = {
+        (node.get("ref"), node.get("pin")): net.get("name")
+        for net in schematic.findall(".//nets/net")
+        for node in net
+    }
+    assert STACK <= parts.keys()
+    for ref in STACK:
+        del parts[ref]
+        for pin in range(1, 37):
+            del nets[ref, str(pin)]
+    assert len(parts) == 572 and len(nets) == 1532 and len(set(nets.values())) == 367
+    with (BOARDS / "B-MIX/Stack.csv").open() as stream:
+        stack = {
+            (row[side], row["Pin"]): row["Net"]
+            for row in csv.DictReader(stream)
+            for side in ("Face", "Engine")
+        }
+    assert len(stack) == 144
+    for folder in ("B-MIX", "B-MIX-P2", "B-MIX-P3"):
+        seen = {}
+        pads = {}
+        for name in ("Face", "Engine"):
+            board = p.LoadBoard(str(BOARDS / folder / name / (name + ".kicad_pcb")))
+            for fp in board.GetFootprints():
+                ref = fp.GetReference()
+                if ref == "MH1" and folder != "B-MIX":
+                    assert all(not a.GetNetname() for a in fp.Pads())
+                    continue
+                assert ref not in seen
+                lib = fp.GetFPID()
+                seen[ref] = (
+                    fp.GetValue(),
+                    str(lib.GetLibNickname()) + ":" + str(lib.GetLibItemName()),
+                )
+                for pad in fp.Pads():
+                    if not pad.GetNumber():
+                        assert not pad.GetNetname()
+                        continue
+                    key = ref, pad.GetNumber()
+                    assert key not in pads
+                    pads[key] = pad.GetNetname()
+        assert seen.keys() == parts.keys() | STACK
+        for ref, part in parts.items():
+            assert seen[ref] == part, (folder, ref, seen[ref], part)
+        expected = {**nets, **stack}
+        assert pads.keys() == expected.keys(), pads.keys() ^ expected.keys()
+        for key, net in expected.items():
+            assert pads[key] == net, (folder, key, pads[key], net)
+        print(
+            folder,
+            len(parts),
+            "components,",
+            len(nets),
+            "schematic pins,",
+            len(stack),
+            "stack pins",
+        )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("xml", type=Path, help="KiCad XML netlist of f6d910d including Stack")
+    compare(parser.parse_args().xml)

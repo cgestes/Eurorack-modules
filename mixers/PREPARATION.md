@@ -1,6 +1,6 @@
-# A2.8 mixer hardware preparation
+# A2.9 mixer hardware preparation
 
-**[B:MIX P1 is routed for review](boards/B-MIX/README.md).** Use its [revised panel coordinates](boards/B-MIX/Panel-map-P1.csv) for the headphone jack and both output lights. The earlier fit study below shows A2. B:SEND and B:CV remain unrouted. See [what changed in A2.8](kicad/README.md#what-changed-in-a28).
+**[B:MIX P1 is routed for review](boards/B-MIX/README.md).** Use its [revised panel coordinates](boards/B-MIX/Panel-map-P1.csv) for the headphone jack and both output lights. The fit study and all three PCB versions use these centres. B:SEND and B:CV remain unrouted. See [what changed in A2.9](kicad/README.md#what-changed-in-a29).
 
 [Print the A4 fit study](kicad/Checks/fit.svg) · [Panel centres](kicad/Panel-map.csv) · [Part candidates](kicad/Parts-review.csv) · [Shared hardware and NLC findings](../hardware/README.md)
 
@@ -19,7 +19,7 @@ The schematic candidates use Thonk Alpha pots (`Alpha_T18_single` on the 6 B:MIX
 
 ## Mechanical checks first
 
-Print at 100% and check both 50 mm scales. This is a front view from the A2 panel map. Circles in orange mark LED windows. Confirm visibility of the paired emitters together with light pipes and panel thickness. Body outlines, shaft directions and washer clearance remain provisional. The drawing omits stack connectors.
+Print at 100% and check both 50 mm scales. This is a front view from the A2.9 panel map. Circles in orange mark LED windows. Confirm visibility of the paired emitters together with light pipes and panel thickness. Body outlines, shaft directions and washer clearance remain provisional. The drawing omits stack connectors.
 
 - **B:MIX** has only 5.88 mm from pot centre to the right panel edge. A nominal 12 mm washer overhangs by 0.12 mm. Try a smaller washer, check nut and knob clearance, then test access to all six toggles with plugs installed. Verify that a T18 knob indexes correctly with the pin rows facing sideways.
 - **B:CV** has 10.95 mm between adjacent jack centres. Two nominal 9 mm bodies leave a 1.95 mm gap. A 1.70 mm stack pad in that gap would leave 0.25 mm total before tolerances. Keep that area clear until soldering and header access are proven.

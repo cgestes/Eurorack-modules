@@ -79,14 +79,10 @@ def read(xml):
     a = []
     b = []
     for i in range(1, 7):
-        a.extend(["GND", f"Net-(C{i}01-Pad1)", "GND", f"Net-(C{i}06-Pad1)", f"Net-(C{i}11-Pad1)"])
+        a.extend(["GND", f"RF{i}L", "GND", f"RF{i}R", f"PEAK{i}"])
         b.extend(["GND", f"Net-(U{i}02A-+)", "GND", f"Net-(U{i}02B-+)", "GND"])
-    a.extend(
-        ["/Main_sum/OUT_L", "/Main_sum/OUT_R", "GND", "/Headphones/PH_L", "/Headphones/PH_R", "GND"]
-    )
-    b.extend(
-        ["Net-(RV701A-CW)", "Net-(RV701A-W)", "GND", "Net-(RV701B-W)", "Net-(RV701B-CW)", "GND"]
-    )
+    a.extend(["OUT_L", "OUT_R", "GND", "/Headphones/PH_L", "/Headphones/PH_R", "GND"])
+    b.extend(["HPT_L", "Net-(RV701A-W)", "GND", "Net-(RV701B-W)", "HPT_R", "GND"])
     # Interleave +5 and the output LED drive around the bottom of the stack.
     for j, n in {
         1: "GND",
@@ -120,10 +116,6 @@ def fixed():
             continue
         refs = row["symbol_refs"].split()
         x, y = float(row["x_mm"]), float(row["y_mm"])
-        if row["panel_id"] == "hpjack":
-            x = 28.05
-        if row["panel_id"].startswith("meter"):
-            y = 106.25
         if len(refs) == 2:
             for r, d in zip(refs, (-0.54, 0.54)):
                 pos[r] = (x, y + d, 0, 0)

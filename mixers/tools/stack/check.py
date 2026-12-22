@@ -12,6 +12,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import pcbnew as p
+import parity
 
 from layout import BASE, EDGE, NAMES, OUT, POS, RAILS, RAW, ROOT, bypass, fixed, read
 
@@ -78,7 +79,7 @@ def main(work):
     run("sch", "export", "netlist", "--format", "kicadxml", "-o", work / "mix.xml", src)
     parts, pins, groups = read(work / "mix.xml")
     summary = {
-        "schematic": "B-MIX A2.8",
+        "schematic": "B-MIX A2.9",
         "erc_violations": 0,
         "schematic_footprints": len(parts) - 4,
         "schematic_netlist_sha256": hashlib.sha256(
@@ -119,21 +120,7 @@ def main(work):
         folder = OUT / name
         via_rules.require_rule(folder, name)
         file = folder / (name + ".kicad_pcb")
-        report = work / (name + ".json")
-        run(
-            "pcb",
-            "drc",
-            "--refill-zones",
-            "--all-track-errors",
-            "--exit-code-violations",
-            "--format",
-            "json",
-            "-o",
-            report,
-            file,
-        )
-        drc = json.loads(report.read_text())
-        assert not drc["violations"] and not drc["unconnected_items"]
+        drc, parity_report = parity.check(file, work / "mix.xml")
         b = p.LoadBoard(str(file))
         assert b.GetCopperLayerCount() == (4 if i else 2)
         assert b.GetDesignSettings().m_MinClearance >= 150000
@@ -276,6 +263,7 @@ def main(work):
             )
             assert xy(pads["J708", "1"])[1] < xy(pads["J708", "10"])[1]
         summary["boards"][name] = {
+            **parity_report,
             "board_sha256": sha(file),
             "tracks_vias_sha256": hashlib.sha256(json.dumps(sorted(copper)).encode()).hexdigest(),
             "graphic_bounds_mm": envelopes,

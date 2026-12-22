@@ -6,6 +6,7 @@ import json
 import os
 import shutil
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pcbnew as p
@@ -32,6 +33,10 @@ dest.mkdir(parents=True, exist_ok=True)
 stem = dest / name
 data = folder / name
 parts, pins, groups = read(folder / "mix.xml")
+datasheets = {
+    c.get("ref"): c.findtext("datasheet") or ""
+    for c in ET.parse(folder / "mix.xml").findall(".//components/comp")
+}
 refs = sorted(groups[i])
 nets = sorted({n for r in refs for n in pins[r].values()})
 
@@ -74,7 +79,7 @@ b.SetCopperLayerCount(layers)
 b.SetFileName(str(stem) + ".kicad_pcb")
 title = p.TITLE_BLOCK()
 title.SetTitle("B:MIX   /   " + name)
-title.SetRevision("A2.8   P1")
+title.SetRevision("A2.9   P1")
 b.SetTitleBlock(title)
 net = {}
 for n in nets:
@@ -97,6 +102,11 @@ for ref in refs:
     f.SetFPID(p.LIB_ID(key, fn))
     f.SetReference(ref)
     f.SetValue(val)
+    if ref in datasheets:
+        f.GetField("Datasheet").SetText(datasheets[ref])
+    else:
+        assert ref in ("J709", "J710", "J711", "J712")
+        f.SetAttributes(f.GetAttributes() | p.FP_BOARD_ONLY | p.FP_EXCLUDE_FROM_POS_FILES)
     f.Reference().SetVisible(False)
     f.Value().SetVisible(False)
     for a in f.Pads():
@@ -167,11 +177,11 @@ if i:
         ("POWER", 44, 103.6),
     ]:
         silk(label, x0, y0, 1, 0.85)
-    silk("B:MIX   /   A2.8    ENGINE", 24.5, 116.8, 1, 1.05)
+    silk("B:MIX   /   A2.9    ENGINE", 24.5, 116.8, 1, 1.05)
     silk("1", 8.8, 11, 0)
     silk("2", 37.4, 11, 0)
 else:
-    silk("B:MIX   /   A2.8    FACE", 23, 115.0, 1, 0.87)
+    silk("B:MIX   /   A2.9    FACE", 23, 115.0, 1, 0.87)
     silk("1", 9.2, 12, 1)
     silk("2", 32, 12, 1)
 if phase == "geometry":
@@ -264,6 +274,17 @@ def save():
 if phase == "fixed":
     save()
     sys.exit()
+# Give the bypass at U707 and the negative-rail bypass at the summing amp
+# their own short returns before allocating tracks. These positions are on
+# the router's 100 um grid. Reserve the full via annulus on every layer.
+if i:
+    # On the two-sided Engine, leave room for R737 behind C733.
+    cap = "C733"
+    vx, vy = (233, 1108) if os.environ.get("BMIX_ECONOMIC") == "1" else (234, 1114)
+else:
+    cap, vx, vy = "C731", 284, 888
+ground_id = nets.index("GND") + 1
+assert pins[cap]["2"] == "GND"
 # Router exchange uses a 100 um grid. Physical obstacles retain sub-grid extents.
 if phase == "exchange":
     with open(data.with_suffix(".in"), "w") as stream:
@@ -305,10 +326,27 @@ if phase == "exchange":
             if u in refs:
                 assert pins[c]["1"] == pins[u][k]
                 print("pair", u + "." + k, c + ".1", file=stream)
+        print(
+            "pad",
+            cap + ".return",
+            ground_id,
+            -1,
+            vx,
+            vy,
+            2.5,
+            2.5,
+            1,
+            0,
+            int(layers == 4),
+            1,
+            file=stream,
+        )
     data.with_suffix(".nets").write_text("\n".join(nets) + "\n")
     sys.exit(0)
 assert phase == "route"
-for row in data.with_suffix(".routes").read_text().splitlines():
+routes = data.with_suffix(".routes").read_text().splitlines()
+routes.append(f"{ground_id} -1 {vx} {vy} 0 0 0")
+for row in routes:
     n, z, x1, y1, x2, y2, w = map(int, row.split())
     if z < 0:
         t = p.PCB_VIA(b)

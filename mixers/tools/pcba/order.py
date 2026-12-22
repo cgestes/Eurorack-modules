@@ -4,6 +4,7 @@ import csv
 import json
 import re
 import subprocess
+import sys
 import tempfile
 import zipfile
 from collections import Counter, defaultdict
@@ -13,6 +14,9 @@ from carrier import FIDS, HOLES, OUT, REV, SINGLE, STATIONS, WIDTH, H, M, bites
 from drawing import draw
 from pricing import ECONOMIC, PARTS, report
 from verify import sha, verify
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "stack"))
+import parity
 
 
 def run(*args):
@@ -210,19 +214,23 @@ def main():
         file = OUT / name / (name + ".kicad_pcb")
         with tempfile.TemporaryDirectory() as td:
             work = Path(td)
-            drc = work / "drc.json"
             pos = work / "native.csv"
-            run(
-                "drc",
-                "--refill-zones",
-                "--all-track-errors",
-                "--exit-code-violations",
-                "--format",
-                "json",
-                "-o",
-                drc,
-                file,
+            xml = work / "mix.xml"
+            subprocess.run(
+                [
+                    "kicad-cli",
+                    "sch",
+                    "export",
+                    "netlist",
+                    "--format",
+                    "kicadxml",
+                    "-o",
+                    xml,
+                    parity.BASE / "B-MIX.kicad_sch",
+                ],
+                check=True,
             )
+            drc, parity_report = parity.check(file, xml)
             run(
                 "export",
                 "pos",
@@ -236,7 +244,8 @@ def main():
                 pos,
                 file,
             )
-            parts, checks = verify(name, pos, json.loads(drc.read_text()))
+            parts, checks = verify(name, pos, drc)
+            checks.update(parity_report)
             assert all(row["gap_mm"] >= row["target_mm"] for row in checks["clearances"].values())
             draw(name, parts)
             auto = boards[name] = [r for r in parts if r["auto"]]

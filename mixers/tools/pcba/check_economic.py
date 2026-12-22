@@ -41,6 +41,8 @@ def check(folder):
         assert report["tracks_vias_sha256"] == parent["tracks_vias_sha256"]
         for result in (parent, report):
             assert result["drc_violations"] == result["unconnected"] == 0
+            assert result["schematic_parity_issues"] == 0
+            assert result["schematic_components"] == parent["footprints"] - 2
         assert report["via_check"]["vias_in_smd_pads"] == 0
         assert report["via_check"]["tightest_hole_to_smd_pad_mm"] >= 0.15
         order = folder / "Orders" / name

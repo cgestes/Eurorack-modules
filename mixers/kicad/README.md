@@ -1,6 +1,6 @@
-# B:MIX A2.8 · Stereo mixer and linked sends
+# B:MIX A2.9 · Stereo mixer and linked sends
 
-**[B:MIX P1 is routed for review](../boards/B-MIX/README.md).** Its [panel map](../boards/B-MIX/Panel-map-P1.csv) supersedes three A2 centres for this stack. B:SEND and B:CV remain unrouted. Nothing has been built or measured yet. See [hardware preparation](../PREPARATION.md) and the [1:1 fit study](Checks/fit.svg).
+**[B:MIX P1 is routed for review](../boards/B-MIX/README.md).** Its [panel map](../boards/B-MIX/Panel-map-P1.csv) matches the A2.9 fit study for all three board pairs. B:SEND and B:CV remain unrouted. Nothing has been built or measured yet. See [hardware preparation](../PREPARATION.md) and the [1:1 fit study](Checks/fit.svg).
 
 [All 33 sheets](B-MIX-A2-schematics.pdf) · [Test results](Checks/results.txt) · [Panel references](Panel-map.csv) · [Header pinout](Connector-pinout.csv) · [Parts review](Parts-review.csv)
 
@@ -11,6 +11,14 @@
 | [B:CV · 8 HP](B-CV/B-CV.kicad_pro) | [Balance and VCA](B-CV/B-CV.pdf) | 9 | 4 | 218 | 33 mA on +12 V |
 
 Keep the folders intact. Each project has its own symbol library and panel footprints. Every part has a footprint, and its pads are checked against KiCad 10. The current figures come from typical datasheet values. LEDs and headphones add to them.
+
+## What changed in A2.9
+
+B:MIX uses 0402 packages for 448 resistors and capacitors previously in 0603. C718, C721 and R776 stay in 0603. Larger parts, values and B:SEND passives are unchanged. The peak comparators at B:MIX U710 and B:SEND U702 and U704 are now LM2903B in VSSOP-8. B:CV carries the new revision number.
+
+J703 sits at x = 28.05 mm, clear of the second row of RV701 contacts. Each pair of output LEDs is centred at y = 106.40 mm. The rack illustration and system drawings predate these changes.
+
+This layout generates J709–J712 in [layout.py](../tools/stack/layout.py). Its [72-contact pinout](../boards/B-MIX/Stack.csv) is specific to these boards. The [comparison with the A2.9 source](../boards/B-MIX/A2.9-report.md) covers every circuit pin.
 
 ## What changed in A2.8
 

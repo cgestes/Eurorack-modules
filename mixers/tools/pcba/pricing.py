@@ -1,14 +1,21 @@
 """Estimate assembly service costs for separate one-design orders in USD."""
 
 import csv
+import sys
 from pathlib import Path
 
 from carrier import OUT, SINGLE
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from board.parts import JLC
 
 PARTS = {
     row["Value"]: row
     for row in csv.DictReader(Path(__file__).with_name("parts.csv").read_text().splitlines())
 }
+assert JLC == {
+    (value, row["Footprint"]): (row["JLCPCB Part #"], row["MPN"]) for value, row in PARTS.items()
+}, "Assembly candidates differ from the A2.9 manufacturer part map"
 ECONOMIC = {"Face": "Bottom", "Engine": "Top"}
 OPTIONS = [
     ("Economic", "Economic"),

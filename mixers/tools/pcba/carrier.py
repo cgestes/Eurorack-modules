@@ -113,7 +113,7 @@ def build(name):
         )
     file = dest / (name + ".kicad_pcb")
     s = (SOURCE / name / file.name).read_text()
-    s = s.replace('(rev "A2.8   P1")', f'(rev "A2.8   {REV}   PCBA")')
+    s = s.replace('(rev "A2.9   P1")', f'(rev "A2.9   {REV}   PCBA")')
     assert "(aux_axis_origin" not in s
     s = s.replace("(setup\n", f"(setup\n\t\t(aux_axis_origin {pt(-M, H)})\n", 1)
     # The four straight sides are the only board lines on the unframed board.

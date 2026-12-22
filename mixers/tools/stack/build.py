@@ -102,7 +102,8 @@ def build(work, opts):
             work / "route",
         )
         with (work / (name + ".in")).open() as source:
-            run(work / "route", work / (name + ".routes"), (555, 16)[i], stdin=source)
+            seed = 16 if economic else (515, 24)[i]
+            run(work / "route", work / (name + ".routes"), seed, stdin=source)
         generate("route")
         drc()
         run(sys.executable, here / "stitch.py", board)

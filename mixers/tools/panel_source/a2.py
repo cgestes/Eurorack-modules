@@ -1,13 +1,10 @@
 from arrange import *
 
 class A2(Study):
-    phones_left=-8.65
-    jack_x=30.35
-    meter_y=108.62
-
     def part(self,key,kind,x,y,name,body,r,visual,more='',hole=3.2):
         if kind=='jack' and key.startswith('in'):more=f'data-ch="{key[2]}"'
-        if key=='phones':body=(self.phones_left,-6.41,5.1-self.phones_left,12.82)
+        if key=='phones':body=(-8.65,-6.41,13.75,12.82)
+        if key=='hpjack':body=(-5.25,-4.6,10.5,11.05)   # the jack body. Above it only the 2.5 mm wide sleeve pin sticks out
         super().part(key,kind,x,y,name,body,r,visual,more,hole)
     def led(self,key,x,y,name,muted=False,level=100):
         power=math.sqrt(level/100)
@@ -18,7 +15,7 @@ class A2(Study):
         self.part(key,'led',x,y,name,(-.8,-1.45,1.6,2.9),1.25,v,more=f'data-ch="{key[-1]}"' if key.startswith("sig") else '',hole=1.25)
     def controls(self):
         a=self.art.append
-        l,r,x,g=self.l,self.r,self.jack_x,self.g
+        l,r,x,g=self.l,self.r,MODE,self.g   # J703 under the toggles: clear of the second pin row of the dual pot
         mid=(l+r)/2
         a(path('M1.25 58h47.98','#9b8256',.18))
         for n,y in enumerate(Y,1):
@@ -36,13 +33,13 @@ class A2(Study):
             for rad in [5.55,6.25]:
                 a(path(f'M{xx-.44*rad:.3f} {P-.898*rad:.3f}a{rad} {rad} 0 0 1 {rad*1.145:.3f} {rad*.189:.3f}',G,.27))
             self.jack('main'+side,xx,P,'Mix output '+side)
-            self.led('meter'+side,round(xx+5.91,2),self.meter_y,'OUT '+side+' · signal')
+            self.led('meter'+side,round(xx+5.91,2),106.40,'OUT '+side+' · signal')
             a(label(xx,121.47,side,2.12,1.83,G))
         for rad in [5.55,6.25]:
             a(path(f'M{l-.77*rad:.3f} {P+.638*rad:.3f}A{rad} {rad} 0 0 0 {l} {P+rad}H{r}A{rad} {rad} 0 0 0 {r+.77*rad:.3f} {P+.638*rad:.3f}',G,.27))
         a(label(mid,121.47,'OUT',1.92,5.85))
         self.jack('hpjack',x,P,'Headphones · 3.5 mm stereo TRS',True)
-        a(circle(x,P,5.60,'none',G,.3))
+        a(circle(x,P,5.25,'none',G,.3))
         a(use('stereoicon',x,121.34))
         self.knob('phones',g,P,'phones',26,'Headphone volume')
         a(label(g-.54,121.5,'PHONES',2.05,10.48,G))

@@ -5,7 +5,7 @@ Change a value here, then run tools/update_kicad.py.
 """
 import re
 
-REV = 'A2.8'
+REV = 'A2.9'
 
 # Audio input: jack -> RF filter -> AC coupling -> inverting buffer
 R_RF, C_RF = '2k2', '150p C0G'

@@ -5,7 +5,7 @@
       "placements": 384,
       "unique_parts": 34
     },
-    "board_sha256": "031cece9a08fea0ad768b3f955469eaaf286b2c86e77f6be6e0d890916bd36c3",
+    "board_sha256": "53050f486dba3aa8db9f87dcc2d1edac1ee50ed570864fd4c1eeaa2dcd3ed019",
     "breakaway_holes": 30,
     "carrier_mm": [
       81.72999999999999,
@@ -21,7 +21,7 @@
         "target_mm": 0.35
       },
       "1206-chip": {
-        "gap_mm": 0.6,
+        "gap_mm": 0.755,
         "pair": [
           "R638",
           "R747"
@@ -53,34 +53,34 @@
         "target_mm": 0.2
       },
       "chip-chip": {
-        "gap_mm": 0.55,
+        "gap_mm": 0.765,
         "pair": [
-          "C733",
-          "R715"
+          "C718",
+          "C719"
         ],
         "target_mm": 0.18
       },
       "chip-large": {
         "gap_mm": 0.575,
         "pair": [
-          "C712",
-          "R539"
+          "C721",
+          "U712"
         ],
         "target_mm": 0.5
       },
       "chip-so": {
-        "gap_mm": 0.55,
+        "gap_mm": 0.705,
         "pair": [
-          "R762",
-          "U711"
+          "R633",
+          "U602"
         ],
         "target_mm": 0.4
       },
       "chip-sot": {
-        "gap_mm": 0.575,
+        "gap_mm": 0.78,
         "pair": [
-          "D703",
-          "R635"
+          "D701",
+          "R729"
         ],
         "target_mm": 0.2
       },
@@ -145,16 +145,18 @@
     "kicad": "10.0.5",
     "manual": 10,
     "order_files_sha256": {
-      "Economic/BOM.csv": "442df9fa8ba767927c269a6f020fc1d8f6f2daefec56e111abf29ec4620a24d3",
+      "Economic/BOM.csv": "21fa4855d02c30af3fb016832168bcae1976595e454525b1653015fd98723d33",
       "Economic/CPL.csv": "fb73ba2a617d7b9569e07c4984709aa07e24556991ec715ae3c2a339935c185f",
-      "Engine-P3-Gerbers.zip": "c1229144d3443acb6823087610090cf6b98d19693849df421c563d4740cf657e"
+      "Engine-P3-Gerbers.zip": "e88c796cf2bb16848149a3fe484cae1c5264fccfd4446a51e6f22a8b031e888d"
     },
-    "parent_sha256": "7ecfc39a063c83fda1cc1625f85ecd29ddfd1262719d2c2171ec1c655b74a7b3",
+    "parent_sha256": "4bc3d20617bb7c660fa303aae75a27aabc78a3319de29ad052d03aecdb6ec73f",
     "placements": {
       "Top": 384
     },
+    "schematic_components": 392,
+    "schematic_parity_issues": 0,
     "tooling_holes": 3,
-    "tracks_vias_sha256": "0040dda05b23be868f2e105c57cca8a2e8f399cfa51df4d9a9011c69bd59b412",
+    "tracks_vias_sha256": "aa1aec7cfe350a06c08ca021248203a265e6e301d561adeb039987089a52cf08",
     "unconnected": 0,
     "via_check": {
       "comparison_tolerance_mm": 0,
@@ -164,7 +166,7 @@
       "pad_polygon_max_error_mm": 0.001,
       "smd_pads": 1013,
       "tightest_hole_to_smd_pad_mm": 0.28,
-      "vias": 552,
+      "vias": 540,
       "vias_in_smd_pads": 0
     }
   },
@@ -174,7 +176,7 @@
       "placements": 136,
       "unique_parts": 15
     },
-    "board_sha256": "5461b00954ddb8b45b43f92dfddcbc5fa6e735a0dde1b303e8704bd3ecdb3b0f",
+    "board_sha256": "6bb682e0bd404e6e9791be44556c2a7fa0836e7fa51711aa5fe63b7b90212b64",
     "breakaway_holes": 30,
     "carrier_mm": [
       81.72999999999999,
@@ -190,18 +192,18 @@
         "target_mm": 0.18
       },
       "chip-so": {
-        "gap_mm": 0.6,
+        "gap_mm": 0.805,
         "pair": [
-          "R743",
-          "U707"
+          "R421",
+          "U705"
         ],
         "target_mm": 0.4
       },
       "chip-sot": {
-        "gap_mm": 0.625,
+        "gap_mm": 0.78,
         "pair": [
-          "D104",
-          "R125"
+          "Q401",
+          "R419"
         ],
         "target_mm": 0.2
       },
@@ -242,16 +244,18 @@
     "kicad": "10.0.5",
     "manual": 46,
     "order_files_sha256": {
-      "Economic/BOM.csv": "1dd13951bf6ca5704b119af4fdb2750c035d689b350cef9cc3555cc8f20ad4c5",
+      "Economic/BOM.csv": "30a8d8f53246bbcb919948750fdd5a3349a5d9bbe622376b2147050d75d6a634",
       "Economic/CPL.csv": "4503e7861ea063907bd0f79d4f6a8b088066f6d2495b7e01270b413051879e17",
-      "Face-P3-Gerbers.zip": "0c49004bd926003aef20587d72a927542d8dac979535e03ec65f0334c1a04693"
+      "Face-P3-Gerbers.zip": "d85b110a68f797a164d6a2ef551d33fd254aff6a99a3d9ee4b2f1fb7429f676f"
     },
-    "parent_sha256": "99a064b3a3f714d3e6ce83b907d3d87daf42bc799953d286f1388c9f7b5f1970",
+    "parent_sha256": "d827be04af97c072609f1f2e89da690b4aaae2fab100ea562b85544488f5294b",
     "placements": {
       "Bottom": 136
     },
+    "schematic_components": 180,
+    "schematic_parity_issues": 0,
     "tooling_holes": 3,
-    "tracks_vias_sha256": "5423decdf7113f7ec00af34c5183a4f96e698a77d5a338cab8311a3d3b578d97",
+    "tracks_vias_sha256": "9ad5468be3dd0f5d76e846652c2368948881056231e02182b3fa6b3cc62c6ff7",
     "unconnected": 0,
     "via_check": {
       "comparison_tolerance_mm": 0,
@@ -260,8 +264,8 @@
       "pad_polygon_error_mode": "ERROR_OUTSIDE",
       "pad_polygon_max_error_mm": 0.001,
       "smd_pads": 372,
-      "tightest_hole_to_smd_pad_mm": 0.29,
-      "vias": 133,
+      "tightest_hole_to_smd_pad_mm": 0.2849,
+      "vias": 129,
       "vias_in_smd_pads": 0
     }
   }
