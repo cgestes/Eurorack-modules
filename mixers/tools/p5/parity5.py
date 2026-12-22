@@ -12,7 +12,7 @@ from design import Board, OUT, P4, SCH, g, netlist, pin, rect, reg, verify
 
 
 def allocation():
-    # The assignment, including TP1 to TP22, is deliberately unchanged from R3.
+    # PH_L and PH_R use the Face jack. Only Engine probes remain.
     result = {}
     for stem in ("Assembly", "Test-points"):
         for row in csv.DictReader((P4 / "Core" / (stem + ".csv")).read_text().splitlines()):
@@ -20,6 +20,8 @@ def allocation():
             assert ref not in result
             result[ref] = row["Board"]
     assert len(result) == 598
+    for ref in ("TP9", "TP10"):
+        assert result.pop(ref) == "Face"
     return result
 
 

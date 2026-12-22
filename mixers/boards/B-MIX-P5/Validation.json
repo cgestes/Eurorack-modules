@@ -6,6 +6,15 @@
       "U701_hand_gap_mm": 1.03,
       "U704_hand_gap_mm": 1.03,
       "U706_hand_gap_mm": 1.03,
+      "access": {
+        "bottom_probes": 20,
+        "diameter_mm": 1.5,
+        "jack_probes": {
+          "TP10": "J703 ring",
+          "TP9": "J703 tip"
+        },
+        "min_exposed_gap_mm": 1.55
+      },
       "audio": {
         "channel_inverting": {
           "layer": "F.Cu",
@@ -194,19 +203,36 @@
       "hole_to_smd_mm": 0.275,
       "layers": 4,
       "legends": {
-        "B.Silkscreen": 5,
-        "F.Silkscreen": 55
+        "B.Silkscreen": 25,
+        "F.Silkscreen": 35
       },
       "machine": 373,
-      "max_return_mm": 2.8892,
+      "max_return_mm": 2.9275,
       "parts": 403,
       "pins": 1143,
+      "references": {
+        "envelope_ties": [
+          "FB701",
+          "U502"
+        ],
+        "nearer_another": 0,
+        "printed": 60,
+        "priority_ink_margin_mm": {
+          "D401": 2.4083,
+          "D501": 0.9632,
+          "FB701": 0.1592,
+          "FB702": 1.5946,
+          "Q704": 3.855,
+          "TP20": 3.6041,
+          "U602": 2.0516
+        }
+      },
       "schematic_parity": 0,
-      "sha256": "17f95755742f9301057555a302016427802d7b96494d23996cd5b23d39252923",
-      "signal_vias": 290,
-      "track_mm": 6038.647,
+      "sha256": "1c74f5c95faddfbae61fd9175873722a68f66615949071f81e275f85795ad5ed",
+      "signal_vias": 293,
+      "track_mm": 6060.199,
       "unconnected_items": 0,
-      "vias": 642,
+      "vias": 645,
       "violations": 0
     },
     "Face": {
@@ -225,8 +251,8 @@
           "+5C": 32,
           "-12A": 1
         },
-        "probe_L_mm": 6.25,
-        "probe_R_mm": 4.1441,
+        "probe_L_mm": 0.0,
+        "probe_R_mm": 0.0,
         "sense_output_parallel_mm_at_gap_le_0.45": 0
       },
       "bridge_to_reflow_mm": 8.0032,
@@ -318,22 +344,33 @@
       "layers": 4,
       "legends": {
         "B.Silkscreen": 21,
-        "F.Silkscreen": 46
+        "F.Silkscreen": 44
       },
       "machine": 147,
       "max_return_mm": 2.9,
       "panel_sites": 36,
-      "parts": 195,
-      "pins": 555,
+      "parts": 193,
+      "pins": 553,
+      "references": {
+        "envelope_ties": [
+          "D702",
+          "D704",
+          "D705",
+          "D706"
+        ],
+        "nearer_another": 0,
+        "printed": 65,
+        "priority_ink_margin_mm": {}
+      },
       "schematic_parity": 0,
-      "sha256": "70e6abc0fc187f519bc4957ad6c743372b39f46fb6f7a38f7a3f2da37e80f67b",
+      "sha256": "ce3b19292128ea96dfc49e89db9f2c7a2fd928b08bf53782e3052a388837d44e",
       "signal_vias": 89,
       "sleeve_to_R750_mm": 0.805,
       "slots": {
         "count": 59,
         "minimum_nominal_ring_mm": 0.25
       },
-      "track_mm": 2531.535,
+      "track_mm": 2521.141,
       "unconnected_items": 0,
       "vias": 281,
       "violations": 0
@@ -342,17 +379,17 @@
       "ground_vias": 462,
       "hole_to_smd_mm": 0.275,
       "layers": 4,
-      "parts": 598,
-      "pins": 1698,
+      "parts": 596,
+      "pins": 1696,
       "schematic_parity": 0,
-      "sha256": "b0c935f9a4ab8e3ff0e6db989dfb7f89b8a0ae019f726bf545fdbd79e09a7b31",
+      "sha256": "bf3b533a9b31efc393420f2dedc950d38f48104876b7701b53942d7fa66b8795",
       "slots": {
         "count": 59,
         "minimum_nominal_ring_mm": 0.25
       },
-      "track_mm": 8570.182,
+      "track_mm": 8581.34,
       "unconnected_items": 0,
-      "vias": 923,
+      "vias": 926,
       "violations": 0
     }
   },
@@ -405,13 +442,13 @@
     ],
     "drills": {
       "mouse_bites": 60,
-      "plated": 1240,
+      "plated": 1243,
       "slots": 59,
       "tooling": 3,
       "unplated": 78
     },
     "files": {
-      "B-MIX-P5-Gerbers.zip": "1e92e9c6c8c3a3ed06370571696ecd7782ad7240f8998e231be09471889b2761",
+      "B-MIX-P5-Gerbers.zip": "68231d614d5ac957be1e0d6735253ccf5f16035eb53ffd5afba41dd1656e6d64",
       "BOM.csv": "a04209b3c06804d31ff58667f2385e51abf647bbd908129d56bbd748b1b9d070",
       "CPL.csv": "e22e2cb2d2f7dceb3a63a94b202a44f2249933dbac132038a3c62313ae7f74db"
     },

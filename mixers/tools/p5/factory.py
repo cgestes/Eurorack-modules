@@ -4,7 +4,6 @@ import csv
 import json
 import math
 import os
-import shutil
 import sys
 import tempfile
 from collections import Counter
@@ -21,7 +20,7 @@ os.environ.update(BMIX_ECONOMIC="P4", BMIX_OUTPUT=str(P4 / "Core"))
 sys.path.insert(0, str(HERE.parent / "pcba"))
 import drawing
 from order import PARTS, M, placement, run, write
-from probes import draw_probes
+from access import probes, label_distances
 from verify import bounds, bbox, clearance, face_slots, separation, sha, xy
 from audio import check_audio
 from production import verify_legend
@@ -70,7 +69,8 @@ def audit(file, board, w):
         for f in board.GetFootprints()
         if f.Reference().IsVisible()
     )
-    result["legends"] = verify_legend(board)
+    result["legends"] = verify_legend(board, use_printed_extents=True)
+    result["references"] = label_distances(board)
     refs = grounds + [
         a.GetPosition()
         for a in board.GetPads()
@@ -90,7 +90,7 @@ def audit(file, board, w):
         data = data.replace('"' + new + '"', '"' + old + '"')
     temp = w / file.name
     temp.write_text(data)
-    result["audio"] = check_audio(temp)
+    result["audio"] = check_audio(temp, headphone_probes=False)
     return result
 
 
@@ -260,10 +260,7 @@ def inspect(w, boards):
         ],
         [[r[k] for k in ("board", "ref", "value", "side", "x", "y", "rot", "foot")] for r in parts],
     )
-    shutil.copy(P4 / "Core/Test-points.csv", CORE)
-    draw_probes(OUT)
-    probe = OUT / "Test-points.svg"
-    probe.write_text(probe.read_text().replace("P4 R3", "P5"))
+    core["Engine"]["access"] = probes(boards)
     return core, parts
 
 

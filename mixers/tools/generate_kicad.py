@@ -204,7 +204,7 @@ def summer(b,c):
   tile_power(p,(196,165))
  p.txt(16,204,'Use 0.1% resistors in the sum and in both 10k legs of the second op-amp.',.95)
 
-def headphones(b):
+def headphones(b, *, jack_probes=False):
  p=Page(b,'Headphones','Headphones    /    Volume, buffer and output','Passive volume control, OPA1688 follower and 22 ohm output resistors.')
  for j,s in enumerate('LR'):
   y=58+j*46
@@ -220,7 +220,9 @@ def headphones(b):
  for j,s in enumerate(['PH_L','PH_R',G]):p.left(260,76+4*j,s)
  for j,s in enumerate('LR'):
   probe(p,7+j,49,66+46*j,'@BUS_'+s)
-  probe(p,9+j,208,55+46*j,'PH_'+s)
+  if jack_probes:
+   p.txt(198,55+46*j,('TP9    PH_L    J703 tip','TP10    PH_R    J703 ring')[j])
+  else:probe(p,9+j,208,55+46*j,'PH_'+s)
  note(p,16,144,'Before use','No relay and no limiter. Unplug the headphones before switching the rack on or off.',f'{v.R_PH} per side reduces drive. Check stereo heating at full volume with sustained signals.','Test on 32 ohm and 250 ohm dummy loads before wearing headphones.')
 
 def indicators(b):
@@ -377,7 +379,7 @@ def links(b):
  p.line(14,179,315,179)
  note(p,16,184,'Cables','Never join two outputs. Power off before changing an internal cable.','Check the height and bend radius of each keyed header during layout.')
 
-def supply(b):
+def supply(b, *, rear_probes=False):
  cv=b.name=='B-CV'
  p=Page(b,'Supply','Power entry    /    Polarity protection, filtering and +5 V','Series MOSFETs block reversed power. Ferrites and electrolytics keep supply hash out.')
  p.heading(16,33,'01     Eurorack power and MOSFET protection')
@@ -403,9 +405,13 @@ def supply(b):
  p.R(274,59,v.R_PRELOAD,True);p.left(274,55,F);p.left(274,63,G)
  p.txt(261,71,'Minimum load')
  if b.name=='B-MIX':
-  p.heading(16,117,'Bench checks    /    Probe before stacking')
+  p.heading(16,117,'Bench checks    /    '+('Probe on Engine rear' if rear_probes else 'Probe before stacking'))
   for j,net in enumerate((V,M,F,G,'RAW_P','RAW_N')):
-   probe(p,j+1,36+(j%3)*38,126+13*(j//3),net)
+   x,y=36+(j%3)*38,126+13*(j//3)
+   if rear_probes and j==5:
+    p.obj('Probe',x,y,net.lstrip('@'),ref='TP6',fp='MixerLocal:TestPad_1.5mm')
+    p.left(x-3,y,net)
+   else:probe(p,j+1,x,y,net)
  note(p,163,85,'Layout','Check the -12 V electrolytic: + to ground, - to -12 V. Give the regulator copper.','Keep LED and headphone returns away from the summing and SSI2164 grounds.' if b.name=='B-MIX' else 'Keep the +5 V loops short.')
  if cv:note(p,16,103,'Single supply','The -12 V pins are open on purpose.')
  assert all(c['used']==len(DB[c['kind']]['units'])-1 for c in b.packages),'every chip section must be used or parked'

@@ -164,7 +164,7 @@ def schematic():
         x = 66 + 154 * j
         p.wire((x, 142), (x, 135))
         p.label(x, 135, "@METER_" + s)
-    g.headphones(b)
+    g.headphones(b, jack_probes=True)
     g.indicators(b)
     p = b.pages[-1]
     for j, s in enumerate("LR"):
@@ -172,7 +172,7 @@ def schematic():
         p.wire((232, y), (232, y - 7))
         p.label(232, y - 7, "@RED_" + s)
     g.links(b)
-    g.supply(b)
+    g.supply(b, rear_probes=True)
     stack(b)
     q = b.pages[1:]
     g.index(
@@ -186,7 +186,7 @@ def schematic():
         ],
         (
             "P5 only. Face J709 / J710 mate to Engine J711 / J712. See Stack for the pinout.",
-            "A2.10 with 22 exposed test points. Assemble the two boards on one four-layer panel.",
+            "A2.10 with 20 Engine rear pads. Check PH_L and PH_R at J703 tip and ring.",
         ),
     )
     with tempfile.TemporaryDirectory() as td:
@@ -228,15 +228,19 @@ def verify(work):
     )
     old, circuit = netlist(ROOT / "kicad/B-MIX/B-MIX.kicad_sch", work / "original.xml")
     new, pins = netlist(src, work / "P5.xml")
-    assert (
-        len(old) == 594 and new.keys() == old.keys() | STACK.keys() and old.items() <= new.items()
-    )
+    assert len(old) == 594 and len(circuit) == 1554
+    for ref, contact, net in [("TP9", "T", "PH_L"), ("TP10", "R", "PH_R")]:
+        assert circuit.pop((ref, "1")) == circuit["J703", contact] == "/Headphones/" + net
+        del old[ref]
+    assert old["TP6"] == ("RAW_N", "MixerLocal:TestPad_1.0mm")
+    old["TP6"] = ("RAW_N", "MixerLocal:TestPad_1.5mm")
+    assert new.keys() == old.keys() | STACK.keys() and old.items() <= new.items()
     expect = {k: ALIAS.get(n, n) for k, n in circuit.items()}
     for ref, (_, _, row) in STACK.items():
         expect.update({(ref, str(i)): n for i, n in enumerate(ROWS[row], 1)})
     diff = [(k, n, pins.get(k)) for k, n in expect.items() if pins.get(k) != n]
-    assert not diff and len(pins) == len(expect) == 1698, (len(diff), diff[:12])
-    print("All 1554 A2.10 pins plus 144 stack pins match")
+    assert not diff and len(pins) == len(expect) == 1696, (len(diff), diff[:12])
+    print("All 1552 retained A2.10 pins plus 144 stack pins match. TP9/10 use J703.")
     return new, pins
 
 

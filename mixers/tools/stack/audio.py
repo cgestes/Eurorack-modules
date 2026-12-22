@@ -116,7 +116,7 @@ def overlap(a, b):
     return max(0, min(length, hi) - max(0, lo)) / 1e6
 
 
-def check_audio(file):
+def check_audio(file, *, headphone_probes=True):
     board = p.LoadBoard(str(file))
     pads = {
         f.GetReference() + "." + a.GetNumber(): a
@@ -241,11 +241,13 @@ def check_audio(file):
         result["ground_pad_to_hole_max_mm"] = round(gap / 1e6, 4)
         for side in "LR":
             output = segments["/Headphones/PH_" + side]
-            # The original jack connection stays on B.Cu. Only the probe
-            # branch leaves the through-hole jack on top copper.
+            # The jack stays on B.Cu. On P5 the jack replaces the front probes.
             for layer, label, limit in [(p.B_Cu, "jack_", 10), (p.F_Cu, "probe_", 6.3)]:
                 total = sum(math.hypot(x - u, y - v) for l, (x, y, u, v, _) in output if l == layer)
-                assert 0 < total < limit * 1e6
+                if layer == p.F_Cu and not headphone_probes:
+                    assert total == 0
+                else:
+                    assert 0 < total < limit * 1e6
                 result[label + side + "_mm"] = round(total / 1e6, 4)
     else:
         # A visible annulus alone does not establish a thermal path. Verify

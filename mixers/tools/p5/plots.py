@@ -4,8 +4,8 @@ import re
 import zipfile
 import csv
 from collections import Counter, defaultdict
-from panel import FIDS, HOLES, LEFT, SIZE, H, W, bites
-from boards5 import OUT
+from panel import FIDS, HOLES, LEFT, SIZE, SHEET, H, W, bites
+from boards5 import OUT, p
 from order import run, stencil, units
 from check_economic import check_slots
 
@@ -14,9 +14,9 @@ def site(x, y):
     return round(x * 1e6), round((H - y) * 1e6)
 
 
-def gerbers(plots, parts):
+def gerbers(plots, parts, panel):
     probes = list(csv.DictReader((OUT / "Core/Test-points.csv").read_text().splitlines()))
-    assert len(probes) == 22
+    assert len(probes) == 20
     for ext in ("gtl", "gbl", "gts", "gbs"):
         data = next(plots.glob("*." + ext)).read_text()
         assert "%FSLAX46Y46*%" in data
@@ -33,15 +33,29 @@ def gerbers(plots, parts):
             for r in parts:
                 for k, x, y, *_ in r["pads"]:
                     assert units(x, y) in points, (r["ref"], k, x, y)
+        if ext == "gbs":
+            # Every rear opening must be a pad or a tooling feature. Reject
+            # unexpected exposed vias as well as missing probe openings.
+            mask = {
+                site(a.GetPosition().x / 1e6 - SHEET[0], a.GetPosition().y / 1e6 - SHEET[1])
+                for a in panel.GetPads()
+                if a.IsOnLayer(p.B_Mask)
+            }
+            assert not re.search(r"^G36|D0[12]\*", data, re.M)
+            assert points.keys() == mask, (
+                list(mask - points.keys())[:3],
+                list(points.keys() - mask)[:3],
+            )
         if ext[1] == "t":
             for q in FIDS:
                 assert float(apertures[points[site(*q)]]) == (1 if ext == "gtl" else 2)
         for row in probes:
             name = row["Board"]
-            if (name == "Face") != (ext[1] == "b"):
+            assert name == "Engine" and row["Side"] == "Bottom"
+            if ext[1] != "b":
                 continue
             u = float(row["X from left mm"])
-            pt = site(LEFT[name] + (W - u if name == "Face" else u), float(row["Y from top mm"]))
+            pt = site(LEFT[name] + u, float(row["Y from top mm"]))
             assert float(apertures[points[pt]]) == float(row["Diameter mm"]), (
                 row["Reference"],
                 ext,
@@ -114,7 +128,7 @@ def plot(work, auto, manual, stats):
         str(plots) + "/",
         file,
     )
-    gerbers(plots, auto)
+    gerbers(plots, auto, p.LoadBoard(str(file)))
     stats["drills"] = drills(plots, manual)
     assert stencil(work, "Panel", file, plots, auto) == ".gtp"
     stats["paste_flashes"] = sum(len(r["paste"]) for r in auto)

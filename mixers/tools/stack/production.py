@@ -112,7 +112,7 @@ def finish(file):
     p.SaveBoard(str(file), b)
 
 
-def verify_legend(b):
+def verify_legend(b, *, use_printed_extents=False):
     """Check actual stroke envelopes against bodies, exposed pads and other refs."""
     counts = Counter()
     for cu, fab, silk in ((p.F_Cu, p.F_Fab, p.F_SilkS), (p.B_Cu, p.B_Fab, p.B_SilkS)):
@@ -143,7 +143,10 @@ def verify_legend(b):
                 counts[b.GetLayerName(silk)] += 1
         for ref, bounds, ink in labels:
             for other, shape in occupied:
-                assert not bounds.Intersects(shape), ("Silk obstruction", ref, other)
+                # Tight labels can have font whitespace extending over a land.
+                # Always check the full envelope of the printed strokes.
+                area = ink if use_printed_extents else bounds
+                assert not area.Intersects(shape), ("Silk obstruction", ref, other)
         for i, (ref, _, ink) in enumerate(labels):
             for other, _, shape in labels[:i]:
                 assert not ink.Intersects(shape), ("Silk overlap", ref, other)

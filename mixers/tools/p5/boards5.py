@@ -86,12 +86,54 @@ def zone(b, net, l, rect, priority=0):
     b.Add(z)
 
 
+def rear_probes(b, file, pads, changes):
+    """Keep the P4 net identities, put all remaining probe lands on the case side."""
+    for ref, (net, *_) in pads.items():
+        number = int(ref[2:])
+        q = changes["moves"][str(number)]
+        f = p.FootprintLoad(str(file.parent / "MixerLocal.pretty"), "TestPad_1.5mm")
+        b.Add(f)
+        f.SetFPID(p.LIB_ID("MixerLocal", "TestPad_1.5mm"))
+        f.SetReference(ref)
+        f.SetValue(net.split("/")[-1])
+        f.SetPosition(pos(*q))
+        f.Flip(pos(*q), p.FLIP_DIRECTION_LEFT_RIGHT)
+        f.Value().SetVisible(False)
+        f.FindPadByNumber("1").SetNet(b.FindNet(net))
+        x, y = changes["labels"][ref]
+        label = f.GetValue() if number < 11 else f"VC{(number-11)//2+1}{'LR'[(number-11)%2]}"
+        signal = p.PCB_TEXT(b)
+        signal.SetText(label)
+        b.Add(signal)
+        for field, width, offset in [(f.Reference(), 0.67, 0.82), (signal, 0.78, -0.82)]:
+            field.SetLayer(p.B_SilkS)
+            field.SetMirrored(True)
+            field.SetTextSize(vec(width, 1))
+            field.SetTextThickness(150000)
+            field.SetTextAngleDegrees(0)
+            field.SetPosition(pos(x, y + offset))
+        f.Reference().SetVisible(True)
+
+
 def core(name):
     file = configure(name)
     plan = json.loads((HERE / (name + ".json")).read_text())
+    rear = json.loads((HERE / "Rear.json").read_text())
+    old_pads = json.loads((HERE.parent / "stack" / (name + ".json")).read_text())["tp"]
+    # Delete only the old dedicated stubs. Some probes sat on live tracks.
+    for net, _, points, width in old_pads.values():
+        for a, z in zip(points, points[1:]):
+            plan["tracks"]["remove"].append([net, "F.Cu", a, z, width])
+    if name == "Engine":
+        for key in ("tracks", "vias"):
+            plan[key]["add"].extend(rear[key])
     src = P4 / name / file.name
     data = src.read_text()
-    for expr, count in [(r'footprint "Process:[^\n]+', 1), ("zone", 2 if name == "Face" else 4)]:
+    for expr, count in [
+        (r'footprint "Process:[^\n]+', 1),
+        (r'footprint "MixerLocal:TestPad_[^\n]+', len(old_pads)),
+        ("zone", 2 if name == "Face" else 4),
+    ]:
         data, matches = re.subn(r"(?ms)^\t\(" + expr + r"\n.*?^\t\)\n", "", data)
         assert matches == count, (expr, matches)
     file.write_text(data)
@@ -112,6 +154,10 @@ def core(name):
                 b.Delete(d)
             elif "B:MIX" in t:
                 d.SetText(t.replace("P4 R3", "P5").replace("ENGINE R3", "ENGINE P5"))
+                if name == "Engine":
+                    # Leave the lower-left tap free of lettering so TP7 can
+                    # sit beyond the right bus input trace on the back.
+                    d.SetPosition(pos(30.0, 116.8))
     corners = [(X, Y), (X + W, Y), (X + W, Y + H), (X, Y + H)]
     for a, c in zip(corners, corners[1:] + corners[:1]):
         t = p.PCB_SHAPE(b, p.SHAPE_T_SEGMENT)
@@ -137,11 +183,13 @@ def core(name):
             fp.SetOrientationDegrees(angle)
         field = fp.Reference()
         if field.IsVisible():
-            field.SetTextSize(vec(0.67, 1.0))
+            field.SetTextSize(vec(0.60 if ref == "FB701" else 0.67, 1.0))
             if ref in plan.get("labels", {}):
                 x, y, angle = plan["labels"][ref]
                 field.SetPosition(pos(x, y))
                 field.SetTextAngleDegrees(angle)
+    if name == "Engine":
+        rear_probes(b, file, old_pads, rear)
     for t in list(b.GetTracks()):
         n = t.GetNetname()
         if isinstance(t, p.PCB_VIA):

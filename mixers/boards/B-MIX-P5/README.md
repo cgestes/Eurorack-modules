@@ -1,6 +1,6 @@
 # B:MIX P5 · A2.10 · 10 HP
 
-[**Factory upload ZIP**](Order/B-MIX-P5-Gerbers.zip) · [BOM](Order/BOM.csv) · [Top placement](Order/CPL.csv) · [Panel preview](Preview.png)
+[**Factory upload ZIP**](Order/B-MIX-P5-Gerbers.zip) · [BOM](Order/BOM.csv) · [Top placement](Order/CPL.csv) · [Panel preview](Preview.png) · [Rear probe map](Test-points.svg) · [Rear render](Rear.png)
 
 **Order five copies of the single panel for five mixers. Fit only a P5 Face to a P5 Engine.** P5 changes the stack assignments. Mating it with P4 can ground an output or LED drive. The boards use straight unkeyed connectors, so check pin 1 on all four before applying power.
 
@@ -15,6 +15,15 @@ Use a customer-supplied panel with two different designs and one top-side [JLCPC
 * Fit ordinary straight single-row 1×36, 2.54 mm through-hole connectors. Use **8.5 mm female sockets** at J709/J710 on the Face rear and **2.5 mm male headers** at J711/J712 on the Engine front. Match square posts and receptacles and check insertion length on the actual pair. Fully seated housings give an **11.0 mm nominal PCB gap**. Both rows support the stack without spacers. C712/C715 stand 5.4 mm tall, leaving 5.6 mm nominal opposite. Keep protruding control leads short, aim for 1.5 mm or less, and check clearance over U712, capacitors and rear cable headers.
 * Dry-fit the Alpha T18 singles and dual, DW9 ON-OFF-(ON), mono Thonkiconns and stereo headphone jack using the front panel as a jig. Check seating before tacking. All 59 [plated slots](../../../hardware/README.md) remain lengthened, with 45 at 2.10 × 1.00 mm and 14 at 2.30 × 1.10 mm. The minimum nominal ring is 0.25 mm.
 
+## Probing a stacked module
+
+Stand the mixer upright outside the case and look at the **Engine rear** with J708 at the lower left. Use the [bench map](Test-points.svg) or the [coordinates](Core/Test-points.csv). Read **X from rear left mm** and **Y from top mm** from the finished board edges. The other X column is for KiCad's front view. Route the keyed ribbon toward the left edge, clear of TP5 and TP6. The layout reserves the entire strip from that edge to x = 14.03 mm between y = 68.25 and 95.45 mm. Check the actual plug and ribbon bend before applying power.
+
+* Connect the ground clip to TP4 with power off. TP1–TP3 read +12A, −12A and +5C. TP5 and TP6 read RAW_P and RAW_N on the connector side of Q703 and Q704. The two 0.15 mm raw sense branches carry probe current only.
+* TP7 and TP8 are the left and right buses. TP11–TP22 are VC1L, VC1R through VC6L, VC6R in channel order. Each pad has its number and signal printed horizontally. All 20 lands are 1.50 mm in diameter, including TP6. The closest exposed copper is at least 1.55 mm away, from TP22 to J712, using conservative pad rectangles.
+* Use a stereo breakout at **J703** on the front panel. TP9 is PH_L at the tip, TP10 is PH_R at the ring and the sleeve is ground. Both nets end on Face. Removing the two stubs leaves the headphone paths and all 72 stack contacts intact.
+* The rear pads have copper and a mask opening only. No paste, parts, placement or front duplicates. The exported bottom mask was checked against every pad and tooling opening. The BOM and CPL match 5469cda byte for byte. All 1,296 stencil apertures match. Compared with 5469cda, the factory panel removes 20 mask openings on top and two on the bottom and adds 20 on the Engine bottom.
+
 ## Cost for five mixers in USD
 
 | Build | Economic orders | Charged loads | Assembly fees | Estimated bare boards | Fees + bare boards |
@@ -28,19 +37,22 @@ The [rate table](https://jlcpcb.com/help/article/pcb-assembly-price) gives $8.18
 
 ## Routing and production checks
 
-P5 starts at P4 R3, eb451d7. The [production schematic](B-MIX/B-MIX.kicad_pro) and [14-page PDF](B-MIX/B-MIX.pdf) include the Stack sheet. The original 594 A2.10 symbols and 1,554 pin assignments match after mapping 16 automatic net names to explicit labels. The only added symbols are J709–J712. See the [stack table](Core/Stack.csv), [board allocation](Core/Assembly.csv), [probe map](Test-points.svg) and [validation report](Validation.json).
+P5 starts at P4 R3, eb451d7. The [production schematic](B-MIX/B-MIX.kicad_pro) and [14-page PDF](B-MIX/B-MIX.pdf) include the Stack sheet. The netlist check maps 16 automatic names to explicit labels and checks all 1,532 circuit pins, 20 retained probe pins and 144 stack pins. It verifies the two retired probe nets against J703 and allows the TP6 diameter change. J709–J712 remain the only added symbols. See the [stack table](Core/Stack.csv), [board allocation](Core/Assembly.csv), [probe map](Test-points.svg) and [validation report](Validation.json).
 
 | Board | Layers | Track mm | Vias | GND vias | DRC / opens / parity | Hand parts |
 |---|---:|---:|---:|---:|---:|---:|
 | P4 R3 Face | 2 | 2698.166 | 269 | 160 | 0 / 0 / 0 | 46 |
-| [P5 Face](Face/Face.kicad_pcb) | 4 | 2531.535 | 281 | 171 | 0 / 0 / 0 | 46 |
+| P5 Face at 5469cda | 4 | 2531.535 | 281 | 171 | 0 / 0 / 0 | 46 |
+| [P5 Face](Face/Face.kicad_pcb) | 4 | 2521.141 | 281 | 171 | 0 / 0 / 0 | 46 |
 | P4 R3 Engine | 4 | 5886.112 | 617 | 283 | 0 / 0 / 0 | 10 |
-| [P5 Engine](Engine/Engine.kicad_pcb) | 4 | 6038.647 | 642 | 291 | 0 / 0 / 0 | 10 |
-| [P5 factory panel](Panel/Panel.kicad_pcb) | 4 | 8570.182 | 923 | 462 | 0 / 0 / 0 | 56 |
+| P5 Engine at 5469cda | 4 | 6038.647 | 642 | 291 | 0 / 0 / 0 | 10 |
+| [P5 Engine](Engine/Engine.kicad_pcb) | 4 | 6060.199 | 645 | 291 | 0 / 0 / 0 | 10 |
+| P5 panel at 5469cda | 4 | 8570.182 | 923 | 462 | 0 / 0 / 0 | 56 |
+| [P5 factory panel](Panel/Panel.kicad_pcb) | 4 | 8581.340 | 926 | 462 | 0 / 0 / 0 | 56 |
 
-KiCad 10.0.5 passed ERC and zone-refilled DRC with schematic parity. For each half the check marks the other half off-board in a temporary schematic. For the panel it generates a connectivity-only schematic from the exported design, independently splits the nets by the P4 R3 board allocation and re-exports all 1,698 pin assignments before DRC. This models the electrical separation before the headers mate. A separate transform check compares traces, vias, pad centres, drills, sides and zone outlines with the two standalone boards. Face In1 becomes panel In2 when flipped. Only the rail tooling is board-only.
+KiCad 10.0.5 passed ERC and zone-refilled DRC with schematic parity. For each half the check marks the other half off-board in a temporary schematic. For the panel it generates a connectivity-only schematic from the exported design, independently splits the nets by the P4 R3 board allocation minus TP9 and TP10 and re-exports all 1,696 pin assignments before DRC. This models the electrical separation before the headers mate. A separate transform check compares traces, vias, pad centres, drills, sides and zone outlines with the two standalone boards. Face In1 becomes panel In2 when flipped. Only the rail tooling is board-only.
 
-The 22 probes remain bare on the finished fronts. TP9 and TP10 therefore appear on the panel bottom. The other 20 appear on top. None has paste, a BOM line or a placement. Measured via-hole to SMD land minima are 0.2849 mm on Face and 0.2750 mm on Engine. Every one of the 379 signal vias is within 2.90 mm of a ground via or pin. The order checks cover 1,293 numbered machine pads, 1,296 stencil apertures, all slot centres and sizes, the 22 mask openings and the supplier pad rotations. All 520 codes and rotations agree with the transformed R3 order. Only R110, R310, R510 and R750 moved in the machine file.
+The probe change removes 10.394 mm from Face and adds 21.552 mm to Engine, for a net increase of 11.158 mm on the panel. The three new signal vias serve VC1L, VC3L and VC4L. All 576 fitted parts keep the same footprints, sides, positions, rotations and pad nets as 5469cda. Measured via-hole to SMD land minima are 0.2849 mm on Face and 0.2750 mm on Engine. Every one of the 382 signal vias is within 2.93 mm of a ground via or pin. The order checks cover 1,293 numbered machine pads, 1,296 stencil apertures, all slot centres and sizes, the 20 probe openings and the supplier pad rotations. All 520 codes and rotations agree with the transformed R3 order. Only R110, R310, R510 and R750 moved in the machine file.
 
 ### Independent findings
 
@@ -48,7 +60,7 @@ The 22 probes remain bare on the finished fronts. TP9 and TP10 therefore appear 
 |---|---|
 | MX-1, MX-16 | Agree. The Stack sheet makes all 144 connector pins visible to parity. Both nets and positions match on all 72 contacts. |
 | MX-2 | Agree. Both spacer holes removed on each PCB. No spacer hardware. |
-| MX-3 | R3 already printed 127 references. P5 retains 67 on Face and 60 on Engine, now 1.0 mm tall with 0.15 mm strokes. |
+| MX-3 | P5 prints 65 references on Face and 60 on Engine, 1.0 mm tall with 0.15 mm strokes. The two retired probe numbers appear in the bench guide. |
 | MX-4 | Agree. A21, A23, A26 and A28 now carry ground. C25/C26 carry OK_R/RED_R and C30/C31 carry OK_L/RED_L. The final same-layer check finds no parallel meter/output segments at edge gaps up to 0.45 mm. |
 | MX-5 | Agree. PK_L passes south of the left bus input. Projected rear-to-In2 clearance at the former crossing is 1.45 mm. |
 | MX-6 | Agree. POST4L moved from (15.70, 76.00) to (14.845, 74.99) in panel coordinates. It clears R508 pad 1 by at least 1.02 mm. POST3L steps around it. |
@@ -61,25 +73,32 @@ The 22 probes remain bare on the finished fronts. TP9 and TP10 therefore appear 
 | MX-15 | Already handled by cd4e2b3. The common JLCPCB codes carry forward unchanged. |
 | MX-17 | Agree. A31/A32/A33 now carry OUT_L, GND and OUT_R. OUT_R is beside BUS_L, so include this pair in stereo separation tests. |
 
+### Reference placement
+
+The production audit compared each text bounding box with same-side footprints that have printed references. It found 33 of 127 closer to another part on 5469cda and **0 of 125** here. The envelopes for D702, D704, D705, D706, U502 and FB701 tie at zero distance. The printed strokes clear all pads and body outlines. For the seven priority labels, the minimum advantage over the next named part is 0.159 mm at FB701, measured from the ink envelope to the actual pad and body rectangles. See the per-reference margins in [Validation.json](Validation.json). FB701 uses a slightly condensed 0.60 mm character width to fit beside J708.
+
 ### Audio evidence and first build
 
-The [field results](Core/Coupling.csv) compare the independent review's **29586de** baseline with the saved P5 Engine. These are 20 kHz electrostatic estimates, separate from the routing comparison against **eb451d7**. The solver uses a 0.05 mm mesh, 2 mm margin and relative permittivity 4.4. The gain estimate is 20 log₁₀(2πfRC). A blank dB entry means no qualifying aggressor above the solver's reporting floor. The model omits connector bodies, component parasitics and the assembled stack.
+The [field comparison](Core/Coupling.csv) includes Fable’s P4 baseline at **29586de**, the original P5 at **5469cda** and the saved P5 boards with rear access. The [raw capacitances](Core/Rear-fields.csv) cover 52 Engine and four Face nodes for both P5 versions, keyed by board SHA-256 prefix. The solver uses a 2 mm margin and relative permittivity 4.4. The mesh is 0.05 mm except for the U502D and U602D positive inputs at 0.075 mm, matching the independent study. The gain estimate is 20 log₁₀(2πfRC). The frequency is 20 kHz. A blank pF entry means the solver reported no coupling above 0.00002 pF or the comparison predates that check. The model omits connector bodies, component parasitics and the assembled stack.
 
-| Coupling estimate | Reviewed P4 | P5 |
-|---|---:|---:|
-| Worst other-channel or bus signal into 12 VCA inputs | −104.38 dB | −104.39 dB |
-| Worst coherent supply sum over six I/V nodes per side | −82.41 dB | −82.42 dB |
-| PK_L to U708B positive input | −73.38 dB | −126.51 dB |
-| POST4L to U501C inverting input | −79.03 dB | −101.07 dB |
-| Worst N_R leakage into its own I/V node | −84.82 dB | −94.37 dB |
+| Coupling estimate at 20 kHz | Reviewed P4 | P5 at 5469cda | P5 rear |
+|---|---:|---:|---:|
+| Worst other-channel or bus signal into 12 VCA inputs | −104.38 dB | −104.39 dB | −104.39 dB |
+| Worst coherent supply sum over six I/V nodes per side | −82.41 dB | −82.42 dB | −82.42 dB |
+| PK_L to U708B positive input | −73.38 dB | −126.51 dB | −126.51 dB |
+| POST4L to U501C inverting input | −79.03 dB | −101.07 dB | −101.07 dB |
+| Worst N_R leakage into its own I/V node | −84.82 dB | −94.37 dB | −94.37 dB |
+| BUS_L to U708D positive input | — | −88.02 dB | −87.91 dB |
+| BUS_R to U708B positive input | — | −91.27 dB | −91.27 dB |
+| Worst headphone feed to opposite feed | — | −88.91 dB | −88.91 dB |
 
-The largest remaining same-channel mute path is channel 5 left at −85.7 dB. The individual −12A estimate for the right bus worsens from −88.71 to −87.07 dB. The +5C left-bus sum still dominates. No VCA input or sensitive summing trace changes layer. The longest VCA input is 3.566 mm. Both SSI2164 feedback branches and bypass returns pass the original checks.
+TP7 taps the lower BUS_L via at the bottom of the Engine. This keeps the pad away from the U708D positive input trace. That path increased by 0.11 dB relative to 5469cda. The −12A right-bus sum improved from −87.07 to −88.67 dB. The +12A left-bus sum changed from −91.61 to −91.57 dB. The +5C left-bus sum still dominates. The largest same-channel mute path is channel 5 left at −85.7 dB. The longest VCA input is 3.566 mm. The SSI2164 feedback branches and bypass returns pass the original checks.
 
 Before first power, verify that the two rows are fully seated, the panel aligns and all leads clear the opposite board. Check resistance to ground and power polarity. Use a current-limited supply, check TP1–TP6 and measure U712 temperature under maximum LED and headphone load. Use dummy headphone loads. Measure stereo separation, mute feedthrough including channel 5 left, LED clicks and U710 threshold under normal and clipped inputs. Exercise the ribbon connectors and inspect the unsupported stack for flex. No supplier acceptance, physical fit, audio measurement or listening test has been completed.
 
 ## Reproduce
 
-Run from the mixers directory with KiCad 10 and ngspice on PATH. The engineering changes in tools/p5/Face.json and Engine.json use front-panel millimetres, positive Y down. The board generator consumes the saved P4 R3 carriers and asserts that every removed item exists. The panel geometry follows the turnover approach in 0c8162a. To check the saved boards and regenerate only the factory outputs, run the factory.py line.
+Run from the mixers directory with KiCad 10 and ngspice on PATH. The engineering changes in tools/p5/Face.json, Engine.json and Rear.json use front-panel millimetres, positive Y down. The board generator consumes the saved P4 R3 carriers and asserts that every removed item exists. The panel geometry follows the turnover approach in 0c8162a. To check the saved boards and regenerate only the factory outputs, run the factory.py line.
 
 ```sh
 kp=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
@@ -94,6 +113,7 @@ python3 kicad/Checks/operating_points.py
 checks="$PWD/kicad/Checks"
 (cd "$work" && python3 "$checks/linked.py")
 kicad-cli pcb render --quality high --width 1800 --height 1720 --zoom 1.06 --background opaque -o boards/B-MIX-P5/Preview.png boards/B-MIX-P5/Panel/Panel.kicad_pcb
+kicad-cli pcb render --quality high --width 980 --height 1950 --side bottom --zoom 1.01 --background opaque -o boards/B-MIX-P5/Rear.png boards/B-MIX-P5/Engine/Engine.kicad_pcb
 ```
 
-The optional field study uses the external bmix-independent-review directory, including its original scripts and cached P4 results. Run `python3 tools/p5/coupling.py /path/to/bmix-independent-review "$kp"` with NumPy and SciPy installed. Recalculate after a routing change. KiCad can reorder Gerber operations and vary zone vertices at refill. A clean rebuild matched placement, BOM, drill geometry, mask, paste, silk, outline, trace and pad geometry. Refilled zones agreed within 0.001 mm.
+The optional field study needs git history through 5469cda and the external bmix-independent-review directory with the original scripts, classification netlist and P4 solver results. The historical P4 columns come from 5469cda. The script re-solves both P5 layouts and checks the previous P5 numbers at the published precision. Run `python3 tools/p5/coupling.py /path/to/bmix-independent-review "$kp"` with NumPy and SciPy installed. Recalculate after a routing change. KiCad can reorder Gerber operations and vary zone vertices at refill. Use the board hashes in Validation.json to identify the plotted revision.
