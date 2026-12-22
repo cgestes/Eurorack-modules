@@ -7,6 +7,7 @@ Native KiCad module designs and matched panels.
 - [Blanks de dingue](blanks/README.md): 19 reversible blank panels from 1 to 24 HP, with artwork, build tools, checks and order files.
 - [Panel hardware](hardware/README.md) covers preferred Thonk and Tayda parts and the current NLC bracket fit warning.
 - [Reusable audio blocks](hardware/AUDIO-BLOCKS.md) documents our vetted `SSI2164`/`OPA1679` mixer core, clickless VCA muting, headphone output stage, MOSFET power entry, and differential inter-board links.
+- [Design checklist](DESIGN-CHECKLIST.md): read first. Default decisions and lessons to tick through before routing and again before ordering.
 - [PCB design guidelines](PCB-DESIGN.md): shared requirements for every collection, including polarity protection, bypass placement and fabrication checks.
 
 Keep collection-specific assets and instructions inside their collection directory. Independent designs, including the mixer, belong outside `NLC/`. The PCB design guidelines and local Python environment are shared at the repository root.
