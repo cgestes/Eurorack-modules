@@ -1,5 +1,5 @@
 {
-  "board_sha256": "9639650dc2be40cb344577909fea738cd54e2e180bc4b15298743d6001f1b85e",
+  "board_sha256": "dac079b3ebbf3fd8aa9a2d32d7b60e422419d62a11c7f6ffca294e26a935e17b",
   "copper_layers": 4,
   "outline_mm": [
     0.7,
@@ -76,7 +76,7 @@
   },
   "in1_solid_gnd_plane": {
     "non_gnd_tracks": 0,
-    "gnd_vias_in_filled_copper": 52
+    "gnd_vias_in_filled_copper": 53
   },
   "min_pad_to_edge_mm": 0.72,
   "outside_envelope": [],
@@ -165,6 +165,7 @@
   ],
   "power_length_mm_by_width": {
     "0.3": 13.1,
-    "0.4": 471.93
+    "0.375": 1.5,
+    "0.5": 454.32
   }
 }

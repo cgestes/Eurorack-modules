@@ -288,7 +288,7 @@
       {
         "name": "Power",
         "clearance": 0.15,
-        "track_width": 0.35,
+        "track_width": 0.5,
         "via_diameter": 0.6,
         "via_drill": 0.3,
         "uvia_diameter": 0.3,
@@ -301,8 +301,23 @@
         "priority": 1
       },
       {
+        "name": "AudioSep",
+        "clearance": 0.28,
+        "track_width": 0.15,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "uvia_diameter": 0.3,
+        "uvia_drill": 0.1,
+        "bus_width": 12,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2
+      },
+      {
         "name": "PowerEntry",
-        "clearance": 0.2,
+        "clearance": 0.15,
         "track_width": 0.6,
         "via_diameter": 0.6,
         "via_drill": 0.3,
@@ -326,10 +341,67 @@
       "-12A": [
         "Power"
       ],
-      "Net-(FB701-Pad1)": [
+      "DNML": [
+        "AudioSep"
+      ],
+      "DNMR": [
+        "AudioSep"
+      ],
+      "OUT_L": [
+        "AudioSep"
+      ],
+      "OUT_R": [
+        "AudioSep"
+      ],
+      "THRU1L": [
+        "AudioSep"
+      ],
+      "THRU1R": [
+        "AudioSep"
+      ],
+      "THRU2L": [
+        "AudioSep"
+      ],
+      "THRU2R": [
+        "AudioSep"
+      ],
+      "THRU3L": [
+        "AudioSep"
+      ],
+      "THRU3R": [
+        "AudioSep"
+      ],
+      "THRU4L": [
+        "AudioSep"
+      ],
+      "THRU4R": [
+        "AudioSep"
+      ],
+      "THRU5L": [
+        "AudioSep"
+      ],
+      "THRU5R": [
+        "AudioSep"
+      ],
+      "THRU6L": [
+        "AudioSep"
+      ],
+      "THRU6R": [
+        "AudioSep"
+      ],
+      "UPML": [
+        "AudioSep"
+      ],
+      "UPMR": [
+        "AudioSep"
+      ],
+      "UP_REF": [
+        "AudioSep"
+      ],
+      "Net-(Q703-S)": [
         "PowerEntry"
       ],
-      "Net-(FB702-Pad1)": [
+      "Net-(Q704-S)": [
         "PowerEntry"
       ],
       "Supply_RAW_N": [

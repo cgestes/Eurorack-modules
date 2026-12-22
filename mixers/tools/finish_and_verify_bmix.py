@@ -135,9 +135,10 @@ def import_and_finish(proj_dir, stem, is_main):
     if unlocked_cnt == 0:
         assert p.ImportSpecctraSES(b, str(ses_path)), f"ImportSpecctraSES failed for {stem}"
 
-    # Tighten In1.Cu thermal relief slightly for clean 4-spoke PTH header connections; reset pad overrides
+    # Ensure In1.Cu has tight thermal relief and removes tiny pinched islands
     for i in range(b.GetAreaCount()):
         z = b.GetArea(i)
+        z.SetIslandRemovalMode(p.ISLAND_REMOVAL_MODE_ALWAYS)
         if z.GetLayer() == p.In1_Cu:
             z.SetThermalReliefGap(p.FromMM(0.18))
             z.SetThermalReliefSpokeWidth(p.FromMM(0.20))
@@ -160,25 +161,161 @@ def import_and_finish(proj_dir, stem, is_main):
             t.SetWidth(p.FromMM(0.15))
             widened += 1
 
-    # Shift the post-widening F.Cu jog on Net-(U502C-+) 0.25 mm left so it clears R513 pad 1 by >= 0.15 mm
-    if is_main:
+    # Post-widening surgical clearance & MOSFET-to-ferrite link polish:
+    # 1) Control: straighten 0.058 mm Overload_TRIP jog away from U710.4
+    # 2) Main: straighten 0.038 mm POST5L jog away from C604.1, nudge Net-(U402C-−) 0.04 mm away from U402.8,
+    #    and widen the short Q703/Q704-to-ferrite PowerEntry links to 0.45-0.50 mm.
+    def _nudge_pt(t, ox, oy, nx, ny):
+        for getter, setter in ((t.GetStart, t.SetStart), (t.GetEnd, t.SetEnd)):
+            pt = getter()
+            if abs(p.ToMM(pt.x) - ox) < 0.002 and abs(p.ToMM(pt.y) - oy) < 0.002:
+                setter(p.VECTOR2I(p.FromMM(nx), p.FromMM(ny)))
+
+    if not is_main:
         for t in b.GetTracks():
-            if isinstance(t, p.PCB_TRACK) and t.GetLayer() == p.F_Cu and t.GetNetname() == "Net-(U502C-+)":
-                for getter, setter in ((t.GetStart, t.SetStart), (t.GetEnd, t.SetEnd)):
-                    pt = getter()
-                    x, y = p.ToMM(pt.x), p.ToMM(pt.y)
-                    if abs(x - 95.0016) < 0.002 and abs(y - 123.8585) < 0.002:
-                        setter(p.VECTOR2I(p.FromMM(94.7516), p.FromMM(123.8585)))
-                    elif abs(x - 95.1076) < 0.002 and abs(y - 123.9645) < 0.002:
-                        setter(p.VECTOR2I(p.FromMM(94.8576), p.FromMM(123.9645)))
+            if isinstance(t, p.PCB_TRACK) and t.GetLayer() == p.B_Cu and t.GetNetname() == "Overload_TRIP":
+                _nudge_pt(t, 81.8119, 141.0468, 81.8700, 141.0468)
+                _nudge_pt(t, 81.8119, 141.3000, 81.8700, 141.2419)
+    else:
+        for t in b.GetTracks():
+            if not isinstance(t, p.PCB_TRACK) or t.GetLayer() != p.F_Cu:
+                continue
+            nn = t.GetNetname()
+            if nn == "POST5L":
+                _nudge_pt(t, 80.8903, 125.1368, 80.8524, 125.1368)
+                _nudge_pt(t, 80.8903, 125.2850, 80.8524, 125.2850)
+            elif nn == "Net-(U402C-−)":
+                _nudge_pt(t, 94.3226, 110.3141, 94.2826, 110.3541)
+                _nudge_pt(t, 94.1941, 110.3141, 94.1541, 110.3541)
+                _nudge_pt(t, 94.1714, 110.3368, 94.1541, 110.3541)
+            elif nn == "Net-(Q703-S)":
+                _nudge_pt(t, 95.9840, 132.8035, 95.7840, 132.8035)
+                _nudge_pt(t, 95.9840, 136.4215, 95.7840, 136.4215)
+                t.SetWidth(p.FromMM(0.45))
+            elif nn == "Net-(Q704-S)":
+                t.SetWidth(p.FromMM(0.50))
+        for t in b.GetTracks():
+            if isinstance(t, p.PCB_TRACK) and t.GetNetname() in ("Supply_RAW_P", "Supply_RAW_N"):
+                t.SetWidth(p.FromMM(0.60))
+
+    # Delete any zero-length segments created by collapsing tiny chamfer jogs above
+    for t in list(b.GetTracks()):
+        if not isinstance(t, p.PCB_VIA) and not t.IsLocked() and p.ToMM(t.GetLength()) < 0.005:
+            b.Delete(t)
+            stubs += 1
 
     gnd_net = next(n for n in b.GetNetsByName().values() if n.GetNetname() == "GND")
     add_outer_gnd_zones(b, gnd_net)
 
+    # Fill zones now so we can inspect outer-layer GND polygons and drop safe GND stitching vias
+    filler = p.ZONE_FILLER(b)
+    filler.Fill(b.Zones())
+
+    # Add GND stitching vias into any large outer-layer GND copper polygon (>= 2.0 mm^2) lacking a via/PTH,
+    # strictly respecting >= 0.25 mm hole-to-SMD-pad clearance and >= 0.25 mm clearance to all non-GND copper!
+    smd_pads, pth_pads, non_gnd_segs, all_vias, gnd_anchor_pts = [], [], [], [], []
+    for f in b.GetFootprints():
+        for a in f.Pads():
+            bb = a.GetBoundingBox()
+            rect = (p.ToMM(bb.GetX()) - ORIGIN[0], p.ToMM(bb.GetY()) - ORIGIN[1], p.ToMM(bb.GetRight()) - ORIGIN[0], p.ToMM(bb.GetBottom()) - ORIGIN[1])
+            if a.GetAttribute() == p.PAD_ATTRIB_PTH:
+                pth_pads.append(rect)
+                if a.GetNetname() == "GND":
+                    gnd_anchor_pts.append(a.GetPosition())
+            elif a.GetAttribute() == p.PAD_ATTRIB_NPTH:
+                pth_pads.append(rect)
+            else:
+                smd_pads.append(rect)
+    for t in b.GetTracks():
+        if isinstance(t, p.PCB_VIA):
+            all_vias.append(xy(t.GetPosition()))
+            if t.GetNetname() == "GND":
+                gnd_anchor_pts.append(t.GetPosition())
+        elif t.GetNetname() != "GND":
+            s_pt, e_pt = xy(t.GetStart()), xy(t.GetEnd())
+            non_gnd_segs.append((s_pt[0], s_pt[1], e_pt[0], e_pt[1], p.ToMM(t.GetWidth()) / 2.0))
+
+    def seg_dist(px, py, x1, y1, x2, y2):
+        dx, dy = x2 - x1, y2 - y1
+        l2 = dx * dx + dy * dy
+        if l2 < 1e-9:
+            return math.hypot(px - x1, py - y1)
+        u = max(0.0, min(1.0, ((px - x1) * dx + (py - y1) * dy) / l2))
+        return math.hypot(px - (x1 + u * dx), py - (y1 + u * dy))
+
+    def stitch_via_safe(vx, vy):
+        if not (BOARD_X0 + 0.90 < vx < BOARD_X1 - 0.90 and BOARD_Y0 + 0.90 < vy < BOARD_Y1 - 0.90):
+            return False
+        for bb in smd_pads:
+            dx = max(bb[0] - vx, 0.0, vx - bb[2])
+            dy = max(bb[1] - vy, 0.0, vy - bb[3])
+            if math.hypot(dx, dy) < 0.55:  # 0.30 mm via radius + 0.25 mm margin (hole-to-pad >= 0.40 mm!)
+                return False
+        for bb in pth_pads:
+            dx = max(bb[0] - vx, 0.0, vx - bb[2])
+            dy = max(bb[1] - vy, 0.0, vy - bb[3])
+            if math.hypot(dx, dy) < 0.65:
+                return False
+        for ox, oy in all_vias:
+            if math.hypot(vx - ox, vy - oy) < 0.95:
+                return False
+        for x1, y1, x2, y2, hw in non_gnd_segs:
+            if min(x1, x2) - 0.70 > vx or max(x1, x2) + 0.70 < vx or min(y1, y2) - 0.70 > vy or max(y1, y2) + 0.70 < vy:
+                continue
+            if seg_dist(vx, vy, x1, y1, x2, y2) < 0.30 + hw + 0.30:
+                return False
+        return True
+
+    stitched = 0
+    for z in b.Zones():
+        ly = z.GetLayer()
+        if ly == p.In1_Cu:
+            continue
+        pl = z.GetFilledPolysList(ly)
+        for i in range(pl.OutlineCount()):
+            o = pl.Outline(i)
+            area = abs(o.Area()) / 1e12
+            if area < 2.0:
+                continue
+            if any(o.PointInside(pt) for pt in gnd_anchor_pts):
+                continue
+            bb = o.BBox()
+            x0, y0 = p.ToMM(bb.GetLeft()) - ORIGIN[0], p.ToMM(bb.GetTop()) - ORIGIN[1]
+            x1, y1 = p.ToMM(bb.GetRight()) - ORIGIN[0], p.ToMM(bb.GetBottom()) - ORIGIN[1]
+            placed_one = False
+            cx_b, cy_b = (x0 + x1) / 2.0, (y0 + y1) / 2.0
+            cands = []
+            gx = x0 + 0.5
+            while gx <= x1 - 0.5:
+                gy = y0 + 0.5
+                while gy <= y1 - 0.5:
+                    cands.append((math.hypot(gx - cx_b, gy - cy_b), round(gx, 2), round(gy, 2)))
+                    gy += 0.5
+                gx += 0.5
+            cands.sort()
+            for _, vx, vy in cands:
+                pt_v = pos(vx, vy)
+                if o.PointInside(pt_v) and stitch_via_safe(vx, vy):
+                    via = p.PCB_VIA(b)
+                    via.SetNet(gnd_net)
+                    via.SetPosition(pt_v)
+                    via.SetWidth(p.FromMM(0.60))
+                    via.SetDrill(p.FromMM(0.30))
+                    via.SetViaType(p.VIATYPE_THROUGH)
+                    via.SetLocked(True)
+                    b.Add(via)
+                    all_vias.append((vx, vy))
+                    gnd_anchor_pts.append(pt_v)
+                    stitched += 1
+                    placed_one = True
+                    break
+    if stitched:
+        filler.Fill(b.Zones())
+
     p.SaveBoard(str(pcb_path), b)
     pcb_path.write_text(pcb_path.read_text().replace('(layers "*.Cu")', '(layers "*.Cu" "*.Mask")'))
     write_project_rules(proj_dir, stem, is_main=is_main, saved_sheets=saved_sheets)
-    print(f"{stem}: finished SES ({len(list(b.GetTracks()))} tracks/vias), removed {stubs} zero-length stubs, widened {widened} necks")
+    print(f"{stem}: finished SES ({len(list(b.GetTracks()))} tracks/vias), removed {stubs} zero-length stubs, widened {widened} necks, added {stitched} GND stitching vias")
 
 
 def run_drc_and_cleanup(proj_dir, stem, is_main):

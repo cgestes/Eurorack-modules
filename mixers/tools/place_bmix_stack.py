@@ -53,9 +53,31 @@ DRU_TEXT = """(version 1)
   (constraint physical_hole_clearance (min 0.15mm)))
 """
 
-POWER_ENTRY_NETS = {"Supply_RAW_P", "Supply_RAW_N", "Net-(FB701-Pad1)", "Net-(FB702-Pad1)"}
+POWER_ENTRY_NETS = {"Supply_RAW_P", "Supply_RAW_N", "Net-(Q703-S)", "Net-(Q704-S)"}
 POWER_RAIL_NETS = {"+12A", "-12A", "+5C"}
 POWER_NETS = POWER_ENTRY_NETS | POWER_RAIL_NETS
+AUDIO_SEP_CONTROL = {"OUT_L", "OUT_R"}
+AUDIO_SEP_MAIN = {
+    "OUT_L",
+    "OUT_R",
+    "THRU1L",
+    "THRU1R",
+    "THRU2L",
+    "THRU2R",
+    "THRU3L",
+    "THRU3R",
+    "THRU4L",
+    "THRU4R",
+    "THRU5L",
+    "THRU5R",
+    "THRU6L",
+    "THRU6R",
+    "DNML",
+    "DNMR",
+    "UPML",
+    "UPMR",
+    "UP_REF",
+}
 
 # Bypass maps split by board!
 BYPASS_MAP_CONTROL = [
@@ -240,6 +262,7 @@ def init_board(proj_dir, stem, title, comps, nets):
     z.SetThermalReliefSpokeWidth(p.FromMM(0.25))
     z.SetPadConnection(p.ZONE_CONNECTION_THERMAL)
     z.SetMinThickness(p.FromMM(0.20))
+    z.SetIslandRemovalMode(p.ISLAND_REMOVAL_MODE_ALWAYS)
     poly = z.Outline()
     poly.NewOutline()
     for xx, yy in (
@@ -292,7 +315,7 @@ def write_project_rules(proj_dir, stem, is_main=False, saved_sheets=None):
         {
             "name": "Power",
             "clearance": 0.15,
-            "track_width": 0.35 if is_main else 0.40,
+            "track_width": 0.50,
             "via_diameter": 0.60,
             "via_drill": 0.30,
             "uvia_diameter": 0.30,
@@ -304,13 +327,30 @@ def write_project_rules(proj_dir, stem, is_main=False, saved_sheets=None):
             "pcb_color": "rgba(0, 0, 0, 0.000)",
             "priority": 1,
         },
+        {
+            "name": "AudioSep",
+            "clearance": 0.28 if is_main else 0.35,
+            "track_width": 0.15 if is_main else 0.20,
+            "via_diameter": 0.60,
+            "via_drill": 0.30,
+            "uvia_diameter": 0.30,
+            "uvia_drill": 0.10,
+            "bus_width": 12,
+            "diff_pair_gap": 0.25,
+            "diff_pair_via_gap": 0.25,
+            "diff_pair_width": 0.20,
+            "pcb_color": "rgba(0, 0, 0, 0.000)",
+            "priority": 2,
+        },
     ]
     assignments = {n: ["Power"] for n in sorted(POWER_RAIL_NETS)}
+    for n in sorted(AUDIO_SEP_MAIN if is_main else AUDIO_SEP_CONTROL):
+        assignments[n] = ["AudioSep"]
     if is_main:
         classes.append(
             {
                 "name": "PowerEntry",
-                "clearance": 0.20,
+                "clearance": 0.15,
                 "track_width": 0.60,
                 "via_diameter": 0.60,
                 "via_drill": 0.30,
@@ -331,30 +371,44 @@ def write_project_rules(proj_dir, stem, is_main=False, saved_sheets=None):
     (proj_dir / f"{stem}.kicad_dru").write_text(DRU_TEXT)
 
 
-def export_clean_dsn(b, dsn_path, default_w_um=150, default_clr_um=150, power_nets=None, power_w_um=350, entry_nets=None):
+def export_clean_dsn(
+    b,
+    dsn_path,
+    default_w_um=150,
+    default_clr_um=150,
+    power_nets=None,
+    power_w_um=500,
+    entry_nets=None,
+    audio_sep_nets=None,
+    audio_sep_w_um=150,
+    audio_sep_clr_um=280,
+):
     assert p.ExportSpecctraDSN(b, str(dsn_path))
     txt = dsn_path.read_text()
     txt = txt.replace("(width 200)", f"(width {default_w_um})")
     txt = txt.replace("(width 250)", f"(width {default_w_um})")
     txt = txt.replace("(clearance 50 (type smd_smd))", f"(clearance {default_clr_um} (type smd_smd))")
     txt = txt.replace("(clearance 200)", f"(clearance {default_clr_um})")
-    if power_nets or entry_nets:
+    if power_nets or entry_nets or audio_sep_nets:
         sys.path.insert(0, str(MIXERS.parent / "NLC" / "scripts"))
         from sexp import parse, dump, children, child, Atom
 
         doc = parse(txt.replace('(string_quote ")', ""))
         network = child(doc, "network")
-        all_special = set(power_nets or ()) | set(entry_nets or ())
-        present_p, present_e = [], []
+        all_special = set(power_nets or ()) | set(entry_nets or ()) | set(audio_sep_nets or ())
+        present_p, present_e, present_a = [], [], []
         for c in children(network, "class"):
             for v_item in c:
                 if not isinstance(v_item, list):
-                    s = str(v_item)
-                    if s in (power_nets or ()) and s not in present_p:
-                        present_p.append(s)
-                    if s in (entry_nets or ()) and s not in present_e:
-                        present_e.append(s)
-            c[:] = [v_item for v_item in c if isinstance(v_item, list) or str(v_item) not in all_special]
+                    s_raw = str(v_item)
+                    s = s_raw.strip('"')
+                    if s in (power_nets or ()) and s_raw not in present_p:
+                        present_p.append(s_raw)
+                    if s in (entry_nets or ()) and s_raw not in present_e:
+                        present_e.append(s_raw)
+                    if s in (audio_sep_nets or ()) and s_raw not in present_a:
+                        present_a.append(s_raw)
+            c[:] = [v_item for v_item in c if isinstance(v_item, list) or str(v_item).strip('"') not in all_special]
         template = children(network, "class")[0]
         via_name = child(child(template, "circuit"), "use_via")[1]
         if present_p:
@@ -375,6 +429,16 @@ def export_clean_dsn(b, dsn_path, default_w_um=150, default_clr_um=150, power_ne
                     *[Atom(n) for n in present_e],
                     [Atom("circuit"), [Atom("use_via"), via_name]],
                     [Atom("rule"), [Atom("width"), Atom("600")], [Atom("clearance"), Atom("200")]],
+                ]
+            )
+        if present_a:
+            network.append(
+                [
+                    Atom("class"),
+                    Atom("AudioSep"),
+                    *[Atom(n) for n in present_a],
+                    [Atom("circuit"), [Atom("use_via"), via_name]],
+                    [Atom("rule"), [Atom("width"), Atom(str(audio_sep_w_um))], [Atom("clearance"), Atom(str(audio_sep_clr_um))]],
                 ]
             )
         txt = dump(doc).replace("(parser ", '(parser (string_quote ") ') + "\n"
@@ -507,13 +571,33 @@ def center_place_footprint(f, side, target_cx, target_cy, angle):
     return px, py
 
 
-def place_single_side_smd_engine(b, fps, comps, nets, net_items, occ, placed, placements, smt_side, bypass_map, crit_order, stem):
+def place_single_side_smd_engine(
+    b,
+    fps,
+    comps,
+    nets,
+    net_items,
+    occ,
+    placed,
+    placements,
+    smt_side,
+    bypass_map,
+    crit_order,
+    stem,
+    anchor_targets=None,
+    locked_from_swap=None,
+    sensitive_nets=None,
+    planned_vias_init=None,
+):
     """Place ALL remaining SMD strictly on ONE side (`smt_side`: 'F' or 'B') for single-side JLCPCB PCBA!
 
     Places bypass caps immediately at their IC supply pin (or directly opposite for B.Cu hand-soldered SSI2164),
     then places remaining SMD via critical-first topological BFS + pairwise same-footprint HPWL swap optimizer,
     then adds direct locked bypass routes and safe locked GND return vias.
     """
+    anchor_targets = anchor_targets or {}
+    locked_from_swap = set(locked_from_swap or ())
+    sensitive_nets = set(sensitive_nets or ())
     bounds = (BOARD_X0 + 0.45, BOARD_Y0 + 0.45, BOARD_X1 - 0.45, BOARD_Y1 - 0.45)
 
     def record(ref, side, x, y, angle, margin=0.06):
@@ -629,11 +713,15 @@ def place_single_side_smd_engine(b, fps, comps, nets, net_items, occ, placed, pl
     grid = [(x, y) for x in xs for y in ys]
 
     def target_for(ref):
+        if ref in anchor_targets:
+            return anchor_targets[ref]
         pts = []
         for peer, nm in ref_net_peers[ref]:
             if peer not in placed:
                 continue
             w = 3.0 if peer.startswith("U") else (2.5 if peer.startswith(("H", "J", "SW", "RV", "D")) else 1.5)
+            if nm in sensitive_nets:
+                w *= 10.0
             for pad in fps[peer].Pads():
                 if pad.GetNetname() == nm:
                     px, py = xy(pad.GetPosition())
@@ -714,7 +802,7 @@ def place_single_side_smd_engine(b, fps, comps, nets, net_items, occ, placed, pl
     bypass_set = {cap for _, _, _, cap in bypass_map}
     swappable = collections.defaultdict(list)
     for r in fps:
-        if r in bypass_set or placed[r][2] != smt_side or r.startswith(("U", "H", "J", "SW", "RV")):
+        if r in bypass_set or r in locked_from_swap or placed[r][2] != smt_side or r.startswith(("U", "H", "J", "SW", "RV")):
             continue
         if comps[r]["fp"].startswith("LED_SMD"):
             continue
@@ -726,7 +814,8 @@ def place_single_side_smd_engine(b, fps, comps, nets, net_items, occ, placed, pl
             return 0.0
         xs_n = [q[0] for q in pts]
         ys_n = [q[1] for q in pts]
-        return (max(xs_n) - min(xs_n)) + (max(ys_n) - min(ys_n))
+        mult = 8.0 if net_name in sensitive_nets else 1.0
+        return mult * ((max(xs_n) - min(xs_n)) + (max(ys_n) - min(ys_n)))
 
     ref_sig_nets = {
         r: {nm for nm in comps[r]["pins"].values() if nm not in POWER_NETS and nm != "GND" and not nm.startswith("unconnected-")}
@@ -779,7 +868,7 @@ def place_single_side_smd_engine(b, fps, comps, nets, net_items, occ, placed, pl
             else:
                 all_pth_pads.append(bb)
 
-    planned_vias = []
+    planned_vias = list(planned_vias_init or ())
 
     def via_is_safe(vx, vy):
         if not (BOARD_X0 + 0.7 < vx < BOARD_X1 - 0.7 and BOARD_Y0 + 0.7 < vy < BOARD_Y1 - 0.7):
@@ -984,7 +1073,17 @@ def place_control_board():
     p.SaveBoard(str(pcb_path), b)
     pcb_path.write_text(pcb_path.read_text().replace('(layers "*.Cu")', '(layers "*.Cu" "*.Mask")'))
     write_project_rules(proj_dir, stem, is_main=False, saved_sheets=saved_sheets)
-    export_clean_dsn(b, pcb_path.with_suffix(".dsn"), default_w_um=180, default_clr_um=150, power_nets=POWER_RAIL_NETS, power_w_um=400)
+    export_clean_dsn(
+        b,
+        pcb_path.with_suffix(".dsn"),
+        default_w_um=180,
+        default_clr_um=150,
+        power_nets=POWER_RAIL_NETS,
+        power_w_um=500,
+        audio_sep_nets=AUDIO_SEP_CONTROL,
+        audio_sep_w_um=200,
+        audio_sep_clr_um=350,
+    )
     print(f"{stem}: placed {len(fps)} parts (4-layer, 168 SMT strictly on B.Cu), {lr_c}/{len(byp_ctrl)} bypass routes, {lv_c} GND vias")
     stack_pads = {href: {a.GetNumber(): [round(c, 4) for c in xy(a.GetPosition())] for a in fps[href].Pads()} for href in STACK_POS}
     return placements, byp_ctrl, stack_pads
@@ -1077,15 +1176,112 @@ def place_main_board():
         assert not any(intersects(cb, o) for o in occ["F"]), f"Main F.Cu IC {ref} overlaps obstacle: {cb}"
         record_fixed(ref, "F", px, py, ang, margin=0.06)
 
+    # 4b. Locked thermal GND stitching vias directly outside U712 (L78M05CDT) DPAK tab
+    u712_tab = next(a for a in fps["U712"].Pads() if a.GetNumber() == "2")
+    tx_u, ty_u = xy(u712_tab.GetPosition())
+    u712_thermal_vias = []
+    occ_without_u712 = occ["F"][:-1]
+    for vy in (round(ty_u - 3.60, 2), round(ty_u + 3.60, 2)):
+        for vx in (round(tx_u - 2.40, 2), round(tx_u - 0.80, 2), round(tx_u + 0.80, 2), round(tx_u + 2.40, 2)):
+            if not (BOARD_X0 + 0.85 < vx < BOARD_X1 - 0.85 and BOARD_Y0 + 0.85 < vy < BOARD_Y1 - 0.85):
+                continue
+            vbb = (vx - 0.45, vy - 0.45, vx + 0.45, vy + 0.45)
+            if any(intersects(vbb, o) for o in occ_without_u712):
+                continue
+            add_locked_via(b, net_items["GND"], vx, vy, 0.60, 0.30)
+            # Connect directly to the edge of the DPAK tab with a 0.50 mm F.Cu thermal spoke
+            tab_y = ty_u - 2.60 if vy < ty_u else ty_u + 2.60
+            add_locked_track(b, net_items["GND"], p.F_Cu, vx, vy, vx, tab_y, 0.50)
+            occ["F"].append(expand(vbb, 0.15))
+            u712_thermal_vias.append((vx, vy))
+
     # 5. Place ALL remaining 338 JLCPCB SMT parts STRICTLY on Main F.Cu (single-side PCBA!)
+    # Anchor the power-entry cluster directly beside J708 (43.5, 102.0) & U712 (43.2, 83.5),
+    # and anchor the Main Sum virtual-ground resistors/caps tightly around U708 (17.7, 106.5).
+    main_anchor_targets = {
+        # Power entry & filtering right at J708 + U712
+        "Q703": (38.0, 96.5),
+        "FB701": (37.5, 92.5),
+        "Q704": (38.0, 107.5),
+        "FB702": (37.5, 111.0),
+        "C712": (37.5, 74.0),
+        "C713": (37.5, 89.0),
+        "C714": (37.5, 90.5),
+        "C718": (37.5, 84.5),
+        "C715": (36.5, 114.5),
+        "C716": (34.5, 110.5),
+        "C717": (34.5, 108.0),
+        "C721": (37.5, 87.5),
+        "R776": (42.5, 90.0),
+        # Main Sum left inverting + non-inverting bank tightly around U708 left pins (14.8, 105.2..107.8)
+        "R701": (13.0, 101.0),
+        "R702": (13.0, 102.5),
+        "R703": (13.0, 104.0),
+        "R704": (13.0, 105.5),
+        "R705": (11.0, 101.5),
+        "R706": (11.0, 103.5),
+        "R707": (13.5, 106.5),
+        "C701": (12.0, 106.5),
+        "R708": (12.5, 109.0),
+        "R709": (13.5, 108.0),
+        "R710": (14.5, 110.0),
+        "R711": (11.5, 107.5),
+        "R712": (13.0, 107.5),
+        "C702": (12.0, 110.5),
+        # Main Sum right inverting + non-inverting bank tightly around U708 right pins (20.6, 105.2..107.8)
+        "R715": (22.5, 103.0),
+        "R716": (22.5, 104.5),
+        "R717": (22.5, 106.0),
+        "R718": (22.5, 107.5),
+        "R719": (24.5, 104.0),
+        "R720": (24.5, 106.0),
+        "R721": (22.0, 109.0),
+        "C703": (23.5, 109.0),
+        "R722": (24.0, 102.0),
+        "R723": (22.5, 102.0),
+        "R724": (21.0, 101.5),
+        "R725": (24.5, 108.0),
+        "R726": (23.0, 108.0),
+        "C704": (24.5, 102.5),
+        "R775": (18.5, 101.5),
+    }
+    main_sensitive_nets = {
+        "Net-(U708A-−)",
+        "Net-(U708B-−)",
+        "Net-(U708B-+)",
+        "Net-(U708C-−)",
+        "Net-(U708D-−)",
+        "Net-(U708D-+)",
+        "UP_REF",
+        *[f"Net-(U{i}01B-−)" for i in range(1, 7)],
+        *[f"Net-(U{i}01D-−)" for i in range(1, 7)],
+        *[f"Channel_{i}_VC_{s}" for i in range(1, 7) for s in ("L", "R")],
+        *[f"Net-({u}{ch}-IN)" for u in ("U701", "U704", "U706") for ch in ("A", "B", "C", "D")],
+    }
     crit_main = [
-        ["C701", "C702", "C703", "C704", "R775", *[f"R{n}" for n in range(701, 729)]],  # Main Sum
-        ["C712", "C715", "C713", "C716", "Q703", "Q704", "FB701", "FB702", "C714", "C717", "C718", "C721", "R776"],  # Supply
+        # Tier 0: Power entry right at J708 + Main Sum virtual-ground cluster right at U708
+        ["Q703", "Q704", "FB701", "FB702", "C715", "C712", "C713", "C716", "C714", "C717", "C718", "C721", "R776"],
+        ["C701", "C702", "C703", "C704", "R707", "R721", "R701", "R702", "R703", "R704", "R705", "R706", "R715", "R716", "R717", "R718", "R719", "R720", "R708", "R709", "R710", "R711", "R712", "R722", "R723", "R724", "R725", "R726", "R775", "R713", "R714", "R727", "R728"],
         [f"{p_ch}{ch}{s}" for ch in range(1, 7) for p_ch, s in (("R", "04"), ("R", "05"), ("C", "04"), ("R", "10"), ("R", "11"), ("C", "09"))],  # VCA snubbers
         [f"R{n}" for n in range(763, 775)],  # ROW OUT 100R
     ]
     byp_main, lr_m, lv_m = place_single_side_smd_engine(
-        b, fps, comps, nets, net_items, occ, placed, placements, "F", BYPASS_MAP_MAIN, crit_main, stem
+        b,
+        fps,
+        comps,
+        nets,
+        net_items,
+        occ,
+        placed,
+        placements,
+        "F",
+        BYPASS_MAP_MAIN,
+        crit_main,
+        stem,
+        anchor_targets=main_anchor_targets,
+        locked_from_swap=set(main_anchor_targets),
+        sensitive_nets=main_sensitive_nets,
+        planned_vias_init=u712_thermal_vias,
     )
 
     # Verify strict single-side PCBA on Main: ONLY the 3 Thonk SSI2164 + 5 THT IDC headers on B.Cu!
@@ -1096,6 +1292,20 @@ def place_main_board():
     minus12_pos = place_safe_silk_text(b, "-12V", 43.50, round(j708_bot + 2.2, 2), 1.0, p.B_SilkS, search_radius=3.5)
     place_safe_silk_text(b, "B:MIX MAIN", 17.7, 10.7, 0.85, p.F_SilkS, search_radius=18.0)
     place_safe_silk_text(b, "B:MIX MAIN", 17.7, 10.7, 0.85, p.B_SilkS, search_radius=18.0)
+    # Hand-solder silkscreen labels on Main F.Cu (H1..H4) and Main B.Cu (3x SSI2164 + 5x IDC headers)
+    for href, (x, y) in STACK_POS.items():
+        place_safe_silk_text(b, href, x, y - 2.3, 0.80, p.F_SilkS, search_radius=6.0)
+    for ref, lx, ly in (
+        ("U701", 17.7, 19.6),
+        ("U704", 17.7, 51.6),
+        ("U706", 17.7, 83.6),
+        ("J704", 5.65, 48.0),
+        ("J705", 44.5, 36.8),
+        ("J706", 39.0, 20.5),
+        ("J707", 25.0, 113.0),
+        ("J708", 43.5, 90.0),
+    ):
+        place_safe_silk_text(b, ref, lx, ly, 0.80, p.B_SilkS, search_radius=8.0)
 
     b.BuildListOfNets()
     b.BuildConnectivity()
@@ -1111,10 +1321,13 @@ def place_main_board():
         default_w_um=150,
         default_clr_um=150,
         power_nets=POWER_RAIL_NETS,
-        power_w_um=350,
+        power_w_um=500,
         entry_nets=POWER_ENTRY_NETS,
+        audio_sep_nets=AUDIO_SEP_MAIN,
+        audio_sep_w_um=150,
+        audio_sep_clr_um=280,
     )
-    print(f"{stem}: placed {len(fps)} parts (4-layer, 352 SMT strictly on F.Cu, 3x SSI2164 on B.Cu), {lr_m}/{len(byp_main)} bypass routes, {lv_m} GND vias")
+    print(f"{stem}: placed {len(fps)} parts (4-layer, 352 SMT strictly on F.Cu, 3x SSI2164 on B.Cu), {lr_m}/{len(byp_main)} bypass routes, {lv_m} GND vias, {len(u712_thermal_vias)} U712 thermal vias")
     stack_pads = {href: {a.GetNumber(): [round(c, 4) for c in xy(a.GetPosition())] for a in fps[href].Pads()} for href in STACK_POS}
     return placements, byp_main, minus12_pos, stack_pads
 

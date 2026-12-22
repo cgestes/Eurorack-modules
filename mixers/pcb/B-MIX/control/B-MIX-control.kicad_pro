@@ -288,7 +288,7 @@
       {
         "name": "Power",
         "clearance": 0.15,
-        "track_width": 0.4,
+        "track_width": 0.5,
         "via_diameter": 0.6,
         "via_drill": 0.3,
         "uvia_diameter": 0.3,
@@ -299,6 +299,21 @@
         "diff_pair_width": 0.2,
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 1
+      },
+      {
+        "name": "AudioSep",
+        "clearance": 0.35,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "uvia_diameter": 0.3,
+        "uvia_drill": 0.1,
+        "bus_width": 12,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2
       }
     ],
     "netclass_assignments": {
@@ -310,6 +325,12 @@
       ],
       "-12A": [
         "Power"
+      ],
+      "OUT_L": [
+        "AudioSep"
+      ],
+      "OUT_R": [
+        "AudioSep"
       ]
     },
     "meta": {

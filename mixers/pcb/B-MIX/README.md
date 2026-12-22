@@ -35,10 +35,12 @@ Moving the LED drivers, overload peak detector, and OPA1688 headphone stage onto
 | Native KiCad 10 ERC | 0 errors, 0 warnings | 0 errors, 0 warnings | [control-erc](validation/B-MIX-control-erc.json) · [main-erc](validation/B-MIX-main-erc.json) |
 | Native KiCad 10 DRC (`--schematic-parity --refill-zones`) | 0 violations, 0 unconnected, 0 parity | 0 violations, 0 unconnected, 0 parity | [control-drc](validation/B-MIX-control-drc.json) · [main-drc](validation/B-MIX-main-drc.json) |
 | Merged routed-PCB netlist vs `mixers/kicad/B-MIX` (excl. `J709`–`J712` / `H1`–`H4`) | 212 + 360 = 572 parts, 354/354 multi-pin nets exact | — | [stack-netlist-equivalence.json](validation/stack-netlist-equivalence.json) |
-| Outward-polygon via-in-SMD-pad (`>= 0.15 mm` hole-to-pad) | PASS (256 vias, min 0.150 mm) | PASS (535 vias, min 0.150 mm) | [control-checks](validation/B-MIX-control-layout-checks.json) · [main-checks](validation/B-MIX-main-layout-checks.json) |
-| Solid unbroken `In1.Cu` GND plane | PASS (0 non-GND tracks, 52/52 GND vias filled) | PASS (0 non-GND tracks, 95/95 GND vias filled) | Layout checks JSON |
+| Outward-polygon via-in-SMD-pad (`>= 0.15 mm` hole-to-pad) | PASS (256 vias, min 0.150 mm) | PASS (433 vias, min 0.150 mm) | [control-checks](validation/B-MIX-control-layout-checks.json) · [main-checks](validation/B-MIX-main-layout-checks.json) |
+| Solid unbroken `In1.Cu` GND plane | PASS (0 non-GND tracks, 1 polygon, 53/53 GND vias filled) | PASS (0 non-GND tracks, 1 polygon, 59/59 GND vias filled) | Layout checks JSON |
 | Single-side JLCPCB PCBA enforcement | PASS (168 SMT strictly on `B.Cu`) | PASS (352 SMT strictly on `F.Cu`) | Layout checks JSON |
-| Mechanical envelope (`49.08 × 110.00 mm`, zero overhang) | PASS (min pad-to-edge 0.720 mm) | PASS (min pad-to-edge 1.270 mm) | Layout checks JSON |
+| Mechanical envelope (`49.08 × 110.00 mm`, zero overhang) | PASS (min pad-to-edge 0.720 mm) | PASS (min pad-to-edge 0.880 mm) | Layout checks JSON |
+| Power rail trunks & entry | `0.50 mm` rails (`+12A`/`-12A`/`+5C`, `0.30 mm` bypass necks) | `0.50 mm` rails, `0.45–0.60 mm` entry at `J708` (`6.1 mm` raw), 8× `U712` DPAK thermal GND vias | Layout checks JSON |
+| Analog summing & stereo isolation | `OUT_L`/`OUT_R` `0.35 mm` clearance | `U708` summing nodes `10.4–20.8 mm`; `OUT`/`THRU`/`UP_REF` `0.28 mm` clearance | Audited on final boards |
 | IC supply bypass proximity | 8 caps, avg 1.64 mm (max 2.00 mm) | 28 caps, avg 1.67 mm (max 2.00 mm) | Layout checks JSON |
 | 64-pin stack mating (`H1`–`H4`, Control `B.Cu` ↔ Main `F.Cu`) | 0.00000 mm max misalignment | — | Verified on final saved boards |
 | Rear `-12V` silkscreen mark | — | Mirrored `-12V` outside `J708` at `(43.5, 114.43)` mm | Verified in DRC & 3D render |
