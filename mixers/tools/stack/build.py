@@ -9,7 +9,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from layout import BASE, NAMES, ROOT, fixed
+from layout import ECONOMIC, P4, BASE, NAMES, ROOT, fixed
 
 
 def run(*args, **kwargs):
@@ -32,17 +32,17 @@ def build(work, opts):
         work / "mix.xml",
         BASE / "B-MIX.kicad_sch",
     )
-    economic = os.environ.get("BMIX_ECONOMIC") == "1"
     original = ROOT / "boards" / "B-MIX"
-    if economic:
+    if ECONOMIC:
         if opts.place:
-            raise ValueError("P3 uses the reviewed single-side placement in Core/Assembly.csv")
-        source_dir = ROOT / "boards" / "B-MIX-P3" / "Core"
-        shutil.copytree(
-            original / "Face",
-            dest / "Face",
-            ignore=shutil.ignore_patterns("*.kicad_prl", "*.lck", "*-backups"),
-        )
+            raise ValueError("Economic builds use the reviewed placement in Core/Assembly.csv")
+        source_dir = ROOT / "boards" / ("B-MIX-P4" if P4 else "B-MIX-P3") / "Core"
+        if not P4:
+            shutil.copytree(
+                original / "Face",
+                dest / "Face",
+                ignore=shutil.ignore_patterns("*.kicad_prl", "*.lck", "*-backups"),
+            )
     else:
         source_dir = original
         run(sys.executable, here / "panel.py")
@@ -50,7 +50,7 @@ def build(work, opts):
     if opts.place:
         run(compiler, "-std=c++17", "-O3", here / "place.cpp", "-o", work / "place")
     for i, name in enumerate(NAMES):
-        if economic and name == "Face":
+        if ECONOMIC and not P4 and name == "Face":
             continue
         layers = (2, 4)[i]
         board = dest / name / (name + ".kicad_pcb")
@@ -102,7 +102,7 @@ def build(work, opts):
             work / "route",
         )
         with (work / (name + ".in")).open() as source:
-            seed = 16 if economic else (515, 24)[i]
+            seed = (51, 92)[i] if P4 else 16 if ECONOMIC else (515, 24)[i]
             run(work / "route", work / (name + ".routes"), seed, stdin=source)
         generate("route")
         drc()

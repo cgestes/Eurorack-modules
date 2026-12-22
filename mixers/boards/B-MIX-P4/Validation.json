@@ -1,0 +1,332 @@
+{
+  "Engine": {
+    "Economic": {
+      "joints": 959,
+      "placements": 384,
+      "unique_parts": 34
+    },
+    "audio_checks": {
+      "channel_inverting": {
+        "layer": "F.Cu",
+        "max_mm": 15.7468,
+        "nets": 24,
+        "total_mm": 221.6163,
+        "vias": 0
+      },
+      "compensation": {
+        "layer": "F.Cu",
+        "max_mm": 1.3,
+        "nets": 12,
+        "total_mm": 15.6,
+        "vias": 0
+      },
+      "feedback_inverting_links": {
+        "links": 48,
+        "max_mm": 3.4213
+      },
+      "feedback_output_links": {
+        "links": 48,
+        "max_mm": 1.9142
+      },
+      "ground_returns": {
+        "max_mm": 1.3719,
+        "pads": 47
+      },
+      "meter_output_parallel_mm_at_gap_le_0.45": 0,
+      "mix_inverting": {
+        "layer": "F.Cu",
+        "max_mm": 19.3213,
+        "nets": 2,
+        "total_mm": 36.5681,
+        "vias": 0
+      },
+      "pads_reached_without_220um_stubs": {
+        "+12A": 16,
+        "+5C": 16,
+        "-12A": 14
+      },
+      "sense_output_parallel_mm_at_gap_le_0.45": 1.1314,
+      "vca_inputs": {
+        "layer": "F.Cu",
+        "max_mm": 3.1657,
+        "nets": 12,
+        "total_mm": 36.9941,
+        "vias": 0
+      }
+    },
+    "board_sha256": "1c626bf57dea78331bab593719f9519f7d03404774f09e6be1227bfae6c2ca1e",
+    "breakaway_holes": 30,
+    "carrier_mm": [
+      81.72999999999999,
+      110
+    ],
+    "clearances": {
+      "1206-1206": {
+        "gap_mm": 0.75,
+        "pair": [
+          "C102",
+          "C107"
+        ],
+        "target_mm": 0.35
+      },
+      "1206-chip": {
+        "gap_mm": 0.62073,
+        "pair": [
+          "C708",
+          "R637"
+        ],
+        "target_mm": 0.25
+      },
+      "1206-large": {
+        "gap_mm": 0.605,
+        "pair": [
+          "C715",
+          "R747"
+        ],
+        "target_mm": 0.5
+      },
+      "1206-so": {
+        "gap_mm": 0.625,
+        "pair": [
+          "R728",
+          "U709"
+        ],
+        "target_mm": 0.4
+      },
+      "1206-sot": {
+        "gap_mm": 0.575,
+        "pair": [
+          "D703",
+          "R728"
+        ],
+        "target_mm": 0.2
+      },
+      "chip-chip": {
+        "gap_mm": 0.39,
+        "pair": [
+          "R608",
+          "R722"
+        ],
+        "target_mm": 0.18
+      },
+      "chip-large": {
+        "gap_mm": 0.575,
+        "pair": [
+          "C721",
+          "U712"
+        ],
+        "target_mm": 0.5
+      },
+      "chip-so": {
+        "gap_mm": 0.505,
+        "pair": [
+          "R138",
+          "U102"
+        ],
+        "target_mm": 0.4
+      },
+      "chip-sot": {
+        "gap_mm": 0.765,
+        "pair": [
+          "C504",
+          "D501"
+        ],
+        "target_mm": 0.2
+      },
+      "large-large": {
+        "gap_mm": 3.85,
+        "pair": [
+          "C712",
+          "U712"
+        ],
+        "target_mm": 0.5
+      },
+      "large-so": {
+        "gap_mm": 4.05,
+        "pair": [
+          "C715",
+          "U709"
+        ],
+        "target_mm": 0.5
+      },
+      "large-sot": {
+        "gap_mm": 0.55,
+        "pair": [
+          "C712",
+          "D401"
+        ],
+        "target_mm": 0.5
+      },
+      "so-so": {
+        "gap_mm": 1.65,
+        "pair": [
+          "U202",
+          "U302"
+        ],
+        "target_mm": 0.5
+      },
+      "so-sot": {
+        "gap_mm": 0.525,
+        "pair": [
+          "D501",
+          "U502"
+        ],
+        "target_mm": 0.4
+      },
+      "sot-sot": {
+        "gap_mm": 0.625,
+        "pair": [
+          "D101",
+          "D201"
+        ],
+        "target_mm": 0.4
+      }
+    },
+    "confirmed_paste_apertures": 962,
+    "confirmed_smt_pad_flashes": 959,
+    "core_footprints_and_copper_match": true,
+    "drc_violations": 0,
+    "fiducials_per_side": 3,
+    "finished_mm": [
+      49.73,
+      110
+    ],
+    "kicad": "10.0.5",
+    "manual": 10,
+    "order_files_sha256": {
+      "Economic/BOM.csv": "21fa4855d02c30af3fb016832168bcae1976595e454525b1653015fd98723d33",
+      "Economic/CPL.csv": "151203081a6ae441050a55014e7e7d37c989fc229e53bcbbabc6c625e5f1b617",
+      "Engine-P4-Gerbers.zip": "8c01bed8dec78e079c160f7e9fd5c0a431eb3a9ceafbd55a537ae9557dc950af"
+    },
+    "parent_sha256": "616e082f69252d6d2c15ebf780923e968eddcf9902743d0e90ed8dc4e1403c94",
+    "placements": {
+      "Top": 384
+    },
+    "schematic_components": 392,
+    "schematic_parity_issues": 0,
+    "tooling_holes": 3,
+    "tracks_vias_sha256": "51e03e1d5226248accb83f2b6186589ccaf095732094c761b3f39edf26acb37e",
+    "unconnected": 0,
+    "via_check": {
+      "comparison_tolerance_mm": 0,
+      "minimum_required_hole_to_pad_mm": 0.15,
+      "offenders": [],
+      "pad_polygon_error_mode": "ERROR_OUTSIDE",
+      "pad_polygon_max_error_mm": 0.001,
+      "smd_pads": 1013,
+      "tightest_hole_to_smd_pad_mm": 0.28,
+      "vias": 480,
+      "vias_in_smd_pads": 0
+    }
+  },
+  "Face": {
+    "Economic": {
+      "joints": 334,
+      "placements": 136,
+      "unique_parts": 15
+    },
+    "audio_checks": {
+      "ground_returns": {
+        "max_mm": 0.8616,
+        "pads": 4
+      },
+      "meter_output_parallel_mm_at_gap_le_0.45": 0,
+      "pads_reached_without_220um_stubs": {
+        "+5C": 32
+      },
+      "sense_output_parallel_mm_at_gap_le_0.45": 0
+    },
+    "board_sha256": "70634525e734059c41ca9a74c54b8d59e58c90cc71f06c9cc86446198cfe11ae",
+    "breakaway_holes": 30,
+    "carrier_mm": [
+      81.72999999999999,
+      110
+    ],
+    "clearances": {
+      "chip-chip": {
+        "gap_mm": 0.44,
+        "pair": [
+          "D704",
+          "D706"
+        ],
+        "target_mm": 0.18
+      },
+      "chip-so": {
+        "gap_mm": 0.805,
+        "pair": [
+          "R421",
+          "U705"
+        ],
+        "target_mm": 0.4
+      },
+      "chip-sot": {
+        "gap_mm": 0.78,
+        "pair": [
+          "Q401",
+          "R419"
+        ],
+        "target_mm": 0.2
+      },
+      "so-so": {
+        "gap_mm": 11.25,
+        "pair": [
+          "U702",
+          "U703"
+        ],
+        "target_mm": 0.5
+      },
+      "so-sot": {
+        "gap_mm": 2.285,
+        "pair": [
+          "Q301",
+          "U702"
+        ],
+        "target_mm": 0.4
+      },
+      "sot-sot": {
+        "gap_mm": 0.925,
+        "pair": [
+          "D104",
+          "D204"
+        ],
+        "target_mm": 0.4
+      }
+    },
+    "confirmed_paste_apertures": 334,
+    "confirmed_smt_pad_flashes": 334,
+    "core_footprints_and_copper_match": true,
+    "drc_violations": 0,
+    "fiducials_per_side": 3,
+    "finished_mm": [
+      49.73,
+      110
+    ],
+    "kicad": "10.0.5",
+    "manual": 46,
+    "order_files_sha256": {
+      "Economic/BOM.csv": "30a8d8f53246bbcb919948750fdd5a3349a5d9bbe622376b2147050d75d6a634",
+      "Economic/CPL.csv": "4503e7861ea063907bd0f79d4f6a8b088066f6d2495b7e01270b413051879e17",
+      "Face-P4-Gerbers.zip": "52c1787e6943b91105fdf28e9cbb7c3e1976635a830095ab2aa2401d6436caa6"
+    },
+    "parent_sha256": "81c6af4753a35d0ec0a66fa0d93d772386e464e90ca8d965f8296040de82c23c",
+    "placements": {
+      "Bottom": 136
+    },
+    "schematic_components": 180,
+    "schematic_parity_issues": 0,
+    "tooling_holes": 3,
+    "tracks_vias_sha256": "0e33285bdc32802bc793fdd4b4b1aff94e76a89c2e98947819d1b15596c8e38b",
+    "unconnected": 0,
+    "via_check": {
+      "comparison_tolerance_mm": 0,
+      "minimum_required_hole_to_pad_mm": 0.15,
+      "offenders": [],
+      "pad_polygon_error_mode": "ERROR_OUTSIDE",
+      "pad_polygon_max_error_mm": 0.001,
+      "smd_pads": 372,
+      "tightest_hole_to_smd_pad_mm": 0.295,
+      "vias": 134,
+      "vias_in_smd_pads": 0
+    }
+  }
+}

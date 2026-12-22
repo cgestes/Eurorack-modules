@@ -35,7 +35,7 @@ def compare(xml):
             for side in ("Face", "Engine")
         }
     assert len(stack) == 144
-    for folder in ("B-MIX", "B-MIX-P2", "B-MIX-P3"):
+    for folder in ("B-MIX", "B-MIX-P2", "B-MIX-P3", "B-MIX-P4"):
         seen = {}
         pads = {}
         for name in ("Face", "Engine"):

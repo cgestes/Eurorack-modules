@@ -1,5 +1,6 @@
-"""Rebuild P3 from the common schematic, reviewed placement and unchanged P1 Face."""
+"""Rebuild one Economic pair from the shared schematic and reviewed placement."""
 
+import argparse
 import os
 import shutil
 import subprocess
@@ -9,12 +10,15 @@ from pathlib import Path
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--revision", choices=["P3", "P4"], default="P3")
+    rev = parser.parse_args().revision
     here = Path(__file__).resolve().parent
-    target = here.parents[1] / "boards" / "B-MIX-P3"
+    target = here.parents[1] / "boards" / f"B-MIX-{rev}"
     tables = target / "Core"
     with tempfile.TemporaryDirectory() as td:
         core = Path(td) / "Core"
-        env = dict(os.environ, BMIX_ECONOMIC="1", BMIX_OUTPUT=str(core))
+        env = dict(os.environ, BMIX_ECONOMIC="P4" if rev == "P4" else "1", BMIX_OUTPUT=str(core))
 
         def run(*args):
             subprocess.run([str(s) for s in args], check=True, env=env)

@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / "kicad" / "B-MIX"
 OUT = Path(os.environ.get("BMIX_OUTPUT", ROOT / "boards" / "B-MIX"))
 NAMES = ("Face", "Engine")
+P4 = os.environ.get("BMIX_ECONOMIC") == "P4"
+ECONOMIC = P4 or os.environ.get("BMIX_ECONOMIC") == "1"
 EDGE = (0.20, 9.25, 49.93, 119.25)
 POS = (100.0, 40.0)
 RAILS = ("GND", "+5C", "+12A", "-12A")
@@ -185,8 +187,11 @@ def fixed():
         C704=(20.4, 106.35, 0, 0),
         R722=(20.4, 104.7, 0, 0),
     )
-    if os.environ.get("BMIX_ECONOMIC") == "1":
+    if ECONOMIC:
         economic_engine(pos)
+        if P4:
+            for channel in range(1, 7):
+                audio_channel(pos, channel)
     return pos
 
 
@@ -253,6 +258,40 @@ def economic_engine(pos):
         R747=(35.65, 105.75, 90, 0),
         R750=(42.8, 111.5, 270, 0),
     )
+
+
+def audio_channel(pos, channel):
+    """P4 mirrored pairs about each SSI2164. Coordinates below are for the upper half."""
+    upper = channel % 2 == 1
+    centre = 26 + 32 * ((channel - 1) // 2)
+
+    def put(key, x, y, angle):
+        ref = key[0] + str(channel) + key[1:]
+        yy = centre + (y - 26 if upper else 26 - y)
+        pos[ref] = (x, round(yy, 3), (angle if upper else -angle) % 360, 0)
+
+    put("U01", 19.25, 16.05, 180 if upper else 0)
+    put("C19" if upper else "C20", 24, 16.65 if upper else 16.75, -90)
+    put("C20" if upper else "C19", 14.45, 15.55, 90)
+    put("C21", 24.2, 14.55 if upper else 14.5, 90)
+    # Feedback components flank the two ends of the OPA1679 pad array.
+    for left, x, angle in [(True, 16.9, 0), (False, 21.6, 180)]:
+        right_signal = upper == left
+        put("C08" if right_signal else "C05", x, 12.65, angle)
+        # R608 clears the output amplifier network below the last pair.
+        rx = 22.35 if channel == 6 and not left else x
+        put("R08" if right_signal else "R06", rx, 11.50, angle)
+        put("C10" if right_signal else "C03", x, 19.43, angle)
+        put("R12" if right_signal else "R02", x, 20.54, angle)
+    put("R09", 14.45 if upper else 24, 13.25 if upper else 12.25, -90)
+    put("R03", 24 if upper else 14.45, 18.65 if upper else 17.9, 90)
+    # Keep both the 20k input feed and 220R/1.2nF stability network at each VCA.
+    put("R10" if upper else "R04", 19.22, 21.64, 180)
+    put("R11" if upper else "R05", 17.12, 21.64, 180)
+    put("C09" if upper else "C04", 14.8, 21.64, 180)
+    put("R04" if upper else "R10", 24.05, 20.47, 180)
+    put("R05" if upper else "R11", 24.05, 21.64, 0)
+    put("C04" if upper else "C09", 26.4, 21.64, 0)
 
 
 def bypass():

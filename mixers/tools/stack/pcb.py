@@ -11,7 +11,8 @@ from pathlib import Path
 
 import pcbnew as p
 
-from layout import BASE, EDGE, NAMES, OUT, POS, RAILS, RAW, ROOT, bypass, fixed, read
+from audio import feedback, role
+from layout import ECONOMIC, P4, BASE, EDGE, NAMES, OUT, POS, RAILS, RAW, ROOT, bypass, fixed, read
 
 sys.path.insert(0, str(ROOT.parent / "NLC" / "scripts"))
 import via_rules
@@ -79,7 +80,7 @@ b.SetCopperLayerCount(layers)
 b.SetFileName(str(stem) + ".kicad_pcb")
 title = p.TITLE_BLOCK()
 title.SetTitle("B:MIX   /   " + name)
-title.SetRevision("A2.9   P1")
+title.SetRevision("A2.9   P4" if P4 else "A2.9   P1")
 b.SetTitleBlock(title)
 net = {}
 for n in nets:
@@ -280,15 +281,34 @@ if phase == "fixed":
 if i:
     # On the two-sided Engine, leave room for R737 behind C733.
     cap = "C733"
-    vx, vy = (233, 1108) if os.environ.get("BMIX_ECONOMIC") == "1" else (234, 1114)
+    vx, vy = (233, 1108) if ECONOMIC else (234, 1114)
 else:
     cap, vx, vy = "C731", 284, 888
 ground_id = nets.index("GND") + 1
-assert pins[cap]["2"] == "GND"
+returns = [(cap, vx, vy)]
+if i and P4:
+    # Reserve local returns in the narrow gap between the OPA1679 and TLV9064.
+    for j in range(3):
+        returns.extend(
+            [
+                (f"C{2 * j + 1}19", 248, 171 + 320 * j),
+                (f"C{2 * j + 2}20", 248, 348 + 320 * j),
+                (f"C{2 * j + 2}21", 249, 384 + 320 * j),
+            ]
+        )
+assert all(pins[c]["2"] == "GND" for c, _, _ in returns)
 # Router exchange uses a 100 um grid. Physical obstacles retain sub-grid extents.
 if phase == "exchange":
     with open(data.with_suffix(".in"), "w") as stream:
         print(500, file=stream)
+        if P4:
+            for idx, n in enumerate(nets, 1):
+                if role(n):
+                    print("audio", idx, role(n), file=stream)
+            if i:
+                for ic, cap, resistor in feedback():
+                    print("feedback", ic, cap, file=stream)
+                    print("feedback", resistor, cap, file=stream)
         for r, f in fp.items():
             for j, a in enumerate(f.Pads()):
                 if a.GetAttribute() == p.PAD_ATTRIB_SMD and not (
@@ -326,28 +346,55 @@ if phase == "exchange":
             if u in refs:
                 assert pins[c]["1"] == pins[u][k]
                 print("pair", u + "." + k, c + ".1", file=stream)
-        print(
-            "pad",
-            cap + ".return",
-            ground_id,
-            -1,
-            vx,
-            vy,
-            2.5,
-            2.5,
-            1,
-            0,
-            int(layers == 4),
-            1,
-            file=stream,
-        )
+        for cap, vx, vy in returns:
+            print(
+                "pad",
+                cap + ".return",
+                ground_id,
+                -1,
+                vx,
+                vy,
+                2.5,
+                2.5,
+                1,
+                0,
+                int(layers == 4),
+                1,
+                file=stream,
+            )
     data.with_suffix(".nets").write_text("\n".join(nets) + "\n")
     sys.exit(0)
 assert phase == "route"
 routes = data.with_suffix(".routes").read_text().splitlines()
-routes.append(f"{ground_id} -1 {vx} {vy} 0 0 0")
-for row in routes:
-    n, z, x1, y1, x2, y2, w = map(int, row.split())
+routes.extend(f"{ground_id} -1 {vx} {vy} 0 0 0" for _, vx, vy in returns)
+
+
+def unique_copper(rows):
+    """Split collinear overlaps at endpoints. Keep the widest track on each shared span."""
+    # Router coordinates are integer tenths of a millimetre. Canonicalizing
+    # both directions also catches branches routed back to an existing via.
+    from collections import defaultdict
+
+    lines = defaultdict(list)
+    for n, z, x, y, u, v, w in rows:
+        if z < 0:
+            yield n, z, x, y, u, v, w
+            continue
+        a, b = sorted(((x, y), (u, v)))
+        dx = int(b[0] != a[0])
+        dy = (b[1] > a[1]) - (b[1] < a[1])
+        assert (u - x) * dy == (v - y) * dx
+        lines[n, z, dx, dy, x * dy - y * dx].append((a, b, w))
+    for (n, z, *_), spans in lines.items():
+        points = sorted({q for a, b, _ in spans for q in (a, b)})
+        for start, end in zip(points, points[1:]):
+            widths = [w for a, b, w in spans if a <= start and end <= b]
+            if widths:
+                yield n, z, *start, *end, max(widths)
+
+
+records = (tuple(map(int, row.split())) for row in routes)
+for n, z, x1, y1, x2, y2, w in unique_copper(records) if P4 else records:
     if z < 0:
         t = p.PCB_VIA(b)
         t.SetPosition(pos(x1 / 10, y1 / 10))

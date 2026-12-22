@@ -41,9 +41,15 @@ struct Pad {
   string ref;
   int id, n, z, w, plane, priority;
 };
+// P4 tags are read only when the exchange file requests the tighter routing policy.
+bool audio = false;
+enum Role { Ordinary, Sensitive, Output, Meter };
+map<int, Role> roles;
+int halo[4][N * L];
 map<string, Pad> pads;
 map<int, vector<Pad>> nets;
 map<string, string> pairs;
+map<string, string> feedback;
 double rad[] = {.75, 1.1, 2.5};
 int dirs[] = {1, W, -1, -W, W + 1, W - 1, -W + 1, -W - 1};
 struct Step {
@@ -56,6 +62,8 @@ struct Tree {
   vector<int> vias;
   vector<pair<int, int>> points;
   int fails = 0, priority = 1;
+  Role role = Ordinary;
+  string separateBranch;
 };
 vector<Tree> trees;
 vector<int> dilation[4][4];
@@ -83,6 +91,19 @@ void init() {
 
   string token, r;
   while (cin >> token >> r) {
+    if (token == "audio") {
+      audio = true;
+      string kind;
+      cin >> kind;
+      roles[stoi(r)] = kind == "sense" ? Sensitive : kind == "meter" ? Meter : Output;
+      continue;
+    }
+    if (token == "feedback") {
+      string cap;
+      cin >> cap;
+      feedback[r] = cap;
+      continue;
+    }
     if (token == "pair") {
       string s;
       cin >> s;
@@ -119,6 +140,9 @@ void init() {
       int w = list[0].w;
       Tree tree{n, w, {}};
       tree.priority = list[0].priority;
+      tree.role = roles[n];
+      if (tree.role == Sensitive)
+        tree.priority = max(tree.priority, 4);
       // Start at the connector or rail source. Grow the tree in Prim order.
       auto a = find_if(list.begin(), list.end(), [](auto p) {
         return p.ref == "FB701.2" || p.ref == "FB702.2" || p.ref == "U712.3" ||
@@ -136,7 +160,7 @@ void init() {
           assert(it != list.end());
           tree.ends.push_back(*it);
           list.erase(it);
-          if (p.ref[0] == 'U')
+          if (p.ref[0] == 'U' && !(audio && p.ref == "U712.3"))
             iter_swap(tree.ends.end() - 2, tree.ends.end() - 1);
         }
         if (list.empty())
@@ -154,11 +178,26 @@ void init() {
           }
         swap(list[0], list[k]);
       }
+      if (audio && L == 3 && w == 2) {
+        // Keep headphone and Face loads on their own branches from the
+        // filtered supplies. Preserve the order of local capacitor/IC pairs.
+        auto branch = stable_partition(tree.ends.begin(), tree.ends.end(), [](const Pad &p) {
+          return p.ref != "C734.1" && p.ref != "C735.1" && p.ref.substr(0, 5) != "U709." &&
+                 p.ref.substr(0, 4) != "J711" && p.ref.substr(0, 4) != "J712";
+        });
+        if (branch != tree.ends.end()) {
+          assert(tree.ends.front().z == 0);
+          tree.separateBranch = branch->ref;
+        }
+      }
       trees.push_back(tree);
     }
 }
 void stamp(const Tree &t, int d) {
   for (auto [id, w] : t.points) {
+    if (t.role != Ordinary)
+      for (int u : dilation[3][3])
+        halo[t.role][id + u] += d;
     for (int i = 0; i < 3; i++)
       for (int u : dilation[w][i])
         grid[id + u].demand[i] += d;
@@ -242,16 +281,24 @@ bool search(Tree &t, const vector<int> &src, Pad target, bool direct) {
         continue;
       if (polish && a.demand[width])
         continue;
-      if (!direct)
+      if (!direct) {
+        if ((t.role == Output && (halo[Meter][q] || halo[Sensitive][q])) ||
+            ((t.role == Sensitive || t.role == Meter) && halo[Output][q]))
+          cost += 20;
+        else if (t.role == Output && halo[Output][q])
+          cost += 4;
+        else if (t.role == Ordinary && halo[Sensitive][q])
+          cost += 3;
         cost += ((polish ? 0 : a.hist) +
                  (a.demand[width] > 0 ? penalty + min(25, a.demand[width]) : 0)) /
                 t.priority;
+      }
       if (cost < a.cost)
         push(q, cost, id, i);
     }
     int site = xy(id);
     auto &v = vg[site];
-    if (target.plane || v.blocked || v.own || direct || from == 8)
+    if (target.plane || v.blocked || v.own || direct || from == 8 || t.role == Sensitive)
       continue;
     if (polish && v.demand)
       continue;
@@ -314,10 +361,25 @@ void solve(Tree &t) {
       }
       continue;
     }
+    if (p.ref == t.separateBranch)
+      src = {t.ends.front().id};
     if (src.size()) {
       size_t start = t.points.size();
       bool pair = pairs.count(p.ref) && pairs[p.ref] == last;
-      if (pair) {
+      if (feedback.count(p.ref)) {
+        // Close each half of a feedback loop at its capacitor. Fix the output
+        // links first. Negotiate the inverting links on that same layer.
+        auto cap = pads.at(feedback.at(p.ref));
+        assert(cap.ref == t.ends.front().ref && cap.n == p.n);
+        if (!search(t, {cap.id + cap.z * N}, p, t.role != Sensitive)) {
+          if (polish) {
+            t.fails = 1;
+            break;
+          }
+          cerr << "cannot close feedback at " << p.ref << endl;
+          exit(6);
+        }
+      } else if (pair) {
         auto pad = pads[last];
         vector<int> from{pad.id + pad.z * N};
         int old = t.w;
@@ -331,6 +393,12 @@ void solve(Tree &t) {
           exit(3);
         }
         t.w = old;
+        // The narrow link is a leaf. Neither its points nor its far-end
+        // pad may become a starting point for the next full-width branch.
+        if (audio) {
+          last = p.ref;
+          continue;
+        }
       } else if (!search(t, src, p, false)) {
         cerr << "cannot reach " << p.ref << " on net " << t.net << " width " << t.w << endl;
         if (polish) {

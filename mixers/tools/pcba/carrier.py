@@ -6,8 +6,8 @@ import shutil
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[2]
-SINGLE = os.environ.get("BMIX_ECONOMIC") == "1"
-REV = "P3" if SINGLE else "P2"
+REV = {"1": "P3", "P4": "P4"}.get(os.environ.get("BMIX_ECONOMIC"), "P2")
+SINGLE = REV != "P2"
 SOURCE = Path(os.environ["BMIX_OUTPUT"]) if SINGLE else BASE / "boards" / "B-MIX"
 OUT = BASE / "boards" / ("B-MIX-" + REV)
 X, Y = 100.2, 49.25
@@ -113,7 +113,9 @@ def build(name):
         )
     file = dest / (name + ".kicad_pcb")
     s = (SOURCE / name / file.name).read_text()
-    s = s.replace('(rev "A2.9   P1")', f'(rev "A2.9   {REV}   PCBA")')
+    core_rev = "P4" if REV == "P4" else "P1"
+    assert f'(rev "A2.9   {core_rev}")' in s
+    s = s.replace(f'(rev "A2.9   {core_rev}")', f'(rev "A2.9   {REV}   PCBA")')
     assert "(aux_axis_origin" not in s
     s = s.replace("(setup\n", f"(setup\n\t\t(aux_axis_origin {pt(-M, H)})\n", 1)
     # The four straight sides are the only board lines on the unframed board.

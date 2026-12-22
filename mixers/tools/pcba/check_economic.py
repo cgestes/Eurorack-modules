@@ -1,4 +1,4 @@
-"""Cross-check the saved P3 factory packages and assembly lists without KiCad."""
+"""Cross-check the saved Economic factory packages and assembly lists without KiCad."""
 
 import csv
 import hashlib
@@ -21,7 +21,13 @@ def check(folder):
     reports = json.loads((folder / "Validation.json").read_text())
     original = json.loads((BOARDS / "B-MIX/Validation.json").read_text())
     assert core["schematic_netlist_sha256"] == original["schematic_netlist_sha256"]
-    assert core["boards"]["Face"]["board_sha256"] == original["boards"]["Face"]["board_sha256"]
+    revision = folder.name.split("-")[-1]
+    if revision == "P3":
+        assert core["boards"]["Face"]["board_sha256"] == original["boards"]["Face"]["board_sha256"]
+    else:
+        assert revision == "P4"
+        for name in ("Face", "Engine"):
+            assert core["boards"][name]["audio_checks"] == reports[name]["audio_checks"]
     assert (folder / "Core/Stack.csv").read_bytes() == (BOARDS / "B-MIX/Stack.csv").read_bytes()
     assert core["erc_violations"] == 0 and core["matching_stack_contacts"] == 72
     catalog = {r["JLCPCB Part #"]: r for r in rows(folder / "Catalog.csv")}
@@ -46,7 +52,7 @@ def check(folder):
         assert report["via_check"]["vias_in_smd_pads"] == 0
         assert report["via_check"]["tightest_hole_to_smd_pad_mm"] >= 0.15
         order = folder / "Orders" / name
-        archive = order / f"{name}-P3-Gerbers.zip"
+        archive = order / f"{name}-{revision}-Gerbers.zip"
         bom, cpl = (order / "Economic" / f for f in ("BOM.csv", "CPL.csv"))
         for path in (archive, bom, cpl):
             digest = report["order_files_sha256"][str(path.relative_to(order))]
@@ -75,4 +81,6 @@ def check(folder):
 
 
 if __name__ == "__main__":
-    check(BOARDS / "B-MIX-P3")
+    for revision in ("P3", "P4"):
+        print(revision)
+        check(BOARDS / f"B-MIX-{revision}")

@@ -2,7 +2,6 @@
 
 import csv
 import hashlib
-import heapq
 import json
 import math
 import subprocess
@@ -14,7 +13,8 @@ from pathlib import Path
 import pcbnew as p
 import parity
 
-from layout import BASE, EDGE, NAMES, OUT, POS, RAILS, RAW, ROOT, bypass, fixed, read
+from audio import check_audio, route_length
+from layout import P4, BASE, EDGE, NAMES, OUT, POS, RAILS, RAW, ROOT, bypass, fixed, read
 
 sys.path.insert(0, str(ROOT.parent / "NLC" / "scripts"))
 import via_rules
@@ -47,30 +47,6 @@ def table(file, rows):
 
 def run(*args):
     subprocess.run(["kicad-cli", *map(str, args)], check=True)
-
-
-def route_length(path, src, dst):
-    # The bypass fanouts are routed directly on the package side. Use only
-    # their 220 um tracks and snap each endpoint inside its pad by <= 71 um.
-    todo = [(0, t) for t in path if length(t, xy(src)) <= 0.071]
-    heapq.heapify(todo)
-    seen = set()
-    while todo:
-        d, node = heapq.heappop(todo)
-        if node in seen:
-            continue
-        if length(node, xy(dst)) <= 0.071:
-            return round(d, 4)
-        seen.add(node)
-        for q in path[node]:
-            heapq.heappush(todo, (d + length(node, q), q))
-    raise AssertionError(
-        (
-            "Missing direct bypass",
-            src.GetParentFootprint().GetReference(),
-            dst.GetParentFootprint().GetReference(),
-        )
-    )
 
 
 def main(work):
@@ -241,7 +217,9 @@ def main(work):
             if n in RAILS[1:] + RAW:
                 assert w in (220000, 500000)
                 rails[n][str(w // 1000) + "um_mm"] += length(a, c)
-                if w == 220000:
+                # P4 keeps only the wider conductor where a trunk and
+                # a local bypass coincide on the way into a pad.
+                if P4 or w == 220000:
                     paths[n, l][a].add(c)
                     paths[n, l][c].add(a)
         for (u, pin), c in bypass().items():
@@ -254,6 +232,8 @@ def main(work):
             side = p.B_Cu if src.IsOnLayer(p.B_Cu) else p.F_Cu
             assert n == cap.GetNetname() and cap.IsOnLayer(side) and g.GetNetname() == "GND"
             d = route_length(paths[n, side], src, cap)
+            if P4:
+                assert d <= 2.35, (name, u, c, d)
             ret = min(length(t, xy(g)) for t in ground)
             bypasses.append([name, u, pin, n, c, d, b.GetLayerName(side), round(ret, 4)])
         if i:
@@ -282,6 +262,8 @@ def main(work):
             },
             "main_inverting_nodes_mm": {n: round(v, 3) for n, v in summing.items()},
         }
+        if P4:
+            summary["boards"][name]["audio_checks"] = check_audio(file)
     assert seen == set(parts)
     for a, b in [("J709", "J711"), ("J710", "J712")]:
         for k in range(1, 37):

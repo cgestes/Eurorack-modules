@@ -9,7 +9,7 @@ import sys
 from collections import Counter
 
 import pcbnew as p
-from carrier import BASE, FIDS, HOLES, OUT, SINGLE, SOURCE, WIDTH, H, M, W, X, Y, bites
+from carrier import REV, BASE, FIDS, HOLES, OUT, SINGLE, SOURCE, WIDTH, H, M, W, X, Y, bites
 from pricing import PARTS
 
 sys.path.insert(0, str(BASE.parent / "NLC" / "scripts"))
@@ -270,4 +270,9 @@ def verify(name, pos, drc):
         "placements": dict(Counter(s["side"] for s in parts if s["auto"])),
         "manual": sum(not s["auto"] for s in parts),
     }
+    if REV == "P4":
+        from audio import check_audio
+
+        report["audio_checks"] = check_audio(file)
+        assert report["audio_checks"] == core["audio_checks"]
     return parts, report
