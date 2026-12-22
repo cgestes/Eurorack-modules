@@ -4,6 +4,7 @@ Coordinates are panel millimetres seen from the front, as in Panel-map.csv. Both
 so a stack pin has the same position on the control board and on the main board.
 """
 import csv
+import hashlib
 import re
 from pathlib import Path
 
@@ -31,6 +32,34 @@ SHARED_CONTROL = ('J701 J702 J703 RV701 J709 J711 D702 D704 D705 D706 Q701 Q702 
                   'R751 R752 R753 R754 R755 R756 R757 R758 R759 R760 R761 R762').split()
 
 
+def schematic_digest():
+    """One hash over every sheet. The board report carries it, so that a later change to the schematic is noticed."""
+    h = hashlib.sha256()
+    for file in sorted(PROJECT.glob('*.kicad_sch')):
+        h.update(file.name.encode() + b'\0' + file.read_bytes())
+    return h.hexdigest()
+
+
+def board_schematic(folder, board):
+    """Turn a copy of the project into the schematic of one board: parts of the other board are marked as not on the board.
+
+    KiCad compares a board with the schematic of the same name, so its own parity check can then run on each board."""
+    name, away = 'B-MIX-' + board, 0
+    for file in sorted(folder.glob('*.kicad_sch')):
+        lines = file.read_text(encoding='utf-8').split('\n')
+        for i, line in enumerate(lines):
+            refs = set(re.findall(r'\(reference "([A-Z]+\d+)"\)', line)) if line.startswith('(symbol (lib_id ') else ()
+            sides = {board_of(r) for r in refs}
+            assert len(sides) < 2, (refs, 'one symbol, two boards')
+            if refs and sides != {board}:
+                assert line.count('(on_board yes)') == 1, refs
+                lines[i] = line.replace('(on_board yes)', '(on_board no)')
+                away += len(refs)
+        file.write_text('\n'.join(lines).replace('(project "B-MIX"', f'(project "{name}"'), encoding='utf-8')
+    (folder / 'B-MIX.kicad_sch').rename(folder / (name + '.kicad_sch'))
+    return away
+
+
 def split(ref):
     kind, copy, number = re.match(r'([A-Z]+)(\d)(\d\d)$', ref).groups()
     return kind, int(copy), number
@@ -46,7 +75,7 @@ def board_of(ref):
 # The assembly machine works on one side of each board: the side that faces the other board.
 # Everything else is soldered by hand: panel parts, headers, the LEDs, and these chips on the rear of the main board.
 MACHINE = {'control': 'B', 'main': 'F'}
-HAND_REAR = ('U701', 'U704', 'U706', 'U102', 'U202', 'U302', 'U402', 'U502', 'U602')
+HAND_REAR = ('U701', 'U704', 'U706')
 
 # Each 100 nF, the chip it serves and its supply pin.
 SUPPLY = {'OPA1679': {'+12A': '4', '-12A': '11'}, 'SSI2164': {'+12A': '16', '-12A': '9'},
@@ -65,6 +94,10 @@ CLOSE = [([('FB701', '2'), ('C712', '1'), ('C713', '1'), ('C714', '1')], 1.5),
          ([('U712', '1'), ('C719', '1')], 5), ([('U712', '1'), ('C718', '1')], 3),
          ([('U712', '3'), ('C720', '1')], 5), ([('U712', '3'), ('C721', '1')], 3),
          ([('U712', '3'), ('R776', '1')], 1), ([('C714', '1'), ('U712', '1')], .5)]
+
+
+# The router's random start. Others were tried: this one gave the least crosstalk.
+ROUTER_SEED = {'control': 1, 'main': 6}
 
 
 def stack_y(pin):
@@ -106,16 +139,18 @@ def fixed():
 # The audio chips stand on the left, so +12 V lies under them. FEED is the longest copper from a chip pin to its plane.
 STRIPES = {'+12A': (0.6, 16.8), '-12A': (16.8, 24.0), '+5C': (24.0, 49.88)}
 FEED = 25.0
+BYPASS_REACH, BYPASS_GROUND = 2.2, 2.0     # mm, bypass capacitor to the chip's supply pin and to its own ground via
+BYPASS_RUN = 3.0                           # mm of track between them
 
 # M2.5 screws through both boards, with an 11 mm spacer between them. No part and no track within SPACER_KEEP of the centre.
 SPACERS = ((29.0, 25.9), (29.0, 89.9))
 SPACER, SPACER_KEEP = 'MountingHole:MountingHole_2.7mm_M2.5', 2.9
 
 # Silkscreen, x and y in panel millimetres.
-TITLE = {'control': (30.0, 10.5), 'main': (9.0, 116.6)}
+TITLE = {'control': (30.0, 10.5), 'main': (29.0, 116.6)}
 MARKS = {'control': [],
-         'main': [(43.8, 49.8, 'ROW OUT', 1.0), (43.8, 52.2, '-12V  PIN 1', 1.0), (43.8, 76.0, 'POWER', 1.0),
-                  (6.0, 26.9, 'MAIN UP', 1.0), (6.0, 29.2, 'CV IN', 1.0), (6.0, 97.0, 'MAIN DOWN', 1.0)]}
+         'main': [(43.8, 49.2, 'ROW OUT', 1.0), (43.8, 52.7, '-12V  PIN 1', 1.0), (43.8, 76.0, 'POWER', 1.0),
+                  (6.0, 26.4, 'MAIN UP', 1.0), (6.0, 29.7, 'CV IN', 1.0), (6.0, 97.0, 'MAIN DOWN', 1.0)]}
 # Kept free of parts on the rear, so that these labels stay readable.
 RESERVED = {'control': [], 'main': [(38.8, 48.7, 48.8, 53.3), (39.8, 75.0, 47.8, 77.0), (1.0, 25.9, 11.0, 30.2), (1.0, 96.0, 11.0, 98.0)]}
 

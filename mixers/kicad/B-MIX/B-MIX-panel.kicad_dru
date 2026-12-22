@@ -3,3 +3,7 @@
 (rule "no_via_in_smd_pad"
   (condition "A.Type == 'Via' && B.Type == 'Pad' && B.Pad_Type == 'SMD'")
   (constraint physical_hole_clearance (min 0.15mm)))
+
+(rule "Silkscreen to pad"
+  (condition "A.Type == 'Pad' || B.Type == 'Pad'")
+  (constraint silk_clearance (min 0.099mm)))

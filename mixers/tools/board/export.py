@@ -13,7 +13,8 @@ import design as d
 from make import CHECKS, CLI, KPY, drc, sh
 
 OUT = d.PROJECT / 'pcba'
-LAYERS = 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts'
+# No paste layer for the underside: what sits there is soldered by hand.
+LAYERS = 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts'
 
 
 def main():
@@ -21,8 +22,10 @@ def main():
     for b in d.BOARDS:
         if hashlib.sha256((d.PROJECT / f'B-MIX-{b}.kicad_pcb').read_bytes()).hexdigest() != report[b]['sha256']:
             raise SystemExit(f'B-MIX-{b} has changed since it was checked. Run make.py --check first.')
+    if d.schematic_digest() != report['schematic_sha256']:
+        raise SystemExit('The schematic has changed since the boards were checked. Run make.py --check first.')
     text = (CHECKS / 'B-MIX-boards.drc.txt').read_text()
-    if len(re.findall(r': 0 violations, 0 unconnected', text)) != 2:
+    if len(re.findall(r': 0 violations, 0 unconnected items, 0 schematic parity', text)) != 2:
         raise SystemExit('The boards did not pass DRC.')
     print(sh(KPY, HERE / 'pcba.py', 'panel', d.PROJECT).stdout.strip())
     board = d.PROJECT / 'B-MIX-panel.kicad_pcb'

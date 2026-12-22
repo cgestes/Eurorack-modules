@@ -1,11 +1,13 @@
 // Simulated annealing for place.py. Reads a problem on stdin, writes "part x y angle side" lines.
 // A cell is one part, or the same part in every copy of a repeated channel. Copies move together.
 #include <algorithm>
+#include <array>
 #include <chrono>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <iostream>
+#include <map>
 #include <random>
 #include <string>
 #include <vector>
@@ -38,6 +40,12 @@ static void span(const double *r, int *b) { b[0] = clamp((int)((r[0] + 4) / 4), 
 static void file(int i, bool in) { Part &p = P[i]; int b[4]; span(p.r, b);
   for (int y = b[1]; y <= b[3]; y++) for (int x = b[0]; x <= b[2]; x++) { auto &v = bin[p.side][y * GX + x];
     if (in) v.push_back(i); else { auto k = find(v.begin(), v.end(), i); *k = v.back(); v.pop_back(); } } }
+// Density: parts may fill each 5 mm square of a side up to FILL of the room that the fixed parts leave. More costs CROWD per mm2.
+static const int DX5 = 11, DY5 = 24; static double used[2][DX5 * DY5], room[2][DX5 * DY5], FILL = .7, CROWD = 0, crowd = 0;
+static void cover5(const double *r, double (*f)[DX5 * DY5], int side, double sign, bool count) {
+  int x0 = clamp((int)(r[0] / 5), 0, DX5 - 1), x1 = clamp((int)(r[2] / 5), 0, DX5 - 1), y0 = clamp((int)(r[1] / 5), 0, DY5 - 1), y1 = clamp((int)(r[3] / 5), 0, DY5 - 1);
+  for (int y = y0; y <= y1; y++) for (int x = x0; x <= x1; x++) { double w = min(r[2], x * 5. + 5) - max(r[0], x * 5.), h = min(r[3], y * 5. + 5) - max(r[1], y * 5.); if (w <= 0 || h <= 0) continue;
+    double &u = f[side][y * DX5 + x], c = FILL * room[side][y * DX5 + x]; if (count) crowd -= max(0., u - c); u += sign * w * h; if (count) crowd += max(0., u - c); } }
 static inline double lap(const double *a, const double *b) {
   double w = min(a[2], b[2]) - max(a[0], b[0]); if (w <= 0) return 0;
   double h = min(a[3], b[3]) - max(a[1], b[1]); if (h <= 0) return 0;
@@ -63,7 +71,8 @@ static double netCost(const Net &n) {
   double a = 1e9, b = 1e9, c = -1e9, d = -1e9;
   for (auto &q : n.pins) { auto &z = P[q.first].pos[q.second]; a = min(a, z.first); c = max(c, z.first); b = min(b, z.second); d = max(d, z.second); }
   double e = 0; for (auto &w : W) if (a < w.first - .6 && c > w.first + .6) e += w.second;
-  return n.w * (c - a + d - b) + e;
+  double len = c - a + d - b; if (n.w > 15) e += 12 * max(0., len - 2.6);      // a bypass capacitor belongs beside its pin
+  return n.w * len + e;
 }
 static double own(int i) {
   const Part &p = P[i]; double s = p.side ? backCost * (p.box[2] - p.box[0]) * (p.box[3] - p.box[1]) : 0;
@@ -85,28 +94,53 @@ int main(int argc, char **argv) {
   C.resize(nc); for (int i = 0; i < np; i++) if (!P[i].fixedp) C[P[i].cell].parts.push_back(i);
   stamp.assign(np + no, 0); for (int i = 0; i < np; i++) if (!P[i].fixedp) file(i, true);
   for (int i = 0; i < no; i++) { int b[4]; span(O[i].r, b); for (int k = 0; k < 2; k++) if (O[i].sides >> k & 1) for (int y = b[1]; y <= b[3]; y++) for (int x = b[0]; x <= b[2]; x++) still[k][y * GX + x].push_back(i); }
+  CROWD = 6; FILL = .62;
+  for (int k = 0; k < 2; k++) for (int y = 0; y < DY5; y++) for (int x = 0; x < DX5; x++) room[k][y * DX5 + x] = max(0., min(R, x * 5. + 5) - max(L, x * 5.)) * max(0., min(B, y * 5. + 5) - max(T, y * 5.));
+  for (auto &o : O) for (int k = 0; k < 2; k++) if (o.sides >> k & 1) cover5(o.r, room, k, -1, false);
+  for (int k = 0; k < 2; k++) for (double &v : room[k]) v = max(0., v);
+  for (int i = 0; i < np; i++) if (!P[i].fixedp) cover5(P[i].r, used, P[i].side, 1, true);
   auto U = [&] { return uniform_real_distribution<double>(0, 1)(g); };
   vector<int> live; for (int i = 0; i < nc; i++) if (C[i].parts.size()) live.push_back(i);
   vector<int> big; for (int c : live) { Part &p = P[C[c].parts[0]]; if ((p.box[2] - p.box[0]) * (p.box[3] - p.box[1]) > 20) { big.push_back(c); for (int i : C[c].parts) P[i].big = true; } }
   bool warm = argc > 3;
-  auto setCell = [&](int c, double x, double y, int a, int side) { for (int i : C[c].parts) { Part &p = P[i]; file(i, false); p.x = x; p.y = y + p.dy; p.a = a; p.side = side; refresh(p); file(i, true); } };
+  // A block is a chip with the small parts that are wired to it. Blocks can move or trade places as a whole.
+  vector<int> hub(np, -1); vector<vector<int>> block(np); vector<int> chips;
+  for (int i = 0; i < np; i++) if (!P[i].fixedp && P[i].name[0] == 'U') { hub[i] = i; chips.push_back(i); }
+  for (int round = 0; round < 4; round++) { vector<int> next = hub; for (int i = 0; i < np; i++) if (!P[i].fixedp && hub[i] < 0) { map<int, double> pull;
+      for (int n : P[i].nets) if (N[n].pins.size() < 12) for (auto &q : N[n].pins) if (hub[q.first] >= 0) pull[hub[q.first]] += N[n].w / N[n].pins.size();
+      double top = 0; for (auto &k : pull) if (k.second > top) { top = k.second; next[i] = k.first; } } hub = next; }
+  for (int i = 0; i < np; i++) if (hub[i] >= 0) block[hub[i]].push_back(P[i].cell);
+  auto setCell = [&](int c, double x, double y, int a, int side) { for (int i : C[c].parts) { Part &p = P[i]; file(i, false); if (CROWD) cover5(p.r, used, p.side, -1, true); p.x = x; p.y = y + p.dy; p.a = a; p.side = side; refresh(p); file(i, true); if (CROWD) cover5(p.r, used, p.side, 1, true); } };
   auto snap = [](double v) { return round(v * 10) / 10; };
   if (!warm) for (int c : live) { double span = P[C[c].parts.back()].dy; setCell(c, snap(L + 3 + U() * (R - L - 6)), snap(T + 3 + U() * max(1., B - T - 6 - span)), g() & 3, backs ? g() & 1 : (int)P[C[c].parts[0]].side); }
   for (auto &n : N) n.cost = netCost(n);
   vector<char> skip(np, 0); vector<int> touched; vector<char> mark(nn, 0);
-  double lambda = 1, temp = 1;
+  double lambda = 1, temp = 1; long blocks = 0;
   auto part = [&](const vector<int> &cells) {   // overlap and own cost of all parts in these cells, pairs between them counted once
     double s = 0; vector<int> all; for (int c : cells) for (int i : C[c].parts) all.push_back(i);
     for (int i : all) skip[i] = 1;
     double o = 0; for (int i : all) { o += overlapPart(i, skip); s += own(i) + behind(i); }
     for (size_t a = 0; a < all.size(); a++) for (size_t b = a + 1; b < all.size(); b++) if (P[all[a]].side == P[all[b]].side) o += lap(P[all[a]].r, P[all[b]].r) * (P[all[a]].big && P[all[b]].big ? firm : 1);
     for (int i : all) skip[i] = 0;
-    return s + lambda * o; };
+    return s + lambda * o + CROWD * crowd; };
   auto clock0 = chrono::steady_clock::now(); long it = 0; double f = 0;
-  double T0 = warm ? 1.5 : 25, T1 = .02, L0 = warm ? 60 : 1.5, L1 = 500;
+  double T0 = warm ? 6 : 25, T1 = .02, L0 = warm ? 15 : 1.5, L1 = 500;
   while (true) {
     if (it++ % 256 == 0) { f = chrono::duration<double>(chrono::steady_clock::now() - clock0).count() / seconds; if (f >= 1) break;
       temp = T0 * pow(T1 / T0, f); lambda = L0 * pow(L1 / L0, min(1., f * 1.1)); firm = max(1., 25 / lambda); }
+    if (it % 40 == 0 && chips.size() > 1) {
+      int u = chips[g() % chips.size()], v = -1; vector<int> cells; vector<array<double, 3>> old; double reach = 2 + U() * 9, dx, dy, ex = 0, ey = 0;
+      auto near = [&](int c) { for (int k : block[c]) { Part &q = P[C[k].parts[0]]; if (hypot(q.x - P[c].x, q.y - P[c].y) < reach && q.side == P[c].side) cells.push_back(k); } };
+      near(u); size_t split = cells.size();
+      if (U() < .3) { v = chips[g() % chips.size()]; if (v == u || P[v].side != P[u].side) continue; near(v); dx = P[v].x - P[u].x; dy = P[v].y - P[u].y; ex = -dx; ey = -dy; }
+      else { double range = max(.3, 40 * pow(1 - f, 2)) * (warm ? .2 : 1); dx = snap((U() * 2 - 1) * range); dy = snap((U() * 2 - 1) * range); }
+      touched.clear(); for (int c : cells) for (int i : C[c].parts) for (int n : P[i].nets) if (!mark[n]) { mark[n] = 1; touched.push_back(n); }
+      double before = part(cells); for (int n : touched) before += N[n].cost;
+      for (size_t k = 0; k < cells.size(); k++) { Part &q = P[C[cells[k]].parts[0]]; old.push_back({q.x, q.y - q.dy, 0}); setCell(cells[k], snap(q.x + (k < split ? dx : ex)), snap(q.y - q.dy + (k < split ? dy : ey)), q.a, q.side); }
+      double after = part(cells); vector<double> fresh(touched.size()); for (size_t i = 0; i < touched.size(); i++) after += fresh[i] = netCost(N[touched[i]]);
+      if (after <= before || U() < exp((before - after) / (temp * 2))) { for (size_t i = 0; i < touched.size(); i++) N[touched[i]].cost = fresh[i]; blocks++; }
+      else for (size_t k = 0; k < cells.size(); k++) { Part &q = P[C[cells[k]].parts[0]]; setCell(cells[k], old[k][0], old[k][1], q.a, q.side); }
+      for (int n : touched) mark[n] = 0; continue; }
     vector<int> cells{(it & 7) == 0 && big.size() ? big[g() % big.size()] : live[g() % live.size()]}; Part &p = P[C[cells[0]].parts[0]];
     double ox = p.x, oy = p.y - p.dy; int oa = p.a, os = p.side; double x = ox, y = oy; int a = oa, side = os; int d = -1; double dx = 0, dy = 0; int da = 0, ds = 0;
     double m = U(), range = max(.15, 45 * pow(1 - f, 2.2)) * (warm ? .15 : 1);
@@ -126,7 +160,7 @@ int main(int argc, char **argv) {
   }
   firm = 1; double wire = 0, over = 0, extra = 0; for (auto &n : N) wire += netCost(n);
   for (int i = 0; i < np; i++) if (!P[i].fixedp) { double o = overlapPart(i, skip); if (o > 1e-6) fprintf(stderr, "overlap %s %.3f\n", P[i].name.c_str(), o); over += o; extra += own(i) + behind(i) / 2; }
-  fprintf(stderr, "score %.1f wire %.1f overlap %.4f other %.1f moves %ld\n", wire + extra + 1000 * over, wire, over, extra, it);
+  fprintf(stderr, "score %.1f wire %.1f overlap %.4f other %.1f moves %ld blocks %ld crowd %.1f\n", wire + extra + 1000 * over, wire, over, extra, it, blocks, crowd);
   printf("%.3f %.4f\n", wire + extra + 1000 * over, over);
   for (auto &p : P) if (!p.fixedp) printf("%s %.4f %.4f %d %d\n", p.name.c_str(), p.x, p.y, p.a * 90, p.side);
 }

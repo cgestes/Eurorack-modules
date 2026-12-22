@@ -20,9 +20,17 @@ def weight(name, pins, value):
     if re.search(r'-−\)$', name) and {'OPA1679', 'SSI2164'} <= kinds:      # the VCA's output current, which picks up hum and crosstalk
         return 12
     if re.search(r'-[−+]\)$', name) and any(value[r] in ('OPA1679', 'SSI2164', 'TLV9064') for r, _ in pins):
+        if name.endswith('-−)') and 'OPA1679' in kinds:
+            return 5 if name in d.BUS_NODES else 9                              # 68k feedback: the most sensitive nodes on the board
         return 3
     if re.search(r'Net-\(U7\d\d[A-D]-IN\)', name):
+        return 4
+    if re.search(r'Net-\((RV701[AB]-W|U709[AB]-−)\)', name):              # headphones: the 10k wipers and the driven outputs
+        return 8
+    if name.startswith('/Headphones/PH_'):
         return 3
+    if name in d.POWER_NETS:
+        return 4
     return 1.6 if name.startswith(('Net-', '/')) else 1
 
 

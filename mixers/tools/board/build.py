@@ -14,7 +14,8 @@ sys.path[:0] = [str(HERE), str(HERE.parents[2] / 'NLC/scripts'), str(HERE.parent
 import design as d
 import values
 import via_rules
-from netlist import load
+from check import run
+from netlist import datasheets, load
 
 SHARED = Path('/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints')
 def mm(v):
@@ -38,7 +39,7 @@ def project(board):
                 priority=2147483647, tuning_profile='', via_diameter=d.VIA, via_drill=d.DRILL, wire_width=6)
     rules = dict(max_error=.005, min_clearance=d.CLEARANCE, min_connection=0.0, min_copper_edge_clearance=.3, min_groove_width=0.0,
                  min_hole_clearance=.25, min_hole_to_hole=.25, min_microvia_diameter=.2, min_microvia_drill=.1, min_resolved_spokes=1,
-                 min_silk_clearance=0.0, min_text_height=.8, min_text_thickness=.1, min_through_hole_diameter=d.DRILL,
+                 min_silk_clearance=0.0, min_text_height=1.0, min_text_thickness=.15, min_through_hole_diameter=d.DRILL,
                  min_track_width=d.TRACK, min_via_annular_width=.1, min_via_diameter=d.VIA, solder_mask_to_copper_clearance=0.0,
                  use_height_for_length_calcs=True)
     return dict(meta=dict(filename=slug(board) + '.kicad_pro', version=3), board=dict(design_settings=dict(rules=rules)),
@@ -52,6 +53,8 @@ def save(b, board, folder):
     p.SaveBoard(str(file), b)
     file.with_suffix('.kicad_pro').write_text(json.dumps(project(board), indent=2) + '\n')
     via_rules.write_rule(folder, slug(board))
+    with open(file.with_suffix('.kicad_dru'), 'a') as f:      # as close as KiCad's own 0402 footprint. Two lines of silkscreen may touch
+        f.write('\n(rule "Silkscreen to pad"\n  (condition "A.Type == \'Pad\' || B.Type == \'Pad\'")\n  (constraint silk_clearance (min 0.099mm)))\n')
     return file
 
 
@@ -82,10 +85,38 @@ def text(b, x, y, s, layer, size=1.0, angle=0, just=None):
     t.SetPosition(at(x, y))
     t.SetLayer(layer)
     t.SetTextSize(p.VECTOR2I(mm(size), mm(size)))
-    t.SetTextThickness(mm(max(.12, size * .15)))
+    t.SetTextThickness(mm(size * .15))
     t.SetTextAngleDegrees(angle)
     t.SetMirrored(layer == p.B_SilkS)
     b.Add(t)
+
+
+def tab_vias(b):
+    """Ground vias all round the tab of the regulator, to carry its heat to the inner ground plane."""
+    f = b.FindFootprintByReference('U712')
+    if not f:
+        return []
+    pads = [q for g in b.GetFootprints() for q in g.Pads() if q.IsOnCopperLayer()]
+    tab = max((q for q in f.Pads()), key=lambda q: q.GetBoundingBox().GetWidth() * q.GetBoundingBox().GetHeight())
+    box, away = tab.GetBoundingBox(), d.DRILL / 2 + .25
+    u, v, U, V = box.GetLeft() / 1e6 - away, box.GetTop() / 1e6 - away, box.GetRight() / 1e6 + away, box.GetBottom() / 1e6 + away
+    n, m = int(U - u), int(V - v)
+    ring = [(u + (U - u) * i / n, y) for i in range(n + 1) for y in (v, V)] + [(x, v + (V - v) * i / m) for i in range(1, m) for x in (u, U)]
+    x0, y0, x1, y1 = d.OUTLINE
+    out = []
+    for x, y in ring:
+        x, y = round(x - d.OFFSET[0], 1), round(y - d.OFFSET[1], 1)
+        inside = x0 + .7 < x < x1 - .7 and y0 + .7 < y < y1 - .7
+        if inside and all(gap(q, x, y) >= (d.DRILL / 2 + .2 if q.GetNetname() == 'GND' else d.VIA / 2 + .4) for q in pads):
+            out.append((x, y))
+    return sorted(set(out))
+
+
+def gap(pad, x, y):
+    """From a point to the nearest copper of a pad, in mm. Not less than the real distance by more than the corner rounding."""
+    box = pad.GetBoundingBox()
+    c = at(x, y)
+    return math.hypot(max(box.GetLeft() - c.x, 0, c.x - box.GetRight()), max(box.GetTop() - c.y, 0, c.y - box.GetBottom())) / 1e6
 
 
 def router_input(b, board):
@@ -118,12 +149,18 @@ def router_input(b, board):
                 net = names.setdefault(q.GetNetname(), len(names))
                 members.setdefault(q.GetNetname(), []).append((f.GetReference(), q.GetNumber(), len(pads), through))
             pads.append((net, mask, int(through), c.x / 1e6 - d.OFFSET[0], c.y / 1e6 - d.OFFSET[1], hx, hy, r))
+    if board == 'main':                                  # already there when the router starts, so it keeps clear of them
+        pads += [(names['GND'], 3, 1, x_, y_, d.VIA / 2, d.VIA / 2, d.VIA / 2) for x_, y_ in tab_vias(b)]
     widths = [d.TRACK, d.GROUND_TRACK, d.POWER_TRACK]
     # 2: op-amp and VCA inputs that sum currents, 1: audio, 0: supplies and slow control voltages
     def tone(name):
-        if name in d.POWER_NETS or name == 'GND' or re.match(r'(/.*/)?(KNOB|MUTE|PEAK|CV|LVL|VC_|V_|LIVE|MONO|OK_|TRIP)', name):
+        if name in d.POWER_NETS or name == 'GND' or re.match(r'(/.*/)?(KNOB|CV|LVL|VC_|V_|LIVE|MONO|OK_|TRIP)', name):
             return 0
         return 2 if name.endswith(('-−)', '-IN)')) and any(value[r] in ('OPA1679', 'SSI2164') for r, *_ in members[name]) else 1
+    def priority(name):                                  # how much a net insists on a short, straight path
+        if tone(name) == 2:                              # the inputs of the first stage see 68k, so they pick up most
+            return 15 if re.match(r'Net-\(U[1-6]01[AC]-−', name) else 9
+        return 3 if name.endswith(('-−)', '-IN)')) else 2 if name in d.RAILS else 1
     out = [' '.join(map(str, (x, y, X - x, Y - y, .1, d.CLEARANCE, d.VIA, d.DRILL, .3, via_rules.MIN_HOLE_TO_PAD_MM + .02, len(widths), *[w / 2 for w in widths]))), str(len(names))]
     for name in names:
         pins = members[name]
@@ -139,10 +176,11 @@ def router_input(b, board):
                         groups.append((1, [left.pop(pin), left.pop((cap, '1'))]))
             for r, n, i, through in pins:
                 if (r, n) in left and not (name == 'GND' and through):
-                    groups.append((1 if name == 'GND' or r[0] in 'RC' and value[r] not in (values.C_ELEC, values.C_BULK) else 2, [i]))
+                    own = 10 if name == 'GND' and r in d.BYPASS else 0      # a bypass capacitor gets its own ground via
+                    groups.append((own + 1 if name == 'GND' or r[0] in 'RC' and value[r] not in (values.C_ELEC, values.C_BULK) else 2, [i]))
         elif len(pins) > 1:
             groups = [(2 if name in d.POWER_NETS else 0, [i for *_, i, _ in pins])]
-        out.append(' '.join(map(str, (name.replace(' ', '_'), 3 if name.endswith(('-−)', '-IN)')) else 1, int(bool(regions)), tone(name), len(regions), *[v for q in regions for v in q], len(groups),
+        out.append(' '.join(map(str, (name.replace(' ', '_'), priority(name), int(bool(regions)), tone(name), len(regions), *[v for q in regions for v in q], len(groups),
                                       *[v for c, g in groups for v in (c, len(g), *g)]))))
     out += [str(len(pads))] + [' '.join(map(str, q)) for q in pads]
     return '\n'.join(out) + '\n', list(names)
@@ -151,6 +189,7 @@ def router_input(b, board):
 def prepare(netlist, placements, board, folder):
     folder = Path(folder)
     parts, nets = load(netlist)
+    sheets = datasheets(netlist)
     parts = {r: v for r, v in parts.items() if d.board_of(r) == board}
     place = {r: tuple(v) for r, v in json.loads(Path(placements).read_text()).items()}
     place.update({r: v for r, v in d.fixed().items() if r in parts})
@@ -173,6 +212,8 @@ def prepare(netlist, placements, board, folder):
         f.SetFPID(p.LIB_ID(lib, part))
         f.SetReference(ref)
         f.SetValue(value)
+        f.SetField('Datasheet', sheets[ref].strip('~'))
+        f.GetField('Datasheet').SetVisible(False)
         x, y, a, side = place[ref]
         b.Add(f)
         f.SetPosition(at(x, y))
@@ -196,16 +237,19 @@ def prepare(netlist, placements, board, folder):
             for q in f.Pads():
                 if q.GetNumber() == '2':
                     q.SetLocalZoneConnection(p.ZONE_CONNECTION_FULL)
-        big = ref[0] == 'U' and ref != 'U712' or ref.startswith('RV')      # printed on the board, inside the body outline
+        big = ref[0] == 'U' and ref not in ('U710', 'U712') or ref.startswith('RV')      # printed on the board, inside the body outline
         r = f.Reference()
-        r.SetTextSize(p.VECTOR2I(mm(.8), mm(.8)))
-        r.SetTextThickness(mm(.12))
+        r.SetTextSize(p.VECTOR2I(mm(1.0), mm(1.0)))
+        r.SetTextThickness(mm(.15))
         # Too dense for legible small-part names in silk. The assembly drawings carry them on the Fab layers.
         if not big:
             r.SetLayer(p.B_Fab if side == 'B' else p.F_Fab)
             r.SetPosition(f.GetPosition())
             r.SetTextSize(p.VECTOR2I(mm(.5), mm(.5)))
             r.SetTextThickness(mm(.08))
+        elif ref in d.HAND_REAR:                         # beside the chip, to stay readable once it is soldered
+            r.SetPosition(at(x, f.GetCourtyard(p.B_CrtYd).BBox().GetTop() / 1e6 - d.OFFSET[1] - .9))
+            r.SetTextAngleDegrees(0)
         else:
             r.SetPosition(at(x, y))
             r.SetTextAngleDegrees(90 if a % 180 == 0 and ref[0] == 'U' else 0)
@@ -264,6 +308,115 @@ def split_joints(lines):
     return out
 
 
+def add_via(b, x, y, net='GND'):
+    item = p.PCB_VIA(b)
+    item.SetPosition(at(x, y))
+    item.SetWidth(mm(d.VIA))
+    item.SetDrill(mm(d.DRILL))
+    item.SetNet(b.FindNet(net))
+    b.Add(item)
+
+
+def link_bypass(b):
+    """A via and two short tracks between a bypass capacitor and its supply pin on the other side of the board, where the
+    router went a long way round. The router joins a net as a whole, so it does not see that this pair belongs together."""
+    added = 0
+    pads = [q for f in b.GetFootprints() for q in f.Pads()]
+    for cap, chip in d.BYPASS.items():
+        c, u = b.FindFootprintByReference(cap), b.FindFootprintByReference(chip)
+        if not c or c.IsFlipped() == u.IsFlipped():
+            continue
+        a = c.FindPadByNumber('1')
+        net = a.GetNetname()
+        z = u.FindPadByNumber(d.SUPPLY[u.GetValue()][net])
+        if run(b, net, (cap, '1'), (chip, z.GetNumber())) <= d.BYPASS_RUN - .5:
+            continue
+        A, Z = a.GetPosition(), z.GetPosition()
+        near = lambda q: math.dist(q, A) < 8e6
+        tracks = [t for t in b.GetTracks() if near(t.GetStart()) or near(t.GetEnd()) or t.HitTest(A, mm(6))]
+        round_ = [q for q in pads if near(q.GetPosition())]
+        holes = [(t.GetPosition(), d.DRILL, .26) for t in tracks if t.Type() == p.PCB_VIA_T]
+        holes += [(q.GetPosition(), max(q.GetDrillSize().x, q.GetDrillSize().y) / 1e6, .46) for q in round_ if q.HasHole()]
+        other = {l: [q.GetEffectiveShape(l) for q in tracks + round_ if q.IsOnLayer(l) and q.GetNetname() != net] for l in (p.F_Cu, p.B_Cu)}
+        room = mm(d.CLEARANCE + .005)
+        def free(s):
+            return (all(math.dist(s, h) / 1e6 >= (size + d.DRILL) / 2 + more for h, size, more in holes)
+                    and all(gap(q, s.x / 1e6 - d.OFFSET[0], s.y / 1e6 - d.OFFSET[1]) >= d.DRILL / 2 + .17 for q in round_ if not q.HasHole())
+                    and not any(o.Collide(s, mm(d.VIA / 2) + room) for l in other for o in other[l])
+                    and not any(o.Collide(p.SHAPE_SEGMENT(s, e.GetPosition(), mm(.3)), room) for e in (a, z) for l in other if e.IsOnLayer(l) for o in other[l]))
+        spots = [p.VECTOR2I(A.x + mm(i * .05), A.y + mm(j * .05)) for i in range(-40, 41) for j in range(-40, 41)]
+        for s in sorted(spots, key=lambda s: math.dist(s, A) + math.dist(s, Z)):
+            if math.dist(s, A) + math.dist(s, Z) > mm(d.BYPASS_RUN - .5):
+                break
+            if free(s):
+                add_via(b, s.x / 1e6 - d.OFFSET[0], s.y / 1e6 - d.OFFSET[1], net)
+                for q in (a, z):
+                    t = p.PCB_TRACK(b)
+                    t.SetLayer(p.B_Cu if q.GetParentFootprint().IsFlipped() else p.F_Cu)
+                    t.SetStart(s)
+                    t.SetEnd(q.GetPosition())
+                    t.SetWidth(mm(.3))
+                    t.SetNet(b.FindNet(net))
+                    b.Add(t)
+                print(f'{cap} linked to {chip} through a via at {s.x / 1e6:.2f}, {s.y / 1e6:.2f}')
+                added += 1
+                break
+    return added
+
+
+def tie_islands(b, smallest=1.0):
+    """A via to the ground plane in every piece of outer ground copper over 1 mm2 that has none, where one fits,
+    and one more beside each bypass capacitor whose nearest ground via is over 1 mm away."""
+    holes = [(t.GetPosition(), d.DRILL, .26) for t in b.GetTracks() if t.Type() == p.PCB_VIA_T]
+    pads = [q for f in b.GetFootprints() for q in f.Pads()]
+    holes += [(q.GetPosition(), max(q.GetDrillSize().x, q.GetDrillSize().y) / 1e6, .46) for q in pads if q.HasHole()]
+    ground = [t.GetPosition() for t in b.GetTracks() if t.Type() == p.PCB_VIA_T and t.GetNetname() == 'GND']
+    ground += [q.GetPosition() for q in pads if q.HasHole() and q.GetNetname() == 'GND']
+    copper = {l: [t for t in b.GetTracks() if t.IsOnLayer(l) and t.GetNetname() != 'GND'] + [q for q in pads if q.IsOnLayer(l) and q.GetNetname() != 'GND'] for l in (p.F_Cu, p.B_Cu)}
+    smd = [q for q in pads if not q.HasHole()]
+    def fits(c):
+        x, y = c.x / 1e6 - d.OFFSET[0], c.y / 1e6 - d.OFFSET[1]
+        return (all(math.dist((c.x, c.y), (h.x, h.y)) / 1e6 >= (size + d.DRILL) / 2 + room for h, size, room in holes)
+                and all(math.dist((x, y), q) >= d.SPACER_KEEP + d.VIA / 2 for q in d.SPACERS)
+                and all(gap(q, x, y) >= d.DRILL / 2 + .17 for q in smd)
+                and not any(t.GetEffectiveShape(l).Collide(c, mm(d.VIA / 2 + d.CLEARANCE + .005)) for l, items in copper.items() for t in items))
+    added = 0
+    caps = [b.FindFootprintByReference(c).FindPadByNumber('2') for c in d.BYPASS if b.FindFootprintByReference(c)]
+    far = [q for q in caps if min(math.dist(q.GetPosition(), g) for g in ground) > 1e6]
+    for z in b.Zones():
+        if z.GetNetname() != 'GND' or z.GetLayer() not in copper:
+            continue
+        fill = z.GetFilledPolysList(z.GetLayer())
+        for i in range(fill.OutlineCount()):
+            one = p.SHAPE_POLY_SET(fill.Outline(i))
+            for h in range(fill.HoleCount(i)):
+                one.AddHole(fill.Hole(i, h), 0)
+            box = one.BBox()
+            for q in far:
+                if q.IsOnLayer(z.GetLayer()) and one.Collide(q.GetPosition(), mm(.4)):
+                    c = q.GetPosition()
+                    near = sorted((math.hypot(u, v), u, v) for u in range(-12, 13) for v in range(-12, 13) if math.hypot(u, v) <= 12)
+                    for _, u, v in near:
+                        s = p.VECTOR2I((c.x // 100000 + u) * 100000, (c.y // 100000 + v) * 100000)
+                        if one.Contains(s) and fits(s):
+                            add_via(b, s.x / 1e6 - d.OFFSET[0], s.y / 1e6 - d.OFFSET[1])
+                            ground.append(s)
+                            holes.append((s, d.DRILL, .26))
+                            added += 1
+                            break
+            if one.Area() < smallest * 1e12 or any(one.Contains(q) for q in ground):
+                continue
+            spots = [p.VECTOR2I(u, v) for u in range(box.GetLeft() // 100000 * 100000, box.GetRight(), 100000) for v in range(box.GetTop() // 100000 * 100000, box.GetBottom(), 100000)]
+            for c in spots:
+                if one.Contains(c) and fits(c):
+                    add_via(b, c.x / 1e6 - d.OFFSET[0], c.y / 1e6 - d.OFFSET[1])
+                    ground.append(c)
+                    holes.append((c, d.DRILL, .26))
+                    added += 1
+                    break
+    return added
+
+
 def finish(board, folder):
     folder = Path(folder)
     file = folder / (slug(board) + '.kicad_pcb')
@@ -279,21 +432,24 @@ def finish(board, folder):
             item.SetEnd(at(v[3], v[4]))
             item.SetWidth(mm(v[5]))
         else:
-            item = p.PCB_VIA(b)
-            item.SetPosition(at(*v))
-            item.SetWidth(mm(d.VIA))
-            item.SetDrill(mm(d.DRILL))
+            add_via(b, *v, names[int(net)])
+            continue
         item.SetNet(b.FindNet(names[int(net)]))
         b.Add(item)
+    for q in tab_vias(b):
+        add_via(b, *q)
+    link_bypass(b)
     x, y, X, Y = d.OUTLINE
     inner = (x + .4, y + .4, X - .4, Y - .4)
     for layer in (p.F_Cu, p.B_Cu):
         zone(b, 'GND', layer, inner)
+    p.ZONE_FILLER(b).Fill(b.Zones())
+    print(slug(board), tie_islands(b), 'ground vias added')
     title = f'B:MIX {board.upper()}  {values.REV}'
-    text(b, *d.TITLE[board], title, p.F_SilkS if board == 'main' else p.B_SilkS)
+    text(b, *d.TITLE[board], title, p.B_SilkS)
     for ref, (x, y, _, side) in d.fixed().items() if board == 'control' else ():
         if ref[0] == 'D':                                # green and red LEDs look alike before they light up
-            text(b, x, y - 1.5, b.FindFootprintByReference(ref).GetValue()[0], p.F_SilkS, .8)
+            text(b, x, y - 1.7, b.FindFootprintByReference(ref).GetValue()[0], p.F_SilkS)
     for s in d.MARKS[board]:
         text(b, *s[:3], p.B_SilkS, *s[3:])
     p.ZONE_FILLER(b).Fill(b.Zones())

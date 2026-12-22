@@ -29,8 +29,8 @@ def pos(item):
     return mm(v.x) - d.OFFSET[0], mm(v.y) - d.OFFSET[1]
 
 
-def feeds(b, net, plane):
-    """{(ref, pad): mm of track} from the nearest via into the plane to every pad of a supply net."""
+def copper(b, net):
+    """The vias, the pads and the tracks of a net. Tracks come as {point: [(point, mm of track)]}."""
     tracks, vias = [], []
     for t in b.GetTracks():
         if t.GetNetname() == net:
@@ -67,7 +67,12 @@ def feeds(b, net, plane):
         stops.sort(key=lambda q: q[0])
         for (s, u), (r, v) in zip(stops, stops[1:]):
             link(u, v, r - s)
-    far = {('via', j): 0 for j, v in enumerate(vias) if plane.Contains(v.GetPosition())}
+    return vias, pads, links
+
+
+def reach(links, start):
+    """{point: mm of track} from the nearest of the starting points."""
+    far = {k: 0 for k in start}
     queue = [(0, str(k), k) for k in far]
     while queue:
         length, _, u = heapq.heappop(queue)
@@ -76,14 +81,26 @@ def feeds(b, net, plane):
                 if length + more < far.get(v, 1e9):
                     far[v] = length + more
                     heapq.heappush(queue, (far[v], str(v), v))
+    return far
+
+
+def feeds(b, net, plane):
+    """{(ref, pad): mm of track} from the nearest via into the plane to every pad of a supply net."""
+    vias, pads, links = copper(b, net)
+    far = reach(links, [('via', j) for j, v in enumerate(vias) if plane.Contains(v.GetPosition())])
     return {(r, n): far[r, n] for r, n, _ in pads if (r, n) in far}
+
+
+def run(b, net, one, other):
+    """mm of track between two (ref, pad) of a net."""
+    return reach(copper(b, net)[2], [one])[other]
 
 
 def main(netlist, folder, report):
     parts, nets = load(netlist)
     net_of = {(r, n): name for name, pins in nets.items() for r, n in pins}
     boards = {b: p.LoadBoard(str(Path(folder) / f'B-MIX-{b}.kicad_pcb')) for b in d.BOARDS}
-    out, where = {}, {}
+    out, where = {'schematic_sha256': d.schematic_digest()}, {}
 
     # 1. The two boards together are the schematic: every part once, same value, footprint and net on every pad.
     seen = {}
@@ -140,9 +157,21 @@ def main(netlist, folder, report):
         # 4. No drilled via in or at a solder pad.
         vias = via_rules.measure(b)
         assert vias['vias_in_smd_pads'] == 0, vias['offenders']
-        via_rules.require_rule(folder, f'B-MIX-{name}')
+        rules = (Path(folder) / f'B-MIX-{name}.kicad_dru').read_text()
+        assert rules.startswith(via_rules.TEXT) and 'Silkscreen to pad' in rules, (name, 'the DRC rules are missing or altered')
         res['vias'] = vias['vias']
         res['via_hole_to_pad_mm'] = vias['tightest_hole_to_smd_pad_mm']
+
+        # 4a. JLCPCB: 0.45 mm between the holes of two plated pins or of a pin and a via, 0.2 mm between vias.
+        drills = [(pos(t), mm(t.GetDrillValue()), 'via') for t in b.GetTracks() if t.Type() == p.PCB_VIA_T]
+        pins = [(q, f.GetReference() + '.' + q.GetNumber()) for f in b.GetFootprints() for q in f.Pads() if q.HasHole() and q.GetAttribute() == p.PAD_ATTRIB_PTH]
+        near = min((mm(q.GetEffectiveHoleShape().GetClearance(p.SHAPE_CIRCLE(p.VECTOR2I(round((c[0] + d.OFFSET[0]) * 1e6), round((c[1] + d.OFFSET[1]) * 1e6)), 0))) - size / 2, r)
+                   for q, r in pins for c, size, _ in drills)
+        assert near[0] >= .449, (name, 'a via hole is too close to a pin hole', near)
+        drills.sort()
+        res['via_hole_to_pin_hole_mm'] = round(near[0], 3)
+        res['via_hole_to_via_hole_mm'] = round(min(math.dist(a[0], c[0]) - (a[1] + c[1]) / 2 for i, a in enumerate(drills) for c in drills[i + 1:i + 60]), 3)
+        assert res['via_hole_to_via_hole_mm'] >= .25
 
         # 4b. Room for the assembly line. JLCPCB asks for 2.5 mm from the component body to the board edge.
         edge = b.GetBoardEdgesBoundingBox()
@@ -192,7 +221,8 @@ def main(netlist, folder, report):
                     assert max(areas[1:], default=0) < .5, (name, z.GetNetname(), areas)
         assert 'In1.Cu GND' in res['planes']
 
-        # 6. Bypass capacitors: straight distance from capacitor pad to the chip's supply pin and to its ground via.
+        # 6. Bypass capacitors: straight distance from capacitor pad to the chip's supply pin and to its ground via,
+        # and the track between capacitor and pin.
         gnd = [pos(t) for t in b.GetTracks() if t.Type() == p.PCB_VIA_T and t.GetNetname() == 'GND']
         rows = []
         for cap, chip in d.BYPASS.items():
@@ -206,10 +236,17 @@ def main(netlist, folder, report):
             assert q.GetNetname() == rail, (chip, pin)
             rows.append((round(math.dist(pos(q), pos(c.FindPadByNumber('1'))), 2),
                          round(min(math.dist(pos(c.FindPadByNumber('2')), v) for v in gnd), 2),
-                         cap, chip + '.' + pin, 'same side' if c.IsFlipped() == u.IsFlipped() else 'opposite side'))
+                         cap, chip + '.' + pin, round(run(b, rail, (cap, '1'), (chip, pin)), 2), 'same side' if c.IsFlipped() == u.IsFlipped() else 'opposite side'))
         res['bypass_worst'] = sorted(rows, reverse=True)[:6]
         res['bypass_ground_via_worst'] = max(r[1] for r in rows)
-        res['bypass_opposite_side'] = sum(r[4] != 'same side' for r in rows)
+        assert max(r[0] for r in rows) <= d.BYPASS_REACH and max(r[1] for r in rows) <= d.BYPASS_GROUND, (name, sorted(rows, reverse=True)[:4], sorted(rows, key=lambda r: -r[1])[:4])
+        res['bypass_track_worst'] = sorted(((r[4], r[2], r[3]) for r in rows), reverse=True)[:6]
+        assert max(r[4] for r in rows) <= d.BYPASS_RUN, (name, res['bypass_track_worst'])
+        if 'U712' in where and seen['U712'] == name:         # the regulator's heat goes through the vias beside its tab
+            tab = max(where['U712'].Pads(), key=lambda q: q.GetBoundingBox().GetWidth()).GetBoundingBox()
+            res['regulator_tab_vias'] = sum(max(mm(tab.GetLeft()) - d.OFFSET[0] - x, x + d.OFFSET[0] - mm(tab.GetRight()), mm(tab.GetTop()) - d.OFFSET[1] - y, y + d.OFFSET[1] - mm(tab.GetBottom())) < 1 for x, y in gnd)
+            assert res['regulator_tab_vias'] >= 12
+        res['bypass_opposite_side'] = sum(r[5] != 'same side' for r in rows)
 
         # 6b. Copper between each chip's supply pin and its plane.
         long = []

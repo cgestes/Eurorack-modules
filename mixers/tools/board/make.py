@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Rebuild, route and check both B:MIX boards from the schematic and the saved placements.
 
-  python3 make.py                 replaces B-MIX-control and B-MIX-main in kicad/B-MIX (about two minutes)
+  python3 make.py                 replaces B-MIX-control and B-MIX-main in kicad/B-MIX (about seven minutes)
   python3 make.py --check         only checks the boards that are there, and rewrites the reports
-  python3 make.py --place         finds a new placement first (about 5 minutes more)
+  python3 make.py --place         tries to improve the saved placements first (about 2 minutes more)
 
 Needs KiCad 10 and clang++. Rebuilding discards edits made by hand in the PCB editor, so it stops when the
 board files have uncommitted changes. Pass --force to replace them anyway.
@@ -31,23 +31,28 @@ def build(board, net, exe, tmp):
     name = 'B-MIX-' + board
     sh(KPY, HERE / 'build.py', 'prepare', net, HERE / f'placement-{board}.json', board, tmp)
     with open(tmp / (name + '.route.in')) as f:
-        r = sh(exe, ROUTE_SECONDS, stdin=f)
+        r = sh(exe, ROUTE_SECONDS, d.ROUTER_SEED[board], stdin=f)
     (tmp / (name + '.route.out')).write_text(r.stdout)
     sh(KPY, HERE / 'build.py', 'finish', board, tmp)
     return name + ': ' + r.stderr.strip().splitlines()[-1]
 
 
 def drc(board):
-    """DRC on a temporary copy, zones refilled, every severity reported."""
+    """DRC on a temporary copy, zones refilled, every severity reported. Both boards are compared with the schematic too."""
     name = 'B-MIX-' + board
     with tempfile.TemporaryDirectory() as td:
         folder = Path(td) / 'B-MIX'
         shutil.copytree(d.PROJECT, folder)
         out = Path(td) / 'drc.json'
-        sh(CLI, 'pcb', 'drc', '--format', 'json', '--severity-all', '--refill-zones', '-o', out, folder / (name + '.kicad_pcb'))
+        parity = board in d.BOARDS                       # the panel holds two boards, and pcba.py compares it with them
+        if parity:
+            assert d.board_schematic(folder, board) > 0
+        done = sh(CLI, 'pcb', 'drc', '--format', 'json', '--severity-all', '--refill-zones', *['--schematic-parity'] * parity, '-o', out, folder / (name + '.kicad_pcb'))
+        assert 'Failed to fetch' not in done.stdout + done.stderr, done.stderr
         r = json.loads(out.read_text())
-    found = r['violations'] + r['unconnected_items']
-    return f"{name}: {len(r['violations'])} violations, {len(r['unconnected_items'])} unconnected items (KiCad {r['kicad_version']}, all severities)", found
+    kinds = ['violations', 'unconnected_items'] + ['schematic_parity'] * parity
+    text = ', '.join(f"{len(r[k])} {k.replace('_', ' ')}" for k in kinds)
+    return f"{name}: {text} (KiCad {r['kicad_version']}, all severities)", [v for k in kinds for v in r[k]]
 
 
 def main():
@@ -61,7 +66,7 @@ def main():
                 raise SystemExit('The board files have uncommitted changes. Commit them, or pass --force to replace them.')
             if '--place' in sys.argv:
                 sh(KPY, HERE / 'geometry.py', net, tmp / 'geo.json')
-                for b, seconds in (('control', '45'), ('main', '200')):
+                for b, seconds in (('control', '+30'), ('main', '+90')):
                     print(sh(sys.executable, HERE / 'place.py', tmp / 'geo.json', b, HERE / f'placement-{b}.json', seconds).stdout)
             shutil.copytree(d.PROJECT / 'MixerLocal.pretty', tmp / 'MixerLocal.pretty')
             shutil.copy(d.PROJECT / 'fp-lib-table', tmp)
