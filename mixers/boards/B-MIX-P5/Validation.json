@@ -341,6 +341,10 @@
           "target_mm": 0.4
         }
       },
+      "face_title_lower_bounds": {
+        "hole_mm": 0.5436,
+        "pad_mm": 1.2257
+      },
       "ground_vias": 171,
       "hand": 46,
       "hole_to_smd_mm": 0.2849,
@@ -366,7 +370,7 @@
         "priority_ink_margin_mm": {}
       },
       "schematic_parity": 0,
-      "sha256": "a43f685886f1c5a061b83142fc4cf7f3535665cc8c425b54a35e31961d6488c6",
+      "sha256": "c6581d0cf8596ec2d7c9e7c360d63fe7a15f806b94a3a10c7d6852771a136e0d",
       "signal_vias": 89,
       "sleeve_to_R750_mm": 0.805,
       "slots": {
@@ -379,13 +383,17 @@
       "violations": 0
     },
     "Panel": {
+      "face_title_lower_bounds": {
+        "hole_mm": 0.5436,
+        "pad_mm": 1.2257
+      },
       "ground_vias": 462,
       "hole_to_smd_mm": 0.275,
       "layers": 4,
       "parts": 596,
       "pins": 1696,
       "schematic_parity": 0,
-      "sha256": "9bb92033c072265d6c4460099c3bdfd9b50927c3b7f2efea17579a34fb01c534",
+      "sha256": "9da425cb6a9408d3f99b0f0b91f4111df119dca74558082e508668faeeae83f4",
       "slots": {
         "count": 59,
         "minimum_nominal_ring_mm": 0.25
@@ -451,7 +459,7 @@
       "unplated": 78
     },
     "files": {
-      "B-MIX-P5-Gerbers.zip": "21bdbc4cc6c7e864c0f2dcc7b1852e098112d3a4bd622aea497ec9312c41e101",
+      "B-MIX-P5-Gerbers.zip": "34ecbbbf2128b18310cc3e84b91a682b1c63b46641c967beddaf6531c0903133",
       "BOM.csv": "a04209b3c06804d31ff58667f2385e51abf647bbd908129d56bbd748b1b9d070",
       "CPL.csv": "e22e2cb2d2f7dceb3a63a94b202a44f2249933dbac132038a3c62313ae7f74db"
     },

@@ -32,6 +32,34 @@ def ink(field):
     return rectangle(shape.BBox())
 
 
+def face_title_clearance(board, flipped):
+    """Conservative gaps around the full ink box, including tented via drills."""
+    layer, copper, mask = (
+        (p.B_SilkS, p.B_Cu, p.B_Mask) if flipped else (p.F_SilkS, p.F_Cu, p.F_Mask)
+    )
+    (title,) = [
+        g for g in board.GetDrawings()
+        if isinstance(g, p.PCB_TEXT) and g.GetLayer() == layer and g.GetText() == "DOSEUR P5"
+    ]
+    box = ink(title)
+    pads, holes = [], []
+    for pad in board.GetPads():
+        if pad.IsOnLayer(copper) or pad.IsOnLayer(mask):
+            margin = max(0, pad.GetSolderMaskExpansion(mask)) / 1e6
+            pads.append(separation(box, rectangle(pad.GetBoundingBox())) - margin)
+        if pad.GetDrillSize().x:
+            hole = p.SHAPE_POLY_SET()
+            pad.TransformHoleToPolygon(hole, 0, 1000, p.ERROR_OUTSIDE)
+            holes.append(separation(box, rectangle(hole.BBox())))
+    for via in board.GetTracks():
+        if isinstance(via, p.PCB_VIA):
+            pt = via.GetPosition()
+            point = (pt.x / 1e6 - X, pt.y / 1e6 - Y)
+            holes.append(separation(box, point + point) - via.GetDrillValue() / 2e6)
+    assert min(pads) >= 0.4 and min(holes) >= 0.3, (min(pads), min(holes))
+    return dict(pad_mm=round(min(pads), 4), hole_mm=round(min(holes), 4))
+
+
 def label_distances(board):
     """Match the production audit, then disambiguate courtyard ties using printed ink."""
     labels = {}

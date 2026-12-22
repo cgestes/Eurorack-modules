@@ -20,7 +20,7 @@ os.environ.update(BMIX_ECONOMIC="P4", BMIX_OUTPUT=str(P4 / "Core"))
 sys.path.insert(0, str(HERE.parent / "pcba"))
 import drawing
 from order import PARTS, M, placement, run, write
-from access import probes, label_distances
+from access import face_title_clearance, probes, label_distances
 from verify import bounds, bbox, clearance, face_slots, separation, sha, xy
 from audio import check_audio
 from production import verify_legend
@@ -242,6 +242,8 @@ def inspect(w, boards):
         file = OUT / name / (name + ".kicad_pcb")
         b = boards[name] = p.LoadBoard(str(file))
         stats = core[name] = audit(file, b, w)
+        if name in ("Face", "Panel"):
+            stats["face_title_lower_bounds"] = face_title_clearance(b, name == "Panel")
         if name != "Panel":
             # KiCad can reassign loose vias on refill. Check the saved ECO too.
             plan = json.loads((HERE / (name + ".json")).read_text())

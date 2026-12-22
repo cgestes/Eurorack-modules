@@ -161,7 +161,10 @@ def core(name):
                 b.Delete(d)
             elif "B:MIX" in t:
                 d.SetText("DOSEUR P5" if name == "Face" else "DOSEUR  /  A2.10   ENGINE P5")
-                if name == "Engine":
+                if name == "Face":
+                    # Between the J302 sleeve and the two rows of tented vias.
+                    d.SetPosition(pos(24.0, 41.4))
+                else:
                     # Leave the lower-left tap free of lettering so TP7 can
                     # sit beyond the right bus input trace on the back.
                     d.SetPosition(pos(30.0, 116.8))
