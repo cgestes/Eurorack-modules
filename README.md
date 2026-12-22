@@ -3,7 +3,7 @@
 Native KiCad module designs and matched panels.
 
 - [NLC collection](NLC/README.md): Nonlinearcircuits-based modules, with their CAD, panels, BOMs, previews, build tools and reviews.
-- [Mixers](mixers/README.md): B:MIX stereo mixer, B:SEND matrix and B:CV expander, with schematic drafts and panel studies.
+- [Mixers](mixers/README.md) includes the selected [B:MIX P5 stereo mixer](mixers/boards/B-MIX-P5/README.md) and schematics for the B:SEND matrix and B:CV expander.
 - [Blanks de dingue](blanks/README.md): 19 reversible blank panels from 1 to 24 HP, with artwork, build tools, checks and order files.
 - [Panel hardware](hardware/README.md) covers preferred Thonk and Tayda parts and the current NLC bracket fit warning.
 - [Reusable audio blocks](hardware/AUDIO-BLOCKS.md) documents our vetted `SSI2164`/`OPA1679` mixer core, clickless VCA muting, headphone output stage, MOSFET power entry, and differential inter-board links.

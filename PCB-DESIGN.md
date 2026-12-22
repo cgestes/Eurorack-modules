@@ -11,6 +11,8 @@ For all modules, favour [Thonk and Tayda panel parts](hardware/README.md) with t
 - Use Thonkiconn mono jacks with a normalled tip and green stereo Thonkiconns for TRS. Keep clearance under the barrel.
 - Use Dailywell DW9 where SPDT ON–OFF–(ON) is required. Verify mechanical fit, maintained end, open centre and momentary return.
 
+Use the [4ms KiCad library](https://github.com/4ms/4ms-kicad-lib) as an independent Eurorack reference. The [footprint comparison](hardware/README.md#eurorack-footprint-references) shows which Alpha and Thonkiconn dimensions carry over to our boards.
+
 ## Power polarity protection
 
 **Always include electrical reverse-polarity protection at the power input.** This applies to every new design and revision, including designs adapted from existing circuits.

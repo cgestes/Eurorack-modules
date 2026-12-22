@@ -14,7 +14,7 @@ from pathlib import Path
 import collections
 import json
 import uuid
-from values import REV
+from values import REV, MIX_REV
 
 K='A2'
 def uid(k):return str(uuid.uuid5(uuid.NAMESPACE_URL,'modul.arcore/A2/r02/'+k))
@@ -42,7 +42,7 @@ def libitem(key,cached=False):
  d=DB[key];name=d['name'];pfx=d['pfx']
  nm='(pin_names (offset 0.72)'+(' (hide yes)' if not d['show'] else '')+')'
  a=f'(symbol {q((K+":" if cached else "")+name)} '+('(pin_numbers (hide yes))' if d['hidden'] else '')+nm
- a+=' (exclude_from_sim no)(in_bom yes)(on_board yes)'
+ a+=' (exclude_from_sim no)(in_bom '+('no' if key=='Probe' else 'yes')+')(on_board yes)'
  for k,v,pos,h in [('Reference',pfx,d['r'],False),('Value',name,d['v'],False),('Footprint',d['foot'],(0,0),True),('Datasheet',d['src'],(0,0),True)]:
   a+=prop(k,v,pos[0],-pos[1],h)
  for u,(g,ps) in enumerate(d['units'],1):
@@ -51,6 +51,10 @@ def libitem(key,cached=False):
 RFP='Resistor_SMD:R_0603_1608Metric'
 CFP='Capacitor_SMD:C_0603_1608Metric'
 DFP='Package_TO_SOT_SMD:SOT-23'
+# B:MIX is machine assembled and uses 0402. The regulator capacitors stay 0603 for their value under DC bias,
+# and the 470 ohm preload for its 53 mW.
+SMALL={RFP:'Resistor_SMD:R_0402_1005Metric',CFP:'Capacitor_SMD:C_0402_1005Metric'}
+KEEP_0603=('1u','470R')
 BAS70='https://www.diodes.com/assets/Datasheets/ds11007.pdf'
 SO='Package_SO:SOIC-'
 def passive(st,typ,shape,fp,nums=(1,2),extent=4,leng=2,top=1.7):
@@ -102,7 +106,7 @@ def comp(a,b,c):
  g,ps=opunit(a,b,c)
  ps[-1]=pin(c,'OC',8,0,180,'open_collector',3)
  return g,ps
-reg('TLV1702','U',[comp(2,3,1),comp(6,5,7),powunit(8,4)],'Package_SO:VSSOP-8_3x3mm_P0.65mm',False,True,(0,-8.2),(0,-6.6),'https://www.ti.com/lit/ds/symlink/tlv1702.pdf')
+reg('LM2903B','U',[comp(2,3,1),comp(6,5,7),powunit(8,4)],'Package_SO:VSSOP-8_3x3mm_P0.65mm',False,True,(0,-8.2),(0,-6.6),'https://www.ti.com/lit/ds/symlink/lm2903b.pdf')
 def inv(i,o):
  return poly((-3,-3),(-3,3),(2,0),(-3,-3),f='background')+circ(2.5,0,.5)+poly((-2.5,.9),(-1,.9),(-1,-.9),(0,-.9))+poly((-2.5,.9),(-1.8,.9),(-1.8,-.9),(0,-.9)),[pin(i,'~',-6,0,0,'input',3),pin(o,'~',6,0,180,'output',3)]
 reg('74HC14','U',[inv(*p) for p in [(1,2),(3,4),(5,6),(9,8),(11,10),(13,12)]]+[powunit(14,7)],SO+'14_3.9x8.7mm_P1.27mm',False,True,(0,-5.5),(0,-3.9),'https://www.ti.com/product/SN74HC14')
@@ -124,6 +128,8 @@ for rows in [3,5,7,12,13]:
  for i in range(rows):ps.extend([pin(2*i+1,'~',-6,i*4-a,leng=3),pin(2*i+2,'~',6,i*4-a,180,leng=3)])
  reg('IDC'+str(rows),'J',[(rect(-3,-a-2,3,a+2),ps)],f'Connector_IDC:IDC-Header_2x{rows:02d}_P2.54mm_Vertical',False,False,(0,-a-6),(0,-a-4))
 V='@+12A';M='@-12A';G='@GND';F='@+5C'
+reg('Probe','TP',[(circ(0,0,.85),[pin(1,'~',-3,0,leng=2.15)])],
+    'MixerLocal:TestPad_1.5mm',True,False,(0,-2.5),(0,2.5))
 COMMON=7
 
 class Page:
@@ -176,9 +182,9 @@ class Page:
   power=d['pfx']=='PWR'
   if ref is None:ref=self.b.new(d['pfx'],self.tile)
   if v is None:v=k
-  if fp is None:fp=d['foot']
+  if fp is None:fp=SMALL.get(d['foot'],d['foot']) if self.b.name=='B-MIX' and v not in KEEP_0603 else d['foot']
   inst=self.id()
-  a=f'(symbol (lib_id "{K}:{k}") (at {pt(x,y)} 0)(unit UNIT)(exclude_from_sim no)(in_bom {"no" if power else "yes"})(on_board yes)(dnp no)(uuid "{inst}")'
+  a=f'(symbol (lib_id "{K}:{k}") (at {pt(x,y)} 0)(unit UNIT)(exclude_from_sim no)(in_bom {"no" if power or k=="Probe" else "yes"})(on_board yes)(dnp no)(uuid "{inst}")'
   for key,val,off in [('Reference','REF',rp or d['r']),('Value',v,vp or d['v'])]:
    a+=prop(key,val,x+off[0],y+off[1],power,'left' if (k in ['RV','CV','CPV','CPVN','MMBT3904'] and off[0]>0) else 'right' if k in ['Pot','Dual'] else '',.93 if key=='Value' else .96)
   a+=prop('Footprint',fp,x,y,True)+prop('Datasheet',d['src'],x,y,True)
@@ -262,7 +268,8 @@ class Page:
   for a,c in deg.items():
    if c>=3:out.append(f'(junction(at {pt(*a)})(diameter 0)(color 0 0 0 0)(uuid "{self.id()}"))')
   title='Sheet index' if self.page==1 else '${SHEETNAME}'
-  s=f'(kicad_sch(version 20250114)(generator "eeschema")(generator_version "9.0")(uuid "{self.u}")(paper "A3")(title_block(title "{self.b.name}   /   {title}")(rev "{REV}")(company "B:MIX family"))\n(lib_symbols\n'
+  rev=MIX_REV if self.b.name=='B-MIX' else REV
+  s=f'(kicad_sch(version 20250114)(generator "eeschema")(generator_version "9.0")(uuid "{self.u}")(paper "A3")(title_block(title "{self.b.name}   /   {title}")(rev "{rev}")(company "B:MIX family"))\n(lib_symbols\n'
   s+='\n'.join(libitem(k,True) for k in self.lib)+')\n'+'\n'.join(out)
   if self.page==1:s+='\n(sheet_instances (path "/"(page "1")))'
   return s+')\n'
@@ -297,6 +304,16 @@ class Board:
   local=p/'MixerLocal.pretty';local.mkdir()
   for part in PANEL_PARTS[self.name]:
    (local/(part+'.kicad_mod')).write_bytes((PANEL_LIB/(part+'.kicad_mod')).read_bytes())
+  if self.name=='B-MIX':
+   for d in ('1.0','1.5'):
+    name='TestPad_'+d+'mm'
+    (local/(name+'.kicad_mod')).write_text(f'''(footprint "{name}" (version 20240108) (generator "pcbnew") (layer "F.Cu")
+ (attr exclude_from_pos_files exclude_from_bom)
+ (fp_text reference "TP**" (at 0 -1.6) (layer "F.SilkS") (effects (font (size 0.8 0.8)(thickness 0.15))))
+ (fp_text value "{name}" (at 0 1.6) (layer "F.Fab") (effects (font (size 1 1)(thickness 0.15))))
+ (pad "1" smd circle (at 0 0)(size {d} {d})(layers "F.Cu" "F.Mask"))
+)
+''')
   files={}
   for t in self.pages:files.setdefault(t.file,[]).append(t)
   for name,copies in files.items():(p/(name+'.kicad_sch')).write_text(copies[0].render(copies))

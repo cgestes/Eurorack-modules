@@ -1,0 +1,5 @@
+(version 1)
+# Written by scripts/via_rules.py; required by scripts/artifacts.py.
+(rule "no_via_in_smd_pad"
+  (condition "A.Type == 'Via' && B.Type == 'Pad' && B.Pad_Type == 'SMD'")
+  (constraint physical_hole_clearance (min 0.15mm)))

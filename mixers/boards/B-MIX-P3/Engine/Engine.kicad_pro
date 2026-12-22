@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "filename": "Engine.kicad_pro",
+    "version": 1
+  },
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.15,
+        "min_track_width": 0.15,
+        "min_via_diameter": 0.5,
+        "min_through_hole_diameter": 0.25,
+        "min_via_annular_width": 0.125,
+        "min_hole_clearance": 0.2,
+        "min_hole_to_hole": 0.25,
+        "min_copper_edge_clearance": 0.3
+      }
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.15,
+        "track_width": 0.15,
+        "via_diameter": 0.5,
+        "via_drill": 0.25
+      },
+      {
+        "name": "Power",
+        "clearance": 0.15,
+        "track_width": 0.5,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      }
+    ],
+    "netclass_patterns": [
+      {
+        "netclass": "Power",
+        "pattern": "GND"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+5C"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+12A"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "-12A"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/Supply/RAW_P"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/Supply/RAW_N"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "Net-(Q703-S)"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "Net-(Q704-S)"
+      }
+    ]
+  }
+}

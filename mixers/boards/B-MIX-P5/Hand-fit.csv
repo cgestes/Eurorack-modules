@@ -1,0 +1,57 @@
+Board,Reference,Value,Footprint,Side,X from left mm,Y from top mm,Rotation,JLCPCB Part #,Assembly note
+Face,D102,GREEN,LED_0402_1005Metric,Top,32.25,3.48,0.0,C434449,Cathode left
+Face,D103,RED,LED_0402_1005Metric,Top,32.25,4.56,0.0,C130719,Cathode left
+Face,D202,GREEN,LED_0402_1005Metric,Top,32.25,19.48,0.0,C434449,Cathode left
+Face,D203,RED,LED_0402_1005Metric,Top,32.25,20.56,0.0,C130719,Cathode left
+Face,D302,GREEN,LED_0402_1005Metric,Top,32.25,35.48,0.0,C434449,Cathode left
+Face,D303,RED,LED_0402_1005Metric,Top,32.25,36.56,0.0,C130719,Cathode left
+Face,D402,GREEN,LED_0402_1005Metric,Top,32.25,51.48,0.0,C434449,Cathode left
+Face,D403,RED,LED_0402_1005Metric,Top,32.25,52.56,0.0,C130719,Cathode left
+Face,D502,GREEN,LED_0402_1005Metric,Top,32.25,67.48,0.0,C434449,Cathode left
+Face,D503,RED,LED_0402_1005Metric,Top,32.25,68.56,0.0,C130719,Cathode left
+Face,D602,GREEN,LED_0402_1005Metric,Top,32.25,83.48,0.0,C434449,Cathode left
+Face,D603,RED,LED_0402_1005Metric,Top,32.25,84.56,0.0,C130719,Cathode left
+Face,D702,GREEN,LED_0402_1005Metric,Top,10.92,97.15,270.0,C434449,Cathode up
+Face,D704,GREEN,LED_0402_1005Metric,Top,22.74,97.15,270.0,C434449,Cathode up
+Face,D705,RED,LED_0402_1005Metric,Top,12.0,97.15,270.0,C130719,Cathode up
+Face,D706,RED,LED_0402_1005Metric,Top,23.82,97.15,270.0,C130719,Cathode up
+Face,J101,IN L,PJ301M12,Top,5.55,8.75,0.0,,
+Face,J102,IN R,PJ301M12,Top,17.37,8.75,0.0,,
+Face,J201,IN L,PJ301M12,Top,5.55,24.75,0.0,,
+Face,J202,IN R,PJ301M12,Top,17.37,24.75,0.0,,
+Face,J301,IN L,PJ301M12,Top,5.55,40.75,0.0,,
+Face,J302,IN R,PJ301M12,Top,17.37,40.75,0.0,,
+Face,J401,IN L,PJ301M12,Top,5.55,56.75,0.0,,
+Face,J402,IN R,PJ301M12,Top,17.37,56.75,0.0,,
+Face,J501,IN L,PJ301M12,Top,5.55,72.75,0.0,,
+Face,J502,IN R,PJ301M12,Top,17.37,72.75,0.0,,
+Face,J601,IN L,PJ301M12,Top,5.55,88.75,0.0,,
+Face,J602,IN R,PJ301M12,Top,17.37,88.75,0.0,,
+Face,J701,OUT L,PJ301M12,Top,5.55,103.33,0.0,,
+Face,J702,OUT R,PJ301M12,Top,17.37,103.33,0.0,,
+Face,J703,TRS 3.5,PJ366ST,Top,27.85,103.33,0.0,,
+Face,J709,Face A,PinSocket_1x36_P2.54mm_Vertical,Bottom,11.46,2.75,180.0,,"Straight 1x36 female socket 2.54 mm, 8.5 mm body"
+Face,J710,Face C,PinSocket_1x36_P2.54mm_Vertical,Bottom,34.45,2.75,180.0,,"Straight 1x36 female socket 2.54 mm, 8.5 mm body"
+Face,RV101,B100k,Alpha_T18_single,Top,44.4,8.75,0.0,,
+Face,RV201,B100k,Alpha_T18_single,Top,44.4,24.75,0.0,,
+Face,RV301,B100k,Alpha_T18_single,Top,44.4,40.75,0.0,,
+Face,RV401,B100k,Alpha_T18_single,Top,44.4,56.75,0.0,,
+Face,RV501,B100k,Alpha_T18_single,Top,44.4,72.75,0.0,,
+Face,RV601,B100k,Alpha_T18_single,Top,44.4,88.75,0.0,,
+Face,RV701,A10k,Alpha_T18_dual,Top,44.4,103.33,0.0,,
+Face,SW101,ON-OFF-(ON),DW9,Top,27.85,8.75,0.0,,
+Face,SW201,ON-OFF-(ON),DW9,Top,27.85,24.75,0.0,,
+Face,SW301,ON-OFF-(ON),DW9,Top,27.85,40.75,0.0,,
+Face,SW401,ON-OFF-(ON),DW9,Top,27.85,56.75,0.0,,
+Face,SW501,ON-OFF-(ON),DW9,Top,27.85,72.75,0.0,,
+Face,SW601,ON-OFF-(ON),DW9,Top,27.85,88.75,0.0,,
+Engine,J704,CV IN,IDC-Header_2x13_P2.54mm_Vertical,Bottom,44.42,20.51,180.0,,
+Engine,J705,ROW OUT,IDC-Header_2x12_P2.54mm_Vertical,Bottom,6.043,19.26,180.0,,
+Engine,J706,MAIN UP,IDC-Header_2x03_P2.54mm_Vertical,Bottom,6.043,64.98,180.0,,
+Engine,J707,MAIN DOWN,IDC-Header_2x03_P2.54mm_Vertical,Bottom,6.043,87.84,180.0,,
+Engine,J708,POWER,IDC-Header_2x05_P2.54mm_Vertical,Bottom,44.42,76.67,180.0,,
+Engine,J711,Engine A,PinHeader_1x36_P2.54mm_Vertical,Top,11.46,2.75,0.0,,"Straight 1x36 male header 2.54 mm, 2.5 mm body"
+Engine,J712,Engine C,PinHeader_1x36_P2.54mm_Vertical,Top,34.45,2.75,0.0,,"Straight 1x36 male header 2.54 mm, 2.5 mm body"
+Engine,U701,SSI2164,SOIC-16_3.9x9.9mm_P1.27mm,Top,20.55,16.75,270.0,,"Fit first, before headers"
+Engine,U704,SSI2164,SOIC-16_3.9x9.9mm_P1.27mm,Top,20.55,48.75,270.0,,"Fit first, before headers"
+Engine,U706,SSI2164,SOIC-16_3.9x9.9mm_P1.27mm,Top,20.55,80.75,270.0,,"Fit first, before headers"

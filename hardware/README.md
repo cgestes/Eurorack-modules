@@ -16,9 +16,21 @@ Use [Panel.pretty](Panel.pretty/) for candidate parts. The KiCad footprints use 
 
 T18 describes the spline. For the Tayda RV9312NO-KQ15A6.0 family, the shaft is 6 mm across and the overall extension is 15 mm including 5 mm of thread. Use a matching knob. Many existing NLC BOM entries specify a 6.35 mm round shaft. Recheck knob fit, diameter, pointer indexing, bushing height, tab clearance and any centre detent when changing series. The 4 HP NLC panels use knobs up to 10 mm in diameter.
 
+## Eurorack footprint references
+
+The [4ms KiCad library](https://github.com/4ms/4ms-kicad-lib) provides a second check against the supplier drawings. Compare coordinates relative to the shaft or jack barrel after rotating the footprint into the same orientation. Check the drill shape and pin mapping separately.
+
+| Published design | What it confirms for our boards |
+|---|---|
+| [4ms Alpha RD901F-40](https://github.com/4ms/4ms-kicad-lib/blob/ccc186624361e6f2e03fb4bc72cf88c13fbd4392/footprints/4ms_Potentiometer.pretty/Pot_9mm_DShaft_Alpha_RD901F-40.kicad_mod#L267-L302) | Its D-shaft version matches our single T18 pot’s 9.60 mm bracket centres, 2.50 mm pin pitch and 7.50 mm row offset. Its slots measure 1.80 × 1.10 mm. Our longer slots retain those centres. Use the RD902F drawing below for the dual pot. |
+| 4ms [PJ398SM mono](https://github.com/4ms/4ms-kicad-lib/blob/ccc186624361e6f2e03fb4bc72cf88c13fbd4392/footprints/4ms_Jack.pretty/EighthInch_PJ398SM.kicad_mod#L182-L201) and [PJ366ST stereo](https://github.com/4ms/4ms-kicad-lib/blob/ccc186624361e6f2e03fb4bc72cf88c13fbd4392/footprints/4ms_Jack.pretty/EighthInch_Stereo_PJ366ST.kicad_mod#L205-L224) | [Thonk](https://www.thonk.co.uk/shop/thonkiconn/) lists PJ398SM, PJ301M-12 and WQP518MA as interchangeable mono jacks. Both 4ms footprints use round drills with 10.97 mm between the outer contact centres. Our slotted footprints use 11.40 mm. Check the middle contact against the schematic for normal (mono) or ring (stereo). |
+| [CEM3340 Eurorack VCO](https://github.com/newdigate/kicad-vco3340) · [control PCB](https://github.com/newdigate/kicad-vco3340/blob/a02d15d276ff7017c93ace2f9c1f252c2ad49c62/hardware/middle/VCO-Simple-Middle.kicad.kicad_pcb#L151-L171) | All eight mono jacks match our contact centres after a 180° rotation. Measured from the barrel in our PCB coordinates, sleeve, normal and tip lie at Y = −6.48, −3.38 and +4.92 mm. The VCO uses round drills. |
+
 ## Potentiometer bracket geometry
 
 The drawings dimension the **outside edges** of two equal slots. Subtract one full slot length to get centre spacing. Numbers below are nominal millimetres. Confirm tab shape, plating allowance and the fabricator's finished slot tolerances on a sample.
+
+The footprints keep the centres and widths from the drawings. To exceed [JLCPCB’s 2:1 plated-slot minimum](https://jlcpcb.com/capabilities/pcb-capabilities), they use 2.30 × 1.10 mm slots on both Alpha variants, 2.50 × 1.20 mm on the Tayda alternative and 2.10 × 1.00 mm on both Thonkiconn jacks. Lengths include both rounded ends. The Alpha openings are 0.30 mm longer than the drawing’s upper limit. Dry-fit the brackets and align the controls with the panel before soldering.
 
 | Drawing | Outside span | Slot length × width | Centre spacing | Offset from shaft |
 |---|---:|---:|---:|---:|
@@ -29,6 +41,8 @@ The drawings dimension the **outside edges** of two equal slots. Subtract one fu
 The signal terminals have 2.50 mm pitch. The first row is 7.50 mm from the shaft and the second dual row is 10 mm away. Check 1 and 4 at CCW, 2 and 5 as wipers and 3 and 6 at CW. KiCad 10's standard Alpha RD901F and RD902F slotted footprints independently give 9.60 and 9.50 mm centre spacing. The linked drawings describe representative variants. Check actual controls before committing to a PCB.
 
 ## Existing NLC fit risk
+
+The NLC A0 footprints retain 1.80 × 1.10 mm bracket slots at the same centres as the B:MIX single pot. The checker verifies each design against its own drill dimensions. Confirm acceptance of the shorter NLC slots with the fabricator before ordering.
 
 **Corrected in CAD on 2026-12-22; physical fit remains unverified.** Earlier readback of the A0 electronics PCBs found 11.40 mm between the slot centres at all 50 Alpha sites. The [Alpha A-1848 drawing](https://www.taydaelectronics.com/datasheets/files/A-1848alpha.pdf) and [RD901F family drawing, p. 5](../NLC/hardware/reference/alpha-rd901f-series.pdf#page=5) indicate 9.60 mm. Each old slot was 0.90 mm too far from the shaft relative to that pattern. Tayda A-5623 would require a 0.95 mm shift per side and a different slot width. The signal pitch and 7.50 mm row offset agree.
 

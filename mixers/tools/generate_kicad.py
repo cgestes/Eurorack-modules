@@ -27,7 +27,7 @@ def chip_power(p,x,y,chip,pitch=12):
  """Supply pins and 100 nF per rail for one chip."""
  k=chip['kind'];count=len(DB[k]['units'])
  assert chip['used']==count-1,chip
- single=k in ('TLV9064','74HC14','TLV1702')
+ single=k in ('TLV9064','74HC14','LM2903B')
  rails=[F] if single else [V,M]
  p.obj(k,x,y,ref=chip['ref'],u=count,rp=(0,-8),vp=(0,-6.4))
  p.left(x-7,y-3,rails[0]);p.left(x-7,y+3,G if single else M)
@@ -45,10 +45,11 @@ def tile_power(p,*places,pitch=12):
  assert len(chips)==len(places)
  for c,(x,y) in zip(chips,places):chip_power(p,x,y,c,pitch)
 
-def led(p,x,y,signals,key,colours,r_in,at,attack=None,peak=None,name='LVL'):
+def led(p,x,y,signals,key,colours,r_in,at,attack=None,peak=None,name='LVL',env=None):
  """Peak detector and LED driver. (x,y) is the first signal, at is the op-amp centre.
 
  r_in isolates the audio from each diode. With a peak tap, attack sets the envelope after it.
+ env names the envelope when it crosses to the control board.
  The emitter resistor sets the LED current, so the LEDs need no resistor of their own."""
  for j,s in enumerate(signals):
   h=y+7*j
@@ -61,6 +62,7 @@ def led(p,x,y,signals,key,colours,r_in,at,attack=None,peak=None,name='LVL'):
   p.wire((x+20,y),(x+20,y-5));p.label(x+20,y-5,peak)
   p.R(x+28,y,attack);p.wire((x+20,y),(x+24,y));n=x+36;p.wire((x+32,y),(n,y))
  else:p.wire((x+20,y),(n,y))
+ if env:p.wire((x+20,y),(x+20,y-5));p.label(x+20,y-5,env)
  p.shunt(n,y,'C',v.C_MET);p.wire((n,y),(n+14,y))
  p.R(n+18,y,v.R_DIVT);p.wire((n+22,y),(n+29,y));p.shunt(n+26,y,'R',v.R_DIVB);p.label(n+29,y,name)
  X,Y=at
@@ -92,6 +94,12 @@ def cell(p,x,y,ctrl):
  p.wire((x+16,y+3),(xo-13,y+3));p.left(xo-8,yo+3,G)
  return xo+12,yo
 
+def probe(p,number,x,y,net):
+ # Local labels preserve the original hierarchical net names and channel instances.
+ fp='MixerLocal:TestPad_1.0mm' if number==6 else None
+ p.obj('Probe',x,y,net.lstrip('@'),ref=f'TP{number}',fp=fp)
+ p.left(x-3,y,net)
+
 def channel(b,i):
  p=Page(b,'Channel_'+i,'Stereo channel    /    Input buffer, VCA, level, mute and meter','One sheet, six copies. L normals to R. The level knob, the mute ramp and B:CV add up as decibels of attenuation.',file='Channel',tile=int(i),left=('CV',))
  p.heading(15,30,'01     AC input and inverting buffer');p.heading(112,30,'02     SSI2164 Class AB VCA')
@@ -103,13 +111,14 @@ def channel(b,i):
   if not j:p.label(30,y,'MONO')
   p.R(42,y,v.R_RF);p.wire((46,y),(54,y))
   p.shunt(50,y,'C',v.C_RF,dist=7)
+  p.wire((50,y),(50,y-5));p.label(50,y-5,f'>RF_{s}=RF{t}')
   p.C(58,y,v.C_AC,fp=C1206);p.wire((62,y),(64,y))
   p.invert(91,y+3,v.R_IN,v.R_IN,cf=v.C_IN)
   p.wire((103,y+3),(118,y+3));p.label(105,y+3,'N_'+s)
   o,h=cell(p,138,y+3,'VC_'+s);p.right(o,h,f'>POST_{s}=POST{t}')
 
  p.heading(224,30,'03     Input meter, before level and mute')
- led(p,236,40,['N_L','N_R'],'sig'+i,[('GREEN','LIVE'),('RED','MUTE')],v.R_MIN,(246,82))
+ led(p,236,40,['N_L','N_R'],'sig'+i,[('GREEN','LIVE'),('RED',f'>MUTE=MUTE{i}')],v.R_MIN,(246,82),env=f'>PEAK=PEAK{i}')
  p.line(14,122,315,122)
 
  p.heading(15,128,'04     ON / OFF / (TEMP) switch and level knob')
@@ -121,15 +130,16 @@ def channel(b,i):
  p.R(32,158,v.R_DEB);p.wire((36,158),(54,158));p.shunt(42,158,'C',v.C_DEB,end=F,dist=7)
  p.unit('74HC14',60,158,common=True);p.unit('74HC14',84,158,common=True)
  p.wire((66,158),(78,158));p.wire((71,158),(71,151));p.label(71,151,'LIVE')
- p.right(90,158,'MUTE')
+ p.right(90,158,f'>MUTE=MUTE{i}')
  b.mechanic['vol'+i]=p.obj('Pot',27,188,v.POT_LEVEL)
  p.left(27,182,G);p.left(27,194,F)
  p.wire((34,188),(48,188));p.shunt(41,188,'R',v.R_TAPER,dist=7)
+ p.wire((48,188),(48,182));p.label(48,182,f'>KNOB=KNOB{i}')
  p.R(52,188,v.R_LVL);p.wire((56,188),(74,188));p.shunt(62,188,'C',v.C_LVL,dist=7)
  p.follow(82,185,CTL,dest='V_LVL')
 
  p.heading(115,128,'05     Click-free mute ramp and B:CV input')
- p.R(144,154,v.R_CLOSE);p.left(132,154,'MUTE');p.wire((132,154),(140,154));p.wire((148,154),(176,154))
+ p.R(144,154,v.R_CLOSE);p.left(132,154,f'>MUTE=MUTE{i}');p.wire((132,154),(140,154));p.wire((148,154),(176,154))
  # Half of a pair, so that every Schottky diode comes from one family.
  p.wire((134,154),(134,144),(135,144));p.obj('PairKL',139,144,v.D_COMK);p.nc(143,137);p.wire((143,144),(147,144))
  p.R(151,144,v.R_OPEN);p.wire((155,144),(160,144),(160,154))
@@ -152,6 +162,8 @@ def channel(b,i):
   p.right(299,ys+3,'VC_'+s)
  p.txt(16,214,'Use 0.1% resistors in the 68k, 20k and gain-sum positions. They set the left/right match.',.95)
  tile_power(p,(241,112),(290,112),pitch=9)
+ for j,s in enumerate('LR'):
+  probe(p,9+2*int(i)+j,300,159+35*j,'VC_'+s)
 
 def summer(b,c):
  """One stereo bus. Used for the B:MIX main bus and, as a shared sheet, for the three B:SEND banks."""
@@ -178,8 +190,8 @@ def summer(b,c):
   p.shunt(x+115,77,'R',v.R_UPG)
   p.right(x+140,74,bus)
   p.R(x+44,108,v.R_LINK);p.left(x+40,108,bus);p.right(x+48,108,io('>','DN_'+s,'DN'+t))
-  p.R(x+86,108,v.R_OUT,fp=R1206);p.left(x+82,108,bus);p.right(x+90,108,'OUT_'+s)
-  jack(p,x+122,112,('main'+s if mix else 'out'+t),'OUT '+s,'OUT_'+s,None)
+  p.R(x+86,108,v.R_OUT,fp=R1206);p.left(x+82,108,bus);out=('@' if mix else '')+'OUT_'+s;p.right(x+90,108,out)
+  jack(p,x+122,112,('main'+s if mix else 'out'+t),'OUT '+s,out,None)
  p.line(14,124,315,124)
  if mix:
   for j,s in enumerate('LR'):
@@ -192,13 +204,13 @@ def summer(b,c):
   tile_power(p,(196,165))
  p.txt(16,204,'Use 0.1% resistors in the sum and in both 10k legs of the second op-amp.',.95)
 
-def headphones(b):
+def headphones(b, *, jack_probes=False):
  p=Page(b,'Headphones','Headphones    /    Volume, buffer and output','Passive volume control, OPA1688 follower and 22 ohm output resistors.')
  for j,s in enumerate('LR'):
   y=58+j*46
   p.C(34,y-6,v.C_AC,fp=C1206)
   p.left(30,y-6,'@BUS_'+s);p.wire((38,y-6),(54,y-6))
-  p.R(58,y-6,v.R_PH);p.wire((62,y-6),(84,y-6))
+  p.R(58,y-6,v.R_PH);p.wire((62,y-6),(84,y-6));p.label(70,y-6,'@HPT_'+s)
   ref=p.obj('Dual',84,y,v.POT_AUDIO,ref=b.mechanic.get('phones'),u=j+1);b.mechanic['phones']=ref
   p.left(84,y+6,G)
   p.wire((91,y),(136,y));p.shunt(106,y,'R',v.R_PHW,dist=8)
@@ -206,6 +218,11 @@ def headphones(b):
   p.wire((155,y-3),(170,y-3));p.R(174,y-3,v.R_PHO,fp=R1206);p.right(178,y-3,'PH_'+s)
  b.mechanic['hpjack']=p.obj('TRS',268,80,'TRS 3.5')
  for j,s in enumerate(['PH_L','PH_R',G]):p.left(260,76+4*j,s)
+ for j,s in enumerate('LR'):
+  probe(p,7+j,49,66+46*j,'@BUS_'+s)
+  if jack_probes:
+   p.txt(198,55+46*j,('TP9    PH_L    J703 tip','TP10    PH_R    J703 ring')[j])
+  else:probe(p,9+j,208,55+46*j,'PH_'+s)
  note(p,16,144,'Before use','No relay and no limiter. Unplug the headphones before switching the rack on or off.',f'{v.R_PH} per side reduces drive. Check stereo heating at full volume with sustained signals.','Test on 32 ohm and 250 ohm dummy loads before wearing headphones.')
 
 def indicators(b):
@@ -220,7 +237,7 @@ def indicators(b):
   p.heading(15,y-13,'OUTPUT   '+s)
   p.R(42,y-3,v.R_DIVT);p.left(38,y-3,'@PK_'+s)
   p.wire((46,y-3),(82,y-3));p.shunt(56,y-3,'R',v.R_DIVB)
-  p.unit('TLV1702',90,y);p.left(82,y+3,'TRIP')
+  p.unit('LM2903B',90,y);p.left(82,y+3,'TRIP')
   p.R(112,y,v.R_DIS);p.wire((98,y),(108,y));p.wire((116,y),(152,y))
   p.R(126,y-8,v.R_HOLD,True);p.left(126,y-12,F);p.wire((126,y-4),(126,y))
   p.shunt(137,y,'C',v.C_HOLD)
@@ -236,7 +253,7 @@ def indicators(b):
    p.unit('74HC14',x,180);p.left(x-6,180,G);p.nc(x+6,180)
   p.txt(54,193,'Spare logic inputs held low.')
  else:
-  p.unit('TLV1702',88,209);p.left(80,206,G);p.left(80,212,'TRIP');p.nc(96,209)
+  p.unit('LM2903B',88,209);p.left(80,206,G);p.left(80,212,'TRIP');p.nc(96,209)
   p.follow(150,209,CTL,src='TRIP')
   p.txt(175,206,'Spare comparator and op-amp, parked on TRIP.')
 
@@ -362,7 +379,7 @@ def links(b):
  p.line(14,179,315,179)
  note(p,16,184,'Cables','Never join two outputs. Power off before changing an internal cable.','Check the height and bend radius of each keyed header during layout.')
 
-def supply(b):
+def supply(b, *, rear_probes=False):
  cv=b.name=='B-CV'
  p=Page(b,'Supply','Power entry    /    Polarity protection, filtering and +5 V','Series MOSFETs block reversed power. Ferrites and electrolytics keep supply hash out.')
  p.heading(16,33,'01     Eurorack power and MOSFET protection')
@@ -387,6 +404,14 @@ def supply(b):
  for a,val in [(183,v.C_REG),(195,v.C_BYP),(230,v.C_BYP),(243,v.C_REG)]:p.shunt(a,52,'C',val)
  p.R(274,59,v.R_PRELOAD,True);p.left(274,55,F);p.left(274,63,G)
  p.txt(261,71,'Minimum load')
+ if b.name=='B-MIX':
+  p.heading(16,117,'Bench checks    /    '+('Probe on Engine rear' if rear_probes else 'Probe before stacking'))
+  for j,net in enumerate((V,M,F,G,'RAW_P','RAW_N')):
+   x,y=36+(j%3)*38,126+13*(j//3)
+   if rear_probes and j==5:
+    p.obj('Probe',x,y,net.lstrip('@'),ref='TP6',fp='MixerLocal:TestPad_1.5mm')
+    p.left(x-3,y,net)
+   else:probe(p,j+1,x,y,net)
  note(p,163,85,'Layout','Check the -12 V electrolytic: + to ground, - to -12 V. Give the regulator copper.','Keep LED and headphone returns away from the summing and SSI2164 grounds.' if b.name=='B-MIX' else 'Keep the +5 V loops short.')
  if cv:note(p,16,103,'Single supply','The -12 V pins are open on purpose.')
  assert all(c['used']==len(DB[c['kind']]['units'])-1 for c in b.packages),'every chip section must be used or parked'
@@ -401,7 +426,7 @@ def index(b,rows,notes):
  """Index sheet: rows of (y, column pitch, box width, pages)."""
  for y,pitch,w,pages in rows:
   for n,c in enumerate(pages):b.root.sheet(c,16+(18 if c.io else 0)+n*pitch,y,w)
- note(b.root,16,190,b.name.replace('-',':')+'    '+v.REV,*notes)
+ note(b.root,16,190,b.name.replace('-',':')+'    '+(v.MIX_REV if b.name=='B-MIX' else v.REV),*notes)
 
 def build(dest):
  dest.mkdir(parents=True,exist_ok=False)
