@@ -14,7 +14,7 @@ A standalone six-channel stereo mixer can grow in two directions. Add a send ban
 
 **A2.9** uses three main chips: OPA1679 for audio, SSI2164 (Class AB) for the VCAs and TLV9064 for control. Each stereo channel takes one OPA1679, one TLV9064 and half an SSI2164. Sends are taken after level, balance and mute. All three modules together use 48 different passives and semiconductors. See [what changed in A2.9](kicad/README.md#what-changed-in-a29).
 
-**The B:MIX board files predate A2.9 and do not match it.** The headphone drive and output peak detectors have changed. The horizontal row receivers, startup behaviour and extreme balance settings still need review on hardware. See [hardware preparation](PREPARATION.md) and the [1:1 fit study](kicad/Checks/fit.svg). Typical idle current is 111 mA on +12 V and 77 mA on −12 V for B:MIX, 67 and 48 mA for B:SEND, and 33 mA on +12 V for B:CV. Nothing has been built or measured yet.
+**B:MIX is laid out and routed** as a stack of two 4-layer boards, with files for machine assembly on one side of each. See [the boards](kicad/README.md#b-mix-boards). B:SEND and B:CV are schematics only, and their routing is on hold. The headphone drive and output peak detectors have changed. The horizontal row receivers, startup behaviour and extreme balance settings still need review on hardware. See [hardware preparation](PREPARATION.md) and the [1:1 fit study](kicad/Checks/fit.svg). Typical idle current is 111 mA on +12 V and 77 mA on −12 V for B:MIX, 67 and 48 mA for B:SEND, and 33 mA on +12 V for B:CV. Nothing has been built or measured yet.
 
 ## 12 × 12 stereo
 

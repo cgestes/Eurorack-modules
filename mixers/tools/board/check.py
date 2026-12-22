@@ -89,6 +89,25 @@ def main(netlist, folder, report):
         res['vias'] = vias['vias']
         res['via_hole_to_pad_mm'] = vias['tightest_hole_to_smd_pad_mm']
 
+        # 4b. Room for the assembly line. JLCPCB asks for 2.5 mm from the component body to the board edge.
+        edge = b.GetBoardEdgesBoundingBox()
+        def margin(q):                                       # .05: half the outline width
+            return mm(min(q.GetLeft() - edge.GetLeft(), q.GetTop() - edge.GetTop(), edge.GetRight() - q.GetRight(), edge.GetBottom() - q.GetBottom())) - .05
+        body, pads = [], []
+        for f in b.GetFootprints():
+            if f.GetAttributes() & p.FP_SMD:
+                shapes = [g for g in f.GraphicalItems() if g.GetLayer() in (p.F_Fab, p.B_Fab) and g.GetClass() == 'PCB_SHAPE']
+                assert shapes, (f.GetReference(), 'no body outline')
+                body.append((min(margin(g.GetBoundingBox()) for g in shapes), f.GetReference()))
+                pads.append((min(margin(q.GetBoundingBox()) for q in f.Pads()), f.GetReference()))
+        assert min(body)[0] >= d.EDGE_SMD, sorted(body)[:10]
+        res['smd_body_to_edge_mm'], res['smd_pad_to_edge_mm'] = [round(min(v)[0], 3) for v in (body, pads)]
+
+        # 4c. One side for the assembly machine. The hand-soldered exceptions are listed in design.py.
+        for f in b.GetFootprints():
+            if f.GetAttributes() & p.FP_SMD and f.GetReference() not in d.HAND_REAR and not f.GetValue() in ('GREEN', 'RED'):
+                assert ('B' if f.IsFlipped() else 'F') == d.MACHINE[name], (f.GetReference(), 'wrong side for the machine')
+
         # 5. Planes: one GND island on In1, no signal tracks on the inner layers.
         inner = [t for t in b.GetTracks() if t.Type() == p.PCB_TRACE_T and t.GetLayer() in (p.In1_Cu, p.In2_Cu)]
         assert not inner, 'track on a plane layer'

@@ -1,0 +1,22 @@
+Value,Quantity,Designator,Footprint,Board,Panel side,LCSC Part #,Part
+GREEN,8,D102 D202 D302 D402 D502 D602 D702 D704,LED_0402_1005Metric,control,bottom,C434449,SZYY0402YG
+RED,8,D103 D203 D303 D403 D503 D603 D705 D706,LED_0402_1005Metric,control,bottom,C130719,NCD0402R1
+IN L,6,J101 J201 J301 J401 J501 J601,PJ301M12,control,bottom,,
+IN R,6,J102 J202 J302 J402 J502 J602,PJ301M12,control,bottom,,
+OUT L,1,J701,PJ301M12,control,bottom,,
+OUT R,1,J702,PJ301M12,control,bottom,,
+TRS 3.5,1,J703,PJ366ST,control,bottom,,
+CV IN,1,J704,IDC-Header_2x13_P2.54mm_Vertical,main,bottom,,
+ROW OUT,1,J705,IDC-Header_2x12_P2.54mm_Vertical,main,bottom,,
+MAIN UP,1,J706,IDC-Header_2x03_P2.54mm_Vertical,main,bottom,,
+MAIN DOWN,1,J707,IDC-Header_2x03_P2.54mm_Vertical,main,bottom,,
+POWER,1,J708,IDC-Header_2x05_P2.54mm_Vertical,main,bottom,,
+CONTROL A,1,J709,Stack_1x36_pins,control,top,,
+MAIN A,1,J710,Stack_1x36_socket,main,top,,
+CONTROL C,1,J711,Stack_1x36_pins,control,top,,
+MAIN C,1,J712,Stack_1x36_socket,main,top,,
+B100k,6,RV101 RV201 RV301 RV401 RV501 RV601,Alpha_T18_single,control,bottom,,
+A10k,1,RV701,Alpha_T18_dual,control,bottom,,
+ON-OFF-(ON),6,SW101 SW201 SW301 SW401 SW501 SW601,DW9,control,bottom,,
+TLV9064,6,U102 U202 U302 U402 U502 U602,SOIC-14_3.9x8.7mm_P1.27mm,main,bottom,C388176,TLV9064IDR
+SSI2164,3,U701 U704 U706,SOIC-16_3.9x9.9mm_P1.27mm,main,bottom,,SSI2164S from Sound Semiconductor. The V2164 is not a checked substitute

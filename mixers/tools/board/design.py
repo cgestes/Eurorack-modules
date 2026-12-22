@@ -15,7 +15,9 @@ OUTLINE = (0.6, 9.25, 49.88, 119.25)      # left, top, right, bottom: 110 mm hig
 OFFSET = (100.0, 40.0)                    # panel origin on the KiCad sheet
 
 TRACK, CLEARANCE, POWER_TRACK, GROUND_TRACK = 0.2, 0.15, 0.5, 0.3
-VIA, DRILL = 0.6, 0.3
+VIA, DRILL = 0.5, 0.3
+EDGE_SMD = 2.5                            # JLCPCB: component body to board edge
+COURTYARD = 0.15                          # KiCad courtyards reach at least this far past the pads
 RAILS = ('+12A', '-12A', '+5C')
 POWER_NETS = RAILS + ('/Supply/RAW_P', '/Supply/RAW_N', 'Net-(Q703-S)', 'Net-(Q704-S)')
 
@@ -41,11 +43,16 @@ def board_of(ref):
     return 'control' if kind + number in CHANNEL_CONTROL else 'main'
 
 
+# The assembly machine works on one side of each board: the side that faces the other board.
+# Everything else is soldered by hand: panel parts, headers, the LEDs, and these chips on the rear of the main board.
+MACHINE = {'control': 'B', 'main': 'F'}
+HAND_REAR = ('U701', 'U704', 'U706', 'U102', 'U202', 'U302', 'U402', 'U502', 'U602')
+
 # Each 100 nF, the chip it serves and its supply pin.
 SUPPLY = {'OPA1679': {'+12A': '4', '-12A': '11'}, 'SSI2164': {'+12A': '16', '-12A': '9'},
           'OPA1688': {'+12A': '8', '-12A': '4'}, 'TLV9064': {'+5C': '4'},
-          '74HC14': {'+5C': '14'}, 'TLV1702': {'+5C': '8'}}
-GROUND = {'TLV9064': '11', '74HC14': '7', 'TLV1702': '4', 'SSI2164': '8'}
+          '74HC14': {'+5C': '14'}, 'LM2903B': {'+5C': '8'}}
+GROUND = {'TLV9064': '11', '74HC14': '7', 'LM2903B': '4', 'SSI2164': '8'}
 BYPASS = {'C722': 'U701', 'C723': 'U701', 'C724': 'U702', 'C725': 'U703', 'C726': 'U704', 'C727': 'U704',
           'C728': 'U705', 'C729': 'U706', 'C730': 'U706', 'C731': 'U707', 'C732': 'U708', 'C733': 'U708',
           'C734': 'U709', 'C735': 'U709', 'C736': 'U710', 'C737': 'U711'}
@@ -105,6 +112,9 @@ MARKS = {'control': [],
                   (6.0, 26.9, 'MAIN UP', 1.0), (6.0, 29.2, 'CV IN', 1.0), (6.0, 97.0, 'MAIN DOWN', 1.0)]}
 # Kept free of parts on the rear, so that these labels stay readable.
 RESERVED = {'control': [], 'main': [(38.8, 48.7, 48.8, 53.3), (39.8, 75.0, 47.8, 77.0), (1.0, 25.9, 11.0, 30.2), (1.0, 96.0, 11.0, 98.0)]}
+
+# The printed pin 1 arrow beside each cable header on the left.
+RESERVED['main'] += [(10.8, y - .7, 12.1, y + .7) for y in (15.0, 36.0, 104.0)]
 
 # Virtual grounds that collect six channels each. Every millimetre picks up noise.
 BUS_NODES = tuple(f'Net-(U708{s}-−)' for s in 'ABCD')

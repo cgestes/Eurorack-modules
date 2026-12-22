@@ -16,7 +16,10 @@ import via_rules
 from netlist import load
 
 SHARED = Path('/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints')
-mm = p.FromMM
+def mm(v):
+    return round(v * 1e6)                 # p.FromMM cuts off, which can leave a track end 1 nm beside its neighbour
+
+
 LAYER = {'F.Cu': p.F_Cu, 'In1.Cu': p.In1_Cu, 'In2.Cu': p.In2_Cu, 'B.Cu': p.B_Cu}
 
 
@@ -227,12 +230,28 @@ def prepare(netlist, placements, board, folder):
     print(slug(board), len(parts), 'parts', b.GetNetCount(), 'nets')
 
 
+def split_joints(lines):
+    """Cut a track where another track of the same net ends on it, so that every joint is end to end."""
+    tracks = [q.split() for q in lines if q.startswith('T')]
+    ends = {}
+    for _, net, layer, x, y, X, Y, _ in tracks:
+        ends.setdefault((net, layer), set()).update([(float(x), float(y)), (float(X), float(Y))])
+    out = [q for q in lines if not q.startswith('T')]
+    for kind, net, layer, x, y, X, Y, width in tracks:
+        a, b = (float(x), float(y)), (float(X), float(Y))
+        size = math.dist(a, b)
+        cuts = [q for q in ends[net, layer] if .001 < math.dist(a, q) and .001 < math.dist(b, q) and math.dist(a, q) + math.dist(q, b) - size < 1e-6]
+        path = [a, *sorted(cuts, key=lambda q: math.dist(a, q)), b]
+        out += [f'T {net} {layer} {u[0]} {u[1]} {v[0]} {v[1]} {width}' for u, v in zip(path, path[1:])]
+    return out
+
+
 def finish(board, folder):
     folder = Path(folder)
     file = folder / (slug(board) + '.kicad_pcb')
     b = p.LoadBoard(str(file))
     names = json.loads(file.with_suffix('.route.nets').read_text())
-    for line in file.with_suffix('.route.out').read_text().splitlines():
+    for line in split_joints(file.with_suffix('.route.out').read_text().splitlines()):
         kind, net, *v = line.split()
         v = [float(q) for q in v]
         if kind == 'T':

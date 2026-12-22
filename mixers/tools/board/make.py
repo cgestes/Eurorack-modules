@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rebuild, route and check both B:MIX boards from the schematic and the saved placements.
 
-  python3 make.py                 replaces B-MIX-control and B-MIX-main in kicad/B-MIX (about a minute)
+  python3 make.py                 replaces B-MIX-control and B-MIX-main in kicad/B-MIX (about two minutes)
   python3 make.py --check         only checks the boards that are there, and rewrites the reports
   python3 make.py --place         finds a new placement first (about 5 minutes more)
 
@@ -17,7 +17,7 @@ import design as d
 CLI = os.environ.get('KICAD_CLI') or '/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli'
 KPY = '/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3'
 CHECKS = d.MIXERS / 'kicad/Checks'
-ROUTE_SECONDS = '90'
+ROUTE_SECONDS = '110'
 
 
 def sh(*args, **kw):

@@ -11,25 +11,8 @@ from pathlib import Path
 import design as d
 
 HERE = Path(__file__).resolve().parent
-MARGIN = {'control': .10, 'main': .20}
+MARGIN = {'control': .10, 'main': .10}
 KEEP = .30                                # room around through-hole pads
-
-
-def cell_of(ref, board):
-    """Parts with the same key are copies of each other. Returns key and offset in mm."""
-    kind, copy, number = d.split(ref)
-    if copy < 7:
-        if board == 'control':            # shared chips take the only wide corridor, so nothing repeats here
-            return ref, 0
-        return f'{kind}{number}/{(copy - 1) % 2}', 32 * ((copy - 1) // 2)
-    if board == 'main':
-        for group in (('U701', 'U704', 'U706'), ('C722', 'C726', 'C729'), ('C723', 'C727', 'C730')):
-            if ref in group:
-                return group[0], 32 * group.index(ref)
-        if kind == 'R' and 63 <= int(number) <= 74:
-            n = int(number) - 63
-            return f'link{n % 4}', 32 * (n // 4)
-    return ref, 0
 
 
 def weight(name, pins, value):
@@ -53,14 +36,13 @@ def problem(data, board, start=None):
     cells, lines = {}, []
     for r in refs:
         box = data['geo'][parts[r][1]]['box']
-        key, dy = cell_of(r, board)
-        cell = cells.setdefault(key, len(cells)) if r not in fixed else 0
+        cell = cells.setdefault(r, len(cells)) if r not in fixed else 0
         if r in fixed:
             x, y, a, s = fixed[r]
             pos = (x, y, a // 90, int(s == 'B'), 0, 1, 0)
         else:
-            x, y, a, s = (start or {}).get(r, (25, 60, 0, 'B' if board == 'control' else 'F'))
-            pos = (x, y, a // 90, int(s == 'B'), cell, 0, dy)
+            x, y, a, s = (start or {}).get(r, (25, 60, 0, 'B' if r in d.HAND_REAR else d.MACHINE[board]))
+            pos = (x, y, a // 90, int(s == 'B'), cell, 0, 0)
         lines.append(' '.join(map(str, [r, *box, *pos, len(pads[r]), *[v for q in pads[r] for v in (q['x'], q['y'])]])))
     obstacles = []
     for r, (x, y, a, s) in fixed.items():
@@ -98,13 +80,15 @@ def problem(data, board, start=None):
             nets.append((16, [(cap, '1'), (chip, d.SUPPLY[value[chip]][rail])]))
             if value[chip] in d.GROUND:
                 nets.append((1, [(cap, '2'), (chip, d.GROUND[value[chip]])]))
-    mates = [(cap, chip, 40) for cap, chip in d.BYPASS.items() if cap in parts] if board == 'main' else []
+    mates = []                           # parts to keep on one side. The sides are fixed now
     nets += [(w, pins) for pins, w in d.CLOSE if all(r in parts for r, _ in pins)]
     if board == 'control':                # the headphone amplifier takes +12 and -12 V straight from the stack
         nets += [(1, [('J711', '29'), ('C734', '1')]), (1, [('J711', '30'), ('C735', '1')])]
     # Few tracks fit between the pins of a stack row, so crossing one costs extra.
     walls = [2, d.STACK_X['J710'], 3, d.STACK_X['J712'], 3] if board == 'main' else [0]
-    out = [' '.join(map(str, [*d.OUTLINE, MARGIN[board], int(board == 'main'), .05, 1.2 if board == 'main' else 0, len(refs), len(obstacles), len(nets), len(stripes), *walls]))]
+    inset = d.EDGE_SMD - d.COURTYARD
+    edge = [v + (inset if i < 2 else -inset) for i, v in enumerate(d.OUTLINE)]
+    out = [' '.join(map(str, [*edge, MARGIN[board], 0, 0, 0, len(refs), len(obstacles), len(nets), len(stripes), *walls]))]
     out += lines + [' '.join(map(str, o)) for o in obstacles]
     out += [' '.join(map(str, [w, len(pins), *[v for r, n in pins for v in (index[r], pad(r, n))]])) for w, pins in nets]
     out += [' '.join(map(str, s)) for s in stripes]

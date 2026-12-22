@@ -5,209 +5,213 @@
  },
  "panel_sites": 36,
  "control": {
-  "sha256": "02a916811b590a9e7fd6363323195bb4f529ed94ab1030f0f81c73fa815cca26",
+  "sha256": "7021f2f8df36c4222b61673d36fdd7e8e3a1304137e858ad9a9137892894832f",
   "size_mm": [
    49.28,
    110.0
   ],
-  "vias": 397,
-  "via_hole_to_pad_mm": 0.1727,
+  "vias": 416,
+  "via_hole_to_pad_mm": 0.169,
+  "smd_body_to_edge_mm": 3.275,
+  "smd_pad_to_edge_mm": 3.07,
   "planes": {
    "In1.Cu GND": {
-    "copper_mm2": 4403,
+    "copper_mm2": 4408,
     "stubs_mm2": []
    },
    "In2.Cu +5C": {
-    "copper_mm2": 4173,
+    "copper_mm2": 4216,
     "stubs_mm2": []
    }
   },
   "bypass_worst": [
    [
-    2.67,
-    0.9,
-    "C735",
-    "U709.4",
-    "same side"
-   ],
-   [
-    2.5,
-    0.94,
-    "C731",
-    "U707.4",
-    "same side"
-   ],
-   [
-    2.5,
-    0.94,
+    2.16,
+    0.69,
     "C724",
     "U702.4",
     "same side"
    ],
    [
-    2.25,
-    0.86,
+    2.16,
+    0.68,
+    "C731",
+    "U707.4",
+    "same side"
+   ],
+   [
+    1.95,
+    0.69,
     "C734",
     "U709.8",
     "same side"
    ],
    [
-    2.09,
-    1.55,
-    "C736",
-    "U710.8",
+    1.6,
+    0.69,
+    "C735",
+    "U709.4",
     "same side"
    ],
    [
-    1.79,
-    0.94,
+    1.59,
+    0.67,
     "C737",
     "U711.14",
     "same side"
+   ],
+   [
+    1.59,
+    0.67,
+    "C728",
+    "U705.14",
+    "same side"
    ]
   ],
-  "bypass_ground_via_worst": 1.55,
+  "bypass_ground_via_worst": 0.69,
   "bypass_opposite_side": 0,
   "supply_track_mm_by_width": {
-   "0.3": 16.4,
-   "0.5": 53.5
+   "0.3": 17.6,
+   "0.5": 27.2
   },
   "summing_nodes": {
    "count": 4,
    "worst_mm": [
     [
-     10.2,
-     "Net-(U709A-−)"
-    ],
-    [
-     7.5,
+     25.8,
      "Net-(U709B-−)"
     ],
     [
-     4.1,
-     "Net-(U710B-−)"
+     24.6,
+     "Net-(U709A-−)"
     ],
     [
-     2.0,
+     5.6,
      "Net-(U710A-−)"
+    ],
+    [
+     5.2,
+     "Net-(U710B-−)"
     ]
    ]
   },
-  "track_mm": 1671
+  "track_mm": 1676
  },
  "main": {
-  "sha256": "65246b9bfcabc6b469f503132a3dc2f91856f5936851f51cd15638c5133e9d05",
+  "sha256": "c2df3d4f22da4266fc71c7353092c0cc2e60000001ee181199e6d914a29b90b4",
   "size_mm": [
    49.28,
    110.0
   ],
-  "vias": 735,
+  "vias": 715,
   "via_hole_to_pad_mm": 0.1693,
+  "smd_body_to_edge_mm": 2.775,
+  "smd_pad_to_edge_mm": 2.57,
   "planes": {
    "In1.Cu GND": {
-    "copper_mm2": 4516,
-    "stubs_mm2": []
-   },
-   "In2.Cu +5C": {
-    "copper_mm2": 1319,
-    "stubs_mm2": []
-   },
-   "In2.Cu +12A": {
-    "copper_mm2": 1564,
+    "copper_mm2": 4595,
     "stubs_mm2": []
    },
    "In2.Cu -12A": {
-    "copper_mm2": 1331,
+    "copper_mm2": 1356,
+    "stubs_mm2": []
+   },
+   "In2.Cu +5C": {
+    "copper_mm2": 1352,
+    "stubs_mm2": []
+   },
+   "In2.Cu +12A": {
+    "copper_mm2": 1614,
     "stubs_mm2": []
    }
   },
   "bypass_worst": [
    [
-    4.64,
-    0.83,
-    "C519",
-    "U501.4",
+    3.5,
+    0.67,
+    "C419",
+    "U401.4",
     "same side"
    ],
    [
-    4.64,
-    0.83,
+    1.92,
+    0.68,
+    "C620",
+    "U601.11",
+    "same side"
+   ],
+   [
+    1.76,
+    0.67,
+    "C420",
+    "U401.11",
+    "same side"
+   ],
+   [
+    1.75,
+    0.62,
+    "C120",
+    "U101.11",
+    "same side"
+   ],
+   [
+    1.74,
+    1.71,
     "C319",
     "U301.4",
     "same side"
    ],
    [
-    4.64,
-    0.83,
-    "C119",
-    "U101.4",
-    "same side"
-   ],
-   [
-    4.03,
-    0.86,
-    "C619",
-    "U601.4",
-    "same side"
-   ],
-   [
-    4.03,
-    0.86,
-    "C219",
-    "U201.4",
-    "same side"
-   ],
-   [
-    4.03,
-    0.83,
-    "C620",
-    "U601.11",
+    1.74,
+    1.01,
+    "C733",
+    "U708.11",
     "same side"
    ]
   ],
-  "bypass_ground_via_worst": 1.58,
-  "bypass_opposite_side": 9,
+  "bypass_ground_via_worst": 2.82,
+  "bypass_opposite_side": 12,
   "supply_track_mm_by_width": {
-   "0.3": 113.6,
-   "0.5": 144.1
+   "0.3": 302.2,
+   "0.5": 76.8
   },
   "summing_nodes": {
    "count": 52,
    "worst_mm": [
     [
-     15.2,
-     "Net-(U706C-IN)"
+     33.1,
+     "Net-(U201D-−)"
     ],
     [
-     14.2,
-     "Net-(U201B-−)"
-    ],
-    [
-     13.7,
-     "Net-(U101D-−)"
-    ],
-    [
-     13.6,
-     "Net-(U301D-−)"
-    ],
-    [
-     13.5,
-     "Net-(U501D-−)"
-    ],
-    [
-     13.3,
-     "Net-(U501B-−)"
-    ],
-    [
-     13.2,
+     25.3,
      "Net-(U601B-−)"
     ],
     [
-     13.1,
-     "Net-(U401A-−)"
+     21.9,
+     "Net-(U401D-−)"
+    ],
+    [
+     19.4,
+     "Net-(U601D-−)"
+    ],
+    [
+     14.1,
+     "Net-(U401B-−)"
+    ],
+    [
+     12.3,
+     "Net-(U101D-−)"
+    ],
+    [
+     11.8,
+     "Net-(U201B-−)"
+    ],
+    [
+     11.7,
+     "Net-(U708C-−)"
     ]
    ]
   },
-  "track_mm": 3824
+  "track_mm": 3906
  }
 }

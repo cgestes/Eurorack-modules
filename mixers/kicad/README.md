@@ -1,6 +1,6 @@
 # B:MIX A2.9 · Stereo mixer and linked sends
 
-**These are the A2.9 schematics. The B:MIX board files in this folder predate them and do not match.** Nothing has been built or measured yet. See [hardware preparation](../PREPARATION.md) and the [1:1 fit study](Checks/fit.svg).
+**B:MIX has two routed boards and files for machine assembly. B:SEND and B:CV are schematics only, and their routing is on hold.** Nothing has been built or measured yet. See [hardware preparation](../PREPARATION.md) and the [1:1 fit study](Checks/fit.svg).
 
 [All 34 sheets](B-MIX-A2-schematics.pdf) · [Test results](Checks/results.txt) · [Panel references](Panel-map.csv) · [Header pinout](Connector-pinout.csv) · [Parts review](Parts-review.csv)
 
@@ -11,6 +11,56 @@
 | [B:CV · 8 HP](B-CV/B-CV.kicad_pro) | [Balance and VCA](B-CV/B-CV.pdf) | 9 | 4 | 218 | 33 mA on +12 V |
 
 Keep the folders intact. Each project has its own symbol library and panel footprints. Every part has a footprint, and its pads are checked against KiCad 10. The current figures come from typical datasheet values. LEDs and headphones add to them.
+
+## B:MIX boards
+
+![Control board, front and rear, then main board, front and rear](B-MIX/boards.png)
+
+Two 4-layer boards, 49.28 × 110 mm each, plug together behind the panel. Each board has machine-fitted parts on **one side only**.
+
+| Board | Carries | Machine side | Track | Vias |
+|---|---|---|---:|---:|
+| [Control](B-MIX/B-MIX-control.kicad_pcb), behind the panel | Panel parts, input filters, switch logic, meters, headphone amplifier | Rear | 1.7 m | 416 |
+| [Main](B-MIX/B-MIX-main.kicad_pcb), at the rear | Audio path, VCAs, gain control, main bus, power, cable headers | Front | 3.9 m | 715 |
+
+- **Layers:** signals on the outer two, solid ground on In1. In2 is +5 V on the control board, and +5, −12 and +12 V side by side on the main board. No signal runs on an inner layer.
+- **Rules:** 0.2 mm tracks, 0.15 mm clearance, 0.5/0.3 mm vias, no via in a solder pad. Supplies use 0.5 mm, with 0.3 mm at chip pins. Surface-mount bodies stay 2.5 mm from the board edge.
+- **Stack:** two rows of 36 pins at 2.54 mm carry 40 nets, with a ground beside each input. Nominal gap 11 mm (8.5 mm socket, 2.5 mm header).
+
+[DRC](Checks/B-MIX-boards.drc.txt) finds nothing on either board at any severity. The [board report](Checks/B-MIX-boards.json) shows that the two boards together have every part, value and pad net of the schematic, and that the stack pins meet.
+
+### Order it assembled
+
+The files are for JLCPCB. Both boards sit in [one panel](B-MIX/B-MIX-panel.kicad_pcb) of 114.56 × 110 mm, with the control board turned over so that every machine-fitted part is on top.
+
+| File | Use |
+|---|---|
+| [Gerbers and drill](B-MIX/pcba/B-MIX-gerbers.zip) | The panel, 4 layers |
+| [BOM](B-MIX/pcba/B-MIX-bom.csv) | 40 part numbers |
+| [Placement](B-MIX/pcba/B-MIX-cpl.csv) | 514 parts, all on top |
+| [Hand soldering](B-MIX/pcba/B-MIX-hand.csv) | 62 parts |
+
+**Solder by hand:**
+
+| Parts | Count | Where |
+|---|---:|---|
+| SSI2164 (SOIC-16, not sold by JLCPCB) | 3 | Main board, rear |
+| TLV9064 (SOIC-14) | 6 | Main board, rear |
+| LEDs (0402) | 16 | Control board, front |
+| Jacks, pots, switches, headers and stack rows | 37 | Both boards |
+
+The green LEDs must be the 2 V yellow-green kind. A 3 V emerald green would not light fully from +5 V.
+
+`tools/board/export.py` writes these files. It stops if a board differs from the one that passed DRC.
+
+**Check before ordering:**
+
+- Look at the rotation of every chip, diode, transistor and electrolytic in JLCPCB's placement preview. The angles were computed from its footprints, not tested on an order.
+- Ask JLCPCB whether it accepts two different boards in one panel, and at what price.
+- Look through the main-board layout by eye, mainly the VCA inputs and the bus. Four op-amp summing nodes there are 19 to 33 mm long (U201D, U601B, U401D, U601D). No tool here predicts crosstalk or noise.
+- Twelve bypass capacitors are on the opposite side of their chip, because the rear chips are soldered by hand. C419 sits 3.5 mm from its supply pin, the others within 2 mm. All go straight into the planes.
+- Dry-fit the stack, the panel parts and the four cables. The two 36-pin rows also hold the boards together, so decide whether a spacer is needed.
+- Small parts have no printed names. They are on the F.Fab and B.Fab layers.
 
 ## What changed in A2.9
 
@@ -183,7 +233,7 @@ These points were open before the B:MIX layout and still need real parts or a br
 
 - Confirm the DW9 and PJ366ST footprints against the exact parts: switch direction, jack contacts, pot slots and package size.
 - Check every optical centre, LED pair, pot, jack, cable exit and rear header on a physical mockup.
-- Lay out one channel and repeat it six times. The shared sheet makes this possible.
+- On B:SEND and B:CV, lay out one block and repeat it. B:MIX does not, because repeated blocks left no room for one-sided assembly.
 - Prototype one channel, one loaded send, one meter and the headphones first. Check offsets, centre balance, the VCA near zero, mute and heat.
 - On a B:CV breadboard, turn the balance knob fully left and leave VCA unplugged. Sweep BAL from 0 to −5 V, then repeat with 2.5 V on VCA. Measure the baseline first, then verify recovery on return to 0 V and +5 V. The left command (CV L) must not move by more than 5 mV, which is 0.1 dB. If it does, add one BAS70-05 per channel with pin 1 on ground and pin 3 on the GR (+) input.
 - Use 0.1% resistors in the audio sums, the gain-control sums and the B:CV gain stages.
