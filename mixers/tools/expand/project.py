@@ -14,6 +14,7 @@ from design import netlist
 MODULE = sys.argv[1]
 assert MODULE in ("B-CV", "B-SEND")
 CV = MODULE == "B-CV"
+PRODUCT = g.v.DISPLAY[MODULE]
 OUT = Path(os.environ.get("EXPANDER_BOARDS", ROOT / "boards")) / MODULE
 SCH = OUT / MODULE
 BASE = ROOT / "kicad" / MODULE
@@ -211,7 +212,7 @@ def schematic():
         b,
         rows,
         (
-            "P1    /    Match Face and Engine by the two numbered rows. Use the original pin-for-pin B:MIX cables.",
+            "P1    /    Match Face and Engine by the two numbered rows. Use the original pin-for-pin Doseur cables.",
         ),
     )
     OUT.mkdir(exist_ok=True)

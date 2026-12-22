@@ -1,28 +1,28 @@
-# B:MIX A2.10 · Stereo mixer and linked sends
+# Doseur A2.10 · Stereo mixer and linked sends
 
-**[B:MIX P5 · A2.10 production layout](../boards/B-MIX-P5/README.md)** uses one four-layer Economic panel. [Factory ZIP](../boards/B-MIX-P5/Order/B-MIX-P5-Gerbers.zip) · [BOM](../boards/B-MIX-P5/Order/BOM.csv) · [Top placement](../boards/B-MIX-P5/Order/CPL.csv) · [Schematic with Stack](../boards/B-MIX-P5/B-MIX/B-MIX.pdf) · [Preview](../boards/B-MIX-P5/Preview.png)
+**[Doseur P5 · A2.10 production layout](../boards/B-MIX-P5/README.md)** uses one four-layer Economic panel. [Factory ZIP](../boards/B-MIX-P5/Order/B-MIX-P5-Gerbers.zip) · [BOM](../boards/B-MIX-P5/Order/BOM.csv) · [Top placement](../boards/B-MIX-P5/Order/CPL.csv) · [Schematic with Stack](../boards/B-MIX-P5/B-MIX/B-MIX.pdf) · [Preview](../boards/B-MIX-P5/Preview.png)
 
-Pair only P5 Face with P5 Engine. The [connector assignments](../boards/B-MIX-P5/Core/Stack.csv) changed after P4. The 14-sheet P5 project is the single B:MIX schematic. The kicad/B-MIX shortcut opens that same project, including its two stack rows. On P5, use the [20 Engine rear pads](../boards/B-MIX-P5/Test-points.svg) and J703 tip and ring for the two headphone checks.
+Pair only P5 Face with P5 Engine. The [connector assignments](../boards/B-MIX-P5/Core/Stack.csv) changed after P4. The 14-sheet P5 project is the single Doseur schematic. The kicad/B-MIX shortcut opens that same project, including its two stack rows. On P5, use the [20 Engine rear pads](../boards/B-MIX-P5/Test-points.svg) and J703 tip and ring for the two headphone checks.
 
-**[B:MIX P4 R3](../boards/B-MIX-P4/README.md) implements A2.10.** The [panel map](../boards/B-MIX/Panel-map-P1.csv) still matches A2.9. [B:SEND P1](../boards/B-SEND/README.md) and [B:CV P1](../boards/B-CV/README.md) each use one four-layer Economic panel and two stacked boards. Nothing has been built or measured yet. See [hardware preparation](../PREPARATION.md) and the [1:1 fit study](Checks/fit.svg).
+**[Doseur P4 R3](../boards/B-MIX-P4/README.md) implements A2.10.** The [panel map](../boards/B-MIX/Panel-map-P1.csv) still matches A2.9. [Doseur Send P1](../boards/B-SEND/README.md) and [Doseur CV P1](../boards/B-CV/README.md) each use one four-layer Economic panel and two stacked boards. Nothing has been built or measured yet. See [hardware preparation](../PREPARATION.md) and the [1:1 fit study](Checks/fit.svg).
 
 [All 34 sheets](B-MIX-A2-schematics.pdf) · [Test results](Checks/results.txt) · [Panel references](Panel-map.csv) · [Header pinout](Connector-pinout.csv) · [Parts review](Parts-review.csv)
 
 | Open in KiCad | Review PDF | Pages | Files | Parts | Idle current, typical |
 |---|---|---:|---:|---:|---|
-| [B:MIX · 10 HP](B-MIX/B-MIX.kicad_pro) | [Stereo mixer](B-MIX/B-MIX.pdf) | 14 | 14 | 576 | 111 mA on +12 V, 77 mA on −12 V |
-| [B:SEND · 14 HP](B-SEND/B-SEND.kicad_pro) | [Stereo sends](B-SEND/B-SEND.pdf) | 11 | 7 | 273 | 67 mA on +12 V, 48 mA on −12 V |
-| [B:CV · 8 HP](B-CV/B-CV.kicad_pro) | [Balance and VCA](B-CV/B-CV.pdf) | 9 | 4 | 218 | 33 mA on +12 V |
+| [Doseur · 10 HP](B-MIX/B-MIX.kicad_pro) | [Stereo mixer](B-MIX/B-MIX.pdf) | 14 | 14 | 576 | 111 mA on +12 V, 77 mA on −12 V |
+| [Doseur Send · 14 HP](B-SEND/B-SEND.kicad_pro) | [Stereo sends](B-SEND/B-SEND.pdf) | 11 | 7 | 273 | 67 mA on +12 V, 48 mA on −12 V |
+| [Doseur CV · 8 HP](B-CV/B-CV.kicad_pro) | [Balance and VCA](B-CV/B-CV.pdf) | 9 | 4 | 218 | 33 mA on +12 V |
 
 Keep the folders intact. Each project has its own symbol library and panel footprints. Every part has a footprint, and its pads are checked against KiCad 10. The current figures come from typical datasheet values. LEDs and headphones add to them.
 
 ## What changed in A2.10
 
-B:MIX P4 adds [22 test pads](../boards/B-MIX-P4/Test-points.svg) to existing nets. The 572 circuit parts and 1,532 original pins are unchanged. TP1–TP6 are on Supply, TP7–TP10 on Headphones and TP11–TP22 on the six Channel instances. See [net names and coordinates](../boards/B-MIX-P4/Core/Test-points.csv). The pads are excluded from parts and placement lists. The matching [P4 R3 stack](../boards/B-MIX-P4/Core/Stack.csv) retains the R2 pinout. Earlier mixer builds, B:SEND and B:CV remain at A2.9.
+Doseur P4 adds [22 test pads](../boards/B-MIX-P4/Test-points.svg) to existing nets. The 572 circuit parts and 1,532 original pins are unchanged. TP1–TP6 are on Supply, TP7–TP10 on Headphones and TP11–TP22 on the six Channel instances. See [net names and coordinates](../boards/B-MIX-P4/Core/Test-points.csv). The pads are excluded from parts and placement lists. The matching [P4 R3 stack](../boards/B-MIX-P4/Core/Stack.csv) retains the R2 pinout. Earlier mixer builds, Doseur Send and Doseur CV remain at A2.9.
 
 ## What changed in A2.9
 
-B:MIX uses 0402 packages for 448 resistors and capacitors previously in 0603. C718, C721 and R776 stay in 0603. Larger parts, values and B:SEND passives are unchanged. The peak comparators at B:MIX U710 and B:SEND U702 and U704 are now LM2903B in VSSOP-8. B:CV carries the new revision number.
+Doseur uses 0402 packages for 448 resistors and capacitors previously in 0603. C718, C721 and R776 stay in 0603. Larger parts, values and Doseur Send passives are unchanged. The peak comparators at Doseur U710 and Doseur Send U702 and U704 are now LM2903B in VSSOP-8. Doseur CV carries the new revision number.
 
 J703 sits at x = 28.05 mm, clear of the second row of RV701 contacts. Each pair of output LEDs is centred at y = 106.40 mm. The rack illustration and system drawings predate these changes.
 
@@ -34,10 +34,10 @@ The [A2.7 review](../A2.7-REVIEW.md) led to the changes below. The panel parts a
 
 | Where | Change | Reason |
 |---|---|---|
-| B:MIX R745 and R748 before RV701 | 20 kΩ → 56 kΩ | Reduce heat when driving both headphone channels |
-| B:MIX R729, R730, R737, R738 and B:SEND R429–432, R529–532, R629–632 | 4.7 kΩ → 1 kΩ | Improve the response to short bus peaks |
+| Doseur R745 and R748 before RV701 | 20 kΩ → 56 kΩ | Reduce heat when driving both headphone channels |
+| Doseur R729, R730, R737, R738 and Doseur Send R429–432, R529–532, R629–632 | 4.7 kΩ → 1 kΩ | Improve the response to short bus peaks |
 
-B:SEND adds 2.2 kΩ in series at each of its twelve ROW IN pins, ahead of the 1 MΩ pulldown and the OPA1679. The 100 Ω transmitter stays in place. A 12 V source would inject about 5 mA per input into a 0.5 V clamp with a dead supply rail. A floating receiver can still be back-powered, especially with several channels active. Keep both modules powered together. The specified input range reaches +10 V on ±12 V rails. Check that limit on hot positive peaks. See [OPA1679, pp. 6, 8, 15–16](https://www.ti.com/lit/ds/symlink/opa1679.pdf#page=15).
+Doseur Send adds 2.2 kΩ in series at each of its twelve ROW IN pins, ahead of the 1 MΩ pulldown and the OPA1679. The 100 Ω transmitter stays in place. A 12 V source would inject about 5 mA per input into a 0.5 V clamp with a dead supply rail. A floating receiver can still be back-powered, especially with several channels active. Keep both modules powered together. The specified input range reaches +10 V on ±12 V rails. Check that limit on hot positive peaks. See [OPA1679, pp. 6, 8, 15–16](https://www.ti.com/lit/ds/symlink/opa1679.pdf#page=15).
 
 ## What changed in A2.7
 
@@ -45,15 +45,15 @@ Every Schottky diode is now half of a SOT-23 pair from [one family](https://www.
 
 | Part | Shared pin 3 | Used for |
 |---|---|---|
-| BAS70-04 | middle of two in series | VCA input clamps on B:CV |
-| BAS70-05 | cathodes | all meters, and the mute ramp on B:MIX, which uses one half |
-| BAS70-06 | anodes | the fast-closing legs on B:CV |
+| BAS70-04 | middle of two in series | VCA input clamps on Doseur CV |
+| BAS70-05 | cathodes | all meters, and the mute ramp on Doseur, which uses one half |
+| BAS70-06 | anodes | the fast-closing legs on Doseur CV |
 
 **The three parts look alike and are not interchangeable.** Check the reel label before fitting them.
 
 ## What changed in A2.6
 
-Only B:CV changes. The other two modules carry the new number so that all three match.
+Only Doseur CV changes. The other two modules carry the new number so that all three match.
 
 | Change | Why |
 |---|---|
@@ -65,7 +65,7 @@ Only B:CV changes. The other two modules carry the new number so that all three 
 | Change | Why |
 |---|---|
 | Level knobs are B100k with a 10 kΩ shunt (were B10k with 1 kΩ) | Same curve. The old values could overload the 50 mW track near the low end |
-| New balance and VCA law on B:CV | 4 V on a VCA input used to give −20 dB, and an envelope above 7.5 V cancelled a hard pan |
+| New balance and VCA law on Doseur CV | 4 V on a VCA input used to give −20 dB, and an envelope above 7.5 V cancelled a hard pan |
 | Headphone series resistors are 20 kΩ (were 10 kΩ) | Reduced drive. The A2.7 review identified further stereo heating and A2.8 changes these to 56 kΩ |
 | The link from the row above enters each bus at its second op-amp | One op-amp less per bus side, and less noise on the sends |
 | 330 Ω LED resistors, headphone bleeds and some meter resistors removed | The emitter resistor already sets the LED current |
@@ -74,18 +74,18 @@ Only B:CV changes. The other two modules carry the new number so that all three 
 
 ## Part numbers
 
-Copy 1 of a shared sheet numbers its parts 101, 102 and so on. Copy 2 starts at 201. A part has the same last two digits in every copy, so R105, R205 and R605 do the same job. Parts that belong to the whole module, or to several copies, start at 701. On B:SEND, copies 1–3 are the row pairs and copies 4–6 are banks A–C.
+Copy 1 of a shared sheet numbers its parts 101, 102 and so on. Copy 2 starts at 201. A part has the same last two digits in every copy, so R105, R205 and R605 do the same job. Parts that belong to the whole module, or to several copies, start at 701. On Doseur Send, copies 1–3 are the row pairs and copies 4–6 are banks A–C.
 
 ## Signal path
 
-Sheets 2–7 of B:MIX are the six channels. Each one holds everything the channel needs, including its level meter and supply pins.
+Sheets 2–7 of Doseur are the six channels. Each one holds everything the channel needs, including its level meter and supply pins.
 
 1. The left jack feeds the right one until something is plugged into R. A 2.2 kΩ and 150 pF filter blocks radio frequencies, and 4.7 µF removes DC (0.5 Hz corner).
 2. An inverting OPA1679 stage with 68 kΩ resistors drives a [SSI2164](https://www.soundsemiconductor.com/downloads/ssi2164datasheet.pdf) cell through 20 kΩ. Pin 1 stays open for Class AB.
 3. A second OPA1679 stage turns the cell current back into a voltage. The full path keeps the polarity of the input.
 4. The channel then goes to the main bus and, through 100 Ω, to the row link. Sends are therefore after level, balance and mute.
 
-Three voltages add up as decibels of attenuation: the level knob, the mute ramp and the B:CV command. A [TLV9064](https://www.ti.com/lit/ds/symlink/tlv9064.pdf) sums them with a gain of 2 into the 33 mV/dB control input.
+Three voltages add up as decibels of attenuation: the level knob, the mute ramp and the Doseur CV command. A [TLV9064](https://www.ti.com/lit/ds/symlink/tlv9064.pdf) sums them with a gain of 2 into the 33 mV/dB control input.
 
 | Level knob | 0% | 25% | 50% | 75% | 90% | 100% |
 |---|---:|---:|---:|---:|---:|---:|
@@ -97,7 +97,7 @@ Main and send outputs have a fixed gain of 1 (−0.3 dB from input jack to outpu
 
 On each bus, the first op-amp sums the six local channels. The second one restores the polarity and adds UP minus UP_REF, where UP_REF is the ground of the module above. Ground noise between the two rows is rejected by about 50 dB, and tolerance of 0.1% parts can move that by a few dB. The earlier separate receiver reached 57 to 68 dB in the same model, at the cost of one more op-amp per side and more noise.
 
-R775 on B:MIX and R718 on B:SEND tie UP_REF to ground with 100 Ω. Without it, a module with no cable from above would leak treble between left and right (−64 dB at 20 kHz instead of −98 dB).
+R775 on Doseur and R718 on Doseur Send tie UP_REF to ground with 100 Ω. Without it, a module with no cable from above would leak treble between left and right (−64 dB at 20 kHz instead of −98 dB).
 
 Each row down costs 0.03 dB. Each bank to the right costs 0.020 dB, or 0.080 dB through four banks.
 
@@ -105,7 +105,7 @@ Each row down costs 0.03 dB. Each bank to the right costs 0.020 dB, or 0.080 dB 
 
 SW101 to SW601 are ON-OFF-(ON) toggles, debounced into a 74HC14. The mute ramp closes through 150 kΩ and opens faster through a diode and 6.8 kΩ. The debounce capacitor presets the logic. The analog ramp capacitor still has to charge. At full channel level with an empty capacitor, simulated attenuation after a mute command step is 6.6 dB at 1 ms, 50.0 dB at 10 ms and 99.2 dB at 50 ms. Reaching −60 dB takes 13.1 ms with a step or 15.7 ms with a 5 ms ramp. Reaching −90 dB takes 31.2 or 33.8 ms respectively. The ideal powered amplifiers exclude rail sequencing. Scope the main and headphone outputs on startup, shutdown and brownout before assuming silent power changes.
 
-| Simulated from the switch edge | B:MIX alone | With B:CV |
+| Simulated from the switch edge | Doseur alone | With Doseur CV |
 |---|---:|---:|
 | Open to −20 dB | 1.3 ms | 1.3 ms |
 | Open to −3 dB | 7.0 ms | 6.8 ms |
@@ -113,7 +113,7 @@ SW101 to SW601 are ON-OFF-(ON) toggles, debounced into a 74HC14. The mute ramp c
 | Close to −20 dB | 3.2 ms | 3.3 ms |
 | Close to −60 dB | 13.1 ms | 13.4 ms |
 
-The last decibels are slow because the diode stops conducting. B:CV signals bypass the ramp and settle in about 25 µs.
+The last decibels are slow because the diode stops conducting. Doseur CV signals bypass the ramp and settle in about 25 µs.
 
 ## Meters
 
@@ -131,7 +131,7 @@ At full volume, an 11.2 V peak square wave on both buses into two 32 Ω loads re
 
 **There is no relay and no limiter. Unplug headphones before switching the rack on or off. Test on 32 Ω and 250 Ω dummy loads before wearing headphones.**
 
-## B:CV behaviour
+## Doseur CV behaviour
 
 K is the balance knob voltage, 0 to +5 V. BAL takes −5 to +5 V and rests at the centre when nothing is plugged in. VCA takes 0 to +5 V and rests at +5 V. A 2.2 kΩ resistor and a dual Schottky diode ([BAS70-04](https://www.diodes.com/assets/Datasheets/ds11007.pdf)) hold it between 0 and +5 V. A hot envelope does not disturb the balance, and the negative half of an LFO just closes the VCA. Voltages from −12 to +12 V are safe.
 
@@ -161,25 +161,25 @@ Series MOSFETs (SI2307CDS and SI2304DDS) block reversed power. Each rail has a f
 
 ## Build up to 12 × 12 stereo
 
-A row can be just B:MIX. B:CV and every B:SEND are optional. The full example uses two mixers, eight send modules and two controllers. Each row takes 74 HP with its controller, or 66 HP without it. A to L are stereo destinations in addition to the main pair.
+A row can be just Doseur. Doseur CV and every Doseur Send are optional. The full example uses two mixers, eight send modules and two controllers. Each row takes 74 HP with its controller, or 66 HP without it. A to L are stereo destinations in addition to the main pair.
 
 ```text
-1–6    B:CV → B:MIX → A B C → D E F → G H I → J K L
+1–6    Doseur CV → Doseur → A B C → D E F → G H I → J K L
                 ↓       ↓       ↓       ↓       ↓
-7–12   B:CV → B:MIX → A B C → D E F → G H I → J K L
+7–12   Doseur CV → Doseur → A B C → D E F → G H I → J K L
               MAIN     A–C     D–F     G–I     J–L
 ```
 
-The names A, B and C are local to each B:SEND. Read the complete mixes from the bottom row. The upper outputs and headphones carry only the upper row.
+The names A, B and C are local to each Doseur Send. Read the complete mixes from the bottom row. The upper outputs and headphones carry only the upper row.
 
 | Cable | From | To | Pins | Count in the full example |
 |---|---|---|---:|---:|
-| Control | B:CV J701 | B:MIX J704 beside it | 26 | 2 |
-| Row audio | B:MIX J705 or previous B:SEND J702 | Next B:SEND J701 | 24 | 8 |
-| Main | Upper B:MIX J707 | Lower B:MIX J706 | 6 | 1 |
-| Send sums | Upper B:SEND J704 | B:SEND J703 below | 14 | 4 |
+| Control | Doseur CV J701 | Doseur J704 beside it | 26 | 2 |
+| Row audio | Doseur J705 or previous Doseur Send J702 | Next Doseur Send J701 | 24 | 8 |
+| Main | Upper Doseur J707 | Lower Doseur J706 | 6 | 1 |
+| Send sums | Upper Doseur Send J704 | Doseur Send J703 below | 14 | 4 |
 
-Use short, keyed, pin-for-pin IDC cables with pin 1 marked. All even pins are ground. Leave unused headers open. Never join two driven outputs. Power off before changing a cable. The 10-pin power headers are B:MIX J708, B:SEND J705 and B:CV J702. Check every rail and the key before applying power.
+Use short, keyed, pin-for-pin IDC cables with pin 1 marked. All even pins are ground. Leave unused headers open. Never join two driven outputs. Power off before changing a cable. The 10-pin power headers are Doseur J708, Doseur Send J705 and Doseur CV J702. Check every rail and the key before applying power.
 
 ## Before layout
 
@@ -187,8 +187,8 @@ Use short, keyed, pin-for-pin IDC cables with pin 1 marked. All even pins are gr
 - Check every optical centre, LED pair, pot, jack, cable exit and rear header on a physical mockup.
 - Lay out one channel and repeat it six times. The shared sheet makes this possible.
 - Prototype one channel, one loaded send, one meter and the headphones first. Check offsets, centre balance, the VCA near zero, mute and heat.
-- On a B:CV breadboard, turn the balance knob fully left and leave VCA unplugged. Sweep BAL from 0 to −5 V, then repeat with 2.5 V on VCA. Measure the baseline first, then verify recovery on return to 0 V and +5 V. The left command (CV L) must not move by more than 5 mV, which is 0.1 dB. If it does, add one BAS70-05 per channel with pin 1 on ground and pin 3 on the GR (+) input.
-- Use 0.1% resistors in the audio sums, the gain-control sums and the B:CV gain stages.
+- On a Doseur CV breadboard, turn the balance knob fully left and leave VCA unplugged. Sweep BAL from 0 to −5 V, then repeat with 2.5 V on VCA. Measure the baseline first, then verify recovery on return to 0 V and +5 V. The left command (CV L) must not move by more than 5 mV, which is 0.1 dB. If it does, add one BAS70-05 per channel with pin 1 on ground and pin 3 on the GR (+) input.
+- Use 0.1% resistors in the audio sums, the gain-control sums and the Doseur CV gain stages.
 
 ## Verification
 
@@ -206,7 +206,7 @@ python3 Checks/operating_points.py
 checks="$PWD/Checks"; (cd "$(mktemp -d)" && python3 "$checks/linked.py")
 ```
 
-- [verify.py](Checks/verify.py) exports fresh netlists. It checks ERC, every signal path, supply pins, footprints, 81 panel sites and 194 cable pins. It calculates the phase margin of every op-amp stage with gain, and simulates the B:CV law from the netlist. It also checks that no B:CV op-amp input leaves the supply range, except in the BAL case above.
+- [verify.py](Checks/verify.py) exports fresh netlists. It checks ERC, every signal path, supply pins, footprints, 81 panel sites and 194 cable pins. It calculates the phase margin of every op-amp stage with gain, and simulates the Doseur CV law from the netlist. It also checks that no Doseur CV op-amp input leaves the supply range, except in the BAL case above.
 - [operating_points.py](Checks/operating_points.py) covers levels, currents, mute timing, LEDs, crosstalk and supply current.
 - [linked.py](Checks/linked.py) simulates the full 12 × 12 grid: 5,200 gains, crosstalk and ground rejection.
 

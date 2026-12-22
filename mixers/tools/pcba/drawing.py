@@ -113,7 +113,7 @@ def draw(name, parts):
     doc = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="232mm" height="280mm" viewBox="0 0 116 140" font-family="Helvetica,Arial,sans-serif" fill="#192d39">',
         '<rect width="116" height="140" fill="#f3f5f4"/>',
-        caption(5, 6.6, 3.2, "B:MIX   /   " + name, 700),
+        caption(5, 6.6, 3.2, "Doseur   /   " + name, 700),
         caption(
             111,
             6.45,

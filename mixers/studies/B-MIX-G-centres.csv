@@ -1,37 +1,37 @@
 panel,id,function,part,x_mm,y_mm,front_diameter_mm,envelope_left_mm,envelope_top_mm,envelope_right_mm,envelope_bottom_mm
-B:MIX,sig1,Input 1 · pre-mute L/R level · green open / red muted / dark silent,led,23.08,13.2,2.5,22.28,11.75,23.88,14.65
-B:MIX,in1L,AC input 1 · L / mono,jack,5.75,18,10,0.75,10.1,10.75,24.5
-B:MIX,in1R,AC input 1 · R,jack,16.45,18,10,11.45,10.1,21.45,24.5
-B:MIX,mode1,Channel 1 · ON / OFF / TEMP,switch,29.85,18,9.3,26.45,11.5,33.25,24.5
-B:MIX,vol1,Channel 1 level,pot,44.6,18,9.0,33.45,11.64,49.7,24.36
-B:MIX,sig2,Input 2 · pre-mute L/R level · green open / red muted / dark silent,led,23.08,29.2,2.5,22.28,27.75,23.88,30.65
-B:MIX,in2L,AC input 2 · L / mono,jack,5.75,34,10,0.75,26.1,10.75,40.5
-B:MIX,in2R,AC input 2 · R,jack,16.45,34,10,11.45,26.1,21.45,40.5
-B:MIX,mode2,Channel 2 · ON / OFF / TEMP,switch,44.6,34,9.3,41.2,27.5,48.0,40.5
-B:MIX,vol2,Channel 2 level,pot,29.85,34,9.0,24.75,27.64,41.0,40.36
-B:MIX,sig3,Input 3 · pre-mute L/R level · green open / red muted / dark silent,led,23.08,45.2,2.5,22.28,43.75,23.88,46.65
-B:MIX,in3L,AC input 3 · L / mono,jack,5.75,50,10,0.75,42.1,10.75,56.5
-B:MIX,in3R,AC input 3 · R,jack,16.45,50,10,11.45,42.1,21.45,56.5
-B:MIX,mode3,Channel 3 · ON / OFF / TEMP,switch,29.85,50,9.3,26.45,43.5,33.25,56.5
-B:MIX,vol3,Channel 3 level,pot,44.6,50,9.0,33.45,43.64,49.7,56.36
-B:MIX,sig4,Input 4 · pre-mute L/R level · green open / red muted / dark silent,led,23.08,61.2,2.5,22.28,59.75,23.88,62.65
-B:MIX,in4L,AC input 4 · L / mono,jack,5.75,66,10,0.75,58.1,10.75,72.5
-B:MIX,in4R,AC input 4 · R,jack,16.45,66,10,11.45,58.1,21.45,72.5
-B:MIX,mode4,Channel 4 · ON / OFF / TEMP,switch,44.6,66,9.3,41.2,59.5,48.0,72.5
-B:MIX,vol4,Channel 4 level,pot,29.85,66,9.0,24.75,59.64,41.0,72.36
-B:MIX,sig5,Input 5 · pre-mute L/R level · green open / red muted / dark silent,led,23.08,77.2,2.5,22.28,75.75,23.88,78.65
-B:MIX,in5L,AC input 5 · L / mono,jack,5.75,82,10,0.75,74.1,10.75,88.5
-B:MIX,in5R,AC input 5 · R,jack,16.45,82,10,11.45,74.1,21.45,88.5
-B:MIX,mode5,Channel 5 · ON / OFF / TEMP,switch,29.85,82,9.3,26.45,75.5,33.25,88.5
-B:MIX,vol5,Channel 5 level,pot,44.6,82,9.0,33.45,75.64,49.7,88.36
-B:MIX,sig6,Input 6 · pre-mute L/R level · green open / red muted / dark silent,led,23.08,93.2,2.5,22.28,91.75,23.88,94.65
-B:MIX,in6L,AC input 6 · L / mono,jack,5.75,98,10,0.75,90.1,10.75,104.5
-B:MIX,in6R,AC input 6 · R,jack,16.45,98,10,11.45,90.1,21.45,104.5
-B:MIX,mode6,Channel 6 · ON / OFF / TEMP,switch,44.6,98,9.3,41.2,91.5,48.0,104.5
-B:MIX,vol6,Channel 6 level,pot,29.85,98,9.0,24.75,91.64,41.0,104.36
-B:MIX,mainL,Mix output L,jack,5.75,112.58,10,0.75,104.68,10.75,119.08
-B:MIX,meterL,OUT L · signal,led,23.08,110.16,2.5,22.28,108.71,23.88,111.61
-B:MIX,mainR,Mix output R,jack,16.45,112.58,10,11.45,104.68,21.45,119.08
-B:MIX,meterR,OUT R · signal,led,23.08,115.0,2.5,22.28,113.55,23.88,116.45
-B:MIX,hpjack,Headphones · 3.5 mm stereo TRS,jack,30.35,112.58,10,25.1,105.65,35.6,119.03
-B:MIX,phones,Headphone volume,pot,44.6,112.58,9.0,35.95,106.17,49.7,118.99
+Doseur,sig1,Input 1 · pre-mute L/R level · green open / red muted / dark silent,led,23.08,13.2,2.5,22.28,11.75,23.88,14.65
+Doseur,in1L,AC input 1 · L / mono,jack,5.75,18,10,0.75,10.1,10.75,24.5
+Doseur,in1R,AC input 1 · R,jack,16.45,18,10,11.45,10.1,21.45,24.5
+Doseur,mode1,Channel 1 · ON / OFF / TEMP,switch,29.85,18,9.3,26.45,11.5,33.25,24.5
+Doseur,vol1,Channel 1 level,pot,44.6,18,9.0,33.45,11.64,49.7,24.36
+Doseur,sig2,Input 2 · pre-mute L/R level · green open / red muted / dark silent,led,23.08,29.2,2.5,22.28,27.75,23.88,30.65
+Doseur,in2L,AC input 2 · L / mono,jack,5.75,34,10,0.75,26.1,10.75,40.5
+Doseur,in2R,AC input 2 · R,jack,16.45,34,10,11.45,26.1,21.45,40.5
+Doseur,mode2,Channel 2 · ON / OFF / TEMP,switch,44.6,34,9.3,41.2,27.5,48.0,40.5
+Doseur,vol2,Channel 2 level,pot,29.85,34,9.0,24.75,27.64,41.0,40.36
+Doseur,sig3,Input 3 · pre-mute L/R level · green open / red muted / dark silent,led,23.08,45.2,2.5,22.28,43.75,23.88,46.65
+Doseur,in3L,AC input 3 · L / mono,jack,5.75,50,10,0.75,42.1,10.75,56.5
+Doseur,in3R,AC input 3 · R,jack,16.45,50,10,11.45,42.1,21.45,56.5
+Doseur,mode3,Channel 3 · ON / OFF / TEMP,switch,29.85,50,9.3,26.45,43.5,33.25,56.5
+Doseur,vol3,Channel 3 level,pot,44.6,50,9.0,33.45,43.64,49.7,56.36
+Doseur,sig4,Input 4 · pre-mute L/R level · green open / red muted / dark silent,led,23.08,61.2,2.5,22.28,59.75,23.88,62.65
+Doseur,in4L,AC input 4 · L / mono,jack,5.75,66,10,0.75,58.1,10.75,72.5
+Doseur,in4R,AC input 4 · R,jack,16.45,66,10,11.45,58.1,21.45,72.5
+Doseur,mode4,Channel 4 · ON / OFF / TEMP,switch,44.6,66,9.3,41.2,59.5,48.0,72.5
+Doseur,vol4,Channel 4 level,pot,29.85,66,9.0,24.75,59.64,41.0,72.36
+Doseur,sig5,Input 5 · pre-mute L/R level · green open / red muted / dark silent,led,23.08,77.2,2.5,22.28,75.75,23.88,78.65
+Doseur,in5L,AC input 5 · L / mono,jack,5.75,82,10,0.75,74.1,10.75,88.5
+Doseur,in5R,AC input 5 · R,jack,16.45,82,10,11.45,74.1,21.45,88.5
+Doseur,mode5,Channel 5 · ON / OFF / TEMP,switch,29.85,82,9.3,26.45,75.5,33.25,88.5
+Doseur,vol5,Channel 5 level,pot,44.6,82,9.0,33.45,75.64,49.7,88.36
+Doseur,sig6,Input 6 · pre-mute L/R level · green open / red muted / dark silent,led,23.08,93.2,2.5,22.28,91.75,23.88,94.65
+Doseur,in6L,AC input 6 · L / mono,jack,5.75,98,10,0.75,90.1,10.75,104.5
+Doseur,in6R,AC input 6 · R,jack,16.45,98,10,11.45,90.1,21.45,104.5
+Doseur,mode6,Channel 6 · ON / OFF / TEMP,switch,44.6,98,9.3,41.2,91.5,48.0,104.5
+Doseur,vol6,Channel 6 level,pot,29.85,98,9.0,24.75,91.64,41.0,104.36
+Doseur,mainL,Mix output L,jack,5.75,112.58,10,0.75,104.68,10.75,119.08
+Doseur,meterL,OUT L · signal,led,23.08,110.16,2.5,22.28,108.71,23.88,111.61
+Doseur,mainR,Mix output R,jack,16.45,112.58,10,11.45,104.68,21.45,119.08
+Doseur,meterR,OUT R · signal,led,23.08,115.0,2.5,22.28,113.55,23.88,116.45
+Doseur,hpjack,Headphones · 3.5 mm stereo TRS,jack,30.35,112.58,10,25.1,105.65,35.6,119.03
+Doseur,phones,Headphone volume,pot,44.6,112.58,9.0,35.95,106.17,49.7,118.99

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Calculations and small SPICE models of B:MIX and B:SEND. Run with Python 3 and ngspice.
+"""Calculations and small SPICE models of Doseur and Doseur Send. Run with Python 3 and ngspice.
 
 Component values come from tools/values.py. Amplifiers are ideal, so noise and distortion are not covered.
 """
@@ -59,16 +59,16 @@ heat = current**2*track                    # a short piece of track at this curr
 assert heat < 0.05*2/3, heat               # Alpha 9 mm linear: 50 mW
 show('Level knob', ', '.join(f'{n}% {law[n]:.1f} dB' for n in (0, 25, 50, 75, 90, 100))+f'. At most {1e3*current:.2f} mA in the track, {1e3*heat:.0f} mW equivalent of 50 mW.')
 
-# 3. Mute ramp and the fast B:CV path
+# 3. Mute ramp and the fast Doseur CV path
 m = run('mute')
 for key, start, lo, hi, text in [('to_20', 1, 0.5, 2.5, 'open to -20 dB'), ('to_3', 1, 4, 10, 'open to -3 dB'), ('to_1', 1, 12, 30, 'open to -1 dB'),
                                  ('close_20', 51, 2.5, 5, 'close to -20 dB'), ('close_60', 51, 10, 18, 'close to -60 dB')]:
     solo, linked = [1000*m[x+'_'+key]-start for x in ('bare', 'fit')]
     assert lo < solo < hi and lo < linked < hi, (key, solo, linked)
-    show('Mute', f'{text} {solo:.2f} ms alone, {linked:.2f} ms with B:CV')
+    show('Mute', f'{text} {solo:.2f} ms alone, {linked:.2f} ms with Doseur CV')
 idle = [m[x+'_idle']/v.VC_LAW for x in ('bare', 'fit')]
 assert max(idle) < 0.25, idle
-show('Mute', f'attenuation left 49 ms after opening: {idle[0]:.2f} dB alone, {idle[1]:.2f} dB with B:CV')
+show('Mute', f'attenuation left 49 ms after opening: {idle[0]:.2f} dB alone, {idle[1]:.2f} dB with Doseur CV')
 boot = [-m[f'boot_{ms}']/v.VC_LAW for ms in (1, 10, 50)]
 assert -8 < boot[0] < -5 and boot[1] < -45 and boot[2] < -90
 show('Startup', f'Empty mute capacitor, step command: {boot[0]:.1f} dB after 1 ms, {boot[1]:.1f} after 10 ms, {boot[2]:.1f} after 50 ms.')
@@ -78,13 +78,13 @@ for target in (60, 90):
     show('Startup', f'Time to -{target} dB: {step:.1f} ms with step, {slow:.1f} ms with 5 ms ramp. Rail sequencing excluded.')
 rise, fall = (m['fast_rise']-0.020)*1e6, (m['fast_fall']-0.025)*1e6
 assert 5 < rise < 100 and 5 < fall < 100
-show('B:CV path', f'step response 0 to 90% {rise:.0f} us, 100 to 10% {fall:.0f} us')
+show('Doseur CV path', f'step response 0 to 90% {rise:.0f} us, 100 to 10% {fall:.0f} us')
 
-# 4. Left/right match and a B:CV driving an unpowered B:MIX
+# 4. Left/right match and a Doseur CV driving an unpowered Doseur
 offset = 2*0.0016/v.VC_LAW
 fault = 5.25/(num(v.R_CVF)+num(v.R_LEG))
 assert offset < 0.10 and fault < 1e-4
-show('Tracking', f'TLV9064 offset adds at most {offset:.3f} dB per side. The SSI2164 adds about 0.07 dB typical. Current into an unpowered B:MIX input {1e6*fault:.0f} uA.')
+show('Tracking', f'TLV9064 offset adds at most {offset:.3f} dB per side. The SSI2164 adds about 0.07 dB typical. Current into an unpowered Doseur input {1e6*fault:.0f} uA.')
 
 # 5. Left to right leak through the shared UP_REF node, with no cable from the row above
 bus_gain = v.GBW['OPA1679']/20e3
@@ -114,14 +114,14 @@ for module, knobs in (('B-MIX', 6*v.VCC/(track+shunt)), ('B-SEND', 0), ('B-CV', 
     n = {r['value']: int(r['quantity']) for r in parts if r['module'] == module and r['refs'][0] == 'U'}
     audio = sum(IQ[k]*n.get(k, 0) for k in ('OPA1679', 'OPA1688', 'SSI2164'))
     logic = IQ['TLV9064']*n['TLV9064']+1e3*(knobs+v.VCC/load)+6             # 6 mA for the regulator itself
-    show('Supply', f'{module} idle, typical: {audio+logic:.0f} mA on +12 V'+(f', {audio:.0f} mA on -12 V' if audio else ''))
+    show('Supply', f'{v.DISPLAY[module]} idle, typical: {audio+logic:.0f} mA on +12 V'+(f', {audio:.0f} mA on -12 V' if audio else ''))
 
-# B:CV clamps: six VCA inputs at +12 V must not push +5 V up; -12 V must stay inside 0603 resistor rating.
+# Doseur CV clamps: six VCA inputs at +12 V must not push +5 V up; -12 V must stay inside 0603 resistor rating.
 pushed = 6e3*(12-v.VCC-0.35)/num(v.R_CLAMP)
 used = 6*IQ['TLV9064']*0.8+1e3*(v.VCC/load+6*v.VCC/num(v.POT_BAL))
 clamp_neg_w = (12-0.35)**2/num(v.R_CLAMP)
 assert pushed < used and clamp_neg_w < 0.08, (pushed, used, clamp_neg_w)
-show('B:CV clamps', f'six VCA inputs at +12 V feed {pushed:.0f} mA into +5 V (module uses >= {used:.0f} mA); -12 V puts {1e3*clamp_neg_w:.0f} mW in {v.R_CLAMP} (< 100 mW 0603).')
+show('Doseur CV clamps', f'six VCA inputs at +12 V feed {pushed:.0f} mA into +5 V (module uses >= {used:.0f} mA); -12 V puts {1e3*clamp_neg_w:.0f} mW in {v.R_CLAMP} (< 100 mW 0603).')
 
 # 8. LEDs: dark at idle in every corner, current set by the emitter resistor
 corners = list(itertools.product([4.75, 5.25], rng(num(v.R_DARK), .01), rng(num(v.R_EMIT), .01), rng(num(v.R_DIVT), .01), rng(num(v.R_DIVB), .01), [-.0016, .0016]))

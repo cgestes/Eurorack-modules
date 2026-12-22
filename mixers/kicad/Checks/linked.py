@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Two rows of one B:MIX and four B:SENDs: 24 inputs, 26 buses per row, simulated in ngspice.
+"""Two rows of one Doseur and four Doseur Send modules: 24 inputs, 26 buses per row, simulated in ngspice.
 
 Checks routing gain, crosstalk and rejection of a 50 mV ground difference between the rows. Includes the 100 ohm
 link resistors, loaded send knobs and the shared UP_REF wires. Amplifiers are ideal. Files go to the current directory.

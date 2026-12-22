@@ -1,10 +1,10 @@
-# B:CV P1 · 8 HP balance and VCA controller
+# Doseur CV P1 · 8 HP balance and VCA controller
 
 [Factory Gerber ZIP](Order/B-CV-P1-Gerbers.zip) · [Machine BOM](Order/BOM.csv) · [Top placement](Order/CPL.csv) · [Build guide and schematic](Build.pdf) · [Hand assembly](Hand-fit.csv)
 
 [Face](Face/Face.kicad_pcb) · [Engine](Engine/Engine.kicad_pcb) · [Order panel](Panel/Panel.kicad_pcb) · [KiCad schematic](B-CV/B-CV.kicad_pro) · [Rear view](Rear.png) · [Validation](Validation.json)
 
-Prototype for B:MIX P5. The A2.9 circuit at 50dff7c supplies 218 parts and 578 pins. P1 adds four stack connectors and 18 test pads. 158 passives use the smaller P5 footprints. The original component values, circuit connections and cable pin numbers are unchanged.
+Prototype for Doseur P5. The A2.9 circuit at 50dff7c supplies 218 parts and 578 pins. P1 adds four stack connectors and 18 test pads. 158 passives use the smaller P5 footprints. The original component values, circuit connections and cable pin numbers are unchanged.
 
 ![Top of the Economic assembly panel](Preview.png)
 
@@ -19,7 +19,7 @@ One 95.14 × 110 mm panel holds two 39.57 × 110 mm four-layer boards. Specify t
 
 Fit plain 2.54 mm 36-way and 12-way rows. J710 and J712 run across the bottom. Fit 8.5 mm sockets J709 and J710 on Face rear, 2.5 mm male headers J711 and J712 on Engine front. Match square pads at both ends using the [pin map](Core/Stack.csv). No spacers. The nominal 11 mm gap leaves 3.6 mm above a 5.4 mm capacitor opposite a pin trimmed to 2 mm. Dry-fit headers and cables before soldering.
 
-Fit six Thonk Alpha 9 mm T18 single B10k pots and twelve Thonkiconn PJ301M-12 jacks. J701 goes to B:MIX J704 over a straight 26-way ribbon. J702 takes Eurorack power. The negative rail is unused. The two clamp types have different pin functions. D101 and its repeats are series pairs. D102 and D103 and their repeats are common-anode pairs. Power pin 1 is the red stripe. Mount all IDC bodies on the rear.
+Fit six Thonk Alpha 9 mm T18 single B10k pots and twelve Thonkiconn PJ301M-12 jacks. J701 goes to Doseur J704 over a straight 26-way ribbon. J702 takes Eurorack power. The negative rail is unused. The two clamp types have different pin functions. D101 and its repeats are series pairs. D102 and D103 and their repeats are common-anode pairs. Power pin 1 is the red stripe. Mount all IDC bodies on the rear.
 
 ## Routing and checks
 

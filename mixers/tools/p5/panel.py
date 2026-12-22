@@ -172,7 +172,7 @@ def panel():
 
     b.Add(process_footprint(file.parent))
     title = b.GetTitleBlock()
-    title.SetTitle("B:MIX   Economic    Face reversed + Engine")
+    title.SetTitle("Doseur   Economic    Face reversed + Engine")
     title.SetRevision("A2.10   P5")
     b.SetTitleBlock(title)
     b.GetDesignSettings().SetAuxOrigin(at(0, H))

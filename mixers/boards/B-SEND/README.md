@@ -1,10 +1,10 @@
-# B:SEND P1 · 14 HP stereo send matrix
+# Doseur Send P1 · 14 HP stereo send matrix
 
 [Factory Gerber ZIP](Order/B-SEND-P1-Gerbers.zip) · [Machine BOM](Order/BOM.csv) · [Top placement](Order/CPL.csv) · [Build guide and schematic](Build.pdf) · [Hand assembly](Hand-fit.csv)
 
 [Face](Face/Face.kicad_pcb) · [Engine](Engine/Engine.kicad_pcb) · [Order panel](Panel/Panel.kicad_pcb) · [KiCad schematic](B-SEND/B-SEND.kicad_pro) · [Rear view](Rear.png) · [Validation](Validation.json)
 
-Prototype for B:MIX P5. The A2.9 circuit at 50dff7c supplies 273 parts and 820 pins. P1 adds four stack connectors and 12 test pads. 201 passives use the smaller P5 footprints. The original component values, circuit connections and cable pin numbers are unchanged.
+Prototype for Doseur P5. The A2.9 circuit at 50dff7c supplies 273 parts and 820 pins. P1 adds four stack connectors and 12 test pads. 201 passives use the smaller P5 footprints. The original component values, circuit connections and cable pin numbers are unchanged.
 
 ![Top of the Economic assembly panel](Preview.png)
 
@@ -19,7 +19,7 @@ One 156.10 × 110 mm panel holds two 70.05 × 110 mm four-layer boards. Specify 
 
 Fit plain 2.54 mm 36-way rows on both sides. Fit 8.5 mm sockets J709 and J710 on Face rear, 2.5 mm male headers J711 and J712 on Engine front. Match square pads at both ends using the [pin map](Core/Stack.csv). No spacers. The nominal 11 mm gap leaves 3.6 mm above a 5.4 mm capacitor opposite a pin trimmed to 2 mm. Dry-fit headers and cables before soldering.
 
-Solder the three red and three green 0402 LEDs on Face front first. Align the cathodes with pad 1. Then fit 18 Thonk Alpha 9 mm T18 dual A10k pots and six Thonkiconn PJ301M-12 jacks. J701 accepts the 24-way B:MIX J705 ribbon. J702 passes it to the next send bank. J703 and J704 are the 14-way SUM UP and SUM DOWN links. J705 takes Eurorack power. Power pin 1 is the red stripe. Mount all IDC bodies on the rear.
+Solder the three red and three green 0402 LEDs on Face front first. Align the cathodes with pad 1. Then fit 18 Thonk Alpha 9 mm T18 dual A10k pots and six Thonkiconn PJ301M-12 jacks. J701 accepts the 24-way Doseur J705 ribbon. J702 passes it to the next send bank. J703 and J704 are the 14-way SUM UP and SUM DOWN links. J705 takes Eurorack power. Power pin 1 is the red stripe. Mount all IDC bodies on the rear.
 
 ## Routing and checks
 

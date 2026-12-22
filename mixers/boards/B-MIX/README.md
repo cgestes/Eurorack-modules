@@ -1,10 +1,10 @@
-# B:MIX · A2.9 / P1
+# Doseur · A2.9 / P1
 
 A 10 HP prototype with two stacked 49.73 × 110 mm boards. Open the layouts in KiCad 10. The [parent circuit](../../kicad/B-MIX/B-MIX.kicad_sch) stays common to the pair.
 
 [Face PCB](Face/Face.kicad_pcb) · [Engine PCB](Engine/Engine.kicad_pcb) · [P1 panel](B-MIX-P1.svg) · [P1 centres](Panel-map-P1.csv) · [Stack pinout](Stack.csv) · [Validation](Validation.json) · [A2.9 comparison](A2.9-report.md)
 
-![Front panel and three sides of the B:MIX stack](Preview.png)
+![Front panel and three sides of the Doseur stack](Preview.png)
 
 | Board | Layers | Footprints | Vias | DRC violations / opens |
 |---|---:|---:|---:|---:|
@@ -44,4 +44,4 @@ python3 tools/stack/panel.py
 "$kp" tools/stack/build.py /tmp/bmix-p1-review
 ```
 
-The two board projects share one logical schematic. Updating either board directly from the full B:MIX schematic would import the other board's parts. Use the split generator for circuit changes and review [layout.py](../../tools/stack/layout.py) when adding parts or crossing signals. Recheck after any board edit. For fabrication files see [P2](../B-MIX-P2/README.md) and [P3](../B-MIX-P3/README.md). Hardware measurements and audio tests are still outstanding.
+The two board projects share one logical schematic. Updating either board directly from the full Doseur schematic would import the other board's parts. Use the split generator for circuit changes and review [layout.py](../../tools/stack/layout.py) when adding parts or crossing signals. Recheck after any board edit. For fabrication files see [P2](../B-MIX-P2/README.md) and [P3](../B-MIX-P3/README.md). Hardware measurements and audio tests are still outstanding.

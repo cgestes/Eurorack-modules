@@ -1,4 +1,4 @@
-# B:MIX P5 · A2.10 · 10 HP
+# Doseur P5 · A2.10 · 10 HP
 
 [**Factory upload ZIP**](Order/B-MIX-P5-Gerbers.zip) · [BOM](Order/BOM.csv) · [Top placement](Order/CPL.csv) · [Panel preview](Preview.png) · [Rear probe map](Test-points.svg) · [Rear render](Rear.png)
 

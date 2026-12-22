@@ -2,7 +2,7 @@
 
 from collections import defaultdict
 from math import hypot, dist, ceil, floor
-from project import EDGE, W, CV, MODULE, BYPASS, IDC, PROBES
+from project import EDGE, W, CV, PRODUCT, BYPASS, IDC, PROBES
 from boards5 import p, pos, xy, vec, zone
 
 
@@ -394,8 +394,8 @@ def legend(b, name):
             bb = tuple(q + d for q, d in zip((*anchor, *anchor), (-1.5, -1.5, 1.5, 1.5)))
         if not place(r, f.Reference(), z, bb, near=anchor):
             print("unplaced legend", r)
-    label = MODULE + "   P1   " + name.upper()
+    label = PRODUCT.upper() + " P1 " + name.upper()
     if name == "Engine":
         write(label, 8.5 if CV else 34, 14.4, 1, 0.78)
     else:
-        write(label, 26.6 if CV else 35.4, 109 if CV else 34, 1, 0.78)
+        write(label, 26.6 if CV else 35.4, 109 if CV else 34, 1, 0.78 if CV else 0.65)

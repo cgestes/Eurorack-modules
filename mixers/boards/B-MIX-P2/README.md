@@ -1,4 +1,4 @@
-# B:MIX A2.9 / P2 · Factory assembly trial
+# Doseur A2.9 / P2 · Factory assembly trial
 
 [Compare assembly costs](Cost.html) · [Cost preview](Cost.png) · [Batch estimates](Cost.csv) · [Assembly check results](Validation.json)
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Transient check of B:CV hard-left BAL. Pass TI's SBOMAG1E ZIP as the argument.
+"""Transient check of Doseur CV hard-left BAL. Pass TI's SBOMAG1E ZIP as the argument.
 
 Uses the TLV9062 PSpice macro provided on TI's TLV9064 page, once per amplifier.
 It cannot model interaction between amplifiers in a single package. See ../README.md.
@@ -34,12 +34,12 @@ def simulate(net, model):
 
 
 def balance(t, model, normal):
-    # Reconstruct the first B:CV channel and shared references from KiCad pin nets.
+    # Reconstruct the first Doseur CV channel and shared references from KiCad pin nets.
     nodes = sorted(set(n for pins in t.pin.values() for n in pins.values()))
     names = {net:f'n{i}' for i,net in enumerate(nodes)}
     names.update({'GND':'0', '+5C':'v5', 'CV1L':'left', 'CV1R':'right'})
     name = names.__getitem__
-    net = ['* B:CV, one channel, fixed 5 V rail', '.include tlv.lib', v.spice(), 'V5 v5 0 {vcc}']
+    net = ['* Doseur CV, one channel, fixed 5 V rail', '.include tlv.lib', v.spice(), 'V5 v5 0 {vcc}']
     for ref, pins in t.pin.items():
         if re.fullmatch(r'[RC]1\d\d|R70[1-5]|C70[12]',ref):
             net.append(f'{ref} {name(pins["1"])} {name(pins["2"])} {v.num(t.val[ref])}')

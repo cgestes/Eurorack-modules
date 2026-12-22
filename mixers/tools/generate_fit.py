@@ -5,6 +5,7 @@ from html import escape
 from pathlib import Path
 
 import pcbnew as p
+from values import DISPLAY
 
 CAD = Path(__file__).resolve().parents[1] / "kicad"
 LIB = CAD.parents[1] / "hardware/Panel.pretty"
@@ -99,7 +100,7 @@ for m, w, hp in [("B-CV", 40.32, 8), ("B-MIX", 50.48, 10), ("B-SEND", 70.8, 14)]
     text(
         x0 + w / 2,
         43,
-        m.replace("-", ":") + "    /    " + str(hp) + " HP",
+        DISPLAY[m] + "    /    " + str(hp) + " HP",
         3,
         ink,
         700,
@@ -136,21 +137,21 @@ text(13, 228, "Dry fit before layout", 4, ink, 700)
 for i, (m, msg) in enumerate(
     [
         (
-            "B:MIX",
+            "Doseur",
             "Check switch reach with plugs inserted. A 12 mm washer extends past the right edge.",
         ),
         (
-            "B:CV",
+            "Doseur CV",
             "Keep stack pins clear of jack bodies. Check solder access in the narrow gap between sockets.",
         ),
         (
-            "B:SEND",
+            "Doseur Send",
             "Confirm that both gangs turn together and that knob pointers follow the intended arc.",
         ),
     ]
 ):
     text(13, 236 + 7 * i, m, 2.8, rust, 700)
-    text(35, 236 + 7 * i, msg, 2.7)
+    text(40, 236 + 7 * i, msg, 2.7)
 svg.append(
     '<path d="M14 268v4m0 -2h50m0 -2v4 M185 228h4m-2 0v50m-2 0h4" stroke="#162f40" stroke-width=".23" fill="none"/>'
 )

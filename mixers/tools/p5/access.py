@@ -168,7 +168,7 @@ def draw(rows, headers, exposed):
     locations = json.loads((HERE / "Rear.json").read_text())["labels"]
     dst = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="1540" viewBox="0 0 145 154">',
-        "<title>B:MIX P5 · Test access from the case side</title>",
+        "<title>Doseur P5 · Test access from the case side</title>",
         '<rect width="145" height="154" fill="#faf9f5"/>',
         '<g font-family="Helvetica, Arial, sans-serif" fill="#152f36">',
     ]
@@ -184,7 +184,7 @@ def draw(rows, headers, exposed):
         )
 
     groups = ["#c65722", "#177663", "#365e99"]
-    text(8, 9, "B:MIX   /   P5", 3.9, weight=700)
+    text(8, 9, "Doseur   /   P5", 3.9, weight=700)
     text(137, 9, "ENGINE    /    REAR VIEW    +    BENCH CHECKS", 2.3, "#436571", 700, "end")
     rect(8, 12, 129, 0.2, "#b8c7c7")
     text(8, 18, "Top edge   ↑", 2.2, weight=700)
@@ -214,7 +214,7 @@ def draw(rows, headers, exposed):
         text(W + 0.2 - lx, ly - 9.25 - 0.36, label, 1.32, col, 700, "middle")
         text(W + 0.2 - lx, ly - 9.25 + 1.23, ref, 1.13, "#fff", 400, "middle")
     text(6.6, 70.15, "1    −12V", 1.3, "#ffcfad", 700, "middle")
-    text(19.93, 108.0, "B:MIX    /    ENGINE P5", 1.4, "#a3bcc0", 700, "middle")
+    text(19.93, 108.0, "DOSEUR    /    ENGINE P5", 1.4, "#a3bcc0", 700, "middle")
     dst.append("</g>")
     text(66, 18, "Rear pad centres", 2.8, weight=700)
     text(137, 18, "mm from upper left", 2.1, "#436571", 400, "end")

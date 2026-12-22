@@ -1,4 +1,4 @@
-"""Generate the B:MIX, B:SEND and B:CV KiCad projects in a new directory.
+"""Generate the Doseur, Doseur Send and Doseur CV KiCad projects in a new directory.
 
 Circuits only. Values live in values.py and the drawing engine in schematic.py.
 """
@@ -79,7 +79,7 @@ def led(p,x,y,signals,key,colours,r_in,at,attack=None,peak=None,name='LVL',env=N
  p.wire((X+54,Y-6),(X+30,Y-6))
  p.b.mechanic[key]=' '.join(lamps)
 
-# B:MIX
+# Doseur
 
 def cell(p,x,y,ctrl):
  """SSI2164 cell and its current-to-voltage op-amp. (x,y) is the signal input pin."""
@@ -101,7 +101,7 @@ def probe(p,number,x,y,net,value=None):
  p.left(x-3,y,net)
 
 def channel(b,i):
- p=Page(b,'Channel_'+i,'Stereo channel    /    Input buffer, VCA, level, mute and meter','One channel per sheet. L normals to R. The level knob, the mute ramp and B:CV add up as decibels of attenuation.',tile=int(i),left=('CV',))
+ p=Page(b,'Channel_'+i,'Stereo channel    /    Input buffer, VCA, level, mute and meter','One channel per sheet. L normals to R. The level knob, the mute ramp and Doseur CV add up as decibels of attenuation.',tile=int(i),left=('CV',))
  p.heading(15,30,'01     AC input and inverting buffer');p.heading(112,30,'02     SSI2164 Class AB VCA')
  for j,s in enumerate('LR'):
   y=55+42*j;t=i+s
@@ -138,7 +138,7 @@ def channel(b,i):
  p.R(52,188,v.R_LVL);p.wire((56,188),(74,188));p.shunt(62,188,'C',v.C_LVL,dist=7)
  p.follow(82,185,CTL,dest='V_LVL')
 
- p.heading(115,128,'05     Click-free mute ramp and B:CV input')
+ p.heading(115,128,'05     Click-free mute ramp and Doseur CV input')
  p.R(144,154,v.R_CLOSE);p.left(132,154,f'>MUTE=MUTE{i}');p.wire((132,154),(140,154));p.wire((148,154),(176,154))
  # Half of a pair, so that every Schottky diode comes from one family.
  p.wire((134,154),(134,144),(135,144));p.obj('PairKL',139,144,v.D_COMK);p.nc(143,137);p.wire((143,144),(147,144))
@@ -166,7 +166,7 @@ def channel(b,i):
   probe(p,9+2*int(i)+j,300,159+35*j,'VC_'+s,'VC'+i+s)
 
 def summer(b,c):
- """One stereo bus. Used for the B:MIX main bus and, as a shared sheet, for the three B:SEND banks."""
+ """One stereo bus. Used for the Doseur main bus and, as a shared sheet, for the three Doseur Send banks."""
  mix=c=='M'
  r,cf=(v.R_MAIN,v.C_MAIN) if mix else (v.R_SEND,v.C_SEND)
  def io(way,inner,outer):return '@'+outer if mix else f'{way}{inner}={outer}'
@@ -257,7 +257,7 @@ def indicators(b):
   p.follow(150,209,CTL,src='TRIP')
   p.txt(175,206,'Spare comparator and op-amp, parked on TRIP.')
 
-# B:SEND
+# Doseur Send
 
 def sends(b,start):
  p=Page(b,f'Sends_{start}_{start+1}','Two stereo rows    /    Buffers and three stereo sends','One sheet, three copies. Each row is buffered, passed on, and tapped by its three send knobs.',file='Sends',tile=(start+1)//2,left=('IN','THRU'))
@@ -282,7 +282,7 @@ def sends(b,start):
  for y in (51,86,137,172):p.R(32,y,v.R_ROW_IN)
  tile_power(p,(284,64),pitch=9)
 
-# B:CV
+# Doseur CV
 
 def network(p,x,y,name,plus,minus,feedback,out,cmd=None):
  """Op-amp with resistor inputs. Inputs written (net, r, True) come in twos, with a diode that conducts only when net is low."""
@@ -360,10 +360,10 @@ def links(b):
   header(p,41,146,'MAIN UP',['@UPML','@UPMR','@UP_REF'])
   header(p,115,146,'MAIN DOWN',['@DNML','@DNMR',G])
   ref_tie(p,78,146)
-  note(p,165,128,'Links','ROW OUT feeds the first B:SEND of this row. It carries the channels after level, balance and mute.','MAIN UP pin 5 senses the ground of the mixer above. MAIN DOWN pin 5 is this ground.','CV IN is for one B:CV. Leave it open to use the mixer alone.')
+  note(p,165,128,'Links','ROW OUT feeds the first Doseur Send of this row. It carries the channels after level, balance and mute.','MAIN UP pin 5 senses the ground of the mixer above. MAIN DOWN pin 5 is this ground.','CV IN is for one Doseur CV. Leave it open to use the mixer alone.')
  elif cv:
   header(p,46,74,'CV OUT',['@CV'+t for t in PAIRS]+[G])
-  note(p,89,43,'Commands','Connect CV OUT to CV IN of the B:MIX beside it. One controller serves six channels.','Both modules must share the same case supply.')
+  note(p,89,43,'Commands','Connect CV OUT to CV IN of the Doseur beside it. One controller serves six channels.','Both modules must share the same case supply.')
   p.heading(89,72,'References')
   divider(p,110,88,v.R_MIDT,v.R_MIDB,'@VMID')
   divider(p,206,88,v.R_KNT,v.R_KNB,'@VKNEE',v.R_KNTRIM)
@@ -374,7 +374,7 @@ def links(b):
   header(p,41,149,'SUM UP',['@UP'+c+a for c in 'ABC' for a in 'LR']+['@UP_REF'])
   header(p,115,149,'SUM DOWN',['@DN'+c+a for c in 'ABC' for a in 'LR']+[G])
   ref_tie(p,78,149)
-  note(p,168,51,'Across the rack','Patch B:MIX ROW OUT to ROW IN. Continue right from each ROW OUT.','One bank adds three stereo destinations. Four banks give sends A to L.')
+  note(p,168,51,'Across the rack','Patch Doseur ROW OUT to ROW IN. Continue right from each ROW OUT.','One bank adds three stereo destinations. Four banks give sends A to L.')
   note(p,168,130,'Down the rack','Connect SUM DOWN of the tile above to this SUM UP. Keep banks aligned.','SUM UP pin 13 senses the ground of the tile above. SUM DOWN pin 13 is this ground.','An open ROW IN adds silence. UP still reaches the front outputs.')
  p.line(14,179,315,179)
  note(p,16,184,'Cables','Never join two outputs. Power off before changing an internal cable.','Check the height and bend radius of each keyed header during layout.')
@@ -426,7 +426,7 @@ def index(b,rows,notes):
  """Index sheet: rows of (y, column pitch, box width, pages)."""
  for y,pitch,w,pages in rows:
   for n,c in enumerate(pages):b.root.sheet(c,16+(18 if c.io else 0)+n*pitch,y,w)
- note(b.root,16,190,b.name.replace('-',':')+'    '+(v.MIX_REV if b.name=='B-MIX' else v.REV),*notes)
+ note(b.root,16,190,v.DISPLAY[b.name]+'    '+(v.MIX_REV if b.name=='B-MIX' else v.REV),*notes)
 
 def build(dest):
  dest.mkdir(parents=True,exist_ok=False)
@@ -446,7 +446,7 @@ def build(dest):
  links(b);supply(b)
  q=b.pages[1:]
  index(b,[(40,104,56,q[:3]),(72,104,56,q[3:6]),(108,155,130,q[6:])],
-  ('Connects to the B:MIX beside it. One TLV9064 per channel.',))
+  ('Connects to the Doseur beside it. One TLV9064 per channel.',))
  b.save(dest,meta)
  return meta
 

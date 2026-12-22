@@ -1,9 +1,9 @@
-* B:CV + B:MIX A2  /  one stereo control pair  /  study 01 with two-slope taper
+* Doseur CV + Doseur A2  /  one stereo control pair  /  study 01 with two-slope taper
 * Run ngspice -b taper.cir in a writable directory.
 * Quasistatic DC only. Ideal 0..5 V limiting op amps and DC selectors.
 * CV values are effective voltages at the connectors, not audio.
 * K 0..5 V = balance pot wiper. BAL -5..5 V, normal 0.
-* VCA 0..5 V, normal +5. M=1 selects mute. FIT=0 removes B:CV.
+* VCA 0..5 V, normal +5. M=1 selects mute. FIT=0 removes Doseur CV.
 * No model of protection, supply faults, noise or real IC limits.
 Vrail v5 0 5
 Rhalf1 v5 mid 10k
@@ -18,7 +18,7 @@ Vfit fit 0 1
 Bo y 0 V=min(5,max(0,1e6*V(p,n)))
 .ends rr
 .options gminsteps=0
-* B:CV  /  one of six identical control rows
+* Doseur CV  /  one of six identical control rows
 X1 kn k k rr
 * Left attenuation, PL = clip(2K + BAL - 5)
 R01 k bp 150k

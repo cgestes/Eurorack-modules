@@ -11,6 +11,7 @@ from project import (
     NAMES,
     CV,
     MODULE,
+    PRODUCT,
     STACKPOS,
     STACK,
     IDC,
@@ -176,7 +177,7 @@ b = p.BOARD()
 b.SetCopperLayerCount(layers)
 b.SetFileName(str(stem) + ".kicad_pcb")
 title = p.TITLE_BLOCK()
-title.SetTitle(MODULE + "   /   " + name)
+title.SetTitle(PRODUCT + "   /   " + name)
 title.SetRevision("A2.9   P1")
 b.SetTitleBlock(title)
 net = {}

@@ -2,7 +2,7 @@
 
 import tempfile, sys, re, shutil
 from pathlib import Path
-from project import MODULE, OUT, NAMES, W, SCH, side, verify
+from project import MODULE, PRODUCT, OUT, NAMES, W, SCH, side, verify
 import boards5
 import panel
 import parity5
@@ -34,9 +34,9 @@ def configure():
 def make_panel(w):
     f = panel.panel()
     data = f.read_text()
-    assert "B:MIX   Economic" in data
+    assert "Doseur   Economic" in data
     f.write_text(
-        data.replace("B:MIX   Economic", MODULE + "   Economic").replace("A2.10   P5", "A2.9   P1")
+        data.replace("Doseur   Economic", PRODUCT + "   Economic").replace("A2.10   P5", "A2.9   P1")
     )
     rpt = boards5.refill(f, w)
     print(rpt)

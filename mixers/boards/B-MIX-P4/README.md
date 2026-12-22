@@ -1,4 +1,4 @@
-# B:MIX A2.10 / P4 R3 · Economic assembly
+# Doseur A2.10 / P4 R3 · Economic assembly
 
 **Build Face R3 and Engine R3 together.** R3 keeps the R2 stack pinout. Seven [stack contacts](Core/Stack.csv) changed from P4 at `438395d`. A pre-R2 Face would connect the headphone wipers to ±12 V. Check the R3 marking on both boards before applying power. The [10 HP panel](../B-MIX/B-MIX-P1.svg), 572 A2.9 circuit parts and 1,532 circuit pin assignments are unchanged.
 

@@ -1,12 +1,12 @@
 # verify.py (KiCad 10.0.5, ngspice)
-B-MIX    14 sheets, 576 parts and 20 test pads, 367 nets including NC, 1696 pins, 36 panel sites
-B-SEND    11 sheets, 273 parts, 201 nets including NC, 820 pins, 27 panel sites
-B-CV    9 sheets, 218 parts, 129 nets including NC, 578 pins, 18 panel sites
-B-MIX    lowest phase margin with gain OPA1679 64 deg at 11.9 MHz (POST1L), TLV9064 60 deg at 7.1 MHz (/Channel_1/VC_L)
-B-SEND    lowest phase margin with gain OPA1679 73 deg at 9.1 MHz (/Bank_A/BUS_L)
-B-CV    lowest phase margin with gain TLV9064 70 deg at 4.0 MHz (Net-(C103-Pad2))
-B-CV law from the netlist, 5040 outputs at 10, 27 and 50 C. L/R in dB: rest 0.0/0.0; VCA 4 V -1.7/-1.8, 2.5 V -4.6/-4.7, 1 V -7.5/-7.6, 0.5 V -24.9/-25.0, 0 V -98.3/-98.3; balance 60% -1.6/0.0, 75% -4.5/0.0, 90% -7.5/0.0, 100% -98.3/0.0; 100% with VCA 12 V -98.3/0.0
-B-CV op-amp inputs: at least 0.00 V with VCA from -12 to +12 V. -0.61 V at GR with the knob fully left and BAL at -5 V, see the breadboard list.
+Doseur    14 sheets, 576 parts and 20 test pads, 367 nets including NC, 1696 pins, 36 panel sites
+Doseur Send    11 sheets, 273 parts, 201 nets including NC, 820 pins, 27 panel sites
+Doseur CV    9 sheets, 218 parts, 129 nets including NC, 578 pins, 18 panel sites
+Doseur    lowest phase margin with gain OPA1679 64 deg at 11.9 MHz (POST1L), TLV9064 60 deg at 7.1 MHz (/Channel_1/VC_L)
+Doseur Send    lowest phase margin with gain OPA1679 73 deg at 9.1 MHz (/Bank_A/BUS_L)
+Doseur CV    lowest phase margin with gain TLV9064 70 deg at 4.0 MHz (Net-(C103-Pad2))
+Doseur CV law from the netlist, 5040 outputs at 10, 27 and 50 C. L/R in dB: rest 0.0/0.0; VCA 4 V -1.7/-1.8, 2.5 V -4.6/-4.7, 1 V -7.5/-7.6, 0.5 V -24.9/-25.0, 0 V -98.3/-98.3; balance 60% -1.6/0.0, 75% -4.5/0.0, 90% -7.5/0.0, 100% -98.3/0.0; 100% with VCA 12 V -98.3/0.0
+Doseur CV op-amp inputs: at least 0.00 V with VCA from -12 to +12 V. -0.61 V at GR with the knob fully left and BAL at -5 V, see the breadboard list.
 PASS 81 panel sites 194 header pins
 
 # operating_points.py (ngspice)
@@ -14,25 +14,25 @@ Audio  main output -0.318 dB at 1 kHz into 100k, -0.320 at 20 Hz, -0.488 at 20 k
 Phones  -21.9 dB into 32 ohm (-21.9 at 20 Hz), -18.1 dB into 250 ohm at maximum.
 Phones  Both channels, 11.2 Vpk square bus, 32 ohm each, 40 C ambient. Estimated 29.0 mA/side, 0.681 W package, Tj 119.1 C. With +20% pot: 33.3 mA/side, Tj 127.8 C. Verify on hardware.
 Level knob  0% -101.0 dB, 25% -26.4 dB, 50% -14.4 dB, 75% -8.8 dB, 90% -5.3 dB, 100% -0.0 dB. At most 0.55 mA in the track, 30 mW equivalent of 50 mW.
-Mute  open to -20 dB 1.27 ms alone, 1.26 ms with B:CV
-Mute  open to -3 dB 6.98 ms alone, 6.83 ms with B:CV
-Mute  open to -1 dB 21.55 ms alone, 21.34 ms with B:CV
-Mute  close to -20 dB 3.22 ms alone, 3.28 ms with B:CV
-Mute  close to -60 dB 13.11 ms alone, 13.42 ms with B:CV
-Mute  attenuation left 49 ms after opening: 0.15 dB alone, 0.15 dB with B:CV
+Mute  open to -20 dB 1.27 ms alone, 1.26 ms with Doseur CV
+Mute  open to -3 dB 6.98 ms alone, 6.83 ms with Doseur CV
+Mute  open to -1 dB 21.55 ms alone, 21.34 ms with Doseur CV
+Mute  close to -20 dB 3.22 ms alone, 3.28 ms with Doseur CV
+Mute  close to -60 dB 13.11 ms alone, 13.42 ms with Doseur CV
+Mute  attenuation left 49 ms after opening: 0.15 dB alone, 0.15 dB with Doseur CV
 Startup  Empty mute capacitor, step command: -6.6 dB after 1 ms, -50.0 after 10 ms, -99.2 after 50 ms.
 Startup  Time to -60 dB: 13.1 ms with step, 15.7 ms with 5 ms ramp. Rail sequencing excluded.
 Startup  Time to -90 dB: 31.2 ms with step, 33.8 ms with 5 ms ramp. Rail sequencing excluded.
-B:CV path  step response 0 to 90% 25 us, 100 to 10% 26 us
-Tracking  TLV9064 offset adds at most 0.097 dB per side. The SSI2164 adds about 0.07 dB typical. Current into an unpowered B:MIX input 52 uA.
+Doseur CV path  step response 0 to 90% 25 us, 100 to 10% 26 us
+Tracking  TLV9064 offset adds at most 0.097 dB per side. The SSI2164 adds about 0.07 dB typical. Current into an unpowered Doseur input 52 uA.
 Crosstalk  -98 dB between left and right at 20 kHz through UP_REF. Board layout adds its own.
 Send knob  loss at the electrical midpoint -0.45 dB, -0.54 dB with a +20% pot
 Output  sustained short at 12.5 V: 336 mW in the 470R / 0.5W resistor
 Regulator  preload at least 10.0 mA, 59 mW in the resistor
-Supply  B-MIX idle, typical: 111 mA on +12 V, 77 mA on -12 V
-Supply  B-SEND idle, typical: 67 mA on +12 V, 48 mA on -12 V
-Supply  B-CV idle, typical: 33 mA on +12 V
-B:CV clamps  six VCA inputs at +12 V feed 18 mA into +5 V (module uses >= 24 mA); -12 V puts 62 mW in 2k2 (< 100 mW 0603).
+Supply  Doseur idle, typical: 111 mA on +12 V, 77 mA on -12 V
+Supply  Doseur Send idle, typical: 67 mA on +12 V, 48 mA on -12 V
+Supply  Doseur CV idle, typical: 33 mA on +12 V
+Doseur CV clamps  six VCA inputs at +12 V feed 18 mA into +5 V (module uses >= 24 mA); -12 V puts 62 mW in 2k2 (< 100 mW 0603).
 LEDs  64 idle corners stay dark. Turn-on 46 to 75 mV after the diode. Current 0.8 mA at 5 V peak and 1.9 mA at clipping, set by the 1k emitter resistor.
 Peak warning  9.50 V at the detector, about 9.9 V on the bus, 1.1 dB below clipping. The hold node recovers to half in 15 ms.
 Peak warning  a 5 V pulse stays green. A 4 ms, 10.5 V pulse of either sign lights red for 24 ms.

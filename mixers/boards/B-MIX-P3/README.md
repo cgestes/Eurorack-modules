@@ -1,4 +1,4 @@
-# B:MIX A2.9 / P3 · Economic assembly on both boards
+# Doseur A2.9 / P3 · Economic assembly on both boards
 
 **520 factory placements, 19 hand-fitted SMT parts and 37 through-hole parts per mixer.** P3 keeps the A2.9 circuit, 10 HP [P1 panel](../B-MIX/B-MIX-P1.svg), connector positions and two-board stack. The two-layer Face keeps its P1 routing. Engine has a new four-layer layout with all surface-mount parts on the side facing Face.
 
@@ -11,7 +11,7 @@ Upload each Gerber ZIP with the BOM and placement file from its own row. Select 
 | [Face Gerbers and drills](Orders/Face/Face-P3-Gerbers.zip) | 2 | **Bottom** | 136 | [BOM](Orders/Face/Economic/BOM.csv) | [CPL](Orders/Face/Economic/CPL.csv) | [Face](Face/Face-assembly.svg) |
 | [Engine Gerbers and drills](Orders/Engine/Engine-P3-Gerbers.zip) | 4 | **Top** | 384 | [BOM](Orders/Engine/Economic/BOM.csv) | [CPL](Orders/Engine/Economic/CPL.csv) | [Engine](Engine/Engine-assembly.svg) |
 
-![B:MIX P3 fully populated, showing the two factory sides and rear headers](Preview.png)
+![Doseur P3 fully populated, showing the two factory sides and rear headers](Preview.png)
 
 All 40 distinct machine part numbers showed Economic eligibility in the [JLCPCB catalog snapshot](Catalog.csv). Recheck stock, attrition and feeder tier in the quotation, especially [U710 LM2903BIDGKR](https://jlcpcb.com/partdetail/C2868210), Q703 and Q704. Keep the 0.5 W output resistors and C0G audio feedback parts. See [candidate manufacturer numbers and ratings](../../tools/pcba/parts.csv).
 

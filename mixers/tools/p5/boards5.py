@@ -147,6 +147,7 @@ def core(name):
     b.SetCopperLayerCount(4)
     b.GetDesignSettings().SetAuxOrigin(vec(X, Y + H))
     title = b.GetTitleBlock()
+    title.SetTitle("Doseur   /   " + name)
     title.SetRevision("A2.10   P5")
     b.SetTitleBlock(title)
     for d in list(b.GetDrawings()):
@@ -159,7 +160,7 @@ def core(name):
             ):
                 b.Delete(d)
             elif "B:MIX" in t:
-                d.SetText(t.replace("P4 R3", "P5").replace("ENGINE R3", "ENGINE P5"))
+                d.SetText("DOSEUR P5" if name == "Face" else "DOSEUR  /  A2.10   ENGINE P5")
                 if name == "Engine":
                     # Leave the lower-left tap free of lettering so TP7 can
                     # sit beyond the right bus input trace on the back.

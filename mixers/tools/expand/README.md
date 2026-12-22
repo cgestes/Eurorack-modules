@@ -1,4 +1,4 @@
-# B:SEND and B:CV P1
+# Doseur Send and Doseur CV P1
 
 Work in `mixers` with KiCad 10.0.5, its matching Python and `kicad-cli` on PATH. The source circuits are the two A2.9 projects in `kicad`. P1 is the board-specific build in `boards`. It preserves the circuit, adds a Stack sheet and probe pads, and uses the P5 size rules. Every routed half has a dedicated inner ground plane. Turning the Face over for assembly puts both planes on panel In1.
 
@@ -22,7 +22,7 @@ python3 kicad/Checks/linked.py
 
 Set `KICAD10_FOOTPRINT_DIR` on other installations. The replay writes into an empty destination. It reuses the saved placements and routed traces. The separate release command reads the published boards, verifies them, refreshes the order output and supplies placement geometry to the guide. The guide uses the saved preview PNGs. For new boards render the top of Panel at 2160 × 1880 and the bottom of Engine at 1200 × 1880 using `kicad-cli pcb render --zoom 0.90 --quality high --background opaque`. Timestamps and KiCad UUIDs can vary. Compare the net and via tables, BOM and CPL.
 
-The first routing pass used `clang++ -O3 -std=c++17 -DGRID_WIDTH=718 -DSIGNAL_LAYERS=3 tools/stack/route.cpp`. After running project.py with the module and work directory, cores.py takes the same arguments plus a board name and `exchange` to emit a router input. The router takes an output path and seed, reading the input on stdin. The Face and Engine seeds were 84 and 29 for B:SEND and 29 and 84 for B:CV. The final .routes files include manual copper edits. Each record contains the 1-based .nets index, layer, start and end in tenths of a millimetre and width class. A layer of -1 denotes a via. The final pass centres three B:SEND links off grid, widens supply runs, stitches ground and places the legends.
+The first routing pass used `clang++ -O3 -std=c++17 -DGRID_WIDTH=718 -DSIGNAL_LAYERS=3 tools/stack/route.cpp`. After running project.py with the module and work directory, cores.py takes the same arguments plus a board name and `exchange` to emit a router input. The router takes an output path and seed, reading the input on stdin. The Face and Engine seeds were 84 and 29 for Doseur Send and 29 and 84 for Doseur CV. The final .routes files include manual copper edits. Each record contains the 1-based .nets index, layer, start and end in tenths of a millimetre and width class. A layer of -1 denotes a via. The final pass centres three Doseur Send links off grid, widens supply runs, stitches ground and places the legends.
 
 ## Independent checks
 

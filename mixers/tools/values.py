@@ -1,4 +1,4 @@
-"""Every component value and design constant of B:MIX, B:SEND and B:CV, in one place.
+"""Every component value and design constant of Doseur, Doseur Send and Doseur CV, in one place.
 
 The schematic generator, the netlist check, the calculations and the SPICE models all read this file.
 Change a value here, then run tools/update_kicad.py.
@@ -7,6 +7,9 @@ import re
 
 REV = 'A2.9'
 MIX_REV = 'A2.10'
+
+# File names, project IDs, netlists and fabrication SKUs keep the stable keys.
+DISPLAY = {'B-MIX': 'Doseur', 'B-SEND': 'Doseur Send', 'B-CV': 'Doseur CV'}
 
 # Audio input: jack -> RF filter -> AC coupling -> inverting buffer
 R_RF, C_RF = '2k2', '150p C0G'
@@ -26,7 +29,7 @@ R_LVL, C_LVL = '10k', '100n'
 R_PULL, R_DEB, C_DEB = '10k', '1k', '220n'
 R_CLOSE, R_OPEN, C_SLEW = '150k', '6k8', '100n'
 
-# B:CV input filter and gain-control summer (three equal legs, gain 2)
+# Doseur CV input filter and gain-control summer (three equal legs, gain 2)
 R_CVPD, R_CVF, C_CVF = '4k7', '1k', '10n'
 R_LEG, R_SUMG, C_SUMG = '100k', '10k', '68p C0G'
 
@@ -55,7 +58,7 @@ R_DIS, R_HOLD, C_HOLD, R_RED = '1k', '470k', '47n', '1k'
 R_PH, R_PHW, R_PHO = '56k', '100k', '22R / 0.5W'
 POT_AUDIO = 'A10k'
 
-# B:CV balance and VCA. GL and GR run from +5 V (unity) to 0 V (off).
+# Doseur CV balance and VCA. GL and GR run from +5 V (unity) to 0 V (off).
 POT_BAL = 'B10k'
 R_K, R_BAL, R_PANF = '100k', '200k', '200k'
 R_NORM = '470R'

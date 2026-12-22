@@ -5,7 +5,7 @@ Reads fresh netlists, so it tests what KiCad sees and not what the generator mea
   1. ERC, part numbers, values, pins and footprints against baseline.json
   2. Every signal path from jack to jack, supply pins, meters and cable headers
   3. Phase margin of every op-amp stage
-  4. The B:CV law, simulated from its own netlist into the B:MIX input, and its op-amp inputs against the rails
+  4. The Doseur CV law, simulated from its own netlist into the Doseur input, and its op-amp inputs against the rails
 """
 import cmath, collections, csv, json, math, os, re, shutil, subprocess, sys, tempfile
 import xml.etree.ElementTree as ET
@@ -288,12 +288,12 @@ def margin(kind,yf,yg):
  return 180+math.degrees(cmath.phase(loop(lo))),lo
 
 def law(t):
- """Simulate the B:CV netlist into the B:MIX input and check the result in decibels."""
+ """Simulate the Doseur CV netlist into the Doseur input and check the result in decibels."""
  num=v.num
  # Numbered nodes: KiCad net names differ only in + and - at an op-amp, which SPICE names cannot hold.
  node={n:f'n{j}' for j,n in enumerate(sorted({n for p in t.pin.values() for n in p.values()}))}
  node.update({'GND':'0','+5C':'v5'});name=node.__getitem__
- net=['* B:CV from its exported netlist',v.spice(),'V5 v5 0 {vcc}','.global v5',
+ net=['* Doseur CV from its exported netlist',v.spice(),'V5 v5 0 {vcc}','.global v5',
   # The inputs have diodes to both rails, like the real chip. The diode figures are typical silicon, not TI data.
   '.model Desd D(IS=1e-15 N=1 RS=20)','.subckt amp p n o','B1 o 0 V=2.5*(1+tanh((V(p)-V(n))*4000))',
   *[f'D{x}{y} {y} {x} Desd' for x,y in (('p','0'),('n','0'),('v5','p'),('v5','n'))],'.ends',
@@ -327,7 +327,7 @@ def law(t):
    text=subprocess.run(['ngspice','-b',str(f)],capture_output=True,text=True).stdout
   rows,pins=([[float(x) for x in l.split()[1:]] for l in text.splitlines() if l.startswith(tag)] for tag in ('POINT','INPUT'))
   eq((len(rows),{len(r) for r in rows}),(len(points),{12}));eq((len(pins),{len(r) for r in pins}),(len(points),{len(inputs.split())}))
-  # B:MIX: filter resistor, three equal legs, gain-control sum, then the SSI2164 law
+  # Doseur: filter resistor, three equal legs, gain-control sum, then the SSI2164 law
   leg=num(v.R_LEG);g=(1/(leg+num(v.R_CVF)))/(1/(leg+num(v.R_CVF))+2/leg)*(1+num(v.R_SUMG)/num(v.R_SUMG))/v.VC_LAW
   return {p:[-x*g for x in r]+[min(q),max(q)] for p,r,q in zip(points,rows,pins)}
  temps=(10,27,50)
@@ -353,9 +353,9 @@ def law(t):
    assert abs(db(k/20)[0]-db((20-k)/20)[1])<.4,(k,db(k/20),db((20-k)/20))
   assert max(abs(a-b) for a,b in zip(db(.5,5),db(1)))<1.5,(db(.5,5),db(1))
  r=res[27];f=lambda *p:'/'.join(f'{x+0:.1f}' for x in r[p][:2])
- return (f'B-CV law from the netlist, {3*12*len(points)} outputs at 10, 27 and 50 C. L/R in dB: rest {f(.5,0,None)}; VCA 4 V {f(.5,0,4.)}, 2.5 V {f(.5,0,2.5)}, '
+ return (f'Doseur CV law from the netlist, {3*12*len(points)} outputs at 10, 27 and 50 C. L/R in dB: rest {f(.5,0,None)}; VCA 4 V {f(.5,0,4.)}, 2.5 V {f(.5,0,2.5)}, '
   f'1 V {f(.5,0,1.)}, 0.5 V {f(.5,0,.5)}, 0 V {f(.5,0,0.)}; balance 60% {f(.6,0,None)}, 75% {f(.75,0,None)}, 90% {f(.9,0,None)}, 100% {f(1.,0,None)}; 100% with VCA 12 V {f(1,0,12)}\n'
-  f'B-CV op-amp inputs: at least {min(q[12] for r in res.values() for p,q in r.items() if p[1]>=0)+0:.2f} V with VCA from -12 to +12 V. {r[0,-5,None][12]:.2f} V at GR with the knob fully left and BAL at -5 V, see the breadboard list.')
+  f'Doseur CV op-amp inputs: at least {min(q[12] for r in res.values() for p,q in r.items() if p[1]>=0)+0:.2f} V with VCA from -12 to +12 V. {r[0,-5,None][12]:.2f} V at GR with the knob fully left and BAL at -5 V, see the breadboard list.')
 
 def export(m,tmp):
  """ERC and netlist from a temporary copy of one project."""
@@ -386,11 +386,11 @@ if __name__=='__main__':
  for m,t in mods.items():eq(set(t.panel),{r['panel_id'] for r in panel if r['module']==m})
  for f,table in tables(mods,panel).items():
   eq([list(r.values()) for r in rows(f)],[[str(x) for x in r] for r in table[1:]])
- for m,t in mods.items():print(f'{m}    {t.count}')
+ for m,t in mods.items():print(f'{v.DISPLAY[m]}    {t.count}')
  notes=[getattr(t,m[2:].lower())() for m,t in mods.items()]
  for m,t in mods.items():
   w=t.margins()
   assert all(x[0]>=60 for x in w.values()),w
-  print(f'{m}    lowest phase margin with gain '+', '.join(f'{k} {x[0]:.0f} deg at {x[1]/1e6:.1f} MHz ({x[2]})' for k,x in sorted(w.items())))
+  print(f'{v.DISPLAY[m]}    lowest phase margin with gain '+', '.join(f'{k} {x[0]:.0f} deg at {x[1]/1e6:.1f} MHz ({x[2]})' for k,x in sorted(w.items())))
  for x in filter(None,notes):print(x)
  print('PASS',len(panel),'panel sites',sum(len(t.harness) for t in mods.values()),'header pins')

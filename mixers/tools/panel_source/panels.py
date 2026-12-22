@@ -100,13 +100,30 @@ def braid(a,b,y=3.63):
         el+=path('M'+'L'.join(pts),G,.24)
     return el
 def group(id_,content,more=''):return f'<g id="{id_}" {more}>\n'+''.join(content)+'\n</g>'
+def wordmark(kind,w):
+    # Same 17.6 × 3.35 mm lettering across the family. The 8 HP face
+    # sets the limit, with slots ending at x=9.96 and starting at x=30.36.
+    mid=w/2
+    assert mid-8.8-9.96 >= 1.3
+    if kind=='mix':
+        return (label(mid,3.52,'DOSEUR',3.35,17.6)
+                +braid(11.04,mid-9.85,3.52)+braid(mid+9.85,w-11.04,3.52))
+    sub='CV' if kind=='cv' else 'SEND'
+    half=1.65 if kind=='cv' else 3.28
+    art=label(mid,2.60,'DOSEUR',3.35,17.6)
+    art+=label(mid,5.64,sub,1.52,2*half,G,space=145)
+    art+=path(f'M{mid-8.57} 5.64H{mid-half-1}M{mid+half+1} 5.64H{mid+8.57}',G,.22)
+    if kind=='send':
+        art+=braid(11.60,mid-10.4)+braid(mid+10.4,w-11.60)
+    return art
+
 rows=[]
 class Panel:
     def __init__(self,id_):
         self.kind=id_
         self.mix=id_=='mix'
         self.cv=id_=='cv'
-        self.name='B:'+id_.upper()
+        self.name={'mix':'Doseur','cv':'Doseur CV','send':'Doseur Send'}[id_]
         self.w=40.32 if self.cv else 50.48 if self.mix else 70.8
         self.hp=8 if self.cv else 10 if self.mix else 14
         self.inset=.60 if self.mix else .90
@@ -121,20 +138,11 @@ class Panel:
     def header(self):
         a=self.art.append
         W=self.w
-        dx=6.9 if self.mix else 6.20 if self.cv else 9.35
-        a(label(W/2,3.52,self.name,4.48,dx*2))
+        a(wordmark(self.kind,W))
         if self.cv:
-            a(path('M10.8 3.55h2.1M27.42 3.55h2.1',G,.32))
             a(label(6.76,8.48,'BAL',2.22,6.25))
             for x,t in [(23.15,'BAL CV'),(34.1,'VCA CV')]:
                 a(label(x,8.47,t,1.99,9.42,G))
-        else:
-            if self.mix:
-                for x0 in [11.05, W/2+dx+1.10]:
-                    for phase in [0,120,240]:
-                        a(path('M'+'L'.join(f'{x0+6.18*i/60:.3f} {3.55+1.10*sin(radians(phase+4.4*i)):.3f}' for i in range(61)),G,.235))
-            else:
-                a(braid(11.6,W/2-dx-1.6)+braid(W/2+dx+1.6,W-11.6))
         if self.mix:
             for x,txt,w in [(LEFT,'L/M',5),(RIGHT,'R',2),(30.30,'MODE',8.5),(GAIN-.45,'LEVEL',9.75)]:
                 a(label(x,8.48,txt,2.22,w,G if x<30 else F))
@@ -264,7 +272,7 @@ class Panel:
             a(path('M6.76 113.1v2.05l1.75 1.75h27.95M23.15 113.1v3.8M34.10 113.1v3.8M35.05 115.51l1.41 1.39 -1.41 1.39',G,.29))
             for xx in (6.76,23.15,34.1):a(circle(xx,113.1,.42,G))
             for xx in (23.15,34.1):a(circle(xx,116.9,.45,G))
-            a(label(20.16,121.3,'TO B:MIX',2.04,13.23))
+            a(label(20.16,121.3,'TO DOSEUR',2.04,16.3))
         else:
             self.pair(6.7,64.1,P,True)
             for x,s in zip(X,'ABC'):

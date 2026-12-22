@@ -5,7 +5,7 @@
 <text x="13" y="23" text-anchor="start" font-weight="400" font-size="2.8" fill="#162f40">Print on A4 at actual size. Verify both 50 mm scales before testing parts. Do not drill from this sheet.</text>
 <text x="13" y="29" text-anchor="start" font-weight="400" font-size="2.65" fill="#162f40">Front view. Grey shows the body, orange marks pin 1 or sleeve, and the cross marks the shaft or barrel.</text>
 <rect x="14.000" y="37.000" width="40.320" height="128.500" rx="0.000" fill="none" stroke="#162f40" stroke-width=".14"/>
-<text x="34.16" y="43" text-anchor="middle" font-weight="700" font-size="3" fill="#162f40">B:CV    /    8 HP</text>
+<text x="34.16" y="43" text-anchor="middle" font-weight="700" font-size="3" fill="#162f40">Doseur CV    /    8 HP</text>
 <g transform="translate(20.759999999999998 55.0) rotate(180)">
 <rect x="-6.500" y="-4.750" width="11.350" height="9.500" rx="0.000" fill="#f1f5f6" stroke="#8b9fa7" stroke-width=".14"/>
 <rect x="-0.550" y="-5.950" width="1.100" height="2.300" rx="0.550" fill="white" stroke="#162f40" stroke-width=".14"/>
@@ -175,7 +175,7 @@
 <path d="M-1 0h2 M0 -1v2" stroke="#162f40" stroke-width=".15"/>
 </g>
 <rect x="64.320" y="37.000" width="50.480" height="128.500" rx="0.000" fill="none" stroke="#162f40" stroke-width=".14"/>
-<text x="89.55999999999999" y="43" text-anchor="middle" font-weight="700" font-size="3" fill="#162f40">B:MIX    /    10 HP</text>
+<text x="89.55999999999999" y="43" text-anchor="middle" font-weight="700" font-size="3" fill="#162f40">Doseur    /    10 HP</text>
 <circle cx="96.77" cy="50.269999999999996" r="1" fill="none" stroke="#a74217" stroke-width=".16"/>
 <g transform="translate(70.07 55.0) rotate(0)">
 <rect x="-4.500" y="-4.500" width="9.000" height="10.500" rx="0.000" fill="#f1f5f6" stroke="#8b9fa7" stroke-width=".14"/>
@@ -441,7 +441,7 @@
 <path d="M-1 0h2 M0 -1v2" stroke="#162f40" stroke-width=".15"/>
 </g>
 <rect x="124.800" y="37.000" width="70.800" height="128.500" rx="0.000" fill="none" stroke="#162f40" stroke-width=".14"/>
-<text x="160.2" y="43" text-anchor="middle" font-weight="700" font-size="3" fill="#162f40">B:SEND    /    14 HP</text>
+<text x="160.2" y="43" text-anchor="middle" font-weight="700" font-size="3" fill="#162f40">Doseur Send    /    14 HP</text>
 <g transform="translate(137.39999999999998 55.0) rotate(0)">
 <rect x="-6.500" y="-4.750" width="11.350" height="9.500" rx="0.000" fill="#f1f5f6" stroke="#8b9fa7" stroke-width=".14"/>
 <rect x="-0.550" y="-5.900" width="1.100" height="2.300" rx="0.550" fill="white" stroke="#162f40" stroke-width=".14"/>
@@ -775,12 +775,12 @@
 <text x="170" y="209" text-anchor="middle" font-weight="700" font-size="3.1" fill="#007569">Tayda single</text>
 <text x="170" y="215" text-anchor="middle" font-weight="400" font-size="2.7" fill="#162f40">9.50 mm   /   2.5 × 1.2</text>
 <text x="13" y="228" text-anchor="start" font-weight="700" font-size="4" fill="#162f40">Dry fit before layout</text>
-<text x="13" y="236" text-anchor="start" font-weight="700" font-size="2.8" fill="#a74217">B:MIX</text>
-<text x="35" y="236" text-anchor="start" font-weight="400" font-size="2.7" fill="#162f40">Check switch reach with plugs inserted. A 12 mm washer extends past the right edge.</text>
-<text x="13" y="243" text-anchor="start" font-weight="700" font-size="2.8" fill="#a74217">B:CV</text>
-<text x="35" y="243" text-anchor="start" font-weight="400" font-size="2.7" fill="#162f40">Keep stack pins clear of jack bodies. Check solder access in the narrow gap between sockets.</text>
-<text x="13" y="250" text-anchor="start" font-weight="700" font-size="2.8" fill="#a74217">B:SEND</text>
-<text x="35" y="250" text-anchor="start" font-weight="400" font-size="2.7" fill="#162f40">Confirm that both gangs turn together and that knob pointers follow the intended arc.</text>
+<text x="13" y="236" text-anchor="start" font-weight="700" font-size="2.8" fill="#a74217">Doseur</text>
+<text x="40" y="236" text-anchor="start" font-weight="400" font-size="2.7" fill="#162f40">Check switch reach with plugs inserted. A 12 mm washer extends past the right edge.</text>
+<text x="13" y="243" text-anchor="start" font-weight="700" font-size="2.8" fill="#a74217">Doseur CV</text>
+<text x="40" y="243" text-anchor="start" font-weight="400" font-size="2.7" fill="#162f40">Keep stack pins clear of jack bodies. Check solder access in the narrow gap between sockets.</text>
+<text x="13" y="250" text-anchor="start" font-weight="700" font-size="2.8" fill="#a74217">Doseur Send</text>
+<text x="40" y="250" text-anchor="start" font-weight="400" font-size="2.7" fill="#162f40">Confirm that both gangs turn together and that knob pointers follow the intended arc.</text>
 <path d="M14 268v4m0 -2h50m0 -2v4 M185 228h4m-2 0v50m-2 0h4" stroke="#162f40" stroke-width=".23" fill="none"/>
 <text x="14" y="278" text-anchor="start" font-weight="400" font-size="2.6" fill="#162f40">50 mm horizontal</text>
 <text x="181" y="277" text-anchor="end" font-weight="400" font-size="2.6" fill="#162f40">50 mm vertical</text>

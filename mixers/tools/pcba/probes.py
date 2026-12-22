@@ -25,7 +25,7 @@ def draw_probes(folder):
             f'font-weight="{700 if bold else 400}">{escape(label)}</text>'
         )
 
-    text(5, 7, "B:MIX   /   P4 R3     •     Test points", 4, True)
+    text(5, 7, "Doseur   /   P4 R3     •     Test points", 4, True)
     text(175, 7, "A2.10     /     BOTH BOARDS VIEWED FROM TOP", 2.3, True, "end")
     for i, name in enumerate(("Engine", "Face")):
         b = p.LoadBoard(str(folder / name / (name + ".kicad_pcb")))

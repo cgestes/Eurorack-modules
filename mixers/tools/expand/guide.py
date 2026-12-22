@@ -15,7 +15,10 @@ d = HERE / module
 parts = json.loads((Path(sys.argv[2]) / (module + "-placement.json")).read_text())
 stats = json.loads((d / "Validation.json").read_text())
 cv = module == "B-CV"
-title = module.replace("-", ":")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from values import DISPLAY
+
+title = DISPLAY[module]
 w = 39.57 if cv else 70.05
 P, H = 1191, 842
 navy = "#10293D"
@@ -190,7 +193,7 @@ def overview():
     for i, s in enumerate(
         [
             "Align the pin 1 squares. Use a current-limited supply.",
-            "Check polarity and the rails before attaching B:MIX P5.",
+            "Check polarity and the rails before attaching Doseur P5.",
         ]
         + tests
     ):

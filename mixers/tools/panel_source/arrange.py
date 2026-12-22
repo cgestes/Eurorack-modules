@@ -36,10 +36,7 @@ class Study(Panel):
         super().__init__('mix')
     def header(self):
         a=self.art.append
-        a(label(W/2,3.52,'B:MIX',4.48,13.8))
-        for x0 in [11.05,33.24]:
-            for phase in [0,120,240]:
-                a(path('M'+'L'.join(f'{x0+6.18*i/60:.3f} {3.55+1.10*sin(radians(phase+4.4*i)):.3f}' for i in range(61)),G,.235))
+        a(wordmark('mix',W))
         for x in [7.46,W-7.46]:
             for y in [3,125.5]:
                 self.hard.append(f'<g class="bolts" transform="translate({x} {y}) rotate({(x*11+y*3)%59})">'+use('bolt')+'</g>')
@@ -159,7 +156,7 @@ class Study(Panel):
         elif self.k=='B':a(path('M33.62 121.47H41.8',G,.24))
     def finish(self):
         s=f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}mm" height="{H}mm" viewBox="0 0 {W} {H}" stroke-linecap="round" stroke-linejoin="round" class="face" data-model="mix">'
-        s+=f'<title>B:MIX · arrangement {self.k} · 10 HP</title><desc>Proposed layout. Millimetres from top left. All mounting and opening sizes are provisional.</desc>'
+        s+=f'<title>Doseur · arrangement {self.k} · 10 HP</title><desc>Proposed layout. Millimetres from top left. All mounting and opening sizes are provisional.</desc>'
         s+=defs()+rect(.02,.02,W-.04,H-.04,.24,gr('panel'),'#555658',.04)
         s+=group('artwork',self.art)+group('openings',self.open)+group('hardware',self.hard)
         s+=group('footprints',[rect(self.inset,9.25,W-2*self.inset,110,.14,'none','#eff0ed',.15,'stroke-dasharray=".8 .65"'),*self.box],'style="display:none"')

@@ -1,12 +1,12 @@
-# B:MIX A2 · 12 × 12 stereo routing study
+# Doseur A2 · 12 × 12 stereo routing study
 
-This independent ngspice model tests the rear links for two rows of B:MIX and four B:SEND modules per row. The main L/R mix is separate from the 12 stereo sends. Fitting a B:CV on each row uses 74 HP per row. Each VCA and balance setting acts on the local channel before the modelled links. This test begins at the post-control stereo signals. The B:CV circuits are unchanged from system study 01.
+This independent ngspice model tests the rear links for two rows of Doseur and four Doseur Send modules per row. The main L/R mix is separate from the 12 stereo sends. Fitting a Doseur CV on each row uses 74 HP per row. Each VCA and balance setting acts on the local channel before the modelled links. This test begins at the post-control stereo signals. The Doseur CV circuits are unchanged from system study 01.
 
 ## Topology
 
-The two B:MIX modules receive inputs 1–6 and 7–12. Within each row, each B:SEND buffers all six local stereo pairs and passes them eastward. The first bank receives them from the mixer. Every other bank receives its predecessor’s buffered output. A bank uses three dual-gang controls per input. The A/B/C markings refer to local columns. The global bank labels are A–C, D–F, G–I and J–L in rack order.
+The two Doseur modules receive inputs 1–6 and 7–12. Within each row, each Doseur Send buffers all six local stereo pairs and passes them eastward. The first bank receives them from the mixer. Every other bank receives its predecessor’s buffered output. A bank uses three dual-gang controls per input. The A/B/C markings refer to local columns. The global bank labels are A–C, D–F, G–I and J–L in rack order.
 
-Every main or send output side adds six local contributions with a gain of 1/8, using 80 kΩ inputs, 10 kΩ feedback, and a unity inverter. The lower device also adds its corresponding upper sum at unity. No upper main signal is included in the lower row’s individual channel feeds. Top outputs therefore carry partial sums and bottom outputs carry complete sums. Each B:MIX has a headphone level control and a fixed-gain main output.
+Every main or send output side adds six local contributions with a gain of 1/8, using 80 kΩ inputs, 10 kΩ feedback, and a unity inverter. The lower device also adds its corresponding upper sum at unity. No upper main signal is included in the lower row’s individual channel feeds. Top outputs therefore carry partial sums and bottom outputs carry complete sums. Each Doseur has a headphone level control and a fixed-gain main output.
 
 ## Reproduce the checks
 
