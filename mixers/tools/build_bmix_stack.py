@@ -55,6 +55,44 @@ S.reg(
     (0, -34),
 )
 
+# Register single-pad bare-copper test point symbol (A2.10; excluded from BOM/CPL, no paste).
+S.reg(
+    "TestPoint",
+    "TP",
+    [(S.circ(0, 0, 1.5), [S.pin(1, "1", -4, 0, 0, "passive", 2.5)])],
+    "TestPoint:TestPoint_Pad_D1.5mm",
+    False,
+    True,
+    (0, -3),
+    (0, 3),
+)
+
+# A2.10 rear bench test points on B-MIX-main B.Cu (TP1..TP8, TP11..TP22; 1.5 mm bare copper, no paste, not in BOM/CPL).
+# TP9 (Headphones_PH_L) and TP10 (Headphones_PH_R) live only on B-MIX-control (no stack header pins added; panel jack J703 serves as test point).
+TEST_POINTS = [
+    ("TP1",  "main", "+12A",           "TestPoint:TestPoint_Pad_D1.5mm"),
+    ("TP2",  "main", "-12A",           "TestPoint:TestPoint_Pad_D1.5mm"),
+    ("TP3",  "main", "+5C",            "TestPoint:TestPoint_Pad_D1.5mm"),
+    ("TP4",  "main", "GND",            "TestPoint:TestPoint_Pad_D1.5mm"),
+    ("TP5",  "main", "Supply_RAW_P",   "TestPoint:TestPoint_Pad_D1.5mm"),
+    ("TP6",  "main", "Supply_RAW_N",   "TestPoint:TestPoint_Pad_D1.5mm"),
+    ("TP7",  "main", "BUS_L",          "TestPoint:TestPoint_Pad_D1.5mm"),
+    ("TP8",  "main", "BUS_R",          "TestPoint:TestPoint_Pad_D1.5mm"),
+    ("TP11", "main", "Channel_1_VC_L", "TestPoint:TestPoint_Pad_D1.5mm"),
+    ("TP12", "main", "Channel_1_VC_R", "TestPoint:TestPoint_Pad_D1.5mm"),
+    ("TP13", "main", "Channel_2_VC_L", "TestPoint:TestPoint_Pad_D1.5mm"),
+    ("TP14", "main", "Channel_2_VC_R", "TestPoint:TestPoint_Pad_D1.5mm"),
+    ("TP15", "main", "Channel_3_VC_L", "TestPoint:TestPoint_Pad_D1.5mm"),
+    ("TP16", "main", "Channel_3_VC_R", "TestPoint:TestPoint_Pad_D1.5mm"),
+    ("TP17", "main", "Channel_4_VC_L", "TestPoint:TestPoint_Pad_D1.5mm"),
+    ("TP18", "main", "Channel_4_VC_R", "TestPoint:TestPoint_Pad_D1.5mm"),
+    ("TP19", "main", "Channel_5_VC_L", "TestPoint:TestPoint_Pad_D1.5mm"),
+    ("TP20", "main", "Channel_5_VC_R", "TestPoint:TestPoint_Pad_D1.5mm"),
+    ("TP21", "main", "Channel_6_VC_L", "TestPoint:TestPoint_Pad_D1.5mm"),
+    ("TP22", "main", "Channel_6_VC_R", "TestPoint:TestPoint_Pad_D1.5mm"),
+]
+TEST_POINT_REFS = {tp[0] for tp in TEST_POINTS}
+
 # Exact 64-pin stack pinout (H1..H4, 1x16 P2.00mm single-row vertical) using A2.9 net names.
 # Single-row geometry ensures zero mirror-swap between Control B.Cu (header) and Main F.Cu (socket):
 # pin k on Control H_i has the exact same (x, y) panel coordinate as pin k on Main H_i.
@@ -250,7 +288,7 @@ def nat_key(ref):
     return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", ref)]
 
 
-def build_board_project(dest_dir, name, caption, info, comps, fp_stack, add_power_flags):
+def build_board_project(dest_dir, name, caption, info, comps, fp_stack, add_power_flags, board_tag):
     b = S.Board(name, caption, info)
     groups = collections.OrderedDict()
     for ref in sorted(comps, key=nat_key):
@@ -267,7 +305,7 @@ def build_board_project(dest_dir, name, caption, info, comps, fp_stack, add_powe
         chunks = [units[i : i + per_page] for i in range(0, len(units), per_page)]
         for ci, chunk in enumerate(chunks):
             pname = sh if len(chunks) == 1 else f"{sh}_{ci + 1}"
-            p = S.Page(b, pname, f"{name}    /    {pname}", f"Derived from B:MIX A2.9 ({len(chunk)} symbol units).")
+            p = S.Page(b, pname, f"{name}    /    {pname}", f"Derived from B:MIX A2.9 -> A2.10 ({len(chunk)} symbol units).")
             cols = 5
             for idx, (sym, ref, val, fp, u, pin_nets) in enumerate(chunk):
                 col = idx % cols
@@ -296,6 +334,21 @@ def build_board_project(dest_dir, name, caption, info, comps, fp_stack, add_powe
         ps.obj("Feed", fx, fy)
         ps.left(fx, fy, "@" + rail, 4)
 
+    board_tps = [tp for tp in TEST_POINTS if tp[1] == board_tag]
+    if board_tps:
+        ptp = S.Page(
+            b,
+            "Test_points",
+            f"{name}    /    Rear bench test pads on B.Cu (A2.10)",
+            f"Bare copper B.Cu test pads ({len(board_tps)} pads, no paste, excluded from BOM/CPL; reachable when stacked).",
+        )
+        for idx, (tref, _btag, tnet, tfp) in enumerate(board_tps):
+            col = idx % 4
+            row = idx // 4
+            tx = 50 + col * 68
+            ty = 48 + row * 24
+            place_symbol_unit(ptp, "TestPoint", tref, tnet, tfp, 1, {"1": tnet}, tx, ty)
+
     pages = b.pages[1:]
     for idx, child in enumerate(pages):
         col = idx % 3
@@ -311,6 +364,10 @@ def build_board_project(dest_dir, name, caption, info, comps, fp_stack, add_powe
         td_path = Path(td)
         b.save(td_path, meta)
         src = td_path / name
+        # Mark Test_points symbol instances excluded from BOM (bare copper pads)
+        tp_sch = src / "Test_points.kicad_sch"
+        if tp_sch.is_file():
+            tp_sch.write_text(tp_sch.read_text().replace("(in_bom yes)", "(in_bom no)"))
         # Replace old .kicad_sch files cleanly
         for old_sch in dest_dir.glob("*.kicad_sch"):
             old_sch.unlink()
@@ -349,10 +406,17 @@ def verify_erc_and_equivalence(src_xml, ctrl_dir, main_dir):
         ctrl_comps = parse_xml(td / "B-MIX-control.xml")
         main_comps = parse_xml(td / "B-MIX-main.xml")
 
-        ctrl_real = {r: c for r, c in ctrl_comps.items() if r not in STACK_PINOUT}
-        main_real = {r: c for r, c in main_comps.items() if r not in STACK_PINOUT}
+        ctrl_real = {r: c for r, c in ctrl_comps.items() if r not in STACK_PINOUT and r not in TEST_POINT_REFS}
+        main_real = {r: c for r, c in main_comps.items() if r not in STACK_PINOUT and r not in TEST_POINT_REFS}
         assert not (set(ctrl_real) & set(main_real)), "Overlap between Control and Main parts"
         assert set(ctrl_real) | set(main_real) == set(src_comps), "Part set mismatch vs B-MIX"
+        # Verify all 22 A2.10 test points exist on the expected board and net
+        for tref, btag, tnet, tfp in TEST_POINTS:
+            bcomps = ctrl_comps if btag == "control" else main_comps
+            assert tref in bcomps, f"Missing test point {tref} on {btag}"
+            assert bcomps[tref]["val"] == tnet, (tref, bcomps[tref]["val"], tnet)
+            assert bcomps[tref]["pins"].get("1") == tnet, (tref, bcomps[tref]["pins"], tnet)
+        print(f"  TEST POINTS PASS: all {len(TEST_POINTS)} test points (TP1..TP22) verified on expected boards and nets")
         for r, sc in src_comps.items():
             bc = ctrl_real[r] if r in ctrl_real else main_real[r]
             assert bc["val"] == sc["val"], (r, bc["val"], sc["val"])
@@ -416,7 +480,9 @@ def verify_erc_and_equivalence(src_xml, ctrl_dir, main_dir):
                 {
                     "source_schematic": "mixers/kicad/B-MIX/B-MIX.kicad_sch",
                     "source_revision": "A2.9",
+                    "stack_revision": "A2.10",
                     "excluded_parent_stack_connectors": sorted(EXCLUDED_PARENT_STACK),
+                    "test_points_added": [tp[0] for tp in TEST_POINTS],
                     "pcba_architecture": "Single-side JLCPCB PCBA per board (Control B.Cu: 168 SMT; Main F.Cu: 352 SMT; hand-soldered LEDs, 3x Thonk SSI2164 on Main B.Cu, panel THT & headers)",
                     "control_parts": len(ctrl_real),
                     "main_parts": len(main_real),
@@ -461,20 +527,22 @@ def main():
         build_board_project(
             ctrl_dir,
             "B-MIX-control",
-            "B:MIX A2.9    /    Control PCB (single-side JLCPCB PCBA on B.Cu)",
+            "B:MIX A2.10    /    Control PCB (single-side JLCPCB PCBA on B.Cu)",
             "10 HP front control board. Hand-soldered F.Cu THT+LEDs; JLCPCB 1-side SMT on B.Cu (168 parts).",
             ctrl_comps,
             "Connector_PinHeader_2.00mm:PinHeader_1x16_P2.00mm_Vertical",
             add_power_flags=["+12A", "-12A", "+5C", "GND"],
+            board_tag="control",
         )
         build_board_project(
             main_dir,
             "B-MIX-main",
-            "B:MIX A2.9    /    Main PCB (single-side JLCPCB PCBA on F.Cu)",
-            "10 HP rear 4-layer audio/VCA/power board. JLCPCB 1-side SMT on F.Cu (352 parts); hand-soldered 3x SSI2164 & IDC on B.Cu.",
+            "B:MIX A2.10    /    Main PCB (single-side JLCPCB PCBA on F.Cu)",
+            "10 HP rear 4-layer audio/VCA/power board. JLCPCB 1-side SMT on F.Cu (352 parts); hand-soldered 3x SSI2164 & IDC on B.Cu; 20 B.Cu rear test pads.",
             main_comps,
             "Connector_PinSocket_2.00mm:PinSocket_1x16_P2.00mm_Vertical",
             add_power_flags=["+12A", "-12A", "GND"],
+            board_tag="main",
         )
         verify_erc_and_equivalence(src_xml, ctrl_dir, main_dir)
 

@@ -1,5 +1,5 @@
 {
-  "board_sha256": "4e53ad0f004f3f9fc5a18e7ea64e5718a634a28a8c0593a99e060d5b82a2f442",
+  "board_sha256": "948a09c866fe5c408d818d3f59c07810a3ee3b8086ba8e2bbef3b94735198237",
   "copper_layers": 4,
   "outline_mm": [
     0.7,
@@ -64,7 +64,7 @@
     ]
   },
   "solder_pad_vias": {
-    "vias": 251,
+    "vias": 491,
     "smd_pads": 448,
     "minimum_required_hole_to_pad_mm": 0.15,
     "pad_polygon_error_mode": "ERROR_OUTSIDE",
@@ -76,7 +76,7 @@
   },
   "in1_solid_gnd_plane": {
     "non_gnd_tracks": 0,
-    "gnd_vias_in_filled_copper": 73
+    "gnd_vias_in_filled_copper": 313
   },
   "min_pad_to_edge_mm": 0.52,
   "outside_envelope": [],

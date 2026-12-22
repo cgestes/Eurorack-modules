@@ -33,6 +33,7 @@ import via_rules
 sys.path.insert(0, str(TOOLS))
 sys.path.insert(0, str(TOOLS / "board"))
 import parts as jlc_parts
+import apply_a210_production
 from place_bmix_stack import (
     BOARD_X0,
     BOARD_Y0,
@@ -172,11 +173,11 @@ def sync_pcb_from_schematic(b, proj_dir, stem, is_main):
         f.SetPath(p.KIID_PATH(info["path"]))
     tb = b.GetTitleBlock()
     tb.SetTitle(
-        "B:MIX A2.9 / Main PCB (10 HP, 4-layer, F.Cu 1-side PCBA)"
+        "B:MIX A2.10 / Main PCB (10 HP, 4-layer, F.Cu 1-side PCBA)"
         if is_main
-        else "B:MIX A2.9 / Control PCB (10 HP, 4-layer, B.Cu 1-side PCBA)"
+        else "B:MIX A2.10 / Control PCB (10 HP, 4-layer, B.Cu 1-side PCBA)"
     )
-    tb.SetRevision("A2.9 prototype")
+    tb.SetRevision("A2.10 prototype")
     b.SetTitleBlock(tb)
     if updated_vals:
         print(f"  {stem}: synced {len(updated_vals)} updated value(s) from schematic: {updated_vals}")
@@ -418,6 +419,10 @@ def import_and_finish(proj_dir, stem, is_main):
     if is_main:
         patch_main_final_routes(b)
 
+    # Apply A2.10 production-check upgrades (raw +/-12V widening, -12A express spine,
+    # 20 rear B.Cu bare-copper test pads on Main, dense GND stitching vias, silkscreen refs)
+    apply_a210_production.apply_all(b, proj_dir, stem, is_main)
+
     gnd_net = next(n for n in b.GetNetsByName().values() if n.GetNetname() == "GND")
     add_outer_gnd_zones(b, gnd_net)
 
@@ -649,10 +654,18 @@ def verify_board_engineering(proj_dir, stem, is_main):
     assert not unfilled, f"{stem}: GND vias missing filled In1.Cu copper: {unfilled[:5]}"
     print(f"  {stem}: In1.Cu solid GND plane PASS (0 non-GND tracks, all {len(gnd_vias)} GND vias in filled copper)")
 
-    # 3. Strict Single-Side JLCPCB PCBA verification!
-    jlc_f, jlc_b, hand_f, hand_b = [], [], [], []
+    # 3. Strict Single-Side JLCPCB PCBA verification (+ bare-copper rear test-pad audit)
+    jlc_f, jlc_b, hand_f, hand_b, tp_pads = [], [], [], [], []
     for ref, f in sorted(fps.items()):
         if f.GetAttributes() & p.FP_BOARD_ONLY:
+            continue
+        if ref.startswith("TP"):
+            assert is_main and f.IsFlipped(), f"{stem}: test point {ref} must be on B-MIX-main rear (B.Cu)"
+            assert (f.GetAttributes() & p.FP_EXCLUDE_FROM_BOM) and (f.GetAttributes() & p.FP_EXCLUDE_FROM_POS_FILES), f"{ref}: must be excluded from BOM and CPL"
+            for a in f.Pads():
+                assert a.IsOnLayer(p.B_Cu) and a.IsOnLayer(p.B_Mask), f"{ref}: must be bare B.Cu + B.Mask"
+                assert not a.IsOnLayer(p.F_Paste) and not a.IsOnLayer(p.B_Paste), f"{ref}: must have zero paste"
+            tp_pads.append(ref)
             continue
         side = "B" if f.IsFlipped() else "F"
         fp_id = f.GetFPIDAsString()
@@ -667,7 +680,28 @@ def verify_board_engineering(proj_dir, stem, is_main):
             (jlc_b if side == "B" else jlc_f).append(ref)
     if is_main:
         assert len(jlc_b) == 0, f"Main PCB must be single-side JLCPCB PCBA on F.Cu only, found on B.Cu: {jlc_b}"
-        print(f"  {stem}: SINGLE-SIDE JLCPCB PCBA PASS (F.Cu JLCPCB SMT={len(jlc_f)}, B.Cu hand-soldered={len(hand_b)} [3x SSI2164 + 5x IDC])")
+        # Verify every rear test pad is >= 1.00 mm edge-to-edge from all other exposed B.Cu/PTH copper
+        exposed_b = []
+        for r2, f2 in fps.items():
+            if f2.GetAttributes() & p.FP_BOARD_ONLY:
+                continue
+            for a2 in f2.Pads():
+                if a2.GetAttribute() in (p.PAD_ATTRIB_PTH, p.PAD_ATTRIB_NPTH) or a2.IsOnLayer(p.B_Cu):
+                    bb = a2.GetBoundingBox()
+                    exposed_b.append((r2, p.ToMM(bb.GetX()), p.ToMM(bb.GetY()), p.ToMM(bb.GetRight()), p.ToMM(bb.GetBottom())))
+        min_tp_gap = 999.0
+        for tref in tp_pads:
+            pad = next(iter(fps[tref].Pads()))
+            bb = pad.GetBoundingBox()
+            tx0, ty0, tx1, ty1 = p.ToMM(bb.GetX()), p.ToMM(bb.GetY()), p.ToMM(bb.GetRight()), p.ToMM(bb.GetBottom())
+            tcx, tcy, tr = (tx0 + tx1) / 2.0, (ty0 + ty1) / 2.0, (tx1 - tx0) / 2.0
+            for r2, ox0, oy0, ox1, oy1 in exposed_b:
+                if r2 == tref:
+                    continue
+                d_edge = math.hypot(max(ox0 - tcx, 0.0, tcx - ox1), max(oy0 - tcy, 0.0, tcy - oy1)) - tr
+                min_tp_gap = min(min_tp_gap, d_edge)
+                assert d_edge >= 0.999, f"{tref} too close to exposed copper {r2}: {d_edge:.3f} mm < 1.00 mm"
+        print(f"  {stem}: SINGLE-SIDE JLCPCB PCBA PASS (F.Cu JLCPCB SMT={len(jlc_f)}, B.Cu hand-soldered={len(hand_b)} [3x SSI2164 + 5x IDC], rear bare-copper TPs={len(tp_pads)} [min exposed-copper gap={min_tp_gap:.2f} mm >= 1.00 mm])")
     else:
         assert len(jlc_f) == 0, f"Control PCB must be single-side JLCPCB PCBA on B.Cu only, found on F.Cu: {jlc_f}"
         print(f"  {stem}: SINGLE-SIDE JLCPCB PCBA PASS (B.Cu JLCPCB SMT={len(jlc_b)}, F.Cu hand-soldered={len(hand_f)} [28 THT + 16 LEDs])")
@@ -832,12 +866,12 @@ def export_outputs(proj_dir, stem, is_main, jlc_refs):
         str(out_fab) + os.sep,
         pcb_path,
     )
-    # Remove stale A2.7/A2.8 ZIP if present before writing A2.9 ZIP
-    for old_rev in ("A2.7", "A2.8"):
+    # Remove stale A2.7/A2.8/A2.9 ZIP if present before writing A2.10 ZIP
+    for old_rev in ("A2.7", "A2.8", "A2.9"):
         old_zip = OUT_ROOT / "output" / "fabrication" / f"{stem}-{old_rev}-PROTOTYPE.zip"
         if old_zip.exists():
             old_zip.unlink()
-    zpath = OUT_ROOT / "output" / "fabrication" / f"{stem}-A2.9-PROTOTYPE.zip"
+    zpath = OUT_ROOT / "output" / "fabrication" / f"{stem}-A2.10-PROTOTYPE.zip"
     exts = (".gtl", ".gbl", ".g1", ".g2", ".g3", ".g4", ".gts", ".gbs", ".gtp", ".gbp", ".gto", ".gbo", ".gm1", ".drl", ".gbr")
     files = sorted(f for f in out_fab.iterdir() if f.suffix.lower() in exts)
     assert len(files) >= 12
@@ -863,7 +897,7 @@ def export_outputs(proj_dir, stem, is_main, jlc_refs):
         w = csv.writer(f)
         w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
         for fp in sorted(b_exp.GetFootprints(), key=lambda q: q.GetReference()):
-            if fp.GetAttributes() & p.FP_BOARD_ONLY:
+            if (fp.GetAttributes() & p.FP_BOARD_ONLY) or (fp.GetAttributes() & p.FP_EXCLUDE_FROM_BOM) or fp.GetReference().startswith("TP"):
                 continue
             ref = fp.GetReference()
             val = fp.GetValue()
