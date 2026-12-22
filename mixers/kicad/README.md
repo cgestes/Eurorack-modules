@@ -1,12 +1,12 @@
-# B:MIX A2.9 · Stereo mixer and linked sends
+# B:MIX A2.10 · Stereo mixer and linked sends
 
 **B:MIX has two routed boards and files for machine assembly. B:SEND and B:CV are schematics only, and their routing is on hold.** Nothing has been built or measured yet. See [hardware preparation](../PREPARATION.md) and the [1:1 fit study](Checks/fit.svg).
 
-[All 34 sheets](B-MIX-A2-schematics.pdf) · [Test results](Checks/results.txt) · [Panel references](Panel-map.csv) · [Header pinout](Connector-pinout.csv) · [Parts review](Parts-review.csv)
+[All 35 sheets](B-MIX-A2-schematics.pdf) · [Test results](Checks/results.txt) · [Panel references](Panel-map.csv) · [Header pinout](Connector-pinout.csv) · [Parts review](Parts-review.csv)
 
 | Open in KiCad | Review PDF | Pages | Files | Parts | Idle current, typical |
 |---|---|---:|---:|---:|---|
-| [B:MIX · 10 HP](B-MIX/B-MIX.kicad_pro) | [Stereo mixer](B-MIX/B-MIX.pdf) | 14 | 9 | 576 | 111 mA on +12 V, 77 mA on −12 V |
+| [B:MIX · 10 HP](B-MIX/B-MIX.kicad_pro) | [Stereo mixer](B-MIX/B-MIX.pdf) | 15 | 10 | 576 | 111 mA on +12 V, 77 mA on −12 V |
 | [B:SEND · 14 HP](B-SEND/B-SEND.kicad_pro) | [Stereo sends](B-SEND/B-SEND.pdf) | 11 | 7 | 273 | 67 mA on +12 V, 48 mA on −12 V |
 | [B:CV · 8 HP](B-CV/B-CV.kicad_pro) | [Balance and VCA](B-CV/B-CV.pdf) | 9 | 4 | 218 | 33 mA on +12 V |
 
@@ -20,20 +20,49 @@ Two 4-layer boards, 49.28 × 110 mm each, plug together behind the panel. Each b
 
 | Board | Carries | Machine side | Track | Vias |
 |---|---|---|---:|---:|
-| [Control](B-MIX/B-MIX-control.kicad_pcb), behind the panel | Panel parts, input filters, switch logic, meters, headphone amplifier | Rear | 1.7 m | 418 |
-| [Main](B-MIX/B-MIX-main.kicad_pcb), at the rear | Audio path, VCAs, gain control, main bus, power, cable headers | Front | 4.3 m | 803 |
+| [Control](B-MIX/B-MIX-control.kicad_pcb), behind the panel | Panel parts, input filters, switch logic, meters, headphone amplifier | Rear | 1.7 m | 417 |
+| [Main](B-MIX/B-MIX-main.kicad_pcb), at the rear | Audio path, VCAs, gain control, main bus, power, cable headers | Front | 4.4 m | 786 |
 
 - **Layers:** signals on the outer two, solid ground on In1. In2 is +5 V on the control board, and +12, −12 and +5 V side by side on the main board, seen from the front. No signal runs on an inner layer.
-- **Rules:** 0.2 mm tracks, 0.15 mm clearance, 0.5/0.3 mm vias, no via in a solder pad. Supplies use 0.5 mm, with 0.3 mm at chip pins. Surface-mount bodies stay 2.5 mm from the board edge.
-- **Supply feeds:** chips take their supply from the planes. On the main board the longest runs from a plane to a chip pin are 19 mm (+5 V, U202), 14 mm (+12 V, U708) and 10 mm (−12 V, U501). The ferrites FB701 and FB702 reach the ±12 V planes through 12 and 6 mm of 0.5 mm track, about 12 and 6 mΩ. Ahead of the ferrites, the raw −12 V track from the power header is 55 mm long and the +12 V one 14 mm.
+- **Rules:** 0.2 mm tracks, 0.15 mm clearance, 0.5/0.3 mm vias, no via in a solder pad. Supplies use 0.5 mm, with 0.3 mm at chip pins and 1.0 mm for raw −12 V. No via of the supply entry stands alone. Surface-mount bodies stay 2.5 mm from the board edge.
+- **Supply feeds:** chips take their supply from the planes. On the main board the longest runs from a plane to a chip pin are 19 mm (+5 V, U202), 14 mm (+12 V, U708) and 11 mm (−12 V, U501). The ferrites FB701 and FB702 reach the ±12 V planes through 12 and 6 mm of 0.5 mm track, about 12 and 6 mΩ. Ahead of the ferrites, the raw −12 V track from the power header is 55 mm long and 1.0 mm wide, and the +12 V one is 16 mm at 0.5 mm.
 - **Slots:** the 59 plated slots of the jacks and pots are at least twice as long as wide, as JLCPCB [asks](https://jlcpcb.com/capabilities/pcb-capabilities): 2.10 × 1.00 mm for the jacks and 2.30 × 1.10 mm for the pots. The part drawings show shorter slots, with the same width and centres.
 - **Stack:** two rows of 36 pins at 2.54 mm carry 40 nets, with a ground beside each input. Nominal gap 11 mm (8.5 mm socket, 2.5 mm header).
 - **Spacers:** two M2.5 holes at x = 29.0 mm, y = 25.9 and 89.9 mm, go through both boards. Fit an 11 mm spacer in each, up to 5 mm across the flats, and fit the screws on the control board before the panel. The holes are not in the schematic.
 - **Bypassing:** every 100 nF is within 2.2 mm of the supply pin it serves, with at most 3 mm of track between them and its own ground via within 2 mm. The six of the SSI2164 sit on the other side of the board, under the chip.
 - **Cooling:** 25 ground vias surround the tab of regulator U712.
-- **Crosstalk:** a field calculation on the finished tracks puts the worst leakage at 20 kHz at −88 dB from another channel, −94 dB past a closed mute, −89 dB between left and right and −127 dB from the meter and switch lines. At 1 kHz it is about 26 dB lower. Noise, cables and coupling inside the chips are not included, so measure it on the first board.
+- **Crosstalk:** a field calculation on the finished tracks puts the worst leakage at 20 kHz at −84 dB from another channel, −87 dB past a closed mute, −91 dB between left and right and −94 dB from the meter and switch lines. At 1 kHz it is about 26 dB lower. Noise, cables and coupling inside the chips are not included, so measure it on the first board.
 
 [DRC](Checks/B-MIX-boards.drc.txt) finds nothing on either board at any severity, and KiCad's own comparison with the schematic finds no difference. The [board report](Checks/B-MIX-boards.json) shows that the two boards together have every part, value and pad net of the schematic, and that the stack pins meet.
+
+### Test pads
+
+22 bare copper pads take a probe or a wire. No part is fitted, and they are not in the BOM or the placement file. All are on the front copper of their board, which faces the panel on the control board and the control board on the main board. **Neither side can be reached once the module is assembled.** Probe the boards before you stack them, or solder thin wires to the pads first.
+
+| Pad | Net | Board | Panel x, y (mm) | Size |
+|---|---|---|---|---:|
+| TP1 | +12A | Main | 31.6, 83.4 | 1.5 mm |
+| TP2 | −12A | Main | 30.3, 112.7 | 1.5 mm |
+| TP3 | +5C | Main | 20.9, 78.8 | 1.5 mm |
+| TP4 | GND | Main | 30.6, 103.5 | 1.5 mm |
+| TP5 | RAW_P | Main | 31.5, 77.2 | 1.5 mm |
+| TP6 | RAW_N | Main | 45.0, 110.9 | 1.5 mm |
+| TP7 | BUS_L | Main | 28.1, 105.8 | 1.5 mm |
+| TP8 | BUS_R | Main | 26.2, 109.9 | 1.5 mm |
+| TP9 | PH_L | Control | 32.5, 103.4 | 1.5 mm |
+| TP10 | PH_R | Control | 32.5, 101.1 | 1.5 mm |
+| TP11 | VC1L | Main | 11.3, 34.2 | 1.5 mm |
+| TP12 | VC1R | Main | 17.0, 45.8 | 1.5 mm |
+| TP13 | VC2L | Main | 14.1, 12.6 | 1.0 mm |
+| TP14 | VC2R | Main | 2.5, 22.3 | 1.5 mm |
+| TP15 | VC3L | Main | 13.7, 72.7 | 1.0 mm |
+| TP16 | VC3R | Main | 6.5, 81.4 | 1.5 mm |
+| TP17 | VC4L | Main | 37.5, 45.2 | 1.0 mm |
+| TP18 | VC4R | Main | 30.4, 59.2 | 1.5 mm |
+| TP19 | VC5L | Main | 12.4, 94.9 | 1.0 mm |
+| TP20 | VC5R | Main | 41.9, 85.8 | 1.5 mm |
+| TP21 | VC6L | Main | 40.6, 100.6 | 1.5 mm |
+| TP22 | VC6R | Main | 47.3, 92.9 | 1.5 mm |
 
 ### Order it assembled
 
@@ -74,9 +103,20 @@ They have the same pins and pads. The LM2903 has wider limits than the LM2903B. 
 
 - Look at the rotation of every chip, diode, transistor and electrolytic in JLCPCB's placement preview. The angles were computed from its footprints, not tested on an order. U712 matters most: JLCPCB draws the new part turned by 90° from the old one.
 - State two different designs in the order. JLCPCB's Economic assembly [accepts panels with mouse bites](https://jlcpcb.com/capabilities/pcb-assembly-capabilities) up to 250 × 250 mm, and its [price list](https://jlcpcb.com/help/article/pcb-assembly-price) adds $8.18 for the second design. The bare-board surcharge for two designs is not published, so read it in the quote.
-- Look through the main-board layout by eye, mainly the VCA inputs and the bus. The longest summing node is 15 mm (U401D), and the longest VCA input is 18 mm (U706B).
+- Look through the main-board layout by eye, mainly the VCA inputs and the bus. The longest summing node is 17 mm (U201B), and the longest VCA input is 16 mm (U706B).
 - Dry-fit the stack, the spacers, the panel parts and the cables.
-- Small parts have no printed names. They are on the F.Fab and B.Fab layers.
+- 125 references are printed: chips, connectors, diodes, transistors, switches, pots, electrolytics and test pads. The small resistors and capacitors have theirs on the F.Fab and B.Fab layers only, so use the placement pages for them.
+
+## What changed in A2.10
+
+| Change | Why |
+|---|---|
+| New Test_points sheet on B:MIX with 22 bare pads, TP1 to TP22 | A place for the probe on every supply, bus and gain control voltage. No part is fitted |
+| References printed for the larger parts and the test pads | The chips had their name under the body, and the connectors had none |
+| Raw −12 V is 1.0 mm wide, and every via of the supply entry has a second one beside it | Half the voltage drop, about 6 mV at full load |
+| 16 nets of B:MIX have a shorter name, such as VC1L for /Channel_1/VC_L | Each pad has the name of its net as its value |
+
+The circuit is that of A2.9. A comparison of the two netlists finds the same 576 parts and 367 nets. B:SEND and B:CV only carry the new number.
 
 ## What changed in A2.9
 

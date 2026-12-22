@@ -85,9 +85,10 @@ class Module:
    if fp.endswith('T18_dual'):eq(get(1,4),('GND','GND'))
   for rail,count in rails.items():
    assert self.links(rail,v.C_BYP).count('GND')>=count,(m,rail,'one bypass capacitor per chip')
+  self.probes(parts)
   self.power()
   self.bom=[[m,len(refs),val,fp,' '.join(sorted(refs,key=nat)),
-   'Verify panel and pin orientation' if refs[0].startswith(('J','RV')) else ''] for (val,fp),refs in sorted(group.items(),key=lambda z:nat(z[1][0]))]
+   'Verify panel and pin orientation' if refs[0].startswith(('J','RV')) else ''] for (val,fp),refs in sorted(group.items(),key=lambda z:nat(z[1][0])) if not refs[0].startswith('TP')]
   self.headers(fixtures[m+'-hdr'])
   self.count=f"{len(d.findall('.//design/sheet'))} sheets, {len(parts)} parts, {len(nets)} nets including NC, {sum(map(len,self.pin.values()))} pins, {len(self.panel)} panel sites"
 
@@ -108,12 +109,23 @@ class Module:
   assert out in self.links(neg,r),(neg,out,r)
   eq(self.link(neg,c),out)
 
+ def probes(self,parts):
+  """The bare pads TP1 to TP22 of B:MIX. Each is alone on nothing but its own net, and is no part to buy."""
+  refs=sorted((r for r in parts if r.startswith('TP')),key=nat)
+  eq(refs,[f'TP{j}' for j in range(1,len(v.TEST_POINTS)+1)] if self.m=='B-MIX' else [])
+  eq([self.val[r] for r in refs],v.TEST_POINTS if refs else [])
+  on=collections.Counter(n for r,a in self.pin.items() if not r.startswith('TP') for n in a.values())
+  for r in refs:
+   eq(self.pin[r],{'1':self.val[r]});assert on[self.val[r]]>1,(r,'the net has no circuit')
+  marked={t.get('ref') for t in parts.values() if any(q.get('name')=='exclude_from_bom' for q in t.findall('property'))}
+  eq(marked,set(refs))
+
  def power(self):
   assert 'GND' in self.links('+5C',v.R_PRELOAD)
   rails=[('SI2307CDS','RAW_P','+12A',1)]+([] if self.m=='B-CV' else [('SI2304DDS','RAW_N','-12A',2)])
   for q,raw,rail,pin in rails:
    fet=self.part(q)
-   eq((fet['1'],fet['3']),('GND','/Supply/'+raw))
+   eq((fet['1'],fet['3']),('GND',raw if self.m=='B-MIX' else '/Supply/'+raw))
    eq(self.link(fet['2'],v.FERRITE),rail)
    eq(self.link(rail,v.C_ELEC,pin),'GND')
    eq(self.link(rail,v.C_BULK),'GND')
@@ -205,7 +217,7 @@ class Module:
     eq(self.amp(neg,BUF),n);self.feedback(neg,n,v.R_IN,v.C_IN)
     cell=one(x for x in self.links(n,v.R_VCA) if x in self.vca)
     eq(self.link(self.link(cell,v.R_SNUB),v.C_SNUB),'GND')
-    vc,iv=self.vca[cell]
+    vc,iv=self.vca[cell];eq(vc,'VC'+t)
     eq(self.amp(iv,BUF),'POST'+t);self.feedback(iv,'POST'+t,v.R_VCA,v.C_IV)
     eq(self.link('POST'+t,v.R_LINK),'THRU'+t)
     eq(self.link('CV'+t,v.R_CVPD),'GND')
@@ -224,7 +236,7 @@ class Module:
    self.meter([neg,bus],'meter'+s)
    eq(self.link(self.link(bus,v.C_AC),v.R_PH),self.jack('phones',3+3*j))
    wiper=self.jack('phones',2+3*j);eq(self.link(wiper,v.R_PHW),'GND')
-   eq(self.link(self.follow(wiper,'OPA1688'),v.R_PHO),self.jack('hpjack','TR'[j]))
+   eq(self.link(self.follow(wiper,'OPA1688'),v.R_PHO),'PH_'+s);eq(self.jack('hpjack','TR'[j]),'PH_'+s)
 
  def send(self):
   count=collections.Counter(self.val.values());eq((count[BUF],count[CTL]),(6,1))

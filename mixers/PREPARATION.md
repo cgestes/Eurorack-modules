@@ -1,6 +1,6 @@
-# A2.9 mixer hardware preparation
+# A2.10 mixer hardware preparation
 
-**B:MIX has [two routed boards and assembly files](kicad/README.md#b-mix-boards).** B:SEND and B:CV have no boards or fabrication files yet, and their routing is on hold. See [what changed in A2.9](kicad/README.md#what-changed-in-a29).
+**B:MIX has [two routed boards and assembly files](kicad/README.md#b-mix-boards).** B:SEND and B:CV have no boards or fabrication files yet, and their routing is on hold. See [what changed in A2.10](kicad/README.md#what-changed-in-a210).
 
 [Print the A4 fit study](kicad/Checks/fit.svg) · [Panel centres](kicad/Panel-map.csv) · [Part candidates](kicad/Parts-review.csv) · [Shared hardware and NLC findings](../hardware/README.md)
 

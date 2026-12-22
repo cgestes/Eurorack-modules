@@ -15,8 +15,10 @@ import sys
 from pathlib import Path
 import pcbnew as p
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE), str(HERE.parents[2] / 'NLC/scripts')]
+sys.path[:0] = [str(HERE), str(HERE.parents[2] / 'NLC/scripts'), str(HERE.parent)]
 import design as d
+import labels
+import values
 import via_rules
 from netlist import load
 
@@ -94,6 +96,57 @@ def feeds(b, net, plane):
 def run(b, net, one, other):
     """mm of track between two (ref, pad) of a net."""
     return reach(copper(b, net)[2], [one])[other]
+
+
+def references(b, name):
+    """Every larger part has its reference beside it on the silkscreen, clear of pads, parts and other printing."""
+    named = [f for f in b.GetFootprints() if f.GetReference().startswith(('U', 'J', 'D', 'Q', 'SW', 'RV', 'TP')) or 'CP_Elec' in f.GetFPIDAsString()]
+    out = dict(printed=len(named), smallest_mm=9, farthest=[], directions={}, over_a_via=0)
+    vias = [p.SHAPE_CIRCLE(t.GetPosition(), t.GetDrillValue() // 2) for t in b.GetTracks() if t.Type() == p.PCB_VIA_T]
+    ink = [(f.GetReference(), f.IsFlipped(), f.Reference().GetEffectiveTextShape()) for f in named]
+    ink += [(t.GetText(), t.GetLayer() == p.B_SilkS, t.GetEffectiveTextShape()) for t in b.GetDrawings() if t.GetLayer() in (p.F_SilkS, p.B_SilkS)]
+    edge = b.GetBoardEdgesBoundingBox()
+    for i, f in enumerate(named):
+        ref, back, shape = ink[i]
+        t = f.Reference()
+        copper_, silk = (p.B_Cu, p.B_SilkS) if back else (p.F_Cu, p.F_SilkS)
+        assert t.IsVisible() and t.GetLayer() == silk and t.IsMirrored() == back, (name, ref, 'reference is not printed on its own side')
+        height, stroke, angle = mm(t.GetTextHeight()), mm(t.GetTextThickness()), t.GetTextAngleDegrees() % 360
+        assert height >= .8 and stroke >= .15 and angle in (0, 90), (name, ref, height, stroke, angle)
+        for g in b.GetFootprints():
+            for q in g.Pads():
+                if q.IsOnLayer(copper_) or q.HasHole():
+                    assert not shape.Collide(q.GetEffectiveShape(copper_), 100000), (name, ref, 'printed on pad', g.GetReference(), q.GetNumber())
+            if g.IsFlipped() == back and not g.GetReference().startswith('HOLE'):
+                assert labels.apart(labels.rect(shape.BBox()), labels.body(g)) > 0, (name, ref, 'printed under', g.GetReference())
+        for j, (other, side, ink_) in enumerate(ink):
+            assert j == i or side != back or not shape.Collide(ink_, 100000), (name, ref, 'touches', other)
+        box = shape.BBox()
+        assert edge.Contains(box.GetPosition()) and edge.Contains(box.GetEnd()), (name, ref, 'off the board')
+        out['smallest_mm'] = min(out['smallest_mm'], height)
+        out['farthest'].append((round(labels.apart(labels.rect(box), labels.body(f)), 2), ref))
+        out['directions'].setdefault('back' if back else 'front', set()).add(int(angle))
+        out['over_a_via'] += any(shape.Collide(v, 0) for v in vias)
+    out['farthest'] = sorted(out['farthest'], reverse=True)[:4]
+    assert out['farthest'][0][0] <= labels.FAR, (name, out['farthest'])
+    out['directions'] = {k: sorted(v) for k, v in out['directions'].items()}
+    return out
+
+
+def test_pads(b, name):
+    """Bare pads on the front, each on the net it is named after, with no solder paste and in no parts list."""
+    out = {}
+    for f in b.GetFootprints():
+        if f.GetReference().startswith('TP'):
+            q, = f.Pads()
+            ref, number = f.GetReference(), int(f.GetReference()[2:])
+            size = mm(q.GetSizeX())
+            assert f.GetValue() == q.GetNetname() == values.TEST_POINTS[number - 1], (ref, f.GetValue(), q.GetNetname())
+            assert q.GetShape() == p.PAD_SHAPE_CIRCLE and size == (1.0 if f.GetValue() in values.SMALL_TEST_POINTS else 1.5) and not q.HasHole(), ref
+            assert not f.IsFlipped() and q.IsOnLayer(p.F_Cu) and q.IsOnLayer(p.F_Mask) and not q.IsOnLayer(p.F_Paste), (ref, 'not a bare pad on the front')
+            assert f.GetAttributes() & p.FP_EXCLUDE_FROM_BOM and f.GetAttributes() & p.FP_EXCLUDE_FROM_POS_FILES, (ref, 'listed as a part')
+            out[ref] = [f.GetValue(), *(round(v, 2) for v in pos(f)), size]
+    return dict(sorted(out.items(), key=lambda v: int(v[0][2:])))
 
 
 def main(netlist, folder, report):
@@ -212,6 +265,10 @@ def main(netlist, folder, report):
                     gap = min((mm(s.GetClearance(p.SHAPE_CIRCLE(c, 0))) for s in shapes), default=99)    # 99: solder paste only
                     assert gap >= d.SPACER_KEEP - .01, (name, hole.GetReference(), f.GetReference(), gap)
 
+        # 4e. Test pads and printed references.
+        res['test_pads'] = test_pads(b, name)
+        res['references'] = references(b, name)
+
         # 5. Planes: one GND island on In1, no signal tracks on the inner layers.
         inner = [t for t in b.GetTracks() if t.Type() == p.PCB_TRACE_T and t.GetLayer() in (p.In1_Cu, p.In2_Cu)]
         assert not inner, 'track on a plane layer'
@@ -251,6 +308,11 @@ def main(netlist, folder, report):
             tab = max(where['U712'].Pads(), key=lambda q: q.GetBoundingBox().GetWidth()).GetBoundingBox()
             res['regulator_tab_vias'] = sum(max(mm(tab.GetLeft()) - d.OFFSET[0] - x, x + d.OFFSET[0] - mm(tab.GetRight()), mm(tab.GetTop()) - d.OFFSET[1] - y, y + d.OFFSET[1] - mm(tab.GetBottom())) < 1 for x, y in gnd)
             assert res['regulator_tab_vias'] >= 12
+        rest = [(round(min(math.dist(pos(where[c].FindPadByNumber('2')), v) for v in gnd), 2), c) for c in d.SUPPLY_CAPS if seen[c] == name]
+        if rest:                                             # the other capacitors at the power entry and the regulator
+            assert all(where[c].FindPadByNumber('2').GetNetname() == 'GND' for _, c in rest)
+            res['supply_cap_ground_via_worst'] = sorted(rest, reverse=True)[:3]
+            assert max(rest)[0] <= d.BYPASS_GROUND, (name, sorted(rest, reverse=True))
         res['bypass_opposite_side'] = sum(r[5] != 'same side' for r in rows)
 
         # 6b. Copper between each chip's supply pin and its plane.
@@ -272,6 +334,16 @@ def main(netlist, folder, report):
                 wide[round(mm(t.GetWidth()), 2)] += mm(t.GetLength())
         res['supply_track_mm_by_width'] = {str(k): round(v, 1) for k, v in sorted(wide.items())}
 
+        # 7b. The entry carries the whole supply current: wide tracks, and never a single via between two layers.
+        for net in d.ENTRY_NETS:
+            tracks = [t for t in b.GetTracks() if t.GetNetname() == net]
+            holes = [pos(t) for t in tracks if t.Type() == p.PCB_VIA_T]
+            lone = [v for i, v in enumerate(holes) if not any(math.dist(v, w) < 1.3 for j, w in enumerate(holes) if j != i)]
+            assert not lone, (name, net, 'single via at', lone)
+            if tracks:
+                res.setdefault('supply_entry', {})[net] = dict(vias=len(holes), track_mm=round(sum(mm(t.GetLength()) for t in tracks if t.Type() != p.PCB_VIA_T), 1),
+                                                              narrowest_mm=min(mm(t.GetWidth()) for t in tracks if t.Type() != p.PCB_VIA_T))
+
         # 8. Copper length of the op-amp summing nodes and VCA inputs, the nodes that pick up noise.
         length = collections.Counter()
         for t in b.GetTracks():
@@ -282,7 +354,9 @@ def main(netlist, folder, report):
         res['track_mm'] = round(sum(length.values()))
     Path(report).write_text(json.dumps(out, indent=1, ensure_ascii=False) + '\n')
     print(json.dumps(out, indent=1, ensure_ascii=False))
-    print('PASS', len(seen), 'parts', len(net_of), 'pads agree with the schematic')
+    pads = {q for name in d.BOARDS for q in out[name]['test_pads']}
+    assert len(pads) == len(values.TEST_POINTS)
+    print('PASS', len(seen) - len(pads), 'parts,', len(pads), 'test pads and', len(net_of), 'pads in all agree with the schematic')
 
 
 if __name__ == '__main__':

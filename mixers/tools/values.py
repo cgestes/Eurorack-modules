@@ -5,7 +5,7 @@ Change a value here, then run tools/update_kicad.py.
 """
 import re
 
-REV = 'A2.9'
+REV = 'A2.10'
 
 # Audio input: jack -> RF filter -> AC coupling -> inverting buffer
 R_RF, C_RF = '2k2', '150p C0G'
@@ -84,6 +84,11 @@ STACK_A = ['RF1L', _G, 'RF1R', _G, _G, _G, 'RF2L', _G, 'RF2R', _G, _G, 'RF3L', _
            'RF4R', _G, _G, 'RF5L', _G, 'RF5R', _G, _G, 'RF6L', _G, 'RF6R', _G, 'OUT_L', 'OUT_R', _G, 'HPT_L', _G, 'HPT_R']
 STACK_C = [_G, 'KNOB1', 'PEAK1', 'MUTE1', _G, _F, _G, 'KNOB2', 'PEAK2', 'MUTE2', _G, _F, _G, 'KNOB3', 'PEAK3', 'MUTE3', _G, _G,
            _G, 'KNOB4', 'PEAK4', 'MUTE4', _G, _F, _G, 'KNOB5', 'PEAK5', 'MUTE5', _P, _N, 'KNOB6', 'PEAK6', 'MUTE6', _G, 'PK_L', 'PK_R']
+
+# Bare copper pads for a probe on B:MIX, TP1 to TP22 in this order. Each is on the net of the same name.
+TEST_POINTS = ['+12A', '-12A', '+5C', 'GND', 'RAW_P', 'RAW_N', 'BUS_L', 'BUS_R', 'PH_L', 'PH_R',
+               *(f'VC{i}{s}' for i in '123456' for s in 'LR')]
+SMALL_TEST_POINTS = ('VC2L', 'VC3L', 'VC4L', 'VC5L')     # 1.0 mm instead of 1.5 mm, where the board has no room
 
 # Device figures used by the calculations
 VCC = 5.0

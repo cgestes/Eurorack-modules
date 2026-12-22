@@ -1,8 +1,8 @@
 # verify.py (KiCad 10.0.5, ngspice)
-B-MIX    14 sheets, 576 parts, 367 nets including NC, 1676 pins, 40 panel sites
+B-MIX    15 sheets, 598 parts, 367 nets including NC, 1698 pins, 40 panel sites
 B-SEND    11 sheets, 273 parts, 201 nets including NC, 820 pins, 27 panel sites
 B-CV    9 sheets, 218 parts, 129 nets including NC, 578 pins, 18 panel sites
-B-MIX    lowest phase margin with gain OPA1679 64 deg at 11.9 MHz (POST1L), TLV9064 60 deg at 7.1 MHz (/Channel_1/VC_L)
+B-MIX    lowest phase margin with gain OPA1679 64 deg at 11.9 MHz (POST1L), TLV9064 60 deg at 7.1 MHz (VC1L)
 B-SEND    lowest phase margin with gain OPA1679 73 deg at 9.1 MHz (/Bank_A/BUS_L)
 B-CV    lowest phase margin with gain TLV9064 70 deg at 4.0 MHz (Net-(C103-Pad2))
 B-CV law from the netlist, 5040 outputs at 10, 27 and 50 C. L/R in dB: rest 0.0/0.0; VCA 4 V -1.7/-1.8, 2.5 V -4.6/-4.7, 1 V -7.5/-7.6, 0.5 V -24.9/-25.0, 0 V -98.3/-98.3; balance 60% -1.6/0.0, 75% -4.5/0.0, 90% -7.5/0.0, 100% -98.3/0.0; 100% with VCA 12 V -98.3/0.0

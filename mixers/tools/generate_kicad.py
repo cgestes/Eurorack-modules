@@ -109,7 +109,7 @@ def channel(b,i):
   p.C(58,y,v.C_AC,fp=C1206);p.wire((62,y),(64,y))
   p.invert(91,y+3,v.R_IN,v.R_IN,cf=v.C_IN)
   p.wire((103,y+3),(118,y+3));p.label(105,y+3,'N_'+s)
-  o,h=cell(p,138,y+3,'VC_'+s);p.right(o,h,f'>POST_{s}=POST{t}')
+  o,h=cell(p,138,y+3,f'>VC_{s}=VC{t}');p.right(o,h,f'>POST_{s}=POST{t}')
 
  p.heading(224,30,'03     Input meter, before level and mute')
  led(p,236,40,['N_L','N_R'],'sig'+i,[('GREEN','LIVE'),('RED',f'>MUTE=MUTE{i}')],v.R_MIN,(246,82),env=f'>PEAK=PEAK{i}')
@@ -153,7 +153,7 @@ def channel(b,i):
   p.wire((245,ys+6),(279,ys+6))
   p.unit(CTL,287,ys+3);p.feedback(287,ys+3,v.R_SUMG,v.C_SUMG)
   p.R(266,ys,v.R_SUMG);p.left(262,ys,G);p.wire((270,ys),(274,ys))
-  p.right(299,ys+3,'VC_'+s)
+  p.right(299,ys+3,f'>VC_{s}=VC{i}{s}')
  p.txt(16,214,'Use 0.1% resistors in the 68k, 20k and gain-sum positions. They set the left/right match.',.95)
  tile_power(p,(241,112),(290,112),pitch=9)
 
@@ -207,9 +207,9 @@ def headphones(b):
   p.left(84,y+6,G)
   p.wire((91,y),(136,y));p.shunt(106,y,'R',v.R_PHW,dist=8)
   p.follow(144,y-3,'OPA1688')
-  p.wire((155,y-3),(170,y-3));p.R(174,y-3,v.R_PHO,fp=R1206);p.right(178,y-3,'PH_'+s)
+  p.wire((155,y-3),(170,y-3));p.R(174,y-3,v.R_PHO,fp=R1206);p.right(178,y-3,'@PH_'+s)
  b.mechanic['hpjack']=p.obj('TRS',268,80,'TRS 3.5')
- for j,s in enumerate(['PH_L','PH_R',G]):p.left(260,76+4*j,s)
+ for j,s in enumerate(['@PH_L','@PH_R',G]):p.left(260,76+4*j,s)
  note(p,16,144,'Before use','No relay and no limiter. Unplug the headphones before switching the rack on or off.',f'{v.R_PH} per side reduces drive. Check stereo heating at full volume with sustained signals.','Test on 32 ohm and 250 ohm dummy loads before wearing headphones.')
 
 def indicators(b):
@@ -368,13 +368,14 @@ def links(b):
 
 def supply(b):
  cv=b.name=='B-CV'
+ RAW_P,RAW_N=[('@' if b.name=='B-MIX' else '')+n for n in ('RAW_P','RAW_N')]
  p=Page(b,'Supply','Power entry    /    Polarity protection, filtering and +5 V','Series MOSFETs block reversed power. Ferrites and electrolytics keep supply hash out.')
  p.heading(16,33,'01     Eurorack power and MOSFET protection')
  r=p.obj('IDC5',32,61,'POWER')
- for i,net in enumerate([None if cv else 'RAW_N',G,G,G,'RAW_P']):
+ for i,net in enumerate([None if cv else RAW_N,G,G,G,RAW_P]):
   p.left(26,53+i*4,net);p.right(38,53+i*4,net)
  b.jacks.append((r,'POWER',[None if cv else 'RAW_N']*2+[G]*6+['RAW_P']*2))
- for y,q,raw,rail in [(46,'SI2307CDS','RAW_P',V)]+([] if cv else [(84,'SI2304DDS','RAW_N',M)]):
+ for y,q,raw,rail in [(46,'SI2307CDS',RAW_P,V)]+([] if cv else [(84,'SI2304DDS',RAW_N,M)]):
   p.obj(q,64,y);p.left(58,y,raw);p.wire((64,y+5),(64,y+9));p.label(64,y+9,G)
   p.wire((70,y),(76,y));p.passive('FB',80,y,v.FERRITE)
   p.wire((84,y),(146,y));p.label(146,y,rail)
@@ -409,6 +410,17 @@ def stack(b):
  p.txt(16,196,'Row A runs beside the jacks and carries audio. Row C runs beside the knobs and carries control signals and supplies.',.95)
  p.txt(16,201,'Spare pins are grounded, so each audio signal has a ground beside it. Fit both rows before soldering, so that they line up.',.95)
 
+def test_points(b):
+ p=Page(b,'Test_points','Test points    /    Bare pads for a probe','Pads only: no part, no solder paste, not in the parts list. The value is the name of the net.')
+ names=v.TEST_POINTS
+ for k,(title,first,last) in enumerate([('Supplies',0,6),('Buses and headphones',6,10),('Gain control voltages, channels 1 to 6',10,22)]):
+  x=30+100*k;p.heading(x-14,34,f'{k+1:02d}     {title}')
+  for j,net in enumerate(names[first:last]):
+   y=44+10*j;p.left(x-4,y,'@'+net)
+   p.obj('TestPoint',x,y,net,ref=f'TP{first+j+1}',fp='MixerLocal:TestPad_1.0mm' if net in v.SMALL_TEST_POINTS else None)
+ note(p,16,176,'Use','RAW_P and RAW_N are ahead of the polarity MOSFETs. BUS is the main bus after the second op-amp.',
+  'VC is the SSI2164 gain control voltage: 0 V is unity gain, 33 mV per dB of attenuation. PH is behind the 22 ohm resistors.')
+
 INFO='Open a child sheet in KiCad. Channels, banks and sends are shared sheets: edit one copy and all copies change.'
 
 def index(b,rows,notes):
@@ -422,9 +434,9 @@ def build(dest):
  meta={}
  b=Board('B-MIX','Six-channel stereo mixer    /    10 HP',INFO)
  for i in '123456':channel(b,i)
- summer(b,'M');headphones(b);indicators(b);links(b);supply(b);stack(b)
+ summer(b,'M');headphones(b);indicators(b);links(b);supply(b);stack(b);test_points(b)
  q=b.pages[1:]
- index(b,[(34,104,56,q[:3]),(76,104,56,q[3:6]),(118,155,130,q[6:8]),(136,155,130,q[8:10]),(154,155,130,q[10:12]),(172,155,130,q[12:])],
+ index(b,[(34,104,56,q[:3]),(80,104,56,q[3:6]),(126,155,130,q[6:8]),(142,155,130,q[8:10]),(158,155,130,q[10:12]),(174,155,130,q[12:])],
   ('Class AB SSI2164 VCAs between OPA1679 stages. TLV9064 for control. No master level pot.','Everything a channel needs is on its own sheet, so its board layout can be repeated six times.'))
  b.save(dest,meta)
  b=Board('B-SEND','Stereo send matrix, 6 x 3    /    14 HP',INFO)

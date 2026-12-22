@@ -30,7 +30,7 @@ BITE, PITCH, OUT = 0.6, 1.0, 0.15                                 # breakaway ho
 HOLES = [(2.5, 3.5), (2.5, H - 3.5), (SIZE[0] - 2.5, 3.5), (SIZE[0] - 2.5, H - 3.5)]
 FIDUCIALS = [(3.85, 9.0), (3.85, H - 9.0), (SIZE[0] - 3.85, 12.0)]   # three, so that the panel fits one way only
 
-NOT_PARTS = ('BITE', 'TOOL', 'FID', 'HOLE')
+NOT_PARTS = ('BITE', 'TOOL', 'FID', 'HOLE', 'TP')            # test points are bare copper, nothing is fitted
 
 
 def at(x, y):

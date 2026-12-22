@@ -42,7 +42,7 @@ def libitem(key,cached=False):
  d=DB[key];name=d['name'];pfx=d['pfx']
  nm='(pin_names (offset 0.72)'+(' (hide yes)' if not d['show'] else '')+')'
  a=f'(symbol {q((K+":" if cached else "")+name)} '+('(pin_numbers (hide yes))' if d['hidden'] else '')+nm
- a+=' (exclude_from_sim no)(in_bom yes)(on_board yes)'
+ a+=f' (exclude_from_sim no)(in_bom {"no" if pfx=="TP" else "yes"})(on_board yes)'
  for k,v,pos,h in [('Reference',pfx,d['r'],False),('Value',name,d['v'],False),('Footprint',d['foot'],(0,0),True),('Datasheet',d['src'],(0,0),True)]:
   a+=prop(k,v,pos[0],-pos[1],h)
  for u,(g,ps) in enumerate(d['units'],1):
@@ -121,6 +121,8 @@ reg('MMBT3904','Q',[(poly((-1.5,-3),(-1.5,3),w=.5)+poly((-1.5,-1),(2,-3))+poly((
 for name,src in [('SI2307CDS','https://www.vishay.com/docs/68768/si2307cds.pdf'),('SI2304DDS','https://www.vishay.com/docs/65175/si2304dds.pdf')]:
  reg(name,'Q',[(rect(-3,-2.2,3,2.2),[pin(3,'D',-6,0,0,pa,3),pin(2,'S',6,0,180,pa,3),pin(1,'G',0,5,90,pa,2.8)])],'Package_TO_SOT_SMD:SOT-23',False,True,(0,-5.4),(0,-3.8),src)
 reg('L78M05','U',[(rect(-6,-5,6,5),[pin(1,'IN',-9,0,0,'power_in',3),pin(2,'G',0,8,90,'power_in',3),pin(3,'OUT',9,0,180,'power_out',3)])],'Package_TO_SOT_SMD:TO-252-2',False,True,(0,-8),(0,-6.4),'https://www.st.com/resource/en/datasheet/l78m.pdf')
+# A bare pad for a probe. Nothing is fitted, so it is in no parts list.
+reg('TestPoint','TP',[(circ(-1,0,1,'background'),[pin(1,'~',-4,0)])],'MixerLocal:TestPad_1.5mm',True,False,(5,-.9),(5,.9))
 reg('Feed','PWR',[(poly((0,0),(-1.8,-1),(0,-2),(1.8,-1),(0,0)),[pin(1,'~',0,0,90,'power_out',0)])],'',True,False,(0,-5),(0,-3.5))
 for rows in [3,5,7,12,13]:
  a=2*(rows-1)
@@ -184,9 +186,9 @@ class Page:
   if v is None:v=k
   if fp is None:fp=SMALL.get(d['foot'],d['foot']) if self.b.name=='B-MIX' and v not in KEEP_0603 else d['foot']
   inst=self.id()
-  a=f'(symbol (lib_id "{K}:{k}") (at {pt(x,y)} 0)(unit UNIT)(exclude_from_sim no)(in_bom {"no" if power else "yes"})(on_board yes)(dnp no)(uuid "{inst}")'
+  a=f'(symbol (lib_id "{K}:{k}") (at {pt(x,y)} 0)(unit UNIT)(exclude_from_sim no)(in_bom {"no" if power or d["pfx"]=="TP" else "yes"})(on_board yes)(dnp no)(uuid "{inst}")'
   for key,val,off in [('Reference','REF',rp or d['r']),('Value',v,vp or d['v'])]:
-   a+=prop(key,val,x+off[0],y+off[1],power,'left' if (k in ['RV','CV','CPV','CPVN','MMBT3904'] and off[0]>0) else 'right' if k in ['Pot','Dual'] else '',.93 if key=='Value' else .96)
+   a+=prop(key,val,x+off[0],y+off[1],power,'left' if (k in ['RV','CV','CPV','CPVN','MMBT3904','TestPoint'] and off[0]>0) else 'right' if k in ['Pot','Dual'] else '',.93 if key=='Value' else .96)
   a+=prop('Footprint',fp,x,y,True)+prop('Datasheet',d['src'],x,y,True)
   for n,(_,pins) in enumerate(d['units'],1):
    for no,lab,ox,oy,ang,e,z in pins:
@@ -275,7 +277,7 @@ class Page:
 
 PANEL_LIB=Path(__file__).resolve().parents[2]/'hardware/Panel.pretty'
 PANEL_PARTS={
- 'B-MIX':('Stack_1x36_pins','Stack_1x36_socket','DW9','PJ366ST','PJ301M12','Alpha_T18_single','Alpha_T18_dual','Tayda_RV9312NO_T18'),
+ 'B-MIX':('Stack_1x36_pins','Stack_1x36_socket','DW9','PJ366ST','PJ301M12','Alpha_T18_single','Alpha_T18_dual','Tayda_RV9312NO_T18','TestPad_1.5mm','TestPad_1.0mm'),
  'B-SEND':('PJ301M12','Alpha_T18_dual'),
  'B-CV':('PJ301M12','Alpha_T18_single','Tayda_RV9312NO_T18'),
 }

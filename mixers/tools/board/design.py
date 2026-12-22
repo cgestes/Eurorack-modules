@@ -6,9 +6,13 @@ so a stack pin has the same position on the control board and on the main board.
 import csv
 import hashlib
 import re
+import sys
 from pathlib import Path
 
 MIXERS = Path(__file__).resolve().parents[2]
+sys.path.append(str(MIXERS / 'tools'))
+import values
+
 PROJECT = MIXERS / 'kicad/B-MIX'
 BOARDS = ('control', 'main')
 LAYERS = ('F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu')
@@ -20,7 +24,11 @@ VIA, DRILL = 0.5, 0.3
 EDGE_SMD = 2.5                            # JLCPCB: component body to board edge
 COURTYARD = 0.15                          # KiCad courtyards reach at least this far past the pads
 RAILS = ('+12A', '-12A', '+5C')
-POWER_NETS = RAILS + ('/Supply/RAW_P', '/Supply/RAW_N', 'Net-(Q703-S)', 'Net-(Q704-S)')
+# The whole supply current runs here on outer copper, from the power header through the MOSFETs to the ferrites.
+ENTRY_NETS = ('RAW_P', 'RAW_N', 'Net-(Q703-S)', 'Net-(Q704-S)')
+# Raw -12 V has the longest way, so it is wider. Raw +12 V passes between two stack pins, where only 0.5 mm fits.
+WIDE_NETS, WIDE_TRACK = ('RAW_N', 'Net-(Q704-S)'), 1.0
+POWER_NETS = RAILS + ENTRY_NETS
 
 # Everything on the control board. The rest is on the main board.
 CHANNEL_CONTROL = ('J01 J02 SW01 RV01 D02 D03 R01 C01 R07 C06 R20 R21 C12 R22 '
@@ -65,7 +73,17 @@ def split(ref):
     return kind, int(copy), number
 
 
+# Bare pads for a probe, all on the front copper. place.py finds their places together with the parts.
+TEST_PADS = tuple(f'TP{i}' for i in range(1, len(values.TEST_POINTS) + 1))
+TEST_PADS_CONTROL = ('TP9', 'TP10')       # the headphone outputs never leave the control board
+# Each stands close to this pin. The others stand close to the op-amp that drives their net.
+TEST_PAD_AT = {'TP1': ('C714', '1'), 'TP2': ('C717', '1'), 'TP3': ('U712', '3'), 'TP4': ('C721', '2'), 'TP5': ('Q703', '3'), 'TP6': ('Q704', '3'),
+               'TP9': ('R747', '2'), 'TP10': ('R750', '2')}
+
+
 def board_of(ref):
+    if ref in TEST_PADS:
+        return 'control' if ref in TEST_PADS_CONTROL else 'main'
     kind, copy, number = split(ref)
     if copy == 7:
         return 'control' if ref in SHARED_CONTROL else 'main'
@@ -76,6 +94,7 @@ def board_of(ref):
 # Everything else is soldered by hand: panel parts, headers, the LEDs, and these chips on the rear of the main board.
 MACHINE = {'control': 'B', 'main': 'F'}
 HAND_REAR = ('U701', 'U704', 'U706')
+ELECTROLYTICS = ('C712', 'C715')           # the two supply capacitors that can be soldered the wrong way round
 
 # Each 100 nF, the chip it serves and its supply pin.
 SUPPLY = {'OPA1679': {'+12A': '4', '-12A': '11'}, 'SSI2164': {'+12A': '16', '-12A': '9'},
@@ -88,6 +107,9 @@ BYPASS = {'C722': 'U701', 'C723': 'U701', 'C724': 'U702', 'C725': 'U703', 'C726'
 for _i in '123456':
     BYPASS.update({f'C{_i}19': f'U{_i}01', f'C{_i}20': f'U{_i}01', f'C{_i}21': f'U{_i}02'})
 
+# The other supply capacitors, at the power entry and the regulator. Their second pad is on ground.
+SUPPLY_CAPS = ('C713', 'C714', 'C716', 'C717', 'C718', 'C719', 'C720', 'C721')
+
 # Loops outside the chips that must stay short: (part, pad) lists with a weight.
 CLOSE = [([('FB701', '2'), ('C712', '1'), ('C713', '1'), ('C714', '1')], 1.5),
          ([('FB702', '2'), ('C715', '2'), ('C716', '1'), ('C717', '1')], 1.5),
@@ -97,7 +119,7 @@ CLOSE = [([('FB701', '2'), ('C712', '1'), ('C713', '1'), ('C714', '1')], 1.5),
 
 
 # The router's random start. Others were tried: this one gave the least crosstalk.
-ROUTER_SEED = {'control': 1, 'main': 6}
+ROUTER_SEED = {'control': 1, 'main': 2}
 
 
 def stack_y(pin):

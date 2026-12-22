@@ -124,7 +124,7 @@ int main(int argc, char **argv) {
     for (int i : all) skip[i] = 0;
     return s + lambda * o + CROWD * crowd; };
   auto clock0 = chrono::steady_clock::now(); long it = 0; double f = 0;
-  double T0 = warm ? 6 : 25, T1 = .02, L0 = warm ? 15 : 1.5, L1 = 500;
+  double T0 = warm ? atof(argv[3]) : 25, T1 = .02, L0 = warm ? 15 : 1.5, L1 = 500;   // the third argument: how much a placement may be shaken up again
   while (true) {
     if (it++ % 256 == 0) { f = chrono::duration<double>(chrono::steady_clock::now() - clock0).count() / seconds; if (f >= 1) break;
       temp = T0 * pow(T1 / T0, f); lambda = L0 * pow(L1 / L0, min(1., f * 1.1)); firm = max(1., 25 / lambda); }

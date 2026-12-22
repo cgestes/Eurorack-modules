@@ -1,7 +1,10 @@
-"""Place the parts of one board: python3 place.py GEOMETRY.json control|main OUTPUT.json [seconds] [seeds]
+"""Place the parts of one board: python3 place.py GEOMETRY.json control|main OUTPUT.json [seconds] [seeds] [refs]
 
-Write the seconds as +20 to improve the placement already in OUTPUT.json instead of starting afresh."""
+Write the seconds as +20 to improve the placement already in OUTPUT.json instead of starting afresh, or as +20:0.3
+to change little of it, for example to fit in one more part. The number after the colon is the heat, 6 if left out.
+With refs, such as TP1,TP2, only those parts and the small ones within 3 mm of them move."""
 import json
+import math
 import re
 import subprocess
 import sys
@@ -27,16 +30,18 @@ def weight(name, pins, value):
         return 4
     if re.search(r'Net-\((RV701[AB]-W|U709[AB]-−)\)', name):              # headphones: the 10k wipers and the driven outputs
         return 8
-    if name.startswith('/Headphones/PH_'):
+    if name.startswith('PH_'):
         return 3
     if name in d.POWER_NETS:
         return 4
-    return 1.6 if name.startswith(('Net-', '/')) else 1
+    return 1.6 if re.match(r'Net-|/|VC\d', name) else 1
 
 
-def problem(data, board, start=None):
+def problem(data, board, start=None, only=None):
     parts = {r: v for r, v in data['parts'].items() if d.board_of(r) == board}
     fixed = {r: v for r, v in d.fixed().items() if r in parts}
+    if only:
+        fixed.update({r: tuple(v) for r, v in start.items() if r not in only})
     value = {r: v for r, (v, _) in parts.items()}
     net_of = {(r, n): name for name, pins in data['nets'].items() for r, n in pins if r in parts}
     refs = sorted(parts, key=lambda r: (r not in fixed, r))
@@ -52,7 +57,7 @@ def problem(data, board, start=None):
             x, y, a, s = fixed[r]
             pos = (x, y, a // 90, int(s == 'B'), 0, 1, 0)
         else:
-            x, y, a, s = (start or {}).get(r, (25, 60, 0, 'B' if r in d.HAND_REAR else d.MACHINE[board]))
+            x, y, a, s = (start or {}).get(r, (25, 60, 0, 'F' if r in d.TEST_PADS else 'B' if r in d.HAND_REAR else d.MACHINE[board]))
             pos = (x, y, a // 90, int(s == 'B'), cell, 0, 0)
         lines.append(' '.join(map(str, [r, *box, *pos, len(pads[r]), *[v for q in pads[r] for v in (q['x'], q['y'])]])))
     obstacles = []
@@ -93,6 +98,12 @@ def problem(data, board, start=None):
             nets.append((16, [(cap, '1'), (chip, d.SUPPLY[value[chip]][rail])]))
             if value[chip] in d.GROUND:
                 nets.append((1, [(cap, '2'), (chip, d.GROUND[value[chip]])]))
+    for r in d.TEST_PADS:
+        if r in parts:
+            net = data['nets'][value[r]]
+            at = d.TEST_PAD_AT.get(r) or next((q, n) for q, n in net if q in parts and value[q] in ('OPA1679', 'TLV9064'))
+            assert list(at) in [list(q) for q in net], (r, at)
+            nets.append((2, [(r, '1'), tuple(at)]))
     mates = []                           # parts to keep on one side. The sides are fixed now
     nets += [(w, pins) for pins, w in d.CLOSE if all(r in parts for r, _ in pins)]
     if board == 'control':                # the headphone amplifier takes +12 and -12 V straight from the stack
@@ -117,24 +128,31 @@ def read(text):
     return place
 
 
-def main(geometry, board, output, seconds='200', seeds='5'):
+def main(geometry, board, output, seconds='200', seeds='5', only=None):
     data = json.loads(Path(geometry).read_text())
+    seconds, _, heat = seconds.partition(':')
+    heat = heat or '6'
     with tempfile.TemporaryDirectory() as td:
         exe = Path(td) / 'anneal'
         subprocess.run(['clang++', '-O3', '-march=native', '-ffast-math', '-std=c++17', '-o', exe, HERE / 'anneal.cpp'], check=True)
         old = Path(output)
-        text = problem(data, board, json.loads(old.read_text()) if seconds.startswith('+') else None)
+        start = json.loads(old.read_text()) if seconds.startswith('+') else {}
+        if only:
+            pads = only.split(',')
+            small = {r for r, (_, name) in data['parts'].items() if r in start and r[0] in 'RC' and '0402' in name}
+            only = {*pads, *(r for r in small if any(math.dist(start[r][:2], start[q][:2]) < 3 for q in pads))}
+        text = problem(data, board, start, only)
         def run(seed, text=text, *extra):
-            r = subprocess.run([exe, str(seed), str(float(seconds) * (.35 if extra else .65)), *(extra or ['warm'] * seconds.startswith('+'))], input=text, text=True, capture_output=True, check=True)
+            r = subprocess.run([exe, str(seed), str(float(seconds) * (.35 if extra else .65)), *(extra or [heat] * seconds.startswith('+'))], input=text, text=True, capture_output=True, check=True)
             return float(r.stdout.split()[0]), r.stdout, r.stderr
         with ThreadPoolExecutor(int(seeds)) as pool:
             results = sorted(pool.map(run, range(1, int(seeds) + 1)))
             print(board, 'first pass', [round(r[0]) for r in results])
-            warm = problem(data, board, read(results[0][1]))
-            results = sorted([results[0], *pool.map(lambda s: run(s, warm, 'warm'), range(1, int(seeds) + 1))])
+            warm = problem(data, board, {**start, **read(results[0][1])}, only)
+            results = sorted([results[0], *pool.map(lambda s: run(s, warm, heat), range(1, int(seeds) + 1))])
     print(board, 'scores', [round(r[0]) for r in results])
     print(results[0][2])
-    Path(output).write_text(json.dumps(read(results[0][1]), indent=0, sort_keys=True) + '\n')
+    Path(output).write_text(json.dumps({**start, **read(results[0][1])}, indent=0, sort_keys=True) + '\n')
 
 
 if __name__ == '__main__':
