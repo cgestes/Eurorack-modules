@@ -1,0 +1,4490 @@
+{
+  "pcba_architecture": {
+    "control_jlcpcb_smt_side": "B.Cu",
+    "control_hand_soldered": "F.Cu (28 THT panel controls + 16 0402 LEDs) + B.Cu (H1..H4 THT headers)",
+    "main_jlcpcb_smt_side": "F.Cu",
+    "main_hand_soldered": "B.Cu (3x Thonk SSI2164 SOIC-16 + 5x rear IDC headers) + F.Cu (H1..H4 THT sockets)"
+  },
+  "board_outline_mm": [
+    0.7,
+    9.25,
+    49.08,
+    110.0
+  ],
+  "stack_headers_mm": {
+    "H1": [
+      11.66,
+      14.0
+    ],
+    "H2": [
+      11.66,
+      62.0
+    ],
+    "H3": [
+      23.8,
+      14.0
+    ],
+    "H4": [
+      23.8,
+      62.0
+    ]
+  },
+  "rear_minus12_label_mm": [
+    43.5,
+    114.43
+  ],
+  "bypass_connections_control": [
+    {
+      "ic": "U702",
+      "pin": "4",
+      "rail": "+5C",
+      "capacitor": "C724",
+      "ic_side": "B",
+      "cap_side": "B",
+      "same_side": true,
+      "ic_pad_mm": [
+        32.4,
+        60.425
+      ],
+      "cap_rail_pad_mm": [
+        32.42,
+        62.425
+      ],
+      "cap_gnd_pad_mm": [
+        33.38,
+        62.425
+      ],
+      "supply_pad_distance_mm": 2.0001,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        34.38,
+        62.425
+      ]
+    },
+    {
+      "ic": "U703",
+      "pin": "14",
+      "rail": "+5C",
+      "capacitor": "C725",
+      "ic_side": "B",
+      "cap_side": "B",
+      "same_side": true,
+      "ic_pad_mm": [
+        36.21,
+        39.475
+      ],
+      "cap_rail_pad_mm": [
+        37.73,
+        39.475
+      ],
+      "cap_gnd_pad_mm": [
+        38.69,
+        39.475
+      ],
+      "supply_pad_distance_mm": 1.52,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        38.69,
+        38.475
+      ]
+    },
+    {
+      "ic": "U705",
+      "pin": "14",
+      "rail": "+5C",
+      "capacitor": "C728",
+      "ic_side": "B",
+      "cap_side": "B",
+      "same_side": true,
+      "ic_pad_mm": [
+        36.21,
+        87.475
+      ],
+      "cap_rail_pad_mm": [
+        37.73,
+        87.475
+      ],
+      "cap_gnd_pad_mm": [
+        38.69,
+        87.475
+      ],
+      "supply_pad_distance_mm": 1.52,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        38.69,
+        86.475
+      ]
+    },
+    {
+      "ic": "U707",
+      "pin": "4",
+      "rail": "+5C",
+      "capacitor": "C731",
+      "ic_side": "B",
+      "cap_side": "B",
+      "same_side": true,
+      "ic_pad_mm": [
+        32.4,
+        76.425
+      ],
+      "cap_rail_pad_mm": [
+        32.42,
+        78.425
+      ],
+      "cap_gnd_pad_mm": [
+        33.38,
+        78.425
+      ],
+      "supply_pad_distance_mm": 2.0001,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        34.38,
+        78.425
+      ]
+    },
+    {
+      "ic": "U709",
+      "pin": "8",
+      "rail": "+12A",
+      "capacitor": "C734",
+      "ic_side": "B",
+      "cap_side": "B",
+      "same_side": true,
+      "ic_pad_mm": [
+        41.875,
+        107.855
+      ],
+      "cap_rail_pad_mm": [
+        41.875,
+        109.375
+      ],
+      "cap_gnd_pad_mm": [
+        41.875,
+        110.335
+      ],
+      "supply_pad_distance_mm": 1.52,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        40.875,
+        110.335
+      ]
+    },
+    {
+      "ic": "U709",
+      "pin": "4",
+      "rail": "-12A",
+      "capacitor": "C735",
+      "ic_side": "B",
+      "cap_side": "B",
+      "same_side": true,
+      "ic_pad_mm": [
+        36.925,
+        104.045
+      ],
+      "cap_rail_pad_mm": [
+        36.905,
+        102.545
+      ],
+      "cap_gnd_pad_mm": [
+        35.945,
+        102.545
+      ],
+      "supply_pad_distance_mm": 1.5001,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        34.945,
+        102.545
+      ]
+    },
+    {
+      "ic": "U710",
+      "pin": "8",
+      "rail": "+5C",
+      "capacitor": "C736",
+      "ic_side": "B",
+      "cap_side": "B",
+      "same_side": true,
+      "ic_pad_mm": [
+        25.0125,
+        102.925
+      ],
+      "cap_rail_pad_mm": [
+        25.013,
+        104.445
+      ],
+      "cap_gnd_pad_mm": [
+        25.013,
+        105.405
+      ],
+      "supply_pad_distance_mm": 1.52,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        25.013,
+        106.405
+      ]
+    },
+    {
+      "ic": "U711",
+      "pin": "14",
+      "rail": "+5C",
+      "capacitor": "C737",
+      "ic_side": "B",
+      "cap_side": "B",
+      "same_side": true,
+      "ic_pad_mm": [
+        14.375,
+        103.76
+      ],
+      "cap_rail_pad_mm": [
+        14.375,
+        105.28
+      ],
+      "cap_gnd_pad_mm": [
+        14.375,
+        106.24
+      ],
+      "supply_pad_distance_mm": 1.52,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        13.375,
+        106.24
+      ]
+    }
+  ],
+  "bypass_connections_main": [
+    {
+      "ic": "U101",
+      "pin": "4",
+      "rail": "+12A",
+      "capacitor": "C119",
+      "ic_side": "F",
+      "cap_side": "F",
+      "same_side": true,
+      "ic_pad_mm": [
+        17.7,
+        20.8625
+      ],
+      "cap_rail_pad_mm": [
+        17.68,
+        22.612
+      ],
+      "cap_gnd_pad_mm": [
+        16.72,
+        22.612
+      ],
+      "supply_pad_distance_mm": 1.7496,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        16.72,
+        23.612
+      ]
+    },
+    {
+      "ic": "U201",
+      "pin": "4",
+      "rail": "+12A",
+      "capacitor": "C219",
+      "ic_side": "F",
+      "cap_side": "F",
+      "same_side": true,
+      "ic_pad_mm": [
+        17.7,
+        36.8625
+      ],
+      "cap_rail_pad_mm": [
+        17.68,
+        38.612
+      ],
+      "cap_gnd_pad_mm": [
+        16.72,
+        38.612
+      ],
+      "supply_pad_distance_mm": 1.7496,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        14.97,
+        37.862
+      ]
+    },
+    {
+      "ic": "U301",
+      "pin": "4",
+      "rail": "+12A",
+      "capacitor": "C319",
+      "ic_side": "F",
+      "cap_side": "F",
+      "same_side": true,
+      "ic_pad_mm": [
+        17.7,
+        52.8625
+      ],
+      "cap_rail_pad_mm": [
+        17.68,
+        54.612
+      ],
+      "cap_gnd_pad_mm": [
+        16.72,
+        54.612
+      ],
+      "supply_pad_distance_mm": 1.7496,
+      "direct_locked_route": true,
+      "gnd_via_mm": null
+    },
+    {
+      "ic": "U401",
+      "pin": "4",
+      "rail": "+12A",
+      "capacitor": "C419",
+      "ic_side": "F",
+      "cap_side": "F",
+      "same_side": true,
+      "ic_pad_mm": [
+        17.7,
+        68.8625
+      ],
+      "cap_rail_pad_mm": [
+        17.68,
+        70.612
+      ],
+      "cap_gnd_pad_mm": [
+        16.72,
+        70.612
+      ],
+      "supply_pad_distance_mm": 1.7496,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        15.72,
+        70.612
+      ]
+    },
+    {
+      "ic": "U501",
+      "pin": "4",
+      "rail": "+12A",
+      "capacitor": "C519",
+      "ic_side": "F",
+      "cap_side": "F",
+      "same_side": true,
+      "ic_pad_mm": [
+        17.7,
+        84.8625
+      ],
+      "cap_rail_pad_mm": [
+        17.68,
+        86.612
+      ],
+      "cap_gnd_pad_mm": [
+        16.72,
+        86.612
+      ],
+      "supply_pad_distance_mm": 1.7496,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        16.72,
+        87.612
+      ]
+    },
+    {
+      "ic": "U601",
+      "pin": "4",
+      "rail": "+12A",
+      "capacitor": "C619",
+      "ic_side": "F",
+      "cap_side": "F",
+      "same_side": true,
+      "ic_pad_mm": [
+        17.7,
+        100.8625
+      ],
+      "cap_rail_pad_mm": [
+        17.68,
+        102.613
+      ],
+      "cap_gnd_pad_mm": [
+        16.72,
+        102.613
+      ],
+      "supply_pad_distance_mm": 1.7506,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        16.72,
+        103.613
+      ]
+    },
+    {
+      "ic": "U101",
+      "pin": "11",
+      "rail": "-12A",
+      "capacitor": "C120",
+      "ic_side": "F",
+      "cap_side": "F",
+      "same_side": true,
+      "ic_pad_mm": [
+        17.7,
+        15.1375
+      ],
+      "cap_rail_pad_mm": [
+        17.68,
+        13.388
+      ],
+      "cap_gnd_pad_mm": [
+        16.72,
+        13.388
+      ],
+      "supply_pad_distance_mm": 1.7496,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        16.72,
+        12.388
+      ]
+    },
+    {
+      "ic": "U201",
+      "pin": "11",
+      "rail": "-12A",
+      "capacitor": "C220",
+      "ic_side": "F",
+      "cap_side": "F",
+      "same_side": true,
+      "ic_pad_mm": [
+        17.7,
+        31.1375
+      ],
+      "cap_rail_pad_mm": [
+        17.68,
+        29.388
+      ],
+      "cap_gnd_pad_mm": [
+        16.72,
+        29.388
+      ],
+      "supply_pad_distance_mm": 1.7496,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        16.72,
+        28.388
+      ]
+    },
+    {
+      "ic": "U301",
+      "pin": "11",
+      "rail": "-12A",
+      "capacitor": "C320",
+      "ic_side": "F",
+      "cap_side": "F",
+      "same_side": true,
+      "ic_pad_mm": [
+        17.7,
+        47.1375
+      ],
+      "cap_rail_pad_mm": [
+        17.68,
+        45.388
+      ],
+      "cap_gnd_pad_mm": [
+        16.72,
+        45.388
+      ],
+      "supply_pad_distance_mm": 1.7496,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        16.72,
+        44.388
+      ]
+    },
+    {
+      "ic": "U401",
+      "pin": "11",
+      "rail": "-12A",
+      "capacitor": "C420",
+      "ic_side": "F",
+      "cap_side": "F",
+      "same_side": true,
+      "ic_pad_mm": [
+        17.7,
+        63.1375
+      ],
+      "cap_rail_pad_mm": [
+        17.68,
+        61.388
+      ],
+      "cap_gnd_pad_mm": [
+        16.72,
+        61.388
+      ],
+      "supply_pad_distance_mm": 1.7496,
+      "direct_locked_route": true,
+      "gnd_via_mm": null
+    },
+    {
+      "ic": "U501",
+      "pin": "11",
+      "rail": "-12A",
+      "capacitor": "C520",
+      "ic_side": "F",
+      "cap_side": "F",
+      "same_side": true,
+      "ic_pad_mm": [
+        17.7,
+        79.1375
+      ],
+      "cap_rail_pad_mm": [
+        17.68,
+        77.388
+      ],
+      "cap_gnd_pad_mm": [
+        16.72,
+        77.388
+      ],
+      "supply_pad_distance_mm": 1.7496,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        16.47,
+        76.388
+      ]
+    },
+    {
+      "ic": "U601",
+      "pin": "11",
+      "rail": "-12A",
+      "capacitor": "C620",
+      "ic_side": "F",
+      "cap_side": "F",
+      "same_side": true,
+      "ic_pad_mm": [
+        17.7,
+        95.1375
+      ],
+      "cap_rail_pad_mm": [
+        17.68,
+        93.387
+      ],
+      "cap_gnd_pad_mm": [
+        16.72,
+        93.387
+      ],
+      "supply_pad_distance_mm": 1.7506,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        16.72,
+        92.387
+      ]
+    },
+    {
+      "ic": "U102",
+      "pin": "4",
+      "rail": "+5C",
+      "capacitor": "C121",
+      "ic_side": "F",
+      "cap_side": "F",
+      "same_side": true,
+      "ic_pad_mm": [
+        28.325,
+        18.0
+      ],
+      "cap_rail_pad_mm": [
+        26.325,
+        17.98
+      ],
+      "cap_gnd_pad_mm": [
+        26.325,
+        17.02
+      ],
+      "supply_pad_distance_mm": 2.0001,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        25.325,
+        17.02
+      ]
+    },
+    {
+      "ic": "U202",
+      "pin": "4",
+      "rail": "+5C",
+      "capacitor": "C221",
+      "ic_side": "F",
+      "cap_side": "F",
+      "same_side": true,
+      "ic_pad_mm": [
+        28.325,
+        34.0
+      ],
+      "cap_rail_pad_mm": [
+        26.325,
+        33.98
+      ],
+      "cap_gnd_pad_mm": [
+        26.325,
+        33.02
+      ],
+      "supply_pad_distance_mm": 2.0001,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        25.325,
+        33.02
+      ]
+    },
+    {
+      "ic": "U302",
+      "pin": "4",
+      "rail": "+5C",
+      "capacitor": "C321",
+      "ic_side": "F",
+      "cap_side": "F",
+      "same_side": true,
+      "ic_pad_mm": [
+        28.325,
+        50.0
+      ],
+      "cap_rail_pad_mm": [
+        26.325,
+        49.98
+      ],
+      "cap_gnd_pad_mm": [
+        26.325,
+        49.02
+      ],
+      "supply_pad_distance_mm": 2.0001,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        26.325,
+        48.02
+      ]
+    },
+    {
+      "ic": "U402",
+      "pin": "4",
+      "rail": "+5C",
+      "capacitor": "C421",
+      "ic_side": "F",
+      "cap_side": "F",
+      "same_side": true,
+      "ic_pad_mm": [
+        28.325,
+        66.0
+      ],
+      "cap_rail_pad_mm": [
+        26.325,
+        65.98
+      ],
+      "cap_gnd_pad_mm": [
+        26.325,
+        65.02
+      ],
+      "supply_pad_distance_mm": 2.0001,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        25.325,
+        65.02
+      ]
+    },
+    {
+      "ic": "U502",
+      "pin": "4",
+      "rail": "+5C",
+      "capacitor": "C521",
+      "ic_side": "F",
+      "cap_side": "F",
+      "same_side": true,
+      "ic_pad_mm": [
+        28.325,
+        82.0
+      ],
+      "cap_rail_pad_mm": [
+        26.325,
+        81.98
+      ],
+      "cap_gnd_pad_mm": [
+        26.325,
+        81.02
+      ],
+      "supply_pad_distance_mm": 2.0001,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        25.325,
+        81.02
+      ]
+    },
+    {
+      "ic": "U602",
+      "pin": "4",
+      "rail": "+5C",
+      "capacitor": "C621",
+      "ic_side": "F",
+      "cap_side": "F",
+      "same_side": true,
+      "ic_pad_mm": [
+        28.325,
+        98.0
+      ],
+      "cap_rail_pad_mm": [
+        26.325,
+        97.98
+      ],
+      "cap_gnd_pad_mm": [
+        26.325,
+        97.02
+      ],
+      "supply_pad_distance_mm": 2.0001,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        25.325,
+        97.02
+      ]
+    },
+    {
+      "ic": "U701",
+      "pin": "16",
+      "rail": "+12A",
+      "capacitor": "C722",
+      "ic_side": "B",
+      "cap_side": "F",
+      "same_side": false,
+      "ic_pad_mm": [
+        20.175,
+        30.445
+      ],
+      "cap_rail_pad_mm": [
+        20.175,
+        29.425
+      ],
+      "cap_gnd_pad_mm": [
+        20.175,
+        28.465
+      ],
+      "supply_pad_distance_mm": 1.02,
+      "direct_locked_route": false,
+      "gnd_via_mm": [
+        21.675,
+        28.465
+      ]
+    },
+    {
+      "ic": "U701",
+      "pin": "9",
+      "rail": "-12A",
+      "capacitor": "C723",
+      "ic_side": "B",
+      "cap_side": "F",
+      "same_side": false,
+      "ic_pad_mm": [
+        20.175,
+        21.555
+      ],
+      "cap_rail_pad_mm": [
+        20.175,
+        22.575
+      ],
+      "cap_gnd_pad_mm": [
+        20.175,
+        23.535
+      ],
+      "supply_pad_distance_mm": 1.02,
+      "direct_locked_route": false,
+      "gnd_via_mm": [
+        18.675,
+        23.535
+      ]
+    },
+    {
+      "ic": "U704",
+      "pin": "16",
+      "rail": "+12A",
+      "capacitor": "C726",
+      "ic_side": "B",
+      "cap_side": "F",
+      "same_side": false,
+      "ic_pad_mm": [
+        20.175,
+        62.445
+      ],
+      "cap_rail_pad_mm": [
+        20.175,
+        61.425
+      ],
+      "cap_gnd_pad_mm": [
+        20.175,
+        60.465
+      ],
+      "supply_pad_distance_mm": 1.02,
+      "direct_locked_route": false,
+      "gnd_via_mm": [
+        21.675,
+        59.965
+      ]
+    },
+    {
+      "ic": "U704",
+      "pin": "9",
+      "rail": "-12A",
+      "capacitor": "C727",
+      "ic_side": "B",
+      "cap_side": "F",
+      "same_side": false,
+      "ic_pad_mm": [
+        20.175,
+        53.555
+      ],
+      "cap_rail_pad_mm": [
+        21.195,
+        53.555
+      ],
+      "cap_gnd_pad_mm": [
+        22.155,
+        53.555
+      ],
+      "supply_pad_distance_mm": 1.02,
+      "direct_locked_route": false,
+      "gnd_via_mm": [
+        22.155,
+        54.555
+      ]
+    },
+    {
+      "ic": "U706",
+      "pin": "16",
+      "rail": "+12A",
+      "capacitor": "C729",
+      "ic_side": "B",
+      "cap_side": "F",
+      "same_side": false,
+      "ic_pad_mm": [
+        20.175,
+        94.445
+      ],
+      "cap_rail_pad_mm": [
+        20.175,
+        93.425
+      ],
+      "cap_gnd_pad_mm": [
+        20.175,
+        92.465
+      ],
+      "supply_pad_distance_mm": 1.02,
+      "direct_locked_route": false,
+      "gnd_via_mm": [
+        21.675,
+        92.465
+      ]
+    },
+    {
+      "ic": "U706",
+      "pin": "9",
+      "rail": "-12A",
+      "capacitor": "C730",
+      "ic_side": "B",
+      "cap_side": "F",
+      "same_side": false,
+      "ic_pad_mm": [
+        20.175,
+        85.555
+      ],
+      "cap_rail_pad_mm": [
+        20.175,
+        86.575
+      ],
+      "cap_gnd_pad_mm": [
+        20.175,
+        87.535
+      ],
+      "supply_pad_distance_mm": 1.02,
+      "direct_locked_route": false,
+      "gnd_via_mm": [
+        18.675,
+        87.535
+      ]
+    },
+    {
+      "ic": "U708",
+      "pin": "4",
+      "rail": "+12A",
+      "capacitor": "C732",
+      "ic_side": "F",
+      "cap_side": "F",
+      "same_side": true,
+      "ic_pad_mm": [
+        14.8375,
+        106.5
+      ],
+      "cap_rail_pad_mm": [
+        13.088,
+        106.48
+      ],
+      "cap_gnd_pad_mm": [
+        13.088,
+        105.52
+      ],
+      "supply_pad_distance_mm": 1.7496,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        13.088,
+        104.52
+      ]
+    },
+    {
+      "ic": "U708",
+      "pin": "11",
+      "rail": "-12A",
+      "capacitor": "C733",
+      "ic_side": "F",
+      "cap_side": "F",
+      "same_side": true,
+      "ic_pad_mm": [
+        20.5625,
+        106.5
+      ],
+      "cap_rail_pad_mm": [
+        22.312,
+        106.48
+      ],
+      "cap_gnd_pad_mm": [
+        22.312,
+        105.52
+      ],
+      "supply_pad_distance_mm": 1.7496,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        23.312,
+        105.02
+      ]
+    },
+    {
+      "ic": "U712",
+      "pin": "1",
+      "rail": "+12A",
+      "capacitor": "C719",
+      "ic_side": "F",
+      "cap_side": "F",
+      "same_side": true,
+      "ic_pad_mm": [
+        39.01,
+        81.22
+      ],
+      "cap_rail_pad_mm": [
+        38.99,
+        79.22
+      ],
+      "cap_gnd_pad_mm": [
+        38.03,
+        79.22
+      ],
+      "supply_pad_distance_mm": 2.0001,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        37.03,
+        79.22
+      ]
+    },
+    {
+      "ic": "U712",
+      "pin": "3",
+      "rail": "+5C",
+      "capacitor": "C720",
+      "ic_side": "F",
+      "cap_side": "F",
+      "same_side": true,
+      "ic_pad_mm": [
+        39.01,
+        85.78
+      ],
+      "cap_rail_pad_mm": [
+        38.99,
+        87.78
+      ],
+      "cap_gnd_pad_mm": [
+        38.03,
+        87.78
+      ],
+      "supply_pad_distance_mm": 2.0001,
+      "direct_locked_route": true,
+      "gnd_via_mm": [
+        37.03,
+        87.78
+      ]
+    }
+  ],
+  "control_placements": {
+    "D102": {
+      "x": 32.45,
+      "y": 12.72,
+      "rotation": 0,
+      "side": "F"
+    },
+    "D103": {
+      "x": 32.45,
+      "y": 13.82,
+      "rotation": 0,
+      "side": "F"
+    },
+    "J101": {
+      "x": 5.75,
+      "y": 18.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "J102": {
+      "x": 17.57,
+      "y": 18.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "SW101": {
+      "x": 28.05,
+      "y": 18.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "RV101": {
+      "x": 44.6,
+      "y": 18.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "D202": {
+      "x": 32.45,
+      "y": 28.72,
+      "rotation": 0,
+      "side": "F"
+    },
+    "D203": {
+      "x": 32.45,
+      "y": 29.82,
+      "rotation": 0,
+      "side": "F"
+    },
+    "J201": {
+      "x": 5.75,
+      "y": 34.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "J202": {
+      "x": 17.57,
+      "y": 34.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "SW201": {
+      "x": 28.05,
+      "y": 34.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "RV201": {
+      "x": 44.6,
+      "y": 34.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "D302": {
+      "x": 32.45,
+      "y": 44.72,
+      "rotation": 0,
+      "side": "F"
+    },
+    "D303": {
+      "x": 32.45,
+      "y": 45.82,
+      "rotation": 0,
+      "side": "F"
+    },
+    "J301": {
+      "x": 5.75,
+      "y": 50.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "J302": {
+      "x": 17.57,
+      "y": 50.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "SW301": {
+      "x": 28.05,
+      "y": 50.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "RV301": {
+      "x": 44.6,
+      "y": 50.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "D402": {
+      "x": 32.45,
+      "y": 60.72,
+      "rotation": 0,
+      "side": "F"
+    },
+    "D403": {
+      "x": 32.45,
+      "y": 61.82,
+      "rotation": 0,
+      "side": "F"
+    },
+    "J401": {
+      "x": 5.75,
+      "y": 66.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "J402": {
+      "x": 17.57,
+      "y": 66.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "SW401": {
+      "x": 28.05,
+      "y": 66.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "RV401": {
+      "x": 44.6,
+      "y": 66.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "D502": {
+      "x": 32.45,
+      "y": 76.72,
+      "rotation": 0,
+      "side": "F"
+    },
+    "D503": {
+      "x": 32.45,
+      "y": 77.82,
+      "rotation": 0,
+      "side": "F"
+    },
+    "J501": {
+      "x": 5.75,
+      "y": 82.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "J502": {
+      "x": 17.57,
+      "y": 82.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "SW501": {
+      "x": 28.05,
+      "y": 82.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "RV501": {
+      "x": 44.6,
+      "y": 82.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "D602": {
+      "x": 32.45,
+      "y": 92.72,
+      "rotation": 0,
+      "side": "F"
+    },
+    "D603": {
+      "x": 32.45,
+      "y": 93.82,
+      "rotation": 0,
+      "side": "F"
+    },
+    "J601": {
+      "x": 5.75,
+      "y": 98.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "J602": {
+      "x": 17.57,
+      "y": 98.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "SW601": {
+      "x": 28.05,
+      "y": 98.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "RV601": {
+      "x": 44.6,
+      "y": 98.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "J701": {
+      "x": 5.75,
+      "y": 112.58,
+      "rotation": 0,
+      "side": "F"
+    },
+    "D702": {
+      "x": 11.66,
+      "y": 105.85,
+      "rotation": 0,
+      "side": "F"
+    },
+    "D705": {
+      "x": 11.66,
+      "y": 106.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "J702": {
+      "x": 17.57,
+      "y": 112.58,
+      "rotation": 0,
+      "side": "F"
+    },
+    "D704": {
+      "x": 23.48,
+      "y": 105.85,
+      "rotation": 0,
+      "side": "F"
+    },
+    "D706": {
+      "x": 23.48,
+      "y": 106.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "J703": {
+      "x": 28.05,
+      "y": 112.58,
+      "rotation": 0,
+      "side": "F"
+    },
+    "RV701": {
+      "x": 44.6,
+      "y": 112.58,
+      "rotation": 0,
+      "side": "F"
+    },
+    "H1": {
+      "x": 11.66,
+      "y": 14.0,
+      "rotation": 180.0,
+      "side": "B"
+    },
+    "H2": {
+      "x": 11.66,
+      "y": 62.0,
+      "rotation": 180.0,
+      "side": "B"
+    },
+    "H3": {
+      "x": 23.8,
+      "y": 14.0,
+      "rotation": 180.0,
+      "side": "B"
+    },
+    "H4": {
+      "x": 23.8,
+      "y": 62.0,
+      "rotation": 180.0,
+      "side": "B"
+    },
+    "U709": {
+      "x": 39.4,
+      "y": 105.95,
+      "rotation": 0,
+      "side": "B"
+    },
+    "U710": {
+      "x": 22.9,
+      "y": 101.95,
+      "rotation": 0,
+      "side": "B"
+    },
+    "U711": {
+      "x": 11.9,
+      "y": 99.95,
+      "rotation": 0,
+      "side": "B"
+    },
+    "U703": {
+      "x": 32.4,
+      "y": 41.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "U705": {
+      "x": 32.4,
+      "y": 89.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "U702": {
+      "x": 32.4,
+      "y": 57.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "U707": {
+      "x": 32.4,
+      "y": 73.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "C724": {
+      "x": 32.9,
+      "y": 62.425,
+      "rotation": 0,
+      "side": "B"
+    },
+    "C725": {
+      "x": 38.21,
+      "y": 39.475,
+      "rotation": 0,
+      "side": "B"
+    },
+    "C728": {
+      "x": 38.21,
+      "y": 87.475,
+      "rotation": 0,
+      "side": "B"
+    },
+    "C731": {
+      "x": 32.9,
+      "y": 78.425,
+      "rotation": 0,
+      "side": "B"
+    },
+    "C734": {
+      "x": 41.875,
+      "y": 109.855,
+      "rotation": 270,
+      "side": "B"
+    },
+    "C735": {
+      "x": 36.425,
+      "y": 102.545,
+      "rotation": 180,
+      "side": "B"
+    },
+    "C736": {
+      "x": 25.013,
+      "y": 104.925,
+      "rotation": 270,
+      "side": "B"
+    },
+    "C737": {
+      "x": 14.375,
+      "y": 105.76,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R747": {
+      "x": 31.9,
+      "y": 110.45,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R750": {
+      "x": 33.9,
+      "y": 105.45,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R746": {
+      "x": 39.4,
+      "y": 109.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "R749": {
+      "x": 39.4,
+      "y": 110.95,
+      "rotation": 0,
+      "side": "B"
+    },
+    "C707": {
+      "x": 20.4,
+      "y": 90.95,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R745": {
+      "x": 30.9,
+      "y": 106.45,
+      "rotation": 270,
+      "side": "B"
+    },
+    "C708": {
+      "x": 2.9,
+      "y": 90.95,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R748": {
+      "x": 22.9,
+      "y": 106.45,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R751": {
+      "x": 22.9,
+      "y": 99.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "C102": {
+      "x": 20.4,
+      "y": 26.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "C202": {
+      "x": 2.9,
+      "y": 26.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "C302": {
+      "x": 26.9,
+      "y": 27.45,
+      "rotation": 270,
+      "side": "B"
+    },
+    "C402": {
+      "x": 11.9,
+      "y": 58.95,
+      "rotation": 180,
+      "side": "B"
+    },
+    "C502": {
+      "x": 20.4,
+      "y": 74.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "C602": {
+      "x": 2.9,
+      "y": 74.95,
+      "rotation": 270,
+      "side": "B"
+    },
+    "C107": {
+      "x": 30.9,
+      "y": 17.95,
+      "rotation": 270,
+      "side": "B"
+    },
+    "C207": {
+      "x": 27.9,
+      "y": 23.45,
+      "rotation": 180,
+      "side": "B"
+    },
+    "C307": {
+      "x": 20.4,
+      "y": 42.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "C407": {
+      "x": 20.4,
+      "y": 58.95,
+      "rotation": 270,
+      "side": "B"
+    },
+    "C507": {
+      "x": 2.9,
+      "y": 58.95,
+      "rotation": 270,
+      "side": "B"
+    },
+    "C607": {
+      "x": 11.9,
+      "y": 55.95,
+      "rotation": 180,
+      "side": "B"
+    },
+    "Q101": {
+      "x": 32.9,
+      "y": 30.95,
+      "rotation": 180,
+      "side": "B"
+    },
+    "Q201": {
+      "x": 31.4,
+      "y": 35.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "Q301": {
+      "x": 31.4,
+      "y": 48.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "Q401": {
+      "x": 32.9,
+      "y": 64.95,
+      "rotation": 180,
+      "side": "B"
+    },
+    "Q501": {
+      "x": 32.9,
+      "y": 80.95,
+      "rotation": 180,
+      "side": "B"
+    },
+    "Q601": {
+      "x": 31.4,
+      "y": 95.95,
+      "rotation": 0,
+      "side": "B"
+    },
+    "Q701": {
+      "x": 21.4,
+      "y": 95.95,
+      "rotation": 270,
+      "side": "B"
+    },
+    "Q702": {
+      "x": 41.4,
+      "y": 86.95,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R101": {
+      "x": 14.4,
+      "y": 20.95,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R201": {
+      "x": 9.4,
+      "y": 33.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R301": {
+      "x": 14.9,
+      "y": 44.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R401": {
+      "x": 14.4,
+      "y": 64.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R501": {
+      "x": 14.4,
+      "y": 81.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R601": {
+      "x": 9.4,
+      "y": 92.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R107": {
+      "x": 21.4,
+      "y": 20.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R115": {
+      "x": 26.9,
+      "y": 43.95,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R116": {
+      "x": 31.4,
+      "y": 53.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "R117": {
+      "x": 34.9,
+      "y": 50.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R118": {
+      "x": 34.4,
+      "y": 52.45,
+      "rotation": 180,
+      "side": "B"
+    },
+    "R119": {
+      "x": 34.4,
+      "y": 48.45,
+      "rotation": 180,
+      "side": "B"
+    },
+    "R121": {
+      "x": 29.9,
+      "y": 32.45,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R120": {
+      "x": 28.9,
+      "y": 25.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R123": {
+      "x": 30.4,
+      "y": 21.45,
+      "rotation": 180,
+      "side": "B"
+    },
+    "R122": {
+      "x": 34.9,
+      "y": 19.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R207": {
+      "x": 21.4,
+      "y": 32.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R215": {
+      "x": 25.9,
+      "y": 47.45,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R216": {
+      "x": 25.4,
+      "y": 56.45,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R217": {
+      "x": 30.4,
+      "y": 51.95,
+      "rotation": 0,
+      "side": "B"
+    },
+    "R218": {
+      "x": 26.9,
+      "y": 56.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R219": {
+      "x": 26.4,
+      "y": 54.45,
+      "rotation": 180,
+      "side": "B"
+    },
+    "R221": {
+      "x": 26.9,
+      "y": 39.45,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R220": {
+      "x": 21.4,
+      "y": 35.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R223": {
+      "x": 29.9,
+      "y": 29.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R222": {
+      "x": 34.4,
+      "y": 33.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "R307": {
+      "x": 18.4,
+      "y": 52.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "R315": {
+      "x": 23.9,
+      "y": 47.95,
+      "rotation": 0,
+      "side": "B"
+    },
+    "R316": {
+      "x": 24.4,
+      "y": 53.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R317": {
+      "x": 25.9,
+      "y": 52.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R318": {
+      "x": 22.9,
+      "y": 53.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R319": {
+      "x": 23.9,
+      "y": 55.95,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R321": {
+      "x": 34.4,
+      "y": 46.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "R320": {
+      "x": 25.4,
+      "y": 49.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "R323": {
+      "x": 37.9,
+      "y": 43.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R322": {
+      "x": 38.9,
+      "y": 47.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R407": {
+      "x": 20.4,
+      "y": 65.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R415": {
+      "x": 30.4,
+      "y": 62.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "R416": {
+      "x": 37.9,
+      "y": 57.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R417": {
+      "x": 37.9,
+      "y": 60.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R418": {
+      "x": 39.4,
+      "y": 58.45,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R419": {
+      "x": 39.9,
+      "y": 60.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "R421": {
+      "x": 26.9,
+      "y": 86.95,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R420": {
+      "x": 26.9,
+      "y": 71.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R423": {
+      "x": 29.9,
+      "y": 65.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R422": {
+      "x": 34.4,
+      "y": 67.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "R507": {
+      "x": 14.4,
+      "y": 75.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R515": {
+      "x": 26.9,
+      "y": 76.45,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R516": {
+      "x": 30.4,
+      "y": 78.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "R517": {
+      "x": 37.9,
+      "y": 76.95,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R518": {
+      "x": 38.9,
+      "y": 79.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R519": {
+      "x": 39.9,
+      "y": 77.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "R521": {
+      "x": 29.9,
+      "y": 84.95,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R520": {
+      "x": 31.9,
+      "y": 83.45,
+      "rotation": 180,
+      "side": "B"
+    },
+    "R523": {
+      "x": 26.9,
+      "y": 73.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R522": {
+      "x": 34.4,
+      "y": 83.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "R607": {
+      "x": 15.9,
+      "y": 84.95,
+      "rotation": 180,
+      "side": "B"
+    },
+    "R615": {
+      "x": 21.4,
+      "y": 79.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R616": {
+      "x": 19.9,
+      "y": 78.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R617": {
+      "x": 31.9,
+      "y": 84.95,
+      "rotation": 0,
+      "side": "B"
+    },
+    "R618": {
+      "x": 34.4,
+      "y": 84.95,
+      "rotation": 0,
+      "side": "B"
+    },
+    "R619": {
+      "x": 29.9,
+      "y": 80.45,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R621": {
+      "x": 26.9,
+      "y": 92.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R620": {
+      "x": 25.9,
+      "y": 95.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R623": {
+      "x": 26.9,
+      "y": 89.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R622": {
+      "x": 34.4,
+      "y": 94.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R734": {
+      "x": 21.4,
+      "y": 82.45,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R735": {
+      "x": 20.9,
+      "y": 84.45,
+      "rotation": 180,
+      "side": "B"
+    },
+    "R736": {
+      "x": 20.9,
+      "y": 85.95,
+      "rotation": 180,
+      "side": "B"
+    },
+    "R742": {
+      "x": 38.4,
+      "y": 74.95,
+      "rotation": 0,
+      "side": "B"
+    },
+    "R743": {
+      "x": 38.4,
+      "y": 73.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "R744": {
+      "x": 40.4,
+      "y": 75.45,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R752": {
+      "x": 24.9,
+      "y": 98.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "C709": {
+      "x": 20.4,
+      "y": 99.45,
+      "rotation": 180,
+      "side": "B"
+    },
+    "R753": {
+      "x": 23.9,
+      "y": 95.95,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R731": {
+      "x": 20.9,
+      "y": 87.45,
+      "rotation": 180,
+      "side": "B"
+    },
+    "R732": {
+      "x": 30.4,
+      "y": 69.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "R733": {
+      "x": 30.9,
+      "y": 67.95,
+      "rotation": 180,
+      "side": "B"
+    },
+    "R754": {
+      "x": 20.4,
+      "y": 104.45,
+      "rotation": 180,
+      "side": "B"
+    },
+    "R755": {
+      "x": 14.9,
+      "y": 107.45,
+      "rotation": 180,
+      "side": "B"
+    },
+    "R756": {
+      "x": 10.9,
+      "y": 105.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "C710": {
+      "x": 11.4,
+      "y": 106.95,
+      "rotation": 180,
+      "side": "B"
+    },
+    "R757": {
+      "x": 8.9,
+      "y": 105.95,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R758": {
+      "x": 29.9,
+      "y": 98.95,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R739": {
+      "x": 31.9,
+      "y": 98.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "R740": {
+      "x": 38.9,
+      "y": 81.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "R741": {
+      "x": 38.4,
+      "y": 71.95,
+      "rotation": 0,
+      "side": "B"
+    },
+    "R759": {
+      "x": 26.9,
+      "y": 102.95,
+      "rotation": 270,
+      "side": "B"
+    },
+    "R760": {
+      "x": 17.9,
+      "y": 100.45,
+      "rotation": 180,
+      "side": "B"
+    },
+    "R761": {
+      "x": 6.9,
+      "y": 100.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "C711": {
+      "x": 11.4,
+      "y": 94.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "R762": {
+      "x": 14.9,
+      "y": 94.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "C111": {
+      "x": 21.4,
+      "y": 30.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "C112": {
+      "x": 34.4,
+      "y": 35.95,
+      "rotation": 0,
+      "side": "B"
+    },
+    "C113": {
+      "x": 30.4,
+      "y": 25.95,
+      "rotation": 270,
+      "side": "B"
+    },
+    "C211": {
+      "x": 21.4,
+      "y": 38.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "C212": {
+      "x": 23.9,
+      "y": 46.45,
+      "rotation": 180,
+      "side": "B"
+    },
+    "C213": {
+      "x": 29.4,
+      "y": 27.95,
+      "rotation": 0,
+      "side": "B"
+    },
+    "C311": {
+      "x": 21.4,
+      "y": 46.45,
+      "rotation": 180,
+      "side": "B"
+    },
+    "C312": {
+      "x": 37.9,
+      "y": 41.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "C313": {
+      "x": 34.4,
+      "y": 37.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "C411": {
+      "x": 26.4,
+      "y": 60.95,
+      "rotation": 90,
+      "side": "B"
+    },
+    "C412": {
+      "x": 37.9,
+      "y": 89.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "C413": {
+      "x": 21.4,
+      "y": 63.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "C511": {
+      "x": 21.4,
+      "y": 71.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "C512": {
+      "x": 37.9,
+      "y": 91.95,
+      "rotation": 270,
+      "side": "B"
+    },
+    "C513": {
+      "x": 20.9,
+      "y": 69.45,
+      "rotation": 180,
+      "side": "B"
+    },
+    "C611": {
+      "x": 18.4,
+      "y": 84.45,
+      "rotation": 180,
+      "side": "B"
+    },
+    "C612": {
+      "x": 39.4,
+      "y": 90.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "C613": {
+      "x": 17.9,
+      "y": 88.95,
+      "rotation": 180,
+      "side": "B"
+    },
+    "C101": {
+      "x": 17.4,
+      "y": 24.95,
+      "rotation": 180,
+      "side": "B"
+    },
+    "C106": {
+      "x": 29.9,
+      "y": 14.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "C201": {
+      "x": 8.4,
+      "y": 30.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "C206": {
+      "x": 21.4,
+      "y": 23.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "C301": {
+      "x": 19.4,
+      "y": 36.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "C306": {
+      "x": 20.4,
+      "y": 48.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "C401": {
+      "x": 14.4,
+      "y": 61.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "C406": {
+      "x": 19.9,
+      "y": 62.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "C501": {
+      "x": 14.9,
+      "y": 78.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "C506": {
+      "x": 8.9,
+      "y": 66.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "C601": {
+      "x": 6.4,
+      "y": 84.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "C606": {
+      "x": 14.4,
+      "y": 70.45,
+      "rotation": 0,
+      "side": "B"
+    },
+    "C705": {
+      "x": 19.9,
+      "y": 71.45,
+      "rotation": 90,
+      "side": "B"
+    },
+    "C706": {
+      "x": 39.4,
+      "y": 92.95,
+      "rotation": 90,
+      "side": "B"
+    }
+  },
+  "main_placements": {
+    "H1": {
+      "x": 11.66,
+      "y": 14.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "H2": {
+      "x": 11.66,
+      "y": 62.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "H3": {
+      "x": 23.8,
+      "y": 14.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "H4": {
+      "x": 23.8,
+      "y": 62.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "J704": {
+      "x": 6.92,
+      "y": 53.26,
+      "rotation": 180,
+      "side": "B"
+    },
+    "J705": {
+      "x": 43.23,
+      "y": 69.97,
+      "rotation": 0,
+      "side": "B"
+    },
+    "J706": {
+      "x": 41.54,
+      "y": 16.07,
+      "rotation": 90,
+      "side": "B"
+    },
+    "J707": {
+      "x": 18.54,
+      "y": 114.17,
+      "rotation": 90,
+      "side": "B"
+    },
+    "J708": {
+      "x": 42.23,
+      "y": 107.08,
+      "rotation": 0,
+      "side": "B"
+    },
+    "U701": {
+      "x": 17.7,
+      "y": 26.0,
+      "rotation": 0,
+      "side": "B"
+    },
+    "U704": {
+      "x": 17.7,
+      "y": 58.0,
+      "rotation": 0,
+      "side": "B"
+    },
+    "U706": {
+      "x": 17.7,
+      "y": 90.0,
+      "rotation": 0,
+      "side": "B"
+    },
+    "U101": {
+      "x": 17.7,
+      "y": 18.0,
+      "rotation": 90,
+      "side": "F"
+    },
+    "U201": {
+      "x": 17.7,
+      "y": 34.0,
+      "rotation": 90,
+      "side": "F"
+    },
+    "U301": {
+      "x": 17.7,
+      "y": 50.0,
+      "rotation": 90,
+      "side": "F"
+    },
+    "U401": {
+      "x": 17.7,
+      "y": 66.0,
+      "rotation": 90,
+      "side": "F"
+    },
+    "U501": {
+      "x": 17.7,
+      "y": 82.0,
+      "rotation": 90,
+      "side": "F"
+    },
+    "U601": {
+      "x": 17.7,
+      "y": 98.0,
+      "rotation": 90,
+      "side": "F"
+    },
+    "U102": {
+      "x": 30.8,
+      "y": 18.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "U202": {
+      "x": 30.8,
+      "y": 34.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "U302": {
+      "x": 30.8,
+      "y": 50.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "U402": {
+      "x": 30.8,
+      "y": 66.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "U502": {
+      "x": 30.8,
+      "y": 82.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "U602": {
+      "x": 30.8,
+      "y": 98.0,
+      "rotation": 0,
+      "side": "F"
+    },
+    "U708": {
+      "x": 17.7,
+      "y": 106.5,
+      "rotation": 0,
+      "side": "F"
+    },
+    "U712": {
+      "x": 44.05,
+      "y": 83.5,
+      "rotation": 0,
+      "side": "F"
+    },
+    "C119": {
+      "x": 17.2,
+      "y": 22.612,
+      "rotation": 180,
+      "side": "F"
+    },
+    "C219": {
+      "x": 17.2,
+      "y": 38.612,
+      "rotation": 180,
+      "side": "F"
+    },
+    "C319": {
+      "x": 17.2,
+      "y": 54.612,
+      "rotation": 180,
+      "side": "F"
+    },
+    "C419": {
+      "x": 17.2,
+      "y": 70.612,
+      "rotation": 180,
+      "side": "F"
+    },
+    "C519": {
+      "x": 17.2,
+      "y": 86.612,
+      "rotation": 180,
+      "side": "F"
+    },
+    "C619": {
+      "x": 17.2,
+      "y": 102.613,
+      "rotation": 180,
+      "side": "F"
+    },
+    "C120": {
+      "x": 17.2,
+      "y": 13.388,
+      "rotation": 180,
+      "side": "F"
+    },
+    "C220": {
+      "x": 17.2,
+      "y": 29.388,
+      "rotation": 180,
+      "side": "F"
+    },
+    "C320": {
+      "x": 17.2,
+      "y": 45.388,
+      "rotation": 180,
+      "side": "F"
+    },
+    "C420": {
+      "x": 17.2,
+      "y": 61.388,
+      "rotation": 180,
+      "side": "F"
+    },
+    "C520": {
+      "x": 17.2,
+      "y": 77.388,
+      "rotation": 180,
+      "side": "F"
+    },
+    "C620": {
+      "x": 17.2,
+      "y": 93.387,
+      "rotation": 180,
+      "side": "F"
+    },
+    "C121": {
+      "x": 26.325,
+      "y": 17.5,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C221": {
+      "x": 26.325,
+      "y": 33.5,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C321": {
+      "x": 26.325,
+      "y": 49.5,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C421": {
+      "x": 26.325,
+      "y": 65.5,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C521": {
+      "x": 26.325,
+      "y": 81.5,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C621": {
+      "x": 26.325,
+      "y": 97.5,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C722": {
+      "x": 20.175,
+      "y": 28.945,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C723": {
+      "x": 20.175,
+      "y": 23.055,
+      "rotation": 270,
+      "side": "F"
+    },
+    "C726": {
+      "x": 20.175,
+      "y": 60.945,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C727": {
+      "x": 21.675,
+      "y": 53.555,
+      "rotation": 0,
+      "side": "F"
+    },
+    "C729": {
+      "x": 20.175,
+      "y": 92.945,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C730": {
+      "x": 20.175,
+      "y": 87.055,
+      "rotation": 270,
+      "side": "F"
+    },
+    "C732": {
+      "x": 13.088,
+      "y": 106.0,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C733": {
+      "x": 22.312,
+      "y": 106.0,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C719": {
+      "x": 38.51,
+      "y": 79.22,
+      "rotation": 180,
+      "side": "F"
+    },
+    "C720": {
+      "x": 38.51,
+      "y": 87.78,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R713": {
+      "x": 14.9,
+      "y": 102.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "C702": {
+      "x": 12.9,
+      "y": 102.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R708": {
+      "x": 11.4,
+      "y": 105.95,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R714": {
+      "x": 13.4,
+      "y": 96.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R710": {
+      "x": 21.4,
+      "y": 84.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R709": {
+      "x": 11.4,
+      "y": 98.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R724": {
+      "x": 21.4,
+      "y": 80.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "C704": {
+      "x": 21.4,
+      "y": 96.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R722": {
+      "x": 21.4,
+      "y": 93.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R727": {
+      "x": 19.4,
+      "y": 102.95,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R728": {
+      "x": 16.9,
+      "y": 91.45,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R723": {
+      "x": 21.9,
+      "y": 101.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R775": {
+      "x": 26.9,
+      "y": 43.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "C701": {
+      "x": 11.4,
+      "y": 103.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R701": {
+      "x": 19.4,
+      "y": 75.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R702": {
+      "x": 21.4,
+      "y": 78.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R703": {
+      "x": 17.4,
+      "y": 75.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R704": {
+      "x": 15.4,
+      "y": 76.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R705": {
+      "x": 15.4,
+      "y": 88.95,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R706": {
+      "x": 17.4,
+      "y": 88.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R707": {
+      "x": 11.4,
+      "y": 94.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "C703": {
+      "x": 22.4,
+      "y": 108.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R715": {
+      "x": 26.9,
+      "y": 60.45,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R716": {
+      "x": 25.9,
+      "y": 46.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R717": {
+      "x": 24.9,
+      "y": 49.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R718": {
+      "x": 26.4,
+      "y": 71.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R719": {
+      "x": 26.9,
+      "y": 88.95,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R720": {
+      "x": 23.4,
+      "y": 94.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R721": {
+      "x": 25.4,
+      "y": 107.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R711": {
+      "x": 41.9,
+      "y": 74.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R712": {
+      "x": 22.9,
+      "y": 103.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R725": {
+      "x": 39.9,
+      "y": 73.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R726": {
+      "x": 36.9,
+      "y": 101.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C712": {
+      "x": 38.4,
+      "y": 63.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C715": {
+      "x": 38.4,
+      "y": 53.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C713": {
+      "x": 24.9,
+      "y": 57.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "C716": {
+      "x": 29.9,
+      "y": 57.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "Q703": {
+      "x": 20.4,
+      "y": 57.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "FB701": {
+      "x": 16.9,
+      "y": 58.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "Q704": {
+      "x": 36.9,
+      "y": 70.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "FB702": {
+      "x": 31.9,
+      "y": 73.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "C714": {
+      "x": 17.9,
+      "y": 72.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "C717": {
+      "x": 47.9,
+      "y": 64.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C718": {
+      "x": 33.4,
+      "y": 59.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C721": {
+      "x": 20.4,
+      "y": 72.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R776": {
+      "x": 33.9,
+      "y": 72.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R104": {
+      "x": 15.4,
+      "y": 24.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R105": {
+      "x": 15.4,
+      "y": 27.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R110": {
+      "x": 13.9,
+      "y": 18.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R111": {
+      "x": 13.9,
+      "y": 21.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R204": {
+      "x": 18.9,
+      "y": 28.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R205": {
+      "x": 19.9,
+      "y": 24.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R210": {
+      "x": 21.4,
+      "y": 29.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R211": {
+      "x": 20.4,
+      "y": 26.95,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R304": {
+      "x": 14.9,
+      "y": 56.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R305": {
+      "x": 14.9,
+      "y": 59.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R310": {
+      "x": 13.9,
+      "y": 50.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R311": {
+      "x": 13.9,
+      "y": 53.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R404": {
+      "x": 13.9,
+      "y": 65.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R405": {
+      "x": 19.9,
+      "y": 55.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R410": {
+      "x": 21.4,
+      "y": 61.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R411": {
+      "x": 22.4,
+      "y": 55.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R504": {
+      "x": 9.4,
+      "y": 88.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R505": {
+      "x": 9.4,
+      "y": 91.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R510": {
+      "x": 13.9,
+      "y": 81.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R511": {
+      "x": 9.4,
+      "y": 84.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R604": {
+      "x": 19.9,
+      "y": 88.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R605": {
+      "x": 21.4,
+      "y": 86.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R610": {
+      "x": 24.4,
+      "y": 96.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R611": {
+      "x": 25.9,
+      "y": 94.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "C104": {
+      "x": 13.9,
+      "y": 28.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C109": {
+      "x": 13.9,
+      "y": 24.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "C204": {
+      "x": 17.9,
+      "y": 24.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C209": {
+      "x": 17.9,
+      "y": 26.95,
+      "rotation": 180,
+      "side": "F"
+    },
+    "C304": {
+      "x": 13.4,
+      "y": 58.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C309": {
+      "x": 12.4,
+      "y": 53.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "C404": {
+      "x": 16.9,
+      "y": 55.95,
+      "rotation": 180,
+      "side": "F"
+    },
+    "C409": {
+      "x": 24.9,
+      "y": 55.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "C504": {
+      "x": 7.9,
+      "y": 91.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "C509": {
+      "x": 9.4,
+      "y": 81.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C604": {
+      "x": 26.9,
+      "y": 87.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "C609": {
+      "x": 27.9,
+      "y": 91.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R763": {
+      "x": 41.9,
+      "y": 72.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R764": {
+      "x": 29.4,
+      "y": 60.45,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R765": {
+      "x": 19.4,
+      "y": 70.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R766": {
+      "x": 33.4,
+      "y": 56.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R767": {
+      "x": 15.9,
+      "y": 71.95,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R768": {
+      "x": 29.9,
+      "y": 55.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R769": {
+      "x": 21.4,
+      "y": 68.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R770": {
+      "x": 27.4,
+      "y": 55.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R771": {
+      "x": 21.4,
+      "y": 75.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R772": {
+      "x": 32.4,
+      "y": 55.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R773": {
+      "x": 43.4,
+      "y": 90.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R774": {
+      "x": 44.4,
+      "y": 88.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "D101": {
+      "x": 27.4,
+      "y": 24.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "D104": {
+      "x": 31.4,
+      "y": 24.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "D201": {
+      "x": 27.4,
+      "y": 40.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "D204": {
+      "x": 35.4,
+      "y": 27.45,
+      "rotation": 180,
+      "side": "F"
+    },
+    "D301": {
+      "x": 19.9,
+      "y": 41.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "D304": {
+      "x": 31.4,
+      "y": 40.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "D401": {
+      "x": 28.9,
+      "y": 72.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "D404": {
+      "x": 22.4,
+      "y": 50.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "D501": {
+      "x": 36.9,
+      "y": 75.95,
+      "rotation": 180,
+      "side": "F"
+    },
+    "D504": {
+      "x": 10.4,
+      "y": 58.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "D601": {
+      "x": 30.4,
+      "y": 88.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "D604": {
+      "x": 34.4,
+      "y": 88.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "D701": {
+      "x": 24.4,
+      "y": 100.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "D703": {
+      "x": 38.4,
+      "y": 90.45,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R730": {
+      "x": 11.4,
+      "y": 100.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R738": {
+      "x": 36.9,
+      "y": 93.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R729": {
+      "x": 13.4,
+      "y": 100.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R737": {
+      "x": 25.9,
+      "y": 103.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R106": {
+      "x": 21.4,
+      "y": 32.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "C105": {
+      "x": 21.4,
+      "y": 34.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R112": {
+      "x": 13.9,
+      "y": 30.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "C110": {
+      "x": 13.9,
+      "y": 33.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R206": {
+      "x": 19.9,
+      "y": 38.95,
+      "rotation": 180,
+      "side": "F"
+    },
+    "C205": {
+      "x": 19.9,
+      "y": 43.95,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R212": {
+      "x": 13.9,
+      "y": 36.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "C210": {
+      "x": 15.4,
+      "y": 39.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R306": {
+      "x": 13.9,
+      "y": 62.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "C305": {
+      "x": 13.4,
+      "y": 56.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R312": {
+      "x": 11.4,
+      "y": 55.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "C310": {
+      "x": 10.9,
+      "y": 51.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R406": {
+      "x": 13.9,
+      "y": 67.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "C405": {
+      "x": 13.9,
+      "y": 70.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R412": {
+      "x": 18.9,
+      "y": 60.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C410": {
+      "x": 21.4,
+      "y": 63.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R506": {
+      "x": 14.9,
+      "y": 87.45,
+      "rotation": 180,
+      "side": "F"
+    },
+    "C505": {
+      "x": 13.9,
+      "y": 90.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R512": {
+      "x": 13.9,
+      "y": 85.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C510": {
+      "x": 15.4,
+      "y": 74.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R606": {
+      "x": 37.4,
+      "y": 99.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "C605": {
+      "x": 39.9,
+      "y": 96.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R612": {
+      "x": 6.4,
+      "y": 93.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "C610": {
+      "x": 7.9,
+      "y": 93.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R113": {
+      "x": 21.4,
+      "y": 22.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R102": {
+      "x": 21.4,
+      "y": 20.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "C103": {
+      "x": 21.4,
+      "y": 17.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R103": {
+      "x": 13.9,
+      "y": 16.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R114": {
+      "x": 21.4,
+      "y": 15.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R108": {
+      "x": 19.4,
+      "y": 12.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "C108": {
+      "x": 14.9,
+      "y": 12.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R109": {
+      "x": 12.4,
+      "y": 11.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R124": {
+      "x": 27.9,
+      "y": 27.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R125": {
+      "x": 30.4,
+      "y": 27.95,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R213": {
+      "x": 16.9,
+      "y": 42.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R202": {
+      "x": 13.9,
+      "y": 39.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C203": {
+      "x": 14.9,
+      "y": 41.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R203": {
+      "x": 9.4,
+      "y": 33.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R214": {
+      "x": 16.9,
+      "y": 40.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R208": {
+      "x": 9.4,
+      "y": 31.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C208": {
+      "x": 7.9,
+      "y": 32.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R209": {
+      "x": 9.4,
+      "y": 28.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R224": {
+      "x": 35.4,
+      "y": 30.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R225": {
+      "x": 35.9,
+      "y": 32.45,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R313": {
+      "x": 13.9,
+      "y": 48.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R302": {
+      "x": 11.9,
+      "y": 48.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "C303": {
+      "x": 12.4,
+      "y": 50.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R303": {
+      "x": 13.9,
+      "y": 44.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R314": {
+      "x": 21.4,
+      "y": 45.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R308": {
+      "x": 22.9,
+      "y": 46.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "C308": {
+      "x": 15.4,
+      "y": 44.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R309": {
+      "x": 14.9,
+      "y": 42.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R324": {
+      "x": 29.4,
+      "y": 44.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R325": {
+      "x": 31.9,
+      "y": 44.45,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R413": {
+      "x": 15.9,
+      "y": 73.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R402": {
+      "x": 9.4,
+      "y": 73.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C403": {
+      "x": 13.9,
+      "y": 72.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R403": {
+      "x": 9.4,
+      "y": 65.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R414": {
+      "x": 26.9,
+      "y": 76.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R408": {
+      "x": 9.4,
+      "y": 68.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C408": {
+      "x": 9.4,
+      "y": 70.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R409": {
+      "x": 9.4,
+      "y": 63.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R424": {
+      "x": 25.9,
+      "y": 51.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R425": {
+      "x": 25.9,
+      "y": 53.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R513": {
+      "x": 35.4,
+      "y": 82.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R502": {
+      "x": 7.9,
+      "y": 88.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C503": {
+      "x": 8.9,
+      "y": 86.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R503": {
+      "x": 6.9,
+      "y": 85.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R514": {
+      "x": 39.9,
+      "y": 75.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R508": {
+      "x": 35.4,
+      "y": 78.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C508": {
+      "x": 35.9,
+      "y": 80.95,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R509": {
+      "x": 13.9,
+      "y": 78.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R524": {
+      "x": 3.4,
+      "y": 85.45,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R525": {
+      "x": 9.4,
+      "y": 79.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R613": {
+      "x": 20.4,
+      "y": 90.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R602": {
+      "x": 9.9,
+      "y": 100.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C603": {
+      "x": 8.4,
+      "y": 100.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R603": {
+      "x": 9.9,
+      "y": 96.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R614": {
+      "x": 26.4,
+      "y": 90.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R608": {
+      "x": 21.9,
+      "y": 98.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C608": {
+      "x": 25.9,
+      "y": 105.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R609": {
+      "x": 9.4,
+      "y": 94.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R624": {
+      "x": 35.4,
+      "y": 93.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R625": {
+      "x": 29.9,
+      "y": 92.45,
+      "rotation": 180,
+      "side": "F"
+    },
+    "C114": {
+      "x": 33.9,
+      "y": 23.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C214": {
+      "x": 35.4,
+      "y": 34.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "C314": {
+      "x": 35.4,
+      "y": 47.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "C414": {
+      "x": 21.4,
+      "y": 66.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C514": {
+      "x": 4.4,
+      "y": 89.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "C614": {
+      "x": 35.4,
+      "y": 97.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R133": {
+      "x": 35.4,
+      "y": 23.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "C117": {
+      "x": 36.9,
+      "y": 23.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R134": {
+      "x": 35.4,
+      "y": 20.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R138": {
+      "x": 27.4,
+      "y": 12.45,
+      "rotation": 180,
+      "side": "F"
+    },
+    "C118": {
+      "x": 29.9,
+      "y": 12.45,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R139": {
+      "x": 32.4,
+      "y": 12.45,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R233": {
+      "x": 38.4,
+      "y": 35.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "C217": {
+      "x": 35.4,
+      "y": 36.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R234": {
+      "x": 39.4,
+      "y": 33.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R238": {
+      "x": 36.9,
+      "y": 30.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C218": {
+      "x": 38.4,
+      "y": 29.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R239": {
+      "x": 39.9,
+      "y": 30.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R333": {
+      "x": 38.4,
+      "y": 47.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C317": {
+      "x": 35.9,
+      "y": 45.95,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R334": {
+      "x": 38.9,
+      "y": 43.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R338": {
+      "x": 34.4,
+      "y": 44.45,
+      "rotation": 180,
+      "side": "F"
+    },
+    "C318": {
+      "x": 34.4,
+      "y": 42.95,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R339": {
+      "x": 36.9,
+      "y": 42.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R433": {
+      "x": 43.4,
+      "y": 72.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "C417": {
+      "x": 39.9,
+      "y": 71.95,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R434": {
+      "x": 45.4,
+      "y": 71.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R438": {
+      "x": 40.9,
+      "y": 69.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C418": {
+      "x": 39.4,
+      "y": 69.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R439": {
+      "x": 47.9,
+      "y": 66.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R533": {
+      "x": 41.4,
+      "y": 92.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "C517": {
+      "x": 38.9,
+      "y": 92.95,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R534": {
+      "x": 41.4,
+      "y": 89.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R538": {
+      "x": 40.4,
+      "y": 78.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C518": {
+      "x": 41.9,
+      "y": 78.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R539": {
+      "x": 43.9,
+      "y": 74.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R633": {
+      "x": 32.4,
+      "y": 104.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "C617": {
+      "x": 29.9,
+      "y": 104.95,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R634": {
+      "x": 32.4,
+      "y": 103.45,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R638": {
+      "x": 37.9,
+      "y": 95.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C618": {
+      "x": 39.4,
+      "y": 94.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R639": {
+      "x": 37.4,
+      "y": 97.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R126": {
+      "x": 6.9,
+      "y": 51.45,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R127": {
+      "x": 9.9,
+      "y": 49.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R130": {
+      "x": 38.4,
+      "y": 27.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R131": {
+      "x": 35.4,
+      "y": 18.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R132": {
+      "x": 36.9,
+      "y": 20.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R136": {
+      "x": 34.4,
+      "y": 11.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R137": {
+      "x": 36.9,
+      "y": 18.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R135": {
+      "x": 36.4,
+      "y": 11.45,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R129": {
+      "x": 9.4,
+      "y": 38.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R128": {
+      "x": 7.9,
+      "y": 49.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R226": {
+      "x": 2.4,
+      "y": 57.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R227": {
+      "x": 8.9,
+      "y": 55.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R230": {
+      "x": 33.9,
+      "y": 40.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R231": {
+      "x": 36.9,
+      "y": 35.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R232": {
+      "x": 35.9,
+      "y": 40.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R236": {
+      "x": 37.9,
+      "y": 32.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R237": {
+      "x": 35.9,
+      "y": 38.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R235": {
+      "x": 37.9,
+      "y": 38.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R229": {
+      "x": 11.9,
+      "y": 47.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R228": {
+      "x": 4.4,
+      "y": 51.45,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R326": {
+      "x": 2.4,
+      "y": 63.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R327": {
+      "x": 2.4,
+      "y": 60.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R330": {
+      "x": 2.4,
+      "y": 54.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R331": {
+      "x": 36.9,
+      "y": 47.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R332": {
+      "x": 36.9,
+      "y": 44.45,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R336": {
+      "x": 38.4,
+      "y": 45.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R337": {
+      "x": 39.9,
+      "y": 47.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R335": {
+      "x": 40.4,
+      "y": 45.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R329": {
+      "x": 9.4,
+      "y": 47.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R328": {
+      "x": 8.9,
+      "y": 52.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R426": {
+      "x": 2.4,
+      "y": 70.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R427": {
+      "x": 2.4,
+      "y": 68.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R430": {
+      "x": 2.4,
+      "y": 65.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R431": {
+      "x": 31.9,
+      "y": 71.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R432": {
+      "x": 26.4,
+      "y": 74.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R436": {
+      "x": 31.9,
+      "y": 76.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R437": {
+      "x": 29.4,
+      "y": 76.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R435": {
+      "x": 33.9,
+      "y": 75.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R429": {
+      "x": 9.4,
+      "y": 76.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R428": {
+      "x": 2.4,
+      "y": 73.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R526": {
+      "x": 2.4,
+      "y": 81.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R527": {
+      "x": 5.4,
+      "y": 85.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R530": {
+      "x": 35.9,
+      "y": 84.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R531": {
+      "x": 36.9,
+      "y": 82.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R532": {
+      "x": 42.9,
+      "y": 88.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R536": {
+      "x": 44.4,
+      "y": 77.45,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R537": {
+      "x": 43.9,
+      "y": 78.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R535": {
+      "x": 41.9,
+      "y": 76.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R529": {
+      "x": 2.4,
+      "y": 79.45,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R528": {
+      "x": 2.4,
+      "y": 76.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R626": {
+      "x": 5.9,
+      "y": 87.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R627": {
+      "x": 7.4,
+      "y": 95.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R630": {
+      "x": 27.9,
+      "y": 103.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R631": {
+      "x": 35.4,
+      "y": 99.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R632": {
+      "x": 29.9,
+      "y": 103.45,
+      "rotation": 180,
+      "side": "F"
+    },
+    "R636": {
+      "x": 35.9,
+      "y": 95.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "R637": {
+      "x": 35.4,
+      "y": 102.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R635": {
+      "x": 22.9,
+      "y": 96.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "R629": {
+      "x": 6.4,
+      "y": 89.95,
+      "rotation": 270,
+      "side": "F"
+    },
+    "R628": {
+      "x": 3.4,
+      "y": 86.95,
+      "rotation": 180,
+      "side": "F"
+    },
+    "C115": {
+      "x": 38.4,
+      "y": 40.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "C116": {
+      "x": 23.4,
+      "y": 11.45,
+      "rotation": 180,
+      "side": "F"
+    },
+    "C215": {
+      "x": 9.4,
+      "y": 45.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C216": {
+      "x": 39.4,
+      "y": 41.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "C315": {
+      "x": 2.4,
+      "y": 49.95,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C316": {
+      "x": 40.9,
+      "y": 43.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "C415": {
+      "x": 2.4,
+      "y": 52.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C416": {
+      "x": 32.4,
+      "y": 92.45,
+      "rotation": 180,
+      "side": "F"
+    },
+    "C515": {
+      "x": 41.4,
+      "y": 94.45,
+      "rotation": 0,
+      "side": "F"
+    },
+    "C516": {
+      "x": 40.9,
+      "y": 87.95,
+      "rotation": 0,
+      "side": "F"
+    },
+    "C615": {
+      "x": 23.9,
+      "y": 106.45,
+      "rotation": 90,
+      "side": "F"
+    },
+    "C616": {
+      "x": 8.4,
+      "y": 97.95,
+      "rotation": 90,
+      "side": "F"
+    }
+  }
+}

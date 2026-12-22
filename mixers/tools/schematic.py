@@ -51,6 +51,10 @@ def libitem(key,cached=False):
 RFP='Resistor_SMD:R_0603_1608Metric'
 CFP='Capacitor_SMD:C_0603_1608Metric'
 DFP='Package_TO_SOT_SMD:SOT-23'
+# B:MIX is machine assembled and uses 0402. The regulator capacitors stay 0603 for their value under DC bias,
+# and the 470 ohm preload for its 53 mW.
+SMALL={RFP:'Resistor_SMD:R_0402_1005Metric',CFP:'Capacitor_SMD:C_0402_1005Metric'}
+KEEP_0603=('1u','470R')
 BAS70='https://www.diodes.com/assets/Datasheets/ds11007.pdf'
 SO='Package_SO:SOIC-'
 def passive(st,typ,shape,fp,nums=(1,2),extent=4,leng=2,top=1.7):
@@ -102,7 +106,7 @@ def comp(a,b,c):
  g,ps=opunit(a,b,c)
  ps[-1]=pin(c,'OC',8,0,180,'open_collector',3)
  return g,ps
-reg('TLV1702','U',[comp(2,3,1),comp(6,5,7),powunit(8,4)],'Package_SO:VSSOP-8_3x3mm_P0.65mm',False,True,(0,-8.2),(0,-6.6),'https://www.ti.com/lit/ds/symlink/tlv1702.pdf')
+reg('LM2903B','U',[comp(2,3,1),comp(6,5,7),powunit(8,4)],'Package_SO:VSSOP-8_3x3mm_P0.65mm',False,True,(0,-8.2),(0,-6.6),'https://www.ti.com/lit/ds/symlink/lm2903b.pdf')
 def inv(i,o):
  return poly((-3,-3),(-3,3),(2,0),(-3,-3),f='background')+circ(2.5,0,.5)+poly((-2.5,.9),(-1,.9),(-1,-.9),(0,-.9))+poly((-2.5,.9),(-1.8,.9),(-1.8,-.9),(0,-.9)),[pin(i,'~',-6,0,0,'input',3),pin(o,'~',6,0,180,'output',3)]
 reg('74HC14','U',[inv(*p) for p in [(1,2),(3,4),(5,6),(9,8),(11,10),(13,12)]]+[powunit(14,7)],SO+'14_3.9x8.7mm_P1.27mm',False,True,(0,-5.5),(0,-3.9),'https://www.ti.com/product/SN74HC14')
@@ -123,6 +127,8 @@ for rows in [3,5,7,12,13]:
  ps=[]
  for i in range(rows):ps.extend([pin(2*i+1,'~',-6,i*4-a,leng=3),pin(2*i+2,'~',6,i*4-a,180,leng=3)])
  reg('IDC'+str(rows),'J',[(rect(-3,-a-2,3,a+2),ps)],f'Connector_IDC:IDC-Header_2x{rows:02d}_P2.54mm_Vertical',False,False,(0,-a-6),(0,-a-4))
+for key,foot in [('StackPin','pins'),('StackSocket','socket')]:   # one row of the board-to-board stack
+ reg(key,'J',[(rect(-3,-72,3,72),[pin(i+1,'~',-6,i*4-70,leng=3) for i in range(36)])],'MixerLocal:Stack_1x36_'+foot,False,False,(0,-76),(0,-74))
 V='@+12A';M='@-12A';G='@GND';F='@+5C'
 COMMON=7
 
@@ -176,7 +182,7 @@ class Page:
   power=d['pfx']=='PWR'
   if ref is None:ref=self.b.new(d['pfx'],self.tile)
   if v is None:v=k
-  if fp is None:fp=d['foot']
+  if fp is None:fp=SMALL.get(d['foot'],d['foot']) if self.b.name=='B-MIX' and v not in KEEP_0603 else d['foot']
   inst=self.id()
   a=f'(symbol (lib_id "{K}:{k}") (at {pt(x,y)} 0)(unit UNIT)(exclude_from_sim no)(in_bom {"no" if power else "yes"})(on_board yes)(dnp no)(uuid "{inst}")'
   for key,val,off in [('Reference','REF',rp or d['r']),('Value',v,vp or d['v'])]:
@@ -269,7 +275,7 @@ class Page:
 
 PANEL_LIB=Path(__file__).resolve().parents[2]/'hardware/Panel.pretty'
 PANEL_PARTS={
- 'B-MIX':('DW9','PJ366ST','PJ301M12','Alpha_T18_single','Alpha_T18_dual','Tayda_RV9312NO_T18'),
+ 'B-MIX':('Stack_1x36_pins','Stack_1x36_socket','DW9','PJ366ST','PJ301M12','Alpha_T18_single','Alpha_T18_dual','Tayda_RV9312NO_T18'),
  'B-SEND':('PJ301M12','Alpha_T18_dual'),
  'B-CV':('PJ301M12','Alpha_T18_single','Tayda_RV9312NO_T18'),
 }

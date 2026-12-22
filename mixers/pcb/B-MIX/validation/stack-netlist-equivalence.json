@@ -1,0 +1,42 @@
+{
+  "source_schematic": "mixers/kicad/B-MIX/B-MIX.kicad_sch",
+  "source_revision": "A2.9",
+  "excluded_parent_stack_connectors": [
+    "J709",
+    "J710",
+    "J711",
+    "J712"
+  ],
+  "pcba_architecture": "Single-side JLCPCB PCBA per board (Control B.Cu: 168 SMT; Main F.Cu: 352 SMT; hand-soldered LEDs, 3x Thonk SSI2164 on Main B.Cu, panel THT & headers)",
+  "control_parts": 212,
+  "main_parts": 360,
+  "total_parts": 572,
+  "stack_headers": {
+    "H1": 16,
+    "H2": 16,
+    "H3": 16,
+    "H4": 16
+  },
+  "stack_header_positions_mm": {
+    "H1": [
+      11.66,
+      14.0
+    ],
+    "H2": [
+      11.66,
+      62.0
+    ],
+    "H3": [
+      23.8,
+      14.0
+    ],
+    "H4": [
+      23.8,
+      62.0
+    ]
+  },
+  "multi_pin_nets_verified": 354,
+  "erc_control_passed": true,
+  "erc_main_passed": true,
+  "netlist_equivalence_passed": true
+}

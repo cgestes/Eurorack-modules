@@ -1,0 +1,5 @@
+(version 1)
+# Keep drilled vias out of SMD solder pads (>= 0.15 mm drilled hole edge to SMD pad edge).
+(rule "no_via_in_smd_pad"
+  (condition "A.Type == 'Via' && B.Type == 'Pad' && B.Pad_Type == 'SMD'")
+  (constraint physical_hole_clearance (min 0.15mm)))

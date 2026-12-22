@@ -1,0 +1,96 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-22T12:16:29",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.5",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/bb8824e0-cfdf-52ba-b476-20c2489800a4",
+            "violations": []
+        },
+        {
+            "path": "/Channel_1_1/",
+            "uuid_path": "/bb8824e0-cfdf-52ba-b476-20c2489800a4/817862a6-4334-52a5-b93a-420a76f17ff0",
+            "violations": []
+        },
+        {
+            "path": "/Channel_1_2/",
+            "uuid_path": "/bb8824e0-cfdf-52ba-b476-20c2489800a4/257652dc-7f2f-5c65-af6d-40c1199c8ffe",
+            "violations": []
+        },
+        {
+            "path": "/Channel_2/",
+            "uuid_path": "/bb8824e0-cfdf-52ba-b476-20c2489800a4/87d8156a-aed8-55b2-b238-9b3ae3ede83c",
+            "violations": []
+        },
+        {
+            "path": "/Channel_3/",
+            "uuid_path": "/bb8824e0-cfdf-52ba-b476-20c2489800a4/6553e34c-8b0f-51c5-95f4-664ee4175926",
+            "violations": []
+        },
+        {
+            "path": "/Channel_4/",
+            "uuid_path": "/bb8824e0-cfdf-52ba-b476-20c2489800a4/12da3eb5-c45f-547a-ab73-add5d9898506",
+            "violations": []
+        },
+        {
+            "path": "/Channel_5/",
+            "uuid_path": "/bb8824e0-cfdf-52ba-b476-20c2489800a4/1ec0e557-9766-5fdc-b699-38f90ce273ec",
+            "violations": []
+        },
+        {
+            "path": "/Channel_6/",
+            "uuid_path": "/bb8824e0-cfdf-52ba-b476-20c2489800a4/ea5af82e-026c-53e9-9fee-010d1aa529e4",
+            "violations": []
+        },
+        {
+            "path": "/Main_sum/",
+            "uuid_path": "/bb8824e0-cfdf-52ba-b476-20c2489800a4/4bd69a26-1be4-5574-a28f-453bc9078b2c",
+            "violations": []
+        },
+        {
+            "path": "/Headphones/",
+            "uuid_path": "/bb8824e0-cfdf-52ba-b476-20c2489800a4/bda80ed4-073e-56ae-99c4-d3b6b6847a8e",
+            "violations": []
+        },
+        {
+            "path": "/Overload/",
+            "uuid_path": "/bb8824e0-cfdf-52ba-b476-20c2489800a4/fe796810-052d-534d-b6e5-1db55db80447",
+            "violations": []
+        },
+        {
+            "path": "/Bypass/",
+            "uuid_path": "/bb8824e0-cfdf-52ba-b476-20c2489800a4/ad36f37a-ce82-5170-bf47-80bd1329f3f3",
+            "violations": []
+        },
+        {
+            "path": "/Stack_headers/",
+            "uuid_path": "/bb8824e0-cfdf-52ba-b476-20c2489800a4/d9d3cf12-6d0c-505f-83b9-174232064fd8",
+            "violations": []
+        }
+    ],
+    "source": "B-MIX-control.kicad_sch"
+}

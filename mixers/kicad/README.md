@@ -1,16 +1,28 @@
-# B:MIX A2.8 · Stereo mixer and linked sends
+# B:MIX A2.9 · Stereo mixer and linked sends
 
-**Routing is on hold.** Nothing has been built or measured yet. See [hardware preparation](../PREPARATION.md) and the [1:1 fit study](Checks/fit.svg).
+**These are the A2.9 schematics. The B:MIX board files in this folder predate them and do not match.** Nothing has been built or measured yet. See [hardware preparation](../PREPARATION.md) and the [1:1 fit study](Checks/fit.svg).
 
-[All 33 sheets](B-MIX-A2-schematics.pdf) · [Test results](Checks/results.txt) · [Panel references](Panel-map.csv) · [Header pinout](Connector-pinout.csv) · [Parts review](Parts-review.csv)
+[All 34 sheets](B-MIX-A2-schematics.pdf) · [Test results](Checks/results.txt) · [Panel references](Panel-map.csv) · [Header pinout](Connector-pinout.csv) · [Parts review](Parts-review.csv)
 
 | Open in KiCad | Review PDF | Pages | Files | Parts | Idle current, typical |
 |---|---|---:|---:|---:|---|
-| [B:MIX · 10 HP](B-MIX/B-MIX.kicad_pro) | [Stereo mixer](B-MIX/B-MIX.pdf) | 13 | 8 | 572 | 111 mA on +12 V, 77 mA on −12 V |
+| [B:MIX · 10 HP](B-MIX/B-MIX.kicad_pro) | [Stereo mixer](B-MIX/B-MIX.pdf) | 14 | 9 | 576 | 111 mA on +12 V, 77 mA on −12 V |
 | [B:SEND · 14 HP](B-SEND/B-SEND.kicad_pro) | [Stereo sends](B-SEND/B-SEND.pdf) | 11 | 7 | 273 | 67 mA on +12 V, 48 mA on −12 V |
 | [B:CV · 8 HP](B-CV/B-CV.kicad_pro) | [Balance and VCA](B-CV/B-CV.pdf) | 9 | 4 | 218 | 33 mA on +12 V |
 
 Keep the folders intact. Each project has its own symbol library and panel footprints. Every part has a footprint, and its pads are checked against KiCad 10. The current figures come from typical datasheet values. LEDs and headphones add to them.
+
+## What changed in A2.9
+
+| Change | Why |
+|---|---|
+| New Stack sheet with J709 to J712 on B:MIX | B:MIX needs two boards. The connections are otherwise those of A2.8 |
+| B:MIX resistors and capacitors are 0402 (were 0603), except 470 Ω and 1 µF | Room for all machine-fitted parts on one side of each board |
+| Peak comparator LM2903B (was TLV1702) on B:MIX and B:SEND | JLCPCB has no TLV1702. The pins are the same |
+| Headphone jack J703 moves 2.30 mm left, to x = 28.05 mm | The second pin row of RV701 ran under its body, so the two parts could not both be fitted |
+| OUT L and OUT R lights move up 2.22 mm, to y = 106.40 mm | Makes room for the moved jack |
+
+The rack picture and the system drawings still show the old jack position.
 
 ## What changed in A2.8
 
@@ -166,6 +178,8 @@ The names A, B and C are local to each B:SEND. Read the complete mixes from the 
 Use short, keyed, pin-for-pin IDC cables with pin 1 marked. All even pins are ground. Leave unused headers open. Never join two driven outputs. Power off before changing a cable. The 10-pin power headers are B:MIX J708, B:SEND J705 and B:CV J702. Check every rail and the key before applying power.
 
 ## Before layout
+
+These points were open before the B:MIX layout and still need real parts or a breadboard.
 
 - Confirm the DW9 and PJ366ST footprints against the exact parts: switch direction, jack contacts, pot slots and package size.
 - Check every optical centre, LED pair, pot, jack, cable exit and rear header on a physical mockup.

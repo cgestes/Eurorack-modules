@@ -73,13 +73,13 @@ class Module:
     eq(get(16,9,8),('+12A','-12A','GND'))
     assert a['1'].startswith('unconnected-')   # Class AB
     for i,c,o in [(2,3,4),(7,6,5),(10,11,12),(15,14,13)]:self.vca[a[str(i)]]=get(c,o)
-   if val=='TLV1702':
+   if val=='LM2903B':
     eq(get(8,4),('+5C','GND'))
     for i,j,k in [(2,3,1),(6,5,7)]:self.oc[a[str(i)]]=get(j,k)
    if val=='74HC14':
     eq(get(14,7),('+5C','GND'))
     for i,j in [(1,2),(3,4),(5,6),(9,8),(11,10),(13,12)]:self.inv[a[str(i)]]=a[str(j)]
-   if ref[0]=='U' and val!='L78M05CDT':rails.update({'+5C'} if val in (CTL,'TLV1702','74HC14') else {'+12A','-12A'})
+   if ref[0]=='U' and val!='L78M05CDT':rails.update({'+5C'} if val in (CTL,'LM2903B','74HC14') else {'+12A','-12A'})
    if val=='L78M05CDT':eq(get(1,2,3),('+12A','GND','+5C'))
    if ref[0]=='J' and 'S' in a:eq(a['S'],'GND')
    if fp.endswith('T18_dual'):eq(get(1,4),('GND','GND'))
@@ -167,7 +167,7 @@ class Module:
   k,a=self.pin[green]['1'],self.pin[green]['2'];eq(k,q['3'])
   if i:
    eq(a,f'/Channel_{i}/LIVE')
-   eq((self.pin[red]['1'],self.pin[red]['2']),(q['3'],f'/Channel_{i}/MUTE'))
+   eq((self.pin[red]['1'],self.pin[red]['2']),(q['3'],'MUTE'+i))
    return
   eq((env,a),('PK_'+site[-1],'OK_'+site[-1]))
   sense=self.link(env,v.R_DIVT);eq(self.link(sense,v.R_DIVB),'GND')
@@ -182,7 +182,7 @@ class Module:
   count=collections.Counter(self.val.values())
   eq((count[BUF],count[CTL],count['SSI2164'],count['OPA1688']),(7,8,3,1))
   for i in '123456':
-   ch=f'/Channel_{i}/';mute,live=ch+'MUTE',ch+'LIVE'
+   ch=f'/Channel_{i}/';mute,live='MUTE'+i,ch+'LIVE'
    eq(self.jack(f'in{i}L','TN'),'GND');eq(self.jack(f'in{i}R','TN'),self.jack(f'in{i}L','T'))
    for j in '13':eq(self.jack('mode'+i,j),'GND')
    sw=self.jack('mode'+i,2);eq(self.link(sw,v.R_PULL),'+5C')
@@ -214,7 +214,10 @@ class Module:
     eq(sorted(self.links(node,v.R_LEG)),sorted([fcv,level,ramp]))
     neg=one(q for p,q,o,k in self.ops if p==node and o==vc and k==CTL)
     self.feedback(neg,vc,v.R_SUMG,v.C_SUMG);eq(sorted(self.links(neg,v.R_SUMG)),sorted([vc,'GND']))
-  eq(sorted(self.spare),[(v.D_COMK,f'/Channel_{i}/MUTE') for i in '123456'])
+  eq(sorted(self.spare),[(v.D_COMK,'MUTE'+i) for i in '123456'])
+  # Both halves of the stack carry the same net on every pin.
+  for tag,nets in (('A',v.STACK_A),('C',v.STACK_C)):
+   for side in ('control','main'):eq([self.pin[self.panel[f'stack{tag}-{side}']][str(n)] for n in range(1,37)],nets)
   eq(self.val[self.panel['phones']],v.POT_AUDIO)
   for j,s in enumerate('LR'):
    neg,bus=self.bus('M',s,['POST'+i+s for i in '123456'])
@@ -375,7 +378,7 @@ if __name__=='__main__':
  mods=load(json.loads((HERE/'baseline.json').read_text()))
  rows=lambda f:list(csv.DictReader(open(DEST/f,encoding='utf-8')))
  panel=rows('Panel-map.csv')
- for m,t in mods.items():eq(set(t.panel),{r['panel_id'] for r in panel if r['module']==m})
+ for m,t in mods.items():eq({k for k in t.panel if not k.startswith('stack')},{r['panel_id'] for r in panel if r['module']==m})
  for f,table in tables(mods,panel).items():
   eq([list(r.values()) for r in rows(f)],[[str(x) for x in r] for r in table[1:]])
  for m,t in mods.items():print(f'{m}    {t.count}')

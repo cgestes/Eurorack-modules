@@ -1,0 +1,126 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-22T12:16:41",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.5",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/0cd68732-e180-5636-85e4-7e5357ba7ff3",
+            "violations": []
+        },
+        {
+            "path": "/Channel_1_1/",
+            "uuid_path": "/0cd68732-e180-5636-85e4-7e5357ba7ff3/678832c2-d0c0-5f4a-b223-6a36b3ade559",
+            "violations": []
+        },
+        {
+            "path": "/Channel_1_2/",
+            "uuid_path": "/0cd68732-e180-5636-85e4-7e5357ba7ff3/91a03df7-eef2-5f43-bee5-1432bcded0eb",
+            "violations": []
+        },
+        {
+            "path": "/Channel_2_1/",
+            "uuid_path": "/0cd68732-e180-5636-85e4-7e5357ba7ff3/7c924008-3d4b-538f-8d10-aaa89dba0f8c",
+            "violations": []
+        },
+        {
+            "path": "/Channel_2_2/",
+            "uuid_path": "/0cd68732-e180-5636-85e4-7e5357ba7ff3/c80a304a-0663-5cf1-9093-0529ad70b27a",
+            "violations": []
+        },
+        {
+            "path": "/Channel_3_1/",
+            "uuid_path": "/0cd68732-e180-5636-85e4-7e5357ba7ff3/6f1ab0fa-ee1d-5f04-8b7d-4241c34c1dc6",
+            "violations": []
+        },
+        {
+            "path": "/Channel_3_2/",
+            "uuid_path": "/0cd68732-e180-5636-85e4-7e5357ba7ff3/82cb2faf-1867-5ec9-852b-03c5895195f7",
+            "violations": []
+        },
+        {
+            "path": "/Channel_4_1/",
+            "uuid_path": "/0cd68732-e180-5636-85e4-7e5357ba7ff3/21569d1e-a8bf-5963-ba00-c5108d3a2ed9",
+            "violations": []
+        },
+        {
+            "path": "/Channel_4_2/",
+            "uuid_path": "/0cd68732-e180-5636-85e4-7e5357ba7ff3/112ea4b9-1adc-502e-8133-be06e76a4094",
+            "violations": []
+        },
+        {
+            "path": "/Channel_5_1/",
+            "uuid_path": "/0cd68732-e180-5636-85e4-7e5357ba7ff3/3629bdfd-5cf0-5559-b87d-fd3ea986ed5b",
+            "violations": []
+        },
+        {
+            "path": "/Channel_5_2/",
+            "uuid_path": "/0cd68732-e180-5636-85e4-7e5357ba7ff3/0950f7a5-bde6-5d72-b5b3-fd760479d789",
+            "violations": []
+        },
+        {
+            "path": "/Channel_6_1/",
+            "uuid_path": "/0cd68732-e180-5636-85e4-7e5357ba7ff3/b110b516-b5a0-57a9-a1f1-115866f5d9d3",
+            "violations": []
+        },
+        {
+            "path": "/Channel_6_2/",
+            "uuid_path": "/0cd68732-e180-5636-85e4-7e5357ba7ff3/0b67d09f-bff2-5d98-9eb6-2f52888cf2b9",
+            "violations": []
+        },
+        {
+            "path": "/Main_sum_1/",
+            "uuid_path": "/0cd68732-e180-5636-85e4-7e5357ba7ff3/3dbfa85f-d1cb-5223-be47-3b0b592bfc6b",
+            "violations": []
+        },
+        {
+            "path": "/Main_sum_2/",
+            "uuid_path": "/0cd68732-e180-5636-85e4-7e5357ba7ff3/93339cbc-7cf5-54f8-8f72-3496c60c6fc7",
+            "violations": []
+        },
+        {
+            "path": "/Supply/",
+            "uuid_path": "/0cd68732-e180-5636-85e4-7e5357ba7ff3/e5589af5-e9e3-5354-b01e-20ee79209209",
+            "violations": []
+        },
+        {
+            "path": "/Bypass/",
+            "uuid_path": "/0cd68732-e180-5636-85e4-7e5357ba7ff3/a02d025c-fb72-5276-b6bf-488954d22213",
+            "violations": []
+        },
+        {
+            "path": "/Harness/",
+            "uuid_path": "/0cd68732-e180-5636-85e4-7e5357ba7ff3/b09e2ab4-0839-5dff-8b34-5d953b5f507c",
+            "violations": []
+        },
+        {
+            "path": "/Stack_headers/",
+            "uuid_path": "/0cd68732-e180-5636-85e4-7e5357ba7ff3/e0b1b2f7-1d34-5023-8735-ea87486b51e8",
+            "violations": []
+        }
+    ],
+    "source": "B-MIX-main.kicad_sch"
+}

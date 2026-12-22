@@ -5,7 +5,7 @@ Change a value here, then run tools/update_kicad.py.
 """
 import re
 
-REV = 'A2.8'
+REV = 'A2.9'
 
 # Audio input: jack -> RF filter -> AC coupling -> inverting buffer
 R_RF, C_RF = '2k2', '150p C0G'
@@ -76,6 +76,14 @@ D_COMA = 'BAS70-06'             # 1 <- 3 -> 2, common anode: the lower input win
 FERRITE = '600R@100MHz'
 C_ELEC, C_BULK, C_REG, C_BYP = '47u/25V Elec', '10u/25V', '1u', '100n'
 R_PRELOAD = '470R'
+
+# Board-to-board stack of B:MIX, pins 1 to 36 from top to bottom. The control board carries the panel parts,
+# the main board the audio path and the cables. STACK_A sits beside the jacks, STACK_C beside the knobs.
+_G, _P, _N, _F = 'GND', '+12A', '-12A', '+5C'
+STACK_A = ['RF1L', _G, 'RF1R', _G, _G, _G, 'RF2L', _G, 'RF2R', _G, _G, 'RF3L', _G, 'RF3R', _G, _G, 'RF4L', _G,
+           'RF4R', _G, _G, 'RF5L', _G, 'RF5R', _G, _G, 'RF6L', _G, 'RF6R', _G, 'OUT_L', 'OUT_R', _G, 'HPT_L', _G, 'HPT_R']
+STACK_C = [_G, 'KNOB1', 'PEAK1', 'MUTE1', _G, _F, _G, 'KNOB2', 'PEAK2', 'MUTE2', _G, _F, _G, 'KNOB3', 'PEAK3', 'MUTE3', _G, _G,
+           _G, 'KNOB4', 'PEAK4', 'MUTE4', _G, _F, _G, 'KNOB5', 'PEAK5', 'MUTE5', _P, _N, 'KNOB6', 'PEAK6', 'MUTE6', _G, 'PK_L', 'PK_R']
 
 # Device figures used by the calculations
 VCC = 5.0

@@ -1,0 +1,170 @@
+{
+  "board_sha256": "9639650dc2be40cb344577909fea738cd54e2e180bc4b15298743d6001f1b85e",
+  "copper_layers": 4,
+  "outline_mm": [
+    0.7,
+    9.25,
+    49.08,
+    110.0
+  ],
+  "single_side_jlcpcb_pcba": {
+    "jlcpcb_smt_side": "B.Cu",
+    "jlcpcb_smt_count": 168,
+    "hand_soldered_front": [
+      "D102",
+      "D103",
+      "D202",
+      "D203",
+      "D302",
+      "D303",
+      "D402",
+      "D403",
+      "D502",
+      "D503",
+      "D602",
+      "D603",
+      "D702",
+      "D704",
+      "D705",
+      "D706",
+      "J101",
+      "J102",
+      "J201",
+      "J202",
+      "J301",
+      "J302",
+      "J401",
+      "J402",
+      "J501",
+      "J502",
+      "J601",
+      "J602",
+      "J701",
+      "J702",
+      "J703",
+      "RV101",
+      "RV201",
+      "RV301",
+      "RV401",
+      "RV501",
+      "RV601",
+      "RV701",
+      "SW101",
+      "SW201",
+      "SW301",
+      "SW401",
+      "SW501",
+      "SW601"
+    ],
+    "hand_soldered_back": [
+      "H1",
+      "H2",
+      "H3",
+      "H4"
+    ]
+  },
+  "solder_pad_vias": {
+    "vias": 256,
+    "smd_pads": 448,
+    "minimum_required_hole_to_pad_mm": 0.15,
+    "pad_polygon_error_mode": "ERROR_OUTSIDE",
+    "pad_polygon_max_error_mm": 0.001,
+    "comparison_tolerance_mm": 0,
+    "tightest_hole_to_smd_pad_mm": 0.15,
+    "vias_in_smd_pads": 0,
+    "offenders": []
+  },
+  "in1_solid_gnd_plane": {
+    "non_gnd_tracks": 0,
+    "gnd_vias_in_filled_copper": 52
+  },
+  "min_pad_to_edge_mm": 0.72,
+  "outside_envelope": [],
+  "panel_side_overhang_notes": [],
+  "bypass_connections": [
+    {
+      "ic": "U702",
+      "pin": "4",
+      "rail": "+5C",
+      "capacitor": "C724",
+      "ic_side": "B",
+      "cap_side": "B",
+      "same_side": true,
+      "pad_distance_mm": 2.0
+    },
+    {
+      "ic": "U703",
+      "pin": "14",
+      "rail": "+5C",
+      "capacitor": "C725",
+      "ic_side": "B",
+      "cap_side": "B",
+      "same_side": true,
+      "pad_distance_mm": 1.52
+    },
+    {
+      "ic": "U705",
+      "pin": "14",
+      "rail": "+5C",
+      "capacitor": "C728",
+      "ic_side": "B",
+      "cap_side": "B",
+      "same_side": true,
+      "pad_distance_mm": 1.52
+    },
+    {
+      "ic": "U707",
+      "pin": "4",
+      "rail": "+5C",
+      "capacitor": "C731",
+      "ic_side": "B",
+      "cap_side": "B",
+      "same_side": true,
+      "pad_distance_mm": 2.0
+    },
+    {
+      "ic": "U709",
+      "pin": "8",
+      "rail": "+12A",
+      "capacitor": "C734",
+      "ic_side": "B",
+      "cap_side": "B",
+      "same_side": true,
+      "pad_distance_mm": 1.52
+    },
+    {
+      "ic": "U709",
+      "pin": "4",
+      "rail": "-12A",
+      "capacitor": "C735",
+      "ic_side": "B",
+      "cap_side": "B",
+      "same_side": true,
+      "pad_distance_mm": 1.5
+    },
+    {
+      "ic": "U710",
+      "pin": "8",
+      "rail": "+5C",
+      "capacitor": "C736",
+      "ic_side": "B",
+      "cap_side": "B",
+      "same_side": true,
+      "pad_distance_mm": 1.52
+    },
+    {
+      "ic": "U711",
+      "pin": "14",
+      "rail": "+5C",
+      "capacitor": "C737",
+      "ic_side": "B",
+      "cap_side": "B",
+      "same_side": true,
+      "pad_distance_mm": 1.52
+    }
+  ],
+  "power_length_mm_by_width": {
+    "0.3": 13.1,
+    "0.4": 471.93
+  }
+}
