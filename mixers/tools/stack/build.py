@@ -9,7 +9,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from layout import ECONOMIC, P4, BASE, NAMES, ROOT, fixed
+from layout import BASE, ECONOMIC, NAMES, P4, ROOT, fixed
 
 
 def run(*args, **kwargs):
@@ -102,7 +102,7 @@ def build(work, opts):
             work / "route",
         )
         with (work / (name + ".in")).open() as source:
-            seed = (51, 92)[i] if P4 else 16 if ECONOMIC else (515, 24)[i]
+            seed = (51, 16)[i] if P4 else 16 if ECONOMIC else (515, 24)[i]
             run(work / "route", work / (name + ".routes"), seed, stdin=source)
         generate("route")
         drc()

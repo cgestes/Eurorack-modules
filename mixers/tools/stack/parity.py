@@ -8,7 +8,7 @@ import tempfile
 import uuid
 from pathlib import Path
 
-from layout import BASE, NAMES, read
+from layout import BASE, NAMES, P4, read
 
 
 def project(folder, name, xml):
@@ -26,7 +26,8 @@ def project(folder, name, xml):
         anchors = {f"R{i}{j}": "2" for i in range(1, 7) for j in (23, 24)}
     else:
         anchors = {f"R{n}": "2" for n in (731, 739, 757, 762)}
-        anchors.update(R746="1", R749="1")
+        if not P4:
+            anchors.update(R746="1", R749="1")
 
     def adapt(line, channel):
         if not line.startswith("(symbol (lib_id "):
@@ -114,3 +115,32 @@ def check(board, xml):
             assert not data[key], (board, key, len(data[key]), data[key][:3])
         result.check_returncode()
         return data, {"schematic_components": count, "schematic_parity_issues": 0}
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("boards", nargs="+", type=Path)
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory() as td:
+        xml = Path(td) / "parent.xml"
+        subprocess.run(
+            [
+                "kicad-cli",
+                "sch",
+                "export",
+                "netlist",
+                "--format",
+                "kicadxml",
+                "-o",
+                xml,
+                BASE / "B-MIX.kicad_sch",
+            ],
+            check=True,
+        )
+        for board in args.boards:
+            if ("B-MIX-P4" in board.resolve().parts) != P4:
+                parser.error("Use BMIX_ECONOMIC=P4 for P4 only")
+            _, report = check(board, xml)
+            print(board, report)

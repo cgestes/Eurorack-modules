@@ -4,9 +4,9 @@
       "audio_checks": {
         "channel_inverting": {
           "layer": "F.Cu",
-          "max_mm": 15.7468,
+          "max_mm": 15.764,
           "nets": 24,
-          "total_mm": 221.6163,
+          "total_mm": 221.4209,
           "vias": 0
         },
         "compensation": {
@@ -18,22 +18,23 @@
         },
         "feedback_inverting_links": {
           "links": 48,
-          "max_mm": 3.4213
+          "max_mm": 3.4556
         },
         "feedback_output_links": {
           "links": 48,
-          "max_mm": 1.9142
+          "max_mm": 1.9556
         },
         "ground_returns": {
-          "max_mm": 1.3719,
-          "pads": 47
+          "max_mm": 0.8544,
+          "pads": 45
         },
+        "ground_vias": 149,
         "meter_output_parallel_mm_at_gap_le_0.45": 0,
         "mix_inverting": {
           "layer": "F.Cu",
-          "max_mm": 19.3213,
+          "max_mm": 18.9728,
           "nets": 2,
-          "total_mm": 36.5681,
+          "total_mm": 36.2196,
           "vias": 0
         },
         "pads_reached_without_220um_stubs": {
@@ -41,62 +42,72 @@
           "+5C": 16,
           "-12A": 14
         },
-        "sense_output_parallel_mm_at_gap_le_0.45": 1.1314,
+        "regulator_tab_vias": 8,
+        "reviewed_parallel_mm_at_gap_le_0.45": {
+          "CV6L / CV6R": 0.2,
+          "Net-(C705-Pad1) / POST2R": 0,
+          "Net-(D706-A) / PEAK5": 0.0,
+          "Net-(U501C-−) / Net-(C502-Pad2)": 0,
+          "POST / same channel pre-VCA": 0,
+          "RF6L / RF6R": 0,
+          "UPMR / UP_REF": 0
+        },
+        "sense_output_parallel_mm_at_gap_le_0.45": 1.0,
         "vca_inputs": {
           "layer": "F.Cu",
-          "max_mm": 3.1657,
+          "max_mm": 3.5657,
           "nets": 12,
-          "total_mm": 36.9941,
+          "total_mm": 41.7941,
           "vias": 0
         }
       },
-      "board_sha256": "616e082f69252d6d2c15ebf780923e968eddcf9902743d0e90ed8dc4e1403c94",
+      "board_sha256": "e72fd01daac8dcf9f25419c64088c3242f67af8ec543fbe4f467468cda7ff67c",
       "drc_violations": 0,
-      "footprints": 394,
+      "footprints": 383,
       "graphic_bounds_mm": {
         "courtyard": [
           0.025,
           9.505,
           49.825,
-          118.695
+          118.455
         ],
         "fab": [
           0.5,
           9.68,
           49.5,
-          118.52
+          118.075
         ]
       },
       "ground_fills": {
         "B.Cu": {
-          "mm2": 4058.99,
-          "regions": 18
+          "mm2": 4085.98,
+          "regions": 25
         },
         "F.Cu": {
-          "mm2": 2625.04,
+          "mm2": 2809.85,
           "regions": 55
         },
         "In1.Cu": {
-          "mm2": 4935.28,
+          "mm2": 4932.26,
           "regions": 1
         },
         "In2.Cu": {
-          "mm2": 4081.32,
-          "regions": 23
+          "mm2": 3929.24,
+          "regions": 32
         }
       },
       "kicad": "10.0.5",
       "layers": 4,
       "main_inverting_nodes_mm": {
-        "Net-(U708A-−)": 19.321,
+        "Net-(U708A-−)": 18.973,
         "Net-(U708C-−)": 17.247
       },
-      "numbered_pads": 1151,
+      "numbered_pads": 1123,
       "outline_mm": [
         49.73,
         110.0
       ],
-      "schematic_components": 392,
+      "schematic_components": 381,
       "schematic_parity_issues": 0,
       "solder_pad_vias": {
         "comparison_tolerance_mm": 0,
@@ -104,23 +115,23 @@
         "offenders": [],
         "pad_polygon_error_mode": "ERROR_OUTSIDE",
         "pad_polygon_max_error_mm": 0.001,
-        "smd_pads": 1007,
+        "smd_pads": 979,
         "tightest_hole_to_smd_pad_mm": 0.28,
         "vias": 480,
         "vias_in_smd_pads": 0
       },
       "supply_copper": {
         "+12A": {
-          "220um_mm": 21.39,
-          "500um_mm": 199.875
+          "220um_mm": 20.049,
+          "500um_mm": 183.449
         },
         "+5C": {
-          "220um_mm": 18.294,
-          "500um_mm": 287.52
+          "220um_mm": 17.743,
+          "500um_mm": 285.553
         },
         "-12A": {
-          "220um_mm": 20.836,
-          "500um_mm": 183.377
+          "220um_mm": 15.546,
+          "500um_mm": 176.469
         },
         "/Supply/RAW_N": {
           "500um_mm": 7.384
@@ -129,35 +140,41 @@
           "500um_mm": 8.477
         },
         "Net-(Q703-S)": {
-          "500um_mm": 9.884
+          "500um_mm": 7.718
         },
         "Net-(Q704-S)": {
           "500um_mm": 4.573
         }
       },
       "trace_length_mm": {
-        "B.Cu": 1580.134,
-        "F.Cu": 2831.646,
-        "In2.Cu": 1646.427
+        "B.Cu": 1468.12,
+        "F.Cu": 2695.916,
+        "In2.Cu": 1692.435
       },
-      "tracks_vias_sha256": "51e03e1d5226248accb83f2b6186589ccaf095732094c761b3f39edf26acb37e",
+      "tracks_vias_sha256": "d386253022dac6445386300e29bb09be37ef9eebed27dfe725690d40ced0fde5",
       "unconnected": 0
     },
     "Face": {
       "audio_checks": {
+        "ground_pad_to_hole_max_mm": 3.7389,
         "ground_returns": {
-          "max_mm": 0.8616,
-          "pads": 4
+          "max_mm": 0.8654,
+          "pads": 6
         },
+        "ground_vias": 59,
+        "jack_L_mm": 2.6456,
+        "jack_R_mm": 8.5184,
         "meter_output_parallel_mm_at_gap_le_0.45": 0,
         "pads_reached_without_220um_stubs": {
-          "+5C": 32
+          "+12A": 1,
+          "+5C": 32,
+          "-12A": 1
         },
         "sense_output_parallel_mm_at_gap_le_0.45": 0
       },
-      "board_sha256": "81c6af4753a35d0ec0a66fa0d93d772386e464e90ca8d965f8296040de82c23c",
+      "board_sha256": "d912b5a0a5b202d5b47cb3170163a30a5b09ed50c89d39286151a320730c73db",
       "drc_violations": 0,
-      "footprints": 182,
+      "footprints": 193,
       "graphic_bounds_mm": {
         "courtyard": [
           0.975,
@@ -169,28 +186,28 @@
           1.2,
           10.68,
           49.5,
-          118.63
+          118.8
         ]
       },
       "ground_fills": {
         "B.Cu": {
-          "mm2": 3828.25,
-          "regions": 5
+          "mm2": 3798.27,
+          "regions": 7
         },
         "F.Cu": {
-          "mm2": 4236.17,
-          "regions": 8
+          "mm2": 4173.72,
+          "regions": 5
         }
       },
       "kicad": "10.0.5",
       "layers": 2,
       "main_inverting_nodes_mm": {},
-      "numbered_pads": 525,
+      "numbered_pads": 553,
       "outline_mm": [
         49.73,
         110.0
       ],
-      "schematic_components": 180,
+      "schematic_components": 191,
       "schematic_parity_issues": 0,
       "solder_pad_vias": {
         "comparison_tolerance_mm": 0,
@@ -198,22 +215,30 @@
         "offenders": [],
         "pad_polygon_error_mode": "ERROR_OUTSIDE",
         "pad_polygon_max_error_mm": 0.001,
-        "smd_pads": 366,
-        "tightest_hole_to_smd_pad_mm": 0.295,
-        "vias": 134,
+        "smd_pads": 394,
+        "tightest_hole_to_smd_pad_mm": 0.2849,
+        "vias": 168,
         "vias_in_smd_pads": 0
       },
       "supply_copper": {
+        "+12A": {
+          "220um_mm": 1.8,
+          "500um_mm": 21.469
+        },
         "+5C": {
-          "220um_mm": 5.607,
-          "500um_mm": 257.898
+          "220um_mm": 7.207,
+          "500um_mm": 264.158
+        },
+        "-12A": {
+          "220um_mm": 1.8,
+          "500um_mm": 25.588
         }
       },
       "trace_length_mm": {
-        "B.Cu": 1564.021,
-        "F.Cu": 1017.745
+        "B.Cu": 1653.705,
+        "F.Cu": 1034.009
       },
-      "tracks_vias_sha256": "0e33285bdc32802bc793fdd4b4b1aff94e76a89c2e98947819d1b15596c8e38b",
+      "tracks_vias_sha256": "7e450cc06401f025703c4539ae3592dd3f1a33f08b5d887852690af39cd56bca",
       "unconnected": 0
     }
   },
@@ -221,8 +246,9 @@
   "erc_violations": 0,
   "matching_stack_contacts": 72,
   "max_direct_bypass_mm": 2.2,
+  "p1_stack_normalized_sha256": "29422a0f4c465f7b1dc4fc68a4c529cdcce866cf9a149bead67256f90335a528",
   "schematic": "B-MIX A2.9",
   "schematic_footprints": 572,
-  "schematic_netlist_sha256": "29422a0f4c465f7b1dc4fc68a4c529cdcce866cf9a149bead67256f90335a528",
+  "schematic_netlist_sha256": "5c62e119c38d5c61a7eab8919a9e3eace42d8f5eab7a460672cd3bc177dd73f8",
   "schematic_pads": 1532
 }

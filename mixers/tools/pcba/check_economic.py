@@ -20,15 +20,23 @@ def check(folder):
     core = json.loads((folder / "Core/Validation.json").read_text())
     reports = json.loads((folder / "Validation.json").read_text())
     original = json.loads((BOARDS / "B-MIX/Validation.json").read_text())
-    assert core["schematic_netlist_sha256"] == original["schematic_netlist_sha256"]
     revision = folder.name.split("-")[-1]
+    stack = rows(BOARDS / "B-MIX/Stack.csv")
     if revision == "P3":
+        assert core["schematic_netlist_sha256"] == original["schematic_netlist_sha256"]
         assert core["boards"]["Face"]["board_sha256"] == original["boards"]["Face"]["board_sha256"]
     else:
         assert revision == "P4"
+        assert core["p1_stack_normalized_sha256"] == original["schematic_netlist_sha256"]
+        pins = {
+            "J709": {34: "BUS_L", 35: "GND", 36: "BUS_R"},
+            "J710": {31: "GND", 32: "+12A", 34: "-12A", 35: "GND"},
+        }
+        for row in stack:
+            row["Net"] = pins[row["Face"]].get(int(row["Pin"]), row["Net"])
         for name in ("Face", "Engine"):
             assert core["boards"][name]["audio_checks"] == reports[name]["audio_checks"]
-    assert (folder / "Core/Stack.csv").read_bytes() == (BOARDS / "B-MIX/Stack.csv").read_bytes()
+    assert rows(folder / "Core/Stack.csv") == stack
     assert core["erc_violations"] == 0 and core["matching_stack_contacts"] == 72
     catalog = {r["JLCPCB Part #"]: r for r in rows(folder / "Catalog.csv")}
     assert all("Economic" in r["PCBA type"] for r in catalog.values())
@@ -37,8 +45,8 @@ def check(folder):
     assert len(assembly) == 576 and len(hand) == 56
     used = set()
     for name, side, count, paste in [
-        ("Face", "Bottom", 136, ".gbp"),
-        ("Engine", "Top", 384, ".gtp"),
+        ("Face", "Bottom", 147 if revision == "P4" else 136, ".gbp"),
+        ("Engine", "Top", 373 if revision == "P4" else 384, ".gtp"),
     ]:
         board = folder / name / (name + ".kicad_pcb")
         parent, report = core["boards"][name], reports[name]
@@ -65,6 +73,12 @@ def check(folder):
         manual = {r["Reference"] for r in hand if r["Board"] == name}
         assert machine.isdisjoint(manual) and machine | manual == all_parts
         items = rows(bom)
+        if revision == "P4":
+            assert len(manual) == (46 if name == "Face" else 10)
+            assert max(report["Economic"]["worst_pad_fit_mm"].values()) < 0.5
+            skus = {r["Designator"]: r["JLCPCB Part #"] for r in items}
+            if name == "Engine":
+                assert skus["Q704"] == "C56372" and skus["U710"] == "C2868210"
         assert Counter(ref for r in items for ref in r["Designator"].split(",")) == Counter(machine)
         for r in items:
             sku = r["JLCPCB Part #"]
@@ -72,6 +86,15 @@ def check(folder):
             used.add(sku)
         with zipfile.ZipFile(archive) as z:
             assert z.testzip() is None and all("/" not in f for f in z.namelist())
+            if revision == "P4":
+                # The two 2.2 mm M2 cutouts are pairs of Gerber semicircles.
+                # Check both boards in the common lower-left carrier coordinates.
+                (outline,) = (f for f in z.namelist() if f.endswith(".gm1"))
+                arcs = re.findall(r"X(\d+)Y(\d+)I(-?1100000)J0D01\*", z.read(outline).decode())
+                centres = Counter((int(x) - int(i), int(y)) for x, y, i in arcs)
+                assert centres == {(37200000, 93350000): 2, (42950000, 13800000): 2}
+                (plated,) = (f for f in z.namelist() if f.endswith("-PTH.drl"))
+                assert z.read(plated).count(b"G85") == (59 if name == "Face" else 0)
             (stencil,) = (f for f in z.namelist() if f.endswith((".gbp", ".gtp")))
             assert stencil.endswith(paste)
             assert set(re.findall(r"%TO\.C,([^*]+)\*%", z.read(stencil).decode())) == machine

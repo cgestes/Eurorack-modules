@@ -5,8 +5,7 @@ import sys
 from pathlib import Path
 
 import pcbnew as p
-
-from layout import bypass
+from layout import MOUNTS, P4, POS, bypass
 
 
 def point(t):
@@ -50,6 +49,17 @@ def stitch(file):
     }
     keys = [(c, "2") for c in bypass().values() if (c, "2") in pads]
     keys.extend(sorted(k for k, a in pads.items() if k[0][0] == "U" and a.GetNetname() == "GND"))
+    if P4 and file.stem == "Face":
+        # Connect the two pours locally at filters, meter returns and wiper loads.
+        keys.extend(
+            sorted(
+                k
+                for k, a in pads.items()
+                if a.GetAttribute() == p.PAD_ATTRIB_SMD
+                and a.GetNetname() == "GND"
+                and k not in keys
+            )
+        )
     count = 0
     for key in keys:
         a = pads[key]
@@ -80,6 +90,11 @@ def stitch(file):
                 if 0.85 < d < min(dist - 0.05, 2.4):
                     candidates.append((d, u, v))
         for d, u, v in sorted(candidates):
+            if P4 and (
+                not (100.85 <= u <= 149.28 and 49.9 <= v <= 158.6)
+                or any(math.hypot(u - POS[0] - x0, v - POS[1] - y0) < 2.4 for x0, y0 in MOUNTS)
+            ):
+                continue
             loc = p.VECTOR2I(round(u * 1e6), round(v * 1e6))
             if not filled[target].Contains(loc) or not filled[side].Contains(loc):
                 continue

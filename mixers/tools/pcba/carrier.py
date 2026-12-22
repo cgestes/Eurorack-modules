@@ -12,15 +12,19 @@ SOURCE = Path(os.environ["BMIX_OUTPUT"]) if SINGLE else BASE / "boards" / "B-MIX
 OUT = BASE / "boards" / ("B-MIX-" + REV)
 X, Y = 100.2, 49.25
 W, H = 49.73, 110
-GAP, RAIL = 2.0, 14.0
+GAP, RAIL = 2.0, 5.0 if REV == "P4" else 14.0
 M = GAP + RAIL
 WIDTH = W + 2 * M
 STATIONS = {
     "Face": ((17.5, 49.5, 97.5), (25, 57, 89)),
     "Engine": ((9, 56, 79), (8.5, 65.5, 102.5)),
 }
-FIDS = [(-9, 12), (W + 9, 17), (-9, H - 12)]
-HOLES = [(-9, 5), (W + 9, 5), (W + 9, H - 5)]
+if REV == "P4":
+    STATIONS["Face"] = (STATIONS["Face"][0], (16.75, 48.75, 80.75))
+    STATIONS["Engine"] = ((9.75, 42, 88.75), (7, 49, 104.75))
+CENTRE = GAP + RAIL / 2
+FIDS = [(-CENTRE, 12), (W + CENTRE, 17), (-CENTRE, H - 12)]
+HOLES = [(-CENTRE, 5), (W + CENTRE, 5), (W + CENTRE, H - 5)]
 
 
 def pt(x, y):
@@ -30,8 +34,17 @@ def pt(x, y):
 def bites(name):
     for edge, sign, stations in zip((0, W), (-1, 1), STATIONS[name]):
         for centre in stations:
+            # Clear IDC and pot courtyards. Trim residual tabs flush before fitting.
+            offset = 0.32
+            if REV == "P4":
+                if name == "Engine" and edge == 0 and centre in (42, 88.75):
+                    offset = 0.50
+                elif name == "Face" and edge == W:
+                    offset = 0.13
+                else:
+                    offset = -0.20
             for j in range(-2, 3):
-                yield (edge + sign * 0.32, centre + j * 0.95)
+                yield (edge + sign * offset, centre + j * 0.95)
 
 
 def process_footprint(name, dest):
@@ -81,7 +94,7 @@ def outline(name):
         outer = edge + sign * M
         line((outer, 0), (outer, H))
         # Two open 2 mm slots plus two internal ones. A 4.6 mm bridge remains
-        # at each row of five NPTH perforations. All drills sit outside the finished PCB.
+        # at each row of five NPTH perforations. See bites() for drill offsets.
         for start, end in zip([0] + [v + 3.3 for v in stations], [v - 3.3 for v in stations] + [H]):
             for x in [edge, rail]:
                 line((x, start), (x, end))
@@ -93,9 +106,10 @@ def outline(name):
             ("F", "TOP", ""),
             ("B", "BOTTOM", "(justify mirror)"),
         ]:
-            label = f"B:MIX  /  {name.upper()}  {REV}    /    {face}    /    REMOVE RAIL"
+            rev = REV + (" R2" if REV == "P4" else "")
+            label = f"B:MIX  /  {name.upper()}  {rev}    /    {face}    /    REMOVE RAIL"
             pieces.append(
-                f'(gr_text "{label}" (at {pt(edge + sign * 9, H / 2)} 90)(layer "{side}.SilkS")(effects (font (size 1.05 1.05)(thickness 0.18)){mirror}))'
+                f'(gr_text "{label}" (at {pt(edge + sign * CENTRE, H / 2)} 90)(layer "{side}.SilkS")(effects (font (size 1.05 1.05)(thickness 0.18)){mirror}))'
             )
     return "\n".join(pieces)
 
@@ -113,9 +127,10 @@ def build(name):
         )
     file = dest / (name + ".kicad_pcb")
     s = (SOURCE / name / file.name).read_text()
-    core_rev = "P4" if REV == "P4" else "P1"
+    job_rev = "P4 R2" if REV == "P4" else REV
+    core_rev = job_rev if REV == "P4" else "P1"
     assert f'(rev "A2.9   {core_rev}")' in s
-    s = s.replace(f'(rev "A2.9   {core_rev}")', f'(rev "A2.9   {REV}   PCBA")')
+    s = s.replace(f'(rev "A2.9   {core_rev}")', f'(rev "A2.9   {job_rev}   PCBA")')
     assert "(aux_axis_origin" not in s
     s = s.replace("(setup\n", f"(setup\n\t\t(aux_axis_origin {pt(-M, H)})\n", 1)
     # The four straight sides are the only board lines on the unframed board.

@@ -41,6 +41,10 @@ def main():
         run(sys.executable, here / "order.py")
         for name in ("Assembly.csv", "Stack.csv", "Bypass.csv", "Validation.json"):
             shutil.copyfile(core / name, tables / name)
+        if rev == "P4":
+            from check_economic import check
+
+            check(target)
 
 
 if __name__ == "__main__":

@@ -43,9 +43,11 @@ struct Pad {
 };
 // P4 tags are read only when the exchange file requests the tighter routing policy.
 bool audio = false;
-enum Role { Ordinary, Sensitive, Output, Meter };
+enum Role { Ordinary, Sensitive, Output, Meter, Input };
 map<int, Role> roles;
-int halo[4][N * L];
+int halo[5][N * L];
+// Face has no inner plane. Discourage other signals under audio runs.
+int underAudio[N * L], underSignal[N * L];
 map<string, Pad> pads;
 map<int, vector<Pad>> nets;
 map<string, string> pairs;
@@ -95,7 +97,10 @@ void init() {
       audio = true;
       string kind;
       cin >> kind;
-      roles[stoi(r)] = kind == "sense" ? Sensitive : kind == "meter" ? Meter : Output;
+      roles[stoi(r)] = kind == "sense"   ? Sensitive
+                       : kind == "meter" ? Meter
+                       : kind == "input" ? Input
+                                         : Output;
       continue;
     }
     if (token == "feedback") {
@@ -126,6 +131,8 @@ void init() {
       for (int j = max(0, int(y - ry - 7)); j <= min(H - 1, int(y + ry + 7)); j++) {
         double d = hypot(max(0., abs(i - x) - rx + rr), max(0., abs(j - y) - ry + rr)) - rr;
         int q = j * W + i;
+        if (audio && L == 2 && !plane && z >= 0 && d < 2.5)
+          underSignal[q + (1 - z) * N]++;
         if (d < (n < 0 ? 4.65 : 4.05))
           vg[q].blocked = true;
         for (int a = 0; a < 3; a++)
@@ -146,7 +153,8 @@ void init() {
       // Start at the connector or rail source. Grow the tree in Prim order.
       auto a = find_if(list.begin(), list.end(), [](auto p) {
         return p.ref == "FB701.2" || p.ref == "FB702.2" || p.ref == "U712.3" ||
-               p.ref.substr(0, 5) == "J708." || p.ref == "J709.6";
+               p.ref.substr(0, 5) == "J708." || p.ref == "J709.6" ||
+               (audio && (p.ref == "J710.32" || p.ref == "J710.34"));
       });
       if (a != list.end())
         iter_swap(list.begin(), a);
@@ -195,6 +203,14 @@ void init() {
 }
 void stamp(const Tree &t, int d) {
   for (auto [id, w] : t.points) {
+    if (audio && L == 2 && !t.ends.front().plane) {
+      int back = xy(id) + (1 - Z(id)) * N;
+      for (int u : dilation[w][0]) {
+        underSignal[back + u] += d;
+        if (t.role == Input || t.role == Output)
+          underAudio[back + u] += d;
+      }
+    }
     if (t.role != Ordinary)
       for (int u : dilation[3][3])
         halo[t.role][id + u] += d;
@@ -282,9 +298,16 @@ bool search(Tree &t, const vector<int> &src, Pad target, bool direct) {
       if (polish && a.demand[width])
         continue;
       if (!direct) {
+        if (audio && L == 2 && !t.ends.front().plane &&
+            (underAudio[q] || ((t.role == Input || t.role == Output) && underSignal[q])))
+          cost += 10;
         if ((t.role == Output && (halo[Meter][q] || halo[Sensitive][q])) ||
             ((t.role == Sensitive || t.role == Meter) && halo[Output][q]))
-          cost += 20;
+          cost += t.role == Sensitive ? 4 : 20;
+        else if ((t.role == Input &&
+                  (halo[Output][q] || halo[Sensitive][q] || halo[Meter][q] || halo[Input][q])) ||
+                 (t.role != Ordinary && halo[Input][q]))
+          cost += t.role == Sensitive ? 3 : 12;
         else if (t.role == Output && halo[Output][q])
           cost += 4;
         else if (t.role == Ordinary && halo[Sensitive][q])

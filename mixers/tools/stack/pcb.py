@@ -10,9 +10,23 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pcbnew as p
-
 from audio import feedback, role
-from layout import ECONOMIC, P4, BASE, EDGE, NAMES, OUT, POS, RAILS, RAW, ROOT, bypass, fixed, read
+from layout import (
+    BASE,
+    ECONOMIC,
+    EDGE,
+    MOUNTS,
+    NAMES,
+    OUT,
+    P4,
+    POS,
+    RAILS,
+    RAW,
+    ROOT,
+    bypass,
+    fixed,
+    read,
+)
 
 sys.path.insert(0, str(ROOT.parent / "NLC" / "scripts"))
 import via_rules
@@ -80,7 +94,7 @@ b.SetCopperLayerCount(layers)
 b.SetFileName(str(stem) + ".kicad_pcb")
 title = p.TITLE_BLOCK()
 title.SetTitle("B:MIX   /   " + name)
-title.SetRevision("A2.9   P4" if P4 else "A2.9   P1")
+title.SetRevision("A2.9   P4 R2" if P4 else "A2.9   P1")
 b.SetTitleBlock(title)
 net = {}
 for n in nets:
@@ -140,6 +154,14 @@ for a, c in zip(pts, pts[1:] + pts[:1]):
     t.SetLayer(p.Edge_Cuts)
     t.SetWidth(50000)
     b.Add(t)
+for mx, my in MOUNTS:
+    hole = p.PCB_SHAPE(b)
+    hole.SetShape(p.SHAPE_T_CIRCLE)
+    hole.SetCenter(pos(mx, my))
+    hole.SetEnd(pos(mx + 1.1, my))
+    hole.SetLayer(p.Edge_Cuts)
+    hole.SetWidth(50000)
+    b.Add(hole)
 locked = fixed()
 blocks = []
 for r in refs:
@@ -157,6 +179,8 @@ for r in refs:
 
 def silk(t, x, y, z, h=0.82, angle=0):
     a = p.PCB_TEXT(b)
+    if P4:
+        h = max(h, 1.0)
     a.SetText(t)
     a.SetPosition(pos(x, y))
     a.SetTextSize(vector(h, h))
@@ -178,13 +202,27 @@ if i:
         ("POWER", 44, 103.6),
     ]:
         silk(label, x0, y0, 1, 0.85)
-    silk("B:MIX   /   A2.9    ENGINE", 24.5, 116.8, 1, 1.05)
+    silk("B:MIX   /   A2.9    ENGINE" + (" R2" if P4 else ""), 24.5, 116.8, 1, 1.05)
     silk("1", 8.8, 11, 0)
     silk("2", 37.4, 11, 0)
 else:
-    silk("B:MIX   /   A2.9    FACE", 23, 115.0, 1, 0.87)
+    if P4:
+        silk("B:MIX P4 R2", 22, 42, 0)
+    else:
+        silk("B:MIX   /   A2.9    FACE", 23, 115.0, 1, 0.87)
     silk("1", 9.2, 12, 1)
     silk("2", 32, 12, 1)
+if P4:
+    if i:
+        for index, vca in enumerate(("U701", "U704", "U706")):
+            silk(vca, 20.75, 26 + 32 * index, 0)
+    else:
+        for j in range(6):
+            silk("G", 30.55, 12.45 + j * 16, 0)
+            silk("R", 30.55, 14.10 + j * 16, 0)
+        for x0 in (11.66, 23.48):
+            silk("G", x0 - 1.95, 105.6, 0)
+            silk("R", x0 - 1.95, 107.2, 0)
 if phase == "geometry":
     with open(data.with_suffix(".pl"), "w") as stream:
 
@@ -246,6 +284,8 @@ def save():
         "min_hole_to_hole": 0.25,
         "min_copper_edge_clearance": 0.3,
     }
+    if P4:
+        rules["min_silk_clearance"] = 0.15
     proj = {
         "meta": {"filename": name + ".kicad_pro", "version": 1},
         "board": {"design_settings": {"rules": rules}},
@@ -296,6 +336,10 @@ if i and P4:
                 (f"C{2 * j + 2}21", 249, 384 + 320 * j),
             ]
         )
+    # Reserve both long edges of the DPAK tab for heat spreading to In1.
+    for vx in (418, 435, 453, 470):
+        for vy in (625, 695):
+            returns.append(("U712", vx, vy))
 assert all(pins[c]["2"] == "GND" for c, _, _ in returns)
 # Router exchange uses a 100 um grid. Physical obstacles retain sub-grid extents.
 if phase == "exchange":
@@ -309,6 +353,8 @@ if phase == "exchange":
                 for ic, cap, resistor in feedback():
                     print("feedback", ic, cap, file=stream)
                     print("feedback", resistor, cap, file=stream)
+        for j, (mx, my) in enumerate(MOUNTS):
+            print("pad", f"mount{j}", -1, -1, 10 * mx, 10 * my, 13, 13, 1, 0, 0, 1, file=stream)
         for r, f in fp.items():
             for j, a in enumerate(f.Pads()):
                 if a.GetAttribute() == p.PAD_ATTRIB_SMD and not (
@@ -346,10 +392,10 @@ if phase == "exchange":
             if u in refs:
                 assert pins[c]["1"] == pins[u][k]
                 print("pair", u + "." + k, c + ".1", file=stream)
-        for cap, vx, vy in returns:
+        for ordinal, (cap, vx, vy) in enumerate(returns):
             print(
                 "pad",
-                cap + ".return",
+                cap + ".return" + (str(ordinal) if cap == "U712" else ""),
                 ground_id,
                 -1,
                 vx,

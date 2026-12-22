@@ -2,7 +2,7 @@
 
 from html import escape
 
-from carrier import OUT, REV, SINGLE, H, W
+from carrier import OUT, REV, SINGLE, H, W, X, Y
 from pricing import ECONOMIC
 
 
@@ -32,6 +32,14 @@ def draw(name, parts):
         panel.append(
             f'<rect width="{W}" height="{H}" fill="white" stroke="#1d3938" stroke-width=".13"/>'
         )
+        if REV == "P4":
+            from layout import MOUNTS, POS
+
+            for x, y in MOUNTS:
+                panel.append(
+                    f'<circle cx="{mx(x + POS[0] - X):.3f}" cy="{y + POS[1] - Y:.3f}" '
+                    'r="1.1" fill="#e1e8e8" stroke="#1d3938" stroke-width=".13"/>'
+                )
         for r in parts:
             if r["side"] != side:
                 continue
@@ -106,7 +114,14 @@ def draw(name, parts):
         '<svg xmlns="http://www.w3.org/2000/svg" width="232mm" height="280mm" viewBox="0 0 116 140" font-family="Helvetica,Arial,sans-serif" fill="#192d39">',
         '<rect width="116" height="140" fill="#f3f5f4"/>',
         caption(5, 6.6, 3.2, "B:MIX   /   " + name, 700),
-        caption(111, 6.45, 1.4, f"{REV}     /     ASSEMBLY MAP", 700, 'text-anchor="end"'),
+        caption(
+            111,
+            6.45,
+            1.4,
+            ("P4 R2" if REV == "P4" else REV) + "     /     ASSEMBLY MAP",
+            700,
+            'text-anchor="end"',
+        ),
     ]
     for x, label, col in zip(
         [5, 36, 81],

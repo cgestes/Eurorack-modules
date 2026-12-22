@@ -36,6 +36,15 @@ def compare(xml):
         }
     assert len(stack) == 144
     for folder in ("B-MIX", "B-MIX-P2", "B-MIX-P3", "B-MIX-P4"):
+        if folder == "B-MIX-P4":
+            # Independent R2 wire list. Check the actual pads, including return contacts.
+            for refs, swaps in [
+                (("J709", "J711"), {34: "BUS_L", 35: "GND", 36: "BUS_R"}),
+                (("J710", "J712"), {31: "GND", 32: "+12A", 34: "-12A", 35: "GND"}),
+            ]:
+                for ref in refs:
+                    for number, net in swaps.items():
+                        stack[ref, str(number)] = net
         seen = {}
         pads = {}
         for name in ("Face", "Engine"):

@@ -10,11 +10,24 @@ import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
-import pcbnew as p
 import parity
-
+import pcbnew as p
 from audio import check_audio, route_length
-from layout import P4, BASE, EDGE, NAMES, OUT, POS, RAILS, RAW, ROOT, bypass, fixed, read
+from layout import (
+    BASE,
+    EDGE,
+    MOUNTS,
+    NAMES,
+    OUT,
+    P4,
+    POS,
+    RAILS,
+    RAW,
+    ROOT,
+    bypass,
+    fixed,
+    read,
+)
 
 sys.path.insert(0, str(ROOT.parent / "NLC" / "scripts"))
 import via_rules
@@ -54,6 +67,13 @@ def main(work):
     run("sch", "erc", "--exit-code-violations", "--format", "json", "-o", work / "erc.json", src)
     run("sch", "export", "netlist", "--format", "kicadxml", "-o", work / "mix.xml", src)
     parts, pins, groups = read(work / "mix.xml")
+    if P4:
+        # Compare with P1 after normalizing only the four local connector rows.
+        original_pins = dict(pins)
+        with (ROOT / "boards/B-MIX/Stack.csv").open() as stream:
+            for row in csv.DictReader(stream):
+                for side in NAMES:
+                    original_pins[row[side]] = {**original_pins[row[side]], row["Pin"]: row["Net"]}
     summary = {
         "schematic": "B-MIX A2.9",
         "erc_violations": 0,
@@ -87,6 +107,10 @@ def main(work):
             "Footprint",
         ]
     ]
+    if P4:
+        summary["p1_stack_normalized_sha256"] = hashlib.sha256(
+            json.dumps([parts, original_pins], sort_keys=True).encode()
+        ).hexdigest()
     stack = [["Face", "Engine", "Pin", "Net", "X mm", "Y mm"]]
     locked = fixed()
     connectors = {}
@@ -105,6 +129,11 @@ def main(work):
         x, y, X, Y = EDGE
         corners = {(x, y), (X, y), (X, Y), (x, Y)}
         edges = [g for g in b.GetDrawings() if g.GetLayer() == p.Edge_Cuts]
+        holes = [g for g in edges if g.GetShape() == p.SHAPE_T_CIRCLE]
+        assert sorted((tuple(local(g.GetCenter())), g.GetRadius()) for g in holes) == [
+            (pt, 1100000) for pt in MOUNTS
+        ]
+        edges = [g for g in edges if g.GetShape() != p.SHAPE_T_CIRCLE]
         assert len(edges) == 4
         assert (
             {tuple(local(g.GetStart())) for g in edges}

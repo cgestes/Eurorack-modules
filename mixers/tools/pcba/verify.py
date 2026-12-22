@@ -9,7 +9,22 @@ import sys
 from collections import Counter
 
 import pcbnew as p
-from carrier import REV, BASE, FIDS, HOLES, OUT, SINGLE, SOURCE, WIDTH, H, M, W, X, Y, bites
+from carrier import (
+    BASE,
+    FIDS,
+    HOLES,
+    OUT,
+    REV,
+    SINGLE,
+    SOURCE,
+    WIDTH,
+    H,
+    M,
+    W,
+    X,
+    Y,
+    bites,
+)
 from pricing import PARTS
 
 sys.path.insert(0, str(BASE.parent / "NLC" / "scripts"))
@@ -84,6 +99,45 @@ def components(b):
     }
 
 
+def separation(body, other):
+    return math.hypot(
+        max(0, body[0] - other[2], other[0] - body[2]),
+        max(0, body[1] - other[3], other[1] - body[3]),
+    )
+
+
+def assembly_gaps(name, parts, centres):
+    """Conservative bounds include pads and Fab artwork. Measure the whole bridge."""
+    from carrier import STATIONS
+
+    checks = {}
+    for i, (x, y) in enumerate(centres, 1):
+        gap = min(separation((x, y, x, y), obstacle) for r in parts for obstacle in r["obstacles"])
+        assert gap >= 2.25, ("M2 hardware", name, i, gap)
+        checks[f"mount_{i}_centre_to_part_mm"] = round(gap, 4)
+    if name == "Engine":
+        chips = [r for r in parts if r["auto"]]
+        tabs = [
+            (x, y - 2.3, x, y + 2.3)
+            for x, stations in zip((0, W), STATIONS[name])
+            for y in stations
+        ]
+        gap = min(separation(tab, r["box"]) for tab in tabs for r in chips)
+        assert gap >= 2.5, ("breakaway tab", gap)
+        checks["bridge_to_reflow_mm"] = round(gap, 4)
+        for r in parts:
+            if r["value"] == "SSI2164":
+                gap = min(
+                    separation(a[3:], b[3:])
+                    for a in r["pads"]
+                    for chip in chips
+                    for b in chip["pads"]
+                )
+                assert gap >= 1.0, ("hand solder", r["ref"], gap)
+                checks[r["ref"] + "_to_reflow_pad_mm"] = round(gap, 4)
+    return checks
+
+
 def clearance(parts):
     # JLCPCB spacing table, chip to chip and chip to IC. For larger packages
     # without a row, apply a 0.5 mm screening value. Include lands and bodies.
@@ -91,12 +145,7 @@ def clearance(parts):
     for a, b in itertools.combinations(parts, 2):
         if not (a["smd"] and b["smd"]) or a["side"] != b["side"]:
             continue
-        body = a["box"]
-        other = b["box"]
-        gap = math.hypot(
-            max(0, body[0] - other[2], other[0] - body[2]),
-            max(0, body[1] - other[3], other[1] - body[3]),
-        )
+        gap = separation(a["box"], b["box"])
 
         def group(n):
             fp = n["foot"]
@@ -151,6 +200,14 @@ def verify(name, pos, drc):
     assert evidence["vias_in_smd_pads"] == 0 and evidence["tightest_hole_to_smd_pad_mm"] >= 0.15
     assert xy(b.GetDesignSettings().GetAuxOrigin()) == (-M, H)
     edges = [g for g in b.GetDrawings() if g.GetLayer() == p.Edge_Cuts]
+    if REV == "P4":
+        from layout import MOUNTS, POS
+
+        mount_holes = [g for g in edges if g.GetShape() == p.SHAPE_T_CIRCLE]
+        assert sorted((xy(g.GetCenter()), g.GetRadius()) for g in mount_holes) == [
+            ((round(x + POS[0] - X, 5), round(y + POS[1] - Y, 5)), 1100000) for x, y in MOUNTS
+        ]
+        edges = [g for g in edges if g.GetShape() != p.SHAPE_T_CIRCLE]
     assert len(edges) == 36
     points = Counter(xy(q) for g in edges for q in (g.GetStart(), g.GetEnd()))
     assert set(points.values()) == {2}, points
@@ -234,9 +291,13 @@ def verify(name, pos, drc):
                     if a.IsOnLayer(p.B_Paste if f.IsFlipped() else p.F_Paste)
                 ],
                 "box": box,
+                "obstacles": [a[3:] for a in pads] + ([bounds(fab)] if fab else []),
             }
         )
-    assert len(index) == ((136 if SINGLE else 152) if name == "Face" else 384)
+    if REV == "P4":
+        assert len(index) == (147 if name == "Face" else 373)
+    else:
+        assert len(index) == ((136 if SINGLE else 152) if name == "Face" else 384)
     if SINGLE:
         assert {r["side"] for r in parts if r["auto"]} == (
             {"Bottom"} if name == "Face" else {"Top"}
@@ -273,6 +334,9 @@ def verify(name, pos, drc):
     if REV == "P4":
         from audio import check_audio
 
+        report["assembly_gaps"] = assembly_gaps(
+            name, parts, [xy(g.GetCenter()) for g in mount_holes]
+        )
         report["audio_checks"] = check_audio(file)
         assert report["audio_checks"] == core["audio_checks"]
     return parts, report

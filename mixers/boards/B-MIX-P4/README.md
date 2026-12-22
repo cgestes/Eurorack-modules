@@ -1,66 +1,78 @@
-# B:MIX A2.9 / P4 · Economic assembly
+# B:MIX A2.9 / P4 R2 · Economic assembly
 
-P4 reroutes both boards for the same 10 HP [panel](../B-MIX/B-MIX-P1.svg), [stack pinout](Core/Stack.csv) and A2.9 circuit. It keeps **520 factory placements, 19 manual SMT parts and 37 through-hole parts** per mixer. This is a prototype layout. Channel separation, overload recovery, noise and thermal performance still need measurements on hardware.
+**Pair Face R2 only with Engine R2.** Seven [stack contacts](Core/Stack.csv) changed from P4 at `438395d`. An earlier Face would connect the headphone wipers to ±12 V. Check the R2 marking on both boards before applying power. The [10 HP panel](../B-MIX/B-MIX-P1.svg), 572 A2.9 circuit parts and 1,532 circuit pin assignments are unchanged.
+
+## Before ordering
+
+**Get fabrication approval for the 59 plated slots on Face.** The inherited jack lands have 30 slots of 1.95 × 1.00 mm and 15 of 1.85 × 1.00 mm. Fourteen pot slots are 1.80 × 1.10 mm. These fall below [JLCPCB’s recommended 2:1 ratio](https://jlcpcb.com/help/article/instructions-for-ordering). The plated drill file contains all 59 G85 slots. If the supplier declines, pause for footprint approval and check actual leads before changing A2.9.
+
+Recheck [Q704, SI2304DDS-T1-GE3](https://jlcpcb.com/partdetail/C56372) and [U710, LM2903BIDGKR](https://jlcpcb.com/partdetail/C2868210) first. The review on 22 December 2026 reported 73 and 210 pieces respectively. The [parts list](../../tools/pcba/parts.csv) specifies one exact SKU each. No substitutes are approved or stock reserved. [Catalog.csv](Catalog.csv) records assembly eligibility. Confirm stock, stackup, tooling and panel handling in the live quote.
 
 ## Factory files
 
-Use two separate jobs. Upload the Gerber ZIP in each row with the matching BOM and placement file. The editable KiCad projects include ordinary paste layers on the hand-fitted parts. Use the filtered stencils in the ZIPs.
+Use two separate [single-sided Economic](https://jlcpcb.com/capabilities/pcb-assembly-capabilities) jobs. Upload each Gerber ZIP with the BOM and CPL on the same row. The filtered stencils in the ZIPs omit the 16 LEDs and three VCAs fitted by hand. The editable KiCad projects retain their regular paste layers.
 
-| Job | Gerbers and drills | Factory side | Placements | BOM | CPL | Assembly drawing |
-|---|---|---|---:|---|---|---|
-| Two-layer Face | [Face-P4-Gerbers.zip](Orders/Face/Face-P4-Gerbers.zip) | Bottom | 136 | [BOM](Orders/Face/Economic/BOM.csv) | [CPL](Orders/Face/Economic/CPL.csv) | [Face](Face/Face-assembly.svg) |
-| Four-layer Engine | [Engine-P4-Gerbers.zip](Orders/Engine/Engine-P4-Gerbers.zip) | Top | 384 | [BOM](Orders/Engine/Economic/BOM.csv) | [CPL](Orders/Engine/Economic/CPL.csv) | [Engine](Engine/Engine-assembly.svg) |
+| Board | Gerbers and drills | Factory placements | Factory data | Hand parts | Assembly map |
+|---|---|---:|---|---:|---|
+| Face, two layers | [Face-P4-Gerbers.zip](Orders/Face/Face-P4-Gerbers.zip) | 147 bottom | [BOM](Orders/Face/Economic/BOM.csv) · [CPL](Orders/Face/Economic/CPL.csv) | 46 | [Face](Face/Face-assembly.svg) |
+| Engine, four layers | [Engine-P4-Gerbers.zip](Orders/Engine/Engine-P4-Gerbers.zip) | 373 top | [BOM](Orders/Engine/Economic/BOM.csv) · [CPL](Orders/Engine/Economic/CPL.csv) | 10 | [Engine](Engine/Engine-assembly.svg) |
 
-Both carriers measure 81.73 × 110 mm with rails and 49.73 × 110 mm after removal. The intended order uses one design per carrier, 1.6 mm green FR4 and single-sided Economic assembly. The [catalog snapshot](Catalog.csv) and [fee estimate](Cost.csv) use the P3 parts list. Reconfirm stock, pricing, stackup and carrier acceptance with the supplier. No order has been placed.
+Both carriers are 63.73 × 110 mm, one design per carrier, 1.6 mm green FR4. Two 5 mm rails and two 2 mm gaps replace the previous 14 mm rails and 2 mm gaps. The finished boards are 49.73 × 110 mm.
 
-![Fully fitted P4 boards viewed from the two assembly sides and the rear](Preview.png)
+The [service estimate](Cost.csv) uses [JLCPCB’s fee schedule](https://jlcpcb.com/help/article/pcb-assembly-price). One additional extended feeder adds $3.07 per batch. Assembly for two mixers moves from $124.87 to $127.94 and five from $131.07 to $134.14. These figures exclude PCBs, components, mechanical hardware, shipping and taxes. Double-sided Standard would add setup and stencil cost while leaving the three SSI2164s to fit by hand.
 
-Check the supplier preview against both assembly drawings. The CPL origin is the lower-left carrier corner in top view. Inspect bottom-layer mirroring, rotation offsets, IC pin 1, diode orientation, regulator tab and polarized capacitors. C712 positive goes to +12A and C715 positive to ground. Verify that neither the 16 LEDs nor the three SSI2164s appear in the factory placement or stencil.
+![P4 R2 KiCad model views of the trimmed boards](Preview.png)
 
-## What changed from P3
+**Check the [placement preview](https://jlcpcb.com/help/article/how-to-check-and-confirm-parts-placement-before-assembly) before releasing assembly.** CPL positions use the lower-left carrier origin in top view. Angles use the fitted side. The [template data](../../tools/pcba/jlc-pads.json) from `75894f0` match pad numbers for directional parts. Relative to raw KiCad angles, the export corrects 13 Face and 26 Engine parts. U709 moved to Face, accounting for the difference from the original 12 and 27. Confirm bottom mirroring, pin 1, diodes, Q704 lead alignment (largest pad fit residual at 0.397 mm) and U712 tab orientation. The U712 template uses body alignment with a 2.05 mm shift from the KiCad origin. Check C712 positive at +12A and C715 positive at ground.
 
-![Three P4 copper close-ups around U301, U704 and U709](Routing.png)
+## Copper changes from P4
 
-| KiCad track measurement | P3 | P4 |
+![Actual routing at U501, U704 and J703](Routing.png)
+
+| Measured quantity | P4 at `438395d` | P4 R2 |
 |---|---:|---:|
-| Face length / vias | 2,577.57 mm / 129 | 2,581.77 mm / 134 |
-| Engine length / vias | 6,370.42 mm / 540 | 6,058.21 mm / 480 |
-| U301 pin 2 net | 15.01 mm / 3 vias | 5.28 mm / 0 vias |
-| U101 pin 13 net | 24.68 mm / 3 vias | 13.29 mm / 0 vias |
-| All 24 channel inverting nets | 337.3 mm / 12 vias | 221.62 mm / 0 vias |
-| All 12 SSI2164 input nets | 76.4 mm / 0 vias | 36.99 mm / 0 vias |
-| All 12 compensation resistor-to-capacitor nets | 247.23 mm / 21 vias | 15.60 mm / 0 vias |
-| Longest compensation trace | 37.82 mm | 1.30 mm |
+| Face track length / vias | 2,581.77 mm / 134 | 2,687.71 mm / 168 |
+| Engine track length / vias | 6,058.21 mm / 480 | 5,856.47 mm / 480 |
+| Face ground vias | 19 | 59 |
+| Headphone wipers L / R | 56.69 / 48.56 mm | 17.73 / 15.40 mm |
+| Headphone outputs PH_L / PH_R | 63.37 / 61.63 mm | 2.65 / 8.52 mm |
+| Pot inputs HPT_L / HPT_R | 65.54 / 36.32 mm | 6.44 / 10.01 mm |
+| Longest SSI2164 input | 3.17 mm | 3.57 mm |
+| Nearest factory pad to SSI2164 pad | 0.59 mm | 1.03 mm |
+| Longest checked bypass or VCA ground return | 1.38 mm rounded up | 0.87 mm rounded up |
 
-**Channel separation.** R302, R303 and C303 now sit together at U301.2. The former 4 mm run alongside POST2R is gone. The nearest edges of these two nets on the same copper layer are now 2.33 mm apart, including pads and vias. All 24 channel feedback networks stay on F.Cu. The longest local links from the capacitor to the IC or resistor measure 1.92 mm on the output side and 3.43 mm on the inverting side, rounded up. Both main summing nodes remain on F.Cu with zero vias. In1.Cu has one connected ground region.
+**Headphones.** U709, C707, C708, C734, C735 and R745–R750 moved to Face B.Cu. R751 belongs to the overload circuit. HPT_L/R are the pot feeds after the 56 kΩ resistors. PH_L/R drive J703 after the 22 Ω resistors. All six paths stay on Face. J709/J711 pins 34–36 carry BUS_L, ground and BUS_R. J710/J712 pins 31–35 carry ground, +12A, ground, −12A and ground. U709 has two 1.80 mm bypass links. Its supply branches start at the filtered rails.
 
-**VCAs.** The three mirrored channel pairs keep each 20 kΩ input resistor, 220 Ω stability resistor and 1.2 nF capacitor at its SSI2164. No VCA input net exceeds 3.17 mm. The ground check samples the actual filled copper between each pad and a ground via, including all 12 stability capacitors, all 36 bypass capacitors and the three SSI2164 ground pins. The longest of those straight returns is 1.38 mm, rounded up. C519 now has a direct 0.80 mm return.
+**VCAs and separation.** All 12 compensation links are 1.30 mm. The 12 VCA inputs, 24 channel inverting nodes and two main summing nodes remain on Engine F.Cu without vias. The latter two groups reach 15.76 and 18.97 mm. Gaining 0.44 mm of solder clearance raised the VCA input length check from 3.5 to 3.6 mm. U501.9 and C502.2 no longer run alongside each other. At edge gaps up to 0.45 mm, the longest parallel segment on CV6L/R is 0.20 mm. C705.1 against POST2R, RF6L/R, UPMR against UP_REF and D706-A against PEAK5 have zero parallel overlap by this test. [Measurements](Core/Validation.json) cover straight tracks on the same layer. Channel separation and mute leakage require bench tests.
 
-**Power.** The router starts the headphone supply branches at the filtered rails and the Face feeder at the regulator. Each IC receives its local bypass on the component side, within 2.20 mm. The checker removes every 0.22 mm supply segment on a temporary in-memory copy. All bypass feed points, other loads and stack feeds must remain connected to their sources through 0.50 mm tracks. Only the local IC ends and the regulator output bypass capacitor may depend on the narrow segments. The short C735 to U709.4 link now supplies only the headphone driver.
+**Returns and heat.** Engine In1.Cu has one ground region. Face retains two layers. Its longest ground pad to nearest ground hole centre is 3.74 mm. Opposite-layer ground still has gaps. A geometric check of filled copper including ground pads and tracks finds gaps under about 25% of RF6L and 20% of OUT_R, down from 41% and 24%. The output returns share Face ground. Measure headphone bleed into quiet inputs.
 
-**Face.** The former 9.5 mm OUT_L / OK_L and 7.1 mm OUT_R / D705 runs have been removed. The check finds zero parallel overlap between the four output meter drives and the audio outputs at edge gaps up to 0.45 mm. This screen compares straight segments on the same layer. It does not model total capacitive coupling or predict measured isolation.
+All 36 [bypasses](Core/Bypass.csv) use the IC side, within 2.20 mm. After removing the 0.22 mm supply stubs in memory, the 0.50 mm feeds still reach all shared loads. U712 has eight 0.50/0.25 mm thermal vias with centres 0.60 mm outside the tab. The check verifies continuous copper to the tab and inner plane. At 12 V in, the [typical current model](../../kicad/Checks/operating_points.py) gives roughly 28 mA load and 6 mA regulator current, about 0.27 W idle. Eight extra 2 mA LED loads would bring that estimate to 0.38 W. Check actual dissipation with all meters active in the case.
 
-## Assembly and prototype checks
+## Assembly sequence
 
-Use the [hand-fit list](Hand-fit.csv) and [placement table](Core/Assembly.csv). Support each board while separating the rails. Fit the SMT parts before the tall controls and headers.
-
-- **Engine** · Fit the three SSI2164s at U701, U704 and U706 with pin 1 at the upper right in front view. The nearest neighbouring pad is 0.59 mm away, down from 0.83 mm on P3. Use a fine tip and inspect for bridges before installing the stack connectors.
-- **Face** · Fit the eight green and eight red 0402 LEDs. Each green LED is above its red partner. Pad 1 is the left cathode. Check polarity and light transmission before fitting controls.
-- **Stack** · Match J709 to J711 and J710 to J712. Dry-fit C712/C715 opposite RV501/RV601 leads and U712 opposite RV401, including solder height. Check the T18 pots, DW9 toggles, jacks and cables against the panel. The marked −12 V end of J708 faces up.
-- **Bench** · Check rails and idle current with a current-limited supply. Drive channel 2 right, terminate channel 3, open it at unity and compare POST2R with U301 pin 1 and POST3L at 1, 10 and 20 kHz. Repeat with clipping. Sweep VCA gain and inspect current-to-voltage amplifier outputs for ringing and oscillation. Check meter transitions with the other channel silent. Use headphone dummy loads to check rail modulation and temperature before listening.
+1. **Remove rails before through-hole work.** Support the board and cut the tabs without bending the ceramics. The minimum Engine distance from a full 4.6 mm bridge to a reflow part envelope is 2.51 mm. Some components remain close to the ordinary board edge. Seven perforation rows are 0.20 mm inside the edge. Three on the right of Face sit 0.13 mm outside to clear pots. The two left Engine rows at panel y = 51.25 and 98 mm sit 0.50 mm outside to clear J705/J707. Dress all remnants flush and check the 49.73 mm finished width.
+2. **Fit the [manual parts](Hand-fit.csv).** On Engine, solder the three SSI2164s first under magnification, pin 1 upper right in front view. Inspect before adding the seven headers. IDC joints can be as close as 0.57 mm to a small part. Trim stack tails for rear cable clearance. Check J708 with the −12 V end up. On Face, solder J709 and J710 before the 16 LEDs. J710 is 0.57 mm from the nearest LED pad. Green goes above red, with pad 1, the cathode, on the left. Test polarity before adding the controls.
+3. **Support the pair.** Use two [Samtec SSQ-136-01-G-S sockets](https://www.digikey.com/en/products/detail/samtec-inc/SSQ-136-01-G-S/1110583) on Face and two [TSW-136-07-G-S headers](https://www.digikey.com/en/products/detail/samtec-inc/TSW-136-07-G-S/1101291) on Engine. Their 8.51 and 2.54 mm insulators give a nominal 11.05 mm gap. Match J709 to J711 and J710 to J712. Fit insulating M2 hardware in the two 2.2 mm cutouts at panel coordinates (30.40, 25.90) and (36.15, 105.45) mm. Use round heads and standoffs no more than 4 mm in diameter. Allow for the actual mated gap with 11 mm spacers and shims as needed. The tightest centre-to-part envelope is 2.398 mm. Dry-fit without preload. Hardware is additional to the 56 soldered parts.
+4. **Dry-fit the panel.** Allow for solder tails opposite U712 and the two 5.4 mm electrolytics C712 and C715. The latter leave nominally 5.65 mm to the other PCB. Check Thonk Alpha vertical T18 B100k singles and dual A10k, DW9 ON-OFF-(ON), PJ301M12 mono jacks and PJ366ST stereo jack against the actual panel before completing solder joints. J703 is at x = 28.05 mm. The output LED pairs are centred at y = 106.40 mm.
+5. **Bench test.** Check resistance to ground before using a current-limited supply. Load headphones with dummy resistors. Measure U712 temperature, rail modulation and LED pickup. Sweep gain and check VCA stability. Drive channel 2 right, terminate channel 3 at unity and compare POST2R with U301 pin 1 and POST3L at 1, 10 and 20 kHz. Repeat with clipping, and check channel 5 separation with a closed mute.
 
 ## Verification and rebuild
 
-[Core measurements](Core/Validation.json) · [Carrier checks and order hashes](Validation.json) · [Bypass measurements](Core/Bypass.csv) · [Routing checks](../../tools/stack/audio.py) · [Face PCB](Face/Face.kicad_pcb) · [Engine PCB](Engine/Engine.kicad_pcb)
+[Core checks](Core/Validation.json) · [Carrier and order checks](Validation.json) · [Routing tests](../../tools/stack/audio.py) · [Face PCB](Face/Face.kicad_pcb) · [Engine PCB](Engine/Engine.kicad_pcb)
 
-KiCad 10.0.5 passed ERC and DRC with zone refill, all track errors and split-board schematic parity on both cores and carriers. The independent A2.9 comparison matched 572 components and 1,532 circuit pins, plus 144 stack pins in the local mating order. There are zero opens and zero vias in SMT pads. Minimum hole-edge gaps measure 0.295 mm on Face and 0.280 mm on Engine. Carrier checks cover the board hashes, track and via identity, spacing, tooling, 1,293 machine pad positions, paste apertures, BOM/CPL agreement and ZIP integrity.
+KiCad 10.0.5 passed ERC and zone-refilled DRC with all track errors and schematic parity on both bare boards and both carriers. Zero violations, opens, parity issues or vias in SMT pads. Minimum hole-edge to SMD land gaps are 0.2849 mm on Face and 0.2800 mm on Engine. Both 36-pin rows agree at every position. An independent comparison with the A2.9 XML from `f6d910d` matched all 572 circuit parts and 1,532 pins, plus 144 connector pins in the local R2 order. The order checks cover board hashes, track and via identity, spacing, tooling, mount cutouts, plated slots, 1,293 machine pad positions, 1,296 stencil apertures, BOM/CPL agreement and ZIP integrity.
 
-Run the following from `mixers/`. The first command checks the saved packages without modifying them. The rebuild uses KiCad 10 Python and a C++17 compiler and replaces the P4 board and order files. The two preview images and catalog are snapshots.
+The silkscreen setting is 0.15 mm with text at least 1 mm high. The J705–J707 pin-1 triangles approach J711 round lands. Exact segment-to-circle spacing including the ink stroke is about 0.137 mm at six lands. Their rectangular bounds overlap but the ink clears copper. Check the supplier’s mask and legend preview. No IDC footprint was edited.
+
+Run from `mixers/`. The parity command builds temporary per-board schematics from the shared parent, then runs native KiCad checks without modifying the saved boards.
 
 ```sh
-python3 tools/pcba/check_economic.py
 export PATH="/Applications/KiCad/KiCad.app/Contents/MacOS:$PATH"
 kp=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
-"$kp" tools/pcba/economic.py --revision P4
 python3 tools/pcba/check_economic.py
+BMIX_ECONOMIC=P4 "$kp" tools/stack/parity.py \
+    boards/B-MIX-P4/Face/Face.kicad_pcb boards/B-MIX-P4/Engine/Engine.kicad_pcb
 ```
+
+To rebuild, run `"$kp" tools/pcba/economic.py --revision P4` with a C++17 compiler available. This replaces the P4 board files, assembly maps, reports and order files. The two PNG views and catalog are snapshots. Hardware fit, supplier acceptance and audio performance remain unverified.

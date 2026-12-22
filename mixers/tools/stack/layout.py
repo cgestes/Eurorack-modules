@@ -58,6 +58,11 @@ SHARED = {
     "C706",
 }
 SHARED.update(f"R{n}" for n in (*range(732, 737), *range(740, 745)))
+if P4:
+    SHARED.update({"U709", "C707", "C708", "C734", "C735", *(f"R{n}" for n in range(745, 751))})
+
+# Panel coordinates. Insulated M2 hardware, 4 mm maximum outside diameter.
+MOUNTS = ((30.4, 25.9), (36.15, 105.45)) if P4 else ()
 
 
 def side(r):
@@ -85,6 +90,10 @@ def read(xml):
         b.extend(["GND", f"Net-(U{i}02A-+)", "GND", f"Net-(U{i}02B-+)", "GND"])
     a.extend(["OUT_L", "OUT_R", "GND", "/Headphones/PH_L", "/Headphones/PH_R", "GND"])
     b.extend(["HPT_L", "Net-(RV701A-W)", "GND", "Net-(RV701B-W)", "HPT_R", "GND"])
+    if P4:
+        # R2 carries the low-impedance stereo bus and two dedicated rail feeds.
+        a[-3:] = ["BUS_L", "GND", "BUS_R"]
+        b[-6:] = ["GND", "+12A", "GND", "-12A", "GND", "GND"]
     # Interleave +5 and the output LED drive around the bottom of the stack.
     for j, n in {
         1: "GND",
@@ -192,6 +201,35 @@ def fixed():
         if P4:
             for channel in range(1, 7):
                 audio_channel(pos, channel)
+            pos.update(
+                # Headphone path on Face, directly between the two output jacks.
+                U709=(23.2, 110.60, 90, 1),
+                C734=(25.1, 105.85, 90, 1),
+                C735=(21.3, 115.35, -90, 1),
+                R747=(24.8, 115.55, 0, 1),
+                R750=(21.3, 105.55, 0, 1),
+                R746=(31.2, 113, 90, 1),
+                R749=(31.2, 110, 90, 1),
+                C707=(23.5, 117.95, 0, 1),
+                C708=(40.6, 106.45, 0, 1),
+                R745=(31.2, 116.5, 90, 1),
+                R748=(31.2, 106.0, -90, 1),
+                # Clear insulated fasteners and keep ceramics out of rail tabs.
+                C212=(27.8, 23.3, 0, 1),
+                C218=(29.7, 22.7, 180, 0),
+                R233=(32.4, 29.1, 90, 0),
+                R638=(39.3, 106.8, -90, 0),
+                R773=(1.82, 103.4, 180, 0),
+                R771=(1.8, 45.9, 90, 0),
+                C413=(1.83, 56.6, 90, 0),
+                C415=(48.4, 63.5, -90, 0),
+                C416=(48.2, 53.0, 180, 0),
+                R429=(48.1, 51.3, -90, 0),
+                R435=(48.5, 65.7, 270, 0),
+                C615=(46.5, 117.7, 0, 0),
+                C616=(43.6, 113.2, -90, 0),
+                R629=(48.9, 108.3, -90, 0),
+            )
     return pos
 
 
@@ -270,28 +308,33 @@ def audio_channel(pos, channel):
         yy = centre + (y - 26 if upper else 26 - y)
         pos[ref] = (x, round(yy, 3), (angle if upper else -angle) % 360, 0)
 
-    put("U01", 19.25, 16.05, 180 if upper else 0)
-    put("C19" if upper else "C20", 24, 16.65 if upper else 16.75, -90)
-    put("C20" if upper else "C19", 14.45, 15.55, 90)
-    put("C21", 24.2, 14.55 if upper else 14.5, 90)
+    put("U01", 19.25, 15.70, 180 if upper else 0)
+    put("C19" if upper else "C20", 24, 16.32 if upper else 16.43, -90)
+    put("C20" if upper else "C19", 14.45, 15.24, 90)
+    put("C21", 24.4 if upper else 24.2, 14.35 if upper else 14.5, 90)
     # Feedback components flank the two ends of the OPA1679 pad array.
     for left, x, angle in [(True, 16.9, 0), (False, 21.6, 180)]:
         right_signal = upper == left
-        put("C08" if right_signal else "C05", x, 12.65, angle)
+        put("C08" if right_signal else "C05", x, 12.30, angle)
         # R608 clears the output amplifier network below the last pair.
         rx = 22.35 if channel == 6 and not left else x
-        put("R08" if right_signal else "R06", rx, 11.50, angle)
-        put("C10" if right_signal else "C03", x, 19.43, angle)
-        put("R12" if right_signal else "R02", x, 20.54, angle)
-    put("R09", 14.45 if upper else 24, 13.25 if upper else 12.25, -90)
-    put("R03", 24 if upper else 14.45, 18.65 if upper else 17.9, 90)
+        put("R08" if right_signal else "R06", rx, 11.16, angle)
+        put(
+            "C10" if right_signal else "C03",
+            x if right_signal else (17.04 if left else 21.46),
+            19.08,
+            angle,
+        )
+        put("R12" if right_signal else "R02", x, 20.13, angle)
+    put("R09", 14.45 if upper else 24, 12.93 if upper else 12.09, -90)
+    put("R03", 24 if upper else 14.45, 18.27 if upper else 17.78, 90)
     # Keep both the 20k input feed and 220R/1.2nF stability network at each VCA.
-    put("R10" if upper else "R04", 19.22, 21.64, 180)
-    put("R11" if upper else "R05", 17.12, 21.64, 180)
-    put("C09" if upper else "C04", 14.8, 21.64, 180)
-    put("R04" if upper else "R10", 24.05, 20.47, 180)
-    put("R05" if upper else "R11", 24.05, 21.64, 0)
-    put("C04" if upper else "C09", 26.4, 21.64, 0)
+    put("R10" if upper else "R04", 19.22, 21.20, 180)
+    put("R11" if upper else "R05", 17.12, 21.20, 180)
+    put("C09" if upper else "C04", 14.8, 21.20, 180)
+    put("R04" if upper else "R10", 24.05, 20.13, 180)
+    put("R05" if upper else "R11", 24.05, 21.20, 0)
+    put("C04" if upper else "C09", 26.4, 21.20, 0)
 
 
 def bypass():

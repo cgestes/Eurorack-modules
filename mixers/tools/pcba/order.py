@@ -2,6 +2,7 @@
 
 import csv
 import json
+import math
 import re
 import subprocess
 import sys
@@ -30,6 +31,53 @@ def write(file, headers, rows):
         writer.writerows(rows)
 
 
+def supplier_positions(parts):
+    """Fit the numbered JLC lands in a right-handed view of the populated side."""
+    # Templates from mixer-claude-routing 75894f0, tools/board/jlc-pads.json.
+    templates = json.loads(Path(__file__).with_name("jlc-pads.json").read_text())
+    rows, changes, errors = [], [], {}
+    for r in parts:
+        ref = r["ref"]
+        sku = PARTS[r["value"]]["JLCPCB Part #"]
+        sign = -1 if r["side"] == "Bottom" else 1
+        pads = {n: (sign * (M + x), H - y) for n, x, y, *_ in r["pads"] if n}
+        assert len(pads) == r["joints"], ref
+        if sku in templates:
+            lands = templates[sku]["pads"]
+            assert pads.keys() == lands.keys(), (ref, sku)
+            trials = []
+            for angle, turn in enumerate((1, 1j, -1, -1j)):
+                offsets = [complex(*pads[n]) - turn * complex(*lands[n]) for n in lands]
+                centre = sum(offsets) / len(offsets)
+                worst = max(abs(offset - centre) for offset in offsets)
+                trials.append((worst, angle * 90, centre.real, centre.imag))
+            error, angle, x, y = min(trials)
+            assert error < 0.5, (ref, sku, error)
+            errors[sku] = max(errors.get(sku, 0), round(error, 4))
+            if angle != r["rot"]:
+                changes.append(ref)
+        else:
+            assert pads.keys() == {"1", "2"} and ref.startswith(("R", "C", "FB")), ref
+            assert not r["foot"].startswith("CP_"), ref
+            (a, b), (c, d) = pads["1"], pads["2"]
+            angle = round(math.degrees(math.atan2(d - b, c - a))) % 180
+            x, y = (a + c) / 2, (b + d) / 2
+        rows.append([ref, f"{sign * x:.5f}", f"{y:.5f}", r["side"], angle])
+    return rows, {"angle_corrections": changes, "worst_pad_fit_mm": errors}
+
+
+def hand_note(r):
+    ref = r["ref"]
+    if ref in ("J709", "J710", "J711", "J712"):
+        part = "SSQ-136-01-G-S" if ref in ("J709", "J710") else "TSW-136-07-G-S"
+        return f"Samtec {part} / 11.05 mm nominal mated gap / P4 R2 pair only"
+    if r["value"] == "SSI2164":
+        return "Fit first on Engine under magnification"
+    if r["value"] in ("RED", "GREEN"):
+        return "Fit after J709 and J710 and before panel hardware"
+    return ""
+
+
 def placement(folder, parts):
     folder.mkdir(exist_ok=True, parents=True)
     by_sku = defaultdict(list)
@@ -48,10 +96,18 @@ def placement(folder, parts):
             for value, refs in sorted(by_sku.items())
         ],
     )
+    audit = {}
+    if REV == "P4":
+        positions, audit = supplier_positions(parts)
+    else:
+        positions = [
+            [r["ref"], f"{r['x']:.5f}", f"{r['y']:.5f}", r["side"], f"{r['rot']:.0f}"]
+            for r in parts
+        ]
     write(
         folder / "CPL.csv",
         ["Designator", "Mid X", "Mid Y", "Layer", "Rotation"],
-        [[r["ref"], f"{r['x']:.5f}", f"{r['y']:.5f}", r["side"], f"{r['rot']:.0f}"] for r in parts],
+        positions,
     )
     bom = list(csv.DictReader((folder / "BOM.csv").read_text().splitlines()))
     cpl = list(csv.DictReader((folder / "CPL.csv").read_text().splitlines()))
@@ -60,6 +116,7 @@ def placement(folder, parts):
     assert len(refs) == len(parts)
     assert len({r["JLCPCB Part #"] for r in bom}) == len(bom)
     return {
+        **audit,
         "placements": len(parts),
         "unique_parts": len(bom),
         "joints": sum(r["joints"] for r in parts),
@@ -268,6 +325,7 @@ def main():
                         r["y"],
                         r["rot"],
                         PARTS.get(r["value"], {}).get("JLCPCB Part #", ""),
+                        *([hand_note(r)] if REV == "P4" else []),
                     ]
                 )
             assert sha(file) == checks["board_sha256"]
@@ -296,6 +354,7 @@ def main():
             "Mid Y mm",
             "Rotation",
             "JLCPCB Part #",
+            *(["Assembly note"] if REV == "P4" else []),
         ],
         manual,
     )
