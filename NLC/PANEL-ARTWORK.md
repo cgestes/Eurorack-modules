@@ -4,16 +4,18 @@ The panels extend the mechanical drawings and flowing signal patterns of `bambam
 
 | Module | Drawing |
 | --- | --- |
-| Hypster | Interlocked orbital ribbons |
-| Triple Sloth | Three slowly wandering contour fields |
+| Hypster | A bearded face: knitted beanie, round glasses and a beard woven from orbital ribbons |
+| Triple Sloth | A sleepy sloth whose three hanging arms are the wandering contour fields |
 | Bongo Fury | Three struck resonator chambers |
 | Let's Splosh | Liquid mixing vessels and ripples |
-| Choral Generator | Three coupled resonant chambers |
+| Choral Generator | Nine singers in three resonant stalls, over the robes of the front row |
 | Razors | Twin serrated blades |
 | Valmorification | Folded rise and fall contours |
 | Beat Freqs | Four mechanical escapements |
 | Bindubba | A woven sequence field and two gate rollers |
 | Divide & Conquer | A branching clock-splitting machine |
+
+Hypster, Triple Sloth and Choral Generator are line creatures: the controls become the anatomy, drawn in the same gold line work as the rest of the family. Shapes in front stop the lines behind them, which gives the woven beard and the overlapping hair. The only filled shapes are the sloth's nose, the moustache and one singer's pupils. Their taglines use one horizontal scale for the whole line, so each letter keeps its own width; the other panels keep the fixed-width tagline.
 
 White legends, control scales, output frames, NLC credit and the MODUL.ARCORE wordmark remain functional landmarks. Decorations leave quiet areas around lettering and hardware. Line centre paths are clipped before they are thickened, preserving round ends beside controls. Output outlines open in one straight gap around a whole label, ornament stays outside those outlines, and specks smaller than 0.25 mm² are dropped. Minimum-feature cleanup is followed by a hard aperture-clearance boundary and native panel DRC. This avoids treating a passing feature-width check as proof of hole clearance or readable glyphs.
 

@@ -9,15 +9,15 @@ from klayout import db
 from shapely import LineString, Point, Polygon, box
 from shapely.affinity import scale
 from shapely.ops import unary_union
-from artwork import region, U, lettering
+from artwork import region, U, lettering, font
 from geometry import offset, repair, clean
 
 TITLES = {
-    'hypster': ('HYPSTER', 'ORBITS OUT OF ORDER'),
-    'triple-sloth': ('TRIPLE SLOTH', 'TAKE THE LONG WAY'),
+    'hypster': ('HYPSTER', 'LIKED CHAOS BEFORE IT WAS COOL'),
+    'triple-sloth': ('TRIPLE SLOTH', 'DOES NOTHING. THREE TIMES.'),
     'bongo-fury': ('BONGO FURY', 'HIT / RING / REPEAT'),
     'lets-splosh': ("LET’S SPLOSH", 'MIX IT UP'),
-    'choral-generator': ('CHORAL GENERATOR', 'THREE VOICES / ONE MACHINE'),
+    'choral-generator': ('CHORAL GENERATOR', 'NINE SINGERS, NO REHEARSAL'),
     'razors': ('RAZORS', 'CUT THE SIGNAL'),
     'valmorification': ('VALMORIFICATION', ''),
     'beat-freqs': ('BEAT FREQS', 'CLOCKWORK COLLISIONS'),
@@ -26,11 +26,11 @@ TITLES = {
 }
 
 MOTIFS = {
-    'hypster': 'Interlocked orbital ribbons',
-    'triple-sloth': 'Three wandering contour fields',
+    'hypster': 'A bearded face woven from orbital ribbons',
+    'triple-sloth': 'A sleepy sloth with three contour-line arms',
     'bongo-fury': 'Three struck resonator chambers',
     'lets-splosh': 'Liquid mixing vessels and ripples',
-    'choral-generator': 'Three coupled resonant chambers',
+    'choral-generator': 'Nine singers in three resonant stalls',
     'razors': 'Twin serrated blades',
     'valmorification': 'Folded rise and fall contours',
     'beat-freqs': 'Four mechanical escapements',
@@ -38,11 +38,81 @@ MOTIFS = {
     'divide-and-conquer': 'A branching clock-splitting machine',
 }
 
+# Line creatures: their longer taglines keep each letter's own width.
+CREATURES = ('hypster', 'triple-sloth', 'choral-generator')
+
+
+def steps(a, b, n):
+    return [a+(b-a)*i/(n-1) for i in range(n)]
+
+
+def smooth(points, close=False, k=14):
+    """Catmull-Rom curve through the points."""
+    n=len(points)
+    def at(i):
+        if close:return points[i%n]
+        if i<0:return tuple(2*a-b for a,b in zip(points[0],points[1]))
+        if i>=n:return tuple(2*a-b for a,b in zip(points[-1],points[-2]))
+        return points[i]
+    out=[]
+    for i in range(n if close else n-1):
+        q=[at(i+j) for j in (-1,0,1,2)]
+        for j in range(k):
+            u=j/k
+            out.append(tuple(.5*(2*b+(c-a)*u+(2*a-5*b+4*c-e)*u*u+(3*b-a-3*c+e)*u**3)
+                             for a,b,c,e in zip(*q)))
+    return out+[tuple(points[0] if close else points[-1])]
+
+
+def mirror(points, cx):
+    return [(2*cx-x,y) for x,y in points]
+
+
+def arc_points(x, y, rx, ry, start, end, n=40):
+    return [(x+rx*math.cos(math.radians(a)),y+ry*math.sin(math.radians(a)))
+            for a in steps(start,end,n+1)]
+
+
+def ribbon(points, n, width):
+    """n nested lines along a path. width is a function of 0..1 along it."""
+    normals=[]
+    for i in range(len(points)):
+        (ax,ay),(bx,by)=points[max(0,i-1)],points[min(len(points)-1,i+1)]
+        size=math.hypot(bx-ax,by-ay) or 1
+        normals.append((-(by-ay)/size,(bx-ax)/size))
+    widths=[width(i/(len(points)-1)) for i in range(len(points))]
+    return [[(x+nx*w*(k/(n-1)-.5),y+ny*w*(k/(n-1)-.5))
+             for (x,y),(nx,ny),w in zip(points,normals,widths)] for k in range(n)]
+
+
+def band(lines):
+    """The area between the outer lines of a ribbon."""
+    return Polygon(lines[0]+lines[-1][::-1]).buffer(0)
+
 
 class Drawing:
     def __init__(self):
         self.shapes = {'gold': [], 'white': [], 'relief': []}
+        self.solids = []
         self.strokes = []
+
+    def solid(self, shape):
+        """A filled gold shape, clipped to the free field like the lines."""
+        self.solids.append(shape)
+
+    def cover(self, shape, gap=.42):
+        """Put a shape in front: lines drawn so far stop short of it."""
+        front=shape.buffer(gap)
+        cut=[(g.difference(front),w,ink) for g,w,ink in self.strokes]
+        self.strokes=[s for s in cut if not s[0].is_empty]
+
+    def inside(self, shape, lines, width=.24):
+        for points in lines:
+            part=LineString(points).intersection(shape)
+            if not part.is_empty:self.strokes.append((part,width,'gold'))
+
+    def edge(self, shape, width=.36):
+        self.strokes.append((shape.exterior,width,'gold'))
 
     def add(self, shape, ink='gold'):
         if not shape.is_empty:
@@ -106,40 +176,131 @@ class Drawing:
             parts=keep_parts(line.intersection(caches[width]), min_len)
             if parts:
                 self.add(unary_union(parts).buffer(width/2,quad_segs=8),ink)
+        for shape in self.solids:self.add(shape.intersection(clip))
         return {key:region(unary_union(shapes)) if shapes else db.Region()
                 for key,shapes in self.shapes.items()}
 
 
 def hypster(p, d):
-    w=d['width']
-    # One continuous knot, with nested lines instead of unrelated decorations.
-    for i in range(7):
-        phase=i*.05
-        pts=[]
-        for j in range(361):
-            t=2*math.pi*j/360
-            x=w/2+(w*.41-i*.60)*math.sin(2*t+phase)
-            y=62+(45-i*1.1)*math.sin(3*t-.25)+2*math.sin(7*t+phase)
-            pts.append((x,y))
-        p.line(pts,.24,'white' if i in (0,6,12) else 'gold' if i%3 else 'relief')
-    for x in (2.1,w-2.1):
-        p.line([(x,18),(x,114)],.3)
-        for y in (19.5,83.5):p.screw(x,y,.65)
+    """A face round the controls: beanie, glasses, moustache and a woven beard."""
+    w=d['width'];c=w/2
+    # The beard interlaces the orbital ribbons: each crossing goes over or under.
+    def half(y):return 28.6 if y<79 else 28.6*max(0,1-((y-79)/38.4)**2)
+    ribbons=[]
+    for i in range(9):
+        path=[(c+max(.2,half(y)-1.8)*math.sin((y-58)/60*math.pi*1.1+2*math.pi*i/9),y)
+              for y in steps(58,117.2,150)]
+        ribbons.append(ribbon(path,6,lambda t:3*min(1,.35+half(58+59.2*t)/12)))
+    jaw=[(4.3,59.6),(4.7,65),(7.6,70.2),(15,69.6),(21.5,72)]
+    jaw=smooth(jaw+[(c,73.4)]+mirror(jaw,c)[::-1])
+    side=[(c-half(y)-.05,y) for y in steps(59.6,117.4,120)]
+    beard=Polygon(jaw+mirror(side,c)+side[::-1]).buffer(0).buffer(-.5)
+    bands=[band(r) for r in ribbons];under=[[] for _ in ribbons]
+    for i in range(len(bands)):
+        for j in range(i+1,len(bands)):
+            crossing=bands[i].intersection(bands[j])
+            for part in getattr(crossing,'geoms',[crossing]):
+                if part.area<=.2:continue
+                swap=(int((part.centroid.y+3)//9)+i+j)%2
+                over,below=(i,j) if swap else (j,i)
+                under[below].append(bands[over].intersection(part.buffer(2.2)).buffer(.45))
+    for lines,hidden in zip(ribbons,under):
+        p.inside(beard.difference(unary_union(hidden)),lines,.25)
+    for line in (jaw,side,mirror(side,c)):p.line(line,.36)
+    for s in (-1,1):p.line([(c+s*28.65,59.6),(c+s*26,59.6)],.36)
+    # Knitted beanie with a ribbed cuff that leaves room for the labels.
+    dome=Polygon([(c+u*28.2,32.2-17*(1-abs(u)**4.2)**(1/4.2)) for u in steps(-1,1,90)])
+    for k in range(13):
+        y=13.7+k*1.55
+        p.inside(dome.buffer(-.55),[[(c+i*1.5,y+(1.5 if i%2 else 0)) for i in range(-20,21)]],.26)
+    p.edge(dome,.4)
+    cuff=box(2.6,33.2,w-2.6,34.4).buffer(1.2);p.cover(cuff,.3);p.edge(cuff,.4)
+    for k in range(37):
+        x=3.3+k*1.5
+        if x<w-2.5 and min(abs(x-10.3)-4.9,abs(x-c)-3.4,abs(x-50.3)-4.9)>0:
+            p.line([(x,32.5),(x,35.1)],.3)
+    # Glasses and nose
+    for dy in (0,.9):p.line(arc_points(c,43.4+dy,13,4.6,200,340),.36)
+    for x in (10.3,50.3):
+        p.cover(Point(x,44).buffer(9.35),.3)
+        p.ellipse(x,44,9.25,width=.44);p.ellipse(x,44,8.5)
+    p.arc(c,44,8.4,8.2,35,145,.32)
+    # Ears, with the frame screws as earrings
+    for s in (-1,1):
+        p.arc(c+s*27.4,53.6,1.7,2.3,-100 if s>0 else 280,100 if s>0 else 80,.34)
+        p.screw(c+s*27.3,57.3,.85)
+    # Moustache: solid tips, combed with grooves that stop before they crowd.
+    def thick(t):
+        rise=math.sin(math.pi/2*min(1,max(0,t-.06)/.32))**1.5
+        return .55+4.1*rise*(1 if t<.38 else max(0,1-(t-.38)/.42)**.9)
+    path=smooth([(29.7,51.75),(26.7,51.8),(23,53.9),(19.4,56.1),(16.4,56.3),
+                 (14.8,54.9),(15.3,53.4),(16.7,53.6)])
+    lines=ribbon(path,61,thick);last=len(path)-1
+    hair=band(lines).difference(box(25.7,52.7,35,57)).buffer(-.22).buffer(.22)
+    for k,reach in ((1,2),(2,1),(3,3),(4,1),(5,2)):
+        groove=[q for i,q in enumerate(lines[k*10])
+                if i>len(path)*.12 and thick(i/last)*reach/6>.56]
+        if len(groove)>2:hair=hair.difference(LineString(groove).buffer(.14))
+    for shape in (hair,scale(hair,-1,1,origin=(c,0))):
+        p.cover(shape,.45);p.solid(shape)
 
 
 def sloth(p, d):
-    w=d['width']
-    for channel,cx in enumerate((7.3,w/2,w-7.3)):
-        for band in range(7):
-            pts=[]
-            for j in range(221):
-                y=16+j*101/220
-                x=cx+3.0*math.sin(y/(10+channel*3)+channel*1.6)+.45*math.sin(y/3)
-                x+=(band-3)*.65
-                pts.append((x,y))
-            p.line(pts,.24,'white' if band in (0,6) else 'gold')
-    for y in (34.7,71.5,88,103.7):
-        p.arc(w/2,y,16,2.7,15,165,.3)
+    """A sleepy face over three hanging arms, one per wandering contour field."""
+    w=d['width'];c=w/2;outs=(8,20.15,32.3)
+    for x in outs:
+        for k in range(14):
+            off=(k/13-.5)*10.6;end=104.9+(1.1 if k%2 else 0)-abs(k-6.5)*.35
+            pts=[(x+off*(1-.12*max(0,(y-96)/10))+.7*math.sin(y/7.5+.4)
+                  +.32*math.sin(y/2.6+k*.9),y) for y in steps(47.3,end,140)]
+            outer=k in (0,13)
+            p.line([q for q in pts if q[1]<101.8] if outer else pts,.36 if outer else .24)
+    # The middle hand hangs free; the outer two hold their jacks.
+    for dx in (-3.35,0,3.35):
+        x=c+dx+.05
+        claw=(smooth([(x-1.05,105.6),(x-1.2,110),(x-.65,114.4),(x+.45,117.2)])
+              +smooth([(x+.45,117.2),(x+1.15,112.5),(x+1,105.6)])[1:])
+        p.cover(Polygon(claw).buffer(0),.3);p.line(claw,.36)
+        p.line(smooth([(x-.08,107),(x-.1,110.8),(x+.25,113.8)]),.26)
+    for x in (outs[0],outs[2]):
+        for s in (-1,1):
+            k=.955 if (x-c)*s>0 else .93
+            p.line(smooth([(x+s*5.6,103),(x+s*6.85*k,107.4),(x+s*6.8*k,112.6),(x+s*5.45,117.1)]),.36)
+            p.line(smooth([(x+s*5.55,106.2),(x+s*5.75,110),(x+s*5.45,117.1)]),.26)
+    p.cover(Polygon(smooth([(c,13),(w+2,13),(w+2,36),(36.4,47.2),(27,47.6),(c,48.2),
+                            (13.3,47.6),(3.9,47.2),(-2,36),(-2,13)],close=True)),.4)
+    for s in (-1,1):
+        x=c+s*10
+        # Fringe parted in the middle, following the brows
+        side=box(c+.3,0,w,30) if s>0 else box(0,0,c-.3,30)
+        for k in range(9):
+            r=10.6+k*.66;first=18+k*2+(5 if k%2 else 0)
+            p.inside(side,[[(x-s*r*math.cos(math.radians(a)),
+                             25-r*math.sin(math.radians(a))*(.985-.012*k))
+                            for a in steps(first,178,80)]])
+        # Drooping eye stripes
+        cheek=box(x+2.7,0,60,60) if s>0 else box(-9,0,x-2.7,60)
+        for k in range(6):
+            p.inside(cheek,[smooth([(x+s*(6-k*1.5),32.6+k*.35),(x+s*(7.4-k*.9),35+k*.55),
+                                    (x+s*(8.7-k*.66),39+k*.55),(x+s*(8.75-k*.7),44.2)])])
+        # Heavy lids
+        p.cover(Point(x,25).buffer(8.6),.35);p.arc(x,25,8.6,8.6,0,180)
+        for r in (8.6,9.2,9.8):p.arc(x,25,r,r,180,360,.36 if r==8.6 else .26)
+        for q in (-1,1):p.line([(x+q*7.95,25),(x+q*(9.7 if q==s else 9.75),25)],.5)
+    # Muzzle, smile, nose and chin
+    muzzle=[smooth([(c-1.5-k*.62,28.6-k*.75),(c-3.9-k*.62,30.9),
+                    (c-4.35-k*.75,33.2+k*.1),(c-3.3-k*.7,35.3+k*.2)]) for k in range(3)]
+    p.cover(Polygon(muzzle[-1]+mirror(muzzle[-1],c)[::-1]).buffer(0),.4)
+    for line in muzzle:p.line(line,.24);p.line(mirror(line,c),.24)
+    smile=arc_points(c,34.9,7,4,14,166)
+    p.cover(Polygon(smile+[(c-5.4,35),(c+5.4,35)]).buffer(0),.42)
+    nose=Polygon(smooth([(c,29.8),(c+3.2,30.3),(c+3.1,32.2),(c,34.4),(c-3.1,32.2),
+                         (c-3.2,30.3)],close=True))
+    shine=Polygon(smooth([(c-2.2,30.9),(c-.6,30.6),(c-.8,31.3),(c-2.1,31.6)],close=True))
+    p.cover(nose,.4);p.solid(nose.difference(shine))
+    p.line([(c,34.4),(c,38.9)],.36);p.line(smile,.4)
+    for k in range(3):
+        p.line(arc_points(c,40.5+k*.1,6.6+k*.55,4.6+k*.72,28-k*3,152+k*3),.36 if k==2 else .24)
 
 
 def bongo(p, d):
@@ -179,21 +340,80 @@ def splosh(p, d):
         p.screw(3.2,y+7,.65)
 
 
+def singer(p, x, y, hair, awake=False):
+    """One face round a pot, which is its open mouth."""
+    def curve(a, ry):
+        cx,sy=math.cos(a),math.sin(a)
+        return (x+math.copysign(9*abs(cx)**.625,cx),y+math.copysign(ry*abs(sy)**.625,sy))
+    face=Polygon([curve(a,8.95 if math.sin(a)<0 else 8.5) for a in steps(0,2*math.pi,121)])
+    if hair=='bob':
+        shape=box(x-9.7,y-9.7,x+9.7,y+6.8).buffer(.9);p.cover(shape,.35);p.edge(shape,.34)
+        for s in (-1,1):p.line([(x+s*9.8,y-3),(x+s*9.8,y+7)],.26)
+    elif hair=='long':
+        for s in (-1,1):
+            p.cover(Polygon(smooth([(x+s*3.6,y-9.2),(x+s*8.6,y-8.6),(x+s*10.6,y-3),
+                                    (x+s*10.8,y+9.4)])+[(x+s*8.4,y+9.4),(x,y)]),.3)
+            for k in range(2):
+                p.line(smooth([(x+s*(6.3+k*.3),y-9+k*.62),(x+s*(9.2-k*.45),y-7.2+k*.4),
+                               (x+s*(10.7-k*.6),y-2.5),(x+s*(10.8-k*.62),y+9.2-k*.5)]),.26 if k else .34)
+    elif hair=='bun':
+        for s in (-1,1):
+            p.cover(Point(x+s*8.5,y-8.1).buffer(2.3),.3)
+            for r in (2.3,1.6,.9):p.ellipse(x+s*8.5,y-8.1,r)
+    elif hair=='curl':
+        for a in range(166,375,16):
+            cx,cy=x+9.3*math.cos(math.radians(a)),y-.4+9.2*math.sin(math.radians(a))
+            p.cover(Point(cx,cy).buffer(1.5),.1);p.ellipse(cx,cy,1.45,width=.28)
+    elif hair=='spike':
+        pts=[]
+        for i in range(29):
+            a=math.radians(172+7*i);rx,ry=(11.3,11) if i%2 else (9.4,9.4)
+            pts.append((x+rx*math.cos(a),y-.3+ry*math.sin(a)))
+        p.cover(Polygon(pts),.3);p.line(pts,.3)
+    elif hair=='tuft':
+        for s in (-1,1):
+            for k in range(3):
+                p.line(smooth([(x+s*9.4,y-2.6+k*2.1),(x+s*10.6,y-3+k*2.1),(x+s*10.7,y-4.2+k*2.1)]),.32)
+    elif hair=='headphones':
+        for s in (-1,1):
+            left=x+min(s*9,s*10.9);p.cover(box(left,y-3.4,left+1.9,y+3.4),.3)
+            p.rect(left,y-3.4,1.9,6.8,.34,radius=.8);p.line([(x+s*9.95,y-2.1),(x+s*9.95,y+2.1)])
+            p.line(smooth([(x+s*9.9,y-3.6),(x+s*9.6,y-6.4),(x+s*7.4,y-8.9),(x+s*3.6,y-9.9)]),.4)
+    p.cover(face,.32);p.edge(face)
+    for s in (-1,1):
+        if awake:
+            ex,ey=x+s*6.95,y-6.95
+            p.cover(Point(ex,ey).buffer(1.35),.3);p.ellipse(ex,ey,1.35,width=.34)
+            p.solid(Point(ex-s*.25,ey+.2).buffer(.5))
+        else:p.arc(x+s*6,y-5.95,1.12,1.05,195,345,.46)
+        p.ellipse(x+s*7.7,y+4.1,.55,width=.24)
+
+
 def choral(p, d):
-    w=d['width']
-    for row,y in enumerate((24,44,64)):
+    """Three chambers as choir stalls, over the robes of the front row."""
+    w=d['width'];columns=(13,35,57)
+    stalls=(('long','tuft','headphones'),('bun','spike','bob'),('curl','bun','spike'))
+    for row,(y,hair) in enumerate(zip((24,44,64),stalls)):
         p.rect(3.8,y-7.8,w-7.6,16.3,.4,radius=2.2)
-        p.rect(4.9,y-6.7,w-9.8,14.1,.24,radius=1.5)
-        for x in (13,35,57):
-            p.ellipse(x,y,9.3,8.0,.3)
-            for dx in (-9.8,-8.6,8.6,9.8):p.line([(x+dx,y-4),(x+dx,y+4)],.24)
-        for x in (5.7,w-5.7):p.screw(x,y+6.0,.65)
-    # A fluted return manifold and the three wave bands below the chambers.
-    for i in range(10):
-        p.wave(4,w-4,73.4+i*.55,1.1,4.4,i*.08,.23,'white' if i in (0,5) else 'gold')
-    for x in (13,35,57):
-        for off in (-7.2,-6.2,6.2,7.2):
-            p.line([(x+off,83),(x+off,116)],.24)
+        inner=box(6.4,y-5.2,w-6.4,y+5.9).buffer(1.5,quad_segs=12)
+        p.inside(box(24,0,w,130),[inner.exterior.coords])
+        p.screw(w-5.7,y+6,.65)
+        for x,style in zip(columns,hair):
+            singer(p,x,y,style,awake=row==1 and style=='spike')
+    # The wave band now runs from the last robe into OUT ALL.
+    for i in range(10):p.wave(64,w-4,73.3+i*.57,.95,1.25,i*.05,.23)
+    # Robes: shoulders that fall as the paired column lines, and a collar.
+    for x in columns:
+        folds=[]
+        for k in range(5):
+            q=10.3-k*.8
+            folds.append([(x-q,117)]+smooth([(x-q,86),(x-q+.1,80.5+k*.35),(x-q+1.5,76.6+k*.6),
+                                              (x-6.2+k*.35,74.7+k*.72),(x-3.4,74+k*.8)]))
+        p.cover(Polygon(folds[0]+mirror(folds[0],x)[::-1]),.4)
+        for k,line in enumerate(folds):
+            for side in (line,mirror(line,x)):p.line(side,.24 if k else .34)
+        for k in range(3):
+            p.line([(x-3+k*.9,73.4),(x,79.2-k*1.35),(x+3-k*.9,73.4)],.24 if k else .34)
     p.rect(71.5,81,15.2,36.3,.35,radius=2)
 
 
@@ -333,6 +553,25 @@ def tagline(text, x, y, max_width):
     for word,width in zip(words,widths):
         result+=lettering(word,left+width/2,y,2.3,width,face='small',gap=.25)
         left+=width+1.2
+    return result
+
+
+def natural_tagline(text, x, y, max_width):
+    """A tagline with one horizontal scale, so every letter keeps its own width."""
+    size,gap,space=2.3,.25,1.3
+    face=font('small');glyphs=face.getBestCmap();em=face['head'].unitsPerEm
+    words=text.split();inks=[]
+    for word in words:
+        shapes=[face['glyf'][glyphs[ord(c)]] for c in word]
+        inks.append(sum(s.xMax-s.xMin for s in shapes)/em*size)
+    fixed=sum((len(w)-1)*gap for w in words)+space*(len(words)-1)
+    stretch=min(1.04,(max_width-fixed)/sum(inks))
+    if stretch<.8:raise ValueError('Tagline does not fit: '+text)
+    widths=[ink*stretch+(len(w)-1)*gap for ink,w in zip(inks,words)]
+    result=db.Region();left=x-(sum(widths)+space*(len(words)-1))/2
+    for word,width in zip(words,widths):
+        result+=lettering(word,left+width/2,y,size,width,face='small',gap=gap)
+        left+=width+space
     return result
 
 

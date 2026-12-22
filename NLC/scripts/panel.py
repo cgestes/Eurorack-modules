@@ -10,7 +10,7 @@ from klayout import db
 from shapely import Point,LineString,box
 from shapely.ops import unary_union
 import cairosvg
-from panel_illustrations import embellish,jack_outline,label_boxes,TITLES,MOTIFS,tagline
+from panel_illustrations import embellish,jack_outline,label_boxes,TITLES,MOTIFS,CREATURES,tagline,natural_tagline
 
 def holes(d):
     # Fixed threaded rails use x = 7.5 + n * 5.08 mm, not the 4 HP centre.
@@ -32,7 +32,8 @@ def artwork(d):
                          min(w-4 if d['hp']==4 else w-10,len(d['name'])*2.65))
         subtitle=TITLES[d['slug']][1]
         if subtitle:
-            gold+=tagline(subtitle,w/2,10.2 if d['slug']=='bindubba' else 12.5,w-4)
+            draw=natural_tagline if d['slug'] in CREATURES else tagline
+            gold+=draw(subtitle,w/2,10.2 if d['slug']=='bindubba' else 12.5,w-4)
     for c in d['controls']:
         x,y,k,label=c['x'],c['y'],c['kind'],c['label']
         if k=='pot':
