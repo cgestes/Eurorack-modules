@@ -1,0 +1,282 @@
+{
+  "Engine": {
+    "Economic": {
+      "joints": 597,
+      "placements": 251,
+      "unique_parts": 24
+    },
+    "Standard": {
+      "joints": 959,
+      "placements": 384,
+      "unique_parts": 34
+    },
+    "board_sha256": "28368b2d4f16ec08a8b47e91c15d92243a4526dbe8688e6e7fda66390dd57b6f",
+    "breakaway_holes": 30,
+    "carrier_mm": [
+      81.72999999999999,
+      110
+    ],
+    "clearances": {
+      "1206-1206": {
+        "gap_mm": 0.7,
+        "pair": [
+          "C202",
+          "C207"
+        ],
+        "target_mm": 0.35
+      },
+      "1206-chip": {
+        "gap_mm": 0.65,
+        "pair": [
+          "R728",
+          "R745"
+        ],
+        "target_mm": 0.25
+      },
+      "1206-large": {
+        "gap_mm": 1.1,
+        "pair": [
+          "C715",
+          "C716"
+        ],
+        "target_mm": 0.5
+      },
+      "1206-so": {
+        "gap_mm": 0.625,
+        "pair": [
+          "C708",
+          "U711"
+        ],
+        "target_mm": 0.4
+      },
+      "1206-sot": {
+        "gap_mm": 0.6,
+        "pair": [
+          "C708",
+          "D703"
+        ],
+        "target_mm": 0.2
+      },
+      "chip-chip": {
+        "gap_mm": 0.55,
+        "pair": [
+          "C733",
+          "R715"
+        ],
+        "target_mm": 0.18
+      },
+      "chip-large": {
+        "gap_mm": 0.575,
+        "pair": [
+          "C712",
+          "R404"
+        ],
+        "target_mm": 0.5
+      },
+      "chip-so": {
+        "gap_mm": 0.575,
+        "pair": [
+          "R409",
+          "U401"
+        ],
+        "target_mm": 0.4
+      },
+      "chip-sot": {
+        "gap_mm": 0.625,
+        "pair": [
+          "C608",
+          "D601"
+        ],
+        "target_mm": 0.2
+      },
+      "large-large": {
+        "gap_mm": 1.35,
+        "pair": [
+          "C715",
+          "U712"
+        ],
+        "target_mm": 0.5
+      },
+      "large-so": {
+        "gap_mm": 2.625,
+        "pair": [
+          "U602",
+          "U712"
+        ],
+        "target_mm": 0.5
+      },
+      "large-sot": {
+        "gap_mm": 9.15,
+        "pair": [
+          "C712",
+          "D301"
+        ],
+        "target_mm": 0.5
+      },
+      "so-so": {
+        "gap_mm": 1.95,
+        "pair": [
+          "U302",
+          "U402"
+        ],
+        "target_mm": 0.5
+      },
+      "so-sot": {
+        "gap_mm": 0.575,
+        "pair": [
+          "D601",
+          "U601"
+        ],
+        "target_mm": 0.4
+      },
+      "sot-sot": {
+        "gap_mm": 4.75,
+        "pair": [
+          "Q703",
+          "Q704"
+        ],
+        "target_mm": 0.4
+      }
+    },
+    "confirmed_smt_pad_flashes": 959,
+    "drc_violations": 0,
+    "fiducials_per_side": 3,
+    "finished_mm": [
+      49.73,
+      110
+    ],
+    "kicad": "10.0.5",
+    "manual": 10,
+    "order_files_sha256": {
+      "Economic/BOM.csv": "ecaad0b83ef42cb00bc76e7cd2602e7eab6198a3e40e3effd9a1b46f6f48f964",
+      "Economic/CPL.csv": "cc4bafd7cc27f8cf8cb22289206362ef2c549924988d4207f2b12c368af81e8a",
+      "Engine-P2-Gerbers.zip": "fcf868ed39c1b0e6c488ef65041fff464755926efc57756241723afd5235794d",
+      "Standard/BOM.csv": "442df9fa8ba767927c269a6f020fc1d8f6f2daefec56e111abf29ec4620a24d3",
+      "Standard/CPL.csv": "64d19466a6a16d202b434d6a30add3e8b2c00cd8e0c529bf94b659ebfecd3f6f"
+    },
+    "p1_footprints_and_copper_match": true,
+    "parent_sha256": "61b92e7087f25d31cf5beaff931f5bdd15982b69ca6f703b5ed08d4652f37a54",
+    "placements": {
+      "Bottom": 133,
+      "Top": 251
+    },
+    "tooling_holes": 3,
+    "tracks_vias_sha256": "3ecb819fc7df46c61c4d3ee4e069cd2af44c192c4ebc1b94b5e4c3daa521a8f9",
+    "unconnected": 0,
+    "via_check": {
+      "comparison_tolerance_mm": 0,
+      "minimum_required_hole_to_pad_mm": 0.15,
+      "offenders": [],
+      "pad_polygon_error_mode": "ERROR_OUTSIDE",
+      "pad_polygon_max_error_mm": 0.001,
+      "smd_pads": 1013,
+      "tightest_hole_to_smd_pad_mm": 0.295,
+      "vias": 416,
+      "vias_in_smd_pads": 0
+    }
+  },
+  "Face": {
+    "Economic": {
+      "joints": 334,
+      "placements": 136,
+      "unique_parts": 15
+    },
+    "Standard": {
+      "joints": 366,
+      "placements": 152,
+      "unique_parts": 17
+    },
+    "board_sha256": "bb637a80555af77332189b3d25e6721f19a7cb117084bfe0e1d106b5d18b9b1a",
+    "breakaway_holes": 30,
+    "carrier_mm": [
+      81.72999999999999,
+      110
+    ],
+    "clearances": {
+      "chip-chip": {
+        "gap_mm": 0.44,
+        "pair": [
+          "D704",
+          "D706"
+        ],
+        "target_mm": 0.18
+      },
+      "chip-so": {
+        "gap_mm": 0.6,
+        "pair": [
+          "R743",
+          "U707"
+        ],
+        "target_mm": 0.4
+      },
+      "chip-sot": {
+        "gap_mm": 0.625,
+        "pair": [
+          "D104",
+          "R125"
+        ],
+        "target_mm": 0.2
+      },
+      "so-so": {
+        "gap_mm": 11.25,
+        "pair": [
+          "U702",
+          "U703"
+        ],
+        "target_mm": 0.5
+      },
+      "so-sot": {
+        "gap_mm": 2.285,
+        "pair": [
+          "Q301",
+          "U702"
+        ],
+        "target_mm": 0.4
+      },
+      "sot-sot": {
+        "gap_mm": 0.925,
+        "pair": [
+          "D104",
+          "D204"
+        ],
+        "target_mm": 0.4
+      }
+    },
+    "confirmed_smt_pad_flashes": 366,
+    "drc_violations": 0,
+    "fiducials_per_side": 3,
+    "finished_mm": [
+      49.73,
+      110
+    ],
+    "kicad": "10.0.5",
+    "manual": 30,
+    "order_files_sha256": {
+      "Economic/BOM.csv": "1dd13951bf6ca5704b119af4fdb2750c035d689b350cef9cc3555cc8f20ad4c5",
+      "Economic/CPL.csv": "4503e7861ea063907bd0f79d4f6a8b088066f6d2495b7e01270b413051879e17",
+      "Face-P2-Gerbers.zip": "6f18629456d5cfd1994206925da724759a1c69ad855b9f53c3e0e3c25a62ec48",
+      "Standard/BOM.csv": "4509f89041382790aad05effd4bbe2946604b21ede38c93a34c188da858c183b",
+      "Standard/CPL.csv": "346502f0523ab6e56dcc7f164a6c88e3871eda6cc8cf123bcb4eba32e5996c20"
+    },
+    "p1_footprints_and_copper_match": true,
+    "parent_sha256": "99a064b3a3f714d3e6ce83b907d3d87daf42bc799953d286f1388c9f7b5f1970",
+    "placements": {
+      "Bottom": 136,
+      "Top": 16
+    },
+    "tooling_holes": 3,
+    "tracks_vias_sha256": "5423decdf7113f7ec00af34c5183a4f96e698a77d5a338cab8311a3d3b578d97",
+    "unconnected": 0,
+    "via_check": {
+      "comparison_tolerance_mm": 0,
+      "minimum_required_hole_to_pad_mm": 0.15,
+      "offenders": [],
+      "pad_polygon_error_mode": "ERROR_OUTSIDE",
+      "pad_polygon_max_error_mm": 0.001,
+      "smd_pads": 372,
+      "tightest_hole_to_smd_pad_mm": 0.29,
+      "vias": 133,
+      "vias_in_smd_pads": 0
+    }
+  }
+}

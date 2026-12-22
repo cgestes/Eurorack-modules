@@ -1,0 +1,249 @@
+"""Audit P2 against the validated two-board P1 stack before plotting anything."""
+
+import csv
+import hashlib
+import itertools
+import json
+import math
+import sys
+from collections import Counter
+
+import pcbnew as p
+
+from carrier import BASE, FIDS, HOLES, OUT, P1, WIDTH, H, M, W, X, Y, bites
+from pricing import PARTS
+
+sys.path.insert(0, str(BASE.parent / "NLC" / "scripts"))
+import via_rules
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def at(a):
+    return a.x, a.y
+
+
+def xy(v):
+    return (round(v.x / 1e6 - X, 5), round(v.y / 1e6 - Y, 5))
+
+
+def bbox(a):
+    box = a.GetBoundingBox()
+    return (*xy(box.GetOrigin()), *xy(box.GetEnd()))
+
+
+def bounds(boxes):
+    l, t, r, d = zip(*boxes)
+    return min(l), min(t), max(r), max(d)
+
+
+def copper(b):
+    tracks = []
+    for t in b.GetTracks():
+        n = t.GetNetname()
+        if isinstance(t, p.PCB_VIA):
+            tracks.append((n, "via", at(t.GetPosition()), t.GetDrillValue(), t.GetWidth(p.F_Cu)))
+        else:
+            tracks.append(
+                (n, "trace", t.GetLayer(), at(t.GetStart()), at(t.GetEnd()), t.GetWidth())
+            )
+    return hashlib.sha256(json.dumps(sorted(tracks)).encode()).hexdigest()
+
+
+def components(b):
+    return {
+        f.GetReference(): (
+            f.GetValue(),
+            str(f.GetFPID().GetLibItemName()),
+            at(f.GetPosition()),
+            f.IsFlipped(),
+            f.GetOrientationDegrees(),
+            sorted(
+                (
+                    a.GetNumber(),
+                    a.GetNetname(),
+                    at(a.GetPosition()),
+                    at(a.GetSize()),
+                    at(a.GetDrillSize()),
+                    a.GetShape(),
+                    str(a.GetLayerSet().FmtHex()),
+                )
+                for a in f.Pads()
+            ),
+        )
+        for f in b.GetFootprints()
+        if f.GetReference() != "MH1"
+    }
+
+
+def clearance(parts):
+    # JLCPCB spacing table, chip to chip and chip to IC. For larger packages
+    # without a row, apply a 0.5 mm screening value. Include lands and bodies.
+    results = {}
+    for a, b in itertools.combinations(parts, 2):
+        if not (a["smd"] and b["smd"]) or a["side"] != b["side"]:
+            continue
+        body = a["box"]
+        other = b["box"]
+        gap = math.hypot(
+            max(0, body[0] - other[2], other[0] - body[2]),
+            max(0, body[1] - other[3], other[1] - body[3]),
+        )
+
+        def group(n):
+            fp = n["foot"]
+            if "SOT-23" in fp:
+                return "sot"
+            if fp.startswith(("SOIC", "TSSOP", "VSSOP")):
+                return "so"
+            if fp.startswith(("CP_", "TO-")):
+                return "large"
+            if "1206" in fp or "1210" in fp:
+                return "1206"
+            return "chip"
+
+        groups = sorted([group(a), group(b)])
+        if "large" in groups or groups == ["so", "so"]:
+            min_gap = 0.5
+        elif "so" in groups or groups == ["sot", "sot"]:
+            min_gap = 0.4
+        elif "sot" in groups:
+            min_gap = 0.2
+        elif groups == ["1206", "1206"]:
+            min_gap = 0.35
+        elif "1206" in groups:
+            min_gap = 0.25
+        else:
+            min_gap = 0.18
+        key = "-".join(groups)
+        if key not in results or gap < results[key]["gap_mm"]:
+            results[key] = {
+                "gap_mm": round(gap, 5),
+                "pair": [a["ref"], b["ref"]],
+                "target_mm": min_gap,
+            }
+    return results
+
+
+def verify(name, pos, drc):
+    file = OUT / name / (name + ".kicad_pcb")
+    parent = P1 / name / file.name
+    p1 = json.loads((P1 / "Validation.json").read_text())["boards"][name]
+    assert p1["board_sha256"] == sha(parent)
+    old = p.LoadBoard(str(parent))
+    b = p.LoadBoard(str(file))
+    assert components(old) == components(b)
+    assert len(b.GetFootprints()) == p1["footprints"] + 1
+    assert b.GetCopperLayerCount() == p1["layers"]
+    assert copper(b) == p1["tracks_vias_sha256"]
+    assert not drc["violations"] and not drc["unconnected_items"]
+    via_rules.require_rule(OUT / name, name)
+    assert sha(OUT / name / (name + ".kicad_dru")) == sha(P1 / name / (name + ".kicad_dru"))
+    evidence = via_rules.measure(b)
+    assert evidence["vias_in_smd_pads"] == 0 and evidence["tightest_hole_to_smd_pad_mm"] >= 0.15
+    assert xy(b.GetDesignSettings().GetAuxOrigin()) == (-M, H)
+    edges = [g for g in b.GetDrawings() if g.GetLayer() == p.Edge_Cuts]
+    assert len(edges) == 36
+    points = Counter(xy(q) for g in edges for q in (g.GetStart(), g.GetEnd()))
+    assert set(points.values()) == {2}, points
+    assert bounds([q + q for q in points]) == (-M, 0, round(W + M, 5), H)
+    if name == "Engine":
+        plane = [z for z in b.Zones() if z.GetLayer() == p.In1_Cu and z.GetNetname() == "GND"]
+        assert len(plane) == 1 and plane[0].GetFilledPolysList(p.In1_Cu).OutlineCount() == 1
+    tooling = list(b.FindFootprintByReference("MH1").Pads())
+    assert len(tooling) == 39
+    for side in [p.F_Cu, p.B_Cu]:
+        fids = [a for a in tooling if a.GetAttribute() == p.PAD_ATTRIB_SMD and a.IsOnLayer(side)]
+        assert sorted(xy(a.GetPosition()) for a in fids) == sorted(
+            (round(x, 5), y) for x, y in FIDS
+        )
+        for a in fids:
+            assert (
+                a.GetSize().x == a.GetSize().y == 1000000 and a.GetLocalSolderMaskMargin() == 500000
+            )
+            assert not a.IsOnLayer(p.F_Paste) and not a.IsOnLayer(p.B_Paste)
+    for d, centres in [(0.6, bites(name)), (1.152, HOLES)]:
+        holes = [
+            a
+            for a in tooling
+            if a.GetAttribute() == p.PAD_ATTRIB_NPTH and a.GetDrillSize().x == p.FromMM(d)
+        ]
+        assert sorted(xy(a.GetPosition()) for a in holes) == sorted(
+            (round(x, 5), round(y, 5)) for x, y in centres
+        )
+    raw = list(csv.DictReader(pos.read_text().splitlines()))
+    index = {r["Ref"]: r for r in raw}
+    assert len(raw) == len(index)
+    parts = []
+    for f in sorted(b.GetFootprints(), key=lambda f: f.GetReference()):
+        ref = f.GetReference()
+        if ref == "MH1":
+            continue
+        val = f.GetValue()
+        side = "Bottom" if f.IsFlipped() else "Top"
+        origin = xy(f.GetPosition())
+        rot = f.GetOrientationDegrees() % 360
+        smd = bool(f.GetAttributes() & p.FP_SMD)
+        auto = smd and val != "SSI2164"
+        foot = str(f.GetFPID().GetLibItemName())
+        assert (ref in index) == auto, ref
+        x = round(origin[0] + M, 5)
+        y = round(H - origin[1], 5)
+        if auto:
+            row = index[ref]
+            assert PARTS[val]["Footprint"] == row["Package"] == foot and row["Val"] == val
+            assert (float(row["PosX"]), float(row["PosY"])) == (x, y)
+            assert row["Side"].title() == side and float(row["Rot"]) % 360 == rot
+        pins = [a for a in f.Pads() if a.GetNumber()]
+        assert pins
+        pads = [
+            (a.GetNumber(), *xy(a.GetPosition()), *bbox(a))
+            for a in f.Pads()
+            if a.GetNumber() or a.GetAttribute() == p.PAD_ATTRIB_NPTH
+        ]
+        fab = [
+            bbox(g)
+            for g in f.GraphicalItems()
+            if g.GetLayer() in (p.F_Fab, p.B_Fab) and isinstance(g, p.PCB_SHAPE)
+        ]
+        box = bounds([r[3:] for r in pads] + fab)
+        parts.append(
+            {
+                "ref": ref,
+                "side": side,
+                "x": x,
+                "y": y,
+                "rot": rot,
+                "foot": foot,
+                "value": val,
+                "smd": smd,
+                "auto": auto,
+                "joints": len(pins),
+                "pads": pads,
+                "box": box,
+            }
+        )
+    assert len(index) == (152 if name == "Face" else 384)
+    checks = clearance(parts)
+    print(name, len(index), "placements", sum(s["joints"] for s in parts if s["auto"]), "joints")
+    report = {
+        "board_sha256": sha(file),
+        "parent_sha256": sha(parent),
+        "tracks_vias_sha256": copper(b),
+        "p1_footprints_and_copper_match": True,
+        "unconnected": 0,
+        "drc_violations": 0,
+        "via_check": evidence,
+        "clearances": checks,
+        "tooling_holes": 3,
+        "fiducials_per_side": 3,
+        "breakaway_holes": 30,
+        "carrier_mm": [WIDTH, H],
+        "finished_mm": [W, H],
+        "kicad": drc["kicad_version"],
+        "placements": dict(Counter(s["side"] for s in parts if s["auto"])),
+        "manual": sum(not s["auto"] for s in parts),
+    }
+    return parts, report

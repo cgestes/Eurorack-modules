@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B:MIX P2 · Assembly cost comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#162e2c;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1070px;margin:auto;padding:34px 32px}header,.inputs,.pill,.buttons,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #bec9c1;padding-bottom:15px}strong.logo{font-size:29px;letter-spacing:-1.6px}header small{font:13px monospace;letter-spacing:1px;color:#51645f}
+h1{font-size:clamp(28px,4vw,43px);line-height:1.15;letter-spacing:-1.6px;margin:26px 0 8px}p{margin:0 0 15px;color:#4b5e59}label{font-weight:600}.inputs{margin:24px 0;gap:20px;justify-content:space-between}input{accent-color:#196552}input[type=range]{width:170px}output{min-width:40px;text-align:center;font-size:22px;font-weight:650}button{background:white;border:1px solid #bec9c1;color:#164036;border-radius:6px;padding:8px 13px;font:inherit;cursor:pointer}button.on{color:white;background:#1a5449}button:hover{border-color:#164036}.buttons{gap:5px}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:22px 26px;background:#113a34;color:#fff;border-radius:11px}.summary span{color:#d7e8df;font-size:14px}.summary b{display:block;color:#ffdd94;font-size:32px;line-height:1.25;letter-spacing:-.7px;margin-bottom:4px}
+.row{display:grid;grid-template-columns:1.1fr 1.1fr 2.4fr 1.2fr 1fr;gap:20px;align-items:center;padding:17px 14px;border-bottom:1px solid #cbd4cc}.head{padding-top:25px;padding-bottom:10px;font-size:13px;color:#4b6058}.row strong{font-size:21px;text-align:right}.row span:nth-child(4),.row span:last-child{text-align:right}.row em{display:block;width:100%;height:6px;background:#dde3de;margin-top:3px;border-radius:5px;overflow:hidden}.bar{display:block;background:#227763;height:100%}.row.hybrid{background:#e5eee7}.legend{margin-top:19px;font-size:15px}.legend b{min-width:110px}.foot{font-size:14px;margin-top:24px;border-top:1px solid #bdc9c1;padding-top:16px}a{color:#126252}.mobile{display:none}details{font-size:14px;margin-top:17px}summary{cursor:pointer;font-weight:650}table{width:100%;font-size:14px;border-collapse:collapse;text-align:right}td,th{padding:7px 4px;border-bottom:1px solid #d5dad6}td:first-child,th:first-child{text-align:left}
+@media(max-width:730px){main{padding:16px}.inputs{gap:9px}header small{font-size:11px}.pill{gap:6px}.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 12px;padding:12px 8px;font-size:15px}.head{display:none}.summary{padding:17px;gap:12px}.summary b{font-size:24px}.row span:nth-child(3){grid-column:1/3;grid-row:2}.row span:nth-child(4){grid-column:3;grid-row:2}.row strong{grid-row:1;grid-column:3;font-size:18px}.mobile{display:block;font-size:11px;color:#57706a}.legend{gap:2px}.roll{overflow:auto}td,th{font-size:12px}.summary span{font-size:13px}}
+</style>
+<main><header><strong class="logo">B:MIX</strong><small>P2 &nbsp; / &nbsp; 10 HP &nbsp; / &nbsp; ASSEMBLY ESTIMATE</small></header>
+<h1>What does factory assembly save?</h1>
+<p>Compare the assembly fees and remaining hand work for one Face and one Engine per mixer. All prices are USD.</p>
+<div class="inputs"><div class="pill"><label for="q">Mixers</label><input id="q" type="range" min="2" max="50" value="5"><output id="quantity" for="q">5</output></div><div class="buttons" id="presets"></div>
+<label><input type="checkbox" id="fixtures"> Include Standard fixtures</label></div>
+<div class="summary" aria-live="polite"><div><b id="saving"></b><span>Less per mixer with two Economic orders, compared with two Standard orders</span></div><div><b id="trade"></b><span>Less per mixer with Economic Face and Standard Engine if you fit the 16 LEDs</span></div></div>
+<section><div class="row head"><span>Face</span><span>Engine</span><span>Hand SMT per mixer</span><span>Batch total</span><span>Per mixer</span></div><div id="rows"></div></section>
+<div class="legend"><b>Face</b> Economic assembles the back. You fit the 16 front LEDs in 0402 packages.</div>
+<div class="legend"><b>Engine</b> Economic assembles the front. You fit 133 rear parts, including the control ICs.</div>
+<div class="legend"><b>All options</b> Hand-fit three SSI2164s and 37 through-hole parts. Only the SSI2164s count toward hand SMT.</div>
+<details><summary>Batch fees by category</summary><div class="roll"><table><thead><tr><th>Face / Engine</th><th>Setup + stencils</th><th>Feeders</th><th>SMT</th><th>Fixtures</th></tr></thead><tbody id="fees"></tbody></table></div></details>
+<p class="foot">Service fee estimate only. Add components, PCB fabrication, packing, optional services, tax, shipping and your own labor. The model counts one feeder per distinct part per board and uses $0.0016 per joint. Standard fixtures, if billed, use the rigid PCB rates for the batch. Confirm part tiers and the final amount in the <a href="https://jlcpcb.com/help/article/pcb-assembly-price">JLCPCB pricing guide</a> and supplier quote.</p></main>
+<script>
+const data=__DATA__,id=x=>document.getElementById(x),money=x=>'$'+x.toFixed(2);
+for(const q of [2,5,10,20,50]){let button=document.createElement('button');button.textContent=q;button.onclick=()=>{id('q').value=q;render()};id('presets').append(button)}
+function render(){
+const q=+id('q').value,items=data[q],fx=id('fixtures').checked,total=r=>r[fx?12:10];
+id('quantity').value=q;
+for(const b of id('presets').children){b.classList.toggle('on',+b.textContent===q);b.setAttribute('aria-pressed',+b.textContent===q)}
+id('saving').textContent=money((total(items[3])-total(items[0]))/q);
+id('trade').textContent=money((total(items[3])-total(items[1]))/q);
+id('rows').innerHTML=items.map((r,i)=>'<div class="row '+(i===1?'hybrid':'')+'"><span><small class="mobile">Face</small>'+r[1]+'</span><span><small class="mobile">Engine</small>'+r[2]+'</span><span>'+r[4]+' hand SMT<em><i class="bar" style="width:'+100*r[4]/152+'%"></i></em></span><span><small class="mobile">Batch</small>'+money(total(r))+'</span><strong><small class="mobile">Per mixer</small>'+money(r[fx?14:13])+'</strong></div>').join('');
+id('fees').innerHTML=items.map(r=>'<tr><td>'+r[1]+' / '+r[2]+'</td>'+[r[7],r[8],r[9],fx?r[11]:0].map(a=>'<td>'+money(a)+'</td>').join('')+'</tr>').join('');
+}
+id('q').oninput=id('fixtures').onchange=render;render();
+</script></html>
