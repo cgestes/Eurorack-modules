@@ -10,7 +10,7 @@ from klayout import db
 from shapely import Point,LineString,box
 from shapely.ops import unary_union
 import cairosvg
-from panel_illustrations import embellish,jack_outline,label_boxes,TITLES,MOTIFS,CREATURES,tagline,natural_tagline
+from panel_illustrations import embellish,jack_outline,label_boxes,TITLES,MOTIFS,NATURAL_TAGLINES,tagline,natural_tagline
 
 def holes(d):
     # Fixed threaded rails use x = 7.5 + n * 5.08 mm, not the 4 HP centre.
@@ -23,16 +23,15 @@ def artwork(d):
     if d['slug']=='valmorification':
         white+=lettering('VALMORI',w/2,8.7,2.7,w-4)
         white+=lettering('FICATION',w/2,11.8,2.7,w-4)
-    elif d['slug']=='divide-and-conquer':
-        white+=lettering('DIVIDE &',w/2,8.4,3.1,17)
-        white+=lettering('CONQUER',w/2,12.0,3.1,17)
     else:
-        white+=lettering(d['name'],w/2,7.6 if d['slug']=='bindubba' else 9.2,
-                         4 if d['hp']==4 else 4.8,
-                         min(w-4 if d['hp']==4 else w-10,len(d['name'])*2.65))
+        if d['slug']=='divide-and-conquer':white+=lettering(d['name'],w/2,9.2,4.2,33.5)
+        else:
+            white+=lettering(d['name'],w/2,7.6 if d['slug']=='bindubba' else 9.2,
+                             4 if d['hp']==4 else 4.8,
+                             min(w-4 if d['hp']==4 else w-10,len(d['name'])*2.65))
         subtitle=TITLES[d['slug']][1]
         if subtitle:
-            draw=natural_tagline if d['slug'] in CREATURES else tagline
+            draw=natural_tagline if d['slug'] in NATURAL_TAGLINES else tagline
             gold+=draw(subtitle,w/2,10.2 if d['slug']=='bindubba' else 12.5,w-4)
     for c in d['controls']:
         x,y,k,label=c['x'],c['y'],c['kind'],c['label']

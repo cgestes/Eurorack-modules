@@ -5,6 +5,8 @@ the functional legends. Covered copper supplies the subtle black relief;
 there is no simulated orange copper in the manufacturing artwork.
 """
 import math
+import contourpy
+import numpy as np
 from klayout import db
 from shapely import LineString, Point, Polygon, box
 from shapely.affinity import scale
@@ -16,30 +18,31 @@ TITLES = {
     'hypster': ('HYPSTER', 'LIKED CHAOS BEFORE IT WAS COOL'),
     'triple-sloth': ('TRIPLE SLOTH', 'DOES NOTHING. THREE TIMES.'),
     'bongo-fury': ('BONGO FURY', 'HIT / RING / REPEAT'),
-    'lets-splosh': ("LET’S SPLOSH", 'MIX IT UP'),
+    'lets-splosh': ("LET’S SPLOSH", 'PLEASE DO NOT LICK THE JACKS'),
     'choral-generator': ('CHORAL GENERATOR', 'NINE SINGERS, NO REHEARSAL'),
     'razors': ('RAZORS', 'CUT THE SIGNAL'),
     'valmorification': ('VALMORIFICATION', ''),
-    'beat-freqs': ('BEAT FREQS', 'CLOCKWORK COLLISIONS'),
-    'bindubba': ('BINDUBBA', 'THE SEQUENCE LOOM'),
-    'divide-and-conquer': ('DIVIDE & CONQUER', 'TIME IN PIECES'),
+    'beat-freqs': ('BEAT FREQS', 'TWO CLOCKS, ONE MOIRÉ'),
+    'bindubba': ('BINDUBBA', 'SIXTEEN STEPS AS A LANDSCAPE'),
+    'divide-and-conquer': ('DIVIDE & CONQUER', 'ONE CLOCK, FOURTEEN SPEEDS'),
 }
 
 MOTIFS = {
     'hypster': 'A bearded face woven from orbital ribbons',
     'triple-sloth': 'A sleepy sloth with three contour-line arms',
     'bongo-fury': 'Three struck resonator chambers',
-    'lets-splosh': 'Liquid mixing vessels and ripples',
+    'lets-splosh': 'One giant splat in gold ripples',
     'choral-generator': 'Nine singers in three resonant stalls',
     'razors': 'Twin serrated blades',
     'valmorification': 'Folded rise and fall contours',
-    'beat-freqs': 'Four mechanical escapements',
-    'bindubba': 'Woven rows and columns with gate rollers',
-    'divide-and-conquer': 'A branching clock-splitting machine',
+    'beat-freqs': 'Two clock rulers and the beat between them',
+    'bindubba': 'Sixteen steps as a contour landscape',
+    'divide-and-conquer': 'Fourteen pulse trains at the real divider ratios',
 }
 
-# Line creatures: their longer taglines keep each letter's own width.
-CREATURES = ('hypster', 'triple-sloth', 'choral-generator')
+# These longer taglines keep each letter's own width.
+NATURAL_TAGLINES = ('hypster', 'triple-sloth', 'choral-generator', 'lets-splosh',
+                    'beat-freqs', 'bindubba', 'divide-and-conquer')
 
 
 def steps(a, b, n):
@@ -95,6 +98,7 @@ class Drawing:
         self.shapes = {'gold': [], 'white': [], 'relief': []}
         self.solids = []
         self.strokes = []
+        self.shortest = 1.4  # Clipping leftovers of a long line below this are dropped.
 
     def solid(self, shape):
         """A filled gold shape, clipped to the free field like the lines."""
@@ -139,14 +143,6 @@ class Drawing:
                     y+ry*math.sin(math.radians(start+(end-start)*i/n)))
                    for i in range(n+1)], width, ink)
 
-    def hatch(self, shape, step=1.1, width=.24, slope=-1):
-        x0,y0,x1,y1=shape.bounds
-        span=(x1-x0)+(y1-y0)+2
-        for i in range(int(span/step)+3):
-            a=x0-(y1-y0)-1+i*step
-            cut=LineString([(a,y1),(a+(y1-y0)*(-slope),y0)]).intersection(shape.buffer(-width/2))
-            if not cut.is_empty:self.strokes.append((cut,width,'gold'))
-
     def screw(self, x, y, r=.9):
         self.ellipse(x,y,r,width=.24)
         self.line([(x-r*.45,y+r*.45),(x+r*.45,y-r*.45)],.23,'white')
@@ -172,7 +168,7 @@ class Drawing:
             return []
         for line,width,ink in self.strokes:
             if width not in caches:caches[width]=clip.buffer(-width/2-.06)
-            min_len=1.4 if line.length>=2.0 else 0.0
+            min_len=self.shortest if line.length>=2.0 else 0.0
             parts=keep_parts(line.intersection(caches[width]), min_len)
             if parts:
                 self.add(unary_union(parts).buffer(width/2,quad_segs=8),ink)
@@ -325,19 +321,42 @@ def bongo(p, d):
 
 
 def splosh(p, d):
-    w=d['width']
-    for row,y in enumerate((28,53,78,103)):
-        p.rect(2,y-8,w-4,19,.3,radius=2.7)
-        for i in range(9):
-            pts=[]
-            for j in range(171):
-                x=3+(w-6)*j/170
-                yy=y+9.4+i*.62+1.5*math.sin(x/5.5+row*.9)+.7*math.sin(x/2.5+row)
-                pts.append((x,yy))
-            p.line(pts,.24,'white' if i in (2,7) else 'gold')
-        for x in (18.45,30.3,42.15,54):
-            p.arc(x,y+11,3.8,2.8,10,170,.26)
-        p.screw(3.2,y+7,.65)
+    """One giant splat: contour ripples round the mix, with arms behind the jacks."""
+    w=d['width'];cx,cy,tall=30.3,64,1.06;p.shortest=2.4
+    X,Y=np.meshgrid(np.linspace(-4,w+4,410),np.linspace(6,124,700))
+    dx,dy=X-cx,(Y-cy)/tall
+    def join(a, b, k):
+        """The nearer of two distances, blended over k mm so they flow together."""
+        near=lambda v:np.exp(-np.clip(v/k,-300,300))
+        return -np.log(near(a)+near(b))*k
+    field=np.hypot(dx,dy)-15.5
+    # Angle, reach and drop radius of each arm. Three drops land on LEDs.
+    for a,reach,drop in ((-1.57,43.9,2),(-1.12,41,2),(-.7828,33.43,3.15),(0,23.7,3.15),
+                         (.64,33.66,1.6),(1.105,52.8,3.15),(1.45,48.1,2.1),(1.967,48.7,2.5),
+                         (2.42,33,2),(3.02,26.2,2.1),(3.28,27,1.9),(3.85,33.6,2.8),
+                         (4.317,47.1,2)):
+        ux,uy=math.cos(a),math.sin(a)
+        along,across=dx*ux+dy*uy,np.abs(dy*ux-dx*uy)
+        beyond=np.maximum(along-reach,0)+np.maximum(-along,0)
+        neck=4.6*(1-np.clip(along/reach,0,1))**1.7+.95
+        field=join(field,np.hypot(across,beyond)-neck,1.5)
+        field=join(field,np.hypot(dx-reach*ux,dy-reach*uy)-drop,.6)
+    fill=contourpy.contour_generator(X,Y,field,fill_type='OuterOffset')
+    for k in range(24):
+        pools=[Polygon(q[o[0]:o[1]],[q[a:b] for a,b in zip(o[1:],o[2:])]).buffer(0)
+               for q,o in zip(*fill.filled(-1e9,-.72*k))]
+        # Round every turn, so that lines never meet in a sharp tip.
+        pool=unary_union(pools).buffer(-.3).buffer(.6).buffer(-.3).simplify(.01)
+        for part in getattr(pool,'geoms',[pool]):
+            if part.is_empty:continue
+            for ring in (part.exterior,*part.interiors):
+                p.line(list(ring.coords),.24 if k else .42)
+    for y in (39,64,114):p.cover(Point(54,y).buffer(2.62),0)
+    for i in range(4):p.cover(box(13.6 if i>1 else 8.6,20.6+25*i,w,33+25*i),.1)
+    for x,y,radius in ((4.3,17.5,1.6),(51.2,17.6,2.1),(2.9,93.2,1.5),(5.6,113.6,2.2),
+                       (47.9,115.4,1.3)):
+        for k in range(3):
+            if radius-.75*k>.35:p.ellipse(x,y,radius-.75*k,width=.24 if k else .36)
 
 
 def singer(p, x, y, hair, awake=False):
@@ -447,81 +466,65 @@ def valmor(p, d):
         p.line([(1.3,y),(5,y),(10,y-2.1),(14.8,y+1.5),(w-1.3,y)],.3)
 
 
-def escapement(p, x, y, r):
-    p.ellipse(x,y,r,r,.4)
-    p.ellipse(x,y,r-1.05,r-1.05,.25)
-    for i in range(24):
-        a=i*math.pi/12
-        p.line([(x+(r-.7)*math.cos(a),y+(r-.7)*math.sin(a)),
-                (x+(r+.75)*math.cos(a),y+(r+.75)*math.sin(a))],.28)
-    for i in range(4):
-        a=i*math.pi/2+math.pi/4
-        p.line([(x+4.4*math.cos(a),y+4.4*math.sin(a)),
-                (x+(r-1.7)*math.cos(a),y+(r-1.7)*math.sin(a))],.38,'white')
-
-
 def beat(p, d):
-    w=d['width']
-    p.rect(2.2,16.5,w-4.4,90.5,.45,radius=1.6)
-    for row,y in enumerate((29.5,51.5,73.5,95.5)):
-        escapement(p,w/2,y,9.25)
-        for side in (-1,1):
-            p.line([(w/2+side*7.7,y-5.5),(w/2+side*11,y-5.5),
-                    (w/2+side*11,y+5.5),(w/2+side*7.7,y+5.5)],.35)
-        p.hatch(box(w/2-7.0,y-1.0,w/2+7.0,y+1.0),step=1.1,width=.25)
-    for x in (2.9,w-2.9):
-        p.screw(x,18,.65)
+    """Two clock rulers, 12 marks against 13, and the column where they disagree."""
+    w=d['width'];left,right=15.3,w-15.3;top,bottom=15,117.6;window=box(0,top,w,bottom)
+    def marks(pitch):
+        # Both rulers line up at y = 29.5 mm, then once every 22 mm.
+        first=math.floor((top-29.5)/pitch)-1
+        return [29.5+k*pitch for k in range(first,first+int((bottom-top)/pitch)+4)]
+    bars=[]
+    for pitch,x0,x1 in ((22/12,.9,left-.55),(22/13,right+.55,w-.9)):
+        ys=marks(pitch)
+        p.inside(window,[[(x0,y),(x1,y)] for y in ys],.34)
+        bars.append(unary_union([box(left,y-pitch/4,right,y+pitch/4) for y in ys]))
+    beats=bars[0].symmetric_difference(bars[1]).intersection(window);solid=[]
+    for y0,y1 in sorted((g.bounds[1],g.bounds[3]) for g in beats.geoms):
+        if y1-y0<1e-6:continue
+        if solid and y0-solid[-1][1]<.2:solid[-1][1]=y1 # Too fine a gap to print.
+        else:solid.append([y0,y1])
+    for y0,y1 in solid:
+        if y1-y0>.17:p.solid(box(left,y0,right,y1).buffer(-.08).buffer(.08))
 
 
 def divide(p, d):
-    w=d['width'];cx=w/2
-    p.rect(2.0,17.1,w-4,99.5,.42,radius=1.3)
-    p.rect(3.1,18.2,w-6.2,97.3,.24,radius=.8)
-    for x in (cx-1.0,cx+1.0):p.line([(x,18),(x,116)],.32)
-    for y in (29.5,62.5,95.5):
-        p.line([(cx-6,y-2),(cx-2,y+2),(cx+2,y-2),(cx+6,y+2)],.42,'white')
-        p.line([(cx-6,y),(cx-2,y+4),(cx+2,y),(cx+6,y+4)],.28)
-    for y in (40.5,51.5,73.5,84.5,106.5):
-        p.line([(cx,y-2.0),(cx-6.0,y+1.9),(5.5,y+1.9)],.28)
-        p.line([(cx,y-2.0),(cx+6.0,y+1.9),(w-5.5,y+1.9)],.28)
-    for y in (19.5,114.3):
-        for x in (3.7,w-3.7):p.screw(x,y,.65)
+    """Each output is one dashed line, on for half of its real period."""
+    w=d['width'];c=w/2;clock=.805;top,bottom=18.9,116.2;p.shortest=.6
+    for ratios,x0,x1,width in (((256,128,64,32,16,8,4,2),13.15,c-.62,.5),
+                               ((1.5,3,2.5,5,3.5,7),c+.62,w-13.15,.62)):
+        for ratio,x in zip(ratios,steps(x0,x1,len(ratios))):
+            y=top
+            while y<bottom:
+                end=min(y+ratio*clock/2,bottom)-width/2
+                p.line([(x,y+width/2),(x,max(y+width/2+.02,end))],width)
+                y+=ratio*clock
+    p.rect(1.7,16.9,w-3.4,100.4,.4,radius=1.3)
+    p.rect(2.75,17.95,w-5.5,98.3,.24,radius=.8)
+    for x in (3.9,w-3.9):p.screw(x,19.3,.65)
 
 
 def bindubba(p, d):
-    pots=[c for c in d['controls'] if c['ref'].startswith('RV') and int(c['ref'][2:])<=16]
-    xs=sorted({c['x'] for c in pots});ys=sorted({c['y'] for c in pots})
-    # Woven warp and weft between the actual 4x4 controls. The crossings
-    # alternate relief and gold instead of drawing false electrical links.
-    for row,y in enumerate(ys):
-        for k in range(7):
-            pts=[]
-            for j in range(201):
-                x=2+j*85/200
-                yy=y+9.0+k*.55+1.3*math.sin((x-xs[0])*math.pi/11+row*math.pi)
-                pts.append((x,yy))
-            p.line(pts,.24,'white' if k==3 else 'gold')
-    for col,x in enumerate(xs):
-        for k in range(5):
-            pts=[]
-            for j in range(201):
-                y=14+j*81/200
-                xx=x+10+(k-2)*.6+1.4*math.sin((y-ys[0])*math.pi/11+col*math.pi)
-                pts.append((xx,y))
-            p.line(pts,.25,'white' if k==2 else 'relief' if k%2 else 'gold')
-    # Gate bank rollers and an outer return shaft frame the woven field.
-    for x in (97,115):
-        p.rect(x-6.1,18.0,12.2,97.0,.4,radius=4.8)
-        for xx in (x-7.0,x+7.0):p.line([(xx,20),(xx,114)],.23)
-        p.ellipse(x,18,3.5,1.3,.27)
-        p.ellipse(x,115,3.5,1.3,.27)
-    p.line([(89,14.7),(89,116.3)],.4)
-    for y in (16.1,92.9,115.2):p.screw(89,y,.8)
-    p.rect(125.1,12.0,15.8,103.2,.4,radius=2.5)
-    for y in (18.55,48.55):
-        p.arc(133,y,8.2,8.2,15,345,.26)
-        p.arc(133,y,9.1,9.1,15,345,.25)
+    """A contour map with one hill per step, repeated along the gate columns."""
+    w=d['width'];p.shortest=2.6
+    X,Y=np.meshgrid(np.linspace(0,w,700),np.linspace(12,120,530));ground=0*X
+    heights=(.35,.9,.55,1,.7,.2,.85,.45,1,.6,.3,.75,.5,.95,.65,.25)
+    number=lambda c:int(c['ref'].strip('RVJ'))
+    pots=sorted((c for c in d['controls'] if c['kind']=='pot' and number(c)<=16),key=number)
+    gates=sorted((c for c in d['controls'] if c['kind']=='jack' and c['x'] in (97,115)),key=number)
+    def hill(x, y, height, rx, ry):
+        return height*np.exp(-(X-x)**2/(2*rx**2)-(Y-y)**2/(2*ry**2))
+    for pot,gate,height in zip(pots,gates,heights):
+        ground+=hill(pot['x']+3,pot['y']+3,height*1.25-.2,6.6,6.6)
+        ground+=hill(gate['x'],gate['y'],height*.6,5.4,3.9)
+    for y,height in ((18.55,1.1),(48.55,.9),(97,.7)):ground+=hill(133,y,height,8.5,8.5)
+    ground+=.10*np.sin(X/13+Y/19)+.07*np.sin(X/7.3-Y/11)
+    window=box(0,14.6,w,117.7);contours=contourpy.contour_generator(X,Y,ground)
+    for k,level in enumerate(np.arange(-.283,1.7,.058)):
+        for line in contours.lines(level):
+            if len(line)>14:p.inside(window,[line],.24 if k%5 else .44)
+    # Brackets pair the X/Y inputs and the two slew CVs.
     for x in sorted({c['x'] for c in d['controls'] if c['ref'] in ('J10','J11','J12','J31')}):
+        p.cover(box(x-5.7,96.7,x+5.7,117.5),.5)
         p.rect(x-5.7,96.7,11.4,20.8,.3,radius=2.4)
 
 
