@@ -4,9 +4,15 @@
 
 **Order five copies of the single panel for five mixers. Fit only a P5 Face to a P5 Engine.** P5 changes the stack assignments. Mating it with P4 can ground an output or LED drive. The boards use straight unkeyed connectors, so check pin 1 on all four before applying power.
 
+## Final P5 changes
+
+The shared KiCad entry and this project now open one schematic. Both raw power feeds have parallel vias. TP2 moved onto the existing −12A track and now clears TP21 by 3.20 mm edge to edge. OK_L clears the J602 locating hole by 0.320 mm. All test pads have courtyards and missing courtyards fail DRC. The panel tooling matches the updated expander panels. All 520 machine placements and the order BOM are unchanged from 61a5e44.
+
+On P5 the CV and row ribbons can cover the centre pads. Probe with the signal ribbons unplugged when necessary. The power cable can remain fitted.
+
 ## Order and build
 
-Use a customer-supplied panel with two different designs and one top-side [JLCPCB Economic assembly](https://jlcpcb.com/capabilities/pcb-assembly-capabilities). Choose 115.46 × 110 mm, four layers, 1.6 mm FR-4, standard stackup and green solder mask. The two 49.73 × 110 mm boards share 5 mm outside rails, three 2 mm routed gaps, nine bridges, 60 mouse bites, three tooling holes and three top fiducials. Do not nest or mirror this panel again.
+Use a customer-supplied panel with two different designs and one top-side [JLCPCB Economic assembly](https://jlcpcb.com/capabilities/pcb-assembly-capabilities). Choose 115.46 × 110 mm, four layers, 1.6 mm FR-4, standard stackup and green solder mask. The two 49.73 × 110 mm boards share 5 mm outside rails, three 2 mm routed gaps, nine bridges, 60 mouse bites, three 2 mm tooling holes and three 1 mm top fiducials 3.85 mm from the edges. Do not nest or mirror this panel again.
 
 * **Left half** is the Face viewed from its rear, with 147 machine parts. **Right half** is the Engine front, with 373 machine parts. Both sets share the same top stencil. The [render](Preview.png) shows fitted hardware too. Only the 520 placements in the CPL go to the factory.
 * Check the supplier preview for 520 top placements and no bottom placements. Look at pin 1 on U710, Q703 and Q704 and verify U712 input on +12A, output on +5C and tab on ground. The [catalog](Catalog.csv) lists the actual MPN for each order code. BOM comments retain schematic lookup names. The seven changes from cd4e2b3 remain in force, including C727384 on Q704, C110543 on U710 and C58069 on U712. Keep C141561 on Q703. Confirm stock and any minimum purchases when quoting.
@@ -37,22 +43,22 @@ The [rate table](https://jlcpcb.com/help/article/pcb-assembly-price) gives $8.18
 
 ## Routing and production checks
 
-P5 starts at P4 R3, eb451d7. The [production schematic](B-MIX/B-MIX.kicad_pro) and [14-page PDF](B-MIX/B-MIX.pdf) include the Stack sheet. The netlist check maps 16 automatic names to explicit labels and checks all 1,532 circuit pins, 20 retained probe pins and 144 stack pins. It verifies the two retired probe nets against J703 and allows the TP6 diameter change. J709–J712 remain the only added symbols. See the [stack table](Core/Stack.csv), [board allocation](Core/Assembly.csv), [probe map](Test-points.svg) and [validation report](Validation.json).
+P5 starts at P4 R3, eb451d7. The [production schematic](B-MIX/B-MIX.kicad_pro) and [14-page PDF](B-MIX/B-MIX.pdf) include the Stack sheet. The frozen 61a5e44 netlist check covers all 1,532 circuit pins, 20 probe pins and 144 stack pins. TP11–TP22 now carry channel-specific values. The same generator produces all six channel pages. J709–J712 remain the only added symbols. See the [stack table](Core/Stack.csv), [board allocation](Core/Assembly.csv), [probe map](Test-points.svg) and [validation report](Validation.json).
 
 | Board | Layers | Track mm | Vias | GND vias | DRC / opens / parity | Hand parts |
 |---|---:|---:|---:|---:|---:|---:|
 | P4 R3 Face | 2 | 2698.166 | 269 | 160 | 0 / 0 / 0 | 46 |
 | P5 Face at 5469cda | 4 | 2531.535 | 281 | 171 | 0 / 0 / 0 | 46 |
-| [P5 Face](Face/Face.kicad_pcb) | 4 | 2521.141 | 281 | 171 | 0 / 0 / 0 | 46 |
+| [P5 Face](Face/Face.kicad_pcb) | 4 | 2521.083 | 281 | 171 | 0 / 0 / 0 | 46 |
 | P4 R3 Engine | 4 | 5886.112 | 617 | 283 | 0 / 0 / 0 | 10 |
 | P5 Engine at 5469cda | 4 | 6038.647 | 642 | 291 | 0 / 0 / 0 | 10 |
-| [P5 Engine](Engine/Engine.kicad_pcb) | 4 | 6060.199 | 645 | 291 | 0 / 0 / 0 | 10 |
+| [P5 Engine](Engine/Engine.kicad_pcb) | 4 | 6061.367 | 646 | 291 | 0 / 0 / 0 | 10 |
 | P5 panel at 5469cda | 4 | 8570.182 | 923 | 462 | 0 / 0 / 0 | 56 |
-| [P5 factory panel](Panel/Panel.kicad_pcb) | 4 | 8581.340 | 926 | 462 | 0 / 0 / 0 | 56 |
+| [P5 factory panel](Panel/Panel.kicad_pcb) | 4 | 8582.450 | 927 | 462 | 0 / 0 / 0 | 56 |
 
 KiCad 10.0.5 passed ERC and zone-refilled DRC with schematic parity. For each half the check marks the other half off-board in a temporary schematic. For the panel it generates a connectivity-only schematic from the exported design, independently splits the nets by the P4 R3 board allocation minus TP9 and TP10 and re-exports all 1,696 pin assignments before DRC. This models the electrical separation before the headers mate. A separate transform check compares traces, vias, pad centres, drills, sides and zone outlines with the two standalone boards. Face In1 becomes panel In2 when flipped. Only the rail tooling is board-only.
 
-The probe change removes 10.394 mm from Face and adds 21.552 mm to Engine, for a net increase of 11.158 mm on the panel. The three new signal vias serve VC1L, VC3L and VC4L. All 576 fitted parts keep the same footprints, sides, positions, rotations and pad nets as 5469cda. Measured via-hole to SMD land minima are 0.2849 mm on Face and 0.2750 mm on Engine. Every one of the 382 signal vias is within 2.93 mm of a ground via or pin. The order checks cover 1,293 numbered machine pads, 1,296 stencil apertures, all slot centres and sizes, the 20 probe openings and the supplier pad rotations. All 520 codes and rotations agree with the transformed R3 order. Only R110, R310, R510 and R750 moved in the machine file.
+The earlier probe change at 61a5e44 removes 10.394 mm from Face and adds 21.552 mm to Engine, for a net increase of 11.158 mm on the panel. The three new signal vias serve VC1L, VC3L and VC4L. All 576 fitted parts keep the same footprints, sides, positions, rotations and pad nets as 5469cda. Measured via-hole to SMD land minima are 0.2849 mm on Face and 0.2750 mm on Engine. Every one of the 382 signal vias is within 2.93 mm of a ground via or pin. The order checks cover 1,293 numbered machine pads, 1,296 stencil apertures, all slot centres and sizes, the 20 probe openings and the supplier pad rotations. All 520 codes and rotations agree with the transformed R3 order. Only R110, R310, R510 and R750 moved in the machine file.
 
 ### Independent findings
 
@@ -116,4 +122,4 @@ kicad-cli pcb render --quality high --width 1800 --height 1720 --zoom 1.06 --bac
 kicad-cli pcb render --quality high --width 980 --height 1950 --side bottom --zoom 1.01 --background opaque -o boards/B-MIX-P5/Rear.png boards/B-MIX-P5/Engine/Engine.kicad_pcb
 ```
 
-The optional field study needs git history through 5469cda and the external bmix-independent-review directory with the original scripts, classification netlist and P4 solver results. The historical P4 columns come from 5469cda. The script re-solves both P5 layouts and checks the previous P5 numbers at the published precision. Run `python3 tools/p5/coupling.py /path/to/bmix-independent-review "$kp"` with NumPy and SciPy installed. Recalculate after a routing change. KiCad can reorder Gerber operations and vary zone vertices at refill. Use the board hashes in Validation.json to identify the plotted revision.
+The original probe comparison below refers to the copper at 61a5e44. The optional field study needs git history through 5469cda and the external bmix-independent-review directory with the original scripts, classification netlist and P4 solver results. The historical P4 columns come from 5469cda. The script re-solves both P5 layouts and checks the previous P5 numbers at the published precision. Run `python3 tools/p5/coupling.py /path/to/bmix-independent-review "$kp"` with NumPy and SciPy installed. Recalculate after a routing change. KiCad can reorder Gerber operations and vary zone vertices at refill. Use the board hashes in Validation.json to identify the plotted revision.

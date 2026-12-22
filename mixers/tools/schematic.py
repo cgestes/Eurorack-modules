@@ -311,6 +311,7 @@ class Board:
  (attr exclude_from_pos_files exclude_from_bom)
  (fp_text reference "TP**" (at 0 -1.6) (layer "F.SilkS") (effects (font (size 0.8 0.8)(thickness 0.15))))
  (fp_text value "{name}" (at 0 1.6) (layer "F.Fab") (effects (font (size 1 1)(thickness 0.15))))
+ (fp_circle (center 0 0)(end {float(d)/2+.25} 0)(stroke(width 0.05)(type default))(fill none)(layer "F.CrtYd"))
  (pad "1" smd circle (at 0 0)(size {d} {d})(layers "F.Cu" "F.Mask"))
 )
 ''')

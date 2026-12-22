@@ -2,15 +2,15 @@
 
 **[B:MIX P5 · A2.10 production layout](../boards/B-MIX-P5/README.md)** uses one four-layer Economic panel. [Factory ZIP](../boards/B-MIX-P5/Order/B-MIX-P5-Gerbers.zip) · [BOM](../boards/B-MIX-P5/Order/BOM.csv) · [Top placement](../boards/B-MIX-P5/Order/CPL.csv) · [Schematic with Stack](../boards/B-MIX-P5/B-MIX/B-MIX.pdf) · [Preview](../boards/B-MIX-P5/Preview.png)
 
-Pair only P5 Face with P5 Engine. The [connector assignments](../boards/B-MIX-P5/Core/Stack.csv) changed after P4. The shared 13-page schematic below supplies the circuit for P5. The [P5 project](../boards/B-MIX-P5/B-MIX/B-MIX.kicad_pro) adds the 14th sheet for the two mating rows. On P5, use the [20 Engine rear pads](../boards/B-MIX-P5/Test-points.svg) and J703 tip and ring for the two headphone checks.
+Pair only P5 Face with P5 Engine. The [connector assignments](../boards/B-MIX-P5/Core/Stack.csv) changed after P4. The 14-sheet P5 project is the single B:MIX schematic. The kicad/B-MIX shortcut opens that same project, including its two stack rows. On P5, use the [20 Engine rear pads](../boards/B-MIX-P5/Test-points.svg) and J703 tip and ring for the two headphone checks.
 
 **[B:MIX P4 R3](../boards/B-MIX-P4/README.md) implements A2.10.** The [panel map](../boards/B-MIX/Panel-map-P1.csv) still matches A2.9. [B:SEND P1](../boards/B-SEND/README.md) and [B:CV P1](../boards/B-CV/README.md) each use one four-layer Economic panel and two stacked boards. Nothing has been built or measured yet. See [hardware preparation](../PREPARATION.md) and the [1:1 fit study](Checks/fit.svg).
 
-[All 33 sheets](B-MIX-A2-schematics.pdf) · [Test results](Checks/results.txt) · [Panel references](Panel-map.csv) · [Header pinout](Connector-pinout.csv) · [Parts review](Parts-review.csv)
+[All 34 sheets](B-MIX-A2-schematics.pdf) · [Test results](Checks/results.txt) · [Panel references](Panel-map.csv) · [Header pinout](Connector-pinout.csv) · [Parts review](Parts-review.csv)
 
 | Open in KiCad | Review PDF | Pages | Files | Parts | Idle current, typical |
 |---|---|---:|---:|---:|---|
-| [B:MIX · 10 HP](B-MIX/B-MIX.kicad_pro) | [Stereo mixer](B-MIX/B-MIX.pdf) | 13 | 8 | 572 | 111 mA on +12 V, 77 mA on −12 V |
+| [B:MIX · 10 HP](B-MIX/B-MIX.kicad_pro) | [Stereo mixer](B-MIX/B-MIX.pdf) | 14 | 14 | 576 | 111 mA on +12 V, 77 mA on −12 V |
 | [B:SEND · 14 HP](B-SEND/B-SEND.kicad_pro) | [Stereo sends](B-SEND/B-SEND.pdf) | 11 | 7 | 273 | 67 mA on +12 V, 48 mA on −12 V |
 | [B:CV · 8 HP](B-CV/B-CV.kicad_pro) | [Balance and VCA](B-CV/B-CV.pdf) | 9 | 4 | 218 | 33 mA on +12 V |
 

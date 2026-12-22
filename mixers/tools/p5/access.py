@@ -122,6 +122,7 @@ def probes(boards):
             label = "VC" + channel.split("_")[1] + signal[-1]
         else:
             label = net.rsplit("/", 1)[-1]
+        assert f.GetValue() == label
         for field in (signals[label], f.Reference()):
             assert field.IsMirrored() and field.GetTextHeight() == 1000000
             assert field.GetDrawRotation().AsDegrees() == 0

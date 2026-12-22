@@ -6,7 +6,7 @@
 
 **[B:CV P1](boards/B-CV/README.md)** · [Build guide](boards/B-CV/Build.pdf) · [Factory ZIP](boards/B-CV/Order/B-CV-P1-Gerbers.zip)
 
-Pair only P5 Face with P5 Engine. The [connector assignments](boards/B-MIX-P5/Core/Stack.csv) changed after P4. The shared 13-page schematic below supplies the circuit for P5. The [P5 project](boards/B-MIX-P5/B-MIX/B-MIX.kicad_pro) adds the 14th sheet for the two mating rows. On P5, use the [20 Engine rear pads](boards/B-MIX-P5/Test-points.svg) and J703 tip and ring for the two headphone checks.
+Pair only P5 Face with P5 Engine. The [connector assignments](boards/B-MIX-P5/Core/Stack.csv) changed after P4. The 14-sheet P5 project is the single B:MIX schematic. The kicad/B-MIX shortcut opens that same project, including its two stack rows. On P5, use the [20 Engine rear pads](boards/B-MIX-P5/Test-points.svg) and J703 tip and ring for the two headphone checks.
 
 [All 33 schematic pages (PDF)](kicad/B-MIX-A2-schematics.pdf) · [Earlier A2.2 schematic bundle (ZIP)](downloads/B-MIX-A2.2-KiCad.zip) · [Circuit notes and cable guide](kicad/README.md)
 

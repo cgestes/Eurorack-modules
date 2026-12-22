@@ -60,7 +60,9 @@ class Module:
    if ref.startswith('TP'):
     assert m=='B-MIX' and set(a)=={'1'}
     assert t.find("property[@name='exclude_from_bom']") is not None
-    eq(val,a['1'].split('/')[-1])
+    name=a['1'].split('/')[-1]
+    if name in ('VC_L','VC_R'):name='VC'+a['1'].split('/')[1].split('_')[1]+name[-1]
+    eq(val,name)
    else:group[val,fp].append(ref)
    for x,y in PAIR.get(val,()):
     if a[x].startswith('unconnected-'):self.spare.append((val,a[y]));continue

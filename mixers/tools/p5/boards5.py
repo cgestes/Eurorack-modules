@@ -27,7 +27,7 @@ def xy(q):
     return [round(q.x / 1e6 - 100, 6), round(q.y / 1e6 - 40, 6)]
 
 
-REQUIRE_COURTYARDS = False
+REQUIRE_COURTYARDS = True
 
 
 def configure(name):
@@ -107,6 +107,7 @@ def rear_probes(b, file, pads, changes):
         f.FindPadByNumber("1").SetNet(b.FindNet(net))
         x, y = changes["labels"][ref]
         label = f.GetValue() if number < 11 else f"VC{(number-11)//2+1}{'LR'[(number-11)%2]}"
+        f.SetValue(label)
         signal = p.PCB_TEXT(b)
         signal.SetText(label)
         b.Add(signal)

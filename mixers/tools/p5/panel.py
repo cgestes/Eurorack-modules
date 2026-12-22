@@ -7,8 +7,8 @@ SHEET = (60, 40)
 RAIL, GAP, TAB = 5, 2, 4.6
 LEFT = {"Face": 7, "Engine": 58.73}
 SIZE = (115.46, H)
-FIDS = [(2.5, 12), (112.96, 17), (2.5, 98)]
-TOOLING = 1.152
+FIDS = [(3.85, 12), (111.61, 17), (3.85, 98)]
+TOOLING = 2.0
 HOLES = [(2.5, 5), (112.96, 5), (112.96, 105)]
 # First stock P4 right edge reversed, then the common break, then Engine right.
 STATIONS = [(16.75, 48.75, 80.75), (9.75, 42, 88.75), (7, 49, 104.75)]

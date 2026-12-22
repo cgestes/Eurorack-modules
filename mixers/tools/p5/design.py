@@ -1,5 +1,7 @@
 """P5 production schematic. Share the A2.10 circuit generator, keep older builds intact."""
 
+import hashlib
+import json
 import tempfile
 import shutil
 import subprocess
@@ -148,8 +150,7 @@ def stack(b):
     )
 
 
-def schematic():
-    OUT.mkdir(exist_ok=True)
+def build_mixer(destination, meta):
     b = Board("B-MIX", "Six-channel stereo mixer    /    P5    /    10 HP", g.INFO)
     for i in "123456":
         g.channel(b, i)
@@ -189,8 +190,13 @@ def schematic():
             "A2.10 with 20 Engine rear pads. Check PH_L and PH_R at J703 tip and ring.",
         ),
     )
+    b.save(destination, meta)
+
+
+def schematic():
+    OUT.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as td:
-        b.save(Path(td), {})
+        build_mixer(Path(td), {})
         shutil.copytree(Path(td) / "B-MIX", SCH, dirs_exist_ok=True)
 
 
@@ -226,21 +232,18 @@ def verify(work):
         ["kicad-cli", "sch", "erc", "--exit-code-violations", "-o", str(work / "P5.erc"), str(src)],
         check=True,
     )
-    old, circuit = netlist(ROOT / "kicad/B-MIX/B-MIX.kicad_sch", work / "original.xml")
     new, pins = netlist(src, work / "P5.xml")
-    assert len(old) == 594 and len(circuit) == 1554
-    for ref, contact, net in [("TP9", "T", "PH_L"), ("TP10", "R", "PH_R")]:
-        assert circuit.pop((ref, "1")) == circuit["J703", contact] == "/Headphones/" + net
-        del old[ref]
-    assert old["TP6"] == ("RAW_N", "MixerLocal:TestPad_1.0mm")
-    old["TP6"] = ("RAW_N", "MixerLocal:TestPad_1.5mm")
-    assert new.keys() == old.keys() | STACK.keys() and old.items() <= new.items()
-    expect = {k: ALIAS.get(n, n) for k, n in circuit.items()}
+    # Freeze all A2.10 production connections and packages from 61a5e44, with
+    # only the twelve channel-specific probe values substituted before hashing.
+    normalized = json.dumps([sorted(new.items()), sorted(pins.items())]).encode()
+    assert len(new) == 596 and len(pins) == 1696
+    assert (
+        hashlib.sha256(normalized).hexdigest()
+        == "511be64dc6366ec4abe08154fdf5cf259cc2f09a3139c4e074ca8ebd2d25de12"
+    )
     for ref, (_, _, row) in STACK.items():
-        expect.update({(ref, str(i)): n for i, n in enumerate(ROWS[row], 1)})
-    diff = [(k, n, pins.get(k)) for k, n in expect.items() if pins.get(k) != n]
-    assert not diff and len(pins) == len(expect) == 1696, (len(diff), diff[:12])
-    print("All 1552 retained A2.10 pins plus 144 stack pins match. TP9/10 use J703.")
+        assert [pins[ref, str(i)] for i in range(1, 37)] == ROWS[row]
+    print("All 1696 production pins match 61a5e44, including 144 stack pins.")
     return new, pins
 
 

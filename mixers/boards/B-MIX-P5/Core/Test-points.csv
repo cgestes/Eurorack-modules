@@ -1,6 +1,6 @@
 Reference,Net,Board,Side,Diameter mm,X from left mm,Y from top mm,X from rear left mm,Rear label,Exposed gap mm,Nearest exposed part
 TP1,+12A,Engine,Bottom,1.5,16.2,91.05,33.53,+12A,3.14,J711
-TP2,-12A,Engine,Bottom,1.5,23.4,89.05,26.33,-12A,1.9,TP21
+TP2,-12A,Engine,Bottom,1.5,23.25,90.35,26.48,-12A,3.2,TP21
 TP3,+5C,Engine,Bottom,1.5,30.5,58.55,19.23,+5C,2.35,J712
 TP4,GND,Engine,Bottom,1.5,22.9,58.55,26.83,GND,6.1,TP3
 TP5,/Supply/RAW_P,Engine,Bottom,1.5,42.8,96.85,6.93,RAW_P,7.9202,J712
@@ -17,5 +17,5 @@ TP17,/Channel_4/VC_L,Engine,Bottom,1.5,20.8,50.95,28.93,VC4L,4.7386,TP15
 TP18,/Channel_4/VC_R,Engine,Bottom,1.5,30.6,50.95,19.13,VC4R,2.25,J712
 TP19,/Channel_5/VC_L,Engine,Bottom,1.5,21.8,79.55,27.93,VC5L,4.6058,TP21
 TP20,/Channel_5/VC_R,Engine,Bottom,1.5,27.1,72.85,22.63,VC5R,5.7522,J712
-TP21,/Channel_6/VC_L,Engine,Bottom,1.5,22.8,85.65,26.93,VC6L,1.9,TP2
+TP21,/Channel_6/VC_L,Engine,Bottom,1.5,22.8,85.65,26.93,VC6L,3.2,TP2
 TP22,/Channel_6/VC_R,Engine,Bottom,1.5,31.3,88.75,18.43,VC6R,1.55,J712

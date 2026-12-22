@@ -41,6 +41,7 @@ def audit(file, board, w):
     assert board.GetCopperLayerCount() == 4
     ds = json.loads(file.with_suffix(".kicad_pro").read_text())["board"]["design_settings"]
     assert not ds["drc_exclusions"] and "warning" not in ds["rule_severities"].values()
+    assert ds["rule_severities"]["missing_courtyard"] == "error"
     rules = ds["rules"]
     assert rules["min_text_height"] == 1 and rules["min_silk_clearance"] == 0.15
     assert (
@@ -60,6 +61,41 @@ def audit(file, board, w):
         ground_vias=len(grounds),
         hole_to_smd_mm=holes["tightest_hole_to_smd_pad_mm"],
     )
+    if name == "Engine":
+        raw = [v for v in vias if v.GetNetname() == "/Supply/RAW_N"]
+        assert len(raw) == 2
+        a, b = [xy(v.GetPosition()) for v in raw]
+        assert math.dist(a, b) < 1.0
+        result["raw_negative_vias"] = len(raw)
+        pts = [xy(board.FindFootprintByReference(r).GetPosition()) for r in ("TP2", "TP21")]
+        gap = math.dist(*pts) - 1.5
+        assert gap >= 2.9
+        result["TP2_to_TP21_mm"] = round(gap, 3)
+    if name == "Face":
+        (hole,) = [
+            a
+            for a in board.FindFootprintByReference("J602").Pads()
+            if a.GetAttribute() == p.PAD_ATTRIB_NPTH
+        ]
+        x, y = xy(hole.GetPosition())
+
+        def clearance_to_hole(t):
+            a, b = xy(t.GetStart())
+            u, v = xy(t.GetEnd())
+            dx, dy = u - a, v - b
+            k = max(0, min(1, ((x - a) * dx + (y - b) * dy) / (dx**2 + dy**2)))
+            return (
+                math.hypot(x - a - k * dx, y - b - k * dy)
+                - (hole.GetDrillSize().x + t.GetWidth()) / 2e6
+            )
+
+        gap = min(
+            clearance_to_hole(t)
+            for t in board.GetTracks()
+            if t.GetNetname() == "OK_L" and not isinstance(t, p.PCB_VIA)
+        )
+        assert gap >= 0.3
+        result["OK_L_to_J602_mm"] = round(gap, 4)
     if name != "Engine":
         result["slots"] = face_slots(board)
     if name == "Panel":

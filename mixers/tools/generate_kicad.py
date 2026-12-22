@@ -94,14 +94,14 @@ def cell(p,x,y,ctrl):
  p.wire((x+16,y+3),(xo-13,y+3));p.left(xo-8,yo+3,G)
  return xo+12,yo
 
-def probe(p,number,x,y,net):
+def probe(p,number,x,y,net,value=None):
  # Local labels preserve the original hierarchical net names and channel instances.
  fp='MixerLocal:TestPad_1.0mm' if number==6 else None
- p.obj('Probe',x,y,net.lstrip('@'),ref=f'TP{number}',fp=fp)
+ p.obj('Probe',x,y,value or net.lstrip('@'),ref=f'TP{number}',fp=fp)
  p.left(x-3,y,net)
 
 def channel(b,i):
- p=Page(b,'Channel_'+i,'Stereo channel    /    Input buffer, VCA, level, mute and meter','One sheet, six copies. L normals to R. The level knob, the mute ramp and B:CV add up as decibels of attenuation.',file='Channel',tile=int(i),left=('CV',))
+ p=Page(b,'Channel_'+i,'Stereo channel    /    Input buffer, VCA, level, mute and meter','One channel per sheet. L normals to R. The level knob, the mute ramp and B:CV add up as decibels of attenuation.',tile=int(i),left=('CV',))
  p.heading(15,30,'01     AC input and inverting buffer');p.heading(112,30,'02     SSI2164 Class AB VCA')
  for j,s in enumerate('LR'):
   y=55+42*j;t=i+s
@@ -163,7 +163,7 @@ def channel(b,i):
  p.txt(16,214,'Use 0.1% resistors in the 68k, 20k and gain-sum positions. They set the left/right match.',.95)
  tile_power(p,(241,112),(290,112),pitch=9)
  for j,s in enumerate('LR'):
-  probe(p,9+2*int(i)+j,300,159+35*j,'VC_'+s)
+  probe(p,9+2*int(i)+j,300,159+35*j,'VC_'+s,'VC'+i+s)
 
 def summer(b,c):
  """One stereo bus. Used for the B:MIX main bus and, as a shared sheet, for the three B:SEND banks."""
@@ -431,13 +431,8 @@ def index(b,rows,notes):
 def build(dest):
  dest.mkdir(parents=True,exist_ok=False)
  meta={}
- b=Board('B-MIX','Six-channel stereo mixer    /    10 HP',INFO)
- for i in '123456':channel(b,i)
- summer(b,'M');headphones(b);indicators(b);links(b);supply(b)
- q=b.pages[1:]
- index(b,[(40,104,56,q[:3]),(72,104,56,q[3:6]),(108,155,130,q[6:8]),(130,155,130,q[8:10]),(152,155,130,q[10:])],
-  ('Class AB SSI2164 VCAs between OPA1679 stages. TLV9064 for control. No master level pot.','Everything a channel needs is on its own sheet, so its board layout can be repeated six times.'))
- b.save(dest,meta)
+ from p5.design import build_mixer
+ build_mixer(dest,meta)
  b=Board('B-SEND','Stereo send matrix, 6 x 3    /    14 HP',INFO)
  for j in (1,3,5):sends(b,j)
  for c in 'ABC':summer(b,c)
