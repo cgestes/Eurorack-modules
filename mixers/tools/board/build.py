@@ -5,6 +5,7 @@
 """
 import json
 import math
+import re
 import sys
 from pathlib import Path
 import pcbnew as p
@@ -96,6 +97,7 @@ def router_input(b, board):
     else:
         planes.update({name: (lo, y, hi, Y) for name, (lo, hi) in d.STRIPES.items()})
     names, pads, members = {}, [], {}
+    value = {f.GetReference(): f.GetValue() for f in b.GetFootprints()}
     for f in sorted(b.GetFootprints(), key=lambda f: f.GetReference()):
         for q in f.Pads():
             through = q.GetAttribute() in (p.PAD_ATTRIB_PTH, p.PAD_ATTRIB_NPTH)
@@ -109,14 +111,20 @@ def router_input(b, board):
                  p.PAD_SHAPE_ROUNDRECT: q.GetRoundRectCornerRadius() / 1e6}[shape]
             if q.GetAttribute() == p.PAD_ATTRIB_NPTH:    # 0.25 mm from a bare hole to copper
                 hx, hy, r = hx + .1, hy + .1, r + .1
+            if f.GetReference().startswith('HOLE'):      # nothing but ground under the screw heads and the spacer
+                hx = hy = r = d.SPACER_KEEP - d.CLEARANCE
             net = -1
             if q.GetNetname():
                 net = names.setdefault(q.GetNetname(), len(names))
                 members.setdefault(q.GetNetname(), []).append((f.GetReference(), q.GetNumber(), len(pads), through))
             pads.append((net, mask, int(through), c.x / 1e6 - d.OFFSET[0], c.y / 1e6 - d.OFFSET[1], hx, hy, r))
     widths = [d.TRACK, d.GROUND_TRACK, d.POWER_TRACK]
+    # 2: op-amp and VCA inputs that sum currents, 1: audio, 0: supplies and slow control voltages
+    def tone(name):
+        if name in d.POWER_NETS or name == 'GND' or re.match(r'(/.*/)?(KNOB|MUTE|PEAK|CV|LVL|VC_|V_|LIVE|MONO|OK_|TRIP)', name):
+            return 0
+        return 2 if name.endswith(('-−)', '-IN)')) and any(value[r] in ('OPA1679', 'SSI2164') for r, *_ in members[name]) else 1
     out = [' '.join(map(str, (x, y, X - x, Y - y, .1, d.CLEARANCE, d.VIA, d.DRILL, .3, via_rules.MIN_HOLE_TO_PAD_MM + .02, len(widths), *[w / 2 for w in widths]))), str(len(names))]
-    value = {f.GetReference(): f.GetValue() for f in b.GetFootprints()}
     for name in names:
         pins = members[name]
         regions, groups = [], []
@@ -134,7 +142,7 @@ def router_input(b, board):
                     groups.append((1 if name == 'GND' or r[0] in 'RC' and value[r] not in (values.C_ELEC, values.C_BULK) else 2, [i]))
         elif len(pins) > 1:
             groups = [(2 if name in d.POWER_NETS else 0, [i for *_, i, _ in pins])]
-        out.append(' '.join(map(str, (name.replace(' ', '_'), 3 if name.endswith(('-−)', '-IN)')) else 1, int(bool(regions)), len(regions), *[v for q in regions for v in q], len(groups),
+        out.append(' '.join(map(str, (name.replace(' ', '_'), 3 if name.endswith(('-−)', '-IN)')) else 1, int(bool(regions)), tone(name), len(regions), *[v for q in regions for v in q], len(groups),
                                       *[v for c, g in groups for v in (c, len(g), *g)]))))
     out += [str(len(pads))] + [' '.join(map(str, q)) for q in pads]
     return '\n'.join(out) + '\n', list(names)
@@ -205,6 +213,16 @@ def prepare(netlist, placements, board, folder):
         if value in ('470R / 0.5W', '22R / 0.5W'):
             f.SetField('Rating', '0.5 W')
             f.GetField('Rating').SetVisible(False)
+    for i, q in enumerate(d.SPACERS, 1 + d.BOARDS.index(board) * len(d.SPACERS)):      # not in the schematic, so marked as board only
+        lib, part = d.SPACER.split(':')
+        f = p.FootprintLoad(str(SHARED / (lib + '.pretty')), part)
+        f.SetFPID(p.LIB_ID(lib, part))
+        f.SetReference(f'HOLE{i}')
+        f.Reference().SetVisible(False)
+        f.Value().SetVisible(False)
+        f.SetAttributes(p.FP_EXCLUDE_FROM_BOM | p.FP_EXCLUDE_FROM_POS_FILES | p.FP_BOARD_ONLY)
+        b.Add(f)
+        f.SetPosition(at(*q))
     x, y, X, Y = d.OUTLINE
     edge = p.PCB_SHAPE(b, p.SHAPE_T_RECT)
     edge.SetStart(at(x, y))
@@ -273,6 +291,9 @@ def finish(board, folder):
         zone(b, 'GND', layer, inner)
     title = f'B:MIX {board.upper()}  {values.REV}'
     text(b, *d.TITLE[board], title, p.F_SilkS if board == 'main' else p.B_SilkS)
+    for ref, (x, y, _, side) in d.fixed().items() if board == 'control' else ():
+        if ref[0] == 'D':                                # green and red LEDs look alike before they light up
+            text(b, x, y - 1.5, b.FindFootprintByReference(ref).GetValue()[0], p.F_SilkS, .8)
     for s in d.MARKS[board]:
         text(b, *s[:3], p.B_SilkS, *s[3:])
     p.ZONE_FILLER(b).Fill(b.Zones())

@@ -19,7 +19,7 @@ static int NX, NY, N; static double G, X0, Y0, CLR, VIA, DRILL, EDGE, HOLEPAD;
 static const double EPS = .012;                  // covers the space between grid points
 struct Pad { int net, mask, th; double x, y, hx, hy, r; vector<int> cells; };
 struct Region { double x, y, X, Y; };
-struct Net { string name; int cls; bool plane; double stiff; vector<Region> regions; vector<vector<int>> groups; vector<int> clsOf;
+struct Net { string name; int cls; bool plane; double stiff; int tone; vector<Region> regions; vector<vector<int>> groups; vector<int> clsOf;
              vector<array<int,2>> dummy; vector<int> path[2]; vector<vector<int>> seg; vector<int> segCls; vector<int> vias; int fails = 0; };
 static vector<double> HW;                          // half widths, the last class is the via
 static vector<Pad> P; static vector<Net> M;
@@ -44,6 +44,14 @@ template <class F> static void cover(const Net &n, F f) {   // every (class, lay
 }
 static void stamp(const Net &n, int d) { cover(n, [&](int c, int l, int q) { occ[l][c][q] += d; }); }
 static inline bool viaStatic(int c, int net) { return anyPad[c] >= HOLEPAD + DRILL / 2 && foreign(0, c, net) >= VIA / 2 + CLR + EPS && foreign(1, c, net) >= VIA / 2 + CLR + EPS; }
+// Crosstalk. tone 1: carries audio, 2: a quiet node that must not pick it up. aura[t-1] is how close tracks and pads of tone t are,
+// about 1 beside a parallel track at the smallest spacing. It falls with the gap like the coupling between two tracks does.
+static vector<float> aura[2][2]; static vector<pair<pair<int,int>, float>> glow; static double SHY = 8;
+static double coupling(double gap) { return gap > .8 ? 0 : exp(-(max(gap, .15) - .15) / .19); }
+static void shine(const Net &n, float d) { if (!n.tone) return;
+  for (int c : n.vias) for (int y = -10; y <= 10; y++) for (int x = -10; x <= 10; x++) { int u = c % NX + x, v = c / NX + y; if (u >= 0 && v >= 0 && u < NX && v < NY) for (auto &a : aura[n.tone - 1]) a[id(u, v)] += d * coupling(hypot(x, y) * G - VIA / 2 - .1); }
+  for (auto &s : n.seg) for (int q : s) { int x = q % N % NX, y = q % N / NX; auto &a = aura[n.tone - 1][q / N];
+  for (auto &g : glow) { int u = x + g.first.first, v = y + g.first.second; if (u >= 0 && v >= 0 && u < NX && v < NY) a[id(u, v)] += d * g.second; } } }
 static double VIACOST = 14; static double pf = .5; static bool hard = false;
 static vector<float> best; static vector<int> from; static vector<int> seen; static int seenNow = 0; static vector<uint8_t> tree; static vector<uint8_t> ownVia;
 static bool edgeOK(int c, double h) { int x = c % NX, y = c / NX; double a = min(min(x, NX - 1 - x), min(y, NY - 1 - y)) * G; return a >= EDGE + h; }
@@ -58,7 +66,8 @@ static bool connect(int ni, int cls, const vector<int> &src, const vector<uint8_
   int end = -1; bool viaEnd = false; double endCost = 1e18; int endAt = -1;
   auto inPlane = [&](int c) { double x = X0 + (c % NX) * G, y = Y0 + (c / NX) * G; for (auto &r : n.regions) if (x > r.x && x < r.X && y > r.y && y < r.Y) return true; return false; };
   auto viaPrice = [&](int c) { if (!viaStatic(c, ni) || !edgeOK(c, VIA / 2) || ownVia[c] == 1) return -1.;
-    int o = occ[0][nc - 1][c] + 0; int o2 = occ[1][nc - 1][c]; o = max(o, o2); if (hard && o) return -1.; return VIACOST * (1 + hist[2][c]) * (1 + pf * o) + (o ? 4 * pf * o : 0) + VIACOST * (n.stiff - 1) * .5; };
+    int o = occ[0][nc - 1][c] + 0; int o2 = occ[1][nc - 1][c]; o = max(o, o2); if (hard && o) return -1.; double near = hard && n.tone ? 5 * SHY * n.stiff * max(0.f, aura[2 - n.tone][0][c] + aura[2 - n.tone][1][c]) : 0;
+    return VIACOST * (1 + hist[2][c]) * (1 + pf * o) + (o ? 4 * pf * o : 0) + VIACOST * (n.stiff - 1) * .5 + near; };
   while (!q.empty()) {
     auto [f, s] = q.top(); q.pop(); int l = s / N, c = s % N; double g = best[s];
     if (f > g + H(c) + 1e-3) continue; if (f >= endCost) break;
@@ -68,6 +77,7 @@ static bool connect(int ni, int cls, const vector<int> &src, const vector<uint8_
     for (int d = 0; d < 8; d++) { int u = x + DX[d], v = y + DY[d]; if (u < 0 || v < 0 || u >= NX || v >= NY) continue; int t = id(u, v);
       if (foreign(l, t, ni) < h + CLR + EPS || !edgeOK(t, h)) continue; int o = occ[l][cls][t]; if (hard && o) continue;
       double w = (d < 4 ? 1 : 1.4142) * ((1 + hist[l][t]) * (1 + pf * o) + n.stiff - 1) + (pd >= 0 && pd != d ? .25 : 0);
+      if (hard && n.tone) w += (d < 4 ? 1 : 1.4142) * SHY * max(0.f, aura[2 - n.tone][l][t]) * n.stiff;
       relax(l * N + t, g + w, s); }
     double v = ownVia[c] == 2 ? 0 : viaPrice(c); int t = (1 - l) * N + c;
     if (v >= 0 && foreign(1 - l, c, ni) >= h + CLR + EPS) relax(t, g + v, s);
@@ -122,7 +132,7 @@ int main(int argc, char **argv) {
   double seconds = atof(argv[1]); double CAP = argc > 3 ? atof(argv[3]) : 60, INC = argc > 4 ? atof(argv[4]) : .12; mt19937 rng(argc > 2 ? atoi(argv[2]) : 1);
   double W, Hh; int np, nn, k; cin >> X0 >> Y0 >> W >> Hh >> G >> CLR >> VIA >> DRILL >> EDGE >> HOLEPAD >> k; HW.resize(k); for (double &h : HW) cin >> h; HW.push_back(VIA / 2); nc = HW.size();
   NX = lround(W / G) + 1; NY = lround(Hh / G) + 1; N = NX * NY;
-  cin >> nn; M.resize(nn); for (auto &n : M) { int r, g; cin >> n.name >> n.stiff >> n.plane >> r; n.regions.resize(r); for (auto &q : n.regions) cin >> q.x >> q.y >> q.X >> q.Y; cin >> g; n.groups.resize(g); n.clsOf.resize(g); for (int i = 0; i < g; i++) { int m; cin >> n.clsOf[i] >> m; n.groups[i].resize(m); for (int &p : n.groups[i]) cin >> p; } }
+  cin >> nn; M.resize(nn); for (auto &n : M) { int r, g; cin >> n.name >> n.stiff >> n.plane >> n.tone >> r; n.regions.resize(r); for (auto &q : n.regions) cin >> q.x >> q.y >> q.X >> q.Y; cin >> g; n.groups.resize(g); n.clsOf.resize(g); for (int i = 0; i < g; i++) { int m; cin >> n.clsOf[i] >> m; n.groups[i].resize(m); for (int &p : n.groups[i]) cin >> p; } }
   cin >> np; P.resize(np); for (auto &p : P) cin >> p.net >> p.mask >> p.th >> p.x >> p.y >> p.hx >> p.hy >> p.r;
   if (!cin) { fprintf(stderr, "bad input\n"); return 2; }
   for (int l = 0; l < 2; l++) { stat_[l].assign(N, {9, 9, -2}); occ[l].assign(nc, vector<uint16_t>(N, 0)); } for (auto &h : hist) h.assign(N, 0); anyPad.assign(N, 9); mark.assign(N, 0);
@@ -147,7 +157,18 @@ int main(int argc, char **argv) {
     shuffle(next.begin(), next.end(), rng); todo = next; pf = min(pf * 1.25, CAP);
   }
   if (!bad && !fails) { hard = true; pf = 0; for (auto &h : hist) fill(h.begin(), h.end(), 0);   // legal: now shorten, never crossing
-    double w = wire(); for (int r = 0; r < 4 && el() < seconds * 1.5; r++) { for (int i : order) { Net keep = M[i]; stamp(M[i], -1); if (!routeNet(i)) M[i] = keep; stamp(M[i], 1); } double u = wire(); fprintf(stderr, "shorten %.0f -> %.0f mm\n", w, u); if (u > w * .998) break; w = u; } }
+    for (auto &t : aura) for (auto &a : t) a.assign(N, 0);
+    double line = 0; for (int y = -10; y <= 10; y++) line += coupling(hypot(.35, y * G) - .2);
+    for (int y = -10; y <= 10; y++) for (int x = -10; x <= 10; x++) if (double k = coupling(hypot(x, y) * G - .2)) glow.push_back({{x, y}, (float)(k / line)});
+    for (auto &p : P) if (p.net >= 0 && M[p.net].tone) for (int y = max(0, (int)((p.y - p.hy - 1 - Y0) / G)); y <= min(NY - 1, (int)((p.y + p.hy + 1 - Y0) / G)); y++) for (int x = max(0, (int)((p.x - p.hx - 1 - X0) / G)); x <= min(NX - 1, (int)((p.x + p.hx + 1 - X0) / G)); x++)
+      for (int l = 0; l < 2; l++) if (p.mask >> l & 1) aura[M[p.net].tone - 1][l][id(x, y)] += coupling(padDist(p, X0 + x * G, Y0 + y * G) - .1);
+    for (auto &n : M) shine(n, 1);
+    // What a quiet net picks up, in mm of parallel track at the smallest spacing.
+    auto noise = [&] { double s = 0; for (auto &n : M) if (n.tone == 2) for (auto &v : n.seg) for (int q : v) s += G * aura[0][q / N][q % N]; return s; };
+    stable_sort(order.begin(), order.end(), [&](int a, int b) { return (M[a].tone == 2) > (M[b].tone == 2); });
+    for (int r = 0; r < 8 && el() < seconds * 1.5; r++) { double w = wire(), z = noise();
+      for (int i : order) { Net keep = M[i]; stamp(M[i], -1); shine(M[i], -1); if (!routeNet(i)) M[i] = keep; stamp(M[i], 1); shine(M[i], 1); }
+      double u = wire(), y = noise(); fprintf(stderr, "shorten %.0f -> %.0f mm, pickup %.1f -> %.1f mm\n", w, u, z, y); if (r && u > w * .998 && y > z * .98) break; } }
   int left = 0; for (auto &n : M) { left += conflicts(n, false, 0) + n.fails; if (conflicts(n, false, 0) || n.fails) fprintf(stderr, "open %s\n", n.name.c_str()); }
   // Ground stitching: one via about every 5 mm wherever there is room, to tie the outer pours to the plane.
   if (!left) for (int i = 0; i < nn; i++) if (M[i].name == "GND") { int added = 0; for (int y = 25; y < NY; y += 50) for (int x = 25; x < NX; x += 50) { int pick = -1; double d = 1e9;

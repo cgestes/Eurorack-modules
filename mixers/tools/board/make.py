@@ -17,7 +17,7 @@ import design as d
 CLI = os.environ.get('KICAD_CLI') or '/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli'
 KPY = '/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3'
 CHECKS = d.MIXERS / 'kicad/Checks'
-ROUTE_SECONDS = '110'
+ROUTE_SECONDS = '300'                    # a limit for a busy computer. The router stops as soon as it is done
 
 
 def sh(*args, **kw):

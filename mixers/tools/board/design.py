@@ -103,7 +103,13 @@ def fixed():
 
 
 # Supply regions of the main board on In2, as x ranges. The control board has one +5C plane there.
-STRIPES = {'+5C': (0.6, 16.0), '-12A': (16.0, 31.5), '+12A': (31.5, 49.88)}
+# The audio chips stand on the left, so +12 V lies under them. FEED is the longest copper from a chip pin to its plane.
+STRIPES = {'+12A': (0.6, 16.8), '-12A': (16.8, 24.0), '+5C': (24.0, 49.88)}
+FEED = 25.0
+
+# M2.5 screws through both boards, with an 11 mm spacer between them. No part and no track within SPACER_KEEP of the centre.
+SPACERS = ((29.0, 25.9), (29.0, 89.9))
+SPACER, SPACER_KEEP = 'MountingHole:MountingHole_2.7mm_M2.5', 2.9
 
 # Silkscreen, x and y in panel millimetres.
 TITLE = {'control': (30.0, 10.5), 'main': (9.0, 116.6)}

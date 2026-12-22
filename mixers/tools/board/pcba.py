@@ -30,6 +30,8 @@ BITE, PITCH, OUT = 0.6, 1.0, 0.15                                 # breakaway ho
 HOLES = [(2.5, 3.5), (2.5, H - 3.5), (SIZE[0] - 2.5, 3.5), (SIZE[0] - 2.5, H - 3.5)]
 FIDUCIALS = [(3.85, 9.0), (3.85, H - 9.0), (SIZE[0] - 3.85, 12.0)]   # three, so that the panel fits one way only
 
+NOT_PARTS = ('BITE', 'TOOL', 'FID', 'HOLE')
+
 
 def at(x, y):
     return p.VECTOR2I(mm(round(x + SHEET[0], 4)), mm(round(y + SHEET[1], 4)))
@@ -245,7 +247,7 @@ def files(folder, output):
     zero = b.GetDesignSettings().GetAuxOrigin()
     bom, hand, cpl, worst = collections.defaultdict(list), collections.defaultdict(list), [], {}
     nat = lambda r: (r.rstrip('0123456789'), int(r[len(r.rstrip('0123456789')):]))
-    for f in sorted((f for f in b.GetFootprints() if not f.GetReference().startswith(('BITE', 'TOOL', 'FID'))), key=lambda f: nat(f.GetReference())):
+    for f in sorted((f for f in b.GetFootprints() if not f.GetReference().startswith(NOT_PARTS)), key=lambda f: nat(f.GetReference())):
         ref, value, shape = f.GetReference(), f.GetValue(), str(f.GetFPID().GetLibItemName())
         if not f.GetAttributes() & p.FP_SMD or value in parts.HAND or f.IsFlipped():
             hand[value, shape].append((ref, 'main' if d.board_of(ref) == 'main' else 'control', 'bottom' if f.IsFlipped() else 'top'))
@@ -285,7 +287,7 @@ def files(folder, output):
             *parts.JLC.get((v, s), ('', parts.HAND.get(v, '')))) for (v, s), r in hand.items()])
     placed = [r for v in bom.values() for r in v]
     by_hand = [q[0] for v in hand.values() for q in v]
-    everything = {f.GetReference() for f in b.GetFootprints() if not f.GetReference().startswith(('BITE', 'TOOL', 'FID'))}
+    everything = {f.GetReference() for f in b.GetFootprints() if not f.GetReference().startswith(NOT_PARTS)}
     assert sorted(placed) == sorted(r[0] for r in cpl) and len(placed) + len(by_hand) == len(set(placed) | set(by_hand)) == len(everything)
     assert {r[3] for r in cpl} == {'Top'}, 'the machine works on one side only'
     small = sum(b.FindFootprintByReference(r).GetAttributes() & p.FP_SMD > 0 for r in by_hand)

@@ -20,12 +20,15 @@ Two 4-layer boards, 49.28 × 110 mm each, plug together behind the panel. Each b
 
 | Board | Carries | Machine side | Track | Vias |
 |---|---|---|---:|---:|
-| [Control](B-MIX/B-MIX-control.kicad_pcb), behind the panel | Panel parts, input filters, switch logic, meters, headphone amplifier | Rear | 1.7 m | 416 |
-| [Main](B-MIX/B-MIX-main.kicad_pcb), at the rear | Audio path, VCAs, gain control, main bus, power, cable headers | Front | 3.9 m | 715 |
+| [Control](B-MIX/B-MIX-control.kicad_pcb), behind the panel | Panel parts, input filters, switch logic, meters, headphone amplifier | Rear | 1.8 m | 419 |
+| [Main](B-MIX/B-MIX-main.kicad_pcb), at the rear | Audio path, VCAs, gain control, main bus, power, cable headers | Front | 3.8 m | 732 |
 
-- **Layers:** signals on the outer two, solid ground on In1. In2 is +5 V on the control board, and +5, −12 and +12 V side by side on the main board. No signal runs on an inner layer.
+- **Layers:** signals on the outer two, solid ground on In1. In2 is +5 V on the control board, and +12, −12 and +5 V side by side on the main board, seen from the front. No signal runs on an inner layer.
 - **Rules:** 0.2 mm tracks, 0.15 mm clearance, 0.5/0.3 mm vias, no via in a solder pad. Supplies use 0.5 mm, with 0.3 mm at chip pins. Surface-mount bodies stay 2.5 mm from the board edge.
+- **Supply feeds:** chips take their supply from the planes. On the main board the +12 V feeds of U712 and U708 are 16 mm long, and the −12 V and +5 V feeds are under 8 mm. The ferrites FB701 and FB702 reach the ±12 V planes through 26 and 33 mm of 0.5 mm track, about 25 and 32 mΩ.
 - **Stack:** two rows of 36 pins at 2.54 mm carry 40 nets, with a ground beside each input. Nominal gap 11 mm (8.5 mm socket, 2.5 mm header).
+- **Spacers:** two M2.5 holes at x = 29.0 mm, y = 25.9 and 89.9 mm, go through both boards. Fit an 11 mm spacer in each, up to 5 mm across the flats, and fit the screws on the control board before the panel. The holes are not in the schematic.
+- **Crosstalk:** the router keeps audio tracks away from the op-amp and VCA summing inputs.
 
 [DRC](Checks/B-MIX-boards.drc.txt) finds nothing on either board at any severity. The [board report](Checks/B-MIX-boards.json) shows that the two boards together have every part, value and pad net of the schematic, and that the stack pins meet.
 
@@ -46,10 +49,12 @@ The files are for JLCPCB. Both boards sit in [one panel](B-MIX/B-MIX-panel.kicad
 |---|---:|---|
 | SSI2164 (SOIC-16, not sold by JLCPCB) | 3 | Main board, rear |
 | TLV9064 (SOIC-14) | 6 | Main board, rear |
-| LEDs (0402) | 16 | Control board, front |
+| LEDs (0402), marked G and R on the board | 16 | Control board, front |
 | Jacks, pots, switches, headers and stack rows | 37 | Both boards |
 
 The green LEDs must be the 2 V yellow-green kind. A 3 V emerald green would not light fully from +5 V.
+
+Solder U202, U402 and U602 before the stack rows. Their pads are 0.7 mm from the stack pins. On the control board, 40 joints of the panel parts and stack pins are within 1 mm of a 0402 part, so use a fine tip.
 
 `tools/board/export.py` writes these files. It stops if a board differs from the one that passed DRC.
 
@@ -57,9 +62,9 @@ The green LEDs must be the 2 V yellow-green kind. A 3 V emerald green would not 
 
 - Look at the rotation of every chip, diode, transistor and electrolytic in JLCPCB's placement preview. The angles were computed from its footprints, not tested on an order.
 - Ask JLCPCB whether it accepts two different boards in one panel, and at what price.
-- Look through the main-board layout by eye, mainly the VCA inputs and the bus. Four op-amp summing nodes there are 19 to 33 mm long (U201D, U601B, U401D, U601D). No tool here predicts crosstalk or noise.
-- Twelve bypass capacitors are on the opposite side of their chip, because the rear chips are soldered by hand. C419 sits 3.5 mm from its supply pin, the others within 2 mm. All go straight into the planes.
-- Dry-fit the stack, the panel parts and the four cables. The two 36-pin rows also hold the boards together, so decide whether a spacer is needed.
+- Look through the main-board layout by eye, mainly the VCA inputs and the bus. The longest VCA output node is 20 mm (U601D). A calculation from the spacing of the tracks puts leakage between channels, between left and right, and past a closed mute at −93 dB or less at 20 kHz, and about 26 dB lower at 1 kHz. It leaves out noise, the cables and coupling inside the chips. Measure it on the first board.
+- Twelve bypass capacitors are on the opposite side of their chip, because the rear chips are soldered by hand. C419 sits 3.5 mm from its supply pin, the others within 2 mm. The ground pad of C730 is 3.7 mm from the nearest ground via.
+- Dry-fit the stack, the spacers, the panel parts and the cables.
 - Small parts have no printed names. They are on the F.Fab and B.Fab layers.
 
 ## What changed in A2.9

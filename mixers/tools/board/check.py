@@ -8,6 +8,7 @@ that the two boards together are the schematic, that they plug into each other, 
 import collections
 import csv
 import hashlib
+import heapq
 import json
 import math
 import sys
@@ -28,6 +29,56 @@ def pos(item):
     return mm(v.x) - d.OFFSET[0], mm(v.y) - d.OFFSET[1]
 
 
+def feeds(b, net, plane):
+    """{(ref, pad): mm of track} from the nearest via into the plane to every pad of a supply net."""
+    tracks, vias = [], []
+    for t in b.GetTracks():
+        if t.GetNetname() == net:
+            (vias if t.Type() == p.PCB_VIA_T else tracks).append(t)
+    pads = [(f.GetReference(), q.GetNumber(), q) for f in b.GetFootprints() for q in f.Pads() if q.GetNetname() == net]
+    xy = lambda v: (v.x / 1e6, v.y / 1e6)
+    ends = [(xy(t.GetStart()), xy(t.GetEnd())) for t in tracks]
+    links = collections.defaultdict(list)
+    def link(u, v, length):
+        links[u].append((v, length))
+        links[v].append((u, length))
+    for i, (t, (a, e)) in enumerate(zip(tracks, ends)):
+        size = math.dist(a, e)
+        def along(c):
+            """Position on the track nearest to a point, and the distance to it."""
+            s = 0 if size == 0 else min(size, max(0, ((c[0] - a[0]) * (e[0] - a[0]) + (c[1] - a[1]) * (e[1] - a[1])) / size))
+            q = a if size == 0 else (a[0] + (e[0] - a[0]) * s / size, a[1] + (e[1] - a[1]) * s / size)
+            return s, math.dist(q, c), q
+        stops = [(0, (i, 0)), (size, (i, 1))]
+        for j, other in enumerate(ends):
+            if j != i and tracks[j].GetLayer() == t.GetLayer():
+                stops += [(along(c)[0], (j, k)) for k, c in enumerate(other) if along(c)[1] < .01]
+        for j, v in enumerate(vias):
+            s, gap, _ = along(xy(v.GetPosition()))
+            if gap < d.VIA / 2:
+                stops.append((s, ('via', j)))
+        for ref, number, q in pads:
+            if q.IsOnLayer(t.GetLayer()):
+                for c in (xy(q.GetPosition()), a, e):
+                    s, _, near = along(c)
+                    if q.HitTest(p.VECTOR2I(round(near[0] * 1e6), round(near[1] * 1e6))):
+                        stops.append((s, (ref, number)))
+                        break
+        stops.sort(key=lambda q: q[0])
+        for (s, u), (r, v) in zip(stops, stops[1:]):
+            link(u, v, r - s)
+    far = {('via', j): 0 for j, v in enumerate(vias) if plane.Contains(v.GetPosition())}
+    queue = [(0, str(k), k) for k in far]
+    while queue:
+        length, _, u = heapq.heappop(queue)
+        if length <= far[u]:
+            for v, more in links[u]:
+                if length + more < far.get(v, 1e9):
+                    far[v] = length + more
+                    heapq.heappush(queue, (far[v], str(v), v))
+    return {(r, n): far[r, n] for r, n, _ in pads if (r, n) in far}
+
+
 def main(netlist, folder, report):
     parts, nets = load(netlist)
     net_of = {(r, n): name for name, pins in nets.items() for r, n in pins}
@@ -37,8 +88,12 @@ def main(netlist, folder, report):
     # 1. The two boards together are the schematic: every part once, same value, footprint and net on every pad.
     seen = {}
     for name, b in boards.items():
+        holes = [f for f in b.GetFootprints() if f.GetReference().startswith('HOLE')]
+        assert sorted(tuple(round(v, 3) for v in pos(f)) for f in holes) == sorted(d.SPACERS), (name, 'spacer holes')
         for f in b.GetFootprints():
             ref = f.GetReference()
+            if f in holes:
+                continue
             assert ref not in seen, (ref, 'on both boards')
             seen[ref] = name
             where[ref] = f
@@ -108,6 +163,21 @@ def main(netlist, folder, report):
             if f.GetAttributes() & p.FP_SMD and f.GetReference() not in d.HAND_REAR and not f.GetValue() in ('GREEN', 'RED'):
                 assert ('B' if f.IsFlipped() else 'F') == d.MACHINE[name], (f.GetReference(), 'wrong side for the machine')
 
+        # 4d. Only ground copper under the screw heads and spacers, and no part within reach.
+        holes = [f for f in b.GetFootprints() if f.GetReference().startswith('HOLE')]
+        for hole in holes:
+            c = hole.GetPosition()
+            for t in b.GetTracks():
+                gap = mm(t.GetEffectiveShape().GetClearance(p.SHAPE_CIRCLE(c, 0)))
+                assert gap >= d.SPACER_KEEP - .01, (name, hole.GetReference(), t.GetNetname(), gap)
+            for f in b.GetFootprints():
+                for q in f.Pads() if f not in holes else ():
+                    shapes = [q.GetEffectiveShape(l) for l in (p.F_Cu, p.B_Cu) if q.IsOnLayer(l)]
+                    if q.HasHole():
+                        shapes.append(q.GetEffectiveHoleShape())
+                    gap = min((mm(s.GetClearance(p.SHAPE_CIRCLE(c, 0))) for s in shapes), default=99)    # 99: solder paste only
+                    assert gap >= d.SPACER_KEEP - .01, (name, hole.GetReference(), f.GetReference(), gap)
+
         # 5. Planes: one GND island on In1, no signal tracks on the inner layers.
         inner = [t for t in b.GetTracks() if t.Type() == p.PCB_TRACE_T and t.GetLayer() in (p.In1_Cu, p.In2_Cu)]
         assert not inner, 'track on a plane layer'
@@ -141,6 +211,18 @@ def main(netlist, folder, report):
         res['bypass_ground_via_worst'] = max(r[1] for r in rows)
         res['bypass_opposite_side'] = sum(r[4] != 'same side' for r in rows)
 
+        # 6b. Copper between each chip's supply pin and its plane.
+        long = []
+        for z in b.Zones():
+            rail = z.GetNetname()
+            if rail in d.RAILS:
+                pins = {(chip, pin[rail]) for chip, pin in ((r, d.SUPPLY.get(parts[r][0], {})) for r in seen if seen[r] == name) if rail in pin}
+                reach = feeds(b, rail, z.GetFilledPolysList(z.GetFirstLayer()))
+                assert pins <= set(reach), (name, rail, pins - set(reach))
+                long += [(round(reach[q], 1), rail, '.'.join(q)) for q in pins]
+        res['supply_feed_worst_mm'] = sorted(long, reverse=True)[:6]
+        assert max(long)[0] <= d.FEED, sorted(long, reverse=True)[:12]
+
         # 7. Supply tracks: length by width.
         wide = collections.Counter()
         for t in b.GetTracks():
@@ -161,4 +243,5 @@ def main(netlist, folder, report):
     print('PASS', len(seen), 'parts', len(net_of), 'pads agree with the schematic')
 
 
-main(*sys.argv[1:])
+if __name__ == '__main__':
+    main(*sys.argv[1:])

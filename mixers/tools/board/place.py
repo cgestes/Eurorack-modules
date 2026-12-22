@@ -16,6 +16,9 @@ KEEP = .30                                # room around through-hole pads
 
 
 def weight(name, pins, value):
+    kinds = {value[r] for r, _ in pins}
+    if re.search(r'-−\)$', name) and {'OPA1679', 'SSI2164'} <= kinds:      # the VCA's output current, which picks up hum and crosstalk
+        return 12
     if re.search(r'-[−+]\)$', name) and any(value[r] in ('OPA1679', 'SSI2164', 'TLV9064') for r, _ in pins):
         return 3
     if re.search(r'Net-\(U7\d\d[A-D]-IN\)', name):
@@ -60,6 +63,8 @@ def problem(data, board, start=None):
                 k = KEEP
                 obstacles.append((x + u - w / 2 - k, y + v - h / 2 - k, x + u + w / 2 + k, y + v + h / 2 + k, 3))
     obstacles += [(*box, 2) for box in d.RESERVED[board]]
+    k = d.SPACER_KEEP
+    obstacles += [(x - k, y - k, x + k, y + k, 3) for x, y in d.SPACERS]
     nets, stripes = [], []
     for name, pins in data['nets'].items():
         pins = [(r, n) for r, n in pins if r in parts]
