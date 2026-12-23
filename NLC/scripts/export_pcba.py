@@ -100,7 +100,7 @@ def export(slug):
 
 {receipt['status']}.
 
-Upload `../fabrication/{slug}-electronics-A0-PROTOTYPE.zip` as the **PCB Gerber ZIP**, then `{slug}-BOM.csv` and `{slug}-CPL.csv` for assembly. Order the panel ZIP separately as a bare board. These are matched prototype files, not a production release.
+Extract the [order archive](../../../output/jlcpcb/{slug}-JLCPCB-A0.zip). Upload `{slug}-electronics-A0-PROTOTYPE.zip` as the **PCB Gerber ZIP**, then `{slug}-BOM.csv` and `{slug}-CPL.csv` for assembly. Order the panel ZIP separately as a bare board. These are matched prototype files, not a production release.
 
 Use **Bottom** SMT assembly, two copper layers, 1.6 mm FR-4. The electronics dimensions fit JLCPCB Economic PCBA's published single-board limits. Choose a supported finish/colour combination (green, lead-free HASL is a conservative prototype choice). No top-side placement is requested. The CPL uses the same absolute origin as the Gerbers, X right / Y up, without mirroring bottom X. Rotation applies the Fabrication Toolkit bottom transform and package corrections; confirm every IC pin 1 and diode cathode in JLCPCB's final engineering placement preview against `../pdf/assembly-B.pdf` and `placement-audit.json`.
 

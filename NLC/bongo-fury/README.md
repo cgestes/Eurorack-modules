@@ -38,9 +38,9 @@ A hardware shopping list beyond the electronic BOM: six 6.35 mm shaft knobs (12.
 
 ## Prototype fabrication exports
 
-[Panel ZIP](output/fabrication/bongo-fury-panel-A0-PROTOTYPE.zip) · [Electronics ZIP](output/fabrication/bongo-fury-electronics-A0-PROTOTYPE.zip)
+[JLCPCB order archive](../output/jlcpcb/bongo-fury-JLCPCB-A0.zip)
 
-Each ZIP is a **separate PCB order**, with front/back copper, masks, white legends, outline and separate plated/non-plated drill files. The panel's PTH file is empty by design. Excellon slots use G85. Drill-map PDFs are outside the ZIPs. These are reviewable prototype exports, not a released production design; no order has been placed.
+The archive holds the electronics and panel Gerber ZIPs, plus the BOM and CPL. Each Gerber ZIP is a **separate PCB order**, with front/back copper, masks, white legends, outline and separate plated/non-plated drill files. The panel's PTH file is empty by design. Excellon slots use G85. Drill-map PDFs are outside the ZIPs. These are reviewable prototype exports, not a released production design; no order has been placed.
 
 - **Panel:** two-layer FR-4, 1.6 mm, 1 oz, **opaque black solder mask, white legend, ENIG**. Preserve all isolated decorative copper and mask openings. No copper-coloured ink or transparent mask is required. Request no added order markings on the front. Back artwork contains design attribution.
 - **Electronics:** two-layer FR-4, 1.6 mm, 1 oz; 0.25 mm general routing, 0.50 mm supply routing with documented clearance necks, 0.30 mm local bypass connections, 0.20 mm minimum track/clearance and 0.60 / 0.30 mm vias. The 3D image uses KiCad's default green mask; mask colour is an ordering choice. NPTH barrel holes and plated control slots must be retained. Use the BOM and a PCB fabrication-layer view for assembly; dense component references are on fabrication layers rather than all printed on the board.

@@ -1,7 +1,6 @@
 """Validate and export native KiCad prototype files. Refuses failing designs."""
 from pathlib import Path
 import hashlib,json,os,re,subprocess,sys,tempfile
-from zipfile import ZipFile,ZIP_DEFLATED
 from via_rules import require_clear,require_rule
 from check_manufacturing import require as require_manufacturing
 ROOT=Path(__file__).resolve().parents[1]
@@ -56,13 +55,9 @@ def export(slug,only_panel=False,only_electronics=False):
         layers='F.Cu,B.Cu,F.Mask,B.Mask,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts' if kind=='electronics' else 'F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts'
         run('pcb','export','gerbers','-l',layers,'-o',str(out)+os.sep,file)
         run('pcb','export','drill','--excellon-separate-th','--excellon-oval-format','alternate','--generate-map','--map-format','pdf','-o',str(out)+os.sep,file)
-        zpath=out.parent/(slug+'-'+kind+'-A0-PROTOTYPE.zip')
         exts=('.gtl','.gbl','.gts','.gbs','.gtp','.gbp','.gto','.gbo','.gm1','.drl','.gbr') if kind=='electronics' else ('.gtl','.gbl','.gts','.gbs','.gto','.gbo','.gm1','.drl','.gbr')
         files=[f for f in out.iterdir() if f.suffix in exts];assert len(files)>=8
-        with ZipFile(zpath,'w',ZIP_DEFLATED) as z:
-            for f in sorted(files):z.write(f,f.name)
-        with ZipFile(zpath) as z:assert z.testzip() is None
-        record[kind]={'board_sha256':digest(file),'zip_sha256':digest(zpath),'files':{f.name:digest(f) for f in files}}
+        record[kind]={'board_sha256':digest(file),'files':{f.name:digest(f) for f in files}}
     (v/'fabrication-files.json').write_text(json.dumps(record,indent=2)+'\n')
     if only_panel:
         print(slug,'panel exports complete',flush=True);return

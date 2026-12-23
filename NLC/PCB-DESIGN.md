@@ -36,7 +36,7 @@ Run commands from this `NLC/` directory using the interpreters and sequence in [
 
 - Run `scripts/check_mechanical_envelope.py` with KiCad Python after the final board save. It measures the native outline, pad and body envelope and records evidence tied to the board hash.
 - Run `scripts/print_references.py check <slug>` with KiCad Python after the final board save. It confirms that every reference is printed at JLCPCB's 1.0 mm minimum height, is clear of pads and parts, and is either nearest its own part or joined to it by a line.
-- Run `scripts/check_collection.py` to verify the collection's native reports, measured-board hashes and fabrication ZIP contents.
+- Run `scripts/check_collection.py` to verify the collection's native reports, measured-board hashes, fabrication files and order archives.
 - Keep each module's `.kicad_dru`, final layout measurements and export evidence together. The shared via guard and exporters enforce the method and clearance requirements described in the repository's PCB design guidelines.
 
 The [initial design review](DESIGN-REVIEW.md), [review follow-up](REVIEW-FOLLOWUP.md) and [rhythm design review](RHYTHM-DESIGN-REVIEW.md) record the source comparisons, corrections and remaining prototype checks. CAD validation does not establish physical fit or measured hardware performance.
