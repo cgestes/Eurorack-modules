@@ -16,7 +16,21 @@ PARTS = {
 assert JLC == {
     (value, row["Footprint"]): (row["JLCPCB Part #"], row["MPN"]) for value, row in PARTS.items()
 }, "Assembly candidates differ from the A2.9 manufacturer part map"
-assert {row["Tier"] for row in PARTS.values()} <= {"Basic", "Preferred", "Extended"}
+
+# Preferred is the catalog shorthand for JLCPCB's Extended (Preferred).
+# Only Economic orders get the waiver. Reject unknown tiers when pricing.
+ECONOMIC_FEE_WAIVED = {"Basic", "Preferred", "Extended (Preferred)"}
+assert {row["Tier"] for row in PARTS.values()} <= ECONOMIC_FEE_WAIVED | {"Extended"}
+
+
+def has_economic_loading_fee(tier):
+    if tier in ECONOMIC_FEE_WAIVED:
+        return False
+    if tier == "Extended":
+        return True
+    raise ValueError(f"Unknown JLCPCB tier: {tier}")
+
+
 ECONOMIC = {"Face": "Bottom", "Engine": "Top"}
 OPTIONS = [
     ("Economic", "Economic"),
@@ -40,7 +54,7 @@ def quote(boards, qty):
             loads = {
                 PARTS[p["value"]]["JLCPCB Part #"]
                 for p in selected
-                if std or PARTS[p["value"]]["Tier"] == "Extended"
+                if std or has_economic_loading_fee(PARTS[p["value"]]["Tier"])
             }
             feeders += len(loads) * (1.53 if std else 3.07)
             setup += 51.12 + 16.42 if std else 8.18 + 1.53

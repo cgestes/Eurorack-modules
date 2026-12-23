@@ -20,6 +20,7 @@ from parity5 import allocation, check
 os.environ.update(BMIX_ECONOMIC="P4", BMIX_OUTPUT=str(P4 / "Core"))
 sys.path.insert(0, str(HERE.parent / "pcba"))
 import drawing
+from pricing import has_economic_loading_fee
 from order import PARTS, M, placement, run, write
 from access import face_title_clearance, probes, label_distances
 from verify import bounds, bbox, clearance, face_slots, separation, sha, xy
@@ -478,7 +479,7 @@ def cost(stats, auto):
     assert stats["joints"] == 1293 and stats["unique_parts"] == 40
     for name, count, low, high in [("P4 R3", 2, 25, 40), ("P5", 1, 35, 60)]:
         loads = {(r["board"] if count == 2 else "", r["value"]) for r in auto}
-        charged = sum(PARTS[value]["Tier"] == "Extended" for _, value in loads)
+        charged = sum(has_economic_loading_fee(PARTS[value]["Tier"]) for _, value in loads)
         fees = round(8.18 * 2 + 1.53 * count + charged * 3.07 + stats["joints"] * 5 * 0.0016, 2)
         result.append(
             [name, 5, count, charged, fees, low, high, round(fees + low, 2), round(fees + high, 2)]

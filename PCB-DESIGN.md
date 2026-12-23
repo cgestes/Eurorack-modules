@@ -2,6 +2,10 @@
 
 Shared requirements for all our PCB designs.
 
+## JLCPCB assembly parts
+
+For Economic assembly, prefer **Basic** and **Extended (Preferred)** equally. JLCPCB waives the [feeder loading fee](https://jlcpcb.com/help/article/pcb-assembly-faqs) for both. Compare unit cost and available stock among parts that meet the required value, tolerance, rating, footprint and performance. Allow for the loading fee when an ordinary Extended part is needed. Verify the tier and availability in the live quote.
+
 ## Standard panel parts
 
 For all modules, favour [Thonk and Tayda panel parts](hardware/README.md) with the following specifications.

@@ -12,7 +12,7 @@ These are the owner's defaults. If a module departs from one, write the reason i
 - [ ] **Order:** one panel and one order for all the boards of a module. For five Doseur mixers this cut the assembly fees from about $100 to $83.
 - [ ] **No double-sided assembly on prototypes.** It adds about $58–68 per order, and parts JLCPCB doesn't sell, such as the SSI2164, are hand-soldered either way.
 - [ ] **Board-to-board connectors:** plain 2.54 mm headers, no spacers. The connectors hold the stack.
-- [ ] **Parts:** common JLCPCB parts, Basic or Preferred, well stocked.
+- [ ] For JLCPCB Economic assembly, give **Basic** and **Extended (Preferred)** parts equal priority. Both avoid the [feeder loading fee](https://jlcpcb.com/help/article/pcb-assembly-faqs). Check stock and specifications before choosing a part.
 - [ ] **No ESD protection on the jacks.** It is not common in Eurorack. Reverse-polarity protection is still [required](PCB-DESIGN.md#power-polarity-protection).
 - [ ] **When layouts compete, audio quality decides.** Then apply the cost savings to the winner.
 

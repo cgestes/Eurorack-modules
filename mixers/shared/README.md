@@ -6,6 +6,10 @@ Open the [module folders](../README.md) for production schematics, routed boards
 - [footprints](footprints/MixerLocal.pretty/) holds the six [panel hardware](../../hardware/README.md) footprints and two test pads. Each factory panel keeps its own tooling. Run the [hardware check](../../hardware/check_panel_parts.py) after changing a panel part. Temporary projects get their own library copies.
 - [tools](tools/) generates the circuits and boards. [projects.py](tools/projects.py) maps KiCad identifiers to folders. The [P5](../Doseur/README.md#reproduce) and [expander](tools/expand/README.md) instructions cover board generation and factory exports.
 
+## Choosing assembly parts
+
+Give Basic and Extended (Preferred) equal priority for [Economic assembly](../../PCB-DESIGN.md#jlcpcb-assembly-parts). The [parts table](tools/pcba/parts.csv) abbreviates Extended (Preferred) to `Preferred`. The cost model accepts either spelling and counts only ordinary `Extended` loads on Economic orders.
+
 ## Change the design
 
 Edit the sources and regenerate the circuits.
