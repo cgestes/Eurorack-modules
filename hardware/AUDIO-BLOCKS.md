@@ -1,6 +1,6 @@
 # Reusable Eurorack audio circuit blocks
 
-Vetted analog building blocks distilled from [B:MIX A2.8](../mixers/kicad/README.md), datasheet audits, and SPICE verification. Use these as starting points for future clean-audio Eurorack modules so pinout traps, noise regressions, and link crosstalk do not repeat.
+Vetted analog building blocks distilled from [B:MIX A2.8](../mixers/shared/circuits/README.md), datasheet audits, and SPICE verification. Use these as starting points for future clean-audio Eurorack modules so pinout traps, noise regressions, and link crosstalk do not repeat.
 
 > [!NOTE]
 > All numbers below are derived from manufacturer datasheets and idealized ngspice simulations (`B:MIX A2.8`). Hardware bench verification (noise floor, THD, thermal rise, and mute thump) is still required on the first prototype build.
@@ -31,7 +31,7 @@ Jack -> 2.2k -> [150p C0G to GND] -> 4.7uF/50V X7R (1206)
   * Keep `R_IN = R_FB = 20 kΩ` (or `15 kΩ`—`SSI2164` handles `1 mA` peak, 2× legacy `SSM2164`) for ~`3 dB` better SNR than legacy `33 kΩ` designs.
 * **AC coupling capacitor:** Do **not** spec `1 µF C0G` in `1206` (not manufactured/stockable). Use **`4.7 µF / 50 V X7R` (`1206`)**: into `68 kΩ`, `f_c = 0.50 Hz`, keeping AC voltage drop across the ceramic below `2.4%` at `20 Hz` so voltage-coefficient distortion stays negligible.
 * **Avoid `OPA4991` (and other RRIO CMOS op-amps) as audio followers:** Their complementary N/P input pair transition lands around `V+ − 1.5..2 V` (`+9.6..+10.5 V` on `±12 V`), right where hot Eurorack peaks swing. Use inverting `OPA1679` stages (zero common-mode swing, full rail-to-rail output headroom).
-* **Isolated meter taps:** Never hang a `2.2 kΩ / 100 nF` passive diode peak detector straight on an audio op-amp output. Put **`20 kΩ` before each diode of a `BAS70-05` pair** into a `47 nF` envelope. Peak current stays near `0.5 mA`. For the output peak warning use `1 kΩ` per diode, then the comparator tap and `20 kΩ` to the envelope. [A2.8 pulse tests](../mixers/kicad/Checks/results.txt) show how the trip point varies with supply.
+* **Isolated meter taps:** Never hang a `2.2 kΩ / 100 nF` passive diode peak detector straight on an audio op-amp output. Put **`20 kΩ` before each diode of a `BAS70-05` pair** into a `47 nF` envelope. Peak current stays near `0.5 mA`. For the output peak warning use `1 kΩ` per diode, then the comparator tap and `20 kΩ` to the envelope. [A2.8 pulse tests](../mixers/shared/circuits/Checks/results.txt) show how the trip point varies with supply.
 * **Fixed Eurorack outputs:** `470 Ω / 0.5 W` (`1206`) handles a sustained dead short at `±12.5 V` (`336 mW < 500 mW`, `27 mA < 50 mA` `OPA1679` limit) with stronger drive into downstream mixers than `1 kΩ` (`0805` `1 kΩ` exceeds standard 125 mW ratings under a sustained short).
 
 ### When to step up from `SSI2164` + `OPA1679`
@@ -91,7 +91,7 @@ Main Bus -> 4.7uF/50V X7R (1206) -> 56k -> Dual A10k pot (100k wiper shunt to GN
          -> OPA1688 (SOIC-8 unity follower) -> 22R / 0.5W (1206) -> 3.5 mm TRS jack
 ```
 
-* **Gain and heating** depend on the headphone load. Maximum input jack to phones gain is −21.9 dB into 32 Ω and −18.1 dB into 250 Ω. With 11.2 V peak square waves on both buses, 32 Ω per side and ±12 V rails, the [A2.8 analysis](../mixers/kicad/README.md#headphones) estimates 29 mA per side and 0.68 W in the package. Verify heat and available volume on dummy loads.
+* **Gain and heating** depend on the headphone load. Maximum input jack to phones gain is −21.9 dB into 32 Ω and −18.1 dB into 250 Ω. With 11.2 V peak square waves on both buses, 32 Ω per side and ±12 V rails, the [A2.8 analysis](../mixers/shared/circuits/README.md#headphones) estimates 29 mA per side and 0.68 W in the package. Verify heat and available volume on dummy loads.
 * **Drive limits** need a separate check. [TI](https://www.ti.com/lit/ds/symlink/opa1688.pdf#page=4) lists ±75 mA typical short-circuit current. The continuous ground-short rating covers only one amplifier per package. The 22 Ω resistors help isolate cable capacitance. Check stability and the actual headphone impedance curve.
 * **Power changes** can cause pops. Unplug headphones before switching the rack on or off.
 
@@ -122,4 +122,4 @@ Main Bus -> 4.7uF/50V X7R (1206) -> 56k -> Dual A10k pot (100k wiper shunt to GN
 * **No separate receiver is needed when the signal goes into a bus.** A bus already has an inverting sum followed by an inverter. Feed the link into the inverter: signal through `20 kΩ` to its `+` input with `10 kΩ` to `GND`, and `UP_REF` through `10 kΩ` to its `−` input, next to the `10 kΩ` from the sum. The output is `sum + UP − UP_REF`. This saves one op-amp per channel and lowers the noise.
   * Cost: about `50 dB` of ground rejection, against `57–68 dB` for a matched `0.1%` differential receiver. Use a real receiver when the two boards have separate supplies.
 * **Hold `UP_REF` with `100 Ω` to local `GND`** when several channels share it. If the pin floats because no cable is fitted, treble leaks between them through their `−` inputs: `−64 dB` at `20 kHz` for two channels with `10 kΩ` legs. With `100 Ω` it is `−98 dB`.
-* Use **4-layer PCBs** for dense audio boards. Keep an unbroken ground plane directly beneath the `SSI2164` VCAs, their input and output tracks, and the summing nodes. Cut back both ±12 V pours under the VCAs and their tracks. Keep relay and LED return currents away from these nodes. The [Doseur review, CL-1](../mixers/review/REVIEW.md) estimated −45 dB of rail-to-bus coupling at 20 kHz with the supply planes beneath the VCAs. The layout with ground beneath them reached −82 dB or better.
+* Use **4-layer PCBs** for dense audio boards. Keep an unbroken ground plane directly beneath the `SSI2164` VCAs, their input and output tracks, and the summing nodes. Cut back both ±12 V pours under the VCAs and their tracks. Keep relay and LED return currents away from these nodes. The [Doseur review, CL-1](../mixers/docs/reviews/REVIEW.md) estimated −45 dB of rail-to-bus coupling at 20 kHz with the supply planes beneath the VCAs. The layout with ground beneath them reached −82 dB or better.

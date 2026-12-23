@@ -109,16 +109,12 @@ def library():
             short, length = sorted(mm(a.GetDrillSize()))
             if length > short and length < 2 * short:
                 failures.append((name, a.GetNumber(), "slot shorter than twice its width"))
-        copies = list(
-            (ROOT / "mixers/kicad").glob(f"B-*/MixerLocal.pretty/{name}.kicad_mod")
-        )
-        if not copies or any(
-            src.read_bytes() != (LIB / src.name).read_bytes() for src in copies
-        ):
-            failures.append((name, "missing or stale project copy"))
+        shared = ROOT / "mixers/shared/footprints/MixerLocal.pretty" / (name + ".kicad_mod")
+        if not shared.is_file() or shared.read_bytes() != (LIB / shared.name).read_bytes():
+            failures.append((name, "missing or stale shared mixer footprint"))
     if failures:
         raise SystemExit(str(failures))
-    print("PASS 6 panel footprints and local copies")
+    print("PASS 6 panel footprints and shared mixer library")
 
 
 def inspect_boards(files):

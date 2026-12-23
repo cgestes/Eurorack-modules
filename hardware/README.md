@@ -1,6 +1,6 @@
 # Panel hardware
 
-Use [Panel.pretty](Panel.pretty/) for candidate parts. The KiCad footprints use the shaft, barrel or toggle centre as their origin. The mixer generator copies the relevant files into each project. Keep the active schematic's resistance, taper, gang count and switch action when choosing a supplier. See [AUDIO-BLOCKS.md](AUDIO-BLOCKS.md) for reusable clean-audio circuit blocks and verified IC pinouts.
+Use [Panel.pretty](Panel.pretty/) for candidate parts. The KiCad footprints use the shaft, barrel or toggle centre as their origin. The active Doseur projects share [one mixer library](../mixers/shared/footprints/MixerLocal.pretty/). Keep its six panel footprints in sync with this library. Keep the active schematic's resistance, taper, gang count and switch action when choosing a supplier. See [AUDIO-BLOCKS.md](AUDIO-BLOCKS.md) for reusable clean-audio circuit blocks and verified IC pinouts.
 
 ## Preferred stock
 
@@ -66,7 +66,7 @@ The DW9 is a candidate based on the [DW2 family land drawing](https://www.thonk.
 
 ## Read-only checks
 
-Use KiCad 10 Python from the repository root. The first invocation checks the shared candidates and their mixer copies. The second additionally checks the embedded pot sites on every NLC electronics board and rejects the original bracket-spacing error. Individual board paths can also be supplied.
+Use KiCad 10 Python from the repository root. The first invocation checks the shared candidates and the Doseur library. The second additionally checks the embedded pot sites on every NLC electronics board and rejects the original bracket-spacing error. Individual board paths can also be supplied.
 
 ```sh
 kp=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3

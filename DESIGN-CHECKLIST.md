@@ -33,7 +33,7 @@ These are the owner's defaults. If a module departs from one, write the reason i
 
 - [ ] Feedback resistors and capacitors sit right at their op-amp.
 - [ ] Summing nodes and VCA inputs are short. In one Doseur layout, 47 mm feedback nodes gave about −52 dB of channel-to-channel crosstalk, against about −96 dB in the best layout.
-- [ ] No ±12 V plane runs under the VCAs or their tracks. Keep the adjacent ground plane continuous. The [Doseur review, CL-1](mixers/review/REVIEW.md) estimated −45 dB of rail-to-bus coupling at 20 kHz with supply planes under the VCAs.
+- [ ] No ±12 V plane runs under the VCAs or their tracks. Keep the adjacent ground plane continuous. The [Doseur review, CL-1](mixers/docs/reviews/REVIEW.md) estimated −45 dB of rail-to-bus coupling at 20 kHz with supply planes under the VCAs.
 - [ ] Meter, peak-detector (rectified) and logic lines stay away from bus and summing inputs.
 - [ ] The headphone amp is on the same board as its pots and jack, so its signal doesn't cross the stack connector.
 - [ ] Every decoupling capacitor has a ground via within about 1.5 mm, outside the pad. Check the whole [bypass loop](PCB-DESIGN.md#ic-supply-bypassing) too.
@@ -66,5 +66,5 @@ These are the owner's defaults. If a module departs from one, write the reason i
 - [ ] Layout figures were measured by someone other than the layout's designer. In Doseur, one session claimed −93 dB where −79 dB was measured, and another left out the supply rails.
 - [ ] Reviewers get a fixed checklist and output format, and write their findings before reading other reviews.
 - [ ] Finding IDs start with the reviewer's name. Two Doseur reviews used the same IDs.
-- [ ] Review scripts and results are committed to the repo. The Doseur independent review lived in a scratch workspace that was deleted, and its scripts had to be recovered from a copy. The [review archive](mixers/review/README.md) contains the corrected solver and reproduction instructions.
+- [ ] Review scripts and results are committed to the repo. The Doseur independent review lived in a scratch workspace that was deleted, and its scripts had to be recovered from a copy. The [review archive](mixers/docs/reviews/README.md) contains the corrected solver and reproduction instructions.
 - [ ] If several agents lay out the same board, keep that phase short, pick one layout early and fold the best ideas into it. Keeping them in step is costly.

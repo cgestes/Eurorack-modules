@@ -1,0 +1,38 @@
+# Doseur Send and Doseur CV P1
+
+Work in `mixers` with KiCad 10.0.5, its matching Python and `kicad-cli` on PATH. The source circuits are the two A2.9 projects in [shared/circuits](../../circuits/README.md). The P1 projects live in [Doseur-Send](../../../Doseur-Send/README.md) and [Doseur-CV](../../../Doseur-CV/README.md). Each preserves the circuit, adds a Stack sheet and probe pads, and uses the P5 size rules. Every routed half has a dedicated inner ground plane. Turning the Face over for assembly puts both planes on panel In1.
+
+## Reproduce
+
+```sh
+export KICAD_PYTHON=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
+export PATH="/Applications/KiCad/KiCad.app/Contents/MacOS:$PATH"
+work=$(mktemp -d)
+for module in B-SEND B-CV
+do
+    python3 shared/tools/expand/rebuild.py "$module" "$work/replay"
+    "$KICAD_PYTHON" shared/tools/expand/release.py "$module" "$work"
+    uv run --python 3.12 --with pypdf --with reportlab python shared/tools/expand/guide.py "$module" "$work"
+done
+python3 shared/circuits/Checks/verify.py
+python3 shared/circuits/Checks/operating_points.py
+checks="$PWD/shared/circuits/Checks"
+(cd "$work" && python3 "$checks/linked.py")
+"$KICAD_PYTHON" ../hardware/check_panel_parts.py Doseur-CV/Face/Face.kicad_pcb Doseur-Send/Face/Face.kicad_pcb
+```
+
+Set `KICAD10_FOOTPRINT_DIR` on other installations. The replay writes into an empty destination. It reuses the saved placements and routed traces. The separate release command reads the published boards, verifies them, refreshes the order output and supplies placement geometry to the guide. The guide uses the saved preview PNGs. For new boards render the top of Panel at 2160 × 1880 and the bottom of Engine at 1200 × 1880 using `kicad-cli pcb render --zoom 0.90 --quality high --background opaque`. Timestamps and KiCad UUIDs can vary. Compare the net and via tables, BOM and CPL.
+
+The first routing pass used `clang++ -O3 -std=c++17 -DGRID_WIDTH=718 -DSIGNAL_LAYERS=3 shared/tools/stack/route.cpp`. After running project.py with the module and work directory, cores.py takes the same arguments plus a board name and `exchange` to emit a router input. The router takes an output path and seed, reading the input on stdin. The Face and Engine seeds were 84 and 29 for Doseur Send and 29 and 84 for Doseur CV. The final .routes files include manual copper edits. Each record contains the 1-based .nets index, layer, start and end in tenths of a millimetre and width class. A layer of -1 denotes a via. The final pass centres three Doseur Send links off grid, widens supply runs, stitches ground and places the legends.
+
+## Independent checks
+
+Use [the archived review scripts](../../../docs/reviews/README.md) for the comparison.
+
+```sh
+uv run --python 3.13 --with numpy --with scipy python shared/tools/expand/fields.py docs/reviews/scripts
+```
+
+Each of the 60 local field solutions uses the saved four copper layers including pours and supply conductors. The solver assigns 1 V to one input and grounds the other conductors. The resulting CSV reports individual capacitances above 0.02 fF. Separate input keys prevent plus and minus collisions even with the original cache implementation. A first-order estimate for one injected tone at a virtual earth is 2π f Rfeedback C. Actual transfer depends on source impedance, phase, topology and loop gain. These results exclude cable coupling, return impedance, magnetic coupling and the rest of the physical stack.
+
+Core/Stock.csv records JLCPCB's reported available quantities from the linked listings on the check date. They are a snapshot. Recheck availability, the keyed cables, every placement orientation, actual header engagement and control fit before ordering.

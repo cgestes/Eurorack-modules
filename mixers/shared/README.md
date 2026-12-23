@@ -1,0 +1,32 @@
+# Shared design files
+
+Open the [module folders](../README.md) for production schematics, routed boards and factory files. Run the commands below from `mixers/`.
+
+- [circuits](circuits/README.md) holds the two A2.9 expander circuits, family tables, [34-page PDF](circuits/B-MIX-A2-schematics.pdf) and checks. The main mixer has one [P5 schematic](../Doseur/Schematic/B-MIX.kicad_pro).
+- [footprints](footprints/MixerLocal.pretty/) holds the six [panel hardware](../../hardware/README.md) footprints and two test pads. Each factory panel keeps its own tooling. Run the [hardware check](../../hardware/check_panel_parts.py) after changing a panel part. Temporary projects get their own library copies.
+- [tools](tools/) generates the circuits and boards. [projects.py](tools/projects.py) maps KiCad identifiers to folders. The [P5](../Doseur/README.md#reproduce) and [expander](tools/expand/README.md) instructions cover board generation and factory exports.
+
+## Change the design
+
+Edit the sources and regenerate the circuits.
+
+| Source | Holds |
+|---|---|
+| [values.py](tools/values.py) | Every component value and design constant |
+| [generate_kicad.py](tools/generate_kicad.py) | The circuits |
+| [schematic.py](tools/schematic.py) | Symbols, shared sheets and part numbers |
+
+```sh
+python3 shared/tools/update_kicad.py
+```
+
+This replaces the P5 schematic, both base expander projects, tables and PDFs. It runs the circuit checks and records the [results](circuits/Checks/results.txt). It needs KiCad 10, ngspice and pdfunite, and takes about 20 seconds. It stops if `shared/circuits/` or `Doseur/Schematic/` has uncommitted changes. Board-specific expander schematics and factory files have separate build steps. See the [verification notes](circuits/README.md#verification) for what is checked and what is not.
+
+Generate drafts in new directories to leave the checked-in projects untouched.
+
+```sh
+python3 shared/tools/generate_kicad.py ../tmp/mixers-cad
+python3 shared/tools/generate_panels.py ../tmp/mixers-panels
+```
+
+The second command rebuilds the three front panels and the table of centres. The panel style derives from the [B:RAID design family](https://github.com/cgestes/bartinstruments/tree/9a3b78a30e3ed14c6deba0d5e11b3d62f1b16175/MATRIX%20MIXER/rev2.1).
