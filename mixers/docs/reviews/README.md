@@ -67,4 +67,4 @@ These revisions produce 142 board solves for 70 nets per layout. Both headphone 
 | `hand.py`, `spacer.py`, `h2h_tp.py` | Check solder access, mounting clearance and rear probe access including mask and ribbon coverage. |
 | `cpl.py`, `h2h_bom.py`, `h2h_zip.py` | Check placement transforms, compare fitted parts and order codes, and compare unpacked factory files with fresh plots. |
 
-The archive omits environments, source trees, dumps and individual field caches. For the optional mask and ZIP checks, unpack each order ZIP into `out/zip/p5` or `out/zip/cl` and put matching KiCad exports in `p5-re` and `cl-re` alongside them. The P4-era utilities use their original board keys and paths.
+This directory omits environments, source trees, dumps and individual field caches. The [historical review archive](../../archive/README.md#checking-earlier-boards) preserves the recovered solver inputs and outputs separately. For the optional mask and ZIP checks, unpack each order ZIP into `out/zip/p5` or `out/zip/cl` and put matching KiCad exports in `p5-re` and `cl-re` alongside them. The P4-era utilities use their original board keys and paths.

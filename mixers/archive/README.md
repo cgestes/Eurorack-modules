@@ -17,6 +17,14 @@ Keep [B-MIX-P4](previous-layouts/B-MIX-P4/) intact. The P5 generator applies rou
 
 ## Checking earlier boards
 
+The [recovered independent review](independent-review.tar.gz) preserves the historical scripts, netlists, logs, field results and intermediate P5 layouts. Use the [corrected review scripts](../docs/reviews/README.md) for new comparisons. The original manifest includes four Python bytecode files omitted from the archive. To verify the 485 source and data files, run these commands from the repository root.
+
+```sh
+review=$(mktemp -d)
+tar -xzf mixers/archive/independent-review.tar.gz -C "$review"
+(cd "$review/independent-review" && grep -v '/__pycache__/' SHA256SUMS | shasum -a 256 -c -)
+```
+
 The legacy stack tools extract the A2.10 schematic from Git commit `eb451d7` into a temporary directory. They omit the 22 P4 test pads when checking P1–P3. The P5 schematic has different stack connections. The [P1–P4 comparison](previous-layouts/B-MIX/A2.9-report.md) also uses `f6d910d` as an independent reference. These historical checks require those commits locally. Current production builds use files in the checkout.
 
 The old download bundles remain in Git. From the repository root, `git ls-tree -r --name-only efd5bb4 mixers/downloads` lists them.
