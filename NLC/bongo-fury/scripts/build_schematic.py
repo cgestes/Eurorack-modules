@@ -38,8 +38,8 @@ def library(name):
 FP = {
  'R':'Resistor_SMD:R_0805_2012Metric',
  'C':'Capacitor_SMD:C_0805_2012Metric',
- 'D':'Diode_SMD:D_MiniMELF',
- 'Z':'Diode_SMD:D_MiniMELF',
+ 'D':'Diode_SMD:D_SOD-123',
+ 'Z':'Diode_SMD:D_SOD-123',
  'LED':'LED_THT:LED_D5.0mm',
  'POT':'Bongo:Alpha_RD901F_A1848',
  'JACK':'Bongo:Thonkiconn_PJ301M12',
@@ -125,7 +125,7 @@ def voice(i,root):
         prefix={'R':'R','C':'C','D':'D','Z':'D','LED':'D','POT':'RV','JACK':'J','U':'U'}[kind]
         lib={'R':'Device:R','C':'Device:C','D':'Device:D','Z':'Device:D_Zener','LED':'Device:LED','POT':'Device:R_Potentiometer','JACK':'Connector_Audio:AudioJack2_SwitchT','U':'Amplifier_Operational:TL072'}[kind]
         ref=f'{prefix}{i*100+n}'
-        s.symbol(lib,ref,val,x,y,nets,'Bongo:D_MiniMELF_NoPaste' if kind=='Z' and i==3 else FP[kind],angle=angle,dnp=kind=='Z' and i==3)
+        s.symbol(lib,ref,val,x,y,nets,'Bongo:D_SOD-123_NoPaste' if kind=='Z' and i==3 else FP[kind],angle=angle,dnp=kind=='Z' and i==3)
         return ref
     s.note(f'{i:02} / THREE IDENTICAL TWIN-T VOICES',18,17,2)
     s.note('Every named node connects within this sheet. Power labels connect across sheets.',18,23,1)
@@ -136,8 +136,8 @@ def voice(i,root):
     add('R',2,'100k',24,78,{'1':'LP','2':'GND'})
     add('C',1,'100n',60,78,{'1':'LP','2':'GND'})
     add('C',2,'10n',87,51,{'1':'LP','2':'EDGE'},90)
-    add('D',1,'LL4148',87,78,{'1':'EDGE','2':'GND'},90)
-    add('D',2,'LL4148',60,101,{'1':'RECT','2':'EDGE'})
+    add('D',1,'1N4148W',87,78,{'1':'EDGE','2':'GND'},90)
+    add('D',2,'1N4148W',60,101,{'1':'RECT','2':'EDGE'})
     add('R',3,'100k',125,51,{'1':'RECT','2':'SUM'},90)
     ref=add('U',1,'TL072',156,75,{'1':'OSC','2':'SUM','3':'GND'})
     s.symbol('Amplifier_Operational:TL072',ref,'TL072',241,75,{'5':'GND','6':'AMP_IN','7':'AMP_OUT'},FP['U'],unit=2)
@@ -157,8 +157,8 @@ def voice(i,root):
     add('R',10,'470k',241,51,{'1':'AMP_IN','2':'AMP_OUT'},90)
     add('R',11,'1k',224,101,{'1':'AMP_OUT','2':'CLIP'},90)
     add('R',12,'1k',266,101,{'1':'CLIP','2':'OUT'},90)
-    add('Z',4,'ZMM5V1',224,128,{'1':'Z_MID','2':'CLIP'},90)
-    add('Z',5,'ZMM5V1',254,128,{'1':'Z_MID','2':'GND'},90)
+    add('Z',4,'BZT52B5V1',224,128,{'1':'Z_MID','2':'CLIP'},90)
+    add('Z',5,'BZT52B5V1',254,128,{'1':'Z_MID','2':'GND'},90)
     add('JACK',3,'OUT',254,156,{'T':'OUT','TN':None,'S':'GND'})
     s.symbol('Amplifier_Operational:TL072',ref,'TL072',191,102,{'4':'-12V','8':'+12V'},FP['U'],unit=3)
     s.note('C103/104/105 equivalent: fit all three 100n.\nLED is part of the oscillator, not a status buffer.\nENV wiper is strapped to terminal 3 (CW = longer decay).',18,193,0.95)

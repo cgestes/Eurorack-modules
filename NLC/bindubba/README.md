@@ -10,7 +10,7 @@ The revised panel follows NLC's 22 mm square pot grid, two gate columns on 12 mm
 
 Our BOM follows the source schematic where its component counts disagree with the older parts list. Six TL072s cover the twelve amplifier units. The asymmetric counter preset connections are preserved. **NSL-32 lead forming and slew-capacitor selection require a prototype**; start at 470n and follow the review's checks before choosing the final value.
 
-[Schematic PDF](output/pdf/bindubba-schematic.pdf) · [**A3** 1:1 fit sheet](output/pdf/panel-fit-check.pdf) · [Front assembly](output/pdf/assembly-F.pdf) · [Rear assembly](output/pdf/assembly-B.pdf) · [Prototype fabrication files](output/fabrication/)
+[Schematic PDF](output/pdf/bindubba-schematic.pdf) · [**A3** 1:1 fit sheet](output/pdf/panel-fit-check.pdf) · [Front assembly](output/pdf/assembly-F.pdf) · [Rear assembly](output/pdf/assembly-B.pdf) · [JLCPCB order archive](../output/jlcpcb/bindubba-JLCPCB-A0.zip)
 
 CAD and static logic checks are recorded in [the addition review](../RHYTHM-ADDITIONS.md). Physical fit, jump timing, CV accuracy, slew range and power-up remain untested. Print the fit sheet on **A3 landscape at 100%**, verify its 100 mm scale, and dry-fit the exact controls, formed vactrol leads, washers and spacers before ordering a batch.
 

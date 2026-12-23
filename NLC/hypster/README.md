@@ -22,7 +22,7 @@ All resistor quantities were reconciled against the source BOM; source-dependent
 
 ## Assembly and bring-up
 
-Use the [front](output/pdf/assembly-F.pdf) and [rear](output/pdf/assembly-B.pdf) assembly drawings for references and polarity; dense references are on fabrication layers. Rear drawings are mirrored to show the soldering side. The position CSV uses KiCad board coordinates and must be checked by an assembler before automated placement.
+Use the [front](output/pdf/assembly-F.pdf) and [rear](output/pdf/assembly-B.pdf) assembly drawings for references and polarity; every reference is also printed on the board. Rear drawings are mirrored to show the soldering side. The position CSV uses KiCad board coordinates and must be checked by an assembler before automated placement.
 
 Print the fit sheet at 100% and measure its scale. Dry-fit the exact purchased controls, LEDs, nuts, knobs, washers and rail screws. Pots use the Alpha RD901F vertical family; jacks use the exact Thonk PJ301M-12 geometry. The nominal pot seat is 10 mm above the PCB, jack 9 mm and toggle 9.5 mm: start with **1 mm jack spacers and 0.5 mm toggle spacers**, and verify pin protrusion and seating. Remove a pot locator lug if present. Mount controls loosely to the panel, align the PCB, then solder without forcing the board to bend.
 
@@ -34,9 +34,9 @@ Additional hardware: 12.5 mm maximum knobs for each pot, control nuts/washers, t
 
 Saved KiCad 10.0.5 reports show **zero ERC violations, PCB DRC violations, panel DRC violations, unrouted items and schematic-parity issues**. No violation exclusions were added. [Board checks](validation/board-checks.json) compare every captured pad net and panel aperture; [plotted panel checks](validation/plotted-panel.json) independently read the Gerber artwork, outline and Excellon holes. These checks do not prove analogue performance, stability or mechanical fit; no SPICE or bench results are claimed.
 
-[Electronics ZIP](output/fabrication/hypster-electronics-A0-PROTOTYPE.zip) · [Panel ZIP](output/fabrication/hypster-panel-A0-PROTOTYPE.zip)
+[JLCPCB order archive](../output/jlcpcb/hypster-JLCPCB-A0.zip)
 
-Each ZIP is a separate **prototype** fabrication order: two copper layers, 1 oz, 1.6 mm FR-4. Electronics use 0.25 mm main signal tracks, 0.50 mm supply routing with documented clearance necks, 0.30 mm local bypass tracks, at least 0.20 mm pin escapes, 0.20 mm minimum clearance, 0.30 mm drill vias and at least 0.30 mm copper-to-edge clearance. Preserve plated control slots and NPTH barrel holes. Panel finish: opaque black mask, white legend, ENIG; retain decorative copper islands and request no added front order markings. Excellon slots use G85; drill-map PDFs are outside the ZIP. No order has been placed.
+The archive holds the electronics and panel Gerber ZIPs, plus the BOM and CPL. Each Gerber ZIP is a separate **prototype** fabrication order: two copper layers, 1 oz, 1.6 mm FR-4. Electronics use 0.25 mm main signal tracks, 0.50 mm supply routing with documented clearance necks, 0.30 mm local bypass tracks, at least 0.20 mm pin escapes, 0.20 mm minimum clearance, 0.30 mm drill vias and at least 0.30 mm copper-to-edge clearance. Preserve plated control slots and NPTH barrel holes. Panel finish: opaque black mask, white legend, ENIG; retain decorative copper islands and request no added front order markings. Excellon slots use G85; drill-map PDFs are outside the ZIP. No order has been placed.
 
 Native files can be opened and edited directly. The shared [generator instructions](../BUILD.md) describe regeneration; generators overwrite manual CAD edits, and replacing placement invalidates old routing.
 

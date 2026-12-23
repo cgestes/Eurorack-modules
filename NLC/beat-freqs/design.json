@@ -457,7 +457,7 @@
   },
   "notes": [
     "October 2022 BEAT FREQS, not the older Beat Freq circuit.",
-    "CD40193BPWR TSSOP-16; CD4555BM96 narrow SOIC-16.",
+    "CD40193BNSR SO-16-208mil (manual SMD after reflow); CD4555BM96 narrow SOIC-16.",
     "220pF C0G pulse capacitors; 2k2 gate dividers and LED resistors.",
     "Series SS14 protection on both rails; local bypass at each supply pin.",
     "Power-on counter state and closely coincident inputs remain hardware tests."
@@ -577,8 +577,8 @@
     },
     "D1": {
       "kind": "D",
-      "value": "LL4148",
-      "footprint": "Diode_SMD:D_MiniMELF",
+      "value": "1N4148W",
+      "footprint": "Diode_SMD:D_SOD-123",
       "lib": "Device:D",
       "pins": {
         "1": "CLK1",
@@ -668,8 +668,8 @@
     },
     "D2": {
       "kind": "D",
-      "value": "LL4148",
-      "footprint": "Diode_SMD:D_MiniMELF",
+      "value": "1N4148W",
+      "footprint": "Diode_SMD:D_SOD-123",
       "lib": "Device:D",
       "pins": {
         "1": "CLK2",
@@ -789,8 +789,8 @@
     },
     "U3": {
       "kind": "LOGIC",
-      "value": "CD40193BPWR",
-      "footprint": "Package_SO:TSSOP-16_4.4x5mm_P0.65mm",
+      "value": "CD40193BNSR",
+      "footprint": "Arcore:SOIC-16W_5.3x10.2mm_P1.27mm_NoPaste",
       "lib": "4xxx_IEEE:40193",
       "pins": {
         "1": "GND",
@@ -811,12 +811,13 @@
         "16": "+12V"
       },
       "group": "Edge pulses and up-down counter",
-      "description": "TI CD40193BPWR; 4000B CMOS on protected +12V. Do not substitute 74HC logic.",
+      "description": "TI CD40193BNSR; 4000B CMOS on protected +12V. Do not substitute 74HC logic.",
       "dnp": false,
       "ground_pin": "8",
       "supply_pins": {
         "+12V": "16"
       },
+      "manual_smd": true,
       "uuid": "2290a8d7-06a7-56bc-8d24-1ccb23bf4dc6",
       "path": "/979a4833-93a7-5e54-85d4-686e846c8092/1b730f7d-d410-5763-8ff7-8b84ecf2c9b8"
     },

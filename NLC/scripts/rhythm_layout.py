@@ -1,7 +1,8 @@
 """Fresh rhythm-board routing: explicit 0.50 mm supply classes and rear labels.
 
 Run with KiCad Python. 'prepare' consumes the pin-local placement plan and
-exports DSN. 'finish' imports the matching SES and adds the ground fills.
+exports DSN. 'finish' imports the matching SES, adds the ground fills and
+prints the part references.
 """
 from pathlib import Path
 import hashlib,json,math,sys
@@ -12,91 +13,10 @@ from apply_layout import prepare as stage,directory
 from power_layout import labels,save,POWER_LABEL
 from sexp import parse,dump,children,child,Atom
 from via_rules import write_rule
+from print_references import clear as clear_references,place as print_references
 
 ROOT=Path(__file__).resolve().parents[1]
 RAILS=('+12V','-12V','+5V','RAW_P','RAW_N','/RAW_P','/RAW_N')
-
-SERVICE_LABELS={
-    'choral-generator':[
-        ('RV104','BAL1'),('RV105','DC1'),('RV106','GN1'),('TP1','TP1'),
-        ('RV204','BAL2'),('RV205','DC2'),('RV206','GN2'),('TP2','TP2'),
-        ('RV304','BAL3'),('RV305','DC3'),('RV306','GN3'),('TP3','TP3'),
-        ('U15','U15'),('U25','U25'),('U35','U35'),('U90','78L05'),
-        ('D901','D901'),('D902','D902'),
-    ],
-    'valmorification':[
-        ('Q1','Q1:857'),('Q2','Q2:847'),('Q3','Q3:857'),('Q4','Q4:847'),
-        ('U1','U1'),('D2','D2'),('D901','D901'),('D902','D902'),
-    ],
-    'razors':[
-        ('D103','D103'),('D104','D104'),('D203','D203'),('D204','D204'),
-        ('D101','D101'),('D102','D102'),('D201','D201'),('D202','D202'),
-        ('U1','U1'),('U2','U2'),('D901','D901'),('D902','D902'),
-    ],
-    'hypster':[
-        ('D101','D101'),('D102','D102'),('D103','D103'),('D104','D104'),('D105','D105'),('D106','D106'),
-        ('Q1','Q1'),('Q2','Q2'),('Q3','Q3'),('Q4','Q4'),
-        ('U1','U1'),('U2','U2'),('U3','U3'),('U4','U4'),('U5','U5'),('U6','U6'),('U7','U7'),('U8','U8'),
-        ('D901','D901'),('D902','D902'),
-    ],
-    'bongo-fury':[
-        ('U101','U101'),('U201','U201'),('U301','U301'),
-        ('D104','D104'),('D105','D105'),('D204','D204'),('D205','D205'),
-        ('D304','DNP'),('D305','DNP'),('D1','D1'),('D2','D2'),
-    ],
-    'triple-sloth':[
-        ('U1','U1'),('U2','U2'),('U3','U3'),('U4','U4'),('U5','U5'),
-        ('D1','D1'),('D2','D2'),('D901','D901'),('D902','D902'),
-    ],
-    'lets-splosh':[
-        ('U1','U1'),('U2','U2'),('U3','U3'),('U4','U4'),('D901','D901'),('D902','D902'),
-    ],
-}
-
-def add_service_labels(board,slug):
-    from power_layout import bbox,overlap,point,REMOVED
-    targets=SERVICE_LABELS.get(slug,[])
-    if not targets:return []
-    wanted={txt for _,txt in targets}|{'Z'+ref[1:] for ref,_ in targets if ref.startswith('D')}
-    for t in list(board.GetDrawings()):
-        if isinstance(t,p.PCB_TEXT) and t.GetLayer()==p.B_SilkS and t.GetText() in wanted:
-            REMOVED.append(t);board.Remove(t)
-    # Service labels must remain readable after population, including under
-    # assembly-PDF overlays; never put them beneath a rear component body.
-    obstacles=[]
-    for f in board.GetFootprints():
-        obstacles+=[bbox(a) for a in f.Pads() if a.IsOnLayer(p.B_Mask)]
-        obstacles+=[bbox(g) for g in f.GraphicalItems() if g.GetLayer()==p.B_SilkS]
-        if f.IsFlipped():
-            courts=[bbox(g) for g in f.GraphicalItems() if g.GetLayer()==p.B_CrtYd]
-            if courts:obstacles.append([min(q[0] for q in courts),min(q[1] for q in courts),max(q[2] for q in courts),max(q[3] for q in courts)])
-    obstacles+=[bbox(g) for g in board.GetDrawings() if g.GetLayer()==p.B_SilkS]
-    edge=board.GetBoardEdgesBoundingBox()
-    bounds=[p.ToMM(v) for v in (edge.GetX(),edge.GetY(),edge.GetRight(),edge.GetBottom())]
-    fps={f.GetReference():f for f in board.GetFootprints()}
-    placed=[]
-    for ref,txt in targets:
-        f=fps.get(ref)
-        if f is None:continue
-        pads=list(f.Pads())
-        cx=sum(point(a.GetPosition())[0] for a in pads)/len(pads)
-        cy=sum(point(a.GetPosition())[1] for a in pads)/len(pads)
-        t=p.PCB_TEXT(board);t.SetText(txt);t.SetLayer(p.B_SilkS);t.SetMirrored(True)
-        t.SetTextSize(p.VECTOR2I(p.FromMM(.8),p.FromMM(.8)));t.SetTextThickness(p.FromMM(.15))
-        cands=sorted([(cx+dx/2,cy+dy/2,ang) for ang in (0,90) for dx in range(-24,25) for dy in range(-24,25)],
-                     key=lambda q:math.hypot(q[0]-cx,q[1]-cy)+(1.5 if q[2] else 0))
-        chosen=None
-        for x,y,ang in cands:
-            t.SetTextAngle(p.EDA_ANGLE(ang,p.DEGREES_T))
-            t.SetPosition(p.VECTOR2I(p.FromMM(x),p.FromMM(y)));bb=bbox(t)
-            if not (bb[0]>bounds[0]+.35 and bb[1]>bounds[1]+.35 and bb[2]<bounds[2]-.35 and bb[3]<bounds[3]-.35):continue
-            if any(overlap(bb,o,.20) for o in obstacles):continue
-            chosen=[round(x,3),round(y,3),ang];break
-        if chosen:
-            board.Add(t);obstacles.append(bbox(t))
-            placed.append({'ref':ref,'text':txt,'at_mm':chosen[:2],'angle':chosen[2]})
-        else:raise RuntimeError('No readable rear service label for '+slug+' '+ref)
-    return placed
 
 def project_config(slug,raw):
     project=json.loads(raw)
@@ -107,7 +27,7 @@ def project_config(slug,raw):
 def prepare(slug):
     stage(slug)
     file=directory(slug)/(slug+'.kicad_pcb');pro=project_config(slug,file.with_suffix('.kicad_pro').read_bytes())
-    b=p.LoadBoard(str(file));add_service_labels(b,slug);markings=labels(b);save(file,b,pro)
+    b=p.LoadBoard(str(file));markings=labels(b);save(file,b,pro)
     spec=json.loads((ROOT/slug/'layout-constraints.json').read_text());spec['rear_power_labels']=markings
     (ROOT/slug/'layout-constraints.json').write_text(json.dumps(spec,indent=2)+'\n')
     dsn=file.with_suffix('.dsn')
@@ -159,10 +79,10 @@ def finish(slug):
                 assert not track.IsLocked();track.SetWidth(p.FromMM(minimum))
         spec['rear_power_labels']=labels(b)
         (ROOT/slug/'layout-constraints.json').write_text(json.dumps(spec,indent=2)+'\n')
-        svc=add_service_labels(b,slug)
+        printed=print_references(b,slug)
         save(file,b,project_config(slug,pro))
         file.write_text(file.read_text().replace('(layers "*.Cu")','(layers "*.Cu" "*.Mask")'))
-        print(slug,'finished with',len(svc),'rear service labels',flush=True)
+        print(slug,'finished; printed references:',printed,flush=True)
         return
     route(slug);finalize(slug)
     pro=file.with_suffix('.kicad_pro').read_bytes()
@@ -171,9 +91,9 @@ def finish(slug):
     apply_crossings(b,slug,file.with_suffix('.ses'))
     spec['rear_power_labels']=labels(b)
     (ROOT/slug/'layout-constraints.json').write_text(json.dumps(spec,indent=2)+'\n')
-    svc=add_service_labels(b,slug)
+    printed=print_references(b,slug)
     save(file,b,project_config(slug,pro))
-    print(slug,'finished with',len(svc),'rear service labels',flush=True)
+    print(slug,'finished; printed references:',printed,flush=True)
 
 def relabel(slug):
     """Refresh assembly markings without touching routed copper."""
@@ -184,11 +104,12 @@ def relabel(slug):
             if isinstance(t,p.PCB_TEXT) and t.GetLayer()==p.F_SilkS and t.GetText()=='-12V RED':
                 t.SetPosition(p.VECTOR2I(p.FromMM(85.23),p.FromMM(50.9)))
     spec=json.loads((ROOT/slug/'layout-constraints.json').read_text())
+    clear_references(b,slug) # the polarity mark has first choice of position
     spec['rear_power_labels']=labels(b)
-    svc=add_service_labels(b,slug)
+    printed=print_references(b,slug)
     save(file,b,pro)
     (ROOT/slug/'layout-constraints.json').write_text(json.dumps(spec,indent=2)+'\n')
-    print(slug,'refreshed power and',len(svc),'service markings',flush=True)
+    print(slug,'refreshed the polarity mark; printed references:',printed,flush=True)
 
 def check(slug):
     root=ROOT/slug;file=root/'electronics'/(slug+'.kicad_pcb')

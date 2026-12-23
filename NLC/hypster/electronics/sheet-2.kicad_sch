@@ -236,15 +236,15 @@
 
           (instances (project "hypster" (path "/abd19e77-32d9-5be1-abb7-e67ff0a211f8/6b0e1325-493d-5575-be0b-b97830674595" (reference "U1") (unit 3)))) ) (wire (pts (xy 265.43 219.71) (xy 269.24 219.71)) (stroke (width 0) (type default)) (uuid "e0c4da6f-b3e0-5f31-975a-94e7fb336e1d")) (global_label "RAMP" (at 269.24 219.71 0) (shape input) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "47fbcad1-5d68-5dc3-8569-ac526952beb7")) (wire (pts (xy 250.19 222.25) (xy 246.38 222.25)) (stroke (width 0) (type default)) (uuid "a874b3d0-d791-574a-93cb-2da0f90e614a")) (global_label "RS" (at 246.38 222.25 0) (shape input) (effects (font (size 0.9 0.9)) (justify right bottom)) (uuid "e3cf8d3b-f46b-58c4-82ee-10a176708ae8")) (wire (pts (xy 250.19 217.17) (xy 246.38 217.17)) (stroke (width 0) (type default)) (uuid "6ef231ba-e556-588d-8741-929ecba3be82")) (global_label "GND" (at 246.38 217.17 0) (shape input) (effects (font (size 0.9 0.9)) (justify right bottom)) (uuid "67ac35fa-9a5c-5e2d-9ebf-44646bfb74f2")) (symbol (lib_id "Device:D") (at 309.88 219.71 0) (unit 1)
           (in_bom yes) (on_board yes) (dnp no) (uuid "e4ef5f2a-f1f0-5c88-b366-ea46aca434df") (property "Reference" "D1" (at 309.88 214.91 0) (effects (font (size 1.0 1.0))))
-(property "Value" "LL4148" (at 309.88 224.51000000000002 0) (effects (font (size 1.0 1.0))))
-(property "Footprint" "Diode_SMD:D_MiniMELF" (at 309.88 219.71 0) (hide yes) (effects (font (size 1.0 1.0))))
+(property "Value" "1N4148W" (at 309.88 224.51000000000002 0) (effects (font (size 1.0 1.0))))
+(property "Footprint" "Diode_SMD:D_SOD-123" (at 309.88 219.71 0) (hide yes) (effects (font (size 1.0 1.0))))
 (property "Datasheet" "" (at 309.88 219.71 0) (hide yes) (effects (font (size 1.0 1.0))))
 (property "Description" "" (at 309.88 219.71 0) (hide yes) (effects (font (size 1.0 1.0))))
 
           (instances (project "hypster" (path "/abd19e77-32d9-5be1-abb7-e67ff0a211f8/6b0e1325-493d-5575-be0b-b97830674595" (reference "D1") (unit 1)))) ) (wire (pts (xy 306.07 219.71) (xy 302.26 219.71)) (stroke (width 0) (type default)) (uuid "4377b755-da8f-5d9a-afd1-17d6a042a069")) (global_label "GB" (at 302.26 219.71 0) (shape input) (effects (font (size 0.9 0.9)) (justify right bottom)) (uuid "b5d4a3af-cec7-5b38-ab9c-3638869c6b8e")) (wire (pts (xy 313.69 219.71) (xy 317.5 219.71)) (stroke (width 0) (type default)) (uuid "db273702-dac6-5345-a56e-34e8ac381d6b")) (global_label "GAMP" (at 317.5 219.71 0) (shape input) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "2e561233-387f-5c2e-bda3-2cd5e58ec5b8")) (symbol (lib_id "Device:D") (at 361.95 219.71 0) (unit 1)
           (in_bom yes) (on_board yes) (dnp no) (uuid "fd53e318-f694-5794-8757-51e1471d4e69") (property "Reference" "D5" (at 361.95 214.91 0) (effects (font (size 1.0 1.0))))
-(property "Value" "LL4148" (at 361.95 224.51000000000002 0) (effects (font (size 1.0 1.0))))
-(property "Footprint" "Diode_SMD:D_MiniMELF" (at 361.95 219.71 0) (hide yes) (effects (font (size 1.0 1.0))))
+(property "Value" "1N4148W" (at 361.95 224.51000000000002 0) (effects (font (size 1.0 1.0))))
+(property "Footprint" "Diode_SMD:D_SOD-123" (at 361.95 219.71 0) (hide yes) (effects (font (size 1.0 1.0))))
 (property "Datasheet" "" (at 361.95 219.71 0) (hide yes) (effects (font (size 1.0 1.0))))
 (property "Description" "" (at 361.95 219.71 0) (hide yes) (effects (font (size 1.0 1.0))))
 

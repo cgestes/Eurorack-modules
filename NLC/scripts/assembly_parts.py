@@ -18,11 +18,15 @@ def key(part):
     if k=='TL074':return k+'|'+('TSSOP' if 'TSSOP' in part['footprint'] else 'SOIC')
     return k+'|'+v
 
-def selection(part):return catalog()['parts'].get(key(part))
+def selection(part):
+    if part.get('manual_smd'):return None
+    return catalog()['parts'].get(key(part))
 
 def manual(part,slug):
     k,v=part['kind'],part['value']
     result={'manufacturer':'','mpn':'','supplier_code':'','assembly':'Manual after reflow'}
+    if part.get('manual_smd') and v=='CD40193BNSR':
+        return {'manufacturer':'Texas Instruments','mpn':'CD40193BNSR','supplier_code':'Mouser 595-CD40193BNSR','assembly':'Manual SMD after reflow (user-sourced)'}
     if k=='TP':return {**result,'assembly':'Bare test pad; no purchase'}
     if k=='JACK':result.update(manufacturer='Thonk',mpn='PJ301M-12',supplier_code='Thonkiconn PJ301M-12')
     elif k=='POT':

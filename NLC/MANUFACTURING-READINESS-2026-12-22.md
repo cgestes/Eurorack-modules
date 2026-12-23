@@ -1,8 +1,8 @@
 # NLC manufacturing revision — 2026-12-22
 
-**The confirmed CAD and assembly-file blockers are corrected. All ten remain unbuilt A0 engineering prototypes, not production-qualified modules.** All ten support bottom-side SMT assembly on a two-layer PCB. Nine have selected JLC catalogue parts with observed stock for a small prototype allowance; Beat Freqs has a counter sourcing hold. No order, vendor DFM review or engineering placement approval has been completed.
+**The confirmed CAD and assembly-file blockers are corrected. All ten remain unbuilt A0 engineering prototypes, not production-qualified modules.** All ten support bottom-side SMT assembly on a two-layer PCB and have **zero sourcing holds** for a small prototype allowance (`beat-freqs` uses the original Mouser `CD40193BNSR` SO-16-208mil on the rear as a manual-after-reflow SMD part with no stencil paste). No order, vendor DFM review or engineering placement approval has been completed.
 
-[Factory-file bundle — extract before uploading](output/NLC-A0-FACTORY-FILES.zip) · [Combined component BOM](collection-bom.csv) · [Additional hardware](collection-hardware.csv) · [Offline panel preview](preview/index.html) · [PNG preview](preview/collection-panels.png)
+[JLCPCB order archives — extract before uploading](output/jlcpcb/README.md) · [Combined component BOM](collection-bom.csv) · [Additional hardware](collection-hardware.csv) · [Offline panel preview](preview/index.html) · [PNG preview](preview/collection-panels.png)
 
 ## Single-side JLCPCB assembly
 
@@ -17,16 +17,30 @@ Use **Bottom SMT**, two layers, 1.6 mm FR-4. These dimensions and package pitche
 | [Choral Generator](choral-generator/output/pcba/README.md) | 9 | 211 | 38 | Prototype allowance covered |
 | [Razors](razors/output/pcba/README.md) | 4 | 46 | 11 | Prototype allowance covered |
 | [Valmorification](valmorification/output/pcba/README.md) | 4 | 38 | 12 | Prototype allowance covered |
-| [Beat Freqs](beat-freqs/output/pcba/README.md) | 0 | 95 | 35 | **HOLD: TI CD40193BPWR, C2653017, stock 0** |
+| [Beat Freqs](beat-freqs/output/pcba/README.md) | 0 | 94 | 36 | Prototype allowance covered (`U3 CD40193BNSR` manual after reflow, no paste) |
 | [Bindubba](bindubba/output/pcba/README.md) | 18 | 178 | 66 | Prototype allowance covered |
 | [Divide & Conquer](divide-and-conquer/output/pcba/README.md) | 0 | 94 | 27 | Prototype allowance covered |
-| **Total** | **50** | **1,098** | **289** | 3 bare test pads and 2 DNP sites excluded |
+| **Total** | **50** | **1,097** | **290** | 3 bare test pads, 2 DNP sites and 1 manual SMD (`U3`) excluded |
 
-“Prototype allowance” means two boards plus five spare parts per BOM line. Actual JLC attrition, package handling, availability and stock reservations must be checked at ordering. The manifest locks 72 SMT purchasing choices (**30 JLCPCB Basic, 42 Extended**) with exact MPN/LCSC codes and dated catalogue receipts, maximizing Basic coverage across standard 0805 resistors, 0805 MLCCs (including Basic Murata `GRM21BR61H106KE43L` 10uF 50V, Samsung 1uF/470nF/47pF/22pF and Yageo 100nF), `SS14`, `1N4148W`, `B5819W SL` (drop-in 1A SOD-123 Schottky for 0.5A MBR0540) and `TL072CDT`. Choral uses stocked **TI CD40106BM / C28847**; TI identifies it and BM96 as the same SOIC device in different carriers. [TI packaging equivalence](https://www.ti.com/product/CD40106B/part-details/CD40106BM)
+“Prototype allowance” means two boards plus five spare parts per BOM line. Actual JLC attrition, package handling, availability and stock reservations must be checked at ordering. The manifest locks 70 SMT purchasing choices (**30 JLCPCB Basic, 16 Preferred, 24 other Extended**) with exact MPN/LCSC codes and dated catalogue receipts, maximizing Basic coverage across standard 0805 resistors, 0805 MLCCs (including Basic Murata `GRM21BR61H106KE43L` 10uF 50V, Samsung 1uF/470nF/47pF/22pF and Yageo 100nF), `SS14`, `1N4148W`, `B5819W SL` (drop-in 1A SOD-123 Schottky for 0.5A MBR0540) and `TL072CDT`. Choral uses stocked **TI CD40106BM / C28847**; TI identifies it and BM96 as the same SOIC device in different carriers. [TI packaging equivalence](https://www.ti.com/product/CD40106B/part-details/CD40106BM)
 
 The CPL shares the absolute Gerber origin, with X right/Y up and no bottom-X mirroring. Rotation translation follows JLC's recommended Fabrication Toolkit; native pin-1 positions and nets are included in `placement-audit.json`. Every IC pin 1 and diode cathode still needs checking in the **final engineering placement preview**. Local CSV checks cannot establish the orientation of JLC's particular component-library model. [JLC KiCad export instructions](https://jlcpcb.com/help/article/how-to-generate-the-bom-and-centroid-file-from-kicad), [final placement review](https://jlcpcb.com/help/article/how-to-check-and-confirm-parts-placement-before-assembly)
 
-Pots, jacks, LEDs, toggles, headers, trimmers, DIP sockets/BBDs and vactrols are listed separately for manual assembly. **NSL-32 parts must be fitted after reflow and board cleaning**; they are excluded from factory placement. MiniMELF/LL-34 diodes remain: exact stocked parts are selected, so a wholesale SOD conversion is unnecessary for this prototype. The factory still reviews their actual assembly process.
+Pots, jacks, LEDs, toggles, headers, trimmers, DIP sockets/BBDs and vactrols are listed separately for manual assembly. **NSL-32 parts must be fitted after reflow and board cleaning**; they are excluded from factory placement. No MiniMELF parts remain: all signal and Zener diodes are SOD-123. The factory still reviews their actual assembly process.
+
+## Preferred parts, 2026-12-23
+
+JLCPCB charges no loading fee for Basic parts or for Extended parts marked Preferred. Every Extended choice was checked against that list, and these were changed:
+
+| Part | Before | Now | Why it fits |
+|---|---|---|---|
+| Signal diodes, nine boards | LL4148, MiniMELF | 1N4148W, SOD-123, Basic | Same diode in another package. The new pads lie inside the old ones, so no track moved. |
+| Zeners: Hypster, Bongo Fury, Razors | ZMM4V7, ZMM5V1, MiniMELF | BZT52C4V7, BZT52B5V1, SOD-123 | Voltage limits are inside the old ones: 4.47–4.94 V and 5.00–5.20 V. |
+| BC847 | Nexperia BC847B | hongjiacheng BC847B | Same gain grade and pins. |
+| BC857: Hypster, Choral Generator, Valmorification | Nexperia BC857B | hongjiacheng BC857C | Same pins and voltage, higher gain. Simulated currents move by at most 0.4 % in Hypster and Choral and about 2 % in Valmorification, except 4.5 % at one extreme setting where the B grade itself varies ±3.6 %. |
+| 1k8, 18k, 39k, 75k, 82k, 120k, 180k, 270k, 300k, 330k, 2M2 | Yageo | UNI-ROYAL 0805W8F | Same value, 1 %, 0805, 125 mW and 150 V. |
+
+The other 24 Extended choices stay. Most have no Basic or Preferred equivalent in the same package. The Preferred 10M (C26108) had only 75 in stock, and the Basic 78L05 exists only in SOT-89.
 
 ## Findings corrected
 
@@ -44,7 +58,7 @@ The upstream PDF refresh found all ten saved build guides identical to the downl
 
 All ten have zero native ERC, electronics DRC, panel DRC, unrouted and schematic-parity findings. Independent native net/value/footprint checks, protected-rail checks, opposite-side lead/body checks, conservative via-hole/SMD-pad clearance, fixed bypass/return connections, mechanical envelopes and panel rail-grid checks pass. No rules were weakened to obtain these results.
 
-All 20 fabrication ZIPs match their boards and member hashes. Independent Gerber/Excellon readback verifies panel artwork/holes plus actual electronics paste apertures and every plated/nonplated drill feature. All 1,098 factory placements match native references, sides, centres, translated rotations and locked parts. Export and collection gates reject stale evidence, wrong pot spacing, DNP paste and front-side SMT. Seventeen via-guard tests and eight manufacturing/CSV/replay tests pass.
+The ten order archives match their boards and member hashes. Independent Gerber/Excellon readback verifies panel artwork/holes plus actual electronics paste apertures and every plated/nonplated drill feature. All 1,098 factory placements match native references, sides, centres, translated rotations and locked parts. Export and collection gates reject stale evidence, wrong pot spacing, DNP paste and front-side SMT. Seventeen via-guard tests and eight manufacturing/CSV/replay tests pass.
 
 The native-netlist rhythm model passes decoder/gate mapping, jack normals and all 20 odd-divider starting states. Valmorification's DC half-cycle regression passes control-direction checks and verifies the LED clamp's connectivity. These models do not qualify real pulse margins, oscillator behaviour or analogue performance.
 
@@ -56,7 +70,7 @@ Run the reproducible commands in [BUILD.md](BUILD.md#manufacturing-exports-after
 
 1. **Physical stack qualification:** dry-fit real pots, jacks, panel hardware, the selected Choral sockets and the 4 HP ribbon plugs against actual rails. The nominal 1 mm jack spacers leave only 0.9 mm pin protrusion through a 1.6 mm PCB. Qualify those solder joints. Keyed header supplier selection, custom spacers and knob styles remain manual hardware choices; the hardware lists mark them explicitly. Narrow-board jack overhang, tight jack pitch and cable/lead clearances remain physical checks.
 2. **Measured function:** current-limited power-up, rail/current/temperature checks, all I/O and normals, control sense/range and loaded outputs on every module. Priorities are Sloth's multi-hour leakage/timing stability and cleaning process; Choral's BBD clock levels/feedthrough, gain/balance setup and L78L05 temperature; Beat's pulse width and falling-edge margin; Bindubba's actual NSL-32 slew range and capacitor choice; Valmorification's closed-loop cycling/range with the added clamp. Audio modules need listening and waveform tests. Record pass/fail limits and results before a batch.
-3. **Factory and sourcing release:** resolve Beat's counter supply, recheck all stock/attrition, inspect the vendor's actual DFM output and approve final component orientations. No factory order has been submitted.
+3. **Factory and sourcing release:** recheck all stock/attrition, source `beat-freqs` `U3` (`CD40193BNSR`, Mouser `595-CD40193BNSR`) for manual soldering after reflow, inspect the vendor's actual DFM output and approve final component orientations. No factory order has been submitted.
 4. **Finished-unit sale:** Bindubba's CdS NSL-32 requires a product-specific compliance decision. Confirm upstream commercial permissions/attribution and the finished product's applicable obligations before selling units; the front NLC credit alone does not establish a licence or compliance.
 
 A small, controlled A0 build is the next stage. These files remove the known CAD blockers; they do not substitute for the first physical prototype.

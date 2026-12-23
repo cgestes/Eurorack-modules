@@ -56,12 +56,12 @@ def customs(out):
     f.Reference().SetVisible(False);f.Value().SetVisible(False)
     p.PCB_IO_KICAD_SEXPR().FootprintSave(str(dest),f)
     for file in dest.glob('*.kicad_mod'):file.write_text(file.read_text().replace('(layers "*.Cu")','(layers "*.Cu" "*.Mask")'))
-    diode=p.FootprintLoad(str(SHARE/'footprints/Diode_SMD.pretty'),'D_MiniMELF')
-    diode.SetFPID(p.LIB_ID('Arcore','D_MiniMELF_AssemblyOnly'))
-    for g in list(diode.GraphicalItems()):
-        if g.GetLayer()==p.F_SilkS:diode.Remove(g)
-    diode.SetLibDescription('KiCad D_MiniMELF copper/courtyard; silkscreen omitted at tight IC corner. Use fabrication drawing for polarity.')
-    p.PCB_IO_KICAD_SEXPR().FootprintSave(str(dest),diode)
+    ns16=p.FootprintLoad(str(SHARE/'footprints/Package_SO.pretty'),'SOIC-16W_5.3x10.2mm_P1.27mm')
+    ns16.SetFPID(p.LIB_ID('Arcore','SOIC-16W_5.3x10.2mm_P1.27mm_NoPaste'))
+    for pad in ns16.Pads():
+        ls=pad.GetLayerSet();ls.RemoveLayer(p.F_Paste);ls.RemoveLayer(p.B_Paste);pad.SetLayerSet(ls)
+    ns16.SetLibDescription('TI SO-16-208mil (CD40193BNSR) without stencil paste apertures for manual hand soldering after bottom SMT reflow.')
+    p.PCB_IO_KICAD_SEXPR().FootprintSave(str(dest),ns16)
 
 def courtyard(f):
     rects=[box(g.GetBoundingBox()) for g in f.GraphicalItems() if g.GetLayer() in (p.F_CrtYd,p.B_CrtYd)]
@@ -92,6 +92,9 @@ def place(slug):
         for pad in f.Pads():
             if (ref,pad.GetNumber()) in pads:pad.SetNet(pads[(ref,pad.GetNumber())])
         if ref not in ctrl:f.Flip(v(0,0),p.FLIP_DIRECTION_LEFT_RIGHT)
+        if info.get('manual_smd'):
+            for pad in f.Pads():
+                layers=pad.GetLayerSet();layers.RemoveLayer(p.F_Paste);layers.RemoveLayer(p.B_Paste);pad.SetLayerSet(layers)
     occupied=[];front=[];placed={};placements={}
     def locate(ref,x,y,angle):
         f=fps[ref];f.SetOrientationDegrees(angle);f.SetPosition(pos(x,y));placed[ref]=(x,y)

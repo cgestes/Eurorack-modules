@@ -13,7 +13,7 @@ def load(slug):
               'C' if ref.startswith('C') else 'TL072' if ref.startswith('U') else
               'POWER' if ref=='J1' else 'JACK' if ref.startswith('J') else
               'SCHOTTKY' if ref in ('D1','D2') else 'LED5' if value=='5mm RED' else
-              'Z' if value.startswith('ZMM') else 'D')
+              'Z' if value.startswith('BZT') else 'D')
         part['kind']=kind
         if kind in ('POT','JACK','LED5'):
             voice=int(''.join(c for c in ref if c.isdigit()))//100

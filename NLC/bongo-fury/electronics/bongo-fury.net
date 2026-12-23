@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/Users/cgestes/src/eurozic/Eurorack-modules/NLC/bongo-fury/electronics/bongo-fury.kicad_sch</source>
-    <date>2026-12-22T17:44:58</date>
+    <date>2026-12-23T11:58:13</date>
     <tool>Eeschema 10.0.5</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -477,10 +477,10 @@
       </units>
     </comp>
     <comp ref="D101">
-      <value>LL4148</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -501,10 +501,10 @@
       </units>
     </comp>
     <comp ref="D102">
-      <value>LL4148</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -549,10 +549,10 @@
       </units>
     </comp>
     <comp ref="D104">
-      <value>ZMM5V1</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>BZT52B5V1</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -573,10 +573,10 @@
       </units>
     </comp>
     <comp ref="D105">
-      <value>ZMM5V1</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>BZT52B5V1</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1168,10 +1168,10 @@
       </units>
     </comp>
     <comp ref="D201">
-      <value>LL4148</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1192,10 +1192,10 @@
       </units>
     </comp>
     <comp ref="D202">
-      <value>LL4148</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1240,10 +1240,10 @@
       </units>
     </comp>
     <comp ref="D204">
-      <value>ZMM5V1</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>BZT52B5V1</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1264,10 +1264,10 @@
       </units>
     </comp>
     <comp ref="D205">
-      <value>ZMM5V1</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>BZT52B5V1</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1859,10 +1859,10 @@
       </units>
     </comp>
     <comp ref="D301">
-      <value>LL4148</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1883,10 +1883,10 @@
       </units>
     </comp>
     <comp ref="D302">
-      <value>LL4148</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1931,10 +1931,10 @@
       </units>
     </comp>
     <comp ref="D304">
-      <value>ZMM5V1</value>
-      <footprint>Bongo:D_MiniMELF_NoPaste</footprint>
+      <value>BZT52B5V1</value>
+      <footprint>Bongo:D_SOD-123_NoPaste</footprint>
       <fields>
-        <field name="Footprint">Bongo:D_MiniMELF_NoPaste</field>
+        <field name="Footprint">Bongo:D_SOD-123_NoPaste</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1956,10 +1956,10 @@
       </units>
     </comp>
     <comp ref="D305">
-      <value>ZMM5V1</value>
-      <footprint>Bongo:D_MiniMELF_NoPaste</footprint>
+      <value>BZT52B5V1</value>
+      <footprint>Bongo:D_SOD-123_NoPaste</footprint>
       <fields>
-        <field name="Footprint">Bongo:D_MiniMELF_NoPaste</field>
+        <field name="Footprint">Bongo:D_SOD-123_NoPaste</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>

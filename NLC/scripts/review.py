@@ -19,7 +19,9 @@ def note(p,slug=''):
     if k=='R' and p.get('power_rating_w'):
         return ('1%, 0805, '+str(p['power_rating_w'])+' W. Vishay '+p['manufacturer_part_number']+
                 '; output series resistor. Retain the higher rating when substituting; check thermal derating.')
-    if k=='LOGIC':return 'TI '+v+'; exact package in Footprint column. 4000B CMOS on protected +12 V; do not substitute 74HC logic. Pin 1 and package width matter.'
+    if k=='LOGIC':
+        if p.get('manual_smd'):return 'TI '+v+'; exact SO-16-208mil package in Footprint column. 4000B CMOS on protected +12 V; do not substitute 74HC logic. Hand-solder AFTER bottom SMT reflow (no stencil paste on pads; user-sourced e.g. Mouser 595-CD40193BNSR).'
+        return 'TI '+v+'; exact package in Footprint column. 4000B CMOS on protected +12 V; do not substitute 74HC logic. Pin 1 and package width matter.'
     if k=='VACTROL':return 'Advanced Photonix NSL-32, LED pads 1 anode / 2 cathode; LDR 3/4. Hand-solder AFTER reflow and board cleaning; no reflow. Lead solder limit 260 C / 3 s. CdS photocell: commercial compliance requires separate review. Form leads to Luna_NSL-32 footprint (3.81 mm LED pitch versus nominal 3.30 mm). Verify actual slew range; 470n may need reducing to 100n as NLC describes.'
     if k=='R':
         if v in ('68M','100M'):return 'Locked Yageo 5% high-ohm, 0805, 0.125 W. Clean and dry high-impedance nodes using a qualified process before manual controls are fitted; no blanket ultrasonic-cleaning instruction.'
@@ -47,8 +49,8 @@ def note(p,slug=''):
     if k=='LED3':
         if slug=='lets-splosh':return '3 mm SUPERBRIGHT / high-efficiency red LED (10k drive); ALL 16 LEDs: cathode to pad 1, anode to pad 2. Negative indication is wired in the copper; do not reverse the component.'
         return '3 mm diffused red; pad 1 cathode, pad 2 anode.'
-    if k=='Z':return 'ZMM5V1 / 5.1 V Zener in MiniMELF, pad 1 cathode. Do not mix with LL4148.' if v=='ZMM5V1' else 'ZMM4V7 / 4.7 V Zener in MiniMELF, pad 1 cathode. Do not mix with LL4148.'
-    if k=='D':return v+'; '+('SOD-123' if 'SOD-123' in p['footprint'] else 'MiniMELF')+'; pad 1 cathode.'
+    if k=='Z':return v+' / '+('5.1' if v=='BZT52B5V1' else '4.7')+' V Zener in SOD-123, pad 1 cathode. Do not mix with 1N4148W.'
+    if k=='D':return v+'; SOD-123; pad 1 cathode.'
     if k=='BJT':return v+(' (PNP)' if v=='BC857' else ' (NPN)')+', SOT-23: 1 B, 2 E, 3 C.'
     if k=='JFET':return 'MMBFJ309LT1G SOT-23: 1 D, 2 S, 3 G; do not substitute a different pinout.'
     if k=='POWER':return 'Unshrouded 2x5 / 2.54 mm header, rear mount. Cable red stripe at pins 1/2: -12V; verify orientation. Boxed IDC headers do not fit this footprint.' if 'UNSHROUDED' in v else 'Keyed IDC 2x5 / 2.54 mm. Cable red stripe at pin 1: -12V.'
@@ -144,7 +146,6 @@ def collection(refresh=None):
                 value=r['Value'].replace(' / ',' ');fp=r['Footprint'].replace('Bongo:','Arcore:')
                 if 'Thonkiconn' in fp:value='PJ301M-12'
                 if 'Alpha_RD901F' in fp and value.startswith('B100k'):value='B100k'
-                if fp=='Arcore:D_MiniMELF_AssemblyOnly':fp='Diode_SMD:D_MiniMELF'
                 # Different assembly requirements, such as output resistor
                 # power ratings, must stay separate in the shopping list.
                 key=(value,fp,r['Notes'],r['Manufacturer'],r['MPN'],r['LCSC Part #'],r['Supplier code'],r['Assembly']);g=grouped[key];g['qty']+=int(r['Quantity']);g['modules'][slug]+=int(r['Quantity'])

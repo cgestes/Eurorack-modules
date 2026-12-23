@@ -8,7 +8,7 @@ This review covers the three additions. [REVIEW-FOLLOWUP.md](REVIEW-FOLLOWUP.md)
 
 ## Source choices
 
-- [Beat Freqs](beat-freqs/circuit-review.md) follows the October 2022 BEAT FREQS circuit. TSSOP-16 CD40193 and narrow SOIC-16 CD4555 packages fit the single-board arrangement. Unused preset data inputs are tied low. The RC pulse-shaping values and output divider/LED values remain as drawn.
+- [Beat Freqs](beat-freqs/circuit-review.md) follows the October 2022 BEAT FREQS circuit. Since 2026-12-23 its CD40193 is the wide SO-16 CD40193BNSR, hand-soldered on the rear after reflow; the CD4555s are narrow SOIC-16. Unused preset data inputs are tied low. The RC pulse-shaping values and output divider/LED values remain as drawn.
 - [Bindubba](bindubba/circuit-review.md) preserves the asymmetric counter preset feedback, 4×4 matrix and two vactrol slew stages. Six TL072s follow the source BOM; resistor/diode counts follow the actual schematic where the BOM disagrees. NSL-32 footprints replace unspecified homemade vactrols, requiring lead forming and a measured slew-capacitor choice. Print its fit sheet on A3 at 100%.
 - [Divide & Conquer](divide-and-conquer/circuit-review.md) follows the source feedback topology, with two TL072s and 1k/1k output pairs per the version 4 BOM/PCB. Its CD4070 uses TSSOP-14. All binary and fractional/odd outputs are labelled, and the main clock normals to the three odd-section inputs.
 
@@ -20,17 +20,17 @@ All three have **zero ERC, electronics DRC, panel DRC, unrouted and schematic-pa
 
 | Module | Parts / sheets | Local 100n bypasses | Longest supply-pin-to-cap pad distance | Ground vias |
 | --- | ---: | ---: | ---: | ---: |
-| Beat Freqs | 130 / 9 | 6 | 2.301 mm | 11 |
+| Beat Freqs | 130 / 9 | 6 | 2.201 mm | 14 |
 | Bindubba | 244 / 17 | 20 | 2.774 mm | 36 |
 | Divide & Conquer | 121 / 10 | 11 | 3.081 mm | 18 |
 
 Distances are pad-centre measurements on the delivered copper, not IC-body estimates. All local bypass and critical routes match the reviewed placement manifest, and each required return via reaches filled front ground. The native-board hashes in the layout/power reports and fabrication manifests identify the exact measured revision.
 
-Bindubba now fixes all six sensitive paths before general routing: `CV_SUM` 13.376 mm, `CV_REINV` 6.874 mm, slew capacitor nodes 9.407 / 16.813 mm, and X/Y clock nets 11.614 / 9.503 mm. All have zero vias. The initial 99 mm summing trace and earlier 38.8 / 41.4 mm clock routes are historical candidates, not this delivery.
+Bindubba now fixes all six sensitive paths before general routing: `CV_SUM` 13.790 mm, `CV_REINV` 6.874 mm, slew capacitor nodes 9.407 / 16.813 mm, and X/Y clock nets 11.614 / 19.273 mm. All have zero vias. The initial 99 mm summing trace and earlier 38.8 / 41.4 mm clock routes are historical candidates, not this delivery.
 
-Divide & Conquer feedback-clock routes are 27.225 / 8.863 / 20.267 / 17.599 mm, with 0 / 0 / 0 / 2 vias. Beat Freqs delay nodes are 8.782 / 7.379 mm and counter-clock nets 7.632 / 8.047 mm, all without vias. Final native checks and filled-ground return checks pass.
+Divide & Conquer feedback-clock routes are 27.225 / 8.863 / 20.267 / 17.599 mm, with 0 / 0 / 0 / 2 vias. Beat Freqs delay nodes are 6.880 / 10.299 mm, without vias. The 2026-12-23 counter change lengthened its counter-clock nets `COUNT1` / `COUNT2` from 7.632 / 8.047 mm without vias to 31.777 / 31.004 mm with 4 / 2 vias. `check_layout.py` records these lengths but sets no limit for this board, so include both nets in the pulse-width tests. Final native checks and filled-ground return checks pass.
 
-The 0.50 mm rail routing totals 485.995 mm (Beat), 816.712 mm (Bindubba) and 350.710 mm (Divide & Conquer). Fixed local branches use 0.30 mm. Beat has 0.549 mm of 0.375 mm and 1.400 mm of 0.40 mm escapes; Divide has 1.510 mm of 0.25 mm and 0.352 mm of 0.375 mm escapes. Bindubba has no unlocked narrow supply segments. Per-segment coordinates and widths remain in each power report. These are geometric measurements, not current-capacity or noise qualification.
+The 0.50 mm rail routing totals 457.240 mm (Beat), 808.745 mm (Bindubba) and 350.710 mm (Divide & Conquer). Fixed local branches use 0.30 mm. Divide has 1.510 mm of 0.25 mm and 0.352 mm of 0.375 mm escapes. Beat and Bindubba have no unlocked narrow supply segments. Per-segment coordinates and widths remain in each power report. These are geometric measurements, not current-capacity or noise qualification.
 
 Each supply has series polarity protection, bulk capacitance and a local 100n bypass. Logic capacitors target the actual VDD pin; tying a logic input to the same rail does not make that input a valid bypass target. The placement and independent native-netlist audits now distinguish these cases explicitly. Local supply/return tracks are fixed at 0.30 mm, each bypass has a ground return via, and every logic IC has an additional local VSS return via. Main supply routing uses a 0.50 mm preferred width, with measured necks recorded separately. Rear −12V markings are checked against connector bodies and actual copper-pad clearance.
 

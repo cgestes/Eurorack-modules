@@ -21,7 +21,7 @@ All resistor quantities were reconciled against the source BOM; source-dependent
 
 ## Assembly and bring-up
 
-Use the [front](output/pdf/assembly-F.pdf) and [rear](output/pdf/assembly-B.pdf) assembly drawings for references and polarity; dense references are on fabrication layers. Rear drawings are mirrored to show the soldering side. The position CSV uses KiCad board coordinates and must be checked by an assembler before automated placement.
+Use the [front](output/pdf/assembly-F.pdf) and [rear](output/pdf/assembly-B.pdf) assembly drawings for references and polarity; every reference is also printed on the board. Rear drawings are mirrored to show the soldering side. The position CSV uses KiCad board coordinates and must be checked by an assembler before automated placement.
 
 Print the fit sheet at 100% and verify its scale. This board has jacks and LEDs only. Seat the Thonk PJ301M-12 jacks directly on the PCB (9 mm body height); no pot-height spacers or toggle hardware are used. Fit the panel nuts before soldering, and set LED height against the panel. Dry-fit rail screws and patch plugs.
 
@@ -33,9 +33,9 @@ Additional hardware: jack nuts/washers, four rack screws/washers matching the ra
 
 Saved KiCad 10.0.5 reports show **zero ERC violations, PCB DRC violations, panel DRC violations, unrouted items and schematic-parity issues**. No violation exclusions were added. [Board checks](validation/board-checks.json) compare every captured pad net and panel aperture; [plotted panel checks](validation/plotted-panel.json) independently read the Gerber artwork, outline and Excellon holes. These checks do not prove analogue performance, stability or mechanical fit; no SPICE or bench results are claimed.
 
-[Electronics ZIP](output/fabrication/lets-splosh-electronics-A0-PROTOTYPE.zip) · [Panel ZIP](output/fabrication/lets-splosh-panel-A0-PROTOTYPE.zip)
+[JLCPCB order archive](../output/jlcpcb/lets-splosh-JLCPCB-A0.zip)
 
-Each ZIP is a separate **prototype** fabrication order: two copper layers, 1 oz, 1.6 mm FR-4. Electronics use 0.25 mm main signal tracks, 0.50 mm supply routing with documented clearance necks, 0.30 mm local bypass tracks, at least 0.25 mm pin escapes, 0.20 mm minimum clearance, 0.30 mm drill vias and at least 0.30 mm copper-to-edge clearance. Preserve plated control slots and NPTH barrel holes. Panel finish: opaque black mask, white legend, ENIG; retain decorative copper islands and request no added front order markings. Excellon slots use G85; drill-map PDFs are outside the ZIP. No order has been placed.
+The archive holds the electronics and panel Gerber ZIPs, plus the BOM and CPL. Each Gerber ZIP is a separate **prototype** fabrication order: two copper layers, 1 oz, 1.6 mm FR-4. Electronics use 0.25 mm main signal tracks, 0.50 mm supply routing with documented clearance necks, 0.30 mm local bypass tracks, at least 0.25 mm pin escapes, 0.20 mm minimum clearance, 0.30 mm drill vias and at least 0.30 mm copper-to-edge clearance. Preserve plated control slots and NPTH barrel holes. Panel finish: opaque black mask, white legend, ENIG; retain decorative copper islands and request no added front order markings. Excellon slots use G85; drill-map PDFs are outside the ZIP. No order has been placed.
 
 Native files can be opened and edited directly. The shared [generator instructions](../BUILD.md) describe regeneration; generators overwrite manual CAD edits, and replacing placement invalidates old routing.
 

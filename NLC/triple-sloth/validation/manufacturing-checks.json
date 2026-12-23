@@ -530,22 +530,6 @@
       ]
     },
     {
-      "reference": "D1",
-      "pin": "1",
-      "centre_mm": [
-        78.45,
-        -148.25
-      ]
-    },
-    {
-      "reference": "D1",
-      "pin": "2",
-      "centre_mm": [
-        81.95,
-        -148.25
-      ]
-    },
-    {
       "reference": "C911",
       "pin": "1",
       "centre_mm": [
@@ -978,6 +962,22 @@
       ]
     },
     {
+      "reference": "D1",
+      "pin": "1",
+      "centre_mm": [
+        78.55,
+        -148.25
+      ]
+    },
+    {
+      "reference": "D1",
+      "pin": "2",
+      "centre_mm": [
+        81.85,
+        -148.25
+      ]
+    },
+    {
       "reference": "C912",
       "pin": "1",
       "centre_mm": [
@@ -1215,6 +1215,22 @@
       "centre_mm": [
         88.45,
         -116.3375
+      ]
+    },
+    {
+      "reference": "D2",
+      "pin": "1",
+      "centre_mm": [
+        78.55,
+        -145.25
+      ]
+    },
+    {
+      "reference": "D2",
+      "pin": "2",
+      "centre_mm": [
+        81.85,
+        -145.25
       ]
     },
     {
@@ -1791,22 +1807,6 @@
       "centre_mm": [
         83.2,
         -151.0875
-      ]
-    },
-    {
-      "reference": "D2",
-      "pin": "1",
-      "centre_mm": [
-        78.45,
-        -145.25
-      ]
-    },
-    {
-      "reference": "D2",
-      "pin": "2",
-      "centre_mm": [
-        81.95,
-        -145.25
       ]
     },
     {
@@ -3633,6 +3633,7 @@
     "RV1",
     "RV2"
   ],
+  "manual_smd_no_paste_references": [],
   "bare_test_pad_references": [],
   "dnp_no_paste_references": [],
   "output_1k_0_5W_references": [
@@ -3646,5 +3647,5 @@
   ],
   "physical_fit_verified": false,
   "hardware_qualified": false,
-  "board_sha256": "1ed38664d7fc808101f1369c1766f49af4decc7ef4b90f95058ad7daa8b2d343"
+  "board_sha256": "8c7b2f7467124c49e467545fd94a1d52448ed57dbeca08f4322be1d5355a9036"
 }

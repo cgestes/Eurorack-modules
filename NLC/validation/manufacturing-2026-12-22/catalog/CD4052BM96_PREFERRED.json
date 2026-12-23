@@ -1,0 +1,828 @@
+{
+  "query": "C6521",
+  "observed_at_utc": "2026-12-23T10:55:42.159827+00:00",
+  "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
+  "response": {
+    "code": 200,
+    "data": {
+      "componentPageInfo": {
+        "total": 74,
+        "list": [
+          {
+            "componentId": 6986,
+            "componentLibraryType": "expand",
+            "stockCount": 19281,
+            "componentTypeEn": "Analog Switches, Multiplexers",
+            "erpComponentName": "CD4052B CMOS模拟多路复用器/解复用器",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/analog-switches-multiplexers_texas-instruments-cd4052bm96_C6521.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.2667
+              },
+              {
+                "startNumber": 50,
+                "endNumber": 149,
+                "productPrice": 0.2076
+              },
+              {
+                "startNumber": 150,
+                "endNumber": 499,
+                "productPrice": 0.1788
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.1531
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.136
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": -1,
+                "productPrice": 0.1317
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 49,
+                "productPrice": 0.2569
+              },
+              {
+                "startNumber": 2500,
+                "endNumber": 4999,
+                "productPrice": 0.131
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": -1,
+                "productPrice": 0.1269
+              },
+              {
+                "startNumber": 50,
+                "endNumber": 149,
+                "productPrice": 0.2
+              },
+              {
+                "startNumber": 150,
+                "endNumber": 499,
+                "productPrice": 0.1722
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2499,
+                "productPrice": 0.1474
+              }
+            ],
+            "firstSortAccessId": "2ade39b3eb5f47a0b806a0d0611c9b6c",
+            "secondSortAccessId": "e52b22586e3c4ce89116f89afb1dec0a",
+            "canPresaleNumber": 13719,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "TexasInstruments-CD4052BM96/C6521",
+            "leastPatchNumber": 0,
+            "lossNumber": 0,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": true,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": true,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 2500,
+            "shopCostPrice": 0.72372,
+            "preMinPurchaseNum": 34,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.2667,
+            "componentCode": "C6521",
+            "componentBrandEn": "Texas Instruments",
+            "componentModelEn": "CD4052BM96",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821092208183062528-C6521-front.jpg",
+            "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Texas-Instruments-CD4052BM96_C6521.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualOfficialLink": "https://www.ti.com/cn/lit/gpn/cd4053b",
+            "componentName": "TI CD4052BM96",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821092207214723072-C6521-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821092207214723072-C6521-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821092208183062528-C6521-front.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821092208749293568-C6521-%25E5%258F%258D%25E9%259D%25A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821092209160335360-C6521-back.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821148413437915136-C652103/C652103-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821148413907677184-C652103/C652103-%E7%99%BD.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821148414608805888-C65212/C65212-%E5%8C%85%E8%A3%85.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821148415728005120-C65212/C65212-%E5%8C%85%E8%A3%85.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOIC-16",
+            "describe": "-55℃~+125℃ 125Ω 18pF 2 25MHz 320ns 3V~20V 4:1 SOIC-16 Analog Switches, Multiplexers ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Ron",
+                "attribute_value_name": "125Ω"
+              },
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "-55℃~+125℃"
+              },
+              {
+                "attribute_name_en": "Con",
+                "attribute_value_name": "18pF"
+              },
+              {
+                "attribute_name_en": "Number of Channels",
+                "attribute_value_name": "2"
+              },
+              {
+                "attribute_name_en": "Switch Circuit",
+                "attribute_value_name": "4:1"
+              },
+              {
+                "attribute_name_en": "Voltage - Supply",
+                "attribute_value_name": "3V~20V"
+              },
+              {
+                "attribute_name_en": "Bandwidth",
+                "attribute_value_name": "25MHz"
+              },
+              {
+                "attribute_name_en": "Propagation Delay (tpd)",
+                "attribute_value_name": "320ns"
+              },
+              {
+                "attribute_name_en": "Features",
+                "attribute_value_name": "Bidirectional analog channel、Glitch-free switching"
+              },
+              {
+                "attribute_name_en": "Turn-off time",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Turn-on time",
+                "attribute_value_name": "-"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Analog Switches, Multiplexers",
+            "secondSortName": "Interface",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": null,
+            "componentCodeHigh": "<span class='lucene_highlight_class'>C6521</span>",
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 53405583,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "SMT",
+            "erpComponentName": "【邮寄专用】NNC6521",
+            "componentSource": "shop",
+            "lcscGoodsUrl": null,
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 99,
+                "productPrice": 0.0396
+              },
+              {
+                "startNumber": 100,
+                "endNumber": -1,
+                "productPrice": 0.0204
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 99,
+                "productPrice": 0.0382
+              },
+              {
+                "startNumber": 100,
+                "endNumber": -1,
+                "productPrice": 0.0196
+              }
+            ],
+            "firstSortAccessId": null,
+            "secondSortAccessId": null,
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "JLCPCBAssembly-NNC6521/C9900216607",
+            "leastPatchNumber": 0,
+            "lossNumber": 0,
+            "isBuyComponent": "0",
+            "noBuyReason": "This product is no longer manufactured.",
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 1000,
+            "shopCostPrice": 0.1,
+            "preMinPurchaseNum": 443,
+            "minPurchaseNum": 443,
+            "initialPrice": 0.0204,
+            "componentCode": "C9900216607",
+            "componentBrandEn": "JLCPCB Assembly",
+            "componentModelEn": "NNC6521",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": null,
+            "dataManualFileAccessId": "",
+            "dataManualOfficialLink": "",
+            "componentName": "JIALICHUANG SMT NNC6521",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "QFN-32_L4.0-W4.0-P0.40-BL-EP2.8",
+            "describe": "QFN-32_L4.0-W4.0-P0.40-BL-EP2.8 SMT ROHS",
+            "attributes": null,
+            "rankScore": null,
+            "firstSortName": "SMT",
+            "secondSortName": "Others",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "NN<span class='lucene_highlight_class'>C6521</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 58388504,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "Specialized Sensors",
+            "erpComponentName": "可编程通用刺激芯片NNC6521QFN3244",
+            "componentSource": "shop",
+            "lcscGoodsUrl": null,
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 1.6294
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 29,
+                "productPrice": 1.6294
+              },
+              {
+                "startNumber": 30,
+                "endNumber": 99,
+                "productPrice": 1.6294
+              },
+              {
+                "startNumber": 100,
+                "endNumber": 499,
+                "productPrice": 1.6294
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 1.6294
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 1.6294
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 500,
+                "endNumber": 999,
+                "productPrice": 1.5696
+              },
+              {
+                "startNumber": 30,
+                "endNumber": 99,
+                "productPrice": 1.5696
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 1.5696
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 29,
+                "productPrice": 1.5696
+              },
+              {
+                "startNumber": 100,
+                "endNumber": 499,
+                "productPrice": 1.5696
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": -1,
+                "productPrice": 1.5696
+              }
+            ],
+            "firstSortAccessId": null,
+            "secondSortAccessId": null,
+            "canPresaleNumber": -139,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "58388504-NNC6521/C54876403",
+            "leastPatchNumber": 0,
+            "lossNumber": 0,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": "44",
+            "fullReelPrice": null,
+            "encapsulationNumber": 490,
+            "shopCostPrice": 8.5,
+            "preMinPurchaseNum": 6,
+            "minPurchaseNum": 6,
+            "initialPrice": 1.6294,
+            "componentCode": "C54876403",
+            "componentBrandEn": "Hangzhou Nanochap Electronics",
+            "componentModelEn": "NNC6521",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822641761924026368-C54876403-front.jpg",
+            "dataManualUrl": null,
+            "dataManualFileAccessId": null,
+            "dataManualOfficialLink": "",
+            "componentName": "NANOCHAP NNC6521",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822641760694960128-C54876403-front.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822641760694960128-C54876403-front.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822641761924026368-C54876403-front.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822641760783040512-C54876403-back.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822641761953112064-C54876403-back.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822641760916983808-C54876403-white.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822641762079215616-C54876403-white.jpg",
+                "fileType": 3
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "QFN-32(4x4)",
+            "describe": "QFN-32(4x4) Specialized Sensors ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "0℃~+70℃"
+              },
+              {
+                "attribute_name_en": "Length",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Sensor Type",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Voltage - Supply",
+                "attribute_value_name": "3V~5.5V"
+              },
+              {
+                "attribute_name_en": "Diameter (φD)",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Pitch",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Features",
+                "attribute_value_name": "Low-power mode、Interrupt output"
+              },
+              {
+                "attribute_name_en": "Height",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Current - Supply",
+                "attribute_value_name": "3.65mA"
+              },
+              {
+                "attribute_name_en": "Width",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Interface",
+                "attribute_value_name": "SPI"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Specialized Sensors",
+            "secondSortName": "Sensors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "NN<span class='lucene_highlight_class'>C6521</span>",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 58484466,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "SMT",
+            "erpComponentName": "【邮寄专用】NNC6521-QFN32",
+            "componentSource": "shop",
+            "lcscGoodsUrl": null,
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 99,
+                "productPrice": 0.0396
+              },
+              {
+                "startNumber": 100,
+                "endNumber": -1,
+                "productPrice": 0.0204
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 99,
+                "productPrice": 0.0382
+              },
+              {
+                "startNumber": 100,
+                "endNumber": -1,
+                "productPrice": 0.0196
+              }
+            ],
+            "firstSortAccessId": null,
+            "secondSortAccessId": null,
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "JLCPCBAssembly-NNC6521QFN32/C9900279803",
+            "leastPatchNumber": 0,
+            "lossNumber": 0,
+            "isBuyComponent": "0",
+            "noBuyReason": "This product is no longer manufactured.",
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 1000,
+            "shopCostPrice": 0.1,
+            "preMinPurchaseNum": 443,
+            "minPurchaseNum": 443,
+            "initialPrice": 0.0204,
+            "componentCode": "C9900279803",
+            "componentBrandEn": "JLCPCB Assembly",
+            "componentModelEn": "NNC6521-QFN32",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": null,
+            "dataManualFileAccessId": "",
+            "dataManualOfficialLink": "",
+            "componentName": "JIALICHUANG SMT NNC6521-QFN32",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "QFN-32_L4.0-W4.0-P0.40-BL-EP2.9",
+            "describe": "QFN-32_L4.0-W4.0-P0.40-BL-EP2.9 SMT ROHS",
+            "attributes": null,
+            "rankScore": null,
+            "firstSortName": "SMT",
+            "secondSortName": "Others",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "NN<span class='lucene_highlight_class'>C6521</span>-QFN32",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 3335355,
+            "componentLibraryType": "expand",
+            "stockCount": 4,
+            "componentTypeEn": "USB Converters",
+            "erpComponentName": "CY7C65219 Dock管理控制器(DMC)",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/usb-converters_infineon-cypress-semicon-cy7c65219-40lqxi_C2949079.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 14.07
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 13.6419
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 13,
+                "productPrice": 13.6419
+              },
+              {
+                "startNumber": 14,
+                "endNumber": 15,
+                "productPrice": 13.6419
+              },
+              {
+                "startNumber": 16,
+                "endNumber": 17,
+                "productPrice": 13.6419
+              },
+              {
+                "startNumber": 18,
+                "endNumber": -1,
+                "productPrice": 13.6419
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 12,
+                "endNumber": 13,
+                "productPrice": 13.1413
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 13.1413
+              },
+              {
+                "startNumber": 18,
+                "endNumber": -1,
+                "productPrice": 13.1413
+              },
+              {
+                "startNumber": 14,
+                "endNumber": 15,
+                "productPrice": 13.1413
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 13.5537
+              },
+              {
+                "startNumber": 16,
+                "endNumber": 17,
+                "productPrice": 13.1413
+              }
+            ],
+            "firstSortAccessId": "2ade39b3eb5f47a0b806a0d0611c9b6c",
+            "secondSortAccessId": "930b236170024ab3a7643da4864da3c6",
+            "canPresaleNumber": 4,
+            "componentProductType": 0,
+            "mergedComponentCode": "",
+            "urlSuffix": "3335355-CY7C6521940LQXI/C2949079",
+            "leastPatchNumber": 0,
+            "lossNumber": 0,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": "",
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 4900,
+            "shopCostPrice": 68.5763,
+            "preMinPurchaseNum": 1,
+            "minPurchaseNum": 1,
+            "initialPrice": 14.07,
+            "componentCode": "C2949079",
+            "componentBrandEn": "Infineon/Cypress Semicon",
+            "componentModelEn": "CY7C65219-40LQXI",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822207534635532288-C2949079/C2949079-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2306061135_Infineon-Cypress-Semicon-CY7C65219-40LQXI_C2949079.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualOfficialLink": "",
+            "componentName": "Infineon/CYPRESS CY7C65219-40LQXI",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822207533842268160-C2949079/C2949079-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822207533842268160-C2949079/C2949079-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822207534635532288-C2949079/C2949079-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822207534069301248-C2949079/C2949079-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822207535319339008-C2949079/C2949079-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822207534090407936-C2949079/C2949079-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822207535378059264-C2949079/C2949079-%E7%99%BD.jpg",
+                "fileType": 3
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "UFQFN-40-EP",
+            "describe": "-40℃~+85℃ 2.7V~5.5V 25mA 30uA USB 2.0 UFQFN-40-EP USB Converters ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "-40℃~+85℃"
+              },
+              {
+                "attribute_name_en": "Data Rate",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Number of Channels",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Applications Function",
+                "attribute_value_name": "USB to UART、USB to SPI、USB to I2C"
+              },
+              {
+                "attribute_name_en": "Voltage - Supply",
+                "attribute_value_name": "2.7V~5.5V"
+              },
+              {
+                "attribute_name_en": "USB Protocol",
+                "attribute_value_name": "USB 2.0"
+              },
+              {
+                "attribute_name_en": "Current - Supply",
+                "attribute_value_name": "25mA"
+              },
+              {
+                "attribute_name_en": "Quiescent Supply Current",
+                "attribute_value_name": "30uA"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "USB Converters",
+            "secondSortName": "Interface",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "CY7<span class='lucene_highlight_class'>C6521</span>9-40LQXI",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          }
+        ],
+        "pageNum": 1,
+        "pageSize": 5,
+        "size": 0,
+        "startRow": 0,
+        "endRow": 0,
+        "pages": 15,
+        "prePage": 0,
+        "nextPage": 0,
+        "isFirstPage": false,
+        "isLastPage": false,
+        "hasPreviousPage": false,
+        "hasNextPage": false,
+        "navigatePages": 0,
+        "navigatepageNums": null,
+        "navigateFirstPage": 0,
+        "navigateLastPage": 0
+      },
+      "sortAndCountVoList": null,
+      "presaleTypeList": [],
+      "brandList": [],
+      "basePart": null,
+      "preferredPart": null,
+      "economicPart": null,
+      "standardPart": null,
+      "dataSheetPart": null,
+      "photo": null,
+      "queryString": "C6521"
+    },
+    "message": null
+  }
+}

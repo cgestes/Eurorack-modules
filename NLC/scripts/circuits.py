@@ -119,26 +119,26 @@ def hypster():
                 (14,'10k','RCUR','U_RBIAS'),(19,'180k','U_RAW','D_PLUS'),(20,'220','D_PLUS','GND'),(21,'220','D_MINUS','GND'),(22,'10k','DCUR','D_BIAS')]:m.r(*row)
     m.ota('U6','A','G_PLUS','G_MINUS','G_SUM','G_BIAS')
     m.op('U1',4,'GND','G_SUM','G_RAW','TL074')
-    m.d(101,'G_RAW','U_ZMID','ZMM4V7');m.d(102,'U_ZNODE','U_ZMID','ZMM4V7')
+    m.d(101,'G_RAW','U_ZMID','BZT52C4V7');m.d(102,'U_ZNODE','U_ZMID','BZT52C4V7')
     m.op('U2',1,'U_NLP','U_NLM','U_NL','TL074')
     m.ota('U6','B','D_PLUS','D_MINUS','U_RP','D_BIAS')
     m.ota('U7','A','U_RP','U_RM','U_INT','U_RBIAS')
     m.group='Z resonator';m.centres[m.group]=[44,53]
     for row in [(50,'2k2','Z_ZNODE','GND'),(51,'33k','Z_ZNODE','Z_NLM'),(52,'330k','U_RAW','Z_NLP'),(53,'100k','Z_NLP','GND'),
                 (54,'100k','Z_NL','Z_NLM'),(55,'82k','Z_NL','Z_RM'),(56,'220','Z_RM','GND'),(57,'220','Z_RP','GND'),(58,'10k','RCUR','Z_RBIAS'),(59,'82k','Z_RAW','Z_RP')]:m.r(*row)
-    m.d(103,'U_RAW','Z_ZMID','ZMM4V7');m.d(104,'Z_ZNODE','Z_ZMID','ZMM4V7')
+    m.d(103,'U_RAW','Z_ZMID','BZT52C4V7');m.d(104,'Z_ZNODE','Z_ZMID','BZT52C4V7')
     m.op('U3',1,'Z_NLP','Z_NLM','Z_NL','TL074');m.ota('U7','B','Z_RP','Z_RM','Z_INT','Z_RBIAS')
     m.group='Y resonator';m.centres[m.group]=[14,83]
     for row in [(62,'1k','Z_RAW','Y_HALF'),(63,'1k','Y_HALF','GND'),(66,'2k2','Y_NLP','GND'),(67,'180k','Y_HALF','Y_NLM'),
                 (68,'100k','Y_NL','Y_NLM'),(69,'39k','Y_NLM','GND'),(70,'47k','Y_NL','Y_RM'),(71,'220','Y_RM','GND'),(72,'220','Y_RP','GND'),
                 (73,'10k','RCUR','Y_RBIAS'),(74,'220k','Y_RAW','Y_RP')]:m.r(*row)
-    m.d(6,'Y_DMID','Y_HALF');m.d(105,'Y_DMID','Y_NLP','ZMM4V7')
+    m.d(6,'Y_DMID','Y_HALF');m.d(105,'Y_DMID','Y_NLP','BZT52C4V7')
     m.op('U4',1,'Y_NLP','Y_NLM','Y_NL','TL074');m.ota('U8','A','Y_RP','Y_RM','Y_INT','Y_RBIAS')
     m.group='X resonator';m.centres[m.group]=[44,84]
     for row in [(77,'1k','Y_RAW','X_HALF'),(78,'1k','X_HALF','GND'),(81,'2k2','X_ZNODE','GND'),(82,'100k','X_ZNODE','X_NLM'),
                 (83,'220k','X_HALF','X_NLM'),(84,'100k','X_NL','X_NLM'),(85,'47k','X_NL','X_RM'),(86,'220','X_RM','GND'),
                 (87,'220','X_RP','GND'),(88,'10k','RCUR','X_RBIAS'),(89,'330k','X_RAW','X_RP')]:m.r(*row)
-    m.d(7,'X_HALF','X_DMID');m.d(106,'X_ZNODE','X_DMID','ZMM4V7')
+    m.d(7,'X_HALF','X_DMID');m.d(106,'X_ZNODE','X_DMID','BZT52C4V7')
     m.op('U5',1,'GND','X_NLM','X_NL','TL074');m.ota('U8','B','X_RP','X_RM','X_INT','X_RBIAS')
     # Each resonator's integrator, inverted output and independent LED buffer.
     for i,(p,u,rx,rin,rf,rneg,x) in enumerate([('U','U2',15,16,17,18,8),('Z','U3',60,61,64,65,22.6),('Y','U4',75,76,79,80,38),('X','U5',90,91,92,93,52.6)],1):
@@ -162,7 +162,6 @@ def hypster():
     m.switch('SW2',None,'SHAPE_COMMON','WILD',50.3,64,'WILD')
     m.controls[-1].update(up_label='WILD',down_label='MILD')
     m.notes=['NLC two-switch shape option; optional limiter fitted.','Author paper resolves repeated R61/R65 labels.','All pots B100k; LEDs bipolar, two pins.','Local 100n bypass at every IC supply pin.']
-    m.parts['D106']['footprint']='Arcore:D_MiniMELF_AssemblyOnly'
     m.finish();standardize_first7(m);return m
 
 def choral():
@@ -264,8 +263,8 @@ def razors():
         m.op('U1',2*i,net('BOTTOM_P'),net('BOTTOM_N'),net('BOTTOM'),'TL074')
         m.op('U2',i,'GND',net('SUM'),net('MIX'))
         # Back-to-back cathodes, as the source drawing's 5V1 limiter pair.
-        m.d(n+3,net('CLIP'),net('ZENER_K'),'ZMM5V1')
-        m.d(n+4,'GND',net('ZENER_K'),'ZMM5V1')
+        m.d(n+3,net('CLIP'),net('ZENER_K'),'BZT52B5V1')
+        m.d(n+4,'GND',net('ZENER_K'),'BZT52B5V1')
         x=5 if i==1 else 14.9
         m.jack(f'J{i*10}',net('IN'),x,82.7,f'IN {i}',normal=None if i==1 else 'IN2_NORMAL')
         m.jack(f'J{i*10+1}',net('CV'),x,96.7,f'CV {i}',normal=None if i==1 else 'CV2_NORMAL')
@@ -273,7 +272,7 @@ def razors():
     m.r(301,'1k','RAZ1_CLIP','IN2_NORMAL','Normal connections')
     m.r(302,'1k','RAZ1_CV','CV2_NORMAL','Normal connections')
     m.notes=['Two Razor stages; OUT 1 -> IN 2 and CV 1 -> CV 2 normals.',
-      '5V1 MiniMELF zeners; LL4148 diodes are separate parts.',
+      '5V1 SOD-123 zeners; 1N4148W SOD-123 diodes are separate parts.',
       'All source signal resistor values and quantities preserved.',
       'Four local 100n IC rail bypass capacitors added.',
       'Unshrouded power header: check -12V stripe orientation.']

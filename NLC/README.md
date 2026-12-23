@@ -8,7 +8,7 @@
 
 Ten NLC-based **A0 engineering prototypes**, with our own native KiCad electronics and matched panels. The family follows [Blanks de dingue](../blanks/README.md): opaque black mask, exposed ENIG gold and white DIN lettering. Each module keeps its original HP width. All ten panels carry a visible **NLC** front credit alongside MODUL.ARCORE.
 
-**[Open the collection preview](preview/index.html)** · [Panel PNG](preview/collection-panels.png) · [Combined BOM](collection-bom.csv) · [Hardware list](collection-hardware.csv) · [Factory files — extract first](output/NLC-A0-FACTORY-FILES.zip)
+**[Open the collection preview](preview/index.html)** · [Panel PNG](preview/collection-panels.png) · [Combined BOM](collection-bom.csv) · [Hardware list](collection-hardware.csv) · [JLCPCB order archives](output/jlcpcb/README.md)
 
 | Module | Width | Circuit | Native project | Parts |
 |---|---:|---|---|---:|
@@ -25,7 +25,7 @@ Ten NLC-based **A0 engineering prototypes**, with our own native KiCad electroni
 
 **110 HP total, 3U, 128.5 mm panel height.** Triple Sloth is the current 8 HP version. These are new PCB/panel pairs; compatibility with original NLC boards is not claimed. The two 4 HP designs use 10 mm maximum knobs on 6 mm T18 spline pots and unshrouded power headers.
 
-Each project includes its saved source build/BOM PDFs, captured schematic, routed two-layer PCB, panel PCB, BOM, control map, schematic PDF, 1:1 fit sheet and separate electronics/panel fabrication ZIPs. All ten include front/rear assembly PDFs. The browser preview is self-contained and works offline; links to CAD/PDF files use the repository's relative paths.
+Each project includes its saved source build/BOM PDFs, captured schematic, routed two-layer PCB, panel PCB, BOM, control map, schematic PDF, 1:1 fit sheet and Gerbers. `output/jlcpcb/` has one order archive per module, with the electronics Gerbers, BOM, CPL and front-panel Gerbers. All ten include front/rear assembly PDFs. The browser preview is self-contained and works offline; links to CAD/PDF files use the repository's relative paths.
 
 All ten saved KiCad reports pass **ERC, PCB DRC, panel DRC and schematic parity**, with **zero unrouted items**. Independent checks cover pad nets, panel alignment and Gerber/Excellon panel exports. Source corrections and deliberate changes are recorded in each module's circuit review, including Valmorification's 100k rise/fall normal-bias resistors per the source PCB/BOM.
 

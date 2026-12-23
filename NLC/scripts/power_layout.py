@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import pcbnew as p
+from print_references import style
 
 ROOT=Path(__file__).resolve().parents[1]
 WORK=ROOT/'tmp/review-response/work'
@@ -49,7 +50,7 @@ def labels(board,locations=None):
     for text,pin in [(POWER_LABEL,'1')]:
         pad=next(a for a in header.Pads() if a.GetNumber()==pin);px,py=point(pad.GetPosition())
         t=p.PCB_TEXT(board);t.SetText(text);t.SetLayer(p.B_SilkS);t.SetMirrored(True)
-        t.SetTextSize(p.VECTOR2I(p.FromMM(.8),p.FromMM(.8)));t.SetTextThickness(p.FromMM(.15))
+        style(t)
         candidates=([(*r['at_mm'],r.get('angle_degrees',0)) for r in locations if r.get('pin')==pin] if locations else
                     sorted([(px+dx/4,py+dy/4,angle) for angle in angles for dx in range(-64,65) for dy in range(-64,65)],
                            key=lambda q:(abs(q[0]-px)+4*abs(q[1]-py) if len(angles)==1 else 4*abs(q[0]-px)+abs(q[1]-py))+(3 if q[2] else 0)))

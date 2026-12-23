@@ -1,7 +1,7 @@
-"""Verify delivered CAD reports and every prototype ZIP against the native files."""
+"""Verify delivered CAD reports and every order archive against the native files."""
 from pathlib import Path
 from zipfile import ZipFile
-import hashlib,json
+import hashlib,io,json
 from via_rules import require_clear
 from check_manufacturing import require as require_manufacturing
 from check_pcba import require as require_pcba
@@ -9,7 +9,23 @@ from check_pcba import require as require_pcba
 ROOT=Path(__file__).resolve().parents[1]
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
-def main():
+def order_archive(slug):return ROOT/'output/jlcpcb'/(slug+'-JLCPCB-A0.zip')
+def gerber_zip(slug,kind):return f'{slug}-{kind}-A0-PROTOTYPE.zip'
+
+def require_archive(slug):
+    """The order archive holds exactly the current Gerbers, BOM and CPL."""
+    root=ROOT/slug;record=json.loads((root/'validation/fabrication-files.json').read_text())
+    tables=[f'{slug}-BOM.csv',f'{slug}-CPL.csv']
+    with ZipFile(order_archive(slug)) as z:
+        assert z.testzip() is None
+        assert set(z.namelist())=={*tables,*(gerber_zip(slug,k) for k in ('electronics','panel'))},(slug,'archive member set')
+        for name in tables:assert z.read(name)==(root/'output/pcba'/name).read_bytes(),(slug,name,'stale order archive')
+        for kind in ('electronics','panel'):
+            with ZipFile(io.BytesIO(z.read(gerber_zip(slug,kind)))) as g:
+                assert g.testzip() is None
+                assert {n:hashlib.sha256(g.read(n)).hexdigest() for n in g.namelist()}==record[kind]['files'],(slug,kind,'stale order archive')
+
+def main(archives=True):
     collection=json.loads((ROOT/'collection.json').read_text());result={}
     assert collection['total_hp']==sum(m['width_hp'] for m in collection['modules'])
     for m in collection['modules']:
@@ -22,19 +38,14 @@ def main():
         for kind,filename in [('electronics',slug),('panel',slug+'-panel')]:
             item=record[kind];board=root/kind/(filename+'.kicad_pcb')
             assert sha(board)==item['board_sha256'],(slug,kind,'stale export')
-            archive=root/'output/fabrication'/(slug+'-'+kind+'-A0-PROTOTYPE.zip')
-            assert sha(archive)==item['zip_sha256'],(slug,kind,'ZIP hash')
-            with ZipFile(archive) as z:
-                assert z.testzip() is None
-                assert set(z.namelist())==set(item['files']),(slug,kind,'ZIP member set')
-                for name,digest in item['files'].items():
-                    assert hashlib.sha256(z.read(name)).hexdigest()==digest
-                    assert sha(root/'output/fabrication'/kind/name)==digest
+            for name,digest in item['files'].items():assert sha(root/'output/fabrication'/kind/name)==digest,(slug,kind,name)
+        if archives:require_archive(slug)
         board=root/'electronics'/(slug+'.kicad_pcb')
-        for filename in ('layout-checks.json','power-layout-checks.json','mechanical-envelope.json'):
+        for filename in ('layout-checks.json','power-layout-checks.json','mechanical-envelope.json','printed-references.json'):
             d=json.loads((v/filename).read_text());assert d['board_sha256']==sha(board),(slug,filename,'stale measurement')
             if filename=='mechanical-envelope.json':
                 assert d['passed'] and not d['outside_envelope'] and d['outline_mm'][3]<=110,(slug,'mechanical envelope')
+            if filename=='printed-references.json':assert d['passed'] and not d['issues'],(slug,'printed references')
         require_clear(root,slug)
         require_manufacturing(root,slug)
         require_pcba(root,slug)
@@ -53,6 +64,6 @@ def main():
         result[slug]={'reports':reports,'fabrication_hashes_match':True,'front_panel_credit':'NLC',
                       'board_checks':checks,'native_board_sha256':sha(board)}
     (ROOT/'validation/collection-checks.json').write_text(json.dumps(result,indent=2)+'\n')
-    print(len(result),'modules /',collection['total_hp'],'HP: native reports, measured-board hashes and all fabrication ZIP contents verified.')
+    print(len(result),'modules /',collection['total_hp'],'HP: native reports, measured-board hashes and fabrication files'+(' and order archives' if archives else '')+' verified.')
 
 if __name__=='__main__':main()

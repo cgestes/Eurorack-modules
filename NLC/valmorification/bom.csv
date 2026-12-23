@@ -7,15 +7,15 @@ R12,1,10k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Un
 D2,1,1N4148W,Diode_SMD:D_SOD-123,YES,1N4148W; SOD-123; pad 1 cathode.,ST(Semtech),1N4148W,C81598,,Bottom SMT
 "R22,R23",2,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, 0.5 W. Vishay CRCW08051K00FKEAHP; output series resistor. Retain the higher rating when substituting; check thermal derating.",Vishay Intertech,CRCW08051K00FKEAHP,C844603,,Bottom SMT
 R19,1,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1001T5E,C17513,,Bottom SMT
-R9,1,1k8,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-071K8L,C137579,,Bottom SMT
+R9,1,1k8,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1801T5E,C17398,,Bottom SMT
 "R14,R18",2,220k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F2203T5E,C17556,,Bottom SMT
 C2,1,22n C0G,Capacitor_SMD:C_0805_2012Metric,YES,"C0G/NP0, >=25 V (50 V typical), 0805.",Murata Electronics,GRM21B5C1H223JA01L,C77069,,Bottom SMT
 C1,1,22p C0G,Capacitor_SMD:C_0805_2012Metric,YES,"C0G/NP0, >=25 V (50 V typical), 0805.",Samsung Electro-Mechanics,CL21C220JBANNNC,C1804,,Bottom SMT
 "R24,R4,R6",3,3k3,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F3301T5E,C26010,,Bottom SMT
 D1,1,3mm RED,LED_THT:LED_D3.0mm,YES,"3 mm diffused red; pad 1 cathode, pad 2 anode.",Kingbright,L-934ID,,,Manual after reflow
 "RV1,RV2,RV3,RV4",4,B100k,Arcore:Alpha_RD901F_A4729,YES,"Alpha RD901F-40-15K-B100K, Tayda A-4729; 6 mm T18 spline; use knobs at most 10 mm diameter, or bare splined shafts. Seat height 10 mm.",Alpha,RD901F-40-15K-B100K,,Tayda A-4729,Manual after reflow
-"Q2,Q4",2,BC847,Package_TO_SOT_SMD:SOT-23,YES,"BC847 (NPN), SOT-23: 1 B, 2 E, 3 C.",Nexperia,"BC847B,215",C57668,,Bottom SMT
-"Q1,Q3",2,BC857,Package_TO_SOT_SMD:SOT-23,YES,"BC857 (PNP), SOT-23: 1 B, 2 E, 3 C.",Nexperia,"BC857B,215",C59205,,Bottom SMT
+"Q2,Q4",2,BC847,Package_TO_SOT_SMD:SOT-23,YES,"BC847 (NPN), SOT-23: 1 B, 2 E, 3 C.",hongjiacheng,BC847B,C20069135,,Bottom SMT
+"Q1,Q3",2,BC857,Package_TO_SOT_SMD:SOT-23,YES,"BC857 (PNP), SOT-23: 1 B, 2 E, 3 C.",hongjiacheng,BC857C,C20069137,,Bottom SMT
 J1,1,EURORACK 10 UNSHROUDED,Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical,YES,"Unshrouded 2x5 / 2.54 mm header, rear mount. Cable red stripe at pins 1/2: -12V; verify orientation. Boxed IDC headers do not fit this footprint.",Harwin,M20-9980546,,,Manual after reflow
 "D901,D902",2,MBR0540,Diode_SMD:D_SOD-123,YES,"B5819W SL (JLCPCB Basic) 40 V / 1 A, SOD-123, drop-in for 0.5 A MBR0540; series reverse-polarity protection, pad 1 cathode.","Jiangsu Changjing Electronics Technology Co., Ltd.",B5819W SL,C8598,,Bottom SMT
 "J10,J11,J12,J13,J14,J15",6,PJ301M-12,Arcore:Thonkiconn_PJ301M12,YES,"Thonk PJ301M-12; nominal 1 mm insulating spacer to match 10 mm pot seat. With 1.6 mm PCB, nominal pin protrusion is 0.9 mm; dry-fit and qualify solder joints before a batch.",Thonk,PJ301M-12,,Thonkiconn PJ301M-12,Manual after reflow

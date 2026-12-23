@@ -103,8 +103,8 @@
   },
   {
     "reference": "D101",
-    "mpn": "LL4148-GS08",
-    "lcsc": "C68883",
+    "mpn": "1N4148W",
+    "lcsc": "C81598",
     "native_angle_degrees": 90.0,
     "package_offset_degrees": 0,
     "cpl_rotation_degrees": 90.0,
@@ -114,14 +114,14 @@
     ],
     "native_pad_1_mm": [
       75.45,
-      -76.0
+      -75.9
     ],
     "pad_1_net": "RAZ1_DIODE"
   },
   {
     "reference": "D102",
-    "mpn": "LL4148-GS08",
-    "lcsc": "C68883",
+    "mpn": "1N4148W",
+    "lcsc": "C81598",
     "native_angle_degrees": -90.0,
     "package_offset_degrees": 0,
     "cpl_rotation_degrees": 270.0,
@@ -131,14 +131,14 @@
     ],
     "native_pad_1_mm": [
       64.45,
-      -72.0
+      -72.1
     ],
     "pad_1_net": "RAZ1_OFFSET"
   },
   {
     "reference": "D103",
-    "mpn": "ZMM5V1",
-    "lcsc": "C2857180",
+    "mpn": "BZT52B5V1",
+    "lcsc": "C19077393",
     "native_angle_degrees": 90.0,
     "package_offset_degrees": 0,
     "cpl_rotation_degrees": 90.0,
@@ -148,14 +148,14 @@
     ],
     "native_pad_1_mm": [
       75.45,
-      -87.5
+      -87.4
     ],
     "pad_1_net": "RAZ1_ZENER_K"
   },
   {
     "reference": "D104",
-    "mpn": "ZMM5V1",
-    "lcsc": "C2857180",
+    "mpn": "BZT52B5V1",
+    "lcsc": "C19077393",
     "native_angle_degrees": 180.0,
     "package_offset_degrees": 0,
     "cpl_rotation_degrees": 0.0,
@@ -164,15 +164,15 @@
       -90.25
     ],
     "native_pad_1_mm": [
-      75.2,
+      75.1,
       -90.25
     ],
     "pad_1_net": "RAZ1_ZENER_K"
   },
   {
     "reference": "D201",
-    "mpn": "LL4148-GS08",
-    "lcsc": "C68883",
+    "mpn": "1N4148W",
+    "lcsc": "C81598",
     "native_angle_degrees": 0.0,
     "package_offset_degrees": 0,
     "cpl_rotation_degrees": 180.0,
@@ -181,15 +181,15 @@
       -107.75
     ],
     "native_pad_1_mm": [
-      67.95,
+      68.05,
       -107.75
     ],
     "pad_1_net": "RAZ2_DIODE"
   },
   {
     "reference": "D202",
-    "mpn": "LL4148-GS08",
-    "lcsc": "C68883",
+    "mpn": "1N4148W",
+    "lcsc": "C81598",
     "native_angle_degrees": 0.0,
     "package_offset_degrees": 0,
     "cpl_rotation_degrees": 180.0,
@@ -198,15 +198,15 @@
       -104.75
     ],
     "native_pad_1_mm": [
-      67.95,
+      68.05,
       -104.75
     ],
     "pad_1_net": "RAZ2_OFFSET"
   },
   {
     "reference": "D203",
-    "mpn": "ZMM5V1",
-    "lcsc": "C2857180",
+    "mpn": "BZT52B5V1",
+    "lcsc": "C19077393",
     "native_angle_degrees": 0.0,
     "package_offset_degrees": 0,
     "cpl_rotation_degrees": 180.0,
@@ -215,15 +215,15 @@
       -110.75
     ],
     "native_pad_1_mm": [
-      67.95,
+      68.05,
       -110.75
     ],
     "pad_1_net": "RAZ2_ZENER_K"
   },
   {
     "reference": "D204",
-    "mpn": "ZMM5V1",
-    "lcsc": "C2857180",
+    "mpn": "BZT52B5V1",
+    "lcsc": "C19077393",
     "native_angle_degrees": 0.0,
     "package_offset_degrees": 0,
     "cpl_rotation_degrees": 180.0,
@@ -232,7 +232,7 @@
       -110.75
     ],
     "native_pad_1_mm": [
-      73.95,
+      74.05,
       -110.75
     ],
     "pad_1_net": "RAZ2_ZENER_K"

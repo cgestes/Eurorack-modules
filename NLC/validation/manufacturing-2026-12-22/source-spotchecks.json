@@ -49,7 +49,7 @@
         }
       }
     },
-    "native_netlist_sha256": "b77164e519c2a7fa9a265f53772d32f94015b26e7d7473d00b71dcb4674c36ea"
+    "native_netlist_sha256": "613434b891cd2118121d05d4b3d75a2ad0355bd9e69d275da66cd7e0c944e433"
   },
   "triple-sloth": {
     "passed": true,
@@ -104,21 +104,21 @@
         }
       },
       "D1": {
-        "value": "LL4148",
+        "value": "1N4148W",
         "pins": {
           "2": "DIFF_AMP",
           "1": "POS"
         }
       },
       "D2": {
-        "value": "LL4148",
+        "value": "1N4148W",
         "pins": {
           "1": "DIFF_AMP",
           "2": "NEG"
         }
       }
     },
-    "native_netlist_sha256": "07102462ad7de758fbe1d7ca167a589e5220f15745ee540608b492e85cff3af6"
+    "native_netlist_sha256": "cde4400bc2a72fe34e71f674eaaa0e971bf225535df9125318f459bdf57af034"
   },
   "choral-generator": {
     "passed": true,
@@ -300,7 +300,7 @@
         }
       }
     },
-    "native_netlist_sha256": "be9b89de02a70ebf39b49095af20162f1c6e57dc5f46a0627d1622d33acd90dd"
+    "native_netlist_sha256": "ffcfe5bd4949311d9a27847badd43af16da61f283cc8955c80a350d665527674"
   },
   "valmorification": {
     "passed": true,
@@ -403,7 +403,7 @@
         }
       }
     },
-    "native_netlist_sha256": "ff20924daaefaf0ff00cd1cc7c82c74549272836691bf04e3b73ace01937cd94"
+    "native_netlist_sha256": "bf572612fc96825907bbadcb5991fe04f2d6bb3be7784da38d6d796593b76785"
   },
   "divide-and-conquer": {
     "passed": true,
@@ -450,6 +450,6 @@
         }
       }
     },
-    "native_netlist_sha256": "04b8a0ca05b90166b2f23c36917b91c96b273f2b33e6b9e109bbb49668e85c1e"
+    "native_netlist_sha256": "be39e0dce889b9ee17bc4f1249ee34db662a387f9105f52f505ded1b04bdf343"
   }
 }

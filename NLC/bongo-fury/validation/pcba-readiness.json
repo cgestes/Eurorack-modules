@@ -1,6 +1,6 @@
 {
-  "board_sha256": "083a8dcd948c431b15070a6a970cefc0839b053095ffc5cc723ed472bd613bc0",
-  "parts_specification_sha256": "bf3b93c7fef1ddf5881021161642120168c5ed4d524fd19b785a27dbd9b76ddc",
+  "board_sha256": "42ab5ef0722f4a9a607086752cb096be6e57337faa31d82c25edc5ba683334d8",
+  "parts_specification_sha256": "a79ea63f951071a00f52986a3bb045e6c4acae3f1075e2e8d711b4e42e52464d",
   "side": "Bottom",
   "smt_placements": 74,
   "manual_placements": 19,
@@ -122,6 +122,23 @@
     },
     {
       "references": [
+        "D101",
+        "D102",
+        "D201",
+        "D202",
+        "D301",
+        "D302"
+      ],
+      "mpn": "1N4148W",
+      "lcsc": "C81598",
+      "quantity_per_board": 6,
+      "observed_stock": 2878975,
+      "observed_at_utc": "2026-12-22T22:45:44.284131+00:00",
+      "two_boards_plus_five_spares": 17,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
         "R111",
         "R211",
         "R311"
@@ -168,29 +185,27 @@
         "R204",
         "R304"
       ],
-      "mpn": "RC0805FR-0775KL",
-      "lcsc": "C137491",
+      "mpn": "0805W8F7502T5E",
+      "lcsc": "C17819",
       "quantity_per_board": 3,
-      "observed_stock": 190381,
-      "observed_at_utc": "2026-12-22T17:07:26.584978+00:00",
+      "observed_stock": 464140,
+      "observed_at_utc": "2026-12-23T10:55:41.808544+00:00",
       "two_boards_plus_five_spares": 11,
       "sufficient_for_sample_allowance": true
     },
     {
       "references": [
-        "D101",
-        "D102",
-        "D201",
-        "D202",
-        "D301",
-        "D302"
+        "D104",
+        "D105",
+        "D204",
+        "D205"
       ],
-      "mpn": "LL4148-GS08",
-      "lcsc": "C68883",
-      "quantity_per_board": 6,
-      "observed_stock": 292079,
-      "observed_at_utc": "2026-12-22T17:01:57.520540+00:00",
-      "two_boards_plus_five_spares": 17,
+      "mpn": "BZT52B5V1",
+      "lcsc": "C19077393",
+      "quantity_per_board": 4,
+      "observed_stock": 870556,
+      "observed_at_utc": "2026-12-23T10:55:42.112774+00:00",
+      "two_boards_plus_five_spares": 13,
       "sufficient_for_sample_allowance": true
     },
     {
@@ -219,21 +234,6 @@
       "observed_at_utc": "2026-12-22T17:01:37.202161+00:00",
       "two_boards_plus_five_spares": 11,
       "sufficient_for_sample_allowance": true
-    },
-    {
-      "references": [
-        "D104",
-        "D105",
-        "D204",
-        "D205"
-      ],
-      "mpn": "ZMM5V1",
-      "lcsc": "C2857180",
-      "quantity_per_board": 4,
-      "observed_stock": 25343,
-      "observed_at_utc": "2026-12-22T17:02:02.544268+00:00",
-      "two_boards_plus_five_spares": 13,
-      "sufficient_for_sample_allowance": true
     }
   ],
   "sourcing_holds": [],
@@ -244,10 +244,10 @@
   "status": "Prepared for A0 vendor DFM and placement review; not production released",
   "files": {
     "hardware.csv": "bd135eacab49dac53d7b0018f851654164b958b6c4b1a8535953671640db74da",
-    "placement-audit.json": "0beb32006f4d6b291c9b326ba1675127a87ac8daaea535e948cc57da609557d9",
+    "placement-audit.json": "c92de421b22718117322cc261c79e4f0cb49776991e6fcf9bf13bab65056c718",
     "manual-assembly.csv": "d3ce3449e31fa755b2010b9394695b028cfba2c6ca0e066958abb6a2d8673d55",
-    "README.md": "efdf67ba2eedeeab840ba2ab349d798ed765390e570756a466706a16ee02c5df",
-    "bongo-fury-BOM.csv": "5b05d358cec138515b17b3f253bee59a21c80363d3332359837a57bdc99d9c04",
+    "README.md": "66674209551454a1c16fe49b83b1f3eda17ce6d3a14e4ceda436a328175ce5d6",
+    "bongo-fury-BOM.csv": "6c656bc904890c30f459b8545ed3dbb7dfa5ee2fb38e2cdaeed41574bfadde3c",
     "bongo-fury-CPL.csv": "2ebea2335414e087446706b16e5630625f68afa9e47b25aa2d1bc64a81d87d28"
   }
 }

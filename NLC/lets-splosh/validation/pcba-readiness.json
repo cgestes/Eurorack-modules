@@ -1,6 +1,6 @@
 {
-  "board_sha256": "179d109af66fb5bedba245f251e74f01fe37d514d6184af687f5334cdb9de32d",
-  "parts_specification_sha256": "bf3b93c7fef1ddf5881021161642120168c5ed4d524fd19b785a27dbd9b76ddc",
+  "board_sha256": "40e428015e00ec998d89d5e41b0bd1012240f6cbb3e2bda0a927ab0d98016f0a",
+  "parts_specification_sha256": "a79ea63f951071a00f52986a3bb045e6c4acae3f1075e2e8d711b4e42e52464d",
   "side": "Bottom",
   "smt_placements": 124,
   "manual_placements": 37,
@@ -147,6 +147,33 @@
     },
     {
       "references": [
+        "D101",
+        "D102",
+        "D201",
+        "D202",
+        "D301",
+        "D302",
+        "D401",
+        "D402",
+        "D501",
+        "D502",
+        "D601",
+        "D602",
+        "D701",
+        "D702",
+        "D801",
+        "D802"
+      ],
+      "mpn": "1N4148W",
+      "lcsc": "C81598",
+      "quantity_per_board": 16,
+      "observed_stock": 2878975,
+      "observed_at_utc": "2026-12-22T22:45:44.284131+00:00",
+      "two_boards_plus_five_spares": 37,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
         "R108",
         "R110",
         "R208",
@@ -169,33 +196,6 @@
       "quantity_per_board": 16,
       "observed_stock": 14154,
       "observed_at_utc": "2026-12-22T16:57:35.125416+00:00",
-      "two_boards_plus_five_spares": 37,
-      "sufficient_for_sample_allowance": true
-    },
-    {
-      "references": [
-        "D101",
-        "D102",
-        "D201",
-        "D202",
-        "D301",
-        "D302",
-        "D401",
-        "D402",
-        "D501",
-        "D502",
-        "D601",
-        "D602",
-        "D701",
-        "D702",
-        "D801",
-        "D802"
-      ],
-      "mpn": "LL4148-GS08",
-      "lcsc": "C68883",
-      "quantity_per_board": 16,
-      "observed_stock": 292079,
-      "observed_at_utc": "2026-12-22T17:01:57.520540+00:00",
       "two_boards_plus_five_spares": 37,
       "sufficient_for_sample_allowance": true
     },
@@ -236,10 +236,10 @@
   "status": "Prepared for A0 vendor DFM and placement review; not production released",
   "files": {
     "hardware.csv": "6050c12eacd675c238fcfa711ed270d3a8b1614afac9e5c2e9aac66b2ef28c22",
-    "placement-audit.json": "776748141d2d296f8fdc9fdb0e4eb46828089cd4f430a6e448946d1039378a98",
+    "placement-audit.json": "f35d50e9b1db2046c407b5d48c0943497131dee71be5ee1c9731a3651a929f3d",
     "manual-assembly.csv": "a04211068e35c7ec684a76822b2d765a71f21723175051821c1518786ea304b1",
     "lets-splosh-CPL.csv": "4139d80108574008334976fc104559ecbb8da2bd2fafb60bc33234fe974fd4ea",
-    "lets-splosh-BOM.csv": "010d36790bd283ca93ebe2967eb91d80d1c5499a002d9079d7441bdd1de454f4",
-    "README.md": "2d16231f2b8e6bf71283d7cb76ad4e5705555e4f60010318b12b07e9285f1d61"
+    "lets-splosh-BOM.csv": "aa4a934143517737782e0c2bdde7bd0729deabdf1606ebe99bfebc04d50a871d",
+    "README.md": "2905fbaca126200b8d59359447807889bcb380da9f47cfb130a84dd5c1b010f3"
   }
 }

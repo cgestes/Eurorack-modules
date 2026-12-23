@@ -1,36 +1,35 @@
 {
-  "board_sha256": "58cd7e1d24267c8a73a3f9ff183277b1674691b60053f92d03e50d53b7436bd4",
+  "board_sha256": "1c094fe64e26bd6e08ee4bcd1f9c83c3612b792933a9245e9018281d44bad9e8",
   "method": "Estimate nominal trace-only resistance, not a loaded power-integrity model.\n\nReads power_layout.py geometry exports. Uses 35 um copper, 1.724e-5 ohm-mm\nresistivity, zero pad/via resistance and shortest resistive copper paths.\nPad contacts use bounding boxes; copper junctions are approximated as ideal.\nDoes not include shared load currents, temperature, diode or regulator drop,\nconnector/contact impedance, return-plane impedance or high-frequency effects.",
   "rails": {
     "+12V": {
       "source": "D901.1",
       "trace_length_mm_by_width": {
-        "0.3": 10.653,
-        "0.4": 1.135,
-        "0.5": 285.883
+        "0.3": 10.403,
+        "0.5": 280.13
       },
       "ic_supply_trace_resistance_ohms": {
-        "U2.1": 0.074618,
-        "U2.9": 0.104563,
-        "U2.14": 0.075707,
-        "U3.11": 0.096718,
-        "U3.16": 0.092847,
-        "U1.8": 0.108746,
-        "U5.16": 0.101508,
-        "U4.16": 0.052395
+        "U3.11": 0.126305,
+        "U3.16": 0.137492,
+        "U2.1": 0.103717,
+        "U2.9": 0.097564,
+        "U2.14": 0.106157,
+        "U1.8": 0.135924,
+        "U4.16": 0.050995,
+        "U5.16": 0.156859
       },
-      "maximum_to_ic_ohms": 0.108746
+      "maximum_to_ic_ohms": 0.156859
     },
     "-12V": {
       "source": "D902.2",
       "trace_length_mm_by_width": {
-        "0.3": 1.951,
-        "0.5": 134.186
+        "0.3": 2.201,
+        "0.5": 128.77
       },
       "ic_supply_trace_resistance_ohms": {
-        "U1.4": 0.11473
+        "U1.4": 0.11537
       },
-      "maximum_to_ic_ohms": 0.11473
+      "maximum_to_ic_ohms": 0.11537
     }
   },
   "hardware_verified": false

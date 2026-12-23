@@ -57,8 +57,8 @@ class Circuit:
         return self.add('R',f'R{n}',value,{'1':a,'2':b},group)
     def c(self,n,value,a,b,group=None):
         return self.add('C',f'C{n}',value,{'1':a,'2':b},group)
-    def d(self,n,a,k,value='LL4148',group=None):
-        return self.add('Z' if value.startswith('ZMM') else 'D',f'D{n}',value,{'1':k,'2':a},group)
+    def d(self,n,a,k,value='1N4148W',group=None):
+        return self.add('Z' if value.startswith('BZT') else 'D',f'D{n}',value,{'1':k,'2':a},group)
     def op(self,ref,unit,plus,minus,out,model='TL072',group=None):
         ps={1:(3,2,1),2:(5,6,7),3:(10,9,8),4:(12,13,14)}[unit]
         return self.add(model,ref,model,dict(zip(ps,(plus,minus,out))),group,unit)

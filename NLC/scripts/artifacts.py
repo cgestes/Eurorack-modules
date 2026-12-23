@@ -1,7 +1,6 @@
 """Validate and export native KiCad prototype files. Refuses failing designs."""
 from pathlib import Path
-import hashlib,json,os,subprocess,sys
-from zipfile import ZipFile,ZIP_DEFLATED
+import hashlib,json,os,re,subprocess,sys,tempfile
 from via_rules import require_clear,require_rule
 from check_manufacturing import require as require_manufacturing
 ROOT=Path(__file__).resolve().parents[1]
@@ -31,6 +30,14 @@ def check_panel(slug):
     assert not errors,errors
     print(slug,'panel-drc',len(errors),flush=True)
 
+def assembly_drawings(file,out):
+    """Fabrication outlines with the references printed on the board, not a second set on the Fab layers."""
+    with tempfile.TemporaryDirectory() as folder:
+        copy=Path(folder)/file.name
+        copy.write_text(re.sub(r'\n\t\t\(fp_text user "\$\{REFERENCE\}".*?\n\t\t\)','',file.read_text(),flags=re.S))
+        for side in ('F','B'):
+            run('pcb','export','pdf','--mode-single','--black-and-white','--scale','0','--sketch-pads-on-fab-layers',*(['--mirror'] if side=='B' else []),'-l',side+'.Fab,'+side+'.CrtYd,'+side+'.Silkscreen,Edge.Cuts','-o',out/('assembly-'+side+'.pdf'),copy)
+
 def export(slug,only_panel=False,only_electronics=False):
     root=ROOT/slug;v=root/'validation'
     if not only_panel:require_clear(root,slug);require_manufacturing(root,slug)
@@ -48,20 +55,15 @@ def export(slug,only_panel=False,only_electronics=False):
         layers='F.Cu,B.Cu,F.Mask,B.Mask,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts' if kind=='electronics' else 'F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts'
         run('pcb','export','gerbers','-l',layers,'-o',str(out)+os.sep,file)
         run('pcb','export','drill','--excellon-separate-th','--excellon-oval-format','alternate','--generate-map','--map-format','pdf','-o',str(out)+os.sep,file)
-        zpath=out.parent/(slug+'-'+kind+'-A0-PROTOTYPE.zip')
         exts=('.gtl','.gbl','.gts','.gbs','.gtp','.gbp','.gto','.gbo','.gm1','.drl','.gbr') if kind=='electronics' else ('.gtl','.gbl','.gts','.gbs','.gto','.gbo','.gm1','.drl','.gbr')
         files=[f for f in out.iterdir() if f.suffix in exts];assert len(files)>=8
-        with ZipFile(zpath,'w',ZIP_DEFLATED) as z:
-            for f in sorted(files):z.write(f,f.name)
-        with ZipFile(zpath) as z:assert z.testzip() is None
-        record[kind]={'board_sha256':digest(file),'zip_sha256':digest(zpath),'files':{f.name:digest(f) for f in files}}
+        record[kind]={'board_sha256':digest(file),'files':{f.name:digest(f) for f in files}}
     (v/'fabrication-files.json').write_text(json.dumps(record,indent=2)+'\n')
     if only_panel:
         print(slug,'panel exports complete',flush=True);return
     file=root/'electronics'/(slug+'.kicad_pcb')
     run('pcb','export','svg','--mode-single','--page-size-mode','2','-l','F.Cu,B.Cu,Edge.Cuts','-o',root/'preview/pcb-copper.svg',file)
-    for side in ('F','B'):
-        run('pcb','export','pdf','--mode-single','--black-and-white','--scale','0','--sketch-pads-on-fab-layers',*(['--mirror'] if side=='B' else []),'-l',side+'.Fab,'+side+'.CrtYd,'+side+'.Silkscreen,Edge.Cuts','-o',root/'output/pdf'/('assembly-'+side+'.pdf'),file)
+    assembly_drawings(file,root/'output/pdf')
     run('pcb','export','pos','--format','csv','--units','mm','--exclude-dnp','-o',root/'output'/('component-positions.csv'),file)
     schematic_pdf='schematic.pdf' if slug=='bongo-fury' else slug+'-schematic.pdf'
     run('sch','export','pdf','-o',root/'output/pdf'/schematic_pdf,root/'electronics'/(slug+'.kicad_sch'))

@@ -15,7 +15,7 @@
 ## Circuit decisions
 
 - Two Razor stages; OUT 1 -> IN 2 and CV 1 -> CV 2 normals.
-- 5V1 MiniMELF zeners; LL4148 diodes are separate parts.
+- 5V1 SOD-123 zeners; 1N4148W SOD-123 diodes are separate parts.
 - All source signal resistor values and quantities preserved.
 - Four local 100n IC rail bypass capacitors added.
 - Unshrouded power header: check -12V stripe orientation.
@@ -36,9 +36,9 @@ Fit SMD parts first. Use the [front](output/pdf/assembly-F.pdf) and [rear](outpu
 
 Saved KiCad reports show **zero ERC, PCB DRC, panel DRC, unrouted and schematic-parity issues**. No violation exclusions are used. [Board checks](validation/board-checks.json) compare pad nets and panel alignment. [Panel plot checks](validation/plotted-panel.json) independently read the Gerber artwork, outline and Excellon holes. These establish CAD consistency, not physical or audio performance.
 
-[Electronics ZIP](output/fabrication/razors-electronics-A0-PROTOTYPE.zip) · [Panel ZIP](output/fabrication/razors-panel-A0-PROTOTYPE.zip)
+[JLCPCB order archive](../output/jlcpcb/razors-JLCPCB-A0.zip)
 
-Each ZIP is a separate **prototype** fabrication: two layers, 1 oz copper, 1.6 mm FR-4. Electronics use 0.25 mm main signal tracks, 0.50 mm supply routing with documented clearance necks, 0.30 mm local bypass tracks, at least 0.20 mm pin escapes and clearance, 0.30 mm drill vias and at least 0.30 mm copper-to-edge clearance. Preserve plated control slots and NPTH barrel holes. Panel finish: opaque black mask, white legend, ENIG; retain decorative copper islands and request no added front order markings. Excellon slots use G85; drill-map PDFs are outside the ZIP. No boards have been ordered.
+The archive holds the electronics and panel Gerber ZIPs, plus the BOM and CPL. Each Gerber ZIP is a separate **prototype** fabrication: two layers, 1 oz copper, 1.6 mm FR-4. Electronics use 0.25 mm main signal tracks, 0.50 mm supply routing with documented clearance necks, 0.30 mm local bypass tracks, at least 0.20 mm pin escapes and clearance, 0.30 mm drill vias and at least 0.30 mm copper-to-edge clearance. Preserve plated control slots and NPTH barrel holes. Panel finish: opaque black mask, white legend, ENIG; retain decorative copper islands and request no added front order markings. Excellon slots use G85; drill-map PDFs are outside the ZIP. No boards have been ordered.
 
 [Generator instructions](../BUILD.md). Native projects are editable directly; regeneration overwrites manual edits and changed placement invalidates old routing.
 
