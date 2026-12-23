@@ -20,7 +20,6 @@ from factory import (
     panel_xy,
     M,
     read,
-    PARTS,
     write,
     placement,
     run,
@@ -30,6 +29,7 @@ from factory import (
     via_rules,
 )
 
+PARTS = factory.PARTS.copy()
 PARTS.update({r["Value"]: r for r in read(HERE / "parts.csv")})
 if CV:
     # Only the six external CV clamps need the high-power 2k2.
@@ -305,7 +305,10 @@ def export(w):
         part = PARTS["2k2"]
         if (part["JLCPCB Part #"], part["MPN"]) != ("C7209894", "AC0402FR-7W2K2L"):
             raise ValueError("Doseur CV P2 requires the qualified 125 mW 2k2 at all six VCA jacks")
-    stats["assembly"] = placement(ORDER, auto)
+    rail_caps = {r["ref"] for r in auto if r["value"] == "10u/25V"}
+    assert rail_caps == ({"C704"} if CV else {"C706", "C709"})
+    assert PARTS["10u/25V"]["JLCPCB Part #"] == "C39232"
+    stats["assembly"] = placement(ORDER, auto, PARTS)
     cat = [PARTS[k] for k in sorted({r["value"] for r in parts if r["smd"]})]
     write(OUT / "Catalog.csv", cat[0].keys(), [r.values() for r in cat])
     flashes = sum(r["joints"] for r in auto) + 3  # Four apertures share the DPAK tab.

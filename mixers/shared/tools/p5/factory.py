@@ -22,7 +22,7 @@ os.environ.update(BMIX_ECONOMIC="P4", BMIX_OUTPUT=str(P4 / "Core"))
 sys.path.insert(0, str(HERE.parent / "pcba"))
 import drawing
 from pricing import has_economic_loading_fee
-from order import PARTS, M, placement, run, write
+from order import PARTS as P4_PARTS, M, placement, run, write
 from access import face_title_clearance, probes, label_distances
 from verify import bounds, bbox, clearance, face_slots, separation, sha, xy
 from audio import check_audio
@@ -37,6 +37,13 @@ PANEL = OUT / "Panel/Panel.kicad_pcb"
 
 def read(file):
     return list(csv.DictReader(file.read_text().splitlines()))
+
+
+# The current family shares the rail capacitor. Keep P4 and its cost baseline frozen.
+PARTS = P4_PARTS.copy()
+for row in read(HERE / "sourcing.csv"):
+    assert row["Footprint"] == P4_PARTS[row["Value"]]["Footprint"]
+    PARTS[row["Value"]] = row
 
 
 # Only these P5 positions may use 1% parts. The schematic's nominal values
@@ -509,7 +516,7 @@ def cost(stats, auto, selected, catalog):
     result = []
     assert stats["joints"] == 1293 and stats["unique_parts"] == 43
     for name, count, low, high, parts, source in [
-        ("P4 R3", 2, 25, 40, auto, PARTS),
+        ("P4 R3", 2, 25, 40, auto, P4_PARTS),
         ("P5", 1, 35, 60, selected, catalog),
     ]:
         loads = {(r["board"] if count == 2 else "", r["value"]) for r in parts}
@@ -553,8 +560,15 @@ def check_order(auto):
         "20k": ("C705630", "C25765"),
         "100k": ("C852472", "C25741"),
     }
-    assert len(changes) == 34
-    assert changes == {ref: allowed[v] for v, refs in BASIC_REFS.items() for ref in refs}
+    expected = {ref: allowed[v] for v, refs in BASIC_REFS.items() for ref in refs}
+    assert len(expected) == 34
+    expected.update(dict.fromkeys(("C713", "C716"), ("C700527", "C39232")))
+    for channel in range(1, 7):
+        for n in ("01", "06"):
+            expected[f"C{channel}{n}"] = ("C106998", "C301964")
+        for n in ("02", "03", "08", "09"):
+            expected[f"R{channel}{n}"] = ("C852889", "C5266108")
+    assert len(changes) == 72 and changes == expected
 
 
 def main():

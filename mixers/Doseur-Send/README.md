@@ -8,7 +8,7 @@ Prototype for Doseur P5. The A2.9 circuit at 50dff7c supplies 273 parts and 820 
 
 ## Changes since P1
 
-P2 moves four resistors per bank (R401–R403 and R425 in bank A) and shifts the UPCR via. The closest exposed copper gap from the RV204, RV205 and RV206 tabs to R401, R501 and R601 grows from 0.224 to 0.501 mm. The export checks for at least 0.50 mm from all 36 tabs to every nearby 0402 land. The circuit, BOM, Engine copper, stack and cables are unchanged. **Use the P2 Gerbers and CPL together.**
+P2 moves four resistors per bank (R401–R403 and R425 in bank A) and shifts the UPCR via. The closest exposed copper gap from the RV204, RV205 and RV206 tabs to R401, R501 and R601 grows from 0.224 to 0.501 mm. The export checks for at least 0.50 mm from all 36 tabs to every nearby 0402 land. The circuit, Engine copper, stack and cables are unchanged. The [sourcing review](../docs/Sourcing.md) selects Samsung C39232 at C706 and C709. **Use the P2 Gerbers, BOM and CPL together.**
 
 ![Top of the Economic assembly panel](Preview.png)
 

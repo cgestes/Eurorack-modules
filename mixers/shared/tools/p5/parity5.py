@@ -58,7 +58,7 @@ def single(folder, name, active):
         shutil.copy(SCH / f, folder)
 
 
-def split(folder, parts, pins):
+def split(folder, parts, pins, fields=None):
     """Build a temporary parity fixture from the exported design only.
 
     A single schematic net becomes two electrically isolated nets until headers
@@ -68,10 +68,11 @@ def split(folder, parts, pins):
     design = Board("B-MIX", "Panel parity", g.INFO)
     page = design.root
     kinds = {}
-    fields = {
-        c.get("ref"): c.findtext("datasheet") or ""
-        for c in ET.parse(folder.parent.parent / "P5.xml").findall(".//components/comp")
-    }
+    if fields is None:
+        fields = {
+            c.get("ref"): c.findtext("datasheet") or ""
+            for c in ET.parse(folder.parent.parent / "P5.xml").findall(".//components/comp")
+        }
     for i, (ref, (value, foot)) in enumerate(sorted(parts.items())):
         x, y = 40 + (i % 60) * 39, 18 + (i // 60) * 150
         nums = tuple(sorted(k for r, k in pins if r == ref))

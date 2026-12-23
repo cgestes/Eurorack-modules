@@ -1,0 +1,41 @@
+# One panel for a complete Doseur set
+
+[**Factory Gerber ZIP**](Order/Doseur-Set-P5-P2-Gerbers.zip) · [Machine BOM](Order/BOM.csv) · [Top placement CSV](Order/CPL.csv) · [Validation](Validation.json) · [Cost comparison](../docs/Sourcing.md)
+
+Each panel yields one Doseur P5, one Send P2 and one CV P2. For five complete sets, request **five panels with six different designs each**. Use all three files above together. For different quantities, use the [individual orders](../README.md#individual-orders).
+
+## Quoting and placement
+
+- Select a customer-supplied panel, 191.35 × 229 mm, four layers, 1.6 mm FR-4, standard stackup, green mask, tented vias and **top-only Economic assembly**. The design includes rails and mouse bites. Leave V-cuts off and keep the panel at 1×1.
+- Declare all six designs. Confirm JLCPCB accepts the panel, including the 2 mm routed gaps and support rails. The [published limits](https://jlcpcb.com/capabilities/pcb-assembly-capabilities) cover this size. Supplier review and physical validation remain open.
+- Check **969 placements, 49 part codes, 23 ordinary Extended loads**. The five Extended (Preferred) codes and 21 Basic codes qualify for the [Economic waiver](https://jlcpcb.com/help/article/pcb-assembly-faqs). If the quote differs, check the matched codes and quantities before paying.
+- Check all rotations in the supplier preview, especially the polarized capacitors, transistors, diode pairs and regulators U1712, U2705 and U3701. Check the six CV clamp resistors use C7209894 at 125 mW. The other 2.2 kΩ parts use C25879 at 62.5 mW.
+- The [preview](Preview.png) shows the stacked-board hardware and hand-fitted components where models are available. The BOM and placement CSV define the factory work. There is no bottom stencil or SSI2164 paste.
+
+![Top of the six-board panel](Preview.png)
+
+## Reference key
+
+The **first digit after the letters** in a factory reference identifies the column. Remove this digit to find the original reference in the silkscreen, schematic or build notes. The top row holds all three Faces, already turned over for assembly. Their matching Engines sit directly below.
+
+| Column from left | First digit | Factory → local | Hand assembly |
+|---|---:|---|---|
+| [Doseur P5](../Doseur/README.md) | 1 | C1713 → C713 | [56 parts](../Doseur/Hand-fit.csv) |
+| [Send P2](../Doseur-Send/README.md) | 2 | C2706 → C706 | [39 parts](../Doseur-Send/Hand-fit.csv) |
+| [CV P2](../Doseur-CV/README.md) | 3 | C3704 → C704 | [24 parts](../Doseur-CV/Hand-fit.csv) |
+
+Support both sides of each tab when separating the boards. Keep each column together. Follow the individual build notes for header alignment, first power and bench tests.
+
+## Reproduce the order
+
+From `mixers`, use KiCad 10.0.5, its Python and `kicad-cli` on PATH. The [generator](../shared/tools/p5/set_order.py) reads the three validated panel projects and order manifests. It builds a temporary KiCad panel and a separate schematic for parity from the production netlists. Keep the directory to inspect the assembled project. Only the three files under `Set/Order` go to the factory.
+
+```sh
+work=$(mktemp -d)
+"$KICAD_PYTHON" shared/tools/p5/set_order.py "$work"
+cmp Set/Order/BOM.csv "$work/Set/Order/BOM.csv"
+cmp Set/Order/CPL.csv "$work/Set/Order/CPL.csv"
+kicad-cli pcb render --zoom 0.9 --quality high --background opaque --width 1500 --height 1750 --output "$work/Set/Preview.png" "$work/B-MIX/B-MIX.kicad_pcb"
+```
+
+The generated panel retains the source footprints, pads, tracks, vias and zone outlines. Four 5 mm rails and a central 5 mm crossbar support the six boards. Each board retains its original three tabs on each long edge. Checks cover schematic parity, all three ERC runs, full panel DRC, via clearance, supplier pad positions and the exported plots. They compare drilled holes, all 161 plated slots, top paste, mask openings, copper flashes and tracks, and legend strokes with the three source ZIPs. ZIP dates and regenerated fill vertices can vary.

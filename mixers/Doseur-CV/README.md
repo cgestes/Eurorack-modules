@@ -10,6 +10,7 @@ Prototype for Doseur P5. The A2.11 circuit at `278a948` supplies 231 parts and 6
 
 P2 addresses the [two CV findings](../docs/reviews/Doseur-P5-P1.md). Use the P2 Gerbers, BOM and CPL together. Estimated typical draw on +12 V rises from 33 to 43 mA. The −12 V pins remain open.
 
+- The [sourcing review](../docs/Sourcing.md) selects Samsung C39232 at C704 and retains the Nexperia clamp diodes.
 - R102, R202, R302, R402, R502 and R602 use [Yageo AC0402FR-7W2K2L](https://www.digikey.com/en/products/detail/yageo/AC0402FR-7W2K2L/19913155), 2.2 kΩ ±1%, 0402, **125 mW**. Keep [C7209894](https://jlcpcb.com/partdetail/C7209894) on all six sites. At −12 V, minimum resistance and zero clamp drop, each dissipates at most 66.12 mW before thermal derating.
 - R707 adds a second 470 Ω load across +5C. At 4.75 V the two loads alone draw at least 20.013 mA against a calculated maximum 19.972 mA from six +12 V inputs. Pots and ICs draw additional current. These are powered overload checks. Use 0 to +5 V for normal VCA operation.
 - R122 and R123 and their five repeats bias both inputs of the right balance amplifier from +5C. Its nominal output remains `2K + BAL`. The [TI model](Core/Balance.txt) gives 0 V on U101 pin 5 at full left with BAL at −5 V. See the [limits and calculations](../shared/circuits/README.md#doseur-cv-behaviour).

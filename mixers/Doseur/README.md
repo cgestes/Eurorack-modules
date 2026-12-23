@@ -44,6 +44,8 @@ The [factory generator](../shared/tools/p5/factory.py) checks each order against
 
 All 34 are machine-placed. The [56 hand-fitted parts](Hand-fit.csv) per mixer stay the same. The audio sums, VCA stages, knob taper and overload threshold keep their precision parts. Check switch timing and meter response on the prototype. The estimated parts saving is about $3 per five mixers at the December 2026 prices. The three precision reels still incur their loading fees.
 
+The [family sourcing review](../docs/Sourcing.md) also changed the supplier codes at 38 P5 positions at the same ratings. C713/C716 use Samsung C39232, the twelve Cx01/Cx06 positions use Walsin C301964 and the 24 Rx02/Rx03/Rx08/Rx09 positions use Viking C5266108. For matching quantities of all three modules, use the [six-board order](../Set/README.md).
+
 ## Cost for five mixers in USD
 
 | Build | Economic orders | Charged loads | Assembly fees | Estimated bare boards | Fees + bare boards |
@@ -72,7 +74,7 @@ P5 starts at P4 R3, eb451d7. The [production schematic](Schematic/B-MIX.kicad_pr
 
 KiCad 10.0.5 passed ERC and zone-refilled DRC with schematic parity. For each half the check marks the other half off-board in a temporary schematic. For the panel it generates a connectivity-only schematic from the exported design, independently splits the nets by the P4 R3 board allocation minus TP9 and TP10 and re-exports all 1,696 pin assignments before DRC. This models the electrical separation before the headers mate. A separate transform check compares traces, vias, pad centres, drills, sides and zone outlines with the two standalone boards. Face In1 becomes panel In2 when flipped. Only the rail tooling is board-only.
 
-The earlier probe change at 61a5e44 removes 10.394 mm from Face and adds 21.552 mm to Engine, for a net increase of 11.158 mm on the panel. The three new signal vias serve VC1L, VC3L and VC4L. All 576 fitted parts keep the same footprints, sides, positions, rotations and pad nets as 5469cda. Measured via-hole to SMD land minima are 0.2849 mm on Face and 0.2750 mm on Engine. Every one of the 382 signal vias is within 2.93 mm of a ground via or pin. The order checks cover 1,293 numbered machine pads, 1,296 stencil apertures, all slot centres and sizes, the 20 probe openings and the supplier pad rotations. All 520 rotations and 486 part codes agree with the transformed R3 order. The other 34 use the Basic resistors listed above. Only R110, R310, R510 and R750 moved in the machine file.
+The earlier probe change at 61a5e44 removes 10.394 mm from Face and adds 21.552 mm to Engine, for a net increase of 11.158 mm on the panel. The three new signal vias serve VC1L, VC3L and VC4L. All 576 fitted parts keep the same footprints, sides, positions, rotations and pad nets as 5469cda. Measured via-hole to SMD land minima are 0.2849 mm on Face and 0.2750 mm on Engine. Every one of the 382 signal vias is within 2.93 mm of a ground via or pin. The order checks cover 1,293 numbered machine pads, 1,296 stencil apertures, all slot centres and sizes, the 20 probe openings and the supplier pad rotations. All 520 rotations and 448 part codes agree with the transformed R3 order. The other 72 comprise 34 Basic resistors and 38 same-grade substitutions listed above. Only R110, R310, R510 and R750 moved in the machine file.
 
 ### Supply copper near the VCAs
 
@@ -96,7 +98,7 @@ The [track check](../docs/reviews/out/doseur-power.txt) reaches all 29 positive 
 | MX-11, MX-12 | Agree. One customer panel with two designs, ordinary headers and all factory placements on top. Confirm the final JLCPCB preview. |
 | MX-13 | Agree. Side-by-side pairs at y = 106.40 mm, x = 11.12/12.20 and 22.94/24.02 mm, within the two 2.5 mm windows. J703 stays at x = 28.05 mm. All 36 panel centres pass. |
 | MX-14 | Agree. R750 moved 0.40 mm right. Its pad 1 clears the J702 sleeve by 0.805 mm. |
-| MX-15 | Already handled by cd4e2b3. The common JLCPCB codes carry forward unchanged. |
+| MX-15 | Already handled by cd4e2b3. See the subsequent [sourcing changes](../docs/Sourcing.md). |
 | MX-17 | Agree. A31/A32/A33 now carry OUT_L, GND and OUT_R. OUT_R is beside BUS_L, so include this pair in stereo separation tests. |
 
 ### Reference placement

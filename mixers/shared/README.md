@@ -8,7 +8,7 @@ Open the [module folders](../README.md) for production schematics, routed boards
 
 ## Choosing assembly parts
 
-Give Basic and Extended (Preferred) equal priority for [Economic assembly](../../PCB-DESIGN.md#jlcpcb-assembly-parts). The [parts table](tools/pcba/parts.csv) abbreviates Extended (Preferred) to `Preferred`. The cost model accepts either spelling and counts only ordinary `Extended` loads on Economic orders.
+Give Basic and Extended (Preferred) equal priority for [Economic assembly](../../PCB-DESIGN.md#jlcpcb-assembly-parts). The [parts table](tools/pcba/parts.csv) abbreviates Extended (Preferred) to `Preferred`. The [current sourcing table](tools/p5/sourcing.csv) overrides three P4 part numbers for the production family. The [set generator](../Set/README.md#reproduce-the-order) groups the three orders by supplier code. The cost model accepts either spelling and counts only ordinary `Extended` loads on Economic orders.
 
 ## Change the design
 

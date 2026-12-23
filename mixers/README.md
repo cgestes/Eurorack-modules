@@ -2,6 +2,16 @@
 
 Six stereo channels, main mix and headphones. Add **Send** on the right for three stereo buses per bank, **CV** on the left for balance and level control, or another row below for six more inputs.
 
+## Complete sets
+
+[**Factory Gerber ZIP**](Set/Order/Doseur-Set-P5-P2-Gerbers.zip) · [BOM](Set/Order/BOM.csv) · [CPL](Set/Order/CPL.csv) · [Order settings and reference key](Set/README.md)
+
+Each panel makes one of each module. Order five panels for five sets and declare six designs. One shared order reduces the paid feeder count from 43 to 23, saving $61.40 per batch. For different quantities, use the individual orders below.
+
+The [23 December 2026 estimates](docs/Sourcing.md) cover machine-fitted parts and Economic assembly. The combined panel costs $62.58 per set at five sets, $46.81 at ten and $38.61 at twenty. [Compare prices and stock](docs/Doseur-costs.csv). Confirm the full quote including bare boards, panels, hand assembly and parts, excess quantities, shipping and taxes.
+
+## Individual orders
+
 | Module and build notes | Revision | Production schematic | Factory files |
 |---|---|---|---|
 | [Doseur · 10 HP](Doseur/README.md) | P5 · A2.10 | [KiCad](Doseur/Schematic/B-MIX.kicad_pro) · [PDF](Doseur/Schematic/B-MIX.pdf) | [Gerbers](Doseur/Order/B-MIX-P5-Gerbers.zip) · [BOM](Doseur/Order/BOM.csv) · [CPL](Doseur/Order/CPL.csv) |
@@ -9,8 +19,6 @@ Six stereo channels, main mix and headphones. Add **Send** on the right for thre
 | [Doseur CV · 8 HP](Doseur-CV/README.md) | P2 · A2.11 | [KiCad](Doseur-CV/Schematic/B-CV.kicad_pro) · [Build PDF](Doseur-CV/Build.pdf) | [Gerbers](Doseur-CV/Order/B-CV-P2-Gerbers.zip) · [BOM](Doseur-CV/Order/BOM.csv) · [CPL](Doseur-CV/Order/CPL.csv) |
 
 **Prototype status.** Physical fit and audio performance still need bench checks. Pair a P5 Face only with a P5 Engine. P4 uses different connector assignments.
-
-The [23 December 2026 cost breakdown](docs/Doseur-costs-e9e13c8.csv) uses the BOMs at `e9e13c8`. For one of each module, the estimated machine-fitted parts and Economic assembly cost $76.95 per set at five sets, $57.24 at ten and $44.35 at twenty. Budget separately for bare boards, panels, hand assembly and parts, excess quantities, shipping and taxes. Confirm prices and stock when ordering.
 
 ## Inside each module
 

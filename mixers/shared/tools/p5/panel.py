@@ -36,7 +36,7 @@ def bites():
                 yield edge + sign * offset, y + 0.95 * i
 
 
-def process_footprint(dest):
+def process_footprint(dest, *, fids=None, holes=None, perforations=None):
     lib = dest / "Process.pretty"
     lib.mkdir(exist_ok=True)
     fn = "P5_Rails"
@@ -44,11 +44,13 @@ def process_footprint(dest):
     (fp_text reference "MH1" (at -9 24)(layer "F.SilkS") hide (effects (font (size 1 1)(thickness 0.15))))
     (fp_text value "Tooling" (at -9 26)(layer "F.Fab") hide (effects (font (size 1 1)(thickness 0.15))))"""
     # Reserve the optical area around each fiducial on the removable rails.
-    for x, y in FIDS:
+    for x, y in (FIDS if fids is None else fids):
         body += f'\n(fp_circle (center {x:.5f} {y})(end {x+1.05:.5f} {y})(stroke(width 0.05)(type default))(fill none)(layer "F.CrtYd"))'
         for side in "F":
             body += f'\n(pad "" smd circle (at {x:.5f} {y})(size 1 1)(layers "{side}.Cu" "{side}.Mask")(solder_mask_margin 0.5))'
-    for sites, d, mask in [(HOLES, TOOLING, 0.148), (bites(), 0.6, 0)]:
+    holes = HOLES if holes is None else holes
+    perforations = bites() if perforations is None else perforations
+    for sites, d, mask in [(holes, TOOLING, 0.148), (perforations, 0.6, 0)]:
         for x, y in sites:
             body += f'\n(pad "" np_thru_hole circle (at {x:.5f} {y:.5f})(size {d} {d})(drill {d})(layers "*.Cu" "*.Mask")(solder_mask_margin {mask}))'
     (lib / (fn + ".kicad_mod")).write_text(
@@ -157,6 +159,19 @@ def panel():
     for x, TABS in zip(gaps, STATIONS):
         for y in TABS:
             solid.BooleanAdd(rect(x - 0.01, y - TAB / 2, x + GAP + 0.01, y + TAB / 2))
+    add_outline(b, solid)
+    b.Add(process_footprint(file.parent))
+    title = b.GetTitleBlock()
+    title.SetTitle("Doseur   Economic    Face reversed + Engine")
+    title.SetRevision("A2.10   P5")
+    b.SetTitleBlock(title)
+    b.GetDesignSettings().SetAuxOrigin(at(0, H))
+    p.SaveBoard(str(file), b)
+    project.write_bytes(settings)
+    return file
+
+
+def add_outline(b, solid):
     solid.Simplify()
     assert solid.OutlineCount() == 1, "the panel is in pieces"
     for chain in [solid.Outline(0)] + [solid.Hole(0, i) for i in range(solid.HoleCount(0))]:
@@ -169,16 +184,6 @@ def panel():
             s.SetLayer(p.Edge_Cuts)
             s.SetWidth(mm(0.1))
             b.Add(s)
-
-    b.Add(process_footprint(file.parent))
-    title = b.GetTitleBlock()
-    title.SetTitle("Doseur   Economic    Face reversed + Engine")
-    title.SetRevision("A2.10   P5")
-    b.SetTitleBlock(title)
-    b.GetDesignSettings().SetAuxOrigin(at(0, H))
-    p.SaveBoard(str(file), b)
-    project.write_bytes(settings)
-    return file
 
 
 if __name__ == "__main__":
