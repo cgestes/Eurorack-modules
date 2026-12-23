@@ -1,4 +1,4 @@
-"""Replay P1 with the selected routes. Rebuild into a fresh output directory by default."""
+"""Replay the expanders with the selected routes. Rebuild into a fresh output directory by default."""
 
 import os, subprocess, sys
 from pathlib import Path

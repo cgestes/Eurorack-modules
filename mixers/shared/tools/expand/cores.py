@@ -1,4 +1,4 @@
-"""Build P1 cores from the production netlist and the saved layout in panel mm."""
+"""Build expander cores from the production netlist and the saved layout in panel mm."""
 
 import sys, re, csv, os
 import xml.etree.ElementTree as ET
@@ -9,6 +9,8 @@ from project import (
     NAMES,
     CV,
     MODULE,
+    REV,
+    TITLE_REV,
     PRODUCT,
     STACKPOS,
     STACK,
@@ -37,7 +39,7 @@ lib = Path(
     )
 )
 stem = OUT / name / name
-xml = ET.parse(folder / (MODULE + "-P1.xml"))
+xml = ET.parse(folder / (MODULE + "-" + REV + ".xml"))
 parts = {
     c.get("ref"): (c.findtext("value"), c.findtext("footprint"))
     for c in xml.findall(".//components/comp")
@@ -97,6 +99,7 @@ def fixed():
             C706=(20.85, 90.1, -90, 0),
             C709=(29.4, 89.55, -90, 0),
             R706=(30.35, 86.35, 90, 0),
+            R707=(30.35, 82.4, 90, 0),
         )
         probes = [(25.2, 98.4), (23, 77), (24, 85), (33, 102), (22.6, 17), (22.6, 65)]
         probes.extend((23.2, 24 + 3.15 * j) for j in range(12))
@@ -178,7 +181,7 @@ b.SetCopperLayerCount(layers)
 b.SetFileName(str(stem) + ".kicad_pcb")
 title = p.TITLE_BLOCK()
 title.SetTitle(PRODUCT + "   /   " + name)
-title.SetRevision("A2.9   P1")
+title.SetRevision(TITLE_REV)
 b.SetTitleBlock(title)
 net = {}
 for n in nets:

@@ -1,12 +1,12 @@
 # verify.py (KiCad 10.0.5, ngspice)
 Doseur    14 sheets, 576 parts and 20 test pads, 367 nets including NC, 1696 pins, 36 panel sites
 Doseur Send    11 sheets, 273 parts, 201 nets including NC, 820 pins, 27 panel sites
-Doseur CV    9 sheets, 218 parts, 129 nets including NC, 578 pins, 18 panel sites
+Doseur CV    9 sheets, 231 parts, 129 nets including NC, 604 pins, 18 panel sites
 Doseur    lowest phase margin with gain OPA1679 64 deg at 11.9 MHz (POST1L), TLV9064 60 deg at 7.1 MHz (/Channel_1/VC_L)
 Doseur Send    lowest phase margin with gain OPA1679 73 deg at 9.1 MHz (/Bank_A/BUS_L)
 Doseur CV    lowest phase margin with gain TLV9064 70 deg at 4.0 MHz (Net-(C103-Pad2))
-Doseur CV law from the netlist, 5040 outputs at 10, 27 and 50 C. L/R in dB: rest 0.0/0.0; VCA 4 V -1.7/-1.8, 2.5 V -4.6/-4.7, 1 V -7.5/-7.6, 0.5 V -24.9/-25.0, 0 V -98.3/-98.3; balance 60% -1.6/0.0, 75% -4.5/0.0, 90% -7.5/0.0, 100% -98.3/0.0; 100% with VCA 12 V -98.3/0.0
-Doseur CV op-amp inputs: at least 0.00 V with VCA from -12 to +12 V. -0.61 V at GR with the knob fully left and BAL at -5 V, see the breadboard list.
+Doseur CV law from the netlist, 5040 outputs at 10, 27 and 50 C. L/R in dB: rest 0.0/0.0; VCA 4 V -1.7/-1.7, 2.5 V -4.6/-4.6, 1 V -7.5/-7.5, 0.5 V -24.9/-24.9, 0 V -98.3/-98.3; balance 60% -1.6/0.0, 75% -4.5/0.0, 90% -7.5/0.0, 100% -98.3/0.0; 100% with VCA 12 V -98.3/0.0
+Doseur CV op-amp inputs: 0.000 to 5.000 V across all test points, including hard left with BAL at -5 V.
 PASS 81 panel sites 194 header pins
 
 # operating_points.py (ngspice)
@@ -31,9 +31,9 @@ Output  sustained short at 12.5 V: 336 mW in the 470R / 0.5W resistor
 Regulator  preload at least 10.0 mA, 59 mW in the resistor
 Supply  Doseur idle, typical: 111 mA on +12 V, 77 mA on -12 V
 Supply  Doseur Send idle, typical: 67 mA on +12 V, 48 mA on -12 V
-Supply  Doseur CV idle, typical: 33 mA on +12 V
-Doseur CV clamps  six +12 V inputs, 0.35 V diode drop and -1% R feed 18.3 mA into +5 V. Estimated load 24.0 mA at 80% of typical amplifier current.
-Doseur CV warning  At -12 V and -1% R, C25879 dissipates 62.32 mW at 0.35 V diode drop. The 0402 reaches 62.5 mW at 0.333 V. Sustained -12 V is unqualified.
+Supply  Doseur CV idle, typical: 43 mA on +12 V
+Doseur CV clamps  -12 V, -1% R, zero diode drop: 66.12 mW per 125 mW 0402. Six +12 V inputs at +4.75 V feed at most 19.972 mA. R706 and R707 alone draw at least 20.013 mA. At 5.25 V and -1% each dissipates 59.24 mW per 100 mW 0603.
+Doseur CV balance  BAL +/-5 V, rail 4.75 to 5.25 V, 0.1% resistors and 100 mV swing allowance. Pin limits -0.0900 V to VCC+0.0626 V, inside the 100 mV input allowance.
 LEDs  64 idle corners stay dark. Turn-on 46 to 75 mV after the diode. Current 0.8 mA at 5 V peak and 1.9 mA at clipping, set by the 1k emitter resistor.
 Peak warning  9.50 V at the detector, about 9.9 V on the bus, 1.1 dB below clipping. The hold node recovers to half in 15 ms.
 Peak warning  a 5 V pulse stays green. A 4 ms, 10.5 V pulse of either sign lights red for 24 ms.

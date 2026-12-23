@@ -6,7 +6,7 @@ Six stereo channels, main mix and headphones. Add **Send** on the right for thre
 |---|---|---|---|
 | [Doseur · 10 HP](Doseur/README.md) | P5 · A2.10 | [KiCad](Doseur/Schematic/B-MIX.kicad_pro) · [PDF](Doseur/Schematic/B-MIX.pdf) | [Gerbers](Doseur/Order/B-MIX-P5-Gerbers.zip) · [BOM](Doseur/Order/BOM.csv) · [CPL](Doseur/Order/CPL.csv) |
 | [Doseur Send · 14 HP](Doseur-Send/README.md) | P1 · A2.9 | [KiCad](Doseur-Send/Schematic/B-SEND.kicad_pro) · [Build PDF](Doseur-Send/Build.pdf) | [Gerbers](Doseur-Send/Order/B-SEND-P1-Gerbers.zip) · [BOM](Doseur-Send/Order/BOM.csv) · [CPL](Doseur-Send/Order/CPL.csv) |
-| [Doseur CV · 8 HP](Doseur-CV/README.md) | P1 · A2.9 | [KiCad](Doseur-CV/Schematic/B-CV.kicad_pro) · [Build PDF](Doseur-CV/Build.pdf) | [Gerbers](Doseur-CV/Order/B-CV-P1-Gerbers.zip) · [BOM](Doseur-CV/Order/BOM.csv) · [CPL](Doseur-CV/Order/CPL.csv) |
+| [Doseur CV · 8 HP](Doseur-CV/README.md) | P2 · A2.11 | [KiCad](Doseur-CV/Schematic/B-CV.kicad_pro) · [Build PDF](Doseur-CV/Build.pdf) | [Gerbers](Doseur-CV/Order/B-CV-P2-Gerbers.zip) · [BOM](Doseur-CV/Order/BOM.csv) · [CPL](Doseur-CV/Order/CPL.csv) |
 
 **Prototype status.** Physical fit and audio performance still need bench checks. Pair a P5 Face only with a P5 Engine. P4 uses different connector assignments.
 

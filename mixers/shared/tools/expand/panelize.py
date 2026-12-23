@@ -2,7 +2,7 @@
 
 import tempfile, sys, re, shutil
 from pathlib import Path
-from project import MODULE, PRODUCT, OUT, NAMES, W, SCH, side, verify
+from project import MODULE, REV, TITLE_REV, PRODUCT, OUT, NAMES, W, SCH, side, verify
 import boards5
 import panel
 import parity5
@@ -35,7 +35,7 @@ def make_panel(w):
     data = f.read_text()
     assert "Doseur   Economic" in data
     f.write_text(
-        data.replace("Doseur   Economic", PRODUCT + "   Economic").replace("A2.10   P5", "A2.9   P1")
+        data.replace("Doseur   Economic", PRODUCT + "   Economic").replace("A2.10   P5", TITLE_REV)
     )
     rpt = boards5.refill(f, w)
     print(rpt)
@@ -69,7 +69,7 @@ def single(folder, name, active):
 
 def parity(w):
     parts, pins = verify(w)
-    shutil.copy(w / (MODULE + "-P1.xml"), w / "P5.xml")
+    shutil.copy(w / (MODULE + "-" + REV + ".xml"), w / "P5.xml")
     parity5.OUT = OUT
     parity5.single = single
     parity5.allocation = lambda: {r: side(r) for r in parts}

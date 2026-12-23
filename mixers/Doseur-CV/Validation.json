@@ -27,8 +27,8 @@
       "U501",
       "U601"
     ],
-    "joints": 488,
-    "placements": 198,
+    "joints": 514,
+    "placements": 211,
     "unique_parts": 20,
     "worst_pad_fit_mm": {
       "C141561": 0.0833,
@@ -42,20 +42,20 @@
   "checks": {
     "Engine": {
       "bypass_pairs": 8,
-      "ground_vias": 217,
-      "hole_to_smd_mm": 0.2902,
+      "ground_vias": 214,
+      "hole_to_smd_mm": 0.287,
       "layers": 4,
       "manual": 4,
       "max_bypass_return_mm": 0.8,
-      "max_return_mm": 2.8,
-      "parts": 202,
-      "pins": 548,
-      "placed": 180,
+      "max_return_mm": 2.846,
+      "parts": 215,
+      "pins": 574,
+      "placed": 193,
       "schematic_parity": 0,
-      "sha256": "ae28fae0b3bbd378a1843311ba4c6d0138446d30d38f02aee9c0a473a2c76647",
-      "track_mm": 2342.563,
+      "sha256": "bac223e9898608801b10a4c5c070152d005c16ab5a1038ce041de9811c32cb8c",
+      "track_mm": 2444.183,
       "unconnected_items": 0,
-      "vias": 331,
+      "vias": 334,
       "violations": 0
     },
     "Face": {
@@ -68,29 +68,29 @@
       "pins": 144,
       "placed": 18,
       "schematic_parity": 0,
-      "sha256": "0d8185e404a1f812deae9b71a3a333edaa9e82a337d389f60c4f4af5cfce8bf0",
+      "sha256": "18225d1c4e0033ae19767b8151c758e53cb2e18dad96c2201f61532425b2f8fa",
       "track_mm": 495.076,
       "unconnected_items": 0,
       "vias": 213,
       "violations": 0
     },
     "Panel": {
-      "ground_vias": 418,
-      "hole_to_smd_mm": 0.29,
+      "ground_vias": 415,
+      "hole_to_smd_mm": 0.287,
       "layers": 4,
-      "parts": 240,
-      "pins": 692,
+      "parts": 253,
+      "pins": 718,
       "schematic_parity": 0,
-      "sha256": "c326dbbf371dbae3a9b662514edb77d2cca7bab8906451af10ce92201637d7de",
-      "track_mm": 2837.639,
+      "sha256": "7a328cd09c3befbdb10afc0b2da06296d72a05a365e267213f4496bc96861cae",
+      "track_mm": 2939.259,
       "unconnected_items": 0,
-      "vias": 544,
+      "vias": 547,
       "violations": 0
     }
   },
   "drills": {
     "mouse_bites": 60,
-    "plated": 742,
+    "plated": 745,
     "slots": 48,
     "tooling": 3,
     "unplated": 75
@@ -98,15 +98,15 @@
   "min_probe_gap_mm": 1.65,
   "module": "B-CV",
   "orders": {
-    "B-CV-P1-Gerbers.zip": "0330c540af0c6cfc6ddf2672c3f243cd51b5077396291b3672b5b5d05dab521b",
-    "BOM.csv": "b59aab4dc26d28e2910c3a7593b82e0f5e5c703c8eb4966a951b186de46e5f4a",
-    "CPL.csv": "40e34e9b64f2f1b90482841eb54084a08a2430e68b5c16d55e8431a95ceadb1e"
+    "B-CV-P2-Gerbers.zip": "98845427a338d6af574a1bd8a504a2f22ea535f6697b0d7cbd8ef1435381adc8",
+    "BOM.csv": "ec388161f01737d2c53205ba0cde8f2db11cde59d15c13876b329c40c2772376",
+    "CPL.csv": "834173e5e5900592f157a7234fc1a51d45efa0d7769967f391752732a819d00d"
   },
   "panel_mm": [
     95.14,
     110
   ],
   "panel_sites": 18,
-  "paste_flashes": 491,
-  "revision": "P1"
+  "paste_flashes": 517,
+  "revision": "P2"
 }

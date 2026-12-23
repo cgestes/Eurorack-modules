@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Calculations and small SPICE models of Doseur and Doseur Send. Run with Python 3 and ngspice.
+"""Calculations and small SPICE models of the Doseur family. Run with Python 3 and ngspice.
 
 Component values come from shared/tools/values.py. Amplifiers are ideal, so noise and distortion are not covered.
 """
@@ -114,30 +114,52 @@ with open(here.parent/'Parts-review.csv', encoding='utf-8') as f:
 for module, knobs in (('B-MIX', 6*v.VCC/(track+shunt)), ('B-SEND', 0), ('B-CV', 6*v.VCC/num(v.POT_BAL))):
     n = {r['value']: int(r['quantity']) for r in parts if r['module'] == module and r['refs'][0] == 'U'}
     audio = sum(IQ[k]*n.get(k, 0) for k in ('OPA1679', 'OPA1688', 'SSI2164'))
-    logic = IQ['TLV9064']*n['TLV9064']+1e3*(knobs+v.VCC/load)+6             # 6 mA for the regulator itself
+    preloads = 2 if module == 'B-CV' else 1
+    logic = IQ['TLV9064']*n['TLV9064']+1e3*(knobs+preloads*v.VCC/load)+6             # 6 mA for the regulator itself
     show('Supply', f'{v.DISPLAY[module]} idle, typical: {audio+logic:.0f} mA on +12 V'+(f', {audio:.0f} mA on -12 V' if audio else ''))
 
-# The P1 order shrinks the source circuit's six input resistors to 0402.
-# Requalify the power and tolerance assumptions if the ordered part changes.
+# Doseur CV P2. Check the actual order, including both independent minimum loads.
 with (PRODUCTS['B-CV']/'Order/BOM.csv').open(encoding='utf-8') as f:
-    clamps = [(ref, row['Comment'], row['Footprint'], row['JLCPCB Part #'])
-              for row in csv.DictReader(f) for ref in row['Designator'].split(',')
-              if re.fullmatch(r'R[1-6]02', ref)]
-assert sorted(clamps) == [(f'R{i}02', v.R_CLAMP, 'R_0402_1005Metric', 'C25879')
-                          for i in range(1, 7)], ('Review CV clamp rating', clamps)
-assert num(v.R_CLAMP) == 2200
+    cv_order = {ref: (row['Comment'], row['Footprint'], row['JLCPCB Part #'])
+                for row in csv.DictReader(f) for ref in row['Designator'].split(',')}
+for i in range(1,7):
+    assert cv_order[f'R{i}02'] == (v.R_CLAMP, 'R_0402_1005Metric', 'C7209894'), 'Review CV clamp rating'
+    # The common-mode calculation below relies on the ordered 0.1% grades.
+    for j in (4,7,8):
+        assert cv_order[f'R{i}{j:02}'] == (v.R_K, 'R_0402_1005Metric', 'C852472')
+    for j in (3,5,6,9,22,23):
+        assert cv_order[f'R{i}{j:02}'] == (v.R_PANF, 'R_0402_1005Metric', 'C7431048')
+for ref in ('R706','R707'):
+    assert cv_order[ref] == (v.R_PRELOAD, 'R_0603_1608Metric', 'C23179')
+assert (num(v.R_CLAMP),load) == (2200,470)
+# Bound both polarities without assuming any diode drop or amplifier quiescent current.
 r_min = num(v.R_CLAMP)*.99
-rating = .0625  # https://www.lcsc.com/product-detail/C25879.html
-pushed = 6e3*(12-v.VCC-0.35)/r_min
-used = 6*IQ['TLV9064']*0.8+1e3*(v.VCC/load+6*v.VCC/num(v.POT_BAL))
-assert pushed < used, (pushed, used)
-show('Doseur CV clamps', f'six +12 V inputs, 0.35 V diode drop and -1% R feed {pushed:.1f} mA into +5 V. Estimated load {used:.1f} mA at 80% of typical amplifier current.')
-# BAS70-04 has no guaranteed minimum forward voltage. Check sensitivity
-# separately from the normal 0 to +5 V control range.
-power = (12-.35)**2/r_min
-assert power < rating, (power, rating)
-show('Doseur CV warning', f'At -12 V and -1% R, C25879 dissipates {1e3*power:.2f} mW at 0.35 V diode drop. '
-     f'The 0402 reaches {1e3*rating:g} mW at {12-math.sqrt(rating*r_min):.3f} V. Sustained -12 V is unqualified.')
+rating = .125  # Yageo AC0402FR-7W2K2L
+power = 12**2/r_min
+pushed = 6e3*(12-4.75)/r_min
+sink = 2e3*4.75/(load*1.01)
+preload_power = 5.25**2/(load*.99)
+assert power < .6*rating and pushed < sink and preload_power < .100, (power,pushed,sink,preload_power)
+show('Doseur CV clamps', f'-12 V, -1% R, zero diode drop: {1000*power:.2f} mW per 125 mW 0402. '
+     f'Six +12 V inputs at +4.75 V feed at most {pushed:.3f} mA. R706 and R707 alone draw at least {sink:.3f} mA. '
+     f'At 5.25 V and -1% each dissipates {1000*preload_power:.2f} mW per 100 mW 0603.')
+
+# Bound the balance pins at saturation as well as in closed loop. GL- tracks
+# VMID in the linear region. Its low extreme occurs with GL driven high.
+# GR+ is a passive divider. GR- always lies between ground and the rail.
+assert num(v.R_K)*2 == num(v.R_BAL) == num(v.R_PANF) == 200000
+low, high = math.inf, -math.inf
+for rail, k, bal, *res in itertools.product((4.75,5.25),(0,1),(-5,5),
+        *[rng(num(r),.001) for r in (v.R_K,v.R_BAL,v.R_PANF)]):
+    def divider(third):
+        return sum(x/r for x,r in zip((k*rail,bal,third),res))/sum(1/r for r in res)
+    # Allow 100 mV output swing loss at either end of the GL amplifier.
+    gr = divider(rail)
+    low = min(low,gr,divider(rail-.1))
+    high = max(high,gr-rail,divider(.1)-rail)
+assert low > -.1 and high < .1, (low,high)
+show('Doseur CV balance', f'BAL +/-5 V, rail 4.75 to 5.25 V, 0.1% resistors and 100 mV swing allowance. '
+     f'Pin limits {low:.4f} V to VCC+{high:.4f} V, inside the 100 mV input allowance.')
 
 # 8. LEDs: dark at idle in every corner, current set by the emitter resistor
 corners = list(itertools.product([4.75, 5.25], rng(num(v.R_DARK), .01), rng(num(v.R_EMIT), .01), rng(num(v.R_DIVT), .01), rng(num(v.R_DIVB), .01), [-.0016, .0016]))

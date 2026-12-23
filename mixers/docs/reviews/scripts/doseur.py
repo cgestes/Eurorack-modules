@@ -339,9 +339,15 @@ def audit(folder):
     ]
     connectors(face, engine, bom, folder.name)
     if folder.name == "Doseur-CV":
+        for ref in ("R706", "R707"):
+            assert bom[ref] == "C23179" and nets(engine[ref]) == {1: "+5C", 2: "GND"}
         for i in range(1, 7):
+            for part, pin in [(22, 6), (23, 5)]:
+                ref = f"R{i}{part}"
+                assert bom[ref] == "C7431048"
+                assert nets(engine[ref]) == {1: "+5C", 2: nets(engine[f"U{i}01"])[pin]}
             r, d = f"R{i}02", f"D{i}01"
-            assert bom[r] == "C25879" and bom[d] == "C389351"
+            assert bom[r] == "C7209894" and bom[d] == "C389351"
             assert nets(face[r]) == {1: f"/Control_{i}/VCA", 2: f"VC{i}"}
             assert nets(face[d]) == {1: "GND", 2: "+5C", 3: f"VC{i}"}
 

@@ -10,7 +10,7 @@ from pypdf import PdfReader, PdfWriter, Transformation
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from projects import PRODUCTS
-from values import DISPLAY
+from values import DISPLAY, REVISIONS, EXPANDER_REV
 
 module = sys.argv[1]
 assert module in ("B-CV", "B-SEND")
@@ -20,6 +20,7 @@ stats = json.loads((d / "Validation.json").read_text())
 cv = module == "B-CV"
 
 title = DISPLAY[module]
+rev = EXPANDER_REV[module]
 w = 39.57 if cv else 70.05
 P, H = 1191, 842
 navy = "#10293D"
@@ -59,11 +60,11 @@ def text(x, y, s, size=13, color=navy, bold=False, align="left", width=None):
 
 def head(name, note):
     rect(0, 0, P, 5, teal)
-    text(46, 45, title + "    /    P1", 22, teal, True)
+    text(46, 45, title + "    /    " + rev, 22, teal, True)
     text(
         1144,
         43,
-        "A2.9    /    " + ("8 HP" if cv else "14 HP") + "    /    PROTOTYPE",
+        REVISIONS[module] + "    /    " + ("8 HP" if cv else "14 HP") + "    /    PROTOTYPE",
         11,
         muted,
         True,
@@ -79,7 +80,7 @@ def end():
         46,
         821,
         title
-        + "   /   P1       •       KiCad 10       •       All dimensions in mm       •       Verify fit on the first assembled pair.",
+        + f"   /   {rev}       •       KiCad 10       •       All dimensions in mm       •       Verify fit on the first assembled pair.",
         10,
         muted,
     )
@@ -166,7 +167,7 @@ def overview():
     text(x, 339, "Build sequence", 20, ink, True)
     if cv:
         steps = [
-            "Check all 18 clamp packages against pin 1 in the preview.",
+            "Verify six 125 mW 2k2 parts and pin 1 on all 18 diodes.",
             "Fit the sockets, headers and keyed IDC connectors.",
             "Seat six single B10k pots and 12 PJ301M-12 jacks.",
             "Use the panel to align the hardware before soldering.",
@@ -478,7 +479,7 @@ def create():
     ]:
         doc.add_outline_item(title=n, page_number=i)
     doc.append(d / "Schematic" / (module + ".pdf"), outline_item="Circuit and stack")
-    doc.add_metadata({"/Title": title + "  /  P1 prototype guide"})
+    doc.add_metadata({"/Title": title + f"  /  {rev} prototype guide"})
     doc.write(d / "Build.pdf")
     assert len(PdfReader(d / "Build.pdf").pages) == (20 if cv else 22)
 

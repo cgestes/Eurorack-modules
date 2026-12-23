@@ -2,7 +2,7 @@
 
 from collections import defaultdict
 from math import hypot, dist, ceil, floor
-from project import EDGE, W, CV, PRODUCT, BYPASS, IDC, PROBES
+from project import EDGE, W, CV, REV, PRODUCT, BYPASS, IDC, PROBES
 from boards5 import p, pos, xy, vec, zone
 
 
@@ -33,12 +33,20 @@ def stitch(b, name):
         zone(b, "-12A", core, (27.2, 9.25, 45, 68), 1)
         zone(b, "+5C", core, (27.2, 68.4, 70.25, 119.25), 1)
 
-    p.ZONE_FILLER(b).Fill(b.Zones())
-    filled = {
-        z.GetLayer(): z.GetFilledPolysList(z.GetLayer())
-        for z in b.Zones()
-        if z.GetNetname() == "GND"
-    }
+    # Stitch only against a complete first fill. An empty plane can silently
+    # discard hundreds of ground vias even though the final DRC still passes.
+    for _ in range(2):
+        if not p.ZONE_FILLER(b).Fill(b.Zones()):
+            continue
+        filled = {
+            z.GetLayer(): z.GetFilledPolysList(z.GetLayer())
+            for z in b.Zones()
+            if z.GetNetname() == "GND"
+        }
+        if all(filled[layer].OutlineCount() for layer in (plane, p.F_Cu, p.B_Cu)):
+            break
+    else:
+        raise RuntimeError(f"{name}: missing ground copper before stitching")
     grid = defaultdict(list)
 
     def mark(box, ob):
@@ -394,7 +402,7 @@ def legend(b, name):
             bb = tuple(q + d for q, d in zip((*anchor, *anchor), (-1.5, -1.5, 1.5, 1.5)))
         if not place(r, f.Reference(), z, bb, near=anchor):
             print("unplaced legend", r)
-    label = PRODUCT.upper() + " P1 " + name.upper()
+    label = f"{PRODUCT.upper()} {REV} {name.upper()}"
     if name == "Engine":
         write(label, 8.5 if CV else 34, 14.4, 1, 0.78)
     else:

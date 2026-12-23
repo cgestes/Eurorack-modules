@@ -1,6 +1,6 @@
 # Doseur A2.10 · Stereo mixer and linked sends
 
-The [main mixer](../../Doseur/README.md) uses its P5 production schematic directly. The Send and CV projects below describe the base circuits. Their production schematics add the board connectors and probe pads. Open [Doseur Send P1](../../Doseur-Send/Schematic/B-SEND.kicad_pro) or [Doseur CV P1](../../Doseur-CV/Schematic/B-CV.kicad_pro) to inspect those connections.
+The [main mixer](../../Doseur/README.md) uses its P5 production schematic directly. The Send and CV projects below describe the base circuits. Their production schematics add the board connectors and probe pads. Open [Doseur Send P1](../../Doseur-Send/Schematic/B-SEND.kicad_pro) or [Doseur CV P2](../../Doseur-CV/Schematic/B-CV.kicad_pro) to inspect those connections.
 
 [All 34 sheets](B-MIX-A2-schematics.pdf) · [Test results](Checks/results.txt) · [Panel references](Panel-map.csv) · [Header pinout](Connector-pinout.csv) · [Parts review](Parts-review.csv)
 
@@ -8,15 +8,19 @@ The [main mixer](../../Doseur/README.md) uses its P5 production schematic direct
 |---|---|---:|---:|---:|---|
 | [Doseur · 10 HP](../../Doseur/Schematic/B-MIX.kicad_pro) | [Stereo mixer](../../Doseur/Schematic/B-MIX.pdf) | 14 | 14 | 576 | 111 mA on +12 V, 77 mA on −12 V |
 | [Doseur Send · 14 HP](B-SEND/B-SEND.kicad_pro) | [Stereo sends](B-SEND/B-SEND.pdf) | 11 | 7 | 273 | 67 mA on +12 V, 48 mA on −12 V |
-| [Doseur CV · 8 HP](B-CV/B-CV.kicad_pro) | [Balance and VCA](B-CV/B-CV.pdf) | 9 | 4 | 218 | 33 mA on +12 V |
+| [Doseur CV · 8 HP](B-CV/B-CV.kicad_pro) | [Balance and VCA](B-CV/B-CV.pdf) | 9 | 4 | 231 | 43 mA on +12 V |
 
 Each project has its own symbol library and uses the [shared footprints](../footprints/MixerLocal.pretty/). Every part has a footprint, and its pads are checked against KiCad 10. The current figures come from typical datasheet values. LEDs and headphones add to them.
+
+## What changed in A2.11
+
+[Doseur CV P2](../../Doseur-CV/README.md) adds two 200 kΩ bias resistors to each balance amplifier and a second 470 Ω load on the regulated supply. Its production BOM doubles the VCA input resistor power rating. Doseur stays at A2.10 and Send at A2.9.
 
 ## What changed in A2.10
 
 P5 uses [20 rear probe pads](../../Doseur/Test-points.svg) and the tip and ring of J703 for the headphone checks. Use only a P5 Face with a P5 Engine. See the [P5 stack pinout](../../Doseur/Core/Stack.csv).
 
-The earlier Doseur P4 adds [22 test pads](../../archive/previous-layouts/B-MIX-P4/Test-points.svg) to existing nets. The 572 circuit parts and 1,532 original pins are unchanged. TP1–TP6 are on Supply, TP7–TP10 on Headphones and TP11–TP22 on the six Channel instances. See [net names and coordinates](../../archive/previous-layouts/B-MIX-P4/Core/Test-points.csv). The pads are excluded from parts and placement lists. The matching [P4 R3 stack](../../archive/previous-layouts/B-MIX-P4/Core/Stack.csv) retains the R2 pinout. Earlier mixer builds, Doseur Send and Doseur CV remain at A2.9.
+The earlier Doseur P4 adds [22 test pads](../../archive/previous-layouts/B-MIX-P4/Test-points.svg) to existing nets. The 572 circuit parts and 1,532 original pins are unchanged. TP1–TP6 are on Supply, TP7–TP10 on Headphones and TP11–TP22 on the six Channel instances. See [net names and coordinates](../../archive/previous-layouts/B-MIX-P4/Core/Test-points.csv). The pads are excluded from parts and placement lists. The matching [P4 R3 stack](../../archive/previous-layouts/B-MIX-P4/Core/Stack.csv) retains the R2 pinout. Earlier mixer builds, Doseur Send P1 and Doseur CV P1 use A2.9.
 
 ## What changed in A2.9
 
@@ -133,11 +137,11 @@ At full volume, an 11.2 V peak square wave on both buses into two 32 Ω loads re
 
 K is the balance knob voltage, 0 to +5 V. BAL takes −5 to +5 V and rests at the centre when nothing is plugged in. VCA takes 0 to +5 V and rests at +5 V. A 2.2 kΩ resistor limits current into a dual Schottky clamp ([Nexperia BAS70-04](https://assets.nexperia.com/documents/data-sheet/BAS70-04.pdf)). The negative half of an LFO closes the VCA.
 
-**Keep VCA at 0 to +5 V during bring-up.** P1 fits [62.5 mW 0402 resistors](https://www.lcsc.com/product-detail/C25879.html) at R102 through R602. A sustained −12 V input at −1% resistance and 0.35 V diode drop dissipates 62.32 mW. The diode has no specified minimum drop. The positive overload calculation also depends on the actual +5 V load. The [review](../../docs/reviews/Doseur-P5-P1.md) supersedes the earlier ±12 V claim.
+The [P2 order](../../Doseur-CV/Order/BOM.csv) uses [125 mW 2.2 kΩ resistors](https://www.digikey.com/en/products/detail/yageo/AC0402FR-7W2K2L/19913155) for the six VCA clamps. The [P1 review](../../docs/reviews/Doseur-P5-P1.md) applies to the older 62.5 mW part. At −12 V and −1% resistance, the upper bound with no diode drop is 144 / 2178 = 66.12 mW. For six +12 V inputs and a 4.75 V supply, the same assumptions give 19.972 mA into +5C. R706 and R707 draw at least 20.013 mA at +1% resistance, before other loads. At 5.25 V and −1% each dissipates 59.24 mW against a nominal 100 mW. Verify temperature, rail voltage and recovery on hardware. These calculations assume a powered board.
 
-BAL has no external clamp. With the knob fully left and BAL at −5 V the generic diode model gives −0.61 V on GR (+). TI's [TLV9062 model for the TLV9064 family](https://www.ti.com/product/TLV9064#design-tools-simulation) gives −0.37 V and about 19.5 µA of input current. Both models leave the [specified common-mode range](https://www.ti.com/lit/ds/symlink/tlv9064.pdf#page=13), which starts at −0.1 V on this supply.
+The right amplifier uses two 200 kΩ, 0.1% bias resistors from +5C. R123 brings GR (+) to `(2K + BAL + VCC) / 4`. R122 on the feedback side gives `GR = 4 × GR (+) − VCC` before limiting. The supply terms cancel. With a 5 V rail, K at ground and BAL at −5 V, pin 5 now sits at 0 V. The [corner calculation](Checks/operating_points.py) covers 4.75–5.25 V, ±0.1% resistors and 100 mV of assumed output swing loss. The two balance stages stay between −90 mV and VCC + 63 mV, inside the [TLV9064 recommended range](https://www.ti.com/lit/ds/symlink/tlv9064.pdf#page=10). The low end leaves only 10 mV in this calculation. Verify the limiting cases with the actual board and source.
 
-With reference capacitors initialized, sweeping BAL from 0 to −5 V and back at hard left moved CV L by less than 0.01 mV in TI's model, both with VCA normalled and at 2.5 V. CV R recovered when BAL reached +5 V. TI's model also predicts a 49 mV baseline on CV L with VCA normalled, equivalent to about 1 dB of attenuation in the ideal mixer. Check the absolute level as well as movement. The four independent amplifier models cannot predict interference on a shared die. Keep the [breadboard check](#before-layout).
+With reference capacitors initialized, [TI’s model](../../Doseur-CV/Core/Balance.txt) predicts that sweeping BAL from 0 to −5 V and back at hard left moves CV L by less than 0.01 mV, both with VCA normalled and at 2.5 V. CV R recovers when BAL reaches +5 V. TI's model also predicts a 49 mV baseline on CV L with VCA normalled, equivalent to about 1 dB of attenuation in the ideal mixer. Check the absolute level as well as movement. The [TI macro](https://www.ti.com/product/TLV9064#design-tools-simulation) models four independent amplifiers and cannot predict interference on a shared die. Keep the [breadboard check](#before-layout).
 
 Each channel uses one TLV9064:
 
@@ -146,7 +150,7 @@ Each channel uses one TLV9064:
 
 | VCA input | 5 V | 4 V | 2.5 V | 1 V | 0.5 V | 0 V |
 |---|---:|---:|---:|---:|---:|---:|
-| Gain | 0 dB | −1.7 dB | −4.6 dB | −7.5 dB | −25 dB | −98 dB |
+| Gain | 0 dB | −1.7 dB | −4.6 dB | −7.5 dB | −24.9 dB | −98.3 dB |
 
 | Balance knob, clockwise | 50% | 60% | 75% | 90% | 95% | 100% |
 |---|---:|---:|---:|---:|---:|---:|
@@ -157,7 +161,7 @@ These figures use the simplified amplifier model in verify.py at 27 °C. Between
 
 ## Power
 
-Series MOSFETs (SI2307CDS and SI2304DDS) block reversed power. Each rail has a ferrite bead, 47 µF, 10 µF and 100 nF. A local [L78M05](https://www.st.com/resource/en/datasheet/l78m.pdf#page=7) makes +5 V, with a 470 Ω minimum load. Note the −12 V electrolytic: + goes to ground.
+Series MOSFETs (SI2307CDS and SI2304DDS) block reversed power. Each rail has a ferrite bead, 47 µF, 10 µF and 100 nF. A local [L78M05](https://www.st.com/resource/en/datasheet/l78m.pdf#page=7) makes +5 V, with a 470 Ω minimum load on the mixer and Send and two parallel 470 Ω loads on CV. Note the −12 V electrolytic: + goes to ground.
 
 ## Build up to 12 × 12 stereo
 
@@ -187,7 +191,7 @@ Use short, keyed, pin-for-pin IDC cables with pin 1 marked. All even pins are gr
 - Check every optical centre, LED pair, pot, jack, cable exit and rear header on a physical mockup.
 - Lay out one channel and repeat it six times. The shared sheet makes this possible.
 - Prototype one channel, one loaded send, one meter and the headphones first. Check offsets, centre balance, the VCA near zero, mute and heat.
-- On a Doseur CV breadboard, turn the balance knob fully left and leave VCA unplugged. Sweep BAL from 0 to −5 V, then repeat with 2.5 V on VCA. Measure the baseline first, then verify recovery on return to 0 V and +5 V. The left command (CV L) must not move by more than 5 mV, which is 0.1 dB. If it does, add one BAS70-05 per channel with pin 1 on ground and pin 3 on the GR (+) input.
+- On a Doseur CV breadboard, turn the balance knob fully left and leave VCA unplugged. Sweep BAL from 0 to −5 V, then repeat with 2.5 V on VCA. Measure the baseline first, then verify recovery on return to 0 V and +5 V. The left command (CV L) must not move by more than 5 mV, which is 0.1 dB. Measure U101 pins 2 and 5 near both limits and repeat at the low supply corner.
 - Use 0.1% resistors in the audio sums, the gain-control sums and the Doseur CV gain stages.
 
 ## Verification
@@ -206,7 +210,7 @@ python3 Checks/operating_points.py
 checks="$PWD/Checks"; (cd "$(mktemp -d)" && python3 "$checks/linked.py")
 ```
 
-- [verify.py](Checks/verify.py) exports fresh netlists. It checks ERC, every signal path, supply pins, footprints, 81 panel sites and 194 cable pins. It calculates the phase margin of every op-amp stage with gain, and simulates the Doseur CV law from the netlist. It also checks that no Doseur CV op-amp input leaves the supply range, except in the BAL case above.
+- [verify.py](Checks/verify.py) exports fresh netlists. It checks ERC, every signal path, supply pins, footprints, 81 panel sites and 194 cable pins. It calculates the phase margin of every op-amp stage with gain, and simulates the Doseur CV law from the netlist. It checks the op-amp input limits at every point, including hard left with BAL at −5 V.
 - [operating_points.py](Checks/operating_points.py) covers levels, currents, mute timing, LEDs, crosstalk and supply current.
 - [linked.py](Checks/linked.py) simulates the full 12 × 12 grid: 5,200 gains, crosstalk and ground rejection.
 

@@ -2,7 +2,7 @@
 
 Open the [module folders](../README.md) for production schematics, routed boards and factory files. Run the commands below from `mixers/`.
 
-- [circuits](circuits/README.md) holds the two A2.9 expander circuits, family tables, [34-page PDF](circuits/B-MIX-A2-schematics.pdf) and checks. The main mixer has one [P5 schematic](../Doseur/Schematic/B-MIX.kicad_pro).
+- [circuits](circuits/README.md) holds the Send A2.9 and CV A2.11 circuits, family tables, [34-page PDF](circuits/B-MIX-A2-schematics.pdf) and checks. The main mixer has one [P5 schematic](../Doseur/Schematic/B-MIX.kicad_pro).
 - [footprints](footprints/MixerLocal.pretty/) holds the six [panel hardware](../../hardware/README.md) footprints and two test pads. Each factory panel keeps its own tooling. Run the [hardware check](../../hardware/check_panel_parts.py) after changing a panel part. Temporary projects get their own library copies.
 - [tools](tools/) generates the circuits and boards. [projects.py](tools/projects.py) maps KiCad identifiers to folders. The [P5](../Doseur/README.md#reproduce) and [expander](tools/expand/README.md) instructions cover board generation and factory exports.
 

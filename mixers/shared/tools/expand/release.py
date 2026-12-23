@@ -3,7 +3,7 @@
 import json, tempfile, math
 from pathlib import Path
 from collections import Counter
-from project import MODULE, NAMES, HERE, OUT, W, CV, PROBES, ROWS, BYPASS
+from project import MODULE, REV, NAMES, HERE, OUT, W, CV, PROBES, ROWS, BYPASS
 from projects import CIRCUITS
 from panelize import configure, parity, panel
 from boards5 import p
@@ -30,6 +30,9 @@ from factory import (
 )
 
 PARTS.update({r["Value"]: r for r in read(HERE / "parts.csv")})
+if CV:
+    # Only the six external CV clamps need the high-power 2k2.
+    PARTS.update({r["Value"]: r for r in read(HERE / "B-CV-parts.csv")})
 ORDER = OUT / "Order"
 CORE = OUT / "Core"
 SOURCES = {k: OUT / k / (k + ".kicad_pcb") for k in (*NAMES, "Panel")}
@@ -230,7 +233,7 @@ def mechanical(boards, stats):
             for o in exposed
             if o.GetParentFootprint().GetReference() != ref
         )
-        assert dist >= 0.999999, (ref, other, dist)
+        assert dist >= 1.5, (ref, other, dist)
         rows.append(["Engine", "Bottom", ref, n, x, y, 1.5, round(dist, 3), other])
     stats["min_probe_gap_mm"] = min(r[-2] for r in rows)
     write(
@@ -252,7 +255,7 @@ def mechanical(boards, stats):
 
 def export(w):
     CORE.mkdir(exist_ok=True)
-    stats = {"module": MODULE, "revision": "P1", "panel_mm": panel.SIZE, "checks": parity(w)}
+    stats = {"module": MODULE, "revision": REV, "panel_mm": panel.SIZE, "checks": parity(w)}
     boards = {n: p.LoadBoard(str(f)) for n, f in SOURCES.items()}
     for n, b in boards.items():
         audit(n, b, stats["checks"][n])
@@ -291,12 +294,19 @@ def export(w):
         stats["checks"][n].update(
             placed=sum(r["board"] == n for r in auto), manual=sum(r["Board"] == n for r in manual)
         )
-    assert (len(auto), len(manual)) == ((198, 24) if CV else (238, 39)), (len(auto), len(manual))
+    assert (len(auto), len(manual)) == ((211, 24) if CV else (238, 39)), (len(auto), len(manual))
+    if CV:
+        # The default 0402 at this value has only half the power rating.
+        clamps = {r["ref"] for r in auto if r["value"] == "2k2"}
+        assert clamps == {f"R{i}02" for i in range(1, 7)}, clamps
+        part = PARTS["2k2"]
+        if (part["JLCPCB Part #"], part["MPN"]) != ("C7209894", "AC0402FR-7W2K2L"):
+            raise ValueError("Doseur CV P2 requires the qualified 125 mW 2k2 at all six VCA jacks")
     stats["assembly"] = placement(ORDER, auto)
     cat = [PARTS[k] for k in sorted({r["value"] for r in parts if r["smd"]})]
     write(OUT / "Catalog.csv", cat[0].keys(), [r.values() for r in cat])
     flashes = sum(r["joints"] for r in auto) + 3  # Four apertures share the DPAK tab.
-    plots.plot(w, auto, manual, stats, MODULE + "-P1", len(PROBES), 48 if CV else 54, flashes)
+    plots.plot(w, auto, manual, stats, MODULE + "-" + REV, len(PROBES), 48 if CV else 54, flashes)
     import sys
 
     if len(sys.argv) > 2:

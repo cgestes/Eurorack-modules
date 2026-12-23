@@ -2,23 +2,27 @@
 
 23 December 2026 · Codex · Routed boards at `3319434` · [Checklist](../../../DESIGN-CHECKLIST.md)
 
-All six boards and the three assembly panels are fully routed. **Hold the CV order until the input rating is settled.** The mixer and Send can proceed to controlled prototype tests with the limits below. No open nets or connector swaps turned up. This is a CAD review with numerical screens. There are no physical test results or supplier sign-offs.
+**CV P2 follow-up, 23 December 2026.** The hold below applies to CV P1. [CV P2](../../Doseur-CV/README.md) addresses Codex-01 and Codex-02 in the design. R102 through R602 now use 125 mW parts, R707 adds a second rail load and two 200 kΩ resistors per channel shift the right amplifier inputs while retaining the nominal balance law. The [updated checks](../../shared/circuits/Checks/results.txt) include hard left and the [TI transient](../../Doseur-CV/Core/Balance.txt) gives 0 V at pin 5. Confirm rotation, temperature, absolute level and recovery on the prototype.
+
+## Original review at `3319434`
+
+All six boards and the three assembly panels were fully routed. **Hold the CV P1 order until the input rating is settled.** The mixer and Send can proceed to controlled prototype tests with the limits below. No open nets or connector swaps turned up. This is a CAD review with numerical screens. There are no physical test results or supplier sign-offs.
 
 ## Findings in priority order
 
 ### Codex-01 · High · CV input resistor has almost no margin at −12 V
 
-The [production BOM](../../Doseur-CV/Order/BOM.csv) specifies [C25879](https://www.lcsc.com/product-detail/C25879.html), 2.2 kΩ ±1%, 0402, 62.5 mW at R102, R202, R302, R402, R502 and R602. The old calculation used 100 mW for the 0603 in the source circuit. The P1 VCA input connects through this resistor to pin 3 of the [BAS70-04](https://assets.nexperia.com/documents/data-sheet/BAS70-04.pdf#page=3), with pin 1 at ground and pin 2 at +5 V.
+The P1 production BOM specified [C25879](https://www.lcsc.com/product-detail/C25879.html), 2.2 kΩ ±1%, 0402, 62.5 mW at R102, R202, R302, R402, R502 and R602. The old calculation used 100 mW for the 0603 in the source circuit. The P1 VCA input connects through this resistor to pin 3 of the [BAS70-04](https://assets.nexperia.com/documents/data-sheet/BAS70-04.pdf#page=3), with pin 1 at ground and pin 2 at +5 V.
 
 At −12 V DC and 2178 Ω, power is (12 − Vf)² / 2178. A 0.35 V drop gives **62.32 mW**, leaving 0.18 mW. The rating is reached at 0.333 V. At 0.30 V the result is 62.85 mW. These are sensitivity cases. Nexperia supplies no minimum forward drop, and the actual temperature and source resistance matter. The old ±12 V guarantee cannot be justified. At +12 V on six inputs the estimated injection is 18.3 mA at 0.35 V drop. Check for a rise on TP2 with all six driven, since the assumed 24 mA load depends on typical amplifier current.
 
-**Disposition.** Keep VCA within 0 to +5 V for bring-up. The [calculation](../../shared/circuits/Checks/operating_points.py) now checks the six ordered parts, and the schematic notes and guides have been corrected. The order remains unchanged. To retain bipolar overload tolerance, qualify [Yageo AC0402FR-7W2K2L](https://www.digikey.com/en/products/detail/yageo/AC0402FR-7W2K2L/19913155) for these six sites. It has the same resistance, tolerance and package with a 125 mW rating. The zero-drop bound of 66.12 mW would use 53% of that rating. Check derating, land pattern and assembly stock before substituting. Recheck both polarities on all six channels.
+**Disposition.** Keep VCA within 0 to +5 V for bring-up. The calculation in `3bae70d` checks the six ordered parts, and the schematic notes and guides have been corrected. The order remains unchanged. To retain bipolar overload tolerance, qualify [Yageo AC0402FR-7W2K2L](https://www.digikey.com/en/products/detail/yageo/AC0402FR-7W2K2L/19913155) for these six sites. It has the same resistance, tolerance and package with a 125 mW rating. The zero-drop bound of 66.12 mW would use 53% of that rating. Check derating, land pattern and assembly stock before substituting. Recheck both polarities on all six channels.
 
 ### Codex-02 · High · BAL can drive the CV amplifier outside its input range
 
 On U101B and its five repeats, the right channel's non-inverting input is fed by 100 kΩ from K and 200 kΩ from BAL. Before clamp conduction its voltage is (2K + BAL) / 3. At BAL = −5 V the divider asks for less than −0.1 V whenever the actual K voltage is below 2.35 V. This affects a substantial part of the knob travel. The [TLV9064 recommended range](https://www.ti.com/lit/ds/symlink/tlv9064.pdf#page=10) starts at −0.1 V on this supply.
 
-The [ngspice sweep](../../shared/circuits/Checks/results.txt) gives −0.61 V at full left with a generic input diode. The simulation deliberately omits this region from its range assertion. Actual clamp voltage, shared-die effects and recovery remain uncertain. This result alone does not establish damage.
+The P1 ngspice sweep in `3bae70d` gave −0.61 V at full left with a generic input diode. The P1 simulation deliberately omitted this region from its range assertion. Actual clamp voltage, shared-die effects and recovery remain uncertain. This result alone does not establish damage.
 
 **Disposition.** Sweep BAL through −5 V and back at full left and near the 2.35 V K boundary. Repeat with VCA open and at 2.5 V. Measure U101 pin 5, TP7 and TP8. Record absolute level, opposite-side movement (target ≤5 mV) and recovery. To guarantee the entire BAL range, shift the input bias and compensate the transfer function so the pin stays in range. A successful recovery test alone cannot establish that guarantee.
 
@@ -49,20 +53,20 @@ The [P5 Engine](../../Doseur/Engine/Engine.kicad_pcb) has In2 supply copper unde
 
 The model uses a 50 µm mesh, 2 mm margin and εr = 4.4. Blanks mean below the 0.02 fF reporting threshold. It excludes the assembled stack, cables, magnetic effects and common return impedance. Keep the existing ground shield for the prototype. Measure rail feedthrough and channel bleed before accepting the exception or changing the pours. Mixer Face also has 3.13 ground vias/cm² against the approximate 5–6 target. Check return noise under meter and headphone load.
 
-## Evidence and limits
+## Evidence and limits after the CV P2 update
 
-[Per-board results](out/doseur.txt) include board hashes, IC pin-to-capacitor pairs, ground returns and closest hand-solder lands. The [circuit runs](../../shared/circuits/Checks/results.txt) cover 5,040 CV outputs over three temperatures and four linked patterns of 1,300 gains. The shared simulations use the expander source circuits. The mechanical, release, connector and part checks use the routed P1 projects.
+[Per-board results](out/doseur.txt) include board hashes, IC pin-to-capacitor pairs, ground returns and closest hand-solder lands. The [circuit runs](../../shared/circuits/Checks/results.txt) cover 5,040 CV outputs over three temperatures and four linked patterns of 1,300 gains. The shared simulations use the expander source circuits. The mechanical, release, connector and part checks use the routed Send P1 and CV P2 projects. The original P1 results and scripts are preserved at `3bae70d`.
 
 | Module | Stack contacts | Rear test pads | Minimum via hole to SMD | Machine parts | Face / Engine visible references including probes |
 |---|---:|---:|---:|---:|---:|
 | Doseur P5 | 72 | 20 | 0.2750 mm | 520 | 65 / 60 |
 | Doseur Send P1 | 72 | 12 | 0.2849 mm | 238 | 41 / 36 |
-| Doseur CV P1 | 48 | 18 | 0.2900 mm | 198 | 26 / 44 |
+| Doseur CV P2 | 48 | 18 | 0.2870 mm | 211 | 26 / 44 |
 
 - KiCad 10.0.5 passed ERC and zone-refilled DRC with schematic parity for all three products. All nine boards have matching validation hashes and custom via rules. Independent via checks use outward 1 µm polygons, zero tolerance and downward rounding. All 62 bypass pairs have a ground via within 0.865 mm of the capacitor ground pad centre.
 - Stack coordinates, nets, keyed cable pin sequences, ground returns, electrolytics and polarity paths agree. The fitted [P-channel](https://www.vishay.com/docs/68768/si2307cds.pdf) and [N-channel](https://www.vishay.com/docs/73234/si2306bds.pdf) devices use grounded gates and feed the protected rails through beads. CV leaves both negative power pins open. The [470 Ω main and Send output parts](https://www.lcsc.com/product-detail/C137212.html) are rated 500 mW against the 336 mW short-circuit screen.
 - The six finished boards measure 110 mm high. Modeled Fab shapes and pad boxes stay inside the cut lines. All 50 rear test pads have bottom mask openings, no paste and at least 1.5 mm to exposed pad copper. Check actual lead lengths, cable bends, probe access and front-panel fit on a dry stack. Use the assembly drawings because many part references are omitted and reading directions vary. P5 still lacks a combined production book with all routing layers.
-- All three BOMs and CPLs matched fresh exports byte for byte. All 36 zipped fabrication files matched after normalizing generation timestamps. The CV text correction preserved the production XML netlist apart from its timestamp. The 30 field solutions on each expander reproduced both saved coupling CSVs exactly. The mixer rerun covered its twelve VCA inputs. Supplier stock, assembly preview, actual thermal margins and audio measurements remain open.
+- The original review reproduced all three order sets and both expander field tables. After the CV revision, fresh exports from the published CV P2 and Send P1 boards reproduced both BOMs, both CPLs and all 24 fabrication files after normalizing timestamps. All 30 CV field solutions were updated. The mixer review covered its twelve VCA inputs. Confirm live stock, assembly preview, actual thermal margins and audio performance before relying on these results.
 
 ## Reproduce
 

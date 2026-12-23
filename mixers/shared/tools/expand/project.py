@@ -1,4 +1,4 @@
-"""P1 production copies of the A2.9 expanders. Run from mixers with the module as argument."""
+"""Production copies of the expander circuits. Run from mixers with the module as argument."""
 
 import os, re, subprocess, sys, tempfile
 from pathlib import Path
@@ -14,6 +14,8 @@ from design import netlist
 MODULE = sys.argv[1]
 assert MODULE in ("B-CV", "B-SEND")
 CV = MODULE == "B-CV"
+REV = g.v.EXPANDER_REV[MODULE]
+TITLE_REV = g.v.REVISIONS[MODULE] + "   " + REV
 PRODUCT = g.v.DISPLAY[MODULE]
 if "EXPANDER_BOARDS" in os.environ:
     OUT = Path(os.environ["EXPANDER_BOARDS"]) / MODULE
@@ -121,7 +123,7 @@ def stack(b):
     page = Page(
         b,
         "Stack",
-        "Board stack    /    P1",
+        "Board stack    /    " + REV,
         "Fit 8.5 mm sockets at the rear of Face and 2.5 mm headers on the front of Engine. Match square pads. Gap 11 mm.",
     )
     for ref, (board, kind, i) in STACK.items():
@@ -164,7 +166,7 @@ def stack(b):
 def schematic():
     b = Board(
         MODULE,
-        "P1    /    " + ("Balance and VCA    /    8 HP" if CV else "Stereo sends    /    14 HP"),
+        REV + "    /    " + ("Balance and VCA    /    8 HP" if CV else "Stereo sends    /    14 HP"),
         g.INFO,
     )
     b.small_passives = True
@@ -215,7 +217,7 @@ def schematic():
         b,
         rows,
         (
-            "P1    /    Match Face and Engine by the two numbered rows. Use the original pin-for-pin Doseur cables.",
+            REV + "    /    Match Face and Engine by the two numbered rows. Use the original pin-for-pin Doseur cables.",
         ),
     )
     OUT.mkdir(exist_ok=True)
@@ -239,7 +241,7 @@ def verify(work):
         check=True,
     )
     old, circuit = netlist(BASE / src.name, work / (MODULE + ".xml"))
-    new, pins = netlist(src, work / (MODULE + "-P1.xml"))
+    new, pins = netlist(src, work / (MODULE + "-" + REV + ".xml"))
     expect = {k: ALIAS.get(n, n) for k, n in circuit.items()}
     for ref, (_, _, i) in STACK.items():
         expect.update({(ref, str(k)): n for k, n in enumerate(ROWS[i], 1)})
