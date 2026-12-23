@@ -1,6 +1,6 @@
 # Doseur layout reviews
 
-The [P5 and P1 review with CV P2 follow-up](Doseur-P5-P1.md) covers the three routed modules together, including the production CV clamp rating, headphone loads, Send assembly clearance and field checks.
+The [P5 and P1 review with mixer, Send P2 and CV P2 updates](Doseur-P5-P1.md) covers the three routed modules together, including the production CV clamp rating, headphone loads, Send assembly clearance and field checks.
 
 See also the [A2.7 schematic review](A2.7-REVIEW.md). The reports retain the names, paths and dates used at review time. The current module is Doseur. [REPORT.md](REPORT.md) compares P5 at `61a5e44` with the alternative layout at `7f187df`. Its tables are in [out/xtalk.txt](out/xtalk.txt) and [out/xtalk.json](out/xtalk.json). The other files under `out/` are compact summaries from that comparison, including the December 2026 supplier snapshot.
 

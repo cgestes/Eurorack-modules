@@ -8,7 +8,7 @@ Face c6581d0cf8596ec2d7c9e7c360d63fe7a15f806b94a3a10c7d6852771a136e0d via hole t
     U707.4 +5C C731 2.146 mm to pin, 0.800 mm to ground via
     U709.8 +12A C734 1.795 mm to pin, 0.865 mm to ground via
     U709.4 -12A C735 1.795 mm to pin, 0.865 mm to ground via
-Engine b6784325c49c4b8bbd4ad197cf74753fd44f4a3e96e8954fceed419ea44f55b4 via hole to SMD >= 0.2750 mm
+Engine e228de285569fac8b1781ec7836e75342e9347636157cc100fd726f5e81253e0 via hole to SMD >= 0.2750 mm
   49.73 x 110 mm, Fab/pad edge 0.273 mm, 5.32 GND vias/cm2, 60/403 references incl. TP
   PTH to 0402 (mm, ref, ref, pad) [(0.63416, 'J707', 'R773', '1')]
   20 rear probes, exposed pad gap >= 1.569 mm
@@ -42,25 +42,20 @@ Engine b6784325c49c4b8bbd4ad197cf74753fd44f4a3e96e8954fceed419ea44f55b4 via hole
     U711.14 +5C C737 2.005 mm to pin, 0.720 mm to ground via
     U712.1 +12A C719 2.221 mm to pin, 0.720 mm to ground via
     U712.3 +5C C720 2.221 mm to pin, 0.720 mm to ground via
-  All 12 F.Cu VCA inputs over In1 GND. In2 rail overlap at 20 um sampling
-    Net-(U701A-IN) ['+12A']
-    Net-(U701B-IN) ['-12A']
-    Net-(U701C-IN) ['-12A']
-    Net-(U701D-IN) ['+12A']
-    Net-(U704D-IN) ['+12A']
-Panel 9da425cb6a9408d3f99b0f0b91f4111df119dca74558082e508668faeeae83f4 via hole to SMD >= 0.2750 mm
+  All 12 F.Cu VCA inputs over In1 GND. No In2 rail overlap at 20 um sampling.
+Panel 33fc10ed8a27e7daa01451e5f010db9cb6f49bfab7c5c2b7ec100d2d683ce8d1 via hole to SMD >= 0.2750 mm
 Stack contacts 72   Keyed signal headers ['CV IN', 'MAIN DOWN', 'MAIN UP', 'ROW OUT']   Power OK
 Doseur-Send 238 top placements
-Face 2fa5332d930156dfdfc3f4095f0ea6dea7f972a4a9ac00243a90be03df236e30 via hole to SMD >= 0.2849 mm
+Face 8d09343d75f5566bc39141e166d8fab4e6c585a62cc3feea9c2ad4b50c18e908 via hole to SMD >= 0.2266 mm
   70.05 x 110 mm, Fab/pad edge 0.620 mm, 4.50 GND vias/cm2, 41/155 references incl. TP
-  PTH to 0402 (mm, ref, ref, pad) [(0.22396, 'RV204', 'R401', '2'), (0.22396, 'RV205', 'R501', '2'), (0.22396, 'RV206', 'R601', '2'), (0.32693, 'RV204', 'R401', '1'), (0.32693, 'RV205', 'R501', '1'), (0.32693, 'RV206', 'R601', '1'), (0.47386, 'RV204', 'R403', '2'), (0.47386, 'RV205', 'R503', '2'), (0.47386, 'RV206', 'R603', '2')]
+  PTH to 0402 (mm, ref, ref, pad) [(0.50089, 'RV204', 'R401', '2')]
     U401.4 +12A C406 1.808 mm to pin, 0.751 mm to ground via
     U401.11 -12A C407 1.817 mm to pin, 0.771 mm to ground via
     U501.4 +12A C506 1.808 mm to pin, 0.751 mm to ground via
     U501.11 -12A C507 1.817 mm to pin, 0.771 mm to ground via
     U601.4 +12A C606 1.808 mm to pin, 0.751 mm to ground via
     U601.11 -12A C607 1.817 mm to pin, 0.771 mm to ground via
-Engine 62f7093297e4e6f4673f443667f5d4a0dd91c0495ac0c3de834d9031ea8f3ef8 via hole to SMD >= 0.2950 mm
+Engine be1f550b6b0c5a8f1f8d77deb83f21dce2940ea8ae21411c1f22f02a4ef0ead2 via hole to SMD >= 0.2950 mm
   70.05 x 110 mm, Fab/pad edge 1.430 mm, 4.88 GND vias/cm2, 36/134 references incl. TP
   PTH to 0402 (mm, ref, ref, pad) [(0.56206, 'J704', 'R713', '1')]
   12 rear probes, exposed pad gap >= 1.512 mm
@@ -76,8 +71,11 @@ Engine 62f7093297e4e6f4673f443667f5d4a0dd91c0495ac0c3de834d9031ea8f3ef8 via hole
     U704.8 +5C C718 1.834 mm to pin, 0.720 mm to ground via
     U705.1 +12A C712 2.130 mm to pin, 0.801 mm to ground via
     U705.3 +5C C713 2.130 mm to pin, 0.801 mm to ground via
-Panel 08bf99416bc8e9ec99dfbad3e312ccd9631d1109b2e4e95928d6861c35500d80 via hole to SMD >= 0.2849 mm
+Panel b03dd0ff8ae67e9e78ee7eda91afb9c7552ef55fa551d6444797561dbb0b7953 via hole to SMD >= 0.2266 mm
 Stack contacts 72   Keyed signal headers ['ROW IN', 'ROW OUT', 'SUM DOWN', 'SUM UP']   Power OK
+  RV204 to R401 pad gap >= 0.5008 mm
+  RV205 to R501 pad gap >= 0.5008 mm
+  RV206 to R601 pad gap >= 0.5008 mm
 Doseur-CV 211 top placements
 Face 18225d1c4e0033ae19767b8151c758e53cb2e18dad96c2201f61532425b2f8fa via hole to SMD >= 0.2900 mm
   39.57 x 110 mm, Fab/pad edge 1.120 mm, 4.62 GND vias/cm2, 26/38 references incl. TP

@@ -74,6 +74,11 @@ def configure(name):
 
 
 def zone(b, net, l, rect, priority=0):
+    x, y, u, v = rect
+    polygon_zone(b, net, l, ((x, y), (u, y), (u, v), (x, v)), priority)
+
+
+def polygon_zone(b, net, l, points, priority):
     z = p.ZONE(b)
     z.SetLayer(l)
     z.SetNet(b.FindNet(net))
@@ -84,8 +89,7 @@ def zone(b, net, l, rect, priority=0):
     z.SetPadConnection(p.ZONE_CONNECTION_FULL)
     poly = z.Outline()
     poly.NewOutline()
-    x, y, u, v = rect
-    for a, c in ((x, y), (u, y), (u, v), (x, v)):
+    for a, c in points:
         poly.Append(pos(a, c))
     b.Add(z)
 
@@ -238,8 +242,15 @@ def core(name):
     for l in (p.F_Cu, p.In1_Cu, p.In2_Cu, p.B_Cu):
         zone(b, "GND", l, (0.51, 9.25, 49.62, 119.25))
     if name == "Engine":
-        for net, left, right in [("-12A", 1, 19.5), ("+12A", 19.8, 34.9), ("+5C", 35.2, 49.2)]:
-            zone(b, net, p.In2_Cu, (left, 10, right, 99.5), 1)
+        # Leave In2 to GND beneath the three SSI2164s and their input runs.
+        # Keep the existing rail width between packages and every routed feed.
+        for net, outer, inner, cut in [("-12A", 1, 19.5, 15), ("+12A", 34.9, 19.8, 26.6)]:
+            path = [(outer, 10), (inner, 10)]
+            for y in (26, 58, 90):
+                path.extend([(inner, y - 7), (cut, y - 7), (cut, y + 7), (inner, y + 7)])
+            path.extend([(inner, 99.5), (outer, 99.5)])
+            polygon_zone(b, net, p.In2_Cu, path, 1)
+        zone(b, "+5C", p.In2_Cu, (35.2, 10, 49.2, 99.5), 1)
     else:
         zone(b, "+5C", p.In2_Cu, (27, 10, 49.2, 95), 1)
     p.SaveBoard(str(file), b)

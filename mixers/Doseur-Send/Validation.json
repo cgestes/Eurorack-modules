@@ -52,7 +52,7 @@
       "pins": 478,
       "placed": 115,
       "schematic_parity": 0,
-      "sha256": "62f7093297e4e6f4673f443667f5d4a0dd91c0495ac0c3de834d9031ea8f3ef8",
+      "sha256": "be1f550b6b0c5a8f1f8d77deb83f21dce2940ea8ae21411c1f22f02a4ef0ead2",
       "track_mm": 2687.061,
       "unconnected_items": 0,
       "vias": 444,
@@ -61,7 +61,7 @@
     "Face": {
       "bypass_pairs": 6,
       "ground_vias": 347,
-      "hole_to_smd_mm": 0.2849,
+      "hole_to_smd_mm": 0.2266,
       "layers": 4,
       "manual": 32,
       "max_bypass_return_mm": 0.771,
@@ -70,21 +70,21 @@
       "pins": 498,
       "placed": 123,
       "schematic_parity": 0,
-      "sha256": "2fa5332d930156dfdfc3f4095f0ea6dea7f972a4a9ac00243a90be03df236e30",
-      "track_mm": 3480.891,
+      "sha256": "8d09343d75f5566bc39141e166d8fab4e6c585a62cc3feea9c2ad4b50c18e908",
+      "track_mm": 3480.581,
       "unconnected_items": 0,
       "vias": 475,
       "violations": 0
     },
     "Panel": {
       "ground_vias": 723,
-      "hole_to_smd_mm": 0.2849,
+      "hole_to_smd_mm": 0.2266,
       "layers": 4,
       "parts": 289,
       "pins": 976,
       "schematic_parity": 0,
-      "sha256": "08bf99416bc8e9ec99dfbad3e312ccd9631d1109b2e4e95928d6861c35500d80",
-      "track_mm": 6167.951,
+      "sha256": "b03dd0ff8ae67e9e78ee7eda91afb9c7552ef55fa551d6444797561dbb0b7953",
+      "track_mm": 6167.641,
       "unconnected_items": 0,
       "vias": 919,
       "violations": 0
@@ -100,9 +100,9 @@
   "min_probe_gap_mm": 1.513,
   "module": "B-SEND",
   "orders": {
-    "B-SEND-P1-Gerbers.zip": "c8551c4942ecfdaec4401f9649ecc3f8bf5f0e3fc251bdee11bcd9d370e196c1",
+    "B-SEND-P2-Gerbers.zip": "895872441d4465514a8faf153166f2ebdcea77a9a7c7d8de5df0eb0a238cde4d",
     "BOM.csv": "adc6586813c1dbb91b16e31554557155e370ff917856da779891b72acc9f1344",
-    "CPL.csv": "1e3f83d8958f2569c5483500f4ba562a3176cd41f0a840e46224ecac40fec0a3"
+    "CPL.csv": "7f8f88af111536d21e8964fa1dd9f24968d7072f7c24e05dbbdfda5b228535f7"
   },
   "panel_mm": [
     156.1,
@@ -110,5 +110,5 @@
   ],
   "panel_sites": 27,
   "paste_flashes": 599,
-  "revision": "P1"
+  "revision": "P2"
 }

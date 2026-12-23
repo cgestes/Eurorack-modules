@@ -1,7 +1,7 @@
 (kicad_sch(version 20250114)(generator "eeschema")(generator_version "9.0")(uuid "7c0d9454-663f-5a63-baf7-3bf358c6c69e")(paper "A3")(title_block(title "Doseur Send   /   Sheet index")(rev "A2.9")(company "Doseur family"))
 (lib_symbols
 )
-(text "P1    /    Stereo sends    /    14 HP" (exclude_from_sim no)(at 17.78 19.05 0)(effects (font (size 2.667 2.667) (bold yes)) (justify left))(uuid "5cfdf14e-464d-5ca1-bd58-019204e60ca5"))
+(text "P2    /    Stereo sends    /    14 HP" (exclude_from_sim no)(at 17.78 19.05 0)(effects (font (size 2.667 2.667) (bold yes)) (justify left))(uuid "5cfdf14e-464d-5ca1-bd58-019204e60ca5"))
 (text "Open a child sheet in KiCad. Channels, banks and sends are shared sheets: edit one copy and all copies change." (exclude_from_sim no)(at 17.78 25.4 0)(effects (font (size 1.4478 1.4478)) (justify left))(uuid "37648191-d953-56c3-91a1-65871b0c9751"))
 (text "Doseur Send    /    ${#}" (exclude_from_sim no)(at 400.05 19.05 0)(effects (font (size 1.9685 1.9685) (bold yes)) (justify right))(uuid "441b9491-2f08-5136-ade6-10f82d2cf6bb"))
 (polyline (pts(xy 17.78 30.48)(xy 400.05 30.48))(stroke(width .22)(type solid)(color 96 125 130 1))(fill(type none))(uuid "3dcde1ac-c1dc-5209-b868-dd58a35f4275"))
@@ -151,7 +151,7 @@
 (sheet (at 330.2 212.09)(size 72.39 15.24)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(stroke(width 0.28)(type default))(fill(color 224 238 236 0.5))(uuid "60f01f89-39f7-53a3-9ffb-293b638be992")(property "Sheetname" "Stack" (at 330.2 210.058 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Sheetfile" "Stack.kicad_sch" (at 330.2 229.87 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))(instances(project "B-SEND"(path "/7c0d9454-663f-5a63-baf7-3bf358c6c69e"(page "12")))))
 (text "12    Board stack" (exclude_from_sim no)(at 335.28 219.71 0)(effects (font (size 1.4986 1.4986) (bold yes)) (justify left))(uuid "a6248aab-4cdb-52c4-a191-7a4951dce620"))
 (text "Doseur Send    A2.9" (exclude_from_sim no)(at 20.32 241.3 0)(effects (font (size 1.6256 1.6256) (bold yes)) (justify left))(uuid "cc88e426-1249-5c9a-a2d6-009416570e55"))
-(text "P1    /    Match Face and Engine by the two numbered rows. Use the original pin-for-pin Doseur cables." (exclude_from_sim no)(at 20.32 247.65 0)(effects (font (size 1.3335 1.3335)) (justify left))(uuid "3025c769-1453-5448-bb0d-b47b0317486a"))
+(text "P2    /    Match Face and Engine by the two numbered rows. Use the original pin-for-pin Doseur cables." (exclude_from_sim no)(at 20.32 247.65 0)(effects (font (size 1.3335 1.3335)) (justify left))(uuid "3025c769-1453-5448-bb0d-b47b0317486a"))
 (wire(pts(xy 38.1 49.53)(xy 43.18 49.53))(stroke(width 0)(type default))(uuid "67576248-3b8a-5ead-b3c4-877b5e420126"))
 (wire(pts(xy 38.1 54.61)(xy 43.18 54.61))(stroke(width 0)(type default))(uuid "f4b9e77b-f6be-5bae-ad68-4983bfae9e06"))
 (wire(pts(xy 38.1 59.69)(xy 43.18 59.69))(stroke(width 0)(type default))(uuid "1b735751-b8f8-5722-bfb3-041773220860"))

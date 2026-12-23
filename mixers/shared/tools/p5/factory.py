@@ -11,6 +11,7 @@ from pathlib import Path
 
 from design import ALIAS, HERE, OUT, P4, ROWS, verify
 from projects import CIRCUITS
+from layout_checks import check_vca_clearance
 from boards5 import X, Y, W, NAMES, p
 from panel import LEFT, SHEET, STATIONS
 from parity5 import allocation, check
@@ -63,6 +64,8 @@ def audit(file, board, w):
         ground_vias=len(grounds),
         hole_to_smd_mm=holes["tightest_hole_to_smd_pad_mm"],
     )
+    if name in ("Engine", "Panel"):
+        check_vca_clearance(board, panel=name == "Panel")
     if name == "Engine":
         raw = [v for v in vias if v.GetNetname() == "/Supply/RAW_N"]
         assert len(raw) == 2

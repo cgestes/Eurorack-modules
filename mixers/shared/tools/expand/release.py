@@ -7,6 +7,7 @@ from project import MODULE, REV, NAMES, HERE, OUT, W, CV, PROBES, ROWS, BYPASS
 from projects import CIRCUITS
 from panelize import configure, parity, panel
 from boards5 import p
+from layout_checks import check_send_tabs
 
 configure()
 import factory
@@ -118,6 +119,8 @@ def audit(name, b, stats):
         ground_vias=len(g),
         hole_to_smd_mm=holes["tightest_hole_to_smd_pad_mm"],
     )
+    if not CV and name in ("Face", "Panel"):
+        check_send_tabs(b, panel=name == "Panel")
     if name == "Panel":
         return
     plane = p.In1_Cu if name == "Engine" else p.In2_Cu

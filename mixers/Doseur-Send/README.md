@@ -1,10 +1,14 @@
-# Doseur Send P1 · 14 HP stereo send matrix
+# Doseur Send P2 · 14 HP stereo send matrix
 
-[Factory Gerber ZIP](Order/B-SEND-P1-Gerbers.zip) · [Machine BOM](Order/BOM.csv) · [Top placement](Order/CPL.csv) · [Build guide and schematic](Build.pdf) · [Hand assembly](Hand-fit.csv)
+[Factory Gerber ZIP](Order/B-SEND-P2-Gerbers.zip) · [Machine BOM](Order/BOM.csv) · [Top placement](Order/CPL.csv) · [Build guide and schematic](Build.pdf) · [Hand assembly](Hand-fit.csv)
 
 [Face](Face/Face.kicad_pcb) · [Engine](Engine/Engine.kicad_pcb) · [Order panel](Panel/Panel.kicad_pcb) · [KiCad schematic](Schematic/B-SEND.kicad_pro) · [Rear view](Rear.png) · [Validation](Validation.json)
 
-Prototype for Doseur P5. The A2.9 circuit at 50dff7c supplies 273 parts and 820 pins. P1 adds four stack connectors and 12 test pads. 201 passives use the smaller P5 footprints. The original component values, circuit connections and cable pin numbers are unchanged.
+Prototype for Doseur P5. The A2.9 circuit at 50dff7c supplies 273 parts and 820 pins. The board adds four stack connectors and 12 test pads. 201 passives use the smaller P5 footprints. The original component values, circuit connections and cable pin numbers are unchanged.
+
+## Changes since P1
+
+P2 moves four resistors per bank (R401–R403 and R425 in bank A) and shifts the UPCR via. The closest exposed copper gap from the RV204, RV205 and RV206 tabs to R401, R501 and R601 grows from 0.224 to 0.501 mm. The export checks for at least 0.50 mm from all 36 tabs to every nearby 0402 land. The circuit, BOM, Engine copper, stack and cables are unchanged. **Use the P2 Gerbers and CPL together.**
 
 ![Top of the Economic assembly panel](Preview.png)
 
@@ -21,17 +25,17 @@ Fit plain 2.54 mm 36-way rows on both sides. Fit 8.5 mm sockets J709 and J710 on
 
 Solder the three red and three green 0402 LEDs on Face front first. Align the cathodes with pad 1. Then fit 18 Thonk Alpha 9 mm T18 dual A10k pots and six Thonkiconn PJ301M-12 jacks. J701 accepts the 24-way Doseur J705 ribbon. J702 passes it to the next send bank. J703 and J704 are the 14-way SUM UP and SUM DOWN links. J705 takes Eurorack power. Power pin 1 is the red stripe. Mount all IDC bodies on the rear.
 
-Use a fine tip on the mounting tabs of RV204, RV205 and RV206. The nearest pads of R401, R501 and R601 are only about 0.224 mm away. Check under magnification for solder bridges before applying power. See the [assembly and ROW IN review](../docs/reviews/Doseur-P5-P1.md).
+Use a fine tip on the mounting tabs of RV204, RV205 and RV206. Inspect the nearby summing resistors for solder bridges before applying power. See the [assembly and ROW IN review](../docs/reviews/Doseur-P5-P1.md).
 
 ## Routing and checks
 
-Engine buffers all twelve incoming signals. The three OPA1679 summing stages, 47k networks, feedback capacitors and output jacks stay together on the Face. All 30 sensitive amplifier input nets use zero vias. The longest summing tree is 13.69 mm including its branches. Moving the UPBR via and shortening three summing links brought modeled UPBR to U501A− coupling down to 0.87 fF and TAP3R to U501C− to 0.82 fF. TP1–TP6 cover power and ground. TP7–TP12 monitor all six downstream buses.
+Engine buffers all twelve incoming signals. The three OPA1679 summing stages, 47k networks, feedback capacitors and output jacks stay together on the Face. All 30 sensitive amplifier input nets use zero vias. The longest summing tree is 13.69 mm including its branches. The field model puts UPAR to U401A− at 1.16 fF (P1 was 0.78 fF), UPBR to U501A− at 1.25 fF (P1 was 0.87 fF), UPCR to U601A− at 1.13 fF (P1 was 1.19 fF) and TAP3R to U501C− at 0.82 fF. TP1–TP6 cover power and ground. TP7–TP12 monitor all six downstream buses.
 
 In2 on Face and In1 on Engine carry only ground. Non-ground vias have a ground return within 2.9 mm. [Rail widths](Core/Engine-Rails.csv) include the sub-0.5 mm local connections. The raw inputs use 0.5 to 0.8 mm outer tracks. [Face rails](Core/Face-Rails.csv) feed only the local op-amps. The narrowest 0.22 mm runs keep the ground plane clear of signals. Every [Engine bypass](Core/Engine-Bypass.csv) and [Face bypass](Core/Face-Bypass.csv) has a direct component-side connection under 2.28 mm and a ground return within 0.81 mm.
 
 - [x] KiCad ERC, filled-zone DRC, parity on each half and panel, every stack pin and 27 front-panel sites. No open nets.
 - [x] Independent exposed-pad drill check, panel-to-half geometry, 54 plated slots, top paste flashes and rear openings. [Probe coordinates](Core/Test-points.csv) use the front-view datum. Minimum gap to exposed copper is 1.51 mm.
 - [x] [Field model](Core/Coupling.csv) with supplies included, 2 mm margin and 50 µm lateral mesh. The model omits components, cables and solder mask. Values are simulated capacitances. See [reproduction](../shared/tools/expand/README.md).
-- [x] [Supplier listings](Core/Stock.csv) checked on 22 December 2026. All [catalog entries](Catalog.csv) showed stock then. Part numbers in BOM govern where schematic family names differ.
+- [x] [Supplier listings](Core/Stock.csv) checked on 23 December 2026. All [catalog entries](Catalog.csv) showed stock then. Part numbers in BOM govern where schematic family names differ.
 - [ ] Recheck stock, preview pin 1 and polarity at JLCPCB, and confirm the panel and slot interpretation. Use the placement pages for small passives and other ambiguous silkscreen references.
 - [ ] Independently review and physically verify the gap, ribbon exits and rear probe access. Measure channel bleed, stereo separation, clipping, peak-light feedthrough and linked-row headroom, including with heavily distorted signals.

@@ -62,6 +62,12 @@ KiCad 10.0.5 passed ERC and zone-refilled DRC with schematic parity. For each ha
 
 The earlier probe change at 61a5e44 removes 10.394 mm from Face and adds 21.552 mm to Engine, for a net increase of 11.158 mm on the panel. The three new signal vias serve VC1L, VC3L and VC4L. All 576 fitted parts keep the same footprints, sides, positions, rotations and pad nets as 5469cda. Measured via-hole to SMD land minima are 0.2849 mm on Face and 0.2750 mm on Engine. Every one of the 382 signal vias is within 2.93 mm of a ground via or pin. The order checks cover 1,293 numbered machine pads, 1,296 stencil apertures, all slot centres and sizes, the 20 probe openings and the supplier pad rotations. All 520 codes and rotations agree with the transformed R3 order. Only R110, R310, R510 and R750 moved in the machine file.
 
+### Supply copper near the VCAs
+
+On the Engine, the In2 ±12 V pours now step around U701, U704 and U706. The routed feeds, vias and In1 ground shield stay in place. The factory check rejects filled ±12 V copper under any of the three packages, twelve input pads or their full-width tracks, including on the panel. The [field model](../docs/reviews/out/doseur-vca.csv) gives a maximum of 2.582 fF on the five previously crossed inputs, down from 2.584 fF. The largest value across all twelve is still 5.040 fF at U706D.
+
+The [track check](../docs/reviews/out/doseur-power.txt) reaches all 29 positive and 26 negative rail pads from the bead outputs with no contribution from pours. It assumes 35 µm outer and 17.5 µm inner copper and 0.5 mΩ per layer change. Concentrating the entire typical idle current on the most resistive path to an IC gives 18.1 mV at +111 mA and 12.3 mV at −77 mA. These estimates exclude protection devices, beads and connectors. Measure droop and feedthrough under load on the prototype.
+
 ### Independent findings
 
 | Finding | Disposition and measured result |
@@ -73,7 +79,7 @@ The earlier probe change at 61a5e44 removes 10.394 mm from Face and adds 21.552 
 | MX-5 | Agree. PK_L passes south of the left bus input. Projected rear-to-In2 clearance at the former crossing is 1.45 mm. |
 | MX-6 | Agree. POST4L moved from (15.70, 76.00) to (14.845, 74.99) in panel coordinates. It clears R508 pad 1 by at least 1.02 mm. POST3L steps around it. |
 | MX-7 | Agree. Rerouted all six N_R approaches and shifted R110, R310 and R510 left 0.15 mm. Minimum front copper gaps to the corresponding inverting nodes are 0.391, 0.718, 0.391, 1.623, 0.391 and 0.245 mm. |
-| MX-8, MX-9 | Agree. Both finished boards have a dedicated In1 ground plane. Engine In2 adds −12A, +12A and +5C pours up to y = 99.5 mm, leaving the bus area on ground. Face In2 adds a +5C pour. These pours supplement the routed feeds. |
+| MX-8, MX-9 | Agree. Both finished boards have a dedicated In1 ground plane. Engine In2 adds −12A, +12A and +5C pours up to y = 99.5 mm, leaving the bus area and all three SSI2164 input regions clear of supply pours. Face In2 adds a +5C pour. These pours supplement the routed feeds. |
 | MX-10 | Agree. [Production rules](https://jlcpcb.com/capabilities/pcb-capabilities) use 0.15 mm trace, spacing, silk clearance and plated-pad ring, 0.28 mm plated-hole clearance, 0.20 mm via and NPTH clearance and 0.25 mm hole separation. No exclusions or reduced severities. J705–J707 shift 0.027 mm left to give the pin-1 marks 0.156 mm to the stack pads. |
 | MX-11, MX-12 | Agree. One customer panel with two designs, ordinary headers and all factory placements on top. Confirm the final JLCPCB preview. |
 | MX-13 | Agree. Side-by-side pairs at y = 106.40 mm, x = 11.12/12.20 and 22.94/24.02 mm, within the two 2.5 mm windows. J703 stays at x = 28.05 mm. All 36 panel centres pass. |
@@ -102,7 +108,7 @@ The [field comparison](Core/Coupling.csv) includes Fable’s P4 baseline at **29
 | BUS_R to U708B positive input | — | −91.27 dB | −91.27 dB |
 | Worst headphone feed to opposite feed | — | −88.91 dB | −88.91 dB |
 
-TP7 taps the lower BUS_L via at the bottom of the Engine. This keeps the pad away from the U708D positive input trace. That path increased by 0.11 dB relative to 5469cda. The −12A right-bus sum improved from −87.07 to −88.67 dB. The +12A left-bus sum changed from −91.61 to −91.57 dB. The +5C left-bus sum still dominates. The largest same-channel mute path is channel 5 left at −85.7 dB. The longest VCA input is 3.566 mm. The SSI2164 feedback branches and bypass returns pass the original checks.
+TP7 taps the lower BUS_L via at the bottom of the Engine. This keeps the pad away from the U708D positive input trace. That path increased by 0.11 dB relative to 5469cda. The −12A right-bus sum changed from −87.07 to −88.70 dB. The +12A left-bus sum changed from −91.61 to −91.63 dB. The +5C left-bus sum still dominates. The largest same-channel mute path is channel 5 left at −85.7 dB. The longest VCA input is 3.566 mm. The SSI2164 feedback branches and bypass returns pass the original checks.
 
 Before first power, verify that the two rows are fully seated, the panel aligns and all leads clear the opposite board. Check resistance to ground and power polarity. Use a current-limited supply, check TP1–TP6 and measure U712 temperature under maximum LED and headphone load. Use dummy headphone loads. Measure stereo separation, mute feedthrough including channel 5 left, LED clicks and U710 threshold under normal and clipped inputs. Exercise the ribbon connectors and inspect the unsupported stack for flex. No supplier acceptance, physical fit, audio measurement or listening test has been completed.
 
@@ -127,4 +133,4 @@ kicad-cli pcb render --quality high --width 1800 --height 1720 --zoom 1.06 --bac
 kicad-cli pcb render --quality high --width 980 --height 1950 --side bottom --zoom 1.01 --background opaque -o Doseur/Rear.png Doseur/Engine/Engine.kicad_pcb
 ```
 
-The original probe comparison below refers to the copper at 61a5e44. The optional field study needs git history through 5469cda and the external bmix-independent-review directory with the original scripts, classification netlist and P4 solver results. The historical P4 columns come from 5469cda. The script re-solves both P5 layouts and checks the previous P5 numbers at the published precision. Run `python3 shared/tools/p5/coupling.py /path/to/bmix-independent-review "$kp"` with NumPy and SciPy installed. Recalculate after a routing change. KiCad can reorder Gerber operations and vary zone vertices at refill. Use the board hashes in Validation.json to identify the plotted revision.
+The original probe comparison below refers to the copper at 61a5e44. The optional field study needs Git history through 5469cda. It reuses the node list and mesh spacing in Core/Rear-fields.csv, exports a classification netlist and re-solves both P5 layouts. It checks the original P5 numbers at the published precision and carries the historical P4 columns forward. Run `OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run --python 3.13 --with numpy --with scipy python shared/tools/p5/coupling.py docs/reviews "$kp"` from mixers in a Git checkout. Recalculate after a routing change. KiCad can reorder Gerber operations and vary zone vertices at refill. Use the board hashes in Validation.json to identify the plotted revision.

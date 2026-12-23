@@ -1,6 +1,6 @@
 # Doseur A2.10 · Stereo mixer and linked sends
 
-The [main mixer](../../Doseur/README.md) uses its P5 production schematic directly. The Send and CV projects below describe the base circuits. Their production schematics add the board connectors and probe pads. Open [Doseur Send P1](../../Doseur-Send/Schematic/B-SEND.kicad_pro) or [Doseur CV P2](../../Doseur-CV/Schematic/B-CV.kicad_pro) to inspect those connections.
+The [main mixer](../../Doseur/README.md) uses its P5 production schematic directly. The Send and CV projects below describe the base circuits. Their production schematics add the board connectors and probe pads. Open [Doseur Send P2](../../Doseur-Send/Schematic/B-SEND.kicad_pro) or [Doseur CV P2](../../Doseur-CV/Schematic/B-CV.kicad_pro) to inspect those connections.
 
 [All 34 sheets](B-MIX-A2-schematics.pdf) · [Test results](Checks/results.txt) · [Panel references](Panel-map.csv) · [Header pinout](Connector-pinout.csv) · [Parts review](Parts-review.csv)
 

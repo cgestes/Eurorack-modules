@@ -298,10 +298,8 @@ def planes(board):
                 n for n in ("+12A", "-12A") if copper[n].Contains(q)
             )
     assert len(hits) == 12
-    print("  All 12 F.Cu VCA inputs over In1 GND. In2 rail overlap at 20 um sampling")
-    for net, rails in sorted(hits.items()):
-        if rails:
-            print("   ", net, sorted(rails))
+    assert not any(hits.values()), hits
+    print("  All 12 F.Cu VCA inputs over In1 GND. No In2 rail overlap at 20 um sampling.")
 
 
 def audit(folder):
@@ -338,6 +336,14 @@ def audit(folder):
         {f.GetReference(): f for f in b.GetFootprints()} for b in boards.values()
     ]
     connectors(face, engine, bom, folder.name)
+    if folder.name == "Doseur-Send":
+        for i in (4, 5, 6):
+            pot, resistor = f"RV20{i}", f"R{i}01"
+            tabs = [a for a in face[pot].Pads() if not a.GetNumber()]
+            assert len(tabs) == 2
+            clearance = min(gap(a, b) for a in tabs for b in face[resistor].Pads())
+            assert clearance >= 0.50, (pot, resistor, clearance)
+            print(f"  {pot} to {resistor} pad gap >= {math.floor(clearance * 1e4) / 1e4:.4f} mm")
     if folder.name == "Doseur-CV":
         for ref in ("R706", "R707"):
             assert bom[ref] == "C23179" and nets(engine[ref]) == {1: "+5C", 2: "GND"}

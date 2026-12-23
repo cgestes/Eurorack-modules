@@ -49,7 +49,7 @@ def boards():
             yield name, rev, content, "p5-" + hashlib.sha256(content).hexdigest()[:8]
 
 
-def summarize(review, work):
+def summarize(work):
     # Join the raw fields on the victim, not on solver order. A blank entry
     # is below the solver reporting threshold, not necessarily zero coupling.
     fields = {}
@@ -90,7 +90,7 @@ def summarize(review, work):
     _, engine = fields["Engine", "rear"]
     old = {v: m for v, (dx, m) in fields["Engine", BASE][1].items()}
     new = {v: m for v, (dx, m) in engine.items()}
-    sys.path.insert(0, str(review / "scripts"))
+    sys.path.insert(0, str(work / "scripts"))
     from xtalk import classify
 
     def read(items, who, signal, r):
@@ -157,7 +157,20 @@ def summarize(review, work):
 def run(review, python, work):
     (work / "scripts").mkdir()
     (work / "out/dump").mkdir(parents=True)
-    shutil.copy(review / "scripts/field.py", work / "scripts")
+    (work / "out/net").mkdir()
+    for script in ("field.py", "xtalk.py"):
+        shutil.copy(review / "scripts" / script, work / "scripts")
+    subprocess.run(
+        [
+            "kicad-cli", "sch", "export", "netlist", "--format", "kicadxml",
+            "-o", work / "out/net/cl.xml", OUT / "Schematic/B-MIX.kicad_sch",
+        ],
+        check=True,
+    )
+    # Reuse only the node names and mesh steps from the published comparison.
+    with (OUT / "Core/Rear-fields.csv").open() as stream:
+        grids = {(r["Board"], r["Victim"], float(r["Grid mm"])) for r in csv.DictReader(stream)}
+    assert len(grids) == 56
     sys.path.insert(0, str(work / "scripts"))
     import field
 
@@ -168,12 +181,12 @@ def run(review, python, work):
             [python, "-I", review / "scripts/dump.py", pcb, work / "out/dump" / (tag + ".json")],
             check=True,
         )
-        for file in sorted((review / "out/field").glob("p4-" + name.lower() + "__*__m2_d*.json")):
-            victim = json.loads(file.read_text())["victim"]
-            dx = float(file.stem.split("_d")[-1])
+        for board, victim, dx in sorted(grids):
+            if board != name:
+                continue
             result = field.run(tag, victim, margin=2, dx=dx)
             assert result["info"] == 0, (name, rev, victim)
-    summarize(review, work)
+    summarize(work)
 
 
 if __name__ == "__main__":

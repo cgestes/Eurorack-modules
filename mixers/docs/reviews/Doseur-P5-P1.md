@@ -4,6 +4,10 @@
 
 **CV P2 follow-up, 23 December 2026.** The hold below applies to CV P1. [CV P2](../../Doseur-CV/README.md) addresses Codex-01 and Codex-02 in the design. R102 through R602 now use 125 mW parts, R707 adds a second rail load and two 200 kΩ resistors per channel shift the right amplifier inputs while retaining the nominal balance law. The [updated checks](../../shared/circuits/Checks/results.txt) include hard left and the [TI transient](../../Doseur-CV/Core/Balance.txt) gives 0 V at pin 5. Confirm rotation, temperature, absolute level and recovery on the prototype.
 
+**Send P2 follow-up, 23 December 2026.** [Send P2](../../Doseur-Send/README.md) addresses Codex-05. R401, R501 and R601 now clear the mounting tabs by 0.501 mm. All 36 tabs pass the 0.50 mm clearance check on the Face and the mirrored panel. The [updated field model](../../Doseur-Send/Core/Coupling.csv) puts the three right UP lines at 1.16, 1.25 and 1.13 fF into their respective left summing nodes. Confirm stereo separation and inspect the solder joints on the prototype.
+
+**Mixer P5 follow-up, 23 December 2026.** [The revised Engine](../../Doseur/README.md#supply-copper-near-the-vcas) addresses Codex-06. The In2 ±12 V fills now clear all three SSI2164s and all twelve input nets. The largest modeled rail coupling on the five affected nets changes from 2.584 to 2.582 fF. See the [new results](out/doseur-vca.csv) and [track-only rail check](out/doseur-power.txt).
+
 ## Original review at `3319434`
 
 All six boards and the three assembly panels were fully routed. **Hold the CV P1 order until the input rating is settled.** The mixer and Send can proceed to controlled prototype tests with the limits below. No open nets or connector swaps turned up. This is a CAD review with numerical screens. There are no physical test results or supplier sign-offs.
@@ -45,28 +49,28 @@ The 12 ROW IN followers on U101, U201 and U301 see a 100 Ω transmitter, 2.2 kΩ
 
 ### Codex-05 · Medium · Send pot tabs close to summing resistors
 
-The mounting slots of RV204, RV205 and RV206 are about **0.224 mm** from pad 2 of R401, R501 and R601 respectively. These 0402 pads connect to the inverting summing inputs. The gap is between exposed copper lands. The via-hole criterion is a separate measurement. Use a fine tip, avoid flooding the tabs and inspect all three for bridges under magnification before power. Move these parts apart on the next placement pass if repeatable hand assembly proves difficult.
+On Send P1 the mounting slots of RV204, RV205 and RV206 were about **0.224 mm** from pad 2 of R401, R501 and R601 respectively. These 0402 pads connect to the inverting summing inputs. The gap is between exposed copper lands. The via-hole criterion is a separate measurement. Use a fine tip, avoid flooding the tabs and inspect all three for bridges under magnification before power. Move these parts apart on the next placement pass if repeatable hand assembly proves difficult.
 
 ### Codex-06 · Layout exception · Mixer supply pours below VCA tracks
 
-The [P5 Engine](../../Doseur/Engine/Engine.kicad_pcb) has In2 supply copper under U701 A–D and U704 D input traces, contrary to checklist section 4. In1 contains ground between the rails and all twelve F.Cu input centre lines at 20 µm sampling. The [fresh field solutions](out/doseur-vca.csv) give at most 2.584 fF from either ±12 V rail on those five inputs. The largest rail value across all twelve is 5.040 fF from +12A to U706D, outside that group. POST3R to U706A measures 2.402 fF, consistent with the earlier result.
+The P5 Engine at `3319434` had In2 supply copper under U701 A–D and U704 D input traces, contrary to checklist section 4. In1 contains ground between the rails and all twelve F.Cu input centre lines at 20 µm sampling. The original field solutions gave at most 2.584 fF from either ±12 V rail on those five inputs. The largest rail value across all twelve is 5.040 fF from +12A to U706D, outside that group. POST3R to U706A measures 2.402 fF, consistent with the earlier result.
 
-The model uses a 50 µm mesh, 2 mm margin and εr = 4.4. Blanks mean below the 0.02 fF reporting threshold. It excludes the assembled stack, cables, magnetic effects and common return impedance. Keep the existing ground shield for the prototype. Measure rail feedthrough and channel bleed before accepting the exception or changing the pours. Mixer Face also has 3.13 ground vias/cm² against the approximate 5–6 target. Check return noise under meter and headphone load.
+The model uses a 50 µm mesh, 2 mm margin and εr = 4.4. Blanks mean below the 0.02 fF reporting threshold. It excludes the assembled stack, cables, magnetic effects and common return impedance. The new layout retains the ground shield. Measure rail feedthrough and channel bleed on the prototype. Mixer Face also has 3.13 ground vias/cm² against the approximate 5–6 target. Check return noise under meter and headphone load.
 
 ## Evidence and limits after the CV P2 update
 
-[Per-board results](out/doseur.txt) include board hashes, IC pin-to-capacitor pairs, ground returns and closest hand-solder lands. The [circuit runs](../../shared/circuits/Checks/results.txt) cover 5,040 CV outputs over three temperatures and four linked patterns of 1,300 gains. The shared simulations use the expander source circuits. The mechanical, release, connector and part checks use the routed Send P1 and CV P2 projects. The original P1 results and scripts are preserved at `3bae70d`.
+[Per-board results](out/doseur.txt) include board hashes, IC pin-to-capacitor pairs, ground returns and closest hand-solder lands. The [circuit runs](../../shared/circuits/Checks/results.txt) cover 5,040 CV outputs over three temperatures and four linked patterns of 1,300 gains. The shared simulations use the expander source circuits. The mechanical, release, connector and part checks use the routed Send P2 and CV P2 projects. The original P1 results and scripts are preserved at `3bae70d`.
 
 | Module | Stack contacts | Rear test pads | Minimum via hole to SMD | Machine parts | Face / Engine visible references including probes |
 |---|---:|---:|---:|---:|---:|
 | Doseur P5 | 72 | 20 | 0.2750 mm | 520 | 65 / 60 |
-| Doseur Send P1 | 72 | 12 | 0.2849 mm | 238 | 41 / 36 |
+| Doseur Send P2 | 72 | 12 | 0.2266 mm | 238 | 41 / 36 |
 | Doseur CV P2 | 48 | 18 | 0.2870 mm | 211 | 26 / 44 |
 
 - KiCad 10.0.5 passed ERC and zone-refilled DRC with schematic parity for all three products. All nine boards have matching validation hashes and custom via rules. Independent via checks use outward 1 µm polygons, zero tolerance and downward rounding. All 62 bypass pairs have a ground via within 0.865 mm of the capacitor ground pad centre.
 - Stack coordinates, nets, keyed cable pin sequences, ground returns, electrolytics and polarity paths agree. The fitted [P-channel](https://www.vishay.com/docs/68768/si2307cds.pdf) and [N-channel](https://www.vishay.com/docs/73234/si2306bds.pdf) devices use grounded gates and feed the protected rails through beads. CV leaves both negative power pins open. The [470 Ω main and Send output parts](https://www.lcsc.com/product-detail/C137212.html) are rated 500 mW against the 336 mW short-circuit screen.
 - The six finished boards measure 110 mm high. Modeled Fab shapes and pad boxes stay inside the cut lines. All 50 rear test pads have bottom mask openings, no paste and at least 1.5 mm to exposed pad copper. Check actual lead lengths, cable bends, probe access and front-panel fit on a dry stack. Use the assembly drawings because many part references are omitted and reading directions vary. P5 still lacks a combined production book with all routing layers.
-- The original review reproduced all three order sets and both expander field tables. After the CV revision, fresh exports from the published CV P2 and Send P1 boards reproduced both BOMs, both CPLs and all 24 fabrication files after normalizing timestamps. All 30 CV field solutions were updated. The mixer review covered its twelve VCA inputs. Confirm live stock, assembly preview, actual thermal margins and audio performance before relying on these results.
+- Fresh exports of Doseur P5, Send P2 and CV P2 reproduce all three BOMs, placement lists and fabrication archives after normalizing KiCad timestamps. The revised mixer and Send field tables cover 56 and 30 nodes respectively. Confirm live stock, assembly preview, actual thermal margins and audio performance before relying on these results.
 
 ## Reproduce
 
@@ -94,6 +98,8 @@ git archive HEAD mixers hardware NLC/scripts/via_rules.py | tar -xf - -C "$work"
 cd mixers
 "$KICAD_PYTHON" docs/reviews/scripts/doseur.py "$work/mixers" > "$work/boards.txt"
 diff -u docs/reviews/out/doseur.txt "$work/boards.txt"
+"$KICAD_PYTHON" docs/reviews/scripts/doseur_power.py > "$work/power.txt"
+diff -u docs/reviews/out/doseur-power.txt "$work/power.txt"
 for m in Doseur-CV Doseur-Send
 do
   cmp "$m/Core/Coupling.csv" "$work/mixers/$m/Core/Coupling.csv"
