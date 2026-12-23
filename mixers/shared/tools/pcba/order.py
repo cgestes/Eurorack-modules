@@ -31,7 +31,7 @@ def write(file, headers, rows):
         writer.writerows(rows)
 
 
-def supplier_positions(parts):
+def supplier_positions(parts, catalog=PARTS):
     """Fit the numbered JLC lands in a right-handed view of the populated side."""
     # Original templates from 75894f0. New supplier package UUIDs identify
     # the JLCPCB viewer footprints, with centres in mm and Y pointing up.
@@ -39,7 +39,7 @@ def supplier_positions(parts):
     rows, changes, errors = [], [], {}
     for r in parts:
         ref = r["ref"]
-        sku = PARTS[r["value"]]["JLCPCB Part #"]
+        sku = catalog[r["value"]]["JLCPCB Part #"]
         sign = -1 if r["side"] == "Bottom" else 1
         pads = {n: (sign * (M + x), H - y) for n, x, y, *_ in r["pads"] if n}
         assert len(pads) == r["joints"], ref
@@ -82,7 +82,7 @@ def hand_note(r):
     return ""
 
 
-def placement(folder, parts):
+def placement(folder, parts, catalog=PARTS):
     folder.mkdir(exist_ok=True, parents=True)
     by_sku = defaultdict(list)
     for r in parts:
@@ -94,15 +94,15 @@ def placement(folder, parts):
             [
                 value,
                 ",".join(refs),
-                PARTS[value]["Footprint"],
-                PARTS[value]["JLCPCB Part #"],
+                catalog[value]["Footprint"],
+                catalog[value]["JLCPCB Part #"],
             ]
             for value, refs in sorted(by_sku.items())
         ],
     )
     audit = {}
     if REV == "P4":
-        positions, audit = supplier_positions(parts)
+        positions, audit = supplier_positions(parts, catalog)
     else:
         positions = [
             [r["ref"], f"{r['x']:.5f}", f"{r['y']:.5f}", r["side"], f"{r['rot']:.0f}"]

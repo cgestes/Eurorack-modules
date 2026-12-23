@@ -8,7 +8,7 @@
 
 ## Final P5 changes
 
-The circuit checks use the production schematic directly. Both raw power feeds have parallel vias. TP2 moved onto the existing −12A track and now clears TP21 by 3.20 mm edge to edge. OK_L clears the J602 locating hole by 0.320 mm. All test pads have courtyards and missing courtyards fail DRC. The panel tooling matches the updated expander panels. All 520 machine placements and the order BOM are unchanged from 61a5e44.
+The circuit checks use the production schematic directly. Both raw power feeds have parallel vias. TP2 moved onto the existing −12A track and now clears TP21 by 3.20 mm edge to edge. OK_L clears the J602 locating hole by 0.320 mm. All test pads have courtyards and missing courtyards fail DRC. The panel tooling matches the updated expander panels. All 520 machine placements are unchanged from 61a5e44. The order now specifies Basic 1% resistors at 34 switch, filter and meter positions.
 
 On P5 the CV and row ribbons can cover the centre pads. Probe with the signal ribbons unplugged when necessary. The power cable can remain fitted.
 
@@ -17,7 +17,7 @@ On P5 the CV and row ribbons can cover the centre pads. Probe with the signal ri
 Use a customer-supplied panel with two different designs and one top-side [JLCPCB Economic assembly](https://jlcpcb.com/capabilities/pcb-assembly-capabilities). Choose 115.46 × 110 mm, four layers, 1.6 mm FR-4, standard stackup and green solder mask. The two 49.73 × 110 mm boards share 5 mm outside rails, three 2 mm routed gaps, nine bridges, 60 mouse bites, three 2 mm tooling holes and three 1 mm top fiducials 3.85 mm from the edges. Do not nest or mirror this panel again.
 
 * **Left half** is the Face viewed from its rear, with 147 machine parts. **Right half** is the Engine front, with 373 machine parts. Both sets share the same top stencil. The [render](Preview.png) shows fitted hardware too. Only the 520 placements in the CPL go to the factory.
-* Check the supplier preview for 520 top placements and no bottom placements. Look at pin 1 on U710, Q703 and Q704 and verify U712 input on +12A, output on +5C and tab on ground. The [catalog](Catalog.csv) lists the actual MPN for each order code. BOM comments retain schematic lookup names. The seven changes from cd4e2b3 remain in force, including C727384 on Q704, C110543 on U710 and C58069 on U712. Keep C141561 on Q703. Confirm stock and any minimum purchases when quoting.
+* Check the supplier preview for 520 top placements and no bottom placements. Look at pin 1 on U710, Q703 and Q704 and verify U712 input on +12A, output on +5C and tab on ground. The [catalog](Catalog.csv) lists the actual MPN for each order code. BOM comments distinguish 1% and 0.1% resistors of the same value. Check that the supplier keeps these six lines separate. The seven changes from cd4e2b3 remain in force, including C727384 on Q704, C110543 on U710 and C58069 on U712. Keep C141561 on Q703. Confirm stock and any minimum purchases when quoting.
 * Support the boards and cut the bridges before fitting headers. Trim the stubs flush, especially by the IDC sockets and pot hardware. Avoid flex near ceramics. The nearest machine-part envelopes are 8.00 mm from a Face bridge and 2.51 mm from an Engine bridge.
 * Use the [hand list](Hand-fit.csv) and [Engine](Engine/Engine-assembly.svg) and [Face](Face/Face-assembly.svg) assembly maps. Solder U701, U704 and U706 first under magnification. Each SSI2164 has at least 1.03 mm to the nearest reflow pad. Inspect the 16 hand-fitted 0402 LEDs before installing the front hardware. Channel cathodes point left. The four output cathodes point up, green to the left of red in each window.
 * Fit ordinary straight single-row 1×36, 2.54 mm through-hole connectors. Use **8.5 mm female sockets** at J709/J710 on the Face rear and **2.5 mm male headers** at J711/J712 on the Engine front. Match square posts and receptacles and check insertion length on the actual pair. Fully seated housings give an **11.0 mm nominal PCB gap**. Both rows support the stack without spacers. C712/C715 stand 5.4 mm tall, leaving 5.6 mm nominal opposite. Keep protruding control leads short, aim for 1.5 mm or less, and check clearance over U712, capacitors and rear cable headers.
@@ -30,7 +30,19 @@ Stand the mixer upright outside the case and look at the **Engine rear** with J7
 * Connect the ground clip to TP4 with power off. TP1–TP3 read +12A, −12A and +5C. TP5 and TP6 read RAW_P and RAW_N on the connector side of Q703 and Q704. The two 0.15 mm raw sense branches carry probe current only.
 * TP7 and TP8 are the left and right buses. TP11–TP22 are VC1L, VC1R through VC6L, VC6R in channel order. Each pad has its number and signal printed horizontally. All 20 lands are 1.50 mm in diameter, including TP6. The closest exposed copper is at least 1.55 mm away, from TP22 to J712, using conservative pad rectangles.
 * Use a stereo breakout at **J703** on the front panel. TP9 is PH_L at the tip, TP10 is PH_R at the ring and the sleeve is ground. Both nets end on Face. Removing the two stubs leaves the headphone paths and all 72 stack contacts intact.
-* The rear pads have copper and a mask opening only. No paste, parts, placement or front duplicates. The exported bottom mask was checked against every pad and tooling opening. The BOM and CPL match 5469cda byte for byte. All 1,296 stencil apertures match. Compared with 5469cda, the factory panel removes 20 mask openings on top and two on the bottom and adds 20 on the Engine bottom.
+* The rear pads have copper and a mask opening only. No paste, parts, placement or front duplicates. The exported bottom mask was checked against every pad and tooling opening. The CPL matches 5469cda byte for byte. All 1,296 stencil apertures match. Compared with 5469cda, the factory panel removes 20 mask openings on top and two on the bottom and adds 20 on the Engine bottom.
+
+## Resistor tolerances
+
+The [factory generator](../shared/tools/p5/factory.py) checks each order against P4 R3. It allows only the following [Basic parts](../shared/tools/p5/basic.csv) on P5. In the table, x is the channel number from 1 to 6.
+
+| 0402 value | Basic 1% | References per mixer | Purpose | Retained 0.1% |
+|---|---|---|---|---|
+| 10 kΩ | 12 × [C25744](https://jlcpcb.com/partdetail/C25744) | Rx20, Rx23 | Switch pull-ups and knob filters | 53 × C190095 |
+| 20 kΩ | 14 × [C25765](https://jlcpcb.com/partdetail/C25765) | Rx13, Rx14, R731, R739 | Meter detector feeds and attack resistors | 27 × C705630 |
+| 100 kΩ | 8 × [C25741](https://jlcpcb.com/partdetail/C25741) | Rx16, R733, R741 | Meter dividers | 40 × C852472 |
+
+All 34 are machine-placed. The [56 hand-fitted parts](Hand-fit.csv) per mixer stay the same. The audio sums, VCA stages, knob taper and overload threshold keep their precision parts. Check switch timing and meter response on the prototype. The estimated parts saving is about $3 per five mixers at the December 2026 prices. The three precision reels still incur their loading fees.
 
 ## Cost for five mixers in USD
 
@@ -39,7 +51,7 @@ Stand the mixer upright outside the case and look at the **Engine rear** with J7
 | P4 R3, separate 2- and 4-layer carriers | 2 | 23 | $100.37 | $25–40 | $125.37–140.37 |
 | P5, one four-layer panel | 1 | 18 | $83.49 | $35–60 | $118.49–143.49 |
 
-The [rate table](https://jlcpcb.com/help/article/pcb-assembly-price) gives $8.18 setup, $8.18 for a second design on one panel, $1.53 per stencil, $3.07 per Extended load and $0.0016 per SMT joint. Both options have 6,465 joints. The [Preferred waiver](https://jlcpcb.com/help/article/pcb-assembly-faqs) and the shared common-parts BOM explain why these figures differ from Fable's $134.14 and $111.12 comparison using 34 and 27 loads. P5 has 17 Basic, 5 Preferred and 18 Extended order codes.
+The [rate table](https://jlcpcb.com/help/article/pcb-assembly-price) gives $8.18 setup, $8.18 for a second design on one panel, $1.53 per stencil, $3.07 per Extended load and $0.0016 per SMT joint. Both options have 6,465 joints. The [Preferred waiver](https://jlcpcb.com/help/article/pcb-assembly-faqs) and the shared common-parts BOM explain why these figures differ from Fable's $134.14 and $111.12 comparison using 34 and 27 loads. P5 has 20 Basic, 5 Preferred and 18 Extended order codes.
 
 **P5 saves $16.88 in assembly fees.** It also replaces four Samtec parts per mixer with plain strips. The [cost sheet](Cost.csv) carries forward the independent review's bare-board ranges. Get a quote before ordering. If the panel costs over $16.88 more in bare PCBs, the assembly saving alone no longer covers the difference. Components, excess quantities, hand work, shipping and taxes are excluded.
 
@@ -60,7 +72,7 @@ P5 starts at P4 R3, eb451d7. The [production schematic](Schematic/B-MIX.kicad_pr
 
 KiCad 10.0.5 passed ERC and zone-refilled DRC with schematic parity. For each half the check marks the other half off-board in a temporary schematic. For the panel it generates a connectivity-only schematic from the exported design, independently splits the nets by the P4 R3 board allocation minus TP9 and TP10 and re-exports all 1,696 pin assignments before DRC. This models the electrical separation before the headers mate. A separate transform check compares traces, vias, pad centres, drills, sides and zone outlines with the two standalone boards. Face In1 becomes panel In2 when flipped. Only the rail tooling is board-only.
 
-The earlier probe change at 61a5e44 removes 10.394 mm from Face and adds 21.552 mm to Engine, for a net increase of 11.158 mm on the panel. The three new signal vias serve VC1L, VC3L and VC4L. All 576 fitted parts keep the same footprints, sides, positions, rotations and pad nets as 5469cda. Measured via-hole to SMD land minima are 0.2849 mm on Face and 0.2750 mm on Engine. Every one of the 382 signal vias is within 2.93 mm of a ground via or pin. The order checks cover 1,293 numbered machine pads, 1,296 stencil apertures, all slot centres and sizes, the 20 probe openings and the supplier pad rotations. All 520 codes and rotations agree with the transformed R3 order. Only R110, R310, R510 and R750 moved in the machine file.
+The earlier probe change at 61a5e44 removes 10.394 mm from Face and adds 21.552 mm to Engine, for a net increase of 11.158 mm on the panel. The three new signal vias serve VC1L, VC3L and VC4L. All 576 fitted parts keep the same footprints, sides, positions, rotations and pad nets as 5469cda. Measured via-hole to SMD land minima are 0.2849 mm on Face and 0.2750 mm on Engine. Every one of the 382 signal vias is within 2.93 mm of a ground via or pin. The order checks cover 1,293 numbered machine pads, 1,296 stencil apertures, all slot centres and sizes, the 20 probe openings and the supplier pad rotations. All 520 rotations and 486 part codes agree with the transformed R3 order. The other 34 use the Basic resistors listed above. Only R110, R310, R510 and R750 moved in the machine file.
 
 ### Supply copper near the VCAs
 

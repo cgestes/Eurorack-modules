@@ -39,6 +39,32 @@ def read(file):
     return list(csv.DictReader(file.read_text().splitlines()))
 
 
+# Only these P5 positions may use 1% parts. The schematic's nominal values
+# also occur in precision networks and on the two expanders.
+BASIC_REFS = {
+    "10k": {f"R{i}{n}" for i in range(1, 7) for n in (20, 23)},  # switch and level filter
+    "20k": {f"R{i}{n}" for i in range(1, 7) for n in (13, 14)} | {"R731", "R739"},  # meters
+    "100k": {f"R{i}16" for i in range(1, 7)} | {"R733", "R741"},  # meter dividers
+}
+
+
+def order_parts(auto):
+    """Keep schematic values intact and qualify both tolerances in the order."""
+    catalog = {row["Value"]: row for row in read(HERE / "basic.csv")}
+    assert set(catalog) == {v + " 1%" for v in BASIC_REFS}
+    for value, row in PARTS.items():
+        label = value + " 0.1%" if value in BASIC_REFS else value
+        catalog[label] = {**row, "Value": label}
+    selected = []
+    for r in auto:
+        value = r["value"]
+        if value in BASIC_REFS:
+            value += " 1%" if r["ref"] in BASIC_REFS[value] else " 0.1%"
+        assert catalog[value]["Footprint"] == r["foot"]
+        selected.append(dict(r, value=value))
+    return selected, catalog
+
+
 def audit(file, board, w):
     name = file.stem
     assert board.GetCopperLayerCount() == 4
@@ -405,7 +431,9 @@ def top(w, boards, parts):
                 joints=len(pins),
             )
         )
-    stats = placement(ORDER, auto)
+    selected, catalog = order_parts(auto)
+    stats = placement(ORDER, selected, catalog)
+    cost(stats, auto, selected, catalog)
     original = {}
     for name in NAMES:
         for site in read(P4 / "Orders" / name / "Economic/CPL.csv"):
@@ -477,12 +505,15 @@ def hands(parts):
     return read(dest)
 
 
-def cost(stats, auto):
+def cost(stats, auto, selected, catalog):
     result = []
-    assert stats["joints"] == 1293 and stats["unique_parts"] == 40
-    for name, count, low, high in [("P4 R3", 2, 25, 40), ("P5", 1, 35, 60)]:
-        loads = {(r["board"] if count == 2 else "", r["value"]) for r in auto}
-        charged = sum(has_economic_loading_fee(PARTS[value]["Tier"]) for _, value in loads)
+    assert stats["joints"] == 1293 and stats["unique_parts"] == 43
+    for name, count, low, high, parts, source in [
+        ("P4 R3", 2, 25, 40, auto, PARTS),
+        ("P5", 1, 35, 60, selected, catalog),
+    ]:
+        loads = {(r["board"] if count == 2 else "", r["value"]) for r in parts}
+        charged = sum(has_economic_loading_fee(source[value]["Tier"]) for _, value in loads)
         fees = round(8.18 * 2 + 1.53 * count + charged * 3.07 + stats["joints"] * 5 * 0.0016, 2)
         result.append(
             [name, 5, count, charged, fees, low, high, round(fees + low, 2), round(fees + high, 2)]
@@ -502,8 +533,8 @@ def cost(stats, auto):
         ],
         result,
     )
-    values = sorted({r["value"] for r in auto})
-    write(OUT / "Catalog.csv", list(PARTS[values[0]]), [list(PARTS[v].values()) for v in values])
+    values = sorted({r["value"] for r in selected})
+    write(OUT / "Catalog.csv", list(catalog[values[0]]), [list(catalog[v].values()) for v in values])
 
 
 def check_order(auto):
@@ -514,8 +545,16 @@ def check_order(auto):
         for row in read(P4 / "Orders" / name / "Economic/BOM.csv")
         for ref in row["Designator"].split(",")
     }
-    assert old == {ref: row["JLCPCB Part #"] for row in bom for ref in row["Designator"].split(",")}
-    assert old.keys() == {r["ref"] for r in auto}
+    actual = {ref: row["JLCPCB Part #"] for row in bom for ref in row["Designator"].split(",")}
+    assert old.keys() == actual.keys() == {r["ref"] for r in auto}
+    changes = {ref: (old[ref], code) for ref, code in actual.items() if old[ref] != code}
+    allowed = {
+        "10k": ("C190095", "C25744"),
+        "20k": ("C705630", "C25765"),
+        "100k": ("C852472", "C25741"),
+    }
+    assert len(changes) == 34
+    assert changes == {ref: allowed[v] for v, refs in BASIC_REFS.items() for ref in refs}
 
 
 def main():
@@ -531,7 +570,6 @@ def main():
         manual = hands(parts)
         auto, stats = top(w, boards, parts)
         check_order(auto)
-        cost(stats, auto)
         from plots import plot
 
         plot(w, auto, manual, stats)
