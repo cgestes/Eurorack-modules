@@ -72,6 +72,8 @@ def balance(t, model, normal):
             'meas tran lower min v(left) from=100u to=1490u',
             'meas tran upper max v(left) from=100u to=1490u',
             'meas tran grpin find v(pin5) at=800u',
+            'meas tran grlo min v(pin5) from=90u to=2m',
+            'meas tran grhi max v(pin5) from=90u to=2m',
             'meas tran current find i(Vsense) at=800u',
             'meas tran off find v(right) at=800u',
             'meas tran reopened find v(right) at=1990u']
@@ -97,6 +99,8 @@ if __name__ == '__main__':
               f"CV L baseline {1000*r['initial']:.2f} mV, max deviation {1e3*movement:.4f} mV. "
               f"GR input {r['grpin']:.3f} V, clamp current magnitude {1e6*abs(r['current']):.1f} uA. "
               f"CV R {r['off']:.3f} V, then {r['reopened']:.3f} V with BAL +5 V.")
-        if movement > .005 or r['off'] < 4.5 or abs(r['initial'] - r['reopened']) > .005:
+        if r['grlo'] < -.1 or r['grhi'] > v.VCC + .1 or abs(r['current']) > 1e-6:
+            raise RuntimeError(f"GR input outside limits: {r}")
+        if abs(r['grpin']) > .01 or movement > .005 or r['off'] < 4.5 or abs(r['initial'] - r['reopened']) > .005:
             raise RuntimeError("Unexpected command movement or missing recovery")
-    print("Model passes the 5 mV movement test. GR is outside its linear range. Verify the physical quad.")
+    print("Model passes the 5 mV movement test. GR input stays within range at hard left. Verify the physical quad.")

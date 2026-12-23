@@ -118,7 +118,7 @@ class Module:
   eq(self.link(neg,c),out)
 
  def power(self):
-  assert 'GND' in self.links('+5C',v.R_PRELOAD)
+  eq(self.links('+5C',v.R_PRELOAD).count('GND'),2 if self.m=='B-CV' else 1)
   rails=[('SI2307CDS','RAW_P','+12A',1)]+([] if self.m=='B-CV' else [('SI2304DDS','RAW_N','-12A',2)])
   for q,raw,rail,pin in rails:
    fet=self.part(q)
@@ -251,6 +251,13 @@ class Module:
    eq(self.val[self.panel['bal'+i]],v.POT_BAL)
    eq((self.jack('bal'+i,3),self.jack('bal'+i,1)),('+5C','GND'))
    eq(self.jack('bcv'+i,'TN'),'GND');eq(self.link(self.jack('vca'+i,'TN'),v.R_NORM),'+5C')
+   # Match the actual divider and feedback connections to the corner calculation.
+   u=self.pin[f'U{i}01']
+   k,bal=self.jack('bal'+i,2),self.jack('bcv'+i,'T')
+   for pin,legs in [('2',[(v.R_K,k),(v.R_BAL,bal),(v.R_PANF,u['1'])]),
+                    ('5',[(v.R_K,k),(v.R_BAL,bal),(v.R_PANF,'+5C')]),
+                    ('6',[(v.R_K,'GND'),(v.R_PANF,u['7']),(v.R_PANF,'+5C')])]:
+    eq(sorted((a,x) for a,x,ref,_ in self.adj[u[pin]] if ref.startswith('R')),sorted(legs))
    vc=self.link(self.jack('vca'+i,'T'),v.R_CLAMP)
    eq(sorted(d for d in self.diodes if vc in d),sorted([('GND',vc),(vc,'+5C')]))
   return law(self)
@@ -337,7 +344,7 @@ def law(t):
   for p,row in r.items():   # all six channels agree
    assert max(row[0:12:2])-min(row[0:12:2])<.01 and max(row[1:12:2])-min(row[1:12:2])<.01,(temp,p,row)
    k,b,x=p
-   if 2*v.VCC*k+b>=0:assert -.1<row[12] and row[13]<v.VCC+.1,(temp,p,row[12:],'op-amp input outside its supply')
+   assert -.1<row[12] and row[13]<v.VCC+.1,(temp,p,row[12:],'op-amp input outside its supply')
    if x is not None and x<=0:assert max(row[:12])<-90,(temp,p,row)
   db=lambda k,b=0,x=None:r[k,b,x][:2]
   assert min(db(.5))>-.05 and min(db(.5,0,5))>-.05,(temp,db(.5))
@@ -356,7 +363,7 @@ def law(t):
  r=res[27];f=lambda *p:'/'.join(f'{x+0:.1f}' for x in r[p][:2])
  return (f'Doseur CV law from the netlist, {3*12*len(points)} outputs at 10, 27 and 50 C. L/R in dB: rest {f(.5,0,None)}; VCA 4 V {f(.5,0,4.)}, 2.5 V {f(.5,0,2.5)}, '
   f'1 V {f(.5,0,1.)}, 0.5 V {f(.5,0,.5)}, 0 V {f(.5,0,0.)}; balance 60% {f(.6,0,None)}, 75% {f(.75,0,None)}, 90% {f(.9,0,None)}, 100% {f(1.,0,None)}; 100% with VCA 12 V {f(1,0,12)}\n'
-  f'Doseur CV op-amp inputs: at least {min(q[12] for r in res.values() for p,q in r.items() if p[1]>=0)+0:.2f} V with VCA from -12 to +12 V. {r[0,-5,None][12]:.2f} V at GR with the knob fully left and BAL at -5 V, see the breadboard list.')
+  f'Doseur CV op-amp inputs: {min(q[12] for r in res.values() for q in r.values()):.3f} to {max(q[13] for r in res.values() for q in r.values()):.3f} V across all test points, including hard left with BAL at -5 V.')
 
 def export(m,tmp):
  """ERC and netlist from a temporary copy of one project."""

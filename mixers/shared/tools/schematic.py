@@ -14,7 +14,7 @@ from projects import footprints
 import collections
 import json
 import uuid
-from values import REV, MIX_REV, DISPLAY
+from values import REVISIONS, DISPLAY
 
 K='A2'
 def uid(k):return str(uuid.uuid5(uuid.NAMESPACE_URL,'modul.arcore/A2/r02/'+k))
@@ -268,7 +268,7 @@ class Page:
   for a,c in deg.items():
    if c>=3:out.append(f'(junction(at {pt(*a)})(diameter 0)(color 0 0 0 0)(uuid "{self.id()}"))')
   title='Sheet index' if self.page==1 else '${SHEETNAME}'
-  rev=MIX_REV if self.b.name=='B-MIX' else REV
+  rev=REVISIONS[self.b.name]
   s=f'(kicad_sch(version 20250114)(generator "eeschema")(generator_version "9.0")(uuid "{self.u}")(paper "A3")(title_block(title "{DISPLAY[self.b.name]}   /   {title}")(rev "{rev}")(company "Doseur family"))\n(lib_symbols\n'
   s+='\n'.join(libitem(k,True) for k in self.lib)+')\n'+'\n'.join(out)
   if self.page==1:s+='\n(sheet_instances (path "/"(page "1")))'

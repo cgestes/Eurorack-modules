@@ -7,6 +7,9 @@ import re
 
 REV = 'A2.9'
 MIX_REV = 'A2.10'
+CV_REV = 'A2.11'
+REVISIONS = {'B-MIX': MIX_REV, 'B-SEND': REV, 'B-CV': CV_REV}
+EXPANDER_REV = {'B-SEND': 'P1', 'B-CV': 'P2'}
 
 # File names, project IDs, netlists and fabrication SKUs keep the stable keys.
 DISPLAY = {'B-MIX': 'Doseur', 'B-SEND': 'Doseur Send', 'B-CV': 'Doseur CV'}

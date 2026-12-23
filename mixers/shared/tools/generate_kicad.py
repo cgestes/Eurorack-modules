@@ -318,13 +318,19 @@ def control(b,i):
  # Holds VC between 0 and +5 V, so a hot envelope cannot cancel the balance and a bipolar LFO just closes the VCA.
  p.R(148,43,v.R_CLAMP);p.left(144,43,'VCA');p.wire((152,43),(172,43));p.label(172,43,'VC')
  p.wire((162,43),(162,46));p.obj('Clamp',162,50,v.D_CLAMP);p.left(156,50,G,2);p.right(168,50,F,2)
- note(p,190,35,'Law','GL = 10 - 2K - BAL and GR = 2K + BAL, both limited to 0 to +5 V. +5 V is full level.','Each command adds 2 dB per volt below +5 V on VCA and on GL or GR.','Below about 0.7 V the diode legs take over and close the VCA.','VCA 0 to +5 V (open +5 V). Avoid sustained -12 V. BAL -5 to +5 V (open centre).')
+ note(p,190,35,'Law','GL = 10 - 2K - BAL and GR = 2K + BAL, both limited to 0 to +5 V. +5 V is full level.','Each command adds 2 dB per volt below +5 V on VCA and on GL or GR.','Below about 0.7 V the diode legs take over and close the VCA.','VCA 0 to +5 V (open +5 V). BAL -5 to +5 V (open centre).')
  p.line(14,66,315,66)
  network(p,92,106,'02     Left gain (GL)','@VMID',[('K',v.R_K),('BAL',v.R_BAL)],v.R_PANF,'GL')
  network(p,212,106,'03     Right gain (GR)',[('K',v.R_K),('BAL',v.R_BAL)],[(G,v.R_K)],v.R_PANF,'GR')
  for x,s,n in [(92,'L','04'),(212,'R','05')]:
   g='G'+s
   network(p,x,168,f'{n}     Command {s}','@VKNEE',[('VC',v.R_SLOPE),(g,v.R_SLOPE),('VC',v.R_KNEEV,True),(g,v.R_KNEEG,True)],v.R_CMD,'D'+s,f'>CV_{s}=CV{i}{s}')
+ # Append the two bias legs so R103..R121 retain their functions on every channel.
+ # GR+ = (2K + BAL + VCC)/4. The feedback network gives GR = 4*GR+ - VCC.
+ for y,end in [(96,103),(123,116)]:
+  p.R(166,y,v.R_PANF);p.left(162,y,F);p.wire((170,y),(187,y),(187,end))
+ p.txt(190,56,'VCA series resistor rated at least 125 mW on P2.',.95)
+ p.txt(155,130,'Matched +5C legs keep both inputs in range. GR = 2K + BAL.',.95)
  p.txt(16,204,'Use 0.1% resistors in the gain stages and 1% or better for the 1M legs.',.95)
  tile_power(p,(286,106))
 
@@ -403,7 +409,10 @@ def supply(b, *, rear_probes=False):
  p.wire((220,52),(252,52));p.label(252,52,F);p.right(211,60,G)
  for a,val in [(183,v.C_REG),(195,v.C_BYP),(230,v.C_BYP),(243,v.C_REG)]:p.shunt(a,52,'C',val)
  p.R(274,59,v.R_PRELOAD,True);p.left(274,55,F);p.left(274,63,G)
- p.txt(261,71,'Minimum load')
+ if cv:
+  p.R(291,59,v.R_PRELOAD,True);p.left(291,55,F);p.left(291,63,G)
+  p.txt(261,71,'Two loads for six positive clamps')
+ else:p.txt(261,71,'Minimum load')
  if b.name=='B-MIX':
   p.heading(16,117,'Bench checks    /    '+('Probe on Engine rear' if rear_probes else 'Probe before stacking'))
   for j,net in enumerate((V,M,F,G,'RAW_P','RAW_N')):
@@ -412,7 +421,7 @@ def supply(b, *, rear_probes=False):
     p.obj('Probe',x,y,net.lstrip('@'),ref='TP6',fp='MixerLocal:TestPad_1.5mm')
     p.left(x-3,y,net)
    else:probe(p,j+1,x,y,net)
- note(p,163,85,'Layout','Check the -12 V electrolytic: + to ground, - to -12 V. Give the regulator copper.','Keep LED and headphone returns away from the summing and SSI2164 grounds.' if b.name=='B-MIX' else 'Keep the +5 V loops short.')
+ note(p,163,85,'Layout','Give the regulator copper. Check TP2 with all six VCA inputs driven.' if cv else 'Check the -12 V electrolytic: + to ground, - to -12 V. Give the regulator copper.','Keep LED and headphone returns away from the summing and SSI2164 grounds.' if b.name=='B-MIX' else 'Keep the +5 V loops short.')
  if cv:note(p,16,103,'Single supply','The -12 V pins are open on purpose.')
  assert all(c['used']==len(DB[c['kind']]['units'])-1 for c in b.packages),'every chip section must be used or parked'
  chips=[c for c in b.packages if c['tile'] is None]
@@ -426,7 +435,7 @@ def index(b,rows,notes):
  """Index sheet: rows of (y, column pitch, box width, pages)."""
  for y,pitch,w,pages in rows:
   for n,c in enumerate(pages):b.root.sheet(c,16+(18 if c.io else 0)+n*pitch,y,w)
- note(b.root,16,190,v.DISPLAY[b.name]+'    '+(v.MIX_REV if b.name=='B-MIX' else v.REV),*notes)
+ note(b.root,16,190,v.DISPLAY[b.name]+'    '+v.REVISIONS[b.name],*notes)
 
 def build(dest):
  dest.mkdir(parents=True,exist_ok=False)
