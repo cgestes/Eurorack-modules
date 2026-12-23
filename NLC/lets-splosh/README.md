@@ -21,7 +21,7 @@ All resistor quantities were reconciled against the source BOM; source-dependent
 
 ## Assembly and bring-up
 
-Use the [front](output/pdf/assembly-F.pdf) and [rear](output/pdf/assembly-B.pdf) assembly drawings for references and polarity; dense references are on fabrication layers. Rear drawings are mirrored to show the soldering side. The position CSV uses KiCad board coordinates and must be checked by an assembler before automated placement.
+Use the [front](output/pdf/assembly-F.pdf) and [rear](output/pdf/assembly-B.pdf) assembly drawings for references and polarity; every reference is also printed on the board. Rear drawings are mirrored to show the soldering side. The position CSV uses KiCad board coordinates and must be checked by an assembler before automated placement.
 
 Print the fit sheet at 100% and verify its scale. This board has jacks and LEDs only. Seat the Thonk PJ301M-12 jacks directly on the PCB (9 mm body height); no pot-height spacers or toggle hardware are used. Fit the panel nuts before soldering, and set LED height against the panel. Dry-fit rail screws and patch plugs.
 

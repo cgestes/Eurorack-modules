@@ -26,7 +26,7 @@ These boards were first laid out before the shared [design checklist](../DESIGN-
 | 0402 passives | 0805 passives | The layouts predate the checklist. Changing the size would mean placing and routing all ten boards again. |
 | One panel and one order for all the boards of a module | The electronics board and front panel are separate orders | The electronics board is assembled by JLCPCB. The front panel is a bare board with a different finish: black mask and ENIG gold. |
 | Basic or Preferred parts | 30 of the 71 factory-fitted part choices are Basic, one is Preferred and 40 are other Extended parts | The common resistors, capacitors and diodes were moved to Basic. The rest are mostly ICs, transistors and less common values. |
-| Every part reference printed | Beat Freqs, Bindubba and Divide & Conquer print none. The other seven print only some, mainly ICs and diodes. | The layouts predate the checklist. Use each module's `output/pdf/assembly-B.pdf` to find rear parts. |
+| References in one reading direction, each beside its part | All 1,392 references are printed. 98 of them are turned 90°, and 81 sit further away with a short line to their part. | These parts are too close together for an upright label beside each one. |
 
 This covers the checklist's defaults and printed references only. Work through the rest of it before ordering.
 
@@ -35,6 +35,7 @@ This covers the checklist's defaults and printed references only. Work through t
 Run commands from this `NLC/` directory using the interpreters and sequence in [BUILD.md](BUILD.md).
 
 - Run `scripts/check_mechanical_envelope.py` with KiCad Python after the final board save. It measures the native outline, pad and body envelope and records evidence tied to the board hash.
+- Run `scripts/print_references.py check <slug>` with KiCad Python after the final board save. It confirms that every reference is printed at JLCPCB's 1.0 mm minimum height, is clear of pads and parts, and is either nearest its own part or joined to it by a line.
 - Run `scripts/check_collection.py` to verify the collection's native reports, measured-board hashes and fabrication ZIP contents.
 - Keep each module's `.kicad_dru`, final layout measurements and export evidence together. The shared via guard and exporters enforce the method and clearance requirements described in the repository's PCB design guidelines.
 

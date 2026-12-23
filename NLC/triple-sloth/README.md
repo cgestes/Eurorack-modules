@@ -22,7 +22,7 @@ All resistor quantities were reconciled against the source BOM; source-dependent
 
 ## Assembly and bring-up
 
-Use the [front](output/pdf/assembly-F.pdf) and [rear](output/pdf/assembly-B.pdf) assembly drawings for references and polarity; dense references are on fabrication layers. Rear drawings are mirrored to show the soldering side. The position CSV uses KiCad board coordinates and must be checked by an assembler before automated placement.
+Use the [front](output/pdf/assembly-F.pdf) and [rear](output/pdf/assembly-B.pdf) assembly drawings for references and polarity; every reference is also printed on the board. Rear drawings are mirrored to show the soldering side. The position CSV uses KiCad board coordinates and must be checked by an assembler before automated placement.
 
 Print the fit sheet at 100% and measure its scale. Dry-fit the exact purchased controls, LEDs, nuts, knobs, washers and rail screws. Pots use the Alpha RD901F vertical family; jacks use the exact Thonk PJ301M-12 geometry. The nominal pot seat is 10 mm above the PCB and the jack seat is 9 mm: start with **1 mm jack spacers**, and verify pin protrusion and seating. Remove a pot locator lug if present. Mount controls loosely to the panel, align the PCB, then solder without forcing the board to bend.
 
