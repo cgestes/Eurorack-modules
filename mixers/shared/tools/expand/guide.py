@@ -172,7 +172,7 @@ def overview():
             "Use the panel to align the hardware before soldering.",
         ]
         tests = [
-            "Check the two bias voltages and all 12 CV outputs.",
+            "Check both biases and all 12 outputs. Keep VCA at 0 to +5 V.",
             "Sweep BAL to -5 V at full left with VCA open, then at 2.5 V.",
             "Check recovery and a left-command shift of at most 5 mV.",
         ]

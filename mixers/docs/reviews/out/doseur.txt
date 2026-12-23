@@ -1,0 +1,106 @@
+Doseur 520 top placements
+Face c6581d0cf8596ec2d7c9e7c360d63fe7a15f806b94a3a10c7d6852771a136e0d via hole to SMD >= 0.2849 mm
+  49.73 x 110 mm, Fab/pad edge 0.400 mm, 3.13 GND vias/cm2, 65/193 references incl. TP
+  PTH to 0402 (mm, ref, ref, pad) [(0.57, 'J710', 'D102', '2')]
+    U702.4 +5C C724 2.146 mm to pin, 0.720 mm to ground via
+    U703.14 +5C C725 1.910 mm to pin, 0.862 mm to ground via
+    U705.14 +5C C728 1.912 mm to pin, 0.862 mm to ground via
+    U707.4 +5C C731 2.146 mm to pin, 0.800 mm to ground via
+    U709.8 +12A C734 1.795 mm to pin, 0.865 mm to ground via
+    U709.4 -12A C735 1.795 mm to pin, 0.865 mm to ground via
+Engine b6784325c49c4b8bbd4ad197cf74753fd44f4a3e96e8954fceed419ea44f55b4 via hole to SMD >= 0.2750 mm
+  49.73 x 110 mm, Fab/pad edge 0.273 mm, 5.32 GND vias/cm2, 60/403 references incl. TP
+  PTH to 0402 (mm, ref, ref, pad) [(0.63416, 'J707', 'R773', '1')]
+  20 rear probes, exposed pad gap >= 1.569 mm
+    U101.4 +12A C119 1.893 mm to pin, 0.806 mm to ground via
+    U101.11 -12A C120 1.938 mm to pin, 0.751 mm to ground via
+    U102.4 +5C C121 1.980 mm to pin, 0.770 mm to ground via
+    U201.4 +12A C219 1.938 mm to pin, 0.751 mm to ground via
+    U201.11 -12A C220 1.904 mm to pin, 0.851 mm to ground via
+    U202.4 +5C C221 2.156 mm to pin, 0.816 mm to ground via
+    U301.4 +12A C319 1.893 mm to pin, 0.854 mm to ground via
+    U301.11 -12A C320 1.938 mm to pin, 0.823 mm to ground via
+    U302.4 +5C C321 1.980 mm to pin, 0.770 mm to ground via
+    U401.4 +12A C419 1.938 mm to pin, 0.787 mm to ground via
+    U401.11 -12A C420 1.904 mm to pin, 0.851 mm to ground via
+    U402.4 +5C C421 2.156 mm to pin, 0.816 mm to ground via
+    U501.4 +12A C519 1.893 mm to pin, 0.806 mm to ground via
+    U501.11 -12A C520 1.938 mm to pin, 0.751 mm to ground via
+    U502.4 +5C C521 1.980 mm to pin, 0.770 mm to ground via
+    U601.4 +12A C619 1.938 mm to pin, 0.787 mm to ground via
+    U601.11 -12A C620 1.904 mm to pin, 0.851 mm to ground via
+    U602.4 +5C C621 2.156 mm to pin, 0.816 mm to ground via
+    U701.16 +12A C722 1.975 mm to pin, 0.770 mm to ground via
+    U701.9 -12A C723 1.928 mm to pin, 0.720 mm to ground via
+    U704.16 +12A C726 1.975 mm to pin, 0.770 mm to ground via
+    U704.9 -12A C727 1.928 mm to pin, 0.720 mm to ground via
+    U706.16 +12A C729 1.975 mm to pin, 0.822 mm to ground via
+    U706.9 -12A C730 1.928 mm to pin, 0.720 mm to ground via
+    U708.4 +12A C732 1.865 mm to pin, 0.720 mm to ground via
+    U708.11 -12A C733 1.865 mm to pin, 0.849 mm to ground via
+    U710.8 +5C C736 1.813 mm to pin, 0.722 mm to ground via
+    U711.14 +5C C737 2.005 mm to pin, 0.720 mm to ground via
+    U712.1 +12A C719 2.221 mm to pin, 0.720 mm to ground via
+    U712.3 +5C C720 2.221 mm to pin, 0.720 mm to ground via
+  All 12 F.Cu VCA inputs over In1 GND. In2 rail overlap at 20 um sampling
+    Net-(U701A-IN) ['+12A']
+    Net-(U701B-IN) ['-12A']
+    Net-(U701C-IN) ['-12A']
+    Net-(U701D-IN) ['+12A']
+    Net-(U704D-IN) ['+12A']
+Panel 9da425cb6a9408d3f99b0f0b91f4111df119dca74558082e508668faeeae83f4 via hole to SMD >= 0.2750 mm
+Stack contacts 72   Keyed signal headers ['CV IN', 'MAIN DOWN', 'MAIN UP', 'ROW OUT']   Power OK
+Doseur-Send 238 top placements
+Face 2fa5332d930156dfdfc3f4095f0ea6dea7f972a4a9ac00243a90be03df236e30 via hole to SMD >= 0.2849 mm
+  70.05 x 110 mm, Fab/pad edge 0.620 mm, 4.50 GND vias/cm2, 41/155 references incl. TP
+  PTH to 0402 (mm, ref, ref, pad) [(0.22396, 'RV204', 'R401', '2'), (0.22396, 'RV205', 'R501', '2'), (0.22396, 'RV206', 'R601', '2'), (0.32693, 'RV204', 'R401', '1'), (0.32693, 'RV205', 'R501', '1'), (0.32693, 'RV206', 'R601', '1'), (0.47386, 'RV204', 'R403', '2'), (0.47386, 'RV205', 'R503', '2'), (0.47386, 'RV206', 'R603', '2')]
+    U401.4 +12A C406 1.808 mm to pin, 0.751 mm to ground via
+    U401.11 -12A C407 1.817 mm to pin, 0.771 mm to ground via
+    U501.4 +12A C506 1.808 mm to pin, 0.751 mm to ground via
+    U501.11 -12A C507 1.817 mm to pin, 0.771 mm to ground via
+    U601.4 +12A C606 1.808 mm to pin, 0.751 mm to ground via
+    U601.11 -12A C607 1.817 mm to pin, 0.771 mm to ground via
+Engine 62f7093297e4e6f4673f443667f5d4a0dd91c0495ac0c3de834d9031ea8f3ef8 via hole to SMD >= 0.2950 mm
+  70.05 x 110 mm, Fab/pad edge 1.430 mm, 4.88 GND vias/cm2, 36/134 references incl. TP
+  PTH to 0402 (mm, ref, ref, pad) [(0.56206, 'J704', 'R713', '1')]
+  12 rear probes, exposed pad gap >= 1.512 mm
+    U101.4 +12A C101 1.858 mm to pin, 0.720 mm to ground via
+    U101.11 -12A C102 1.857 mm to pin, 0.720 mm to ground via
+    U201.4 +12A C201 1.858 mm to pin, 0.720 mm to ground via
+    U201.11 -12A C202 1.857 mm to pin, 0.720 mm to ground via
+    U301.4 +12A C301 1.858 mm to pin, 0.720 mm to ground via
+    U301.11 -12A C302 1.857 mm to pin, 0.720 mm to ground via
+    U701.4 +5C C715 2.245 mm to pin, 0.780 mm to ground via
+    U702.8 +5C C716 1.861 mm to pin, 0.750 mm to ground via
+    U703.14 +5C C717 2.077 mm to pin, 0.720 mm to ground via
+    U704.8 +5C C718 1.834 mm to pin, 0.720 mm to ground via
+    U705.1 +12A C712 2.130 mm to pin, 0.801 mm to ground via
+    U705.3 +5C C713 2.130 mm to pin, 0.801 mm to ground via
+Panel 08bf99416bc8e9ec99dfbad3e312ccd9631d1109b2e4e95928d6861c35500d80 via hole to SMD >= 0.2849 mm
+Stack contacts 72   Keyed signal headers ['ROW IN', 'ROW OUT', 'SUM DOWN', 'SUM UP']   Power OK
+Doseur-CV 198 top placements
+Face 0d8185e404a1f812deae9b71a3a333edaa9e82a337d389f60c4f4af5cfce8bf0 via hole to SMD >= 0.2900 mm
+  39.57 x 110 mm, Fab/pad edge 1.120 mm, 4.62 GND vias/cm2, 26/38 references incl. TP
+  PTH to 0402 (mm, ref, ref, pad) [(1.22, 'J102', 'R102', '2')]
+Engine ae28fae0b3bbd378a1843311ba4c6d0138446d30d38f02aee9c0a473a2c76647 via hole to SMD >= 0.2902 mm
+  39.57 x 110 mm, Fab/pad edge 1.120 mm, 4.99 GND vias/cm2, 44/202 references incl. TP
+  PTH to 0402 (mm, ref, ref, pad) [(1.37, 'J711', 'R221', '1')]
+  18 rear probes, exposed pad gap >= 1.650 mm
+    U101.4 +5C C105 2.095 mm to pin, 0.800 mm to ground via
+    U201.4 +5C C205 2.095 mm to pin, 0.800 mm to ground via
+    U301.4 +5C C305 2.095 mm to pin, 0.800 mm to ground via
+    U401.4 +5C C405 2.095 mm to pin, 0.800 mm to ground via
+    U501.4 +5C C505 2.095 mm to pin, 0.800 mm to ground via
+    U601.4 +5C C605 2.095 mm to pin, 0.800 mm to ground via
+    U701.1 +12A C707 2.092 mm to pin, 0.720 mm to ground via
+    U701.3 +5C C708 2.092 mm to pin, 0.720 mm to ground via
+Panel c326dbbf371dbae3a9b662514edb77d2cca7bab8906451af10ce92201637d7de via hole to SMD >= 0.2900 mm
+Stack contacts 48   Keyed signal headers ['CV OUT']   Power OK
+CV -12 V, -1% R, 0.35 V diode drop, 62.315 mW
+CV -12 V, -1% R, 0.3 V diode drop, 62.851 mW
+CV -12 V, -1% R, 0 V diode drop, 66.116 mW
+Phones 32 ohm stereo, 1x pot, 29.0 mA/ch, 0.681 W, estimated 119.1 C
+Phones 32 ohm stereo, 1.2x pot, 33.3 mA/ch, 0.756 W, estimated 127.8 C
+Phones 16 ohm stereo, 1x pot, 41.2 mA/ch, 0.936 W, estimated 148.7 C
+Phones 16 ohm stereo, 1.2x pot, 47.3 mA/ch, 1.043 W, estimated 161.0 C
+ROW IN positive peak at estimated clip (V) 11.174

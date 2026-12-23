@@ -32,7 +32,8 @@ Regulator  preload at least 10.0 mA, 59 mW in the resistor
 Supply  Doseur idle, typical: 111 mA on +12 V, 77 mA on -12 V
 Supply  Doseur Send idle, typical: 67 mA on +12 V, 48 mA on -12 V
 Supply  Doseur CV idle, typical: 33 mA on +12 V
-Doseur CV clamps  six VCA inputs at +12 V feed 18 mA into +5 V (module uses >= 24 mA); -12 V puts 62 mW in 2k2 (< 100 mW 0603).
+Doseur CV clamps  six +12 V inputs, 0.35 V diode drop and -1% R feed 18.3 mA into +5 V. Estimated load 24.0 mA at 80% of typical amplifier current.
+Doseur CV warning  At -12 V and -1% R, C25879 dissipates 62.32 mW at 0.35 V diode drop. The 0402 reaches 62.5 mW at 0.333 V. Sustained -12 V is unqualified.
 LEDs  64 idle corners stay dark. Turn-on 46 to 75 mV after the diode. Current 0.8 mA at 5 V peak and 1.9 mA at clipping, set by the 1k emitter resistor.
 Peak warning  9.50 V at the detector, about 9.9 V on the bus, 1.1 dB below clipping. The hold node recovers to half in 15 ms.
 Peak warning  a 5 V pulse stays green. A 4 ms, 10.5 V pulse of either sign lights red for 24 ms.

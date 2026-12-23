@@ -6,6 +6,8 @@
 
 Prototype for Doseur P5. The A2.9 circuit at 50dff7c supplies 218 parts and 578 pins. P1 adds four stack connectors and 18 test pads. 158 passives use the smaller P5 footprints. The original component values, circuit connections and cable pin numbers are unchanged.
 
+**Before ordering**, review the [VCA resistor and BAL limits](../docs/reviews/Doseur-P5-P1.md). Keep the VCA input at 0 to +5 V for bring-up. The six 0402 input resistors have almost no power margin at sustained −12 V.
+
 ![Top of the Economic assembly panel](Preview.png)
 
 ## Build

@@ -131,7 +131,9 @@ At full volume, an 11.2 V peak square wave on both buses into two 32 Ω loads re
 
 ## Doseur CV behaviour
 
-K is the balance knob voltage, 0 to +5 V. BAL takes −5 to +5 V and rests at the centre when nothing is plugged in. VCA takes 0 to +5 V and rests at +5 V. A 2.2 kΩ resistor and a dual Schottky diode ([BAS70-04](https://www.diodes.com/assets/Datasheets/ds11007.pdf)) hold it between 0 and +5 V. A hot envelope does not disturb the balance, and the negative half of an LFO just closes the VCA. Voltages from −12 to +12 V are safe.
+K is the balance knob voltage, 0 to +5 V. BAL takes −5 to +5 V and rests at the centre when nothing is plugged in. VCA takes 0 to +5 V and rests at +5 V. A 2.2 kΩ resistor limits current into a dual Schottky clamp ([Nexperia BAS70-04](https://assets.nexperia.com/documents/data-sheet/BAS70-04.pdf)). The negative half of an LFO closes the VCA.
+
+**Keep VCA at 0 to +5 V during bring-up.** P1 fits [62.5 mW 0402 resistors](https://www.lcsc.com/product-detail/C25879.html) at R102 through R602. A sustained −12 V input at −1% resistance and 0.35 V diode drop dissipates 62.32 mW. The diode has no specified minimum drop. The positive overload calculation also depends on the actual +5 V load. The [review](../../docs/reviews/Doseur-P5-P1.md) supersedes the earlier ±12 V claim.
 
 BAL has no external clamp. With the knob fully left and BAL at −5 V the generic diode model gives −0.61 V on GR (+). TI's [TLV9062 model for the TLV9064 family](https://www.ti.com/product/TLV9064#design-tools-simulation) gives −0.37 V and about 19.5 µA of input current. Both models leave the [specified common-mode range](https://www.ti.com/lit/ds/symlink/tlv9064.pdf#page=13), which starts at −0.1 V on this supply.
 

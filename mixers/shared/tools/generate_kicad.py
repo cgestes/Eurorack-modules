@@ -318,7 +318,7 @@ def control(b,i):
  # Holds VC between 0 and +5 V, so a hot envelope cannot cancel the balance and a bipolar LFO just closes the VCA.
  p.R(148,43,v.R_CLAMP);p.left(144,43,'VCA');p.wire((152,43),(172,43));p.label(172,43,'VC')
  p.wire((162,43),(162,46));p.obj('Clamp',162,50,v.D_CLAMP);p.left(156,50,G,2);p.right(168,50,F,2)
- note(p,190,35,'Law','GL = 10 - 2K - BAL and GR = 2K + BAL, both limited to 0 to +5 V. +5 V is full level.','Each command adds 2 dB per volt below +5 V on VCA and on GL or GR.','Below about 0.7 V the diode legs take over and close the VCA.','VCA: 0 to +5 V, unplugged = +5 V, safe to +/-12 V. BAL: -5 to +5 V, unplugged = centre.')
+ note(p,190,35,'Law','GL = 10 - 2K - BAL and GR = 2K + BAL, both limited to 0 to +5 V. +5 V is full level.','Each command adds 2 dB per volt below +5 V on VCA and on GL or GR.','Below about 0.7 V the diode legs take over and close the VCA.','VCA 0 to +5 V (open +5 V). Avoid sustained -12 V. BAL -5 to +5 V (open centre).')
  p.line(14,66,315,66)
  network(p,92,106,'02     Left gain (GL)','@VMID',[('K',v.R_K),('BAL',v.R_BAL)],v.R_PANF,'GL')
  network(p,212,106,'03     Right gain (GR)',[('K',v.R_K),('BAL',v.R_BAL)],[(G,v.R_K)],v.R_PANF,'GR')

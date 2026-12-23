@@ -21,6 +21,8 @@ Fit plain 2.54 mm 36-way rows on both sides. Fit 8.5 mm sockets J709 and J710 on
 
 Solder the three red and three green 0402 LEDs on Face front first. Align the cathodes with pad 1. Then fit 18 Thonk Alpha 9 mm T18 dual A10k pots and six Thonkiconn PJ301M-12 jacks. J701 accepts the 24-way Doseur J705 ribbon. J702 passes it to the next send bank. J703 and J704 are the 14-way SUM UP and SUM DOWN links. J705 takes Eurorack power. Power pin 1 is the red stripe. Mount all IDC bodies on the rear.
 
+Use a fine tip on the mounting tabs of RV204, RV205 and RV206. The nearest pads of R401, R501 and R601 are only about 0.224 mm away. Check under magnification for solder bridges before applying power. See the [assembly and ROW IN review](../docs/reviews/Doseur-P5-P1.md).
+
 ## Routing and checks
 
 Engine buffers all twelve incoming signals. The three OPA1679 summing stages, 47k networks, feedback capacitors and output jacks stay together on the Face. All 30 sensitive amplifier input nets use zero vias. The longest summing tree is 13.69 mm including its branches. Moving the UPBR via and shortening three summing links brought modeled UPBR to U501A− coupling down to 0.87 fF and TAP3R to U501C− to 0.82 fF. TP1–TP6 cover power and ground. TP7–TP12 monitor all six downstream buses.

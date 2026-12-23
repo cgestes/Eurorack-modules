@@ -87,6 +87,8 @@ The production audit compared each text bounding box with same-side footprints t
 
 ### Audio evidence and first build
 
+Start J703 tests with stereo dummy loads of 32 Ω or higher. At 16 Ω the full-volume square-wave estimate exceeds the driver's junction limit with a high-value pot. See the [thermal assumptions and VCA field checks](../docs/reviews/Doseur-P5-P1.md).
+
 The [field comparison](Core/Coupling.csv) includes Fable’s P4 baseline at **29586de**, the original P5 at **5469cda** and the saved P5 boards with rear access. The [raw capacitances](Core/Rear-fields.csv) cover 52 Engine and four Face nodes for both P5 versions, keyed by board SHA-256 prefix. The solver uses a 2 mm margin and relative permittivity 4.4. The mesh is 0.05 mm except for the U502D and U602D positive inputs at 0.075 mm, matching the independent study. The gain estimate is 20 log₁₀(2πfRC). The frequency is 20 kHz. A blank pF entry means the solver reported no coupling above 0.00002 pF or the comparison predates that check. The model omits connector bodies, component parasitics and the assembled stack.
 
 | Coupling estimate at 20 kHz | Reviewed P4 | P5 at 5469cda | P5 rear |
