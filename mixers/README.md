@@ -10,6 +10,8 @@ Six stereo channels, main mix and headphones. Add **Send** on the right for thre
 
 **Prototype status.** Physical fit and audio performance still need bench checks. Pair a P5 Face only with a P5 Engine. P4 uses different connector assignments.
 
+The [23 December 2026 cost breakdown](docs/Doseur-costs-e9e13c8.csv) uses the BOMs at `e9e13c8`. For one of each module, the estimated machine-fitted parts and Economic assembly cost $76.95 per set at five sets, $57.24 at ten and $44.35 at twenty. Budget separately for bare boards, panels, hand assembly and parts, excess quantities, shipping and taxes. Confirm prices and stock when ordering.
+
 ## Inside each module
 
 - `Schematic/` contains the production KiCad project. The filenames keep the original B-MIX, B-SEND and B-CV identifiers.
