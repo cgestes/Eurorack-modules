@@ -17,6 +17,7 @@ ROOT=Path(__file__).resolve().parents[1]
 HEIGHT,WIDTH,STROKE,PAD_GAP=1.0,.68,.15,.15
 GAP=PAD_GAP+.005 # placement margin over the checked limit
 BODY_GAP,EDGE_GAP=.05,.35
+LINE_END=.55 # a line ends within 0.5 mm of its own label, and further than this from others
 NEARER=.1 # a label without a line is at least this much nearer its own part
 
 # Printed as well as the reference, beside the same part.
@@ -127,12 +128,15 @@ def led(spots,f,own,frame,hard,rivals,reach,limit=300,step=.1):
         found.append((cost+.3*(len(line)-2),(z,*[(x-h,y-h,x+h,y+h) for x,y in dots]),angle,line))
     return found
 
-def clash(a,b):return hit(a[4],b[4],GAP) and any(hit(x,y,GAP) for x in a[1] for y in b[1])
+def clash(a,b):
+    """Two labels overlap, or one label's line ends beside the other label."""
+    if hit(a[4],b[4],GAP) and any(hit(x,y,GAP) for x in a[1] for y in b[1]):return True
+    return any(c[3] and apart(c[3][0]*2,d[1][0])<=LINE_END for c,d in ((a,b),(b,a)))
 def choose(options,pick=None):
     """Pick one place per label so that none overlap (weighted min-conflicts, fixed seed)."""
     options={r:[(*c[:4],union(c[1])) for c in v] for r,v in options.items()}
     names=sorted(options);rnd=random.Random(1);area={r:union([c[4] for c in options[r]]) for r in names}
-    near={r:[q for q in names if q!=r and hit(area[r],area[q],GAP)] for r in names}
+    near={r:[q for q in names if q!=r and hit(area[r],area[q],LINE_END)] for r in names}
     pick=pick or {r:0 for r in names};weight=collections.Counter()
     def bad(r):return [q for q in near[r] if clash(options[r][pick[r]],options[q][pick[q]])]
     left={r for r in names if bad(r)}
@@ -260,11 +264,12 @@ def check(slug):
             if not t.IsVisible() or t.GetLayer()!=silk or t.GetShownText(True)!=r:issues.append([side,r,'reference not printed']);continue
             marks.append((r,r,t))
         texts=[g for g in board.GetDrawings() if g.GetLayer()==silk and isinstance(g,p.PCB_TEXT)]
+        found={};taken=set() # two parts may carry the same words, so each printed text counts for one part only
+        for _,r,i in sorted((apart(ink(g),own[r]),r,i) for r in extra if r in F for i,g in enumerate(texts) if g.GetText()==extra[r]):
+            if r not in found and i not in taken:found[r]=i;taken.add(i)
         for r,label in extra.items():
-            if r in F:
-                same=[g for g in texts if g.GetText()==label]
-                if same:marks.append((r,label,min(same,key=lambda g:apart(ink(g),own[r]))))
-                else:issues.append([side,r,label+' not printed'])
+            if r in found:marks.append((r,label,texts[found[r]]))
+            elif r in F:issues.append([side,r,label+' not printed'])
         turned=joined=0;nearest=[]
         for r,label,t in marks:
             z=ink(t);angle=round(t.GetDrawRotation().AsDegrees());turned+=angle!=0;tag=[side,label]

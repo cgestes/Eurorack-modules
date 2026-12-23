@@ -115,7 +115,7 @@
   },
   "notes": [
     "Two Razor stages; OUT 1 -> IN 2 and CV 1 -> CV 2 normals.",
-    "5V1 MiniMELF zeners; LL4148 diodes are separate parts.",
+    "5V1 SOD-123 zeners; 1N4148W SOD-123 diodes are separate parts.",
     "All source signal resistor values and quantities preserved.",
     "Four local 100n IC rail bypass capacitors added.",
     "Unshrouded power header: check -12V stripe orientation."
@@ -352,8 +352,8 @@
     },
     "D101": {
       "kind": "D",
-      "value": "LL4148",
-      "footprint": "Diode_SMD:D_MiniMELF",
+      "value": "1N4148W",
+      "footprint": "Diode_SMD:D_SOD-123",
       "lib": "Device:D",
       "pins": {
         "1": "RAZ1_DIODE",
@@ -367,8 +367,8 @@
     },
     "D102": {
       "kind": "D",
-      "value": "LL4148",
-      "footprint": "Diode_SMD:D_MiniMELF",
+      "value": "1N4148W",
+      "footprint": "Diode_SMD:D_SOD-123",
       "lib": "Device:D",
       "pins": {
         "1": "RAZ1_OFFSET",
@@ -431,8 +431,8 @@
     },
     "D103": {
       "kind": "Z",
-      "value": "ZMM5V1",
-      "footprint": "Diode_SMD:D_MiniMELF",
+      "value": "BZT52B5V1",
+      "footprint": "Diode_SMD:D_SOD-123",
       "lib": "Device:D_Zener",
       "pins": {
         "1": "RAZ1_ZENER_K",
@@ -446,8 +446,8 @@
     },
     "D104": {
       "kind": "Z",
-      "value": "ZMM5V1",
-      "footprint": "Diode_SMD:D_MiniMELF",
+      "value": "BZT52B5V1",
+      "footprint": "Diode_SMD:D_SOD-123",
       "lib": "Device:D_Zener",
       "pins": {
         "1": "RAZ1_ZENER_K",
@@ -738,8 +738,8 @@
     },
     "D201": {
       "kind": "D",
-      "value": "LL4148",
-      "footprint": "Diode_SMD:D_MiniMELF",
+      "value": "1N4148W",
+      "footprint": "Diode_SMD:D_SOD-123",
       "lib": "Device:D",
       "pins": {
         "1": "RAZ2_DIODE",
@@ -753,8 +753,8 @@
     },
     "D202": {
       "kind": "D",
-      "value": "LL4148",
-      "footprint": "Diode_SMD:D_MiniMELF",
+      "value": "1N4148W",
+      "footprint": "Diode_SMD:D_SOD-123",
       "lib": "Device:D",
       "pins": {
         "1": "RAZ2_OFFSET",
@@ -768,8 +768,8 @@
     },
     "D203": {
       "kind": "Z",
-      "value": "ZMM5V1",
-      "footprint": "Diode_SMD:D_MiniMELF",
+      "value": "BZT52B5V1",
+      "footprint": "Diode_SMD:D_SOD-123",
       "lib": "Device:D_Zener",
       "pins": {
         "1": "RAZ2_ZENER_K",
@@ -783,8 +783,8 @@
     },
     "D204": {
       "kind": "Z",
-      "value": "ZMM5V1",
-      "footprint": "Diode_SMD:D_MiniMELF",
+      "value": "BZT52B5V1",
+      "footprint": "Diode_SMD:D_SOD-123",
       "lib": "Device:D_Zener",
       "pins": {
         "1": "RAZ2_ZENER_K",

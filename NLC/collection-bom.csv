@@ -9,17 +9,17 @@ Value,Footprint,Total quantity,Modules,Notes,Manufacturer,MPN,LCSC Part #,Suppli
 10k BAL,Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical,3,choral-generator:3,"Bourns 3296W vertical, rear access; pin 2 wiper. Adjustment required.",Bourns,3296W-1-103LF,,,Manual after reflow
 10n,Capacitor_SMD:C_0805_2012Metric,3,bongo-fury:3,"Locked YAGEO CC0805JKNPO9BN103: 10nF 50 V NP0/C0G, 0805; Bongo trigger-edge coupling capacitors.",YAGEO,CC0805JKNPO9BN103,C527201,,Bottom SMT
 10u 25V,Capacitor_SMD:C_0805_2012Metric,39,hypster:2; triple-sloth:16; bongo-fury:2; lets-splosh:2; choral-generator:7; razors:2; valmorification:2; beat-freqs:2; bindubba:2; divide-and-conquer:2,"Murata GRM21BR61H106KE43L (JLCPCB Basic): nonpolar 10uF 50 V X5R 0805. Effective capacitance, leakage and timing must be measured, especially Sloth; no automatic equivalent substitutions.",Murata Electronics,GRM21BR61H106KE43L,C440198,,Bottom SMT
-120k,Resistor_SMD:R_0805_2012Metric,3,hypster:3,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-07120KL,C114524,,Bottom SMT
+120k,Resistor_SMD:R_0805_2012Metric,3,hypster:3,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1203T5E,C17436,,Bottom SMT
 12k,Resistor_SMD:R_0805_2012Metric,3,choral-generator:3,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1202T5E,C17444,,Bottom SMT
 150k,Resistor_SMD:R_0805_2012Metric,3,choral-generator:3,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1503T5E,C17470,,Bottom SMT
 15k,Resistor_SMD:R_0805_2012Metric,12,choral-generator:12,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1502T5E,C17475,,Bottom SMT
-180k,Resistor_SMD:R_0805_2012Metric,2,hypster:2,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-07180KL,C137586,,Bottom SMT
-18k,Resistor_SMD:R_0805_2012Metric,5,hypster:2; choral-generator:3,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-0718KL,C114522,,Bottom SMT
+180k,Resistor_SMD:R_0805_2012Metric,2,hypster:2,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1803T5E,C17501,,Bottom SMT
+18k,Resistor_SMD:R_0805_2012Metric,5,hypster:2; choral-generator:3,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1802T5E,C17506,,Bottom SMT
 1M,Resistor_SMD:R_0805_2012Metric,9,hypster:2; triple-sloth:4; choral-generator:3,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1004T5E,C17514,,Bottom SMT
-1N4148W,Diode_SMD:D_SOD-123,1,valmorification:1,1N4148W; SOD-123; pad 1 cathode.,ST(Semtech),1N4148W,C81598,,Bottom SMT
+1N4148W,Diode_SMD:D_SOD-123,61,hypster:9; triple-sloth:2; bongo-fury:6; lets-splosh:16; choral-generator:9; razors:4; valmorification:1; beat-freqs:2; bindubba:8; divide-and-conquer:4,1N4148W; SOD-123; pad 1 cathode.,ST(Semtech),1N4148W,C81598,,Bottom SMT
 1k,Resistor_SMD:R_0805_2012Metric,77,hypster:8; triple-sloth:7; bongo-fury:3; lets-splosh:16; choral-generator:4; razors:2; valmorification:2; bindubba:21; divide-and-conquer:14,"1%, 0805, 0.5 W. Vishay CRCW08051K00FKEAHP; output series resistor. Retain the higher rating when substituting; check thermal derating.",Vishay Intertech,CRCW08051K00FKEAHP,C844603,,Bottom SMT
 1k,Resistor_SMD:R_0805_2012Metric,54,hypster:8; triple-sloth:3; bongo-fury:3; choral-generator:3; razors:4; valmorification:1; bindubba:18; divide-and-conquer:14,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1001T5E,C17513,,Bottom SMT
-1k8,Resistor_SMD:R_0805_2012Metric,7,choral-generator:6; valmorification:1,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-071K8L,C137579,,Bottom SMT
+1k8,Resistor_SMD:R_0805_2012Metric,7,choral-generator:6; valmorification:1,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1801T5E,C17398,,Bottom SMT
 1n C0G,Capacitor_SMD:C_0805_2012Metric,7,hypster:4; choral-generator:3,"C0G/NP0, >=25 V (50 V typical), 0805.",KEMET,C0805C102J5GACTU,C2167084,,Bottom SMT
 1u 25V,Capacitor_SMD:C_0805_2012Metric,9,triple-sloth:9,Samsung CL21B105KBFNNNE (JLCPCB Basic): nonpolar 1uF 50 V X7R 0805.,Samsung Electro-Mechanics,CL21B105KBFNNNE,C28323,,Bottom SMT
 22,Resistor_SMD:R_0805_2012Metric,15,choral-generator:15,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F220JT5E,C17561,,Bottom SMT
@@ -29,15 +29,15 @@ Value,Footprint,Total quantity,Modules,Notes,Manufacturer,MPN,LCSC Part #,Suppli
 22k,Resistor_SMD:R_0805_2012Metric,10,choral-generator:6; razors:2; bindubba:2,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F2202T5E,C17560,,Bottom SMT
 22n C0G,Capacitor_SMD:C_0805_2012Metric,1,valmorification:1,"C0G/NP0, >=25 V (50 V typical), 0805.",Murata Electronics,GRM21B5C1H223JA01L,C77069,,Bottom SMT
 22p C0G,Capacitor_SMD:C_0805_2012Metric,1,valmorification:1,"C0G/NP0, >=25 V (50 V typical), 0805.",Samsung Electro-Mechanics,CL21C220JBANNNC,C1804,,Bottom SMT
-270k,Resistor_SMD:R_0805_2012Metric,3,hypster:3,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-07270KL,C137559,,Bottom SMT
-2M2,Resistor_SMD:R_0805_2012Metric,2,beat-freqs:2,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-072M2L,C137552,,Bottom SMT
+270k,Resistor_SMD:R_0805_2012Metric,3,hypster:3,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F2703T5E,C17589,,Bottom SMT
+2M2,Resistor_SMD:R_0805_2012Metric,2,beat-freqs:2,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F2204T5E,C26113,,Bottom SMT
 2k,Resistor_SMD:R_0805_2012Metric,1,hypster:1,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F2001T5E,C17604,,Bottom SMT
 2k2,Resistor_SMD:R_0805_2012Metric,52,hypster:4; beat-freqs:48,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F2201T5E,C17520,,Bottom SMT
-300k,Resistor_SMD:R_0805_2012Metric,3,choral-generator:3,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-07300KL,C114530,,Bottom SMT
+300k,Resistor_SMD:R_0805_2012Metric,3,choral-generator:3,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F3003T5E,C17616,,Bottom SMT
 30k,Resistor_SMD:R_0805_2012Metric,3,choral-generator:3,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F3002T5E,C17621,,Bottom SMT
-330k,Resistor_SMD:R_0805_2012Metric,2,hypster:2,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-07330KL,C114528,,Bottom SMT
+330k,Resistor_SMD:R_0805_2012Metric,2,hypster:2,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F3303T5E,C17629,,Bottom SMT
 33k,Resistor_SMD:R_0805_2012Metric,5,hypster:2; choral-generator:3,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F3302T5E,C17633,,Bottom SMT
-39k,Resistor_SMD:R_0805_2012Metric,1,hypster:1,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-0739KL,C113306,,Bottom SMT
+39k,Resistor_SMD:R_0805_2012Metric,1,hypster:1,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F3902T5E,C25826,,Bottom SMT
 3k3,Resistor_SMD:R_0805_2012Metric,6,choral-generator:3; valmorification:3,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F3301T5E,C26010,,Bottom SMT
 3mm RED,LED_THT:LED_D3.0mm,16,lets-splosh:16,"3 mm SUPERBRIGHT / high-efficiency red LED (10k drive); ALL 16 LEDs: cathode to pad 1, anode to pad 2. Negative indication is wired in the copper; do not reverse the component.",Kingbright,L-934SRC-H,,,Manual after reflow
 3mm RED,LED_THT:LED_D3.0mm,41,valmorification:1; beat-freqs:16; bindubba:16; divide-and-conquer:8,"3 mm diffused red; pad 1 cathode, pad 2 anode.",Kingbright,L-934ID,,,Manual after reflow
@@ -53,13 +53,15 @@ Value,Footprint,Total quantity,Modules,Notes,Manufacturer,MPN,LCSC Part #,Suppli
 68M,Resistor_SMD:R_0805_2012Metric,1,triple-sloth:1,"Locked Yageo 5% high-ohm, 0805, 0.125 W. Clean and dry high-impedance nodes using a qualified process before manual controls are fitted; no blanket ultrasonic-cleaning instruction.",YAGEO,RC0805JR-0768ML,C483215,,Bottom SMT
 68k,Resistor_SMD:R_0805_2012Metric,2,hypster:2,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F6802T5E,C17801,,Bottom SMT
 6M8,Resistor_SMD:R_0805_2012Metric,1,triple-sloth:1,"1%, 0805, >=0.125 W. Clean flux thoroughly for high-impedance nodes.",YAGEO,RC0805FR-076M8L,C137495,,Bottom SMT
-75k,Resistor_SMD:R_0805_2012Metric,3,bongo-fury:3,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-0775KL,C137491,,Bottom SMT
-82k,Resistor_SMD:R_0805_2012Metric,9,hypster:6; choral-generator:3,"1%, 0805, >=0.125 W.",YAGEO,RC0805FR-0782KL,C137489,,Bottom SMT
+75k,Resistor_SMD:R_0805_2012Metric,3,bongo-fury:3,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F7502T5E,C17819,,Bottom SMT
+82k,Resistor_SMD:R_0805_2012Metric,9,hypster:6; choral-generator:3,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F8202T5E,C17840,,Bottom SMT
 B100k,Arcore:Alpha_RD901F_A1848,41,hypster:7; triple-sloth:1; bongo-fury:6; choral-generator:9; bindubba:18,"Alpha RD901F-40-15R1-B100K-00D, Tayda A-1848; linear 100k, 6.35 mm shaft. Seat height 10 mm.",Alpha,RD901F-40-15R1-B100K-00D,,Tayda A-1848,Manual after reflow
 B100k,Arcore:Alpha_RD901F_A4729,8,razors:4; valmorification:4,"Alpha RD901F-40-15K-B100K, Tayda A-4729; 6 mm T18 spline; use knobs at most 10 mm diameter, or bare splined shafts. Seat height 10 mm.",Alpha,RD901F-40-15K-B100K,,Tayda A-4729,Manual after reflow
 B10k,Arcore:Alpha_RD901F_A1848,1,triple-sloth:1,"Alpha RD901F vertical 9 mm, linear 10k, 6.35 mm shaft (Tayda A-1847 or equivalent). Verify footprint.",Alpha,RD901F-40-15R1-B10K,,Tayda A-1847,Manual after reflow
-BC847,Package_TO_SOT_SMD:SOT-23,54,hypster:1; choral-generator:3; valmorification:2; beat-freqs:16; bindubba:18; divide-and-conquer:14,"BC847 (NPN), SOT-23: 1 B, 2 E, 3 C.",Nexperia,"BC847B,215",C57668,,Bottom SMT
-BC857,Package_TO_SOT_SMD:SOT-23,11,hypster:3; choral-generator:6; valmorification:2,"BC857 (PNP), SOT-23: 1 B, 2 E, 3 C.",Nexperia,"BC857B,215",C59205,,Bottom SMT
+BC847,Package_TO_SOT_SMD:SOT-23,54,hypster:1; choral-generator:3; valmorification:2; beat-freqs:16; bindubba:18; divide-and-conquer:14,"BC847 (NPN), SOT-23: 1 B, 2 E, 3 C.",hongjiacheng,BC847B,C20069135,,Bottom SMT
+BC857,Package_TO_SOT_SMD:SOT-23,11,hypster:3; choral-generator:6; valmorification:2,"BC857 (PNP), SOT-23: 1 B, 2 E, 3 C.",hongjiacheng,BC857C,C20069137,,Bottom SMT
+BZT52B5V1,Diode_SMD:D_SOD-123,8,bongo-fury:4; razors:4,"BZT52B5V1 / 5.1 V Zener in SOD-123, pad 1 cathode. Do not mix with 1N4148W.",hongjiacheng,BZT52B5V1,C19077393,,Bottom SMT
+BZT52C4V7,Diode_SMD:D_SOD-123,6,hypster:6,"BZT52C4V7 / 4.7 V Zener in SOD-123, pad 1 cathode. Do not mix with 1N4148W.",hongjiacheng,BZT52C4V7,C19077400,,Bottom SMT
 CD40106B,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,3,choral-generator:3,Exact package in Footprint column; orient by pin 1.,Texas Instruments,CD40106BM,C28847,,Bottom SMT
 CD4013BM96,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,5,divide-and-conquer:5,TI CD4013BM96; exact package in Footprint column. 4000B CMOS on protected +12 V; do not substitute 74HC logic. Pin 1 and package width matter.,Texas Instruments,CD4013BM96,C13527,,Bottom SMT
 CD40193BNSR,Arcore:SOIC-16W_5.3x10.2mm_P1.27mm_NoPaste,1,beat-freqs:1,TI CD40193BNSR; exact SO-16-208mil package in Footprint column. 4000B CMOS on protected +12 V; do not substitute 74HC logic. Hand-solder AFTER bottom SMT reflow (no stencil paste on pads; user-sourced e.g. Mouser 595-CD40193BNSR).,Texas Instruments,CD40193BNSR,,Mouser 595-CD40193BNSR,Manual SMD after reflow (user-sourced)
@@ -73,7 +75,6 @@ CD4555BM96,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm,2,beat-freqs:2,TI CD4555BM96; ex
 EURORACK 10,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,8,hypster:1; triple-sloth:1; bongo-fury:1; lets-splosh:1; choral-generator:1; beat-freqs:1; bindubba:1; divide-and-conquer:1,Keyed IDC 2x5 / 2.54 mm. Cable red stripe at pin 1: -12V.,,2x5 2.54mm keyed box header; 0.64mm pins,,Supplier lock pending physical fit,Manual after reflow
 EURORACK 10 UNSHROUDED,Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical,2,razors:1; valmorification:1,"Unshrouded 2x5 / 2.54 mm header, rear mount. Cable red stripe at pins 1/2: -12V; verify orientation. Boxed IDC headers do not fit this footprint.",Harwin,M20-9980546,,,Manual after reflow
 L78L05_SO8,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,1,choral-generator:1,L78L05 SO-8 pinout; not a 7805 TO-220 or a 78L05 SOT-89.,STMicroelectronics,L78L05ACD13TR,C7543,,Bottom SMT
-LL4148,Diode_SMD:D_MiniMELF,60,hypster:9; triple-sloth:2; bongo-fury:6; lets-splosh:16; choral-generator:9; razors:4; beat-freqs:2; bindubba:8; divide-and-conquer:4,LL4148; MiniMELF; pad 1 cathode.,Vishay Intertech,LL4148-GS08,C68883,,Bottom SMT
 LM13700,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm,6,hypster:3; choral-generator:3,Exact package in Footprint column; orient by pin 1.,Texas Instruments,LM13700MX/NOPB,C174050,,Bottom SMT
 MBR0540,Diode_SMD:D_SOD-123,4,razors:2; valmorification:2,"B5819W SL (JLCPCB Basic) 40 V / 1 A, SOD-123, drop-in for 0.5 A MBR0540; series reverse-polarity protection, pad 1 cathode.","Jiangsu Changjing Electronics Technology Co., Ltd.",B5819W SL,C8598,,Bottom SMT
 MMBFJ309LT1G,Package_TO_SOT_SMD:SOT-23,3,choral-generator:3,"MMBFJ309LT1G SOT-23: 1 D, 2 S, 3 G; do not substitute a different pinout.",onsemi,MMBFJ309LT1G,C58012,,Bottom SMT
@@ -87,5 +88,3 @@ TL072,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,27,triple-sloth:2; bongo-fury:3; lets-
 TL074,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,8,hypster:5; triple-sloth:3,Genuine JFET-input device; locked manufacturer/MPN and package in BOM. Do not substitute TL07xH or a generic compatible op-amp. Pin 1 matters.,STMicroelectronics,TL074CDT,C6963,,Bottom SMT
 TL074,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,2,razors:1; valmorification:1,Genuine JFET-input device; locked manufacturer/MPN and package in BOM. Do not substitute TL07xH or a generic compatible op-amp. Pin 1 matters.,Texas Instruments,TL074CPWR,C96507,,Bottom SMT
 V3207D,Package_DIP:DIP-8_W7.62mm_Socket,3,choral-generator:3,"Coolaudio V3207D DIP-8; rear ASSMANN A 08-LC-TT socket (separate hardware BOM row). Pin 1 GND, pin 5 +5V. Dry-fit selected socket; no wide-flange substitutions. Insert IC after soldering/cleaning.",Coolaudio,V3207D,,,Manual after reflow
-ZMM4V7,Diode_SMD:D_MiniMELF,6,hypster:6,"ZMM4V7 / 4.7 V Zener in MiniMELF, pad 1 cathode. Do not mix with LL4148.",JSMSEMI,ZMM4V7,C2857179,,Bottom SMT
-ZMM5V1,Diode_SMD:D_MiniMELF,8,bongo-fury:4; razors:4,"ZMM5V1 / 5.1 V Zener in MiniMELF, pad 1 cathode. Do not mix with LL4148.",JSMSEMI,ZMM5V1,C2857180,,Bottom SMT

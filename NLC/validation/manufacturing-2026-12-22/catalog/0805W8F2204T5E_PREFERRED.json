@@ -1,0 +1,238 @@
+{
+  "query": "C26113",
+  "observed_at_utc": "2026-12-23T10:55:41.468083+00:00",
+  "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
+  "response": {
+    "code": 200,
+    "data": {
+      "componentPageInfo": {
+        "total": 1,
+        "list": [
+          {
+            "componentId": 26856,
+            "componentLibraryType": "expand",
+            "stockCount": 59511,
+            "componentTypeEn": "Chip Resistor - Surface Mount",
+            "erpComponentName": "厚膜电阻 2.2MΩ ±1% 125mW",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0805w8f2204t5e_C26113.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 999,
+                "productPrice": 0.003
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": 4999,
+                "productPrice": 0.0023
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": 9999,
+                "productPrice": 0.0018
+              },
+              {
+                "startNumber": 10000,
+                "endNumber": 49999,
+                "productPrice": 0.0016
+              },
+              {
+                "startNumber": 50000,
+                "endNumber": 50199,
+                "productPrice": 0.0014
+              },
+              {
+                "startNumber": 50200,
+                "endNumber": -1,
+                "productPrice": 0.0014
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 5000,
+                "endNumber": 9999,
+                "productPrice": 0.0017
+              },
+              {
+                "startNumber": 50000,
+                "endNumber": 50199,
+                "productPrice": 0.0013
+              },
+              {
+                "startNumber": 50200,
+                "endNumber": -1,
+                "productPrice": 0.0013
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 999,
+                "productPrice": 0.0029
+              },
+              {
+                "startNumber": 10000,
+                "endNumber": 49999,
+                "productPrice": 0.0015
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": 4999,
+                "productPrice": 0.0022
+              }
+            ],
+            "firstSortAccessId": "b97df1fd049743c0a0330513eac35a72",
+            "secondSortAccessId": "a49341812cad4b0bafa2ddd547a82bd4",
+            "canPresaleNumber": 31811,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "26856-0805W8F2204T5E/C26113",
+            "leastPatchNumber": 20,
+            "lossNumber": 10,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": true,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": true,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 5000,
+            "shopCostPrice": 0.00635,
+            "preMinPurchaseNum": 3923,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.003,
+            "componentCode": "C26113",
+            "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+            "componentModelEn": "0805W8F2204T5E",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088686402560000-C26113-front.jpg",
+            "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010030_UNI-ROYAL-Uniroyal-Elec-0805W8F2204T5E_C26113.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualOfficialLink": "",
+            "componentName": "UNI-ROYAL 0805W8F2204T5E",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088685186351104-C26113-front.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088685186351104-C26113-front.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088686402560000-C26113-front.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088687803457536-C26113-back.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088688838774784-C26113-back.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821148241202745344-C26113-white.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821148241870045184-C26113-white.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088689770450944-C26113-%25E5%258C%2585%25E8%25A3%2585.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088691024412672-C26113-%25E5%258C%2585%25E8%25A3%2585.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "0805",
+            "describe": "-55℃~+155℃ 125mW 150V 2.2MΩ Thick Film Resistor ±1% ±100ppm/℃ 0805 Chip Resistor - Surface Mount ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Resistance",
+                "attribute_value_name": "2.2MΩ"
+              },
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "-55℃~+155℃"
+              },
+              {
+                "attribute_name_en": "Power(Watts)",
+                "attribute_value_name": "125mW"
+              },
+              {
+                "attribute_name_en": "Type",
+                "attribute_value_name": "Thick Film Resistor"
+              },
+              {
+                "attribute_name_en": "Voltage-Supply(Max)",
+                "attribute_value_name": "150V"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "±1%"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "±100ppm/℃"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Chip Resistor - Surface Mount",
+            "secondSortName": "Resistors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": null,
+            "componentCodeHigh": "<span class='lucene_highlight_class'>C26113</span>",
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          }
+        ],
+        "pageNum": 1,
+        "pageSize": 5,
+        "size": 0,
+        "startRow": 0,
+        "endRow": 0,
+        "pages": 1,
+        "prePage": 0,
+        "nextPage": 0,
+        "isFirstPage": false,
+        "isLastPage": false,
+        "hasPreviousPage": false,
+        "hasNextPage": false,
+        "navigatePages": 0,
+        "navigatepageNums": null,
+        "navigateFirstPage": 0,
+        "navigateLastPage": 0
+      },
+      "sortAndCountVoList": null,
+      "presaleTypeList": [],
+      "brandList": [],
+      "basePart": null,
+      "preferredPart": null,
+      "economicPart": null,
+      "standardPart": null,
+      "dataSheetPart": null,
+      "photo": null,
+      "queryString": "C26113"
+    },
+    "message": null
+  }
+}

@@ -15,7 +15,7 @@
 ## Circuit decisions
 
 - Two Razor stages; OUT 1 -> IN 2 and CV 1 -> CV 2 normals.
-- 5V1 MiniMELF zeners; LL4148 diodes are separate parts.
+- 5V1 SOD-123 zeners; 1N4148W SOD-123 diodes are separate parts.
 - All source signal resistor values and quantities preserved.
 - Four local 100n IC rail bypass capacitors added.
 - Unshrouded power header: check -12V stripe orientation.

@@ -61,8 +61,8 @@
 
           (instances (project "bindubba" (path "/6e4ae07f-5989-580e-9449-34cfe0a3c3e3/4abc30db-d80e-5777-830b-95d08120a8c1" (reference "RV18") (unit 1)))) ) (symbol (lib_id "Device:D") (at 88.9 228.6 90) (unit 1)
           (in_bom yes) (on_board yes) (dnp no) (uuid "da2ddf18-8c6a-5dfa-87d6-6f3af6ff09f0") (property "Reference" "D8" (at 93.9 227.0 90) (effects (font (size 1.0 1.0)) (justify left)))
-(property "Value" "LL4148" (at 93.9 230.2 90) (effects (font (size 1.0 1.0)) (justify left)))
-(property "Footprint" "Diode_SMD:D_MiniMELF" (at 88.9 228.6 90) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
+(property "Value" "1N4148W" (at 93.9 230.2 90) (effects (font (size 1.0 1.0)) (justify left)))
+(property "Footprint" "Diode_SMD:D_SOD-123" (at 88.9 228.6 90) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Datasheet" "" (at 88.9 228.6 90) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Description" "" (at 88.9 228.6 90) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 

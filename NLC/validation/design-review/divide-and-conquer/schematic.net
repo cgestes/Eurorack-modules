@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/Users/cgestes/src/eurozic/Eurorack-modules/NLC/divide-and-conquer/electronics/divide-and-conquer.kicad_sch</source>
-    <date>2026-12-22T18:05:38</date>
+    <date>2026-12-23T11:56:14</date>
     <tool>Eeschema 10.0.5</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -187,10 +187,10 @@
   </design>
   <components>
     <comp ref="D1">
-      <value>LL4148</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -211,10 +211,10 @@
       </units>
     </comp>
     <comp ref="D2">
-      <value>LL4148</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -235,10 +235,10 @@
       </units>
     </comp>
     <comp ref="D3">
-      <value>LL4148</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -259,10 +259,10 @@
       </units>
     </comp>
     <comp ref="D4">
-      <value>LL4148</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>

@@ -52,22 +52,6 @@
   ],
   "bottom_paste_pads": [
     {
-      "reference": "D103",
-      "pin": "1",
-      "centre_mm": [
-        75.45,
-        -87.5
-      ]
-    },
-    {
-      "reference": "D103",
-      "pin": "2",
-      "centre_mm": [
-        75.45,
-        -84.0
-      ]
-    },
-    {
       "reference": "R110",
       "pin": "1",
       "centre_mm": [
@@ -129,22 +113,6 @@
       "centre_mm": [
         64.45,
         -87.8375
-      ]
-    },
-    {
-      "reference": "D101",
-      "pin": "1",
-      "centre_mm": [
-        75.45,
-        -76.0
-      ]
-    },
-    {
-      "reference": "D101",
-      "pin": "2",
-      "centre_mm": [
-        75.45,
-        -72.5
       ]
     },
     {
@@ -404,22 +372,6 @@
       ]
     },
     {
-      "reference": "D102",
-      "pin": "1",
-      "centre_mm": [
-        64.45,
-        -72.0
-      ]
-    },
-    {
-      "reference": "D102",
-      "pin": "2",
-      "centre_mm": [
-        64.45,
-        -75.5
-      ]
-    },
-    {
       "reference": "R206",
       "pin": "1",
       "centre_mm": [
@@ -449,6 +401,22 @@
       "centre_mm": [
         70.0,
         -130.3125
+      ]
+    },
+    {
+      "reference": "D204",
+      "pin": "1",
+      "centre_mm": [
+        74.05,
+        -110.75
+      ]
+    },
+    {
+      "reference": "D204",
+      "pin": "2",
+      "centre_mm": [
+        77.35,
+        -110.75
       ]
     },
     {
@@ -532,6 +500,38 @@
       ]
     },
     {
+      "reference": "D101",
+      "pin": "1",
+      "centre_mm": [
+        75.45,
+        -75.9
+      ]
+    },
+    {
+      "reference": "D101",
+      "pin": "2",
+      "centre_mm": [
+        75.45,
+        -72.6
+      ]
+    },
+    {
+      "reference": "D203",
+      "pin": "1",
+      "centre_mm": [
+        68.05,
+        -110.75
+      ]
+    },
+    {
+      "reference": "D203",
+      "pin": "2",
+      "centre_mm": [
+        71.35,
+        -110.75
+      ]
+    },
+    {
       "reference": "R213",
       "pin": "1",
       "centre_mm": [
@@ -593,6 +593,22 @@
       "centre_mm": [
         67.5375,
         -89.25
+      ]
+    },
+    {
+      "reference": "D103",
+      "pin": "1",
+      "centre_mm": [
+        75.45,
+        -87.4
+      ]
+    },
+    {
+      "reference": "D103",
+      "pin": "2",
+      "centre_mm": [
+        75.45,
+        -84.1
       ]
     },
     {
@@ -692,19 +708,35 @@
       ]
     },
     {
-      "reference": "D203",
+      "reference": "D104",
       "pin": "1",
       "centre_mm": [
-        67.95,
-        -110.75
+        75.1,
+        -90.25
       ]
     },
     {
-      "reference": "D203",
+      "reference": "D104",
       "pin": "2",
       "centre_mm": [
-        71.45,
-        -110.75
+        71.8,
+        -90.25
+      ]
+    },
+    {
+      "reference": "D202",
+      "pin": "1",
+      "centre_mm": [
+        68.05,
+        -104.75
+      ]
+    },
+    {
+      "reference": "D202",
+      "pin": "2",
+      "centre_mm": [
+        71.35,
+        -104.75
       ]
     },
     {
@@ -740,19 +772,19 @@
       ]
     },
     {
-      "reference": "D202",
+      "reference": "D201",
       "pin": "1",
       "centre_mm": [
-        67.95,
-        -104.75
+        68.05,
+        -107.75
       ]
     },
     {
-      "reference": "D202",
+      "reference": "D201",
       "pin": "2",
       "centre_mm": [
-        71.45,
-        -104.75
+        71.35,
+        -107.75
       ]
     },
     {
@@ -772,35 +804,19 @@
       ]
     },
     {
-      "reference": "D204",
+      "reference": "D102",
       "pin": "1",
       "centre_mm": [
-        73.95,
-        -110.75
+        64.45,
+        -72.1
       ]
     },
     {
-      "reference": "D204",
+      "reference": "D102",
       "pin": "2",
       "centre_mm": [
-        77.45,
-        -110.75
-      ]
-    },
-    {
-      "reference": "D104",
-      "pin": "1",
-      "centre_mm": [
-        75.2,
-        -90.25
-      ]
-    },
-    {
-      "reference": "D104",
-      "pin": "2",
-      "centre_mm": [
-        71.7,
-        -90.25
+        64.45,
+        -75.4
       ]
     },
     {
@@ -817,22 +833,6 @@
       "centre_mm": [
         69.3625,
         -133.75
-      ]
-    },
-    {
-      "reference": "D201",
-      "pin": "1",
-      "centre_mm": [
-        67.95,
-        -107.75
-      ]
-    },
-    {
-      "reference": "D201",
-      "pin": "2",
-      "centre_mm": [
-        71.45,
-        -107.75
       ]
     },
     {
@@ -2189,5 +2189,5 @@
   ],
   "physical_fit_verified": false,
   "hardware_qualified": false,
-  "board_sha256": "8fe5d8e61bcbdf62e45d7c5863c60982f5aa35e11c62d4cbc9e560cebfa75af9"
+  "board_sha256": "ea1eb933db616070c0c9bc0865b12f68a66a5bf7e33dfb490faa0dd8aaa261fb"
 }

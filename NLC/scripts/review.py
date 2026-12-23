@@ -49,8 +49,8 @@ def note(p,slug=''):
     if k=='LED3':
         if slug=='lets-splosh':return '3 mm SUPERBRIGHT / high-efficiency red LED (10k drive); ALL 16 LEDs: cathode to pad 1, anode to pad 2. Negative indication is wired in the copper; do not reverse the component.'
         return '3 mm diffused red; pad 1 cathode, pad 2 anode.'
-    if k=='Z':return 'ZMM5V1 / 5.1 V Zener in MiniMELF, pad 1 cathode. Do not mix with LL4148.' if v=='ZMM5V1' else 'ZMM4V7 / 4.7 V Zener in MiniMELF, pad 1 cathode. Do not mix with LL4148.'
-    if k=='D':return v+'; '+('SOD-123' if 'SOD-123' in p['footprint'] else 'MiniMELF')+'; pad 1 cathode.'
+    if k=='Z':return v+' / '+('5.1' if v=='BZT52B5V1' else '4.7')+' V Zener in SOD-123, pad 1 cathode. Do not mix with 1N4148W.'
+    if k=='D':return v+'; SOD-123; pad 1 cathode.'
     if k=='BJT':return v+(' (PNP)' if v=='BC857' else ' (NPN)')+', SOT-23: 1 B, 2 E, 3 C.'
     if k=='JFET':return 'MMBFJ309LT1G SOT-23: 1 D, 2 S, 3 G; do not substitute a different pinout.'
     if k=='POWER':return 'Unshrouded 2x5 / 2.54 mm header, rear mount. Cable red stripe at pins 1/2: -12V; verify orientation. Boxed IDC headers do not fit this footprint.' if 'UNSHROUDED' in v else 'Keyed IDC 2x5 / 2.54 mm. Cable red stripe at pin 1: -12V.'
@@ -146,7 +146,6 @@ def collection(refresh=None):
                 value=r['Value'].replace(' / ',' ');fp=r['Footprint'].replace('Bongo:','Arcore:')
                 if 'Thonkiconn' in fp:value='PJ301M-12'
                 if 'Alpha_RD901F' in fp and value.startswith('B100k'):value='B100k'
-                if fp=='Arcore:D_MiniMELF_AssemblyOnly':fp='Diode_SMD:D_MiniMELF'
                 # Different assembly requirements, such as output resistor
                 # power ratings, must stay separate in the shopping list.
                 key=(value,fp,r['Notes'],r['Manufacturer'],r['MPN'],r['LCSC Part #'],r['Supplier code'],r['Assembly']);g=grouped[key];g['qty']+=int(r['Quantity']);g['modules'][slug]+=int(r['Quantity'])

@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/Users/cgestes/src/eurozic/Eurorack-modules/NLC/hypster/electronics/hypster.kicad_sch</source>
-    <date>2026-12-22T18:05:24</date>
+    <date>2026-12-23T11:56:14</date>
     <tool>Eeschema 10.0.5</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -187,10 +187,10 @@
   </design>
   <components>
     <comp ref="D1">
-      <value>LL4148</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -211,10 +211,10 @@
       </units>
     </comp>
     <comp ref="D5">
-      <value>LL4148</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1017,10 +1017,10 @@
       </units>
     </comp>
     <comp ref="D2">
-      <value>LL4148</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1041,10 +1041,10 @@
       </units>
     </comp>
     <comp ref="D3">
-      <value>LL4148</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1065,10 +1065,10 @@
       </units>
     </comp>
     <comp ref="D4">
-      <value>LL4148</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1213,10 +1213,10 @@
       </units>
     </comp>
     <comp ref="D101">
-      <value>ZMM4V7</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>BZT52C4V7</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1237,10 +1237,10 @@
       </units>
     </comp>
     <comp ref="D102">
-      <value>ZMM4V7</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>BZT52C4V7</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2071,10 +2071,10 @@
       </units>
     </comp>
     <comp ref="D103">
-      <value>ZMM4V7</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>BZT52C4V7</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2095,10 +2095,10 @@
       </units>
     </comp>
     <comp ref="D104">
-      <value>ZMM4V7</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>BZT52C4V7</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2629,10 +2629,10 @@
       </units>
     </comp>
     <comp ref="D6">
-      <value>LL4148</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2653,10 +2653,10 @@
       </units>
     </comp>
     <comp ref="D105">
-      <value>ZMM4V7</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>BZT52C4V7</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -3265,10 +3265,10 @@
       </units>
     </comp>
     <comp ref="D7">
-      <value>LL4148</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -3289,10 +3289,10 @@
       </units>
     </comp>
     <comp ref="D106">
-      <value>ZMM4V7</value>
-      <footprint>Arcore:D_MiniMELF_AssemblyOnly</footprint>
+      <value>BZT52C4V7</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Arcore:D_MiniMELF_AssemblyOnly</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -3823,10 +3823,10 @@
       </units>
     </comp>
     <comp ref="D8">
-      <value>LL4148</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -3847,10 +3847,10 @@
       </units>
     </comp>
     <comp ref="D9">
-      <value>LL4148</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>

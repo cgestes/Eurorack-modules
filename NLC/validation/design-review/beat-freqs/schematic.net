@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/Users/cgestes/src/eurozic/Eurorack-modules/NLC/beat-freqs/electronics/beat-freqs.kicad_sch</source>
-    <date>2026-12-23T00:43:27</date>
+    <date>2026-12-23T11:57:37</date>
     <tool>Eeschema 10.0.5</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -169,10 +169,10 @@
   </design>
   <components>
     <comp ref="D1">
-      <value>LL4148</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -193,10 +193,10 @@
       </units>
     </comp>
     <comp ref="D2">
-      <value>LL4148</value>
-      <footprint>Diode_SMD:D_MiniMELF</footprint>
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_MiniMELF</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -3729,7 +3729,7 @@
     </library>
   </libraries>
   <nets>
-    <net code="1" name="+12V" class="Default">
+    <net code="1" name="+12V" class="Power,Default">
       <node ref="C901" pin="1" pintype="passive"/>
       <node ref="C911" pin="1" pintype="passive"/>
       <node ref="C913" pin="1" pintype="passive"/>
@@ -3763,7 +3763,7 @@
       <node ref="U4" pin="16" pinfunction="Vdd_16" pintype="power_in"/>
       <node ref="U5" pin="16" pinfunction="Vdd_16" pintype="power_in"/>
     </net>
-    <net code="2" name="-12V" class="Default">
+    <net code="2" name="-12V" class="Power,Default">
       <node ref="C902" pin="1" pintype="passive"/>
       <node ref="C912" pin="1" pintype="passive"/>
       <node ref="D902" pin="2" pinfunction="A_2" pintype="passive"/>
@@ -4233,12 +4233,12 @@
       <node ref="R22" pin="1" pintype="passive"/>
       <node ref="U2" pin="10" pintype="output"/>
     </net>
-    <net code="86" name="RAW_N" class="Default">
+    <net code="86" name="RAW_N" class="Power,Default">
       <node ref="D902" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="J1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
     </net>
-    <net code="87" name="RAW_P" class="Default">
+    <net code="87" name="RAW_P" class="Power,Default">
       <node ref="D901" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="J1" pin="10" pinfunction="Pin_10_10" pintype="passive"/>
       <node ref="J1" pin="9" pinfunction="Pin_9_9" pintype="passive"/>

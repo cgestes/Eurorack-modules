@@ -61,15 +61,15 @@
 
           (instances (project "lets-splosh" (path "/28f1f8ae-8647-5f08-9198-f5cd1633666b/1178d549-e1b9-58f5-8f5c-bd27e82499cf" (reference "U3") (unit 1)))) ) (wire (pts (xy 57.15 91.44) (xy 60.96 91.44)) (stroke (width 0) (type default)) (uuid "9a8aeb04-9277-50e2-86ee-b1ebd76348e6")) (global_label "A5" (at 60.96 91.44 0) (shape input) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "4a0678f9-a351-515a-b135-9aba92053411")) (wire (pts (xy 41.91 93.98) (xy 38.1 93.98)) (stroke (width 0) (type default)) (uuid "0d16d9f1-f7d5-5664-a751-ec0f0661f6ce")) (global_label "N5" (at 38.1 93.98 0) (shape input) (effects (font (size 0.9 0.9)) (justify right bottom)) (uuid "37568c2a-63a2-5466-970d-7490e5de4004")) (wire (pts (xy 41.91 88.9) (xy 38.1 88.9)) (stroke (width 0) (type default)) (uuid "9d528f0b-80f6-5237-abd8-16f0bd709b99")) (global_label "P5" (at 38.1 88.9 0) (shape input) (effects (font (size 0.9 0.9)) (justify right bottom)) (uuid "bfe64840-f11f-589b-a0b8-e868c2b29a19")) (symbol (lib_id "Device:D") (at 101.6 91.44 0) (unit 1)
           (in_bom yes) (on_board yes) (dnp no) (uuid "983e1746-0c29-5e3a-9ffe-da2cbb1e5ed0") (property "Reference" "D501" (at 101.6 86.64 0) (effects (font (size 1.0 1.0))))
-(property "Value" "LL4148" (at 101.6 96.24 0) (effects (font (size 1.0 1.0))))
-(property "Footprint" "Diode_SMD:D_MiniMELF" (at 101.6 91.44 0) (hide yes) (effects (font (size 1.0 1.0))))
+(property "Value" "1N4148W" (at 101.6 96.24 0) (effects (font (size 1.0 1.0))))
+(property "Footprint" "Diode_SMD:D_SOD-123" (at 101.6 91.44 0) (hide yes) (effects (font (size 1.0 1.0))))
 (property "Datasheet" "" (at 101.6 91.44 0) (hide yes) (effects (font (size 1.0 1.0))))
 (property "Description" "" (at 101.6 91.44 0) (hide yes) (effects (font (size 1.0 1.0))))
 
           (instances (project "lets-splosh" (path "/28f1f8ae-8647-5f08-9198-f5cd1633666b/1178d549-e1b9-58f5-8f5c-bd27e82499cf" (reference "D501") (unit 1)))) ) (wire (pts (xy 97.79 91.44) (xy 93.98 91.44)) (stroke (width 0) (type default)) (uuid "2e247ce6-5907-50b1-91a3-3b9d54525c30")) (global_label "POS5" (at 93.98 91.44 0) (shape input) (effects (font (size 0.9 0.9)) (justify right bottom)) (uuid "393a26d5-3498-532a-9415-a1959086d035")) (wire (pts (xy 105.41 91.44) (xy 109.22 91.44)) (stroke (width 0) (type default)) (uuid "a5abd696-df5b-5311-bf23-9751d04b54b5")) (global_label "A5" (at 109.22 91.44 0) (shape input) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "c15cf038-3561-507e-bdf2-b33a2fb00fcc")) (symbol (lib_id "Device:D") (at 153.67 91.44 0) (unit 1)
           (in_bom yes) (on_board yes) (dnp no) (uuid "030a1264-95eb-564c-8038-fff3d4a5cd59") (property "Reference" "D502" (at 153.67 86.64 0) (effects (font (size 1.0 1.0))))
-(property "Value" "LL4148" (at 153.67 96.24 0) (effects (font (size 1.0 1.0))))
-(property "Footprint" "Diode_SMD:D_MiniMELF" (at 153.67 91.44 0) (hide yes) (effects (font (size 1.0 1.0))))
+(property "Value" "1N4148W" (at 153.67 96.24 0) (effects (font (size 1.0 1.0))))
+(property "Footprint" "Diode_SMD:D_SOD-123" (at 153.67 91.44 0) (hide yes) (effects (font (size 1.0 1.0))))
 (property "Datasheet" "" (at 153.67 91.44 0) (hide yes) (effects (font (size 1.0 1.0))))
 (property "Description" "" (at 153.67 91.44 0) (hide yes) (effects (font (size 1.0 1.0))))
 

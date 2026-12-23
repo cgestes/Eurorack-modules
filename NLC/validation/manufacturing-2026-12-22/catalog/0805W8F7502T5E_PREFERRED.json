@@ -1,0 +1,368 @@
+{
+  "query": "C17819",
+  "observed_at_utc": "2026-12-23T10:55:41.808544+00:00",
+  "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
+  "response": {
+    "code": 200,
+    "data": {
+      "componentPageInfo": {
+        "total": 2,
+        "list": [
+          {
+            "componentId": 18507,
+            "componentLibraryType": "expand",
+            "stockCount": 464140,
+            "componentTypeEn": "Chip Resistor - Surface Mount",
+            "erpComponentName": "厚膜电阻 75kΩ ±1% 125mW",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0805w8f7502t5e_C17819.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 999,
+                "productPrice": 0.0067
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": 4999,
+                "productPrice": 0.0052
+              },
+              {
+                "startNumber": 5000,
+                "endNumber": 9999,
+                "productPrice": 0.0042
+              },
+              {
+                "startNumber": 10000,
+                "endNumber": 49999,
+                "productPrice": 0.0036
+              },
+              {
+                "startNumber": 50000,
+                "endNumber": 99999,
+                "productPrice": 0.0032
+              },
+              {
+                "startNumber": 100000,
+                "endNumber": -1,
+                "productPrice": 0.0029
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 5000,
+                "endNumber": 9999,
+                "productPrice": 0.004
+              },
+              {
+                "startNumber": 50000,
+                "endNumber": 99999,
+                "productPrice": 0.0031
+              },
+              {
+                "startNumber": 100000,
+                "endNumber": -1,
+                "productPrice": 0.0028
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 999,
+                "productPrice": 0.0065
+              },
+              {
+                "startNumber": 10000,
+                "endNumber": 49999,
+                "productPrice": 0.0035
+              },
+              {
+                "startNumber": 1000,
+                "endNumber": 4999,
+                "productPrice": 0.005
+              }
+            ],
+            "firstSortAccessId": "b97df1fd049743c0a0330513eac35a72",
+            "secondSortAccessId": "a49341812cad4b0bafa2ddd547a82bd4",
+            "canPresaleNumber": 426440,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "18507-0805W8F7502T5E/C17819",
+            "leastPatchNumber": 20,
+            "lossNumber": 10,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": true,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": true,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 5000,
+            "shopCostPrice": 0.0178,
+            "preMinPurchaseNum": 1736,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0067,
+            "componentCode": "C17819",
+            "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+            "componentModelEn": "0805W8F7502T5E",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088431548669952-C17819-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+            "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2205311830_UNI-ROYAL-Uniroyal-Elec-0805W8F7502T5E_C17819.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualOfficialLink": "",
+            "componentName": "UNI-ROYAL 0805W8F7502T5E",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088430863912960-C17819-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088430863912960-C17819-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088431548669952-C17819-%25E6%25AD%25A3%25E9%259D%25A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088432806825984-C17819-%25E5%258F%258D%25E9%259D%25A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088434190536704-C17819-back.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088435495374848-C17819-%25E7%2599%25BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088436933746688-C17819-%25E7%2599%25BD.jpg",
+                "fileType": 3
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088438242234368-C17819-%25E5%258C%2585%25E8%25A3%2585.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8821088439873953792-C17819-%25E5%258C%2585%25E8%25A3%2585.jpg",
+                "fileType": 4
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "0805",
+            "describe": "-55℃~+155℃ 125mW 150V 75kΩ Thick Film Resistor ±1% ±100ppm/℃ 0805 Chip Resistor - Surface Mount ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Resistance",
+                "attribute_value_name": "75kΩ"
+              },
+              {
+                "attribute_name_en": "Operating Temperature",
+                "attribute_value_name": "-55℃~+155℃"
+              },
+              {
+                "attribute_name_en": "Power(Watts)",
+                "attribute_value_name": "125mW"
+              },
+              {
+                "attribute_name_en": "Type",
+                "attribute_value_name": "Thick Film Resistor"
+              },
+              {
+                "attribute_name_en": "Voltage-Supply(Max)",
+                "attribute_value_name": "150V"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "±1%"
+              },
+              {
+                "attribute_name_en": "Temperature Coefficient",
+                "attribute_value_name": "±100ppm/℃"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Chip Resistor - Surface Mount",
+            "secondSortName": "Resistors",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": null,
+            "componentCodeHigh": "<span class='lucene_highlight_class'>C17819</span>",
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          },
+          {
+            "componentId": 21309805,
+            "componentLibraryType": "expand",
+            "stockCount": 0,
+            "componentTypeEn": "Optoelectronics Accessories",
+            "erpComponentName": "C17819_DAISY-4X1-M-US",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/optoelectronics-accessories_ledil-c17819-daisy-4x1-m-us_C19980491.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 3.0276
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 3.0276
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 167,
+                "productPrice": 3.0276
+              },
+              {
+                "startNumber": 168,
+                "endNumber": 503,
+                "productPrice": 1.2078
+              },
+              {
+                "startNumber": 504,
+                "endNumber": 1007,
+                "productPrice": 1.1688
+              },
+              {
+                "startNumber": 1008,
+                "endNumber": -1,
+                "productPrice": 1.1476
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 168,
+                "endNumber": 503,
+                "productPrice": 1.1635
+              },
+              {
+                "startNumber": 1008,
+                "endNumber": -1,
+                "productPrice": 1.1055
+              },
+              {
+                "startNumber": 10,
+                "endNumber": 11,
+                "productPrice": 2.9165
+              },
+              {
+                "startNumber": 504,
+                "endNumber": 1007,
+                "productPrice": 1.1259
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 9,
+                "productPrice": 2.9165
+              },
+              {
+                "startNumber": 12,
+                "endNumber": 167,
+                "productPrice": 2.9165
+              }
+            ],
+            "firstSortAccessId": "2a1317eec5064bbb856a96033019985f",
+            "secondSortAccessId": "364b2ffeb54c4ca29fc726c363bb4ed2",
+            "canPresaleNumber": 0,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "Ledil-C17819_DAISY_4X1_MUS/C19980491",
+            "leastPatchNumber": 0,
+            "lossNumber": 0,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": false,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 84,
+            "shopCostPrice": 0.0,
+            "preMinPurchaseNum": 3,
+            "minPurchaseNum": 3,
+            "initialPrice": 3.0276,
+            "componentCode": "C19980491",
+            "componentBrandEn": "Ledil",
+            "componentModelEn": "C17819_DAISY-4X1-M-US",
+            "componentImageUrl": null,
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": null,
+            "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2401251057_Ledil-C17819-DAISY-4X1-M-US_C19980491.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualOfficialLink": "",
+            "componentName": "Ledil C17819_DAISY-4X1-M-US",
+            "minImage": null,
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": null,
+            "imageList": null,
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "-",
+            "describe": "- Optoelectronics Accessories ROHS",
+            "attributes": null,
+            "rankScore": null,
+            "firstSortName": "Optoelectronics Accessories",
+            "secondSortName": "Optoelectronics",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": "<span class='lucene_highlight_class'>C17819</span>_DAISY-4X1-M-US",
+            "componentCodeHigh": null,
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          }
+        ],
+        "pageNum": 1,
+        "pageSize": 5,
+        "size": 0,
+        "startRow": 0,
+        "endRow": 0,
+        "pages": 1,
+        "prePage": 0,
+        "nextPage": 0,
+        "isFirstPage": false,
+        "isLastPage": false,
+        "hasPreviousPage": false,
+        "hasNextPage": false,
+        "navigatePages": 0,
+        "navigatepageNums": null,
+        "navigateFirstPage": 0,
+        "navigateLastPage": 0
+      },
+      "sortAndCountVoList": null,
+      "presaleTypeList": [],
+      "brandList": [],
+      "basePart": null,
+      "preferredPart": null,
+      "economicPart": null,
+      "standardPart": null,
+      "dataSheetPart": null,
+      "photo": null,
+      "queryString": "C17819"
+    },
+    "message": null
+  }
+}

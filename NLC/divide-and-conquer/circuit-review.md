@@ -2,7 +2,7 @@
 
 Source: Andrew Fitch / Nonlinearcircuits, [version 4 build/BOM](reference/build-and-bom.pdf), schematic dated 24 August 2017, and [8 HP panel template](reference/panel-template.pdf). Our PCB/panel pair preserves four inputs, fourteen outputs and eight LEDs.
 
-The main input comparator inverts; the three odd-divider input comparators do not. Each retains 10k input resistance, 100k pulldown, LL4148 output rectification and 100k clock pulldown. Two 100k/10k reference dividers serve the two dual amplifiers. The first jack tip normals to all three odd-section switched contacts; inserting a plug breaks only that section's normal.
+The main input comparator inverts; the three odd-divider input comparators do not. Each retains 10k input resistance, 100k pulldown, 1N4148W output rectification and 100k clock pulldown. Two 100k/10k reference dividers serve the two dual amplifiers. The first jack tip normals to all three odd-section switched contacts; inserting a plug breaks only that section's normal.
 
 CD4024 outputs feed /2, /4, /8, /16, /32, /64 and /128; a CD4013 toggle adds /256. Every active CD4013 has D connected to its own /Q. The odd sections retain the source's XOR feedback topology: each feedback XOR takes the **Q** output of its section's last toggle, the same net as the /3, /5 or /7 output. Connected schematic sheets show /3, /5 and /7 explicitly; their fractional companion outputs are /1.5, /2.5 and /3.5. All fourteen outputs use BC847 emitter followers and 1k/1k dividers. Eight selected outputs retain 10k LED resistors.
 

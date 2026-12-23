@@ -42,8 +42,8 @@ def library(name):
 FP = {
  'R':'Resistor_SMD:R_0805_2012Metric',
  'C':'Capacitor_SMD:C_0805_2012Metric',
- 'D':'Diode_SMD:D_MiniMELF',
- 'Z':'Diode_SMD:D_MiniMELF',
+ 'D':'Diode_SMD:D_SOD-123',
+ 'Z':'Diode_SMD:D_SOD-123',
  'LED':'LED_THT:LED_D5.0mm',
  'POT':'Bongo:Alpha_RD901F_A1848',
  'JACK':'Bongo:Thonkiconn_PJ301M12',

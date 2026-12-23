@@ -53,7 +53,7 @@ Preserve all three BBD channels within **18 HP**, including the individual input
 
 ### Razors
 
-Two Razor channels in **4 HP**, with four pots and six jacks. Preserve OUT 1-to-IN 2 and CV 1-to-CV 2 normal connections. Four 5.1 V Zeners and four LL4148 diodes have distinct functions. The new one-PCB layout adds local 100n bypassing and uses an unshrouded 2x5 power header.
+Two Razor channels in **4 HP**, with four pots and six jacks. Preserve OUT 1-to-IN 2 and CV 1-to-CV 2 normal connections. Four 5.1 V Zeners and four 1N4148W diodes have distinct functions. The new one-PCB layout adds local 100n bypassing and uses an unshrouded 2x5 power header.
 
 ### Valmorification
 

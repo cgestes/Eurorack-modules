@@ -1,6 +1,6 @@
 {
-  "board_sha256": "5a979ac79c9c0edca6dcbd802922d98efcab53b3addd92c3e145779e09a95f4b",
-  "parts_specification_sha256": "f0912966e0753c21a72dde832ce393bbb5f07e82483a47525d501e0b5e27e58b",
+  "board_sha256": "8c7b2f7467124c49e467545fd94a1d52448ed57dbeca08f4322be1d5355a9036",
+  "parts_specification_sha256": "a79ea63f951071a00f52986a3bb045e6c4acae3f1075e2e8d711b4e42e52464d",
   "side": "Bottom",
   "smt_placements": 92,
   "manual_placements": 19,
@@ -128,6 +128,19 @@
       "observed_stock": 1740722,
       "observed_at_utc": "2026-12-22T22:45:37.337373+00:00",
       "two_boards_plus_five_spares": 13,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
+        "D1",
+        "D2"
+      ],
+      "mpn": "1N4148W",
+      "lcsc": "C81598",
+      "quantity_per_board": 2,
+      "observed_stock": 2878975,
+      "observed_at_utc": "2026-12-22T22:45:44.284131+00:00",
+      "two_boards_plus_five_spares": 9,
       "sufficient_for_sample_allowance": true
     },
     {
@@ -265,19 +278,6 @@
     },
     {
       "references": [
-        "D1",
-        "D2"
-      ],
-      "mpn": "LL4148-GS08",
-      "lcsc": "C68883",
-      "quantity_per_board": 2,
-      "observed_stock": 292079,
-      "observed_at_utc": "2026-12-22T17:01:57.520540+00:00",
-      "two_boards_plus_five_spares": 9,
-      "sufficient_for_sample_allowance": true
-    },
-    {
-      "references": [
         "D901",
         "D902"
       ],
@@ -325,8 +325,8 @@
   "status": "Prepared for A0 vendor DFM and placement review; not production released",
   "files": {
     "hardware.csv": "7a8be4ea0795d6371e09201aa5f5faf560d7bea0d130ba6094fd72bbcdf64211",
-    "placement-audit.json": "501fcbdfa69bf562c55c23a0a04b4592f5c20d4dd4565c518e900811c9d82c99",
-    "triple-sloth-BOM.csv": "dcdab9ca326fa224b16f62e21aacc15adbf4521c2519f8df821b3256044f5ca4",
+    "placement-audit.json": "c1cca4e4e43cd72b39c6d0826f59a3fd8149d94114f599d2c730cac497c1e256",
+    "triple-sloth-BOM.csv": "5c1fd63de18eb9e3b66971c326025b91e03916733ccfabfe2999cedb930b150b",
     "triple-sloth-CPL.csv": "30d502cc6d68a26486612bb488dfd59db3767341f07d1f46de21f3b867d791e9",
     "manual-assembly.csv": "233392763a9cfc0b952aeb3671d2ffdb9f16d52d6473ec4dda72c05e683e79d0",
     "README.md": "3c1b769ac887eacec7b5da3bbe8b96ff1857daa11bf96dcc8c71a22f6937f83f"

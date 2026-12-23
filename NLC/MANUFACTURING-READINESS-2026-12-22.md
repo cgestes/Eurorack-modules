@@ -22,11 +22,25 @@ Use **Bottom SMT**, two layers, 1.6 mm FR-4. These dimensions and package pitche
 | [Divide & Conquer](divide-and-conquer/output/pcba/README.md) | 0 | 94 | 27 | Prototype allowance covered |
 | **Total** | **50** | **1,097** | **290** | 3 bare test pads, 2 DNP sites and 1 manual SMD (`U3`) excluded |
 
-“Prototype allowance” means two boards plus five spare parts per BOM line. Actual JLC attrition, package handling, availability and stock reservations must be checked at ordering. The manifest locks 71 SMT purchasing choices (**30 JLCPCB Basic, 41 Extended**) with exact MPN/LCSC codes and dated catalogue receipts, maximizing Basic coverage across standard 0805 resistors, 0805 MLCCs (including Basic Murata `GRM21BR61H106KE43L` 10uF 50V, Samsung 1uF/470nF/47pF/22pF and Yageo 100nF), `SS14`, `1N4148W`, `B5819W SL` (drop-in 1A SOD-123 Schottky for 0.5A MBR0540) and `TL072CDT`. Choral uses stocked **TI CD40106BM / C28847**; TI identifies it and BM96 as the same SOIC device in different carriers. [TI packaging equivalence](https://www.ti.com/product/CD40106B/part-details/CD40106BM)
+“Prototype allowance” means two boards plus five spare parts per BOM line. Actual JLC attrition, package handling, availability and stock reservations must be checked at ordering. The manifest locks 70 SMT purchasing choices (**30 JLCPCB Basic, 16 Preferred, 24 other Extended**) with exact MPN/LCSC codes and dated catalogue receipts, maximizing Basic coverage across standard 0805 resistors, 0805 MLCCs (including Basic Murata `GRM21BR61H106KE43L` 10uF 50V, Samsung 1uF/470nF/47pF/22pF and Yageo 100nF), `SS14`, `1N4148W`, `B5819W SL` (drop-in 1A SOD-123 Schottky for 0.5A MBR0540) and `TL072CDT`. Choral uses stocked **TI CD40106BM / C28847**; TI identifies it and BM96 as the same SOIC device in different carriers. [TI packaging equivalence](https://www.ti.com/product/CD40106B/part-details/CD40106BM)
 
 The CPL shares the absolute Gerber origin, with X right/Y up and no bottom-X mirroring. Rotation translation follows JLC's recommended Fabrication Toolkit; native pin-1 positions and nets are included in `placement-audit.json`. Every IC pin 1 and diode cathode still needs checking in the **final engineering placement preview**. Local CSV checks cannot establish the orientation of JLC's particular component-library model. [JLC KiCad export instructions](https://jlcpcb.com/help/article/how-to-generate-the-bom-and-centroid-file-from-kicad), [final placement review](https://jlcpcb.com/help/article/how-to-check-and-confirm-parts-placement-before-assembly)
 
-Pots, jacks, LEDs, toggles, headers, trimmers, DIP sockets/BBDs and vactrols are listed separately for manual assembly. **NSL-32 parts must be fitted after reflow and board cleaning**; they are excluded from factory placement. MiniMELF/LL-34 diodes remain: exact stocked parts are selected, so a wholesale SOD conversion is unnecessary for this prototype. The factory still reviews their actual assembly process.
+Pots, jacks, LEDs, toggles, headers, trimmers, DIP sockets/BBDs and vactrols are listed separately for manual assembly. **NSL-32 parts must be fitted after reflow and board cleaning**; they are excluded from factory placement. No MiniMELF parts remain: all signal and Zener diodes are SOD-123. The factory still reviews their actual assembly process.
+
+## Preferred parts, 2026-12-23
+
+JLCPCB charges no loading fee for Basic parts or for Extended parts marked Preferred. Every Extended choice was checked against that list, and these were changed:
+
+| Part | Before | Now | Why it fits |
+|---|---|---|---|
+| Signal diodes, nine boards | LL4148, MiniMELF | 1N4148W, SOD-123, Basic | Same diode in another package. The new pads lie inside the old ones, so no track moved. |
+| Zeners: Hypster, Bongo Fury, Razors | ZMM4V7, ZMM5V1, MiniMELF | BZT52C4V7, BZT52B5V1, SOD-123 | Voltage limits are inside the old ones: 4.47–4.94 V and 5.00–5.20 V. |
+| BC847 | Nexperia BC847B | hongjiacheng BC847B | Same gain grade and pins. |
+| BC857: Hypster, Choral Generator, Valmorification | Nexperia BC857B | hongjiacheng BC857C | Same pins and voltage, higher gain. Simulated currents move by at most 0.4 % in Hypster and Choral and about 2 % in Valmorification, except 4.5 % at one extreme setting where the B grade itself varies ±3.6 %. |
+| 1k8, 18k, 39k, 75k, 82k, 120k, 180k, 270k, 300k, 330k, 2M2 | Yageo | UNI-ROYAL 0805W8F | Same value, 1 %, 0805, 125 mW and 150 V. |
+
+The other 24 Extended choices stay. Most have no Basic or Preferred equivalent in the same package. The Preferred 10M (C26108) had only 75 in stock, and the Basic 78L05 exists only in SOT-89.
 
 ## Findings corrected
 

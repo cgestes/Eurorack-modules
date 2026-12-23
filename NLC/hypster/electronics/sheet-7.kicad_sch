@@ -82,15 +82,15 @@
 
           (instances (project "hypster" (path "/abd19e77-32d9-5be1-abb7-e67ff0a211f8/00185b3a-92f8-50b0-88c9-24c45445e431" (reference "R74") (unit 1)))) ) (wire (pts (xy 205.74 87.63) (xy 205.74 83.82)) (stroke (width 0) (type default)) (uuid "996859ea-b53f-5d99-83c8-a83034de6e5c")) (global_label "Y_RAW" (at 205.74 83.82 0) (shape input) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "0b4f4be6-51a6-5d6d-a9e5-f43c7d449a5a")) (wire (pts (xy 205.74 95.25) (xy 205.74 99.06)) (stroke (width 0) (type default)) (uuid "31f741ef-c4a5-5881-a372-29a7c68817bb")) (global_label "Y_RP" (at 205.74 99.06 0) (shape input) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "a943c89e-8c23-5d48-aa83-eeda779762b8")) (symbol (lib_id "Device:D") (at 257.81 91.44 0) (unit 1)
           (in_bom yes) (on_board yes) (dnp no) (uuid "6a3ab3c6-f362-5e5a-ba57-79c356bfd681") (property "Reference" "D6" (at 257.81 86.64 0) (effects (font (size 1.0 1.0))))
-(property "Value" "LL4148" (at 257.81 96.24 0) (effects (font (size 1.0 1.0))))
-(property "Footprint" "Diode_SMD:D_MiniMELF" (at 257.81 91.44 0) (hide yes) (effects (font (size 1.0 1.0))))
+(property "Value" "1N4148W" (at 257.81 96.24 0) (effects (font (size 1.0 1.0))))
+(property "Footprint" "Diode_SMD:D_SOD-123" (at 257.81 91.44 0) (hide yes) (effects (font (size 1.0 1.0))))
 (property "Datasheet" "" (at 257.81 91.44 0) (hide yes) (effects (font (size 1.0 1.0))))
 (property "Description" "" (at 257.81 91.44 0) (hide yes) (effects (font (size 1.0 1.0))))
 
           (instances (project "hypster" (path "/abd19e77-32d9-5be1-abb7-e67ff0a211f8/00185b3a-92f8-50b0-88c9-24c45445e431" (reference "D6") (unit 1)))) ) (wire (pts (xy 254.0 91.44) (xy 250.19 91.44)) (stroke (width 0) (type default)) (uuid "82223a3b-5949-5ac8-b358-41aa0ca6441e")) (global_label "Y_HALF" (at 250.19 91.44 0) (shape input) (effects (font (size 0.9 0.9)) (justify right bottom)) (uuid "05d29f91-a5de-5fd2-a0cc-a7045b147cac")) (wire (pts (xy 261.62 91.44) (xy 265.43 91.44)) (stroke (width 0) (type default)) (uuid "edd46cbb-dbc9-5282-a006-b24835abb182")) (global_label "Y_DMID" (at 265.43 91.44 0) (shape input) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "ca0bfc02-4edb-51b1-b313-b7977e205f86")) (symbol (lib_id "Device:D_Zener") (at 309.88 91.44 0) (unit 1)
           (in_bom yes) (on_board yes) (dnp no) (uuid "5fbff85b-efd2-5bc7-b225-3cde77fa5b46") (property "Reference" "D105" (at 309.88 86.64 0) (effects (font (size 1.0 1.0))))
-(property "Value" "ZMM4V7" (at 309.88 96.24 0) (effects (font (size 1.0 1.0))))
-(property "Footprint" "Diode_SMD:D_MiniMELF" (at 309.88 91.44 0) (hide yes) (effects (font (size 1.0 1.0))))
+(property "Value" "BZT52C4V7" (at 309.88 96.24 0) (effects (font (size 1.0 1.0))))
+(property "Footprint" "Diode_SMD:D_SOD-123" (at 309.88 91.44 0) (hide yes) (effects (font (size 1.0 1.0))))
 (property "Datasheet" "" (at 309.88 91.44 0) (hide yes) (effects (font (size 1.0 1.0))))
 (property "Description" "" (at 309.88 91.44 0) (hide yes) (effects (font (size 1.0 1.0))))
 

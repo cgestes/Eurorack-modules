@@ -1,0 +1,237 @@
+{
+  "query": "C19077400",
+  "observed_at_utc": "2026-12-23T10:55:42.075629+00:00",
+  "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
+  "response": {
+    "code": 200,
+    "data": {
+      "componentPageInfo": {
+        "total": 1,
+        "list": [
+          {
+            "componentId": 20275485,
+            "componentLibraryType": "expand",
+            "stockCount": 546516,
+            "componentTypeEn": "Zener Diodes",
+            "erpComponentName": "BZT52C4V7",
+            "componentSource": "shop",
+            "lcscGoodsUrl": "https://www.lcsc.com/product-detail/zener-diodes_hongjiacheng-bzt52c4v7_C19077400.html",
+            "componentPrices": [
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0122
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2999,
+                "productPrice": 0.0106
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 5999,
+                "productPrice": 0.0094
+              },
+              {
+                "startNumber": 6000,
+                "endNumber": 23999,
+                "productPrice": 0.0088
+              },
+              {
+                "startNumber": 24000,
+                "endNumber": 50999,
+                "productPrice": 0.0084
+              },
+              {
+                "startNumber": 51000,
+                "endNumber": -1,
+                "productPrice": 0.0081
+              }
+            ],
+            "buyComponentPrices": [
+              {
+                "startNumber": 51000,
+                "endNumber": -1,
+                "productPrice": 0.0078
+              },
+              {
+                "startNumber": 1,
+                "endNumber": 499,
+                "productPrice": 0.0117
+              },
+              {
+                "startNumber": 6000,
+                "endNumber": 23999,
+                "productPrice": 0.0085
+              },
+              {
+                "startNumber": 3000,
+                "endNumber": 5999,
+                "productPrice": 0.009
+              },
+              {
+                "startNumber": 500,
+                "endNumber": 2999,
+                "productPrice": 0.0102
+              },
+              {
+                "startNumber": 24000,
+                "endNumber": 50999,
+                "productPrice": 0.0081
+              }
+            ],
+            "firstSortAccessId": "2dc9a747be3d4be78948b03a3063559a",
+            "secondSortAccessId": "8e9fb60235df452fb664abacee3f761d",
+            "canPresaleNumber": 543776,
+            "componentProductType": 0,
+            "mergedComponentCode": null,
+            "urlSuffix": "hongjiacheng-BZT52C4V7/C19077400",
+            "leastPatchNumber": 15,
+            "lossNumber": 4,
+            "isBuyComponent": "1",
+            "noBuyReason": null,
+            "componentAlternativesCode": null,
+            "replaceUrlSuffix": null,
+            "preferredComponentFlag": true,
+            "allowPostFlag": true,
+            "score": null,
+            "idleFlag": null,
+            "estimateDate": null,
+            "fullReelPrice": null,
+            "encapsulationNumber": 3000,
+            "shopCostPrice": 0.04321,
+            "preMinPurchaseNum": 852,
+            "minPurchaseNum": 1,
+            "initialPrice": 0.0122,
+            "componentCode": "C19077400",
+            "componentBrandEn": "hongjiacheng",
+            "componentModelEn": "BZT52C4V7",
+            "componentImageUrl": "",
+            "productBigImageAccessId": null,
+            "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822429017916035072-C19077400/C19077400-%E6%AD%A3%E9%9D%A2.jpg",
+            "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2403231215_hongjiacheng-BZT52C4V7_C19077400.pdf",
+            "dataManualFileAccessId": null,
+            "dataManualOfficialLink": "",
+            "componentName": "R+O BZT52C4V7",
+            "minImage": "",
+            "minImageAccessId": null,
+            "minImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822429016691433472-C19077400/C19077400-%E6%AD%A3%E9%9D%A2.jpg",
+            "imageList": [
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822429016691433472-C19077400/C19077400-%E6%AD%A3%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822429017916035072-C19077400/C19077400-%E6%AD%A3%E9%9D%A2.jpg",
+                "fileType": 1
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822429017308270593-C19077400/C19077400-%E5%8F%8D%E9%9D%A2.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822429018528538624-C19077400/C19077400-%E5%8F%8D%E9%9D%A2.jpg",
+                "fileType": 2
+              },
+              {
+                "productImage": null,
+                "productImageAccessId": null,
+                "productBigImage": null,
+                "productBigImageAccessId": null,
+                "productImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822429017324503040-C19077400/C19077400-%E7%99%BD.jpg",
+                "productBigImageAccessIdUrl": "https://rs.jlcpcb.com/smt-static/inner/image/component/8822429018516094976-C19077400/C19077400-%E7%99%BD.jpg",
+                "fileType": 3
+              }
+            ],
+            "manufacturerBlackFlag": null,
+            "componentNameEn": null,
+            "componentSpecificationEn": "SOD-123",
+            "describe": "-55℃~+150℃ 1 Independent 350mW 3uA 4.47V~4.94V 4.7V 500Ω 80Ω SOD-123 Zener Diodes ROHS",
+            "attributes": [
+              {
+                "attribute_name_en": "Operating Junction Temperature Range",
+                "attribute_value_name": "-55℃~+150℃"
+              },
+              {
+                "attribute_name_en": "Diode Configuration",
+                "attribute_value_name": "1 Independent"
+              },
+              {
+                "attribute_name_en": "Impedance(Zzk)",
+                "attribute_value_name": "500Ω"
+              },
+              {
+                "attribute_name_en": "Tolerance",
+                "attribute_value_name": "-"
+              },
+              {
+                "attribute_name_en": "Impedance(Zzt)",
+                "attribute_value_name": "80Ω"
+              },
+              {
+                "attribute_name_en": "Zener Voltage(Range)",
+                "attribute_value_name": "4.47V~4.94V"
+              },
+              {
+                "attribute_name_en": "Zener Voltage(Nom)",
+                "attribute_value_name": "4.7V"
+              },
+              {
+                "attribute_name_en": "Pd - Power Dissipation",
+                "attribute_value_name": "350mW"
+              },
+              {
+                "attribute_name_en": "Reverse Leakage Current (Ir)",
+                "attribute_value_name": "3uA"
+              }
+            ],
+            "rankScore": null,
+            "firstSortName": "Zener Diodes",
+            "secondSortName": "Diodes",
+            "componentBrandHigh": null,
+            "remarkHigh": null,
+            "componentModelHigh": null,
+            "componentCodeHigh": "<span class='lucene_highlight_class'>C19077400</span>",
+            "componentSpecificationHigh": null,
+            "rohsFlag": 1,
+            "shopShowPriceFlag": true,
+            "shopShowForeignPriceFlag": true,
+            "shopRealPriceFlag": true,
+            "assemblyComponentFlag": false,
+            "rohsFileId": null,
+            "rohsUrl": null
+          }
+        ],
+        "pageNum": 1,
+        "pageSize": 5,
+        "size": 0,
+        "startRow": 0,
+        "endRow": 0,
+        "pages": 1,
+        "prePage": 0,
+        "nextPage": 0,
+        "isFirstPage": false,
+        "isLastPage": false,
+        "hasPreviousPage": false,
+        "hasNextPage": false,
+        "navigatePages": 0,
+        "navigatepageNums": null,
+        "navigateFirstPage": 0,
+        "navigateLastPage": 0
+      },
+      "sortAndCountVoList": null,
+      "presaleTypeList": [],
+      "brandList": [],
+      "basePart": null,
+      "preferredPart": null,
+      "economicPart": null,
+      "standardPart": null,
+      "dataSheetPart": null,
+      "photo": null,
+      "queryString": "C19077400"
+    },
+    "message": null
+  }
+}

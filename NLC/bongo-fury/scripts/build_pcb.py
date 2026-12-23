@@ -18,9 +18,9 @@ def pos(x,y): return v(ORIGIN[0]+x,ORIGIN[1]+y)
 
 def customs():
     dest=OUT/'Bongo.pretty';dest.mkdir(exist_ok=True)
-    diode=p.FootprintLoad(str(SHARE/'footprints/Diode_SMD.pretty'),'D_MiniMELF')
-    diode.SetFPID(p.LIB_ID('Bongo','D_MiniMELF_NoPaste'))
-    diode.SetLibDescription('DNP option: standard MiniMELF copper and mask, no stencil apertures.')
+    diode=p.FootprintLoad(str(SHARE/'footprints/Diode_SMD.pretty'),'D_SOD-123')
+    diode.SetFPID(p.LIB_ID('Bongo','D_SOD-123_NoPaste'))
+    diode.SetLibDescription('DNP option: standard SOD-123 copper and mask, no stencil apertures.')
     for a in diode.Pads():
         layers=a.GetLayerSet();layers.RemoveLayer(p.F_Paste);layers.RemoveLayer(p.B_Paste);a.SetLayerSet(layers)
     p.PCB_IO_KICAD_SEXPR().FootprintSave(str(dest),diode)

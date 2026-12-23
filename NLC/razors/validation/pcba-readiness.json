@@ -1,6 +1,6 @@
 {
-  "board_sha256": "8fe5d8e61bcbdf62e45d7c5863c60982f5aa35e11c62d4cbc9e560cebfa75af9",
-  "parts_specification_sha256": "f0912966e0753c21a72dde832ce393bbb5f07e82483a47525d501e0b5e27e58b",
+  "board_sha256": "ea1eb933db616070c0c9bc0865b12f68a66a5bf7e33dfb490faa0dd8aaa261fb",
+  "parts_specification_sha256": "a79ea63f951071a00f52986a3bb045e6c4acae3f1075e2e8d711b4e42e52464d",
   "side": "Bottom",
   "smt_placements": 46,
   "manual_placements": 11,
@@ -74,6 +74,21 @@
     },
     {
       "references": [
+        "D101",
+        "D102",
+        "D201",
+        "D202"
+      ],
+      "mpn": "1N4148W",
+      "lcsc": "C81598",
+      "quantity_per_board": 4,
+      "observed_stock": 2878975,
+      "observed_at_utc": "2026-12-22T22:45:44.284131+00:00",
+      "two_boards_plus_five_spares": 13,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
         "R112",
         "R212",
         "R301",
@@ -128,16 +143,16 @@
     },
     {
       "references": [
-        "D101",
-        "D102",
-        "D201",
-        "D202"
+        "D103",
+        "D104",
+        "D203",
+        "D204"
       ],
-      "mpn": "LL4148-GS08",
-      "lcsc": "C68883",
+      "mpn": "BZT52B5V1",
+      "lcsc": "C19077393",
       "quantity_per_board": 4,
-      "observed_stock": 292079,
-      "observed_at_utc": "2026-12-22T17:01:57.520540+00:00",
+      "observed_stock": 870556,
+      "observed_at_utc": "2026-12-23T10:55:42.112774+00:00",
       "two_boards_plus_five_spares": 13,
       "sufficient_for_sample_allowance": true
     },
@@ -177,21 +192,6 @@
       "observed_at_utc": "2026-12-22T17:01:42.201585+00:00",
       "two_boards_plus_five_spares": 7,
       "sufficient_for_sample_allowance": true
-    },
-    {
-      "references": [
-        "D103",
-        "D104",
-        "D203",
-        "D204"
-      ],
-      "mpn": "ZMM5V1",
-      "lcsc": "C2857180",
-      "quantity_per_board": 4,
-      "observed_stock": 25343,
-      "observed_at_utc": "2026-12-22T17:02:02.544268+00:00",
-      "two_boards_plus_five_spares": 13,
-      "sufficient_for_sample_allowance": true
     }
   ],
   "sourcing_holds": [],
@@ -202,10 +202,10 @@
   "status": "Prepared for A0 vendor DFM and placement review; not production released",
   "files": {
     "hardware.csv": "3ebdf304df578507700bd0aa1a635db7fe1082314ad66a550c9cf341fa7cac94",
-    "placement-audit.json": "ea3cee5fe8cb06d4dc2a61fd45ce6b5394bc36e320595439c9b8699a0c4a6a68",
+    "placement-audit.json": "a6ae2c51056be374a68a7deab011e3717b231ac8b33eab7e3d9ffa0623d9fe79",
     "manual-assembly.csv": "2cb021c2c92d151ba0af19ca66d711451e960ff14ecb858e7dc61cff2282e2bf",
     "README.md": "042486d62ec536a1ac79616a9eae345e60024db5ee3dcd89ada62d04189d3423",
     "razors-CPL.csv": "c2d8bb7e8ad45b3acaeb494fc07c48d80372bacb0d56a779d94f3164d2713949",
-    "razors-BOM.csv": "94ed40ab47c62f9f7a29e02b631fde85f601b198faeda61479817e7bbdff23d0"
+    "razors-BOM.csv": "b87afc3976d56b6ceb45575ad8671b80934de88b476f1801a71a0325c67d6881"
   }
 }

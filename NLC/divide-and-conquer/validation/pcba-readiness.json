@@ -1,6 +1,6 @@
 {
-  "board_sha256": "7306cf56b720f3a8af3381ff9d1bf6403b7acf0e4c7f9847e9e1c4b380faad80",
-  "parts_specification_sha256": "f0912966e0753c21a72dde832ce393bbb5f07e82483a47525d501e0b5e27e58b",
+  "board_sha256": "7c111d6a8a72016062fcdc1f192c21d8690be51948a4ae2eca30536f68542695",
+  "parts_specification_sha256": "a79ea63f951071a00f52986a3bb045e6c4acae3f1075e2e8d711b4e42e52464d",
   "side": "Bottom",
   "smt_placements": 94,
   "manual_placements": 27,
@@ -98,6 +98,21 @@
     },
     {
       "references": [
+        "D1",
+        "D2",
+        "D3",
+        "D4"
+      ],
+      "mpn": "1N4148W",
+      "lcsc": "C81598",
+      "quantity_per_board": 4,
+      "observed_stock": 2878975,
+      "observed_at_utc": "2026-12-22T22:45:44.284131+00:00",
+      "two_boards_plus_five_spares": 13,
+      "sufficient_for_sample_allowance": true
+    },
+    {
+      "references": [
         "R104",
         "R107",
         "R110",
@@ -163,11 +178,11 @@
         "Q8",
         "Q9"
       ],
-      "mpn": "BC847B,215",
-      "lcsc": "C57668",
+      "mpn": "BC847B",
+      "lcsc": "C20069135",
       "quantity_per_board": 14,
-      "observed_stock": 413966,
-      "observed_at_utc": "2026-12-22T17:01:47.021700+00:00",
+      "observed_stock": 84693,
+      "observed_at_utc": "2026-12-23T10:44:40.296067+00:00",
       "two_boards_plus_five_spares": 33,
       "sufficient_for_sample_allowance": true
     },
@@ -213,21 +228,6 @@
     },
     {
       "references": [
-        "D1",
-        "D2",
-        "D3",
-        "D4"
-      ],
-      "mpn": "LL4148-GS08",
-      "lcsc": "C68883",
-      "quantity_per_board": 4,
-      "observed_stock": 292079,
-      "observed_at_utc": "2026-12-22T17:01:57.520540+00:00",
-      "two_boards_plus_five_spares": 13,
-      "sufficient_for_sample_allowance": true
-    },
-    {
-      "references": [
         "D901",
         "D902"
       ],
@@ -261,10 +261,10 @@
   "status": "Prepared for A0 vendor DFM and placement review; not production released",
   "files": {
     "hardware.csv": "7712581ebed363db95973d81444c386416b6a4a8e38b7fdc38536e31af94323f",
-    "placement-audit.json": "11e794a3945eed1d9e21a49a920c56f0016ef51ec1d02dff08b6635fbec8a6e7",
+    "placement-audit.json": "53289cf38a9f8d3a4fcfa7204c8d044229eaa5fbcabc1499c99d4a4e746c5718",
     "manual-assembly.csv": "b8164fa8c47f22379e606a163cf5cf0b2a8772458acd88cb41575a1bcbb49b36",
     "README.md": "78a3f318de30a0bff76810ddd62f60309f68c716608d83e058fba930dcc08e00",
-    "divide-and-conquer-BOM.csv": "f2fd2e4a26b28d41f8d2f950041e9330d8a072abd2270215fa80343c0b7975f9",
+    "divide-and-conquer-BOM.csv": "35378c9f9fb6ab254de620997ac9ed6221ae3ab633fba385d62fe091d09f3f14",
     "divide-and-conquer-CPL.csv": "5dd4bb90cccd46e1cc2b51dcdff65460c1b2e71548f97c2f70d7bef72f246c31"
   }
 }

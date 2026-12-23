@@ -5,6 +5,7 @@ R9,1,100M,Resistor_SMD:R_0805_2012Metric,YES,"Locked Yageo 5% high-ohm, 0805, 0.
 "R1,R2,R22,R3",4,10M,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux thoroughly for high-impedance nodes.",YAGEO,RC0805FR-0710ML,C114525,,Bottom SMT
 "C12,C13,C14,C15,C16,C20,C21,C22,C23,C24,C4,C5,C6,C7,C901,C902",16,10u 25V,Capacitor_SMD:C_0805_2012Metric,YES,"Murata GRM21BR61H106KE43L (JLCPCB Basic): nonpolar 10uF 50 V X5R 0805. Effective capacitance, leakage and timing must be measured, especially Sloth; no automatic equivalent substitutions.",Murata Electronics,GRM21BR61H106KE43L,C440198,,Bottom SMT
 "R13,R14,R16,R30",4,1M,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1004T5E,C17514,,Bottom SMT
+"D1,D2",2,1N4148W,Diode_SMD:D_SOD-123,YES,1N4148W; SOD-123; pad 1 cathode.,ST(Semtech),1N4148W,C81598,,Bottom SMT
 "R15,R27,R32,R35,R4,R43,R44",7,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, 0.5 W. Vishay CRCW08051K00FKEAHP; output series resistor. Retain the higher rating when substituting; check thermal derating.",Vishay Intertech,CRCW08051K00FKEAHP,C844603,,Bottom SMT
 "R10,R23,R33",3,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1001T5E,C17513,,Bottom SMT
 "C1,C10,C11,C17,C18,C19,C2,C3,C9",9,1u 25V,Capacitor_SMD:C_0805_2012Metric,YES,Samsung CL21B105KBFNNNE (JLCPCB Basic): nonpolar 1uF 50 V X7R 0805.,Samsung Electro-Mechanics,CL21B105KBFNNNE,C28323,,Bottom SMT
@@ -18,7 +19,6 @@ R21,1,6M8,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux th
 RV1,1,B100k,Arcore:Alpha_RD901F_A1848,YES,"Alpha RD901F-40-15R1-B100K-00D, Tayda A-1848; linear 100k, 6.35 mm shaft. Seat height 10 mm.",Alpha,RD901F-40-15R1-B100K-00D,,Tayda A-1848,Manual after reflow
 RV2,1,B10k,Arcore:Alpha_RD901F_A1848,YES,"Alpha RD901F vertical 9 mm, linear 10k, 6.35 mm shaft (Tayda A-1847 or equivalent). Verify footprint.",Alpha,RD901F-40-15R1-B10K,,Tayda A-1847,Manual after reflow
 J1,1,EURORACK 10,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,YES,Keyed IDC 2x5 / 2.54 mm. Cable red stripe at pin 1: -12V.,,2x5 2.54mm keyed box header; 0.64mm pins,,Supplier lock pending physical fit,Manual after reflow
-"D1,D2",2,LL4148,Diode_SMD:D_MiniMELF,YES,LL4148; MiniMELF; pad 1 cathode.,Vishay Intertech,LL4148-GS08,C68883,,Bottom SMT
 "J12,J165,J173,J175,J183,J184,J185,J193,J194,J204,J34,J43,J44",13,PJ301M-12,Arcore:Thonkiconn_PJ301M12,YES,"Thonk PJ301M-12; nominal 1 mm insulating spacer to match 10 mm pot seat. With 1.6 mm PCB, nominal pin protrusion is 0.9 mm; dry-fit and qualify solder joints before a batch.",Thonk,PJ301M-12,,Thonkiconn PJ301M-12,Manual after reflow
 "D901,D902",2,SS14,Diode_SMD:D_SMA,YES,"SS14 40 V / 1 A, SMA / DO-214AC, series reverse-polarity protection.",MDD(Microdiode Semiconductor),SS14,C2480,,Bottom SMT
 "U2,U5",2,TL072,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,YES,Genuine JFET-input device; locked manufacturer/MPN and package in BOM. Do not substitute TL07xH or a generic compatible op-amp. Pin 1 matters.,STMicroelectronics,TL072CDT,C6961,,Bottom SMT

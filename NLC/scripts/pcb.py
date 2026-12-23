@@ -56,12 +56,6 @@ def customs(out):
     f.Reference().SetVisible(False);f.Value().SetVisible(False)
     p.PCB_IO_KICAD_SEXPR().FootprintSave(str(dest),f)
     for file in dest.glob('*.kicad_mod'):file.write_text(file.read_text().replace('(layers "*.Cu")','(layers "*.Cu" "*.Mask")'))
-    diode=p.FootprintLoad(str(SHARE/'footprints/Diode_SMD.pretty'),'D_MiniMELF')
-    diode.SetFPID(p.LIB_ID('Arcore','D_MiniMELF_AssemblyOnly'))
-    for g in list(diode.GraphicalItems()):
-        if g.GetLayer()==p.F_SilkS:diode.Remove(g)
-    diode.SetLibDescription('KiCad D_MiniMELF copper/courtyard; silkscreen omitted at tight IC corner. Use fabrication drawing for polarity.')
-    p.PCB_IO_KICAD_SEXPR().FootprintSave(str(dest),diode)
     ns16=p.FootprintLoad(str(SHARE/'footprints/Package_SO.pretty'),'SOIC-16W_5.3x10.2mm_P1.27mm')
     ns16.SetFPID(p.LIB_ID('Arcore','SOIC-16W_5.3x10.2mm_P1.27mm_NoPaste'))
     for pad in ns16.Pads():

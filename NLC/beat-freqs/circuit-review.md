@@ -2,7 +2,7 @@
 
 Source: Andrew Fitch / Nonlinearcircuits, [October 2022 BEAT FREQS build/BOM](reference/build-and-bom.pdf), schematic on page 3, and the [8 HP panel template](reference/panel-template.pdf). This is the current **BEAT FREQS**, not the earlier Beat Freq circuit. Our PCB and panel form a new matched pair.
 
-Two TL072 Schmitt comparators retain the 10k input resistors, 100k pulldowns, shared 100k/10k reference and 2M2 positive feedback. LL4148 diodes translate their outputs to unipolar CMOS clocks. A CD4070 makes the two short low-going pulses with 220 ohm / 220pF C0G delay networks. CD40193 up/down inputs remain on pins 5/4 respectively. No microcontroller replaces this timing-dependent circuit.
+Two TL072 Schmitt comparators retain the 10k input resistors, 100k pulldowns, shared 100k/10k reference and 2M2 positive feedback. 1N4148W diodes translate their outputs to unipolar CMOS clocks. A CD4070 makes the two short low-going pulses with 220 ohm / 220pF C0G delay networks. CD40193 up/down inputs remain on pins 5/4 respectively. No microcontroller replaces this timing-dependent circuit.
 
 The counter bits feed four CD4555 decoder sections. The enable/address triples are (bit0, bit1, bit2), (bit1, bit2, bit3), (bit2, bit3, bit0), and (bit3, bit0, bit1). A low enable activates one of four high outputs. Sixteen BC847 emitter followers retain separate 2k2/2k2 gate dividers and 2k2 LED resistors. A1–D4 legends identify the outputs; each four-LED diamond follows the jack positions: top = top-left (1), left = bottom-left (2), right = top-right (3), bottom = bottom-right (4). Digits beside the LEDs make the association explicit.
 
