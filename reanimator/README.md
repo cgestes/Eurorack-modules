@@ -4,6 +4,8 @@ Working name for a single-trigger, three-layer Eurorack kick. The reanimator is 
 
 [Play the offline prototype](index.html) · [Compare stereo settings](stereo-comparison.wav) · [Four patches](four-kicks.wav) · [Compare the folder](fold-comparison.wav) · [Screenshot](preview.png)
 
+The [public kick instrument](https://bambam-kick.cedric-gestes.chatgpt.site) serves the stereo kick from `cc809a6`. The [Unison study](UNISON.md) is a separate experiment that turns one waveform into up to nine detuned voices. [Play Unison locally](unison.html) or [compare the two stacks with the original](unison-comparison.wav).
+
 ## First listen
 
 Open `index.html` in a browser and press **Loop**. Start with **Frenchcore**. Turn off Texture to try the two-layer instrument. Move **Gap** from 0 to 50% to hear the bass separate from the punch. Then move **Motion** through zero to reverse the harmonic sweep. Hover over the waveform to see the transfer curve at that time. The dots mark the six knees. The curve shows the folder alone, before Focus, Drive and the return filter.

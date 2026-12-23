@@ -180,3 +180,71 @@ if(process.argv.includes('--spice')){
     assert(err<.003 && Math.max(maxMid,maxOut,maxAmp)<8);
   }finally{rmSync(cwd,{recursive:true,force:true})}
 }
+
+// Play the same bank used in the page's audio worklet, including the WAV encoder.
+const bank=readFileSync(local('unison.html'),'utf8').split('<script id="bank">')[1].split('</script>')[0];
+const {defaults,presets,makeCycle,renderBank,stereoWav}=Function(bank+
+  ';return {defaults,presets,makeCycle,renderBank,stereoWav}')();
+function checkBank(p,source=null,seconds=1){
+  const pair=renderBank(p,source,seconds);
+  const bytes=stereoWav(pair), pcm=new DataView(bytes.buffer);
+  const mono=renderBank({...p,width:0},source,seconds);
+  const m=new Float32Array(pair.mid.length),s=new Float32Array(m.length);
+  for(let i=0;i<m.length;i++){
+    const l=pcm.getInt16(44+4*i,true),r=pcm.getInt16(46+4*i,true);
+    assert(Math.abs(pair.mid[i])+Math.abs(pair.side[i])<1);
+    assert(pair.mid[i]===mono.mid[i] && mono.side[i]===0);
+    m[i]=(l+r)/2;s[i]=(l-r)/2;
+    assert(m[i]===Math.round(mono.mid[i]*32767));
+    assert(s[i]===Math.round(pair.side[i]*32767));
+  }
+  assert(rms(pair.side)>.003);
+  return {pair,m,s};
+}
+for(const [name,settings] of presets){
+  const p={...defaults,...settings};
+  const {pair,m,s}=checkBank(p);
+  assert(peak(renderBank({...p,solo:true},null,.2).side)===0);
+  assert(peak(renderBank({...p,mix:0},null,.2).side)===0);
+  console.log(name,'unison, Side RMS dBFS',db(rms(pair.side)).toFixed(2));
+  if(name==='Folded bass'){
+    const leak=db(bass(s)/bass(m));
+    assert(leak < -90);console.log('Folded bass PCM Side/Mid 0–240 Hz',leak.toFixed(2),'dB');
+  }
+}
+// Resolve the intended frequencies independently in the time-domain render.
+// Above the transition band, opposite members of each pair must favor opposite speakers.
+const nine={...defaults,shape:'Sine',note:81,cents:40,voices:9,width:100,mix:100};
+const {pair}=checkBank(nine,null,2);
+const windowed=(x)=>x.map((v,i)=>v*(.5-.5*Math.cos(2*Math.PI*i/x.length)));
+const sum=windowed(pair.mid),left=windowed(pair.mid.map((x,i)=>x+pair.side[i]));
+const right=windowed(pair.mid.map((x,i)=>x-pair.side[i]));
+for(const ct of [0,6.4,16.4,27.6,40]){
+  const hz=880*2**(ct/1200),low=880*2**(-ct/1200);
+  for(const f of [low,hz]){
+    assert(power(sum,f)>power(sum,880)*.45);
+    assert(power(sum,f)>100*power(sum,f+1));
+  }
+  if(ct)assert((power(left,hz)-power(right,hz))*(power(left,low)-power(right,low))<0);
+}
+const fileTone=Float32Array.from({length:rate},(_,i)=>Math.sin(2*Math.PI*880*i/rate));
+const fromFile=checkBank({...nine,shape:'File',voices:3},fileTone).pair;
+for(const ct of [-40,0,40])assert(power(fromFile.mid,880*2**(ct/1200))>1e6);
+const low=renderBank({...nine,note:45},null,1);
+assert(db(rms(low.side)/rms(low.mid)) < -75);
+assert(makeCycle({...defaults,shape:'Triangle'}).every(Number.isFinite));
+console.log('9 pitched voices resolved, mono sum invariant to width, 3-rate mono file verified');
+
+if(process.argv.includes('--write')){
+  const parts=[];
+  for(const settings of [presets[1][1],{},presets[2][1]]){
+    const p={...defaults,...settings};
+    for(const overrides of [{solo:true},{width:0},{}])parts.push(renderBank({...p,...overrides},null,1.3));
+  }
+  const combine=key=>{
+    const a=new Float32Array(parts.length*parts[0][key].length);
+    parts.forEach((v,i)=>a.set(v[key],i*v[key].length));
+    return a;
+  };
+  writeFileSync(local('unison-comparison.wav'),stereoWav({mid:combine('mid'),side:combine('side')}));
+}
