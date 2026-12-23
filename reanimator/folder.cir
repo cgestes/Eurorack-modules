@@ -1,0 +1,69 @@
+BAMBAM - idealized DC study of a three-knee bipolar folding cell
+* Scale: 0.30 V per model unit. X = gained mono send sum, prior to bias.
+* Three unit peak inputs at maximum drive imply |X| <= 7.2 V.
+* Sweep X; rerun for motion = -1, 0, +1 and bias = -.15, 0, +.15 V.
+* The input buffers, bias summing and threshold CV sources are ideal.
+Vin x 0 0
+Vm m 0 0
+Vbias bias 0 0
+Bu u 0 V=V(x)+V(bias)
+Bnu nu 0 V=-V(u)
+Bt1 t1 0 V=-.30*(1+.32*V(m))
+Bt2 t2 0 V=-.30*(3-.60*V(m))
+Bt3 t3 0 V=-.30*(5+.70*V(m))
+
+* Generic high-gain inverting stage with conservative +/-9 V output limits.
+* No specific op amp, settling, parasitics, mismatch or current limits.
+.subckt inv n out
+Bamp out 0 V=9*tanh(-100000*V(n)/9)
+.ends inv
+.model steer D(Is=3n N=1.8 Rs=1)
+
+* h = -max(0, in + nt), where nt is the negative threshold.
+* Doff closes feedback when the output branch is off.
+.subckt excess in nt h
+Ri in n 20k
+Rt nt n 20k
+Rf h n 20k
+Xamp n d inv
+Don h d steer
+Doff d n steer
+.ends excess
+X1p u  t1 p1 excess
+X1n nu t1 n1 excess
+X2p u  t2 p2 excess
+X2n nu t2 n2 excess
+X3p u  t3 p3 excess
+X3n nu t3 n3 excess
+
+* First sum scaled by 1/4 to avoid asymmetric internal clipping.
+Rdry x i1 20k
+Ra p1 i1 10k
+Rb n2 i1 10k
+Rc p3 i1 10k
+Rf1 mid i1 5k
+Xa i1 mid inv
+Rmid mid i2 5k
+Rd n1 i2 10k
+Re p2 i2 10k
+Rg n3 i2 10k
+Rf2 out i2 20k
+Xb i2 out inv
+
+.control
+set noaskquit
+set wr_singlescale
+set numdgt=12
+foreach mval -1 0 1
+ alter Vm $mval
+ foreach bval -0.15 0 0.15
+  alter Vbias $bval
+  dc Vin -7.2 7.2 0.005
+  wrdata sweep.txt v(m) v(bias) v(mid) v(out) v(x1p.d) v(x1n.d) v(x2p.d) v(x2n.d) v(x3p.d) v(x3n.d)
+  set appendwrite
+  destroy all
+ end
+end
+quit
+.endc
+.end
