@@ -42,7 +42,7 @@ The signal terminals have 2.50 mm pitch. The first row is 7.50 mm from the shaft
 
 ## Existing NLC fit risk
 
-The NLC A0 footprints retain 1.80 × 1.10 mm bracket slots at the same centres as the B:MIX single pot. The checker verifies each design against its own drill dimensions. Confirm acceptance of the shorter NLC slots with the fabricator before ordering.
+The NLC A0 footprints use 2.20 × 1.10 mm bracket slots in 2.60 × 1.80 mm pads, at the same centres as the mixer's single pot. The slots are exactly at JLCPCB's 2:1 minimum. The copper ring is 0.20 mm at the slot ends, above JLCPCB's 0.18 mm minimum but below the 0.25 mm it recommends. The checker verifies each design against its own drill dimensions.
 
 **Corrected in CAD on 2026-12-22; physical fit remains unverified.** Earlier readback of the A0 electronics PCBs found 11.40 mm between the slot centres at all 50 Alpha sites. The [Alpha A-1848 drawing](https://www.taydaelectronics.com/datasheets/files/A-1848alpha.pdf) and [RD901F family drawing, p. 5](../NLC/hardware/reference/alpha-rd901f-series.pdf#page=5) indicate 9.60 mm. Each old slot was 0.90 mm too far from the shaft relative to that pattern. Tayda A-5623 would require a 0.95 mm shift per side and a different slot width. The signal pitch and 7.50 mm row offset agree.
 

@@ -17,6 +17,19 @@ The 110 mm boards leave 1.25 mm at each end of a 112.5 mm rail opening. The [rhy
 
 Inspect Divide & Conquer's `64`, `128` and `256` labels in the plotted panel and on a 1:1 print. Distinct glyphs and spacing are required after width fitting; geometry checks alone do not establish legibility.
 
+## Departures from the design checklist
+
+These boards were first laid out before the shared [design checklist](../DESIGN-CHECKLIST.md) was added on 2026-12-22. They differ from it in these ways:
+
+| Checklist | NLC A0 boards | Reason |
+|---|---|---|
+| 0402 passives | 0805 passives | The layouts predate the checklist. Changing the size would mean placing and routing all ten boards again. |
+| One panel and one order for all the boards of a module | The electronics board and front panel are separate orders | The electronics board is assembled by JLCPCB. The front panel is a bare board with a different finish: black mask and ENIG gold. |
+| Basic or Preferred parts | 30 of the 71 factory-fitted part choices are Basic, one is Preferred and 40 are other Extended parts | The common resistors, capacitors and diodes were moved to Basic. The rest are mostly ICs, transistors and less common values. |
+| Every part reference printed | Beat Freqs, Bindubba and Divide & Conquer print none. The other seven print only some, mainly ICs and diodes. | The layouts predate the checklist. Use each module's `output/pdf/assembly-B.pdf` to find rear parts. |
+
+This covers the checklist's defaults and printed references only. Work through the rest of it before ordering.
+
 ## Collection checks
 
 Run commands from this `NLC/` directory using the interpreters and sequence in [BUILD.md](BUILD.md).

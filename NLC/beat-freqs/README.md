@@ -6,7 +6,7 @@
 
 The paired panel is 40.3 × 128.5 mm, 1.6 mm FR-4, black mask / ENIG gold / white DIN, with **NLC** front credit. The electronics PCB is 38.90 × 110.00 mm, offset (0.70, 9.25) mm from the panel top-left. Front PJ301M-12 jacks and 3 mm LEDs; small parts on the rear. Keyed power header, series protection on both rails, local bypasses and visible rear −12V mark.
 
-Use **CD40193BPWR TSSOP-16** and **CD4555BM96 narrow SOIC-16** exactly as listed; the original wide-package BOM is not a shopping list for our board. The 220pF pulse capacitors are C0G. All source discrepancies and changes are documented in the circuit review.
+Use the **CD40193BNSR in wide SO-16** (5.3 mm body, Mouser `595-CD40193BNSR`) for `U3` and the **CD4555BM96 in narrow SOIC-16** for `U4` and `U5`. The TSSOP CD40193BPWR used before 2026-12-23 does not fit the `U3` pads. JLCPCB leaves `U3` empty with no solder paste: hand-solder it after reflow, before the jacks and LEDs, because the nearest jack pad is 0.7 mm away. Don't shop from the original NLC BOM: its wide CD4555s do not fit our pads. The 220pF pulse capacitors are C0G. All source discrepancies and changes are documented in the circuit review.
 
 [Schematic PDF](output/pdf/beat-freqs-schematic.pdf) · [A4 1:1 fit sheet](output/pdf/panel-fit-check.pdf) · [Front assembly](output/pdf/assembly-F.pdf) · [Rear assembly](output/pdf/assembly-B.pdf) · [Prototype fabrication files](output/fabrication/)
 
