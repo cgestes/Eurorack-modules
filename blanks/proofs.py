@@ -38,7 +38,7 @@ def color(ctx, value):
     ctx.set_source_rgb(*(x / 255 for x in bytes.fromhex(value[1:])))
 
 
-def render_board(ctx, name, face, fab=AFTER_DARK):
+def render_board(ctx, name, face, fab=AFTER_DARK, *, back=False):
     w, h, slots = dimensions(name, fab)
     color(ctx, BLACK)
     ctx.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
@@ -51,6 +51,8 @@ def render_board(ctx, name, face, fab=AFTER_DARK):
     d = (mw - mh) / 2
     ctx.set_line_width(mh)
     for x, y in slots:
+        if back:
+            x = w - x
         ctx.move_to(x - d, y)
         ctx.line_to(x + d, y)
     ctx.stroke()
@@ -74,8 +76,8 @@ def preview(name, faces, path, scale=12, fab=AFTER_DARK):
     color(ctx, PAPER)
     ctx.paint()
     ctx.translate(3.5, 3.5)
-    for face in faces:
-        render_board(ctx, name, face, fab)
+    for i, face in enumerate(faces):
+        render_board(ctx, name, face, fab, back=i == 1)
         ctx.translate(w + 3, 0)
     surface.write_to_png(str(path))
 

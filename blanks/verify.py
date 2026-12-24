@@ -13,7 +13,7 @@ from shapely import LineString, Point
 from artwork import U, region
 from boards import AFTER_DARK, COUPON, PANELS, RELIEF, dimensions
 from geometry import defects
-from sizes import DESIGNS, FRAME, STRIPS, mount_size, outlines
+from sizes import BIG_KICK, DESIGNS, FRAME, STRIPS, mount_size, outlines
 
 
 def require(test, message):
@@ -98,9 +98,15 @@ def check_rail(name, fab=AFTER_DARK):
         "Rail position",
     )
     mw, mh = mount_size(name)
+    fixed_left = name == BIG_KICK and fab != AFTER_DARK
+    if fixed_left:
+        require(len(mounts) == 2 and (mw, mh) == (3.4, 3.4), "Big Kick M3 holes")
     for x, y in mounts:
-        grid = (x - w / 2) / 5.08 + (hp - 1) / 2
-        require(abs(grid - round(grid)) < 1e-6, f"Off-grid mounting hole in {name}")
+        if fixed_left:
+            require(abs(x - (7.5 - 5.08)) < 1e-6, "Big Kick left rail position")
+        else:
+            grid = (x - w / 2) / 5.08 + (hp - 1) / 2
+            require(abs(grid - round(grid)) < 1e-6, f"Off-grid mounting hole in {name}")
         require(
             min(x - mw / 2, w - x - mw / 2, y - mh / 2, h - y - mh / 2) >= 0.65,
             f"Thin mounting edge in {name}",
@@ -172,6 +178,10 @@ def read_plots(folder, name, fab=AFTER_DARK):
     faces = []
     for side in "tb":
         art = {}
+        # read_art mirrors the back for viewing, so its hole keepouts must follow.
+        keep = usable - clearance
+        if side == "b":
+            keep = keep.transformed(db.Trans(db.Trans.M90, round(w * U), 0))
         for layer, ext in [("Cu", "l"), ("Mask", "s"), ("SilkS", "o")]:
             r = read_art(
                 file("g" + side + ext),
@@ -180,7 +190,6 @@ def read_plots(folder, name, fab=AFTER_DARK):
                 w,
                 (mw, mh),
             )
-            keep = usable - clearance
             require(
                 not r.is_empty() and (r - keep).is_empty(),
                 f"{name} {side} {layer} edge clearance",

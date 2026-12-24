@@ -25,6 +25,12 @@ Suggested fabrication note for the order
 
 Review both sides of the production files for clipped lettering, removed isolated features, filled mask openings, marks and the correct non-plated holes or slots. JLCPCB lists [standard mask, legend and routing capabilities](https://jlcpcb.com/capabilities/pcb-capabilities), [KiCad drill export settings](https://jlcpcb.com/help/article/how-to-generate-gerber-and-drill-files-in-kicad-9), [board marking options](https://jlcpcb.com/help/article/how-to-mark-on-pcb) and [production file confirmation](https://jlcpcb.com/help/article/how-to-confirm-the-production-file).
 
+## Big Kick and Shockwave · 2 HP
+
+Choose [gold hatch J1.1](01-hatch/production/big-kick-2hp-revJ1.1.zip) or [black relief J3.1](03-relief/production/big-kick-2hp-revJ3.1.zip). Each ZIP contains both faces of one 9.80 × 128.50 mm blank. [Compare the finishes](finishes.html#big-kick-2hp).
+
+These revisions replace the four-hole J1 and J3 boards. The two Ø3.40 mm non-plated holes sit at x = 2.42 mm and y = 3.00 and 125.50 mm from the upper left of Big Kick. They appear on the right when Shockwave faces out. Check screw head clearance next to neighbouring panels.
+
 ## Three individual 1 HP boards
 
 | Front / reverse | Gold hatch | Black relief |

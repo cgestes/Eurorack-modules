@@ -9,7 +9,7 @@ from shapely import box
 
 from artwork import ROOT, STUDIES, U, lettering, read_study, region
 from geometry import LIMIT, repair, separate
-from sizes import DESIGNS, FRAME, mount_size, outlines, size
+from sizes import BIG_KICK, DESIGNS, FRAME, mount_size, outlines, size
 
 WIDTH = {14: 70.8, 12: 60.6, 8: 40.3}
 PANELS = {"bruitale-14hp": 14, "compactor-12hp": 12, "jackhammer-8hp": 8}
@@ -26,6 +26,12 @@ class Process:
     silk_gap: int
     routing_allowance: float = 0
 
+    def revision_for(self, name):
+        # Distinguish the two-hole releases from the original four-hole ZIPs.
+        if name == BIG_KICK and self != AFTER_DARK:
+            return self.revision + ".1"
+        return self.revision
+
 
 AFTER_DARK = Process("A", "Clear", "Black", LIMIT, 100)
 JLCPCB = Process(
@@ -37,6 +43,9 @@ RELIEF = replace(JLCPCB, revision="J3")
 def dimensions(name, fab=AFTER_DARK):
     if name in DESIGNS or name == FRAME:
         w, h, mounts = size(name)
+        if name == BIG_KICK and fab != AFTER_DARK:
+            # One M3 hole per rail at the left 2 HP position. Keep Rev A intact.
+            mounts = [(2.42, 3), (2.42, 125.5)]
         # Retain the 5.08 mm rail pitch, including when both edges are trimmed.
         if name != FRAME and DESIGNS[name][0] * 5.08 - w < fab.routing_allowance:
             w = round(w - 0.2, 3)
@@ -148,7 +157,7 @@ def make_board(name, folder, faces, fab=AFTER_DARK):
         f.write(
             PREAMBLE.format(
                 name=name,
-                revision=fab.revision,
+                revision=fab.revision_for(name),
                 core=fab.core,
                 mask=fab.mask,
                 mask_desc=fab.mask.lower(),

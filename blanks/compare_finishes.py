@@ -21,7 +21,7 @@ from sizes import mount_size
 from verify import read_plots, require
 
 
-def encode(name, face):
+def encode(name, face, *, back):
     """Preserve antialiasing on each material independently in R, G and B."""
     width, height, holes = dimensions(name, JLCPCB)
     scale = 23 if width < 11 else 17 if width < 42 else 11
@@ -52,6 +52,8 @@ def encode(name, face):
     ctx.set_line_width(mh)
     d = (mw - mh) / 2
     for x, y in holes:
+        if back:
+            x = width - x
         ctx.move_to(x - d, y)
         ctx.line_to(x + d, y)
     ctx.stroke()
@@ -62,7 +64,7 @@ def encode(name, face):
 
 def encode_pair(args):
     folder, name, variant, fab, cache = args
-    archive = folder / variant / "production" / f"{name}-rev{fab.revision}.zip"
+    archive = folder / variant / "production" / f"{name}-rev{fab.revision_for(name)}.zip"
     report = json.loads((folder / variant / name / "checks.json").read_text())
     key = digest(archive)
     require(report["zip_sha256"] == key, name + " ZIP changed")
@@ -75,7 +77,8 @@ def encode_pair(args):
                 all(Path(p).name == p for p in z.namelist()), "Unexpected archive path"
             )
             z.extractall(tmp)
-        pair = [encode(name, face) for face in read_plots(Path(tmp), name, fab)]
+        faces = read_plots(Path(tmp), name, fab)
+        pair = [encode(name, face, back=i == 1) for i, face in enumerate(faces)]
     if path:
         path.write_text(json.dumps(pair))
     return pair

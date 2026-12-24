@@ -133,7 +133,7 @@ def one(job, cli, release, fab=AFTER_DARK):
                 faces = drawings(job, directory)
             board = make_board(job, stage / "project", faces)
         (local / "production").mkdir()
-        archive = local / "production" / f"{job}-rev{fab.revision}.zip"
+        archive = local / "production" / f"{job}-rev{fab.revision_for(job)}.zip"
         for attempt in range(3):
             plots = stage / f"plots{attempt}"
             drc = export(cli, board, plots)
