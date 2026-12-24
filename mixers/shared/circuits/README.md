@@ -26,7 +26,7 @@ The earlier Doseur P4 adds [22 test pads](../../archive/previous-layouts/B-MIX-P
 
 Doseur uses 0402 packages for 448 resistors and capacitors previously in 0603. C718, C721 and R776 stay in 0603. Larger parts, values and Doseur Send passives are unchanged. The peak comparators at Doseur U710 and Doseur Send U702 and U704 are now LM2903B in VSSOP-8. Doseur CV carries the new revision number.
 
-J703 sits at x = 28.05 mm, clear of the second row of RV701 contacts. Each pair of output LEDs is centred at y = 106.40 mm. The rack illustration and system drawings predate these changes.
+The A2.9 layout placed J703 at x = 28.05 mm. The [P5.1 front](../../docs/panels/PREPARATION.md) now puts J703 at (44.60, 113.10) mm and RV701 at (29.80, 113.80) mm. Each pair of output LEDs is centred at y = 106.40 mm. The archived A2 rack and system drawings predate these changes.
 
 This layout generates J709–J712 in [layout.py](../tools/stack/layout.py). The [original P1–P3 pinout](../../archive/previous-layouts/B-MIX/Stack.csv) is specific to these boards. The [comparison with the A2.9 source](../../archive/previous-layouts/B-MIX/A2.9-report.md) covers every circuit pin.
 

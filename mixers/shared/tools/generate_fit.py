@@ -1,10 +1,10 @@
-"""Generate a paper fit check from the panel map and candidate parts, without a PCB."""
+"""Draw the physical control bodies at their released Face PCB positions and angles."""
 
 import csv
 from html import escape
 
 import pcbnew as p
-from projects import CIRCUITS as CAD, FOOTPRINTS as LIB
+from projects import CIRCUITS as CAD, FOOTPRINTS as LIB, PRODUCTS
 from values import DISPLAY
 
 ink = "#162f40"
@@ -70,7 +70,7 @@ def hardware(part, x, y, turn):
     svg.append("</g>")
 
 
-text(13, 15, "A2   /   Panel hardware", 6, ink, 700)
+text(13, 15, "Doseur   /   Panel hardware", 6, ink, 700)
 text(197, 14, "1 : 1     •     FIT STUDY", 3.3, green, 700, "end")
 text(
     13,
@@ -104,17 +104,24 @@ for m, w, hp in [("B-CV", 40.32, 8), ("B-MIX", 50.48, 10), ("B-SEND", 70.8, 14)]
         700,
         "middle",
     )
+    board = p.LoadBoard(str(PRODUCTS[m] / "Face/Face.kicad_pcb"))
     for row in rows:
         if row["module"] != m:
             continue
-        ref = row["symbol_refs"].split()[0]
+        refs = row["symbol_refs"].split()
+        ref = refs[0]
+        components = [board.FindFootprintByReference(r) for r in refs]
+        # All three board generators use a front-panel origin at (100, 40).
+        for axis, origin in (("x", 100), ("y", 40)):
+            actual = sum(getattr(c.GetPosition(), axis) for c in components) / (len(refs) * 1e6)
+            assert abs(actual - origin - float(row[axis + "_mm"])) <= .005, (m, refs, axis)
         x, y = x0 + float(row["x_mm"]), 37 + float(row["y_mm"])
         if ref.startswith("D"):
             circle(x, y, 1, rust)
             continue
-        hardware(
-            parts[m, ref], x, y, 180 if m == "B-CV" and ref.startswith("RV") else 0
-        )
+        component = components[0]
+        assert component.GetFPID().GetLibItemName() == parts[m, ref], (m, ref)
+        hardware(parts[m, ref], x, y, -component.GetOrientationDegrees() % 360)
     x0 += w + 10
 text(13, 175, "Bracket slot centres", 4, ink, 700)
 text(
@@ -131,12 +138,12 @@ for x, name, t, info in [
     hardware(name, x, 193, -90)
     text(x, 209, t, 3.1, green, 700, "middle")
     text(x, 215, info, 2.7, ink, 400, "middle")
-text(13, 228, "Dry fit before layout", 4, ink, 700)
+text(13, 228, "Dry fit before assembly", 4, ink, 700)
 for i, (m, msg) in enumerate(
     [
         (
             "Doseur",
-            "Check switch reach with plugs inserted. A 12 mm washer extends past the right edge.",
+            "Check J703 at far right, RV701 pointer and switch reach. Use washers under 11.76 mm.",
         ),
         (
             "Doseur CV",

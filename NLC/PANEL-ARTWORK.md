@@ -1,5 +1,7 @@
 # MODUL.ARCORE illustrated panel family
 
+The [shared panel guide](../PANEL-STYLE.md) includes the full circuit logo for new modules. The existing NLC fronts keep their original three dots, wordmark and NLC credit.
+
 The panels extend the mechanical drawings and flowing signal patterns of [Blanks de dingue](../blanks/README.md). They use opaque black solder mask, exposed ENIG gold and white DIN lettering. The drawings are original vector geometry in [panel_illustrations.py](scripts/panel_illustrations.py), exported into native KiCad polygons and manufacturing layers. Dark copper relief in the preview is illustrative; its visibility depends on the fabricator's black mask.
 
 | Module | Drawing |

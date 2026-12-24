@@ -117,8 +117,8 @@
     "geometry": {
       "pad": 3497,
       "part": 1138,
-      "trace": 7708,
-      "via": 2393,
+      "trace": 7676,
+      "via": 2403,
       "zone": 33
     },
     "hole_to_smd_mm": 0.2266,
@@ -135,11 +135,11 @@
   ],
   "inputs": {
     "Doseur": {
-      "B-MIX-P5-Gerbers.zip": "b8c11e74e8a30a4e9aab35bee0fcce74cef82e68f5e57b26da80b105a1e89845",
+      "B-MIX-P5-Gerbers.zip": "b32346c64e206226513c7763c2a673dcd20411ecdcf54a19096c29afa6436651",
       "BOM.csv": "9ee4008f0aa116f0f127a639cb169bff0f11f5409fcbbe2392acfceaa7e4905a",
-      "CPL.csv": "e22e2cb2d2f7dceb3a63a94b202a44f2249933dbac132038a3c62313ae7f74db",
+      "CPL.csv": "d81fa24160690f5ccf327703df4a255bec35936ffe598e6dd3add19517d4e7b3",
       "catalog": "cb01a30890c82c25702f902e449186e11c1bd5f2ba9feb1583faf45affc36c1c",
-      "panel": "33fc10ed8a27e7daa01451e5f010db9cb6f49bfab7c5c2b7ec100d2d683ce8d1"
+      "panel": "95b1711921c60733a4ae7c4f8f840b8937fd83efefcee6ce676883a61cbf320c"
     },
     "Doseur-CV": {
       "B-CV-P2-Gerbers.zip": "98845427a338d6af574a1bd8a504a2f22ea535f6697b0d7cbd8ef1435381adc8",
@@ -158,19 +158,19 @@
   },
   "orders": {
     "BOM.csv": "158427ae2abb35e767bdda8a1c2a9c0058e7d48a638038844f8dc862e7a1842a",
-    "CPL.csv": "9ed506ef2f986902c5333cb2b3d7adefc6d0c4ccc7444fef4c5efd321827abff",
-    "Doseur-Set-P5-P2-Gerbers.zip": "ce3ea530914ea8013c0a45657fabb1f16c7756a87e6a2cecf95c5af7e3cbba26"
+    "CPL.csv": "7cc0fe84c7b62341aa1f24c8eb7e73789b2199e1c3d12c7da330852e5bbed3dd",
+    "Doseur-Set-P5-P2-Gerbers.zip": "302a60c7507f9a7e98942eac13c51cac6411bc0e57946b5ebb41c35534812340"
   },
   "paste_flashes": 2412,
   "plots": {
     "-NPTH.drl": 216,
-    "-PTH.drl": 3300,
-    ".g1": 3332,
-    ".g2": 4152,
-    ".gbl": 4796,
+    "-PTH.drl": 3310,
+    ".g1": 3347,
+    ".g2": 4162,
+    ".gbl": 4800,
     ".gbo": 9524,
     ".gbs": 1217,
-    ".gtl": 11176,
+    ".gtl": 11155,
     ".gto": 8527,
     ".gtp": 2412,
     ".gts": 3577,

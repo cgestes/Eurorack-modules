@@ -2,7 +2,9 @@
 
 [**Factory Gerber ZIP**](Order/Doseur-Set-P5-P2-Gerbers.zip) · [Machine BOM](Order/BOM.csv) · [Top placement CSV](Order/CPL.csv) · [Validation](Validation.json) · [Cost comparison](../docs/Sourcing.md)
 
-Each panel yields one Doseur P5, one Send P2 and one CV P2. For five complete sets, request **five panels with six different designs each**. Use all three files above together. For different quantities, use the [individual orders](../README.md#individual-orders).
+Each electronics panel yields one Doseur P5.1, one Send P2 and one CV P2. For five complete sets, request **five panels with six different designs each**. Use all three files above together. For different quantities, use the [individual orders](../README.md#individual-orders).
+
+The [three front panels](../docs/panels/PREPARATION.md) are separate bare PCB orders. Use the P5.1 front with the headphone jack at the right. The six-board order keeps the P5-P2 filename, so keep its Gerbers and placement CSV together.
 
 ## Quoting and placement
 
@@ -20,7 +22,7 @@ The **first digit after the letters** in a factory reference identifies the colu
 
 | Column from left | First digit | Factory → local | Hand assembly |
 |---|---:|---|---|
-| [Doseur P5](../Doseur/README.md) | 1 | C1713 → C713 | [56 parts](../Doseur/Hand-fit.csv) |
+| [Doseur P5.1](../Doseur/README.md) | 1 | C1713 → C713 | [56 parts](../Doseur/Hand-fit.csv) |
 | [Send P2](../Doseur-Send/README.md) | 2 | C2706 → C706 | [39 parts](../Doseur-Send/Hand-fit.csv) |
 | [CV P2](../Doseur-CV/README.md) | 3 | C3704 → C704 | [24 parts](../Doseur-CV/Hand-fit.csv) |
 

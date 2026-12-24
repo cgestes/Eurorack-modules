@@ -1,4 +1,4 @@
-"""Regenerate the current A2 panels and mechanical coordinates in a new directory."""
+"""Reproduce the historical A2 study. Use panel_lines.py for current Doseur fronts."""
 import csv
 from pathlib import Path
 import sys

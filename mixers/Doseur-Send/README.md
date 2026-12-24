@@ -2,6 +2,8 @@
 
 [Factory Gerber ZIP](Order/B-SEND-P2-Gerbers.zip) · [Machine BOM](Order/BOM.csv) · [Top placement](Order/CPL.csv) · [Build guide and schematic](Build.pdf) · [Hand assembly](Hand-fit.csv)
 
+[Separate front panel ZIP](FrontPanel/Doseur-Send-Front-P2-Gerbers.zip) · [Front and hardware](../docs/panels/PREPARATION.md) · [Front checks](FrontPanel/Validation.json)
+
 [Face](Face/Face.kicad_pcb) · [Engine](Engine/Engine.kicad_pcb) · [Order panel](Panel/Panel.kicad_pcb) · [KiCad schematic](Schematic/B-SEND.kicad_pro) · [Rear view](Rear.png) · [Validation](Validation.json)
 
 Prototype for Doseur P5. The A2.9 circuit at 50dff7c supplies 273 parts and 820 pins. The board adds four stack connectors and 12 test pads. 201 passives use the smaller P5 footprints. The original component values, circuit connections and cable pin numbers are unchanged.

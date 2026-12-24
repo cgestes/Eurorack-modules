@@ -151,7 +151,7 @@ def core(name):
     b.GetDesignSettings().SetAuxOrigin(vec(X, Y + H))
     title = b.GetTitleBlock()
     title.SetTitle("Doseur   /   " + name)
-    title.SetRevision("A2.10   P5")
+    title.SetRevision("A2.10   P5.1" if name == "Face" else "A2.10   P5")
     b.SetTitleBlock(title)
     for d in list(b.GetDrawings()):
         if d.GetLayer() == p.Edge_Cuts:

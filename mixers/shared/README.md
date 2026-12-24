@@ -30,7 +30,7 @@ Generate drafts in new directories to leave the checked-in projects untouched.
 
 ```sh
 python3 shared/tools/generate_kicad.py ../tmp/mixers-cad
-python3 shared/tools/generate_panels.py ../tmp/mixers-panels
+python3 shared/tools/panel_lines.py ../tmp/mixers-panels
 ```
 
-The second command rebuilds the three front panels and the table of centres. The panel style derives from the [B:RAID design family](https://github.com/cgestes/bartinstruments/tree/9a3b78a30e3ed14c6deba0d5e11b3d62f1b16175/MATRIX%20MIXER/rev2.1).
+The second command uses the [panel environment](../../NLC/BUILD.md) and [current control positions](circuits/Panel-map.csv) to render the three illustrated fronts. See [front-panel fabrication](../docs/panels/PREPARATION.md) for the KiCad and Gerber exports. The older `generate_panels.py` recreates the A2 study derived from [B:RAID](https://github.com/cgestes/bartinstruments/tree/9a3b78a30e3ed14c6deba0d5e11b3d62f1b16175/MATRIX%20MIXER/rev2.1).

@@ -12,11 +12,42 @@ from shapely.ops import unary_union
 import cairosvg
 from panel_illustrations import embellish,jack_outline,label_boxes,TITLES,MOTIFS,NATURAL_TAGLINES,tagline,natural_tagline
 
+def rack_mounts(hp, width):
+    """One screw per rail below 8 HP. Preserve the fixed grid on even widths."""
+    if hp < 8:
+        # Lower of the two middle grid points on even widths (x = 7.5 at 4 HP).
+        columns = (round(2.42 + ((hp - 1) // 2) * 5.08, 2),)
+    else:
+        columns = (7.45, width - 7.45)
+    # A horizontal slot would run off the edge on the narrowest panels.
+    a, b = (3.4, 3.4) if hp <= 2 else (5, 3.25)
+    return [('rail', x, y, a, b) for y in (3, 125.5) for x in columns]
+
 def holes(d):
-    # Fixed threaded rails use x = 7.5 + n * 5.08 mm, not the 4 HP centre.
-    rail_x=(7.5,) if d['hp']==4 else (7.45,d['width']-7.45)
-    out=[('rail',x,y,5,3.25) for y in (3,125.5) for x in rail_x]
+    out=rack_mounts(d['hp'],d['width'])
     return out+[(c['ref'],c['x'],c['y'],c['hole'],c['hole']) for c in d['controls']]
+
+def family_mark(width):
+    """Full Blanks de dingue front signature, from blanks/signals.py and jlcpcb_fab.py."""
+    c=width/2
+    text=lettering('MODUL.ARCORE',c,121.95,3.45,16.5,gap=.22)
+    accent=db.Region()
+    for y in (119.45,120.8,122.15):
+        accent+=region(Point(c-10.35,y).buffer(.49))
+    x=c+9.55
+    pad=Point(x+3.3,119.54)
+    trace=LineString([(x,121.1),(x+1.75,121.1),(x+3.3,119.54)]).buffer(.135)
+    accent+=region((trace|pad.buffer(.615))-pad.buffer(.345))
+    return text,accent
+
+def nlc_mark(width,compact=False):
+    """White lettering and three exposed-gold dots in panel coordinates (mm)."""
+    text=lettering('MODUL.ARCORE',12.25 if compact else width/2+1,121.35,
+                   2.3 if compact else 3.4,12.9 if compact else 18.3,gap=.20)
+    dots=db.Region()
+    for y in (119.15,120.1,121.05):
+        dots+=region(Point(4.9 if compact else width/2-10.35,y).buffer(.25))
+    return text,dots
 
 def artwork(d):
     w,h=d['width'],d['height'];gold,white,outlines=db.Region(),db.Region(),db.Region()
@@ -104,8 +135,9 @@ def artwork(d):
                 gold+=base.curve([x-.85,x,x+.85],[ymid+.15,ymid+1.1,ymid+.15],.26)
     # A quiet family mark occupies the final free band on every width.
     white+=lettering('NLC',2.5 if d['hp']==4 else 3.5,121.35,1.9 if d['hp']==4 else 2.2,3 if d['hp']==4 else 4)
-    white+=lettering('MODUL.ARCORE',12.25 if d['hp']==4 else w/2+1,121.35,2.3 if d['hp']==4 else 3.4,12.9 if d['hp']==4 else 18.3,gap=.20)
-    for y in (119.15,120.1,121.05):gold+=region(Point(4.9 if d['hp']==4 else w/2-10.35,y).buffer(.25))
+    mark,dots=nlc_mark(w,d['hp']==4)
+    white+=mark
+    gold+=dots
     hole_margin=.55
     hole_geo=[LineString([(x-(a-b)/2,y),(x+(a-b)/2,y)]).buffer(b/2+hole_margin,quad_segs=48) for _,x,y,a,b in holes(d)]
     allowed=region(box(.6,.6,w-.6,h-.6).difference(unary_union(hole_geo)))
@@ -132,22 +164,17 @@ def hardware(d):
         else:out.append(f'<circle cx="{x}" cy="{y}" r="4.2" fill="url(#metal)"/><circle cx="{x}" cy="{y}" r="2.65" fill="#222827"/><path d="M{x},{y} l0,-4.2" stroke="#bec6c4" stroke-width="2.6" stroke-linecap="round"/>')
     return ''.join(out)
 
-def svg(d,cu,gold,white,assembled):
+def face_svg(d,cu,gold,white):
     w,h=d['width'],d['height']
     hs=''.join(f'<rect x="{x-a/2}" y="{y-b/2}" width="{a}" height="{b}" rx="{b/2}" fill="#e8e5dc"/>' for _,x,y,a,b in holes(d))
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}mm" height="{h}mm" viewBox="0 0 {w} {h}"><defs><radialGradient id="knob"><stop stop-color="#363a39"/><stop offset=".8" stop-color="#151818"/><stop offset="1" stop-color="#292e2d"/></radialGradient><linearGradient id="metal" x2="1" y2="1"><stop stop-color="#e1e2db"/><stop offset=".45" stop-color="#777f7b"/><stop offset=".6" stop-color="#e6e8df"/><stop offset="1" stop-color="#888e88"/></linearGradient></defs><rect width="{w}" height="{h}" fill="{base.BLACK}"/><path d="{base.path(cu)}" fill="#191b1c" fill-rule="evenodd"/><path d="{base.path(gold)}" fill="{base.GOLD}" fill-rule="evenodd"/><path d="{base.path(white)}" fill="{base.WHITE}" fill-rule="evenodd"/>{hs}<g id="hardware">{hardware(d) if assembled else ''}</g></svg>'''
+    return f'''<rect width="{w}" height="{h}" fill="{base.BLACK}"/><path d="{base.path(cu)}" fill="#191b1c" fill-rule="evenodd"/><path d="{base.path(gold)}" fill="{base.GOLD}" fill-rule="evenodd"/><path d="{base.path(white)}" fill="{base.WHITE}" fill-rule="evenodd"/>{hs}'''
 
-def kicad(d,cu,gold,white):
-    slug=d['slug'];w,h=d['width'],d['height'];out=ROOT/slug/'panel'
-    def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,'modul.arcore/'+slug+'/panel/'+key))
-    s=[f'''(kicad_pcb (version 20241229) (generator "modul_arcore") (general (thickness 1.6)) (paper "A4")
-    (title_block (title "{d['name']} / MODUL.ARCORE / {d['hp']}HP") (rev "A0 prototype") (comment 1 "Black mask / ENIG / white legend. Fit not bench verified."))
-    (layers (0 "F.Cu" signal) (2 "B.Cu" signal) (5 "F.SilkS" user "F.Silkscreen") (7 "B.SilkS" user "B.Silkscreen") (1 "F.Mask" user) (3 "B.Mask" user) (13 "F.Paste" user) (15 "B.Paste" user) (25 "Edge.Cuts" user) (31 "F.CrtYd" user) (33 "B.Fab" user) (35 "F.Fab" user))
-    (setup (stackup (layer "F.SilkS" (type "Top Silk Screen") (color "White")) (layer "F.Paste" (type "Top Solder Paste")) (layer "F.Mask" (type "Top Solder Mask") (color "Black") (thickness 0.01)) (layer "F.Cu" (type "copper") (thickness 0.035)) (layer "dielectric 1" (type "core") (thickness 1.51) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02)) (layer "B.Cu" (type "copper") (thickness 0.035)) (layer "B.Mask" (type "Bottom Solder Mask") (color "Black") (thickness 0.01)) (layer "B.Paste" (type "Bottom Solder Paste")) (layer "B.SilkS" (type "Bottom Silk Screen") (color "White")) (copper_finish "ENIG") (dielectric_constraints no)) (pad_to_mask_clearance 0)) (net 0 "")''']
-    s.append(f'(gr_rect (start 50 50) (end {50+w} {50+h}) (stroke (width .05) (type default)) (fill none) (layer "Edge.Cuts") (uuid "{uid("edge")}"))')
-    for i,(name,x,y,a,b) in enumerate(holes(d)):
-        shape='circle' if a==b else 'oval';drill=str(a) if a==b else f'oval {a} {b}'
-        s.append(f'(footprint "PanelAperture" (layer "F.Cu") (uuid "{uid(name+str(i))}") (at {50+x} {50+y}) (attr board_only exclude_from_pos_files exclude_from_bom) (pad "" np_thru_hole {shape} (at 0 0) (size {a} {b}) (drill {drill}) (layers "*.Cu" "*.Mask")))')
+def svg(d,cu,gold,white,assembled):
+    w,h=d['width'],d['height']
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}mm" height="{h}mm" viewBox="0 0 {w} {h}"><defs><radialGradient id="knob"><stop stop-color="#363a39"/><stop offset=".8" stop-color="#151818"/><stop offset="1" stop-color="#292e2d"/></radialGradient><linearGradient id="metal" x2="1" y2="1"><stop stop-color="#e1e2db"/><stop offset=".45" stop-color="#777f7b"/><stop offset=".6" stop-color="#e6e8df"/><stop offset="1" stop-color="#888e88"/></linearGradient></defs>{face_svg(d,cu,gold,white)}<g id="hardware">{hardware(d) if assembled else ''}</g></svg>'''
+
+def rear_credit(d):
+    w,slug=d['width'],d['slug']
     back=lettering('MODUL.ARCORE / '+d['name'],w/2,15,2,min(w-8,52))
     back+=lettering('NLC CIRCUIT / A0 PROTOTYPE',w/2,18,1.8,min(w-8,32))
     if slug=='bindubba':
@@ -158,6 +185,20 @@ def kicad(d,cu,gold,white):
         back=lettering('MODUL.ARCORE',w/2,8.5,1.8,w-4)
         back+=lettering('NLC / A0',w/2,11,1.8,10)
     if slug=='hypster':back+=lettering('IAN FRITZ DESIGN',w/2,19.8,1.8,20)
+    return back
+
+def kicad(d,cu,gold,white,*,directory=None,revision='A0 prototype',rear=None):
+    slug=d['slug'];w,h=d['width'],d['height'];out=directory or ROOT/slug/'panel'
+    def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,'modul.arcore/'+slug+'/panel/'+key))
+    s=[f'''(kicad_pcb (version 20241229) (generator "modul_arcore") (general (thickness 1.6)) (paper "A4")
+    (title_block (title "{d['name']} / MODUL.ARCORE / {d['hp']}HP") (rev "{revision}") (comment 1 "Black mask / ENIG / white legend. Fit not bench verified."))
+    (layers (0 "F.Cu" signal) (2 "B.Cu" signal) (5 "F.SilkS" user "F.Silkscreen") (7 "B.SilkS" user "B.Silkscreen") (1 "F.Mask" user) (3 "B.Mask" user) (13 "F.Paste" user) (15 "B.Paste" user) (25 "Edge.Cuts" user) (31 "F.CrtYd" user) (33 "B.Fab" user) (35 "F.Fab" user))
+    (setup (stackup (layer "F.SilkS" (type "Top Silk Screen") (color "White")) (layer "F.Paste" (type "Top Solder Paste")) (layer "F.Mask" (type "Top Solder Mask") (color "Black") (thickness 0.01)) (layer "F.Cu" (type "copper") (thickness 0.035)) (layer "dielectric 1" (type "core") (thickness 1.51) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02)) (layer "B.Cu" (type "copper") (thickness 0.035)) (layer "B.Mask" (type "Bottom Solder Mask") (color "Black") (thickness 0.01)) (layer "B.Paste" (type "Bottom Solder Paste")) (layer "B.SilkS" (type "Bottom Silk Screen") (color "White")) (copper_finish "ENIG") (dielectric_constraints no)) (pad_to_mask_clearance 0)) (net 0 "")''']
+    s.append(f'(gr_rect (start 50 50) (end {50+w} {50+h}) (stroke (width .05) (type default)) (fill none) (layer "Edge.Cuts") (uuid "{uid("edge")}"))')
+    for i,(name,x,y,a,b) in enumerate(holes(d)):
+        shape='circle' if a==b else 'oval';drill=str(a) if a==b else f'oval {a} {b}'
+        s.append(f'(footprint "PanelAperture" (layer "F.Cu") (uuid "{uid(name+str(i))}") (at {50+x} {50+y}) (attr board_only exclude_from_pos_files exclude_from_bom) (pad "" np_thru_hole {shape} (at 0 0) (size {a} {b}) (drill {drill}) (layers "*.Cu" "*.Mask")))')
+    back=rear if rear is not None else rear_credit(d)
     back=repair(back,150).transformed(db.Trans(db.Trans.M90,round(w*U),0))
     for layer,r in [('F.Cu',cu),('F.Mask',gold),('F.SilkS',white),('B.SilkS',back)]:
         for n,poly in enumerate(r.each_merged()):

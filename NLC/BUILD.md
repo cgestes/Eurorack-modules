@@ -27,6 +27,8 @@ The illustrated family is defined in `scripts/panel_illustrations.py`, used by b
 
 After changing the mechanical guard, run KiCad Python `scripts/test_mechanical_envelope.py`. Its native-board negative controls require rejection of both a declared/native 113 mm board and a component moved above the rail envelope.
 
+After changing rack mounts, run `python3 scripts/test_panel_rails.py` in the panel environment with `kicad-cli` on PATH. It exports test panels from 1 to 9 HP, checks the [8 HP threshold](../PCB-DESIGN.md#panel-mounting) and verifies that two holes on the same rail fail.
+
 Native PCB/SCH files and reports are authoritative for the delivered A0. Router results require KiCad finishing and independent checks: router “0 violations” alone is not sufficient. The saved source BOM reviews explain deliberate electrical changes; bench verification remains outstanding.
 
 ## Manufacturing exports after the 2026-12-22 correction

@@ -66,7 +66,7 @@ def gerbers(plots, parts, panel, probe_count=20):
 
 
 def drills(plots, manual, slots=59):
-    # The original jack and dual-pot offsets all lie on the centreline.
+    # RV701 has symmetric horizontal tabs. Reflection preserves the pair.
     # Reverse X for the left panel half before evaluating G85 centres and cutter travel.
     drill = next(plots.glob("*-PTH.drl")).read_text()
     transformed = [

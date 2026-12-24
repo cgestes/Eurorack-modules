@@ -35,13 +35,16 @@ def check_slots(drill, name, hand, face_count=59):
     for row in hand:
         if row["Board"] == name and row["Footprint"] in layout:
             assert row["Side"] == "Top"
-            # Both Alpha tabs are symmetric about the shaft.
-            assert float(row["Rotation"]) == 0 or (
-                row["Footprint"].startswith("Alpha_") and float(row["Rotation"]) == 180
-            )
             x, y = um(row["Mid X mm"]), um(row["Mid Y mm"])
             width, height, offsets = layout[row["Footprint"]]
-            expected.update((x, y + dy, width, height) for dy in offsets)
+            angle = float(row["Rotation"])
+            if row["Footprint"].startswith("Alpha_") and angle in (90, 270):
+                # RV701 has its pins above the shaft. Its symmetric tabs
+                # now run horizontally, including on the reflected carrier.
+                expected.update((x + dx, y, height, width) for dx in offsets)
+            else:
+                assert angle == 0 or (row["Footprint"].startswith("Alpha_") and angle == 180)
+                expected.update((x, y + dy, width, height) for dy in offsets)
     assert sum(expected.values()) == (face_count if name == "Face" else 0)
 
     assert "METRIC" in drill.splitlines()

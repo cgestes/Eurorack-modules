@@ -1,8 +1,24 @@
-# Doseur panel fit and hardware
+# Doseur front panels and hardware
 
-[Current modules](../../README.md) · [Rack view](B-MIX-A2-rack.png) · [Interactive panel study](B-MIX-A2.html)
+[Assembled rack](Assembled.png) · [Bare artwork](Bare.png) · [Bare SVG](Bare.svg) · [Style and logo](../../../PANEL-STYLE.md) · [Electronics orders](../../README.md)
 
-The A2 artwork predates the output peak warnings. Use the current panel centres below for the headphone jack and output lights.
+![Doseur front-panel artwork](Bare.png)
+
+Gold **L**, **R** and **PHONES** tabs and double rings identify outputs. Each bottle groups a stereo input pair with its toggle. The shared [MODUL.ARCORE logo](../../../hardware/MODUL.ARCORE.svg) has three dots and a short circuit trace. The small black centre at the end of that trace is solder mask, with no hole in the panel.
+
+## Separate front-panel orders
+
+Upload one Gerber ZIP per design. Specify a bare two-layer 1.6 mm FR-4 panel, black solder mask on both sides, white silkscreen and ENIG. Keep the four 5 × 3.25 mm horizontal non-plated mounting slots. These fronts need no BOM, placement file or assembly. Each is 128.5 mm high.
+
+| Front | Width | Upload | Source | Plot checks |
+|---|---:|---|---|---|
+| CV P2 · 8 HP | 40.32 mm | [Gerbers](../../Doseur-CV/FrontPanel/Doseur-CV-Front-P2-Gerbers.zip) | [KiCad](../../Doseur-CV/FrontPanel/doseur-cv-panel.kicad_pro) | [18 controls + 4 slots](../../Doseur-CV/FrontPanel/Validation.json) |
+| Doseur P5.1 · 10 HP | 50.48 mm | [Gerbers](../../Doseur/FrontPanel/Doseur-Front-P5.1-Gerbers.zip) | [KiCad](../../Doseur/FrontPanel/doseur-panel.kicad_pro) | [36 controls + 4 slots](../../Doseur/FrontPanel/Validation.json) |
+| Send P2 · 14 HP | 70.80 mm | [Gerbers](../../Doseur-Send/FrontPanel/Doseur-Send-Front-P2-Gerbers.zip) | [KiCad](../../Doseur-Send/FrontPanel/doseur-send-panel.kicad_pro) | [27 controls + 4 slots](../../Doseur-Send/FrontPanel/Validation.json) |
+
+**Match the Doseur front to the Face PCB by the far-right headphone jack.** Moving J703 within the previous layout allowed only 0.15 mm before the dual pot pin courtyard. P5.1 swaps the controls and rotates RV701 with its pin rows towards the top. J703 is at X = 44.60, Y = 113.10 mm and RV701 is at X = 29.80, Y = 113.80 mm, measured from the front panel’s upper left. The Engine is unchanged.
+
+The PJ366ST body is 10 mm wide in the footprint, compared with 9 mm for a mono jack. Both footprints use the same nominal 6 mm barrel. The prototypes use Ø6.4 mm jack holes, Ø7.2 mm pot holes, Ø5.2 mm DW9 holes and Ø2.5 mm LED windows. Confirm these sizes on the purchased parts. The [Thonk switch listing](https://www.thonk.co.uk/shop/sub-mini-toggle-switches/) gives the pin pitch, and the DW2 drawing below is a family reference for the DW9.
 
 [Print the A4 fit study](../../shared/circuits/Checks/fit.svg) · [Panel centres](../../shared/circuits/Panel-map.csv) · [Part candidates](../../shared/circuits/Parts-review.csv) · [Shared hardware and NLC findings](../../../hardware/README.md)
 
@@ -21,9 +37,10 @@ The schematic candidates use Thonk Alpha pots (`Alpha_T18_single` on the 6 Doseu
 
 ## Mechanical checks first
 
-Print at 100% and check both 50 mm scales. This is a front view from the A2.9 panel map. Circles in orange mark LED windows. Confirm visibility of the paired emitters together with light pipes and panel thickness. Body outlines, shaft directions and washer clearance remain provisional. The drawing omits stack connectors.
+Print at 100% and check both 50 mm scales. The front view uses the current panel map and each saved Face PCB’s footprint rotations. Circles in orange mark LED windows. Confirm visibility of the paired emitters together with light pipes and panel thickness. Body outlines, shaft directions and washer clearance remain provisional. The drawing omits stack connectors.
 
-- **Doseur** has only 5.88 mm from pot centre to the right panel edge. A nominal 12 mm washer overhangs by 0.12 mm. Try a smaller washer, check nut and knob clearance, then test access to all six toggles with plugs installed. Verify that a T18 knob indexes correctly with the pin rows facing sideways.
+- **Doseur** has only 5.88 mm from each channel pot centre and J703 to the right panel edge. A nominal 12 mm washer overhangs by 0.12 mm. Try a smaller washer, check nut and knob clearance, then test access to all six toggles with plugs installed. Verify that a T18 knob indexes correctly with the pin rows facing sideways.
+- **Headphone clearance** is 14.82 mm centre to centre from J703 to RV701. A 10 mm plug collar and 9 mm knob leave 5.32 mm between them. The nearest main output is 12.29 mm from RV701. Try turning the volume with both jacks plugged and a Send fitted on the right. Check RV701 pointer indexing with the pins facing up.
 - **Doseur CV** has 10.95 mm between adjacent jack centres. Two nominal 9 mm bodies leave a 1.95 mm gap. A 1.70 mm stack pad in that gap would leave 0.25 mm total before tolerances. Keep that area clear until soldering and header access are proven.
 - **Doseur Send** needs matched left and right operation through the full travel of each dual pot. Check the two rows of contacts, tab slots and knob clearance.
 - Start with a nominal 10 mm pot seat and 9 mm jack body. Check jack spacers, protruding pins, DW9 seating height and LED alignment on actual parts before fixing board spacing. Test headphone jack J703 with a TRS plug. Sleeve is ground, ring is right and tip is left. Check dual-pot `RV701` body depth at the bottom of Doseur.
@@ -38,6 +55,8 @@ Meter a loose DW9 before mounting. Both outer terminals share ground in the sche
 
 ## Earlier A2.9 planning notes
 
+The [A2 rack](A2/B-MIX-A2-rack.png) and [interactive study](A2/B-MIX-A2.html) predate the final output lights and headphone layout. Use the front files above for fabrication.
+
 The following notes describe P1. The [current P5 pair](../../Doseur/README.md) uses two four-layer boards and a different stack pinout.
 
 Doseur P1 uses a four-layer Engine with a dedicated ground plane and a two-layer Face with ground pours. Check coupling from LED drive and headphone currents in the prototype. Plan for four layers on Doseur Send. Doseur has 24 chips, Doseur Send 11 and Doseur CV 7. Plan for a two-board stack per module. Typical idle current is 111 mA on +12 V and 77 mA on −12 V per Doseur (plus LEDs and headphones), 67 and 48 mA per Doseur Send, and 33 mA on +12 V per Doseur CV.
@@ -46,13 +65,17 @@ Each Doseur channel is one shared sheet with its own chips, capacitors and meter
 
 Keep the six A2 channel rows at 16 mm pitch and use a 110 mm maximum electronics height unless a case-specific fit check supports a different envelope. Recheck rail insertion and rear plug clearance. Review the corrected netlists, shared cable pinout, actual device pin functions and power paths before defining any stack wiring. Electrical rule checks alone cannot resolve the reported schematic issues.
 
-## Reproduce the preparation
+## Rebuild and verify
 
-From `mixers/`, run the following with KiCad 10 installed. The fit sheet generator reads the shared library and the two project CSVs. It writes only the static fit sheet.
+Run from `mixers/` with KiCad 10 on PATH, ngspice and the [NLC panel environment](../../../NLC/BUILD.md) active. The panel Python needs the [pinned packages](../../../NLC/bongo-fury/requirements.txt), Cairo and DIN fonts. KiCad Python reads the boards. The final command updates the previews, fit sheet, all three FrontPanel projects and their ZIPs.
 
 ```sh
 kp=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
-"$kp" ../hardware/check_panel_parts.py
-"$kp" shared/tools/generate_fit.py
+"$kp" ../hardware/check_panel_parts.py Doseur*/Face/Face.kicad_pcb
 python3 shared/circuits/Checks/verify.py
+python3 shared/tools/panel_lines.py docs/panels --fab "$kp"
 ```
+
+For a preview only, run `python3 shared/tools/panel_lines.py /tmp/doseur-preview`. The artwork comes from [panel_lines.py](../../shared/tools/panel_lines.py). [generate_fit.py](../../shared/tools/generate_fit.py) compares the map against all 81 fitted positions within 0.005 mm, using the midpoint of each LED pair.
+
+[panel_fab.py](../../shared/tools/panel_fab.py) runs native DRC, reopens the ZIP and compares its outline, drills, rail grid, front layers and logo with the drawing. It also checks the number, spacing and internal openings of letters cut out of the gold output tabs. The validation records bind each ZIP and panel to the corresponding Face PCB by SHA-256. Physical fit and supplier acceptance remain open.

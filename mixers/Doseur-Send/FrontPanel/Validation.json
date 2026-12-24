@@ -1,0 +1,103 @@
+{
+  "board_sha256": "22eed5b4615c27261e28f45fa8f8d2f2ea3ab7e7b6833befadd20939f754e603",
+  "controls": 27,
+  "drc_violations": 0,
+  "face_sha256": "8d09343d75f5566bc39141e166d8fab4e6c585a62cc3feea9c2ad4b50c18e908",
+  "front_revision": "P2",
+  "gerbers_sha256": "025313e09456a374ec32442160c6aa5c0171c5d0aa19f1fd3138f15fa0003b60",
+  "layers": {
+    "gtl": {
+      "aperture_flashes": 0,
+      "area_mm2": 1453.444098,
+      "relative_difference_from_source": 1.2843280515900082e-05
+    },
+    "gto": {
+      "aperture_flashes": 0,
+      "area_mm2": 166.996694,
+      "relative_difference_from_source": 2.4371709894015998e-06
+    },
+    "gts": {
+      "aperture_flashes": 31,
+      "area_mm2": 742.251146,
+      "relative_difference_from_source": 3.406898724180018e-05
+    }
+  },
+  "npth_count": 31,
+  "outline_matches": true,
+  "output_labels": {
+    "J401": "L",
+    "J402": "R",
+    "J501": "L",
+    "J502": "R",
+    "J601": "L",
+    "J602": "R"
+  },
+  "rail_grid": {
+    "drill_sha256": "fdf5e24d204b7415734f1186a7dacce1f61bb362a15f81052598b4bc3bbf7388",
+    "expected_slot_count": 4,
+    "minimum_nominal_clearance_mm": 0.1,
+    "passed": true,
+    "reference": "https://www.doepfer.de/a100_man/A100FP.gif",
+    "screw_diameter_mm": 3.0,
+    "slots": [
+      {
+        "fits": true,
+        "nominal_m3_radial_clearance_mm": 0.125,
+        "rail_grid_screw_centre_mm": [
+          7.5,
+          3.0
+        ],
+        "slot_centre_mm": [
+          7.45,
+          3.0
+        ]
+      },
+      {
+        "fits": true,
+        "nominal_m3_radial_clearance_mm": 0.125,
+        "rail_grid_screw_centre_mm": [
+          7.5,
+          125.5
+        ],
+        "slot_centre_mm": [
+          7.45,
+          125.5
+        ]
+      },
+      {
+        "fits": true,
+        "nominal_m3_radial_clearance_mm": 0.125,
+        "rail_grid_screw_centre_mm": [
+          63.38,
+          3.0
+        ],
+        "slot_centre_mm": [
+          63.35,
+          3.0
+        ]
+      },
+      {
+        "fits": true,
+        "nominal_m3_radial_clearance_mm": 0.125,
+        "rail_grid_screw_centre_mm": [
+          63.38,
+          125.5
+        ],
+        "slot_centre_mm": [
+          63.35,
+          125.5
+        ]
+      }
+    ]
+  },
+  "size_mm": [
+    70.8,
+    128.5
+  ],
+  "wordmark": {
+    "glyphs": 12,
+    "gold_dots": 3,
+    "min_gap_um": 220,
+    "trace_opening_um": 690
+  }
+}

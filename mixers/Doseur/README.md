@@ -1,14 +1,22 @@
-# Doseur P5 · A2.10 · 10 HP
+# Doseur P5.1 · A2.10 · 10 HP
 
 [**Factory upload ZIP**](Order/B-MIX-P5-Gerbers.zip) · [BOM](Order/BOM.csv) · [Top placement](Order/CPL.csv) · [Panel preview](Preview.png) · [Rear probe map](Test-points.svg) · [Rear render](Rear.png)
+
+[Separate front panel ZIP](FrontPanel/Doseur-Front-P5.1-Gerbers.zip) · [Front and hardware](../docs/panels/PREPARATION.md) · [Front checks](FrontPanel/Validation.json)
 
 **Order five copies of the single panel for five mixers. Fit only a P5 Face to a P5 Engine.** P5 changes the stack assignments. Mating it with P4 can ground an output or LED drive. The boards use straight unkeyed connectors, so check pin 1 on all four before applying power.
 
 [Face](Face/Face.kicad_pcb) · [Engine](Engine/Engine.kicad_pcb) · [Order panel](Panel/Panel.kicad_pcb) · [KiCad schematic](Schematic/B-MIX.kicad_pro) · [Schematic PDF](Schematic/B-MIX.pdf) · [Validation](Validation.json)
 
-## Final P5 changes
+## P5.1 headphone layout
 
-The circuit checks use the production schematic directly. Both raw power feeds have parallel vias. TP2 moved onto the existing −12A track and now clears TP21 by 3.20 mm edge to edge. OK_L clears the J602 locating hole by 0.320 mm. All test pads have courtyards and missing courtyards fail DRC. The panel tooling matches the updated expander panels. All 520 machine placements are unchanged from 61a5e44. The order now specifies Basic 1% resistors at 34 switch, filter and meter positions.
+Pair this Face with the **P5.1 front and P5 Engine**. The six channel knobs stay at X = 44.60 mm. The larger PJ366ST is below them at (44.60, 113.10), 16.55 mm right of its previous position. RV701 moves to (29.80, 113.80), pins upwards. The earlier Face and decorative front have the opposite arrangement. The Face silkscreen and electronics order filenames retain the P5 family name. Check J703 at the far right and the P5.1 revision in the KiCad title block. Use the ZIP and both CSVs from the same revision.
+
+The signal path and parts list are unchanged. U709, C708, C734, C735 and R745–R750 move with the controls. Both output traces stay on the rear copper, 3.10 mm left and 5.33 mm right from the series resistors to J703. Dry-fit a stereo plug, RV701 pointer, washers and the neighbouring Send before soldering.
+
+## P5 changes
+
+The circuit checks use the production schematic directly. Both raw power feeds have parallel vias. TP2 moved onto the existing −12A track and now clears TP21 by 3.20 mm edge to edge. OK_L clears the J602 locating hole by 0.320 mm. All test pads have courtyards and missing courtyards fail DRC. The panel tooling matches the updated expander panels. The order now specifies Basic 1% resistors at 34 switch, filter and meter positions.
 
 On P5 the CV and row ribbons can cover the centre pads. Probe with the signal ribbons unplugged when necessary. The power cable can remain fitted.
 
@@ -65,16 +73,16 @@ P5 starts at P4 R3, eb451d7. The [production schematic](Schematic/B-MIX.kicad_pr
 |---|---:|---:|---:|---:|---:|---:|
 | P4 R3 Face | 2 | 2698.166 | 269 | 160 | 0 / 0 / 0 | 46 |
 | P5 Face at 5469cda | 4 | 2531.535 | 281 | 171 | 0 / 0 / 0 | 46 |
-| [P5 Face](Face/Face.kicad_pcb) | 4 | 2521.083 | 281 | 171 | 0 / 0 / 0 | 46 |
+| [P5.1 Face](Face/Face.kicad_pcb) | 4 | 2461.909 | 291 | 181 | 0 / 0 / 0 | 46 |
 | P4 R3 Engine | 4 | 5886.112 | 617 | 283 | 0 / 0 / 0 | 10 |
 | P5 Engine at 5469cda | 4 | 6038.647 | 642 | 291 | 0 / 0 / 0 | 10 |
 | [P5 Engine](Engine/Engine.kicad_pcb) | 4 | 6061.367 | 646 | 291 | 0 / 0 / 0 | 10 |
 | P5 panel at 5469cda | 4 | 8570.182 | 923 | 462 | 0 / 0 / 0 | 56 |
-| [P5 factory panel](Panel/Panel.kicad_pcb) | 4 | 8582.450 | 927 | 462 | 0 / 0 / 0 | 56 |
+| [P5.1 factory panel](Panel/Panel.kicad_pcb) | 4 | 8523.277 | 937 | 472 | 0 / 0 / 0 | 56 |
 
 KiCad 10.0.5 passed ERC and zone-refilled DRC with schematic parity. For each half the check marks the other half off-board in a temporary schematic. For the panel it generates a connectivity-only schematic from the exported design, independently splits the nets by the P4 R3 board allocation minus TP9 and TP10 and re-exports all 1,696 pin assignments before DRC. This models the electrical separation before the headers mate. A separate transform check compares traces, vias, pad centres, drills, sides and zone outlines with the two standalone boards. Face In1 becomes panel In2 when flipped. Only the rail tooling is board-only.
 
-The earlier probe change at 61a5e44 removes 10.394 mm from Face and adds 21.552 mm to Engine, for a net increase of 11.158 mm on the panel. The three new signal vias serve VC1L, VC3L and VC4L. All 576 fitted parts keep the same footprints, sides, positions, rotations and pad nets as 5469cda. Measured via-hole to SMD land minima are 0.2849 mm on Face and 0.2750 mm on Engine. Every one of the 382 signal vias is within 2.93 mm of a ground via or pin. The order checks cover 1,293 numbered machine pads, 1,296 stencil apertures, all slot centres and sizes, the 20 probe openings and the supplier pad rotations. All 520 rotations and 448 part codes agree with the transformed R3 order. The other 72 comprise 34 Basic resistors and 38 same-grade substitutions listed above. Only R110, R310, R510 and R750 moved in the machine file.
+P5.1 moves two hand-fitted controls and ten machine placements relative to the preceding P5. The 576 parts retain their footprints, sides and pad nets. Measured via-hole to SMD land minima are 0.2849 mm on Face and 0.2750 mm on Engine. Every one of the 381 signal vias is within 2.93 mm of a ground via or pin. The order checks cover 1,293 numbered machine pads, 1,296 stencil apertures, all slot centres and sizes, the 20 probe openings and the supplier pad rotations. All 520 rotations and 448 part codes agree with the transformed R3 order. The other 72 comprise 34 Basic resistors and 38 same-grade substitutions listed above. Relative to transformed P4 R3, R110, R310 and R510 also moved, for 13 placements in total.
 
 ### Supply copper near the VCAs
 
@@ -96,8 +104,8 @@ The [track check](../docs/reviews/out/doseur-power.txt) reaches all 29 positive 
 | MX-8, MX-9 | Agree. Both finished boards have a dedicated In1 ground plane. Engine In2 adds −12A, +12A and +5C pours up to y = 99.5 mm, leaving the bus area and all three SSI2164 input regions clear of supply pours. Face In2 adds a +5C pour. These pours supplement the routed feeds. |
 | MX-10 | Agree. [Production rules](https://jlcpcb.com/capabilities/pcb-capabilities) use 0.15 mm trace, spacing, silk clearance and plated-pad ring, 0.28 mm plated-hole clearance, 0.20 mm via and NPTH clearance and 0.25 mm hole separation. No exclusions or reduced severities. J705–J707 shift 0.027 mm left to give the pin-1 marks 0.156 mm to the stack pads. |
 | MX-11, MX-12 | Agree. One customer panel with two designs, ordinary headers and all factory placements on top. Confirm the final JLCPCB preview. |
-| MX-13 | Agree. Side-by-side pairs at y = 106.40 mm, x = 11.12/12.20 and 22.94/24.02 mm, within the two 2.5 mm windows. J703 stays at x = 28.05 mm. All 36 panel centres pass. |
-| MX-14 | Agree. R750 moved 0.40 mm right. Its pad 1 clears the J702 sleeve by 0.805 mm. |
+| MX-13 | Agree. Side-by-side pairs at y = 106.40 mm, x = 11.12/12.20 and 22.94/24.02 mm, within the two 2.5 mm windows. P5.1 puts J703 at x = 44.60 mm. All 36 panel centres pass. |
+| MX-14 | Agree. With R750 relocated, the minimum through-hole pad to SMD pad gaps are 1.128 mm at J702, 0.810 mm at J703 and 0.695 mm at RV701, including its tabs. |
 | MX-15 | Already handled by cd4e2b3. See the subsequent [sourcing changes](../docs/Sourcing.md). |
 | MX-17 | Agree. A31/A32/A33 now carry OUT_L, GND and OUT_R. OUT_R is beside BUS_L, so include this pair in stereo separation tests. |
 
@@ -111,7 +119,7 @@ Start J703 tests with stereo dummy loads of 32 Ω or higher. At 16 Ω the full-v
 
 The [field comparison](Core/Coupling.csv) includes Fable’s P4 baseline at **29586de**, the original P5 at **5469cda** and the saved P5 boards with rear access. The [raw capacitances](Core/Rear-fields.csv) cover 52 Engine and four Face nodes for both P5 versions, keyed by board SHA-256 prefix. The solver uses a 2 mm margin and relative permittivity 4.4. The mesh is 0.05 mm except for the U502D and U602D positive inputs at 0.075 mm, matching the independent study. The gain estimate is 20 log₁₀(2πfRC). The frequency is 20 kHz. A blank pF entry means the solver reported no coupling above 0.00002 pF or the comparison predates that check. The model omits connector bodies, component parasitics and the assembled stack.
 
-| Coupling estimate at 20 kHz | Reviewed P4 | P5 at 5469cda | P5 rear |
+| Coupling estimate at 20 kHz | Reviewed P4 | P5 at 5469cda | P5.1 |
 |---|---:|---:|---:|
 | Worst other-channel or bus signal into 12 VCA inputs | −104.38 dB | −104.39 dB | −104.39 dB |
 | Worst coherent supply sum over six I/V nodes per side | −82.41 dB | −82.42 dB | −82.42 dB |
@@ -120,7 +128,9 @@ The [field comparison](Core/Coupling.csv) includes Fable’s P4 baseline at **29
 | Worst N_R leakage into its own I/V node | −84.82 dB | −94.37 dB | −94.37 dB |
 | BUS_L to U708D positive input | — | −88.02 dB | −87.91 dB |
 | BUS_R to U708B positive input | — | −91.27 dB | −91.27 dB |
-| Worst headphone feed to opposite feed | — | −88.91 dB | −88.91 dB |
+| Worst headphone feed to opposite feed | — | −88.91 dB | −98.39 dB |
+
+The four Face fields were solved again after moving the headphone controls. The 52 Engine fields are retained for the identical Engine file. The two feed-to-feed estimates with 8.5 kΩ are −100.96 and −98.39 dB. They cover board capacitance only.
 
 TP7 taps the lower BUS_L via at the bottom of the Engine. This keeps the pad away from the U708D positive input trace. That path increased by 0.11 dB relative to 5469cda. The −12A right-bus sum changed from −87.07 to −88.70 dB. The +12A left-bus sum changed from −91.61 to −91.63 dB. The +5C left-bus sum still dominates. The largest same-channel mute path is channel 5 left at −85.7 dB. The longest VCA input is 3.566 mm. The SSI2164 feedback branches and bypass returns pass the original checks.
 

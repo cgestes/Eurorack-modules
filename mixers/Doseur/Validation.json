@@ -242,12 +242,12 @@
       "audio": {
         "ground_pad_to_hole_max_mm": 2.8657,
         "ground_returns": {
-          "max_mm": 0.8654,
+          "max_mm": 0.9526,
           "pads": 6
         },
-        "ground_vias": 171,
-        "jack_L_mm": 2.6456,
-        "jack_R_mm": 8.5184,
+        "ground_vias": 181,
+        "jack_L_mm": 3.0979,
+        "jack_R_mm": 5.3253,
         "meter_output_parallel_mm_at_gap_le_0.45": 0,
         "pads_reached_without_220um_stubs": {
           "+12A": 1,
@@ -261,23 +261,23 @@
       "bridge_to_reflow_mm": 8.0032,
       "components": {
         "1206-1206": {
-          "gap_mm": 0.625,
+          "gap_mm": 7.5,
           "pair": [
             "C707",
-            "R747"
+            "C708"
           ],
           "target_mm": 0.35
         },
         "1206-chip": {
-          "gap_mm": 0.94,
+          "gap_mm": 0.965,
           "pair": [
-            "C707",
-            "C735"
+            "C735",
+            "R747"
           ],
           "target_mm": 0.25
         },
         "1206-so": {
-          "gap_mm": 0.625,
+          "gap_mm": 0.825,
           "pair": [
             "R747",
             "U709"
@@ -285,10 +285,10 @@
           "target_mm": 0.4
         },
         "1206-sot": {
-          "gap_mm": 3.1,
+          "gap_mm": 4.84903,
           "pair": [
-            "Q702",
-            "R750"
+            "C708",
+            "Q701"
           ],
           "target_mm": 0.2
         },
@@ -301,7 +301,7 @@
           "target_mm": 0.18
         },
         "chip-so": {
-          "gap_mm": 0.54,
+          "gap_mm": 0.52,
           "pair": [
             "C734",
             "U709"
@@ -345,8 +345,13 @@
         "hole_mm": 0.5436,
         "pad_mm": 1.2257
       },
-      "ground_vias": 171,
+      "ground_vias": 181,
       "hand": 46,
+      "hand_to_smd_mm": {
+        "J702": 1.1283,
+        "J703": 0.81,
+        "RV701": 0.695
+      },
       "hole_to_smd_mm": 0.2849,
       "layers": 4,
       "legends": {
@@ -370,16 +375,15 @@
         "priority_ink_margin_mm": {}
       },
       "schematic_parity": 0,
-      "sha256": "c6581d0cf8596ec2d7c9e7c360d63fe7a15f806b94a3a10c7d6852771a136e0d",
-      "signal_vias": 89,
-      "sleeve_to_R750_mm": 0.805,
+      "sha256": "827461b519cd61ec30bcf95c90a3df87a60f65b3ad47a8ace7b53bb122523a67",
+      "signal_vias": 88,
       "slots": {
         "count": 59,
         "minimum_nominal_ring_mm": 0.25
       },
-      "track_mm": 2521.083,
+      "track_mm": 2461.909,
       "unconnected_items": 0,
-      "vias": 281,
+      "vias": 291,
       "violations": 0
     },
     "Panel": {
@@ -387,20 +391,20 @@
         "hole_mm": 0.5436,
         "pad_mm": 1.2257
       },
-      "ground_vias": 462,
+      "ground_vias": 472,
       "hole_to_smd_mm": 0.275,
       "layers": 4,
       "parts": 596,
       "pins": 1696,
       "schematic_parity": 0,
-      "sha256": "33fc10ed8a27e7daa01451e5f010db9cb6f49bfab7c5c2b7ec100d2d683ce8d1",
+      "sha256": "95b1711921c60733a4ae7c4f8f840b8937fd83efefcee6ce676883a61cbf320c",
       "slots": {
         "count": 59,
         "minimum_nominal_ring_mm": 0.25
       },
-      "track_mm": 8582.45,
+      "track_mm": 8523.277,
       "unconnected_items": 0,
-      "vias": 927,
+      "vias": 937,
       "violations": 0
     }
   },
@@ -453,22 +457,31 @@
     ],
     "drills": {
       "mouse_bites": 60,
-      "plated": 1244,
+      "plated": 1254,
       "slots": 59,
       "tooling": 3,
       "unplated": 78
     },
     "files": {
-      "B-MIX-P5-Gerbers.zip": "b8c11e74e8a30a4e9aab35bee0fcce74cef82e68f5e57b26da80b105a1e89845",
+      "B-MIX-P5-Gerbers.zip": "b32346c64e206226513c7763c2a673dcd20411ecdcf54a19096c29afa6436651",
       "BOM.csv": "9ee4008f0aa116f0f127a639cb169bff0f11f5409fcbbe2392acfceaa7e4905a",
-      "CPL.csv": "e22e2cb2d2f7dceb3a63a94b202a44f2249933dbac132038a3c62313ae7f74db"
+      "CPL.csv": "d81fa24160690f5ccf327703df4a255bec35936ffe598e6dd3add19517d4e7b3"
     },
     "joints": 1293,
     "moved_vs_transformed_P4": [
+      "C708",
+      "C734",
+      "C735",
       "R110",
       "R310",
       "R510",
-      "R750"
+      "R745",
+      "R746",
+      "R747",
+      "R748",
+      "R749",
+      "R750",
+      "U709"
     ],
     "paste_flashes": 1296,
     "placements": 520,

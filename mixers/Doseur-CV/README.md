@@ -2,6 +2,8 @@
 
 [Factory Gerber ZIP](Order/B-CV-P2-Gerbers.zip) · [Machine BOM](Order/BOM.csv) · [Top placement](Order/CPL.csv) · [Build guide and schematic](Build.pdf) · [Hand assembly](Hand-fit.csv)
 
+[Separate front panel ZIP](FrontPanel/Doseur-CV-Front-P2-Gerbers.zip) · [Front and hardware](../docs/panels/PREPARATION.md) · [Front checks](FrontPanel/Validation.json)
+
 [Face](Face/Face.kicad_pcb) · [Engine](Engine/Engine.kicad_pcb) · [Order panel](Panel/Panel.kicad_pcb) · [KiCad schematic](Schematic/B-CV.kicad_pro) · [Rear view](Rear.png) · [Validation](Validation.json)
 
 Prototype for Doseur P5. The A2.11 circuit at `278a948` supplies 231 parts and 604 pins. P2 adds four stack connectors and 18 test pads. 170 passives use the smaller P5 footprints. The P1 stack, cable pinout, probe positions and front-panel geometry are unchanged.

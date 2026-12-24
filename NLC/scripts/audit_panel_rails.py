@@ -23,8 +23,8 @@ def segment_distance(q, a, b):
     return math.hypot(q[0] - a[0] - t * dx, q[1] - a[1] - t * dy)
 
 
-def audit(slug, hp):
-    directory = ROOT / slug / 'output/fabrication/panel'
+def audit(slug, hp, directory=None):
+    directory = directory or ROOT / slug / 'output/fabrication/panel'
     edge = GerberFile.open(next(directory.glob('*.gm1')))
     endpoints = []
     for obj in edge.objects:
@@ -51,19 +51,23 @@ def audit(slug, hp):
         row = min((3.0, 125.5), key=lambda y: abs(y - centre[1]))
         if abs(row - centre[1]) > .1:
             continue
-        candidates = [(7.5 + n * 5.08, row) for n in range(hp) if 7.5 + n * 5.08 < width]
+        # n = -1 is the first thread, needed on 1 and 2 HP panels.
+        candidates = [(7.5 + n * 5.08, row) for n in range(-1, hp) if 7.5 + n * 5.08 < width]
         screw = min(candidates, key=lambda q: segment_distance(q, a, b))
         clearance = obj.aperture.diameter / 2 - 1.5 - segment_distance(screw, a, b)
         slots.append({'slot_centre_mm': [round(v, 3) for v in centre],
                       'rail_grid_screw_centre_mm': [round(v, 3) for v in screw],
                       'nominal_m3_radial_clearance_mm': round(clearance, 3),
                       'fits': clearance >= .1 - 1e-6})
-    expected_count = 2 if hp == 4 else 4
+    per_rail = 1 if hp < 8 else 2
+    # Require distinct threads on both rails. Two holes on top alone cannot pass.
+    seats = {tuple(s['rail_grid_screw_centre_mm']) for s in slots}
+    balanced = all(sum(y == row for x, y in seats) == per_rail for row in (3.0, 125.5))
     return {'drill_sha256': hashlib.sha256(drill_path.read_bytes()).hexdigest(),
             'reference': 'https://www.doepfer.de/a100_man/A100FP.gif',
             'screw_diameter_mm': 3.0, 'minimum_nominal_clearance_mm': .1,
-            'slots': slots, 'expected_slot_count': expected_count,
-            'passed': len(slots) == expected_count and all(s['fits'] for s in slots)}
+            'slots': slots, 'expected_slot_count': 2 * per_rail,
+            'passed': len(slots) == 2 * per_rail and balanced and all(s['fits'] for s in slots)}
 
 
 if __name__ == '__main__':

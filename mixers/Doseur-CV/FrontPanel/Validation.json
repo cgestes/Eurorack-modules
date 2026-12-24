@@ -1,0 +1,96 @@
+{
+  "board_sha256": "713a9c4b8d848d13bb1a3a529dde73644bf6daba702cfc566b96c99a2dcfe547",
+  "controls": 18,
+  "drc_violations": 0,
+  "face_sha256": "18225d1c4e0033ae19767b8151c758e53cb2e18dad96c2201f61532425b2f8fa",
+  "front_revision": "P2",
+  "gerbers_sha256": "2a449cd37c5afbdc0a1c3b61b91f5ba516085a84baa61529b6e7b877ce522db8",
+  "layers": {
+    "gtl": {
+      "aperture_flashes": 0,
+      "area_mm2": 597.351923,
+      "relative_difference_from_source": 1.6740550752602263e-08
+    },
+    "gto": {
+      "aperture_flashes": 0,
+      "area_mm2": 159.544493,
+      "relative_difference_from_source": 1.7549970359667025e-06
+    },
+    "gts": {
+      "aperture_flashes": 22,
+      "area_mm2": 284.707496,
+      "relative_difference_from_source": 1.8264362627624166e-07
+    }
+  },
+  "npth_count": 22,
+  "outline_matches": true,
+  "output_labels": {},
+  "rail_grid": {
+    "drill_sha256": "c92fd90538f11568f31157683c6ae98b5ae0e4f6c9c93c7445d0090b729feb65",
+    "expected_slot_count": 4,
+    "minimum_nominal_clearance_mm": 0.1,
+    "passed": true,
+    "reference": "https://www.doepfer.de/a100_man/A100FP.gif",
+    "screw_diameter_mm": 3.0,
+    "slots": [
+      {
+        "fits": true,
+        "nominal_m3_radial_clearance_mm": 0.125,
+        "rail_grid_screw_centre_mm": [
+          7.5,
+          3.0
+        ],
+        "slot_centre_mm": [
+          7.45,
+          3.0
+        ]
+      },
+      {
+        "fits": true,
+        "nominal_m3_radial_clearance_mm": 0.125,
+        "rail_grid_screw_centre_mm": [
+          7.5,
+          125.5
+        ],
+        "slot_centre_mm": [
+          7.45,
+          125.5
+        ]
+      },
+      {
+        "fits": true,
+        "nominal_m3_radial_clearance_mm": 0.125,
+        "rail_grid_screw_centre_mm": [
+          32.9,
+          3.0
+        ],
+        "slot_centre_mm": [
+          32.87,
+          3.0
+        ]
+      },
+      {
+        "fits": true,
+        "nominal_m3_radial_clearance_mm": 0.125,
+        "rail_grid_screw_centre_mm": [
+          32.9,
+          125.5
+        ],
+        "slot_centre_mm": [
+          32.87,
+          125.5
+        ]
+      }
+    ]
+  },
+  "size_mm": [
+    40.32,
+    128.5
+  ],
+  "wordmark": {
+    "glyphs": 12,
+    "gold_dots": 3,
+    "min_gap_um": 220,
+    "trace_opening_um": 690
+  }
+}

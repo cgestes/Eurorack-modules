@@ -68,8 +68,9 @@ Use the [4ms KiCad library](https://github.com/4ms/4ms-kicad-lib) as an independ
 
 ## Panel mounting
 
-- Check the exported drill files against the fixed Eurorack rail grid, independently of the panel generator: nominal M3 screw centres at x = 7.5 + n × 5.08 mm from the left edge, y = 3.0 and 125.5 mm on a 128.5 mm panel. See the [Doepfer mechanical drawing](https://www.doepfer.de/a100_man/A100FP.gif).
-- A single mounting-slot column on a 4 HP panel belongs at x = 7.5 mm; do not centre it on the panel width.
+- **Below 8 HP**, use exactly two rack mounting holes or slots, one at the top and one at the bottom. **At 8 HP and above**, use four, two per rail. Use nominal HP for this decision. An 8 HP panel trimmed to 40.32 mm still takes four screws.
+- Check the exported drills against the fixed Eurorack rail grid independently of the panel generator. Nominal M3 screw centres lie at x = 7.5 + n × 5.08 mm from the left edge, y = 3.0 and 125.5 mm on a 128.5 mm panel. See the [Doepfer mechanical drawing](https://www.doepfer.de/a100_man/A100FP.gif).
+- For a single column choose the middle grid position, taking the left one on even widths. The module generator uses x = 2.42 mm for 1–2 HP, 7.50 mm for 3–4 HP, 12.58 mm for 5–6 HP and 17.66 mm for 7 HP. It uses round holes on 1–2 HP to leave material at the edge.
 - Check screw diameter, washer clearance and manufacturing tolerances, then dry-fit the panel on threaded rails. Sliding nuts alone do not verify compatibility with the fixed grid.
 
 ## Footprints and assembly

@@ -2,6 +2,14 @@
 
 Six stereo channels, main mix and headphones. Add **Send** on the right for three stereo buses per bank, **CV** on the left for balance and level control, or another row below for six more inputs.
 
+![Doseur CV, Doseur and Doseur Send assembled](docs/panels/Assembled.png)
+
+## Front panels
+
+[**CV 8 HP**](Doseur-CV/FrontPanel/Doseur-CV-Front-P2-Gerbers.zip) · [**Doseur 10 HP**](Doseur/FrontPanel/Doseur-Front-P5.1-Gerbers.zip) · [**Send 14 HP**](Doseur-Send/FrontPanel/Doseur-Send-Front-P2-Gerbers.zip) · [Bare artwork](docs/panels/Bare.png) · [Settings and fit checks](docs/panels/PREPARATION.md)
+
+Order each front separately as a two-layer bare PCB with black mask, white lettering and ENIG. **The P5.1 front requires the new Doseur Face with J703 at the far right.** The electronics orders below include only the stacked boards.
+
 ## Complete sets
 
 [**Factory Gerber ZIP**](Set/Order/Doseur-Set-P5-P2-Gerbers.zip) · [BOM](Set/Order/BOM.csv) · [CPL](Set/Order/CPL.csv) · [Order settings and reference key](Set/README.md)
@@ -14,7 +22,7 @@ The [23 December 2026 estimates](docs/Sourcing.md) cover machine-fitted parts an
 
 | Module and build notes | Revision | Production schematic | Factory files |
 |---|---|---|---|
-| [Doseur · 10 HP](Doseur/README.md) | P5 · A2.10 | [KiCad](Doseur/Schematic/B-MIX.kicad_pro) · [PDF](Doseur/Schematic/B-MIX.pdf) | [Gerbers](Doseur/Order/B-MIX-P5-Gerbers.zip) · [BOM](Doseur/Order/BOM.csv) · [CPL](Doseur/Order/CPL.csv) |
+| [Doseur · 10 HP](Doseur/README.md) | P5.1 · A2.10 | [KiCad](Doseur/Schematic/B-MIX.kicad_pro) · [PDF](Doseur/Schematic/B-MIX.pdf) | [Gerbers](Doseur/Order/B-MIX-P5-Gerbers.zip) · [BOM](Doseur/Order/BOM.csv) · [CPL](Doseur/Order/CPL.csv) |
 | [Doseur Send · 14 HP](Doseur-Send/README.md) | P2 · A2.9 | [KiCad](Doseur-Send/Schematic/B-SEND.kicad_pro) · [Build PDF](Doseur-Send/Build.pdf) | [Gerbers](Doseur-Send/Order/B-SEND-P2-Gerbers.zip) · [BOM](Doseur-Send/Order/BOM.csv) · [CPL](Doseur-Send/Order/CPL.csv) |
 | [Doseur CV · 8 HP](Doseur-CV/README.md) | P2 · A2.11 | [KiCad](Doseur-CV/Schematic/B-CV.kicad_pro) · [Build PDF](Doseur-CV/Build.pdf) | [Gerbers](Doseur-CV/Order/B-CV-P2-Gerbers.zip) · [BOM](Doseur-CV/Order/BOM.csv) · [CPL](Doseur-CV/Order/CPL.csv) |
 
@@ -23,7 +31,7 @@ The [23 December 2026 estimates](docs/Sourcing.md) cover machine-fitted parts an
 ## Inside each module
 
 - `Schematic/` contains the production KiCad project. The filenames keep the original B-MIX, B-SEND and B-CV identifiers.
-- `Face/` and `Engine/` are the two stacked PCBs. `Panel/` combines them for factory assembly. Front-panel artwork lives in [docs/panels](docs/panels/).
+- `Face/` and `Engine/` are the two stacked PCBs. `Panel/` combines them for factory assembly. `FrontPanel/` holds the separate decorative front, its factory ZIP and the plot checks.
 - `Order/` holds the upload ZIP, BOM and placement CSV. `Hand-fit.csv` lists the remaining parts.
 - `Core/` contains the stack pinout, probe coordinates and engineering data. `Validation.json` records the release checks.
 

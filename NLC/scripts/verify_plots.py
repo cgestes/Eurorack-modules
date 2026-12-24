@@ -12,6 +12,11 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def main(slug):
     root=ROOT/slug;d=json.loads((root/'design.json').read_text());directory=root/'output/fabrication/panel'
+    result,_=verify(d,directory,artwork(d))
+    (root/'validation/plotted-panel.json').write_text(json.dumps(result,indent=2)+'\n');print(slug,'outline, drill slots and artwork verified',flush=True)
+
+def verify(d,directory,layers):
+    slug=d['slug']
     def read(ext):return GerberFile.open(next(directory.glob('*.'+ext)))
     def pt(x,y):return db.Point(round((x-50)*1000),round((-y-50)*1000))
     actual=[]
@@ -29,8 +34,8 @@ def main(slug):
     expected=[]
     for _,x,y,w,h in holes(d):expected.append((h,((round((x-(w-h)/2)*1000),round(y*1000)),(round((x+(w-h)/2)*1000),round(y*1000)))))
     assert Counter(drillkey(o) for o in drill.objects)==Counter(expected)
-    measured={}
-    for ext,reference in zip(('gtl','gts','gto'),artwork(d)):
+    measured={};plotted={}
+    for ext,reference in zip(('gtl','gts','gto'),layers):
         r=db.Region();flashes=[]
         for o in read(ext).objects:
             assert o.unit==MM and o.polarity_dark
@@ -41,11 +46,12 @@ def main(slug):
         assert difference<.001,(slug,ext,difference)
         if ext!='gts':assert not flashes
         else:assert len(flashes)==len(holes(d))
+        plotted[ext]=r
         measured[ext]={'area_mm2':r.area()/1e6,'relative_difference_from_source':difference,'aperture_flashes':len(flashes)}
-    rails=audit_rails(slug,d['hp'])
+    rails=audit_rails(slug,d['hp'],directory)
     assert rails['passed'],(slug,'panel does not accept M3 screws on the fixed rail grid',rails)
     result={'npth_count':len(drill.objects),'outline_matches':True,'layers':measured,'rail_grid':rails}
-    (root/'validation/plotted-panel.json').write_text(json.dumps(result,indent=2)+'\n');print(slug,'outline, drill slots and artwork verified',flush=True)
+    return result,plotted
 
 if __name__=='__main__':
     for slug in sys.argv[1:]:main(slug)

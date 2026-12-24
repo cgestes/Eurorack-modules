@@ -218,11 +218,19 @@ def check_half(name, board, parts, stats):
             f = fp[ref]
             assert xy(f.GetPosition())[1] == 97.15
             assert f.FindPadByNumber("1").GetPosition().y < f.GetPosition().y
-        gap = separation(
-            bbox(fp["J702"].FindPadByNumber("S")), bbox(fp["R750"].FindPadByNumber("1"))
-        )
-        stats.update(panel_sites=len(sites), sleeve_to_R750_mm=round(gap, 4))
-        assert gap >= 0.80, gap
+        # P5.1 puts the large stereo socket under LEVEL. Include both pot tabs
+        # and all three jack contacts in the hand-soldering clearance check.
+        stats["panel_sites"] = len(sites)
+        stats["hand_to_smd_mm"] = {}
+        for ref, angle, target in (("J702", 0, 0.80), ("J703", 0, 0.80), ("RV701", 270, 0.65)):
+            assert fp[ref].GetOrientationDegrees() % 360 == angle, ref
+            gap = min(
+                separation(bbox(a), bbox(b))
+                for a in fp[ref].Pads() if a.GetAttribute() == p.PAD_ATTRIB_PTH
+                for b in board.GetPads() if b.GetAttribute() == p.PAD_ATTRIB_SMD
+            )
+            assert gap >= target, (ref, gap)
+            stats["hand_to_smd_mm"][ref] = round(gap, 4)
     else:
         # Pin-1 arrow vertices on the three mirrored IDCs vs the adjacent
         # round stack lands. 0.06 mm line radius, 0.85 mm pad radius.
@@ -458,7 +466,10 @@ def top(w, boards, parts):
         if loc != original[key]:
             changed.append(key)
             assert loc[-1] == original[key][-1], (key, loc, original[key])
-    assert sorted(changed) == ["R110", "R310", "R510", "R750"], changed[:10]
+    assert sorted(changed) == [
+        "C708", "C734", "C735", "R110", "R310", "R510",
+        "R745", "R746", "R747", "R748", "R749", "R750", "U709",
+    ], changed
     stats["moved_vs_transformed_P4"] = sorted(changed)
     return auto, stats
 
