@@ -4,14 +4,17 @@ from boards5 import OUT, NAMES, X, Y, W, H, configure, refill, p, sys, Path
 
 mm = p.FromMM
 SHEET = (60, 40)
-RAIL, GAP, TAB = 5, 2, 4.6
+RAIL, GAP, TAB = 5, 2, 5
+PITCH = 0.90
+# CV adds a rail above the assembly. The drill and placement origin stays bottom left.
+TOP_TABS = {}
 LEFT = {"Face": 7, "Engine": 58.73}
 SIZE = (115.46, H)
 FIDS = [(3.85, 12), (111.61, 17), (3.85, 98)]
 TOOLING = 2.0
 HOLES = [(2.5, 5), (112.96, 5), (112.96, 105)]
 # First stock P4 right edge reversed, then the common break, then Engine right.
-STATIONS = [(16.75, 48.75, 80.75), (9.75, 42, 88.75), (7, 49, 104.75)]
+STATIONS = [(16.75, 48.75, 80.75), (9.75, 88.75), (7, 105)]
 TURNED = {"Face"}
 
 
@@ -29,11 +32,11 @@ def bites():
                 else (
                     0.1
                     if group == 1 and sign == 1
-                    else 0.50 if sign == -1 and y in (42, 88.75) else -0.20
+                    else 0.50 if sign == -1 and y == 88.75 else -0.20
                 )
             )
             for i in range(-2, 3):
-                yield edge + sign * offset, y + 0.95 * i
+                yield edge + sign * offset, y + PITCH * i
 
 
 def process_footprint(dest, *, fids=None, holes=None, perforations=None):
@@ -87,7 +90,7 @@ def rect(x, y, X, Y):
     return s
 
 
-def panel():
+def panel(product="Doseur", revision="A2.10   P5.1"):
     file = configure("Panel")
     project = file.with_suffix(".kicad_pro")
     settings = project.read_bytes()
@@ -150,7 +153,7 @@ def panel():
             g = p.PCB_TEXT(t)
             g.SetParent(b)
             place(g)
-    # One outline: rails, boards and tabs together. The gaps stay open at the top and bottom.
+    # Join the rails, boards and tabs before extracting the routing profile.
     solid = rect(0, 0, RAIL, H)
     solid.BooleanAdd(rect(SIZE[0] - RAIL, 0, SIZE[0], H))
     for x in LEFT.values():
@@ -159,11 +162,17 @@ def panel():
     for x, TABS in zip(gaps, STATIONS):
         for y in TABS:
             solid.BooleanAdd(rect(x - 0.01, y - TAB / 2, x + GAP + 0.01, y + TAB / 2))
+    if TOP_TABS:
+        solid.BooleanAdd(rect(0, -RAIL - GAP, SIZE[0], -GAP))
+        for x in (0, SIZE[0] - RAIL):
+            solid.BooleanAdd(rect(x, -GAP, x + RAIL, 0))
+        for x in TOP_TABS.values():
+            solid.BooleanAdd(rect(x - TAB / 2, -GAP, x + TAB / 2, 0))
     add_outline(b, solid)
     b.Add(process_footprint(file.parent))
     title = b.GetTitleBlock()
-    title.SetTitle("Doseur   Economic    Face reversed + Engine")
-    title.SetRevision("A2.10   P5.1")
+    title.SetTitle(product + "   Economic    Face reversed + Engine")
+    title.SetRevision(revision)
     b.SetTitleBlock(title)
     b.GetDesignSettings().SetAuxOrigin(at(0, H))
     p.SaveBoard(str(file), b)

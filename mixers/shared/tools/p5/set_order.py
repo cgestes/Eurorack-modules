@@ -13,6 +13,7 @@ import factory
 import panel
 import parity5
 from boards5 import p, vec
+from check_tabs import check_tabs, features
 from design import netlist
 from factory import panel_xy, read, run, sha, via_rules, write
 from order import stencil
@@ -23,9 +24,11 @@ from projects import PRODUCTS
 # Each source panel already has the Face flipped. Translate each half, never flip again.
 # Digit in factory references, project, left edge of column, finished width (mm).
 COLUMNS = [("1", "B-MIX", 7, 49.73), ("2", "B-SEND", 65.73, 70.05), ("3", "B-CV", 144.78, 39.57)]
-WIDTH, HEIGHT = 191.35, 229
-FIDS = [(3.85, 12), (WIDTH - 3.85, 17), (3.85, HEIGHT - 12)]
-HOLES = [(2.5, 5), (WIDTH - 2.5, 5), (WIDTH - 2.5, HEIGHT - 5)]
+# Keep the original bottom-left placement datum. CV now also needs a top rail.
+WIDTH, BOTTOM, TOP = 191.35, 229, -(panel.RAIL + panel.GAP)
+HEIGHT = BOTTOM - TOP
+FIDS = [(3.85, 12), (WIDTH - 3.85, 17), (3.85, BOTTOM - 12)]
+HOLES = [(2.5, 5), (WIDTH - 2.5, 5), (WIDTH - 2.5, BOTTOM - 5)]
 
 
 def reference(digit, ref):
@@ -91,11 +94,12 @@ def place(column, src, dest):
 
 
 def frame(dest, folder, sources):
-    # Four continuous 5 mm rails tied together by a central crossbar. Each
-    # finished edge retains its original three tabs, holes and 2 mm routed gap.
+    # Reuse every break from the individual orders. The two CV end tabs
+    # meet the upper rail on Face and the central crossbar on Engine.
     solid = rect(0, 112, WIDTH, 117)
+    solid.BooleanAdd(rect(0, TOP, WIDTH, TOP + panel.RAIL))
     for x in [c[2] - 7 for c in COLUMNS] + [WIDTH - 5]:
-        solid.BooleanAdd(rect(x, 0, x + 5, HEIGHT))
+        solid.BooleanAdd(rect(x, TOP, x + 5, BOTTOM))
     bites = []
     for c, src in zip(COLUMNS, sources):
         left, width = c[2:]
@@ -109,10 +113,15 @@ def frame(dest, folder, sources):
         for dy in (0, 119):
             for edge, start in ((left, left - 2), (left + width, left + width)):
                 ys = sorted(y for x, y in bites if abs(edge - x) <= 0.51 and dy <= y <= dy + 110)
-                assert len(ys) == 15
+                assert len(ys) in (5, 10, 15)
                 for y in ys[2::5]:
-                    solid.BooleanAdd(rect(start - 0.01, y - 2.3, start + 2.01, y + 2.3))
-    assert len(set(bites)) == 180
+                    solid.BooleanAdd(rect(start, y - panel.TAB / 2, start + 2, y + panel.TAB / 2))
+            if c[1] == "B-CV":
+                xs = sorted(x for x, y in bites if left < x < left + width and dy - 1 < y < dy)
+                assert len(xs) == 5
+                x = xs[2]
+                solid.BooleanAdd(rect(x - panel.TAB / 2, dy - 2, x + panel.TAB / 2, dy))
+    assert len(bites) == len(set(bites)) == 155
     panel.add_outline(dest, solid)
     dest.Add(panel.process_footprint(folder, fids=FIDS, holes=HOLES, perforations=bites))
 
@@ -166,9 +175,13 @@ def build(work, sources):
         for c in COLUMNS
     ]
     b = p.BOARD()
+    title = b.GetTitleBlock()
+    title.SetTitle("Doseur Set   /   Economic")
+    title.SetRevision("P5.1 + P2")
+    b.SetTitleBlock(title)
     b.SetCopperLayerCount(4)
     b.GetDesignSettings().SetBoardThickness(p.FromMM(1.6))
-    b.GetDesignSettings().SetAuxOrigin(at(0, HEIGHT))
+    b.GetDesignSettings().SetAuxOrigin(at(0, BOTTOM))
     for c, src in zip(COLUMNS, sources):
         place(c, src, b)
     frame(b, file.parent, sources)
@@ -267,7 +280,7 @@ def assembly(work, folder, file, board, stats):
             assert ref not in expected and r["Layer"] == "Top"
             expected[ref] = [
                 f"{x + dx:.5f}",
-                f"{y + HEIGHT - 110 - dy:.5f}",
+                f"{y + BOTTOM - 110 - dy:.5f}",
                 "Top",
                 int(r["Rotation"]),
             ]
@@ -291,7 +304,7 @@ def assembly(work, folder, file, board, stats):
     # The shared fitter and stencil use a 110 mm high carrier with a left margin.
     def local(q):
         x, y = panel_xy(q)
-        return x - factory.M, y - (HEIGHT - 110)
+        return x - factory.M, y - (BOTTOM - 110)
 
     auto = []
     for ref, code in sorted(refs.items()):
@@ -368,48 +381,14 @@ def fabrication(work, folder, file, auto, stats):
     assert Counter(f.suffix for f in files) == Counter(
         ".gtl .g1 .g2 .gbl .gts .gbs .gto .gbo .gm1 .gtp .drl .drl".split()
     )
-    target = folder / "Doseur-Set-P5-P2-Gerbers.zip"
+    target = folder / "Doseur-Set-P5.1-P2-Gerbers.zip"
     with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as z:
         for f in files:
             z.write(f, f.name.replace("B-MIX", "Doseur-Set"))
     with zipfile.ZipFile(target) as z:
         assert z.testzip() is None
+        check_tabs(z, 31, 31)
         stats["plots"] = verify_plots(z)
-
-
-def features(archive, suffix):
-    """KiCad 4.6 mm plots and metric Excellon. Compare from the lower left in nm."""
-    (name,) = [name for name in archive.namelist() if name.endswith(suffix)]
-    data = archive.read(name).decode()
-    if suffix.endswith("drl"):
-        tools = dict(re.findall(r"^(T\d+)C([.\d]+)$", data, re.M))
-        for line in data.splitlines():
-            if line in tools:
-                tool = tools[line]
-            if line.startswith("X"):
-                pts = re.findall(r"X([.\d]+)Y([.\d]+)", line)
-                assert len(pts) == (2 if "G85" in line else 1)
-                yield tool, tuple((round(float(x) * 1e6), round(float(y) * 1e6)) for x, y in pts)
-        return
-    assert "%FSLAX46Y46*%" in data
-    apertures = dict(re.findall(r"^%ADD(\d+)(.*)\*%$", data, re.M))
-    region = False
-    previous = None
-    for line in data.splitlines():
-        if line in ("G36*", "G37*"):
-            region = line == "G36*"
-        if m := re.fullmatch(r"D(\d+)\*", line):
-            aperture = apertures[m[1]]
-        if line.startswith("X"):
-            m = re.fullmatch(r"X(-?\d+)Y(-?\d+)(.*D0[123])\*", line)
-            assert m, line
-            q = int(m[1]), int(m[2])
-            if m[3] == "D03":
-                yield aperture, (q,)
-            elif not region and m[3] != "D02":
-                assert previous is not None
-                yield (aperture, m[3]), (previous, q)
-            previous = q
 
 
 def verify_plots(archive):
@@ -431,14 +410,15 @@ def verify_plots(archive):
         actual = Counter(features(archive, suffix))
         expected = Counter()
         for c in COLUMNS:
-            with zipfile.ZipFile(next((PRODUCTS[c[1]] / "Order").glob("*.zip"))) as source:
+            (path,) = (PRODUCTS[c[1]] / "Order").glob("*.zip")
+            with zipfile.ZipFile(path) as source:
                 for tool, points in features(source, suffix):
                     x = points[0][0] / 1e6
                     if x < 5 or x > 11 + 2 * c[3]:
                         continue  # the individual tooling rails are replaced
                     dx, dy = offset(c, x)
                     pts = tuple(
-                        (u + round(dx * 1e6), v + (HEIGHT - 110 - dy) * 10**6) for u, v in points
+                        (u + round(dx * 1e6), v + (BOTTOM - 110 - dy) * 10**6) for u, v in points
                     )
                     expected[tool, pts] += 1
         for sites, tool in (
@@ -447,7 +427,7 @@ def verify_plots(archive):
         ):
             if suffix in tool:
                 for x, y in sites:
-                    expected[tool[suffix], ((round(x * 1e6), round((HEIGHT - y) * 1e6)),)] += 1
+                    expected[tool[suffix], ((round(x * 1e6), round((BOTTOM - y) * 1e6)),)] += 1
         assert actual == expected, (
             suffix,
             (actual - expected).most_common(1),
@@ -456,16 +436,16 @@ def verify_plots(archive):
         out[suffix] = sum(actual.values())
     edges = [points for _, points in features(archive, ".gm1")]
     ends = Counter(q for pair in edges for q in pair)
-    assert len(edges) == 196 and set(ends.values()) == {2}
+    assert len(edges) == 177 and set(ends.values()) == {2}
     assert min(ends) == (0, 0) and max(ends) == (round(WIDTH * 1e6), HEIGHT * 10**6)
     for _, _, left, width in COLUMNS:
         for x in (left, left + width):
-            for y in (0, 110, 119, HEIGHT):
+            for y in (0, 110, 119, BOTTOM):
                 assert (round(x * 1e6), y * 10**6) in ends
     out["slots"] = sum(len(ps) == 2 for _, ps in features(archive, "-PTH.drl"))
     assert out["slots"] == 161
     assert Counter(t for t, _ in features(archive, "-NPTH.drl")) == {
-        "0.600": 180,
+        "0.600": 155,
         "2.000": 3,
         "3.000": 33,
     }

@@ -1,16 +1,16 @@
 # Doseur P5.1 · A2.10 · 10 HP
 
-[**Factory upload ZIP**](Order/B-MIX-P5-Gerbers.zip) · [BOM](Order/BOM.csv) · [Top placement](Order/CPL.csv) · [Panel preview](Preview.png) · [Rear probe map](Test-points.svg) · [Rear render](Rear.png)
+[**Factory upload ZIP**](Order/B-MIX-P5.1-Gerbers.zip) · [BOM](Order/BOM.csv) · [Top placement](Order/CPL.csv) · [Panel preview](Preview.png) · [Rear probe map](Test-points.svg) · [Rear render](Rear.png)
 
 [Separate front panel ZIP](FrontPanel/Doseur-Front-P5.1-Gerbers.zip) · [Front and hardware](../docs/panels/PREPARATION.md) · [Front checks](FrontPanel/Validation.json)
 
-**Order five copies of the single panel for five mixers. Fit only a P5 Face to a P5 Engine.** P5 changes the stack assignments. Mating it with P4 can ground an output or LED drive. The boards use straight unkeyed connectors, so check pin 1 on all four before applying power.
+**Order five copies of the single panel for five mixers. Use the P5.1 Face with the P5 Engine.** P5 changes the stack assignments. Mating it with P4 can ground an output or LED drive. The boards use straight unkeyed connectors, so check pin 1 on all four before applying power.
 
 [Face](Face/Face.kicad_pcb) · [Engine](Engine/Engine.kicad_pcb) · [Order panel](Panel/Panel.kicad_pcb) · [KiCad schematic](Schematic/B-MIX.kicad_pro) · [Schematic PDF](Schematic/B-MIX.pdf) · [Validation](Validation.json)
 
 ## P5.1 headphone layout
 
-Pair this Face with the **P5.1 front and P5 Engine**. The six channel knobs stay at X = 44.60 mm. The larger PJ366ST is below them at (44.60, 113.10), 16.55 mm right of its previous position. RV701 moves to (29.80, 113.80), pins upwards. The earlier Face and decorative front have the opposite arrangement. The Face silkscreen and electronics order filenames retain the P5 family name. Check J703 at the far right and the P5.1 revision in the KiCad title block. Use the ZIP and both CSVs from the same revision.
+Pair this Face with the **P5.1 front and P5 Engine**. The six channel knobs stay at X = 44.60 mm. The larger PJ366ST is below them at (44.60, 113.10), 16.55 mm right of its previous position. RV701 moves to (29.80, 113.80), pins upwards. The earlier Face and decorative front have the opposite arrangement. Check for **DOSEUR P5.1** on the Face silkscreen and J703 at the far right. Use the electronics ZIP marked **P5.1** for this front. Use the ZIP and both CSVs from the same revision.
 
 The signal path and parts list are unchanged. U709, C708, C734, C735 and R745–R750 move with the controls. Both output traces stay on the rear copper, 3.10 mm left and 5.33 mm right from the series resistors to J703. Dry-fit a stereo plug, RV701 pointer, washers and the neighbouring Send before soldering.
 
@@ -22,11 +22,11 @@ On P5 the CV and row ribbons can cover the centre pads. Probe with the signal ri
 
 ## Order and build
 
-Use a customer-supplied panel with two different designs and one top-side [JLCPCB Economic assembly](https://jlcpcb.com/capabilities/pcb-assembly-capabilities). Choose 115.46 × 110 mm, four layers, 1.6 mm FR-4, standard stackup and green solder mask. The two 49.73 × 110 mm boards share 5 mm outside rails, three 2 mm routed gaps, nine bridges, 60 mouse bites, three 2 mm tooling holes and three 1 mm top fiducials 3.85 mm from the edges. Do not nest or mirror this panel again.
+Use a customer-supplied panel with two different designs and one top-side [JLCPCB Economic assembly](https://jlcpcb.com/capabilities/pcb-assembly-capabilities). Choose 115.46 × 110 mm, four layers, 1.6 mm FR-4, standard stackup and green solder mask. The two 49.73 × 110 mm boards share 5 mm outside rails, three 2 mm routed gaps, seven 5 mm bridges, 45 mouse-bite holes, three 2 mm tooling holes and three 1 mm top fiducials 3.85 mm from the edges. Do not nest or mirror this panel again.
 
 * **Left half** is the Face viewed from its rear, with 147 machine parts. **Right half** is the Engine front, with 373 machine parts. Both sets share the same top stencil. The [render](Preview.png) shows fitted hardware too. Only the 520 placements in the CPL go to the factory.
 * Check the supplier preview for 520 top placements and no bottom placements. Look at pin 1 on U710, Q703 and Q704 and verify U712 input on +12A, output on +5C and tab on ground. The [catalog](Catalog.csv) lists the actual MPN for each order code. BOM comments distinguish 1% and 0.1% resistors of the same value. Check that the supplier keeps these six lines separate. The seven changes from cd4e2b3 remain in force, including C727384 on Q704, C110543 on U710 and C58069 on U712. Keep C141561 on Q703. Confirm stock and any minimum purchases when quoting.
-* Support the boards and cut the bridges before fitting headers. Trim the stubs flush, especially by the IDC sockets and pot hardware. Avoid flex near ceramics. The nearest machine-part envelopes are 8.00 mm from a Face bridge and 2.51 mm from an Engine bridge.
+* Support the boards and cut the bridges before fitting headers. Trim the stubs flush, especially by the IDC sockets and pot hardware. Avoid flex near ceramics. The nearest machine-part envelopes are 7.93 mm from a Face bridge and 2.71 mm from an Engine bridge.
 * Use the [hand list](Hand-fit.csv) and [Engine](Engine/Engine-assembly.svg) and [Face](Face/Face-assembly.svg) assembly maps. Solder U701, U704 and U706 first under magnification. Each SSI2164 has at least 1.03 mm to the nearest reflow pad. Inspect the 16 hand-fitted 0402 LEDs before installing the front hardware. Channel cathodes point left. The four output cathodes point up, green to the left of red in each window.
 * Fit ordinary straight single-row 1×36, 2.54 mm through-hole connectors. Use **8.5 mm female sockets** at J709/J710 on the Face rear and **2.5 mm male headers** at J711/J712 on the Engine front. Match square posts and receptacles and check insertion length on the actual pair. Fully seated housings give an **11.0 mm nominal PCB gap**. Both rows support the stack without spacers. C712/C715 stand 5.4 mm tall, leaving 5.6 mm nominal opposite. Keep protruding control leads short, aim for 1.5 mm or less, and check clearance over U712, capacitors and rear cable headers.
 * Dry-fit the Alpha T18 singles and dual, DW9 ON-OFF-(ON), mono Thonkiconns and stereo headphone jack using the front panel as a jig. Check seating before tacking. All 59 [plated slots](../../hardware/README.md) remain lengthened, with 45 at 2.10 × 1.00 mm and 14 at 2.30 × 1.10 mm. The minimum nominal ring is 0.25 mm.

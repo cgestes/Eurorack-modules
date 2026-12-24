@@ -13,7 +13,7 @@ from design import ALIAS, HERE, OUT, P4, ROWS, verify
 from projects import CIRCUITS
 from layout_checks import check_vca_clearance
 from boards5 import X, Y, W, NAMES, p
-from panel import LEFT, SHEET, STATIONS
+from panel import LEFT, SHEET, STATIONS, TAB, TOP_TABS
 from parity5 import allocation, check
 
 # Share the validated numbered supplier lands, P4 component list, stencil check,
@@ -202,6 +202,28 @@ def entries(name, board):
         )
 
 
+def check_bridges(name, parts, stats):
+    """Measure the full tab against pad + Fab envelopes on the finished board."""
+    # The Face is flipped for reflow. Both original left edges share the centre gap.
+    tabs = [
+        (x, y - TAB / 2, x, y + TAB / 2)
+        for x, group in [(0, 1), (W, 0 if name == "Face" else 2)]
+        for y in STATIONS[group]
+    ]
+    if name in TOP_TABS:
+        x = TOP_TABS[name] - LEFT[name]
+        if name == "Face":
+            x = W - x
+        tabs.append((x - TAB / 2, 0, x + TAB / 2, 0))
+    gap, ref = min(
+        (separation(tab, r["box"]), r["ref"])
+        for r in parts if r["board"] == name and r["auto"]
+        for tab in tabs
+    )
+    assert TAB >= 5 and gap >= 2.5, (name, ref, gap)
+    stats.update(bridge_to_reflow_mm=round(gap, 4), nearest_to_bridge=ref, tab_rows=len(tabs))
+
+
 def check_half(name, board, parts, stats):
     if name == "Face":
         fp = {f.GetReference(): f for f in board.GetFootprints()}
@@ -259,16 +281,8 @@ def check_half(name, board, parts, stats):
     distances = clearance(parts)
     assert all(row["gap_mm"] >= row["target_mm"] for row in distances.values()), distances
     stats["components"] = distances
-    # Finished Face left meets the Engine left. The other edges meet sacrificial rails.
+    check_bridges(name, parts, stats)
     chips = [r for r in parts if r["auto"]]
-    tabs = [
-        (x, y - 2.3, x, y + 2.3)
-        for x, group in [(0, 1), (W, 0 if name == "Face" else 2)]
-        for y in STATIONS[group]
-    ]
-    gap = min(separation(tab, r["box"]) for r in chips for tab in tabs)
-    stats["bridge_to_reflow_mm"] = round(gap, 4)
-    assert gap >= 2.5, (name, gap)
     for r in parts:
         if r["value"] == "SSI2164":
             gap = min(
@@ -276,7 +290,7 @@ def check_half(name, board, parts, stats):
             )
             assert gap >= 1.0
             stats[r["ref"] + "_hand_gap_mm"] = round(gap, 4)
-    drawing.OUT, drawing.REV = OUT, "P5"
+    drawing.OUT, drawing.REV = OUT, "P5.1" if name == "Face" else "P5"
     drawing.draw(name, parts)
 
 

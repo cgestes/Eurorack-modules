@@ -131,49 +131,49 @@
   "designs": 6,
   "dimensions_mm": [
     191.35,
-    229
+    236
   ],
   "inputs": {
     "Doseur": {
-      "B-MIX-P5-Gerbers.zip": "b32346c64e206226513c7763c2a673dcd20411ecdcf54a19096c29afa6436651",
+      "B-MIX-P5.1-Gerbers.zip": "462e7e6f5884c96ba499add0f6671d4ce76edd3749596f70b0872c2111f02233",
       "BOM.csv": "9ee4008f0aa116f0f127a639cb169bff0f11f5409fcbbe2392acfceaa7e4905a",
       "CPL.csv": "d81fa24160690f5ccf327703df4a255bec35936ffe598e6dd3add19517d4e7b3",
       "catalog": "cb01a30890c82c25702f902e449186e11c1bd5f2ba9feb1583faf45affc36c1c",
-      "panel": "95b1711921c60733a4ae7c4f8f840b8937fd83efefcee6ce676883a61cbf320c"
+      "panel": "bcea2bae392dbb2004cd8932ab5d0d247d0efa8fffe2c9ce17f4e6966871d169"
     },
     "Doseur-CV": {
-      "B-CV-P2-Gerbers.zip": "98845427a338d6af574a1bd8a504a2f22ea535f6697b0d7cbd8ef1435381adc8",
+      "B-CV-P2-Tabs5mm-Gerbers.zip": "e1c588115f4a08244e2e2a2b201566b8d8d83b11502c982463f8f1020676dd08",
       "BOM.csv": "c982122062211434471faaca2b4b89145daf80c1057e8a9775b6cc215b7fc183",
       "CPL.csv": "834173e5e5900592f157a7234fc1a51d45efa0d7769967f391752732a819d00d",
       "catalog": "46f9d5157273bbda01657423ec3eedd3640790a669f3cdea48d5c6dd11562902",
-      "panel": "7a328cd09c3befbdb10afc0b2da06296d72a05a365e267213f4496bc96861cae"
+      "panel": "59729567eb9ab8302513760e7a9d167190c0aa3d5b06b7d460219351c2e6f369"
     },
     "Doseur-Send": {
-      "B-SEND-P2-Gerbers.zip": "895872441d4465514a8faf153166f2ebdcea77a9a7c7d8de5df0eb0a238cde4d",
+      "B-SEND-P2-Tabs5mm-Gerbers.zip": "0c354a315281023494f44e17d2ec8bee668c4f7561d778198b5429ae141ddf08",
       "BOM.csv": "f5ff32db4d528e9b8be74715a61e1ff5d133eec9bf4518ccd3e60ddf783495fa",
       "CPL.csv": "7f8f88af111536d21e8964fa1dd9f24968d7072f7c24e05dbbdfda5b228535f7",
       "catalog": "01ece7d21a9f05177a18f8c74337b1abb6d9b15b300dd29bb8efaa8b2361cf67",
-      "panel": "b03dd0ff8ae67e9e78ee7eda91afb9c7552ef55fa551d6444797561dbb0b7953"
+      "panel": "8687926c7f6a0ca3cca92405eae9b420c587185e8e72b851b45abc58147e5e7a"
     }
   },
   "orders": {
     "BOM.csv": "158427ae2abb35e767bdda8a1c2a9c0058e7d48a638038844f8dc862e7a1842a",
     "CPL.csv": "7cc0fe84c7b62341aa1f24c8eb7e73789b2199e1c3d12c7da330852e5bbed3dd",
-    "Doseur-Set-P5-P2-Gerbers.zip": "302a60c7507f9a7e98942eac13c51cac6411bc0e57946b5ebb41c35534812340"
+    "Doseur-Set-P5.1-P2-Gerbers.zip": "97db3ab7a7c907437f969330bbf8fc25ef54d5a6dcaa21fc7661677cba01c862"
   },
   "paste_flashes": 2412,
   "plots": {
-    "-NPTH.drl": 216,
+    "-NPTH.drl": 191,
     "-PTH.drl": 3310,
     ".g1": 3347,
     ".g2": 4162,
     ".gbl": 4800,
-    ".gbo": 9524,
-    ".gbs": 1217,
+    ".gbo": 9534,
+    ".gbs": 1192,
     ".gtl": 11155,
     ".gto": 8527,
     ".gtp": 2412,
-    ".gts": 3577,
+    ".gts": 3552,
     "slots": 161
   }
 }

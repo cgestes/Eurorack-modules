@@ -265,6 +265,7 @@ def export(w):
     mechanical(boards, stats)
     parts = [r for n in NAMES for r in entries(n, boards[n])]
     for n in NAMES:
+        factory.check_bridges(n, parts, stats["checks"][n])
         details(boards[n], n, parts, write)
     auto = panel_parts(w, boards, parts)
     fields = [
@@ -312,7 +313,7 @@ def export(w):
     cat = [PARTS[k] for k in sorted({r["value"] for r in parts if r["smd"]})]
     write(OUT / "Catalog.csv", cat[0].keys(), [r.values() for r in cat])
     flashes = sum(r["joints"] for r in auto) + 3  # Four apertures share the DPAK tab.
-    plots.plot(w, auto, manual, stats, MODULE + "-" + REV, len(PROBES), 48 if CV else 54, flashes)
+    plots.plot(w, auto, manual, stats, MODULE + "-" + REV + "-Tabs5mm", len(PROBES), 48 if CV else 54, flashes)
     import sys
 
     if len(sys.argv) > 2:

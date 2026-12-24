@@ -4,10 +4,11 @@ import re
 import zipfile
 import csv
 from collections import Counter, defaultdict
-from panel import TOOLING, FIDS, HOLES, LEFT, SIZE, SHEET, H, W, bites
+from panel import TOOLING, FIDS, HOLES, LEFT, SIZE, SHEET, STATIONS, TOP_TABS, H, W, bites
 from boards5 import OUT, p
 from order import run, stencil, units
 from check_economic import check_slots
+from check_tabs import check_tabs
 
 
 def site(x, y):
@@ -62,7 +63,7 @@ def gerbers(plots, parts, panel, probe_count=20):
             )
     edge = next(plots.glob("*.gm1")).read_text()
     coords = [(int(x), int(y)) for x, y in re.findall(r"X(-?\d+)Y(-?\d+)", edge)]
-    assert {min(coords), max(coords)} == {(0, 0), site(SIZE[0], 0)}
+    assert {min(coords), max(coords)} == {(0, 0), site(SIZE[0], H - SIZE[1])}
 
 
 def drills(plots, manual, slots=59):
@@ -96,11 +97,11 @@ def drills(plots, manual, slots=59):
         unplated=len(re.findall(r"^X", raw, re.M)),
         slots=slots,
         tooling=3,
-        mouse_bites=60,
+        mouse_bites=len(actual[0.6]),
     )
 
 
-def plot(work, auto, manual, stats, product="B-MIX-P5", probes=20, slots=59, flashes=1296):
+def plot(work, auto, manual, stats, product="B-MIX-P5.1", probes=20, slots=59, flashes=1296):
     folder = OUT / "Order"
     file = OUT / "Panel/Panel.kicad_pcb"
     plots = work / "Gerbers"
@@ -139,8 +140,12 @@ def plot(work, auto, manual, stats, product="B-MIX-P5", probes=20, slots=59, fla
     )
     assert all(f.stat().st_size > 100 for f in files)
     target = folder / f"{product}-Gerbers.zip"
+    stale = set(folder.glob("*.zip")) - {target}
+    assert not stale, f"Remove obsolete order ZIPs first: {stale}"
     with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as z:
         for f in files:
             z.write(f, f.name)
     with zipfile.ZipFile(target) as z:
         assert z.testzip() is None
+        bridges = sum(map(len, STATIONS)) + len(TOP_TABS)
+        check_tabs(z, bridges, bridges + len(STATIONS[1]))

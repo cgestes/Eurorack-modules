@@ -145,7 +145,7 @@ def overview():
     text(
         x,
         199,
-        f"{stats['panel_mm'][0]:.2f} × 110   /   4 layers   /   1.6 thick   /   Economic",
+        f"{stats['panel_mm'][0]:.2f} × {stats['panel_mm'][1]}   /   4 layers   /   1.6 thick   /   Economic",
         14,
         muted,
     )

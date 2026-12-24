@@ -1,14 +1,14 @@
 # One panel for a complete Doseur set
 
-[**Factory Gerber ZIP**](Order/Doseur-Set-P5-P2-Gerbers.zip) · [Machine BOM](Order/BOM.csv) · [Top placement CSV](Order/CPL.csv) · [Validation](Validation.json) · [Cost comparison](../docs/Sourcing.md)
+[**Factory Gerber ZIP**](Order/Doseur-Set-P5.1-P2-Gerbers.zip) · [Machine BOM](Order/BOM.csv) · [Top placement CSV](Order/CPL.csv) · [Validation](Validation.json) · [Cost comparison](../docs/Sourcing.md)
 
 Each electronics panel yields one Doseur P5.1, one Send P2 and one CV P2. For five complete sets, request **five panels with six different designs each**. Use all three files above together. For different quantities, use the [individual orders](../README.md#individual-orders).
 
-The [three front panels](../docs/panels/PREPARATION.md) are separate bare PCB orders. Use the P5.1 front with the headphone jack at the right. The six-board order keeps the P5-P2 filename, so keep its Gerbers and placement CSV together.
+The [three front panels](../docs/panels/PREPARATION.md) are separate bare PCB orders. Use the P5.1 front with the headphone jack at the right. Match the front to the **DOSEUR P5.1** silkscreen on the Face. Discard older P5 downloads with the headphone jack farther left.
 
 ## Quoting and placement
 
-- Select a customer-supplied panel, 191.35 × 229 mm, four layers, 1.6 mm FR-4, standard stackup, green mask, tented vias and **top-only Economic assembly**. The design includes rails and mouse bites. Leave V-cuts off and keep the panel at 1×1.
+- Select a customer-supplied panel, 191.35 × 236 mm, four layers, 1.6 mm FR-4, standard stackup, green mask, tented vias and **top-only Economic assembly**. The design includes rails and mouse bites. Leave V-cuts off and keep the panel at 1×1.
 - Declare all six designs. Confirm JLCPCB accepts the panel, including the 2 mm routed gaps and support rails. The [published limits](https://jlcpcb.com/capabilities/pcb-assembly-capabilities) cover this size. Supplier review and physical validation remain open.
 - Check **969 placements, 49 part codes, 23 ordinary Extended loads**. The five Extended (Preferred) codes and 21 Basic codes qualify for the [Economic waiver](https://jlcpcb.com/help/article/pcb-assembly-faqs). If the quote differs, check the matched codes and quantities before paying.
 - Check all rotations in the supplier preview, especially the polarized capacitors, transistors, diode pairs and regulators U1712, U2705 and U3701. Check the six CV clamp resistors use C7209894 at 125 mW. The other 2.2 kΩ parts use C25879 at 62.5 mW.
@@ -40,4 +40,4 @@ cmp Set/Order/CPL.csv "$work/Set/Order/CPL.csv"
 kicad-cli pcb render --zoom 0.9 --quality high --background opaque --width 1500 --height 1750 --output "$work/Set/Preview.png" "$work/B-MIX/B-MIX.kicad_pcb"
 ```
 
-The generated panel retains the source footprints, pads, tracks, vias and zone outlines. Four 5 mm rails and a central 5 mm crossbar support the six boards. Each board retains its original three tabs on each long edge. Checks cover schematic parity, all three ERC runs, full panel DRC, via clearance, supplier pad positions and the exported plots. They compare drilled holes, all 161 plated slots, top paste, mask openings, copper flashes and tracks, and legend strokes with the three source ZIPs. ZIP dates and regenerated fill vertices can vary.
+The generated panel retains the source footprints, pads, tracks, vias and zone outlines. Four vertical rails, a top rail and a central crossbar support the six boards. Each rail and crossbar is 5 mm wide. The 31 tabs use the same positions as the individual orders, with a separate tab for each board edge. The two CV end tabs meet the top rail and the crossbar. The extra 7 mm at the top leaves the bottom-left placement origin unchanged. Checks cover schematic parity, all three ERC runs, full panel DRC, via clearance, supplier pad positions and the exported plots. They compare drilled holes, all 161 plated slots, top paste, mask openings, copper flashes and tracks, and legend strokes with the three source ZIPs. ZIP dates and regenerated fill vertices can vary.

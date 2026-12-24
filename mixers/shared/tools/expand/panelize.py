@@ -2,7 +2,7 @@
 
 import tempfile, sys, re, shutil
 from pathlib import Path
-from project import MODULE, REV, TITLE_REV, PRODUCT, OUT, NAMES, W, SCH, side, verify
+from project import CV, MODULE, REV, TITLE_REV, PRODUCT, OUT, NAMES, W, SCH, side, verify
 import boards5
 import panel
 import parity5
@@ -12,7 +12,10 @@ def bites():
     for edge, sign, group in ((7, -1, 0), (7 + W, 1, 1), (9 + W, -1, 1), (9 + 2 * W, 1, 2)):
         for y in panel.STATIONS[group]:
             for j in range(-2, 3):
-                yield edge + sign * 0.16, y + 0.95 * j
+                yield edge + sign * 0.16, y + panel.PITCH * j
+    for x in panel.TOP_TABS.values():
+        for j in range(-2, 3):
+            yield x + panel.PITCH * j, -0.16
 
 
 def configure():
@@ -26,17 +29,20 @@ def configure():
     boards5.REQUIRE_COURTYARDS = True
     panel.FIDS = [(3.85, 12), (round(panel.SIZE[0] - 3.85, 4), 17), (3.85, 98)]
     panel.HOLES = [(2.5, 5), (right, 5), (right, 105)]
-    panel.STATIONS = [(16.75, 48.75, 80.75)] * 3
+    outer = (16.75, 48.75, 80.75)
+    if CV:
+        # The clamp networks run along the Engine's left edge. Support the top
+        # of both boards instead of bridging beside those parts.
+        panel.SIZE = (panel.SIZE[0], panel.H + panel.RAIL + panel.GAP)
+        panel.TOP_TABS = {"Face": panel.LEFT["Face"] + W - 11, "Engine": panel.LEFT["Engine"] + 21}
+        panel.STATIONS = [outer, (103.5,), outer]
+    else:
+        panel.STATIONS = [outer, (16.75, 40, 80.75), outer]
     panel.bites = bites
 
 
 def make_panel(w):
-    f = panel.panel()
-    data = f.read_text()
-    assert "Doseur   Economic" in data
-    f.write_text(
-        data.replace("Doseur   Economic", PRODUCT + "   Economic").replace("A2.10   P5", TITLE_REV)
-    )
+    f = panel.panel(PRODUCT, TITLE_REV)
     rpt = boards5.refill(f, w)
     print(rpt)
     return f

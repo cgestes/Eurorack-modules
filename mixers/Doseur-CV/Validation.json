@@ -41,6 +41,7 @@
   },
   "checks": {
     "Engine": {
+      "bridge_to_reflow_mm": 4.4952,
       "bypass_pairs": 8,
       "ground_vias": 214,
       "hole_to_smd_mm": 0.287,
@@ -48,27 +49,32 @@
       "manual": 4,
       "max_bypass_return_mm": 0.8,
       "max_return_mm": 2.846,
+      "nearest_to_bridge": "R120",
       "parts": 215,
       "pins": 574,
       "placed": 193,
       "schematic_parity": 0,
       "sha256": "bac223e9898608801b10a4c5c070152d005c16ab5a1038ce041de9811c32cb8c",
+      "tab_rows": 5,
       "track_mm": 2444.183,
       "unconnected_items": 0,
       "vias": 334,
       "violations": 0
     },
     "Face": {
+      "bridge_to_reflow_mm": 7.9136,
       "ground_vias": 201,
       "hole_to_smd_mm": 0.29,
       "layers": 4,
       "manual": 20,
       "max_return_mm": 1.697,
+      "nearest_to_bridge": "R201",
       "parts": 38,
       "pins": 144,
       "placed": 18,
       "schematic_parity": 0,
       "sha256": "18225d1c4e0033ae19767b8151c758e53cb2e18dad96c2201f61532425b2f8fa",
+      "tab_rows": 5,
       "track_mm": 495.076,
       "unconnected_items": 0,
       "vias": 213,
@@ -81,7 +87,7 @@
       "parts": 253,
       "pins": 718,
       "schematic_parity": 0,
-      "sha256": "7a328cd09c3befbdb10afc0b2da06296d72a05a365e267213f4496bc96861cae",
+      "sha256": "59729567eb9ab8302513760e7a9d167190c0aa3d5b06b7d460219351c2e6f369",
       "track_mm": 2939.259,
       "unconnected_items": 0,
       "vias": 547,
@@ -89,22 +95,22 @@
     }
   },
   "drills": {
-    "mouse_bites": 60,
+    "mouse_bites": 50,
     "plated": 745,
     "slots": 48,
     "tooling": 3,
-    "unplated": 75
+    "unplated": 65
   },
   "min_probe_gap_mm": 1.65,
   "module": "B-CV",
   "orders": {
-    "B-CV-P2-Gerbers.zip": "98845427a338d6af574a1bd8a504a2f22ea535f6697b0d7cbd8ef1435381adc8",
+    "B-CV-P2-Tabs5mm-Gerbers.zip": "e1c588115f4a08244e2e2a2b201566b8d8d83b11502c982463f8f1020676dd08",
     "BOM.csv": "c982122062211434471faaca2b4b89145daf80c1057e8a9775b6cc215b7fc183",
     "CPL.csv": "834173e5e5900592f157a7234fc1a51d45efa0d7769967f391752732a819d00d"
   },
   "panel_mm": [
     95.14,
-    110
+    117
   ],
   "panel_sites": 18,
   "paste_flashes": 517,

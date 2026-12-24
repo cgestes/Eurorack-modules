@@ -39,7 +39,7 @@ def face_title_clearance(board, flipped):
     )
     (title,) = [
         g for g in board.GetDrawings()
-        if isinstance(g, p.PCB_TEXT) and g.GetLayer() == layer and g.GetText() == "DOSEUR P5"
+        if isinstance(g, p.PCB_TEXT) and g.GetLayer() == layer and g.GetText() == "DOSEUR P5.1"
     ]
     box = ink(title)
     pads, holes = [], []

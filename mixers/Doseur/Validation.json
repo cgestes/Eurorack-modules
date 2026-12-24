@@ -76,7 +76,7 @@
           "vias": 0
         }
       },
-      "bridge_to_reflow_mm": 2.5069,
+      "bridge_to_reflow_mm": 2.7133,
       "components": {
         "1206-1206": {
           "gap_mm": 0.75,
@@ -209,6 +209,7 @@
       },
       "machine": 373,
       "max_return_mm": 2.9275,
+      "nearest_to_bridge": "R773",
       "parts": 403,
       "pins": 1143,
       "raw_negative_vias": 2,
@@ -232,6 +233,7 @@
       "schematic_parity": 0,
       "sha256": "e228de285569fac8b1781ec7836e75342e9347636157cc100fd726f5e81253e0",
       "signal_vias": 293,
+      "tab_rows": 4,
       "track_mm": 6061.367,
       "unconnected_items": 0,
       "vias": 646,
@@ -258,7 +260,7 @@
         "probe_R_mm": 0.0,
         "sense_output_parallel_mm_at_gap_le_0.45": 0
       },
-      "bridge_to_reflow_mm": 8.0032,
+      "bridge_to_reflow_mm": 7.9256,
       "components": {
         "1206-1206": {
           "gap_mm": 7.5,
@@ -343,7 +345,7 @@
       },
       "face_title_lower_bounds": {
         "hole_mm": 0.5436,
-        "pad_mm": 1.2257
+        "pad_mm": 1.4601
       },
       "ground_vias": 181,
       "hand": 46,
@@ -360,6 +362,7 @@
       },
       "machine": 147,
       "max_return_mm": 2.9,
+      "nearest_to_bridge": "C111",
       "panel_sites": 36,
       "parts": 193,
       "pins": 553,
@@ -375,12 +378,13 @@
         "priority_ink_margin_mm": {}
       },
       "schematic_parity": 0,
-      "sha256": "827461b519cd61ec30bcf95c90a3df87a60f65b3ad47a8ace7b53bb122523a67",
+      "sha256": "898137b9113c530457d003c674bc3885b4a23151598a3504ff1fe90e3c008fcf",
       "signal_vias": 88,
       "slots": {
         "count": 59,
         "minimum_nominal_ring_mm": 0.25
       },
+      "tab_rows": 5,
       "track_mm": 2461.909,
       "unconnected_items": 0,
       "vias": 291,
@@ -389,7 +393,7 @@
     "Panel": {
       "face_title_lower_bounds": {
         "hole_mm": 0.5436,
-        "pad_mm": 1.2257
+        "pad_mm": 1.4601
       },
       "ground_vias": 472,
       "hole_to_smd_mm": 0.275,
@@ -397,7 +401,7 @@
       "parts": 596,
       "pins": 1696,
       "schematic_parity": 0,
-      "sha256": "95b1711921c60733a4ae7c4f8f840b8937fd83efefcee6ce676883a61cbf320c",
+      "sha256": "bcea2bae392dbb2004cd8932ab5d0d247d0efa8fffe2c9ce17f4e6966871d169",
       "slots": {
         "count": 59,
         "minimum_nominal_ring_mm": 0.25
@@ -456,14 +460,14 @@
       "U711"
     ],
     "drills": {
-      "mouse_bites": 60,
+      "mouse_bites": 45,
       "plated": 1254,
       "slots": 59,
       "tooling": 3,
-      "unplated": 78
+      "unplated": 63
     },
     "files": {
-      "B-MIX-P5-Gerbers.zip": "b32346c64e206226513c7763c2a673dcd20411ecdcf54a19096c29afa6436651",
+      "B-MIX-P5.1-Gerbers.zip": "462e7e6f5884c96ba499add0f6671d4ce76edd3749596f70b0872c2111f02233",
       "BOM.csv": "9ee4008f0aa116f0f127a639cb169bff0f11f5409fcbbe2392acfceaa7e4905a",
       "CPL.csv": "d81fa24160690f5ccf327703df4a255bec35936ffe598e6dd3add19517d4e7b3"
     },

@@ -12,7 +12,7 @@ Order each front separately as a two-layer bare PCB with black mask, white lette
 
 ## Complete sets
 
-[**Factory Gerber ZIP**](Set/Order/Doseur-Set-P5-P2-Gerbers.zip) · [BOM](Set/Order/BOM.csv) · [CPL](Set/Order/CPL.csv) · [Order settings and reference key](Set/README.md)
+[**Factory Gerber ZIP**](Set/Order/Doseur-Set-P5.1-P2-Gerbers.zip) · [BOM](Set/Order/BOM.csv) · [CPL](Set/Order/CPL.csv) · [Order settings and reference key](Set/README.md)
 
 Each panel makes one of each module. Order five panels for five sets and declare six designs. One shared order reduces the paid feeder count from 43 to 23, saving $61.40 per batch. For different quantities, use the individual orders below.
 
@@ -22,11 +22,11 @@ The [23 December 2026 estimates](docs/Sourcing.md) cover machine-fitted parts an
 
 | Module and build notes | Revision | Production schematic | Factory files |
 |---|---|---|---|
-| [Doseur · 10 HP](Doseur/README.md) | P5.1 · A2.10 | [KiCad](Doseur/Schematic/B-MIX.kicad_pro) · [PDF](Doseur/Schematic/B-MIX.pdf) | [Gerbers](Doseur/Order/B-MIX-P5-Gerbers.zip) · [BOM](Doseur/Order/BOM.csv) · [CPL](Doseur/Order/CPL.csv) |
-| [Doseur Send · 14 HP](Doseur-Send/README.md) | P2 · A2.9 | [KiCad](Doseur-Send/Schematic/B-SEND.kicad_pro) · [Build PDF](Doseur-Send/Build.pdf) | [Gerbers](Doseur-Send/Order/B-SEND-P2-Gerbers.zip) · [BOM](Doseur-Send/Order/BOM.csv) · [CPL](Doseur-Send/Order/CPL.csv) |
-| [Doseur CV · 8 HP](Doseur-CV/README.md) | P2 · A2.11 | [KiCad](Doseur-CV/Schematic/B-CV.kicad_pro) · [Build PDF](Doseur-CV/Build.pdf) | [Gerbers](Doseur-CV/Order/B-CV-P2-Gerbers.zip) · [BOM](Doseur-CV/Order/BOM.csv) · [CPL](Doseur-CV/Order/CPL.csv) |
+| [Doseur · 10 HP](Doseur/README.md) | P5.1 · A2.10 | [KiCad](Doseur/Schematic/B-MIX.kicad_pro) · [PDF](Doseur/Schematic/B-MIX.pdf) | [Gerbers](Doseur/Order/B-MIX-P5.1-Gerbers.zip) · [BOM](Doseur/Order/BOM.csv) · [CPL](Doseur/Order/CPL.csv) |
+| [Doseur Send · 14 HP](Doseur-Send/README.md) | P2 · A2.9 | [KiCad](Doseur-Send/Schematic/B-SEND.kicad_pro) · [Build PDF](Doseur-Send/Build.pdf) | [Gerbers](Doseur-Send/Order/B-SEND-P2-Tabs5mm-Gerbers.zip) · [BOM](Doseur-Send/Order/BOM.csv) · [CPL](Doseur-Send/Order/CPL.csv) |
+| [Doseur CV · 8 HP](Doseur-CV/README.md) | P2 · A2.11 | [KiCad](Doseur-CV/Schematic/B-CV.kicad_pro) · [Build PDF](Doseur-CV/Build.pdf) | [Gerbers](Doseur-CV/Order/B-CV-P2-Tabs5mm-Gerbers.zip) · [BOM](Doseur-CV/Order/BOM.csv) · [CPL](Doseur-CV/Order/CPL.csv) |
 
-**Prototype status.** Physical fit and audio performance still need bench checks. Pair a P5 Face only with a P5 Engine. P4 uses different connector assignments.
+**Prototype status.** Physical fit and audio performance still need bench checks. Pair the P5.1 Face with the P5.1 front and the P5 Engine. P4 uses different connector assignments.
 
 ## Inside each module
 
@@ -34,6 +34,12 @@ The [23 December 2026 estimates](docs/Sourcing.md) cover machine-fitted parts an
 - `Face/` and `Engine/` are the two stacked PCBs. `Panel/` combines them for factory assembly. `FrontPanel/` holds the separate decorative front, its factory ZIP and the plot checks.
 - `Order/` holds the upload ZIP, BOM and placement CSV. `Hand-fit.csv` lists the remaining parts.
 - `Core/` contains the stack pinout, probe coordinates and engineering data. `Validation.json` records the release checks.
+
+## Assembly panel checks
+
+All four electronics orders use 5 mm tabs across 2 mm routed gaps. Each break line has five Ø0.60 mm holes on 0.90 mm centres, leaving 0.30 mm between holes. The width meets [JLCPCB’s minimum for mouse-bite tabs](https://jlcpcb.com/capabilities/pcb-capabilities/). Keep at least 2.5 mm between the full tab and the nearest machine-fitted part, including its pads.
+
+Run `python3 shared/tools/p5/check_tabs.py` from `mixers/` to check the routed profiles and drill rows inside all four ZIPs. The individual release checks measure part clearances on the source boards. The set reuses those same break lines.
 
 ## Working on the family
 

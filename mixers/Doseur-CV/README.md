@@ -1,12 +1,12 @@
 # Doseur CV P2 · 8 HP balance and VCA controller
 
-[Factory Gerber ZIP](Order/B-CV-P2-Gerbers.zip) · [Machine BOM](Order/BOM.csv) · [Top placement](Order/CPL.csv) · [Build guide and schematic](Build.pdf) · [Hand assembly](Hand-fit.csv)
+[Factory Gerber ZIP](Order/B-CV-P2-Tabs5mm-Gerbers.zip) · [Machine BOM](Order/BOM.csv) · [Top placement](Order/CPL.csv) · [Build guide and schematic](Build.pdf) · [Hand assembly](Hand-fit.csv)
 
 [Separate front panel ZIP](FrontPanel/Doseur-CV-Front-P2-Gerbers.zip) · [Front and hardware](../docs/panels/PREPARATION.md) · [Front checks](FrontPanel/Validation.json)
 
 [Face](Face/Face.kicad_pcb) · [Engine](Engine/Engine.kicad_pcb) · [Order panel](Panel/Panel.kicad_pcb) · [KiCad schematic](Schematic/B-CV.kicad_pro) · [Rear view](Rear.png) · [Validation](Validation.json)
 
-Prototype for Doseur P5. The A2.11 circuit at `278a948` supplies 231 parts and 604 pins. P2 adds four stack connectors and 18 test pads. 170 passives use the smaller P5 footprints. The P1 stack, cable pinout, probe positions and front-panel geometry are unchanged.
+Prototype for Doseur P5.1. The A2.11 circuit at `278a948` supplies 231 parts and 604 pins. P2 adds four stack connectors and 18 test pads. 170 passives use the smaller P5 footprints. The P1 stack, cable pinout, probe positions and front-panel geometry are unchanged.
 
 ## Changes since P1
 
@@ -21,7 +21,7 @@ P2 addresses the [two CV findings](../docs/reviews/Doseur-P5-P1.md). Use the P2 
 
 ## Build
 
-One 95.14 × 110 mm panel holds two 39.57 × 110 mm four-layer boards. Specify two designs, 1.6 mm FR4, tented vias and top-only Economic assembly. The left half is Face rear and the right half is Engine front. Tooling uses three 2 mm holes, three 1 mm fiducials 3.85 mm from the edge and nine breakaway tabs. Check the preview before paying. Upload the ZIP, BOM and CPL together. The front metal panel is separate.
+One 95.14 × 117 mm panel holds two 39.57 × 110 mm four-layer boards. Specify two designs, 1.6 mm FR4, tented vias and top-only Economic assembly. The left half is Face rear and the right half is Engine front. Tooling uses three 2 mm holes, three 1 mm fiducials 3.85 mm from the edge and nine 5 mm breakaway tabs. A removable top rail supports both boards away from the clamp resistors. The nearest machine-fitted part is 4.50 mm from a tab. Check the preview before paying. Upload the ZIP, BOM and CPL together. Order the decorative PCB front separately.
 
 | Half | Track | Vias | GND vias | Placed | Hand |
 |---|---:|---:|---:|---:|---:|
