@@ -984,6 +984,12 @@ function embed(name, { css = '', now, storage } = {}) {
 
 // ---------------------------------------------------------------- rack menu
 
+function openExample(engine) {
+  const example = engine.example();
+  addRack(example.name, example);
+  setView('play');
+}
+
 function openMenu() {
   const menu = $('#rackmenu');
   const act = (text, fn, cls) => el('button', { class: cls, text, onclick: () => { menu.classList.remove('open'); fn(); } });
@@ -991,6 +997,7 @@ function openMenu() {
   $('#rackpop').replaceChildren(
     ...Object.keys(db.racks).map(n => n === db.current ? act('● ' + n, () => {}, 'cur') : act(n, () => switchTo(n))),
     el('hr'),
+    ...Object.values(engines).filter(e => e.example).map(e => act('Try ' + e.exampleName, () => openExample(e))),
     act('New empty rack…', () => named('Name of the new rack', 'New rack', { rows: rack.rows, hp: rack.hp, items: [] })),
     act('Duplicate this rack…', () => named('Name of the copy', rack.name + ' copy', rack)),
     act('Rename…', () => {
@@ -1165,6 +1172,12 @@ function start() {
   cablesEl = sv('svg', { class: 'cables', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
   db = loadDb();
   wire();
+  // A named example opens as a new rack, just like a shared link. Leave the user's other racks intact.
+  const engine = engines[location.hash.slice(1)];
+  if (engine?.example) {
+    history.replaceState(null, '', location.pathname + location.search);
+    return openExample(engine);
+  }
   const shared = readSharedRack();
   if (!shared) return switchTo(db.current);
   addRack(shared.name || 'Shared rack', shared);
