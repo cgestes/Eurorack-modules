@@ -1,11 +1,12 @@
-/* Rastouille and Rastouille X.
+/* Rastouille and its X and J expanders.
    The standalone player page runs in a frame over the module. It draws the panel and runs the firmware engine
    as WebAssembly. This file hides the rest of that page, clocks the engine from the audio clock while the power
    is on, plays its eight outputs through a worklet and feeds it what arrives at the jacks. Signals are in volts.
    The engine runs on the thread of the page, so it answers a jack DELAY later: that is the time the page may be
    held up before the outputs have to wait for it.
    Rastouille X has no engine of its own. Directly right of a Rastouille, the frame of that Rastouille widens
-   over it and the engine is told that X is there. Anywhere else X stays a picture. */
+   over it and the engine is told that X is there. Anywhere else X stays a picture.
+   J uses the same two CV inputs and four MOD gains, but has its own moving front. */
 (() => {
 'use strict';
 const { clamp, signal } = RACK;
@@ -50,7 +51,17 @@ const BRIDGE = `({
   xcv(i, plugged, volts) {
     xMask = plugged ? xMask | 1 << i : xMask & ~(1 << i);
     xVolts[i] = volts;
-    wasm.expansion(+xShown, xMask, ...xVolts);
+    if (this.joy) this.drive(this.joy);
+    else wasm.expansion(+xShown, xMask, ...xVolts);
+  },
+  /** A 5 V normal makes the stick a modulation source without a cable. With a cable, let the firmware
+      choose CV5 or CV6. Keep these transient gains out of the saved X knobs and source selectors. */
+  joy: null,
+  drive(levels) {
+    this.joy = levels;
+    if (!levels) return sendX();
+    wasm.expansion(1, xMask || 1, xMask ? xVolts[0] : 5, xVolts[1]);
+    ids.forEach(i => wasm.setMod(i, (levels[i] + 1) / 2, 0));
   },
   /** Show or hide X the way the width buttons of the page do. The engine keeps its state. */
   expand(on) { if (xShown === on) return; cancelKeys(); xShown = on; sendX(); drawPanel(); },
@@ -277,7 +288,7 @@ function mount(api) {
     live = true;
     return {
       in: ins, out: outs, stats,
-      /** The jacks of Rastouille X. Its engine object hands them to the rack. */
+      /** The jacks of Rastouille X or J. Its engine object hands them to the rack. */
       expander: extra,
       plugged(id, on) { const k = INPUTS.indexOf(id); plug[k] = on; feed(k); },
       dispose() {
@@ -297,6 +308,8 @@ function mount(api) {
     api.span(x ? x.api.mod.hp * RACK.HP : 0);
     root?.style.setProperty('--u', api.unit);
     page?.expand(!!x);
+    const levels = api.expander('rastouille-j')?.view?.levels || null;
+    if (page && levels !== page.joy) page.drive(levels);
   }
   /** Keep the panel with the rack once a hand has changed it. */
   function remember() {
@@ -314,6 +327,8 @@ function mount(api) {
     page.load(api.get('patch', FREE_RUN), whole(panel) ? panel : null);
     kept = JSON.stringify(page.snapshot());
     layout();
+    // Power or a patched cable can precede the player's WebAssembly startup.
+    INPUTS.forEach((id, i) => feed(i));
     // The engine believes a key after 15 ms, so the panel is read a moment after the hand.
     for (const type of ['pointerup', 'keyup', 'click', 'wheel', 'change']) {
       win.addEventListener(type, () => { clearTimeout(timer); timer = setTimeout(remember, 120); });
@@ -326,12 +341,14 @@ function mount(api) {
 
   return {
     el: frame, ready, connect, layout,
+    drive(levels) { page?.drive(levels); },
     dispose() { gone = true; clearTimeout(timer); close(); },
     /** Load a patch of the page, by its number in patches(). It is saved with the rack, and the panel starts from it. */
     load(k) {
       api.set('patch', k);
       api.set('panel', null);
       page.load(k);
+      if (page.joy) page.drive(page.joy);
       kept = JSON.stringify(page.snapshot());
       INPUTS.forEach((id, i) => feed(i));
     },

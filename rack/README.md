@@ -100,9 +100,22 @@ The front is the player page of the modulator branch, which runs the firmware en
 - The panel has no mode selector. Click it and press M to step the selected channel through its modes.
 - The panel is saved with the rack: the loaded patch, then every knob and setting a hand has changed since. A value kept for a mode, a shape or a custom scale that is not in use is not saved. It starts again from its default.
 
+### Rastouille J · 12 HP
+
+[Play the drum mix](https://cgestes.github.io/Eurorack-modules/#rastouille-j) or choose **Try Rastouille J · Drum mix** from the rack menu. Each opens a new example and preserves existing racks. Press **Power**. Upper left brings up the kick. Upper right, lower left and lower right bring up the high, middle and low bongos respectively. The four outputs of Rastouille control four Doseur VCAs. Clonk and Bongo Fury provide the test sounds.
+
+In Build, put J immediately to the right of a Rastouille, in place of X. The physical proposal uses the same J6 cable. The [standalone study and printable fit sheet](joystick.html) open at 12 HP. The rack draws the grip with reduced travel to fit the slot. Its top buttons are browser shortcuts for the proposed menu functions.
+
+- **Vector** steers between the four corners. Tap it for **Direct** to send X, Y, twist and reach to channels 1–4. In **4D**, the pressure pad replaces reach on channel 4 and sets overall depth in Vector.
+- Drag the stick, use arrows or turn Z with the slider, wheel or Q/E. **Hold** or Space freezes the gesture. Tapping the cap also works in **3D**. Use P or drag vertically on the pressure pad in **4D**.
+- **REC** captures up to eight seconds. Press **PLAY** to loop, then **STOP** to clear. The rack saves the mapping, axis choice, twist and held position. The recorded movement lasts for the session.
+- The rack uses a 5 V internal source with both jacks empty. One patched CV replaces it on all four channels. With both patched, CV5 feeds channels 1–2 and CV6 feeds 3–4. The resulting amounts enter the existing MOD path. X keeps its own knob settings when swapping expanders.
+
 ### Player pages
 
-`rack/tools/vendor.py` copies the two player pages from their branches into [vendor/](vendor/), as scripts, so the rack can load them from disk. Run it again when a page changes. An engine reaches into its page by the names of its functions and elements, so a page that renames one of them breaks its engine. Its check script will say so.
+`rack/tools/vendor.py` copies the player pages from their branches into [vendor/](vendor/), as scripts, so the rack can load them from disk. Run it again when a page changes. An engine reaches into its page by the names of its functions and elements, so a page that renames one of them breaks its engine. Its check script will say so.
+
+For J, run `python3 rack/tools/vendor.py rastouille-j` from the repository root with the modulator checkout available. This refreshes both the standalone page and the copy that opens from disk inside the rack. Then run `node rack/tools/render_joystick.cjs` to refresh its library picture.
 
 ### Stand-in voices
 
@@ -110,11 +123,12 @@ Clonk, Bongo Fury, Wavefreaker and Hypster are pictures with test sounds behind 
 
 ## Check
 
-Three scripts open the page in headless Chrome, play it with the mouse and measure the jacks:
+Four scripts open the page in headless Chrome, play it with the mouse and measure the jacks:
 
 - `check.cjs` builds and patches a rack, and measures the Doseur against the circuit tables.
 - `check-tapage.cjs` times the pulses of the clock to the sample. It takes a minute and a half.
 - `check-rastouille.cjs` measures the modulator against its firmware.
+- `check-joystick.cjs` measures J at the four outputs, exercises the demo, swaps X and J, and checks both layouts. Set `RACK_URL` to check a published copy.
 
 They need `playwright-core` and an installed Chrome:
 

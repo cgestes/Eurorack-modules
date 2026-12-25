@@ -26,6 +26,7 @@ TREES = Path(os.environ.get("RACK_WORKTREES", REPO.parent))
 PAGES = {
     "tapage-nocturne": ("clock-codex", "clocks/Nocturne/Nocturne.html"),
     "rastouille": ("pico2-modulator", "modulation/prototype/Rastouille-X.html"),
+    "rastouille-j": ("pico2-modulator", "modulation/prototype/studies/joystick/Rastouille-J.html"),
 }
 
 
@@ -47,6 +48,9 @@ def main(prefixes):
         state = (f"commit {commit}" + (" plus local changes" if dirty else "")) if commit else "not committed yet"
         out = REPO / "rack/vendor" / f"{name}.js"
         out.parent.mkdir(exist_ok=True)
+        if name == "rastouille-j":
+            # The inspector also links to the printable, standalone controller.
+            (REPO / "rack" / "joystick.html").write_bytes(source.read_bytes())
         out.write_text(
             f"/* A copy of {path} on branch {branch}, {state}, made {date.today()} by rack/tools/vendor.py. Do not edit. */\n"
             f"RACK.vendor({json.dumps(name)}, {json.dumps(source.read_text(), ensure_ascii=False)});\n"
