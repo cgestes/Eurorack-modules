@@ -13,7 +13,7 @@ const gaps = times => times.slice(1).map((t, i) => (t - times[i]) * 1000);
 const range = list => list.length ? `${Math.min(...list).toFixed(4)} to ${Math.max(...list).toFixed(4)} ms, ${list.length} gaps` : 'no gaps';
 const every = (list, want, tol) => list.length > 0 && list.every(g => near(g, want, tol));
 
-run(async ({ context, page, shot, sleep, rack, box, centre, drag, jack }) => {
+run(async ({ context, page, shot, sleep, rack, box, centre, drag, jack, selected }) => {
   // Helpers inside the page. They also land in the frames, where nothing calls them.
   await context.addInitScript(() => {
     window.CHECK = {
@@ -115,7 +115,7 @@ run(async ({ context, page, shot, sleep, rack, box, centre, drag, jack }) => {
   // Build view: the panel is a picture to the mouse.
   let c = await spot('m1', '#run');
   await page.mouse.click(...c);
-  ok('in Build view a click selects the module and leaves the clock alone', await page.evaluate(() => RACK.state.sel?.u) === 'm1' && (await clock('m1')).running);
+  ok('in Build view a click selects the module and leaves the clock alone', await selected() === 'm1' && (await clock('m1')).running);
   await page.keyboard.press('Escape');
 
   // Play view: jack buttons on the drawn jacks, at three zooms.
@@ -154,11 +154,7 @@ run(async ({ context, page, shot, sleep, rack, box, centre, drag, jack }) => {
   let k = await clock('m1');
   ok('the Play key stops and rewinds', !k.running && k.bar === 1 && k.beat === 1 && k.phase === 0, k);
   // Hold PTN and turn: the pattern is one bar long, so PTN fires every bar below.
-  await page.mouse.move(...await spot('m1', '[data-when=ptn]'));
-  await page.mouse.down();
-  await page.mouse.move(...await spot('m1', '#encoder'), { steps: 4 });
-  for (let i = 0; i < 3; i++) await page.mouse.wheel(0, 100);
-  await page.mouse.up();
+  await drag(await spot('m1', '[data-when=ptn]'), await spot('m1', '#encoder'), 4, async () => { for (let i = 0; i < 3; i++) await page.mouse.wheel(0, 100); });
   ok('PTN held with the encoder turned sets the pattern length', (await clock('m1')).length === 1, (await clock('m1')).length + ' bar');
   await page.mouse.move(...await spot('m1', '#encoder'));
   for (let i = 0; i < 2; i++) await page.mouse.wheel(0, -100);
@@ -336,11 +332,8 @@ run(async ({ context, page, shot, sleep, rack, box, centre, drag, jack }) => {
   await press('m1', '[data-when=beat]');
   await press('m1', '#ramp');
   await press('m1', '#ramp');                                       // a ramp of 2 bars
-  await page.mouse.move(...await spot('m1', '[data-when=ptn]'));
-  await page.mouse.down();
-  await page.mouse.move(...await spot('m1', '#encoder'), { steps: 4 });
-  await page.mouse.wheel(0, -100);                                  // PTN held and one click of the encoder: 2 bars
-  await page.mouse.up();
+  // PTN held and one click of the encoder: 2 bars
+  await drag(await spot('m1', '[data-when=ptn]'), await spot('m1', '#encoder'), 4, () => page.mouse.wheel(0, -100));
   await sleep(700);
   k = await clock('m1');
   r = await rack();
@@ -472,7 +465,7 @@ run(async ({ context, page, shot, sleep, rack, box, centre, drag, jack }) => {
   const run0 = await clock('m3'), time0 = Date.now();
   c = await centre('.mod[data-u=m4]');
   await page.mouse.click(c[0], c[1]);
-  ok('in Build view a click over the frame selects the Nocturne under it', await page.evaluate(() => RACK.state.sel?.u) === 'm4');
+  ok('in Build view a click over the frame selects the Nocturne under it', await selected() === 'm4');
   await drag(c, [c[0] + 40 * hp, c[1]]);
   await sleep(300);
   r = await rack();

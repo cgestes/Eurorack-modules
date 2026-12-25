@@ -6,7 +6,7 @@ The page holds a Eurorack case. Fill it with our modules, the blanks, and the To
 
 ## Three views
 
-- **Build.** Drag a module from the library into a row, or press **+ Add** to drop it in the smallest gap that fits. Drag a module to move it, press Delete to remove it, and use the arrow keys to nudge it one HP. Modules snap to whole HP and never overlap. **New idea** holds space for a module that only has a name and a width.
+- **Build.** Drag a module from the library into a row, or press **+ Add** to drop it in the smallest gap that fits. Drag a module to move it, press Delete to remove it, and use the arrow keys to nudge it one HP. To move several at once, Shift-click them or drag a box from beside the modules, then drag one of them: they stay as far from each other as they were. Cmd/Ctrl+A selects them all. Modules snap to whole HP and never overlap. **New idea** holds space for a module that only has a name and a width.
 - **Play.** Press **Power**. Modules with an engine come alive: turn their knobs, flip their switches, and drag from one jack to another to patch a cable. Pull a cable off an input, or double-click it, to remove it. The speakers play the headphone output of Doseur.
 - **Stages.** Each module wears the colour of its stage.
 

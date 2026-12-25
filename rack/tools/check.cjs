@@ -9,7 +9,7 @@
 const { PAGE, STORE, ok, near, run } = require('./harness.cjs');
 const dB = x => 20 * Math.log10(Math.max(x, 1e-9));
 
-run(async ({ browser, context, page, watch, answer, shot, rack, box, centre, drag }) => {
+run(async ({ browser, context, page, watch, answer, shot, rack, selected, box, centre, drag }) => {
   const find = async id => (await rack()).items.filter(i => i.id === id);
   const unit = () => page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('#rack')).getPropertyValue('--u')));
   const saved = p => p.evaluate(key => Object.keys(JSON.parse(localStorage.getItem(key)).racks), STORE);
@@ -55,7 +55,7 @@ run(async ({ browser, context, page, watch, answer, shot, rack, box, centre, dra
 
   // Remove with the keyboard, undo.
   await page.mouse.click(...await centre('.mod[data-u=m10]'));
-  ok('click selects', await page.evaluate(() => RACK.state.sel?.u) === 'm10' && (await page.textContent('#insp h3')) === 'Hazmat');
+  ok('click selects', await selected() === 'm10' && (await page.textContent('#insp h3')) === 'Hazmat');
   ok('the inspector shows only text it was given', !/null|undefined/.test(await page.textContent('#insp')));
   ok('the mixer in the rack is the picture without its knobs, and its tile the whole picture',
     (await page.getAttribute('.mod[data-u=m22] .face', 'src')).endsWith('doseur-bare.webp') && (await page.getAttribute('.tile[data-id=doseur] img', 'src')).endsWith('doseur.webp'));
@@ -83,12 +83,89 @@ run(async ({ browser, context, page, watch, answer, shot, rack, box, centre, dra
   await page.mouse.click(empty.x + empty.width + 60, empty.y + empty.height / 2);
   ok('a press on an empty part of the rack clears the inspector', (await page.textContent('#insp')).includes('Click a module') && !await page.isVisible('[data-act=add]'));
 
+  // Several modules selected, and moved together. Row 1 is free from HP 67 on. Rows 0 and 2 are full.
+  const u = await unit(), hp = 5.08 * u;
+  const front = v => centre(`.mod[data-u=${v}]`);
+  const click = async (v, shift) => { if (shift) await page.keyboard.down('Shift'); await page.mouse.click(...await front(v)); if (shift) await page.keyboard.up('Shift'); };
+  const undo = async times => { while (times--) await page.click('#undo'); };
+  /** Check where modules sit: "row:HP" of each, in the order given. */
+  const sits = async (name, us, want, also = true) => {
+    const items = (await rack()).items, got = us.map(v => { const i = items.find(o => o.u === v); return `${i.row}:${i.x}`; }).join(' ');
+    ok(name, got === want && also, got);
+  };
+  await click('m17');
+  await click('m18', true);
+  ok('Shift-click adds a module to the selection', await selected() === 'm17,m18' && (await page.textContent('#insp h3')) === '2 modules'
+    && await page.locator('.mod.sel').count() === 2 && await page.locator('.mod.sel .rm:visible').count() === 0);
+  let c = await front('m18');
+  await drag(c, [c[0] + 5 * hp, c[1]], 8, async () =>
+    ok('a drag shows every module that moves', await page.locator('.ghost').count() === 2 && await page.locator('.mod.dragging').count() === 2));
+  await sits('a drag on one of them moves them all, as far from each other as they were', ['m17', 'm18'], '1:66 1:70', await selected() === 'm17,m18');
+  await page.keyboard.press('ArrowRight');
+  await sits('the arrow keys nudge them together', ['m17', 'm18'], '1:67 1:71');
+  await drag(await front('m17'), await front('m5'));
+  await sits('they stay where they are when one of them has no room', ['m17', 'm18'], '1:67 1:71');
+  await undo(2);
+  await sits('each move of several is one step to undo', ['m17', 'm18'], '1:61 1:65', await selected() === 'm17,m18');
+  await click('m17', true);
+  ok('Shift-click takes a selected module out', await selected() === 'm18' && await page.locator('.mod.sel .rm:visible').count() === 1);
+  await click('m17', true);
+  await click('m17');
+  ok('a plain click on one of several selects that one', await selected() === 'm17');
+
+  // A box dragged from beside the modules.
+  const rat = await box('.mod[data-u=m16]');
+  await drag([empty.x + empty.width + 60, empty.y + empty.height * .7], [rat.x + rat.width / 2, rat.y + rat.height * .4], 8, async () =>
+    ok('a box selects the modules it touches', await selected() === 'm16,m17,m18' && await page.isVisible('.pick'), await selected()));
+  ok('and keeps them selected when it is let go', await selected() === 'm16,m17,m18' && !await page.isVisible('.pick'));
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await sits('three modules move as one', ['m16', 'm17', 'm18'], '1:55 1:63 1:67');
+  await page.keyboard.press('ArrowUp');
+  await sits('and stay out of a row that has no room for them', ['m16', 'm17', 'm18'], '1:55 1:63 1:67');
+  await page.keyboard.press('Delete');
+  ok('Delete removes all of them', (await rack()).items.length === 20 && await selected() === '');
+  await undo(1);
+  ok('and one undo brings them back', (await rack()).items.length === 23);
+  await undo(2);
+
+  // Modules of two rows. Without Doseur Send, row 2 has room at its end.
+  await click('m23');
+  await page.keyboard.press('Delete');
+  await click('m18');
+  await click('m22', true);
+  c = await front('m22');
+  await drag(c, [c[0] + 3 * hp, c[1]]);
+  await sits('modules of two rows move together', ['m18', 'm22'], '1:68 2:63');
+  await drag([c[0] + 3 * hp, c[1]], [c[0] + 17 * hp, c[1]]);
+  await sits('and stop at the end of the case', ['m18', 'm22'], '1:79 2:74');
+  await undo(3);
+  await page.keyboard.press(process.platform === 'darwin' ? 'Meta+a' : 'Control+a');
+  ok('the select-all key takes every module', (await selected()).split(',').length === 23 && (await page.textContent('#insp h3')) === '23 modules');
+  const stamp = (await rack()).at;
+  await page.keyboard.press('ArrowRight');
+  ok('a full rack does not move', (await rack()).at === stamp);
+  await page.keyboard.press('Escape');
+  ok('Escape lets go of them', await selected() === '' && JSON.stringify((await rack()).items) === JSON.stringify(r.items));
+
+  // A scroll bar of the stage is not the space around the rack: dragging it leaves the selection alone.
+  for (let i = 0; i < 4; i++) await page.click('#zoomin');
+  await click('m1');
+  const edge = await box('#stage'), bar = edge.x + edge.width - 6;
+  await page.mouse.move(bar, edge.y + 40);
+  await page.mouse.wheel(0, 30);                 // a bar that lies over the rack shows while the stage scrolls
+  await page.waitForTimeout(120);
+  await drag([bar, edge.y + 30], [bar, edge.y + 230], 8);
+  const scrolled = await page.evaluate(() => document.querySelector('#stage').scrollTop);
+  ok('dragging a scroll bar of the stage scrolls it and leaves the selection alone', scrolled > 200 && await selected() === 'm1', scrolled);
+  await page.click('#zoomfit');
+  await page.keyboard.press('Escape');
+
   // Add from the library, then drag it.
   await page.click('.tile[data-id=mini-duo] .tb');
   let [duo] = await find('mini-duo');
   ok('Add puts it in the free gap', duo && duo.row === 1 && duo.x === 67, duo);
-  const u = await unit(), hp = 5.08 * u;
-  let c = await centre(`.mod[data-u=${duo.u}]`);
+  c = await centre(`.mod[data-u=${duo.u}]`);
   await drag(c, [c[0] + 9 * hp, c[1]]);
   [duo] = await find('mini-duo');
   ok('drag moves by whole HP', duo.x === 76, duo);

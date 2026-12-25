@@ -103,7 +103,7 @@ function library() {
   };
 }
 
-run(async ({ page, shot, sleep, rack, box, centre, drag, jack: jk }) => {
+run(async ({ page, shot, sleep, rack, box, centre, drag, jack: jk, selected }) => {
   const cable = async (a, b) => { await drag(await jk(...a), await jk(...b), 20); await sleep(250); };
   /** The player page inside a Rastouille: its panel, and an expression evaluated among its own names. */
   const panel = u => page.frameLocator(`.mod[data-u=${u}] iframe`);
@@ -249,7 +249,7 @@ run(async ({ page, shot, sleep, rack, box, centre, drag, jack: jk }) => {
   const row = await inside('m5', 'field()');
   await panel('m5').locator('#encoder').click({ delay: 700 });
   ok('a push on EDIT opens the menu and a long push goes home', row >= 0 && await inside('m5', 'field()') === -1, `row ${row}`);
-  ok('a press on the panel selects the module in the rack', await page.evaluate(() => RACK.state.sel?.u) === 'm5' && (await page.textContent('#insp h3')) === 'Rastouille');
+  ok('a press on the panel selects the module in the rack', await selected() === 'm5' && (await page.textContent('#insp h3')) === 'Rastouille');
   await page.keyboard.press('m');
   const stepped = await inside('m5', 'read(1, 3)');
   await view('m5', 'mode(1, 0)');
@@ -403,7 +403,7 @@ run(async ({ page, shot, sleep, rack, box, centre, drag, jack: jk }) => {
   await record([OUT[1]], .4);
   r = await T('range', OUT[1]);
   ok('MOD 2 dragged fully left subtracts it: OUT 2 at −2 V', await inside('m5', 'channels[1].p[3]') === 0 && near(r.hi, -2, .002) && near(r.lo, -2, .002), `${r.lo.toFixed(4)} V`);
-  ok('a press on the X part of the panel selects X in the rack', await page.evaluate(() => RACK.state.sel?.u) === 'm6');
+  ok('a press on the X part of the panel selects X in the rack', await selected() === 'm6');
   // CV 6 takes over MOD 3 and 4 once it is patched.
   await view('m5', 'mode(2, 4)');
   await knob('m5', 2, 0).press('Home');
