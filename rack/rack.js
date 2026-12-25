@@ -38,7 +38,7 @@ const sv = (tag, attrs, ...kids) => make(NS, tag, attrs, kids);
 const catalogue = new Map(C.modules.map(m => [m.id, m]));
 const engines = {};
 let db, rack;
-let sel = null;             // { u } for a module in the rack, { id } for one in the library, { fresh } for the new idea form
+let sel = null;             // { us } for modules in the rack, { id } for one in the library, { fresh } for the new idea form
 let view = 'build';
 let fit = true, uPx = 2;    // the zoom: fitted to the window, or uPx pixels per mm
 let tab = 'own', query = '';
@@ -56,7 +56,18 @@ function ideaAsModule(i) {
 const mod = id => catalogue.get(id) || ideaAsModule(rack.ideas.find(i => i.id === id));
 const allModules = () => [...C.modules, ...rack.ideas.map(ideaAsModule)];
 const item = u => rack.items.find(i => i.u === u);
-const endOf = i => i.x + mod(i.id).hp;
+const hpOf = i => mod(i.id).hp;
+const endOf = i => i.x + hpOf(i);
+const hpSum = its => its.reduce((n, i) => n + hpOf(i), 0);
+/** The selection that is these modules of the rack: none of them is no selection. */
+const selOf = us => us.length ? { us } : null;
+/** The modules of the rack that are selected. */
+const picked = () => (sel?.us || []).map(item).filter(Boolean);
+/** What the inspector is about: those modules, the one of them when it is alone, and the id of the module it describes. */
+function inspected() {
+  const its = picked(), it = its.length === 1 ? its[0] : null;
+  return { its, it, id: it?.id ?? sel?.id };
+}
 const colorOf = c => COLORS[c % COLORS.length];
 
 /** A rack from storage, a file or a link, with every field in the shape the page relies on.
@@ -119,15 +130,34 @@ function readSharedRack() {
 
 const rackW = () => rack.hp * HP;
 const rackH = () => rack.rows * PITCH + PAD;
-const used = row => rack.items.filter(i => row == null || i.row === row).reduce((n, i) => n + mod(i.id).hp, 0);
+const used = row => hpSum(rack.items.filter(i => row == null || i.row === row));
+/** Where a module sits in the rack, in mm: its left edge and the top of its panel. */
+const leftOf = i => i.x * HP, topOf = i => TOP + i.row * PITCH;
+/** The modules whose panel a box of the rack touches, in mm. A point is a box of no size. */
+const under = (x, y, w = 0, h = 0) => rack.items.filter(i => leftOf(i) <= x + w && x < endOf(i) * HP && topOf(i) <= y + h && y < topOf(i) + PH);
 
-function fits(row, x, w, skip) {
-  if (row < 0 || row >= rack.rows || x < 0 || x + w > rack.hp) return false;
-  return rack.items.every(i => i.row !== row || i.u === skip || x + w <= i.x || x >= i.x + mod(i.id).hp);
+/** The modules that stay where they are when these move, row by row. */
+function restOf(its) {
+  const moving = new Set(its.map(i => i.u)), rows = Array.from({ length: rack.rows }, () => []);
+  for (const i of rack.items) if (!moving.has(i.u)) rows[i.row]?.push(i);
+  return rows;
 }
-function nearest(row, x, w, skip) {
-  for (let d = 0; d <= rack.hp; d++) {
-    for (const c of d ? [x - d, x + d] : [x]) if (fits(row, c, w, skip)) return c;
+/** How far these modules can go before one of them leaves the case: rows up and down, HP left and right. */
+function reach(its) {
+  const rows = its.map(i => i.row);
+  return { up: -Math.min(...rows), down: rack.rows - 1 - Math.max(...rows), left: -Math.min(...its.map(i => i.x)), right: rack.hp - Math.max(...its.map(endOf)) };
+}
+/** Whether these modules all have room `rows` rows and `hp` HP from where they are, each as far from the others as now.
+    One that is not in the rack yet is { id, row: 0, x: 0 }: for it, rows and hp are a place. */
+function roomFor(its, rows, hp, rest = restOf(its), far = reach(its)) {
+  if (rows < far.up || rows > far.down || hp < far.left || hp > far.right) return false;
+  return its.every(it => rest[it.row + rows].every(i => endOf(it) + hp <= i.x || it.x + hp >= endOf(i)));
+}
+/** How far in HP they can go `rows` rows away, as close to `want` as there is room. null when there is none. */
+function nearestRoom(its, rows, want) {
+  const rest = restOf(its), far = reach(its);
+  for (let d = 0; want - d >= far.left || want + d <= far.right; d++) {
+    for (const hp of d ? [want - d, want + d] : [want]) if (roomFor(its, rows, hp, rest, far)) return hp;
   }
   return null;
 }
@@ -135,7 +165,7 @@ function nearest(row, x, w, skip) {
 function bestGap(w) {
   let best = null;
   for (let row = 0; row < rack.rows; row++) {
-    const taken = rack.items.filter(i => i.row === row).map(i => [i.x, i.x + mod(i.id).hp]).sort((a, b) => a[0] - b[0]);
+    const taken = rack.items.filter(i => i.row === row).map(i => [i.x, endOf(i)]).sort((a, b) => a[0] - b[0]);
     let x = 0;
     for (const [a, b] of [...taken, [rack.hp, rack.hp]]) {
       if (a - x >= w && (!best || a - x < best.size)) best = { row, x, size: a - x };
@@ -164,7 +194,7 @@ function settle() {
   };
   rack.cables = rack.cables.filter(c => item(c.a[0]) && item(c.b[0]) && jackOf(c.a, 'out') && jackOf(c.b, 'in'));
   for (const u of Object.keys(rack.ctl)) if (!item(u)) delete rack.ctl[u];
-  if (sel?.u && !item(sel.u)) sel = null;
+  if (sel?.us) sel = selOf(sel.us.filter(item));
   linked = link();
   save();
   render();
@@ -209,9 +239,14 @@ function addModule(id, where) {
   const m = mod(id);
   where ||= bestGap(m.hp);
   if (!where) return noRoom(m);
-  change(() => { sel = { u: place(id, where) }; });
+  change(() => { sel = { us: [place(id, where)] }; });
 }
-function removeItem(u) { change(() => { rack.items = rack.items.filter(i => i.u !== u); }); }
+function removeItems(us) { change(() => { rack.items = rack.items.filter(i => !us.includes(i.u)); }); }
+/** Move modules together, when they are all still there and all have room. */
+function moveItems(us, rows, hp) {
+  const its = us.map(item);
+  if ((rows || hp) && its.every(Boolean) && roomFor(its, rows, hp)) change(() => { for (const it of its) { it.row += rows; it.x += hp; } });
+}
 
 // ---------------------------------------------------------------- engines
 
@@ -441,9 +476,9 @@ function renderRack() {
     if (!rec) { mods.set(it.u, rec = buildModule(it)); rackEl.append(rec.el); }
     rec.el.style.setProperty('--row', it.row);
     rec.el.style.setProperty('--x', it.x);
-    rec.el.classList.toggle('sel', sel?.u === it.u);
     rec.el.classList.toggle('still', !live(it));
   }
+  showPicked();
   rackEl.append(cablesEl);
   renderCables();
   layoutViews();
@@ -453,7 +488,7 @@ function renderRack() {
 
 function jackPos([u, j]) {
   const it = item(u), k = mods.get(u)?.jacks.get(j);
-  return it && k ? { x: it.x * HP + k.x, y: TOP + it.row * PITCH + k.y } : null;
+  return it && k ? { x: leftOf(it) + k.x, y: topOf(it) + k.y } : null;
 }
 function cablePath(p, q) {
   const dx = q.x - p.x, low = Math.max(p.y, q.y) + 12 + .08 * Math.abs(dx) + .04 * Math.abs(q.y - p.y);
@@ -531,7 +566,7 @@ function renderLibrary() {
   show();
   return [
     el('div', { class: 'lh' }, el('h2', { text: 'Library' }), search), shelf,
-    el('p', { class: 'note', text: 'Drag a module into the rack. In the rack, drag to move it, press Delete to remove it, and use the arrow keys to nudge it one HP.' }),
+    el('p', { class: 'note', text: 'Drag a module into the rack. In the rack, drag to move it, press Delete to remove it, and use the arrow keys to nudge it one HP. Shift-click, or drag a box from beside the modules, to select several and move them together.' }),
   ];
 }
 
@@ -579,18 +614,23 @@ function ladder(stage) {
   return el('ol', { class: 'lad' }, C.stages.map((s, i) => el('li', { class: i < at ? 'd' : i === at ? 'n' : null, text: s.name })));
 }
 
+function showPicked() {
+  const us = sel?.us || [];
+  for (const [u, rec] of mods) rec.el.classList.toggle('sel', us.includes(u));
+  rackEl.classList.toggle('many', us.length > 1);
+}
 /** Change what is selected, and draw again only what shows it. */
 function select(next) {
   if (JSON.stringify(next) === JSON.stringify(sel)) return;
   sel = next;
-  for (const [u, rec] of mods) rec.el.classList.toggle('sel', sel?.u === u);
+  showPicked();
   for (const t of $('#pane').querySelectorAll('.tile[data-id]')) t.classList.toggle('sel', t.dataset.id === sel?.id);
   renderInspector();
 }
 
 function renderInspector() {
   const box = $('#insp'), open = box.querySelector('.form[data-id]');
-  const it = sel?.u ? item(sel.u) : null, id = it?.id ?? sel?.id;
+  const { its, it, id } = inspected();
   // The fields of an idea stay in place while the focus moves from one to the next: drawn again, they would lose it.
   // In any other case a field that is open is left first, which applies it.
   const keep = open && open === staying && open.dataset.id === id ? open : null;
@@ -598,6 +638,7 @@ function renderInspector() {
   const m = id ? mod(id) : null;
   box.className = `card${m ? ' st-' + m.stage : ''}`;
   if (sel?.fresh) return box.replaceChildren(...ideaForm());
+  if (its.length > 1) return box.replaceChildren(...groupCard(its));
   if (!m) return box.replaceChildren(el('p', { class: 'lead', style: 'margin:0', text: 'Click a module to inspect it.' }));
   const idea = m.custom && rack.ideas.find(i => i.id === m.id);
   const rows = [['In the rack', m.rack], ['Next step', m.next], ['Source', m.source && el('code', { text: m.source })],
@@ -627,6 +668,18 @@ function renderInspector() {
   keep.after(...kids.slice(kids.indexOf(keep) + 1));
 }
 
+/** What the inspector shows for several modules. */
+function groupCard(its) {
+  const inOrder = [...its].sort((a, b) => a.row - b.row || a.x - b.x), rows = [...new Set(inOrder.map(i => i.row + 1))];
+  return [
+    el('div', { class: 'ih' }, el('h3', { text: `${its.length} modules` })),
+    el('p', { class: 'meta', text: `${hpSum(its)} HP · row${rows.length > 1 ? 's' : ''} ${rows.join(', ')}` }),
+    el('p', { class: 'desc', text: inOrder.map(i => mod(i.id).name).join(', ') }),
+    el('p', { class: 'lead', text: 'Drag one of them, or press the arrow keys, to move them together.' }),
+    el('div', { class: 'acts' }, el('button', { class: 'btn', 'data-act': 'remove', text: 'Remove from rack' })),
+  ];
+}
+
 /** The three fields of an idea, and what they hold. */
 function ideaInputs(idea = {}) {
   const name = el('input', { name: 'name', value: idea.name, placeholder: 'Working name', maxlength: 28 });
@@ -649,7 +702,7 @@ function ideaFields(idea) {
     if (next.name === idea.name && next.hp === was && next.note === (idea.note || '')) return;
     // Every copy of the idea in the rack takes the new width at once.
     idea.hp = next.hp;
-    const ok = rack.items.every(i => i.id !== idea.id || fits(i.row, i.x, next.hp, i.u));
+    const ok = rack.items.every(i => i.id !== idea.id || roomFor([i], 0, 0));
     idea.hp = was;
     if (!ok) { f.hp.value = was; return toast(`No room to make it ${next.hp} HP where it sits`); }
     staying = f.form.contains(e.relatedTarget) ? f.form : null;
@@ -664,7 +717,7 @@ function ideaForm() {
     const idea = { id: 'idea-' + Date.now().toString(36), ...f.read() };
     if (!idea.name) return f.name.focus();
     const where = bestGap(idea.hp);
-    change(() => { rack.ideas.push(idea); sel = where ? { u: place(idea.id, where) } : { id: idea.id }; });
+    change(() => { rack.ideas.push(idea); sel = where ? { us: [place(idea.id, where)] } : { id: idea.id }; });
     if (!where) noRoom(idea);
   };
   return [el('h2', { text: 'New idea' }), el('p', { class: 'lead', text: 'A name and a width are enough to hold space in the rack. It stays with this rack and travels in its share link.' }),
@@ -692,8 +745,8 @@ function toast(text) {
 // ---------------------------------------------------------------- drags
 
 /** Follow the pointer from a press until it is released. Under `slop` pixels of travel it stays a click:
-    neither move nor done is called. */
-function follow(e, slop, move, done) {
+    neither move nor done is called, but click. */
+function follow(e, slop, move, done, click) {
   const stop = new AbortController(), on = { signal: stop.signal };
   let moved = false;
   addEventListener('pointermove', ev => {
@@ -701,7 +754,7 @@ function follow(e, slop, move, done) {
     moved = true;
     move(ev);
   }, on);
-  const end = () => { stop.abort(); if (moved) done?.(); };
+  const end = () => { stop.abort(); (moved ? done : click)?.(); };
   addEventListener('pointerup', end, on);
   addEventListener('pointercancel', end, on);
 }
@@ -711,47 +764,55 @@ function rackPoint(ev) {
   return { x: (ev.clientX - r.left) / uPx, y: (ev.clientY - r.top) / uPx };
 }
 
-/** Drag a module from a press on a tile or on a module in the rack. */
-function trackDrag(e, id, u, grabMm) {
-  const m = mod(id);
-  let ghost = null, target = null;
+/** Drag modules from a press on a tile or on a module in the rack. `its` are the ones that move, the one under
+    the pointer first: modules of the rack, which stay as far from each other as they are, or { id, row: 0, x: 0 }
+    for one from the library. */
+function trackDrag(e, its, grabMm, click) {
+  const lead = its[0], fresh = !lead.u, far = reach(its);
+  let ghosts = null, to = null, asked = '';
   follow(e, 5, ev => {
-    if (!ghost) {
-      ghost = el('div', { class: 'ghost' }, faceOf(m, u && item(u)));
-      ghost.style.setProperty('--hp', m.hp);
-      if (u) mods.get(u).el.classList.add('dragging');
+    const { x, y } = rackPoint(ev);
+    if (!ghosts) {
+      // A ghost of each where it is now, in one element: that is what moves.
+      ghosts = el('div', { class: 'ghosts' }, its.map(it => el('div', { class: 'ghost', style: `--hp:${hpOf(it)};--row:${it.row};--x:${it.x}` }, faceOf(mod(it.id), it))));
+      for (const it of its) mods.get(it.u)?.el.classList.add('dragging');
+      rackEl.append(ghosts);
       document.body.style.cursor = 'grabbing';
     }
-    const { x, y } = rackPoint(ev);
-    target = null;
-    if (x > -3 * HP && x < rackW() + 3 * HP && y > -PH / 4 && y < rackH() + PH / 4) {
-      const row = clamp(Math.floor((y - TOP / 2) / PITCH), 0, rack.rows - 1);
-      const want = clamp(Math.round((x - grabMm) / HP), 0, Math.max(0, rack.hp - m.hp));
-      const at = nearest(row, want, m.hp, u);
-      if (at != null && Math.abs(at - want) <= Math.max(6, m.hp)) target = { row, x: at };
-    }
-    if (target) {
-      ghost.classList.remove('float');
-      ghost.style.transform = ghost.style.width = ghost.style.height = '';
-      ghost.style.setProperty('--row', target.row);
-      ghost.style.setProperty('--x', target.x);
-      if (ghost.parentNode !== rackEl) rackEl.append(ghost);
-    } else {
-      ghost.classList.add('float');
-      ghost.style.width = m.hp * HP * uPx + 'px';
-      ghost.style.height = PH * uPx + 'px';
-      ghost.style.transform = `translate(${ev.clientX - grabMm * uPx}px,${ev.clientY - PH * uPx / 2}px)`;
-      if (ghost.parentNode !== document.body) document.body.append(ghost);
-    }
+    // Where they would land is looked up again only when the pointer reaches another HP or another row.
+    const over = x > -3 * HP && x < rackW() + 3 * HP && y > -PH / 4 && y < rackH() + PH / 4;
+    const rows = clamp(Math.floor((y - TOP / 2) / PITCH) - lead.row, far.up, far.down);
+    const want = clamp(Math.round((x - grabMm) / HP) - lead.x, far.left, far.right);
+    const ask = over ? rows + ' ' + want : '';
+    if (ask !== asked) {
+      const hp = over ? nearestRoom(its, rows, want) : null;
+      to = hp != null && Math.abs(hp - want) <= Math.max(6, hpOf(lead)) ? { rows, hp } : null;
+      asked = ask;
+    } else if (to) return;
+    // With room they show where they would land. Without, they follow the pointer, over the whole page.
+    ghosts.classList.toggle('float', !to);
+    ghosts.style.transform = to ? `translate(calc(var(--u)*${to.hp * HP}),calc(var(--u)*${to.rows * PITCH}))`
+      : `translate(${ev.clientX - (leftOf(lead) + grabMm) * uPx}px,${ev.clientY - (topOf(lead) + PH / 2) * uPx}px)`;
   }, () => {
     document.body.style.cursor = '';
-    ghost.remove();
-    if (u) mods.get(u)?.el.classList.remove('dragging');
-    if (!target) return u ? null : toast('Drop it on a free part of a row');
-    if (!u) return addModule(id, target);
-    const it = item(u);
-    if (it.row !== target.row || it.x !== target.x) change(() => Object.assign(it, target));
-  });
+    ghosts.remove();
+    for (const it of its) mods.get(it.u)?.el.classList.remove('dragging');
+    if (!to) return fresh ? toast('Drop it on a free part of a row') : null;
+    if (fresh) return addModule(lead.id, { row: to.rows, x: to.hp });
+    moveItems(its.map(i => i.u), to.rows, to.hp);
+  }, click);
+}
+
+/** Drag a box from a press beside the modules, and select the ones it touches. `kept` stay selected. */
+function trackBox(e, kept) {
+  const from = rackPoint(e), frame = el('div', { class: 'pick' });
+  follow(e, 4, ev => {
+    const to = rackPoint(ev), x = Math.min(from.x, to.x), y = Math.min(from.y, to.y), w = Math.abs(to.x - from.x), h = Math.abs(to.y - from.y);
+    const r = rackEl.getBoundingClientRect();
+    Object.assign(frame.style, { left: r.left + x * uPx + 'px', top: r.top + y * uPx + 'px', width: w * uPx + 'px', height: h * uPx + 'px' });
+    if (!frame.parentNode) document.body.append(frame);
+    select(selOf([...new Set([...kept, ...under(x, y, w, h).map(i => i.u)])]));
+  }, () => frame.remove(), () => select(selOf(kept)));
 }
 
 const cableAt = (u, j) => rack.cables.findIndex(c => c.b[0] === u && c.b[1] === j);
@@ -975,8 +1036,8 @@ function embed(name, { css = '', now, storage } = {}) {
   // The keys go to the page from then on, also when the press lands on a control that refuses the focus.
   ready.then(win => win.addEventListener('pointerdown', e => {
     const box = frame.getBoundingClientRect(), at = rackPoint({ clientX: box.left + e.clientX, clientY: box.top + e.clientY });
-    const hit = rack.items.find(i => i.row === Math.floor(at.y / PITCH) && i.x * HP <= at.x && at.x < endOf(i) * HP);
-    if (hit) select({ u: hit.u });
+    const [hit] = under(at.x, at.y);
+    if (hit) select({ us: [hit.u] });
     if (!win.document.hasFocus()) win.focus();
   }, true), err => { console.error(err); toast(err.message); });
   return { el: frame, ready };
@@ -1051,19 +1112,24 @@ function wire() {
   // A press that starts on the page keeps its moves over a player frame, which would swallow them.
   for (const type of ['pointerdown', 'pointerup', 'pointercancel']) addEventListener(type, e => rackEl.classList.toggle('held', e.type === 'pointerdown'), true);
 
-  rackEl.addEventListener('pointerdown', e => {
+  // On the rack and on the space around it. A press on a scroll bar of the stage does not come here.
+  rackEl.parentNode.addEventListener('pointerdown', e => {
     if (e.button) return;
     const jk = view === 'play' && jackAt(e.clientX, e.clientY);
     if (jk) { e.preventDefault(); return trackCable(e, jk); }
     if (e.target.closest('.rm')) return;
-    const m = e.target.closest('.mod');
-    select(m ? { u: m.dataset.u } : null);
-    if (m && view === 'build') {
-      const it = item(m.dataset.u), box = m.getBoundingClientRect();
-      trackDrag(e, it.id, it.u, (e.clientX - box.left) / uPx);
-    }
+    const m = e.target.closest('.mod'), u = m?.dataset.u, one = u ? { us: [u] } : null;
+    if (view !== 'build') return select(one);
+    // In Build, Shift or the command key adds to what is selected, and takes a module that is selected out of it.
+    const more = e.shiftKey || e.metaKey || e.ctrlKey, was = sel?.us || [], held = was.includes(u);
+    if (!m) return e.pointerType === 'touch' ? select(null) : trackBox(e, more ? was : []);     // a finger scrolls the rack
+    if (more && held) return select(selOf(was.filter(v => v !== u)));
+    if (!held) select(more ? { us: [...was, u] } : one);
+    // A drag takes everything that is selected, the module under the pointer first. A plain click on one of several selects that one.
+    const lead = item(u), its = [lead, ...picked().filter(i => i !== lead)];
+    trackDrag(e, its, (e.clientX - m.getBoundingClientRect().left) / uPx, () => { if (!more) select(one); });
   });
-  rackEl.addEventListener('click', e => { const b = e.target.closest('.rm'); if (b) removeItem(b.closest('.mod').dataset.u); });
+  rackEl.addEventListener('click', e => { const b = e.target.closest('.rm'); if (b) removeItems([b.closest('.mod').dataset.u]); });
   rackEl.addEventListener('dblclick', e => {
     const c = e.target.closest('.c');
     if (c) change(() => rack.cables.splice(+c.dataset.i, 1));
@@ -1080,8 +1146,7 @@ function wire() {
     const t = e.target.closest('.tile[data-id]');
     if (!t || e.button || e.target.closest('.tb')) return;
     e.preventDefault();
-    const m = mod(t.dataset.id);
-    trackDrag(e, m.id, null, m.hp * HP / 2);
+    trackDrag(e, [{ id: t.dataset.id, row: 0, x: 0 }], mod(t.dataset.id).hp * HP / 2);
   });
   $('#pane').addEventListener('click', e => {
     const add = e.target.closest('[data-add]'), t = e.target.closest('.tile'), tabBtn = e.target.closest('[data-tab]'), cut = e.target.closest('[data-cut]');
@@ -1095,11 +1160,10 @@ function wire() {
   $('#pane').addEventListener('dblclick', e => { const t = e.target.closest('.tile[data-id]'); if (t && !e.target.closest('.tb')) addModule(t.dataset.id); });
 
   $('#insp').addEventListener('click', e => {
-    const act = e.target.closest('[data-act]')?.dataset.act;
-    const it = sel?.u && item(sel.u), id = it ? it.id : sel?.id;
+    const act = e.target.closest('[data-act]')?.dataset.act, { it, id } = inspected();
+    if (act === 'remove') return removeItems(sel.us);
     if (!act || !id) return;
     if (act === 'add' || act === 'copy') addModule(id);
-    if (act === 'remove') removeItem(it.u);
     if (act === 'flip') change(() => { if (it.flip) delete it.flip; else it.flip = true; });
     if (act === 'forget' && confirm('Delete this idea and take it out of the rack?')) {
       change(() => { sel = null; rack.items = rack.items.filter(i => i.id !== id); rack.ideas = rack.ideas.filter(i => i.id !== id); });
@@ -1141,14 +1205,17 @@ function wire() {
     const cmd = e.metaKey || e.ctrlKey;
     if (cmd && e.key.toLowerCase() === 'z') { e.preventDefault(); return e.shiftKey ? restore(redo, undo) : restore(undo, redo); }
     if (e.key === 'Escape') return select(null);
-    const it = sel?.u && item(sel.u);
-    if (!it || view !== 'build') return;
-    if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); return removeItem(it.u); }
+    if (view !== 'build') return;
+    if (cmd && e.key.toLowerCase() === 'a') { e.preventDefault(); return select(selOf(rack.items.map(i => i.u))); }
+    const its = picked();
+    if (!its.length) return;
+    if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); return removeItems(sel.us); }
     const step = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key];
     if (!step) return;
     e.preventDefault();
-    const row = it.row + step[0], x = step[0] ? nearest(row, it.x, mod(it.id).hp, it.u) : it.x + step[1];
-    if (x != null && fits(row, x, mod(it.id).hp, it.u)) change(() => Object.assign(it, { row, x }));
+    // One HP sideways. To the next row, as close to straight up or down as there is room.
+    const [rows, hp] = step, by = rows ? nearestRoom(its, rows, 0) : hp;
+    if (by != null) moveItems(sel.us, rows, by);
   });
 
   // Another tab saved. Take its racks. The rack that is open here follows the tab where it changed last.

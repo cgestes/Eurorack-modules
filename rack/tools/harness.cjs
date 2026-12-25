@@ -21,8 +21,8 @@ const near = (a, b, tol) => Math.abs(a - b) <= tol;
 /** Run the checks in body, then report. The exit code is 1 when a check fails or the page logs an error.
     body gets the browser, a context whose first visit finds the fixture, a page of it, and the helpers below. */
 async function run(body, { deviceScaleFactor } = {}) {
-  // Headless Chrome only advances audio time with a null output device.
-  const browser = await chromium.launch({ channel: 'chrome', args: ['--autoplay-policy=no-user-gesture-required', '--disable-audio-output'] });
+  // Headless Chrome only advances audio time with a null output device. It hides the scroll bars unless told not to.
+  const browser = await chromium.launch({ channel: 'chrome', args: ['--autoplay-policy=no-user-gesture-required', '--disable-audio-output'], ignoreDefaultArgs: ['--hide-scrollbars'] });
   const context = await browser.newContext({ viewport: { width: 1500, height: 940 }, deviceScaleFactor });
   await context.addInitScript(([key, db]) => { if (top === self && !localStorage.getItem(key)) localStorage.setItem(key, db); },
     [STORE, JSON.stringify({ current: FIXTURE.name, racks: { [FIXTURE.name]: FIXTURE } })]);
@@ -44,11 +44,15 @@ async function run(body, { deviceScaleFactor } = {}) {
     shot: async (name, clip) => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '.png'), clip }); },
     sleep: ms => page.waitForTimeout(ms),
     rack: () => page.evaluate(() => JSON.parse(JSON.stringify(RACK.state.rack))),
+    /** The modules of the rack that are selected: their u, sorted, with commas between. */
+    selected: () => page.evaluate(() => (RACK.state.sel?.us || []).slice().sort().join()),
     jack: (u, j) => centre(`.mod[data-u=${u}] .jk[data-j=${j}]`),
-    async drag(from, to, steps = 12) {
+    /** Press at from, move to to, let go. held() runs before the button is let go. */
+    async drag(from, to, steps = 12, held) {
       await page.mouse.move(...from);
       await page.mouse.down();
       await page.mouse.move(...to, { steps });
+      await held?.();
       await page.mouse.up();
     },
   });

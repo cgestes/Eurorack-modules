@@ -56,9 +56,10 @@ a.btn{text-decoration:none;color:inherit}
 
 /* rack: a fixed dark palette, the panels are black and gold.
    Lengths are mm times --u, the pixels per mm. rack.js sets --u and the mm of a HP, a panel and a row on .rack. */
-.stage{overflow:auto;background:#070808;padding:18px;display:flex}
-.case{margin:auto}
-.rack{position:relative;width:calc(var(--u)*var(--w));height:calc(var(--u)*var(--h));--u:2px;user-select:none;-webkit-user-select:none}
+/* .case is the dark space around the rack. It fills the stage and scrolls in it: the scroll bars are not part of it. */
+.stage{overflow:auto;background:#070808;display:flex;flex-direction:column}
+.case{flex:1 0 auto;min-width:max-content;display:flex;padding:18px;user-select:none;-webkit-user-select:none}
+.rack{margin:auto;position:relative;width:calc(var(--u)*var(--w));height:calc(var(--u)*var(--h));--u:2px}
 .row,.mod,.ghost{position:absolute;top:calc(var(--u)*(var(--row)*var(--pitch) + var(--top)));height:calc(var(--u)*var(--ph))}
 .mod,.ghost{left:calc(var(--u)*var(--hpmm)*var(--x));width:calc(var(--u)*var(--hpmm)*var(--hp))}
 .row{left:0;right:0;
@@ -91,7 +92,7 @@ a.btn{text-decoration:none;color:inherit}
 .mod .rm{display:none;position:absolute;z-index:6;top:calc(var(--u)*-4.5);right:calc(var(--u)*-2);width:max(18px,calc(var(--u)*8));
   aspect-ratio:1;border-radius:50%;border:0;background:#ffd76a;color:#111;font:700 13px/1 var(--sans);place-items:center;
   cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.6);padding:0}
-[data-view="build"] .mod.sel .rm{display:grid}
+[data-view="build"] .rack:not(.many) .mod.sel .rm{display:grid}
 .ideaface{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;color:#f3efe4;text-align:center;overflow:hidden;
   padding:calc(var(--u)*6) calc(var(--u)*2) 0;
   background:repeating-linear-gradient(135deg,rgba(240,192,74,.07) 0 6px,transparent 6px 14px),#101112;
@@ -107,10 +108,13 @@ a.btn{text-decoration:none;color:inherit}
 .mod.nar .tag{writing-mode:vertical-rl}
 [data-view="stages"] .tag{display:grid}
 [data-view="play"] .mod.still .face{filter:brightness(.42) saturate(.55)}
-.ghost{z-index:8;pointer-events:none;border-radius:2px;overflow:hidden;
-  box-shadow:0 0 0 2px #3ecb7d,0 6px 24px rgba(0,0,0,.6);opacity:.9;background:#101112}
+/* What a drag shows: a ghost of each module that moves, in one element that moves as a whole, on a layer of its own. */
+.ghosts{position:absolute;top:0;left:0;z-index:8;pointer-events:none;will-change:transform;opacity:.9;--edge:#3ecb7d}
+.ghosts.float{position:fixed;opacity:.75;--edge:#b3261e}
+.ghost{border-radius:2px;overflow:hidden;background:#101112;box-shadow:0 0 0 2px var(--edge),0 6px 24px rgba(0,0,0,.6)}
 .ghost img{width:100%;height:100%;display:block}
-.ghost.float{position:fixed;top:0;left:0;box-shadow:0 0 0 2px #b3261e,0 6px 24px rgba(0,0,0,.6);opacity:.75}
+/* the box that selects the modules it touches */
+.pick{position:fixed;z-index:9;pointer-events:none;border:1px solid #ffd76a;background:rgba(255,215,106,.12)}
 /* jacks and cables */
 .jk{position:absolute;z-index:5;display:none;left:calc(var(--u)*var(--jx));top:calc(var(--u)*var(--jy));width:calc(var(--u)*8.4);
   aspect-ratio:1;margin:calc(var(--u)*-4.2) 0 0 calc(var(--u)*-4.2);border-radius:50%;border:0;background:transparent;padding:0;cursor:crosshair}
@@ -203,7 +207,7 @@ code{font:11.5px var(--mono);overflow-wrap:anywhere}
   body{overflow:auto}
   html,body{height:auto}
   .app{display:block;height:auto}
-  .stage{padding:12px}
+  .case{padding:12px}
   .side{border-left:0;border-top:1px solid var(--line)}
 }
 </style>
