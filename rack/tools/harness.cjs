@@ -1,0 +1,62 @@
+/* What the check scripts share: headless Chrome on rack/index.html, a rack that does not change under them,
+   the mouse, and the list of results.
+
+   Every check runs against fixture.json, a copy of the default rack as it was when the checks were written.
+   The default rack in modules.js can change without breaking them. check.cjs looks at the real one once. */
+const { chromium } = require('playwright-core');
+const path = require('path');
+
+const PAGE = 'file://' + path.resolve(__dirname, '../index.html');
+const SHOTS = process.argv[2];
+const STORE = 'modul.arcore.rack.v1';
+const FIXTURE = require('./fixture.json');
+
+const results = [];
+function ok(name, pass, detail = '') {
+  results.push(!!pass);
+  console.log(`${pass ? 'ok  ' : 'FAIL'} ${name}${detail === '' ? '' : `  [${typeof detail === 'string' ? detail : JSON.stringify(detail)}]`}`);
+}
+const near = (a, b, tol) => Math.abs(a - b) <= tol;
+
+/** Run the checks in body, then report. The exit code is 1 when a check fails or the page logs an error.
+    body gets the browser, a context whose first visit finds the fixture, a page of it, and the helpers below. */
+async function run(body, { deviceScaleFactor } = {}) {
+  // Headless Chrome only advances audio time with a null output device.
+  const browser = await chromium.launch({ channel: 'chrome', args: ['--autoplay-policy=no-user-gesture-required', '--disable-audio-output'] });
+  const context = await browser.newContext({ viewport: { width: 1500, height: 940 }, deviceScaleFactor });
+  await context.addInitScript(([key, db]) => { if (top === self && !localStorage.getItem(key)) localStorage.setItem(key, db); },
+    [STORE, JSON.stringify({ current: FIXTURE.name, racks: { [FIXTURE.name]: FIXTURE } })]);
+  const errors = [], answers = [];
+  /** Note the errors of a page, and answer its dialogs: yes, and for a prompt the next answer() or what it suggests. */
+  const watch = p => {
+    p.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+    p.on('pageerror', e => errors.push(`${e.message}\n${(e.stack || '').split('\n').slice(1, 3).join('\n')}`));
+    p.on('requestfailed', r => errors.push('not loaded: ' + r.url()));
+    p.on('dialog', d => d.accept(d.type() === 'prompt' ? answers.shift() ?? d.defaultValue() : undefined));
+    return p;
+  };
+  const page = watch(await context.newPage());
+  const box = sel => page.locator(sel).first().boundingBox();
+  const centre = async sel => { const b = await box(sel); return [b.x + b.width / 2, b.y + b.height / 2]; };
+  await body({
+    browser, context, page, watch, box, centre,
+    answer: text => answers.push(text),
+    shot: async (name, clip) => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '.png'), clip }); },
+    sleep: ms => page.waitForTimeout(ms),
+    rack: () => page.evaluate(() => JSON.parse(JSON.stringify(RACK.state.rack))),
+    jack: (u, j) => centre(`.mod[data-u=${u}] .jk[data-j=${j}]`),
+    async drag(from, to, steps = 12) {
+      await page.mouse.move(...from);
+      await page.mouse.down();
+      await page.mouse.move(...to, { steps });
+      await page.mouse.up();
+    },
+  });
+  ok('no error in the console', errors.length === 0, errors.join(' | '));
+  await browser.close();
+  const failed = results.filter(x => !x).length;
+  console.log(failed ? `\n${failed} of ${results.length} checks failed` : `\nall ${results.length} checks pass`);
+  process.exit(failed ? 1 : 0);
+}
+
+module.exports = { PAGE, STORE, ok, near, run: (...args) => run(...args).catch(e => { console.error(e); process.exit(1); }) };
