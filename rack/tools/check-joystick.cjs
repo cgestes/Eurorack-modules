@@ -109,6 +109,9 @@ run(async ({ page, context, watch, rack, sleep, centre, drag, shot, jack }) => {
   ok('catalogue and image available',await page.locator('.tile[data-id=rastouille-j] img').evaluate(img=>img.naturalWidth>0));
   await page.click('#rackbtn');
   await page.click('#rackpop button:has-text("Full system")');
+  // Wait for this rack before switching away. On Pages a fast switch cancels in-flight panel downloads.
+  await page.waitForLoadState('networkidle');
+  ok('full system images loaded', await page.evaluate(() => [...document.images].every(i => i.complete && i.naturalWidth)));
   ok('original rack is still available', (await rack()).items.some(i=>i.id==='rastouille-x'));
   await page.click('#rackbtn');
   await page.click('#rackpop button:has-text("Try Rastouille J")');
@@ -153,5 +156,6 @@ run(async ({ page, context, watch, rack, sleep, centre, drag, shot, jack }) => {
   await mobile.waitForSelector('[data-u=stick] iframe');
   const bounds = await mobile.locator('[data-u=stick]').boundingBox();
   ok('phone uses two rows and keeps the joystick visible',await mobile.evaluate(()=>RACK.state.rack.rows===2)&&bounds.x+bounds.width<=390,bounds);
+  await mobile.waitForLoadState('networkidle');
   await mobile.close();
 });
