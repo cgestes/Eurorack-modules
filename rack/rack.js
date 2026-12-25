@@ -264,6 +264,8 @@ function apiFor(u) {
       e?.classList.toggle('over', mm > 0);
     },
     get view() { return mods.get(u)?.view; },
+    /** The running sound of this module, or null when the power is off. */
+    get audio() { return mods.get(u)?.audio || null; },
     /** Panel width in mm: the width jack positions and drawings refer to. */
     get width() { return panelWidth(mod(item(u).id)); },
     /** Screen pixels per millimetre at the current zoom. */
@@ -1192,6 +1194,12 @@ return {
   engine(name, def) { engines[name] = def; },
   /** Source of an AudioWorklet module, loaded when the sound first starts. */
   worklet(code) { audio.worklets.push(code); },
+  /** { ctx, speaker } for a page that plays one engine without a rack. Call it from a click. */
+  async sound() {
+    if (!audio.ctx) await makeContext();
+    await audio.ctx.resume();
+    return audio;
+  },
   /** A look inside, for checks and for the console. */
   get state() { return { rack, view, sel, audio, mods, engines }; },
 };
