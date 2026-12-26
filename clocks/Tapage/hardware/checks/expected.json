@@ -1,0 +1,1883 @@
+{
+  "J1": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "idc10",
+    "pins": {
+      "1": null,
+      "3": "GND",
+      "5": "GND",
+      "7": "GND",
+      "9": "RAW12",
+      "2": null,
+      "4": "GND",
+      "6": "GND",
+      "8": "GND",
+      "10": "RAW12"
+    }
+  },
+  "D1": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "D",
+    "pins": {
+      "2": "RAW12",
+      "1": "VIN"
+    }
+  },
+  "U1": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "buck",
+    "pins": {
+      "1": "VIN",
+      "2": "GND",
+      "3": "+5V"
+    }
+  },
+  "D2": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "D",
+    "pins": {
+      "2": "+5V",
+      "1": "VSYS"
+    }
+  },
+  "C1": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "10u",
+    "pins": {
+      "1": "VIN",
+      "2": "GND"
+    }
+  },
+  "C2": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "100n",
+    "pins": {
+      "1": "VIN",
+      "2": "GND"
+    }
+  },
+  "C3": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "10u",
+    "pins": {
+      "1": "+5V",
+      "2": "GND"
+    }
+  },
+  "C4": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "100n",
+    "pins": {
+      "1": "+5V",
+      "2": "GND"
+    }
+  },
+  "C5": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "1u",
+    "pins": {
+      "1": "VSYS",
+      "2": "GND"
+    }
+  },
+  "C6": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "1u",
+    "pins": {
+      "1": "+3V3",
+      "2": "GND"
+    }
+  },
+  "A1": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "pico",
+    "pins": {
+      "1": "IO0_P",
+      "2": "IO1_P",
+      "3": "GND",
+      "4": "IO2_P",
+      "5": "IO3_P",
+      "6": "IO4_P",
+      "7": "IO5_P",
+      "8": "GND",
+      "9": "TFT_SCK",
+      "10": "TFT_TX",
+      "11": "LCD_DC",
+      "12": "LCD_CS_N",
+      "13": "GND",
+      "14": "LCD_RST_N",
+      "15": "ENC_A",
+      "16": "ENC_B",
+      "17": "ENC_SW",
+      "18": "GND",
+      "19": "GATE_TX",
+      "20": "GATE_SCK",
+      "40": null,
+      "39": "VSYS",
+      "38": "GND",
+      "37": null,
+      "36": "+3V3",
+      "35": null,
+      "34": "ADC2_P",
+      "33": "GND",
+      "32": "ADC1_P",
+      "31": "ADC0_P",
+      "30": null,
+      "29": "LED_LAT",
+      "28": "GND",
+      "27": "KEY_LD_N",
+      "26": "KEY_RX",
+      "25": "PANEL_TX",
+      "24": "PANEL_SCK",
+      "23": "GND",
+      "22": "ARM",
+      "21": "GATE_LAT"
+    }
+  },
+  "R1": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "100R",
+    "pins": {
+      "1": "TFT_SCK",
+      "2": "LCD_SCK"
+    }
+  },
+  "R2": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "100R",
+    "pins": {
+      "1": "TFT_TX",
+      "2": "LCD_TX"
+    }
+  },
+  "R3": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "100R",
+    "pins": {
+      "1": "PANEL_SCK",
+      "2": "UI_SCK"
+    }
+  },
+  "R4": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "100R",
+    "pins": {
+      "1": "PANEL_TX",
+      "2": "UI_TX"
+    }
+  },
+  "Q1": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "Q",
+    "pins": {
+      "1": "BASE",
+      "3": "BLANK_N",
+      "2": "GND"
+    }
+  },
+  "R5": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "10k",
+    "pins": {
+      "1": "ARM",
+      "2": "BASE"
+    }
+  },
+  "R6": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "10k",
+    "pins": {
+      "1": "BLANK_N",
+      "2": "+5V"
+    }
+  },
+  "R7": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "2k2",
+    "pins": {
+      "1": "ARM",
+      "2": "GND"
+    }
+  },
+  "TP1": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "tp",
+    "pins": {
+      "1": "VIN"
+    }
+  },
+  "TP2": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "tp",
+    "pins": {
+      "1": "+5V"
+    }
+  },
+  "TP3": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "tp",
+    "pins": {
+      "1": "+3V3"
+    }
+  },
+  "TP4": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "tp",
+    "pins": {
+      "1": "GND"
+    }
+  },
+  "TP5": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "tp",
+    "pins": {
+      "1": "VSYS"
+    }
+  },
+  "TP6": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "tp",
+    "pins": {
+      "1": "BLANK_N"
+    }
+  },
+  "TP7": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "tp",
+    "pins": {
+      "1": "GATE_LAT"
+    }
+  },
+  "TP8": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "tp",
+    "pins": {
+      "1": "GATE_SCK"
+    }
+  },
+  "J3": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "socket",
+    "pins": {
+      "1": "GND",
+      "3": "LCD_TX",
+      "5": "LCD_DC",
+      "7": "LCD_RST_N",
+      "9": "ENC_A",
+      "11": "ENC_SW",
+      "13": "UI_SCK",
+      "15": "KEY_RX",
+      "2": "LCD_SCK",
+      "4": "GND",
+      "6": "LCD_CS_N",
+      "8": "+3V3",
+      "10": "ENC_B",
+      "12": "GND",
+      "14": "UI_TX",
+      "16": "KEY_LD_N"
+    }
+  },
+  "J4": {
+    "board": "Engine",
+    "page": "Engine",
+    "key": "socket",
+    "pins": {
+      "1": "GND",
+      "3": "BLANK_N",
+      "5": "GND",
+      "7": "TIP_B",
+      "9": "TIP_D",
+      "11": "TIP_F",
+      "13": "TIP_RESET",
+      "15": "TIP_PTN",
+      "2": "LED_LAT",
+      "4": "+5V",
+      "6": "TIP_A",
+      "8": "TIP_C",
+      "10": "TIP_E",
+      "12": "TIP_RUN",
+      "14": "TIP_BAR",
+      "16": "GND"
+    }
+  },
+  "U2": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "74AHCT595",
+    "pins": {
+      "14": "GATE_TX",
+      "11": "GATE_SCK",
+      "12": "GATE_LAT",
+      "13": "BLANK_N",
+      "10": "+5V",
+      "16": "+5V",
+      "8": "GND",
+      "15": "DRV_A",
+      "1": "DRV_B",
+      "2": "DRV_C",
+      "3": "DRV_D",
+      "4": "DRV_E",
+      "5": "DRV_F",
+      "6": "DRV_RUN",
+      "7": "DRV_RESET",
+      "9": "CH_Q7S"
+    }
+  },
+  "C7": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "100n",
+    "pins": {
+      "1": "+5V",
+      "2": "GND"
+    }
+  },
+  "R10": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "tip",
+    "pins": {
+      "1": "DRV_A",
+      "2": "MID_A"
+    }
+  },
+  "R11": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "tip",
+    "pins": {
+      "1": "MID_A",
+      "2": "TIP_A"
+    }
+  },
+  "R30": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "100k",
+    "pins": {
+      "1": "DRV_A",
+      "2": "GND"
+    }
+  },
+  "R12": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "tip",
+    "pins": {
+      "1": "DRV_B",
+      "2": "MID_B"
+    }
+  },
+  "R13": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "tip",
+    "pins": {
+      "1": "MID_B",
+      "2": "TIP_B"
+    }
+  },
+  "R31": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "100k",
+    "pins": {
+      "1": "DRV_B",
+      "2": "GND"
+    }
+  },
+  "R14": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "tip",
+    "pins": {
+      "1": "DRV_C",
+      "2": "MID_C"
+    }
+  },
+  "R15": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "tip",
+    "pins": {
+      "1": "MID_C",
+      "2": "TIP_C"
+    }
+  },
+  "R32": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "100k",
+    "pins": {
+      "1": "DRV_C",
+      "2": "GND"
+    }
+  },
+  "R16": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "tip",
+    "pins": {
+      "1": "DRV_D",
+      "2": "MID_D"
+    }
+  },
+  "R17": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "tip",
+    "pins": {
+      "1": "MID_D",
+      "2": "TIP_D"
+    }
+  },
+  "R33": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "100k",
+    "pins": {
+      "1": "DRV_D",
+      "2": "GND"
+    }
+  },
+  "R18": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "tip",
+    "pins": {
+      "1": "DRV_E",
+      "2": "MID_E"
+    }
+  },
+  "R19": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "tip",
+    "pins": {
+      "1": "MID_E",
+      "2": "TIP_E"
+    }
+  },
+  "R34": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "100k",
+    "pins": {
+      "1": "DRV_E",
+      "2": "GND"
+    }
+  },
+  "R20": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "tip",
+    "pins": {
+      "1": "DRV_F",
+      "2": "MID_F"
+    }
+  },
+  "R21": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "tip",
+    "pins": {
+      "1": "MID_F",
+      "2": "TIP_F"
+    }
+  },
+  "R35": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "100k",
+    "pins": {
+      "1": "DRV_F",
+      "2": "GND"
+    }
+  },
+  "R22": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "tip",
+    "pins": {
+      "1": "DRV_RUN",
+      "2": "MID_RUN"
+    }
+  },
+  "R23": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "tip",
+    "pins": {
+      "1": "MID_RUN",
+      "2": "TIP_RUN"
+    }
+  },
+  "R36": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "100k",
+    "pins": {
+      "1": "DRV_RUN",
+      "2": "GND"
+    }
+  },
+  "R24": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "tip",
+    "pins": {
+      "1": "DRV_RESET",
+      "2": "MID_RESET"
+    }
+  },
+  "R25": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "tip",
+    "pins": {
+      "1": "MID_RESET",
+      "2": "TIP_RESET"
+    }
+  },
+  "R37": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "100k",
+    "pins": {
+      "1": "DRV_RESET",
+      "2": "GND"
+    }
+  },
+  "U3": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "74AHCT595",
+    "pins": {
+      "14": "CH_Q7S",
+      "11": "GATE_SCK",
+      "12": "GATE_LAT",
+      "13": "BLANK_N",
+      "10": "+5V",
+      "16": "+5V",
+      "8": "GND",
+      "15": "DRV_BAR",
+      "1": "DRV_PTN",
+      "2": "AUX0",
+      "3": "AUX1",
+      "4": "AUX2",
+      "5": "AUX3",
+      "6": "AUX4",
+      "7": "AUX5",
+      "9": null
+    }
+  },
+  "C8": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "100n",
+    "pins": {
+      "1": "+5V",
+      "2": "GND"
+    }
+  },
+  "R26": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "tip",
+    "pins": {
+      "1": "DRV_BAR",
+      "2": "MID_BAR"
+    }
+  },
+  "R27": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "tip",
+    "pins": {
+      "1": "MID_BAR",
+      "2": "TIP_BAR"
+    }
+  },
+  "R38": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "100k",
+    "pins": {
+      "1": "DRV_BAR",
+      "2": "GND"
+    }
+  },
+  "R28": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "tip",
+    "pins": {
+      "1": "DRV_PTN",
+      "2": "MID_PTN"
+    }
+  },
+  "R29": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "tip",
+    "pins": {
+      "1": "MID_PTN",
+      "2": "TIP_PTN"
+    }
+  },
+  "R39": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "100k",
+    "pins": {
+      "1": "DRV_PTN",
+      "2": "GND"
+    }
+  },
+  "R40": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "100k",
+    "pins": {
+      "1": "GATE_TX",
+      "2": "GND"
+    }
+  },
+  "R41": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "100k",
+    "pins": {
+      "1": "GATE_SCK",
+      "2": "GND"
+    }
+  },
+  "R42": {
+    "board": "Engine",
+    "page": "Gates",
+    "key": "100k",
+    "pins": {
+      "1": "GATE_LAT",
+      "2": "GND"
+    }
+  },
+  "R50": {
+    "board": "Engine",
+    "page": "Expansion",
+    "key": "1k",
+    "pins": {
+      "1": "AUX0",
+      "2": "X0"
+    }
+  },
+  "R56": {
+    "board": "Engine",
+    "page": "Expansion",
+    "key": "100k",
+    "pins": {
+      "1": "AUX0",
+      "2": "GND"
+    }
+  },
+  "R51": {
+    "board": "Engine",
+    "page": "Expansion",
+    "key": "1k",
+    "pins": {
+      "1": "AUX1",
+      "2": "X1"
+    }
+  },
+  "R57": {
+    "board": "Engine",
+    "page": "Expansion",
+    "key": "100k",
+    "pins": {
+      "1": "AUX1",
+      "2": "GND"
+    }
+  },
+  "R52": {
+    "board": "Engine",
+    "page": "Expansion",
+    "key": "1k",
+    "pins": {
+      "1": "AUX2",
+      "2": "X2"
+    }
+  },
+  "R58": {
+    "board": "Engine",
+    "page": "Expansion",
+    "key": "100k",
+    "pins": {
+      "1": "AUX2",
+      "2": "GND"
+    }
+  },
+  "R53": {
+    "board": "Engine",
+    "page": "Expansion",
+    "key": "1k",
+    "pins": {
+      "1": "AUX3",
+      "2": "X3"
+    }
+  },
+  "R59": {
+    "board": "Engine",
+    "page": "Expansion",
+    "key": "100k",
+    "pins": {
+      "1": "AUX3",
+      "2": "GND"
+    }
+  },
+  "R54": {
+    "board": "Engine",
+    "page": "Expansion",
+    "key": "1k",
+    "pins": {
+      "1": "AUX4",
+      "2": "X4"
+    }
+  },
+  "R60": {
+    "board": "Engine",
+    "page": "Expansion",
+    "key": "100k",
+    "pins": {
+      "1": "AUX4",
+      "2": "GND"
+    }
+  },
+  "R55": {
+    "board": "Engine",
+    "page": "Expansion",
+    "key": "1k",
+    "pins": {
+      "1": "AUX5",
+      "2": "X5"
+    }
+  },
+  "R61": {
+    "board": "Engine",
+    "page": "Expansion",
+    "key": "100k",
+    "pins": {
+      "1": "AUX5",
+      "2": "GND"
+    }
+  },
+  "R62": {
+    "board": "Engine",
+    "page": "Expansion",
+    "key": "100R",
+    "pins": {
+      "1": "IO0_P",
+      "2": "IO0"
+    }
+  },
+  "R63": {
+    "board": "Engine",
+    "page": "Expansion",
+    "key": "100R",
+    "pins": {
+      "1": "IO1_P",
+      "2": "IO1"
+    }
+  },
+  "R64": {
+    "board": "Engine",
+    "page": "Expansion",
+    "key": "100R",
+    "pins": {
+      "1": "IO2_P",
+      "2": "IO2"
+    }
+  },
+  "R65": {
+    "board": "Engine",
+    "page": "Expansion",
+    "key": "100R",
+    "pins": {
+      "1": "IO3_P",
+      "2": "IO3"
+    }
+  },
+  "R66": {
+    "board": "Engine",
+    "page": "Expansion",
+    "key": "100R",
+    "pins": {
+      "1": "IO4_P",
+      "2": "IO4"
+    }
+  },
+  "R67": {
+    "board": "Engine",
+    "page": "Expansion",
+    "key": "100R",
+    "pins": {
+      "1": "IO5_P",
+      "2": "IO5"
+    }
+  },
+  "R68": {
+    "board": "Engine",
+    "page": "Expansion",
+    "key": "1k",
+    "pins": {
+      "1": "ADC0_P",
+      "2": "ADC0"
+    }
+  },
+  "R69": {
+    "board": "Engine",
+    "page": "Expansion",
+    "key": "1k",
+    "pins": {
+      "1": "ADC1_P",
+      "2": "ADC1"
+    }
+  },
+  "R70": {
+    "board": "Engine",
+    "page": "Expansion",
+    "key": "1k",
+    "pins": {
+      "1": "ADC2_P",
+      "2": "ADC2"
+    }
+  },
+  "J2": {
+    "board": "Engine",
+    "page": "Expansion",
+    "key": "idc26",
+    "pins": {
+      "1": "GND",
+      "3": "GND",
+      "5": "GND",
+      "7": "GND",
+      "9": "GND",
+      "11": "GND",
+      "13": "+5V",
+      "15": "IO0",
+      "17": "IO2",
+      "19": "IO4",
+      "21": "GND",
+      "23": "ADC0",
+      "25": "ADC1",
+      "2": "X0",
+      "4": "X1",
+      "6": "X2",
+      "8": "X3",
+      "10": "X4",
+      "12": "X5",
+      "14": "GND",
+      "16": "IO1",
+      "18": "IO3",
+      "20": "IO5",
+      "22": "+3V3",
+      "24": "GND",
+      "26": "ADC2"
+    }
+  },
+  "C9": {
+    "board": "Engine",
+    "page": "Expansion",
+    "key": "1u",
+    "pins": {
+      "1": "+5V",
+      "2": "GND"
+    }
+  },
+  "C10": {
+    "board": "Engine",
+    "page": "Expansion",
+    "key": "1u",
+    "pins": {
+      "1": "+3V3",
+      "2": "GND"
+    }
+  },
+  "J101": {
+    "board": "Face",
+    "page": "Face",
+    "key": "plug",
+    "pins": {
+      "1": "GND",
+      "3": "LCD_TX",
+      "5": "LCD_DC",
+      "7": "LCD_RST_N",
+      "9": "ENC_A",
+      "11": "ENC_SW",
+      "13": "UI_SCK",
+      "15": "KEY_RX",
+      "2": "LCD_SCK",
+      "4": "GND",
+      "6": "LCD_CS_N",
+      "8": "+3V3",
+      "10": "ENC_B",
+      "12": "GND",
+      "14": "UI_TX",
+      "16": "KEY_LD_N"
+    }
+  },
+  "J102": {
+    "board": "Face",
+    "page": "Face",
+    "key": "plug",
+    "pins": {
+      "1": "GND",
+      "3": "BLANK_N",
+      "5": "GND",
+      "7": "TIP_B",
+      "9": "TIP_D",
+      "11": "TIP_F",
+      "13": "TIP_RESET",
+      "15": "TIP_PTN",
+      "2": "LED_LAT",
+      "4": "+5V",
+      "6": "TIP_A",
+      "8": "TIP_C",
+      "10": "TIP_E",
+      "12": "TIP_RUN",
+      "14": "TIP_BAR",
+      "16": "GND"
+    }
+  },
+  "C101": {
+    "board": "Face",
+    "page": "Face",
+    "key": "10u",
+    "pins": {
+      "1": "+5V",
+      "2": "GND"
+    }
+  },
+  "C102": {
+    "board": "Face",
+    "page": "Face",
+    "key": "1u",
+    "pins": {
+      "1": "+3V3",
+      "2": "GND"
+    }
+  },
+  "J103": {
+    "board": "Face",
+    "page": "Face",
+    "key": "lcd",
+    "pins": {
+      "12": "GND",
+      "11": "LCD_DC",
+      "10": "LCD_SCK",
+      "9": "LCD_TX",
+      "8": "GND",
+      "7": "LCD_CS_N",
+      "6": "LCD_RST_N",
+      "5": "GND",
+      "4": "BKL",
+      "3": "+3V3",
+      "2": "+3V3",
+      "1": "GND",
+      "MP": "GND"
+    }
+  },
+  "R101": {
+    "board": "Face",
+    "page": "Face",
+    "key": "BL",
+    "pins": {
+      "1": "+5V",
+      "2": "BKL"
+    }
+  },
+  "C103": {
+    "board": "Face",
+    "page": "Face",
+    "key": "100n",
+    "pins": {
+      "1": "+3V3",
+      "2": "GND"
+    }
+  },
+  "C104": {
+    "board": "Face",
+    "page": "Face",
+    "key": "1u",
+    "pins": {
+      "1": "+3V3",
+      "2": "GND"
+    }
+  },
+  "R102": {
+    "board": "Face",
+    "page": "Face",
+    "key": "10k",
+    "pins": {
+      "1": "LCD_CS_N",
+      "2": "+3V3"
+    }
+  },
+  "R103": {
+    "board": "Face",
+    "page": "Face",
+    "key": "100k",
+    "pins": {
+      "1": "LCD_RST_N",
+      "2": "GND"
+    }
+  },
+  "R104": {
+    "board": "Face",
+    "page": "Face",
+    "key": "100k",
+    "pins": {
+      "1": "LCD_DC",
+      "2": "GND"
+    }
+  },
+  "SW109": {
+    "board": "Face",
+    "page": "Face",
+    "key": "enc",
+    "pins": {
+      "C": "GND",
+      "S2": "GND",
+      "SH": "GND",
+      "A": "EA",
+      "B": "EB",
+      "S1": "ES"
+    }
+  },
+  "R105": {
+    "board": "Face",
+    "page": "Face",
+    "key": "1k",
+    "pins": {
+      "1": "EA",
+      "2": "ENC_A"
+    }
+  },
+  "C105": {
+    "board": "Face",
+    "page": "Face",
+    "key": "10n",
+    "pins": {
+      "1": "ENC_A",
+      "2": "GND"
+    }
+  },
+  "R108": {
+    "board": "Face",
+    "page": "Face",
+    "key": "10k",
+    "pins": {
+      "1": "EA",
+      "2": "+3V3"
+    }
+  },
+  "R106": {
+    "board": "Face",
+    "page": "Face",
+    "key": "1k",
+    "pins": {
+      "1": "EB",
+      "2": "ENC_B"
+    }
+  },
+  "C106": {
+    "board": "Face",
+    "page": "Face",
+    "key": "10n",
+    "pins": {
+      "1": "ENC_B",
+      "2": "GND"
+    }
+  },
+  "R109": {
+    "board": "Face",
+    "page": "Face",
+    "key": "10k",
+    "pins": {
+      "1": "EB",
+      "2": "+3V3"
+    }
+  },
+  "R107": {
+    "board": "Face",
+    "page": "Face",
+    "key": "1k",
+    "pins": {
+      "1": "ES",
+      "2": "ENC_SW"
+    }
+  },
+  "C107": {
+    "board": "Face",
+    "page": "Face",
+    "key": "10n",
+    "pins": {
+      "1": "ENC_SW",
+      "2": "GND"
+    }
+  },
+  "R110": {
+    "board": "Face",
+    "page": "Face",
+    "key": "10k",
+    "pins": {
+      "1": "ES",
+      "2": "+3V3"
+    }
+  },
+  "R111": {
+    "board": "Face",
+    "page": "Face",
+    "key": "100k",
+    "pins": {
+      "1": "LED_LAT",
+      "2": "GND"
+    }
+  },
+  "R112": {
+    "board": "Face",
+    "page": "Face",
+    "key": "100k",
+    "pins": {
+      "1": "UI_SCK",
+      "2": "GND"
+    }
+  },
+  "R113": {
+    "board": "Face",
+    "page": "Face",
+    "key": "100k",
+    "pins": {
+      "1": "UI_TX",
+      "2": "GND"
+    }
+  },
+  "R114": {
+    "board": "Face",
+    "page": "Face",
+    "key": "100k",
+    "pins": {
+      "1": "KEY_LD_N",
+      "2": "GND"
+    }
+  },
+  "R115": {
+    "board": "Face",
+    "page": "Face",
+    "key": "100k",
+    "pins": {
+      "1": "LCD_SCK",
+      "2": "GND"
+    }
+  },
+  "R116": {
+    "board": "Face",
+    "page": "Face",
+    "key": "100k",
+    "pins": {
+      "1": "LCD_TX",
+      "2": "GND"
+    }
+  },
+  "SW101": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "key",
+    "pins": {
+      "1": "K_BEAT",
+      "2": null,
+      "5": "KA0",
+      "4": "GND",
+      "3": null,
+      "6": "GND"
+    }
+  },
+  "R120": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "10k",
+    "pins": {
+      "1": "+3V3",
+      "2": "K_BEAT"
+    }
+  },
+  "R130": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "2k2",
+    "pins": {
+      "1": "LK0",
+      "2": "KA0"
+    }
+  },
+  "SW102": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "key",
+    "pins": {
+      "1": "K_BAR",
+      "2": null,
+      "5": "KA1",
+      "4": "GND",
+      "3": null,
+      "6": "GND"
+    }
+  },
+  "R121": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "10k",
+    "pins": {
+      "1": "+3V3",
+      "2": "K_BAR"
+    }
+  },
+  "R131": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "2k2",
+    "pins": {
+      "1": "LK1",
+      "2": "KA1"
+    }
+  },
+  "SW103": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "key",
+    "pins": {
+      "1": "K_PTN",
+      "2": null,
+      "5": "KA2",
+      "4": "GND",
+      "3": null,
+      "6": "GND"
+    }
+  },
+  "R122": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "10k",
+    "pins": {
+      "1": "+3V3",
+      "2": "K_PTN"
+    }
+  },
+  "R132": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "2k2",
+    "pins": {
+      "1": "LK2",
+      "2": "KA2"
+    }
+  },
+  "SW104": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "key",
+    "pins": {
+      "1": "K_RAMP",
+      "2": null,
+      "5": "KA3",
+      "4": "GND",
+      "3": null,
+      "6": "GND"
+    }
+  },
+  "R123": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "10k",
+    "pins": {
+      "1": "+3V3",
+      "2": "K_RAMP"
+    }
+  },
+  "R133": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "2k2",
+    "pins": {
+      "1": "LK3",
+      "2": "KA3"
+    }
+  },
+  "SW105": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "key",
+    "pins": {
+      "1": "K_PLAY",
+      "2": null,
+      "5": "KA4",
+      "4": "GND",
+      "3": null,
+      "6": "GND"
+    }
+  },
+  "R124": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "10k",
+    "pins": {
+      "1": "+3V3",
+      "2": "K_PLAY"
+    }
+  },
+  "R134": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "2k2",
+    "pins": {
+      "1": "LK4",
+      "2": "KA4"
+    }
+  },
+  "SW106": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "key",
+    "pins": {
+      "1": "K_OUT",
+      "2": null,
+      "5": "KA5",
+      "4": "GND",
+      "3": null,
+      "6": "GND"
+    }
+  },
+  "R125": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "10k",
+    "pins": {
+      "1": "+3V3",
+      "2": "K_OUT"
+    }
+  },
+  "R135": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "2k2",
+    "pins": {
+      "1": "LK5",
+      "2": "KA5"
+    }
+  },
+  "SW107": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "key",
+    "pins": {
+      "1": "K_MINUS",
+      "2": null,
+      "5": "KA6",
+      "4": "GND",
+      "3": null,
+      "6": "GND"
+    }
+  },
+  "R126": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "10k",
+    "pins": {
+      "1": "+3V3",
+      "2": "K_MINUS"
+    }
+  },
+  "R136": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "2k2",
+    "pins": {
+      "1": "LK6",
+      "2": "KA6"
+    }
+  },
+  "SW108": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "key",
+    "pins": {
+      "1": "K_PLUS",
+      "2": null,
+      "5": "KA7",
+      "4": "GND",
+      "3": null,
+      "6": "GND"
+    }
+  },
+  "R127": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "10k",
+    "pins": {
+      "1": "+3V3",
+      "2": "K_PLUS"
+    }
+  },
+  "R137": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "2k2",
+    "pins": {
+      "1": "LK7",
+      "2": "KA7"
+    }
+  },
+  "U101": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "74HC165",
+    "pins": {
+      "11": "K_BEAT",
+      "12": "K_BAR",
+      "13": "K_PTN",
+      "14": "K_RAMP",
+      "3": "K_PLAY",
+      "4": "K_OUT",
+      "5": "K_MINUS",
+      "6": "K_PLUS",
+      "9": "KEY_Q",
+      "7": null,
+      "1": "KEY_LD_N",
+      "2": "UI_SCK",
+      "15": "GND",
+      "10": "GND",
+      "16": "+3V3",
+      "8": "GND"
+    }
+  },
+  "R140": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "100R",
+    "pins": {
+      "1": "KEY_Q",
+      "2": "KEY_RX"
+    }
+  },
+  "C108": {
+    "board": "Face",
+    "page": "Keys",
+    "key": "100n",
+    "pins": {
+      "1": "+3V3",
+      "2": "GND"
+    }
+  },
+  "U102": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "74AHCT595",
+    "pins": {
+      "14": "UI_TX",
+      "11": "UI_SCK",
+      "12": "LED_LAT",
+      "13": "BLANK_N",
+      "10": "+5V",
+      "16": "+5V",
+      "8": "GND",
+      "15": "LK0",
+      "1": "LK1",
+      "2": "LK2",
+      "3": "LK3",
+      "4": "LK4",
+      "5": "LK5",
+      "6": "LK6",
+      "7": "LK7",
+      "9": "LQ1"
+    }
+  },
+  "C109": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "100n",
+    "pins": {
+      "1": "+5V",
+      "2": "GND"
+    }
+  },
+  "U103": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "74AHCT595",
+    "pins": {
+      "14": "LQ1",
+      "11": "UI_SCK",
+      "12": "LED_LAT",
+      "13": "BLANK_N",
+      "10": "+5V",
+      "16": "+5V",
+      "8": "GND",
+      "15": "L_A",
+      "1": "L_B",
+      "2": "L_C",
+      "3": "L_D",
+      "4": "L_E",
+      "5": "L_F",
+      "6": "L_RUN",
+      "7": "L_RESET",
+      "9": "LQ2"
+    }
+  },
+  "C110": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "100n",
+    "pins": {
+      "1": "+5V",
+      "2": "GND"
+    }
+  },
+  "U104": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "74AHCT595",
+    "pins": {
+      "14": "LQ2",
+      "11": "UI_SCK",
+      "12": "LED_LAT",
+      "13": "BLANK_N",
+      "10": "+5V",
+      "16": "+5V",
+      "8": "GND",
+      "15": "L_BAR",
+      "1": "L_PTN",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null,
+      "6": null,
+      "7": null,
+      "9": null
+    }
+  },
+  "C111": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "100n",
+    "pins": {
+      "1": "+5V",
+      "2": "GND"
+    }
+  },
+  "R150": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "2k2",
+    "pins": {
+      "1": "L_A",
+      "2": "LA0"
+    }
+  },
+  "D101": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "led",
+    "pins": {
+      "2": "LA0",
+      "1": "GND"
+    }
+  },
+  "J110": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "jack",
+    "pins": {
+      "T": "TIP_A",
+      "TN": null,
+      "S": "GND"
+    }
+  },
+  "R151": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "2k2",
+    "pins": {
+      "1": "L_B",
+      "2": "LA1"
+    }
+  },
+  "D102": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "led",
+    "pins": {
+      "2": "LA1",
+      "1": "GND"
+    }
+  },
+  "J111": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "jack",
+    "pins": {
+      "T": "TIP_B",
+      "TN": null,
+      "S": "GND"
+    }
+  },
+  "R152": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "2k2",
+    "pins": {
+      "1": "L_C",
+      "2": "LA2"
+    }
+  },
+  "D103": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "led",
+    "pins": {
+      "2": "LA2",
+      "1": "GND"
+    }
+  },
+  "J112": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "jack",
+    "pins": {
+      "T": "TIP_C",
+      "TN": null,
+      "S": "GND"
+    }
+  },
+  "R153": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "2k2",
+    "pins": {
+      "1": "L_RUN",
+      "2": "LA3"
+    }
+  },
+  "D104": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "led",
+    "pins": {
+      "2": "LA3",
+      "1": "GND"
+    }
+  },
+  "J113": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "jack",
+    "pins": {
+      "T": "TIP_RUN",
+      "TN": null,
+      "S": "GND"
+    }
+  },
+  "R154": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "2k2",
+    "pins": {
+      "1": "L_RESET",
+      "2": "LA4"
+    }
+  },
+  "D105": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "led",
+    "pins": {
+      "2": "LA4",
+      "1": "GND"
+    }
+  },
+  "J114": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "jack",
+    "pins": {
+      "T": "TIP_RESET",
+      "TN": null,
+      "S": "GND"
+    }
+  },
+  "R155": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "2k2",
+    "pins": {
+      "1": "L_D",
+      "2": "LA5"
+    }
+  },
+  "D106": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "led",
+    "pins": {
+      "2": "LA5",
+      "1": "GND"
+    }
+  },
+  "J115": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "jack",
+    "pins": {
+      "T": "TIP_D",
+      "TN": null,
+      "S": "GND"
+    }
+  },
+  "R156": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "2k2",
+    "pins": {
+      "1": "L_E",
+      "2": "LA6"
+    }
+  },
+  "D107": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "led",
+    "pins": {
+      "2": "LA6",
+      "1": "GND"
+    }
+  },
+  "J116": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "jack",
+    "pins": {
+      "T": "TIP_E",
+      "TN": null,
+      "S": "GND"
+    }
+  },
+  "R157": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "2k2",
+    "pins": {
+      "1": "L_F",
+      "2": "LA7"
+    }
+  },
+  "D108": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "led",
+    "pins": {
+      "2": "LA7",
+      "1": "GND"
+    }
+  },
+  "J117": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "jack",
+    "pins": {
+      "T": "TIP_F",
+      "TN": null,
+      "S": "GND"
+    }
+  },
+  "R158": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "2k2",
+    "pins": {
+      "1": "L_BAR",
+      "2": "LA8"
+    }
+  },
+  "D109": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "led",
+    "pins": {
+      "2": "LA8",
+      "1": "GND"
+    }
+  },
+  "J118": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "jack",
+    "pins": {
+      "T": "TIP_BAR",
+      "TN": null,
+      "S": "GND"
+    }
+  },
+  "R159": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "2k2",
+    "pins": {
+      "1": "L_PTN",
+      "2": "LA9"
+    }
+  },
+  "D110": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "led",
+    "pins": {
+      "2": "LA9",
+      "1": "GND"
+    }
+  },
+  "J119": {
+    "board": "Face",
+    "page": "Outputs",
+    "key": "jack",
+    "pins": {
+      "T": "TIP_PTN",
+      "TN": null,
+      "S": "GND"
+    }
+  }
+}

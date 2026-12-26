@@ -1,0 +1,1151 @@
+{
+  "J1": {
+    "board": "Nocturne",
+    "page": "Nocturne",
+    "key": "idc",
+    "pins": {
+      "1": "GND",
+      "3": "GND",
+      "5": null,
+      "7": "GND",
+      "9": "GND",
+      "11": "GND",
+      "13": "+5V",
+      "15": "IO0",
+      "17": "IO2",
+      "19": "IO4",
+      "21": "GND",
+      "23": "ADC0",
+      "25": "ADC1",
+      "2": "X0",
+      "4": "X1",
+      "6": "X2",
+      "8": "X3",
+      "10": "X4",
+      "12": "X5",
+      "14": null,
+      "16": "IO1",
+      "18": "IO3",
+      "20": "IO5",
+      "22": "+3V3",
+      "24": "GND",
+      "26": "ADC2"
+    }
+  },
+  "D1": {
+    "board": "Nocturne",
+    "page": "Nocturne",
+    "key": "D",
+    "pins": {
+      "2": "+5V",
+      "1": "V5"
+    }
+  },
+  "C1": {
+    "board": "Nocturne",
+    "page": "Nocturne",
+    "key": "1u",
+    "pins": {
+      "1": "V5",
+      "2": "GND"
+    }
+  },
+  "R1": {
+    "board": "Nocturne",
+    "page": "Nocturne",
+    "key": "2k2",
+    "pins": {
+      "1": "V5",
+      "2": "GND"
+    }
+  },
+  "D2": {
+    "board": "Nocturne",
+    "page": "Nocturne",
+    "key": "D",
+    "pins": {
+      "2": "+3V3",
+      "1": "V3"
+    }
+  },
+  "C2": {
+    "board": "Nocturne",
+    "page": "Nocturne",
+    "key": "1u",
+    "pins": {
+      "1": "V3",
+      "2": "GND"
+    }
+  },
+  "R2": {
+    "board": "Nocturne",
+    "page": "Nocturne",
+    "key": "2k2",
+    "pins": {
+      "1": "V3",
+      "2": "GND"
+    }
+  },
+  "C3": {
+    "board": "Nocturne",
+    "page": "Nocturne",
+    "key": "100n",
+    "pins": {
+      "1": "V3",
+      "2": "GND"
+    }
+  },
+  "C4": {
+    "board": "Nocturne",
+    "page": "Nocturne",
+    "key": "100n",
+    "pins": {
+      "1": "V5",
+      "2": "GND"
+    }
+  },
+  "C5": {
+    "board": "Nocturne",
+    "page": "Nocturne",
+    "key": "100n",
+    "pins": {
+      "1": "V5",
+      "2": "GND"
+    }
+  },
+  "C6": {
+    "board": "Nocturne",
+    "page": "Nocturne",
+    "key": "100n",
+    "pins": {
+      "1": "V3",
+      "2": "GND"
+    }
+  },
+  "TP1": {
+    "board": "Nocturne",
+    "page": "Nocturne",
+    "key": "tp",
+    "pins": {
+      "1": "GND"
+    }
+  },
+  "TP2": {
+    "board": "Nocturne",
+    "page": "Nocturne",
+    "key": "tp",
+    "pins": {
+      "1": "V5"
+    }
+  },
+  "TP3": {
+    "board": "Nocturne",
+    "page": "Nocturne",
+    "key": "tp",
+    "pins": {
+      "1": "V3"
+    }
+  },
+  "TP4": {
+    "board": "Nocturne",
+    "page": "Nocturne",
+    "key": "tp",
+    "pins": {
+      "1": "IO0"
+    }
+  },
+  "TP5": {
+    "board": "Nocturne",
+    "page": "Nocturne",
+    "key": "tp",
+    "pins": {
+      "1": "ADC0"
+    }
+  },
+  "TP6": {
+    "board": "Nocturne",
+    "page": "Nocturne",
+    "key": "tp",
+    "pins": {
+      "1": "X0"
+    }
+  },
+  "J2": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "jack",
+    "pins": {
+      "T": "IN0",
+      "TN": null,
+      "S": "GND"
+    }
+  },
+  "R10": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "27k",
+    "pins": {
+      "1": "IN0",
+      "2": "B0"
+    }
+  },
+  "Q1": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "Q",
+    "pins": {
+      "1": "B0",
+      "3": "N0",
+      "2": "GND"
+    }
+  },
+  "R16": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "27k",
+    "pins": {
+      "1": "B0",
+      "2": "GND"
+    }
+  },
+  "D3": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "clamp",
+    "pins": {
+      "3": "B0",
+      "2": "V3",
+      "1": "GND"
+    }
+  },
+  "R22": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "10k",
+    "pins": {
+      "1": "V3",
+      "2": "N0"
+    }
+  },
+  "R28": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "1k",
+    "pins": {
+      "1": "P0",
+      "2": "IO0"
+    }
+  },
+  "J3": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "jack",
+    "pins": {
+      "T": "IN1",
+      "TN": null,
+      "S": "GND"
+    }
+  },
+  "R11": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "27k",
+    "pins": {
+      "1": "IN1",
+      "2": "B1"
+    }
+  },
+  "Q2": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "Q",
+    "pins": {
+      "1": "B1",
+      "3": "N1",
+      "2": "GND"
+    }
+  },
+  "R17": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "27k",
+    "pins": {
+      "1": "B1",
+      "2": "GND"
+    }
+  },
+  "D4": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "clamp",
+    "pins": {
+      "3": "B1",
+      "2": "V3",
+      "1": "GND"
+    }
+  },
+  "R23": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "10k",
+    "pins": {
+      "1": "V3",
+      "2": "N1"
+    }
+  },
+  "R29": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "1k",
+    "pins": {
+      "1": "P1",
+      "2": "IO1"
+    }
+  },
+  "J4": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "jack",
+    "pins": {
+      "T": "IN2",
+      "TN": null,
+      "S": "GND"
+    }
+  },
+  "R12": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "27k",
+    "pins": {
+      "1": "IN2",
+      "2": "B2"
+    }
+  },
+  "Q3": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "Q",
+    "pins": {
+      "1": "B2",
+      "3": "N2",
+      "2": "GND"
+    }
+  },
+  "R18": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "27k",
+    "pins": {
+      "1": "B2",
+      "2": "GND"
+    }
+  },
+  "D5": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "clamp",
+    "pins": {
+      "3": "B2",
+      "2": "V3",
+      "1": "GND"
+    }
+  },
+  "R24": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "10k",
+    "pins": {
+      "1": "V3",
+      "2": "N2"
+    }
+  },
+  "R30": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "1k",
+    "pins": {
+      "1": "P2",
+      "2": "IO2"
+    }
+  },
+  "J5": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "jack",
+    "pins": {
+      "T": "IN3",
+      "TN": null,
+      "S": "GND"
+    }
+  },
+  "R13": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "27k",
+    "pins": {
+      "1": "IN3",
+      "2": "B3"
+    }
+  },
+  "Q4": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "Q",
+    "pins": {
+      "1": "B3",
+      "3": "N3",
+      "2": "GND"
+    }
+  },
+  "R19": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "27k",
+    "pins": {
+      "1": "B3",
+      "2": "GND"
+    }
+  },
+  "D6": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "clamp",
+    "pins": {
+      "3": "B3",
+      "2": "V3",
+      "1": "GND"
+    }
+  },
+  "R25": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "10k",
+    "pins": {
+      "1": "V3",
+      "2": "N3"
+    }
+  },
+  "R31": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "1k",
+    "pins": {
+      "1": "P3",
+      "2": "IO3"
+    }
+  },
+  "J6": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "jack",
+    "pins": {
+      "T": "IN4",
+      "TN": null,
+      "S": "GND"
+    }
+  },
+  "R14": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "27k",
+    "pins": {
+      "1": "IN4",
+      "2": "B4"
+    }
+  },
+  "Q5": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "Q",
+    "pins": {
+      "1": "B4",
+      "3": "N4",
+      "2": "GND"
+    }
+  },
+  "R20": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "27k",
+    "pins": {
+      "1": "B4",
+      "2": "GND"
+    }
+  },
+  "D7": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "clamp",
+    "pins": {
+      "3": "B4",
+      "2": "V3",
+      "1": "GND"
+    }
+  },
+  "R26": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "10k",
+    "pins": {
+      "1": "V3",
+      "2": "N4"
+    }
+  },
+  "R32": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "1k",
+    "pins": {
+      "1": "P4",
+      "2": "IO4"
+    }
+  },
+  "J7": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "jack",
+    "pins": {
+      "T": "IN5",
+      "TN": null,
+      "S": "GND"
+    }
+  },
+  "R15": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "27k",
+    "pins": {
+      "1": "IN5",
+      "2": "B5"
+    }
+  },
+  "Q6": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "Q",
+    "pins": {
+      "1": "B5",
+      "3": "N5",
+      "2": "GND"
+    }
+  },
+  "R21": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "27k",
+    "pins": {
+      "1": "B5",
+      "2": "GND"
+    }
+  },
+  "D8": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "clamp",
+    "pins": {
+      "3": "B5",
+      "2": "V3",
+      "1": "GND"
+    }
+  },
+  "R27": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "10k",
+    "pins": {
+      "1": "V3",
+      "2": "N5"
+    }
+  },
+  "R33": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "1k",
+    "pins": {
+      "1": "P5",
+      "2": "IO5"
+    }
+  },
+  "U1": {
+    "board": "Nocturne",
+    "page": "Inputs",
+    "key": "hex",
+    "pins": {
+      "1": "N0",
+      "3": "N1",
+      "5": "N2",
+      "9": "N3",
+      "11": "N4",
+      "13": "N5",
+      "14": "V3",
+      "2": "P0",
+      "4": "P1",
+      "6": "P2",
+      "8": "P3",
+      "10": "P4",
+      "12": "P5",
+      "7": "GND"
+    }
+  },
+  "J8": {
+    "board": "Nocturne",
+    "page": "Control",
+    "key": "jack",
+    "pins": {
+      "T": "CV0",
+      "TN": null,
+      "S": "GND"
+    }
+  },
+  "R40": {
+    "board": "Nocturne",
+    "page": "Control",
+    "key": "100k",
+    "pins": {
+      "1": "CV0",
+      "2": "S0"
+    }
+  },
+  "R43": {
+    "board": "Nocturne",
+    "page": "Control",
+    "key": "27k",
+    "pins": {
+      "1": "S0",
+      "2": "GND"
+    }
+  },
+  "C7": {
+    "board": "Nocturne",
+    "page": "Control",
+    "key": "10n",
+    "pins": {
+      "1": "S0",
+      "2": "GND"
+    }
+  },
+  "D9": {
+    "board": "Nocturne",
+    "page": "Control",
+    "key": "clamp",
+    "pins": {
+      "3": "S0",
+      "2": "V3",
+      "1": "GND"
+    }
+  },
+  "R46": {
+    "board": "Nocturne",
+    "page": "Control",
+    "key": "100R",
+    "pins": {
+      "1": "F0",
+      "2": "ADC0"
+    }
+  },
+  "J9": {
+    "board": "Nocturne",
+    "page": "Control",
+    "key": "jack",
+    "pins": {
+      "T": "CV1",
+      "TN": null,
+      "S": "GND"
+    }
+  },
+  "R41": {
+    "board": "Nocturne",
+    "page": "Control",
+    "key": "100k",
+    "pins": {
+      "1": "CV1",
+      "2": "S1"
+    }
+  },
+  "R44": {
+    "board": "Nocturne",
+    "page": "Control",
+    "key": "27k",
+    "pins": {
+      "1": "S1",
+      "2": "GND"
+    }
+  },
+  "C8": {
+    "board": "Nocturne",
+    "page": "Control",
+    "key": "10n",
+    "pins": {
+      "1": "S1",
+      "2": "GND"
+    }
+  },
+  "D10": {
+    "board": "Nocturne",
+    "page": "Control",
+    "key": "clamp",
+    "pins": {
+      "3": "S1",
+      "2": "V3",
+      "1": "GND"
+    }
+  },
+  "R47": {
+    "board": "Nocturne",
+    "page": "Control",
+    "key": "100R",
+    "pins": {
+      "1": "F1",
+      "2": "ADC1"
+    }
+  },
+  "J10": {
+    "board": "Nocturne",
+    "page": "Control",
+    "key": "jack",
+    "pins": {
+      "T": "CV2",
+      "TN": null,
+      "S": "GND"
+    }
+  },
+  "R42": {
+    "board": "Nocturne",
+    "page": "Control",
+    "key": "100k",
+    "pins": {
+      "1": "CV2",
+      "2": "S2"
+    }
+  },
+  "R45": {
+    "board": "Nocturne",
+    "page": "Control",
+    "key": "27k",
+    "pins": {
+      "1": "S2",
+      "2": "GND"
+    }
+  },
+  "C9": {
+    "board": "Nocturne",
+    "page": "Control",
+    "key": "10n",
+    "pins": {
+      "1": "S2",
+      "2": "GND"
+    }
+  },
+  "D11": {
+    "board": "Nocturne",
+    "page": "Control",
+    "key": "clamp",
+    "pins": {
+      "3": "S2",
+      "2": "V3",
+      "1": "GND"
+    }
+  },
+  "R48": {
+    "board": "Nocturne",
+    "page": "Control",
+    "key": "100R",
+    "pins": {
+      "1": "F2",
+      "2": "ADC2"
+    }
+  },
+  "U4": {
+    "board": "Nocturne",
+    "page": "Control",
+    "key": "quad",
+    "pins": {
+      "3": "S0",
+      "5": "S1",
+      "10": "S2",
+      "12": "GND",
+      "4": "V3",
+      "1": "F0",
+      "2": "F0",
+      "7": "F1",
+      "6": "F1",
+      "8": "F2",
+      "9": "F2",
+      "14": "F3",
+      "13": "F3",
+      "11": "GND"
+    }
+  },
+  "U2": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "hex",
+    "pins": {
+      "1": "X0",
+      "3": "X1",
+      "5": "X2",
+      "9": "X3",
+      "11": "X4",
+      "13": "X5",
+      "14": "V5",
+      "2": "INV0",
+      "4": "INV1",
+      "6": "INV2",
+      "8": "INV3",
+      "10": "INV4",
+      "12": "INV5",
+      "7": "GND"
+    }
+  },
+  "U3": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "hex",
+    "pins": {
+      "1": "INV0",
+      "3": "INV1",
+      "5": "INV2",
+      "9": "INV3",
+      "11": "INV4",
+      "13": "INV5",
+      "14": "V5",
+      "2": "DRV0",
+      "4": "DRV1",
+      "6": "DRV2",
+      "8": "DRV3",
+      "10": "DRV4",
+      "12": "DRV5",
+      "7": "GND"
+    }
+  },
+  "R50": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "100k",
+    "pins": {
+      "1": "X0",
+      "2": "GND"
+    }
+  },
+  "R56": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "2k2",
+    "pins": {
+      "1": "V5",
+      "2": "LA0"
+    }
+  },
+  "D21": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "led",
+    "pins": {
+      "2": "LA0",
+      "1": "INV0"
+    }
+  },
+  "R62": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "tip",
+    "pins": {
+      "1": "DRV0",
+      "2": "MID0"
+    }
+  },
+  "R63": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "tip",
+    "pins": {
+      "1": "MID0",
+      "2": "OUT0"
+    }
+  },
+  "J11": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "jack",
+    "pins": {
+      "T": "OUT0",
+      "TN": null,
+      "S": "GND"
+    }
+  },
+  "R51": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "100k",
+    "pins": {
+      "1": "X1",
+      "2": "GND"
+    }
+  },
+  "R57": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "2k2",
+    "pins": {
+      "1": "V5",
+      "2": "LA1"
+    }
+  },
+  "D22": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "led",
+    "pins": {
+      "2": "LA1",
+      "1": "INV1"
+    }
+  },
+  "R64": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "tip",
+    "pins": {
+      "1": "DRV1",
+      "2": "MID1"
+    }
+  },
+  "R65": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "tip",
+    "pins": {
+      "1": "MID1",
+      "2": "OUT1"
+    }
+  },
+  "J12": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "jack",
+    "pins": {
+      "T": "OUT1",
+      "TN": null,
+      "S": "GND"
+    }
+  },
+  "R52": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "100k",
+    "pins": {
+      "1": "X2",
+      "2": "GND"
+    }
+  },
+  "R58": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "2k2",
+    "pins": {
+      "1": "V5",
+      "2": "LA2"
+    }
+  },
+  "D23": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "led",
+    "pins": {
+      "2": "LA2",
+      "1": "INV2"
+    }
+  },
+  "R66": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "tip",
+    "pins": {
+      "1": "DRV2",
+      "2": "MID2"
+    }
+  },
+  "R67": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "tip",
+    "pins": {
+      "1": "MID2",
+      "2": "OUT2"
+    }
+  },
+  "J13": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "jack",
+    "pins": {
+      "T": "OUT2",
+      "TN": null,
+      "S": "GND"
+    }
+  },
+  "R53": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "100k",
+    "pins": {
+      "1": "X3",
+      "2": "GND"
+    }
+  },
+  "R59": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "2k2",
+    "pins": {
+      "1": "V5",
+      "2": "LA3"
+    }
+  },
+  "D24": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "led",
+    "pins": {
+      "2": "LA3",
+      "1": "INV3"
+    }
+  },
+  "R68": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "tip",
+    "pins": {
+      "1": "DRV3",
+      "2": "MID3"
+    }
+  },
+  "R69": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "tip",
+    "pins": {
+      "1": "MID3",
+      "2": "OUT3"
+    }
+  },
+  "J14": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "jack",
+    "pins": {
+      "T": "OUT3",
+      "TN": null,
+      "S": "GND"
+    }
+  },
+  "R54": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "100k",
+    "pins": {
+      "1": "X4",
+      "2": "GND"
+    }
+  },
+  "R60": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "2k2",
+    "pins": {
+      "1": "V5",
+      "2": "LA4"
+    }
+  },
+  "D25": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "led",
+    "pins": {
+      "2": "LA4",
+      "1": "INV4"
+    }
+  },
+  "R70": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "tip",
+    "pins": {
+      "1": "DRV4",
+      "2": "MID4"
+    }
+  },
+  "R71": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "tip",
+    "pins": {
+      "1": "MID4",
+      "2": "OUT4"
+    }
+  },
+  "J15": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "jack",
+    "pins": {
+      "T": "OUT4",
+      "TN": null,
+      "S": "GND"
+    }
+  },
+  "R55": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "100k",
+    "pins": {
+      "1": "X5",
+      "2": "GND"
+    }
+  },
+  "R61": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "2k2",
+    "pins": {
+      "1": "V5",
+      "2": "LA5"
+    }
+  },
+  "D26": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "led",
+    "pins": {
+      "2": "LA5",
+      "1": "INV5"
+    }
+  },
+  "R72": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "tip",
+    "pins": {
+      "1": "DRV5",
+      "2": "MID5"
+    }
+  },
+  "R73": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "tip",
+    "pins": {
+      "1": "MID5",
+      "2": "OUT5"
+    }
+  },
+  "J16": {
+    "board": "Nocturne",
+    "page": "Outputs",
+    "key": "jack",
+    "pins": {
+      "T": "OUT5",
+      "TN": null,
+      "S": "GND"
+    }
+  }
+}

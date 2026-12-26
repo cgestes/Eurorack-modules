@@ -1,0 +1,42 @@
+Feature,Centre X mm,Centre Y mm,Width mm,Height mm,Layer,Notes
+AA,25.25,26.65,35.04,28.03,Display,Visible pixels
+WINDOW,25.25,26.65,37.54,30.53,Panel,Bezel envelope only
+SW101,6.65,51.5,7.5,7.5,Face,Thonk LP body / BEAT
+SW102,19.05,51.5,7.5,7.5,Face,Thonk LP body / BAR
+SW103,31.45,51.5,7.5,7.5,Face,Thonk LP body / PTN
+SW104,43.85,51.5,7.5,7.5,Face,Thonk LP body / RAMP
+SW105,6.65,64,7.5,7.5,Face,Thonk LP body / RUN
+SW106,6.65,77.5,7.5,7.5,Face,Thonk LP body / OUT
+SW107,43.85,77.5,7.5,7.5,Face,Thonk LP body / −
+SW108,43.85,64,7.5,7.5,Face,Thonk LP body / +
+SW109,25.25,70.75,16.5,14.4,Face,Shaft axis. Pad A at x minus 7.5 and y minus 2.5. Includes lead space
+J110,5.65,97.5,9,10.5,Face,Jack axis / A / sleeve toward top rail
+D101,2.25,90.7,1.46,2.96,Face,0603 indicator courtyard. Long axis vertical
+J111,15.45,91.0,9,10.5,Face,Jack axis / B / sleeve toward top rail
+D102,12.05,84.2,1.46,2.96,Face,0603 indicator courtyard. Long axis vertical
+J112,25.25,97.5,9,10.5,Face,Jack axis / C / sleeve toward top rail
+D103,21.85,90.7,1.46,2.96,Face,0603 indicator courtyard. Long axis vertical
+J113,35.05,91.0,9,10.5,Face,Jack axis / RUN / sleeve toward top rail
+D104,31.65,84.2,1.46,2.96,Face,0603 indicator courtyard. Long axis vertical
+J114,44.85,97.5,9,10.5,Face,Jack axis / RST / sleeve toward top rail
+D105,41.45,90.7,1.46,2.96,Face,0603 indicator courtyard. Long axis vertical
+J115,5.65,112.5,9,10.5,Face,Jack axis / D / sleeve toward top rail
+D106,2.25,105.7,1.46,2.96,Face,0603 indicator courtyard. Long axis vertical
+J116,15.45,106.0,9,10.5,Face,Jack axis / E / sleeve toward top rail
+D107,12.05,99.2,1.46,2.96,Face,0603 indicator courtyard. Long axis vertical
+J117,25.25,112.5,9,10.5,Face,Jack axis / F / sleeve toward top rail
+D108,21.85,105.7,1.46,2.96,Face,0603 indicator courtyard. Long axis vertical
+J118,35.05,106.0,9,10.5,Face,Jack axis / BAR / sleeve toward top rail
+D109,31.65,99.2,1.46,2.96,Face,0603 indicator courtyard. Long axis vertical
+J119,44.85,112.5,9,10.5,Face,Jack axis / PTN / sleeve toward top rail
+D110,41.45,105.7,1.46,2.96,Face,0603 indicator courtyard. Long axis vertical
+LCD1,26.74,26.645,42.5,33,Display,Glass outline above PCB. Flex exits right
+J103,32.5,19.395,6.2,10.5,Face,Provisional fold. Mouth right. Flex pin 1 uppermost mates pad 12
+J101,13.15,61.85,2.54,40.64,Face,Strip centre. Pin 1 y 42.8
+J3,13.15,61.85,2.54,40.64,Engine,Strip centre. Pin 1 y 42.8
+J102,37.35,61.85,2.54,40.64,Face,Strip centre. Pin 1 y 42.8
+J4,37.35,61.85,2.54,40.64,Engine,Strip centre. Pin 1 y 42.8
+A1,25.25,36.5,21,51,Engine,Rear / Pico 2 / check mated depth
+U1,25.25,74,12,10,Engine,Rear / 5 V / check mated depth
+J1,25.25,93,20.36,9.1,Engine,Rear / 12 V / check mated depth
+J2,25.25,110,40.68,9.1,Engine,Rear / EXP-26 / check mated depth

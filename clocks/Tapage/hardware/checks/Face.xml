@@ -1,0 +1,3408 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>Face/Face.kicad_sch</source>
+    <date>2026-12-25T09:15:46</date>
+    <tool>Eeschema 10.0.5</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>01    Panel links, display and rotary encoder</title>
+        <company>MODUL.ARCORE    /    TAPAGE    /    Face</company>
+        <rev>M2.0</rev>
+        <date/>
+        <source>Face.kicad_sch</source>
+        <comment number="1" value="10 HP     /     SCHEMATIC PROTOTYPE     /     NOT FOR FABRICATION"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="2" name="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/">
+      <title_block>
+        <title>02    Keys and serial readback</title>
+        <company>MODUL.ARCORE    /    TAPAGE    /    Face</company>
+        <rev>M2.0</rev>
+        <date/>
+        <source>Keys.kicad_sch</source>
+        <comment number="1" value="10 HP     /     SCHEMATIC PROTOTYPE     /     NOT FOR FABRICATION"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="3" name="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/">
+      <title_block>
+        <title>03    Lamp latches and ten outputs</title>
+        <company>MODUL.ARCORE    /    TAPAGE    /    Face</company>
+        <rev>M2.0</rev>
+        <date/>
+        <source>Outputs.kicad_sch</source>
+        <comment number="1" value="10 HP     /     SCHEMATIC PROTOTYPE     /     NOT FOR FABRICATION"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C101">
+      <value>10u</value>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C700527</datasheet>
+      <fields>
+        <field name="MPN">CC1210KKX7R8BB106</field>
+        <field name="JLCPCB">C700527</field>
+        <field name="Footprint">Capacitor_SMD:C_1210_3225Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C700527</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_C" description=""/>
+      <property name="MPN" value="CC1210KKX7R8BB106"/>
+      <property name="JLCPCB" value="C700527"/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>885cbfcb-ce5f-5b8d-98ea-c90607b9590a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C102">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C15849</datasheet>
+      <fields>
+        <field name="MPN">CL10A105KB8NNNC</field>
+        <field name="JLCPCB">C15849</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C15849</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_C" description=""/>
+      <property name="MPN" value="CL10A105KB8NNNC"/>
+      <property name="JLCPCB" value="C15849"/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f537d112-7e5e-5a99-bcb5-5dc425087832</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C103">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C307331</datasheet>
+      <fields>
+        <field name="MPN">CL05B104KB54PNC</field>
+        <field name="JLCPCB">C307331</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C307331</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_C" description=""/>
+      <property name="MPN" value="CL05B104KB54PNC"/>
+      <property name="JLCPCB" value="C307331"/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0a155ddc-30c1-56de-81f1-dfc47c32a7c6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C104">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C15849</datasheet>
+      <fields>
+        <field name="MPN">CL10A105KB8NNNC</field>
+        <field name="JLCPCB">C15849</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C15849</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_C" description=""/>
+      <property name="MPN" value="CL10A105KB8NNNC"/>
+      <property name="JLCPCB" value="C15849"/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5350c768-c6cb-5bb0-b1be-4babcf4113dc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C105">
+      <value>10n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C15195</datasheet>
+      <fields>
+        <field name="MPN">CL05B103KB5NNNC</field>
+        <field name="JLCPCB">C15195</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C15195</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_C" description=""/>
+      <property name="MPN" value="CL05B103KB5NNNC"/>
+      <property name="JLCPCB" value="C15195"/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>24d3ecb4-4eb3-5797-9b83-f09fabe7bec6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C106">
+      <value>10n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C15195</datasheet>
+      <fields>
+        <field name="MPN">CL05B103KB5NNNC</field>
+        <field name="JLCPCB">C15195</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C15195</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_C" description=""/>
+      <property name="MPN" value="CL05B103KB5NNNC"/>
+      <property name="JLCPCB" value="C15195"/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>23ebb52b-c9ec-58ec-a0be-7e420d21623b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C107">
+      <value>10n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C15195</datasheet>
+      <fields>
+        <field name="MPN">CL05B103KB5NNNC</field>
+        <field name="JLCPCB">C15195</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C15195</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_C" description=""/>
+      <property name="MPN" value="CL05B103KB5NNNC"/>
+      <property name="JLCPCB" value="C15195"/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f6b90d18-8daa-56b4-85b9-cfe004b050f8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J101">
+      <value>TSW-116-07-G-S</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x16_P2.54mm_Vertical</footprint>
+      <datasheet>https://www.samtec.com/products/tsw-116-07-g-s</datasheet>
+      <fields>
+        <field name="MPN">TSW-116-07-G-S</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x16_P2.54mm_Vertical</field>
+        <field name="Datasheet">https://www.samtec.com/products/tsw-116-07-g-s</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_plug0" description=""/>
+      <property name="MPN" value="TSW-116-07-G-S"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bb72b5a4-3335-58fd-b403-25cc8fb1f3c6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="5"/>
+            <pin num="7"/>
+            <pin num="9"/>
+            <pin num="11"/>
+            <pin num="13"/>
+            <pin num="15"/>
+            <pin num="2"/>
+            <pin num="4"/>
+            <pin num="6"/>
+            <pin num="8"/>
+            <pin num="10"/>
+            <pin num="12"/>
+            <pin num="14"/>
+            <pin num="16"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J102">
+      <value>TSW-116-07-G-S</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x16_P2.54mm_Vertical</footprint>
+      <datasheet>https://www.samtec.com/products/tsw-116-07-g-s</datasheet>
+      <fields>
+        <field name="MPN">TSW-116-07-G-S</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x16_P2.54mm_Vertical</field>
+        <field name="Datasheet">https://www.samtec.com/products/tsw-116-07-g-s</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_plug1" description=""/>
+      <property name="MPN" value="TSW-116-07-G-S"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1ab9eb22-71a1-5294-9d85-68e644bc7eb7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="5"/>
+            <pin num="7"/>
+            <pin num="9"/>
+            <pin num="11"/>
+            <pin num="13"/>
+            <pin num="15"/>
+            <pin num="2"/>
+            <pin num="4"/>
+            <pin num="6"/>
+            <pin num="8"/>
+            <pin num="10"/>
+            <pin num="12"/>
+            <pin num="14"/>
+            <pin num="16"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J103">
+      <value>FH12A-12S-0.5SH</value>
+      <footprint>Tapage:Hirose_FH12A-12S-0.5SH_1x12-1MP_P0.50mm_Horizontal</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C596811</datasheet>
+      <fields>
+        <field name="MPN">FH12A-12S-0.5SH(55)</field>
+        <field name="JLCPCB">C596811</field>
+        <field name="Footprint">Tapage:Hirose_FH12A-12S-0.5SH_1x12-1MP_P0.50mm_Horizontal</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C596811</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_lcd" description=""/>
+      <property name="MPN" value="FH12A-12S-0.5SH(55)"/>
+      <property name="JLCPCB" value="C596811"/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d103c1b0-632d-5bff-b4a0-961035797c37</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="12"/>
+            <pin num="11"/>
+            <pin num="10"/>
+            <pin num="9"/>
+            <pin num="8"/>
+            <pin num="7"/>
+            <pin num="6"/>
+            <pin num="5"/>
+            <pin num="4"/>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="MP"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R101">
+      <value>150R / 250mW</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C17917</datasheet>
+      <fields>
+        <field name="MPN">1206W4F1500T5E</field>
+        <field name="JLCPCB">C17917</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C17917</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="1206W4F1500T5E"/>
+      <property name="JLCPCB" value="C17917"/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>43936099-d72a-5149-ab14-efeed5862182</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R102">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25744</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1002TCE</field>
+        <field name="JLCPCB">C25744</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25744</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1002TCE"/>
+      <property name="JLCPCB" value="C25744"/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b87e389f-3d78-59a8-87a1-08460eb0555f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R103">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25741</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1003TCE</field>
+        <field name="JLCPCB">C25741</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25741</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1003TCE"/>
+      <property name="JLCPCB" value="C25741"/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>522a2e38-12de-53c0-aee1-ea6cdffcfcea</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R104">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25741</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1003TCE</field>
+        <field name="JLCPCB">C25741</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25741</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1003TCE"/>
+      <property name="JLCPCB" value="C25741"/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>215552bb-0dba-5b7a-ae63-024d9804d709</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R105">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C11702</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1001TCE</field>
+        <field name="JLCPCB">C11702</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C11702</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1001TCE"/>
+      <property name="JLCPCB" value="C11702"/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>98bfb708-c553-5b58-a748-1fdea5e03ec6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R106">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C11702</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1001TCE</field>
+        <field name="JLCPCB">C11702</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C11702</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1001TCE"/>
+      <property name="JLCPCB" value="C11702"/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>46c440b7-b66e-5c99-ad27-fb01ba0abc44</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R107">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C11702</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1001TCE</field>
+        <field name="JLCPCB">C11702</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C11702</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1001TCE"/>
+      <property name="JLCPCB" value="C11702"/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a3f9ec31-020d-5dde-9db3-c17ad288f50d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R108">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25744</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1002TCE</field>
+        <field name="JLCPCB">C25744</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25744</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1002TCE"/>
+      <property name="JLCPCB" value="C25744"/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>180de003-6981-5ed3-814c-8009547ec500</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R109">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25744</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1002TCE</field>
+        <field name="JLCPCB">C25744</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25744</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1002TCE"/>
+      <property name="JLCPCB" value="C25744"/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ea51d99b-850e-57aa-a674-336ffc716ac8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R110">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25744</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1002TCE</field>
+        <field name="JLCPCB">C25744</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25744</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1002TCE"/>
+      <property name="JLCPCB" value="C25744"/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8dd9c745-c6de-58ec-b948-ad4709ccf0a9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R111">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25741</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1003TCE</field>
+        <field name="JLCPCB">C25741</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25741</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1003TCE"/>
+      <property name="JLCPCB" value="C25741"/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5a6c8cea-aa01-55f4-9f31-61d1bce34c8f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R112">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25741</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1003TCE</field>
+        <field name="JLCPCB">C25741</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25741</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1003TCE"/>
+      <property name="JLCPCB" value="C25741"/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e521c950-6b2a-57db-971e-be9dd14cda46</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R113">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25741</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1003TCE</field>
+        <field name="JLCPCB">C25741</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25741</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1003TCE"/>
+      <property name="JLCPCB" value="C25741"/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>188e6195-b02c-53df-90b7-8bb041441b4b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R114">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25741</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1003TCE</field>
+        <field name="JLCPCB">C25741</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25741</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1003TCE"/>
+      <property name="JLCPCB" value="C25741"/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>973967b8-8186-5e2a-9a44-f0cc20cacaff</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R115">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25741</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1003TCE</field>
+        <field name="JLCPCB">C25741</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25741</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1003TCE"/>
+      <property name="JLCPCB" value="C25741"/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d5ed78a4-1b05-54e2-8572-e520307743c6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R116">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25741</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1003TCE</field>
+        <field name="JLCPCB">C25741</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25741</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1003TCE"/>
+      <property name="JLCPCB" value="C25741"/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>97acba3d-ca6a-5ffd-a0c0-4e22e8c070cf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW109">
+      <value>PEC12R-3220F-S0024</value>
+      <footprint>Tapage:RotaryEncoder_Bourns_Vertical_PEC12R-3220F-S0024</footprint>
+      <datasheet>https://www.bourns.com/docs/product-datasheets/pec12r.pdf</datasheet>
+      <fields>
+        <field name="MPN">PEC12R-3220F-S0024</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Tapage:RotaryEncoder_Bourns_Vertical_PEC12R-3220F-S0024</field>
+        <field name="Datasheet">https://www.bourns.com/docs/product-datasheets/pec12r.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_enc" description=""/>
+      <property name="MPN" value="PEC12R-3220F-S0024"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="Face"/>
+      <property name="Sheetfile" value="Face.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>db5d8ef4-8c1a-522f-b397-1248ba349483</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="C"/>
+            <pin num="S2"/>
+            <pin num="SH"/>
+            <pin num="A"/>
+            <pin num="B"/>
+            <pin num="S1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C108">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C307331</datasheet>
+      <fields>
+        <field name="MPN">CL05B104KB54PNC</field>
+        <field name="JLCPCB">C307331</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C307331</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_C" description=""/>
+      <property name="MPN" value="CL05B104KB54PNC"/>
+      <property name="JLCPCB" value="C307331"/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>f1b0f424-b1ee-5ae9-a8f7-5856bda01cba</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R120">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25744</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1002TCE</field>
+        <field name="JLCPCB">C25744</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25744</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1002TCE"/>
+      <property name="JLCPCB" value="C25744"/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>b92b3ee3-0242-5bf4-81a8-c024b66cdb04</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R121">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25744</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1002TCE</field>
+        <field name="JLCPCB">C25744</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25744</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1002TCE"/>
+      <property name="JLCPCB" value="C25744"/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>038fc421-71cc-5bff-b5cb-75526aae68b4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R122">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25744</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1002TCE</field>
+        <field name="JLCPCB">C25744</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25744</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1002TCE"/>
+      <property name="JLCPCB" value="C25744"/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>3dba6a9e-8238-5542-8503-21636128010b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R123">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25744</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1002TCE</field>
+        <field name="JLCPCB">C25744</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25744</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1002TCE"/>
+      <property name="JLCPCB" value="C25744"/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>50a3b0dd-b8b7-5a64-abed-b6936db4586c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R124">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25744</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1002TCE</field>
+        <field name="JLCPCB">C25744</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25744</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1002TCE"/>
+      <property name="JLCPCB" value="C25744"/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>8055b5a0-f276-5e50-9aea-95277b796247</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R125">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25744</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1002TCE</field>
+        <field name="JLCPCB">C25744</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25744</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1002TCE"/>
+      <property name="JLCPCB" value="C25744"/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>ce2c0937-ab14-5ca8-b2a2-1ad8b45c2b3e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R126">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25744</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1002TCE</field>
+        <field name="JLCPCB">C25744</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25744</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1002TCE"/>
+      <property name="JLCPCB" value="C25744"/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>2b32b628-40be-52f7-ae9a-73fe1c10cb9b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R127">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25744</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1002TCE</field>
+        <field name="JLCPCB">C25744</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25744</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1002TCE"/>
+      <property name="JLCPCB" value="C25744"/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>abb1754c-dfa8-5cb5-8859-23ad20746bb3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R130">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>e8c57146-e286-5014-86bf-ce47c8b35c1c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R131">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>f573a5e8-054b-5cf1-a8a0-16477986a850</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R132">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>73ea8d90-1377-5b9e-84d0-94085383c144</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R133">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>e48c8afe-8c6e-5c6b-b65e-71d1334fe91b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R134">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>5edd05e7-e1de-57f2-9ee7-b2fe8d87d37d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R135">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>5f4fb1fa-b924-5447-86ea-23a760f9025f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R136">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>b32448e3-89a0-592b-affb-d8bd007c3623</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R137">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>06672a9e-d8dc-5fe2-a3f4-502a1c03c449</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R140">
+      <value>100R</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25076</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1000TCE</field>
+        <field name="JLCPCB">C25076</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25076</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1000TCE"/>
+      <property name="JLCPCB" value="C25076"/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>8a2abf23-53f2-53ad-895f-d3cf777bc358</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW101">
+      <value>Thonk LP yellow</value>
+      <footprint>Tapage:SW_Tact_Low_Profile_LED_ExtraHoles</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/low-profile-led-buttons/</datasheet>
+      <fields>
+        <field name="MPN">Low-Profile LED Button - YELLOW</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Tapage:SW_Tact_Low_Profile_LED_ExtraHoles</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/low-profile-led-buttons/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_key" description=""/>
+      <property name="MPN" value="Low-Profile LED Button - YELLOW"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>efe0b150-2e66-5c0e-aebe-f6ba2efb72f4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="5"/>
+            <pin num="4"/>
+            <pin num="3"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW102">
+      <value>Thonk LP yellow</value>
+      <footprint>Tapage:SW_Tact_Low_Profile_LED_ExtraHoles</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/low-profile-led-buttons/</datasheet>
+      <fields>
+        <field name="MPN">Low-Profile LED Button - YELLOW</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Tapage:SW_Tact_Low_Profile_LED_ExtraHoles</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/low-profile-led-buttons/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_key" description=""/>
+      <property name="MPN" value="Low-Profile LED Button - YELLOW"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>81d37f4f-7adb-5cdf-ada7-d8a782bbde4f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="5"/>
+            <pin num="4"/>
+            <pin num="3"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW103">
+      <value>Thonk LP yellow</value>
+      <footprint>Tapage:SW_Tact_Low_Profile_LED_ExtraHoles</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/low-profile-led-buttons/</datasheet>
+      <fields>
+        <field name="MPN">Low-Profile LED Button - YELLOW</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Tapage:SW_Tact_Low_Profile_LED_ExtraHoles</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/low-profile-led-buttons/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_key" description=""/>
+      <property name="MPN" value="Low-Profile LED Button - YELLOW"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>a5725e05-fff7-5231-a958-72c9a80d9078</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="5"/>
+            <pin num="4"/>
+            <pin num="3"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW104">
+      <value>Thonk LP yellow</value>
+      <footprint>Tapage:SW_Tact_Low_Profile_LED_ExtraHoles</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/low-profile-led-buttons/</datasheet>
+      <fields>
+        <field name="MPN">Low-Profile LED Button - YELLOW</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Tapage:SW_Tact_Low_Profile_LED_ExtraHoles</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/low-profile-led-buttons/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_key" description=""/>
+      <property name="MPN" value="Low-Profile LED Button - YELLOW"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>31a01b8c-3a1e-5d01-a895-8e0f2e097ada</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="5"/>
+            <pin num="4"/>
+            <pin num="3"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW105">
+      <value>Thonk LP yellow</value>
+      <footprint>Tapage:SW_Tact_Low_Profile_LED_ExtraHoles</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/low-profile-led-buttons/</datasheet>
+      <fields>
+        <field name="MPN">Low-Profile LED Button - YELLOW</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Tapage:SW_Tact_Low_Profile_LED_ExtraHoles</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/low-profile-led-buttons/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_key" description=""/>
+      <property name="MPN" value="Low-Profile LED Button - YELLOW"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>658f8ea0-dc60-52df-8b1d-72c70513b4d2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="5"/>
+            <pin num="4"/>
+            <pin num="3"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW106">
+      <value>Thonk LP yellow</value>
+      <footprint>Tapage:SW_Tact_Low_Profile_LED_ExtraHoles</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/low-profile-led-buttons/</datasheet>
+      <fields>
+        <field name="MPN">Low-Profile LED Button - YELLOW</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Tapage:SW_Tact_Low_Profile_LED_ExtraHoles</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/low-profile-led-buttons/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_key" description=""/>
+      <property name="MPN" value="Low-Profile LED Button - YELLOW"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>14976845-cb1b-5f38-b08c-211cf212dc7f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="5"/>
+            <pin num="4"/>
+            <pin num="3"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW107">
+      <value>Thonk LP yellow</value>
+      <footprint>Tapage:SW_Tact_Low_Profile_LED_ExtraHoles</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/low-profile-led-buttons/</datasheet>
+      <fields>
+        <field name="MPN">Low-Profile LED Button - YELLOW</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Tapage:SW_Tact_Low_Profile_LED_ExtraHoles</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/low-profile-led-buttons/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_key" description=""/>
+      <property name="MPN" value="Low-Profile LED Button - YELLOW"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>8c120711-97ff-52cb-8f3f-6462c91785e3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="5"/>
+            <pin num="4"/>
+            <pin num="3"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW108">
+      <value>Thonk LP yellow</value>
+      <footprint>Tapage:SW_Tact_Low_Profile_LED_ExtraHoles</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/low-profile-led-buttons/</datasheet>
+      <fields>
+        <field name="MPN">Low-Profile LED Button - YELLOW</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Tapage:SW_Tact_Low_Profile_LED_ExtraHoles</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/low-profile-led-buttons/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_key" description=""/>
+      <property name="MPN" value="Low-Profile LED Button - YELLOW"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>0d9a4ab8-78f9-5dfc-b7f2-f0d77496646b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="5"/>
+            <pin num="4"/>
+            <pin num="3"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U101">
+      <value>74HC165PW</value>
+      <footprint>Package_SO:TSSOP-16_4.4x5mm_P0.65mm</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C80696</datasheet>
+      <fields>
+        <field name="MPN">74HC165PW,118</field>
+        <field name="JLCPCB">C80696</field>
+        <field name="Footprint">Package_SO:TSSOP-16_4.4x5mm_P0.65mm</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C80696</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_74HC165" description=""/>
+      <property name="MPN" value="74HC165PW,118"/>
+      <property name="JLCPCB" value="C80696"/>
+      <property name="Sheetname" value="02    Keys and serial readback"/>
+      <property name="Sheetfile" value="Keys.kicad_sch"/>
+      <sheetpath names="/02    Keys and serial readback/" tstamps="/e40429e7-0e59-55dd-abc0-57ce2b51602a/"/>
+      <tstamps>9f1221cb-7cd1-5fdd-9e66-75e69b215f71</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="9"/>
+            <pin num="7"/>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="15"/>
+            <pin num="10"/>
+            <pin num="16"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C109">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C307331</datasheet>
+      <fields>
+        <field name="MPN">CL05B104KB54PNC</field>
+        <field name="JLCPCB">C307331</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C307331</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_C" description=""/>
+      <property name="MPN" value="CL05B104KB54PNC"/>
+      <property name="JLCPCB" value="C307331"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>a7f24c73-3bf5-5161-a993-f4233ea402ba</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C110">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C307331</datasheet>
+      <fields>
+        <field name="MPN">CL05B104KB54PNC</field>
+        <field name="JLCPCB">C307331</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C307331</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_C" description=""/>
+      <property name="MPN" value="CL05B104KB54PNC"/>
+      <property name="JLCPCB" value="C307331"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>7a373173-c725-5121-a5c6-804649a771bf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C111">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C307331</datasheet>
+      <fields>
+        <field name="MPN">CL05B104KB54PNC</field>
+        <field name="JLCPCB">C307331</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C307331</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_C" description=""/>
+      <property name="MPN" value="CL05B104KB54PNC"/>
+      <property name="JLCPCB" value="C307331"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>f4f36019-e943-58e9-adb4-bbf419e3d923</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D101">
+      <value>Yellow</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C2986063</datasheet>
+      <fields>
+        <field name="MPN">19-217/Y5C-AP1Q2/6T</field>
+        <field name="JLCPCB">C2986063</field>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C2986063</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_led" description=""/>
+      <property name="MPN" value="19-217/Y5C-AP1Q2/6T"/>
+      <property name="JLCPCB" value="C2986063"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>8e7ce398-9d27-5b12-b0be-663a3a969a5e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D102">
+      <value>Yellow</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C2986063</datasheet>
+      <fields>
+        <field name="MPN">19-217/Y5C-AP1Q2/6T</field>
+        <field name="JLCPCB">C2986063</field>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C2986063</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_led" description=""/>
+      <property name="MPN" value="19-217/Y5C-AP1Q2/6T"/>
+      <property name="JLCPCB" value="C2986063"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>2382d469-6c83-5a95-9fa2-c1e8049af575</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D103">
+      <value>Yellow</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C2986063</datasheet>
+      <fields>
+        <field name="MPN">19-217/Y5C-AP1Q2/6T</field>
+        <field name="JLCPCB">C2986063</field>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C2986063</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_led" description=""/>
+      <property name="MPN" value="19-217/Y5C-AP1Q2/6T"/>
+      <property name="JLCPCB" value="C2986063"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>38b06078-5be0-57a0-9f8a-416e3bbd3cec</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D104">
+      <value>Yellow</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C2986063</datasheet>
+      <fields>
+        <field name="MPN">19-217/Y5C-AP1Q2/6T</field>
+        <field name="JLCPCB">C2986063</field>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C2986063</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_led" description=""/>
+      <property name="MPN" value="19-217/Y5C-AP1Q2/6T"/>
+      <property name="JLCPCB" value="C2986063"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>a15da85e-8dcd-5be9-84e6-0e35dd5a9e33</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D105">
+      <value>Yellow</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C2986063</datasheet>
+      <fields>
+        <field name="MPN">19-217/Y5C-AP1Q2/6T</field>
+        <field name="JLCPCB">C2986063</field>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C2986063</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_led" description=""/>
+      <property name="MPN" value="19-217/Y5C-AP1Q2/6T"/>
+      <property name="JLCPCB" value="C2986063"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>60dc6cbb-f0d8-5aa5-823c-14522c285340</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D106">
+      <value>Yellow</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C2986063</datasheet>
+      <fields>
+        <field name="MPN">19-217/Y5C-AP1Q2/6T</field>
+        <field name="JLCPCB">C2986063</field>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C2986063</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_led" description=""/>
+      <property name="MPN" value="19-217/Y5C-AP1Q2/6T"/>
+      <property name="JLCPCB" value="C2986063"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>f055af54-987f-5039-9b6d-b8d2c3be3e7d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D107">
+      <value>Yellow</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C2986063</datasheet>
+      <fields>
+        <field name="MPN">19-217/Y5C-AP1Q2/6T</field>
+        <field name="JLCPCB">C2986063</field>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C2986063</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_led" description=""/>
+      <property name="MPN" value="19-217/Y5C-AP1Q2/6T"/>
+      <property name="JLCPCB" value="C2986063"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>f62a8754-eebc-5582-afd6-0b2521f2ab55</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D108">
+      <value>Yellow</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C2986063</datasheet>
+      <fields>
+        <field name="MPN">19-217/Y5C-AP1Q2/6T</field>
+        <field name="JLCPCB">C2986063</field>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C2986063</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_led" description=""/>
+      <property name="MPN" value="19-217/Y5C-AP1Q2/6T"/>
+      <property name="JLCPCB" value="C2986063"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>085e1a79-517d-564f-80a9-701824f8cdab</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D109">
+      <value>Yellow</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C2986063</datasheet>
+      <fields>
+        <field name="MPN">19-217/Y5C-AP1Q2/6T</field>
+        <field name="JLCPCB">C2986063</field>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C2986063</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_led" description=""/>
+      <property name="MPN" value="19-217/Y5C-AP1Q2/6T"/>
+      <property name="JLCPCB" value="C2986063"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>bc67365d-8849-5766-9a18-5e503565022e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D110">
+      <value>Yellow</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C2986063</datasheet>
+      <fields>
+        <field name="MPN">19-217/Y5C-AP1Q2/6T</field>
+        <field name="JLCPCB">C2986063</field>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C2986063</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_led" description=""/>
+      <property name="MPN" value="19-217/Y5C-AP1Q2/6T"/>
+      <property name="JLCPCB" value="C2986063"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>284a3ff7-b50a-53d9-82cd-613082efe281</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J110">
+      <value>PJ301M12</value>
+      <footprint>Tapage:PJ301M12</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/thonkiconn/</datasheet>
+      <fields>
+        <field name="MPN">PJ301M-12</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Tapage:PJ301M12</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/thonkiconn/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_jack" description=""/>
+      <property name="MPN" value="PJ301M-12"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>da0a3b9a-7467-5726-90c5-db41918a94cf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="T"/>
+            <pin num="TN"/>
+            <pin num="S"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J111">
+      <value>PJ301M12</value>
+      <footprint>Tapage:PJ301M12</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/thonkiconn/</datasheet>
+      <fields>
+        <field name="MPN">PJ301M-12</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Tapage:PJ301M12</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/thonkiconn/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_jack" description=""/>
+      <property name="MPN" value="PJ301M-12"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>e29aa7f5-e03f-5717-90ca-90dd00d94bef</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="T"/>
+            <pin num="TN"/>
+            <pin num="S"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J112">
+      <value>PJ301M12</value>
+      <footprint>Tapage:PJ301M12</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/thonkiconn/</datasheet>
+      <fields>
+        <field name="MPN">PJ301M-12</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Tapage:PJ301M12</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/thonkiconn/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_jack" description=""/>
+      <property name="MPN" value="PJ301M-12"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>e390750e-669c-5ab7-86d8-9119979249a4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="T"/>
+            <pin num="TN"/>
+            <pin num="S"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J113">
+      <value>PJ301M12</value>
+      <footprint>Tapage:PJ301M12</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/thonkiconn/</datasheet>
+      <fields>
+        <field name="MPN">PJ301M-12</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Tapage:PJ301M12</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/thonkiconn/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_jack" description=""/>
+      <property name="MPN" value="PJ301M-12"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>0e9b18c9-f04e-577a-8926-774ab6db0918</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="T"/>
+            <pin num="TN"/>
+            <pin num="S"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J114">
+      <value>PJ301M12</value>
+      <footprint>Tapage:PJ301M12</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/thonkiconn/</datasheet>
+      <fields>
+        <field name="MPN">PJ301M-12</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Tapage:PJ301M12</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/thonkiconn/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_jack" description=""/>
+      <property name="MPN" value="PJ301M-12"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>cf15bd41-7515-5c79-a9f2-2901aa6b2f26</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="T"/>
+            <pin num="TN"/>
+            <pin num="S"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J115">
+      <value>PJ301M12</value>
+      <footprint>Tapage:PJ301M12</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/thonkiconn/</datasheet>
+      <fields>
+        <field name="MPN">PJ301M-12</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Tapage:PJ301M12</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/thonkiconn/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_jack" description=""/>
+      <property name="MPN" value="PJ301M-12"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>5187b064-03d3-5d74-90c5-11342101476e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="T"/>
+            <pin num="TN"/>
+            <pin num="S"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J116">
+      <value>PJ301M12</value>
+      <footprint>Tapage:PJ301M12</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/thonkiconn/</datasheet>
+      <fields>
+        <field name="MPN">PJ301M-12</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Tapage:PJ301M12</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/thonkiconn/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_jack" description=""/>
+      <property name="MPN" value="PJ301M-12"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>5e8da2de-bf06-5674-b796-8e0c04f2e6aa</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="T"/>
+            <pin num="TN"/>
+            <pin num="S"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J117">
+      <value>PJ301M12</value>
+      <footprint>Tapage:PJ301M12</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/thonkiconn/</datasheet>
+      <fields>
+        <field name="MPN">PJ301M-12</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Tapage:PJ301M12</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/thonkiconn/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_jack" description=""/>
+      <property name="MPN" value="PJ301M-12"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>bc4cfbca-8be0-56b5-8660-0953c321fd4d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="T"/>
+            <pin num="TN"/>
+            <pin num="S"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J118">
+      <value>PJ301M12</value>
+      <footprint>Tapage:PJ301M12</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/thonkiconn/</datasheet>
+      <fields>
+        <field name="MPN">PJ301M-12</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Tapage:PJ301M12</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/thonkiconn/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_jack" description=""/>
+      <property name="MPN" value="PJ301M-12"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>bfe790bd-5ac2-5d00-b15f-90933abbdd06</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="T"/>
+            <pin num="TN"/>
+            <pin num="S"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J119">
+      <value>PJ301M12</value>
+      <footprint>Tapage:PJ301M12</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/thonkiconn/</datasheet>
+      <fields>
+        <field name="MPN">PJ301M-12</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Tapage:PJ301M12</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/thonkiconn/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_jack" description=""/>
+      <property name="MPN" value="PJ301M-12"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>c362a926-b242-5102-80e1-dc7284891e9d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="T"/>
+            <pin num="TN"/>
+            <pin num="S"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R150">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>af03a964-0e89-5302-a0ee-347c188d745a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R151">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>cb0e2d34-443e-5aa3-ba68-d07ec98a2a0e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R152">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>39199780-88fd-5e41-838c-87adc856b3b3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R153">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>8fa40564-0167-57fc-8d87-1981909d9b10</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R154">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>d9ac5bc7-d29e-58a7-9d5f-77d0eb737cbc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R155">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>71e340f8-5eb1-5e6b-861b-7c437066dd00</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R156">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>7de67ada-34d5-599d-8b80-86568ab69cf2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R157">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>a9cb8ab2-e4e4-529d-a500-032bfa9bfd47</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R158">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>7f80714e-6a0b-5bb4-8fe8-00ca94733db8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R159">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>41e58ed4-c22e-55ad-89ec-5bf8af7b3397</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U102">
+      <value>74AHCT595PW</value>
+      <footprint>Package_SO:TSSOP-16_4.4x5mm_P0.65mm</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C554707</datasheet>
+      <fields>
+        <field name="MPN">74AHCT595PW,118</field>
+        <field name="JLCPCB">C554707</field>
+        <field name="Footprint">Package_SO:TSSOP-16_4.4x5mm_P0.65mm</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C554707</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_AHCT595_4" description=""/>
+      <property name="MPN" value="74AHCT595PW,118"/>
+      <property name="JLCPCB" value="C554707"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>22a1ab90-4d30-5b0c-b0c8-b728d09671e8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="14"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="10"/>
+            <pin num="16"/>
+            <pin num="8"/>
+            <pin num="15"/>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="9"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U103">
+      <value>74AHCT595PW</value>
+      <footprint>Package_SO:TSSOP-16_4.4x5mm_P0.65mm</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C554707</datasheet>
+      <fields>
+        <field name="MPN">74AHCT595PW,118</field>
+        <field name="JLCPCB">C554707</field>
+        <field name="Footprint">Package_SO:TSSOP-16_4.4x5mm_P0.65mm</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C554707</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_AHCT595_4" description=""/>
+      <property name="MPN" value="74AHCT595PW,118"/>
+      <property name="JLCPCB" value="C554707"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>e0d309e0-265f-5de5-a776-8185f582cd9f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="14"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="10"/>
+            <pin num="16"/>
+            <pin num="8"/>
+            <pin num="15"/>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="9"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U104">
+      <value>74AHCT595PW</value>
+      <footprint>Package_SO:TSSOP-16_4.4x5mm_P0.65mm</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C554707</datasheet>
+      <fields>
+        <field name="MPN">74AHCT595PW,118</field>
+        <field name="JLCPCB">C554707</field>
+        <field name="Footprint">Package_SO:TSSOP-16_4.4x5mm_P0.65mm</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C554707</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Tapage" part="M_AHCT595_4" description=""/>
+      <property name="MPN" value="74AHCT595PW,118"/>
+      <property name="JLCPCB" value="C554707"/>
+      <property name="Sheetname" value="03    Lamp latches and ten outputs"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/03    Lamp latches and ten outputs/" tstamps="/f5b065dc-fbdc-559e-bd94-86edebb10156/"/>
+      <tstamps>a3dcf10d-78e1-5ff0-900d-bcd3559221b6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="14"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="10"/>
+            <pin num="16"/>
+            <pin num="8"/>
+            <pin num="15"/>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="9"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Tapage" part="M_74HC165">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">M_74HC165</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="PL_N" type="input"/>
+        <pin num="2" name="CP" type="input"/>
+        <pin num="3" name="D4" type="input"/>
+        <pin num="4" name="D5" type="input"/>
+        <pin num="5" name="D6" type="input"/>
+        <pin num="6" name="D7" type="input"/>
+        <pin num="7" name="Q7_N" type="output"/>
+        <pin num="8" name="GND" type="power_in"/>
+        <pin num="9" name="Q7" type="output"/>
+        <pin num="10" name="DS" type="input"/>
+        <pin num="11" name="D0" type="input"/>
+        <pin num="12" name="D1" type="input"/>
+        <pin num="13" name="D2" type="input"/>
+        <pin num="14" name="D3" type="input"/>
+        <pin num="15" name="CE_N" type="input"/>
+        <pin num="16" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Tapage" part="M_AHCT595_4">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">M_AHCT595_4</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="Q1" type="tri_state"/>
+        <pin num="2" name="Q2" type="tri_state"/>
+        <pin num="3" name="Q3" type="tri_state"/>
+        <pin num="4" name="Q4" type="tri_state"/>
+        <pin num="5" name="Q5" type="tri_state"/>
+        <pin num="6" name="Q6" type="tri_state"/>
+        <pin num="7" name="Q7" type="tri_state"/>
+        <pin num="8" name="GND" type="power_in"/>
+        <pin num="9" name="Q7S" type="output"/>
+        <pin num="10" name="MR_N" type="input"/>
+        <pin num="11" name="SHCP" type="input"/>
+        <pin num="12" name="STCP" type="input"/>
+        <pin num="13" name="OE_N" type="input"/>
+        <pin num="14" name="DS" type="input"/>
+        <pin num="15" name="Q0" type="tri_state"/>
+        <pin num="16" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Tapage" part="M_C">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">M_C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Tapage" part="M_R">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">M_R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Tapage" part="M_enc">
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">M_enc</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="A" name="A" type="passive"/>
+        <pin num="B" name="B" type="passive"/>
+        <pin num="C" name="COM" type="passive"/>
+        <pin num="S1" name="PUSH" type="passive"/>
+        <pin num="S2" name="SW" type="passive"/>
+        <pin num="SH" name="CASE" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Tapage" part="M_jack">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">M_jack</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="S" name="SLEEVE" type="passive"/>
+        <pin num="T" name="TIP" type="passive"/>
+        <pin num="TN" name="NORMAL" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Tapage" part="M_key">
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">M_key</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="SPARE" type="passive"/>
+        <pin num="3" name="SPARE" type="passive"/>
+        <pin num="4" name="B" type="passive"/>
+        <pin num="5" name="LED_+" type="passive"/>
+        <pin num="6" name="LED_-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Tapage" part="M_lcd">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">M_lcd</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="F12_GND" type="passive"/>
+        <pin num="2" name="F11_VCC" type="passive"/>
+        <pin num="3" name="F10_VCC" type="passive"/>
+        <pin num="4" name="F9_LEDA" type="passive"/>
+        <pin num="5" name="F8_LEDK" type="passive"/>
+        <pin num="6" name="F7_RST_N" type="passive"/>
+        <pin num="7" name="F6_CS_N" type="passive"/>
+        <pin num="8" name="F5_GND" type="passive"/>
+        <pin num="9" name="F4_SDA" type="passive"/>
+        <pin num="10" name="F3_SCL" type="passive"/>
+        <pin num="11" name="F2_A0" type="passive"/>
+        <pin num="12" name="F1_GND" type="passive"/>
+        <pin num="MP" name="SHIELD" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Tapage" part="M_led">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">M_led</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Tapage" part="M_plug0">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">M_plug0</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="power_out"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+        <pin num="5" name="5" type="passive"/>
+        <pin num="6" name="6" type="passive"/>
+        <pin num="7" name="7" type="passive"/>
+        <pin num="8" name="8" type="power_out"/>
+        <pin num="9" name="9" type="passive"/>
+        <pin num="10" name="10" type="passive"/>
+        <pin num="11" name="11" type="passive"/>
+        <pin num="12" name="12" type="passive"/>
+        <pin num="13" name="13" type="passive"/>
+        <pin num="14" name="14" type="passive"/>
+        <pin num="15" name="15" type="passive"/>
+        <pin num="16" name="16" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Tapage" part="M_plug1">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">M_plug1</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="power_out"/>
+        <pin num="5" name="5" type="passive"/>
+        <pin num="6" name="6" type="passive"/>
+        <pin num="7" name="7" type="passive"/>
+        <pin num="8" name="8" type="passive"/>
+        <pin num="9" name="9" type="passive"/>
+        <pin num="10" name="10" type="passive"/>
+        <pin num="11" name="11" type="passive"/>
+        <pin num="12" name="12" type="passive"/>
+        <pin num="13" name="13" type="passive"/>
+        <pin num="14" name="14" type="passive"/>
+        <pin num="15" name="15" type="passive"/>
+        <pin num="16" name="16" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Tapage">
+      <uri>${KIPRJMOD}/../Tapage.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="+3V3" class="Default">
+      <node ref="C102" pin="1" pintype="passive"/>
+      <node ref="C103" pin="1" pintype="passive"/>
+      <node ref="C104" pin="1" pintype="passive"/>
+      <node ref="C108" pin="1" pintype="passive"/>
+      <node ref="J101" pin="8" pinfunction="8_8" pintype="power_out"/>
+      <node ref="J103" pin="2" pinfunction="F11_VCC_2" pintype="passive"/>
+      <node ref="J103" pin="3" pinfunction="F10_VCC_3" pintype="passive"/>
+      <node ref="R102" pin="2" pintype="passive"/>
+      <node ref="R108" pin="2" pintype="passive"/>
+      <node ref="R109" pin="2" pintype="passive"/>
+      <node ref="R110" pin="2" pintype="passive"/>
+      <node ref="R120" pin="1" pintype="passive"/>
+      <node ref="R121" pin="1" pintype="passive"/>
+      <node ref="R122" pin="1" pintype="passive"/>
+      <node ref="R123" pin="1" pintype="passive"/>
+      <node ref="R124" pin="1" pintype="passive"/>
+      <node ref="R125" pin="1" pintype="passive"/>
+      <node ref="R126" pin="1" pintype="passive"/>
+      <node ref="R127" pin="1" pintype="passive"/>
+      <node ref="U101" pin="16" pinfunction="VCC_16" pintype="power_in"/>
+    </net>
+    <net code="2" name="+5V" class="Default">
+      <node ref="C101" pin="1" pintype="passive"/>
+      <node ref="C109" pin="1" pintype="passive"/>
+      <node ref="C110" pin="1" pintype="passive"/>
+      <node ref="C111" pin="1" pintype="passive"/>
+      <node ref="J102" pin="4" pinfunction="4_4" pintype="power_out"/>
+      <node ref="R101" pin="1" pintype="passive"/>
+      <node ref="U102" pin="10" pinfunction="MR_N_10" pintype="input"/>
+      <node ref="U102" pin="16" pinfunction="VCC_16" pintype="power_in"/>
+      <node ref="U103" pin="10" pinfunction="MR_N_10" pintype="input"/>
+      <node ref="U103" pin="16" pinfunction="VCC_16" pintype="power_in"/>
+      <node ref="U104" pin="10" pinfunction="MR_N_10" pintype="input"/>
+      <node ref="U104" pin="16" pinfunction="VCC_16" pintype="power_in"/>
+    </net>
+    <net code="3" name="BLANK_N" class="Default">
+      <node ref="J102" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="U102" pin="13" pinfunction="OE_N_13" pintype="input"/>
+      <node ref="U103" pin="13" pinfunction="OE_N_13" pintype="input"/>
+      <node ref="U104" pin="13" pinfunction="OE_N_13" pintype="input"/>
+    </net>
+    <net code="4" name="EA" class="Default">
+      <node ref="R105" pin="1" pintype="passive"/>
+      <node ref="R108" pin="1" pintype="passive"/>
+      <node ref="SW109" pin="A" pinfunction="A_A" pintype="passive"/>
+    </net>
+    <net code="5" name="EB" class="Default">
+      <node ref="R106" pin="1" pintype="passive"/>
+      <node ref="R109" pin="1" pintype="passive"/>
+      <node ref="SW109" pin="B" pinfunction="B_B" pintype="passive"/>
+    </net>
+    <net code="6" name="ENC_A" class="Default">
+      <node ref="C105" pin="1" pintype="passive"/>
+      <node ref="J101" pin="9" pinfunction="9_9" pintype="passive"/>
+      <node ref="R105" pin="2" pintype="passive"/>
+    </net>
+    <net code="7" name="ENC_B" class="Default">
+      <node ref="C106" pin="1" pintype="passive"/>
+      <node ref="J101" pin="10" pinfunction="10_10" pintype="passive"/>
+      <node ref="R106" pin="2" pintype="passive"/>
+    </net>
+    <net code="8" name="ENC_SW" class="Default">
+      <node ref="C107" pin="1" pintype="passive"/>
+      <node ref="J101" pin="11" pinfunction="11_11" pintype="passive"/>
+      <node ref="R107" pin="2" pintype="passive"/>
+    </net>
+    <net code="9" name="ES" class="Default">
+      <node ref="R107" pin="1" pintype="passive"/>
+      <node ref="R110" pin="1" pintype="passive"/>
+      <node ref="SW109" pin="S1" pinfunction="PUSH_S1" pintype="passive"/>
+    </net>
+    <net code="10" name="GND" class="Default">
+      <node ref="C101" pin="2" pintype="passive"/>
+      <node ref="C102" pin="2" pintype="passive"/>
+      <node ref="C103" pin="2" pintype="passive"/>
+      <node ref="C104" pin="2" pintype="passive"/>
+      <node ref="C105" pin="2" pintype="passive"/>
+      <node ref="C106" pin="2" pintype="passive"/>
+      <node ref="C107" pin="2" pintype="passive"/>
+      <node ref="C108" pin="2" pintype="passive"/>
+      <node ref="C109" pin="2" pintype="passive"/>
+      <node ref="C110" pin="2" pintype="passive"/>
+      <node ref="C111" pin="2" pintype="passive"/>
+      <node ref="D101" pin="1" pintype="passive"/>
+      <node ref="D102" pin="1" pintype="passive"/>
+      <node ref="D103" pin="1" pintype="passive"/>
+      <node ref="D104" pin="1" pintype="passive"/>
+      <node ref="D105" pin="1" pintype="passive"/>
+      <node ref="D106" pin="1" pintype="passive"/>
+      <node ref="D107" pin="1" pintype="passive"/>
+      <node ref="D108" pin="1" pintype="passive"/>
+      <node ref="D109" pin="1" pintype="passive"/>
+      <node ref="D110" pin="1" pintype="passive"/>
+      <node ref="J101" pin="1" pinfunction="1_1" pintype="power_out"/>
+      <node ref="J101" pin="12" pinfunction="12_12" pintype="passive"/>
+      <node ref="J101" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="J102" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J102" pin="16" pinfunction="16_16" pintype="passive"/>
+      <node ref="J102" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="J103" pin="1" pinfunction="F12_GND_1" pintype="passive"/>
+      <node ref="J103" pin="12" pinfunction="F1_GND_12" pintype="passive"/>
+      <node ref="J103" pin="5" pinfunction="F8_LEDK_5" pintype="passive"/>
+      <node ref="J103" pin="8" pinfunction="F5_GND_8" pintype="passive"/>
+      <node ref="J103" pin="MP" pinfunction="SHIELD_MP" pintype="passive"/>
+      <node ref="J110" pin="S" pinfunction="SLEEVE_S" pintype="passive"/>
+      <node ref="J111" pin="S" pinfunction="SLEEVE_S" pintype="passive"/>
+      <node ref="J112" pin="S" pinfunction="SLEEVE_S" pintype="passive"/>
+      <node ref="J113" pin="S" pinfunction="SLEEVE_S" pintype="passive"/>
+      <node ref="J114" pin="S" pinfunction="SLEEVE_S" pintype="passive"/>
+      <node ref="J115" pin="S" pinfunction="SLEEVE_S" pintype="passive"/>
+      <node ref="J116" pin="S" pinfunction="SLEEVE_S" pintype="passive"/>
+      <node ref="J117" pin="S" pinfunction="SLEEVE_S" pintype="passive"/>
+      <node ref="J118" pin="S" pinfunction="SLEEVE_S" pintype="passive"/>
+      <node ref="J119" pin="S" pinfunction="SLEEVE_S" pintype="passive"/>
+      <node ref="R103" pin="2" pintype="passive"/>
+      <node ref="R104" pin="2" pintype="passive"/>
+      <node ref="R111" pin="2" pintype="passive"/>
+      <node ref="R112" pin="2" pintype="passive"/>
+      <node ref="R113" pin="2" pintype="passive"/>
+      <node ref="R114" pin="2" pintype="passive"/>
+      <node ref="R115" pin="2" pintype="passive"/>
+      <node ref="R116" pin="2" pintype="passive"/>
+      <node ref="SW101" pin="4" pinfunction="B_4" pintype="passive"/>
+      <node ref="SW101" pin="6" pinfunction="LED_-_6" pintype="passive"/>
+      <node ref="SW102" pin="4" pinfunction="B_4" pintype="passive"/>
+      <node ref="SW102" pin="6" pinfunction="LED_-_6" pintype="passive"/>
+      <node ref="SW103" pin="4" pinfunction="B_4" pintype="passive"/>
+      <node ref="SW103" pin="6" pinfunction="LED_-_6" pintype="passive"/>
+      <node ref="SW104" pin="4" pinfunction="B_4" pintype="passive"/>
+      <node ref="SW104" pin="6" pinfunction="LED_-_6" pintype="passive"/>
+      <node ref="SW105" pin="4" pinfunction="B_4" pintype="passive"/>
+      <node ref="SW105" pin="6" pinfunction="LED_-_6" pintype="passive"/>
+      <node ref="SW106" pin="4" pinfunction="B_4" pintype="passive"/>
+      <node ref="SW106" pin="6" pinfunction="LED_-_6" pintype="passive"/>
+      <node ref="SW107" pin="4" pinfunction="B_4" pintype="passive"/>
+      <node ref="SW107" pin="6" pinfunction="LED_-_6" pintype="passive"/>
+      <node ref="SW108" pin="4" pinfunction="B_4" pintype="passive"/>
+      <node ref="SW108" pin="6" pinfunction="LED_-_6" pintype="passive"/>
+      <node ref="SW109" pin="C" pinfunction="COM_C" pintype="passive"/>
+      <node ref="SW109" pin="S2" pinfunction="SW_S2" pintype="passive"/>
+      <node ref="SW109" pin="SH" pinfunction="CASE_SH" pintype="passive"/>
+      <node ref="U101" pin="10" pinfunction="DS_10" pintype="input"/>
+      <node ref="U101" pin="15" pinfunction="CE_N_15" pintype="input"/>
+      <node ref="U101" pin="8" pinfunction="GND_8" pintype="power_in"/>
+      <node ref="U102" pin="8" pinfunction="GND_8" pintype="power_in"/>
+      <node ref="U103" pin="8" pinfunction="GND_8" pintype="power_in"/>
+      <node ref="U104" pin="8" pinfunction="GND_8" pintype="power_in"/>
+    </net>
+    <net code="11" name="KEY_LD_N" class="Default">
+      <node ref="J101" pin="16" pinfunction="16_16" pintype="passive"/>
+      <node ref="R114" pin="1" pintype="passive"/>
+      <node ref="U101" pin="1" pinfunction="PL_N_1" pintype="input"/>
+    </net>
+    <net code="12" name="KEY_RX" class="Default">
+      <node ref="J101" pin="15" pinfunction="15_15" pintype="passive"/>
+      <node ref="R140" pin="2" pintype="passive"/>
+    </net>
+    <net code="13" name="K_BAR" class="Default">
+      <node ref="R121" pin="2" pintype="passive"/>
+      <node ref="SW102" pin="1" pinfunction="A_1" pintype="passive"/>
+      <node ref="U101" pin="12" pinfunction="D1_12" pintype="input"/>
+    </net>
+    <net code="14" name="K_BEAT" class="Default">
+      <node ref="R120" pin="2" pintype="passive"/>
+      <node ref="SW101" pin="1" pinfunction="A_1" pintype="passive"/>
+      <node ref="U101" pin="11" pinfunction="D0_11" pintype="input"/>
+    </net>
+    <net code="15" name="K_MINUS" class="Default">
+      <node ref="R126" pin="2" pintype="passive"/>
+      <node ref="SW107" pin="1" pinfunction="A_1" pintype="passive"/>
+      <node ref="U101" pin="5" pinfunction="D6_5" pintype="input"/>
+    </net>
+    <net code="16" name="K_OUT" class="Default">
+      <node ref="R125" pin="2" pintype="passive"/>
+      <node ref="SW106" pin="1" pinfunction="A_1" pintype="passive"/>
+      <node ref="U101" pin="4" pinfunction="D5_4" pintype="input"/>
+    </net>
+    <net code="17" name="K_PLAY" class="Default">
+      <node ref="R124" pin="2" pintype="passive"/>
+      <node ref="SW105" pin="1" pinfunction="A_1" pintype="passive"/>
+      <node ref="U101" pin="3" pinfunction="D4_3" pintype="input"/>
+    </net>
+    <net code="18" name="K_PLUS" class="Default">
+      <node ref="R127" pin="2" pintype="passive"/>
+      <node ref="SW108" pin="1" pinfunction="A_1" pintype="passive"/>
+      <node ref="U101" pin="6" pinfunction="D7_6" pintype="input"/>
+    </net>
+    <net code="19" name="K_PTN" class="Default">
+      <node ref="R122" pin="2" pintype="passive"/>
+      <node ref="SW103" pin="1" pinfunction="A_1" pintype="passive"/>
+      <node ref="U101" pin="13" pinfunction="D2_13" pintype="input"/>
+    </net>
+    <net code="20" name="K_RAMP" class="Default">
+      <node ref="R123" pin="2" pintype="passive"/>
+      <node ref="SW104" pin="1" pinfunction="A_1" pintype="passive"/>
+      <node ref="U101" pin="14" pinfunction="D3_14" pintype="input"/>
+    </net>
+    <net code="21" name="LCD_CS_N" class="Default">
+      <node ref="J101" pin="6" pinfunction="6_6" pintype="passive"/>
+      <node ref="J103" pin="7" pinfunction="F6_CS_N_7" pintype="passive"/>
+      <node ref="R102" pin="1" pintype="passive"/>
+    </net>
+    <net code="22" name="LCD_DC" class="Default">
+      <node ref="J101" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="J103" pin="11" pinfunction="F2_A0_11" pintype="passive"/>
+      <node ref="R104" pin="1" pintype="passive"/>
+    </net>
+    <net code="23" name="LCD_RST_N" class="Default">
+      <node ref="J101" pin="7" pinfunction="7_7" pintype="passive"/>
+      <node ref="J103" pin="6" pinfunction="F7_RST_N_6" pintype="passive"/>
+      <node ref="R103" pin="1" pintype="passive"/>
+    </net>
+    <net code="24" name="LCD_SCK" class="Default">
+      <node ref="J101" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J103" pin="10" pinfunction="F3_SCL_10" pintype="passive"/>
+      <node ref="R115" pin="1" pintype="passive"/>
+    </net>
+    <net code="25" name="LCD_TX" class="Default">
+      <node ref="J101" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="J103" pin="9" pinfunction="F4_SDA_9" pintype="passive"/>
+      <node ref="R116" pin="1" pintype="passive"/>
+    </net>
+    <net code="26" name="LED_LAT" class="Default">
+      <node ref="J102" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R111" pin="1" pintype="passive"/>
+      <node ref="U102" pin="12" pinfunction="STCP_12" pintype="input"/>
+      <node ref="U103" pin="12" pinfunction="STCP_12" pintype="input"/>
+      <node ref="U104" pin="12" pinfunction="STCP_12" pintype="input"/>
+    </net>
+    <net code="27" name="LK0" class="Default">
+      <node ref="R130" pin="1" pintype="passive"/>
+      <node ref="U102" pin="15" pinfunction="Q0_15" pintype="tri_state"/>
+    </net>
+    <net code="28" name="LK1" class="Default">
+      <node ref="R131" pin="1" pintype="passive"/>
+      <node ref="U102" pin="1" pinfunction="Q1_1" pintype="tri_state"/>
+    </net>
+    <net code="29" name="LK2" class="Default">
+      <node ref="R132" pin="1" pintype="passive"/>
+      <node ref="U102" pin="2" pinfunction="Q2_2" pintype="tri_state"/>
+    </net>
+    <net code="30" name="LK3" class="Default">
+      <node ref="R133" pin="1" pintype="passive"/>
+      <node ref="U102" pin="3" pinfunction="Q3_3" pintype="tri_state"/>
+    </net>
+    <net code="31" name="LK4" class="Default">
+      <node ref="R134" pin="1" pintype="passive"/>
+      <node ref="U102" pin="4" pinfunction="Q4_4" pintype="tri_state"/>
+    </net>
+    <net code="32" name="LK5" class="Default">
+      <node ref="R135" pin="1" pintype="passive"/>
+      <node ref="U102" pin="5" pinfunction="Q5_5" pintype="tri_state"/>
+    </net>
+    <net code="33" name="LK6" class="Default">
+      <node ref="R136" pin="1" pintype="passive"/>
+      <node ref="U102" pin="6" pinfunction="Q6_6" pintype="tri_state"/>
+    </net>
+    <net code="34" name="LK7" class="Default">
+      <node ref="R137" pin="1" pintype="passive"/>
+      <node ref="U102" pin="7" pinfunction="Q7_7" pintype="tri_state"/>
+    </net>
+    <net code="35" name="LQ1" class="Default">
+      <node ref="U102" pin="9" pinfunction="Q7S_9" pintype="output"/>
+      <node ref="U103" pin="14" pinfunction="DS_14" pintype="input"/>
+    </net>
+    <net code="36" name="LQ2" class="Default">
+      <node ref="U103" pin="9" pinfunction="Q7S_9" pintype="output"/>
+      <node ref="U104" pin="14" pinfunction="DS_14" pintype="input"/>
+    </net>
+    <net code="37" name="L_A" class="Default">
+      <node ref="R150" pin="1" pintype="passive"/>
+      <node ref="U103" pin="15" pinfunction="Q0_15" pintype="tri_state"/>
+    </net>
+    <net code="38" name="L_B" class="Default">
+      <node ref="R151" pin="1" pintype="passive"/>
+      <node ref="U103" pin="1" pinfunction="Q1_1" pintype="tri_state"/>
+    </net>
+    <net code="39" name="L_BAR" class="Default">
+      <node ref="R158" pin="1" pintype="passive"/>
+      <node ref="U104" pin="15" pinfunction="Q0_15" pintype="tri_state"/>
+    </net>
+    <net code="40" name="L_C" class="Default">
+      <node ref="R152" pin="1" pintype="passive"/>
+      <node ref="U103" pin="2" pinfunction="Q2_2" pintype="tri_state"/>
+    </net>
+    <net code="41" name="L_D" class="Default">
+      <node ref="R155" pin="1" pintype="passive"/>
+      <node ref="U103" pin="3" pinfunction="Q3_3" pintype="tri_state"/>
+    </net>
+    <net code="42" name="L_E" class="Default">
+      <node ref="R156" pin="1" pintype="passive"/>
+      <node ref="U103" pin="4" pinfunction="Q4_4" pintype="tri_state"/>
+    </net>
+    <net code="43" name="L_F" class="Default">
+      <node ref="R157" pin="1" pintype="passive"/>
+      <node ref="U103" pin="5" pinfunction="Q5_5" pintype="tri_state"/>
+    </net>
+    <net code="44" name="L_PTN" class="Default">
+      <node ref="R159" pin="1" pintype="passive"/>
+      <node ref="U104" pin="1" pinfunction="Q1_1" pintype="tri_state"/>
+    </net>
+    <net code="45" name="L_RESET" class="Default">
+      <node ref="R154" pin="1" pintype="passive"/>
+      <node ref="U103" pin="7" pinfunction="Q7_7" pintype="tri_state"/>
+    </net>
+    <net code="46" name="L_RUN" class="Default">
+      <node ref="R153" pin="1" pintype="passive"/>
+      <node ref="U103" pin="6" pinfunction="Q6_6" pintype="tri_state"/>
+    </net>
+    <net code="47" name="Net-(D101-Pad2)" class="Default">
+      <node ref="D101" pin="2" pintype="passive"/>
+      <node ref="R150" pin="2" pintype="passive"/>
+    </net>
+    <net code="48" name="Net-(D102-Pad2)" class="Default">
+      <node ref="D102" pin="2" pintype="passive"/>
+      <node ref="R151" pin="2" pintype="passive"/>
+    </net>
+    <net code="49" name="Net-(D103-Pad2)" class="Default">
+      <node ref="D103" pin="2" pintype="passive"/>
+      <node ref="R152" pin="2" pintype="passive"/>
+    </net>
+    <net code="50" name="Net-(D104-Pad2)" class="Default">
+      <node ref="D104" pin="2" pintype="passive"/>
+      <node ref="R153" pin="2" pintype="passive"/>
+    </net>
+    <net code="51" name="Net-(D105-Pad2)" class="Default">
+      <node ref="D105" pin="2" pintype="passive"/>
+      <node ref="R154" pin="2" pintype="passive"/>
+    </net>
+    <net code="52" name="Net-(D106-Pad2)" class="Default">
+      <node ref="D106" pin="2" pintype="passive"/>
+      <node ref="R155" pin="2" pintype="passive"/>
+    </net>
+    <net code="53" name="Net-(D107-Pad2)" class="Default">
+      <node ref="D107" pin="2" pintype="passive"/>
+      <node ref="R156" pin="2" pintype="passive"/>
+    </net>
+    <net code="54" name="Net-(D108-Pad2)" class="Default">
+      <node ref="D108" pin="2" pintype="passive"/>
+      <node ref="R157" pin="2" pintype="passive"/>
+    </net>
+    <net code="55" name="Net-(D109-Pad2)" class="Default">
+      <node ref="D109" pin="2" pintype="passive"/>
+      <node ref="R158" pin="2" pintype="passive"/>
+    </net>
+    <net code="56" name="Net-(D110-Pad2)" class="Default">
+      <node ref="D110" pin="2" pintype="passive"/>
+      <node ref="R159" pin="2" pintype="passive"/>
+    </net>
+    <net code="57" name="Net-(J103-F9_LEDA)" class="Default">
+      <node ref="J103" pin="4" pinfunction="F9_LEDA_4" pintype="passive"/>
+      <node ref="R101" pin="2" pintype="passive"/>
+    </net>
+    <net code="58" name="Net-(SW101-LED_+)" class="Default">
+      <node ref="R130" pin="2" pintype="passive"/>
+      <node ref="SW101" pin="5" pinfunction="LED_+_5" pintype="passive"/>
+    </net>
+    <net code="59" name="Net-(SW102-LED_+)" class="Default">
+      <node ref="R131" pin="2" pintype="passive"/>
+      <node ref="SW102" pin="5" pinfunction="LED_+_5" pintype="passive"/>
+    </net>
+    <net code="60" name="Net-(SW103-LED_+)" class="Default">
+      <node ref="R132" pin="2" pintype="passive"/>
+      <node ref="SW103" pin="5" pinfunction="LED_+_5" pintype="passive"/>
+    </net>
+    <net code="61" name="Net-(SW104-LED_+)" class="Default">
+      <node ref="R133" pin="2" pintype="passive"/>
+      <node ref="SW104" pin="5" pinfunction="LED_+_5" pintype="passive"/>
+    </net>
+    <net code="62" name="Net-(SW105-LED_+)" class="Default">
+      <node ref="R134" pin="2" pintype="passive"/>
+      <node ref="SW105" pin="5" pinfunction="LED_+_5" pintype="passive"/>
+    </net>
+    <net code="63" name="Net-(SW106-LED_+)" class="Default">
+      <node ref="R135" pin="2" pintype="passive"/>
+      <node ref="SW106" pin="5" pinfunction="LED_+_5" pintype="passive"/>
+    </net>
+    <net code="64" name="Net-(SW107-LED_+)" class="Default">
+      <node ref="R136" pin="2" pintype="passive"/>
+      <node ref="SW107" pin="5" pinfunction="LED_+_5" pintype="passive"/>
+    </net>
+    <net code="65" name="Net-(SW108-LED_+)" class="Default">
+      <node ref="R137" pin="2" pintype="passive"/>
+      <node ref="SW108" pin="5" pinfunction="LED_+_5" pintype="passive"/>
+    </net>
+    <net code="66" name="Net-(U101-Q7)" class="Default">
+      <node ref="R140" pin="1" pintype="passive"/>
+      <node ref="U101" pin="9" pinfunction="Q7_9" pintype="output"/>
+    </net>
+    <net code="67" name="TIP_A" class="Default">
+      <node ref="J102" pin="6" pinfunction="6_6" pintype="passive"/>
+      <node ref="J110" pin="T" pinfunction="TIP_T" pintype="passive"/>
+    </net>
+    <net code="68" name="TIP_B" class="Default">
+      <node ref="J102" pin="7" pinfunction="7_7" pintype="passive"/>
+      <node ref="J111" pin="T" pinfunction="TIP_T" pintype="passive"/>
+    </net>
+    <net code="69" name="TIP_BAR" class="Default">
+      <node ref="J102" pin="14" pinfunction="14_14" pintype="passive"/>
+      <node ref="J118" pin="T" pinfunction="TIP_T" pintype="passive"/>
+    </net>
+    <net code="70" name="TIP_C" class="Default">
+      <node ref="J102" pin="8" pinfunction="8_8" pintype="passive"/>
+      <node ref="J112" pin="T" pinfunction="TIP_T" pintype="passive"/>
+    </net>
+    <net code="71" name="TIP_D" class="Default">
+      <node ref="J102" pin="9" pinfunction="9_9" pintype="passive"/>
+      <node ref="J115" pin="T" pinfunction="TIP_T" pintype="passive"/>
+    </net>
+    <net code="72" name="TIP_E" class="Default">
+      <node ref="J102" pin="10" pinfunction="10_10" pintype="passive"/>
+      <node ref="J116" pin="T" pinfunction="TIP_T" pintype="passive"/>
+    </net>
+    <net code="73" name="TIP_F" class="Default">
+      <node ref="J102" pin="11" pinfunction="11_11" pintype="passive"/>
+      <node ref="J117" pin="T" pinfunction="TIP_T" pintype="passive"/>
+    </net>
+    <net code="74" name="TIP_PTN" class="Default">
+      <node ref="J102" pin="15" pinfunction="15_15" pintype="passive"/>
+      <node ref="J119" pin="T" pinfunction="TIP_T" pintype="passive"/>
+    </net>
+    <net code="75" name="TIP_RESET" class="Default">
+      <node ref="J102" pin="13" pinfunction="13_13" pintype="passive"/>
+      <node ref="J114" pin="T" pinfunction="TIP_T" pintype="passive"/>
+    </net>
+    <net code="76" name="TIP_RUN" class="Default">
+      <node ref="J102" pin="12" pinfunction="12_12" pintype="passive"/>
+      <node ref="J113" pin="T" pinfunction="TIP_T" pintype="passive"/>
+    </net>
+    <net code="77" name="UI_SCK" class="Default">
+      <node ref="J101" pin="13" pinfunction="13_13" pintype="passive"/>
+      <node ref="R112" pin="1" pintype="passive"/>
+      <node ref="U101" pin="2" pinfunction="CP_2" pintype="input"/>
+      <node ref="U102" pin="11" pinfunction="SHCP_11" pintype="input"/>
+      <node ref="U103" pin="11" pinfunction="SHCP_11" pintype="input"/>
+      <node ref="U104" pin="11" pinfunction="SHCP_11" pintype="input"/>
+    </net>
+    <net code="78" name="UI_TX" class="Default">
+      <node ref="J101" pin="14" pinfunction="14_14" pintype="passive"/>
+      <node ref="R113" pin="1" pintype="passive"/>
+      <node ref="U102" pin="14" pinfunction="DS_14" pintype="input"/>
+    </net>
+    <net code="79" name="unconnected-(J110-NORMAL-PadTN)" class="Default">
+      <node ref="J110" pin="TN" pinfunction="NORMAL_TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="80" name="unconnected-(J111-NORMAL-PadTN)" class="Default">
+      <node ref="J111" pin="TN" pinfunction="NORMAL_TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="81" name="unconnected-(J112-NORMAL-PadTN)" class="Default">
+      <node ref="J112" pin="TN" pinfunction="NORMAL_TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="82" name="unconnected-(J113-NORMAL-PadTN)" class="Default">
+      <node ref="J113" pin="TN" pinfunction="NORMAL_TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="83" name="unconnected-(J114-NORMAL-PadTN)" class="Default">
+      <node ref="J114" pin="TN" pinfunction="NORMAL_TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="84" name="unconnected-(J115-NORMAL-PadTN)" class="Default">
+      <node ref="J115" pin="TN" pinfunction="NORMAL_TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="85" name="unconnected-(J116-NORMAL-PadTN)" class="Default">
+      <node ref="J116" pin="TN" pinfunction="NORMAL_TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="86" name="unconnected-(J117-NORMAL-PadTN)" class="Default">
+      <node ref="J117" pin="TN" pinfunction="NORMAL_TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="87" name="unconnected-(J118-NORMAL-PadTN)" class="Default">
+      <node ref="J118" pin="TN" pinfunction="NORMAL_TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="88" name="unconnected-(J119-NORMAL-PadTN)" class="Default">
+      <node ref="J119" pin="TN" pinfunction="NORMAL_TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="89" name="unconnected-(SW101-SPARE-Pad2)" class="Default">
+      <node ref="SW101" pin="2" pinfunction="SPARE_2" pintype="passive+no_connect"/>
+    </net>
+    <net code="90" name="unconnected-(SW101-SPARE-Pad3)" class="Default">
+      <node ref="SW101" pin="3" pinfunction="SPARE_3" pintype="passive+no_connect"/>
+    </net>
+    <net code="91" name="unconnected-(SW102-SPARE-Pad2)" class="Default">
+      <node ref="SW102" pin="2" pinfunction="SPARE_2" pintype="passive+no_connect"/>
+    </net>
+    <net code="92" name="unconnected-(SW102-SPARE-Pad3)" class="Default">
+      <node ref="SW102" pin="3" pinfunction="SPARE_3" pintype="passive+no_connect"/>
+    </net>
+    <net code="93" name="unconnected-(SW103-SPARE-Pad2)" class="Default">
+      <node ref="SW103" pin="2" pinfunction="SPARE_2" pintype="passive+no_connect"/>
+    </net>
+    <net code="94" name="unconnected-(SW103-SPARE-Pad3)" class="Default">
+      <node ref="SW103" pin="3" pinfunction="SPARE_3" pintype="passive+no_connect"/>
+    </net>
+    <net code="95" name="unconnected-(SW104-SPARE-Pad2)" class="Default">
+      <node ref="SW104" pin="2" pinfunction="SPARE_2" pintype="passive+no_connect"/>
+    </net>
+    <net code="96" name="unconnected-(SW104-SPARE-Pad3)" class="Default">
+      <node ref="SW104" pin="3" pinfunction="SPARE_3" pintype="passive+no_connect"/>
+    </net>
+    <net code="97" name="unconnected-(SW105-SPARE-Pad2)" class="Default">
+      <node ref="SW105" pin="2" pinfunction="SPARE_2" pintype="passive+no_connect"/>
+    </net>
+    <net code="98" name="unconnected-(SW105-SPARE-Pad3)" class="Default">
+      <node ref="SW105" pin="3" pinfunction="SPARE_3" pintype="passive+no_connect"/>
+    </net>
+    <net code="99" name="unconnected-(SW106-SPARE-Pad2)" class="Default">
+      <node ref="SW106" pin="2" pinfunction="SPARE_2" pintype="passive+no_connect"/>
+    </net>
+    <net code="100" name="unconnected-(SW106-SPARE-Pad3)" class="Default">
+      <node ref="SW106" pin="3" pinfunction="SPARE_3" pintype="passive+no_connect"/>
+    </net>
+    <net code="101" name="unconnected-(SW107-SPARE-Pad2)" class="Default">
+      <node ref="SW107" pin="2" pinfunction="SPARE_2" pintype="passive+no_connect"/>
+    </net>
+    <net code="102" name="unconnected-(SW107-SPARE-Pad3)" class="Default">
+      <node ref="SW107" pin="3" pinfunction="SPARE_3" pintype="passive+no_connect"/>
+    </net>
+    <net code="103" name="unconnected-(SW108-SPARE-Pad2)" class="Default">
+      <node ref="SW108" pin="2" pinfunction="SPARE_2" pintype="passive+no_connect"/>
+    </net>
+    <net code="104" name="unconnected-(SW108-SPARE-Pad3)" class="Default">
+      <node ref="SW108" pin="3" pinfunction="SPARE_3" pintype="passive+no_connect"/>
+    </net>
+    <net code="105" name="unconnected-(U101-Q7_N-Pad7)" class="Default">
+      <node ref="U101" pin="7" pinfunction="Q7_N_7" pintype="output+no_connect"/>
+    </net>
+    <net code="106" name="unconnected-(U104-Q2-Pad2)" class="Default">
+      <node ref="U104" pin="2" pinfunction="Q2_2" pintype="tri_state+no_connect"/>
+    </net>
+    <net code="107" name="unconnected-(U104-Q3-Pad3)" class="Default">
+      <node ref="U104" pin="3" pinfunction="Q3_3" pintype="tri_state+no_connect"/>
+    </net>
+    <net code="108" name="unconnected-(U104-Q4-Pad4)" class="Default">
+      <node ref="U104" pin="4" pinfunction="Q4_4" pintype="tri_state+no_connect"/>
+    </net>
+    <net code="109" name="unconnected-(U104-Q5-Pad5)" class="Default">
+      <node ref="U104" pin="5" pinfunction="Q5_5" pintype="tri_state+no_connect"/>
+    </net>
+    <net code="110" name="unconnected-(U104-Q6-Pad6)" class="Default">
+      <node ref="U104" pin="6" pinfunction="Q6_6" pintype="tri_state+no_connect"/>
+    </net>
+    <net code="111" name="unconnected-(U104-Q7-Pad7)" class="Default">
+      <node ref="U104" pin="7" pinfunction="Q7_7" pintype="tri_state+no_connect"/>
+    </net>
+    <net code="112" name="unconnected-(U104-Q7S-Pad9)" class="Default">
+      <node ref="U104" pin="9" pinfunction="Q7S_9" pintype="output+no_connect"/>
+    </net>
+  </nets>
+</export>

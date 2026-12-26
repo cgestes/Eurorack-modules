@@ -1,0 +1,157 @@
+{
+  "Engine": {
+    "cap_ground_pad_to_via_mm": {
+      "C1": 1.025,
+      "C10": 0.825,
+      "C2": 0.72,
+      "C3": 1.025,
+      "C4": 0.72,
+      "C5": 0.825,
+      "C6": 0.9003,
+      "C7": 0.7503,
+      "C8": 0.7503,
+      "C9": 0.825
+    },
+    "comparison_tolerance_mm": 0,
+    "footprints": 90,
+    "gnd_vias": 300,
+    "gnd_vias_per_cm2": 5.51,
+    "min_slot_ratio": null,
+    "minimum_required_hole_to_pad_mm": 0.15,
+    "offenders": [],
+    "pad_polygon_error_mode": "ERROR_OUTSIDE",
+    "pad_polygon_max_error_mm": 0.001,
+    "plated_slots": 0,
+    "probe_net_xy_mm": {
+      "TP1": [
+        "VIN",
+        46.7,
+        23.0
+      ],
+      "TP2": [
+        "+5V",
+        46.7,
+        27.4
+      ],
+      "TP3": [
+        "+3V3",
+        46.7,
+        31.8
+      ],
+      "TP4": [
+        "GND",
+        46.7,
+        36.2
+      ],
+      "TP5": [
+        "VSYS",
+        46.7,
+        40.6
+      ],
+      "TP6": [
+        "BLANK_N",
+        46.7,
+        45.0
+      ],
+      "TP7": [
+        "GATE_LAT",
+        46.7,
+        49.4
+      ],
+      "TP8": [
+        "GATE_SCK",
+        46.7,
+        53.8
+      ]
+    },
+    "smd_pads": 189,
+    "supply_length_mm_by_width": {
+      "+3V3": {
+        "0.16": 5.84,
+        "0.5": 115.81
+      },
+      "+5V": {
+        "0.16": 3.77,
+        "0.5": 172.97
+      },
+      "RAW12": {
+        "0.5": 12.53
+      },
+      "VIN": {
+        "0.5": 64.91
+      },
+      "VSYS": {
+        "0.5": 45.0
+      }
+    },
+    "tightest_hole_to_smd_pad_mm": 0.2124,
+    "vias": 396,
+    "vias_in_smd_pads": 0
+  },
+  "Face": {
+    "cap_ground_pad_to_via_mm": {
+      "C101": 0.975,
+      "C102": 0.825,
+      "C103": 0.72,
+      "C104": 0.825,
+      "C105": 0.7003,
+      "C106": 0.7003,
+      "C107": 0.7003,
+      "C108": 0.6719,
+      "C109": 0.6719,
+      "C110": 0.6719,
+      "C111": 0.6719
+    },
+    "comparison_tolerance_mm": 0,
+    "footprints": 90,
+    "gnd_vias": 324,
+    "gnd_vias_per_cm2": 5.95,
+    "min_slot_ratio": 2.05,
+    "minimum_required_hole_to_pad_mm": 0.15,
+    "offenders": [],
+    "pad_polygon_error_mode": "ERROR_OUTSIDE",
+    "pad_polygon_max_error_mm": 0.001,
+    "plated_slots": 32,
+    "probe_net_xy_mm": {},
+    "smd_pads": 206,
+    "supply_length_mm_by_width": {
+      "+3V3": {
+        "0.16": 11.12,
+        "0.5": 192.22
+      },
+      "+5V": {
+        "0.16": 0.9,
+        "0.5": 67.71
+      }
+    },
+    "tightest_hole_to_smd_pad_mm": 0.2124,
+    "vias": 452,
+    "vias_in_smd_pads": 0
+  },
+  "Panel": {
+    "display_bounds_mm": [
+      7.25,
+      12.15,
+      43.25,
+      41.15
+    ],
+    "matched_drills": 33
+  },
+  "matched_stack_pins": 32,
+  "sha256": {
+    "Engine/Engine.kicad_dru": "5ddf54025d6073b4d6faa69d93472e754b38339c36fe82041e0d879b8d9623bf",
+    "Engine/Engine.kicad_pcb": "de6239451dc10f9fdf250c617072e89e6a9bc3cd285fcd55078e6648337ffc72",
+    "Engine/Engine.kicad_pro": "90243bb8583730b5d0e7f759f014ed1baa32ae2d43a11a183f47baf5c7271ca6",
+    "Engine/Engine.kicad_sch": "5232f0d29a22d2614dc19e3100772ce607cf4b74959823da042fa55729659be2",
+    "Engine/Expansion.kicad_sch": "6401091da447eebbebd12f7ca23ff16791c9e88ef798deab9acaf70af6a0e97f",
+    "Engine/Gates.kicad_sch": "2954a6df33862d6d63ad416d9c92a1e6e06174d5e552841a6d28b580c87676b7",
+    "Face/Face.kicad_dru": "5ddf54025d6073b4d6faa69d93472e754b38339c36fe82041e0d879b8d9623bf",
+    "Face/Face.kicad_pcb": "431f8c8cca8b205b40e1a672087ddad7e6b2c85f19a6807d7a3efeb44553dffb",
+    "Face/Face.kicad_pro": "474b516509ff370983499d8b532d23cbc51f195bb5351035f32dd99f9cd7fc45",
+    "Face/Face.kicad_sch": "00c733770841e36488313c42468e20c9f528668203fedccd70ad3bc09b55606a",
+    "Face/Keys.kicad_sch": "b023f49f478e6a2be5f578c60b82d8c9b93ea59b2029d8fd72a300b3752c5984",
+    "Face/Outputs.kicad_sch": "b455c1309b6fe351b74fc41f215ab98cb9efcd904795844760c7d28f0dc119c7",
+    "Panel/Panel.kicad_pcb": "a9c7063a79f2edae074079dac98c4d49f40690f2aff3419cb6fa152ac8304641",
+    "Panel/Panel.kicad_pro": "fa0ab2a893ffcf99bd2b75688ac8cb90af45ce228d75d463e652a039f8d36c94"
+  }
+}

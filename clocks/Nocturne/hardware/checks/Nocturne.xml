@@ -1,0 +1,4065 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>Nocturne/Nocturne.kicad_sch</source>
+    <date>2026-12-25T09:39:18</date>
+    <tool>Eeschema 10.0.5</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>01    Tapage interface and power</title>
+        <company>MODUL.ARCORE    /    NOCTURNE    /    Nocturne</company>
+        <rev>N1.0</rev>
+        <date/>
+        <source>Nocturne.kicad_sch</source>
+        <comment number="1" value="8 HP     /     SCHEMATIC PROTOTYPE     /     NOT FOR FABRICATION"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="2" name="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/">
+      <title_block>
+        <title>02    Gate and trigger inputs</title>
+        <company>MODUL.ARCORE    /    NOCTURNE    /    Nocturne</company>
+        <rev>N1.0</rev>
+        <date/>
+        <source>Inputs.kicad_sch</source>
+        <comment number="1" value="8 HP     /     SCHEMATIC PROTOTYPE     /     NOT FOR FABRICATION"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="3" name="/03    Tempo, length and ramp CV/" tstamps="/2de82d7a-6fbd-52a5-ad68-37fd4a32897a/">
+      <title_block>
+        <title>03    Tempo, length and ramp CV</title>
+        <company>MODUL.ARCORE    /    NOCTURNE    /    Nocturne</company>
+        <rev>N1.0</rev>
+        <date/>
+        <source>Control.kicad_sch</source>
+        <comment number="1" value="8 HP     /     SCHEMATIC PROTOTYPE     /     NOT FOR FABRICATION"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="4" name="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/">
+      <title_block>
+        <title>04    Six synchronous clocks</title>
+        <company>MODUL.ARCORE    /    NOCTURNE    /    Nocturne</company>
+        <rev>N1.0</rev>
+        <date/>
+        <source>Outputs.kicad_sch</source>
+        <comment number="1" value="8 HP     /     SCHEMATIC PROTOTYPE     /     NOT FOR FABRICATION"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C15849</datasheet>
+      <fields>
+        <field name="MPN">CL10A105KB8NNNC</field>
+        <field name="JLCPCB">C15849</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C15849</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_C" description=""/>
+      <property name="MPN" value="CL10A105KB8NNNC"/>
+      <property name="JLCPCB" value="C15849"/>
+      <property name="Sheetname" value="Nocturne"/>
+      <property name="Sheetfile" value="Nocturne.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4286e2c7-e8e7-51c1-8eed-741bafcbe247</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C15849</datasheet>
+      <fields>
+        <field name="MPN">CL10A105KB8NNNC</field>
+        <field name="JLCPCB">C15849</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C15849</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_C" description=""/>
+      <property name="MPN" value="CL10A105KB8NNNC"/>
+      <property name="JLCPCB" value="C15849"/>
+      <property name="Sheetname" value="Nocturne"/>
+      <property name="Sheetfile" value="Nocturne.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8c02f792-1558-5931-987a-5f9dd983a947</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C307331</datasheet>
+      <fields>
+        <field name="MPN">CL05B104KB54PNC</field>
+        <field name="JLCPCB">C307331</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C307331</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_C" description=""/>
+      <property name="MPN" value="CL05B104KB54PNC"/>
+      <property name="JLCPCB" value="C307331"/>
+      <property name="Sheetname" value="Nocturne"/>
+      <property name="Sheetfile" value="Nocturne.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>338b6dc7-e00b-52f0-8705-edcc35d9e94d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C307331</datasheet>
+      <fields>
+        <field name="MPN">CL05B104KB54PNC</field>
+        <field name="JLCPCB">C307331</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C307331</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_C" description=""/>
+      <property name="MPN" value="CL05B104KB54PNC"/>
+      <property name="JLCPCB" value="C307331"/>
+      <property name="Sheetname" value="Nocturne"/>
+      <property name="Sheetfile" value="Nocturne.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>34f0242e-55c3-5cdd-9a26-51f7420d57f6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C307331</datasheet>
+      <fields>
+        <field name="MPN">CL05B104KB54PNC</field>
+        <field name="JLCPCB">C307331</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C307331</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_C" description=""/>
+      <property name="MPN" value="CL05B104KB54PNC"/>
+      <property name="JLCPCB" value="C307331"/>
+      <property name="Sheetname" value="Nocturne"/>
+      <property name="Sheetfile" value="Nocturne.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c2b5960e-04b3-520a-bb94-9ebaba222a31</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C6">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C307331</datasheet>
+      <fields>
+        <field name="MPN">CL05B104KB54PNC</field>
+        <field name="JLCPCB">C307331</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C307331</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_C" description=""/>
+      <property name="MPN" value="CL05B104KB54PNC"/>
+      <property name="JLCPCB" value="C307331"/>
+      <property name="Sheetname" value="Nocturne"/>
+      <property name="Sheetfile" value="Nocturne.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>eba7fabd-916c-5f97-adcc-c789c9ba0d6f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D1">
+      <value>SS14</value>
+      <footprint>Diode_SMD:D_SMA</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C2480</datasheet>
+      <fields>
+        <field name="MPN">SS14</field>
+        <field name="JLCPCB">C2480</field>
+        <field name="Footprint">Diode_SMD:D_SMA</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C2480</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_D" description=""/>
+      <property name="MPN" value="SS14"/>
+      <property name="JLCPCB" value="C2480"/>
+      <property name="Sheetname" value="Nocturne"/>
+      <property name="Sheetfile" value="Nocturne.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>db65ee97-9716-5097-afda-52564660fcaf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D2">
+      <value>SS14</value>
+      <footprint>Diode_SMD:D_SMA</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C2480</datasheet>
+      <fields>
+        <field name="MPN">SS14</field>
+        <field name="JLCPCB">C2480</field>
+        <field name="Footprint">Diode_SMD:D_SMA</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C2480</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_D" description=""/>
+      <property name="MPN" value="SS14"/>
+      <property name="JLCPCB" value="C2480"/>
+      <property name="Sheetname" value="Nocturne"/>
+      <property name="Sheetfile" value="Nocturne.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dea05622-8823-5af8-bdf3-d6e3f29924aa</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>WR-BHD 26</value>
+      <footprint>Nocturne:Wurth_61202621621</footprint>
+      <datasheet>https://www.we-online.com/components/products/datasheet/61202621621.pdf</datasheet>
+      <fields>
+        <field name="MPN">61202621621</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Nocturne:Wurth_61202621621</field>
+        <field name="Datasheet">https://www.we-online.com/components/products/datasheet/61202621621.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_idc" description=""/>
+      <property name="MPN" value="61202621621"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="Nocturne"/>
+      <property name="Sheetfile" value="Nocturne.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>74877404-d916-5cd0-ba9b-19950c69ded7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="5"/>
+            <pin num="7"/>
+            <pin num="9"/>
+            <pin num="11"/>
+            <pin num="13"/>
+            <pin num="15"/>
+            <pin num="17"/>
+            <pin num="19"/>
+            <pin num="21"/>
+            <pin num="23"/>
+            <pin num="25"/>
+            <pin num="2"/>
+            <pin num="4"/>
+            <pin num="6"/>
+            <pin num="8"/>
+            <pin num="10"/>
+            <pin num="12"/>
+            <pin num="14"/>
+            <pin num="16"/>
+            <pin num="18"/>
+            <pin num="20"/>
+            <pin num="22"/>
+            <pin num="24"/>
+            <pin num="26"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="Nocturne"/>
+      <property name="Sheetfile" value="Nocturne.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d98a63a5-391b-542b-8e77-c18593998ec3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="Nocturne"/>
+      <property name="Sheetfile" value="Nocturne.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c54c827f-8e89-51b5-8a21-c2b7a96f8df1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP1">
+      <value>TP</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="JLCPCB"/>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_TP" description=""/>
+      <property name="MPN" value=""/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="Nocturne"/>
+      <property name="Sheetfile" value="Nocturne.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8f589386-973d-52a1-b66f-c6582275fbab</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP2">
+      <value>TP</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="JLCPCB"/>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_TP" description=""/>
+      <property name="MPN" value=""/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="Nocturne"/>
+      <property name="Sheetfile" value="Nocturne.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fc85d65b-1af2-58c6-aa99-5a55566ee2a3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP3">
+      <value>TP</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="JLCPCB"/>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_TP" description=""/>
+      <property name="MPN" value=""/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="Nocturne"/>
+      <property name="Sheetfile" value="Nocturne.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9862c626-f648-5a5e-b737-327fb518109f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP4">
+      <value>TP</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="JLCPCB"/>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_TP" description=""/>
+      <property name="MPN" value=""/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="Nocturne"/>
+      <property name="Sheetfile" value="Nocturne.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7df421d8-dc7d-5145-89e8-28ba4e0516aa</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP5">
+      <value>TP</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="JLCPCB"/>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_TP" description=""/>
+      <property name="MPN" value=""/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="Nocturne"/>
+      <property name="Sheetfile" value="Nocturne.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e647974b-3f18-52b1-b1d2-723ead568a93</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP6">
+      <value>TP</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="JLCPCB"/>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_TP" description=""/>
+      <property name="MPN" value=""/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="Nocturne"/>
+      <property name="Sheetfile" value="Nocturne.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ed132e84-2993-543a-bda9-ae2b1ad19ae5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D3">
+      <value>BAT54S</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C47546</datasheet>
+      <fields>
+        <field name="MPN">BAT54S,215</field>
+        <field name="JLCPCB">C47546</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C47546</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_clamp" description=""/>
+      <property name="MPN" value="BAT54S,215"/>
+      <property name="JLCPCB" value="C47546"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>ed5df2dd-95d6-5bde-8cad-375b5f23f400</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D4">
+      <value>BAT54S</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C47546</datasheet>
+      <fields>
+        <field name="MPN">BAT54S,215</field>
+        <field name="JLCPCB">C47546</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C47546</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_clamp" description=""/>
+      <property name="MPN" value="BAT54S,215"/>
+      <property name="JLCPCB" value="C47546"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>17f216c0-003c-58bc-8aa1-3e096ae1e385</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D5">
+      <value>BAT54S</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C47546</datasheet>
+      <fields>
+        <field name="MPN">BAT54S,215</field>
+        <field name="JLCPCB">C47546</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C47546</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_clamp" description=""/>
+      <property name="MPN" value="BAT54S,215"/>
+      <property name="JLCPCB" value="C47546"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>cd5456cc-081a-5de8-b56a-83f35e8b7d37</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D6">
+      <value>BAT54S</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C47546</datasheet>
+      <fields>
+        <field name="MPN">BAT54S,215</field>
+        <field name="JLCPCB">C47546</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C47546</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_clamp" description=""/>
+      <property name="MPN" value="BAT54S,215"/>
+      <property name="JLCPCB" value="C47546"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>706a168d-9701-5e5f-ab9a-61f770f0f187</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D7">
+      <value>BAT54S</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C47546</datasheet>
+      <fields>
+        <field name="MPN">BAT54S,215</field>
+        <field name="JLCPCB">C47546</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C47546</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_clamp" description=""/>
+      <property name="MPN" value="BAT54S,215"/>
+      <property name="JLCPCB" value="C47546"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>cf1900fb-8e21-59f7-b20a-9c8c5603915f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D8">
+      <value>BAT54S</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C47546</datasheet>
+      <fields>
+        <field name="MPN">BAT54S,215</field>
+        <field name="JLCPCB">C47546</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C47546</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_clamp" description=""/>
+      <property name="MPN" value="BAT54S,215"/>
+      <property name="JLCPCB" value="C47546"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>11295158-c8d1-5e1f-9b04-7c9f45b82109</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>PJ301M12</value>
+      <footprint>Nocturne:PJ301M12</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/thonkiconn/</datasheet>
+      <fields>
+        <field name="MPN">PJ301M-12</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Nocturne:PJ301M12</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/thonkiconn/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_jack" description=""/>
+      <property name="MPN" value="PJ301M-12"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>5ac37c94-904d-5734-901e-f67d0155a04c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="T"/>
+            <pin num="TN"/>
+            <pin num="S"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>PJ301M12</value>
+      <footprint>Nocturne:PJ301M12</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/thonkiconn/</datasheet>
+      <fields>
+        <field name="MPN">PJ301M-12</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Nocturne:PJ301M12</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/thonkiconn/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_jack" description=""/>
+      <property name="MPN" value="PJ301M-12"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>2418c4ca-aba6-527a-92f5-b7f825e70a0e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="T"/>
+            <pin num="TN"/>
+            <pin num="S"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J4">
+      <value>PJ301M12</value>
+      <footprint>Nocturne:PJ301M12</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/thonkiconn/</datasheet>
+      <fields>
+        <field name="MPN">PJ301M-12</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Nocturne:PJ301M12</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/thonkiconn/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_jack" description=""/>
+      <property name="MPN" value="PJ301M-12"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>b640569d-6d5a-5611-b58a-a74adfb94df1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="T"/>
+            <pin num="TN"/>
+            <pin num="S"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5">
+      <value>PJ301M12</value>
+      <footprint>Nocturne:PJ301M12</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/thonkiconn/</datasheet>
+      <fields>
+        <field name="MPN">PJ301M-12</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Nocturne:PJ301M12</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/thonkiconn/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_jack" description=""/>
+      <property name="MPN" value="PJ301M-12"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>89712f77-bbc9-59a0-a434-d018067160f2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="T"/>
+            <pin num="TN"/>
+            <pin num="S"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J6">
+      <value>PJ301M12</value>
+      <footprint>Nocturne:PJ301M12</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/thonkiconn/</datasheet>
+      <fields>
+        <field name="MPN">PJ301M-12</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Nocturne:PJ301M12</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/thonkiconn/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_jack" description=""/>
+      <property name="MPN" value="PJ301M-12"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>79136ddf-97f8-54ef-93fd-83ff4bd6298e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="T"/>
+            <pin num="TN"/>
+            <pin num="S"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J7">
+      <value>PJ301M12</value>
+      <footprint>Nocturne:PJ301M12</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/thonkiconn/</datasheet>
+      <fields>
+        <field name="MPN">PJ301M-12</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Nocturne:PJ301M12</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/thonkiconn/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_jack" description=""/>
+      <property name="MPN" value="PJ301M-12"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>57381ba3-cfda-5f1d-b54e-fb26fca9a563</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="T"/>
+            <pin num="TN"/>
+            <pin num="S"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q1">
+      <value>MMBT3904</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C20526</datasheet>
+      <fields>
+        <field name="MPN">MMBT3904(RANGE:100-300)</field>
+        <field name="JLCPCB">C20526</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C20526</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_Q" description=""/>
+      <property name="MPN" value="MMBT3904(RANGE:100-300)"/>
+      <property name="JLCPCB" value="C20526"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>e0c6c3ca-56c1-512f-984d-d0d24e966fec</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q2">
+      <value>MMBT3904</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C20526</datasheet>
+      <fields>
+        <field name="MPN">MMBT3904(RANGE:100-300)</field>
+        <field name="JLCPCB">C20526</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C20526</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_Q" description=""/>
+      <property name="MPN" value="MMBT3904(RANGE:100-300)"/>
+      <property name="JLCPCB" value="C20526"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>d00e1bbf-9611-59ff-ba74-93fa1e04bedd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q3">
+      <value>MMBT3904</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C20526</datasheet>
+      <fields>
+        <field name="MPN">MMBT3904(RANGE:100-300)</field>
+        <field name="JLCPCB">C20526</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C20526</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_Q" description=""/>
+      <property name="MPN" value="MMBT3904(RANGE:100-300)"/>
+      <property name="JLCPCB" value="C20526"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>19350680-1724-50c6-8d06-f8c4a0f32cf4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q4">
+      <value>MMBT3904</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C20526</datasheet>
+      <fields>
+        <field name="MPN">MMBT3904(RANGE:100-300)</field>
+        <field name="JLCPCB">C20526</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C20526</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_Q" description=""/>
+      <property name="MPN" value="MMBT3904(RANGE:100-300)"/>
+      <property name="JLCPCB" value="C20526"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>0a5b51a9-cbd9-530d-9972-ae8a59155592</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q5">
+      <value>MMBT3904</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C20526</datasheet>
+      <fields>
+        <field name="MPN">MMBT3904(RANGE:100-300)</field>
+        <field name="JLCPCB">C20526</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C20526</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_Q" description=""/>
+      <property name="MPN" value="MMBT3904(RANGE:100-300)"/>
+      <property name="JLCPCB" value="C20526"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>bd52377f-3c9e-57ea-8cad-4e5b467e8142</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q6">
+      <value>MMBT3904</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C20526</datasheet>
+      <fields>
+        <field name="MPN">MMBT3904(RANGE:100-300)</field>
+        <field name="JLCPCB">C20526</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C20526</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_Q" description=""/>
+      <property name="MPN" value="MMBT3904(RANGE:100-300)"/>
+      <property name="JLCPCB" value="C20526"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>1b22d98d-d69d-54d9-bf41-cdc4e6470c2d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R10">
+      <value>27k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25771</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2702TCE</field>
+        <field name="JLCPCB">C25771</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25771</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2702TCE"/>
+      <property name="JLCPCB" value="C25771"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>0535446d-4f5e-51f4-9afe-f7bb9426cb88</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R11">
+      <value>27k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25771</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2702TCE</field>
+        <field name="JLCPCB">C25771</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25771</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2702TCE"/>
+      <property name="JLCPCB" value="C25771"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>50ff4f49-8aab-564e-888d-592376d3f71e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R12">
+      <value>27k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25771</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2702TCE</field>
+        <field name="JLCPCB">C25771</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25771</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2702TCE"/>
+      <property name="JLCPCB" value="C25771"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>8449a7fa-d5d7-594a-85bc-9fe4293815e1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R13">
+      <value>27k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25771</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2702TCE</field>
+        <field name="JLCPCB">C25771</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25771</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2702TCE"/>
+      <property name="JLCPCB" value="C25771"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>a9bbbd6a-08d8-5d45-b83e-eb31b70f55be</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R14">
+      <value>27k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25771</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2702TCE</field>
+        <field name="JLCPCB">C25771</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25771</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2702TCE"/>
+      <property name="JLCPCB" value="C25771"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>f116e7ce-f98c-5fe5-8701-5fdc429aee85</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R15">
+      <value>27k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25771</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2702TCE</field>
+        <field name="JLCPCB">C25771</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25771</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2702TCE"/>
+      <property name="JLCPCB" value="C25771"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>cce36805-97e2-51f4-827e-94dcf468a93e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R16">
+      <value>27k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25771</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2702TCE</field>
+        <field name="JLCPCB">C25771</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25771</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2702TCE"/>
+      <property name="JLCPCB" value="C25771"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>c6a662a2-1f11-5800-add7-cd66c6a263f0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R17">
+      <value>27k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25771</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2702TCE</field>
+        <field name="JLCPCB">C25771</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25771</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2702TCE"/>
+      <property name="JLCPCB" value="C25771"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>8021607c-72c2-5585-ba99-7af1b39403dc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R18">
+      <value>27k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25771</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2702TCE</field>
+        <field name="JLCPCB">C25771</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25771</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2702TCE"/>
+      <property name="JLCPCB" value="C25771"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>3dd412f8-139f-502a-a056-846dbade7b34</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R19">
+      <value>27k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25771</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2702TCE</field>
+        <field name="JLCPCB">C25771</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25771</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2702TCE"/>
+      <property name="JLCPCB" value="C25771"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>891dcd83-697d-5043-8ed0-8f4622495ed9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R20">
+      <value>27k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25771</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2702TCE</field>
+        <field name="JLCPCB">C25771</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25771</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2702TCE"/>
+      <property name="JLCPCB" value="C25771"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>64399451-870f-5022-81a2-ba5685a9b3b1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R21">
+      <value>27k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25771</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2702TCE</field>
+        <field name="JLCPCB">C25771</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25771</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2702TCE"/>
+      <property name="JLCPCB" value="C25771"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>f7bf3609-5c2c-5831-b92a-05f2ef918c88</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R22">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25744</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1002TCE</field>
+        <field name="JLCPCB">C25744</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25744</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1002TCE"/>
+      <property name="JLCPCB" value="C25744"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>bbc6a7f0-a539-50d2-9956-81f0e80e8ca9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R23">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25744</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1002TCE</field>
+        <field name="JLCPCB">C25744</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25744</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1002TCE"/>
+      <property name="JLCPCB" value="C25744"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>fa95ed22-38c6-5348-8db0-bc69cccd8339</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R24">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25744</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1002TCE</field>
+        <field name="JLCPCB">C25744</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25744</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1002TCE"/>
+      <property name="JLCPCB" value="C25744"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>f75ad2de-6fd7-5410-9ac4-99d3028fc621</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R25">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25744</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1002TCE</field>
+        <field name="JLCPCB">C25744</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25744</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1002TCE"/>
+      <property name="JLCPCB" value="C25744"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>7d43e3da-f53a-587b-8220-a9504e2bb8be</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R26">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25744</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1002TCE</field>
+        <field name="JLCPCB">C25744</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25744</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1002TCE"/>
+      <property name="JLCPCB" value="C25744"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>3507a424-15ee-5c51-82cf-357e08084a3a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R27">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25744</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1002TCE</field>
+        <field name="JLCPCB">C25744</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25744</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1002TCE"/>
+      <property name="JLCPCB" value="C25744"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>75078fc8-0b07-59f0-b6d6-09b5c096622d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R28">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C11702</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1001TCE</field>
+        <field name="JLCPCB">C11702</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C11702</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1001TCE"/>
+      <property name="JLCPCB" value="C11702"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>0a068cd4-12a9-59ed-95c1-85093c7da60d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R29">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C11702</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1001TCE</field>
+        <field name="JLCPCB">C11702</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C11702</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1001TCE"/>
+      <property name="JLCPCB" value="C11702"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>9ae29b0c-85d2-558d-aa00-be251ac6de3c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R30">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C11702</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1001TCE</field>
+        <field name="JLCPCB">C11702</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C11702</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1001TCE"/>
+      <property name="JLCPCB" value="C11702"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>87688160-fa1a-5a2a-906d-b25668630df5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R31">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C11702</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1001TCE</field>
+        <field name="JLCPCB">C11702</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C11702</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1001TCE"/>
+      <property name="JLCPCB" value="C11702"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>1ed84c70-af72-5df3-b673-d425921a33f1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R32">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C11702</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1001TCE</field>
+        <field name="JLCPCB">C11702</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C11702</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1001TCE"/>
+      <property name="JLCPCB" value="C11702"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>d4aaf51a-0102-5141-840b-7ea38ba88f4d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R33">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C11702</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1001TCE</field>
+        <field name="JLCPCB">C11702</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C11702</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1001TCE"/>
+      <property name="JLCPCB" value="C11702"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>5fe25425-3f12-5505-8954-232984e540b8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>74AHC14PW</value>
+      <footprint>Package_SO:TSSOP-14_4.4x5mm_P0.65mm</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C138310</datasheet>
+      <fields>
+        <field name="MPN">74AHC14PW,118</field>
+        <field name="JLCPCB">C138310</field>
+        <field name="Footprint">Package_SO:TSSOP-14_4.4x5mm_P0.65mm</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C138310</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_hex" description=""/>
+      <property name="MPN" value="74AHC14PW,118"/>
+      <property name="JLCPCB" value="C138310"/>
+      <property name="Sheetname" value="02    Gate and trigger inputs"/>
+      <property name="Sheetfile" value="Inputs.kicad_sch"/>
+      <sheetpath names="/02    Gate and trigger inputs/" tstamps="/dca9b74d-576a-5f30-87e4-fdf791704457/"/>
+      <tstamps>a7e0e788-0573-532e-bef3-9fc259a5d150</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="5"/>
+            <pin num="9"/>
+            <pin num="11"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="2"/>
+            <pin num="4"/>
+            <pin num="6"/>
+            <pin num="8"/>
+            <pin num="10"/>
+            <pin num="12"/>
+            <pin num="7"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C7">
+      <value>10n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C15195</datasheet>
+      <fields>
+        <field name="MPN">CL05B103KB5NNNC</field>
+        <field name="JLCPCB">C15195</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C15195</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_C" description=""/>
+      <property name="MPN" value="CL05B103KB5NNNC"/>
+      <property name="JLCPCB" value="C15195"/>
+      <property name="Sheetname" value="03    Tempo, length and ramp CV"/>
+      <property name="Sheetfile" value="Control.kicad_sch"/>
+      <sheetpath names="/03    Tempo, length and ramp CV/" tstamps="/2de82d7a-6fbd-52a5-ad68-37fd4a32897a/"/>
+      <tstamps>78c7e6c9-3d50-5f26-a682-61cf26ce39ea</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C8">
+      <value>10n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C15195</datasheet>
+      <fields>
+        <field name="MPN">CL05B103KB5NNNC</field>
+        <field name="JLCPCB">C15195</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C15195</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_C" description=""/>
+      <property name="MPN" value="CL05B103KB5NNNC"/>
+      <property name="JLCPCB" value="C15195"/>
+      <property name="Sheetname" value="03    Tempo, length and ramp CV"/>
+      <property name="Sheetfile" value="Control.kicad_sch"/>
+      <sheetpath names="/03    Tempo, length and ramp CV/" tstamps="/2de82d7a-6fbd-52a5-ad68-37fd4a32897a/"/>
+      <tstamps>b540678d-625c-51ec-8083-9f2fe8531af5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C9">
+      <value>10n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C15195</datasheet>
+      <fields>
+        <field name="MPN">CL05B103KB5NNNC</field>
+        <field name="JLCPCB">C15195</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C15195</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_C" description=""/>
+      <property name="MPN" value="CL05B103KB5NNNC"/>
+      <property name="JLCPCB" value="C15195"/>
+      <property name="Sheetname" value="03    Tempo, length and ramp CV"/>
+      <property name="Sheetfile" value="Control.kicad_sch"/>
+      <sheetpath names="/03    Tempo, length and ramp CV/" tstamps="/2de82d7a-6fbd-52a5-ad68-37fd4a32897a/"/>
+      <tstamps>78dc9680-dac4-5f3a-aa9f-5a33a392736d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D9">
+      <value>BAT54S</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C47546</datasheet>
+      <fields>
+        <field name="MPN">BAT54S,215</field>
+        <field name="JLCPCB">C47546</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C47546</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_clamp" description=""/>
+      <property name="MPN" value="BAT54S,215"/>
+      <property name="JLCPCB" value="C47546"/>
+      <property name="Sheetname" value="03    Tempo, length and ramp CV"/>
+      <property name="Sheetfile" value="Control.kicad_sch"/>
+      <sheetpath names="/03    Tempo, length and ramp CV/" tstamps="/2de82d7a-6fbd-52a5-ad68-37fd4a32897a/"/>
+      <tstamps>bb9273a4-36e7-59b2-8a04-d2a64ec1a73c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D10">
+      <value>BAT54S</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C47546</datasheet>
+      <fields>
+        <field name="MPN">BAT54S,215</field>
+        <field name="JLCPCB">C47546</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C47546</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_clamp" description=""/>
+      <property name="MPN" value="BAT54S,215"/>
+      <property name="JLCPCB" value="C47546"/>
+      <property name="Sheetname" value="03    Tempo, length and ramp CV"/>
+      <property name="Sheetfile" value="Control.kicad_sch"/>
+      <sheetpath names="/03    Tempo, length and ramp CV/" tstamps="/2de82d7a-6fbd-52a5-ad68-37fd4a32897a/"/>
+      <tstamps>b67abe7f-026a-5387-9aa7-d2c27800edec</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D11">
+      <value>BAT54S</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C47546</datasheet>
+      <fields>
+        <field name="MPN">BAT54S,215</field>
+        <field name="JLCPCB">C47546</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C47546</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_clamp" description=""/>
+      <property name="MPN" value="BAT54S,215"/>
+      <property name="JLCPCB" value="C47546"/>
+      <property name="Sheetname" value="03    Tempo, length and ramp CV"/>
+      <property name="Sheetfile" value="Control.kicad_sch"/>
+      <sheetpath names="/03    Tempo, length and ramp CV/" tstamps="/2de82d7a-6fbd-52a5-ad68-37fd4a32897a/"/>
+      <tstamps>0bf6945e-9ada-5ee6-a707-ffb02d27f5eb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J8">
+      <value>PJ301M12</value>
+      <footprint>Nocturne:PJ301M12</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/thonkiconn/</datasheet>
+      <fields>
+        <field name="MPN">PJ301M-12</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Nocturne:PJ301M12</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/thonkiconn/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_jack" description=""/>
+      <property name="MPN" value="PJ301M-12"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="03    Tempo, length and ramp CV"/>
+      <property name="Sheetfile" value="Control.kicad_sch"/>
+      <sheetpath names="/03    Tempo, length and ramp CV/" tstamps="/2de82d7a-6fbd-52a5-ad68-37fd4a32897a/"/>
+      <tstamps>11294fff-98a3-5770-b769-1bd9feec7b87</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="T"/>
+            <pin num="TN"/>
+            <pin num="S"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J9">
+      <value>PJ301M12</value>
+      <footprint>Nocturne:PJ301M12</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/thonkiconn/</datasheet>
+      <fields>
+        <field name="MPN">PJ301M-12</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Nocturne:PJ301M12</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/thonkiconn/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_jack" description=""/>
+      <property name="MPN" value="PJ301M-12"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="03    Tempo, length and ramp CV"/>
+      <property name="Sheetfile" value="Control.kicad_sch"/>
+      <sheetpath names="/03    Tempo, length and ramp CV/" tstamps="/2de82d7a-6fbd-52a5-ad68-37fd4a32897a/"/>
+      <tstamps>03a446dd-e59f-5024-b23f-b8021225dffd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="T"/>
+            <pin num="TN"/>
+            <pin num="S"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J10">
+      <value>PJ301M12</value>
+      <footprint>Nocturne:PJ301M12</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/thonkiconn/</datasheet>
+      <fields>
+        <field name="MPN">PJ301M-12</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Nocturne:PJ301M12</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/thonkiconn/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_jack" description=""/>
+      <property name="MPN" value="PJ301M-12"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="03    Tempo, length and ramp CV"/>
+      <property name="Sheetfile" value="Control.kicad_sch"/>
+      <sheetpath names="/03    Tempo, length and ramp CV/" tstamps="/2de82d7a-6fbd-52a5-ad68-37fd4a32897a/"/>
+      <tstamps>bc61f487-47c5-5119-a250-f04637b7b741</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="T"/>
+            <pin num="TN"/>
+            <pin num="S"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R40">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25741</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1003TCE</field>
+        <field name="JLCPCB">C25741</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25741</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1003TCE"/>
+      <property name="JLCPCB" value="C25741"/>
+      <property name="Sheetname" value="03    Tempo, length and ramp CV"/>
+      <property name="Sheetfile" value="Control.kicad_sch"/>
+      <sheetpath names="/03    Tempo, length and ramp CV/" tstamps="/2de82d7a-6fbd-52a5-ad68-37fd4a32897a/"/>
+      <tstamps>2de048e9-35c0-56e5-9d33-66656ee51624</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R41">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25741</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1003TCE</field>
+        <field name="JLCPCB">C25741</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25741</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1003TCE"/>
+      <property name="JLCPCB" value="C25741"/>
+      <property name="Sheetname" value="03    Tempo, length and ramp CV"/>
+      <property name="Sheetfile" value="Control.kicad_sch"/>
+      <sheetpath names="/03    Tempo, length and ramp CV/" tstamps="/2de82d7a-6fbd-52a5-ad68-37fd4a32897a/"/>
+      <tstamps>f63c5ee8-2039-526a-8038-d1f1c13de403</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R42">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25741</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1003TCE</field>
+        <field name="JLCPCB">C25741</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25741</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1003TCE"/>
+      <property name="JLCPCB" value="C25741"/>
+      <property name="Sheetname" value="03    Tempo, length and ramp CV"/>
+      <property name="Sheetfile" value="Control.kicad_sch"/>
+      <sheetpath names="/03    Tempo, length and ramp CV/" tstamps="/2de82d7a-6fbd-52a5-ad68-37fd4a32897a/"/>
+      <tstamps>ac9e602d-6ee3-50ad-a2f3-0f41e468d84b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R43">
+      <value>27k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25771</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2702TCE</field>
+        <field name="JLCPCB">C25771</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25771</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2702TCE"/>
+      <property name="JLCPCB" value="C25771"/>
+      <property name="Sheetname" value="03    Tempo, length and ramp CV"/>
+      <property name="Sheetfile" value="Control.kicad_sch"/>
+      <sheetpath names="/03    Tempo, length and ramp CV/" tstamps="/2de82d7a-6fbd-52a5-ad68-37fd4a32897a/"/>
+      <tstamps>4078223b-ac7e-58e7-bd5a-05d4c22971bc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R44">
+      <value>27k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25771</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2702TCE</field>
+        <field name="JLCPCB">C25771</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25771</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2702TCE"/>
+      <property name="JLCPCB" value="C25771"/>
+      <property name="Sheetname" value="03    Tempo, length and ramp CV"/>
+      <property name="Sheetfile" value="Control.kicad_sch"/>
+      <sheetpath names="/03    Tempo, length and ramp CV/" tstamps="/2de82d7a-6fbd-52a5-ad68-37fd4a32897a/"/>
+      <tstamps>28e3c0b9-9b23-522a-b600-cadf35cf8b9a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R45">
+      <value>27k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25771</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2702TCE</field>
+        <field name="JLCPCB">C25771</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25771</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2702TCE"/>
+      <property name="JLCPCB" value="C25771"/>
+      <property name="Sheetname" value="03    Tempo, length and ramp CV"/>
+      <property name="Sheetfile" value="Control.kicad_sch"/>
+      <sheetpath names="/03    Tempo, length and ramp CV/" tstamps="/2de82d7a-6fbd-52a5-ad68-37fd4a32897a/"/>
+      <tstamps>8d4b8534-334a-5d5e-bc69-5978ef5efb7c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R46">
+      <value>100R</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25076</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1000TCE</field>
+        <field name="JLCPCB">C25076</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25076</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1000TCE"/>
+      <property name="JLCPCB" value="C25076"/>
+      <property name="Sheetname" value="03    Tempo, length and ramp CV"/>
+      <property name="Sheetfile" value="Control.kicad_sch"/>
+      <sheetpath names="/03    Tempo, length and ramp CV/" tstamps="/2de82d7a-6fbd-52a5-ad68-37fd4a32897a/"/>
+      <tstamps>be3fbff7-8a9d-5b1d-af70-d6219b05a915</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R47">
+      <value>100R</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25076</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1000TCE</field>
+        <field name="JLCPCB">C25076</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25076</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1000TCE"/>
+      <property name="JLCPCB" value="C25076"/>
+      <property name="Sheetname" value="03    Tempo, length and ramp CV"/>
+      <property name="Sheetfile" value="Control.kicad_sch"/>
+      <sheetpath names="/03    Tempo, length and ramp CV/" tstamps="/2de82d7a-6fbd-52a5-ad68-37fd4a32897a/"/>
+      <tstamps>03bfcf71-8868-5bf5-961f-a5e51513cc7f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R48">
+      <value>100R</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25076</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1000TCE</field>
+        <field name="JLCPCB">C25076</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25076</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1000TCE"/>
+      <property name="JLCPCB" value="C25076"/>
+      <property name="Sheetname" value="03    Tempo, length and ramp CV"/>
+      <property name="Sheetfile" value="Control.kicad_sch"/>
+      <sheetpath names="/03    Tempo, length and ramp CV/" tstamps="/2de82d7a-6fbd-52a5-ad68-37fd4a32897a/"/>
+      <tstamps>f94497f2-5ccf-5484-b239-59767f447b7b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U4">
+      <value>TLV9004</value>
+      <footprint>Package_SO:TSSOP-14_4.4x5mm_P0.65mm</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C2058050</datasheet>
+      <fields>
+        <field name="MPN">TLV9004IPWR</field>
+        <field name="JLCPCB">C2058050</field>
+        <field name="Footprint">Package_SO:TSSOP-14_4.4x5mm_P0.65mm</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C2058050</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_quad" description=""/>
+      <property name="MPN" value="TLV9004IPWR"/>
+      <property name="JLCPCB" value="C2058050"/>
+      <property name="Sheetname" value="03    Tempo, length and ramp CV"/>
+      <property name="Sheetfile" value="Control.kicad_sch"/>
+      <sheetpath names="/03    Tempo, length and ramp CV/" tstamps="/2de82d7a-6fbd-52a5-ad68-37fd4a32897a/"/>
+      <tstamps>d4865e23-680a-5f2a-a94e-5e1a82ec9184</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="5"/>
+            <pin num="10"/>
+            <pin num="12"/>
+            <pin num="4"/>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="7"/>
+            <pin num="6"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="14"/>
+            <pin num="13"/>
+            <pin num="11"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D21">
+      <value>Yellow</value>
+      <footprint>LED_THT:LED_D3.0mm</footprint>
+      <datasheet>https://leds-and-more.de/mediafiles/Sonstiges/3mm/Kingbright_L-934LYD.pdf</datasheet>
+      <fields>
+        <field name="MPN">L-934LYD</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">LED_THT:LED_D3.0mm</field>
+        <field name="Datasheet">https://leds-and-more.de/mediafiles/Sonstiges/3mm/Kingbright_L-934LYD.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_led" description=""/>
+      <property name="MPN" value="L-934LYD"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>5424fbfa-4aa0-5718-ba3b-0d35880a5c80</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D22">
+      <value>Yellow</value>
+      <footprint>LED_THT:LED_D3.0mm</footprint>
+      <datasheet>https://leds-and-more.de/mediafiles/Sonstiges/3mm/Kingbright_L-934LYD.pdf</datasheet>
+      <fields>
+        <field name="MPN">L-934LYD</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">LED_THT:LED_D3.0mm</field>
+        <field name="Datasheet">https://leds-and-more.de/mediafiles/Sonstiges/3mm/Kingbright_L-934LYD.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_led" description=""/>
+      <property name="MPN" value="L-934LYD"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>c3dbeae8-b8ab-5200-a5a2-8c350f3a34f0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D23">
+      <value>Yellow</value>
+      <footprint>LED_THT:LED_D3.0mm</footprint>
+      <datasheet>https://leds-and-more.de/mediafiles/Sonstiges/3mm/Kingbright_L-934LYD.pdf</datasheet>
+      <fields>
+        <field name="MPN">L-934LYD</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">LED_THT:LED_D3.0mm</field>
+        <field name="Datasheet">https://leds-and-more.de/mediafiles/Sonstiges/3mm/Kingbright_L-934LYD.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_led" description=""/>
+      <property name="MPN" value="L-934LYD"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>b9565ac9-7515-5b5d-8862-0fea764ba473</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D24">
+      <value>Yellow</value>
+      <footprint>LED_THT:LED_D3.0mm</footprint>
+      <datasheet>https://leds-and-more.de/mediafiles/Sonstiges/3mm/Kingbright_L-934LYD.pdf</datasheet>
+      <fields>
+        <field name="MPN">L-934LYD</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">LED_THT:LED_D3.0mm</field>
+        <field name="Datasheet">https://leds-and-more.de/mediafiles/Sonstiges/3mm/Kingbright_L-934LYD.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_led" description=""/>
+      <property name="MPN" value="L-934LYD"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>d36ac625-9991-5d62-bab0-2cbcecd9de14</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D25">
+      <value>Yellow</value>
+      <footprint>LED_THT:LED_D3.0mm</footprint>
+      <datasheet>https://leds-and-more.de/mediafiles/Sonstiges/3mm/Kingbright_L-934LYD.pdf</datasheet>
+      <fields>
+        <field name="MPN">L-934LYD</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">LED_THT:LED_D3.0mm</field>
+        <field name="Datasheet">https://leds-and-more.de/mediafiles/Sonstiges/3mm/Kingbright_L-934LYD.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_led" description=""/>
+      <property name="MPN" value="L-934LYD"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>fb74d1da-40b5-5894-ab79-54d0b02a70cb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D26">
+      <value>Yellow</value>
+      <footprint>LED_THT:LED_D3.0mm</footprint>
+      <datasheet>https://leds-and-more.de/mediafiles/Sonstiges/3mm/Kingbright_L-934LYD.pdf</datasheet>
+      <fields>
+        <field name="MPN">L-934LYD</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">LED_THT:LED_D3.0mm</field>
+        <field name="Datasheet">https://leds-and-more.de/mediafiles/Sonstiges/3mm/Kingbright_L-934LYD.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_led" description=""/>
+      <property name="MPN" value="L-934LYD"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>6b9ac229-df9a-5203-a9c5-7c5e8d059435</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J11">
+      <value>PJ301M12</value>
+      <footprint>Nocturne:PJ301M12</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/thonkiconn/</datasheet>
+      <fields>
+        <field name="MPN">PJ301M-12</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Nocturne:PJ301M12</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/thonkiconn/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_jack" description=""/>
+      <property name="MPN" value="PJ301M-12"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>41b6845e-d1e5-5fed-8f78-587e74d78d8d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="T"/>
+            <pin num="TN"/>
+            <pin num="S"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J12">
+      <value>PJ301M12</value>
+      <footprint>Nocturne:PJ301M12</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/thonkiconn/</datasheet>
+      <fields>
+        <field name="MPN">PJ301M-12</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Nocturne:PJ301M12</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/thonkiconn/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_jack" description=""/>
+      <property name="MPN" value="PJ301M-12"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>6cf94951-930a-5abb-b987-f5377d7870a6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="T"/>
+            <pin num="TN"/>
+            <pin num="S"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J13">
+      <value>PJ301M12</value>
+      <footprint>Nocturne:PJ301M12</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/thonkiconn/</datasheet>
+      <fields>
+        <field name="MPN">PJ301M-12</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Nocturne:PJ301M12</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/thonkiconn/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_jack" description=""/>
+      <property name="MPN" value="PJ301M-12"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>4d22158c-a896-5459-965f-ee90b0507182</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="T"/>
+            <pin num="TN"/>
+            <pin num="S"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J14">
+      <value>PJ301M12</value>
+      <footprint>Nocturne:PJ301M12</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/thonkiconn/</datasheet>
+      <fields>
+        <field name="MPN">PJ301M-12</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Nocturne:PJ301M12</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/thonkiconn/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_jack" description=""/>
+      <property name="MPN" value="PJ301M-12"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>d77d01d6-13ff-52d0-9785-893671b06e20</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="T"/>
+            <pin num="TN"/>
+            <pin num="S"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J15">
+      <value>PJ301M12</value>
+      <footprint>Nocturne:PJ301M12</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/thonkiconn/</datasheet>
+      <fields>
+        <field name="MPN">PJ301M-12</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Nocturne:PJ301M12</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/thonkiconn/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_jack" description=""/>
+      <property name="MPN" value="PJ301M-12"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>895ba524-ac30-5d58-9168-afc07b781103</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="T"/>
+            <pin num="TN"/>
+            <pin num="S"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J16">
+      <value>PJ301M12</value>
+      <footprint>Nocturne:PJ301M12</footprint>
+      <datasheet>https://www.thonk.co.uk/shop/thonkiconn/</datasheet>
+      <fields>
+        <field name="MPN">PJ301M-12</field>
+        <field name="JLCPCB"/>
+        <field name="Footprint">Nocturne:PJ301M12</field>
+        <field name="Datasheet">https://www.thonk.co.uk/shop/thonkiconn/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_jack" description=""/>
+      <property name="MPN" value="PJ301M-12"/>
+      <property name="JLCPCB" value=""/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>94ec3690-855e-599e-a157-6d7769af3dfa</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="T"/>
+            <pin num="TN"/>
+            <pin num="S"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R50">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25741</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1003TCE</field>
+        <field name="JLCPCB">C25741</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25741</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1003TCE"/>
+      <property name="JLCPCB" value="C25741"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>9b6bbc70-5c54-51ee-b9bc-79e1dad98b72</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R51">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25741</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1003TCE</field>
+        <field name="JLCPCB">C25741</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25741</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1003TCE"/>
+      <property name="JLCPCB" value="C25741"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>3811675d-eb62-56f7-9b95-bc4028545be7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R52">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25741</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1003TCE</field>
+        <field name="JLCPCB">C25741</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25741</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1003TCE"/>
+      <property name="JLCPCB" value="C25741"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>4b779023-9d85-530e-83ab-ed0ee142396f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R53">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25741</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1003TCE</field>
+        <field name="JLCPCB">C25741</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25741</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1003TCE"/>
+      <property name="JLCPCB" value="C25741"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>a2e77abc-f555-50bc-a7fb-27a5161d3b49</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R54">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25741</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1003TCE</field>
+        <field name="JLCPCB">C25741</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25741</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1003TCE"/>
+      <property name="JLCPCB" value="C25741"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>5da6b602-f97f-5891-aa57-fa310e115753</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R55">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25741</datasheet>
+      <fields>
+        <field name="MPN">0402WGF1003TCE</field>
+        <field name="JLCPCB">C25741</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25741</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF1003TCE"/>
+      <property name="JLCPCB" value="C25741"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>79a3ec08-c968-5792-87ee-b09cd0a41847</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R56">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>ef881a39-10a2-50f9-aed1-be8bf34179b6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R57">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>df3b2bb1-6d11-5bc8-897a-da84578126c5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R58">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>bd10772e-2c6b-5640-bee4-59a21b719b84</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R59">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>64e887cf-7128-5410-b310-35359f025cf0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R60">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>0e96dd5b-d478-5586-9dbb-76014c405362</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R61">
+      <value>2k2</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25879</datasheet>
+      <fields>
+        <field name="MPN">0402WGF2201TCE</field>
+        <field name="JLCPCB">C25879</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25879</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="0402WGF2201TCE"/>
+      <property name="JLCPCB" value="C25879"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>cfd2b077-a6b0-577d-bb90-8811ad2c53cb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R62">
+      <value>1k / 250mW</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C4410</datasheet>
+      <fields>
+        <field name="MPN">1206W4F1001T5E</field>
+        <field name="JLCPCB">C4410</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C4410</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="1206W4F1001T5E"/>
+      <property name="JLCPCB" value="C4410"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>4e7bba7d-d13b-5dd7-a0e0-3e675fa97dd3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R63">
+      <value>1k / 250mW</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C4410</datasheet>
+      <fields>
+        <field name="MPN">1206W4F1001T5E</field>
+        <field name="JLCPCB">C4410</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C4410</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="1206W4F1001T5E"/>
+      <property name="JLCPCB" value="C4410"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>17bea98b-9506-5255-afb5-ca34b2406447</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R64">
+      <value>1k / 250mW</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C4410</datasheet>
+      <fields>
+        <field name="MPN">1206W4F1001T5E</field>
+        <field name="JLCPCB">C4410</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C4410</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="1206W4F1001T5E"/>
+      <property name="JLCPCB" value="C4410"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>4a82a986-4d62-50b8-8f77-85eb7aa70d1f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R65">
+      <value>1k / 250mW</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C4410</datasheet>
+      <fields>
+        <field name="MPN">1206W4F1001T5E</field>
+        <field name="JLCPCB">C4410</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C4410</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="1206W4F1001T5E"/>
+      <property name="JLCPCB" value="C4410"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>138cbeb6-730b-58b9-8c3e-66a3d28a7868</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R66">
+      <value>1k / 250mW</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C4410</datasheet>
+      <fields>
+        <field name="MPN">1206W4F1001T5E</field>
+        <field name="JLCPCB">C4410</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C4410</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="1206W4F1001T5E"/>
+      <property name="JLCPCB" value="C4410"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>7f9e84f2-f7df-556a-b1e9-0dabd28be3a5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R67">
+      <value>1k / 250mW</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C4410</datasheet>
+      <fields>
+        <field name="MPN">1206W4F1001T5E</field>
+        <field name="JLCPCB">C4410</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C4410</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="1206W4F1001T5E"/>
+      <property name="JLCPCB" value="C4410"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>8037aa75-5782-50aa-983e-36c069186146</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R68">
+      <value>1k / 250mW</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C4410</datasheet>
+      <fields>
+        <field name="MPN">1206W4F1001T5E</field>
+        <field name="JLCPCB">C4410</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C4410</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="1206W4F1001T5E"/>
+      <property name="JLCPCB" value="C4410"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>a82940c0-66ae-570e-8229-6807d241fe5e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R69">
+      <value>1k / 250mW</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C4410</datasheet>
+      <fields>
+        <field name="MPN">1206W4F1001T5E</field>
+        <field name="JLCPCB">C4410</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C4410</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="1206W4F1001T5E"/>
+      <property name="JLCPCB" value="C4410"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>3e624913-16be-5f41-adfd-d3e2bfab3edc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R70">
+      <value>1k / 250mW</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C4410</datasheet>
+      <fields>
+        <field name="MPN">1206W4F1001T5E</field>
+        <field name="JLCPCB">C4410</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C4410</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="1206W4F1001T5E"/>
+      <property name="JLCPCB" value="C4410"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>d60beced-07fc-53a5-a25e-1e42d099fb8f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R71">
+      <value>1k / 250mW</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C4410</datasheet>
+      <fields>
+        <field name="MPN">1206W4F1001T5E</field>
+        <field name="JLCPCB">C4410</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C4410</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="1206W4F1001T5E"/>
+      <property name="JLCPCB" value="C4410"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>880aab75-40e5-5635-afd4-f75329d539b3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R72">
+      <value>1k / 250mW</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C4410</datasheet>
+      <fields>
+        <field name="MPN">1206W4F1001T5E</field>
+        <field name="JLCPCB">C4410</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C4410</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="1206W4F1001T5E"/>
+      <property name="JLCPCB" value="C4410"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>2c9899e1-0c11-5146-ad57-b39ddd31d21c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R73">
+      <value>1k / 250mW</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C4410</datasheet>
+      <fields>
+        <field name="MPN">1206W4F1001T5E</field>
+        <field name="JLCPCB">C4410</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C4410</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_R" description=""/>
+      <property name="MPN" value="1206W4F1001T5E"/>
+      <property name="JLCPCB" value="C4410"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>5d153195-7138-5b11-ab27-18ef4e5a7123</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>74AHC14PW</value>
+      <footprint>Package_SO:TSSOP-14_4.4x5mm_P0.65mm</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C138310</datasheet>
+      <fields>
+        <field name="MPN">74AHC14PW,118</field>
+        <field name="JLCPCB">C138310</field>
+        <field name="Footprint">Package_SO:TSSOP-14_4.4x5mm_P0.65mm</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C138310</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_hex" description=""/>
+      <property name="MPN" value="74AHC14PW,118"/>
+      <property name="JLCPCB" value="C138310"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>b25d22ed-6fc5-5c86-84b2-fa72243a2ef9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="5"/>
+            <pin num="9"/>
+            <pin num="11"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="2"/>
+            <pin num="4"/>
+            <pin num="6"/>
+            <pin num="8"/>
+            <pin num="10"/>
+            <pin num="12"/>
+            <pin num="7"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U3">
+      <value>74AHC14PW</value>
+      <footprint>Package_SO:TSSOP-14_4.4x5mm_P0.65mm</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C138310</datasheet>
+      <fields>
+        <field name="MPN">74AHC14PW,118</field>
+        <field name="JLCPCB">C138310</field>
+        <field name="Footprint">Package_SO:TSSOP-14_4.4x5mm_P0.65mm</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C138310</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Nocturne" part="M_hex" description=""/>
+      <property name="MPN" value="74AHC14PW,118"/>
+      <property name="JLCPCB" value="C138310"/>
+      <property name="Sheetname" value="04    Six synchronous clocks"/>
+      <property name="Sheetfile" value="Outputs.kicad_sch"/>
+      <sheetpath names="/04    Six synchronous clocks/" tstamps="/f39e4e91-32ea-5530-918a-11d5a5e2af7b/"/>
+      <tstamps>587baf25-b32d-575a-b7ce-1e9059afb574</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="5"/>
+            <pin num="9"/>
+            <pin num="11"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="2"/>
+            <pin num="4"/>
+            <pin num="6"/>
+            <pin num="8"/>
+            <pin num="10"/>
+            <pin num="12"/>
+            <pin num="7"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Nocturne" part="M_C">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">M_C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Nocturne" part="M_D">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">M_D</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="power_out"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Nocturne" part="M_Q">
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">M_Q</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="B" type="passive"/>
+        <pin num="2" name="E" type="passive"/>
+        <pin num="3" name="C" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Nocturne" part="M_R">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">M_R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Nocturne" part="M_TP">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">M_TP</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Nocturne" part="M_clamp">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">M_clamp</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="A1" type="passive"/>
+        <pin num="2" name="K2" type="passive"/>
+        <pin num="3" name="K1/A2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Nocturne" part="M_hex">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">M_hex</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1A" type="input"/>
+        <pin num="2" name="1Y" type="output"/>
+        <pin num="3" name="2A" type="input"/>
+        <pin num="4" name="2Y" type="output"/>
+        <pin num="5" name="3A" type="input"/>
+        <pin num="6" name="3Y" type="output"/>
+        <pin num="7" name="GND" type="power_in"/>
+        <pin num="8" name="4Y" type="output"/>
+        <pin num="9" name="4A" type="input"/>
+        <pin num="10" name="5Y" type="output"/>
+        <pin num="11" name="5A" type="input"/>
+        <pin num="12" name="6Y" type="output"/>
+        <pin num="13" name="6A" type="input"/>
+        <pin num="14" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Nocturne" part="M_idc">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">M_idc</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="power_out"/>
+        <pin num="2" name="2" type="output"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="output"/>
+        <pin num="5" name="5" type="passive"/>
+        <pin num="6" name="6" type="output"/>
+        <pin num="7" name="7" type="passive"/>
+        <pin num="8" name="8" type="output"/>
+        <pin num="9" name="9" type="passive"/>
+        <pin num="10" name="10" type="output"/>
+        <pin num="11" name="11" type="passive"/>
+        <pin num="12" name="12" type="output"/>
+        <pin num="13" name="13" type="passive"/>
+        <pin num="14" name="14" type="passive"/>
+        <pin num="15" name="15" type="passive"/>
+        <pin num="16" name="16" type="passive"/>
+        <pin num="17" name="17" type="passive"/>
+        <pin num="18" name="18" type="passive"/>
+        <pin num="19" name="19" type="passive"/>
+        <pin num="20" name="20" type="passive"/>
+        <pin num="21" name="21" type="passive"/>
+        <pin num="22" name="22" type="passive"/>
+        <pin num="23" name="23" type="passive"/>
+        <pin num="24" name="24" type="passive"/>
+        <pin num="25" name="25" type="passive"/>
+        <pin num="26" name="26" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Nocturne" part="M_jack">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">M_jack</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="S" name="SLEEVE" type="passive"/>
+        <pin num="T" name="TIP" type="passive"/>
+        <pin num="TN" name="NORM" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Nocturne" part="M_led">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">M_led</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Nocturne" part="M_quad">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">M_quad</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="OUT1" type="output"/>
+        <pin num="2" name="1-" type="input"/>
+        <pin num="3" name="1+" type="input"/>
+        <pin num="4" name="V+" type="power_in"/>
+        <pin num="5" name="2+" type="input"/>
+        <pin num="6" name="2-" type="input"/>
+        <pin num="7" name="OUT2" type="output"/>
+        <pin num="8" name="OUT3" type="output"/>
+        <pin num="9" name="3-" type="input"/>
+        <pin num="10" name="3+" type="input"/>
+        <pin num="11" name="V-" type="power_in"/>
+        <pin num="12" name="4+" type="input"/>
+        <pin num="13" name="4-" type="input"/>
+        <pin num="14" name="OUT4" type="output"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Nocturne">
+      <uri>${KIPRJMOD}/../Nocturne.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="+3V3" class="Default">
+      <node ref="D2" pin="2" pintype="passive"/>
+      <node ref="J1" pin="22" pinfunction="22_22" pintype="passive"/>
+    </net>
+    <net code="2" name="+5V" class="Default">
+      <node ref="D1" pin="2" pintype="passive"/>
+      <node ref="J1" pin="13" pinfunction="13_13" pintype="passive"/>
+    </net>
+    <net code="3" name="ADC0" class="Default">
+      <node ref="J1" pin="23" pinfunction="23_23" pintype="passive"/>
+      <node ref="R46" pin="2" pintype="passive"/>
+      <node ref="TP5" pin="1" pintype="passive"/>
+    </net>
+    <net code="4" name="ADC1" class="Default">
+      <node ref="J1" pin="25" pinfunction="25_25" pintype="passive"/>
+      <node ref="R47" pin="2" pintype="passive"/>
+    </net>
+    <net code="5" name="ADC2" class="Default">
+      <node ref="J1" pin="26" pinfunction="26_26" pintype="passive"/>
+      <node ref="R48" pin="2" pintype="passive"/>
+    </net>
+    <net code="6" name="B0" class="Default">
+      <node ref="D3" pin="3" pinfunction="K1/A2_3" pintype="passive"/>
+      <node ref="Q1" pin="1" pinfunction="B_1" pintype="passive"/>
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="R16" pin="1" pintype="passive"/>
+    </net>
+    <net code="7" name="B1" class="Default">
+      <node ref="D4" pin="3" pinfunction="K1/A2_3" pintype="passive"/>
+      <node ref="Q2" pin="1" pinfunction="B_1" pintype="passive"/>
+      <node ref="R11" pin="2" pintype="passive"/>
+      <node ref="R17" pin="1" pintype="passive"/>
+    </net>
+    <net code="8" name="B2" class="Default">
+      <node ref="D5" pin="3" pinfunction="K1/A2_3" pintype="passive"/>
+      <node ref="Q3" pin="1" pinfunction="B_1" pintype="passive"/>
+      <node ref="R12" pin="2" pintype="passive"/>
+      <node ref="R18" pin="1" pintype="passive"/>
+    </net>
+    <net code="9" name="B3" class="Default">
+      <node ref="D6" pin="3" pinfunction="K1/A2_3" pintype="passive"/>
+      <node ref="Q4" pin="1" pinfunction="B_1" pintype="passive"/>
+      <node ref="R13" pin="2" pintype="passive"/>
+      <node ref="R19" pin="1" pintype="passive"/>
+    </net>
+    <net code="10" name="B4" class="Default">
+      <node ref="D7" pin="3" pinfunction="K1/A2_3" pintype="passive"/>
+      <node ref="Q5" pin="1" pinfunction="B_1" pintype="passive"/>
+      <node ref="R14" pin="2" pintype="passive"/>
+      <node ref="R20" pin="1" pintype="passive"/>
+    </net>
+    <net code="11" name="B5" class="Default">
+      <node ref="D8" pin="3" pinfunction="K1/A2_3" pintype="passive"/>
+      <node ref="Q6" pin="1" pinfunction="B_1" pintype="passive"/>
+      <node ref="R15" pin="2" pintype="passive"/>
+      <node ref="R21" pin="1" pintype="passive"/>
+    </net>
+    <net code="12" name="CV0" class="Default">
+      <node ref="J8" pin="T" pinfunction="TIP_T" pintype="passive"/>
+      <node ref="R40" pin="1" pintype="passive"/>
+    </net>
+    <net code="13" name="CV1" class="Default">
+      <node ref="J9" pin="T" pinfunction="TIP_T" pintype="passive"/>
+      <node ref="R41" pin="1" pintype="passive"/>
+    </net>
+    <net code="14" name="CV2" class="Default">
+      <node ref="J10" pin="T" pinfunction="TIP_T" pintype="passive"/>
+      <node ref="R42" pin="1" pintype="passive"/>
+    </net>
+    <net code="15" name="DRV0" class="Default">
+      <node ref="R62" pin="1" pintype="passive"/>
+      <node ref="U3" pin="2" pinfunction="1Y_2" pintype="output"/>
+    </net>
+    <net code="16" name="DRV1" class="Default">
+      <node ref="R64" pin="1" pintype="passive"/>
+      <node ref="U3" pin="4" pinfunction="2Y_4" pintype="output"/>
+    </net>
+    <net code="17" name="DRV2" class="Default">
+      <node ref="R66" pin="1" pintype="passive"/>
+      <node ref="U3" pin="6" pinfunction="3Y_6" pintype="output"/>
+    </net>
+    <net code="18" name="DRV3" class="Default">
+      <node ref="R68" pin="1" pintype="passive"/>
+      <node ref="U3" pin="8" pinfunction="4Y_8" pintype="output"/>
+    </net>
+    <net code="19" name="DRV4" class="Default">
+      <node ref="R70" pin="1" pintype="passive"/>
+      <node ref="U3" pin="10" pinfunction="5Y_10" pintype="output"/>
+    </net>
+    <net code="20" name="DRV5" class="Default">
+      <node ref="R72" pin="1" pintype="passive"/>
+      <node ref="U3" pin="12" pinfunction="6Y_12" pintype="output"/>
+    </net>
+    <net code="21" name="F0" class="Default">
+      <node ref="R46" pin="1" pintype="passive"/>
+      <node ref="U4" pin="1" pinfunction="OUT1_1" pintype="output"/>
+      <node ref="U4" pin="2" pinfunction="1-_2" pintype="input"/>
+    </net>
+    <net code="22" name="F1" class="Default">
+      <node ref="R47" pin="1" pintype="passive"/>
+      <node ref="U4" pin="6" pinfunction="2-_6" pintype="input"/>
+      <node ref="U4" pin="7" pinfunction="OUT2_7" pintype="output"/>
+    </net>
+    <net code="23" name="F2" class="Default">
+      <node ref="R48" pin="1" pintype="passive"/>
+      <node ref="U4" pin="8" pinfunction="OUT3_8" pintype="output"/>
+      <node ref="U4" pin="9" pinfunction="3-_9" pintype="input"/>
+    </net>
+    <net code="24" name="GND" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="C9" pin="2" pintype="passive"/>
+      <node ref="D10" pin="1" pinfunction="A1_1" pintype="passive"/>
+      <node ref="D11" pin="1" pinfunction="A1_1" pintype="passive"/>
+      <node ref="D3" pin="1" pinfunction="A1_1" pintype="passive"/>
+      <node ref="D4" pin="1" pinfunction="A1_1" pintype="passive"/>
+      <node ref="D5" pin="1" pinfunction="A1_1" pintype="passive"/>
+      <node ref="D6" pin="1" pinfunction="A1_1" pintype="passive"/>
+      <node ref="D7" pin="1" pinfunction="A1_1" pintype="passive"/>
+      <node ref="D8" pin="1" pinfunction="A1_1" pintype="passive"/>
+      <node ref="D9" pin="1" pinfunction="A1_1" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="1_1" pintype="power_out"/>
+      <node ref="J1" pin="11" pinfunction="11_11" pintype="passive"/>
+      <node ref="J1" pin="21" pinfunction="21_21" pintype="passive"/>
+      <node ref="J1" pin="24" pinfunction="24_24" pintype="passive"/>
+      <node ref="J1" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="J1" pin="7" pinfunction="7_7" pintype="passive"/>
+      <node ref="J1" pin="9" pinfunction="9_9" pintype="passive"/>
+      <node ref="J10" pin="S" pinfunction="SLEEVE_S" pintype="passive"/>
+      <node ref="J11" pin="S" pinfunction="SLEEVE_S" pintype="passive"/>
+      <node ref="J12" pin="S" pinfunction="SLEEVE_S" pintype="passive"/>
+      <node ref="J13" pin="S" pinfunction="SLEEVE_S" pintype="passive"/>
+      <node ref="J14" pin="S" pinfunction="SLEEVE_S" pintype="passive"/>
+      <node ref="J15" pin="S" pinfunction="SLEEVE_S" pintype="passive"/>
+      <node ref="J16" pin="S" pinfunction="SLEEVE_S" pintype="passive"/>
+      <node ref="J2" pin="S" pinfunction="SLEEVE_S" pintype="passive"/>
+      <node ref="J3" pin="S" pinfunction="SLEEVE_S" pintype="passive"/>
+      <node ref="J4" pin="S" pinfunction="SLEEVE_S" pintype="passive"/>
+      <node ref="J5" pin="S" pinfunction="SLEEVE_S" pintype="passive"/>
+      <node ref="J6" pin="S" pinfunction="SLEEVE_S" pintype="passive"/>
+      <node ref="J7" pin="S" pinfunction="SLEEVE_S" pintype="passive"/>
+      <node ref="J8" pin="S" pinfunction="SLEEVE_S" pintype="passive"/>
+      <node ref="J9" pin="S" pinfunction="SLEEVE_S" pintype="passive"/>
+      <node ref="Q1" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="Q2" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="Q3" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="Q4" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="Q5" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="Q6" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R16" pin="2" pintype="passive"/>
+      <node ref="R17" pin="2" pintype="passive"/>
+      <node ref="R18" pin="2" pintype="passive"/>
+      <node ref="R19" pin="2" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="R20" pin="2" pintype="passive"/>
+      <node ref="R21" pin="2" pintype="passive"/>
+      <node ref="R43" pin="2" pintype="passive"/>
+      <node ref="R44" pin="2" pintype="passive"/>
+      <node ref="R45" pin="2" pintype="passive"/>
+      <node ref="R50" pin="2" pintype="passive"/>
+      <node ref="R51" pin="2" pintype="passive"/>
+      <node ref="R52" pin="2" pintype="passive"/>
+      <node ref="R53" pin="2" pintype="passive"/>
+      <node ref="R54" pin="2" pintype="passive"/>
+      <node ref="R55" pin="2" pintype="passive"/>
+      <node ref="TP1" pin="1" pintype="passive"/>
+      <node ref="U1" pin="7" pinfunction="GND_7" pintype="power_in"/>
+      <node ref="U2" pin="7" pinfunction="GND_7" pintype="power_in"/>
+      <node ref="U3" pin="7" pinfunction="GND_7" pintype="power_in"/>
+      <node ref="U4" pin="11" pinfunction="V-_11" pintype="power_in"/>
+      <node ref="U4" pin="12" pinfunction="4+_12" pintype="input"/>
+    </net>
+    <net code="25" name="IN0" class="Default">
+      <node ref="J2" pin="T" pinfunction="TIP_T" pintype="passive"/>
+      <node ref="R10" pin="1" pintype="passive"/>
+    </net>
+    <net code="26" name="IN1" class="Default">
+      <node ref="J3" pin="T" pinfunction="TIP_T" pintype="passive"/>
+      <node ref="R11" pin="1" pintype="passive"/>
+    </net>
+    <net code="27" name="IN2" class="Default">
+      <node ref="J4" pin="T" pinfunction="TIP_T" pintype="passive"/>
+      <node ref="R12" pin="1" pintype="passive"/>
+    </net>
+    <net code="28" name="IN3" class="Default">
+      <node ref="J5" pin="T" pinfunction="TIP_T" pintype="passive"/>
+      <node ref="R13" pin="1" pintype="passive"/>
+    </net>
+    <net code="29" name="IN4" class="Default">
+      <node ref="J6" pin="T" pinfunction="TIP_T" pintype="passive"/>
+      <node ref="R14" pin="1" pintype="passive"/>
+    </net>
+    <net code="30" name="IN5" class="Default">
+      <node ref="J7" pin="T" pinfunction="TIP_T" pintype="passive"/>
+      <node ref="R15" pin="1" pintype="passive"/>
+    </net>
+    <net code="31" name="INV0" class="Default">
+      <node ref="D21" pin="1" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="1Y_2" pintype="output"/>
+      <node ref="U3" pin="1" pinfunction="1A_1" pintype="input"/>
+    </net>
+    <net code="32" name="INV1" class="Default">
+      <node ref="D22" pin="1" pintype="passive"/>
+      <node ref="U2" pin="4" pinfunction="2Y_4" pintype="output"/>
+      <node ref="U3" pin="3" pinfunction="2A_3" pintype="input"/>
+    </net>
+    <net code="33" name="INV2" class="Default">
+      <node ref="D23" pin="1" pintype="passive"/>
+      <node ref="U2" pin="6" pinfunction="3Y_6" pintype="output"/>
+      <node ref="U3" pin="5" pinfunction="3A_5" pintype="input"/>
+    </net>
+    <net code="34" name="INV3" class="Default">
+      <node ref="D24" pin="1" pintype="passive"/>
+      <node ref="U2" pin="8" pinfunction="4Y_8" pintype="output"/>
+      <node ref="U3" pin="9" pinfunction="4A_9" pintype="input"/>
+    </net>
+    <net code="35" name="INV4" class="Default">
+      <node ref="D25" pin="1" pintype="passive"/>
+      <node ref="U2" pin="10" pinfunction="5Y_10" pintype="output"/>
+      <node ref="U3" pin="11" pinfunction="5A_11" pintype="input"/>
+    </net>
+    <net code="36" name="INV5" class="Default">
+      <node ref="D26" pin="1" pintype="passive"/>
+      <node ref="U2" pin="12" pinfunction="6Y_12" pintype="output"/>
+      <node ref="U3" pin="13" pinfunction="6A_13" pintype="input"/>
+    </net>
+    <net code="37" name="IO0" class="Default">
+      <node ref="J1" pin="15" pinfunction="15_15" pintype="passive"/>
+      <node ref="R28" pin="2" pintype="passive"/>
+      <node ref="TP4" pin="1" pintype="passive"/>
+    </net>
+    <net code="38" name="IO1" class="Default">
+      <node ref="J1" pin="16" pinfunction="16_16" pintype="passive"/>
+      <node ref="R29" pin="2" pintype="passive"/>
+    </net>
+    <net code="39" name="IO2" class="Default">
+      <node ref="J1" pin="17" pinfunction="17_17" pintype="passive"/>
+      <node ref="R30" pin="2" pintype="passive"/>
+    </net>
+    <net code="40" name="IO3" class="Default">
+      <node ref="J1" pin="18" pinfunction="18_18" pintype="passive"/>
+      <node ref="R31" pin="2" pintype="passive"/>
+    </net>
+    <net code="41" name="IO4" class="Default">
+      <node ref="J1" pin="19" pinfunction="19_19" pintype="passive"/>
+      <node ref="R32" pin="2" pintype="passive"/>
+    </net>
+    <net code="42" name="IO5" class="Default">
+      <node ref="J1" pin="20" pinfunction="20_20" pintype="passive"/>
+      <node ref="R33" pin="2" pintype="passive"/>
+    </net>
+    <net code="43" name="N0" class="Default">
+      <node ref="Q1" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="R22" pin="2" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="1A_1" pintype="input"/>
+    </net>
+    <net code="44" name="N1" class="Default">
+      <node ref="Q2" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="R23" pin="2" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="2A_3" pintype="input"/>
+    </net>
+    <net code="45" name="N2" class="Default">
+      <node ref="Q3" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="R24" pin="2" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="3A_5" pintype="input"/>
+    </net>
+    <net code="46" name="N3" class="Default">
+      <node ref="Q4" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="R25" pin="2" pintype="passive"/>
+      <node ref="U1" pin="9" pinfunction="4A_9" pintype="input"/>
+    </net>
+    <net code="47" name="N4" class="Default">
+      <node ref="Q5" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="R26" pin="2" pintype="passive"/>
+      <node ref="U1" pin="11" pinfunction="5A_11" pintype="input"/>
+    </net>
+    <net code="48" name="N5" class="Default">
+      <node ref="Q6" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="R27" pin="2" pintype="passive"/>
+      <node ref="U1" pin="13" pinfunction="6A_13" pintype="input"/>
+    </net>
+    <net code="49" name="Net-(D21-Pad2)" class="Default">
+      <node ref="D21" pin="2" pintype="passive"/>
+      <node ref="R56" pin="2" pintype="passive"/>
+    </net>
+    <net code="50" name="Net-(D22-Pad2)" class="Default">
+      <node ref="D22" pin="2" pintype="passive"/>
+      <node ref="R57" pin="2" pintype="passive"/>
+    </net>
+    <net code="51" name="Net-(D23-Pad2)" class="Default">
+      <node ref="D23" pin="2" pintype="passive"/>
+      <node ref="R58" pin="2" pintype="passive"/>
+    </net>
+    <net code="52" name="Net-(D24-Pad2)" class="Default">
+      <node ref="D24" pin="2" pintype="passive"/>
+      <node ref="R59" pin="2" pintype="passive"/>
+    </net>
+    <net code="53" name="Net-(D25-Pad2)" class="Default">
+      <node ref="D25" pin="2" pintype="passive"/>
+      <node ref="R60" pin="2" pintype="passive"/>
+    </net>
+    <net code="54" name="Net-(D26-Pad2)" class="Default">
+      <node ref="D26" pin="2" pintype="passive"/>
+      <node ref="R61" pin="2" pintype="passive"/>
+    </net>
+    <net code="55" name="Net-(R62-Pad2)" class="Default">
+      <node ref="R62" pin="2" pintype="passive"/>
+      <node ref="R63" pin="1" pintype="passive"/>
+    </net>
+    <net code="56" name="Net-(R64-Pad2)" class="Default">
+      <node ref="R64" pin="2" pintype="passive"/>
+      <node ref="R65" pin="1" pintype="passive"/>
+    </net>
+    <net code="57" name="Net-(R66-Pad2)" class="Default">
+      <node ref="R66" pin="2" pintype="passive"/>
+      <node ref="R67" pin="1" pintype="passive"/>
+    </net>
+    <net code="58" name="Net-(R68-Pad2)" class="Default">
+      <node ref="R68" pin="2" pintype="passive"/>
+      <node ref="R69" pin="1" pintype="passive"/>
+    </net>
+    <net code="59" name="Net-(R70-Pad2)" class="Default">
+      <node ref="R70" pin="2" pintype="passive"/>
+      <node ref="R71" pin="1" pintype="passive"/>
+    </net>
+    <net code="60" name="Net-(R72-Pad2)" class="Default">
+      <node ref="R72" pin="2" pintype="passive"/>
+      <node ref="R73" pin="1" pintype="passive"/>
+    </net>
+    <net code="61" name="Net-(U4-4-)" class="Default">
+      <node ref="U4" pin="13" pinfunction="4-_13" pintype="input"/>
+      <node ref="U4" pin="14" pinfunction="OUT4_14" pintype="output"/>
+    </net>
+    <net code="62" name="OUT0" class="Default">
+      <node ref="J11" pin="T" pinfunction="TIP_T" pintype="passive"/>
+      <node ref="R63" pin="2" pintype="passive"/>
+    </net>
+    <net code="63" name="OUT1" class="Default">
+      <node ref="J12" pin="T" pinfunction="TIP_T" pintype="passive"/>
+      <node ref="R65" pin="2" pintype="passive"/>
+    </net>
+    <net code="64" name="OUT2" class="Default">
+      <node ref="J13" pin="T" pinfunction="TIP_T" pintype="passive"/>
+      <node ref="R67" pin="2" pintype="passive"/>
+    </net>
+    <net code="65" name="OUT3" class="Default">
+      <node ref="J14" pin="T" pinfunction="TIP_T" pintype="passive"/>
+      <node ref="R69" pin="2" pintype="passive"/>
+    </net>
+    <net code="66" name="OUT4" class="Default">
+      <node ref="J15" pin="T" pinfunction="TIP_T" pintype="passive"/>
+      <node ref="R71" pin="2" pintype="passive"/>
+    </net>
+    <net code="67" name="OUT5" class="Default">
+      <node ref="J16" pin="T" pinfunction="TIP_T" pintype="passive"/>
+      <node ref="R73" pin="2" pintype="passive"/>
+    </net>
+    <net code="68" name="P0" class="Default">
+      <node ref="R28" pin="1" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="1Y_2" pintype="output"/>
+    </net>
+    <net code="69" name="P1" class="Default">
+      <node ref="R29" pin="1" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="2Y_4" pintype="output"/>
+    </net>
+    <net code="70" name="P2" class="Default">
+      <node ref="R30" pin="1" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="3Y_6" pintype="output"/>
+    </net>
+    <net code="71" name="P3" class="Default">
+      <node ref="R31" pin="1" pintype="passive"/>
+      <node ref="U1" pin="8" pinfunction="4Y_8" pintype="output"/>
+    </net>
+    <net code="72" name="P4" class="Default">
+      <node ref="R32" pin="1" pintype="passive"/>
+      <node ref="U1" pin="10" pinfunction="5Y_10" pintype="output"/>
+    </net>
+    <net code="73" name="P5" class="Default">
+      <node ref="R33" pin="1" pintype="passive"/>
+      <node ref="U1" pin="12" pinfunction="6Y_12" pintype="output"/>
+    </net>
+    <net code="74" name="S0" class="Default">
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="D9" pin="3" pinfunction="K1/A2_3" pintype="passive"/>
+      <node ref="R40" pin="2" pintype="passive"/>
+      <node ref="R43" pin="1" pintype="passive"/>
+      <node ref="U4" pin="3" pinfunction="1+_3" pintype="input"/>
+    </net>
+    <net code="75" name="S1" class="Default">
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="D10" pin="3" pinfunction="K1/A2_3" pintype="passive"/>
+      <node ref="R41" pin="2" pintype="passive"/>
+      <node ref="R44" pin="1" pintype="passive"/>
+      <node ref="U4" pin="5" pinfunction="2+_5" pintype="input"/>
+    </net>
+    <net code="76" name="S2" class="Default">
+      <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="D11" pin="3" pinfunction="K1/A2_3" pintype="passive"/>
+      <node ref="R42" pin="2" pintype="passive"/>
+      <node ref="R45" pin="1" pintype="passive"/>
+      <node ref="U4" pin="10" pinfunction="3+_10" pintype="input"/>
+    </net>
+    <net code="77" name="V3" class="Default">
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="D10" pin="2" pinfunction="K2_2" pintype="passive"/>
+      <node ref="D11" pin="2" pinfunction="K2_2" pintype="passive"/>
+      <node ref="D2" pin="1" pintype="power_out"/>
+      <node ref="D3" pin="2" pinfunction="K2_2" pintype="passive"/>
+      <node ref="D4" pin="2" pinfunction="K2_2" pintype="passive"/>
+      <node ref="D5" pin="2" pinfunction="K2_2" pintype="passive"/>
+      <node ref="D6" pin="2" pinfunction="K2_2" pintype="passive"/>
+      <node ref="D7" pin="2" pinfunction="K2_2" pintype="passive"/>
+      <node ref="D8" pin="2" pinfunction="K2_2" pintype="passive"/>
+      <node ref="D9" pin="2" pinfunction="K2_2" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="R22" pin="1" pintype="passive"/>
+      <node ref="R23" pin="1" pintype="passive"/>
+      <node ref="R24" pin="1" pintype="passive"/>
+      <node ref="R25" pin="1" pintype="passive"/>
+      <node ref="R26" pin="1" pintype="passive"/>
+      <node ref="R27" pin="1" pintype="passive"/>
+      <node ref="TP3" pin="1" pintype="passive"/>
+      <node ref="U1" pin="14" pinfunction="VCC_14" pintype="power_in"/>
+      <node ref="U4" pin="4" pinfunction="V+_4" pintype="power_in"/>
+    </net>
+    <net code="78" name="V5" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="D1" pin="1" pintype="power_out"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="R56" pin="1" pintype="passive"/>
+      <node ref="R57" pin="1" pintype="passive"/>
+      <node ref="R58" pin="1" pintype="passive"/>
+      <node ref="R59" pin="1" pintype="passive"/>
+      <node ref="R60" pin="1" pintype="passive"/>
+      <node ref="R61" pin="1" pintype="passive"/>
+      <node ref="TP2" pin="1" pintype="passive"/>
+      <node ref="U2" pin="14" pinfunction="VCC_14" pintype="power_in"/>
+      <node ref="U3" pin="14" pinfunction="VCC_14" pintype="power_in"/>
+    </net>
+    <net code="79" name="X0" class="Default">
+      <node ref="J1" pin="2" pinfunction="2_2" pintype="output"/>
+      <node ref="R50" pin="1" pintype="passive"/>
+      <node ref="TP6" pin="1" pintype="passive"/>
+      <node ref="U2" pin="1" pinfunction="1A_1" pintype="input"/>
+    </net>
+    <net code="80" name="X1" class="Default">
+      <node ref="J1" pin="4" pinfunction="4_4" pintype="output"/>
+      <node ref="R51" pin="1" pintype="passive"/>
+      <node ref="U2" pin="3" pinfunction="2A_3" pintype="input"/>
+    </net>
+    <net code="81" name="X2" class="Default">
+      <node ref="J1" pin="6" pinfunction="6_6" pintype="output"/>
+      <node ref="R52" pin="1" pintype="passive"/>
+      <node ref="U2" pin="5" pinfunction="3A_5" pintype="input"/>
+    </net>
+    <net code="82" name="X3" class="Default">
+      <node ref="J1" pin="8" pinfunction="8_8" pintype="output"/>
+      <node ref="R53" pin="1" pintype="passive"/>
+      <node ref="U2" pin="9" pinfunction="4A_9" pintype="input"/>
+    </net>
+    <net code="83" name="X4" class="Default">
+      <node ref="J1" pin="10" pinfunction="10_10" pintype="output"/>
+      <node ref="R54" pin="1" pintype="passive"/>
+      <node ref="U2" pin="11" pinfunction="5A_11" pintype="input"/>
+    </net>
+    <net code="84" name="X5" class="Default">
+      <node ref="J1" pin="12" pinfunction="12_12" pintype="output"/>
+      <node ref="R55" pin="1" pintype="passive"/>
+      <node ref="U2" pin="13" pinfunction="6A_13" pintype="input"/>
+    </net>
+    <net code="85" name="unconnected-(J1-Pad5)" class="Default">
+      <node ref="J1" pin="5" pinfunction="5_5" pintype="passive+no_connect"/>
+    </net>
+    <net code="86" name="unconnected-(J1-Pad14)" class="Default">
+      <node ref="J1" pin="14" pinfunction="14_14" pintype="passive+no_connect"/>
+    </net>
+    <net code="87" name="unconnected-(J2-NORM-PadTN)" class="Default">
+      <node ref="J2" pin="TN" pinfunction="NORM_TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="88" name="unconnected-(J3-NORM-PadTN)" class="Default">
+      <node ref="J3" pin="TN" pinfunction="NORM_TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="89" name="unconnected-(J4-NORM-PadTN)" class="Default">
+      <node ref="J4" pin="TN" pinfunction="NORM_TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="90" name="unconnected-(J5-NORM-PadTN)" class="Default">
+      <node ref="J5" pin="TN" pinfunction="NORM_TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="91" name="unconnected-(J6-NORM-PadTN)" class="Default">
+      <node ref="J6" pin="TN" pinfunction="NORM_TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="92" name="unconnected-(J7-NORM-PadTN)" class="Default">
+      <node ref="J7" pin="TN" pinfunction="NORM_TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="93" name="unconnected-(J8-NORM-PadTN)" class="Default">
+      <node ref="J8" pin="TN" pinfunction="NORM_TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="94" name="unconnected-(J9-NORM-PadTN)" class="Default">
+      <node ref="J9" pin="TN" pinfunction="NORM_TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="95" name="unconnected-(J10-NORM-PadTN)" class="Default">
+      <node ref="J10" pin="TN" pinfunction="NORM_TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="96" name="unconnected-(J11-NORM-PadTN)" class="Default">
+      <node ref="J11" pin="TN" pinfunction="NORM_TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="97" name="unconnected-(J12-NORM-PadTN)" class="Default">
+      <node ref="J12" pin="TN" pinfunction="NORM_TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="98" name="unconnected-(J13-NORM-PadTN)" class="Default">
+      <node ref="J13" pin="TN" pinfunction="NORM_TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="99" name="unconnected-(J14-NORM-PadTN)" class="Default">
+      <node ref="J14" pin="TN" pinfunction="NORM_TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="100" name="unconnected-(J15-NORM-PadTN)" class="Default">
+      <node ref="J15" pin="TN" pinfunction="NORM_TN" pintype="passive+no_connect"/>
+    </net>
+    <net code="101" name="unconnected-(J16-NORM-PadTN)" class="Default">
+      <node ref="J16" pin="TN" pinfunction="NORM_TN" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

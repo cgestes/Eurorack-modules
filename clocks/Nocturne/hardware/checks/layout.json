@@ -1,0 +1,125 @@
+{
+  "Nocturne": {
+    "bypass_routes_mm": {
+      "U1": {
+        "cap": "C3",
+        "cap_return": 0.72,
+        "ic_return": 0.6625,
+        "rail": "V3",
+        "supply": 1.7825,
+        "supply_pin": "14"
+      },
+      "U2": {
+        "cap": "C4",
+        "cap_return": 0.72,
+        "ic_return": 0.6625,
+        "rail": "V5",
+        "supply": 2.1068,
+        "supply_pin": "14"
+      },
+      "U3": {
+        "cap": "C5",
+        "cap_return": 0.72,
+        "ic_return": 0.6625,
+        "rail": "V5",
+        "supply": 2.1068,
+        "supply_pin": "14"
+      },
+      "U4": {
+        "cap": "C6",
+        "cap_return": 0.72,
+        "ic_return": 1.1375,
+        "rail": "V3",
+        "supply": 1.9575,
+        "supply_pin": "4"
+      }
+    },
+    "cap_ground_pad_to_via_mm": {
+      "C1": 0.825,
+      "C2": 0.825,
+      "C3": 0.72,
+      "C4": 0.72,
+      "C5": 0.72,
+      "C6": 0.72,
+      "C7": 0.7324,
+      "C8": 1.3147,
+      "C9": 0.794
+    },
+    "comparison_tolerance_mm": 0,
+    "footprints": 117,
+    "gnd_vias": 254,
+    "gnd_vias_per_cm2": 5.876,
+    "min_slot_ratio": 2.1,
+    "minimum_required_hole_to_pad_mm": 0.15,
+    "offenders": [],
+    "pad_polygon_error_mode": "ERROR_OUTSIDE",
+    "pad_polygon_max_error_mm": 0.001,
+    "plated_slots": 45,
+    "probe_net_xy_mm": {
+      "TP1": [
+        "GND",
+        3.0,
+        105.45
+      ],
+      "TP2": [
+        "V5",
+        9.65,
+        105.45
+      ],
+      "TP3": [
+        "V3",
+        16.3,
+        105.45
+      ],
+      "TP4": [
+        "IO0",
+        22.95,
+        105.45
+      ],
+      "TP5": [
+        "ADC0",
+        29.6,
+        105.45
+      ],
+      "TP6": [
+        "X0",
+        36.25,
+        105.45
+      ]
+    },
+    "smd_pads": 247,
+    "supply_length_mm_by_width": {
+      "+3V3": {
+        "0.5": 13.91
+      },
+      "+5V": {
+        "0.5": 11.52
+      },
+      "V3": {
+        "0.16": 10.24,
+        "0.5": 192.08
+      },
+      "V5": {
+        "0.16": 9.83,
+        "0.5": 115.2
+      }
+    },
+    "tightest_hole_to_smd_pad_mm": 0.2123,
+    "vias": 336,
+    "vias_in_smd_pads": 0
+  },
+  "Panel": {
+    "matched_drills": 25
+  },
+  "sha256": {
+    "Nocturne/Control.kicad_sch": "e7ebb1c5ad90f29074a25b10e601a3b2215296f80041d083b00014f00de760d6",
+    "Nocturne/Inputs.kicad_sch": "8afec4fa076e4c141ca2027783818c65d498aeebf87b20945189fa0fcaccaa90",
+    "Nocturne/Nocturne.kicad_dru": "5ddf54025d6073b4d6faa69d93472e754b38339c36fe82041e0d879b8d9623bf",
+    "Nocturne/Nocturne.kicad_pcb": "0bd03409e1520cc3aa473236ee8c26894f73511f5fa1c6a0fc2a2d4e3602048e",
+    "Nocturne/Nocturne.kicad_pro": "2e7f2a28abcc8f1edb3cc66de9c8a937b76efd175d2c5626225437c8fed9f5d1",
+    "Nocturne/Nocturne.kicad_sch": "08c93eb5e0440c7a260579d9abc926d079dd173488f316cd19167033641666a9",
+    "Nocturne/Outputs.kicad_sch": "fea7bf43dc9b0461ce6eec9e950a667810bd60edc6c122a1d3e0d24024a5ebee",
+    "Panel/Panel.kicad_pcb": "3e92fe970f01145c2b3fb410b4418fcc7e6517789905e747d121eb4b9619dab8",
+    "Panel/Panel.kicad_pro": "fa0ab2a893ffcf99bd2b75688ac8cb90af45ce228d75d463e652a039f8d36c94"
+  }
+}

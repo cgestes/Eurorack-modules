@@ -1,0 +1,20 @@
+{
+  "cv_impedance_kohm": 127.0,
+  "cv_tau_us": 212.598425,
+  "cv_cutoff_hz": 748.617695,
+  "cv_adc_10v_low_v": 2.092696,
+  "cv_adc_10v_nominal_v": 2.125984,
+  "cv_adc_10v_high_v": 2.159658,
+  "cv_adc_12v_high_v": 2.591589,
+  "cv_minus_12v_clamp_bound_ma": 0.121212,
+  "trig_minus_12v_clamp_bound_ma": 0.448934,
+  "trig_series_at_12v_mw": 5.387205,
+  "trig_base_3v3_assuming_vbe_0v8_ua": 61.746915,
+  "short_to_gnd_per_channel_ma": 2.651515,
+  "opposing_minus12_per_channel_ma": 8.712121,
+  "opposing_minus12_per_resistor_mw": 76.660063,
+  "ideal_driver_100k_receiver_fraction": 0.980392,
+  "ideal_driver_10k_receiver_fraction": 0.833333,
+  "v5_six_shorts_lamps_bleed_x_bound_ma": 33.100551,
+  "v3_six_collectors_and_bleed_bound_ma": 3.690909
+}
