@@ -73,6 +73,11 @@ def blank_faces(folder):
             both.crop((margin + w + gap, margin, margin + 2 * w + gap, margin + h)))
 
 
+def blank_folders():
+    """The blanks that have a front and a reverse to show."""
+    return [f for f in sorted((REPO / "blanks").glob("*-*hp")) if (f / "front-back.png").exists() and f.name != "strips-1hp"]
+
+
 def jobs():
     """Yield (name, loader). A loader raises FileNotFoundError when its source is absent."""
     for name, box in doseur_edges():
@@ -80,10 +85,9 @@ def jobs():
         yield name + "-bare", lambda box=box: flat(REPO / "mixers/docs/panels/Bare.png", box)
     for name in NLC:
         yield name, lambda name=name: flat(REPO / "NLC" / name / "preview/panel-assembled.png")
-    for folder in sorted((REPO / "blanks").glob("*-*hp")):
-        if (folder / "front-back.png").exists() and folder.name != "strips-1hp":
-            yield folder.name, lambda folder=folder: blank_faces(folder)[0]
-            yield folder.name + "-rev", lambda folder=folder: blank_faces(folder)[1]
+    for folder in blank_folders():
+        yield folder.name, lambda folder=folder: blank_faces(folder)[0]
+        yield folder.name + "-rev", lambda folder=folder: blank_faces(folder)[1]
     for name, repo in TOIL_REPOS.items():
         yield name, lambda name=name, repo=repo: flat(TOIL / repo / "PanelDesign" / f"{name}-fitted.png")
     yield "tapage", lambda: flat(TREES / "clock-codex/clocks/Tapage/Tapage-10HP.png")

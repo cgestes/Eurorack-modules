@@ -4,6 +4,8 @@ Open [index.html](index.html) in a browser, or the copy at <https://cgestes.gith
 
 The page holds a Eurorack case. Fill it with our modules, the blanks, and the Toil and NLC modules, to see how a full MODUL.ARCORE system fits and plays before the hardware exists.
 
+A second page, [modules.html](modules.html), takes the modules one at a time: [the modules page](#the-modules-page).
+
 ## Three views
 
 - **Build.** Drag a module from the library into a row, or press **+ Add** to drop it in the smallest gap that fits. Drag a module to move it, press Delete to remove it, and use the arrow keys to nudge it one HP. To move several at once, Shift-click them or drag a box from beside the modules, then drag one of them: they stay as far from each other as they were. Cmd/Ctrl+A selects them all. Modules snap to whole HP and never overlap. **New idea** holds space for a module that only has a name and a width.
@@ -28,6 +30,61 @@ A module climbs four steps. Its entry in [modules.js](modules.js) says where it 
 | Functional | An engine drives it in the rack. Its jacks carry clock, CV and audio to the other modules. |
 
 Blanks sit outside the ladder.
+
+## The modules page
+
+[modules.html](modules.html) lists every module of the catalogue, with a search and a tab for each collection. A card opens one module. **Modules** in the header of the rack leads there, and **Deep dive** in the inspector opens the module that is selected.
+
+A module has up to six tabs. Each one has an address: `modules.html#doseur`, `#doseur/bench`, `#doseur/doc/doseur-circuit`.
+
+| Tab | Shows |
+| --- | --- |
+| About | Its stage, what it does in the rack, the next step, its expanders, and what the other tabs hold. |
+| Experiments | For a module with an engine. The patches to set up on its bench, and the cables that are on it. |
+| Curves | The laws of the module, drawn from the functions its engine plays with. A dot follows each knob of the bench. |
+| Panel | Every hole of the front, from the control map of its design. Point at a line and the hole is ringed on the front. |
+| Docs | Its README, and the circuit notes or the review when there are any. |
+| Pictures | The renders its folder keeps. A click opens one large. |
+
+A module without an engine shows its picture at full height, and both faces of a blank.
+
+### The bench
+
+A module with an engine is live, in a rack of one row: a **Source** on its left and a **Scope** on its right. They are bench instruments, not modules of the collection, and the library of the rack does not have them. Everything else is the rack: the same engines, the same cables, the same knobs.
+
+- **Source** has an oscillator from 0.05 Hz to 5 kHz in four shapes with level and offset, noise, a clock that gives triggers, gates or 24 pulses a beat, a gate button and a voltage from −10 to +10 V.
+- **Scope** draws four channels, over each other or in lanes. Under its screen it reads the levels and the frequency of each channel, and for a fast signal the level against channel 1 in decibels. A screen wider than half a second scrolls. A narrower one waits for a rising edge of the first channel that is patched.
+
+**Set up** on an experiment patches its cables, sets its controls and switches the power on. An expander goes on the bench from the toolbar, and an experiment that needs one brings it. Two expanders that sit in the same place, as X and J do beside Rastouille, take turns: the one that comes on sends the other off. A bench is saved in the browser as it was left, apart from the racks: its cables, its controls and the experiment it was set up for. Each bench is saved alone, so two tabs on two modules do not undo each other. **HOLD** on the Scope is not saved.
+
+### Experiments and curves
+
+What a module shows beyond its facts is a script in [focus/](focus/) that registers with `FOCUS.add(id, { experiments, views })`. [focus/doseur.js](focus/doseur.js) is the one to copy from.
+
+An experiment is `{ id, title, text, cables, set, needs }`. It is all data: opening a bench for the first time and pressing **Set up** do the same.
+
+| Part | Meaning |
+| --- | --- |
+| `text` | Markdown: what is patched, then numbered steps to do by hand. |
+| `cables` | `[['source.osc', 'doseur.in1L'], …]`, from an output to an input. The names before the dot are `source`, `scope` and the ids of the modules. |
+| `set` | The controls that differ from their rest position, as each engine saves them: `{ doseur: { vol1: 1 }, scope: { time: 2 } }`. Rastouille keeps its panel in one piece, so it takes a patch and what to change on it: `{ rastouille: { patch: 2, edit: { 1: { mode: 4, rate: 0 } } } }`, by channel from 0. |
+| `needs` | Expanders to put on the bench: `['nocturne']`. |
+
+A view is `{ id, title, text, table }` with `chart(lab)`, which returns `{ x, y, series, marks }` for the line chart of the page, or `draw(lab)`, which returns `{ el, update }` of its own. `lab` reads the bench: `ctl(module, key, fallback)`, `has(module)`, `cables()`, `view(module)` and `scope`, what the Scope last measured.
+
+The scripts share three helpers: `FOCUS.lanes(ms)` sets the Scope to one lane for each channel, `FOCUS.percent(label)` is the axis of a knob, and `FOCUS.legend(names)` names the series of a drawing. A number that an engine already knows comes from it: `RACK.state.engines.doseur.law`, the `MODE` numbers of Rastouille, the ratios of the Tapage page.
+
+A picture with stand-in voices gets one experiment without any script: its voices on the Scope, with the clock of the Source in their trigger inputs.
+
+A figure in a text has to be one the bench shows. `check-modules.cjs` sets every experiment up and measures the ones that quote figures.
+
+### Documents, pictures and control maps
+
+`rack/tools/docs.py` collects them into [docs/](docs/): the READMEs as Markdown inside scripts, so the page loads them from disk, the pictures as WebP of 1400 px at most, and the control map of each front. Run it again when a README, a render or a panel map changes. A document or a picture that has not changed is left as it is. The lists at the top of the script say which document goes to which module.
+
+A document is a copy, and says under its title where it comes from and when it was copied. Its pictures are copied with it. A link to another document of the page opens it there, and any other link goes to the file on GitHub. The folders of Tapage, Rastouille, Mini Rastouille and Cisaille are not committed on their branches yet: their documents are copied from the checkouts, and their links to other files are plain text until GitHub has them.
+
+The page uses [rack.js](rack.js) as it is. `RACK.bench(page)` mounts a rack without the header, the library and the inspector, always in Play, and hands the page `open(rack)`, `change(fn)`, `power(on)` and `zoom(px)`. `power` resolves to whether the sound runs. `RACK.module(definition)` adds a module that is not in the catalogue, as the bench instruments are. A module with `drawn: true` has no picture: its engine draws the whole front.
 
 ## Add or change a module
 
@@ -60,7 +117,7 @@ An engine is a script in [functional/](functional/) that registers with `RACK.en
 | Part | Role |
 | --- | --- |
 | `width(module)` | Panel width in mm that the jack coordinates refer to. |
-| `jacks(module)` | `[{id, x, y, dir, label}]` in mm. The rack puts a patch point on each one. |
+| `jacks(module)` | `[{id, x, y, dir, label}]` in mm. The rack puts a patch point on each one. An input may add `color`, the number of the colour its cable takes, as the Scope does for its traces. |
 | `mount(api)` | Draws the live front. Returns `{el, layout, idle, dispose}`, or nothing when another module draws it. |
 | `audio(api)` | Builds Web Audio nodes when the power is on. Returns `{in, out, set, plugged, tick, dispose}`. |
 | `hint` | One sentence for the Patch pane, shown while the engine is in the rack. |
@@ -98,6 +155,7 @@ The front is the player page of the modulator branch, which runs the firmware en
 - The outputs answer a jack 32 ms later. The firmware runs in the page, and that is the time the page may be held up.
 - RST does nothing yet, and the EOR jacks carry only the pulses of a quantized channel.
 - The panel has no mode selector. Click it and press M to step the selected channel through its modes.
+- A rack may ask for changes on top of its patch, under `edit`: `{ 1: { mode: 4, rate: 0 } }`, by channel from 0, with `mode`, `rate`, `shape`, `level` and `mod`. The engine makes them once its page is loaded, then keeps the panel they gave. The experiments of the modules page use it.
 - The panel is saved with the rack: the loaded patch, then every knob and setting a hand has changed since. A value kept for a mode, a shape or a custom scale that is not in use is not saved. It starts again from its default.
 
 ### Rastouille J · 12 HP
@@ -135,13 +193,14 @@ Clonk, Bongo Fury, Wavefreaker and Hypster are pictures with test sounds behind 
 
 ## Check
 
-Five scripts open the page in headless Chrome, play it with the mouse and measure the jacks:
+Six scripts open a page in headless Chrome, play it with the mouse and measure the jacks:
 
 - `check.cjs` builds and patches a rack, and measures the Doseur against the circuit tables.
 - `check-tapage.cjs` times the pulses of the clock to the sample. It takes a minute and a half.
 - `check-rastouille.cjs` measures the modulator against its firmware.
 - `check-joystick.cjs` measures J at the four outputs, exercises the demo, swaps X and J, and checks both layouts. Set `RACK_URL` to check a published copy.
 - `check-cogneuse.cjs` drives the study page and the module in the rack.
+- `check-modules.cjs` opens the list and every module of the modules page, reads every document, loads every picture, then sets every experiment up and measures it with the Scope of the bench. It takes a little over three minutes and needs no network: a picture that a README keeps on another site is not fetched.
 
 `check-cogneuse-sound.cjs` needs no browser. It runs the voice of Cogneuse in Node and measures pitch, decays, noise, scanner and jacks in a few seconds. Give it a folder to get the sounds as WAV files.
 
@@ -169,3 +228,5 @@ A browser keeps the racks of each address apart: the ones made on the deployed p
 - An engine that runs in the page, and not in the audio thread, can drift by a few milliseconds when the browser is busy.
 - A share link is long, about 2,400 characters for the default rack. A saved Rastouille panel adds about 350.
 - A tab that follows a change from another tab makes the fronts whose controls changed again. A Tapage or a Rastouille starts again there.
+- On the modules page the Scope reads a level over its last three measurements, six seconds at most. A pulse that comes less often shows as a steady voltage in between.
+- The documents of the modules page are copies. They are as old as the last run of `docs.py`.

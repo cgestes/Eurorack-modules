@@ -13,6 +13,10 @@ const { clamp, signal } = RACK;
 const RATE = 8000;                  // engine samples per second
 const DELAY = .032, MAX_DELAY = .1; // seconds from a jack to the outputs. It grows when the outputs keep running dry.
 const FREE_RUN = 2;                 // the patch of the page that moves with nothing plugged in
+// The modes of a channel and its knobs, as the page numbers them.
+const MODE = { LFO: 0, AD: 1, RND: 2, PING: 3, CV: 4 }, KNOB = { RATE: 0, SHAPE: 1, LEVEL: 2, MOD: 3 };
+/** One channel of a saved panel, by name. */
+const channel = row => ({ rate: row[0], shape: row[1], level: row[2], mod: row[3], mode: row[5] });
 const CH = [0, 1, 2, 3];
 const INPUTS = ['tr1', 'tr2', 'tr3', 'tr4', 'clk', 'rst', 'cv1', 'cv2', 'cv3', 'cv4', 'cv5', 'cv6'];
 const OUTPUTS = ['out1', 'out2', 'out3', 'out4', 'eor1', 'eor2', 'eor3', 'eor4'];
@@ -106,6 +110,8 @@ const BRIDGE = `({
     wasm.pitchControl(s.sel, 8, 0);
   },
   mode(i, m) { command(9, m, i); },
+  /** Turn a knob of a channel the way a hand on the page does: 0 RATE, 1 SHAPE, 2 LEVEL, 3 MOD. */
+  knob(i, j, f) { channels[i].p[j] = f; if (j === 3) sendX(); else wasm.pot(i, j, f); refresh(); plot(); },
   nextMode() { command(9, (read(selected(), 3) + 1) % modes.length); },
   patches: () => [...$('#presets').options].map(o => [+o.value, o.textContent]),
 })`;
@@ -193,6 +199,7 @@ function mount(api) {
   const stats = { delay: DELAY, dry: 0 };
   let page = null, root = null, io = null, events = [], live = false, next = 0, dried = 0, since = 0;
   let kept = '', timer = 0, gone = false;          // the panel as it was last saved or loaded
+  let editing = 0, asks = 0;                       // the next look at what was asked of the panel, and how many there were
 
   /** What the engine reads on a voltage input: 0 V with nothing plugged in, and the converter stops at ±10.24 V. */
   const reading = k => plug[k] ? clamp(volts[k], -10.24, 10.24) : 0;
@@ -311,6 +318,16 @@ function mount(api) {
     const levels = api.expander('rastouille-j')?.view?.levels || null;
     if (page && levels !== page.joy) page.drive(levels);
   }
+  // The engine believes a key after 15 ms, so the panel is read a moment after the hand.
+  function touched() { clearTimeout(timer); timer = setTimeout(() => { timer = 0; remember(); }, 120); }
+  /** Load a patch of the page, then the panel as a hand left it. Loading empties every jack, so each is fed again:
+      the power may be on, with cables in them. */
+  function load(k, panel) {
+    page.load(k, panel);
+    if (page.joy) page.drive(page.joy);        // loading took the gains of J away
+    INPUTS.forEach((id, i) => feed(i));
+    kept = JSON.stringify(page.snapshot());
+  }
   /** Keep the panel with the rack once a hand has changed it. */
   function remember() {
     const now = page.snapshot(), next = JSON.stringify(now);
@@ -318,21 +335,35 @@ function mount(api) {
     kept = next;
     api.set('panel', now);
   }
+  /** What a page that sets the rack up asks of the panel, on top of its patch: { channel: { mode, rate, shape, level, mod } }
+      under 'edit'. It is asked until the panel shows it, then forgotten: the panel is kept in its place. A front that
+      is closed too early asks again the next time. */
+  function edit() {
+    const asked = api.get('edit', null);
+    if (gone || !asked) return;
+    const now = page.snapshot().ch.map(channel);
+    let open = false;
+    for (const [i, wants] of Object.entries(asked)) for (const [key, value] of Object.entries(wants)) {
+      const want = key === 'mode' ? value : clamp(value, 0, 1);
+      if (!(key in (now[i] || {})) || Math.abs(now[i][key] - want) < 1e-4) continue;
+      open = true;
+      if (key === 'mode') page.mode(+i, want); else page.knob(+i, KNOB[key.toUpperCase()], want);
+    }
+    // The engine takes a mode a moment later. What it has not taken after five seconds it will not take.
+    if (open && ++asks < 40) return void (editing = setTimeout(edit, 120));
+    api.set('edit', null);
+    remember();
+  }
   ready.then(win => {
     if (gone) return;
     page = win.eval(BRIDGE);
     root = win.document.documentElement;
     page.take(idle);
     const panel = api.get('panel', null);
-    page.load(api.get('patch', FREE_RUN), whole(panel) ? panel : null);
-    kept = JSON.stringify(page.snapshot());
+    load(api.get('patch', FREE_RUN), whole(panel) ? panel : null);
+    edit();
     layout();
-    // Power or a patched cable can precede the player's WebAssembly startup.
-    INPUTS.forEach((id, i) => feed(i));
-    // The engine believes a key after 15 ms, so the panel is read a moment after the hand.
-    for (const type of ['pointerup', 'keyup', 'click', 'wheel', 'change']) {
-      win.addEventListener(type, () => { clearTimeout(timer); timer = setTimeout(remember, 120); });
-    }
+    for (const type of ['pointerup', 'keyup', 'click', 'wheel', 'change']) win.addEventListener(type, touched);
     // The mode menu of the page is in the part that is hidden. M steps the selected channel through the five modes.
     win.addEventListener('keydown', e => {
       if (e.key.toLowerCase() === 'm' && !e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey) page.nextMode();
@@ -342,18 +373,17 @@ function mount(api) {
   return {
     el: frame, ready, connect, layout,
     drive(levels) { page?.drive(levels); },
-    dispose() { gone = true; clearTimeout(timer); close(); },
+    dispose() { gone = true; clearTimeout(timer); clearTimeout(editing); close(); },
+    /** Keep now what a hand changed a moment ago: the rack is about to be closed. */
+    flush() { if (timer) { clearTimeout(timer); timer = 0; remember(); } },
     /** Load a patch of the page, by its number in patches(). It is saved with the rack, and the panel starts from it. */
     load(k) {
       api.set('patch', k);
       api.set('panel', null);
-      page.load(k);
-      if (page.joy) page.drive(page.joy);
-      kept = JSON.stringify(page.snapshot());
-      INPUTS.forEach((id, i) => feed(i));
+      load(k);
     },
     patches: () => page.patches(),
-    /** Set the mode of a channel: 0 LFO, 1 AD, 2 RND, 3 PING, 4 CV. */
+    /** Set the mode of a channel, one of MODE. */
     mode(channel, mode) { page.mode(channel, mode); },
   };
 }
@@ -361,6 +391,9 @@ function mount(api) {
 RACK.engine('rastouille', {
   hint: 'Rastouille: click its panel, then press M to step the selected channel through its five modes.',
   jacks: m => JACKS[m.id],
+  /** For a page that sets a panel up and explains it: the numbers of the modes, one channel of a saved panel by name,
+      and the seconds from a jack to the outputs. */
+  MODE, channel, delay: DELAY,
   mount,
   audio(api) {
     if (api.mod.id === 'rastouille') return api.view.connect(api.ctx);

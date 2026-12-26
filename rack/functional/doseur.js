@@ -46,27 +46,32 @@ const cvPoints = (() => {
 /** Gain of a VCA side for a command of 0 to +5 V. */
 const cvGain = volts => lin(interp(cvPoints, clamp(volts, 0, 5)));
 
+// Doseur CV. GR = 2K + BAL commands the right side, where K is the balance knob at 0 to +5 V, and GL = 10 − GR the left.
+const grOf = (knob, bal = 0) => 10 * knob + bal;
+const sideGain = (gr, right) => cvGain(right ? gr : 10 - gr);
+
 const curve = fn => Float32Array.from({ length: 8192 }, (_, i) => fn(-1 + 2 * i / 8191));
 const HARD = new Float32Array([-1, 1]);
 // Only Doseur CV reads these, so they are built when the first one powers on.
 let cvCurves;
 const curves = () => cvCurves ||= {
   vca: curve(x => cvGain(5 * x)),             // input is volts / 5
-  right: curve(x => cvGain(5 + 10 * x)),      // input is (GR − 5) / 10, with GR = 2K + BAL before limiting
-  left: curve(x => cvGain(5 - 10 * x)),       // GL = 10 − GR
+  right: curve(x => sideGain(5 + 10 * x, true)),      // input is (GR − 5) / 10, before limiting
+  left: curve(x => sideGain(5 + 10 * x, false)),
 };
 
 // Mute ramp. Closing is an RC charge read as decibels. Opening is faster, through a diode: these are the simulated times.
 const CLOSE_TAU = .0144, CLOSED = -100;
 const OPENING = [[0, CLOSED], [.0013, -20], [.007, -3], [.0216, -1], [.06, 0]];
 const openDb = t => interp(OPENING, t);
+const closeDb = (t, from = 0) => from + (CLOSED - from) * (1 - Math.exp(-t / CLOSE_TAU));
 const openTime = dB => interp(OPENING.map(([t, d]) => [d, t]), dB);
 
 function muteRamp(ctx, gains, open) {
   let state = { open, t0: 0, from: open ? 0 : CLOSED };
   const at = t => {
     const dt = Math.max(0, t - state.t0);
-    return state.open ? openDb(openTime(state.from) + dt) : state.from + (CLOSED - state.from) * (1 - Math.exp(-dt / CLOSE_TAU));
+    return state.open ? openDb(openTime(state.from) + dt) : closeDb(dt, state.from);
   };
   for (const g of gains) g.gain.value = open ? 1 : 0;
   return {
@@ -198,10 +203,10 @@ function cvAudio(api) {
   const five = k.source(5);
   CHANNELS.forEach((c, i) => {
     const bal = ins[`bcv${c}`] = k.gain(), vca = ins[`vca${c}`] = k.gain();
-    // GR = 2K + BAL, where K is the knob at 0 to +5 V. BAL rests at 0 V.
-    const knob = k.source(10 * api.get(`bal${c}`, REST.bal) - 5);
+    // The knob as GR − 5. BAL adds to it, and rests at 0 V.
+    const knob = k.source(grOf(api.get(`bal${c}`, REST.bal)) - 5);
     const balance = k.gain(.1), toLeft = k.shaper(shape.left), toRight = k.shaper(shape.right);
-    on[`bal${c}`] = v => knob.glide(10 * v - 5, .024);
+    on[`bal${c}`] = v => knob.glide(grOf(v) - 5, .024);
     knob.node.connect(balance);
     bal.connect(balance);
     balance.connect(toLeft);
@@ -299,7 +304,8 @@ RACK.engine('doseur', {
   mount,
   audio: api => ({ doseur: mixerAudio, 'doseur-cv': cvAudio, 'doseur-send': sendAudio })[api.mod.id](api),
   hint: 'What you hear is the headphone output of Doseur.',
-  /** The laws, for checks. */
-  law: { levelGain, cvGain },
+  /** The laws, for checks and for the curves of the modules page. Gains are ratios, the mute ramp is in dB against seconds.
+      balanceGain(knob, right, bal) is the gain of one side for a balance knob at 0 to 1 and the volts at BAL. */
+  law: { levelGain, cvGain, sendGain, balanceGain: (knob, right, bal) => sideGain(grOf(knob, bal), right), openDb, closeDb, clip: CLIP, peak: PEAK },
 });
 })();

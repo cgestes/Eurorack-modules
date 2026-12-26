@@ -5,7 +5,7 @@
    a copy of the transport, as the page's own monitor did, and hands them to a worklet that makes the pulses on the
    jacks. Signals are in volts.
 
-   What it uses inside the page: t, DEFAULTS, LENGTHS, DURATIONS, now, ext, selected, when, bars, sync(), act(),
+   What it uses inside the page: t, DEFAULTS, RATIOS, LENGTHS, DURATIONS, now, ext, selected, when, bars, sync(), act(),
    edge(), outputs(), trigger(), lockTempo(), pickOutput(), clampBpm(), and the elements #rack, #exp, #extBpm and
    #cv0 to #cv2. */
 (() => {
@@ -87,7 +87,7 @@ function maskOf(page, s, reset) {
 
 // Evaluated inside the page: what the engine reads and calls there.
 const BRIDGE = `({
-  t, DEFAULTS, sync, act, trigger, outputs, lockTempo,
+  t, DEFAULTS, RATIOS, sync, act, trigger, outputs, lockTempo,
   get now() { return now }, get ext() { return ext }, get selected() { return selected },
   /** What the panel is set to. A tempo on its way counts as reached. */
   state: () => ({ bpm: t.goal, length: t.nextLength ?? t.length, ramp: bars, when }),
@@ -115,6 +115,7 @@ function clockFront(api) {
   frame.el.style.visibility = 'hidden';               // the picture shows until the page is ready
   const view = {
     el: frame.el, clock, page: null, bank: null, pair: false,
+    ready: null,                // resolves when the page is there, and .page with it
     heard: [],                  // edges the page has reached since the jacks last looked: { tick, ms, mask }
     sent: {},                   // what each CV input last passed on to the page
     layout() {
@@ -142,7 +143,7 @@ function clockFront(api) {
     view.sent = {};
     if (view.page?.ext) view.page.trigger(0);
   }
-  frame.ready.then(win => {
+  view.ready = frame.ready.then(win => {
     if (gone) return;
     const page = win.eval(BRIDGE);
     // The tempo, the pattern length, WHEN and the ramp are saved with the rack when a hand changes them on the panel.

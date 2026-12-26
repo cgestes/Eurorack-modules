@@ -1,4 +1,4 @@
-/* What the check scripts share: headless Chrome on rack/index.html, a rack that does not change under them,
+/* What the check scripts share: headless Chrome on a page of rack/, a rack that does not change under them,
    the mouse, and the list of results.
 
    Every check runs against fixture.json, a copy of the default rack as it was when the checks were written.

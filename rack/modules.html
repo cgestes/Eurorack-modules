@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MODUL.ARCORE · Modules</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23101112'/><circle cx='8' cy='8' r='4.2' fill='none' stroke='%23f2c168' stroke-width='1.6'/><circle cx='8' cy='8' r='1.5' fill='%23f2c168'/></svg>">
+<link rel="stylesheet" href="rack.css">
+<style>
+/* The modules page. rack.css has the rack, the buttons, the tabs and the cards. */
+:root{--s1:#257de0;--s2:#f47230;--s3:#00b894}
+@media (prefers-color-scheme:dark){:root{--s1:#338ced;--s2:#e76624;--s3:#00a888}}
+.st-bench{--stc:#52a9ff}
+.app{grid-template-columns:minmax(0,1fr) clamp(420px,38vw,620px)}
+a.brand{text-decoration:none;color:inherit}
+[data-page="list"] .work,[data-page="list"] .side,[data-page="module"] .list{display:none}
+
+/* the list */
+.list{grid-column:1/-1;overflow:auto;padding:24px 28px 64px}
+.lhead h1,.mh h1{font:700 30px/1.05 var(--din);letter-spacing:.05em;text-transform:uppercase;margin:0}
+.lhead .lead{max-width:76ch;margin:8px 0 14px;font-size:13px}
+.lhead .lh{margin:0}
+.lhead .lh input{flex:none;width:240px}
+.lhead .tabs{margin:0}
+.groups h2{font:700 18px/1 var(--din);letter-spacing:.08em;text-transform:uppercase;margin:28px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.mc{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden;text-decoration:none;color:inherit}
+.mc:hover{border-color:var(--mute)}
+.mc:hover .shot img{filter:brightness(1.15)}
+.shot{display:flex;align-items:center;justify-content:center;height:167px;background:#070808}
+.shot img{height:141px;display:block}
+.shot .pic{margin:0;height:141px}
+.mt{display:flex;flex-direction:column;gap:5px;padding:10px 12px 12px}
+.mt b{font:700 17px/1.1 var(--din);letter-spacing:.05em;text-transform:uppercase}
+.md1{font-size:12px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.has{display:flex;gap:4px;margin-top:2px}
+.has i{font:normal 10.5px var(--mono);border:1px solid var(--line);border-radius:999px;padding:1px 7px;color:var(--mute)}
+
+/* the stage of one module: always dark, like a rack */
+.work{display:flex;flex-direction:column;min-width:0;min-height:0;background:#070808;color-scheme:dark;
+  --bg:#0e0e0f;--fg:#ecebe6;--card:#171719;--line:#2c2c30;--mute:#9a9993;--soft:#232326;--pri:#ecebe6;--pri-fg:#111;color:var(--fg)}
+.benchbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;background:#101112;border-bottom:1px solid var(--line)}
+.benchbar:empty{display:none}
+#stage,#still{flex:1;min-height:0}
+[data-stage="still"] #stage,[data-stage="bench"] #still{display:none}
+.rl{display:none}
+.mod.sel::after{display:none}
+#still{display:flex;align-items:center;justify-content:center;gap:28px;padding:24px;overflow:hidden}
+#still figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+#still .pic{height:calc(var(--u)*128.5);width:calc(var(--u)*var(--mm));margin:0;border-radius:2px;
+  box-shadow:0 0 0 1px rgba(128,128,128,.35),0 12px 40px rgba(0,0,0,.6)}
+#still .pic img{width:100%;height:100%}
+#still figcaption{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8a867b}
+.hole{position:absolute;width:calc(var(--u)*9);aspect-ratio:1;margin:calc(var(--u)*-4.5) 0 0 calc(var(--u)*-4.5);border-radius:50%}
+.hole:hover{box-shadow:0 0 0 2px #ffd76a,0 0 12px rgba(255,215,106,.7)}
+.spot{position:absolute;z-index:6;pointer-events:none;width:calc(var(--u)*11);aspect-ratio:1;margin:calc(var(--u)*-5.5) 0 0 calc(var(--u)*-5.5);
+  border-radius:50%;box-shadow:0 0 0 max(2px,calc(var(--u)*.7)) #ffd76a,0 0 calc(var(--u)*6) rgba(255,215,106,.8)}
+
+/* the side of one module */
+.side{display:block;padding:18px 20px 48px}
+.tabs.big{margin:14px 0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.tabs.big a{font-size:13px;padding:3px 11px}
+.tab{font-size:13px}
+.tab h4{font-size:13.5px;font-weight:700;margin:0}
+.tab h4.sub{margin:20px 0 8px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.tab .lead{margin:0 0 12px}
+.chips{display:inline-flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;text-decoration:none;color:inherit;
+  font-weight:600;font-size:12px;background:var(--card)}
+.chip:hover{border-color:var(--mute)}
+.here{margin-top:16px}
+.here ul{margin:6px 0 0;padding-left:18px;display:grid;gap:3px}
+.here a{color:inherit}
+.xp,.view{padding:12px 14px;margin-bottom:10px}
+.xp.now{border-color:var(--gold)}
+.xh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.md p,.md ul,.md ol{margin:8px 0 0}
+.md ul,.md ol{padding-left:20px}
+.md li+li{margin-top:3px}
+.md code{background:var(--soft);border-radius:4px;padding:0 4px}
+.md pre{background:var(--soft);border-radius:6px;padding:10px;overflow:auto;margin:10px 0 0}
+.md pre code{background:none;padding:0}
+.md a{color:inherit;text-decoration:underline;text-decoration-color:var(--mute);text-underline-offset:2px}
+.md img{max-width:100%;height:auto;border-radius:4px;display:block;margin:10px 0}
+.md hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.md details{margin-top:10px}
+.md summary{cursor:pointer;font-weight:600}
+img.zoom{cursor:zoom-in}
+.doc h3{margin:0}
+.doc h4{font-size:15px;margin:24px 0 0}
+.doc h5,.doc h6{font-size:13px;margin:18px 0 0}
+.doc .from{font-size:11.5px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:10px;margin:0 0 14px}
+.tw{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;font-size:12px}
+th,td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600;white-space:nowrap}
+.holes{width:100%}
+.holes tr:hover{background:var(--soft)}
+.num{font:11px var(--mono);color:var(--mute);white-space:nowrap;text-align:right}
+.gallery{display:grid;gap:16px}
+.gallery figure{margin:0}
+.gallery img{width:auto;height:auto;max-width:100%;max-height:min(460px,60vh);border-radius:6px;background:#101112;display:block}
+.gallery figcaption{font-size:12px;color:var(--mute);margin-top:5px}
+#lightbox:empty{display:none}
+#lightbox{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  padding:24px;cursor:zoom-out}
+#lightbox img{max-width:100%;max-height:calc(100% - 40px);object-fit:contain}
+#lightbox p{color:#ddd;font-size:13px}
+
+/* curves */
+.chart{position:relative;margin-top:10px}
+.plot{display:block;width:100%;height:auto;touch-action:none}
+.plot .grid{stroke:var(--soft);fill:none}
+.plot .tick{font:10.5px var(--mono);fill:var(--mute)}
+.plot .axis{font:11px var(--sans);fill:var(--mute)}
+.plot .cross{stroke:var(--mute);fill:none}
+.plot .dot{stroke:var(--card);stroke-width:2}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;margin-bottom:4px}
+.legend span,.tip span{display:flex;align-items:center;gap:6px}
+.lk{display:inline-block;width:14px;height:0;border-top:2px solid var(--c);flex:none}
+.tip{position:absolute;z-index:3;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:12px;
+  display:grid;gap:2px;box-shadow:0 4px 14px rgba(0,0,0,.18);white-space:nowrap}
+.tip[hidden]{display:none}
+.values{margin-top:8px;font-size:12px}
+.values summary{cursor:pointer;color:var(--mute)}
+@media (max-width:900px){
+  .work{height:78vh}
+  .list{padding:16px}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app" data-view="play" data-page="list">
+  <header class="bar">
+    <a class="brand" href="#">MODUL.ARCORE<b>MODULES</b></a>
+    <span class="grp" id="crumbs"></span>
+    <span class="sp"></span>
+    <a class="btn" href="index.html" title="Build and play a whole system">Rack</a>
+  </header>
+  <main class="list" id="list"></main>
+  <main class="work">
+    <div class="benchbar" id="benchbar"></div>
+    <div class="stage" id="stage"><div class="case"><div class="rack" id="rack"></div></div></div>
+    <div id="still"></div>
+  </main>
+  <aside class="side" id="side"></aside>
+</div>
+<div id="toast"></div>
+<div id="lightbox"></div>
+
+<script src="modules.js?c1"></script>
+<script src="docs/index.js"></script>
+<script src="rack.js?c2"></script>
+<script src="functional/doseur-map.js"></script>
+<script src="functional/doseur.js?c2"></script>
+<script src="functional/standin.js"></script>
+<script src="functional/tapage.js?c2"></script>
+<script src="functional/rastouille.js?j13"></script>
+<script src="functional/rastouille-j.js"></script>
+<script src="functional/cogneuse.js"></script>
+<script src="functional/bench.js"></script>
+<script src="focus.js"></script>
+<script src="focus/doseur.js"></script>
+<script src="focus/tapage.js"></script>
+<script src="focus/rastouille.js"></script>
+<script>FOCUS.start();</script>
+</body>
+</html>

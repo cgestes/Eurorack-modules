@@ -1,5 +1,7 @@
 /* MODUL.ARCORE rack: build a rack, patch it, play the functional modules.
-   A classic script so the page opens from disk. Engines register with RACK.engine(). */
+   A classic script so the page opens from disk. Engines register with RACK.engine().
+   index.html is the rack page: RACK.start(). Another page can hold one rack of its own, with no library and
+   no saved racks: RACK.bench(), as modules.html does around a single module. */
 window.RACK = (() => {
 'use strict';
 
@@ -45,6 +47,7 @@ let tab = 'own', query = '';
 let linked = new Map();     // u of an expander -> u of its module, from link()
 const undo = [], redo = [];
 const mods = new Map();     // u -> { el, api, view, audio, jacks, key }
+let host = null;            // the page around a bench: { render(), save(rack), control(u, key, value) }. Null on the rack page.
 
 function ideaAsModule(i) {
   return i && {
@@ -102,10 +105,11 @@ function loadDb() {
 
 let saveTimer = 0;
 function save() {
+  if (host) return host.save?.(rack);
   db.racks[db.current] = rack;
   try { localStorage.setItem(STORE, JSON.stringify(db)); } catch { /* private mode */ }
 }
-function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(save, 300); }
+function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(() => { saveTimer = 0; save(); }, 300); }
 
 function freeName(base) {
   let name = base, n = 2;
@@ -193,6 +197,11 @@ function settle() {
     return eng ? eng.jacks(m).some(k => k.id === j && k.dir === dir) : !!m.engine;
   };
   rack.cables = rack.cables.filter(c => item(c.a[0]) && item(c.b[0]) && jackOf(c.a, 'out') && jackOf(c.b, 'in'));
+  // An input may name the colour of its cable, as a scope does for the trace it draws.
+  for (const c of rack.cables) {
+    const m = mod(item(c.b[0]).id), color = engines[m.engine]?.jacks(m).find(k => k.id === c.b[1])?.color;
+    if (color != null) c.c = color;
+  }
   for (const u of Object.keys(rack.ctl)) if (!item(u)) delete rack.ctl[u];
   if (sel?.us) sel = selOf(sel.us.filter(item));
   linked = link();
@@ -202,7 +211,12 @@ function settle() {
 }
 /** Open another rack. Every front is made again: its knobs and its engine belong to the rack that was open. */
 function openRack(next) {
-  rack = tidy(next);
+  const opened = tidy(next);       // it throws here, before anything is touched
+  // A front may hold a change back for a moment. It hands it in while its rack is still the one that is open.
+  for (const rec of mods.values()) rec.view?.flush?.();
+  // A page keeps each of its racks apart: what waited to be saved is saved now, as the rack it belongs to.
+  if (host && saveTimer) { clearTimeout(saveTimer); saveTimer = 0; save(); }
+  rack = opened;
   for (const rec of mods.values()) discard(rec);
   mods.clear();
   settle();
@@ -287,6 +301,7 @@ function apiFor(u) {
       (rack.ctl[u] ||= {})[k] = v;
       rack.at = Date.now();
       mods.get(u)?.audio?.set?.(k, v);
+      host?.control?.(u, k, v);
       saveSoon();
     },
     /** The record { api, view, audio } of the module this one expands, and of its own expander of a kind. */
@@ -311,6 +326,23 @@ function apiFor(u) {
 }
 
 // ---------------------------------------------------------------- hardware drawing for engines
+
+// The gradients and the knob cap that hw draws with. A page gets them once, when its rack is mounted.
+const HW_DEFS = `
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="hw-lever"><stop stop-color="#656862"/><stop offset=".36" stop-color="#eeeee4"/><stop offset="1" stop-color="#747871"/></linearGradient>
+<radialGradient id="hw-knob" cx=".42" cy=".34" r=".66"><stop stop-color="#343938"/><stop offset=".6" stop-color="#191c1c"/><stop offset="1" stop-color="#0b0c0c"/></radialGradient>
+<linearGradient id="hw-steel" x2="1" y2="1"><stop stop-color="#eeeee5"/><stop offset=".26" stop-color="#838881"/><stop offset=".56" stop-color="#e4e6df"/><stop offset=".80" stop-color="#767a71"/><stop offset="1" stop-color="#bebfb6"/></linearGradient>
+<radialGradient id="hw-red" cx=".4" cy=".36" r=".7"><stop stop-color="#ff7a58"/><stop offset="1" stop-color="#a81f12"/></radialGradient>
+<radialGradient id="hw-green" cx=".4" cy=".36" r=".7"><stop stop-color="#7dffb2"/><stop offset="1" stop-color="#17a45c"/></radialGradient>
+<g id="hw-cap">
+<circle r="5.9" fill="url(#hw-knob)" stroke="#60625d" stroke-width=".16"/>
+<circle r="5.53" stroke="#555854" stroke-dasharray=".16 .805" stroke-width=".46" fill="none"/>
+<circle r="5.05" fill="#1c1e1e" stroke="#474c45" stroke-width=".16"/>
+<circle r="4.48" fill="#2b2e2f" stroke="#101210" stroke-width=".2"/>
+<path d="M0 -5.57 V-2.96" stroke="#f8f6ea" stroke-width=".46" stroke-linecap="round"/>
+</g>
+</defs></svg>`;
 
 const hw = {
   svg: (w, ...kids) => sv('svg', { viewBox: `0 0 ${w} ${PH}`, preserveAspectRatio: 'none' }, kids),
@@ -423,6 +455,7 @@ function layoutViews() { for (const rec of mods.values()) rec.view?.layout?.(); 
 const picture = (m, it, bare) => `panels/${m.id}${it?.flip ? '-rev' : bare && m.bare && engines[m.engine] ? '-bare' : ''}.webp`;
 function faceOf(m, it, bare) {
   if (m.stage === 'idea') return el('div', { class: 'ideaface' }, el('b', { text: m.name }), el('i', { text: `Idea · ${m.hp} HP` }), el('span', { text: m.note || '' }));
+  if (m.drawn) return el('div', { class: 'face' });       // no picture: its engine draws all of it
   return el('img', { class: 'face', src: picture(m, it, bare), alt: m.name, draggable: 'false' });
 }
 
@@ -519,6 +552,7 @@ function renderCables() {
 // ---------------------------------------------------------------- render: header, library, inspector
 
 function renderHeader() {
+  if (host) return host.render?.();
   const total = rack.rows * rack.hp, n = used();
   $('#app').dataset.view = view;
   $('#rackbtn').textContent = `${rack.name} ▾`;
@@ -576,19 +610,25 @@ function jackName([u, j]) {
   const it = item(u);
   return it ? [el('b', { text: mod(it.id).name }), ' ', mods.get(u)?.jacks.get(j)?.label || j] : '?';
 }
-function renderPatch() {
+/** The cables of the rack, each with a button that removes it, then what the engines in the rack say about themselves. */
+function patchList() {
   // Each engine in the rack may say one thing about itself.
   const hints = [...new Set(rack.items.map(i => engines[mod(i.id).engine]?.hint).filter(Boolean))];
   return [
-    el('h2', { text: 'Patch' }),
-    el('p', { class: 'lead', text: 'Modules with live jacks run when the power is on. Drag from one jack to another to patch a cable. Pull a cable off an input, or double-click it, to remove it.' }),
     rack.cables.length
       ? el('ul', { class: 'pl' }, rack.cables.map((c, i) => el('li', {},
         el('i', { class: 'cb', style: `--c:${colorOf(c.c)}` }),
         el('span', {}, jackName(c.a), ' → ', jackName(c.b)),
-        el('button', { class: 'x', 'data-cut': i, title: 'Remove this cable', text: '×' }))))
+        el('button', { class: 'x', title: 'Remove this cable', text: '×', onclick: () => change(() => rack.cables.splice(i, 1)) }))))
       : el('p', { class: 'empty', text: 'No cables yet.' }),
     hints.map(text => el('p', { class: 'note', text })),
+  ];
+}
+function renderPatch() {
+  return [
+    el('h2', { text: 'Patch' }),
+    el('p', { class: 'lead', text: 'Modules with live jacks run when the power is on. Drag from one jack to another to patch a cable. Pull a cable off an input, or double-click it, to remove it.' }),
+    patchList(),
   ];
 }
 function renderStages() {
@@ -626,6 +666,7 @@ function select(next) {
   if (JSON.stringify(next) === JSON.stringify(sel)) return;
   sel = next;
   showPicked();
+  if (host) return host.render?.();
   for (const t of $('#pane').querySelectorAll('.tile[data-id]')) t.classList.toggle('sel', t.dataset.id === sel?.id);
   renderInspector();
 }
@@ -662,6 +703,8 @@ function renderInspector() {
       it && m.reverse ? el('button', { class: 'btn', 'data-act': 'flip', text: it.flip ? `Flip to ${m.name}` : `Flip to ${m.reverse}` }) : null,
       it ? el('button', { class: 'btn', 'data-act': 'copy', text: 'Duplicate' }) : null,
       idea ? el('button', { class: 'btn', 'data-act': 'forget', text: 'Delete idea' }) : null,
+      // The page of the module, for the ones of the catalogue: documents, pictures, curves and a bench.
+      m.custom ? null : el('a', { class: 'btn link', href: `modules.html#${m.id}`, title: 'Its documents, its pictures and, with an engine, a bench to experiment on', text: 'Deep dive' }),
       (m.links || []).map(([label, href]) => el('a', { class: 'btn link', href, target: '_blank', rel: 'noopener', text: `${label} ↗` }))),
   ];
   if (!keep) return box.replaceChildren(...kids);
@@ -731,6 +774,7 @@ function ideaForm() {
 function render() {
   renderRack();
   renderHeader();
+  if (host) return;         // the page around a bench draws the rest
   renderPane();
   renderInspector();
 }
@@ -860,7 +904,7 @@ function trackCable(e, btn) {
 // ---------------------------------------------------------------- sound
 
 const audio = { ctx: null, on: false, speaker: null, worklets: [], frame: 0, built: null, wired: [] };
-let starting = null;
+let starting = null, wanted = false;     // a start in progress, and whether the sound is still wanted when it ends
 
 /** Make the audio context, once. Nothing of it is kept when the browser refuses a part. */
 async function makeContext() {
@@ -878,12 +922,13 @@ async function makeContext() {
   beat.port.onmessage = () => { if (document.hidden) tick(); };
   Object.assign(audio, { ctx, speaker });
 }
-/** Two presses in a row share one start. */
+/** Two presses in a row share one start. A start takes a moment: the sound comes on only if it is still wanted then. */
 function powerOn() {
+  wanted = true;
   return starting ||= (async () => {
     if (!audio.ctx) await makeContext();
     await audio.ctx.resume();
-    if (view !== 'play') return audio.ctx.suspend();        // the view was left while the sound started
+    if (view !== 'play' || !wanted) return audio.ctx.suspend();     // the view was left, or the power switched off, meanwhile
     audio.on = true;
     buildGraph();
     cancelAnimationFrame(audio.frame);
@@ -892,7 +937,10 @@ function powerOn() {
     renderHeader();
   })().finally(() => { starting = null; });
 }
+/** Switch the sound on, and say so when the browser refuses. Resolves to whether it runs. */
+const switchOn = () => powerOn().then(() => audio.on, err => { console.error(err); toast('The browser refused to start the sound'); return false; });
 function powerOff() {
+  wanted = false;
   audio.on = false;
   dropGraph();
   audio.ctx?.suspend();
@@ -1110,7 +1158,8 @@ function setZoom(px) {
   renderHeader();
 }
 
-function wire() {
+/** What a rack answers to on any page: presses on its modules, jacks and cables, the keys, and the size of its window. */
+function wireRack() {
   // A press that starts on the page keeps its moves over a player frame, which would swallow them.
   for (const type of ['pointerdown', 'pointerup', 'pointercancel']) addEventListener(type, e => rackEl.classList.toggle('held', e.type === 'pointerdown'), true);
 
@@ -1144,6 +1193,28 @@ function wire() {
     if (rack.cables.some(hit)) change(() => { rack.cables = rack.cables.filter(c => !hit(c)); });
   });
 
+  addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea,select')) return;
+    const cmd = e.metaKey || e.ctrlKey;
+    if (cmd && e.key.toLowerCase() === 'z') { e.preventDefault(); return e.shiftKey ? restore(redo, undo) : restore(undo, redo); }
+    if (e.key === 'Escape') return select(null);
+    if (view !== 'build') return;
+    if (cmd && e.key.toLowerCase() === 'a') { e.preventDefault(); return select(selOf(rack.items.map(i => i.u))); }
+    const its = picked();
+    if (!its.length) return;
+    if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); return removeItems(sel.us); }
+    const step = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    // One HP sideways. To the next row, as close to straight up or down as there is room.
+    const [rows, hp] = step, by = rows ? nearestRoom(its, rows, 0) : hp;
+    if (by != null) moveItems(sel.us, rows, by);
+  });
+  new ResizeObserver(() => { if (fit) { scale(); layoutViews(); } }).observe($('#stage'));
+}
+
+/** The header, the library and the inspector of the rack page, and the racks another tab saves. */
+function wirePage() {
   $('#pane').addEventListener('pointerdown', e => {
     const t = e.target.closest('.tile[data-id]');
     if (!t || e.button || e.target.closest('.tb')) return;
@@ -1151,10 +1222,9 @@ function wire() {
     trackDrag(e, [{ id: t.dataset.id, row: 0, x: 0 }], mod(t.dataset.id).hp * HP / 2);
   });
   $('#pane').addEventListener('click', e => {
-    const add = e.target.closest('[data-add]'), t = e.target.closest('.tile'), tabBtn = e.target.closest('[data-tab]'), cut = e.target.closest('[data-cut]');
+    const add = e.target.closest('[data-add]'), t = e.target.closest('.tile'), tabBtn = e.target.closest('[data-tab]');
     if (add) return addModule(add.dataset.add);
     if (tabBtn) { tab = tabBtn.dataset.tab; return renderPane(); }
-    if (cut) return change(() => rack.cables.splice(+cut.dataset.cut, 1));
     if (!t) return;
     select(t.dataset.new ? { fresh: true } : { id: t.dataset.id });
     if (t.dataset.new) $('#insp input').focus();
@@ -1173,7 +1243,7 @@ function wire() {
   });
 
   $('#views').addEventListener('click', e => { const v = e.target.dataset.v; if (v) setView(v); });
-  $('#power').addEventListener('click', () => audio.on ? powerOff() : powerOn().catch(err => { console.error(err); toast('The browser refused to start the sound'); }));
+  $('#power').addEventListener('click', () => audio.on ? powerOff() : switchOn());
   $('#rackbtn').addEventListener('click', e => { e.stopPropagation(); openMenu(); });
   addEventListener('click', e => { if (!e.target.closest('#rackmenu')) $('#rackmenu').classList.remove('open'); });
   $('#rowsdown').addEventListener('click', () => {
@@ -1202,24 +1272,6 @@ function wire() {
     addRack(data.name || file.name.replace(/\.rack\.json$|\.json$/, ''), data);
   });
 
-  addEventListener('keydown', e => {
-    if (e.target.closest('input,textarea,select')) return;
-    const cmd = e.metaKey || e.ctrlKey;
-    if (cmd && e.key.toLowerCase() === 'z') { e.preventDefault(); return e.shiftKey ? restore(redo, undo) : restore(undo, redo); }
-    if (e.key === 'Escape') return select(null);
-    if (view !== 'build') return;
-    if (cmd && e.key.toLowerCase() === 'a') { e.preventDefault(); return select(selOf(rack.items.map(i => i.u))); }
-    const its = picked();
-    if (!its.length) return;
-    if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); return removeItems(sel.us); }
-    const step = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key];
-    if (!step) return;
-    e.preventDefault();
-    // One HP sideways. To the next row, as close to straight up or down as there is room.
-    const [rows, hp] = step, by = rows ? nearestRoom(its, rows, 0) : hp;
-    if (by != null) moveItems(sel.us, rows, by);
-  });
-
   // Another tab saved. Take its racks. The rack that is open here follows the tab where it changed last.
   addEventListener('storage', e => {
     if (e.key !== STORE || !e.newValue) return;
@@ -1232,15 +1284,22 @@ function wire() {
     rack = newer;
     settle();
   });
-  new ResizeObserver(() => { if (fit) { scale(); layoutViews(); } }).observe($('#stage'));
 }
 
-function start() {
+/** Take the #rack of the page, inside its #stage. */
+function mountRack() {
   rackEl = $('#rack');
+  document.body.insertAdjacentHTML('beforeend', HW_DEFS);
   for (const [k, v] of Object.entries({ hpmm: HP, ph: PH, top: TOP, pitch: PITCH })) rackEl.style.setProperty('--' + k, v);
   cablesEl = sv('svg', { class: 'cables', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
+  wireRack();
+}
+
+/** The rack page. */
+function start() {
+  mountRack();
   db = loadDb();
-  wire();
+  wirePage();
   // A named example opens as a new rack, just like a shared link. Leave the user's other racks intact.
   const engine = engines[location.hash.slice(1)];
   if (engine?.example) {
@@ -1253,12 +1312,37 @@ function start() {
   toast(`Opened “${rack.name}” from the link`);
 }
 
+/** One rack inside another page, always in Play: the page has #rack in #stage under an element with data-view="play",
+    and #toast. It draws what it shows around the rack in page.render(), keeps the rack in page.save(rack), and hears
+    of every control a hand moves in page.control(u, key, value). */
+function bench(page) {
+  const empty = () => ({ rows: 1, hp: 1, items: [] });
+  host = page;
+  view = 'play';
+  rack = tidy(empty());       // nothing on the bench until open()
+  mountRack();
+  return {
+    /** Put this rack on the bench, or clear the bench. Every front is made again, with its engine. */
+    open(next = empty()) { undo.length = redo.length = 0; sel = null; openRack(next); },
+    /** Change the rack on the bench, as one step for undo. fn gets the rack. */
+    change(fn) { change(() => fn(rack)); },
+    /** Switch the sound on or off. Resolves to whether it runs: the page is told when the browser refuses. */
+    power: async on => on ? switchOn() : (powerOff(), false),
+    /** Zoom to this many pixels per mm, or fit the stage when none is given. */
+    zoom: setZoom,
+  };
+}
+
 return {
-  start, hw, sv, clamp, HP, signal, embed,
+  start, bench, hw, el, sv, clamp, HP, PH, signal, embed,
+  // What the modules page shows the way the rack does.
+  COLORS, STAGE, ladder, toast, patchList, panelWidth,
   /** Called by rack/vendor/<name>.js with the source of a player page. */
   vendor(name, html) { vendor[name] = html; },
   /** Register what drives a module: { jacks(module), mount(api), audio(api), width(module), hint }. */
   engine(name, def) { engines[name] = def; },
+  /** One more module for the catalogue, outside the library: the instruments of a bench. */
+  module(def) { catalogue.set(def.id, def); },
   /** Source of an AudioWorklet module, loaded when the sound first starts. */
   worklet(code) { audio.worklets.push(code); },
   /** { ctx, speaker } for a page that plays one engine without a rack. Call it from a click. */
@@ -1268,6 +1352,6 @@ return {
     return audio;
   },
   /** A look inside, for checks and for the console. */
-  get state() { return { rack, view, sel, audio, mods, engines }; },
+  get state() { return { rack, view, sel, audio, mods, engines, fit, unit: uPx }; },
 };
 })();

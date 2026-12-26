@@ -5,229 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MODUL.ARCORE · Rack</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23101112'/><circle cx='8' cy='8' r='4.2' fill='none' stroke='%23f2c168' stroke-width='1.6'/><circle cx='8' cy='8' r='1.5' fill='%23f2c168'/></svg>">
-<style>
-:root{
-  color-scheme:light dark;
-  --bg:#f4f3ef;--fg:#191918;--card:#fff;--line:#dcdad2;--mute:#6d6b64;--soft:#ebe9e2;
-  --pri:#191918;--pri-fg:#fff;--gold:#b8860b;
-  --din:"DIN Condensed","DIN Alternate","Bahnschrift","Roboto Condensed","Arial Narrow",sans-serif;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-@media (prefers-color-scheme:dark){:root{
-  --bg:#0e0e0f;--fg:#ecebe6;--card:#171719;--line:#2c2c30;--mute:#9a9993;--soft:#232326;
-  --pri:#ecebe6;--pri-fg:#111;--gold:#e2b23f;
-}}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--fg);font:13px/1.45 var(--sans);overflow:hidden}
-h2,h3,p,ol,ul,dl,dd{margin:0}
-button,select,input,textarea{font:inherit;color:inherit}
-.st-idea{--stc:#8f97a8}.st-panel{--stc:#cf7d43}.st-playable{--stc:#e8b93c}.st-functional{--stc:#3ecb7d}.st-blank{--stc:#77746c}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--stc);flex:none}
-.st-idea .dot{background:transparent;border:1.5px dashed var(--stc)}
-
-.app{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 404px;height:100%}
-.bar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:9px 14px;
-  border-bottom:1px solid var(--line);background:var(--card)}
-.brand{font:700 20px/1 var(--din);letter-spacing:.09em;white-space:nowrap;padding-top:3px}
-.brand b{color:var(--mute);font-weight:400;margin-left:.35em}
-.grp{display:inline-flex;align-items:center;gap:4px}
-.sp{flex:1}
-.btn,.dd{display:inline-flex;align-items:center;gap:5px;height:28px;border:1px solid var(--line);border-radius:6px;
-  background:var(--card);padding:0 10px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
-.dd{padding-right:6px;font-weight:500}
-.btn:hover,.dd:hover{background:var(--soft)}
-.btn:disabled{opacity:.4;cursor:default;background:var(--card)}
-.btn.pri{background:var(--pri);color:var(--pri-fg);border-color:transparent}
-.btn.sq{width:28px;padding:0;justify-content:center}
-.btn.on{background:#1f9d5b;color:#fff;border-color:transparent}
-.btn.link{font-weight:500;color:var(--mute)}
-a.btn{text-decoration:none;color:inherit}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.seg button{height:26px;border:0;background:var(--card);padding:0 12px;font-size:12px;font-weight:600;color:var(--mute);cursor:pointer}
-.seg button+button{border-left:1px solid var(--line)}
-.seg button:hover{background:var(--soft)}
-.seg button.on{background:var(--pri);color:var(--pri-fg)}
-.meter{font:12px/1 var(--mono);color:var(--mute);white-space:nowrap}
-.meter b{color:var(--fg);font-size:14px}
-.lbl{font-size:11px;color:var(--mute)}
-[data-view="build"] .only-play,[data-view="stages"] .only-play{display:none!important}
-
-/* rack: a fixed dark palette, the panels are black and gold.
-   Lengths are mm times --u, the pixels per mm. rack.js sets --u and the mm of a HP, a panel and a row on .rack. */
-/* .case is the dark space around the rack. It fills the stage and scrolls in it: the scroll bars are not part of it. */
-.stage{overflow:auto;background:#070808;display:flex;flex-direction:column}
-.case{flex:1 0 auto;min-width:max-content;display:flex;padding:18px;user-select:none;-webkit-user-select:none}
-.rack{margin:auto;position:relative;width:calc(var(--u)*var(--w));height:calc(var(--u)*var(--h));--u:2px}
-.row,.mod,.ghost{position:absolute;top:calc(var(--u)*(var(--row)*var(--pitch) + var(--top)));height:calc(var(--u)*var(--ph))}
-.mod,.ghost{left:calc(var(--u)*var(--hpmm)*var(--x));width:calc(var(--u)*var(--hpmm)*var(--hp))}
-.row{left:0;right:0;
-  background:
-   radial-gradient(circle,#15171a 0 calc(var(--u)*1.2),transparent calc(var(--u)*1.35)) 0 0/calc(var(--u)*var(--hpmm)) calc(var(--u)*6) repeat-x,
-   radial-gradient(circle,#15171a 0 calc(var(--u)*1.2),transparent calc(var(--u)*1.35)) 0 100%/calc(var(--u)*var(--hpmm)) calc(var(--u)*6) repeat-x,
-   linear-gradient(#85898e,#c4c7cb 40%,#73777c) 0 0/100% calc(var(--u)*7.5) no-repeat,
-   linear-gradient(#85898e,#c4c7cb 40%,#73777c) 0 100%/100% calc(var(--u)*7.5) no-repeat,#0d0e10}
-.rl{position:absolute;left:0;right:0;top:calc(var(--u)*-9.6);display:flex;justify-content:space-between;pointer-events:none;
-  font:600 max(9px,calc(var(--u)*4.6))/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8a867b}
-.mod{background:#101112;box-shadow:inset -1px 0 #000,inset 1px 0 rgba(255,255,255,.05)}
-.mod::before{content:"";position:absolute;left:calc(var(--u)*.7);right:calc(var(--u)*.7);top:calc(var(--u)*-2.6);
-  height:max(2px,calc(var(--u)*1.3));border-radius:calc(var(--u));background:var(--stc)}
-.mod.st-blank::before{opacity:.55}
-.mod.st-idea::before{background:repeating-linear-gradient(90deg,var(--stc) 0 calc(var(--u)*2),transparent 0 calc(var(--u)*3.4))}
-/* a picture narrower or wider than its slot sits centred in it: --mm wide, --off from the left */
-.mod .face,.mod .ov{position:absolute;top:0;height:100%;left:calc(var(--u)*var(--off));width:calc(var(--u)*var(--mm))}
-.mod .face{display:block;pointer-events:none;-webkit-user-drag:none}
-.mod .ov>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.mod .ov>.embed{position:absolute;inset:0;width:100%;height:100%;border:0;background:#101112}
-/* a front that also draws its expander: --span mm wider, and over that module */
-.mod.over{z-index:2}
-.mod.over .ov{width:calc(var(--u)*(var(--mm) + var(--span)))}
-.rack.held .embed{pointer-events:none}
-[data-view="build"] .mod{cursor:grab}
-[data-view="build"] .mod .ov,[data-view="stages"] .mod .ov{pointer-events:none}
-.mod.sel::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
-  box-shadow:inset 0 0 0 max(2px,calc(var(--u)*1.0)) #ffd76a,0 0 calc(var(--u)*7) rgba(255,215,106,.5)}
-.mod.dragging{opacity:.28}
-.mod .rm{display:none;position:absolute;z-index:6;top:calc(var(--u)*-4.5);right:calc(var(--u)*-2);width:max(18px,calc(var(--u)*8));
-  aspect-ratio:1;border-radius:50%;border:0;background:#ffd76a;color:#111;font:700 13px/1 var(--sans);place-items:center;
-  cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.6);padding:0}
-[data-view="build"] .rack:not(.many) .mod.sel .rm{display:grid}
-.ideaface{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;color:#f3efe4;text-align:center;overflow:hidden;
-  padding:calc(var(--u)*6) calc(var(--u)*2) 0;
-  background:repeating-linear-gradient(135deg,rgba(240,192,74,.07) 0 6px,transparent 6px 14px),#101112;
-  outline:max(1px,calc(var(--u)*.55)) dashed rgba(240,192,74,.75);outline-offset:calc(var(--u)*-1.6)}
-.ideaface b{font:700 calc(var(--u)*8.5)/1 var(--din);letter-spacing:.06em;text-transform:uppercase;overflow-wrap:anywhere}
-.ideaface i{font:600 normal calc(var(--u)*3.3)/1.7 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#f0c04a}
-.ideaface span{margin:auto calc(var(--u)*3) calc(var(--u)*38);font:calc(var(--u)*4)/1.5 var(--mono);color:#a9a496;white-space:pre-line}
-.mod.nar .ideaface b{writing-mode:vertical-rl;margin-top:calc(var(--u)*4)}
-.mod.nar .ideaface i,.mod.nar .ideaface span{display:none}
-.tag{display:none;position:absolute;inset:0;z-index:3;place-items:center;pointer-events:none;color:#fff;
-  background:color-mix(in srgb,var(--stc) 46%,rgba(8,8,8,.5));font:700 calc(var(--u)*7)/1 var(--din);
-  letter-spacing:.1em;text-transform:uppercase;text-shadow:0 1px 3px rgba(0,0,0,.7)}
-.mod.nar .tag{writing-mode:vertical-rl}
-[data-view="stages"] .tag{display:grid}
-[data-view="play"] .mod.still .face{filter:brightness(.42) saturate(.55)}
-/* What a drag shows: a ghost of each module that moves, in one element that moves as a whole, on a layer of its own. */
-.ghosts{position:absolute;top:0;left:0;z-index:8;pointer-events:none;will-change:transform;opacity:.9;--edge:#3ecb7d}
-.ghosts.float{position:fixed;opacity:.75;--edge:#b3261e}
-.ghost{border-radius:2px;overflow:hidden;background:#101112;box-shadow:0 0 0 2px var(--edge),0 6px 24px rgba(0,0,0,.6)}
-.ghost img{width:100%;height:100%;display:block}
-/* the box that selects the modules it touches */
-.pick{position:fixed;z-index:9;pointer-events:none;border:1px solid #ffd76a;background:rgba(255,215,106,.12)}
-/* jacks and cables */
-.jk{position:absolute;z-index:5;display:none;left:calc(var(--u)*var(--jx));top:calc(var(--u)*var(--jy));width:calc(var(--u)*8.4);
-  aspect-ratio:1;margin:calc(var(--u)*-4.2) 0 0 calc(var(--u)*-4.2);border-radius:50%;border:0;background:transparent;padding:0;cursor:crosshair}
-[data-view="play"] .mod:not(.still) .jk{display:block}
-.jk:hover,.jk.hot{box-shadow:0 0 0 max(2px,calc(var(--u)*.7)) #ffd76a,0 0 calc(var(--u)*5) rgba(255,215,106,.7)}
-.cables{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none;overflow:visible}
-.cables .c{pointer-events:stroke;cursor:pointer}
-[data-view="build"] .cables{opacity:.4}
-[data-view="build"] .cables .c{pointer-events:none}
-[data-view="stages"] .cables{display:none}
-
-/* side */
-.side{overflow:auto;border-left:1px solid var(--line);background:var(--bg);padding:12px;display:flex;flex-direction:column;gap:12px}
-.card{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--card)}
-h2{font-size:13px;font-weight:700}
-.lead,.note{color:var(--mute);font-size:12px}
-.lead{margin:4px 0 10px}.note{margin-top:10px}
-.lh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
-.lh input{flex:1;min-width:90px;height:26px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 8px;font-size:12px}
-.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}
-.tabs button{border:1px solid transparent;border-radius:999px;background:none;padding:2px 9px;font-size:12px;cursor:pointer;color:var(--mute);white-space:nowrap}
-.tabs button span{margin-left:5px;font:11px var(--mono);opacity:.75}
-.tabs button:hover{background:var(--soft)}
-.tabs button.on{background:var(--soft);color:var(--fg);border-color:var(--line)}
-.shelf{display:flex;flex-wrap:wrap;gap:14px 9px;align-items:flex-start}
-.tile{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:grab;touch-action:none}
-.pic{display:block;position:relative;height:103px;background:#101112;border-radius:1.5px;margin-bottom:4px;box-shadow:0 0 0 1px rgba(128,128,128,.4)}
-.pic img{display:block;height:100%;width:100%;pointer-events:none;-webkit-user-drag:none}
-.tile:hover .pic{filter:brightness(1.15)}
-.tile.sel .pic{outline:2px solid var(--gold);outline-offset:2px}
-.pic.idea{display:flex;align-items:flex-start;justify-content:center;overflow:hidden;outline:1.5px dashed #c9a13e;outline-offset:-3px;
-  background:repeating-linear-gradient(135deg,rgba(240,192,74,.07) 0 6px,transparent 6px 14px),#101112}
-.pic.idea b{font:700 12px/1 var(--din);letter-spacing:.06em;text-transform:uppercase;color:#f3efe4;margin-top:10px;writing-mode:vertical-rl}
-.pic.idea.wide b{writing-mode:horizontal-tb;padding:0 4px;text-align:center;overflow-wrap:anywhere}
-.pic.idea .plus{font:300 26px/1 var(--sans);color:#f0c04a;margin:auto}
-.tn{font-size:11px;font-weight:600;line-height:1.2;white-space:nowrap;max-width:120px;overflow:hidden;text-overflow:ellipsis}
-.tm{display:inline-flex;align-items:center;gap:4px;font:10.5px/1.2 var(--mono);color:var(--mute);white-space:nowrap}
-.tm .dot{width:7px;height:7px}
-.tb{font-size:10.5px;font-weight:600;line-height:1;border:1px solid transparent;border-radius:999px;padding:3px 7px;cursor:pointer;
-  white-space:nowrap;background:var(--pri);color:var(--pri-fg);margin-top:2px}
-.tb.in{background:none;border-color:var(--line);color:var(--mute)}
-.empty{color:var(--mute);font-size:12px;padding:8px 0}
-/* inspector */
-.ih{display:flex;align-items:center;justify-content:space-between;gap:8px}
-h3{font:700 22px/1.1 var(--din);letter-spacing:.05em;text-transform:uppercase}
-.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:600;white-space:nowrap;
-  border:1px solid color-mix(in srgb,var(--stc) 65%,transparent);background:color-mix(in srgb,var(--stc) 16%,transparent)}
-.meta{font:11.5px var(--mono);color:var(--mute);margin-top:3px}
-.desc{margin-top:8px}
-.lad{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;padding:0;margin:14px 0 12px}
-.lad li{position:relative;padding-top:17px;font-size:11px;text-align:center;color:var(--mute)}
-.lad li::before{content:"";position:absolute;top:1px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;border:2px solid var(--line);background:var(--card)}
-.lad li+li::after{content:"";position:absolute;top:5px;right:calc(50% + 8px);width:calc(100% - 16px);height:2px;background:var(--line)}
-.lad li.d::before{background:var(--mute);border-color:var(--mute)}
-.lad li.d::after,.lad li.n::after{background:var(--mute)}
-.lad li.n{color:var(--fg);font-weight:700}
-.lad li.n::before{background:var(--stc);border-color:var(--stc);box-shadow:0 0 0 3px color-mix(in srgb,var(--stc) 30%,transparent)}
-.nolad{margin:12px 0;font-size:12px;color:var(--mute)}
-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:12px;border-top:1px solid var(--line);padding-top:10px}
-dt{color:var(--mute);white-space:nowrap}
-code{font:11.5px var(--mono);overflow-wrap:anywhere}
-.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.form{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;align-items:center;margin-top:10px;font-size:12px}
-.form input,.form textarea{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:4px 8px;font-size:12px;width:100%}
-.form textarea{resize:vertical;min-height:52px}
-.form label{color:var(--mute)}
-/* stages and patch */
-.stg{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}
-.stg .dot{width:10px;height:10px;transform:translateY(1px)}
-.stg p{font-size:12px}.stg .who{color:var(--mute)}
-.cnt{font:11px var(--mono);color:var(--mute);margin-left:8px}
-.pl{list-style:none;padding:0;display:grid;gap:6px}
-.pl li{display:flex;gap:9px;align-items:center;font-size:12px}
-.pl li span{flex:1;min-width:0}
-.pl .x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:14px;line-height:1;padding:2px 4px;border-radius:4px}
-.pl .x:hover{background:var(--soft);color:var(--fg)}
-.cb{flex:none;width:22px;height:0;border-top:4px solid var(--c);border-radius:2px}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#191918;color:#fff;border-radius:8px;padding:8px 14px;
-  font-size:12.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;box-shadow:0 4px 18px rgba(0,0,0,.35);max-width:80vw}
-#toast.show{opacity:1}
-.menu{position:relative}
-.pop{position:absolute;top:32px;left:0;z-index:30;min-width:190px;background:var(--card);border:1px solid var(--line);border-radius:8px;
-  padding:5px;box-shadow:0 8px 28px rgba(0,0,0,.25);display:none}
-.menu.open .pop{display:block}
-.pop button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:5px;padding:6px 9px;font-size:12.5px;cursor:pointer}
-.pop button:hover{background:var(--soft)}
-.pop hr{border:0;border-top:1px solid var(--line);margin:4px 0}
-.pop .cur{font-weight:700}
-@media (max-width:900px){
-  body{overflow:auto}
-  html,body{height:auto}
-  .app{display:block;height:auto}
-  .case{padding:12px}
-  .side{border-left:0;border-top:1px solid var(--line)}
-}
-</style>
+<link rel="stylesheet" href="rack.css">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="hw-lever"><stop stop-color="#656862"/><stop offset=".36" stop-color="#eeeee4"/><stop offset="1" stop-color="#747871"/></linearGradient>
-<radialGradient id="hw-knob" cx=".42" cy=".34" r=".66"><stop stop-color="#343938"/><stop offset=".6" stop-color="#191c1c"/><stop offset="1" stop-color="#0b0c0c"/></radialGradient>
-<linearGradient id="hw-steel" x2="1" y2="1"><stop stop-color="#eeeee5"/><stop offset=".26" stop-color="#838881"/><stop offset=".56" stop-color="#e4e6df"/><stop offset=".80" stop-color="#767a71"/><stop offset="1" stop-color="#bebfb6"/></linearGradient>
-<radialGradient id="hw-red" cx=".4" cy=".36" r=".7"><stop stop-color="#ff7a58"/><stop offset="1" stop-color="#a81f12"/></radialGradient>
-<radialGradient id="hw-green" cx=".4" cy=".36" r=".7"><stop stop-color="#7dffb2"/><stop offset="1" stop-color="#17a45c"/></radialGradient>
-<g id="hw-cap">
-<circle r="5.9" fill="url(#hw-knob)" stroke="#60625d" stroke-width=".16"/>
-<circle r="5.53" stroke="#555854" stroke-dasharray=".16 .805" stroke-width=".46" fill="none"/>
-<circle r="5.05" fill="#1c1e1e" stroke="#474c45" stroke-width=".16"/>
-<circle r="4.48" fill="#2b2e2f" stroke="#101210" stroke-width=".2"/>
-<path d="M0 -5.57 V-2.96" stroke="#f8f6ea" stroke-width=".46" stroke-linecap="round"/>
-</g>
-</defs></svg>
-
 <div class="app" id="app" data-view="build">
   <header class="bar">
     <span class="brand">MODUL.ARCORE<b>RACK</b></span>
@@ -243,6 +23,7 @@ code{font:11.5px var(--mono);overflow-wrap:anywhere}
     <span class="grp"><button class="btn sq" id="zoomout" title="Zoom out">−</button><button class="btn" id="zoomfit" title="Fit the rack in the window">Fit</button><button class="btn sq" id="zoomin" title="Zoom in">+</button></span>
     <span class="grp"><button class="btn sq" id="undo" title="Undo">↶</button><button class="btn sq" id="redo" title="Redo">↷</button></span>
     <button class="btn" id="share" title="Copy a link that opens this rack">Share link</button>
+    <a class="btn" href="modules.html" title="Every module on its own: documents, pictures, curves and a bench to experiment on">Modules</a>
   </header>
   <main class="stage" id="stage"><div class="case"><div class="rack" id="rack"></div></div></main>
   <aside class="side">
@@ -254,12 +35,12 @@ code{font:11.5px var(--mono);overflow-wrap:anywhere}
 <input type="file" id="importfile" accept="application/json,.json" hidden>
 
 <script src="modules.js?c1"></script>
-<script src="rack.js?c1"></script>
+<script src="rack.js?c2"></script>
 <script src="functional/doseur-map.js"></script>
-<script src="functional/doseur.js"></script>
+<script src="functional/doseur.js?c2"></script>
 <script src="functional/standin.js"></script>
-<script src="functional/tapage.js"></script>
-<script src="functional/rastouille.js?j12"></script>
+<script src="functional/tapage.js?c2"></script>
+<script src="functional/rastouille.js?j13"></script>
 <script src="functional/rastouille-j.js"></script>
 <script src="functional/cogneuse.js"></script>
 <script>RACK.start();</script>
