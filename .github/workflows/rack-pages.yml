@@ -1,0 +1,33 @@
+# Publishes rack/ to GitHub Pages at https://cgestes.github.io/Eurorack-modules/ when a push to main changes it.
+# The Pages source of the repository is "GitHub Actions": nothing else publishes the page.
+name: Publish the rack page
+
+on:
+  push:
+    branches: [main]
+    paths: ['rack/**', '.github/workflows/rack-pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One publication at a time. A newer push waits for the one that is running.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: rack
+      - id: deploy
+        uses: actions/deploy-pages@v5

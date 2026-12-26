@@ -153,11 +153,13 @@ The first three run against [tools/fixture.json](tools/fixture.json), a rack tha
 
 ## Deploy
 
-GitHub Pages serves the `gh-pages` branch at <https://cgestes.github.io/Eurorack-modules/>. That branch holds this folder and nothing else.
+GitHub Pages serves this folder at <https://cgestes.github.io/Eurorack-modules/>. A push to `main` that changes it publishes it: [the workflow](../.github/workflows/rack-pages.yml) uploads `rack/` as it is in that commit, and the page follows within a minute or two. Nothing else is needed, and the check scripts do not run first.
 
-    rack/tools/deploy.sh
+To publish the last commit of `main` again without a change:
 
-publishes `rack/` as it is in the last commit. Changes that are not committed stay behind.
+    gh workflow run rack-pages.yml
+
+The `gh-pages` branch held the page before the workflow did. It is no longer used.
 
 A browser keeps the racks of each address apart: the ones made on the deployed page are not the ones made from disk. Export and import, in the rack menu, carry a rack from one to the other.
 
