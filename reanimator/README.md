@@ -6,6 +6,14 @@ Working name for a single-trigger, three-layer Eurorack kick. The reanimator is 
 
 The [public kick instrument](https://bambam-kick.cedric-gestes.chatgpt.site) serves the stereo kick from `cc809a6`. The [Unison study](UNISON.md) is a separate experiment that turns one waveform into up to nine detuned voices. [Play Unison locally](unison.html) or [compare the two stacks with the original](unison-comparison.wav).
 
+[Play BAMBAM+ locally](plus.html) to try unison and saturation on each layer, then send any combination of layers to the Reanimator and Grind in parallel. [Listening guide](PLUS.md) · [Original and expanded hits](plus-comparison.wav) · [Waves and noise comparison](waves-comparison.wav) · [Tabasseur Brown Noise and wavetable motion](motion-comparison.wav) · [Panel](plus.png)
+
+**Start with [Reanimated in the editor](plus.html#reanimated) or [the B Side page on Core](panels/index.html#reanimated).** Press Loop. Turn B Widen down and bring it back while moving B Side Drive. Compare with Mono. The 49 Hz bass stays centered while the upper harmonics spread. [Single hit](reanimated.wav) · [Frenchcore and four stereo comparisons](side-comparison.wav) · [Settings and signal path](PLUS.md#side-bank)
+
+## Core + Fracas · 78 HP or 64 HP
+
+[Play the working panel](panels/index.html) with the BAMBAM+ engine. Compare the 54 HP Core with a [four-view scope](panels/scope-views.png) and the compact 40 HP Core without interrupting playback. Each pairs with the same 24 HP Fracas for 37 fixed pots, four performance knobs and six page encoders. [Open Tune](panels/index.html#tune) for both pitches, Sweep, Gap and detune. Press M1–M4 and then a silver encoder to keep that parameter under your hand as you change pages. A single View button cycles the waveform. Each of the six effect sends has a level pot and a lit switch. [Panel preview](panels/lineup.png) · [Control map and signal paths](panels/README.md) · [Actual-size A4 fit sheets](panels/output/pdf/BAMBAM-fit.pdf)
+
 ## First listen
 
 Open `index.html` in a browser and press **Loop**. Start with **Frenchcore**. Turn off Texture to try the two-layer instrument. Move **Gap** from 0 to 50% to hear the bass separate from the punch. Then move **Motion** through zero to reverse the harmonic sweep. Hover over the waveform to see the transfer curve at that time. The dots mark the six knees. The curve shows the folder alone, before Focus, Drive and the return filter.
@@ -81,13 +89,9 @@ Keep the oscillators, folder, direct path and mono mix analog. Use a controller 
 - Consider a digital source only if analog phase reset or pitch tracking proves unsatisfactory. The [SSI2130 datasheet](https://www.soundsemiconductor.com/downloads/ssi2130datasheet.pdf) describes hard sync and sine shaping. Its hard sync is level-sensitive. Use a short reset pulse and check the first cycle on the scope. Resetting the triangle to its low point does not guarantee a sine zero crossing. Test a simpler core for A before buying a second precision VCO.
 - Reuse the repository’s [SSI2164 and OPA1679 blocks](../hardware/AUDIO-BLOCKS.md) for gain and summing where suitable. A first quad VCA allocation is A, B, C and fold input gain. Drive, return and layer trims can start as manual controls. The model uses a band boost and smooth mathematical clippers. Match those by ear and measurement before selecting a specific filter or clipper circuit.
 
-### Front panel candidate
+### Front panel
 
-The original **32 HP** estimate covered 21 knobs. Seven columns by three rows use the first five columns for A/B/C and the last two for the six shared controls. A nominal 22.5 mm pitch with 12.5 mm caps leaves 10 mm between cap edges. Check grip with both adjacent knobs occupied and a full patch. Revisit the width with two more controls for Width and Detune and an extra output jack. Keep Gap, Motion and Fold easy to grab. Combine each layer's two software switches in one three-position switch for **mute / direct / direct + fold**. Add a momentary hit button and a return bypass.
-
-Prioritize TRIG, CLOCK, bass pitch, Gap CV, Fold CV, Motion CV, Focus CV and EXT in. Provide L/MONO, R, clean bass and wet outputs. EXT replaces only the B send through its own envelope-controlled VCA, preserving the direct sine. The software file player stands in for this analog jack. A dedicated EXT VCA would exceed the first quad allocation. Keep it optional on the first breadboard. No onboard sampler is required.
-
-This is a control budget. No panel fit, stock, price, board depth or current draw has been established. Follow the [design checklist](../DESIGN-CHECKLIST.md) and [board rules](../PCB-DESIGN.md) at capture, including protected ±12 V entry, one-sided Economic assembly and short VCA and feedback paths. Keep digital returns away from the threshold and audio summing nodes.
+The [current design](panels/README.md) expands this first sound experiment into a three-layer instrument and a standalone dual processor. The A/B/C inputs on Fracas replace the matching internal feeds to both effects. The original player’s file input still substitutes for the B Fold send alone.
 
 ## Analog folding experiment
 
