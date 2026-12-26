@@ -1,0 +1,68 @@
+{
+  "Core-Controls-J1": {
+    "boards": [
+      "Core-S7.5-68R",
+      "Controls-S7.5.1",
+      "Joystick-J1"
+    ],
+    "size_mm": [
+      210.76,
+      110
+    ],
+    "layers": 4,
+    "vias": 830,
+    "via_minimum_mm": 0.2103,
+    "bridges": 12,
+    "mouse_bites": 85,
+    "placements": 372,
+    "types": 74,
+    "extended": 50,
+    "shared_extended_loads_saved": 9,
+    "closest_smt_to_tab": "R24",
+    "tab_gap_mm": 2.425,
+    "plated_slots": 86,
+    "plated_drills": 1204,
+    "nonplated_drills": 125,
+    "paste_flashes": 1161,
+    "edge_segments": 71
+  },
+  "Core-Controls": {
+    "boards": [
+      "Core-S7.5-68R",
+      "Controls-S7.5.1"
+    ],
+    "size_mm": [
+      176.76,
+      110
+    ],
+    "layers": 4,
+    "vias": 822,
+    "via_minimum_mm": 0.2103,
+    "bridges": 10,
+    "mouse_bites": 65,
+    "placements": 363,
+    "types": 73,
+    "extended": 50,
+    "shared_extended_loads_saved": 5,
+    "closest_smt_to_tab": "R24",
+    "tab_gap_mm": 2.425,
+    "plated_slots": 80,
+    "plated_drills": 1179,
+    "nonplated_drills": 98,
+    "paste_flashes": 1129,
+    "edge_segments": 56
+  },
+  "inputs_sha256": "e80b40174398d0098ff7431ae082d367561b208041ffb1d1e4f1c609f7d5a680",
+  "files": {
+    "Core-Controls/BOM.csv": "eea3ad6c9b29a38e6e48f156c83a8258088a85f392028fd1598eb09e8aac669a",
+    "Core-Controls/CPL.csv": "fb01dc095bfa0ca488ef46d47d54ca5c395a1ad5353cb3fdda4b620750aba0d2",
+    "Core-Controls/Orientation.csv": "8cdae919633ff39ebab188bf1cf091a2698ee223a869769e10523e1774b3801d",
+    "Core-Controls/Rear.svg": "3313990d8c2e38b2dc5fe32786b079f9c7ce862af41ab1288079b76f8802c393",
+    "Core-Controls/UPLOAD-Core-Controls.zip": "97ec0308e1eac339fd20d64edd1a19add1032dcbc2c396f64f106a83154db72f",
+    "Core-Controls-J1/BOM.csv": "7549f59cc7a9eba33d68a3b9d95cb789c0e900a90a9df167234cd4d5279829e4",
+    "Core-Controls-J1/CPL.csv": "a02f4184864f49bae4ad9cee9a64300a74308d2c6f9e2b04afa5673ffd8aa819",
+    "Core-Controls-J1/Orientation.csv": "cea8bac0ac185dce5a9d2c35ae69ba9f785254029302659252987c79cb714ee9",
+    "Core-Controls-J1/Rear.svg": "19fb4e23a3942c09188cfac4030c85807476db073d888685a0d43e9cdd0e92d4",
+    "Core-Controls-J1/UPLOAD-Core-Controls-J1.zip": "5e4482d0c9c315e0984bdcf633b469286a6d7c0e93841279a0cb4b17acd1295c"
+  }
+}

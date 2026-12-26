@@ -80,7 +80,7 @@ with ZipFile(archive, "w", ZIP_DEFLATED) as z:
         "Read review/Rastouille-J-build.pdf and README.md. Fit 68 ohms at Core R1.\n"
         "Open Rastouille-J/Rastouille-J.kicad_pro for the circuit and board.\n"
         "Open Rastouille-J-Face/Rastouille-J-Face.kicad_pro for the panel.\n"
-        "The matched Core is inside host-68R. The original host Panel is unchanged.\n"
+        "The matched Core is inside host-68R. Use S7.5.1 Controls for a new build.\n"
         "This is editable CAD only. Order plots are distributed separately.\n"
         "Generator and simulation scripts use neighbouring source folders in the repository.\n",
     )

@@ -4,9 +4,42 @@
 
 [Print the build pack](First-article.pdf) · [Stock and quantities](Sourcing.csv) · [Checked file hashes](verified.json) · [Joystick fit sheet](../Rastouille-J/hardware/review/Rastouille-J-build.pdf)
 
-## Factory uploads
+## Quote one assembled panel first
 
-Submit each row as a separate bottom-side Economic PCBA job. Start with the **unopened ZIP**, then give the assembly service the **two separate CSVs on the same row**. Do not mix in editable project archives, bare-board ZIPs or a different revision's CSV files.
+**[Factory upload ZIP — Core + Controls + J1](Panels/Core-Controls-J1/UPLOAD-Core-Controls-J1.zip)** · [BOM](Panels/Core-Controls-J1/BOM.csv) · [CPL](Panels/Core-Controls-J1/CPL.csv) · [Rear view and cut lines](Panels/Core-Controls-J1/Rear.svg)
+
+One **210.76 × 110 mm** panel yields one matched pair of modules. Select **Panel by Customer**, **3 different designs**, 4 layers, 1.6 mm FR4, standard stack, green mask, white legend and **Economic PCBA on Bottom only**. Keep the existing rails and routed tabs. Request confirmation of the process edges and support during reflow. The [assembly limits](https://jlcpcb.com/capabilities/pcb-assembly-capabilities) allow 250 × 250 mm mouse-bite panels and start at two assembled pieces. Qualify one set before building out the rest.
+
+Upload the unopened ZIP, then the matching BOM and CPL separately. The plate drawings, editable projects, inspection CSVs and workshop PDF stay out of the upload. Check the [panel verification report](Panels/verified.json) and [pin 1 sheet](Panels/Core-Controls-J1/Orientation.csv).
+
+| Board | Bottom placements | Paste openings | Local assembly |
+|---|---:|---:|---|
+| Core S7.5, 68 Ω | 235 | 757 | Pico 2, converters, headers, C9/C10 and power |
+| Controls S7.5.1 | 128 | 372 | Controls, headers, jacks and wired display |
+| Joystick J1 | 9 | 32 | Two jacks and the stick including twist and cap switch |
+| **One panel** | **372** | **1,161** | **Fit both faceplates separately** |
+
+J1 shares the four-layer stack. Its outer copper is unchanged. The two inner layers under J1 contain only 25 plated-hole annuli each. The 14-way JST SH connector J201 and R201–R208 go through reflow. J1 is turned 90° clockwise in the top view. Use the supplied CPL unchanged. In the combined file J201 is at X 181.82249, Y 81.00000 mm with Bottom rotation 90°. Its **REF3 pin 1** is at X 183.085, Y 87.500 mm. J6 is at 180°. Confirm both in the supplier preview.
+
+### Compare total quotes at equal quantities
+
+For a two-layer joystick, quote the **[Core + Controls ZIP](Panels/Core-Controls/UPLOAD-Core-Controls.zip)** · [BOM](Panels/Core-Controls/BOM.csv) · [CPL](Panels/Core-Controls/CPL.csv) · [Rear view](Panels/Core-Controls/Rear.svg) · [Pin 1 sheet](Panels/Core-Controls/Orientation.csv). This is a 176.76 × 110 mm panel with **2 different designs**, 363 placements and 1,129 paste openings. Add the separate J1 job below. Choose only one manufacturing route.
+
+| Route for complete sets | Paid Extended loads | Stencils | Estimated fee saving per batch |
+|---|---:|---:|---:|
+| Three individual jobs | 59 | 3 | Baseline |
+| Core + Controls panel and separate J1 | 54 | 2 | $16.88 |
+| Core + Controls + J1 panel | 50 | 1 | $30.69 |
+
+The [published Economic fees](https://jlcpcb.com/help/article/pcb-assembly-price) include $8.18 for setup and the same amount per additional design, so the setup total stays the same. The estimate counts $3.07 per duplicate Extended load and $1.53 per avoided stencil. J1 shares all four of its Extended codes with the host. Adding it saves **$13.81 per batch** in these fees, or **$2.76 per set for five**. Prefer the three-design panel when the extra costs compared with the two-job option stay below that saving. Compare actual totals including [PCB design surcharges](https://jlcpcb.com/help/article/in-what-cases-will-there-be-charged-extra), four-layer area, order minimums, parts and attrition, current tiers, promotions, shipping and taxes. These figures are estimates only.
+
+### Separate the boards before fitting hardware
+
+Use the rear view above. Check the [5 mm rails, tooling and fiducials](https://jlcpcb.com/help/article/specifications-for-adding-process-edges-and-positioning-holes). The full panel has 12 bridges across 2 mm routed channels, 85 [mouse-bite holes](https://jlcpcb.com/blog/mouse-bite-panelization-guide) and three Ø2 mm tooling holes. The open space below J1 is sacrificial. The nearest SMT footprint box is R24, 2.425 mm from a tab. Support both sides of each cut, use a tab cutter, then trim the remaining material flush with the straight board edge. Allow up to 0.7 mm for the perforated stub. Avoid flexing the boards near ceramic capacitors. Clean and inspect the edges and check the stack before fitting the controls and joystick.
+
+## Individual jobs for separate manufacture
+
+For separate production, submit each required row as its own bottom-side Economic PCBA job. Keep the ZIP, BOM and CPL on the same row together. Use the individual coordinates only for individual boards.
 
 | Job | PCB upload | Parts | Positions | Bottom placements | Paste openings |
 |---|---|---|---|---:|---:|
@@ -16,13 +49,13 @@ Submit each row as a separate bottom-side Economic PCBA job. Start with the **un
 
 The two **bare faceplates** have no assembly step. Order [16 HP S7.5.1 FIT](../Rastouille/JLCPCB_UPLOAD/UPLOAD-Rastouille-S7.5.1-Face-FIT.zip) and [12 HP J1](../Rastouille-J/JLCPCB_UPLOAD/UPLOAD-Rastouille-J1-Face.zip) separately after verifying fit. Select 1.6 mm FR4, two layers, black solder mask, white legend, ENIG and no visible factory marks on the face.
 
-For electronics use 1.6 mm FR4, green solder mask and white legend. Check the stack, copper weights, finish and actual panel handling with the vendor. The four-layer order is GTL, G1, G2, GBL. The single-board jobs preserve the checked profiles and existing 0603 placements. J uses a different layer count. Separate setup charges are possible. A combined tabbed carrier would need a new edge, clearance, drill and placement review. See [JLCPCB assembly capabilities](https://jlcpcb.com/capabilities/pcb-assembly-capabilities).
+For electronics use 1.6 mm FR4, green solder mask and white legend. Check the stack, copper weights, finish and actual panel handling with the vendor. The four-layer order is GTL, G1, G2, GBL. The single-board jobs preserve the checked profiles and existing 0603 placements. The separate J1 job uses two layers. See [JLCPCB assembly capabilities](https://jlcpcb.com/capabilities/pcb-assembly-capabilities).
 
 ## Stop points before payment
 
 1. **Check supply in the actual quote.** [Sourcing.csv](Sourcing.csv) covers 74 distinct factory codes for one, two and five pairs. The 26 December 2026 JLCPCB public listings provided presale and overseas counts. Neither is a reservation. The columns overlap and must not be added. Buy quantities, attrition, feeder charges and approval for a customer-supplied reel depend on the quote. Include the two local MLCCs and all hardware below in purchasing.
 2. **Inspect the PCB viewer.** Confirm 80 plated slots on Controls, comprising 54 jack slots at 2.10 × 1.00 mm, 24 pot slots at 2.30 × 1.10 mm and two encoder anchors at 3.10 × 1.50 mm. The three body reliefs on each switch are unplated. J has six plated 2.10 × 1.00 mm slots. Check four Ø6.40 mm button holes, the LCD aperture and the 41 mm joystick bore. Reject missing plating or merged holes.
-3. **Inspect every part in the placement preview.** The plots and CPLs share a lower-left datum in mm, seen from above. Load the CPL without manual mirroring. The PDF bottom maps show the rear as seen by a technician. [Core](Core-S7.5-68R/Orientation.csv), [Controls](Controls-S7.5.1/Orientation.csv) and [J](Joystick-J1/Orientation.csv) list reference pad positions and suggested rotations. Local comparisons used numbered EasyEDA lands and pad axes. Their centre differences are geometric checks, not placement tolerances or vendor confirmation. Pay special attention to U2, the U4/U5 tabs, U9, U10 pin 1 and exposed pad, D1–D13, L1, all electrolytics, U103–U107 and the opposite orientations of J6 and J201. C2 positive is +12A, C4 positive is ground, C11 positive is V15. The paired JST pin 1 net is REF3.
+3. **Inspect every part in the placement preview.** The plots and CPLs share a lower-left datum in mm, seen from above. Load the CPL without manual mirroring. The PDF bottom maps show the rear as seen by a technician. [Core](Core-S7.5-68R/Orientation.csv), [Controls](Controls-S7.5.1/Orientation.csv) and [J](Joystick-J1/Orientation.csv) list reference pad positions and suggested rotations. Local comparisons used numbered EasyEDA lands and pad axes. Their centre differences are geometric checks, not placement tolerances or vendor confirmation. Pay special attention to U2, the U4/U5 tabs, U9, U10 pin 1 and exposed pad, D1–D13, L1, all electrolytics, U103–U107 and the positions of J6 and J201. The individual jobs show the JST connectors at 180° and 0° respectively. Use the panel pin sheet for any combined job. C2 positive is +12A, C4 positive is ground, C11 positive is V15. The paired JST pin 1 net is REF3.
 4. **Review the markings and the fit sheets.** The electronics use sparse silk. Some references and test nets are only identified on the PDF maps. This remains an exception to the [project checklist](../../DESIGN-CHECKLIST.md). Get an independent layout and assembly review before series production. Confirm rail clearance, panel rigidity, cable exit, exact control seating and the LCD retention method on a real stack.
 
 ### Parts to secure first
@@ -37,7 +70,7 @@ For electronics use 1.6 mm FR4, green solder mask and white legend. Check the st
 
 U10 uses the RHBT orderable version of the [TI DAC81404](https://www.ti.com/product/DAC81404) in the same RHB package as RHBR. Keep this exposed-pad QFN in reflow. If the quote cannot cover U10, check [JLCPCB Global Sourcing](https://jlcpcb.com/help/article/how-to-use-jlcpcb-global-sourcing-parts-service) for DAC81404RHBT and wait for warehouse receipt before assigning it. The [DigiKey listing](https://www.digikey.com/en/products/detail/texas-instruments/DAC81404RHBT/13562978) identifies the same device. Confirm any consignment option with the assembler first. Also confirm the [Bourns SRN4018TA-220M](https://www.bourns.com/docs/product-datasheets/srn4018ta.pdf) inductor and its purchase minimum. Do not accept generic HC165 substitutions for the Schmitt devices, or substitute a 1 W output resistor.
 
-If the four remaining lines cannot be sourced through assembly, generate the optional reduced-paste set below. It assigns **11 additional parts to local assembly**. The resulting jobs have 230, 123 and 8 factory placements. Keep each alternate ZIP together with its own BOM, CPL and Hand-fit sheet. The DAC remains in the Core BOM. Use the standard set above when all parts are available.
+If the four remaining lines cannot be sourced through assembly, generate the optional reduced-paste set below. It assigns **11 additional parts to local assembly**. This fallback is available as three individual jobs only, with 230, 123 and 8 factory placements. Never use a reduced BOM with a full-paste panel. Keep each alternate ZIP together with its own BOM, CPL and Hand-fit sheet. The DAC remains in the Core BOM. Use the standard set above when all parts are available.
 
 ## Assembly at the bench
 
@@ -51,7 +84,7 @@ If the four remaining lines cannot be sourced through assembly, generate the opt
 - Inspect for solder bridges and correct polarity. Confirm U10 thermal-pad wetting with the assembler. Test isolation, both rail sequences, reset and loss of either rail on a current-limited fixture. Verify unclipped reference voltage with all controls and the stick connected. The [J model](../Rastouille-J/hardware/review/sim.txt) bounds 68 Ω shunt current at 0.460–8.470 mA within its assumptions. The 330 Ω option loses regulation at the low corner.
 - [Core probes](Core-S7.5-68R/Probes.csv) and [Controls probes](Controls-S7.5.1/Probes.csv) are exposed on the bottom without paste. Minimum centre pitch is 2.70 mm on both. J has no dedicated probe pads. Test its cable nodes directly before stacking.
 - [Detector and tolerance sweep](../Rastouille/hardware/review/x-tests.txt) includes 1% factory R77/R78 with 0.1% series resistors. Maximum gain variation from these parts is 15.73 ppm at a fixed 1 kΩ source. Recheck actual source loading and pitch after calibration.
-- [Field results](Coupling.csv) cover 15 victim nets including both converter references, eight ADC inputs, the two panel mux buses and three stick axes. The 3D finite-volume model includes supply nets, pads, tracks, filled planes and vias. It uses a 2 mm margin and 0.10–0.125 mm mesh with nominal dielectric, omitting component bodies, harness, solder mask and board-to-board fields. Mutual capacitance is a screening estimate. Measure OUT2 feedthrough to ADC_REF, LEVEL4 to ADC_A, MOD2 to MOD1 and reference ripple with active LCD and clocks. Verify assembled noise, rail loads and temperature.
+- [Field results](Coupling.csv) cover 15 victim nets including both converter references, eight ADC inputs, the two panel mux buses and three stick axes. The 3D finite-volume model includes supply nets, pads, tracks, filled planes and vias. It uses a 2 mm margin and 0.10–0.125 mm mesh with nominal dielectric, omitting component bodies, harness, solder mask and board-to-board fields. The [four-layer J1 screen](Panel-J1-Coupling.csv) models the separated joystick board on the panel stack. Estimated MOD2 to MOD1 coupling is 0.0769 pF versus 0.0776 pF for two layers. This difference is too small to infer an improvement from the model. Measure OUT2 feedthrough to ADC_REF, LEVEL4 to ADC_A, MOD2 to MOD1 and reference ripple with active LCD and clocks. Verify assembled noise, rail loads and temperature.
 - Measure CV accuracy unloaded and at 50 kΩ. Check shorts on a controlled fixture and verify R46/R49/R52/R55 and R56–59 temperatures against their derating curves. At 1 kΩ minus 1%, 15 V across a part gives 0.227 W and 27 V gives 0.736 W. These are resistor estimates for the 2 W analogue parts. Verify the separate 0.75 W EOR parts under actual gate fault conditions.
 - Run the [electrical diagnostic](../Rastouille/hardware/bench/README.md), [meter and performance image](../Rastouille/hardware/performance/README.md) and [J gesture test](../Rastouille-J/hardware/looper/README.md) separately. Record the board serial, rail currents, temperatures, timing, input and output errors, trace captures and supplier corrections. Stop on any missed slot, unsafe power condition, unstable contact or range mismatch.
 
@@ -62,10 +95,12 @@ Use KiCad 10.0.5 with kicad-cli on PATH and KP set to KiCad's pcbnew Python. The
 ```sh
 uv run --python 3.12 --no-project --with gerbonara==1.6.3 python modulation/fabrication.py
 uv run --python 3.12 --no-project --with gerbonara==1.6.3 python modulation/pcba/build.py
+uv run --python 3.12 --no-project --with gerbonara==1.6.3 python modulation/pcba/panel.py
 uv run --python 3.12 --no-project --with scipy python modulation/pcba/fields.py
+uv run --python 3.12 --no-project --with scipy python modulation/pcba/fields.py --panel-j
 uv run --python 3.12 --no-project --with pymupdf python modulation/pcba/booklet.py
 # Optional alternate assembly set in a new directory
 uv run --python 3.12 --no-project --with gerbonara==1.6.3 python modulation/pcba/build.py --hand-shortages tmp/rastouille-local-parts
 ```
 
-The two verification commands compare the shipped outputs by default. After a reviewed change use their respective `--write` switches in order. The assembly builder reruns ERC, refill DRC, schematic parity, via clearance, drill, paste, copper and BOM/CPL checks before publishing all three sets. A passing local verification cannot authorize a production batch.
+The three Gerber verification commands compare the shipped outputs by default. After a reviewed change use their respective `--write` switches in order. The assembly builder reruns ERC, refill DRC, schematic parity, via clearance, drill, paste, copper and BOM/CPL checks before publishing all three sets. The panel builder checks input hashes, both saved and refilled DRC, all projected drills and slots, routed outlines, all four copper films, masks and bottom paste against the sources, then refits numbered lands for both placement lists. A passing local verification cannot authorize a production batch.

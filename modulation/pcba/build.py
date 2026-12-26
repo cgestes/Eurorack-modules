@@ -9,10 +9,11 @@ import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from assembly import HERE, NAMES, PARTS, ROOT, placement, write
 from gerbonara import GerberFile
 from gerbonara import graphic_objects as go
 from gerbonara.utils import MM
+
+from assembly import HERE, NAMES, PARTS, ROOT, placement, write
 
 sys.path.insert(0, str(ROOT))
 import fabrication as fab
@@ -25,7 +26,7 @@ H = ROOT / "Rastouille/hardware"
 JOBS = {"Core": fab.JOBS[0], "Panel": fab.JOBS[1], "J": fab.JOBS[5]}
 
 
-def geometry(f, ox=0, oy=0):
+def geometry(f, ox=0, oy=0, clockwise=False):
     # Compare plotted graphic primitives after translation, including zone
     # outlines, aperture dimensions and clear primitives. Ignore X2 metadata.
     result = Counter()
@@ -34,6 +35,8 @@ def geometry(f, ox=0, oy=0):
         t = (type(item).__name__, item.polarity_dark)
 
         def xy(x, y):
+            if clockwise:
+                x, y = y, -x
             return round(x - ox, 6), round(y - oy, 6)
 
         if isinstance(item, go.Region):
@@ -46,12 +49,11 @@ def geometry(f, ox=0, oy=0):
                 else (xy(item.x1, item.y1), xy(item.x2, item.y2))
             )
             if isinstance(item, go.Arc):
-                p += (item.cx, item.cy, item.clockwise)
-            result[
-                t,
-                p,
-                tuple(round(x, 5) for pt in item.aperture.bounding_box(MM) for x in pt),
-            ] += 1
+                centre = (item.cy, -item.cx) if clockwise else (item.cx, item.cy)
+                p += (*centre, item.clockwise)
+            (x, y), (u, v) = item.aperture.bounding_box(MM)
+            bounds = (y, -u, v, -x) if clockwise else (x, y, u, v)
+            result[t, p, tuple(round(v, 5) for v in bounds)] += 1
     return result
 
 
@@ -73,6 +75,43 @@ SHORTAGES = {
     },
     "J": {"J201": "C7279911"},
 }
+
+
+def export(pcb, work, layers):
+    cli = fab.CLI
+    plots = work / "plots"
+    plots.mkdir()
+    films = "F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts,B.Paste"
+    if layers == 4:
+        films += ",In1.Cu,In2.Cu"
+    fab.run(
+        cli,
+        "pcb",
+        "export",
+        "gerbers",
+        "-l",
+        films,
+        "--subtract-soldermask",
+        "--use-drill-file-origin",
+        "-o",
+        str(plots) + "/",
+        pcb,
+    )
+    fab.run(
+        cli,
+        "pcb",
+        "export",
+        "drill",
+        "--excellon-separate-th",
+        "--drill-origin",
+        "plot",
+        "--excellon-oval-format",
+        "route",
+        "-o",
+        str(plots) + "/",
+        pcb,
+    )
+    return plots
 
 
 def plot(k, td, out, totals, omit):
@@ -115,38 +154,7 @@ def plot(k, td, out, totals, omit):
     info = placement(k, data, out, totals, omit)
     pcb = work / src.name
     shutil.copyfile(src.with_suffix(".kicad_pro"), pcb.with_suffix(".kicad_pro"))
-    plots = work / "plots"
-    plots.mkdir()
-    films = "F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts,B.Paste"
-    if layers == 4:
-        films += ",In1.Cu,In2.Cu"
-    fab.run(
-        cli,
-        "pcb",
-        "export",
-        "gerbers",
-        "-l",
-        films,
-        "--subtract-soldermask",
-        "--use-drill-file-origin",
-        "-o",
-        str(plots) + "/",
-        pcb,
-    )
-    fab.run(
-        cli,
-        "pcb",
-        "export",
-        "drill",
-        "--excellon-separate-th",
-        "--drill-origin",
-        "plot",
-        "--excellon-oval-format",
-        "route",
-        "-o",
-        str(plots) + "/",
-        pcb,
-    )
+    plots = export(pcb, work, layers)
     ((x, top, right, y),) = native["rectangles"]
     assert abs(right - x - w) < 1e-5 and abs(y - top - h) < 1e-5
     with zipfile.ZipFile(bare) as z:

@@ -1,5 +1,6 @@
 """First-article coupling screen. Report all conductors including power rails."""
 
+import argparse
 import hashlib
 import os
 import subprocess
@@ -37,17 +38,38 @@ supplies = {
 }
 
 
-def run(dest):
+def run(dest, panel_j=False):
     field.OUT = str(dest)
     (dest / "dump").mkdir(exist_ok=True)
     records = []
     for board, victims in targets.items():
+        if panel_j and board != "J":
+            continue
         base = (
             ROOT / ("Rastouille-J" if board != "Panel" else "Rastouille") / "hardware"
         )
         if board == "Core":
             base = base / "host-68R"
         src = base / f"Rastouille-{board}" / f"Rastouille-{board}.kicad_pcb"
+        if panel_j:
+            # Model J1 after cutting the panel, in its original orientation.
+            # Its through barrels retain annuli, with no inner routing or zones.
+            copy = dest / src.name
+            subprocess.run(
+                [
+                    os.environ["KP"],
+                    "-I",
+                    "-c",
+                    (
+                        "import pcbnew as p, sys; b=p.LoadBoard(sys.argv[1]); "
+                        "b.SetCopperLayerCount(4); p.SaveBoard(sys.argv[2],b)"
+                    ),
+                    src,
+                    copy,
+                ],
+                check=True,
+            )
+            src = copy
         tag = hashlib.sha256(src.read_bytes()).hexdigest()[:16]
         subprocess.run(
             [
@@ -68,7 +90,7 @@ def run(dest):
             ):
                 records.append(
                     [
-                        NAMES[board],
+                        NAMES[board] + ("-4L" if panel_j else ""),
                         tag,
                         net,
                         dx,
@@ -79,7 +101,7 @@ def run(dest):
                     ]
                 )
     write(
-        ROOT / "JLCPCB_PCBA/Coupling.csv",
+        ROOT / "JLCPCB_PCBA" / ("Panel-J1-Coupling.csv" if panel_j else "Coupling.csv"),
         [
             "Board",
             "PCB SHA256 prefix",
@@ -95,5 +117,11 @@ def run(dest):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--panel-j", action="store_true", help="screen J1 on the four-layer panel stack"
+    )
+    parser.add_argument("work", type=Path, nargs="?")
+    args = parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
-        run(Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tmp))
+        run(args.work or Path(tmp), args.panel_j)

@@ -10,7 +10,7 @@
 
 ## Fabrication files
 
-For bottom-side factory placement, use the [three matched PCBA sets](../../JLCPCB_PCBA/README.md) in the repository. J201 and R201–R208 are included. Fit the joystick, cable, leads and jacks locally.
+For bottom-side factory placement, quote the [combined Core, Controls and J1 panel](../../JLCPCB_PCBA/README.md) first. The panel places all three boards on four layers. The separate J1 still uses two layers. J201 and R201–R208 are included. Fit the joystick, cable, leads and jacks locally.
 
 - [Faceplate prototype plots](../JLCPCB_UPLOAD/UPLOAD-Rastouille-J1-Face.zip) contain the front-panel artwork, mill profile with the 41 mm internal cutout, and non-plated holes and slots. Use 1.6 mm FR4, 1 oz, two layers, black solder mask on both sides, white legend and ENIG. Leave visible artwork free of supplier markings. There is intentionally no back copper artwork.
 - [Electronics prototype plots](../JLCPCB_UPLOAD/UPLOAD-Rastouille-J1-PCB.zip) contain both copper layers, masks, silk, profile and separate plated and non-plated drills. Use 1.6 mm FR4, 1 oz and two layers. Keep all six 2.10 × 1.00 mm jack slots plated. Populate the rear by hand, using 0603 to match the host resistors.
