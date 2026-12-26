@@ -1,12 +1,14 @@
 # Rastouille · JLCPCB prototype uploads
 
+**[Order bottom-side PCBA for the 16 HP host and J1](JLCPCB_PCBA/README.md)** using the dedicated Gerber, BOM and CPL sets. The table below is for bare boards and faceplates.
+
 **Upload one ZIP per bare board. Leave it zipped.** The nine files below contain only flat Gerber layers and Excellon drills. Use the separate editable archives for KiCad. No paste, parts sourcing, placement or assembly files are included.
 
 | Module | Board | JLCPCB upload | Layers | Size in mm |
 |---|---|---|---:|---|
 | [Rastouille](Rastouille/README.md) | Core | [S7.5 Core](Rastouille/JLCPCB_UPLOAD/UPLOAD-Rastouille-S7.5-Core.zip) | 4 | 80.38 × 110 |
-| | Controls and jacks | [S7.5 Controls](Rastouille/JLCPCB_UPLOAD/UPLOAD-Rastouille-S7.5-Controls.zip) | 4 | 80.38 × 110 |
-| | 16 HP fit plate | [S7.5 Face FIT](Rastouille/JLCPCB_UPLOAD/UPLOAD-Rastouille-S7.5-Face-FIT.zip) | 2 | 80.98 × 128.5 |
+| | Controls and jacks | [S7.5.1 Controls](Rastouille/JLCPCB_UPLOAD/UPLOAD-Rastouille-S7.5.1-Controls.zip) | 4 | 80.38 × 110 |
+| | 16 HP fit plate | [S7.5.1 Face FIT](Rastouille/JLCPCB_UPLOAD/UPLOAD-Rastouille-S7.5.1-Face-FIT.zip) | 2 | 80.98 × 128.5 |
 | [Rastouille X](Rastouille-X/README.md) | Passive expander | [X PCB](Rastouille-X/JLCPCB_UPLOAD/UPLOAD-Rastouille-X-S7.5-PCB.zip) | 4 | 19.42 × 110 |
 | | 4 HP fit plate | [X Face FIT](Rastouille-X/JLCPCB_UPLOAD/UPLOAD-Rastouille-X-S7.5-Face-FIT.zip) | 2 | 20.02 × 128.5 |
 | [Rastouille J](Rastouille-J/README.md) | Joystick board | [J1 PCB](Rastouille-J/JLCPCB_UPLOAD/UPLOAD-Rastouille-J1-PCB.zip) | 2 | 58 × 32 |
@@ -24,7 +26,7 @@
 
 The plots use individual 1.6 mm FR-4 boards. For four-layer jobs check the copper order GTL, G1, G2, GBL in the preview. Keep plated and non-plated holes separate. Use black mask and white silkscreen for the faces. The 16 HP and joystick fronts use exposed copper with ENIG. The X and Mini fit plates are silkscreen templates with blank copper. Keep supplier markings off the front.
 
-**FIT means a mechanical trial.** Check actual caps, nuts, washers, the encoder shaft and display window at 1:1. The [16 HP trial](Rastouille/hardware/review/Face.png) uses 35 drilled openings and five routed windows. Its display aperture is provisional. Check corner radii with the actual buttons. Review each drill, slot, cutout and board dimension in the manufacturer's viewer. Electrical tests, mechanical fit, supplier DFM and the [order checklist](../DESIGN-CHECKLIST.md) remain open.
+**FIT means a mechanical trial.** Check actual caps, nuts, washers, the encoder shaft and display window at 1:1. The [16 HP trial](Rastouille/hardware/review/Face.png) uses 39 non-plated openings and one routed display window. Its four Ø6.40 mm key holes match the new Thonk low-profile orange buttons. Check actuator travel and LCD fit on the [1:1 template](JLCPCB_PCBA/First-article.pdf). Review each drill, slot, cutout and board dimension in the manufacturer's viewer. Electrical tests, mechanical fit, supplier DFM and the [order checklist](../DESIGN-CHECKLIST.md) remain open.
 
 ## Reproduce
 

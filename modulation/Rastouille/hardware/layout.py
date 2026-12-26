@@ -18,7 +18,7 @@ b.SetCopperLayerCount(4)
 b.SetFileName(str(project.absolute()) + ".kicad_pcb")
 title = p.TITLE_BLOCK()
 title.SetTitle("Rastouille  /  " + K + "  •  D1 Compact")
-title.SetRevision("S7.5")
+title.SetRevision("S7.5.1" if K=="Panel" else "S7.5")
 b.SetTitleBlock(title)
 W, H = (19.42 if ext else 80.38), 110
 v = lambda x, y: p.VECTOR2I(p.FromMM(x), p.FromMM(y))
@@ -509,8 +509,12 @@ with (T / (K + ".pads")).open("w") as stream:
             if not mask:
                 continue
             shape = p.SHAPE_POLY_SET()
+            # KiCad applies the 0.30 mm edge rule to routed NPTH slots.
+            # Enlarge their obstacle for the router only, never the drill.
+            drill = pad.GetDrillSize()
+            relief = pad.GetAttribute() == p.PAD_ATTRIB_NPTH and drill.x != drill.y
             pad.TransformShapeToPolygon(
-                shape, p.B_Cu if mask == 2 else p.F_Cu, 0, p.FromMM(0.001), p.ERROR_OUTSIDE
+                shape, p.B_Cu if mask == 2 else p.F_Cu, p.FromMM(.16) if relief else 0, p.FromMM(0.001), p.ERROR_OUTSIDE
             )
             for k in range(shape.OutlineCount()):
                 line = shape.Outline(k)
@@ -591,7 +595,7 @@ elif ext:
     label("X    /    S7.5", W/2, 1.8, 0.95)
     label("J201", 4.4, 33.9, 0.83)
 else:
-    label("RASTOUILLE    /    S7.5", 40, 4, 1.6)
+    label("RASTOUILLE    /    S7.5.1", 40, 4, 1.6)
     label("PANEL    +    D1 COMPACT", 40, 8, 0.95)
 
 

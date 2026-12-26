@@ -1,0 +1,14 @@
+Ref,Value,Footprint,Side,Instructions
+A1,Raspberry Pi Pico 2,RaspberryPi_Pico_Common_THT,Bottom,Pico 2. Confirm USB access and orientation before soldering.
+C10,10u / 35V,C_1210_3225Metric,Top,"Front. Fit before stacking. 10 uF 50 V X7R 1210, C138687"
+C9,4u7 / 50V,C_1206_3216Metric,Top,"Front. Fit before stacking. 4.7 uF 50 V X7R 1206, C29823"
+J1,Header    2 x 13,PinHeader_2x13_P2.54mm_Vertical,Top,2.54 mm stack. Match all three mated heights.
+J2,Header    2 x 18,PinHeader_2x18_P2.54mm_Vertical,Top,2.54 mm stack. Match all three mated heights.
+J3,RACK  2x5,IDC-Header_2x05_P2.54mm_Vertical,Bottom,Shrouded power. Pin 1 and red stripe at -12V.
+J4,I2C  1x4,PinHeader_1x04_P2.54mm_Vertical,Bottom,Optional 2.54 mm I2C header. Leave jumpers open.
+J5,Panel J104,PinHeader_2x04_P2.54mm_Vertical,Top,2.54 mm stack. Match all three mated heights.
+JP1,JP_3V3,SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,Bottom,Leave open
+JP2,JP_SDA,SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,Bottom,Leave open
+JP3,JP_SCL,SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,Bottom,Leave open
+U1,R-78E5.0-0.5,Converter_DCDC_RECOM_R-78E-0.5_THT,Bottom,Fit converter on rear. Verify orientation
+U3,TEC 2-1213WI,Converter_DCDC_TRACO_TEC2-12xxWI_24xxWI_48xxWI_THT,Bottom,Fit converter on rear. Verify orientation

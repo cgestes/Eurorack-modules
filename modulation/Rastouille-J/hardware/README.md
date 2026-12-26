@@ -6,9 +6,11 @@
 
 **Prototype for the 16 HP S7.5 Rastouille.** J plugs into Core J6 in place of X. A 28 HP pair gives you X, Y, twist, an isolated cap switch and CV5/CV6, retaining the host’s jack detection, 16-bit ADC inputs and hardware edge capture. No local power header or processor. Keep J4 available. A straight 14-conductor harness is the only link.
 
-**Replace R1 on the Core with 68 Ω, 1%, 0603 before using this joystick.** The variant in [host-68R](host-68R/Core-BOM.csv) includes that change. An existing S7.5 board needs one resistor swap. The original Core project still uses 330 Ω. The Core PCB variant differs by exactly that value and leaves all copper unchanged. The S7.5 main Panel stays as designed.
+**Replace R1 on the Core with 68 Ω, 1%, 0603 before using this joystick.** The variant in [host-68R](host-68R/Core-BOM.csv) includes that change. An existing S7.5 board needs one resistor swap. The original Core project still uses 330 Ω. The Core PCB variant differs by exactly that value and leaves all copper unchanged. Use the S7.5.1 Controls and matching fit plate for new builds. The PCBA kit already specifies the 68 Ω host.
 
 ## Fabrication files
+
+For bottom-side factory placement, use the [three matched PCBA sets](../../JLCPCB_PCBA/README.md) in the repository. J201 and R201–R208 are included. Fit the joystick, cable, leads and jacks locally.
 
 - [Faceplate prototype plots](../JLCPCB_UPLOAD/UPLOAD-Rastouille-J1-Face.zip) contain the front-panel artwork, mill profile with the 41 mm internal cutout, and non-plated holes and slots. Use 1.6 mm FR4, 1 oz, two layers, black solder mask on both sides, white legend and ENIG. Leave visible artwork free of supplier markings. There is intentionally no back copper artwork.
 - [Electronics prototype plots](../JLCPCB_UPLOAD/UPLOAD-Rastouille-J1-PCB.zip) contain both copper layers, masks, silk, profile and separate plated and non-plated drills. Use 1.6 mm FR4, 1 oz and two layers. Keep all six 2.10 × 1.00 mm jack slots plated. Populate the rear by hand, using 0603 to match the host resistors.
@@ -38,7 +40,7 @@ The 49.6 mm span and assumed centred 40.4 mm body suggest only **0.9 mm** to the
 2. Meter the [three 10 kΩ tracks and switch](https://core-electronics.com.au/attachments/localcontent/XMS_D400X-R4_409_47110494766.pdf#page=3). Each constant-resistance pair is the track. The third conductor is the wiper. Feed wires from the rear and solder on the front. Square pad 1 is REF3 on J204–206. The printed order reads **G W +** from the rear. Swap only the two fixed ends if travel is reversed.
 3. For the cap build connect the isolated momentary switch across J207. Neither lead is ground. Anchor leads with lacing cord and leave slack for service. No pressure pad is needed. A separate resistive sensor could replace the cap electrically at J207, with custom mounting and calibration. This panel is the cap build.
 4. Align the two switched [Thonkiconn sockets](https://www.thonk.co.uk/wp-content/uploads/2014/02/Thonkiconn_Jack_Datasheet.pdf) in the face before soldering. Use the [10 mm seating height](https://www.exploding-shed.com/thonkiconn-mono-wqp518ma/100515). Each has a Ø3 PCB relief below the barrel. Confirm T to TN with no plug and open with a plug. Both sleeves go to GND.
-5. Disconnect rack **and USB** power. Inspect the 68 Ω rework and test supplies on the main module first. Turn power off again before connecting J201 to J6. Do not share J6 with X or plug this into J4. Verify the cable clears the gimbal and the case.
+5. Disconnect rack **and USB** power. Check the 68 Ω feed and test supplies on the main module first. Turn power off again before connecting J201 to J6. Do not share J6 with X or plug this into J4. Verify the cable clears the gimbal and the case.
 
 | Group | Pin 1 | Pin 2 | Pin 3 | Positive direction |
 | --- | --- | --- | --- | --- |

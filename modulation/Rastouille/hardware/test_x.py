@@ -15,13 +15,24 @@ def corners():
             trip=supply*bot/(bot+top)+.010*d
             up=1.2e6*(1+.01*e) if load!='absent' else inf
             down=3.3e6*(1+.01*f)
-            rt=2.2e6*(1+.001*g)
+            rt=2.2e6*(1+.01*g)
             back=rt+2210*(1+.001*h)+390e3*(1+.01*i) if load=='empty' else inf
             sense=((supply-(.010 if j==1 else 0))/up+100e-9*k+30e-9*l*rt/back)/(1/up+1/down+1/back)
             margin=sense-trip if load=='patched' else trip-sense
             margins.append(margin)
         print(f'{load:8} {len(margins)} DC corners, min margin {min(margins)*1000:.1f} mV')
         assert min(margins)>.1
+    # Compare against the nominal divider at a fixed source impedance.
+    # This is the tolerance contribution only, before per-unit calibration.
+    for source in (0,1000):
+        nominal=2.2e6/(2.2e6+2210+source)
+        errors=[]
+        for a,b in itertools.product((-1,1),repeat=2):
+            r=2.2e6*(1+.01*a)
+            ratio=r/(r+2210*(1+.001*b)+source)
+            errors.append(abs(ratio/nominal-1))
+        assert max(errors)<16e-6
+        print(f'R77/78 1%, 2k21 0.1%, {source} ohm source. Max divider error {max(errors)*1e6:.2f} ppm at fixed source')
     current=[]
     for a,b,c,d,e in itertools.product((-1,1), repeat=5):
         rail=3.30+a*.15

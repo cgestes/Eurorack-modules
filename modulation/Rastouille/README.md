@@ -1,6 +1,8 @@
 # Rastouille · Four channels, five modes
 
-**[JLCPCB prototype uploads](../JLCPCB.md)** · [Core](JLCPCB_UPLOAD/UPLOAD-Rastouille-S7.5-Core.zip) · [Controls](JLCPCB_UPLOAD/UPLOAD-Rastouille-S7.5-Controls.zip) · [16 HP fit plate](JLCPCB_UPLOAD/UPLOAD-Rastouille-S7.5-Face-FIT.zip) · [Plate preview](hardware/review/Face.png)
+**[PCBA upload sets and assembly guide](../JLCPCB_PCBA/README.md)** · [Pico 2 player and calibration](hardware/performance/README.md)
+
+**[Bare-board prototype uploads](../JLCPCB.md)** · [Core](JLCPCB_UPLOAD/UPLOAD-Rastouille-S7.5-Core.zip) · [Controls](JLCPCB_UPLOAD/UPLOAD-Rastouille-S7.5.1-Controls.zip) · [16 HP fit plate](JLCPCB_UPLOAD/UPLOAD-Rastouille-S7.5.1-Face-FIT.zip) · [Plate preview](hardware/review/Face.png)
 
 [Module and hardware index](../README.md) · [Engineering studies and earlier prototypes](studies/README.md)
 
@@ -14,7 +16,7 @@
 
 CV1–6, CLK and RST now have hardware edge memory alongside the 16-bit ADC. The 16 HP module has ten trigger-capable jacks and the 4 HP expander brings the total to twelve. In the offline pulse demo, select a jack and click **Route to CH 1**. Drag the cursor to inspect each rising edge.
 
-X adds four bipolar MOD knobs and two independently detected 16-bit CV inputs. Open **X · Split chord**, drag CV5 and click the CV6 jack while its slider is at zero. Channels 3–4 now stay put when you move CV5. Choose **16 + 4 HP** on any other patch to use X there. The S7.5 Pico image is for bench diagnostics. The playable music engine runs in the browser.
+X adds four bipolar MOD knobs and two independently detected 16-bit CV inputs. Open **X · Split chord**, drag CV5 and click the CV6 jack while its slider is at zero. Channels 3–4 now stay put when you move CV5. Choose **16 + 4 HP** on any other patch to use X there. Use the [Pico 2 performance image](hardware/performance/README.md) to run the five modes on the host. The hardware still needs a bench trial.
 
 ## [Play Rastouille J · 12 HP joystick](../Rastouille-J/Rastouille-J.html)
 
@@ -83,7 +85,7 @@ In quantized CV mode, RATE sets the glide time from 0 to 500 ms per volt, SHAPE 
 
 The browser models ±5 V at 8 kHz, with 0 V mapped to C3 for audition. Each changed target starts a 5 ms event for the virtual EOR indicator, independent of the envelope events used for internal links. The screen stretches the flash for visibility. Hysteresis defaults to 4 cents beyond each midpoint. Target notes stay within the output rails. The preview oscillators only monitor quantized channels and do not change the CV. Resetting the patch reloads its initial values.
 
-The browser runs the [C++ pitch engine](src/pitch.h) in WebAssembly. The [S7.5 diagnostic](hardware/bench/README.md) tests the electronics. The [J looper](../Rastouille-J/hardware/looper/README.md) records and replays gestures. Neither Pico 2 program implements the full browser player.
+The browser runs the [C++ pitch engine](src/pitch.h) in WebAssembly. The [S7.5 diagnostic](hardware/bench/README.md) tests the electronics. The [J looper](../Rastouille-J/hardware/looper/README.md) records and replays gestures. The separate performance image shares the browser’s voice and pitch engines.
 
 ![Harmony patch and pitch editor](images/Rastouille-pitch.png)
 

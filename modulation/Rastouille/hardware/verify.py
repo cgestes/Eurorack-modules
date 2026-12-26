@@ -84,7 +84,7 @@ def check_core_panel():
             part('R76','3V3 BIAS_X','1k')
             part('U16','BUF5 BUF5 CV5 V15 CV6 BUF6 BUF6 BUF_CLK BUF_CLK CLK_IN -12A RST_IN BUF_RST BUF_RST','ADA4096-4ARUZ')
             for i,buf in enumerate(('BUF5','BUF6')):
-                part(f'R{77+i}',f'CV{5+i} GND','2M20.1%')
+                part(f'R{77+i}',f'CV{5+i} GND','2M2')
                 part(f'C{66+i}',f'CV{5+i} GND','2n2C0G')
                 part(f'R{79+i}',f'{buf} AIN{7+i}','2k210.1%')
                 part(f'C{68+i}',f'AIN{7+i} GND','22nC0G')
@@ -242,7 +242,7 @@ def bom():
     rows=[['Board','References','Quantity','Value','Symbol','Footprint','Selection note']]
     notes_map={
         'XLink':'JST SH top-entry BM14B-SRSS-TB, MP tabs grounded',
-        'AHC74':'Nexperia 74AHC74PW dual positive edge flip-flop, TSSOP14',
+        'AHC74':'TI SN74AHC74PWR dual positive edge flip-flop, TSSOP14',
         'TLV9034':'TI TLV9034PWR push-pull comparator, PW14 pinout only',
         'LCD_cable':'Fit a short direct-solder harness. Check the stack gap before fitting any connector.',
         'RailClamp':'PMEG3030EP SOD128, band at K pin 1, check VF under rail loss',
@@ -252,17 +252,17 @@ def bom():
         'LV4T125':'TI SN74LV4T125PWR with Ioff, 3.3V->5V, TSSOP14',
         'LVC1G125':'TI SN74LVC1G125DBVR with Ioff, 5-pin SOT-23',
         'HC595':'Nexperia 74HC595D, SO16, LED + EOR shift register',
-        'HCS165':'Nexperia 74HCS165D, SO16, digital key + plug scan',
+        'HCS165':'TI SN74HCS165DR, SO16, digital key + plug scan',
         'TCA9517A':'TI TCA9517ADGK, VSSOP-8, Ioff I2C buffer (A-side external)',
         'DAC81404':'TI DAC81404RHBR, RHB0032E exposed ground pad 33',
         'ADS8688A':'TI ADS8688AIDBT, DBT38, 8-channel (8 used: CV1-6, CLK, RST)',
         'ADA4096':'Analog Devices ADA4096-4ARUZ, quad buffer with input overvoltage protection, RU-14',
         'TEC2':'TRACO TEC 2-1213WI, single output 15 V 134 mA',
-        'Inductor':'Bourns SRN4018-220M shielded 22 uH power inductor, >=1 A',
+        'Inductor':'Bourns SRN4018TA-220M semi-shielded 22 uH, 0.9 A rated, 134 mA converter',
         'TLV803E':'TI TLV803EA29DBZR, pin 1 GND, 2.93 V 200 ms open drain',
         'TPS7B69':'TI DCY, pins 2 and 4 ground',
         'Pot':'Alpha 9 mm T18 single linear',
-        'KeyLED':'Vertical 7x7 mm illuminated tact (PB61303 / TS11 class, amber LED)',
+        'KeyLED':'Thonk low-profile LED button, orange, 3 underside reliefs, + on right in front view',
         'HC4051':'Nexperia 74HC4051D, SO16',
         'MMBT3904':'MMBT3904LT1G, B E C = 1 2 3',
         'Clamp':'BAS70-04 dual series low-leakage Schottky (<100 nA), SOT-23',
@@ -280,7 +280,7 @@ def bom():
     }
     for (board,sym,v,fp),refs in sorted(groups.items()):
         note=notes_map.get(sym,'')
-        if sym=='HCS165' and board=='Core':note='Nexperia 74HCS165PW, TSSOP16, parity and gate readout'
+        if sym=='HCS165' and board=='Core':note='TI SN74HCS165PWR, TSSOP16, parity and gate readout'
         if sym=='Jack' and board=='X':note='Thonkiconn PJ301M12, switched mono, straight on X'
         if '0.1%' in v:note='0.1%, thin film, check matching over temperature'
         if '2W' in v:note='2512 high power, >=2 W, 1%, verify temperature derating'

@@ -1,7 +1,7 @@
 {
   "Rastouille/JLCPCB_UPLOAD/UPLOAD-Rastouille-S7.5-Core.zip": {
     "source": "Rastouille/hardware/Rastouille-Core/Rastouille-Core.kicad_pcb",
-    "board_sha256": "cc8ae298283dd6b928218ba41fc06690b093542a852cb3a8acad0894fcc09903",
+    "board_sha256": "07d0bee7496d3d5502538af7afcfde044b362956f6d217667cb438fe53e6f0ea",
     "layers": 4,
     "mm": [
       80.38,
@@ -14,33 +14,33 @@
     "NPTH": 0,
     "zip_sha256": "b22054e9e682a9ee4ba0a43b7f0e54c6cee2dc6fd85236e2f18c08484a73e7c5"
   },
-  "Rastouille/JLCPCB_UPLOAD/UPLOAD-Rastouille-S7.5-Controls.zip": {
+  "Rastouille/JLCPCB_UPLOAD/UPLOAD-Rastouille-S7.5.1-Controls.zip": {
     "source": "Rastouille/hardware/Rastouille-Panel/Rastouille-Panel.kicad_pcb",
-    "board_sha256": "b71bab4e79522887540e1dcaadac77f905424cb3baffcd5cccf12c95dd7729e6",
+    "board_sha256": "cce3f6353f7b526474b65297d0a3cdbc9092e8bdda761caec7999bf058d2880d",
     "layers": 4,
     "mm": [
       80.38,
       110
     ],
     "windows": 0,
-    "vias": 329,
+    "vias": 334,
     "min_via_hole_to_smd_mm": 0.2103,
-    "PTH": 552,
-    "NPTH": 18,
-    "zip_sha256": "f9dc1489799940c687034df453667d465dddb59df9f72dd7cdf074348ee164a1"
+    "PTH": 557,
+    "NPTH": 30,
+    "zip_sha256": "9ddf68a9a03e5390bd117b85f924ecb80f4091994852fadd46de7893b80a1fd0"
   },
-  "Rastouille/JLCPCB_UPLOAD/UPLOAD-Rastouille-S7.5-Face-FIT.zip": {
+  "Rastouille/JLCPCB_UPLOAD/UPLOAD-Rastouille-S7.5.1-Face-FIT.zip": {
     "source": "Rastouille/hardware/Rastouille-Face/Rastouille-Face.kicad_pcb",
-    "board_sha256": "8fffaac2ef9765f9c452d736fd952254ae799528a9f15f0a169f27413eba345d",
+    "board_sha256": "848defd47d9087006db0ddde24dbf3c943a3cb9734af479dcefe4c3840bd74f4",
     "layers": 2,
     "mm": [
       80.98,
       128.5
     ],
-    "windows": 5,
+    "windows": 1,
     "PTH": 0,
-    "NPTH": 35,
-    "zip_sha256": "f71ed8443464fc4f89ca8537e4997b53e49b4688fabc7d600011a667d54af5eb"
+    "NPTH": 39,
+    "zip_sha256": "63dfc8fa2c585f9bbd4af15f9d5f1a8d75e58ee76bd9ebe59d28975bb90f0ce1"
   },
   "Rastouille-X/JLCPCB_UPLOAD/UPLOAD-Rastouille-X-S7.5-PCB.zip": {
     "source": "Rastouille-X/hardware/Rastouille-X/Rastouille-X.kicad_pcb",

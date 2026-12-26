@@ -24,8 +24,8 @@ KP = os.getenv(
 # Each job gives the source, upload stem, finished dimensions, layer count and faceplate HP.
 JOBS = [
     ("Rastouille/hardware/Rastouille-Core", "Rastouille-S7.5-Core", 80.38, 110, 4, 0),
-    ("Rastouille/hardware/Rastouille-Panel", "Rastouille-S7.5-Controls", 80.38, 110, 4, 0),
-    ("Rastouille/hardware/Rastouille-Face", "Rastouille-S7.5-Face-FIT", 80.98, 128.5, 2, 16),
+    ("Rastouille/hardware/Rastouille-Panel", "Rastouille-S7.5.1-Controls", 80.38, 110, 4, 0),
+    ("Rastouille/hardware/Rastouille-Face", "Rastouille-S7.5.1-Face-FIT", 80.98, 128.5, 2, 16),
     ("Rastouille-X/hardware/Rastouille-X", "Rastouille-X-S7.5-PCB", 19.42, 110, 4, 0),
     ("Rastouille-X/hardware/Rastouille-X-Face", "Rastouille-X-S7.5-Face-FIT", 20.02, 128.5, 2, 4),
     ("Rastouille-J/hardware/Rastouille-J", "Rastouille-J1-PCB", 58, 32, 2, 0),
@@ -275,6 +275,14 @@ def export(job, tmp):
     for kind, expected in native_data["holes"].items():
         drill = plots / (src.stem + "-" + kind + ".drl")
         actual = check_drills(drill, expected)
+        if kind == "PTH" and source.split("/")[0] in ("Rastouille", "Rastouille-J"):
+            slots = [(a,d) for _,_,a,d in actual if a != d]
+            assert all(d >= 0.5 and a >= 2*d for a,d in slots), (stem, slots)
+            expected_slots = {
+                "Rastouille-S7.5.1-Controls": [(2.1,1)]*54 + [(2.3,1.1)]*24 + [(3.1,1.5)]*2,
+                "Rastouille-J1-PCB": [(2.1,1)]*6,
+            }.get(stem, [])
+            assert Counter((round(a,2),d) for a,d in slots) == Counter(expected_slots)
         if actual:
             files.append(drill)
         info[kind] = len(actual)

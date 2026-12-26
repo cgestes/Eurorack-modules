@@ -2,7 +2,7 @@
 
 [Hardware notes](../README.md) · [Offline CLOCK demo](../review/Rastouille-capture.html) · [Matching UF2](Rastouille-S7.5-diagnostic.uf2) · [Digital patch scanner](patch.h) · [Screen](panel.h) · [Source](main.cpp) · [Host tests](check.cpp)
 
-**Use only with the S7.5 Core and Panel together.** The passive X is optional. This image exercises and measures the electronics. The five performance modes remain in the browser player.
+**Use only with the S7.5 Core and Panel together.** The passive X is optional. This image exercises and measures the electronics. Use the separate [performance image](../performance/README.md) for all five modes on Pico 2.
 
 ## Clock and trigger check
 
@@ -67,7 +67,9 @@ While IDLE, turn EDIT to LOW, MID or HIGH. Release all channel keys. Hold EDIT f
 
 These are coarse checks. To check inputs, connect one output to a CV jack and use a passive multiple or a breakout to measure the actual applied voltage at the same time. Compare it with the displayed millivolts. At zero, use a grounded tip or a measured zero source. Unplugged jacks carry detection bias and suppress the reading. Repeat on CV1–6. This UF2 does not store measured corrections or expose averaged raw counts.
 
-### Proposed calibration routine for performance firmware
+### Calibration
+
+The [meter image and build procedure](../performance/README.md) implement two-point calibration at ±4 V, averaged nominal input readings and per-unit compiled coefficients. The following notes describe an extended raw-code and multi-range qualification procedure.
 
 1. **Calibrate outputs first.** For each output in each supported range, hold two interior codes and enter the actual jack voltages from the meter. Use codes 6554 and 58982, approximately −4 and +4 V in bipolar mode or +1 and +9 V in unipolar mode. Fit the inverse conversion below. Reject a reversed, clipped or implausible span. Retest zero and 1 V steps with a representative 50 kΩ load. Flag any unreachable endpoints.
 2. **Use one verified output to calibrate the inputs.** Patch it to each CV jack in turn, or feed all six through a passive multiple. Measure the actual connected voltage at −4 and +4 V. For each point, wait for the plug state and voltage to settle, discard initial conversions and average at least 256 raw codes per channel. Fit directly from raw counts to volts. This includes the buffer and the ADC bias, so skip the nominal correction. Verify a separate grounded point, +1 V and +9 V. Use a metered negative source below −5 V to check the rest of the bipolar ADC span if needed. Repeat for each ADC range enabled.

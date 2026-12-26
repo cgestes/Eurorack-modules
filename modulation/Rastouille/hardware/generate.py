@@ -119,12 +119,12 @@ block('HC4051','U',SO+'16_3.9x9.9mm_P1.27mm',[(n,'Y'+str(i)) for i,n in enumerat
 block('R78E','U','Converter_DCDC:Converter_DCDC_RECOM_R-78E-0.5_THT',[(1,'IN',PI),(2,'GND',PI)],[(3,'OUT',PO)],8,6,'https://recom-power.com/pdf/Innoline/R-78E-0.5.pdf')
 block('LCD_cable','J','Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical',
       [(i+1,x) for i,x in enumerate(('VCC','GND','DIN','CLK','CS','DC','RST','BL'))],[],7,5,'https://www.waveshare.com/wiki/1.47inch_LCD_Module')
-block('Edit','SW','Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm',
+block('Edit','SW','Rastouille:EC11E_Controls',
       [('C','COM'),('S2','SW'),('MP','CASE')],[('A','A'),('B','B'),('S1','SW')],10,8,'https://tech.alpsalpine.com/e/products/detail/EC11E15244B2/')
 # Vertical illuminated tactile button (NO switch pins 1/2 + integrated amber LED pins A/K)
-block('KeyLED','SW',PANEL+'PB61303_LED',
+block('KeyLED','SW',PANEL+'Thonk_LP_LED',
       [('1','SW1'),('A','LED+')],
-      [('2','SW2'),('K','LED-')],8,6,'https://www.thonk.co.uk/shop/illuminated-tact-switches/')
+      [('2','SW2'),('K','LED-')],8,6,'https://www.thonk.co.uk/shop/low-profile-led-buttons/')
 
 for rev in [False,True]:
     t= -1 if rev else 1
@@ -178,6 +178,8 @@ class Project(Board):
         folder.mkdir(parents=True)
         for t in self.pages:
             s=t.render([t]).replace('B:MIX family','MODUL.ARCORE    /    Rastouille').replace('Sheet index','Board interface')
+            if self.front == 1:
+                s=s.replace('(rev "S7.5")','(rev "S7.5.1")').replace('Pair only S7.5 boards.', 'S7.5.1 Controls mates with S7.5 Core.')
             (folder/(t.file+'.kicad_sch')).write_text(s)
         lib=sorted({k for t in self.pages for k in t.lib})
         (folder/'Rastouille.kicad_sym').write_text('(kicad_symbol_lib(version 20241209)(generator "kicad_symbol_editor")\n'+'\n'.join(libitem(k) for k in lib)+')\n')
@@ -185,9 +187,9 @@ class Project(Board):
         if self.front:
             dest=folder/'Rastouille.pretty'
             dest.mkdir()
-            for f in ('PJ301M12','Alpha_T18_single'):
-                shutil.copyfile(ROOT/'hardware/Panel.pretty'/(f+'.kicad_mod'),dest/(f+'.kicad_mod'))
-            shutil.copyfile(Path(__file__).resolve().parent/'PB61303_LED.kicad_mod',dest/'PB61303_LED.kicad_mod')
+            source = ROOT / ('controls' if self.front == 1 else 'hardware/Panel.pretty')
+            for f in source.glob('*.kicad_mod'):
+                shutil.copyfile(f, dest/f.name)
             (folder/'fp-lib-table').write_text('(fp_lib_table (version 7) (lib (name "Rastouille")(type "KiCad")(uri "${KIPRJMOD}/Rastouille.pretty")(options "")(descr "Panel controls")))\n')
         name=self.name+'.kicad_pro'
         (folder/name).write_text(json.dumps({'meta':{'filename':name,'version':1},'schematic':{'annotate_start_num':0},'sheets':[[t.u,'Root'] if t.page==1 else [t.link,t.name] for t in self.pages]},indent=2))
@@ -656,7 +658,7 @@ def controls(b):
           'U108 holds POT_S0 as GP20 clocks the shift chain.')
 
 def interface(b):
-    p=Page(b,'Interface','Illuminated buttons, encoder and display','Quadrax-style illuminated channel keys integrate SW101-104 and LED1-4 into one 7x7 mm vertical switch per channel.')
+    p=Page(b,'Interface','Illuminated buttons, encoder and display','Thonk low-profile orange LED keys. Relief pair at top, LED anode on right when viewed from front.')
     p.heading(15,32,'01     /     Illuminated channel keys (active-low switch + PWM LED)')
     for i in range(4):
         y=49+24*i
@@ -675,13 +677,13 @@ def interface(b):
     cap(p,244,134,'10u / 10V',D,fp=CAP8)
     notes(p,226,151,'Waveshare 22224',
           'Wire J103 directly by signal name. Check stack gap.',
-          'BL stays on 3V3 (optionally routable to GP7).',
+          'BL stays on 3V3. GP7 is CAP_DATA.',
           'LED1-4 driven by Core U12 (74HC595) @ 32 kHz BAM.',
-          '470R gives ~2.8 mA amber glow per keycap.')
+          '470R series per orange key. Verify optical output.')
     notes(p,15,152,'Button footprint',
-          'Rastouille:PB61303_LED (7x7 mm vertical illuminated tact).',
+          'Rastouille:Thonk_LP_LED (orange, 3 relief holes per switch).',
           'Fits existing 10.62 x 10.80 mm 2x2 cluster at 16 HP.',
-          'Verify plunger/cap height against Alpha 9 mm bushing.')
+          'Check 5.5 mm cap in 6.4 mm opening at jack height.')
 
 def inputs(b):
     p=Page(b,'CV','CV1-4, CLK and RST analogue inputs','Four buffered 2.2 Mohm CV inputs and two buffered 220 kOhm timing inputs. Independent normal contacts detect inserted cables.')
@@ -949,7 +951,7 @@ def expansion_core(b):
         p.heading(105,y-23,f'0{i+2}     /     X CV{j}     •     U9 channel {6+i}    /    pin {12+2*i}')
         p.left(121,y+3,f'@CV{j}',6)
         p.wire((121,y+3),(186,y+3))
-        p.shunt(134,y+3,'R','2M2  0.1%',dist=7,ref=f'R{77+i}',rp=(2,-1),vp=(2,1))
+        p.shunt(134,y+3,'R','2M2',dist=7,ref=f'R{77+i}',rp=(2,-1),vp=(2,1))
         p.shunt(159,y+3,'C','2n2 C0G',dist=7,ref=f'C{66+i}',fp=CAP12)
         p.obj('ADA4096',194,y,'ADA4096-4ARUZ',ref='U16',u=i+1)
         p.wire((186,y-3),(179,y-3),(179,y-15),(210,y-15),(210,y),(202,y))
