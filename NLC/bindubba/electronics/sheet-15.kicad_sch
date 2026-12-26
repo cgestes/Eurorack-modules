@@ -41,7 +41,7 @@
           (instances (project "bindubba" (path "/6e4ae07f-5989-580e-9449-34cfe0a3c3e3/1388c5f5-96c6-50f4-9090-c4c15524afb0" (reference "R92") (unit 1)))) ) (wire (pts (xy 257.81 44.45) (xy 257.81 40.64)) (stroke (width 0) (type default)) (uuid "9a44be18-5dad-57f3-9c33-e28a0e7ec67b")) (global_label "CV_POS" (at 257.81 40.64 0) (shape input) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "192b66cd-212f-55f9-8c05-3968557ff16c")) (wire (pts (xy 257.81 52.07) (xy 257.81 55.88)) (stroke (width 0) (type default)) (uuid "d6c5fe92-6ebf-5aa5-94d0-2f3c4836d04b")) (global_label "CV_REINV" (at 257.81 55.88 0) (shape input) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "1ca3a858-2c85-54e9-badd-79a040c8a6d0")) (symbol (lib_id "Device:R") (at 309.88 48.26 0) (unit 1)
           (in_bom yes) (on_board yes) (dnp no) (uuid "40fc2184-8df2-59fd-9999-2bc6514333c0") (property "Reference" "R301" (at 314.88 46.66 0) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Value" "1k" (at 314.88 49.86 0) (effects (font (size 1.0 1.0)) (justify left)))
-(property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 309.88 48.26 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
+(property "Footprint" "Resistor_SMD:R_1206_3216Metric" (at 309.88 48.26 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Datasheet" "" (at 309.88 48.26 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Description" "" (at 309.88 48.26 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 
@@ -55,7 +55,7 @@
           (instances (project "bindubba" (path "/6e4ae07f-5989-580e-9449-34cfe0a3c3e3/1388c5f5-96c6-50f4-9090-c4c15524afb0" (reference "J21") (unit 1)))) ) (wire (pts (xy 367.03 45.72) (xy 370.84 45.72)) (stroke (width 0) (type default)) (uuid "fae9c583-939f-577a-b023-5c3299aef7cd")) (global_label "GND" (at 370.84 45.72 0) (shape input) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "f3028ce0-039b-5416-b116-2515152efd9f")) (wire (pts (xy 367.03 48.26) (xy 370.84 48.26)) (stroke (width 0) (type default)) (uuid "ddaf58c7-f9c4-5d1f-b5a4-794ea0b0619a")) (global_label "INV_OUT" (at 370.84 48.26 0) (shape input) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "290bbff6-b0dc-5627-bdb6-4d8e6372c080")) (no_connect (at 367.03 50.8) (uuid "937da180-9286-557f-92e1-ddbaf770a3bc")) (symbol (lib_id "Device:R") (at 49.53 91.44 0) (unit 1)
           (in_bom yes) (on_board yes) (dnp no) (uuid "cd039e4c-86df-553e-bdb7-224daf596c2c") (property "Reference" "R302" (at 54.53 89.84 0) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Value" "1k" (at 54.53 93.03999999999999 0) (effects (font (size 1.0 1.0)) (justify left)))
-(property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 49.53 91.44 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
+(property "Footprint" "Resistor_SMD:R_1206_3216Metric" (at 49.53 91.44 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Datasheet" "" (at 49.53 91.44 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Description" "" (at 49.53 91.44 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 
@@ -69,7 +69,7 @@
           (instances (project "bindubba" (path "/6e4ae07f-5989-580e-9449-34cfe0a3c3e3/1388c5f5-96c6-50f4-9090-c4c15524afb0" (reference "J22") (unit 1)))) ) (wire (pts (xy 106.68 88.9) (xy 110.49 88.9)) (stroke (width 0) (type default)) (uuid "77a4d8de-aef0-5649-951d-261ddb15789e")) (global_label "GND" (at 110.49 88.9 0) (shape input) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "34259025-814a-59a8-b0a8-4212f626db79")) (wire (pts (xy 106.68 91.44) (xy 110.49 91.44)) (stroke (width 0) (type default)) (uuid "6191a2b1-4d2a-5ba2-a817-6f9b5c30e649")) (global_label "CV_OUT1" (at 110.49 91.44 0) (shape input) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "357c8998-bb7a-5ce2-94e5-7382bb08f768")) (no_connect (at 106.68 93.98) (uuid "0a3f7107-6814-5cd3-8015-05eb96bbfefb")) (symbol (lib_id "Device:R") (at 153.67 91.44 0) (unit 1)
           (in_bom yes) (on_board yes) (dnp no) (uuid "9aec7e88-d54d-50ec-889e-866abde7e850") (property "Reference" "R303" (at 158.67 89.84 0) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Value" "1k" (at 158.67 93.03999999999999 0) (effects (font (size 1.0 1.0)) (justify left)))
-(property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 153.67 91.44 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
+(property "Footprint" "Resistor_SMD:R_1206_3216Metric" (at 153.67 91.44 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Datasheet" "" (at 153.67 91.44 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Description" "" (at 153.67 91.44 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 

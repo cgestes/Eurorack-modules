@@ -1,17 +1,5 @@
 {
-  "ses_sha256": "20b5dd213416bd42eaddc6e1030b6f4304f15533e61210d4b125a1afaf6e199c",
-  "reason": "Move the short router corner away from the adjacent IC pin; retain the 0.20 mm clearance rule. Recheck native DRC.",
-  "vertices": [
-    {
-      "net": "X0",
-      "from_mm": [
-        100.7796,
-        130.5596
-      ],
-      "to_mm": [
-        100.6996,
-        130.5296
-      ]
-    }
-  ]
+  "ses_sha256": "9385b6275b2bb7085a047052c06df0fe00dbcb8dbc3923840ac4d193cd9b47a1",
+  "reason": "Complete session captured from final output-1206 copper; previous routing corrections are already included.",
+  "vertices": []
 }

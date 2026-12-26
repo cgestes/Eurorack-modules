@@ -8,8 +8,8 @@ References,Quantity,Value,Footprint,Fit A0,Notes,Manufacturer,MPN,LCSC Part #,Su
 "R32,R41",2,18k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1802T5E,C17506,,Bottom SMT
 "R28,R29",2,1M,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1004T5E,C17514,,Bottom SMT
 "D1,D2,D3,D4,D5,D6,D7,D8,D9",9,1N4148W,Diode_SMD:D_SOD-123,YES,1N4148W; SOD-123; pad 1 cathode.,ST(Semtech),1N4148W,C81598,,Bottom SMT
-"R15,R18,R60,R65,R75,R80,R90,R93",8,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, 0.5 W. Vishay CRCW08051K00FKEAHP; output series resistor. Retain the higher rating when substituting; check thermal derating.",Vishay Intertech,CRCW08051K00FKEAHP,C844603,,Bottom SMT
 "R101,R102,R103,R104,R62,R63,R77,R78",8,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1001T5E,C17513,,Bottom SMT
+"R15,R18,R60,R65,R75,R80,R90,R93",8,1k,Resistor_SMD:R_1206_3216Metric,YES,"1%, 1206, 0.25 W. UNI-ROYAL 1206W4F1001T5E; output series resistor. 0.1604 W ground-short bound at 12.6 V / 990 ohm; derate above 70 C (0.2059 W available at 85 C). Qualify driver/board temperature; do not substitute ordinary 0805 or 0402 parts.",UNI-ROYAL(Uniroyal Elec),1206W4F1001T5E,C4410,,Bottom SMT
 "C1,C2,C3,C4",4,1n C0G,Capacitor_SMD:C_0805_2012Metric,YES,"C0G/NP0, >=25 V (50 V typical), 0805.",KEMET,C0805C102J5GACTU,C2167084,,Bottom SMT
 "R12,R13,R2,R20,R21,R3,R56,R57,R71,R72,R86,R87",12,220,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F2200T5E,C17557,,Bottom SMT
 "R24,R26,R5,R74,R83,R9,R94",7,220k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F2203T5E,C17556,,Bottom SMT

@@ -6,6 +6,7 @@ Mechanical parts are assembled manually after reflow and require a dry fit.
 from functools import lru_cache
 from pathlib import Path
 import json
+from output_resistors import MPN as OUTPUT_MPN
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -14,7 +15,7 @@ def catalog():return json.loads((ROOT/'assembly-parts.json').read_text())
 
 def key(part):
     k,v=part['kind'],part['value']
-    if k=='R' and part.get('power_rating_w')==.5:return 'R|1k|0.5W'
+    if k=='R' and part.get('manufacturer_part_number')==OUTPUT_MPN:return 'R|1k|1206|0.25W'
     if k=='TL074':return k+'|'+('TSSOP' if 'TSSOP' in part['footprint'] else 'SOIC')
     return k+'|'+v
 

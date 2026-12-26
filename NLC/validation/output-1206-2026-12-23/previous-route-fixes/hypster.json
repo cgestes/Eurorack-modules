@@ -1,0 +1,17 @@
+{
+  "ses_sha256": "55ef654716bb895e23e68470323b972ddbc0238466f2ad4727538cc86d5cbc36",
+  "reason": "Move the short router corner away from the adjacent IC pin; retain the 0.20 mm clearance rule. Recheck native DRC.",
+  "vertices": [
+    {
+      "net": "X_RP",
+      "from_mm": [
+        77.8637,
+        125.8188
+      ],
+      "to_mm": [
+        77.9437,
+        125.7988
+      ]
+    }
+  ]
+}

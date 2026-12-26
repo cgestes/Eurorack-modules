@@ -6,6 +6,7 @@ The exporter consumes the hash-bound report through require().
 from pathlib import Path
 import hashlib,json,math,sys
 from assembly_data import load
+from output_resistors import MPN, FOOTPRINT, RATING_W
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -47,14 +48,16 @@ def inspect(board,slug):
         else:manual.append(ref)
         if part['kind']=='R' and part['value']=='1k' and 'GND' not in part['pins'].values() and outputs & set(part['pins'].values()):
             rated.append(ref)
-            if part.get('power_rating_w')!=.5 or part.get('manufacturer_part_number')!='CRCW08051K00FKEAHP':
-                issues.append([ref,'Output series resistor must use the qualified 0.5 W assembly specification'])
+            native_fp=str(f.GetFPID().GetLibNickname())+':'+str(f.GetFPID().GetLibItemName())
+            if (part.get('power_rating_w')!=RATING_W or part.get('manufacturer_part_number')!=MPN
+                    or part.get('footprint')!=FOOTPRINT or native_fp!=FOOTPRINT):
+                issues.append([ref,'Output series resistor must use the specified 1206 0.25 W part and native footprint'])
     for t in board.GetTracks():
         if isinstance(t,p.PCB_VIA):drills.append({'plated':True,'centre_mm':[round(p.ToMM(t.GetPosition().x),6),round(-p.ToMM(t.GetPosition().y),6)],'diameter_mm':round(p.ToMM(t.GetDrillValue()),6),'travel_mm':0.0})
     return dict(passed=not issues,issues=issues,alpha_pots=pots,bottom_smt_references=sorted(smt),
                 bottom_paste_pads=paste,drill_features=drills,
                 manual_references=sorted(manual),manual_smd_no_paste_references=sorted(manual_smd),bare_test_pad_references=sorted(bare),dnp_no_paste_references=sorted(dnp),
-                output_1k_0_5W_references=sorted(rated),physical_fit_verified=False,hardware_qualified=False)
+                output_1k_1206_0_25W_references=sorted(rated),physical_fit_verified=False,hardware_qualified=False)
 
 def check(slug):
     import pcbnew as p

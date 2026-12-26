@@ -19,8 +19,26 @@ There is one archive per module. Extract it first, then:
 All ten modules have zero JLCPCB sourcing holds. On Beat Freqs, U3
 (TI CD40193BNSR, SO-16-208mil, Mouser 595-CD40193BNSR) is excluded from
 factory BOM/CPL with no stencil paste for manual soldering after reflow.
-Catalogue observations are dated 2026-12-22, not reservations. Check actual
+Catalogue observations are dated 2026-12-22/23, not reservations. Check actual
 order quantities/spares and JLCPCB Basic/Extended feeder selections.
+
+The 2026-12-23 revision uses C4410 (1k, 1206, 0.25 W) at all 77 applicable
+output resistors. See [the revision and checks](../../OUTPUT-RESISTORS-1206.md).
 
 All ten are unbuilt engineering prototypes. CAD checks passed; physical fit,
 power-up, current, timing/audio, thermals and repeatability remain unqualified.
+
+## Module order packages
+
+Extract each package; upload only its inner electronics or panel Gerber ZIP.
+
+- [hypster](hypster-JLCPCB-A0.zip)
+- [triple-sloth](triple-sloth-JLCPCB-A0.zip)
+- [bongo-fury](bongo-fury-JLCPCB-A0.zip)
+- [lets-splosh](lets-splosh-JLCPCB-A0.zip)
+- [choral-generator](choral-generator-JLCPCB-A0.zip)
+- [razors](razors-JLCPCB-A0.zip)
+- [valmorification](valmorification-JLCPCB-A0.zip)
+- [beat-freqs](beat-freqs-JLCPCB-A0.zip)
+- [bindubba](bindubba-JLCPCB-A0.zip)
+- [divide-and-conquer](divide-and-conquer-JLCPCB-A0.zip)

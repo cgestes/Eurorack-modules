@@ -1,66 +1,66 @@
 {
-  "board_sha256": "fdb03f21d31978ceee2f1e023ae559bc8e41d7046623c26d9e24d12e788e2a9c",
+  "board_sha256": "eea60a71f534f8f057ba041fe6c64cb865bb9f6f953618caf31e03fa7df588ed",
   "method": "Estimate nominal trace-only resistance, not a loaded power-integrity model.\n\nReads power_layout.py geometry exports. Uses 35 um copper, 1.724e-5 ohm-mm\nresistivity, zero pad/via resistance and shortest resistive copper paths.\nPad contacts use bounding boxes; copper junctions are approximated as ideal.\nDoes not include shared load currents, temperature, diode or regulator drop,\nconnector/contact impedance, return-plane impedance or high-frequency effects.",
   "rails": {
     "+12V": {
       "source": "D901.1",
       "trace_length_mm_by_width": {
         "0.3": 26.993,
-        "0.5": 415.359
+        "0.5": 383.243
       },
       "ic_supply_trace_resistance_ohms": {
-        "U12.8": 0.093141,
-        "U32.8": 0.181924,
-        "U72.8": 0.188601,
-        "U21.8": 0.085312,
-        "U33.11": 0.150468,
-        "U13.11": 0.060974,
-        "U11.8": 0.045617,
-        "U22.8": 0.154245,
-        "U23.11": 0.129308,
-        "U90.8": 0.111488,
-        "U71.8": 0.070056,
-        "U31.8": 0.138234
+        "U12.8": 0.104973,
+        "U32.8": 0.199931,
+        "U72.8": 0.186564,
+        "U21.8": 0.100658,
+        "U33.11": 0.153724,
+        "U13.11": 0.059663,
+        "U11.8": 0.044584,
+        "U22.8": 0.160761,
+        "U23.11": 0.130321,
+        "U90.8": 0.162005,
+        "U71.8": 0.039857,
+        "U31.8": 0.143967
       },
-      "maximum_to_ic_ohms": 0.188601
+      "maximum_to_ic_ohms": 0.199931
     },
     "-12V": {
       "source": "D902.2",
       "trace_length_mm_by_width": {
         "0.3": 25.514,
-        "0.5": 373.114
+        "0.5": 392.509
       },
       "ic_supply_trace_resistance_ohms": {
-        "U12.4": 0.097467,
-        "U32.4": 0.181654,
-        "U72.4": 0.202262,
-        "U21.4": 0.049866,
-        "U33.6": 0.125191,
-        "U13.6": 0.07519,
-        "U11.4": 0.080712,
-        "U22.4": 0.147363,
-        "U23.6": 0.058947,
-        "U71.4": 0.023193,
-        "U31.4": 0.132452
+        "U12.4": 0.089984,
+        "U32.4": 0.176326,
+        "U72.4": 0.196383,
+        "U21.4": 0.044823,
+        "U33.6": 0.119726,
+        "U13.6": 0.069743,
+        "U11.4": 0.079905,
+        "U22.4": 0.146028,
+        "U23.6": 0.054103,
+        "U71.4": 0.051419,
+        "U31.4": 0.126566
       },
-      "maximum_to_ic_ohms": 0.202262
+      "maximum_to_ic_ohms": 0.196383
     },
     "+5V": {
       "source": "U90.1",
       "trace_length_mm_by_width": {
         "0.3": 19.703,
-        "0.5": 223.859
+        "0.5": 226.906
       },
       "ic_supply_trace_resistance_ohms": {
-        "U34.14": 0.070254,
-        "U14.14": 0.080407,
-        "U15.5": 0.067904,
-        "U25.5": 0.030802,
-        "U35.5": 0.039865,
+        "U34.14": 0.057163,
+        "U14.14": 0.066267,
+        "U15.5": 0.056219,
+        "U25.5": 0.088261,
+        "U35.5": 0.055412,
         "U90.1": 0,
-        "U24.14": 0.046518
+        "U24.14": 0.099428
       },
-      "maximum_to_ic_ohms": 0.080407
+      "maximum_to_ic_ohms": 0.099428
     }
   },
   "hardware_verified": false

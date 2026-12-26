@@ -1,5 +1,7 @@
 # NLC production-readiness review — 2026-12-22
 
+**2026-12-23 output-resistor revision:** all 77 applicable 1k output resistors now use Basic C4410, 1206, 0.25 W. The native footprints/routing and order files are revised; earlier 0.5 W specifications are superseded. See [the decision, checks and current order files](OUTPUT-RESISTORS-1206.md).
+
 > Historical review. The 2026-12-22 manufacturing revision supersedes its footprint, assembly-file and layout status. See [manufacturing readiness and corrected factory files](MANUFACTURING-READINESS-2026-12-22.md) for the current disposition; hardware qualification remains open.
 
 **Do not release this collection for production.** Seven electronics designs have a confirmed potentiometer footprint mismatch affecting 50 controls. All ten remain engineering prototypes without recorded physical or electrical qualification. Let's Splosh, Beat Freqs and Divide & Conquer are the first candidates for a small prototype build, subject to checking their actual jacks, panels and case fit.

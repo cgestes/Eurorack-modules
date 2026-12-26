@@ -577,7 +577,7 @@
   },
   "R112": {
     "value": "1k",
-    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "footprint": "Resistor_SMD:R_1206_3216Metric",
     "pins": {
       "1": "CLIP",
       "2": "OUT"
@@ -591,7 +591,9 @@
       "y": 45.0,
       "rotation": 0,
       "side": "B"
-    }
+    },
+    "power_rating_w": 0.25,
+    "manufacturer_part_number": "1206W4F1001T5E"
   },
   "D104": {
     "value": "BZT52B5V1",
@@ -1128,7 +1130,7 @@
   },
   "R212": {
     "value": "1k",
-    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "footprint": "Resistor_SMD:R_1206_3216Metric",
     "pins": {
       "1": "CLIP",
       "2": "OUT"
@@ -1142,7 +1144,9 @@
       "y": 79.0,
       "rotation": 0,
       "side": "B"
-    }
+    },
+    "power_rating_w": 0.25,
+    "manufacturer_part_number": "1206W4F1001T5E"
   },
   "D204": {
     "value": "BZT52B5V1",
@@ -1679,7 +1683,7 @@
   },
   "R312": {
     "value": "1k",
-    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "footprint": "Resistor_SMD:R_1206_3216Metric",
     "pins": {
       "1": "CLIP",
       "2": "OUT"
@@ -1693,7 +1697,9 @@
       "y": 113.0,
       "rotation": 0,
       "side": "B"
-    }
+    },
+    "power_rating_w": 0.25,
+    "manufacturer_part_number": "1206W4F1001T5E"
   },
   "D304": {
     "value": "BZT52B5V1",

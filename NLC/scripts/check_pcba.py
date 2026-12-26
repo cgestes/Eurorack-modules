@@ -51,7 +51,7 @@ def check(slug,root=None,write=True):
             receipt=ROOT/chosen['catalog_receipt'];assert sha(receipt)==chosen['catalog_receipt_sha256']
             entries=json.loads(receipt.read_text())['response']['data']['componentPageInfo']['list']
             assert any(r['componentCode']==chosen['lcsc'] and r['componentModelEn']==chosen['mpn'] for r in entries)
-    offsets={'SOIC':270,'TSSOP':270,'SOT':180,'R_0805':0,'C_0805':0,'D_MiniMELF':0,'D_SOD':0,'D_SMA':0}
+    offsets={'SOIC':270,'TSSOP':270,'SOT':180,'R_0805':0,'R_1206':0,'C_0805':0,'D_MiniMELF':0,'D_SOD':0,'D_SMA':0}
     for row in cpl:
         ref=row['Designator'];fp=fitted[ref];a=audit[ref]
         assert row['Layer']=='Bottom' and fp.IsFlipped(),(ref,'side')

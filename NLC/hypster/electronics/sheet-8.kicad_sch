@@ -125,7 +125,7 @@
           (instances (project "hypster" (path "/abd19e77-32d9-5be1-abb7-e67ff0a211f8/e4f0a0e2-52f8-5957-be68-1f9e7bb7e962" (reference "C4") (unit 1)))) ) (wire (pts (xy 153.67 130.81) (xy 153.67 127.0)) (stroke (width 0) (type default)) (uuid "6dbe229f-ec3b-5b86-a171-b86e8aeb01a5")) (global_label "X_INT" (at 153.67 127.0 0) (shape input) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "af6ae105-e952-5dc5-a802-1c984f0b2633")) (wire (pts (xy 153.67 138.43) (xy 153.67 142.24)) (stroke (width 0) (type default)) (uuid "9e264f22-b972-5cd1-86a7-54cbabe812bb")) (global_label "X_RAW" (at 153.67 142.24 0) (shape input) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "f442f232-15d1-5225-8f24-bf09eb5fae79")) (symbol (lib_id "Device:R") (at 205.74 134.62 0) (unit 1)
           (in_bom yes) (on_board yes) (dnp no) (uuid "d40bbd7a-4323-57c6-83b2-5fa9036528a9") (property "Reference" "R90" (at 210.74 133.02 0) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Value" "1k" (at 210.74 136.22 0) (effects (font (size 1.0 1.0)) (justify left)))
-(property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 205.74 134.62 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
+(property "Footprint" "Resistor_SMD:R_1206_3216Metric" (at 205.74 134.62 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Datasheet" "" (at 205.74 134.62 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Description" "" (at 205.74 134.62 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 
@@ -153,7 +153,7 @@
           (instances (project "hypster" (path "/abd19e77-32d9-5be1-abb7-e67ff0a211f8/e4f0a0e2-52f8-5957-be68-1f9e7bb7e962" (reference "U5") (unit 3)))) ) (wire (pts (xy 369.57 134.62) (xy 373.38 134.62)) (stroke (width 0) (type default)) (uuid "bfb612cb-a49e-55d7-8d84-e842a3b24988")) (global_label "X_INV" (at 373.38 134.62 0) (shape input) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "57f2637d-443d-53d9-b345-0c983a36bd19")) (wire (pts (xy 354.33 137.16) (xy 350.52 137.16)) (stroke (width 0) (type default)) (uuid "09f3ca86-caa3-532a-8009-3dc8f70c14df")) (global_label "X_INVM" (at 350.52 137.16 0) (shape input) (effects (font (size 0.9 0.9)) (justify right bottom)) (uuid "e368b0c2-c7f5-5726-a601-d2e36e4b277d")) (wire (pts (xy 354.33 132.08) (xy 350.52 132.08)) (stroke (width 0) (type default)) (uuid "672696dd-89e6-5d83-8735-f746eb31dd70")) (global_label "GND" (at 350.52 132.08 0) (shape input) (effects (font (size 0.9 0.9)) (justify right bottom)) (uuid "3b2153a7-78b2-5e7a-8646-bcbace0a2689")) (symbol (lib_id "Device:R") (at 49.53 176.53 0) (unit 1)
           (in_bom yes) (on_board yes) (dnp no) (uuid "03769716-d997-5acb-8518-6d86a31d5859") (property "Reference" "R93" (at 54.53 174.93 0) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Value" "1k" (at 54.53 178.13 0) (effects (font (size 1.0 1.0)) (justify left)))
-(property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 49.53 176.53 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
+(property "Footprint" "Resistor_SMD:R_1206_3216Metric" (at 49.53 176.53 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Datasheet" "" (at 49.53 176.53 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Description" "" (at 49.53 176.53 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 

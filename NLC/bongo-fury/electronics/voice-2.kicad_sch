@@ -181,7 +181,7 @@
           (instances (project "bongo-fury" (path "/0aa1c8b5-42a5-574e-9c27-7693d2d3f107/2ed324a8-cd6c-5d30-ad1b-b242e7a9958a" (reference "R211") (unit 1)))) ) (wire (pts (xy 219.71 101.6) (xy 215.9 101.6)) (stroke (width 0) (type default)) (uuid "c3e3de11-42cc-5204-bfcd-09d5a82f6a98")) (label "AMP_OUT" (at 215.9 101.6 0) (effects (font (size 0.9 0.9)) (justify right bottom)) (uuid "3f623f7c-041c-530f-97cf-40a9cd1c8002")) (wire (pts (xy 227.33 101.6) (xy 231.14 101.6)) (stroke (width 0) (type default)) (uuid "27369cf4-a909-50d5-809b-ee7a6497a27c")) (label "CLIP" (at 231.14 101.6 0) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "534398d9-9c43-5a4d-8fdc-e331c1cae9e3")) (symbol (lib_id "Device:R") (at 265.43 101.6 90) (unit 1)
           (in_bom yes) (on_board yes) (dnp no) (uuid "821a225e-d057-5d8a-87ca-ab3021bc1daf") (property "Reference" "R212" (at 265.43 96.8 90) (effects (font (size 1.0 1.0))))
 (property "Value" "1k" (at 265.43 106.39999999999999 90) (effects (font (size 1.0 1.0))))
-(property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 265.43 101.6 90) (hide yes) (effects (font (size 1.0 1.0))))
+(property "Footprint" "Resistor_SMD:R_1206_3216Metric" (at 265.43 101.6 90) (hide yes) (effects (font (size 1.0 1.0))))
 (property "Datasheet" "" (at 265.43 101.6 90) (hide yes) (effects (font (size 1.0 1.0))))
 (property "Description" "" (at 265.43 101.6 90) (hide yes) (effects (font (size 1.0 1.0))))
 

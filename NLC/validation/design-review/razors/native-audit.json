@@ -73,24 +73,24 @@
   "opposite_side_lead_courtyard_intersections": [],
   "routed_net_geometry": {
     "+12V": {
-      "track_length_mm": 100.207,
+      "track_length_mm": 89.882,
       "vias": 3
     },
     "-12V": {
-      "track_length_mm": 93.51,
-      "vias": 6
+      "track_length_mm": 94.705,
+      "vias": 5
     },
     "CV2_NORMAL": {
-      "track_length_mm": 9.092,
+      "track_length_mm": 9.104,
       "vias": 0
     },
     "GND": {
-      "track_length_mm": 292.093,
+      "track_length_mm": 247.345,
       "vias": 12
     },
     "IN2_NORMAL": {
-      "track_length_mm": 40.67,
-      "vias": 3
+      "track_length_mm": 25.084,
+      "vias": 0
     },
     "RAW_N": {
       "track_length_mm": 8.322,
@@ -101,75 +101,75 @@
       "vias": 0
     },
     "RAZ1_BIAS_N": {
-      "track_length_mm": 18.69,
-      "vias": 2
+      "track_length_mm": 12.442,
+      "vias": 1
     },
     "RAZ1_BIAS_P": {
       "track_length_mm": 2.959,
       "vias": 0
     },
     "RAZ1_BOTTOM": {
-      "track_length_mm": 33.7,
-      "vias": 2
+      "track_length_mm": 55.665,
+      "vias": 6
     },
     "RAZ1_BOTTOM_N": {
-      "track_length_mm": 47.805,
-      "vias": 0
-    },
-    "RAZ1_BOTTOM_P": {
-      "track_length_mm": 45.011,
+      "track_length_mm": 45.439,
       "vias": 4
     },
+    "RAZ1_BOTTOM_P": {
+      "track_length_mm": 51.27,
+      "vias": 2
+    },
     "RAZ1_CLIP": {
-      "track_length_mm": 25.444,
+      "track_length_mm": 20.015,
       "vias": 0
     },
     "RAZ1_CV": {
-      "track_length_mm": 78.557,
-      "vias": 2
+      "track_length_mm": 58.125,
+      "vias": 1
     },
     "RAZ1_CV_W": {
-      "track_length_mm": 10.292,
+      "track_length_mm": 9.62,
       "vias": 0
     },
     "RAZ1_DIODE": {
-      "track_length_mm": 22.257,
-      "vias": 0
+      "track_length_mm": 32.158,
+      "vias": 2
     },
     "RAZ1_IN": {
-      "track_length_mm": 36.363,
-      "vias": 2
+      "track_length_mm": 37.016,
+      "vias": 1
     },
     "RAZ1_MIX": {
-      "track_length_mm": 28.513,
-      "vias": 2
-    },
-    "RAZ1_OFFSET": {
-      "track_length_mm": 49.879,
+      "track_length_mm": 40.814,
       "vias": 0
     },
+    "RAZ1_OFFSET": {
+      "track_length_mm": 37.817,
+      "vias": 1
+    },
     "RAZ1_OUT": {
-      "track_length_mm": 57.957,
-      "vias": 3
-    },
-    "RAZ1_SUM": {
-      "track_length_mm": 47.532,
-      "vias": 3
-    },
-    "RAZ1_TOP": {
-      "track_length_mm": 79.793,
+      "track_length_mm": 79.85,
       "vias": 2
     },
+    "RAZ1_SUM": {
+      "track_length_mm": 49.103,
+      "vias": 2
+    },
+    "RAZ1_TOP": {
+      "track_length_mm": 72.304,
+      "vias": 4
+    },
     "RAZ1_TOP_N": {
-      "track_length_mm": 56.178,
+      "track_length_mm": 84.298,
       "vias": 4
     },
     "RAZ1_TOP_P": {
-      "track_length_mm": 13.428,
-      "vias": 2
+      "track_length_mm": 15.477,
+      "vias": 4
     },
     "RAZ1_ZENER_K": {
-      "track_length_mm": 2.854,
+      "track_length_mm": 2.995,
       "vias": 0
     },
     "RAZ2_BIAS_N": {
@@ -181,67 +181,67 @@
       "vias": 0
     },
     "RAZ2_BOTTOM": {
-      "track_length_mm": 35.078,
-      "vias": 4
+      "track_length_mm": 89.879,
+      "vias": 8
     },
     "RAZ2_BOTTOM_N": {
-      "track_length_mm": 10.845,
+      "track_length_mm": 9.611,
       "vias": 0
     },
     "RAZ2_BOTTOM_P": {
-      "track_length_mm": 25.742,
+      "track_length_mm": 23.934,
       "vias": 2
     },
     "RAZ2_CLIP": {
-      "track_length_mm": 48.32,
-      "vias": 4
+      "track_length_mm": 53.056,
+      "vias": 2
     },
     "RAZ2_CV": {
-      "track_length_mm": 22.502,
+      "track_length_mm": 20.404,
       "vias": 1
     },
     "RAZ2_CV_W": {
-      "track_length_mm": 9.696,
-      "vias": 1
-    },
-    "RAZ2_DIODE": {
-      "track_length_mm": 12.072,
+      "track_length_mm": 8.81,
       "vias": 0
     },
+    "RAZ2_DIODE": {
+      "track_length_mm": 14.919,
+      "vias": 3
+    },
     "RAZ2_IN": {
-      "track_length_mm": 11.919,
+      "track_length_mm": 11.658,
       "vias": 0
     },
     "RAZ2_MIX": {
-      "track_length_mm": 46.739,
-      "vias": 4
+      "track_length_mm": 55.231,
+      "vias": 0
     },
     "RAZ2_OFFSET": {
-      "track_length_mm": 19.537,
+      "track_length_mm": 18.307,
       "vias": 0
     },
     "RAZ2_OUT": {
-      "track_length_mm": 14.536,
-      "vias": 1
+      "track_length_mm": 9.636,
+      "vias": 0
     },
     "RAZ2_SUM": {
-      "track_length_mm": 71.682,
-      "vias": 4
+      "track_length_mm": 84.805,
+      "vias": 6
     },
     "RAZ2_TOP": {
-      "track_length_mm": 26.757,
+      "track_length_mm": 28.501,
       "vias": 2
     },
     "RAZ2_TOP_N": {
-      "track_length_mm": 49.042,
-      "vias": 6
+      "track_length_mm": 31.278,
+      "vias": 4
     },
     "RAZ2_TOP_P": {
-      "track_length_mm": 18.304,
+      "track_length_mm": 13.627,
       "vias": 2
     },
     "RAZ2_ZENER_K": {
-      "track_length_mm": 6.985,
+      "track_length_mm": 6.778,
       "vias": 0
     }
   },

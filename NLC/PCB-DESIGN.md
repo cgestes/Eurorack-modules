@@ -23,9 +23,9 @@ These boards were first laid out before the shared [design checklist](../DESIGN-
 
 | Checklist | NLC A0 boards | Reason |
 |---|---|---|
-| 0402 passives | 0805 passives | The layouts predate the checklist. Changing the size would mean placing and routing all ten boards again. |
+| 0402 ordinary passives | 0805 ordinary passives; the 1 kΩ output series resistors use the shared 1206 exception | The layouts predate the checklist. Changing the size would mean placing and routing all ten boards again. |
 | One panel and one order for all the boards of a module | The electronics board and front panel are separate orders | The electronics board is assembled by JLCPCB. The front panel is a bare board with a different finish: black mask and ENIG gold. |
-| Basic or Preferred parts | 30 of the 70 factory-fitted part choices are Basic, 16 are Preferred and 24 are other Extended parts | The common resistors, capacitors and diodes were moved to Basic. The rest are mostly ICs, transistors and less common values. |
+| Basic or Preferred parts | 31 of the 70 factory-fitted part choices are Basic, 16 are Preferred and 23 are other Extended parts | The common resistors, capacitors and diodes were moved to Basic. The rest are mostly ICs, transistors and less common values. |
 | References in one reading direction, each beside its part | All 1,392 references are printed. 98 of them are turned 90°, and 81 sit further away with a short line to their part. | These parts are too close together for an upright label beside each one. |
 
 This covers the checklist's defaults and printed references only. Work through the rest of it before ordering.

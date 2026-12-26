@@ -460,7 +460,7 @@
     "R4": {
       "kind": "R",
       "value": "1k",
-      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
       "lib": "Device:R",
       "pins": {
         "1": "I_XRAW",
@@ -471,8 +471,8 @@
       "dnp": false,
       "uuid": "2647d0ff-e88e-5a95-b4d8-c10ee5512b3e",
       "path": "/1e71d6a4-fd3a-5b22-a9cd-434506c4ed71/bacc84f5-1a84-55e4-9304-a6f72742bae5",
-      "power_rating_w": 0.5,
-      "manufacturer_part_number": "CRCW08051K00FKEAHP"
+      "power_rating_w": 0.25,
+      "manufacturer_part_number": "1206W4F1001T5E"
     },
     "R5": {
       "kind": "R",
@@ -950,7 +950,7 @@
     "R15": {
       "kind": "R",
       "value": "1k",
-      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
       "lib": "Device:R",
       "pins": {
         "1": "A_XRAW",
@@ -961,8 +961,8 @@
       "dnp": false,
       "uuid": "2cca869c-2370-5122-9afd-0dd18a74d545",
       "path": "/1e71d6a4-fd3a-5b22-a9cd-434506c4ed71/aa7a77a9-67c6-57d7-9fc5-1727dd3c24ff",
-      "power_rating_w": 0.5,
-      "manufacturer_part_number": "CRCW08051K00FKEAHP"
+      "power_rating_w": 0.25,
+      "manufacturer_part_number": "1206W4F1001T5E"
     },
     "R19": {
       "kind": "R",
@@ -1404,7 +1404,7 @@
     "R27": {
       "kind": "R",
       "value": "1k",
-      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
       "lib": "Device:R",
       "pins": {
         "1": "T_XRAW",
@@ -1415,13 +1415,13 @@
       "dnp": false,
       "uuid": "82820364-0d4b-5f5b-9663-a5d1c16bf56d",
       "path": "/1e71d6a4-fd3a-5b22-a9cd-434506c4ed71/f97f0b22-d2b3-5202-b8b4-f771867f5451",
-      "power_rating_w": 0.5,
-      "manufacturer_part_number": "CRCW08051K00FKEAHP"
+      "power_rating_w": 0.25,
+      "manufacturer_part_number": "1206W4F1001T5E"
     },
     "R32": {
       "kind": "R",
       "value": "1k",
-      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
       "lib": "Device:R",
       "pins": {
         "1": "T_YRAW",
@@ -1432,13 +1432,13 @@
       "dnp": false,
       "uuid": "ec4740f4-afcc-560d-b74e-bd9f92af6147",
       "path": "/1e71d6a4-fd3a-5b22-a9cd-434506c4ed71/f97f0b22-d2b3-5202-b8b4-f771867f5451",
-      "power_rating_w": 0.5,
-      "manufacturer_part_number": "CRCW08051K00FKEAHP"
+      "power_rating_w": 0.25,
+      "manufacturer_part_number": "1206W4F1001T5E"
     },
     "R35": {
       "kind": "R",
       "value": "1k",
-      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
       "lib": "Device:R",
       "pins": {
         "1": "T_ZBUF",
@@ -1449,8 +1449,8 @@
       "dnp": false,
       "uuid": "4e721f74-871c-5fdf-9b65-80182795636f",
       "path": "/1e71d6a4-fd3a-5b22-a9cd-434506c4ed71/f97f0b22-d2b3-5202-b8b4-f771867f5451",
-      "power_rating_w": 0.5,
-      "manufacturer_part_number": "CRCW08051K00FKEAHP"
+      "power_rating_w": 0.25,
+      "manufacturer_part_number": "1206W4F1001T5E"
     },
     "R33": {
       "kind": "R",
@@ -1653,7 +1653,7 @@
     "R43": {
       "kind": "R",
       "value": "1k",
-      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
       "lib": "Device:R",
       "pins": {
         "1": "POS",
@@ -1664,13 +1664,13 @@
       "dnp": false,
       "uuid": "c3db1444-660b-5891-9d2e-82837ba1ab8f",
       "path": "/1e71d6a4-fd3a-5b22-a9cd-434506c4ed71/b293d891-6e81-5112-80f0-a89dfd6243ce",
-      "power_rating_w": 0.5,
-      "manufacturer_part_number": "CRCW08051K00FKEAHP"
+      "power_rating_w": 0.25,
+      "manufacturer_part_number": "1206W4F1001T5E"
     },
     "R44": {
       "kind": "R",
       "value": "1k",
-      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
       "lib": "Device:R",
       "pins": {
         "1": "NEG",
@@ -1681,8 +1681,8 @@
       "dnp": false,
       "uuid": "5eeac28a-1964-5989-a318-db6689db51b9",
       "path": "/1e71d6a4-fd3a-5b22-a9cd-434506c4ed71/b293d891-6e81-5112-80f0-a89dfd6243ce",
-      "power_rating_w": 0.5,
-      "manufacturer_part_number": "CRCW08051K00FKEAHP"
+      "power_rating_w": 0.25,
+      "manufacturer_part_number": "1206W4F1001T5E"
     },
     "J44": {
       "kind": "JACK",

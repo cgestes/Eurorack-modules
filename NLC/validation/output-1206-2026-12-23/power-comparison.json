@@ -1,0 +1,99 @@
+{
+  "method": "Same native-geometry trace-resistance estimator; excludes driver/protection impedance, plane return quality, thermal/current qualification and noise.",
+  "modules": {
+    "bindubba": {
+      "+12V": {
+        "before_maximum_to_ic_ohms": 0.159625,
+        "after_maximum_to_ic_ohms": 0.220562
+      },
+      "-12V": {
+        "before_maximum_to_ic_ohms": 0.174434,
+        "after_maximum_to_ic_ohms": 0.177645
+      }
+    },
+    "bongo-fury": {
+      "+12V": {
+        "before_maximum_to_ic_ohms": 0.117225,
+        "after_maximum_to_ic_ohms": 0.117225
+      },
+      "-12V": {
+        "before_maximum_to_ic_ohms": 0.095237,
+        "after_maximum_to_ic_ohms": 0.095237
+      }
+    },
+    "choral-generator": {
+      "+12V": {
+        "before_maximum_to_ic_ohms": 0.188601,
+        "after_maximum_to_ic_ohms": 0.199931
+      },
+      "-12V": {
+        "before_maximum_to_ic_ohms": 0.202262,
+        "after_maximum_to_ic_ohms": 0.196383
+      },
+      "+5V": {
+        "before_maximum_to_ic_ohms": 0.080407,
+        "after_maximum_to_ic_ohms": 0.099428
+      }
+    },
+    "divide-and-conquer": {
+      "+12V": {
+        "before_maximum_to_ic_ohms": 0.096701,
+        "after_maximum_to_ic_ohms": 0.10124
+      },
+      "-12V": {
+        "before_maximum_to_ic_ohms": 0.045549,
+        "after_maximum_to_ic_ohms": 0.045498
+      }
+    },
+    "hypster": {
+      "+12V": {
+        "before_maximum_to_ic_ohms": 0.115291,
+        "after_maximum_to_ic_ohms": 0.10225
+      },
+      "-12V": {
+        "before_maximum_to_ic_ohms": 0.130187,
+        "after_maximum_to_ic_ohms": 0.149322
+      }
+    },
+    "lets-splosh": {
+      "+12V": {
+        "before_maximum_to_ic_ohms": 0.090816,
+        "after_maximum_to_ic_ohms": 0.090816
+      },
+      "-12V": {
+        "before_maximum_to_ic_ohms": 0.100172,
+        "after_maximum_to_ic_ohms": 0.100172
+      }
+    },
+    "razors": {
+      "+12V": {
+        "before_maximum_to_ic_ohms": 0.091143,
+        "after_maximum_to_ic_ohms": 0.069417
+      },
+      "-12V": {
+        "before_maximum_to_ic_ohms": 0.073556,
+        "after_maximum_to_ic_ohms": 0.079198
+      }
+    },
+    "triple-sloth": {
+      "+12V": {
+        "before_maximum_to_ic_ohms": 0.098841,
+        "after_maximum_to_ic_ohms": 0.098841
+      },
+      "-12V": {
+        "before_maximum_to_ic_ohms": 0.107372,
+        "after_maximum_to_ic_ohms": 0.107372
+      }
+    },
+    "valmorification": {
+      "+12V": {
+        "before_maximum_to_ic_ohms": 0.075561,
+        "after_maximum_to_ic_ohms": 0.075561
+      },
+      "-12V": {
+        "before_maximum_to_ic_ohms": 0.075692,
+        "after_maximum_to_ic_ohms": 0.075692
+      }
+    }
+  }
+}

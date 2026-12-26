@@ -1,12 +1,5 @@
 {
-  "ses_sha256": "be494888f86a6461e00a919f2b925502f8d9daf1cbe06001f15fc189235c5620",
-  "reason": "Retain 0.50 mm supply trunks and 0.20 mm minimum clearance at the board edge. Use permitted 0.20 mm signal escapes and move the supply via away from the adjacent trunk.",
-  "track_widths": [
-    {
-      "net": "RISE_NORMAL",
-      "layer": "F.Cu",
-      "width_mm": 0.2
-    }
-  ],
+  "ses_sha256": "fca3756ad4587e8eee05fbe235396b59380bcd328fdaee23012b2609fa682a58",
+  "reason": "Complete session captured from final output-1206 copper; previous routing corrections are already included.",
   "vertices": []
 }

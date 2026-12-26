@@ -229,15 +229,15 @@
   "opposite_side_lead_courtyard_intersections": [],
   "routed_net_geometry": {
     "+12V": {
-      "track_length_mm": 208.342,
-      "vias": 11
+      "track_length_mm": 242.454,
+      "vias": 8
     },
     "-12V": {
-      "track_length_mm": 228.911,
-      "vias": 13
+      "track_length_mm": 280.502,
+      "vias": 10
     },
     "DAMP": {
-      "track_length_mm": 19.241,
+      "track_length_mm": 18.153,
       "vias": 2
     },
     "DAMP_CV": {
@@ -253,31 +253,31 @@
       "vias": 0
     },
     "DB": {
-      "track_length_mm": 19.247,
+      "track_length_mm": 19.414,
       "vias": 2
     },
     "DC": {
-      "track_length_mm": 18.049,
-      "vias": 0
+      "track_length_mm": 32.962,
+      "vias": 2
     },
     "DCUR": {
-      "track_length_mm": 46.873,
-      "vias": 4
+      "track_length_mm": 38.798,
+      "vias": 2
     },
     "DE": {
-      "track_length_mm": 12.181,
-      "vias": 2
+      "track_length_mm": 10.683,
+      "vias": 0
     },
     "DS": {
-      "track_length_mm": 38.465,
-      "vias": 2
+      "track_length_mm": 44.404,
+      "vias": 3
     },
     "D_BIAS": {
-      "track_length_mm": 11.936,
+      "track_length_mm": 14.616,
       "vias": 2
     },
     "D_MINUS": {
-      "track_length_mm": 19.065,
+      "track_length_mm": 34.29,
       "vias": 2
     },
     "D_PLUS": {
@@ -285,19 +285,19 @@
       "vias": 0
     },
     "EXPO": {
-      "track_length_mm": 18.509,
+      "track_length_mm": 25.05,
       "vias": 2
     },
     "FINE_W": {
-      "track_length_mm": 13.731,
-      "vias": 1
-    },
-    "GAIN_CV": {
-      "track_length_mm": 30.385,
+      "track_length_mm": 18.213,
       "vias": 0
     },
+    "GAIN_CV": {
+      "track_length_mm": 30.895,
+      "vias": 1
+    },
     "GAIN_CVW": {
-      "track_length_mm": 10.982,
+      "track_length_mm": 11.015,
       "vias": 1
     },
     "GAIN_W": {
@@ -305,19 +305,19 @@
       "vias": 0
     },
     "GAMP": {
-      "track_length_mm": 36.35,
+      "track_length_mm": 30.076,
       "vias": 2
     },
     "GB": {
-      "track_length_mm": 6.368,
+      "track_length_mm": 6.874,
       "vias": 0
     },
     "GC": {
-      "track_length_mm": 23.592,
+      "track_length_mm": 31.785,
       "vias": 2
     },
     "GCUR": {
-      "track_length_mm": 18.948,
+      "track_length_mm": 22.009,
       "vias": 2
     },
     "GE": {
@@ -325,51 +325,51 @@
       "vias": 0
     },
     "GND": {
-      "track_length_mm": 759.388,
+      "track_length_mm": 769.864,
       "vias": 39
     },
     "GS": {
-      "track_length_mm": 57.688,
-      "vias": 2
+      "track_length_mm": 62.837,
+      "vias": 3
     },
     "G_BIAS": {
-      "track_length_mm": 26.888,
-      "vias": 4
+      "track_length_mm": 35.622,
+      "vias": 2
     },
     "G_MINUS": {
-      "track_length_mm": 7.544,
+      "track_length_mm": 10.394,
       "vias": 0
     },
     "G_PLUS": {
-      "track_length_mm": 42.671,
-      "vias": 8
+      "track_length_mm": 28.485,
+      "vias": 2
     },
     "G_RAW": {
-      "track_length_mm": 63.007,
-      "vias": 4
+      "track_length_mm": 43.632,
+      "vias": 2
     },
     "G_SUM": {
-      "track_length_mm": 48.483,
+      "track_length_mm": 40.02,
       "vias": 3
     },
     "LIM1": {
-      "track_length_mm": 4.488,
+      "track_length_mm": 4.243,
       "vias": 0
     },
     "LIM2": {
-      "track_length_mm": 2.5,
+      "track_length_mm": 2.7,
       "vias": 0
     },
     "RAMP": {
-      "track_length_mm": 19.172,
-      "vias": 0
+      "track_length_mm": 18.11,
+      "vias": 2
     },
     "RATE_CV": {
       "track_length_mm": 8.002,
       "vias": 0
     },
     "RATE_CVW": {
-      "track_length_mm": 14.383,
+      "track_length_mm": 14.516,
       "vias": 1
     },
     "RATE_W": {
@@ -385,95 +385,95 @@
       "vias": 0
     },
     "RCUR": {
-      "track_length_mm": 94.292,
+      "track_length_mm": 97.887,
       "vias": 4
     },
     "RS": {
-      "track_length_mm": 41.543,
-      "vias": 4
+      "track_length_mm": 54.584,
+      "vias": 2
     },
     "SHAPE_A": {
-      "track_length_mm": 22.233,
-      "vias": 1
+      "track_length_mm": 21.969,
+      "vias": 0
     },
     "SHAPE_B": {
-      "track_length_mm": 13.112,
-      "vias": 0
+      "track_length_mm": 14.187,
+      "vias": 1
     },
     "SHAPE_COMMON": {
-      "track_length_mm": 55.782,
-      "vias": 0
+      "track_length_mm": 52.092,
+      "vias": 2
     },
     "U_INT": {
-      "track_length_mm": 35.871,
-      "vias": 3
+      "track_length_mm": 49.559,
+      "vias": 4
     },
     "U_INV": {
-      "track_length_mm": 8.733,
+      "track_length_mm": 16.874,
       "vias": 0
     },
     "U_INVM": {
-      "track_length_mm": 18.845,
-      "vias": 0
-    },
-    "U_LED": {
-      "track_length_mm": 47.394,
+      "track_length_mm": 19.662,
       "vias": 2
     },
+    "U_LED": {
+      "track_length_mm": 44.698,
+      "vias": 1
+    },
     "U_LEDBUF": {
-      "track_length_mm": 56.582,
+      "track_length_mm": 32.291,
       "vias": 2
     },
     "U_NEG": {
-      "track_length_mm": 49.274,
+      "track_length_mm": 42.087,
       "vias": 1
     },
     "U_NL": {
-      "track_length_mm": 20.018,
-      "vias": 2
+      "track_length_mm": 22.463,
+      "vias": 4
     },
     "U_NLM": {
-      "track_length_mm": 41.362,
-      "vias": 6
+      "track_length_mm": 30.513,
+      "vias": 2
     },
     "U_NLP": {
-      "track_length_mm": 30.581,
-      "vias": 5
+      "track_length_mm": 26.009,
+      "vias": 2
     },
     "U_OUT": {
-      "track_length_mm": 30.354,
+      "track_length_mm": 26.969,
       "vias": 0
     },
     "U_RAW": {
-      "track_length_mm": 40.68,
-      "vias": 3
+      "track_length_mm": 62.443,
+      "vias": 5
     },
     "U_RBIAS": {
       "track_length_mm": 7.832,
       "vias": 0
     },
     "U_RM": {
-      "track_length_mm": 56.927,
+      "track_length_mm": 33.246,
       "vias": 3
     },
     "U_RP": {
-      "track_length_mm": 30.546,
+      "track_length_mm": 24.925,
       "vias": 2
     },
     "U_ZMID": {
-      "track_length_mm": 3.268,
+      "track_length_mm": 3.409,
       "vias": 0
     },
     "U_ZNODE": {
-      "track_length_mm": 109.253,
-      "vias": 4
+      "track_length_mm": 79.514,
+      "vias": 2
     },
     "WILD": {
-      "track_length_mm": 25.137,
+      "track_length_mm": 27.729,
       "vias": 0
     },
     "WILD_R": {
-      "track_length_mm": 13.65,
+      "track_length_mm": 14.554,
       "vias": 0
     },
     "X_DMID": {
@@ -481,23 +481,23 @@
       "vias": 0
     },
     "X_HALF": {
-      "track_length_mm": 42.345,
-      "vias": 0
+      "track_length_mm": 30.064,
+      "vias": 2
     },
     "X_INT": {
-      "track_length_mm": 63.281,
-      "vias": 4
+      "track_length_mm": 27.832,
+      "vias": 2
     },
     "X_INV": {
-      "track_length_mm": 85.099,
+      "track_length_mm": 70.094,
       "vias": 4
     },
     "X_INVM": {
-      "track_length_mm": 27.171,
+      "track_length_mm": 28.976,
       "vias": 3
     },
     "X_LED": {
-      "track_length_mm": 9.625,
+      "track_length_mm": 10.801,
       "vias": 1
     },
     "X_LEDBUF": {
@@ -505,55 +505,55 @@
       "vias": 2
     },
     "X_NEG": {
-      "track_length_mm": 19.917,
+      "track_length_mm": 19.927,
       "vias": 0
     },
     "X_NL": {
-      "track_length_mm": 32.758,
-      "vias": 2
+      "track_length_mm": 27.259,
+      "vias": 0
     },
     "X_NLM": {
-      "track_length_mm": 23.27,
+      "track_length_mm": 22.936,
       "vias": 0
     },
     "X_OUT": {
-      "track_length_mm": 9.918,
+      "track_length_mm": 7.191,
       "vias": 0
     },
     "X_RAW": {
-      "track_length_mm": 52.265,
-      "vias": 2
+      "track_length_mm": 59.933,
+      "vias": 3
     },
     "X_RBIAS": {
-      "track_length_mm": 23.353,
+      "track_length_mm": 21.682,
       "vias": 2
     },
     "X_RM": {
-      "track_length_mm": 21.734,
+      "track_length_mm": 25.349,
       "vias": 2
     },
     "X_RP": {
-      "track_length_mm": 40.394,
-      "vias": 3
+      "track_length_mm": 41.779,
+      "vias": 4
     },
     "X_ZNODE": {
-      "track_length_mm": 34.728,
-      "vias": 2
+      "track_length_mm": 20.323,
+      "vias": 0
     },
     "Y_DMID": {
-      "track_length_mm": 2.25,
+      "track_length_mm": 2.45,
       "vias": 0
     },
     "Y_HALF": {
-      "track_length_mm": 30.605,
+      "track_length_mm": 30.719,
       "vias": 0
     },
     "Y_INT": {
-      "track_length_mm": 18.681,
+      "track_length_mm": 17.421,
       "vias": 2
     },
     "Y_INV": {
-      "track_length_mm": 29.088,
+      "track_length_mm": 27.558,
       "vias": 2
     },
     "Y_INVM": {
@@ -569,31 +569,31 @@
       "vias": 0
     },
     "Y_NEG": {
-      "track_length_mm": 34.915,
-      "vias": 1
+      "track_length_mm": 34.887,
+      "vias": 3
     },
     "Y_NL": {
-      "track_length_mm": 32.56,
-      "vias": 2
-    },
-    "Y_NLM": {
-      "track_length_mm": 40.317,
+      "track_length_mm": 25.902,
       "vias": 4
     },
+    "Y_NLM": {
+      "track_length_mm": 45.064,
+      "vias": 3
+    },
     "Y_NLP": {
-      "track_length_mm": 31.041,
+      "track_length_mm": 32.578,
       "vias": 2
     },
     "Y_OUT": {
-      "track_length_mm": 29.431,
+      "track_length_mm": 24.647,
       "vias": 0
     },
     "Y_RAW": {
-      "track_length_mm": 39.654,
-      "vias": 2
+      "track_length_mm": 59.531,
+      "vias": 5
     },
     "Y_RBIAS": {
-      "track_length_mm": 24.621,
+      "track_length_mm": 24.418,
       "vias": 2
     },
     "Y_RM": {
@@ -601,71 +601,71 @@
       "vias": 0
     },
     "Y_RP": {
-      "track_length_mm": 39.629,
+      "track_length_mm": 37.224,
       "vias": 2
     },
     "Z_INT": {
-      "track_length_mm": 37.77,
-      "vias": 2
+      "track_length_mm": 45.917,
+      "vias": 4
     },
     "Z_INV": {
-      "track_length_mm": 23.621,
+      "track_length_mm": 22.843,
       "vias": 2
     },
     "Z_INVM": {
-      "track_length_mm": 21.536,
+      "track_length_mm": 22.261,
       "vias": 3
     },
     "Z_LED": {
-      "track_length_mm": 46.424,
+      "track_length_mm": 45.189,
       "vias": 1
     },
     "Z_LEDBUF": {
-      "track_length_mm": 7.406,
+      "track_length_mm": 7.242,
       "vias": 2
     },
     "Z_NEG": {
-      "track_length_mm": 67.461,
-      "vias": 2
+      "track_length_mm": 63.834,
+      "vias": 1
     },
     "Z_NL": {
       "track_length_mm": 7.159,
       "vias": 0
     },
     "Z_NLM": {
-      "track_length_mm": 18.39,
+      "track_length_mm": 17.855,
       "vias": 2
     },
     "Z_NLP": {
-      "track_length_mm": 18.128,
+      "track_length_mm": 20.579,
       "vias": 0
     },
     "Z_OUT": {
-      "track_length_mm": 50.882,
+      "track_length_mm": 48.572,
       "vias": 1
     },
     "Z_RAW": {
-      "track_length_mm": 54.096,
-      "vias": 4
+      "track_length_mm": 59.719,
+      "vias": 2
     },
     "Z_RBIAS": {
-      "track_length_mm": 16.685,
+      "track_length_mm": 15.796,
       "vias": 2
     },
     "Z_RM": {
-      "track_length_mm": 94.847,
-      "vias": 4
+      "track_length_mm": 49.609,
+      "vias": 3
     },
     "Z_RP": {
-      "track_length_mm": 159.138,
+      "track_length_mm": 61.96,
       "vias": 4
     },
     "Z_ZMID": {
-      "track_length_mm": 2.854,
+      "track_length_mm": 2.912,
       "vias": 0
     },
     "Z_ZNODE": {
-      "track_length_mm": 70.586,
+      "track_length_mm": 48.113,
       "vias": 2
     }
   },

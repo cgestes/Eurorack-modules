@@ -10,11 +10,10 @@ import hashlib
 import json
 import xml.etree.ElementTree as ET
 from assembly_data import load
+from output_resistors import (MPN, LCSC, FOOTPRINT, RATING_W, RAIL_ENVELOPE_V,
+                              TOLERANCE, REVIEW_AMBIENT_C, available_power)
 
 ROOT=Path(__file__).resolve().parents[1]
-MPN='CRCW08051K00FKEAHP'
-RAIL_ENVELOPE_V=12.6
-TOLERANCE=.01
 
 def check():
     result={}
@@ -42,10 +41,12 @@ def check():
             worst=RAIL_ENVELOPE_V**2/(resistance*(1-TOLERANCE))
             if resistance==1000:
                 part=design['parts'][ref]
-                assert part['manufacturer_part_number']==MPN and part['power_rating_w']==.5
-                assert MPN in bom[ref]['Notes'] and '0.5 W' in bom[ref]['Notes']
-                assert worst<part['power_rating_w'];selected_count+=1
-                rating=.5
+                assert part['manufacturer_part_number']==MPN and part['power_rating_w']==RATING_W
+                assert part['footprint']==FOOTPRINT==bom[ref]['Footprint']
+                assert next(c for c in tree.findall('./components/comp') if c.attrib['ref']==ref).findtext('footprint')==FOOTPRINT
+                assert MPN in bom[ref]['Notes'] and '0.25 W' in bom[ref]['Notes'] and bom[ref]['LCSC Part #']==LCSC
+                assert worst<available_power(REVIEW_AMBIENT_C);selected_count+=1
+                rating=RATING_W
             else:
                 # Beat's 2k2 and Sloth's four 4k7 outputs retain 0.125 W parts.
                 rating=.125;assert worst<rating
@@ -60,9 +61,12 @@ def check():
     assert '>=0.125 W' not in rows[0]['Notes'],'Do not merge the higher-rated series parts with ordinary 1k resistors'
     output={'rail_envelope_v':RAIL_ENVELOPE_V,'resistor_tolerance_fraction':TOLERANCE,
             'method':'V^2 / (R * (1 - tolerance)); ignores beneficial driver and protection drops.',
-            'limits':'Ground shorts only; resistor thermal derating and real driver/board temperature require bench checks.',
+            'limits':'Ground shorts only; the 85 C review envelope is not a measured temperature. Qualify real resistor/driver/board temperature and other faults on hardware.',
+            'output_1k_part':{'mpn':MPN,'lcsc':LCSC,'footprint':FOOTPRINT,'rating_w':RATING_W,
+                              'full_power_through_ambient_c':70,'zero_power_at_ambient_c':155,
+                              'review_ambient_c':REVIEW_AMBIENT_C,'derated_power_w':available_power(REVIEW_AMBIENT_C)},
             'hardware_verified':False,'higher_rated_parts':selected_count,'modules':result}
     (ROOT/'validation/rhythm-output-ratings.json').write_text(json.dumps(output,indent=2)+'\n')
-    print('97 output series resistors checked; 77 x 1k use the specified 0.5 W part and remain separate in the combined BOM.')
+    print('97 output series resistors checked; 77 x 1k use the specified 1206 0.25 W part and pass the 85 C derating calculation.')
 
 if __name__=='__main__':check()

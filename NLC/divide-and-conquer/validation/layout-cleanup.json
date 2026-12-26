@@ -113,5 +113,139 @@
       98.79,
       67.2089
     ]
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J101",
+    "pad": "S"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J105",
+    "pad": "S"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J111",
+    "pad": "S"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J105",
+    "pad": "S"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J109",
+    "pad": "S"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J103",
+    "pad": "S"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J1",
+    "pad": "3"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J1",
+    "pad": "5"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "J1",
+    "pad": "6"
+  },
+  {
+    "action": "remove_router_stub",
+    "net": "+12V",
+    "from_mm": [
+      83.451788,
+      96.9083
+    ],
+    "to_mm": [
+      83.4518,
+      96.9083
+    ]
+  },
+  {
+    "action": "move_edge_vertex",
+    "from_mm": [
+      99.2248,
+      79.3877
+    ],
+    "to_mm": [
+      99.19500000000001,
+      79.3877
+    ]
+  },
+  {
+    "action": "move_edge_vertex",
+    "from_mm": [
+      99.2248,
+      73.0073
+    ],
+    "to_mm": [
+      99.19500000000001,
+      73.0073
+    ]
+  },
+  {
+    "action": "move_edge_vertex",
+    "from_mm": [
+      61.0944,
+      72.353
+    ],
+    "to_mm": [
+      61.105,
+      72.353
+    ]
+  },
+  {
+    "action": "move_edge_vertex",
+    "from_mm": [
+      61.0944,
+      104.596
+    ],
+    "to_mm": [
+      61.105,
+      104.596
+    ]
+  },
+  {
+    "action": "move_edge_vertex",
+    "from_mm": [
+      61.2632,
+      104.7648
+    ],
+    "to_mm": [
+      61.30499999999999,
+      104.7648
+    ]
+  },
+  {
+    "action": "move_edge_vertex",
+    "from_mm": [
+      99.2075,
+      112.8647
+    ],
+    "to_mm": [
+      99.19500000000001,
+      112.8647
+    ]
+  },
+  {
+    "action": "move_edge_vertex",
+    "from_mm": [
+      99.2075,
+      124.955
+    ],
+    "to_mm": [
+      99.19500000000001,
+      124.955
+    ]
   }
 ]

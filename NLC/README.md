@@ -1,5 +1,7 @@
 # MODUL.ARCORE / NLC modules
 
+**2026-12-23 output-resistor revision:** all 77 applicable 1k output resistors now use Basic C4410, 1206, 0.25 W. The native footprints/routing and order files are revised; earlier 0.5 W specifications are superseded. See [the decision, checks and current order files](OUTPUT-RESISTORS-1206.md).
+
 **2026-12-22 correction:** all 50 Alpha bracket pairs now have 9.60 mm centres. Native CAD, drill/paste exports and bottom-side JLC assembly files pass the documented checks. These remain unbuilt A0 prototypes. See [manufacturing readiness and corrected factory files](MANUFACTURING-READINESS-2026-12-22.md).
 
 [NLC PCB design notes](PCB-DESIGN.md) record this collection's dimensions and checks. The [shared PCB design guidelines](../PCB-DESIGN.md) apply to all our designs.

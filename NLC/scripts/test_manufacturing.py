@@ -4,16 +4,24 @@ Mutations are in memory or temporary copies; delivered CAD is never changed.
 """
 from pathlib import Path
 import csv,json,shutil,tempfile,unittest
+from unittest.mock import patch
 import pcbnew as p
 import check_manufacturing as m
 import check_pcba
 import route_crossings as crossing
+import layout_constraints
 
 ROOT=Path(__file__).resolve().parents[1]
-def load(slug):return p.LoadBoard(str(ROOT/slug/'electronics'/(slug+'.kicad_pcb')))
+KEEP=[]  # KiCad SWIG objects need their native owners alive across test cases.
+def load(slug):
+    board=p.LoadBoard(str(ROOT/slug/'electronics'/(slug+'.kicad_pcb')));KEEP.append(board);return board
 def fp(board,ref):return next(f for f in board.GetFootprints() if f.GetReference()==ref)
 
 class ManufacturingFailures(unittest.TestCase):
+    def test_old_output_footprint_is_rejected(self):
+        b=load('bongo-fury');part=fp(b,'R112')
+        part.SetFPID(p.LIB_ID('Resistor_SMD','R_0805_2012Metric'))
+        self.assertTrue(any('1206 0.25 W' in row[1] for row in m.inspect(b,'bongo-fury')['issues']))
     def test_wrong_pot_brackets_are_rejected(self):
         b=load('bongo-fury');pot=fp(b,'RV101')
         for pad in pot.Pads():
@@ -57,7 +65,7 @@ class ClockReplay(unittest.TestCase):
         for t in list(b.GetTracks()):
             if isinstance(t,p.PCB_VIA):
                 if t.GetNetname()=='CH3_CLK2' and crossing.xy(t.GetPosition())==(98.6,115.1):b.Remove(t);kept.append(t)
-            elif t.GetNetname()=='CH3_CLKBUF' and {crossing.xy(t.GetStart()),crossing.xy(t.GetEnd())}=={(96.975,116.98),(100.6209,116.98)}:b.Remove(t);kept.append(t)
+            elif t.GetNetname()=='CH3_CLKBUF' and {crossing.xy(t.GetStart()),crossing.xy(t.GetEnd())}=={(96.975,116.98),(99.8326,116.98)}:b.Remove(t);kept.append(t)
             elif t.GetNetname()=='CH3_CLK2' and {crossing.xy(t.GetStart()),crossing.xy(t.GetEnd())}=={(98.6,115.1),(98.6,119.9)}:t.SetLayer(p.B_Cu)
         self.assertEqual(len(kept),2)
         self.assertEqual(len(crossing.apply(b,'choral-generator',ses)),3)
@@ -66,5 +74,22 @@ class ClockReplay(unittest.TestCase):
         with tempfile.NamedTemporaryFile() as temp:
             temp.write(b'new router session');temp.flush()
             with self.assertRaises(AssertionError):crossing.apply(load('choral-generator'),'choral-generator',Path(temp.name))
+
+class BypassPlaneOverride(unittest.TestCase):
+    def test_saved_thermal_cleanup_cannot_disconnect_bypass_ground(self):
+        slug='bongo-fury';b=load(slug)
+        removed=list(b.GetTracks())
+        KEEP.extend(removed)
+        for track in removed:b.Remove(track)
+        spec=json.loads((ROOT/slug/'layout-constraints.json').read_text())
+        ref=spec['bypass_connections'][0]['capacitor']
+        ground=next(pad for pad in fp(b,ref).Pads() if pad.GetNetname()=='GND')
+        spec.setdefault('pad_zone_connections',{}).setdefault(ref,{})[ground.GetNumber()]=int(p.ZONE_CONNECTION_NONE)
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);(root/slug).mkdir()
+            (root/slug/'layout-constraints.json').write_text(json.dumps(spec))
+            with patch.object(layout_constraints,'ROOT',root):
+                with self.assertRaisesRegex(AssertionError,'Keep bypass ground'):
+                    layout_constraints.apply_constraints(b,slug)
 
 if __name__=='__main__':unittest.main()

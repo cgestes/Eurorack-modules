@@ -76,7 +76,7 @@
           (instances (project "lets-splosh" (path "/28f1f8ae-8647-5f08-9198-f5cd1633666b/06624823-1c97-55d2-97c3-67854ee1ce73" (reference "D402") (unit 1)))) ) (wire (pts (xy 149.86 91.44) (xy 146.05 91.44)) (stroke (width 0) (type default)) (uuid "5a3b7f4d-612c-516d-bd31-5660b65847a7")) (global_label "A4" (at 146.05 91.44 0) (shape input) (effects (font (size 0.9 0.9)) (justify right bottom)) (uuid "dad984d3-585b-5847-87dc-2e9da6cb7bb5")) (wire (pts (xy 157.48 91.44) (xy 161.29 91.44)) (stroke (width 0) (type default)) (uuid "4f6d76c5-fe99-5f13-87a4-9945f97eead0")) (global_label "NEG4" (at 161.29 91.44 0) (shape input) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "df956ad0-d646-5266-8928-de13b9ab6931")) (symbol (lib_id "Device:R") (at 205.74 91.44 0) (unit 1)
           (in_bom yes) (on_board yes) (dnp no) (uuid "82c2323e-644b-55e4-855b-6a7af355ce6f") (property "Reference" "R408" (at 210.74 89.84 0) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Value" "1k" (at 210.74 93.03999999999999 0) (effects (font (size 1.0 1.0)) (justify left)))
-(property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 205.74 91.44 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
+(property "Footprint" "Resistor_SMD:R_1206_3216Metric" (at 205.74 91.44 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Datasheet" "" (at 205.74 91.44 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Description" "" (at 205.74 91.44 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 
@@ -104,7 +104,7 @@
           (instances (project "lets-splosh" (path "/28f1f8ae-8647-5f08-9198-f5cd1633666b/06624823-1c97-55d2-97c3-67854ee1ce73" (reference "D403") (unit 1)))) ) (wire (pts (xy 358.14 91.44) (xy 354.33 91.44)) (stroke (width 0) (type default)) (uuid "5cf5b130-0c54-5eff-8070-7d52be77c15c")) (global_label "GND" (at 354.33 91.44 0) (shape input) (effects (font (size 0.9 0.9)) (justify right bottom)) (uuid "5f224db6-ca2e-5eba-bcc5-20a9b4011f03")) (wire (pts (xy 365.76 91.44) (xy 369.57 91.44)) (stroke (width 0) (type default)) (uuid "abded01b-702f-5bbd-a86f-dde7cff48902")) (global_label "L40" (at 369.57 91.44 0) (shape input) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "30e08990-081a-5926-8cc9-b6037a90e108")) (symbol (lib_id "Device:R") (at 49.53 134.62 0) (unit 1)
           (in_bom yes) (on_board yes) (dnp no) (uuid "220e2c82-2cc4-5f28-a8ac-36c9b1f7c1a6") (property "Reference" "R410" (at 54.53 133.02 0) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Value" "1k" (at 54.53 136.22 0) (effects (font (size 1.0 1.0)) (justify left)))
-(property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 49.53 134.62 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
+(property "Footprint" "Resistor_SMD:R_1206_3216Metric" (at 49.53 134.62 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Datasheet" "" (at 49.53 134.62 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Description" "" (at 49.53 134.62 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 

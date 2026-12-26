@@ -30,8 +30,11 @@ There is one archive per module. Extract it first, then:
 All ten modules have zero JLCPCB sourcing holds. On Beat Freqs, U3
 (TI CD40193BNSR, SO-16-208mil, Mouser 595-CD40193BNSR) is excluded from
 factory BOM/CPL with no stencil paste for manual soldering after reflow.
-Catalogue observations are dated 2026-12-22, not reservations. Check actual
+Catalogue observations are dated 2026-12-22/23, not reservations. Check actual
 order quantities/spares and JLCPCB Basic/Extended feeder selections.
+
+The 2026-12-23 revision uses C4410 (1k, 1206, 0.25 W) at all 77 applicable
+output resistors. See [the revision and checks](../../OUTPUT-RESISTORS-1206.md).
 
 All ten are unbuilt engineering prototypes. CAD checks passed; physical fit,
 power-up, current, timing/audio, thermals and repeatability remain unqualified.
@@ -54,7 +57,9 @@ def main():
         gerbers={k:(gerber_zip(slug,k),pack((n,(output/'fabrication'/k/n).read_bytes()) for n in sorted(record[k]['files']))) for k in ('electronics','panel')}
         tables=[(n,(output/'pcba'/n).read_bytes()) for n in (f'{slug}-BOM.csv',f'{slug}-CPL.csv')]
         order_archive(slug).write_bytes(pack([gerbers['electronics'],*tables,gerbers['panel']]))
-    (out/'README.md').write_text(INSTRUCTIONS)
+    links='\n## Module order packages\n\nExtract each package; upload only its inner electronics or panel Gerber ZIP.\n\n'
+    links+='\n'.join(f'- [{slug}]({order_archive(slug).name})' for slug in slugs)+'\n'
+    (out/'README.md').write_text(INSTRUCTIONS+links)
     check_collection()
     print(out,len(slugs),'order archives; extract each one before uploading')
 

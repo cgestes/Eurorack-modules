@@ -122,5 +122,69 @@
     "action": "remove_stranded_thermal",
     "reference": "RV203",
     "pad": "1"
+  },
+  {
+    "action": "remove_stranded_thermal",
+    "reference": "RV203",
+    "pad": "1"
+  },
+  {
+    "action": "remove_router_stub",
+    "net": "-12V",
+    "from_mm": [
+      82.991374,
+      86.2064
+    ],
+    "to_mm": [
+      82.9913,
+      86.2064
+    ]
+  },
+  {
+    "action": "remove_router_stub",
+    "net": "CH2_CSUM",
+    "from_mm": [
+      81.9514,
+      88.6982
+    ],
+    "to_mm": [
+      81.9514,
+      88.6982
+    ]
+  },
+  {
+    "action": "move_edge_vertex",
+    "from_mm": [
+      98.0588,
+      50.593
+    ],
+    "to_mm": [
+      98.0588,
+      50.605
+    ]
+  },
+  {
+    "action": "move_edge_vertex",
+    "from_mm": [
+      135.7746,
+      50.593
+    ],
+    "to_mm": [
+      135.7746,
+      50.605
+    ]
+  },
+  {
+    "action": "reviewed_shorter_ground_return",
+    "endpoints_updated": 2,
+    "purpose": "C105 return",
+    "from_mm": [
+      133.62,
+      51.68
+    ],
+    "to_mm": [
+      133.62,
+      51.72
+    ]
   }
 ]

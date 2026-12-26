@@ -1,6 +1,6 @@
 {
-  "board_sha256": "40e428015e00ec998d89d5e41b0bd1012240f6cbb3e2bda0a927ab0d98016f0a",
-  "parts_specification_sha256": "a79ea63f951071a00f52986a3bb045e6c4acae3f1075e2e8d711b4e42e52464d",
+  "board_sha256": "487ef46e6f33b0b02d7de63fb13b749f28dbdb4f6155278b580a5705931f4ba6",
+  "parts_specification_sha256": "960bd1c54dbbf2b909c73a8c575bc66e1ccf7f8223fbc1fea025be8b43ea5a01",
   "side": "Bottom",
   "smt_placements": 124,
   "manual_placements": 37,
@@ -191,11 +191,11 @@
         "R812",
         "R814"
       ],
-      "mpn": "CRCW08051K00FKEAHP",
-      "lcsc": "C844603",
+      "mpn": "1206W4F1001T5E",
+      "lcsc": "C4410",
       "quantity_per_board": 16,
-      "observed_stock": 14154,
-      "observed_at_utc": "2026-12-22T16:57:35.125416+00:00",
+      "observed_stock": 1532087,
+      "observed_at_utc": "2026-12-23T11:20:58.081352+00:00",
       "two_boards_plus_five_spares": 37,
       "sufficient_for_sample_allowance": true
     },
@@ -236,10 +236,10 @@
   "status": "Prepared for A0 vendor DFM and placement review; not production released",
   "files": {
     "hardware.csv": "6050c12eacd675c238fcfa711ed270d3a8b1614afac9e5c2e9aac66b2ef28c22",
-    "placement-audit.json": "f35d50e9b1db2046c407b5d48c0943497131dee71be5ee1c9731a3651a929f3d",
+    "placement-audit.json": "848410b952e5a80ed65ec872d2b40c07de60434f047c67a7d8b493bbd7d64e84",
     "manual-assembly.csv": "a04211068e35c7ec684a76822b2d765a71f21723175051821c1518786ea304b1",
-    "lets-splosh-CPL.csv": "4139d80108574008334976fc104559ecbb8da2bd2fafb60bc33234fe974fd4ea",
-    "lets-splosh-BOM.csv": "aa4a934143517737782e0c2bdde7bd0729deabdf1606ebe99bfebc04d50a871d",
+    "lets-splosh-CPL.csv": "0cabe502432b244a48954fcc4f67f64ca7866dffdcb1e84ab4c125386546d082",
+    "lets-splosh-BOM.csv": "95b2059e18a015de94391be2e0cde2d60b7014f43cea3effca06b1c014c82da6",
     "README.md": "2905fbaca126200b8d59359447807889bcb380da9f47cfb130a84dd5c1b010f3"
   }
 }

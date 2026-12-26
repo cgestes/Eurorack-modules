@@ -8,7 +8,8 @@ It holds the owner's design decisions and the lessons from the Doseur mixer. [PC
 
 These are the owner's defaults. If a module departs from one, write the reason in its notes.
 
-- [ ] **Assembly:** JLCPCB Economic, one side only, 0402 passives.
+- [ ] **Assembly:** JLCPCB Economic, one side only, 0402 ordinary passives. Apply the output-resistor exception below.
+- [ ] **1 kΩ jack output series resistors:** default to **1206, 1%, 0.25 W, JLCPCB Basic** (currently UNI-ROYAL `1206W4F1001T5E`, `C4410`). Reserve the footprint before routing. Check sustained ground-short dissipation with rail/resistor tolerances and thermal derating; use a higher rating where required. See [output resistor selection](PCB-DESIGN.md#output-series-resistors).
 - [ ] **Order:** one panel and one order for all the boards of a module. For five Doseur mixers this cut the assembly fees from about $100 to $83.
 - [ ] **No double-sided assembly on prototypes.** It adds about $58–68 per order, and parts JLCPCB doesn't sell, such as the SSI2164, are hand-soldered either way.
 - [ ] **Board-to-board connectors:** plain 2.54 mm headers, no spacers. The connectors hold the stack.
@@ -22,7 +23,7 @@ These are the owner's defaults. If a module departs from one, write the reason i
 - [ ] One schematic commit is frozen under a unique version label, and every board is routed against that commit. Doseur layouts drifted between A2.7, A2.8 and A2.9, and two different commits were both called A2.9.
 - [ ] The board-to-board connectors are in the schematic, so KiCad's parity check covers the stack pin by pin.
 - [ ] JLCPCB stock is checked for every part. In Doseur, SI2304DDS had 73 in stock and LM2903BIDGKR had 210.
-- [ ] Every swapped part keeps the same footprint, value and rating.
+- [ ] A purchasing-only swap keeps the footprint, value and required rating. A deliberate footprint/rating change needs a documented electrical check, revised placement/routing and fresh exports; it is not a BOM-only substitution.
 
 ## 3. Before routing: manufacturing and mechanics
 

@@ -1,0 +1,8 @@
+{
+  "native_board_sha256": "dac6f13449bdadc048632f8671c99c9255a8c3e67d7f1c8b5a3e4e1b08d9c5df",
+  "ses_sha256": "1c56d94255731e76bed05c728a09ec4eb1a5feb5a5d2bab1935c9b690dc17aea",
+  "method": "Remove every native track/via, reapply placement/fixed constraints, import the complete session; compare exact net/layer/width/endpoints and via position/diameter/drill multisets.",
+  "copper_items": 813,
+  "exact_copper_replay": true,
+  "replay_native_drc_issues": 0
+}

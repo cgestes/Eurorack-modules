@@ -938,12 +938,32 @@
       "text": "1/2:-12V",
       "pin": "1",
       "at_mm": [
-        94.23,
-        60.12
+        91.98,
+        59.12
       ],
-      "angle_degrees": 0,
+      "angle_degrees": 90,
       "side": "B.Silkscreen",
       "mirrored_for_rear_view": true
     }
-  ]
+  ],
+  "pad_zone_connections": {
+    "C307": {
+      "2": 2
+    },
+    "C206": {
+      "2": 2
+    },
+    "C107": {
+      "2": 2
+    },
+    "C106": {
+      "2": 2
+    },
+    "C306": {
+      "2": 2
+    },
+    "C207": {
+      "2": 2
+    }
+  }
 }

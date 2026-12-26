@@ -1,6 +1,6 @@
 {
-  "board_sha256": "42ab5ef0722f4a9a607086752cb096be6e57337faa31d82c25edc5ba683334d8",
-  "parts_specification_sha256": "a79ea63f951071a00f52986a3bb045e6c4acae3f1075e2e8d711b4e42e52464d",
+  "board_sha256": "cf2e0c5d57754b26b11c5502768ae769101190e2f2e8d4883e48d6dc9f69a5b0",
+  "parts_specification_sha256": "960bd1c54dbbf2b909c73a8c575bc66e1ccf7f8223fbc1fea025be8b43ea5a01",
   "side": "Bottom",
   "smt_placements": 74,
   "manual_placements": 19,
@@ -157,11 +157,11 @@
         "R212",
         "R312"
       ],
-      "mpn": "CRCW08051K00FKEAHP",
-      "lcsc": "C844603",
+      "mpn": "1206W4F1001T5E",
+      "lcsc": "C4410",
       "quantity_per_board": 3,
-      "observed_stock": 14154,
-      "observed_at_utc": "2026-12-22T16:57:35.125416+00:00",
+      "observed_stock": 1532087,
+      "observed_at_utc": "2026-12-23T11:20:58.081352+00:00",
       "two_boards_plus_five_spares": 11,
       "sufficient_for_sample_allowance": true
     },
@@ -244,10 +244,10 @@
   "status": "Prepared for A0 vendor DFM and placement review; not production released",
   "files": {
     "hardware.csv": "bd135eacab49dac53d7b0018f851654164b958b6c4b1a8535953671640db74da",
-    "placement-audit.json": "c92de421b22718117322cc261c79e4f0cb49776991e6fcf9bf13bab65056c718",
+    "placement-audit.json": "4fa6bfa875a1de8a6efc95529d60b2a65b6b6371045bb402cf36c85705827234",
     "manual-assembly.csv": "d3ce3449e31fa755b2010b9394695b028cfba2c6ca0e066958abb6a2d8673d55",
     "README.md": "66674209551454a1c16fe49b83b1f3eda17ce6d3a14e4ceda436a328175ce5d6",
-    "bongo-fury-BOM.csv": "6c656bc904890c30f459b8545ed3dbb7dfa5ee2fb38e2cdaeed41574bfadde3c",
+    "bongo-fury-BOM.csv": "490b9a4285f09e4bfdc32f7581d1ded27b62719fd2055f4282f0753b9d717fe2",
     "bongo-fury-CPL.csv": "2ebea2335414e087446706b16e5630625f68afa9e47b25aa2d1bc64a81d87d28"
   }
 }

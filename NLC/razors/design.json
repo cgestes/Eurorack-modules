@@ -336,7 +336,7 @@
     "R113": {
       "kind": "R",
       "value": "1k",
-      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
       "lib": "Device:R",
       "pins": {
         "1": "RAZ1_CLIP",
@@ -347,8 +347,8 @@
       "dnp": false,
       "uuid": "b3ca059c-6d01-5955-ab8a-70603b44d416",
       "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/a2fe7476-d296-54d0-98c6-149ab0c83354",
-      "power_rating_w": 0.5,
-      "manufacturer_part_number": "CRCW08051K00FKEAHP"
+      "power_rating_w": 0.25,
+      "manufacturer_part_number": "1206W4F1001T5E"
     },
     "D101": {
       "kind": "D",
@@ -722,7 +722,7 @@
     "R213": {
       "kind": "R",
       "value": "1k",
-      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
       "lib": "Device:R",
       "pins": {
         "1": "RAZ2_CLIP",
@@ -733,8 +733,8 @@
       "dnp": false,
       "uuid": "c5af82be-3f83-5bd9-8627-01e07ea1ccac",
       "path": "/42615d45-6583-5e9a-a2e5-37b5281d2214/2bfedec8-c41b-5731-b115-f80a67b2f11d",
-      "power_rating_w": 0.5,
-      "manufacturer_part_number": "CRCW08051K00FKEAHP"
+      "power_rating_w": 0.25,
+      "manufacturer_part_number": "1206W4F1001T5E"
     },
     "D201": {
       "kind": "D",

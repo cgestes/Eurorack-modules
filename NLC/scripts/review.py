@@ -17,8 +17,10 @@ def note(p,slug=''):
     k,v=p['kind'],p['value']
     if p.get('dnp'):return 'Do not fit in A0. Copper/mask retained for the option; no paste apertures. Hand-fit only if deliberately enabling the option.'
     if k=='R' and p.get('power_rating_w'):
-        return ('1%, 0805, '+str(p['power_rating_w'])+' W. Vishay '+p['manufacturer_part_number']+
-                '; output series resistor. Retain the higher rating when substituting; check thermal derating.')
+        return ('1%, 1206, '+str(p['power_rating_w'])+' W. UNI-ROYAL '+p['manufacturer_part_number']+
+                '; output series resistor. 0.1604 W ground-short bound at 12.6 V / 990 ohm; '+
+                'derate above 70 C (0.2059 W available at 85 C). Qualify driver/board temperature; '+
+                'do not substitute ordinary 0805 or 0402 parts.')
     if k=='LOGIC':
         if p.get('manual_smd'):return 'TI '+v+'; exact SO-16-208mil package in Footprint column. 4000B CMOS on protected +12 V; do not substitute 74HC logic. Hand-solder AFTER bottom SMT reflow (no stencil paste on pads; user-sourced e.g. Mouser 595-CD40193BNSR).'
         return 'TI '+v+'; exact package in Footprint column. 4000B CMOS on protected +12 V; do not substitute 74HC logic. Pin 1 and package width matter.'

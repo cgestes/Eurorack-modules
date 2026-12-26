@@ -6,8 +6,8 @@ R9,1,100M,Resistor_SMD:R_0805_2012Metric,YES,"Locked Yageo 5% high-ohm, 0805, 0.
 "C12,C13,C14,C15,C16,C20,C21,C22,C23,C24,C4,C5,C6,C7,C901,C902",16,10u 25V,Capacitor_SMD:C_0805_2012Metric,YES,"Murata GRM21BR61H106KE43L (JLCPCB Basic): nonpolar 10uF 50 V X5R 0805. Effective capacitance, leakage and timing must be measured, especially Sloth; no automatic equivalent substitutions.",Murata Electronics,GRM21BR61H106KE43L,C440198,,Bottom SMT
 "R13,R14,R16,R30",4,1M,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1004T5E,C17514,,Bottom SMT
 "D1,D2",2,1N4148W,Diode_SMD:D_SOD-123,YES,1N4148W; SOD-123; pad 1 cathode.,ST(Semtech),1N4148W,C81598,,Bottom SMT
-"R15,R27,R32,R35,R4,R43,R44",7,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, 0.5 W. Vishay CRCW08051K00FKEAHP; output series resistor. Retain the higher rating when substituting; check thermal derating.",Vishay Intertech,CRCW08051K00FKEAHP,C844603,,Bottom SMT
 "R10,R23,R33",3,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1001T5E,C17513,,Bottom SMT
+"R15,R27,R32,R35,R4,R43,R44",7,1k,Resistor_SMD:R_1206_3216Metric,YES,"1%, 1206, 0.25 W. UNI-ROYAL 1206W4F1001T5E; output series resistor. 0.1604 W ground-short bound at 12.6 V / 990 ohm; derate above 70 C (0.2059 W available at 85 C). Qualify driver/board temperature; do not substitute ordinary 0805 or 0402 parts.",UNI-ROYAL(Uniroyal Elec),1206W4F1001T5E,C4410,,Bottom SMT
 "C1,C10,C11,C17,C18,C19,C2,C3,C9",9,1u 25V,Capacitor_SMD:C_0805_2012Metric,YES,Samsung CL21B105KBFNNNE (JLCPCB Basic): nonpolar 1uF 50 V X7R 0805.,Samsung Electro-Mechanics,CL21B105KBFNNNE,C28323,,Bottom SMT
 R7,1,220k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F2203T5E,C17556,,Bottom SMT
 "R12,R34",2,470k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F4703T5E,C17709,,Bottom SMT

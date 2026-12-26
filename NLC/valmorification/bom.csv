@@ -5,8 +5,8 @@ R13,1,10M,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W. Clean flux th
 R12,1,10k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1002T5E,C17414,,Bottom SMT
 "C901,C902",2,10u 25V,Capacitor_SMD:C_0805_2012Metric,YES,"Murata GRM21BR61H106KE43L (JLCPCB Basic): nonpolar 10uF 50 V X5R 0805. Effective capacitance, leakage and timing must be measured, especially Sloth; no automatic equivalent substitutions.",Murata Electronics,GRM21BR61H106KE43L,C440198,,Bottom SMT
 D2,1,1N4148W,Diode_SMD:D_SOD-123,YES,1N4148W; SOD-123; pad 1 cathode.,ST(Semtech),1N4148W,C81598,,Bottom SMT
-"R22,R23",2,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, 0.5 W. Vishay CRCW08051K00FKEAHP; output series resistor. Retain the higher rating when substituting; check thermal derating.",Vishay Intertech,CRCW08051K00FKEAHP,C844603,,Bottom SMT
 R19,1,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1001T5E,C17513,,Bottom SMT
+"R22,R23",2,1k,Resistor_SMD:R_1206_3216Metric,YES,"1%, 1206, 0.25 W. UNI-ROYAL 1206W4F1001T5E; output series resistor. 0.1604 W ground-short bound at 12.6 V / 990 ohm; derate above 70 C (0.2059 W available at 85 C). Qualify driver/board temperature; do not substitute ordinary 0805 or 0402 parts.",UNI-ROYAL(Uniroyal Elec),1206W4F1001T5E,C4410,,Bottom SMT
 R9,1,1k8,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1801T5E,C17398,,Bottom SMT
 "R14,R18",2,220k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F2203T5E,C17556,,Bottom SMT
 C2,1,22n C0G,Capacitor_SMD:C_0805_2012Metric,YES,"C0G/NP0, >=25 V (50 V typical), 0805.",Murata Electronics,GRM21B5C1H223JA01L,C77069,,Bottom SMT

@@ -424,7 +424,7 @@
       "pin": "1",
       "centre_mm": [
         67.95,
-        -142.8375
+        -144.7875
       ]
     },
     {
@@ -432,7 +432,7 @@
       "pin": "2",
       "centre_mm": [
         67.95,
-        -144.6625
+        -147.7125
       ]
     },
     {
@@ -503,16 +503,16 @@
       "reference": "R23",
       "pin": "1",
       "centre_mm": [
-        70.5375,
-        -145.75
+        71.45,
+        -148.2125
       ]
     },
     {
       "reference": "R23",
       "pin": "2",
       "centre_mm": [
-        72.3625,
-        -145.75
+        71.45,
+        -145.2875
       ]
     },
     {
@@ -1522,8 +1522,8 @@
     {
       "plated": true,
       "centre_mm": [
-        72.6169,
-        -109.5044
+        70.3474,
+        -123.8581
       ],
       "diameter_mm": 0.3,
       "travel_mm": 0.0
@@ -1531,8 +1531,8 @@
     {
       "plated": true,
       "centre_mm": [
-        73.1966,
-        -128.4364
+        62.782,
+        -144.5955
       ],
       "diameter_mm": 0.3,
       "travel_mm": 0.0
@@ -1540,8 +1540,8 @@
     {
       "plated": true,
       "centre_mm": [
-        72.4376,
-        -120.3875
+        63.9613,
+        -147.2023
       ],
       "diameter_mm": 0.3,
       "travel_mm": 0.0
@@ -1549,8 +1549,26 @@
     {
       "plated": true,
       "centre_mm": [
-        72.4725,
-        -140.6409
+        72.7175,
+        -124.0126
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        76.347,
+        -148.2834
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        70.7997,
+        -108.9966
       ],
       "diameter_mm": 0.3,
       "travel_mm": 0.0
@@ -1612,8 +1630,8 @@
     {
       "plated": true,
       "centre_mm": [
-        67.4885,
-        -126.1125
+        65.8582,
+        -106.3041
       ],
       "diameter_mm": 0.3,
       "travel_mm": 0.0
@@ -1621,8 +1639,8 @@
     {
       "plated": true,
       "centre_mm": [
-        67.6273,
-        -137.4102
+        65.8146,
+        -133.9189
       ],
       "diameter_mm": 0.3,
       "travel_mm": 0.0
@@ -1630,8 +1648,8 @@
     {
       "plated": true,
       "centre_mm": [
-        66.1076,
-        -101.8576
+        63.424,
+        -102.2125
       ],
       "diameter_mm": 0.3,
       "travel_mm": 0.0
@@ -1639,8 +1657,17 @@
     {
       "plated": true,
       "centre_mm": [
-        68.346,
-        -108.4214
+        66.3636,
+        -147.5858
+      ],
+      "diameter_mm": 0.3,
+      "travel_mm": 0.0
+    },
+    {
+      "plated": true,
+      "centre_mm": [
+        65.7979,
+        -127.73
       ],
       "diameter_mm": 0.3,
       "travel_mm": 0.0
@@ -1726,11 +1753,11 @@
   "manual_smd_no_paste_references": [],
   "bare_test_pad_references": [],
   "dnp_no_paste_references": [],
-  "output_1k_0_5W_references": [
+  "output_1k_1206_0_25W_references": [
     "R22",
     "R23"
   ],
   "physical_fit_verified": false,
   "hardware_qualified": false,
-  "board_sha256": "ee6d1acb1ee64d458b1e336593b9234605e103aa62ac9fcd1834fea3748d650e"
+  "board_sha256": "427500d2f4db01a33fc2473bb18eebf1f8061054abf65b82f3cdf414cf359893"
 }

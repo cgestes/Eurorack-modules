@@ -12,4 +12,4 @@ Both toggle switches match NLC's physical lever directions with opposite-throw M
 
 At bring-up, check bipolar output swings and inversion first. Exercise gain, damping, rate, their CV controls and both switches. Compare slow and audio-rate behaviour with the source design. Clipping, cycle range and chaos characteristics have not been measured on this layout.
 
-Assembly revision 2026-12-22: seven corrected Alpha footprints (9.60 mm bracket centres), rerouted copper, 0.5 W output 1k resistors and rear diode labels D101-D106 matching the BOM. RV27 is explicitly labelled **GAIN FINE** above the RATE column; its electrical function remains fine gain control.
+Assembly revision 2026-12-22: seven corrected Alpha footprints (9.60 mm bracket centres), rerouted copper, output 1k resistors (subsequently revised to C4410, 1206, 0.25 W in the [2026-12-23 revision](../OUTPUT-RESISTORS-1206.md)) and rear diode labels D101-D106 matching the BOM. RV27 is explicitly labelled **GAIN FINE** above the RATE column; its electrical function remains fine gain control.

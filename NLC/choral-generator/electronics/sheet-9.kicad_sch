@@ -34,7 +34,7 @@
           (instances (project "choral-generator" (path "/537928e1-b983-539e-a2c5-7d9c4d4aef52/07d8d31c-c1bf-58d9-896c-d10fecc495e0" (reference "R233") (unit 1)))) ) (wire (pts (xy 205.74 44.45) (xy 205.74 40.64)) (stroke (width 0) (type default)) (uuid "81a11dd0-20e5-587a-9a03-e8d2715fc47e")) (global_label "CH2_RAW" (at 205.74 40.64 0) (shape input) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "3c00de63-226e-527d-a2a3-6876854e19a1")) (wire (pts (xy 205.74 52.07) (xy 205.74 55.88)) (stroke (width 0) (type default)) (uuid "a620d814-c815-5d9c-89d8-129abfa90506")) (global_label "CH2_FPLUS" (at 205.74 55.88 0) (shape input) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "63a5cdd8-ec97-5609-ab5c-651b62e737b6")) (symbol (lib_id "Device:R") (at 257.81 48.26 0) (unit 1)
           (in_bom yes) (on_board yes) (dnp no) (uuid "9f46e3db-653a-5d02-baa4-15ba6fa43f50") (property "Reference" "R234" (at 262.81 46.66 0) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Value" "1k" (at 262.81 49.86 0) (effects (font (size 1.0 1.0)) (justify left)))
-(property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 257.81 48.26 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
+(property "Footprint" "Resistor_SMD:R_1206_3216Metric" (at 257.81 48.26 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Datasheet" "" (at 257.81 48.26 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 (property "Description" "" (at 257.81 48.26 0) (hide yes) (effects (font (size 1.0 1.0)) (justify left)))
 

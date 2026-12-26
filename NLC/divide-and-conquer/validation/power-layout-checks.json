@@ -1,11 +1,11 @@
 {
-  "board_sha256": "7c111d6a8a72016062fcdc1f192c21d8690be51948a4ae2eca30536f68542695",
+  "board_sha256": "d7c9765930754a59b077f7a9333cf091fa32e32cad0ef746709747f48dcc0cd5",
   "preferred_power_width_mm": 0.5,
   "power_length_mm_by_width": {
     "0.25": 1.51,
     "0.3": 25.304,
     "0.375": 0.352,
-    "0.5": 350.71
+    "0.5": 337.27
   },
   "unlocked_narrow_segments": [
     {
@@ -51,13 +51,13 @@
       ]
     }
   ],
-  "ground_via_count": 18,
+  "ground_via_count": 21,
   "rear_minus12_label_visible_in_native_geometry": {
     "text": "1/2:-12V",
     "pin": "1",
     "at_mm": [
-      94.23,
-      51.42
+      87.23,
+      69.17
     ],
     "angle_degrees": 0,
     "side": "B.Silkscreen",

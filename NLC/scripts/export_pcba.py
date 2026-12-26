@@ -27,7 +27,7 @@ def rotation(fp):
     name=str(fp.GetFPID().GetLibItemName())
     if name.startswith(('SOIC-','TSSOP-')):offset=270
     elif name=='SOT-23':offset=180
-    elif name.startswith(('R_0805_','C_0805_','D_MiniMELF','D_SOD-123','D_SMA')):offset=0
+    elif name.startswith(('R_0805_','R_1206_','C_0805_','D_MiniMELF','D_SOD-123','D_SMA')):offset=0
     else:raise ValueError('Unreviewed JLCPCB orientation family: '+name)
     return (180-fp.GetOrientationDegrees()+offset)%360,offset
 

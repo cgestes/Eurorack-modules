@@ -545,20 +545,6 @@
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
       "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0805w8f1801t5e_C17398.html"
     },
-    "R|1k|0.5W": {
-      "manufacturer": "Vishay Intertech",
-      "mpn": "CRCW08051K00FKEAHP",
-      "lcsc": "C844603",
-      "package": "0805",
-      "specification": "-55\u2103~+155\u2103 1k\u03a9 500mW Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
-      "observed_stock": 14154,
-      "observed_at_utc": "2026-12-22T16:57:35.125416+00:00",
-      "catalog_receipt": "validation/manufacturing-2026-12-22/catalog/CRCW08051K00FKEAHP.json",
-      "catalog_receipt_sha256": "6d41c17e0fdaa99959b006a3d4f6af9332788d48042f55d2ce937945e4470565",
-      "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
-      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_vishay-intertech-crcw08051k00fkeahp_C844603.html",
-      "library_type": "expand"
-    },
     "R|22": {
       "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
       "mpn": "0805W8F220JT5E",
@@ -1002,6 +988,21 @@
       "catalog_receipt_sha256": "7dd2d0fd747a9e36e5ed90dc6acc4a49f08c7949788c646bf2fc9dc595192eb1",
       "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
       "purchase_url": "https://www.lcsc.com/product-detail/zener-diodes_hongjiacheng-bzt52b5v1_C19077393.html"
+    },
+    "R|1k|1206|0.25W": {
+      "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+      "mpn": "1206W4F1001T5E",
+      "lcsc": "C4410",
+      "package": "1206",
+      "specification": "1k ohm, 1%, 250mW, 1206. Full rating through 70 C; linear derating to zero at 155 C.",
+      "library_type": "base",
+      "jlcpcb_preferred": false,
+      "observed_stock": 1532087,
+      "observed_at_utc": "2026-12-23T11:20:58.081352+00:00",
+      "catalog_receipt": "validation/output-1206-2026-12-23/C4410-catalog.json",
+      "catalog_receipt_sha256": "256be32b0de99a3ca511fd62bed285565503282e99fdbbe501fbcf627913fb28",
+      "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList/v2",
+      "purchase_url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-1206w4f1001t5e_C4410.html"
     }
   }
 }

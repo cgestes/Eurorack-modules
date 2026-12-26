@@ -5,8 +5,8 @@ References,Quantity,Value,Footprint,Fit A0,Notes,Manufacturer,MPN,LCSC Part #,Su
 "C102,C202,C302",3,10n,Capacitor_SMD:C_0805_2012Metric,YES,"Locked YAGEO CC0805JKNPO9BN103: 10nF 50 V NP0/C0G, 0805; Bongo trigger-edge coupling capacitors.",YAGEO,CC0805JKNPO9BN103,C527201,,Bottom SMT
 "C1,C2",2,10u 25V,Capacitor_SMD:C_0805_2012Metric,YES,"Murata GRM21BR61H106KE43L (JLCPCB Basic): nonpolar 10uF 50 V X5R 0805. Effective capacitance, leakage and timing must be measured, especially Sloth; no automatic equivalent substitutions.",Murata Electronics,GRM21BR61H106KE43L,C440198,,Bottom SMT
 "D101,D102,D201,D202,D301,D302",6,1N4148W,Diode_SMD:D_SOD-123,YES,1N4148W; SOD-123; pad 1 cathode.,ST(Semtech),1N4148W,C81598,,Bottom SMT
-"R112,R212,R312",3,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, 0.5 W. Vishay CRCW08051K00FKEAHP; output series resistor. Retain the higher rating when substituting; check thermal derating.",Vishay Intertech,CRCW08051K00FKEAHP,C844603,,Bottom SMT
 "R111,R211,R311",3,1k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F1001T5E,C17513,,Bottom SMT
+"R112,R212,R312",3,1k,Resistor_SMD:R_1206_3216Metric,YES,"1%, 1206, 0.25 W. UNI-ROYAL 1206W4F1001T5E; output series resistor. 0.1604 W ground-short bound at 12.6 V / 990 ohm; derate above 70 C (0.2059 W available at 85 C). Qualify driver/board temperature; do not substitute ordinary 0805 or 0402 parts.",UNI-ROYAL(Uniroyal Elec),1206W4F1001T5E,C4410,,Bottom SMT
 "R110,R210,R310",3,470k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F4703T5E,C17709,,Bottom SMT
 "D103,D203,D303",3,5mm RED,LED_THT:LED_D5.0mm,YES,5 mm diffused red LED; nonlinear circuit element. Forward characteristic affects tuning; cathode to pad 1.,Kingbright,L-53HD,,,Manual after reflow
 "R104,R204,R304",3,75k,Resistor_SMD:R_0805_2012Metric,YES,"1%, 0805, >=0.125 W.",UNI-ROYAL(Uniroyal Elec),0805W8F7502T5E,C17819,,Bottom SMT

@@ -1,42 +1,42 @@
 {
-  "board_sha256": "86651197a37469336dd46037fd41c9026d5b9b8130a7809d6fac7901e5f2dcd3",
+  "board_sha256": "2525da094f5023e7054b1b17b8e0122a7b3ee2cb2a6d035cca3d8f248dab909e",
   "method": "Estimate nominal trace-only resistance, not a loaded power-integrity model.\n\nReads power_layout.py geometry exports. Uses 35 um copper, 1.724e-5 ohm-mm\nresistivity, zero pad/via resistance and shortest resistive copper paths.\nPad contacts use bounding boxes; copper junctions are approximated as ideal.\nDoes not include shared load currents, temperature, diode or regulator drop,\nconnector/contact impedance, return-plane impedance or high-frequency effects.",
   "rails": {
     "+12V": {
       "source": "D901.1",
       "trace_length_mm_by_width": {
         "0.3": 20.569,
-        "0.5": 187.774
+        "0.5": 221.885
       },
       "ic_supply_trace_resistance_ohms": {
-        "U2.4": 0.078388,
-        "U6.11": 0.053497,
-        "U7.11": 0.044437,
-        "U8.11": 0.090862,
-        "U5.4": 0.115291,
-        "U4.4": 0.096783,
-        "U1.4": 0.051856,
-        "U3.4": 0.036866
+        "U2.4": 0.080526,
+        "U6.11": 0.058021,
+        "U7.11": 0.043113,
+        "U8.11": 0.092043,
+        "U5.4": 0.10225,
+        "U4.4": 0.100775,
+        "U1.4": 0.051931,
+        "U3.4": 0.06762
       },
-      "maximum_to_ic_ohms": 0.115291
+      "maximum_to_ic_ohms": 0.10225
     },
     "-12V": {
       "source": "D902.2",
       "trace_length_mm_by_width": {
         "0.3": 20.873,
-        "0.5": 208.038
+        "0.5": 259.629
       },
       "ic_supply_trace_resistance_ohms": {
-        "U2.11": 0.082351,
-        "U6.6": 0.066416,
-        "U7.6": 0.053773,
-        "U8.6": 0.106675,
-        "U5.11": 0.118921,
-        "U4.11": 0.130187,
-        "U1.11": 0.089622,
-        "U3.11": 0.102703
+        "U2.11": 0.077006,
+        "U6.6": 0.069742,
+        "U7.6": 0.048768,
+        "U8.6": 0.102358,
+        "U5.11": 0.066493,
+        "U4.11": 0.149322,
+        "U1.11": 0.057151,
+        "U3.11": 0.039387
       },
-      "maximum_to_ic_ohms": 0.130187
+      "maximum_to_ic_ohms": 0.149322
     }
   },
   "hardware_verified": false

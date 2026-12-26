@@ -43,13 +43,10 @@ def logic_power(m,ref,part):
 
 def output_ratings(m):
     """Specify assembly ratings separately from electrical resistor values."""
+    from output_resistors import apply
     output_nets={m.parts[c['ref']]['pins']['T'] for c in m.controls
                  if c['kind']=='jack' and c.get('output')}
-    for part in m.parts.values():
-        nets=set(part['pins'].values())
-        if part['kind']=='R' and part['value']=='1k' and 'GND' not in nets and nets & output_nets:
-            part['power_rating_w']=.5
-            part['manufacturer_part_number']='CRCW08051K00FKEAHP'
+    apply(m.parts,output_nets)
     return m
 
 def buffer(m,n,net,x,y,label,value='1k',led=None,led_value='10k'):

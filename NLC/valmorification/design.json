@@ -701,7 +701,7 @@
     "R22": {
       "kind": "R",
       "value": "1k",
-      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
       "lib": "Device:R",
       "pins": {
         "1": "ENV",
@@ -710,15 +710,15 @@
       "group": "Cycle and outputs",
       "description": "",
       "dnp": false,
-      "power_rating_w": 0.5,
-      "manufacturer_part_number": "CRCW08051K00FKEAHP",
+      "power_rating_w": 0.25,
+      "manufacturer_part_number": "1206W4F1001T5E",
       "uuid": "3158441e-7d5f-585a-8b11-df3321e49a2c",
       "path": "/483b52ae-4fb4-559a-b01e-39487198275e/bf89ae8e-ce82-533b-82aa-f9ff4b4725e6"
     },
     "R23": {
       "kind": "R",
       "value": "1k",
-      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
       "lib": "Device:R",
       "pins": {
         "1": "INV",
@@ -727,8 +727,8 @@
       "group": "Cycle and outputs",
       "description": "",
       "dnp": false,
-      "power_rating_w": 0.5,
-      "manufacturer_part_number": "CRCW08051K00FKEAHP",
+      "power_rating_w": 0.25,
+      "manufacturer_part_number": "1206W4F1001T5E",
       "uuid": "1a07789f-3037-500e-a645-1f7bca9e1e02",
       "path": "/483b52ae-4fb4-559a-b01e-39487198275e/bf89ae8e-ce82-533b-82aa-f9ff4b4725e6"
     },

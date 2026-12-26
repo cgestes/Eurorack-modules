@@ -1,32 +1,10 @@
 {
-  "ses_sha256": "ebf8cbd07458c278c694e7ca818ff53d4e85e8b8f141e0f4ead7daa2a09d44ff",
-  "vertices": [
-    {
-      "net": "GND",
-      "from_mm": [
-        93.8094,
-        124.1181
-      ],
-      "to_mm": [
-        93.8394,
-        124.0981
-      ]
-    },
-    {
-      "net": "GND",
-      "from_mm": [
-        93.737,
-        124.0457
-      ],
-      "to_mm": [
-        93.767,
-        124.0257
-      ]
-    }
-  ],
+  "ses_sha256": "397bcc83a3dce18c42451a0e785b1fd29800ee456384b95a975d82c74f8fa4a5",
+  "reason": "Complete session captured from final output-1206 copper; previous routing corrections are already included.",
+  "vertices": [],
   "crossings": [
     {
-      "reason": "Free U34.5 common clock-buffer input escape, preserving the existing lower clock via.",
+      "reason": "Preserve the reviewed clock crossing and U34.5 common-input escape; end the fixed escape at the new routed branch, removing an unused 0.7883 mm stub.",
       "change_layer": [
         {
           "net": "CH3_CLK2",
@@ -62,7 +40,7 @@
             116.98
           ],
           "to_mm": [
-            100.6209,
+            99.8326,
             116.98
           ],
           "layer": "B.Cu",

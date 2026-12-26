@@ -33,7 +33,7 @@ Native PCB/SCH files and reports are authoritative for the delivered A0. Router 
 
 ## Manufacturing exports after the 2026-12-22 correction
 
-After the final native DRC/refill/save, run KiCad Python `scripts/check_manufacturing.py <slug>` and `scripts/check_mechanical_envelope.py <slug>`, in addition to the layout/power checks above. The manufacturing guard requires 9.60 mm Alpha bracket centres, no paste at DNP sites, bottom-only fitted SMT and the locked 0.5 W output-resistor specification. The shared fabrication exporter now requires this exact-board evidence, including for Bongo Fury.
+After the final native DRC/refill/save, run KiCad Python `scripts/check_manufacturing.py <slug>` and `scripts/check_mechanical_envelope.py <slug>`, in addition to the layout/power checks above. The manufacturing guard requires 9.60 mm Alpha bracket centres, no paste at DNP sites, bottom-only fitted SMT and the locked 1206 0.25 W output-resistor specification (77 × 1 kΩ, C4410). The shared fabrication exporter now requires this exact-board evidence, including for Bongo Fury.
 
 Run the fabrication exporter, then venv `scripts/check_assembly_plots.py <slug>` to compare actual paste Gerbers and every PTH/NPTH drill feature with the native board. KiCad Python `scripts/export_pcba.py <slug>` writes the bottom-only JLC BOM/CPL, placement audit, manual parts and hardware lists. Run KiCad Python `scripts/check_pcba.py <slug>` to independently check reference coverage, native centres, side, package rotations and locked MPNs. Catalogue stock is a dated observation, not an order or reservation. No hardware-qualification or vendor-approval flags are set by these tools.
 
@@ -42,6 +42,24 @@ Refresh power evidence with KiCad Python `scripts/refresh_power_reports.py geome
 After changing manufacturing/export guards, run KiCad Python `scripts/test_manufacturing.py` and `scripts/test_via_rules.py`. The former exercises wrong pot holes, DNP paste, accidental front SMT, missing/mirrored/rotated CPL entries and the reviewed Choral clock crossing. Choral's manual crossing is encoded in `layout-route-fixes.json`, bound to the saved SES, and replayed by `rhythm_layout.py finish`; no coordinate correction is silently applied to a different router result. Isolated Bongo and Choral generator/SES replays passed native DRC/parity and reproduced delivered track/via and footprint/pad geometry; see `validation/manufacturing-2026-12-22/generator-replay.json`.
 
 Valmorification's slope-core sheet is drawn with connected wires by `scripts/valmor_schematic.py`. A redraw must preserve every exported pin net, not merely pass ERC. Other sheets still use the named-node capture format. The current-steering regression uses generic BJT models and fixed servo voltages; it is not a full oscillator simulation.
+
+## Replaying the 1206 output-resistor revision
+
+The [2026-12-23 output-resistor revision](OUTPUT-RESISTORS-1206.md) supersedes
+the earlier 0805 output footprints. The nine affected boards have complete
+saved routing sessions, including their final clearance corrections. Their
+`layout-constraints.json` files retain reviewed pad-zone overrides as well as
+placement and fixed local copper. Bypass ground pads must retain a direct plane
+connection; the constraints loader rejects overrides that weaken it.
+
+The dated `validation/output-1206-2026-12-23/capture_session.py <slug>` utility
+(KiCad Python) captures final native copper and verifies exact track/via replay
+plus an independent native DRC. It is for a reviewed final board, before order
+packaging; it does not replace the full checks below. Its receipts cover all
+nine converted boards. `audit_revision.py` in the same directory checks the
+77 intended footprint changes, unchanged pin nets/values/rules and unchanged
+panels against the recorded git baseline. Earlier generator replay receipts
+describe their earlier revision, not this one.
 
 ## Beat Freqs, Bindubba and Divide & Conquer
 

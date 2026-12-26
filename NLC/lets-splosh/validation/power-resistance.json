@@ -1,10 +1,11 @@
 {
-  "board_sha256": "40e428015e00ec998d89d5e41b0bd1012240f6cbb3e2bda0a927ab0d98016f0a",
+  "board_sha256": "487ef46e6f33b0b02d7de63fb13b749f28dbdb4f6155278b580a5705931f4ba6",
   "method": "Estimate nominal trace-only resistance, not a loaded power-integrity model.\n\nReads power_layout.py geometry exports. Uses 35 um copper, 1.724e-5 ohm-mm\nresistivity, zero pad/via resistance and shortest resistive copper paths.\nPad contacts use bounding boxes; copper junctions are approximated as ideal.\nDoes not include shared load currents, temperature, diode or regulator drop,\nconnector/contact impedance, return-plane impedance or high-frequency effects.",
   "rails": {
     "+12V": {
       "source": "D901.1",
       "trace_length_mm_by_width": {
+        "0.25": 0.106,
         "0.3": 9.202,
         "0.5": 111.227
       },

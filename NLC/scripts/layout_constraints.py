@@ -35,5 +35,16 @@ def apply_constraints(board, slug):
     for cap in spec['bypass_connections']:
         for pad in fps[cap['capacitor']].Pads():
             if pad.GetNetname()=='GND':pad.SetLocalZoneConnection(p.ZONE_CONNECTION_FULL)
+    # Keep reviewed, redundant-thermal corrections through fresh placement.
+    # Required bypass returns must keep their direct plane connection.
+    protected={cap['capacitor'] for cap in spec['bypass_connections']}
+    for ref,overrides in spec.get('pad_zone_connections',{}).items():
+        assert set(overrides)<=set(pad.GetNumber() for pad in fps[ref].Pads()), (ref,'Unknown pad override')
+        for pad in fps[ref].Pads():
+            if pad.GetNumber() not in overrides:continue
+            mode=overrides[pad.GetNumber()]
+            assert mode in (p.ZONE_CONNECTION_FULL,p.ZONE_CONNECTION_THERMAL,p.ZONE_CONNECTION_NONE)
+            assert not (ref in protected and pad.GetNetname()=='GND') or mode==p.ZONE_CONNECTION_FULL, 'Keep bypass ground directly connected to its plane'
+            pad.SetLocalZoneConnection(mode)
     board.BuildConnectivity()
     return True

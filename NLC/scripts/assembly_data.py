@@ -1,6 +1,7 @@
 """One assembly view for the shared projects and the original Bongo capture."""
 from pathlib import Path
 import json
+from output_resistors import apply as output_ratings
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -23,9 +24,7 @@ def load(slug):
             else:x=25.1;y=(41.,75.,109.)[voice-1];label='';hole=5.2
             controls.append(dict(ref=ref,kind={'POT':'pot','JACK':'jack','LED5':'led'}[kind],x=x,y=y,label=label,hole=hole,output=kind=='JACK' and which==3))
     output_nets={parts[c['ref']]['pins']['T'] for c in controls if c['kind']=='jack' and c['output']}
-    for p in parts.values():
-        if p['kind']=='R' and p['value']=='1k' and set(p['pins'].values()) & output_nets:
-            p.update(power_rating_w=.5,manufacturer_part_number='CRCW08051K00FKEAHP')
+    output_ratings(parts,output_nets)
     return dict(slug=slug,name='BONGO FURY',hp=8,width=40.3,height=128.5,board=[.7,10.,38.9,108.5],
                 credit='Andrew Fitch / Nonlinearcircuits',parts=parts,controls=controls,
                 notes=['Three Twin-T voices; voice 3 clipping diodes are DNP, with no paste apertures.',

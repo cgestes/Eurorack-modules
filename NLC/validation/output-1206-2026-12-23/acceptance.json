@@ -1,0 +1,160 @@
+{
+  "created_at_utc": "2026-12-23T11:53:14.924065+00:00",
+  "output_footprint_changes": 77,
+  "converted_modules": 9,
+  "collection_modules": 10,
+  "hardware_verified": false,
+  "checks": {
+    "collection_and_archives": true,
+    "native_values_and_pin_nets_unchanged": true,
+    "all_panels_unchanged": true,
+    "routing_replay_native_drc": 9,
+    "via_rule_tests": 17,
+    "manufacturing_tests": 10,
+    "output_paths_checked": 97,
+    "divider_initial_states": 20
+  },
+  "preview_review": {
+    "native_local_route_pngs_and_rear_assembly_pdfs": "Inspected for Divide & Conquer and Choral Generator.",
+    "html_local_links": 8,
+    "browser_ui": "Unavailable: browser access host unavailable; native browser returned cgWindowNotFound. No browser validation claimed."
+  },
+  "modules": {
+    "hypster": {
+      "native_board_sha256": "2525da094f5023e7054b1b17b8e0122a7b3ee2cb2a6d035cca3d8f248dab909e",
+      "order_package_sha256": "24fb6852339aee8c4851ed3415bdeff8e4b21fc702ad12b96368f791834f63cb",
+      "reports": {
+        "erc.json": "745adbed36ac8fc8660cafaae41d04d5d7a0e828cfa85c293a79b9b48fe04515",
+        "pcb-drc.json": "795a7d8f0c8b6b702cf443171f6eeec1fb50b24a6d00ab34ad35929c933f2005",
+        "layout-checks.json": "6922e2fcc503cbe9161c96eadc567a4375efd64d1691636ff278b4a040354118",
+        "manufacturing-checks.json": "947c6b34b7ceb9eeb870847d0ef3d1086a7f7d5c6293f6e25a93982ac70c4cae",
+        "pcba-file-checks.json": "f8cc476ef81db8d19a8caf2a8aaae746716902902c8af7b2ec5e2db2c1d19d06",
+        "power-resistance.json": "193d24e5adbc2f94e3619cf425011a9073b91d468963d6bc2d5359e5edea45d9",
+        "fabrication-files.json": "cac5eaa607a1e396e89ab5e1ddb1bcee7963d4baeba0a91cb81a0883d62372d3"
+      }
+    },
+    "triple-sloth": {
+      "native_board_sha256": "ee09888d016c6d2894c6ad657dfe1b2cc609292bdcb2c04ba8f3ae2b8721f3e2",
+      "order_package_sha256": "1f9db314b27292e7bc77d80e9228d03927bf9fb4a39cfef9227bec24a9538ba9",
+      "reports": {
+        "erc.json": "bdcab10b5314d7f898808127fb3a508013c63dc000bcf039e0e969c9fe346824",
+        "pcb-drc.json": "851687972d937d8c901002df3b065ca2ad0b37154373435d1e47b95e70b5f6ee",
+        "layout-checks.json": "f5d7f767ec4463592f76cd97d8fc9304676257e443021bc7d6a12ebeefde2754",
+        "manufacturing-checks.json": "351c4cbfdc4122d958dec4739f4c88c9ebdc1920b28f6ae02b7c54f8d5e9f0e3",
+        "pcba-file-checks.json": "f68ba29858a887ddd02b91d4af8f9ea942ffe035a948d79fb964a02377d174f7",
+        "power-resistance.json": "0136c2517bc75c2f56153ee75fadab44eef975de51c6934579bd35d4b2a266ae",
+        "fabrication-files.json": "319f2d0149da69bd8f4a39af767c5b5ef85aa9e2a969cbe9b54874c31a4781ea"
+      }
+    },
+    "bongo-fury": {
+      "native_board_sha256": "cf2e0c5d57754b26b11c5502768ae769101190e2f2e8d4883e48d6dc9f69a5b0",
+      "order_package_sha256": "b3633fe77cde04c659da279016c094a328f40d431f63ff4ce7a0bdfb81286c16",
+      "reports": {
+        "erc.json": "6b59f095427a6adbaaafb739f612ef747e445a25d3daceaaf6c2b5938191ea38",
+        "pcb-drc.json": "8025da97eee45193e8f38e108356639904534b3d474042c90b9fe7638447b3bd",
+        "layout-checks.json": "7f79ec9df151b5364957bd0457a6f711ec375d0fbb3c54f1cfb6619b5ed9a289",
+        "manufacturing-checks.json": "786ebb177d04d0c37105966dca2e1a2a260314198f22b64e605699e0d32c87cf",
+        "pcba-file-checks.json": "ee5e063e39885f8f42f685dda5e1a8e7d6fd7e7ea448d0645f0edb32dbd8c678",
+        "power-resistance.json": "560f5d05e217bbbeab9d71592c317ceb74f22d31ee1f1d285037d1dcce277eba",
+        "fabrication-files.json": "e3aef6f0747f83cc6dddf9eb6ea945e880c56672d9880ac4a0477c912b96f1f0"
+      }
+    },
+    "lets-splosh": {
+      "native_board_sha256": "487ef46e6f33b0b02d7de63fb13b749f28dbdb4f6155278b580a5705931f4ba6",
+      "order_package_sha256": "e4f1a59789a01a99473b74912deb935420de0f2bbd1d7a6f2521fb3350050624",
+      "reports": {
+        "erc.json": "0ed235bc46f8958cd308aa5399f80017c44a8d236ebc81f2957053dc35810ca7",
+        "pcb-drc.json": "11602fc66dffbe74e2c3ee7adb285968d9704d90828ef1f17f07b998b5b1cc33",
+        "layout-checks.json": "9eeb144bbc2e3e521d3fae942944c9cfd0d40a3867035212f1c627bd8f193959",
+        "manufacturing-checks.json": "518b86f896cf4a7845a7dec626cf3d58ceda14c85f6f67da0da44725cd8de1a9",
+        "pcba-file-checks.json": "be8a3b4a6f28f9b4055f637c9e948a2b50559b84b499e2968329a5d91dec3651",
+        "power-resistance.json": "af2886d52a44725bbae06143978e83a971e6a3b821e9befb4de1963be0e2103d",
+        "fabrication-files.json": "2f14c02b227b28d8281751b00717156d12b56c31c11064a78ef0fd981c0957d0"
+      }
+    },
+    "choral-generator": {
+      "native_board_sha256": "eea60a71f534f8f057ba041fe6c64cb865bb9f6f953618caf31e03fa7df588ed",
+      "order_package_sha256": "81ddcb6d69126e06ec2b39f69a50cb3466d30bd248f8ac54bf1bd419c6672c19",
+      "reports": {
+        "erc.json": "f3ba0606d8615d686cce0e5b14770f55f7cfceefce6ef4454462ca2483dd82cf",
+        "pcb-drc.json": "92720e6446f32d3344318f285f3bf03fa29e9db975f640bf4bf450ce527cc8c2",
+        "layout-checks.json": "c5589ac8ca3bc38bbca1b3094a6b5ab6f5cdda2f3deb49639f97bdafe95ae520",
+        "manufacturing-checks.json": "637cb2872f1c529b748a9df0f24e3e58e85c4fe96da9663a3a9ff0cf28825878",
+        "pcba-file-checks.json": "7f232f78d8a7a5a0dd36a7dbfd87a21252afacfd677c251ceed448f7f8105149",
+        "power-resistance.json": "54c0be0e11594911611ad4bedf184a7161e0e07784bab091be448936e684a723",
+        "fabrication-files.json": "f41451a5f7db25ef1341893723a3cb789f1e9d214dac8cbf36af259a2a1c1b83"
+      }
+    },
+    "razors": {
+      "native_board_sha256": "dac6f13449bdadc048632f8671c99c9255a8c3e67d7f1c8b5a3e4e1b08d9c5df",
+      "order_package_sha256": "15107ef865194ea0e592a60e9a36afa26dee71b50055a4020e2d11045a69a465",
+      "reports": {
+        "erc.json": "2d312e595af35bd44ffcaa9a70046392257a0ae42f6491242af50a2c3b2d7067",
+        "pcb-drc.json": "70915dfac701879e7c62afb8e7cf7ccb7b388d9c40d49431073c1d1d44c500b4",
+        "layout-checks.json": "fad950accce6828c47866f6652ccab9e96819bce8c93c620d6f62d749a68201c",
+        "manufacturing-checks.json": "839a47d7c9d4b4e157b776fe3f11090770bc63fb178b6f19211d6992c99efbb8",
+        "pcba-file-checks.json": "7605c9801e56b2b3a946aef9fef25615db998b44a186092ec375c3b49c81126f",
+        "power-resistance.json": "f34eea1c380cc254df67557b3aefaf07409ac55c764127393c86c7f7a07dafba",
+        "fabrication-files.json": "19512bbe3f8c69a555b6ba02638f8044d70dd9fb521f01f9d8b25583b30e8b57"
+      }
+    },
+    "valmorification": {
+      "native_board_sha256": "427500d2f4db01a33fc2473bb18eebf1f8061054abf65b82f3cdf414cf359893",
+      "order_package_sha256": "af47ac7a98edcc4cd2af5b4a10c093c79d722930eb45abd272aa1ebc6703ee07",
+      "reports": {
+        "erc.json": "8cddb8fd7bfdcbb116de2f490f763b19ac024433fa656169c2abcb5481bf4b3b",
+        "pcb-drc.json": "4dbd6d8a88a86efcf9991626d3873c422de92116c49ccc252a2d88cad815238d",
+        "layout-checks.json": "666574bd2846d93af19b80166d190fc42c8658bb4957fcfc14333115382e86fd",
+        "manufacturing-checks.json": "cd7f8307f9e4ca35ebc37290d9fd1ecd2fd5af21bfc3d63060b3762595736015",
+        "pcba-file-checks.json": "37b81e586ba1d20123751bf11250f52aea23181219536907b5f9a19f88fbd025",
+        "power-resistance.json": "8ad7af9fea6e023d0fbebdaf6230b794ce2a31f42ed0520edf4a4fb8baab6824",
+        "fabrication-files.json": "9a818d3578424cfba8ed46274f90d2df15170cdc81583ead4cff5c42c86f4b88"
+      }
+    },
+    "beat-freqs": {
+      "native_board_sha256": "1c094fe64e26bd6e08ee4bcd1f9c83c3612b792933a9245e9018281d44bad9e8",
+      "order_package_sha256": "d7fb1eabe4c18a8ca875f5320e5ed995eadcb92008848c4355100d9b76e95472",
+      "reports": {
+        "erc.json": "20783f2508ca2e3b59f316fc9abaf793c7cc4ca3a4a2bd6b2336bac7b9cbe31b",
+        "pcb-drc.json": "806c1ab3ee98a8d5f6b201f143daaab0eb7c035fb6295cd61089667a0e3bb831",
+        "layout-checks.json": "cd3341763382212b92cfd55fcd1e4f101fe66dd67a3570378129d10fac275709",
+        "manufacturing-checks.json": "c52db92f75b0c4f35e19926b24148a4132388407a0bae92342c07f0564351028",
+        "pcba-file-checks.json": "e9802b82dd2804a42d8e6d0fcb108edfee1824b909cdf1530f4ac4794f082985",
+        "power-resistance.json": "2909e83545eda0ef24ae04704d0e6afedfd53d1d4060c7028f64a68b35d724f4",
+        "fabrication-files.json": "14725265b6848919d940034399a9bd1af65b32c2fd6a34932938b5f1d5dc56d9"
+      }
+    },
+    "bindubba": {
+      "native_board_sha256": "9bccb2ab8fa4e9593cb02b56be1da05b07799bd2b5599128accf93114c421de8",
+      "order_package_sha256": "8b3f8577cd397552ab4e30dbad00c9a75f12688a68e0e297e3f69e2bbcfd2dc1",
+      "reports": {
+        "erc.json": "976f8d979945536518549b3978c8a8fe515d1e8dd4d356a61cfba291eaaa1b17",
+        "pcb-drc.json": "ffed4d18ee3de83bde5f7cb51b582039e5f9ae9bf5b677ac65b89ab4f2d8ce8d",
+        "layout-checks.json": "68a107e30e58477e35d92509672ba4231d35bdb69fbdd41aa69554113c20e605",
+        "manufacturing-checks.json": "1f17676ef63f7936008ac0056e3c92ab95315396d61b9c2ac1dd49906de3c3b2",
+        "pcba-file-checks.json": "5f512e35a6b25ae81d23f4bdb6a3e38d5e88c61acf7fb2ee4ea53341714ca1d6",
+        "power-resistance.json": "995c72fde0e815eb65ee0d6bfd3f633e373ab6948647156b48eb949cd4a11f59",
+        "fabrication-files.json": "5755188f698123b6cdf02455aae807899c19e4dc9660027e8a3d1629086a4403"
+      }
+    },
+    "divide-and-conquer": {
+      "native_board_sha256": "d7c9765930754a59b077f7a9333cf091fa32e32cad0ef746709747f48dcc0cd5",
+      "order_package_sha256": "3e6c819b77b472e97a9060c38d6746ea149c2c401c72cd585bceb1542219d493",
+      "reports": {
+        "erc.json": "820be2abad791e22355c904ce7832da73e1315614beda9cdfe361df3c257a33f",
+        "pcb-drc.json": "391a99584e62798c6c9a58bb7147f1211be02ffb32ab2c1cf4c5df813f1776da",
+        "layout-checks.json": "eb45d97f9271b04b68837f5d60deed7d32b744df99b986fc5cae4764fc3cca24",
+        "manufacturing-checks.json": "2d470a4947ad2350342020baa2f59cfb77c024cab9be303239ca1ced25710dad",
+        "pcba-file-checks.json": "2c9344760ca0d12117769d941ba31fe80f760c5d587c064cdb75ac34a9959314",
+        "power-resistance.json": "561dd0a1f7a59f7567d825e71b1234c16f9ba2a45968178049b181548a3cf851",
+        "fabrication-files.json": "e37d58cd61f39e40154dfee9b4a494f5ba95c9659622eff4ce3588ea957c2fea"
+      }
+    }
+  },
+  "global_reports": {
+    "validation/rhythm-output-ratings.json": "cba970aa313ea1f09fe29986d04bbb7d4850b9761658c0b08fc3b671b75d6b69",
+    "validation/collection-checks.json": "5283d2efcac1c38ecd090defc0e8986cc065b4f980926ce785c9a740f46e389d",
+    "validation/output-1206-2026-12-23/scope-audit.json": "8e07c7d2c34c1615e549c526b65d1eae0479fbc64d174fdee9f116d81337ab10"
+  },
+  "datasheet_sha256": "d20b4e5f35745009db079d282eee44b798b9bd27c26033ae50d6a7cd4fc6b9cb"
+}

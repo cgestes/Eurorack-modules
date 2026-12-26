@@ -73,6 +73,16 @@ Use the [4ms KiCad library](https://github.com/4ms/4ms-kicad-lib) as an independ
 - For a single column choose the middle grid position, taking the left one on even widths. The module generator uses x = 2.42 mm for 1–2 HP, 7.50 mm for 3–4 HP, 12.58 mm for 5–6 HP and 17.66 mm for 7 HP. It uses round holes on 1–2 HP to leave material at the edge.
 - Check screw diameter, washer clearance and manufacturing tolerances, then dry-fit the panel on threaded rails. Sliding nuts alone do not verify compatibility with the fixed grid.
 
+## Output series resistors
+
+Default to **1206, 1%, 0.25 W, JLCPCB Basic** for 1 kΩ jack output series resistors. This is the owner's 2026-12-23 decision and an exception to the 0402 ordinary-passive default. Reserve the larger footprint before routing. The current choice is [UNI-ROYAL 1206W4F1001T5E, C4410](https://jlcpcb.com/partdetail/C4410); recheck its library class and stock when ordering.
+
+Calculate sustained ground-short dissipation using the highest intended rail and lowest resistance. For a ±12 V system with a ±5% rail envelope and a 1% 1 kΩ resistor, `12.6² / 990 = 0.1604 W`; the nominal 12 V calculation is only 0.144 W. Ordinary 0805 0.125 W parts do not cover this fault. The selected 1206 part is rated 0.25 W through 70°C ambient, then derates linearly to zero at 155°C ([manufacturer datasheet, section 8](https://datasheet.lcsc.com/datasheet/pdf/f42da6c80a0747bae77c2f98f4e46d1d.pdf?productCode=C4410)). At 85°C its permitted power is 0.2059 W. That temperature is a calculation envelope, not a measured enclosure temperature; check the actual board, driver and resistor temperatures on the prototype.
+
+This default covers these 1 kΩ outputs shorted to ground. Recalculate for other resistor values, supply voltages, continuous loads or output-to-output/opposite-rail faults; choose a higher rating or a different protection circuit when needed. Package size alone does not establish a power rating. Keep distinct values, footprints and ratings separate in the BOM and shopping list.
+
+Changing 0805 to 1206 requires native schematic and PCB footprint updates, local clearance/route review, renewed ERC/DRC/parity and assembly checks, and regenerated BOM/CPL/Gerbers. Do not select a 1206 part for existing 0805 pads.
+
 ## Footprints and assembly
 
 - Keep ordinary via holes out of SMD solder pads. Tenting does not fill a hole, and the pad's solder-mask opening can expose a nominally tented via. Require at least **0.15 mm drilled-hole-edge to SMD-pad-edge clearance**, including same-net and locked vias; target 0.20 mm for planned local returns. With a 0.60/0.30 mm via, the 0.15 mm minimum also prevents its copper annulus overlapping the pad. Filled/capped via-in-pad requires an explicitly specified fabrication process.
