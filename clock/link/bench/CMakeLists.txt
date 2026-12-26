@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.13)
+set(PICO_BOARD pico2)
+include($ENV{PICO_SDK_PATH}/external/pico_sdk_import.cmake)
+project(link_bench C CXX ASM)
+set(CMAKE_CXX_STANDARD 17)
+pico_sdk_init()
+add_executable(link_bench main.cpp)
+pico_generate_pio_header(link_bench ${CMAKE_CURRENT_LIST_DIR}/link.pio)
+target_compile_options(link_bench PRIVATE -Wall -Wextra)
+target_link_libraries(link_bench pico_stdlib hardware_pio hardware_dma hardware_clocks)
+pico_enable_stdio_usb(link_bench 1)
+pico_enable_stdio_uart(link_bench 0)    # GP0 and GP1 carry LINK data
+# Plain compiled doubles: the emulator gets the RP2350 double coprocessor wrong, and speed does not matter here.
+pico_set_double_implementation(link_bench compiler)
+pico_set_binary_type(link_bench copy_to_ram)
+pico_add_extra_outputs(link_bench)

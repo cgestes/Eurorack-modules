@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LINK simulation</title><style>
+html{color-scheme:light dark}*{box-sizing:border-box}body{margin:0;background:var(--background,Canvas);color:var(--foreground,CanvasText);font:15px/1.5 var(--font-sans,Helvetica,Arial,sans-serif)}
+h2{font-size:17px;margin:26px 0 4px}h2:first-child{margin-top:0}p{margin:0 0 10px}.m{color:var(--muted-foreground,#777);font-size:13px}
+.r{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}button,select{font:inherit;font-size:14px;color:inherit;background:var(--background,Canvas);border:1px solid var(--border,#8886);border-radius:var(--radius,7px);padding:6px 11px;max-width:100%}
+button[aria-pressed=true]{background:var(--primary,#222);color:var(--primary-foreground,#fff)}canvas{display:block;width:100%}
+.s{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--border,#8884);font-weight:400}th{color:var(--muted-foreground,#777)}td:not(:first-child),th:not(:first-child){text-align:center}.y{color:var(--chart-2,#0a8f6a);font-weight:600}.n{color:var(--destructive,#d33);font-weight:600}
+</style></head><body>
+<h2>The tempo jump</h2><p>One Rastouille LFO cycle per beat. Grey is where it should be, the colour is what Rastouille does.</p>
+<div class="r" id="dir"><button data-v="70-140" aria-pressed="true">70 → 140</button><button data-v="140-70" aria-pressed="false">140 → 70</button></div>
+<canvas id="jump" height="330" role="img" aria-label="Rastouille LFO against the true beat for three clock methods"></canvas>
+<p class="m">LINK is shown at its worst: the change is launched too late to announce, and sent at 125 kbit/s.</p>
+<h2>The signal reaching Rastouille</h2>
+<div class="r"><select id="chain" aria-label="What is between the modules"></select><span id="rate" class="r" style="margin:0"><button data-v="125000" aria-pressed="true">125 kbit/s</button><button data-v="500000" aria-pressed="false">500 kbit/s</button></span></div>
+<p id="verdict"></p><canvas id="scope" height="330" role="img" aria-label="Voltage at the Rastouille input, whole pulse and close-up"></canvas>
+<h2>Does the data survive?</h2><div class="s"><table id="ok"></table></div>
+<p class="m">Stress: 8 messages through cables with 3 times the capacitance, ±0.4 V of offset each time. "Borderline" passes with normal cables and fails under stress.</p>
+<h2>Do other modules still see one trigger per pulse?</h2><div class="s"><table id="tr"></table></div>
+<script>const D=/*DATA*/;</script><script>{
+const $=s=>document.querySelector(s),css=(n,f)=>getComputedStyle(document.documentElement).getPropertyValue(n).trim()||f;let dir='70-140',rate='125000',chain='tl072';
+const S=D.summary,W={};for(const k in D.waves)W[k]=Uint8Array.from(atob(D.waves[k]),c=>c.charCodeAt(0));
+$('#chain').innerHTML=Object.entries(S.cases).map(([k,v])=>`<option value="${k}" ${k===chain?'selected':''}>${v}</option>`).join('');
+function pen(id){const c=$(id),w=c.clientWidth,h=330,d=devicePixelRatio||1;c.width=w*d;c.height=h*d;c.style.height=h+'px';const g=c.getContext('2d');g.scale(d,d);g.font='13px '+getComputedStyle(document.body).fontFamily;return[g,w,h]}
+const ink=()=>getComputedStyle(document.body).color,dim=()=>css('--muted-foreground','#888');
+function jump(){const[g,w]=pen('#jump'),[a,b]=dir.split('-').map(Number),P0=6e4/a,P1=6e4/b,t0=-P0*.6,t1=1250,X=t=>(t-t0)/(t1-t0)*w,tri=p=>{p=((p%1)+1)%1;return p<.25?p*4:1-(p-.25)/.75};
+ [['beat','One pulse per beat, as now','--chart-1','#d9622b'],['plain24','Plain 24-pulse clock','--chart-4','#b8860b'],['late_125000','LINK','--chart-2','#0a8f6a']].forEach(([m,n,c,f],i)=>{const y=i*110+26,H=66,Y=v=>y+H*(1-v);
+  g.fillStyle=ink();g.fillText(n,0,y-10);const e=S.jump_worst_ms[dir+'/'+m];g.textAlign='right';g.fillText('worst error '+(e<10?e.toFixed(1):Math.round(e))+' ms',w,y-10);g.textAlign='left';
+  g.strokeStyle=dim();g.globalAlpha=.6;g.lineWidth=5;g.beginPath();for(let x=0;x<=w;x++){const t=t0+x/w*(t1-t0),p=t<0?t/P0:t/P1;x?g.lineTo(x,Y(tri(p))):g.moveTo(x,Y(tri(p)))}g.stroke();g.globalAlpha=1;
+  g.strokeStyle=css(c,f);g.lineWidth=1.8;g.beginPath();D.jumps[dir+'/'+m].forEach(([t,,p],k)=>{if(t<t0||t>t1)return;g.lineTo(X(t),Y(tri(p)))});g.stroke();
+  g.strokeStyle=dim();g.lineWidth=1;g.setLineDash([3,3]);g.beginPath();g.moveTo(X(0),y);g.lineTo(X(0),y+H);g.stroke();g.setLineDash([])})
+ g.fillStyle=dim();g.fillText('tempo jumps here',Math.min(X(0)+5,w-110),326)}
+function scope(){const[g,w]=pen('#scope'),v=W[chain+'/'+rate],R=S.results.find(r=>r.case===chain&&r.shape==='above'&&r.rate==rate&&r.data);
+ [[0,3000,'Whole pulse, 3 ms',14],[270,270+(rate==='125000'?240:60),'Close-up, '+(rate==='125000'?240:60)+' µs',184]].forEach(([a,b,n,y])=>{const L=34,H=125,X=t=>L+(t-a)/(b-a)*(w-L),Y=u=>y+8+H*(1-(u+.4)/9);
+  g.fillStyle=dim();g.fillText(n,L,y);for(const u of[0,5,8])g.fillText(u+' V',0,Y(u)+4);
+  for(const[u,c]of[[2,dim()],[6.5,css('--chart-1','#d9622b')]]){g.strokeStyle=c;g.setLineDash([4,4]);g.beginPath();g.moveTo(L,Y(u));g.lineTo(w,Y(u));g.stroke();g.setLineDash([])}
+  g.strokeStyle=ink();g.lineWidth=1.2;g.beginPath();for(let i=Math.floor(a*2);i<=b*2&&i<v.length;i++)g.lineTo(X(i/2),Y(v[i]/25-1));g.stroke();
+  if(a===0){g.fillStyle=ink();g.textAlign='right';g.fillText('data detector 6.5 V',w,Y(6.5)-5);g.textAlign='left';g.fillText('clock detector 2 V',X(400),Y(2)-5)}});
+ $('#verdict').innerHTML=R.ok?`<b class="y">Data received.</b> ${R.bytes} bytes in this pulse.`:'<b class="n">Data lost.</b> The clock edge still arrives, so Rastouille follows the plain clock.'}
+const rates=S.rates;$('#ok').innerHTML='<tr><th>Between the modules</th>'+rates.map(r=>`<th>${r/1000} kbit/s</th>`).join('')+'</tr>'+Object.entries(S.cases).map(([c,n])=>`<tr><td>${n}</td>`+rates.map((r,i)=>{const o=S.results.find(x=>x.case===c&&x.shape==='above'&&x.rate===r&&x.data).ok,s=S.stress_of_8[c]?.[i]===8;return`<td>${o&&s?'<span class="y">Yes</span>':o?'Borderline':'<span class="n">No</span>'}</td>`}).join('')+'</tr>').join('');
+const q=(sh,d)=>S.results.find(x=>x.case==='direct'&&x.shape===sh&&x.rate===(d?125000:250000)&&x.data===d).triggers,A=q('above',false),B=q('above',true);
+$('#tr').innerHTML='<tr><th>Input</th><th>Plain clock</th><th>With data</th></tr>'+Object.keys(A).map(k=>`<tr><td>${k}</td><td>${A[k]}</td><td>${B[k]===1?'<span class="y">1</span>':`<span class="n">${B[k]}</span>`}</td></tr>`).join('');
+const all=()=>{jump();scope()};$('#chain').onchange=e=>{chain=e.target.value;scope()};
+for(const[id,set]of[['#dir',v=>{dir=v;jump()}],['#rate',v=>{rate=v;scope()}]])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of $(id).querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);set(b.dataset.v)};
+new ResizeObserver(all).observe(document.body);new MutationObserver(all).observe(document.documentElement,{attributes:true});all();
+}</script></body></html>

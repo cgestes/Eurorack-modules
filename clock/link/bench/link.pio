@@ -1,0 +1,74 @@
+; Timing for the LINK bench. All four programs run at the full system clock unless noted.
+
+.program link_clock          ; one pulse from two counts, so no processor jitter reaches the edge
+.wrap_target
+    pull block               ; high time
+    mov x, osr
+    pull block               ; low time
+    set pins, 3              ; CLK and REF rise on the same cycle
+high:
+    jmp x-- high
+    set pins, 0
+    irq nowait 0             ; ready for the next pulse
+    mov x, osr
+low:
+    jmp x-- low
+.wrap                        ; high = first+2 cycles, period = first+second+9
+
+.program link_burst          ; 8 cycles per bit. Send: guard count, bytes-1, then inverted bytes
+.wrap_target
+    pull block
+    mov x, osr
+    pull block
+    mov y, osr
+    wait 0 pin 0             ; input base is CLK
+    wait 1 pin 0
+guard:
+    jmp x-- guard
+byte:
+    pull block
+    set pins, 1              ; start bit: DATA high, 8 V
+    set x, 7        [6]
+bit:
+    out pins, 1     [6]
+    jmp x-- bit
+    set pins, 0     [5]      ; stop bit: 5 V. The pull completes it
+    jmp y-- byte
+.wrap
+
+.program link_rx             ; ordinary 8N1 receiver, 8 cycles per bit. Idle and 1 = high
+.wrap_target
+start:
+    wait 0 pin 0
+    set x, 7        [10]
+bit:
+    in pins, 1
+    jmp x-- bit     [6]
+    jmp pin good
+    wait 1 pin 0
+    jmp start
+good:
+    push noblock
+.wrap
+
+.program link_edges          ; stamps both edges of one pin, one tick every 4 cycles, lowest bit = level after inversion
+.wrap_target
+low:
+    jmp x-- low1
+low1:
+    jmp pin rise
+    jmp low         [1]
+rise:
+    mov isr, x      [1]
+    in y, 1
+    push noblock
+    jmp x-- high    [1]
+high:
+    jmp x-- high1
+high1:
+    jmp pin high    [2]
+    mov isr, x
+    in null, 1
+    push noblock
+    jmp x-- low
+.wrap
