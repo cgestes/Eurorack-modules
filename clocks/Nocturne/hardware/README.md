@@ -1,5 +1,9 @@
 # Nocturne N1.0 · engineering notes
 
+**JLCPCB prototype uploads** · [Electronics](../../JLCPCB_UPLOAD/UPLOAD-Nocturne-N1.zip) · [BOM](../../JLCPCB_UPLOAD/Nocturne-N1-BOM.csv) · [CPL](../../JLCPCB_UPLOAD/Nocturne-N1-CPL.csv) · [Front plate](../../JLCPCB_UPLOAD/UPLOAD-Nocturne-N1-Panel.zip) · [Settings and open checks](../../JLCPCB_UPLOAD/README.md)
+
+Upload the two ZIPs separately. The editable KiCad archives are for source review only.
+
 [KiCad 10 project](Nocturne/Nocturne.kicad_pro) · [Panel](Panel/Panel.kicad_pcb) · [Schematics](../output/pdf/Nocturne-N1.pdf) · [Assembly and routing](../output/pdf/Nocturne-N1-Boards.pdf) · [Centres](Centres.csv) · [Readiness](CHECKLIST.md)
 
 One four-layer I/O board and one two-layer panel. This design reuses the [Tapage M2 engine](../../Tapage/hardware/README.md#expander-contract), including its Pico 2, both shift registers, regulators and gate blanking. No firmware, independent supply or bus addressing lives on Nocturne. Use one expander. The checked CAD is a prototype. Nothing has been built or electrically qualified.
@@ -56,7 +60,7 @@ The [JLCPCB snapshot](jlc.json) of 25 December 2026 covers the 15 SMD order code
 2. Start with current-limited supplies and the master blanked. Check V5 and V3, clock outputs low, grounded and open inputs, and any unpowered injection. Exercise boot, USB-only, rack-only, removal and brownout before enabling the clock chain.
 3. Implement an explicit Nocturne mode on Tapage. Configure GP0–5 as inputs without pulls and GP26–28 as analog inputs. Ignore absent inputs in standalone mode. Use a selectable external RUN gate mode to distinguish stopped operation from a missing cable. Enable CV control per destination so unpatched 0 V never forces 40 BPM by default. Calibrate at 0, 5 and 10 V and add hysteresis at range boundaries.
 4. Implement 24 PPQN edge capture, lock and loss behaviour, the output latch schedule, reset priority and 2 ms pulses. Test phase alignment between A and G, pulses against simultaneous reset, late input events, dropout, PWM noise and the ADC readings while clocking all outputs. Verify current and loaded high levels into actual modules.
-5. Freeze the revision and complete the [release checklist](CHECKLIST.md) before generating any order files.
+5. Freeze the revision and complete the [release checklist](CHECKLIST.md) before placing a prototype order.
 
 ## Reproduce the checks
 

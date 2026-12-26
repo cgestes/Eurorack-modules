@@ -1,5 +1,9 @@
 # Tapage · performance clock and trigger
 
+**JLCPCB prototype uploads** · [Electronics](../JLCPCB_UPLOAD/UPLOAD-Tapage-M2.zip) · [BOM](../JLCPCB_UPLOAD/Tapage-M2-BOM.csv) · [CPL](../JLCPCB_UPLOAD/Tapage-M2-CPL.csv) · [Front plate](../JLCPCB_UPLOAD/UPLOAD-Tapage-M2-Panel.zip) · [Settings and open checks](../JLCPCB_UPLOAD/README.md)
+
+Upload the two ZIPs separately. The editable KiCad archives are for source review only.
+
 [Play the offline prototype](Tapage.html) · [Fitted 10 HP panel](Tapage-10HP.png) · [Rack view](Rack.png) · [Prototype controls](Preview.png) · [Compare widths](Comparison.png) · [Print the 10 HP fit study](output/pdf/Tapage-1-to-1.pdf)
 
 **M2.0** fits six independent clocks, four transport outputs, eight keys and a push encoder into 10 HP. The three largest numbers always show the current pattern, bar and beat. When the bottom strip is free it shows the six clock settings. A dash means muted.
@@ -138,7 +142,7 @@ Read the [mechanical study](hardware/Fit.svg) as a front projection. [Centres.cs
 
 Try a real 12 mm knob and push while turning. Fill every jack, remove a middle cable and read the row behind the plugs. Tall connectors and adjacent modules affect finger access.
 
-[Engine](hardware/Engine/Engine.kicad_pro) and [Face](hardware/Face/Face.kicad_pro) are routed four-layer boards. [Panel](hardware/Panel/Panel.kicad_pcb) is the separate two-layer front plate. The rear EXP-26 header for Nocturne reserves six synchronous output bits, six GPIO and three ADC-capable GPIO. The [hardware notes](hardware/README.md) explain levels, startup, stack, sourcing, outstanding fit checks and verification. The browser runs the clock. The [UF2](output/Tapage-M2-display.uf2) exercises the display only, with outputs disabled. Embedded transport, expander firmware, bench qualification and production files remain open.
+[Engine](hardware/Engine/Engine.kicad_pro) and [Face](hardware/Face/Face.kicad_pro) are routed four-layer boards. [Panel](hardware/Panel/Panel.kicad_pcb) is the separate two-layer front plate. The rear EXP-26 header for Nocturne reserves six synchronous output bits, six GPIO and three ADC-capable GPIO. The [hardware notes](hardware/README.md) explain levels, startup, stack, sourcing, outstanding fit checks and verification. The browser runs the clock. The [UF2](output/Tapage-M2-display.uf2) exercises the display only, with outputs disabled. Embedded transport, expander firmware, bench qualification and vendor approval remain open.
 
 ## Musical references
 

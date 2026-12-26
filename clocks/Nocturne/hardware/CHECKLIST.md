@@ -4,7 +4,7 @@
 
 One PCB carries CV and logic. The separate faceplate has a different finish and layer count. Use a single rear SMD assembly pass. The 1 µF capacitors are 0603, the output resistors are 1206 for fault power, the rest of the chip passives are 0402. U4 uses direct unity feedback. No audio, ±12 V jack power, board stack or independent parallel layout is present. The keyed external ribbon carries regulated supplies. Test the connector fit, fault response and power sequencing on the bench.
 
-The availability check covers all 15 JLC order codes in the snapshot. Confirm the four Extended selections, supplier availability, cable and hand parts before ordering. The review maps carry part references. Full reference silkscreen, vendor panelization, placement preview, release documentation, external review, hardware tests and firmware are still outstanding.
+The availability check covers all 15 JLC order codes in the snapshot. Confirm the four Extended selections, supplier availability, cable and hand parts before ordering. The review maps carry part references. Full reference silkscreen, vendor panelization, placement preview, final release documentation, external review, hardware tests and firmware are still outstanding.
 
 ## 1. Defaults
 
@@ -46,10 +46,12 @@ These are the owner's defaults. If a module departs from one, write the reason i
 
 **Checks**
 
+- [x] The four mounting slots meet the 5.08 mm fixed rail grid in the exported drills. Test the actual panel on threaded rails.
+
 - [x] ERC is clean, and DRC with schematic parity is clean, on the final files.
-- [ ] The fabrication ZIPs were exported from those exact boards.
+- [x] [Prototype fabrication ZIPs](../../JLCPCB_UPLOAD/README.md) were exported and checked against the saved source boards. Power-up, mechanical and vendor approval remain open.
 - [ ] Crosstalk is measured with a field solver, **supply rails included**.
-- [ ] JLCPCB stock is checked again.
+- [x] [JLCPCB stock snapshot](../../fab/stock-2026-12-26.csv) refreshed on 26 December 2026. Recheck at order time.
 - [ ] Every part's rotation is checked in JLCPCB's placement preview. Some of its footprints are turned, such as U712 in Doseur.
 
 **Board**

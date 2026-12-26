@@ -1,0 +1,12 @@
+Board,Qty,Designators,Value,Maker,MPN,Footprint,Assembly,JLCPCB,Library,Can presell,Overseas stock,Initial price (raw),Notes,Source
+Engine,1,U1,R-78E5.0-0.5,RECOM,R-78E5.0-0.5,Converter_DCDC:Converter_DCDC_RECOM_R-78E-0.5_THT,Hand,,,,,,500mA SIP-3,https://recom-power.com/en/products/switching-regulators/switching-regulators-sip/rec-p-R-78E5.0-0.5.html
+Engine,1,J1,WR-BHD 10,Würth Elektronik,61201021621,Tapage:Wurth_61201021621,Hand,,,,,,Box header keyed vertical 2.54 mm,https://www.we-online.com/components/products/datasheet/61201021621.pdf
+Engine,1,J2,WR-BHD 26,Würth Elektronik,61202621621,Tapage:Wurth_61202621621,Hand,,,,,,Box header keyed vertical 2.54 mm,https://www.we-online.com/components/products/datasheet/61202621621.pdf
+Engine,1,A1,Pico 2 / SC1632,Raspberry Pi,SC1632,Module:RaspberryPi_Pico_Common_THT,Hand,,,,,,RP2350 A4 • installed headers • solder into Engine,https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html
+Engine,2,J3 J4,SSW-116-01-G-S,Samtec,SSW-116-01-G-S,Connector_PinSocket_2.54mm:PinSocket_1x16_P2.54mm_Vertical,Hand,,,,,,Vertical 1x16 • pin 1 toward top rail,https://www.samtec.com/products/ssw-116-01-g-s
+Face,1,SW109,PEC12R-3220F-S0024,Bourns,PEC12R-3220F-S0024,Tapage:RotaryEncoder_Bourns_Vertical_PEC12R-3220F-S0024,Wave,,,,,,"24 pulses, 24 detents, 6 mm D, axial leads • use wave process per Bourns",https://www.bourns.com/docs/product-datasheets/pec12r.pdf
+Face,1,LCD1,LCD assembly,EastRising,ER-TFT018-3,,Hand,,,,,,1.8 inch • no touch • ST7735S • 12-pin,https://www.buydisplay.com/128x160-1-8-inch-color-tft-lcd-display-with-st7735-controller-spi
+Face,10,J110 J111 J112 J113 J114 J115 J116 J117 J118 J119,PJ301M12,Thonk,PJ301M-12,Tapage:PJ301M12,Hand,,,,,,"Mono Thonkiconn • sleeve S, tip T, TN open",https://www.thonk.co.uk/shop/thonkiconn/
+Face,8,SW101 SW102 SW103 SW104 SW105 SW106 SW107 SW108,Thonk LP yellow,Thonk,Low-Profile LED Button - YELLOW,Tapage:SW_Tact_Low_Profile_LED_ExtraHoles,Hand,,,,,,Momentary • Ø5.5 actuator • locate all 3 feet,https://www.thonk.co.uk/shop/low-profile-led-buttons/
+Face,1,CAP1,White D shaft,Thonk,KNOB_1900h_White_NO_LINE_D-SHAFT,,Hand,,,,,,"Ø12 base, 16 tall • verify engagement",https://www.thonk.co.uk/shop/white-no-line/
+Face,2,J101 J102,TSW-116-07-G-S,Samtec,TSW-116-07-G-S,Connector_PinHeader_2.54mm:PinHeader_1x16_P2.54mm_Vertical,Hand,,,,,,Vertical 1x16 • pin 1 toward top rail,https://www.samtec.com/products/tsw-116-07-g-s

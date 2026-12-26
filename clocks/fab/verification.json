@@ -1,0 +1,200 @@
+{
+  "Nocturne-N1": {
+    "NPTH": 15,
+    "PTH": 419,
+    "contour_segments": 4,
+    "geometry_compared": 1620,
+    "inner_plane_difference_mm2": {
+      "g1": 0.0,
+      "g2": 0.0
+    },
+    "jlc_codes": 15,
+    "manual_items": 22,
+    "placements": 89,
+    "size_mm": [
+      39.3,
+      110
+    ],
+    "sources": {
+      "Nocturne/Control.kicad_sch": "e7ebb1c5ad90f29074a25b10e601a3b2215296f80041d083b00014f00de760d6",
+      "Nocturne/Inputs.kicad_sch": "8afec4fa076e4c141ca2027783818c65d498aeebf87b20945189fa0fcaccaa90",
+      "Nocturne/Nocturne.kicad_dru": "5ddf54025d6073b4d6faa69d93472e754b38339c36fe82041e0d879b8d9623bf",
+      "Nocturne/Nocturne.kicad_pcb": "0bd03409e1520cc3aa473236ee8c26894f73511f5fa1c6a0fc2a2d4e3602048e",
+      "Nocturne/Nocturne.kicad_pro": "2e7f2a28abcc8f1edb3cc66de9c8a937b76efd175d2c5626225437c8fed9f5d1",
+      "Nocturne/Nocturne.kicad_sch": "08c93eb5e0440c7a260579d9abc926d079dd173488f316cd19167033641666a9",
+      "Nocturne/Outputs.kicad_sch": "fea7bf43dc9b0461ce6eec9e950a667810bd60edc6c122a1d3e0d24024a5ebee",
+      "Panel/Panel.kicad_pcb": "3e92fe970f01145c2b3fb410b4418fcc7e6517789905e747d121eb4b9619dab8",
+      "Panel/Panel.kicad_pro": "fa0ab2a893ffcf99bd2b75688ac8cb90af45ce228d75d463e652a039f8d36c94"
+    },
+    "top_paste_apertures": 241,
+    "via_audit": {
+      "comparison_tolerance_mm": 0,
+      "minimum_required_hole_to_pad_mm": 0.15,
+      "offenders": [],
+      "pad_polygon_error_mode": "ERROR_OUTSIDE",
+      "pad_polygon_max_error_mm": 0.001,
+      "smd_pads": 247,
+      "tightest_hole_to_smd_pad_mm": 0.2123,
+      "vias": 336,
+      "vias_in_smd_pads": 0
+    }
+  },
+  "Nocturne-N1-Panel": {
+    "NPTH": 25,
+    "PTH": 0,
+    "contour_segments": 4,
+    "plotted_artwork": {
+      "copper": {
+        "area_mm2": 4109.815598,
+        "minimum_um": 153,
+        "violations": 0
+      },
+      "mask": {
+        "area_mm2": 173.805286,
+        "minimum_um": 102,
+        "violations": 0
+      },
+      "silk": {
+        "area_mm2": 128.930304,
+        "minimum_um": 127,
+        "violations": 0
+      }
+    },
+    "size_mm": [
+      40.3,
+      128.5
+    ],
+    "sources": {
+      "Nocturne/Control.kicad_sch": "e7ebb1c5ad90f29074a25b10e601a3b2215296f80041d083b00014f00de760d6",
+      "Nocturne/Inputs.kicad_sch": "8afec4fa076e4c141ca2027783818c65d498aeebf87b20945189fa0fcaccaa90",
+      "Nocturne/Nocturne.kicad_dru": "5ddf54025d6073b4d6faa69d93472e754b38339c36fe82041e0d879b8d9623bf",
+      "Nocturne/Nocturne.kicad_pcb": "0bd03409e1520cc3aa473236ee8c26894f73511f5fa1c6a0fc2a2d4e3602048e",
+      "Nocturne/Nocturne.kicad_pro": "2e7f2a28abcc8f1edb3cc66de9c8a937b76efd175d2c5626225437c8fed9f5d1",
+      "Nocturne/Nocturne.kicad_sch": "08c93eb5e0440c7a260579d9abc926d079dd173488f316cd19167033641666a9",
+      "Nocturne/Outputs.kicad_sch": "fea7bf43dc9b0461ce6eec9e950a667810bd60edc6c122a1d3e0d24024a5ebee",
+      "Panel/Panel.kicad_pcb": "3e92fe970f01145c2b3fb410b4418fcc7e6517789905e747d121eb4b9619dab8",
+      "Panel/Panel.kicad_pro": "fa0ab2a893ffcf99bd2b75688ac8cb90af45ce228d75d463e652a039f8d36c94"
+    }
+  },
+  "Tapage-M2": {
+    "NPTH": 117,
+    "PTH": 1076,
+    "contour_segments": 64,
+    "geometry_compared": 3763,
+    "inner_plane_difference_mm2": {
+      "g1": 2.764256e-06,
+      "g2": 2.016046e-06
+    },
+    "jlc_codes": 17,
+    "manual_items": 29,
+    "minimum_tab_to_smd_pad_mm": 2.9348,
+    "placements": 145,
+    "size_mm": [
+      115,
+      110
+    ],
+    "sources": {
+      "Engine/Engine.kicad_dru": "5ddf54025d6073b4d6faa69d93472e754b38339c36fe82041e0d879b8d9623bf",
+      "Engine/Engine.kicad_pcb": "de6239451dc10f9fdf250c617072e89e6a9bc3cd285fcd55078e6648337ffc72",
+      "Engine/Engine.kicad_pro": "90243bb8583730b5d0e7f759f014ed1baa32ae2d43a11a183f47baf5c7271ca6",
+      "Engine/Engine.kicad_sch": "5232f0d29a22d2614dc19e3100772ce607cf4b74959823da042fa55729659be2",
+      "Engine/Expansion.kicad_sch": "6401091da447eebbebd12f7ca23ff16791c9e88ef798deab9acaf70af6a0e97f",
+      "Engine/Gates.kicad_sch": "2954a6df33862d6d63ad416d9c92a1e6e06174d5e552841a6d28b580c87676b7",
+      "Face/Face.kicad_dru": "5ddf54025d6073b4d6faa69d93472e754b38339c36fe82041e0d879b8d9623bf",
+      "Face/Face.kicad_pcb": "431f8c8cca8b205b40e1a672087ddad7e6b2c85f19a6807d7a3efeb44553dffb",
+      "Face/Face.kicad_pro": "474b516509ff370983499d8b532d23cbc51f195bb5351035f32dd99f9cd7fc45",
+      "Face/Face.kicad_sch": "00c733770841e36488313c42468e20c9f528668203fedccd70ad3bc09b55606a",
+      "Face/Keys.kicad_sch": "b023f49f478e6a2be5f578c60b82d8c9b93ea59b2029d8fd72a300b3752c5984",
+      "Face/Outputs.kicad_sch": "b455c1309b6fe351b74fc41f215ab98cb9efcd904795844760c7d28f0dc119c7",
+      "Panel/Panel.kicad_pcb": "a9c7063a79f2edae074079dac98c4d49f40690f2aff3419cb6fa152ac8304641",
+      "Panel/Panel.kicad_pro": "fa0ab2a893ffcf99bd2b75688ac8cb90af45ce228d75d463e652a039f8d36c94"
+    },
+    "top_paste_apertures": 387,
+    "via_audit": {
+      "comparison_tolerance_mm": 0,
+      "minimum_required_hole_to_pad_mm": 0.15,
+      "offenders": [],
+      "pad_polygon_error_mode": "ERROR_OUTSIDE",
+      "pad_polygon_max_error_mm": 0.001,
+      "smd_pads": 398,
+      "tightest_hole_to_smd_pad_mm": 0.2124,
+      "vias": 848,
+      "vias_in_smd_pads": 0
+    }
+  },
+  "Tapage-M2-Panel": {
+    "NPTH": 33,
+    "PTH": 0,
+    "contour_segments": 128,
+    "plotted_artwork": {
+      "copper": {
+        "area_mm2": 4124.904005,
+        "minimum_um": 153,
+        "violations": 0
+      },
+      "mask": {
+        "area_mm2": 311.527464,
+        "minimum_um": 102,
+        "violations": 0
+      },
+      "silk": {
+        "area_mm2": 189.136373,
+        "minimum_um": 127,
+        "violations": 0
+      }
+    },
+    "size_mm": [
+      50.5,
+      128.5
+    ],
+    "sources": {
+      "Engine/Engine.kicad_dru": "5ddf54025d6073b4d6faa69d93472e754b38339c36fe82041e0d879b8d9623bf",
+      "Engine/Engine.kicad_pcb": "de6239451dc10f9fdf250c617072e89e6a9bc3cd285fcd55078e6648337ffc72",
+      "Engine/Engine.kicad_pro": "90243bb8583730b5d0e7f759f014ed1baa32ae2d43a11a183f47baf5c7271ca6",
+      "Engine/Engine.kicad_sch": "5232f0d29a22d2614dc19e3100772ce607cf4b74959823da042fa55729659be2",
+      "Engine/Expansion.kicad_sch": "6401091da447eebbebd12f7ca23ff16791c9e88ef798deab9acaf70af6a0e97f",
+      "Engine/Gates.kicad_sch": "2954a6df33862d6d63ad416d9c92a1e6e06174d5e552841a6d28b580c87676b7",
+      "Face/Face.kicad_dru": "5ddf54025d6073b4d6faa69d93472e754b38339c36fe82041e0d879b8d9623bf",
+      "Face/Face.kicad_pcb": "431f8c8cca8b205b40e1a672087ddad7e6b2c85f19a6807d7a3efeb44553dffb",
+      "Face/Face.kicad_pro": "474b516509ff370983499d8b532d23cbc51f195bb5351035f32dd99f9cd7fc45",
+      "Face/Face.kicad_sch": "00c733770841e36488313c42468e20c9f528668203fedccd70ad3bc09b55606a",
+      "Face/Keys.kicad_sch": "b023f49f478e6a2be5f578c60b82d8c9b93ea59b2029d8fd72a300b3752c5984",
+      "Face/Outputs.kicad_sch": "b455c1309b6fe351b74fc41f215ab98cb9efcd904795844760c7d28f0dc119c7",
+      "Panel/Panel.kicad_pcb": "a9c7063a79f2edae074079dac98c4d49f40690f2aff3419cb6fa152ac8304641",
+      "Panel/Panel.kicad_pro": "fa0ab2a893ffcf99bd2b75688ac8cb90af45ce228d75d463e652a039f8d36c94"
+    }
+  },
+  "hashes": {
+    "Nocturne-N1-BOM.csv": "7a3c7b10c30b49bd1a40b73b13ffd32b16693bf1b0d4e8dfeebf055a3d81a7b0",
+    "Nocturne-N1-CPL.csv": "3562f9a353d544de3be97b31ffb75d0a2191586d0bef376fd0d1638bb11538f8",
+    "Nocturne-N1-Manual.csv": "ee303669e903c4e9fd700f345d49e0a6d32fd9505b7c4472650e71e3a7d48da4",
+    "Nocturne-N1-Panel.svg": "82116fdb2d7b2967ae3724d17c89641ab5e51f84212f76dee7fadeb3777fd591",
+    "Nocturne-N1-Review.csv": "a9c4fe55ee12d174890e13ad458825e8b7802b8cf8aa271b71917284e5087f69",
+    "Tapage-M2-BOM.csv": "d9b60f2055011abce2816fe9f580b8e3ec0fef9ac14cf8f9362fff910c161321",
+    "Tapage-M2-CPL.csv": "cd2a0796e83045b73648c2bd969534d8abea284c50c729cd8addc1ed665b5298",
+    "Tapage-M2-Manual.csv": "7412d4c004c4455fb48e7c270ef5f9b99f63b1dde0ece0a7966921cce99264d9",
+    "Tapage-M2-Panel.svg": "65ca5c8bc60f396da6dcc6e44041d3bccd048c4f4eb364d77aafae9c36ed027f",
+    "Tapage-M2-Review.csv": "fa8c517954f2b68cef1af2a1483e5561a62f9e384d1a291f73312012218f9abe",
+    "UPLOAD-Nocturne-N1-Panel.zip": "f6dfd7edbefbf8c1db741cb9ddf2d51623cf5dafbe4284c5ae38cdcf1ff8031c",
+    "UPLOAD-Nocturne-N1.zip": "cc2d5d5c2985b1c340ed9c5494939b0849d8f7ee409b1e3c103ed1e84ee07838",
+    "UPLOAD-Tapage-M2-Panel.zip": "0136e14177e959b59e6844ce72789e234f805945275837d3a6f39b11756f72cd",
+    "UPLOAD-Tapage-M2.zip": "baaeded566d960b255b2d1e954a5c392231c8f558e2f42f4b0196c2d39c218fd"
+  },
+  "inputs": {
+    "blanks/geometry.py": "7a3a32aae3061fc87767261a871651e395409aeec6b80bbd9d6760fe666aace3",
+    "clocks/Nocturne/hardware/BOM.csv": "183141b72574f36115abdf7b6e9eb4910537c9644f53f32d01af443cc56e68af",
+    "clocks/Nocturne/hardware/checks/layout.json": "ca4f071c6f8e0a1882c94d74be1a1dedca5699b584591781ba862e4c77bb5b29",
+    "clocks/Nocturne/hardware/via_rules.py": "7939dec93892873737e490e906abab929d1e283f4ac6007b6486d278c12ad5f3",
+    "clocks/Tapage/hardware/BOM.csv": "2b85b7b4d0df95aa6adf374dba060112204d8555b5eb9aa69c5bc430b401b9f2",
+    "clocks/Tapage/hardware/checks/layout.json": "e357f23f66f2dff4f89b3cfebf5249f50db8ef486bd6e0714efd6881df75e371",
+    "clocks/Tapage/hardware/via_rules.py": "7939dec93892873737e490e906abab929d1e283f4ac6007b6486d278c12ad5f3",
+    "clocks/fab/assembly.py": "820a41bc0d756082663b4a327be6e9c739662c3c6b94a1eaee31babd8e83932b",
+    "clocks/fab/audit.py": "9219cde6b31f11a3393c8607068ef962b74f18f23296493941ca457ef509bcec",
+    "clocks/fab/build.py": "48897bb4b3a2ae419f49738c302b3b99d4bb8fa1e43ebea174858926f8cac478",
+    "clocks/fab/carrier.py": "9939c0688863607c1b47e194591b333338acc1682652cec4addf13f5d24cb424",
+    "clocks/fab/lands.json": "ddc98836f0e4764746c3cc5283eab46b00ce78d273e3b29a3c4d0d7dd4672bb6",
+    "clocks/fab/plot.py": "a42615d37ebccfdead628c9806a6dbf0d1fd8dcdadeaec9dfd92dfdcc967f745",
+    "clocks/fab/release.py": "0f12754a2dd2ec6f95f072f9a392c5be3a9489c0051b58425d27677727ff01c7",
+    "clocks/fab/stock-2026-12-26.csv": "3c041b5a42368eaf81c5aebdb7dcfd1a44d14edc26ff381ea8303f34a640fc8c"
+  }
+}
