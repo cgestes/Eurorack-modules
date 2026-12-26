@@ -73,6 +73,30 @@ kbd{font:600 12px ui-monospace,Menlo,monospace;padding:1px 4px;background:#faf9f
 @media(max-width:510px){.ctrl{gap:10px}.group{justify-content:space-between;width:100%}.scope{grid-template-columns:1fr;gap:13px}#plot{max-width:270px;justify-self:center}.meter{display:grid;grid-template-columns:1fr 1fr;gap:17px}.channel b,.channel span{font-size:11px}.channel .row span:last-child{font-size:12px!important}.knobs{gap:15px}.board{padding:13px}.mainGrid,#desk{gap:12px}.segments button{padding:7px 10px}.tips kbd{font-size:11px}.readout{grid-template-columns:repeat(4,1fr);font-size:11px}.readout b{display:block}.row{gap:6px}.knobs label{font-size:13px}output{font-size:11px}#hardware{height:442px}header{margin-bottom:14px}.board .small{font-size:10px}}
 @page{size:A4 portrait;margin:14mm}
 @media print{body{background:white}main{display:none}#fits{display:block;color:#111;font-size:10pt}#fits h2{margin:4mm 0 1mm}#fits p{margin:2mm 0}#drawings{display:flex;gap:17mm;align-items:start;justify-content:center;margin:6mm 0}#fits svg{display:block;overflow:visible}#fits h3{margin:1mm 0 3mm}}
+#loopbox{padding:14px 16px 12px;color:#edfaf0;background:#102525;border-radius:12px;--lt:#92d5bc;--ed:#40605a;font:600 12px/1.3 ui-monospace,Menlo,monospace}
+.loophead,.looprow,.bank,#dub{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.loophead{justify-content:space-between;font-weight:600;color:var(--lt)}
+.loophead b{color:#f5f4ed;text-transform:uppercase;letter-spacing:.08em}
+#ribbon{display:block;width:100%;height:34px;background:#1a3332;margin:9px 0;border-radius:4px}
+.transport{display:grid;grid-template-columns:1.28fr 1.05fr .82fr 1.18fr .73fr;gap:7px;margin-bottom:12px}
+.transport label{color:var(--lt);display:grid;gap:5px;font-size:11px;min-width:0}
+#loopbox :is(select,input,button){min-width:0;max-width:100%;height:32px;min-height:0;border:1px solid var(--ed);border-radius:5px;background:#1e3836;color:inherit;font:inherit;padding:0 8px;cursor:pointer}
+#loopbox :is(select,input){color:#f1faf3;width:100%;font-size:12px;color-scheme:dark}
+#loopbox button:hover{border-color:var(--gold)}
+#loopbox button:disabled{opacity:.52;cursor:default}
+#loopbox button[aria-pressed=true]{color:#102525;background:var(--gold)}
+#loopbox #dub button[aria-pressed=true]{background:#ff997d}
+#armLabel{color:#b4cac2;margin-left:4px}
+#dub{gap:3px}#dub button{width:29px}
+#loopbox #slot{width:75px}
+.bank{margin-left:auto}
+#note{margin-top:10px;font:12px/1.35 system-ui;color:#b4cac2;min-height:16px}
+#live.hot,#note.warn{color:#ff997d}
+#loop{background:#1a4941;color:#fff}#loop.rec{background:#9e3b2e}
+#demo{color:#23534b}
+@media(min-width:881px){#rack{position:sticky;top:15px;align-self:start}#desk{gap:12px}.scope{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}#plot{max-height:228px}.board{padding:13px 18px}.readout{margin-top:9px;padding-top:9px}}
+@media(max-width:1100px){.bank{margin-left:0}}
+@media(max-width:620px){.transport{grid-template-columns:repeat(3,minmax(0,1fr))}#loopbox{padding:11px}.looprow{row-gap:10px}.loophead{font-size:11px}#loopbox #slot{width:90px}}
 </style>
 </head>
 <body>
@@ -113,13 +137,32 @@ kbd{font:600 12px ui-monospace,Menlo,monospace;padding:1px 4px;background:#faf9f
 <div class="actions"><button id="hold" aria-pressed="false">Hold</button><button id="loop">Record loop</button><button id="demo">Play example</button></div>
 <button id="clear">Reset</button>
 </div>
+<section id="loopbox" aria-label="Gesture looper">
+<div class="loophead"><b>Gesture looper</b><span id="timecode"></span><button id="closeLoop" hidden>Close</button></div>
+<canvas id="ribbon" width="1000" height="65" aria-label="Full loop timeline"></canvas>
+<div class="transport">
+<label>Length<select id="length"><option value="0">Free · 128s</option></select></label>
+<label>Clock<select id="source"><option value="0">Internal</option><option value="1">CLK in</option></select></label>
+<label>Tempo<input id="bpm" type="number" value="120" min="30" max="300" step="1" aria-label="Tempo in BPM"></label>
+<label>Direction<select id="dir"><option>Forward</option><option>Reverse</option><option>Ping-pong</option></select></label>
+<label>Speed<select id="speed"><option>¼×</option><option>½×</option><option selected>1×</option><option>2×</option><option>4×</option></select></label>
+</div>
+<div class="looprow">
+<button id="replay">Replay</button>
+<span id="armLabel">Overdub</span>
+<div id="dub"><button id="dub0">X</button><button id="dub1">Y</button><button id="dub2">Z</button><button id="dub3">P</button></div>
+<button id="offset">Live offset</button>
+<div class="bank"><select id="slot" aria-label="Gesture slot"></select><button id="save">Save</button><button id="load">Load</button></div>
+</div>
+<div id="note" role="status"></div>
+</section>
 <div class="tips">
-<div><b>Hold</b> keeps a position after release. Record a move, then tap again to loop it. Maximum 8 seconds.</div>
+<div><b>Hold</b> keeps a position after release. Record a move, then tap again to loop it. Choose a length to sync to a beat. Free captures up to 128 seconds.</div>
 <div><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> move &nbsp; <kbd>Q</kbd> <kbd>E</kbd> twist &nbsp; <span id="phint"><kbd>P</kbd> pressure &nbsp;</span> <kbd>Space</kbd> hold</div>
 </div>
 </section>
 </div>
-<div class="bottom"><p id="details"></p><span class="mono">S7.5 &nbsp; / &nbsp; Study only</span></div>
+<div class="bottom"><p id="details"></p><span class="mono">J1.0 &nbsp; / &nbsp; Controller study</span></div>
 </main>
 <section id="fits"><h2>Rastouille J &nbsp; / &nbsp; Hand clearance study</h2>
 <p>Print at 100% with scaling disabled. Check the 50 mm line first. This drawing is for paper fitting only.</p>
@@ -134,7 +177,7 @@ kbd{font:600 12px ui-monospace,Menlo,monospace;padding:1px 4px;background:#faf9f
 const $=id=>document.getElementById(id);
 const ink='#101112', gold='#f2c168',white='#f7f5eb',hues=['#8af1c8','#f5bd66','#79cbff','#ff978c'];
 const clamp=(v,l=-1,h=1)=>Math.min(h,Math.max(l,v));
-let width=60.6,vector=true,passive=true,four=false,hold=false,mode='live',start=0,loopMs=0,samples=[],trail=[],last=0;
+let width=60.6,vector=true,passive=true,four=false,hold=false,mode='live',trail=[],last=0;
 let s=[0,0,0,0],drag=null,press=null,keys=new Set();
 const circle=(x,y,r,f,extra='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" '+extra+'/>';
 function line(x,y,u,v,c,t=.23){return '<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+t+'"/>'}
@@ -179,7 +222,7 @@ function describeBoard(){
    'J6 keeps CV5 and CV6. MOD1–3 read X, Y and twist. '+(four?'The pressure pad takes MOD4. The cap is disconnected.':'The Hold button takes MOD4. J4 stays free.'):
    'J4 reads the joystick over I²C with a local ADC. X keeps all four knobs and both CV jacks on J6.';
  $('details').textContent=passive?
-   'Proposed Core R1 change to 68 Ω for the 10 kΩ stick. Map and loop use the main module. The jacks are shown for fit only. No firmware connection.':
+   'Use 68 Ω at Core R1 for the 10 kΩ stick. Map and loop use the main module. The jacks are shown for fit only. No firmware connection.':
    'J4 needs a powered controller board. Map and loop use dedicated buttons. No firmware connection.';
  $('holdNote').hidden=four;
  $('phint').hidden=$('pressureCtrl').hidden=!four;
@@ -260,7 +303,7 @@ function graph(){
   a+=circle(x,y,13,hues[i])+text(x,y+5,i+1,15,ink);
  }
  a+='</g><g id="directions">'+text(155,14,'Y+',14,hues[1])+text(155,278,'Y−',14,hues[1])+text(16,144,'X−',14,hues[0])+text(294,144,'X+',14,hues[0])+'</g>';
- a+='<path id="path" stroke="#6b9693" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+
+ a+='<path id="trajectory" stroke="#487672" stroke-width="2" fill="none"/><path id="path" stroke="#6b9693" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+
  '<path id="twistline" stroke="#8ab6ae" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>'+
  '<path id="arm" stroke="#9cd5c9" stroke-width="2" fill="none"/>'+
  circle(0,0,9,'none','stroke="#f2c168" stroke-width="1.7" id="rot"')+
@@ -298,11 +341,22 @@ window.rastouilleJ={
  togglePad(){setFour(!four)},
  twist(z){manual();s[2]=clamp(z);render()},
  hold:latch,loop,reset,
- tick(){if(document.hidden&&mode!=='live')step(performance.now())},
+ audioFrame(seconds,pulse,resetPulse){
+   const wall=performance.now();
+   if(audioBase===null||wall-lastAudio>200||Math.abs(wall-seconds*1000-audioBase)>250)audioBase=wall-seconds*1000;
+   lastAudio=wall;
+   if(mode==='live')return;
+   const now=audioBase+1000*seconds;
+   pump(now);
+   if(pulse)clockEdge(seconds);
+   if(resetPulse&&mode==='play')tape.rewind();
+   if(mode==='play')return mapping(output()).levels;
+ },
+ tick(){if(document.hidden&&mode!=='live'&&performance.now()-lastAudio>60)step(performance.now())},
  disconnect(){host=null;reset()}
 };
 function render(){
- const [x,y,z,p]=s,{u,v,levels}=mapping(s);
+ const view=output(),[x,y,z,p]=view,{u,v,levels}=mapping(view);
  const pt=(x,y)=>(155+119*x).toFixed(2)+' '+(140-119*y).toFixed(2);
  $('grip').setAttribute('transform','translate('+(width/2+travel()*x)+' '+(54-travel()*y)+') rotate('+(z*45)+')');
  $('cap').setAttribute('fill',hold&&capEnabled()?'#9a641e':'url(#rubber)');
@@ -324,16 +378,14 @@ function render(){
     b.style.left=vector?'0%':(50+Math.min(0,v)*50)+'%';
     b.style.width=(Math.abs(v)*(vector?100:50))+'%';
  });
- $('values').innerHTML=['X','Y','Z',four?'P':'R'].map((l,i)=>'<span>'+l+' <b>'+pct(i===3&&!four?Math.hypot(x,y):s[i])+'</b></span>').join('');
+ $('values').innerHTML=['X','Y','Z',four?'P':'R'].map((l,i)=>'<span>'+l+' <b>'+pct(i===3&&!four?Math.hypot(x,y):view[i])+'</b></span>').join('');
  $('zval').textContent=Math.round(45*z)+'°';$('pval').textContent=four?Math.round(p*100)+'%':'Off';
  $('twist').value=Math.round(100*z);$('pressure').value=Math.round(100*p);$('pressure').disabled=!four;
  active('vector',vector); active('direct',!vector);active('four',four);active('three',!four);
  active('w12',width<70); active('w16',width>70); active('hold',hold);
- $('loop').textContent=mode==='record'?'End & play':mode==='play'?'Stop loop':'Record loop';
- $('loop').className=mode==='record'?'rec':mode==='play'?'on':'';
- $('live').textContent=mode==='play'?'Looping':mode==='record'?'Recording':hold?'Held':'Live';
- if(host)host({vector,four,hold,mode,position:s.slice(),levels});
- $('timer').textContent=mode==='live'?'4 channels':((mode==='record'?performance.now()-start:loopMs)/1000).toFixed(1)+' s';
+ refresh();
+ if(host)host({vector,four,hold,mode,position:view.slice(),levels,hand:s.slice(),
+   progress:mode==='record'?tape.size()/tape.goal():mode==='play'?tape.indexOfFrame()/tape.size():0,writing:!!dub});
 }
 function describe(){
  $('explain').textContent=vector?
@@ -347,14 +399,229 @@ function selectBoard(v){
  reset();passive=v;describe();panel();
 }
 function release(){if(!hold){s[0]=s[1]=0;}render()}
-function reset(){mode='live';samples=[];trail=[];hold=false;keys.clear();s=[0,0,0,0];drag=press=null;render()}
-function manual(){if(mode==='play'){mode='live';s=[0,0,0,0];trail=[];hold=false}}
+const binary=/* WASM */'AGFzbQEAAAABRgxgAABgAn9/AX9gAX8Bf2ADf39/AGAEf39/fwBgAX8AYAN/f38Bf2AEf39/fwF/YAV9fX19fwBgAX8BfWAAAX9gAn9/AX0DJyYAAQACAwQFBgcFAAUFAAUDAAUABQUFCAMEAwUJCgoKCgoKCwQFAAUDAQAEBlkOfwFBgIAEC38AQQALfwBBAQt/AEGAgAQLfwBBgIAEC38AQdDiDQt/AEEAC38AQQALfwBBAAt/AEGAgAQLfwBBgIAEC38AQdDiDQt/AEGAgBALfwBBgIAECwfrBjUGbWVtb3J5AgARX193YXNtX2NhbGxfY3RvcnMAAA9fX3N0YWNrX3BvaW50ZXIDAAdfWm53bVB2AAEEaW5pdAACFF9aTjdnZXN0dXJlNExvb3BDMkV2AAMGY29uZmlnAAQeX1pON2dlc3R1cmU0TG9vcDljb25maWd1cmVFampqAAUXX1pON2dlc3R1cmU0TG9vcDRyYXRlRXYABgZyZWNvcmQABxtfWk43Z2VzdHVyZTRMb29wNnJlY29yZEVqYmIACBhfWk43Z2VzdHVyZTRMb29wNWNsZWFyRXYACQVwdWxzZQAKGF9aTjdnZXN0dXJlNExvb3A1cHVsc2VFdgALF19aTjdnZXN0dXJlNExvb3A0cGxheUV2AAwEcGxheQANGV9aTjdnZXN0dXJlNExvb3A2cmV3aW5kRXYADhhfWk5LN2dlc3R1cmU1RnJhbWUzZ2V0RWIADwRzdG9wABAXX1pON2dlc3R1cmU0TG9vcDRzdG9wRXYAEQVjbGVhcgASBmZyZWV6ZQATCXdyaXRlTWFzawAUBm9mZnNldAAVBHRpY2sAFiFfWk43Z2VzdHVyZTRMb29wNHRpY2tFTlNfNVBvaW50RWIAFyJfWk43Z2VzdHVyZTVGcmFtZTNwdXRFTlNfNVBvaW50RWJiABgkX1pON2dlc3R1cmU0TG9vcDdyZXBsYWNlRWpOU181UG9pbnRFABkaX1pON2dlc3R1cmU0TG9vcDdhZHZhbmNlRXYAGgZvdXRwdXQAGwRzaXplABwMaW5kZXhPZkZyYW1lAB0EbW9kZQAeCGJhckNvdW50AB8EZ29hbAAgC21lbW9yeVN0YXJ0ACEFdHJhY2UAIgdyZXN0b3JlACMLc2V0RXh0ZXJuYWwAJAZyZXdpbmQAJQxfX2Rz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'/* END WASM */;
+const tape=new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(atob(binary),c=>c.charCodeAt(0)))).exports;
+tape.init();
+const stateNames=['live','record','play','armed'];
+const axes=[0,1,2,3],dubButtons=axes.map(i=>$('dub'+i));
+let audioBase=null,lastAudio=-Infinity;
+let dub=0,offsetOn=false,clockTime=performance.now(),nextBeat=0,previousEdge=null;
+let notice='',until=0,pending=0,drawAt=0,cache=[],external=false;
+const tempo=()=>clamp(Math.round(+$('bpm').value||120),30,300);
+const frameBytes=()=>new Uint8Array(tape.memory.buffer,tape.memoryStart(),5*tape.size());
+const seconds=n=>(n/250).toFixed(1)+'s';
+const maxBars=()=>Math.min(64,Math.floor(128*tempo()/240));
+const nowMode=()=>stateNames[tape.mode()];
+function inform(t,ms=3600){notice=t;until=performance.now()+ms;refresh()}
+function rate(){
+ tape.config($('dir').selectedIndex,$('speed').selectedIndex,tempo());
+ for(const o of $('length').options)o.disabled=+o.value>maxBars();
+}
+function updateOption(){
+ $('bpm').value=tempo();rate();
+ if(+$('length').value>maxBars())$('length').value=maxBars();
+ if(!$('length').selectedIndex)$('source').value=0;
+ external=$('source').value==='1';
+ tape.setExternal(+external);previousEdge=null;refresh();
+}
+for(let n=1;n<=64;n++)$('length').add(new Option(n+(n===1?' bar':' bars'),n));
+for(const key of ['length','source','bpm','dir','speed'])$(key).onchange=updateOption;
+for(let i=1;i<=12;i++)$('slot').add(new Option(String(i).padStart(2,'0'),i));
+function safeMode(){
+ dub=0;offsetOn=false;hold=false;tape.freeze(0);tape.writeMask(0);tape.offset(0);
+}
+function centre(){
+ keys.clear();s=[0,0,0,0];drag=press=null;trail=[];cache=[];drawAt=0;
+}
+function enterPlay(){
+ safeMode();centre();mode='play';clockTime=performance.now();
+}
+function replay(){
+ if(!tape.size()||mode==='record'||mode==='armed')return;
+ $('length').value=tape.barCount();
+ tape.play();enterPlay();tape.tick(0,0,0,0,0);render();
+}
+function reset(){
+ tape.clear();mode='live';safeMode();centre();pending=0;notice='';render();
+}
+function manual(){
+ if(mode==='record'&&!host)pump(performance.now());
+ if(mode==='play'&&!dub&&!offsetOn){tape.stop();safeMode();centre();mode='live'}
+}
 function latch(){
- if(mode==='play')mode='live';
  hold=!hold;
- if(!hold&&!drag)s=[0,0,0,0];
+ if(mode==='play')tape.freeze(+hold);
+ else if(!hold&&!drag)s=[0,0,0,0];
  render();
 }
+function loop(){
+ const now=performance.now();pump(now);
+ if(mode==='play'||mode==='armed'){
+   if(mode==='armed')tape.clear();else tape.stop();
+   mode='live';safeMode();centre();
+ }else if(mode==='record'){
+   if(!tape.size())tape.tick(...s,+hold);
+   if(tape.barCount()){reset();inform('Synced recording cancelled.');return}
+   tape.play();enterPlay();tape.tick(0,0,0,0,0);
+ }else{
+   updateOption();const bars=+$('length').value;
+   if(!tape.record(bars,+four,+external)){inform('Shorten the loop or increase tempo.');return}
+   mode=nowMode();clockTime=now;nextBeat=now+60000/tempo();trail=[];cache=[];
+   if(mode==='record')tape.tick(...s,+hold);
+ }
+ notice='';pending=0;drawAt=0;render();
+}
+function example(){
+ reset();$('length').value=0;updateOption();tape.record(0,+four,0);
+ for(let i=0;i<1250;i++){
+   const t=i*Math.PI/625,r=.7+.22*Math.sin(3*t);
+   tape.tick(r*Math.cos(t),r*Math.sin(t),.67*Math.sin(2*t),four?.5+.5*Math.cos(t):0,0);
+ }
+ replay();
+}
+function pump(now){
+ if(mode==='live'){clockTime=now;return}
+ // Resample the most recent physical input on the 4 ms timeline.
+ // Do not turn a suspended browser tab into an unbounded catch-up loop.
+ if(now-clockTime>128000)clockTime=now-128000;
+ while(clockTime+4<=now){
+    clockTime+=4;
+    if(mode==='armed'&&!external&&clockTime>=nextBeat)tape.pulse();
+    tape.tick(...s,+hold);
+    const m=nowMode();
+    if(m==='play'&&mode!=='play'){enterPlay();break}
+    mode=m;
+ }
+}
+function clockEdge(seconds){
+ if(!external||!Number.isFinite(seconds))return;
+ if(previousEdge!==null){
+   const delta=seconds-previousEdge;
+   if(delta<.199)return;
+   if(delta<=2.005){$('bpm').value=clamp(Math.round(60/delta),30,300);rate()}
+ }
+ previousEdge=seconds;
+ tape.pulse();
+ if(nowMode()==='play'&&mode!=='play')enterPlay();else mode=nowMode();
+ render();
+}
+function output(){return mode==='play'?axes.map(i=>tape.output(i)):s}
+function timeline(){
+ const len=tape.size(),rec=mode==='record',pos=mode==='play'?tape.indexOfFrame():len;
+ const total=rec||mode==='armed'?tape.goal():len;
+ const cv=$('ribbon'),c=cv.getContext('2d'),w=cv.width,h=cv.height;
+ const bars=tape.barCount();
+ $('timecode').textContent=(bars&&total?'Bar '+Math.min(bars,1+Math.floor(pos*bars/total))+'/'+bars+' · ':'')+
+ (total?seconds(pos)+' / '+seconds(total):'250 Hz · 128s');
+ c.clearRect(0,0,w,h);
+ if(!total)return;
+ c.fillStyle='#254440';c.fillRect(0,0,w*pos/total,h);
+ if(bars){c.fillStyle='#547069';for(let i=1;i<bars;i++)c.fillRect(i*w/bars,0,2,h)}
+ if(performance.now()>drawAt||cache.length===0){
+    cache=axes.slice(0,four?4:3).map(axis=>{
+       const a=[];for(let i=0;i<Math.min(len,500);i++)a.push(tape.trace(Math.floor(i*len/Math.min(len,500)),axis));
+       return a;
+    });
+    drawAt=performance.now()+100;
+    const points=cache[0].map((x,i)=>(i?'L':'M')+(155+x*119).toFixed(1)+' '+(140-cache[1][i]*119).toFixed(1));
+    $('trajectory').setAttribute('d',points.join(''));
+ }
+ cache.forEach((v,j)=>{
+   c.strokeStyle=hues[j];c.lineWidth=2;c.beginPath();
+   v.forEach((k,i)=>c.lineTo(w*i*len/(total*v.length),h*(.5-k*.43)));c.stroke();
+ });
+ c.fillStyle=rec?'#ff8b74':'#fff';c.fillRect(Math.min(w-3,w*pos/total),0,3,h);
+}
+function refresh(){
+ const playing=mode==='play',writing=mode==='record'||mode==='armed';
+ $('trajectory').style.display=playing||writing?'':'none';
+ $('loop').textContent=mode==='armed'||mode==='record'&&tape.barCount()?'Cancel':mode==='record'?'End & play':playing?'Stop loop':'Record loop';
+ $('loop').className=writing?'rec':playing?'on':'';
+ $('live').textContent=mode==='armed'?'Armed':mode==='record'?'Recording':hold?'Held':playing?(dub?'Overdub':'Looping'):'Live';
+ $('live').classList.toggle('hot',writing||!!dub);
+ $('timer').textContent=mode==='armed'?'Waiting for beat':mode==='live'?'4 channels':seconds(tape.size());
+ $('hold').textContent=playing?(hold?'Resume':'Freeze'):'Hold';
+ $('replay').disabled=!tape.size()||writing;
+ $('replay').textContent=playing?'Restart':'Replay';
+ $('save').disabled=!tape.size()||writing||!!dub||busy;
+ $('load').disabled=writing||busy;
+ $('length').disabled=writing||playing;$('source').disabled=writing||!host||!+$('length').value;
+ $('bpm').disabled=writing||external;
+ dubButtons.forEach((b,i)=>{b.hidden=i===3&&!four;b.disabled=!playing||hold;active(b.id,!!(dub&(1<<i)))});
+ $('offset').disabled=!playing;active('offset',offsetOn);
+ const msg=$('note'),t=performance.now();
+ msg.textContent=t<until&&notice?notice:
+   mode==='armed'?(external?'Waiting for CLK on Rastouille. One pulse per quarter note.':'Recording starts on the next beat.') :
+   mode==='record'?'Recording raw motion. '+(tape.barCount()?'Playback starts at the end of the last bar.':'Press End & play to loop.') :
+   hold&&playing?'Frozen. Resume to continue from this point.':
+   dub?'Writing '+['X','Y','Z','P'].filter((_,i)=>dub&(1<<i)).join(' + ')+'. Tap lit axes again to finish.':
+   offsetOn?'Move the stick to shift the loop. The recording stays intact.':
+   playing?'Choose axes to overwrite them, or use Live offset to play over the loop.':
+   tape.size()?'Replay the take or save it on this device. Record replaces it.':
+   +$('length').value?'4/4 · '+(240*+$('length').value/tempo()).toFixed(2)+'s at '+tempo()+' BPM.':'Record a gesture or play the example. Slots are local to this browser.';
+ msg.classList.toggle('warn',!!dub||pending!==0);
+ timeline();
+}
+$('replay').onclick=replay;
+dubButtons.forEach((b,i)=>b.onclick=()=>{
+ if(mode!=='play'||hold)return;
+ dub^=1<<i;tape.writeMask(dub);notice='';pending=0;
+ if(!dub&&!offsetOn)centre();
+ render();
+});
+$('offset').onclick=()=>{offsetOn=!offsetOn;tape.offset(+offsetOn);notice='';if(!offsetOn&&!dub)centre();render()};
+let busy=false;
+const db=new Promise(resolve=>{
+ try{
+  const open=indexedDB.open('rastouille-j-loops-v1',1);
+  open.onupgradeneeded=()=>open.result.createObjectStore('takes');
+  open.onsuccess=()=>resolve(open.result);
+  open.onerror=open.onblocked=()=>resolve(null);
+ }catch(e){resolve(null)}
+});
+async function storeSlot(slot,value){
+ const conn=await db;if(!conn)throw Error('Storage disabled');
+ return new Promise((resolve,reject)=>{
+  const tx=conn.transaction('takes',value?'readwrite':'readonly'),table=tx.objectStore('takes');
+  const op=value?table.put(value,slot):table.get(slot);
+  tx.oncomplete=()=>resolve(op.result);tx.onabort=tx.onerror=()=>reject(tx.error);
+ });
+}
+function labelSlot(slot,take){
+ $('slot').options[slot-1].textContent=String(slot).padStart(2,'0')+(take?' •':'');
+}
+for(let i=1;i<=12;i++)storeSlot(i).then(x=>labelSlot(i,x)).catch(()=>{});
+$('slot').onchange=()=>{pending=0;notice='';render()};
+async function access(save){
+ const slot=+$('slot').value;
+ if(busy||mode==='armed'||mode==='record')return;
+ busy=true;refresh();
+ try{
+   const take=await storeSlot(slot);
+   if(save){
+     if(take&&(pending!==slot||performance.now()>=until)){
+       pending=slot;inform('Slot '+slot+' is occupied. Press Save again within 4 seconds to replace.',4000);return;
+     }
+     if(!tape.size()||dub||mode==='record'||mode==='armed')return;
+     pending=0;
+     const obj={version:1,bytes:frameBytes().slice(),bars:tape.barCount(),pad:four,bpm:tempo(),dir:$('dir').selectedIndex,speed:$('speed').selectedIndex};
+     await storeSlot(slot,obj);labelSlot(slot,obj);inform('Saved slot '+slot+' · '+seconds(obj.bytes.length/5)+' on this device.');
+   }else{
+     if(!take){inform('Slot '+slot+' is empty.');return}
+     if(take.version!==1||!(take.bytes instanceof Uint8Array)||!take.bytes.length||take.bytes.length%5||take.bytes.length>160000||
+       ![take.bars,take.bpm,take.dir,take.speed].every(Number.isInteger)||take.bars<0||take.bars>64||take.bpm<30||take.bpm>300||
+       take.dir<0||take.dir>2||take.speed<0||take.speed>4||typeof take.pad!=='boolean')throw Error('Invalid slot');
+     setFour(take.pad);$('bpm').value=take.bpm;$('length').value=take.bars;
+     $('dir').selectedIndex=take.dir;$('speed').selectedIndex=take.speed;
+     $('source').value=0;external=false;rate();
+     new Uint8Array(tape.memory.buffer,tape.memoryStart(),take.bytes.length).set(take.bytes);
+     tape.restore(take.bytes.length/5,take.bars,+four,0);pending=0;
+     replay();inform('Playing slot '+slot+' · '+seconds(tape.size()));
+   }
+ }catch(e){inform('Could not '+(save?'save':'load')+'. Check browser storage and slot data.')}
+ finally{busy=false;refresh()}
+}
+$('save').onclick=()=>access(true);$('load').onclick=()=>access(false);
 function begin(e,square){
  if(drag||!e.isPrimary&&e.pointerType!=='touch')return;
  e.preventDefault();
@@ -366,10 +633,11 @@ function begin(e,square){
 }
 function motion(e){
  if(!drag||drag.id!==e.pointerId)return;
+ if(!host&&mode==='record')pump(performance.now());
  const d=drag,dx=e.clientX-d.x,dy=e.clientY-d.y;
  if(!d.square&&Math.hypot(dx,dy)<3&&!d.moved)return;
  if(!d.moved&&mode==='play'){
-   const here=s.slice();manual();s=here;d.from=here.slice();
+   const here=(dub||offsetOn)?s.slice():output();manual();drag=d;s=here;d.from=here.slice();
  }
  d.moved=true;
  let x,y;
@@ -390,29 +658,13 @@ function force(e){
 function end(e){
  if(drag&&drag.id===e.pointerId){
    const cap=capEnabled()&&drag.cap&&!drag.moved&&!drag.square&&e.type!=='pointercancel'; drag=null;
-   if(cap)latch();else if(mode!=='play')release();
+   if(cap)latch();else if(mode!=='play'||dub||offsetOn)release();
  }
  if(press===e.pointerId){press=null;if(!hold)s[3]=0;render()}
 }
 $('plot').onpointerdown=e=>begin(e,true);
 window.addEventListener('pointermove',e=>{motion(e);if(press===e.pointerId)force(e)});
 window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
-function loop(){
- const now=performance.now();
- if(mode==='play'){reset();return}
- if(mode==='record'){
-   loopMs=clamp(now-start,150,8000);mode='play';start=now;hold=false;drag=press=null;keys.clear();
- }else{samples=[s.slice()];mode='record';start=now;trail=[]}
- render();
-}
-function example(){
- reset();loopMs=5000;
- for(let i=0;i<300;i++){
-   let t=i*Math.PI/150, r=.7+.22*Math.sin(3*t);
-   samples.push([r*Math.cos(t),r*Math.sin(t),.67*Math.sin(2*t),four ? .5+.5*Math.cos(t) : 0]);
- }
- start=performance.now();mode='play';render();
-}
 function animate(now){
  requestAnimationFrame(animate);
  step(now);
@@ -426,18 +678,12 @@ function step(now){
    const r=Math.max(1,Math.hypot(s[0],s[1]));s[0]/=r;s[1]/=r;
    s[2]=clamp(s[2]+dt*2*pair('e','q'));if(four&&keys.has('p'))s[3]=clamp(s[3]+dt,0,1);
  }
- if(mode==='record'){
-   // Samples on a 60 Hz timeline even if the display misses a frame.
-   while(samples.length<480&&samples.length*1000/60<=now-start)samples.push(s.slice());
-   if(now-start>=8000)loop();
- }else if(mode==='play'){
-   const t=Math.max(0,now-start)%loopMs;
-   s=samples[Math.min(samples.length-1,Math.floor(t*60/1000))].slice();
- }
- const prev=trail[trail.length-1];
- const moved=!prev||prev[0]!==s[0]||prev[1]!==s[1];
- if(moved){trail.push(s.slice());if(trail.length>100)trail.shift()}
+ if(now-lastAudio>60)pump(now);
+ const point=output(),prev=trail[trail.length-1];
+ const moved=!prev||prev[0]!==point[0]||prev[1]!==point[1];
+ if(moved){trail.push(point.slice());if(trail.length>100)trail.shift()}
  if(moved||mode!=='live'||keys.size)render();
+ if(notice&&performance.now()>=until){notice='';pending=0;refresh()}
 }
 // Leave keyboard focus on a tabbed button, but return shortcuts to the controller after a mouse click.
 document.addEventListener('click',e=>{
@@ -445,7 +691,7 @@ document.addEventListener('click',e=>{
 });
 const controlled=['arrowleft','arrowup','arrowdown','arrowright','q','e','p'];
 window.addEventListener('keydown',e=>{
- if(e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.ctrlKey||e.altKey||e.metaKey||e.target.tagName==='SELECT'||e.target.type==='number')return;
  const k=e.key.toLowerCase();
  if(k===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();if(!e.repeat)latch();return}
  if(!controlled.includes(k)||(!four&&k==='p')||e.target.tagName==='INPUT'&&k.startsWith('arrow'))return;
@@ -459,7 +705,7 @@ window.addEventListener('keyup',e=>{
    if(k==='p')s[3]=0;
  }render();
 });
-window.addEventListener('blur',()=>{keys.clear();drag=press=null;if(!hold&&mode!=='play')s=[0,0,host?s[2]:0,0];render()});
+window.addEventListener('blur',()=>{keys.clear();drag=press=null;if(!hold)s=[0,0,host?s[2]:0,0];render()});
 $('twist').oninput=e=>{manual();s[2]=+e.target.value/100;render()};
 $('pressure').oninput=e=>{manual();s[3]=+e.target.value/100;render()};
 $('hold').onclick=latch;$('vector').onclick=()=>setMap(true);$('direct').onclick=()=>setMap(false);
@@ -468,6 +714,6 @@ $('three').onclick=()=>setFour(false);$('four').onclick=()=>setFour(true);
 $('loop').onclick=loop;$('demo').onclick=example;$('clear').onclick=reset;
 $('w12').onclick=()=>{width=60.6;panel()};$('w16').onclick=()=>{width=80.9;panel()};
 $('print').onclick=()=>window.print();
-graph();describe();panel();requestAnimationFrame(animate);
+graph();describe();rate();panel();requestAnimationFrame(animate);
 </script>
 </body></html>

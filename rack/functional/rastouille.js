@@ -31,7 +31,7 @@ const JACKS = {
       jack(`out${c + 1}`, JX[c], JY[2], 'out', `OUT ${c + 1}`)]),
     ...CH.map(c => jack(`eor${c + 1}`, JX[4 + (c >> 1)], JY[c & 1], 'out', `EOR ${c + 1}`)),
     jack('clk', JX[4], JY[2], 'in', 'CLK'),
-    jack('rst', JX[5], JY[2], 'in', 'RST, not used by the engine yet'),
+    jack('rst', JX[5], JY[2], 'in', 'RST, restarts a J loop'),
   ],
   'rastouille-x': [jack('cv5', 10.01, 94.25, 'in', 'CV 5'), jack('cv6', 10.01, 111.25, 'in', 'CV 6')],
 };
@@ -198,6 +198,7 @@ function mount(api) {
   const plug = new Array(12).fill(false), volts = new Float32Array(12), edge = new Uint8Array(EDGES);
   const stats = { delay: DELAY, dry: 0 };
   let page = null, root = null, io = null, events = [], live = false, next = 0, dried = 0, since = 0;
+  let joyAt = 0;
   let kept = '', timer = 0, gone = false;          // the panel as it was last saved or loaded
   let editing = 0, asks = 0;                       // the next look at what was asked of the panel, and how many there were
 
@@ -212,6 +213,7 @@ function mount(api) {
   /** Run the engine for n samples. The first one reads the jacks as they were at audio time `from`. data takes eight values per sample. */
   function run(n, from, data) {
     const { wasm, value } = page;
+    const stick = live && api.expander('rastouille-j')?.view;
     for (let s = 0; s < n; s++) {
       const t = from + s / RATE;
       edge.fill(0);
@@ -222,6 +224,11 @@ function mount(api) {
       }
       // An empty TR jack takes the nearest patched TR above it, and CLK when there is none.
       let trig = plug[4] && edge[4];
+      if (stick && (trig || (plug[5] && edge[5]) || t >= joyAt || joyAt > t + .01)) {
+        // Step J on the worklet timeline independently of LCD redraws.
+        stick.audioFrame(t, trig, plug[5] && edge[5]);
+        joyAt = t + .004 - 1e-8;
+      }
       for (const i of CH) {
         if (plug[i]) trig = edge[i];
         value[i] = wasm.sample(i, +trig);

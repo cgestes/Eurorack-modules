@@ -166,7 +166,8 @@ In Build, put J immediately to the right of a Rastouille, in place of X. The phy
 
 - **Vector** steers between the four corners. Tap it for **Direct** to send X, Y, twist and reach to channels 1–4. In **4D**, the pressure pad replaces reach on channel 4 and sets overall depth in Vector.
 - Drag the stick, use arrows or turn Z with the slider, wheel or Q/E. **Hold** or Space freezes the gesture. Tapping the cap also works in **3D**. Use P or drag vertically on the pressure pad in **4D**.
-- **REC** captures up to eight seconds. Press **PLAY** to loop, then **STOP** to clear. The rack saves the mapping, axis choice, twist and held position. The recorded movement lasts for the session.
+- **REC** captures up to 128 seconds of movement. Tap **PLAY** to loop and **STOP** to return to live control. **LOOP** opens Replay, ¼× to 4× speed, reverse, ping-pong and 12 browser-local Save/Load slots. Save again to confirm a replacement. Shared racks contain the held position and mapping. Saved takes stay on this device.
+- In **LOOP**, choose 1–64 bars of 4/4 within the time limit. Use an internal tempo or patch a quarter-note clock into Rastouille CLK, select CLK in, power the rack and press REC. The next pulse starts the take. For playback, tap Hold to freeze and tap again to resume. Light an overdub axis to replace it until you switch it off. Live offset adds your movement without writing it. Close the menu to reach the stick.
 - The rack uses a 5 V internal source with both jacks empty. One patched CV replaces it on all four channels. With both patched, CV5 feeds channels 1–2 and CV6 feeds 3–4. The resulting amounts enter the existing MOD path. X keeps its own knob settings when swapping expanders.
 
 ### Cogneuse · drum voice study
