@@ -1,0 +1,1748 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAMBAM Core + Fracas · Waveform study</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e31;--muted:#516462;--line:#c8ccc4;--paper:#f0efe7;--red:#c04020;--mono:Menlo,Consolas,monospace;font:15px "Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+body{margin:0}main{width:min(1660px,96%);margin:0 auto 30px}
+button,input,select{font:inherit;color:inherit;accent-color:var(--red)}
+button,select{border:1px solid var(--line);border-radius:5px;background:#fcfaf2;padding:0 12px;min-height:36px;font-size:13px;font-weight:600;cursor:pointer}
+button:hover,select:hover{border-color:var(--ink)}
+button:active{transform:translateY(1px)}button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+header,.brand,.transport,.toolset,.row,.foot,.transport label,.read{display:flex;align-items:center}
+header,.row,.read{justify-content:space-between}
+header{height:56px;border-bottom:1px solid var(--line);gap:10px}
+.brand{font:bold 12px Arial;letter-spacing:.13em;gap:12px}
+.brand svg{height:26px;width:32px}
+.micro,.foot,.read output{font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.top{gap:16px;margin:17px 0;align-items:baseline}
+h1,h2,h3,p{margin:0}
+h1{font:900 clamp(25px,3vw,49px)/1 "Arial Black",Arial;letter-spacing:-.068em}
+h1 span{font:400 .6em "Helvetica Neue",Arial;letter-spacing:-.04em;color:var(--muted)}
+h1 i{font-style:normal;color:var(--red)}
+.transport,.toolset,.row,.foot{flex-wrap:wrap}
+.transport,.toolset{gap:6px}
+.toolbar{background:#e2e4da;border:1px solid #d5d5ca;border-radius:8px 8px 0 0;padding:10px 14px;gap:10px}
+.transport label{gap:6px;font:11px var(--mono);margin-left:7px}.transport input{width:75px}
+#strike{color:#fff;background:var(--red);border:none;min-width:65px;font-weight:800;letter-spacing:.08em}
+#repeat{min-width:72px}#tempo{color:var(--muted);font:11px var(--mono);padding:0 10px 0 3px}
+.rack{display:flex;align-items:center;justify-content:center;position:relative;padding:23px 24px;overflow:auto;background:linear-gradient(180deg,#121413,#30322f 24%,#1b1c1a 88%,#0e100e)}
+.rails{position:relative;width:100%;display:flex;justify-content:center;align-items:center}
+.rails:before,.rails:after{content:"";position:absolute;left:-24px;right:-24px;height:7.6%;background:repeating-linear-gradient(to bottom,#555650 0px,#262826 2px,#141515 4px,#171917 6px);border-block:1px solid #63635f}
+.rails:before{top:-1.6%}.rails:after{bottom:-1.6%}
+#device{position:relative;z-index:1;filter:drop-shadow(3px 6px 6px #000b);width:100%}
+.rack.zoomed{justify-content:flex-start}.zoomed .rails{min-width:1800px}
+svg.face{width:100%;height:auto;display:block;overflow:visible;user-select:none;-webkit-user-select:none}
+.face text{font-family:"Arial Narrow","Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:.075px}
+.face .word{font-family:"Arial Black",Arial,sans-serif;letter-spacing:-.37px;font-weight:900}
+.face .mark{font-family:Menlo,Consolas,monospace;letter-spacing:.11px}
+.face .control{outline:none;cursor:pointer;touch-action:manipulation}
+.face .control[role=slider]{touch-action:pan-x;cursor:ns-resize}
+.face .control[data-type=jack]{cursor:help}
+.face .control:hover .halo,.face .control:focus-visible .halo{opacity:.9}
+.face .halo{opacity:0}
+.face text{pointer-events:none}
+
+aside{display:grid;grid-template-columns:1fr 1.15fr 1fr;border:1px solid #d5d5ca;border-top:0;border-radius:0 0 9px 9px;background:#fbfaf3}
+aside section{padding:18px 22px}
+aside p,details p{font-size:14px;line-height:1.45;color:#455452}
+.scope{background:#182728;color:#ebede6;padding:14px 20px}
+.scope svg{display:block;width:100%;height:auto;max-height:160px}
+.read{gap:4px;margin:0 0 6px;flex-wrap:wrap}
+.read b{font-size:16px}.read output{font-size:12px;font-weight:bold;color:#bc411f;letter-spacing:.01em}
+#readout{min-height:109px}
+.foot{font-size:10px;justify-content:space-between;gap:10px;padding:13px 0;color:var(--muted);line-height:1.6}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{font-size:14px;font-weight:bold;cursor:pointer}
+.choices{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;padding-top:16px}
+h3{margin:0 0 5px;font-size:16px}
+#sheet{display:none}
+@media(max-width:1050px){
+ .toolbar{padding:8px}.rack{padding:16px 10px}
+ .toolbar button,.toolbar select{font-size:12px;padding:0 9px}.toolbar label{margin-left:0}
+ aside section{padding:14px}aside p{font-size:13px}
+}
+@media(max-width:820px){
+ aside{grid-template-columns:1fr 1fr}#lesson{grid-column:span 2}#readout{min-height:92px}
+ .choices{grid-template-columns:1fr;gap:16px}
+}
+@media(max-width:600px){
+ header{height:44px}.brand{font-size:10px;gap:6px}.brand svg{width:24px}
+ .top{margin:12px 0;gap:8px}
+ h1{font-size:26px}.transport select{max-width:122px}
+ .transport,.toolset{gap:4px}.toolbar #tempo{font-size:10px;padding:0 2px}.transport{width:100%}
+ .transport input{width:65px}.toolset button{font-size:11px;padding:0 8px;min-height:31px}
+ .rack{padding:12px 6px}aside{display:block}#readout{min-height:85px}
+.scope{padding:10px 14px}
+ .foot{gap:4px;font-size:9px}
+}
+#modes{display:flex;align-items:center;gap:4px;padding:4px;border:1px solid var(--line);border-radius:8px;background:#e2e4da}
+#modes button{min-height:32px;font-size:13px;border:0}
+#modes button:not([aria-pressed=true]){background:transparent}
+#modes button:hover:not([aria-pressed=true]){background:#f7f6ef}
+#hint{font-size:13px;line-height:1.45;margin:0 0 12px;color:#455452}
+#hint b{color:var(--ink)}#hint span{color:#b13c23;font-weight:bold}
+#macros{grid-template-columns:repeat(4,minmax(0,1fr))}
+#macros,#patches{display:grid;gap:10px;margin-bottom:12px}
+#patches{grid-template-columns:repeat(6,minmax(0,1fr))}
+#assign label{font:11px var(--mono);letter-spacing:.04em}
+#assign select{width:100%;margin-top:5px;padding:0 5px}
+#assign{padding:10px 0 16px}
+#assign p{max-width:84ch;margin:0 0 12px}
+#assign summary{margin:0 0 9px}
+#assign[open] summary{color:#b13c23}
+#assign button{font-size:12px}
+#number{background:var(--paper);border:0;border-radius:12px;padding:22px;color:var(--ink);box-shadow:0 7px 32px #0004}
+#number::backdrop{background:#0b181aaa}
+#hz{width:130px;font:bold 29px var(--mono);background:#112e30;color:#ffdd79;border:none;border-radius:5px;padding:6px 12px}
+#number .row{margin-top:14px;gap:8px}
+#number button[type=submit]{background:var(--ink);color:white}
+@media(max-width:940px){#patches{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+ #modes{width:100%;gap:1px}#modes button{flex:1;font-size:12px;padding:0 3px}
+ #macros,#patches{grid-template-columns:repeat(2,minmax(0,1fr))}#hint{font-size:12px}
+}
+#size{display:flex;gap:4px}#size button{min-height:31px}
+[hidden]{display:none!important}
+.trace text{font-family:Menlo,Consolas,monospace;font-weight:600;letter-spacing:0;pointer-events:none}
+.trace{touch-action:none;cursor:crosshair;outline:none}
+.trace:focus-visible .glass{stroke:#faf7df;stroke-width:4}
+#scopeGuide{color:#fbf9ed;background:#172d2f}
+#scopeGuide p{color:#d2e0d9;font-size:13px}
+#scopeGuide button{color:#91e4c6;border:none;padding:0;background:transparent;min-height:20px;margin-bottom:6px;font-size:15px}
+#reader{border:none;width:min(940px,96vw);max-width:96vw;padding:12px;background:#1a3033;color:white;border-radius:12px}
+#reader::backdrop{background:#071213cf}
+#reader svg{width:100%;max-height:70vh;display:block}
+#reader .row{margin-top:12px;gap:4px}
+#reader button{color:#dbebe5;background:transparent;border-color:#58736b}
+#reader button[aria-pressed=true]{color:#102821;background:#8be3c9}
+#reader .micro{color:#b6d6cc;font-size:10px}
+@media(max-width:600px){
+ #size button,#reader button{font-size:11px;padding:0 6px}
+ #size button{min-height:26px}
+ #reader{padding:7px}
+}
+@page{size:A4 landscape;margin:0}
+@media print{body{background:white}main{display:none}#sheet{display:block}.proof{width:297mm;height:209mm;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6mm;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}.proof:last-child{break-after:auto}.proof .line{height:2mm;width:50mm;border:1pt solid black;border-top:0} }
+</style></head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 44 31" fill="none" stroke="#dc4a27" stroke-width="4" stroke-linejoin="bevel"><path d="M0 16H7L12 2L19 28L25 7L30 23L35 16H44M0 24H6L10 15M23 27L27 17L31 30L36 24H44"/></svg> MODUL.ARCORE</div><div id="size" role="group" aria-label="Compare panel sizes"><button id="wide" aria-pressed="true">Scope · 78 HP</button><button id="compact" aria-pressed="false">Compact · 64 HP</button></div></header>
+<div class="row top"><h1>BAMBAM <span>Core</span> <i>+</i> Fracas</h1>
+<div id="modes" role="group" aria-label="Compare encoder layouts">
+<button data-mode="full">Full row</button><button data-mode="once">One turn</button>
+</div></div>
+<p id="hint"></p>
+<div class="row toolbar">
+<div class="transport"><select id="preset" aria-label="Set all controls to a reference sound" title="Browser reference · repositions all knobs"></select><span id="tempo"></span>
+<button id="strike">HIT</button><button id="repeat" aria-pressed="false">▶ Loop</button><label>VOL<input id="vol" type="range" min="0" max="100" value="28" aria-label="Monitor volume"></label>
+</div><div class="toolset">
+<button id="mono" aria-pressed="false">Mono</button><button id="reset">Reset</button><button id="link" aria-pressed="true">Fracas linked</button><button id="plugs" aria-pressed="false">Plug test</button><button id="zoom" aria-pressed="false">Enlarge</button><button id="print">Print 1:1</button></div></div>
+<div class="rack"><div class="rails"><div id="device"></div></div></div>
+<aside>
+<section id="readout" aria-live="polite"><div class="read"><b id="part"></b><output id="value"></output></div><p id="detail"></p></section>
+<section id="scopeGuide"><button id="openReader">Expand waveform ↗</button><p>Press View to cycle through Mix, Attack, Layers and Fold. Drag on the trace to hold a time. Tap the cursor again to release.</p></section>
+<section class="scope" hidden><svg class="screen" viewBox="0 0 760 432" aria-label="Browser waveform"></svg></section>
+<section id="lesson"><h3>Play M1–M4 on any page</h3><p>Press a black M knob, then tap a silver encoder to copy its assignment. Or turn the M knob to browse all 42 parameters and press again to save.</p></section>
+</aside>
+<div class="foot"><span>Drag vertically · Press Pitch, Sweep or Gap on Tune to type · Arrows for one step · Space to hit</span><span>37 pots · 4 performance knobs · 6 page encoders · 26 jacks</span></div>
+<details id="assign"><summary>Performance knobs &amp; Play assignments</summary>
+<p>M1–M4 stay available across pages. Play recalls six more assignments on the silver encoders. Changing an assignment leaves the sound alone. Both sets are saved in this browser.</p>
+<div id="macros"></div><div id="patches"></div><button id="defaults">Restore factory assignments</button>
+</details>
+<details><summary>Panel hardware and fit</summary><div class="choices">
+<section><h3>Core · 54 or 40 HP</h3><p>Tune puts both pitches, Sweep, Gap and both detunes on one page. Choose a layer and tap Voice, Shape, Scan or Side for its sound settings. C uses Shape for noise color. Press a silver encoder in Play to change its assignment. Only the browser reference picker and Reset reposition pots.</p></section>
+<section><h3>Fracas · 24 HP</h3><p>The amber half folds and the coral half grinds. Each send pot sits above its own switch. Mute a send and bring it back at the same gain. Disconnect the link to hear Core alone. The sockets explain the planned wiring. External audio and CV are not simulated.</p></section>
+<section><h3>Two plates · one scale</h3><p>Print either Core and Fracas at 100% and check the 50 mm line. Try 12 mm caps on Core including M1–M4, 11 mm on Fracas, 10 mm silver encoder caps and 8 mm plastic trims. Use 10 mm plugs. The closest cap edges are 9 mm apart. Check the send row and lower encoders with cables installed. The 54 HP Core adds a 95 × 54 mm screen. The drawings are provisional.</p></section>
+</div></details>
+</main>
+<dialog id="reader" aria-label="Expanded scope">
+<svg viewBox="0 0 760 432" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="row"><button id="nextView">View ↻</button><div class="toolset"><button id="scopeHit">HIT</button><button id="scopeLoop" aria-pressed="false">▶ Loop</button><button id="shut">Close</button></div></div>
+<div class="row micro">Drag the trace to hold time · Tap the cursor or press Enter to release</div>
+</dialog>
+<dialog id="number"><form id="numeric">
+<h3 id="numericName"></h3><label><input id="hz" type="number" step="1" required aria-labelledby="numericName"> <span id="unit"></span></label>
+<div class="row"><button id="close" type="button">Cancel</button><button type="submit">Set value</button></div>
+</form></dialog><section id="sheet"></section>
+<script id="synth">
+'use strict';
+// One trigger for the three layers. Times are in ms, B delay is a percentage of one beat.
+// A = tune / sweep / fall / length / level. B = tune / gap / rise / length / level.
+// C = ring / noise / delay / length / level. Stereo = width %, detune per tap in cents.
+const patches = [
+  {name:'Frenchcore', bpm:200, a:[55,200,13,148,94], b:[49,43,6,173,77], c:[1820,37,0,29,54],
+   send:[false,true,false], fx:[79,82,27,715,78,79], stereo:[60,7]},
+  {name:'Industrial', bpm:172, a:[48,174,26,242,80], b:[45,5,2,320,58], c:[520,44,5,280,92],
+   send:[true,true,true], fx:[54,-80,-35,395,76,65], stereo:[75,13]},
+  {name:'Reverse bass', bpm:190, a:[58,174,9,119,87], b:[55,27,76,241,81], c:[2900,68,0,16,24],
+   send:[false,true,false], fx:[41,48,13,950,59,68], stereo:[50,5]},
+  {name:'Steel drum', bpm:148, a:[72,174,32,280,84], b:[72,0,2,180,0], c:[696,8,0,214,78],
+   send:[false,false,true], fx:[62,-56,42,1800,37,66], stereo:[65,0]}
+];
+const rate=48000, os=4, fs=rate*os, tau=2*Math.PI;
+const clamp=(x,low=0,high=1)=>Math.max(low,Math.min(x,high));
+// Static cycles share one phase accumulator per voice with the original shapes.
+// Construct the tables once. The last sample wraps to the first for interpolation.
+const tableSize=2048;
+function cycle(wave){
+  const data=new Float32Array(tableSize+1);
+  let peak=0;
+  for(let j=0;j<tableSize;j++){
+    data[j]=wave(tau*j/tableSize);
+    peak=Math.max(peak,Math.abs(data[j]));
+  }
+  for(let j=0;j<tableSize;j++)data[j]/=peak;
+  data[tableSize]=data[0];
+  return data;
+}
+const tables={
+  Square:cycle(t=>{
+    let s=0;
+    for(let k=1;k<=47;k+=2)s+=Math.sin(k*t)/k;
+    return s;
+  }),
+  Octave:cycle(t=>Math.sin(t)+.68*Math.sin(2*t)+.36*Math.sin(4*t)+.17*Math.sin(8*t)),
+  'Hard sync':cycle(t=>{
+    // Sine at 3.5 times the fundamental, restarted at each period. Use the
+    // first 48 AC terms of its cosine series to avoid a DC step at the reset.
+    let s=0;
+    for(let k=1;k<=48;k++)s+=Math.cos(k*t)/(3.5**2-k*k);
+    return s;
+  }),
+  'FM growl':cycle(t=>.48*Math.sin(t)+Math.sin(t+2.35*Math.sin(3*t))),
+  Vowel:cycle(t=>Math.sin(t)+.67*Math.sin(10*t)+.36*Math.sin(11*t)
+    +.42*Math.sin(23*t)+.23*Math.sin(24*t))
+};
+const cycles=Object.values(tables);
+const basicShapes=['Sine','Triangle','Saw','Pulse'];
+const pitchedShapes=[...basicShapes,...Object.keys(tables),'Brown Noise'];
+// Tabasseur's built-in Brown Noise, as distinct from the free noise on C.
+// See Eurozic src/tabasseur/tabasseur_wavetable.cpp, genBrownNoise and makeBuiltin.
+const brownShape=pitchedShapes.indexOf('Brown Noise');
+const frameCount=65, lastFrame=frameCount-1, brownBands=[];
+function brownPhase(seed,k){
+  let x=seed^Math.imul(k,2246822519);
+  x=Math.imul(x^(x>>>15),2246822519);
+  x=Math.imul(x^(x>>>13),3266489917);
+  x=(x^(x>>>16))>>>0;
+  return Math.fround(Math.fround(x/4294967296)*Math.fround(tau));
+}
+// Inverse radix-2 transform. The spectrum already includes the amplitude
+// scale, so the real part of the unscaled result is one cycle.
+function inverseCycle(re,im){
+  for(let i=1,j=0;i<tableSize;i++){
+    let bit=tableSize>>1;
+    while(j&bit){j^=bit;bit>>=1}
+    j^=bit;
+    if(j>i){
+      const r=re[i],s=im[i];
+      re[i]=re[j];im[i]=im[j];re[j]=r;im[j]=s;
+    }
+  }
+  for(let len=2;len<=tableSize;len*=2){
+    const c=Math.cos(tau/len),s=Math.sin(tau/len),half=len/2;
+    for(let i=0;i<tableSize;i+=len){
+      let a=1,b=0;
+      for(let j=i;j<i+half;j++){
+        const k=j+half,u=a*re[k]-b*im[k],v=a*im[k]+b*re[k];
+        re[k]=re[j]-u;im[k]=im[j]-v;re[j]+=u;im[j]+=v;
+        const next=a*c-b*s;b=b*c+a*s;a=next;
+      }
+    }
+  }
+}
+function brownBand(level){
+  if(brownBands[level])return brownBands[level];
+  const frames=[],re=new Float64Array(tableSize),im=new Float64Array(tableSize);
+  let energy=0;
+  for(let k=1;k<512;k++)energy+=.5/(k*k);
+  const gain=.25/Math.sqrt(energy);
+  for(let frame=0;frame<frameCount;frame++){
+    const seed=Math.imul(Math.round(frame*63/lastFrame),2654435761)+12345;
+    re.fill(0);im.fill(0);
+    for(let k=1;k<(512>>level);k++){
+      const phase=brownPhase(seed,k),amp=.5*gain/k;
+      re[k]=re[tableSize-k]=amp*Math.sin(phase);
+      im[k]=-amp*Math.cos(phase);im[tableSize-k]=-im[k];
+    }
+    inverseCycle(re,im);
+    const data=new Float32Array(tableSize+1);
+    data.set(re);data[tableSize]=data[0];frames.push(data);
+  }
+  brownBands[level]=frames;
+  return frames;
+}
+function readBrown(level,t,position){
+  const frames=brownBand(level),f=position*lastFrame;
+  const j=Math.min(lastFrame-1,Math.floor(f)),a=frames[j],b=frames[j+1];
+  const pos=t*tableSize,k=Math.min(tableSize-1,Math.floor(pos)),u=pos-k;
+  const x=a[k]+u*(a[k+1]-a[k]),y=b[k]+u*(b[k+1]-b[k]);
+  return x+(f-j)*(y-x);
+}
+// Thin the spectrum smoothly on the high part of a pitch drop. At bass
+// tunings the complete table fits below the oversampled Nyquist frequency.
+function brownSample(t,dt,position){
+  let edge=dt*512,level=0;
+  while(edge>.5){level++;edge*=.5}
+  const x=readBrown(level,t,position);
+  return edge<=.25?x:x+(4*edge-1)*(readBrown(level+1,t,position)-x);
+}
+function scanPosition(scan,seconds){
+  if(scan.mode==='hold')return scan.start;
+  const fraction=clamp(seconds*1000/scan.time);
+  const ramp=scan.mode==='return'?1-Math.abs(2*fraction-1):fraction;
+  return scan.start+ramp*(scan.end-scan.start);
+}
+function scanSample(q,phase,step,position){
+  const a=oscillator(q.shape,phase,step,position);
+  if(q.shape===brownShape||!position)return a;
+  const b=oscillator(q.scan.target,phase,step);
+  return a+position*(b-a);
+}
+
+const layerShapes=[pitchedShapes,pitchedShapes,['Twin','Bell','Plate','Spring']];
+const noiseColors=['Tuned','White','Pink','Brown'];
+const clippers=['Clip','Diode','Fuzz','Warm'];
+const bankNames=['Classic','Plus','Waves','Motion','Side'];
+const banks=[patches.map(p=>p.name),['Wide tail','Steel press','Aftershock','Scrap yard'],
+  ['Rumble','Sync press','Talkback','Arc flash'],['Brown tail','Brown hit','Undertow','Switchback'],
+  ['Reanimated','Iron shell','Ghost tail','Shrapnel']];
+function channel(i){
+  return {shape:0,count:1,stack:75,cents:[12,23,17][i],pan:90,fold:0,widen:0,sideDrive:0,
+    clip:i,drive:0,anchor:i===1,direct:true,grind:false,levels:[100,100,100],color:0,
+    scan:{mode:'hold',start:0,end:1,time:i===0?55:155,target:pitchedShapes.indexOf(i===0?'FM growl':'Vowel')}};
+}
+function patchAt(i) {
+  const p={...JSON.parse(JSON.stringify(patches[i%4])), on:[true,true,true], bypass:false,
+    channels:[0,1,2].map(channel),grind:[48,65,880,35,6100,54],muteGrind:false,muteSide:false,solo:-1};
+  if(i<4)return p;
+  const [a,b,c]=p.channels;
+  p.name=banks[Math.floor(i/4)][i%4];
+  if(i===4){
+    Object.assign(a,{drive:32});
+    Object.assign(b,{shape:2,count:7,cents:31,drive:25,levels:[88,67,100]});
+    Object.assign(c,{shape:1,grind:true,drive:17,levels:[80,100,48]});
+    p.stereo=[90,7];p.fx=[66,72,15,820,63,59];p.grind=[33,51,1700,30,6800,38];
+  }else if(i===5){
+    Object.assign(a,{count:3,drive:46,grind:true,levels:[85,100,55]});
+    Object.assign(b,{clip:3,drive:47,levels:[100,77,100]});
+    Object.assign(c,{shape:2,count:5,drive:42,grind:true,levels:[45,45,73]});
+    p.send=[false,true,false];p.grind=[75,62,545,64,4300,49];p.fx[5]=46;
+  }else if(i===6){
+    Object.assign(a,{shape:1,drive:22});
+    Object.assign(b,{shape:1,count:5,fold:34,drive:19,grind:true,levels:[81,40,52]});
+    Object.assign(c,{direct:false,grind:true});
+    p.stereo=[85,13];p.grind=[44,81,332,58,3850,45];p.fx[5]=46;
+  }else if(i===7){
+    Object.assign(a,{clip:3,drive:42});
+    Object.assign(c,{shape:3,count:9,cents:34,drive:37,grind:true,levels:[73,64,65]});
+    p.c=[598,20,7,238,76];p.stereo=[98,9];p.grind=[56,86,1250,76,7300,46];p.fx[5]=47;
+  }else if(i===8){
+    a.shape=pitchedShapes.indexOf('Octave');
+    Object.assign(b,{shape:pitchedShapes.indexOf('FM growl'),count:3,cents:16,stack:48});
+    Object.assign(c,{color:3,grind:true,levels:[72,100,60]});
+    p.c=[420,92,9,245,80];p.fx=[29,56,12,690,33,42];p.grind=[34,24,370,41,2700,35];
+  }else if(i===9){
+    Object.assign(a,{shape:pitchedShapes.indexOf('Hard sync'),drive:14,grind:true});
+    b.shape=pitchedShapes.indexOf('Square');
+    Object.assign(c,{color:2,shape:2,grind:true,levels:[74,100,54]});
+    p.c=[510,65,20,180,69];p.send=[false,true,false];p.fx[5]=41;
+    p.grind=[46,32,1180,50,5700,36];
+  }else if(i===10){
+    Object.assign(b,{shape:pitchedShapes.indexOf('Vowel'),count:3,cents:12,stack:36});
+    c.color=1;p.fx=[18,42,18,1190,25,35];p.stereo=[85,9];
+  }else if(i===11){
+    Object.assign(a,{shape:pitchedShapes.indexOf('FM growl'),drive:18});
+    Object.assign(c,{color:1,grind:true,levels:[67,100,64]});
+    p.c=[1040,54,3,118,81];p.fx[5]=43;p.grind=[40,80,2650,51,9300,33];
+  }else if(i===12){
+    b.shape=brownShape;
+    Object.assign(b.scan,{mode:'sweep',start:3/64,end:23/64,time:146});
+    p.fx=[57,34,8,735,59,76];p.stereo=[78,9];
+  }else if(i===13){
+    Object.assign(a,{shape:brownShape,drive:36,grind:true});
+    Object.assign(a.scan,{mode:'sweep',start:52/64,end:43/64,time:48});
+    p.send=[false,true,false];p.c[4]=37;p.fx[5]=42;
+    p.grind=[62,49,1140,46,6900,49];
+  }else if(i===14){
+    Object.assign(b,{shape:brownShape,count:5,stack:56,cents:21,drive:18});
+    Object.assign(b.scan,{mode:'return',start:11/64,end:31/64,time:202});
+    p.fx=[49,41,23,1260,45,63];p.stereo=[87,11];
+  }else if(i===15){
+    Object.assign(a.scan,{mode:'sweep',time:55,target:pitchedShapes.indexOf('Hard sync')});
+    b.shape=pitchedShapes.indexOf('Octave');
+    Object.assign(b.scan,{mode:'return',time:207,target:pitchedShapes.indexOf('Vowel')});
+    p.b=[53,26,34,265,80];p.c[4]=31;p.send=[false,true,false];p.fx[5]=39;
+  }else if(i===16){
+    // Keep the 200 BPM Frenchcore timing. Fold a bright single bass voice,
+    // give it almost no return drive and keep the clean 49 Hz sine under it.
+    Object.assign(a,{widen:12,sideDrive:18});
+    Object.assign(b,{fold:92,widen:78,sideDrive:48});
+    Object.assign(c,{widen:46,sideDrive:12});
+    p.fx=[91,86,9,735,3,69];p.stereo=[72,5];
+  }else if(i===17){
+    Object.assign(a,{drive:31,grind:true,widen:34,sideDrive:64});
+    Object.assign(b,{shape:2,widen:26,sideDrive:76});
+    Object.assign(c,{shape:2,color:2,widen:73,sideDrive:9});
+    p.send=[false,true,false];p.fx=[56,-72,-19,520,38,51];
+    p.grind=[65,27,1050,32,5700,31];p.stereo=[70,8];
+  }else if(i===18){
+    Object.assign(b,{shape:brownShape,widen:82,sideDrive:52});
+    Object.assign(b.scan,{mode:'return',start:16/64,end:55/64,time:215});
+    Object.assign(c,{color:3,widen:28,sideDrive:32});
+    p.fx=[65,64,5,890,11,45];p.stereo=[87,11];
+  }else if(i===19){
+    Object.assign(a,{widen:19,sideDrive:27});
+    Object.assign(c,{shape:3,color:1,widen:80,sideDrive:77});
+    p.c=[710,45,12,228,70];p.fx=[62,-56,42,1800,37,35];p.stereo=[78,0];
+  }
+  for(const q of [a,b])if(q.shape===q.scan.target)q.scan.target=0;
+  return p;
+}
+// A direct path and three parallel pairs of excess detectors.
+// Moving the middle knee *against* the outer two changes the shape within a hit.
+function knees(m) { return [1+.32*m,3-.60*m,5+.70*m]; }
+function fold(x,m,bias) {
+  const u=x+bias, a=Math.abs(u);
+  const h=a-2*Math.max(0,a-(1+.32*m))+2*Math.max(0,a-(3-.60*m))-2*Math.max(0,a-(5+.70*m));
+  return (u<0?-h:h)-bias;
+}
+// Biquad prototypes. Q=1/sqrt(2) for the low and high pass sections.
+function filter(kind,hz,q=Math.SQRT1_2) {
+  const w=tau*hz/fs, k=Math.cos(w), s=Math.sin(w)/(2*q), g=1/(1+s);
+  const b0=(kind==='bp'?s:kind==='hp'?(1+k)/2:(1-k)/2)*g;
+  const b1=kind==='bp'?0:kind==='hp'?-2*b0:2*b0, b2=kind==='bp'?-b0:b0;
+  const a1=-2*k*g, a2=(1-s)*g;
+  let z1=0,z2=0;
+  return x=>{ const y=b0*x+z1; z1=b1*x-a1*y+z2; z2=b2*x-a2*y; return y; };
+}
+// Smooth the discontinuities of the two sharp sources before the nonlinear stages.
+function edge(t,w){
+  if(t<w){const x=t/w;return 2*x-x*x-1}
+  if(t>1-w){const x=(t-1)/w;return x*x+2*x+1}
+  return 0;
+}
+function oscillator(shape,phase,step,position=0){
+  if(!shape)return Math.sin(tau*phase);
+  const t=phase-Math.floor(phase);
+  if(shape===brownShape)return brownSample(t,step,position);
+  if(shape===1)return 1-4*Math.abs(t-.5);
+  if(shape===2)return 2*t-1-edge(t,step);
+  if(shape===3)return (t<.35?1:-1)+edge(t,step)-edge((t+.65)%1,step)+.30;
+  const data=cycles[shape-basicShapes.length],pos=t*tableSize;
+  const k=Math.min(tableSize-1,Math.floor(pos));
+  return data[k]+(pos-k)*(data[k+1]-data[k]);
+}
+// Noise runs at the oversampled rate, once per hit, independently of the
+// pitched oscillators. Each render starts with the same seed for comparisons.
+function noiseSource(color,ring){
+  let seed=127;
+  function white(){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    return seed/2147483648-1;
+  }
+  if(!color){
+    const grit=filter('bp',Math.min(8000,ring*2.7),.9);
+    return ()=>grit(white())*3.1;
+  }
+  const hp=filter('hp',38);
+  if(color===1){
+    const lp=filter('lp',16500);
+    return ()=>hp(lp(white()))*1.65;
+  }
+  // Brown uses one leaky integrator. Pink sums the same process at octave
+  // intervals, weighting each pole to contribute equal noise power.
+  const poles=[];
+  for(let f=24;f<=(color===2?24576:24);f*=2){
+    const a=1-Math.exp(-tau*f/fs);
+    poles.push({a,gain:Math.sqrt((2-a)/a),value:0});
+  }
+  const gain=color===2?.094:1.04;
+  return ()=>{
+    const x=white();
+    let sum=0;
+    for(const pole of poles){
+      pole.value+=pole.a*(x-pole.value);
+      sum+=pole.gain*pole.value;
+    }
+    return gain*hp(sum);
+  };
+}
+function metal(shape,t){
+  if(shape===1)return .62*Math.sin(t)+.36*Math.sin(2.01*t)+.21*Math.sin(3.76*t);
+  if(shape===2)return .51*Math.sin(t)+.38*Math.sin(1.59*t)+.33*Math.sin(2.71*t);
+  if(shape===3)return .52*Math.sin(t)+.43*Math.sin(1.071*t)+.29*Math.sin(2.49*t);
+  return .69*Math.sin(t)+.46*Math.sin(t*1.467);
+}
+// Each saturator is after the local source and before the amplitude envelope.
+// The original rounded A and C stages remain in circuit with Drive at zero.
+function shaper(i,q){
+  const d=q.drive*.01;
+  return x=>{
+    const orig=i===0?Math.tanh(2.4*x):i===2?Math.tanh(1.7*x):x;
+    if(!d)return orig;
+    const v=x*(1+10*d);
+    let hot;
+    switch(q.clip){
+      case 0: hot=clamp(v,-1,1);break;
+      case 1: hot=v>0?.66*Math.tanh(v*1.55):Math.tanh(v*.77);break;
+      case 2: hot=Math.sign(v)*Math.tanh(5*Math.max(0,Math.abs(v)-.85*d));break;
+      default: hot=v/(1+Math.abs(v))*(1+1/(1+10*d));
+    }
+    return orig+(hot-orig)*Math.sqrt(d);
+  };
+}
+// Reset every head on the trigger. A follows the integral of the pitch sweep,
+// B starts at Gap, C multiplies the resonant frequencies but leaves noise centered.
+function layer(i,q){
+  const ratios=[[],[1],[.39,1],[.23,.59,1],[.16,.41,.69,1]][(q.count-1)/2];
+  const heads=[], amount=.008*q.stack, drive=shaper(i,q);
+  const phases=[.14,-.18,.39,-.39,-.11,.26,-.32,.095];
+  if(amount)ratios.forEach((f,j)=>{
+    for(const sign of [-1,1])heads.push({
+      r:2**(sign*f*q.cents/1200),phase:phases[heads.length]*(i===0?.34:1),
+      pan:sign*(j%2?-1:1)*(.36+.64*f)*q.pan*.01
+    });
+  });
+  const norm=1/Math.sqrt(1+heads.length*amount*amount);
+  const sample=(t,dt,position)=>{
+    const x=i===2?metal(q.shape,tau*t):scanSample(q,t,dt,position);
+    if(!q.fold)return x;
+    const u=x*(1+.06*q.fold);
+    return 1-Math.abs(((u+13)%4)-2);
+  };
+  // Reuse a single pair throughout the oversampled render.
+  const out={m:0,s:0};
+  return (amp,t,dt,seconds,noiseMix=0,noise=0)=>{
+    if(!amp){out.m=out.s=0;return out}
+    const position=i===2?0:scanPosition(q.scan,seconds);
+    let m=sample(t,dt,position),s=0;
+    for(const h of heads){
+      const x=amount*sample(t*h.r+h.phase,dt*h.r,position);
+      m+=x;s+=h.pan*x;
+    }
+    m=norm*m*(1-noiseMix)+noiseMix*noise;s*=norm*(1-noiseMix);
+    out.m=amp*drive(m);
+    out.s=s?amp*.5*(drive(m+s)-drive(m-s)):0;
+    return out;
+  };
+}
+// A second parallel path. Rectification introduces an octave, then a
+// resonant band is driven into a symmetrical hard clipper. Remove DC and lows.
+function grinder([push,octave,freq,res,cut,level]){
+  const hp=filter('hp',82),bp=filter('bp',freq,.65+res*.082);
+  const lp=filter('lp',cut),lo1=filter('hp',145),lo2=filter('hp',145);
+  const blend=octave*.01, pre=.85+push*.077;
+  return x=>{
+    const v=hp(x+blend*(Math.abs(x)-x));
+    const clip=clamp(pre*(v+4.4*bp(v)),-1,1);
+    return .0075*level*lo2(lo1(lp(clip)));
+  };
+}
+// A separate phase network and saturator for each Direct tap. This uses
+// Eurozic SideMaker's filter corners at 4x, with the amount AFTER the shaper.
+const sidePoles=[250,700,2000,5600].map(hz=>{
+  const t=Math.tan(Math.PI*hz/fs);
+  return (t-1)/(t+1);
+});
+function layerSide(q){
+  if(!q.direct||!q.levels[0]||!q.widen)return null;
+  const hp1=filter('hp',150,.5412),hp2=filter('hp',150,1.3066);
+  const z=new Float64Array(sidePoles.length);
+  const d=q.sideDrive*.01,amount=.0065*q.widen;
+  return input=>{
+    let x=hp2(hp1(input));
+    for(let i=0;i<sidePoles.length;i++){
+      const y=sidePoles[i]*x+z[i];
+      z[i]=x-sidePoles[i]*y;
+      x=y;
+    }
+    return amount*(x+d*(Math.tanh((1+9*d)*x)-x));
+  };
+}
+function render(p,external=null,captureLayers=false) {
+  const n=Math.round(60*rate/p.bpm), period=n/rate;
+  const [fa,drop,fall,da,va]=p.a, [fb,gap,attack,db,vb]=p.b, [fc,noise,lag,dc,vc]=p.c;
+  const [gain,move,shift,hz,drive,ret]=p.fx;
+  const [A,B,C]=p.on.map((on,i)=>on&&(p.solo<0||p.solo===i));
+  const [aLayer,bLayer,cLayer]=p.channels.map((q,i)=>layer(i,q));
+  const [ma,mb,mc]=p.channels.map(q=>q.direct?q.levels[0]/100:0);
+  const [xa,xb,xc]=p.channels.map((q,i)=>p.send[i]?q.levels[1]/100:0);
+  const [ga,gb,gc]=p.channels.map(q=>q.grind?q.levels[2]/100:0);
+  const grind=!p.muteGrind&&p.grind[5]&&(ga||gb||gc)?grinder(p.grind):null;
+  const sub1=filter('hp',155),sub2=filter('hp',155);
+  const color1=filter('lp',15800,.5412),color2=filter('lp',15800,1.3066);
+  const unison=new Float32Array(n);
+  const panActive=p.channels.some(q=>q.count>1&&q.pan&&q.stack&&q.direct);
+  const [sa,sb,sc]=p.muteSide?[]:p.channels.map(layerSide);
+  const localSide=sa||sb||sc?new Float32Array(n):null;
+  const sideLP1=filter('lp',15800,.5412),sideLP2=filter('lp',15800,1.3066);
+  const delay=period*gap/100;
+  const lenB=Math.min(db*.001,period-delay);
+  const sweep=fall*.001, bend=move*.01, bias=shift*.005;
+  const hp1=filter('hp',120),hp2=filter('hp',120);
+  const bp=filter('bp',hz,2.1), tone=filter('lp',6800);
+  const dcBlock=filter('hp',14), low1=filter('lp',15800,.5412),low2=filter('lp',15800,1.3066);
+  const tap1=filter('lp',15800,.5412),tap2=filter('lp',15800,1.3066);
+  const nextNoise=noiseSource(p.channels[2].color,fc);
+  const audio=new Float32Array(n), motion=new Float32Array(n), send=new Float32Array(n);
+  // Optional scope taps, after the envelopes and before the route switches.
+  const taps=captureLayers?[0,1,2].map(()=>new Float32Array(n)):null;
+  const returnGain=p.bypass?0:ret*.0088;
+  // Keep the classic B clock unless the new level or solo removes its send.
+  const followB=xb>0&&(p.solo<0||p.solo===1);
+  const rise=Math.min(.82*lenB,attack*.001);
+  const ampA=A?va*.01:0,ampB=B?vb*.01:0,ampC=C?vc*.01:0;
+  for(let i=0;i<n*os;i++){
+    const t=i/fs, b=t-delay;
+    // The trigger restarts both pitches. A has a fast snap over a slower drop.
+    const u=t*1000/da;
+    const ea=clamp(t/.00028)*Math.exp(-2.8*u)*clamp((1-u)*7);
+    const pitchA=fa*t+drop*sweep*(1-Math.exp(-t/sweep))+1.16*(1-Math.exp(-t/.0013));
+    const a=aLayer(ampA*ea,pitchA,(fa+drop*Math.exp(-t/sweep)+1.16/.0013*Math.exp(-t/.0013))/fs,t);
+    const v=clamp(b/lenB);
+    const eb=clamp(b/rise)*(.99-.28*v)*clamp((1-v)*6);
+    const sine=Math.sin(tau*fb*b);
+    const bass=bLayer(ampB*eb,fb*b,fb/fs,b);
+    const fundamental=ampB*eb*sine;
+    const directB=p.channels[1].anchor?fundamental+sub2(sub1(bass.m-fundamental)):bass.m;
+    // A resonant strike and an inharmonic partner share a filtered noise burst.
+    const hiss=nextNoise();
+    const strike=t-lag*.001,z=strike*1000/dc;
+    const ec=clamp(strike/.00016)*Math.exp(-3.9*Math.max(0,z))*clamp((1-z)*8);
+    const c=cLayer(ampC*ec,fc*strike,fc/fs,strike,noise*.01,hiss);
+    const m=bend*(2*(followB?v:clamp(t/(Math.min(period,Math.max(da,dc+lag)*.001))))-1);
+    // Browser file input replaces only the B send. Keep the oscillator on its direct out.
+    let srcB=bass.m;
+    if(external && b>=0) {
+      const j=b*rate,k=Math.floor(j),s=external[k]||0;
+      srcB=ampB*eb*(s+(j-k)*((external[k+1]||0)-s));
+    }
+    const input=xa*a.m+xb*srcB+xc*c.m;
+    const folded=fold((.5+.075*gain)*input,m,bias);
+    const peaked=folded+3.6*bp(folded);
+    const wet=hp2(hp1(tone(Math.tanh((.65+.058*drive)*peaked))));
+    const returns=returnGain*wet+(grind?grind(ga*a.m+gb*bass.m+gc*c.m):0);
+    const mix=.93*ma*a.m+.84*mb*directB+.52*mc*c.m+returns;
+    // The mix is linear. Output pad and end ramp belong to the audition tool.
+    const y=low2(low1(dcBlock(mix)));
+    const tap=tap2(tap1(returns));
+    const pan=panActive?color2(color1(.93*ma*a.s+.84*mb*bass.s+.52*mc*c.s)):0;
+    // Only linear operations follow the three independent Side drives.
+    const local=localSide?sideLP2(sideLP1(
+      (sa ? .93*ma*sa(a.m) : 0)+(sb ? .84*mb*sb(directB) : 0)+(sc ? .52*mc*sc(c.m) : 0)
+    )):0;
+    if(i%os===os-1) {
+      const j=(i+1)/os-1;
+      audio[j]=.40*clamp(y,-2.36,2.36)*clamp((n-1-j)/(rate*.004));
+      send[j]=.40*tap;
+      unison[j]=.40*pan;
+      if(localSide)localSide[j]=.40*local;
+      motion[j]=m;
+      if(taps){taps[0][j]=a.m;taps[1][j]=bass.m;taps[2][j]=c.m}
+    }
+  }
+  return {audio,motion,delay,period,send,unison,localSide,taps};
+}
+// The original kick remains Mid. Returns, unison and layer Side share one final filter.
+// A 1201-tap symmetric Blackman-Harris high-pass at 48 kHz. Stopband ends
+// at 240 Hz, transition midpoint 400 Hz. Store one half and the centre.
+const half=600;
+const highPass=Float64Array.from({length:half+1},(_,k)=>{
+  const a=Math.PI*k/half;
+  const win=.35875+.48829*Math.cos(a)+.14128*Math.cos(2*a)+.01168*Math.cos(3*a);
+  return k===0?1-800/rate:-win*Math.sin(tau*400*k/rate)/(Math.PI*k);
+});
+function spread(send,cents,unison=null,localSide=null){
+  const n=send.length, shifted=new Float32Array(n+2*half), side=new Float32Array(n);
+  const ratio=2**(cents/1200);
+  function read(j){
+    if(j<0||j>=n-1)return 0;
+    const k=Math.floor(j);
+    return send[k]+(send[k+1]-send[k])*(j-k);
+  }
+  // Both read heads reset per kick. The 8 ms offset keeps the faster one
+  // causal even at +20 cents for the longest supported beat (600 ms).
+  const end=n-2*half-1;
+  for(let i=0;i<end;i++){
+    const down=read(i/ratio),up=read((i-.008*rate)*ratio);
+    const fade=clamp((end-i)/(.006*rate));
+    // Keep the start of even a short texture hit. Like the effects, the
+    // generated Side runs through the full filter delay. FX tune skips it.
+    shifted[i+2*half]=(.60*(down-up)+(localSide?localSide[i]:0))*fade*fade*(3-2*fade);
+    // Compensate FIR delay on the direct voices, keeping the initial
+    // 12.5 ms centered before the pan signal fades in over 2.5 ms.
+    if(unison){
+      const attack=clamp(i/(rate*.0025));
+      shifted[i+2*half]+=unison[i+half]*attack*attack*(3-2*attack)*fade*fade*(3-2*fade);
+    }
+  }
+  // Filter AFTER transposition and the tail fade. Keep the entire impulse
+  // response inside the beat so a cut at the loop point cannot reintroduce bass.
+  for(let i=0;i<n;i++){
+    const j=i+half;
+    let s=highPass[0]*shifted[j];
+    for(let k=1;k<=half;k++)s+=highPass[k]*(shifted[j-k]+shifted[j+k]);
+    side[i]=s;
+  }
+  return side;
+}
+function matrix(mid,wide,width){
+  const n=mid.length, side=new Float32Array(n),left=new Float32Array(n),right=new Float32Array(n);
+  // One fixed trim for the whole Side stem. Independent L/R clipping would spoil both mono and bass.
+  let trim=1;
+  for(let i=0;i<n;i++)if(wide[i])trim=Math.min(trim,(.98-Math.abs(mid[i]))/Math.abs(wide[i]));
+  for(let i=0;i<n;i++){
+    side[i]=wide[i]*trim*width*.01;
+    left[i]=mid[i]+side[i];right[i]=mid[i]-side[i];
+  }
+  return {left,right,side};
+}
+// A frame can contain several edits. The highest stage includes all cheaper work.
+const REMIX=1, RETUNE=2, SYNTHESIZE=3;
+function renderMix(p,{stage=SYNTHESIZE,previous,external=null,captureLayers=false}={}){
+  const stems=stage===SYNTHESIZE?render(p,external,captureLayers):previous;
+  const wide=stage>=RETUNE?spread(stems.send,p.stereo[1],stems.unison,stems.localSide):stems.wide;
+  return {...stems,wide,...matrix(stems.audio,wide,p.stereo[0])};
+}
+
+// Both offline pages crossfade edits at the playing position. Only a trigger
+// starts from zero. A one-shot must never wrap around during a late edit.
+function createPlayer(ramp){
+  let current=null;
+  function phaseAt(t){
+    const phase=Math.max(0,(t-current.origin)/current.period);
+    return current.source.loop?phase%1:Math.min(1,phase);
+  }
+  function stop(at){
+    if(!current)return;
+    const {source,gain,start}=current;
+    current=null;
+    if(at<=start){source.stop(at);return}
+    gain.cancelScheduledValues(at);
+    gain.linearRampToValueAtTime(Math.min(1,(at-start)/ramp),at);
+    gain.linearRampToValueAtTime(0,at+ramp);
+    source.stop(at+ramp+.002);
+  }
+  function play(master,left,right,loop,keep){
+    if(keep&&!current)return;
+    const ctx=master.context,at=ctx.currentTime+.008;
+    const phase=keep?phaseAt(at):0;
+    if(phase===1)return;
+    const data=ctx.createBuffer(2,left.length,rate);
+    data.copyToChannel(left,0);data.copyToChannel(right,1);
+    const source=ctx.createBufferSource(),amp=ctx.createGain(),gain=amp.gain;
+    source.buffer=data;source.loop=loop;source.connect(amp).connect(master);
+    stop(at);
+    if(keep){gain.setValueAtTime(0,at);gain.linearRampToValueAtTime(1,at+ramp)}
+    source.onended=()=>{
+      source.disconnect();amp.disconnect();
+      if(current?.source===source)current=null;
+    };
+    const offset=phase*data.duration;
+    current={source,gain,start:at,period:data.duration,origin:at-offset};
+    source.start(at,offset);
+  }
+  return {play,stop,phaseAt,get current(){return current}};
+}
+// Quantize Mid and Side first so averaging the two PCM channels recovers
+// the very same integer samples as the mono export.
+function wav(samples,side=null){
+  const stride=side?4:2;
+  const size=stride*samples.length, bytes=new ArrayBuffer(44+size), view=new DataView(bytes);
+  const tag=(i,s)=>[...s].forEach((c,j)=>view.setUint8(i+j,c.charCodeAt(0)));
+  const u16=(i,v)=>view.setUint16(i,v,true),u32=(i,v)=>view.setUint32(i,v,true);
+  tag(0,'RIFF');u32(4,size+36);tag(8,'WAVEfmt ');u32(16,16);u16(20,1);u16(22,stride/2);
+  u32(24,rate);u32(28,rate*stride);u16(32,stride);u16(34,16);tag(36,'data');u32(40,size);
+  for(let i=0;i<samples.length;i++){
+    const m=Math.round(32767*samples[i]),s=side?Math.round(32767*side[i]):0;
+    view.setInt16(44+stride*i,m+s,true);
+    if(side)view.setInt16(46+stride*i,m-s,true);
+  }
+  return new Uint8Array(bytes);
+}
+</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const layers=['Punch','Bass','Texture'],letters='ABC',routeNames=['Direct','Fold','Grind'];
+const tones=['#ff815e','#ffcc57','#7cdcc2'], cool='#93d7e6',cream='#f1eddb';
+
+const wHP=n=>n*5.08-.3,H=128.5, ys=[21,43,65,87];
+let preset=12,p,edit=1,linked=true,patched=false;
+const player=createPlayer(.005);
+let sound,audioCtx,master,running=false,mono=false,queued=0;
+const drags=new Map();
+const defs={};
+function define(id,label,min,max,unit,tip,log=false,options=null){defs[id]={label,min,max,unit,tip,log,options}}
+function group(id,items){items.forEach((v,k)=>define(id+k,...v))}
+const level=['Level',0,100,'%','Controls the direct signal and both sends after the envelope.'];
+const length=(min,max)=>['Length',min,max,' ms','Sets the layer’s decay. In the demo the next beat ends this hit.'];
+group('a',[['Pitch',32,115,' Hz','Final pitch after the initial drop.'],['Sweep',0,420,' Hz','Pitch drop above the final note. The short attack snap stays in place.'],['Fall',3,62,' ms','Time scale of the punch pitch envelope.'],length(40,420),level]);
+group('b',[['Pitch',30,100,' Hz','Tune the bass and its clean sine together.'],['Gap',0,65,'%','Delay from the trigger as a fraction of one beat. At 50% the bass lands on the offbeat.'],['Rise',1,145,' ms','Fade in the tail for a reverse bass swell.'],length(30,520),level]);
+group('c',[['Ring',120,4200,' Hz','Tune the metallic resonances and the Tuned noise band.',true],['Noise',0,100,'%','Blend the pitched strike into a noise burst. At 100% only the noise remains.'],['Delay',0,180,' ms','Offset the strike from the punch.'],length(8,300),level]);
+group('f',[['Fold',0,100,'%','Push the selected layers across three moving pairs of fold points.'],['Motion',-100,100,'%','Reverse the fold sweep below zero. At zero the thresholds are stationary.'],['Bias',-100,100,'%','Change the symmetry of the fold.'],['Focus',120,3800,' Hz','Tune the resonant band after folding.',true],['Drive',0,100,'%','Clip the resonant signal before its low cut.'],['Level',0,100,'%','Return the Reanimator above its 120 Hz low cut.']]);
+group('g',[['Push',0,100,'%','Push the resonant signal into hard clipping.'],['Rectify',0,100,'%','Blend in full-wave rectification for an octave rasp.'],['Peak',120,3800,' Hz','Tune the resonant band before the clipper.',true],['Res',0,100,'%','Narrow the peak to emphasize ringing.'],['Tone',800,14000,' Hz','Roll off harsh treble after clipping.',true],['Level',0,100,'%','Return Grind above its 145 Hz low cut.']]);
+group('s',[['Width',0,100,'%','Scale the high-passed Side signal. The mono sum stays the same.'],['FX tune',0,20,' ct','Shift the copies of the combined returns in opposite directions.']]);
+const pathMap={a:'a',b:'b',c:'c',f:'fx',g:'grind',s:'stereo'};
+for(let i=0;i<3;i++){
+ const add=(prop,...args)=>define(i+prop,...args);
+ const choose=(prop,name,items,tip)=>add(prop,name,0,items.length-1,'',tip,false,items);
+ add('drive','Drive',0,100,'%','Local saturation before the three paths. Zero preserves the original shaping.');
+ choose('shape','Source',layerShapes[i],i===2?'Select the resonator model.':'Brown Noise plays Tabasseur’s pitched table. Select a different source to morph between two shapes.');
+ choose('count','Voices',[3,5,7,9],'Choose the total voices when Stack is raised. At zero Stack the center plays alone.');
+ add('stack','Stack',0,100,'%','Fade in the detuned pairs. At zero only the center voice plays. Edit → Voices chooses the stack size.');
+ add('cents','Detune',0,50,' ct','Set the outer pair’s pitch offsets. Single voices stay centered.');
+ add('pan','Spread',0,100,'%','Pan the extra voices on this layer’s Direct path.');
+ add('widen','Widen',0,100,'%','Blend in the phase-shifted signal after Side Drive. Works with one voice. Dry and Master Width must be up.');
+ add('sideDrive','Side drive',0,100,'%','Saturate this layer’s widening signal independently. Raise Widen to hear it. The center and sends stay unchanged.');
+ add('fold','Pre-fold',0,100,'%','Fold the source before stacking and local saturation.');
+ choose('clip','Clip',clippers,'Select a local drive curve. Raise Drive to hear it.');
+ choose('color','Color',noiseColors,'Brown here is a noise burst. Brown Noise on A and B tracks pitch.');
+ choose('anchor','Clean sub',['Off','On'],'Keep the clean sine beneath the processed bass on Direct.');
+ for(const [key,name] of [['start','Start'],['end','End']])add('scan.'+key,name,0,640,'','Position in the 65-frame Brown Noise table or blend between the two selected shapes.');
+ choose('scan.mode','Scan',['Hold','Sweep','Return'],'Hold one position, sweep once or travel to End and back. B starts after Gap.');
+ add('scan.time','Time',1,i?520:420,' ms','Total scan duration from this layer’s onset.');
+ choose('scan.target','Target',pitchedShapes,'Choose the destination of the morph. Brown Noise as a source uses its own frames.');
+ routeNames.forEach((name,j)=>add('levels.'+j,name,0,100,'%','Adjust this send without changing the level of the other paths. Its key must be lit.'));
+}
+function binding(obj,key){
+ const id=key[0];
+ if(pathMap[id])return [obj[pathMap[id]],Number(key[1])];
+ let q=obj.channels[+id];const parts=key.slice(1).split('.');
+ return parts.length===1?[q,parts[0]]:[q[parts[0]],parts[1]];
+}
+const modes=['hold','sweep','return'];
+function get(key,obj=p){
+ const [o,k]=binding(obj,key),x=o[k];
+ if(k==='count')return (x-3)/2;
+ if(k==='start'||k==='end')return Math.round(x*640);
+ if(k==='mode')return modes.indexOf(x);
+ return Number(x);
+}
+function resolution(k){return k==='a0'||k==='b0'?0.1:1}
+function quantize(v,step){return step===1?Math.round(v):Math.round(v*10)/10}
+function set(key,v){
+ const [o,k]=binding(p,key),d=defs[key];v=clamp(quantize(v,resolution(key)),d.min,d.max);
+ if(k==='count')v=v*2+3;
+ if(k==='start'||k==='end')v/=640;
+ if(k==='mode')v=modes[v];
+ if(k==='anchor')v=!!v;
+ o[k]=v;
+}
+function position(key){const d=defs[key],v=get(key);return d.log?Math.log(v/d.min)/Math.log(d.max/d.min):(v-d.min)/(d.max-d.min)}
+function format(key){
+ const d=defs[key],v=get(key);
+ if(d.options)return String(d.options[v]);
+ if(key.endsWith('.start')||key.endsWith('.end'))return p.channels[+key[0]].shape===brownShape?'Frame '+(v/10):Math.round(v/6.4)+'%';
+ if(key==='b1')return v+'% · '+Math.round(v*600/p.bpm)+' ms';
+ return (key.endsWith('cents')||key==='s1'?'±':'')+v+d.unit;
+}
+
+// A real pot never follows the editor. The reference picker simulates setting
+// a complete panel by hand. Preserve single-voice sounds with Stack at zero.
+function reference(n){
+ const patch=patchAt(n);
+ patch.channels.forEach(q=>{if(q.count===1){q.count=5;q.stack=0}});
+ return patch;
+}
+// Only electronic controls can be assigned. The last four never follow a page.
+const home=['0stack','1stack','2stack','0cents','1cents','2cents','0stack','b1','1widen','2cents'];
+const numeric=['a0','a1','b0','b1'];
+const tuning=['a0','a1','0cents','b0','b1','1cents'];
+const slotLabel=i=>i<6?'Encoder '+(i+1):'M'+(i-5);
+const smallCaps=['a2','c2','2fold','s1','f2','g3'];
+const names=['Play','Voice','Shape','Scan','Side','Tune'];
+const modesInfo={
+ full:'Press <b>Tune</b> for both pitches, Sweep and Gap. Turn <b>M1–M4</b> while you edit any page.',
+ once:'Choose <b>Edit C → Shape</b> and turn Color. Release the silver encoder to return to Play. M1–M4 stay assigned.'
+};
+let mode='full',bank=0,mapping=null,returnTimer,numberIndex,lastDial=null;
+const pages=layers.map((_,i)=>{
+ const row=(...keys)=>keys.map(k=>i+k);
+ const voice=row('shape','count','stack','cents','pan','clip');
+ const style=i===2?'color':'fold';
+ const shape=row('clip',style,'pan','levels.0','shape','count');
+ const scan=row('scan.mode','scan.end','scan.time','scan.target');
+ const side=row('widen','sideDrive','pan','levels.0','stack','cents');
+ const rows=[voice,shape,i===2?null:[...scan,...row('shape','fold')],side,tuning];
+ // Keep the assignment browser order stable, including dry trim before pre-fold.
+ const fields=[...voice,...row('levels.0',style),...(i===2?[]:scan),...row('widen','sideDrive')];
+ return {rows,fields};
+});
+const groups=pages.map(({fields},i)=>[...fields,...numeric.filter(k=>k[0]==='abc'[i])]);
+const targets=groups.flat();
+const owner=k=>numeric.includes(k)?'abc'.indexOf(k[0]):+k[0];
+function keyName(k){
+ return k.endsWith('levels.0')?'Dry trim':k.endsWith('scan.mode')?'Mode':defs[k].label;
+}
+const slotName=k=>letters[owner(k)]+' '+keyName(k);
+function fieldInfo(k){
+ if(k.endsWith('levels.0'))return 'Trim only the dry contribution. The level pot still controls this layer on all three paths.';
+ if(k.endsWith('scan.target')&&p.channels[owner(k)].shape===brownShape)return 'Brown Noise scans its own frames. This target takes effect when the source changes.';
+ return defs[k].tip;
+}
+const storeKey='bambam.play.v1';
+function loadSlots(){
+ try{
+   const a=JSON.parse(localStorage.getItem(storeKey));
+   if(Array.isArray(a)&&(a.length===6||a.length===home.length)&&a.every(k=>targets.includes(k))){
+     return a.concat(home.slice(a.length)); // Keep earlier six-slot Play maps.
+   }
+ }catch{}
+ return home.slice();
+}
+let slots=loadSlots();
+function saveSlots(){
+ try{localStorage.setItem(storeKey,JSON.stringify(slots))}catch{}
+}
+function pageKeys(){return bank?pages[edit].rows[bank-1]:slots.slice(0,6)}
+function assigned(c){
+ if(!c.dial)return c.key;
+ if(mapping?.slot===c.slot)return mapping.key;
+ return c.dial==='macro'?slots[c.slot]:pageKeys()[c.slot];
+}
+function slotText(k){
+ if(k.endsWith('scan.target')&&p.channels[owner(k)].shape===brownShape)return 'Bank only';
+ if(k==='b1')return format(k).replaceAll(' ','');
+ return format(k).replace('Brown Noise','Brown').replace('Frame ','F').replace(' ct','ct');
+}
+const valueSize=val=>Math.min(2.93,17/(val.length*.69));
+function selectBank(n){
+ clearTimeout(returnTimer);
+ for(const [id,d] of drags)if(d.c.dial==='slot'||(mapping&&d.c.slot===mapping.slot))drags.delete(id);
+ mapping=lastDial=null;
+ bank=n&&!pages[edit].rows[n-1]?2:n;
+}
+function finishTurn(index){
+ if(mode!=='once'||!bank||[...drags.values()].some(d=>d.c.dial==='slot'))return;
+ // A hand on a fixed pot can keep playing as the encoder row returns.
+ selectBank(0);drawFace(index);
+}
+function delayedReturn(index){
+ if(mode!=='once'||!bank)return;
+ clearTimeout(returnTimer);
+ returnTimer=setTimeout(()=>finishTurn(index),650);
+}
+function pickMode(next){
+ mode=next;selectBank(bank);
+ for(const btn of document.querySelectorAll('#modes button'))btn.setAttribute('aria-pressed',String(btn.dataset.mode===mode));
+ $('#hint').innerHTML='<span>Try it</span> &nbsp; '+modesInfo[mode];
+ drawFace();defaultHint();
+}
+function buildMapping(){
+ const options=groups.map((keys,i)=>'<optgroup label="'+layers[i]+'">'+keys.map(k=>'<option value="'+k+'">'+slotName(k)+'</option>').join('')+'</optgroup>').join('');
+ function selector(i){
+   const id=i<6?i+1:slotLabel(i);
+   return '<label>'+(i<6?'PLAY ':'PERFORMANCE ')+id+'<select aria-label="Assign '+id+'">'+options+'</select></label>';
+ }
+ $('#patches').innerHTML=slots.slice(0,6).map((_,i)=>selector(i)).join('');
+ $('#macros').innerHTML=slots.slice(6).map((_,i)=>selector(i+6)).join('');
+ for(const [i,el] of [...document.querySelectorAll('#patches select'),...document.querySelectorAll('#macros select')].entries()){
+   el.value=slots[i];
+   el.onchange=()=>{
+     slots[i]=el.value;saveSlots();selectBank(i<6?0:bank);drawFace();
+     read(slotLabel(i),slotName(slots[i]),'Assignment saved for all reference sounds.');
+   };
+ }
+}
+function editSlot(c,index){
+ if(bank&&c.dial!=='macro')return;
+ clearTimeout(returnTimer);
+ lastDial=null;
+ if(mapping?.slot===c.slot){
+   slots[c.slot]=mapping.key;saveSlots();mapping=null;buildMapping();
+   drawFace(index);read(c.label,slotName(slots[c.slot]),'The next turn changes this value.');
+ }else{
+   mapping={slot:c.slot,key:slots[c.slot]};
+   drawFace(index);inspect(c);
+ }
+}
+function numberEntry(k,index){
+ clearTimeout(returnTimer);
+ numberIndex=index;
+ const el=$('#hz');
+ $('#numericName').textContent=slotName(k)+' · '+defs[k].min+'–'+defs[k].max+defs[k].unit;
+ $('#unit').textContent=defs[k].unit.trim();
+ el.step=resolution(k);el.min=defs[k].min;el.max=defs[k].max;el.value=get(k);
+ $('#number').showModal();el.focus();el.select();
+}
+const jackInfo={
+ 'TRIG':'Fire all enabled layers. A new trigger cancels any pending bass or texture hit.',
+ 'CLOCK':'Quarter-note clock for Gap. Without clock use a proposed 0–195 ms delay range.',
+ 'V/OCT':'1 V/oct pitch input for B, including its clean sine.',
+ 'GAP':'Add CV to the time from the trigger to the bass onset.',
+ 'A POS':'Offset Punch’s wavetable position. It follows the pitch sweep.',
+ 'B POS':'Offset Bass’s wavetable position after Gap.',
+ 'A SWP':'Modulate the height of the pitch drop on A.',
+ 'B RISE':'Modulate the fade-in time after Gap.',
+ 'B DET':'Modulate the tuning distance of the outer pair on B.',
+ 'C RING':'Offset the tuning of the texture resonators.',
+ 'FOCUS':'Sweep the emphasis band of the folder.',
+ 'PEAK':'Sweep the resonant band ahead of the hard clipper.',
+ 'WIDTH':'Modulate the level of Side above the 240 Hz stopband.',
+ 'FOLD':'Modulate the drive into the moving fold points.',
+ 'PUSH':'Modulate the drive into the Grind clipper.',
+ 'MOTION':'Modulate the signed fold sweep depth.',
+ 'L/M':'Left when R is patched. With R empty this jack switches to the center sum.',
+ 'R':'Right output, center minus Side. Plugging in here enables stereo on L/M.',
+ 'A OUT':'Post-drive, post-envelope punch tap before the Direct key.',
+ 'B OUT':'Processed bass tap before the clean sine is restored on Direct.',
+ 'C OUT':'Post-drive, post-envelope texture tap before the Direct key.',
+ 'F OUT':'Mono Fold output after its low cut and return level.',
+ 'G OUT':'Mono Grind output after its low cut and return level.'
+};
+for(const l of letters)jackInfo[l+' IN']='Replace the rear '+l+' feed to both Fracas sends with an external source.';
+function routes(i){return [p.channels[i].direct,p.send[i],p.channels[i].grind]}
+function flip(i,j){
+ const q=p.channels[i];
+ if(j===0)q.direct=!q.direct;
+ if(j===1)p.send[i]=!p.send[i];
+ if(j===2)q.grind=!q.grind;
+}
+
+const routetext=i=>routes(i).map((v,j)=>v?routeNames[j]:'').filter(Boolean).join(' + ')||'Mute';
+const viewNames=['Mix','Attack','Layers','Fold'];
+let view=0,large=true,cursor=null,hoverTime=null,scrub=null,scopeFrame=0,chart;
+function model(big){
+ const hp=big?54:40;
+ const plates=[
+  {x:0,hp,w:wHP(hp),color:'#20363a',accent:'#83e1ca',title:'BAMBAM',edition:'CORE'},
+  {x:hp*5.08,hp:24,w:wHP(24),color:'#cedad0',accent:'#164e48',title:'FRACAS',edition:'FX'}
+ ];
+ const controls=[];
+ let plate=0;
+ function add(type,x,y,d,label,props={}){
+   controls.push({x:plates[plate].x+x,y,d,type,label,plate,...props});
+ }
+ function pot(x,y,key,tone,label=defs[key].label){
+   add('pot',x,y,smallCaps.includes(key)?8:plate?11:12,label,{key,tone});
+ }
+ function encoders(dial,first,count,x,step,d){
+   for(let i=0;i<count;i++){
+     const slot=first+i;
+     add('encoder',x+step*i,84.2,d,slotLabel(slot),{dial,slot});
+     if(i%2===0){
+       const w=2*step-1.6;
+       add('window',x+step*(i+.5),95.4,w,slotLabel(slot)+' pair',{w,h:8,first:slot,step});
+     }
+   }
+ }
+ function button(x,y,d,label,action,tone,i=-1,j=-1){add('key',x,y,d,label,{action,tone,i,j})}
+ function sockets(from,to,names){
+   names.forEach((name,j)=>add('jack',from+(to-from)*j/(names.length-1),110.5,10,name,{output:name.includes('OUT')||name==='L/M'||name==='R'}));
+ }
+ const rows=[['a2','a3','0scan.start','0drive','a4'],['b2','b3','1scan.start','1drive','b4'],['c0','c1','c2','c3','2fold','2drive','c4']];
+ rows.forEach((keys,i)=>{
+   const y=ys[i]-2;
+   keys.forEach((k,j)=>pot(13+21*j,y,k,tones[i],k.endsWith('scan.start')?'Position':defs[k].label));
+   button(154,y,7.6,'Dry','route',cream,i,0);
+   button(166,y,7.6,'Edit','edit',tones[i],i);
+ });
+ pot(118,19,'s0',cool);
+ pot(139,19,'s1',cool,'FX detune');
+ button(114,41,8,'B sub','sub',tones[1]);
+ button(127.5,41,10,'Hit','hit','#f35a32');
+ button(141,41,8,'View','view','#85e3c4');
+ encoders('macro',6,4,11,21,12);
+ encoders('slot',0,6,big?168:94.5,big?19:19.5,10);
+ if(big)add('display',222.5,39.6,95,'Scope',{w:95,h:54});
+ else add('display',187.3,21.5,26.4,'Editor',{w:26.4,h:17});
+ [0,5,1,2,3,4].forEach((i,j)=>{
+   const x=big?90+12.5*j:180+14.5*(j%2),y=big?86:39+13.5*Math.floor(j/2);
+   button(x,y,big?8:8.6,names[i],'page',i?'#d9ece5':cool,i);
+ });
+ sockets(9.2,plates[0].w-9.2,['TRIG','CLOCK','V/OCT','GAP','A SWP','B RISE','A POS','B POS','B DET','C RING','WIDTH','A OUT','B OUT','C OUT','L/M','R']);
+ plate=1;
+ for(const j of [1,2]){
+   const tone=j===1?'#bd7607':'#ce4923',x0=j===1?10.3:71.32;
+   const rows=j===1?[['f0','f1','f3'],['f2','f4','f5']]:[['g0','g1','g2'],['g3','g4','g5']];
+   for(let i=0;i<3;i++){
+     const x=x0+i*20;
+     rows.forEach((keys,r)=>pot(x,ys[r],keys[i],tone));
+     pot(x,ys[2],i+'levels.'+j,tone,letters[i]+' send');
+     button(x,ys[3],8.6,letters[i]+' '+routeNames[j],'route',tone,i,j);
+   }
+ }
+ sockets(6.81,114.81,['A IN','B IN','C IN','FOLD','MOTION','FOCUS','PUSH','PEAK','F OUT','G OUT']);
+ return {controls,plates,width:wHP(hp+24),big};
+}
+let m=model(large);
+const round=n=>Number(n.toFixed(3));
+const translate=(x,y)=>'translate('+round(x)+' '+round(y)+')';
+const rect=(x,y,w,h,fill,r=0,more='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" '+more+'/>';
+const circ=(x,y,r,fill,more='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" '+more+'/>';
+const line=(x,y,xx,yy,col,width=.25)=>'<path d="M'+x+' '+y+'L'+xx+' '+yy+'" fill="none" stroke="'+col+'" stroke-width="'+width+'"/>';
+const txt=(x,y,str,size,color,cls='',anchor='middle',more='')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+color+'" class="'+cls+'" '+more+'>'+str+'</text>';
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const spin=(deg,inner)=>'<g transform="rotate('+deg+')">'+inner+'</g>';
+const rotation=key=>'rotate('+(position(key)*282-141)+')';
+function wordmark(w,title,edition,color,ink,muted,hp){
+ const narrow=hp===24;
+ let s='<g transform="translate(15 5.2)"><path d="M0 0H2L3 -2.5L4.7 2.8L6 -1.5L7.3 1.5L8.7 0H10 M0 2H1.5L2 1 M6 2.2L6.6 1.1L7.7 3L9 2H10" stroke="'+color+'" fill="none" stroke-width=".78" stroke-linejoin="bevel"/></g>';
+ s+=txt(27.5,7.45,title,5.9,ink,'word','start','transform="translate(1 0) skewX(-8)"');
+ s+=txt(w-14,6.6,edition,3.55,color,'word','end');
+ if(narrow){
+   s+=txt(78,6.35,'FOLD + GRIND',2.08,muted,'mark');
+ }else{
+   const mx=w-47;
+   const end=mx-14;
+   s+=repeat(Math.max(0,Math.floor((end-61)/1.34)),n=>line(61+1.34*n,7,62.2+1.34*n,3.9,color,.48));
+   s+=txt(mx,6.35,'KICK REANIMATOR',2.08,muted,'mark');
+ }
+ return s;
+}
+
+function dialState(c){
+ const k=assigned(c);
+ if(c.dial&&c.slot===mapping?.slot)return {min:0,max:targets.length-1,v:targets.indexOf(k),text:slotName(k)};
+ return {min:defs[k].min,max:defs[k].max,v:get(k),text:format(k),unit:resolution(k)};
+}
+function lit(c){
+ if(c.action==='route')return routes(c.i)[c.j];
+ if(c.action==='edit')return (mapping?owner(mapping.key):edit)===c.i;
+ if(c.action==='view')return true;
+ if(c.action==='page')return bank===c.i;
+ if(c.action==='sub')return p.channels[1].anchor;
+ return true;
+}
+function vector(prefix,interactive=false,withPlugs=false,single=-1,layout=m){
+ const m=layout,plates=m.plates,face=plates[single];
+ const url=name=>'url(#'+prefix+name+')';
+ function gradient(name,colors,radial=false){
+   const kind=radial?'radialGradient':'linearGradient';
+   return '<'+kind+' id="'+prefix+name+'" '+(radial?'cx=".32" cy=".18" r=".84"':'x1="0" x2=".28" y1="0" y2="1"')+'>'+
+    colors.map((color,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="'+color+'"/>').join('')+'</'+kind+'>';
+ }
+ const screw=circ(0,.15,2.95,'#0006')+circ(0,0,2.72,url('metal'),'stroke="#232620" stroke-width=".17"')+
+ circ(0,0,2.06,url('ring'))+circ(0,0,1.87,url('metal'))+'<path d="M-1.11 0L-.55 -.96H.55L1.11 0L.55 .96H-.55Z" fill="#30322f"/>';
+ const jack= circ(.3,.55,4.7,'#0006')+'<path d="M4.62 0L2.31 4H-2.31L-4.62 0L-2.31 -4H2.31Z" fill="'+url('metal')+'" stroke="#2b2926" stroke-width=".2"/>'+
+  circ(0,0,3.67,url('ring'))+circ(0,0,3.3,url('metal'))+circ(0,0,2.93,'#20211e')+circ(0,0,2.62,url('metal'))+
+  circ(0,0,2.17,'#171916')+circ(0,.14,1.85,'#060605')+circ(.55,1.3,.24,'#c8af7c');
+ const knob=circ(.43,1,6.15,'#0003')+circ(.24,.57,6.03,'#0006')+circ(0,0,6,'#111311')+
+  repeat(36,i=>spin(i*10,rect(-.195,-5.95,.39,1.31,'#454640',.11)))+circ(0,0,5.23,url('cap'))+
+  circ(0,0,4.92,url('ring'))+circ(0,0,4.63,url('cap'))+circ(0,0,4.4,'none','stroke="#686863" stroke-width=".075"');
+ const use=name=>'<use href="#'+prefix+name+'"/>';
+ let svg='<svg class="face" viewBox="'+(face?.x||0)+' 0 '+(face?.w||m.width)+' '+H+'" xmlns="http://www.w3.org/2000/svg" aria-label="BAMBAM Core and Fracas faceplate">'+
+ '<defs>'+gradient('metal',['#999789','#fafaf2','#b1b2aa','#585c55','#e3e1cf'])+gradient('ring',['#151615','#494943','#c2beb0'])+
+ gradient('cap',['#545550','#373934','#171816'],true)+gradient('shine',['#ffffff15','#ffffff00','#00000011'])+
+ '<g id="'+prefix+'bolt">'+screw+'</g><g id="'+prefix+'socket">'+jack+'</g><g id="'+prefix+'dial">'+knob+'</g></defs>';
+
+ let cable='';
+ m.plates.forEach((plate,pn)=>{
+   if(face&&plate!==face)return;
+   const {w,x,hp,color,accent,title,edition}=plate;
+   const light=pn===1,ink=light?'#20231f':'#f3eedc',muted=light?'#40463e':'#c6c7b9',rule=light?'#22251450':'#ede7d32f';
+   svg+='<g transform="'+translate(x,0)+'">';
+   svg+=rect(0,0,w,H,color,.55)+rect(.17,.17,w-.34,H-.34,url('shine'),.46,'stroke="#ffffff38" stroke-width=".26"');
+   svg+=wordmark(w,title,edition,accent,ink,muted,hp)+line(3,10,w-3,10,rule,.3);
+   if(pn===0){
+     for(const [j,base] of ys.slice(0,3).entries()){
+       const y=base-2;
+       svg+=rect(.95,y-9.2,1.15,18.3,tones[j],.45);
+       svg+=rect(.95,y-2.35,3.8,4.7,tones[j],.7)+txt(2.85,y+.94,letters[j],2.65,'#191a16');
+       svg+=line(4,y+11.4,j===2?171:106,y+11.4,rule,.22);
+     }
+     svg+=rect(107.5,10.6,39.5,41.1,cool+'19',1.2);
+     svg+=rect(148.6,10.6,22.64,63.4,'#0f1c1e70',1.4);
+     svg+=rect(1,75.2,83,24.55,'#112427',1.3)+line(3,75.6,82,75.6,cool,.45);
+     const left=m.big?158:84.8;
+     svg+=rect(left,75.2,w-left-1,24.55,'#122326aa',1.3)+line(left+2,75.6,w-3,75.6,accent,.45);
+     if(m.big){
+       svg+=rect(173.1,10.8,98.8,57.6,'#0c1617',1.8,'stroke="#58716e" stroke-width=".28"');
+       svg+=rect(84.8,75.2,72.4,24.55,'#0e1e2080',1.2);
+     }else svg+=rect(172.5,11.1,29.3,63.4,'#101d2199',1.4);
+   }else{
+     for(let j=0;j<2;j++){
+       const off=j*61;
+       svg+=rect(off+1.6,11.3,57.4,41.2,j?'#ea693b1c':'#fcb41f1c',1.4);
+       svg+=rect(off+1.6,54.1,57.4,44.4,'#12271f0f',1.4);
+       svg+=rect(off+2.6,53.35,55.4,.74,j?'#bd492a':'#ab7004',.36);
+       for(let i=0;i<3;i++){
+         const x=off+10.3+i*20;
+         svg+=line(x,75.4,x,81.7,j?'#bd492a':'#ab7004',.4);
+       }
+     }
+     svg+=line(60.8,11,60.8,98,rule,.37);
+   }
+   for(const cx of [7.5,7.5+(hp-3)*5.08])for(const cy of [3,125.5]){
+     svg+='<g transform="'+translate(cx,cy)+'">'+rect(-3.2,-1.62,6.4,3.24,'#070807',1.62)+spin(cx*2+cy,use('bolt'))+'</g>';
+   }
+   svg+=rect(2,100,w-4,20.5,'#131614',1.5);
+   const tp=light?'#334038':muted;
+   svg+=txt(w/2,125.7,'MODUL.ARCORE    /    '+hp+' HP',2.03,tp,'mark');
+   const outStart=m.controls.find(c=>c.plate===pn&&c.output);
+   if(outStart){
+     const x0=outStart.x-x-5.8;
+     svg+=rect(x0,101,w-x0-3,18.5,light?'#9ddcc7':accent,1);
+   }
+   svg+='</g>';
+ });
+ m.controls.forEach((c,n)=>{
+   const {type,x,y,d,label,action,i,j,tone,plate}=c;
+
+   if(face&&plate!==single)return;
+   const light=plate===1,ink=light?'#1e211c':'#f7f3e8';
+   const col=y>100?(c.output?'#171914':cream):ink;
+   const key=c.key,rotary=type==='pot'||type==='encoder';
+   let a11y='';
+   if(interactive&&type!=='display'&&type!=='window'&&(!plate||linked)){
+     const name=type==='jack'?label+' jack':description(c).name;
+     a11y=' class="control" data-n="'+n+'" data-type="'+type+'" tabindex="0" aria-label="'+name+'" role="'+(rotary?'slider':'button')+'" ';
+     if(rotary){
+       const d=dialState(c);
+       a11y+='aria-valuemin="'+d.min+'" aria-valuemax="'+d.max+'" aria-valuenow="'+d.v+'" aria-valuetext="'+d.text+'" ';
+     }
+     if(action&&action!=='hit'&&action!=='view')a11y+='aria-pressed="'+lit(c)+'" ';
+   }
+   svg+='<g transform="'+translate(x,y)+'" '+a11y+'>';
+   if(interactive&&type!=='display'&&type!=='window'){
+     const hit=rotary?9.5:d/2+.85;
+     svg+=rect(-hit,-hit,hit*2,hit*2,'transparent',1);
+   }
+   if(type==='pot'){
+     const pointer='class="pointer" transform="'+rotation(key)+'"',R=d/2;
+     const ink2=light?'#646456':'#bcbdb3';
+     svg+=repeat(21,k=>{
+       const a=k*14.1-141;
+       const r=R+(k%5===0?2.45:1.75);
+       return spin(a,line(0,-R-.9,0,-r,k%5===0?ink2:light?'#787971':'#8c8f85',k%5===0?.37:.2));
+     });
+
+     if(d===8){
+       svg+=circ(.28,.65,4.17,'#0006')+circ(0,0,4,'#101615')+
+         repeat(16,k=>spin(k*22.5,rect(-.39,-3.92,.78,1.3,'#48504a',.19)))+
+         circ(0,0,3.38,'#242b29')+rect(-.48,-3.92,.96,4.05,cream,.21,pointer);
+     }else svg+='<g transform="scale('+d/12+')">'+use('dial')+rect(-.39,-5.97,.78,4.91,tone,.2,pointer)+'</g>';
+     svg+=txt(0,9.28,label.toUpperCase(),2.49,col);
+     if(key==='f1'||key==='f2')svg+=txt(-6,5.2,'−',2.45,col)+txt(6,5.2,'+',2.45,col);
+     svg+=circ(0,0,R+2.8,'none','stroke="'+tone+'" stroke-width=".5" stroke-dasharray="'+(R+2.8)*4.92+' 500" transform="rotate(129)" class="halo"');
+   }else if(type==='encoder'){
+     const macro=c.dial==='macro',k=assigned(c),color=tones[owner(k)];
+     const assigning=mapping?.slot===c.slot,R=macro?6.98:5.68;
+     if(macro)svg+=use('dial')+txt(0,.94,c.label,2.7,cream);
+     else{
+       svg+=circ(.3,.6,5.3,'#0006')+circ(0,0,5.15,'#0d1414')+circ(0,0,5,url('metal'));
+       svg+=repeat(30,k=>spin(k*12,line(0,4.4,0,4.99,'#343b3c',.22)));
+       svg+=circ(0,0,4.4,'#67716c')+circ(0,0,4.13,url('metal'))+circ(0,0,3.62,'#1b2a2a');
+       svg+=txt(0,1.06,c.slot+1,3.15,color);
+     }
+     const arc=(v,t,cls)=>circ(0,0,R,'none','class="'+cls+'" stroke="'+t+'" stroke-width="'+(macro?.88:.61)+'" transform="rotate(129)" stroke-dasharray="'+v*R*4.92+' 500"');
+     svg+=arc(1,'#476064','track')+arc(assigning?1:position(k),assigning?cream:color,'amount');
+     svg+=circ(0,0,R+.88,'none','class="halo" stroke="#fefee0" stroke-width=".42"');
+   }else if(type==='window'){
+     svg+=rect(-c.w/2,-c.h/2,c.w,c.h,'#061112',.66,'stroke="#49706e" stroke-width=".24"');
+     svg+=line(0,-2.86,0,2.86,'#385754',.18);
+     for(let j=0;j<2;j++){
+       const slot=c.first+j,k=assigned({dial:slot<6?'slot':'macro',slot}),t=tones[owner(k)],cx=(j-.5)*c.step;
+       const name=slotName(k).toUpperCase(),val=mapping?.slot===slot?'SET':slotText(k);
+       svg+=txt(cx,-.92,name,Math.min(2.22,17/(name.length*.69)),t);
+       svg+=txt(cx,2.65,val,valueSize(val),cream,'mark','middle','data-value="'+slot+'"');
+     }
+   }else if(type==='jack'){
+     svg+=use('socket')+txt(0,-6.53,label,2.17,col)+circ(0,0,5.22,'none','class="halo" stroke="#fe602e" stroke-width=".5"');
+     if(withPlugs){
+       const cc=c.output?'#df7f4a':n%2?'#8cc6bf':'#b094b6';
+       cable+='<g transform="'+translate(x,y)+'">'+line(.5,0,.5,20,'#0004',4.4)+line(0,0,0,19,cc,3)+circ(0,0,5,'#121512')+circ(0,0,4.45,cc)+circ(0,0,3.33,url('cap'))+line(0,0,0,7,cc,3)+'</g>';
+     }
+
+   }else if(type==='display'&&m.big){
+     svg+='<g transform="translate(-47.5 -27) scale(.125)" class="screen">'+scopeMarkup(interactive)+'</g>';
+   }else if(type==='display'){
+     const layer=mapping?owner(mapping.key):edit,color=tones[layer];
+     const header=mapping?'MAP '+(mapping.slot<6?mapping.slot+1:slotLabel(mapping.slot)):bank===5?'A + B':letters[layer]+' / '+layers[layer].toUpperCase();
+     const title=mapping?slotName(mapping.key):names[bank];
+     const note=mapping?'PRESS TO SET':viewNames[view].toUpperCase();
+     svg+=rect(-13.2,-8.5,26.4,17,'#060d0f',1,'stroke="#56706a" stroke-width=".25"');
+     svg+=txt(-11.2,-4.53,header,2.08,color,'mark','start');
+     svg+=line(-11.2,-3.22,11.2,-3.22,'#345552',.26);
+     svg+=txt(0,1.16,title.toUpperCase(),Math.min(3.35,22/(title.length*.69)),cream,'mark');
+     svg+=txt(0,5.72,note,2.24,color,'mark');
+   }else{
+     const active=lit(c),r=d/2;
+     svg+=circ(.12,.32,r+.56,'#08080666')+circ(0,0,r+.18,'#11120f')+circ(0,0,r-.58,active?tone:url('cap'),'class="keycap"');
+     svg+=circ(0,0,r-.98,'none','stroke="#ffffff3d" stroke-width=".27"');
+     const symbol=action==='view'?'↻':action==='page'?['▶','V','S','↗','↔','T'][i]:action==='hit'?'HIT':action==='sub'?'S':action==='route'&&!plate?'D':letters[i];
+     svg+=txt(0,.99,symbol,action==='hit'?2.63:3.04,active&&plate===0&&action!=='hit'?'#19201d':'#fff9ee');
+     if(action!=='hit')svg+=txt(0,action==='page'&&!m.big?7.68:9.2,label.toUpperCase(),2.2,action==='page'&&i===3&&edit===2?'#8a9b97':ink);
+     svg+=circ(0,0,r+.72,'none','class="halo" stroke="'+ink+'" stroke-width=".4"');
+   }
+   svg+='</g>';
+ });
+ if(!linked&&interactive)svg+=rect(plates[1].x,0,plates[1].w,H,'#151c1bc2',1,'pointer-events="none"')+txt(plates[1].x+60.8,65,'LINK OPEN',6,cream,'word');
+ return svg+'<g pointer-events="none">'+cable+'</g></svg>';
+}
+function description(c){
+ const {key,type,label,action,i,j}=c;
+ if(c.dial){
+   const k=assigned(c),map=mapping?.slot===c.slot;
+   return {name:c.label+' · '+slotName(k),value:map?'Assign':format(k),help:map?'Turn to browse. A, B and C jump to a layer. Press this encoder again to save or press Escape to cancel.':fieldInfo(k)+(c.dial==='macro'||!bank?' Press to reassign.':numeric.includes(k)?' Press to type a value.':'')};
+ }
+ if(key){
+   const origin=({a:'Punch',b:'Bass',c:'Texture',f:'Reanimator',g:'Grind',s:'Stereo'})[key[0]]||layers[+key[0]];
+   const name=key.includes('levels')?routeNames[+key.at(-1)]:origin;
+   return {name:name+' · '+label.toLowerCase(),value:format(key),help:defs[key].tip};
+ }
+ if(action==='view')return {name:label,value:viewNames[view],help:[
+   'Center and stereo difference across one beat. The orange marker follows B Gap.',
+   'First 50 ms of the mix. Follow the pitch drop and texture timing at the start of the hit.',
+   'The three post-envelope layer outputs before Dry, clean sub and effect routing. All lanes share one gain scale.',
+   'Drag along the top trace. The six dots show the moving fold points at that time. The grey line is the final curve.'
+ ][view]};
+ if(action==='page')return {name:names[i],value:i===5?'Punch + Bass':i?layers[edit]:'Favorites',help:i===3&&edit===2?'C uses a resonator and noise. Choose Shape to change the noise color.':[
+  'Return to your six assignments. Press any numbered encoder to remap it.',
+  'Set the source, voice count and unison. Check the names and values below each encoder.',
+  'Change saturation, spread and dry trim. On C this includes noise color.',
+  'Sweep the table or morph between waves. Brown Noise always uses its own 65 frames.',
+  'Widen a single voice or a stack. Side Drive saturates only this layer’s phase-shifted copy. Widen controls the amount afterward.',
+  'A Pitch, Sweep and Detune on 1–3. B Pitch, Gap and Detune on 4–6. Press a pitch, Sweep or Gap to type a value.'
+ ][i]};
+ if(type==='jack')return {name:label,value:c.output?'Audio out':'Input',help:jackInfo[label]};
+ if(action==='edit')return {name:'Edit '+letters[i],value:layers[i],help:mapping?'Now turn the selected encoder to choose a destination.':bank===5?'Tune always shows Punch and Bass. Select a sound page to edit this layer.':bank?'The numbered encoders follow the selected layer and page.':'Choose Voice, Shape, Scan or Side to edit this layer. Play assignments stay put.'};
+ if(action==='route')return {name:layers[i]+' → '+routeNames[j],value:lit(c)?'On':'Off',help:'Switch this path independently. '+letters[i]+' currently feeds '+routetext(i)+'.'};
+ if(action==='sub')return {name:'B clean sub',value:lit(c)?'On':'Off',help:defs['1anchor'].tip+' The stereo bass filter always stays active.'};
+ return {name:'Manual trigger',value:'Hit',help:'Fire the three envelopes from one trigger. B starts after Gap.'};
+}
+function inspect(c){
+ const t=description(c);read(t.name,t.value,t.help);
+}
+function read(title,value,description){
+ $('#part').textContent=title;$('#value').textContent=value;$('#detail').textContent=description;
+}
+
+function defaultHint(){
+ if(patched)read('Fully patched','10 mm heads','The closest plug edges are 2 mm apart. Check access to the adjacent send switches and the lower row of pots.');
+ else if(preset===16)read('Reanimated',format('b0')+' · '+p.bpm+' BPM','Try B → Side. Turn B Widen down and up, then raise Side Drive. Use Mono to hear the unchanged center.');
+ else if(large)read('Scope · '+p.name,'54 + 24 HP','Loop a kick and turn Gap on Tune. The orange marker tracks the start of the bass. Try Layers to see what overlaps.');
+ else read('Play · '+p.name,'40 + 24 HP','Choose Tune to edit Pitch, Sweep and Gap. Press View to change the browser waveform.');
+}
+function drawFace(focusIndex){
+ $('#device').innerHTML=vector('panel',true,patched);
+ if(large)updateCursor();else paintScreen();
+ if(focusIndex!==undefined)$('#device [data-n="'+focusIndex+'"]')?.focus({preventScroll:true});
+}
+// A mechanical pot has no assignments or secondary readouts to repaint.
+function drawPot(c){
+ const pot=$('#device [data-n="'+m.controls.indexOf(c)+'"]');
+ pot.querySelector('.pointer').setAttribute('transform',rotation(c.key));
+ pot.setAttribute('aria-valuenow',get(c.key));
+ pot.setAttribute('aria-valuetext',format(c.key));
+}
+// A target can appear on multiple knobs. Keep fingers and keyboard focus
+// on the same DOM nodes, including when a source changes the scan units.
+function drawEncoders(c){
+ lastDial=c;
+ for(const [n,dial] of m.controls.entries()){
+   if(!dial.dial||dial.slot===mapping?.slot)continue;
+   const k=assigned(dial),el=$('#device [data-n="'+n+'"]');
+   const arc=el.querySelector('.amount'),val=slotText(k);
+   arc.setAttribute('stroke-dasharray',position(k)*arc.r.baseVal.value*4.92+' 500');
+   el.setAttribute('aria-valuenow',get(k));
+   el.setAttribute('aria-valuetext',format(k));
+   const display=$('#device [data-value="'+dial.slot+'"]');
+   display.textContent=val;
+   display.setAttribute('font-size',valueSize(val));
+ }
+}
+function choose(n){
+ drags.clear();cursor=hoverTime=null;preset=n;p=reference(n);edit=1;selectBank(0);
+ $('#preset').value=n;$('#tempo').textContent=p.bpm+' BPM';
+ drawFace();defaultHint();refresh();
+}
+function activate(c,index){
+ const {action,i,j}=c;
+ if(action==='view'){nextView(index);inspect(c);return}
+ if(action==='hit'){hit();return}
+ if(action==='route')flip(i,j);
+ if(action==='edit'){
+   if(mapping)mapping.key=groups[i][0];
+   else {edit=i;selectBank(bank)}
+ }
+ if(action==='page')selectBank(i);
+ if(action==='sub')set('1anchor',1-get('1anchor'));
+ if(action){drawFace(index);if(action==='sub'||action==='route')refresh()}
+ inspect(c);
+}
+function modify(c,v,index){
+ if(c.dial&&c.slot===mapping?.slot){
+   mapping.key=targets[clamp(Math.round(v),0,targets.length-1)];
+   drawFace(index);
+ }else{
+   const k=assigned(c),before=get(k);
+   set(k,v);
+   if(get(k)===before)return;
+   if(c.dial)drawEncoders(c);
+   else drawPot(c);
+   refresh(k==='s0'?REMIX:k==='s1'?RETUNE:SYNTHESIZE);
+ }
+ inspect(c);
+}
+function target(e){
+ const el=e.target.closest('.control');
+ return el?m.controls[+el.dataset.n]:null;
+}
+const device=$('#device');
+device.onpointerover=e=>{const c=target(e);if(c&&!drags.size)inspect(c)};
+device.onfocusin=e=>{const c=target(e);if(c)inspect(c)};
+device.onpointerdown=e=>{
+ const c=target(e);if(!c||(!c.key&&!c.dial)||e.button!==0)return;
+ if([...drags.values()].some(d=>assigned(d.c)===assigned(c)))return;
+ const d=dialState(c);
+ device.setPointerCapture(e.pointerId);
+ drags.set(e.pointerId,{c,pos:c.dial?d.v:position(c.key),y:e.clientY,origin:e.clientY,moved:false});
+ inspect(c);
+};
+device.onpointermove=e=>{
+ const drag=drags.get(e.pointerId);if(!drag)return;
+ if(!drag.moved&&Math.abs(drag.origin-e.clientY)<3)return;
+ drag.moved=true;
+ const dy=drag.y-e.clientY;if(!dy)return;
+ drag.y=e.clientY;
+ const c=drag.c;
+ if(c.dial){
+   const {min,max,v,unit=1}=dialState(c);
+   const step=e.shiftKey?unit/14:Math.max(1/18,(max-min)/190);
+   drag.pos=clamp(drag.pos+dy*step,min,max);
+   if(quantize(drag.pos,unit)!==v)modify(c,drag.pos);
+ }else{
+   const d=defs[c.key];
+   drag.pos=clamp(drag.pos+dy/(e.shiftKey?1100:156));
+   const v=d.log?d.min*(d.max/d.min)**drag.pos:d.min+(d.max-d.min)*drag.pos;
+   if(Math.round(v)!==get(c.key))modify(c,v);
+ }
+};
+function pressDial(c,index=m.controls.indexOf(c)){
+ if(!c.dial)return;
+ if(c.dial==='slot'&&mapping?.slot>=6){
+   mapping.key=assigned(c);
+   editSlot(m.controls.find(item=>item.slot===mapping.slot),index);
+   return;
+ }
+ if(c.dial==='slot'&&bank&&numeric.includes(assigned(c)))numberEntry(assigned(c),index);
+ else editSlot(c,index);
+}
+device.onpointerup=device.onlostpointercapture=device.onpointercancel=e=>{
+ const drag=drags.get(e.pointerId);if(!drag)return;
+ const {c,moved}=drag;drags.delete(e.pointerId);
+ if(!moved&&!drags.size&&e.type==='pointerup')pressDial(c);
+ if(moved&&c.dial==='slot')finishTurn();
+};
+device.addEventListener('wheel',e=>{
+ const c=target(e);
+ if(!c?.dial||drags.size||e.ctrlKey||!e.deltaY)return;
+ e.preventDefault();
+ const {v,unit=1}=dialState(c);
+ modify(c,v-Math.sign(e.deltaY)*unit);
+ if(c.dial==='slot')delayedReturn();
+},{passive:false});
+device.onclick=e=>{
+ const c=target(e);
+ if(!c||c.key||c.dial)return;
+ const playingMacros=!mapping&&[...drags.values()].every(d=>d.c.dial==='macro');
+ if(!drags.size||playingMacros||['route','hit','view'].includes(c.action))activate(c);
+};
+device.onkeydown=e=>{
+ const c=target(e);if(!c||drags.size)return;
+ const index=+e.target.dataset.n;
+ if(['Enter',' '].includes(e.key)){
+   e.preventDefault();if(!e.repeat){if(c.dial)pressDial(c,index);else if(!c.key)activate(c,index)}
+   return;
+ }
+ if(!c.key&&!c.dial)return;
+ const d=dialState(c),inc={ArrowLeft:-1,ArrowRight:1,ArrowUp:1,ArrowDown:-1,PageDown:-10,PageUp:10}[e.key];
+ if(inc||['Home','End'].includes(e.key)){
+   e.preventDefault();modify(c,inc?d.v+inc*(d.unit||1):e.key==='Home'?d.min:d.max,index);
+   if(c.dial==='slot')delayedReturn(index);
+ }
+};
+$('#numeric').onsubmit=e=>{
+ e.preventDefault();$('#number').close();
+ modify(m.controls[numberIndex],+$('#hz').value,numberIndex);
+ finishTurn(numberIndex);
+};
+$('#close').onclick=()=>$('#number').close();
+$('#defaults').onclick=()=>{
+ slots=home.slice();saveSlots();selectBank(0);buildMapping();drawFace();defaultHint();
+};
+for(const el of document.querySelectorAll('#modes button'))el.onclick=()=>pickMode(el.dataset.mode);
+// The display reads the same hit that feeds Web Audio. Times are seconds.
+// Cache the traces per render. Only the cursor and the six-knee curve move.
+const glass='#071718',grid='#213737',amber='#ffca60',mint='#84ebcb',soft='#aac1bb';
+const leftEdge=22,rightEdge=738,span=rightEdge-leftEdge;
+const duration=()=>view===1 ? .05 : sound.period;
+const traceX=t=>leftEdge+span*t/duration();
+const plotBottom=()=>view===3?174:363;
+const labelAt=(x,y,s,color=cream,size=23,anchor='start')=>txt(x,y,s,size,color,'',anchor);
+function envelopePath(data,n,center,height,gain,color){
+ // Retain both extrema in each pixel column, in the order they occurred.
+ const path=[];
+ for(let x=0;x<span;x++){
+   const from=Math.floor(n*x/span),to=Math.floor(n*(x+1)/span);
+   let lo=from,hi=from;
+   for(let j=from+1;j<to;j++){
+     if(data[j]<data[lo])lo=j;
+     if(data[j]>data[hi])hi=j;
+   }
+   for(const j of [Math.min(lo,hi),Math.max(lo,hi)]){
+     path.push((x+leftEdge)+','+(center-height*clamp(data[j]*gain,-1,1)).toFixed(1));
+   }
+ }
+ return '<polyline points="'+path.join(' ')+'" fill="none" stroke="'+color+'" stroke-width="2.65" stroke-linejoin="round"/>';
+}
+function plot(){
+ const n=Math.min(sound.audio.length,Math.round(duration()*rate));
+ const bottom=plotBottom(),h=bottom-62,center=62+h/2;
+ let s='';
+ for(let i=0;i<=16;i++)s+=line(leftEdge+i*span/16,62,leftEdge+i*span/16,bottom,i%4?grid:'#34504a',1.25);
+ if(view===2){
+   const lane=h/3;
+   // Maintain a common, fixed scale across A/B/C, including muted routes.
+   sound.taps.forEach((tap,i)=>{
+     const cy=62+lane*(i+.5);
+     s+=line(leftEdge,cy,rightEdge,cy,'#405954',1.5);
+     s+=envelopePath(tap,n,cy,lane*.47,.69,tones[i]);
+     s+=rect(695,cy-41,34,32,tones[i],5)+labelAt(712,cy-17,letters[i],glass,23,'middle');
+   });
+ }else{
+   for(let i=0;i<=6;i++)s+=line(leftEdge,62+h*i/6,rightEdge,62+h*i/6,i===3?'#46625a':grid,1.3);
+   s+=envelopePath(sound.audio,n,center,h*.5,1,amber);
+   if(!mono&&sound.side.some(Boolean))s+=envelopePath(sound.side,n,center,h*.5,1,mint);
+ }
+ if(p.b[4]&&sound.delay<duration()){
+   const x=traceX(sound.delay);
+   s+='<path d="M'+x+' 62V'+bottom+'" stroke="#ff8758" stroke-dasharray="6 5" stroke-width="2.6"/>';
+   s+='<path d="M'+(x-8)+' 61h16l-8 12Z" fill="#ff8758"/>';
+ }
+ if(view===3){
+   s+=line(20,189,740,189,'#36534e',2);
+   s+=labelAt(22,225,'FOLD',mint,26)+labelAt(22,263,'● NOW',mint,21)+labelAt(22,294,'– END',soft,21);
+   for(let i=0;i<=8;i++)s+=line(156+i*72,202,156+i*72,361,i===4?'#46625a':grid,1.4);
+   for(let i=0;i<=4;i++)s+=line(156,202+i*39.75,732,202+i*39.75,i===2?'#46625a':grid,1.4);
+   s+=transfer(p.fx[1]*.01,false);
+ }
+ return s;
+}
+function transfer(m,now){
+ // The model's folding law is piecewise linear, so its six knees plus
+ // the two input limits describe the entire transfer exactly.
+ const bias=p.fx[2]*.005,points=knees(m);
+ const knots=points.slice().reverse().map(v=>-v-bias).concat(points.map(v=>v-bias));
+ const xy=x=>[444+x*288/7,281.5-clamp(fold(x,m,bias),-4.5,4.5)*16.8];
+ const path=[-7,...knots,7].map(x=>xy(x).map(round).join(',')).join(' ');
+ return '<polyline points="'+path+'" stroke="'+(now?mint:'#81938e')+'" stroke-width="'+(now?3.5:2.6)+'" fill="none"/>'+
+   (now?knots.map(x=>circ(...xy(x),5.4,mint)).join(''):'');
+}
+function scopeMarkup(interactive){
+ if(!sound)return '';
+ const name=viewNames[view].toUpperCase(),page=names[bank].toUpperCase();
+ const dial=mapping||(interactive&&lastDial);
+ const key=dial&&(mapping?mapping.key:assigned(dial));
+ const accent=key?tones[owner(key)]:bank===5||!bank?cool:tones[edit];
+ let meta=(bank===5?'A+B / ':bank?letters[edit]+' / ':'')+page+(bank&&mode==='once'?'  ONE TURN':'');
+ if(dial){
+   const id=dial.slot<6?dial.slot+1:slotLabel(dial.slot);
+   meta=(mapping?'MAP':page)+'  '+id+' '+slotName(key).toUpperCase()+(mapping?'':'  '+slotText(key));
+ }
+ let s=rect(0,0,760,432,glass,9,'class="glass"')+line(20,49,740,49,'#36534e',2);
+ s+=labelAt(22,35,name,'#f8f6df',27);
+ if(view===2)s+=labelAt(148,35,'PRE-ROUTE',soft,22);
+ else{
+   const a=view===0?102:156;
+   s+=circ(a,26,6.6,amber)+labelAt(a+14,34,'MID',amber,22);
+   s+=circ(a+85,26,6.6,mono?'#415552':mint)+labelAt(a+99,34,mono?'MONO':'SIDE',mono?soft:mint,22);
+ }
+ s+=labelAt(738,34,meta,accent,Math.min(23,630/meta.length),'end');
+ if(chart?.sound!==sound||chart.view!==view||chart.mono!==mono)chart={sound,view,mono,svg:plot()};
+ s+=chart.svg;
+ const end=Math.round(duration()*1000)+' ms';
+ s+=line(20,377,740,377,'#36534e',2)+labelAt(22,413,p.b[4]||bank===5?'GAP '+p.b[1]+'% / '+Math.round(sound.delay*1000)+' ms':'B SILENT','#ff986e',24);
+ s+=labelAt(738,413,end,soft,24,'end');
+ s+='<text x="390" y="413" text-anchor="middle" fill="#f3f6e8" font-size="24" class="stamp"></text>';
+ s+='<g class="needle">'+line(0,62,0,plotBottom(),'#f0fcf8',2.45)+circ(0,plotBottom(),4.8,cream)+'</g>';
+ if(view===3)s+='<g class="curve"></g>'+(!linked?labelAt(725,231,'LINK OPEN','#ff986e',21,'end'):'');
+ if(interactive)s+=rect(0,0,760,432,'transparent');
+ return '<g class="trace" '+(interactive?'tabindex="0" role="slider" aria-label="Waveform time in milliseconds" aria-valuemin="0" aria-valuemax="'+Math.round(duration()*1000)+'"':'')+'>'+s+'</g>';
+}
+function cursorTime(){
+ if(cursor!==null)return Math.min(duration(),cursor);
+ if(hoverTime!==null)return hoverTime;
+ if(player.current)return player.phaseAt(audioCtx.currentTime)*player.current.period;
+ return null;
+}
+function refreshCursor(root,t){
+ const elapsed=t??Math.min(sound.period,sound.delay+.12*sound.period);
+ const visible=t!==null&&t<=duration();
+ const needle=root.querySelector('.needle');
+ needle.style.display=visible?'':'none';
+ if(visible)needle.setAttribute('transform',translate(traceX(t),0));
+ const sample=clamp(Math.floor(elapsed*rate),0,sound.audio.length-1);
+ const curve=root.querySelector('.curve');
+ if(curve)curve.innerHTML=transfer(sound.motion[sample],true);
+ const ms=Math.round(elapsed*1000);
+ root.querySelector('.stamp').textContent=visible?(cursor===null?'':'HOLD ')+ms+' ms':view===3?ms+' ms':p.bpm+' BPM';
+ if(root.hasAttribute('tabindex'))root.setAttribute('aria-valuenow',visible?ms:0);
+}
+function updateCursor(){
+ if(!sound)return;
+ const t=cursorTime();
+ for(const el of document.querySelectorAll('#device .trace,.scope:not([hidden]) .trace,#reader[open] .trace'))refreshCursor(el,t);
+ if(!scopeFrame&&player.current&&cursor===null&&hoverTime===null){
+   scopeFrame=requestAnimationFrame(()=>{scopeFrame=0;updateCursor()});
+ }
+}
+function paintScreen(){
+ if(!sound)return;
+ $(large?'#device .screen':'.scope .screen').innerHTML=scopeMarkup(true);
+ if($('#reader').open)showReader();
+ updateCursor();
+}
+function nextView(index){
+ lastDial=hoverTime=null;view=(view+1)%viewNames.length;
+ if(view===1&&cursor>.05)cursor=null;
+ drawFace(index);
+ if($('#reader').open)showReader();
+}
+function setSize(big){
+ large=big;drags.clear();scrub=hoverTime=null;
+ m=model(big);
+ $('#compact').setAttribute('aria-pressed',String(!big));
+ $('#wide').setAttribute('aria-pressed',String(big));
+ $('#scopeGuide').hidden=!big;$('.scope').hidden=big;
+ drawFace();defaultHint();
+}
+$('#compact').onclick=()=>setSize(false);
+$('#wide').onclick=()=>setSize(true);
+$('#nextView').onclick=()=>nextView();
+function showReader(){
+ $('#reader svg').replaceChildren($(large?'#device .trace':'.scope .trace').cloneNode(true));
+}
+$('#openReader').onclick=()=>{rebuild();showReader();$('#reader').showModal()};
+$('#shut').onclick=()=>$('#reader').close();
+$('#reader').onclose=()=>{hoverTime=null;updateCursor()};
+// Scrubbing is read-only. The graph's own transform handles rack zoom,
+// horizontal scrolling and letterboxing in the enlarged view.
+for(const host of [device,$('.scope svg'),$('#reader svg')]){
+ function timeAt(e,trace){
+   const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(trace.getScreenCTM().inverse());
+   return duration()*clamp((point.x-leftEdge)/span);
+ }
+ host.addEventListener('pointerdown',e=>{
+   const trace=e.target.closest('.trace');
+   if(!trace||e.button!==0||scrub)return;
+   host.setPointerCapture(e.pointerId);
+   const t=timeAt(e,trace);
+   scrub={host,id:e.pointerId,release:cursor!==null&&Math.abs(cursor-t)<duration()*.02,start:t};
+   hoverTime=null;cursor=t;updateCursor();
+ });
+ host.addEventListener('pointermove',e=>{
+   if(scrub?.host===host&&scrub.id===e.pointerId){
+     const trace=host.querySelector('.trace');if(trace)cursor=timeAt(e,trace);
+     if(Math.abs(cursor-scrub.start)>duration()*.01)scrub.release=false;
+   }else if(e.pointerType==='mouse'&&cursor===null&&!drags.size){
+     const trace=e.target.closest('.trace');
+     if(!trace&&hoverTime===null)return;
+     hoverTime=trace?timeAt(e,trace):null;
+   }else return;
+   updateCursor();
+ });
+ host.addEventListener('pointerup',e=>{
+   if(scrub?.id===e.pointerId&&scrub.release){cursor=hoverTime=null;updateCursor()}
+ });
+ host.addEventListener('pointerleave',()=>{hoverTime=null;updateCursor()});
+ host.addEventListener('lostpointercapture',e=>{if(scrub?.id===e.pointerId)scrub=null});
+ host.addEventListener('keydown',e=>{
+   if(!e.target.closest('.trace'))return;
+   const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:1,ArrowDown:-1}[e.key];
+   if(delta)cursor=clamp((cursorTime()??0)+delta*(e.shiftKey ? .01 : .001),0,duration());
+   else if(e.key==='Home')cursor=0;
+   else if(e.key==='End')cursor=duration();
+   else if(e.key==='Enter'||e.key===' ')cursor=null;
+   else return;
+   e.preventDefault();hoverTime=null;updateCursor();
+ });
+}
+
+function refresh(stage=SYNTHESIZE){
+ if(!queued)requestAnimationFrame(()=>rebuild());
+ queued=Math.max(stage,queued);
+}
+function rebuild(resume=true){
+ if(!queued)return;
+ const q=linked?p:{...p,bypass:true,muteGrind:true};
+ sound=renderMix(q,{stage:queued,previous:sound,captureLayers:true});
+ queued=0;
+ if(resume)begin(true);
+ paintScreen();
+}
+function begin(keep){
+ const {audio,left,right}=sound;
+ player.play(master,mono?audio:left,mono?audio:right,running,keep);
+}
+function syncTransport(){
+ for(const button of [$('#repeat'),$('#scopeLoop')]){
+   button.setAttribute('aria-pressed',String(running));
+   button.textContent=running?'■ Stop':'▶ Loop';
+ }
+}
+function stop(){running=false;if(audioCtx)player.stop(audioCtx.currentTime);syncTransport()}
+async function hit(loop=false){
+ if(loop&&running){stop();return}
+ try{
+   if(!audioCtx){
+     audioCtx=new AudioContext({sampleRate:rate});master=audioCtx.createGain();
+     master.gain.value=+$('#vol').value/100;master.connect(audioCtx.destination);
+   }
+   if(audioCtx.state!=='running')await audioCtx.resume();
+   rebuild(false);
+   if(loop)running=true;
+   begin(false);updateCursor();
+   syncTransport();
+ }catch(err){stop();read('Playback error','',err.message)}
+}
+$('#vol').oninput=e=>{if(master)master.gain.setTargetAtTime(+e.target.value/100,audioCtx.currentTime,.01)};
+$('#strike').onclick=$('#scopeHit').onclick=()=>hit();
+$('#repeat').onclick=$('#scopeLoop').onclick=()=>hit(true);
+$('#mono').onclick=e=>{
+ mono=!mono;e.currentTarget.setAttribute('aria-pressed',String(mono));
+ if(queued)rebuild();
+ else{begin(true);paintScreen()}
+};
+$('#plugs').onclick=e=>{patched=!patched;drawFace();defaultHint();e.currentTarget.setAttribute('aria-pressed',String(patched))};
+$('#zoom').onclick=e=>e.currentTarget.setAttribute('aria-pressed',String($('.rack').classList.toggle('zoomed')));
+$('#reset').onclick=()=>choose(preset);
+
+$('#link').onclick=e=>{
+ drags.clear();linked=!linked;drawFace();refresh();
+ e.currentTarget.textContent=linked?'Fracas linked':'Core alone';
+ e.currentTarget.setAttribute('aria-pressed',String(linked));
+ read('Rear audio link',linked?'Connected':'Open',linked?'The three sends and both effect returns are connected.':'Audition the dry mix with its unison and layer widening. The two effects are disconnected.');
+};
+document.onkeydown=e=>{
+ if(e.key==='Escape'&&mapping&&!$('#number').open){selectBank(bank);drawFace();defaultHint();return}
+ if(e.defaultPrevented||e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.target.matches('button,input,select,summary'))return;
+ if(e.code==='Space'){e.preventDefault();hit()}
+};
+function printModels(){
+ const full=model(true);
+ return [[full,0,'Scope'],[model(false),0,'Compact'],[full,1,'Fracas']];
+}
+function printSheets(){
+ $('#sheet').innerHTML=printModels().map(([layout,i,name],n)=>{
+   const d=layout.plates[i];
+   return '<div class="proof"><h3>BAMBAM / '+name+' / '+d.hp+' HP</h3><div style="width:'+d.w+'mm">'+vector('pr'+n,false,false,i,layout)+'</div><div class="line"></div><small>50 mm   /   Print at 100%   /   Concept only</small></div>';
+ }).join('');
+ const trace=$('#sheet .trace');
+ if(trace)refreshCursor(trace,cursor);
+}
+$('#print').onclick=()=>{printSheets();window.print()};
+window.onbeforeprint=printSheets;
+$('#preset').innerHTML=banks.map((b,j)=>'<optgroup label="'+bankNames[j]+'">'+b.map((v,k)=>'<option value="'+(j*4+k)+'">'+v+'</option>').join('')+'</optgroup>').join('');
+$('#preset').onchange=e=>choose(+e.target.value);
+buildMapping();
+choose(location.hash==='#reanimated'?16:preset);
+if(preset===16)selectBank(4);
+if(location.hash==='#tune')selectBank(5);
+pickMode(mode);
+</script>
+</body></html>
