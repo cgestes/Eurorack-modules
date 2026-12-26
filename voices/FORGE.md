@@ -1,0 +1,112 @@
+# Forge
+
+[Play the 40 HP panel](forge.html) · [Six patches on one line](forge-six-patches.wav) · [Input lanes](forge-inputs.png) · [Panel PNG](forge.png) · [Earlier Chimère prototype](chimere.html)
+
+## What needs to be independent?
+
+Start with **one monophonic instrument**. It needs one note, one gate, two related oscillators, one chain of processors and a separate bass output. The same oscillators produce all six examples. Loading a patch writes parameter values into the running instrument. The DSP has no patch selector.
+
+```text
+                      ┌── B sine × PM Index ──→ phase of A
+Pitch → A and B ──────┤
+                      └── A + B × B Level → gate × Osc Level ─┐
+            A wrap can restart B                              │
+            Unison repeats this pair                          ├→ tuned delay
+BAMBAM punch, full kick or noise burst × Strike ───────────────┘   ↖ damped feedback
+                                                                      │
+                     dry input + delayed return ← Wet ────────────────┘
+                                       ↓
+                      two moving EQ bands → Drive → HP → UPPER ─┐
+Pitch → clean sine → gate × Sub → duck under kick ─────→ SUB ───┴→ MIX
+```
+
+| Part | Why it earns space | How to test it |
+|---|---|---|
+| A and B | A carries the note. B adds a beating tone, bends A’s phase, or does both. B’s audible level and PM amount must be independent. | Load Growl. Set B Level to zero. Then mute B below the first trace. The second action removes phase modulation too. |
+| Unison | One, three or five copies of the same pair add detuned thickness. All share one gate, ratio, pitch envelope and processing path. | Load Hoover. Reduce Unison to 1 and switch Sync off separately. |
+| Strike and tuned feedback | This is the second way to excite the same path. A short external signal can leave a pitched tail even with the oscillators silent. | Load Metal. Set Osc Level to zero. Switch BAMBAM Off, leaving its strike tap connected. Compare Regen at 97% and zero. |
+| Two EQ bands | Below zero, Bands cuts two notches. Above zero, the same frequencies emphasize two clusters of harmonics. Focus moves their geometric center and Gap separates them in semitones. | Hold a note and move Bands slowly through zero. The display plots the two filters before compensation. Reduce Upper trim if boost raises the level too much. |
+| Separate sine | Preserve the bass note while detuning, bending, ringing and driving the upper path. | Solo Sub, change PM, Sync, Wet and Drive, then go back to Voice. |
+| Another full synth voice | Worth adding if the lead and bass must play independent notes or gates, or if two overlapping releases need different filters. | This panel intentionally shares pitch and articulation. It cannot play two independent lines. |
+
+## Separate the module from its inputs
+
+Use the three menus independently by default. Try **Module → Metal**, **Modulation → Growl** and **Sequencer → DnB**. Change only Module to hear how different instrument settings respond to exactly the same inputs.
+
+| Selection | What it changes |
+|---|---|
+| Module | All 22 panel settings, upper trim and the six mutes or bypasses |
+| Modulation | CV sources and signed depths, LFO cycle and the strike input source |
+| Sequencer | Notes, gates, slides, tempo, root, upper pitch register, kick hits and kick voice for this two-bar pattern |
+
+**Follow module selection** immediately recalls the matching modulation and does the same on subsequent module loads. Selecting a different modulation turns Follow off. Hold, root-only pitch, gate overrides, backing mix and monitor stay shared. **Store** and a letter save the module and modulation in local browser storage when available. Tap the letter for both or select that slot in either menu to recall just one part.
+
+The [input display](forge-inputs.png) plots a fresh pass of the actual input signals. The playhead, gate, pitch and percentages follow the live audio engine while playing. Pitch is the incoming note before Tune, Bend and upper pitch transposition. It holds its last value through a rest. Gate shows which portions sound. Strike shows the source waveform before its level control. Sub duck shows attenuation from the kick. Each connected CV shows its destination, source, signed depth and current offset as a percentage of the control range. Curves are scaled individually. Hold sustains the root, so a note decay can die away after its first pass.
+
+- Tap **1V/OCT** or **Edit notes** to add, move, shorten or delete notes and set glide in milliseconds. There are 32 sixteenths. Adding a note inside an earlier one shortens the earlier note.
+- Tap kick steps to toggle BAMBAM hits. Tap a CV lane or the matching modulation row to set a source and type a signed depth. Use **+ CV** for a new destination.
+- Pattern edits restart playback at bar one and stay with the pattern while the page is open. **Restore pattern** returns that sequence to its starting values. A–D exclude pattern edits.
+- **Panel first** moves the module above the lanes on larger displays. Swipe the lanes horizontally on narrow screens.
+
+## Rebuild an exact sound
+
+Start on Reese with its matching modulation. Open [Compare](forge-compare.png), select Growl and choose the module, modulation or both. The target leaves playback alone. Change settings manually or tap a green target value to copy one setting at a time. The difference count updates as you edit.
+
+Matching the knobs alone leaves the following differences.
+
+| Setting | Reese | Growl |
+|---|---|---|
+| Upper trim | +6.5 dB | −8 dB |
+| PM Index CV | Off | Note decay +22% |
+| Focus CV | Sine LFO +28% | Sine LFO +18% |
+| Gap CV | Triangle LFO −12% | Sine LFO −29% |
+
+A disconnected route can retain a depth for its next connection. Compare includes that stored value. Both examples use a half-bar LFO cycle and Punch as the strike source. Stop and play again to reset oscillator phase and feedback history. WAV export starts a fresh render each time.
+
+## Three experiments without changing patch
+
+For these starting points, enable **Follow module selection**.
+
+1. **Get from a Reese to a growl.** Load Reese and press Hold. Lower Upper trim to −6 dB for headroom. Set Unison to 1, B Level to zero and B Fine to zero. Set B Ratio to 3×, Shape to 20% and PM Index near 4 radians. Take Bands from a cut to +16 dB, then turn up Q. The previous modulation remains connected to Focus and Gap.
+2. **Turn it into a siren.** Leave a little PM, turn B Level up, choose 3.5×, engage Sync and add a positive Bend. Return to the sequence so each gate scoops into tune. Add unison and Spread separately.
+3. **Let the rack play the body.** Set Strike near maximum, Wet to 90%, Regen near 95% and Damp near 25%. Lower Osc Level. Try Ring Tune at +7 semitones and send a slow triangle to it. Try a noise burst instead of the kick. Noise fires once per gate, so release Hold to get repeated strikes.
+
+## Listening guide
+
+The [16.55-second comparison](forge-six-patches.wav) uses the same original two-bar DnB pattern at 174 BPM, Voice monitor and 64% Sub. The kick is absent from the direct mix. Its tap can still excite the loop and the sine still ducks. Each patch gets a two-bar warm-up. To match the comparison, use the matching modulation for each sound and set Sub to 64% after each load.
+
+| Start | Patch | Distinguishing settings |
+|---:|---|---|
+| 0.00 s | Reese · Split teeth | Near-unison saws, 16 cents apart, three pairs, moving cuts |
+| 2.76 s | Growl · Open throat | One pair, 3× B ratio, strong PM, moving boosts |
+| 5.52 s | Hoover · Siren | Five pairs, 3.5× B ratio, sync, +8 semitone attack |
+| 8.28 s | Metal · Rail yard | Quiet oscillator, loud strike, +8 semitone ring, long feedback |
+| 11.03 s | Hybrid · Grinding teeth | Near-unison beating, PM, resonator and moving peaks together |
+| 13.79 s | Hybrid · Hollow reed | Synced 1.5× pair, rising attack, tuned delay and moving cuts |
+
+The first five traces follow the upper path in order. Sub runs in parallel. Each trace samples a 21 ms window from its signal at a reduced display rate. These are listening aids. The taps have different fixed monitor gains. Bypass Drive leaves the final high-pass in place. Bypass Ring removes the return while the feedback memory continues to run.
+
+**Patch CV** by tapping an input jack or right-clicking a knob. Choose a clocked waveform, a note decay or the kick envelope, then set signed depth. White dots show moving values. B Ratio has discrete intervals and a separate fine offset. Shift-drag for precision. Double-click restores that control’s patch value. Each Reload restores the settings from its menu. Module Reload also restores modulation when Follow is on. Store followed by A–D saves a sound in browser storage when available.
+
+**Rack** includes the selected BAMBAM backing. Punch leaves bass to Forge. Full lets BAMBAM carry the bass and removes Forge’s sine from Rack only. Voice is the complete instrument. Upper and Sub isolate the module outputs. WAV prints the selected monitor for two bars at 48 kHz mono before Level. A manual movement is captured at its current setting.
+
+## Hardware direction to test
+
+Keep phase, ratio, the unison copies and the pitch-tracked delay digital. Prototype the two boost/cut sections, analog drive and the final VCA mix on the bench. Send the sine separately from the upper signal. Give the strike input a switchable normal and independent level. The browser only simulates these connections.
+
+The first hardware decision is whether the inharmonic PM and unison survive the filter and drive musically. Compare the dry pair, delay return and driven output at matched levels. Then test the highest pitch with maximum PM and sync for aliasing, rapid delay tuning for transients, and feedback headroom with a real kick at the strike input. No MCU load, converter path, circuit or physical fit is qualified here.
+
+This layout uses 40 HP to compare directly with Chimère. The 24.6 mm horizontal pitch and roughly 14 mm knob skirts give about 10.6 mm between adjacent skirts. Try an actual-size panel with cables before choosing the width. The diagram, scopes, snapshots and simulated CV sources are audition tools. A physical control and recall scheme remains open.
+
+## Verification
+
+Run from the repository root with Node, FFmpeg and Playwright with Chrome available.
+
+```sh
+node voices/forge-check.mjs --meter --write
+node voices/forge-browser.cjs --write
+node voices/forge-repro.cjs --write
+node voices/forge-inputs.cjs --write
+```
+
+Omit `--write` to preserve the comparison WAV and screenshots. Chrome verified every ordered pair of the seven factory sounds by copying individual differences and comparing the resulting WAV bytes with a direct load on DnB in Voice. A separate test rebuilds Growl from Reese with panel and modulation controls alone. Input tests exercise independent recalls, edited notes, slides, kick timing, live pitch, gate and custom WAV output. The checks cover the seven starting patches on seven patterns, control effects, the six bypasses, feedback decay, sub independence, sound recall, touch and WAV export. The 49 initial rack mixes reached a worst true peak of −0.9 dBTP. Upper trims gave −22.3 to −21.3 LUFS on the initial DnB pass. Detuning, feedback and edits can change levels over time. Chrome tested the audio graph with speaker output disabled.

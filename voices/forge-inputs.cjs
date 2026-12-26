@@ -1,0 +1,108 @@
+// Run the standalone file with real Chrome input events, Worklet and WAV worker.
+const {chromium}=require('playwright');
+const {join}=require('node:path');
+const {pathToFileURL}=require('node:url');
+const {readFileSync}=require('node:fs');
+const assert=require('node:assert/strict');
+
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome',args:['--disable-audio-output','--mute-audio']});
+ try{
+  const page=await browser.newPage({viewport:{width:1380,height:980},hasTouch:true,acceptDownloads:true});
+  page.setDefaultTimeout(7500);
+  const errors=[];
+  page.on('pageerror',e=>errors.push(String(e)));
+  page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+  page.on('request',req=>{if(/^https?:/.test(req.url()))errors.push(req.url())});
+  await page.goto(pathToFileURL(join(__dirname,'forge.html')).href);
+  const ready=()=>page.waitForFunction(()=>traceData&&!$('timeline').hasAttribute('aria-busy'));
+  const select=(id,v)=>page.selectOption('#'+id,String(v));
+  const index=(id,i)=>page.selectOption('#'+id,{index:i});
+  const state=()=>page.evaluate(()=>{
+   const {knobs,trim,muted,cv,depth,exciter,rate}=P;
+   return {panel:{knobs,trim,muted},mod:{cv,depth,exciter,rate},score:scores[P.scene]};
+  });
+  const click=id=>page.click('#'+id);
+  await ready();
+  if(process.argv.includes('--write'))await page.locator('#sequence').screenshot({path:join(__dirname,'forge-inputs.png')});
+  assert.equal(await page.locator('#hits button').count(),32);
+  assert.equal(await page.locator('#hits button[aria-pressed=true]').count(),5);
+  assert(!await page.isChecked('#follow'));
+  assert(await page.evaluate(()=>{
+   const [midi,gate,hit,duck,sine,tri,ramp,decay,kick]=traceData;
+   const at=step=>Math.round(step*48);
+   return midi[0]===29&&midi[at(17)]>29&&midi[at(17)]<36&&midi[at(18)]===36&&
+    gate[at(10.5)]===0&&gate[at(11.5)]===1&&Math.max(...hit)>.05&&duck[0]>.9&&kick[0]>.9&&
+    Math.abs(sine[at(2)]-1)<.01&&tri[0]===-1&&ramp[0]===-1&&decay[0]===1;
+  }));
+  const initial=await state();
+  await click('order');
+  assert(await page.evaluate(()=>$('face').getBoundingClientRect().top<$('sequence').getBoundingClientRect().top));
+  await click('order');
+  await select('recipe',1);
+  const reese=await state();
+  assert.notDeepEqual(reese.panel,initial.panel);assert.deepEqual(reese.mod,initial.mod);
+  await select('modPreset',2);
+  await ready();await click('cvLane17');await page.fill('#depthValue','-44');await click('close');
+  await index('rate',3);await index('strike',2);await ready();
+  const custom=await state();
+  assert.deepEqual(custom.panel,reese.panel);
+  assert.deepEqual(custom.score,initial.score);
+  assert.equal(custom.mod.depth[17],-44);assert.equal(custom.mod.rate,3);assert.equal(custom.mod.exciter,2);
+  await click('store');await page.locator('#slots button').first().click();
+  await select('recipe',4);await select('modPreset',0);
+  const plain=await state();
+  assert.equal(plain.mod.cv.filter(Boolean).length,0);
+  await select('recipe','slot0');assert.deepEqual(await state(),{...plain,panel:custom.panel});
+  await select('modPreset','slot0');assert.deepEqual(await state(),custom);
+  await select('scene',3);await ready();
+  const industrial=await state();
+  assert.deepEqual(industrial.panel,custom.panel);assert.deepEqual(industrial.mod,custom.mod);
+  assert.equal(industrial.score.name,'Industrial');
+  await click('compare');await select('reference',1);await select('compareScope','module');
+  assert.equal(await page.textContent('#remaining'),'0 differences');
+  await select('compareScope','mod');assert.notEqual(await page.textContent('#remaining'),'0 differences');
+  await click('compare');
+  console.log('Independent module, CV, pattern and saved slot recalls passed');
+  await select('scene',0);await ready();
+  await click('play');await page.waitForFunction(()=>running&&workletReady&&info.total>2048);
+  await page.evaluate(()=>window.startNode=playing.node);
+  await page.fill('#bpm','180');await page.locator('#bpm').blur();
+  await select('key',30);await index('register',1);await index('kickType',1);
+  await ready();await page.locator('#hits button').nth(1).click();await ready();
+  await click('editNotes');await page.locator('#noteSteps button').nth(4).click();
+  await select('notePitch',5);await page.fill('#noteSlide','72');await page.fill('#noteLen','2.3');
+  await click('saveNote');await click('close');await ready();
+  const edited=await state();
+  assert.deepEqual(edited.panel,custom.panel);assert.deepEqual(edited.mod,custom.mod);
+  assert.deepEqual(edited.score.notes.slice(0,2),[[0,4,0],[4,2.3,5,72]]);
+  assert.deepEqual(edited.score.kick,[0,1,10,16,19,26]);
+  assert.equal(edited.score.oct,1);assert.equal(edited.score.patch,1);
+  assert.equal(edited.score.bpm,180);assert.equal(edited.score.key,30);
+  assert(await page.evaluate(()=>traceData[0][5*48]===35&&traceData[1][7*48]===0));
+  await page.waitForFunction(()=>info.inputMidi===35&&info.gate&&playing.node===window.startNode&&!$('cursor').hidden);
+  await click('play');
+  const promise=page.waitForEvent('download');await click('save');
+  const result=readFileSync(await (await promise).path());
+  const html=readFileSync(join(__dirname,'forge.html'),'utf8'),core=html.split('<script id="core">')[1].split('</script>')[0];
+  const render=Function('settings','score',core+';return wav(printLoop({...patch(),...settings},backing(0,score)))');
+  const ref=render({...edited.panel,...edited.mod},edited.score);
+  assert.equal(result.length,44+2*Math.round(48000*480/180));
+  assert(result.equals(ref),'custom input WAV differs from actual sequence');
+  await select('scene',5);await select('scene',0);await ready();
+  assert.deepEqual(await state(),edited);
+  await click('hold');await ready();
+  assert(await page.evaluate(()=>traceData[0].every(v=>v===30)&&traceData[1].every(Boolean)));
+  await click('hold');await click('undoScore');await ready();assert.deepEqual(await state(),custom);
+  console.log('Edited notes, slides, trigger pattern, root, BPM, register, kick type, live pitch/gate and WAV passed');
+  await page.setViewportSize({width:360,height:800});
+  await page.tap('#editNotes');await page.tap('#deleteNote');await page.tap('#close');await ready();
+  assert.equal((await state()).score.notes.length,initial.score.notes.length-1);
+  await page.tap('#undoScore');await ready();
+  await page.locator('#hits button').last().tap();await ready();
+  assert.equal((await state()).score.kick.at(-1),31);
+  assert(await page.evaluate(()=>$('scoreScroll').scrollLeft>0&&document.body.scrollWidth<=innerWidth));
+  assert.deepEqual(errors,[]);
+  console.log('Mobile editing and scrolling all the way to step 32 passed');
+ }finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});
