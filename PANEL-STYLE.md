@@ -2,6 +2,8 @@
 
 [Blanks de dingue](blanks/README.md) is the visual reference for MODUL.ARCORE. Carry the fine linework, black background, gold details and full circuit logo onto active modules. On the [Doseur family](mixers/docs/panels/Assembled.png), white names the controls and gold shows how they work together.
 
+See the [panel design guide](PANEL-DESIGN.md) for worked examples of control marks, illustration clearances and checks on the finished panel.
+
 ## Bottom mark
 
 <img src="hardware/MODUL.ARCORE.svg" alt="Three gold dots, white MODUL.ARCORE lettering and a gold circuit trace ending in an open pad" width="490">
