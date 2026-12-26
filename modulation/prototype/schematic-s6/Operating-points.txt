@@ -1,0 +1,68 @@
+CV input / ideal source, two 2.21k + 15n sections and nominal 1M ADC
+ -5 V -> panel -4.988999 V, at U9 -4.977997 V
+  0 V -> panel +0.000000 V, at U9 +0.000000 V
+  5 V -> panel +4.988999 V, at U9 +4.977997 V
+ 10 V -> panel +9.977997 V, at U9 +9.955995 V
+Zsource    0 ohm /     0 Hz ->  -0.038 dB
+Zsource    0 ohm /  1024 Hz ->  -1.237 dB
+Zsource    0 ohm /  4000 Hz ->  -8.030 dB
+Zsource    0 ohm /  8000 Hz -> -14.497 dB
+Zsource    0 ohm / 16000 Hz -> -23.057 dB
+Zsource 1000 ohm /     0 Hz ->  -0.119 dB
+Zsource 1000 ohm /  1024 Hz ->  -2.044 dB
+Zsource 1000 ohm /  4000 Hz -> -10.309 dB
+Zsource 1000 ohm /  8000 Hz -> -17.177 dB
+Zsource 1000 ohm / 16000 Hz -> -26.055 dB
+CV samples are staggered by 31.25 us. Strong above-band signals can alias.
+ADC span 10.24 V -> 156.941 uV/count at jack for ideal source
+ADC span 20.48 V -> 313.881 uV/count at jack for ideal source
+LM4040 shunt current 0.472 to 3.191 mA for stated corners
+3V3 3.15..3.45 V, reference +/-0.1%, feed +/-1%, pots +/-20%, ADC 150..250 uA, onboard feed 201 ohm.
+S6.1 normal-contact detectors / no test waveform, DC model
+120k tip return parallel with nominal 1M + 4.42k -> 107193.4 ohm CV load.
+0.1% divider parts, 1% CV and TRIG returns, SCAN3 2.989..3.011 V, +/-10 nA sense leakage.
+ADC loading stress case 0.9..1.1 M to 0..5.25 V behind both input resistors.
+plug: sense 1.7914..1.8086 V, relative to TRIP +46.3..+53.7 mV
+empty CV: sense 1.6430..1.7107 V, relative to TRIP -102.8..-43.6 mV
+  tip 0.259..0.795 V
+empty TRIG: sense 1.6599..1.6767 V, relative to TRIP -85.8..-77.6 mV
+  tip 0.433..0.445 V
+contact overlaps +/-13.2 V: sense 0.3390..2.9118 V, relative to TRIP -1407.0..+1157.8 mV
+Allow 8 mV offset plus 25 mV full hysteresis. Max overlap current bound with power off 23.6 uA per TN.
+Key ladder / modeled counts, not measured error limits
+0.1% resistors, +/-2 uA net leakage, VOL 0..40 mV, REF3 +/-0.1%, buffer error +/-8 mV, ADC +/-10 counts.
+CV 0, TRIG 0, key 0  3689..3756  accepted 3668..3778
+CV 1, TRIG 0, key 0  3244..3313  accepted 3220..3330
+CV 0, TRIG 1, key 0  2890..2961  accepted 2865..2975
+CV 1, TRIG 1, key 0  2609..2681  accepted 2582..2692
+CV 0, TRIG 0, key 1  2375..2429  accepted 2347..2457
+CV 1, TRIG 0, key 1  2182..2238  accepted 2152..2262
+CV 0, TRIG 1, key 1  2015..2073  accepted 1985..2095
+CV 1, TRIG 1, key 1  1874..1933  accepted 1843..1953
+Verify contact wetting, ADC settling, inactive-channel leakage, VO low, buffer stability, unplug decay and actual jacks at temperature.
+Supply sizing / explicit normal-load assumptions
+Allow 250 mA at REG5 for Pico + panel, 10 mA VIO3, 31.0 mA VA5 including U5.
+U4 pass loss at 13.2 V in and 4.85 V out 0.259 W
+V15 allocation 14.0 mA / 134 mA. Negative rail 13.6 mA. Each OUT into 50k.
+At +10.8 V, D1 drop 0.6 V, assumed efficiencies U1 80% and U3 70%, estimated +rail 214 mA.
+V15 at a hypothetical 14.25 V and full 134 mA through R2 +1% = 13.614 V.
+Headroom at +10 V / 50k and 1010 ohm = 3.412 V at U11. U10 sees a local RC load.
+At +15.75 V driver vs -13.2 V external, 990 ohm sees 0.847 W. Does not establish fault survival.
+SPI0 clock time (32 + 5 x 24) / 12.5 MHz = 12.16 us of 31.25 us. Gaps and computation excluded.
+DAC81404 ideal step 152.588 uV. Endpoint is one count short of the positive limit.
+65536 codes monotone -5 V to +4.9998474 V. Zero at code 32768.
+65536 codes monotone +0 V to +9.9998474 V. Zero at code 0.
+Unity-gain DC sense after 1k. Verifying each channel range requires individual calibration.
+ngspice / TI OPAx197 model / 14.8 V, -11.65 V, ideal voltage DAC, nominal passives
+OPAx197.LIB SHA256 fc5b020e63346e511bd808bf41c856b0150b000bcf8a41fe00eeececb1f422a5
+1e+09 ohm, 0.1 nF / peak plateau error 27.3 uV, 1024 Hz -0.087 dB, 32 kHz -13.07 dB
+  0 / 10 / 0 / -5 / 5 V, jack extrema -4.999975 to 10.000018 V, last rise error >1 mV at 203.1 us
+100000 ohm, 1 nF / peak plateau error 27.3 uV, 1024 Hz -0.086 dB, 32 kHz -12.50 dB
+  0 / 10 / 0 / -5 / 5 V, jack extrema -4.999975 to 10.000018 V, last rise error >1 mV at 203.0 us
+50000 ohm, 2 nF / peak plateau error 27.2 uV, 1024 Hz -0.085 dB, 32 kHz -11.84 dB
+  0 / 10 / 0 / -5 / 5 V, jack extrema -4.999975 to 10.000018 V, last rise error >1 mV at 202.9 us
+50000 ohm, 5 nF / peak plateau error 27.2 uV, 1024 Hz -0.083 dB, 32 kHz -9.60 dB
+  0 / 10 / 0 / -5 / 5 V, jack extrema -4.999975 to 10.000018 V, last rise error >1 mV at 202.7 us
+50000 ohm, 10 nF / peak plateau error 27.1 uV, 1024 Hz -0.079 dB, 32 kHz -6.27 dB
+  0 / 10 / 0 / -5 / 5 V, jack extrema -4.999975 to 10.000018 V, last rise error >1 mV at 201.6 us
+Model only. Excludes real converter linearity, board noise, fault energy, reference drift, power sequencing and layout.

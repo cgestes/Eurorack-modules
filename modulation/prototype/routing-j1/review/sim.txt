@@ -1,0 +1,13 @@
+S7.5 reference, four control filters, J6 and J5 pin maps match
+R1 330 ohm / J      shunt budget -0.892 .. +2.773 mA
+R1  68 ohm / J      shunt budget +0.460 .. +8.470 mA
+R1  68 ohm / X      shunt budget +1.399 .. +9.159 mA
+R1  68 ohm / none   shunt budget +1.553 .. +9.257 mA
+MOD4 closed 0.679 of REF3, 2.037 V, nominal RC press 1.49 ms / release 4.65 ms
+J201 normal sense model with 2.2 nF input capacitor. Time excludes host debounce.
+Patch -10 V, nominal insert 0.71 ms, removal 0.02 ms before debounce
+Patch  +0 V, nominal insert 0.70 ms, removal 0.07 ms before debounce
+Patch  +5 V, nominal insert 0.72 ms, removal 4.44 ms before debounce
+Patch +10 V, nominal insert 0.71 ms, removal 5.56 ms before debounce
+ngspice. 32 corners. REF3 3 V +/-33 mV ideal. R +/-1%, C +/-20%, Ron 1 ohm. No contact bounce.
+MOD4 closed 2.002 .. 2.073 V, crossing 55% on press 1.95 .. 3.04 ms, 20% on release 4.48 .. 6.93 ms

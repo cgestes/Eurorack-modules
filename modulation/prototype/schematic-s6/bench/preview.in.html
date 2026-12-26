@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rastouille S6.1 • Patch monitor</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#172425;--bg:#f4f2e9;--green:#017360;--blue:#245ba9;--rule:#c6c8bd}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;margin:0}
+main{width:min(1190px,93%);margin:0 auto;padding:27px 0 34px}
+.meta, .cap, .preset, th,.path b,.number, .label, .tag{font:600 12px/1.25 ui-monospace,Menlo,monospace;letter-spacing:.065em;text-transform:uppercase}
+.meta,.heading,nav,.foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.meta{border-bottom:1px solid var(--ink);padding:0 0 14px}
+.mark{display:inline-flex;align-items:center;gap:12px}
+.wave{display:flex;align-items:center;gap:2px}.wave i{display:block;width:4px;height:12px;background:var(--green)}.wave i:nth-child(2){height:19px}.wave i:nth-child(3){height:7px}.wave i:nth-child(4){height:15px}
+.heading{padding:24px 0 20px;align-items:baseline}
+h1{font-size:clamp(39px,5.1vw,69px);font-weight:620;letter-spacing:-.055em;line-height:1;margin:0}
+h1 span{font-weight:380;color:#61736b}p{margin:0}
+nav{justify-content:flex-start;gap:8px;margin-bottom:19px}
+button,select{font:inherit;color:inherit;cursor:pointer;background:transparent}
+button{border:1px solid #aeb5ab;border-radius:5px;padding:10px 15px}
+.preset{font-size:12px;letter-spacing:.015em;text-transform:none}
+button.active,button:hover{background:#1a3030;color:#fff;border-color:#1a3030}
+button:focus-visible,select:focus-visible{outline:3px solid #d88a26;outline-offset:3px}
+#clear{margin-left:auto}
+.grid{display:grid;grid-template-columns:1fr 1.03fr;gap:20px;align-items:stretch}
+.box{padding:23px 24px;border:1px solid var(--rule);border-radius:13px;background:#fffef9;min-width:0}
+.cap{display:flex;justify-content:space-between;align-items:center}
+.cap>span:last-child{font-weight:500;letter-spacing:0;text-transform:none}
+table{width:100%;border-spacing:0;margin:20px 0 16px;table-layout:fixed}
+th{text-align:left;color:#53605b;padding:0 3px 10px 0}
+th:first-child{width:13%}th:nth-child(2),th:nth-child(3){width:34%}th:last-child{width:19%;text-align:right}
+td{border-top:1px solid #dcdfd6;height:67px;padding:0 10px 0 0}
+td:first-child{padding-right:3px}td:last-child{padding:0;text-align:right}
+.number{width:35px;height:35px;font-size:14px;letter-spacing:0;border-radius:50%;padding:0;touch-action:none;user-select:none;-webkit-user-select:none}
+.number.on{background:#ffbf56;border-color:#a8701d;color:#181b1c}
+.jack{display:flex;align-items:center;gap:5px;padding:7px 3px 7px 7px;border-radius:6px;border:1px solid #dddeda;--col:var(--green);background:#f8f8f3}
+.jack.g{--col:var(--blue)}.connected{background:#e2f5ee;color:var(--green);border-color:#b8dcd0}.g.connected{background:#e5eefa;color:var(--blue);border-color:#c3d6ed}
+.sock{display:block;width:17px;flex:none;aspect-ratio:1;border:2px solid #8a928e;border-radius:50%;background:#29312f;box-shadow:inset 0 0 0 2px #fff}
+.connected .sock{border-color:var(--col);background:var(--col)}
+select{width:100%;min-width:0;font:600 13px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;border:none}
+.path b{display:inline-block;font-size:15px;color:#727a78}
+.path .t{color:var(--blue)}.path .c{color:var(--green)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 6px 2px 0;background:#cfd3cc;transition:background .18s}.dot.pulse{background:#ff9e14;box-shadow:0 0 0 3px #ffe4a8;transition:none}
+.hint{font-size:14px;line-height:1.55;border-top:1px solid var(--rule);padding-top:16px;color:#53615b}
+.display{background:#132024;color:white;border-color:#132024;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.display .cap{color:#dbe5e1}.display .cap>span:last-child{color:#9aaeb0}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:#050a10}
+.lcd{border-radius:6px;background:#050a10;padding:10px;box-shadow:0 0 0 2px #3a4745}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:7px 17px;color:#d7e5df;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:7px}.legend i{width:11px;height:11px;border:2px solid #acb6bd}
+.legend .cv{background:#58f6bb;border-color:#58f6bb}.legend .tr{background:#71cbff;border-color:#71cbff}
+.story{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;padding-top:24px}
+.story section{border-top:2px solid var(--ink);padding-top:13px}
+h2{font-size:18px;margin:0 0 5px;letter-spacing:-.025em}
+.story p{font-size:15px;color:#495652}.foot{margin-top:24px;border-top:1px solid var(--rule);padding-top:13px;font-size:12px;color:#5d6c65}
+@media(max-width:1050px){.grid{grid-template-columns:1.12fr 1fr}.box{padding:18px 15px}td{padding-right:5px;height:59px}.display{justify-content:center}.jack{padding-left:4px;gap:2px}.sock{width:13px}.number{width:30px;height:30px}}
+@media(max-width:880px){main{max-width:660px}.grid{grid-template-columns:1fr}.heading{padding:20px 0 15px}.story{grid-template-columns:1fr;gap:16px}.box{padding:18px}.display{padding:18px}.number{width:34px;height:34px}}
+@media(max-width:520px){main{padding-top:16px;width:94%}.meta,.cap,th{font-size:10px}.mark{gap:6px}.heading{gap:10px}h1 span{display:block;font-size:.74em;margin-top:3px}.preset{font-size:11px;padding:8px 9px}nav{gap:5px;margin-bottom:12px}#clear{margin:0}.grid{gap:12px}.box{padding:15px 10px}.number{width:27px;height:27px;font-size:12px}.sock{display:none}.jack{padding:7px 0 7px 3px}.path b{font-size:12px}select{font-size:12px}.dot{margin-right:4px;width:6px;height:6px}.hint{font-size:13px}.lcd{padding:5px}.legend{gap:7px 11px;font-size:12px}table{margin:15px 0 6px}td{height:51px}th:first-child{width:11%}th:nth-child(2),th:nth-child(3){width:36%}th:last-child{width:17%}}
+</style></head>
+<body><main>
+<div class="meta"><div class="mark"><span class="wave"><i></i><i></i><i></i><i></i></span>MODUL.ARCORE</div><span>Pico 2 &nbsp; / &nbsp; S6.1 &nbsp; / &nbsp; Simulation</span></div>
+<div class="heading"><h1>Rastouille <span>Patch monitor</span></h1></div>
+<nav aria-label="Example patches"><button class="preset" data-patch="0">Silent cable</button><button class="preset" data-patch="1">Shared clock</button><button class="preset" data-patch="2">Two clocks</button><button class="preset" data-patch="3">CV discovery</button><button id="clear" class="preset" data-patch="4">Unplug all</button></nav>
+<div class="grid">
+<section class="box">
+<div class="cap"><span>Patch bay</span><span id="count" aria-live="polite"></span></div>
+<table><thead><tr><th>Ch</th><th>CV in</th><th>Trig in</th><th>Source</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="hint" id="hint" aria-live="polite"></p>
+</section>
+<section class="box display">
+<div class="cap"><span>Onboard display</span><span>320 × 172 &nbsp;·&nbsp; 20 fps</span></div>
+<div class="lcd"><canvas width="320" height="172" aria-label="Rastouille LCD showing physical plugs, effective sources and voltage"></canvas></div>
+<div class="legend"><span><i></i>Empty</span><span><i class="cv"></i>CV plug</span><span><i class="tr"></i>TRIG plug</span><span><b>K</b> Clock detected</span></div>
+</section></div>
+<div class="story">
+<section><h2>Follow a trigger</h2><p>An empty TRIG follows the nearest plugged TRIG above it. A cable at 0 V stops the chain, even though it sends no pulses.</p></section>
+<section><h2>Find a clock on CV</h2><p>Send a regular pulse to any CV. After three matching beats it can clock channels with no TRIG source. C2 means CV 2. T1 means TRIG 1.</p></section>
+<section><h2>Try a chord</h2><p>Hold keys 1–4 or press the channel numbers while changing the patch. The yellow mark shows a held button. An amber dot marks a routed edge.</p></section>
+</div>
+<div class="foot"><span>Actual S6.1 routing and LCD code with simulated contacts, voltages and fixed pots.</span><span>Presets start after a short simulated warm-up. Outputs stay idle.</span></div>
+</main>
+<script>
+const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
+const engine=new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(atob('@WASM@'),c=>c.charCodeAt(0)))).exports;
+const ctx=$('canvas').getContext('2d'), img=ctx.createImageData(320,172);
+const names=['Empty','0 V','2 Hz','4 Hz','+2.5 V'];
+const setups=[[2,0,1,0,0,1,0,0],[2,0,0,0,0,0,0,0],[2,0,3,0,4,0,0,1],[0,0,0,0,0,2,0,0],[0,0,0,0,0,0,0,0]];
+const tips=['TRIG 3 is plugged at 0 V. Change it to Empty and watch channels 3 and 4 join T1. CV 2 also has a silent cable.','One clock on TRIG 1 reaches all four channels. Try a new clock on TRIG 2.','TRIG 1 drives the first pair. TRIG 3 drives the second pair twice as fast. Remove TRIG 3 to share the first clock.','CV 2 supplies all four channels. Plug a silent cable into TRIG 2 to reserve channels 2–4 for that jack.','Choose a 2 Hz or 4 Hz signal in a CV or TRIG input to begin.'];
+let keyboard=0,pointers=0;
+function jack(i){
+  const label=(i>=4?'CV ':'TRIG ')+(1+i%4);
+  return '<label class="jack '+(i<4?'g':'')+'"><i class="sock"></i><select aria-label="'+label+'" data-id="'+i+'">'+names.map((n,k)=>'<option value="'+k+'">'+n+'</option>').join('')+'</select></label>'
+}
+for(let i=0;i<4;i++)$('#rows').insertAdjacentHTML('beforeend','<tr><td><button class="number" aria-label="Hold channel '+(i+1)+'">'+(i+1)+'</button></td><td>'+jack(i+4)+'</td><td>'+jack(i)+'</td><td class="path"><span class="dot"></span><b></b></td></tr>');
+const nums=all('.number'),routes=all('.path b'),dots=all('.dot'),selects=all('select');
+function assign(sel){engine.connectJack(+sel.dataset.id,+sel.value);sel.parentElement.classList.toggle('connected',+sel.value>0)}
+for(const sel of selects) sel.onchange=()=>{assign(sel);all('.preset').forEach(b=>b.classList.remove('active'));$('#hint').textContent='Filled squares show the actual plugs. SRC shows the source each channel follows. A newly connected CV clock needs three rising edges.'};
+for(const b of all('.preset'))b.onclick=()=>load(+b.dataset.patch);
+function load(n){
+  all('.preset').forEach(b=>b.classList.toggle('active',+b.dataset.patch===n));
+  $('#hint').textContent=tips[n];
+  engine.reset();for(const sel of selects){sel.value=setups[n][sel.dataset.id];assign(sel)}
+  engine.advance(1750,keyboard|pointers);draw();
+}
+nums.forEach((b,i)=>{
+  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);pointers|=1<<i};
+  b.onlostpointercapture=()=>{pointers&=~(1<<i)};
+});
+for(const event of ['keydown','keyup'])window.addEventListener(event,e=>{
+  if(!/^[1-4]$/.test(e.key)||e.metaKey||e.ctrlKey||e.altKey)return;
+  e.preventDefault();const bit=1<<(Number(e.key)-1);if(event==='keydown')keyboard|=bit;else keyboard&=~bit;
+});
+window.addEventListener('blur',()=>keyboard=pointers=0);
+function draw(){
+ const pixels=new Uint16Array(engine.memory.buffer,engine.render(),320*172);
+ for(let i=0;i<pixels.length;i++){const c=pixels[i],j=i*4;img.data[j]=((c>>11)&31)*255/31;img.data[j+1]=((c>>5)&63)*255/63;img.data[j+2]=(c&31)*255/31;img.data[j+3]=255}
+ ctx.putImageData(img,0,0);
+ const count=engine.state(4).toString(2).split('1').length-1, str=count+' / 8 plugged';
+ if($('#count').textContent!==str)$('#count').textContent=str;
+ for(let i=0;i<4;i++){
+   const src=engine.state(i);
+   routes[i].textContent=src<8?(src<4?'T':'C')+(1+src%4):src===9?'…':'—';
+   routes[i].className=src<4?'t':src<8?'c':'';
+   dots[i].classList.toggle('pulse',!!(engine.state(6)&(1<<i)));
+   nums[i].classList.toggle('on',!!(engine.state(8)&(1<<i)));
+ }
+}
+load(0);
+let last=performance.now();
+function step(now){const dt=Math.min(100,Math.floor(now-last));if(dt>=10){engine.advance(dt,keyboard|pointers);last+=now-last>100?now-last:dt;draw()}requestAnimationFrame(step)}
+requestAnimationFrame(step);
+</script>
+</body></html>

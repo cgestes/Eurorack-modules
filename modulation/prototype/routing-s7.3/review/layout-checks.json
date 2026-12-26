@@ -1,0 +1,60 @@
+{
+  "Core": {
+    "board_sha256": "aa9e6fe7fb80c420eb945eaf51a7801ffc06dcfb00e38b0f08b8d3e25646f08d",
+    "footprints": 202,
+    "tracks": 1865,
+    "routed_mm": {
+      "F.Cu": 1199.02,
+      "B.Cu": 2074.37,
+      "In2.Cu": 725.36
+    },
+    "solder_pad_vias": {
+      "vias": 314,
+      "smd_pads": 523,
+      "minimum_required_hole_to_pad_mm": 0.15,
+      "pad_polygon_error_mode": "ERROR_OUTSIDE",
+      "pad_polygon_max_error_mm": 0.001,
+      "comparison_tolerance_mm": 0,
+      "tightest_hole_to_smd_pad_mm": 0.2163,
+      "vias_in_smd_pads": 0,
+      "offenders": []
+    },
+    "ground_vias_checked": 133,
+    "in1_filled_regions": 1,
+    "drc": {
+      "violations": 0,
+      "unconnected_items": 0,
+      "schematic_parity": 0
+    }
+  },
+  "Panel": {
+    "board_sha256": "587b250c7b9b46d459dcdb885bede2d5c89ae676ec842c9ed016eea0a27e5683",
+    "footprints": 171,
+    "tracks": 1768,
+    "routed_mm": {
+      "B.Cu": 2127.14,
+      "F.Cu": 1420.12,
+      "In2.Cu": 1223.89
+    },
+    "solder_pad_vias": {
+      "vias": 267,
+      "smd_pads": 345,
+      "minimum_required_hole_to_pad_mm": 0.15,
+      "pad_polygon_error_mode": "ERROR_OUTSIDE",
+      "pad_polygon_max_error_mm": 0.001,
+      "comparison_tolerance_mm": 0,
+      "tightest_hole_to_smd_pad_mm": 0.2112,
+      "vias_in_smd_pads": 0,
+      "offenders": []
+    },
+    "ground_vias_checked": 78,
+    "in1_filled_regions": 1,
+    "drc": {
+      "violations": 0,
+      "unconnected_items": 0,
+      "schematic_parity": 0
+    }
+  },
+  "stack_contacts": 62,
+  "kicad": "10.0.5"
+}

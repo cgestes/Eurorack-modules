@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B:MOD · Four-channel Pico 2 modulator</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#212421;--dim:#606862;--line:#c8cbc2;--paper:#f0f0e9;--ochre:#b87515;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.35 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif}
+main{width:min(1100px,96%);margin:0 auto 30px}
+header,.bar,.transport,.group,.size,.row,.rackhead,footer{display:flex;align-items:center}
+header{height:79px;border-bottom:1px solid var(--ink);justify-content:space-between}
+.brand{font-weight:900;font-size:33px;letter-spacing:-1.6px}
+.brand b{color:var(--ochre)}
+header span{font-size:17px;font-weight:500;letter-spacing:-.4px;margin-left:19px}
+.kicker,.sub,footer,.reading,.cv{font:12px var(--mono);letter-spacing:.25px}
+.kicker{font-size:11px;letter-spacing:1.5px;font-weight:600}
+button,select{font:inherit;cursor:pointer;border:1px solid #b6bbb3;border-radius:5px;color:inherit;background:#f9f9f4;padding:6px 9px}
+button:hover,select:hover{border-color:var(--ink);background:white}
+button.active{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid #e8a12c;outline-offset:2px}
+button:active{transform:translateY(1px)}
+button,select,input{accent-color:#363d37}
+.selector button{border-radius:0;margin-left:-1px}
+.selector :first-child{border-radius:5px 0 0 5px}
+.selector :last-child{border-radius:0 5px 5px 0}
+.grid{display:grid;grid-template-columns:42% 1fr;gap:3.7%}
+.bar,.rackhead{height:65px;justify-content:space-between;gap:6px}
+.bar button,.rackhead button,.bar select{font-size:13px;font-weight:500}
+#panel{display:block;height:100%;margin:auto;background:#181919;box-shadow:1px 5px 8px #0005,1px 16px 31px #21222333;user-select:none}
+.rack{height:632px;display:flex;justify-content:center;align-items:center}
+#panel text{pointer-events:none}#panel [role=slider],#panel [role=button]{touch-action:none}
+#panel [role=slider]{cursor:ns-resize}
+#panel [role=button]{cursor:pointer}
+#panel [role=button]:hover .rim{stroke:#fff}
+#panel [role=slider]:hover .rim{stroke:#efb751}
+.sub{color:var(--dim);text-align:center;line-height:1.45}
+#grip{padding-top:16px}
+#display{min-width:0}
+.scope{background:#161c1b;border:1px solid #090f0e;border-radius:8px;box-shadow:0 3px 4px #0002;padding:9px 18px 7px;color:#e3e7df}
+.transport{justify-content:space-between;height:41px;border-bottom:1px solid #46514e}
+.transport button{color:#f5f6ea;font:12px var(--mono);background:transparent;border-color:#53615b;padding:4px 8px;min-width:72px}
+.transport button:hover{border-color:#ddd}
+.transport .kicker{color:#c3d0c8}
+#bpm{width:93px;accent-color:#ffc364}
+#tempo{width:59px;font:12px var(--mono);margin-left:6px}
+.row{height:73px;gap:12px;border-bottom:1px solid #36413f}
+.row strong{font:700 14px var(--mono);letter-spacing:.4px}
+.row small{display:block;color:#aab8b2;font:11px var(--mono);margin-top:5px}
+.ident{width:76px;flex-shrink:0}
+.reading{width:65px;text-align:right;font-size:14px;letter-spacing:0;white-space:nowrap}
+canvas{display:block;width:100%;min-width:0;height:65px;flex:1}
+.scale{display:flex;justify-content:space-between;padding:8px 0 4px;color:#aab8b2;font:11px var(--mono)}
+.patch-head{margin:22px 0 8px;justify-content:space-between}
+.patch-head button{font-size:12px}
+.patch{display:grid;grid-template-columns:20px 1.15fr 40px 1.6fr 1fr;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
+.patch>*{min-width:0}
+.patch b{font:600 13px var(--mono)}
+.patch select{width:100%;height:30px}
+.patch button{padding:5px 0;height:30px}
+.patch button.lit{background:#f4bf62}
+.patch .cv{display:flex;align-items:center;gap:6px}
+.cv input{min-width:0;width:100%;margin:0}
+.cv span{min-width:51px;text-align:right}
+.keys{font:11px var(--mono);text-transform:uppercase;letter-spacing:.5px;color:var(--dim);padding:4px 0 7px}
+.help{margin:12px 0;color:var(--dim);font-size:13px;line-height:1.55}
+#status{min-height:20px;text-align:center;margin-top:8px;font:13px var(--mono)}
+footer{margin-top:15px;justify-content:space-between;color:var(--dim);border-top:1px solid var(--line);padding:14px 0;gap:8px;font-size:11px;flex-wrap:wrap}
+.printonly{display:none}
+@media(max-width:1010px){.rack{height:min(58vw,610px)}.patch{gap:4px}.patch select{padding:2px}.bar,.rackhead{flex-wrap:wrap}.rackhead .kicker{display:none}.row{height:65px}.scope{padding:5px 10px}.bar .kicker{display:none}.bar button{font-size:12px}.transport input{max-width:70px}}
+@media(max-width:825px){main{width:min(96%,590px)}header{height:62px}header span{font-size:14px;margin-left:9px}header .kicker{display:none}.grid{display:block}.rackhead,.bar{height:55px}.rack{height:min(133vw,620px)}.row{gap:4px}.scope{padding:6px}.row .ident{width:62px}.row strong{font-size:12px}.row small{font-size:10px}.reading{font-size:12px;width:54px}.cv{flex-wrap:wrap;justify-content:center}.cv span{text-align:center}.patch{font-size:12px;grid-template-columns:14px 1.25fr 32px 1.2fr 1fr}.transport .kicker{font-size:10px;letter-spacing:.3px}.scale{font-size:10px}.brand{font-size:26px}}
+@media print{body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{width:100%;margin:0}.grid{display:block}header,.bar,#display,footer,.rackhead,#status{display:none}.rack{height:128.5mm;margin:12mm auto 0}#panel{box-shadow:none}.printonly{display:block;margin:10mm auto;text-align:center;font-size:10pt}.printonly div{border:solid black;border-width:0 .25mm .25mm;width:50mm;height:2mm;margin:2mm auto}}
+</style></head>
+<body><main>
+<header><div class="group"><div class="brand">B<b>:</b>MOD</div><span>Four-channel modulator</span></div><div class="kicker">MODUL.ARCORE &nbsp; / &nbsp; PICO 2 &nbsp; · &nbsp; A0 STUDY</div></header>
+<div class="grid">
+<section>
+<div class="rackhead"><span class="kicker">PANEL</span><div class="group selector" id="widths"><button>12 HP</button><button>16 HP</button><button>18 HP</button></div><button onclick="print()">Print 1:1</button></div>
+<div class="rack"><svg xmlns="http://www.w3.org/2000/svg" id="panel" aria-label="B MOD Eurorack front panel"></svg></div>
+<div class="sub" id="grip"></div>
+<div id="status" aria-live="polite">Drag a knob vertically · Tap a mode button</div>
+<div class="printonly">Print at 100% and check this 50 mm line before testing finger clearance.<div></div>Front view only · Do not use for drilling</div>
+</section>
+<section id="display">
+<div class="bar"><span class="kicker">PATCH</span><div class="group selector" id="presets"><button>Shared clock</button><button>Split rhythm</button><button>Free run</button></div><button id="restart">Reset</button></div>
+<div class="scope">
+<div class="transport"><span class="kicker">CV OUTPUTS</span><div class="group"><input id="bpm" aria-label="External clock BPM" type="range" min="50" max="200" value="120"><span id="tempo">120 BPM</span></div><button id="pause">Ⅱ Hold</button></div>
+<div id="traces"></div>
+<div class="scale"><span>±5 V &nbsp;·&nbsp; 0 V centre</span><span>4 seconds &nbsp; / &nbsp; 500 ms per division</span></div>
+</div>
+<div class="group patch-head"><span class="kicker">INPUT PATCH</span><button id="unplug">Unplug all</button></div>
+<div class="patch keys"><span></span><span>Trigger</span><span>Fire</span><span>CV in</span><span>Target</span></div>
+<div id="matrix"></div>
+<div class="help">A trigger feeds the channels to its right until another cable breaks the chain. Select <b>0 V</b> to break it with a silent cable. Click a CV reading to zero it.</div>
+</section></div>
+<footer><span>8 kHz digital model &nbsp; / &nbsp; ideal CV before output stage</span><span>12 pots · 4 CV in · 4 triggers · 4 CV out</span></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const wasm=new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(atob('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'),c=>c.charCodeAt(0))),{env:{exp2f:x=>2**x}}).exports;
+const panel=$('#panel'),names=['Rate','Shape','Level'],modes=['LFO','AD','RND'];
+const colors=['#73edbc','#ff8574','#ffd06a'],pots=['#f7f2e6','#f7f2e6','#f0b547'];
+const ids=[0,1,2,3], sr=8000, historySize=800, tape=ids.map(()=>new Float32Array(historySize)),value=[0,0,0,0];
+let channels, hp=16, current=0, paused=false, now=0, beat=0, write=0, pulse=[0,0,0,0];
+const format=(v,n=1)=>(v<-.5*10**-n?'−':v>.5*10**-n?'+':'')+Math.abs(v).toFixed(n)+' V';
+const clamp=x=>Math.min(1,Math.max(0,x));
+const options=list=>list.map(x=>'<option>'+x+'</option>').join('');
+const txt=(x,y,t,size,fill='#faf6eb',spacing=.19)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+fill+'" letter-spacing="'+spacing+'">'+t+'</text>';
+const circle=(x,y,r,fill,attr='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" '+attr+'/>';
+const at=(x,y,s)=>'<g transform="translate('+x+' '+y+')">'+s+'</g>';
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const dial=(i,j)=>{
+ let rim=repeat(21,k=>'<path transform="rotate('+(k*15-150)+')" d="M0 -5.52V-'+(k%5?6.08:6.62)+'" stroke="'+(k==10||j==2?'#f7bb55':'#f8f2de')+'" stroke-width="'+(k%5?.15:.31)+'"/>');
+ let ribs=repeat(36,k=>'<path transform="rotate('+10*k+')" d="M0 -4.92V-4.1" stroke="#42413c" stroke-width=".27"/>');
+ return '<g role="slider" tabindex="0" data-i="'+i+'" data-j="'+j+'" aria-valuemin="0" aria-valuemax="100" aria-label="Channel '+(i+1)+' '+names[j]+'">'+
+ circle(0,0,7,'transparent')+rim+circle(.16,.59,5.25,'#0009')+circle(0,0,5,'#0c0d0e','class="rim" stroke="#575651" stroke-width=".11"')+
+ ribs+circle(0,0,4.14,'url(#'+(j==2?'honey':'ivory')+')','stroke="#000" stroke-width=".17"')+
+ '<path class="pointer" d="M0 -4.07V-1.6" fill="none" stroke="#242423" stroke-linecap="round" stroke-width=".59"/></g>';
+};
+const jack=circle(0,.35,4.44,'#000a')+'<polygon points="4.58,0 2.29,3.966 -2.29,3.966 -4.58,0 -2.29,-3.966 2.29,-3.966" fill="url(#chrome)" stroke="#070809" stroke-width=".2"/>'+
+ circle(0,0,3.55,'url(#inside)','stroke="#555" stroke-width=".28"')+circle(0,0,3.06,'url(#chrome)')+circle(0,0,2.4,'#10100f')+circle(0,.17,1.96,'#020202','stroke="#343433" stroke-width=".13"');
+const screw=circle(0,0,2.51,'url(#chrome)','stroke="#090b09" stroke-width=".15"')+circle(0,0,2.03,'url(#inside)')+'<path d="M-1 0l.5 -.87h1L1 0l-.5 .87h-1Z" fill="#222"/>';
+function drawPanel(){
+ let w=hp*5.08-.3,p=hp==12?15:w/4,y=hp==12?[22,39,56,70,83,96.5,110]:[18.5,38.5,58.5,72,84,98.5,112.5];
+ const amber='#f4bc5e';
+ panel.setAttribute('viewBox','0 0 '+w+' 128.5');
+ panel.style.width='auto';panel.style.aspectRatio=w+'/128.5';
+ let s='<defs><linearGradient id="chrome" x1="0" y1="0" x2=".44" y2="1"><stop stop-color="#f8f6ec"/><stop offset=".23" stop-color="#878580"/><stop offset=".52" stop-color="#e4e0d8"/><stop offset=".75" stop-color="#757471"/><stop offset="1" stop-color="#e1dfd9"/></linearGradient>'+
+ '<linearGradient id="inside" x2="0" y2="1"><stop stop-color="#373736"/><stop offset="1" stop-color="#e0e0df"/></linearGradient>'+
+ '<radialGradient id="ivory" cx=".35" cy=".29" r=".73"><stop stop-color="#fffdf3"/><stop offset=".75" stop-color="#e8e4d7"/><stop offset="1" stop-color="#a7a092"/></radialGradient>'+
+ '<radialGradient id="honey" cx=".3" cy=".27" r=".76"><stop stop-color="#ffdc8c"/><stop offset=".75" stop-color="#eeb352"/><stop offset="1" stop-color="#ac6c1b"/></radialGradient>'+
+ '<linearGradient id="metal" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#292a29"/><stop offset=".4" stop-color="#1b1d1c"/><stop offset="1" stop-color="#111312"/></linearGradient></defs>'+
+ '<rect x=".1" y=".1" width="'+(w-.2)+'" height="128.3" fill="url(#metal)" stroke="#4f504d" stroke-width=".2"/><g text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold">'+
+ txt(w/2,6,'B:MOD',5.03,'#fff9e9',.33)+txt(w/2,126.4,'MODUL.ARCORE',2.03);
+ for(let x of [7.5,7.5+(hp-3)*5.08]) for(let yy of [3,125.5]) s+=at(x,yy,screw);
+ for(let side of [-1,1]){
+    let a=w/2+side*11;
+    s+='<path d="M'+a+' 4q'+side*2+' -2.6 '+side*4+' 0t'+side*4+' 0M'+a+' 4q'+side*2+' 2.6 '+side*4+' 0t'+side*4+' 0" fill="none" stroke="'+amber+'" stroke-width=".23"/>';
+ }
+ for(let i of ids){
+    let x=w/2+(i-1.5)*p;
+    if(i) s+='<path d="M'+(x-p/2)+' 10V119" stroke="#87877a" stroke-width=".13" opacity=".58"/>';
+    for(let j=0;j<3;j++)s+=at(x,y[j],dial(i,j)+(j==2?txt(-5.4,5.43,'−',2.45,amber)+txt(5.4,5.43,'+',2.45,amber):'')+txt(0,7.92,names[j].toUpperCase(),2.13,pots[j]));
+    s+=at(x,y[3],'<g data-mode="'+i+'" role="button" tabindex="0">'+circle(0,0,6,'transparent')+circle(-1.9,0,3.07,'url(#chrome)','class="rim" stroke="#070909" stroke-width=".22"')+
+    circle(-1.9,0,2.39,'#070909')+circle(-1.9,-.15,1.99,'#373934')+txt(-1.9,.61,i+1,2.28)+
+    circle(3,0,1.8,'#060907','stroke="#777" stroke-width=".12"')+circle(3,0,1.38,'white','id="led'+i+'"')+circle(2.6,-.52,.39,'#fff8')+txt(0,5.74,'MODE',1.87)+' </g>');
+    for(let k=0;k<3;k++){
+      let row=at(0,0,jack),last=k===2;
+      if(last) row='<rect x="-6.3" y="-5.59" rx="1.8" width="12.6" height="13.36" fill="'+amber+'"/>'+row;
+      if(!k&&i<3)row+='<path d="M5 0h'+(p-10)+'m-1.2 -1.02L'+(p-5)+' 0l-1.2 1.02" fill="none" stroke="'+amber+'" stroke-width=".23"/>';
+      s+=at(x,y[4+k],row+txt(0,6.86,['TRIG','CV','OUT '+(i+1)][k],2.08,last?'#101110':'#f6efe0'));
+    }
+ }
+ panel.innerHTML=s+'</g>';
+ $('#grip').textContent=w.toFixed(2)+' × 128.5 mm  ·  Ø10 mm knobs  ·  '+(p-10).toFixed(1)+' mm side gap';
+ $$('#widths button').forEach(b=>b.classList.toggle('active',parseInt(b.textContent)==hp));
+ for(const el of $$('[data-i]')) attachKnob(el);
+ for(const el of $$('[data-mode]')){
+    const i=+el.dataset.mode;
+    el.onclick=()=>{channels[i].mode=(channels[i].mode+1)%3;refresh();$('#status').textContent='Channel '+(i+1)+' · '+['LFO','Attack / decay','Random'][channels[i].mode]};
+    el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.onclick()}};
+ }
+ refresh();
+}
+function attachKnob(el){
+ const i=+el.dataset.i,j=+el.dataset.j;
+ function change(f){
+   let c=channels[i];c.p[j]=clamp(f);
+   if(j===2&&Math.abs(f-.5)<.01)c.p[j]=.5;
+   refresh();
+   $('#status').textContent='CH '+(i+1)+' · '+names[j]+'  '+el.getAttribute('aria-valuetext');
+ }
+ el.onpointerdown=e=>{
+    e.preventDefault();el.setPointerCapture(e.pointerId);
+    let y=e.clientY, v=channels[i].p[j];
+    el.onpointermove=e=>change(v+(y-e.clientY)/(e.shiftKey?760:165));
+ };
+ el.onlostpointercapture=()=>el.onpointermove=null;
+ el.ondblclick=()=>change(.5);
+ el.onkeydown=e=>{
+    if(['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+       e.preventDefault();change(e.key=='Home'?0:e.key=='End'?1:channels[i].p[j]+(['ArrowUp','ArrowRight'].includes(e.key)?.01:-.01));
+    }
+ };
+}
+function refresh(){
+ for(const el of $$('[data-i]')){
+    let c=channels[+el.dataset.i], j=+el.dataset.j, v=c.p[j];
+    el.querySelector('.pointer').setAttribute('transform','rotate('+(v*300-150)+')');
+    el.setAttribute('aria-valuenow',Math.round(100*v));
+    el.setAttribute('aria-valuetext',Math.round(j==2?200*v-100:100*v)+'%');
+ }
+ for(const i of ids){
+    let c=channels[i], n=i+1;
+    $('[data-mode="'+i+'"]').setAttribute('aria-label','Channel '+n+' · '+modes[c.mode]+' · change mode');
+    $('#id'+i).textContent=n+' '+modes[c.mode];$('#id'+i).style.color=colors[c.mode];
+    $('#led'+i).setAttribute('fill',colors[c.mode]);
+    $('#tr'+i).selectedIndex=c.tr;$('#to'+i).selectedIndex=c.to;
+    $('#cv'+i).value=c.cv;$('#vol'+i).textContent=format(c.cv);
+ }
+ $$('#presets button').forEach((b,j)=>b.classList.toggle('active',j===current));
+ $('#tempo').textContent=$('#bpm').value+' BPM';
+}
+for(const i of ids){
+ let n=i+1;
+ $('#traces').insertAdjacentHTML('beforeend','<div class="row"><div class="ident"><strong id="id'+i+'"></strong><small id="freq'+i+'"></small></div><canvas id="scope'+i+'" aria-label="Channel '+n+' voltage history"></canvas><div class="reading" id="read'+i+'"></div></div>');
+ $('#matrix').insertAdjacentHTML('beforeend','<div class="patch"><b>'+n+'</b><select aria-label="Trigger '+n+'" id="tr'+i+'">'+options([i?'Follow '+i:'Open','Clock','Clock ÷2','Clock ×2','0 V'])+'</select><button aria-label="Pulse '+n+'" id="hit'+i+'">↑</button><div class="cv"><input type="range" min="-5" max="5" step=".1" value="0" aria-label="CV '+n+' voltage" id="cv'+i+'"><span style="cursor:pointer" id="vol'+i+'"></span></div><select aria-label="CV '+n+' target" id="to'+i+'">'+options(names)+'</select></div>');
+ $('#tr'+i).onchange=e=>channels[i].tr=e.target.selectedIndex;
+ $('#to'+i).onchange=e=>channels[i].to=e.target.selectedIndex;
+ $('#cv'+i).oninput=e=>{channels[i].cv=+e.target.value;refresh()};
+ $('#vol'+i).onclick=()=>{channels[i].cv=0;refresh()};
+ $('#hit'+i).onclick=()=>{pulse[i]=true;$('#hit'+i).classList.add('lit');setTimeout(()=>$('#hit'+i).classList.remove('lit'),125);if(paused)hold()};
+}
+function advance(ticks){
+ const period=Math.round(sr*60/Number($('#bpm').value));
+ for(let q=0;q<ticks;q++){
+   let edge=false, clock=beat===0||beat===period;
+   for(let i=0;i<4;i++){
+      const c=channels[i];
+      if(c.tr!==0)edge=c.tr==1?clock:c.tr==2?beat===0:c.tr==3?(clock||beat===Math.round(period/2)||beat===Math.round(period*1.5)):false;
+      if(pulse[i]){edge=true;pulse[i]=false}
+      value[i]=wasm.sample(i,c.mode,c.p[0],c.p[1],c.p[2],c.cv,c.to,+edge);
+      if(now%40===0)tape[i][write]=value[i];
+   }
+   if(now%40===0)write=(write+1)%historySize;
+   now++;
+   if(++beat>=period*2)beat=0;
+ }
+}
+function preset(k){
+ current=k;
+ let sets=[
+  [[0,.358,.333,.97,1],[1,.435,.22,.98,0],[2,.5,.02,.94,0],[0,.21,.65,.1,0]],
+  [[1,.53,.04,.99,1],[0,.505,.33,.96,2],[1,.41,.62,.97,0],[2,.48,.96,.98,3]],
+  [[0,.52,.33,.97,0],[0,.665,.08,.19,0],[2,.74,.98,.98,0],[0,.58,.96,.85,0]]
+ ];
+ channels=sets[k].map(([mode,r,s,l,tr])=>({mode,p:[r,s,l],tr,cv:0,to:0}));
+ wasm.init();write=beat=now=0;pulse.fill(false);
+ advance(6*sr); // preload with actual model output so all scopes open populated
+ if(!panel.childElementCount)drawPanel();else refresh();
+ plot();
+ $('#status').textContent='Drag a knob vertically · Tap a mode button';
+}
+function plot(){
+ for(let i=0;i<4;i++){
+   let c=channels[i],mode=c.mode,el=$('#scope'+i),ctx=el.getContext('2d'),d=window.devicePixelRatio||1;
+   let w=el.clientWidth,h=el.clientHeight;
+   if(el.width!=Math.round(w*d)||el.height!=Math.round(h*d)){el.width=Math.round(w*d);el.height=Math.round(h*d)}
+   ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
+   ctx.strokeStyle='#35403e';ctx.lineWidth=.85;ctx.beginPath();
+   for(let x=0;x<=8;x++){ctx.moveTo(w*x/8,2);ctx.lineTo(w*x/8,h-2)}
+   ctx.moveTo(0,h/2);ctx.lineTo(w,h/2);ctx.stroke();
+   ctx.strokeStyle=colors[mode];ctx.lineWidth=1.8;ctx.lineJoin='round';ctx.beginPath();
+   for(let j=0;j<historySize;j++){
+     let v=tape[i][(write+j)%historySize];
+     ctx.lineTo(j*w/(historySize-1),h/2-v*(h-9)/10);
+   }
+   ctx.stroke();
+   let rate=clamp(c.p[0]+(c.to?0:c.cv/10)),slot=wasm.syncSlot(i);
+   $('#freq'+i).textContent=mode==1?Math.round(8000*2**(-10*rate))+' ms':slot>=0?'CLK '+['÷8','÷4','÷2','×1','×2','×3','×4'][slot]:(2**(10*rate-6)).toFixed(2)+' Hz';
+   $('#read'+i).textContent=format(value[i],2);
+   $('#led'+i).setAttribute('opacity',.38+Math.abs(value[i])*.124);
+ }
+}
+function hold(){paused=!paused;$('#pause').textContent=paused?'▶ Run':'Ⅱ Hold'}
+$('#pause').onclick=hold;$('#bpm').oninput=refresh;
+$('#unplug').onclick=()=>{channels.forEach(c=>{c.tr=0;c.cv=0});refresh()};
+$('#restart').onclick=()=>{$('#bpm').value=120;preset(current)};
+$$('#presets button').forEach((b,k)=>b.onclick=()=>preset(k));
+$$('#widths button').forEach(b=>b.onclick=()=>{hp=parseInt(b.textContent);drawPanel()});
+preset(0);
+let last=performance.now(),fraction=0;
+function frame(t){
+ if(!paused){fraction+=clamp((t-last)/200)*.2*sr;const n=Math.floor(fraction);advance(n);fraction-=n}
+ plot();last=t;requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script></body></html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rastouille · Envelopes and LFOs</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17201f;--dim:#46534e;--rule:#bcc4bc;--paper:#f5f4ed;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+body{margin:0;color:var(--ink);background:var(--paper);font:14px/1.4 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif}
+main{width:min(1140px,94%);margin:0 auto 28px}
+header,.intro,.head,.tempo,.controltop,footer,.readout,nav,.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:65px;border-bottom:1px solid var(--ink)}
+.logo{font-size:30px;font-weight:900;letter-spacing:-1.5px}
+.logo b{color:#bb790e}
+.micro,footer,output,.readout,.index{font:600 11px/1.4 var(--mono);letter-spacing:.5px}
+.micro{text-transform:uppercase;letter-spacing:1.55px}
+button,a{color:inherit;text-decoration:none;background:#fffef9;border:1px solid #bbc1ba;cursor:pointer;border-radius:4px;padding:5px 10px;font:550 13px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+nav{gap:7px}nav a:last-child{background:var(--ink);border-color:var(--ink);color:#fff}
+button:hover,a:hover{border-color:var(--ink);box-shadow:0 1px 3px #0001}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #ab7419;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,3vw,34px);line-height:1.1;letter-spacing:-1.12px;font-weight:730}
+h2{font-size:22px;letter-spacing:-.7px;line-height:1.2}
+h3{font-size:18px;line-height:1.2}
+.intro{padding:18px 0}
+.intro p{font-size:14px;margin-top:6px;color:var(--dim)}
+.tempo{flex-wrap:wrap;justify-content:flex-end;gap:10px;font-size:13px}
+.tempo label{display:flex;align-items:center;gap:9px}
+#bpm{width:114px}#speed{min-width:60px;font-size:12px;color:var(--ink)}
+input{cursor:pointer;accent-color:var(--accent,#2d3f3c);width:100%;margin:0;min-width:0;height:16px}
+section{padding:12px 0 17px;border-top:1px solid var(--ink)}
+#env{--accent:#a13e2c;--tone:#ee674e;--trace:#ff8a75;--tint:#fff4ed}
+#lfo{--accent:#006854;--tone:#119977;--trace:#5af2b8;--tint:#ebfff5}
+.toggle{gap:0}.toggle button{border-radius:0;font-size:12px;padding:4px 11px}
+.toggle button:first-child{border-radius:4px 0 0 4px}
+.toggle button:last-child{border-radius:0 4px 4px 0}
+.toggle button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+.choices{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:12px 0}
+.choice{padding:8px 10px 6px;min-width:0;text-align:left;background:#fcfbf6;border-radius:6px}
+.choice[aria-pressed=true]{background:var(--tint);box-shadow:inset 0 0 0 1px var(--accent);border-color:var(--accent);color:var(--accent)}
+.choice:hover{border-color:var(--accent)}.choice span{display:flex;align-items:center;justify-content:space-between}
+.index{color:var(--dim);font-size:10px}
+canvas{display:block;width:100%;height:44px}
+.choice canvas{margin-top:5px}
+.viewer{display:grid;grid-template-columns:1.32fr 1fr;gap:24px;align-items:stretch}
+.scope{background:#091114;border-radius:7px;padding:10px 12px 7px;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.scope canvas{height:111px;flex:1}
+.readout{color:#aab8bc;gap:7px;font-size:11px;font-weight:450;letter-spacing:.1px;padding:4px 0 0}
+.readout span:first-child{color:var(--trace)}
+.edit{display:flex;flex-direction:column;justify-content:space-between;gap:9px}
+.edit h3{color:var(--accent)}
+.edit p{margin-top:3px;color:#364441;line-height:1.35;font-size:13px;min-height:36px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px 18px;align-items:start}
+.control{min-width:0;display:block}
+.controltop{gap:4px;font-size:12px;font-weight:600;white-space:nowrap;margin-bottom:3px}
+output{color:var(--accent);font-weight:550;letter-spacing:0;font-size:12px}
+.control input{display:block}
+footer{padding-top:13px;border-top:1px solid var(--rule);color:#535f5b;flex-wrap:wrap;font-size:11px;font-weight:450}
+@media(max-width:895px){.viewer{gap:14px;grid-template-columns:1fr 1fr}.choices{gap:6px}.choice{padding:7px}.micro{display:none}.intro{flex-wrap:wrap}.index{display:none}.edit p{min-height:48px}.tempo{justify-content:flex-start}.controltop,output{font-size:11px}}
+@media(max-width:735px){.choices{grid-template-columns:repeat(3,1fr)}.viewer{grid-template-columns:1fr}.edit p{min-height:0}.controls{gap:12px 16px}.controltop,output{font-size:12px}.choice canvas{height:38px}.scope canvas{height:105px}h2{font-size:19px}.tempo{width:100%;justify-content:space-between}header{height:58px}.logo{font-size:25px}nav a,.toggle button{font-size:11px;padding:5px 7px}.head{gap:6px}.intro p{font-size:13px}section{padding-bottom:20px}.readout{font-size:10px}.edit{gap:12px}.control input{height:19px}}
+@media(max-width:480px){.brand,.logo{font-size:21px;letter-spacing:-.8px}header .group{gap:4px}header a,header a.panel,header nav a{font-size:11px;padding:5px 6px}}
+</style></head>
+<body><main>
+<header><div class="logo">Rastouille</div><div class="micro">Pico 2 &nbsp; / &nbsp; S5 &nbsp; · &nbsp; Shape guide</div><nav><a href="Rastouille-modes.html">Five modes ↗</a><a href="Rastouille.html">Play the panel ↗</a></nav></header>
+<div class="intro"><div><h1>Envelopes &amp; LFOs</h1><p>Choose a shape and move the sliders. The grey trace shows Classic at the same settings.</p></div>
+<div class="tempo"><label for="bpm"><input id="bpm" type="range" min="60" max="180" value="120" aria-label="Tempo"><output id="speed">120 BPM</output></label><button id="reset">Defaults</button></div></div>
+<section id="env"></section>
+<section id="lfo"></section>
+<footer><span>Hold a channel and turn EDIT to choose a shape. Release and turn for amount. Push for curve or phase.</span><span>8 kHz model &nbsp; / &nbsp; ±5 V</span></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const wasm=new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(atob('@WASM@'),c=>c.charCodeAt(0))),{env:{exp2f:x=>2**x}}).exports;
+wasm.__wasm_call_ctors();
+@SHAPES@
+const envCopy=[
+ 'One rise and fall. Move the peak to trade attack time for decay time. Curve bends the two halves.',
+ 'Bend the rise and fall in opposite directions. At 50% the base curve returns. Try it on a slow filter sweep.',
+ 'A second attack follows the first. Set the second peak independently for a quieter echo or an equal double hit.',
+ 'Fit 2 to 8 fading hits into the same time. The first peak and the very end are the two link events.',
+ 'Six rebounds get shorter and lower. Raise Rebound to keep the later ones alive. Try it on pitch or a resonant filter.',
+ 'Each hit gets a new height and peak time. Raise Variation for looser accents while the end stays in time.'
+];
+const lfoCopy=[
+ 'Sweep from a rising ramp through triangle and falling ramp to square. Adjust Phase to shift the starting point.',
+ 'Drive the waveform through a folder. Each time it reaches a rail it turns back, adding peaks inside the cycle.',
+ 'Quantize the voltage to fewer levels for a staircase. The steps follow voltage, so the timing depends on the shape.',
+ 'An internal oscillator speeds up and slows down the wave three times per cycle. High depths briefly reverse its motion.',
+ 'A slow internal oscillator sweeps the waveform over four cycles. Shape sets the centre and Sweep sets the range.',
+ 'Each cycle chooses a new shape and glides toward it. The transitions wander while the rate stays steady.'
+];
+const rateLabels=['÷8','÷4','÷2','×1','×2','×3','×4'], pingLabels=['÷8','÷4','÷3','÷2','×1','×2','×3','×4','×8'];
+const scale=(arr,n)=>arr[Math.min(arr.length-1,Math.floor(n*arr.length))];
+function stroke(canvas,data,color,ref,markers,small,env){
+ const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+ const x=i=>8+(w-16)*i/data.length;
+ const base=env?h-14:h/2;
+ const y=v=>base-(env?h-36:h-32)*v/(env?5:10);
+ ctx.clearRect(0,0,w,h);
+ ctx.strokeStyle=small?'#bcc6be':'#354449';ctx.lineWidth=2;ctx.beginPath();
+ ctx.moveTo(6,base);ctx.lineTo(w-6,base);
+ if(!small)for(let k=0;k<=4;k++){const a=x(k*data.length/4);ctx.moveTo(a,12);ctx.lineTo(a,h-9)}
+ ctx.stroke();
+ function line(values,ink,weight){
+    ctx.lineWidth=weight;ctx.strokeStyle=ink;ctx.lineJoin='round';ctx.beginPath();
+    for(let i=0;i<values.length;i++)ctx.lineTo(x(i),y(values[i]));
+    ctx.stroke();
+ }
+ if(ref)line(ref,'#76838a',2.8);
+ line(data,color,small?4:5);
+ if(!small)for(const n of markers){ctx.beginPath();ctx.fillStyle='#fffcf0';ctx.arc(x(n),8,4,0,Math.PI*2);ctx.fill()}
+}
+function samples(mode,variant,amount,rate,shape,extra,period,compact,free){
+ const nBeat=compact&&mode===1?2:4;
+ const length=period*nBeat;
+ const result=new Float32Array(length), dots=[];
+ wasm.init();
+ wasm.setControl(0,mode,rate,shape,1,0,0,0,0,-1,extra);
+ wasm.choose(0,variant,amount,0);
+ // The second ping starts the first complete divided cycle.
+ const start=mode===1?0:mode===3?-period:-8*period;
+ for(let i=start;i<length;i++){
+    const pulse=!free&&i%period===0;
+    const value=wasm.sample(0,+pulse);
+    if(i>=0){result[i]=value;if(pulse)dots.push(i)}
+ }
+ return [result,dots];
+}
+function setup(el,env){
+ const mode=env?1:0, titles=shapesFor(mode),copy=env?envCopy:lfoCopy;
+ const colour=getComputedStyle(el).getPropertyValue('--accent').trim(),trace=getComputedStyle(el).getPropertyValue('--trace').trim();
+ const toggles=env?['AD','Ping']:['Free','Sync'];
+ const label=env?'Envelope':'LFO';
+ el.innerHTML='<div class="head"><h2>'+(env?'Envelope shapes':'LFO shapes')+'</h2><div class="toggle">'+toggles.map(x=>'<button>'+x+'</button>').join('')+'</div></div>'+
+ '<div class="choices">'+titles.map((x,i)=>'<button class="choice"><span>'+x+'<b class="index">0'+(i+1)+'</b></span><canvas width="360" height="120"></canvas></button>').join('')+'</div>'+
+ '<div class="viewer"><div class="scope"><canvas aria-label="'+label+' trace" width="1240" height="240"></canvas><div class="readout"><span></span><span></span></div></div>'+
+ '<div class="edit"><div><h3></h3><p></p></div><div class="controls">'+[0,1,2,3].map(()=>'<label class="control"><span class="controltop"><span></span><output></output></span><input type="range"></label>').join('')+'</div></div></div>';
+ const find=s=>el.querySelector(s), inputs=[...el.querySelectorAll('input')], buttons=[...el.querySelectorAll('.choice')], switches=[...el.querySelectorAll('.toggle button')];
+ const opts=[80,80,65,55,80,90];
+ buttons.forEach((button,k)=>{
+    const [data]=samples(mode,k,opts[k],env?.43:.5,env?.38:.333,0,4000,true,false);
+    stroke(button.querySelector('canvas'),data,colour,null,[],true,env);
+ });
+ let pick,alternate,rates,shape,extra,amounts;
+ function render(){
+    const n=env?(alternate?3:1):0,free=!env&&!alternate;
+    const period=Math.round(480000/Number($('#bpm').value)), r=rates[alternate]/100,s=shape/100,amount=amounts[pick];
+    buttons.forEach((v,k)=>v.setAttribute('aria-pressed',pick===k));
+    switches.forEach((v,k)=>v.setAttribute('aria-pressed',alternate===k));
+    const rateText=n===1?Math.round(8000*2**(-10*r))+' ms':free?(2**(r*10-6)).toFixed(2)+' Hz':scale(n===3?pingLabels:rateLabels,r);
+    const names=[n===1?'Length':free?'Rate':'Ratio',env?'Skew':'Shape',env?'Curve':'Phase',pick?amountName(n,pick):'Variation'];
+    const values=[rates[alternate],shape,extra,amount];
+    const valueLabels=[rateText,shape+'%',extra+(env?'%':'°'),pick?valueFor(mode,pick,amount):'Off'];
+    inputs.forEach((input,i)=>{
+       const bounds=i===2?(env?[-100,100,5]:[0,355,5]):[0,100,i===3?5:1];
+       input.min=bounds[0];input.max=bounds[1];input.step=bounds[2];input.value=values[i];
+       input.disabled=i===3&&!pick;
+       input.setAttribute('aria-label',label+' '+names[i]);input.setAttribute('aria-valuetext',valueLabels[i]);
+       input.parentElement.querySelector('.controltop span').textContent=names[i];
+       input.parentElement.querySelector('output').textContent=valueLabels[i];
+    });
+    const [data,dots]=samples(n,pick,amount,r,s,extra,period,false,free);
+    const ref=pick?samples(n,0,0,r,s,extra,period,false,free)[0]:null;
+    stroke(find('.scope canvas'),data,trace,ref,dots,false,env);
+    find('h3').textContent=titles[pick];find('p').textContent=copy[pick];
+    find('.readout span').textContent=(n===1?'AD':n===3?'PING':free?'FREE LFO':'SYNC LFO')+'  ·  '+rateText;
+    find('.readout span:last-child').textContent='4 beats  /  '+(period*4/8000).toFixed(2)+' s';
+ }
+ function reset(){
+    pick=env?4:3;alternate=1;rates=env?[43,38]:[68,50];shape=env?50:33;extra=0;amounts=[0,85,70,50,80,90];
+    render();
+ }
+ buttons.forEach((v,i)=>v.onclick=()=>{pick=i;render()});
+ switches.forEach((v,i)=>v.onclick=()=>{alternate=i;render()});
+ inputs.forEach((v,i)=>v.oninput=()=>{
+    if(i===0)rates[alternate]=+v.value;
+    if(i===1)shape=+v.value;
+    if(i===2)extra=+v.value;
+    if(i===3)amounts[pick]=+v.value;
+    render();
+ });
+ return {reset,render};
+}
+const groups=[setup($('#env'),true),setup($('#lfo'),false)];
+function redraw(reset){
+ $('#speed').textContent=$('#bpm').value+' BPM';
+ for(const group of groups)reset?group.reset():group.render();
+}
+$('#bpm').oninput=()=>redraw(false);
+$('#reset').onclick=()=>{$('#bpm').value=120;redraw(true)};
+redraw(true);
+</script></body></html>

@@ -1,0 +1,40 @@
+PASS 256 serial reads, both S0 start levels, walking zeros and ones, 15/31 clocks
+PASS 65536 parity/edge combinations, skew, boot, removal, held insertion
+PASS 32000 isolated events across 8 sources x 4 lanes, clock lock, routing and key/plug noise
+PASS unplugged overrides silent, 12 simultaneous inputs, CLOCK and normal LCD screens
+PASS all 65536 contact words, two debounced X inputs, 40002 nominal mV checks, no clock/reset hijack
+PASS 5 us digital TRIG on all four GPIOs, 20/125 phases by level, 125/125 with falling-edge latch
+PASS 96/96 edges across all four channels with glitches, 15 ms unplug, wide ADC
+PASS S7.5 74HCS165 + HC595, zero key-bounce crosstalk, CLK/RST routing, EOR mask, no CV hijack
+PASS S7.5 ADS8688A 8-ch + DAC81404 startup and 6 injected fault checks
+File bench/Rastouille-S7.5-diagnostic.uf2 family ID 'rp2350-arm-s':
+
+Program Information
+ name:                rastouille_s7_bench
+ binary start:        0x10000000
+ binary end:          0x1000b8b4
+ target chip:         RP2350
+ image type:          ARM Secure
+
+Fixed Pin Information
+ none
+
+Build Information
+ sdk version:         2.2.0
+ pico_board:          pico2
+ boot2_name:          boot2_w25q080
+ build date:          Dec 24 2026
+ build attributes:    Release
+
+Metadata Block 1
+ address:             0x10000138
+ next block address:  0x1000b8a0
+ block type:          image def
+ target chip:         RP2350
+ image type:          ARM Secure
+ extra security:      not enabled
+
+Metadata Block 2
+ address:             0x1000b8a0
+ next block address:  0x10000138
+ block type:          ignored

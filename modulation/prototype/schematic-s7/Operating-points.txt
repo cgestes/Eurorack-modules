@@ -1,0 +1,40 @@
+S7 CV / CLK / RST inputs: 220k tip return, two 2.21k + 15n sections, nominal 1M ADS8688A
+DC input impedance 180.47 kOhm (1.68x S6.1 107.2 kOhm); 1k source drop 0.551%
+   -5 V -> panel -4.988999 V, at U9 -4.977997 V
+    0 V -> panel +0.000000 V, at U9 +0.000000 V
+    5 V -> panel +4.988999 V, at U9 +4.977997 V
+   10 V -> panel +9.977997 V, at U9 +9.955995 V
+  Zsource    0 ohm /    0 Hz ->  -0.038 dB
+  Zsource    0 ohm / 1024 Hz ->  -1.237 dB
+  Zsource    0 ohm / 4000 Hz ->  -8.030 dB
+  Zsource    0 ohm / 8000 Hz -> -14.497 dB
+  Zsource 1000 ohm /    0 Hz ->  -0.086 dB
+  Zsource 1000 ohm / 1024 Hz ->  -2.015 dB
+  Zsource 1000 ohm / 4000 Hz -> -10.284 dB
+  Zsource 1000 ohm / 8000 Hz -> -17.153 dB
+6-channel ADS8688A auto-scan @ 32 kS/s -> 5.333 kS/s per channel (187.5 us spacing).
+LM4040 shunt current 0.472 to 3.191 mA (pots + Pico ADC_VREF only).
+
+S7 clamped 1% TN plug detectors (10 jacks: CV1-4, TRIG1-4, CLK, RST) -> 2x 74HC165
+1% resistors (390k TN, 390k up to 3V3, 1M down, TRIP 150k/270k + 100nF), BAS70-04 clamps, +/-20 nA leakage.
+  plug             : sense 2.248..2.501 V, vs TRIP +208..+299 mV
+  empty CV/CLK/RST : sense 1.499..2.014 V, vs TRIP -591..-143 mV
+  empty TRIG       : sense 1.520..1.699 V, vs TRIP -569..-458 mV
+    empty TRIG tip <= 0.577 V (Q1-4 Vbase <= 0.291 V)
+  Max +/-13.2 V contact-overlap clamp current: 34.2 uA (clamped safely by BAS70-04).
+  Digital 74HC165 readout: zero ADC ladder tolerance budget, zero key-bounce plug corruption.
+
+S7 supply, filter and timing checks
+  V15 LC pi-filter (22 uH + 47 uF): corner 4949 Hz (~-55 dB ideal @ 100 kHz vs RC).
+  U4 pass loss @ 13.2 V in, 4.85 V out: 0.301 W.
+  Estimated +12 V rail @ 10.8 V: 231 mA; -12 V rail: 13.6 mA.
+  Opposing-rail fault dissipation: OUT 1k 2W = 0.847 W; EOR 1k 0.5W = 0.338 W (I_clamp <= 18.5 mA).
+  SPI0 clock time @ 12.5 MHz: 160/12.5 = 12.80 us of 31.25 us tick.
+  R54 reduced from 470R -> 150R (~3x faster MISO edge into RP2350 GP16).
+  OPA4197 HF feedback increased from 220 pF -> 470 pF C0G (f_z = 33.9 kHz) for 10-100 nF cable stability.
+
+ngspice generic op-amp stability check (OPA4197 470 pF HF loop into 0.1 nF .. 47 nF loads)
+  Load 1e+09 ohm ||  0.1 nF -> 1024 Hz -0.087 dB, 32 kHz -13.09 dB, peak -0.000 dB
+  Load 50000 ohm || 10.0 nF -> 1024 Hz -0.070 dB, 32 kHz -12.86 dB, peak -0.000 dB
+  Load 1e+09 ohm || 22.0 nF -> 1024 Hz -0.050 dB, 32 kHz -20.49 dB, peak +0.097 dB
+  Load 1e+09 ohm || 47.0 nF -> 1024 Hz -0.007 dB, 32 kHz -28.06 dB, peak +4.940 dB

@@ -5,6 +5,7 @@ Native KiCad module designs and matched panels.
 - [NLC collection](NLC/README.md): Nonlinearcircuits-based modules, with their CAD, panels, BOMs, previews, build tools and reviews.
 - [Mixers](mixers/README.md) includes the selected [Doseur P5.1 stereo mixer](mixers/Doseur/README.md) and routed [Doseur Send](mixers/Doseur-Send/README.md) and [Doseur CV](mixers/Doseur-CV/README.md) expanders.
 - [Cadenceur](clock/README.md): 14 HP clock and trigger module, playable concept.
+- [Rastouille](modulation/prototype/README.md) is a four-channel Pico 2 modulator. [Play it with the joystick](https://cgestes.github.io/Eurorack-modules/#rastouille-j) or explore the [S7.5 boards and 4 HP X](modulation/prototype/routing-s7.5/README.md), [12 HP J](modulation/prototype/routing-j1/README.md) and [gesture looper firmware](modulation/prototype/routing-j1/looper/README.md).
 - [Blanks de dingue](blanks/README.md): 19 reversible blank panels from 1 to 24 HP, with artwork, build tools, checks and order files.
 - [Rack](rack/README.md): a page that opens from disk to build a full system from our modules, the blanks, Toil and NLC, and to patch and play the ones that already have an engine. Its modules page takes them one at a time, with their documents, their curves and a bench to experiment on. It includes [Cogneuse](rack/cogneuse.html), a playable study of a 909-style drum voice with its pros and cons.
 - [Panel style](PANEL-STYLE.md) covers the bottom logo, lettering, illustrations and fabrication checks.

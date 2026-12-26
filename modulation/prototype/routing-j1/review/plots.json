@@ -1,0 +1,59 @@
+{
+  "stack": "J1.0 / S7.5 Core 68R",
+  "conductors_checked": 14,
+  "panel_mm": [
+    60.6,
+    128.5
+  ],
+  "face_npth": 10,
+  "routed_bore_mm": 41,
+  "fixed_M3_grid": [
+    [
+      7.5,
+      3
+    ],
+    [
+      7.5,
+      125.5
+    ],
+    [
+      53.22,
+      3
+    ],
+    [
+      53.22,
+      125.5
+    ]
+  ],
+  "aligned_jacks": 2,
+  "pcb_mm": [
+    58,
+    32
+  ],
+  "pcb_plated_holes_and_slots": 25,
+  "pcb_npth": 7,
+  "artwork": {
+    "gtl": {
+      "geometry_check_um": 153,
+      "relative_difference": 5.00987263860063e-06
+    },
+    "gts": {
+      "geometry_check_um": 102,
+      "relative_difference": 9.87807956656276e-06
+    },
+    "gto": {
+      "geometry_check_um": 127,
+      "relative_difference": 1.3118317365700935e-05
+    },
+    "gbo": {
+      "geometry_check_um": 127,
+      "relative_difference": 4.91972295542731e-06
+    }
+  },
+  "family_mark": {
+    "glyphs": 12,
+    "gold_dots": 3,
+    "min_gap_um": 220,
+    "trace_opening_um": 690
+  }
+}

@@ -1,0 +1,91 @@
+Board,References,Quantity,Value,Symbol,Footprint,Selection note
+Core,U9,1,ADS8684AIDBT,ADS8684A,Package_SO:TSSOP-38_4.4x9.7mm_P0.5mm,"TI ADS8684AIDBT, DBT38, four channels"
+Core,C42 C44 C46 C48,4,220p C0G,C,Capacitor_SMD:C_0603_1608Metric,"C0G, 50 V, 5% or better"
+Core,C2,1,22u / 25V,CPV,Capacitor_SMD:CP_Elec_6.3x5.4,Positive on 1
+Core,C11,1,47u / 25V,CPV,Capacitor_SMD:CP_Elec_6.3x5.4,"6.3 mm low ESR aluminium, verify height and ripple"
+Core,C4,1,22u / 25V,CPVN,Capacitor_SMD:CP_Elec_6.3x5.4,Positive on 1 (ground)
+Core,C16 C17 C18,3,100n,CV,Capacitor_SMD:C_0603_1608Metric,"X7R, 16V unless indicated, check effective C"
+Core,C1 C3 C32 C34 C36 C38 C49 C51,8,100n / 50V,CV,Capacitor_SMD:C_0805_2012Metric,"X7R, 16V unless indicated, check effective C"
+Core,C41 C43 C45 C47,4,10n C0G,CV,Capacitor_SMD:C_1206_3216Metric,"C0G, 50 V, 5% or better"
+Core,C6 C7,2,10u / 16V,CV,Capacitor_SMD:C_1206_3216Metric,"X7R, 16V unless indicated, check effective C"
+Core,C10 C33 C35 C50 C52,5,10u / 35V,CV,Capacitor_SMD:C_1210_3225Metric,"X7R, at least 4.7 uF effective for DAC supply"
+Core,C19 C20 C21 C22,4,15n C0G,CV,Capacitor_SMD:C_1206_3216Metric,"C0G, 50 V, 5% or better"
+Core,C14 C23 C25 C27 C31,5,1u / 16V,CV,Capacitor_SMD:C_0805_2012Metric,"X7R, 16V unless indicated, check effective C"
+Core,C40,1,220n / 25V,CV,Capacitor_SMD:C_0805_2012Metric,"X7R, at least 150 nF effective at 2.5 V"
+Core,C24 C26 C28 C29 C30,5,22u / 16V,CV,Capacitor_SMD:C_1210_3225Metric,"X7R, at least 10 uF effective at bias incl. tolerance and temperature"
+Core,C8,1,4u7 / 10V,CV,Capacitor_SMD:C_0805_2012Metric,"X7R, 16V unless indicated, check effective C"
+Core,C13 C15 C37 C39,4,4u7 / 16V,CV,Capacitor_SMD:C_1206_3216Metric,"X7R, 16V unless indicated, check effective C"
+Core,C5 C9 C12,3,4u7 / 50V,CV,Capacitor_SMD:C_1206_3216Metric,"X7R, 16V unless indicated, check effective C"
+Core,U10,1,DAC81404RHBR,DAC81404,Package_DFN_QFN:Texas_RHB0032E_VQFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm,"TI DAC81404RHBR, RHB0032E exposed ground pad 33"
+Core,J3,1,RACK  2x5,IDC5,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,"Shrouded, pin 1 = -12V"
+Core,U2,1,LM4040A30IDBZR,LM4040,Package_TO_SOT_SMD:SOT-23,
+Core,U7,1,74LVC125APW,LVC125,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,"Nexperia 74LVC125APW with IOFF, TSSOP14"
+Core,U8,1,SN74LVC1G125DBVR,LVC1G125,Package_TO_SOT_SMD:SOT-23-5,"TI SN74LVC1G125DBVR with Ioff, 5-pin SOT-23"
+Core,Q1 Q2 Q3 Q4,4,MMBT3904,MMBT3904,Package_TO_SOT_SMD:SOT-23,"MMBT3904LT1G, B E C = 1 2 3"
+Core,U11,1,OPA4197,OPA4197,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,"OPA4197IPWR, PW14, rail-to-rail, unity gain"
+Core,A1,1,Raspberry Pi Pico 2,Pico_2,Module:RaspberryPi_Pico_Common_THT,
+Core,J2,1,Header    2 x 12,PinHeader12,Connector_PinHeader_2.54mm:PinHeader_2x12_P2.54mm_Vertical,
+Core,J1,1,Header    2 x 13,PinHeader13,Connector_PinHeader_2.54mm:PinHeader_2x13_P2.54mm_Vertical,
+Core,R13 R14 R23 R24,4,100R,R,Resistor_SMD:R_0603_1608Metric,"1% unless shown, check dissipation"
+Core,R20 R21 R22 R42 R45 R48 R51,7,100k,R,Resistor_SMD:R_0603_1608Metric,"1% unless shown, check dissipation"
+Core,R3 R5 R8 R9 R18 R19 R29 R31 R34 R37 R40,11,10k,R,Resistor_SMD:R_0603_1608Metric,"1% unless shown, check dissipation"
+Core,R32 R35 R38 R41,4,1k  2W,R,Resistor_SMD:R_2512_6332Metric,"2512 high power, >=2 W, 1%, verify temperature derating"
+Core,R4,1,2k2,R,Resistor_SMD:R_0603_1608Metric,"1% unless shown, check dissipation"
+Core,R25 R26 R27 R28 R30 R33 R36 R39,8,2k21  0.1%,R,Resistor_SMD:R_0603_1608Metric,"0.1%, thin film, check matching over temperature"
+Core,R1,1,330R,R,Resistor_SMD:R_0603_1608Metric,"1% unless shown, check dissipation"
+Core,R6 R7 R15 R16 R17,5,33R,R,Resistor_SMD:R_0603_1608Metric,"1% unless shown, check dissipation"
+Core,R54,1,470R,R,Resistor_SMD:R_0603_1608Metric,"1% unless shown, check dissipation"
+Core,R10 R11 R12,3,47k,R,Resistor_SMD:R_0603_1608Metric,"1% unless shown, check dissipation"
+Core,R2,1,4R7  0.25W,R,Resistor_SMD:R_1206_3216Metric,"1% unless shown, check dissipation"
+Core,U1,1,R-78E5.0-0.5,R78E,Converter_DCDC:Converter_DCDC_RECOM_R-78E-0.5_THT,
+Core,R43 R46 R49 R52,4,100k,RV,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Core,R44 R47 R50 R53,4,10k,RV,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Core,D4 D5 D6 D7,4,1N4148W,Reverse,Diode_SMD:D_SOD-123,
+Core,D1 D3,2,SS14,Schottky,Diode_SMD:D_SMA,"Fit, band at pin 1"
+Core,D2,1,SS14,SchottkyR,Diode_SMD:D_SMA,"Fit, band at pin 1"
+Core,U3,1,TEC 2-1213WI,TEC2,Converter_DCDC:Converter_DCDC_TRACO_TEC2-12xxWI_24xxWI_48xxWI_THT,"TRACO TEC 2-1213WI, single output 15 V 134 mA"
+Core,U6,1,TLV803EA29DBZR,TLV803E,Package_TO_SOT_SMD:SOT-23,"TI TLV803EA29DBZR, pin 1 GND, 2.93 V 200 ms open drain"
+Core,U5,1,TPS7B6933QDCYRQ1,TPS7B69,Package_TO_SOT_SMD:SOT-223,"TI DCY, pins 2 and 4 ground"
+Core,U4,1,TPS7B6950QDCYRQ1,TPS7B69,Package_TO_SOT_SMD:SOT-223,"TI DCY, pins 2 and 4 ground"
+Panel,C101 C102 C103 C104 C105 C106 C107 C108 C109 C110 C111 C112 C113 C114 C115 C121 C122 C123,18,100n,CV,Capacitor_SMD:C_0603_1608Metric,"X7R, 16V unless indicated, check effective C"
+Panel,C116,1,10u / 10V,CV,Capacitor_SMD:C_0805_2012Metric,"X7R, 16V unless indicated, check effective C"
+Panel,C117 C118 C119 C120,4,15n C0G,CV,Capacitor_SMD:C_1206_3216Metric,"C0G, 50 V, 5% or better"
+Panel,SW105,1,EC11E15244B2,Edit,Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm,
+Panel,U101 U102,2,74HC4051D,HC4051,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm,"Nexperia 74HC4051D, SO16"
+Panel,J111,1,CV IN 1,Jack,Rastouille:PJ301M12,"Thonkiconn, switched mono"
+Panel,J112,1,CV IN 2,Jack,Rastouille:PJ301M12,"Thonkiconn, switched mono"
+Panel,J113,1,CV IN 3,Jack,Rastouille:PJ301M12,"Thonkiconn, switched mono"
+Panel,J114,1,CV IN 4,Jack,Rastouille:PJ301M12,"Thonkiconn, switched mono"
+Panel,J121,1,TRIG 1,Jack,Rastouille:PJ301M12,"Thonkiconn, switched mono"
+Panel,J122,1,TRIG 2,Jack,Rastouille:PJ301M12,"Thonkiconn, switched mono"
+Panel,J123,1,TRIG 3,Jack,Rastouille:PJ301M12,"Thonkiconn, switched mono"
+Panel,J124,1,TRIG 4,Jack,Rastouille:PJ301M12,"Thonkiconn, switched mono"
+Panel,SW101,1,KEY 1,Key,Button_Switch_THT:SW_PUSH_6mm_H13mm,"6 mm momentary NO, check cap height"
+Panel,SW102,1,KEY 2,Key,Button_Switch_THT:SW_PUSH_6mm_H13mm,"6 mm momentary NO, check cap height"
+Panel,SW103,1,KEY 3,Key,Button_Switch_THT:SW_PUSH_6mm_H13mm,"6 mm momentary NO, check cap height"
+Panel,SW104,1,KEY 4,Key,Button_Switch_THT:SW_PUSH_6mm_H13mm,"6 mm momentary NO, check cap height"
+Panel,J103,1,LCD harness,LCD_cable,Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical,
+Panel,D101 D102 D103 D104,4,Amber 3mm,Lamp,LED_THT:LED_D3.0mm,"Amber 3 mm high efficiency, K = pad 1"
+Panel,J131,1,OUT 1,OutJack,Rastouille:PJ301M12,"Thonkiconn, switched mono"
+Panel,J132,1,OUT 2,OutJack,Rastouille:PJ301M12,"Thonkiconn, switched mono"
+Panel,J133,1,OUT 3,OutJack,Rastouille:PJ301M12,"Thonkiconn, switched mono"
+Panel,J134,1,OUT 4,OutJack,Rastouille:PJ301M12,"Thonkiconn, switched mono"
+Panel,J102,1,Socket    2 x 12,PinSocket12,Connector_PinSocket_2.54mm:PinSocket_2x12_P2.54mm_Vertical,
+Panel,J101,1,Socket    2 x 13,PinSocket13,Connector_PinSocket_2.54mm:PinSocket_2x13_P2.54mm_Vertical,
+Panel,RV101 RV102 RV103 RV104 RV105 RV106 RV107 RV108 RV109 RV110 RV111 RV112,12,B100k,Pot,Rastouille:Alpha_T18_single,Alpha 9 mm T18 single linear
+Panel,R129 R131 R133 R135,4,16k5  0.1%,R,Resistor_SMD:R_0603_1608Metric,"0.1%, thin film, check matching over temperature"
+Panel,R112 R113 R114 R115,4,1k,R,Resistor_SMD:R_0603_1608Metric,"1% unless shown, check dissipation"
+Panel,R109 R110 R111,3,2k2,R,Resistor_SMD:R_0603_1608Metric,"1% unless shown, check dissipation"
+Panel,R116 R117 R118 R119,4,2k21  0.1%,R,Resistor_SMD:R_0603_1608Metric,"0.1%, thin film, check matching over temperature"
+Panel,R128 R130 R132 R134,4,33k2  0.1%,R,Resistor_SMD:R_0603_1608Metric,"0.1%, thin film, check matching over temperature"
+Panel,R102 R104 R106 R108,4,49k9  0.1%,R,Resistor_SMD:R_0603_1608Metric,"0.1%, thin film, check matching over temperature"
+Panel,R101 R103 R105 R107,4,4k99  0.1%,R,Resistor_SMD:R_0603_1608Metric,"0.1%, thin film, check matching over temperature"
+Panel,R138 R141 R144 R147 R150 R153 R156 R159,8,560k  0.1%,R,Resistor_SMD:R_0603_1608Metric,"0.1%, thin film, check matching over temperature"
+Panel,R124 R125 R126 R127,4,8k25  0.1%,R,Resistor_SMD:R_0603_1608Metric,"0.1%, thin film, check matching over temperature"
+Panel,R136 R139 R142 R145 R148 R151 R154 R157 R160,9,100k  0.1%,RV,Resistor_SMD:R_0603_1608Metric,"0.1%, thin film, check matching over temperature"
+Panel,R120 R121 R122 R123,4,120k,RV,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Panel,R137,1,140k  0.1%,RV,Resistor_SMD:R_0603_1608Metric,"0.1%, thin film, check matching over temperature"
+Panel,R140 R143 R146 R149 R152 R155 R158 R161,8,150k  0.1%,RV,Resistor_SMD:R_0603_1608Metric,"0.1%, thin film, check matching over temperature"
+Panel,U103 U104,2,TLV7044,TLV7044,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,"TI TLV7044PWR, PW14, open-drain only"
+Panel,U105,1,TLV9001,TLV9001,Package_TO_SOT_SMD:SOT-23-5,"TI TLV9001IDBVR, DBV5, output pin 1"
+External,LCD,1,Waveshare 22224,Accessory,,"LCD module and cable to J103, map by name"

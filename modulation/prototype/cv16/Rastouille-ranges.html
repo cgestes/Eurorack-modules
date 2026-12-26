@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rastouille · Voltage and rate</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172521;--dim:#56625c;--rule:#bcc4bc;--paper:#f5f4ed;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--accent:#116959}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.45 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif}
+main{width:min(1120px,93%);margin:auto;padding-bottom:24px}
+header,.intro,.row,.foot,.read,.controls,.audio{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:65px;border-bottom:1px solid var(--ink)}
+.logo{font-size:29px;font-weight:840;letter-spacing:-1.45px}
+.mono,output,.index,.tag{font:550 12px/1.4 var(--mono);letter-spacing:.1px}
+.tag{text-transform:uppercase;letter-spacing:1.55px;font-size:11px}
+button,select{color:inherit;background:#fffef9;border:1px solid #bdc4bb;cursor:pointer;border-radius:5px;padding:7px 13px;font:550 13px/1.38 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+button:hover,select:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #c17d14;outline-offset:3px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,3vw,34px);line-height:1.16;letter-spacing:-1.12px;font-weight:750}
+h2{font-size:21px;letter-spacing:-.6px}
+.intro{padding:21px 0}
+.intro p,.foot{font-size:14px;color:var(--dim);margin-top:5px}
+.segment{display:flex;white-space:nowrap;gap:0}
+.segment button{border-radius:0;flex:1}
+.segment button:first-child{border-radius:5px 0 0 5px}
+.segment button:last-child{border-radius:0 5px 5px 0}
+.segment button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+.layout{display:grid;grid-template-columns:1.48fr 1fr;gap:28px;align-items:stretch}
+.scope{background:#0b1418;padding:14px;border-radius:10px;color:#d9e3df;min-width:0;display:grid;grid-template-rows:auto repeat(4,1fr);gap:5px}
+.read{font:12px/1.4 var(--mono);padding:3px 8px 9px;color:#b1bfbe}
+.track{display:grid;grid-template-columns:32px 112px 1fr;align-items:center;text-align:left;gap:12px;min-width:0;background:#111e23;border:1px solid transparent;color:var(--trace);padding:7px 9px;border-radius:6px}
+.track:hover{border-color:#697a79}.track[aria-pressed=true]{background:#182a2f;border-color:var(--trace)}
+.index{background:var(--trace);color:#152126;text-align:center;border-radius:3px;font-size:19px;padding:2px;font-weight:700}
+.track strong{font-size:15px;font-weight:650;letter-spacing:-.25px}
+.track small{display:block;color:#ccdad6;font:12px/1.55 var(--mono);margin-top:2px}
+canvas{display:block;width:100%;height:78px;min-width:0}
+.editor{border-top:1px solid var(--ink);padding:12px 0 0;display:flex;flex-direction:column;justify-content:space-between;gap:13px}
+.row{align-items:center}.controls{gap:9px}
+.controls>*{flex:1}
+select{min-width:0}
+label,.heading{font-weight:600;font-size:14px}
+output{color:var(--accent);font-size:13px}
+input[type=range]{width:100%;cursor:pointer;accent-color:var(--accent);height:16px;display:block;margin:6px 0 0}
+#effect{min-height:43px;color:var(--dim);font-size:13px;padding-top:8px;border-top:1px solid var(--rule)}
+.audio{margin-top:22px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:17px 0;gap:22px}
+.audio p{color:var(--dim);font-size:14px;margin-top:3px}
+#listen{background:var(--ink);color:#fffef6;border:0;min-width:135px;padding:13px 15px;font-size:15px}
+#listen[aria-pressed=true]{background:#a13e2c}
+.audio .segment{--accent:#283c37}
+.audio>div:first-child{flex:1}.foot{margin-top:14px;align-items:baseline;font-size:13px}
+.foot span:last-child{text-align:right}
+[hidden]{display:none!important}
+@media(max-width:930px){.layout{gap:16px;grid-template-columns:1.2fr 1fr}.track{grid-template-columns:25px 85px 1fr;gap:7px}.track strong{font-size:13px}.scope{padding:8px}.audio{gap:10px}.track small,.read{font-size:11px}.track small{white-space:nowrap}.intro{flex-wrap:wrap}.controls{flex-wrap:wrap}.tag{letter-spacing:1px}.segment button{padding:7px 10px}}
+@media(max-width:750px){.layout{grid-template-columns:1fr}header .tag{display:none}.audio,.foot{flex-wrap:wrap}.audio>div:first-child{flex:auto;width:100%}.foot span:last-child{text-align:left}.intro{padding:15px 0}.editor{gap:14px}.track{padding:5px 6px}.track small{display:inline-block;margin-right:5px;font-size:10px}.index{font-size:15px}.track strong{display:block}canvas{height:60px}.scope{gap:4px}.read{padding:4px;font-size:10px}.logo{font-size:24px}header{height:57px}.intro p{font-size:13px}#listen{padding:10px;min-width:112px}.audio .segment{flex:1}.row{gap:5px}#effect{min-height:unset}.controls{gap:6px}}
+@media(max-width:380px){.controls button{padding:7px 6px}.controls select{padding:7px 3px}.track{grid-template-columns:21px 72px 1fr;gap:6px}.track strong{font-size:12px}.audio button{font-size:12px}}
+</style></head>
+<body><main>
+<header><div class="logo">Rastouille</div><div class="tag">Pico 2 &nbsp; / &nbsp; 16-bit CV study</div><button id="reset">Reset patch</button></header>
+<div class="intro"><div><h1>Voltage &amp; speed</h1><p>Select a channel with 1–4. Try the same shape above and below zero.</p></div>
+<div class="row"><span class="tag">Update rate</span><div class="segment" id="sampleRate"><button>8 kHz</button><button>32 kHz</button></div></div></div>
+<div class="layout">
+<section class="scope" aria-label="Four proposed output voltages">
+<div class="read"><span>OUT &nbsp;/&nbsp; 2 cycles per row</span><span>16-bit model</span></div>
+</section>
+<section class="editor" aria-label="Edit channel">
+<div class="row"><h2 id="heading">Channel 3</h2><span class="mono" id="time"></span></div>
+<div class="controls"><div id="engine" class="segment"><button>LFO</button><button>Loop AD</button></div><select id="shape" aria-label="Shape model"></select></div>
+<div class="row"><span class="heading">Output range</span><div id="range" class="segment"><button>±5 V</button><button>0–10 V</button></div></div>
+<div class="row"><span class="heading">Speed</span><div id="speed" class="segment"><button>Slow</button><button>Audio</button></div></div>
+<label><span class="row"><span>Rate</span><output id="hz"></output></span><input id="rate" type="range" min="0" max="1" step="0.0001"></label>
+<label id="skewControl"><span class="row"><span id="skewName">Shape</span><output id="skewValue"></output></span><input id="skew" type="range" min="0" max="100"></label>
+<label id="amountControl"><span class="row"><span id="amountName">Curve</span><output id="amountValue"></output></span><input type="range" id="amount"></label>
+<label><span class="row"><span>Level</span><output id="levelValue"></output></span><input id="level" type="range" min="-100" max="100"></label>
+<p id="effect"></p>
+</section>
+</div>
+<section class="audio"><div><h2>Listen through a 220 Hz sine</h2><p id="patch"></p></div>
+<div id="target" class="segment"><button>Amplitude</button><button>FM</button></div><button id="listen" aria-pressed="false">▶ Play 4 s</button></section>
+<div class="foot"><span>Both ranges span 10 V. The dashed line marks 0 V. LEVEL at centre silences the modulation output.</span><span>Simulation only · S5.1 hardware stays at ±5 V.</span></div>
+</main><script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const wasm=new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(atob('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'),c=>c.charCodeAt(0)))).exports;
+// Indexed by EnvShape and OscShape from shapes.h. The signal comes from WASM.
+const shapesFor=mode=>mode===0?['Classic','Fold','Steps','FM','Morph','Drift']:['Classic','Bend','Double','Ratchet','Bounce','Vary'];
+const valueFor=(mode,model,n)=>{
+ if(mode!==0&&model===3)return (2+Math.round(.06*n))+' hits';
+ if(mode===0&&model===2)return n?(16-Math.round(Math.max(0,n-5)*14/95))+' levels':'Off';
+ return n+'%';
+};
+const amountName=(mode,k)=>(mode===0?['Phase','Drive','Steps','FM depth','Sweep','Drift']:['Curve','Bend','Second peak','Count','Rebound','Variation'])[k];
+
+const names=env=>env?shapesFor(1):[...shapesFor(0),'Sine'];
+const tracks=Array.from({length:4},(_,i)=>{
+ const btn=document.createElement('button');
+ btn.className='track';btn.innerHTML='<span class="index">'+(i+1)+'</span><span><strong></strong><small></small><small></small></span><canvas aria-hidden="true"></canvas>';
+ $('.scope').append(btn);btn.onclick=()=>select(i);return btn;
+});
+let channels,sel,sr,fm,context,player;
+const preset=(env,model,uni,fast,frequency,skew,amount)=>({env,model,uni,fast,hz:[fast?2:frequency,fast?frequency:110],skew,amount,level:100});
+const channel=()=>channels[sel], rate=c=>c.hz[c.fast];
+function reset(){
+ stop();sr=32000;fm=0;sel=2;
+ channels=[preset(1,0,1,0,2,23,55),preset(1,4,0,0,2,50,80),preset(0,6,0,1,110,33,0),preset(0,1,1,1,110,33,60)];
+ refresh();
+}
+function select(i){sel=i;refresh()}
+function segment(id,fn){
+ $$('#'+id+' button').forEach((btn,i)=>btn.onclick=()=>{fn(i,channel());refresh()});
+}
+function pressed(id,n){
+ $$('#'+id+' button').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===n)));
+}
+segment('sampleRate',i=>sr=i?32000:8000);
+segment('range',(i,c)=>c.uni=i);
+segment('engine',(i,c)=>{if(c.env!==i){c.env=i;c.model=0;c.amount=0}});
+segment('speed',(i,c)=>c.fast=i);
+segment('target',i=>fm=i);
+$('#shape').onchange=e=>{const c=channel();c.model=e.target.selectedIndex;c.amount=c.model?70:0;refresh()};
+const octaves=c=>c.fast?6:c.env?7:10;
+$('#rate').oninput=e=>{const c=channel();c.hz[c.fast]=16*Math.pow(2,octaves(c)*(Number(e.target.value)-(c.fast?0:1)));refresh()};
+for(const key of ['level','amount','skew'])$('#'+key).oninput=e=>{channel()[key]=+e.target.value;refresh()};
+$('#reset').onclick=reset;
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
+ const m=e.code.match(/^(?:Digit|Numpad)([1-4])$/);
+ if(m){e.preventDefault();select(+m[1]-1)}
+ if(e.key==='Escape')stop()
+});
+const hzText=hz=>Number(hz.toFixed(hz>=10?1:hz>=1?2:4))+' Hz';
+function signal(c,n,step){
+ const p=wasm.render(c.env,c.model,c.uni,c.level/100,c.skew/100,c.amount,step,n);
+ if(!p)throw Error('Invalid render size');
+ return new Float32Array(wasm.memory.buffer,p,n);
+}
+function trace(c,i){
+ const el=tracks[i], canvas=el.querySelector('canvas'), f=rate(c);
+ const color=c.env?'#ff967e':'#64f0be';
+ el.style.setProperty('--trace',color);
+ el.querySelector('strong').textContent=(c.env?'AD':'LFO')+' · '+names(c.env)[c.model];
+ const small=el.querySelectorAll('small');
+ small[0].textContent=hzText(f);small[1].textContent=c.uni?'0–10 V':'±5 V';
+ el.setAttribute('aria-pressed',String(i===sel));
+ const ctx=canvas.getContext('2d'),d=2;
+ const w=canvas.width=Math.round(canvas.clientWidth*d),h=canvas.height=Math.round(canvas.clientHeight*d);
+ const left=8,right=w-60,x=t=>left+(right-left)*t;
+ const y=v=>14+(h-28)*(10-v)/15;
+ for(const v of [-5,0,5,10]){
+    ctx.strokeStyle=v?'#304147':'#96ada9';ctx.lineWidth=v?1:2;ctx.setLineDash(v?[]:[6,6]);
+    ctx.beginPath();ctx.moveTo(left,y(v));ctx.lineTo(right,y(v));ctx.stroke();
+    ctx.fillStyle=v?'#91a7a9':'#e2efe9';ctx.font='20px monospace';ctx.fillText((v>0?'+':'')+v,right+10,y(v)+6);
+ }
+ ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(x(.5),7);ctx.lineTo(x(.5),h-7);ctx.lineWidth=1;ctx.strokeStyle='#4a6067';ctx.stroke();
+ // Limit the plot to 4096 samples for very slow cycles. Preserve the actual fast steps.
+ const step=Math.max(f/sr,2/4096),n=Math.ceil(2/step);
+ const values=signal(c,n,step);
+ ctx.lineWidth=4;ctx.lineJoin='round';ctx.strokeStyle=color;ctx.beginPath();
+ for(let j=0;j<n;++j){
+    ctx.lineTo(x(j*step/2),y(values[j]));
+    ctx.lineTo(x(Math.min(1,(j+1)*step/2)),y(values[j]));
+ }
+ ctx.stroke();
+}
+function refresh(){
+ const c=channel(), f=rate(c), model=c.model;
+ document.documentElement.style.setProperty('--accent',c.env?'#a23e2b':'#116959');
+ $('#heading').textContent='Channel '+(sel+1);
+ $('#time').textContent=Number((sr/f).toFixed(1)).toLocaleString('en-US')+' samples/cycle';
+ for(const [id,n] of Object.entries({engine:c.env,range:c.uni,speed:c.fast,sampleRate:+(sr===32000),target:fm}))pressed(id,n);
+ const list=$('#shape');
+ if(list.dataset.family!==String(c.env)){list.replaceChildren(...names(c.env).map(name=>new Option(name,name)));list.dataset.family=c.env}
+ list.selectedIndex=model;
+ $('#rate').value=Math.log2(f/16)/octaves(c)+(c.fast?0:1);
+ $('#hz').textContent=hzText(f)+'  ·  '+(f>=1?Number((1000/f).toFixed(2))+' ms':Number((1/f).toFixed(2))+' s');
+ $('#skewControl').hidden=$('#amountControl').hidden=model===6;
+ $('#skewName').textContent=c.env?'Peak position':'Shape';
+ $('#skew').value=c.skew;$('#skewValue').textContent=(c.env?Number((5+.9*c.skew).toFixed(1)):c.skew)+'%';
+ $('#amountName').textContent=model?amountName(+c.env,model):c.env?'Curve':'Phase';
+ const amount=$('#amount');amount.min=!model&&c.env?-100:0;amount.max=!model&&!c.env?359:100;amount.value=c.amount;
+ $('#amountValue').textContent=model?valueFor(+c.env,model,c.amount):c.amount+(c.env?'%':'°');
+ $('#level').value=c.level;$('#levelValue').textContent=(c.level<0?'Inverted · ':'')+Math.abs(c.level)+'%';
+ const voltage=c.uni?(c.level<0?'The contour falls from its positive maximum to zero.':'The contour stays positive or at zero.'):c.env?'At full level the envelope rests at −5 V and peaks at +5 V.':'The waveform swings around 0 V.';
+ $('#effect').textContent=(!c.level?'The channel is at 0 V.':c.env&&c.level<0&&!c.uni?'Inverted bipolar envelopes start above zero.':voltage)+' '+(c.fast&&model!==6?'Sharp changes can alias. Compare 8 and 32 kHz.':c.env?'AD repeats here for comparison.':'Try Audio at 110 Hz for a 1:2 ratio.');
+ $('#patch').textContent='OUT '+(sel+1)+' → '+(fm?'Linear FM at 40 Hz/V. Zero volts leaves the pitch unchanged.':c.uni?'VCA. Zero volts closes it and +10 V opens it fully.':'Ring modulation. Negative voltage flips the carrier polarity.');
+ channels.forEach(trace);
+ if(player)play();
+}
+function stop(){
+ const prev=player;player=null;
+ if(prev){
+    const t=context.currentTime;prev.gain.gain.cancelScheduledValues(t);
+    prev.gain.gain.setTargetAtTime(0,t,.004);prev.source.stop(t+.025);
+ }
+ $('#listen').textContent='▶ Play 4 s';$('#listen').setAttribute('aria-pressed','false');
+}
+function audition(c,fs){
+ const cv=signal(c,4*sr,rate(c)/sr);
+ const out=new Float32Array(4*fs);
+ let phase=0;
+ for(let j=0;j<out.length;j++){
+    const idx=j*sr/fs,k=Math.floor(idx);
+    // Linear interpolation approximates a smoothed CV between converter updates.
+    const v=cv[k]+(cv[Math.min(k+1,cv.length-1)]-cv[k])*(idx-k);
+    const gain=fm?1:v/(c.uni?10:5);
+    out[j]=.12*gain*Math.sin(phase*2*Math.PI)*Math.min(1,j/(fs*.015),(out.length-1-j)/(fs*.025));
+    phase+=(220+(fm?40*v:0))/fs;
+ }
+ return out;
+}
+function play(){
+ stop();
+ const source=context.createBufferSource(), gain=context.createGain();
+ const buffer=context.createBuffer(1,4*context.sampleRate,context.sampleRate);
+ buffer.copyToChannel(audition(channel(),context.sampleRate),0);
+ source.buffer=buffer;source.connect(gain);gain.connect(context.destination);
+ player={source,gain};
+ source.onended=()=>{source.disconnect();gain.disconnect();if(player?.source===source){player=null;stop()}};
+ source.start();
+ $('#listen').textContent='■ Stop';$('#listen').setAttribute('aria-pressed','true');
+}
+$('#listen').onclick=async()=>{
+ if(player)return stop();
+ try{
+    context??=new AudioContext();await context.resume();
+    if(!document.hidden)play();
+ }catch(e){stop();$('#patch').textContent='Playback unavailable. Open this page in a browser with Web Audio enabled.'}
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+window.addEventListener('resize',()=>channels.forEach(trace));
+reset();
+</script></body></html>

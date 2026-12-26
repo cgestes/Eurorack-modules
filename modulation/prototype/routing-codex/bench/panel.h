@@ -1,0 +1,85 @@
+#pragma once
+#include "screen.h"
+#include "patch.h"
+
+namespace s7 {
+struct Frame {
+    unsigned missed=0;
+    uint16_t input[adcChannels]{};
+    unsigned knobs[3][4]{};
+    Test test=Mid;
+    bool held[4]{}, ready=false, armed=false;
+    uint8_t i2cFound=0; // first responding 7-bit I2C address on J4, 0 if none
+    Indicators plugs{};
+};
+
+inline void paint(rastouille::Screen &s,const Frame &f) {
+    using namespace rastouille;
+    const auto &p=f.plugs;
+    s.rect(0,0,width,height,ink);
+    const char *tests[]={"LOW","MID","HIGH","110Hz","1024Hz","CLOCK"};
+    s.text(7,6,"S7.1",2,white);
+    s.text(85,6,tests[f.test],2,colors[2]);
+    s.text(248,6,f.armed?"ARMED":"IDLE",2,f.armed?colors[1]:colors[0]);
+    if(!f.ready) {
+        s.text(16,65,"CHECK RACK AND SPI0",2,colors[1]);
+        s.text(16,98,"WAITING FOR CONVERTERS",2,gray);
+        return;
+    }
+    s.text(7,29,"CH",1,gray);
+    s.text(37,29,"CV",1,gray);
+    s.text(61,29,"TR",1,gray);
+    s.text(88,29,"SRC",1,gray);
+    s.text(146,29,"mV",1,gray);
+    s.text(186,29,"RATE",1,gray);
+    s.text(236,29,"SHP",1,gray);
+    s.text(284,29,"LVL",1,gray);
+    for(unsigned i=0;i<4;i++) {
+        int y=43+25*i;
+        Label id;
+        id.number(i+1).put(positive(i)?'+':' ');
+        s.text(6,y,id.text,2,f.held[i]?colors[2]:white);
+        if(f.held[i])s.rect(5,y+16,21,2,colors[2]);
+        for(unsigned col=0;col<2;col++) {
+            unsigned bit=(col?1u:16u)<<i;
+            bool on=col?((p.trMask&(1u<<i))!=0):((p.cvMask&(16u<<i))!=0);
+            int x=35+24*col;
+            uint16_t hue=col?colors[3]:colors[0];
+            if(!(p.known&bit)) { s.rect(x,y+6,15,3,colors[2]); continue; }
+            s.rect(x,y,15,15,on?hue:gray);
+            if(!on) s.rect(x+2,y+2,11,11,ink);
+            if(col && (p.flashes&(1u<<i))) s.rect(x,y+17,15,2,white);
+        }
+        Label route;
+        unsigned src=p.source[i];
+        if(src<4) route.put('T').number(1+src);
+        else if(src==4) route.add("CK");
+        else route.add(src==6?"..":"--");
+        s.text(84,y,route.text,2,(p.routed&(1u<<i))?white:src<4?colors[3]:src==4?colors[0]:gray);
+        Label v;
+        if(p.cvMask&(16u<<i)) {
+            int mv=milliVolts(i,f.input[i]);
+            if(mv<0)v.put('-');
+            v.number(mv<0?-mv:mv);
+        } else v.add("--");
+        s.right(174,y,v,v.text[0]=='-' && milliVolts(i,f.input[i])<=-10000?1:2,white);
+        for(int j=0;j<3;j++) {
+            Label k;
+            k.number((100*f.knobs[j][i]+2047)/4095);
+            s.right(218+j*47,y,k,2,gray);
+        }
+    }
+    s.rect(6,144,307,1,gray);
+    Label bot;
+    bot.add("LATE ").number(f.missed);
+    s.text(7,154,bot.text,1,f.missed?colors[1]:gray);
+    s.text(76,154,p.clkPlug?"CLK":"---",1,p.clkFlash?white:(p.clkPlug?colors[0]:gray));
+    s.text(106,154,p.rstPlug?"RST":"---",1,p.rstFlash?white:(p.rstPlug?colors[1]:gray));
+    Label i2c;
+    i2c.add("I2C ");
+    if(f.i2cFound) i2c.number(f.i2cFound);
+    else i2c.add("--");
+    s.text(146,154,i2c.text,1,f.i2cFound?colors[0]:gray);
+    s.text(222,154,"18J  74HC165",1,gray);
+}
+}

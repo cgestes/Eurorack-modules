@@ -1,0 +1,9 @@
+PASS 256 serial reads, both S0 start levels, walking zeros and ones, 15/31 clocks
+PASS 65536 parity/edge combinations, skew, boot, removal, held insertion
+PASS 32000 isolated events across 8 sources x 4 lanes, clock lock, routing and key/plug noise
+PASS unplugged overrides silent, 12 simultaneous inputs, CLOCK and normal LCD screens
+PASS all 65536 contact words, two debounced X inputs, 40002 nominal mV checks, no clock/reset hijack
+PASS 5 us digital TRIG on all four GPIOs, 20/125 phases by level, 125/125 with falling-edge latch
+PASS 96/96 edges across all four channels with glitches, 15 ms unplug, wide ADC
+PASS S7.5 74HCS165 + HC595, zero key-bounce crosstalk, CLK/RST routing, EOR mask, no CV hijack
+PASS S7.5 ADS8688A 8-ch + DAC81404 startup and 6 injected fault checks

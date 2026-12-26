@@ -1,0 +1,65 @@
+S7.3 CLK / RST inputs: 220k tip return, two 2.21k + 15n sections, nominal 1M ADS8688A
+DC input impedance 180.47 kOhm (1.68x S6.1 107.2 kOhm); 1k source drop 0.551%
+  ±10.24 V (default), typical current (Vin - 2.25 V) / Rin
+     -5 V -> panel -4.984048 V, at U9 -4.968096 V
+      0 V -> panel +0.004951 V, at U9 +0.009901 V
+      5 V -> panel +4.993949 V, at U9 +4.987898 V
+     10 V -> panel +9.982948 V, at U9 +9.965896 V
+  ±5.12 V, typical current (Vin - 2.00 V) / Rin
+     -5 V -> panel -4.984598 V, at U9 -4.969196 V
+      0 V -> panel +0.004401 V, at U9 +0.008801 V
+      5 V -> panel +4.993399 V, at U9 +4.986798 V
+  0 to 10.24 V, typical current (Vin - 2.50 V) / Rin
+      0 V -> panel +0.005501 V, at U9 +0.011001 V
+      5 V -> panel +4.994499 V, at U9 +4.988999 V
+     10 V -> panel +9.983498 V, at U9 +9.966996 V
+Measure offset and gain per jack and range. Cable/source resistance is external.
+  Zsource    0 ohm /    0 Hz ->  -0.038 dB
+  Zsource    0 ohm / 1024 Hz ->  -1.237 dB
+  Zsource    0 ohm / 4000 Hz ->  -8.030 dB
+  Zsource    0 ohm / 8000 Hz -> -14.497 dB
+  Zsource 1000 ohm /    0 Hz ->  -0.086 dB
+  Zsource 1000 ohm / 1024 Hz ->  -2.015 dB
+  Zsource 1000 ohm / 4000 Hz -> -10.284 dB
+  Zsource 1000 ohm / 8000 Hz -> -17.153 dB
+6-channel ADS8688A auto-scan @ 32 kS/s -> 5.333 kS/s per channel (187.5 us spacing).
+S7.3 CV1–4 only. 2M2 return and ideal unity buffer between RC sections.
+DC return is 12.19 times the S7.2 value. Include source resistance for pitch accuracy.
+  range ±10.24, nominal bias at grounded tip 4.962 mV
+  range ±5.12, nominal bias at grounded tip 4.410 mV
+  range 0..10.24, nominal bias at grounded tip 5.513 mV
+  Zsource    0 ohm /    0 Hz ->  -0.019 dB
+  Zsource    0 ohm / 1024 Hz ->  -0.405 dB
+  Zsource    0 ohm / 4000 Hz ->  -4.590 dB
+  Zsource    0 ohm / 8000 Hz -> -11.547 dB
+  Zsource 1000 ohm /    0 Hz ->  -0.023 dB
+  Zsource 1000 ohm / 1024 Hz ->  -0.613 dB
+  Zsource 1000 ohm / 4000 Hz ->  -6.221 dB
+  Zsource 1000 ohm / 8000 Hz -> -14.141 dB
+  Zsource 2000 ohm /    0 Hz ->  -0.027 dB
+  Zsource 2000 ohm / 1024 Hz ->  -0.882 dB
+  Zsource 2000 ohm / 4000 Hz ->  -7.770 dB
+  Zsource 2000 ohm / 8000 Hz -> -16.224 dB
+LM4040 shunt current 0.472 to 3.191 mA (pots + Pico ADC_VREF only).
+
+S7.3 clamped 1% TN plug detectors (10 jacks: CV1-4, TRIG1-4, CLK, RST) -> 2x 74HC165
+TRIG/CLK/RST: 390k TN, 390k up to 3V3, 1M down, TRIP 150k/270k + 100nF, +/-20 nA leakage.
+  plug             : sense 2.248..2.501 V, vs TRIP +208..+299 mV
+  empty CLK/RST    : sense 1.495..2.035 V, vs TRIP -596..-121 mV
+  empty TRIG       : sense 1.516..1.703 V, vs TRIP -573..-455 mV
+    empty TRIG tip <= 0.583 V (Q1-4 Vbase <= 0.294 V)
+  Max +/-13.2 V contact-overlap clamp current: 34.2 uA through BAS70-04.
+  CV1–4 only. 390k TN, 1M2 up, 3M3 down. Assumed ±100 nA total sense leakage, ±30 nA U15 bias.
+    plug vs TRIP +169.8..+429.0 mV
+    empty vs TRIP -444.9..-188.4 mV
+  Digital 74HC165 readout: separate key and plug bits.
+
+S7.3 supply, filter and timing checks
+  V15 LC pi-filter (22 uH + 47 uF): corner 4949 Hz (ideal undamped model).
+  U4 pass loss @ 13.2 V in, 4.85 V out: 0.301 W.
+  U3 planning allowance at low line 65.0 mA including nominal 35 mA idle.
+  Estimated +12 V rail @ 10.8 V: 266 mA; -12 V rail: 13.9 mA.
+  Opposing-rail fault dissipation: OUT 1k 2W = 0.847 W; EOR 1k 0.5W = 0.338 W (I_clamp <= 18.5 mA).
+  SPI0 clock time @ 12.5 MHz: 160/12.5 = 12.80 us of 31.25 us tick.
+  R16 = 150R in series with MISO. Verify at GP16.
+  OUT1–4 use 4k7 jack feedback, 180 pF local feedback and 82k / 2n2 in series. See simulation/outputs.py.

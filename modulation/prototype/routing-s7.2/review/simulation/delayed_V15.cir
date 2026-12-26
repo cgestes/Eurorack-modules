@@ -1,0 +1,30 @@
+Rastouille S7.2 partial-power sensitivity. No vendor diode or converter model
+Vgood n 0 -11.5
+Iback p n pulse(0 5m 1u 0.1u 0.1u 30m 60m)
+C10 boost 0 10u
+L1 boost damp 22u
+Rdcr damp p 0.2
+C11 p 0 47u
+C12 p 0 100n
+C37 p 0 100n
+C38 p 0 10u
+C54 p 0 100n
+C55 p 0 10u
+C3 n 0 100n
+C4 n 0 22u
+C39 n 0 100n
+C40 n 0 10u
+C56 n 0 100n
+C57 n 0 10u
+Rleak1 p 0 1g
+Rleak2 n 0 1g
+
+B12 0 p I=max(0, -v(p)-0.25)/1
+B13 n 0 I=max(0, v(n)-0.25)/1
+.control
+set wr_singlescale
+tran 5u 20.001m
+wrdata rails.dat v(p) v(n)
+quit
+.endc
+.end

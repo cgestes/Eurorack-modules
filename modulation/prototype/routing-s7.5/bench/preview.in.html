@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rastouille S7.5 · Pulse capture</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2e9;color:#122c2a;font:15px/1.45 system-ui,sans-serif}
+main{width:min(1200px,94%);margin:0 auto;padding:24px 0}
+header,.row,.toolbar,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:20px}h1{font-size:clamp(28px,4vw,47px);letter-spacing:-.055em;line-height:1.04;margin:6px 0}
+.tag,label,output,.mono,select,button{font:600 12px ui-monospace,Menlo,monospace}
+.tag{color:#38675d;letter-spacing:1px}p{margin:8px 0;color:#465b55;max-width:70ch}
+.toolbar{border-block:1px solid #b2bdb2;padding:14px 0;margin:0 0 20px;align-items:end}
+label{display:block;color:#42645d;letter-spacing:.03em}
+select,button{padding:9px 10px;border:1px solid #aeb8ac;border-radius:4px;background:#fffef7;color:#102b28;cursor:pointer;min-height:36px}
+select{display:block;width:100%;margin-top:7px}button:hover,select:hover{border-color:#157e6d}
+button.primary{background:#154f45;color:#fff;border-color:#154f45}
+input{display:block;cursor:pointer;width:100%;accent-color:#057663;margin:8px 0;height:20px}
+.phase{flex:1;min-width:166px}output{color:#075b4c;float:right}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:26px}
+section{min-width:0}h2{font-size:20px;margin:0;letter-spacing:-.04em}
+.row{margin-bottom:12px}.scope{width:100%;background:#102927;border-radius:7px;color:#e3e7d8;overflow:hidden}
+svg{display:block;width:100%;font:13px Menlo,monospace}
+canvas{display:block;width:100%;image-rendering:pixelated;background:#050a10;border-radius:5px;border:9px solid #243b3a}
+.racks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.racks label{min-width:0}.racks select{padding-inline:6px}
+.foot{border-top:1px solid #b2bdb2;margin-top:18px;padding-top:11px;color:#53645f;font-size:13px}
+.time{margin:13px 0 10px}
+#counts{color:#086354}b{color:#173e35}
+@media(max-width:850px){.grid{grid-template-columns:1fr}main{width:92%}.toolbar>*{flex:1;min-width:125px}.phase{min-width:180px}.racks select{font-size:11px}p{font-size:14px}header{gap:4px}.tag{font-size:11px}}
+</style>
+<main>
+<header><div><div class="tag">RASTOUILLE &nbsp; / &nbsp; S7.5</div><h1>Pulse capture</h1></div>
+<p>Three 100 µs pulses, each separated by 100 µs of low time.<br>Choose a jack, then route its edges to one or more channels.</p></header>
+<div class="toolbar">
+<label>Patched jack<select id="jack"></select></label>
+<label>Pulse levels<select id="volts"><option>0 → 3.3 V</option><option selected>0 → 5 V</option><option>0 → 9 V</option><option>0 → 10 V</option><option>−5 → 5 V</option></select></label>
+<label>Source<select id="ohm"><option>0 Ω</option><option selected>1 kΩ</option><option>2 kΩ</option></select></label>
+<label class="phase">Scan phase <output id="delay"></output><input id="phase" type="range" min="0" max="124" value="42"></label>
+<button id="send" class="primary">Route to CH 1</button><button id="reset">Reset</button>
+</div>
+<div class="grid">
+<section>
+<div class="row"><h2>At the input</h2><span class="mono">32 kHz snapshots</span></div>
+<div class="scope"><svg id="chart" viewBox="0 0 600 325" role="img" aria-label="Jack, comparator, edge memory and captured event timing"></svg></div>
+<label class="time">Inspect at <output id="now"></output><input id="cursor" type="range" min="0" max="699" value="699"></label>
+<p>Every rising edge flips the memory bit. A change between snapshots counts once, even if the gate has already fallen. Drag the cursor to step through the burst.</p>
+</section>
+<section>
+<div class="row"><h2>Diagnostic LCD</h2><span id="counts" class="mono"></span></div>
+<canvas id="lcd" width="320" height="172" aria-label="S7.5 CLOCK test screen"></canvas>
+<div class="racks" id="routes"></div>
+<p><b>Auto</b> follows CLK here because all four TRIG sockets are empty. An amber line marks a manual assignment. An unpatched source stays silent. The millivolt reading updates independently at 4 kHz.</p>
+</section>
+</div>
+<div class="foot"><span>Offline simulation · Nominal ngspice transitions and compiled S7.5 routing and LCD code</span><span>Settled contacts · Ideal digital timing · ADC pin estimate</span></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const wasm=new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(atob('@BINARY@'),c=>c.charCodeAt(0)))).exports;
+const models=@DATA@;
+const src=['CV1','CV2','CV3','CV4','CV5','CV6','CLK','RST'], bits=[0,1,2,3,6,7,4,5];
+src.forEach((v,i)=>$('jack').add(new Option(i===4||i===5?v+' · X':v)));
+const routes=Array.from({length:4},(_,i)=>{
+ const l=document.createElement('label'),s=document.createElement('select');
+ l.textContent='CH '+(i+1);s.id='ch'+i;
+ ['Auto',...src].forEach(v=>s.add(new Option(v)));
+ l.append(s);$('routes').append(l);return s;
+});
+const ctx=$('lcd').getContext('2d'),img=ctx.createImageData(320,172);
+function draw(){
+ const jack=$('jack').selectedIndex,bit=bits[jack],phase=+$('phase').value*.25,end=+$('cursor').value;
+ const [edges,adc]=models[((bit<4?0:bit<6?1:2)*5+$('volts').selectedIndex)*3+$('ohm').selectedIndex];
+ const parity=edges.filter((_,k)=>!(k%2));
+ const packed=routes.reduce((a,s,i)=>a|(s.selectedIndex<<(i*4)),0);
+ wasm.reset(bit,packed,adc[0]);
+ const captures=[];
+ let previous=0;
+ for(let tick=0;tick*31.25+phase<700;tick++){
+   const t=tick*31.25+phase,level=edges.filter(q=>q<=t).length%2,p=parity.filter(q=>q<=t).length%2;
+   if(p!==previous)captures.push(t);
+   previous=p;
+   if(t<=end)wasm.step(tick,(p*256+level)<<bit,tick%8===bit?adc[Math.floor(t)]:32784);
+ }
+ const pixels=new Uint16Array(wasm.memory.buffer,wasm.render(),320*172);
+ for(let i=0;i<pixels.length;i++){
+   let c=pixels[i];img.data.set([((c>>11)&31)*255/31,((c>>5)&63)*255/63,(c&31)*255/31,255],4*i);
+ }
+ ctx.putImageData(img,0,0);
+ $('delay').textContent=phase.toFixed(2)+' µs';$('now').textContent=end+' µs';
+ $('counts').textContent='Rises   '+routes.map((_,i)=>wasm.count(i)).join(' / ');
+ const x=t=>105+465*t/700;
+ let g='';
+ function line(t,y,b,color,w){return '<path d="M'+x(t)+' '+y+' V'+b+'" stroke="'+color+'" stroke-width="'+w+'"/>'}
+ function txt(a,y,s,color='#dfede4'){return '<text x="'+a+'" y="'+y+'" fill="'+color+'">'+s+'</text>'}
+ for(let i=0;i<=700;i+=100)g+=line(i,18,280,'#33504b',1)+txt(x(i)-7,303,i,'#9bb2aa');
+ g+=txt(40,303,'µs','#9bb2aa');
+ for(const [name,y,times,c] of [['Jack',69,[100,200,300,400,500,600],'#f4daa8'],['Gate',137,edges,'#5fe2af'],['Memory',205,parity,'#7ad4fc']]){
+  g+=txt(16,y-14,name);
+  let d='M105 '+y;
+  times.forEach((t,i)=>d+=' H'+x(t)+' V'+(i%2?y:y-37));
+  g+='<path d="'+d+' H570" fill="none" stroke="'+c+'" stroke-width="2.7"/>';
+ }
+ g+=txt(16,261,'Read');
+ for(let t=phase;t<700;t+=31.25)g+=line(t,248,266,'#688680',1.8);
+ captures.forEach((t,i)=>{g+=line(t,229,277,'#ffc252',3)+txt(x(t)+6,240,'+'+(i+1),'#ffc252')});
+ g+='<rect x="'+x(end)+'" y="12" width="'+(570-x(end))+'" height="269" fill="#102927" opacity=".72"/>';
+ g+=line(end,12,281,'white',1.5);
+ $('chart').innerHTML=g;
+}
+function reset(){
+ $('jack').selectedIndex=4;$('volts').selectedIndex=1;$('ohm').selectedIndex=1;
+ $('phase').value=42;$('cursor').value=699;
+ routes.forEach((r,i)=>r.selectedIndex=i?[7,8,6][i-1]:5);draw();
+}
+document.querySelectorAll('select,input').forEach(el=>el.addEventListener('input',draw));
+$('send').onclick=()=>{routes[0].selectedIndex=$('jack').selectedIndex+1;draw()};
+$('reset').onclick=reset;reset();
+</script></html>

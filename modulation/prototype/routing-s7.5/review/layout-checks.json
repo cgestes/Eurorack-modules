@@ -1,0 +1,88 @@
+{
+  "Core": {
+    "board_sha256": "cc8ae298283dd6b928218ba41fc06690b093542a852cb3a8acad0894fcc09903",
+    "footprints": 268,
+    "tracks": 3018,
+    "routed_mm": {
+      "F.Cu": 1793.95,
+      "B.Cu": 3073.27,
+      "In2.Cu": 1199.92
+    },
+    "solder_pad_vias": {
+      "vias": 488,
+      "smd_pads": 779,
+      "minimum_required_hole_to_pad_mm": 0.15,
+      "pad_polygon_error_mode": "ERROR_OUTSIDE",
+      "pad_polygon_max_error_mm": 0.001,
+      "comparison_tolerance_mm": 0,
+      "tightest_hole_to_smd_pad_mm": 0.2142,
+      "vias_in_smd_pads": 0,
+      "offenders": []
+    },
+    "ground_vias_checked": 173,
+    "in1_filled_regions": 1,
+    "drc": {
+      "violations": 0,
+      "unconnected_items": 0,
+      "schematic_parity": 0
+    }
+  },
+  "Panel": {
+    "board_sha256": "b71bab4e79522887540e1dcaadac77f905424cb3baffcd5cccf12c95dd7729e6",
+    "footprints": 190,
+    "tracks": 2106,
+    "routed_mm": {
+      "B.Cu": 2348.76,
+      "F.Cu": 1756.49,
+      "In2.Cu": 1147.68
+    },
+    "solder_pad_vias": {
+      "vias": 329,
+      "smd_pads": 395,
+      "minimum_required_hole_to_pad_mm": 0.15,
+      "pad_polygon_error_mode": "ERROR_OUTSIDE",
+      "pad_polygon_max_error_mm": 0.001,
+      "comparison_tolerance_mm": 0,
+      "tightest_hole_to_smd_pad_mm": 0.2103,
+      "vias_in_smd_pads": 0,
+      "offenders": []
+    },
+    "ground_vias_checked": 88,
+    "in1_filled_regions": 1,
+    "drc": {
+      "violations": 0,
+      "unconnected_items": 0,
+      "schematic_parity": 0
+    }
+  },
+  "X": {
+    "board_sha256": "4aeaa2fdd5e880ec83a8c0c5df4b631e81276d0153e294309b3ac276830ca5cf",
+    "footprints": 13,
+    "tracks": 107,
+    "routed_mm": {
+      "B.Cu": 215.23,
+      "F.Cu": 300.6
+    },
+    "solder_pad_vias": {
+      "vias": 15,
+      "smd_pads": 28,
+      "minimum_required_hole_to_pad_mm": 0.15,
+      "pad_polygon_error_mode": "ERROR_OUTSIDE",
+      "pad_polygon_max_error_mm": 0.001,
+      "comparison_tolerance_mm": 0,
+      "tightest_hole_to_smd_pad_mm": 0.2163,
+      "vias_in_smd_pads": 0,
+      "offenders": []
+    },
+    "ground_vias_checked": 6,
+    "in1_filled_regions": 1,
+    "drc": {
+      "violations": 0,
+      "unconnected_items": 0,
+      "schematic_parity": 0
+    }
+  },
+  "harness_contacts": 14,
+  "stack_contacts": 70,
+  "kicad": "10.0.5"
+}

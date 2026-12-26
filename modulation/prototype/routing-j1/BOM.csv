@@ -1,0 +1,18 @@
+Assembly,Reference,Quantity,Part,Specification,Notes
+J board,PCB,1,Rastouille-J,58 x 32 mm 2-layer FR4 1.6 mm 1 oz,Through-plated slots for both jacks
+Face,Panel,1,Rastouille-J-Face,60.6 x 128.5 mm 2-layer FR4 1.6 mm 1 oz,Black solder mask both sides white legend ENIG
+Face,Stick,1,JH-D400X-R4,Three 10k linear tracks and isolated normally open cap,Verify holes and pinout on sample
+Face,Stick fixing,4,Fit to joystick threads,2.5 mm clearance holes,Check head and engagement before selecting hardware
+Face,Rails,4,M3 or rail equivalent,5 x 3.25 mm slots,Washers to protect artwork
+J board,J201,1,BM14B-SRSS-TB,JST SH 14-way top entry 1 mm SMD,Rear side pin 1 on right in rear view
+J board,J202 J203,2,PJ301M-12 or WQP518MA,3.5 mm switched mono 10 mm seating height,Include washers and nuts. Do not fit tall BM variant
+J board,J204 J205 J206,9,Flexible wire,28 AWG stranded insulated,Use stick leads where fitted. Wire to plated holes with no pin headers
+J board,J207,2,Cap leads,Normally open isolated switch,Two more insulated wires. Do not ground either wire
+J board,H1-H5,1,Insulated lacing cord,Diameter at most 0.5 mm,Strain relief through five 1.35 mm holes
+J board,R201 R202,2,2.21k 0.1%,0603 thin film 0.1 W,Tip series resistors
+J board,R203 R204,2,390k 1%,0603 0.1 W,Normal contact sense
+J board,R205 R206,2,1.2M 1%,0603 0.1 W,Pull up to BIAS_X only
+J board,R207,1,22k 1%,0603 0.1 W,REF3 to feed
+J board,R208,1,47k 1%,0603 0.1 W,MOD4 to ground
+Harness,J6 to J201,1,14-way straight JST SH,Pin 1 to 1 through 14 to 14,Short cable. Two SHR-14V-S-B housings plus 14 suitable double-ended precrimped leads or equivalent assembly
+S7.5 Core,R1,1,68R 1%,0603 0.1 W,Replace 330R on the host. Already changed in host-68R

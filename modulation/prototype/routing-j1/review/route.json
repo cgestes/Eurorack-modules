@@ -1,0 +1,65 @@
+{
+  "vias": 8,
+  "smd_pads": 32,
+  "minimum_required_hole_to_pad_mm": 0.15,
+  "pad_polygon_error_mode": "ERROR_OUTSIDE",
+  "pad_polygon_max_error_mm": 0.001,
+  "comparison_tolerance_mm": 0,
+  "tightest_hole_to_smd_pad_mm": 0.75,
+  "vias_in_smd_pads": 0,
+  "offenders": [],
+  "connected_pads": 49,
+  "copper_layers": 2,
+  "ground_vias_mm": [
+    [
+      35.5,
+      18.55
+    ],
+    [
+      33.5,
+      18.55
+    ],
+    [
+      38.65,
+      9.825
+    ],
+    [
+      19.7,
+      23.2
+    ],
+    [
+      31.5,
+      18.55
+    ],
+    [
+      30.55,
+      13.3
+    ],
+    [
+      27.5,
+      22.65
+    ],
+    [
+      38.4,
+      23.2
+    ]
+  ],
+  "signal_vias": 0,
+  "trace_mm": {
+    "/FEED": 8.389,
+    "BIAS_X": 6.23,
+    "CV5": 28.004,
+    "CV6": 12.196,
+    "MOD1": 25.063,
+    "MOD2": 19.685,
+    "MOD3": 16.475,
+    "MOD4": 22.622,
+    "Net-(J202-PadT)": 2.755,
+    "Net-(J202-PadTN)": 3.375,
+    "Net-(J203-PadT)": 3.175,
+    "Net-(J203-PadTN)": 3.175,
+    "REF3": 59.791,
+    "XD5": 32.914,
+    "XD6": 18.857
+  }
+}

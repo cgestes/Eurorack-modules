@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rastouille S7.3 · Simulation bench</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#172c30;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,93%);margin:28px auto}header,nav,.line,.group,.stats,.pick{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line{justify-content:space-between}h1{font-size:clamp(28px,4vw,42px);line-height:1;margin:0;letter-spacing:-.055em;font-weight:720}h1 i{font-style:normal;color:#007565}
+h2{font-size:20px;letter-spacing:-.02em;margin:0}small,.tag{font:600 12px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+.tag{color:#596968}nav{gap:4px;margin:22px 0;border-bottom:1px solid #bfc9c4}button{border:0;border-radius:6px;cursor:pointer;background:transparent;color:inherit;padding:8px 13px;font:inherit;font-weight:570}button:hover{background:#d6e5de}button[aria-pressed=true]{background:#153d3f;color:white}nav button{border-radius:0;padding:9px 16px;font-size:15px}nav button[aria-pressed=true]{background:none;color:#006655;box-shadow:inset 0 -3px #00846d}
+.pick{gap:2px;background:#e4e6de;padding:3px;border-radius:9px;font-size:14px}.group{gap:10px}.controls{margin-bottom:20px}.scope{background:#10282f;border-radius:14px;color:#edfcfa;padding:18px 22px 9px;overflow:hidden}.scope small{color:#a1bdbb}
+canvas{width:100%;height:320px;display:block;margin-top:12px}.scope .pick{background:#243e45;color:#c0d0d0}.scope button{padding:5px 11px}.scope button:hover{background:#36535a}.scope button[aria-pressed=true]{background:#e8f4f0;color:#142833}
+.legend{display:flex;gap:20px;font-size:14px;font-weight:620}.legend b:before{content:'';display:inline-block;width:25px;height:3px;background:currentColor;vertical-align:middle;margin:0 6px 3px 0}.base{color:#ffac7c}.next{color:#62e7c2}
+.stats{gap:14px;align-items:stretch;margin:15px 0}.metric{flex:1;background:#fffefa;border:1px solid #d5dad3;border-radius:12px;padding:15px 18px}.metric small{color:#5d6e71;display:block}.measure{font-size:clamp(22px,3vw,32px);font-weight:620;letter-spacing:-.045em;line-height:1.55;color:#006655;white-space:nowrap}.metric span{color:#607173;font-size:14px}p{margin:12px 0}footer{font-size:13px;border-top:1px solid #cdd4ce;padding-top:13px;color:#52666a;margin-top:21px}
+.bar{margin:14px 0;display:grid;grid-template-columns:75px 1fr 86px;align-items:center;gap:12px;font:15px ui-monospace,monospace}.track{background:#2c484e;border-radius:4px}.fill{height:20px;background:#62e7c2;border-radius:4px}
+.panel{padding:24px 0}table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:13px 10px;border-bottom:1px solid #496069;text-align:right}td:first-child,th:first-child{text-align:left}th{font-size:13px}.note{font-size:14px;color:#405658}
+@media(max-width:680px){main{margin:18px auto}.stats{gap:7px}.metric{padding:11px 9px;min-width:42%}.scope{padding:14px 10px 6px}canvas{height:256px}button{padding:7px 10px}.group{gap:5px}.pick{font-size:13px}nav{margin:16px 0}nav button{padding:8px 10px;font-size:14px}.line,.group{gap:8px}.bar{grid-template-columns:60px 1fr 65px;font-size:13px}td,th{font-size:12px;padding:12px 4px}small,.tag{font-size:11px}.metric span{font-size:12px}.legend{gap:10px}.legend b:before{width:15px}}
+</style>
+<main>
+<header><h1>Rastouille <i>S7.3</i></h1><div class="tag">Simulation bench &nbsp; / &nbsp; 16 HP</div></header>
+<nav aria-label="Test" id="nav"></nav>
+<div class="line controls" id="controls"></div>
+<section class="scope"><div class="line" id="top"></div><div id="chart"></div></section>
+<div id="summary" class="stats" aria-live="polite"></div><div id="notes"></div>
+<footer>Engineering study · No hardware measurements. All traces and tables are embedded in this page.</footer>
+</main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const state={section:0,cap:47,step:0,node:1,source:1000,volts:5,caps:0,jack:0,mode:0,ma:5};
+const names=['S7.1','S7.3'],series=['#ffac7c','#62e7c2'];
+function choice(k,values,labels){
+ return values.map((v,i)=>'<button data-k="'+k+'" data-v="'+v+'" aria-pressed="'+(state[k]===v)+'">'+(labels?labels[i]:v)+'</button>').join('');
+}
+function group(label,...args){return '<div class="group"><small>'+label+'</small><div class="pick" role="group" aria-label="'+label+'">'+choice(...args)+'</div></div>'}
+function card(label,value,detail){return '<div class="metric"><small>'+label+'</small><div class="measure">'+value+'</div><span>'+detail+'</span></div>'}
+function fmt(v,n=2){return (+v).toFixed(n).replace(/^-0\.00$/,'0.00')}
+function plot(){
+ const canvas=$('plot');if(!canvas)return;
+ const ctx=canvas.getContext('2d'),dpr=window.devicePixelRatio||1,W=canvas.clientWidth,H=canvas.clientHeight;
+ canvas.width=W*dpr;canvas.height=H*dpr;ctx.scale(dpr,dpr);
+ const {cap,step,node}=state,lo=step===2?-5:0,hi=[1,10,5][step];
+ const traces=names.map(n=>data.wave[[n,lo,hi,cap].join('_')]);
+ const base=node===2&&step!==0?-5:lo,inc=node===2&&step!==0?5:step===0?(node===2?1:.25):2;
+ const all=traces.flatMap(a=>a.map(r=>r[node]));
+ const y1=base+Math.ceil((Math.max(...all)-base-.0001)/inc)*inc,y0=base+Math.floor((Math.min(...all)-base+.0001)/inc)*inc;
+ const l=W<450?47:63,r=W-17,b=H-35,t=13,end=cap===100?800:cap===47?400:200;
+ const X=x=>l+x/end*(r-l),Y=y=>b-7-(y-y0)/(y1-y0)*(b-t-12);
+ function line(x,y,x2,y2,c){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.strokeStyle=c;ctx.stroke()}
+ ctx.fillStyle='#b8cfce';ctx.font=(W<450?10:12)+'px ui-monospace,monospace';ctx.textAlign='right';
+ for(let i=y0;i<=y1+.00001;i+=inc){
+  const y=Y(i);line(l,y,r,y,'#2c484f');ctx.fillText(i+' V',l-8,y+4);
+ }
+ ctx.textAlign='center';const count=W<540?4:8;
+ for(let i=0;i<=count;i++){
+  const n=i*end/count,x=X(n);line(x,t,x,b,'#2c484f');ctx.fillText(n+(i===count?' µs':''),x,b+19);
+ }
+ ctx.setLineDash([5,5]);line(l,Y(hi),r,Y(hi),'#9bb2b4');ctx.setLineDash([]);
+ traces.forEach((s,i)=>{ctx.beginPath();ctx.moveTo(l,Y(lo));for(const p of s)if(p[0]>=0&&p[0]<=end)ctx.lineTo(X(p[0]),Y(p[node]));ctx.strokeStyle=series[i];ctx.lineWidth=i?2.8:2;ctx.stroke()});
+}
+function outputs(){
+ const {cap,step,node}=state,lo=step===2?-5:0,hi=[1,10,5][step];
+ $('controls').innerHTML=group('Load · nF','cap',[.1,1,10,22,47,100])+group('Step · V','step',[0,1,2],['0 → 1','0 → 10','−5 → +5']);
+ $('top').innerHTML='<div class="legend"><b class="base">S7.1</b><b class="next">S7.3</b></div><small>50 kΩ ∥ '+cap+' nF &nbsp; · &nbsp; 27 °C</small>'+group('Probe','node',[1,2],['Jack','Driver']);
+ $('chart').innerHTML='<canvas id="plot" role="img" aria-label="Rising step in volts over microseconds at the '+(node===1?'jack':'op amp driver')+'"></canvas>';
+ const [a,z]=names.map(n=>data.steps.find(v=>v.design===n&&v.load_nF==cap&&v.lo==lo&&v.hi==hi));
+ const pc=x=>x<.01?'&lt;0.01%':fmt(x)+'%';
+ $('summary').innerHTML=card('Jack overshoot',pc(z.up_pct),'S7.1 &nbsp; '+pc(a.up_pct))+
+ card('Jack settling · ±1%',fmt(z.up_1pct_us,1)+' µs','S7.1 &nbsp; '+fmt(a.up_1pct_us,1)+' µs')+
+ card('Driver peak',fmt(z.driver_max_V)+' V','S7.1 &nbsp; '+fmt(a.driver_max_V)+' V');
+ $('notes').innerHTML='<p><b>'+ (cap>=47?'Heavy capacitive load. ':'Rising edge. ')+'</b>'+(step!==0&&cap>=47?'The driver can approach a supply rail on a large step. Check both edges on the bench. ':'The feedback senses the voltage after the 1 kΩ protection resistor. ')+'The S7.3 falling edge undershoots by '+pc(z.down_pct)+' of the step.</p><p class="note">TI OPAx197 model · 100 ns ideal DAC edge · +15 V / −11.5 V supplies. Dashed line marks the jack target. Settling uses the full 800 µs record. The driver probe is before the protection resistor.</p>';
+ plot();
+}
+function clock(){
+ const {volts,source,caps,jack}=state;
+ $('controls').innerHTML=group('Input','jack',[0,1],['CLK','RST'])+group('Pulse · V','volts',[1,3.3,5,10])+group('Source · Ω','source',[0,1000,2000])+group('Both C · %','caps',[-5,0,5]);
+ const rows=data.clock.filter(v=>v.jack===['CLK','RST'][jack]&&v.volts==volts&&v.source_ohm==source&&v.both_caps_pct==caps);
+ $('top').innerHTML='<h2>Pulse detection by width</h2><small>375 timings per width</small>';
+ $('chart').innerHTML='<div class="panel">'+rows.map(r=>'<div class="bar"><span>'+r.pulse_us+' µs</span><div class="track"><div class="fill" style="width:'+r.detected_pct+'%;background:'+(+r.detected===375?series[1]:series[0])+'"></div></div><span>'+r.detected_pct+'%</span></div>').join('')+'</div>';
+ const ok=rows.find(v=>+v.detected===375);
+ $('summary').innerHTML=card('100 µs hits',rows[1].detected+' / 375','At the selected amplitude')+card('First 100% row',ok?ok.pulse_us+' µs':'None','Among the widths tested')+card('Sample interval','187.5 µs','Six ADC channels at 32 kHz');
+ $('notes').innerHTML='<p>Use at least 0.5 ms high for CLK and RST at 3.3–10 V under these assumptions. For short global triggers, patch TRIG 1 and leave TRIG 2–4 empty.</p><p class="note">Single pulses on a settled connection. Both 2.21 kΩ / 15 nF sections, nominal ADC bias, ideal conversion and the compiled diagnostic code. Delay from processor stalls and noise are excluded.</p>';
+}
+function rails(){
+ const {mode,ma}=state;
+ $('controls').innerHTML=group('Case','mode',[0,1],['Delayed +15 V','Missing −12 V'])+group('Backfeed · mA','ma',[1,5,14]);
+ const rows=data.rails.filter(v=>v.case===['delayed_V15','absent_neg12'][mode]&&v.injected_mA==ma);
+ $('top').innerHTML='<h2>Reverse voltage sensitivity</h2><small>20 ms · Assumed clamps</small>';
+ $('chart').innerHTML='<div class="panel"><table><tr><th>Knee</th><th>AVDD min</th><th>AVSS max</th><th>Margin</th></tr>'+rows.map(v=>'<tr><td>'+(v.knee_V==='open'?'Open':v.knee_V+' V')+'</td><td>'+fmt(v.min_AVDD_V,3)+' V</td><td>'+fmt(v.max_AVSS_V,3)+' V</td><td style="color:'+(v.min_reverse_margin_mV<0?series[0]:series[1])+'">'+fmt(v.min_reverse_margin_mV,1)+' mV</td></tr>').join('')+'</table></div>';
+ $('summary').innerHTML=card('AVDD floor','−0.30 V','Relative to ground')+card('AVSS ceiling','+0.30 V','Relative to ground')+card('AVDD − AVSS floor','−0.30 V','Differential limit');
+ $('notes').innerHTML='<p><b>Negative margin exceeds a DAC limit.</b> The clamp knees and 1 Ω slopes are examples. They do not predict the real diode voltage. Scope both rails at U10 before release.</p><p class="note">Each trial forces constant current between the rails with one supply floating. The margin is the smallest distance to the three listed reverse limits. Startup overshoot, shutdown and real converter dynamics require separate checks.</p>';
+}
+function render(){
+ $('nav').innerHTML=choice('section',[0,1,2],['Outputs','Clock & reset','Power rails']);
+ [outputs,clock,rails][state.section]();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const {k,v}=b.dataset;state[k]=+v;render();document.querySelector('button[data-k="'+k+'"][data-v="'+v+'"]').focus({preventScroll:true})});
+window.addEventListener('resize',plot);render();
+</script>
+</html>

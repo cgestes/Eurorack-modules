@@ -1,0 +1,18 @@
+{
+  "step_solids": 40,
+  "pcb_to_panel_mm": 10,
+  "step_nominal_bounds_mm": [
+    60.6,
+    128.5,
+    95
+  ],
+  "nominal_only": true,
+  "wires_and_plug_modelled": false,
+  "margins": {
+    "estimated_side_lug_to_panel_boundary_mm": 0.9,
+    "estimated_low_lug_to_pcb_gap_if_rotated_mm": 2.6,
+    "fixing_to_bore_web_mm": 1.231,
+    "nominal_jack_radial_clearance_mm": 0.2,
+    "grip_overhang_at_50_mm_arm_mm": 8.331
+  }
+}

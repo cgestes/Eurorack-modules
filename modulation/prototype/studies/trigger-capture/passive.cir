@@ -1,0 +1,14 @@
+S7.4 timing input, ideal 1k 3.3V source, ADC pin (no internal filter)
+Vsrc src 0 pulse(0 3.3 1m 1n 1n 100u 5m)
+Rsrc src jack 1k
+Rtip jack 0 220k
+Ra jack mid 2210
+Ca mid 0 15n
+Rb mid adc 2210
+Cb adc 0 15n
+Rbias adc bias 1meg
+Vbias bias 0 2.25
+.tran 0.02u 2m
+.measure tran peak max v(adc) from=1m to=2m
+.measure tran cv param='(peak*1004420-4420*2.25)/1000000'
+.end
