@@ -81,7 +81,6 @@ class Tree:
 # Links from this repository point at main: that is where this branch is going.
 HERE = Tree(REPO, "Eurorack-modules", "main")
 CLOCK = Tree(TREES / "clock-codex", "Eurorack-modules")
-MODULATOR = Tree(TREES / "pico2-modulator", "Eurorack-modules")
 PERCUSSION = Tree(TREES / "uptimate-percussion-module", "Eurorack-modules")
 toil = {name: Tree(TOIL / repo, repo) for name, repo in TOIL_REPOS.items()}
 
@@ -94,7 +93,7 @@ DOCS = {
     "blanks": (HERE, "blanks/README.md"),
     "tapage": (CLOCK, "clocks/Tapage/README.md"),
     "nocturne": (CLOCK, "clocks/Nocturne/README.md"),
-    "rastouille": (MODULATOR, "modulation/prototype/README.md"),
+    "rastouille": (HERE, "modulation/prototype/README.md"),
     "mini-duo": (HERE, "modulation/mini/README.md"),
     "mini-x": (HERE, "modulation/mini/D9X/README.md"),
     "cisaille": (PERCUSSION, "percussion/README.md"),
@@ -135,16 +134,16 @@ PICTURES = {
     "nocturne": [(CLOCK, "clocks/Nocturne/Duo.png", "Tapage and Nocturne"),
                  (CLOCK, "clocks/Nocturne/Panel-N1.png", "KiCad render of the N1 panel"),
                  (CLOCK, "clocks/Nocturne/Preview.png", "The controls of the pair page")],
-    "rastouille": [(MODULATOR, "modulation/prototype/Rastouille.png", "Rastouille S5 and its frame buffer"),
-                   (MODULATOR, "modulation/prototype/Rastouille-modes.png", "The five modes"),
-                   (MODULATOR, "modulation/prototype/Rastouille-shapes.png", "The twelve shapes"),
-                   (MODULATOR, "modulation/prototype/Rastouille-pitch.png", "Harmony patch and pitch editor")],
-    "rastouille-x": [(MODULATOR, "modulation/prototype/Rastouille-X.png", "Rastouille with Rastouille X")],
+    "rastouille": [(HERE, "modulation/prototype/images/Rastouille.png", "Rastouille player and its frame buffer"),
+                   (HERE, "modulation/prototype/images/Rastouille-modes.png", "The five modes"),
+                   (HERE, "modulation/prototype/images/Rastouille-shapes.png", "The twelve shapes"),
+                   (HERE, "modulation/prototype/images/Rastouille-pitch.png", "Harmony patch and pitch editor")],
+    "rastouille-x": [(HERE, "modulation/prototype/images/Rastouille-X.png", "Rastouille with Rastouille X")],
     "mini-x": [(HERE, "modulation/mini/D9X/Mini-Rastouille-X.png", "Mini X on the left of the Duo"),
                (HERE, "modulation/mini/D9X/Mini-Rastouille-X-patched.png", "All twelve jacks patched")],
     "mini-duo": [(HERE, "modulation/mini/D9X/Mini-Rastouille-X.png", "The 8 HP Duo with Mini X"),
-                 (HERE, "modulation/mini/Mini-Rastouille.png", "Comparing the Duo and Trio"),
-                 (HERE, "modulation/mini/Mini-Rastouille-edit.png", "Editing a channel")],
+                 (HERE, "modulation/mini/output/images/Mini-Rastouille.png", "Comparing the Duo and Trio"),
+                 (HERE, "modulation/mini/output/images/Mini-Rastouille-edit.png", "Editing a channel")],
     "cisaille": [(PERCUSSION, "percussion/preview.png", "The first panel to try")],
     **{name: [(HERE, f"NLC/{name}/preview/panel-bare.png", "The panel without its hardware"),
               (HERE, f"NLC/{name}/preview/layout-review.png", "Board layout")] for name in NLC},
