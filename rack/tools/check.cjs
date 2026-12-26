@@ -313,8 +313,10 @@ run(async ({ browser, context, page, watch, answer, shot, rack, selected, box, c
   await page.dblclick('#power');
   await page.waitForTimeout(700);
   const live = await page.evaluate(() => ({ on: RACK.state.audio.on, t: RACK.state.audio.ctx.currentTime, n: [...RACK.state.mods.values()].filter(m => m.audio).length }));
-  ok('two presses on Power start the sound once', live.on && live.t > .3 && live.n === 11, live);
-  ok('the Patch pane says what each engine in the rack wants known', (await page.locator('#pane .note').allTextContents()).length === 3, await page.locator('#pane .note').allTextContents());
+  ok('two presses on Power start the sound once', live.on && live.t > .3 && live.n === 12, live);
+  const notes = await page.locator('#pane .note').allTextContents();
+  ok('the Patch pane includes the Duo added from the library', notes.length === 4 && notes.includes(
+    await page.evaluate(() => RACK.state.engines['mini-duo'].hint)), notes);
   const voices = ['m12.out.o0', 'm13.out.o0', 'm13.out.o1', 'm13.out.o2', 'm14.out.o0', 'm8.out.o0'];
   let v = await listen([...voices, 'm22.out.mainL', 'm22.out.mainR', 'speaker']);
   ok('the six stand-in voices play', voices.every(n => v[n].peak > 2 && v[n].peak < 5.5), voices.map(n => v[n].peak.toFixed(1)).join(' '));
