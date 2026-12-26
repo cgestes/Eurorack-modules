@@ -1,4 +1,4 @@
-// Forge + controls, storage migration, external routing, audio capture and choke.
+// Forge mixer, storage migration, external routing, audio capture and choke.
 // The live test uses a Web Audio sine routed into a MediaStream, never a device.
 const {chromium}=require('playwright');
 const {join}=require('node:path');
@@ -28,28 +28,41 @@ const assert=require('node:assert/strict');
    return bytes;
   };
   const setExact=async(i,v)=>{
-   await page.locator('#expKnobs .read').nth(i-22).click();
+   await click('read'+i);
    await page.fill('#precise',String(v));await page.locator('#precise').press('Enter');
    assert(!await page.locator('#modal').isVisible());
   };
   await ready();
+  assert.equal(await page.locator('#mixStrip .fader').count(),9);
+  assert.equal(await page.locator('#controls .cell').count(),32);
+  await click('play');await checkPlay();await page.waitForFunction(()=>info.total>15000);
+  assert(await page.evaluate(()=>info.meters.length===9&&info.meters.some(v=>v>0)));
   if(process.argv.includes('--write'))await page.screenshot({path:join(__dirname,'forge-expanded.png')});
-  await click('play');await checkPlay();
-  for(let i=22;i<38;i++){
+  await page.fill('#kickLevel','41');
+  await setExact(38,63);
+  assert(await page.evaluate(()=>P.knobs[38]===63&&P.kickLevel===41));
+  for(let i=22;i<41;i++){
    const k=await page.evaluate(i=>P.knobs[i],i);
-   if([29,31,35].includes(i))await click('knob'+i);
+   if([29,31,35,39].includes(i))await click('knob'+i);
    else await page.locator('#knob'+i).press(k>0?'ArrowDown':'ArrowUp');
    assert(await page.evaluate(([i,k])=>P.knobs[i]!==k,[i,k]),'knob '+i);
   }
   await setExact(25,1.51);await setExact(26,3.8);await setExact(32,-47);
   assert(await page.evaluate(()=>P.knobs[25]===151&&P.knobs[26]===76&&P.knobs[32]===-47));
+  await click('read38');await page.locator('#options').getByText('Patch CV').click();
+  await page.locator('#options button').nth(1).click();
+  await page.fill('#depthValue','19');await click('close');
+  await page.waitForSelector('#cvLane38');
+  await page.waitForSelector('#knob38 .cvPos');
   await page.locator('#knob28').click({button:'right'});
   await page.locator('#options button').nth(4).click();
   await page.fill('#depthValue','-26');await click('close');
   await page.waitForSelector('#cvLane28');
   await click('store');await page.locator('#slots button').nth(1).click();
-  await click('reset');await page.locator('#slots button').nth(1).click();
+  await click('reset');await page.fill('#kickLevel','72');
+  await page.locator('#slots button').nth(1).click();
   assert(await page.evaluate(()=>P.knobs[25]===151&&P.cv[28]===4&&P.depth[28]===-26));
+  assert(await page.evaluate(()=>P.knobs[38]===62&&P.cv[38]===1&&P.depth[38]===19&&P.kickLevel===72));
   await page.check('#follow');await index('recipe',9);
   const before=await page.evaluate(()=>info.chokeCount);
   await click('chokeNow');await page.waitForFunction(n=>info.chokeCount>n,before);
@@ -61,7 +74,7 @@ const assert=require('node:assert/strict');
   const choked=await save();
   await index('choke',0);assert(!(await save()).equals(choked));
   await click('play');
-  console.log('16 expansion controls, precise settings, signed CV, store, manual and sequenced choke passed');
+  console.log('Nine meters, mixer recall, precise settings, signed CV, manual and sequenced choke passed');
 
   // Run only external audio through the upper signal path.
   await click('reset');await page.locator('#knob10').press('Home');
@@ -96,16 +109,23 @@ const assert=require('node:assert/strict');
   console.log('Local file, saw and kick inputs, synthetic MediaStream through worklet, live WAV and disconnect passed');
 
   await page.evaluate(()=>{
-   const {knobs,cv,depth,trim,muted,rate,exciter}=applyRecipe(patch(),2);
-   const sound={knobs:knobs.slice(0,22),cv:cv.slice(0,22),depth:depth.slice(0,22),trim,muted,rate,exciter};
-   localStorage.setItem(memoryKey,JSON.stringify([{sound,index:2},null,null,null]));
+   function legacy(index,n){
+    const {knobs,cv,depth,trim,muted,rate,exciter}=applyRecipe(patch(),index);
+    return {sound:{knobs:knobs.slice(0,n),cv:cv.slice(0,n),depth:depth.slice(0,n),trim,muted,rate,exciter},index};
+   }
+   const twin=legacy(9,38);
+   twin.sound.cv[34]=2;twin.sound.depth[34]=17;
+   localStorage.removeItem(memoryKey);
+   localStorage.setItem('modularcore.forge.sounds.1',JSON.stringify([legacy(2,22),twin,null,null]));
   });
   await page.reload();await ready();await page.locator('#slots button').first().click();
-  assert(await page.evaluate(()=>P.knobs.length===38&&P.knobs[22]===0&&P.knobs[30]===57&&P.depth[17]===-29));
+  assert(await page.evaluate(()=>P.knobs.length===41&&P.knobs[22]===0&&P.knobs[30]===57&&P.depth[17]===-29));
+  await page.locator('#slots button').nth(1).click();
+  assert(await page.evaluate(()=>P.knobs[38]===100&&P.knobs[39]===1&&P.knobs[40]===100-P.knobs[34]&&P.cv[40]===2&&P.depth[40]===-17));
   await page.check('#follow');await index('recipe',9);await index('external',2);await index('choke',3);await ready();
   for(const width of [320,375,390,425,600,768,856,950,1080,1130,1280,1650]){
    await page.setViewportSize({width,height:855});
-   const overflow=await page.evaluate(()=>[document.body,...document.querySelectorAll('#expander, .xHead, .xUnit, .xLabel, .socket, #expander button, .xFoot, #bench button')]
+   const overflow=await page.evaluate(()=>[document.body,...document.querySelectorAll('#face, #mixStrip, .channel, .cell, .controlName, #jacks, .socket, #face button, .xFoot, #bench button')]
     .filter(x=>x.scrollWidth-x.clientWidth>2).map(x=>[x.id||x.textContent.slice(0,20),x.scrollWidth-x.clientWidth]));
    assert.deepEqual(overflow,[],String(width)+' px '+JSON.stringify(overflow));
   }
@@ -113,6 +133,6 @@ const assert=require('node:assert/strict');
   await page.tap('#knob29');await page.tap('#mobile');await checkPlay();
   await page.tap('#chokeNow');await page.waitForFunction(()=>info.chokeCount>0);await page.tap('#mobile');
   assert.deepEqual(errors,[]);
-  console.log('Original slot migration, 12 widths and mobile choke passed');
+  console.log('22- and 38-control slot migration, 12 widths and mobile choke passed');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

@@ -74,9 +74,40 @@ for(let i=22;i<control.length;i++){
  const p=structuredClone(extra),[,lo,hi]=control[i];
  p.knobs[i]=p.knobs[i]===hi?lo:hi;
  const after=capture(p,44000);
- assert(!equal(after[4],before[4]),'ineffective expansion control '+control[i][0]);
+ assert(!equal(after[4],before[4]),'ineffective control '+control[i][0]);
  assert(equal(after[5],before[5]),'sub changed '+control[i][0]);
 }
+// In ADD mode the A, B and product channels sum independently. C has no direct path.
+const mixer=from(11);
+const osc=(a,b,product,depth=mixer.knobs[26])=>{
+ const p=structuredClone(mixer);
+ p.knobs[38]=a;p.knobs[4]=b;p.knobs[27]=product;p.knobs[26]=depth;
+ return capture(p)[0];
+};
+const isolated=[osc(80,0,0),osc(0,48,0),osc(0,0,16)];
+assert.equal(peak(osc(0,0,0,100)),0);
+assert(isolated.every(x=>peak(x)>.01));
+assert(!equal(isolated[0],osc(80,0,0,0))); // C → B → A still works with B down
+assert(!equal(isolated[1],osc(0,48,0,0)));
+assert(!equal(isolated[2],osc(0,0,16,0)));
+assert(osc(80,48,16).every((v,i)=>Math.abs(v-isolated[0][i]-isolated[1][i]-isolated[2][i])<1e-6));
+const returns=(first,second)=>{
+ const p=structuredClone(mixer);
+ p.knobs[15]=100;p.knobs[40]=first;p.knobs[34]=second;
+ return capture(p)[2];
+};
+const first=returns(100,0),second=returns(0,100);
+assert(peak(first)>.01&&peak(second)>.01&&!equal(first,second));
+assert.equal(peak(returns(0,0)),0);
+assert(returns(100,100).every((v,i)=>Math.abs(v-first[i]-second[i])<1e-6));
+// The rack fader only changes the direct kick, even if EXT IN and Strike both use it.
+mixer.external=1;
+const kickDown={...mixer,kickLevel:0};
+const withKick=capture(mixer);
+assert(capture(kickDown).every((tap,i)=>equal(tap,withKick[i])));
+assert(!equal(printLoop(mixer,bank),printLoop(kickDown,bank)));
+assert(equal(printLoop({...mixer,monitor:1},bank),printLoop({...kickDown,monitor:1},bank)));
+console.log('Independent A, B, product, R1, R2 and direct kick · modulation-only C');
 const repeatScore={...scenes[0],kick:[0],bpm:150,notes:[[0,2,0],[4,2,0]]};
 const repeatBank=backing(0,repeatScore);
 const stemsFor=(p,b,input)=>{
@@ -91,7 +122,7 @@ reset.knobs[29]=0;assert(!sameAttack(stemsFor(reset,repeatBank)[0]));
 const r=from(9);r.cv.fill(0);r.knobs[10]=r.knobs[22]=0;r.knobs[15]=100;
 const chokeBank=backing(0,{...repeatScore,chokes:[5]});
 for(const blend of [0,50,100]){
- r.knobs[34]=blend;
+ r.knobs[34]=blend;r.knobs[40]=100-blend;
  const tail=stemsFor(r,chokeBank);
  const silenced=stemsFor({...r,choke:3},chokeBank);
  assert(peak(tail[2].subarray(24100))>1e-4);
@@ -135,7 +166,7 @@ for(let i=0;i<recipes.length;i++){
 }
 for(const edge of [1,2]){
  const p=from(4);p.knobs=control.map(c=>c[edge]);p.trim=16;
- for(let i=0;i<control.length;i++)if(![1,5,6,29,31,35].includes(i)){p.cv[i]=1;p.depth[i]=100}
+ for(let i=0;i<control.length;i++)if(![1,5,6,29,31,35,39].includes(i)){p.cv[i]=1;p.depth[i]=100}
  const e=engine(p,bank),x=new Float32Array(bank.n);e.step(x);
  assert(peak(x)<=.876);
 }

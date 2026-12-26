@@ -39,7 +39,8 @@ const assert=require('node:assert/strict');
   const audible=()=>page.waitForFunction(()=>window.peak()>.001);
   await audible();
   await page.click('#hold');await page.check('#follow');
-  for(let i=0;i<7;i++){
+  const sounds=await page.locator('#recipe option').count();
+  for(let i=0;i<sounds;i++){
    await page.selectOption('#recipe',String(i));
    await page.waitForFunction(i=>activeRecipe===i&&P.knobs.every((v,n)=>v===recipes[i][1][n]),i);
    await audible();

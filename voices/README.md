@@ -1,6 +1,6 @@
 # Beyond the kick
 
-**[Play Forge +](prototypes/forge.html)**, one monophonic instrument with three oscillators, noise, two tuned resonators, independent EQ gains and external audio. [Hear the four new patches](forge-expanded.wav) · [Architecture and patch guide](FORGE.md) · [Six patches](forge-six-patches.wav)
+**[Play Forge](prototypes/forge.html)**, one monophonic instrument with a nine-fader mixer, two audible oscillators, a third oscillator for phase modulation, noise, two tuned resonators, independent EQ gains and external audio. [See the mixer](forge-expanded.png) · [Hear four patches](forge-expanded.wav) · [Architecture and patch guide](FORGE.md) · [Six patches](forge-six-patches.wav)
 
 **[Play Chimère](prototypes/chimere.html)**, the four-way Eurorack prototype. [Panel and controls](CHIMERE.md) · [Hear all four voices on one held note](chimere-orbit.wav)
 
