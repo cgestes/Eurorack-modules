@@ -15,7 +15,7 @@ Control openings depend on the fitted part. These examples come from the [Hypste
 | Hypster | Ø7.5 | Ø6.4 | Ø6.5 | Ø5.2 |
 | Doseur | Ø7.2 | Ø6.4 | Ø5.2 | Ø2.5 |
 
-Check the [selected hardware](hardware/README.md), nut and washer sizes, shaft height and PCB spacing before copying a hole pattern. For a replacement panel, measure the original centres and apertures. For a moving control, draw its full travel. [Rastouille J](modulation/prototype/routing-j1/README.md#mechanical-stack) has a Ø41 routed opening, four separate stick fixings and a grip that can extend beyond the panel at full tilt. Try the [J1 fit sheet](modulation/prototype/routing-j1/review/Rastouille-J-build.pdf) between two patched modules.
+Check the [selected hardware](hardware/README.md), nut and washer sizes, shaft height and PCB spacing before copying a hole pattern. For a replacement panel, measure the original centres and apertures. For a moving control, draw its full travel. [Rastouille J](modulation/Rastouille-J/hardware/README.md#mechanical-stack) has a Ø41 routed opening, four separate stick fixings and a grip that can extend beyond the panel at full tilt. Try the [J1 fit sheet](modulation/Rastouille-J/hardware/review/Rastouille-J-build.pdf) between two patched modules.
 
 ## Lettering and control marks
 
@@ -33,7 +33,7 @@ These [NLC control marks](NLC/scripts/panel.py) are starting points. Check them 
 | LED | The usual ring is 0.26 wide with its centreline 0.65 outside the hole. Divide & Conquer uses 0.20 wide rings around paired LEDs. |
 | Output | A 0.26 wide gold square, typically 9.8 across its centreline or 8.4 on 4 HP. Open the frame around the whole label. |
 
-Use one output convention across a panel. [Doseur](mixers/docs/panels/Assembled.png) uses black labels in gold tabs with double rings. The [Rastouille study](modulation/prototype/README.md#panel-drawing) places jack legends below the nuts to clear the row above. Test both readability and finger access with the neighbouring jacks patched.
+Use one output convention across a panel. [Doseur](mixers/docs/panels/Assembled.png) uses black labels in gold tabs with double rings. The [Rastouille study](modulation/Rastouille/README.md#panel-drawing) places jack legends below the nuts to clear the row above. Test both readability and finger access with the neighbouring jacks patched.
 
 ## Leave space for the illustration
 
@@ -71,4 +71,4 @@ python3 NLC/scripts/audit_panel_rails.py "$report"
 printf 'Rail report in %s\n' "$report"
 ```
 
-For a particular design, follow its own export and verification steps in [NLC](NLC/BUILD.md), [Doseur](mixers/docs/panels/PREPARATION.md#rebuild-and-verify), [Rastouille J](modulation/prototype/routing-j1/README.md#rebuild-and-checks) or [Blanks](blanks/jlcpcb/README.md#verification-and-rebuilding).
+For a particular design, follow its own export and verification steps in [NLC](NLC/BUILD.md), [Doseur](mixers/docs/panels/PREPARATION.md#rebuild-and-verify), [Rastouille J](modulation/Rastouille-J/hardware/README.md#rebuild-and-checks) or [Blanks](blanks/jlcpcb/README.md#verification-and-rebuilding).
