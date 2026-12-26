@@ -46,10 +46,16 @@ for name in (
     "review/front.png", "review/player-tests.txt", "review/bench-checks.txt",
     "Harness.csv", "Stack.csv", "BOM.csv", "README.md", "bench/README.md",
     "bench/Rastouille-S7.5-diagnostic.uf2",
+    "performance/Rastouille-performance.uf2", "performance/Rastouille-meter.uf2",
+    "performance/README.md", "performance/check.sh", "performance/calibrate.py",
+    "performance/tests.txt",
 ):
     assert base / name in files, name
 for proof in ["trigger-tests", "capture-tests", "viewer-tests", "bench-checks", "player-tests"]:
     assert "PASS" in (base / "review" / (proof+".txt")).read_text()
+for image in ("Rastouille-meter.uf2", "Rastouille-performance.uf2"):
+    digest = hashlib.sha256((base / "performance" / image).read_bytes()).hexdigest()
+    assert f"{digest}  {image}" in (base / "performance/tests.txt").read_text()
 assert "135000 captured rises" in (base / "review/trigger-tests.txt").read_text()
 prefix = "Rastouille-S7.5"
 dest = base / (prefix + "-editable.zip")
@@ -106,6 +112,8 @@ def data(name,source):
     if name=="README.md":
         content=content.replace(b"](../../Rastouille-X/hardware/", b"](")
         content=content.replace(b"](../../Rastouille-X/Rastouille-X.html)", b"](player/Rastouille-X.html)").replace(b"](../src/voice.h)", b"](player/src/voice.h)")
+    if name=="performance/README.md":
+        content=content.replace(b"[J1 looper](../../../Rastouille-J/hardware/looper/README.md)", b"J1 looper (separate distribution)")
     if name=="player/Rastouille-X.html":
         content=content.replace(b'href="../Rastouille/', b'href="')
     return content

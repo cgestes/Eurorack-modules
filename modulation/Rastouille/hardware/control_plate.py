@@ -60,7 +60,7 @@ white += lettering("RASTOUILLE", C, 6.6, 5.3, 25.8, gap=0.34)
 for i in range(4):
     ref = f"SW{101 + i}"
     x, y = axes[ref]
-    windows.append((ref, x, y, 7.6, 7.6))
+    holes.append((ref, x, y, 6.4, 6.4))
     white += lettering(str(i + 1), x, y - 4.45 if i < 2 else y + 6.6, 2.7, 1.18)
 x, y = axes["SW105"]
 holes.append(("SW105", x + 2.5, y - 7.5, 7.5, 7.5))
@@ -109,7 +109,7 @@ for mirror in (-1, 1):
 white = repair(white, 150, True)
 gold = repair(gold, 150, True)
 cu = repair(clean(offset(gold, 145), 190, 200, 160), 156, True)
-back = lettering("S7.5 / FIT", C, 6.6, 3, 13, gap=0.24)
+back = lettering("S7.5.1 / FIT", C, 6.6, 3, 13, gap=0.24)
 assert (gold - cu).is_empty()
 assert (offset(white, 175) & gold).is_empty()
 cuts = [
@@ -132,7 +132,7 @@ kicad(
     windows=windows,
     title="Rastouille / trial fit",
     hp=16,
-    revision="S7.5",
+    revision="S7.5.1",
 )
 with (review / "Face-axes.csv").open("w", newline="") as f:
     tab = csv.writer(f, lineterminator="\n")

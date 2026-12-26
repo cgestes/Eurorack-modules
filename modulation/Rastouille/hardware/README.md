@@ -11,7 +11,7 @@ Rastouille has **ten trigger-capable inputs in 16 HP**. The passive 4 HP X adds 
 | CLK, RST | U9 AIN4–5, nominal 220 kΩ | U18 → U21 | TN contact |
 | X CV5, CV6 | U9 AIN6–7, nominal 2.202 MΩ | U18 → U22 | TN contact |
 
-**Use the S7.5 Core, Panel and diagnostic together.** The 14-pin X cable and passive X circuit are unchanged from S7.4. No rear signal buses, extra processors or new front controls are needed. This is a routed engineering prototype. Electrical performance and real-time operation remain unmeasured.
+**Pair S7.5 Core with S7.5.1 Controls.** The new Controls accept the low-profile orange keys and use the same stack as S7.5. Fit R1 = 68 Ω on Core for J. The 14-pin X cable and passive X circuit are unchanged from S7.4. No rear signal buses, extra processors or new front controls are needed. This is a routed engineering prototype. Electrical performance and real-time operation remain unmeasured.
 
 [![Simulated pulse timing and the diagnostic LCD](review/capture.png)](review/Rastouille-capture.html)
 
@@ -37,7 +37,7 @@ The DC check spans 1,024 combinations of divider tolerances, a 3.15–3.45 V rai
 
 ## Existing five-mode player
 
-[Play Split chord](../../Rastouille-X/Rastouille-X.html). The optional X keeps its four MOD knobs and both CV sockets. This eight-kilohertz player demonstrates modulation and the quantizer. The separate pulse preview above demonstrates the S7.5 input electronics. The Pico image is for diagnostics.
+[Play Split chord](../../Rastouille-X/Rastouille-X.html). The optional X keeps its four MOD knobs and both CV sockets. This eight-kilohertz player demonstrates modulation and the quantizer. The separate pulse preview above demonstrates the S7.5 input electronics. The [Pico 2 performance and meter images](performance/README.md) are separate from the bench diagnostic.
 
 ![Rastouille with optional X](review/front.png)
 
@@ -68,18 +68,18 @@ The browser gives each knob an independent source override. Choose CV5 or CV6 to
 | Board | Footprints | Through vias | Minimum hole edge to SMD pad | DRC / open / parity issues |
 |---|---:|---:|---:|---:|
 | Core | 268 | 488 | 0.2142 mm | 0 / 0 / 0 |
-| Panel | 190 | 329 | 0.2103 mm | 0 / 0 / 0 |
+| Panel | 190 | 334 | 0.2103 mm | 0 / 0 / 0 |
 | X | 13 | 15 | 0.2163 mm | 0 / 0 / 0 |
 
 [ERC and netlists](review/erc.txt) · [Board hashes and clearance](review/layout-checks.json) · [Bypass paths](review/bypasses.csv) · [Power widths](review/power-widths.csv) · [Detector model](review/x-tests.txt) · [Diagnostic tests](review/bench-checks.txt) · [Player tests](review/player-tests.txt)
 
 KiCad 10.0.5 checked all three four-layer boards and the separate fit faceplate. There are 1,542 logical pins across the three netlists. Independent checks match 70 board-to-board contacts by net and position and 14 harness pins by number and net. The [viewer](review/Rastouille-routing.html) traces nets such as XD5 across projects. Select Parts and Rear for the mirrored component layout.
 
-The X presence model sweeps 4,096 corners per state. It assumes 3.15–3.45 V logic, ±100 nA total sense leakage, ±30 nA buffer bias, up to 10 mV shared feed drop and ±10 mV comparator offset allowance. The smallest modeled margins are 152.5 mV plugged, 181.5 mV empty and 1.67 V with X absent. These are assumption-dependent margins. The ngspice model uses ideal switched contacts, a lumped 100 pF cable and simplified clamps. At +10 V the nominal detector release fell from 31.40 ms with 15 nF ahead of U16 to 5.56 ms with 2.2 nF, before debounce. Contact overlap, cable noise, leakage versus temperature and full ADC dynamics are outside that transient model.
+The X presence model sweeps 4,096 corners per state. It assumes 3.15–3.45 V logic, ±100 nA total sense leakage, ±30 nA buffer bias, up to 10 mV shared feed drop and ±10 mV comparator offset allowance. The smallest modeled margins are 152.5 mV plugged, 178.0 mV empty and 1.67 V with X absent. These are assumption-dependent margins. The ngspice model uses ideal switched contacts, a lumped 100 pF cable and simplified clamps. At +10 V the nominal detector release fell from 31.40 ms with 15 nF ahead of U16 to 5.56 ms with 2.2 nF, before debounce. Contact overlap, cable noise, leakage versus temperature and full ADC dynamics are outside that transient model.
 
 ## 16 HP fit plate
 
-The [mechanical trial plate](Rastouille-Face/Rastouille-Face.kicad_pro) follows the [saved control axes](review/Face-axes.csv) on the S7.5 Panel PCB. The card sits 0.30 mm inboard and 9.25 mm below the upper edge. The EC11E footprint rotates the local shaft offset to +2.5, −7.5 mm. The assumed LCD window is 35.08 × 19.96 mm at (40.49, 20.75) mm, using the Mini aperture. Allow for the actual display carrier and cutter radius when fitting the four 7.6 mm key windows. [Preview the face](review/Face.png).
+The [mechanical trial plate](Rastouille-Face/Rastouille-Face.kicad_pro) follows the [saved control axes](review/Face-axes.csv) on the S7.5.1 Panel PCB. The card sits 0.30 mm inboard and 9.25 mm below the upper edge. The EC11E footprint rotates the local shaft offset to +2.5, −7.5 mm. The assumed LCD window is 35.08 × 19.96 mm at (40.49, 20.75) mm, using the Mini aperture. The four Ø6.40 mm key holes clear nominal Ø5.50 mm [Thonk low-profile LED actuators](https://www.thonk.co.uk/shop/low-profile-led-buttons/). Align the two round reliefs above each button and its LED anode on the right. Check the actual display carrier, cable, key travel and shaft heights. [Preview the face](review/Face.png).
 
 Run `python3 control_plate.py` from the hardware folder in the source checkout to rebuild the plate. It uses the J artwork libraries, DIN fonts, KiCad Python in `KP` and the J Python requirements. The editable archive includes the generated KiCad front.
 
@@ -88,7 +88,7 @@ Run `python3 control_plate.py` from the hardware folder in the source checkout t
 1. Print [X-fit.pdf](review/X-fit.pdf) at 100% and check both rulers. The [trial apertures](review/axes.csv) use the saved X footprint axes. The 19.42 × 110 mm PCB sits 0.30 mm inboard and 9.25 mm down on the 20.02 × 128.50 mm face. Control pitch is 19 mm for the knobs and 17 mm for the jacks. Dry-fit nuts, washers, actual shafts and cable boots. Verify the 7.5 mm rail column, main LCD gap, three header heights, harness bend radius, case depth and access with adjoining modules.
 2. Check part availability, package drawings and ratings against the purchased parts. Inspect the 3.3 MΩ nodes for flux leakage. Review the longer bypass routes to U9.5, U10.16 and U104.4. Validate the reference with all knobs turned, ground offsets across the harness and interference while exercising the display.
 3. On a current-limited bench, validate power sequencing, including loss of either rail, D12/D13 clamp voltages and DAC reset before enabling any outputs. Check unloaded and loaded power, ripple, clipping and output faults. Recheck the power budget including U16–24, U108, the faster shift clock and X.
-4. Use the [diagnostic procedure](bench/README.md) to check open, grounded, active and absent cases. Measure release after both voltage extremes, rapid re-patching, missed ticks and clock capture. Assess pitch against a metered source and compare CV5/6 to CV1–4 over frequency and temperature. The first resistor and return order differs on X. Saved calibration and the full Pico performance engine are still pending.
+4. Use the [diagnostic procedure](bench/README.md) to check open, grounded, active and absent cases. Measure release after both voltage extremes, rapid re-patching, missed ticks and clock capture. Assess pitch against a metered source and compare CV5/6 to CV1–4 over frequency and temperature. The first resistor and return order differs on X. Use the [meter and per-unit trim workflow](performance/README.md) before judging the five-mode image. The 1% R77/R78 divider model contributes at most 15.73 ppm of gain variation for a fixed 1 kΩ source. This excludes source resistance changes and converter errors.
 
 ## Reproduce
 

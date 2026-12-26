@@ -1,9 +1,12 @@
-"""Build individual bare-board plots and a separate, tested CAD handover."""
+"""Check individual bare-board plots and a separate, tested CAD handover."""
 
 from pathlib import Path
 import tempfile, hashlib, subprocess
 from zipfile import ZipFile, ZIP_DEFLATED
-import shutil
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from fabrication import stable
 
 
 def digest(file):
@@ -21,13 +24,23 @@ for label, board, plated in [("Face", "Rastouille-J-Face", False), ("PCB", "Rast
     if plated:
         files.append(plots / (board + "-PTH.drl"))
     archive = dest / f"UPLOAD-Rastouille-J1-{label}.zip"
-    with ZipFile(archive, "w", ZIP_DEFLATED) as z:
-        for f in files:
-            z.write(f, f.name)
+    # The shared exporter owns uploads.json. Preserve a matching ZIP when
+    # only KiCad timestamps changed, so the manifest remains valid.
+    same = False
+    if archive.exists():
+        with ZipFile(archive) as z:
+            same = sorted(z.namelist()) == sorted(f.name for f in files) and all(
+                stable(z.read(f.name)) == stable(f.read_bytes()) for f in files
+            )
+    if not same:
+        with ZipFile(archive, "w", ZIP_DEFLATED) as z:
+            for f in files:
+                z.write(f, f.name)
+        print("Plots changed. Refresh uploads.json with modulation/fabrication.py --write")
     with ZipFile(archive) as z:
         assert z.testzip() is None
         for f in files:
-            assert z.read(f.name) == f.read_bytes()
+            assert stable(z.read(f.name)) == stable(f.read_bytes())
     receipts.append(archive)
 # The archive has exactly one Core variant. No superseded PCB or host BOM
 # is present, and neither of the bare-board plot sets is mixed into it.
@@ -67,7 +80,7 @@ with ZipFile(archive, "w", ZIP_DEFLATED) as z:
         "Read review/Rastouille-J-build.pdf and README.md. Fit 68 ohms at Core R1.\n"
         "Open Rastouille-J/Rastouille-J.kicad_pro for the circuit and board.\n"
         "Open Rastouille-J-Face/Rastouille-J-Face.kicad_pro for the panel.\n"
-        "The matched Core is inside host-68R. The original host Panel is unchanged.\n"
+        "The matched Core is inside host-68R. Use S7.5.1 Controls for a new build.\n"
         "This is editable CAD only. Order plots are distributed separately.\n"
         "Generator and simulation scripts use neighbouring source folders in the repository.\n",
     )

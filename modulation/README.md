@@ -1,6 +1,6 @@
 # Rastouille modulation modules
 
-**[JLCPCB uploads by module](JLCPCB.md)** · [Play in the rack](https://cgestes.github.io/Eurorack-modules/#rastouille) · [Four-channel controls and patches](Rastouille/README.md) · [Mini controls and patches](Mini-Rastouille/README.md)
+**[PCBA for Rastouille and J](JLCPCB_PCBA/README.md)** · [Bare-board uploads](JLCPCB.md) · [Play in the rack](https://cgestes.github.io/Eurorack-modules/#rastouille) · [Four-channel controls and patches](Rastouille/README.md) · [Mini controls and patches](Mini-Rastouille/README.md)
 
 ## Current hardware
 
@@ -14,7 +14,7 @@
 
 **Choose X or J for the 16 HP module.** Both use Core J6. For the 10 kΩ joystick, use the [matched 68 Ω Core](Rastouille-J/hardware/host-68R/Rastouille-Core/Rastouille-Core.kicad_pro). Mini X belongs to the Duo and uses its own 12-pin J4 cable.
 
-The hardware needs physical fit and bench checks. The browser players demonstrate the modulation modes. The S7.5 diagnostic and J looper are separate Pico 2 programs.
+The hardware needs physical fit and bench checks. The browser players demonstrate the modulation modes. The [five-mode player, meter](Rastouille/hardware/performance/README.md), diagnostic and J looper are separate Pico 2 programs.
 
 ## Browser studies
 

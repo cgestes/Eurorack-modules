@@ -1,0 +1,40 @@
+Ref,Value,Footprint,Side,Instructions
+J101,Socket    2 x 13,PinSocket_2x13_P2.54mm_Vertical,Bottom,2.54 mm stack. Match all three mated heights.
+J102,Socket    2 x 18,PinSocket_2x18_P2.54mm_Vertical,Bottom,2.54 mm stack. Match all three mated heights.
+J103,LCD harness,PinHeader_1x08_P2.54mm_Vertical,Bottom,Direct solder eight wires by signal name to Waveshare 22224. Check gap.
+J104,Core J5,PinSocket_2x04_P2.54mm_Vertical,Bottom,2.54 mm stack. Match all three mated heights.
+J111,CV IN 1,PJ301M12,Top,"10 mm switched mono Thonkiconn, check normal and align to plate"
+J112,CV IN 2,PJ301M12,Top,"10 mm switched mono Thonkiconn, check normal and align to plate"
+J113,CV IN 3,PJ301M12,Top,"10 mm switched mono Thonkiconn, check normal and align to plate"
+J114,CV IN 4,PJ301M12,Top,"10 mm switched mono Thonkiconn, check normal and align to plate"
+J115,CLK IN,PJ301M12,Top,"10 mm switched mono Thonkiconn, check normal and align to plate"
+J116,RST IN,PJ301M12,Top,"10 mm switched mono Thonkiconn, check normal and align to plate"
+J121,TRIG 1,PJ301M12,Top,"10 mm switched mono Thonkiconn, check normal and align to plate"
+J122,TRIG 2,PJ301M12,Top,"10 mm switched mono Thonkiconn, check normal and align to plate"
+J123,TRIG 3,PJ301M12,Top,"10 mm switched mono Thonkiconn, check normal and align to plate"
+J124,TRIG 4,PJ301M12,Top,"10 mm switched mono Thonkiconn, check normal and align to plate"
+J131,OUT 1,PJ301M12,Top,"10 mm switched mono Thonkiconn, check normal and align to plate"
+J132,OUT 2,PJ301M12,Top,"10 mm switched mono Thonkiconn, check normal and align to plate"
+J133,OUT 3,PJ301M12,Top,"10 mm switched mono Thonkiconn, check normal and align to plate"
+J134,OUT 4,PJ301M12,Top,"10 mm switched mono Thonkiconn, check normal and align to plate"
+J141,EOR 1,PJ301M12,Top,"10 mm switched mono Thonkiconn, check normal and align to plate"
+J142,EOR 2,PJ301M12,Top,"10 mm switched mono Thonkiconn, check normal and align to plate"
+J143,EOR 3,PJ301M12,Top,"10 mm switched mono Thonkiconn, check normal and align to plate"
+J144,EOR 4,PJ301M12,Top,"10 mm switched mono Thonkiconn, check normal and align to plate"
+RV101,B100k,Alpha_T18_single,Top,Alpha T18 single B100K 9.60 mm bracket pitch
+RV102,B100k,Alpha_T18_single,Top,Alpha T18 single B100K 9.60 mm bracket pitch
+RV103,B100k,Alpha_T18_single,Top,Alpha T18 single B100K 9.60 mm bracket pitch
+RV104,B100k,Alpha_T18_single,Top,Alpha T18 single B100K 9.60 mm bracket pitch
+RV105,B100k,Alpha_T18_single,Top,Alpha T18 single B100K 9.60 mm bracket pitch
+RV106,B100k,Alpha_T18_single,Top,Alpha T18 single B100K 9.60 mm bracket pitch
+RV107,B100k,Alpha_T18_single,Top,Alpha T18 single B100K 9.60 mm bracket pitch
+RV108,B100k,Alpha_T18_single,Top,Alpha T18 single B100K 9.60 mm bracket pitch
+RV109,B100k,Alpha_T18_single,Top,Alpha T18 single B100K 9.60 mm bracket pitch
+RV110,B100k,Alpha_T18_single,Top,Alpha T18 single B100K 9.60 mm bracket pitch
+RV111,B100k,Alpha_T18_single,Top,Alpha T18 single B100K 9.60 mm bracket pitch
+RV112,B100k,Alpha_T18_single,Top,Alpha T18 single B100K 9.60 mm bracket pitch
+SW101,KEY 1 LED,Thonk_LP_LED,Top,"Thonk low profile orange. Two small reliefs north, + on right in front view."
+SW102,KEY 2 LED,Thonk_LP_LED,Top,"Thonk low profile orange. Two small reliefs north, + on right in front view."
+SW103,KEY 3 LED,Thonk_LP_LED,Top,"Thonk low profile orange. Two small reliefs north, + on right in front view."
+SW104,KEY 4 LED,Thonk_LP_LED,Top,"Thonk low profile orange. Two small reliefs north, + on right in front view."
+SW105,EC11E15244B2,EC11E_Controls,Top,Alps EC11E15244B2. Align before soldering.
