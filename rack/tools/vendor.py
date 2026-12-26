@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Copy the standalone player pages of other branches into rack/vendor, as scripts the rack can load from disk.
+"""Copy the standalone player pages of the module sources into rack/vendor, as scripts the rack can load from disk.
 
-The players live on their own branches. Each one is a single HTML file. A copy is written as
+Rastouille lives in this checkout. The clock comes from its own worktree. Each one is a single HTML file. A copy is written as
 rack/vendor/<name>.js, which hands the page source to RACK.vendor(). The first line of each copy
 names its source and commit.
 
@@ -22,11 +22,11 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 TREES = Path(os.environ.get("RACK_WORKTREES", REPO.parent))
 
-# name: (checkout folder, path of the page inside it)
+# name: (checkout folder or None for this tree, path inside it)
 PAGES = {
     "tapage-nocturne": ("clock-codex", "clocks/Nocturne/Nocturne.html"),
-    "rastouille": ("pico2-modulator", "modulation/prototype/Rastouille-X.html"),
-    "rastouille-j": ("pico2-modulator", "modulation/prototype/studies/joystick/Rastouille-J.html"),
+    "rastouille": (None, "modulation/Rastouille-X/Rastouille-X.html"),
+    "rastouille-j": (None, "modulation/Rastouille-J/Rastouille-J.html"),
 }
 
 
@@ -38,13 +38,14 @@ def main(prefixes):
     for name, (tree, path) in PAGES.items():
         if prefixes and not any(name.startswith(p) for p in prefixes):
             continue
-        source = TREES / tree / path
+        worktree = TREES / tree if tree else REPO
+        source = worktree / path
         if not source.exists():
             print(f"skipped {name}: {source} is not there")
             continue
-        commit = git(TREES / tree, "log", "-1", "--format=%h", "--", path)
-        branch = git(TREES / tree, "rev-parse", "--abbrev-ref", "HEAD") or tree
-        dirty = git(TREES / tree, "status", "--porcelain", "--", path)
+        commit = git(worktree, "log", "-1", "--format=%h", "--", path)
+        branch = git(worktree, "rev-parse", "--abbrev-ref", "HEAD") or tree
+        dirty = git(worktree, "status", "--porcelain", "--", path)
         state = (f"commit {commit}" + (" plus local changes" if dirty else "")) if commit else "not committed yet"
         out = REPO / "rack/vendor" / f"{name}.js"
         out.parent.mkdir(exist_ok=True)

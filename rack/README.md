@@ -167,7 +167,7 @@ Open [Two envelopes](index.html#mini-duo) or choose **Try Mini Rastouille · Two
 - Place Mini X directly left of the Duo. MOD 1 and MOD 2 add independent amounts of CV X to the corresponding CV inputs. Choose CV TO on each channel to set the destination. In CV processor mode the voltage is added to the selected source. GATE defaults to end of fall. EDIT can also select end of rise, shared CLK or a sustained gate above 2.5 V in magnitude.
 - The [Duo bench](modules.html#mini-duo/bench) shows both envelopes and their timing. The [Mini X bench](modules.html#mini-x/bench) measures the two depths and the assignable gate outputs.
 
-Each Duo runs its own instance of the [D9X voice and expander model](../modulation/mini/D9X/) at 8 kHz in an AudioWorklet. The browser simulates ideal jack voltages. The electronics are unrouted. To rebuild the embedded WebAssembly, SVG fronts, jack positions and library pictures, run `node rack/tools/render_mini.cjs` with Chrome, playwright-core, LLVM clang++ (set `CXX` if needed) and wasm-ld available. Run `rack/tools/docs.py mini-` after a change to the Mini documents or panel axes.
+Each Duo runs its own instance of the [D9X voice model](../modulation/Mini-Rastouille/model) and [expander model](../modulation/Mini-Rastouille-X/mini_x.h) at 8 kHz in an AudioWorklet. The browser simulates ideal jack voltages. The electronics are unrouted. To rebuild the embedded WebAssembly, SVG fronts, jack positions and library pictures, run `node rack/tools/render_mini.cjs` with Chrome, playwright-core, LLVM clang++ (set `CXX` if needed) and wasm-ld available. Run `rack/tools/docs.py mini-` after a change to the Mini documents or panel axes.
 
 ### Rastouille J · 12 HP
 
