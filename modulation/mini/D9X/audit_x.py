@@ -21,11 +21,11 @@ def audit(maps, pcbs, expect, checks, write, readxy, bom):
             assert readxy(box.GetEnd())[0] < 12.2, "X plug beneath Pico"
     write("Harness.csv", harness)
     # Check that all original jack pins keep both their function and their position.
-    with open(Path(__file__).parents[1] / "D9/CAD/Stack.csv") as f, open("Stack.csv") as g:
+    with open(Path(__file__).with_name("host-contacts.csv")) as f, open("Stack.csv") as g:
         original = list(csv.reader(f))[1:]
         actual = list(csv.reader(g))[1:]
     assert len(actual) == 48 and len(original) == 44
-    assert [r[:2] + r[3:] for r in original] == [r[:2] + r[3:] for r in actual[:26] + actual[30:]]
+    assert original == [r[:2] + r[3:] for r in actual[:26] + actual[30:]]
     expect(core, "J2", {1: "MOD1", 2: "GND", 3: "MOD2", 4: "XD"})
     expect(core, "R401", {1: "3V3", 2: "BIAS_X"})
     expect(core, "R402", {1: "CVX", 2: "GND"})

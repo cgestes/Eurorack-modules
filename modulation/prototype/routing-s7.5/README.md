@@ -50,7 +50,7 @@ Move CV5 on **X · Split chord**. MOD 1 and 2 start at +50%, MOD 3 and 4 at −5
 | CV6 | CV6 | CV6 |
 | Both | CV5 | CV6 |
 
-The browser gives each knob an independent source override. Choose CV5 or CV6 to keep a fixed assignment. An empty fixed input contributes zero. Choose +1 V to make the knob a manual ±1 V offset. Each knob scales its source from −100% to +100%. Double-click for zero. The [portable voice code](../voice.h) adds that contribution to the channel's existing input before processing. In CV mode this feeds the sample and hold, slew and quantizer. Other modes apply the existing destination and depth to the sum. The player runs at 8 kHz with ideal ±5 V outputs. Contact changes in the browser are immediate.
+The browser gives each knob an independent source override. Choose CV5 or CV6 to keep a fixed assignment. An empty fixed input contributes zero. Choose +1 V to make the knob a manual ±1 V offset. Each knob scales its source from −100% to +100%. Double-click for zero. The [portable voice code](../src/voice.h) adds that contribution to the channel's existing input before processing. In CV mode this feeds the sample and hold, slew and quantizer. Other modes apply the existing destination and depth to the sum. The player runs at 8 kHz with ideal ±5 V outputs. Contact changes in the browser are immediate.
 
 ## Boards and connections
 
@@ -103,4 +103,4 @@ node check_viewer.cjs
 ./rebuild.sh "$(mktemp -d)/s75"
 ```
 
-The archive includes the offline player and sources in the player directory. Run python3 build_preview.py there with a WebAssembly-capable clang++ on PATH. The two browser tests use Node, playwright-core and installed Chrome. Set CHROME to override the browser path for the player.
+The archive includes the offline player and sources in the player directory. Run `python3 src/build_preview.py` there with a WebAssembly-capable clang++ on PATH. The two browser tests use Node, playwright-core and installed Chrome. Set CHROME to override the browser path for the player.

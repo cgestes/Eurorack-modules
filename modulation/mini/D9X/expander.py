@@ -1,9 +1,8 @@
-"""Generate D9X.1 and its passive Mini X sidecar using D9's shared circuits."""
+"""Generate the D9X.1 Core, Panel and passive Mini X."""
 
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "D9"))
 import generate as d9
 from generate import G, V, D, A, CAP12, Page, notes, connect, bridge
 
@@ -205,7 +204,7 @@ if __name__ == "__main__":
         (1, [d9.controls, d9.interface, d9.inputs, d9.patch, d9.detection, d9.digital, panel]),
         (2, []),
     ]:
-        project = d9.Project(front, expanded=True)
+        project = d9.Project(front)
         for draw in sheets:
             draw(project)
         (sidecar if front == 2 else d9.index)(project)

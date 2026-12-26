@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build the expander and both compatible host boards with the same KiCad libraries as D9.
+# Build the D9X.1 Duo and Mini X in a fresh directory.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 : "${1:?Pass a new directory outside the existing KiCad projects}"
@@ -18,20 +18,20 @@ for role in X Panel Core; do
   project="Mini-D9X-$role/Mini-D9X-$role"
   "$cli" sch erc --severity-all --exit-code-violations -o "work/$role.erc" "$project.kicad_sch"
   "$cli" sch export netlist --format kicadxml -o "work/$role.xml" "$project.kicad_sch"
-  "$kp" "$here/../D9/placement.py" "$role" --x
+  "$kp" "$here/placement.py" "$role"
   "$cli" pcb drc --schematic-parity --format json -o "work/$role.json" "$project.kicad_pcb"
 done
 for role in XFace Face; do
   if [ "$role" = XFace ]; then
-    "$kp" "$here/../D9/face.py" --x --sidecar
+    "$kp" "$here/face.py" --sidecar
   else
-    "$kp" "$here/../D9/face.py" --x
+    "$kp" "$here/face.py"
   fi
   face="Mini-D9X-$role/Mini-D9X-$role.kicad_pcb"
   "$cli" pcb drc --format json --exit-code-violations -o "work/$role.json" "$face"
   "$cli" pcb export svg --mode-single --layers F.Silkscreen,Edge.Cuts --page-size-mode 2 --black-and-white --exclude-drawing-sheet -o "$role.svg" "$face"
 done
-"$kp" "$here/../D9/verify.py" --x
+"$kp" "$here/verify.py"
 # Plot the actual projects with the same net-class defaults that the editor uses.
 mkdir work/plots
 for role in X Core Panel; do

@@ -54,7 +54,7 @@ The detector's 1M2 pull-up sits on X. Removing X also removes the pull-up. A 3M3
 
 ## Reproduce from the source checkout
 
-Run from modulation/mini. The KiCad build refuses an existing output directory. Set KICAD_CLI, KP and KICAD10_FOOTPRINT_DIR for nonstandard installations. The shared D9 generator uses the repository schematic tools, Panel.pretty and via rules. It also checks the previous D9 contact positions. The editable archive contains the five projects, local symbols and footprints, the preview and review reports. Regeneration uses the source checkout.
+Run from modulation/mini. The KiCad build refuses an existing output directory. Set KICAD_CLI, KP and KICAD10_FOOTPRINT_DIR for nonstandard installations. The D9X generator uses the repository schematic tools, Panel.pretty and via rules. It checks the original 44 contact positions against `host-contacts.csv`. The editable archive contains the five projects, local symbols and footprints, the preview and review reports. Regeneration uses the source checkout.
 
 ```sh
 ./D9X/build.sh /tmp/mini-d9x-new

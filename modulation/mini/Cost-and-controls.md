@@ -1,8 +1,8 @@
 # Mini Rastouille · 8 HP patch options
 
-[Play the two versions](Mini-Rastouille.html) · [Compare panels](Mini-Rastouille-8HP.png) · [All jacks patched](Mini-Rastouille-patched.png)
+[Play the two versions](Mini-Rastouille.html) · [Compare panels](output/images/Mini-Rastouille-8HP.png) · [All jacks patched](output/images/Mini-Rastouille-patched.png)
 
-**Nine jacks preserve direct access to both LEVEL trims.** The tenth jack buys a dedicated RST input and places each EOR directly in its channel column. The S7.5 main module has the same four patch points per channel plus CLK and RST across four channels in 16 HP. Its existing CAD and bench work make it the more developed design. The selected [D9.0](D9/README.md) has captured schematics and unrouted placement. The ten-jack version remains a panel study.
+**Nine jacks preserve direct access to both LEVEL trims.** The tenth jack buys a dedicated RST input and places each EOR directly in its channel column. The S7.5 main module has the same four patch points per channel plus CLK and RST across four channels in 16 HP. Its existing CAD and bench work make it the more developed design. The selected [D9X.1 Duo](D9X/README.md) has captured schematics and unrouted placement. The ten-jack version remains a panel study.
 
 | 8 HP Duo | Original six | Nine | Ten |
 | --- | ---: | ---: | ---: |
@@ -17,7 +17,7 @@ These are arithmetic comparisons using the same 23 Dec 2026 component prices bel
 
 ## What the extra jacks require
 
-The original design reference for the expanded Duos is the sibling worktree's `modulation/prototype/routing-s7.5` (`BOM.csv`, `Stack.csv` and `README.md`). The following describes the initial trade-offs. D9.0 uses direct GPIO edge detection instead of the additional edge memory chain. See the [D9 schematic notes](D9/README.md) for the actual pin map.
+The expanded Duo studies use [S7.5](../prototype/routing-s7.5/README.md) as a reference. The following trade-offs predate the selected [D9X.1 design](D9X/README.md), which uses direct GPIO edge detection. See its [stack map](D9X/CAD/Stack.csv) for the current contacts.
 
 - Keep two independent EOR bits and two key LEDs on the 74HC595. Use two SN74LV4T125 channels with separate protected outputs as on S7.5. Verify quiet startup, pulse width and fault ratings. This adds two digital signals without requiring another precision DAC.
 - With the S7.5 dual-purpose approach, CV 1, CV 2 and CLK occupy three analogue inputs. RST takes the fourth on the ten-jack Duo. The four-channel ADC still fits the channel count. Keeping fast edge capture requires the separate detector and memory path too. The two dedicated TRIG receivers remain independent.
@@ -26,7 +26,7 @@ The original design reference for the expanded Duos is the sibling worktree's `m
 
 ## Original six-jack Duo and twelve-jack Trio
 
-The remaining comparison covers the original designs under **Study**. Both omit the shared clock and reset jacks. Only the original Duo omits EOR. [Small LEVEL](Mini-Rastouille-trim.png) · [LEVEL on EDIT](Mini-Rastouille-edit.png)
+The remaining comparison covers the original designs under **Study**. Both omit the shared clock and reset jacks. Only the original Duo omits EOR. [Small LEVEL](output/images/Mini-Rastouille-trim.png) · [LEVEL on EDIT](output/images/Mini-Rastouille-edit.png)
 
 ## What changes the cost
 
@@ -61,7 +61,7 @@ The trimmers move up by 1.25 mm on the Duo and 1.30 mm on the Trio for terminal 
 
 ## Schematic choices
 
-The reference is the sibling pico2-modulator worktree, under `modulation/prototype/routing-codex`. The S7.1 BOM, generator, stack and bench code describe four channels. The following are proposed simplifications. Neither Mini has a captured schematic.
+The original Duo and Trio estimates below used the four-channel S7.1 BOM, stack and bench code. These were panel concepts. For current hardware, see the [D9X.1 Duo](D9X/README.md) and [four-channel S7.5](../prototype/routing-s7.5/README.md).
 
 | Block | Duo | Trio |
 | --- | --- | --- |

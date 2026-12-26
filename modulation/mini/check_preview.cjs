@@ -24,7 +24,7 @@ const { pathToFileURL } = require('node:url');
       if (!process.argv.includes('--png')) return;
       const box = await p.locator('.panels').boundingBox();
       await p.screenshot({
-        path: path.join(__dirname, 'Mini-Rastouille' + suffix + '.png'),
+        path: path.join(__dirname, 'output/images', 'Mini-Rastouille' + suffix + '.png'),
         clip: { x: box.x - 24, y: box.y - 22, width: box.width + 48, height: box.height + 44 },
       });
     };

@@ -1,22 +1,22 @@
 # Mini Rastouille
 
-[Play D9 offline](Mini-Rastouille.html) · [Print the selected 8 HP panel](output/pdf/Mini-Rastouille-D9-fit.pdf) · [View D9](Mini-Rastouille-D9.png) · [All nine plugged](Mini-Rastouille-D9-patched.png)
+[Module and hardware index](../README.md) · [Play the Duo offline](Mini-Rastouille.html) · [Print the selected 8 HP panel](output/pdf/Mini-Rastouille-D9-fit.pdf) · [View D9](output/images/Mini-Rastouille-D9.png) · [All nine plugged](output/images/Mini-Rastouille-D9-patched.png)
 
-**Selected design · D9.0** is the 8 HP Duo with nine jacks. Each channel keeps RATE, SHAPE, a signed LEVEL trim, TRIG and CV inputs, a modulation output and its own end-of-rise (EOR) output. CLK sits between the two 6 mm trims. This gives a linked pair an external clock while leaving both local triggers available.
+**The 8 HP Duo has nine jacks.** Each channel keeps RATE, SHAPE, a signed LEVEL trim, TRIG and CV inputs, a modulation output and its own end-of-rise (EOR) output. CLK sits between the two 6 mm trims. This gives a linked pair an external clock while leaving both local triggers available.
 
-[KiCad hardware and checks](D9/README.md) · [Editable KiCad archive for review only](D9/Mini-Rastouille-D9-editable.zip) · [Cost context](Cost-and-controls.md)
+[D9X.1 hardware and checks](D9X/README.md) · [Editable KiCad archive for review](D9X/Mini-Rastouille-D9X-editable.zip) · [Cost context](Cost-and-controls.md)
 
-The Core and Panel have schematics and first component placements. Both still require routing and physical checks. The trial [faceplate](D9/CAD/Face.svg) uses the saved panel control positions.
+The Duo and Mini X share one hardware project. The Core, Panel and expander have schematics and component placements. Routing and physical checks remain open. See the [Duo faceplate](D9X/CAD/Face.svg) and [Mini X faceplate](D9X/CAD/XFace.svg).
 
 ## Mini X expander
 
 [Play D9X with Mini X](D9X/Mini-Rastouille-X.html) · [See the panels](D9X/Mini-Rastouille-X.png) · [Circuit, harness and KiCad projects](D9X/README.md)
 
-Mini X adds a shared bipolar CV input, one depth knob per channel and two assignable gates. Both default to end of fall so the existing EOR pair stays useful. The 4 HP expander sits to the left of the 8 HP host. **Use the revised D9X.1 Core and Panel together.** D9.0 has no cable socket.
+Mini X adds a shared bipolar CV input, one depth knob per channel and two assignable gates. Both default to end of fall so the existing EOR pair stays useful. The 4 HP expander sits to the left of the 8 HP host. **Use the revised D9X.1 Core and Panel together.** Connect Mini X to the 12-pin J4 socket.
 
 ## Other studies
 
-Choose **8 HP · 9 vs 10 jacks** under **Study** to see the [two layouts together](Mini-Rastouille-8HP.png). The ten-jack alternative adds a dedicated reset input by moving LEVEL to EDIT. [Print both](output/pdf/Mini-Rastouille-8HP-fit.pdf) or [compare the two fully patched](Mini-Rastouille-patched.png).
+Choose **8 HP · 9 vs 10 jacks** under **Study** to see the [two layouts together](output/images/Mini-Rastouille-8HP.png). The ten-jack alternative adds a dedicated reset input by moving LEVEL to EDIT. [Print both](output/pdf/Mini-Rastouille-8HP-fit.pdf) or [compare the two fully patched](output/images/Mini-Rastouille-patched.png).
 
 | At 40.34 × 128.50 mm | Nine jacks | Ten jacks |
 | --- | ---: | ---: |
@@ -27,7 +27,9 @@ Choose **8 HP · 9 vs 10 jacks** under **Study** to see the [two layouts togethe
 | Nearest pot to 9.2 mm plug | 5.62 mm | 3.98 mm |
 | Closest 9.2 mm plugs, edge to edge | 1.00 mm | 1.10 mm |
 | Smallest checked courtyard gap | 0.23 mm | 0.53 mm |
-| Signal socket J102 with ground partners | 2 × 9 | 2 × 10 |
+| Original J102 study | 2 × 9 | 2 × 10 |
+
+The [D9X.1 hardware](D9X/CAD/Stack.csv) uses a 2 × 11 J102 to carry the four extra contacts for Mini X.
 
 **Try Show plugs** or select a barrel diameter. Red barrels overlap. The tightest pair on each panel sits in an outer column at 10.2 or 10.3 mm pitch. Even a 10 mm plug leaves only 0.2 or 0.3 mm between barrels. Those figures assume cylindrical plugs and exclude strain relief and fingers. Print at actual size, check the 50 mm line and try removing a middle CV plug with the row full. Check both outer controls against neighbouring modules and try adjusting each trim with CLK plugged in.
 
@@ -35,7 +37,7 @@ The nine-jack layout offsets SHAPE inward and LEVEL outward to leave grip space.
 
 ## Original Duo and Trio comparison
 
-The **Study** menu also offers the [standard controls](Mini-Rastouille.png), a Micro cap, [6 mm LEVEL](Mini-Rastouille-trim.png) and [LEVEL on EDIT](Mini-Rastouille-edit.png) for the earlier six-jack 8 HP Duo and twelve-jack 12 HP Trio. Those versions omit global CLK and RST. Both have internal end-of-rise and end-of-fall links.
+The **Study** menu also offers the [standard controls](output/images/Mini-Rastouille.png), a Micro cap, [6 mm LEVEL](output/images/Mini-Rastouille-trim.png) and [LEVEL on EDIT](output/images/Mini-Rastouille-edit.png) for the earlier six-jack 8 HP Duo and twelve-jack 12 HP Trio. Those versions omit global CLK and RST. Both have internal end-of-rise and end-of-fall links.
 
 | Nominal geometry | Duo | Trio |
 | --- | ---: | ---: |
@@ -62,10 +64,10 @@ The preview runs the portable Rastouille voice code at 8 kHz. D9 applies a commo
 
 The [geometry check](check_panel.py) reads the HTML positions in millimetres from the upper left, with positive rotation clockwise. It reads the shared Alpha and PJ301M12 footprints and models the S7 button, KiCad 10 EC11E, LCD and rear sockets. It uses a 110 mm panel PCB centred vertically and inset 0.30 mm on each side. The Duos turn outer jack sleeves and SHAPE terminals outward. The nine-jack layout uses a preliminary RV09AF-40 keepout.
 
-Reserve 2.54 mm rear sockets for the S7-style control link (2×13), one signal and ground per jack, and the LCD cable (1×8). The Trio puts both board links between knob columns. Each Duo puts J102 between SHAPE knobs. Only the original six-jack Duo with LEVEL on EDIT moves J101 clear of the LCD. The checker allows the projected overlap of J101 and J103 with the separate LCD carrier where applicable. For D9 see the [checked 44-contact map](D9/CAD/Stack.csv). D9X uses a [48-contact map](D9X/CAD/Stack.csv). The other studies have no board designs.
+Reserve 2.54 mm rear sockets for the S7-style control link (2×13), one signal and ground per jack, and the LCD cable (1×8). The Trio puts both board links between knob columns. Each Duo puts J102 between SHAPE knobs. Only the original six-jack Duo with LEVEL on EDIT moves J101 clear of the LCD. The checker allows the projected overlap of J101 and J103 with the separate LCD carrier where applicable. D9X.1 uses a [48-contact map](D9X/CAD/Stack.csv) with 2×11 contacts on J102. The other studies have no board designs.
 
 1. Print at actual size, check the 50 mm line and place real caps and cables with neighbouring modules on both sides. Test the Duo encoder while holding a key, LEVEL with TRIG and CV patched, and plug removal on the Trio.
-2. Mock up the display, EC11 push travel, illuminated key height, pot indexing and socket stack. Then check Pico 2, power entry, converters, USB and cable access on the D9 Core placement. The existing S7 boards are too wide.
+2. Mock up the display, EC11 push travel, illuminated key height, pot indexing and socket stack. Then check Pico 2, power entry, converters, USB and cable access on the D9X.1 Core placement. The existing S7 boards are too wide.
 3. Before schematic freeze and routing, follow the [design checklist](../../DESIGN-CHECKLIST.md) and [board rules](../../PCB-DESIGN.md). Check the reduced scanner, channel routing and safe power-up on the bench. No physical fit, cost, electrical performance or manufacturing sign-off is implied by these dimensions.
 
 ## Reproduce

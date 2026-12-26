@@ -1,6 +1,6 @@
-# Rastouille S7.4 pulse capture
+# Why S7.5 uses hardware edge capture
 
-**Use TRIG1–4 for short pulses.** A separate fast path is justified on global CLK and RST. For interchangeable CV and trigger jacks, give CV1–6 the same dual connection. Keep cable detection independent. This is a simulation and design recommendation. The S7.4 hardware and firmware are unchanged.
+This study models the earlier S7.4 ADC scan. A short pulse could fall between conversions or never cross the threshold after filtering. [S7.5](../../routing-s7.5/README.md) adds hardware edge detection to CV1–6, CLK and RST alongside the ADC.
 
 ## Why this matters
 
@@ -10,7 +10,7 @@ The [original Ornament & Crime](https://ornament-and-cri.me/hardware-basics/) se
 
 ## Results
 
-The [diagnostic](../../routing-s7.4/bench/main.cpp) converts one of eight channels each 32 kHz tick. The interval for each jack is 250 µs. The [edge detector](../../routing-s7.4/bench/patch.h) uses 2 V rising and below 0.8 V to rearm. CLK and RST use that code today. CV1–6 results project the same algorithm onto their own filters. The digital TRIG1–4 receivers and the separate switched contacts used for plug sensing are outside this model.
+The [simulation](sweep.cpp) converts one of eight channels each 32 kHz tick, giving 250 µs between samples of each jack. The earlier CLK and RST detector triggered at 2 V and rearmed below 0.8 V. CV1–6 results apply the same algorithm to their own filters. The digital TRIG1–4 receivers and the separate switched contacts used for plug sensing are outside this model.
 
 Each entry gives the fraction of 500 evenly spaced arrival phases that captured the expected number of edges. Nominal components, 1 kΩ source, rectangular pulses from 0 V, settled plug, no missed firmware ticks. For a pulse pair both edges must register. Periodic pulses at a fixed phase can miss repeatedly. The percentages describe phase coverage, not measured error rates.
 
@@ -41,10 +41,10 @@ c++ -O2 -Wall -Wextra -std=c++17 sweep.cpp -o /tmp/rast-s74-capture
 ngspice -b passive.cir
 ```
 
-A zero gap in the CSV denotes an isolated pulse. The sweep uses the [S7.4 schematic generator](../../routing-s7.4/generate.py), [BOM values](../../routing-s7.4/BOM.csv) and [nominal ADC scaling](../../routing-s7.4/bench/protocol.h). CV1–4 have two 2.21 kΩ / 15 nF sections with a follower between them. X uses 2.2 nF then 22 nF and a 2.2 MΩ return after its first resistor. CLK/RST have a 220 kΩ tip return and two unbuffered 2.21 kΩ / 15 nF sections. The ADC load is 1 MΩ to 2.25 V.
+A zero gap in the CSV denotes an isolated pulse. The model preserves the earlier ADC scaling and filter values. CV1–4 have two 2.21 kΩ / 15 nF sections with a follower between them. X uses 2.2 nF then 22 nF and a 2.2 MΩ return after its first resistor. CLK/RST have a 220 kΩ tip return and two unbuffered 2.21 kΩ / 15 nF sections. The ADC load is 1 MΩ to 2.25 V.
 
 The [ADA4096](https://www.analog.com/media/en/technical-documentation/data-sheets/ada4096-2_4096-4.pdf) model is a unity follower limited to 0.4 V/µs. Two identical real poles approximate the [ADS8688A internal filter](https://www.ti.com/lit/ds/symlink/ads8688a.pdf#page=27) at −3 dB at 15 kHz. Integration uses 25 ns steps. Halving that step changed phase coverage by at most 0.4 percentage points across 8,700 rows. Bypassing the internal filter left the nominal 5 V, 100 µs results unchanged at 4 kS/s. Marginal gap cases depend more strongly on the filter model. Noise, finite source edges, component drift, cable effects, overload and firmware jitter need bench tests.
 
-## Prototype target
+## S7.5 follow-up
 
-Split the tip ahead of the slow filtering, add a protected high-impedance comparator with hysteresis and capture edges in hardware. Preserve the existing precision CV load and pitch calibration. For X, check whether a tap on the Core before the large second capacitor can keep the expander passive. Verify the input loading, protection, edge readout and available pins before committing a layout. A comparator alone still needs a fast reader or latch. The 1 kHz plug scan is too slow. Test repeated 100 µs highs and lows at varying phase against an edge counter and oscilloscope while the display and DAC are busy.
+The [S7.5 demo](../../routing-s7.5/review/Rastouille-capture.html) compares the ADC with comparator and edge memory timing. Use the [bench diagnostic](../../routing-s7.5/bench/README.md) to test repeated 100 µs highs and lows at varying phase against an edge counter and oscilloscope while the display and DAC are busy.

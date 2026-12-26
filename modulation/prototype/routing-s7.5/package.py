@@ -84,14 +84,17 @@ if not (base / "player").exists():
         "check_player.cjs",
         "build_preview.py",
     ):
-        members["player/" + name] = base.parent / name
-assert "player/Rastouille.html" in members and "player/pitch.h" in members
+        # Mirror the checkout so the same build and test commands work after extraction.
+        folder = "images" if name.endswith(".png") else "" if name.startswith("Rastouille") else "src"
+        path = Path(folder) / name
+        members["player/" + path.as_posix()] = base.parent / path
+assert "player/Rastouille.html" in members and "player/src/pitch.h" in members
 assert "player/Rastouille-X.html" in members
 # Archive paths resolve from the extracted root. The source copy points to the shared player.
 def data(name,source):
     content=source.read_bytes()
     if name=="README.md":
-        content=content.replace(b"](../Rastouille-X.html)", b"](player/Rastouille-X.html)").replace(b"](../voice.h)", b"](player/voice.h)")
+        content=content.replace(b"](../Rastouille-X.html)", b"](player/Rastouille-X.html)").replace(b"](../src/voice.h)", b"](player/src/voice.h)")
     return content
 with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED, compresslevel=8) as archive:
     for name, source in sorted(members.items()):

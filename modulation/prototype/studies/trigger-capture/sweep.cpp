@@ -1,5 +1,5 @@
 // Rastouille S7.4. Isolated pulse and two-pulse rearm study. See README.md.
-#include "../../routing-s7.4/bench/patch.h"
+#include <cstdint>
 #include <algorithm>
 #include <cassert>
 #include <cmath>
@@ -8,7 +8,6 @@
 #ifdef NDEBUG
 #error Run with assertions enabled
 #endif
-static_assert(s7::adcChannels == 8);
 constexpr int bins = 2;  // sample phase bins per us
 constexpr int period = 250 * bins;
 constexpr double tau = 1e6 * 0.643594253 / (2 * 3.141592654 * 15000); // us
@@ -45,33 +44,28 @@ std::vector<uint16_t> samples(unsigned ch, double src, double c1pct, double c2pc
     return out;
 }
 
-// Test the actual CLK/RST edge code and the same hysteresis applied to CV.
-// One already-stable jack. No other input can affect the count for this jack.
+// Historical ADC-only comparison. CLK/RST had two series resistors before
+// the converter, unlike the buffered S7.5 inputs. Keep its transfer function.
+constexpr int milliVolts(unsigned channel, uint16_t raw) {
+    const int r = (channel == 4 || channel == 5) ? 4420 : 2210;
+    const int64_t mv16 = int64_t(int(raw) - 32768) * 5 * (1000000 + r) - 16LL * 2250 * r;
+    const int64_t corrected = channel >= 6 ? mv16 * 2202210 / 2200000 : mv16;
+    return int((corrected + (corrected >= 0 ? 8000000 : -8000000)) / 16000000);
+}
+
+// Start with a settled, low input. Count a rise at 2 V, rearm below 0.8 V.
 int sweep(unsigned ch, const std::vector<uint16_t>& data, int stride, int wanted) {
-    const bool timing = ch==4 || ch==5;
-    s7::Patch initial;
-    for(int j=0;j<15;++j) initial.in.scanWord(uint16_t(0xffff & ~(ch==4?8:4)));
-    initial.tick(0,0,ch,data.front());
-    int hits=0;
-    for(int phase=0;phase<stride;++phase) {
-        s7::Patch p=initial;
-        s7::Tracker t;
-        t.observe(true,false,0);
-        int count=0;
-        unsigned now=0;
-        for(size_t k=phase;k<data.size();k+=stride) {
-            now+=8*stride/period;
-            int mv=s7::milliVolts(ch,data[k]);
-            bool edge=t.observe(true,mv>=(t.high ? 800 : 2000),now);
-            if(timing) {
-                p.tick(now,0,ch,data[k]);
-                assert(p.physical==(edge ? 1u<<ch : 0u));
-                p.clearFlashes();
-            }
-            count+=edge;
+    int hits = 0;
+    for (int phase = 0; phase < stride; ++phase) {
+        bool high = false;
+        int count = 0;
+        for (size_t k = phase; k < data.size(); k += stride) {
+            bool next = milliVolts(ch, data[k]) >= (high ? 800 : 2000);
+            count += next && !high;
+            high = next;
         }
-        assert(!t.high && count<=wanted);
-        hits+=count==wanted;
+        assert(!high && count <= wanted);
+        hits += count == wanted;
     }
     return hits;
 }
