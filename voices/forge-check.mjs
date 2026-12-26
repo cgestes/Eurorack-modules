@@ -60,13 +60,59 @@ for(let j=0;j<1200;j++){
 }
 const probe=from(5);probe.knobs[5]=0;probe.knobs[0]=70;
 const ref=capture(probe);
-for(let i=0;i<control.length;i++){
+for(let i=0;i<22;i++){
  const p=structuredClone(probe);
  p.knobs[i]=control[i][2];
  const y=capture(p);
  assert(y.some((v,j)=>!equal(v,ref[j])),'ineffective knob '+i);
 }
 console.log('22 controls · six bypasses · unchanged sub over 1,200 live blocks');
+// Provide each optional control with a signal. In particular Phase needs a second gate.
+const extra=from(7);extra.external=3;extra.knobs[24]=68;
+const before=capture(extra,44000);
+for(let i=22;i<control.length;i++){
+ const p=structuredClone(extra),[,lo,hi]=control[i];
+ p.knobs[i]=p.knobs[i]===hi?lo:hi;
+ const after=capture(p,44000);
+ assert(!equal(after[4],before[4]),'ineffective expansion control '+control[i][0]);
+ assert(equal(after[5],before[5]),'sub changed '+control[i][0]);
+}
+const repeatScore={...scenes[0],kick:[0],bpm:150,notes:[[0,2,0],[4,2,0]]};
+const repeatBank=backing(0,repeatScore);
+const stemsFor=(p,b,input)=>{
+ const stems=Array.from({length:6},()=>new Float32Array(b.n));
+ engine(p,b).step(new Float32Array(b.n),stems,input);
+ return stems;
+};
+const reset=from(0);reset.knobs[29]=1;
+const sameAttack=x=>equal(x.slice(96,6100),x.slice(19200+96,19200+6100));
+assert(sameAttack(stemsFor(reset,repeatBank)[0]));
+reset.knobs[29]=0;assert(!sameAttack(stemsFor(reset,repeatBank)[0]));
+const r=from(9);r.cv.fill(0);r.knobs[10]=r.knobs[22]=0;r.knobs[15]=100;
+const chokeBank=backing(0,{...repeatScore,chokes:[5]});
+for(const blend of [0,50,100]){
+ r.knobs[34]=blend;
+ const tail=stemsFor(r,chokeBank);
+ const silenced=stemsFor({...r,choke:3},chokeBank);
+ assert(peak(tail[2].subarray(24100))>1e-4);
+ assert.equal(peak(silenced[2].subarray(24100)),0);
+ assert(equal(tail[1],silenced[1])&&equal(tail[5],silenced[5]));
+}
+const dryInput=from(0);dryInput.knobs[10]=dryInput.knobs[11]=0;dryInput.drums=0;
+const fileData=Float32Array.from({length:2400},(_,i)=>.3*Math.sin(2*Math.PI*i/160));
+const inputBank=backing(0,repeatScore,fileData);
+const silence=stemsFor(dryInput,inputBank);
+assert.equal(peak(silence[4]),0);
+for(let external=1;external<=5;external++){
+ const withInput=stemsFor({...dryInput,external},inputBank,inputBank.short);
+ assert(peak(withInput[4])>1e-3);
+ assert(equal(withInput[5],silence[5]));
+}
+const sustained=from(0);sustained.knobs[10]=0;sustained.knobs[22]=80;sustained.hold=true;
+const burst=structuredClone(sustained);burst.knobs[24]=0;
+assert(rms(stemsFor(sustained,bank)[1].subarray(24000))>.01);
+assert(rms(stemsFor(burst,bank)[1].subarray(24000))<1e-10);
+console.log(control.length+' controls · both feedback tails · phase reset · noise contour · five external inputs');
 const scan=process.argv.includes('--meter');
 let max=0,worstTP=-Infinity,count=0;
 for(let i=0;i<recipes.length;i++){
@@ -89,7 +135,7 @@ for(let i=0;i<recipes.length;i++){
 }
 for(const edge of [1,2]){
  const p=from(4);p.knobs=control.map(c=>c[edge]);p.trim=16;
- for(let i=0;i<control.length;i++)if(![1,5,6].includes(i)){p.cv[i]=1;p.depth[i]=100}
+ for(let i=0;i<control.length;i++)if(![1,5,6,29,31,35].includes(i)){p.cv[i]=1;p.depth[i]=100}
  const e=engine(p,bank),x=new Float32Array(bank.n);e.step(x);
  assert(peak(x)<=.876);
 }
@@ -102,3 +148,14 @@ for(let i=1;i<=6;i++){
 if(scan)console.log('Comparison [LUFS,dBTP]',meter(reel));
 console.log((reel.length/SR).toFixed(2),'seconds');
 if(process.argv.includes('--write'))writeFileSync(file('forge-six-patches.wav'),wav(reel));
+
+// New sounds in context. Keep the original six-patch reel as a compatibility check.
+const takes=[0,2,3,5].map((scene,i)=>{
+ const p=from(7+i);p.scene=scene;p.monitor=1;
+ return printLoop(p,all[scene]);
+});
+const expanded=new Float32Array(takes.reduce((n,x)=>n+x.length,0));
+let at=0;
+for(const take of takes){expanded.set(take,at);at+=take.length}
+if(scan)console.log('Expanded reel [LUFS,dBTP]',meter(expanded));
+if(process.argv.includes('--write'))writeFileSync(file('forge-expanded.wav'),wav(expanded));

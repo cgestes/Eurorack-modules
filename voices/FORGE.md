@@ -1,24 +1,63 @@
-# Forge
+# Forge +
 
-[Play the 40 HP panel](prototypes/forge.html) · [Six patches on one line](forge-six-patches.wav) · [Input lanes](forge-inputs.png) · [Panel PNG](forge.png) · [Earlier Chimère prototype](prototypes/chimere.html)
+[Play the standalone module](prototypes/forge.html) · [Hear four new sounds](forge-expanded.wav) · [Expansion panel](forge-expanded.png) · [Full page](forge.png) · [Original six patches](forge-six-patches.wav) · [Chimère](prototypes/chimere.html)
 
-## What needs to be independent?
+Press **Play loop**. The first sound, **Fracture**, is already loaded with its CV. Switch on **Follow module selection** to audition complete patches, or leave it off to keep the current modulation as you change the module. **Panel first** puts the original controls immediately below the expansion.
 
-Start with **one monophonic instrument**. It needs one note, one gate, two related oscillators, one chain of processors and a separate bass output. The same oscillators produce all six examples. Loading a patch writes parameter values into the running instrument. The DSP has no patch selector.
+## Four starting points
+
+The [10.67-second reel](forge-expanded.wav) is a direct render of the Voice monitor with matching modulation, Punch as the backing selection and EXT IN disconnected. Voice leaves out the direct kick. Strike can still excite the delays and the sub can still duck. Each example uses its own two-bar pattern.
+
+| Start | Module | Pattern | Try this |
+|---:|---|---|---|
+| 0.00 s | Fracture · Alloy | DnB | Hold the note. Sweep Colour and take Length from Gate down to a short burst. Compare the two resonators at opposite ends of R1 ↔ R2. |
+| 2.76 s | Throat · C to B | Brostep | Lower C → B to zero, then try C Ratio at 1.50× and 2.01×. Sweep Self PM gently. |
+| 5.96 s | Rivet · Twin steel | Industrial | Hit Choke now between two strikes. Set Choke to Steps for precise gaps, then switch R1 Sign and listen to which pitches survive. |
+| 8.75 s | Shear · Reset | Speedcore | Compare Reset with Free. Set the gate jack to sixteenths and move Bend Time from 5 to 300 ms. |
+
+## One shared instrument
+
+The same DSP graph plays every sound. Forge + adds 16 controls to the original 22. Drag a knob vertically, use arrows for small steps, or tap an expansion value for exact entry. On an expansion knob, right-click or tap the value and choose **Patch CV**. A dot marks a connected CV. Every stored setting is available in Compare.
 
 ```text
-                      ┌── B sine × PM Index ──→ phase of A
-Pitch → A and B ──────┤
-                      └── A + B × B Level → gate × Osc Level ─┐
-            A wrap can restart B                              │
-            Unison repeats this pair                          ├→ tuned delay
-BAMBAM punch, full kick or noise burst × Strike ───────────────┘   ↖ damped feedback
-                                                                      │
-                     dry input + delayed return ← Wet ────────────────┘
-                                       ↓
-                      two moving EQ bands → Drive → HP → UPPER ─┐
-Pitch → clean sine → gate × Sub → duck under kick ─────→ SUB ───┴→ MIX
+ C sine → phase of B → phase of A ← Self PM from previous upper sample
+
+ A and B → sum ↔ product → gate × Osc Level ─┐
+ coloured noise → gate × decay × Noise ──────┤
+ BAMBAM tap or short noise burst × Strike ───┼→ EXCITATION
+ external jack × Ext Level ──────────────────┘
+
+ EXCITATION ┬→ R1, signed feedback ──┐
+            ├→ R2, signed feedback ──┴→ balance ──┐
+            └→ dry signal ────────────────────────┴→ Wet
+
+ Wet → two EQ bands → Drive → HP → UPPER ─────┐
+ pitch → clean sine → gate × Sub → duck → SUB ┴→ MIX
+
+ selected voice paths ─┐
+ BAMBAM direct ────────┴→ Rack mixer
 ```
+
+- **Noise** has independent level, band centre and decay. Length reaches sustained noise at Gate. The existing Strike noise is a separate short burst with a 9 ms decay constant. Noise and a BAMBAM strike can play together.
+- **C Ratio** tunes a sine relative to A from 0.25× to 8×. **C → B** sets the phase modulation depth up to 5 radians. Each unison copy has its own C. To hear C, expose B through B Level, PM Index or the A × B product. The product uses B before its level control. Mute B removes it.
+- **Self PM** uses the bounded, filtered upper signal from the previous audio sample, before Upper trim. Phase Reset restarts the upper oscillators at gate onsets with a short transition. The sine sub keeps running. Bend Time affects the upper pitch envelope.
+- **Ring Tune** sets R1. **R1 Sign** sets the feedback sign while Regen sets its magnitude. R2 is tuned up to ±1,200 cents from R1 with its own signed regeneration. Both use Damp. R1 ↔ R2 balances their returns before Wet mixes in the dry excitation.
+- **EQ Link** ties the gains to Bands. In Split, the original knob reads Low Gain and High Gain is independent. Turning High Gain selects Split. The EQ display shows the two filters before level compensation.
+
+## Audio and choke jacks
+
+The direct BAMBAM kick, the Strike tap and EXT IN have separate routes. To process an external signal alone, choose Init with matching modulation, select **Upper**, take Osc Level to zero, then connect EXT IN. The upper monitor leaves the sub and direct kick out of the mix. Raise Wet for the tuned returns. For a dry kick plus a processed copy, select Punch in the rack mixer and Kick · Punch at EXT IN. Leave Strike at zero to avoid adding a second kick send.
+
+| Jack | Behaviour |
+|---|---|
+| EXT IN | Select the BAMBAM punch, full kick, a test saw near 110 Hz, a local audio file or live input. The source enters before both resonators, EQ and drive. Ext Level belongs to the module. |
+| Load file | Audio is decoded locally to mono at 48 kHz. Short clips repeat. Playback starts from the beginning every two bars. The page keeps up to the first six seconds of audio in memory. |
+| Live input | Use headphones to prevent acoustic feedback. Choose Live input, then Connect to request the browser's audio input. Stop or Disconnect releases the stream. Record 2 bars captures the live monitor from the moment you press it. Device access depends on browser permissions. |
+| Choke | Choke now clears both delay memories with a 1 ms transition. Trigger from the kick, note gates or an editable lane of 32 steps. Fresh excitation can immediately start another tail. Dry excitation, sub and direct kick continue. |
+
+EXT IN and Choke are shared rack connections. Neither the file nor the live stream is saved in A–D. Choke steps belong to the pattern. Offline WAV renders include programmed chokes and the selected local audio source. Manual taps during playback are transient.
+
+## Original controls
 
 | Part | Why it earns space | How to test it |
 |---|---|---|
@@ -35,9 +74,9 @@ Use the three menus independently by default. Try **Module → Metal**, **Modula
 
 | Selection | What it changes |
 |---|---|
-| Module | All 22 panel settings, upper trim and the six mutes or bypasses |
+| Module | All 38 panel settings, upper trim and the six mutes or bypasses |
 | Modulation | CV sources and signed depths, LFO cycle and the strike input source |
-| Sequencer | Notes, gates, slides, tempo, root, upper pitch register, kick hits and kick voice for this two-bar pattern |
+| Sequencer | Notes, gates, slides, tempo, root, upper pitch register, kick hits, choke steps and kick voice for this two-bar pattern |
 
 **Follow module selection** immediately recalls the matching modulation and does the same on subsequent module loads. Selecting a different modulation turns Follow off. Hold, root-only pitch, gate overrides, backing mix and monitor stay shared. **Store** and a letter save the module and modulation in local browser storage when available. Tap the letter for both or select that slot in either menu to recall just one part.
 
@@ -96,7 +135,7 @@ Keep phase, ratio, the unison copies and the pitch-tracked delay digital. Protot
 
 The first hardware decision is whether the inharmonic PM and unison survive the filter and drive musically. Compare the dry pair, delay return and driven output at matched levels. Then test the highest pitch with maximum PM and sync for aliasing, rapid delay tuning for transients, and feedback headroom with a real kick at the strike input. No MCU load, converter path, circuit or physical fit is qualified here.
 
-This layout uses 40 HP to compare directly with Chimère. The 24.6 mm horizontal pitch and roughly 14 mm knob skirts give about 10.6 mm between adjacent skirts. Try an actual-size panel with cables before choosing the width. The diagram, scopes, snapshots and simulated CV sources are audition tools. A physical control and recall scheme remains open.
+The original panel uses 40 HP to compare directly with Chimère. The expansion is a browser control layout. It has no assigned physical width. The 24.6 mm horizontal pitch and roughly 14 mm knob skirts give about 10.6 mm between adjacent skirts. Try an actual-size panel with cables before choosing the width. The diagram, scopes, snapshots and simulated CV sources are audition tools. A physical control and recall scheme remains open.
 
 ## Verification
 
@@ -107,6 +146,7 @@ node voices/forge-check.mjs --meter --write
 node voices/forge-browser.cjs --write
 node voices/forge-repro.cjs --write
 node voices/forge-inputs.cjs --write
+node voices/forge-expanded.cjs --write
 ```
 
-Omit `--write` to preserve the comparison WAV and screenshots. Chrome verified every ordered pair of the seven factory sounds by copying individual differences and comparing the resulting WAV bytes with a direct load on DnB in Voice. A separate test rebuilds Growl from Reese with panel and modulation controls alone. Input tests exercise independent recalls, edited notes, slides, kick timing, live pitch, gate and custom WAV output. The checks cover the seven starting patches on seven patterns, control effects, the six bypasses, feedback decay, sub independence, sound recall, touch and WAV export. The 49 initial rack mixes reached a worst true peak of −0.9 dBTP. Upper trims gave −22.3 to −21.3 LUFS on the initial DnB pass. Detuning, feedback and edits can change levels over time. Chrome tested the audio graph with speaker output disabled.
+Omit `--write` to preserve the comparison WAV and screenshots. Chrome verified every ordered pair of the 11 factory sounds by copying individual differences and comparing the resulting WAV bytes with a direct load on DnB in Voice. A separate test rebuilds Growl from Reese with panel and modulation controls alone. Input tests exercise independent recalls, edited notes, slides, kick timing, live pitch, gate and custom WAV output. The checks cover 11 patches on seven patterns, control effects, the six bypasses, feedback decay, sub independence, sound recall, touch and WAV export. The 77 initial rack mixes reached a worst true peak of −0.9 dBTP. Upper trims gave −22.3 to −21.3 LUFS on the initial DnB pass. Detuning, feedback and edits can change levels over time. The expansion checks include a synthetic MediaStream through the worklet, two-bar capture, legacy slot migration, local WAV playback, noise envelopes, repeated attacks and both feedback tails. Chrome tested the audio graph with speaker output disabled. Physical audio hardware, converter levels and aliasing at extreme phase modulation are unverified.
