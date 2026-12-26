@@ -45,7 +45,7 @@ Swing (50–75%) applies to the 1/16 outputs.
 
 ## Sync with Rastouille
 
-Proposed: **LINK**, a normal 24-pulse clock that also carries tempo changes and patterns on the same cable. Messages carry a module address and a checksum. See the [simulation and message format](link/README.md). It needs an output that can produce 0, 5 and 8 V, and a second detector on Rastouille.
+Proposed: **LINK**, a normal 24-pulse clock that also carries tempo changes and patterns on the same cable. Messages carry a module address and a checksum. See the [simulation and message format](../clocks/link/README.md). It needs an output that can produce 0, 5 and 8 V, and a second detector on Rastouille.
 
 ## Proposed hardware
 
