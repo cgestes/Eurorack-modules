@@ -10,7 +10,7 @@ CABLE = 150e-12          # F per metre. Assumed typical patch cable.
 START = 100e-6           # clock edge
 EDGE = 1e-6              # driver rise and fall time, softened on purpose
 RATES = [62500, 125000, 250000, 500000]
-CASES = {                # stages between Cadenceur and Rastouille
+CASES = {                # stages between the clock module and Rastouille
  'direct':   ('Direct cable, 1 m', [('cable', 1)]),
  'long':     ('Direct cable, 3 m', [('cable', 3)]),
  'passive':  ('Passive mult, 4 cables and loads', [('split', 4)]),
