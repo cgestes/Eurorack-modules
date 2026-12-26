@@ -95,7 +95,7 @@ def jobs():
     # The player draws both panels in one 101.3 mm wide picture, at 18 px per mm.
     yield "rastouille", lambda: flat(RASTOUILLE, (0, 0, 1456, 2312))
     yield "rastouille-x", lambda: flat(RASTOUILLE, (1464, 0, 1824, 2312))
-    yield "mini-duo", lambda: flat(TREES / "mini-rastouille/modulation/mini/Mini-Rastouille.png", (25, 71, 227, 717))
+    # Mini Duo and Mini X come from the D9X study via render_mini.cjs.
 
 
 def main(prefixes):

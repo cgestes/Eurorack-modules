@@ -82,7 +82,6 @@ class Tree:
 HERE = Tree(REPO, "Eurorack-modules", "main")
 CLOCK = Tree(TREES / "clock-codex", "Eurorack-modules")
 MODULATOR = Tree(TREES / "pico2-modulator", "Eurorack-modules")
-MINI = Tree(TREES / "mini-rastouille", "Eurorack-modules")
 PERCUSSION = Tree(TREES / "uptimate-percussion-module", "Eurorack-modules")
 toil = {name: Tree(TOIL / repo, repo) for name, repo in TOIL_REPOS.items()}
 
@@ -96,7 +95,8 @@ DOCS = {
     "tapage": (CLOCK, "clocks/Tapage/README.md"),
     "nocturne": (CLOCK, "clocks/Nocturne/README.md"),
     "rastouille": (MODULATOR, "modulation/prototype/README.md"),
-    "mini-duo": (MINI, "modulation/mini/README.md"),
+    "mini-duo": (HERE, "modulation/mini/README.md"),
+    "mini-x": (HERE, "modulation/mini/D9X/README.md"),
     "cisaille": (PERCUSSION, "percussion/README.md"),
     **{name: (HERE, f"NLC/{name}/README.md") for name in NLC},
     **{f"{name}-review": (HERE, f"NLC/{name}/circuit-review.md") for name in NLC},
@@ -111,7 +111,8 @@ SHELF = {
     "nocturne": [("nocturne", "Nocturne"), ("tapage", "Tapage")],
     "rastouille": [("rastouille", "Rastouille")],
     "rastouille-x": [("rastouille", "Rastouille")],
-    "mini-duo": [("mini-duo", "Mini Rastouille")],
+    "mini-duo": [("mini-duo", "Mini Rastouille"), ("mini-x", "D9X.1")],
+    "mini-x": [("mini-x", "D9X.1"), ("mini-duo", "Mini Rastouille")],
     "cisaille": [("cisaille", "Industrial percussion")],
     **{name: [(name, "Build"), (f"{name}-review", "Circuit review")] for name in NLC},
     **{name: [(name, "README")] for name in toil},
@@ -139,8 +140,11 @@ PICTURES = {
                    (MODULATOR, "modulation/prototype/Rastouille-shapes.png", "The twelve shapes"),
                    (MODULATOR, "modulation/prototype/Rastouille-pitch.png", "Harmony patch and pitch editor")],
     "rastouille-x": [(MODULATOR, "modulation/prototype/Rastouille-X.png", "Rastouille with Rastouille X")],
-    "mini-duo": [(MINI, "modulation/mini/Mini-Rastouille.png", "The two-channel concept"),
-                 (MINI, "modulation/mini/Mini-Rastouille-edit.png", "Editing a channel")],
+    "mini-x": [(HERE, "modulation/mini/D9X/Mini-Rastouille-X.png", "Mini X on the left of the Duo"),
+               (HERE, "modulation/mini/D9X/Mini-Rastouille-X-patched.png", "All twelve jacks patched")],
+    "mini-duo": [(HERE, "modulation/mini/D9X/Mini-Rastouille-X.png", "The 8 HP Duo with Mini X"),
+                 (HERE, "modulation/mini/Mini-Rastouille.png", "Comparing the Duo and Trio"),
+                 (HERE, "modulation/mini/Mini-Rastouille-edit.png", "Editing a channel")],
     "cisaille": [(PERCUSSION, "percussion/preview.png", "The first panel to try")],
     **{name: [(HERE, f"NLC/{name}/preview/panel-bare.png", "The panel without its hardware"),
               (HERE, f"NLC/{name}/preview/layout-review.png", "Board layout")] for name in NLC},
@@ -271,6 +275,20 @@ def write_doc(doc):
 
 def controls(module):
     """{width in mm, list of [kind, label, x mm, y mm, note]} for the modules whose control map is in reach."""
+    if module in ("mini-duo", "mini-x"):
+        x = module == "mini-x"
+        rows = []
+        with (REPO / "modulation/mini/D9X/CAD" / ("XAxes.csv" if x else "Axes.csv")).open() as f:
+            for r in csv.DictReader(f):
+                part, label = r["Part"], r["Function"]
+                if part == "Rail":
+                    continue
+                kind = {"RV": "pot", "SW": "button", "LCD": "display", "J": "jack"}[part.rstrip("0123456789")]
+                note = ""
+                if kind == "jack":
+                    note = "output" if label.startswith(("OUT", "EOR", "GATE")) else "input"
+                rows.append(["encoder" if label == "EDIT" else kind, label, float(r["X mm"]), float(r["Y mm"]), note])
+        return {"width": 20.02 if x else 40.34, "list": rows}
     if module in DOSEUR:
         with CSV.open() as f:
             rows = [[KIND[r["symbol_refs"].split()[0].rstrip("0123456789")], r["panel_id"], float(r["x_mm"]), float(r["y_mm"]), r["function"]]

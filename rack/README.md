@@ -82,7 +82,7 @@ A figure in a text has to be one the bench shows. `check-modules.cjs` sets every
 
 `rack/tools/docs.py` collects them into [docs/](docs/): the READMEs as Markdown inside scripts, so the page loads them from disk, the pictures as WebP of 1400 px at most, and the control map of each front. Run it again when a README, a render or a panel map changes. A document or a picture that has not changed is left as it is. The lists at the top of the script say which document goes to which module.
 
-A document is a copy, and says under its title where it comes from and when it was copied. Its pictures are copied with it. A link to another document of the page opens it there, and any other link goes to the file on GitHub. The folders of Tapage, Rastouille, Mini Rastouille and Cisaille are not committed on their branches yet: their documents are copied from the checkouts, and their links to other files are plain text until GitHub has them.
+A document is a copy, and says under its title where it comes from and when it was copied. Its pictures are copied with it. A link to another document of the page opens it there, and any other link goes to the file on GitHub. The folders of Tapage, Rastouille and Cisaille are not committed on their branches yet: their documents are copied from the checkouts, and their links to other files are plain text until GitHub has them.
 
 The page uses [rack.js](rack.js) as it is. `RACK.bench(page)` mounts a rack without the header, the library and the inspector, always in Play, and hands the page `open(rack)`, `change(fn)`, `power(on)` and `zoom(px)`. `power` resolves to whether the sound runs. `RACK.module(definition)` adds a module that is not in the catalogue, as the bench instruments are. A module with `drawn: true` has no picture: its engine draws the whole front.
 
@@ -158,6 +158,17 @@ The front is the player page of the modulator branch, which runs the firmware en
 - A rack may ask for changes on top of its patch, under `edit`: `{ 1: { mode: 4, rate: 0 } }`, by channel from 0, with `mode`, `rate`, `shape`, `level` and `mod`. The engine makes them once its page is loaded, then keeps the panel they gave. The experiments of the modules page use it.
 - The panel is saved with the rack: the loaded patch, then every knob and setting a hand has changed since. A value kept for a mode, a shape or a custom scale that is not in use is not saved. It starts again from its default.
 
+### Mini Rastouille Duo and Mini X · 8 + 4 HP
+
+Open [Two envelopes](index.html#mini-duo) or choose **Try Mini Rastouille · Two envelopes** in the rack menu. Press **Power**. Tapage starts the first envelope. Its peak fires the low bongo and starts the second envelope. The end of the second envelope fires the high bongo. Turn **MOD 1** to vary the peak timing with Hypster and **MOD 2** to vary the second envelope's duration. Hypster and Bongo Fury use the rack's test sounds.
+
+- The Duo works on its own. Each local TRIG overrides CLK. With CLK empty, TRIG 1 also reaches an empty TRIG 2. Each EOR outputs a 10 ms pulse at the peak of an AD or Ping envelope.
+- Press a channel key to select it, again to cycle through LFO, AD, random, Ping and CV. Press EDIT to choose a field, then drag vertically or scroll to turn. On two envelope channels, START on channel 2 can follow channel 1's rise or fall.
+- Place Mini X directly left of the Duo. MOD 1 and MOD 2 add independent amounts of CV X to the corresponding CV inputs. Choose CV TO on each channel to set the destination. In CV processor mode the voltage is added to the selected source. GATE defaults to end of fall. EDIT can also select end of rise, shared CLK or a sustained gate above 2.5 V in magnitude.
+- The [Duo bench](modules.html#mini-duo/bench) shows both envelopes and their timing. The [Mini X bench](modules.html#mini-x/bench) measures the two depths and the assignable gate outputs.
+
+Each Duo runs its own instance of the [D9X voice and expander model](../modulation/mini/D9X/) at 8 kHz in an AudioWorklet. The browser simulates ideal jack voltages. The electronics are unrouted. To rebuild the embedded WebAssembly, SVG fronts, jack positions and library pictures, run `node rack/tools/render_mini.cjs` with Chrome, playwright-core, LLVM clang++ (set `CXX` if needed) and wasm-ld available. Run `rack/tools/docs.py mini-` after a change to the Mini documents or panel axes.
+
 ### Rastouille J · 12 HP
 
 [Play the drum mix](https://cgestes.github.io/Eurorack-modules/#rastouille-j) or choose **Try Rastouille J · Drum mix** from the rack menu. Each opens a new example and preserves existing racks. Press **Power**. Upper left brings up the kick. Upper right, lower left and lower right bring up the high, middle and low bongos respectively. The four outputs of Rastouille control four Doseur VCAs. Clonk and Bongo Fury provide the test sounds.
@@ -194,11 +205,12 @@ Clonk, Bongo Fury, Wavefreaker and Hypster are pictures with test sounds behind 
 
 ## Check
 
-Six scripts open a page in headless Chrome, play it with the mouse and measure the jacks:
+The browser checks use headless Chrome to play the rack with the mouse and measure its jacks.
 
 - `check.cjs` builds and patches a rack, and measures the Doseur against the circuit tables.
 - `check-tapage.cjs` times the pulses of the clock to the sample. It takes a minute and a half.
 - `check-rastouille.cjs` measures the modulator against its firmware.
+- `check-mini.cjs` checks both Mini panels, saved controls, the example, trigger priority, CV mixing and gate timing.
 - `check-joystick.cjs` measures J at the four outputs, exercises the demo, swaps X and J, and checks both layouts. Set `RACK_URL` to check a published copy.
 - `check-cogneuse.cjs` drives the study page and the module in the rack.
 - `check-modules.cjs` opens the list and every module of the modules page, reads every document, loads every picture, then sets every experiment up and measures it with the Scope of the bench. It takes a little over three minutes and needs no network: a picture that a README keeps on another site is not fetched.
