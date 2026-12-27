@@ -354,10 +354,11 @@ function renderBenchBar() {
 
 // ---------------------------------------------------------------- the stage of a module without an engine
 
+const ideaFace = m => el('div', { class: 'ideaface' }, el('b', { text: m.name }), el('i', { text: `Idea · ${m.hp} HP` }), el('span', { text: m.note || '' }));
 function face(m, reverse) {
   const mm = m.mm || m.hp * HP, map = !reverse && controlsOf(m);
   const box = el('div', { class: 'pic', 'data-m': m.id, style: `--mm:${mm}` });
-  if (m.stage === 'idea') box.append(el('div', { class: 'ideaface' }, el('b', { text: m.name }), el('i', { text: `Idea · ${m.hp} HP` }), el('span', { text: m.note || '' })));
+  if (m.stage === 'idea') box.append(ideaFace(m));
   else box.append(el('img', { src: `panels/${m.id}${reverse ? '-rev' : ''}.webp`, alt: reverse ? m.reverse : m.name }));
   // Every hole that is known says what it is.
   for (const [kind, label, x, y, note] of map ? map.list : []) {
@@ -559,17 +560,24 @@ function renderSide() {
 
 // ---------------------------------------------------------------- the list
 
+/** A front at the scale of the wall, with what is known of it laid over it. */
 function card(m) {
-  const mm = m.mm || m.hp * HP, marks = tabsOf(m).filter(t => t.mark).map(t => t.mark);
-  return el('a', { class: `mc st-${m.stage}`, href: `#${m.id}`, 'data-id': m.id },
-    el('span', { class: 'shot' }, m.stage === 'idea'
-      ? el('span', { class: 'pic idea wide', style: `width:${mm * 1.1}px;height:141px` }, el('b', { text: m.name }))
-      : el('img', { src: `panels/${m.id}.webp`, alt: '', loading: 'lazy', style: `width:${(mm * 1.1).toFixed(1)}px` })),
+  const mm = RACK.panelWidth(m), marks = tabsOf(m).filter(t => t.mark).map(t => t.mark);
+  const facts = `${STAGE[m.stage]} · ${m.mm ? `${m.mm} mm` : `${m.hp} HP`}`;
+  return el('a', { class: `mc st-${m.stage}${mm < 25 ? ' nar' : ''}`, href: `#${m.id}`, 'data-id': m.id, style: `--mm:${mm}`, 'aria-label': `${m.name}, ${facts}. ${m.desc || ''}` },
+    m.stage === 'idea' ? ideaFace(m) : el('img', { src: `panels/${m.id}.webp`, alt: '', loading: 'lazy' }),
     el('span', { class: 'mt' },
       el('b', { text: m.name }),
-      el('span', { class: 'tm' }, el('i', { class: 'dot' }), `${STAGE[m.stage]} · ${m.mm ? `${m.mm} mm` : `${m.hp} HP`}`),
+      el('span', { class: 'tm' }, el('i', { class: 'dot' }), facts),
       el('span', { class: 'md1', text: m.desc }),
       marks.length ? el('span', { class: 'has' }, marks.map(text => el('i', { text }))) : ''));
+}
+/** The overlay of a narrow front is wider than the front: near the right edge it moves left to stay on the page. */
+function keepInside(e) {
+  const front = e.target.closest('.mc');
+  if (!front) return;
+  const over = front.offsetLeft + front.querySelector('.mt').offsetWidth - front.parentNode.offsetLeft - front.parentNode.clientWidth;
+  front.style.setProperty('--shift', `${-Math.max(0, over)}px`);
 }
 function renderList() {
   const box = $('#list'), q = query.trim().toLowerCase();
@@ -591,12 +599,8 @@ function renderList() {
     for (const t of tabs.children) t.classList.toggle('on', t === b);
     renderList();
   });
-  box.replaceChildren(
-    el('div', { class: 'lhead' }, el('h1', { text: 'Modules' }),
-      el('p', { class: 'lead', text: `${C.modules.length} fronts. Open one for its documents, its pictures and its control map. The ones an engine drives have a bench: `
-        + 'the module live between a source of test signals and a scope, with experiments to run.' }),
-      el('div', { class: 'lh' }, search, tabs)),
-    body);
+  for (const type of ['pointerover', 'focusin']) box.addEventListener(type, keepInside);
+  box.replaceChildren(el('div', { class: 'lhead' }, el('div', { class: 'lh' }, search, tabs)), body);
 }
 
 // ---------------------------------------------------------------- pages

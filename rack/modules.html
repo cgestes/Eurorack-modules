@@ -25,18 +25,34 @@ a.brand{text-decoration:none;color:inherit}
 .lhead .lh input{flex:none;width:240px}
 .lhead .tabs{margin:0}
 .groups h2{font:700 18px/1 var(--din);letter-spacing:.08em;text-transform:uppercase;margin:28px 0 12px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.mc{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden;text-decoration:none;color:inherit}
-.mc:hover{border-color:var(--mute)}
-.mc:hover .shot img{filter:brightness(1.15)}
-.shot{display:flex;align-items:center;justify-content:center;height:167px;background:#070808}
-.shot img{height:141px;display:block}
-.shot .pic{margin:0;height:141px}
-.mt{display:flex;flex-direction:column;gap:5px;padding:10px 12px 12px}
+/* The fronts themselves, side by side as in a rack: one row fills the window, all at one scale. --u is the pixels per mm.
+   A front wider than the window shrinks to it. Past 1028 px a picture has no more to show. */
+#list{padding:0 14px 48px;scroll-padding:56px 0 12px;--h:clamp(440px,100vh - 148px,1028px)}
+#list .lhead{position:sticky;top:0;z-index:5;margin:0 -14px;padding:8px 14px;background:#101112;border-bottom:1px solid var(--line)}
+#list .groups{container-type:inline-size}
+#list .groups h2{font-size:15px;margin:14px 0 10px}
+.cards{display:flex;flex-wrap:wrap;gap:10px 4px}
+.mc{--u:min(var(--h)/128.5,100cqw/var(--mm));position:relative;flex:none;width:calc(var(--u)*var(--mm));height:calc(var(--u)*128.5);
+  background:#101112;box-shadow:0 0 0 1px rgba(128,128,128,.3);text-decoration:none;color:inherit}
+.mc>img{display:block;width:100%;height:100%}
+.mc::before{content:"";position:absolute;z-index:1;left:0;right:0;top:-3px;height:3px;background:var(--stc)}
+.mc:hover,.mc:focus-visible{z-index:2;outline:2px solid #ffd76a;outline-offset:0}
+/* What is known of a front lies over its title while it is pointed at. It lets the pointer through to the next front. */
+.mt{display:none;position:absolute;z-index:3;top:0;left:var(--shift,0);width:max(100%,250px);max-width:340px;flex-direction:column;gap:4px;
+  padding:9px 11px 10px;background:#0c0d0e;box-shadow:0 6px 20px rgba(0,0,0,.6);pointer-events:none}
+.mc:hover .mt,.mc:focus-visible .mt{display:flex}
 .mt b{font:700 17px/1.1 var(--din);letter-spacing:.05em;text-transform:uppercase}
 .md1{font-size:12px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.has{display:flex;gap:4px;margin-top:2px}
+.has{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
 .has i{font:normal 10.5px var(--mono);border:1px solid var(--line);border-radius:999px;padding:1px 7px;color:var(--mute)}
+/* Without a pointer to hover with, every front keeps a small label. */
+@media (hover:none){
+  .mc .mt,.mc:hover .mt{display:flex;top:auto;bottom:0;left:0;width:auto;max-width:100%;padding:4px 7px;box-shadow:none;background:rgba(12,13,14,.8)}
+  .mt b{font-size:13px}
+  .mt .md1,.mt .has{display:none}
+  .mc.nar .mt{writing-mode:vertical-rl;padding:7px 4px}
+  .mc.nar .tm{display:none}
+}
 
 /* The same launch card in the library and on a module's bench. */
 .players{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,274px),1fr));gap:16px}
@@ -60,10 +76,10 @@ a.brand{text-decoration:none;color:inherit}
 .t-prototypes .player:not(.featured) .launch{grid-template-columns:26% 1fr auto}
 .t-prototypes .player:not(.featured) img{grid-column:1;align-self:center}
 .t-prototypes .player:not(.featured) .related{margin-left:26%}
-.has{flex-wrap:wrap}
 
-/* the stage of one module: always dark, like a rack */
-.work{display:flex;flex-direction:column;min-width:0;min-height:0;background:#070808;color-scheme:dark;
+/* the wall of fronts and the stage of one module: always dark, like a rack */
+.work{display:flex;flex-direction:column;min-width:0;min-height:0}
+.work,#list{background:#070808;color-scheme:dark;
   --bg:#0e0e0f;--fg:#ecebe6;--card:#171719;--line:#2c2c30;--mute:#9a9993;--soft:#232326;--pri:#ecebe6;--pri-fg:#111;color:var(--fg)}
 .benchbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;background:#101112;border-bottom:1px solid var(--line)}
 .benchbar:empty{display:none}
@@ -151,7 +167,7 @@ th{color:var(--mute);font-weight:600;white-space:nowrap}
 .values summary{cursor:pointer;color:var(--mute)}
 @media (max-width:900px){
   .work{height:78vh}
-  .list{padding:16px}
+  #library{padding:16px}
 }
 </style>
 </head>
@@ -190,7 +206,7 @@ th{color:var(--mute);font-weight:600;white-space:nowrap}
 <script src="functional/mini-duo.js"></script>
 <script src="functional/cogneuse.js"></script>
 <script src="functional/bench.js"></script>
-<script src="focus.js?c3"></script>
+<script src="focus.js?c4"></script>
 <script src="focus/doseur.js"></script>
 <script src="focus/tapage.js"></script>
 <script src="focus/rastouille.js"></script>
