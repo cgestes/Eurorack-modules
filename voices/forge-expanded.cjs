@@ -15,7 +15,7 @@ const assert=require('node:assert/strict');
   page.on('pageerror',e=>errors.push(String(e)));
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
   page.on('request',req=>{if(/^https?:/.test(req.url()))errors.push(req.url())});
-  await page.goto(pathToFileURL(join(__dirname,'forge.html')).href);
+  await page.goto(pathToFileURL(join(__dirname,'forge.html')).href+'#editor');
   const click=id=>page.click('#'+id);
   const index=(id,i)=>page.selectOption('#'+id,{index:i});
   const ready=()=>page.waitForFunction(()=>traceData&&!$('timeline').hasAttribute('aria-busy'));
@@ -34,16 +34,22 @@ const assert=require('node:assert/strict');
   };
   await ready();
   assert.equal(await page.locator('#mixStrip .fader').count(),9);
-  assert.equal(await page.locator('#controls .cell').count(),32);
+  assert.equal(await page.locator('#controls .cell').count(),35);
   await click('play');await checkPlay();await page.waitForFunction(()=>info.total>15000);
   assert(await page.evaluate(()=>info.meters.length===9&&info.meters.some(v=>v>0)));
   if(process.argv.includes('--write'))await page.screenshot({path:join(__dirname,'forge-expanded.png')});
+  await click('read41');await page.locator('.waveKeys button').getByText('Square').click();
+  assert(await page.evaluate(()=>P.knobs[0]===25&&P.knobs[41]===75));
+  await click('knob43');await click('read0');
+  await page.locator('.waveKeys button').getByText('Use Full range').click();
+  await page.locator('.waveKeys button').getByText('Triangle').click();
+  assert(await page.evaluate(()=>P.knobs[0]===25&&P.knobs[41]===75&&P.knobs[43]===1));
   await page.fill('#kickLevel','41');
   await setExact(38,63);
   assert(await page.evaluate(()=>P.knobs[38]===63&&P.kickLevel===41));
-  for(let i=22;i<41;i++){
+  for(let i=22;i<44;i++){
    const k=await page.evaluate(i=>P.knobs[i],i);
-   if([29,31,35,39].includes(i))await click('knob'+i);
+   if([29,31,35,39,43].includes(i))await click('knob'+i);
    else await page.locator('#knob'+i).press(k>0?'ArrowDown':'ArrowUp');
    assert(await page.evaluate(([i,k])=>P.knobs[i]!==k,[i,k]),'knob '+i);
   }
@@ -115,13 +121,21 @@ const assert=require('node:assert/strict');
    }
    const twin=legacy(9,38);
    twin.sound.cv[34]=2;twin.sound.depth[34]=17;
+   const previous=legacy(11,41);
+   previous.sound.cv[0]=3;previous.sound.depth[0]=-23;
    localStorage.removeItem(memoryKey);
-   localStorage.setItem('modularcore.forge.sounds.1',JSON.stringify([legacy(2,22),twin,null,null]));
+   localStorage.setItem('modularcore.forge.sounds.1',JSON.stringify([legacy(2,22),twin,previous,null]));
   });
   await page.reload();await ready();await page.locator('#slots button').first().click();
-  assert(await page.evaluate(()=>P.knobs.length===41&&P.knobs[22]===0&&P.knobs[30]===57&&P.depth[17]===-29));
+  assert(await page.evaluate(()=>P.knobs.length===44&&P.knobs[22]===0&&P.knobs[30]===57&&P.depth[17]===-29));
   await page.locator('#slots button').nth(1).click();
   assert(await page.evaluate(()=>P.knobs[38]===100&&P.knobs[39]===1&&P.knobs[40]===100-P.knobs[34]&&P.cv[40]===2&&P.depth[40]===-17));
+  await page.evaluate(()=>{
+   localStorage.setItem('modularcore.forge.sounds.2',localStorage.getItem('modularcore.forge.sounds.1'));
+   localStorage.removeItem('modularcore.forge.sounds.1');
+  });
+  await page.reload();await ready();await page.locator('#slots button').nth(2).click();
+  assert(await page.evaluate(()=>P.knobs[41]===68&&P.knobs[42]===0&&P.knobs[43]===0&&P.cv[41]===3&&P.depth[41]===-23));
   await page.check('#follow');await index('recipe',9);await index('external',2);await index('choke',3);await ready();
   for(const width of [320,375,390,425,600,768,856,950,1080,1130,1280,1650]){
    await page.setViewportSize({width,height:855});
@@ -133,6 +147,6 @@ const assert=require('node:assert/strict');
   await page.tap('#knob29');await page.tap('#mobile');await checkPlay();
   await page.tap('#chokeNow');await page.waitForFunction(()=>info.chokeCount>0);await page.tap('#mobile');
   assert.deepEqual(errors,[]);
-  console.log('22- and 38-control slot migration, 12 widths and mobile choke passed');
+  console.log('22-, 38- and 41-control slot migration, 12 widths and mobile choke passed');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

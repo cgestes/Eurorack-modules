@@ -1,0 +1,186 @@
+// Run the standalone 54 HP view in Chrome. All lengths are front-view drawing dimensions.
+const {chromium}=require('playwright');
+const {join}=require('node:path');
+const {pathToFileURL}=require('node:url');
+const {readFileSync}=require('node:fs');
+const assert=require('node:assert/strict');
+
+async function fit(page){
+ const {parts,screws,screen}=await page.evaluate(()=>{
+  const svg=$('metal'),bounds=svg.getBoundingClientRect(),glass=$('glass').getBoundingClientRect();
+  const mm=svg.viewBox.baseVal.width/bounds.width;
+  const centre=e=>{const {e:x,f:y}=e.transform.baseVal.getItem(0).matrix;return {x,y}};
+  return {
+   parts:Array.from(svg.querySelectorAll('[data-part]'),el=>({...centre(el),type:el.dataset.part,
+     w:+el.dataset.w,h:+el.dataset.h,id:el.id})),
+   screws:Array.from(svg.querySelectorAll('use[href="#rackScrew"]'),el=>centre(el.parentElement)),
+   screen:{x:(glass.left-bounds.left)*mm,y:(glass.top-bounds.top)*mm,w:glass.width*mm,h:glass.height*mm}
+  };
+ });
+ const close=(x,y)=>assert(Math.abs(x-y)<.02,`${x} != ${y}`);
+ close(screen.w,95);close(screen.h,54);
+ assert.equal(screws.length,4);
+ for(const [x,y] of [[7.5,3],[7.5,125.5],[266.58,3],[266.58,125.5]])assert(screws.some(q=>Math.hypot(q.x-x,q.y-y)<.01));
+ for(const [kind,count] of Object.entries({pot:14,encoder:5,jack:21,key:9,fader:9}))assert.equal(parts.filter(p=>p.type===kind).length,count);
+ for(const [j,p] of parts.filter(p=>p.type==='encoder').entries())close(p.x,screen.x+screen.w*(j+.5)/5);
+ // Round caps and plugs, rectangular display and full swept envelope of each fader.
+ const rect=p=>['fader','screen'].includes(p.type);
+ const gap=(a,b)=>{
+  const d=axis=>Math.max(0,Math.abs(a[axis]-b[axis])-[a,b].reduce((sum,p)=>sum+(rect(p)?p[axis==='x'?'w':'h']/2:0),0));
+  return Math.hypot(d('x'),d('y'))-[a,b].reduce((sum,p)=>sum+(rect(p)?0:p.w/2),0);
+ };
+ const gaps={knob:Infinity,plug:Infinity,jacks:Infinity,slider:Infinity};
+ parts.push({...screen,type:'screen',x:screen.x+screen.w/2,y:screen.y+screen.h/2});
+ for(const [j,p] of parts.entries()){
+  assert(p.x>=p.w/2&&p.x+p.w/2<274.02&&p.y>=p.h/2&&p.y+p.h/2<128.5);
+  for(const q of parts.slice(j+1)){
+   const g=gap(p,q),types=[p.type,q.type];
+   assert(g>0,`${p.id} overlaps ${q.id}`);
+   if(types.includes('key')||types.includes('screen'))continue;
+   const kind=types.includes('jack')?(types.every(t=>t==='jack')?'jacks':'plug'):types.includes('fader')?'slider':'knob';
+   gaps[kind]=Math.min(gaps[kind],g);
+  }
+ }
+ assert(gaps.knob>=8.99&&gaps.slider>=8.99&&gaps.plug>10&&gaps.jacks>=2.74);
+ console.log('Minimum gaps, mm',Object.entries(gaps).map(([k,v])=>k+' '+v.toFixed(2)).join(' / '));
+ await page.emulateMedia({media:'print'});
+ const print=await page.locator('#plate').boundingBox();
+ close(print.width*25.4/96,274.02);close(print.height*25.4/96,128.5);
+ await page.emulateMedia({media:'screen'});
+}
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome',args:['--disable-audio-output','--mute-audio']});
+ try{
+  const page=await browser.newPage({viewport:{width:1440,height:950},hasTouch:true,acceptDownloads:true});
+  page.setDefaultTimeout(7500);
+  const errors=[];
+  page.on('pageerror',e=>errors.push(String(e)));
+  page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+  page.on('request',req=>{if(/^https?:/.test(req.url()))errors.push(req.url())});
+  const ready=()=>page.waitForFunction(()=>info.outputs?.length===2048&&traceData);
+  const click=id=>page.click('#'+id);
+  const option=j=>page.locator('#options button').nth(j).click();
+  const state=()=>page.evaluate(()=>P);
+  const wave=async()=>{
+   const got=page.waitForEvent('download');await click('save');
+   const file=await got,b=readFileSync(await file.path());await file.delete();
+   assert(b.subarray(44).some(Boolean));return b;
+  };
+  await page.goto(pathToFileURL(join(__dirname,'forge.html')).href);
+  await ready();await fit(page);
+  if(process.argv.includes('--write')){
+   await page.waitForTimeout(140);
+   await page.screenshot({path:join(__dirname,'forge-panel.png'),clip:{x:0,y:0,width:1440,height:888}});
+  }
+  const initial=await state(),wav=await wave();
+  assert.match(await page.getAttribute('#lcd','aria-label'),/^Waves · WAVE/);
+  assert.match(await page.getAttribute('#wavePlot','aria-label'),/A · TRI, B · PULSE 33\.5%, B → A · 64% B/);
+  await click('play');await page.waitForFunction(()=>running&&workletReady&&info.total>15000);
+  await page.evaluate(()=>window.initialNode=playing.node);
+  await click('view');
+  await click('glass');await click('freeze');
+  const frozen=await page.textContent('#measure');
+  assert.match(frozen,/Upper/);
+  const time=await page.evaluate(()=>info.total);
+  await page.waitForFunction(t=>info.total>t+12000,time);
+  assert.equal(await page.textContent('#measure'),frozen);
+  await page.locator('#scopeLarge').press('ArrowRight');
+  assert.notEqual(await page.textContent('#measure'),frozen);
+  await click('scopeClose');
+  for(const label of ['Stages','Levels','EQ','CV','Waves','Voice']){
+   await click('view');
+   assert((await page.getAttribute('#lcd','aria-label')).startsWith(label));
+  }
+  await click('plugTest');assert.equal(await page.locator('#metal .plug:visible').count(),21);
+  await click('plugTest');
+  await click('toEditor');await click('toRack');
+  assert.deepEqual(await state(),initial);
+  assert(await page.evaluate(()=>playing.node===window.initialNode));
+  assert((await wave()).equals(wav));
+  const choke=await page.evaluate(()=>info.chokeCount);
+  await click('chokeKey');await page.waitForFunction(n=>info.chokeCount>n,choke);
+  console.log('Six screen views, cursor, continuous worklet, identical WAV and physical choke passed');
+  await click('page6');
+  assert.equal(await page.getAttribute('#view','aria-label'),'View · Waves');
+  await click('pot41');await page.locator('.waveKeys button').getByText('Pulse').click();
+  await page.locator('#enc2').press('Home');
+  await page.waitForFunction(()=>$('wavePlot').getAttribute('aria-label').includes('PULSE 12.5%, B → A · 0% B'));
+  assert(await page.evaluate(()=>P.knobs[0]===25&&P.knobs[41]===100&&P.knobs[42]===0));
+  await click('socket12');await option(1);await click('close');
+  await click('socket13');await option(2);await click('close');
+  assert(await page.evaluate(()=>P.cv[41]===1&&P.cv[42]===2&&P.cv[0]===0));
+  await click('enc4');assert.equal((await state()).knobs[43],0);
+  await click('enc4');assert.equal((await state()).knobs[43],1);
+  const drag=async id=>{
+   const {x,y}=await page.evaluate(id=>{const {e:x,f:y}=$(id).getScreenCTM();return {x,y}},id);
+   await page.mouse.move(x,y);await page.mouse.down();
+   await page.mouse.move(x,y-33,{steps:5});await page.mouse.up();
+  };
+  for(const [id,i] of [['pot0',0],['level4',4],['enc2',42]]){
+   const before=(await state()).knobs[i];
+   await drag(id);assert((await state()).knobs[i]>before,id);
+  }
+  await click('pot25');await page.fill('#precise','1.75');await page.locator('#precise').press('Enter');
+  assert.equal((await state()).knobs[25],175);
+  await click('socketcpm');await option(2);await page.fill('#depthValue','-28');await click('close');
+  await click('socketwet');await option(3);await click('close');
+  await click('socketext');await option(3);
+  await click('socketchoke');await option(1);
+  assert(await page.evaluate(()=>P.cv[26]===2&&P.depth[26]===-28&&P.cv[15]===3&&P.external===3&&P.choke===1));
+  for(const [id,m] of [[14,6],[15,7],[16,1]]){
+   await click('socket'+id);assert.equal((await state()).monitor,m);
+  }
+  await click('page1');await click('enc3');assert.equal((await state()).knobs[29],0);
+  await click('page4');await click('enc4');await page.fill('#rackTrim','4.5');await click('close');
+  assert.equal((await state()).trim,4.5);
+  await click('toEditor');
+  assert.equal(await page.getAttribute('#knob25','aria-valuenow'),'175');
+  assert.equal(await page.inputValue('#trim'),'4.5');
+  await page.locator('#knob4').press('Home');await click('toRack');
+  assert.equal(await page.getAttribute('#level4','aria-valuenow'),'0');
+  await click('play');
+  // Exercise the fixed surface independently of any favourite assignments.
+  const edited=await page.evaluate(()=>{
+   const seen=new Set();
+   function endpoints(node,id){
+    for(const [key,limit] of [['Home','aria-valuemin'],['End','aria-valuemax']]){
+     node.dispatchEvent(new KeyboardEvent('keydown',{key}));
+     const value=id<44?P.knobs[id]:id===44?P.trim:+!P.muted[id-45];
+     if(value!==+node.getAttribute(limit))throw Error(node.id+' failed '+key+' for '+id);
+    }
+    seen.add(id);
+   }
+   for(const node of $('metal').querySelectorAll('[data-part=pot],[data-part=fader]'))endpoints(node,+node.id.match(/\d+/)[0]);
+   [[8,9,30,29,5],[6,7,10,39,45],[23,24,31,32,33],[14,19,35,36,44],[46,47,48,49,50],[0,41,42,2,43]].forEach((row,j)=>{
+    $('page'+(j+1)).dispatchEvent(new MouseEvent('click'));
+    row.forEach((id,n)=>endpoints($('enc'+n),id));
+   });
+   return seen.size;
+  });
+  assert.equal(edited,51);console.log('102 endpoints including trim and bypasses, real drags, precision entry, routing and editor sync passed');
+  await page.evaluate(()=>localStorage.setItem('modularcore.forge.play.1',JSON.stringify([41,42,43,47,0])));
+  await page.reload();await ready();await click('page0');
+  assert.deepEqual(await page.locator('[data-part=encoder]').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('aria-label'))),
+   ['Upper trim','B path','Strike path','Sub path','SHAPE A']);
+  await click('playMap');await click('close');
+  await page.locator('#page0').click({delay:620});
+  await page.locator('#options select').first().selectOption('26');await option(0);
+  await page.reload();await ready();await click('page0');
+  await page.locator('#enc0').press('End');assert.equal((await state()).knobs[26],100);
+  await click('rackZoom');assert(await page.evaluate(()=>$('panRail').scrollWidth>$('panRail').clientWidth));
+  await click('rackZoom');
+  for(const width of [320,375,390,425,600,768,856,950,1080,1130,1280,1650]){
+   await page.setViewportSize({width,height:855});
+   const overflow=await page.evaluate(()=>[document.body,...document.querySelectorAll('#rackBar,#rackTools,#bench,#rackIO,.socket,header')]
+    .filter(x=>x.scrollWidth-x.clientWidth>2).map(x=>[x.id||x.className,x.scrollWidth-x.clientWidth]));
+   assert.deepEqual(overflow,[],String(width)+' px '+JSON.stringify(overflow));
+  }
+  await page.setViewportSize({width:390,height:844});
+  await page.tap('#goScreen');await page.tap('#page1');await page.tap('#enc4');
+  assert.equal((await state()).knobs[5],1);
+  await page.tap('#goMix');await page.tap('#pot0');await page.fill('#precise','44');await page.tap('#options button');
+  assert.equal((await state()).knobs[0],44);
+  assert.deepEqual(errors,[]);
+  console.log('Stored Play map, 12 widths, mobile pages, touch entry and local-only resources passed');
+ }finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});

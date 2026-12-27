@@ -1,6 +1,6 @@
 # Beyond the kick
 
-**[Play Forge](prototypes/forge.html)**, one monophonic instrument with a nine-fader mixer, two audible oscillators, a third oscillator for phase modulation, noise, two tuned resonators, independent EQ gains and external audio. [See the mixer](forge-expanded.png) · [Hear four patches](forge-expanded.wav) · [Architecture and patch guide](FORGE.md) · [Six patches](forge-six-patches.wav)
+**[Play Forge](prototypes/forge.html)**, a 54 HP virtual Eurorack voice with independent Shape A and Shape B, variable B → A phase modulation, a nine-fader mixer, live scope, five page encoders and 21 jacks. [See the panel](forge-panel.png) · [Hear PM Wave](forge-pm-wave.wav) · [Open the editor](prototypes/forge.html#editor) · [Panel and patch guide](FORGE.md) · [Hear four patches](forge-expanded.wav) · [Six patches](forge-six-patches.wav)
 
 **[Play Chimère](prototypes/chimere.html)**, the four-way Eurorack prototype. [Panel and controls](CHIMERE.md) · [Hear all four voices on one held note](chimere-orbit.wav)
 

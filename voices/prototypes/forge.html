@@ -315,6 +315,10 @@ button.lane:focus-visible{outline-offset:-2px}
 #face svg{display:block;overflow:visible}
 #mixStrip,#controls{display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}
 #controls{grid-template-columns:repeat(8,minmax(0,1fr))}
+#wavePlot{grid-column:span 4;width:100%;height:auto;align-self:center;border-radius:4px;background:#061214}
+#unit10{grid-column:span 2}
+.waveKeys{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.waveKeys button{flex:auto;color:var(--gold);padding:7px}
 .cell,.channel{position:relative;display:grid;justify-items:center;align-content:center;min-width:0;color:var(--c);padding:4px 0 5px}
 .cell{border-top:1px solid color-mix(in srgb,var(--c) 62%,#242528);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 4%,transparent),transparent 82%)}
 .cell.divider{border-left:1px solid #ffffff24}
@@ -350,7 +354,7 @@ button.lane:focus-visible{outline-offset:-2px}
 .fader .cvPos{display:none;position:absolute;left:7%;bottom:var(--effective);width:5px;height:5px;background:var(--c);border-radius:50%;box-shadow:0 0 4px currentColor}
 .fader:hover .cap,.fader:focus-visible .cap{filter:brightness(1.45)}
 .patchBay{display:flex;align-items:center;gap:12px;padding:12px 0 9px;border-top:1px solid #82e1c780}
-#jacks{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));flex:1}
+#jacks{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));flex:1}
 #jacks .jack{width:100%;min-width:0;justify-items:center;display:grid;gap:5px;align-content:center}
 #jacks span{font-size:clamp(10px,1.34cqw,16px);min-width:0;padding:1px 0;letter-spacing:0}
 #jacks .output span{background:var(--gold);color:#171717;padding:1px 4px;border-radius:2px}
@@ -377,7 +381,7 @@ button.lane:focus-visible{outline-offset:-2px}
  .cell{padding:4px 0}
  .channel{padding:6px 0 3px}
  #mixStrip .fader{height:80px}
- #jacks{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px 0}
+ #jacks{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px 0}
  #jacks svg{width:min(85%,44px)}
  .patchBay{gap:8px}#eqBox{width:29%}
  #eqRead{font-size:9px}
@@ -393,6 +397,116 @@ button.lane:focus-visible{outline-offset:-2px}
 #liveTrack{margin:12px;background:#282c2f;height:10px}
 #liveMeter{display:block;width:0;height:100%;background:#7de3c7}
 .rail #wordmark{display:block;position:relative;z-index:1;margin:auto;top:15%;height:70%;padding:1px 5px;border-radius:4px;background:#131518}
+/* One fixed-size instrument, with the player and patch editor outside the rails. */
+.modePair,.toolKeys,#rackBar,#rackTools,#rackTransport{display:flex;align-items:center}
+.modePair button{border-radius:0;padding:8px 14px}
+.modePair button:first-child{border-radius:6px 0 0 6px}
+.modePair button:last-child{border-radius:0 6px 6px 0;margin-left:-1px}
+.modePair button[aria-pressed=true]{background:#423520;color:#ffda8b;border-color:#946f33;z-index:1}
+.rackMode main{width:min(96%,1640px)}
+.rackMode #module>.viewport,.rackMode .under,.rackMode #order,.rackMode #mobile,.rackMode #transport .transport:empty{display:none}
+.rackMode #strip{order:-1;margin-top:0}
+.rackMode #module{display:flex;flex-direction:column}
+.rackMode #sequence{margin-bottom:0}
+#rackStudy{margin-bottom:16px}
+#rackBar{padding:10px 12px;gap:10px;flex-wrap:wrap;background:linear-gradient(#292d30,#202225);border:1px solid #44484a;border-bottom:0;border-radius:9px 9px 0 0}
+#rackTransport{gap:6px}
+#rackTransport button,#rackBar select{padding:8px 12px;height:38px;font-size:13px;font-weight:600}
+#rackTransport #play{min-width:120px}
+#rackTransport #hold{white-space:nowrap}
+#rackBar select{margin:0;width:100%;background:#131618}
+#rackScene{width:clamp(182px,17vw,258px)}
+#rackRecipe{flex:auto;min-width:190px}
+#rackBar #recipe{background:#332a1f;color:#ffd88d;border-color:#775c38}
+#rackFollow label{display:flex;align-items:center;gap:4px;font-size:12px;cursor:pointer}
+#rackLevel{margin-left:auto}
+#rackLevel .level{margin:0 4px;gap:6px}
+#rackLevel input{min-width:76px;width:9vw;max-width:146px}
+#panRail{overflow:auto;scrollbar-color:#82683e #121314;background:#0d0e0e;overscroll-behavior-x:contain}
+#railBed{box-sizing:border-box;padding:1.55% 1.4%;position:relative;background:linear-gradient(90deg,#0d0e0e,#282928 1%,#0d0e0e 3% 97%,#282928 99%,#0d0e0e);min-width:1000px}
+#railBed:before,#railBed:after{content:'';position:absolute;inset:0 0 auto;height:9%;background:repeating-linear-gradient(#4e4f4e 0,#171817 2px,#111 4px,#303130 6px);border-block:1px solid #62625d}
+#railBed:after{top:auto;bottom:0}
+#panRail.large #railBed{min-width:max(142%,1480px)}
+#plate{position:relative;z-index:1;box-shadow:0 4px 11px #000b;border-radius:3px;isolation:isolate;user-select:none;-webkit-user-select:none;container-type:inline-size}
+#metal{display:block;width:100%;height:auto;overflow:visible}
+#metal [data-part]{cursor:pointer;touch-action:manipulation;outline:none}
+#metal [role=slider]{cursor:ns-resize;touch-action:pan-x}
+#metal .halo{opacity:0;pointer-events:none}
+#metal [data-part]:hover .halo,#metal [data-part]:focus-visible .halo{opacity:.94}
+#metal .lamp{opacity:.14}
+#metal [aria-pressed=true] .lamp,#metal .lit .lamp{opacity:1}
+#metal .plug{display:none}
+#metal.plugged .plug{display:block}
+#metal .pressFace{fill:url(#keycap)}
+#metal [aria-pressed=true] .pressFace,#metal .lit .pressFace{fill:var(--lamp)}
+#metal [aria-pressed=true] .symbol,#metal .lit .symbol{fill:#130e0a}
+#metal .pressed .pressFace{fill:#ffc06d}
+#glass{padding:0;position:absolute;display:block;background:#050d0d;cursor:zoom-in;border:none;border-radius:1cqw;overflow:hidden}
+#lcd,#scopeLarge{display:block;width:100%;height:auto}
+#rackTools{justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 12px;background:#1a1d1e;border:1px solid #383b3c;border-radius:0 0 8px 8px}
+#rackHint{flex:1 1 270px;line-height:1.3}
+.toolKeys{gap:6px;flex-wrap:wrap}
+.toolKeys button{padding:6px 10px;font-size:12px}
+#goMix,#goScreen,#goView{display:none}
+#rackIO{container-type:inline-size}
+#rackIO .xFoot{padding-bottom:6px;gap:6px;flex-wrap:wrap}
+#scopeDialog{width:min(95vw,1100px,131vh);max-width:97vw;padding:15px}
+#scopeLarge{margin:12px 0;touch-action:none;cursor:crosshair}
+#measure{font:12px var(--mono);color:#89ead5}
+#options select{padding:7px;grid-column:span 2}
+@media(max-width:1110px){
+ #rackBar{gap:6px}#rackLevel{flex-grow:1}#rackLevel input{width:100%;max-width:none}
+ #rackTools{padding:8px}
+ .rackMode .stage{gap:16px}
+}
+@media(max-width:1042px){
+ #goMix,#goScreen,#goView{display:inline-block}
+ #railBed{padding:16px 14px}
+}
+@media(max-width:880px){
+ #rackBar{display:grid;grid-template-columns:1fr 1fr}
+ #rackScene{width:auto}#rackRecipe{min-width:0}
+ #rackBar>div{min-width:0}
+ #rackLevel{grid-column:1/-1;width:100%}
+ #rackTransport #play{min-width:0}
+ #rackTransport button,#rackBar select{padding:6px 5px}
+ #rackHint{flex-basis:100%}
+ main,.rackMode main{width:98%}
+}
+@media(max-width:680px){
+ header{flex-wrap:wrap;margin:0 3px 8px}
+ header .actions{gap:4px;flex-wrap:wrap}
+ .modePair button,header .actions button{padding:6px 8px}
+ #rackStudy{margin-bottom:9px}
+ #rackBar{padding:6px;gap:5px}
+ #rackTransport button,#rackBar select,#rackFollow label{font-size:11px;height:33px}
+ #rackTools{gap:7px}#rackTools button{font-size:11px;padding:7px 3px}
+ #rackLevel input{min-width:54px}
+ #rackTransport #play:before{display:none}
+ #rackStudy #hint{font-size:12px}
+ .toolKeys{gap:4px}#rackTools .toolKeys{display:grid;grid-template-columns:repeat(4,1fr);width:100%}#rackTools #scopeZoom{grid-column:span 2}
+ #railBed{min-width:914px}
+ #rackIO .xPatch{gap:5px}
+ #rackIO .socket{flex:1 1 100%;min-width:0}
+ #rackIO .socket select{flex:auto}
+ #rackIO .socket button{white-space:nowrap}
+ #rackIO .xFoot{padding:0 5px 5px}
+}
+@media(max-width:390px){
+ #rackTransport #hold{padding:4px}#rackTransport{gap:3px}
+ #rackBar select{font-size:10px}
+ #rackFollow label{line-height:1.1}
+}
+@page{size:A4 landscape;margin:0}
+@media print{
+ .rackMode{background:white}
+ .rackMode main{width:274.02mm;margin:12mm auto;padding:0}
+ .rackMode main>*:not(#rackStudy),#rackTools,#rackBar,#railBed:before,#railBed:after,#value{display:none!important}
+ #panRail,#panRail #railBed,#panRail.large #railBed{margin:0;padding:0;min-width:0;width:100%;overflow:visible;background:none}
+ #plate{box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #rackStudy:after{content:"50 mm";display:block;width:50mm;border-bottom:.4mm solid black;margin:9mm auto;color:black;text-align:center}
+}
+
 </style>
 </head>
 <body>
@@ -400,12 +514,38 @@ button.lane:focus-visible{outline-offset:-2px}
 <header>
  <div class="intro row">
   <svg viewBox="0 0 60 48" fill="none" stroke="currentColor" aria-hidden="true" id="mark"></svg>
-  <div><h1>Forge</h1><p>Three oscillators · Nine faders · Twin resonators</p></div>
+  <div><h1>Forge</h1><p><span id="format">54 HP · 3U · Complex oscillator</span></p></div>
  </div>
  <div class="actions">
+  <div class="modePair" role="group" aria-label="Instrument layout"><button id="toRack">Rack</button><button id="toEditor">Editor</button></div>
   <button id="order" aria-controls="sequence">Inputs first ↑</button><button id="mobile">▶ Play</button><button id="guide">Guide</button><button id="reset">Reset</button><button id="save">↓ WAV</button>
  </div>
 </header>
+<section id="rackStudy" aria-label="Forge 54 HP rack" hidden>
+ <div id="rackBar">
+  <div id="rackTransport"></div>
+  <div id="rackScene"></div>
+  <div id="rackRecipe"></div>
+  <div id="rackFollow"></div>
+  <div id="rackLevel"></div>
+ </div>
+ <div id="panRail" tabindex="0" aria-label="Instrument. Scroll sideways to reach both ends on a phone">
+  <div id="railBed">
+   <div id="plate">
+    <svg id="metal" role="group" aria-label="Forge front panel"></svg>
+    <button id="glass" aria-label="Expand the instrument screen" title="Expand screen"><canvas id="lcd" width="950" height="540"></canvas></button>
+   </div>
+  </div>
+ </div>
+ <div id="rackTools">
+  <div id="rackHint"></div>
+  <div class="toolKeys">
+   <button id="goMix">Mixer</button><button id="goScreen">Screen</button><button id="goView">View ↻</button>
+   <button id="playMap">Map Play</button><button id="plugTest" aria-pressed="false">Plug test</button>
+   <button id="scopeZoom">Expand screen</button><button id="rackZoom" aria-pressed="false">Enlarge ↗</button>
+  </div>
+ </div>
+</section>
 <div class="stage">
  <div id="module">
   <div class="viewport">
@@ -449,6 +589,7 @@ button.lane:focus-visible{outline-offset:-2px}
    <p id="hint" aria-live="polite"><b>Drag levels or knobs.</b> Tap a value for exact entry. Right-click for CV.</p>
    <button id="zoom">Enlarge ↗</button>
   </div>
+  <div id="rackIO" hidden></div>
   <section id="sequence" aria-label="Two-bar input monitor and sequencer">
    <div class="split">
     <h2 class="kicker">Inputs <span> / 2 bars</span></h2>
@@ -536,6 +677,11 @@ button.lane:focus-visible{outline-offset:-2px}
 </main>
 <div id="value" hidden></div>
 <dialog id="modal"><div class="split"><h2 id="modalName"></h2><button id="close" aria-label="Close">✕</button></div><div id="details"></div><div id="options"></div></dialog>
+<dialog id="scopeDialog">
+ <div class="split"><h2>Forge</h2><button id="scopeClose" aria-label="Close screen">✕</button></div>
+ <canvas id="scopeLarge" width="950" height="540" tabindex="0" aria-label="Instrument screen. Tap a waveform to freeze and measure. Use arrows to move the cursor."></canvas>
+ <div class="toolKeys"><button id="scopePlay">Play loop</button><button id="scopeView">View</button><button id="freeze">Freeze</button><output id="measure"></output></div>
+</dialog>
 <script id="core">
 
 'use strict';
@@ -689,6 +835,35 @@ function saw(p,d){
  else if(p>1-d){const z=(p-1)/d;x-=(z+2)*z+1}
  return x;
 }
+// Smooth the triangle's two changes of slope with the integral of the saw correction.
+function corner(distance,d){
+ const t=1-Math.min(distance,1-distance)/d;
+ return t>0?t*t*t:0;
+}
+function triangle(p,d){
+ const raw=1-4*Math.abs(phase(p+.25)-.5);
+ return raw+4*d/3*(corner(Math.abs(p-.75),d)-corner(Math.abs(p-.25),d));
+}
+// Subtract two corrected saws for a zero-mean pulse. Keep its positive peak at unity.
+function pulse(p,d,width){
+ return (saw(phase(p-width),d)-saw(p,d))/(2*(1-width));
+}
+function fullWave(p,d,sine,x){
+ if(x<=.25)return sine+(triangle(p,d)-sine)*(4*x);
+ if(x<=.5)return (2-4*x)*triangle(p,d)-(4*x-1)*saw(p,d);
+ if(x<.75)return (4*x-3)*saw(p,d)+(4*x-2)*pulse(p,d,.5);
+ return pulse(p,d,.5-1.5*(x-.75));
+}
+function oscillatorWave(p,d,sine,x,range){
+ if(range>.99999)return fullWave(p,d,sine,x);
+ const pair=(1-x)*sine-x*saw(p,d);
+ if(range<.00001)return pair;
+ // Crossfade while the range switch settles, including live sound recalls.
+ return pair+range*(fullWave(p,d,sine,x)-pair);
+}
+function pmSource(sine,b,mix){
+ return (1-mix)*sine+mix*b;
+}
 function comb(){
  const ring=new Float32Array(4096);
  let pos=0,lp=0;
@@ -727,8 +902,9 @@ function wav(samples){
 // Control positions, in stable storage order. A value in a patch is always a physical control.
 const ratios=[.5,.75,1,1.25,4/3,1.5,1.75,2,2.5,3,3.5,4,4.5,5,6,7,8];
 const stack=[1,3,5];
+const SHAPE_B=41,PM_WAVE=42,WAVE_RANGE=43;
 const control=[
- ['SHAPE',0,100,'Round both oscillators from sine to saw'],
+ ['SHAPE A',0,100,'Waveform of A after phase modulation, before its fader and the ring product'],
  ['B RATIO',0,ratios.length-1,'Set B relative to the carrier'],
  ['B FINE',-100,100,'Offset B in cents, including when it is a silent modulator'],
  ['PM INDEX',0,100,'B bends the phase of A before the two are summed'],
@@ -769,7 +945,10 @@ const control=[
  ['EXT LEVEL',0,100,'External input before the resonators, EQ and drive'],
  ['A LEVEL',0,100,'Direct level of A. The A × B product remains available at zero'],
  ['RING MIX',0,1,'Add A × B independently, or fade A and B out as their product comes up'],
- ['R1 LEVEL',0,100,'First delay return level before Wet. Regen stays independent']
+ ['R1 LEVEL',0,100,'First delay return level before Wet. Regen stays independent'],
+ ['SHAPE B',0,100,'Waveform of B before its fader. Also feeds A × B and PM Wave'],
+ ['PM WAVE',0,100,'Blend the sine of B into shaped B for phase modulation of A. PM Index sets the depth'],
+ ['RANGE',0,1,'Full sweeps through five waves. Pair keeps the original sine to saw range on both controls']
 ];
 const expansion=[0,60,100,200,0,0,0,0, 57,0,700,62,0,0,0,45];
 // Upgrade the former R1/R2 crossfade to two returns. Mirror legacy automation too.
@@ -784,12 +963,18 @@ function upgradeSound(a){
   a.cv?.push(0,0,a.cv[34]);
   a.depth?.push(35,35,a.cv[34]?-a.depth[34]:35);
  }
+ if(a.knobs.length===41){
+  // The original Shape and its CV swept both oscillators, with sine-only B → A.
+  a.knobs.push(a.knobs[0],0,0);
+  a.cv?.push(a.cv[0],0,0);
+  a.depth?.push(a.depth[0],35,35);
+ }
  return a;
 }
 const init=upgradeSound({knobs:[86,2,0,0,0,0,0,0, 0,0,80,0, 0,62,34,0, 43,16,0,40,0,68]}).knobs;
 const noiseHz=v=>140*2**(v*.061);
 const noiseMs=v=>5*2**(v*.077);
-const switches=[5,6,29,31,35,39];
+const switches=[5,6,29,31,35,39,WAVE_RANGE];
 // Meter order follows the channel strip, independent of the stored control indices.
 const channelIds=[38,4,27,22,11,37,21,40,34];
 const cvDestinations=control.map((_,i)=>i).filter(i=>i!==1&&!switches.includes(i));
@@ -846,6 +1031,8 @@ function engine(settings,bank,observe){
  let ptr=0,delay2=0,eq2=0,noiseEnv=1,noiseSeed=431,polarity=1-2*p.knobs[31];
  let previousUpper=0,previousEcho=0,previousOsc=0,echoTail=0,oscTail=0,echoFade=0,oscFade=0;
  const levels=new Float32Array(channelIds.length);
+ // Native-rate scope history for the two output jacks. Reads never touch the signal path.
+ const outputs=new Float32Array(2*1024);
  let extPeak=0,chokeCount=0;
  function meter(i,value){levels[i]=Math.max(levels[i],Math.abs(value))}
  function choke(){
@@ -940,7 +1127,8 @@ function engine(settings,bank,observe){
    if(!(total%12))tick();
    env=gate?Math.min(1,env+1/(.004*SR)):Math.max(0,env-1/(.011*SR));
    let raw=0,sumA=0,sumB=0,sumProduct=0;
-   const shape=k[0]*.01,alevel=k[38]*.01,blevel=k[4]*.01*on[0];
+   const shapeA=k[0]*.01,shapeB=k[SHAPE_B]*.01,waveMix=k[PM_WAVE]*.01,range=k[WAVE_RANGE];
+   const alevel=k[38]*.01,blevel=k[4]*.01*on[0];
    const product=k[27]*.01*on[0],fade=product*k[39];
    for(let i=0;i<5;i++){
     const da=inc[i],db=Math.min(.42,da*ratio);
@@ -951,9 +1139,10 @@ function engine(settings,bank,observe){
     if(enabled[i]<.000001)continue;
     let bPhase=pb[i];
     if(k[26]>.0001)bPhase=phase(bPhase+k[26]*.05*Math.sin(TAU*pc[i])/TAU);
-    const sine=Math.sin(TAU*bPhase),modPhase=phase(a+pm*sine+previousUpper*k[28]*.008);
-    const carrier=(1-shape)*Math.sin(TAU*modPhase)-shape*saw(modPhase,da);
-    const modulator=(1-shape)*sine-shape*saw(bPhase,db);
+    const sine=Math.sin(TAU*bPhase);
+    const modulator=oscillatorWave(bPhase,db,sine,shapeB,range);
+    const modPhase=phase(a+pm*pmSource(sine,modulator,waveMix)+previousUpper*k[28]*.008);
+    const carrier=oscillatorWave(modPhase,da,Math.sin(TAU*modPhase),shapeA,range);
     // Levels act after modulation. C still bends B and silent oscillators still multiply.
     const aOut=alevel*carrier,bOut=blevel*modulator;
     const dry=aOut+bOut,rm=2*carrier*modulator;
@@ -1002,6 +1191,7 @@ function engine(settings,bank,observe){
    duck+=.006*((p.drums?1:0)-duck);
    const sub=.0036*k[21]*env*on[5]*(1-duck*(1-B.duck[at]))*Math.sin(TAU*ph);
    taps[0]=.31*osc;taps[1]=.31*excited;taps[2]=.34*ring;taps[3]=.34*body;taps[4]=upper;taps[5]=sub;
+   outputs[total&1023]=upper;outputs[1024+(total&1023)]=sub;
    if(stems)for(let v=0;v<6;v++)stems[v][j]=taps[v];
    if(!(total%8)){
     const bus=norm*env*.63*k[10]/100,wet=k[15]*.01*on[2];
@@ -1023,7 +1213,7 @@ function engine(settings,bank,observe){
  function info(){
   const peak=extPeak;extPeak=0;
   const meters=levels.slice();levels.fill(0);
-  return {peak,meters,chokeCount,pos:at/B.n,inputMidi,source:Array.from(source),freq,gate,total,f1,f2,scope:scope.slice(),ptr,k:Array.from(k)};
+  return {outputs:outputs.slice(),peak,meters,chokeCount,pos:at/B.n,inputMidi,source:Array.from(source),freq,gate,total,f1,f2,scope:scope.slice(),ptr,k:Array.from(k)};
  }
  return {step,update,info,choke};
 }
@@ -1069,7 +1259,7 @@ const logo=`
 
 `;
 const recipes=[
- ['Init · One oscillator',init,[],'Start with A. Raise OSC B, then offset B Fine to hear beating.'],
+ ['Init · One oscillator',init,[],'Start with A. On Wave, tap Range for all five shapes. Raise OSC B, then offset B Fine to hear beating.'],
  ['Reese · Split teeth',[96,2,16,0,85,0,1,39, 0,0,65,0, 0,65,46,0, 46,18,-23,18,35,72],[[16,1,28],[17,2,-12]],'Turn Bands through zero. The same moving cuts become vowel peaks.'],
  ['Growl · Open throat',[19,9,0,67,13,0,0,10, 0,0,65,0, 0,38,53,0, 54,17,20,76,45,68],[[16,1,18],[17,1,-29],[3,4,22]],'B is doing most of its work through PM. Mute B and hear what feeds the two peaks.'],
  ['Hoover · Siren',[93,10,29,6,86,1,2,78, 0,8,66,0, 12,40,52,9, 64,18,5,21,28,44],[[2,1,27],[16,4,18]],'Switch Unison to 1, then switch Sync off. The remaining tone is the same oscillator pair.'],
@@ -1090,26 +1280,33 @@ const recipes=[
   [[27,4,22],[16,2,11]],'Try Speedcore with sixteenth gates. Compare Reset and Free, then sweep Bend Time past one note.'],
  ['Sidebands · Crosscut',[68,2,16,22,48,0,1,29, 0,2,69,12, 4,75,47,37, 51,19,10,42,37,63,
   25,57,79,150,18,16,0,1, 62,1,-412,84,42,1,-12,45, 80,0,58],
-  [[3,4,19],[16,2,14],[17,2,-11],[23,1,16]],'Lower A and B to isolate their product in the Osc tap. Sweep C → B to hear C shape the sidebands.']
+  [[3,4,19],[16,2,14],[17,2,-11],[23,1,16]],'Lower A and B to isolate their product in the Osc tap. Sweep C → B to hear C shape the sidebands.'],
+ ['Neuro · Split pulse',[25,5,8,17,39,0,1,26, 0,1,65,8, 4,68,46,22, 52,20,10,42,37,63,
+  12,59,68,150,9,13,0,1, 62,1,-412,84,38,1,-12,45, 80,0,62, 86,64,1],
+  [[3,4,16],[16,2,14],[17,2,-11]],'On Wave, sweep Shape B from square to pulse. Turn PM Wave down to hear a sine drive A, then back up for a sharper attack.'],
+ ['Brostep · Ghost B',[18,7,-4,26,0,0,0,0, 0,0,72,0, 0,54,60,8, 46,18,14,55,43,65,
+  0,50,100,150,5,0,0,1, 57,0,700,62,0,1,10,45, 100,0,100, 79,100,1],
+  [[41,1,19],[3,4,13],[16,1,18],[17,1,-18]],'B and A × B are down. Listen to the moving pulse through A alone. Set PM Wave to zero to remove the Shape B sweep from the sound.']
 ];
 for(const r of recipes)upgradeSound({knobs:r[1]});
 function applyRecipe(p,i){
  const [,values,mods]=recipes[i];
  p.knobs=values.slice();p.cv.fill(0);p.depth.fill(35);p.muted.fill(false);
- p.exciter=0;p.rate=2;p.trim=[4.5,6.5,-8,1.5,6,5.5,14.5,4.5,-3.5,9.5,3.5,5.5][i];
+ p.exciter=0;p.rate=2;p.trim=[4.5,6.5,-8,1.5,6,5.5,14.5,4.5,-3.5,9.5,3.5,5.5,4.5,1.5][i];
  for(const [id,src,d] of mods){p.cv[id]=src;p.depth[id]=d}
  return p;
 }
-let P=applyRecipe(patch(),11),running=false,playing=null,activeRecipe=11,edited=false;
+let P=applyRecipe(patch(),12),running=false,playing=null,activeRecipe=12,edited=false;
 let info={pos:0,freq:hz(scenes[0].key),k:P.knobs};
 const dialNodes=[],jackNodes=[],reads=[],trace=[],colors=['#f3c776','#ff9677','#7ce2cd','#b9acff'];
 const degrees=k=>-140+2.8*k;
 const fraction=(i,v)=>(v-control[i][1])/(control[i][2]-control[i][1]);
-const jackSpecs=[['1V/OCT','Pitch source'],['GATE','Gate source'],['PM',3],['SHAPE',0],['B FINE',2],['SPREAD',7],['STRIKE','Excitation source'],['RING',12],['REGEN',13],['FOCUS',16],['GAP',17],['BANDS',18],['UPPER','Filtered and driven output'],['SUB','Sine output'],['MIX','Complete voice']];
-const jackMonitor=[6,7,1];
+const jackSpecs=[['1V/OCT','Pitch source'],['GATE','Gate source'],['PM',3],['A SHP',0],['B FINE',2],['SPREAD',7],['STRIKE','Excitation source'],['RING',12],['REGEN',13],['FOCUS',16],['GAP',17],['BANDS',18],['B SHP',SHAPE_B],['PM W',PM_WAVE],['UPPER','Filtered and driven output'],['SUB','Sine output'],['MIX','Complete voice']];
+const jackMonitor=[6,7,1],firstOut=jackSpecs.length-jackMonitor.length;
 const jackDesc=i=>typeof jackSpecs[i][1]==='number'?control[jackSpecs[i][1]][3]:jackSpecs[i][1];
 const unit=(v,suffix)=>(v>0?'+':'')+v+suffix;
 function display(i,v){
+ if(i===WAVE_RANGE)return v?'FULL':'PAIR';
  if(i===1)return ratios[v].toFixed(2)+'×';
  if(i===2)return unit(v,' ct');
  if(i===3)return (v*.0118*TAU).toFixed(2)+' rad';
@@ -1137,14 +1334,17 @@ function display(i,v){
 const arc=(a,b,r=9.25)=>`M${r*Math.sin(a*Math.PI/180)} ${-r*Math.cos(a*Math.PI/180)} A${r} ${r} 0 ${b-a>180?1:0} 1 ${r*Math.sin(b*Math.PI/180)} ${-r*Math.cos(b*Math.PI/180)}`;
 // Display order is independent of the control IDs used by the audio engine and saved sounds.
 const panelRows=[
- [0,1,2,3,25,26,28,39],
- [8,9,30,29,5,6,7,10],
+ [0,SHAPE_B,PM_WAVE,WAVE_RANGE],
+ [1,2,3,5,25,26,28,39],
+ [8,9,30,29,6,7,10],
  [23,24,12,13,31,32,33,14],
  [15,16,17,18,35,36,19,20]
 ];
 const channelLabels=['OSC A','OSC B','A × B','NOISE','STRIKE','EXT IN','SUB','R1','R2'];
 const channelMeters=[];
 function tint(i){
+ if(i===SHAPE_B)return colors[2];
+ if(i===PM_WAVE)return colors[1];
  if([8,9,30,29,5,6,7,10,21].includes(i))return colors[3];
  if([12,13,31,32,33,14,15,34,40].includes(i))return colors[1];
  if([16,17,18,35,36,19,20].includes(i))return colors[2];
@@ -1154,7 +1354,7 @@ function placeControl(i,dial,read){
  const [name,lo,hi,hint]=control[i],channel=channelIds.indexOf(i);
  const unit=document.createElement('div'),label=document.createElement('span');
  unit.className=channel<0?'cell':'channel';
- if([25,5,12,32,16,35].includes(i))unit.classList.add('divider');
+ if([25,6,12,32,16,35].includes(i))unit.classList.add('divider');
  unit.style.setProperty('--c',tint(i));
  unit.id='unit'+i;
  label.textContent=channel<0?name:channelLabels[channel];
@@ -1181,10 +1381,29 @@ function placeControl(i,dial,read){
 function precise(i){
  const [name,lo,hi,hint]=control[i];
  const factor=i===25?100:i===26?20:1;
- const units=channelIds.includes(i)?'%':({25:'ratio',26:'radians',30:'milliseconds',32:'cents',36:'dB'})[i]||'control steps';
+ const units=(channelIds.includes(i)||[0,SHAPE_B,PM_WAVE].includes(i))?'%':({25:'ratio',26:'radians',30:'milliseconds',32:'cents',36:'dB'})[i]||'control steps';
  modal(name,'<p>'+hint+'.</p><p>'+lo/factor+' to '+hi/factor+' '+units+' · '+display(i,P.knobs[i])+'</p>');
  const x=document.createElement('input');x.id='precise';x.type='number';x.required=true;
  x.min=lo/factor;x.max=hi/factor;x.step=1/factor;x.value=P.knobs[i]/factor;x.setAttribute('aria-label',name+' in '+units);
+ if(i===0||i===SHAPE_B){
+  const full=P.knobs[WAVE_RANGE];
+  const steps=full?['Sine','Triangle','Saw','Square','Pulse']:['Sine','Saw'];
+  const keys=document.createElement('div');keys.className='waveKeys';
+  steps.forEach((name,j)=>{
+   const key=document.createElement('button');
+   const pos=100*j/(steps.length-1);
+   key.textContent=name;key.onclick=()=>{adjust(i,pos);$('modal').close()};
+   keys.append(key);
+  });
+  const note=document.createElement('p');
+  note.textContent=full?'Full · 0 / 25 / 50 / 75 / 100%. The last quarter narrows the square to a 12.5% pulse.':'Pair · 0–100% sine to saw. Set Range to Full on Wave for all five shapes.';
+  if(!full){
+   const expand=document.createElement('button');expand.textContent='Use Full range';
+   expand.onclick=()=>{$('modal').close();adjust(WAVE_RANGE,1);precise(i)};
+   keys.append(expand);
+  }
+  $('details').append(note,keys);
+ }
  $('options').append(x);
  const apply=()=>{
   if(!x.reportValidity())return;
@@ -1248,9 +1467,17 @@ function art(){
   wireKnob(dial,i);
  });
  for(const i of channelIds)$('mixStrip').append(units[i]);
- for(const i of panelRows.flat())$('controls').append(units[i]);
+ for(const row of panelRows){
+  for(const i of row)$('controls').append(units[i]);
+  if(row.includes(WAVE_RANGE)){
+   const canvas=document.createElement('canvas');
+   canvas.id='wavePlot';canvas.width=900;canvas.height=250;
+   canvas.setAttribute('role','img');
+   $('controls').append(canvas);
+  }
+ }
  jackSpecs.forEach(([name],i)=>{
-  const out=i>=12,desc=jackDesc(i);
+  const out=i>=firstOut,desc=jackDesc(i);
   const el=document.createElement('button');el.className=out?'jack output':'jack';el.id='jack'+i;
   el.setAttribute('aria-label',desc);el.title=out?'Monitor '+desc:'Patch '+desc;
   el.innerHTML=`<span>${name}</span><svg viewBox="-6 -6 12 12" aria-hidden="true">
@@ -1330,11 +1557,51 @@ function showCurve(k){
  }
  c.stroke();c.lineTo(486,155);c.lineTo(22,155);c.closePath();c.fillStyle=c.strokeStyle+'30';c.fill();
 }
+function waveLabel(v,wide){
+ const n=Math.round(v);
+ if(!wide)return n===0?'SINE':n===100?'SAW':'SIN → SAW';
+ if(n>75)return 'PULSE '+Number((50-1.5*(v-75)).toFixed(1))+'%';
+ const names=['SIN','TRI','SAW','SQR'];
+ const index=Math.floor(n/25);
+ return n%25?names[index]+' → '+names[index+1]:names[index];
+}
+// One cycle at uniform phase, using the same functions as the audio thread.
+// Upstream modulation changes how quickly the engine traverses these curves.
+function showWaves(k){
+ const canvas=$('wavePlot'),c=canvas.getContext('2d');
+ const a=k[0],b=k[SHAPE_B],mix=k[PM_WAVE],range=k[WAVE_RANGE];
+ const titles=['A','B','B → A'];
+ const labels=[waveLabel(a,range>=.5),waveLabel(b,range>=.5),Math.round(mix)+'% B'];
+ const ink=[colors[0],colors[2],colors[1]];
+ canvas.setAttribute('aria-label',titles.map((t,i)=>t+' · '+labels[i]).join(', '));
+ c.fillStyle='#061214';c.fillRect(0,0,900,250);
+ c.font='bold 27px Menlo,monospace';c.lineJoin='round';
+ for(let j=0;j<3;j++){
+  const x=j*300+10;
+  c.fillStyle=ink[j];c.textAlign='center';c.fillText(titles[j]+' · '+labels[j],x+139,32,270);
+  c.fillStyle='#0c2022';c.fillRect(x,50,279,194);
+  c.fillStyle='#1c3638';
+  for(let n=1;n<4;n++){
+   c.fillRect(x+69.5*n,50,2,194);c.fillRect(x,50+48*n,279,2);
+  }
+  c.fillStyle='#436160';c.fillRect(x,146,279,2);
+  c.strokeStyle=ink[j];c.lineWidth=4;c.beginPath();
+  for(let n=0;n<=278;n++){
+   const p=phase(n/278),sine=Math.sin(TAU*p);
+   const wave=oscillatorWave(p,1/278,sine,(j?b:a)*.01,range);
+   const sample=j===2?pmSource(sine,wave,mix*.01):wave;
+   c.lineTo(x+n,147-84*sample);
+  }
+  c.stroke();
+ }
+}
 function updateMeters(){
  if(running&&info.chokeCount>0&&info.chokeCount!==chokeSeen){chokeSeen=info.chokeCount;flashChoke()}
  if(P.external===5&&stream)$('liveMeter')?.style.setProperty('width',Math.min(100,(info.peak||0)*200)+'%');
  const k=info.k;
  showCurve(k);
+ showWaves(k);
+ rackUI.refresh();
  dialNodes.forEach((d,i)=>{
   const ch=channelIds.indexOf(i);
   if(ch!==-1){
@@ -1369,7 +1636,7 @@ function showKnob(i){
  if(switches.includes(i)){
   el.innerHTML=txt+'<em>'+Array.from({length:control[i][2]+1},(_,n)=>'<i class="'+(n===v?'on':'')+'"></i>').join('')+'</em>';
   reads[i].textContent=i===5?v?'B ← A':'B free':i===6?v===0?'1 pair':stack[v]+' pairs':
-   i===29?v?'On gate':'Running':i===31?v?'− regen':'+ regen':i===39?v?'Crossfade':'Parallel':v?'Separate':'Together';
+   i===29?v?'On gate':'Running':i===31?v?'− regen':'+ regen':i===39?v?'Crossfade':'Parallel':i===WAVE_RANGE?v?'5 waves':'Sin / Saw':v?'Separate':'Together';
   el.setAttribute('aria-label',control[i][0]+' '+txt);return;
  }
  reads[i].textContent=txt;
@@ -1390,6 +1657,8 @@ function adjust(i,v){
  P.knobs[i]=Math.round(clip(v,lo,hi));showKnob(i);
  if(i===18||i===35||i===36)updateSplit();
  edited=true;changed(true);setHint(hint+' · '+display(i,P.knobs[i]));
+ rackUI.select(i);
+ if(rackUI.active)return;
  const r=dialNodes[i].getBoundingClientRect(),tip=$('value');
  tip.hidden=false;tip.textContent=name+'  '+display(i,P.knobs[i]);
  tip.style.left=clip(r.left+(r.width-tip.offsetWidth)/2,4,innerWidth-tip.offsetWidth-5)+'px';
@@ -1466,7 +1735,7 @@ function paint(){
  dialNodes.forEach((_,i)=>showKnob(i));
  jackNodes.forEach((el,i)=>{
   const id=jackSpecs[i][1];
-  const on=i>=12?jackMonitor[i-12]===P.monitor:i===0?P.root:i===1?!!P.gateMode:i===6?!!P.exciter:!!P.cv[id];
+  const on=i>=firstOut?jackMonitor[i-firstOut]===P.monitor:i===0?P.root:i===1?!!P.gateMode:i===6?!!P.exciter:!!P.cv[id];
   el.setAttribute('aria-pressed',String(on));el.querySelector('.led').setAttribute('opacity',on?1:0);
   if(typeof id==='number')el.title=control[id][0]+' · '+cvNames[P.cv[id]]+(P.cv[id]?' '+unit(P.depth[id],'%'):'');
  });
@@ -1478,6 +1747,7 @@ function paint(){
 }
 let previewTimer;
 function changed(knobOnly=false){
+ if(running)rackUI.refresh();
  if(!knobOnly)paint();
  if(!$('comparison').hidden)renderComparison();
  $('revert').textContent=edited?'Reload •':'Reload';
@@ -1490,7 +1760,10 @@ function changed(knobOnly=false){
    if(running)return;
    const b=getBank(P.scene),e=engine(P,b);
    e.step(new Float32Array((b.events[0]?.[0]||0)+3850));
-   const preview=e.info();info=Object.assign(info,{scope:preview.scope,ptr:preview.ptr});updateMeters();
+   const preview=e.info();
+   Object.assign(info,{scope:preview.scope,ptr:preview.ptr,outputs:preview.outputs,previewEnd:preview.total,
+    k:preview.k,meters:preview.meters,gate:preview.gate,inputMidi:preview.inputMidi});
+   updateMeters();
   },65);
  }
 }
@@ -1518,7 +1791,7 @@ function modDialog(i){
  number.onblur=()=>number.value=P.depth[i];
 }
 function openJack(i){
- if(i>=12){toggleMonitor(jackMonitor[i-12]);return}
+ if(i>=firstOut){toggleMonitor(jackMonitor[i-firstOut]);return}
  const [name,id]=jackSpecs[i];
  if(typeof id==='number'){modDialog(id);return}
  const items=i===0?['Pattern','Root only']:i===1?['Pattern','Eighths','Sixteenths']:['BAMBAM punch','Noise on gate','BAMBAM full'];
@@ -1528,7 +1801,11 @@ function openJack(i){
 }
 $('close').onclick=()=>$('modal').close();
 $('guide').onclick=()=>modal('Inside Forge',`
-<p><b>Forge.</b> Nine faders set the source and return levels. Osc Bus scales A, B and A × B together. In Add, these three levels are independent. Fade reduces A and B as the product rises. C only phase-modulates B. The B fader leaves B → A modulation intact. Tap a value for precise input. Enable Follow for the full patch demonstrations. Try Sidebands for the mixer, Fracture for noise and detuned delay, Throat for C → B, Rivet for ringing steel, and Shear for short repeatable attacks.</p>
+<p><b>54 HP rack.</b> Drag a pot, fader or silver encoder up and down. Shift slows the movement. Tap a knob or a fader cap for an exact value, right-click for CV. Tap a jack to patch it or listen at an output. View cycles the screen. Tap the glass for a larger display. Freeze a waveform to inspect one instant while the voice keeps running.</p>
+<p><b>Wave.</b> The first two knobs shape A and B independently. Tap a knob to land on a waveform. In Full, sweep from sine through triangle, saw and square to a 12.5% pulse. Pair retains the original sine to saw range. On Wave, tap encoder 5 to switch both ranges. B Fine is on encoder 4.</p>
+<p><b>PM Wave.</b> Encoder 3 blends B’s sine into its shaped waveform before the B fader. PM Index sets how far this bends A. With Follow on, try Ghost B. B’s fader and the product are down, so changes to Shape B reach the output only through phase modulation. The Waves display shows the three curves over one cycle before phase changes. Press View for the actual outputs.</p>
+<p><b>Seven pages.</b> The bottom of the display labels the five silver encoders. Turn them to edit. Tap an on/off setting to toggle it. Hold the Play page key or choose Map Play to assign favourites. Wave, Pitch, Voice, Body, Tone and Path stay fixed. The Editor view exposes all settings at once. Switching layouts keeps the sound, patching and clock intact.</p>
+<p><b>Forge.</b> Nine faders set the source and return levels. Osc Bus scales A, B and A × B together. In Add, these three levels are independent. Fade reduces A and B as the product rises. C only phase-modulates B. The B fader leaves B → A modulation intact. Tap a value for precise input. Enable Follow for the full patch demonstrations. Try Split pulse for the shape controls, Sidebands for the mixer, Fracture for noise and detuned delay, Throat for C → B, Rivet for ringing steel, and Shear for short repeatable attacks.</p>
 <p><b>Excitation.</b> Noise has its own level, colour and decay. Length at Gate sustains. A × B multiplies the oscillators. Self PM feeds the previous filtered upper sample into A. Turn it up gradually. Phase Reset restarts the upper oscillators on each gate.</p>
 <p><b>Resonators.</b> Wet blends in the sum of the independent R1 and R2 returns. R1 Sign reverses Regen. R2 Tune is relative to Ring Tune. R2 Regen is signed. Both share Damp. Choke clears both tails, leaving the dry sound. Steps opens a rhythm lane. Split EQ makes Bands the low gain and High Gain the second gain.</p>
 <p><b>EXT IN.</b> The external source and choke jack stay connected across patch loads. Load file plays a local loop from bar 1, using up to six seconds. Live input uses the browser’s audio device after you press Connect. Use headphones. Stop releases the input. Record 2 bars captures the monitor while it plays. To hear the external signal alone, choose Upper and zero Osc Bus, Noise and Strike. Set EXT Level and Wet to taste.</p>
@@ -1566,6 +1843,7 @@ function applyPart(ref,keys){
  }else{modRef=ref;modEdited=false}
 }
 function loadModule(ref,both=$('follow').checked){
+ rackUI.select(null);
  applyPart(ref,moduleKeys);
  if(both)applyPart(ref,modKeys);
  changed();
@@ -1594,16 +1872,16 @@ group('drums',['Off','Punch','Full'],i=>{
  setHint(['Kick muted. The strike input remains available.','BAMBAM A + C · Forge carries the sub.','BAMBAM A + B + C · The kick carries the bass in Rack.'][i]);
 });
 group('listen',['Rack','Voice','Upper','Sub'],i=>{P.monitor=[0,1,6,7][i];changed()});
-const memoryKey='modularcore.forge.sounds.2';
+const memoryKey='modularcore.forge.sounds.3';
 const capture=({scene,hold,drums,kickLevel,monitor,root,gateMode,external,choke,...sound})=>({sound:structuredClone(sound),index:activeRecipe});
 let slots=[null,null,null,null],storing=false;
 try{
- const saved=JSON.parse(localStorage.getItem(memoryKey)??localStorage.getItem('modularcore.forge.sounds.1'));
+ const saved=JSON.parse(localStorage.getItem(memoryKey)??localStorage.getItem('modularcore.forge.sounds.2')??localStorage.getItem('modularcore.forge.sounds.1'));
  if(Array.isArray(saved)&&saved.length===4){
   slots=saved.map(q=>{
    if(!q||!recipes[q.index])return null;
    const a=q.sound,n=a?.knobs?.length;
-   if(![22,38,control.length].includes(n)||![a.cv,a.depth].every(x=>Array.isArray(x)&&x.length===n)||a.muted?.length!==6)return null;
+   if(![22,38,41,control.length].includes(n)||![a.cv,a.depth].every(x=>Array.isArray(x)&&x.length===n)||a.muted?.length!==6)return null;
    upgradeSound(a);
    return q;
   });
@@ -1784,6 +2062,7 @@ function paintJacks(){
  }
 }
 function flashChoke(){
+ rackUI.flash();
  $('chokeNow').classList.add('hit');clearTimeout(chokeTimer);
  chokeTimer=setTimeout(()=>$('chokeNow').classList.remove('hit'),85);
 }
@@ -1922,7 +2201,7 @@ let lastPointerButton;
 document.addEventListener('pointerdown',e=>lastPointerButton=e.target.closest('button'));
 document.addEventListener('keydown',e=>{
  if(e.key==='Tab')lastPointerButton=null;
- if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||$('modal').open||e.target.matches('input,select'))return;
+ if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||$('modal').open||$('scopeDialog').open||e.target.closest('input,select,[data-part]'))return;
  if(e.code==='Space'&&(e.target.tagName!=='BUTTON'||lastPointerButton===e.target)){
   e.preventDefault();toggle();
  }
@@ -2175,7 +2454,535 @@ function drawLanes(){
  $('timeline').removeAttribute('aria-busy');updateCursor();
 }
 
-art();makeTaps();changed();
+const rackUI=(()=>{
+
+ // Positions are in millimetres from the upper left. Cap and plug sizes are for a front-view fit check.
+ const W=+(54*5.08-.30).toFixed(2),H=128.5, displayBox={x:172,y:11,w:95,h:54};
+ const ivory='#f7f5eb',amber='#f2c168',mint='#78ebce',red='#ff916c',ice='#a5c7ff';
+ const pots=[[0,SHAPE_B,1,3,25,26,28],[12,13,15,16,17,18,20]];
+ const TRIM=control.length,MUTE=TRIM+1;
+ const pages=[
+  ['PLAY',[8,6,7,23,24]],['PITCH',[8,9,30,29,5]],['VOICE',[6,7,10,39,MUTE]],
+  ['BODY',[23,24,31,32,33]],['TONE',[14,19,35,36,TRIM]],['PATH',[MUTE+1,MUTE+2,MUTE+3,MUTE+4,MUTE+5]],
+  ['WAVE',[0,SHAPE_B,PM_WAVE,2,WAVE_RANGE]]
+ ];
+ const pageSymbols=['▶','↗','∿','◈','≋','⇢','⊓'];
+ const views=['Voice','Stages','Levels','EQ','CV','Waves'];
+ const playKey='modularcore.forge.play.2',defaults=pages[0][1].slice();
+ const encId=j=>pages[page][1][j];
+ const shortNames={0:'Shape A',1:'B ratio',2:'B fine',3:'PM',4:'B level',6:'Unison',10:'Bus',12:'Ring',22:'Noise',23:'Colour',24:'Length',25:'C ratio',26:'C → B',28:'Self PM',30:'Time',31:'R1 sign',32:'R2 tune',33:'R2 feed',34:'R2',35:'Link',36:'High',37:'Ext in',38:'A level',39:'Ring mix',40:'R1'};
+ const routeNames=['B','Strike','Ring','EQ','Drive','Sub'];
+ const nameOf=i=>i>=MUTE?routeNames[i-MUTE]:i===TRIM?'Trim':i===18&&P.knobs[35]?'Low':shortNames[i]||control[i][0];
+ const fullName=i=>i>=MUTE?routeNames[i-MUTE]+' path':i===TRIM?'Upper trim':i===18&&P.knobs[35]?'Low gain':control[i][0];
+ const valueOf=i=>i>=MUTE?+!P.muted[i-MUTE]:i===TRIM?P.trim:P.knobs[i];
+ const format=i=>i>=MUTE?(valueOf(i)?'ON':i>=MUTE+2&&i<=MUTE+4?'BYP':'OFF'):i===TRIM?unit(P.trim,'dB'):display(i,P.knobs[i]);
+ const isBinary=i=>i>=MUTE||(i!==6&&switches.includes(i));
+ const range=i=>i>=MUTE?[0,1]:i===TRIM?[-16,16]:control[i].slice(1,3);
+ const amount=i=>{const [a,b]=range(i);return (valueOf(i)-a)/(b-a)};
+ const tintFor=i=>i>=TRIM?mint:tint(i);
+ const jackOrder=[0,1,6,'ext','choke',3,12,2,13,'cpm',4,5,7,8,'wet',9,10,11,14,15,16];
+ const extraJacks={ext:['EXT IN','external'],choke:['CHOKE','choke'],cpm:['C → B',26],wet:['WET',15]};
+ const meterBars=[],encoders=[],dials=[],sliders=[],ports=[];
+ let active=false,page=6,view=5,last=null,frozen=null,cursor=512,flashTimer;
+ const svg=(x,y,content)=>`<g transform="translate(${x} ${y})">${content}</g>`;
+ const ink=(x,y,s,size=3.35,color=ivory)=>label(x,y,s,size,color,.105);
+ const disk=(r,fill,stroke='none',w=.18)=>`<circle r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
+ const box=(x,y,w,h,r,fill,stroke='none',sw=.18)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+ function part(id,type,x,y,w,h,title,html,slider=false){
+  return `<g id="${id}" data-part="${type}" data-w="${w}" data-h="${h}" transform="translate(${x} ${y})" tabindex="0" role="${slider?'slider':'button'}" ${slider?'aria-orientation="vertical"':''} aria-label="${title}"><title>${title}</title>${html}</g>`;
+ }
+ function defs(){
+  return `<defs>
+  <linearGradient id="plateTint" x2=".95" y2=".6"><stop stop-color="#23262a"/><stop offset=".46" stop-color="#16181b"/><stop offset="1" stop-color="#101214"/></linearGradient>
+  <linearGradient id="railCap" x2="0" y2="1"><stop stop-color="#aaa89c"/><stop offset=".13" stop-color="#595955"/><stop offset=".42" stop-color="#242427"/><stop offset=".58" stop-color="#0e0e10"/><stop offset=".85" stop-color="#303033"/><stop offset="1" stop-color="#060608"/></linearGradient>
+  <linearGradient id="nickel" x2=".85" y2=".55"><stop stop-color="#fffcef"/><stop offset=".32" stop-color="#777b7b"/><stop offset=".59" stop-color="#f6f7ed"/><stop offset="1" stop-color="#808285"/></linearGradient>
+  <radialGradient id="keycap" cx=".35" cy=".2" r=".79"><stop stop-color="#696964"/><stop offset=".49" stop-color="#383834"/><stop offset="1" stop-color="#141515"/></radialGradient>
+  <radialGradient id="dialCap" cx=".28" cy=".12" r="1"><stop stop-color="#515151"/><stop offset=".48" stop-color="#303132"/><stop offset=".87" stop-color="#191a1b"/><stop offset="1" stop-color="#08090a"/></radialGradient>
+  <g id="rackScrew">${box(-3.85,-1.7,7.7,3.4,1.7,'#040404','#535654')}${disk(2.78,'url(#nickel)','#020203')}${disk(2.28,'url(#keycap)','#c7c7bd')}${disk(2,'url(#nickel)')}${path('M-1.42 0H1.42M0 -1.42V1.42','#30302c',.66)}</g>
+  <g id="rackJack">${disk(4.68,'#040506','#838278')}${path('M-2.27 -3.93H2.27L4.54 0 2.27 3.93H-2.27L-4.54 0Z','#ebe9dc',.17).replace('fill="none"','fill="url(#nickel)"')}${disk(3.63,'#181919')}${disk(3.29,'url(#nickel)','#ddddd6')}${disk(2.57,'#303130','#f0ead4')}${disk(2.09,'#040506','#181a1b')}</g>
+  <g id="rackPlug">${disk(5,'#1c1e1e','#030303')}${disk(4.6,'url(#dialCap)','#595a55')}${disk(3.5,'#080808','currentColor',.55)}${disk(2.9,'url(#keycap)')}${disk(1.7,'currentColor')}</g>
+  </defs>`;
+ }
+ function plate(){
+  let s=defs()+box(0,0,W,H,.5,'url(#plateTint)','#5b5c5b',.26);
+  for(const x of [7.5,7.5+51*5.08])for(const y of [3,125.5])
+   s+=svg(x,y,`<use href="#rackScrew" transform="rotate(${x<20?18:-12})"/>`);
+  for(const side of [0,1]){
+   let lines='';
+   for(let j=0;j<7;j++){
+    const a=2.7+j*.49,b=1.36+j*.95;
+    lines+=path(`M14 ${a}H36C57 ${a} 58 ${b} 73 ${b}S93 ${7.95-a} 102 ${7.95-a}S113 ${a} 122 ${a}`,amber,.2);
+   }
+   s+=`<g transform="${side?`translate(${W} 0) scale(-1 1)`:''}">${lines}</g>`;
+  }
+  s+=label(W/2,6.65,'FORGE',6.9,ivory,1.72);
+  s+=svg(W/2-14,118,logo.replace(/ id="[^"]+"/g,''));
+  s+=path(`M4 8.5H270M4 100.2H270M169 10V98M4 56H166`,'#8e764a',.19);
+  for(const [x,w,c] of [[4,55,amber],[59.7,53.8,amber],[114.2,17.4,ice],[132.3,34.4,red]]){
+   s+=box(x,10,w,44.5,1.05,'#06080a','#393a38');
+   s+=path(`M${x+1} 10.1h${w-2}`,c,.28);
+  }
+  s+=box(148.8,57.7,18,41,1,'#0e1113')+box(170.5,9.72,98,56.58,1.42,'#030507','#666968',.23);
+  s+=box(4,101.4,266,16,1.2,'#090b0d','#2d3034');
+  for(const [x,span] of [[13,105],[W-13,-105]]){
+   s+=path(`M${x} 120.7h${span}`,amber,.22)+svg(x+span,120.7,disk(.68,'none',amber,.28));
+  }
+  return s;
+ }
+ function fader(i,j){
+  const c=tintFor(i);
+  let html=box(-8.6,-16.5,17.2,37,0,'transparent')+ink(0,-19.5,channelLabels[j],3.52)
+   +box(-1.07,-17,2.14,34,1,'#030404','#4d504f',.22)+path('M-.42 -16V16','#131618',.42);
+  for(let n=0;n<=20;n++)html+=path(`M-7 ${15-1.5*n}h${n%5?1.45:2.55}`,n%5?'#92938e':c,n%5?.15:.31);
+  for(let n=0;n<21;n++)html+=box(5.6,14.55-n*1.5,1.22,1.02,.08,n>=19?'#f86a48':n>=16?amber:mint);
+  html+=`<rect class="mask" x="5.52" y="-15.6" width="1.4" height="31.5" fill="#131819" fill-opacity=".92"/>
+  <g class="thumb">${box(-4.3,-2.36,9.2,6.65,.8,'#000')}${box(-4.5,-3.18,9,6.36,.68,'url(#railCap)','#040507',.26)}
+  ${path('M-3.94 0H3.94',c,.75)}<rect class="halo" x="-4.6" y="-3.3" width="9.2" height="6.6" rx=".7" fill="none" stroke="${c}" stroke-width=".34"/></g>
+  <path class="mod" d="M-8.3 -1.1L-6.75 0 -8.3 1.1Z" fill="${mint}"/>`;
+  return part('level'+i,'fader',13.5+18.1*j,35,9,36.36,fullName(i),html,true);
+ }
+ function pot(i,x,y,j=-1){
+  const encoder=j>=0,c=encoder?mint:tintFor(i);
+  let html=disk(9,'transparent')+svg(.5,1.35,disk(6.7,'#0008'));
+  for(let k=0;k<=20;k++)html+=`<path d="M0 -8V${k%5?-7.35:-6.6}" transform="rotate(${-140+14*k})" stroke="${k%5?'#a89774':ivory}" stroke-width="${k%5?.17:.28}"/>`;
+  html+=`<path class="scaleArc" stroke="${c}" stroke-width=".48" stroke-linecap="round" fill="none"/>`;
+  const r=encoder?5:5.7;
+  html+=disk(r,'url(#dialCap)','#060607',.35);
+  for(let k=0;k<36;k++)html+=`<path d="M0 -${r}v1.1" transform="rotate(${k*10})" stroke="${encoder?'#cac9ba':'#0a0a0a'}" stroke-width=".44"/>`;
+  html+=disk(r-.78,encoder?'url(#nickel)':'url(#dialCap)',encoder?'#a7a492':'#555651',.11);
+  if(encoder)html+=disk(3.38,'#171b1c','#414642')+ink(0,1.48,j+1,4.35,ivory);
+  else html+=`<g class="hand">${box(-.48,-5.7,.96,4.98,.12,c)}</g>`+`<g class="potName">${ink(0,9.87,i===12?'RING':i===3?'PM INDEX':control[i][0],3.27)}</g>`;
+  html+=`<circle class="mod" cy="-7.4" r=".68" fill="${mint}" stroke="#111" stroke-width=".17"/>
+   <circle class="halo" r="${r+.31}" fill="none" stroke="${c}" stroke-width=".35"/>`;
+  return part(encoder?'enc'+j:'pot'+i,encoder?'encoder':'pot',x,y,2*r,2*r,encoder?'Encoder '+(j+1):fullName(i),html,true);
+ }
+ function key(id,x,y,legend,symbol,color){
+  const html=`<g style="--lamp:${color}">${disk(6.2,'transparent')}${svg(.2,.48,disk(4.6,'#000'))}${disk(4.29,'#090a0b','#414442',.2)}
+   <circle class="pressFace" r="3.47" stroke="#131314" stroke-width=".21"/>
+   <circle class="halo" r="3.84" fill="none" stroke="${color}" stroke-width=".31"/>
+   <text class="symbol" y="1.3" text-anchor="middle" font-size="3.85" font-weight="bold" fill="${color}">${symbol}</text>
+   ${ink(0,7.69,legend,3.01)}</g>`;
+  return part(id,'key',x,y,9,9,legend,html);
+ }
+ function jack(id,j){
+  const title=(extraJacks[id]||jackSpecs[id])[0],out=j>=jackOrder.length-3;
+  const color=out?amber:j<5?red:mint;
+  const html=disk(6.7,'transparent')+(out?box(-5.65,-9.6,11.3,3.83,.56,amber)+disk(5.39,'none',amber,.24)+disk(4.94,'none',amber,.16):'')
+   +ink(0,-6.49,title,3.07,out?'#161419':ivory)
+   +`<use href="#rackJack" transform="rotate(${j*17%60})"/><circle r="1.65" class="lamp" fill="${color}"/>
+   <g class="plug" color="${color}"><use href="#rackPlug"/></g>
+   <circle r="5.49" fill="none" class="halo" stroke="${color}" stroke-width=".32"/>`;
+  return part('socket'+id,'jack',W/2+(j-10)*12.75,111.42,10,10,title,html);
+ }
+
+
+ function select(i){
+  last=i;
+ }
+ function setParam(i,v){
+  const [lo,hi]=range(i);v=clip(v,lo,hi);
+  if(i<TRIM){adjust(i,v);return}
+  last=i;
+  if(i===TRIM){
+   $('trim').value=Math.round(v*2)/2;
+   $('trim').dispatchEvent(new Event('input'));
+  }else if(Math.round(v)!==valueOf(i))$('bypass'+(i-MUTE)).click();
+  setHint(fullName(i)+' · '+format(i));
+ }
+ function tap(i){
+  select(i);drawDisplay();
+  if(isBinary(i))setParam(i,1-valueOf(i));
+  else if(i===6)setParam(i,(valueOf(i)+1)%3);
+  else if(i===1)modDialog(i);
+  else if(i===TRIM){
+   modal('Upper trim','<p>Adjust the upper output from −16 to +16 dB in half-decibel steps.</p>');
+   const input=$('trim').cloneNode();input.id='rackTrim';input.value=P.trim;
+   input.setAttribute('aria-label','Upper trim in dB');
+   input.oninput=()=>{setParam(i,+input.value);$('modalName').textContent='Upper trim · '+format(i)};
+   $('options').append(input);$('modalName').textContent='Upper trim · '+format(i);
+  }else precise(i);
+ }
+ function wire(node,id){
+  const fader=node.dataset.part==='fader',knob=()=>typeof id==='function'?id():id;
+  let drag;
+  const mod=()=>{
+   const i=knob();
+   if(cvDestinations.includes(i))modDialog(i);else tap(i);
+  };
+  node.oncontextmenu=e=>{e.preventDefault();drag=null;mod()};
+  node.onpointerdown=e=>{
+   if(e.button!==0||drag)return;
+   node.setPointerCapture(e.pointerId);
+   const i=knob(),mm=$('metal').getBoundingClientRect().width/W;
+   drag={pointer:e.pointerId,i,start:valueOf(i),y:e.clientY,moved:false,mm};
+   select(i);drawDisplay();
+   setHint(fullName(i)+' · '+format(i)+'  /  '+(control[i]?.[3]||'Drag to edit. Tap to change.'));
+  };
+  node.onpointermove=e=>{
+   if(!drag||drag.pointer!==e.pointerId)return;
+   const {y,i,start,mm}=drag,dy=y-e.clientY;
+   if(Math.abs(dy)<3&&!drag.moved)return;
+   drag.moved=true;
+   const [lo,hi]=range(i);
+   const travel=fader?30*mm:isBinary(i)?48:hi-lo<=16?Math.min(190,(hi-lo)*24):142;
+   const v=start+dy*(hi-lo)/(travel*(e.shiftKey?6:1));
+   if(valueOf(i)!==Math.round(v*(i===TRIM?2:1))/(i===TRIM?2:1))setParam(i,v);
+  };
+  node.onpointerup=e=>{
+   if(drag?.pointer!==e.pointerId)return;
+   const {i,moved,mm}=drag;drag=null;
+   if(moved)return;
+   if(fader){
+    const target=clip((node.getScreenCTM().f-e.clientY)/mm/30+.5)*100;
+    if(Math.abs(target-valueOf(i))>11){setParam(i,target);return}
+   }
+   tap(i);
+  };
+  node.onlostpointercapture=()=>{drag=null};
+  node.onclick=e=>{if(e.detail===0)tap(knob())};
+  node.onkeydown=e=>{
+   const i=knob(),[lo,hi]=range(i);
+   if(['Enter',' '].includes(e.key))e.shiftKey?mod():tap(i);
+   else if(e.key==='Home'||e.key==='End')setParam(i,e.key==='Home'?lo:hi);
+   else if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){
+    setParam(i,valueOf(i)+(['ArrowUp','ArrowRight'].includes(e.key)?1:-1)*(i===TRIM?.5:1));
+   }else return;
+   e.preventDefault();
+  };
+  return {node,hand:node.querySelector('.hand'),arc:node.querySelector('.scaleArc'),mod:node.querySelector('.mod'),thumb:node.querySelector('.thumb'),state:''};
+ }
+ function button(el,fn){
+  el.onclick=fn;
+  el.onkeydown=e=>{
+   if(['Enter',' '].includes(e.key)){e.preventDefault();if(!e.repeat)fn()}
+  };
+ }
+ function connect(id){
+  if(!extraJacks[id])return openJack(id);
+  const [name,target]=extraJacks[id];
+  if(typeof target==='number')return modDialog(target);
+  const menu=$(target);
+  modal(name,target==='external'?'<p>Feed the audio path before the resonators. File and live input controls are below the rack.</p>':'<p>Clear both delay memories with a trigger. The Choke key always works during playback.</p>');
+  group('options',Array.from(menu.options,o=>o.text),j=>{
+   menu.selectedIndex=j;menu.dispatchEvent(new Event('change'));
+   $('modal').close();
+   if(target==='external'&&j===4&&!sample)$('loadAudio').click();
+   if(target==='external'&&j===5)$('arm').focus();
+   if(target==='choke'&&j===3)$('sequence').scrollIntoView({block:'nearest'});
+  });
+  press('options',menu.selectedIndex);
+ }
+ function choosePage(j){
+  page=j;last=null;
+  if(j===6)setView(5);
+  pages.forEach((p,n)=>$('page'+n).setAttribute('aria-pressed',j===n));
+  setHint(pages[j][0]+'  /  '+pages[j][1].map(fullName).join('  ·  '));
+  refresh();
+ }
+ function mapPlay(){
+  modal('Play encoders','<p>Choose five favourites for the silver encoders. The fixed pages stay available. Assignments are shared across sounds in this browser.</p>');
+  const selects=pages[0][1].map((id,j)=>{
+   const el=document.createElement('select');el.setAttribute('aria-label','Play encoder '+(j+1));
+   for(let i=0;i<MUTE+6;i++)el.add(new Option((j+1)+'   /   '+fullName(i),i));
+   el.value=id;$('options').append(el);
+   return el;
+  });
+  group('options',['Apply','Restore defaults'],j=>{
+   if(j){selects.forEach((el,k)=>el.value=defaults[k]);return}
+   pages[0][1]=selects.map(el=>+el.value);
+   $('modal').close();choosePage(0);
+   try{localStorage.setItem(playKey,JSON.stringify(pages[0][1]))}catch{setHint('Play assignments are active for this session.')}
+  });
+ }
+ function createPanel(){
+  const face=$('metal');
+  face.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  let s=plate();
+  channelIds.forEach((i,j)=>s+=fader(i,j));
+  pots.forEach((row,n)=>row.forEach((i,j)=>s+=pot(i,13.4+20.65*j,68+21*n)));
+  s+=key('view',157.8,68,'VIEW','↻',mint)+key('chokeKey',157.8,89,'CHOKE','×',red);
+  for(let j=0;j<5;j++)s+=pot(null,displayBox.x+(j+.5)*19,75,j);
+  [0,6,1,2,3,4,5].forEach((j,n)=>s+=key('page'+j,179+13.5*n,90.65,pages[j][0],pageSymbols[j],j?ivory:amber));
+  jackOrder.forEach((id,j)=>s+=jack(id,j));
+  face.innerHTML=s;
+  const {x,y,w,h}=displayBox;
+  Object.assign($('glass').style,{left:x/W*100+'%',top:y/H*100+'%',width:w/W*100+'%',height:h/H*100+'%'});
+  channelIds.forEach(i=>{
+   const el=$('level'+i);
+   sliders.push(wire(el,i));meterBars.push(el.querySelector('.mask'));
+  });
+  pots.flat().forEach(i=>dials.push(wire($('pot'+i),i)));
+  for(let j=0;j<5;j++)encoders.push(wire($('enc'+j),()=>encId(j)));
+  button($('view'),nextView);
+  button($('chokeKey'),()=>playing?$('chokeNow').click():setHint('Play the loop to choke the resonators.'));
+  pages.forEach((_,j)=>button($('page'+j),()=>choosePage(j)));
+  const play=$('page0');
+  play.querySelector('title').textContent='Play · Hold to assign encoders';
+  let mapTimer;
+  play.onpointerdown=e=>{
+   if(e.button)return;
+   play.setPointerCapture(e.pointerId);
+   mapTimer=setTimeout(mapPlay,550);
+  };
+  play.oncontextmenu=e=>e.preventDefault();
+  play.onlostpointercapture=()=>clearTimeout(mapTimer);
+  jackOrder.forEach(id=>{
+   const el=$('socket'+id);ports.push(el);button(el,()=>connect(id));
+  });
+  try{
+   const mapped=localStorage.getItem(playKey);
+   let saved=JSON.parse(mapped??localStorage.getItem('modularcore.forge.play.1'));
+   // Older maps used 41 for Trim and 42–47 for the six route switches.
+   if(!mapped&&Array.isArray(saved))saved=saved.map(i=>i>=41?i+TRIM-41:i);
+   if(Array.isArray(saved)&&saved.length===5&&saved.every(i=>Number.isInteger(i)&&i>=0&&i<MUTE+6))pages[0][1]=saved;
+  }catch{}
+  $('page'+page).setAttribute('aria-pressed','true');
+ }
+ function syncControl(ui,i){
+  const {node,hand,arc:scale,mod,thumb}=ui;
+  const state=[i,valueOf(i),P.knobs[35],P.cv[i]].join('/');
+  if(state!==ui.state){
+   ui.state=state;
+   const [lo,hi]=range(i),v=amount(i);
+   node.setAttribute('aria-label',fullName(i));node.setAttribute('aria-valuenow',valueOf(i));
+   node.setAttribute('aria-valuetext',format(i));node.setAttribute('aria-valuemin',lo);node.setAttribute('aria-valuemax',hi);
+   node.querySelector('title').textContent=fullName(i)+' · '+format(i);
+   if(thumb)thumb.setAttribute('transform',`translate(0 ${15-30*v})`);
+   else{
+    const ang=degrees(v*100),zero=lo<0?0:-140;
+    hand?.setAttribute('transform',`rotate(${ang})`);
+    scale.setAttribute('d',ang===zero?'':arc(zero,ang,6.43));
+    if(i===18&&hand)node.querySelector('.potName text').textContent=P.knobs[35]?'LOW GAIN':'BANDS';
+   }
+   mod.style.display=P.cv[i]?'':'none';
+  }
+  if(P.cv[i]){
+   const t=fraction(i,info.k[i]);
+   mod.setAttribute('transform',thumb?`translate(0 ${15-30*t})`:`rotate(${degrees(t*100)})`);
+  }
+ }
+ function refresh(){
+  if(!active)return;
+  sliders.forEach((ui,j)=>{
+   syncControl(ui,channelIds[j]);
+   const peak=info.meters?.[j]||0;
+   meterBars[j].setAttribute('height',31.5*clip(-20*Math.log10(peak+1e-8)/54));
+  });
+  dials.forEach((ui,j)=>syncControl(ui,pots[Math.floor(j/7)][j%7]));
+  encoders.forEach((ui,j)=>syncControl(ui,encId(j)));
+  ports.forEach((el,j)=>{
+   const id=jackOrder[j];
+   const lit=id==='ext'?P.external&&(P.external!==5||stream):id==='choke'?P.choke:
+    extraJacks[id]?P.cv[extraJacks[id][1]]:id===1?(P.gateMode||info.gate):id===0?(P.root||running):
+    jackNodes[id].getAttribute('aria-pressed')==='true';
+   el.setAttribute('aria-pressed',!!lit);
+  });
+  drawDisplay();
+ }
+ function flash(){
+  if(!active)return;
+  $('chokeKey').classList.add('lit');clearTimeout(flashTimer);
+  flashTimer=setTimeout(()=>$('chokeKey').classList.remove('lit'),100);
+ }
+
+
+ const ctx=$('lcd').getContext('2d'),large=$('scopeLarge').getContext('2d');
+ function textLCD(x,y,s,c=ivory,size=26,align='left',max=900){
+  ctx.fillStyle=c;ctx.font=`700 ${size}px Menlo,Consolas,monospace`;ctx.textAlign=align;
+  ctx.fillText(String(s).toUpperCase(),x,y,max);
+ }
+ function fill(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+ function line(x1,y1,x2,y2,c,w=2){
+  ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+ }
+ function history(m,n,i){
+  // The DSP returns an unrotated ring and the next sample position.
+  if(n<2)return m.outputs?.[n*1024+(((m.previewEnd??m.total)+i)&1023)]||0;
+  return m.scope?.[(n-2)*128+((m.ptr+i)&127)]||0;
+ }
+ function traceLCD(m,n,y,scale,color){
+  const count=n<2?1024:128;
+  ctx.beginPath();
+  for(let i=0;i<count;i++)ctx.lineTo(24+i*902/(count-1),y-scale*history(m,n,i));
+  ctx.strokeStyle=color;ctx.lineWidth=n===1?3.4:2.5;
+  ctx.lineJoin='round';ctx.stroke();
+ }
+ function scope(m){
+  for(let j=0;j<=16;j++)line(24+j*56.375,66,24+j*56.375,313,j%4?'#142b2e':'#254147');
+  for(let j=0;j<=8;j++)line(24,66+j*31,926,66+j*31,j===4?'#396064':'#173337');
+  ctx.save();ctx.beginPath();ctx.rect(22,65,906,251);ctx.clip();
+  if(view===0){
+   let peak=.2;
+   for(let j=0;j<m.outputs?.length;j++)peak=Math.max(peak,Math.abs(m.outputs[j]));
+   traceLCD(m,1,190,115/peak,mint);traceLCD(m,0,190,115/peak,amber);
+  }else{
+   for(let n=0;n<3;n++)traceLCD(m,n+2,107+83*n,75,[amber,mint,red][n]);
+  }
+  ctx.restore();
+  if(frozen){
+   const count=view===0?1024:128,x=24+cursor*902/(count-1);
+   line(x,63,x,316,ivory,2);
+   const v=n=>history(m,n,cursor).toFixed(3);
+   $('measure').textContent=(cursor*(view===0?1:8)/48).toFixed(2)+' ms  ·  '+(view===0?'Upper '+v(0)+'   Sub '+v(1):'Osc '+v(2)+'   Excite '+v(3)+'   Ring '+v(4));
+  }
+ }
+ function levelsLCD(m){
+  channelLabels.forEach((s,j)=>{
+   const x=74+j*100,p=m.meters?.[j]||0,t=clip(1+20*Math.log10(p+1e-8)/54),i=channelIds[j];
+   for(let a=0;a<15;a++)fill(x-31,231-a*11,62,8,a>=15*t?'#1d3334':a>12?red:a>10?amber:mint);
+   textLCD(x,270,s,tintFor(i),23,'center',94);
+   textLCD(x,305,display(i,Math.round(m.k[i])),ivory,26,'center');
+  });
+ }
+ function modLCD(m){
+  const ids=cvDestinations.filter(i=>P.cv[i]);
+  if(!ids.length)textLCD(475,200,'No CV connected',mint,32,'center');
+  const start=Math.max(0,ids.indexOf(last)-4);
+  ids.slice(start,start+5).forEach((id,j)=>{
+   const y=96+j*50,a=fraction(id,P.knobs[id]),b=fraction(id,m.k[id]);
+   textLCD(24,y,fullName(id),tintFor(id),26,'left',175);
+   textLCD(212,y,cvNames[P.cv[id]],ivory,24,'left',196);
+   fill(434,y-15,323,8,'#243b3d');
+   fill(434+Math.min(a,b)*323,y-16,Math.abs(a-b)*323,10,mint);
+   fill(434+a*323,y-26,3,28,ivory);fill(434+b*323,y-23,6,23,mint);
+   textLCD(920,y,unit(P.depth[id],'%'),mint,26,'right');
+  });
+ }
+ function drawDisplay(){
+  if(!active)return;
+  const m=frozen||info,wave=view<2;
+  fill(0,0,950,540,'#061214');fill(0,0,950,56,'#0d2021');
+  textLCD(23,39,views[view],ivory,32);
+  if(view===5)textLCD(168,38,P.knobs[WAVE_RANGE]?'SIN · TRI · SAW · SQR · PULSE':'SIN · SAW',mint,24);
+  if(view===0){textLCD(182,38,'● Upper',amber);textLCD(326,38,'● Sub',mint)}
+  if(view===1){textLCD(182,38,'● Osc',amber);textLCD(302,38,'● Excite',mint);textLCD(467,38,'● Ring',red)}
+  if(view===2)textLCD(199,38,'−54 … 0 dB',mint);
+  if(view===3)textLCD(125,38,'40 Hz — 10 kHz',mint);
+  if(view===4)textLCD(119,38,cvDestinations.filter(i=>P.cv[i]).length+' routes',mint);
+  textLCD(927,39,(frozen?'HOLD':running?'LIVE':'PREVIEW')+' / '+pages[page][0],frozen?red:mint,26,'right');
+  if(wave)scope(m);
+  if(view===2)levelsLCD(m);
+  if(view===3){
+   ctx.drawImage($('curve'),21,60,468,189,25,108,900,206);
+   textLCD(24,93,$('eqRead').textContent,mint,25);
+   const k=m.k,fc=focusHz(k[16]),sep=2**(k[17]/24);
+   textLCD(926,93,P.muted[3]?'BYPASS':Math.round(fc/sep)+' / '+Math.round(fc*sep)+' Hz',ivory,25,'right');
+  }
+  if(view===4)modLCD(m);
+  if(view===5)ctx.drawImage($('wavePlot'),25,65);
+  line(24,325,926,325,'#375255');
+  const sub=keyName(Math.round(info.inputMidi??scores[P.scene].key));
+  const read=last===null?$('recipe').selectedOptions[0]?.text||'FORGE':fullName(last)+'   '+format(last);
+  textLCD(23,367,read,last===null?amber:tintFor(last),29,'left',485);
+  textLCD(546,367,sub,mint,28,'center');
+  fill(586,344,11,23,info.gate?mint:'#354040');
+  const step=Math.floor(32*(info.pos||0));
+  textLCD(631,367,step<16?'1':'2',ivory,26,'center');
+  for(let n=0;n<16;n++)fill(668+n*16.4,348,12,17,n===step%16?amber:n%4?'#2b4240':'#577473');
+  fill(0,389,950,151,'#0d2325');
+  for(let j=0;j<5;j++){
+   const id=encId(j),x=95+190*j,c=tintFor(id);
+   if(j)fill(x-96,406,2,117,'#34504c');
+   textLCD(x,438,nameOf(id),c,27,'center',171);
+   textLCD(x,488,format(id),ivory,36,'center',166);
+   fill(x-74,511,148,5,'#213e40');
+   fill(x-74,511,148*amount(id),5,c);
+   if(P.cv[id])fill(x-76+148*fraction(id,info.k[id]),504,5,18,mint);
+  }
+  $('lcd').setAttribute('aria-label',views[view]+' · '+pages[page][0]+' · '+read);
+  if($('scopeDialog').open){
+   large.drawImage($('lcd'),0,0);
+   $('freeze').hidden=!wave;$('freeze').textContent=frozen?'Release':'Freeze';
+   $('scopePlay').textContent=running?'Stop':'Play loop';
+   $('scopeView').textContent='View · '+views[view];
+   if(!frozen)$('measure').textContent=wave?'21.33 ms  ·  Tap a trace to inspect':'';
+  }
+ }
+ function setView(index){
+  view=index;frozen=null;
+  $('view').setAttribute('aria-label','View · '+views[view]);
+ }
+ function nextView(){
+  setView((view+1)%views.length);
+  setHint(['Upper and Sub · 21.33 ms, shared vertical scale','Osc, Excite, Ring · 21.33 ms, top to bottom','Nine source and return meters','EQ response before compensation','CV sources and signed depths · Select a control to bring its route into view','One cycle each of A, B and the modulation waveform before PM Index'][view]);
+  drawDisplay();
+ }
+ function zoomScreen(){
+  $('scopeDialog').showModal();drawDisplay();
+ }
+ function freeze(index){
+  if(view>=2)return;
+  frozen??=info;cursor=clip(Math.round(index),0,view===0?1023:127);drawDisplay();
+ }
+ function setupScreen(){
+  $('glass').onclick=$('scopeZoom').onclick=zoomScreen;
+  $('scopeClose').onclick=()=>$('scopeDialog').close();
+  $('scopeDialog').onclose=()=>{frozen=null;drawDisplay()};
+  $('scopeView').onclick=nextView;$('scopePlay').onclick=toggle;
+  $('freeze').onclick=()=>{if(frozen){frozen=null;drawDisplay()}else freeze(view?64:512)};
+  const canvas=$('scopeLarge');
+  canvas.onpointerdown=e=>{
+   canvas.setPointerCapture(e.pointerId);
+   inspect(e);
+  };
+  function inspect(e){
+   const r=canvas.getBoundingClientRect();
+   freeze(((e.clientX-r.left)*950/r.width-24)/902*(view?127:1023));
+  }
+  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))inspect(e)};
+  canvas.onkeydown=e=>{
+   if(view>=2)return;
+   if(e.key==='Enter')$('freeze').click();
+   else if(e.key==='ArrowRight'||e.key==='ArrowLeft')freeze((frozen?cursor:view?64:512)+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?10:1));
+   else return;
+   e.preventDefault();
+  };
+ }
+
+
+ const movable=[];
+ function layout(show){
+  active=show;
+  document.body.classList.toggle('rackMode',show);
+  $('rackStudy').hidden=$('rackIO').hidden=!show;
+  $('toRack').setAttribute('aria-pressed',show);$('toEditor').setAttribute('aria-pressed',!show);
+  $('format').textContent=show?'54 HP · 3U · Complex oscillator':'Three oscillators · Nine faders · Twin resonators';
+  for(const [el,home,to] of movable){
+   if(show)$(to).append(el);else home.after(el);
+  }
+  $('value').hidden=true;
+  setHint(show?'Wave shows A, B and the signal that bends A. Drag to sweep or tap a shape to choose a waveform.':'Drag a control, tap a value for exact entry or right-click for CV.');
+  refresh();
+ }
+ function init(){
+  createPanel();setupScreen();setView(view);
+  for(const [selector,to] of [['#play','rackTransport'],['#hold','rackTransport'],['#scene','rackScene'],['#recipe','rackRecipe'],
+   ['.follow','rackFollow'],['#levelText','rackLevel'],['#hint','rackHint'],['.xPatch','rackIO'],['.xFoot','rackIO']]){
+   const el=selector==='#levelText'?$('level').parentElement:document.querySelector(selector);
+   const home=document.createComment(to);el.before(home);movable.push([el,home,to]);
+  }
+  $('goView').onclick=nextView;
+  $('goMix').onclick=()=>$('panRail').scrollLeft=0;
+  $('goScreen').onclick=()=>$('panRail').scrollLeft=$('panRail').scrollWidth;
+  $('rackZoom').onclick=()=>{
+   const pane=$('panRail'),right=pane.scrollLeft>0;
+   const bigger=pane.classList.toggle('large');
+   $('rackZoom').textContent=bigger?'Fit ↙':'Enlarge ↗';
+   $('rackZoom').setAttribute('aria-pressed',bigger);
+   if(right)pane.scrollLeft=pane.scrollWidth;
+  };
+  $('plugTest').onclick=()=>$('plugTest').setAttribute('aria-pressed',$('metal').classList.toggle('plugged'));
+  $('playMap').onclick=mapPlay;
+  $('toRack').onclick=()=>layout(true);
+  $('toEditor').onclick=()=>layout(false);
+  layout(location.hash!=='#editor');
+  if(innerWidth<680&&active)$('goScreen').click();
+ }
+ return {get active(){return active},init,select,refresh,flash};
+
+})();
+
+art();makeTaps();rackUI.init();changed();
 </script>
 </body>
 </html>

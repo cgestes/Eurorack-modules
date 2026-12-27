@@ -14,7 +14,7 @@ const assert=require('node:assert/strict');
   page.on('pageerror',e=>errors.push(String(e)));
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
   page.on('request',req=>{if(/^https?:/.test(req.url()))errors.push(req.url())});
-  await page.goto(pathToFileURL(join(__dirname,'forge.html')).href);
+  await page.goto(pathToFileURL(join(__dirname,'forge.html')).href+'#editor');
   const ready=()=>page.waitForFunction(()=>traceData&&!$('timeline').hasAttribute('aria-busy'));
   const select=(id,v)=>page.selectOption('#'+id,String(v));
   const index=(id,i)=>page.selectOption('#'+id,{index:i});

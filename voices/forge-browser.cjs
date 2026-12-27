@@ -13,7 +13,7 @@ const assert=require('node:assert/strict');
   page.on('pageerror',e=>errors.push(String(e)));
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
   page.on('request',req=>{if(/^https?:/.test(req.url()))errors.push(req.url())});
-  await page.goto(pathToFileURL(join(__dirname,'forge.html')).href);
+  await page.goto(pathToFileURL(join(__dirname,'forge.html')).href+'#editor');
   await page.waitForFunction(()=>info.scope?.length===768);
   await page.waitForSelector('#cvLane16');
   if(process.argv.includes('--write'))await page.screenshot({path:join(__dirname,'forge.png'),fullPage:true});
@@ -62,7 +62,7 @@ const assert=require('node:assert/strict');
    await page.click('#bypass'+i);await page.click('#solo'+i);
    assert.equal(await page.evaluate(()=>P.monitor),0);
   }
-  for(let i=0;i<12;i++){
+  for(let i=0;i<14;i++){
    await page.click('#jack'+i);
    await group('options',1);
    if(await page.locator('#modal').isVisible()){
@@ -70,8 +70,8 @@ const assert=require('node:assert/strict');
    }
    assert.equal(await page.locator('#jack'+i).getAttribute('aria-pressed'),'true');
   }
-  assert(await page.evaluate(()=>P.depth[7]===-21&&P.cv[7]===1&&P.exciter===1));
-  for(const [i,m] of [[12,6],[13,7],[14,1]]){
+  assert(await page.evaluate(()=>P.depth[7]===-21&&P.cv[7]===1&&P.exciter===1&&P.cv[41]===1&&P.cv[42]===1));
+  for(const [i,m] of [[14,6],[15,7],[16,1]]){
    await page.click('#jack'+i);assert.equal(await page.evaluate(()=>P.monitor),m);await audible();
   }
   assert(await page.evaluate(()=>playing.node===window.firstNode&&info.total>2048));
@@ -110,6 +110,6 @@ const assert=require('node:assert/strict');
   await page.tap('#zoom');assert(await page.evaluate(()=>document.querySelector('.viewport').scrollLeft>0));
   await page.tap('#mobile');
   assert.deepEqual(errors,[]);
-  console.log('Chrome passed · worklet signal, 22 controls, taps, bypasses, all 15 jacks, storage, WAV, 7 patterns, touch, 12 widths');
+  console.log('Chrome passed · worklet signal, 22 controls, taps, bypasses, all 17 editor jacks, storage, WAV, 7 patterns, touch, 12 widths');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

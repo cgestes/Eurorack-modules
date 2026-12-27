@@ -6,6 +6,7 @@ const html=readFileSync(file('forge.html'),'utf8');
 const core=html.split('<script id="core">')[1].split('</script>')[0];
 const recipesText='const recipes=['+html.split('const recipes=[')[1].split('let P=applyRecipe')[0];
 const {patch,scenes,control,backing,engine,SR,printLoop,wav,recipes,applyRecipe}=Function(core+recipesText+';return {patch,scenes,control,backing,engine,SR,printLoop,wav,recipes,applyRecipe}')();
+const {oscillatorWave,pmSource,cvDestinations,SHAPE_B,PM_WAVE,WAVE_RANGE}=Function(core+';return {oscillatorWave,pmSource,cvDestinations,SHAPE_B,PM_WAVE,WAVE_RANGE}')();
 const chimere=readFileSync(file('chimere.html'),'utf8');
 assert.equal(core.split('/* begin classic */')[1].split('/* end classic */')[0],chimere.split('/* begin classic */')[1].split('/* end classic */')[0]);
 assert(!/recipe|preset|weights\(|\.mode\b|\.voice\b/i.test(core));
@@ -27,6 +28,46 @@ function capture(p,length=16000){
  return taps;
 }
 const from=i=>applyRecipe(patch(),i);
+// Check each landmark away from the corrected edges and the joins across the sweep.
+const wave=(p,x)=>oscillatorWave(p,1/1024,Math.sin(2*Math.PI*p),x,1);
+for(const [x,expected] of [[0,Math.SQRT1_2],[.25,.5],[.5,.75],[.75,1]]){
+ assert(Math.abs(wave(.125,x)-expected)<1e-10);
+}
+assert(Math.abs(wave(.25,1)+1/7)<1e-10);
+for(const x of [0,.125,.25,.375,.5,.625,.75,.875,1]){
+ const cycle=Array.from({length:1024},(_,j)=>wave(j/1024,x));
+ assert(peak(cycle)<=1 && Math.abs(cycle.reduce((sum,v)=>sum+v,0))<1e-9);
+ if(x===1){
+  // Sample between the smoothed edges to measure the duty cycle.
+  const high=Array.from({length:128},(_,i)=>wave((i+.5)/128,x)>0);
+  assert.equal(high.filter(Boolean).length,16);
+ }
+}
+for(const x of [.25,.5,.75])for(let i=0;i<1024;i++){
+ assert(Math.abs(wave(i/1024,x-1e-8)-wave(i/1024,x+1e-8))<.0001);
+}
+assert.equal(pmSource(-.5,1,.5),.25);
+const ghost=from(13);
+ghost.cv.fill(0);
+assert.equal(ghost.knobs[4]+ghost.knobs[27],0);
+assert.equal(ghost.knobs[WAVE_RANGE],1);
+const ghostOsc=(b,mix,index=26)=>{
+ ghost.knobs[SHAPE_B]=b;ghost.knobs[PM_WAVE]=mix;ghost.knobs[3]=index;
+ return capture(ghost)[0];
+};
+const sineB=ghostOsc(0,0);
+assert(equal(sineB,ghostOsc(100,0)));
+assert(equal(sineB,ghostOsc(0,100)));
+assert(!equal(sineB,ghostOsc(100,100)));
+assert(equal(ghostOsc(100,0,0),ghostOsc(100,100,0)));
+ghost.knobs[38]=0;ghost.knobs[4]=100;
+const soloB=ghostOsc(75,0);
+ghost.knobs[0]=100;
+assert(equal(soloB,ghostOsc(75,100)));
+assert(!equal(soloB,ghostOsc(25,100)));
+ghost.knobs[4]=0;ghost.knobs[27]=100;
+assert(!equal(ghostOsc(25,0),ghostOsc(75,0)));
+console.log('Full wave landmarks and continuity · independent shapes · pre-fader PM blend · ring input');
 const start=from(5),stem=capture(start);
 for(let index=0;index<6;index++){
  const p=from(5);p.muted[index]=true;
@@ -79,6 +120,14 @@ for(let i=22;i<control.length;i++){
 }
 // In ADD mode the A, B and product channels sum independently. C has no direct path.
 const mixer=from(11);
+// The scope must contain the last 1,024 samples of the actual upper and sub taps,
+// including when the renderer stops partway through the circular buffer.
+const monitor=engine(mixer,bank),output=new Float32Array(3850);
+const history=Array.from({length:6},()=>output.slice());
+monitor.step(output,history);
+const frame=monitor.info();
+for(let ch=0;ch<2;ch++)for(let n=0;n<1024;n++)
+ assert.equal(frame.outputs[ch*1024+((frame.total+n)&1023)],history[4+ch][frame.total-1024+n]);
 const osc=(a,b,product,depth=mixer.knobs[26])=>{
  const p=structuredClone(mixer);
  p.knobs[38]=a;p.knobs[4]=b;p.knobs[27]=product;p.knobs[26]=depth;
@@ -166,7 +215,7 @@ for(let i=0;i<recipes.length;i++){
 }
 for(const edge of [1,2]){
  const p=from(4);p.knobs=control.map(c=>c[edge]);p.trim=16;
- for(let i=0;i<control.length;i++)if(![1,5,6,29,31,35,39].includes(i)){p.cv[i]=1;p.depth[i]=100}
+ for(const i of cvDestinations){p.cv[i]=1;p.depth[i]=100}
  const e=engine(p,bank),x=new Float32Array(bank.n);e.step(x);
  assert(peak(x)<=.876);
 }
@@ -190,3 +239,19 @@ let at=0;
 for(const take of takes){expanded.set(take,at);at+=take.length}
 if(scan)console.log('Expanded reel [LUFS,dBTP]',meter(expanded));
 if(process.argv.includes('--write'))writeFileSync(file('forge-expanded.wav'),wav(expanded));
+
+// Compare the same modulated B through A at equal integrated loudness.
+if(scan){
+ const brostep=all[2],demo=new Float32Array(3*brostep.n);
+ for(const [i,mix] of [0,50,100].entries()){
+  const p=from(13);p.scene=2;p.monitor=6;p.knobs[PM_WAVE]=mix;
+  const take=printLoop(p,brostep),gain=10**((-22-meter(take)[0])/20);
+  const matched=take.map(x=>x*gain);
+  assert(peak(matched)<1);
+  const [lufs,tp]=meter(matched);
+  assert(Math.abs(lufs+22)<.2 && tp<0);
+  demo.set(matched,i*brostep.n);
+  console.log('Ghost B',mix+'% PM Wave',lufs,'LUFS',tp,'dBTP');
+ }
+ if(process.argv.includes('--write'))writeFileSync(file('forge-pm-wave.wav'),wav(demo));
+}
