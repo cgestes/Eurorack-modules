@@ -7,3 +7,20 @@ Press **Loop** on demo 33. Use the three-way switch under the SAG and Time knobs
 The proposed rear ribbon brings the punch, bass and texture from [BAMBAM Core](../bambam/README.md). Each front input replaces one feed. Send each layer to Fold, Grind or both. The two returns have separate levels. The [circuit guide](../bambam/docs/CIRCUITS.md) compares Classic with Fonderie and Split Grind.
 
 The [panel study](../bambam/panels/README.md) includes the 28 HP front and earlier 24 HP layout. The [A0.1 KiCad project](hardware/A0/Fracas.kicad_pro) covers the analog bench circuit. It predates the 28 HP controls and three-way SAG. Both projects share the [generator and connector tables](../../shared/bambam/A0/README.md) and [bench checks](../../shared/bambam/A0/BENCH.md).
+
+## Can Fracas be narrower?
+
+[Compare three layouts](../../prototypes/fracas-widths.html) · [Print the four A4 fit sheets](panels/output/pdf/Fracas-widths.pdf) · [View the drawings together](panels/output/Fracas-widths.png)
+
+The new 24, 22 and 18 HP proposals keep the two SAG pots, three switches, six independent sends and all ten jacks. The silent comparison moves the same controls on every panel. The playable pair above still uses the original 28 HP and earlier 24 HP fronts.
+
+| Front | With Scope / Compact | Minimum cap gap | What to try |
+|---|---|---|---|
+| 24 HP | 78 / 64 HP | 6.50 mm | Keep the centre switches and one patch row. Pull a plug from between two others with only 2 mm between heads. |
+| 22 HP | 76 / 62 HP | 8.00 mm | Start here. The top strip makes room for 13 mm SAG and Time caps. Try hitting the route keys over a full row of CV cables. |
+| 18 HP | 72 / 58 HP | 7.19 mm | Check the 8 mm sends and the central switches. The closest switch edges are 3.10 mm apart. |
+| 28 HP | 82 / 68 HP | 9.00 mm | Use the current front as a reference for grip and reach. |
+
+Print at 100% and check the 50 mm bars. Gaps assume 10 mm plugs and 8.5 mm switch envelopes. The two-row layouts use sideways jacks with all five lower jacks facing the same way. The preliminary fit check uses a centred 110 mm window, Alpha single, PJ301M12 and DW9 footprint bounds and provisional 9 mm square key bodies. Check actual parts, wiring, grip, dual legends and rail clearance before committing to a width.
+
+To reproduce the drawings from the repository root, run `node percussion/modules/fracas/panels/check.cjs` with Chrome and playwright-core, then `python3 percussion/modules/fracas/panels/fit.py` with Pillow, ReportLab and pypdf.

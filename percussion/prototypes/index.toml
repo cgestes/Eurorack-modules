@@ -21,6 +21,12 @@ modules = ["bambam", "fracas"]
 default_for = ["bambam", "fracas"]
 
 [[pages]]
+id = "fracas-widths"
+title = "Fracas · Compare 24, 22 and 18 HP panels"
+file = "fracas-widths.html"
+modules = ["fracas", "bambam"]
+
+[[pages]]
 id = "bambam-plus"
 title = "BAMBAM+ · Sound editor and 80 patches"
 file = "bambam-plus.html"

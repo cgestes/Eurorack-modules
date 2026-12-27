@@ -803,6 +803,7 @@ window.RACK_CATALOGUE = {
       "subject": "percussion",
       "prototypes": [
         "bambam-fracas",
+        "fracas-widths",
         "bambam-plus",
         "bambam-lab",
         "bambam-classic",
@@ -845,6 +846,7 @@ window.RACK_CATALOGUE = {
       "subject": "percussion",
       "prototypes": [
         "bambam-fracas",
+        "fracas-widths",
         "bambam-plus",
         "bambam-signal-flow"
       ]
@@ -2019,6 +2021,17 @@ window.RACK_CATALOGUE = {
         "fracas"
       ],
       "preview": "previews/bambam-fracas.webp"
+    },
+    {
+      "id": "fracas-widths",
+      "title": "Fracas · Compare 24, 22 and 18 HP panels",
+      "subject": "percussion",
+      "href": "prototypes/percussion/fracas-widths.html",
+      "modules": [
+        "fracas",
+        "bambam"
+      ],
+      "preview": "previews/fracas-widths.webp"
     },
     {
       "id": "bambam-plus",

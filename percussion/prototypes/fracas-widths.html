@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fracas · Three narrower panels</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f2f2e9;--mint:#9ae5c9;--soft:#aabbb7;--line:#354542}
+body{margin:0;background:#141e1e;color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+main{width:min(96%,1640px);margin:auto;padding:22px 0}
+header,nav,h2,.info,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:16px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(23px,2vw,34px);line-height:1.2;letter-spacing:-.04em}
+h1 span{color:var(--mint)}
+header p{font-size:14px;color:var(--soft);margin-top:5px}
+nav{gap:7px}
+button{color:inherit;background:#20302f;border:1px solid #455853;border-radius:6px;padding:9px 13px;font:600 13px system-ui;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--mint)}
+button[aria-pressed=true]{color:#102420;background:var(--mint);border-color:var(--mint)}
+#panels{display:flex;align-items:flex-start;gap:1.6%;padding:14px 0 16px;border-block:1px solid var(--line);overflow-x:auto;scroll-snap-type:x proximity}
+article{flex:none;width:calc(var(--mm) * 1% / 3.35);scroll-snap-align:start}
+h2{font-size:clamp(17px,1.45vw,22px);gap:9px;letter-spacing:-.02em;line-height:1.1;margin-bottom:12px}
+h2 span{color:var(--soft);font-size:.77em;font-weight:550;letter-spacing:0}
+h2 small,.measures,.legend,footer b{font:600 12px/1.5 ui-monospace,Menlo,monospace}
+h2 small{color:var(--mint);margin-left:auto;text-transform:uppercase}
+.face{display:block;width:100%;border-radius:3px;box-shadow:0 3px 6px #0005;user-select:none;-webkit-user-select:none}
+.face text{font-family:"Arial Narrow","Helvetica Neue",Arial,sans-serif;font-weight:750;pointer-events:none}
+.face .mono{font-family:Menlo,monospace}
+.face .part{cursor:pointer;outline:none}
+.face .knob{cursor:ns-resize;touch-action:none}
+.face .focusRing{opacity:0}
+.face .part:focus-visible .focusRing,.face .part:hover .focusRing{opacity:1}
+.info{margin:12px 0 5px;color:var(--mint);justify-content:space-between;font-size:14px;font-weight:650;gap:4px}
+.copy{max-width:48ch;color:#e0e5e0;font-size:14px;line-height:1.45}
+.measures{color:var(--soft);margin-top:9px}
+.legend{color:var(--mint);padding:14px 0 6px}
+footer{color:var(--soft);font-size:14px;max-width:98ch}
+footer b{color:#dbe9df}
+.print,.jump{display:none}
+[hidden]{display:none}
+@media(min-width:950px) and (max-width:1140px){h2 small{font-size:10px}.info{font-size:12px}.measures{font-size:11px}}
+@media(max-width:949px){
+  main{width:93%}header{gap:12px}nav{gap:5px}button{padding:9px;font-size:12px}
+  article{width:calc(var(--mm) * min(.76vw, 3.7px))}#panels{gap:16px}
+  h2{font-size:16px}h2 small{font-size:10px}.info{font-size:13px}.measures{font-size:11px}
+  .legend{font-size:11px}
+  .jump{display:flex;gap:8px;margin-bottom:12px}
+  .jump button{flex:1}
+}
+@media(max-width:480px){h2 span{font-size:12px}header p{font-size:12px}h2{gap:6px}}
+@page{size:A4 portrait;margin:14mm}
+@media print{
+  :root{color-scheme:light;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  body{background:white;color:#142522}
+  main,#panels,article{display:block;width:auto;border:0;padding:0;overflow:visible}
+  article{break-after:page;padding-top:6mm}
+  article:last-of-type{break-after:auto}
+  header,.legend,footer,.jump{display:none}
+  .print{display:block}
+  h2{font-size:18pt;margin-bottom:10mm}
+  h2:before{content:'FRACAS  /';color:#245e55}
+  h2 span,.info,.measures,h2 small,.copy{color:#142522;max-width:none}
+  .face{width:calc(var(--mm) * 1mm);height:128.5mm;margin:auto;box-shadow:none;border-radius:0;outline:.15mm solid #183732}
+  .face .focusRing{display:none}
+  .info{margin-top:8mm}
+  .print{margin-top:6mm;font-size:10pt}
+  .bar{border:solid #142522;border-width:0 .25mm .25mm;height:3mm;width:50mm;margin-top:8mm}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><h1><span>Fracas</span> / Three smaller panels</h1>
+  <p>Each panel keeps 20 pots, 6 route keys, 3 switches and 10 jacks.</p></div>
+  <nav aria-label="Comparison">
+    <button id="reference" aria-pressed="false">Add 28 HP</button>
+    <button id="plugs" aria-pressed="false">10 mm plugs</button>
+    <button id="print">Print 1:1</button>
+  </nav>
+</header>
+<nav class="jump" aria-label="Scroll to panel">
+  <button data-hp="24">24 HP</button><button data-hp="22">22 HP</button><button data-hp="18">18 HP</button>
+</nav>
+<section id="panels" aria-label="Front panels at a common scale"></section>
+<div class="legend" id="status" role="status"></div>
+<footer>Drag any pot or use the arrow keys. Tap a route key or a switch to change all the drawings together. Switches keep the shaft angles. Labels follow the selected circuit. <b>CL</b> means Classic, <b>FND</b> Fonderie and <b>SPL</b> Split. SAG runs before Fold, after Fold or on Bite / Focus alone.<br><br>
+These are silent front-panel studies. The two-row layouts assume sideways jack footprints. Gaps are measured edge to edge, assuming 10 mm plugs and 8.5 mm switch envelopes. Print at 100% and check with real caps and cables. Finger access, permanent legends and the parts behind the panel still need a physical check.</footer>
+</main>
+<script>
+'use strict';
+const $=sel=>document.querySelector(sel);
+const options=[
+  {hp:24,title:'Centre strip',copy:'Keep the familiar rows and the central switches. The knobs sit closer together and all ten plugs share one row.',
+   test:'Turn Fold B Send and flip the adjacent switches. Try unplugging Motion with both neighbours patched.'},
+  {hp:22,title:'SAG on top',copy:'Move the switches up with two larger SAG controls. Keep the six sends full size. The second jack row brings cables closer to the keys.',
+   test:'Hold SAG and turn Time. Reach the route keys over five patched CV inputs without brushing the sends.'},
+  {hp:18,title:'Paired columns',copy:'Read each effect down two columns. Six small plastic send knobs save space. The three centre switches are the tightest reach.',
+   test:'Try the centre switches beside Level. Sweep just one 8 mm send with both neighbours set halfway.'},
+  {hp:28,title:'Current layout',copy:'The reference keeps the original control positions, full-size sends and a single row of jacks.',
+   test:'Compare the space around each B Send, the switches and the outermost sockets against the smaller panels.'}
+];
+const colors=['#b96c06','#cd4522','#087568'], ink='#162620';
+const labels=[['Fold','Motion','Focus','Bias','Drive','Level'],['Push','Rectify','Peak','Res','Tone','Level'],
+              ['Fold','Slope','Motion','Bite','Heat','Level'],['Push','Split','Body','Teeth','Tone','Level']];
+const modes=[1,1,2],routes=[true,true,false,false,true,true];
+const knobs=[.28,.6,.7,.5,.75,.66,.68,.39,.61,.41,.72,.69,.65,.38,.7,.46,.31,.24,.63,.82];
+let plugged=false;
+const modeNames=()=>[['Classic','Fonderie'],['Classic','Split'],['Pre Fold','Post Fold',modes[0]?'Bite only':'Focus only']];
+const banks=['Fold','Grind','SAG'];
+const letter=i=>'ABC'[i%3];
+const width=hp=>+(hp*5.08-.3).toFixed(2);
+const spread=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
+
+// All dimensions are millimetres. Control IDs describe physical shafts, independent of circuit.
+function layout(hp){
+  const w=width(hp),mid=w/2,parts=[],zones=[];
+  const place=(type,id,x,y,d,bank,style='')=>parts.push({type,id,x,y,d,bank,style});
+  const pot=(id,x,y,d,bank)=>place('knob',id,x,y,d,bank);
+  const lever=(i,x,y,style)=>place('lever',i,x,y,8.5,i,style);
+  const zone=(x,y,b,h,fill)=>zones.push({x,y,b,h,fill});
+  const tint=['#dddcc3','#dcd5c9','#abe3d2'];
+  const strip=hp>=24,paired=hp===18;
+  const cols=hp===28?[10.3,30.3,50.3,91.64,111.64,131.64]:
+             hp===24?[-3,-2,-1,1,2,3].map(n=>mid+n*17.5):spread(mid-47.5,mid+47.5,6);
+  for(let bank=0;bank<2;bank++){
+    const left=bank===0,offset=left?1.5:mid+(paired?10:strip?9.5:.65);
+    zone(offset,strip?11:paired?10:29,mid-1.5-(paired?10:strip?9.5:.65),strip?41:paired?56:37,tint[bank]);
+    for(let i=0;i<6;i++){
+      const x=paired?mid+(i%2+(left?-2:1))*18.25:cols[bank*3+i%3];
+      const y=paired?17.8+Math.floor(i/2)*18.8:(strip?21:37.75)+Math.floor(i/3)*(strip?22:19);
+      pot(bank*6+i,x,y,i===3?8:11,bank);
+    }
+    const sends=paired?spread(7.6,w-7.6,6):cols;
+    const a=left?1.5:mid+(strip?9.5:.65),b=mid-1.5-(strip?9.5:.65);
+    zone(a,strip?54:67.5,b,strip?44:25.5,'#c9d4ca');
+    zone(a+(paired&&!left?4.9:.6),strip?53.4:66.75,b-(paired?5.5:1.2),.72,colors[bank]);
+    for(let i=bank*3;i<bank*3+3;i++){
+      pot(14+i,sends[i],strip?65:75.75,paired?8:11,bank);
+      place('key',i,sends[i],strip?87:88.5,strip?8.6:7.5,bank);
+    }
+  }
+  if(strip){
+    zone(mid-8.5,11,17,41,tint[2]);
+    zone(mid-8.5,54,17,44,'#bfd4cc');
+    pot(12,mid,21,11,2);pot(13,mid,43,11,2);
+    [61.8,76.3,91.85].forEach((y,i)=>lever(i,mid-(hp===28?5.3:3.85),y,'right'));
+  }else if(paired){
+    zone(mid-8.9,10,17.8,56,tint[2]);
+    pot(12,mid,17.8,11,2);pot(13,mid,36.6,11,2);
+    lever(0,mid-5.8,52.1,'short');lever(1,mid+5.8,52.1,'short');lever(2,mid,63.35,'across');
+  }else{
+    zone(1.5,9.2,w-3,19,tint[2]);
+    pot(12,mid-20.2,17.75,13,2);pot(13,mid+20.2,17.75,13,2);
+    lever(0,8.8,17.95,'right');lever(1,w-8.8,17.95,'left');lever(2,mid-3.85,17.95,'right');
+  }
+  if(strip){
+    spread(6.81,w-6.81,10).forEach((x,i)=>place('jack',i,x,110.5,10,0));
+  }else{
+    // Both rows use sideways PJ301M12s. Point the long tabs of the outer CV jacks
+    // inward. Keep all five audio jacks facing the same way on the bottom row.
+    spread(8.5,w-8.5,5).forEach((x,i)=>place('jack',i+3,x,101.2,10,0));
+    spread(15,w-15,5).forEach((x,i)=>place('jack',[0,1,2,8,9][i],x,114,10,0));
+  }
+  return {hp,w,mid,parts,zones,strip,paired};
+}
+
+function gap(a,b){return Math.hypot(a.x-b.x,a.y-b.y)-(a.d+b.d)/2}
+function closest(panel,from,to){
+  let min=Infinity;
+  for(const a of panel.parts.filter(p=>p.type===from)){
+    for(const b of panel.parts.filter(p=>p.type===to&&p!==a))min=Math.min(min,gap(a,b));
+  }
+  return min.toFixed(2);
+}
+const box=(x,y,w,h,fill,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
+const dot=(r,fill,y=0)=>`<circle cy="${y}" r="${r}" fill="${fill}"/>`;
+const text=(x,y,s,size=2.3,color=ink,more='')=>`<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="middle" ${more}>${s}</text>`;
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const group=(x,y,inside)=>`<g transform="translate(${x} ${y})">${inside}</g>`;
+const gradient=(id,colors)=>`<linearGradient id="${id}" x2="65%" y2="100%">${colors.map((c,i)=>`<stop offset="${i/(colors.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+function hardware({hp,w,mid,zones,strip}){
+  const steel='url(#steel'+hp+')';
+  let s='<defs>'+gradient('steel'+hp,['#fffcf4','#888b83','#e2dfd3','#686d69','#fffdf0'])+
+    gradient('knob'+hp,['#555853','#252b28','#111513'])+
+    gradient('face'+hp,['#d9e3da','#c1cfc7'])+'</defs>'+box(0,0,w,128.5,'url(#face'+hp+')',.55);
+  for(const x of [7.5,7.5+(hp-3)*5.08]){
+    for(const y of [3,125.5])s+=group(x,y,box(-3.2,-1.62,6.4,3.24,'#162220',1.62)+dot(2.93,ink)+dot(2.7,steel)+dot(1.93,'#c7c7b9')+'<path d="M-1 -0.5L0 -1.1L1 -.5V.5L0 1.1L-1 .5Z" fill="#303530"/>');
+  }
+  s+='<path d="M14 5.2h2l1.3-2.4 2.2 4.5 1.7-3.6 1.1 2.2L24 4.8h1.6" fill="none" stroke="#146252" stroke-width=".95"/>';
+  s+=text(39,7.25,'FRACAS',5.65,ink,'style="font-weight:950;font-style:italic;letter-spacing:-.18px"')+
+     text((w+36)/2,6.35,hp===18?'FOLD + GRIND':'FOLD + SAG + GRIND',1.88,'#315047','class="mono"')+text(w-15,6.6,'FX',3.3,'#126453');
+  for(const z of zones)s+=box(z.x,z.y,z.b,z.h,z.fill,Math.min(1.45,z.h/2));
+  s+=box(1.25,strip?100:93.55,w-2.5,strip?20.5:27.3,'#10211f',1.4);
+  s+=text(mid,126.1,'MODUL.ARCORE  /  '+hp+' HP',1.92,'#304940','class="mono"');
+  return s;
+}
+function label(p){
+  const {type,id,bank}=p;
+  if(type==='lever')return banks[id]+' · '+modeNames()[id][modes[id]];
+  if(type==='jack')return ['A IN','B IN','C IN','FOLD','MOTION',modes[0]?'BITE':'FOCUS','PUSH',modes[1]?'SPLIT':'PEAK','F OUT','G OUT'][id];
+  if(type==='key')return letter(id)+' '+banks[bank];
+  if(id<12)return labels[bank+2*modes[bank]][id%6];
+  if(id<14)return id===12?'SAG':'Time';
+  return letter(id-14)+' Send';
+}
+function nameOf(p){
+  const prefix=p.type==='knob'&&(p.id===5||p.id===11||p.id>=14)?banks[p.bank]+' · ':'';
+  return prefix+label(p);
+}
+function dial(p,m){
+  const {d,id,bank}=p,r=d/2,small=d===8;
+  const ticks=repeat(21,i=>`<path d="M0 -${r+.7}v-${i%5?.6:1.15}" transform="rotate(${i*14-140})" stroke="#394640" stroke-width="${i%5?.16:.34}"/>`);
+  const marks=repeat(32,i=>`<rect x="-.18" y="-${r}" width=".36" height=".66" transform="rotate(${i*11.25})" fill="#141914"/>`);
+  const y=m.strip?9.3:id>=14?7.95:(d===13?9.6:8.65);
+  return ticks+dot(r,'#0003',.57)+dot(r,'#42443f')+marks+dot(r-.65,'#131815')+
+    dot(r-.96,small?'#28322d':'url(#knob'+m.hp+')')+
+    `<g class="needle" transform="rotate(${knobs[id]*280-140})">`+box(-.43,-r,.86,r*.81,small?'#f7f8e9':['#f4a12d','#fb6941','#22c6aa'][bank],.14)+'</g>'+
+    text(0,y,label(p).toUpperCase(),m.strip?2.36:id>=14?2.02:2.22);
+}
+function key(p,m){
+  const {d,id,bank}=p,r=d/2,on=routes[id],tone=colors[bank];
+  return (m.strip?box(-.16,-11,.32,6.6,tone):'')+
+     dot(r+.18,'#0004',.5)+dot(r,'#151c1a')+dot(r-.73,on?tone:'#585e58')+
+     dot(r-1,on?['#ea9414','#f05a33'][bank]:'url(#knob'+m.hp+')')+
+     text(0,1.02,letter(id),2.95,'#fff9e9')+(m.strip?text(0,8.65,label(p).toUpperCase(),2):'');
+}
+function lever(p,m){
+  const {id,style}=p, choices=modeNames()[id],stop=modes[id];
+  const tone=['#8e5300','#ac3919','#056050'][id],steel='url(#steel'+m.hp+')';
+  let s=dot(4.16,'#101d18')+dot(3.96,steel)+dot(3.28,'#222f28')+dot(3.06,steel)+dot(2.28,'#1c2523');
+  const dy=id===2?(stop-1)*2.65:stop?2.65:-2.65;
+  if(style==='across')s+='<g transform="rotate(-90)">';
+  s+=box(-1.06,Math.min(0,dy)-.6,2.12,Math.abs(dy)+1.2,steel,.6)+dot(1.37,'#0006',dy+.28)+dot(1.15,steel,dy)+dot(.91,'#fffdef',dy);
+  if(style==='across'){
+    return s+'</g>'+['PRE','POST',modes[0]?'BITE':'FOCUS'].map((word,i)=>
+      text((i-1)*8,i===1?6.6:1,word,1.8,i===stop?tone:'#44584e')).join('');
+  }
+  if(style==='short'){
+    return s+text(0,-5.22,'CL',1.8,!stop?tone:'#44584e')+text(0,6.48,id?'SPL':'FND',1.86,stop?tone:'#44584e');
+  }
+  const space=3.85;
+  const words=id===2?['PRE','POST',modes[0]?'BITE':'FOCUS']:['CLASSIC',banks[id].toUpperCase(),choices[1].toUpperCase()];
+  const cx=(style==='left'?-1:1)*(m.strip?8.5:10.45);
+  return s+words.map((word,i)=>{
+    const y=(i-1)*space,highlight=id===2?stop===i:i===1;
+    return (highlight?box(cx-4.7,y-space*.43,9.4,space*.83,tone,.42):'')+
+      text(cx,y+.68,word,1.86,highlight?'#fff':(i===2*stop?ink:'#485a52'));
+  }).join('');
+}
+function jack(p,m){
+  const out=p.id>=8,steel='url(#steel'+m.hp+')';
+  const hex='<path d="M-4.64 0L-2.32 -4.02H2.32L4.64 0L2.32 4.02H-2.32Z" fill="'+steel+'"/>';
+  return (out?box(-5.83,m.strip?-9.2:-8.15,11.66,m.strip?17.45:13.6,'#a5e3cd',1):'')+
+    text(0,m.strip?-6.65:-5.86,label(p),m.strip?2.05:1.93,out?ink:'#fffeef')+
+    (plugged?dot(5,'#050e0c')+dot(4.75,out?'#83c6ad':p.id<3?'#e4b870':'#a9b5b4')+dot(3.9,'#35403e')+dot(2.55,'#1e2d2b'):
+      hex+dot(3.85,'#44483e')+dot(3.6,steel)+dot(2.91,'#0e1210')+dot(2.58,steel)+dot(2.21,'#060907'));
+}
+function control(p,m){
+  const {type,id,x,y,d}=p;
+  const attrs=type==='knob'?`role="slider" aria-valuenow="${Math.round(knobs[id]*100)}" aria-valuetext="${Math.round(knobs[id]*100)} percent of travel"`:
+    type==='key'?`role="button" aria-pressed="${routes[id]}"`:type==='lever'?'role="button"':'role="img"';
+  const content={knob:dial,key,lever,jack}[type](p,m);
+  const target=type==='jack'?'':`<circle class="focusRing" fill="transparent" r="${d/2+.68}" stroke="#146a71" stroke-width=".52"/>`;
+  return `<g transform="translate(${x} ${y})" class="${type==='jack'?'': 'part '}${type}" data-id="${id}" ${type==='jack'?'':'tabindex="0"'} aria-label="${nameOf(p)}" ${attrs}>${content+target}</g>`;
+}
+const models=options.map(o=>({...o,...layout(o.hp)}));
+function render(){
+  $('#panels').innerHTML=models.map(m=>{
+    const {hp,w,parts}=m,saved=28-hp;
+    const caption=saved?('Save '+saved+' HP'):'Reference';
+    return `<article id="hp${hp}" style="--mm:${w}" ${hp===28&&!referenceOn()?'hidden':''}>
+      <h2>${hp} HP <span>${m.title}</span><small>${hp===22?'First pick':caption}</small></h2>
+      <svg class="face" viewBox="0 0 ${w} 128.5" role="group" aria-label="Fracas ${hp} HP">
+        ${hardware(m)+parts.map(p=>control(p,m)).join('')}
+      </svg>
+      <div class="info"><span>${w.toFixed(2)} mm${hp===22?' · Save 6 HP':''}</span><span>${54+hp} HP Scope · ${40+hp} HP Compact</span></div>
+      <p class="copy">${m.copy}</p>
+      <p class="measures">Cap gap ${+closest(m,'knob','knob')} mm · Plug gap ${+closest(m,'jack','jack')} mm</p>
+      <div class="print"><p>${m.test}</p><p>Fit study only. Use real caps, 8.5 mm switches and 10 mm plugs.</p><div class="bar"></div>Print at 100%. Check 50 mm between marks.</div>
+    </article>`;
+  }).join('');
+}
+const referenceOn=()=>$('#reference').getAttribute('aria-pressed')==='true';
+function report(type,id){
+  const m=models[0],p=m.parts.find(part=>part.type===type&&part.id===id);
+  const value=type==='knob'?' · '+Math.round(knobs[id]*100)+'% travel':type==='key'?(routes[id]?' on':' off'):'';
+  const desc=models.filter(m=>m.hp!==28||referenceOn()).map(m=>{
+    const a=m.parts.find(part=>part.type===type&&part.id===id);
+    const nearest=m.parts.filter(b=>a!==b).sort((b,c)=>gap(a,b)-gap(a,c))[0];
+    const neighbour=nearest.type==='lever'?banks[nearest.id]+' switch':nameOf(nearest);
+    return m.hp+' HP → '+gap(a,nearest).toFixed(1)+' mm to '+neighbour;
+  });
+  $('#status').textContent=nameOf(p)+value+'    |    Nearest edge gaps    '+desc.join('   /   ');
+}
+function setKnob(id,n){
+  knobs[id]=Math.min(1,Math.max(0,n));
+  for(const knob of document.querySelectorAll(`.knob[data-id="${id}"]`)){
+    knob.querySelector('.needle').setAttribute('transform',`rotate(${knobs[id]*280-140})`);
+    knob.setAttribute('aria-valuenow',Math.round(knobs[id]*100));
+    knob.setAttribute('aria-valuetext',Math.round(knobs[id]*100)+' percent of travel');
+  }
+  report('knob',id);
+}
+function toggle(part){
+  const type=part.classList.contains('key')?'key':'lever',id=+part.dataset.id;
+  const selector='#'+part.closest('article').id+' .'+type+'[data-id="'+id+'"]';
+  if(type==='key')routes[id]=!routes[id];
+  else modes[id]=(modes[id]+1)%(id===2?3:2);
+  render();
+  $(selector).focus({preventScroll:true});
+  report(type,id);
+}
+let drags=new Map();
+const panels=$('#panels');
+panels.addEventListener('pointerdown',e=>{
+  const k=e.target.closest('.knob');
+  if(!k||e.button!==0)return;
+  const id=+k.dataset.id;
+  panels.setPointerCapture(e.pointerId);
+  drags.set(e.pointerId,{id,y:e.clientY});
+  report('knob',id);
+});
+panels.addEventListener('pointermove',e=>{
+  const drag=drags.get(e.pointerId);
+  if(!drag)return;
+  setKnob(drag.id,knobs[drag.id]+(drag.y-e.clientY)/(e.shiftKey?700:145));
+  drag.y=e.clientY;
+});
+panels.addEventListener('lostpointercapture',e=>drags.delete(e.pointerId));
+panels.addEventListener('click',e=>{
+  const part=e.target.closest('.key,.lever');
+  if(part)toggle(part);
+});
+panels.addEventListener('keydown',e=>{
+  const part=e.target.closest('.part');
+  if(!part)return;
+  const id=+part.dataset.id;
+  if(part.classList.contains('knob')){
+    const delta={ArrowDown:-1,ArrowLeft:-1,ArrowRight:1,ArrowUp:1}[e.key];
+    if(!delta)return;
+    e.preventDefault();
+    setKnob(id,knobs[id]+delta*(e.shiftKey?.01:.05));
+  }else if(e.key===' '||e.key==='Enter'){
+    e.preventDefault();
+    toggle(part);
+  }
+});
+$('#reference').onclick=()=>{
+  const show=!referenceOn();
+  $('#reference').setAttribute('aria-pressed',show);
+  $('#reference').textContent=show?'Hide 28 HP':'Add 28 HP';
+  $('#hp28').hidden=!show;
+  if(show)panels.scrollLeft=panels.scrollWidth;
+  else panels.scrollLeft=0;
+  report('knob',12);
+};
+$('#plugs').onclick=()=>{
+  plugged=!plugged;
+  $('#plugs').setAttribute('aria-pressed',plugged);
+  render();
+  report('key',1);
+};
+$('#print').onclick=()=>window.print();
+for(const jump of document.querySelectorAll('.jump button')){
+  jump.onclick=()=>$('#hp'+jump.dataset.hp).scrollIntoView({block:'nearest',inline:'start'});
+}
+render();
+report('knob',12);
+</script>
+</body>
+</html>
