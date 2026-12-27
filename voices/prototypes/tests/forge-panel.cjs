@@ -109,8 +109,11 @@ async function fit(page){
   await click('socket12');await option(1);await click('close');
   await click('socket13');await option(2);await click('close');
   assert(await page.evaluate(()=>P.cv[41]===1&&P.cv[42]===2&&P.cv[0]===0));
-  await click('enc4');assert.equal((await state()).knobs[43],0);
-  await click('enc4');assert.equal((await state()).knobs[43],1);
+  await click('enc0');await page.locator('#bankKeys button').getByText('Vowel').click();
+  await page.fill('#scanPosition','38');await click('close');
+  await click('enc1');await page.locator('#bankKeys button').getByText('Hollow').click();await click('close');
+  await page.waitForFunction(()=>$('wavePlot').getAttribute('aria-label').includes('B · HOLLOW'));
+  assert(await page.evaluate(()=>P.knobs[43]===2&&P.knobs[44]===3&&P.knobs[0]===38&&P.cv[41]===1&&playing.node===window.initialNode));
   const drag=async id=>{
    const {x,y}=await page.evaluate(id=>{const {e:x,f:y}=$(id).getScreenCTM();return {x,y}},id);
    await page.mouse.move(x,y);await page.mouse.down();
@@ -145,23 +148,27 @@ async function fit(page){
    function endpoints(node,id){
     for(const [key,limit] of [['Home','aria-valuemin'],['End','aria-valuemax']]){
      node.dispatchEvent(new KeyboardEvent('keydown',{key}));
-     const value=id<44?P.knobs[id]:id===44?P.trim:+!P.muted[id-45];
+     const value=id<45?P.knobs[id]:id===45?P.trim:+!P.muted[id-46];
      if(value!==+node.getAttribute(limit))throw Error(node.id+' failed '+key+' for '+id);
     }
     seen.add(id);
    }
    for(const node of $('metal').querySelectorAll('[data-part=pot],[data-part=fader]'))endpoints(node,+node.id.match(/\d+/)[0]);
-   [[8,9,30,29,5],[6,7,10,39,45],[23,24,31,32,33],[14,19,35,36,44],[46,47,48,49,50],[0,41,42,2,43]].forEach((row,j)=>{
+   [[8,9,30,29,5],[6,7,10,39,46],[23,24,31,32,33],[14,19,35,36,45],[47,48,49,50,51],[43,44,42,2,3]].forEach((row,j)=>{
     $('page'+(j+1)).dispatchEvent(new MouseEvent('click'));
     row.forEach((id,n)=>endpoints($('enc'+n),id));
    });
    return seen.size;
   });
-  assert.equal(edited,51);console.log('102 endpoints including trim and bypasses, real drags, precision entry, routing and editor sync passed');
+  assert.equal(edited,52);console.log('104 endpoints including trim and bypasses, real drags, precision entry, routing and editor sync passed');
   await page.evaluate(()=>localStorage.setItem('modularcore.forge.play.1',JSON.stringify([41,42,43,47,0])));
   await page.reload();await ready();await click('page0');
   assert.deepEqual(await page.locator('[data-part=encoder]').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('aria-label'))),
    ['Upper trim','B path','Strike path','Sub path','SHAPE A']);
+  await page.evaluate(()=>localStorage.setItem('modularcore.forge.play.2',JSON.stringify([43,44,45,50,41])));
+  await page.reload();await ready();await click('page0');
+  assert.deepEqual(await page.locator('[data-part=encoder]').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('aria-label'))),
+   ['BANK A','Upper trim','B path','Sub path','SHAPE B']);
   await click('playMap');await click('close');
   await page.locator('#page0').click({delay:620});
   await page.locator('#options select').first().selectOption('26');await option(0);

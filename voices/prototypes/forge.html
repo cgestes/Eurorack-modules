@@ -317,6 +317,20 @@ button.lane:focus-visible{outline-offset:-2px}
 #controls{grid-template-columns:repeat(8,minmax(0,1fr))}
 #wavePlot{grid-column:span 4;width:100%;height:auto;align-self:center;border-radius:4px;background:#061214}
 #unit10{grid-column:span 2}
+#bankColumn{display:grid;grid-template-rows:1fr 1fr}
+#bankColumn .cell{padding:2px}
+#bankColumn .bankButton{width:93%;min-height:26px;font:700 clamp(12px,1.8cqw,18px)/1.2 var(--din);background:#121719;border:1px solid #485050;border-radius:4px}
+#bankColumn .read{display:none}
+#modal:has(#bankPlot){width:min(94vw,560px);padding:16px}
+#bankKeys,#waveBar{display:flex;align-items:center;gap:6px;margin-top:12px}
+#bankKeys{flex-wrap:wrap}
+#bankKeys button{flex:auto;padding:8px 5px}
+#bankPlot{display:block;width:100%;height:auto;margin-top:12px;border-radius:6px;background:#061214}
+#waveBar input{min-width:40px;flex:1}
+#waveBar output{font:13px var(--mono);color:var(--gold);width:4ch}
+#waveListen{width:72px;padding:7px 3px}
+#bankNote{font-size:13px}
+#modal:has(#bankPlot) #options{margin-top:8px}
 .waveKeys{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .waveKeys button{flex:auto;color:var(--gold);padding:7px}
 .cell,.channel{position:relative;display:grid;justify-items:center;align-content:center;min-width:0;color:var(--c);padding:4px 0 5px}
@@ -855,11 +869,78 @@ function fullWave(p,d,sine,x){
  return pulse(p,d,.5-1.5*(x-.75));
 }
 function oscillatorWave(p,d,sine,x,range){
- if(range>.99999)return fullWave(p,d,sine,x);
- const pair=(1-x)*sine-x*saw(p,d);
- if(range<.00001)return pair;
- // Crossfade while the range switch settles, including live sound recalls.
- return pair+range*(fullWave(p,d,sine,x)-pair);
+ return range?fullWave(p,d,sine,x):(1-x)*sine-x*saw(p,d);
+}
+// The three audition banks share 33 phase-aligned frames. Build once per context.
+// Store partial sums at octave intervals so higher notes can shed upper harmonics.
+const waveNames=['Pair','Classic','Vowel','Hollow','Teeth'];
+const TABLE_SIZE=1024,FRAME_STEPS=32;
+function makeTable(kind){
+ const levels=Array.from({length:6},()=>new Float32Array((FRAME_STEPS+1)*TABLE_SIZE));
+ const peak=(h,m,w)=>Math.exp(-.5*((h-m)/w)**2);
+ for(let i=0;i<=FRAME_STEPS;i++){
+  const t=i/FRAME_STEPS,row=new Float32Array(TABLE_SIZE),offset=i*TABLE_SIZE;
+  let level=0;
+  for(let n=1;n<=32;n++){
+   let weight=0,shift=0;
+   if(kind===2){
+    // Vowel · two moving clusters above a stable fundamental.
+    weight=(n===1?.83:.44/n)+.76*peak(n,2.4+5.4*t,1)+.52*peak(n,8+14*t,1.35);
+    shift=.65*Math.sin(n*1.14);
+   }else if(kind===3){
+    // Hollow · a changing series of odd harmonics.
+    if(n%2){
+     weight=(n===1?1:.9/n**.72)+.78*peak(n,1+7*t,1.35)+.4*peak(n,5+8*t,1.65);
+     shift=Math.PI*((n-1)/2%2)+.18*Math.cos(n);
+    }
+   }else{
+    // Teeth · sparse upper partials with variable spacing.
+    const spacing=6-3*t;
+    weight=(n===1?.95:.2/n)+.92*peak(n,3+6*t,.62)+.76*peak(n,3+6*t+spacing,.68)+.58*peak(n,3+6*t+2*spacing,.78)+.4*peak(n,3+6*t+3*spacing,.88);
+    shift=.83*Math.cos(n*2.7);
+   }
+   if(weight)for(let j=0;j<TABLE_SIZE;j++)row[j]+=weight*Math.sin(n*TAU*j/TABLE_SIZE+shift);
+   if(n===(1<<level))levels[level++].set(row,offset);
+  }
+  const rms=Math.sqrt(row.reduce((x,v)=>x+v*v,0)/TABLE_SIZE);
+  const gain=Math.min(.43/rms,.999/Math.max(...row.map(Math.abs)));
+  for(const a of levels)for(let j=offset;j<offset+TABLE_SIZE;j++)a[j]*=gain;
+ }
+ return levels;
+}
+const tables=waveNames.map((_,i)=>i<2?null:makeTable(i));
+function readLevel(data,x,p){
+ const u=x*FRAME_STEPS,i=Math.min(FRAME_STEPS-1,Math.floor(u)),y=u-i;
+ const q=p*TABLE_SIZE,j=Math.floor(q),z=q-j,h=(j+1)%TABLE_SIZE;
+ const a=i*TABLE_SIZE,b=a+TABLE_SIZE;
+ return (1-y)*(data[a+j]+(data[a+h]-data[a+j])*z)+y*(data[b+j]+(data[b+h]-data[b+j])*z);
+}
+function bankWave(bank,p,d,sine,x){
+ if(bank<2)return oscillatorWave(p,d,sine,x,bank);
+ const data=tables[bank];
+ let level=5,f=d*32;
+ while(level>0&&f>=.48){level--;f*=.5}
+ const lo=readLevel(data[level],x,p);
+ if(level===0||f<=.36)return lo;
+ return lo+(readLevel(data[level-1],x,p)-lo)*((f-.36)/.12);
+}
+// Keep the current blend across quick successive bank changes on a sustained note.
+function bankReader(initial){
+ const mix=waveNames.map((_,i)=>+(i===initial));
+ let single=initial;
+ function update(id){
+  if(single===id)return;
+  single=-1;
+  for(let i=0;i<mix.length;i++)mix[i]+=.16*((i===id?1:0)-mix[i]);
+  if(mix[id]>.99999){mix.fill(0);mix[id]=1;single=id}
+ }
+ function wave(p,d,sine,x){
+  if(single>=0)return bankWave(single,p,d,sine,x);
+  let sample=0;
+  for(let i=0;i<mix.length;i++)if(mix[i])sample+=mix[i]*bankWave(i,p,d,sine,x);
+  return sample;
+ }
+ return {update,wave};
 }
 function pmSource(sine,b,mix){
  return (1-mix)*sine+mix*b;
@@ -902,7 +983,7 @@ function wav(samples){
 // Control positions, in stable storage order. A value in a patch is always a physical control.
 const ratios=[.5,.75,1,1.25,4/3,1.5,1.75,2,2.5,3,3.5,4,4.5,5,6,7,8];
 const stack=[1,3,5];
-const SHAPE_B=41,PM_WAVE=42,WAVE_RANGE=43;
+const SHAPE_B=41,PM_WAVE=42,BANK_A=43,BANK_B=44;
 const control=[
  ['SHAPE A',0,100,'Waveform of A after phase modulation, before its fader and the ring product'],
  ['B RATIO',0,ratios.length-1,'Set B relative to the carrier'],
@@ -948,7 +1029,8 @@ const control=[
  ['R1 LEVEL',0,100,'First delay return level before Wet. Regen stays independent'],
  ['SHAPE B',0,100,'Waveform of B before its fader. Also feeds A × B and PM Wave'],
  ['PM WAVE',0,100,'Blend the sine of B into shaped B for phase modulation of A. PM Index sets the depth'],
- ['RANGE',0,1,'Full sweeps through five waves. Pair keeps the original sine to saw range on both controls']
+ ['BANK A',0,4,'Choose a bank for A. Shape A and its CV scan the selected bank'],
+ ['BANK B',0,4,'Choose a bank for B. Shape B also feeds the product and PM Wave']
 ];
 const expansion=[0,60,100,200,0,0,0,0, 57,0,700,62,0,0,0,45];
 // Upgrade the former R1/R2 crossfade to two returns. Mirror legacy automation too.
@@ -969,12 +1051,17 @@ function upgradeSound(a){
   a.cv?.push(a.cv[0],0,0);
   a.depth?.push(a.depth[0],35,35);
  }
+ if(a.knobs.length===44){
+  // The old shared range maps to Pair or Classic on each oscillator.
+  a.knobs.push(a.knobs[BANK_A]);
+  a.cv?.push(0);a.depth?.push(35);
+ }
  return a;
 }
 const init=upgradeSound({knobs:[86,2,0,0,0,0,0,0, 0,0,80,0, 0,62,34,0, 43,16,0,40,0,68]}).knobs;
 const noiseHz=v=>140*2**(v*.061);
 const noiseMs=v=>5*2**(v*.077);
-const switches=[5,6,29,31,35,39,WAVE_RANGE];
+const switches=[5,6,29,31,35,39,BANK_A,BANK_B];
 // Meter order follows the channel strip, independent of the stored control indices.
 const channelIds=[38,4,27,22,11,37,21,40,34];
 const cvDestinations=control.map((_,i)=>i).filter(i=>i!==1&&!switches.includes(i));
@@ -1020,6 +1107,7 @@ function engine(settings,bank,observe){
  const on=Float64Array.from(p.muted,m=>m?0:1);
  const pc=new Float64Array(5),pa=new Float64Array(5),pb=new Float64Array(5),inc=new Float64Array(5);
  const offsets=[0,-1,1,-.38,.38],enabled=Float64Array.from(offsets,(_,i)=>+(i<stack[k[6]]));
+ const waveA=bankReader(p.knobs[BANK_A]),waveB=bankReader(p.knobs[BANK_B]);
  const band1=svf(),band2=svf(),hp1=svf(),hp2=svf(),lp=svf(),line=comb();
  hp1.set(118,.5412);hp2.set(118,1.3066);lp.set(10200);
  let idx=-1,from=0,base=0,begin=0,end=0,glide=0,ph=0,seed=64;
@@ -1068,6 +1156,7 @@ function engine(settings,bank,observe){
   source[4]=Math.exp(-age/.092);
   source[5]=1-B.duck[at];
   for(let i=0;i<k.length;i++){
+   if(i===BANK_A||i===BANK_B){k[i]=p.knobs[i];continue}
    const what=p.cv[i];
    let v=p.knobs[i];
    if(what){
@@ -1078,6 +1167,7 @@ function engine(settings,bank,observe){
    k[i]+=(v-k[i])*.049;
   }
   for(let i=0;i<6;i++)on[i]+=(1-Number(p.muted[i])-on[i])*.054;
+  waveA.update(k[BANK_A]);waveB.update(k[BANK_B]);
   const note=p.hold||p.root?0:base;
   inputMidi=s.key+note;
   gain+=.038*(10**(p.trim/20)-gain);
@@ -1127,7 +1217,7 @@ function engine(settings,bank,observe){
    if(!(total%12))tick();
    env=gate?Math.min(1,env+1/(.004*SR)):Math.max(0,env-1/(.011*SR));
    let raw=0,sumA=0,sumB=0,sumProduct=0;
-   const shapeA=k[0]*.01,shapeB=k[SHAPE_B]*.01,waveMix=k[PM_WAVE]*.01,range=k[WAVE_RANGE];
+   const shapeA=k[0]*.01,shapeB=k[SHAPE_B]*.01,waveMix=k[PM_WAVE]*.01;
    const alevel=k[38]*.01,blevel=k[4]*.01*on[0];
    const product=k[27]*.01*on[0],fade=product*k[39];
    for(let i=0;i<5;i++){
@@ -1140,9 +1230,9 @@ function engine(settings,bank,observe){
     let bPhase=pb[i];
     if(k[26]>.0001)bPhase=phase(bPhase+k[26]*.05*Math.sin(TAU*pc[i])/TAU);
     const sine=Math.sin(TAU*bPhase);
-    const modulator=oscillatorWave(bPhase,db,sine,shapeB,range);
+    const modulator=waveB.wave(bPhase,db,sine,shapeB);
     const modPhase=phase(a+pm*pmSource(sine,modulator,waveMix)+previousUpper*k[28]*.008);
-    const carrier=oscillatorWave(modPhase,da,Math.sin(TAU*modPhase),shapeA,range);
+    const carrier=waveA.wave(modPhase,da,Math.sin(TAU*modPhase),shapeA);
     // Levels act after modulation. C still bends B and silent oscillators still multiply.
     const aOut=alevel*carrier,bOut=blevel*modulator;
     const dry=aOut+bOut,rm=2*carrier*modulator;
@@ -1259,7 +1349,7 @@ const logo=`
 
 `;
 const recipes=[
- ['Init · One oscillator',init,[],'Start with A. On Wave, tap Range for all five shapes. Raise OSC B, then offset B Fine to hear beating.'],
+ ['Init · One oscillator',init,[],'Start with A. Tap Shape A and choose Classic for all five shapes. Raise OSC B, then offset B Fine to hear beating.'],
  ['Reese · Split teeth',[96,2,16,0,85,0,1,39, 0,0,65,0, 0,65,46,0, 46,18,-23,18,35,72],[[16,1,28],[17,2,-12]],'Turn Bands through zero. The same moving cuts become vowel peaks.'],
  ['Growl · Open throat',[19,9,0,67,13,0,0,10, 0,0,65,0, 0,38,53,0, 54,17,20,76,45,68],[[16,1,18],[17,1,-29],[3,4,22]],'B is doing most of its work through PM. Mute B and hear what feeds the two peaks.'],
  ['Hoover · Siren',[93,10,29,6,86,1,2,78, 0,8,66,0, 12,40,52,9, 64,18,5,21,28,44],[[2,1,27],[16,4,18]],'Switch Unison to 1, then switch Sync off. The remaining tone is the same oscillator pair.'],
@@ -1286,17 +1376,40 @@ const recipes=[
   [[3,4,16],[16,2,14],[17,2,-11]],'On Wave, sweep Shape B from square to pulse. Turn PM Wave down to hear a sine drive A, then back up for a sharper attack.'],
  ['Brostep · Ghost B',[18,7,-4,26,0,0,0,0, 0,0,72,0, 0,54,60,8, 46,18,14,55,43,65,
   0,50,100,150,5,0,0,1, 57,0,700,62,0,1,10,45, 100,0,100, 79,100,1],
-  [[41,1,19],[3,4,13],[16,1,18],[17,1,-18]],'B and A × B are down. Listen to the moving pulse through A alone. Set PM Wave to zero to remove the Shape B sweep from the sound.']
+  [[41,1,19],[3,4,13],[16,1,18],[17,1,-18]],'B and A × B are down. Listen to the moving pulse through A alone. Set PM Wave to zero to remove the Shape B sweep from the sound.'],
+ ['DnB · Vowel',[50,2,0,0,0,0,1,26, 0,0,80,0, 0,62,34,0, 43,16,0,40,24,0,
+  0,60,100,200,0,0,0,1, 57,0,700,62,0,0,0,45, 100,0,100, 86,0,2,1],
+  [[0,1,43]],'Shape A scans two clusters of harmonics. Compare Vowel with Classic on Wave encoder 1.'],
+ ['Brostep · Hollow',[18,5,-4,18,0,0,0,0, 0,0,72,0, 0,54,60,0, 46,18,5,55,27,0,
+  0,50,100,150,0,0,0,1, 57,0,700,62,0,0,10,45, 100,0,100, 50,100,1,3],
+  [[41,2,44]],'B is silent in the mix. Its odd harmonics bend A. Compare Hollow with Classic on encoder 2 or lower PM Wave.'],
+ ['Industrial · Teeth',[20,4,-17,0,0,0,0,29, 0,0,69,0, 4,78,47,33, 51,19,4,42,36,0,
+  0,57,79,150,0,68,0,1, 62,1,-412,84,42,0,-12,45, 0,0,58, 50,0,1,4],
+  [[41,4,48]],'Only A × B excites both resonators. The note decay scans Teeth on B. Sweep B Fine to move the metallic sidebands.']
 ];
 for(const r of recipes)upgradeSound({knobs:r[1]});
 function applyRecipe(p,i){
  const [,values,mods]=recipes[i];
  p.knobs=values.slice();p.cv.fill(0);p.depth.fill(35);p.muted.fill(false);
- p.exciter=0;p.rate=2;p.trim=[4.5,6.5,-8,1.5,6,5.5,14.5,4.5,-3.5,9.5,3.5,5.5,4.5,1.5][i];
+ p.exciter=0;p.rate=2;p.trim=[4.5,6.5,-8,1.5,6,5.5,14.5,4.5,-3.5,9.5,3.5,5.5,4.5,1.5,6.5,6.5,9][i];
  for(const [id,src,d] of mods){p.cv[id]=src;p.depth[id]=d}
  return p;
 }
 let P=applyRecipe(patch(),12),running=false,playing=null,activeRecipe=12,edited=false;
+// Direct listening links set up a complete example on first load only.
+const audition=/^#(vowel|hollow|teeth)(?:-([1-4])-(fixed|scan))?$/.exec(location.hash);
+const fixedShape=audition?.[3]==='fixed';
+if(audition){
+ const [recipe,scene,bank,shape]={
+  vowel:[14,0,BANK_A,0],hollow:[15,2,BANK_B,SHAPE_B],teeth:[16,3,BANK_B,SHAPE_B]
+ }[audition[1]];
+ activeRecipe=recipe;applyRecipe(P,recipe);P.scene=scene;P.monitor=6;
+ if(audition[2]){
+  edited=P.knobs[bank]!==+audition[2];P.knobs[bank]=+audition[2];
+ }
+ if(fixedShape)P.cv[shape]=0;
+ $('follow').checked=!fixedShape;
+}
 let info={pos:0,freq:hz(scenes[0].key),k:P.knobs};
 const dialNodes=[],jackNodes=[],reads=[],trace=[],colors=['#f3c776','#ff9677','#7ce2cd','#b9acff'];
 const degrees=k=>-140+2.8*k;
@@ -1306,7 +1419,7 @@ const jackMonitor=[6,7,1],firstOut=jackSpecs.length-jackMonitor.length;
 const jackDesc=i=>typeof jackSpecs[i][1]==='number'?control[jackSpecs[i][1]][3]:jackSpecs[i][1];
 const unit=(v,suffix)=>(v>0?'+':'')+v+suffix;
 function display(i,v){
- if(i===WAVE_RANGE)return v?'FULL':'PAIR';
+ if(i===BANK_A||i===BANK_B)return waveNames[v].toUpperCase();
  if(i===1)return ratios[v].toFixed(2)+'×';
  if(i===2)return unit(v,' ct');
  if(i===3)return (v*.0118*TAU).toFixed(2)+' rad';
@@ -1334,7 +1447,7 @@ function display(i,v){
 const arc=(a,b,r=9.25)=>`M${r*Math.sin(a*Math.PI/180)} ${-r*Math.cos(a*Math.PI/180)} A${r} ${r} 0 ${b-a>180?1:0} 1 ${r*Math.sin(b*Math.PI/180)} ${-r*Math.cos(b*Math.PI/180)}`;
 // Display order is independent of the control IDs used by the audio engine and saved sounds.
 const panelRows=[
- [0,SHAPE_B,PM_WAVE,WAVE_RANGE],
+ [0,SHAPE_B,PM_WAVE,BANK_A,BANK_B],
  [1,2,3,5,25,26,28,39],
  [8,9,30,29,6,7,10],
  [23,24,12,13,31,32,33,14],
@@ -1343,7 +1456,7 @@ const panelRows=[
 const channelLabels=['OSC A','OSC B','A × B','NOISE','STRIKE','EXT IN','SUB','R1','R2'];
 const channelMeters=[];
 function tint(i){
- if(i===SHAPE_B)return colors[2];
+ if(i===SHAPE_B||i===BANK_B)return colors[2];
  if(i===PM_WAVE)return colors[1];
  if([8,9,30,29,5,6,7,10,21].includes(i))return colors[3];
  if([12,13,31,32,33,14,15,34,40].includes(i))return colors[1];
@@ -1378,6 +1491,67 @@ function placeControl(i,dial,read){
   wireKnob(dial,i,true);
  }
 }
+function wavePicker(i,input){
+ const bankId=i===0?BANK_A:BANK_B;
+ const position=i===0?'A':'B';
+ $('modalName').textContent='Shape '+position+' · Wave bank';
+ $('details').innerHTML=`<div id="bankKeys" role="group" aria-label="Bank ${position}"></div>
+  <canvas id="bankPlot" width="920" height="340" role="img"></canvas>
+  <div id="waveBar"><button id="waveListen"></button><label for="scanPosition">Shape ${position}</label>
+  <input id="scanPosition" type="range" min="0" max="100"><output id="scanRead"></output></div>
+  <p id="bankNote"></p><div class="waveKeys" id="waveSteps"></div>`;
+ const notes=['Original sine to saw sweep.','Sine, triangle, saw, square and a 12.5% pulse.',
+  'Two clusters of harmonics move above a steady fundamental.',
+  'Odd harmonics open and close around the fundamental.',
+  'Widely spaced harmonics move closer together.'];
+ function select(){
+  const bank=P.knobs[bankId];
+  press('bankKeys',bank);
+  $('bankNote').textContent=notes[bank]+(bank>1?' Scan all 33 frames with Shape or CV.':'');
+  $('waveSteps').replaceChildren();
+  const labels=bank===0?['Sine','Saw']:bank===1?['Sine','Triangle','Saw','Square','Pulse']:[];
+  group('waveSteps',labels,j=>{adjust(i,100*j/(labels.length-1));$('modal').close()});
+  drawBank(info.k);
+ }
+ group('bankKeys',waveNames,j=>{adjust(bankId,j);select()});
+ $('waveListen').onclick=()=>{toggle();drawBank(info.k)};
+ const slider=$('scanPosition');
+ slider.value=P.knobs[i];
+ slider.oninput=()=>{input.value=slider.value;adjust(i,+input.value)};
+ input.oninput=()=>{if(input.value&&input.validity.valid)slider.value=input.value};
+ $('bankPlot').dataset.shape=i;
+ select();
+}
+// Draw the same single-cycle shapes that drive the oscillator, before phase modulation.
+function drawBank(k){
+ const canvas=$('bankPlot');
+ if(!canvas||!$('modal').open)return;
+ const i=+canvas.dataset.shape,bank=P.knobs[i===0?BANK_A:BANK_B],x=k[i]/100;
+ const state=[bank,x,P.cv[i],P.knobs[i],running].join('/');
+ if(canvas.dataset.state===state)return;
+ canvas.dataset.state=state;
+ const c=canvas.getContext('2d'),pct=Math.round(x*100)+'%';
+ $('waveListen').textContent=running?'■ Stop':'▶ Play';
+ $('scanRead').textContent=P.knobs[i]+'%';
+ canvas.setAttribute('aria-label',waveNames[bank]+' · '+pct);
+ c.fillStyle='#061214';c.fillRect(0,0,920,340);
+ c.font='bold 23px Menlo,monospace';c.fillStyle='#78ebce';
+ c.fillText(waveNames[bank].toUpperCase()+(bank>1?'  /  33 FRAMES':''),24,37);
+ c.fillStyle='#f3c776';c.textAlign='right';
+ c.fillText((P.cv[i]?cvNames[P.cv[i]]+'  /  ':'')+pct,896,37);c.textAlign='left';
+ c.lineJoin='round';
+ function draw(v,active){
+  c.strokeStyle=active?'#ffcd79':'rgba(104,222,199,'+(.24+.32*(1-v))+')';
+  c.lineWidth=active?4:1.55;c.beginPath();
+  for(let n=0;n<=512;n++){
+   const p=phase(n/512),sample=bankWave(bank,p,1/512,Math.sin(TAU*p),v);
+   c.lineTo(32+v*117+n*739/512,270-162*v-56*sample);
+  }
+  c.stroke();
+ }
+ for(let n=16;n>=0;n--)draw(n/16,false);
+ draw(x,true);
+}
 function precise(i){
  const [name,lo,hi,hint]=control[i];
  const factor=i===25?100:i===26?20:1;
@@ -1385,25 +1559,7 @@ function precise(i){
  modal(name,'<p>'+hint+'.</p><p>'+lo/factor+' to '+hi/factor+' '+units+' · '+display(i,P.knobs[i])+'</p>');
  const x=document.createElement('input');x.id='precise';x.type='number';x.required=true;
  x.min=lo/factor;x.max=hi/factor;x.step=1/factor;x.value=P.knobs[i]/factor;x.setAttribute('aria-label',name+' in '+units);
- if(i===0||i===SHAPE_B){
-  const full=P.knobs[WAVE_RANGE];
-  const steps=full?['Sine','Triangle','Saw','Square','Pulse']:['Sine','Saw'];
-  const keys=document.createElement('div');keys.className='waveKeys';
-  steps.forEach((name,j)=>{
-   const key=document.createElement('button');
-   const pos=100*j/(steps.length-1);
-   key.textContent=name;key.onclick=()=>{adjust(i,pos);$('modal').close()};
-   keys.append(key);
-  });
-  const note=document.createElement('p');
-  note.textContent=full?'Full · 0 / 25 / 50 / 75 / 100%. The last quarter narrows the square to a 12.5% pulse.':'Pair · 0–100% sine to saw. Set Range to Full on Wave for all five shapes.';
-  if(!full){
-   const expand=document.createElement('button');expand.textContent='Use Full range';
-   expand.onclick=()=>{$('modal').close();adjust(WAVE_RANGE,1);precise(i)};
-   keys.append(expand);
-  }
-  $('details').append(note,keys);
- }
+ if(i===0||i===SHAPE_B)wavePicker(i,x);
  $('options').append(x);
  const apply=()=>{
   if(!x.reportValidity())return;
@@ -1411,7 +1567,8 @@ function precise(i){
  };
  group('options',['Set value','Patch CV'],j=>{if(!j)apply();else{$('modal').close();modDialog(i)}});
  x.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();apply()}};
- x.focus();x.select();
+ // Keep the software keyboard out of the waveform picker until a value is tapped.
+ if(i!==0&&i!==SHAPE_B){x.focus();x.select()}
 }
 function updateSplit(){
  const split=P.knobs[35],gain=P.knobs[18];
@@ -1446,7 +1603,12 @@ function art(){
   units[i]=dial.parentElement;
   if(channelIds.includes(i))return;
   if(switches.includes(i)){
-   dial.className='flip';dial.onclick=()=>adjust(i,(P.knobs[i]+1)%(control[i][2]+1));return;
+   if(i===BANK_A||i===BANK_B){
+    dial.className='bankButton';dial.onclick=()=>precise(i===BANK_A?0:SHAPE_B);
+   }else{
+    dial.className='flip';dial.onclick=()=>adjust(i,(P.knobs[i]+1)%(control[i][2]+1));
+   }
+   return;
   }
   dial.className='dial';
   let ticks='';
@@ -1468,8 +1630,10 @@ function art(){
  });
  for(const i of channelIds)$('mixStrip').append(units[i]);
  for(const row of panelRows){
-  for(const i of row)$('controls').append(units[i]);
-  if(row.includes(WAVE_RANGE)){
+  for(const i of row)if(i!==BANK_A&&i!==BANK_B)$('controls').append(units[i]);
+  if(row.includes(BANK_A)){
+   const choices=document.createElement('div');choices.id='bankColumn';
+   choices.append(units[BANK_A],units[BANK_B]);$('controls').append(choices);
    const canvas=document.createElement('canvas');
    canvas.id='wavePlot';canvas.width=900;canvas.height=250;
    canvas.setAttribute('role','img');
@@ -1557,9 +1721,10 @@ function showCurve(k){
  }
  c.stroke();c.lineTo(486,155);c.lineTo(22,155);c.closePath();c.fillStyle=c.strokeStyle+'30';c.fill();
 }
-function waveLabel(v,wide){
+function waveLabel(v,bank){
  const n=Math.round(v);
- if(!wide)return n===0?'SINE':n===100?'SAW':'SIN → SAW';
+ if(bank>=2)return waveNames[bank].toUpperCase()+' '+n+'%';
+ if(!bank)return n===0?'SINE':n===100?'SAW':'SIN → SAW';
  if(n>75)return 'PULSE '+Number((50-1.5*(v-75)).toFixed(1))+'%';
  const names=['SIN','TRI','SAW','SQR'];
  const index=Math.floor(n/25);
@@ -1569,9 +1734,9 @@ function waveLabel(v,wide){
 // Upstream modulation changes how quickly the engine traverses these curves.
 function showWaves(k){
  const canvas=$('wavePlot'),c=canvas.getContext('2d');
- const a=k[0],b=k[SHAPE_B],mix=k[PM_WAVE],range=k[WAVE_RANGE];
+ const a=k[0],b=k[SHAPE_B],mix=k[PM_WAVE],bankA=P.knobs[BANK_A],bankB=P.knobs[BANK_B];
  const titles=['A','B','B → A'];
- const labels=[waveLabel(a,range>=.5),waveLabel(b,range>=.5),Math.round(mix)+'% B'];
+ const labels=[waveLabel(a,bankA),waveLabel(b,bankB),Math.round(mix)+'% B'];
  const ink=[colors[0],colors[2],colors[1]];
  canvas.setAttribute('aria-label',titles.map((t,i)=>t+' · '+labels[i]).join(', '));
  c.fillStyle='#061214';c.fillRect(0,0,900,250);
@@ -1588,7 +1753,7 @@ function showWaves(k){
   c.strokeStyle=ink[j];c.lineWidth=4;c.beginPath();
   for(let n=0;n<=278;n++){
    const p=phase(n/278),sine=Math.sin(TAU*p);
-   const wave=oscillatorWave(p,1/278,sine,(j?b:a)*.01,range);
+   const wave=bankWave(j?bankB:bankA,p,1/278,sine,(j?b:a)*.01);
    const sample=j===2?pmSource(sine,wave,mix*.01):wave;
    c.lineTo(x+n,147-84*sample);
   }
@@ -1600,7 +1765,7 @@ function updateMeters(){
  if(P.external===5&&stream)$('liveMeter')?.style.setProperty('width',Math.min(100,(info.peak||0)*200)+'%');
  const k=info.k;
  showCurve(k);
- showWaves(k);
+ showWaves(k);drawBank(k);
  rackUI.refresh();
  dialNodes.forEach((d,i)=>{
   const ch=channelIds.indexOf(i);
@@ -1633,10 +1798,14 @@ function updateMeters(){
 function showKnob(i){
  const el=dialNodes[i],v=P.knobs[i],txt=display(i,v);
  reads[i].classList.toggle('active',!!P.cv[i]);
+ if(i===BANK_A||i===BANK_B){
+  el.textContent=txt+' ▾';el.setAttribute('aria-label',control[i][0]+' '+txt);
+  reads[i].hidden=true;return;
+ }
  if(switches.includes(i)){
   el.innerHTML=txt+'<em>'+Array.from({length:control[i][2]+1},(_,n)=>'<i class="'+(n===v?'on':'')+'"></i>').join('')+'</em>';
   reads[i].textContent=i===5?v?'B ← A':'B free':i===6?v===0?'1 pair':stack[v]+' pairs':
-   i===29?v?'On gate':'Running':i===31?v?'− regen':'+ regen':i===39?v?'Crossfade':'Parallel':i===WAVE_RANGE?v?'5 waves':'Sin / Saw':v?'Separate':'Together';
+   i===29?v?'On gate':'Running':i===31?v?'− regen':'+ regen':i===39?v?'Crossfade':'Parallel':v?'Separate':'Together';
   el.setAttribute('aria-label',control[i][0]+' '+txt);return;
  }
  reads[i].textContent=txt;
@@ -1802,7 +1971,8 @@ function openJack(i){
 $('close').onclick=()=>$('modal').close();
 $('guide').onclick=()=>modal('Inside Forge',`
 <p><b>54 HP rack.</b> Drag a pot, fader or silver encoder up and down. Shift slows the movement. Tap a knob or a fader cap for an exact value, right-click for CV. Tap a jack to patch it or listen at an output. View cycles the screen. Tap the glass for a larger display. Freeze a waveform to inspect one instant while the voice keeps running.</p>
-<p><b>Wave.</b> The first two knobs shape A and B independently. Tap a knob to land on a waveform. In Full, sweep from sine through triangle, saw and square to a 12.5% pulse. Pair retains the original sine to saw range. On Wave, tap encoder 5 to switch both ranges. B Fine is on encoder 4.</p>
+<p><b>Wave.</b> Turn encoders 1 and 2 to choose a bank independently for A and B. Tap either encoder or Shape knob for the bank picker and its live waveform. Drag the black Shape knobs or patch A SHP and B SHP to scan. Encoder 4 adjusts B Fine. Encoder 5 sets PM Index.</p>
+<p><b>Wave banks.</b> Pair is the original sine to saw range. Classic sweeps from sine through triangle, saw and square to a 12.5% pulse. Vowel, Hollow and Teeth each have 33 frames. With Follow on, try DnB · Vowel, Brostep · Hollow and Industrial · Teeth with their matching patterns. Tap Upper to hear them alone.</p>
 <p><b>PM Wave.</b> Encoder 3 blends B’s sine into its shaped waveform before the B fader. PM Index sets how far this bends A. With Follow on, try Ghost B. B’s fader and the product are down, so changes to Shape B reach the output only through phase modulation. The Waves display shows the three curves over one cycle before phase changes. Press View for the actual outputs.</p>
 <p><b>Seven pages.</b> The bottom of the display labels the five silver encoders. Turn them to edit. Tap an on/off setting to toggle it. Hold the Play page key or choose Map Play to assign favourites. Wave, Pitch, Voice, Body, Tone and Path stay fixed. The Editor view exposes all settings at once. Switching layouts keeps the sound, patching and clock intact.</p>
 <p><b>Forge.</b> Nine faders set the source and return levels. Osc Bus scales A, B and A × B together. In Add, these three levels are independent. Fade reduces A and B as the product rises. C only phase-modulates B. The B fader leaves B → A modulation intact. Tap a value for precise input. Enable Follow for the full patch demonstrations. Try Split pulse for the shape controls, Sidebands for the mixer, Fracture for noise and detuned delay, Throat for C → B, Rivet for ringing steel, and Shear for short repeatable attacks.</p>
@@ -1823,7 +1993,7 @@ $('scene').innerHTML=scenes.map((s,i)=>`<option value="${i}">${s.name} · ${s.bp
 $('scene').onchange=e=>{P.scene=+e.target.value;changed()};
 $('clock').innerHTML='<i></i>'.repeat(16);
 for(let i=0;i<16;i+=4)$('clock').children[i].className='beat';
-let moduleRef=String(activeRecipe),modRef=moduleRef,modEdited=false;
+let moduleRef=String(activeRecipe),modRef=moduleRef,modEdited=fixedShape;
 const moduleKeys=['knobs','muted','trim'],modKeys=['cv','depth','rate','exciter'];
 function refSound(ref){
  return ref.startsWith('slot')?structuredClone(slots[+ref.slice(4)].sound):applyRecipe(patch(),+ref);
@@ -1872,17 +2042,18 @@ group('drums',['Off','Punch','Full'],i=>{
  setHint(['Kick muted. The strike input remains available.','BAMBAM A + C · Forge carries the sub.','BAMBAM A + B + C · The kick carries the bass in Rack.'][i]);
 });
 group('listen',['Rack','Voice','Upper','Sub'],i=>{P.monitor=[0,1,6,7][i];changed()});
-const memoryKey='modularcore.forge.sounds.3';
+const memoryKey='modularcore.forge.sounds.4';
 const capture=({scene,hold,drums,kickLevel,monitor,root,gateMode,external,choke,...sound})=>({sound:structuredClone(sound),index:activeRecipe});
 let slots=[null,null,null,null],storing=false;
 try{
- const saved=JSON.parse(localStorage.getItem(memoryKey)??localStorage.getItem('modularcore.forge.sounds.2')??localStorage.getItem('modularcore.forge.sounds.1'));
+ const saved=JSON.parse(localStorage.getItem(memoryKey)??localStorage.getItem('modularcore.forge.sounds.3')??localStorage.getItem('modularcore.forge.sounds.2')??localStorage.getItem('modularcore.forge.sounds.1'));
  if(Array.isArray(saved)&&saved.length===4){
   slots=saved.map(q=>{
    if(!q||!recipes[q.index])return null;
    const a=q.sound,n=a?.knobs?.length;
-   if(![22,38,41,control.length].includes(n)||![a.cv,a.depth].every(x=>Array.isArray(x)&&x.length===n)||a.muted?.length!==6)return null;
+   if(![22,38,41,44,control.length].includes(n)||![a.cv,a.depth].every(x=>Array.isArray(x)&&x.length===n)||a.muted?.length!==6)return null;
    upgradeSound(a);
+   if(![BANK_A,BANK_B].every(i=>Number.isInteger(a.knobs[i])&&waveNames[a.knobs[i]]))return null;
    return q;
   });
  }
@@ -2464,11 +2635,11 @@ const rackUI=(()=>{
  const pages=[
   ['PLAY',[8,6,7,23,24]],['PITCH',[8,9,30,29,5]],['VOICE',[6,7,10,39,MUTE]],
   ['BODY',[23,24,31,32,33]],['TONE',[14,19,35,36,TRIM]],['PATH',[MUTE+1,MUTE+2,MUTE+3,MUTE+4,MUTE+5]],
-  ['WAVE',[0,SHAPE_B,PM_WAVE,2,WAVE_RANGE]]
+  ['WAVE',[BANK_A,BANK_B,PM_WAVE,2,3]]
  ];
  const pageSymbols=['▶','↗','∿','◈','≋','⇢','⊓'];
  const views=['Voice','Stages','Levels','EQ','CV','Waves'];
- const playKey='modularcore.forge.play.2',defaults=pages[0][1].slice();
+ const playKey='modularcore.forge.play.3',defaults=pages[0][1].slice();
  const encId=j=>pages[page][1][j];
  const shortNames={0:'Shape A',1:'B ratio',2:'B fine',3:'PM',4:'B level',6:'Unison',10:'Bus',12:'Ring',22:'Noise',23:'Colour',24:'Length',25:'C ratio',26:'C → B',28:'Self PM',30:'Time',31:'R1 sign',32:'R2 tune',33:'R2 feed',34:'R2',35:'Link',36:'High',37:'Ext in',38:'A level',39:'Ring mix',40:'R1'};
  const routeNames=['B','Strike','Ring','EQ','Drive','Sub'];
@@ -2476,7 +2647,7 @@ const rackUI=(()=>{
  const fullName=i=>i>=MUTE?routeNames[i-MUTE]+' path':i===TRIM?'Upper trim':i===18&&P.knobs[35]?'Low gain':control[i][0];
  const valueOf=i=>i>=MUTE?+!P.muted[i-MUTE]:i===TRIM?P.trim:P.knobs[i];
  const format=i=>i>=MUTE?(valueOf(i)?'ON':i>=MUTE+2&&i<=MUTE+4?'BYP':'OFF'):i===TRIM?unit(P.trim,'dB'):display(i,P.knobs[i]);
- const isBinary=i=>i>=MUTE||(i!==6&&switches.includes(i));
+ const isBinary=i=>i>=MUTE||(switches.includes(i)&&control[i][2]===1);
  const range=i=>i>=MUTE?[0,1]:i===TRIM?[-16,16]:control[i].slice(1,3);
  const amount=i=>{const [a,b]=range(i);return (valueOf(i)-a)/(b-a)};
  const tintFor=i=>i>=TRIM?mint:tint(i);
@@ -2592,6 +2763,7 @@ const rackUI=(()=>{
  function tap(i){
   select(i);drawDisplay();
   if(isBinary(i))setParam(i,1-valueOf(i));
+  else if(i===BANK_A||i===BANK_B)precise(i===BANK_A?0:SHAPE_B);
   else if(i===6)setParam(i,(valueOf(i)+1)%3);
   else if(i===1)modDialog(i);
   else if(i===TRIM){
@@ -2731,9 +2903,11 @@ const rackUI=(()=>{
   });
   try{
    const mapped=localStorage.getItem(playKey);
-   let saved=JSON.parse(mapped??localStorage.getItem('modularcore.forge.play.1'));
-   // Older maps used 41 for Trim and 42–47 for the six route switches.
-   if(!mapped&&Array.isArray(saved))saved=saved.map(i=>i>=41?i+TRIM-41:i);
+   const previous=localStorage.getItem('modularcore.forge.play.2');
+   let saved=JSON.parse(mapped??previous??localStorage.getItem('modularcore.forge.play.1'));
+   // Virtual trim and bypass IDs followed the old 41- or 44-control block.
+   const oldTrim=previous?44:41;
+   if(!mapped&&Array.isArray(saved))saved=saved.map(i=>i>=oldTrim?i+TRIM-oldTrim:i);
    if(Array.isArray(saved)&&saved.length===5&&saved.every(i=>Number.isInteger(i)&&i>=0&&i<MUTE+6))pages[0][1]=saved;
   }catch{}
   $('page'+page).setAttribute('aria-pressed','true');
@@ -2853,7 +3027,7 @@ const rackUI=(()=>{
   const m=frozen||info,wave=view<2;
   fill(0,0,950,540,'#061214');fill(0,0,950,56,'#0d2021');
   textLCD(23,39,views[view],ivory,32);
-  if(view===5)textLCD(168,38,P.knobs[WAVE_RANGE]?'SIN · TRI · SAW · SQR · PULSE':'SIN · SAW',mint,24);
+  if(view===5)textLCD(168,38,'A '+format(BANK_A)+'  /  B '+format(BANK_B),mint,24,'left',470);
   if(view===0){textLCD(182,38,'● Upper',amber);textLCD(326,38,'● Sub',mint)}
   if(view===1){textLCD(182,38,'● Osc',amber);textLCD(302,38,'● Excite',mint);textLCD(467,38,'● Ring',red)}
   if(view===2)textLCD(199,38,'−54 … 0 dB',mint);
@@ -2951,7 +3125,7 @@ const rackUI=(()=>{
    if(show)$(to).append(el);else home.after(el);
   }
   $('value').hidden=true;
-  setHint(show?'Wave shows A, B and the signal that bends A. Drag to sweep or tap a shape to choose a waveform.':'Drag a control, tap a value for exact entry or right-click for CV.');
+  setHint(show?'Tap Shape A or B to browse banks. Turn Shape to scan. On Wave, turn encoders 1 and 2 to switch banks.':'Drag a control, tap a value for exact entry or right-click for CV.');
   refresh();
  }
  function init(){

@@ -1858,11 +1858,19 @@ window.RACK_CATALOGUE = {
     },
     {
       "id": "forge",
-      "title": "Forge · Oscillator pair",
+      "title": "Forge · 54 HP wavetable and phase modulation voice",
       "subject": "voices",
       "href": "prototypes/voices/forge.html",
       "modules": [],
       "preview": "previews/forge.webp"
+    },
+    {
+      "id": "forge-wavetables",
+      "title": "Forge · Wavetable listening study",
+      "subject": "voices",
+      "href": "prototypes/voices/forge-wavetables.html",
+      "modules": [],
+      "preview": "previews/forge-wavetables.webp"
     },
     {
       "id": "chimere",

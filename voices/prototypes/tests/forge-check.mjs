@@ -6,7 +6,7 @@ const html=readFileSync(file('../forge.html'),'utf8');
 const core=html.split('<script id="core">')[1].split('</script>')[0];
 const recipesText='const recipes=['+html.split('const recipes=[')[1].split('let P=applyRecipe')[0];
 const {patch,scenes,control,backing,engine,SR,printLoop,wav,recipes,applyRecipe}=Function(core+recipesText+';return {patch,scenes,control,backing,engine,SR,printLoop,wav,recipes,applyRecipe}')();
-const {oscillatorWave,pmSource,cvDestinations,SHAPE_B,PM_WAVE,WAVE_RANGE}=Function(core+';return {oscillatorWave,pmSource,cvDestinations,SHAPE_B,PM_WAVE,WAVE_RANGE}')();
+const {oscillatorWave,pmSource,cvDestinations,SHAPE_B,PM_WAVE,BANK_A,BANK_B,bankWave,waveNames,bankReader}=Function(core+';return {oscillatorWave,pmSource,cvDestinations,SHAPE_B,PM_WAVE,BANK_A,BANK_B,bankWave,waveNames,bankReader}')();
 const chimere=readFileSync(file('../chimere.html'),'utf8');
 assert.equal(core.split('/* begin classic */')[1].split('/* end classic */')[0],chimere.split('/* begin classic */')[1].split('/* end classic */')[0]);
 assert(!/recipe|preset|weights\(|\.mode\b|\.voice\b/i.test(core));
@@ -47,10 +47,37 @@ for(const x of [.25,.5,.75])for(let i=0;i<1024;i++){
  assert(Math.abs(wave(i/1024,x-1e-8)-wave(i/1024,x+1e-8))<.0001);
 }
 assert.equal(pmSource(-.5,1,.5),.25);
+// Bank interpolation must wrap in phase, stay continuous when scanning and
+// drop the top octave of harmonics before it reaches Nyquist.
+for(let id=2;id<waveNames.length;id++){
+ const sample=(x,p,d=.001)=>bankWave(id,p,d,0,x);
+ for(const d of [.001,.013,.0225,.03,.044,.061,.17,.42]){
+  for(const x of [0,.17,.5,.75,1]){
+   const cycle=Array.from({length:1024},(_,j)=>sample(x,j/1024,d));
+   assert(peak(cycle)<1.5 && rms(cycle)>.01);
+   assert(Math.abs(cycle.reduce((sum,v)=>sum+v,0))<.0001);
+   assert(Math.abs(sample(x,0,d)-sample(x,1-1e-10,d))<1e-6);
+  }
+ }
+ for(let j=0;j<32;j++){
+  const avg=(sample(j/32,.321)+sample((j+1)/32,.321))/2;
+  assert(Math.abs(avg-sample((j+.5)/32,.321))<1e-9);
+ }
+}
+const reader=bankReader(1);
+for(const id of [3,0,2,4,1]){
+ const before=reader.wave(.1,.001,.58,.67),after=bankWave(id,.1,.001,.58,.67);
+ reader.update(id);
+ assert(Math.abs(reader.wave(.1,.001,.58,.67)-(.84*before+.16*after))<1e-9);
+}
+for(let n=0;n<100;n++)reader.update(2);
+assert.equal(reader.wave(.1,.001,.58,.67),bankWave(2,.1,.001,.58,.67));
+console.log('Three wavetable banks · phase wrap · interpolated frames · rapid switches');
 const ghost=from(13);
+assert.equal(ghost.knobs[BANK_B],1);
 ghost.cv.fill(0);
 assert.equal(ghost.knobs[4]+ghost.knobs[27],0);
-assert.equal(ghost.knobs[WAVE_RANGE],1);
+assert.equal(ghost.knobs[BANK_A],1);
 const ghostOsc=(b,mix,index=26)=>{
  ghost.knobs[SHAPE_B]=b;ghost.knobs[PM_WAVE]=mix;ghost.knobs[3]=index;
  return capture(ghost)[0];
@@ -254,4 +281,24 @@ if(scan){
   console.log('Ghost B',mix+'% PM Wave',lufs,'LUFS',tp,'dBTP');
  }
  if(process.argv.includes('--write'))writeFileSync(file('../media/forge-pm-wave.wav'),wav(demo));
+}
+
+// Match the listening study. Only the selected oscillator bank changes within each pair.
+if(scan){
+ const takes=[];
+ for(const [i,scene] of [0,2,3].entries()){
+  const p=from(14+i);p.trim=0;p.scene=scene;p.monitor=6;
+  for(const bank of [1,i+2]){
+   p.knobs[i===0?BANK_A:BANK_B]=bank;
+   const x=printLoop(p,all[scene]),gain=10**((-22-meter(x)[0])/20);
+   const take=x.map(v=>v*gain),[lufs,tp]=meter(take);
+   assert(peak(take)<1 && Math.abs(lufs+22)<.2 && tp<0);
+   takes.push(take);
+  }
+ }
+ const reel=new Float32Array(takes.reduce((sum,t)=>sum+t.length,0));
+ let pos=0;
+ for(const t of takes){reel.set(t,pos);pos+=t.length}
+ console.log('Wavetable comparisons [LUFS,dBTP]',meter(reel));
+ if(process.argv.includes('--write'))writeFileSync(file('../media/forge-wavetables.wav'),wav(reel));
 }

@@ -4,9 +4,25 @@
 
 Press **Play loop** to hear **Neuro · Split pulse**. A starts as a triangle. B starts as a pulse. Turn **Shape B** between 75% and 100% and watch the pulse narrow. Sweep **PM Wave** with the third silver encoder to change the waveform bending A’s phase. Switch on **Follow module selection** for complete patches. Leave it off to keep your current CV connections as you change sounds.
 
+## Wavetables
+
+[Compare the banks](prototypes/forge-wavetables.html) or [hear the 17.5-second reel](prototypes/media/forge-wavetables.wav). Each pair starts with Classic and repeats the same two bars through a wavetable. The study plays the Upper output alone, matched to −22 LUFS per take. **Fixed** holds Shape at 50%. **Scan** brings back the patch’s Shape CV. Switch banks during playback with keys 1–4, press M for motion and Space to play or stop.
+
+| Direct link | Path | Shape CV | What to listen for |
+|---|---|---|---|
+| [DnB · Vowel](prototypes/forge.html#vowel) | A through the oscillator bus | Sine ±43% on A | Two clusters of harmonics move over the fundamental. Try the same movement with Classic. |
+| [Brostep · Hollow](prototypes/forge.html#hollow) | B → A phase modulation | Triangle ±44% on B | Both B and A × B are down. Lower PM Wave to isolate the effect of B’s odd harmonics. |
+| [Industrial · Teeth](prototypes/forge.html#teeth) | A × B through the twin resonators | Note decay +48% on B | Both direct faders are down. B Fine moves the metallic overtones. |
+
+**Open in Forge** carries the path, bank, motion, pattern and Upper monitor into the live instrument. Press Play loop. The live patch uses its visible Upper trim and normal mixer controls. The study’s per-take loudness adjustment applies only to the comparison. A Fixed link disconnects Shape CV and leaves Follow off. Scan links start with Follow on. Loading a module from the regular menu still respects the current modulation and sequencer selections.
+
+On the rack, tap **Shape A** or **Shape B** to open the [bank picker](prototypes/media/forge-bank.png). On the Wave page, turn encoders 1 and 2 to change the banks, or press either for its picker. In the editor use **Bank A** and **Bank B**. The gold trace follows the modulated position. The slider and number set the base Shape. The same A SHP and B SHP jacks now scan the two banks. Bank selection belongs to the module. CV source and signed depth belong to modulation. Both can be saved, compared and recalled separately.
+
+Each new table uses 33 single-cycle frames of 1,024 samples. The renderer interpolates within a cycle and between adjacent frames. It builds six harmonic limits once per audio context and blends them as pitch rises. Switching banks crossfades the waveforms while preserving phase, the current gate and the resonator tails. High PM, sync and drive can still introduce aliasing. C remains a sine modulator. The sub stays independent.
+
 ## Shape A, Shape B and PM Wave
 
-The first two black knobs set the waveforms independently. Tap either knob for exact shapes or drag to sweep continuously. With **Range** set to **Full**, the first three intervals blend adjacent waveforms. The last interval changes pulse width.
+The first two black knobs set the waveforms independently. Tap either knob for exact shapes or drag to sweep continuously. In the **Classic** bank, the first three intervals blend adjacent waveforms. The last interval changes pulse width.
 
 | Knob | 0% | 25% | 50% | 75% | 100% |
 |---|---|---|---|---|---|
@@ -18,7 +34,7 @@ To isolate the effect, turn on **Follow module selection**, choose **Brostep · 
 
 The [9.6-second Ghost B comparison](prototypes/media/forge-pm-wave.wav) repeats the same two bars at **0%** (0.0 s), **50%** (3.2 s) and **100%** (6.4 s). Each Upper take is matched to −22 LUFS.
 
-**Pair** keeps the original sine-to-saw sweep on both knobs. The first twelve factory sounds, including Init, and older saved slots recall Pair with PM Wave at zero. Their shared Shape setting and any Shape CV are copied to A and B. You can edit either one independently. Tap **Wave** and encoder 5 for Full. This reinterprets both positions and their CV across the wider range.
+**Pair** keeps the original sine-to-saw sweep. The first twelve factory sounds and slots with a shared Shape setting recall Pair on A and B, including any Shape CV. The 44-control slots recall their former Pair or Full range as Pair or Classic on each oscillator. Either bank can then change independently. A favourite mapped to Range now selects Bank A.
 
 ## Front panel
 
@@ -31,7 +47,7 @@ The nine faders and fourteen black pots stay in place on every page. The first p
 | Page | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | Play, default map | Tune | Unison | Spread | Colour | Length |
-| Wave | Shape A | Shape B | PM Wave | B Fine | Range |
+| Wave | Bank A | Bank B | PM Wave | B Fine | PM Index |
 | Pitch | Tune | Bend | Bend time | Phase | Sync |
 | Voice | Unison | Spread | Osc bus | Ring mix | B on/off |
 | Body | Noise colour | Noise length | R1 sign | R2 tune | R2 regen |
@@ -82,7 +98,7 @@ The [10.67-second reel](prototypes/media/forge-expanded.wav) is a direct render 
 
 ## One shared instrument
 
-One signal path serves all 14 factory sounds. Older 22-, 38- and 41-control slots load into the same panel. A starts at full level for the 22- and 38-control slots. Patches using the old ring crossfade recall Fade. The old resonator balance becomes two complementary fader values with opposite CV depths. You can then change either return freely.
+One signal path serves all 17 factory sounds. Older 22-, 38-, 41- and 44-control slots load into the same panel. A starts at full level for the 22- and 38-control slots. Patches using the old ring crossfade recall Fade. The old resonator balance becomes two complementary fader values with opposite CV depths. You can then change either return freely.
 
 ```text
  C sine → phase of B ┬→ sine ─────┐
@@ -141,7 +157,7 @@ Use the three menus independently by default. Try **Module → Metal**, **Modula
 
 | Selection | What it changes |
 |---|---|
-| Module | All 44 panel settings, upper trim and the six mutes or bypasses |
+| Module | All 45 panel settings, upper trim and the six mutes or bypasses |
 | Modulation | CV sources and signed depths, LFO cycle and the strike input source |
 | Sequencer | Notes, gates, slides, tempo, root, upper pitch register, kick hits, choke steps and kick voice for this two-bar pattern |
 
@@ -223,6 +239,8 @@ Run from the repository root with Node, FFmpeg and Playwright with Chrome availa
 
 ```sh
 node voices/prototypes/tests/forge-check.mjs --meter --write
+node voices/prototypes/src/forge-wavetables/build.mjs
+node voices/prototypes/tests/forge-wavetables.cjs --write
 node voices/prototypes/tests/forge-panel.cjs --write
 node voices/prototypes/tests/forge-browser.cjs --write
 node voices/prototypes/tests/forge-repro.cjs --write
@@ -230,13 +248,14 @@ node voices/prototypes/tests/forge-inputs.cjs --write
 node voices/prototypes/tests/forge-expanded.cjs --write
 ```
 
-Omit `--write` to preserve the comparison WAVs and screenshots.
+Omit `--write` to preserve the comparison WAVs and screenshots. Pass `--check` to the listening study builder to verify the generated page without replacing it. The builder embeds Forge’s DSP, the three patches, scan traces and measured gain offsets. A worker renders the comparisons locally. After changes, [refresh the Rackapp catalogue and offline pages](../rack/README.md#player-pages).
 
-- **Panel.** Chrome checks the drawing, plug spacing, print scale, all 102 endpoints of the 44 parameters, upper trim and six switches, screen views, cursor, encoder assignments, patching, uninterrupted layout changes, WAV equality and twelve viewport widths. The DSP test compares the native-rate display buffers with the two output taps sample by sample.
-- **Sound recall.** Chrome rebuilt each of the 14 factory sounds starting from every other sound. All 182 comparisons matched the WAV bytes from a direct load on DnB in Voice. A separate test rebuilds Growl from Reese with panel and modulation controls alone. The tests also load slots from three earlier panel versions.
+- **Panel.** Chrome checks the drawing, plug spacing, print scale, all 104 endpoints of the 45 parameters, upper trim and six switches, screen views, cursor, encoder assignments, patching, uninterrupted layout changes, WAV equality and twelve viewport widths. The DSP test compares the native-rate display buffers with the two output taps sample by sample.
+- **Sound recall.** Chrome rebuilt each of the 17 factory sounds starting from every other sound. All 272 comparisons matched the WAV bytes from a direct load on DnB in Voice. A separate test rebuilds Growl from Reese with panel and modulation controls alone. The tests also load slots from four earlier panel versions.
 - **Waveforms.** The DSP tests check the five landmarks, pulse width, zero mean, continuity at each transition, independent shaping, the pre-fader PM blend and the ring product.
+- **Wavetables.** Tests cover phase wrap, frame interpolation, rapid bank changes, all 24 routes into the live instrument, the six takes on the matching WAV reel and mobile bank selection.
 - **Mixer and routing.** Checks cover independent oscillator and delay levels, modulation through C with no direct output, direct kick isolation, the six bypasses, sub independence, noise envelopes, repeated attacks and both feedback tails.
 - **Inputs.** Tests cover independent recalls, edited notes, slides, kick timing, live pitch, gate, touch, local WAV playback, a synthetic MediaStream through the worklet and two-bar capture.
-- **Levels.** The 14 patches across seven patterns produced 98 initial rack mixes. The highest true peak was −0.9 dBTP. Upper trims gave −22.3 to −21.3 LUFS on the initial DnB pass. Detuning, feedback and edits can change levels over time.
+- **Levels.** The 17 patches across seven patterns produced 119 initial rack mixes. The highest true peak was −0.9 dBTP. Upper trims gave −22.3 to −21.3 LUFS on the initial DnB pass. Detuning, feedback and edits can change levels over time.
 
 Chrome tested the audio graph with speaker output disabled. Physical audio hardware, converter levels and aliasing at extreme phase modulation are unverified.
