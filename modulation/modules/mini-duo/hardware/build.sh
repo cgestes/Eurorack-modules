@@ -14,12 +14,14 @@ python3 "$here/../check_panel.py"
 python3 "$here/expander.py" "$dest"
 cd "$dest"
 mkdir work
+"${CXX:-c++}" -std=c++17 -O3 "$here/route.cpp" -o work/route
 for role in X Panel Core; do
   project="Mini-D9X-$role/Mini-D9X-$role"
   "$cli" sch erc --severity-all --exit-code-violations -o "work/$role.erc" "$project.kicad_sch"
   "$cli" sch export netlist --format kicadxml -o "work/$role.xml" "$project.kicad_sch"
   "$kp" "$here/placement.py" "$role"
-  "$cli" pcb drc --schematic-parity --format json -o "work/$role.json" "$project.kicad_pcb"
+  "$kp" "$here/routing.py" "$role"
+  "$cli" pcb drc --schematic-parity --refill-zones --save-board --severity-all --exit-code-violations --format json -o "work/$role.json" "$project.kicad_pcb"
 done
 for role in XFace Face; do
   if [ "$role" = XFace ]; then

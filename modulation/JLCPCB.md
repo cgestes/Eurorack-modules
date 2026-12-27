@@ -22,7 +22,7 @@ From the repository root, run `python3 tools/gerbers.py modulation` to build the
 
 - The 16 HP host uses the Core and Controls PCBs together. KiCad calls the Controls board **Panel**. The Face ZIP is the separate front plate.
 - Fit **one** expander to J6. X and J share the same Core copper. For the 10 kΩ joystick, fit **68 Ω at Core R1** using the [J parts variant](modules/rastouille-j/hardware/host-68R/Core-BOM.csv). The [standard S7.5 BOM](modules/rastouille/hardware/BOM.csv) uses 330 Ω. Check the [J assembly guide](modules/rastouille-j/hardware/review/Rastouille-J-build.pdf) and retain all six plated jack slots.
-- Mini X uses the Duo's 12-pin J4. Both Mini plates are for mechanical tests. The Mini Core, controls and expander still have [474, 251 and 22 open connections](modules/mini-duo/hardware/CAD/Checks.txt). Their electronics are excluded from fabrication.
+- Mini X uses the Duo's 12-pin J4. Both Mini plates are for mechanical tests. The [Mini electronics](modules/mini-duo/hardware/CAD/Checks.txt) are routed R01 prototypes. Keep them out of fabrication until the stack, component choices and [release checks](modules/mini-x/README.md#routed-boards) are reviewed.
 
 ## Before ordering
 

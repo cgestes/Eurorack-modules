@@ -1,4 +1,4 @@
-"""D9X.1 unrouted placement study. KiCad netlist import and local placement
+"""D9X.1 four-layer prototype. KiCad netlist import and local placement
 adapted from the Rastouille S7.5 layout generator. Run in the generated directory.
 """
 
@@ -9,6 +9,7 @@ import pcbnew as p
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "NLC/scripts"))
 import via_rules
+from copper import DESIGNS
 
 K = sys.argv[1]
 core = K == "Core"
@@ -21,8 +22,9 @@ b = p.BOARD()
 b.SetCopperLayerCount(4)
 b.SetFileName(str(project.absolute()) + ".kicad_pcb")
 title = p.TITLE_BLOCK()
-title.SetTitle("Mini Rastouille  /  " + K + "  •  Unrouted placement")
-title.SetRevision("D9X.1")
+title.SetTitle("Mini Rastouille  /  " + K + "  •  D9X.1")
+identity = DESIGNS[K]
+title.SetRevision(identity)
 b.SetTitleBlock(title)
 W, H = (19.42 if ext else 39.74), 110
 v = lambda x, y: p.VECTOR2I(p.FromMM(x), p.FromMM(y))
@@ -45,7 +47,7 @@ def side(r):
     if ext:
         return "F" if r.startswith("RV") or r in ("J202", "J203", "J204") else "B"
     if core:
-        return "F" if r in ["J1", "J2"] else "B"
+        return "F" if r in ["J1", "J2", "C9", "C10"] else "B"
     return "F" if r.startswith(("SW", "RV")) or r.startswith("J1") and int(r[1:]) >= 111 else "B"
 
 
@@ -190,7 +192,11 @@ def near(r, t, contact=None, angles=(0, 90, 180, -90), dist=0):
                 box = inflate(shift(bo, x, y), 0.001)
                 if min(box[0], box[1], W - box[2], H - box[3]) < 0.32:
                     continue
-                if (r.startswith("TP") or r in ("L1", "C11")) and core and overlap(box, (12.2, 55.6, 35.6, 110)):
+                if (
+                    (r.startswith("TP") or r in ("L1", "C11"))
+                    and core
+                    and overlap(box, (12.2, 55.6, 35.6, 110))
+                ):
                     continue
                 if any(overlap(box, bb) for bb in (nearby if i < 36 else (b for b, _ in occupied))):
                     continue
@@ -228,6 +234,10 @@ if core:
     occupied.append(((6.7, 62, 8.5, 70), "J4 label"))
     locate("J3", 26, 16.3, -90)
     locate("U3", 6.2, 21.3, 180)
+    # As on S7.5, hand fit both bypasses directly beside U3 on the stack side.
+    locate("C9", 8.0, 13.5, 90)
+    locate("C10", 8.0, 26.4, -90)
+    locate("L1", 3.35, 35.9, -90)
     locate("U1", 34.55, 28.7, 90)
     locate("U12", 33.1, 47.9)
     locate("U9", 23.90, 77, 90)
@@ -243,16 +253,40 @@ if core:
     occupied.append(((12.25, 12.6, 13.75, 20.0), "negative rail legend"))
     for cc, uu, nn in [(15, 5, 1), (16, 5, 3), (13, 4, 1), (14, 4, 3)]:
         cap(cc, uu, nn)
+    # Keep the ADC reference and supply fan-outs in pin order. Leave DAC
+    # reset and FAULT_N room to escape below the QFN, beside C37.
+    locate("C24", 23.75, 82.8, -90)
+    locate("C32", 26.0, 82.8, -90)
+    locate("C30", 28.82, 83.5, -90)
+    locate("C37", 4.1, 86.55, 180)
+    locate("C33", 6.95, 87.35, -90)
+    locate("C35", 9.25, 87.35, -90)
+    locate("C41", 10.85, 83.5, 90)
+    for ref, x, y, angle in [
+        ("C22", 18.6, 83.5, -90),
+        ("C21", 21.2, 83.5, -90),
+        ("C23", 18.6, 70.5, 90),
+        ("C402", 21.2, 70.5, 90),
+    ]:
+        locate(ref, x, y, angle)
+    for ref, y in (("TP6", 59.7), ("TP4", 64.1), ("TP3", 68.5), ("TP2", 72.9)):
+        locate(ref, 10.2, y)
+    occupied.append(((11.65, 57.6, 13, 75.0), "AIN legends"))
+    locate("TP1", 10.2, 2.1)
+    occupied.append(((2, 1, 8.6, 3.2), "reset legend"))
+    occupied.append(((0.4, 85.5, 2.1, 91.2), "fault legend"))
+    locate("TP5", 1.62, 84.0)
+    locate("C39", 8.15, 76.6, 90)
+    occupied.append(((4.25, 77.1, 6.95, 78.9), "DAC serial escape"))
     near("U7", (24, 43))
     near("U8", (26, 49))
-    near("U13", (24, 93))
+    locate("U13", 26.4, 64.35, 90)
     near("U2", (23, 50))
     near("U6", (19, 40))
     for r, other, n in [
         ("D1", "J3", 9),
         ("D2", "J3", 1),
         ("D3", "U1", 3),
-        ("L1", "U3", 6),
         ("D12", "U10", 28),
         ("D13", "U10", 27),
     ]:
@@ -263,24 +297,19 @@ if core:
         (20, 12, 16),
         (64, 15, 4),
         (65, 15, 11),
-        (24, 9, 9),
         (26, 9, 30),
         (28, 9, 34),
-        (32, 9, 7),
-        (33, 10, 28),
-        (35, 10, 27),
-        (37, 10, 30),
-        (39, 10, 15),
-        (41, 10, 26),
         (46, 11, 4),
         (48, 11, 11),
         (50, 13, 14),
         (72, 17, 3),
         (17, 6, 3),
-        (9, 3, 2),
-        (10, 3, 6),
     ]:
         cap(cc, uu, nn)
+    for ref, pin_no in (("R41", 1), ("R44", 7)):
+        attach(ref, "U11", pin_no)
+    for ref, pin_no in (("R45", 3), ("R46", 6)):
+        attach(ref, "U13", pin_no)
     for i in [0, 1]:
         pin_no = (2, 6)[i]
         attach("C" + str(43 + 2 * i), "U11", pin_no)
@@ -291,7 +320,6 @@ if core:
         (25, 9, 9),
         (27, 9, 30),
         (29, 9, 34),
-        (30, 9, 5),
         (31, 9, 7),
         (34, 10, 28),
         (36, 10, 27),
@@ -304,9 +332,7 @@ if core:
     ]:
         cap(cc, uu, nn)
     for i in range(3):
-        cap(21 + i, 9, [16, 18, 21][i])
         attach("R" + str(35 + i), "C" + str(21 + i), 1, 2)
-    cap(402, 9, 23)
     attach("R403", "C402", 1, 2)
     cap(401, 15, 12)
     attach("R402", "C401", 1)
@@ -389,7 +415,7 @@ for r in sorted(F, key=lambda a: a.startswith("TP")):
     assert targets, r
     near(r, targets[0][1], targets[0][0])
 assert placed.keys() == F.keys()
-print(K, len(placed), "unrouted footprints")
+print(K, len(placed), "footprints placed")
 
 (T / (K + ".place")).write_text(json.dumps(placed))
 edge = p.PCB_SHAPE(b)
@@ -414,12 +440,12 @@ def save():
                 "min_copper_edge_clearance": 0.3,
                 "min_hole_clearance": 0.2,
                 "min_hole_to_hole": 0.25,
-                "min_track_width": 0.16,
+                "min_track_width": 0.15,
                 "min_via_diameter": 0.6,
                 "min_through_hole_diameter": 0.3,
                 "min_via_annular_width": 0.15,
             },
-            "track_widths": [0, 0.16, 0.25, 0.5],
+            "track_widths": [0, 0.15, 0.25, 0.5],
         }
     }
     opt["net_settings"] = {
@@ -433,7 +459,7 @@ def save():
                 "line_style": 0,
                 "schematic_color": "rgba(0, 0, 0, 0.000)",
                 "clearance": 0.15,
-                "track_width": 0.16,
+                "track_width": 0.15,
                 "via_diameter": 0.60,
                 "via_drill": 0.3,
             }
@@ -455,9 +481,24 @@ def label(s, x, y, size, back=True, angle=0):
 
 
 if core:
+    label(identity, 23.9, 92, 1.07, back=False)
+    for net, y in (("AIN4", 59.7), ("AIN3", 64.1), ("AIN2", 68.5), ("AIN1", 72.9)):
+        label(net, 12.35, y, 0.8, angle=90)
+    label("CONV_RST_N", 4.65, 2.1, 0.80)
+    label("FAULT_N", 1.2, 88.4, 0.80, angle=90)
     label("-12V / 1", 13, 16.3, 0.87, angle=90)
     label("J4  /  X", 7.6, 66, 0.90, angle=90)
+elif not ext:
+    label(identity, 9.3, 1.65, 1)
+    # Detection nodes. Probe with the two boards on a stack extender.
+    label("CV1", 3.8, 101.6, 0.8)
+    label("CV2", 35.7, 99.9, 0.8, angle=90)
+    label("TR1", 3.8, 91.4, 0.8)
+    label("TR2", 35.7, 89.7, 0.8, angle=90)
+    label("CLK", 26.5, 66, 0.8)
+    label("TRIP", 14.9, 80.6, 0.8, angle=90)
 if ext:
+    label(identity, W / 2, 37, 1)
     label("D9X.1   /   J201", W / 2, 44.5, 0.94)
     label("POWER OFF", W / 2, 18.3, 0.95)
     label("MINI  X", W / 2, 23.3, 1.35)

@@ -41,7 +41,7 @@ CLI = os.getenv("KICAD_CLI", "kicad-cli")
 KP = os.getenv(
     "KP", "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3"
 )
-# Explicit allowlist. The D9X.1 electronics are unrouted and have no export job.
+# Explicit allowlist. The D9X.1 electronics are routed prototypes awaiting fabrication review.
 # Each job gives the source, upload stem, finished dimensions, layer count and faceplate HP.
 JOBS = [
     ("modules/rastouille/hardware/Rastouille-Core", "Rastouille-S7.5-Core", 80.38, 110, 4, 0),

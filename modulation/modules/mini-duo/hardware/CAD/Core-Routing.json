@@ -1,0 +1,24 @@
+{
+  "design": "MRD-CORE R01",
+  "board_sha256": "0f81f24dcd4ce08137574d632ddb8f43fd9620fea04ff38830d3060a9e228465",
+  "footprints": 175,
+  "tracks": 3263,
+  "routed_mm": {
+    "F.Cu": 1878.85,
+    "B.Cu": 2028.26,
+    "In2.Cu": 1505.84
+  },
+  "solder_pad_vias": {
+    "vias": 567,
+    "smd_pads": 501,
+    "minimum_required_hole_to_pad_mm": 0.15,
+    "pad_polygon_error_mode": "ERROR_OUTSIDE",
+    "pad_polygon_max_error_mm": 0.001,
+    "comparison_tolerance_mm": 0,
+    "tightest_hole_to_smd_pad_mm": 0.2103,
+    "vias_in_smd_pads": 0,
+    "offenders": []
+  },
+  "ground_vias_checked": 238,
+  "in1_filled_regions": 1
+}

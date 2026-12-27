@@ -86,9 +86,11 @@ def audit(g, style, extended=False):
         assert g["sockets"] == ["TRIG", "CV", "OUT"] + (["EOR"] if n == 3 else [])
     for i in range(n):
         k = f"key {i + 1}"
-        place(k, key, *g["keys"][i])
+        # D9X.1 uses S7.5.1 Thonk low-profile switches on the routed board.
+        place(k, [(-4, -4, 4, 4)] if extended else key, *g["keys"][i])
         a, b = g["keys"][i]
-        keys[k] = (a - 3.5, b - 3.5, a + 3.5, b + 3.5)
+        half = 3.75 if extended else 3.5
+        keys[k] = (a - half, b - half, a + half, b + half)
         for row, y in enumerate(g["potY"]):
             x = g["rowX"][row][i] if "rowX" in g else g["potX"][i]
             name = ("Rate", "Shape", "Level")[row] + str(i + 1)

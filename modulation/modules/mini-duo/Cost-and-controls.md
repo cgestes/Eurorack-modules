@@ -2,7 +2,7 @@
 
 [Play the two versions](../../prototypes/Mini-Rastouille.html) · [Compare panels](output/images/Mini-Rastouille-8HP.png) · [All jacks patched](output/images/Mini-Rastouille-patched.png)
 
-**Nine jacks preserve direct access to both LEVEL trims.** The tenth jack buys a dedicated RST input and places each EOR directly in its channel column. The S7.5 main module has the same four patch points per channel plus CLK and RST across four channels in 16 HP. Its existing CAD and bench work make it the more developed design. The selected [D9X.1 Duo](../mini-x/README.md) has captured schematics and unrouted placement. The ten-jack version remains a panel study.
+**Nine jacks preserve direct access to both LEVEL trims.** The tenth jack buys a dedicated RST input and places each EOR directly in its channel column. The S7.5 main module has the same four patch points per channel plus CLK and RST across four channels in 16 HP. Its existing CAD and bench work make it the more developed design. The selected [D9X.1 Duo](../mini-x/README.md) has routed R01 boards for engineering review. The ten-jack version remains a panel study.
 
 | 8 HP Duo | Original six | Nine | Ten |
 | --- | ---: | ---: | ---: |

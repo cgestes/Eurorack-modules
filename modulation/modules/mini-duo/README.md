@@ -1,6 +1,6 @@
 # Mini Rastouille
 
-**[JLCPCB prototype uploads](../../JLCPCB.md)** · [8 HP fit plate only](../../production/faceplates/mini-rastouille) · The Mini electronics are unrouted.
+**[JLCPCB prototype uploads](../../JLCPCB.md)** · [8 HP fit plate only](../../production/faceplates/mini-rastouille) · R01 electronics are routed for review. Only the fit plate has a fabrication job.
 
 [Module and hardware index](../../README.md) · [Play the Duo offline](../../prototypes/Mini-Rastouille.html) · [Print the selected 8 HP panel](output/pdf/Mini-Rastouille-D9-fit.pdf) · [View D9](output/images/Mini-Rastouille-D9.png) · [All nine plugged](output/images/Mini-Rastouille-D9-patched.png)
 
@@ -8,7 +8,7 @@
 
 [D9X.1 hardware and checks](../mini-x/README.md) · [Editable KiCad archive for review](hardware/Mini-Rastouille-D9X-editable.zip) · [Cost context](Cost-and-controls.md)
 
-The Duo and Mini X share one hardware project. The Core, Panel and expander have schematics and component placements. Routing and physical checks remain open. See the [Duo faceplate](hardware/CAD/Face.svg) and [Mini X faceplate](../mini-x/hardware/XFace.svg).
+The Duo and Mini X share one hardware project. The [four-layer Core, controls and expander](../mini-x/README.md#routed-boards) have [zero open connections](hardware/CAD/Checks.txt). Fit, electrical tests and fabrication approval remain open. See the [Duo faceplate](hardware/CAD/Face.svg) and [Mini X faceplate](../mini-x/hardware/XFace.svg).
 
 ## Mini X expander
 
@@ -35,7 +35,7 @@ The [D9X.1 hardware](hardware/CAD/Stack.csv) uses a 2 × 11 J102 to carry the fo
 
 **Try Show plugs** or select a barrel diameter. Red barrels overlap. The tightest pair on each panel sits in an outer column at 10.2 or 10.3 mm pitch. Even a 10 mm plug leaves only 0.2 or 0.3 mm between barrels. Those figures assume cylindrical plugs and exclude strain relief and fingers. Print at actual size, check the 50 mm line and try removing a middle CV plug with the row full. Check both outer controls against neighbouring modules and try adjusting each trim with CLK plugged in.
 
-The nine-jack layout offsets SHAPE inward and LEVEL outward to leave grip space. The tightest board clearance is between SHAPE and J102. Both designs project the control header and LCD cable socket under the display. Carrier mounting holes, height, cabling, solder tails and trimmer geometry still need a physical check. Neither board has been routed.
+The nine-jack layout offsets SHAPE inward and LEVEL outward to leave grip space. The tightest board clearance is between SHAPE and J102. Both designs project the control header and LCD cable socket under the display. Carrier mounting holes, height, cabling, solder tails and trimmer geometry still need a physical check. Only the nine-jack D9X.1 version has routed electronics.
 
 ## Original Duo and Trio comparison
 
@@ -64,13 +64,13 @@ The preview runs the portable Rastouille voice code at 8 kHz. D9 applies a commo
 
 ## Fit and next checks
 
-The [geometry check](check_panel.py) reads the HTML positions in millimetres from the upper left, with positive rotation clockwise. It reads the shared Alpha and PJ301M12 footprints and models the S7 button, KiCad 10 EC11E, LCD and rear sockets. It uses a 110 mm panel PCB centred vertically and inset 0.30 mm on each side. The Duos turn outer jack sleeves and SHAPE terminals outward. The nine-jack layout uses a preliminary RV09AF-40 keepout.
+The [geometry check](check_panel.py) reads the HTML positions in millimetres from the upper left, with positive rotation clockwise. It reads the shared Alpha and PJ301M12 footprints and models the buttons, EC11E, LCD and rear sockets. The routed D9X.1 uses the Thonk low-profile LED buttons and enlarged EC11E slots from Rastouille S7.5.1. It uses a 110 mm panel PCB centred vertically and inset 0.30 mm on each side. The Duos turn outer jack sleeves and SHAPE terminals outward. The nine-jack layout uses a preliminary RV09AF-40 keepout.
 
 Reserve 2.54 mm rear sockets for the S7-style control link (2×13), one signal and ground per jack, and the LCD cable (1×8). The Trio puts both board links between knob columns. Each Duo puts J102 between SHAPE knobs. Only the original six-jack Duo with LEVEL on EDIT moves J101 clear of the LCD. The checker allows the projected overlap of J101 and J103 with the separate LCD carrier where applicable. D9X.1 uses a [48-contact map](hardware/CAD/Stack.csv) with 2×11 contacts on J102. The other studies have no board designs.
 
 1. Print at actual size, check the 50 mm line and place real caps and cables with neighbouring modules on both sides. Test the Duo encoder while holding a key, LEVEL with TRIG and CV patched, and plug removal on the Trio.
 2. Mock up the display, EC11 push travel, illuminated key height, pot indexing and socket stack. Then check Pico 2, power entry, converters, USB and cable access on the D9X.1 Core placement. The existing S7 boards are too wide.
-3. Before schematic freeze and routing, follow the [design checklist](../../../DESIGN-CHECKLIST.md) and [board rules](../../../PCB-DESIGN.md). Check the reduced scanner, channel routing and safe power-up on the bench. No physical fit, cost, electrical performance or manufacturing sign-off is implied by these dimensions.
+3. Before releasing the boards, follow the [design checklist](../../../DESIGN-CHECKLIST.md) and [board rules](../../../PCB-DESIGN.md). Check the reduced scanner, channel routing and safe power-up on the bench. No physical fit, cost, electrical performance or manufacturing sign-off is implied by these dimensions.
 
 ## Reproduce
 

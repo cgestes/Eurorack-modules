@@ -1,0 +1,24 @@
+{
+  "design": "MRD-CTRL R01",
+  "board_sha256": "cfffae3c08f7eec4196d0039f4208db72e1833dbb990da3bff72685fbac16cf9",
+  "footprints": 95,
+  "tracks": 949,
+  "routed_mm": {
+    "B.Cu": 1063.73,
+    "In2.Cu": 474.99,
+    "F.Cu": 763.71
+  },
+  "solder_pad_vias": {
+    "vias": 311,
+    "smd_pads": 200,
+    "minimum_required_hole_to_pad_mm": 0.15,
+    "pad_polygon_error_mode": "ERROR_OUTSIDE",
+    "pad_polygon_max_error_mm": 0.001,
+    "comparison_tolerance_mm": 0,
+    "tightest_hole_to_smd_pad_mm": 0.2124,
+    "vias_in_smd_pads": 0,
+    "offenders": []
+  },
+  "ground_vias_checked": 238,
+  "in1_filled_regions": 1
+}

@@ -1,9 +1,12 @@
-Core: 39.74 x 110 mm. No geometry or parity violations. 474 unrouted connections.
+Core: 39.74 x 110 mm. No geometry or parity violations. 0 unrouted connections.
+MRD-CORE R01 has 0 plated slots and 238 ground vias landing in one filled In1 plane.
 Core: ERC clean. 175 footprints including test pads. All numbered pads match XML.
-Panel: 39.74 x 110 mm. No geometry or parity violations. 251 unrouted connections.
+Panel: 39.74 x 110 mm. No geometry or parity violations. 0 unrouted connections.
+MRD-CTRL R01 has 37 plated slots and 238 ground vias landing in one filled In1 plane.
 Panel: ERC clean. 95 footprints including test pads. All numbered pads match XML.
 Face: 40.34 x 128.5 mm. No geometry or parity violations. 0 unrouted connections.
-X: 19.42 x 110 mm. No geometry or parity violations. 22 unrouted connections.
+X: 19.42 x 110 mm. No geometry or parity violations. 0 unrouted connections.
+MRD-X R01 has 13 plated slots and 116 ground vias landing in one filled In1 plane.
 X: ERC clean. 9 footprints including test pads. All numbered pads match XML.
 XFace: 20.02 x 128.5 mm. No geometry or parity violations. 0 unrouted connections.
 All 48 contacts match in net name, pin number and position.
@@ -12,5 +15,5 @@ X harness pin identity, all 44 original pad positions, ADC path, both gates, wip
 XD minus TRIP at 3.3 V, 1% ideal corners. Empty at most -0.284 V, plugged at least +0.270 V. Excludes leakage and transients.
 Gate resistor only. 5.25 V to ground at 990 ohm gives 27.8 mW. Against -13.2 V gives 343.8 mW. Check driver current, rail injection and thermal derating on bench.
 X at 10 mm diameter for both caps and plugs. Cap gap 12 mm, plug gap 10 mm, nearest cap to plug 17 mm. Verify grip and cable exit in rack.
-No routing or hardware qualification. No production files.
+Routed engineering prototypes. Hardware qualification and fabrication release pending.
 All 20 native schematic plots checked for invisible wire groups.

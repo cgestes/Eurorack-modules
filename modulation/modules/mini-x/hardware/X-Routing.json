@@ -1,0 +1,23 @@
+{
+  "design": "MRD-X R01",
+  "board_sha256": "8cafcdd6aa2b9472295900588ffe02f6dd867580930139003bef7c8c31f8a26f",
+  "footprints": 9,
+  "tracks": 50,
+  "routed_mm": {
+    "B.Cu": 208.48,
+    "F.Cu": 24.1
+  },
+  "solder_pad_vias": {
+    "vias": 117,
+    "smd_pads": 20,
+    "minimum_required_hole_to_pad_mm": 0.15,
+    "pad_polygon_error_mode": "ERROR_OUTSIDE",
+    "pad_polygon_max_error_mm": 0.001,
+    "comparison_tolerance_mm": 0,
+    "tightest_hole_to_smd_pad_mm": 0.24,
+    "vias_in_smd_pads": 0,
+    "offenders": []
+  },
+  "ground_vias_checked": 116,
+  "in1_filled_regions": 1
+}

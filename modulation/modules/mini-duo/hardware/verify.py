@@ -10,6 +10,10 @@ from audit_x import audit
 base = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(base / "NLC/scripts"))
 import via_rules
+import copper
+
+if not __debug__:
+    sys.exit("Run with assertions enabled")
 
 
 def write(file, rows):
@@ -25,6 +29,9 @@ bom = defaultdict(list)
 maps = {}
 pcbs = {}
 checks = []
+probe_map = [["Board", "Reference", "Legend", "Net", "X mm", "Y mm"]]
+power = [copper.POWER]
+loops = [copper.LOOPS]
 for role in ["Core", "Panel", "Face", "X", "XFace"]:
     name = "Mini-D9X-" + role
     ext = role.startswith("X")
@@ -35,8 +42,11 @@ for role in ["Core", "Panel", "Face", "X", "XFace"]:
     report = json.loads(Path("work/" + role + ".json").read_text())
     assert not report["violations"] and not report["schematic_parity"], role
     unrouted = len(report["unconnected_items"])
-    assert (unrouted > 0) == (not face)
-    assert not list(b.GetTracks())
+    assert not unrouted, role
+    assert bool(list(b.GetTracks())) != face
+    if not face:
+        stats = copper.audit(role, b, f, power, loops)
+        Path(role + "-Routing.json").write_text(json.dumps(stats, indent=2) + "\n")
     w, h = ((20.02 if ext else 40.34), 128.5) if face else ((19.42 if ext else 39.74), 110)
     outlines = [a for a in b.GetDrawings() if a.GetLayer() == p.Edge_Cuts]
     boxes = [(*readxy(a.GetStart()), *readxy(a.GetEnd())) for a in outlines if a.GetShape() == p.SHAPE_T_RECT]
@@ -62,7 +72,9 @@ for role in ["Core", "Panel", "Face", "X", "XFace"]:
                 offset = (7.8, 11.75) if ref == "SW105" else (0.30, 9.25)
                 assert math.dist((fx + offset[0], fy + offset[1]), (x, y)) < 0.001, ref
             if ref in ["SW101", "SW102", "LCD"]:
-                assert any(abs((l + r) / 2 - x) < 0.001 and abs((t + bt) / 2 - y) < 0.001 for l, t, r, bt in boxes)
+                assert any(
+                    abs((l + r) / 2 - x) < 0.001 and abs((t + bt) / 2 - y) < 0.001 for l, t, r, bt in boxes
+                )
             else:
                 assert (x, y) in apertures, ref
         continue
@@ -79,11 +91,38 @@ for role in ["Core", "Panel", "Face", "X", "XFace"]:
     maps[role] = pins
     parts = {c.get("ref"): c for c in root.findall("components/comp")}
     assert set(parts) == {f.GetReference() for f in b.GetFootprints()}
+    slots = 0
+    probes = []
     for ref, c in parts.items():
         fp = b.FindFootprintByReference(ref)
         if not ref.startswith("TP"):
             bom[role, c.findtext("value"), c.findtext("footprint")].append(ref)
         for a in fp.Pads():
+            drill = a.GetDrillSize()
+            if a.GetAttribute() == p.PAD_ATTRIB_PTH and drill.x != drill.y:
+                assert min(drill.x, drill.y) > 0 and max(drill.x, drill.y) >= 2 * min(drill.x, drill.y), (
+                    role,
+                    ref,
+                )
+                slots += 1
+            if ref.startswith("TP"):
+                assert fp.IsFlipped()
+                assert a.IsOnLayer(p.B_Mask) and not a.IsOnLayer(p.B_Paste)
+                x, y = readxy(a.GetPosition())
+                legend = a.GetNetname()
+                if role == "Core":
+                    assert y < 55.6 or x < 12.2 or x > 35.6, ref
+                elif ref != "TP106":
+                    legend = fp.GetValue()
+                assert any(
+                    isinstance(i, p.PCB_TEXT)
+                    and i.GetLayer() == p.B_SilkS
+                    and i.GetText() == legend
+                    and math.dist((x, y), readxy(i.GetPosition())) < 6
+                    for i in b.GetDrawings()
+                ), ref
+                assert all(math.dist((x, y), row[-2:]) >= 3 for row in probes)
+                probes.append([role,ref,legend,a.GetNetname(), round(x, 3), round(y, 3)])
             key = (ref, a.GetNumber())
             if key[1]:
                 assert a.GetNetname() == pins[key], key
@@ -98,7 +137,23 @@ for role in ["Core", "Panel", "Face", "X", "XFace"]:
                     and p.ToMM(bx.GetY()) >= 40
                     and p.ToMM(bx.GetBottom()) <= 40 + h
                 ), ref
-    checks.append(f"{role}: ERC clean. {len(parts)} footprints including test pads. All numbered pads match XML.")
+    assert len(probes) == (0 if ext else 6)
+    probe_map.extend(sorted(probes))
+    if role == "Core":
+        assert {f.GetReference() for f in b.GetFootprints() if not f.IsFlipped()} == {"J1", "J2", "C9", "C10"}
+    if role == "Panel":
+        for ref in ("SW101", "SW102"):
+            sw = b.FindFootprintByReference(ref)
+            assert sw.GetFPIDAsString() == "MiniD9:Thonk_LP_LED"
+            assert sum(a.GetAttribute() == p.PAD_ATTRIB_NPTH for a in sw.Pads()) == 3
+            assert sw.FindPadByNumber("A").GetPosition().x > sw.FindPadByNumber("K").GetPosition().x
+        assert slots == 37
+    checks.append(
+        f"{copper.DESIGNS[role]} has {slots} plated slots and {stats['ground_vias_checked']} ground vias landing in one filled In1 plane."
+    )
+    checks.append(
+        f"{role}: ERC clean. {len(parts)} footprints including test pads. All numbered pads match XML."
+    )
 write(
     "BOM.csv",
     [["Board", "Value", "Footprint", "Count", "References"]]
@@ -150,47 +205,6 @@ expect(
         39: "VSYS",
     },
 )
-bypasses = [["Board", "Reference", "Supply pin", "Supply", "Capacitor", "Pad centres mm"]]
-for role, items in [
-    (
-        "Core",
-        [
-            (7, 14, 18),
-            (8, 5, 19),
-            (12, 16, 20),
-            (15, 4, 64),
-            (15, 11, 65),
-            (9, 9, 24),
-            (9, 30, 26),
-            (9, 34, 28),
-            (10, 28, 33),
-            (10, 27, 35),
-            (10, 30, 37),
-            (10, 15, 39),
-            (11, 4, 46),
-            (11, 11, 48),
-            (13, 14, 50),
-            (17, 3, 72),
-            (6, 3, 17),
-            (3, 2, 9),
-            (4, 1, 13),
-            (4, 3, 14),
-            (5, 1, 15),
-            (5, 3, 16),
-            (1, 1, 5),
-            (1, 3, 6),
-        ],
-    ),
-    ("Panel", [(101, 16, 107), (103, 4, 115), (104, 4, 116), (106, 16, 113)]),
-]:
-    for u, n, c in items:
-        ic, cap = "U" + str(u), "C" + str(c)
-        pin = pcbs[role].FindFootprintByReference(ic).FindPadByNumber(str(n))
-        pad = pcbs[role].FindFootprintByReference(cap).FindPadByNumber("1")
-        assert pin.GetNetname() == pad.GetNetname() and maps[role][cap, "2"] == "GND", (ic, cap)
-        gap = math.dist(readxy(pin.GetPosition()), readxy(pad.GetPosition()))
-        bypasses.append([role, ic, n, pin.GetNetname(), cap, round(gap, 3)])
-write("Bypasses.csv", bypasses)
 assert readxy(pcbs["Core"].FindFootprintByReference("A1").FindPadByNumber("1").GetPosition())[1] > 106
 expect(
     core,
@@ -259,6 +273,9 @@ checks.append(
     "Rack diodes, ADC and DAC pin maps, GPIO, EOR drivers, output feedback, pot scan, plug bits and jack assignments passed."
 )
 audit(maps, pcbs, expect, checks, write, readxy, bom)
-checks.append("No routing or hardware qualification. No production files.")
+write("Probes.csv", probe_map)
+write("Bypasses.csv", loops)
+write("Power.csv", power)
+checks.append("Routed engineering prototypes. Hardware qualification and fabrication release pending.")
 Path("Checks.txt").write_text("\n".join(checks) + "\n")
 print(*checks, sep="\n")

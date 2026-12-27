@@ -1,12 +1,12 @@
 # Mini X for Mini Rastouille D9X.1
 
-**[JLCPCB prototype uploads](../../JLCPCB.md)** · [4 HP fit plate only](../../production/faceplates/mini-rastouille-x) · The Mini electronics are unrouted.
+**[JLCPCB prototype uploads](../../JLCPCB.md)** · [4 HP fit plate only](../../production/faceplates/mini-rastouille-x) · R01 electronics are routed for review. Only the fit plate has a fabrication job.
 
 **4 HP next to the 8 HP Duo.** One shared bipolar input, two independent depth knobs and two assignable 5 V gate outputs. Both original analogue channels and all nine host jacks stay in place. The pair occupies 12 HP with 12 jacks. No added IC or rack power connector is needed.
 
 [Play offline](../../prototypes/Mini-Rastouille-X.html) · [Panel view](Mini-Rastouille-X.png) · [All jacks patched](Mini-Rastouille-X-patched.png) · [Validation summary](../mini-duo/hardware/CAD/Checks.txt)
 
-**Use D9X.1 Core, Panel and X together.** D9.0 has no J4 and its lower connector is shorter. S7 expanders have a different harness. All three electronics boards are unrouted first placements. These files are for engineering review only. Do not send this archive to a factory.
+**Use D9X.1 Core, Panel and X together.** D9.0 has no J4 and its lower connector is shorter. S7 expanders have a different harness. Match all three R01 boards using the silkscreen IDs below. These files are for engineering review only. Do not send this archive to a factory.
 
 ## Try it
 
@@ -46,17 +46,31 @@ The interactive study uses an 8 kHz software model and ideal events. It projects
 
 The detector's 1M2 pull-up sits on X. Removing X also removes the pull-up. A 3M3 return pulls XD low, 2M2 references the ADC input to ground and 4M7 returns discharge the wiper filters. A connected, unpatched jack closes TN to the tip. Against the 2.12 V nominal trip point the ideal 1% resistor corner check gives at least 284 mV empty margin and 270 mV inserted margin. Check leakage, cable pickup and hot operation. Added nominal REF3 load from the two 100k tracks is about 60 µA, plus wiper returns.
 
-## Before layout and prototype
+## Routed boards
 
-- [x] KiCad 10.0.5 reported zero ERC errors or warnings across all three projects, zero placement and parity violations and clean face geometry. All 48 stack contacts and 12 harness pin numbers match. The [checks](../mini-duo/hardware/CAD/Checks.txt) and native reports preserve **474 Core, 251 Panel and 22 X open connections**. All three boards need routing.
+The D9X.1 circuit uses a 48-contact stack and a separate 12-contact J4 cable. R01 identifies the first routed electronics. The earlier fit plates are unchanged. Keep Mini Core R1 at 330 Ω for this circuit. The 68 Ω option belongs to the full-size joystick host.
+
+| Silkscreen | Project | Size | Build notes |
+| --- | --- | --- | --- |
+| MRD-CORE R01 | [Core](../mini-duo/hardware/CAD/Mini-D9X-Core/Mini-D9X-Core.kicad_pro) | 39.74 × 110 mm | Fit C9 and C10 on the stack side beside U3 before stacking. Other SMD parts face the rear. Leave space above the low components under the socketed Pico 2. |
+| MRD-CTRL R01 | [Panel](../mini-duo/hardware/CAD/Mini-D9X-Panel/Mini-D9X-Panel.kicad_pro) | 39.74 × 110 mm | Use two orange Thonk low-profile LED keys with the relief pair above and the anode on the right in front view. Check the 7.6 mm square trial openings and EC11 travel against physical parts. |
+| MRD-X R01 | [Mini X](hardware/Mini-D9X-X/Mini-D9X-X.kicad_pro) | 19.42 × 110 mm | Fit on the left. Confirm pin 1 on both ends with power off. |
+
+All three use four layers with one continuous filled ground plane on In1. F.Cu, B.Cu and In2 carry routes, with a second ground pour on In2. The projects use 0.15 mm signal width and clearance, 0.50 mm supply trunks and 0.60/0.30 mm through vias. The [power report](../mini-duo/hardware/CAD/Power.csv) records the narrower rail sections. Check loaded drop and noise on VA5 and VIO3, particularly at the ADC and DAC. The 0.15 mm sections reach 5.34 mm and 3.96 mm respectively.
+
+The [bypass report](../mini-duo/hardware/CAD/Bypasses.csv) measures actual trace paths to the supply or reference pins and ground vias. U3 pin 2 to C9 now runs 2.84 mm. Check U11 pin 4 at the scope because the 5.12 mm C46 path skirts the dense output feedback pins. [Probe coordinates](../mini-duo/hardware/CAD/Probes.csv) are in millimetres in front view from the top left. All twelve pads are on the back with no paste. The six controls probes sit inside the stack. Use a stack extender to reach them, and confirm rear Core probe clearance with the Pico and cables fitted. CV1, CV2, TR1, TR2 and CLK on the controls board are insertion detectors.
+
+## Before fabrication
+
+- [x] KiCad 10.0.5 reported zero ERC errors or warnings across all three projects, zero DRC violations, open connections or parity errors and clean face geometry. All 48 stack contacts and 12 harness pin numbers match. The [checks](../mini-duo/hardware/CAD/Checks.txt) cover all three boards, both fit plates and the connectors.
 - [ ] Print at 100% and check the 50 mm line. X measures 20.02 × 128.50 mm. The 19.42 × 110 mm board sits 0.30 mm inboard and 9.25 mm down. With 10 mm knobs and plugs the nominal horizontal clearance from either edge is 5.01 mm, with 12 mm between knobs, 17 mm between the low knob and top plug, and 10 mm between plugs. Test grip with neighbours, actual plugs and strain reliefs. Check rail holes at x = 7.5 mm on threaded rails.
-- [ ] Confirm cable bend, pin 1, socket and LED heights, cap engagement, T18 bracket spacing, trim coupon, LCD mounting and USB exit on the assembled host. Verify both stack connectors and the Pico socket clearance. Check assembled probe access. Confirm stock, actual component ratings and connector part numbers. Freeze one reviewed schematic revision before routing.
-- [ ] Revisit U3 input bypass C9 first at 7.11 mm pad-centre separation. Measure complete bypass loops after routing. Keep XD, the wipers and CV X away from clocks, gate transitions and power conversion. Maintain continuous ground returns. Check fault current and rail injection into U13. Keep 1 kΩ 0.5 W gate resistors distinct from the host 2 W analogue output parts. A 5.25 V to −13.2 V fault gives 344 mW at 990 Ω before derating.
+- [ ] Confirm cable bend, pin 1, socket and LED heights, cap engagement, T18 bracket spacing, trim coupon, LCD mounting and USB exit on the assembled host. Verify both stack connectors and the Pico socket clearance. Check assembled probe access. Confirm stock, actual component ratings and connector part numbers. Review the plotted legends, control footprints, BOM and assembly options before preparing a factory package.
+- [ ] Measure noise on XD, the wipers and CV X with the clock, gates and converters active. Check startup and both rail sequences. Check fault current and rail injection into U13. Keep 1 kΩ 0.5 W gate resistors distinct from the host 2 W analogue output parts. A 5.25 V to −13.2 V fault gives 344 mW at 990 Ω before derating.
 - [ ] Measure REF3 with all eight pots, insertion and removal transitions, CV gain and noise, gate timing under display load, power sequencing and cross-coupling with simultaneous gate edges. Complete the repository design checklist and independent review before any order.
 
 ## Reproduce from the source checkout
 
-Run from modulation/modules/mini-duo. The KiCad build refuses an existing output directory. Set KICAD_CLI, KP and KICAD10_FOOTPRINT_DIR for nonstandard installations. The D9X generator uses the repository schematic tools, Panel.pretty and via rules. It checks the original 44 contact positions against `host-contacts.csv`. The editable archive contains the five projects, local symbols and footprints, the preview and review reports. Regeneration uses the source checkout.
+Run from modulation/modules/mini-duo. The KiCad build refuses an existing output directory. Set KICAD_CLI, KP and KICAD10_FOOTPRINT_DIR for nonstandard installations. The D9X generator uses the repository schematic tools, Panel.pretty, the S7.5.1 controls footprints and via rules. It compiles a C++17 router with `CXX` (default `c++`). It fails on routing, ERC, DRC, parity or copper audit errors. It checks the original 44 contact positions against `host-contacts.csv`. The editable archive contains the five projects, local symbols and footprints, the preview and review reports. Regeneration uses the source checkout.
 
 ```sh
 ./hardware/build.sh /tmp/mini-d9x-new

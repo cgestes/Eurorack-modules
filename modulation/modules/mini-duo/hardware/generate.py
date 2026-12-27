@@ -412,7 +412,7 @@ block(
 block(
     "Edit",
     "SW",
-    "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm",
+    PANEL + "EC11E_Controls",
     [("C", "COM"), ("S2", "SW"), ("MP", "CASE")],
     [("A", "A"), ("B", "B"), ("S1", "SW")],
     10,
@@ -423,12 +423,12 @@ block(
 block(
     "KeyLED",
     "SW",
-    PANEL + "PB61303_LED",
+    PANEL + "Thonk_LP_LED",
     [("1", "SW1"), ("A", "LED+")],
     [("2", "SW2"), ("K", "LED-")],
     8,
     6,
-    "https://www.thonk.co.uk/shop/illuminated-tact-switches/",
+    "https://www.thonk.co.uk/shop/low-profile-led-buttons/",
 )
 
 for rev in [False, True]:
@@ -560,6 +560,10 @@ class Project(Board):
         if self.front:
             for f in ("PJ301M12", "Alpha_T18_single"):
                 shutil.copyfile(ROOT / "hardware/Panel.pretty" / (f + ".kicad_mod"), dest / (f + ".kicad_mod"))
+        if self.front == 1:
+            controls = Path(__file__).resolve().parents[2] / "rastouille/hardware/support/controls"
+            for f in ("EC11E_Controls", "Thonk_LP_LED"):
+                shutil.copyfile(controls / (f + ".kicad_mod"), dest / (f + ".kicad_mod"))
         for f in (Path(__file__).parent / "parts").glob("*.kicad_mod"):
             if self.front != 2 and (f.stem == "Pico2_Sockets") != self.front:
                 shutil.copyfile(f, dest / f.name)
@@ -1433,7 +1437,7 @@ def interface(b):
         15,
         152,
         "Button footprint",
-        "MiniD9:PB61303_LED (7x7 mm vertical illuminated tact).",
+        "MiniD9:Thonk_LP_LED (orange, relief pair above actuator).",
         "Check key travel with a finger on EDIT.",
         "Verify plunger/cap height against Alpha 9 mm bushing.",
     )

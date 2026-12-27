@@ -608,7 +608,7 @@ window.RACK_CATALOGUE = {
       "stage": "functional",
       "desc": "Two independent modulators with nine jacks. Each runs as an LFO, AD envelope, random generator, ping envelope or CV processor.",
       "rack": "Press a channel key to select it, again to cycle modes. Press EDIT for the next field, then drag or scroll to turn. Each TRIG overrides the shared CLK. EOR pulses when its envelope peaks.",
-      "hardware": "D9X.1 schematics and first placements, unrouted",
+      "hardware": "D9X.1 Core and controls routed, R01 engineering review",
       "goesWith": "Mini X directly on the left",
       "links": [
         [
@@ -643,7 +643,7 @@ window.RACK_CATALOGUE = {
       },
       "desc": "Mini X adds one shared CV input, two depth knobs and two assignable 5 V gates.",
       "rack": "Fit directly left of Mini Rastouille Duo. MOD 1 and MOD 2 scale CV X independently. On the Duo, press EDIT to reach GATE for each channel. Choose end of fall, end of rise, shared clock or output magnitude above 2.5 V.",
-      "hardware": "Passive D9X.1 expander, first placement, unrouted",
+      "hardware": "Passive D9X.1 expander routed, R01 engineering review",
       "goesWith": "Directly left of Mini Rastouille Duo",
       "links": [
         [
