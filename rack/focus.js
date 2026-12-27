@@ -480,24 +480,32 @@ function renderLibrary() {
 
 // ---------------------------------------------------------------- fabrication history
 
-function runCard(r) {
-  const modules = r.modules.map(cat);
-  const position = m => ({ left: -1, right: 1 }[m.expands?.side] || 0);
-  const fronts = modules.filter(m => m.stage !== 'idea').sort((a, b) => position(a) - position(b));
-  const source = (path, text, title) => el('a', { href: r.source + '/' + path, target: '_blank', rel: 'noopener', title, text: text + ' ↗' });
+function runTable(r, uploads, label) {
   const boardName = b => {
     const [id, ...parts] = b.module.split(' ');
     return [cat(id)?.name || id, ...parts].join(' ');
   };
-  const table = el('table', { 'aria-label': 'Uploads for ' + r.id },
+  const manifest = u => {
+    const owner = u.original ? C.runs.find(lot => lot.id === u.original) : r;
+    return el('a', { href: `${owner.source}/submissions/${u.number}/manifest.json`, target: '_blank',
+      rel: 'noopener', title: u.job, text: u.number + ' ↗' });
+  };
+  return el('table', { 'aria-label': label + ' for ' + r.id },
     el('thead', {}, el('tr', {}, ['Upload', 'Board', 'Rev', 'Qty', 'Marking on board'].map(text => el('th', { scope: 'col', text })))),
-    r.uploads.map(u => el('tbody', {}, u.boards.map((b, i) => el('tr', {},
+    uploads.map(u => el('tbody', {}, u.boards.map((b, i) => el('tr', {},
       i === 0 && el('th', { rowspan: u.boards.length, scope: 'rowgroup' },
-        source(`submissions/${u.number}/manifest.json`, u.number, u.job),
+        manifest(u),
+        u.original && el('small', { class: 'original' }, 'Reused from ', el('a', { href: '#orders/' + u.original, text: u.original })),
         u.panels != null && el('small', { text: plural(u.panels, 'panel') })),
       el('th', { scope: 'row', text: boardName(b) }),
       el('td', { text: b.revision || '—' }), el('td', { text: u.each ?? '—' }),
       el('td', { text: b.printed || '—' }))))));
+}
+
+function runCard(r) {
+  const modules = r.modules.map(cat);
+  const position = m => ({ left: -1, right: 1 }[m.expands?.side] || 0);
+  const fronts = modules.filter(m => m.stage !== 'idea').sort((a, b) => position(a) - position(b));
   return el('article', { class: 'run', 'data-run': r.id },
     el('header', {},
       el('div', { class: 'runMeta' }, el('a', { href: '#orders/' + r.id, text: r.id }),
@@ -512,8 +520,11 @@ function runCard(r) {
         el('div', { class: 'amount' }, r.sets != null && el('strong', { text: plural(r.sets, 'set') }),
           plural(r.uploads.length, 'upload')),
         r.uploads.some(u => u.assemblyUnknown) && el('p', { text: 'Assembled quantity unknown' }),
-        source('events.md', 'Event log')),
-      table));
+        el('a', { href: r.source + '/events.md', target: '_blank', rel: 'noopener', text: 'Event log ↗' })),
+      runTable(r, r.uploads, 'Uploads')),
+    r.superseded?.length && el('details', { class: 'superseded' },
+      el('summary', { text: plural(r.superseded.length, 'superseded upload') + ' · excluded from this order' }),
+      runTable(r, r.superseded, 'Superseded uploads')));
 }
 
 function renderOrders(id) {
@@ -533,7 +544,11 @@ function renderOrders(id) {
     if (other.length) results.append(el('h2', { text: 'Other submissions' }), ...other.map(runCard));
   }
   search.value = id || '';
-  search.addEventListener('input', filter);
+  search.addEventListener('input', () => {
+    const q = search.value.trim();
+    history.replaceState(history.state, '', q ? '#orders/' + encodeURIComponent(q) : '#orders');
+    filter();
+  });
   box.replaceChildren(el('div', { class: 'lhead' },
     el('div', {}, el('h1', { text: 'Orders' }), count), el('div', { class: 'lh' }, search)), results);
   box.scrollTop = 0;
@@ -708,7 +723,7 @@ function route() {
   let address = '';
   try { address = decodeURIComponent(location.hash.slice(1)); } catch { /* not an address of this page: the list */ }
   const [id, tab, sub] = address.split('/'), m = cat(id);
-  if (m) showModule(m, tab, sub); else showList(id, tab);
+  if (m) showModule(m, tab, sub); else showList(id, address.slice(id.length + 1));
   if (matchMedia('(max-width:900px)').matches) {
     if (m && tab === 'prototypes') $('#side').scrollIntoView();
     else if (!m) window.scrollTo(0, 0);

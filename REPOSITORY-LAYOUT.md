@@ -212,6 +212,12 @@ Separate a prepared package from a submission. A generated ZIP or a price estima
 
 For each submission capture supplier, UTC date, job/profile, committed source and release, board IDs and revisions, exact filenames and SHA-256 hashes, order settings, quantity of bare panels, quantity assembled and resulting module quantities. Record the release commit and path for each immutable layer, manifest and assembly file. Preserve changed layers and their manifest when an upload differs. Keep a supplier-altered original outside the repository when its exact packaging cannot be reproduced. Record its hash and storage reference. Preserve the supplier's final matched BOM, DFM changes and approved substitutions as separate records. Log currency, cost breakdown, issues, fixes, tests and photos as available. Keep private account data, shipment details, invoices and supplier access tokens outside public Git.
 
+In `run.toml`, list the modules in the current order and keep all upload references in `submissions`. After changing a record, rebuild [Rackapp Orders](rack/README.md#orders) with `python3 rack/tools/catalog.py`.
+
+- For a revised job, keep both uploads and mark the earlier one with `superseded = ["01"]`. Rackapp keeps it in the lot history and excludes it from order searches. If a confirmed lot lists the same job twice and both uploads were ordered, record `superseded = []` explicitly.
+- For an identical repeat, use the original lot and upload number, such as `submissions = ["F2026-0001/01"]`. Point directly to the lot holding the manifest. The new lot keeps its own date, status, set count and events. Local and reused uploads can share a lot.
+- If quantities differ, record them in the new lot under `[quantities."F2026-0001/01"]` with `panels` and `boards_of_each`. Rackapp only carries over quantities when both set counts are known and equal. Otherwise missing quantities remain unknown.
+
 The definitive question for a reorder is whether we can recover the exact sent and approved files without rerunning a newer generator. Verify hashes when retrieving them. Backfill past submissions only from evidence. Mark gaps as unknown.
 
 ## 5. Reusable engineering knowledge

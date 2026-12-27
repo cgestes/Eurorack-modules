@@ -52,37 +52,73 @@ def indexes():
         yield folder, read(index)["pages"]
 
 
+def submission(ref, key, records):
+    """Resolve either a local upload number or an original lot/number pair."""
+    match = re.fullmatch(r"(?:([^/]+)/)?([0-9]+)", ref)
+    require(match, f"Invalid submission {ref} in {key}")
+    origin, number = match.groups()
+    if origin:
+        require(origin != key and origin in records and number in records[origin][1]["submissions"],
+                f"Unknown original submission {ref} in {key}")
+    folder, original = records[origin or key]
+    manifest = folder / "submissions" / number / "manifest.json"
+    snapshot = json.loads(manifest.read_text())
+    require(snapshot["run"] == (origin or key) and snapshot["submission"] == int(number),
+            f"Wrong run or submission in {manifest}")
+    # A repeat can use the same artwork for a different quantity.
+    run = records[key][1]
+    quantity = snapshot.get("quantity", {})
+    if origin:
+        same_sets = run.get("sets") is not None and run["sets"] == original.get("sets")
+        quantity = run.get("quantities", {}).get(ref, quantity if same_sets else {})
+    boards = [dict(module=b["module"], revision=b.get("revision"), printed=b.get("printed"))
+              for b in snapshot["boards"]]
+    upload = dict(number=number, job=snapshot["job"], boards=boards,
+                  panels=quantity.get("panels"), each=quantity.get("boards_of_each"),
+                  assemblyUnknown="quantity assembled" in snapshot.get("unknown", []))
+    if origin:
+        upload["original"] = origin
+    return upload
+
+
 def fabrication_runs(root, modules):
-    """Keep the lot as the unit of history, even when it took several uploads."""
-    runs = {}
+    """Index lots before resolving references so directory order never matters."""
+    records = {}
     for path in sorted(root.glob("*/production/history/*/*/run.toml")):
         run = read(path)
         key, ids = run["id"], run["modules"]
-        require(key == path.parent.name and key not in runs, f"Invalid or duplicate run {key} in {path}")
+        require(key == path.parent.name and key not in records, f"Invalid or duplicate run {key} in {path}")
         require(len(set(ids)) == len(ids) and set(ids) <= modules.keys(), f"Invalid modules in {path}")
         require((path.parent / "events.md").is_file(), f"Missing event log for {key}")
-        uploads = []
-        seen = set()
-        for number in run["submissions"]:
-            require(re.fullmatch(r"[0-9]+", number) and int(number) not in seen,
-                    f"Invalid or duplicate submission {number} in {path}")
-            seen.add(int(number))
-            manifest = path.parent / "submissions" / number / "manifest.json"
-            snapshot = json.loads(manifest.read_text())
-            require(snapshot["run"] == key and snapshot["submission"] == int(number),
-                    f"Wrong run or submission in {manifest}")
-            # Only publish the fields used for identifying the submitted hardware.
-            quantity = snapshot.get("quantity", {})
-            boards = [dict(module=b["module"], revision=b.get("revision"), printed=b.get("printed"))
-                      for b in snapshot["boards"]]
-            uploads.append(dict(number=number, job=snapshot["job"], boards=boards,
-                                panels=quantity.get("panels"), each=quantity.get("boards_of_each"),
-                                assemblyUnknown="quantity assembled" in snapshot.get("unknown", [])))
+        records[key] = path.parent, run
+
+    runs = []
+    for key, (folder, run) in records.items():
         status = run["status"].strip()
-        runs[key] = dict(id=key, modules=ids, sent=str(run["sent"]), supplier=run["supplier"],
-                         status=status, ordered=status.lower() in ORDER_STATES, sets=run.get("sets"),
-                         source=GITHUB + "blob/main/" + path.parent.relative_to(root).as_posix(), uploads=uploads)
-    return sorted(runs.values(), key=lambda r: (r["sent"], r["id"]), reverse=True)
+        ordered = status.lower() in ORDER_STATES
+        refs = run["submissions"]
+        superseded = set(run.get("superseded", []))
+        require(superseded.issubset(refs), f"Unknown superseded submission in {key}")
+        require(all(ref in refs and "/" in ref for ref in run.get("quantities", {})),
+                f"Quantities must refer to a reused submission in {key}")
+        uploads, previous, seen = [], [], set()
+        for ref in refs:
+            upload = submission(ref, key, records)
+            identity = upload.get("original", key), int(upload["number"])
+            require(identity not in seen, f"Duplicate submission {ref} in {key}")
+            seen.add(identity)
+            (previous if ref in superseded else uploads).append(upload)
+        if ordered:
+            require(uploads, f"No current submission in {key}")
+            require("superseded" in run or len({u["job"] for u in uploads}) == len(uploads),
+                    f"Repeated job in {key}: list superseded submissions or set superseded = [] if all were ordered")
+        lot = dict(id=key, modules=run["modules"], sent=str(run["sent"]), supplier=run["supplier"],
+                   status=status, ordered=ordered, sets=run.get("sets"),
+                   source=GITHUB + "blob/main/" + folder.relative_to(root).as_posix(), uploads=uploads)
+        if previous:
+            lot["superseded"] = previous
+        runs.append(lot)
+    return sorted(runs, key=lambda r: (r["sent"], r["id"]), reverse=True)
 
 
 def destination(folder, page):

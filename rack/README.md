@@ -35,6 +35,8 @@ Blanks sit outside the ladder.
 
 Open [Orders](modules.html#orders) from the rack or the modules page. Search by module, supplier, lot or the text printed on a board. Each lot shows the date sent, recorded status, uploads and revisions. The pictures show the current catalogue fronts. Use the markings in the table to identify the boards that were sent. The upload numbers and event log link to the original records on GitHub.
 
+The address follows your search so you can share a filtered view. Reorders link to the original upload and their own event log. Expand **superseded uploads** to inspect replaced revisions. Only current revisions match an order search.
+
 The **Ordered** filter on the modules page shows every module with a recorded order. The rack inspector and each module’s **About** tab link to its lots. “No order recorded” means the repository has no confirmed order for that module.
 
 After updating [fabrication history](../REPOSITORY-LAYOUT.md#4-fabrication-history), run `python3 rack/tools/catalog.py`. Each `run.toml` supplies the module IDs, status and set count. Each listed submission supplies its own board markings and quantities. A new lot counts once, even with several uploads. The catalogue counts `ordered`, `at the fab`, `in production`, `shipped`, `delivered`, `received` and `tested` as orders. Quotes and unrecognised states appear under **Other submissions**. Prepared jobs alone never enter the history.

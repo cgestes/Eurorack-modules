@@ -37,6 +37,40 @@ run(async ({ context, page, shot }) => {
   await page.click('#side ' + link);
   await card.waitFor();
   ok('the module opens its lot directly', await search.inputValue() === lot);
+  const hash = () => page.evaluate(() => location.hash);
+  const marking = 'DOSEUR / A2.10 ENGINE P5';
+  await search.fill(marking);
+  ok('search replaces the lot address', await hash() === '#orders/' + encodeURIComponent(marking));
+  await page.reload();
+  ok('a shared search survives reload including the slash', await search.inputValue() === marking && await card.isVisible());
+
+  // A repeat and a replaced revision in browser memory only.
+  await page.evaluate(id => {
+    const base = RACK_CATALOGUE.runs.find(r => r.id === id);
+    const current = { ...base.uploads[0], original: id };
+    const old = { ...current, number: '02', original: undefined, boards: [
+      { module: 'doseur Face', revision: 'old', printed: 'OBSOLETE-MARKING' }] };
+    RACK_CATALOGUE.runs.unshift({ ...base, id: 'TEST-REPEAT', source: base.source.replace(id, 'TEST-REPEAT'),
+      uploads: [current], superseded: [old] });
+  }, lot);
+  const repeat = page.locator('[data-run="TEST-REPEAT"]');
+  await search.fill('TEST-REPEAT');
+  ok('another lot replaces the previous selection', await hash() === '#orders/TEST-REPEAT' &&
+    await repeat.isVisible() && !await card.isVisible());
+  ok('the reused manifest and the new log belong to different lots',
+    (await repeat.locator('.shipment tbody a').first().getAttribute('href')).endsWith('/' + lot + '/submissions/01/manifest.json') &&
+    (await repeat.locator('.lot a[href$="events.md"]').getAttribute('href')).endsWith('/TEST-REPEAT/events.md'));
+  ok('only the current upload is counted', (await repeat.locator('.amount').innerText()).includes('1 upload') &&
+    !await repeat.locator('.superseded table').isVisible());
+  await repeat.locator('summary').click();
+  ok('the old revision can still be inspected', (await repeat.innerText()).includes('OBSOLETE-MARKING'));
+  await search.fill('OBSOLETE-MARKING');
+  ok('superseded markings cannot match orders', !await repeat.isVisible() && await page.isVisible('#orders .empty'));
+  await search.fill('');
+  ok('clearing search restores the list address', await hash() === '#orders' && await repeat.isVisible() && await card.isVisible());
+  await card.locator('.runMeta a').click();
+  await repeat.waitFor({ state: 'detached' });
+  ok('selecting the original lot again restores its filter', await search.inputValue() === lot && await hash() === '#orders/' + lot);
   await page.setViewportSize({ width: 360, height: 800 });
   ok('the table fits a phone', await page.evaluate(() =>
     [document.documentElement, ...document.querySelectorAll('#orders,.run,.shipment')].every(e => e.scrollWidth <= e.clientWidth)));
