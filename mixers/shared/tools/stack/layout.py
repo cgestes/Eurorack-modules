@@ -11,7 +11,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from projects import ARCHIVE, CIRCUITS, MIXERS
+from projects import ARCHIVE, MIXERS, footprints
 
 OUT = Path(os.environ.get("BMIX_OUTPUT", ARCHIVE / "B-MIX"))
 NAMES = ("Face", "Engine")
@@ -102,6 +102,8 @@ def legacy_project(work):
         )
         with zipfile.ZipFile(bundle) as archive:
             archive.extractall(folder)
+        # The archived project has no library table, so ERC cannot find MixerLocal.
+        footprints(folder)
     return folder
 
 
@@ -163,10 +165,9 @@ def read(xml):
 
 def fixed():
     # Coordinates of footprint origins, KiCad rotation, copper side, centre on pad array?
+    # P1-P4 share the archived P1 centres. P5.1 swapped the headphone jack and pot on the current map.
     pos = {}
-    for row in csv.DictReader((CIRCUITS / "Panel-map.csv").read_text().splitlines()):
-        if row["module"] != "B-MIX":
-            continue
+    for row in csv.DictReader((ARCHIVE / "B-MIX/Panel-map-P1.csv").read_text().splitlines()):
         refs = row["symbol_refs"].split()
         x, y = float(row["x_mm"]), float(row["y_mm"])
         if len(refs) == 2:

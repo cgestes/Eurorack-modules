@@ -70,7 +70,7 @@ for hp in (16,18):
 
 
 def audit_s7_d1_compact():
-    """S7 D1-Compact: 16 HP, 18 PJ301M12 jacks @ 60 deg (6x3), 4 illuminated PB61303_LED keys, full 17.5 mm pots."""
+    """S7 D1-Compact: 16 HP, 18 PJ301M12 jacks @ 60 deg (6x3), 4 Thonk low-profile LED keys, full 17.5 mm pots."""
     w = 16*5.08 - .3
     side = (w - 38.5) / 2
     j_crtyd = [
@@ -102,7 +102,7 @@ def audit_s7_d1_compact():
                    for a,b in ((p1,p2),(p2,p1)) for px,py in a for i in range(len(b)))
     def pdist(pa, pb): return min(cdist(a,b) for a in pa for b in pb)
 
-    led_sw = bounds(here.parent / 'hardware' / 'PB61303_LED.kicad_mod')
+    led_sw = bounds(here.parent / 'hardware/support/controls/Thonk_LP_LED.kicad_mod')
     deg = 60.0
     jc0 = [xform(r, 0, 0, deg) for r in j_crtyd]
     xs0 = [p[0] for r in jc0 for p in r]

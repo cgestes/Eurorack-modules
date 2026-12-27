@@ -46,10 +46,10 @@ class Measurement(unittest.TestCase):
 class Module(unittest.TestCase):
     """Export must refuse before it plots anything."""
     def setUp(self):
-        self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name)/'m'
+        self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name)/'modules/m'
         for d in ('electronics','validation'):(self.root/d).mkdir(parents=True)
         self.write(at_corner(.2,45));self.calls=[]
-        self.saved=artifacts.ROOT,artifacts.run;artifacts.ROOT=self.root.parent;artifacts.run=lambda *a:self.calls.append(a)
+        self.saved=artifacts.ROOT,artifacts.run;artifacts.ROOT=Path(self.tmp.name);artifacts.run=lambda *a:self.calls.append(a)
     def tearDown(self):
         artifacts.ROOT,artifacts.run=self.saved;self.tmp.cleanup()
     def write(self,at,locked=False):
