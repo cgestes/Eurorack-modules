@@ -627,7 +627,7 @@ function processorUI({read,load,update,trigger,showSag}){
  function sync(){
    const p=read();
    if(p!==examplePatch)examples.value='';
-   if(lastPatch!==p){lastSag=100;lastPatch=p}
+   if(lastPatch!==p){lastSag=100;lastPatch=p;linkFracasPots(p)}
    if(p.sag)lastSag=p.sag;
    amount.value=p.sag;time.value=sagPosition(p.sagUs);
    for(const [slider,text] of [[amount,sagText(p.sag)],[time,sagLabel(p.sagUs)]]){
@@ -665,7 +665,8 @@ function processorUI({read,load,update,trigger,showSag}){
    if(!Object.hasOwn(circuitExamples,id))return;
    const [,base,settings]=circuitExamples[id];
    load(base);examplePatch=read();examples.value=id;
-   Object.assign(examplePatch,structuredClone(settings));
+   Object.assign(examplePatch,processorDefaults(),structuredClone(settings));
+   linkFracasPots(examplePatch);
    if(settings.sag&&showSag)showSag();
    update();
    if(play)trigger();
@@ -1603,6 +1604,20 @@ const circuitExamples={
 };
 // Alternate Fracas processors. Keep the two sends, levels and stereo path shared.
 // Shapes use the same units as the Fonderie playground (slope is per cycle).
+const classicFoldParams=[
+ ['Fold',0,100,'%','Push the selected layers across three moving pairs of fold points.'],
+ ['Motion',-100,100,'%','Reverse the fold sweep below zero. At zero the thresholds are stationary.'],
+ ['Bias',-100,100,'%','Change the symmetry of the fold.'],
+ ['Focus',120,3800,' Hz','Tune the resonant band after folding.',true],
+ ['Drive',0,100,'%','Clip the resonant signal before its low cut.'],
+ ['Level',0,100,'%','Return the Reanimator above its 120 Hz low cut.']];
+const classicGrindParams=[
+ ['Push',0,100,'%','Push the resonant signal into hard clipping.'],
+ ['Rectify',0,100,'%','Blend in full-wave rectification for an octave rasp.'],
+ ['Peak',120,3800,' Hz','Tune the resonant band before the clipper.',true],
+ ['Res',0,100,'%','Narrow the peak to emphasize ringing.'],
+ ['Tone',800,14000,' Hz','Roll off harsh treble after clipping.',true],
+ ['Level',0,100,'%','Return Grind above its 145 Hz low cut.']];
 const rampParams=[
  ['Fold',0,100,'%','Cross up to four alternating thresholds. Zero passes the input to Bite and Heat.'],
  ['Slope',2,60,'×','Ramp speed follows pitch. Low slopes round the edges. High slopes expose each reversal.',true],
@@ -1617,6 +1632,37 @@ const splitParams=[
  ['Teeth',0,100,'%','Bend the upper band back on itself. High settings give metallic overtones.'],
  ['Tone',800,14000,' Hz','Roll off the treble after recombining the bands.',true]
 ];
+// One wiper per physical position, in plate order. Classic stores Bias before
+// Focus in the patch, but Focus is the top-right knob and Bias is below Fold.
+const fracasPots=[
+  ['fonderie','fx','ramp', [0,1,3,2,4],classicFoldParams,rampParams],
+  ['splitGrind','grind','split',[0,1,2,3,4],classicGrindParams,splitParams]
+];
+// Keep the precise angle for drawing. Rounding a Hz or slope readout and
+// converting it back would move the pointer and change the next A/B.
+const potAngles=new WeakMap();
+function linkFracasPots(p,edited=null,index){
+  for(const [mode,classic,alt,order,base,other] of fracasPots){
+    if(edited && edited!==p[classic] && edited!==p[alt])continue;
+    const reverse=edited?edited===p[alt]:p[mode];
+    const angles=potAngles.get(p[classic])||[];
+    const paired=potAngles.get(p[alt])||[];
+    for(let i=0;i<order.length;i++){
+      const j=order[i];
+      if(edited && index!==(reverse?i:j))continue;
+      const value=reverse?p[alt][i]:p[classic][j];
+      const [,lo,hi,,,log]=reverse?other[i]:base[j];
+      const [,min,max,,,exp]=reverse?base[j]:other[i];
+      const pos=log?Math.log(value/lo)/Math.log(hi/lo):(value-lo)/(hi-lo);
+      angles[j]=paired[i]=pos;
+      const next=Math.round(exp?min*(max/min)**pos:min+(max-min)*pos);
+      if(reverse)p[classic][j]=next;
+      else p[alt][i]=next;
+    }
+    potAngles.set(p[classic],angles);
+    potAngles.set(p[alt],paired);
+  }
+}
 // Name, emphasis in dB, Q and final low-pass frequency.
 const driveProfiles=[['Frenchcore',12,1,7000],['Industrial',12,2,7500],['Zaag',15,1.2,6500],
  ['DnB',7,.8,12000],['Techno',7,.7,3500],['Tom',4,.8,8000],['Snare',6,.8,14000],['Hat',6,.8,18000],['Kick',5,.7,7000]];
@@ -2142,25 +2188,13 @@ const params={
  a:[['Tune',32,115,' Hz'],['Sweep',0,420,' Hz'],['Fall',3,62,' ms'],['Length',40,420,' ms'],['Level',0,100,'%']],
  b:[['Tune',30,100,' Hz'],['Gap',0,65,'%'],['Rise',1,145,' ms'],['Length',30,520,' ms'],['Level',0,100,'%']],
  c:[['Ring',120,4200,' Hz',true],['Noise',0,100,'%'],['Delay',0,180,' ms'],['Length',8,300,' ms'],['Level',0,100,'%']],
- grind:[['Push',0,100,'%'],['Rectify',0,100,'%'],['Peak',120,3800,' Hz',true],['Res',0,100,'%'],['Tone',800,14000,' Hz',true],['Return',0,100,'%']],
- fx:[['Fold',0,100,'%'],['Motion',-100,100,'%'],['Bias',-100,100,'%'],['Focus',120,3800,' Hz',true],['Drive',0,100,'%'],['Return',0,100,'%']]
 };
 const tips={
- Push:'Drive the Grind hard clipper. Try Rectify at 100% to emphasize the octave.',
- Rectify:'Blend in full-wave rectification before the peak filter. With one sine, the octave becomes the lowest tone.',
- Peak:'Tune the resonant band before the Grind clipper.',
- Res:'Narrow the resonant band for a more pitched, metallic edge.',
- Tone:'Roll off the treble after the Grind clipper.',
  Tune:'Set the final pitch of the layer in Hz.', Sweep:'Set the size of the punch pitch drop. A very short snap always starts the hit.',
  Fall:'Change how quickly the pitch drops to the punch tuning.', Length:'Set the layer length. The model cuts all three layers at the next beat.',
  Level:'Adjust the direct level and both effect sends.', Gap:'Delay the bass by a fraction of a beat. Set 50% to land exactly on the offbeat.',
  Rise:'Fade in the bass. A long rise makes it swell towards the next hit.', Ring:'Tune the base frequency of the metallic strike.',
  Noise:'Blend the strike into the selected noise. At 100% only noise remains. Length controls the burst.', Delay:'Move the metal strike away from the punch.',
- Fold:'Drive the input across three pairs of fold points. Try this with only Bass sent to the folder.',
- Motion:'Move the middle fold point against the outer two. Zero freezes the curve. A negative setting reverses the sweep.',
- Bias:'Offset the two halves of the wave to change the balance of even and odd harmonics.',
- Focus:'Boost this band before clipping the folded signal. Sweep between 350 and 1,200 Hz for different vowel sounds.',
- Drive:'Increase saturation after the resonant filter. The bass cut comes after this distortion.',
  Return:'Set the output of this effect. The other effect and all three direct levels stay fixed.',
  width:'Scale layer widening, stacks and effect returns together after the bass filter. Zero gives identical channels.',
  widen:'Add a phase-shifted copy of this Direct signal to Side, even with one voice. Widen acts after Side Drive. Raise Master Width to hear it.',
@@ -2197,7 +2231,7 @@ function newKnob(id,i,def,parent){
  el.setAttribute('aria-valuemin',lo);el.setAttribute('aria-valuemax',hi);
  el.innerHTML='<span class="lbl">'+name.toUpperCase()+'</span><div class="dial"><div class="cap"><div class="needle"></div></div></div><span class="val"></span>';
  parent.append(el);
- function pos(){return log?Math.log(p[id][i]/lo)/Math.log(hi/lo):(p[id][i]-lo)/(hi-lo)}
+ function pos(){return potAngles.get(p[id])?.[i]??(log?Math.log(p[id][i]/lo)/Math.log(hi/lo):(p[id][i]-lo)/(hi-lo))}
  function draw(){
    el.style.setProperty('--angle',280*pos()+'deg');const v=p[id][i];
    const label=(lo<0&&v>0?'+':'')+v+unit;
@@ -2205,7 +2239,11 @@ function newKnob(id,i,def,parent){
  }
  function change(value){
    const next=clamp(Math.round(value),lo,hi);
-   if(p[id][i]!==next){p[id][i]=next;if(name==='Level'||name==='Return')sync();else draw();refresh()}
+   if(p[id][i]===next)return;
+   p[id][i]=next;
+   if(potAngles.has(p[id]))linkFracasPots(p,p[id],i);
+   if(name==='Level'||name==='Return')sync();else draw();
+   refresh();
  }
  let lastY=null,x;
  el.onpointerdown=e=>{
@@ -2458,11 +2496,15 @@ function init(){
    tab.onclick=()=>loadPatch(i+4*Math.floor(patchIndex/4));$('.patches').append(tab);
  });
  titles.forEach(newLayer);
- for(const id of ['fx','grind'])params[id].forEach((def,j)=>newKnob(id,j,def,$('#'+id)));
- for(const [id,defs,bus] of [['ramp',rampParams,'fx'],['split',splitParams,'grind']]){
-   const row=$('#'+id);
-   defs.forEach(([label,min,max,unit,help,log],j)=>newKnob(id,j,[label,min,max,unit,log,help],row));
-   newKnob(bus,5,params[bus][5],row);
+ for(const [,bus,alt,order,base,other] of fracasPots){
+   for(const id of [bus,alt]){
+     const row=$('#'+id);
+     order.forEach((j,i)=>{
+       const [label,min,max,unit,help,log]=id===bus?base[j]:other[i];
+       newKnob(id,id===bus?j:i,[label,min,max,unit,log,help],row);
+     });
+     newKnob(bus,5,['Return',0,100,'%'],row);
+   }
  }
  ['width','detune'].forEach((id,i)=>{
    const el=$('#'+id);

@@ -94,12 +94,26 @@ int main() {
     send("demo 21");
     send("fold 44");send("slope 33");send("heat 15");send("cut -9");send("bite 390");
     send("cut -19");send("profile 9");send("slope 61");send("reanim 0");
-    assert(foldControl()==bb::patches[0].fold.gain && current.mods.rfold==44);
+    assert(foldControl()==44 && current.mods.rfold==44);
+    assert(current.patch.fold.drive==42 && current.patch.fold.motion==65);
+    const int bias = current.patch.fold.bias;
+    send("fold 17");send("reanim 1");
+    assert(foldControl()==17 && current.mods.bite==390 && current.patch.fold.bias==bias);
+    send("reanim 0");send("fold 44");
     assert(current.mods.slope==33 && current.mods.heat==15 && current.mods.cut==-9);
     assert(current.mods.bite==390 && !current.mods.profile);
     controlChange(1,84,127);controlChange(1,85,127);controlChange(1,88,127);
     assert(current.mods.reanim && current.mods.grind && foldControl()==44 && current.mods.bite==12000);
+    send("push 11");send("teeth 94");send("tone 1245");send("split 3500");send("body 0");
+    controlChange(1,85,0);
+    const auto& g=current.patch.grind;
+    assert(!current.mods.grind && g.push==11 && g.resonance==94 && g.cut==1245);
+    assert(g.rectify==100 && g.peak==120);
+    controlChange(1,91,0); // Controller movement also changes the paired Classic knob.
+    assert(g.resonance==0);
+    send("grind 1");assert(current.mods.teeth==0 && current.mods.tone==1245);
     send("p 1");assert(!current.mods.reanim && !current.mods.grind);
+    assert(current.patch.fold.gain==current.mods.rfold && current.patch.grind.cut==current.mods.tone);
     send("demo 27");
     assert(current.mods.sag==160 && current.mods.sagUs==3200);
     send("sag -100");send("sagms 46");send("sag -301");send("sagUs 19");

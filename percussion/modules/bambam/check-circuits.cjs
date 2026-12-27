@@ -5,8 +5,22 @@ const {pathToFileURL}=require('node:url');
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8').split('<script id="synth">')[1].split('</script>')[0];
 const code=read('plus.html');
 assert.equal(code,read('panels/index.html'));
-const {patchAt,renderMix,rate,os,circuitExamples,driveProfiles,reanimate,biteDrive,sagStage,wav}=
-  Function(code+';return {patchAt,renderMix,rate,os,circuitExamples,driveProfiles,reanimate,biteDrive,sagStage,wav}')();
+const {patchAt,renderMix,rate,os,circuitExamples,driveProfiles,reanimate,biteDrive,sagStage,wav,linkFracasPots}=
+  Function(code+';return {patchAt,renderMix,rate,os,circuitExamples,driveProfiles,reanimate,biteDrive,sagStage,wav,linkFracasPots}')();
+// Classic FX stores Bias before Focus. Verify by physical position, including
+// the log scales, rather than relying on the implementation's mapping table.
+for(let preset=0;preset<80;preset++){
+  const p=patchAt(preset),[fold,motion,bias,focus,drive]=p.fx;
+  const [push,rectify,peak,res,tone]=p.grind;
+  const original=structuredClone([p.fx,p.grind]);
+  linkFracasPots(p);
+  assert.deepEqual([p.fx,p.grind],original);
+  const band=hz=>Math.round(100*Math.log(hz/120)/Math.log(3800/120));
+  assert.deepEqual(p.ramp,[fold,Math.round(2*30**((motion+100)/200)),band(focus),
+    Math.round(60*200**((bias+100)/200)),Math.round(36*drive/100),0]);
+  assert.deepEqual(p.split,[push,Math.round(120*(3500/120)**(rectify/100)),band(peak),res,tone]);
+}
+console.log('All 80 patches share the ten Fracas pot positions across processor versions.');
 const amp=x=>Math.sqrt(x.reduce((s,v)=>s+v*v,0)/x.length);
 const db=x=>20*Math.log10(x);
 const diff=(a,b)=>amp(a.map((x,i)=>x-b[i]));
@@ -171,10 +185,44 @@ async function checkPages(){
       const slope=await page.evaluate(()=>p.ramp[1]);assert.notEqual(slope,15);
       const flipF=panel?'#device [role=switch][aria-label=Reanimator]':null;
       const flipG=panel?'#device [role=switch][aria-label=Grind]':null;
+      // Read the actual rendered pointers. Include both return knobs.
+      const pointers=()=>page.evaluate(panel=>{
+        if(!panel)return [...document.querySelectorAll('#foldRack .knob,#grindRack .knob')]
+          .filter(k=>k.offsetWidth).map(k=>k.style.getPropertyValue('--angle'));
+        return m.controls.flatMap((c,n)=>/^[frgh]\d$/.test(c.key)?
+          [document.querySelector('#device [data-n="'+n+'"] .pointer').getAttribute('transform')]:[]);
+      },panel);
+      const turn=async(key,id,slot,press)=>{
+        const target=panel?dial(await page.evaluate(k=>m.controls.findIndex(c=>c.key===k),key))
+          :page.locator('#'+id+' .knob').nth(slot);
+        await target.press(press);await idle();
+      };
+      const before=await pointers();
+      assert.equal(before.length,12);
       await click(flipF||'[data-f="0"]');
-      assert(await page.evaluate(()=>!sound.scope&&p.splitGrind));
-      await click(flipG||'[data-g="0"]');await click(flipF||'[data-f="1"]');
-      assert.equal(await page.evaluate(()=>p.ramp[1]),slope);
+      assert(await page.evaluate(()=>!sound.scope&&p.splitGrind&&p.fx[0]===56&&p.fx[4]===39));
+      assert.deepEqual(await pointers(),before);
+      await click(flipG||'[data-g="0"]');
+      assert.deepEqual(await pointers(),before);
+      assert.deepEqual(await page.evaluate(()=>[p.grind[0],p.grind[3],p.grind[4]]),[45,71,5100]);
+      // Change two shafts in Classic. The other ten must stay exactly still.
+      await turn('f0','fx',0,'ArrowDown');
+      await turn('g1','grind',1,'Home');
+      const moved=await pointers();
+      assert.equal(moved.filter((v,i)=>v!==before[i]).length,2);
+      await click(flipF||'[data-f="1"]');
+      await click(flipG||'[data-g="1"]');
+      assert.deepEqual(await pointers(),moved);
+      assert.deepEqual(await page.evaluate(()=>[p.ramp[0],p.ramp[1],p.split[1],p.ramp[3]]),[55,slope,120,590]);
+      await turn('h2','split',2,'End');
+      await turn('r3','ramp',3,'Home');
+      const back=await pointers();
+      await click(flipF||'[data-f="0"]');
+      await click(flipG||'[data-g="0"]');
+      assert.deepEqual(await pointers(),back);
+      assert.deepEqual(await page.evaluate(()=>[p.fx[2],p.grind[2],player.current.source.loop]),[-100,3800,true]);
+      await click(flipF||'[data-f="1"]');
+      assert.deepEqual(await pointers(),back);
       await page.selectOption('#circuits [aria-label="Drive profile"]','7');await idle();
       await page.locator('#circuits .shapeLine input').press('Home');await idle();
       assert.deepEqual(await page.evaluate(()=>[p.profile,p.ramp[5]]),[7,-18]);
@@ -183,7 +231,17 @@ async function checkPages(){
         assert(await page.evaluate(()=>player.current.source.loop&&sound.cycle&&sound.left.every(Number.isFinite)));
       }
       await click(loop);
-      if(panel)await click('#sagPots'); // Original 24 HP plate uses sliders and the encoder page.
+      if(panel){
+        await click('#sagPots'); // The 24 HP plate uses the switches above the rack.
+        const shafts=await pointers();
+        await page.evaluate(()=>window.beforeSwitch=sound.left.slice());
+        for(const toggle of ['f','g','f','g']){
+          const active=await page.getAttribute('[data-'+toggle+'="1"]','aria-pressed');
+          await click('[data-'+toggle+'="'+(active==='true'?0:1)+'"]');
+          assert.deepEqual(await pointers(),shafts);
+        }
+        assert(await page.evaluate(()=>sound.left.every((x,j)=>x===beforeSwitch[j])));
+      }
       await page.goto(pathToFileURL(path.join(__dirname,file)).href+'#sag');
       await page.waitForFunction(()=>p.sag===160&&p.sagRoute===1&&p.sagUs===3200);await idle();
       for(const stop of [0,2,1]){
@@ -215,7 +273,7 @@ async function checkPages(){
       await click('[data-g="1"]');
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       assert.deepEqual(errors,[]);
-      console.log(file,'switches, retained edits, scope, loop examples, drive and phone layout passed');
+      console.log(file,'shared pot positions, live switches, scope, loop examples, drive and phone layout passed');
       await page.close();
     }
   }finally{await browser.close()}

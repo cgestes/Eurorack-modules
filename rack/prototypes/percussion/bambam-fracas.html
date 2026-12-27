@@ -304,7 +304,7 @@ h3{margin:0 0 5px;font-size:16px}
 </details>
 <details><summary>Panel hardware and fit</summary><div class="choices">
 <section><h3>Core · 54 or 40 HP</h3><p>Tune puts both pitches, Sweep, Gap and C Delay on one page. Detune lives on Voice. Choose a layer and tap Voice, Shape, Scan or Side for its sound settings. C uses Shape for noise color. Press a silver encoder in Play to change its assignment. Reference sounds and Reset reposition the fixed pots. Performance pots stay where you left them.</p></section>
-<section><h3 id="fracasTitle">Fracas · 28 HP</h3><p>The amber half folds and the coral half grinds. Use the three toggles below Time to select the folder, the grinder and where SAG enters the Fold path. Tap Pre Fold, Post Fold or the band name directly. The lever cycles through all three. The plate size button restores the original 24 HP layout. Each send pot sits above its own switch. Mute a send and bring it back at the same gain. Disconnect the link to hear Core alone. The sockets explain the planned wiring. External audio and CV are not simulated.</p></section>
+<section><h3 id="fracasTitle">Fracas · 28 HP</h3><p>The amber half folds and the coral half grinds. The top two switches change the circuits and keep the pots where you set them. The third sets where SAG enters the Fold path. Tap Pre Fold, Post Fold or the band name directly. The lever cycles through all three. The plate size button restores the original 24 HP layout. Each send pot sits above its own switch. Mute a send and bring it back at the same gain. Disconnect the link to hear Core alone. The sockets explain the planned wiring. External audio and CV are not simulated.</p></section>
 <section><h3>Two plates · one scale</h3><p>Print either Core and Fracas at 100% and check the 50 mm line. Try 15 mm performance caps on Scope, 12 mm on Compact and the main Core pots, 11 mm on Fracas, 10 mm silver encoder caps and 8 mm plastic trims. Use 10 mm plugs. The closest cap edges are 9 mm apart. Check the send row and lower encoders with cables installed. The 54 HP Core adds a 95 × 54 mm screen. The drawings are provisional.</p></section>
 </div></details>
 </main>
@@ -363,7 +363,7 @@ function processorUI({read,load,update,trigger,showSag}){
  function sync(){
    const p=read();
    if(p!==examplePatch)examples.value='';
-   if(lastPatch!==p){lastSag=100;lastPatch=p}
+   if(lastPatch!==p){lastSag=100;lastPatch=p;linkFracasPots(p)}
    if(p.sag)lastSag=p.sag;
    amount.value=p.sag;time.value=sagPosition(p.sagUs);
    for(const [slider,text] of [[amount,sagText(p.sag)],[time,sagLabel(p.sagUs)]]){
@@ -401,7 +401,8 @@ function processorUI({read,load,update,trigger,showSag}){
    if(!Object.hasOwn(circuitExamples,id))return;
    const [,base,settings]=circuitExamples[id];
    load(base);examplePatch=read();examples.value=id;
-   Object.assign(examplePatch,structuredClone(settings));
+   Object.assign(examplePatch,processorDefaults(),structuredClone(settings));
+   linkFracasPots(examplePatch);
    if(settings.sag&&showSag)showSag();
    update();
    if(play)trigger();
@@ -1338,6 +1339,20 @@ const circuitExamples={
 };
 // Alternate Fracas processors. Keep the two sends, levels and stereo path shared.
 // Shapes use the same units as the Fonderie playground (slope is per cycle).
+const classicFoldParams=[
+ ['Fold',0,100,'%','Push the selected layers across three moving pairs of fold points.'],
+ ['Motion',-100,100,'%','Reverse the fold sweep below zero. At zero the thresholds are stationary.'],
+ ['Bias',-100,100,'%','Change the symmetry of the fold.'],
+ ['Focus',120,3800,' Hz','Tune the resonant band after folding.',true],
+ ['Drive',0,100,'%','Clip the resonant signal before its low cut.'],
+ ['Level',0,100,'%','Return the Reanimator above its 120 Hz low cut.']];
+const classicGrindParams=[
+ ['Push',0,100,'%','Push the resonant signal into hard clipping.'],
+ ['Rectify',0,100,'%','Blend in full-wave rectification for an octave rasp.'],
+ ['Peak',120,3800,' Hz','Tune the resonant band before the clipper.',true],
+ ['Res',0,100,'%','Narrow the peak to emphasize ringing.'],
+ ['Tone',800,14000,' Hz','Roll off harsh treble after clipping.',true],
+ ['Level',0,100,'%','Return Grind above its 145 Hz low cut.']];
 const rampParams=[
  ['Fold',0,100,'%','Cross up to four alternating thresholds. Zero passes the input to Bite and Heat.'],
  ['Slope',2,60,'×','Ramp speed follows pitch. Low slopes round the edges. High slopes expose each reversal.',true],
@@ -1352,6 +1367,37 @@ const splitParams=[
  ['Teeth',0,100,'%','Bend the upper band back on itself. High settings give metallic overtones.'],
  ['Tone',800,14000,' Hz','Roll off the treble after recombining the bands.',true]
 ];
+// One wiper per physical position, in plate order. Classic stores Bias before
+// Focus in the patch, but Focus is the top-right knob and Bias is below Fold.
+const fracasPots=[
+  ['fonderie','fx','ramp', [0,1,3,2,4],classicFoldParams,rampParams],
+  ['splitGrind','grind','split',[0,1,2,3,4],classicGrindParams,splitParams]
+];
+// Keep the precise angle for drawing. Rounding a Hz or slope readout and
+// converting it back would move the pointer and change the next A/B.
+const potAngles=new WeakMap();
+function linkFracasPots(p,edited=null,index){
+  for(const [mode,classic,alt,order,base,other] of fracasPots){
+    if(edited && edited!==p[classic] && edited!==p[alt])continue;
+    const reverse=edited?edited===p[alt]:p[mode];
+    const angles=potAngles.get(p[classic])||[];
+    const paired=potAngles.get(p[alt])||[];
+    for(let i=0;i<order.length;i++){
+      const j=order[i];
+      if(edited && index!==(reverse?i:j))continue;
+      const value=reverse?p[alt][i]:p[classic][j];
+      const [,lo,hi,,,log]=reverse?other[i]:base[j];
+      const [,min,max,,,exp]=reverse?base[j]:other[i];
+      const pos=log?Math.log(value/lo)/Math.log(hi/lo):(value-lo)/(hi-lo);
+      angles[j]=paired[i]=pos;
+      const next=Math.round(exp?min*(max/min)**pos:min+(max-min)*pos);
+      if(reverse)p[classic][j]=next;
+      else p[alt][i]=next;
+    }
+    potAngles.set(p[classic],angles);
+    potAngles.set(p[alt],paired);
+  }
+}
 // Name, emphasis in dB, Q and final low-pass frequency.
 const driveProfiles=[['Frenchcore',12,1,7000],['Industrial',12,2,7500],['Zaag',15,1.2,6500],
  ['DnB',7,.8,12000],['Techno',7,.7,3500],['Tom',4,.8,8000],['Snare',6,.8,14000],['Hat',6,.8,18000],['Kick',5,.7,7000]];
@@ -1889,8 +1935,8 @@ const length=(min,max)=>['Length',min,max,' ms','Sets the layer’s decay. In th
 group('a',[['Pitch',32,115,' Hz','Final pitch after the initial drop.'],['Sweep',0,420,' Hz','Pitch drop above the final note. The short attack snap stays in place.'],['Fall',3,62,' ms','Time scale of the punch pitch envelope.'],length(40,420),level]);
 group('b',[['Pitch',30,100,' Hz','Tune the bass and its clean sine together.'],['Gap',0,65,'%','Delay from the trigger as a fraction of one beat. At 50% the bass lands on the offbeat.'],['Rise',1,145,' ms','Fade in the tail for a reverse bass swell.'],length(30,520),level]);
 group('c',[['Ring',120,4200,' Hz','Tune the metallic resonances and the Tuned noise band.',true],['Noise',0,100,'%','Blend the pitched strike into a noise burst. At 100% only the noise remains.'],['Delay',0,180,' ms','Offset the strike from the punch.'],length(8,300),level]);
-group('f',[['Fold',0,100,'%','Push the selected layers across three moving pairs of fold points.'],['Motion',-100,100,'%','Reverse the fold sweep below zero. At zero the thresholds are stationary.'],['Bias',-100,100,'%','Change the symmetry of the fold.'],['Focus',120,3800,' Hz','Tune the resonant band after folding.',true],['Drive',0,100,'%','Clip the resonant signal before its low cut.'],['Level',0,100,'%','Return the Reanimator above its 120 Hz low cut.']]);
-group('g',[['Push',0,100,'%','Push the resonant signal into hard clipping.'],['Rectify',0,100,'%','Blend in full-wave rectification for an octave rasp.'],['Peak',120,3800,' Hz','Tune the resonant band before the clipper.',true],['Res',0,100,'%','Narrow the peak to emphasize ringing.'],['Tone',800,14000,' Hz','Roll off harsh treble after clipping.',true],['Level',0,100,'%','Return Grind above its 145 Hz low cut.']]);
+group('f',classicFoldParams);
+group('g',classicGrindParams);
 group('s',[['Width',0,100,'%','Scale the high-passed Side signal. The mono sum stays the same.'],['FX tune',0,20,' ct','Shift the copies of the combined returns in opposite directions.']]);
 group('r',rampParams);group('h',splitParams);
 const pathMap={r:'ramp',h:'split',a:'a',b:'b',c:'c',f:'fx',g:'grind',s:'stereo'};
@@ -1949,9 +1995,14 @@ function set(key,v){
  if(k==='start'||k==='end')v/=640;
  if(k==='mode')v=modes[v];
  if(k==='anchor')v=!!v;
+ if(o[k]===v)return;
  o[k]=v;
+ if(potAngles.has(o))linkFracasPots(p,o,k);
 }
-function position(key){const d=defs[key],v=get(key);return d.log?Math.log(v/d.min)/Math.log(d.max/d.min):(v-d.min)/(d.max-d.min)}
+function position(key){
+ const [o,k]=binding(p,key),d=defs[key],v=get(key);
+ return potAngles.get(o)?.[k]??(d.log?Math.log(v/d.min)/Math.log(d.max/d.min):(v-d.min)/(d.max-d.min));
+}
 function format(key){
  const d=defs[key],v=get(key);
  if(key===sagKeys[0])return sagText(v);

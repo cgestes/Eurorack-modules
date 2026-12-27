@@ -4,13 +4,24 @@
 
 [Play Reanimated](../../prototypes/bambam-plus.html#fonderie) · [Play Zaag teeth](../../prototypes/bambam-plus.html#split-grind) · [Try both in the rack](../../prototypes/bambam-fracas.html#twin-bus) · [Listen to the board](Circuits-USB.wav) · [Preview](circuits.png)
 
-Choose a sound in **Try a sound…**, then press **Loop**. Switch either processor back to **Classic** while it plays. Swapping one effect keeps the other in place. Each version remembers edits until you load or reset a patch. The two versions share sends, return levels and bypasses. The 80 factory patches open with both Classic circuits.
+Choose a sound in **Try a sound…**, then press **Loop**. Switch either processor back to **Classic** while it plays. The switches leave the pots where you set them. Turn a knob in either mode and the other circuit follows. A switch on its own leaves the other bus, sends, levels, bypasses, SAG and the Fonderie profile and Cut alone. The 80 factory patches open with both Classic circuits.
+
+The top and bottom rows below follow the panel from left to right. Matching scales keep the same number. Other controls keep the exact angle and show the corresponding value on the new scale. For example, Drive at 50% becomes Heat at 18 dB.
+
+| Position | Classic | Fonderie or Split |
+|---|---|---|
+| Fold top | Fold, Motion, Focus | Fold, Slope, Motion |
+| Fold bottom | Bias, Drive, Level | Bite, Heat, Level |
+| Grind top | Push, Rectify, Peak | Push, Split, Body |
+| Grind bottom | Res, Tone, Level | Teeth, Tone, Level |
+
+Try [Talk box](../../prototypes/bambam-fracas.html#twin-bus) with both returns active. Switch Grind to Classic, turn Push down, then flip back to Split. Push stays down. Switching twice without touching a pot preserves the original sound even when one readout has fewer steps.
 
 If the switch makes no audible difference, enable a Fold or Grind send on an active layer and check the return level. In the rack, also check that Fracas is linked. The original Frenchcore patch has a B Fold send and no Grind sends.
 
 ## Listen
 
-The 20.59-second stereo recording comes from the Teensy 4.1 over USB at 44.1 kHz. Each row starts with four Classic hits followed by four processed hits. The reel matches stereo RMS and leaves short gaps between groups. The instrument keeps the actual output levels. The three Fonderie examples measured 2.3–2.7 dB quieter than Classic in the raw USB recording.
+This earlier recording used separate settings for the two circuits. The 20.59-second stereo recording comes from the Teensy 4.1 over USB at 44.1 kHz. Each row starts with four Classic hits followed by four processed hits. The reel matches stereo RMS and leaves short gaps between groups. The instrument keeps the actual output levels. The three Fonderie examples measured 2.3–2.7 dB quieter than Classic in the raw USB recording.
 
 | Classic | New | Demo | Try this |
 |---:|---:|---|---|

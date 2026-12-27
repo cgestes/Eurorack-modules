@@ -33,8 +33,9 @@ for (const rate of [44100,48000]) {
   const variants=Object.values(ref.circuitExamples).map(([name,id,params])=>({...ref.patchAt(id),name,...params}));
   const [,base,settings]=ref.circuitExamples['sag-chain'];
   for(let i=0;i<12;i++){
-    variants.push({...ref.patchAt(base),...settings,name:'Switches '+i,
-      fonderie:!!(i&1),splitGrind:!!(i&2),sagRoute:Math.floor(i/4)});
+    const p={...ref.patchAt(base),...structuredClone(settings),name:'Switches '+i};
+    ref.linkFracasPots(p);
+    variants.push({...p,fonderie:!!(i&1),splitGrind:!!(i&2),sagRoute:Math.floor(i/4)});
   }
   for(const [id,p] of [...bank(ref),...variants].entries()){
     const {audio}=ref.render(p);

@@ -108,6 +108,7 @@ static void selectPatch(int index, Event event = None) {
     current.index = index;
     current.mods = {}; current.demo = 0;
     current.patch = bb::patches[index];
+    bb::linkFracasPots(current.patch, current.mods);
     if (event == Measure) {
         current.loop = true;
         current.cache = false;
@@ -116,6 +117,7 @@ static void selectPatch(int index, Event event = None) {
 }
 static bool selectDemo(int id) {
     if (!bb::demo(id, current.index, current.patch, current.mods)) return false;
+    bb::linkFracasPots(current.patch, current.mods);
     current.demo = id;
     current.cache = false;
     publish(Fire, preparePatch());
@@ -165,6 +167,7 @@ static void stats() {
 static void edit(int& field, int value) {
     if (field == value) return;
     field = value;
+    bb::linkFracasPots(current.patch, current.mods, &field);
     publish(None, preparePatch());
 }
 static void noteOn(uint8_t, uint8_t key, uint8_t velocity) {
@@ -259,8 +262,8 @@ static void command(char* s) {
         }
         if (!strcmp(key, "demo") && v < 100 && selectDemo(int(v))) {
             // The demo numbers match the browser and the listening guide.
-        } else if (current.mods.set(key, v))
-            publish(None, preparePatch());
+        } else if (int* field = current.mods.field(key, v))
+            edit(*field, int(v));
         else if (!strcmp(key, "sagms") && v >= 1 && v <= 2000)
             edit(current.mods.sagUs, int(v*1000));
         else if (!strcmp(key, "p") && v < bb::patchCount)

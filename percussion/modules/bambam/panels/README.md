@@ -6,7 +6,7 @@
 
 **[SAG on the original 24 HP layout](../../../prototypes/bambam-fracas.html?fracas=24#sag)** opens on Play’s second page. Press Play twice to reach Amount, Time and the three dry trims. [Listening guide](../SAG.md)
 
-**[Compare processor versions](../../../prototypes/bambam-fracas.html#twin-bus)** using the Fold and Grind switches on Fracas. View shows the actual ramp on the Fonderie setting. [Controls and audio](../CIRCUITS.md)
+**[Compare processor versions](../../../prototypes/bambam-fracas.html#twin-bus)** using the Fold and Grind switches on Fracas. Each pot stays at its current angle when you switch. Turning it in either mode also changes its setting in the other mode. View shows the actual ramp on the Fonderie setting. [Controls and audio](../CIRCUITS.md)
 
 [Play the panel offline](../../../prototypes/bambam-fracas.html) · [See the whole rack](lineup.png) · [Four waveform views](scope-views.png) · [Print the actual-size sheets](output/pdf/BAMBAM-fit.pdf) · [Open the sound editor](../../../prototypes/bambam-plus.html)
 

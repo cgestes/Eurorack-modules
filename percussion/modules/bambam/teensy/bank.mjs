@@ -9,7 +9,7 @@ export function editor(rate = 48000, os = 4) {
   const script = readFileSync(url('../plus.html'), 'utf8')
     .split('<script id="synth">')[1].split('</script>')[0];
   const api = Function(script.replace('rate=48000, os=4', 'rate='+rate+', os='+os) +
-    ';return {rate,os,patchAt,soundNames,cycles,brownBand,render,motionFields,motionDemos,applyMotionDemo,circuitExamples,processorDefaults,driveProfiles,rampParams,splitParams}')();
+    ';return {rate,os,patchAt,soundNames,cycles,brownBand,render,motionFields,motionDemos,applyMotionDemo,circuitExamples,processorDefaults,driveProfiles,rampParams,splitParams,fracasPots,linkFracasPots}')();
   assert.equal(api.rate, rate);
   assert.equal(api.os, os);
   return api;
@@ -39,19 +39,35 @@ function generate() {
   // The DSP, bench pages and serial parser use the editor's ranges and defaults.
   const defaults=api.processorDefaults();
   const extra={sag:['sag',-300,300],sagUs:['sagUs',20,2000000],sagRoute:['sagRoute',0,2],reanim:['fonderie',0,1],grind:['splitGrind',0,1],profile:['profile',0,api.driveProfiles.length-1]};
-  for(const [id,names,params] of [['ramp',['rfold','slope','motion','bite','heat','cut'],[...api.rampParams,['Cut',-18,0]]],
-                                 ['split',['push','split','body','teeth','tone'],api.splitParams]])
+  const knobNames={
+    fx:['gain','motion','bias','focus','drive'],grind:['push','rectify','peak','resonance','cut'],
+    ramp:['rfold','slope','motion','bite','heat','cut'],split:['push','split','body','teeth','tone']
+  };
+  for(const [id,names,params] of [['ramp',knobNames.ramp,[...api.rampParams,['Cut',-18,0]]],
+                                 ['split',knobNames.split,api.splitParams]])
     names.forEach((name,i)=>extra[name]=[id,...params[i].slice(1,3),i]);
   const read=(p,[id,,,i])=>Number(i===undefined?p[id]:p[id][i]);
   const options=Object.entries(extra).map(([name,spec])=>[name,[name,read(defaults,spec),spec[1],spec[2]]]);
   const controls=['// Generated from plus.html by bank.mjs.','#pragma once','#include <string.h>','namespace bb {','struct Mods {'];
   for(const [name,[,def]] of [...fields,...options])controls.push('    int '+name+' = '+def+';');
   controls.push('    static constexpr int circuitCount = '+Object.keys(api.circuitExamples).length+';');
-  controls.push('    bool set(const char* key, long v) {');
+  controls.push('    int* field(const char* key, long v) {');
   for(const [name,[,,min,max]] of [...fields,...options])
-    controls.push('        if (!strcmp(key, "'+name+'") && v >= '+min+' && v <= '+max+') { '+name+' = int(v); return true; }');
-  controls.push('        return false;', '    }', '};','} // namespace bb');
+    controls.push('        if (!strcmp(key, "'+name+'") && v >= '+min+' && v <= '+max+') return &'+name+';');
+  controls.push('        return nullptr;', '    }', '};','} // namespace bb');
   writeFileSync(url('./Bambam/mods.h'),controls.join('\n')+'\n');
+  // Same physical order and tapers as Fracas. The two return levels already share storage.
+  const scale=(field,[,min,max,,,log])=>list([field,min,max,!!log]);
+  lines.push('void linkFracasPots(Patch& p, Mods& x, const int* edited) {');
+  for(const [,bus,alt,order,base,other] of api.fracasPots){
+    const effect=bus==='fx'?'fold':'grind',mode=bus==='fx'?'reanim':'grind';
+    order.forEach((j,i)=>{
+      const a=scale('p.'+effect+'.'+knobNames[bus][j],base[j]);
+      const b=scale('x.'+knobNames[alt][i],other[i]);
+      lines.push('    linkPot(edited, x.'+mode+', '+a+', '+b+');');
+    });
+  }
+  lines.push('}');
   lines.push('static constexpr float profiles[][3] = {');
   for(const [,boost,q,hz] of api.driveProfiles) lines.push('  '+list([boost,q,hz].map(f))+',');
   lines.push('};');

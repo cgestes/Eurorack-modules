@@ -46,9 +46,9 @@ Open **33 · Industrial · Bite only** and press **Loop**. Tap any of the three 
 
 Center preserves the previous default. In the bottom position the folded body retains its natural decay. The emphasized band rejoins it before clipping. On a physical plate the bottom label can read **BAND**. The browser spells out **Bite only** or **Focus only** for the selected circuit.
 
-The [stereo comparison](SAG-three-way.wav) plays four hits at each setting, matched for RMS. Fonderie starts at 0.00, 1.60 and 3.19 seconds. Classic starts at 5.09, 6.68 and 8.28 seconds. Both go from up to center to down.
+The [stereo comparison](SAG-three-way.wav) plays four hits at each setting, matched for RMS. Both circuits use the same physical pot positions. Fonderie starts at 0.00, 1.60 and 3.19 seconds. Classic starts at 5.09, 6.68 and 8.28 seconds. Both go from up to center to down.
 
-For both returns together, select **32 · Sag chain**. B goes to Fold, A and C go to Grind. The top switch selects Classic or Fonderie. The middle switch selects Classic or Split Grind. Each version keeps its edits until you load another sound. The SAG lever moves the detector on F only. G keeps its own SAG ahead of Grind in every position. Dry layers and the clean B sub bypass both detectors.
+For both returns together, select **32 · Sag chain**. B goes to Fold, A and C go to Grind. The top switch selects Classic or Fonderie. The middle switch selects Classic or Split Grind. Both switches keep every pot at its current angle. [See the paired controls](CIRCUITS.md). The SAG lever moves the detector on F only. G keeps its own SAG ahead of Grind in every position. Dry layers and the clean B sub bypass both detectors.
 
 The upper **SAG** pot has a center detent at zero. Turn left to shorten the tail or right to keep the drive working longer. **Time** below it sets the response from 20 µs to 2 s. Double-click either pot to reset it. The two settings follow you across encoder pages. Press **Fracas · 28 HP** to compare the original 24 HP plate. Its three switches appear in the browser controls above the rack.
 

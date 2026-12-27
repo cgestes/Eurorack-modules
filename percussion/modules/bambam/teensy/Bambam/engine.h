@@ -48,6 +48,7 @@ struct Patch {
 };
 extern const Patch patches[];
 extern const int patchCount;
+void linkFracasPots(Patch& patch, Mods& mods, const int* edited = nullptr);
 bool demo(int id, int& index, Patch& patch, Mods& mods);
 
 // TPT state variable filter. Same responses as the editor's RBJ sections, with

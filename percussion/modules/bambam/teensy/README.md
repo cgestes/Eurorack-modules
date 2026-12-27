@@ -2,7 +2,7 @@
 
 **[SAG](../SAG.md)** adds demos 27–33. Tap FX then Page for amount, time, position and Fold level. Tap Position to cycle Pre, Post and Bite or Focus. The encoder steps between positions. MIDI CC 94 selects Pre at 0–42, Post at 43–85 and the band at 86–127. The hardware measurements below predate this change.
 
-**[Fonderie and Split Grind](../CIRCUITS.md)** add two independent switches and demos 21–26. Tap FX in the header to compare each processor with Classic. [Board recording](../Circuits-USB.wav) · [Measurements](circuit-bench.log)
+**[Fonderie and Split Grind](../CIRCUITS.md)** add two independent switches and demos 21–26. Tap FX in the header to compare each processor with Classic. Panel, serial and MIDI edits use the same pot positions in both switch settings. [Board recording](../Circuits-USB.wav) · [Measurements](circuit-bench.log)
 
 A bare Teensy 4.1 and a USB data cable are enough. The board synthesizes all 80 patches from the [editor](../../../prototypes/bambam-plus.html) plus a 27-voice stress patch. It sends a stereo stream **to the computer**. No codec, PSRAM, SD card, audio shield or connections to the Eurorack power supply are needed.
 

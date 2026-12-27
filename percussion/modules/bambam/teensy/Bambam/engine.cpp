@@ -11,6 +11,27 @@
 namespace bb {
 struct Segment { float offset, slope; };
 struct SineKnot { int32_t value, slope; };
+// Convert only on patch load or pot movement, outside the audio interrupt.
+// Switching reads the other scale without rounding a position back and forth.
+struct Pot {
+    int& value;
+    int low, high;
+    bool logarithmic;
+};
+static void linkPot(const int* edited, bool alternate, Pot a, Pot b) {
+    if (edited && edited != &a.value && edited != &b.value) return;
+    const bool reverse = edited ? edited == &b.value : alternate;
+    const Pot src = reverse ? b : a, dst = reverse ? a : b;
+    if (src.low == dst.low && src.high == dst.high && src.logarithmic == dst.logarithmic) {
+        dst.value = src.value;
+        return;
+    }
+    const float pos = src.logarithmic ? logf(float(src.value) / src.low) / logf(float(src.high) / src.low)
+                                      : float(src.value - src.low) / (src.high - src.low);
+    const float mapped = dst.logarithmic ? dst.low * expf(logf(float(dst.high) / dst.low) * pos)
+                                         : dst.low + (dst.high - dst.low) * pos;
+    dst.value = int(floorf(mapped + .5f));
+}
 #include "generated.h"
 constexpr float pi = 3.14159265358979323846f;
 constexpr float turn = 4294967296.0f;

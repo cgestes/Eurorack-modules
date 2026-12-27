@@ -113,11 +113,11 @@ int main() {
     assert(page==effectsPage);
     const int classic=current.patch.fold.gain;
     tap(33,147); tap(115,147);
-    assert(current.mods.reanim && current.mods.grind);
+    assert(current.mods.reanim && current.mods.grind && foldControl()==classic);
     controlChange(1,74,0);
-    assert(!current.mods.rfold && current.patch.fold.gain==classic);
+    assert(!current.mods.rfold && !current.patch.fold.gain);
     tap(33,147);
-    assert(!current.mods.reanim && foldControl()==classic);
+    assert(!current.mods.reanim && foldControl()==0);
     for (int id=21;id<21+bb::Mods::circuitCount;id++) {
         tap(42,104);
         assert(current.demo==id);

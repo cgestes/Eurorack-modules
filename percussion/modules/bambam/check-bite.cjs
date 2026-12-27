@@ -3,9 +3,9 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const src=fs.readFileSync(path.join(__dirname,'plus.html'),'utf8').split('<script id="synth">')[1].split('</script>')[0];
 function engine(code){
-  return Function(code+';return {patchAt,render,renderMix,circuitExamples,filter,wav,rate,os}')();
+  return Function(code+';return {patchAt,render,renderMix,circuitExamples,filter,wav,rate,os,linkFracasPots}')();
 }
-const {patchAt,render,renderMix,circuitExamples,filter,wav,rate,os}=engine(src);
+const {patchAt,render,renderMix,circuitExamples,filter,wav,rate,os,linkFracasPots}=engine(src);
 const bandOnly=p=>render({...p,sagRoute:2});
 const rms=x=>Math.sqrt(x.reduce((s,v)=>s+v*v,0)/x.length);
 const db=v=>20*Math.log10(v);
@@ -53,11 +53,13 @@ if(process.argv.includes('--write'))fs.writeFileSync(path.join(__dirname,'SAG-Bi
 // Demo 33 in context. Play up, center and down with each folder.
 // Apply one trim to both channels of a hit, preserving its stereo image.
 const [,base,settings]=circuitExamples['sag-bite'];
+const panel={...patchAt(base),...structuredClone(settings)};
+linkFracasPots(panel);
 const takes=[];
 let length=0;
 for(const fonderie of [true,false]){
   for(const sagRoute of [0,1,2]){
-    const {audio,side}=renderMix({...patchAt(base),...settings,fonderie,sagRoute});
+    const {audio,side}=renderMix({...panel,fonderie,sagRoute});
     const level=Math.hypot(rms(audio),rms(side));
     assert(level>0&&Number.isFinite(level));
     console.log(fonderie?'Fonderie':'Classic',['Pre','Post','Band'][sagRoute],(length/rate).toFixed(2)+' s');

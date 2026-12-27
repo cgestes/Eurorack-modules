@@ -151,6 +151,7 @@ int main(int argc, char** argv) {
             int base;
             assert(demo(id < stock ? 21 + id - patchCount : 32, base, patch, mods));
             if (id >= stock) {
+                linkFracasPots(patch, mods);
                 const int variant = id - stock;
                 mods.reanim = variant & 1;
                 mods.grind = (variant >> 1) & 1;
