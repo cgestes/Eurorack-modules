@@ -1,0 +1,24 @@
+id = "detonneur"
+name = "Detonneur"
+hp = 48
+collection = "own"
+stage = "playable"
+desc = "Three voices of melody from one clock, with chords, sections A to D and an ear for the kick."
+rack = "The drawn front at true size. It plays on its own page, which has its own clock and test sounds. Its jacks do not reach the rack yet."
+next = "An engine for the rack, so Tapage can clock it and its V/OCT and gates can play the voices."
+hardware = "None. A playable study, with no circuit behind it."
+goesWith = "Tapage for CLOCK and RESET, and Derailleur"
+family = "detonneur"
+
+[[documents]]
+id = "detonneur"
+title = "Detonneur"
+path = "README.md"
+
+[[pictures]]
+path = "rack.png"
+caption = "Tapage, Detonneur, Derailleur and a 2 HP blank fill an 84 HP row"
+
+[[pictures]]
+path = "panel.png"
+caption = "The front, with the first starting patch"

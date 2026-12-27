@@ -1,0 +1,70 @@
+# Detonneur · three voices of melody, 48 HP
+
+[Play it with Derailleur](../../prototypes/detonneur.html) · [Six patches](six-patches.m4a) · [Front](panel.png) · [Full row](rack.png) · [Derailleur](../derailleur/README.md)
+
+A playable study. No circuit or board exists yet. It turns the ideas of the Detonneur generator into a panel you play by hand. It has no clock of its own: [Tapage](../../../clocks/modules/tapage/README.md) or any sixteenth clock drives it.
+
+![Tapage, Detonneur, Derailleur and a 2 HP blank fill an 84 HP row](rack.png)
+
+## Playing it
+
+| Control | What it does |
+|---|---|
+| **1 2 3** | Point the five encoders at a voice. |
+| **Density, Offbeat, Span, Chord pull, Length** | One knob each, per voice, always live. |
+| **NEW** | Tap for another tune on that voice. Hold for the one before. It lands on the next bar. |
+| **ON** | Mute or play the voice. |
+| **Energy** | Thins or thickens all three voices together. |
+| **M1–M4** | Any four settings you want under your hand. Hold an encoder, release, press 1–4. They wait for the pointer to reach the current value, as on BAMBAM. |
+| **A B C D** | Go to a section on the next bar and stay there. Tap again to return to the form. The dim key is the section playing now. |
+| **Play, Chords, Form, Rhythm, Pitch, Duet** | What the five encoders edit. Each page brings the picture that explains it. Tap the lit key to change the picture. |
+
+Voices are numbers and sections are letters.
+
+The [recording](six-patches.m4a) plays eight bars of each starting patch: Trance 0:00, Acid 0:14, Frenchcore 0:29, Call and answer 0:39, Canon 0:55, Odd loops 1:14.
+
+## How a tune is made
+
+- **A tune is a number.** The same number with the same knobs always gives the same notes.
+- **Every step has a height and a rank, played or not.** Density decides how many of the highest ranked steps sound. Raising it uncovers more of the same tune. The three staves on the panel show this: one tune at three densities, with the added notes in gold.
+- **Pitches stay scale steps until the last moment.** Change the chords and the tune keeps its shape. Chord pull sets how many notes must belong to the chord, strong beats first.
+- **Form.** Contrast sets how far sections B, C and D move from A. Ending rewrites the last steps of each section. Vary rewrites a share of the steps on every pass.
+- **Voices listen.** Kick dodges or follows the kick. Duet plays in another voice's gaps, doubles it, or repeats it later as a canon.
+
+The engine is a small rewrite in JavaScript. It does not contain the ten rhythm and eleven pitch engines of the original generator. It has four and five.
+
+## Derailleur
+
+[Derailleur](../derailleur/README.md) is a 24 HP expander that bends these melodies while they play: twelve effects, each with a knob and a pad. It is on the same page.
+
+## Patching with Tapage
+
+| Tapage | Detonneur | |
+|---|---|---|
+| C (×4) | CLOCK | Sixteenths |
+| RESET | RESET | First step of the form |
+| PTN | NEXT | Optional. Every pattern gets its own section. Unpatched, Detonneur counts its own bars. |
+
+Mult the kick trigger to KICK. ROOT moves the key at 1 V/oct. ENERGY and VARY add to their knobs. Each voice has V/OCT, GATE and ACC.
+
+## Open questions
+
+- **Rackapp.** The page plays on its own. Clocking it from Tapage in the rack, and sending its notes to the voices there, needs an engine.
+- **Parts.** The drawing assumes a 95 × 54 mm display window, 20 pots, 5 push encoders, 19 lit keys and 16 jacks. None has been chosen. Three accurate pitch outputs need a calibrated converter.
+- **Fit.** On the drawing the closest knobs and keys are 4.8 mm apart, plugs 3.4 mm apart, and no control is closer than 7.7 mm to a plug. Print the page at 1:1 and try real caps and cables.
+- **Live kick.** The page knows the kick pattern in advance. Hardware has to learn it over one bar.
+- **Panel artwork.** It follows the [panel style](../../../PANEL-STYLE.md) but has not been checked for fabrication.
+
+## Checks
+
+The page is its own source. Edit [detonneur.html](../../prototypes/detonneur.html), then run these from the repository root.
+
+```sh
+node melody/modules/detonneur/tests/check.mjs
+node melody/modules/derailleur/tests/check.mjs
+node melody/modules/detonneur/tests/browser.cjs --write
+```
+
+The first tests the engine's promises on every starting patch, the second those of the effects. The third plays the page in Chrome through Playwright. With `--write` it also refreshes the pictures and recordings of both modules, on macOS. Set `PLAYWRIGHT` to its folder if Node cannot find it.
+
+Then [rebuild the Rackapp copies](../../../rack/README.md#player-pages). After a change to a front, also run `python3 rack/tools/panels.py detonneur derailleur`.

@@ -488,6 +488,58 @@ window.RACK_CATALOGUE = {
       ]
     },
     {
+      "id": "detonneur",
+      "name": "Detonneur",
+      "hp": 48,
+      "collection": "own",
+      "stage": "playable",
+      "desc": "Three voices of melody from one clock, with chords, sections A to D and an ear for the kick.",
+      "rack": "The drawn front at true size. It plays on its own page, which has its own clock and test sounds. Its jacks do not reach the rack yet.",
+      "next": "An engine for the rack, so Tapage can clock it and its V/OCT and gates can play the voices.",
+      "hardware": "None. A playable study, with no circuit behind it.",
+      "goesWith": "Tapage for CLOCK and RESET, and Derailleur",
+      "family": "detonneur",
+      "source": "melody/modules/detonneur",
+      "subject": "melody",
+      "links": [
+        [
+          "Folder",
+          "https://github.com/cgestes/Eurorack-modules/tree/main/melody/modules/detonneur"
+        ]
+      ],
+      "prototypes": [
+        "detonneur"
+      ]
+    },
+    {
+      "id": "derailleur",
+      "name": "Derailleur",
+      "hp": 24,
+      "collection": "own",
+      "stage": "playable",
+      "expands": {
+        "of": "detonneur",
+        "side": "right"
+      },
+      "desc": "Detonneur expander: twelve effects that bend its melodies, each with a knob and a pad.",
+      "rack": "The drawn front at true size. Its pads and knobs play on the page it shares with Detonneur.",
+      "next": "Decide whether it stays a module or becomes pages inside Detonneur.",
+      "hardware": "None. A proposal, with no circuit behind it.",
+      "goesWith": "Sits right of Detonneur",
+      "family": "detonneur",
+      "source": "melody/modules/derailleur",
+      "subject": "melody",
+      "links": [
+        [
+          "Folder",
+          "https://github.com/cgestes/Eurorack-modules/tree/main/melody/modules/derailleur"
+        ]
+      ],
+      "prototypes": [
+        "detonneur"
+      ]
+    },
+    {
       "id": "rastouille",
       "name": "Rastouille",
       "hp": 16,
@@ -1679,6 +1731,17 @@ window.RACK_CATALOGUE = {
         "rastouille"
       ],
       "preview": "previews/link-simulation.webp"
+    },
+    {
+      "id": "detonneur",
+      "title": "Detonneur + Derailleur · Melodies and effects",
+      "subject": "melody",
+      "href": "prototypes/melody/detonneur.html",
+      "modules": [
+        "detonneur",
+        "derailleur"
+      ],
+      "preview": "previews/detonneur.webp"
     },
     {
       "id": "b-mix-and-b-send",

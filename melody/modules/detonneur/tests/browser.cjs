@@ -1,0 +1,132 @@
+// node melody/modules/detonneur/tests/browser.cjs [--write] : plays Detonneur and Derailleur in Chrome through Playwright.
+// --write also refreshes the pictures and the recordings of both modules. The recordings need afconvert, from macOS.
+// Needs playwright or playwright-core (set PLAYWRIGHT to its folder if Node cannot find it).
+const path=require('path'),fs=require('fs'),assert=require('assert');
+const {chromium}=require(process.env.PLAYWRIGHT||'playwright');
+const write=process.argv.includes('--write'),home=path.resolve(__dirname,'..'),second=path.resolve(home,'../derailleur'),root=path.resolve(home,'../../..'),PAGE='file://'+path.join(root,'melody/prototypes/detonneur.html'),shots=process.env.SHOTS||'';
+async function open(browser){
+ const page=await browser.newPage({viewport:{width:1500,height:900},deviceScaleFactor:1.5});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>m.type()==='error'&&errors.push(m.text()));
+ await page.goto(PAGE);
+ const ev=(f,a)=>page.evaluate(f,a),ok=(name,x)=>{assert(x,name);console.log('ok   '+name)};
+ const id=(type,key,i)=>ev(([type,key,i])=>controls.find(c=>c.type===type&&(key?c.key===key||c.act===key:true)&&(i===null||c.i===i)).n,[type,key,i??null]);
+ const middle=async n=>ev(n=>{const m=controls[n].el.getScreenCTM();return {x:m.e,y:m.f}},n);
+ const drag=async(n,dy)=>{const p=await middle(n);await page.mouse.move(p.x,p.y);await page.mouse.down();for(let i=1;i<=10;i++)await page.mouse.move(p.x,p.y-dy*i/10);await page.mouse.up()};
+ const click=async(n,o)=>{const p=await middle(n);if(o)await page.keyboard.down(o);await page.mouse.click(p.x,p.y);if(o)await page.keyboard.up(o)};
+
+ return {page,errors,ev,ok,id,middle,drag,click};
+}
+async function controlsPart(browser){
+ const {page,errors,ev,ok,id,middle,drag,click}=await open(browser);
+ // Drill pattern: caps, sockets and keys against the panel edge and each other.
+ const fit=await ev(()=>{let gap=99,who='';for(const a of controls)for(const b of controls)if(a.n<b.n&&a.two===b.two){const g=Math.hypot(a.x-b.x,a.y-b.y)-a.d/2-b.d/2;if(g<gap&&a.type!=='key'&&b.type!=='key'){gap=g;who=a.label+' / '+b.label}}
+  return {gap,who,count:Object.fromEntries(['pot','macro','encoder','key','switch','jack'].map(t=>[t,controls.filter(c=>c.type===t).length]))}});
+ console.log('     '+JSON.stringify(fit));ok('plugs clear by 3 mm or more',fit.gap>=3);
+ const caps=await ev(()=>{let gap=99;const live=controls.filter(c=>c.type!=='jack');for(const a of live)for(const b of live)if(a.n<b.n&&a.two===b.two)gap=Math.min(gap,Math.hypot(a.x-b.x,a.y-b.y)-a.d/2-b.d/2);return gap});
+ console.log('     closest knobs or keys '+caps.toFixed(2)+' mm');ok('knobs and keys clear by 4.5 mm or more',caps>=4.5);
+ const reach=await ev(()=>Math.min(...controls.filter(c=>c.type==='jack').flatMap(j=>controls.filter(c=>c.type!=='jack'&&c.two===j.two).map(c=>Math.hypot(c.x-j.x,c.y-j.y)-c.d/2-5))));
+ console.log('     closest knob or key to a plug '+reach.toFixed(2)+' mm');
+ const clip=await ev(()=>[...document.querySelectorAll('svg.face text, svg.face path')].filter(t=>{if(t.closest('defs'))return false;const b=t.getBoundingClientRect(),d=t.closest('svg.face').getBoundingClientRect();return b.left<d.left-1||b.right>d.right+1||b.top<d.top-1||b.bottom>d.bottom+1}).length);
+ ok('no lettering or art leaves the panel',clip===0);
+
+ const dens=await id('pot','1.density');const before=await ev(()=>state.v[1].density);await drag(dens,40);
+ ok('a pot drags',await ev(b=>state.v[1].density>b,before));
+ await click(await id('key','edit',2));await click(await id('key','page',4));
+ ok('a number key and Pitch move the encoders to voice 3',await ev(()=>pageKeys()[0]==='2.line'));
+ const e1=await id('encoder',null,0);const l0=await ev(()=>state.v[2].line);await drag(e1,60);ok('an encoder turns',await ev(l=>state.v[2].line!==l,l0));
+ // Hold encoder 2, release, press 3: M3 becomes C Register and waits for pickup.
+ const e2=await id('encoder',null,1),p2=await middle(e2);await page.mouse.move(p2.x,p2.y);await page.mouse.down();await page.waitForTimeout(650);await page.mouse.up();
+ ok('holding an encoder starts Assign',await ev(()=>learn==='2.register'));
+ await click(await id('encoder',null,2));ok('M3 takes the setting',await ev(()=>slots.macro[2]==='2.register'));
+ await ev(()=>{shafts[2]=0;put('2.register',2);rebuild();paint()});
+ const m3=await id('macro',null,2);await drag(m3,30);ok('M3 waits below the value',await ev(()=>state.v[2].register===2&&pickup(2)===1));
+ await drag(m3,150);ok('M3 picks up and passes',await ev(()=>state.v[2].register===3));
+
+ const form=await id('key','page',2);await click(form);ok('a page brings its picture',await ev(()=>VIEWS[view]==='Form'));
+ for(let i=0;i<3;i++){if(shots)await page.screenshot({path:path.join(shots,'view'+i+'.png')});await click(form)}
+ ok('controls: no page errors'+(errors.length?' '+errors.join(' | '):''),errors.length===0);
+}
+async function transportPart(browser){
+ const {page,errors,ev,ok,id,middle,click}=await open(browser);
+ await ev(()=>choose(0));await page.click('#play');await page.waitForTimeout(1200);
+ ok('the clock runs',await ev(()=>running&&shown>4));
+ const seed=await ev(()=>state.seeds[1]),fresh=await id('key','new',1);await click(fresh);
+ const wait=await ev(s=>queued[1]!==null&&state.seeds[1]===s,seed);await page.waitForTimeout(2300);
+ ok('NEW waits for the bar, then lands',wait&&await ev(s=>queued[1]===null&&state.seeds[1]!==s,seed));
+ const pn=await middle(fresh);await page.mouse.move(pn.x,pn.y);await page.mouse.down();await page.waitForTimeout(650);await page.mouse.up();await page.waitForTimeout(2300);
+ ok('holding NEW restores the tune before',await ev(s=>state.seeds[1]===s,seed));
+ const sec=await id('key','section',1);await click(sec);await page.waitForTimeout(6200);
+ ok('a section key stays on its section',await ev(()=>state.only===1&&song.parts.length===1&&song.parts[0].name==='B'));
+ if(shots)await page.screenshot({path:path.join(shots,'playing.png')});
+ await click(sec);await page.waitForTimeout(2300);ok('the same key returns to the form',await ev(()=>state.only===null&&song.parts.length===4));
+ await page.click('#play');
+ ok('transport: no page errors'+(errors.length?' '+errors.join(' | '):''),errors.length===0);
+}
+async function effectsPart(browser){
+ const {page,errors,ev,ok,id,middle,drag,click}=await open(browser);
+ const on=k=>ev(k=>[0,1,2].map(v=>+rack.on(X[k],v)).join(''),k),pad=k=>ev(k=>controls.find(c=>c.act==='fx'&&c.i===X[k]).n,k);
+ const until=(f,a)=>page.waitForFunction(f,a,{timeout:5000,polling:20}),screen=()=>page.locator('#screen').innerHTML();
+ await ev(()=>choose(0));const plain=await screen();await click(await pad('hinge'));
+ ok('with the clock stopped, a tapped pad shows its notes',await on('hinge')==='111'&&await screen()!==plain);
+ await click(await pad('hinge'));ok('a second tap brings the tune back',await screen()===plain);
+ await page.click('#play');await page.waitForTimeout(400);
+ const p=await middle(await pad('gather'));await page.mouse.move(p.x,p.y);await page.mouse.down();
+ await until(()=>rack.on(X.gather,0));await page.waitForTimeout(500);ok('a pad works for as long as it is held',await on('gather')==='111');
+ ok('the screen names the effect',(await page.locator('#screen').textContent()).includes('GATHER'));
+ await page.mouse.up();await until(()=>!rack.any());ok('and lets go',true);
+ await click(await id('key','aim',0));await click(await pad('reach'));await until(()=>rack.on(X.reach,1));await page.waitForTimeout(700);
+ ok('a tap stays, on the voices aimed at',await on('reach')==='011');
+ if(shots)await page.screenshot({path:path.join(shots,'held.png')});
+ await click(await id('key','clear'));await until(()=>!rack.any());ok('Clear turns every pad off',true);await click(await id('key','aim',0));
+ await page.keyboard.down('KeyR');await until(()=>rack.on(X.borrow,1));await page.waitForTimeout(350);await page.keyboard.up('KeyR');await until(()=>!rack.any());ok('the computer keyboard plays the pads',true);
+ const sw=await id('switch'),q=await middle(sw);
+ for(const [dx,want] of [[14,2],[-14,0]]){await page.mouse.click(q.x+dx,q.y);ok('the switch reads '+['Step','','Bar'][want],await ev(w=>fx.grid===w,want))}
+ const amount=await id('pot','f.reach'),m0=await middle(amount);await drag(amount,-90);ok('an effect knob turns through the centre',await ev(()=>fx.reach<0));
+ await page.mouse.dblclick(m0.x,m0.y);ok('a double click centres it',await ev(()=>fx.reach===0));
+ const dice=await id('key','dice');await click(dice);ok('Dice throws',await ev(()=>rack.dice.length===2));
+ const d=await middle(dice);await page.mouse.move(d.x,d.y);await page.mouse.down();await page.waitForTimeout(650);await page.mouse.up();ok('holding Dice takes the throw back',await ev(()=>rack.dice.length===1));
+ await click(await pad('slip'));await until(()=>rack.on(X.slip,1));await page.waitForTimeout(300);const keep=await id('key','keep');await click(keep);
+ ok('Keep stores the moves of this section',await ev(()=>Object.values(rack.kept)[0]?.some(m=>m&&m.some(Boolean))));
+ const m=await middle(keep);await page.mouse.move(m.x,m.y);await page.mouse.down();await page.waitForTimeout(650);await page.mouse.up();ok('holding Keep forgets them',await ev(()=>Object.keys(rack.kept).length===0));
+ for(const t of ['tour','set']){await page.click(`[data-try=${t}]`);await until(()=>rack.any());ok('the '+t+' button plays by itself',await ev(()=>running&&demo!==null))}
+ await page.click('#play');ok('Stop ends it',await ev(()=>!running&&!rack.any()&&demo===null));
+ ok('effects: no page errors'+(errors.length?' '+errors.join(' | '):''),errors.length===0);
+}
+async function filesPart(browser){
+ const {page,errors,ev,ok}=await open(browser);
+ const midi=await ev(()=>PRESETS.map((_,i)=>{choose(i);return [...midiFile()]}));
+ for(const m of midi){const b=Buffer.from(m);let at=14,tracks=0,on=0,off=0;while(at<b.length){assert.equal(b.toString('latin1',at,at+4),'MTrk');const end=at+8+b.readUInt32BE(at+4);let p=at+8;while(p<end){while(b[p++]&128);if(b[p]===255)p+=3+b[p+2];else{if((b[p]&240)===144)on++;else off++;p+=3}}assert.equal(p,end);at=end;tracks++}assert.equal(tracks,b.readUInt16BE(10));assert(on>0&&on===off)}
+ ok('six MIDI files parse, every note ends',true);
+ const audio=await ev(async()=>{const all=[],jobs=[...PRESETS.map((p,i)=>[p.name,i]),['Every effect',0,DEMOS.tour],['A short set',0,DEMOS.set]];for(const [name,i,demo] of jobs){const b=await renderAudio(i,8,demo),l=b.getChannelData(0),r=b.getChannelData(1);let peak=0,sum=0;for(let k=0;k<l.length;k++){peak=Math.max(peak,Math.abs(l[k]),Math.abs(r[k]));sum+=(l[k]**2+r[k]**2)/2}
+   const pcm=new Int16Array(l.length*2);for(let k=0;k<l.length;k++){pcm[2*k]=Math.max(-1,Math.min(1,l[k]*.8))*32767;pcm[2*k+1]=Math.max(-1,Math.min(1,r[k]*.8))*32767}
+   const u=new Uint8Array(pcm.buffer);let s='';for(let k=0;k<u.length;k+=32768)s+=String.fromCharCode(...u.subarray(k,k+32768));all.push({name,demo:!!demo,peak:peak*.8,rms:Math.sqrt(sum/l.length)*.8,sec:b.duration,data:btoa(s)})}return all});
+ let t=0;for(const a of audio){console.log('     '+t.toFixed(1)+' s  '+a.name+'  peak '+a.peak.toFixed(2)+'  rms '+a.rms.toFixed(3));t+=a.sec}
+ ok('every patch makes sound without clipping',audio.every(a=>a.rms>.02&&a.peak<.99));
+ if(write){
+  for(const [folder,file,list] of [[home,'six-patches',audio.filter(a=>!a.demo)],[second,'effects',audio.filter(a=>a.demo)]]){
+   const pcm=Buffer.concat(list.map(a=>Buffer.from(a.data,'base64'))),h=Buffer.alloc(44);h.write('RIFF',0);h.writeUInt32LE(36+pcm.length,4);h.write('WAVEfmt ',8);h.writeUInt32LE(16,16);h.writeUInt16LE(1,20);h.writeUInt16LE(2,22);h.writeUInt32LE(44100,24);h.writeUInt32LE(176400,28);h.writeUInt16LE(4,32);h.writeUInt16LE(16,34);h.write('data',36);h.writeUInt32LE(pcm.length,40);
+   const wav=path.join(require('os').tmpdir(),'detonneur-'+file+'.wav');fs.writeFileSync(wav,Buffer.concat([h,pcm]));
+   require('child_process').execFileSync('afconvert',['-f','m4af','-d','aac','-b','160000',wav,path.join(folder,file+'.m4a')]);fs.unlinkSync(wav); // macOS
+  }
+ }
+ for(const t of ['density','pull','duet','canon']){await page.click(`[data-try=${t}]`);if(shots)await page.screenshot({path:path.join(shots,'try-'+t+'.png')})}
+ await page.setViewportSize({width:800,height:800});if(shots)await page.screenshot({path:path.join(shots,'narrow.png')});
+ ok('files: no page errors'+(errors.length?' '+errors.join(' | '):''),errors.length===0);
+}
+// The two fronts at three times their size on screen, then the row they fill with Tapage and a 2 HP blank.
+async function pictures(browser){
+ const page=await browser.newPage({viewport:{width:1500,height:900},deviceScaleFactor:3});await page.goto(PAGE);
+ await page.evaluate(()=>{choose(0);edit=1;view=0;page=1;shown=22;running=false;paint();describe(controls[1])});
+ for(const [face,folder] of [['#device',home],['#device2',second]])await page.locator(face+' svg.face').screenshot({path:path.join(folder,'panel.png')});
+ const row=await browser.newPage({viewport:{width:2900,height:940}}),panels=path.join(root,'rack/panels');
+ const faces=[path.join(panels,'tapage.webp'),path.join(home,'panel.png'),path.join(second,'panel.png'),path.join(panels,'big-kick-2hp.webp')];
+ const src=f=>'data:image/'+path.extname(f).slice(1)+';base64,'+fs.readFileSync(f).toString('base64');
+ await row.setContent('<div style="display:inline-flex;gap:3px;padding:16px 3px;background:#2b2d31">'+faces.map(f=>'<img height="900" src="'+src(f)+'">').join('')+'</div>',{waitUntil:'load'});
+ await row.locator('div').screenshot({path:path.join(home,'rack.png')});
+}
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome',args:['--autoplay-policy=no-user-gesture-required','--disable-audio-output']});
+ await Promise.all([controlsPart(browser),transportPart(browser),effectsPart(browser),filesPart(browser)]);
+ if(write)await pictures(browser);
+ await browser.close();
+})().catch(e=>{console.error('FAIL '+e.message);process.exit(1)});

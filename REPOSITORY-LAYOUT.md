@@ -13,7 +13,7 @@ Each subject owns its production files. [Modulation](modulation/production/READM
 | Identify a board in my hand | Search for the printed design ID and revision in the repository |
 | Reorder an exact run or investigate a fault | `<subject>/production/history/`, indexed by board, revision and lot |
 
-The subjects are `modulation/`, `clocks/`, `mixers/`, `voices/` and `percussion/`. A subject can start with one idea and no hardware. NLC and blanks keep their collection identity, attribution and shared generators. Toil remains external.
+The subjects are `modulation/`, `clocks/`, `melody/`, `mixers/`, `voices/` and `percussion/`. A subject can start with one idea and no hardware. NLC and blanks keep their collection identity, attribution and shared generators. Toil remains external.
 
 ```text
 modulation/

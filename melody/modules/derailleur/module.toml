@@ -1,0 +1,26 @@
+id = "derailleur"
+name = "Derailleur"
+hp = 24
+collection = "own"
+stage = "playable"
+expands = { of = "detonneur", side = "right" }
+desc = "Detonneur expander: twelve effects that bend its melodies, each with a knob and a pad."
+rack = "The drawn front at true size. Its pads and knobs play on the page it shares with Detonneur."
+next = "Decide whether it stays a module or becomes pages inside Detonneur."
+hardware = "None. A proposal, with no circuit behind it."
+goesWith = "Sits right of Detonneur"
+family = "detonneur"
+
+[[documents]]
+id = "derailleur"
+title = "Derailleur"
+path = "README.md"
+
+[[documents]]
+id = "detonneur"
+title = "Detonneur"
+path = "../detonneur/README.md"
+
+[[pictures]]
+path = "panel.png"
+caption = "The front. Under each effect, the same tune in white and what the effect makes of it in gold"
