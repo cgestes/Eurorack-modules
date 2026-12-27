@@ -4,6 +4,8 @@ Start with the [panel style and logo master](PANEL-STYLE.md) and the [rack mount
 
 ## Start with the hardware
 
+Reserve space for the [PCB design ID and revision](PCB-DESIGN.md#pcb-design-id-and-revision) on the faceplate itself. Check it on the final plot with the mounting hardware in place.
+
 Use the same control coordinates for the PCB, holes, assembled preview and print template. The [Doseur control map](mixers/shared/circuits/Panel-map.csv) records the function and circuit reference at each position. The [Razors map](NLC/razors/control-map.csv) also gives the hole size and rotation.
 
 **Count the rack screws by nominal HP.** Below 8 HP use one per rail. From 8 HP up use two per rail. The [module generator](NLC/scripts/panel.py) uses Ø3.4 round holes on 1–2 HP and horizontal 5 × 3.25 slots on wider panels. Check the exported drills against the fixed rail grid. Overlay the screw heads and washers on the artwork and leave room for a tool beside the logo.

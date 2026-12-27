@@ -2,6 +2,15 @@
 
 Shared requirements for all our PCB designs.
 
+## PCB design ID and revision
+
+Give each distinct PCB design a permanent, repository-wide ID and a fabrication revision. For example, in `RAS-CORE R02`, `RAS-CORE` identifies the design and `R02` identifies the bare board revision. Record both in the design source and build notes. Keep the ID through product renames and never reassign it. Each board in a stack, expander and PCB faceplate has its own identity.
+
+- **Mark the finished board.** Reserve room for the ID and revision before routing. Print both in legible silkscreen on each board, clear of components, mounting hardware and cut lines. Prefer a side visible after assembly and the rear of a faceplate. On reversible panels use a discreet readable location. The mark must survive separation from any production panel. A mark on the rail alone is insufficient.
+- **Control revisions.** Once a design has gone to fabrication, advance the revision before changing its copper, mask, legend, holes, outline or layer construction. Concurrent bare-board variants must have distinct markings. A repeat order of the same board keeps its mark. Changes confined to the carrier, tabs outside the finished profile or stencil belong to the production job.
+- **Distinguish assembly options.** Keep the bare-board identity for parts-only changes. Record the fitted option in the assembly record and visibly mark it on the assembled board when it affects compatibility. For example, distinguish Rastouille Core `R1 68R` for the joystick from `R1 330R` with a label or marked option box.
+- **Verify the upload.** Read the actual plotted legend at 1:1, including the rear view and every instance on a panel. Check it against the source, build drawing and board list for the job. Record the IDs and revisions with the exact files submitted to the fabricator. Preserve the original markings and files of earlier runs.
+
 ## JLCPCB assembly parts
 
 For Economic assembly, prefer **Basic** and **Extended (Preferred)** equally. JLCPCB waives the [feeder loading fee](https://jlcpcb.com/help/article/pcb-assembly-faqs) for both. Compare unit cost and available stock among parts that meet the required value, tolerance, rating, footprint and performance. Allow for the loading fee when an ordinary Extended part is needed. Verify the tier and availability in the live quote.
