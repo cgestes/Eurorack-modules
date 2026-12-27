@@ -1,8 +1,8 @@
 # Rastouille J · Joystick study
 
-**[PCBA upload sets for the host and joystick](../JLCPCB_PCBA/README.md)** · [68 Ω Core and assembly notes](hardware/README.md)
+**[PCBA upload sets for the host and joystick](../production/README.md)** · [68 Ω Core and assembly notes](hardware/README.md)
 
-**[Bare-board prototype uploads](../JLCPCB.md)** · [Joystick PCB](JLCPCB_UPLOAD/UPLOAD-Rastouille-J1-PCB.zip) · [12 HP faceplate](JLCPCB_UPLOAD/UPLOAD-Rastouille-J1-Face.zip)
+**[Bare-board prototype uploads](../JLCPCB.md)** · [Joystick PCB](../production/boards/rastouille-j/bare/) · [12 HP faceplate](../production/faceplates/rastouille-j/)
 
 [Play J in the rack](https://cgestes.github.io/Eurorack-modules/#rastouille-j) · [Play the offline prototype](Rastouille-J.html) · [Preview](Rastouille-J.png) · [S7.5 hardware](../Rastouille/hardware/README.md)
 

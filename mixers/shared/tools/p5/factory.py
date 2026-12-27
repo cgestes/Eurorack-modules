@@ -10,7 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 from design import ALIAS, HERE, OUT, P4, ROWS, verify
-from projects import CIRCUITS
+from projects import CIRCUITS, historical_job, set_job
 from layout_checks import check_vca_clearance
 from boards5 import X, Y, W, NAMES, p
 from panel import LEFT, SHEET, STATIONS, TAB, TOP_TABS
@@ -30,7 +30,7 @@ from production import verify_legend
 from layout import RAW, RAILS
 import via_rules
 
-ORDER = OUT / "Order"
+ORDER = set_job(OUT)
 CORE = OUT / "Core"
 PANEL = OUT / "Panel/Panel.kicad_pcb"
 
@@ -465,7 +465,7 @@ def top(w, boards, parts):
     cost(stats, auto, selected, catalog)
     original = {}
     for name in NAMES:
-        for site in read(P4 / "Orders" / name / "Economic/CPL.csv"):
+        for site in read(historical_job("P4", name) / "Economic/CPL.csv"):
             x = float(site["Mid X"]) - M
             original[site["Designator"]] = (
                 round(LEFT[name] + (W - x if name == "Face" else x), 5),
@@ -574,7 +574,7 @@ def check_order(auto):
     old = {
         ref: row["JLCPCB Part #"]
         for name in NAMES
-        for row in read(P4 / "Orders" / name / "Economic/BOM.csv")
+        for row in read(historical_job("P4", name) / "Economic/BOM.csv")
         for ref in row["Designator"].split(",")
     }
     actual = {ref: row["JLCPCB Part #"] for row in bom for ref in row["Designator"].split(",")}
@@ -614,7 +614,7 @@ def main():
         plot(w, auto, manual, stats)
         for n in checks:
             assert sha(OUT / n / (n + ".kicad_pcb")) == core[n]["sha256"]
-        stats["files"] = {f.name: sha(f) for f in ORDER.iterdir() if f.is_file()}
+        stats["files"] = {f.name: sha(f) for f in ORDER.iterdir() if f.is_file() and f.suffix in (".csv", ".zip")}
         (OUT / "Validation.json").write_text(
             json.dumps(dict(boards=core, order=stats, ERC=0), indent=2, sort_keys=True) + "\n"
         )

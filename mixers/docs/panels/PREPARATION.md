@@ -12,9 +12,9 @@ Upload one Gerber ZIP per design. Specify a bare two-layer 1.6 mm FR-4 panel, bl
 
 | Front | Width | Upload | Source | Plot checks |
 |---|---:|---|---|---|
-| CV P2 · 8 HP | 40.32 mm | [Gerbers](../../Doseur-CV/FrontPanel/Doseur-CV-Front-P2-Gerbers.zip) | [KiCad](../../Doseur-CV/FrontPanel/doseur-cv-panel.kicad_pro) | [18 controls + 4 slots](../../Doseur-CV/FrontPanel/Validation.json) |
-| Doseur P5.1 · 10 HP | 50.48 mm | [Gerbers](../../Doseur/FrontPanel/Doseur-Front-P5.1-Gerbers.zip) | [KiCad](../../Doseur/FrontPanel/doseur-panel.kicad_pro) | [36 controls + 4 slots](../../Doseur/FrontPanel/Validation.json) |
-| Send P2 · 14 HP | 70.80 mm | [Gerbers](../../Doseur-Send/FrontPanel/Doseur-Send-Front-P2-Gerbers.zip) | [KiCad](../../Doseur-Send/FrontPanel/doseur-send-panel.kicad_pro) | [27 controls + 4 slots](../../Doseur-Send/FrontPanel/Validation.json) |
+| CV P2 · 8 HP | 40.32 mm | [Gerbers](../../production/faceplates/doseur-cv/) | [KiCad](../../Doseur-CV/FrontPanel/doseur-cv-panel.kicad_pro) | [18 controls + 4 slots](../../Doseur-CV/FrontPanel/Validation.json) |
+| Doseur P5.1 · 10 HP | 50.48 mm | [Gerbers](../../production/faceplates/doseur/) | [KiCad](../../Doseur/FrontPanel/doseur-panel.kicad_pro) | [36 controls + 4 slots](../../Doseur/FrontPanel/Validation.json) |
+| Send P2 · 14 HP | 70.80 mm | [Gerbers](../../production/faceplates/doseur-send/) | [KiCad](../../Doseur-Send/FrontPanel/doseur-send-panel.kicad_pro) | [27 controls + 4 slots](../../Doseur-Send/FrontPanel/Validation.json) |
 
 **Match the Doseur front to the Face PCB by the far-right headphone jack.** Moving J703 within the previous layout allowed only 0.15 mm before the dual pot pin courtyard. P5.1 swaps the controls and rotates RV701 with its pin rows towards the top. J703 is at X = 44.60, Y = 113.10 mm and RV701 is at X = 29.80, Y = 113.80 mm, measured from the front panel’s upper left. The Engine is unchanged.
 

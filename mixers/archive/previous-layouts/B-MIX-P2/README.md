@@ -14,10 +14,10 @@ Use one factory ZIP for each board. Add the BOM and CPL from the same row for th
 
 | Factory upload | Assembly | Factory placements | Component files |
 |---|---|---:|---|
-| [Face Gerbers and drills](Orders/Face/Face-P2-Gerbers.zip) · 2 layers | **Economic**, bottom | 136 | [BOM](Orders/Face/Economic/BOM.csv) · [CPL](Orders/Face/Economic/CPL.csv) |
-| [Face Gerbers and drills](Orders/Face/Face-P2-Gerbers.zip) · 2 layers | Standard, both sides | 152 | [BOM](Orders/Face/Standard/BOM.csv) · [CPL](Orders/Face/Standard/CPL.csv) |
-| [Engine Gerbers and drills](Orders/Engine/Engine-P2-Gerbers.zip) · 4 layers | Economic, top | 251 | [BOM](Orders/Engine/Economic/BOM.csv) · [CPL](Orders/Engine/Economic/CPL.csv) |
-| [Engine Gerbers and drills](Orders/Engine/Engine-P2-Gerbers.zip) · 4 layers | **Standard**, both sides | 384 | [BOM](Orders/Engine/Standard/BOM.csv) · [CPL](Orders/Engine/Standard/CPL.csv) |
+| [Face Gerbers and drills](../../../production/archive/doseur-p2-face/) · 2 layers | **Economic**, bottom | 136 | [BOM](../../../production/archive/doseur-p2-face/Economic/BOM.csv) · [CPL](../../../production/archive/doseur-p2-face/Economic/CPL.csv) |
+| [Face Gerbers and drills](../../../production/archive/doseur-p2-face/) · 2 layers | Standard, both sides | 152 | [BOM](../../../production/archive/doseur-p2-face/Standard/BOM.csv) · [CPL](../../../production/archive/doseur-p2-face/Standard/CPL.csv) |
+| [Engine Gerbers and drills](../../../production/archive/doseur-p2-engine/) · 4 layers | Economic, top | 251 | [BOM](../../../production/archive/doseur-p2-engine/Economic/BOM.csv) · [CPL](../../../production/archive/doseur-p2-engine/Economic/CPL.csv) |
+| [Engine Gerbers and drills](../../../production/archive/doseur-p2-engine/) · 4 layers | **Standard**, both sides | 384 | [BOM](../../../production/archive/doseur-p2-engine/Standard/BOM.csv) · [CPL](../../../production/archive/doseur-p2-engine/Standard/CPL.csv) |
 
 For editing only, open the KiCad [Face](Face/Face.kicad_pcb) or [Engine](Engine/Engine.kicad_pcb). Use the [P1 panel centres](../B-MIX/Panel-map-P1.csv). The [unframed P1 stack](../B-MIX/README.md) remains the source for all board parts and routing.
 

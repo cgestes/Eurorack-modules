@@ -9,18 +9,18 @@ import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from assembly import HERE, NAMES, PARTS, ROOT, placement, write
 from gerbonara import GerberFile
 from gerbonara import graphic_objects as go
 from gerbonara.utils import MM
-
-from assembly import HERE, NAMES, PARTS, ROOT, placement, write
+from tlv7034 import check_outputs
 
 sys.path.insert(0, str(ROOT))
 import fabrication as fab
 
 if not __debug__:
     sys.exit("Run with assertions enabled")
-OUT = ROOT / "JLCPCB_PCBA"
+OUT = ROOT / "production/boards"
 J = ROOT / "Rastouille-J/hardware"
 H = ROOT / "Rastouille/hardware"
 JOBS = {"Core": fab.JOBS[0], "Panel": fab.JOBS[1], "J": fab.JOBS[5]}
@@ -67,9 +67,6 @@ SHORTAGES = {
         "R55": "C2075482",
     },
     "Panel": {
-        "U103": "C3658877",
-        "U104": "C3658877",
-        "U105": "C3658877",
         "U106": "C2864745",
         "U107": "C2864745",
     },
@@ -120,7 +117,7 @@ def plot(k, td, out, totals, omit):
     src = fab.board(J / "host-68R/Rastouille-Core") if k == "Core" else base
     if k == "Core":
         assert base.read_bytes().replace(b'"330R"', b'"68R"') == src.read_bytes()
-    bare = ROOT / source.split("/")[0] / "JLCPCB_UPLOAD" / ("UPLOAD-" + stem + ".zip")
+    bare = fab.gerbers.build(fab.bare_upload(stem).parent)
     meta = json.loads((ROOT / "uploads.json").read_text())[str(bare.relative_to(ROOT))]
     assert fab.sha(base) == meta["board_sha256"] and fab.sha(bare) == meta["zip_sha256"]
     work = td / k
@@ -142,6 +139,20 @@ def plot(k, td, out, totals, omit):
         work / "drc",
         src,
     )
+    if k == "Panel":
+        xml = work / "controls.xml"
+        fab.run(
+            cli,
+            "sch",
+            "export",
+            "netlist",
+            "--format",
+            "kicadxml",
+            "-o",
+            xml,
+            src.with_suffix(".kicad_sch"),
+        )
+        check_outputs(xml)
     fab.run(fab.KP, Path(fab.__file__), "--native", src, work, layers, 0)
     native = json.loads((work / "native.json").read_text())
     assert (
@@ -298,12 +309,21 @@ def build():
         (staging / "verified.json").write_text(json.dumps(report, indent=2) + "\n")
         if args.write or args.hand_shortages:
             shutil.copytree(staging, dest, dirs_exist_ok=args.write)
+        for name in NAMES.values():
+            folder = dest / name
+            if args.write or args.hand_shortages:
+                fab.gerbers.publish(folder / f"UPLOAD-{name}.zip", folder)
+            else:
+                fab.gerbers.build(folder)
         for f in staging.rglob("*"):
             if f.is_file():
                 assert f.read_bytes() == (dest / f.relative_to(staging)).read_bytes(), f
         for name in NAMES.values():
             assert sorted(
-                p.name for p in (dest / name).iterdir() if not p.name.startswith(".")
+                p.name
+                for p in (dest / name).iterdir()
+                if p.name not in {"gerbers", "job.json", "bare"}
+                and not p.name.startswith(".")
             ) == sorted(p.name for p in (staging / name).iterdir())
         print("Three jobs verified,", len(rows), "unique codes")
 

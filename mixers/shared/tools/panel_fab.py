@@ -11,6 +11,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 import panel as nlc
 from klayout import db
 from verify_plots import verify
+from projects import uploads
 
 LAYERS = "F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts"
 
@@ -125,6 +126,7 @@ def export(product, d, layers, version):
             wordmark=check_mark(w, plotted),
             output_labels=check_output_labels(d["controls"], plotted),
         )
-        (folder / archive.name).write_bytes(archive.read_bytes())
+        job = product.parent / "production/faceplates" / product.name.lower()
+        uploads.publish(archive, job, name=f"UPLOAD-{job.name}-faceplate.zip")
         (folder / "Validation.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
         print(name, "verified", result["wordmark"], flush=True)

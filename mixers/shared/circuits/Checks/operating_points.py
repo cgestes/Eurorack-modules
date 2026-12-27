@@ -10,7 +10,7 @@ here = Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(here.parents[1]/'tools'))
 import values as v
-from projects import PRODUCTS
+from projects import PRODUCTS, set_job
 from stress_check import phone_load, detector_cases
 from values import num
 assert (here/'values.inc').read_text() == v.spice(), 'values.inc is stale. Run shared/tools/update_kicad.py.'
@@ -119,7 +119,7 @@ for module, knobs in (('B-MIX', 6*v.VCC/(track+shunt)), ('B-SEND', 0), ('B-CV', 
     show('Supply', f'{v.DISPLAY[module]} idle, typical: {audio+logic:.0f} mA on +12 V'+(f', {audio:.0f} mA on -12 V' if audio else ''))
 
 # Doseur CV P2. Check the actual order, including both independent minimum loads.
-with (PRODUCTS['B-CV']/'Order/BOM.csv').open(encoding='utf-8') as f:
+with (set_job(PRODUCTS['B-CV'])/'BOM.csv').open(encoding='utf-8') as f:
     cv_order = {ref: (row['Comment'], row['Footprint'], row['JLCPCB Part #'])
                 for row in csv.DictReader(f) for ref in row['Designator'].split(',')}
 for i in range(1,7):

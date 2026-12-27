@@ -1,10 +1,12 @@
 # Blanks de dingue · JLCPCB
 
-[Find a ZIP by either face](../README.md#all-designs) · [Compare all 19 blanks](finishes.html) · [1 HP close-up](one-hp.png) · [Shared test coupon](sample/production/finish-coupon-revJ1.zip)
+From the repository root, run `python3 tools/gerbers.py blanks` to build the local upload ZIPs. The links below open the job folders. Upload one intact ZIP per job with its matching BOM and CPL for assembly.
+
+[Find a ZIP by either face](../README.md#all-designs) · [Compare all 19 blanks](finishes.html) · [1 HP close-up](one-hp.png) · [Shared test coupon](../production/coupons/finish-coupon/hatch/)
 
 ![Gold hatch and black relief on Magnet and La vie c'est bam bam](finishes.png)
 
-Both editions use the same order settings. Choose a design and **one ZIP** from either [01 · Gold hatch](01-hatch/production) or [03 · Black relief](03-relief/production). The difference is in the copper and solder mask artwork. Each ZIP is one board with artwork on both sides.
+Both editions use the same order settings. Choose a design and **one ZIP** from either [01 · Gold hatch](../production) or [03 · Black relief](../production). The difference is in the copper and solder mask artwork. Each ZIP is one board with artwork on both sides.
 
 - **01 · Gold hatch** uses exposed gold for thin strokes and diagonal gold lines in broad fills. The nominal stripes are 0.22 mm wide on a 0.64 mm pitch. This is the more legible choice in dim rack lighting.
 - **03 · Black relief** keeps the original gold highlights. Other copper stays under black mask, where it may be almost invisible until lit at an angle. There is no orange copper ink.
@@ -17,7 +19,7 @@ The offline comparison reads geometry from the plotted layers. The selector list
 
 Use **Single PCB**, one design, **2-layer FR-4, 1.6 mm, 1 oz, black solder mask, white silkscreen on both faces and ENIG**. Choose no added marks and enable production file confirmation. Order bare boards without assembly. Each production ZIP includes six artwork layers, the outline and one metric NPTH drill file. Leave the ZIP intact.
 
-[Finish coupon preview](sample/finish-coupon/front-back.png) · [Order the coupon first](sample/production/finish-coupon-revJ1.zip). It measures 40.3 × 43 mm. Tilt the second swatch marked CU. The left half has covered copper and the right half has gold hatching. Compare them against the mask-only patch on the left and the solid gold and white patches on the right. Check the three groups of four bars at each line width. The covered copper bars may disappear head-on. The reverse samples crossings at actual size.
+[Finish coupon preview](sample/finish-coupon/front-back.png) · [Order the coupon first](../production/coupons/finish-coupon/hatch/). It measures 40.3 × 43 mm. Tilt the second swatch marked CU. The left half has covered copper and the right half has gold hatching. Compare them against the mask-only patch on the left and the solid gold and white patches on the right. Check the three groups of four bars at each line width. The covered copper bars may disappear head-on. The reverse samples crossings at actual size.
 
 Suggested fabrication note for the order
 
@@ -27,7 +29,7 @@ Review both sides of the production files for clipped lettering, removed isolate
 
 ## Big Kick and Shockwave · 2 HP
 
-Choose [gold hatch J1.1](01-hatch/production/big-kick-2hp-revJ1.1.zip) or [black relief J3.1](03-relief/production/big-kick-2hp-revJ3.1.zip). Each ZIP contains both faces of one 9.80 × 128.50 mm blank. [Compare the finishes](finishes.html#big-kick-2hp).
+Choose [gold hatch J1.1](../production/faceplates/big-kick-2hp/hatch/) or [black relief J3.1](../production/faceplates/big-kick-2hp/relief/). Each ZIP contains both faces of one 9.80 × 128.50 mm blank. [Compare the finishes](finishes.html#big-kick-2hp).
 
 These revisions replace the four-hole J1 and J3 boards. The two Ø3.40 mm non-plated holes sit at x = 2.42 mm and y = 3.00 and 125.50 mm from the upper left of Big Kick. They appear on the right when Shockwave faces out. Check screw head clearance next to neighbouring panels.
 
@@ -35,9 +37,9 @@ These revisions replace the four-hole J1 and J3 boards. The two Ø3.40 mm non-pl
 
 | Front / reverse | Gold hatch | Black relief |
 |---|---|---|
-| Arc / Corona | [Arc J1](01-hatch/production/arc-1hp-revJ1.zip) | [Arc J3](03-relief/production/arc-1hp-revJ3.zip) |
-| Chain / Weave | [Chain J1](01-hatch/production/chain-1hp-revJ1.zip) | [Chain J3](03-relief/production/chain-1hp-revJ3.zip) |
-| Pulse / Echo | [Pulse J1](01-hatch/production/pulse-1hp-revJ1.zip) | [Pulse J3](03-relief/production/pulse-1hp-revJ3.zip) |
+| Arc / Corona | [Arc J1](../production/faceplates/arc-1hp/hatch/) | [Arc J3](../production/faceplates/arc-1hp/relief/) |
+| Chain / Weave | [Chain J1](../production/faceplates/chain-1hp/hatch/) | [Chain J3](../production/faceplates/chain-1hp/relief/) |
+| Pulse / Echo | [Pulse J1](../production/faceplates/pulse-1hp/hatch/) | [Pulse J3](../production/faceplates/pulse-1hp/relief/) |
 
 Upload each chosen strip separately. Each is a single 4.80 × 128.50 mm rectangle with two round Ø3.40 mm NPTH holes centred at x = 2.40 mm and y = 3.00 and 125.50 mm from the top. Each has 0.70 mm of material either side of the holes before manufacturing tolerances. Check for overhanging screw heads or washers and avoid overtightening. There are no tabs, rails or scored lines. The Rev A frame in the parent folder depends on fabricator-added supports and is for OSH Park only.
 

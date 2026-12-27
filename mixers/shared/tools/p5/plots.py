@@ -9,6 +9,7 @@ from boards5 import OUT, p
 from order import run, stencil, units
 from check_economic import check_slots
 from check_tabs import check_tabs
+from projects import set_job, uploads
 
 
 def site(x, y):
@@ -102,7 +103,7 @@ def drills(plots, manual, slots=59):
 
 
 def plot(work, auto, manual, stats, product="B-MIX-P5.1", probes=20, slots=59, flashes=1296):
-    folder = OUT / "Order"
+    folder = set_job(OUT)
     file = OUT / "Panel/Panel.kicad_pcb"
     plots = work / "Gerbers"
     plots.mkdir()
@@ -139,7 +140,7 @@ def plot(work, auto, manual, stats, product="B-MIX-P5.1", probes=20, slots=59, f
         ".gtl .g1 .g2 .gbl .gts .gbs .gto .gbo .gm1 .gtp .drl .drl".split()
     )
     assert all(f.stat().st_size > 100 for f in files)
-    target = folder / f"{product}-Gerbers.zip"
+    target = folder / f"UPLOAD-{folder.name}.zip"
     stale = set(folder.glob("*.zip")) - {target}
     assert not stale, f"Remove obsolete order ZIPs first: {stale}"
     with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as z:
@@ -149,3 +150,4 @@ def plot(work, auto, manual, stats, product="B-MIX-P5.1", probes=20, slots=59, f
         assert z.testzip() is None
         bridges = sum(map(len, STATIONS)) + len(TOP_TABS)
         check_tabs(z, bridges, bridges + len(STATIONS[1]))
+    uploads.publish(target, folder)

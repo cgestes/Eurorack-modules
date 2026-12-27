@@ -1,4 +1,4 @@
-"""Generate optional prototype BOMs for the TLV7034PWR comparator substitution."""
+"""Check S7.5.1 connectivity and the TLV7034PWR selection in each factory BOM."""
 
 import argparse
 import csv
@@ -6,21 +6,22 @@ import hashlib
 import json
 import os
 import subprocess
+import sys
 import tempfile
 from collections import Counter
 from pathlib import Path
 from xml.etree import ElementTree
 
-from assembly import NAMES, ROOT
+from assembly import DETECTOR_FOOT, DETECTORS, NAMES, ROOT
 
-OUT = ROOT / "JLCPCB_PCBA"
-ALT = OUT / "Alternates/TLV7034PWR"
-REFS = ("U103", "U104", "U105")
-FOOT = "TSSOP-14_4.4x5mm_P0.65mm"
+sys.path.insert(0, str(ROOT.parent / "tools"))
+import gerbers
+
+OUT = ROOT / "production/boards"
 JOBS = (
     OUT / NAMES["Panel"],
-    OUT / "Panels/Core-Controls",
-    OUT / "Panels/Core-Controls-J1",
+    OUT.parent / "sets/rastouille-set",
+    OUT.parent / "sets/rastouille-with-j-set",
 )
 
 
@@ -37,9 +38,9 @@ def check_outputs(xml):
         if p.get("pin").isdigit()
     }
     outputs = set()
-    for ref in REFS:
+    for ref in DETECTORS:
         assert components[ref].findtext("value") == "TLV7044"
-        assert components[ref].findtext("footprint") == "Package_SO:" + FOOT
+        assert components[ref].findtext("footprint") == "Package_SO:" + DETECTOR_FOOT
         assert pins[ref, 4] == "3V3" and pins[ref, 11] == "GND"
         for plus, minus, out in [(3, 2, 1), (5, 6, 7), (10, 9, 8), (12, 13, 14)]:
             assert pins[ref, plus] == "TRIP" and pins[ref, minus] != "TRIP"
@@ -60,21 +61,24 @@ def check_outputs(xml):
     assert len(outputs) == 12
 
 
-def alternate(job, publish):
+def check_job(job):
+    gerbers.build(job)
     hashes = json.loads((job.parent / "verified.json").read_text())["files"]
     for file in ("BOM.csv", "CPL.csv", "Orientation.csv", f"UPLOAD-{job.name}.zip"):
         assert (
             hashlib.sha256((job / file).read_bytes()).hexdigest()
             == hashes[job.name + "/" + file]
         )
-    original = (job / "BOM.csv").read_bytes()
-    old = f'TLV7044PWR,"{",".join(REFS)}",{FOOT},C3658877\n'.encode()
-    assert original.count(old) == 1
-    updated = original.replace(
-        old, old.replace(b"7044", b"7034").replace(b"C3658877", b"C3658291")
+    with (job / "BOM.csv").open() as stream:
+        parts = list(csv.DictReader(stream))
+    assert not any(
+        r["JLCPCB Part #"] == "C3658877" or r["Comment"] == "TLV7044PWR" for r in parts
     )
-    parts = list(csv.DictReader(updated.decode().splitlines()))
-    assert not any(b in updated for b in (b"C3658877", b"TLV7044"))
+    assert [
+        (r["Comment"], r["Designator"], r["Footprint"])
+        for r in parts
+        if r["JLCPCB Part #"] == "C3658291"
+    ] == [("TLV7034PWR", ",".join(DETECTORS), DETECTOR_FOOT)]
     with (job / "CPL.csv").open() as stream:
         placements = list(csv.DictReader(stream))
     assert Counter(r["Designator"] for r in placements) == Counter(
@@ -83,22 +87,21 @@ def alternate(job, publish):
     assert {
         r["Designator"]: (r["Layer"], int(r["Rotation"]))
         for r in placements
-        if r["Designator"] in REFS
+        if r["Designator"] in DETECTORS
     } == {"U103": ("Bottom", 90), "U104": ("Bottom", 90), "U105": ("Bottom", 0)}
-    path = ALT / f"BOM-{job.name}.csv"
-    if publish:
-        ALT.mkdir(exist_ok=True, parents=True)
-        path.write_bytes(updated)
-    assert path.read_bytes() == updated
-    print(job.name, len(placements), "placements, one BOM line changed")
+    with (job / "Orientation.csv").open() as stream:
+        assert sorted(
+            (r["Ref"], int(r["Bottom angle"]))
+            for r in csv.DictReader(stream)
+            if r["JLCPCB"] == "C3658291"
+        ) == [("U103", 90), ("U104", 90), ("U105", 0)]
+    print(job.name, len(placements), "placements, U103-U105 use TLV7034PWR C3658291")
 
 
 def main():
     if not __debug__:
         raise SystemExit("Run with assertions enabled")
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true")
-    args = parser.parse_args()
+    argparse.ArgumentParser(description=__doc__).parse_args()
     base = ROOT / "Rastouille/hardware/Rastouille-Panel/Rastouille-Panel"
     cli = os.getenv("KICAD_CLI", "kicad-cli")
     with tempfile.TemporaryDirectory() as tmp:
@@ -134,7 +137,7 @@ def main():
             check=True,
         )
     for job in JOBS:
-        alternate(job, args.write)
+        check_job(job)
 
 
 if __name__ == "__main__":

@@ -30,8 +30,8 @@ Use two separate [single-sided Economic](https://jlcpcb.com/capabilities/pcb-ass
 
 | Board | Gerbers and drills | Factory placements | Factory data | Hand parts | Assembly map |
 |---|---|---:|---|---:|---|
-| Face, two layers | [Face-P4-Gerbers.zip](Orders/Face/Face-P4-Gerbers.zip) | 147 bottom | [BOM](Orders/Face/Economic/BOM.csv) · [CPL](Orders/Face/Economic/CPL.csv) | 46 | [Face](Face/Face-assembly.svg) |
-| Engine, four layers | [Engine-P4-Gerbers.zip](Orders/Engine/Engine-P4-Gerbers.zip) | 373 top | [BOM](Orders/Engine/Economic/BOM.csv) · [CPL](Orders/Engine/Economic/CPL.csv) | 10 | [Engine](Engine/Engine-assembly.svg) |
+| Face, two layers | [Face-P4-Gerbers.zip](../../../production/archive/doseur-p4-face/) | 147 bottom | [BOM](../../../production/archive/doseur-p4-face/Economic/BOM.csv) · [CPL](../../../production/archive/doseur-p4-face/Economic/CPL.csv) | 46 | [Face](Face/Face-assembly.svg) |
+| Engine, four layers | [Engine-P4-Gerbers.zip](../../../production/archive/doseur-p4-engine/) | 373 top | [BOM](../../../production/archive/doseur-p4-engine/Economic/BOM.csv) · [CPL](../../../production/archive/doseur-p4-engine/Economic/CPL.csv) | 10 | [Engine](Engine/Engine-assembly.svg) |
 
 Both carriers are 63.73 × 110 mm, one design per carrier, 1.6 mm green FR4. Two 5 mm rails and two 2 mm gaps replace the previous 14 mm rails and 2 mm gaps. The finished boards are 49.73 × 110 mm.
 

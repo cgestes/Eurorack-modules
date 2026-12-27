@@ -1,6 +1,6 @@
 # Mini X for Mini Rastouille D9X.1
 
-**[JLCPCB prototype uploads](../JLCPCB.md)** · [4 HP fit plate only](JLCPCB_UPLOAD/UPLOAD-Mini-Rastouille-X-D9X.1-Face-FIT.zip) · The Mini electronics are unrouted.
+**[JLCPCB prototype uploads](../JLCPCB.md)** · [4 HP fit plate only](../production/faceplates/mini-rastouille-x/) · The Mini electronics are unrouted.
 
 **4 HP next to the 8 HP Duo.** One shared bipolar input, two independent depth knobs and two assignable 5 V gate outputs. Both original analogue channels and all nine host jacks stay in place. The pair occupies 12 HP with 12 jacks. No added IC or rack power connector is needed.
 

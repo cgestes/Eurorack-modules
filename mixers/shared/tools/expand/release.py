@@ -4,7 +4,7 @@ import json, tempfile, math
 from pathlib import Path
 from collections import Counter
 from project import MODULE, REV, NAMES, HERE, OUT, W, CV, PROBES, ROWS, BYPASS
-from projects import CIRCUITS
+from projects import CIRCUITS, set_job
 from panelize import configure, parity, panel
 from boards5 import p
 from layout_checks import check_send_tabs
@@ -34,7 +34,7 @@ PARTS.update({r["Value"]: r for r in read(HERE / "parts.csv")})
 if CV:
     # Only the six external CV clamps need the high-power 2k2.
     PARTS.update({r["Value"]: r for r in read(HERE / "B-CV-parts.csv")})
-ORDER = OUT / "Order"
+ORDER = set_job(OUT)
 CORE = OUT / "Core"
 SOURCES = {k: OUT / k / (k + ".kicad_pcb") for k in (*NAMES, "Panel")}
 

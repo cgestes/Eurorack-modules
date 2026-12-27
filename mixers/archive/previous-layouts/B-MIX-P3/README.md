@@ -10,8 +10,8 @@ Upload each Gerber ZIP with the BOM and placement file from its own row. Select 
 
 | Factory upload | Layers | Factory side | Placements | Parts | Positions | Assembly map |
 |---|---:|---|---:|---|---|---|
-| [Face Gerbers and drills](Orders/Face/Face-P3-Gerbers.zip) | 2 | **Bottom** | 136 | [BOM](Orders/Face/Economic/BOM.csv) | [CPL](Orders/Face/Economic/CPL.csv) | [Face](Face/Face-assembly.svg) |
-| [Engine Gerbers and drills](Orders/Engine/Engine-P3-Gerbers.zip) | 4 | **Top** | 384 | [BOM](Orders/Engine/Economic/BOM.csv) | [CPL](Orders/Engine/Economic/CPL.csv) | [Engine](Engine/Engine-assembly.svg) |
+| [Face Gerbers and drills](../../../production/archive/doseur-p3-face/) | 2 | **Bottom** | 136 | [BOM](../../../production/archive/doseur-p3-face/Economic/BOM.csv) | [CPL](../../../production/archive/doseur-p3-face/Economic/CPL.csv) | [Face](Face/Face-assembly.svg) |
+| [Engine Gerbers and drills](../../../production/archive/doseur-p3-engine/) | 4 | **Top** | 384 | [BOM](../../../production/archive/doseur-p3-engine/Economic/BOM.csv) | [CPL](../../../production/archive/doseur-p3-engine/Economic/CPL.csv) | [Engine](Engine/Engine-assembly.svg) |
 
 ![Doseur P3 fully populated, showing the two factory sides and rear headers](Preview.png)
 

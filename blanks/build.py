@@ -6,6 +6,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -33,6 +34,24 @@ ALL_JOBS = (*JOBS, *PANELS, COUPON)
 
 LAYERS = "F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts"
 EXTENSIONS = ("gtl", "gbl", "gts", "gbs", "gto", "gbo", "gm1", "drl")
+
+
+sys.path.insert(0, str(ROOT.parent / "tools"))
+import gerbers
+
+
+def production_job(release, name):
+    """The two JLC finishes and original artwork share one design folder."""
+    if name == FRAME:
+        return release / "production/sets/strips-1hp-set"
+    variant = {"01-hatch": "hatch", "03-relief": "relief", "sample": "hatch"}.get(release.name)
+    base = release.parent.parent if variant and release.parent.name == "jlcpcb" else release
+    kind = "coupons" if name == COUPON else "faceplates"
+    return base / "production" / kind / name / (variant or "original")
+
+
+def released_zip(release, name):
+    return gerbers.build(production_job(release, name))
 
 
 def digest(path):
@@ -132,8 +151,7 @@ def one(job, cli, release, fab=AFTER_DARK):
             else:
                 faces = drawings(job, directory)
             board = make_board(job, stage / "project", faces)
-        (local / "production").mkdir()
-        archive = local / "production" / f"{job}-rev{fab.revision_for(job)}.zip"
+        archive = stage / f"{job}-rev{fab.revision_for(job)}.zip"
         for attempt in range(3):
             plots = stage / f"plots{attempt}"
             drc = export(cli, board, plots)
@@ -178,6 +196,9 @@ def one(job, cli, release, fab=AFTER_DARK):
         for f in (board, board.with_suffix(".kicad_pro")):
             shutil.copyfile(f, directory / f.name)
         (directory / "checks.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        target = production_job(release, job)
+        upload = "UPLOAD-strips-1hp-set.zip" if job == FRAME else "UPLOAD-" + archive.name
+        gerbers.publish(archive, target, name=upload, level=9)
         shutil.copytree(local, release, dirs_exist_ok=True)
         print(f"Passed {job}", flush=True)
 
@@ -187,7 +208,7 @@ def read_collection(release):
     receipts = {}
     with TemporaryDirectory() as tmp:
         for name in ALL_JOBS:
-            archive = release / "production" / f"{name}-revA.zip"
+            archive = released_zip(release, name)
             receipt = json.loads((release / name / "checks.json").read_text())
             receipts[name] = receipt
             require(receipt["zip_sha256"] == digest(archive), name + " ZIP changed")

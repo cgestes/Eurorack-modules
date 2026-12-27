@@ -1,6 +1,6 @@
 # Rastouille X · 4 HP
 
-[Play the X patch](Rastouille-X.html) · [JLCPCB PCB](JLCPCB_UPLOAD/UPLOAD-Rastouille-X-S7.5-PCB.zip) · [JLCPCB fit plate](JLCPCB_UPLOAD/UPLOAD-Rastouille-X-S7.5-Face-FIT.zip) · [Upload notes](../JLCPCB.md)
+[Play the X patch](Rastouille-X.html) · [JLCPCB PCB](../production/boards/rastouille-x/bare/) · [JLCPCB fit plate](../production/faceplates/rastouille-x/) · [Upload notes](../JLCPCB.md)
 
 X adds four bipolar MOD knobs and two independently detected 16-bit CV inputs to the [16 HP Rastouille](../Rastouille/README.md). Plug X into Core J6 with the [14-way harness](../Rastouille/hardware/Harness.csv). This socket takes X or J. The [Mini X](../Mini-Rastouille-X/README.md) uses a different cable and circuit.
 

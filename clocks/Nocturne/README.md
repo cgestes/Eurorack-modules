@@ -1,6 +1,6 @@
 # Nocturne · 8 HP for Tapage
 
-**JLCPCB prototype uploads** · [Electronics](../JLCPCB_UPLOAD/UPLOAD-Nocturne-N1.zip) · [BOM](../JLCPCB_UPLOAD/Nocturne-N1-BOM.csv) · [CPL](../JLCPCB_UPLOAD/Nocturne-N1-CPL.csv) · [Front plate](../JLCPCB_UPLOAD/UPLOAD-Nocturne-N1-Panel.zip) · [Settings and open checks](../JLCPCB_UPLOAD/README.md)
+**JLCPCB prototype uploads** · [Electronics](../production/boards/nocturne/) · [BOM](../production/boards/nocturne/Nocturne-N1-BOM.csv) · [CPL](../production/boards/nocturne/Nocturne-N1-CPL.csv) · [Front plate](../production/faceplates/nocturne/) · [Settings and open checks](../production/README.md)
 
 Upload the two ZIPs separately. The editable KiCad archives are for source review only.
 

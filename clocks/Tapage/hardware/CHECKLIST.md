@@ -45,7 +45,7 @@ These are the owner's defaults. If a module departs from one, write the reason i
 - [x] The four mounting slots meet the 5.08 mm fixed rail grid in the exported drills. Test the actual panel on threaded rails.
 
 - [x] ERC is clean, and DRC with schematic parity is clean, on the saved M2 prototype. Recheck the final files after any changes.
-- [x] [Prototype fabrication ZIPs](../../JLCPCB_UPLOAD/README.md) were exported and checked against the saved source boards. Power-up, mechanical and vendor approval remain open.
+- [x] [Prototype fabrication ZIPs](../../production/README.md) were exported and checked against the saved source boards. Power-up, mechanical and vendor approval remain open.
 - [ ] Crosstalk is measured with a field solver, **supply rails included**.
 - [x] [JLCPCB stock snapshot](../../fab/stock-2026-12-26.csv) refreshed on 26 December 2026. Recheck at order time.
 - [ ] Every part's rotation is checked in JLCPCB's placement preview. Some of its footprints are turned, such as U712 in Doseur.

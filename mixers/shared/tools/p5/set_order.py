@@ -19,7 +19,7 @@ from factory import panel_xy, read, run, sha, via_rules, write
 from order import stencil
 from panel import at, rect
 from pricing import has_economic_loading_fee
-from projects import PRODUCTS
+from projects import PRODUCTS, set_job, uploads
 
 # Each source panel already has the Face flipped. Translate each half, never flip again.
 # Digit in factory references, project, left edge of column, finished width (mm).
@@ -218,11 +218,12 @@ def source_panels():
         assert not any(
             panel_info[k] for k in ("violations", "unconnected_items", "schematic_parity")
         )
+        uploads.build(set_job(root))
         files = data.get("orders") or data["order"]["files"]
         file = root / "Panel/Panel.kicad_pcb"
         assert sha(file) == panel_info["sha256"]
         for name, digest in files.items():
-            assert sha(root / "Order" / name) == digest
+            assert sha(set_job(root) / name) == digest
         hashes[root.name] = dict(files, panel=sha(file), catalog=sha(root / "Catalog.csv"))
         sources.append(p.LoadBoard(str(file)))
     return sources, hashes
@@ -262,7 +263,7 @@ def assembly(work, folder, file, board, stats):
         digit, project, _, _ = c
         root = PRODUCTS[project]
         parts = {r["JLCPCB Part #"]: r for r in read(root / "Catalog.csv")}
-        for r in read(root / "Order/BOM.csv"):
+        for r in read(set_job(root) / "BOM.csv"):
             code = r["JLCPCB Part #"]
             part = parts[code]
             assert part["Footprint"] == r["Footprint"] and part["Value"] == r["Comment"]
@@ -273,7 +274,7 @@ def assembly(work, folder, file, board, stats):
                 assert ref not in refs
                 by_code[code].append(ref)
                 refs[ref] = code
-        for r in read(root / "Order/CPL.csv"):
+        for r in read(set_job(root) / "CPL.csv"):
             ref = reference(digit, r["Designator"])
             x, y = float(r["Mid X"]), float(r["Mid Y"])
             dx, dy = offset(c, x)
@@ -381,7 +382,7 @@ def fabrication(work, folder, file, auto, stats):
     assert Counter(f.suffix for f in files) == Counter(
         ".gtl .g1 .g2 .gbl .gts .gbs .gto .gbo .gm1 .gtp .drl .drl".split()
     )
-    target = folder / "Doseur-Set-P5.1-P2-Gerbers.zip"
+    target = folder / "UPLOAD-doseur-set.zip"
     with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as z:
         for f in files:
             z.write(f, f.name.replace("B-MIX", "Doseur-Set"))
@@ -410,7 +411,7 @@ def verify_plots(archive):
         actual = Counter(features(archive, suffix))
         expected = Counter()
         for c in COLUMNS:
-            (path,) = (PRODUCTS[c[1]] / "Order").glob("*.zip")
+            (path,) = set_job(PRODUCTS[c[1]]).glob("*.zip")
             with zipfile.ZipFile(path) as source:
                 for tool, points in features(source, suffix):
                     x = points[0][0] / 1e6
@@ -467,12 +468,13 @@ def main(work):
     assert Counter(factory.geometry(board, "Panel")) == expected
     checks["geometry"] = Counter(item[0] for item in expected.elements())
     stats = dict(inputs=hashes, dimensions_mm=[WIDTH, HEIGHT], designs=6, checks=checks)
-    folder = work / "Set/Order"
+    folder = work / "production/sets/doseur-set"
     folder.mkdir(parents=True)
     auto = assembly(work, folder, file, board, stats)
     fabrication(work, folder, file, auto, stats)
     stats["orders"] = {f.name: sha(f) for f in folder.iterdir()}
-    (folder.parent / "Validation.json").write_text(
+    uploads.publish(folder / "UPLOAD-doseur-set.zip", folder)
+    (folder / "Validation.json").write_text(
         json.dumps(stats, indent=2, sort_keys=True) + "\n"
     )
     print("PASS", stats["orders"])

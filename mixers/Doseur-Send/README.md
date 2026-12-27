@@ -1,8 +1,10 @@
 # Doseur Send P2 · 14 HP stereo send matrix
 
-[Factory Gerber ZIP](Order/B-SEND-P2-Tabs5mm-Gerbers.zip) · [Machine BOM](Order/BOM.csv) · [Top placement](Order/CPL.csv) · [Build guide and schematic](Build.pdf) · [Hand assembly](Hand-fit.csv)
+Run `python3 tools/gerbers.py doseur-send-set` from the repository root to create the electronics ZIP. [Faceplates](../production/README.md) are separate bare jobs.
 
-[Separate front panel ZIP](FrontPanel/Doseur-Send-Front-P2-Gerbers.zip) · [Front and hardware](../docs/panels/PREPARATION.md) · [Front checks](FrontPanel/Validation.json)
+[Factory files](../production/sets/doseur-send-set/) · [Machine BOM](../production/sets/doseur-send-set/BOM.csv) · [Top placement](../production/sets/doseur-send-set/CPL.csv) · [Build guide and schematic](Build.pdf) · [Hand assembly](Hand-fit.csv)
+
+[Separate front panel files](../production/faceplates/doseur-send/) · [Front and hardware](../docs/panels/PREPARATION.md) · [Front checks](FrontPanel/Validation.json)
 
 [Face](Face/Face.kicad_pcb) · [Engine](Engine/Engine.kicad_pcb) · [Order panel](Panel/Panel.kicad_pcb) · [KiCad schematic](Schematic/B-SEND.kicad_pro) · [Rear view](Rear.png) · [Validation](Validation.json)
 

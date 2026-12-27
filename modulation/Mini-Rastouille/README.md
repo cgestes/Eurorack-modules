@@ -1,6 +1,6 @@
 # Mini Rastouille
 
-**[JLCPCB prototype uploads](../JLCPCB.md)** · [8 HP fit plate only](JLCPCB_UPLOAD/UPLOAD-Mini-Rastouille-D9X.1-Face-FIT.zip) · The Mini electronics are unrouted.
+**[JLCPCB prototype uploads](../JLCPCB.md)** · [8 HP fit plate only](../production/faceplates/mini-rastouille/) · The Mini electronics are unrouted.
 
 [Module and hardware index](../README.md) · [Play the Duo offline](Mini-Rastouille.html) · [Print the selected 8 HP panel](output/pdf/Mini-Rastouille-D9-fit.pdf) · [View D9](output/images/Mini-Rastouille-D9.png) · [All nine plugged](output/images/Mini-Rastouille-D9-patched.png)
 

@@ -126,7 +126,7 @@ Panel,R112 R114 R116 R118,4,2M2,RV,Resistor_SMD:R_0603_1608Metric,1% unless show
 Panel,R137 R140 R143 R146 R149 R152,6,390k,RV,Resistor_SMD:R_0603_1608Metric,1% unless shown
 Panel,R126 R129 R132 R135 R170 R171,6,3M3,RV,Resistor_SMD:R_0603_1608Metric,1% unless shown
 Panel,R166 R167 R168 R169,4,4M7,RV,Resistor_SMD:R_0603_1608Metric,1% unless shown
-Panel,U103 U104 U105,3,TLV7044,TLV7044,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,"TI TLV7044PWR, PW14, open-drain only"
+Panel,U103 U104 U105,3,TLV7044,TLV7044,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,"S7.5.1 U103-U105 PCBA uses TI TLV7034PWR (C3658291), PW14, push-pull with 100k pull-ups. Schematic shows TLV7044 open drain."
 X,J202,1,CV5,Jack,Rastouille:PJ301M12,"Thonkiconn PJ301M12, switched mono, straight on X"
 X,J203,1,CV6,Jack,Rastouille:PJ301M12,"Thonkiconn PJ301M12, switched mono, straight on X"
 X,RV201 RV202 RV203 RV204,4,B100k,Pot,Rastouille:Alpha_T18_single,Alpha 9 mm T18 single linear

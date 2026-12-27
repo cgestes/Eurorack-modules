@@ -17,6 +17,7 @@ import pcbnew as p
 ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT.parent / "NLC/scripts"), str(ROOT / "shared/tools")]
 import values as v
+from projects import set_job, uploads
 import via_rules
 from stress_check import phone_load
 
@@ -47,8 +48,9 @@ def normalized(data):
 
 
 def order(folder, hashes):
+    uploads.build(set_job(folder))
     for name, sha in hashes.items():
-        path = folder / "Order" / name
+        path = set_job(folder) / name
         assert digest(path) == sha, path
         if path.suffix == ".zip":
             with zipfile.ZipFile(path) as a:
@@ -65,11 +67,11 @@ def order(folder, hashes):
         elif len(sys.argv) > 1:
             assert digest(Path(sys.argv[1]) / path.relative_to(ROOT)) == sha, path
     bom = {}
-    for row in table(folder / "Order/BOM.csv"):
+    for row in table(set_job(folder) / "BOM.csv"):
         for ref in row["Designator"].split(","):
             assert ref not in bom
             bom[ref] = row["JLCPCB Part #"]
-    cpl = table(folder / "Order/CPL.csv")
+    cpl = table(set_job(folder) / "CPL.csv")
     assert all(r["Layer"] == "Top" for r in cpl)
     assert sorted(bom) == sorted(r["Designator"] for r in cpl)
     return bom

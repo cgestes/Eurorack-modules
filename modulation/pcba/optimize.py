@@ -13,13 +13,12 @@ from decimal import Decimal
 from pathlib import Path
 from xml.etree import ElementTree
 
-from assembly import HERE, LANDS, NAMES, ROOT, write
+from assembly import DETECTORS, HERE, LABELS, LANDS, NAMES, ROOT, write
 from build import OUT, fab, geometry
-from tlv7034 import ALT, REFS, alternate, check_outputs
+from tlv7034 import check_job, check_outputs
 
-JOB = OUT / "Panels/Core-Controls-J1"
-DEST = OUT / "Alternates/Cost"
-ZIP = "UPLOAD-Core-Controls-J1.zip"
+JOB = OUT.parent / "sets/rastouille-with-j-set"
+ZIP = "UPLOAD-rastouille-with-j-set.zip"
 # Start with the already-matched TLV7034 quote. No comparator saving a second time.
 SWAPS = {
     "U2": ("C9409", "LM4040A30IDBZR", "C143326", "LM4040AIM3-3.0+T", 270),
@@ -122,6 +121,8 @@ def inputs(tmp):
     assert panel["inputs_sha256"] == fab.sha(OUT / "verified.json")
     for folder, report in [(OUT, singles), (JOB.parent, panel)]:
         for file, sha in report["files"].items():
+            if file.endswith(".zip"):
+                fab.gerbers.build((folder / file).parent)
             assert fab.sha(folder / file) == sha, file
     for board, job in NAMES.items():
         src = ROOT / singles[job]["source"]
@@ -166,7 +167,7 @@ def inputs(tmp):
         + "".join(f"static_assert(inputRange({i}) == 0);\n" for i in range(8))
     )
     fab.run("c++", "-std=c++17", "-I", bench, "-fsyntax-only", check)
-    alternate(JOB, False)
+    check_job(JOB)
     fab.run(fab.KP, HERE / "carrier.py", tmp / "carrier", "full")
     plan = json.loads((tmp / "carrier/plan.json").read_text())
     assert plan["via_gap"] >= 0.15 and plan["vias"] == 830
@@ -199,7 +200,8 @@ def check_lands():
         ("C3658877", "TLV7044PWR", "C3658291", "TLV7034PWR", None),
     ]:
         a = package(old, before)
-        assert a[0] == LANDS[old]["uuid"] and len(a[1]) == len(LANDS[old]["pads"])
+        template = LANDS[old if old in LANDS else new]
+        assert a[0] == template["uuid"] and len(a[1]) == len(template["pads"])
         assert a == package(new, after), new
         print(new, after, a[0], len(a[1]), "identical numbered lands")
 
@@ -269,7 +271,7 @@ def stencil(tmp, plan, dest):
 
 
 def variants(tmp, plan, stage):
-    header, *original = rows(ALT / f"BOM-{JOB.name}.csv")
+    header, *original = rows(JOB / "BOM.csv")
     optimized = []
     ids = {}
     for mpn, refs, foot, code in original:
@@ -283,7 +285,7 @@ def variants(tmp, plan, stage):
             ids[r] = code
     assert len(optimized) == len(set(ids.values())) == 74 and len(ids) == 372
     assert all(ids[r] == v[2] for r, v in SWAPS.items())
-    assert all(ids[r] == "C3658291" for r in REFS)
+    assert all(ids[r] == "C3658291" for r in DETECTORS)
     assert ids["R1"] == "C27592" and ids["U10"] == "C5215493"
     assert all(ids[r] == "C208539" for r in ("U15", "U16"))
     assert all(ids[r] == "C2864745" for r in ("U106", "U107"))
@@ -301,7 +303,7 @@ def variants(tmp, plan, stage):
         assert [int(p[5]) for p in orient if p[0] == r] == [angle]
     write(stage / "BOM-Full.csv", header, optimized)
     write(stage / "Orientation-Full.csv", o_header, orient)
-    local = stage / "Hybrid"
+    local = stage / "hybrid"
     local.mkdir()
     hand_codes = {ids[r] for r in LOCAL}
     assert len(hand_codes) == 15
@@ -329,7 +331,7 @@ def variants(tmp, plan, stage):
         ],
         (
             [
-                NAMES[plan["refs"][refs.split(",")[0]]],
+                LABELS[plan["refs"][refs.split(",")[0]]],
                 refs,
                 n,
                 2 * n,
@@ -353,7 +355,7 @@ def variants(tmp, plan, stage):
             == Counter(set(ids) - manual)
             == Counter(p[0] for p in rows(places)[1:] if p[3] == "Bottom")
         )
-    count = stencil(tmp, plan, local / "UPLOAD-Core-Controls-J1-Hybrid.zip")
+    count = stencil(tmp, plan, local / "UPLOAD-rastouille-with-j-set-hybrid.zip")
     return original, optimized, hybrid, count
 
 
@@ -471,7 +473,7 @@ def main():
         estimate(stage, (original, full, hybrid))
         report = {
             "parent": fab.sha(JOB.parent / "verified.json"),
-            "source_quote_bom": fab.sha(ALT / f"BOM-{JOB.name}.csv"),
+            "source_quote_bom": fab.sha(JOB / "BOM.csv"),
             "full": {"panel": ZIP, "placements": 372, "paste": 1161},
             "hybrid": {"placements": 346, "paste": paste, "extra_local": len(LOCAL)},
             "files": {
@@ -482,15 +484,24 @@ def main():
         }
         (stage / "verified.json").write_text(json.dumps(report, indent=2) + "\n")
         if args.write:
-            shutil.copytree(stage, DEST, dirs_exist_ok=True)
+            shutil.copytree(stage, JOB, dirs_exist_ok=True)
+        folder = JOB / "hybrid"
+        if args.write:
+            fab.gerbers.publish(
+                folder / "UPLOAD-rastouille-with-j-set-hybrid.zip", folder
+            )
+        else:
+            fab.gerbers.build(folder)
         for file in stage.rglob("*"):
             if file.is_file():
                 assert (
-                    DEST / file.relative_to(stage)
+                    JOB / file.relative_to(stage)
                 ).read_bytes() == file.read_bytes(), file
         assert {
-            p.name for p in (DEST / "Hybrid").iterdir() if not p.name.startswith(".")
-        } == {p.name for p in (stage / "Hybrid").iterdir()}
+            p.name
+            for p in (JOB / "hybrid").iterdir()
+            if p.name not in {"gerbers", "job.json"} and not p.name.startswith(".")
+        } == {p.name for p in (stage / "hybrid").iterdir()}
         print("Full and Hybrid panel variants verified.")
 
 

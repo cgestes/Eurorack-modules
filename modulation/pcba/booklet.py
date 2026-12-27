@@ -10,9 +10,9 @@ import textwrap
 from pathlib import Path
 
 import pymupdf as pdf
-from assembly import HERE, NAMES, ROOT
+from assembly import HERE, LABELS, NAMES, ROOT
 
-OUT = ROOT / "JLCPCB_PCBA"
+OUT = ROOT / "production/boards"
 HOST = ROOT / "Rastouille/hardware"
 MM = 72 / 25.4
 ink = (0.06, 0.15, 0.22)
@@ -331,7 +331,7 @@ def probes(rows):
 
 
 def read(file):
-    with (OUT / name / (file + ".csv")).open() as f:
+    with (OUT / NAMES[k] / (file + ".csv")).open() as f:
         return list(csv.DictReader(f))
 
 
@@ -391,9 +391,9 @@ def native(src, temp):
 
 fit()
 manifest = json.loads((OUT / "verified.json").read_text())
-for k, name in NAMES.items():
-    src = ROOT / manifest[name]["source"]
-    assert hashlib.sha256(src.read_bytes()).hexdigest() == manifest[name]["sha256"]
+for k, name in LABELS.items():
+    src = ROOT / manifest[NAMES[k]]["source"]
+    assert hashlib.sha256(src.read_bytes()).hexdigest() == manifest[NAMES[k]]["sha256"]
     with tempfile.TemporaryDirectory() as d:
         temp = Path(d)
         subprocess.run([os.environ["KP"], HERE / "native.py", src, temp], check=True)
@@ -402,7 +402,9 @@ for k, name in NAMES.items():
         reviewed = {r["Ref"] for r in read("Orientation")}
         table(
             "Factory parts",
-            "Bottom-side assembly. Match the MPN and part number in the quote before accepting placement.",
+            "Fit TLV7034PWR (C3658291) at U103-U105 in place of schematic TLV7044. Keep the 100k pull-ups."
+            if k == "Panel"
+            else "Bottom-side assembly. Match the MPN and part number in the quote before accepting placement.",
             [
                 (16, "JLCPCB", 12),
                 (39, "MPN", 26),
@@ -443,5 +445,5 @@ doc.set_toc(contents)
 doc.set_metadata(
     {"title": "Rastouille / First article - 68 ohm Core, S7.5.1 Controls, J1"}
 )
-doc.save(OUT / "First-article.pdf", deflate=True, garbage=4)
+doc.save(OUT.parent / "First-article.pdf", deflate=True, garbage=4)
 print("Saved", len(doc), "pages")

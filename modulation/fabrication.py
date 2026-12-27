@@ -16,6 +16,27 @@ import warnings
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT.parent / "tools"))
+import gerbers
+
+BARE = {
+    "Mini-Rastouille-X-D9X.1-Face-FIT": "production/faceplates/mini-rastouille-x",
+    "Mini-Rastouille-D9X.1-Face-FIT": "production/faceplates/mini-rastouille",
+    "Rastouille-J1-Face": "production/faceplates/rastouille-j",
+    "Rastouille-J1-PCB": "production/boards/rastouille-j/bare",
+    "Rastouille-X-S7.5-Face-FIT": "production/faceplates/rastouille-x",
+    "Rastouille-X-S7.5-PCB": "production/boards/rastouille-x/bare",
+    "Rastouille-S7.5-Core": "production/boards/rastouille-core/bare",
+    "Rastouille-S7.5.1-Controls": "production/boards/rastouille-controls/bare",
+    "Rastouille-S7.5.1-Face-FIT": "production/faceplates/rastouille"
+}
+
+
+def bare_upload(stem):
+    folder = ROOT / BARE[stem]
+    return folder / ("UPLOAD-" + stem + ".zip")
+
+
 CLI = os.getenv("KICAD_CLI", "kicad-cli")
 KP = os.getenv(
     "KP", "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3"
@@ -210,7 +231,7 @@ def export(job, tmp):
     source, stem, w, h, count, hp = job
     folder = ROOT / source
     src = board(folder)
-    target = ROOT / source.split("/")[0] / "JLCPCB_UPLOAD" / ("UPLOAD-" + stem + ".zip")
+    target = bare_upload(stem)
     work = tmp / stem
     work.mkdir()
     run(KP, Path(__file__).resolve(), "--native", src, work, count, hp)
@@ -314,6 +335,8 @@ def main(write):
         for job in JOBS:
             print("Checking", job[1], flush=True)
             out, info, files = export(job, Path(td))
+            if (out.parent / "job.json").exists():
+                gerbers.build(out.parent)
             if out.exists():
                 with zipfile.ZipFile(out) as z:
                     assert z.testzip() is None
@@ -327,7 +350,7 @@ def main(write):
     manifest = {}
     for out, info, files in staged:
         if files:
-            out.parent.mkdir(exist_ok=True)
+            out.parent.mkdir(exist_ok=True, parents=True)
             with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED) as z:
                 for name, data in sorted(files.items()):
                     z.writestr(name, data)
@@ -335,6 +358,8 @@ def main(write):
             assert z.testzip() is None and all(Path(name).name == name for name in z.namelist())
             if files:
                 assert all(z.read(k) == v for k, v in files.items())
+        if write:
+            gerbers.publish(out, out.parent)
         info["zip_sha256"] = sha(out)
         manifest[out.relative_to(ROOT).as_posix()] = info
     report = ROOT / "uploads.json"

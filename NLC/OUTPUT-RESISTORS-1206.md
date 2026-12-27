@@ -2,7 +2,7 @@
 
 **Use C4410 for the 77 applicable output resistors, and plan for it in future designs.**
 The selected part is UNI-ROYAL **1206W4F1001T5E**, **1 kΩ, 1%, 1206, 0.25 W**.
-The [current module order packages](output/jlcpcb/README.md) include revised
+The [current module order packages](production/README.md) include revised
 native footprints, routing, Gerbers and matching assembly BOM/CPL files.
 Extract a module package before uploading its inner electronics Gerber ZIP.
 These remain unbuilt A0 engineering prototypes.

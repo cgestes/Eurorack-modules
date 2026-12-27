@@ -1,6 +1,6 @@
 # Bongo Fury A0 circuit and assembly review
 
-The three Twin-T voices retain the NLC build guide values and connections in [the saved source](reference/build-and-bom.pdf). ENV increases clockwise, frequency-pot pin 3 is +12V and pin 1 is ground, and unpatched TRIG normals are grounded. The third voice deliberately leaves D304/D305 unpopulated, as the NLC V3 option describes.
+The three Twin-T voices retain the NLC build guide values and connections in [the saved source](reference/bongo-fury-build-and-bom.pdf). ENV increases clockwise, frequency-pot pin 3 is +12V and pin 1 is ground, and unpatched TRIG normals are grounded. The third voice deliberately leaves D304/D305 unpopulated, as the NLC V3 option describes.
 
 The 2026-12-22 correction places all six Alpha bracket slots at +/-4.80 mm from the shaft (9.60 mm centre spacing) and reroutes the board. D304/D305 now use a dedicated no-paste footprint: copper and mask remain for a deliberate later hand-fitted option, but the stencil has no openings there. Front red-stripe text aligns with J1 pins 1/2; the rear label explicitly names those pins. Current J1 pin 1 is at panel (25.23, 16.87) mm.
 

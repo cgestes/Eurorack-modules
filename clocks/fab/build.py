@@ -1,7 +1,26 @@
 """Rebuild the four uploads only after both source projects and all plotted jobs pass."""
 from pathlib import Path
-import json, os, shutil, tempfile
+import json, os, shutil, sys, tempfile
 from plot import KP, here, clocks, create, run, sha
+
+
+sys.path.insert(0, str(clocks.parent / "tools"))
+import gerbers
+
+
+def destination(filename):
+    module = filename.removeprefix('UPLOAD-').split('-')[0].lower()
+    assert module in ('nocturne', 'tapage')
+    base = clocks / 'production'
+    if filename.endswith('-Panel.svg'):
+        return base / 'faceplates' / module / filename
+    if filename.endswith('-Panel.zip'):
+        return base / 'faceplates' / module / f'UPLOAD-{module}-faceplate.zip'
+    if module == 'nocturne':
+        job = base / 'boards/nocturne'
+        return job / ('UPLOAD-nocturne.zip' if filename.endswith('.zip') else filename)
+    job = base / 'sets' / f'{module}-set'
+    return job / (f'UPLOAD-{module}-set.zip' if filename.endswith('.zip') else filename)
 
 
 def inputs():
@@ -32,26 +51,37 @@ def main():
         create(t)
         run(KP,here/'audit.py',t)
         run('uv','run',here/'release.py',t)
-        dest=clocks/'JLCPCB_UPLOAD'
-        dest.mkdir(exist_ok=True)
         for f in (t/'out').iterdir():
-            shutil.copyfile(f,dest/f.name)
+            out = destination(f.name)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            if f.suffix == '.zip':
+                gerbers.publish(f, out.parent, name=out.name, level=9)
+            else:
+                shutil.copyfile(f,out)
         evidence=json.loads((t/'verification.json').read_text())
         assert inputs()==original
         evidence['inputs']=original
+        evidence['hashes'] = {
+            str(destination(name).relative_to(clocks)): digest
+            for name, digest in evidence['hashes'].items()
+        }
         (here/'verification.json').write_text(json.dumps(evidence,indent=2,sort_keys=True)+'\n')
         verify()
-        print('Published flat ZIPs and CSVs to',dest)
+        print('Published checked jobs to', clocks/'production')
 
 
 def verify():
-    dest=clocks/'JLCPCB_UPLOAD'
     evidence=json.loads((here/'verification.json').read_text())
     assert evidence.pop('inputs')==inputs()
     hashes=evidence.pop('hashes')
-    assert set(hashes)=={f.name for f in dest.iterdir() if f.suffix in ('.csv','.zip','.svg')}
+    targets = {clocks / name for name in hashes}
+    for path in targets:
+        if path.suffix == '.zip':
+            assert gerbers.build(path.parent) == path
+    assert len(targets) == len(hashes)
+    assert targets == {f for job in {p.parent for p in targets} for f in job.iterdir() if f.suffix in ('.csv','.zip','.svg')}
     for name,value in hashes.items():
-        assert sha(dest/name)==value,name
+        assert sha(clocks / name)==value,name
     for name,job in evidence.items():
         root=clocks/name.split('-')[0]/'hardware'
         for src,h in job['sources'].items():

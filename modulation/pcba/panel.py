@@ -14,8 +14,8 @@ from assembly import HERE, NAMES, ROOT, place, write
 from build import OUT, export, fab, geometry
 from panel_map import draw
 
-DEST = OUT / "Panels"
-JOBS = {"full": "Core-Controls-J1", "host": "Core-Controls"}
+DEST = OUT.parent / "sets"
+JOBS = {"full": "rastouille-with-j-set", "host": "rastouille-set"}
 
 
 def transform(plan, key, x, y):
@@ -297,6 +297,7 @@ def main():
     args = parser.parse_args()
     inputs = json.loads((OUT / "verified.json").read_text())
     for name in NAMES.values():
+        fab.gerbers.build(OUT / name)
         assert fab.sha(ROOT / inputs[name]["source"]) == inputs[name]["sha256"]
     for f, h in inputs["files"].items():
         assert fab.sha(OUT / f) == h, f
@@ -315,12 +316,32 @@ def main():
         (staged / "verified.json").write_text(json.dumps(receipt, indent=2) + "\n")
         if args.write:
             shutil.copytree(staged, DEST, dirs_exist_ok=True)
+        for name in JOBS.values():
+            folder = DEST / name
+            if args.write:
+                fab.gerbers.publish(folder / f"UPLOAD-{name}.zip", folder)
+            else:
+                fab.gerbers.build(folder)
         for f in staged.rglob("*"):
             if f.is_file():
                 assert f.read_bytes() == (DEST / f.relative_to(staged)).read_bytes(), f
         for name in JOBS.values():
             assert {
-                f.name for f in (DEST / name).iterdir() if not f.name.startswith(".")
+                f.name
+                for f in (DEST / name).iterdir()
+                if f.name
+                not in {
+                    "gerbers",
+                    "job.json",
+                    "hybrid",
+                    "verified.json",
+                    "README.md",
+                    "Parts-estimate.csv",
+                    "BOM-Full.csv",
+                    "Orientation-Full.csv",
+                    "Output-check.txt",
+                }
+                and not f.name.startswith(".")
             } == {f.name for f in (staged / name).iterdir()}, name
         print("Both panel jobs verified.")
 

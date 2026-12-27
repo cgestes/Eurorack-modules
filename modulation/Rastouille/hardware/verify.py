@@ -246,7 +246,7 @@ def bom():
         'TLV9034':'TI TLV9034PWR push-pull comparator, PW14 pinout only',
         'LCD_cable':'Fit a short direct-solder harness. Check the stack gap before fitting any connector.',
         'RailClamp':'PMEG3030EP SOD128, band at K pin 1, check VF under rail loss',
-        'TLV7044':'TI TLV7044PWR, PW14, open-drain only',
+        'TLV7044':'S7.5.1 U103-U105 PCBA uses TI TLV7034PWR (C3658291), PW14, push-pull with 100k pull-ups. Schematic shows TLV7044 open drain.',
         'OPA4197':'OPA4197IPWR, PW14, rail-to-rail, unity gain',
         'LVC125':'Nexperia 74LVC125APW with Ioff, TSSOP14',
         'LV4T125':'TI SN74LV4T125PWR with Ioff, 3.3V->5V, TSSOP14',

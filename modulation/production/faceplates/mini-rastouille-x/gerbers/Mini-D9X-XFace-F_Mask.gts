@@ -1,0 +1,44 @@
+%TF.GenerationSoftware,KiCad,Pcbnew,10.0.5*%
+%TF.CreationDate,2026-12-26T16:34:18+01:00*%
+%TF.ProjectId,Mini-D9X-XFace,4d696e69-2d44-4395-982d-58466163652e,D9X.1*%
+%TF.SameCoordinates,Original*%
+%TF.FileFunction,Soldermask,Top*%
+%TF.FilePolarity,Negative*%
+%FSLAX46Y46*%
+G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
+G04 Created by KiCad (PCBNEW 10.0.5) date 2026-12-26 16:34:18*
+%MOMM*%
+%LPD*%
+G01*
+G04 APERTURE LIST*
+%ADD10C,6.400002*%
+%ADD11C,3.400000*%
+%ADD12C,7.500000*%
+G04 APERTURE END LIST*
+D10*
+%TO.C,H6*%
+X70009999Y-131000000D03*
+%TD*%
+D11*
+%TO.C,H1*%
+X67500000Y-43000000D03*
+%TD*%
+%TO.C,H2*%
+X67500000Y-165500000D03*
+%TD*%
+D10*
+%TO.C,H7*%
+X70009999Y-151000000D03*
+%TD*%
+D12*
+%TO.C,H4*%
+X70009999Y-84000000D03*
+%TD*%
+%TO.C,H3*%
+X70009999Y-62000000D03*
+%TD*%
+D10*
+%TO.C,H5*%
+X70009999Y-111000000D03*
+%TD*%
+M02*

@@ -10,8 +10,11 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 PARTS = {row["ValueKey"]: row for row in csv.DictReader((HERE / "parts.csv").open())}
 LANDS = json.loads((HERE / "lands.json").read_text())
-NAMES = {"Core": "Core-S7.5-68R", "Panel": "Controls-S7.5.1", "J": "Joystick-J1"}
+LABELS = {"Core": "Core-S7.5-68R", "Panel": "Controls-S7.5.1", "J": "Joystick-J1"}
+NAMES = {"Core": "rastouille-core", "Panel": "rastouille-controls", "J": "rastouille-j"}
 COUNT = {"Core": 235, "Panel": 128, "J": 9}
+DETECTORS = ("U103", "U104", "U105")
+DETECTOR_FOOT = "TSSOP-14_4.4x5mm_P0.65mm"
 MANUAL = {
     "C9": "Front. Fit before stacking. 4.7 uF 50 V X7R 1206, C29823",
     "C10": "Front. Fit before stacking. 10 uF 50 V X7R 1210, C138687",
@@ -109,8 +112,17 @@ def placement(k, data, out, totals, omit):
         key = f["value"].replace(" ", "")
         if key == "2n2C0G":
             key += f["foot"].split("_")[1]
+        # Only these S7.5.1 outputs have been checked for push-pull drive.
+        detector = k == "Panel" and r in DETECTORS
+        if detector:
+            assert key == "TLV7044" and f["foot"] == DETECTOR_FOOT
+            key = "TLV7034"
         part = PARTS[key]
         code = part["JLCPCB"]
+        if detector:
+            assert (part["MPN"], code) == ("TLV7034PWR", "C3658291")
+        else:
+            assert code != "C3658291"
         if part["Package"].isdigit():
             assert part["Package"] == f["foot"].split("_")[1]
         if r in ("R77", "R78"):

@@ -4,6 +4,7 @@ Independent of panel generator coordinates. Run with the panel venv.
 Nominal M3 screw fit is a geometry check, not a physical tolerance qualification.
 """
 from pathlib import Path
+from production_files import job as production_job
 import hashlib
 import json
 import math
@@ -24,7 +25,7 @@ def segment_distance(q, a, b):
 
 
 def audit(slug, hp, directory=None):
-    directory = directory or ROOT / slug / 'output/fabrication/panel'
+    directory = directory or production_job(slug, 'panel') / 'gerbers'
     edge = GerberFile.open(next(directory.glob('*.gm1')))
     endpoints = []
     for obj in edge.objects:

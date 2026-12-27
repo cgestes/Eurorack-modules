@@ -80,7 +80,6 @@ class Tree:
 
 # Links from this repository point at main: that is where this branch is going.
 HERE = Tree(REPO, "Eurorack-modules", "main")
-CLOCK = Tree(TREES / "clock-codex", "Eurorack-modules")
 PERCUSSION = Tree(TREES / "uptimate-percussion-module", "Eurorack-modules")
 toil = {name: Tree(TOIL / repo, repo) for name, repo in TOIL_REPOS.items()}
 
@@ -91,13 +90,13 @@ DOCS = {
     "doseur-send": (HERE, "mixers/Doseur-Send/README.md"),
     "doseur-circuit": (HERE, "mixers/shared/circuits/README.md"),
     "blanks": (HERE, "blanks/README.md"),
-    "tapage": (CLOCK, "clocks/Tapage/README.md"),
-    "nocturne": (CLOCK, "clocks/Nocturne/README.md"),
+    "tapage": (HERE, "clocks/Tapage/README.md"),
+    "nocturne": (HERE, "clocks/Nocturne/README.md"),
     "rastouille": (HERE, "modulation/Rastouille/README.md"),
     "rastouille-x": (HERE, "modulation/Rastouille-X/README.md"),
     "rastouille-j": (HERE, "modulation/Rastouille-J/README.md"),
     "rastouille-uploads": (HERE, "modulation/JLCPCB.md"),
-    "rastouille-pcba": (HERE, "modulation/JLCPCB_PCBA/README.md"),
+    "rastouille-pcba": (HERE, "modulation/production/README.md"),
     "rastouille-player": (HERE, "modulation/Rastouille/hardware/performance/README.md"),
     "mini-duo": (HERE, "modulation/Mini-Rastouille/README.md"),
     "mini-x": (HERE, "modulation/Mini-Rastouille-X/README.md"),
@@ -132,14 +131,14 @@ PICTURES = {
                   (HERE, "mixers/Doseur-CV/Rear.png", "Rear of the stacked module")],
     "doseur-send": [(HERE, "mixers/Doseur-Send/Preview.png", "Face and Engine on the assembly panel, top side"),
                     (HERE, "mixers/Doseur-Send/Rear.png", "Rear of the stacked module")],
-    "tapage": [(CLOCK, "clocks/Tapage/Panel-M2.png", "KiCad render of the M2 panel"),
-               (CLOCK, "clocks/Tapage/Preview.png", "The controls of the prototype page"),
-               (CLOCK, "clocks/Tapage/Rack.png", "Beside Divide & Conquer, Spin and CLONK at one scale"),
-               (CLOCK, "clocks/Tapage/Comparison.png", "10 HP and 16 HP compared"),
-               (CLOCK, "clocks/Tapage/LCD-3x.png", "The screen, three times its size")],
-    "nocturne": [(CLOCK, "clocks/Nocturne/Duo.png", "Tapage and Nocturne"),
-                 (CLOCK, "clocks/Nocturne/Panel-N1.png", "KiCad render of the N1 panel"),
-                 (CLOCK, "clocks/Nocturne/Preview.png", "The controls of the pair page")],
+    "tapage": [(HERE, "clocks/Tapage/Panel-M2.png", "KiCad render of the M2 panel"),
+               (HERE, "clocks/Tapage/Preview.png", "The controls of the prototype page"),
+               (HERE, "clocks/Tapage/Rack.png", "Beside Divide & Conquer, Spin and CLONK at one scale"),
+               (HERE, "clocks/Tapage/Comparison.png", "10 HP and 16 HP compared"),
+               (HERE, "clocks/Tapage/LCD-3x.png", "The screen, three times its size")],
+    "nocturne": [(HERE, "clocks/Nocturne/Duo.png", "Tapage and Nocturne"),
+                 (HERE, "clocks/Nocturne/Panel-N1.png", "KiCad render of the N1 panel"),
+                 (HERE, "clocks/Nocturne/Preview.png", "The controls of the pair page")],
     "rastouille": [(HERE, "modulation/Rastouille/images/Rastouille.png", "Rastouille player and its frame buffer"),
                    (HERE, "modulation/Rastouille/images/Rastouille-modes.png", "The five modes"),
                    (HERE, "modulation/Rastouille/images/Rastouille-shapes.png", "The twelve shapes"),

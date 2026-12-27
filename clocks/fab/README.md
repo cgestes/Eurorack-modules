@@ -1,6 +1,6 @@
 # Fabrication export and review
 
-[Four JLCPCB uploads and assembly CSVs](../JLCPCB_UPLOAD/README.md) · [Verification report](verification.json) · [Parts snapshot](stock-2026-12-26.csv)
+[Four JLCPCB uploads and assembly CSVs](../production/README.md) · [Verification report](verification.json) · [Parts snapshot](stock-2026-12-26.csv)
 
 From the repository root, `python3 clocks/fab/build.py` runs the source ERC, KiCad schematic parity, zone refill, PCB and panel DRC, component, via, drill and layout checks in a temporary copy. It compares those results to the saved layouts before exporting. It needs KiCad 10 and matching footprint libraries, Python 3, uv and pdfunite. The defaults use KiCad on macOS. KICAD_CLI, KICAD_PYTHON and KICAD10_FOOTPRINT_DIR override those paths.
 

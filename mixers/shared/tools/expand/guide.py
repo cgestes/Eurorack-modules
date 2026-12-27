@@ -9,7 +9,7 @@ from reportlab.pdfbase.pdfmetrics import stringWidth
 from pypdf import PdfReader, PdfWriter, Transformation
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from projects import PRODUCTS
+from projects import PRODUCTS, set_job
 from values import DISPLAY, REVISIONS, EXPANDER_REV
 
 module = sys.argv[1]
@@ -351,7 +351,7 @@ def bom():
     )
     cat = {r["Value"]: r for r in rows("Catalog.csv")}
     data = []
-    for r in rows("Order/BOM.csv"):
+    for r in rows(set_job(d) / "BOM.csv"):
         a = r["Comment"]
         p = cat[a]
         data.append(

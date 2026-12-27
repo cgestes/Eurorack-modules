@@ -7,3 +7,6 @@
 *.ses -whitespace
 *.svg -whitespace
 *.csv whitespace=trailing-space,space-before-tab,cr-at-eol
+# Keep plotted factory bytes exact on every checkout. Use git diff --text to inspect.
+**/production/**/gerbers/* -text -diff linguist-generated=true
+**/production/**/*.csv -text

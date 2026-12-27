@@ -1,6 +1,6 @@
 # Rastouille modulation modules
 
-**[PCBA for Rastouille and J](JLCPCB_PCBA/README.md)** · [Bare-board uploads](JLCPCB.md) · [Play in the rack](https://cgestes.github.io/Eurorack-modules/#rastouille) · [Four-channel controls and patches](Rastouille/README.md) · [Mini controls and patches](Mini-Rastouille/README.md)
+**[PCBA for Rastouille and J](production/README.md)** · [Bare-board uploads](JLCPCB.md) · [Play in the rack](https://cgestes.github.io/Eurorack-modules/#rastouille) · [Four-channel controls and patches](Rastouille/README.md) · [Mini controls and patches](Mini-Rastouille/README.md)
 
 ## Current hardware
 

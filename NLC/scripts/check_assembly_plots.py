@@ -1,6 +1,7 @@
 """Re-read delivered paste and drill files against hash-bound native geometry."""
 from collections import Counter
 from pathlib import Path
+from production_files import job as production_job
 import hashlib,json,math,sys,warnings
 from gerbonara import GerberFile,ExcellonFile
 from gerbonara import graphic_objects as go
@@ -11,7 +12,7 @@ def sha(file):return hashlib.sha256(file.read_bytes()).hexdigest()
 def key(x,y,diameter,travel):return tuple(round(v,5) for v in (x,y,diameter,travel))
 def check(slug):
     root=ROOT/slug;require(root,slug)
-    r=json.loads((root/'validation/manufacturing-checks.json').read_text());out=root/'output/fabrication/electronics'
+    r=json.loads((root/'validation/manufacturing-checks.json').read_text());out=production_job(slug, 'electronics') / 'gerbers'
     front=GerberFile.open(next(out.glob('*.gtp')));back=GerberFile.open(next(out.glob('*.gbp')))
     assert not front.objects,(slug,'Unexpected front stencil aperture')
     assert all(isinstance(a,go.Flash) and a.polarity_dark for a in back.objects),'Review non-flash paste geometry'

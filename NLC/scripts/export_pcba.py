@@ -6,6 +6,7 @@ remain required; catalogue stock is not a reservation.
 """
 from collections import defaultdict
 from pathlib import Path
+from production_files import job
 import csv,hashlib,json,sys
 import pcbnew as p
 from assembly_data import load
@@ -65,8 +66,9 @@ def export(slug):
         sourcing.append({'references':refs,'mpn':mpn,'lcsc':code,'quantity_per_board':len(refs),
                          'observed_stock':chosen['observed_stock'],'observed_at_utc':chosen['observed_at_utc'],
                          'two_boards_plus_five_spares':need,'sufficient_for_sample_allowance':chosen['observed_stock']>=need})
-    csvfile(dest/(slug+'-BOM.csv'),['Comment','Designator','Footprint','LCSC Part #','Quantity','Manufacturer','MPN'],bom)
-    csvfile(dest/(slug+'-CPL.csv'),['Designator','Mid X','Mid Y','Rotation','Layer'],positions)
+    order=job(slug,'electronics');order.mkdir(parents=True,exist_ok=True)
+    csvfile(order/(slug+'-BOM.csv'),['Comment','Designator','Footprint','LCSC Part #','Quantity','Manufacturer','MPN'],bom)
+    csvfile(order/(slug+'-CPL.csv'),['Designator','Mid X','Mid Y','Rotation','Layer'],positions)
     hand=[]
     for ref in report['manual_references']:
         part=data['parts'][ref];chosen=manual(part,slug)
@@ -100,7 +102,7 @@ def export(slug):
 
 {receipt['status']}.
 
-Extract the [order archive](../../../output/jlcpcb/{slug}-JLCPCB-A0.zip). Upload `{slug}-electronics-A0-PROTOTYPE.zip` as the **PCB Gerber ZIP**, then `{slug}-BOM.csv` and `{slug}-CPL.csv` for assembly. Order the panel ZIP separately as a bare board. These are matched prototype files, not a production release.
+From the repository root run `python3 tools/gerbers.py {slug}`. Upload the ZIP in [electronics](../../../production/boards/{slug}/) with `{slug}-BOM.csv` and `{slug}-CPL.csv`. Order the [faceplate](../../../production/faceplates/{slug}/) separately as a bare board.
 
 Use **Bottom** SMT assembly, two copper layers, 1.6 mm FR-4. The electronics dimensions fit JLCPCB Economic PCBA's published single-board limits. Choose a supported finish/colour combination (green, lead-free HASL is a conservative prototype choice). No top-side placement is requested. The CPL uses the same absolute origin as the Gerbers, X right / Y up, without mirroring bottom X. Rotation applies the Fabrication Toolkit bottom transform and package corrections; confirm every IC pin 1 and diode cathode in JLCPCB's final engineering placement preview against `../pdf/assembly-B.pdf` and `placement-audit.json`.
 
@@ -108,7 +110,7 @@ Use **Bottom** SMT assembly, two copper layers, 1.6 mm FR-4. The electronics dim
 
 No order has been placed, no vendor DFM or placement preview has been approved, and no board has been bench-qualified.
 ''')
-    receipt['files']={f.name:sha(f) for f in dest.iterdir() if f.is_file()}
+    receipt['files']={f.name:sha(f) for f in [*dest.iterdir(), *order.glob('*.csv')] if f.is_file()}
     (root/'validation/pcba-readiness.json').write_text(json.dumps(receipt,indent=2)+'\n')
     print(slug,len(smt),'bottom SMT;',len(holds),'sourcing holds',flush=True)
 

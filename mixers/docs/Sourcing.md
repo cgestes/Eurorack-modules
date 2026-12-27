@@ -1,6 +1,6 @@
 # Doseur sourcing and feeder costs · 23 December 2026
 
-For matching quantities, the [six-board order](../Set/README.md) removes **20 of 43 paid feeder loads**. One BOM row covers every use of a JLCPCB code on the panel. This keeps the original footprints, performance grades, placement rotations and hand assembly. For unequal quantities, the [individual orders](../README.md#individual-orders) remain available.
+For matching quantities, the [six-board order](../production/sets/doseur-set/README.md) removes **20 of 43 paid feeder loads**. One BOM row covers every use of a JLCPCB code on the panel. This keeps the original footprints, performance grades, placement rotations and hand assembly. For unequal quantities, the [individual orders](../README.md#individual-orders) remain available.
 
 ## Cost per complete set
 

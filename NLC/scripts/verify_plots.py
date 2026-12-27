@@ -1,5 +1,6 @@
 """Re-read plotted Gerbers and Excellon holes independently of KiCad."""
 from pathlib import Path
+from production_files import job as production_job
 from collections import Counter
 import json,sys,warnings
 from gerbonara import GerberFile,ExcellonFile
@@ -11,7 +12,7 @@ from audit_panel_rails import audit as audit_rails
 ROOT=Path(__file__).resolve().parents[1]
 
 def main(slug):
-    root=ROOT/slug;d=json.loads((root/'design.json').read_text());directory=root/'output/fabrication/panel'
+    root=ROOT/slug;d=json.loads((root/'design.json').read_text());directory=production_job(slug, 'panel') / 'gerbers'
     result,_=verify(d,directory,artwork(d))
     (root/'validation/plotted-panel.json').write_text(json.dumps(result,indent=2)+'\n');print(slug,'outline, drill slots and artwork verified',flush=True)
 

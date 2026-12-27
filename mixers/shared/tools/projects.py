@@ -3,6 +3,7 @@
 import os
 import re
 import shutil
+import sys
 from pathlib import Path
 
 SHARED = Path(__file__).resolve().parents[1]
@@ -15,6 +16,21 @@ PRODUCTS = {
     "B-SEND": MIXERS / "Doseur-Send",
     "B-CV": MIXERS / "Doseur-CV",
 }
+
+
+sys.path.insert(0, str(MIXERS.parent / "tools"))
+import gerbers as uploads
+
+
+def set_job(product):
+    slug = {"Doseur": "doseur-main", "B-SEND": "doseur-send", "B-CV": "doseur-cv"}.get(
+        product.name, product.name.lower()
+    )
+    return product.parent / "production/sets" / (slug + "-set")
+
+
+def historical_job(revision, board):
+    return MIXERS / "production/archive" / f"doseur-{revision.lower()}-{board.lower()}"
 
 
 def circuit(module):

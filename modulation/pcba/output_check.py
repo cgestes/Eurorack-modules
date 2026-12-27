@@ -8,7 +8,7 @@ import tempfile
 from pathlib import Path
 
 
-# Do not redistribute TI's models. See Alternates/Cost/README.md for the archives.
+# Do not redistribute TI's models. See production/sets/rastouille-with-j-set/README.md for the archives.
 def run(folder, amp, resistance, pf, rails):
     high, low = rails
     deck = f"""Rastouille S7.5, DAC1 to OUT1

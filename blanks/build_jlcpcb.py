@@ -8,7 +8,7 @@ from pathlib import Path
 
 from artwork import ROOT
 from boards import COUPON, JLCPCB, PANELS, RELIEF
-from build import digest, one
+from build import digest, one, released_zip
 from sizes import DESIGNS
 from verify import require
 
@@ -61,17 +61,15 @@ def main():
     for variant in {v for v, _, _ in jobs}:
         release = args.output / variant
         names = [COUPON] if variant == "sample" else BLANKS
-        fab = VARIANTS.get(variant, JLCPCB)
         receipts = {}
         for name in names:
             report = release / name / "checks.json"
             if not report.is_file() and args.only and name not in args.only:
                 continue
             receipt = json.loads(report.read_text())
-            rev = fab.revision_for(name)
             require(
                 receipt["zip_sha256"]
-                == digest(release / "production" / f"{name}-rev{rev}.zip"),
+                == digest(released_zip(release, name)),
                 name + " ZIP changed",
             )
             require(

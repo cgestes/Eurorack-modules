@@ -8,3 +8,6 @@ tmp/
 **/*.bak
 **/.DS_Store
 **/*.router.log
+
+# Local factory uploads, rebuilt from the released layers by tools/gerbers.py.
+/*/production/**/*.zip

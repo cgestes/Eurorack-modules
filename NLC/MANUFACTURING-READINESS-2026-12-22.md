@@ -4,7 +4,7 @@
 
 **The confirmed CAD and assembly-file blockers are corrected. All ten remain unbuilt A0 engineering prototypes, not production-qualified modules.** All ten support bottom-side SMT assembly on a two-layer PCB and have **zero sourcing holds** for a small prototype allowance (`beat-freqs` uses the original Mouser `CD40193BNSR` SO-16-208mil on the rear as a manual-after-reflow SMD part with no stencil paste). No order, vendor DFM review or engineering placement approval has been completed.
 
-[JLCPCB order archives — extract before uploading](output/jlcpcb/README.md) · [Combined component BOM](collection-bom.csv) · [Additional hardware](collection-hardware.csv) · [Offline panel preview](preview/index.html) · [PNG preview](preview/collection-panels.png)
+[Current JLCPCB jobs](production/README.md) · [Combined component BOM](collection-bom.csv) · [Additional hardware](collection-hardware.csv) · [Offline panel preview](preview/index.html) · [PNG preview](preview/collection-panels.png)
 
 ## Single-side JLCPCB assembly
 

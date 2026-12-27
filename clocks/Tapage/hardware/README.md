@@ -1,6 +1,6 @@
 # Tapage M2.0 · 10 HP clock and trigger
 
-**JLCPCB prototype uploads** · [Electronics](../../JLCPCB_UPLOAD/UPLOAD-Tapage-M2.zip) · [BOM](../../JLCPCB_UPLOAD/Tapage-M2-BOM.csv) · [CPL](../../JLCPCB_UPLOAD/Tapage-M2-CPL.csv) · [Front plate](../../JLCPCB_UPLOAD/UPLOAD-Tapage-M2-Panel.zip) · [Settings and open checks](../../JLCPCB_UPLOAD/README.md)
+**JLCPCB prototype uploads** · [Electronics](../../production/sets/tapage-set/) · [BOM](../../production/sets/tapage-set/Tapage-M2-BOM.csv) · [CPL](../../production/sets/tapage-set/Tapage-M2-CPL.csv) · [Front plate](../../production/faceplates/tapage/) · [Settings and open checks](../../production/README.md)
 
 Upload the two ZIPs separately. The editable KiCad archives are for source review only.
 

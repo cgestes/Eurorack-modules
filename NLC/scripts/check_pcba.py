@@ -6,6 +6,7 @@ and actual DFM still require the final engineering preview.
 """
 from collections import Counter
 from pathlib import Path
+from production_files import assembly_file
 import csv,hashlib,json,math,sys
 from assembly_data import load
 from assembly_parts import selection
@@ -21,7 +22,7 @@ def require(root,slug):
     assert check['passed'] and check['board_sha256']==record['board_sha256']==sha(root/'electronics'/(slug+'.kicad_pcb'))
     assert record['parts_specification_sha256']==sha(ROOT/'assembly-parts.json')
     assert check['readiness_sha256']==sha(root/'validation/pcba-readiness.json')
-    for name,digest in record['files'].items():assert sha(root/'output/pcba'/name)==digest,(slug,name,'stale PCBA file')
+    for name,digest in record['files'].items():assert sha(assembly_file(root,slug,name))==digest,(slug,name,'stale PCBA file')
 
 def check(slug,root=None,write=True):
     import pcbnew as p
@@ -35,7 +36,7 @@ def check(slug,root=None,write=True):
         if part.get('manual_smd'):manual.add(ref);continue
         if all(a.GetAttribute()==p.PAD_ATTRIB_SMD for a in f.Pads()):fitted[ref]=f
         else:manual.add(ref)
-    cpl=rows(dest/(slug+'-CPL.csv'));bom=rows(dest/(slug+'-BOM.csv'))
+    cpl=rows(assembly_file(root,slug,slug+'-CPL.csv'));bom=rows(assembly_file(root,slug,slug+'-BOM.csv'))
     assert Counter(r['Designator'] for r in cpl)==Counter(fitted.keys()),'CPL placement coverage'
     assert Counter(ref for r in bom for ref in r['Designator'].split(','))==Counter(fitted.keys()),'BOM placement coverage'
     assert Counter(r['Reference'] for r in rows(dest/'manual-assembly.csv'))==Counter(manual),'Manual assembly coverage'
@@ -70,7 +71,7 @@ def check(slug,root=None,write=True):
     assert ready['board_sha256']==sha(source) and ready['parts_specification_sha256']==sha(ROOT/'assembly-parts.json')
     assert ready['smt_placements']==len(fitted) and ready['manual_placements']==len(manual)
     assert set(ready['dnp'])==dnp
-    for name,digest in ready['files'].items():assert sha(dest/name)==digest,(slug,name,'stale PCBA file')
+    for name,digest in ready['files'].items():assert sha(assembly_file(root,slug,name))==digest,(slug,name,'stale PCBA file')
     result={'passed':True,'board_sha256':sha(source),'readiness_sha256':sha(root/'validation/pcba-readiness.json'),
             'bottom_smt_placements':len(fitted),'manual_placements':len(manual),'excluded_bare_pads':sorted(bare),
             'excluded_dnp':sorted(dnp),'vendor_placement_approved':False,'vendor_dfm_passed':False}

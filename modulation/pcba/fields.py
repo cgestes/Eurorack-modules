@@ -8,7 +8,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from assembly import NAMES, ROOT, write
+from assembly import LABELS, ROOT, write
 
 scripts = ROOT.parent / "mixers/docs/reviews/scripts"
 sys.path.insert(0, str(scripts))
@@ -90,7 +90,7 @@ def run(dest, panel_j=False):
             ):
                 records.append(
                     [
-                        NAMES[board] + ("-4L" if panel_j else ""),
+                        LABELS[board] + ("-4L" if panel_j else ""),
                         tag,
                         net,
                         dx,
@@ -101,7 +101,7 @@ def run(dest, panel_j=False):
                     ]
                 )
     write(
-        ROOT / "JLCPCB_PCBA" / ("Panel-J1-Coupling.csv" if panel_j else "Coupling.csv"),
+        ROOT / "production" / ("Panel-J1-Coupling.csv" if panel_j else "Coupling.csv"),
         [
             "Board",
             "PCB SHA256 prefix",

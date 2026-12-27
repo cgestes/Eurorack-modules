@@ -1,8 +1,8 @@
 # Rastouille · Four channels, five modes
 
-**[PCBA upload sets and assembly guide](../JLCPCB_PCBA/README.md)** · [Pico 2 player and calibration](hardware/performance/README.md)
+**[PCBA upload sets and assembly guide](../production/README.md)** · [Pico 2 player and calibration](hardware/performance/README.md)
 
-**[Bare-board prototype uploads](../JLCPCB.md)** · [Core](JLCPCB_UPLOAD/UPLOAD-Rastouille-S7.5-Core.zip) · [Controls](JLCPCB_UPLOAD/UPLOAD-Rastouille-S7.5.1-Controls.zip) · [16 HP fit plate](JLCPCB_UPLOAD/UPLOAD-Rastouille-S7.5.1-Face-FIT.zip) · [Plate preview](hardware/review/Face.png)
+**[Bare-board prototype uploads](../JLCPCB.md)** · [Core](../production/boards/rastouille-core/bare/) · [Controls](../production/boards/rastouille-controls/bare/) · [16 HP fit plate](../production/faceplates/rastouille/) · [Plate preview](hardware/review/Face.png)
 
 [Module and hardware index](../README.md) · [Engineering studies and earlier prototypes](studies/README.md)
 

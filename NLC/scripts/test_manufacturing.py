@@ -40,13 +40,16 @@ class ManufacturingFailures(unittest.TestCase):
 
 class PlacementFailures(unittest.TestCase):
     def setUp(self):
-        self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name)
+        self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name)/'module';self.root.mkdir()
         slug='beat-freqs';original=ROOT/slug
         for folder in ('electronics','validation','output'):(self.root/folder).mkdir()
         shutil.copyfile(original/'electronics'/(slug+'.kicad_pcb'),self.root/'electronics'/(slug+'.kicad_pcb'))
         shutil.copyfile(original/'validation/pcba-readiness.json',self.root/'validation/pcba-readiness.json')
         shutil.copytree(original/'output/pcba',self.root/'output/pcba')
-        self.file=self.root/'output/pcba'/f'{slug}-CPL.csv'
+        folder=self.root.parent/'production/boards'/slug
+        folder.mkdir(parents=True)
+        for f in (ROOT/'production/boards'/slug).glob('*.csv'):shutil.copyfile(f,folder/f.name)
+        self.file=folder/f'{slug}-CPL.csv'
     def tearDown(self):self.tmp.cleanup()
     def corrupt(self,change):
         rows=check_pcba.rows(self.file);change(rows)

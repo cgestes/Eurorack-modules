@@ -1,6 +1,7 @@
 """Check the profile and perforations inside the Doseur electronics uploads."""
 
 import re
+import sys
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -83,13 +84,15 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled")
     root = Path(__file__).resolve().parents[3]
+    sys.path.insert(0, str(root.parent / "tools"))
+    import gerbers
     for folder, bridges, rows in (
-        ("Doseur", 7, 9),
-        ("Doseur-Send", 9, 12),
-        ("Doseur-CV", 9, 10),
-        ("Set", 31, 31),
+        ("doseur-main-set", 7, 9),
+        ("doseur-send-set", 9, 12),
+        ("doseur-cv-set", 9, 10),
+        ("doseur-set", 31, 31),
     ):
-        (path,) = (root / folder / "Order").glob("*.zip")
+        path = gerbers.build(root / "production/sets" / folder)
         with ZipFile(path) as archive:
             check_tabs(archive, bridges, rows)
         print(f"{path.name}: {bridges} tabs at 5 mm, {5 * rows} holes at 0.90 mm pitch")

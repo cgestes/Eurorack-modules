@@ -15,6 +15,7 @@ from carrier import FIDS, HOLES, OUT, REV, SINGLE, SOURCE, STATIONS, WIDTH, H, M
 from drawing import draw
 from pricing import ECONOMIC, PARTS, report
 from verify import sha, verify
+from projects import historical_job, uploads
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "stack"))
 import parity
@@ -317,7 +318,7 @@ def main():
             assert all(row["gap_mm"] >= row["target_mm"] for row in checks["clearances"].values())
             draw(name, parts)
             auto = boards[name] = [r for r in parts if r["auto"]]
-            folder = OUT / "Orders" / name
+            folder = historical_job(REV, name)
             for tier in ["Economic"] if SINGLE else ["Standard", "Economic"]:
                 entries = [r for r in auto if tier == "Standard" or r["side"] == ECONOMIC[name]]
                 checks[tier] = placement(folder / tier, entries)
@@ -343,10 +344,11 @@ def main():
             checks["confirmed_smt_pad_flashes"] = plot(work, name, file, folder, auto)
             if SINGLE:
                 checks["confirmed_paste_apertures"] = sum(len(r["paste"]) for r in auto)
+            uploads.publish(folder / f"{name}-{REV}-Gerbers.zip", folder)
             checks["order_files_sha256"] = {
                 str(path.relative_to(folder)): sha(path)
                 for path in sorted(folder.rglob("*"))
-                if path.is_file()
+                if path.is_file() and path.suffix in (".csv", ".zip")
             }
             audit[name] = checks
     assert {r["value"] for entries in boards.values() for r in entries} == set(PARTS) - (

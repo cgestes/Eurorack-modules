@@ -1,8 +1,10 @@
 # Doseur P5.1 · A2.10 · 10 HP
 
-[**Factory upload ZIP**](Order/B-MIX-P5.1-Gerbers.zip) · [BOM](Order/BOM.csv) · [Top placement](Order/CPL.csv) · [Panel preview](Preview.png) · [Rear probe map](Test-points.svg) · [Rear render](Rear.png)
+Run `python3 tools/gerbers.py doseur-main-set` from the repository root to create the electronics ZIP. [Faceplates](../production/README.md) are separate bare jobs.
 
-[Separate front panel ZIP](FrontPanel/Doseur-Front-P5.1-Gerbers.zip) · [Front and hardware](../docs/panels/PREPARATION.md) · [Front checks](FrontPanel/Validation.json)
+[**Factory files**](../production/sets/doseur-main-set/) · [BOM](../production/sets/doseur-main-set/BOM.csv) · [Top placement](../production/sets/doseur-main-set/CPL.csv) · [Panel preview](Preview.png) · [Rear probe map](Test-points.svg) · [Rear render](Rear.png)
+
+[Separate front panel files](../production/faceplates/doseur/) · [Front and hardware](../docs/panels/PREPARATION.md) · [Front checks](FrontPanel/Validation.json)
 
 **Order five copies of the single panel for five mixers. Use the P5.1 Face with the P5 Engine.** P5 changes the stack assignments. Mating it with P4 can ground an output or LED drive. The boards use straight unkeyed connectors, so check pin 1 on all four before applying power.
 
@@ -52,7 +54,7 @@ The [factory generator](../shared/tools/p5/factory.py) checks each order against
 
 All 34 are machine-placed. The [56 hand-fitted parts](Hand-fit.csv) per mixer stay the same. The audio sums, VCA stages, knob taper and overload threshold keep their precision parts. Check switch timing and meter response on the prototype. The estimated parts saving is about $3 per five mixers at the December 2026 prices. The three precision reels still incur their loading fees.
 
-The [family sourcing review](../docs/Sourcing.md) also changed the supplier codes at 38 P5 positions at the same ratings. C713/C716 use Samsung C39232, the twelve Cx01/Cx06 positions use Walsin C301964 and the 24 Rx02/Rx03/Rx08/Rx09 positions use Viking C5266108. For matching quantities of all three modules, use the [six-board order](../Set/README.md).
+The [family sourcing review](../docs/Sourcing.md) also changed the supplier codes at 38 P5 positions at the same ratings. C713/C716 use Samsung C39232, the twelve Cx01/Cx06 positions use Walsin C301964 and the 24 Rx02/Rx03/Rx08/Rx09 positions use Viking C5266108. For matching quantities of all three modules, use the [six-board order](../production/sets/doseur-set/README.md).
 
 ## Cost for five mixers in USD
 

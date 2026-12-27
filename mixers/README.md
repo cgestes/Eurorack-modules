@@ -1,18 +1,20 @@
 # Doseur
 
+From the repository root, run `python3 tools/gerbers.py mixers` to build the local upload ZIPs. The links below open the job folders. Upload one intact ZIP per job with its matching BOM and CPL for assembly.
+
 Six stereo channels, main mix and headphones. Add **Send** on the right for three stereo buses per bank, **CV** on the left for balance and level control, or another row below for six more inputs.
 
 ![Doseur CV, Doseur and Doseur Send assembled](docs/panels/Assembled.png)
 
 ## Front panels
 
-[**CV 8 HP**](Doseur-CV/FrontPanel/Doseur-CV-Front-P2-Gerbers.zip) · [**Doseur 10 HP**](Doseur/FrontPanel/Doseur-Front-P5.1-Gerbers.zip) · [**Send 14 HP**](Doseur-Send/FrontPanel/Doseur-Send-Front-P2-Gerbers.zip) · [Bare artwork](docs/panels/Bare.png) · [Settings and fit checks](docs/panels/PREPARATION.md)
+[**CV 8 HP**](production/faceplates/doseur-cv/) · [**Doseur 10 HP**](production/faceplates/doseur/) · [**Send 14 HP**](production/faceplates/doseur-send/) · [Bare artwork](docs/panels/Bare.png) · [Settings and fit checks](docs/panels/PREPARATION.md)
 
 Order each front separately as a two-layer bare PCB with black mask, white lettering and ENIG. **The P5.1 front requires the new Doseur Face with J703 at the far right.** The electronics orders below include only the stacked boards.
 
 ## Complete sets
 
-[**Factory Gerber ZIP**](Set/Order/Doseur-Set-P5.1-P2-Gerbers.zip) · [BOM](Set/Order/BOM.csv) · [CPL](Set/Order/CPL.csv) · [Order settings and reference key](Set/README.md)
+[**Factory files**](production/sets/doseur-set/) · [BOM](production/sets/doseur-set/BOM.csv) · [CPL](production/sets/doseur-set/CPL.csv) · [Order settings and reference key](production/sets/doseur-set/README.md)
 
 Each panel makes one of each module. Order five panels for five sets and declare six designs. One shared order reduces the paid feeder count from 43 to 23, saving $61.40 per batch. For different quantities, use the individual orders below.
 
@@ -22,17 +24,17 @@ The [23 December 2026 estimates](docs/Sourcing.md) cover machine-fitted parts an
 
 | Module and build notes | Revision | Production schematic | Factory files |
 |---|---|---|---|
-| [Doseur · 10 HP](Doseur/README.md) | P5.1 · A2.10 | [KiCad](Doseur/Schematic/B-MIX.kicad_pro) · [PDF](Doseur/Schematic/B-MIX.pdf) | [Gerbers](Doseur/Order/B-MIX-P5.1-Gerbers.zip) · [BOM](Doseur/Order/BOM.csv) · [CPL](Doseur/Order/CPL.csv) |
-| [Doseur Send · 14 HP](Doseur-Send/README.md) | P2 · A2.9 | [KiCad](Doseur-Send/Schematic/B-SEND.kicad_pro) · [Build PDF](Doseur-Send/Build.pdf) | [Gerbers](Doseur-Send/Order/B-SEND-P2-Tabs5mm-Gerbers.zip) · [BOM](Doseur-Send/Order/BOM.csv) · [CPL](Doseur-Send/Order/CPL.csv) |
-| [Doseur CV · 8 HP](Doseur-CV/README.md) | P2 · A2.11 | [KiCad](Doseur-CV/Schematic/B-CV.kicad_pro) · [Build PDF](Doseur-CV/Build.pdf) | [Gerbers](Doseur-CV/Order/B-CV-P2-Tabs5mm-Gerbers.zip) · [BOM](Doseur-CV/Order/BOM.csv) · [CPL](Doseur-CV/Order/CPL.csv) |
+| [Doseur · 10 HP](Doseur/README.md) | P5.1 · A2.10 | [KiCad](Doseur/Schematic/B-MIX.kicad_pro) · [PDF](Doseur/Schematic/B-MIX.pdf) | [Gerbers](production/sets/doseur-main-set/) · [BOM](production/sets/doseur-main-set/BOM.csv) · [CPL](production/sets/doseur-main-set/CPL.csv) |
+| [Doseur Send · 14 HP](Doseur-Send/README.md) | P2 · A2.9 | [KiCad](Doseur-Send/Schematic/B-SEND.kicad_pro) · [Build PDF](Doseur-Send/Build.pdf) | [Gerbers](production/sets/doseur-send-set/) · [BOM](production/sets/doseur-send-set/BOM.csv) · [CPL](production/sets/doseur-send-set/CPL.csv) |
+| [Doseur CV · 8 HP](Doseur-CV/README.md) | P2 · A2.11 | [KiCad](Doseur-CV/Schematic/B-CV.kicad_pro) · [Build PDF](Doseur-CV/Build.pdf) | [Gerbers](production/sets/doseur-cv-set/) · [BOM](production/sets/doseur-cv-set/BOM.csv) · [CPL](production/sets/doseur-cv-set/CPL.csv) |
 
 **Prototype status.** Physical fit and audio performance still need bench checks. Pair the P5.1 Face with the P5.1 front and the P5 Engine. P4 uses different connector assignments.
 
 ## Inside each module
 
 - `Schematic/` contains the production KiCad project. The filenames keep the original B-MIX, B-SEND and B-CV identifiers.
-- `Face/` and `Engine/` are the two stacked PCBs. `Panel/` combines them for factory assembly. `FrontPanel/` holds the separate decorative front, its factory ZIP and the plot checks.
-- `Order/` holds the upload ZIP, BOM and placement CSV. `Hand-fit.csv` lists the remaining parts.
+- `Face/` and `Engine/` are the two stacked PCBs. `Panel/` combines them for factory assembly. `FrontPanel/` holds the separate decorative front, its KiCad project and plot checks.
+- [Production](production/README.md) holds the sets, faceplates, BOMs and placement CSVs. `Hand-fit.csv` lists the remaining parts.
 - `Core/` contains the stack pinout, probe coordinates and engineering data. `Validation.json` records the release checks.
 
 ## Assembly panel checks

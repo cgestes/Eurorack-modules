@@ -1,5 +1,6 @@
 """Validate and export native KiCad prototype files. Refuses failing designs."""
 from pathlib import Path
+from production_files import job
 import hashlib,json,os,re,subprocess,sys,tempfile
 from via_rules import require_clear,require_rule
 from check_manufacturing import require as require_manufacturing
@@ -57,6 +58,10 @@ def export(slug,only_panel=False,only_electronics=False):
         run('pcb','export','drill','--excellon-separate-th','--excellon-oval-format','alternate','--generate-map','--map-format','pdf','-o',str(out)+os.sep,file)
         exts=('.gtl','.gbl','.gts','.gbs','.gtp','.gbp','.gto','.gbo','.gm1','.drl','.gbr') if kind=='electronics' else ('.gtl','.gbl','.gts','.gbs','.gto','.gbo','.gm1','.drl','.gbr')
         files=[f for f in out.iterdir() if f.suffix in exts];assert len(files)>=8
+        layers_dir=job(slug,kind)/'gerbers'
+        layers_dir.mkdir(parents=True,exist_ok=True)
+        for f in files:f.replace(layers_dir/f.name)
+        files=[layers_dir/f.name for f in files]
         record[kind]={'board_sha256':digest(file),'files':{f.name:digest(f) for f in files}}
     (v/'fabrication-files.json').write_text(json.dumps(record,indent=2)+'\n')
     if only_panel:

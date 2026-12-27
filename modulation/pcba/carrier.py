@@ -162,7 +162,7 @@ def process(b, work, details):
 
 
 def compose(work, full):
-    alljobs = json.loads((ROOT / "JLCPCB_PCBA/verified.json").read_text())
+    alljobs = json.loads((ROOT / "production/boards/verified.json").read_text())
     boards = {"Core": (7, 80.38, 110), "Panel": (89.38, 80.38, 110)}
     if full:
         boards["J"] = (171.76, 32, 58)

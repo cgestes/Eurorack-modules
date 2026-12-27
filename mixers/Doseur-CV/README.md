@@ -1,8 +1,10 @@
 # Doseur CV P2 · 8 HP balance and VCA controller
 
-[Factory Gerber ZIP](Order/B-CV-P2-Tabs5mm-Gerbers.zip) · [Machine BOM](Order/BOM.csv) · [Top placement](Order/CPL.csv) · [Build guide and schematic](Build.pdf) · [Hand assembly](Hand-fit.csv)
+Run `python3 tools/gerbers.py doseur-cv-set` from the repository root to create the electronics ZIP. [Faceplates](../production/README.md) are separate bare jobs.
 
-[Separate front panel ZIP](FrontPanel/Doseur-CV-Front-P2-Gerbers.zip) · [Front and hardware](../docs/panels/PREPARATION.md) · [Front checks](FrontPanel/Validation.json)
+[Factory files](../production/sets/doseur-cv-set/) · [Machine BOM](../production/sets/doseur-cv-set/BOM.csv) · [Top placement](../production/sets/doseur-cv-set/CPL.csv) · [Build guide and schematic](Build.pdf) · [Hand assembly](Hand-fit.csv)
+
+[Separate front panel files](../production/faceplates/doseur-cv/) · [Front and hardware](../docs/panels/PREPARATION.md) · [Front checks](FrontPanel/Validation.json)
 
 [Face](Face/Face.kicad_pcb) · [Engine](Engine/Engine.kicad_pcb) · [Order panel](Panel/Panel.kicad_pcb) · [KiCad schematic](Schematic/B-CV.kicad_pro) · [Rear view](Rear.png) · [Validation](Validation.json)
 

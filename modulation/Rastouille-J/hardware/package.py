@@ -4,16 +4,16 @@ from pathlib import Path
 import tempfile, hashlib, subprocess
 from zipfile import ZipFile, ZIP_DEFLATED
 import sys
+import os
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from fabrication import stable
+from fabrication import bare_upload, gerbers, stable
 
 
 def digest(file):
     return hashlib.sha256(file.read_bytes()).hexdigest()
 
 
-dest = Path("../JLCPCB_UPLOAD")
 receipts = []
 for label, board, plated in [("Face", "Rastouille-J-Face", False), ("PCB", "Rastouille-J", True)]:
     plots = Path("tmp/plots") / board
@@ -23,7 +23,8 @@ for label, board, plated in [("Face", "Rastouille-J-Face", False), ("PCB", "Rast
     files.append(plots / (board + "-NPTH.drl"))
     if plated:
         files.append(plots / (board + "-PTH.drl"))
-    archive = dest / f"UPLOAD-Rastouille-J1-{label}.zip"
+    archive = bare_upload(f"Rastouille-J1-{label}")
+    gerbers.build(archive.parent)
     # The shared exporter owns uploads.json. Preserve a matching ZIP when
     # only KiCad timestamps changed, so the manifest remains valid.
     same = False
@@ -36,12 +37,13 @@ for label, board, plated in [("Face", "Rastouille-J-Face", False), ("PCB", "Rast
         with ZipFile(archive, "w", ZIP_DEFLATED) as z:
             for f in files:
                 z.write(f, f.name)
+        gerbers.publish(archive, archive.parent)
         print("Plots changed. Refresh uploads.json with modulation/fabrication.py --write")
     with ZipFile(archive) as z:
         assert z.testzip() is None
         for f in files:
             assert stable(z.read(f.name)) == stable(f.read_bytes())
-    receipts.append(archive)
+    receipts.append(Path(os.path.relpath(archive)))
 # The archive has exactly one Core variant. No superseded PCB or host BOM
 # is present, and neither of the bare-board plot sets is mixed into it.
 archive = Path("Rastouille-J1-editable.zip")

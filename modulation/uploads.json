@@ -1,5 +1,5 @@
 {
-  "Rastouille/JLCPCB_UPLOAD/UPLOAD-Rastouille-S7.5-Core.zip": {
+  "production/boards/rastouille-core/bare/UPLOAD-Rastouille-S7.5-Core.zip": {
     "source": "Rastouille/hardware/Rastouille-Core/Rastouille-Core.kicad_pcb",
     "board_sha256": "07d0bee7496d3d5502538af7afcfde044b362956f6d217667cb438fe53e6f0ea",
     "layers": 4,
@@ -14,7 +14,7 @@
     "NPTH": 0,
     "zip_sha256": "b22054e9e682a9ee4ba0a43b7f0e54c6cee2dc6fd85236e2f18c08484a73e7c5"
   },
-  "Rastouille/JLCPCB_UPLOAD/UPLOAD-Rastouille-S7.5.1-Controls.zip": {
+  "production/boards/rastouille-controls/bare/UPLOAD-Rastouille-S7.5.1-Controls.zip": {
     "source": "Rastouille/hardware/Rastouille-Panel/Rastouille-Panel.kicad_pcb",
     "board_sha256": "cce3f6353f7b526474b65297d0a3cdbc9092e8bdda761caec7999bf058d2880d",
     "layers": 4,
@@ -29,7 +29,7 @@
     "NPTH": 30,
     "zip_sha256": "9ddf68a9a03e5390bd117b85f924ecb80f4091994852fadd46de7893b80a1fd0"
   },
-  "Rastouille/JLCPCB_UPLOAD/UPLOAD-Rastouille-S7.5.1-Face-FIT.zip": {
+  "production/faceplates/rastouille/UPLOAD-Rastouille-S7.5.1-Face-FIT.zip": {
     "source": "Rastouille/hardware/Rastouille-Face/Rastouille-Face.kicad_pcb",
     "board_sha256": "848defd47d9087006db0ddde24dbf3c943a3cb9734af479dcefe4c3840bd74f4",
     "layers": 2,
@@ -42,7 +42,7 @@
     "NPTH": 39,
     "zip_sha256": "63dfc8fa2c585f9bbd4af15f9d5f1a8d75e58ee76bd9ebe59d28975bb90f0ce1"
   },
-  "Rastouille-X/JLCPCB_UPLOAD/UPLOAD-Rastouille-X-S7.5-PCB.zip": {
+  "production/boards/rastouille-x/bare/UPLOAD-Rastouille-X-S7.5-PCB.zip": {
     "source": "Rastouille-X/hardware/Rastouille-X/Rastouille-X.kicad_pcb",
     "board_sha256": "4aeaa2fdd5e880ec83a8c0c5df4b631e81276d0153e294309b3ac276830ca5cf",
     "layers": 4,
@@ -57,7 +57,7 @@
     "NPTH": 2,
     "zip_sha256": "2653e6015dcd5313927ba6e87f7a9bd29a6ddc883b342f1f1511f15069144036"
   },
-  "Rastouille-X/JLCPCB_UPLOAD/UPLOAD-Rastouille-X-S7.5-Face-FIT.zip": {
+  "production/faceplates/rastouille-x/UPLOAD-Rastouille-X-S7.5-Face-FIT.zip": {
     "source": "Rastouille-X/hardware/Rastouille-X-Face/Rastouille-X-Face.kicad_pcb",
     "board_sha256": "3a9061260ef9ffccecc6f959abe0025090ac2868670ab379cbba3585a7820642",
     "layers": 2,
@@ -70,7 +70,7 @@
     "NPTH": 8,
     "zip_sha256": "fc5debd32364425c41ab6b14251b436437da8ca2e16d4a043ddce64b6e3f4ae0"
   },
-  "Rastouille-J/JLCPCB_UPLOAD/UPLOAD-Rastouille-J1-PCB.zip": {
+  "production/boards/rastouille-j/bare/UPLOAD-Rastouille-J1-PCB.zip": {
     "source": "Rastouille-J/hardware/Rastouille-J/Rastouille-J.kicad_pcb",
     "board_sha256": "7a74a4f20ff2e69ad8350ba6c7d58adf6163d917bf0fe3de5ddc1815baaf238f",
     "layers": 2,
@@ -85,7 +85,7 @@
     "NPTH": 7,
     "zip_sha256": "6ff193af6ad4225adca608c9dd07dfa071d398111a0eaab39ba5c4df50472549"
   },
-  "Rastouille-J/JLCPCB_UPLOAD/UPLOAD-Rastouille-J1-Face.zip": {
+  "production/faceplates/rastouille-j/UPLOAD-Rastouille-J1-Face.zip": {
     "source": "Rastouille-J/hardware/Rastouille-J-Face/Rastouille-J-Face.kicad_pcb",
     "board_sha256": "7f61474c154d91c24172778a508a3ec63ac784f8e9fc229a9f183e869da26a5a",
     "layers": 2,
@@ -98,7 +98,7 @@
     "NPTH": 10,
     "zip_sha256": "be52bd09cba8c94d72e8b3abacc4f461257b0cbb61af7e442c9cb57696b68be5"
   },
-  "Mini-Rastouille/JLCPCB_UPLOAD/UPLOAD-Mini-Rastouille-D9X.1-Face-FIT.zip": {
+  "production/faceplates/mini-rastouille/UPLOAD-Mini-Rastouille-D9X.1-Face-FIT.zip": {
     "source": "Mini-Rastouille/hardware/CAD/Mini-D9X-Face/Mini-D9X-Face.kicad_pcb",
     "board_sha256": "eb5b233f3cdee3903c6c8dcd91ee99f37f6e1abc9d37885ac1dbfe3c163991d9",
     "layers": 2,
@@ -111,7 +111,7 @@
     "NPTH": 20,
     "zip_sha256": "a8172c0cb91729ac12e382ab28177ced967d9b5902a2e5e2703d9c28c43d249d"
   },
-  "Mini-Rastouille-X/JLCPCB_UPLOAD/UPLOAD-Mini-Rastouille-X-D9X.1-Face-FIT.zip": {
+  "production/faceplates/mini-rastouille-x/UPLOAD-Mini-Rastouille-X-D9X.1-Face-FIT.zip": {
     "source": "Mini-Rastouille-X/hardware/Mini-D9X-XFace/Mini-D9X-XFace.kicad_pcb",
     "board_sha256": "0e1594f725763a31d063cf1c8aff2dd3e0d7e48abbac9d1dbf7e165a15e7f2d5",
     "layers": 2,

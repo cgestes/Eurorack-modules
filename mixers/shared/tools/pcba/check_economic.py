@@ -10,7 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from projects import ARCHIVE as BOARDS
+from projects import ARCHIVE as BOARDS, historical_job, uploads
 
 
 def rows(path):
@@ -122,8 +122,8 @@ def check(folder):
             assert result["schematic_components"] == parent["footprints"] - 2
         assert report["via_check"]["vias_in_smd_pads"] == 0
         assert report["via_check"]["tightest_hole_to_smd_pad_mm"] >= 0.15
-        order = folder / "Orders" / name
-        archive = order / f"{name}-{revision}-Gerbers.zip"
+        order = historical_job(revision, name)
+        archive = uploads.build(order)
         bom, cpl = (order / "Economic" / f for f in ("BOM.csv", "CPL.csv"))
         for path in (archive, bom, cpl):
             digest = report["order_files_sha256"][str(path.relative_to(order))]

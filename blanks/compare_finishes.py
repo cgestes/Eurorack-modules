@@ -13,7 +13,7 @@ import cairocffi as cairo
 
 from artwork import ROOT
 from boards import JLCPCB, dimensions
-from build import digest
+from build import digest, released_zip
 from build_jlcpcb import BLANKS, VARIANTS
 from proofs import contours
 from series_proofs import CATALOG
@@ -64,7 +64,7 @@ def encode(name, face, *, back):
 
 def encode_pair(args):
     folder, name, variant, fab, cache = args
-    archive = folder / variant / "production" / f"{name}-rev{fab.revision_for(name)}.zip"
+    archive = released_zip(folder / variant, name)
     report = json.loads((folder / variant / name / "checks.json").read_text())
     key = digest(archive)
     require(report["zip_sha256"] == key, name + " ZIP changed")

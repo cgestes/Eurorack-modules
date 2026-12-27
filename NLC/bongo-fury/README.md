@@ -38,7 +38,7 @@ A hardware shopping list beyond the electronic BOM: six 6.35 mm shaft knobs (12.
 
 ## Prototype fabrication exports
 
-[JLCPCB order archive](../output/jlcpcb/bongo-fury-JLCPCB-A0.zip)
+[Electronics and PCBA](../production/boards/bongo-fury/) · [Faceplate](../production/faceplates/bongo-fury/)
 
 The archive holds the electronics and panel Gerber ZIPs, plus the BOM and CPL. Each Gerber ZIP is a **separate PCB order**, with front/back copper, masks, white legends, outline and separate plated/non-plated drill files. The panel's PTH file is empty by design. Excellon slots use G85. Drill-map PDFs are outside the ZIPs. These are reviewable prototype exports, not a released production design; no order has been placed.
 
