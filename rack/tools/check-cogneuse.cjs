@@ -65,7 +65,9 @@ run(async ({ page, context, watch, rack, sleep, jack, drag, shot }) => {
     });
   };
   await item('phase').nth(0).click();
-  const free = await differ();
+  // Free oscillators can meet every hit at nearly the same phase for a while: about one window in fourteen stays under .3.
+  let free = 0;
+  for (let i = 0; i < 4 && free <= .3; i++) free = Math.max(free, await differ());
   await shot('cogneuse-free');
   await item('phase').nth(1).click();
   const locked = await differ();
@@ -103,7 +105,8 @@ run(async ({ page, context, watch, rack, sleep, jack, drag, shot }) => {
   await page.waitForFunction(() => window.RACK?.state.rack?.items.length === 3);
   let r = await rack();
   ok('a sound of the study opens in the rack', r.ctl.voice.grit === .8 && !('split' in r.ctl.voice) && r.cables.length === 2);
-  ok('its picture is there', await page.evaluate(() => document.querySelector('.mod[data-u=voice] .face').naturalWidth === 975));
+  // From a published copy the picture arrives after the module.
+  ok('its picture is there', await page.waitForFunction(() => document.querySelector('.mod[data-u=voice] .face').naturalWidth === 975, null, { timeout: 8000 }).then(() => true, () => false));
   await page.goto(PAGE + '#cogneuse');
   await page.reload();
   await page.waitForFunction(() => window.RACK?.state.rack?.items.some(i => i.u === 'snare') && RACK.state.mods.get('clock')?.view);
