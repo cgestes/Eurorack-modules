@@ -70,6 +70,28 @@ run(async ({ context, page, watch, shot, sleep, jack, drag, centre }) => {
   const marked = await page.evaluate(() => [...document.querySelectorAll('#list .mc')].filter(c => [...c.querySelectorAll('.has i')].some(i => i.textContent === 'bench')).map(c => c.dataset.id));
   ok('the cards say which modules have a bench', marked.join() === cat.modules.filter(m => m.engine).map(m => m.id).join(), marked.join(' '));
   await shot('modules-list');
+  // The fronts are what the page is for: large, at one scale and close together.
+  const wall = await page.evaluate(() => {
+    const list = document.querySelector('#list'), all = [...document.querySelectorAll('#list .mc')].map(c => ({ id: c.dataset.id, r: c.getBoundingClientRect() }));
+    const gaps = all.slice(1).map((c, i) => [c.r, all[i].r]).filter(([b, a]) => b.top === a.top).map(([b, a]) => b.left - a.right);
+    return { tall: [Math.min(...all.map(c => c.r.height)), Math.max(...all.map(c => c.r.height))], gap: Math.max(...gaps), first: all[0].r.bottom, wide: list.scrollWidth - list.clientWidth,
+      off: all.filter(c => Math.abs(c.r.width / c.r.height - RACK.panelWidth(RACK_CATALOGUE.modules.find(m => m.id === c.id)) / 128.5) > .002).map(c => c.id) };
+  });
+  ok('the fronts stand at one height, a whole row of them in the window, and in their true proportions', near(wall.tall[0], wall.tall[1], .5) && wall.tall[0] > 700 && wall.first <= 940 && !wall.off.length, wall);
+  ok('and close together', wall.gap <= 5 && wall.wide <= 0, `${fixed(wall.gap)} px`);
+  // The overlay of every front, the narrow ones near the right edge too, stays on the page.
+  const lost = [];
+  for (const m of cat.modules) {
+    await page.hover(`#list .mc[data-id="${m.id}"]`);
+    const tip = await page.evaluate(id => {
+      const t = document.querySelector(`#list .mc[data-id="${id}"] .mt`), r = t.getBoundingClientRect(), l = document.querySelector('#list');
+      return { w: r.width, h: r.height, in: r.left >= 0 && r.right <= l.clientWidth && l.scrollWidth <= l.clientWidth, name: t.querySelector('b').textContent };
+    }, m.id);
+    if (!(tip.w >= 250 && tip.h < 160 && tip.in && tip.name === m.name)) lost.push(`${m.id} ${JSON.stringify(tip)}`);
+  }
+  ok('pointing at a front lays a small overlay with its name over it', lost.length === 0, lost.join(' '));
+  await page.mouse.move(700, 20);
+  ok('which goes with the pointer', await page.locator('#list .mt:visible').count() === 0);
 
   await page.fill('#list input[type=search]', 'clock');
   cards = await listed();

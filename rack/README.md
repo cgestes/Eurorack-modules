@@ -33,7 +33,7 @@ Blanks sit outside the ladder.
 
 ## The modules page
 
-[Modules](modules.html) lists the catalogue by collection. Open a card for its bench and reference material. The [prototype library](modules.html#prototypes) groups playable pages and interactive studies by subject, including experiments with no rack hardware. Search for a version, a module or a title. Each page opens in a new tab. From a module or the rack inspector, **Prototypes** shows its default first.
+[Modules](modules.html) shows the fronts themselves by collection, side by side and at one scale, with a row as tall as the window. Point at a front for its name, stage, width and tabs. A touch screen keeps a small label on each. Open a front for its bench and reference material. The [prototype library](modules.html#prototypes) groups playable pages and interactive studies by subject, including experiments with no rack hardware. Search for a version, a module or a title. Each page opens in a new tab. From a module or the rack inspector, **Prototypes** shows its default first.
 
 Each of the seven possible tabs has its own address, such as `modules.html#doseur/prototypes`, `#doseur/bench` or `#doseur/doc/doseur-circuit`.
 
