@@ -21,6 +21,8 @@ const ids = process.argv.slice(2);
       await load(href);
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(300);
+      // The sound picker and routing controls put the two plates below the fold.
+      if (id === 'bambam-fracas') await page.locator('#device').evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
       await page.screenshot({ path: png, animations: 'disabled' });
       execFileSync('cwebp', ['-quiet', '-q', '82', '-resize', '640', '400', png, '-o',
         path.join(root, 'previews', id + '.webp')]);

@@ -70,14 +70,18 @@ run(async ({ context, page, watch, shot, sleep, jack, drag, centre }) => {
   const marked = await page.evaluate(() => [...document.querySelectorAll('#list .mc')].filter(c => [...c.querySelectorAll('.has i')].some(i => i.textContent === 'bench')).map(c => c.dataset.id));
   ok('the cards say which modules have a bench', marked.join() === cat.modules.filter(m => m.engine).map(m => m.id).join(), marked.join(' '));
   await shot('modules-list');
-  // The fronts are what the page is for: large, at one scale and close together.
+  // Fronts share one scale unless a single plate is wider than the available row.
   const wall = await page.evaluate(() => {
     const list = document.querySelector('#list'), all = [...document.querySelectorAll('#list .mc')].map(c => ({ id: c.dataset.id, r: c.getBoundingClientRect() }));
     const gaps = all.slice(1).map((c, i) => [c.r, all[i].r]).filter(([b, a]) => b.top === a.top).map(([b, a]) => b.left - a.right);
-    return { tall: [Math.min(...all.map(c => c.r.height)), Math.max(...all.map(c => c.r.height))], gap: Math.max(...gaps), first: all[0].r.bottom, wide: list.scrollWidth - list.clientWidth,
-      off: all.filter(c => Math.abs(c.r.width / c.r.height - RACK.panelWidth(RACK_CATALOGUE.modules.find(m => m.id === c.id)) / 128.5) > .002).map(c => c.id) };
+    const tall = Math.max(...all.map(c => c.r.height)), row = list.querySelector('.cards').getBoundingClientRect().width;
+    const off = all.filter(({ id, r }) => {
+      const ratio = RACK.panelWidth(RACK_CATALOGUE.modules.find(m => m.id === id)) / 128.5;
+      return Math.abs(r.height - Math.min(tall, row / ratio)) > .5 || Math.abs(r.width / r.height - ratio) > .002;
+    }).map(c => c.id);
+    return { tall, gap: Math.max(...gaps), first: all[0].r.bottom, wide: list.scrollWidth - list.clientWidth, off };
   });
-  ok('the fronts stand at one height, a whole row of them in the window, and in their true proportions', near(wall.tall[0], wall.tall[1], .5) && wall.tall[0] > 700 && wall.first <= 940 && !wall.off.length, wall);
+  ok('fronts keep their proportions and full height up to the width of the row', wall.tall > 700 && wall.first <= 940 && !wall.off.length, wall);
   ok('and close together', wall.gap <= 5 && wall.wide <= 0, `${fixed(wall.gap)} px`);
   // The overlay of every front, the narrow ones near the right edge too, stays on the page.
   const lost = [];

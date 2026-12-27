@@ -1,0 +1,79 @@
+id = "bambam"
+name = "BAMBAM Core"
+family = "bambam"
+hp = 54
+collection = "own"
+stage = "panel"
+desc = "One trigger plays punch, bass and texture. Stack and widen the layers above a centered low end."
+rack = "The rack shows the 54 HP Scope front. Open Prototypes to play it with Fracas, switch to the 40 HP Compact front or edit the 80 patches."
+next = "Bench the analog resonators and check the screen and controls at full scale."
+hardware = "Core A0.1 bench schematics and a separate Teensy 4.1 test instrument."
+goesWith = "Fracas for parallel Fold and Grind returns"
+links = [["Play Core + Fracas", "prototypes/percussion/bambam-fracas.html"], ["Browse patches", "prototypes/percussion/bambam-plus.html#library"]]
+
+[[documents]]
+id = "bambam"
+title = "Core"
+path = "README.md"
+
+[[documents]]
+id = "bambam-panels"
+title = "Panels"
+path = "panels/README.md"
+
+[[documents]]
+id = "bambam-plus"
+title = "Editor"
+path = "PLUS.md"
+
+[[documents]]
+id = "bambam-patches"
+title = "Patches"
+path = "PATCHES.md"
+
+[[documents]]
+id = "bambam-voices"
+title = "Voice tools"
+path = "VOICE-TOOLS.md"
+
+[[documents]]
+id = "bambam-lab"
+title = "Lab"
+path = "lab/README.md"
+
+[[documents]]
+id = "bambam-unison"
+title = "Unison"
+path = "UNISON.md"
+
+[[documents]]
+id = "bambam-teensy"
+title = "Teensy"
+path = "teensy/README.md"
+
+[[documents]]
+id = "bambam-headroom"
+title = "CPU"
+path = "teensy/measurements/HEADROOM.md"
+
+[[documents]]
+id = "bambam-a0"
+title = "Hardware"
+path = "../../shared/bambam/A0/README.md"
+
+[[documents]]
+id = "bambam-bench"
+title = "Bench"
+path = "../../shared/bambam/A0/BENCH.md"
+
+[[pictures]]
+path = "panels/scope-views.png"
+caption = "Core · four scope views"
+
+[[pictures]]
+path = "panels/lineup.png"
+caption = "Scope and Compact with Fracas"
+
+[[pictures]]
+path = "signal-flow/BAMBAM-signal-flow.png"
+caption = "Teensy and hybrid A0 signal paths"

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAMBAM+ · Signal flow</title>
+<style>
+:root{--ink:#17262e;--muted:#52636a;--hair:#d1d9d9;--d:#086c70;--d-bg:#e1f4ef;--a:#a04414;--a-bg:#fff0df;--c:#6342a8;--c-bg:#f0ebff;--ui:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--mono:"SFMono-Regular",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f4f4ef;font:16px/1.45 var(--ui)}
+main{margin:auto;max-width:1512px;padding:27px clamp(16px,3vw,48px) 25px}
+header,.sectionhead,.legend,.choices,.identity,.tag,.insight,footer{display:flex;align-items:center}
+header,.sectionhead,footer{justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{margin-bottom:20px}
+.identity{gap:16px;flex-wrap:wrap}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,2.4vw,36px);letter-spacing:-.045em;line-height:1;font-weight:650}
+.brand{font-weight:900;letter-spacing:-.065em;font-size:clamp(26px,2.4vw,36px);line-height:1}
+.brand span{color:var(--d)}
+.divider{height:28px;border-right:1px solid #abb8b6}
+.legend{gap:19px;flex-wrap:wrap;font-size:15px;font-weight:600}
+.d{--tone:var(--d);--shade:var(--d-bg)}
+.a{--tone:var(--a);--shade:var(--a-bg)}
+.c{--tone:var(--c);--shade:var(--c-bg)}
+.legend span,.tag{color:var(--tone)}
+.legend span::before{display:inline-block;width:11px;height:11px;margin-right:8px;content:"";border-radius:3px;background:var(--tone)}
+section{background:#fff;border:1px solid #cdd6d4;border-radius:16px;padding:20px 24px 16px;margin-bottom:16px;box-shadow:0 2px 3px #16252505;break-inside:avoid}
+.sectionhead{border-bottom:1px solid #dfe5e3;padding-bottom:13px}
+h2{font-size:clamp(23px,2vw,29px);font-weight:680;letter-spacing:-.038em;line-height:1.13}
+.num{font:600 .64em var(--mono);letter-spacing:-.035em;color:var(--tone);vertical-align:.12em;margin-right:13px}
+.sub{margin-top:5px;color:var(--muted);font-size:15px}
+.choices{background:#eef1ef;border-radius:9px;padding:4px;gap:2px;flex-wrap:wrap}
+button{font:600 14px var(--ui);color:#445460;border:0;background:none;cursor:pointer;padding:9px 14px;border-radius:6px;min-height:36px}
+button[aria-pressed=true]{color:white;background:#193941}
+button:hover:not([aria-pressed=true]){background:white}
+button:focus-visible,summary:focus-visible{outline:3px solid #6875ec}
+.tag,.smallcaps{font:600 12px var(--mono);letter-spacing:.065em;text-transform:uppercase}
+.tag{background:var(--shade);padding:8px 11px;border-radius:6px;gap:8px}
+.tag:before{content:"";width:7px;height:7px;border-radius:100%;background:var(--tone)}
+svg{display:block;width:100%;font-family:var(--ui);overflow:visible}
+svg .cap{font:600 13px var(--mono);letter-spacing:1.4px;fill:#62747a}
+svg .label{font:650 21px var(--ui);fill:var(--ink);letter-spacing:-.45px}
+svg .copy{font:500 16px var(--ui);fill:#364951}
+svg .tiny{font:650 14px var(--mono);fill:var(--tone);letter-spacing:.3px}
+svg .symbol{font:650 20px var(--mono);fill:var(--tone)}
+svg .box{fill:var(--shade);stroke:var(--tone);stroke-opacity:.55;stroke-width:1.2}
+svg .route{fill:none;stroke:#596e77;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .junction{fill:#596e77}
+svg .node{cursor:pointer;outline:none}
+svg .node:is(:hover,:focus-visible,.selected) .box{stroke-width:2.8;stroke-opacity:1}
+svg .node:focus-visible .box{stroke:#5a52bb}
+svg .off .box{fill:#f4f5f4;stroke:#94a1a1;stroke-dasharray:6 4}
+svg .off text{fill:#687576}
+svg .off .icon{stroke:#7f8e90}
+svg .route.off{stroke:#b2bdbd;stroke-dasharray:5 5}
+.insight{border-top:1px solid #dfe5e3;padding-top:13px;gap:15px;font-size:15px;align-items:baseline;color:#354a52}
+.insight strong{color:var(--tone);white-space:nowrap;font-size:16px}
+.insight span{flex:1}
+footer{padding:1px 5px 5px;font-size:14px;color:#51616a}
+footer b{color:#273f46}
+details{margin-top:13px;border-top:1px solid var(--hair);padding:12px 4px 0}
+summary{cursor:pointer;font-size:15px;font-weight:600}
+.gloss{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;font-size:15px;color:#40535d;padding:15px 0}
+.gloss b{display:block;color:var(--ink);margin-bottom:4px}
+.narrow{display:none}
+@media screen and (max-width:1100px){
+ main{padding:18px 14px}section{padding:15px}.insight{gap:9px;flex-wrap:wrap} .sub{font-size:14px}
+ .legend{font-size:14px} .sectionhead{gap:12px} .choices{margin-left:0} .gloss{grid-template-columns:1fr 1fr}
+}
+@media screen and (max-width:850px){
+ main{padding:18px 10px}.identity{gap:10px}.legend{gap:10px;font-size:13px}header{margin:0 4px 16px}
+ section{padding:15px 12px} .insight{display:block} .insight strong{display:block;margin-bottom:5px;white-space:normal}
+ .choices{width:100%;justify-content:space-between;gap:0}button{padding:9px 5px;font-size:13px;flex:1}
+ .sectionhead{padding-bottom:10px}.narrow{display:block}.diagram{overflow:auto;padding:0 2px}
+ .diagram svg{width:1120px;max-width:none}.narrow{font-size:13px;color:var(--muted);margin:10px 0 0}
+ .gloss{grid-template-columns:1fr}.tag{font-size:11px}footer{gap:5px}
+}
+@page{size:A3 landscape;margin:9mm}
+@media print{
+ html,body,main{background:white;margin:0;padding:0;max-width:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header{margin-bottom:8px}section{margin-bottom:8px;padding:9px 18px}.sectionhead{padding-bottom:7px}
+ .diagram{overflow:visible}.diagram svg{width:100%;max-height:364px}
+ .insight{padding-top:8px;font-size:14px} h2{font-size:24px}.narrow,details,.interactive,button[aria-pressed=false]{display:none}
+ .choices{padding:0;width:auto}.tag{font-size:12px}footer{font-size:13px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="identity"><div class="brand">BAMBAM<span>+</span></div><i class="divider"></i><h1>Signal flow</h1></div>
+<div class="legend"><span class="d">Digital</span><span class="a">Analog</span><span class="c">Conversion</span></div>
+</header>
+<section class="d" aria-labelledby="liveTitle">
+<div class="sectionhead">
+<div><h2 id="liveTitle"><span class="num">01</span>Teensy 4.1 · All-digital audio</h2>
+<p class="sub">Test rig · 600 MHz · 4× oversampling · USB MIDI, touch, push encoder and two Trills</p></div>
+<div class="choices" role="group" aria-label="Show the routing for a saved example">
+<button data-patch="stress" aria-pressed="true">Stress 27</button>
+<button data-patch="iron" aria-pressed="false">Iron Shell</button>
+<button data-patch="slide" aria-pressed="false">Long Slide</button>
+</div>
+</div>
+<p class="narrow">Scroll the diagram sideways. Tap a block to read how it works below.</p>
+<div class="diagram" id="live"></div>
+<div class="insight" id="liveInfo" aria-live="polite"></div>
+</section>
+<section class="a" aria-labelledby="rackTitle">
+<div class="sectionhead">
+<div><h2 id="rackTitle"><span class="num">02</span>Core + Fracas · Hybrid Eurorack</h2>
+<p class="sub">A0.1 proposal · Digital voices and stereo processing · Analog dynamics, distortion, mixing and outputs</p></div>
+<span class="tag">Schematic study · Unbuilt</span>
+</div>
+<p class="narrow">Scroll sideways to follow the audio through the converters and analog stages.</p>
+<div class="diagram" id="rack"></div>
+<div class="insight" id="rackInfo" aria-live="polite"></div>
+</section>
+<footer><span class="interactive"><b>Select a block</b> to explore. Examples run offline.</span><span><b>DSP</b> digital signal processing &nbsp; · &nbsp; <b>DAC</b> digital to analog &nbsp; · &nbsp; <b>ADC</b> analog to digital &nbsp; · &nbsp; <b>VCA</b> voltage-controlled amplifier</span></footer>
+<details><summary>How to read the signal paths</summary>
+<div class="gloss">
+<p><b>One hit, three layers</b>One trigger schedules the punch, bass and texture. Gap sets the start of B as a percentage of one beat. C has its own delay. A voice stack adds detuned copies inside a layer.</p>
+<p><b>Dry, send and return</b>Dry goes straight to the mix. A send takes a separate copy to an effect. Each effect combines its selected layers before distorting them, then sends one return back. Fold and Grind run in parallel.</p>
+<p><b>Mid and Side</b>Mid carries the centered sound. Side adds a difference to the left channel and subtracts it from the right. Averaging the two channels cancels Side. The bass cut belongs on Side so the centered low end stays strong.</p>
+<p><b>Controls today</b>USB MIDI, touch, the encoder and the two Trills send instructions to the Teensy. The Ring sets Fold gain and the Bar sets B Gap. The display and LEDs report activity. Audio stays in the Teensy until USB playback at the computer.</p>
+<p><b>Controls in the proposal</b>Trigger and clock receivers feed a controller. Knobs and control voltages can be read by control ADCs. Separate control DACs would set analog gains, filter tuning and moving folding thresholds. The controller cards still need design work.</p>
+<p><b>What the examples show</b>Stress 27 and Iron Shell use firmware defaults. Long Slide uses the saved rig settings of 120 BPM, Gap 30, Width 97 and Fold 93. Matrix values are route settings in percent, before layer gains and output trims. These are stored examples, with no live USB connection.</p>
+</div>
+</details>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const tips={
+ hit:['Hit timing','Loop, MIDI or a panel hit starts one coordinated kick. Gap delays only the bass. The texture layer has a separate delay. The encoder, screen and two Trills edit settings, and the LEDs show progress.'],
+ punch:['A · Punch','A sharp pitch drop and a short initial snap give the kick its impact. Fall changes how quickly the pitch settles. Layer drive and its amplitude envelope shape the sound before it is sent anywhere.'],
+ bass:['B · Bass','The tuned body of the kick. Gap sets when it starts, Rise sets how quickly it swells, and Length sets how long it lasts. The optional clean sub corrects the low end on the dry route.'],
+ texture:['C · Texture','A blend of metallic ringing and filtered noise supplies the click, rattle or crash. Ring sets the pitch, Noise sets the balance, and Delay and Length place this layer around the hit.'],
+ matrix:['Send levels','Read each column down. A, B and C each have independent levels for Dry, Fold and Grind. A dash means no signal on that route. Muting a dry path alone can leave its effects audible.'],
+ dry:['Dry · direct sound','This path bypasses both shared effects. Layer envelopes, pre-fold and local drive have already shaped each voice. B Sub can restore a clean low fundamental here while its full waveform still excites the effects.'],
+ fold:['Fold · moving wavefolder','A shared sum bends back whenever it crosses a moving threshold. Motion moves the thresholds, Bias breaks symmetry, Focus emphasizes a band and Drive soft-clips it. The filtered return adds moving harmonics to the center.'],
+ grind:['Grind · parallel distortion','Blend the signal with a full-wave rectified copy, boost a resonant band and push it into a hard clipper. A tone filter and bass cut shape this second return. It can process a different set of layers from Fold.'],
+ mid:['Mid · mono center','The centered sound combines direct voices with the Fold and Grind returns. It carries the low end and remains when the stereo channels are averaged.'],
+ sideSrc:['Stereo copies','Panning the unison voices and phase-shifting each widened layer create local differences. A separate pair of delayed, detuned reads of the combined effects adds motion to the stereo field.'],
+ side:['Side · stereo difference','A high-pass filter suppresses bass in the difference signal, targeting the region through 240 Hz. Width scales the result. At zero width the two USB channels are identical.'],
+ usb:['Stereo over USB','The Teensy adds Side to Mid for left and subtracts it for right. It sends 16-bit stereo at 44.1 kHz to the computer. The computer or audio interface converts it to analog for listening.'],
+ voices:['Voice card · proposed','A Teensy would compute programmable A, B and C, including pitch sweeps, unison, wavetable motion, per-layer shaping and metallic noise. This needs new multichannel firmware. The current USB firmware produces the final stereo pair.'],
+ dac:['Audio DACs 1–3','The proposed PCM3168A codec would convert three separate digital streams into analog audio. Each needs its own reconstruction filter and level conversion. The A0.1 drawings start at the voice card connector.'],
+ rings:['Optional analog sources','A trigger can excite two naturally decaying resonators. The simulated pitches are about 159 Hz for A and 49 Hz for B. Each jumper selects a fixed resonator or its programmable DAC voice. C stays digital. The fixed pair alone cannot reproduce a stored patch.'],
+ vcas:['Core · layer levels','A separate analog gain cell for each layer follows the envelope and level commands. A, B and C each have a jack here. Dry muting happens later, leaving the layer tap and sends available.'],
+ dryRack:['Core · dry mix','Three analog level controls set how much of A, B and C reaches Mid directly. The optional B correction uses DAC 4 and its own gain cell, matched to B Dry. It requires phase alignment with the original B.'],
+ clean:['Clean sub · DAC 4','The voice card would calculate the difference between the desired anchored bass and the processed B already on the direct path. A fourth converter output adds that difference to the dry mix. Disable it for a fixed B resonator until alignment is verified.'],
+ external:['Fracas · external inputs','Inserting a cable into A, B or C on Fracas replaces the corresponding rear feed for both effect paths. The dry Core path keeps its original source. Both effects also have their own output jacks.'],
+ foldRack:['Fracas · analog Fold','Three independent sends feed a diode wavefolder with moving thresholds. Analog Focus, soft clipping, filtering and the F return level shape its output. Control voltages would move the thresholds while the audio stays analog.'],
+ grindRack:['Fracas · analog Grind','Another three sends feed a precision rectifier, blend, resonant peak and hard clipping stage. A tone filter and return level finish the path. Its G output returns to Core in parallel with F.'],
+ midRack:['Core · analog Mid','An op-amp summer combines the three dry paths, optional bass correction and both analog Fracas returns. It can feed the outputs without routing the whole mix back through a converter.'],
+ monitor:['Analog taps','Core provides taps for post-envelope A, B and C, Mid, the wet sum and Side. These can supply the scope and the signals needed for stereo processing. The main audio continues directly through the analog mix.'],
+ adc:['Audio ADC','The proposed codec would digitize the taps for the scope and the stereo branch. Input conditioning, clocking and converter delay still need validation. Mid and Side monitors are for observation.'],
+ dsp:['Digital Side','Use the layer signals and the effects return to build stereo width. Combine unison panning, per-layer widening and detuned effects, then remove low frequencies before sending the difference signal to DAC 5.'],
+ dac5:['Audio DAC 5','A dedicated converter returns one filtered stereo difference signal. This is separate from the dry audio and both distortion paths. The analog Width stage expects the bass cut to have happened in DSP.'],
+ width:['Width VCA','One analog gain cell sets the amount of Side. Both stereo channels use the same gain, with opposite polarity. At zero, the centered signal reaches both channels.'],
+ outs:['Analog outputs','A0.1 adds half the Width-scaled Side to Mid for L and subtracts it for R. With R unplugged, the normal contact feeds a passive average so L/Mono delivers Mid. This still needs a hardware null test.'],
+ controls:['Control path','A proposed Core controller would handle trigger, clock, display, knobs, CV and envelope timing. A separate Fracas controller could drive its gates, tuning, bias and thresholds. Control DACs create these voltages separately from the audio converters.']
+};
+// Snapshots of the firmware bank. Matrix rows are Dry, Fold, Grind. Each column is a layer.
+const examples={
+ stress:{title:'Stress 27',bpm:200,gap:0,delay:0,voices:[9,9,9],width:100,fold:54,level:[[85,100,45],[100,77,45],[55,100,73]],note:'All three layers start together. Nine voices per layer feed the dry mix and both effects. Each effect processes the sum of its sends, so adding texture can change how the bass distorts.'},
+ iron:{title:'Iron Shell',bpm:172,gap:5,delay:5,voices:[1,1,1],width:70,fold:56,level:[[100,100,100],[0,100,0],[100,0,0]],note:'Bass alone feeds Fold. Punch alone feeds Grind. Texture goes straight to the dry mix. You can change the bass growl with Fold without driving the initial punch through it.'},
+ slide:{title:'Long Slide · saved rig',bpm:120,gap:30,delay:0,voices:[3,7,0],width:97,fold:93,level:[[100,100,0],[0,0,0],[0,0,0]],note:'A 500 ms beat puts B at 150 ms with Gap 30%. C is silent. Both effect sends are closed, so Fold 93 has no audible effect. The wide sound comes from A and B, including B Widen.'}
+};
+const t=(x,y,s,cls='label',align='start')=>'<text class="'+cls+'" x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+s+'</text>';
+const cap=(x,s)=>t(x,26,s,'cap');
+function wire(path,off=false,arrow=true){
+ return '<path class="route'+(off?' off':'')+'" d="'+path+'" '+(arrow?'marker-end="url(#'+(off?'muted':mark)+')"':'')+'/>';
+}
+const h=(x,y,x2,off=false)=>wire('M'+x+' '+y+'H'+x2,off);
+const dot=(x,y)=>'<circle class="junction" cx="'+x+'" cy="'+y+'" r="3.7"/>';
+const node=(id,kind,content,off=false)=>'<g role="button" aria-label="'+tips[id][0]+'" tabindex="0" data-id="'+id+'" class="node '+kind+(off?' off':'')+'">'+content+'</g>';
+const rect=(x,y,w,ht)=>'<rect class="box" x="'+x+'" y="'+y+'" width="'+w+'" height="'+ht+'" rx="10"/>';
+function box(id,kind,x,y,w,ht,lines,off=false){
+ const center=y+ht/2;
+ const text=lines.map((l,i)=>t(x+w/2,center+6.5+(i-(lines.length-1)/2)*23,l,i?'copy':'label','middle')).join('');
+ return node(id,kind,rect(x,y,w,ht)+text,off);
+}
+function wave(which,x,y){
+ const points=[];
+ for(let i=0;i<60;i++){
+  const u=i/59;
+  let v=which===0?Math.sin(22*u+9*(1-Math.exp(-11*u)))*Math.exp(-2.2*u):
+    which===1?Math.sin(4*Math.PI*u)*.88:(Math.sin(i*1.6)+Math.sin(i*2.7)*.7+Math.sin(i*.68)*.8)*.49*(1-.45*u);
+  points.push((x+i)+','+(y-18*v).toFixed(1));
+ }
+ return '<polyline class="icon" fill="none" stroke="var(--tone)" stroke-linejoin="round" stroke-width="2.1" points="'+points.join(' ')+'"/>';
+}
+let mark='';
+function svgStart(id,height,label){
+ mark=id+'Arrow';
+ const defs=(id,color)=>'<marker id="'+id+'" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="5" markerHeight="5"><path d="M0 0L10 5L0 10Z" fill="'+color+'"/></marker>';
+ return '<svg viewBox="0 0 1360 '+height+'" role="group" aria-label="'+label+'"><defs>'+defs(mark,'#596e77')+(id==='live'?defs('muted','#b2bdbd'):'')+'</defs>';
+}
+function showInfo(id,content,kind){
+ const info=$('#'+id+'Info');
+ info.className='insight '+kind;
+ info.innerHTML='<strong>'+content[0]+'</strong><span>'+content[1]+'</span>';
+}
+function live(key){
+ const e=examples[key],gap=Math.round(600*e.gap/e.bpm*10)/10;
+ let s=svgStart('live',365,'Teensy digital audio diagram for '+e.title);
+ s+=cap(2,'LAYERS AFTER ONE HIT')+cap(274,'SEND LEVELS  /  %')+cap(582,'THREE PARALLEL PATHS')+cap(955,'MIX')+cap(1169,'OUTPUT');
+ const lines=['Pitch drop','Tuned body','Metal + noise'];
+ const names=['A  Punch','B  Bass','C  Texture'];
+ const ys=[80,164,248];
+ ys.forEach((y,i)=>{
+  const v=e.voices[i],extra=v?(v===1?'1 voice':v+' voices'):'muted';
+  s+=node(['punch','bass','texture'][i],'d',rect(2,y-35,232,70)+t(17,y-5,names[i])+t(17,y+19,lines[i]+' · '+extra,'copy')+wave(i,157,y-12),!v);
+  s+=h(235,y,271,!v);
+ });
+ let matrix=rect(274,45,264,238);
+ for(let i=0;i<3;i++){
+  const x=383+i*57;
+  matrix+=t(x,75,'ABC'[i],'tiny','middle');
+ }
+ const labels=['Dry','Fold','Grind'];
+ e.level.forEach((r,i)=>{
+  const y=110+i*65;
+  matrix+='<path stroke="#b8d8d2" d="M286 '+(y-26)+'h240"/>'+t(289,y+7,labels[i],'copy');
+  r.forEach((value,k)=>{
+   const x=383+k*57;
+   matrix+='<rect x="'+(x-25)+'" y="'+(y-17)+'" width="50" height="38" rx="6" fill="'+(value?'#086c70':'#f7faf9')+'"/><text text-anchor="middle" x="'+x+'" y="'+(y+8)+'" font-size="17" font-weight="650" font-family="var(--mono)" fill="'+(value?'white':'#63747a')+'">'+(value||'–')+'</text>';
+  });
+ });
+ s+=node('matrix','d',matrix);
+ const wet=e.level.slice(1).some(r=>r.some(Boolean));
+ const routes=[['dry','Dry','Direct mix + optional clean B sub'],['fold','Fold · gain '+e.fold,'Moving folds → focus → soft clip'],['grind','Grind','Rectify → resonant peak → hard clip']];
+ routes.forEach(([id,title,copy],i)=>{
+  const y=ys[i],exit=110+i*65,off=!e.level[i].some(Boolean);
+  s+=wire('M539 '+exit+' C560 '+exit+' 555 '+y+' 575 '+y+' H579',off);
+  s+=box(id,'d',582,y-35,315,70,[title+(off?' · off':''),copy],off);
+ });
+ s+=wire('M898 80H925V164',false,false)+wire('M898 248H925V164',!wet,false)+wire('M898 164H925',!wet,false)+h(925,164,953)+dot(925,164);
+ s+=box('mid','d',956,115,148,98,['Mid','Dry + returns','Mono center']);
+ s+=box('hit','d',2,298,232,54,[e.bpm+' BPM · Gap '+e.gap+'%','B +'+gap+' ms  /  C '+(e.voices[2]?'+'+e.delay+' ms':'off')]);
+ s+=box('sideSrc','d',274,298,623,54,['Stereo copies',wet?'Dry pan and widening  +  detuned Fold and Grind returns':'Dry pan and widening only']);
+ s+=h(898,325,953)+box('side','d',956,280,148,76,['Side','Bass cut','Width '+e.width+'%']);
+ s+=wire('M1105 164H1165')+wire('M1105 325H1128Q1139 325 1139 314V253Q1139 242 1150 242H1165');
+ s+=node('usb','d',rect(1168,108,190,192)+t(1263,142,'USB stereo','label','middle')+t(1263,166,'44.1 kHz · 16-bit','copy','middle')+t(1263,203,'L = M + S','symbol','middle')+t(1263,229,'R = M − S','symbol','middle')+t(1263,274,'To computer','copy','middle'));
+ $('#live').innerHTML=s+'</svg>';
+ showInfo('live',[e.title,e.note],'d');
+ document.querySelectorAll('[data-patch]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.patch===key)));
+}
+function rack(){
+ let s=svgStart('rack',397,'Proposed Core and Fracas hybrid audio diagram');
+ s+=cap(2,'CORE / SOUND SOURCES')+cap(420,'LEVELS + ROUTING')+cap(726,'ANALOG PROCESSING')+cap(1026,'MIX')+cap(1180,'OUTPUT');
+ s+=box('voices','d',2,45,190,70,['Voice DSP','A, B and C'])+h(193,80,224);
+ s+=box('dac','c',227,45,156,70,['DAC 1–3','3 audio feeds'])+h(384,80,417);
+ s+=box('rings','a',2,129,381,74,['Optional A / B resonators','A 159 Hz  ·  B 49 Hz  ·  select per layer']);
+ s+=wire('M384 166H390Q403 166 403 153V119Q403 106 415 106H417');
+ s+=box('vcas','a',420,45,244,99,['Core · 3 VCAs','Envelope × level','A / B / C outputs']);
+ s+=wire('M665 80H723')+dot(694,80)+wire('M694 80V188Q694 200 682 200H667');
+ s+=box('external','a',420,163,244,109,['Fracas inputs','A / B / C from Core','Each jack can replace','one feed to both FX']);
+ s+=wire('M665 225H704V169H723')+wire('M704 225V253H723')+dot(704,225);
+ s+=box('dryRack','a',726,39,259,59,['Dry · Core','Direct A + B + C']);
+ s+=node('clean','c',rect(742,97,227,29)+t(855,117,'+ DAC 4 · clean B sub','tiny','middle'));
+ s+=box('foldRack','a',726,136,259,66,['Fold · Fracas','3 sends → fold → F return']);
+ s+=box('grindRack','a',726,220,259,66,['Grind · Fracas','3 sends → clip → G return']);
+ s+=wire('M986 68H1004V253H986',false,false)+h(986,169,1023)+dot(1004,169);
+ s+=box('midRack','a',1026,120,128,98,['Mid','Dry + F + G','+ correction']);
+ s+=h(1155,169,1177);
+ s+=box('controls','d',2,219,381,67,['Control path · separate from audio','Timing, CV and knobs → control DACs']);
+ s+=t(2,311,'STEREO BRANCH  /  COPIES OF THE ANALOG SIGNALS','cap');
+ s+=box('monitor','a',2,324,253,60,['Layer + wet taps','A / B / C and F + G'])+h(256,354,285);
+ s+=box('adc','c',288,324,115,60,['ADC','Audio in'])+h(404,354,436);
+ s+=box('dsp','d',439,324,276,60,['Side DSP','Widen, detune and cut bass'])+h(716,354,751);
+ s+=box('dac5','c',754,324,141,60,['DAC 5','Side out'])+h(896,354,929);
+ s+=box('width','a',932,324,222,60,['Width VCA','Scale Side once']);
+ s+=wire('M1155 354H1159Q1167 354 1167 345V253Q1167 245 1175 245H1177');
+ s+=node('outs','a',rect(1180,106,178,197)+t(1269,140,'L / Mono · R','label','middle')+t(1269,164,'Analog jacks','copy','middle')+t(1269,201,'L = M + S/2','symbol','middle')+t(1269,228,'R = M − S/2','symbol','middle')+t(1269,264,'R unplugged','copy','middle')+t(1269,285,'L / Mono = Mid','copy','middle'));
+ $('#rack').innerHTML=s+'</svg>';
+ showInfo('rack',['Where it changes','The proposed audio DACs turn each programmable layer into a voltage before the level controls. Fold, Grind and the center mix then stay analog. Only copies go back to DSP for stereo width and monitoring.'],'a');
+}
+function explain(el){
+ const section=el.closest('.diagram');
+ section.querySelectorAll('.selected').forEach(n=>n.classList.remove('selected'));
+ el.classList.add('selected');
+ showInfo(section.id,tips[el.dataset.id],el.classList.contains('c')?'c':el.classList.contains('d')?'d':'a');
+}
+document.addEventListener('click',ev=>{
+ const el=ev.target.closest('[data-id]'),button=ev.target.closest('button[data-patch]');
+ if(el)explain(el);
+ if(button)live(button.dataset.patch);
+});
+document.addEventListener('keydown',ev=>{
+ if(ev.target.matches('[data-id]') && ['Enter',' '].includes(ev.key)){ev.preventDefault();explain(ev.target);}
+});
+live('stress');rack();
+</script>
+</body>
+</html>

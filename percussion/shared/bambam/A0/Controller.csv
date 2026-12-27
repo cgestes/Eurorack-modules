@@ -1,0 +1,142 @@
+Module,Header,Pin,Net,Candidate,Channel,Interface at header
+Core,J102,1,P_A_FALL,MCP3208 bank,0,Wiper 0..3.3 V. Bank index = channel // 8
+Core,J102,3,P_A_LENGTH,MCP3208 bank,1,Wiper 0..3.3 V. Bank index = channel // 8
+Core,J102,5,P_A_POS,MCP3208 bank,2,Wiper 0..3.3 V. Bank index = channel // 8
+Core,J102,7,P_A_DRIVE,MCP3208 bank,3,Wiper 0..3.3 V. Bank index = channel // 8
+Core,J102,9,P_A_LEVEL,MCP3208 bank,4,Wiper 0..3.3 V. Bank index = channel // 8
+Core,J102,11,P_B_RISE,MCP3208 bank,5,Wiper 0..3.3 V. Bank index = channel // 8
+Core,J102,13,P_B_LENGTH,MCP3208 bank,6,Wiper 0..3.3 V. Bank index = channel // 8
+Core,J102,15,P_B_POS,MCP3208 bank,7,Wiper 0..3.3 V. Bank index = channel // 8
+Core,J102,17,P_B_DRIVE,MCP3208 bank,8,Wiper 0..3.3 V. Bank index = channel // 8
+Core,J102,19,P_B_LEVEL,MCP3208 bank,9,Wiper 0..3.3 V. Bank index = channel // 8
+Core,J102,21,P_C_RING,MCP3208 bank,10,Wiper 0..3.3 V. Bank index = channel // 8
+Core,J102,23,P_C_NOISE,MCP3208 bank,11,Wiper 0..3.3 V. Bank index = channel // 8
+Core,J103,1,P_C_LENGTH,MCP3208 bank,12,Wiper 0..3.3 V. Bank index = channel // 8
+Core,J103,3,P_C_PREFOLD,MCP3208 bank,13,Wiper 0..3.3 V. Bank index = channel // 8
+Core,J103,5,P_C_DRIVE,MCP3208 bank,14,Wiper 0..3.3 V. Bank index = channel // 8
+Core,J103,7,P_C_LEVEL,MCP3208 bank,15,Wiper 0..3.3 V. Bank index = channel // 8
+Core,J103,9,P_WIDTH,MCP3208 bank,16,Wiper 0..3.3 V. Bank index = channel // 8
+Core,J103,11,P_FX_DET,MCP3208 bank,17,Wiper 0..3.3 V. Bank index = channel // 8
+Core,J103,13,P_M1,MCP3208 bank,18,Wiper 0..3.3 V. Bank index = channel // 8
+Core,J103,15,P_M2,MCP3208 bank,19,Wiper 0..3.3 V. Bank index = channel // 8
+Core,J103,17,P_M3,MCP3208 bank,20,Wiper 0..3.3 V. Bank index = channel // 8
+Core,J103,19,P_M4,MCP3208 bank,21,Wiper 0..3.3 V. Bank index = channel // 8
+Core,J105,1,K_DRY_A,MCP23017 #1,0,Input pull-up. Active low
+Core,J105,3,K_EDIT_A,MCP23017 #1,1,Input pull-up. Active low
+Core,J105,5,K_DRY_B,MCP23017 #1,2,Input pull-up. Active low
+Core,J105,7,K_EDIT_B,MCP23017 #1,3,Input pull-up. Active low
+Core,J105,9,K_DRY_C,MCP23017 #1,4,Input pull-up. Active low
+Core,J105,11,K_EDIT_C,MCP23017 #1,5,Input pull-up. Active low
+Core,J105,13,K_SUB,MCP23017 #1,6,Input pull-up. Active low
+Core,J105,15,K_HIT,Teensy 4.1 direct Hit,0,Input pull-up. Active low
+Core,J105,17,K_VIEW,MCP23017 #1,8,Input pull-up. Active low
+Core,J105,19,K_PLAY,MCP23017 #1,9,Input pull-up. Active low
+Core,J105,21,K_TUNE,MCP23017 #1,10,Input pull-up. Active low
+Core,J105,23,K_VOICE,MCP23017 #1,11,Input pull-up. Active low
+Core,J105,25,K_SHAPE,MCP23017 #1,12,Input pull-up. Active low
+Core,J105,27,K_SCAN,MCP23017 #1,13,Input pull-up. Active low
+Core,J105,29,K_SIDE,MCP23017 #1,14,Input pull-up. Active low
+Core,J106,1,L_DRY_A,MCP23017 #2,0,Output active high
+Core,J106,3,L_EDIT_A,MCP23017 #2,1,Output active high
+Core,J106,5,L_DRY_B,MCP23017 #2,2,Output active high
+Core,J106,7,L_EDIT_B,MCP23017 #2,3,Output active high
+Core,J106,9,L_DRY_C,MCP23017 #2,4,Output active high
+Core,J106,11,L_EDIT_C,MCP23017 #2,5,Output active high
+Core,J106,13,L_SUB,MCP23017 #2,6,Output active high
+Core,J106,15,L_HIT,MCP23017 #2,7,Output active high
+Core,J106,17,L_VIEW,MCP23017 #2,8,Output active high
+Core,J106,19,L_PLAY,MCP23017 #2,9,Output active high
+Core,J106,21,L_TUNE,MCP23017 #2,10,Output active high
+Core,J106,23,L_VOICE,MCP23017 #2,11,Output active high
+Core,J106,25,L_SHAPE,MCP23017 #2,12,Output active high
+Core,J106,27,L_SCAN,MCP23017 #2,13,Output active high
+Core,J106,29,L_SIDE,MCP23017 #2,14,Output active high
+Fracas,J502,1,P_F_FOLD,MCP3208 bank,0,Wiper 0..3.3 V. Bank index = channel // 8
+Fracas,J502,3,P_F_MOTION,MCP3208 bank,1,Wiper 0..3.3 V. Bank index = channel // 8
+Fracas,J502,5,P_F_BIAS,MCP3208 bank,2,Wiper 0..3.3 V. Bank index = channel // 8
+Fracas,J502,7,P_F_FOCUS,MCP3208 bank,3,Wiper 0..3.3 V. Bank index = channel // 8
+Fracas,J502,9,P_F_DRIVE,MCP3208 bank,4,Wiper 0..3.3 V. Bank index = channel // 8
+Fracas,J502,11,P_G_PUSH,MCP3208 bank,5,Wiper 0..3.3 V. Bank index = channel // 8
+Fracas,J502,13,P_G_PEAK,MCP3208 bank,6,Wiper 0..3.3 V. Bank index = channel // 8
+Fracas,J504,1,K_F_A,MCP23017 #1,0,Input pull-up. Active low
+Fracas,J504,3,K_F_B,MCP23017 #1,1,Input pull-up. Active low
+Fracas,J504,5,K_F_C,MCP23017 #1,2,Input pull-up. Active low
+Fracas,J504,7,K_G_A,MCP23017 #1,3,Input pull-up. Active low
+Fracas,J504,9,K_G_B,MCP23017 #1,4,Input pull-up. Active low
+Fracas,J504,11,K_G_C,MCP23017 #1,5,Input pull-up. Active low
+Fracas,J505,1,L_F_A,MCP23017 #1,8,Output active high
+Fracas,J505,3,L_F_B,MCP23017 #1,9,Output active high
+Fracas,J505,5,L_F_C,MCP23017 #1,10,Output active high
+Fracas,J505,7,L_G_A,MCP23017 #1,11,Output active high
+Fracas,J505,9,L_G_B,MCP23017 #1,12,Output active high
+Fracas,J505,11,L_G_C,MCP23017 #1,13,Output active high
+Core,J133,1,TIMER_A,Teensy 4.1 output timer,0,3.3 V positive pulse 2 ms. Logical index only
+Core,J133,3,TIMER_B,Teensy 4.1 output timer,1,3.3 V positive pulse 2 ms. Logical index only
+Core,J107,1,E1_A,Teensy 4.1 GPIO group,0,Input pull-up. Logical index only
+Core,J107,3,E1_B,Teensy 4.1 GPIO group,1,Input pull-up. Logical index only
+Core,J107,5,E1_PUSH,Teensy 4.1 GPIO group,2,Input pull-up. Logical index only
+Core,J107,7,E2_A,Teensy 4.1 GPIO group,3,Input pull-up. Logical index only
+Core,J107,9,E2_B,Teensy 4.1 GPIO group,4,Input pull-up. Logical index only
+Core,J107,11,E2_PUSH,Teensy 4.1 GPIO group,5,Input pull-up. Logical index only
+Core,J107,13,E3_A,Teensy 4.1 GPIO group,6,Input pull-up. Logical index only
+Core,J107,15,E3_B,Teensy 4.1 GPIO group,7,Input pull-up. Logical index only
+Core,J107,17,E3_PUSH,Teensy 4.1 GPIO group,8,Input pull-up. Logical index only
+Core,J107,19,E4_A,Teensy 4.1 GPIO group,9,Input pull-up. Logical index only
+Core,J107,21,E4_B,Teensy 4.1 GPIO group,10,Input pull-up. Logical index only
+Core,J107,23,E4_PUSH,Teensy 4.1 GPIO group,11,Input pull-up. Logical index only
+Core,J107,25,E5_A,Teensy 4.1 GPIO group,12,Input pull-up. Logical index only
+Core,J107,27,E5_B,Teensy 4.1 GPIO group,13,Input pull-up. Logical index only
+Core,J107,29,E5_PUSH,Teensy 4.1 GPIO group,14,Input pull-up. Logical index only
+Core,J120,1,D_TRIG,Teensy 4.1 timer group,0,3.3 V rising edge. Logical index only
+Core,J120,3,D_CLOCK,Teensy 4.1 timer group,1,3.3 V rising edge. Logical index only
+Core,J117,1,CV_VOCT,ADS8688A bank,0,Bipolar +/-10 V. Bank index = channel // 8
+Core,J117,3,CV_GAP,ADS8688A bank,1,Bipolar +/-10 V. Bank index = channel // 8
+Core,J117,5,CV_A_SWP,ADS8688A bank,2,Bipolar +/-10 V. Bank index = channel // 8
+Core,J117,7,CV_B_RISE,ADS8688A bank,3,Bipolar +/-10 V. Bank index = channel // 8
+Core,J117,9,CV_A_POS,ADS8688A bank,4,Bipolar +/-10 V. Bank index = channel // 8
+Core,J117,11,CV_B_POS,ADS8688A bank,5,Bipolar +/-10 V. Bank index = channel // 8
+Core,J117,13,CV_B_DET,ADS8688A bank,6,Bipolar +/-10 V. Bank index = channel // 8
+Core,J117,15,CV_C_RING,ADS8688A bank,7,Bipolar +/-10 V. Bank index = channel // 8
+Core,J117,17,CV_WIDTH,ADS8688A bank,8,Bipolar +/-10 V. Bank index = channel // 8
+Fracas,J511,1,CV_FOLD,ADS8688A,0,Bipolar +/-10 V
+Fracas,J511,3,CV_MOTION,ADS8688A,1,Bipolar +/-10 V
+Fracas,J511,5,CV_FOCUS,ADS8688A,2,Bipolar +/-10 V
+Fracas,J511,7,CV_PUSH,ADS8688A,3,Bipolar +/-10 V
+Fracas,J511,9,CV_PEAK,ADS8688A,4,Bipolar +/-10 V
+Fracas,J513,1,LINK_EA,ADS8688A,5,0..3.3 V timing reference
+Fracas,J513,3,LINK_EB,ADS8688A,6,0..3.3 V timing reference
+Core,J123,1,DAC_A,PCM3168A DAC,1,Via differential receiver and reconstruction filter. +/-4 V peak
+Core,J123,3,DAC_B,PCM3168A DAC,2,Via differential receiver and reconstruction filter. +/-4 V peak
+Core,J123,5,SRC_C,PCM3168A DAC,3,Via differential receiver and reconstruction filter. +/-4 V peak
+Core,J123,7,SRC_CLEAN,PCM3168A DAC,4,Via differential receiver and reconstruction filter. +/-4 V peak
+Core,J123,9,SRC_SIDE,PCM3168A DAC,5,Via differential receiver and reconstruction filter. +/-4 V peak
+Core,J124,1,ADC_A,PCM3168A ADC,1,"Bipolar monitor via attenuator, bias and ADC filter"
+Core,J124,3,ADC_B,PCM3168A ADC,2,"Bipolar monitor via attenuator, bias and ADC filter"
+Core,J124,5,ADC_C,PCM3168A ADC,3,"Bipolar monitor via attenuator, bias and ADC filter"
+Core,J124,7,ADC_M,PCM3168A ADC,4,"Bipolar monitor via attenuator, bias and ADC filter"
+Core,J124,9,ADC_WET,PCM3168A ADC,5,"Bipolar monitor via attenuator, bias and ADC filter"
+Core,J124,11,ADC_SIDE,PCM3168A ADC,6,"Bipolar monitor via attenuator, bias and ADC filter"
+Core,J125,1,D_ENVA,DAC81416,0,0..3.3 V increasing attenuation
+Core,J125,3,D_ENVB,DAC81416,1,0..3.3 V increasing attenuation
+Core,J125,5,D_ENVC,DAC81416,2,0..3.3 V increasing attenuation
+Core,J125,7,D_DRYA,DAC81416,3,0..3.3 V increasing attenuation
+Core,J125,9,D_DRYB,DAC81416,4,0..3.3 V increasing attenuation
+Core,J125,11,D_DRYC,DAC81416,5,0..3.3 V increasing attenuation
+Core,J125,13,D_CLEAN,DAC81416,6,0..3.3 V increasing attenuation
+Core,J125,15,D_WIDTH,DAC81416,7,0..3.3 V increasing attenuation
+Core,J122,1,ENV_A,DAC81416,8,0..3.3 V timing reference
+Core,J122,3,ENV_B,DAC81416,9,0..3.3 V timing reference
+Fracas,J514,1,D_FA,DAC81416,0,0..3.3 V gain or tuning
+Fracas,J514,3,D_FB,DAC81416,1,0..3.3 V gain or tuning
+Fracas,J514,5,D_FC,DAC81416,2,0..3.3 V gain or tuning
+Fracas,J514,7,D_GA,DAC81416,3,0..3.3 V gain or tuning
+Fracas,J514,9,D_GB,DAC81416,4,0..3.3 V gain or tuning
+Fracas,J514,11,D_GC,DAC81416,5,0..3.3 V gain or tuning
+Fracas,J514,13,D_F_DR,DAC81416,6,0..3.3 V gain or tuning
+Fracas,J514,15,D_G_DR,DAC81416,7,0..3.3 V gain or tuning
+Fracas,J515,1,D_F_HZ,DAC81416,8,0..3.3 V gain or tuning
+Fracas,J515,3,D_G_HZ,DAC81416,9,0..3.3 V gain or tuning
+Fracas,J515,5,D_NT1,DAC81416,10,Bipolar command. Use +/-2.5 V range
+Fracas,J515,7,D_NT2,DAC81416,11,Bipolar command. Use +/-2.5 V range
+Fracas,J515,9,D_NT3,DAC81416,12,Bipolar command. Use +/-2.5 V range
+Fracas,J515,11,D_BIAS,DAC81416,13,Bipolar command. Use +/-2.5 V range

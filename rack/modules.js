@@ -718,6 +718,82 @@ window.RACK_CATALOGUE = {
       ]
     },
     {
+      "id": "bambam",
+      "name": "BAMBAM Core",
+      "family": "bambam",
+      "hp": 54,
+      "collection": "own",
+      "stage": "panel",
+      "desc": "One trigger plays punch, bass and texture. Stack and widen the layers above a centered low end.",
+      "rack": "The rack shows the 54 HP Scope front. Open Prototypes to play it with Fracas, switch to the 40 HP Compact front or edit the 80 patches.",
+      "next": "Bench the analog resonators and check the screen and controls at full scale.",
+      "hardware": "Core A0.1 bench schematics and a separate Teensy 4.1 test instrument.",
+      "goesWith": "Fracas for parallel Fold and Grind returns",
+      "links": [
+        [
+          "Play Core + Fracas",
+          "prototypes/percussion/bambam-fracas.html"
+        ],
+        [
+          "Browse patches",
+          "prototypes/percussion/bambam-plus.html#library"
+        ],
+        [
+          "Folder",
+          "https://github.com/cgestes/Eurorack-modules/tree/main/percussion/modules/bambam"
+        ]
+      ],
+      "source": "percussion/modules/bambam",
+      "subject": "percussion",
+      "prototypes": [
+        "bambam-fracas",
+        "bambam-plus",
+        "bambam-lab",
+        "bambam-classic",
+        "bambam-unison",
+        "bambam-signal-flow"
+      ]
+    },
+    {
+      "id": "fracas",
+      "name": "Fracas",
+      "family": "bambam",
+      "hp": 28,
+      "collection": "own",
+      "stage": "panel",
+      "expands": {
+        "of": "bambam",
+        "side": "right",
+        "touching": false
+      },
+      "desc": "Three inputs feed parallel Fold and Grind paths. Choose the circuits and move SAG before Fold, after Fold or onto the Bite boost.",
+      "rack": "The rack shows the 28 HP front. Open Prototypes for the playable pair, the two SAG knobs and the 24 HP alternative.",
+      "next": "Compare the three SAG positions and validate the moving thresholds on the bench.",
+      "hardware": "Fracas A0.1 analog bench schematics. The 28 HP controls and selectable processors are prototype features.",
+      "goesWith": "BAMBAM Core over a rear ribbon, or external signals at the three inputs",
+      "links": [
+        [
+          "Try three-way SAG",
+          "prototypes/percussion/bambam-fracas.html#sag-bite"
+        ],
+        [
+          "Compare circuits",
+          "prototypes/percussion/bambam-plus.html#twin-bus"
+        ],
+        [
+          "Folder",
+          "https://github.com/cgestes/Eurorack-modules/tree/main/percussion/modules/fracas"
+        ]
+      ],
+      "source": "percussion/modules/fracas",
+      "subject": "percussion",
+      "prototypes": [
+        "bambam-fracas",
+        "bambam-plus",
+        "bambam-signal-flow"
+      ]
+    },
+    {
       "id": "gargler",
       "name": "Gargler",
       "hp": 16,
@@ -1855,6 +1931,69 @@ window.RACK_CATALOGUE = {
         "cogneuse"
       ],
       "preview": "previews/cogneuse.webp"
+    },
+    {
+      "id": "bambam-fracas",
+      "title": "BAMBAM Core + Fracas · Performance panels",
+      "subject": "percussion",
+      "href": "prototypes/percussion/bambam-fracas.html",
+      "modules": [
+        "bambam",
+        "fracas"
+      ],
+      "preview": "previews/bambam-fracas.webp"
+    },
+    {
+      "id": "bambam-plus",
+      "title": "BAMBAM+ · Sound editor and 80 patches",
+      "subject": "percussion",
+      "href": "prototypes/percussion/bambam-plus.html",
+      "modules": [
+        "bambam",
+        "fracas"
+      ],
+      "preview": "previews/bambam-plus.webp"
+    },
+    {
+      "id": "bambam-lab",
+      "title": "BAMBAM Lab · 14 sound design experiments",
+      "subject": "percussion",
+      "href": "prototypes/percussion/bambam-lab.html",
+      "modules": [
+        "bambam"
+      ],
+      "preview": "previews/bambam-lab.webp"
+    },
+    {
+      "id": "bambam-classic",
+      "title": "BAMBAM Classic · Stereo kick and moving wavefolder",
+      "subject": "percussion",
+      "href": "prototypes/percussion/bambam-classic.html",
+      "modules": [
+        "bambam"
+      ],
+      "preview": "previews/bambam-classic.webp"
+    },
+    {
+      "id": "bambam-unison",
+      "title": "BAMBAM Unison · One waveform to nine voices",
+      "subject": "percussion",
+      "href": "prototypes/percussion/bambam-unison.html",
+      "modules": [
+        "bambam"
+      ],
+      "preview": "previews/bambam-unison.webp"
+    },
+    {
+      "id": "bambam-signal-flow",
+      "title": "BAMBAM signal flow · Teensy and hybrid A0",
+      "subject": "percussion",
+      "href": "prototypes/percussion/bambam-signal-flow.html",
+      "modules": [
+        "bambam",
+        "fracas"
+      ],
+      "preview": "previews/bambam-signal-flow.webp"
     },
     {
       "id": "forge",

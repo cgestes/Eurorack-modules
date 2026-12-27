@@ -43,6 +43,20 @@ const disk = file => pathToFileURL(path.join(root, file)).href;
       assert.deepEqual(list, m.prototypes);
       assert.equal(await main.locator('.t-prototypes .featured').count(), 1);
     }
+    // Both modules share one player. The panel guide also opens the older front at a specific demo.
+    for (const id of ['bambam', 'fracas']) {
+      await main.goto(disk('modules.html') + '#' + id + '/prototypes');
+      const launch = main.locator(`#side[data-at="${id}/prototypes/"] .featured .launch`);
+      assert.equal(await launch.getAttribute('href'), 'prototypes/percussion/bambam-fracas.html');
+    }
+    await main.goto(disk('modules.html') + '#fracas/doc/bambam-panels');
+    const oldFront = main.locator('a[href="prototypes/percussion/bambam-fracas.html?fracas=24#sag"]');
+    const opened = main.waitForEvent('popup');
+    await oldFront.click();
+    const pair = await opened;
+    await pair.waitForSelector('#device svg.face');
+    assert.match(await pair.locator('#sagPots').innerText(), /24 HP/);
+    await pair.close();
     await main.goto(disk('modules.html') + '#grinder-4hp/prototypes');
     const chosen = main.locator('#side[data-at="grinder-4hp/prototypes/"] .featured .launch');
     assert.equal(await chosen.getAttribute('href'), 'prototypes/blanks/finishes.html#grinder-4hp');

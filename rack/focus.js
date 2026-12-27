@@ -93,7 +93,7 @@ function picture(src, alt, maxHeight) {
   return el('img', { class: 'zoom', src, alt, loading: 'lazy', style: maxHeight ? `max-height:${maxHeight}px` : null });
 }
 function link(href, kids) {
-  if (C.prototypes.some(p => p.href === href.split('#')[0])) return el('a', { href, target: '_blank', rel: 'noopener' }, kids);
+  if (C.prototypes.some(p => p.href === href.split(/[?#]/, 1)[0])) return el('a', { href, target: '_blank', rel: 'noopener' }, kids);
   if (/^https?:\/\/|^mailto:/.test(href)) return el('a', { href, target: '_blank', rel: 'noopener' }, kids);
   const held = /^#doc:(.+)/.exec(href)?.[1];
   if (held) {

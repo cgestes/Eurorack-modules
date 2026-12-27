@@ -173,8 +173,9 @@ def rewrite(doc, tree, path, text):
                 return f"![{label}]({KEPT}{copy})"
         if full == path and anchor:
             return f"[{label}]({KEPT}{anchor})"
-        if tree is HERE and full in PLAYERS:
-            return f"[{label}]({KEPT}{PLAYERS[full]}{anchor})"
+        player, query, options = full.partition("?")
+        if tree is HERE and player in PLAYERS:
+            return f"[{label}]({KEPT}{PLAYERS[player]}{query}{options}{anchor})"
         held = HELD.get((tree.root, full))
         if held:
             return f"[{label}]({KEPT}#doc:{held})"      # the page finds a module that has it

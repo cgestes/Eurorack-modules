@@ -1,0 +1,51 @@
+id = "fracas"
+name = "Fracas"
+family = "bambam"
+hp = 28
+collection = "own"
+stage = "panel"
+expands = { of = "bambam", side = "right", touching = false }
+desc = "Three inputs feed parallel Fold and Grind paths. Choose the circuits and move SAG before Fold, after Fold or onto the Bite boost."
+rack = "The rack shows the 28 HP front. Open Prototypes for the playable pair, the two SAG knobs and the 24 HP alternative."
+next = "Compare the three SAG positions and validate the moving thresholds on the bench."
+hardware = "Fracas A0.1 analog bench schematics. The 28 HP controls and selectable processors are prototype features."
+goesWith = "BAMBAM Core over a rear ribbon, or external signals at the three inputs"
+links = [["Try three-way SAG", "prototypes/percussion/bambam-fracas.html#sag-bite"], ["Compare circuits", "prototypes/percussion/bambam-plus.html#twin-bus"]]
+
+[[documents]]
+id = "fracas"
+title = "Fracas"
+path = "README.md"
+
+[[documents]]
+id = "fracas-sag"
+title = "SAG"
+path = "../bambam/SAG.md"
+
+[[documents]]
+id = "fracas-circuits"
+title = "Circuits"
+path = "../bambam/CIRCUITS.md"
+
+[[documents]]
+id = "bambam-panels"
+title = "Panels"
+path = "../bambam/panels/README.md"
+
+[[documents]]
+id = "bambam-a0"
+title = "Hardware"
+path = "../../shared/bambam/A0/README.md"
+
+[[documents]]
+id = "bambam-bench"
+title = "Bench"
+path = "../../shared/bambam/A0/BENCH.md"
+
+[[pictures]]
+path = "../bambam/panels/sag-pots.png"
+caption = "Fracas · 28 HP with SAG and Time"
+
+[[pictures]]
+path = "../bambam/panels/lineup.png"
+caption = "Fracas with both Core fronts"

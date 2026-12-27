@@ -14,6 +14,7 @@ on:
       - 'modulation/production/README.md'
       - 'mixers/docs/panels/**'
       - 'mixers/shared/circuits/**'
+      - 'percussion/shared/bambam/**'
       - '.github/workflows/rack-pages.yml'
   workflow_dispatch:
 

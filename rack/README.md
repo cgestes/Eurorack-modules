@@ -186,6 +186,12 @@ In Build, put J immediately to the right of a Rastouille, in place of X. The phy
 
 Open the page at `#cogneuse` or choose **Try Cogneuse · Kick and scanned snare** from the rack menu. [Its guide](../percussion/modules/cogneuse/README.md) covers the study page, what is guessed, and how to change it.
 
+### BAMBAM Core and Fracas
+
+[Core](modules.html#bambam/prototypes) and [Fracas](modules.html#fracas/prototypes) share a [playable pair](prototypes/percussion/bambam-fracas.html#sag-bite). The rack shows both fronts at their physical widths. Use the standalone player for audio.
+
+After rebuilding the catalogue, run `node rack/tools/render_bambam.cjs` to refresh both fronts from the same player. It uses Chrome, playwright-core and cwebp.
+
 ### Player pages
 
 From the repository root, use Python 3.11 or newer. The first two commands use only the standard library.

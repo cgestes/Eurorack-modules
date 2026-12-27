@@ -1,0 +1,2191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BAMBAM · Sound lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172521;--line:#c8ccc1;--paper:#f8f8ef;--muted:#576660;--orange:#f66232;--teal:#086956;--green:#97f2c0;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+body{margin:0;background:#e6e8df;color:var(--ink);font:15px/1.42 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+button,input,select{font:inherit;color:inherit;cursor:pointer;accent-color:var(--orange)}
+button,select{padding:0 15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;min-height:38px;border:1px solid #b5bdb1;border-radius:7px;background:#ffffff59;font-weight:600;transition:background .12s}
+button:hover:not(:disabled){background:#ffffffb8;border-color:#94a597}
+button:active:not(:disabled){transform:translateY(1px)}
+:focus-visible{outline:3px solid #009b79;outline-offset:3px}
+button:disabled{opacity:.5;cursor:progress}
+svg{display:block;width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+small,.small,.counter,.legend,.value,.transport,.clock{font-family:var(--mono);font-variant-numeric:tabular-nums}
+small,.small{font-size:11px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase}
+.wrap{max-width:1260px;margin:auto;padding:0 32px}
+header{background:#142421;color:#f9f8ed;border-bottom:1px solid #061611}
+header .wrap,.tools,.row,.toolbar,.keys,.legend,.brand,.scopehead,.back,.frame,.monitor{display:flex;align-items:center}
+header .wrap{height:72px;justify-content:space-between}
+.brand{font-size:23px;font-weight:900;letter-spacing:-1.3px;white-space:nowrap}
+.brand svg{height:31px;width:40px;color:#ff7946;margin-right:10px;stroke-width:3}
+.brand b{font:500 14px var(--mono);letter-spacing:0;border-left:1px solid #49635a;margin-left:17px;padding-left:17px;color:#c5d5cd}
+.tools{gap:12px}
+header button,.scopehead button{font-size:13px;border-color:#526760;background:transparent}
+header button:hover:not(:disabled),.scopehead button:hover:not(:disabled){background:#354a41}
+#mono{min-width:106px}
+#mono[aria-pressed=true]{color:var(--green);border-color:currentColor}
+#save{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+#save:hover{background:#d9e7d9}
+.monitor{gap:8px;margin-right:9px;font:12px var(--mono);color:#ccdbd6}
+#volume{width:95px;accent-color:var(--green);margin:0}
+#vol{min-width:3ch}
+main.wrap{display:grid;grid-template-columns:235px minmax(0,1fr);gap:34px;padding-top:29px;padding-bottom:24px}
+aside{padding-right:21px;border-right:1px solid #c3cabe}
+.row,.toolbar,.scopehead,.frame{justify-content:space-between;gap:9px}
+aside h2{margin:0;font-size:19px;letter-spacing:-.6px}
+.counter{font-size:12px;background:#d3d9ce;border-radius:5px;padding:3px 7px;font-weight:bold}
+.group{margin:23px 0 7px;display:flex;align-items:center;gap:10px;color:var(--muted)}
+.group::after{content:'';flex:1;background:#c8cdc3;height:1px}
+#list button{width:100%;border:0;justify-content:flex-start;background:none;padding:0 11px;gap:12px;min-height:36px;margin:2px 0;font-size:14px;font-weight:550}
+#list button:hover{background:#f2f4eb}
+#list .num{font:12px var(--mono);color:#687972}
+#list button[aria-current=true]{background:#184235;color:white}
+#list button[aria-current=true] .num{color:var(--green)}
+#list button[aria-current=true]::after{margin-left:auto;content:'';width:7px;height:7px;border-radius:50%;background:#a6f1c1}
+#list button.changed:not([aria-current=true])::after{margin-left:auto;content:'';width:6px;height:6px;border-radius:50%;background:var(--orange)}
+article{min-width:0}
+#select{display:none}
+#feature{color:var(--teal);display:flex;align-items:center;gap:9px}
+#feature::before{content:'';width:18px;border-top:3px solid var(--orange)}
+h1{font-size:clamp(34px,3.8vw,48px);font-weight:750;line-height:1.1;letter-spacing:-1.9px;margin:6px 0 0}
+.keys{gap:6px}
+.keys button{width:37px;padding:0}
+#position{color:var(--muted);font:12px var(--mono);margin-right:8px}
+#about{margin:10px 0 17px;color:#40534a;max-width:82ch;min-height:43px;line-height:1.45}
+.toolbar{margin-bottom:13px}
+.transport,.back{display:flex;gap:7px}
+.transport button,.back button{height:43px;font:600 14px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.back{border:1px solid #c1c6b9;border-radius:9px;padding:3px;background:#d9ded3;gap:3px}
+.back button{border:0;height:35px;min-height:35px;background:none;color:#47594e;padding:0 19px}
+.back button[aria-pressed=true]{color:white;background:#1a3e34;box-shadow:0 1px 3px #16282024}
+.back span{font:700 13px var(--mono);background:#0000000e;border-radius:4px;padding:2px 5px}
+.back button[aria-pressed=true] span{background:var(--green);color:var(--ink)}
+#hit{background:#ff7444;border-color:#e46736;color:#261c17;min-width:101px}
+#hit:hover{background:#ff8b60}
+#loop[aria-pressed=true],#pads button:active{background:#a4efc6;border-color:#298063}
+#pads{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+#pads button{flex:1;background:#fff9e6}
+#pads button:active{background:#a4efc6}
+.instrument{border-radius:13px;background:var(--paper);box-shadow:0 2px 2px #17252114,0 0 0 1px #1725211c;overflow:hidden}
+.scope{background:#102320;color:white;padding:13px 18px 11px}
+.scopehead{height:29px;margin:0 0 8px}
+.legend{color:#d1dcd6;gap:15px;font-size:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend span::before{content:'';width:10px;height:3px;border-radius:1px;background:#ffc36a}
+.legend .side::before{background:#5ad8b3}
+.scopehead button{font:11px var(--mono);min-height:27px;border:0;border-radius:4px;padding:0 9px;color:#c7d7ce}
+.scopehead button[aria-pressed=true]{background:#3c554c;color:white}
+.screen{position:relative}
+canvas{display:block;width:100%;height:203px}
+#cursor{position:absolute;background:#fff9de;width:1px;left:0;top:0;bottom:20px;box-shadow:0 0 5px #ffe4a3;display:none}
+.clock{font-size:11px;color:#becdc7}
+#duration{margin-left:5px}
+.frame{padding:14px 20px 4px;color:#354b41}
+#reset{font-size:12px;padding:3px 7px;border:0;min-height:26px;color:var(--muted);background:none}
+#reset:hover{background:#e2e8de}
+#controls{display:grid;grid-template-columns:repeat(5,1fr);padding:4px 12px 20px;row-gap:20px}
+.knob{text-align:center;min-width:0;user-select:none;-webkit-user-select:none}
+.knob+.knob{border-left:1px solid #dfe2d7}
+.knob label{font-weight:600;font-size:14px}
+.dial{width:90px;max-width:100%;aspect-ratio:1/1;position:relative;margin:3px auto -4px;cursor:ns-resize;touch-action:none}
+.dial svg{width:100%;height:100%;stroke-width:3.5;stroke:#c8cfc0}
+.dial .arc{stroke:#118166}
+.dial:has(input:focus-visible){outline:2px solid #0da279;border-radius:8px}
+.dial input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ns-resize;touch-action:none}
+.cap{position:absolute;inset:17%;border-radius:50%;background:linear-gradient(150deg,#fffefa,#c8cabe);box-shadow:0 3px 0 #777e74,0 5px 7px #13221c49,inset 0 0 0 1px #a0a999}
+.cap:before{content:'';position:absolute;inset:5px;border-radius:50%;background:linear-gradient(165deg,#fffef7,#e6e7dc);box-shadow:0 -1px 1px #fff,0 1px 1px #b3b8ad}
+.pointer{position:absolute;inset:0}
+.pointer:before{content:'';position:absolute;top:3%;left:47%;width:6%;height:32%;border-radius:2px;background:#132d26}
+.value{font-size:15px;font-weight:bold;color:#12654e;display:block;white-space:nowrap}
+.note{padding:13px 20px;background:#edf1e7;border-top:1px solid #d6dacd;font-size:14px;display:flex;gap:12px;color:#415448}
+.note strong{color:var(--teal);white-space:nowrap}
+.limit{margin:17px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;color:#49584f;font-size:14px}
+.limit small{color:#70472d}
+.help{margin:20px 0 0;padding-top:13px;border-top:1px solid var(--line);font-size:12px;color:#546359;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+kbd{font:11px var(--mono);border:1px solid #bcc4b9;border-radius:4px;padding:1px 4px;margin-right:3px}
+#error{background:#ffddd3;padding:10px}
+@media(min-height:930px) and (min-width:1000px){canvas{height:246px}#list button{min-height:40px}.dial{width:100px}}
+@media(max-width:1000px){main.wrap{grid-template-columns:185px minmax(0,1fr);gap:20px}.wrap{padding:0 20px}aside{padding-right:15px}.back button,.transport button{padding:0 12px}#hit{min-width:76px}.knob label,.value{font-size:13px}.dial{width:82px}}
+@media(max-width:820px){
+  aside,.brand b,.help{display:none}main.wrap{display:block;padding-top:18px}#select{display:block;margin-bottom:17px;width:100%;font-size:15px}
+  .wrap{padding:0 18px}#about{min-height:0}header .wrap{height:63px}.brand{font-size:20px}
+}
+@media(max-width:600px){
+  .wrap{padding:0 13px}header .wrap{height:auto;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;gap:11px}
+  .brand b{display:block;font-size:13px}.tools{width:100%;gap:7px}.tools button{padding:0 9px;min-height:35px;font-size:12px}
+  .brand svg{height:23px;width:30px}.monitor{margin:0 auto 0 0;gap:4px}#volume{width:20vw}#mono{min-width:80px}
+  .toolbar{display:grid;grid-template-columns:1fr;gap:9px}.back button,.transport button{flex:1}.keys{gap:3px}#position{display:none}
+  #feature{font-size:10px;letter-spacing:.5px}h1{font-size:34px}#about{font-size:14px;margin:9px 0 12px}.scope{padding:10px}
+  .scopehead{gap:2px}.scopehead button{padding:0 5px;font-size:10px}.legend{gap:7px;font-size:10px}.legend span{gap:4px}.clock{font-size:10px}
+  canvas{height:168px}#controls{grid-template-columns:repeat(6,1fr);row-gap:17px;padding:5px 6px 19px}
+  .knob{grid-column:span 2}.knob:nth-child(4){grid-column:2/span 2;border:0}.dial{width:78px}
+  .note,.limit{font-size:13px}.note{padding:12px;gap:8px}.limit{display:block}.limit small{margin-right:6px}.frame{padding:10px 12px 4px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M2 14v2m6-8v14m6-20v26m6-18v10m6-16v22m6-19v16m6-10v4"/></svg>BAMBAM<b>Sound lab</b></div>
+  <div class="tools">
+    <label class="monitor" title="Listening volume"><svg viewBox="0 0 20 20"><path d="M3 7h3l5-4v14l-5-4H3zM14 7q3 3 0 6M16 4q6 6 0 12"/></svg><input id="volume" type="range" min="0" max="100" value="28" aria-label="Listening volume"><output id="vol">28%</output></label>
+    <button id="mono" aria-pressed="false" title="Switch between stereo and mono"><svg viewBox="0 0 22 18"><circle cx="7" cy="9" r="6"/><circle cx="15" cy="9" r="6"/></svg><span>Stereo</span></button>
+    <button id="save" title="Download the selected version in 48 kHz PCM"><svg viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Save WAV</button>
+  </div>
+</div></header>
+<div id="error" role="alert" hidden></div>
+<main class="wrap">
+  <aside><div class="row"><h2>Experiments</h2><span class="counter">14</span></div><nav id="list" aria-label="Experiments"></nav></aside>
+  <article>
+    <select id="select" aria-label="Experiment"></select>
+    <div class="row">
+      <div><small id="feature"></small><h1 id="name"></h1></div>
+      <div class="keys"><span id="position"></span><button id="prev" aria-label="Previous experiment"><svg viewBox="0 0 20 20"><path d="M13 4l-6 6 6 6"/></svg></button><button id="next" aria-label="Next experiment"><svg viewBox="0 0 20 20"><path d="M7 4l6 6-6 6"/></svg></button></div>
+    </div>
+    <p id="about"></p>
+    <div class="toolbar">
+      <div class="back" role="group" aria-label="Listen to version">
+        <button id="a" aria-pressed="false"><span>A</span>Factory</button>
+        <button id="b" aria-pressed="true"><span>B</span>Prototype</button>
+      </div>
+      <div class="transport">
+        <button id="hit"><svg viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>Hit</button>
+        <button id="loop" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M2 11V8a3 3 0 013-3h10m-3-3 3 3-3 3m6 1v3a3 3 0 01-3 3H5m3-3-3 3 3 3"/></svg>Loop</button>
+        <button id="stop"><svg viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" rx="1" fill="currentColor"/></svg>Stop</button>
+      </div>
+    </div>
+    <div id="pads" hidden><small>Live hats</small><button id="open">Open</button><button id="close">Close</button></div>
+    <section class="instrument" aria-label="Prototype controls and signal display">
+      <div class="scope">
+        <div class="scopehead"><div class="legend"><span id="mid">Mid</span><span class="side" id="side">Side</span><output id="duration" class="clock">Rendering…</output></div>
+          <div><button id="wave" aria-pressed="true">Wave</button><button id="spec" aria-pressed="false">Spectrum</button></div></div>
+        <div class="screen"><canvas id="scope" aria-label="Audio waveform and modulation over time"></canvas><div id="cursor"></div></div>
+      </div>
+      <div class="frame"><small id="controlTitle">B · Prototype controls</small><button id="reset"><svg viewBox="0 0 20 20"><path d="M4 7a7 7 0 1 1 0 7M4 2v5h5"/></svg>Reset</button></div>
+      <div id="controls"></div>
+      <div class="note"><strong>Try it</strong><span id="hint"></span></div>
+    </section>
+    <div class="limit"><small>Factory limit</small><span id="limit"></span></div>
+    <div class="help"><span>Drag up or down to adjust · Double-click to reset</span><span><kbd>A</kbd><kbd>B</kbd> Compare &nbsp; <kbd>Space</kbd> Hit &nbsp; <kbd>L</kbd> Loop &nbsp; <kbd>Esc</kbd> Stop</span></div>
+  </article>
+</main>
+<script id="synth">
+'use strict';
+// One trigger for the three layers. Times are in ms, B delay is a percentage of one beat.
+// A = tune / sweep / fall / length / level. B = tune / gap / rise / length / level.
+// C = ring / noise / delay / length / level. Stereo = width %, detune per tap in cents.
+const patches = [
+  {name:'Frenchcore', bpm:200, a:[55,200,13,148,94], b:[49,43,6,173,77], c:[1820,37,0,29,54],
+   send:[false,true,false], fx:[79,82,27,715,78,79], stereo:[60,7]},
+  {name:'Industrial', bpm:172, a:[48,174,26,242,80], b:[45,5,2,320,58], c:[520,44,5,280,92],
+   send:[true,true,true], fx:[54,-80,-35,395,76,65], stereo:[75,13]},
+  {name:'Reverse bass', bpm:190, a:[58,174,9,119,87], b:[55,27,76,241,81], c:[2900,68,0,16,24],
+   send:[false,true,false], fx:[41,48,13,950,59,68], stereo:[50,5]},
+  {name:'Steel drum', bpm:148, a:[72,174,32,280,84], b:[72,0,2,180,0], c:[696,8,0,214,78],
+   send:[false,false,true], fx:[62,-56,42,1800,37,66], stereo:[65,0]}
+];
+const rate=48000, os=4, fs=rate*os, tau=2*Math.PI;
+const clamp=(x,low=0,high=1)=>Math.max(low,Math.min(x,high));
+// Static cycles share one phase accumulator per voice with the original shapes.
+// Construct the tables once. The last sample wraps to the first for interpolation.
+const tableSize=2048;
+function cycle(wave){
+  const data=new Float32Array(tableSize+1);
+  let peak=0;
+  for(let j=0;j<tableSize;j++){
+    data[j]=wave(tau*j/tableSize);
+    peak=Math.max(peak,Math.abs(data[j]));
+  }
+  for(let j=0;j<tableSize;j++)data[j]/=peak;
+  data[tableSize]=data[0];
+  return data;
+}
+const tables={
+  Square:cycle(t=>{
+    let s=0;
+    for(let k=1;k<=47;k+=2)s+=Math.sin(k*t)/k;
+    return s;
+  }),
+  Octave:cycle(t=>Math.sin(t)+.68*Math.sin(2*t)+.36*Math.sin(4*t)+.17*Math.sin(8*t)),
+  'Hard sync':cycle(t=>{
+    // Sine at 3.5 times the fundamental, restarted at each period. Use the
+    // first 48 AC terms of its cosine series to avoid a DC step at the reset.
+    let s=0;
+    for(let k=1;k<=48;k++)s+=Math.cos(k*t)/(3.5**2-k*k);
+    return s;
+  }),
+  'FM growl':cycle(t=>.48*Math.sin(t)+Math.sin(t+2.35*Math.sin(3*t))),
+  Vowel:cycle(t=>Math.sin(t)+.67*Math.sin(10*t)+.36*Math.sin(11*t)
+    +.42*Math.sin(23*t)+.23*Math.sin(24*t))
+};
+const cycles=Object.values(tables);
+const basicShapes=['Sine','Triangle','Saw','Pulse'];
+const pitchedShapes=[...basicShapes,...Object.keys(tables),'Brown Noise'];
+// Tabasseur's built-in Brown Noise, as distinct from the free noise on C.
+// See Eurozic src/tabasseur/tabasseur_wavetable.cpp, genBrownNoise and makeBuiltin.
+const brownShape=pitchedShapes.indexOf('Brown Noise');
+const frameCount=65, lastFrame=frameCount-1, brownBands=[];
+function brownPhase(seed,k){
+  let x=seed^Math.imul(k,2246822519);
+  x=Math.imul(x^(x>>>15),2246822519);
+  x=Math.imul(x^(x>>>13),3266489917);
+  x=(x^(x>>>16))>>>0;
+  return Math.fround(Math.fround(x/4294967296)*Math.fround(tau));
+}
+// Inverse radix-2 transform. The spectrum already includes the amplitude
+// scale, so the real part of the unscaled result is one cycle.
+function inverseCycle(re,im){
+  for(let i=1,j=0;i<tableSize;i++){
+    let bit=tableSize>>1;
+    while(j&bit){j^=bit;bit>>=1}
+    j^=bit;
+    if(j>i){
+      const r=re[i],s=im[i];
+      re[i]=re[j];im[i]=im[j];re[j]=r;im[j]=s;
+    }
+  }
+  for(let len=2;len<=tableSize;len*=2){
+    const c=Math.cos(tau/len),s=Math.sin(tau/len),half=len/2;
+    for(let i=0;i<tableSize;i+=len){
+      let a=1,b=0;
+      for(let j=i;j<i+half;j++){
+        const k=j+half,u=a*re[k]-b*im[k],v=a*im[k]+b*re[k];
+        re[k]=re[j]-u;im[k]=im[j]-v;re[j]+=u;im[j]+=v;
+        const next=a*c-b*s;b=b*c+a*s;a=next;
+      }
+    }
+  }
+}
+function brownBand(level){
+  if(brownBands[level])return brownBands[level];
+  const frames=[],re=new Float64Array(tableSize),im=new Float64Array(tableSize);
+  let energy=0;
+  for(let k=1;k<512;k++)energy+=.5/(k*k);
+  const gain=.25/Math.sqrt(energy);
+  for(let frame=0;frame<frameCount;frame++){
+    const seed=Math.imul(Math.round(frame*63/lastFrame),2654435761)+12345;
+    re.fill(0);im.fill(0);
+    for(let k=1;k<(512>>level);k++){
+      const phase=brownPhase(seed,k),amp=.5*gain/k;
+      re[k]=re[tableSize-k]=amp*Math.sin(phase);
+      im[k]=-amp*Math.cos(phase);im[tableSize-k]=-im[k];
+    }
+    inverseCycle(re,im);
+    const data=new Float32Array(tableSize+1);
+    data.set(re);data[tableSize]=data[0];frames.push(data);
+  }
+  brownBands[level]=frames;
+  return frames;
+}
+function readBrown(level,t,position){
+  const frames=brownBand(level),f=position*lastFrame;
+  const j=Math.min(lastFrame-1,Math.floor(f)),a=frames[j],b=frames[j+1];
+  const pos=t*tableSize,k=Math.min(tableSize-1,Math.floor(pos)),u=pos-k;
+  const x=a[k]+u*(a[k+1]-a[k]),y=b[k]+u*(b[k+1]-b[k]);
+  return x+(f-j)*(y-x);
+}
+// Thin the spectrum smoothly on the high part of a pitch drop. At bass
+// tunings the complete table fits below the oversampled Nyquist frequency.
+function brownSample(t,dt,position){
+  let edge=dt*512,level=0;
+  while(edge>.5){level++;edge*=.5}
+  const x=readBrown(level,t,position);
+  return edge<=.25?x:x+(4*edge-1)*(readBrown(level+1,t,position)-x);
+}
+function scanPosition(scan,seconds){
+  if(scan.mode==='hold')return scan.start;
+  const fraction=clamp(seconds*1000/scan.time);
+  const ramp=scan.mode==='return'?1-Math.abs(2*fraction-1):fraction;
+  return scan.start+ramp*(scan.end-scan.start);
+}
+function scanSample(q,phase,step,position){
+  const a=oscillator(q.shape,phase,step,position);
+  if(q.shape===brownShape||!position)return a;
+  const b=oscillator(q.scan.target,phase,step);
+  return a+position*(b-a);
+}
+
+const layerShapes=[pitchedShapes,pitchedShapes,['Twin','Bell','Plate','Spring']];
+const noiseColors=['Tuned','White','Pink','Brown'];
+const clippers=['Clip','Diode','Fuzz','Warm'];
+const bankNames=['Classic','Plus','Waves','Motion','Side'];
+const banks=[patches.map(p=>p.name),['Wide tail','Steel press','Aftershock','Scrap yard'],
+  ['Rumble','Sync press','Talkback','Arc flash'],['Brown tail','Brown hit','Undertow','Switchback'],
+  ['Reanimated','Iron shell','Ghost tail','Shrapnel']];
+// One-shot library. Each row is an independent sound, built from channel defaults.
+// a/b/c use the five panel values, then a source name and optional controls.
+// f/g = send levels. fx/grind = the six return controls. scan = mode, time,
+// destination, start and end (0..64 for Brown Noise, otherwise percentages).
+// A limit describes a specific goal beyond the playable approximation.
+const studies=[
+ ['Hats','Closed hats',[
+  {name:'Pinprick',bpm:176,c:[4080,94,0,28,100,'Twin',{widen:12,g:44,sat:['Clip',12]}],grind:[18,7,3680,29,13300,18],
+   tip:'A very short tick. Lower Ring to move the faint twin pitches under the hiss.'},
+  {name:'Tin teeth',bpm:150,c:[3060,44,0,51,96,'Plate',{voices:[5,64,43,82],fold:16,widen:34,g:38}],
+   grind:[13,21,3520,35,12100,28],stereo:[72,11],
+   tip:'Five detuned plates give a serrated edge. Mute Grind to expose the metal.'},
+  {name:'Paper cut',bpm:138,c:[2280,97,0,69,97,'Spring',{color:'White',sat:['Fuzz',19],widen:60,sideDrive:18}],
+   stereo:[86,0],tip:'White noise through a light fuzz gate. Switch Color to Tuned for a thinner cut.'},
+  {name:'Pedal shut',bpm:142,c:[1740,58,0,46,99,'Bell',{sat:['Clip',22],f:41}],
+   fx:[19,-24,-10,2880,9,26],stereo:[44,0],
+   tip:'A low clink marks the instant the plates meet. Shorten C Length for a tighter foot sound.',
+   limit:'This is a separate hit. It cannot choke an open hat that is already playing on another voice.'}
+ ]],
+ ['Hats','Open hats',[
+  {name:'Air gap',bpm:134,c:[3110,85,0,244,85,'Spring',{voices:[5,46,21,75],widen:72}],
+   stereo:[82,0],tip:'A thin hiss over a beating pair. Turn Noise down to follow the beating.'},
+  {name:'Rust veil',bpm:132,c:[1480,72,0,204,81,'Plate',{voices:[7,58,50,91],g:53,widen:55}],
+   grind:[19,36,2700,63,8700,21],stereo:[77,17],
+   tip:'Lower, corroded metal. Raise Peak to move the grit away from the stick.'},
+  {name:'Seed pod',bpm:174,c:[2680,100,23,127,82,'Twin',{widen:59,sideDrive:52,sat:['Warm',41]}],
+   stereo:[84,0],tip:'Tuned noise lands 23 ms late like a loose shaker. Set Delay to zero to tighten it.'},
+  {name:'Loose rivet',bpm:145,c:[3830,41,0,285,73,'Spring',{voices:[9,87,48,100],fold:31,f:30,widen:32}],
+   fx:[37,69,21,3580,12,23],stereo:[93,16],
+   tip:'The spring splits into a noisy spray. Reduce Stack to hear its individual pitches.'}
+ ]],
+ ['Cymbals','Rides & bells',[
+  {name:'Bell point',bpm:128,c:[1230,6,0,293,90,'Bell',{voices:[3,17,7,48],widen:25}],
+   tip:'An exposed ride bell. Move Detune a few cents to change the slow beating.'},
+  {name:'Bow tap',bpm:140,c:[2030,33,0,266,82,'Plate',{voices:[7,62,18,83],widen:51,g:26}],
+   grind:[7,11,3120,71,12300,15],stereo:[78,6],
+   tip:'A softer strike on the bow. Sweep Ring down from 2 kHz to hear the plate separate from the stick.'},
+  {name:'Rivet ride',bpm:110,c:[810,49,0,300,78,'Spring',{voices:[9,79,34,93],sat:['Diode',13],f:49,widen:56}],
+   fx:[44,-92,13,3140,18,26],stereo:[95,15],
+   tip:'A low spring drives a scratchy moving edge. The direct signal keeps the knock.',
+   limit:'A real chain keeps rattling after the initial strike. C shares one decay between metal and noise.'},
+  {name:'Rail bell',bpm:172,c:[594,5,0,186,87,'Twin',{fold:25,sat:['Warm',12],g:52,widen:18}],
+   grind:[14,94,1205,77,6330,22],stereo:[48,4],
+   tip:'A rail crossing between a cowbell and a ride. Rectify brings the octave forward.'}
+ ]],
+ ['Cymbals','Crash & splash',[
+  {name:'Fishscale',bpm:155,c:[3570,69,0,155,100,'Plate',{voices:[9,88,41,100],sat:['Clip',12],widen:62,sideDrive:11}],
+   stereo:[87,0],tip:'Bright splash with a fast fall. Reduce Noise to expose the spray of detuned partials.'},
+  {name:'China bite',bpm:146,c:[1320,49,0,279,81,'Plate',{voices:[7,80,49,83],fold:5,g:49,widen:59}],
+   grind:[33,65,2130,58,11200,22],stereo:[94,17],
+   tip:'A deliberately trashy crash accent. Pull Pre-fold back until the lower clang appears.'},
+  {name:'Big crash',bpm:108,c:[2400,77,0,300,86,'Spring',{voices:[9,94,50,100],f:49,widen:78}],
+   fx:[28,86,-21,3040,6,23],stereo:[96,18],
+   tip:'A wide, bright crash attack. Listen to the abrupt loss of the wash between hits.',
+   limit:'C ends at 300 ms. A multi-second crash needs longer, independently decaying bands and tails across beats.'},
+  {name:'Backsplash',bpm:120,b:[96,0,142,188,47,'Hard sync',{fold:89,anchor:false,dry:0,g:79}],
+   c:[3880,91,144,122,89,'Twin',{widen:73}],grind:[21,33,3740,84,13100,33],stereo:[94,10],
+   tip:'B rises through Grind into a delayed splash. Mute B to hear where the accent lands.',
+   limit:'The swell is pitched. C has no adjustable attack or reverse envelope for a true reversed cymbal.'}
+ ]],
+ ['Drums','Snare & clap',[
+  {name:'Half time',bpm:140,a:[103,191,25,142,74,'Octave',{sat:['Clip',18]}],
+   c:[1320,88,7,202,99,'Plate',{color:'White',g:65,widen:57}],grind:[27,11,1850,36,11000,39],stereo:[77,6],
+   tip:'A low chest hit followed by wide white snares. Nudge C Delay between 0 and 15 ms.'},
+  {name:'Carbon rim',bpm:174,a:[114,375,5,61,51,'Square',{sat:['Diode',18]}],
+   c:[705,14,2,85,94,'Twin',{g:46,widen:22}],grind:[19,22,1410,53,6700,34],stereo:[45,3],
+   tip:'A very short square snap meets a hollow wooden ring. Vary Ring for the shell size.'},
+  {name:'Two palms',bpm:133,a:[89,347,8,50,42,'Brown Noise',{scan:['sweep',31,null,10,57],dry:0,g:72}],
+   c:[683,98,24,166,96,'Twin',{g:52,widen:78}],grind:[21,3,1110,39,7400,47],stereo:[86,8],
+   tip:'A rough first slap, then a delayed noise burst. Move C Delay until the two fuse.',
+   limit:'There is one noise onset and one pitched imitation. A four-burst clap needs retriggers or a multi-stage noise envelope.'},
+  {name:'Rust snare',bpm:182,a:[98,247,17,133,61,'Triangle',{fold:18,f:45}],
+   c:[385,68,1,242,80,'Spring',{color:'Pink',sat:['Fuzz',21],g:59,widen:61}],
+   fx:[33,-70,18,480,28,29],grind:[44,41,2090,64,9000,31],stereo:[80,12],
+   tip:'A folded body and a sandy wire tail on separate returns. Compare Fold alone with Grind alone.'}
+ ]],
+ ['Drums','Toms & metal',[
+  {name:'Floor skin',bpm:124,a:[68,79,27,269,79,'Sine',{sat:['Warm',9]}],
+   b:[66,2,16,197,36,'Sine'],c:[222,13,0,71,33,'Twin',{widen:30}],
+   tip:'Two nearby tunings make the low skin move. Raise B Pitch toward 70 Hz.'},
+  {name:'Log drum',bpm:115,a:[83,173,10,98,54,'Triangle'],b:[55,5,5,381,77,'Sine',{fold:11,sat:['Warm',19]}],
+   c:[449,4,0,56,39,'Bell',{widen:36}],tip:'A short wooden strike leads a pitched tail. Change Gap to separate the two.'},
+  {name:'Brake shoe',bpm:156,c:[327,12,0,259,82,'Plate',{voices:[3,59,39,90],fold:37,g:83,widen:36}],
+   grind:[41,78,770,84,6000,37],stereo:[79,12],
+   tip:'Three low plates into a narrow rectified peak. Sweep Peak to move the resonant clank.'},
+  {name:'Springbox',bpm:168,a:[107,312,51,196,48,'Hard sync',{scan:['sweep',86,'Sine'],f:51}],
+   c:[910,26,63,228,71,'Spring',{voices:[5,65,18,84],widen:45,f:35}],
+   fx:[27,94,-32,1770,21,31],stereo:[92,15],
+   tip:'A bending sync chirp sets off a second spring strike. The two meet inside Fold.'}
+ ]],
+ ['Drums','Hard kicks',[
+  {name:'Half shell',bpm:140,a:[52,344,11,179,93,'Sine',{sat:['Clip',28]}],
+   b:[46,13,8,175,69,'Sine',{sat:['Warm',12]}],c:[2670,73,0,22,64,'Twin',{widen:42}],
+   tip:'A clipped knock with a short clean sub. The last part of the beat stays free for a bass reply.'},
+  {name:'Chain mill',bpm:172,a:[43,310,24,226,76,'Triangle',{g:48,sat:['Diode',18]}],
+   b:[43,19,10,266,65,'Hard sync',{f:62,voices:[3,55,14,70],widen:31}],
+   c:[310,28,6,158,63,'Plate',{g:57,widen:56}],grind:[68,52,524,64,4900,41],fx:[47,-77,28,812,33,43],stereo:[87,12],
+   tip:'A and C hit the same clipper. B has its own moving folder. Try each send switch during Loop.'},
+  {name:'Zaag bite',bpm:160,a:[61,398,8,107,76,'Octave',{sat:['Clip',23]}],
+   b:[51,23,15,279,72,'Saw',{voices:[7,69,38,86],dry:74,fold:61,sat:['Fuzz',45],g:82,widen:58,sideDrive:41}],
+   c:[2910,84,0,18,38,'Plate'],grind:[86,79,1280,52,8600,42],stereo:[87,18],
+   tip:'An abrasive saw stack bites after a separate attack. Pull Rectify down to get the lower register back.'},
+  {name:'Kiln',bpm:214,a:[55,224,14,133,91,'Sine',{sat:['Warm',18]}],
+   b:[50,42,18,161,79,'Brown Noise',{scan:['sweep',142,null,4,36],f:86,widen:53,sideDrive:44}],
+   c:[1604,68,0,36,46,'Twin',{widen:19}],fx:[83,94,7,688,13,62],stereo:[85,9],
+   tip:'Fast Frenchcore with moving pitched brown noise behind a clean fundamental. Flip Motion negative.'}
+ ]],
+ ['Dubstep','Deep sub',[
+  {name:'Pressure',bpm:140,b:[41,0,29,395,93,'Sine',{sat:['Warm',18],widen:18,sideDrive:35}],
+   stereo:[37,0],tip:'A near-sine with a rounded front. Compare stereo and mono, then raise Drive for harmonics on smaller speakers.'},
+  {name:'Skank',bpm:138,b:[49,49,12,168,87,'Square',{scan:['sweep',112,'Sine'],sat:['Diode',17],widen:44}],
+   c:[760,93,177,49,25,'Plate',{color:'Pink',widen:75}],stereo:[73,0],
+   tip:'A short offbeat square melts into sine. The faint brush lands just before the bass.'},
+  {name:'Low current',bpm:132,b:[37,3,118,402,90,'Triangle',{scan:['return',355,'Octave'],f:53,widen:26}],
+   fx:[19,-87,-42,307,4,27],stereo:[72,6],
+   tip:'A long intake with a hollow middle. Move Focus between 200 and 500 Hz for a different throat.'},
+  {name:'Dub tail',bpm:140,b:[44,0,4,154,91,'Octave',{sat:['Warm',18],fold:12,widen:34}],
+   c:[356,22,166,208,51,'Bell',{color:'Pink',widen:83,g:38}],grind:[17,29,690,66,3000,17],stereo:[96,16],
+   tip:'A pitched bass stab gets one softer bell reply. Vary Delay to change the pocket.',
+   limit:'The reply is a second source. There is no tempo-synced feedback delay to repeat and darken the actual stab.'}
+ ]],
+ ['Dubstep','Wobbles',[
+  {name:'One wob',bpm:140,b:[49,0,6,412,80,'Sine',{scan:['return',401,'Vowel'],widen:59,sideDrive:37}],
+   stereo:[79,0],tip:'One round vowel movement across the beat. Reduce Scan Time to close the mouth earlier.'},
+  {name:'Rubber lip',bpm:142,b:[55,4,15,346,75,'Pulse',{scan:['sweep',295,'FM growl',5,90],fold:21,f:61,widen:43}],
+   fx:[37,-93,25,518,19,31],stereo:[77,11],
+   tip:'The pulse opens into FM while the knees move the other way. Try positive Motion against the same scan.'},
+  {name:'Two knocks',bpm:140,a:[49,0,3,204,53,'Vowel',{scan:['return',151,'Saw'],g:36,widen:35}],
+   b:[49,49,11,205,76,'Triangle',{scan:['return',189,'Hard sync'],widen:63}],
+   grind:[19,13,710,64,4260,28],stereo:[83,6],
+   tip:'A makes the first bark and a delayed B answers. Change Gap to swing the reply.'},
+  {name:'Triplet wob',bpm:140,b:[39,0,5,423,80,'Sine',{scan:['return',144,'Saw'],f:65,widen:55}],
+   fx:[46,98,-18,405,3,32],stereo:[76,7],
+   tip:'Listen for the first quick opening and the slower folded tail. The next two openings are missing.',
+   limit:'Return runs once. Three equal wobbles on a held note need a looping, beat-synced modulation source.'}
+ ]],
+ ['Brostep','Vocal growls',[
+  {name:'Jaw drop',bpm:145,b:[46,0,7,391,77,'Vowel',{scan:['sweep',326,'FM growl'],dry:80,fold:13,f:62,widen:71,sideDrive:41}],
+   fx:[40,92,-21,908,12,31],stereo:[84,8],
+   tip:'A vowel opens into a nasal FM snarl over a steady low note. Move Focus from 900 to 450 Hz.'},
+  {name:'Yoi',bpm:150,b:[58,1,13,294,74,'Hard sync',{scan:['return',242,'Vowel'],g:61,widen:44}],
+   c:[1690,89,6,36,26,'Twin',{widen:56}],grind:[24,18,1350,81,6900,34],stereo:[87,15],
+   tip:'One sync-to-vowel-to-sync yelp. Bring Scan Time down for a much shorter syllable.'},
+  {name:'Gargle',bpm:142,a:[69,61,46,233,38,'Brown Noise',{scan:['return',160,null,46,7],f:48,dry:35}],
+   b:[42,0,8,388,74,'FM growl',{voices:[3,42,19,73],scan:['return',375,'Square'],f:66,widen:62}],
+   fx:[58,-88,49,728,24,46],stereo:[92,14],
+   tip:'A flicks pitched grain through the same knees as B. Turn A Level all the way down to hear B on its own.'},
+  {name:'Talk box',bpm:140,b:[49,0,21,418,79,'Octave',{scan:['return',390,'Vowel'],f:47,g:34,widen:53}],
+   fx:[31,58,18,564,8,28],grind:[9,7,1210,78,4500,26],stereo:[78,6],
+   tip:'Two fixed resonant bands frame a moving vowel. Try transposing B while leaving both peaks in place.',
+   limit:'The vowel table follows pitch. Pronouncing several vowels independently of pitch needs moving formant bands or a vocal modulator.'}
+ ]],
+ ['Brostep','Riddim stabs',[
+  {name:'Square jab',bpm:140,b:[49,0,2,122,78,'Square',{fold:17,g:66,sat:['Clip',17],widen:47,sideDrive:47}],
+   grind:[47,23,804,73,4720,40],stereo:[74,4],
+   tip:'A compact square jab with a clipped, narrow midrange. Lengthen B for a more sustained answer.'},
+  {name:'Donk',bpm:147,b:[55,0,3,185,79,'Sine',{scan:['sweep',82,'Triangle',100,5],sat:['Diode',18],g:43}],
+   c:[576,4,1,106,65,'Bell',{widen:48}],grind:[28,86,452,80,4040,24],stereo:[72,4],
+   tip:'A bell supplies the pitched knock and a rounded sine carries it. Change Ring against B Pitch.'},
+  {name:'Off grid',bpm:142,b:[37,31,9,175,82,'Pulse',{voices:[5,47,24,97],scan:['sweep',105,'Octave'],f:68,widen:33}],
+   c:[1810,68,132,76,45,'Spring',{widen:74}],fx:[51,-72,38,1030,24,39],stereo:[93,13],
+   tip:'An intentionally late bass punch with a metallic catch. Vary Gap against the fixed C Delay.'},
+  {name:'Comb stab',bpm:144,b:[49,0,5,233,76,'Saw',{voices:[5,67,13,85],g:60,widen:58,sideDrive:18}],
+   c:[735,11,11,145,38,'Spring',{g:31}],grind:[17,19,1470,97,5370,42],stereo:[86,16],
+   tip:'A very narrow Peak and a spring imitate a resonant tube. Sweep Peak while it loops.',
+   limit:'One resonant peak cannot produce a comb of equally spaced notches. That needs a short delay with feedback.'}
+ ]],
+ ['Brostep','FM & robots',[
+  {name:'Servo',bpm:150,b:[41,0,10,295,75,'FM growl',{scan:['sweep',246,'Hard sync'],g:56,widen:45}],
+   c:[1134,7,73,93,42,'Twin',{fold:28,widen:58}],grind:[31,42,1780,62,7920,31],stereo:[84,11],
+   tip:'FM turns into a hard reset buzz. The delayed metallic joint is C. Try the two in isolation.'},
+  {name:'Arc welder',bpm:148,a:[84,127,33,159,40,'Saw',{sat:['Fuzz',48],g:31}],
+   b:[51,7,8,327,74,'FM growl',{dry:61,fold:54,sat:['Diode',26],f:70,widen:61,sideDrive:41}],
+   fx:[69,86,-41,1640,22,26],grind:[33,74,2930,45,9700,15],stereo:[88,12],
+   tip:'A runs through Grind while the folded FM body tears underneath. Sweep B Pre-fold slowly.'},
+  {name:'Scrambler',bpm:146,b:[43,0,4,355,78,'Brown Noise',{scan:['return',340,null,2,62],fold:32,g:71,widen:64}],
+   grind:[49,76,2370,78,7040,46],stereo:[95,14],
+   tip:'Pitch-locked grain runs through sixty frames and back. Set End close to Start to slow the chatter.'},
+  {name:'Ratio dive',bpm:140,a:[82,268,50,308,57,'FM growl',{scan:['sweep',212,'Sine'],widen:40}],
+   b:[41,0,8,301,71,'Sine',{sat:['Warm',17]}],stereo:[73,0],
+   tip:'A falling FM table dissolves into a sine over a fixed sub. Solo A to hear the difference from a ratio sweep.',
+   limit:'FM growl is a baked cycle. The modulator ratio and FM index cannot be swept independently of the carrier.'}
+ ]],
+ ['Dubstep','Reese',[
+  {name:'Twin motor',bpm:140,b:[46,0,33,421,82,'Saw',{voices:[3,91,36,85],sat:['Warm',12],widen:24}],
+   stereo:[86,0],tip:'Three detuned saws beat slowly over an anchored sub. Pull Stack down to leave one saw.'},
+  {name:'Foghorn',bpm:172,b:[39,2,78,330,78,'Pulse',{voices:[5,72,48,88],scan:['sweep',314,'Square'],f:54,widen:66}],
+   fx:[24,57,-31,335,19,32],stereo:[89,7],
+   tip:'A wide, slow attack on a hollow low horn. Move Bias through zero over the loop.'},
+  {name:'Split reed',bpm:150,a:[92,8,62,364,31,'Saw',{voices:[5,48,17,100],widen:47}],
+   b:[46,0,24,388,72,'Triangle',{voices:[7,76,27,83],scan:['return',352,'Hard sync'],g:55,widen:36}],
+   grind:[22,8,848,55,3750,31],stereo:[97,13],
+   tip:'A higher saw reed decays above a slower stack. Compare the direct bass with and without Grind.'},
+  {name:'Long slide',bpm:120,a:[44,67,62,414,39,'Saw',{voices:[3,71,26,92]}],
+   b:[44,5,101,460,79,'Saw',{voices:[7,62,44,96],widen:67}],stereo:[97,0],
+   tip:'A fast pitch fall hands over to fixed saws. The handoff stands in for a glide.',
+   limit:'B cannot slide between notes or carry free-running phases across triggers. The longest beat here is 600 ms.'}
+ ]],
+ ['Brostep','Screeches',[
+  {name:'Laser zip',bpm:150,a:[108,412,32,144,63,'Hard sync',{fold:37,g:68,widen:75}],
+   c:[2220,9,4,77,44,'Spring',{widen:57}],grind:[41,63,2510,82,12100,37],stereo:[88,15],
+   tip:'A hard-sync laser drops into a short spring. Drag Fall toward 5 ms to collapse the pitch trail.'},
+  {name:'Sawblade',bpm:150,b:[74,0,5,239,72,'Saw',{voices:[9,77,47,91],dry:76,fold:76,g:69,widen:47,sat:['Fuzz',39]}],
+   grind:[55,83,3220,75,9800,31],stereo:[88,15],
+   tip:'Nine tightly clipped saws push an upper-mid peak. Lower Rectify to hear the original teeth.'},
+  {name:'Alarm',bpm:144,b:[87,0,38,377,63,'Vowel',{scan:['return',329,'Pulse'],f:56,widen:53}],
+   c:[1304,6,172,212,51,'Twin',{voices:[3,44,18,74],widen:37}],fx:[54,-74,31,2120,19,31],stereo:[78,8],
+   tip:'A lower nasal call is interrupted by a delayed two-tone clang. Change C Delay for the response.'},
+  {name:'Up laser',bpm:148,b:[68,0,64,347,71,'Sine',{scan:['sweep',332,'Hard sync'],dry:86,fold:35,f:61,widen:68}],
+   c:[3660,55,180,99,49,'Plate',{widen:53}],fx:[44,96,12,2880,13,25],stereo:[89,9],
+   tip:'Brightness rises at a constant bass pitch. The high plate catches the top of the illusion.',
+   limit:'A only sweeps down and B has no pitch envelope. A continuous upward laser needs signed pitch modulation.'}
+ ]],
+ ['Brostep','Bass FX',[
+  {name:'Dust gate',bpm:148,b:[41,0,3,155,75,'Brown Noise',{scan:['sweep',133,null,63,12],g:71,sat:['Fuzz',33],widen:46}],
+   c:[2970,82,11,62,50,'Twin',{widen:74}],grind:[37,47,1620,37,8100,45],stereo:[92,11],
+   tip:'A short burst of backwards frame motion. Raise Length without changing Scan Time to hold the final grain.'},
+  {name:'Hydraulic',bpm:140,b:[35,7,125,362,79,'Octave',{scan:['sweep',321,'FM growl'],f:73,widen:51}],
+   c:[910,94,0,194,61,'Plate',{color:'Pink',widen:77}],fx:[52,-79,19,479,32,41],stereo:[90,14],
+   tip:'A pink air release falls away as a low piston rises. Turn B Rise down to hear the overlap.'},
+  {name:'Bit rot',bpm:145,b:[58,0,6,294,75,'Brown Noise',{scan:['sweep',231,null,8,58],dry:71,fold:85,g:62,sat:['Clip',54],widen:59}],
+   grind:[69,97,2910,84,6730,30],stereo:[85,17],
+   tip:'Folding and hard limiting produce a grainy edge. Cut Pre-fold to separate the two processes.',
+   limit:'This imitates a digital crunch. There is no sample-rate reduction or stepped bit-depth control.'},
+  {name:'Tape stop',bpm:140,a:[35,158,62,409,65,'Saw',{scan:['sweep',326,'Triangle'],widen:61,g:46}],
+   c:[590,96,2,264,44,'Spring',{color:'Brown',widen:39}],grind:[12,11,614,36,2870,26],stereo:[77,4],
+   tip:'A slowing saw loses harmonics and fades into a low noise bed. Listen for the pitch floor.',
+   limit:'Pitch settles above zero and C keeps its own clock. A real tape stop needs variable-speed playback of the entire mix.'}
+ ]]
+];
+const additions=studies.flatMap(([, ,sounds])=>sounds);
+for(const [,name,sounds] of studies){
+  bankNames.push(name);
+  banks.push(sounds.map(s=>s.name));
+}
+const soundNames=banks.flat();
+const soundId=i=>soundNames[i].toLowerCase().replace(/[^a-z0-9]+/g,'-');
+function soundFromHash(fallback){
+  const i=soundNames.findIndex((_,i)=>location.hash==='#'+soundId(i));
+  return i<0?fallback:i;
+}
+function makeStudy(s){
+  const p={name:s.name,bpm:s.bpm,solo:-1,on:[true,true,true],send:[],channels:[],
+    fx:[...(s.fx||[42,50,0,740,23,44])],grind:[...(s.grind||[36,48,920,42,7400,38])],
+    stereo:[...(s.stereo||[64,0])],bypass:false,muteGrind:false,muteSide:false};
+  const muted=[[55,160,17,142,0],[49,0,4,299,0],[1960,54,0,65,0]];
+  for(const [i,key] of ['a','b','c'].entries()){
+    const layer=s[key]||muted[i],q=channel(i),opts=layer[6]||{};
+    p[key]=layer.slice(0,5);
+    if(layer[5])q.shape=layerShapes[i].indexOf(layer[5]);
+    if(opts.sat){q.clip=clippers.indexOf(opts.sat[0]);q.drive=opts.sat[1]}
+    if(opts.color)q.color=noiseColors.indexOf(opts.color);
+    if(opts.voices)[q.count,q.stack,q.cents,q.pan]=opts.voices;
+    for(const k of ['fold','widen','sideDrive','anchor'])if(k in opts)q[k]=opts[k];
+    if(opts.scan){
+      const [mode,time,target,start=0,end=100]=opts.scan,scale=q.shape===brownShape?64:100;
+      Object.assign(q.scan,{mode,time,start:start/scale,end:end/scale});
+      if(target)q.scan.target=pitchedShapes.indexOf(target);
+    }
+    if(q.scan.target===q.shape)q.scan.target=0;
+    q.direct=opts.dry!==0;q.grind=!!opts.g;
+    q.levels=[opts.dry||100,opts.f||100,opts.g||100];
+    p.send.push(!!opts.f);p.channels.push(q);
+  }
+  return p;
+}
+
+const notes=[
+ 'Try Gap at 50% for a true offbeat, then reverse Motion. The bass keeps its pitch while its harmonics move.',
+ 'All three layers share one folder. Switch off the texture send to hear how the ring changes the whole attack.',
+ 'Lengthen Rise to push the bass towards the next hit. Sweep Focus to shift the accent in the distorted tail.',
+ 'Only Texture feeds the folder. Bring up the bass level to add a clean fundamental under the ringing metal.',
+ 'Solo Bass and switch between one and seven saws. Listen in Side to hear what the clean sub leaves out.',
+ 'Grind takes the punch and plate together. Bypass it to hear the bass go through the Reanimator alone with the direct layers.',
+ 'The rising triangle feeds both circuits. Turn Direct off on Bass to hear just the two returns during the swell.',
+ 'Nine detuned spring strikes hit both effects together. Try reducing Rectify to bring back the lower ring.',
+ 'Solo C and compare Brown with White. Bring back all three layers to hear how the low wash meets the FM tail.',
+ 'The sync sweep hits Grind with a pink burst. Solo A and step through the waveforms while the loop runs.',
+ 'The vowel peaks follow Bass Tune. Compare FM growl with Vowel on the same rising tail.',
+ 'A short white burst hits both effects. Switch to Pink or Brown to soften the top.',
+ 'Solo B. Compare Hold with Sweep to hear the pitched Brown Noise move after Gap. Drag Start in Hold to audition one frame.',
+ 'A scans backward through Brown Noise in 48 ms. Bypass Grind to isolate the pitched grain in the attack.',
+ 'Five bass voices scan out and back together. Try a short span, then move End farther from Start.',
+ 'A moves from sine to hard sync. B moves from octave to vowel and back. Solo each one to hear its own timing.',
+ 'A 49 Hz sine under a heavily folded tail. Listen in Side and toggle Bypass Widen. Try B Side Drive with the Reanimator Drive left at 3%.',
+ 'A drives Grind. C keeps a soft stereo edge while the saw tail breaks up. Raise Texture Side Drive to roughen just the plate.',
+ 'The Brown Noise tail swells after Gap and scans back to the starting frame. Turn B Widen down to isolate the return in Side with B soloed.',
+ 'Listen to the spring and white noise spread across the top. Bypass Widen to leave the resonator through the folder alone in Side.',
+ ...additions.map(s=>s.tip)
+];
+function channel(i){
+  return {shape:0,count:1,stack:75,cents:[12,23,17][i],pan:90,fold:0,widen:0,sideDrive:0,
+    clip:i,drive:0,anchor:i===1,direct:true,grind:false,levels:[100,100,100],color:0,
+    scan:{mode:'hold',start:0,end:1,time:i===0?55:155,target:pitchedShapes.indexOf(i===0?'FM growl':'Vowel')}};
+}
+function patchAt(i) { return Object.assign(factoryPatch(i),processorDefaults()); }
+function factoryPatch(i) {
+  if(i>=20)return makeStudy(additions[i-20]);
+  const p={...JSON.parse(JSON.stringify(patches[i%4])), on:[true,true,true], bypass:false,
+    channels:[0,1,2].map(channel),grind:[48,65,880,35,6100,54],muteGrind:false,muteSide:false,solo:-1};
+  if(i<4)return p;
+  const [a,b,c]=p.channels;
+  p.name=banks[Math.floor(i/4)][i%4];
+  if(i===4){
+    Object.assign(a,{drive:32});
+    Object.assign(b,{shape:2,count:7,cents:31,drive:25,levels:[88,67,100]});
+    Object.assign(c,{shape:1,grind:true,drive:17,levels:[80,100,48]});
+    p.stereo=[90,7];p.fx=[66,72,15,820,63,59];p.grind=[33,51,1700,30,6800,38];
+  }else if(i===5){
+    Object.assign(a,{count:3,drive:46,grind:true,levels:[85,100,55]});
+    Object.assign(b,{clip:3,drive:47,levels:[100,77,100]});
+    Object.assign(c,{shape:2,count:5,drive:42,grind:true,levels:[45,45,73]});
+    p.send=[false,true,false];p.grind=[75,62,545,64,4300,49];p.fx[5]=46;
+  }else if(i===6){
+    Object.assign(a,{shape:1,drive:22});
+    Object.assign(b,{shape:1,count:5,fold:34,drive:19,grind:true,levels:[81,40,52]});
+    Object.assign(c,{direct:false,grind:true});
+    p.stereo=[85,13];p.grind=[44,81,332,58,3850,45];p.fx[5]=46;
+  }else if(i===7){
+    Object.assign(a,{clip:3,drive:42});
+    Object.assign(c,{shape:3,count:9,cents:34,drive:37,grind:true,levels:[73,64,65]});
+    p.c=[598,20,7,238,76];p.stereo=[98,9];p.grind=[56,86,1250,76,7300,46];p.fx[5]=47;
+  }else if(i===8){
+    a.shape=pitchedShapes.indexOf('Octave');
+    Object.assign(b,{shape:pitchedShapes.indexOf('FM growl'),count:3,cents:16,stack:48});
+    Object.assign(c,{color:3,grind:true,levels:[72,100,60]});
+    p.c=[420,92,9,245,80];p.fx=[29,56,12,690,33,42];p.grind=[34,24,370,41,2700,35];
+  }else if(i===9){
+    Object.assign(a,{shape:pitchedShapes.indexOf('Hard sync'),drive:14,grind:true});
+    b.shape=pitchedShapes.indexOf('Square');
+    Object.assign(c,{color:2,shape:2,grind:true,levels:[74,100,54]});
+    p.c=[510,65,20,180,69];p.send=[false,true,false];p.fx[5]=41;
+    p.grind=[46,32,1180,50,5700,36];
+  }else if(i===10){
+    Object.assign(b,{shape:pitchedShapes.indexOf('Vowel'),count:3,cents:12,stack:36});
+    c.color=1;p.fx=[18,42,18,1190,25,35];p.stereo=[85,9];
+  }else if(i===11){
+    Object.assign(a,{shape:pitchedShapes.indexOf('FM growl'),drive:18});
+    Object.assign(c,{color:1,grind:true,levels:[67,100,64]});
+    p.c=[1040,54,3,118,81];p.fx[5]=43;p.grind=[40,80,2650,51,9300,33];
+  }else if(i===12){
+    b.shape=brownShape;
+    Object.assign(b.scan,{mode:'sweep',start:3/64,end:23/64,time:146});
+    p.fx=[57,34,8,735,59,76];p.stereo=[78,9];
+  }else if(i===13){
+    Object.assign(a,{shape:brownShape,drive:36,grind:true});
+    Object.assign(a.scan,{mode:'sweep',start:52/64,end:43/64,time:48});
+    p.send=[false,true,false];p.c[4]=37;p.fx[5]=42;
+    p.grind=[62,49,1140,46,6900,49];
+  }else if(i===14){
+    Object.assign(b,{shape:brownShape,count:5,stack:56,cents:21,drive:18});
+    Object.assign(b.scan,{mode:'return',start:11/64,end:31/64,time:202});
+    p.fx=[49,41,23,1260,45,63];p.stereo=[87,11];
+  }else if(i===15){
+    Object.assign(a.scan,{mode:'sweep',time:55,target:pitchedShapes.indexOf('Hard sync')});
+    b.shape=pitchedShapes.indexOf('Octave');
+    Object.assign(b.scan,{mode:'return',time:207,target:pitchedShapes.indexOf('Vowel')});
+    p.b=[53,26,34,265,80];p.c[4]=31;p.send=[false,true,false];p.fx[5]=39;
+  }else if(i===16){
+    // Keep the 200 BPM Frenchcore timing. Fold a bright single bass voice,
+    // give it almost no return drive and keep the clean 49 Hz sine under it.
+    Object.assign(a,{widen:12,sideDrive:18});
+    Object.assign(b,{fold:92,widen:78,sideDrive:48});
+    Object.assign(c,{widen:46,sideDrive:12});
+    p.fx=[91,86,9,735,3,69];p.stereo=[72,5];
+  }else if(i===17){
+    Object.assign(a,{drive:31,grind:true,widen:34,sideDrive:64});
+    Object.assign(b,{shape:2,widen:26,sideDrive:76});
+    Object.assign(c,{shape:2,color:2,widen:73,sideDrive:9});
+    p.send=[false,true,false];p.fx=[56,-72,-19,520,38,51];
+    p.grind=[65,27,1050,32,5700,31];p.stereo=[70,8];
+  }else if(i===18){
+    Object.assign(b,{shape:brownShape,widen:82,sideDrive:52});
+    Object.assign(b.scan,{mode:'return',start:16/64,end:55/64,time:215});
+    Object.assign(c,{color:3,widen:28,sideDrive:32});
+    p.fx=[65,64,5,890,11,45];p.stereo=[87,11];
+  }else if(i===19){
+    Object.assign(a,{widen:19,sideDrive:27});
+    Object.assign(c,{shape:3,color:1,widen:80,sideDrive:77});
+    p.c=[710,45,12,228,70];p.fx=[62,-56,42,1800,37,35];p.stereo=[78,0];
+  }
+  for(const q of [a,b])if(q.shape===q.scan.target)q.scan.target=0;
+  return p;
+}
+// A direct path and three parallel pairs of excess detectors.
+// Moving the middle knee *against* the outer two changes the shape within a hit.
+function knees(m) { return [1+.32*m,3-.60*m,5+.70*m]; }
+function fold(x,m,bias) {
+  const u=x+bias, a=Math.abs(u);
+  const h=a-2*Math.max(0,a-(1+.32*m))+2*Math.max(0,a-(3-.60*m))-2*Math.max(0,a-(5+.70*m));
+  return (u<0?-h:h)-bias;
+}
+// Biquad prototypes. Q=1/sqrt(2) for the low and high pass sections.
+function filter(kind,hz,q=Math.SQRT1_2) {
+  const w=tau*hz/fs, k=Math.cos(w), s=Math.sin(w)/(2*q), g=1/(1+s);
+  const b0=(kind==='bp'?s:kind==='hp'?(1+k)/2:(1-k)/2)*g;
+  const b1=kind==='bp'?0:kind==='hp'?-2*b0:2*b0, b2=kind==='bp'?-b0:b0;
+  const a1=-2*k*g, a2=(1-s)*g;
+  let z1=0,z2=0;
+  return x=>{ const y=b0*x+z1; z1=b1*x-a1*y+z2; z2=b2*x-a2*y; return y; };
+}
+// Smooth the discontinuities of the two sharp sources before the nonlinear stages.
+function edge(t,w){
+  if(t<w){const x=t/w;return 2*x-x*x-1}
+  if(t>1-w){const x=(t-1)/w;return x*x+2*x+1}
+  return 0;
+}
+function oscillator(shape,phase,step,position=0){
+  if(!shape)return Math.sin(tau*phase);
+  const t=phase-Math.floor(phase);
+  if(shape===brownShape)return brownSample(t,step,position);
+  if(shape===1)return 1-4*Math.abs(t-.5);
+  if(shape===2)return 2*t-1-edge(t,step);
+  if(shape===3)return (t<.35?1:-1)+edge(t,step)-edge((t+.65)%1,step)+.30;
+  const data=cycles[shape-basicShapes.length],pos=t*tableSize;
+  const k=Math.min(tableSize-1,Math.floor(pos));
+  return data[k]+(pos-k)*(data[k+1]-data[k]);
+}
+// Noise runs at the oversampled rate, once per hit, independently of the
+// pitched oscillators. Each render starts with the same seed for comparisons.
+function noiseSource(color,ring){
+  let seed=127;
+  function white(){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    return seed/2147483648-1;
+  }
+  if(!color){
+    const grit=filter('bp',Math.min(8000,ring*2.7),.9);
+    return ()=>grit(white())*3.1;
+  }
+  const hp=filter('hp',38);
+  if(color===1){
+    const lp=filter('lp',16500);
+    return ()=>hp(lp(white()))*1.65;
+  }
+  // Brown uses one leaky integrator. Pink sums the same process at octave
+  // intervals, weighting each pole to contribute equal noise power.
+  const poles=[];
+  for(let f=24;f<=(color===2?24576:24);f*=2){
+    const a=1-Math.exp(-tau*f/fs);
+    poles.push({a,gain:Math.sqrt((2-a)/a),value:0});
+  }
+  const gain=color===2?.094:1.04;
+  return ()=>{
+    const x=white();
+    let sum=0;
+    for(const pole of poles){
+      pole.value+=pole.a*(x-pole.value);
+      sum+=pole.gain*pole.value;
+    }
+    return gain*hp(sum);
+  };
+}
+function metal(shape,t){
+  if(shape===1)return .62*Math.sin(t)+.36*Math.sin(2.01*t)+.21*Math.sin(3.76*t);
+  if(shape===2)return .51*Math.sin(t)+.38*Math.sin(1.59*t)+.33*Math.sin(2.71*t);
+  if(shape===3)return .52*Math.sin(t)+.43*Math.sin(1.071*t)+.29*Math.sin(2.49*t);
+  return .69*Math.sin(t)+.46*Math.sin(t*1.467);
+}
+// Each saturator is after the local source and before the amplitude envelope.
+// The original rounded A and C stages remain in circuit with Drive at zero.
+function shaper(i,q){
+  const d=q.drive*.01;
+  return x=>{
+    const orig=i===0?Math.tanh(2.4*x):i===2?Math.tanh(1.7*x):x;
+    if(!d)return orig;
+    const v=x*(1+10*d);
+    let hot;
+    switch(q.clip){
+      case 0: hot=clamp(v,-1,1);break;
+      case 1: hot=v>0?.66*Math.tanh(v*1.55):Math.tanh(v*.77);break;
+      case 2: hot=Math.sign(v)*Math.tanh(5*Math.max(0,Math.abs(v)-.85*d));break;
+      default: hot=v/(1+Math.abs(v))*(1+1/(1+10*d));
+    }
+    return orig+(hot-orig)*Math.sqrt(d);
+  };
+}
+// Reset every head on the trigger. A follows the integral of the pitch sweep,
+// B starts at Gap, C multiplies the resonant frequencies but leaves noise centered.
+function layer(i,q){
+  const ratios=[[],[1],[.39,1],[.23,.59,1],[.16,.41,.69,1]][(q.count-1)/2];
+  const heads=[], amount=.008*q.stack, drive=shaper(i,q);
+  const phases=[.14,-.18,.39,-.39,-.11,.26,-.32,.095];
+  if(amount)ratios.forEach((f,j)=>{
+    for(const sign of [-1,1])heads.push({
+      r:2**(sign*f*q.cents/1200),phase:phases[heads.length]*(i===0?.34:1),
+      pan:sign*(j%2?-1:1)*(.36+.64*f)*q.pan*.01
+    });
+  });
+  const norm=1/Math.sqrt(1+heads.length*amount*amount);
+  const sample=(t,dt,position)=>{
+    const x=i===2?metal(q.shape,tau*t):scanSample(q,t,dt,position);
+    if(!q.fold)return x;
+    const u=x*(1+.06*q.fold);
+    return 1-Math.abs(((u+13)%4)-2);
+  };
+  // Reuse a single pair throughout the oversampled render.
+  const out={m:0,s:0};
+  return (amp,t,dt,seconds,noiseMix=0,noise=0,air=0)=>{
+    if(!amp){out.m=out.s=0;return out}
+    const position=i===2?0:scanPosition(q.scan,seconds);
+    let m=sample(t,dt,position),s=0;
+    for(const h of heads){
+      const x=amount*sample(t*h.r+h.phase,dt*h.r,position);
+      m+=x;s+=h.pan*x;
+    }
+    m=norm*m*(1-noiseMix)+noiseMix*noise+air;s*=norm*(1-noiseMix);
+    out.m=amp*drive(m);
+    out.s=s?amp*.5*(drive(m+s)-drive(m-s)):0;
+    return out;
+  };
+}
+// A second parallel path. Rectification introduces an octave, then a
+// resonant band is driven into a symmetrical hard clipper. Remove DC and lows.
+// Pick a circuit for each return independently. Loading an example is the
+// only action here that changes the underlying sound or routing.
+const circuitExamples={
+ 'fonderie':['Reanimated',0,{fonderie:true}],
+ 'hot-iron':['Hot iron',0,{fonderie:true,ramp:[0,9,100,770,20,-15]}],
+ 'furnace':['Industrial',1,{fonderie:true,ramp:[25,9,100,900,18,-8],profile:1}],
+ 'split-grind':['Zaag teeth',46,{splitGrind:true,split:[61,470,72,65,6200]}],
+ 'split-steel':['Steel press',5,{splitGrind:true,split:[39,1480,51,86,8500]}],
+ 'twin-bus':['Both · Talk box',59,{fonderie:true,ramp:[56,15,85,590,14,-11],profile:2,splitGrind:true,split:[45,820,49,71,5100]}],
+ 'sag':['Sag kick',16,{fonderie:true,sag:160,sagUs:3200}],
+ 'sag-iron':['Sag iron',1,{fonderie:true,sag:300,sagUs:46091}],
+ 'sag-scrap':['Sag scrap',7,{sag:160,sagUs:14000}],
+ 'sag-zaag':['Sag zaag',46,{splitGrind:true,sag:110,sagUs:4000}],
+ 'sag-choke':['Sag choke',33,{splitGrind:true,sag:-100,sagUs:13000}],
+ 'sag-chain':['Sag chain',45,{fonderie:true,splitGrind:true,sag:160,sagUs:10000}],
+ 'sag-bite':['Industrial · Bite only',1,{fonderie:true,ramp:[25,9,100,900,18,-8],profile:1,sag:160,sagUs:10000,sagRoute:2}]
+};
+// Alternate Fracas processors. Keep the two sends, levels and stereo path shared.
+// Shapes use the same units as the Fonderie playground (slope is per cycle).
+const rampParams=[
+ ['Fold',0,100,'%','Cross up to four alternating thresholds. Zero passes the input to Bite and Heat.'],
+ ['Slope',2,60,'×','Ramp speed follows pitch. Low slopes round the edges. High slopes expose each reversal.',true],
+ ['Motion',0,100,'%','Move alternate thresholds in opposite directions over the hit.'],
+ ['Bite',60,12000,' Hz','Choose the band to boost before clipping and cut after it. Raise Heat to bring in the boost.',true],
+ ['Heat',0,36,' dB','Drive the first clipper. A second clipper fades in between 12 and 18 dB.']
+];
+const splitParams=[
+ ['Push',0,100,'%','Drive both bands into saturation.'],
+ ['Split',120,3500,' Hz','Hand off from the weight of the body to the teeth of the transient.',true],
+ ['Body',0,100,'%','Thicken the lower band with asymmetric saturation.'],
+ ['Teeth',0,100,'%','Bend the upper band back on itself. High settings give metallic overtones.'],
+ ['Tone',800,14000,' Hz','Roll off the treble after recombining the bands.',true]
+];
+// Name, emphasis in dB, Q and final low-pass frequency.
+const driveProfiles=[['Frenchcore',12,1,7000],['Industrial',12,2,7500],['Zaag',15,1.2,6500],
+ ['DnB',7,.8,12000],['Techno',7,.7,3500],['Tom',4,.8,8000],['Snare',6,.8,14000],['Hat',6,.8,18000],['Kick',5,.7,7000]];
+function processorDefaults(){
+  return {sag:0,sagUs:120000,sagRoute:1,fonderie:false,splitGrind:false,ramp:[80,9,100,770,2,0],profile:0,split:[55,640,68,58,6200]};
+}
+// Tabasseur drive SAG (Eurozic base/sag.hpp and drive/drive.hpp).
+// One pair of knobs, separate held peak and envelope per wet bus. The
+// audio here already runs at 4x, so measure release and hold in 4x samples.
+function sagStage(percent,timeUs,sampleRate=fs){
+  if(!percent)return null;
+  const amount=percent*.01,ceiling=2**(4+2*Math.max(1,amount));
+  const fall=Math.min(1,1e6/(timeUs*sampleRate)),stand=2*sampleRate,release=1/stand;
+  let peak=0,env=0,held=0;
+  return x=>{
+    const a=Math.abs(x);
+    if(a>peak){peak=a;held=stand}
+    else if(held>0)held--;
+    else peak+=(a-peak)*release;
+    env=a>env?a:env+(a-env)*fall;
+    const top=Math.max(peak,.0001);
+    if(amount>0){
+      const boost=clamp(top/Math.max(env,top/ceiling),1,ceiling);
+      return x*(1+amount*(boost-1));
+    }
+    const gate=Math.min(1,4*env/top);
+    return x*Math.max(0,1+amount*(1-gate*gate));
+  };
+}
+function reanimate([fold,slope,motion]){
+  const depth=3.1*fold/100,wet=Math.min(1,fold/8);
+  let y=0;
+  return (x,env,pitch,u)=>{
+    const mv=(2*u-1)*motion/100,a=Math.abs(x)*(.9+depth*(1-u));
+    const over=(a>.35*(1+.25*mv))+(a>1.3*(1-.18*mv))+(a>2.2*(1+.15*mv))+(a>3.1*(1-.12*mv));
+    const aim=over?Math.sign(x)*(over%2?1:-1):x;
+    const step=2*slope*pitch/fs;
+    y+=clamp(aim-y,-step,step);
+    return x+wet*(y*env-x);
+  };
+}
+function biteDrive([,,,bite,heat,cut],profile,sagBand=null){
+  const [,boost,q,hz]=driveProfiles[profile],db=d=>10**(d/20);
+  const pre=filter('bp',bite,q),post=filter('bp',bite,q),tone=filter('lp',hz);
+  const g=db(heat),k=db(boost*Math.min(1,heat/6))-1,c=1-db(cut),two=clamp((heat-12)/6),g2=db(heat-10);
+  return x=>{
+    const band=pre(x);
+    let z=Math.tanh(g*(x+k*(sagBand?sagBand(band):band)));
+    z-=c*post(z);
+    if(two)z+=two*(Math.tanh(g2*z)-z);
+    return tone(z);
+  };
+}
+function splitGrinder([push,hz,body,teeth,tone],level){
+  // The complementary high band is the residual. Only that band folds.
+  const pole=1-Math.exp(-tau*hz/fs),gain=10**(.014*push),weight=body*.01,edge=teeth*.01;
+  const hp=filter('hp',52),lp=filter('lp',tone),lo1=filter('hp',145),lo2=filter('hp',145);
+  let low=0;
+  return x=>{
+    const clean=hp(x);
+    low+=pole*(clean-low);
+    const warm=Math.tanh(low*gain*(.5+1.5*weight));
+    const top=Math.tanh((clean-low)*gain*(1+2*edge));
+    const grit=top+edge*(Math.sin((.5+2*edge)*Math.PI*top)-top);
+    const sum=(.45+.55*weight)*warm*(1+.36*weight*warm)+.83*grit;
+    return .0075*level*lo2(lo1(lp(sum)));
+  };
+}
+function grinder([push,octave,freq,res,cut,level]){
+  const hp=filter('hp',82),bp=filter('bp',freq,.65+res*.082);
+  const lp=filter('lp',cut),lo1=filter('hp',145),lo2=filter('hp',145);
+  const blend=octave*.01, pre=.85+push*.077;
+  return x=>{
+    const v=hp(x+blend*(Math.abs(x)-x));
+    const clip=clamp(pre*(v+4.4*bp(v)),-1,1);
+    return .0075*level*lo2(lo1(lp(clip)));
+  };
+}
+// A separate phase network and saturator for each Direct tap. This uses
+// Eurozic SideMaker's filter corners at 4x, with the amount AFTER the shaper.
+const sidePoles=[250,700,2000,5600].map(hz=>{
+  const t=Math.tan(Math.PI*hz/fs);
+  return (t-1)/(t+1);
+});
+function layerSide(q){
+  if(!q.direct||!q.levels[0]||!q.widen)return null;
+  const hp1=filter('hp',150,.5412),hp2=filter('hp',150,1.3066);
+  const z=new Float64Array(sidePoles.length);
+  const d=q.sideDrive*.01,amount=.0065*q.widen;
+  return input=>{
+    let x=hp2(hp1(input));
+    for(let i=0;i<sidePoles.length;i++){
+      const y=sidePoles[i]*x+z[i];
+      z[i]=x-sidePoles[i]*y;
+      x=y;
+    }
+    return amount*(x+d*(Math.tanh((1+9*d)*x)-x));
+  };
+}
+// Additional pages share this schema with the panel, editor and firmware.
+// Each row holds label, default, min, max, unit, help, optional choices.
+const motionFields={
+  vstart:['Vowel in',0,0,100,'%','Start of the continuous U → O → A → E → I morph.'],
+  vend:['Vowel out',100,0,100,'%','Final vowel. Sweep in either direction without changing the note.'],
+  vtime:['Morph',360,10,1600,' ms','Time from the first vowel to the last.'],
+  resonance:['Resonance',62,0,100,'%','Narrow the two moving formant bands.'],
+  formant:['Formants',0,0,100,'%','Blend the two filtered bands into B. Use a bright source such as Saw.'],
+  slide:['Pitch mode',0,0,2,'','Glide restarts B at each note. Legato holds the envelope and keeps oscillator phase.',['Reset','Glide','Legato']],
+  interval:['Interval',12,-19,24,' st','Pitch change in semitones. The four-beat audition returns to the root.'],
+  glide:['Glide',240,1,900,' ms','Travel time to each new pitch.'],
+  metal:['Metal',100,5,500,'%','Metal decay as a fraction of C Length.'],
+  tail:['Noise tail',100,5,500,'%','Noise decay as a fraction of C Length, after the rise.'],
+  attack:['Noise rise',0,0,1500,' ms','Fade in just the noise. At zero the original fast attack is preserved.'],
+  curve:['Curve',1,1,4,'×','Shape of the rising noise. Higher values move the swell toward the end.'],
+  rattle:['Rattle',0,0,100,'%','Break the noise into irregular chain impacts.'],
+  closeat:['Close at',0,0,1800,' ms','Fade both C sources from this point after their onset. Zero disables timed choke.'],
+  choke:['Choke',12,1,180,' ms','Time to silence C after a manual or timed close.'],
+  sendA:['Send A',0,0,100,'%','Punch into the delay before the Dry switch and analog effects.'],
+  sendB:['Send B',0,0,100,'%','Bass into the delay before the Dry switch and analog effects.'],
+  sendC:['Send C',0,0,100,'%','Texture into the delay before the Dry switch and analog effects.'],
+  division:['Division',2,0,3,'','Delay time follows the quarter-note tempo.',['1/16','1/8','1/8 dot','1/4']],
+  feedback:['Feedback',52,0,90,'%','Filtered signal fed back for the next repeat. Zero gives one echo.'],
+  highpass:['Low cut',125,20,1200,' Hz','Remove sub energy from every pass.'],
+  lowpass:['High cut',3700,180,16000,' Hz','Darken each repeat.'],
+  echo:['Return',56,0,100,'%','Mix the filtered mono return into Mid. Set a send above zero to hear it.']
+};
+const motionDefaults=()=>Object.fromEntries(Object.entries(motionFields).map(([k,d])=>[k,d[1]]));
+const motionDemos={
+  2:['Talk box',59,{formant:94,vtime:354}],
+  4:['Long slide',71,{slide:2,glide:285}],
+  6:['Dub tail',51,{sendB:90,feedback:63,highpass:48,lowpass:1250,echo:70}],
+  10:['Pedal shut',24,{tail:380,metal:300,closeat:264,choke:12}],
+  11:['Rivet ride',30,{metal:118,tail:400,rattle:89}],
+  13:['Backsplash',35,{metal:35,attack:525,curve:3,tail:136}]
+};
+function applyMotionDemo(p,num){
+  p.mods={...motionDefaults(),...motionDemos[num][2]};
+  if(num===2){
+    p.channels[1].shape=2;
+    Object.assign(p.channels[1].scan,{mode:'hold',start:0});
+  }
+  if(num===6)p.c[4]=0; // Replace the delayed bell with real repeats.
+  if(num===13){p.b[4]=0;p.c[1]=100;p.c[2]=0}
+}
+const vowelHz=[[285,750],[460,900],[870,1250],[540,1850],[310,2320]];
+function vocalFilter(x){
+  const k=1/(3+.13*x.resonance);
+  // TPT bandpass with time-varying frequency, after the unison sum.
+  function band(){
+    let z1=0,z2=0;
+    return (v,hz)=>{
+      const g=Math.PI*hz/fs, a=1/(1+g*(g+k)),bp=a*(z1+g*(v-z2)),lp=z2+g*bp;
+      z1=2*bp-z1;z2=2*lp-z2;
+      return k*bp;
+    };
+  }
+  const first=band(),second=band();
+  return (v,age)=>{
+    const f=.04*(x.vstart+(x.vend-x.vstart)*clamp(age*1000/x.vtime));
+    const i=Math.min(3,Math.floor(f)),a=vowelHz[i],b=vowelHz[i+1];
+    const y=first(v,a[0]+(b[0]-a[0])*(f-i))+1.35*second(v,a[1]+(b[1]-a[1])*(f-i));
+    return v+x.formant*.01*(.85*Math.tanh(5*y)-v);
+  };
+}
+function splitTexture(x){
+  return x.metal!==100||x.tail!==100||x.attack||x.rattle||x.closeat;
+}
+function textureMotion(x,length,noiseMix){
+  const metal=x.metal*length*.00001,tail=x.tail*length*.00001,rise=x.attack*.001;
+  let next=0,hit=0,seed=139;
+  return (t,hiss)=>{
+    const z=t/metal,w=Math.max(0,t-rise)/tail;
+    const gate=x.closeat?clamp(1-(1000*t-x.closeat)/x.choke):1;
+    const ring=clamp(t/.00016)*Math.exp(-3.9*z)*clamp((1-z)*8);
+    let air=(rise?clamp(t/rise)**x.curve:clamp(t/.00016))*Math.exp(-3.9*w)*clamp((1-w)*8);
+    if(x.rattle){
+      if(t>=next){
+        seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+        next=t+.004+.016*(seed/4294967296);hit=1;
+      }
+      air*=1+x.rattle*.01*(1.9*hit-1);hit*=1-240/fs;
+    }
+    const env=Math.max(ring,air)||1;
+    return [env*gate,ring/env*(1-noiseMix),air/env*noiseMix*hiss];
+  };
+}
+function echoBus(x,beat){
+  const length=Math.round(beat*rate*[.25,.5,.75,1][x.division]);
+  const delay=new Float32Array(length),hp=1-Math.exp(-tau*x.highpass/rate),lp=1-Math.exp(-tau*x.lowpass/rate);
+  const a=filter('lp',15800,.5412),b=filter('lp',15800,1.3066);
+  let dark=0,dc=0,cursor=0;
+  return {length,send:(m,n,o)=>b(a(.004*(x.sendA*m+x.sendB*n+x.sendC*o))),
+    process(input){
+      dark+=lp*(delay[cursor]-dark);dc+=hp*(dark-dc);
+      const wet=dark-dc;
+      delay[cursor]=clamp(input+wet*x.feedback*.01,-1,1);
+      cursor=(cursor+1)%length;
+      return wet*x.echo*.01;
+    }};
+}
+function render(p,external=null,captureLayers=false,cycle=false) {
+  const beatFrames=Math.round(60*rate/p.bpm),beat=beatFrames/rate;
+  const x=p.mods||motionDefaults();
+  const [fa,drop,fall,da,va]=p.a, [fb,gap,attack,db,vb]=p.b, [fc,noise,lag,dc,vc]=p.c;
+  const [gain,move,shift,hz,drive,ret]=p.fx;
+  const [A,B,C]=p.on.map((on,i)=>on&&(p.solo<0||p.solo===i));
+  const moving=B&&vb&&x.slide, extended=C&&vc&&splitTexture(x);
+  const texture=extended?textureMotion(x,dc,noise*.01):null;
+  const formants=B&&x.formant?vocalFilter(x):null;
+  const echo=x.echo&&(x.sendA||x.sendB||x.sendC)?echoBus(x,beat):null;
+  let cEnd=Math.max(dc*x.metal*.01,dc*x.tail*.01+x.attack);
+  if(x.closeat)cEnd=Math.min(cEnd,x.closeat+x.choke);
+  const textureFrames=extended?Math.ceil((lag+cEnd)*rate*.001):0;
+  // A texture-only loop waits for the next whole beat after its decay.
+  const textureCycle=(!A||!va)&&(!B||!vb)?Math.ceil(textureFrames/beatFrames)*beatFrames:0;
+  const n=Math.max(moving?beatFrames*4:beatFrames,cycle?textureCycle:textureFrames);
+  const wet=echo?new Float32Array(n+9*echo.length):null;
+  const period=(wet&&!cycle?wet.length:n)/rate;
+  const [aLayer,bLayer,cLayer]=p.channels.map((q,i)=>layer(i,q));
+  const [ma,mb,mc]=p.channels.map(q=>q.direct?q.levels[0]/100:0);
+  const [xa,xb,xc]=p.channels.map((q,i)=>p.send[i]?q.levels[1]/100:0);
+  const [ga,gb,gc]=p.channels.map(q=>q.grind?q.levels[2]/100:0);
+  const grind=!p.muteGrind&&p.grind[5]&&(ga||gb||gc)?(p.splitGrind?splitGrinder(p.split,p.grind[5]):grinder(p.grind)):null;
+  const ramp=p.fonderie?reanimate(p.ramp):null;
+  const scope=ramp?[new Float32Array(n),new Float32Array(n)]:null;
+  const sub1=filter('hp',155),sub2=filter('hp',155);
+  const color1=filter('lp',15800,.5412),color2=filter('lp',15800,1.3066);
+  const unison=new Float32Array(n);
+  const panActive=p.channels.some(q=>q.count>1&&q.pan&&q.stack&&q.direct);
+  const [sa,sb,sc]=p.muteSide?[]:p.channels.map(layerSide);
+  const localSide=sa||sb||sc?new Float32Array(n):null;
+  const sideLP1=filter('lp',15800,.5412),sideLP2=filter('lp',15800,1.3066);
+  const delay=beat*gap/100;
+  const lenB=moving?beat*4-delay:Math.min(db*.001,beat-delay);
+  let phase=0,from=0,dest=0,ratio=1,event=0,onset=delay;
+  const events=[beat,beat*2.5];
+  const target=2**(x.interval/12);
+  const sweep=fall*.001, bend=move*.01, bias=shift*.005;
+  const hp1=filter('hp',120),hp2=filter('hp',120);
+  const bp=filter('bp',hz,2.1), tone=filter('lp',6800);
+  const dcBlock=filter('hp',14), low1=filter('lp',15800,.5412),low2=filter('lp',15800,1.3066);
+  const tap1=filter('lp',15800,.5412),tap2=filter('lp',15800,1.3066);
+  const nextNoise=noiseSource(p.channels[2].color,fc);
+  const total=wet&&!cycle?wet.length:n;
+  const audio=new Float32Array(total), motion=new Float32Array(total), send=new Float32Array(n);
+  // Optional scope taps, after the envelopes and before the route switches.
+  const taps=captureLayers?[0,1,2].map(()=>new Float32Array(total)):null;
+  const returnGain=p.bypass?0:ret*.0088;
+  const sagF=returnGain&&(xa||xb||xc)?sagStage(p.sag,p.sagUs):null;
+  // One F detector per hit. Move it before Fold, after Fold (default),
+  // or into the parallel Bite / Focus boost before the first clipper.
+  const sagIn=p.sagRoute===0?sagF:null,sagBand=p.sagRoute===2?sagF:null;
+  const sagDrive=sagIn||sagBand?null:sagF;
+  const heat=ramp?biteDrive(p.ramp,p.profile,sagBand):null;
+  const sagG=grind?sagStage(p.sag,p.sagUs):null;
+  // Keep the classic B clock unless the new level or solo removes its send.
+  const followB=xb>0&&(p.solo<0||p.solo===1);
+  const rise=Math.min(.82*lenB,attack*.001);
+  const ampA=A?va*.01:0,ampB=B?vb*.01:0,ampC=C&&!p.muteTexture?vc*.01:0;
+  for(let i=0;i<n*os;i++){
+    const t=i/fs, b=t-delay;
+    // The trigger restarts both pitches. A has a fast snap over a slower drop.
+    const u=t*1000/da;
+    const ea=clamp(t/.00028)*Math.exp(-2.8*u)*clamp((1-u)*7);
+    const pitchA=fa*t+drop*sweep*(1-Math.exp(-t/sweep))+1.16*(1-Math.exp(-t/.0013));
+    const freqA=fa+drop*Math.exp(-t/sweep)+1.16/.0013*Math.exp(-t/.0013);
+    const a=aLayer(ampA*ea,pitchA,freqA/fs,t);
+    const v=clamp(b/lenB);
+    let age=b,envPos=v,noteRise=rise;
+    if(moving&&b>=0){
+      if(t>=events[event]){
+        from=ratio;dest=event?1:target;onset=events[event++];
+      }
+      if(event)ratio=from+(dest-from)*clamp((t-onset)*1000/x.glide);
+      if(x.slide===1){
+        age=t-onset;
+        const span=Math.min(db*.001,(events[event]||4*beat)-onset);
+        envPos=clamp(age/span);noteRise=Math.min(.82*span,attack*.001);
+      }
+    }
+    const eb=clamp(age/noteRise)*(.99-.28*envPos)*clamp((1-envPos)*6);
+    const cycles=moving?phase:fb*b;
+    const sine=Math.sin(tau*cycles);
+    const bass=bLayer(ampB*eb,cycles,fb*ratio/fs,age);
+    if(moving&&b>=0)phase+=fb*ratio/fs;
+    if(formants&&b>=0)bass.m=formants(bass.m,age);
+    const fundamental=ampB*eb*sine;
+    const directB=p.channels[1].anchor?fundamental+sub2(sub1(bass.m-fundamental)):bass.m;
+    // A resonant strike and an inharmonic partner share a filtered noise burst.
+    const hiss=nextNoise();
+    const strike=t-lag*.001,z=strike*1000/dc;
+    const ec=clamp(strike/.00016)*Math.exp(-3.9*Math.max(0,z))*clamp((1-z)*8);
+    let c,envC=ec;
+    if(texture&&strike>=0){
+      const [gate,metalScale,air]=texture(strike,hiss);
+      envC=gate;
+      c=cLayer(ampC*gate,fc*strike,fc/fs,strike,1-metalScale,0,air);
+    }else c=cLayer(ampC*ec,fc*strike,fc/fs,strike,noise*.01,hiss);
+    const toEcho=echo?echo.send(a.m,bass.m,c.m):0;
+    const m=bend*(2*(followB?v:clamp(t/(Math.min(beat,Math.max(da,dc+lag)*.001))))-1);
+    // Browser file input replaces only the B send. Keep the oscillator on its direct out.
+    let srcB=bass.m;
+    if(external && b>=0) {
+      const j=b*rate,k=Math.floor(j),s=external[k]||0;
+      srcB=ampB*eb*(s+(j-k)*((external[k+1]||0)-s));
+    }
+    const rawF=xa*a.m+xb*srcB+xc*c.m;
+    const input=sagIn?sagIn(rawF):rawF;
+    let hot,ramped;
+    if(ramp){
+      // Follow the largest *envelope*, never the zero crossings of the bus.
+      const pa=xa*ampA*ea,pb=xb*ampB*eb,pc=xc*ampC*envC;
+      const owner=pc>Math.max(pa,pb)?2:pb>pa?1:0;
+      const progress=owner===0?clamp(u):owner===1?envPos:clamp(z);
+      const pitch=owner===0?freqA:owner===1?fb*ratio:fc;
+      const env=Math.max(pa,pb,pc);
+      ramped=ramp(input,env,env?pitch:0,progress);
+      hot=heat(sagDrive?sagDrive(ramped):ramped);
+    }else{
+      const folded=fold((.5+.075*gain)*input,m,bias);
+      const driven=sagDrive?sagDrive(folded):folded;
+      const band=bp(driven);
+      const peaked=driven+3.6*(sagBand?sagBand(band):band);
+      hot=tone(Math.tanh((.65+.058*drive)*peaked));
+    }
+    const foldedReturn=hp2(hp1(hot));
+    let returns=returnGain*foldedReturn;
+    if(grind){
+      const inputG=ga*a.m+gb*bass.m+gc*c.m;
+      returns+=grind(sagG?sagG(inputG):inputG);
+    }
+    const mix=.93*ma*a.m+.84*mb*directB+.52*mc*c.m+returns;
+    // The mix is linear. Output pad and end ramp belong to the audition tool.
+    const y=low2(low1(dcBlock(mix)));
+    const tap=tap2(tap1(returns));
+    const pan=panActive?color2(color1(.93*ma*a.s+.84*mb*bass.s+.52*mc*c.s)):0;
+    // Only linear operations follow the three independent Side drives.
+    const local=localSide?sideLP2(sideLP1(
+      (sa ? .93*ma*sa(a.m) : 0)+(sb ? .84*mb*sb(directB) : 0)+(sc ? .52*mc*sc(c.m) : 0)
+    )):0;
+    if(i%os===os-1) {
+      const j=(i+1)/os-1;
+      audio[j]=.40*clamp(y,-2.36,2.36)*clamp((n-1-j)/(rate*.004));
+      if(echo)wet[j]=echo.process(toEcho);
+      send[j]=.40*tap;
+      unison[j]=.40*pan;
+      if(localSide)localSide[j]=.40*local;
+      motion[j]=m;
+      if(scope){scope[0][j]=input;scope[1][j]=ramped}
+      if(taps){taps[0][j]=a.m;taps[1][j]=bass.m;taps[2][j]=c.m}
+    }
+  }
+  if(echo){
+    // One-shot prints the whole tail. For the steady loop, add echoes from
+    // preceding cycles at the same sample offset without slowing the beat.
+    for(let i=n;i<wet.length;i++)wet[i]=echo.process(0)*clamp((wet.length-1-i)/echo.length);
+    for(let i=0;i<wet.length;i++)audio[i%total]+=wet[i];
+    for(let i=0;i<total;i++)audio[i]=clamp(audio[i],-.944,.944);
+    motion.fill(motion[n-1],n);
+  }
+  return {audio,motion,delay,period,send,unison,localSide,taps,cycle,scope};
+}
+// The original kick remains Mid. Returns, unison and layer Side share one final filter.
+// A 1201-tap symmetric Blackman-Harris high-pass at 48 kHz. Stopband ends
+// at 240 Hz, transition midpoint 400 Hz. Store one half and the centre.
+const half=600;
+const highPass=Float64Array.from({length:half+1},(_,k)=>{
+  const a=Math.PI*k/half;
+  const win=.35875+.48829*Math.cos(a)+.14128*Math.cos(2*a)+.01168*Math.cos(3*a);
+  return k===0?1-800/rate:-win*Math.sin(tau*400*k/rate)/(Math.PI*k);
+});
+function spread(send,cents,unison=null,localSide=null){
+  const n=send.length, shifted=new Float32Array(n+2*half), side=new Float32Array(n);
+  const ratio=2**(cents/1200);
+  function read(j){
+    if(j<0||j>=n-1)return 0;
+    const k=Math.floor(j);
+    return send[k]+(send[k+1]-send[k])*(j-k);
+  }
+  // Both read heads reset per kick. The 8 ms offset keeps the faster one
+  // causal even at +20 cents for the longest supported beat (600 ms).
+  const end=n-2*half-1;
+  for(let i=0;i<end;i++){
+    const down=read(i/ratio),up=read((i-Math.max(.008*rate,n*.012))*ratio);
+    const fade=clamp((end-i)/(.006*rate));
+    // Keep the start of even a short texture hit. Like the effects, the
+    // generated Side runs through the full filter delay. FX tune skips it.
+    shifted[i+2*half]=(.60*(down-up)+(localSide?localSide[i]:0))*fade*fade*(3-2*fade);
+    // Compensate FIR delay on the direct voices, keeping the initial
+    // 12.5 ms centered before the pan signal fades in over 2.5 ms.
+    if(unison){
+      const attack=clamp(i/(rate*.0025));
+      shifted[i+2*half]+=unison[i+half]*attack*attack*(3-2*attack)*fade*fade*(3-2*fade);
+    }
+  }
+  // Filter AFTER transposition and the tail fade. Keep the entire impulse
+  // response inside the beat so a cut at the loop point cannot reintroduce bass.
+  for(let i=0;i<n;i++){
+    const j=i+half;
+    let s=highPass[0]*shifted[j];
+    for(let k=1;k<=half;k++)s+=highPass[k]*(shifted[j-k]+shifted[j+k]);
+    side[i]=s;
+  }
+  return side;
+}
+function matrix(mid,wide,width){
+  const n=mid.length, side=new Float32Array(n),left=new Float32Array(n),right=new Float32Array(n);
+  // One fixed trim for the whole Side stem. Independent L/R clipping would spoil both mono and bass.
+  let trim=1;
+  for(let i=0;i<n;i++)if(wide[i])trim=Math.min(trim,(.98-Math.abs(mid[i]))/Math.abs(wide[i]));
+  for(let i=0;i<n;i++){
+    side[i]=wide[i]*trim*width*.01;
+    left[i]=mid[i]+side[i];right[i]=mid[i]-side[i];
+  }
+  return {left,right,side};
+}
+// A frame can contain several edits. The highest stage includes all cheaper work.
+const REMIX=1, RETUNE=2, SYNTHESIZE=3;
+function renderMix(p,{stage=SYNTHESIZE,previous,external=null,captureLayers=false,cycle=false}={}){
+  const stems=stage===SYNTHESIZE?render(p,external,captureLayers,cycle):previous;
+  let wide=stage>=RETUNE?spread(stems.send,p.stereo[1],stems.unison,stems.localSide):stems.wide;
+  if(wide.length<stems.audio.length){
+    const padded=new Float32Array(stems.audio.length);padded.set(wide);wide=padded;
+  }
+  const result={...stems,wide,...matrix(stems.audio,wide,p.stereo[0])};
+  // Arm the live close pad for mixed voices without changing A/B phase.
+  // C-only patches can close immediately with a silent replacement.
+  if(p.mods && !p.muteTexture && p.c[4] && (p.a[4]||p.b[4]) && p.mods.closeat)
+    result.withoutC=renderMix({...p,muteTexture:true},{external,cycle});
+  return result;
+}
+
+// Both offline pages crossfade edits at the playing position. Only a trigger
+// starts from zero. A one-shot must never wrap around during a late edit.
+function withoutTexture(p,sound,external=null){
+  if(sound.withoutC)return sound.withoutC;
+  if(!p.a[4]&&!p.b[4]){
+    const zero=new Float32Array(sound.audio.length);
+    return {audio:zero,side:zero,left:zero,right:zero};
+  }
+  return renderMix({...p,muteTexture:true},{external,cycle:sound.cycle});
+}
+function createPlayer(ramp){
+  let current=null;
+  function phaseAt(t){
+    const phase=Math.max(0,(t-current.origin)/current.period);
+    return current.source.loop?phase%1:Math.min(1,phase);
+  }
+  function stop(at,fade=ramp){
+    if(!current)return;
+    const {source,gain,start}=current;
+    if(current.closed)current.closed.stop(at);
+    current=null;
+    if(at<=start){source.stop(at);return}
+    gain.cancelScheduledValues(at);
+    gain.linearRampToValueAtTime(Math.min(1,(at-start)/ramp),at);
+    gain.linearRampToValueAtTime(0,at+fade);
+    source.stop(at+fade+.002);
+  }
+  function play(master,left,right,loop,keep,fade=ramp){
+    if(keep&&!current)return;
+    const ctx=master.context,at=ctx.currentTime+.008;
+    const phase=keep?phaseAt(at):0;
+    if(phase===1)return;
+    const data=ctx.createBuffer(2,left.length,rate);
+    data.copyToChannel(left,0);data.copyToChannel(right,1);
+    const source=ctx.createBufferSource(),amp=ctx.createGain(),gain=amp.gain;
+    source.buffer=data;source.loop=loop;source.connect(amp).connect(master);
+    stop(at,fade);
+    if(keep){gain.setValueAtTime(0,at);gain.linearRampToValueAtTime(1,at+fade)}
+    source.onended=()=>{
+      source.disconnect();amp.disconnect();
+      if(current?.source===source)current=null;
+    };
+    const offset=phase*data.duration;
+    current={source,gain,start:at,period:data.duration,origin:at-offset};
+    source.start(at,offset);
+  }
+  // Crossfade to the same transport with C muted. Restore the original
+  // on the next loop boundary. The manual event never changes a saved WAV.
+  function choke(master,left,right,seconds){
+    if(!current||current.closed)return;
+    const ctx=master.context,at=ctx.currentTime+.004,phase=phaseAt(at);
+    if(phase===1)return;
+    const data=ctx.createBuffer(2,left.length,rate);
+    data.copyToChannel(left,0);data.copyToChannel(right,1);
+    const source=ctx.createBufferSource(),amp=ctx.createGain();
+    const previous=current,until=at+(1-phase)*previous.period;
+    source.buffer=data;source.connect(amp).connect(master);
+    const end=Math.min(until,at+seconds);
+    previous.gain.cancelScheduledValues(at);
+    previous.gain.setValueAtTime(1,at);
+    previous.gain.linearRampToValueAtTime(0,end);
+    previous.gain.setValueAtTime(1,until);
+    amp.gain.setValueAtTime(0,at);amp.gain.linearRampToValueAtTime(1,end);
+    source.start(at,data.duration*phase);
+    previous.closed=source;
+    source.onended=()=>{source.disconnect();amp.disconnect();previous.closed=null};
+  }
+  return {play,stop,choke,phaseAt,get current(){return current}};
+}
+// Quantize Mid and Side first so averaging the two PCM channels recovers
+// the very same integer samples as the mono export.
+function wav(samples,side=null){
+  const stride=side?4:2;
+  const size=stride*samples.length, bytes=new ArrayBuffer(44+size), view=new DataView(bytes);
+  const tag=(i,s)=>[...s].forEach((c,j)=>view.setUint8(i+j,c.charCodeAt(0)));
+  const u16=(i,v)=>view.setUint16(i,v,true),u32=(i,v)=>view.setUint32(i,v,true);
+  tag(0,'RIFF');u32(4,size+36);tag(8,'WAVEfmt ');u32(16,16);u16(20,1);u16(22,stride/2);
+  u32(24,rate);u32(28,rate*stride);u16(32,stride);u16(34,16);tag(36,'data');u32(40,size);
+  for(let i=0;i<samples.length;i++){
+    const m=Math.round(32767*samples[i]),s=side?Math.round(32767*side[i]):0;
+    view.setInt16(44+stride*i,m+s,true);
+    if(side)view.setInt16(46+stride*i,m-s,true);
+  }
+  return new Uint8Array(bytes);
+}
+</script>
+<script id="experiments">
+// UI and offline engine both read the same descriptions. Each ID must resolve
+// to one of the sounds marked LIMIT in the embedded BAMBAM+ library.
+const control=(label,value,min,max,unit='',step=1,log=false)=>({label,value,min,max,unit,step,log});
+const freq=(label,value,min,max)=>control(label,value,min,max,'Hz',1,true);
+const pct=(label,v)=>control(label,v,0,100,'%');
+const ms=(label,v,min,max)=>control(label,v,min,max,'ms',1,true);
+const tempo=v=>control('Tempo',v,100,220,'BPM');
+const choice=(label,value,labels)=>({...control(label,value,0,labels.length-1),labels});
+const experiments=[
+ {id:'triplet-wob',group:'Bass',feature:'Synced modulation',
+  about:'A held bass opens three times per beat. Route the cycle to the wavetable, moving fold points or resonant filter.',
+  hint:'Try 3 against 4 at the same tempo. Phase moves the first opening without moving the trigger.',
+  lane:'Cycle',controls:[control('Cycles / beat',3,1,8,'×'),tempo(140),pct('Depth',94),control('Phase',0,0,360,'°',5),choice('Target',0,['Scan','Motion','Focus'])]},
+ {id:'talk-box',group:'Bass',feature:'Moving formants',
+  about:'Two independent filters shape a held saw. The first opens and closes while the second travels from a dark to a bright vowel.',
+  hint:'Change Pitch. The spacing of the harmonics changes while the filter paths stay in place.',
+  lane:'F1 / F2',controls:[freq('Pitch',49,30,108),freq('F1 start',285,160,1000),freq('F1 peak',870,250,1450),freq('F2 start',750,450,2800),freq('F2 end',2320,700,3900)]},
+ {id:'ratio-dive',group:'Bass',feature:'Two-operator FM',
+  about:'A live sine modulator sweeps its frequency ratio against a steady carrier. Index sets the strength of the sidebands.',
+  hint:'Set Index to zero to isolate the carrier. Try a fractional end ratio for an inharmonic finish.',
+  lane:'Ratio',controls:[freq('Carrier',82,35,240),control('Start ratio',8,0.25,16,'×',.05),control('End ratio',1.5,.25,16,'×',.05),control('Index',4.2,0,12,'rad',.1),ms('Sweep',510,18,850)]},
+ {id:'long-slide',group:'Bass',feature:'Legato portamento',
+  about:'Three detuned saws and a sub share a four-beat gate. Two note changes bend the running oscillators without retriggering them.',
+  hint:'Try a negative interval and a slow glide. The note markers show where the pitch changes begin.',
+  lane:'Pitch',controls:[freq('Root',44,30,95),control('Interval',12,-19,24,'st'),ms('Glide',285,4,750),control('Detune',23,0,50,'ct'),tempo(120)]},
+ {id:'up-laser',group:'Bass',feature:'Signed pitch envelope',
+  about:'The oscillator itself bends upward. Sweep passes through zero into a downward dive, with a second layer of hard sync.',
+  hint:'Set Sweep to zero, then compare +36 and −12 semitones. Bend changes how quickly the pitch takes off.',
+  lane:'Pitch',controls:[freq('Start',85,40,400),control('Sweep',40,-24,48,'st'),ms('Travel',302,20,750),control('Bend',1.5,.25,4,'×',.05),pct('Sync',42)]},
+ {id:'dub-tail',group:'Effects',feature:'Filtered feedback delay',
+  about:'The first stab feeds a real delay line. Each repeat passes through the filter again. The old delayed bell is disconnected.',
+  hint:'Lower Cutoff to darken each pass. At zero feedback there is a single echo of the bass itself.',
+  lane:'Echoes',controls:[tempo(140),choice('Time',2,['1/16','1/8','1/8 dotted','1/4']),control('Feedback',63,0,90,'%'),freq('Cutoff',1250,180,11000),pct('Return',64)]},
+ {id:'comb-stab',group:'Effects',feature:'Tuned comb filter',
+  about:'A short recirculating delay cuts a regular series of notches into the stab. Damping changes how long the high teeth ring.',
+  hint:'Set Mix to 100% and sweep Spacing. Flip Polarity to move the notches by half a tooth.',
+  lane:'Resonance',controls:[freq('Spacing',293,55,1550),control('Feedback',84,0,96,'%'),freq('Damping',6150,400,16500),choice('Polarity',0,['−','+']),pct('Mix',82)]},
+ {id:'bit-rot',group:'Effects',feature:'Sample and hold',
+  about:'Reduce the sample rate and word length separately. A clock holds each new value until the next sample, then a tone filter softens the edges.',
+  hint:'Use 16 bits and lower the clock to hear aliasing. Restore 48 kHz and reduce Bits for quantization alone.',
+  lane:'Held samples',controls:[control('Bits',5,2,16,'bit'),freq('Clock',5500,350,48000),control('Input',6,0,20,'dB'),freq('Tone',10300,850,20500),pct('Mix',87)]},
+ {id:'tape-stop',group:'Effects',feature:'Variable-speed playback',
+  about:'One moving read head slows the complete stereo hit to a standstill. Noise, effect returns and the pitched sound all travel together.',
+  hint:'Raise Brake curve to stretch the last part of the stop. Travel sets how much of the remaining recording the head reads.',
+  lane:'Speed',controls:[ms('Brake at',47,5,190),control('Brake curve',1.8,.4,4,'×',.1),control('Start speed',93,45,100,'%'),control('Travel',84,30,100,'%'),pct('Flutter',17)]},
+ {id:'pedal-shut',group:'Percussion',feature:'Hat choke group',
+  about:'An open hat rings until a separate pedal event closes it. The pedal click and the rate at which it kills the tail are independent.',
+  hint:'Hit plays the timed pair. Use Open and Close to play both triggers yourself. Turn Pedal down to hear the cutoff alone.',
+  lane:'Open gate',controls:[ms('Close at',264,40,1050),ms('Choke',12,1,180),ms('Open decay',900,160,1850),freq('Ring',3030,1000,4700),pct('Pedal',73)]},
+ {id:'rivet-ride',group:'Percussion',feature:'Separate metal and chain',
+  about:'A pitched spring strike decays under a string of irregular noise impacts. The metal and chain each have their own decay.',
+  hint:'Shorten Metal and extend Chain to leave the rattles hanging. Density controls the rate of impacts.',
+  lane:'Metal / chain',controls:[ms('Metal',390,55,1600),ms('Chain',1200,80,2100),control('Density',82,10,240,'/s'),freq('Ring',810,280,2300),pct('Rattle',65)]},
+ {id:'big-crash',group:'Percussion',feature:'Overlapping modal tails',
+  about:'Two strikes excite separate banks of 42 inharmonic modes. Bright partials die out early while the lower modes ring for several seconds.',
+  hint:'Mute Strike 2 to inspect one tail. Bring it back, then drag Gap across the first decay.',
+  lane:'Strike 1 / 2',controls:[control('Tail',3.2,1,5,'s',.1),pct('Brightness',69),pct('Spread',86),ms('Gap',750,140,1700),pct('Strike 2',64)]},
+ {id:'backsplash',group:'Percussion',feature:'Noise swell',
+  about:'The noise envelope now rises on its own, crests at the strike and decays. No pitched bass is needed to fake the swell.',
+  hint:'Turn Metal down to hear noise alone. Lengthen Rise and increase Curve for a steep reverse pull.',
+  lane:'Noise level',controls:[ms('Rise',525,12,1500),control('Curve',2.4,.3,6,'×',.1),ms('Release',166,20,900),freq('Color',6940,800,12500),pct('Metal',23)]},
+ {id:'two-palms',group:'Percussion',feature:'Burst envelope',
+  about:'One trigger launches a train of individually shaped noise bursts. The final burst opens into a longer diffuse tail.',
+  hint:'Set Count to four. Increase Spacing to pull the claps apart, then add Scatter to loosen their timing.',
+  lane:'Bursts',controls:[control('Count',4,2,8),ms('Spacing',23,7,78),pct('Scatter',27),freq('Color',1260,480,4250),ms('Tail',194,40,610)]}
+];
+for(const e of experiments){
+  e.index=soundNames.findIndex((_,i)=>soundId(i)===e.id);
+  e.name=soundNames[e.index];e.limit=additions[e.index-20].limit;
+  e.defaults=e.controls.map(c=>c.value);
+}
+</script>
+<script id="lab-engine">
+// The lab runs at 48 kHz. A always comes directly from the bank renderer.
+// These longer B voices need no changes to the one-beat factory scheduler.
+const frames=sec=>Math.round(sec*rate);
+const sine=p=>Math.sin(tau*p);
+const smooth=x=>x*x*(3-2*x);
+const samples=n=>new Float32Array(n);
+function voice(duration,dual=false){
+  const n=frames(duration);
+  return {audio:samples(n),side:samples(n),lane:samples(n),lane2:dual?samples(n):null,marks:[]};
+}
+function randomSource(seed=415){
+  return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2147483648-1};
+}
+function at(data,p){
+  const k=Math.floor(p);
+  return k<0||k>=data.length?0:data[k]+(p-k)*((data[k+1]||0)-data[k]);
+}
+// Topology-preserving state variable filter, updated each sample. Unit
+// bandpass gain at the center lets pitch change without retuning the bands.
+function band(q){
+  let a=0,b=0;
+  return (x,hz)=>{
+    const g=Math.tan(Math.PI*hz/rate),bp=(a+g*(x-b))/(1+g*(g+1/q)),lp=b+g*bp;
+    a=2*bp-a;b=2*lp-b;
+    return bp/q;
+  };
+}
+const factoryCache=new Map();
+function original(index,muteC=false){
+  const key=index+':'+muteC;
+  if(!factoryCache.has(key)){
+    const patch=patchAt(index);
+    if(muteC)patch.c[4]=0;
+    const {audio,side}=renderMix(patch);
+    factoryCache.set(key,{audio,side,marks:[]});
+  }
+  return factoryCache.get(key);
+}
+// Pad the Side signal with half a kernel at both ends BEFORE filtering.
+// Thus the existing BAMBAM FIR can finish ringing inside the loop, even
+// after slowing or clipping a stereo input. Mid keeps its original timing.
+function protectBass(input){
+  const n=input.length, pad=samples(n+2*half),out=samples(n);
+  let live=false;
+  for(let i=half;i<n-half;i++){
+    pad[half+i]=input[i]*clamp(Math.min(i-half,n-half-i)/96);
+    if(pad[half+i])live=true;
+  }
+  if(live)for(let i=0;i<n;i++){
+    const j=i+half;
+    let v=pad[j]*highPass[0];
+    for(let k=1;k<=half;k++)v+=(pad[j-k]+pad[j+k])*highPass[k];
+    out[i]=v;
+  }
+  return out;
+}
+function finish(v){
+  const m=v.audio,n=m.length,s=v.side=protectBass(v.side);
+  let dc=0,peak=0;
+  for(let i=0;i<n;i++){
+    dc+=.0015*(m[i]-dc);
+    m[i]=(m[i]-dc)*clamp(i/24)*clamp((n-1-i)/240);
+    peak=Math.max(peak,Math.abs(m[i])+Math.abs(s[i]));
+  }
+  // Common safety gain only when required. Never normalize a quiet knob up.
+  if(peak>.86)for(let i=0;i<n;i++){m[i]*=.86/peak;s[i]*=.86/peak}
+  return v;
+}
+function held(t,duration,attack=.006,release=.06){
+  return smooth(clamp(Math.min(t/attack,(duration-t)/release)));
+}
+function wob([cycles,bpm,depth,phase,target],e){
+  const beat=60/bpm,v=voice(beat*2),p=patchAt(e.index),step=p.b[0]/rate;
+  const focus=band(3.2);
+  v.marks=[beat];
+  for(let i=0;i<v.audio.length;i++){
+    const t=i/rate,x=i*step,lfo=.5-.5*Math.cos(tau*(cycles*t/beat+phase/360));
+    const a=v.lane[i]=.5+depth*.01*(lfo-.5);
+    const sub=sine(x),saw=oscillator(2,x,step);
+    let buzz;
+    if(target===0)buzz=fold(3.4*scanSample(p.channels[1],x,step,a),.4,0)*(.12+.88*a);
+    if(target===1)buzz=fold(4.1*saw,2*a-1,.12);
+    if(target===2)buzz=6*focus(Math.tanh(3*saw),130*22**a);
+    const env=held(t,2*beat);
+    v.audio[i]=env*(.23*sub+.43*Math.tanh(1.45*buzz));
+    v.side[i]=env*.105*a*oscillator(2,x*1.013,step*1.013);
+  }
+  return v;
+}
+function talk([pitch,f1a,f1b,f2a,f2b]){
+  const d=1.14,v=voice(d,true),first=band(8),second=band(11),third=band(9);
+  for(let i=0;i<v.audio.length;i++){
+    const t=i/rate,u=t/d,f1=f1a+(f1b-f1a)*sine(u*.5)**2,f2=f2a+(f2b-f2a)*smooth(u);
+    const src=Math.tanh(2.4*oscillator(2,pitch*t,pitch/rate));
+    const a=first(src,f1)*Math.sqrt(f1/pitch),b=second(src,f2)*Math.sqrt(f2/pitch);
+    const c=third(src,3210)*Math.sqrt(3210/pitch);
+    v.audio[i]=held(t,d)*(.51*Math.tanh(1.6*a+1.25*b+.36*c)+.11*sine(pitch*t));
+    v.lane[i]=f1/4000;v.lane2[i]=f2/4000;
+  }
+  return v;
+}
+function dive([carrier,start,end,index,ms]){
+  const sweep=ms*.001,d=sweep+.29,v=voice(d);
+  let phase=0;
+  v.marks=[sweep];
+  for(let i=0;i<v.audio.length;i++){
+    const t=i/rate,ratio=start*(end/start)**smooth(clamp(t/sweep));
+    // Phase modulation with a running modulator, in radians. Integrate ratio
+    // instead of multiplying the current ratio by elapsed time.
+    v.audio[i]=.45*held(t,d,.003,.24)*Math.sin(tau*t*carrier+index*sine(phase));
+    phase+=carrier*ratio/rate;
+    v.lane[i]=ratio/16;
+  }
+  return v;
+}
+function legato([root,interval,glide,cents,bpm]){
+  const beat=60/bpm,d=beat*4,v=voice(d),det=2**(cents/1200);
+  v.marks=[beat,beat*2.5];
+  let p=0,from=0,to=0,start=0,note=0,event=0;
+  for(let i=0;i<v.audio.length;i++){
+    const t=i/rate;
+    if(t>=v.marks[event]){
+      from=note;to=event===0?interval:0;start=t;event++;
+    }
+    note=from+(to-from)*smooth(clamp((t-start)*1000/glide));
+    const step=root*2**(note/12)/rate;
+    const center=oscillator(2,p,step),l=oscillator(2,p/det,step/det),r=oscillator(2,p*det,step*det);
+    const env=held(t,d);
+    v.audio[i]=env*(.25*sine(p)+.43*Math.tanh(1.2*center+.85*(l+r)));
+    v.side[i]=env*.19*(l-r);
+    v.lane[i]=(note+19)/43;p+=step;
+  }
+  return v;
+}
+function laser([base,st,ms,curve,sync]){
+  const sweep=ms*.001,d=sweep+.135,v=voice(d);
+  v.marks=[sweep];
+  let phase=0;
+  for(let i=0;i<v.audio.length;i++){
+    const t=i/rate,bend=st*clamp(t/sweep)**curve,f=base*2**(bend/12);
+    const a=sync*.01*clamp((3000-f)/2100);
+    // Average four substeps for the hard-sync component.
+    let y=0;
+    for(let j=0;j<os;j++){
+      y+=(1-a)*sine(phase)+a*oscillator(6,phase,f/fs);
+      phase+=f/fs;
+    }
+    v.audio[i]=.48*held(t,d,.002,.135)*y/os;
+    v.lane[i]=(bend+24)/72;
+  }
+  return v;
+}
+function delay([bpm,clock,feedback,cutoff,level],e){
+  const src=original(e.index,true),period=frames(60/bpm*[.25,.5,.75,1][clock]);
+  const v=voice((src.audio.length+period*9)/rate);
+  const low=1-Math.exp(-tau*cutoff/rate),hp=1-Math.exp(-tau*46/rate);
+  for(let j=1;j<=9;j++)v.marks.push(j*period/rate);
+  for(const key of ['audio','side']){
+    const x=src[key],out=v[key],line=samples(period);
+    let lp=0,dc=0;
+    for(let i=0;i<out.length;i++){
+      const k=i%period,dry=x[i]||0;
+      lp+=low*(line[k]-lp);dc+=hp*(lp-dc);
+      const echo=lp-dc;
+      line[k]=dry+echo*feedback*.01;
+      const wet=echo*level*.01*clamp((out.length-i)/period);
+      out[i]=dry+wet;
+      if(key==='audio')v.lane[i]=Math.max(Math.abs(wet),.998*(v.lane[i-1]||0));
+    }
+  }
+  return v;
+}
+function comb([hz,feedback,damping,polarity,mix],e){
+  const src=original(e.index),v=voice(src.audio.length/rate+.52),period=rate/hz;
+  const k=1-Math.exp(-tau*damping/rate),s=polarity?1:-1;
+  for(const key of ['audio','side']){
+    const state=samples(v.audio.length),x=src[key],out=v[key];
+    let lp=0;
+    for(let i=0;i<out.length;i++){
+      const dry=x[i]||0,tap=at(state,i-period);
+      lp+=k*(tap-lp);
+      // (1 + sign z^-D) / (1 + sign g LP z^-D). Zeros and
+      // feedback poles occupy opposite sides of each half period.
+      state[i]=dry-s*feedback*.01*lp;
+      const wet=.75*(state[i]+s*tap);
+      out[i]=dry+(wet-dry)*mix*.01;
+      if(key==='audio')v.lane[i]=Math.max(Math.abs(lp),.997*(v.lane[i-1]||0));
+    }
+  }
+  return v;
+}
+function crush([bits,hz,boost,tone,mix],e){
+  const x=original(e.index),n=x.audio.length,v=voice(n/rate),levels=2**(bits-1),gain=10**(boost/20);
+  const quant=y=>clamp(Math.round(y*gain*levels),-levels,levels-1)/(gain*levels);
+  const k=1-Math.exp(-tau*tone/rate);
+  let phase=rate,l=0,r=0,lp=0,rp=0;
+  v.zoom=frames(.004);
+  for(let i=0;i<n;i++){
+    const m=x.audio[i],s=x.side[i];
+    if(phase>=rate){phase-=rate;l=quant(m+s);r=quant(m-s)}
+    phase+=hz;
+    lp+=k*(l-lp);rp+=k*(r-rp);
+    v.audio[i]=m+mix*.01*((lp+rp)*.5-m);
+    v.side[i]=s+mix*.01*((lp-rp)*.5-s);
+    v.lane[i]=l;
+  }
+  return v;
+}
+function brake([start,curve,initial,travel,flutter],e){
+  const src=original(e.index),speed=initial*.01;
+  const onset=start*.001,span=(src.audio.length/rate/speed-onset)*travel*.01*(1+curve);
+  const d=onset+span,v=voice(d);
+  v.marks=[onset];
+  let p=0;
+  for(let i=0;i<v.audio.length;i++){
+    const t=i/rate,u=clamp((t-onset)/span),env=clamp((1-u)*7);
+    const step=speed*(1-u)**curve*(1+.0005*flutter*sine(t*9.3));
+    v.audio[i]=env*at(src.audio,p);v.side[i]=env*at(src.side,p);
+    v.lane[i]=step;p+=step;
+  }
+  return v;
+}
+function hats([close,choke,decay,hz,level],e){
+  const open=voice(decay*.001),src=original(e.index),when=frames(close*.001);
+  const rnd=randomSource(),noise=band(.85),air=band(1.3);
+  for(let i=0;i<open.audio.length;i++){
+    const t=i/rate,env=Math.exp(-4.6*t*1000/decay);
+    const x=tau*hz*t;
+    const bell=metal(3,x)+.63*metal(2,x*1.21);
+    open.audio[i]=.36*env*(.48*noise(rnd(),7900)+.125*bell);
+    open.side[i]=.36*env*.175*air(rnd(),8700);
+  }
+  finish(open);
+  // Build the timed example from the same two buffers as the live pads.
+  const v=voice((when+Math.max(frames(choke*.001),frames(.09)))/rate);
+  for(let i=0;i<v.audio.length;i++){
+    const j=i-when,g=clamp(1-j/frames(choke*.001));
+    for(const k of ['audio','side'])v[k][i]=(open[k][i]||0)*g+level*.01*(src[k][j]||0);
+    v.lane[i]=g*Math.exp(-4.6*i/open.audio.length);
+  }
+  v.marks=[when/rate];v.open=open;
+  return v;
+}
+function rivets([decay,chain,density,ring,level]){
+  const v=voice(Math.max(decay,chain)*.001,true),rnd=randomSource(),tin=band(2),rattle=band(1.4);
+  let next=0,hit=0,pan=0;
+  for(let i=0;i<v.audio.length;i++){
+    const t=i/rate,x=tau*ring*t;
+    if(t>=next){
+      hit=.75+.25*rnd();pan=.38*rnd();
+      next=t+(1+.68*rnd())/density;
+    }
+    const a=v.lane[i]=Math.exp(-5*t*1000/decay);
+    const b=v.lane2[i]=level*.01*Math.exp(-4.6*t*1000/chain)*hit;
+    const speck=b*(.82*rattle(rnd(),7600)+.27*sine(4219*t));
+    v.audio[i]=a*(.27*metal(3,x)+.12*metal(2,x*1.58)+.19*tin(rnd(),4900))+speck;
+    v.side[i]=pan*speck+a*.065*metal(3,x*1.015);
+    hit*=.995;
+  }
+  return v;
+}
+function crash([tail,brightness,spread,gap,second]){
+  const v=voice(tail+gap*.001,true),n=frames(tail);
+  v.marks=[gap*.001];
+  for(let h=0;h<2;h++){
+    const offset=h*frames(gap*.001),gain=h?second*.01:1;
+    const rnd=randomSource(189+h*811),hiss=band(.7);
+    if(!gain)continue;
+    for(let i=0;i<n;i++){
+      const env=gain*clamp((n-1-i)/1200)*Math.exp(-5*i/n);
+      (h?v.lane2:v.lane)[i+offset]=env;
+      v.audio[i+offset]+=env*(.10+.003*brightness)*hiss(rnd(),7350)*Math.exp(-8*i/n);
+    }
+    for(let k=0;k<42;k++){
+      const z=(k+.5+.45*rnd())/42,hz=524*26**z;
+      const amp=gain*.041*(.84+.16*rnd())*(1-z+z*brightness*.018);
+      const pan=.006*spread*rnd(),phase=Math.PI*rnd();
+      const w=tau*hz/rate,r=Math.exp(-(5+6*z*z)/n);
+      // Free decay of an independently excited two-pole resonator.
+      const a=2*r*Math.cos(w),b=r*r;
+      let y=amp*Math.sin(phase),last=amp*Math.sin(phase-w)/r;
+      for(let i=0;i<n;i++){
+        const s=y*clamp((n-1-i)/1200);
+        v.audio[i+offset]+=s;v.side[i+offset]+=pan*s;
+        const next=a*y-b*last;last=y;y=next;
+      }
+    }
+  }
+  return v;
+}
+function swell([rise,curve,release,hz,level]){
+  const v=voice((rise+release)*.001),rnd=randomSource(),a=band(1.05),b=band(.88);
+  v.marks=[rise*.001];
+  for(let i=0;i<v.audio.length;i++){
+    const t=i/rate,u=t*1000-rise;
+    const env=v.lane[i]=u<0?(1+u/rise)**curve:Math.exp(-5*u/release);
+    v.audio[i]=env*(.61*a(rnd(),hz)+level*.0033*metal(2,tau*3880*t));
+    v.side[i]=env*.23*b(rnd(),hz*1.14);
+  }
+  return v;
+}
+function clap([count,spacing,scatter,hz,tail]){
+  const rng=randomSource(1337),times=[0];
+  for(let j=1;j<count;j++)times.push(times[j-1]+spacing*.001*(1+scatter*.006*rng()));
+  const v=voice(times.at(-1)+tail*.001);
+  v.marks=times;
+  for(let j=0;j<count;j++){
+    const last=j===count-1,span=frames((last?tail:spacing*.89)*.001);
+    const start=frames(times[j]),bp=band(1.8),wide=band(.7);
+    const color=hz*(1+.18*rng()),pan=.35*rng();
+    for(let k=0;k<span&&start+k<v.audio.length;k++){
+      const env=clamp(k/22)*(last?.62*Math.exp(-k/294)+.44*Math.exp(-5*k/span):Math.exp(-4*k/span));
+      const x=env*(1.12*bp(rng(),color)+.29*wide(rng(),color*2.35));
+      v.lane[start+k]+=env;
+      v.audio[start+k]+=x;
+      v.side[start+k]+=pan*x+env*.088*rng();
+    }
+  }
+  return v;
+}
+const prototypes={
+  'triplet-wob':wob,'talk-box':talk,'ratio-dive':dive,'long-slide':legato,'up-laser':laser,
+  'dub-tail':delay,'comb-stab':comb,'bit-rot':crush,'tape-stop':brake,
+  'pedal-shut':hats,'rivet-ride':rivets,'big-crash':crash,'backsplash':swell,'two-palms':clap
+};
+// Fixed mix trims in dB, chosen at the default settings against the loudest
+// 50 ms of A. The live open hat is trimmed upstream of its choke.
+const trims={'triplet-wob':-2,'talk-box':1,'ratio-dive':-4,'long-slide':-6,
+  'up-laser':-1.7,'comb-stab':1.9,'rivet-ride':-1,'big-crash':-7,
+  'backsplash':-7.7,'two-palms':4.8};
+function comparison(id,values){
+  const e=experiments.find(s=>s.id===id);
+  const v=prototypes[id](values||e.defaults,e),gain=10**((trims[id]||0)/20);
+  for(let i=0;i<v.audio.length;i++){v.audio[i]*=gain;v.side[i]*=gain}
+  return {a:original(e.index),b:finish(v)};
+}
+</script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const show=(id,s)=>{byId(id).textContent=s};
+const toggle=(id,on)=>byId(id).setAttribute('aria-pressed',String(on));
+const padNumber=i=>String(i+1).padStart(2,'0');
+const edits=experiments.map(e=>e.defaults.slice());
+let which=0,version='b',pair=null,mono=false,looping=false,spectrum=false;
+const experiment=()=>experiments[which];
+const player=createPlayer(.008);
+let ac,master,openPad,footPad;
+function audioReady(){
+  if(!ac){
+    ac=new AudioContext();
+    master=ac.createGain();
+    master.gain.value=byId('volume').value/100;
+    master.connect(ac.destination);
+  }
+  if(ac.state!=='running')ac.resume().catch(reportError);
+}
+function reportError(error){
+  byId('error').hidden=false;
+  show('error',error.message||String(error));
+}
+function stereo(sound){
+  const m=sound.audio,s=sound.side;
+  if(mono)return [m,m];
+  const l=samples(m.length),r=samples(m.length);
+  for(let i=0;i<m.length;i++){l[i]=m[i]+s[i];r[i]=m[i]-s[i]}
+  return [l,r];
+}
+function setLoop(on){
+  looping=on;toggle('loop',on);
+}
+function endPad(pad,seconds=.005){
+  if(!pad)return;
+  const now=ac.currentTime;
+  pad.amp.gain.cancelScheduledValues(now);
+  pad.amp.gain.setValueAtTime(pad.level,now);
+  pad.amp.gain.linearRampToValueAtTime(0,now+seconds);
+  pad.source.stop(now+seconds);
+}
+function launchPad(sound,level){
+  const [l,r]=stereo(sound),source=ac.createBufferSource(),amp=ac.createGain();
+  source.buffer=ac.createBuffer(2,l.length,rate);
+  source.buffer.copyToChannel(l,0);source.buffer.copyToChannel(r,1);
+  source.connect(amp).connect(master);
+  amp.gain.value=level;
+  source.onended=()=>{
+    source.disconnect();amp.disconnect();
+    if(openPad?.source===source)openPad=null;
+    if(footPad?.source===source)footPad=null;
+  };
+  source.start();
+  return {source,amp,level};
+}
+function liveHat(open){
+  if(!pair?.b.open)return;
+  audioReady();
+  queued=false;setLoop(false);player.stop(ac.currentTime);
+  chooseVersion('b');
+  endPad(openPad,open?.005:edits[which][1]/1000);
+  openPad=null;
+  if(open)openPad=launchPad(pair.b.open,1);
+  else{
+    endPad(footPad);
+    footPad=launchPad(pair.a,edits[which][4]*.01);
+  }
+}
+function silence(){
+  setLoop(false);queued=false;
+  if(ac){
+    player.stop(ac.currentTime);endPad(openPad);endPad(footPad);
+    openPad=footPad=null;
+  }
+}
+function start(keep=false){
+  if(!pair){queued=true;return}
+  queued=false;
+  endPad(openPad);endPad(footPad);openPad=footPad=null;
+  player.play(master,...stereo(pair[version]),looping,keep);
+}
+function chooseVersion(v){
+  version=v;
+  toggle('a',v==='a');toggle('b',v==='b');
+  draw();
+}
+function audition(v){
+  audioReady();chooseVersion(v);start();
+}
+byId('a').onclick=()=>audition('a');
+byId('b').onclick=()=>audition('b');
+byId('hit').onclick=()=>audition(version);
+byId('loop').onclick=()=>{
+  if(looping){silence();return}
+  audioReady();setLoop(true);start();
+};
+byId('stop').onclick=silence;
+byId('open').onclick=()=>liveHat(true);
+byId('close').onclick=()=>liveHat(false);
+byId('volume').oninput=e=>{
+  show('vol',e.target.value+'%');
+  if(ac)master.gain.setTargetAtTime(e.target.value/100,ac.currentTime,.01);
+};
+byId('mono').onclick=()=>{
+  mono=!mono;
+  byId('mono').querySelector('span').textContent=mono?'Mono':'Stereo';
+  toggle('mono',mono);
+  if(player.current&&pair)start(true);
+  draw();
+};
+byId('save').onclick=()=>{
+  if(!pair)return;
+  const {audio,side}=pair[version];
+  const a=document.createElement('a');
+  a.download='BAMBAM-'+experiment().id+'-'+(version==='a'?'factory':'prototype')+(mono?'-mono':'')+'.wav';
+  a.href=URL.createObjectURL(new Blob([wav(audio,mono?null:side)],{type:'audio/wav'}));
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+};
+function tick(){
+  const cursor=byId('cursor');
+  if(player.current){
+    cursor.style.display='block';
+    cursor.style.left=(player.phaseAt(ac.currentTime)*100)+'%';
+  }else if(cursor.style.display!=='none')cursor.style.display='none';
+  requestAnimationFrame(tick);
+}
+
+// Only the newest pending edit should follow the render already in flight.
+const source=['synth','experiments','lab-engine'].map(id=>byId(id).textContent).join('\n')+
+  '\nonmessage=({data})=>postMessage({seq:data.seq,...comparison(data.id,data.values)});';
+const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+const worker=new Worker(url);
+URL.revokeObjectURL(url);
+let busy=false,seq=0,queued=false,stale=false;
+function dispatch(){
+  if(busy)return;
+  busy=true;
+  worker.postMessage({id:experiment().id,values:edits[which],seq});
+}
+function renderEdit(){
+  seq++;stale=true;
+  byId('save').disabled=true;
+  byId('open').disabled=byId('close').disabled=true;
+  show('duration','Rendering…');
+  dispatch();
+}
+worker.onerror=reportError;
+worker.onmessage=({data})=>{
+  busy=false;
+  if(data.seq!==seq){dispatch();return}
+  pair=data;stale=false;
+  byId('save').disabled=byId('open').disabled=byId('close').disabled=false;
+  if(queued)start();
+  else if(player.current&&version==='b')start(true);
+  draw();
+};
+
+// The range inputs support screen readers and keyboard steps. Pointer
+// movements use a continuous travel distance, including for log scales.
+function fraction(c,x){
+  return c.log?Math.log(x/c.min)/Math.log(c.max/c.min):(x-c.min)/(c.max-c.min);
+}
+function dialValue(c,f){
+  const x=c.log?c.min*(c.max/c.min)**f:c.min+f*(c.max-c.min);
+  return clamp(+(c.min+c.step*Math.round((x-c.min)/c.step)).toFixed(4),c.min,c.max);
+}
+function positionDial(k){
+  const c=experiment().controls[k],val=edits[which][k],f=fraction(c,val),node=byId('control'+k);
+  const label=c.labels?c.labels[val]:String(val)+(c.unit?(['%','°','×'].includes(c.unit)?'':' ')+c.unit:'');
+  node.value=val;
+  node.setAttribute('aria-valuetext',label);
+  show('value'+k,label);
+  const dial=node.parentElement;
+  dial.querySelector('.pointer').style.transform='rotate('+(270*f-135)+'deg)';
+  dial.querySelector('.arc').setAttribute('stroke-dasharray',f*100+' 100');
+  byId('entry'+which).classList.toggle('changed',edits[which].some((x,i)=>x!==experiment().defaults[i]));
+}
+function change(k,v){
+  if(edits[which][k]===v)return;
+  edits[which][k]=v;
+  positionDial(k);
+  if(version==='a')chooseVersion('b');
+  renderEdit();
+}
+function buildControls(){
+  byId('controls').replaceChildren();
+  experiment().controls.forEach((c,k)=>{
+    const knob=document.createElement('div');
+    knob.className='knob';
+    knob.innerHTML='<label for="control'+k+'">'+c.label+'</label>'+
+      '<div class="dial"><svg viewBox="0 0 100 100"><path d="M20 80A42.426 42.426 0 1 1 80 80"/>'+
+      '<path class="arc" pathLength="100" d="M20 80A42.426 42.426 0 1 1 80 80"/></svg>'+
+      '<div class="cap"><div class="pointer"></div></div><input type="range" id="control'+k+'"></div>'+
+      '<output class="value" for="control'+k+'" id="value'+k+'"></output>';
+    byId('controls').append(knob);
+    const input=byId('control'+k);
+    Object.assign(input,{min:c.min,max:c.max,step:c.step});
+    positionDial(k);
+    input.oninput=()=>change(k,+input.value);
+    let anchor=null;
+    input.onpointerdown=e=>{
+      if(e.button!==0)return;
+      e.preventDefault();input.focus({preventScroll:true});input.setPointerCapture(e.pointerId);
+      anchor={x:e.clientX,y:e.clientY,f:fraction(c,edits[which][k])};
+    };
+    input.onpointermove=e=>{
+      if(!anchor||!input.hasPointerCapture(e.pointerId))return;
+      const delta=e.clientX-anchor.x+anchor.y-e.clientY;
+      change(k,dialValue(c,clamp(anchor.f+delta/(e.shiftKey?1200:145))));
+    };
+    input.onpointerup=e=>{
+      if(anchor&&c.labels&&Math.hypot(anchor.x-e.clientX,anchor.y-e.clientY)<3)
+        change(k,(edits[which][k]+1)%c.labels.length);
+      anchor=null;
+    };
+    input.onlostpointercapture=()=>{anchor=null};
+    input.ondblclick=()=>change(k,c.value);
+    input.title=c.labels?'Click to cycle or drag to choose':'Drag up or down · Shift for fine adjustment · Double-click to reset';
+  });
+}
+byId('reset').onclick=()=>{
+  edits[which]=experiment().defaults.slice();
+  buildControls();chooseVersion('b');renderEdit();
+};
+function populate(){
+  let last,group;
+  experiments.forEach((e,i)=>{
+    if(e.group!==last){
+      const label=document.createElement('div');
+      label.className='small group';label.textContent=e.group;
+      byId('list').append(label);
+      group=document.createElement('optgroup');group.label=last=e.group;
+      byId('select').append(group);
+    }
+    const button=document.createElement('button');
+    button.id='entry'+i;
+    button.innerHTML='<span class="num">'+padNumber(i)+'</span>'+e.name;
+    button.onclick=()=>navigate(i);
+    byId('list').append(button);
+    group.append(new Option(padNumber(i)+'   '+e.name+' · '+e.feature,i));
+  });
+}
+function navigate(i){
+  const j=(i+experiments.length)%experiments.length;
+  if(j===which)return;
+  location.hash=experiments[j].id;
+}
+function loadExperiment(){
+  const keepLoop=looping;
+  silence();
+  which=Math.max(0,experiments.findIndex(e=>'#'+e.id===location.hash));
+  const e=experiment();
+  pair=null;
+  show('position',padNumber(which)+' / '+experiments.length);
+  for(const key of ['feature','name','about','limit','hint'])show(key,e[key]);
+  document.title=e.name+' · BAMBAM Sound lab';
+  byId('select').value=which;
+  experiments.forEach((_,i)=>byId('entry'+i).setAttribute('aria-current',String(i===which)));
+  byId('pads').hidden=e.id!=='pedal-shut';
+  chooseVersion('b');buildControls();
+  if(keepLoop){setLoop(true);queued=true}
+  renderEdit();
+}
+window.addEventListener('hashchange',loadExperiment);
+byId('select').onchange=e=>navigate(+e.target.value);
+byId('prev').onclick=()=>navigate(which-1);
+byId('next').onclick=()=>navigate(which+1);
+window.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.target.tagName==='SELECT')return;
+  const key=e.key.toLowerCase();
+  if(key==='a'||key==='b')audition(key);
+  else if(key==='l')byId('loop').click();
+  else if(key==='escape')silence();
+  else if(key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();audition(version)}
+  else if(e.target.tagName!=='INPUT'){
+    if(key==='arrowleft')navigate(which-1);
+    if(key==='arrowright')navigate(which+1);
+  }
+});
+// Display the spectrum of Mid. For real samples the positive and negative
+// transforms have identical magnitudes. Reuse the bank's radix-2 transform.
+const windowFn=Float32Array.from({length:tableSize},(_,i)=>.5-.5*Math.cos(tau*i/tableSize));
+function spectrogram(ctx,m,width,height){
+  const n=tableSize,re=samples(n),im=samples(n);
+  const buffer=document.createElement('canvas'),w=buffer.width=Math.min(560,Math.round(width)),h=buffer.height=Math.round(height);
+  const layer=buffer.getContext('2d'),image=layer.createImageData(w,h);
+  const low=40,high=16000,ratio=high/low;
+  for(let x=0;x<w;x++){
+    const start=Math.floor(x*m.length/w)-n/2;
+    for(let i=0;i<n;i++)re[i]=(m[start+i]||0)*windowFn[i];
+    im.fill(0);inverseCycle(re,im);
+    for(let k=0;k<n/2;k++)re[k]=Math.hypot(re[k],im[k])*4/n;
+    for(let y=0;y<h;y++){
+      const bin=low*ratio**(1-y/h)*n/rate;
+      let mag=at(re,bin);
+      for(let j=Math.ceil(bin);j<bin*ratio**(1/h);j++)mag=Math.max(mag,re[j]);
+      const value=clamp((20*Math.log10(mag+1e-8)+82)/74),idx=4*(y*w+x);
+      const a=clamp(value*2),b=clamp(value*2-1);
+      image.data[idx]=13+27*a+215*b;
+      image.data[idx+1]=31+110*a+85*b;
+      image.data[idx+2]=30+100*a-16*b;
+      image.data[idx+3]=255;
+    }
+  }
+  layer.putImageData(image,0,0);
+  ctx.drawImage(buffer,0,0,width,height);
+  for(const hz of [80,400,2000,10000]){
+    const y=height*(1-Math.log(hz/low)/Math.log(ratio));
+    ctx.fillStyle='#0c1919ae';ctx.fillRect(0,y-7,54,14);
+    ctx.fillStyle='#f4ebd0';ctx.fillText(hz>=1000?hz/1000+' kHz':hz+' Hz',4,y+4);
+  }
+}
+function draw(){
+  const canvas=byId('scope'),w=canvas.clientWidth,h=canvas.clientHeight,scale=window.devicePixelRatio||1;
+  canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
+  if(!pair||w<1)return;
+  const ctx=canvas.getContext('2d'),v=pair[version],n=v.audio.length,d=n/rate;
+  ctx.scale(scale,scale);
+  ctx.font='11px '+getComputedStyle(document.body).getPropertyValue('--mono');
+  const end=h-20,top=v.lane?Math.floor(.66*end):end,midY=top*.5;
+  const mint='#5ad8b3',amber='#ffc36a';
+  const ticks=w<450?4:8;
+  show('mid',spectrum?'Mid · Hz':mono?'Mono':'Mid');
+  byId('side').hidden=spectrum||mono||!v.side.some(x=>x);
+  if(!stale)show('duration',d.toFixed(3)+' s');
+  if(spectrum)spectrogram(ctx,v.audio,w,top);
+  function line(x,y,x2,y2,color){
+    ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.stroke();
+  }
+  for(let k=0;k<=ticks;k++){
+    const x=k*w/ticks,t=d*k/ticks;
+    line(x,0,x,end,'#9ccab524');
+    if(k%2===0||w>510){
+      ctx.textAlign=k===0?'left':k===ticks?'right':'center';
+      ctx.fillStyle='#a5beb1';ctx.fillText(d<1?Math.round(t*1000)+' ms':t.toFixed(2)+' s',x,h-3);
+    }
+  }
+  ctx.textAlign='left';
+  if(!spectrum){
+    for(let j=0;j<=4;j++)line(0,top*j/4,w,top*j/4,j===2?'#9ccab555':'#9ccab529');
+    let peak=.04;
+    for(const sig of mono?[v.audio]:[v.audio,v.side])for(const x of sig)peak=Math.max(peak,Math.abs(x));
+    function signal(arr,color){
+      ctx.strokeStyle=color;ctx.beginPath();ctx.lineWidth=1.1;
+      for(let x=0;x<w;x++){
+        let lo=1,hi=-1;
+        for(let i=Math.floor(x*n/w);i<Math.floor((x+1)*n/w);i++){
+          lo=Math.min(lo,arr[i]);hi=Math.max(hi,arr[i]);
+        }
+        ctx.lineTo(x,midY-hi*midY*.93/peak);ctx.lineTo(x,midY-lo*midY*.93/peak);
+      }
+      ctx.stroke();ctx.lineWidth=1;
+    }
+    signal(v.audio,amber);
+    if(!byId('side').hidden)signal(v.side,mint);
+  }
+  if(!v.lane)return;
+  for(const t of v.marks){
+    const x=t*w/d;
+    ctx.setLineDash([3,5]);line(x,0,x,end,'#f8f2d879');ctx.setLineDash([]);
+    ctx.fillStyle='#f4ebd0';ctx.fillRect(x-2,0,4,4);
+  }
+  const label=experiment().lane+(v.zoom?' · first 4 ms':'');
+  ctx.fillStyle='#c0d7ca';ctx.fillText(label,2,top+15);
+  const bottom=end-3,height=bottom-top-20,len=v.zoom||v.lane.length;
+  let min=0,max=.001;
+  for(let i=0;i<len;i++){
+    max=Math.max(max,v.lane[i],v.lane2?v.lane2[i]:0);
+    min=Math.min(min,v.lane[i]);
+  }
+  if(v.zoom){min=-Math.max(max,-min);max=-min}
+  function plot(lane,color){
+    ctx.beginPath();ctx.lineWidth=1.6;ctx.strokeStyle=color;
+    for(let x=0;x<w;x++){
+      const start=Math.floor(x*len/w);
+      let value=lane[start];
+      if(!v.zoom)for(let i=start+1;i<(x+1)*len/w&&i<len;i++)value=Math.max(value,lane[i]);
+      ctx.lineTo(x,bottom-(value-min)/(max-min)*height);
+    }
+    ctx.stroke();
+    if(!v.lane2){ctx.lineTo(w,bottom);ctx.lineTo(0,bottom);ctx.fillStyle=color+'1c';ctx.fill()}
+  }
+  plot(v.lane,mint);
+  if(v.lane2)plot(v.lane2,amber);
+}
+function displaySpectrum(on){
+  spectrum=on;toggle('wave',!on);toggle('spec',on);draw();
+}
+byId('wave').onclick=()=>displaySpectrum(false);
+byId('spec').onclick=()=>displaySpectrum(true);
+new ResizeObserver(draw).observe(byId('scope'));
+populate();loadExperiment();tick();
+</script>
+</body>
+</html>

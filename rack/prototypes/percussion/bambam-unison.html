@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAMBAM · Stereo unison</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#131514;--line:#494b46;--paper:#f0ede1;--dim:#babbb2;--gold:#ffcc5d;--green:#99dccc;--mono:'SFMono-Regular',Menlo,Consolas,monospace}
+body{margin:0;color:var(--paper);font:16px 'Helvetica Neue',Arial,sans-serif;background:radial-gradient(ellipse at 42% 0%,#393a37,#161817 88%) fixed}
+main{width:min(1110px,96%);margin:0 auto 32px}
+button,input{font:inherit;color:inherit;accent-color:var(--green);cursor:pointer}
+button{border:1px solid #575953;background:linear-gradient(#383a37,#30312e);border-radius:4px;padding:0 12px;min-height:36px;font-size:14px;font-weight:600;box-shadow:0 2px 2px #1117;white-space:nowrap;touch-action:manipulation}
+button:hover{border-color:var(--paper);filter:brightness(1.13)}
+button:disabled,input:disabled{opacity:.42;cursor:default}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+svg{display:block;flex-shrink:0}
+.bar,.brand,.top,.transport,.sub,.options,.head,.presets,.listen,.legend,.foot,.monitor,.keys,.oct,.sources,.source,.amounts,.voices{display:flex;align-items:center;gap:8px}
+.bar,.top,.head,.sub,.legend,.foot,.source,.amounts{justify-content:space-between}
+.bar,.legend,.sub,.foot,.head,output,.tiny{font:12px var(--mono);letter-spacing:.025em}
+.bar{min-height:58px;color:#cecec3}.bar b{font:bold 12px Arial;letter-spacing:.14em;color:var(--paper)}
+.monitor input{width:90px;margin:0 12px 0 0}.monitor button{font:600 12px Arial;letter-spacing:.065em;background:#1a1b19;display:flex;align-items:center;gap:7px}
+.box{background:linear-gradient(112deg,#2c2d2b,#1d1e1d 68%);border:1px solid #545550;box-shadow:inset 0 1px 0 #ffffff17,0 20px 34px #0005,0 2px 5px #0006;border-radius:10px;padding:0 25px 18px}
+.top{min-height:92px;gap:14px}
+.brand{gap:14px}h1{font:1000 42px/.96 'Arial Black','Helvetica Neue',Arial,sans-serif;letter-spacing:-.07em;margin:0;transform:scaleX(.93) skewX(-7deg);transform-origin:0}
+.brand span{display:block;font:bold 12px var(--mono);letter-spacing:.17em;margin:5px 0 0 2px;color:var(--green)}
+.presets,.listen,.voices{gap:2px;background:#151615;border:1px solid #111;border-radius:6px;padding:3px}
+.presets button,.listen button,.voices button{border:0;box-shadow:none;background:none;min-height:33px;padding:0 12px;color:#c2c2b9;letter-spacing:0}
+button[aria-pressed=true]{color:var(--ink);background:var(--paper)}
+#solo,#play{min-width:110px;min-height:43px;letter-spacing:.04em}
+#play{background:var(--green);color:#171916;border-color:#bcfcee;box-shadow:0 3px #548378}
+#play[aria-pressed=true],#solo[aria-pressed=true]{background:var(--gold);border-color:#ffdf89;box-shadow:0 3px #89621e}
+.scopes{display:grid;grid-template-columns:1.55fr 1fr;background:#101311;border:1px solid #070908;box-shadow:0 1px #ffffff20,inset 0 2px 9px #060706;border-radius:5px;overflow:hidden}
+.scope{padding:16px 18px 12px;min-width:0}
+.scope+.scope{border-left:1px solid #383b36}
+.sub{text-transform:uppercase;min-height:16px}
+.sub span{color:var(--dim);font-size:12px;letter-spacing:0}
+.sub b{font-weight:500;letter-spacing:.09em;color:var(--gold)}
+.sub .mint{color:var(--green)}
+canvas{height:184px;width:100%;display:block}
+.legend{color:var(--dim);font-size:12px;margin-bottom:3px;letter-spacing:.02em}
+.legend i{display:inline-block;width:12px;height:2px;margin:0 6px 3px 0;background:var(--gold)}
+.legend strong{font-weight:normal;color:var(--paper)}
+.source,.amounts{gap:18px;border-bottom:1px solid var(--line);padding:19px 0}
+.sources{gap:6px}
+.sources button{display:grid;place-items:center;align-content:center;gap:7px;width:85px;height:64px}
+.sources button svg{height:18px;width:42px}
+.sources button[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}
+.info{min-width:0;width:154px}
+h2{font:bold 13px Arial;letter-spacing:.13em;color:var(--paper);margin:0}
+.info small{display:block;color:var(--dim);font:12px var(--mono);margin-top:7px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#pitch{display:flex;flex:1;align-items:center;gap:12px;justify-content:flex-end}
+.oct{flex-direction:column;gap:4px}.oct button{min-height:30px;font:13px var(--mono);padding:0 9px}
+.keys{height:64px;flex:1;max-width:353px;position:relative;gap:2px}
+.keys button{flex:1;height:100%;background:#dfdfd6;color:#42443b;padding:25px 0 0;min-width:0;border:1px solid #111;border-bottom:4px solid #999e96;font:11px var(--mono)}
+.keys .black{position:absolute;background:#222521;top:0;width:9%;height:62%;z-index:1;border-bottom:3px solid #0a0a09}
+.keys button[aria-pressed=true]{background:var(--gold);border-bottom-color:#b28232}
+.voices button{padding:0 12px;min-width:37px;font:600 15px var(--mono)}
+.voices button[aria-pressed=true],.listen button[aria-pressed=true]{background:var(--green)}
+.control{display:grid;gap:10px;flex:1;min-width:115px}
+.control label{display:flex;align-items:center;justify-content:space-between;gap:3px;font:600 13px Arial;letter-spacing:.065em}
+.control input{width:100%;margin:0;height:20px}
+output{color:var(--green);font-weight:bold;white-space:nowrap}
+#fold{accent-color:var(--gold)}#foldVal{color:var(--gold)}
+.options{padding:16px 0 12px;gap:19px}
+.lock{display:flex;align-items:center;gap:7px;color:var(--green);font:12px var(--mono)}
+.listen button{font:600 12px var(--mono);padding:0 10px;min-height:29px}
+#hint{flex:1;line-height:1.45;color:#d1d1c5;font-size:14px;min-height:42px;margin:0}
+.foot{border-top:1px solid var(--line);color:#b9baaf;margin-top:3px;padding-top:14px;line-height:1.5;gap:6px}
+.foot b{color:var(--paper)}
+#status{color:var(--gold)}[hidden]{display:none!important}
+#filePane{flex:1;min-width:0}.fileName{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:var(--gold);margin-bottom:5px}
+@media(max-width:1060px){
+ .top{flex-wrap:wrap;padding:16px 0}.presets{order:3;flex:1;justify-content:space-around}.presets button{flex:1}
+ .box{padding:0 17px 15px}.source>.info,.amounts>.info{width:110px}.sources button{width:70px}
+ .amounts,.source{gap:14px}.keys{max-width:none}.voices button{padding:0 8px;min-width:31px}
+ .options{flex-wrap:wrap;justify-content:space-between}#hint{flex-basis:100%;order:3;min-height:0}
+}
+@media(max-width:900px){
+ .source,.amounts{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}
+ .info{width:auto!important}.sources{grid-area:1/2}.source{grid-template-columns:120px 1fr}.sources button{flex:1}
+ #pitch,#filePane{grid-column:1/-1}.voices{justify-content:space-evenly}.voices button{flex:1}.foot{flex-wrap:wrap}
+ .bar span{display:none}.scopes{grid-template-columns:1.3fr 1fr}.scope{padding:12px}.sub{font-size:11px}.scope+.scope .sub span{display:none}
+}
+@media(max-width:600px){
+ .box{padding:0 12px 12px}.bar{min-height:49px}.bar b{font-size:10px}.monitor{gap:4px}.monitor input{width:60px;margin-right:3px}.monitor button{padding:0 7px;font-size:11px;min-height:30px}
+ .brand svg{width:39px;height:39px}h1{font-size:29px}.brand span{font-size:10px}.brand{gap:9px}
+ .top{gap:11px}.transport{flex:1;justify-content:flex-end}#solo,#play{font-size:12px;min-width:0;padding:0 9px}
+ .presets{flex-basis:100%}.presets button{padding:0 4px;font-size:12px;min-height:31px}
+ .scopes{grid-template-columns:1fr}.scope+.scope{border-left:0;border-top:1px solid var(--line)}.scope+.scope .sub span{display:inline}
+ canvas{height:95px}.scope+.scope canvas{height:117px}.scope{padding:10px 9px 5px}.legend{font-size:11px}.sub span{font-size:11px}
+ .source,.amounts{gap:12px;padding:13px 0}
+ .source{grid-template-columns:1fr}.sources{grid-area:auto}.sources button{height:54px;padding:0 2px;min-width:0;width:0;font-size:13px}
+ .sources button svg{width:30px}.source .info{display:flex;align-items:center;justify-content:space-between}.source small{margin:0}
+ .voices button{min-width:0;padding:0 6px;min-height:30px}
+ .control label{font-size:12px}.control{gap:5px}.control output{font-size:11px}
+ .listen button{padding:0 6px;font-size:11px}.lock{font-size:11px}.options{gap:10px}.foot{font-size:11px}
+}
+@media(max-width:380px){
+ .brand svg{display:none}#solo,#play{font-size:11px;padding:0 7px}.presets button{font-size:11px}.monitor button svg{display:none}
+ .listen button{padding:0 4px}.control label{font-size:11px}.control output{font-size:10px}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="bar"><b>MODUL.ARCORE</b><span>EURORACK &nbsp; / &nbsp; SOUND STUDY 03</span>
+<div class="monitor"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h3l5-4v14l-5-4H2zM13 6q4 4 0 8m3-11q6 7 0 14"/></svg>
+<input type="range" min="0" max="100" value="28" aria-label="Monitor volume" id="volume">
+<button id="save" title="Export four seconds of the stereo patch"><svg width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M8 1v10m-4-4 4 4 4-4M2 11v3h12v-3"/></svg>SAVE WAV</button></div></div>
+<section class="box">
+<div class="top">
+<div class="brand">
+<svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#99dccc" stroke-width="2.8" stroke-linejoin="round">
+<path d="M0 28C12 28 11 6 22 6S35 50 45 50 51 28 56 28M0 28C12 28 11 15 22 15S35 41 45 41 51 28 56 28M0 28C12 28 11 24 22 24S35 32 45 32 51 28 56 28"/>
+</svg><div><h1>BAMBAM</h1><span>STEREO UNISON</span></div></div>
+<div class="presets" role="group" aria-label="Patches"></div>
+<div class="transport"><button id="solo" aria-pressed="false" title="Isolate the original waveform">1 VOICE</button><button id="play" aria-pressed="false">▶ PLAY</button></div>
+</div>
+<div class="scopes">
+<div class="scope">
+<div class="sub"><b>Output</b><span id="tuning"></span></div>
+<canvas id="wave" aria-label="Center and side waveforms"></canvas>
+<div class="legend"><span><i></i>Mid</span><strong id="span"></strong><span><i style="background:#99dccc"></i>Side</span></div>
+</div>
+<div class="scope">
+<div class="sub"><b class="mint">Voice positions</b><span id="count"></span></div>
+<canvas id="fan" aria-label="Each voice's pitch offset and stereo position"></canvas>
+<div class="legend"><span>Left</span><strong>Center</strong><span>Right</span></div>
+</div>
+</div>
+<div class="source">
+<div class="info"><h2>ONE SOURCE</h2><small id="freq"></small></div>
+<div class="sources" role="group" aria-label="Source waveform"></div>
+<div id="pitch">
+<div class="oct"><button id="higher" aria-label="One octave up">+ OCT</button><button id="lower" aria-label="One octave down">− OCT</button></div>
+<div class="keys" role="group" aria-label="Choose note"></div></div>
+<input type="file" id="file" hidden accept="audio/*,.wav,.aif,.aiff">
+<div id="filePane" hidden><div class="fileName"></div><span class="tiny" id="fileInfo"></span></div>
+</div>
+<div class="amounts">
+<div class="info"><h2>UNISON</h2><small>Center + pairs</small></div>
+<div class="voices" role="group" aria-label="Voice count"></div>
+<div class="control"><label for="mix">STACK <output id="mixVal"></output></label><input id="mix" type="range" min="0" max="100"></div>
+<div class="control"><label for="cents">DETUNE <output id="centsVal"></output></label><input id="cents" type="range" min="0" max="50"></div>
+<div class="control"><label for="width">WIDTH <output id="widthVal"></output></label><input id="width" type="range" min="0" max="100"></div>
+<div class="control"><label for="fold">FOLD <output id="foldVal"></output></label><input id="fold" type="range" min="0" max="100"></div>
+</div>
+<div class="options">
+<div class="lock"><svg width="15" height="18" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="10" width="16" height="12" rx="2"/><path d="M5 10V7a5 5 0 0 1 10 0v3M10 14v4"/></svg>BASS MONO ≤ 240 Hz</div>
+<p id="hint"></p>
+<div class="listen" role="group" aria-label="Monitor output">
+<button data-mode="stereo" aria-pressed="true">STEREO</button>
+<button data-mode="mono" aria-pressed="false">MONO</button>
+<button data-mode="side" aria-pressed="false">SIDE</button>
+</div>
+</div>
+<div class="foot"><div><b>Space</b> to play · <b>A W S E D F T G Y H U J</b> for notes · <b>Z / X</b> for octave</div><div id="status" role="status">4 s export · 48 kHz stereo</div></div>
+</section>
+</main>
+<script id="bank">
+'use strict';
+const RATE=48000, TAU=2*Math.PI;
+const defaults={shape:'Saw',note:57,voices:7,mix:80,cents:16,width:90,fold:0,solo:false};
+const presets=[
+ ['Saw stack',{}],
+ ['Sine choir',{shape:'Sine',note:72,voices:5,cents:9,width:100,mix:88}],
+ ['Folded bass',{shape:'Sine',note:33,voices:7,cents:23,width:96,mix:72,fold:82}],
+ ['Wide pulse',{shape:'Pulse',note:52,voices:9,cents:28,width:100,mix:92}]
+];
+const hzFor=note=>440*2**((note-69)/12);
+const clip=x=>Math.min(1,Math.max(0,x));
+const ease=x=>x*x*x*(x*(6*x-15)+10);
+
+// One source cycle, shared by every read head. Fold before copying so that
+// the harmonics of each voice follow its exact pitch. Band-limit the cycle
+// for the highest allowed (+50 cent) head at the selected note.
+function makeCycle(p){
+  const n=2048, wave=new Float64Array(n), table=new Float32Array(n);
+  const sine=Float64Array.from({length:n},(_,i)=>Math.sin(TAU*i/n));
+  for(let i=0;i<n;i++){
+    const t=i/n;
+    const x=p.shape==='Sine'?sine[i]:p.shape==='Triangle'?1-4*Math.abs(t-.5):
+      p.shape==='Pulse'?(t<.35?1:-1):2*t-1;
+    const u=x*(1+.06*p.fold);
+    wave[i]=p.shape==='Pulse'?x:1-Math.abs(((u+9)%4)-2);
+  }
+  // Real Fourier synthesis, omitting DC. The table length is a power of two.
+  const limit=Math.min(n/2-1,Math.floor(19000/(hzFor(p.note)*2**(50/1200))));
+  for(let k=1;k<=limit;k++){
+    let a=0,b=0;
+    for(let i=0;i<n;i++){
+      a+=wave[i]*sine[(i*k+n/4)&(n-1)];
+      b+=wave[i]*sine[(i*k)&(n-1)];
+    }
+    if(Math.abs(a)+Math.abs(b)<1e-6)continue;
+    for(let i=0;i<n;i++)table[i]+=(2/n)*(a*sine[(i*k+n/4)&(n-1)]+b*sine[(i*k)&(n-1)]);
+  }
+  let peak=0;for(const x of table)peak=Math.max(peak,Math.abs(x));
+  for(let i=0;i<n;i++)table[i]/=peak||1;
+  return table;
+}
+
+// The original sits at the center. Successive pairs alternate pan direction
+// so all the sharp voices do not collect in one speaker.
+function layout(p){
+  const pairs=(p.voices-1)/2;
+  const spacing=[[],[1],[.39,1],[.23,.59,1],[.16,.41,.69,1]][pairs];
+  const amount=p.solo?0:p.mix*.008;
+  const norm=.26/Math.sqrt(1+2*pairs*amount*amount);
+  const result=[{ct:0,pan:0,gain:norm}];
+  for(let i=0;i<4;i++)for(const sign of [-1,1]){
+    const distance=spacing[i]||0;
+    const pan=sign*(i%2?-1:1)*(.36+.64*distance)*p.width*.01;
+    result.push({ct:sign*distance*p.cents,pan,gain:i<pairs?amount*norm:0});
+  }
+  return result;
+}
+
+// Same 240 Hz stopband as the kick. Match the 12.5 ms delay on Mid so
+// independent voice panning remains accurate above the transition band.
+const D=600, N=2*D+1;
+const hp=Float64Array.from({length:D+1},(_,k)=>{
+  const a=Math.PI*k/D;
+  const w=.35875+.48829*Math.cos(a)+.14128*Math.cos(2*a)+.01168*Math.cos(3*a);
+  return k===0?1-800/RATE:-w*Math.sin(TAU*400*k/RATE)/(Math.PI*k);
+});
+class Unison {
+  constructor(p,source){
+    this.buf=new Float32Array(N*2);this.mid=new Float32Array(N);this.at=0;
+    this.phase=Float64Array.from([0,.14,.82,.39,.61,.89,.26,.68,.095]);
+    if(p.shape==='File')this.phase.fill(0);
+    this.set(p,source);
+    this.speed=this.target.slice();this.m=this.toMid.slice();this.s=this.toSide.slice();
+  }
+  set(p,source){
+    if(source){
+      this.old=this.src;this.src=source;this.fade=this.old?0:1;
+    }
+    const rows=layout(p), f=p.shape==='File'?1/this.src.length:hzFor(p.note)/RATE;
+    this.target=rows.map(r=>f*2**(r.ct/1200));
+    this.toMid=rows.map(r=>r.gain);this.toSide=rows.map(r=>r.pan*r.gain);
+  }
+  // One block can feed the live AudioWorklet or a deterministic WAV export.
+  fill(mid,side,start=0,end=mid.length,gate=null){
+    const src=this.src, len=src.length, buf=this.buf;
+    for(let j=start;j<end;j++){
+      let m=0,s=0;
+      for(let v=0;v<9;v++){
+        this.speed[v]+=.004*(this.target[v]-this.speed[v]);
+        this.m[v]+=.004*(this.toMid[v]-this.m[v]);
+        this.s[v]+=.004*(this.toSide[v]-this.s[v]);
+        let phase=this.phase[v], x=phase*len, i=Math.floor(x);
+        let y=src[i]+(x-i)*(src[i+1===len?0:i+1]-src[i]);
+        if(this.fade<1){
+          const old=this.old, t=phase*old.length,k=Math.floor(t);
+          const z=old[k]+(t-k)*(old[k+1===old.length?0:k+1]-old[k]);
+          y=z+(y-z)*this.fade;
+        }
+        m+=this.m[v]*y;s+=this.s[v]*y;
+        phase+=this.speed[v];this.phase[v]=phase-Math.floor(phase);
+      }
+      if(this.fade<1)this.fade=Math.min(1,this.fade+1/480);
+      const g=gate?gate(j):1;
+      const at=this.at, center=at+D+1;
+      this.mid[at]=m*g;buf[at]=buf[at+N]=s*g;
+      let high=hp[0]*buf[center];
+      for(let k=1;k<=D;k++)high+=hp[k]*(buf[center-k]+buf[center+k]);
+      mid[j]=this.mid[center%N];side[j]=high;
+      this.at=(at+1)%N;
+    }
+  }
+}
+function renderBank(p,source,seconds=4){
+  const n=Math.round(seconds*RATE),mid=new Float32Array(n),side=new Float32Array(n);
+  const engine=new Unison(p,source||makeCycle(p));
+  // Leave room for the complete FIR tail. The fade precedes the side filter.
+  engine.fill(mid,side,0,n,i=>ease(clip(i/480))*ease(clip((n-N-i)/1440)));
+  return {mid,side};
+}
+function stereoWav({mid,side}){
+  const size=4*mid.length,bytes=new ArrayBuffer(44+size),view=new DataView(bytes);
+  const tag=(i,s)=>[...s].forEach((c,j)=>view.setUint8(i+j,c.charCodeAt(0)));
+  const u16=(i,v)=>view.setUint16(i,v,true),u32=(i,v)=>view.setUint32(i,v,true);
+  tag(0,'RIFF');u32(4,size+36);tag(8,'WAVEfmt ');u32(16,16);u16(20,1);u16(22,2);
+  u32(24,RATE);u32(28,RATE*4);u16(32,4);u16(34,16);tag(36,'data');u32(40,size);
+  for(let i=0;i<mid.length;i++){
+    const m=Math.round(32767*mid[i]),room=32767-Math.abs(m);
+    const s=Math.max(-room,Math.min(room,Math.round(32767*side[i])));
+    view.setInt16(44+4*i,m+s,true);view.setInt16(46+4*i,m-s,true);
+  }
+  return new Uint8Array(bytes);
+}
+</script>
+<script type="text/plain" id="processor">
+class StereoBank extends AudioWorkletProcessor{
+  constructor(options){
+    super();
+    const {p,src,mode}=options.processorOptions;
+    this.bank=new Unison(p,src);
+    this.attack=0;
+    this.ramp=()=>ease(clip(this.attack++/480));
+    this.mode=mode;this.l=0;this.r=0;this.m=0;this.file=p.shape==='File';
+    this.oldM=new Float32Array(128);this.oldS=new Float32Array(128);
+    this.port.onmessage=({data})=>{
+      if(data.stop)this.stopped=true;
+      if(data.p){
+        const file=data.p.shape==='File';
+        // A loop's rate is in frames, an oscillator's in cycles. Never slide
+        // between the two or inherit a stale playback position for a new file.
+        if(data.src&&(file||this.file)){
+          this.previous=this.bank;this.cross=0;
+          this.bank=new Unison(data.p,data.src);
+        }else this.bank.set(data.p,data.src);
+        this.file=file;
+      }
+      if(data.mode)this.mode=data.mode;
+    };
+  }
+  process(inputs,outputs){
+    if(this.stopped)return false;
+    const [left,right]=outputs[0];
+    this.bank.fill(left,right,0,left.length,this.attack<480?this.ramp:null);
+    if(this.previous){
+      if(this.oldM.length!==left.length){
+        this.oldM=new Float32Array(left.length);this.oldS=new Float32Array(left.length);
+      }
+      this.previous.fill(this.oldM,this.oldS);
+      for(let i=0;i<left.length;i++){
+        this.cross=Math.min(1,this.cross+1/1500);
+        left[i]+=(this.oldM[i]-left[i])*(1-this.cross);
+        right[i]+=(this.oldS[i]-right[i])*(1-this.cross);
+      }
+      if(this.cross===1)this.previous=null;
+    }
+    const midOn=this.mode==='side'?0:1,sl=this.mode==='mono'?0:1,sr=this.mode==='stereo'?-1:sl;
+    for(let i=0;i<left.length;i++){
+      this.m+=.01*(midOn-this.m);this.l+=.01*(sl-this.l);this.r+=.01*(sr-this.r);
+      const m=this.m*left[i],s=right[i];
+      left[i]=m+this.l*s;right[i]=m+this.r*s;
+    }
+    return true;
+  }
+}
+registerProcessor('bambam-unison',StereoBank);
+</script>
+<script>
+'use strict';
+const $=q=>document.querySelector(q);
+const notes=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+const keys='awsedftgyhuj',sliders=['mix','cents','width','fold'];
+const tips={
+ mix:'Blend in the detuned pairs. At zero you hear only the original. The center stays present all the way up.',
+ cents:'Set the pitch of the outer pair in cents. The inner pairs sit closer to the original note.',
+ width:'Move the pairs apart. At zero, all voices still beat together in mono. The low end always stays centered.',
+ fold:'Fold the source before making copies. On a low sine, add harmonics here to hear stereo width above the bass.'
+};
+let p={...defaults},selection=0,mode='stereo',src,ctx,player,master,meters,playing=false,ready,frame,revision=0;
+const readouts=[new Float32Array(4096),new Float32Array(4096)];
+const pressed=(button,on)=>button.setAttribute('aria-pressed',String(on));
+const isFile=()=>p.shape==='File';
+const active=()=>p.solo||!p.mix?1:p.voices;
+const pitch=()=>hzFor(p.note);
+const noteName=()=>notes[p.note%12]+(Math.floor(p.note/12)-1);
+function option(container,label,handler,icon){
+ const b=document.createElement('button');b.textContent=label;b.onclick=handler;
+ if(icon)b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 42 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="'+icon+'"/></svg>');
+ $(container).append(b);return b;
+}
+function hint(){
+ if(mode==='side'&&(active()===1||p.width===0))return 'Side is silent. Enable multiple voices and raise Stack and Width, or return to Stereo.';
+ if(isFile())return 'One mono loop feeds the whole bank. Each copy runs at its own speed. The playheads drift apart over time.';
+ if(p.shape==='Sine'&&pitch()<=240&&!p.fold)return 'This sine is in the mono bass range. Raise Fold to spread the upper harmonics, or play a higher note.';
+ if(p.solo)return 'You are hearing the original. Switch back to the stack to bring in the tuned pairs.';
+ return 'Toggle 1 Voice to hear the source alone. Try Width at zero to hear the detuned voices beating together in mono.';
+}
+function sync(){
+ const file=isFile(),rows=layout(p),amount=active();
+ document.querySelectorAll('.presets button').forEach((b,i)=>pressed(b,i===selection));
+ document.querySelectorAll('.sources button').forEach(b=>pressed(b,b.textContent===p.shape));
+ document.querySelectorAll('.voices button').forEach(b=>pressed(b,+b.textContent===p.voices));
+ document.querySelectorAll('.keys button').forEach((b,i)=>{pressed(b,i===p.note%12);b.setAttribute('aria-label',notes[i]+(Math.floor(p.note/12)-1))});
+ document.querySelectorAll('.listen button').forEach(b=>pressed(b,b.dataset.mode===mode));
+ $('#filePane').hidden=!file;$('#pitch').hidden=file;
+ $('#freq').textContent=file?'Mono loop':noteName()+' · '+pitch().toFixed(1)+' Hz';
+ $('#higher').disabled=p.note>=84;$('#lower').disabled=p.note<36;
+ $('#fold').disabled=file||p.shape==='Pulse';
+ for(const id of sliders){
+   const el=$('#'+id);el.value=p[id];
+   $('#'+id+'Val').textContent=el.disabled?'Off':id==='cents'?(p[id]?'±':'')+p[id]+' ct':p[id]+'%';
+ }
+ pressed($('#solo'),p.solo);$('#solo').textContent=p.solo?'STACK':'1 VOICE';
+ $('#solo').disabled=p.voices===1;
+ $('#hint').textContent=hint();
+ $('#count').textContent=amount===1?'Original':amount+' voices · ±'+p.cents+' ct';
+ $('#tuning').textContent=file?'File · mono input':p.shape+' · '+noteName();
+ $('#status').textContent=mode==='stereo'?'4 s export · 48 kHz stereo':'Monitor only · WAV stays stereo';
+ const shifts=rows.filter(v=>v.gain).map(v=>v.ct);
+ $('#span').textContent=file||amount===1||!p.cents?'One source':(pitch()*2**(Math.min(...shifts)/1200)).toFixed(1)+' – '+(pitch()*2**(Math.max(...shifts)/1200)).toFixed(1)+' Hz';
+ drawFan();
+}
+function update(changeSource=false){
+ if(changeSource&&!isFile())src=makeCycle(p);
+ if(player)player.port.postMessage({p,src:changeSource?src:null});
+ sync();if(!playing)preview();
+}
+function patch(i){revision++;selection=i;p={...defaults,...presets[i][1]};mode='stereo';player?.port.postMessage({mode});update(true)}
+function choose(note){
+ if(isFile())return;
+ p.note=Math.max(24,Math.min(95,note));update(true);
+}
+presets.forEach(([name],i)=>option('.presets',name,()=>patch(i)));
+const icons={
+ Sine:'M1 9C6 -1 11 -1 16 9S26 19 31 9 38 1 41 3',
+ Triangle:'M1 9 9 1 25 17 41 1',
+ Saw:'M1 16 20 2V16L40 2V16',
+ Pulse:'M1 16V2H9V16H24V2H32V16H41',
+ File:'M3 9H8M10 5V13M14 2V16M18 7V11M22 4V14M26 1V17M30 4V14M34 6V12M36 9H41'
+};
+for(const [shape,icon] of Object.entries(icons)){
+ option('.sources',shape,()=>{
+   if(shape==='File'){$('#file').click();return}
+   revision++;p.shape=shape;selection=-1;update(true);
+ },icon);
+}
+for(const v of [1,3,5,7,9])option('.voices',String(v),()=>{p.voices=v;p.solo=false;update()});
+let whites=0;
+notes.forEach((note,i)=>{
+ const b=option('.keys',note.includes('♯')?'':note,()=>choose(p.note-p.note%12+i));
+ if(note.includes('♯')){b.className='black';b.style.left=(100*whites/7-4.5)+'%'}else whites++;
+});
+$('#higher').onclick=()=>choose(p.note+12);
+$('#lower').onclick=()=>choose(p.note-12);
+$('#solo').onclick=()=>{p.solo=!p.solo;update()};
+for(const id of sliders){
+ const el=$('#'+id);
+ el.oninput=()=>{p[id]=+el.value;update(id==='fold');$('#hint').textContent=tips[id]};
+ el.ondblclick=()=>{p[id]=presets[selection]?.[1][id]??defaults[id];update(id==='fold')};
+ el.onmouseenter=el.onfocus=()=>$('#hint').textContent=tips[id];
+ el.onmouseleave=el.onblur=()=>$('#hint').textContent=hint();
+}
+document.querySelectorAll('.listen button').forEach(b=>b.onclick=()=>{
+ mode=b.dataset.mode;player?.port.postMessage({mode});sync();if(!playing)preview();
+});
+$('#file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ const token=++revision;e.target.value='';
+ try{
+   const decoder=new OfflineAudioContext(1,1,RATE);
+   const data=await decoder.decodeAudioData(await file.arrayBuffer());if(token!==revision)return;
+   const samples=new Float32Array(Math.min(data.length,RATE*6));
+   if(samples.length<8)throw Error();
+   for(let c=0;c<data.numberOfChannels;c++){
+     const x=data.getChannelData(c);
+     for(let i=0;i<samples.length;i++)samples[i]+=x[i]/data.numberOfChannels;
+   }
+   const mean=samples.reduce((a,x)=>a+x,0)/samples.length;
+   let peak=0;
+   for(let i=0;i<samples.length;i++){samples[i]-=mean;peak=Math.max(peak,Math.abs(samples[i]))}
+   if(!(peak>1e-6))throw Error();
+   for(let i=0;i<samples.length;i++){
+     if(samples.length>RATE*.08)samples[i]*=clip(Math.min(i,samples.length-1-i)/144);
+     samples[i]/=peak;
+   }
+   $('.fileName').textContent=file.name;
+   $('#fileInfo').textContent=(samples.length/RATE).toFixed(3)+' s loop · processed locally';
+   src=samples;p.shape='File';selection=-1;update(true);
+ }catch(err){if(token===revision)$('#status').textContent='Use a non-silent audio file such as a WAV.'}
+};
+async function setup(){
+ ctx=new AudioContext({sampleRate:RATE});
+ master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+ const code=$('#bank').textContent+'\n'+$('#processor').textContent;
+ // A data module also loads from file://, where a blob URL may have a null origin.
+ await ctx.audioWorklet.addModule('data:text/javascript;charset=utf-8,'+encodeURIComponent(code));
+}
+async function toggle(){
+ const button=$('#play');button.disabled=true;
+ try{
+   if(playing){
+     const old=player;player=null;playing=false;
+     master.gain.setTargetAtTime(0,ctx.currentTime,.005);
+     await new Promise(resolve=>setTimeout(resolve,42));
+     old.port.postMessage({stop:true});old.disconnect();old.port.close();cancelAnimationFrame(frame);preview();
+   }else{
+     ready??=setup();await Promise.all([ctx.resume(),ready]);
+     player=new AudioWorkletNode(ctx,'bambam-unison',{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[2],processorOptions:{p,src,mode}});
+     player.connect(master);
+     const splitter=ctx.createChannelSplitter(2);player.connect(splitter);
+     meters=readouts.map((data,i)=>{const a=ctx.createAnalyser();a.fftSize=data.length;splitter.connect(a,i);return a});
+     master.gain.setTargetAtTime(+$('#volume').value/100,ctx.currentTime,.012);
+     playing=true;animate();
+   }
+   pressed(button,playing);button.textContent=playing?'■ STOP':'▶ PLAY';
+ }catch(err){$('#status').textContent='Audio unavailable. Open in Chrome or Safari.';ready=null;console.error(err)}
+ finally{button.disabled=false}
+}
+$('#play').onclick=toggle;
+$('#volume').oninput=e=>{if(playing)master.gain.setTargetAtTime(e.target.value/100,ctx.currentTime,.008)};
+$('#save').onclick=()=>{
+ const bytes=stereoWav(renderBank(p,src));
+ const url=URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}));
+ const a=document.createElement('a');a.href=url;a.download='bambam-'+p.shape.toLowerCase()+'-'+active()+'v.wav';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
+ const key=e.key.toLowerCase();
+ if(e.code==='Space'&&!e.target.matches('button:focus-visible')){e.preventDefault();$('#play').click()}
+ if(isFile())return;
+ if(key==='z'||key==='x')$(key==='z'?'#lower':'#higher').click();
+ const i=keys.indexOf(key);if(i>=0&&key.length===1)choose(p.note-p.note%12+i);
+});
+function surface(id){
+ const el=$(id),w=el.clientWidth,h=el.clientHeight,d=window.devicePixelRatio||1;
+ if(el.width!==Math.round(w*d)||el.height!==Math.round(h*d)){el.width=Math.round(w*d);el.height=Math.round(h*d)}
+ const g=el.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+ function line(x,y,x2,y2,c,weight=1){
+   g.strokeStyle=c;g.lineWidth=weight;g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.stroke();
+ }
+ return {g,w,h,line};
+}
+function drawFan(){
+ const {g,w,h,line}=surface('#fan');
+ const rows=layout(p).filter(v=>v.gain).sort((a,b)=>a.ct-b.ct);
+ const y0=h-13,top=21;
+ for(let i=0;i<=8;i++)line(8+(w-16)*i/8,9,8+(w-16)*i/8,y0,i===4?'#485249':'#252a25');
+ for(let i=0;i<5;i++)line(8,top+(y0-top)*i/4,w-8,top+(y0-top)*i/4,'#252a25');
+ g.font='11px Menlo,monospace';
+ for(const v of rows){
+   const x=w*.5+(w*.5-21)*v.pan,y=top+(y0-top)*.77*Math.abs(v.pan);
+   const color=v.pan<0?'#99dccc':v.pan>0?'#ff8b67':'#ffcc5d';
+   line(w/2,y0,x,y,color+'90',1.5);
+   g.beginPath();g.arc(x,y,3.8+v.gain*10,0,TAU);g.fillStyle=color;g.fill();
+ }
+ g.fillStyle='#ffcc5d';g.beginPath();g.arc(w*.5,y0,4,0,TAU);g.fill();
+}
+function draw(mid,side,start){
+ const {g,w,h,line}=surface('#wave');
+ for(let i=0;i<=16;i++)line(w*i/16,8,w*i/16,h-8,'#262c27');
+ for(let i=-2;i<=2;i++)line(0,h/2+i*h*.19,w,h/2+i*h*.19,i?'#262c27':'#424843');
+ const n=isFile()?3600:Math.min(4000,Math.round(7*RATE/pitch()));
+ for(const [data,col] of [[mid,'#ffcc5d'],[side,'#99dccc']]){
+   g.strokeStyle=col;g.lineWidth=1.35;g.beginPath();
+   for(let i=0;i<n;i++)g.lineTo(i*w/n,h*(.5-.78*data[start+i]));
+   g.stroke();
+ }
+}
+function preview(){
+ const m=new Float32Array(12000),s=new Float32Array(m.length);
+ new Unison(p,src).fill(m,s);
+ if(mode==='side')m.fill(0);if(mode==='mono')s.fill(0);
+ draw(m,s,7000);
+}
+function animate(){
+ if(!playing)return;
+ const [l,r]=readouts;meters[0].getFloatTimeDomainData(l);meters[1].getFloatTimeDomainData(r);
+ for(let i=0;i<l.length;i++){
+   const a=l[i],b=r[i];
+   l[i]=mode==='side'?0:(a+b)*.5;r[i]=mode==='side'?a:(a-b)*.5;
+ }
+ draw(l,r,0);frame=requestAnimationFrame(animate);
+}
+window.addEventListener('resize',()=>{drawFan();if(!playing)preview()});
+patch(0);
+</script>
+</body>
+</html>

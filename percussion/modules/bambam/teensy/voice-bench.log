@@ -1,0 +1,36 @@
+BAMBAM panel · 600 MHz · 44100 Hz stereo · 128 frames · 27 Dec 2026
+Final panel HEX SHA-256
+cd98e614c4c5c61f55f974277a6981c4c30c8d8e2c78ed18fa63a3f4a4011523  reanimator/teensy/build/BAMBAM-41-Panel.hex
+Initial combined stress run before variable-step sine optimization
+stress+ p 80 Stress 27 | bpm 200 | gap 0 | width 100 | fold 54 | loop live blocks=1708 hits=4 cached=0 avg=77.79% p99_bucket=100% peak=105.78% graph_peak=105.79% late=332 alloc_fail=0 usb_off=0 limited=0 pool=6/16
+Final build. One serial command per comma, loop live, reset statistics 500 ms after starting each patch.
+combined: p 16, slide 2, formant 84, tail 260, rattle 76, attack 52, closeat 202, sendA 25, sendB 55, sendC 67, feedback 60
+stress+: p 80, slide 2, formant 88, tail 370, rattle 65, attack 100, closeat 250, sendA 11, sendB 46, sendC 93, feedback 69
+tft=1 frames=288 led_frames=582 encoder_steps=0 presses=0 taps=0 focus=0 ring=1 reads=730 errors=0 touches=0 pos=-1 size=0 peak=0 bar=1 reads=730 errors=0 touches=0 pos=-1 size=0 peak=0 p 16 Reanimated | bpm 200 | gap 43 | width 72 | fold 91 | one-shot live
+demo2 p 59 X2 Talk box | bpm 140 | gap 0 | width 78 | fold 31 | loop live blocks=1070 hits=7 cached=0 avg=32.68% p99_bucket=34% peak=33.47% graph_peak=33.48% late=0 alloc_fail=0 usb_off=0 limited=0 pool=6/16
+demo4 p 71 X4 Long slide | bpm 120 | gap 5 | width 97 | fold 42 | loop live blocks=1725 hits=2 cached=0 avg=33.08% p99_bucket=42% peak=42.01% graph_peak=42.02% late=0 alloc_fail=0 usb_off=0 limited=0 pool=6/16
+demo6 p 51 X6 Dub tail | bpm 140 | gap 0 | width 96 | fold 42 | loop live blocks=1243 hits=8 cached=0 avg=28.15% p99_bucket=32% peak=31.79% graph_peak=31.80% late=0 alloc_fail=0 usb_off=0 limited=0 pool=6/16
+demo10 p 24 X10 Pedal shut | bpm 134 | gap 0 | width 82 | fold 42 | loop live blocks=1036 hits=6 cached=0 avg=18.49% p99_bucket=24% peak=23.58% graph_peak=23.59% late=0 alloc_fail=0 usb_off=0 limited=0 pool=6/16
+demo11 p 30 X11 Rivet ride | bpm 110 | gap 0 | width 95 | fold 44 | loop live blocks=1449 hits=2 cached=0 avg=34.03% p99_bucket=40% peak=40.00% graph_peak=40.01% late=0 alloc_fail=0 usb_off=0 limited=0 pool=6/16
+demo13 p 35 X13 Backsplash | bpm 120 | gap 0 | width 94 | fold 42 | loop live blocks=1208 hits=4 cached=0 avg=22.18% p99_bucket=26% peak=25.33% graph_peak=25.34% late=0 alloc_fail=0 usb_off=0 limited=0 pool=6/16
+combined p 16 Reanimated | bpm 200 | gap 43 | width 72 | fold 91 | loop live blocks=1380 hits=3 cached=0 avg=40.63% p99_bucket=45% peak=44.73% graph_peak=44.74% late=0 alloc_fail=0 usb_off=0 limited=0 pool=6/16
+stress p 80 Stress 27 | bpm 200 | gap 0 | width 100 | fold 54 | loop live blocks=1037 hits=10 cached=0 avg=71.48% p99_bucket=76% peak=75.28% graph_peak=75.29% late=0 alloc_fail=0 usb_off=0 limited=0 pool=6/16
+stress+ p 80 Stress 27 | bpm 200 | gap 0 | width 100 | fold 54 | loop live blocks=1724 hits=4 cached=0 avg=57.46% p99_bucket=86% peak=85.89% graph_peak=85.94% late=0 alloc_fail=0 usb_off=0 limited=0 pool=6/16
+tft=1 frames=1862 led_frames=1926 encoder_steps=0 presses=0 taps=0 focus=0 ring=1 reads=4589 errors=0 touches=0 pos=-1 size=0 peak=0 bar=1 reads=4588 errors=0 touches=0 pos=-1 size=0 peak=0 p 80 Stress 27 | bpm 200 | gap 0 | width 100 | fold 54 | loop live
+restored tft=1 frames=1862 led_frames=1927 encoder_steps=0 presses=0 taps=0 focus=0 ring=1 reads=4590 errors=0 touches=0 pos=-1 size=0 peak=0 bar=1 reads=4589 errors=0 touches=0 pos=-1 size=0 peak=0 p 71 Long slide | bpm 120 | gap 30 | width 97 | fold 93 | one-shot live
+overflows 0
+
+demo2 130788 stereo frames, peak 12928
+demo4 214606 stereo frames, peak 9918
+demo6 152940 stereo frames, peak 8857
+demo10 126398 stereo frames, peak 4439
+demo11 179316 stereo frames, peak 7241
+demo13 148475 stereo frames, peak 5474
+Extended stress+ retest. Alternate Gap, Fold, Width, Formants, Vowel in, Glide and BPM with 23 ms between writes. Edits latch on the next hit.
+tft=1 frames=2995 led_frames=1928 encoder_steps=0 presses=0 taps=0 focus=0 ring=1 reads=7427 errors=0 touches=0 pos=-1 size=0 peak=0 bar=1 reads=7427 errors=0 touches=0 pos=-1 size=0 peak=0 p 71 Long slide | bpm 120 | gap 30 | width 97 | fold 93 | one-shot live
+30 seconds 1017 edits p 80 Stress 27 | bpm 195 | gap 1 | width 100 | fold 60 | loop live blocks=10347 hits=26 cached=0 avg=57.87% p99_bucket=88% peak=91.50% graph_peak=91.51% late=0 alloc_fail=0 usb_off=0 limited=0 pool=6/16
+tft=1 frames=4119 led_frames=2532 encoder_steps=0 presses=0 taps=0 focus=0 ring=1 reads=10188 errors=0 touches=0 pos=-1 size=0 peak=0 bar=1 reads=10187 errors=0 touches=0 pos=-1 size=0 peak=0 p 80 Stress 27 | bpm 195 | gap 1 | width 100 | fold 60 | loop live
+Close p 24 X10 Pedal shut | bpm 134 | gap 0 | width 82 | fold 42 | one-shot live
+Manual choke check p 24 X10 Pedal shut | bpm 134 | gap 0 | width 82 | fold 42 | one-shot live blocks=10586 hits=27 cached=0 avg=57.15% p99_bucket=87% peak=91.50% graph_peak=91.51% late=0 alloc_fail=0 usb_off=0 limited=0 pool=6/16
+restored tft=1 frames=4144 led_frames=2548 encoder_steps=0 presses=0 taps=0 focus=0 ring=1 reads=10256 errors=0 touches=0 pos=-1 size=0 peak=0 bar=1 reads=10255 errors=0 touches=0 pos=-1 size=0 peak=0 p 71 Long slide | bpm 120 | gap 30 | width 97 | fold 93 | one-shot live
+overflows 0

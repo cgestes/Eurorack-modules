@@ -5,3 +5,40 @@ file = "cogneuse.html"
 modules = ["cogneuse"]
 default_for = ["cogneuse"]
 entry = "cogneuse.html"
+
+[[pages]]
+id = "bambam-fracas"
+title = "BAMBAM Core + Fracas · Performance panels"
+file = "bambam-fracas.html"
+modules = ["bambam", "fracas"]
+default_for = ["bambam", "fracas"]
+
+[[pages]]
+id = "bambam-plus"
+title = "BAMBAM+ · Sound editor and 80 patches"
+file = "bambam-plus.html"
+modules = ["bambam", "fracas"]
+
+[[pages]]
+id = "bambam-lab"
+title = "BAMBAM Lab · 14 sound design experiments"
+file = "bambam-lab.html"
+modules = ["bambam"]
+
+[[pages]]
+id = "bambam-classic"
+title = "BAMBAM Classic · Stereo kick and moving wavefolder"
+file = "bambam-classic.html"
+modules = ["bambam"]
+
+[[pages]]
+id = "bambam-unison"
+title = "BAMBAM Unison · One waveform to nine voices"
+file = "bambam-unison.html"
+modules = ["bambam"]
+
+[[pages]]
+id = "bambam-signal-flow"
+title = "BAMBAM signal flow · Teensy and hybrid A0"
+file = "bambam-signal-flow.html"
+modules = ["bambam", "fracas"]

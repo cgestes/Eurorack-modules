@@ -1,0 +1,7 @@
+tft=1 frames=3340 led_frames=7318 encoder_steps=0 presses=0 taps=0 focus=0
+ring=1 reads=8269 errors=0 touches=0 pos=-1 size=0 peak=0
+bar=1 reads=8268 errors=0 touches=0 pos=-1 size=0 peak=0
+Control commands 472
+p 80 Stress 27 | bpm 204 | gap 1 | width 97 | fold 62 | loop live blocks=4484 hits=44 cached=0 avg=70.69% p99_bucket=79% peak=79.17% graph_peak=79.18% late=0 alloc_fail=0 usb_off=0 limited=0 pool=6/16
+Restored p 16 Reanimated | bpm 200 | gap 43 | width 72 | fold 91 | loop live
+Lowest headroom {'patch': 80, 'name': 'Stress 27', 'bpm': 204, 'blocks': 4484, 'hits': 44, 'cached': 0, 'avg': 70.69, 'p99_bucket': 79, 'peak': 79.17, 'graph_peak': 79.18, 'late': 0, 'alloc_fail': 0, 'usb_off': 0, 'limited': 0, 'pool': 6, 'headroom_pct': 20.82, 'headroom_us': 604.3}

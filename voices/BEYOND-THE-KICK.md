@@ -51,7 +51,7 @@ If the resonator wins, try a separate instrument with an external exciter jack. 
 
 ## Reproduce
 
-The page is self-contained. The embedded Classic mono renderer comes from the sibling reanimator-bambam checkout, reanimator/index.html, Git blob bbb1d40b7e4f73bd909dbbc4bf88e58e4b7e02650844caf0af02821b5f48fc22. Frenchcore and Industrial use the Classic patch parameters at the scene tempo. In Voice mode B is disabled. Hits are placed at the indicated gates with short fades for early retriggers. The study has its own gain staging, single-channel output and soft peak guard. The Ferraille exciter always uses the A+C tap, including when monitoring the voice alone.
+The page is self-contained. The embedded Classic mono renderer comes from [BAMBAM Classic](../percussion/prototypes/bambam-classic.html), Git blob bbb1d40b7e4f73bd909dbbc4bf88e58e4b7e02650844caf0af02821b5f48fc22. Frenchcore and Industrial use the Classic patch parameters at the scene tempo. In Voice mode B is disabled. Hits are placed at the indicated gates with short fades for early retriggers. The study has its own gain staging, single-channel output and soft peak guard. The Ferraille exciter always uses the A+C tap, including when monitoring the voice alone.
 
 The new sources run at 48 kHz. Nonlinear stages can alias, especially on high notes. The page pre-renders two bars, then crossfades buffers at the current position. Control latency depends on the browser. The spectrum uses a 2,048-sample Hann window. The lower rows mark programmed gates and kick triggers. WAV saves the current monitor before Level. The two-bar patterns are original sound tests.
 
@@ -59,7 +59,7 @@ From this checkout, run these with Node. The optional meter uses FFmpeg. The bro
 
 ```sh
 node voices/prototypes/tests/check.mjs
-node voices/prototypes/tests/check.mjs --bambam ../reanimator-bambam/reanimator/index.html --meter --write
+node voices/prototypes/tests/check.mjs --bambam percussion/prototypes/bambam-classic.html --meter --write
 node voices/prototypes/tests/browser.cjs --write
 ```
 
