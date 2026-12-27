@@ -5,10 +5,17 @@ collection = "own"
 stage = "idea"
 desc = "Industrial percussion: an analog kick or tom beside a digital snare or metal strike."
 note = "kick or tom\nsnare or metal\nhats on their own"
-rack = "A name, a width and a note. It holds 24 HP while the design is open."
-next = "Panel: draw the front."
-hardware = "None. The width is a target"
+rack = "The rack reserves 24 HP. Open Prototypes to compare Pilon, Cisaille and Fonderie on the same drum patterns."
+next = "Try separate hats on the DnB pattern and compare the two bass timings on Frenchcore."
+hardware = "No circuit or panel yet. The width is a target."
+links = [["Play the comparison", "prototypes/percussion/cisaille.html"]]
 family = "cisaille"
 
-# Existing offline notes and preview. The source belongs to the percussion worktree.
-keep_shelf = true
+[[documents]]
+id = "cisaille"
+title = "Industrial percussion"
+path = "README.md"
+
+[[pictures]]
+path = "../../prototypes/media/cisaille.png"
+caption = "Cisaille · Frenchcore at 200 BPM"

@@ -2,7 +2,7 @@
 
 | Module | State | Start here |
 |---|---|---|
-| **Cisaille** · 24 HP | An idea. An analog kick or tom beside a digital snare or metal strike. | [Notes in Rackapp](../rack/modules.html#cisaille) |
+| **Cisaille** · 24 HP | A listening study comparing three ways to share drum voices. No circuit yet. | [Play the comparison](prototypes/cisaille.html) · [Guide](modules/cisaille/README.md) · [17-second demo](prototypes/media/cisaille.wav) · [Rackapp](../rack/modules.html#cisaille/prototypes) |
 | **Cogneuse** · 24 HP | A playable sound study, with no circuit. | [Play it](prototypes/cogneuse.html) · [Guide](modules/cogneuse/README.md) |
 | **BAMBAM Core** · 54 HP | A three-layer kick with a Teensy test instrument and A0.1 analog schematics. | [Play with Fracas](prototypes/bambam-fracas.html) · [Guide](modules/bambam/README.md) · [80 patches](prototypes/bambam-plus.html#library) · [14 experiments](prototypes/bambam-lab.html) |
 | **Fracas** · 28 HP | Parallel Fold and Grind paths with three SAG positions in the player. | [Try SAG](prototypes/bambam-fracas.html#sag-bite) · [Guide](modules/fracas/README.md) · [Compare circuits](prototypes/bambam-plus.html#twin-bus) |

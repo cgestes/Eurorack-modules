@@ -83,7 +83,7 @@ A figure in a text has to be one the bench shows. `check-modules.cjs` sets every
 
 Each local `module.toml` lists its documents and pictures with paths relative to that module. `rack/tools/docs.py` copies the Markdown, downscales images to WebP and rebuilds control maps. Run it when a README, picture or panel map changes. Stage new sources first so GitHub links point to tracked files.
 
-The reader opens other guides and prototypes offline and links remaining source files to GitHub. Cisaille keeps its existing notes and preview until its own workspace publishes the study. External Toil documents and panels can be refreshed with `RACK_TOIL` set to the folder containing those repositories.
+The reader opens other guides and prototypes offline and links remaining source files to GitHub. External Toil documents and panels can be refreshed with `RACK_TOIL` set to the folder containing those repositories.
 
 The page uses [rack.js](rack.js) as it is. `RACK.bench(page)` mounts a rack without the header, the library and the inspector, always in Play, and hands the page `open(rack)`, `change(fn)`, `power(on)` and `zoom(px)`. `power` resolves to whether the sound runs. `RACK.module(definition)` adds a module that is not in the catalogue, as the bench instruments are. A module with `drawn: true` has no picture: its engine draws the whole front.
 
@@ -185,6 +185,10 @@ In Build, put J immediately to the right of a Rastouille, in place of X. The phy
 ### Cogneuse · drum voice study
 
 Open the page at `#cogneuse` or choose **Try Cogneuse · Kick and scanned snare** from the rack menu. [Its guide](../percussion/modules/cogneuse/README.md) covers the study page, what is guessed, and how to change it.
+
+### Cisaille · 24 HP
+
+Open [Cisaille's prototypes](modules.html#cisaille/prototypes) to [compare Pilon, Cisaille and Fonderie](prototypes/percussion/cisaille.html). The rack reserves the proposed width. The standalone player synthesizes five editable grooves and exports a bar as WAV.
 
 ### BAMBAM Core and Fracas
 

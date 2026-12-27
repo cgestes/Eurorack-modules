@@ -671,17 +671,24 @@ window.RACK_CATALOGUE = {
       "stage": "idea",
       "desc": "Industrial percussion: an analog kick or tom beside a digital snare or metal strike.",
       "note": "kick or tom\nsnare or metal\nhats on their own",
-      "rack": "A name, a width and a note. It holds 24 HP while the design is open.",
-      "next": "Panel: draw the front.",
-      "hardware": "None. The width is a target",
-      "family": "cisaille",
-      "source": "percussion/modules/cisaille",
-      "subject": "percussion",
+      "rack": "The rack reserves 24 HP. Open Prototypes to compare Pilon, Cisaille and Fonderie on the same drum patterns.",
+      "next": "Try separate hats on the DnB pattern and compare the two bass timings on Frenchcore.",
+      "hardware": "No circuit or panel yet. The width is a target.",
       "links": [
+        [
+          "Play the comparison",
+          "prototypes/percussion/cisaille.html"
+        ],
         [
           "Folder",
           "https://github.com/cgestes/Eurorack-modules/tree/main/percussion/modules/cisaille"
         ]
+      ],
+      "family": "cisaille",
+      "source": "percussion/modules/cisaille",
+      "subject": "percussion",
+      "prototypes": [
+        "cisaille"
       ]
     },
     {
@@ -1921,6 +1928,16 @@ window.RACK_CATALOGUE = {
         "rastouille"
       ],
       "preview": "previews/b-mod-a0.webp"
+    },
+    {
+      "id": "cisaille",
+      "title": "Cisaille · Compare Pilon, Cisaille and Fonderie",
+      "subject": "percussion",
+      "href": "prototypes/percussion/cisaille.html",
+      "modules": [
+        "cisaille"
+      ],
+      "preview": "previews/cisaille.webp"
     },
     {
       "id": "cogneuse",
