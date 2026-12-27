@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def require_archive(slug):
-    record=json.loads((ROOT/slug/'validation/fabrication-files.json').read_text())
+    record=json.loads((ROOT/'modules'/slug/'validation/fabrication-files.json').read_text())
     for kind in ('electronics','panel'):
         with ZipFile(gerbers.build(job(slug,kind))) as g:
             assert g.testzip() is None
@@ -21,7 +21,7 @@ def main(archives=True):
     collection=json.loads((ROOT/'collection.json').read_text());result={}
     assert collection['total_hp']==sum(m['width_hp'] for m in collection['modules'])
     for m in collection['modules']:
-        slug=m['id'];root=ROOT/slug;v=root/'validation';reports={}
+        slug=m['id'];root=ROOT/'modules'/slug;v=root/'validation';reports={}
         for kind in ('erc','pcb-drc','panel-drc'):
             d=json.loads((v/(kind+'.json')).read_text())
             errors=[q for sh in d['sheets'] for q in sh['violations']] if kind=='erc' else sum((d[k] for k in ('violations','unconnected_items','schematic_parity')),[])

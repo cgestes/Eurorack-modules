@@ -1,12 +1,12 @@
 # Doseur A2.10 · Stereo mixer and linked sends
 
-The [main mixer](../../Doseur/README.md) uses its P5 production schematic directly. The Send and CV projects below describe the base circuits. Their production schematics add the board connectors and probe pads. Open [Doseur Send P2](../../Doseur-Send/Schematic/B-SEND.kicad_pro) or [Doseur CV P2](../../Doseur-CV/Schematic/B-CV.kicad_pro) to inspect those connections.
+The [main mixer](../../modules/doseur/README.md) uses its P5 production schematic directly. The Send and CV projects below describe the base circuits. Their production schematics add the board connectors and probe pads. Open [Doseur Send P2](../../modules/doseur-send/Schematic/B-SEND.kicad_pro) or [Doseur CV P2](../../modules/doseur-cv/Schematic/B-CV.kicad_pro) to inspect those connections.
 
 [All 34 sheets](B-MIX-A2-schematics.pdf) · [Test results](Checks/results.txt) · [Panel references](Panel-map.csv) · [Header pinout](Connector-pinout.csv) · [Parts review](Parts-review.csv)
 
 | Open in KiCad | Review PDF | Pages | Files | Parts | Idle current, typical |
 |---|---|---:|---:|---:|---|
-| [Doseur · 10 HP](../../Doseur/Schematic/B-MIX.kicad_pro) | [Stereo mixer](../../Doseur/Schematic/B-MIX.pdf) | 14 | 14 | 576 | 111 mA on +12 V, 77 mA on −12 V |
+| [Doseur · 10 HP](../../modules/doseur/Schematic/B-MIX.kicad_pro) | [Stereo mixer](../../modules/doseur/Schematic/B-MIX.pdf) | 14 | 14 | 576 | 111 mA on +12 V, 77 mA on −12 V |
 | [Doseur Send · 14 HP](B-SEND/B-SEND.kicad_pro) | [Stereo sends](B-SEND/B-SEND.pdf) | 11 | 7 | 273 | 67 mA on +12 V, 48 mA on −12 V |
 | [Doseur CV · 8 HP](B-CV/B-CV.kicad_pro) | [Balance and VCA](B-CV/B-CV.pdf) | 9 | 4 | 231 | 43 mA on +12 V |
 
@@ -14,11 +14,11 @@ Each project has its own symbol library and uses the [shared footprints](../foot
 
 ## What changed in A2.11
 
-[Doseur CV P2](../../Doseur-CV/README.md) adds two 200 kΩ bias resistors to each balance amplifier and a second 470 Ω load on the regulated supply. Its production BOM doubles the VCA input resistor power rating. Doseur stays at A2.10 and Send at A2.9.
+[Doseur CV P2](../../modules/doseur-cv/README.md) adds two 200 kΩ bias resistors to each balance amplifier and a second 470 Ω load on the regulated supply. Its production BOM doubles the VCA input resistor power rating. Doseur stays at A2.10 and Send at A2.9.
 
 ## What changed in A2.10
 
-P5 uses [20 rear probe pads](../../Doseur/Test-points.svg) and the tip and ring of J703 for the headphone checks. Use only a P5 Face with a P5 Engine. See the [P5 stack pinout](../../Doseur/Core/Stack.csv).
+P5 uses [20 rear probe pads](../../modules/doseur/Test-points.svg) and the tip and ring of J703 for the headphone checks. Use only a P5 Face with a P5 Engine. See the [P5 stack pinout](../../modules/doseur/Core/Stack.csv).
 
 The earlier Doseur P4 adds [22 test pads](../../archive/previous-layouts/B-MIX-P4/Test-points.svg) to existing nets. The 572 circuit parts and 1,532 original pins are unchanged. TP1–TP6 are on Supply, TP7–TP10 on Headphones and TP11–TP22 on the six Channel instances. See [net names and coordinates](../../archive/previous-layouts/B-MIX-P4/Core/Test-points.csv). The pads are excluded from parts and placement lists. The matching [P4 R3 stack](../../archive/previous-layouts/B-MIX-P4/Core/Stack.csv) retains the R2 pinout. Earlier mixer builds, Doseur Send P1 and Doseur CV P1 use A2.9.
 
@@ -141,7 +141,7 @@ The [P2 order](../../production/sets/doseur-cv-set/BOM.csv) uses [125 mW 2.2 kΩ
 
 The right amplifier uses two 200 kΩ, 0.1% bias resistors from +5C. R123 brings GR (+) to `(2K + BAL + VCC) / 4`. R122 on the feedback side gives `GR = 4 × GR (+) − VCC` before limiting. The supply terms cancel. With a 5 V rail, K at ground and BAL at −5 V, pin 5 now sits at 0 V. The [corner calculation](Checks/operating_points.py) covers 4.75–5.25 V, ±0.1% resistors and 100 mV of assumed output swing loss. The two balance stages stay between −90 mV and VCC + 63 mV, inside the [TLV9064 recommended range](https://www.ti.com/lit/ds/symlink/tlv9064.pdf#page=10). The low end leaves only 10 mV in this calculation. Verify the limiting cases with the actual board and source.
 
-With reference capacitors initialized, [TI’s model](../../Doseur-CV/Core/Balance.txt) predicts that sweeping BAL from 0 to −5 V and back at hard left moves CV L by less than 0.01 mV, both with VCA normalled and at 2.5 V. CV R recovers when BAL reaches +5 V. TI's model also predicts a 49 mV baseline on CV L with VCA normalled, equivalent to about 1 dB of attenuation in the ideal mixer. Check the absolute level as well as movement. The [TI macro](https://www.ti.com/product/TLV9064#design-tools-simulation) models four independent amplifiers and cannot predict interference on a shared die. Keep the [breadboard check](#before-layout).
+With reference capacitors initialized, [TI’s model](../../modules/doseur-cv/Core/Balance.txt) predicts that sweeping BAL from 0 to −5 V and back at hard left moves CV L by less than 0.01 mV, both with VCA normalled and at 2.5 V. CV R recovers when BAL reaches +5 V. TI's model also predicts a 49 mV baseline on CV L with VCA normalled, equivalent to about 1 dB of attenuation in the ideal mixer. Check the absolute level as well as movement. The [TI macro](https://www.ti.com/product/TLV9064#design-tools-simulation) models four independent amplifiers and cannot predict interference on a shared die. Keep the [breadboard check](#before-layout).
 
 Each channel uses one TLV9064:
 

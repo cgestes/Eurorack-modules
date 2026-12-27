@@ -63,7 +63,7 @@ def _artwork(name, fab):
         return [separate_black(study(name, side), fab) for side in ("front", "reverse")]
 
     # Reuse the approved SVGs, including both sides of each individual strip.
-    folder = ROOT / (FRAME if name in STRIPS else name)
+    folder = ROOT / FRAME if name in STRIPS else ROOT / "modules" / name
     width = DESIGNS[name][3]
     dx = round((dimensions(name, JLCPCB)[0] - width) * U / 2)
     result = []

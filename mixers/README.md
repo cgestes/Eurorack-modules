@@ -24,9 +24,9 @@ The [23 December 2026 estimates](docs/Sourcing.md) cover machine-fitted parts an
 
 | Module and build notes | Revision | Production schematic | Factory files |
 |---|---|---|---|
-| [Doseur · 10 HP](Doseur/README.md) | P5.1 · A2.10 | [KiCad](Doseur/Schematic/B-MIX.kicad_pro) · [PDF](Doseur/Schematic/B-MIX.pdf) | [Gerbers](production/sets/doseur-main-set/) · [BOM](production/sets/doseur-main-set/BOM.csv) · [CPL](production/sets/doseur-main-set/CPL.csv) |
-| [Doseur Send · 14 HP](Doseur-Send/README.md) | P2 · A2.9 | [KiCad](Doseur-Send/Schematic/B-SEND.kicad_pro) · [Build PDF](Doseur-Send/Build.pdf) | [Gerbers](production/sets/doseur-send-set/) · [BOM](production/sets/doseur-send-set/BOM.csv) · [CPL](production/sets/doseur-send-set/CPL.csv) |
-| [Doseur CV · 8 HP](Doseur-CV/README.md) | P2 · A2.11 | [KiCad](Doseur-CV/Schematic/B-CV.kicad_pro) · [Build PDF](Doseur-CV/Build.pdf) | [Gerbers](production/sets/doseur-cv-set/) · [BOM](production/sets/doseur-cv-set/BOM.csv) · [CPL](production/sets/doseur-cv-set/CPL.csv) |
+| [Doseur · 10 HP](modules/doseur/README.md) | P5.1 · A2.10 | [KiCad](modules/doseur/Schematic/B-MIX.kicad_pro) · [PDF](modules/doseur/Schematic/B-MIX.pdf) | [Gerbers](production/sets/doseur-main-set/) · [BOM](production/sets/doseur-main-set/BOM.csv) · [CPL](production/sets/doseur-main-set/CPL.csv) |
+| [Doseur Send · 14 HP](modules/doseur-send/README.md) | P2 · A2.9 | [KiCad](modules/doseur-send/Schematic/B-SEND.kicad_pro) · [Build PDF](modules/doseur-send/Build.pdf) | [Gerbers](production/sets/doseur-send-set/) · [BOM](production/sets/doseur-send-set/BOM.csv) · [CPL](production/sets/doseur-send-set/CPL.csv) |
+| [Doseur CV · 8 HP](modules/doseur-cv/README.md) | P2 · A2.11 | [KiCad](modules/doseur-cv/Schematic/B-CV.kicad_pro) · [Build PDF](modules/doseur-cv/Build.pdf) | [Gerbers](production/sets/doseur-cv-set/) · [BOM](production/sets/doseur-cv-set/BOM.csv) · [CPL](production/sets/doseur-cv-set/CPL.csv) |
 
 **Prototype status.** Physical fit and audio performance still need bench checks. Pair the P5.1 Face with the P5.1 front and the P5 Engine. P4 uses different connector assignments.
 

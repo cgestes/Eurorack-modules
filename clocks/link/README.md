@@ -1,6 +1,6 @@
 # LINK: clock and data on one cable
 
-**Simulation only, nothing measured.** [Explore the results](Link-simulation.html) offline, or read [results.json](results.json). The [breadboard test](bench/README.md) is ready to build.
+**Simulation only, nothing measured.** [Explore the results](../prototypes/Link-simulation.html) offline, or read [results.json](results.json). The [breadboard test](bench/README.md) is ready to build.
 
 The rising edge is the clock, 24 per beat. The pulse stays high for 2.5 ms. From 0.2 ms after the edge, serial data (8N1) switches between 5 V and 8 V. The receiver detects the clock at 2 V and the data at 6.5 V.
 

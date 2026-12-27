@@ -6,22 +6,22 @@ Start with the [panel style and logo master](PANEL-STYLE.md) and the [rack mount
 
 Reserve space for the [PCB design ID and revision](PCB-DESIGN.md#pcb-design-id-and-revision) on the faceplate itself. Check it on the final plot with the mounting hardware in place.
 
-Use the same control coordinates for the PCB, holes, assembled preview and print template. The [Doseur control map](mixers/shared/circuits/Panel-map.csv) records the function and circuit reference at each position. The [Razors map](NLC/razors/control-map.csv) also gives the hole size and rotation.
+Use the same control coordinates for the PCB, holes, assembled preview and print template. The [Doseur control map](mixers/shared/circuits/Panel-map.csv) records the function and circuit reference at each position. The [Razors map](NLC/modules/razors/control-map.csv) also gives the hole size and rotation.
 
 **Count the rack screws by nominal HP.** Below 8 HP use one per rail. From 8 HP up use two per rail. The [module generator](NLC/scripts/panel.py) uses Ø3.4 round holes on 1–2 HP and horizontal 5 × 3.25 slots on wider panels. Check the exported drills against the fixed rail grid. Overlay the screw heads and washers on the artwork and leave room for a tool beside the logo.
 
-Control openings depend on the fitted part. These examples come from the [Hypster design](NLC/hypster/design.json) and the [Doseur generator](mixers/shared/tools/panel_lines.py).
+Control openings depend on the fitted part. These examples come from the [Hypster design](NLC/modules/hypster/design.json) and the [Doseur generator](mixers/shared/tools/panel_lines.py).
 
 | Panel | Pot | Jack | Toggle | LED opening |
 | --- | ---: | ---: | ---: | ---: |
 | Hypster | Ø7.5 | Ø6.4 | Ø6.5 | Ø5.2 |
 | Doseur | Ø7.2 | Ø6.4 | Ø5.2 | Ø2.5 |
 
-Check the [selected hardware](hardware/README.md), nut and washer sizes, shaft height and PCB spacing before copying a hole pattern. For a replacement panel, measure the original centres and apertures. For a moving control, draw its full travel. [Rastouille J](modulation/Rastouille-J/hardware/README.md#mechanical-stack) has a Ø41 routed opening, four separate stick fixings and a grip that can extend beyond the panel at full tilt. Try the [J1 fit sheet](modulation/Rastouille-J/hardware/review/Rastouille-J-build.pdf) between two patched modules.
+Check the [selected hardware](hardware/README.md), nut and washer sizes, shaft height and PCB spacing before copying a hole pattern. For a replacement panel, measure the original centres and apertures. For a moving control, draw its full travel. [Rastouille J](modulation/modules/rastouille-j/hardware/README.md#mechanical-stack) has a Ø41 routed opening, four separate stick fixings and a grip that can extend beyond the panel at full tilt. Try the [J1 fit sheet](modulation/modules/rastouille-j/hardware/review/Rastouille-J-build.pdf) between two patched modules.
 
 ## Lettering and control marks
 
-Place the title, [bottom mark](PANEL-STYLE.md#bottom-mark) and functional legends before drawing the illustration. Use DIN Condensed Bold capitals. New active modules omit taglines. On a narrow face, a two-line title can preserve legibility, as on [Valmorification](NLC/valmorification/preview/panel-assembled.png).
+Place the title, [bottom mark](PANEL-STYLE.md#bottom-mark) and functional legends before drawing the illustration. Use DIN Condensed Bold capitals. New active modules omit taglines. On a narrow face, a two-line title can preserve legibility, as on [Valmorification](NLC/modules/valmorification/preview/panel-assembled.png).
 
 The [lettering function](blanks/artwork.py) converts glyphs to polygons. Its `size` sets the font size, `width` fits the line horizontally and `gap` reserves space between character outlines. Set `DIN_DIR` if the fonts are outside the macOS supplemental fonts folder. Inspect the spaces around full stops and the openings inside letters after plotting.
 
@@ -35,7 +35,7 @@ These [NLC control marks](NLC/scripts/panel.py) are starting points. Check them 
 | LED | The usual ring is 0.26 wide with its centreline 0.65 outside the hole. Divide & Conquer uses 0.20 wide rings around paired LEDs. |
 | Output | A 0.26 wide gold square, typically 9.8 across its centreline or 8.4 on 4 HP. Open the frame around the whole label. |
 
-Use one output convention across a panel. [Doseur](mixers/docs/panels/Assembled.png) uses black labels in gold tabs with double rings. The [Rastouille study](modulation/Rastouille/README.md#panel-drawing) places jack legends below the nuts to clear the row above. Test both readability and finger access with the neighbouring jacks patched.
+Use one output convention across a panel. [Doseur](mixers/docs/panels/Assembled.png) uses black labels in gold tabs with double rings. The [Rastouille study](modulation/modules/rastouille/README.md#panel-drawing) places jack legends below the nuts to clear the row above. Test both readability and finger access with the neighbouring jacks patched.
 
 ## Leave space for the illustration
 
@@ -73,4 +73,4 @@ python3 NLC/scripts/audit_panel_rails.py "$report"
 printf 'Rail report in %s\n' "$report"
 ```
 
-For a particular design, follow its own export and verification steps in [NLC](NLC/BUILD.md), [Doseur](mixers/docs/panels/PREPARATION.md#rebuild-and-verify), [Rastouille J](modulation/Rastouille-J/hardware/README.md#rebuild-and-checks) or [Blanks](blanks/jlcpcb/README.md#verification-and-rebuilding).
+For a particular design, follow its own export and verification steps in [NLC](NLC/BUILD.md), [Doseur](mixers/docs/panels/PREPARATION.md#rebuild-and-verify), [Rastouille J](modulation/modules/rastouille-j/hardware/README.md#rebuild-and-checks) or [Blanks](blanks/jlcpcb/README.md#verification-and-rebuilding).

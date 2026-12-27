@@ -68,6 +68,8 @@ function controlsOf(m) {
 const count = (m, kind) => SHELF[m.id]?.[kind]?.length || 0;
 const TABS = [
   { id: 'about', name: 'About', has: () => true, draw: m => about(m) },
+  { id: 'prototypes', name: 'Prototypes', mark: 'prototypes', has: m => m.prototypes?.length,
+    draw: m => prototypeTab(m), says: m => plural(m.prototypes.length, 'prototype') },
   { id: 'bench', name: 'Experiments', mark: 'bench', has: hasBench, draw: m => experiments(m),
     says: m => experimentsOf(m).length ? `${plural(experimentsOf(m).length, 'experiment')} on a live bench` : 'A live bench' },
   { id: 'views', name: 'Curves', mark: 'curves', has: m => viewsOf(m).length, draw: m => views(m), says: m => plural(viewsOf(m).length, 'curve') },
@@ -91,6 +93,7 @@ function picture(src, alt, maxHeight) {
   return el('img', { class: 'zoom', src, alt, loading: 'lazy', style: maxHeight ? `max-height:${maxHeight}px` : null });
 }
 function link(href, kids) {
+  if (C.prototypes.some(p => p.href === href.split('#')[0])) return el('a', { href, target: '_blank', rel: 'noopener' }, kids);
   if (/^https?:\/\/|^mailto:/.test(href)) return el('a', { href, target: '_blank', rel: 'noopener' }, kids);
   const held = /^#doc:(.+)/.exec(href)?.[1];
   if (held) {
@@ -406,6 +409,73 @@ function about(m) {
   ];
 }
 
+// A prototype is a standalone page. Opening one leaves the rack and the bench running.
+const players = new Map(C.prototypes.map(p => [p.id, p]));
+const subjects = [...new Set(C.modules.map(m => m.subject).concat(C.prototypes.map(p => p.subject)))]
+  .filter(subject => C.prototypes.some(p => p.subject === subject));
+const subjectName = s => s[0].toUpperCase() + s.slice(1);
+function prototypeCard(p, owner) {
+  const featured = p.id === owner?.prototypes[0];
+  const href = owner && p.moduleFragment ? p.href + '#' + owner.id : p.href;
+  const related = p.modules.filter(id => id !== owner?.id);
+  const links = related.map(id => el('a', { href: '#' + id + '/prototypes', text: cat(id).name }));
+  return el('article', { class: 'player' + (featured ? ' featured' : ''), 'data-player': p.id },
+    el('a', { class: 'launch', href, target: '_blank', rel: 'noopener', 'aria-label': 'Open ' + p.title + ' in a new tab' },
+      p.preview && el('img', { src: p.preview, loading: 'lazy', alt: '', width: 640, height: 400 }),
+      el('span', { class: 'playerTitle' },
+        featured && el('small', { text: 'Default' }),
+        el('b', { text: p.title })),
+      el('span', { class: 'arrow', 'aria-hidden': 'true', text: '↗' })),
+    links.length > 0 && el('div', { class: 'related' },
+      links.length > 3 ? el('details', {}, el('summary', { text: plural(links.length, 'module') }), links) : links));
+}
+function prototypeTab(m) {
+  return [
+    el('div', { class: 'playerBar' }, plural(m.prototypes.length, 'prototype'),
+      el('a', { href: '#prototypes', text: 'Browse all prototypes →' })),
+    m.prototypes.map(id => prototypeCard(players.get(id), m)),
+  ];
+}
+
+let playerQuery = '', subject = 'all';
+function renderLibrary() {
+  const box = $('#library');
+  const search = el('input', { type: 'search', placeholder: 'Search names, modules or versions', value: playerQuery,
+    'aria-label': 'Search prototypes' });
+  const results = el('div', { class: 'groups' });
+  const tabs = el('div', { class: 'tabs' }, ['all', ...subjects].map(s =>
+    el('button', { 'data-subject': s, text: subjectName(s) },
+      el('span', { text: C.prototypes.filter(p => s === 'all' || p.subject === s).length }))));
+  function filter() {
+    const q = playerQuery.trim().toLowerCase();
+    for (const t of tabs.children) {
+      const current = t.dataset.subject === subject;
+      t.classList.toggle('on', current);
+      t.setAttribute('aria-pressed', String(current));
+    }
+    const sections = [];
+    for (const s of subjects) {
+      if (subject !== 'all' && subject !== s) continue;
+      const list = C.prototypes.filter(p => p.subject === s &&
+        [p.title, p.subject, p.id, ...p.modules.map(id => cat(id).name)].join(' ').toLowerCase().includes(q));
+      if (list.length) sections.push(el('section', {},
+        el('h2', {}, subjectName(s), el('span', { class: 'cnt', text: list.length })),
+        el('div', { class: 'players' }, list.map(p => prototypeCard(p)))));
+    }
+    if (!sections.length) sections.push(el('p', { class: 'empty', text: 'No matching prototypes.' }));
+    results.replaceChildren(...sections);
+  }
+  search.addEventListener('input', () => { playerQuery = search.value; filter(); });
+  tabs.addEventListener('click', e => {
+    const button = e.target.closest('button');
+    if (button) { subject = button.dataset.subject; filter(); }
+  });
+  box.replaceChildren(el('div', { class: 'lhead' }, el('h1', { text: 'Prototypes' }),
+    el('p', { class: 'lead', text: 'Open a study in a new tab, or choose a module below it to compare versions.' }),
+    el('div', { class: 'lh' }, search, tabs)), results);
+  filter();
+}
+
 function experiments(m) {
   const list = experimentsOf(m), now = benches[m.id]?.experiment;
   return [
@@ -537,13 +607,13 @@ function renderBar() {
   $('#crumbs').replaceChildren(...(m ? [el('a', { class: 'btn', href: '#', text: '‹ All modules' }), el('span', { class: 'grp' }, step(-1, '‹', 'Previous'), step(1, '›', 'Next'))] : []));
 }
 
-function showList() {
+function showList(library = false) {
   if (at.id) { bench.power(false); bench.open(); }
   at = { id: null, tab: 'about', sub: '' };
-  $('#app').dataset.page = 'list';
-  document.title = 'MODUL.ARCORE · Modules';
+  $('#app').dataset.page = library ? 'library' : 'list';
+  document.title = library ? 'MODUL.ARCORE · Prototypes' : 'MODUL.ARCORE · Modules';
   renderBar();
-  renderList();
+  if (library) renderLibrary(); else renderList();
 }
 function showModule(m, tab, sub) {
   const arrives = at.id !== m.id;
@@ -565,7 +635,11 @@ function route() {
   let address = '';
   try { address = decodeURIComponent(location.hash.slice(1)); } catch { /* not an address of this page: the list */ }
   const [id, tab, sub] = address.split('/'), m = cat(id);
-  if (m) showModule(m, tab, sub); else showList();
+  if (m) showModule(m, tab, sub); else showList(id === 'prototypes');
+  if (matchMedia('(max-width:900px)').matches) {
+    if (m && tab === 'prototypes') $('#side').scrollIntoView();
+    else if (!m) window.scrollTo(0, 0);
+  }
 }
 
 function start() {

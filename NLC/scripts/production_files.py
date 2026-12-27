@@ -15,5 +15,6 @@ def job(slug, kind):
 
 def assembly_file(root, slug, name):
     if name in (f"{slug}-BOM.csv", f"{slug}-CPL.csv"):
-        return root.parent / "production/boards" / slug / name
+        collection = root.parents[1] if root.parent.name == "modules" else root.parent
+        return collection / "production/boards" / slug / name
     return root / "output/pcba" / name

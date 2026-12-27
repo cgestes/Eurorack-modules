@@ -9,7 +9,7 @@ Use the [current module folders](../README.md) for builds. The earlier factory p
 | [P3](previous-layouts/B-MIX-P3/README.md) | Economic assembly on both boards |
 | [P4 R3](previous-layouts/B-MIX-P4/README.md) | Last layout with two separate carriers |
 
-The [panel alternatives](design-studies/) include [knob spacing comparisons](design-studies/B-MIX-A2-vs-Xer-Dualis.html). The original [control and 12 × 6](simulations/control-and-12x6/README.md) and [12 × 12](simulations/12x12/README.md) simulations document early assumptions. Use the [current panel map](../shared/circuits/Panel-map.csv) for dimensions.
+The [panel alternatives](design-studies/) include [knob spacing comparisons](../prototypes/B-MIX-A2-vs-Xer-Dualis.html). The original [control and 12 × 6](simulations/control-and-12x6/README.md) and [12 × 12](simulations/12x12/README.md) simulations document early assumptions. Use the [current panel map](../shared/circuits/Panel-map.csv) for dimensions.
 
 ## P4 build inputs
 

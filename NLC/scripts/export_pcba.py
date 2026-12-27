@@ -33,7 +33,7 @@ def rotation(fp):
     return (180-fp.GetOrientationDegrees()+offset)%360,offset
 
 def export(slug):
-    root=ROOT/slug;boardfile=root/'electronics'/(slug+'.kicad_pcb')
+    root=ROOT/'modules'/slug;boardfile=root/'electronics'/(slug+'.kicad_pcb')
     require(root,slug);require_clear(root,slug)
     fabrication=json.loads((root/'validation/fabrication-files.json').read_text())
     assert fabrication['electronics']['board_sha256']==sha(boardfile),'Export Gerbers first'
@@ -102,7 +102,7 @@ def export(slug):
 
 {receipt['status']}.
 
-From the repository root run `python3 tools/gerbers.py {slug}`. Upload the ZIP in [electronics](../../../production/boards/{slug}/) with `{slug}-BOM.csv` and `{slug}-CPL.csv`. Order the [faceplate](../../../production/faceplates/{slug}/) separately as a bare board.
+From the repository root run `python3 tools/gerbers.py {slug}`. Upload the ZIP in [electronics](../../../../production/boards/{slug}/) with `{slug}-BOM.csv` and `{slug}-CPL.csv`. Order the [faceplate](../../../../production/faceplates/{slug}/) separately as a bare board.
 
 Use **Bottom** SMT assembly, two copper layers, 1.6 mm FR-4. The electronics dimensions fit JLCPCB Economic PCBA's published single-board limits. Choose a supported finish/colour combination (green, lead-free HASL is a conservative prototype choice). No top-side placement is requested. The CPL uses the same absolute origin as the Gerbers, X right / Y up, without mirroring bottom X. Rotation applies the Fabrication Toolkit bottom transform and package corrections; confirm every IC pin 1 and diode cathode in JLCPCB's final engineering placement preview against `../pdf/assembly-B.pdf` and `placement-audit.json`.
 

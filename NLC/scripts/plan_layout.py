@@ -302,8 +302,8 @@ class Planner:
         result={'revision':'A0 layout correction','positions':self.placed,'local_routes':self.seed,
                 'ground_vias':self.vias,'bypass_connections':self.bypasses,'critical_nets':self.critical_nets,
                 'geometry_only':True,'native_drc_required':True,
-                'native_design_rules':json.loads((ROOT/self.slug/'electronics'/(self.slug+'.kicad_pro')).read_text())['board']['design_settings']['rules']}
-        out=ROOT/self.slug/'layout-constraints.json';out.write_text(json.dumps(result,indent=2)+'\n')
+                'native_design_rules':json.loads((ROOT/'modules'/self.slug/'electronics'/(self.slug+'.kicad_pro')).read_text())['board']['design_settings']['rules']}
+        out=ROOT/'modules'/self.slug/'layout-constraints.json';out.write_text(json.dumps(result,indent=2)+'\n')
         print(self.slug,'saved placement; moved',sum(self.original(r)!=loc for r,loc in self.placed.items()),'parts',flush=True)
 
 

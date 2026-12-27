@@ -1,0 +1,15 @@
+id = "incinerator-10hp"
+name = "Incinerator"
+hp = 10
+collection = "blanks"
+stage = "blank"
+reverse = "Convection"
+desc = "“Burn signals, not bridges.” Reversible blank. Convection is on the other face."
+rack = "A finished front with no controls. Flip it to show Convection."
+hardware = "JLCPCB files in gold hatch (J1) and black relief (J3)"
+family = "incinerator-10hp"
+
+[[documents]]
+id = "blanks"
+title = "Blanks de dingue"
+path = "../../README.md"

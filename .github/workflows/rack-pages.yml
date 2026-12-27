@@ -5,7 +5,16 @@ name: Publish the rack page
 on:
   push:
     branches: [main]
-    paths: ['rack/**', '.github/workflows/rack-pages.yml']
+    paths:
+      - 'rack/**'
+      - '*/modules/**'
+      - '*/prototypes/**'
+      - '*/README.md'
+      - 'modulation/JLCPCB.md'
+      - 'modulation/production/README.md'
+      - 'mixers/docs/panels/**'
+      - 'mixers/shared/circuits/**'
+      - '.github/workflows/rack-pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -26,6 +35,19 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      - name: Check offline catalogue and players
+        run: |
+          python3 rack/tools/catalog.py --check
+          python3 rack/tools/vendor.py --check
+      - name: Check module guides and picture references
+        env:
+          RACK_TOIL: /nonexistent
+        run: |
+          python3 -m venv "$RUNNER_TEMP/rack-env"
+          "$RUNNER_TEMP/rack-env/bin/python" -m pip install Pillow
+          "$RUNNER_TEMP/rack-env/bin/python" rack/tools/docs.py
+          git diff --exit-code -- rack/docs/*.js
+          test -z "$(git ls-files --others --exclude-standard -- rack/docs)"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: rack

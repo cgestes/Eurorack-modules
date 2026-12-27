@@ -1,0 +1,47 @@
+id = "rastouille-j"
+name = "Rastouille J"
+hp = 12
+mm = 60.6
+collection = "own"
+stage = "functional"
+expands = { of = "rastouille", side = "right", touching = true }
+desc = "A three-axis joystick with Hold, optional pressure and two CV inputs."
+rack = "Drag to steer, tap the cap to hold, and slide Z to twist. Vector blends all four channels. Direct assigns X, Y, twist and reach or pressure. Press REC to capture up to eight seconds, then PLAY to loop."
+hardware = "Passive J6 study. Reference supply and hand clearance still need testing."
+goesWith = "Directly right of Rastouille in place of X"
+links = [["Play the drum mix", "./#rastouille-j"], ["Study and fit sheet", "joystick.html"]]
+family = "rastouille"
+rack_engine = "rastouille-j"
+
+[[documents]]
+id = "rastouille-j"
+title = "Joystick"
+path = "README.md"
+
+[[documents]]
+id = "rastouille"
+title = "Rastouille"
+path = "../rastouille/README.md"
+
+[[documents]]
+id = "rastouille-player"
+title = "Pico 2"
+path = "../rastouille/hardware/performance/README.md"
+
+[[documents]]
+id = "rastouille-pcba"
+title = "PCBA"
+path = "../../production/README.md"
+
+[[documents]]
+id = "rastouille-uploads"
+title = "JLCPCB"
+path = "../../JLCPCB.md"
+
+[[pictures]]
+path = "hardware/review/Rastouille-J.png"
+caption = "J1 panel and two-layer PCB"
+
+[[pictures]]
+path = "Rastouille-J-loop-menu.png"
+caption = "Gesture recorder controls"

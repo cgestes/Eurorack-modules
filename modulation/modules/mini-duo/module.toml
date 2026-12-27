@@ -1,0 +1,40 @@
+id = "mini-duo"
+name = "Mini Rastouille Duo"
+hp = 8
+mm = 40.34
+collection = "own"
+stage = "functional"
+desc = "Two independent modulators with nine jacks. Each runs as an LFO, AD envelope, random generator, ping envelope or CV processor."
+rack = "Press a channel key to select it, again to cycle modes. Press EDIT for the next field, then drag or scroll to turn. Each TRIG overrides the shared CLK. EOR pulses when its envelope peaks."
+hardware = "D9X.1 schematics and first placements, unrouted"
+goesWith = "Mini X directly on the left"
+links = [["Try the pair", "index.html#mini-duo"]]
+family = "mini-duo"
+rack_engine = "mini-duo"
+
+[[documents]]
+id = "mini-duo"
+title = "Mini Rastouille"
+path = "README.md"
+
+[[documents]]
+id = "mini-x"
+title = "Mini X"
+path = "../mini-x/README.md"
+
+[[documents]]
+id = "rastouille-uploads"
+title = "JLCPCB"
+path = "../../JLCPCB.md"
+
+[[pictures]]
+path = "../mini-x/Mini-Rastouille-X.png"
+caption = "The 8 HP Duo with Mini X"
+
+[[pictures]]
+path = "output/images/Mini-Rastouille.png"
+caption = "Comparing the Duo and Trio"
+
+[[pictures]]
+path = "output/images/Mini-Rastouille-edit.png"
+caption = "Editing a channel"

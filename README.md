@@ -2,6 +2,10 @@
 
 Native KiCad module designs and matched panels.
 
+**[Rackapp](rack/index.html)** · [Modules](rack/modules.html) · [Prototype library](rack/modules.html#prototypes) · [Layout and workflow](REPOSITORY-LAYOUT.md)
+
+Each subject keeps its designs under `modules/<rack-id>/` and its playable studies under `prototypes/`. Open Rackapp from disk to browse versions and launch a player. [Add a module](rack/README.md#add-or-change-a-module) or [register a prototype](REPOSITORY-LAYOUT.md#6-add-a-prototype).
+
 ## Production
 
 [Modulation](modulation/production/README.md) · [Mixers](mixers/production/README.md) · [Clocks](clocks/production/README.md) · [Blanks](blanks/production/README.md) · [NLC](NLC/production/README.md)
@@ -21,13 +25,13 @@ Upload the ZIP inside the chosen job folder. Add that job's BOM and CPL separate
 ## Collections and design guides
 
 - [NLC collection](NLC/README.md): Nonlinearcircuits-based modules, with their CAD, panels, BOMs, previews, build tools and reviews.
-- [Mixers](mixers/README.md) includes the selected [Doseur P5.1 stereo mixer](mixers/Doseur/README.md) and routed [Doseur Send](mixers/Doseur-Send/README.md) and [Doseur CV](mixers/Doseur-CV/README.md) expanders.
+- [Mixers](mixers/README.md) includes the selected [Doseur P5.1 stereo mixer](mixers/modules/doseur/README.md) and routed [Doseur Send](mixers/modules/doseur-send/README.md) and [Doseur CV](mixers/modules/doseur-cv/README.md) expanders.
 - [LINK](clocks/link/README.md): clock, tempo changes and patterns on one patch cable. Simulated, with a breadboard test ready to build.
-- [Tapage](clocks/Tapage/README.md) is a playable 10 HP master clock with six configurable clocks, tempo ramps, [Pico 2 schematics](clocks/Tapage/output/pdf/Tapage-M2.pdf), [routed M2 boards](clocks/Tapage/output/pdf/Tapage-M2-Boards.pdf) and a rear [EXP-26 header](clocks/Tapage/hardware/README.md#expander-contract).
-- [Nocturne](clocks/Nocturne/README.md) adds six digital inputs, three CV inputs and six configurable clocks in 8 HP. [Play the 18 HP pair](clocks/Nocturne/Nocturne.html) or inspect the [N1 routing](clocks/Nocturne/output/pdf/Nocturne-N1-Boards.pdf). [JLCPCB uploads for both modules](clocks/production/README.md) include separate electronics and faceplate ZIPs.
-- [Rastouille](modulation/README.md) ([JLCPCB prototype uploads](modulation/JLCPCB.md)) includes the four-channel Pico 2 modulator and the [8 HP Mini Duo with optional Mini X](modulation/Mini-Rastouille/README.md). [Play it with the joystick](https://cgestes.github.io/Eurorack-modules/#rastouille-j) or explore the [S7.5 boards and 4 HP X](modulation/Rastouille/hardware/README.md), [12 HP J](modulation/Rastouille-J/hardware/README.md) and [gesture looper firmware](modulation/Rastouille-J/hardware/looper/README.md).
+- [Tapage](clocks/modules/tapage/README.md) is a playable 10 HP master clock with six configurable clocks, tempo ramps, [Pico 2 schematics](clocks/modules/tapage/output/pdf/Tapage-M2.pdf), [routed M2 boards](clocks/modules/tapage/output/pdf/Tapage-M2-Boards.pdf) and a rear [EXP-26 header](clocks/modules/tapage/hardware/README.md#expander-contract).
+- [Nocturne](clocks/modules/nocturne/README.md) adds six digital inputs, three CV inputs and six configurable clocks in 8 HP. [Play the 18 HP pair](clocks/prototypes/Nocturne.html) or inspect the [N1 routing](clocks/modules/nocturne/output/pdf/Nocturne-N1-Boards.pdf). [JLCPCB uploads for both modules](clocks/production/README.md) include separate electronics and faceplate ZIPs.
+- [Rastouille](modulation/README.md) ([JLCPCB prototype uploads](modulation/JLCPCB.md)) includes the four-channel Pico 2 modulator and the [8 HP Mini Duo with optional Mini X](modulation/modules/mini-duo/README.md). [Play it with the joystick](https://cgestes.github.io/Eurorack-modules/#rastouille-j) or explore the [S7.5 boards and 4 HP X](modulation/modules/rastouille/hardware/README.md), [12 HP J](modulation/modules/rastouille-j/hardware/README.md) and [gesture looper firmware](modulation/modules/rastouille-j/hardware/looper/README.md).
 - [Blanks de dingue](blanks/README.md): 19 reversible blank panels from 1 to 24 HP, with artwork, build tools, checks and order files.
-- [Rack](rack/README.md): a page that opens from disk to build a full system from our modules, the blanks, Toil and NLC, and to patch and play the ones that already have an engine. Its modules page takes them one at a time, with their documents, their curves and a bench to experiment on. It includes [Cogneuse](rack/cogneuse.html), a playable study of a 909-style drum voice with its pros and cons.
+- [Rack](rack/README.md): a page that opens from disk to build a full system from our modules, the blanks, Toil and NLC, and to patch and play the ones that already have an engine. Its modules page takes them one at a time, with their documents, their curves and a bench to experiment on. It includes [Cogneuse](percussion/prototypes/cogneuse.html), a playable study of a 909-style drum voice with its pros and cons.
 - [Panel style](PANEL-STYLE.md) defines the logo, lettering and finish. The [panel design guide](PANEL-DESIGN.md) gives control dimensions, artwork clearances and fit checks.
 - [Panel hardware](hardware/README.md) covers preferred Thonk and Tayda parts and the current NLC bracket fit warning.
 - [Reusable audio blocks](hardware/AUDIO-BLOCKS.md) documents our vetted `SSI2164`/`OPA1679` mixer core, clickless VCA muting, headphone output stage, MOSFET power entry, and differential inter-board links.

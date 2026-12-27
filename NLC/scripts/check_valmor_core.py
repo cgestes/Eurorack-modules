@@ -2,7 +2,7 @@
 
 This is a DC half-cycle test with generic complementary BJTs and ideal voltage
 sources. It tests control direction, not oscillation, timing accuracy or TL074
-behaviour. Run after exporting valmorification/electronics/valmorification.net.
+behaviour. Run after exporting modules/valmorification/electronics/valmorification.net.
 """
 from pathlib import Path
 import hashlib
@@ -16,7 +16,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def main():
-    native=ROOT/'valmorification/electronics/valmorification.net'
+    native=ROOT/'modules/valmorification/electronics/valmorification.net'
     xml=ET.parse(native).getroot()
     refs=('Q1','Q2','Q3','Q4')
     values={c.attrib['ref']:c.findtext('value') for c in xml.findall('./components/comp')}
@@ -28,7 +28,7 @@ def main():
     assert actual=={'Q1':'BC857','Q2':'BC847','Q3':'BC857','Q4':'BC847'},actual
     assert values['D2']=='1N4148W'
     assert pins['D2','1']==pins['D1','2'] and pins['D2','2']==pins['D1','1']=='GND','LED protection must be antiparallel'
-    out=ROOT/'valmorification/validation/current-steering';out.mkdir(exist_ok=True)
+    out=ROOT/'modules/valmorification/validation/current-steering';out.mkdir(exist_ok=True)
     result={'native_netlist_sha256':hashlib.sha256(native.read_bytes()).hexdigest(),
             'method':'DC half-cycles: servo held at +/-8 V through 10k; summing node held at 0 V; one control base raised by 20 mV.',
             'models':'Generic complementary BJT models: IS=1e-14 A, BF=200, VAF=100 V. Not manufacturer models.',

@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def sha(file):return hashlib.sha256(file.read_bytes()).hexdigest()
 def key(x,y,diameter,travel):return tuple(round(v,5) for v in (x,y,diameter,travel))
 def check(slug):
-    root=ROOT/slug;require(root,slug)
+    root=ROOT/'modules'/slug;require(root,slug)
     r=json.loads((root/'validation/manufacturing-checks.json').read_text());out=production_job(slug, 'electronics') / 'gerbers'
     front=GerberFile.open(next(out.glob('*.gtp')));back=GerberFile.open(next(out.glob('*.gbp')))
     assert not front.objects,(slug,'Unexpected front stencil aperture')

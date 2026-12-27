@@ -11,7 +11,7 @@ from pathlib import Path
 import field
 
 scripts = Path(__file__).resolve().parent
-engine = scripts.parents[2] / "Doseur/Engine/Engine.kicad_pcb"
+engine = scripts.parents[2] / "modules/doseur/Engine/Engine.kicad_pcb"
 key = hashlib.sha256(engine.read_bytes()).hexdigest()
 writer = csv.writer(sys.stdout, lineterminator="\n")
 writer.writerow(["Engine SHA256", "Input", "+12A fF", "-12A fF", "+5C fF", "POST3R fF"])

@@ -1,0 +1,15 @@
+id = "grinder-4hp"
+name = "Grinder"
+hp = 4
+collection = "blanks"
+stage = "blank"
+reverse = "Spin"
+desc = "“Cut above 0 dB.” Reversible blank. Spin is on the other face."
+rack = "A finished front with no controls. Flip it to show Spin."
+hardware = "JLCPCB files in gold hatch (J1) and black relief (J3)"
+family = "grinder-4hp"
+
+[[documents]]
+id = "blanks"
+title = "Blanks de dingue"
+path = "../../README.md"

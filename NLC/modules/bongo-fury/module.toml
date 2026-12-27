@@ -1,0 +1,30 @@
+id = "bongo-fury"
+name = "Bongo Fury"
+hp = 8
+collection = "nlc"
+stage = "panel"
+standin = [{ sound = "bongo-hi", trig = [5.5, 41], out = [34.8, 41] }, { sound = "bongo-mid", trig = [5.5, 75], out = [34.8, 75] }, { sound = "bongo-low", trig = [5.5, 109], out = [34.8, 109] }]
+desc = "“Hit / ring / repeat.” Nonlinearcircuits design."
+rack = "A picture of the front at true size. It holds its place and shows how it sits beside its neighbours. Its marked jacks play a stand-in sound, so the mixer has something to mix."
+next = "Playable: place its knobs, switches and jacks from the panel data so they respond."
+hardware = "A0 prototype, bench checks pending"
+family = "bongo-fury"
+rack_engine = "standin"
+
+[[documents]]
+id = "bongo-fury"
+title = "Build"
+path = "README.md"
+
+[[documents]]
+id = "bongo-fury-review"
+title = "Circuit review"
+path = "circuit-review.md"
+
+[[pictures]]
+path = "preview/panel-bare.png"
+caption = "The panel without its hardware"
+
+[[pictures]]
+path = "preview/layout-review.png"
+caption = "Board layout"

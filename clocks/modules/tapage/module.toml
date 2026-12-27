@@ -1,0 +1,37 @@
+id = "tapage"
+name = "Tapage"
+hp = 10
+collection = "own"
+stage = "functional"
+desc = "Master clock with six configurable clocks, tempo ramps and transport outputs."
+rack = "The live panel of its player page. Clocks A to F, RESET, BAR and PTN leave the jacks as 5 V pulses of 2 ms, timed on the audio clock, and RUN is a gate. Tempo, pattern length, WHEN, ramp and ratios are saved with the rack."
+next = "Nothing is open on this side. What is left is on the Nocturne inputs: the phase of CLK and their delay."
+hardware = "M2.0 routed boards"
+goesWith = "Nocturne on its right"
+family = "tapage"
+rack_engine = "tapage"
+
+[[documents]]
+id = "tapage"
+title = "Tapage"
+path = "README.md"
+
+[[pictures]]
+path = "Panel-M2.png"
+caption = "KiCad render of the M2 panel"
+
+[[pictures]]
+path = "Preview.png"
+caption = "The controls of the prototype page"
+
+[[pictures]]
+path = "Rack.png"
+caption = "Beside Divide & Conquer, Spin and CLONK at one scale"
+
+[[pictures]]
+path = "Comparison.png"
+caption = "10 HP and 16 HP compared"
+
+[[pictures]]
+path = "LCD-3x.png"
+caption = "The screen, three times its size"

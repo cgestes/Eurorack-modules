@@ -111,7 +111,7 @@ class EntryPoints(unittest.TestCase):
         for option in ('--router.autorouter.via_in_pad=true','--router.autorouter.via_touching_pad=true'):
             with self.assertRaises(AssertionError):autoroute.main('no.jar','no.dsn',str(Path(tempfile.gettempdir())/'never.ses'),option)
     def test_bongo_exporter_uses_the_same_gate(self):
-        script=Path(__file__).resolve().parents[1]/'bongo-fury/scripts/export_artifacts.py';space=runpy.run_path(str(script));seen=[]
+        script=Path(__file__).resolve().parents[1]/'modules/bongo-fury/scripts/export_artifacts.py';space=runpy.run_path(str(script));seen=[]
         class Stop(Exception):pass
         def gate(root,slug):seen.append(slug);raise Stop
         shared=space['export'].__globals__;original=shared['require_clear']

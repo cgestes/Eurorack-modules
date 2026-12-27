@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyond the kick • MODUL.ARCORE</title>
+<style>
+:root{color-scheme:dark;--bg:#101112;--card:#181a1b;--stroke:#383a3b;--ink:#f7f5eb;--dim:#b3b3ac;--gold:#f2c168;--mint:#92deca;--mono:'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+button,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{border:1px solid var(--stroke);border-radius:5px;background:var(--card);line-height:1.15;font-size:14px;font-weight:600;transition:background .12s,border-color .12s}
+button:hover{border-color:#a7a69d;background:#232526}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:#30281b}
+button:disabled{opacity:.55}
+main{width:min(1190px,94%);margin:0 auto;padding:24px 0}
+header,footer,.row,.spread,.tag,.level{display:flex;align-items:center}
+.spread,footer,header{justify-content:space-between}
+header{margin-bottom:20px;gap:12px}
+h1,h2,p{margin:0}
+h1,.voiceName{letter-spacing:-.038em;font-weight:720;line-height:1.1}
+h1{font-size:clamp(34px,4vw,56px)}
+h1 span{color:var(--gold)}
+h2{font-size:19px;letter-spacing:-.025em}
+p{color:var(--dim)}
+.brand{align-self:flex-start;text-align:right}
+.brand svg{height:auto;max-width:185px;width:100%;display:block}
+small,.small,.tag,.number,.bpm,#bar,.caption,output{font:12px/1.4 var(--mono);letter-spacing:.04em}
+.tag,small,.small,.caption{text-transform:uppercase}
+.tag{gap:9px;color:var(--dim);font-size:11px;font-weight:600;letter-spacing:.11em}
+.tag b{color:var(--gold);font-weight:500;letter-spacing:0}
+.lede{margin-top:7px;font-size:16px}
+#scenes{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+#scenes button{padding:10px 0 9px;font-size:15px}
+.bpm{display:block;color:var(--dim);font-size:11px;margin-top:3px}
+#scenes button[aria-pressed=true] .bpm{color:inherit}
+#scenes button[aria-pressed=true]{background:var(--gold);color:#171410}
+.transport{margin:15px 0;gap:14px;flex-wrap:wrap}
+.group{display:flex;gap:0}
+.group button{padding:10px 14px;border-radius:0;margin-left:-1px}
+.group button:first-child{margin-left:0;border-radius:5px 0 0 5px}
+.group button:last-child{border-radius:0 5px 5px 0}
+.group button[aria-pressed=true]{z-index:1}
+#play{background:var(--mint);border-color:var(--mint);color:#0e201c;padding:12px 16px;width:134px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:750}
+#play:before{content:'';border:7px solid transparent;border-left:11px solid;margin-right:-7px}
+#play[aria-pressed=true]:before{background:currentColor;border:none;width:12px;height:12px;margin:0}
+#bar{color:var(--mint);font-size:14px;margin-right:8px;white-space:nowrap;letter-spacing:0}
+#save,#reset{background:none;border-color:var(--stroke);font-weight:500;padding:10px 13px}
+#save:hover,#reset:hover{border-color:var(--dim)}
+.level{gap:8px;color:var(--dim);margin-left:auto}
+.level input{width:85px}
+.panel{display:grid;grid-template-columns:22% 1fr;border:1px solid var(--stroke);background:var(--card);border-radius:9px}
+.voices{display:flex;flex-direction:column;background:#151617;border-right:1px solid var(--stroke);border-radius:9px 0 0 9px;padding:18px 16px;gap:14px}
+#voices{display:grid;grid-template-rows:repeat(4,1fr);gap:9px;flex:1}
+#voices button{display:flex;align-items:center;text-align:left;justify-content:space-between;padding:15px 13px;gap:4px;position:relative;overflow:hidden}
+#voices button[aria-pressed=true]{box-shadow:inset 3px 0 var(--gold)}
+#voices span{display:block}
+.voiceName{font-size:clamp(20px,1.94vw,28px);font-weight:700}
+.subname{font-size:13px;font-weight:450;margin-top:4px;color:var(--dim)}
+#voices svg{width:37%;max-width:84px;opacity:.76;flex-shrink:0}
+#voices button[aria-pressed=true] svg{opacity:1}
+#voices button[aria-pressed=true] .subname{color:var(--ink)}
+.instrument{padding:18px 22px 19px;min-width:0}
+#route{color:var(--gold);font:13px var(--mono);text-align:right}
+.title{gap:12px;min-height:26px}
+#desc{margin:6px 0 14px;min-height:2.9em;font-size:14px;max-width:80ch}
+.display{position:relative;overflow:hidden;border:1px solid #49433a;background:#090a0b;border-radius:5px}
+#plot{width:100%;height:198px;display:block}
+#cursor{display:none;pointer-events:none;position:absolute;top:0;bottom:0;background:#fff;width:1px;box-shadow:0 0 4px #fff9}
+#cursor:before{content:'';position:absolute;left:-4px;top:0;border:4.5px solid transparent;border-top:7px solid white}
+.caption{margin:7px 0 18px;font-size:11px;display:flex;align-items:center;gap:15px;color:var(--dim)}
+.caption span:first-child{color:var(--gold)}
+.caption span:nth-child(2){color:var(--mint)}
+#status{margin-left:auto;text-align:right}
+.params{display:grid;grid-template-columns:repeat(3,1fr) auto;align-items:center;gap:22px}
+.params label{min-width:0;display:block;font-weight:600}
+.params output{color:var(--gold);float:right;padding-top:2px}
+input[type=range]{appearance:none;display:block;height:22px;margin:3px 0 0;background:none;accent-color:var(--gold);padding:0}
+.params input{width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:1px;background:linear-gradient(to right,var(--gold) var(--value),#4a4b4c var(--value))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;margin-top:-6px;background:var(--ink);border:1px solid #0e1010;width:10px;height:16px;border-radius:2px}
+#reset{color:var(--dim);font-size:13px}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:19px 0 24px}
+.bottom>div{border-top:1px solid var(--stroke);padding-top:14px}
+.bottom .row{justify-content:space-between;gap:8px;min-height:36px}
+.bottom p{margin-top:8px;font-size:14px}
+.bottom .group button{font-size:13px;padding:8px 13px}
+#key{color:var(--mint);text-transform:uppercase;font:12px var(--mono)}
+footer{color:#999b98;font:11px/1.5 var(--mono);border-top:1px solid var(--stroke);padding-top:13px;gap:10px;flex-wrap:wrap}
+@media(max-width:1050px){
+ .panel{grid-template-columns:24% 1fr}.transport{gap:9px}.group button{padding:10px}.level input{width:62px}#bar{margin-right:0}
+ #voices button{padding:11px}.voices{padding:15px 10px}.instrument{padding:15px}.params{gap:14px}
+ .title{display:block}#route{display:block;text-align:left;margin-top:5px}#desc{min-height:3em}
+ .bottom .row{flex-wrap:wrap}
+}
+@media(max-width:855px){
+ #scenes{grid-template-columns:repeat(4,1fr)}.panel{display:block}.voices{border:0;padding:12px}
+ #voices{grid-template-columns:repeat(4,1fr);grid-template-rows:none;gap:6px}.voices .tag{display:none}
+ #voices button{padding:11px 9px}.subname{font-size:12px}#voices svg{width:30%}
+ #plot{height:172px}#desc{min-height:0}.bottom{gap:16px}.level{order:0}.level small{display:none}
+ #bar{margin-right:auto}.transport{justify-content:space-between}
+ .brand{max-width:140px}.lede{font-size:14px}.transport button{font-size:13px}
+}
+@media(min-width:631px) and (max-width:750px){
+ #voices svg{display:none}#voices button{justify-content:center;text-align:center}.transport{gap:7px}.transport button{padding:10px 7px}.level{margin:0}
+}
+@media(max-width:630px){
+ main{padding-top:16px}.brand{display:none}header{margin-bottom:14px}.lede{margin-top:5px}
+ #scenes{gap:5px}#scenes button{font-size:13px;letter-spacing:-.025em}.bpm{font-size:10px;letter-spacing:0}
+ .transport{gap:9px 5px;margin:11px 0}#monitor{order:3}#sequence{order:4}.group button{padding:10px 8px}
+ .level{display:flex;order:0}.level input{width:58px}.level small{display:none}
+ #play{width:auto;padding:11px}#save{padding:10px}#bar{font-size:12px}
+ #voices svg{display:none}.voiceName{font-size:18px}#voices button{justify-content:center;text-align:center;padding:11px 3px}.subname{font-size:11px}
+ .voices{padding:8px}.instrument{padding:11px}.params{grid-template-columns:repeat(3,1fr);gap:9px;font-size:13px}
+ #reset{grid-column:span 3;padding:6px}.params output{font-size:10px;letter-spacing:0}
+ .caption{font-size:9px;gap:7px;letter-spacing:0;margin-bottom:12px}
+ #desc{font-size:13px}#route{font-size:12px;line-height:1.4}
+ .bottom{display:block}.bottom>div{padding-top:10px;margin-bottom:16px}#plot{height:150px}
+}
+@media(max-width:420px){
+ #scenes button{font-size:12px}#voices{gap:4px}.voiceName{font-size:16px}.subname{font-size:10px}
+ .transport button{font-size:12px}.group button{padding:10px 6px}
+ .bottom .group button{padding:8px}.params label{font-size:12px}
+}
+@media(max-width:365px){
+ #monitor{width:100%}#monitor button{flex:1}.level{display:flex}
+ #voices{grid-template-columns:1fr 1fr}#voices button{padding:6px}.caption{flex-wrap:wrap}
+}
+</style>
+<main>
+<header>
+ <div><h1>Beyond the kick<span>.</span></h1>
+ <p class="lede">Four pitched voices against BAMBAM. Switch sounds while the same two bars play.</p></div>
+ <div class="brand">
+<svg xmlns="http://www.w3.org/2000/svg" width="28mm" height="6mm" viewBox="0 0 28 6">
+<title>MODUL.ARCORE — panel signature at actual size</title>
+<desc>Center the page horizontally with its top at Y = 118 mm. Hide the preview background. Back both gold shapes with copper and leave the circular center of the terminal masked.</desc>
+<rect id="preview-only" width="28" height="6" fill="#101112"/>
+<g id="gold-mask-openings" fill="#f2c168" fill-rule="evenodd">
+<path id="dots" d="M3.65,0.96 L3.602,0.962 L3.554,0.969 L3.508,0.981 L3.462,0.997 L3.419,1.018 L3.378,1.043 L3.339,1.071 L3.304,1.104 L3.271,1.139 L3.243,1.178 L3.218,1.219 L3.197,1.262 L3.181,1.308 L3.169,1.354 L3.162,1.402 L3.16,1.45 L3.162,1.498 L3.169,1.546 L3.181,1.592 L3.197,1.638 L3.218,1.681 L3.243,1.722 L3.271,1.761 L3.304,1.796 L3.339,1.829 L3.378,1.857 L3.419,1.882 L3.462,1.903 L3.508,1.919 L3.554,1.931 L3.602,1.938 L3.65,1.94 L3.698,1.938 L3.746,1.931 L3.792,1.919 L3.838,1.903 L3.881,1.882 L3.922,1.857 L3.961,1.829 L3.996,1.796 L4.029,1.761 L4.057,1.722 L4.082,1.681 L4.103,1.638 L4.119,1.592 L4.131,1.546 L4.138,1.498 L4.14,1.45 L4.138,1.402 L4.131,1.354 L4.119,1.308 L4.103,1.262 L4.082,1.219 L4.057,1.178 L4.029,1.139 L3.996,1.104 L3.961,1.071 L3.922,1.043 L3.881,1.018 L3.838,0.997 L3.792,0.981 L3.746,0.969 L3.698,0.962 Z M3.65,2.31 L3.602,2.312 L3.554,2.319 L3.508,2.331 L3.462,2.347 L3.419,2.368 L3.378,2.393 L3.339,2.421 L3.304,2.454 L3.271,2.489 L3.243,2.528 L3.218,2.569 L3.197,2.612 L3.181,2.658 L3.169,2.704 L3.162,2.752 L3.16,2.8 L3.162,2.848 L3.169,2.896 L3.181,2.942 L3.197,2.988 L3.218,3.031 L3.243,3.072 L3.271,3.111 L3.304,3.146 L3.339,3.179 L3.378,3.207 L3.419,3.232 L3.462,3.253 L3.508,3.269 L3.554,3.281 L3.602,3.288 L3.65,3.29 L3.698,3.288 L3.746,3.281 L3.792,3.269 L3.838,3.253 L3.881,3.232 L3.922,3.207 L3.961,3.179 L3.996,3.146 L4.029,3.111 L4.057,3.072 L4.082,3.031 L4.103,2.988 L4.119,2.942 L4.131,2.896 L4.138,2.848 L4.14,2.8 L4.138,2.752 L4.131,2.704 L4.119,2.658 L4.103,2.612 L4.082,2.569 L4.057,2.528 L4.029,2.489 L3.996,2.454 L3.961,2.421 L3.922,2.393 L3.881,2.368 L3.838,2.347 L3.792,2.331 L3.746,2.319 L3.698,2.312 Z M3.65,3.66 L3.602,3.662 L3.554,3.669 L3.508,3.681 L3.462,3.697 L3.419,3.718 L3.378,3.743 L3.339,3.771 L3.304,3.804 L3.271,3.839 L3.243,3.878 L3.218,3.919 L3.197,3.962 L3.181,4.008 L3.169,4.054 L3.162,4.102 L3.16,4.15 L3.162,4.198 L3.169,4.246 L3.181,4.292 L3.197,4.338 L3.218,4.381 L3.243,4.422 L3.271,4.461 L3.304,4.496 L3.339,4.529 L3.378,4.557 L3.419,4.582 L3.462,4.603 L3.508,4.619 L3.554,4.631 L3.602,4.638 L3.65,4.64 L3.698,4.638 L3.746,4.631 L3.792,4.619 L3.838,4.603 L3.881,4.582 L3.922,4.557 L3.961,4.529 L3.996,4.496 L4.029,4.461 L4.057,4.422 L4.082,4.381 L4.103,4.338 L4.119,4.292 L4.131,4.246 L4.138,4.198 L4.14,4.15 L4.138,4.102 L4.131,4.054 L4.119,4.008 L4.103,3.962 L4.082,3.919 L4.057,3.878 L4.029,3.839 L3.996,3.804 L3.961,3.771 L3.922,3.743 L3.881,3.718 L3.838,3.697 L3.792,3.681 L3.746,3.669 L3.698,3.662 Z"/>
+<path id="circuit" d="M26.85,0.925 L26.79,0.928 L26.73,0.937 L26.671,0.951 L26.615,0.972 L26.56,0.998 L26.508,1.029 L26.46,1.065 L26.415,1.105 L26.375,1.15 L26.339,1.198 L26.308,1.25 L26.282,1.305 L26.261,1.361 L26.247,1.42 L26.238,1.48 L26.235,1.54 L26.238,1.6 L26.247,1.66 L26.261,1.719 L26.282,1.775 L26.308,1.83 L26.332,1.87 L25.244,2.965 L23.55,2.965 L23.537,2.966 L23.524,2.968 L23.511,2.971 L23.498,2.975 L23.486,2.981 L23.475,2.988 L23.464,2.996 L23.446,3.014 L23.438,3.025 L23.431,3.036 L23.425,3.048 L23.421,3.061 L23.418,3.074 L23.416,3.087 L23.415,3.1 L23.416,3.113 L23.418,3.126 L23.421,3.139 L23.425,3.152 L23.431,3.164 L23.438,3.175 L23.446,3.186 L23.464,3.204 L23.475,3.212 L23.486,3.219 L23.498,3.225 L23.511,3.229 L23.524,3.232 L23.537,3.234 L23.55,3.235 L25.3,3.235 L25.313,3.234 L25.326,3.232 L25.339,3.229 L25.352,3.225 L25.364,3.219 L25.375,3.212 L25.386,3.204 L25.396,3.195 L26.523,2.06 L26.56,2.082 L26.615,2.108 L26.671,2.129 L26.73,2.143 L26.79,2.152 L26.85,2.155 L26.91,2.152 L26.97,2.143 L27.029,2.129 L27.085,2.108 L27.14,2.082 L27.192,2.051 L27.24,2.015 L27.285,1.975 L27.325,1.93 L27.361,1.882 L27.392,1.83 L27.418,1.775 L27.439,1.719 L27.453,1.66 L27.462,1.6 L27.465,1.54 L27.462,1.48 L27.453,1.42 L27.439,1.361 L27.418,1.305 L27.392,1.25 L27.361,1.198 L27.325,1.15 L27.285,1.105 L27.24,1.065 L27.192,1.029 L27.14,0.998 L27.085,0.972 L27.029,0.951 L26.97,0.937 L26.91,0.928 Z M26.85,1.195 L26.884,1.197 L26.917,1.202 L26.95,1.21 L26.982,1.221 L27.013,1.236 L27.042,1.253 L27.069,1.273 L27.094,1.296 L27.117,1.321 L27.137,1.348 L27.154,1.377 L27.169,1.408 L27.18,1.44 L27.188,1.473 L27.193,1.506 L27.195,1.54 L27.193,1.574 L27.188,1.607 L27.18,1.64 L27.169,1.672 L27.154,1.703 L27.137,1.732 L27.117,1.759 L27.094,1.784 L27.069,1.807 L27.042,1.827 L27.013,1.844 L26.982,1.859 L26.95,1.87 L26.917,1.878 L26.884,1.883 L26.85,1.885 L26.816,1.883 L26.783,1.878 L26.75,1.87 L26.718,1.859 L26.687,1.844 L26.658,1.827 L26.631,1.807 L26.606,1.784 L26.583,1.759 L26.563,1.732 L26.546,1.703 L26.531,1.672 L26.52,1.64 L26.512,1.607 L26.507,1.574 L26.505,1.54 L26.507,1.506 L26.512,1.473 L26.52,1.44 L26.531,1.408 L26.546,1.377 L26.563,1.348 L26.583,1.321 L26.606,1.296 L26.631,1.273 L26.658,1.253 L26.687,1.236 L26.718,1.221 L26.75,1.21 L26.783,1.202 L26.816,1.197 Z"/>
+</g>
+<path id="white-silkscreen" fill="#f7f5eb" fill-rule="evenodd" d="M5.75,1.494 L5.75,3.95 L6.111,3.95 L6.111,3.035 L6.114,3.01 L6.129,2.981 L6.153,2.959 L6.183,2.947 L6.198,2.944 L6.229,2.943 L6.26,2.954 L6.285,2.975 L6.301,3.003 L6.354,3.161 L6.354,3.162 L6.472,3.512 L6.652,3.512 L6.772,3.158 L6.826,2.999 L6.827,2.998 L6.837,2.977 L6.86,2.954 L6.889,2.941 L6.922,2.939 L6.938,2.941 L6.968,2.95 L6.994,2.97 L7.011,2.998 L7.017,3.03 L7.017,3.95 L7.378,3.95 L7.378,1.494 L7.027,1.494 L6.743,2.297 L6.741,2.299 L6.684,2.463 L6.681,2.471 L6.656,2.508 L6.628,2.525 L6.596,2.531 L6.53,2.531 L6.487,2.52 L6.462,2.5 L6.445,2.471 L6.435,2.442 L6.384,2.301 L6.097,1.494 Z M9.028,1.494 L9.028,3.95 L9.53,3.95 L9.634,3.945 L9.728,3.932 L9.815,3.909 L9.893,3.877 L9.963,3.836 L10.024,3.786 L10.076,3.726 L10.119,3.657 L10.153,3.577 L10.177,3.487 L10.191,3.387 L10.196,3.277 L10.196,2.128 L10.191,2.031 L10.178,1.941 L10.155,1.859 L10.124,1.785 L10.084,1.718 L10.035,1.659 L9.977,1.609 L9.911,1.567 L9.836,1.535 L9.753,1.512 L9.662,1.498 L9.562,1.494 Z M9.389,1.825 L9.555,1.825 L9.629,1.83 L9.69,1.845 L9.738,1.869 L9.775,1.904 L9.801,1.948 L9.82,2 L9.831,2.06 L9.835,2.128 L9.835,3.312 L9.831,3.386 L9.819,3.449 L9.799,3.502 L9.771,3.545 L9.734,3.577 L9.685,3.6 L9.626,3.614 L9.555,3.619 L9.389,3.619 Z M11.803,1.494 L11.803,3.95 L12.879,3.95 L12.879,3.598 L12.164,3.598 L12.164,1.494 Z M13.099,3.598 L13.099,3.95 L13.46,3.95 L13.46,3.598 Z M14.243,1.494 L14.111,2.071 L14.071,2.246 L14.039,2.383 L14.038,2.39 L13.68,3.95 L14.041,3.95 L14.147,3.422 L14.639,3.422 L14.745,3.95 L15.106,3.95 L14.543,1.494 Z M14.379,2.618 L14.405,2.618 L14.43,2.621 L14.459,2.636 L14.481,2.66 L14.492,2.689 L14.493,2.691 L14.526,2.857 L14.572,3.091 L14.211,3.091 L14.257,2.857 L14.278,2.753 L14.291,2.69 L14.299,2.667 L14.319,2.641 L14.347,2.624 Z M15.326,1.494 L15.326,3.95 L15.687,3.95 L15.687,2.901 L15.903,2.901 L16.239,3.95 L16.621,3.95 L16.232,2.829 L16.312,2.779 L16.379,2.721 L16.433,2.656 L16.474,2.584 L16.505,2.504 L16.526,2.416 L16.539,2.319 L16.543,2.215 L16.538,2.09 L16.522,1.976 L16.496,1.875 L16.459,1.786 L16.412,1.708 L16.354,1.643 L16.285,1.589 L16.206,1.547 L16.117,1.517 L16.017,1.5 L15.906,1.494 Z M15.687,1.825 L15.875,1.825 L15.945,1.829 L16.005,1.84 L16.056,1.86 L16.098,1.887 L16.129,1.921 L16.156,1.978 L16.172,2.044 L16.18,2.12 L16.182,2.208 L16.18,2.295 L16.172,2.372 L16.157,2.437 L16.133,2.491 L16.109,2.52 L16.079,2.545 L16.044,2.565 L16.002,2.579 L15.952,2.588 L15.892,2.591 L15.687,2.591 Z M19.659,1.494 L19.659,3.95 L20.02,3.95 L20.02,2.901 L20.236,2.901 L20.572,3.95 L20.954,3.95 L20.565,2.829 L20.645,2.779 L20.712,2.721 L20.766,2.656 L20.807,2.584 L20.838,2.504 L20.859,2.416 L20.872,2.319 L20.876,2.215 L20.871,2.09 L20.855,1.976 L20.829,1.875 L20.792,1.786 L20.745,1.708 L20.687,1.643 L20.618,1.589 L20.54,1.547 L20.45,1.517 L20.35,1.5 L20.239,1.494 Z M20.02,1.825 L20.208,1.825 L20.278,1.829 L20.338,1.84 L20.389,1.86 L20.431,1.887 L20.462,1.921 L20.489,1.978 L20.505,2.044 L20.513,2.12 L20.515,2.208 L20.513,2.295 L20.505,2.372 L20.49,2.437 L20.466,2.491 L20.442,2.52 L20.412,2.545 L20.377,2.565 L20.335,2.579 L20.285,2.588 L20.225,2.591 L20.02,2.591 Z M21.174,1.494 L21.174,3.95 L22.25,3.95 L22.25,3.598 L21.535,3.598 L21.535,2.877 L22.158,2.877 L22.158,2.546 L21.535,2.546 L21.535,1.825 L22.25,1.825 L22.25,1.494 Z M8.203,1.473 L8.13,1.477 L8.057,1.49 L7.985,1.511 L7.916,1.54 L7.852,1.577 L7.792,1.621 L7.737,1.676 L7.69,1.739 L7.651,1.811 L7.621,1.891 L7.604,1.978 L7.598,2.073 L7.598,3.37 L7.604,3.469 L7.621,3.557 L7.651,3.636 L7.69,3.705 L7.737,3.766 L7.792,3.819 L7.852,3.865 L7.916,3.903 L7.985,3.933 L8.057,3.954 L8.13,3.966 L8.203,3.971 L8.276,3.966 L8.348,3.954 L8.42,3.933 L8.49,3.903 L8.556,3.865 L8.617,3.819 L8.67,3.766 L8.716,3.705 L8.755,3.636 L8.784,3.557 L8.802,3.469 L8.808,3.37 L8.808,2.073 L8.802,1.978 L8.784,1.891 L8.755,1.811 L8.716,1.739 L8.67,1.676 L8.617,1.621 L8.556,1.577 L8.49,1.54 L8.42,1.511 L8.348,1.49 L8.276,1.477 Z M8.203,1.825 L8.266,1.832 L8.323,1.852 L8.374,1.885 L8.406,1.92 L8.429,1.962 L8.442,2.014 L8.447,2.073 L8.447,3.37 L8.442,3.43 L8.429,3.481 L8.406,3.524 L8.374,3.558 L8.323,3.592 L8.266,3.612 L8.203,3.619 L8.14,3.612 L8.083,3.592 L8.031,3.558 L7.999,3.524 L7.977,3.481 L7.963,3.43 L7.959,3.37 L7.959,2.073 L7.963,2.014 L7.977,1.962 L7.999,1.92 L8.031,1.885 L8.083,1.852 L8.14,1.832 Z M10.416,1.494 L10.416,3.398 L10.421,3.476 L10.436,3.551 L10.462,3.621 L10.496,3.686 L10.539,3.746 L10.589,3.802 L10.646,3.851 L10.708,3.892 L10.775,3.926 L10.846,3.951 L10.921,3.966 L11,3.971 L11.078,3.966 L11.154,3.951 L11.226,3.926 L11.294,3.892 L11.357,3.851 L11.414,3.802 L11.464,3.746 L11.506,3.686 L11.539,3.621 L11.564,3.551 L11.578,3.476 L11.583,3.398 L11.583,1.494 L11.222,1.494 L11.222,3.364 L11.218,3.425 L11.207,3.477 L11.187,3.521 L11.159,3.557 L11.113,3.591 L11.06,3.612 L11,3.619 L10.939,3.612 L10.886,3.591 L10.84,3.557 L10.812,3.521 L10.793,3.477 L10.781,3.425 L10.777,3.364 L10.777,1.494 Z M17.429,1.473 L17.344,1.478 L17.264,1.492 L17.19,1.516 L17.121,1.548 L17.059,1.588 L17.004,1.635 L16.956,1.689 L16.916,1.749 L16.884,1.814 L16.86,1.885 L16.846,1.96 L16.841,2.039 L16.841,3.391 L16.845,3.472 L16.855,3.545 L16.872,3.611 L16.896,3.669 L16.936,3.737 L16.983,3.796 L17.036,3.846 L17.095,3.888 L17.159,3.92 L17.227,3.943 L17.332,3.964 L17.436,3.971 L17.514,3.966 L17.589,3.95 L17.66,3.924 L17.727,3.889 L17.788,3.847 L17.843,3.798 L17.891,3.743 L17.932,3.682 L17.965,3.617 L17.989,3.548 L18.004,3.476 L18.009,3.401 L18.009,3.25 L17.648,3.25 L17.648,3.37 L17.643,3.437 L17.627,3.491 L17.603,3.534 L17.574,3.567 L17.537,3.591 L17.498,3.607 L17.458,3.616 L17.422,3.619 L17.364,3.614 L17.317,3.601 L17.279,3.578 L17.25,3.546 L17.223,3.494 L17.207,3.434 L17.202,3.367 L17.202,2.111 L17.207,2.033 L17.222,1.965 L17.246,1.906 L17.274,1.87 L17.313,1.845 L17.364,1.83 L17.425,1.825 L17.474,1.83 L17.517,1.844 L17.555,1.867 L17.588,1.901 L17.621,1.954 L17.641,2.014 L17.648,2.08 L17.648,2.197 L18.009,2.197 L18.009,2.059 L18.004,1.976 L17.989,1.898 L17.965,1.823 L17.932,1.754 L17.891,1.691 L17.843,1.635 L17.775,1.577 L17.7,1.531 L17.617,1.499 L17.527,1.479 Z M18.834,1.473 L18.761,1.477 L18.689,1.49 L18.616,1.511 L18.547,1.54 L18.483,1.577 L18.424,1.621 L18.369,1.676 L18.321,1.739 L18.282,1.811 L18.253,1.891 L18.235,1.978 L18.229,2.073 L18.229,3.37 L18.235,3.469 L18.253,3.557 L18.282,3.636 L18.321,3.705 L18.369,3.766 L18.424,3.819 L18.483,3.865 L18.547,3.903 L18.616,3.933 L18.689,3.954 L18.761,3.966 L18.834,3.971 L18.907,3.966 L18.98,3.954 L19.052,3.933 L19.121,3.903 L19.187,3.865 L19.248,3.819 L19.301,3.766 L19.347,3.705 L19.386,3.636 L19.416,3.557 L19.433,3.469 L19.439,3.37 L19.439,2.073 L19.433,1.978 L19.416,1.891 L19.386,1.811 L19.347,1.739 L19.301,1.676 L19.248,1.621 L19.187,1.577 L19.121,1.54 L19.052,1.511 L18.98,1.49 L18.907,1.477 Z M18.834,1.825 L18.897,1.832 L18.954,1.852 L19.006,1.885 L19.037,1.92 L19.06,1.962 L19.074,2.014 L19.078,2.073 L19.078,3.37 L19.074,3.43 L19.06,3.481 L19.037,3.524 L19.006,3.558 L18.954,3.592 L18.897,3.612 L18.834,3.619 L18.771,3.612 L18.714,3.592 L18.662,3.558 L18.631,3.524 L18.608,3.481 L18.594,3.43 L18.59,3.37 L18.59,2.073 L18.594,2.014 L18.608,1.962 L18.631,1.92 L18.662,1.885 L18.714,1.852 L18.771,1.832 Z"/>
+</svg>
+ <div class="tag" style="justify-content:flex-end">Sound study <b>01</b></div></div>
+</header>
+<nav id="scenes" aria-label="Styles"></nav>
+<div class="transport row">
+ <button id="play" aria-pressed="false">Play loop</button><span id="bar">01 / 01</span>
+ <div class="group" id="monitor" role="group" aria-label="Monitor"></div>
+ <div class="group" id="sequence" role="group" aria-label="Pitch and gate"></div>
+ <label class="level"><small>Level</small><input type="range" min="0" max="100" value="55" id="level" aria-label="Listening level"></label>
+ <button id="save" title="Save the monitored loop before Level">↓ WAV</button>
+</div>
+<section class="panel">
+ <div class="voices">
+  <div class="tag">Voice <b> / &nbsp;1 – 4</b></div>
+  <div id="voices" role="group" aria-label="Voice model"></div>
+ </div>
+ <div class="instrument">
+  <div class="title spread"><h2 id="model"></h2><span id="route"></span></div>
+  <p id="desc"></p>
+  <div class="display">
+   <canvas id="plot" role="img" aria-label="Spectrum of the monitored audio, with note gates and kick positions"></canvas>
+   <div id="cursor"></div>
+  </div>
+  <div class="caption"><span>▰ Note &amp; gate</span><span>◆ Kick</span><span id="status" role="status"></span></div>
+  <div id="controls" class="params">
+   <button id="reset">Reset voice</button>
+  </div>
+ </div>
+</section>
+<section class="bottom">
+ <div>
+  <div class="row"><div class="tag">Low end</div><div class="group" id="low" role="group" aria-label="Low end"></div></div>
+  <p id="bassHint"></p>
+ </div>
+ <div>
+  <div class="row"><div class="tag">Listen for</div><div id="key"></div></div>
+  <p id="hint"></p>
+ </div>
+</section>
+<footer><span>48 kHz mono · BAMBAM Classic + synthesized studies · WAV ignores listening level</span><span>Space / play &nbsp; 1–4 / voice</span></footer>
+</main>
+<script id="synth">
+'use strict';
+// BAMBAM Classic, verbatim mono renderer from reanimator/index.html.
+const classic=(()=>{
+/* begin classic */
+'use strict';
+// One trigger for the three layers. Times are in ms, B delay is a percentage of one beat.
+// A = tune / sweep / fall / length / level. B = tune / gap / rise / length / level.
+// C = ring / noise / delay / length / level. Stereo = width %, detune per tap in cents.
+const patches = [
+  {name:'Frenchcore', bpm:200, a:[55,200,13,148,94], b:[49,43,6,173,77], c:[1820,37,0,29,54],
+   send:[false,true,false], fx:[79,82,27,715,78,79], stereo:[60,7]},
+  {name:'Industrial', bpm:172, a:[48,174,26,242,80], b:[45,5,2,320,58], c:[520,44,5,280,92],
+   send:[true,true,true], fx:[54,-80,-35,395,76,65], stereo:[75,13]},
+  {name:'Reverse bass', bpm:190, a:[58,174,9,119,87], b:[55,27,76,241,81], c:[2900,68,0,16,24],
+   send:[false,true,false], fx:[41,48,13,950,59,68], stereo:[50,5]},
+  {name:'Steel drum', bpm:148, a:[72,174,32,280,84], b:[72,0,2,180,0], c:[696,8,0,214,78],
+   send:[false,false,true], fx:[62,-56,42,1800,37,66], stereo:[65,0]}
+];
+const rate=48000, os=4, fs=rate*os, tau=2*Math.PI;
+const clamp=(x,low=0,high=1)=>Math.max(low,Math.min(x,high));
+function patchAt(i) {
+  return {...JSON.parse(JSON.stringify(patches[i])), on:[true,true,true], bypass:false};
+}
+// A direct path and three parallel pairs of excess detectors.
+// Moving the middle knee *against* the outer two changes the shape within a hit.
+function knees(m) { return [1+.32*m,3-.60*m,5+.70*m]; }
+function fold(x,m,bias) {
+  const u=x+bias, a=Math.abs(u);
+  const h=a-2*Math.max(0,a-(1+.32*m))+2*Math.max(0,a-(3-.60*m))-2*Math.max(0,a-(5+.70*m));
+  return (u<0?-h:h)-bias;
+}
+// Biquad prototypes. Q=1/sqrt(2) for the low and high pass sections.
+function filter(kind,hz,q=Math.SQRT1_2) {
+  const w=tau*hz/fs, k=Math.cos(w), s=Math.sin(w)/(2*q), g=1/(1+s);
+  const b0=(kind==='bp'?s:kind==='hp'?(1+k)/2:(1-k)/2)*g;
+  const b1=kind==='bp'?0:kind==='hp'?-2*b0:2*b0, b2=kind==='bp'?-b0:b0;
+  const a1=-2*k*g, a2=(1-s)*g;
+  let z1=0,z2=0;
+  return x=>{ const y=b0*x+z1; z1=b1*x-a1*y+z2; z2=b2*x-a2*y; return y; };
+}
+function render(p,external=null) {
+  const n=Math.round(60*rate/p.bpm), period=n/rate;
+  const [fa,drop,fall,da,va]=p.a, [fb,gap,attack,db,vb]=p.b, [fc,noise,lag,dc,vc]=p.c;
+  const [gain,move,shift,hz,drive,ret]=p.fx;
+  const [A,B,C]=p.on, [sa,sb,sc]=p.send;
+  const delay=period*gap/100;
+  const lenB=Math.min(db*.001,period-delay);
+  const sweep=fall*.001, bend=move*.01, bias=shift*.005;
+  const hp1=filter('hp',120),hp2=filter('hp',120);
+  const bp=filter('bp',hz,2.1), tone=filter('lp',6800);
+  const dcBlock=filter('hp',14), low1=filter('lp',15800,.5412),low2=filter('lp',15800,1.3066);
+  const tap1=filter('lp',15800,.5412),tap2=filter('lp',15800,1.3066);
+  const grit=filter('bp',Math.min(8000,fc*2.7),.9);
+  const audio=new Float32Array(n), motion=new Float32Array(n), send=new Float32Array(n);
+  const returnGain=p.bypass?0:ret*.0088;
+  let seed=127;
+  const followB=sb;
+  const rise=Math.min(.82*lenB,attack*.001);
+  const ampA=A?va*.01:0,ampB=B?vb*.01:0,ampC=C?vc*.01:0;
+  for(let i=0;i<n*os;i++){
+    const t=i/fs, b=t-delay;
+    // The trigger restarts both pitches. A has a fast snap over a slower drop.
+    const u=t*1000/da;
+    const ea=clamp(t/.00028)*Math.exp(-2.8*u)*clamp((1-u)*7);
+    const pitchA=fa*t+drop*sweep*(1-Math.exp(-t/sweep))+1.16*(1-Math.exp(-t/.0013));
+    const a=ampA*ea*Math.tanh(2.4*Math.sin(tau*pitchA));
+    const v=clamp(b/lenB);
+    const eb=clamp(b/rise)*(.99-.28*v)*clamp((1-v)*6);
+    const sine=Math.sin(tau*fb*b);
+    const directB=ampB*eb*sine;
+    // A resonant strike and an inharmonic partner share a filtered noise burst.
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    const hiss=grit(seed/2147483648-1)*3.1;
+    const strike=t-lag*.001,z=strike*1000/dc;
+    const ec=clamp(strike/.00016)*Math.exp(-3.9*Math.max(0,z))*clamp((1-z)*8);
+    const ring=.69*Math.sin(tau*fc*strike)+.46*Math.sin(tau*fc*1.467*strike);
+    const c=ampC*ec*Math.tanh(1.7*((1-noise*.01)*ring+noise*.01*hiss));
+    const m=bend*(2*(followB?v:clamp(t/(Math.min(period,Math.max(da,dc+lag)*.001))))-1);
+    // Browser file input replaces only the B send. Keep the oscillator on its direct out.
+    let srcB=directB;
+    if(external && b>=0) {
+      const j=b*rate,k=Math.floor(j),s=external[k]||0;
+      srcB=ampB*eb*(s+(j-k)*((external[k+1]||0)-s));
+    }
+    const input=(sa?a:0)+(sb?srcB:0)+(sc?c:0);
+    const folded=fold((.5+.075*gain)*input,m,bias);
+    const peaked=folded+3.6*bp(folded);
+    const wet=hp2(hp1(tone(Math.tanh((.65+.058*drive)*peaked))));
+    const mix=.93*a+.84*directB+.52*c+returnGain*wet;
+    // The mix is linear. Output pad and end ramp belong to the audition tool.
+    const y=low2(low1(dcBlock(mix)));
+    const tap=tap2(tap1(returnGain*wet));
+    if(i%os===os-1) {
+      const j=(i+1)/os-1;
+      audio[j]=.40*clamp(y,-2.36,2.36)*clamp((n-1-j)/(rate*.004));
+      send[j]=.40*tap;
+      motion[j]=m;
+    }
+  }
+  return {audio,motion,delay,period,send};
+}
+/* end classic */
+return {patchAt, render};
+})();
+const SR=48000, TAU=2*Math.PI;
+const clip=(x,l=0,h=1)=>Math.min(h,Math.max(l,x));
+const phase=x=>x-Math.floor(x);
+const hz=midi=>440*2**((midi-69)/12);
+const keyName=midi=>['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'][midi%12]+(Math.floor(midi/12)-1);
+
+// Time is in sixteenths. Notes are [start, length, semitones, glide in ms].
+// All four models get the same pitch CV, gate, high-pass and optional sub.
+const scenes=[
+ {name:'DnB',bpm:174,key:29,patch:0,voice:0,low:1,cycles:3,oct:0,
+  idea:'Slide through the breaks. Listen for movement inside the long first note.',
+  kick:[0,10,16,19,26],notes:[[0,7.8,0],[8,2,-1,48],[11,4.7,0],[16,5.8,7,130],[22,2.7,5,85],[25,4,0],[30,1.8,12,60]]},
+ {name:'Dubstep',bpm:140,key:30,patch:0,voice:0,low:1,cycles:6,oct:0,
+  idea:'Leave space around the sub. Compare one sustained wobble with three short replies.',
+  kick:[0,6,16,23],notes:[[0,11.8,0],[13,1.9,12],[16,4.8,0],[22,2,7],[25,2,3],[28,3.8,0,70]]},
+ {name:'Brostep',bpm:150,key:29,patch:1,voice:1,low:1,cycles:10,oct:0,
+  idea:'Set Travel to zero to freeze the vowel. Bring it back for the short, pitched answers.',
+  kick:[0,7,16,22,27],notes:[[0,5.7,0],[6,1.7,12,38],[9,3.6,0],[13,2.8,7,74],[16,2,0],[19,2,0],[22,4.8,3,68],[27,1.7,12],[29,2.8,0,90]]},
+ {name:'Industrial',bpm:172,key:30,patch:1,voice:3,low:0,cycles:2,oct:0,
+  idea:'The kick feeds two tuned delays. Solo the voice to hear what keeps ringing between impacts.',
+  kick:[0,3,8,12,16,22,24,27,30],notes:[[0,11.7,0],[12,3,1],[16,6.8,0],[23,1.8,6],[25,6.8,1,160]]},
+ {name:'Frenchcore',bpm:200,key:31,patch:0,voice:2,low:0,cycles:4,oct:1,
+  idea:'The lead rides above the kick tail. Switch Low end to BAMBAM, then hold G across all eight kicks.',
+  kick:[0,4,8,12,16,20,24,28],notes:[[1,2.6,0],[4,2.8,7],[7,4.6,12,85],[12,1.6,10],[14,1.6,7],[17,2.6,0],[20,3.6,3],[24,3.6,7,60],[28,3.7,0,75]]},
+ {name:'Speedcore',bpm:250,key:31,patch:0,voice:1,low:0,cycles:8,oct:1,
+  idea:'One sustained call, then tightly gated replies. Compare this vowel against Meute’s sync sweep.',
+  kick:[0,4,8,12,14,16,20,24,28,30],notes:[[0,7.8,0],[8,1.6,12],[10,1.6,7],[12,3.7,0,50],[16,5.9,1],[22,1.6,0],[24,1.6,0],[26,1.6,7],[28,3.7,12,60]]},
+ {name:'Terrorcore',bpm:260,key:31,patch:1,voice:3,low:0,cycles:5,oct:1,
+  idea:'Let the kick roll under a much slower pitch bend. Shorten the ringing with Feedback.',
+  kick:[0,4,8,10,12,16,20,24,26,28,30],notes:[[0,10,0],[10,5.8,6,155],[16,3.6,7],[20,2.4,6],[24,7.7,0,240]]}
+];
+const models=[
+ {name:'Faille',tag:'Reese',path:'Two saw pairs → moving notch → saturation',
+  text:'The saws drift apart while a notch cuts through their harmonics. Turn Spread down to lock the pairs together.',
+  labels:['Spread','Notch','Travel'],defaults:[56,48,68]},
+ {name:'Gueule',tag:'PM growl',path:'Ratio pair → phase modulation → two formants',
+  text:'One oscillator bends the phase of another. Two resonances shape the result into vowels. Try a slow sweep of Mouth on a held note.',
+  labels:['Index','Mouth','Travel'],defaults:[65,48,82]},
+ {name:'Meute',tag:'Hoover',path:'Detuned saws + synced oscillator → resonant low-pass',
+  text:'A pitch scoop catches each gate. Raise Sync to pull a bright, tearing overtone out of the detuned stack.',
+  labels:['Spread','Sync','Travel'],defaults:[69,54,60]},
+ {name:'Ferraille',tag:'Resonator',path:'Kick tap + friction → two tuned feedback delays',
+  text:'Each punch strikes a pair of resonators. Noise and a pulse keep them singing while the gate is open. Bend the second resonator with Alloy.',
+  labels:['Feedback','Alloy','Travel'],defaults:[79,38,53]}
+];
+function initial(scene){
+ const s=scenes[scene];
+ return {scene,voice:s.voice,low:s.low,monitor:0,hold:false,params:[...models[s.voice].defaults]};
+}
+// Trapezoidal state-variable filter. Band output is normalized at resonance.
+function svf(){
+ let s1=0,s2=0,a1=0,a2=0,a3=0,k=1;
+ return {
+  set(freq,q=.7071){
+   const g=Math.tan(Math.PI*freq/SR);
+   k=1/q;a1=1/(1+g*(g+k));a2=g*a1;a3=g*a2;
+  },
+  tick(x,mode){
+   const v=x-s2,b=a1*s1+a2*v,l=s2+a2*s1+a3*v;
+   s1=2*b-s1;s2=2*l-s2;
+   if(mode==='low')return l;
+   if(mode==='band')return k*b;
+   if(mode==='notch')return x-k*b;
+   return x-k*b-l;
+  }
+ };
+}
+function saw(p,d){
+ let x=2*p-1;
+ if(p<d)x-=(2-p/d)*p/d-1;
+ else if(p>1-d){const z=(p-1)/d;x-=(z+2)*z+1}
+ return x;
+}
+function comb(){
+ const ring=new Float32Array(4096);
+ let pos=0,lp=0;
+ return (x,delay,feedback,damping)=>{
+  const at=pos-delay,i=Math.floor(at),f=at-i;
+  const y=ring[i&4095]*(1-f)+ring[(i+1)&4095]*f;
+  lp+=damping*(y-lp);
+  ring[pos]=Math.tanh(x+feedback*lp);
+  pos=(pos+1)&4095;
+  return y;
+ };
+}
+function generator(voice,params){
+ const [a,b,depth]=params.map(x=>x/100);
+ const f1=svf(),f2=svf(),p=[0,.17,.43,.68,.77],det=[-1,-.38,0,.42,1];
+ const line1=comb(),line2=comb();
+ let x=0,y=0,z=0,seed=6172,lastNoise=0,lastKick=0,fb=0;
+ const index=1+6.5*a,ratio=3,spread=2**((2*voice+1)*a*20/1200)-1;
+ return (i,hz,age,cycle,gate,punch)=>{
+  const m=depth*cycle,shape=clip(b+.46*m);
+  const d=hz/SR;
+  if(voice===0){
+   if(!(i%12)){
+    f1.set(135*2**(3.9*shape),.84);
+    f2.set(275*2**(3.6*shape),1.18);
+   }
+   const d1=d*(1-spread),d2=d*(1+spread);
+   x=phase(x+d1);y=phase(y+d2);
+   const v=.53*(saw(x,d1)+saw(y,d2))+.23*(saw(phase(2*x),2*d1)+saw(phase(2*y),2*d2));
+   const u=f1.tick(Math.tanh(2.6*v),'notch');
+   return Math.tanh(2*f2.tick(u,'low'));
+  }
+  if(voice===1){
+   if(!(i%12)){
+    // The formants stay in Hz when the pitch slides.
+    f1.set(280+570*Math.sin(Math.PI*shape),5);
+    f2.set(690+1910*shape*shape,7);
+   }
+   x=phase(x+d);y=phase(y+d*ratio);
+   const mod=Math.sin(TAU*y+.65*Math.sin(TAU*2*x));
+   const v=Math.sin(TAU*x+index*(1+.39*m)*mod);
+   const rich=Math.tanh(1.7*v+.44*saw(x,d));
+   return Math.tanh(.16*rich+2.6*f1.tick(rich,'band')+3.45*f2.tick(rich,'band'));
+  }
+  if(voice===2){
+   const scoop=1+.44*Math.exp(-age/.035);
+   if(!(i%12))f1.set(780+3900*shape,1.5);
+   let v=0;
+   for(let j=0;j<p.length;j++){
+    const step=d*scoop*(1+det[j]*spread)*(j===2?2:1);
+    p[j]=phase(p[j]+step);
+    v+=saw(p[j],step);
+   }
+   z=phase(z+d);
+   // Symmetric reset keeps the value continuous at the oscillator wrap.
+   const sync=Math.cos(TAU*(z-.5)*(1.2+8.8*shape+2.4*Math.exp(-age/.07)));
+   return Math.tanh(1.65*f1.tick(.25*v+.58*sync,'low'));
+  }
+  seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+  const noise=seed/2147483648-1;
+  x=phase(x+d);
+  const bow=(noise-lastNoise)*.045+noise*.033+.075*(saw(x,d)-saw(phase(x+.16),d));
+  lastNoise=noise;
+  const excite=gate*bow+5*(punch-lastKick);
+  lastKick=punch;
+  const delay=SR/hz,feedback=.68+.339*a;
+  const left=line1(excite+.053*fb,delay-1,feedback,.52);
+  fb=line2(excite-.055*left,delay/(1.13+1.9*shape)-.5,feedback,.69);
+  return Math.tanh((3.45+1.3*m)*(left-.85*fb));
+ };
+}
+const cache=new Map();
+function kickAt(s,tail){
+ const key=[s.patch,s.bpm,tail].join('/');
+ if(!cache.has(key)){
+  const patch=classic.patchAt(s.patch);
+  patch.bpm=s.bpm;patch.on[1]=tail;
+  cache.set(key,classic.render(patch).audio);
+ }
+ return cache.get(key);
+}
+// Fixed comparison trims. Changes in level caused by a control remain audible.
+const trims=[.190,.164,.155,.190];
+// Static offsets in dB from the isolated upper voices at their starting settings.
+// Aim for -22 LUFS, excluding the kick and common sine.
+const offsets=[
+ [1.4,-.8,2.6,2.0], [1.9,-.2,2.9,2.3], [1.3,-.2,2.8,.3],
+ [1.1,-1.6,2.4,-1], [.9,1.8,-.5,.3], [.3,1.1,-.1,0], [.1,1,-.2,-2.4]
+];
+function synth(settings){
+ const {scene,voice,hold,params}=settings,s=scenes[scene];
+ const step=SR*15/s.bpm,n=Math.round(step*32);
+ const bank=()=>new Float32Array(n);
+ const full=bank(),short=bank(),body=bank(),sub=bank(),duck=bank().fill(1);
+ const tail=kickAt(s,true),hit=kickAt(s,false);
+ for(const start of s.kick){
+  const at=Math.round(start*step);
+  for(let j=0;j<tail.length&&j+at<n;j++){
+   const k=at+j;
+   // A retrigger ramps out the previous kick over its final 3 ms.
+   if(j===0)for(let l=1;l<145&&l<=k;l++){full[k-l]*=l/145;short[k-l]*=l/145}
+   // Also treat a truncated last hit as a retrigger at the loop boundary.
+   const fade=at+tail.length>n?clip((n-1-k)/144):1;
+   full[k]=fade*tail[j];short[k]=fade*hit[j];
+   duck[k]=.08+.92*clip((j/SR-.031)/.061);
+  }
+  for(let l=1;l<241&&l<=at;l++)duck[at-l]*=.08+.92*l/241;
+ }
+ const hp1=svf(),hp2=svf(),lp=svf();
+ hp1.set(125,.5412);hp2.set(125,1.3066);lp.set(9300);
+ const notes=hold?[[0,32,0]]:s.notes;
+ const osc=generator(voice,params),level=trims[voice]*10**(offsets[scene][voice]/20);
+ let idx=-1,from=0,target=0,pitch=0,begin=0,end=0,glide=0,ph=0,motion=0;
+ for(let i=0;i<n;i++){
+  if(idx+1<notes.length&&i>=Math.round(step*notes[idx+1][0])){
+   const [pos,len,offset,ms=0]=notes[++idx];
+   begin=Math.round(pos*step);end=Math.round((pos+len)*step);
+   glide=ms*.001*SR;
+   target=s.key+offset;from=idx?pitch:target;
+  }
+  const age=(i-begin)/SR;
+  if(idx<0)from=target=s.key;
+  pitch=from+(target-from)*(glide?clip((i-begin)/glide):1);
+  const f=hz(pitch);
+  const env=idx<0?0:clip(age/.0045)*clip((end-i)/(.012*SR));
+  const edge=clip(Math.min(n-1-i,i)/(.006*SR));
+  const u=i/n;
+  if(!(i%4)){
+   const angle=TAU*(s.cycles*u+.20*Math.sin(TAU*u*2));
+   motion=.79*Math.sin(angle-.95)+.21*Math.sin(2*angle+.3);
+  }
+  const raw=osc(i,f*(2<<s.oct),age,motion,env,short[i]);
+  const shaped=lp.tick(raw,'low');
+  const contour=voice===3 ? .5+.5*env : env;
+  const mid=shaped*contour;
+  body[i]=edge*level*hp2.tick(hp1.tick(mid,'high'),'high');
+  ph=phase(ph+f/SR);
+  sub[i]=edge*.254*env*duck[i]*Math.sin(TAU*ph);
+  full[i]*=.85;short[i]*=.85;
+ }
+ return {full,short,body,sub,notes};
+}
+function mix(stems,settings){
+ // Low 0,1,2 = kick, voice, both. Monitoring changes no synthesis parameters.
+ const {body,sub,short,full}=stems,{low,monitor}=settings;
+ const kick=low===1?short:full,out=new Float32Array(body.length);
+ for(let i=0;i<out.length;i++){
+  const voice=body[i]+(low===0?0:sub[i]);
+  const value=monitor===1?voice:monitor===2?kick[i]:monitor===3?body[i]:kick[i]+voice;
+  const v=.74*value;
+  out[i]=Math.abs(v)<.79?v:Math.sign(v)*(.79+.09*Math.tanh((Math.abs(v)-.79)/.09));
+ }
+ return out;
+}
+function wav(samples){
+ const bytes=new Uint8Array(44+2*samples.length),view=new DataView(bytes.buffer);
+ const str=(i,s)=>{for(const c of s)bytes[i++]=c.charCodeAt(0)};
+ const u32=(i,x)=>view.setUint32(i,x,true),u16=(i,x)=>view.setUint16(i,x,true);
+ str(0,'RIFF');u32(4,bytes.length-8);str(8,'WAVEfmt ');u32(16,16);u16(20,1);u16(22,1);
+ u32(24,SR);u32(28,2*SR);u16(32,2);u16(34,16);str(36,'data');u32(40,bytes.length-44);
+ samples.forEach((v,i)=>view.setInt16(44+2*i,Math.round(32767*clip(v,-1,1)),true));
+ return bytes;
+}
+</script>
+<script>
+'use strict';
+// The waterfall uses the exact buffer heard on the monitor. Time runs left to right.
+function spectrum(audio){
+ const w=672,h=152,N=2048;
+ const re=new Float32Array(N),im=new Float32Array(N);
+ const win=Float32Array.from(re,(_,i)=>.5-.5*Math.cos(TAU*i/N));
+ const cos=Float32Array.from(re,(_,i)=>Math.cos(TAU*i/N));
+ const sin=Float32Array.from(re,(_,i)=>-Math.sin(TAU*i/N));
+ const rev=new Uint16Array(N);
+ for(let i=1;i<N;i++)rev[i]=(rev[i>>1]>>1)|((i&1)*N/2);
+ const bins=Float32Array.from({length:h+1},(_,i)=>N*39/SR*(13000/39)**(i/h));
+ const pixels=new Uint8ClampedArray(w*h*4);
+ const colors=[[12,14,16],[29,25,32],[77,41,38],[155,68,31],[226,137,50],[255,210,113],[255,252,224]];
+ const palette=Array.from({length:256},(_,j)=>{
+  const t=5.999*j/255,l=t|0;
+  return colors[l].map((x,i)=>x+(t-l)*(colors[l+1][i]-x));
+ });
+ for(let col=0;col<w;col++){
+  const center=Math.round((col+.5)*audio.length/w);
+  for(let i=0;i<N;i++){
+   re[rev[i]]=(audio[center-N/2+i]||0)*win[i];im[i]=0;
+  }
+  for(let m=2;m<=N;m*=2){
+   const half=m/2;
+   for(let p=0;p<N;p+=m){
+    for(let i=p,k=0;i<p+half;i++,k+=N/m){
+     const j=i+half,rx=cos[k]*re[j]-sin[k]*im[j],ix=cos[k]*im[j]+sin[k]*re[j];
+     re[j]=re[i]-rx;im[j]=im[i]-ix;re[i]+=rx;im[i]+=ix;
+    }
+   }
+  }
+  for(let j=0;j<N/2;j++)re[j]=(re[j]**2+im[j]**2)*(4/N)**2;
+  for(let y=0;y<h;y++){
+   const k=bins[y],j=k|0;
+   let v=re[j]+(k-j)*(re[j+1]-re[j]);
+   for(let b=j+1;b<bins[y+1];b++)v=Math.max(v,re[b]);
+   const db=10*Math.log10(v+1e-12);
+   const rgb=palette[Math.round(clip((db+76)/63)*255)];
+   const off=4*(col+(h-1-y)*w);
+   pixels[off]=rgb[0];pixels[off+1]=rgb[1];pixels[off+2]=rgb[2];pixels[off+3]=255;
+  }
+ }
+ return {pixels,w,h};
+}
+function engine(){
+ let last='',stems;
+ onmessage=event=>{
+  const settings=event.data;
+  const key=JSON.stringify([settings.scene,settings.voice,settings.params,settings.hold]);
+  if(key!==last){stems=synth(settings);last=key}
+  const out=mix(stems,settings),chart=spectrum(out);
+  postMessage({out,chart,notes:stems.notes,settings},[out.buffer,chart.pixels.buffer]);
+ };
+}
+const $=id=>document.getElementById(id);
+const code=$('synth').textContent+'\n'+spectrum.toString()+'\n('+engine.toString()+')();';
+const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+const worker=new Worker(url);
+URL.revokeObjectURL(url);
+let state=initial(0),saved=models.map(v=>[...v.defaults]),result,pending=false,changed=false;
+let ctx,master,current,running=false;
+const canvas=$('plot'),image=document.createElement('canvas'),left=42;
+const statusText=()=>'FFT · '+['mix','voice','kick','upper'][state.monitor];
+function draw(){
+ if(!result)return;
+ const w=canvas.clientWidth,h=canvas.clientHeight,scale=window.devicePixelRatio||1;
+ canvas.width=w*scale;canvas.height=h*scale;
+ const c=canvas.getContext('2d'),chartH=h-53;
+ c.scale(scale,scale);
+ c.drawImage(image,left,0,w-left,chartH);
+ const x=t=>left+t/32*(w-left);
+ const text=(s,a,b,color)=>{c.fillStyle=color;c.fillText(s,a,b)};
+ c.font='10px ui-monospace,monospace';
+ for(const f of [8000,2000,500,125,50]){
+  const y=chartH*Math.log(13000/f)/Math.log(13000/39);
+  text(f>=1000?f/1000+'k':f,7,Math.min(chartH-1,y+3),'#aaa9a1');
+  c.fillStyle='#ffeca614';c.fillRect(left,y,w-left,1);
+ }
+ for(let i=0;i<32;i++){
+  const bar=i%16===0,beat=i%4===0;
+  c.fillStyle=bar?'#fff5d366':beat?'#fff5d337':'#f3d9ba0f';
+  c.fillRect(Math.floor(x(i)),0,1,h);
+  if(beat&&w>440)text((i<16?'1.':'2.')+(i/4%4+1),x(i)+4,13,'#fff6dcbe');
+ }
+ text('NOTE',7,h-30,'#f2c168');text('TRIG',7,h-8,'#92deca');
+ for(const [pos,len,offset] of result.notes){
+  c.fillStyle='#f2c168';c.fillRect(x(pos),h-30-offset*1.35,Math.max(1,x(len)-left-2),5);
+ }
+ for(const i of scenes[result.settings.scene].kick){
+  c.fillStyle='#92deca';c.beginPath();
+  const a=x(i)+4,b=h-11;
+  c.moveTo(a,b-5);c.lineTo(a+4,b);c.lineTo(a,b+5);c.lineTo(a-4,b);c.fill();
+ }
+}
+new ResizeObserver(draw).observe(canvas);
+function syncDisplay(){
+ const s=scenes[state.scene],v=models[state.voice];
+ for(const [id,index] of Object.entries({scenes:state.scene,voices:state.voice,sequence:+state.hold,low:state.low,monitor:state.monitor})){
+  Array.from($(id).children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));
+ }
+ $('model').textContent=v.name+' / '+v.tag;
+ $('route').textContent=v.path;
+ $('desc').textContent=v.text;
+ $('hint').textContent=state.hold?'Pitch and gate stay high for two bars. The timbre keeps moving. Set Travel to zero to hear the oscillator’s own motion.':state.voice===s.voice?s.idea:'Compare '+v.name+' with '+models[s.voice].name+' on this line. Use Upper to isolate the part that changes when you switch voices.';
+ $('key').textContent=(s.patch===1?'Industrial':'Frenchcore')+' kick · '+keyName(s.key)+' root';
+ $('bassHint').textContent=[
+  'BAMBAM keeps its bass tail. The new voice plays above it through a 125 Hz high-pass.',
+  'Mute BAMBAM’s B layer. A sine follows the new line and ducks under each punch.',
+  'Both the kick tail and the ducked sine play. Listen for notes that vanish or boom.'
+ ][state.low];
+ $('sequence').lastChild.textContent='Hold '+keyName(s.key).slice(0,-1);
+ sliders.forEach((sl,i)=>{
+  sl.previousElementSibling.textContent=v.labels[i];
+  sl.setAttribute('aria-label',v.labels[i]);
+  sl.value=state.params[i];setFill(sl);
+  sl.parentNode.firstChild.value=sl.value+'%';
+ });
+}
+function request(){
+ syncDisplay();$('status').textContent='Rendering…';$('save').disabled=true;
+ if(pending){changed=true;return}
+ pending=true;
+ worker.postMessage(state);
+}
+worker.onerror=e=>{$('status').textContent='Render failed';console.error(e.message)};
+worker.onmessage=e=>{
+ pending=false;
+ if(changed){
+  // Let intermediate slider values sound during a drag, even if a newer value is waiting.
+  const next=e.data.settings;
+  if(running&&['voice','scene','low','monitor','hold'].every(k=>state[k]===next[k])){
+   result=e.data;startBuffer();
+  }
+  changed=false;request();return;
+ }
+ result=e.data;
+ const {pixels,w,h}=result.chart;
+ image.width=w;image.height=h;
+ image.getContext('2d').putImageData(new ImageData(pixels,w,h),0,0);
+ $('status').textContent=statusText();$('save').disabled=false;
+ if(running)startBuffer();
+ draw();
+};
+function fade(t){
+ if(!current)return;
+ const g=current.gain.gain;
+ g.cancelScheduledValues(t);g.setValueAtTime(1,t);g.linearRampToValueAtTime(0,t+.015);
+ current.src.stop(t+.017);
+ current=null;
+}
+function startBuffer(){
+ if(!result||!running)return;
+ const {out,settings}=result;
+ const buffer=ctx.createBuffer(1,out.length,SR);buffer.copyToChannel(out,0);
+ const src=ctx.createBufferSource(),gain=ctx.createGain();
+ src.buffer=buffer;src.loop=true;src.connect(gain);gain.connect(master);
+ const t=ctx.currentTime+.008;
+ const origin=current?.scene===settings.scene?current.origin:t;
+ fade(t);
+ gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(1,t+.015);
+ src.start(t,(t-origin)%buffer.duration);
+ current={src,gain,origin,period:buffer.duration,scene:settings.scene};
+}
+let frame;
+function tick(){
+ if(!running)return;
+ if(current){
+  const u=phase(Math.max(0,ctx.currentTime-current.origin)/current.period);
+  $('cursor').style.left=(left+u*(canvas.clientWidth-left))+'px';
+  $('bar').textContent='0'+(1+Math.floor(u*2))+' / 0'+(1+Math.floor(u*8)%4);
+ }
+ frame=requestAnimationFrame(tick);
+}
+async function toggle(){
+ if(!ctx){
+  ctx=new AudioContext();master=ctx.createGain();master.gain.value=+$('level').value/100;master.connect(ctx.destination);
+ }
+ running=!running;
+ $('play').setAttribute('aria-pressed',running);
+ $('play').textContent=running?'Stop':'Play loop';
+ $('cursor').style.display=running?'block':'none';
+ if(!running){cancelAnimationFrame(frame);fade(ctx.currentTime+.009);$('bar').textContent='01 / 01';return}
+ await ctx.resume();
+ if(running){if(!pending)startBuffer();cancelAnimationFrame(frame);tick()}
+}
+function changeVoice(voice){
+ state.voice=voice;state.params=[...saved[voice]];request();
+}
+function group(id,items,select){
+ items.forEach((item,i)=>{
+  const btn=document.createElement('button');btn.innerHTML=item;
+  btn.onclick=()=>select(i);$(id).append(btn);
+ });
+}
+function glyph(i){
+ let lines='';
+ for(let j=0;j<10;j++){
+  let points='';
+  for(let k=0;k<=90;k++){
+   const p=k/90,t=TAU*p;
+   let y=[Math.sin(2*t+j*.22)*Math.cos(.5*t),Math.sin(t+Math.sin(3*t)*(.45+.19*j)),2*phase(p*(2.5+.09*j)+.14*j)-1,Math.cos(6*t+.25*j)*Math.exp(-2*p)][i];
+   points+=k+','+(32+17*y+1.9*(j-4.5)).toFixed(2)+' ';
+  }
+  lines+='<polyline points="'+points+'"/>';
+ }
+ return '<svg viewBox="0 0 90 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".92">'+lines+'</svg>';
+}
+group('scenes',scenes.map(s=>s.name+'<span class="bpm">'+s.bpm+' BPM</span>'),i=>{
+ state=initial(i);saved=models.map(v=>[...v.defaults]);request();
+});
+group('voices',models.map((v,i)=>'<span><span class="voiceName">'+v.name+'</span><span class="subname">'+v.tag+'</span></span>'+glyph(i)),changeVoice);
+group('monitor',['Mix','Voice','Kick','Upper'],i=>{state.monitor=i;request()});
+group('sequence',['Line','Hold'],i=>{state.hold=!!i;request()});
+group('low',['BAMBAM','Voice','Both'],i=>{state.low=i;request()});
+const setFill=el=>el.style.setProperty('--value',el.value+'%');
+const sliders=Array.from({length:3},(_,i)=>{
+ const label=document.createElement('label');
+ label.innerHTML='<output></output><span></span><input type="range" min="0" max="100">';
+ const sl=label.lastChild;
+ sl.oninput=()=>{state.params[i]=saved[state.voice][i]=+sl.value;request()};
+ $('controls').insertBefore(label,$('reset'));return sl;
+});
+$('play').onclick=toggle;
+$('reset').onclick=()=>{saved[state.voice]=[...models[state.voice].defaults];changeVoice(state.voice)};
+$('level').oninput=e=>{setFill(e.target);if(ctx)master.gain.setTargetAtTime(+e.target.value/100,ctx.currentTime,.01)};
+setFill($('level'));
+$('save').onclick=()=>{
+ if(!result||pending)return;
+ const a=document.createElement('a'),s=result.settings;
+ a.href=URL.createObjectURL(new Blob([wav(result.out)],{type:'audio/wav'}));
+ a.download=[models[s.voice].name,scenes[s.scene].name,s.hold?'hold':'line',['mix','voice','kick','upper'][s.monitor]].join('-')+'.wav';
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+};
+let lastPointerButton;
+document.addEventListener('pointerdown',e=>{lastPointerButton=e.target.closest('button')});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Tab')lastPointerButton=null;
+ if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
+ if(e.code==='Space'&&(e.target.tagName!=='BUTTON'||e.target===lastPointerButton)){e.preventDefault();toggle()}
+ if(/^[1-4]$/.test(e.key))changeVoice(+e.key-1);
+});
+request();
+</script>
+</html>

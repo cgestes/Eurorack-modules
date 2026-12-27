@@ -25,7 +25,7 @@ def edge(a,b):return tuple(sorted((vertex(a),vertex(b))))
 
 
 def check(slug,staged=False):
-    root=ROOT/slug
+    root=ROOT/'modules'/slug
     board_path=(ROOT/'tmp/layout-revision/work'/slug if staged else root)/'electronics'/(slug+'.kicad_pcb')
     b=p.LoadBoard(str(board_path));fps={f.GetReference():f for f in b.GetFootprints()}
     require_rule(board_path.parent,slug)

@@ -1,6 +1,6 @@
 # Forge
 
-[Play the 40 HP panel](forge.html) · [Six patches on one line](forge-six-patches.wav) · [Input lanes](forge-inputs.png) · [Panel PNG](forge.png) · [Earlier Chimère prototype](chimere.html)
+[Play the 40 HP panel](prototypes/forge.html) · [Six patches on one line](forge-six-patches.wav) · [Input lanes](forge-inputs.png) · [Panel PNG](forge.png) · [Earlier Chimère prototype](prototypes/chimere.html)
 
 ## What needs to be independent?
 

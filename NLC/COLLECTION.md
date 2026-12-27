@@ -18,22 +18,22 @@ Preserving HP width defines the rack envelope. Compatibility with an original NL
 
 | Project | Width | NLC source | Local build guide | Local panel template | State |
 |---|---:|---|---|---|---|
-| Hypster | 12 HP | [Ian Fritz Hypster](https://www.nonlinearcircuits.com/modules/p/ian-fritz-hypster) | [Build/BOM](hypster/reference/build-and-bom.pdf) | [Template](hypster/reference/panel-template.pdf) | A0 engineering prototype |
-| Triple Sloth | 8 HP | [Triple Sloth](https://www.nonlinearcircuits.com/modules/p/triple-sloth) | [Build/BOM including version 22](triple-sloth/reference/build-and-bom.pdf) | [Template](triple-sloth/reference/panel-template.pdf) | A0 engineering prototype |
-| Bongo Fury | 8 HP | [Bongo Fury](https://www.nonlinearcircuits.com/modules/p/bongo-fury) | [Build/BOM](bongo-fury/reference/bongo-fury-build-and-bom.pdf) | [Template](bongo-fury/reference/panel-template.pdf) | [A0 engineering prototype](bongo-fury/README.md) |
-| Let's Splosh | 12 HP | [Let's Splosh](https://www.nonlinearcircuits.com/modules/p/lets-splosh) | [Build/BOM](lets-splosh/reference/build-and-bom.pdf) | [Template](lets-splosh/reference/panel-template.pdf) | A0 engineering prototype |
-| Choral Generator | 18 HP | [Choral Generator](https://www.nonlinearcircuits.com/modules/p/choralgen) | [Build/BOM](choral-generator/reference/build-and-bom.pdf) | [Template](choral-generator/reference/panel-template.pdf) | A0 engineering prototype |
-| Razors | 4 HP | [Razors](https://www.nonlinearcircuits.com/modules/p/razors) | [Build/BOM](razors/reference/build-and-bom.pdf) | [Template](razors/reference/panel-template.pdf) | A0 engineering prototype |
-| Valmorification | 4 HP | [Valmorification](https://www.nonlinearcircuits.com/modules/p/valmorification) | [Build/BOM](valmorification/reference/build-and-bom.pdf) | [Template](valmorification/reference/panel-template.pdf) | A0 engineering prototype |
-| Beat Freqs | 8 HP | [NLC](https://www.nonlinearcircuits.com/modules/p/beatfreqs) | [Build/BOM](beat-freqs/reference/build-and-bom.pdf) | [Template](beat-freqs/reference/panel-template.pdf) | A0 engineering prototype |
-| Bindubba | 28 HP | [NLC](https://www.nonlinearcircuits.com/modules/p/bindubba) | [Build/BOM](bindubba/reference/build-and-bom.pdf) | [Template](bindubba/reference/panel-template.pdf) | A0 engineering prototype |
-| Divide & Conquer | 8 HP | [NLC](https://www.nonlinearcircuits.com/modules/p/divide-and-conquer) | [Build/BOM](divide-and-conquer/reference/build-and-bom.pdf) | [Template](divide-and-conquer/reference/panel-template.pdf) | A0 engineering prototype |
+| Hypster | 12 HP | [Ian Fritz Hypster](https://www.nonlinearcircuits.com/modules/p/ian-fritz-hypster) | [Build/BOM](modules/hypster/reference/build-and-bom.pdf) | [Template](modules/hypster/reference/panel-template.pdf) | A0 engineering prototype |
+| Triple Sloth | 8 HP | [Triple Sloth](https://www.nonlinearcircuits.com/modules/p/triple-sloth) | [Build/BOM including version 22](modules/triple-sloth/reference/build-and-bom.pdf) | [Template](modules/triple-sloth/reference/panel-template.pdf) | A0 engineering prototype |
+| Bongo Fury | 8 HP | [Bongo Fury](https://www.nonlinearcircuits.com/modules/p/bongo-fury) | [Build/BOM](modules/bongo-fury/reference/bongo-fury-build-and-bom.pdf) | [Template](modules/bongo-fury/reference/panel-template.pdf) | [A0 engineering prototype](modules/bongo-fury/README.md) |
+| Let's Splosh | 12 HP | [Let's Splosh](https://www.nonlinearcircuits.com/modules/p/lets-splosh) | [Build/BOM](modules/lets-splosh/reference/build-and-bom.pdf) | [Template](modules/lets-splosh/reference/panel-template.pdf) | A0 engineering prototype |
+| Choral Generator | 18 HP | [Choral Generator](https://www.nonlinearcircuits.com/modules/p/choralgen) | [Build/BOM](modules/choral-generator/reference/build-and-bom.pdf) | [Template](modules/choral-generator/reference/panel-template.pdf) | A0 engineering prototype |
+| Razors | 4 HP | [Razors](https://www.nonlinearcircuits.com/modules/p/razors) | [Build/BOM](modules/razors/reference/build-and-bom.pdf) | [Template](modules/razors/reference/panel-template.pdf) | A0 engineering prototype |
+| Valmorification | 4 HP | [Valmorification](https://www.nonlinearcircuits.com/modules/p/valmorification) | [Build/BOM](modules/valmorification/reference/build-and-bom.pdf) | [Template](modules/valmorification/reference/panel-template.pdf) | A0 engineering prototype |
+| Beat Freqs | 8 HP | [NLC](https://www.nonlinearcircuits.com/modules/p/beatfreqs) | [Build/BOM](modules/beat-freqs/reference/build-and-bom.pdf) | [Template](modules/beat-freqs/reference/panel-template.pdf) | A0 engineering prototype |
+| Bindubba | 28 HP | [NLC](https://www.nonlinearcircuits.com/modules/p/bindubba) | [Build/BOM](modules/bindubba/reference/build-and-bom.pdf) | [Template](modules/bindubba/reference/panel-template.pdf) | A0 engineering prototype |
+| Divide & Conquer | 8 HP | [NLC](https://www.nonlinearcircuits.com/modules/p/divide-and-conquer) | [Build/BOM](modules/divide-and-conquer/reference/build-and-bom.pdf) | [Template](modules/divide-and-conquer/reference/panel-template.pdf) | A0 engineering prototype |
 
 The saved PDFs are unmodified references. [reference-index.json](reference-index.json) records the source and resolved URLs, retrieval date, page counts, sizes and SHA-256 file hashes. [collection.json](collection.json) records widths and current project state separately from those source files.
 
 ### Hypster
 
-Use the NLC Eurorack implementation of Ian Fritz's circuit. The [author's paper and schematic](hypster/reference/ian-fritz-hypster-paper.pdf) are also saved because the NLC page links them separately. Reconcile this schematic with the NLC BOM and control arrangement before capture. The NLC build guide lists seven B100k pots, two on-on switches, eleven jacks and four bipolar LEDs.
+Use the NLC Eurorack implementation of Ian Fritz's circuit. The [author's paper and schematic](modules/hypster/reference/ian-fritz-hypster-paper.pdf) are also saved because the NLC page links them separately. Reconcile this schematic with the NLC BOM and control arrangement before capture. The NLC build guide lists seven B100k pots, two on-on switches, eleven jacks and four bipolar LEDs.
 
 ### Triple Sloth
 
@@ -41,7 +41,7 @@ Use the current **8 HP** module with Torpor, Apathy and Inertia. The current gui
 
 ### Bongo Fury
 
-The existing **8 HP A0** design is the first collection member. Its four-sheet schematic, routed main PCB, panel, BOM, fit sheet, fabrication exports and browser preview are in [bongo-fury/](bongo-fury/README.md). Its saved ERC/DRC reports pass; physical assembly and audio are still untested. Its schematic is retained; the [layout correction](LAYOUT-REVISION.md) improves local bypassing, and its panel includes the NLC front credit.
+The existing **8 HP A0** design is the first collection member. Its four-sheet schematic, routed main PCB, panel, BOM, fit sheet, fabrication exports and browser preview are in [bongo-fury/](modules/bongo-fury/README.md). Its saved ERC/DRC reports pass; physical assembly and audio are still untested. Its schematic is retained; the [layout correction](LAYOUT-REVISION.md) improves local bypassing, and its panel includes the NLC front credit.
 
 ### Let's Splosh
 
@@ -57,7 +57,7 @@ Two Razor channels in **4 HP**, with four pots and six jacks. Preserve OUT 1-to-
 
 ### Valmorification
 
-Slope/envelope/function generator in **4 HP**, with four pots, six jacks and a 3 mm LED. GATE normals to the cycle feedback; rise/fall CV jacks switch the corresponding pots to external attenuation. R1/R2 normal-bias resistors are 100k, following the source PCB/BOM where the older schematic says 10k. See the [circuit review](valmorification/circuit-review.md).
+Slope/envelope/function generator in **4 HP**, with four pots, six jacks and a 3 mm LED. GATE normals to the cycle feedback; rise/fall CV jacks switch the corresponding pots to external attenuation. R1/R2 normal-bias resistors are 100k, following the source PCB/BOM where the older schematic says 10k. See the [circuit review](modules/valmorification/circuit-review.md).
 
 Both 4 HP designs use Alpha A-4729 pots with 6 mm T18 spline shafts and 10 mm maximum knob diameter. All ten panels now include a visible NLC front credit beside the MODUL.ARCORE footer; the back also credits the source circuit. The earlier seven modules retain their delivered layout revisions.
 

@@ -158,7 +158,7 @@ def inputs(tmp):
             tmp / "drc.txt",
             src,
         )
-    bench = ROOT / "Rastouille/hardware/bench"
+    bench = ROOT / "modules/rastouille/hardware/bench"
     # Guard the common subset of both ADCs, including the two expansion inputs.
     check = tmp / "adc.cpp"
     check.write_text(

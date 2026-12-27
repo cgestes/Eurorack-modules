@@ -1,0 +1,14 @@
+id = "cisaille"
+name = "Cisaille"
+hp = 24
+collection = "own"
+stage = "idea"
+desc = "Industrial percussion: an analog kick or tom beside a digital snare or metal strike."
+note = "kick or tom\nsnare or metal\nhats on their own"
+rack = "A name, a width and a note. It holds 24 HP while the design is open."
+next = "Panel: draw the front."
+hardware = "None. The width is a target"
+family = "cisaille"
+
+# Existing offline notes and preview. The source belongs to the percussion worktree.
+keep_shelf = true

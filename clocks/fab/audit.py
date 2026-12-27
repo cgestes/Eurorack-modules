@@ -6,7 +6,7 @@ import pcbnew as p
 
 from plot import clocks, here, jobs, origin, pcb, sha
 from carrier import LEFT, STATIONS, SETBACK
-sys.path.insert(0,str(clocks/'Tapage/hardware'))
+sys.path.insert(0,str(clocks/'modules/tapage/hardware'))
 import via_rules as via
 
 def via_gate(board,result):
@@ -53,7 +53,7 @@ def audit(name,t):
     b=p.LoadBoard(str(pcb(t,name)))
     panel=name.endswith('Panel')
     mod=name.split('-')[0]
-    root=clocks/mod/'hardware'
+    root=clocks/'modules'/mod.lower()/'hardware'
     layout=json.loads((root/'checks/layout.json').read_text())
     for file,h in layout['sha256'].items():assert sha(root/file)==h,file
     assert b.GetCopperLayerCount()==(2 if panel else 4)

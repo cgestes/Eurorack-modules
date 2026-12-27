@@ -28,8 +28,8 @@ def prepare(slug):
     stage(slug)
     file=directory(slug)/(slug+'.kicad_pcb');pro=project_config(slug,file.with_suffix('.kicad_pro').read_bytes())
     b=p.LoadBoard(str(file));markings=labels(b);save(file,b,pro)
-    spec=json.loads((ROOT/slug/'layout-constraints.json').read_text());spec['rear_power_labels']=markings
-    (ROOT/slug/'layout-constraints.json').write_text(json.dumps(spec,indent=2)+'\n')
+    spec=json.loads((ROOT/'modules'/slug/'layout-constraints.json').read_text());spec['rear_power_labels']=markings
+    (ROOT/'modules'/slug/'layout-constraints.json').write_text(json.dumps(spec,indent=2)+'\n')
     dsn=file.with_suffix('.dsn')
     # Specctra's bare quote declaration is not a quoted S-expression string.
     doc=parse(dsn.read_text().replace('(string_quote ")',''));network=child(doc,'network')
@@ -48,14 +48,14 @@ def prepare(slug):
     dsn.write_text(dump(doc).replace('(parser ', '(parser (string_quote ") ')+'\n')
     # Native project settings and the router exchange must describe the same
     # preferred widths. Local fixed bypass traces are intentionally 0.30 mm.
-    source=ROOT/slug/'electronics'
+    source=ROOT/'modules'/slug/'electronics'
     import shutil
     for ext in ('.kicad_pcb','.kicad_pro','.dsn'):shutil.copyfile(file.with_suffix(ext),source/(slug+ext))
     write_rule(source,slug)
     print(slug,'prepared with 0.50 mm supply classes and visible rear -12V',flush=True)
 
 def finish(slug):
-    file=ROOT/slug/'electronics'/(slug+'.kicad_pcb')
+    file=ROOT/'modules'/slug/'electronics'/(slug+'.kicad_pcb')
     if slug=='bongo-fury':
         from layout_constraints import point
         pro=file.with_suffix('.kicad_pro').read_bytes();b=p.LoadBoard(str(file))
@@ -72,13 +72,13 @@ def finish(slug):
             poly=z.Outline();poly.NewOutline()
             for q in ((x+.4,y+.4),(x+w-.4,y+.4),(x+w-.4,y+h-.4),(x+.4,y+h-.4)):poly.Append(point(q).x,point(q).y)
             b.Add(z)
-        spec=json.loads((ROOT/slug/'layout-constraints.json').read_text())
+        spec=json.loads((ROOT/'modules'/slug/'layout-constraints.json').read_text())
         minimum=spec['native_design_rules']['min_track_width']
         for track in b.GetTracks():
             if not isinstance(track,p.PCB_VIA) and track.GetWidth()<p.FromMM(minimum):
                 assert not track.IsLocked();track.SetWidth(p.FromMM(minimum))
         spec['rear_power_labels']=labels(b)
-        (ROOT/slug/'layout-constraints.json').write_text(json.dumps(spec,indent=2)+'\n')
+        (ROOT/'modules'/slug/'layout-constraints.json').write_text(json.dumps(spec,indent=2)+'\n')
         printed=print_references(b,slug)
         save(file,b,project_config(slug,pro))
         file.write_text(file.read_text().replace('(layers "*.Cu")','(layers "*.Cu" "*.Mask")'))
@@ -86,33 +86,33 @@ def finish(slug):
         return
     route(slug);finalize(slug)
     pro=file.with_suffix('.kicad_pro').read_bytes()
-    b=p.LoadBoard(str(file));spec=json.loads((ROOT/slug/'layout-constraints.json').read_text())
+    b=p.LoadBoard(str(file));spec=json.loads((ROOT/'modules'/slug/'layout-constraints.json').read_text())
     from route_crossings import apply as apply_crossings
     apply_crossings(b,slug,file.with_suffix('.ses'))
     spec['rear_power_labels']=labels(b)
-    (ROOT/slug/'layout-constraints.json').write_text(json.dumps(spec,indent=2)+'\n')
+    (ROOT/'modules'/slug/'layout-constraints.json').write_text(json.dumps(spec,indent=2)+'\n')
     printed=print_references(b,slug)
     save(file,b,project_config(slug,pro))
     print(slug,'finished; printed references:',printed,flush=True)
 
 def relabel(slug):
     """Refresh assembly markings without touching routed copper."""
-    file=ROOT/slug/'electronics'/(slug+'.kicad_pcb')
+    file=ROOT/'modules'/slug/'electronics'/(slug+'.kicad_pcb')
     pro=file.with_suffix('.kicad_pro').read_bytes();b=p.LoadBoard(str(file))
     if slug=='bongo-fury':
         for t in b.GetDrawings():
             if isinstance(t,p.PCB_TEXT) and t.GetLayer()==p.F_SilkS and t.GetText()=='-12V RED':
                 t.SetPosition(p.VECTOR2I(p.FromMM(85.23),p.FromMM(50.9)))
-    spec=json.loads((ROOT/slug/'layout-constraints.json').read_text())
+    spec=json.loads((ROOT/'modules'/slug/'layout-constraints.json').read_text())
     clear_references(b,slug) # the polarity mark has first choice of position
     spec['rear_power_labels']=labels(b)
     printed=print_references(b,slug)
     save(file,b,pro)
-    (ROOT/slug/'layout-constraints.json').write_text(json.dumps(spec,indent=2)+'\n')
+    (ROOT/'modules'/slug/'layout-constraints.json').write_text(json.dumps(spec,indent=2)+'\n')
     print(slug,'refreshed the polarity mark; printed references:',printed,flush=True)
 
 def check(slug):
-    root=ROOT/slug;file=root/'electronics'/(slug+'.kicad_pcb')
+    root=ROOT/'modules'/slug;file=root/'electronics'/(slug+'.kicad_pcb')
     b=p.LoadBoard(str(file));spec=json.loads((root/'layout-constraints.json').read_text())
     project=json.loads(file.with_suffix('.kicad_pro').read_text())
     power=next(c for c in project['net_settings']['classes'] if c['name']=='Power')

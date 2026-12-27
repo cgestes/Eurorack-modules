@@ -1,0 +1,521 @@
+{
+  "collections": [
+    {
+      "id": "own",
+      "name": "MODUL.ARCORE"
+    },
+    {
+      "id": "blanks",
+      "name": "Blanks de dingue"
+    },
+    {
+      "id": "toil",
+      "name": "Toil"
+    },
+    {
+      "id": "nlc",
+      "name": "NLC"
+    }
+  ],
+  "stages": [
+    {
+      "id": "idea",
+      "name": "Idea",
+      "what": "A name, a width and a note. It holds space while the design is open."
+    },
+    {
+      "id": "panel",
+      "name": "Panel",
+      "what": "The drawn front at true size. Nothing moves yet."
+    },
+    {
+      "id": "playable",
+      "name": "Playable",
+      "what": "Knobs, switches and screen respond. It works on its own."
+    },
+    {
+      "id": "functional",
+      "name": "Functional",
+      "what": "Its jacks carry clock, CV and audio to the other modules."
+    }
+  ],
+  "defaultRack": {
+    "name": "Full system",
+    "rows": 3,
+    "hp": 84,
+    "ideas": [],
+    "items": [
+      {
+        "u": "m1",
+        "id": "tapage",
+        "row": 0,
+        "x": 0
+      },
+      {
+        "u": "m2",
+        "id": "nocturne",
+        "row": 0,
+        "x": 10
+      },
+      {
+        "u": "m3",
+        "id": "divide-and-conquer",
+        "row": 0,
+        "x": 18
+      },
+      {
+        "u": "m4",
+        "id": "beat-freqs",
+        "row": 0,
+        "x": 26
+      },
+      {
+        "u": "m5",
+        "id": "rastouille",
+        "row": 0,
+        "x": 34
+      },
+      {
+        "u": "m6",
+        "id": "rastouille-x",
+        "row": 0,
+        "x": 50
+      },
+      {
+        "u": "m7",
+        "id": "triple-sloth",
+        "row": 0,
+        "x": 54
+      },
+      {
+        "u": "m8",
+        "id": "hypster",
+        "row": 0,
+        "x": 62
+      },
+      {
+        "u": "m9",
+        "id": "razors",
+        "row": 0,
+        "x": 74
+      },
+      {
+        "u": "m10",
+        "id": "hazmat-6hp",
+        "row": 0,
+        "x": 78
+      },
+      {
+        "u": "m11",
+        "id": "gargler",
+        "row": 1,
+        "x": 0
+      },
+      {
+        "u": "m12",
+        "id": "clonk",
+        "row": 1,
+        "x": 16
+      },
+      {
+        "u": "m13",
+        "id": "bongo-fury",
+        "row": 1,
+        "x": 28
+      },
+      {
+        "u": "m14",
+        "id": "wavefreaker",
+        "row": 1,
+        "x": 36
+      },
+      {
+        "u": "m15",
+        "id": "wavefolder",
+        "row": 1,
+        "x": 48
+      },
+      {
+        "u": "m16",
+        "id": "rat",
+        "row": 1,
+        "x": 53
+      },
+      {
+        "u": "m17",
+        "id": "valmorification",
+        "row": 1,
+        "x": 61
+      },
+      {
+        "u": "m18",
+        "id": "la-vie-cest-bam-bam-2hp",
+        "row": 1,
+        "x": 65
+      },
+      {
+        "u": "m19",
+        "id": "cisaille",
+        "row": 2,
+        "x": 0
+      },
+      {
+        "u": "m20",
+        "id": "bindubba",
+        "row": 2,
+        "x": 24
+      },
+      {
+        "u": "m21",
+        "id": "doseur-cv",
+        "row": 2,
+        "x": 52
+      },
+      {
+        "u": "m22",
+        "id": "doseur",
+        "row": 2,
+        "x": 60
+      },
+      {
+        "u": "m23",
+        "id": "doseur-send",
+        "row": 2,
+        "x": 70
+      }
+    ],
+    "cables": [
+      {
+        "a": [
+          "m12",
+          "o0"
+        ],
+        "b": [
+          "m22",
+          "in1L"
+        ],
+        "c": 0
+      },
+      {
+        "a": [
+          "m13",
+          "o0"
+        ],
+        "b": [
+          "m22",
+          "in2L"
+        ],
+        "c": 1
+      },
+      {
+        "a": [
+          "m13",
+          "o1"
+        ],
+        "b": [
+          "m22",
+          "in3L"
+        ],
+        "c": 2
+      },
+      {
+        "a": [
+          "m13",
+          "o2"
+        ],
+        "b": [
+          "m22",
+          "in4L"
+        ],
+        "c": 3
+      },
+      {
+        "a": [
+          "m14",
+          "o0"
+        ],
+        "b": [
+          "m22",
+          "in5L"
+        ],
+        "c": 4
+      },
+      {
+        "a": [
+          "m8",
+          "o0"
+        ],
+        "b": [
+          "m22",
+          "in6L"
+        ],
+        "c": 5
+      },
+      {
+        "a": [
+          "m1",
+          "a"
+        ],
+        "b": [
+          "m12",
+          "t0"
+        ],
+        "c": 6
+      },
+      {
+        "a": [
+          "m1",
+          "b"
+        ],
+        "b": [
+          "m13",
+          "t0"
+        ],
+        "c": 7
+      },
+      {
+        "a": [
+          "m2",
+          "j"
+        ],
+        "b": [
+          "m13",
+          "t1"
+        ],
+        "c": 0
+      },
+      {
+        "a": [
+          "m1",
+          "f"
+        ],
+        "b": [
+          "m13",
+          "t2"
+        ],
+        "c": 1
+      },
+      {
+        "a": [
+          "m5",
+          "out1"
+        ],
+        "b": [
+          "m21",
+          "bcv5"
+        ],
+        "c": 2
+      },
+      {
+        "a": [
+          "m5",
+          "out3"
+        ],
+        "b": [
+          "m21",
+          "bcv6"
+        ],
+        "c": 3
+      }
+    ],
+    "ctl": {
+      "m22": {
+        "vol1": 0.78,
+        "vol2": 0.72,
+        "vol3": 0.72,
+        "vol4": 0.75,
+        "vol5": 0.55,
+        "vol6": 0.5,
+        "phones": 0.75
+      },
+      "m21": {
+        "bal2": 0.32,
+        "bal3": 0.68
+      }
+    }
+  },
+  "order": [
+    "doseur-cv",
+    "doseur",
+    "doseur-send",
+    "tapage",
+    "nocturne",
+    "rastouille",
+    "rastouille-x",
+    "rastouille-j",
+    "mini-duo",
+    "mini-x",
+    "cisaille",
+    "cogneuse",
+    "gargler",
+    "clonk",
+    "wavefolder",
+    "wavefreaker",
+    "rat",
+    "chordseq",
+    "hypster",
+    "triple-sloth",
+    "bongo-fury",
+    "lets-splosh",
+    "choral-generator",
+    "razors",
+    "valmorification",
+    "beat-freqs",
+    "bindubba",
+    "divide-and-conquer",
+    "arc-1hp",
+    "chain-1hp",
+    "pulse-1hp",
+    "bambam-2hp",
+    "la-vie-cest-bam-bam-2hp",
+    "big-kick-2hp",
+    "washer-3hp",
+    "grinder-4hp",
+    "shredder-5hp",
+    "hazmat-6hp",
+    "magnet-7hp",
+    "jackhammer-8hp",
+    "incinerator-10hp",
+    "compactor-12hp",
+    "bruitale-14hp",
+    "wrecking-ball-16hp",
+    "meat-grinder-18hp",
+    "dumpster-fire-20hp",
+    "waste-sorter-24hp"
+  ],
+  "external": [
+    {
+      "id": "gargler",
+      "name": "Gargler",
+      "hp": 16,
+      "collection": "toil",
+      "stage": "panel",
+      "desc": "“Order is a phase.” Toil / NLC.",
+      "rack": "A picture of the front at true size. It holds its place and shows how it sits beside its neighbours.",
+      "next": "Playable: place its knobs, switches and jacks from the panel data so they respond.",
+      "source": "toil/GARGLER",
+      "hardware": "At the fab since 24 Dec 2026 (Rev J1 front)",
+      "links": [
+        [
+          "Repository",
+          "https://github.com/cgestes/GARGLER"
+        ]
+      ]
+    },
+    {
+      "id": "clonk",
+      "name": "Clonk",
+      "hp": 12,
+      "collection": "toil",
+      "stage": "panel",
+      "engine": "standin",
+      "standin": [
+        {
+          "sound": "clonk",
+          "trig": [
+            12.86,
+            85.5
+          ],
+          "out": [
+            47.86,
+            113.5
+          ]
+        }
+      ],
+      "desc": "“Metal has memory.” Toil / MFOS.",
+      "rack": "A picture of the front at true size. It holds its place and shows how it sits beside its neighbours. Its marked jacks play a stand-in sound, so the mixer has something to mix.",
+      "next": "Playable: place its knobs, switches and jacks from the panel data so they respond.",
+      "source": "toil/CLONK",
+      "hardware": "At the fab since 24 Dec 2026 (Rev J1 front)",
+      "links": [
+        [
+          "Repository",
+          "https://github.com/cgestes/CLONK"
+        ]
+      ]
+    },
+    {
+      "id": "wavefolder",
+      "name": "Wavefolder",
+      "hp": 5,
+      "collection": "toil",
+      "stage": "panel",
+      "desc": "“Bend the rules.” Toil / YuSynth.",
+      "rack": "A picture of the front at true size. It holds its place and shows how it sits beside its neighbours.",
+      "next": "Playable: place its knobs, switches and jacks from the panel data so they respond.",
+      "source": "toil/EurorackWaveFolder",
+      "hardware": "At the fab since 24 Dec 2026 (Rev J1 front)",
+      "links": [
+        [
+          "Repository",
+          "https://github.com/cgestes/EurorackWaveFolder"
+        ]
+      ]
+    },
+    {
+      "id": "wavefreaker",
+      "name": "Wavefreaker",
+      "hp": 12,
+      "collection": "toil",
+      "stage": "panel",
+      "engine": "standin",
+      "standin": [
+        {
+          "sound": "drone",
+          "out": [
+            33.36,
+            113.5
+          ]
+        }
+      ],
+      "desc": "“Normal is over.” Toil / MFOS.",
+      "rack": "A picture of the front at true size. It holds its place and shows how it sits beside its neighbours. Its marked jacks play a stand-in sound, so the mixer has something to mix.",
+      "next": "Playable: place its knobs, switches and jacks from the panel data so they respond.",
+      "source": "toil/EurorackWaveFreaker",
+      "hardware": "At the fab since 24 Dec 2026 (Rev J1 front)",
+      "links": [
+        [
+          "Repository",
+          "https://github.com/cgestes/EurorackWaveFreaker"
+        ]
+      ]
+    },
+    {
+      "id": "rat",
+      "name": "RAT",
+      "hp": 8,
+      "collection": "toil",
+      "stage": "panel",
+      "desc": "“Bite twice.” Toil / Pro Co.",
+      "rack": "A picture of the front at true size. It holds its place and shows how it sits beside its neighbours.",
+      "next": "Playable: place its knobs, switches and jacks from the panel data so they respond.",
+      "source": "toil/RAT",
+      "hardware": "At the fab since 24 Dec 2026 (Rev J1 front)",
+      "links": [
+        [
+          "Repository",
+          "https://github.com/cgestes/RAT"
+        ]
+      ]
+    },
+    {
+      "id": "chordseq",
+      "name": "ChordSeq",
+      "hp": 33,
+      "mm": 165,
+      "collection": "toil",
+      "stage": "panel",
+      "desc": "“Motion in harmony. Eight steps, three voices.” Toil / Timmjn / Thonk.",
+      "rack": "A picture of the front at true size. It holds its place and shows how it sits beside its neighbours.",
+      "next": "Playable: place its knobs, switches and jacks from the panel data so they respond.",
+      "source": "toil/EurorackChordSequencer",
+      "hardware": "Left out of the 24 Dec order",
+      "links": [
+        [
+          "Repository",
+          "https://github.com/cgestes/EurorackChordSequencer"
+        ]
+      ]
+    }
+  ]
+}

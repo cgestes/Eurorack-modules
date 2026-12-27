@@ -1,0 +1,19 @@
+[[pages]]
+id = "tapage"
+title = "Tapage · Performance clock"
+file = "Tapage.html"
+modules = ["tapage"]
+default_for = ["tapage"]
+
+[[pages]]
+id = "nocturne"
+title = "Tapage + Nocturne · Paired clocks"
+file = "Nocturne.html"
+modules = ["tapage", "nocturne"]
+default_for = ["nocturne"]
+
+[[pages]]
+id = "link-simulation"
+title = "LINK · Clock and data to Rastouille"
+file = "Link-simulation.html"
+modules = ["tapage", "nocturne", "rastouille"]

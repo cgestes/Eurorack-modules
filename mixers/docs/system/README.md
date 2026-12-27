@@ -1,6 +1,6 @@
 # Doseur system
 
-[Family and module files](../../README.md) · [Expansion plan](B-MIX-A2-system.pdf) · [Interactive diagram](B-MIX-A2-system.html)
+[Family and module files](../../README.md) · [Expansion plan](B-MIX-A2-system.pdf) · [Interactive diagram](../../prototypes/B-MIX-A2-system.html)
 
 ## 12 × 12 stereo
 

@@ -13,7 +13,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def measure(slug):
-    root=ROOT/slug;file=root/'electronics'/(slug+'.kicad_pcb')
+    root=ROOT/'modules'/slug;file=root/'electronics'/(slug+'.kicad_pcb')
     board=p.LoadBoard(str(file))
     edges=[g for g in board.GetDrawings() if g.GetLayer()==p.Edge_Cuts]
     assert len(edges)==1 and edges[0].GetShape()==p.SHAPE_T_RECT,(slug,'expected rectangular outline')

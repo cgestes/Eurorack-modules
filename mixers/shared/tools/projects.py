@@ -12,9 +12,9 @@ CIRCUITS = SHARED / "circuits"
 FOOTPRINTS = SHARED / "footprints/MixerLocal.pretty"
 ARCHIVE = MIXERS / "archive/previous-layouts"
 PRODUCTS = {
-    "B-MIX": MIXERS / "Doseur",
-    "B-SEND": MIXERS / "Doseur-Send",
-    "B-CV": MIXERS / "Doseur-CV",
+    "B-MIX": MIXERS / "modules/doseur",
+    "B-SEND": MIXERS / "modules/doseur-send",
+    "B-CV": MIXERS / "modules/doseur-cv",
 }
 
 
@@ -23,10 +23,10 @@ import gerbers as uploads
 
 
 def set_job(product):
-    slug = {"Doseur": "doseur-main", "B-SEND": "doseur-send", "B-CV": "doseur-cv"}.get(
+    slug = {"doseur": "doseur-main", "B-SEND": "doseur-send", "B-CV": "doseur-cv"}.get(
         product.name, product.name.lower()
     )
-    return product.parent / "production/sets" / (slug + "-set")
+    return MIXERS / "production/sets" / (slug + "-set")
 
 
 def historical_job(revision, board):

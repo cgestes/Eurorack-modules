@@ -1,6 +1,6 @@
 # Doseur Send P2 and Doseur CV P2
 
-Work in `mixers` with KiCad 10.0.5, its matching Python and `kicad-cli` on PATH. The source circuits are Send A2.9 and CV A2.11 in [shared/circuits](../../circuits/README.md). The production projects live in [Doseur-Send](../../../Doseur-Send/README.md) and [Doseur-CV](../../../Doseur-CV/README.md). Each preserves the circuit, adds a Stack sheet and probe pads, and uses the P5 size rules. Every routed half has a dedicated inner ground plane. Turning the Face over for assembly puts both planes on panel In1.
+Work in `mixers` with KiCad 10.0.5, its matching Python and `kicad-cli` on PATH. The source circuits are Send A2.9 and CV A2.11 in [shared/circuits](../../circuits/README.md). The production projects live in [Doseur-Send](../../../modules/doseur-send/README.md) and [Doseur-CV](../../../modules/doseur-cv/README.md). Each preserves the circuit, adds a Stack sheet and probe pads, and uses the P5 size rules. Every routed half has a dedicated inner ground plane. Turning the Face over for assembly puts both planes on panel In1.
 
 ## Reproduce
 
@@ -18,7 +18,7 @@ python3 shared/circuits/Checks/verify.py
 python3 shared/circuits/Checks/operating_points.py
 checks="$PWD/shared/circuits/Checks"
 (cd "$work" && python3 "$checks/linked.py")
-"$KICAD_PYTHON" ../hardware/check_panel_parts.py Doseur-CV/Face/Face.kicad_pcb Doseur-Send/Face/Face.kicad_pcb
+"$KICAD_PYTHON" ../hardware/check_panel_parts.py modules/doseur-cv/Face/Face.kicad_pcb modules/doseur-send/Face/Face.kicad_pcb
 ```
 
 Set `KICAD10_FOOTPRINT_DIR` on other installations. The replay writes into an empty destination. It reuses the saved placements and routed traces. The separate release command reads the published boards, verifies them, refreshes the order output and supplies placement geometry to the guide. The guide uses the saved preview PNGs. For new boards render the top of Panel at 2160 × 1880 and the bottom of Engine at 1200 × 1880 using `kicad-cli pcb render --zoom 0.90 --quality high --background opaque`. Timestamps and KiCad UUIDs can vary. Compare the net and via tables, BOM and CPL. A failed initial zone fill can leave the stitching step without ground copper. The generator retries the fill once and stops if a required ground layer is empty. The release also checks the actual distance to a ground return after routing.

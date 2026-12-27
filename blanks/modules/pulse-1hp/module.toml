@@ -1,0 +1,15 @@
+id = "pulse-1hp"
+name = "Pulse"
+hp = 1
+collection = "blanks"
+stage = "blank"
+reverse = "Echo"
+desc = "Reversible blank. Echo is on the other face."
+rack = "A finished front with no controls. Flip it to show Echo."
+hardware = "JLCPCB files in gold hatch (J1) and black relief (J3)"
+family = "pulse-1hp"
+
+[[documents]]
+id = "blanks"
+title = "Blanks de dingue"
+path = "../../README.md"

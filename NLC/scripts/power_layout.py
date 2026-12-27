@@ -78,7 +78,7 @@ def save(file,board,project_bytes):
 
 def prepare(slug):
     dest=WORK/slug/'electronics'
-    shutil.copytree(ROOT/slug/'electronics',dest,dirs_exist_ok=True)
+    shutil.copytree(ROOT/'modules'/slug/'electronics',dest,dirs_exist_ok=True)
     file=dest/(slug+'.kicad_pcb');pro=file.with_suffix('.kicad_pro').read_bytes();b=p.LoadBoard(str(file))
     changed={}
     for t in b.GetTracks():
@@ -159,8 +159,8 @@ def split(slug):
 
 
 def apply(slug):
-    file=ROOT/slug/'electronics'/(slug+'.kicad_pcb');pro=file.with_suffix('.kicad_pro').read_bytes()
-    spec=json.loads((ROOT/slug/'power-layout.json').read_text())
+    file=ROOT/'modules'/slug/'electronics'/(slug+'.kicad_pcb');pro=file.with_suffix('.kicad_pro').read_bytes()
+    spec=json.loads((ROOT/'modules'/slug/'power-layout.json').read_text())
     assert hashlib.sha256(file.with_suffix('.ses').read_bytes()).hexdigest()==spec['ses_sha256'],'Review power-width exceptions after rerouting'
     b=p.LoadBoard(str(file));tracks=[]
     for t in b.GetTracks():

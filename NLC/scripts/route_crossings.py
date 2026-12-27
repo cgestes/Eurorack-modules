@@ -14,7 +14,7 @@ def xy(q):return tuple(round(p.ToMM(v),6) for v in (q.x,q.y))
 def point(q):return p.VECTOR2I(*[round(v*1e6) for v in q])
 
 def apply(board,slug,ses):
-    source=ROOT/slug/'layout-route-fixes.json'
+    source=ROOT/'modules'/slug/'layout-route-fixes.json'
     if not source.exists():return []
     fixes=json.loads(source.read_text());crossings=fixes.get('crossings',[])
     if not crossings:return []

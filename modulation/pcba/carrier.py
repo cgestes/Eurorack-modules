@@ -11,7 +11,7 @@ import pcbnew as p
 
 from assembly import NAMES, ROOT
 
-sys.path.insert(0, str(ROOT / "Rastouille/hardware"))
+sys.path.insert(0, str(ROOT / "modules/rastouille/hardware"))
 import via_rules
 
 sys.path.insert(0, str(ROOT))

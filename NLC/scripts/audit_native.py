@@ -34,7 +34,7 @@ def overlap(a, b):
 
 
 def audit(slug, staged=False):
-    root = ROOT / slug
+    root = ROOT/'modules'/slug
     board_root = ROOT / 'tmp/layout-revision/work' / slug if staged else root
     b = p.LoadBoard(str(board_root / 'electronics' / (slug + '.kicad_pcb')))
     fps = {f.GetReference(): f for f in b.GetFootprints()}

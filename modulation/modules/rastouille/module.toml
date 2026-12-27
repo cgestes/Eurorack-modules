@@ -1,0 +1,53 @@
+id = "rastouille"
+name = "Rastouille"
+hp = 16
+collection = "own"
+stage = "functional"
+desc = "Four-channel modulator with five modes, on a Pico 2."
+rack = "The panel of its player page runs the firmware engine, and what is set on it is saved with the rack. Its jacks carry volts to and from the rack, 32 ms behind."
+next = "Export reset, the clock input, the end-of-rise gates and a mode selector from the engine, then run it in the audio thread to remove the delay."
+hardware = "S7.5 hardware design"
+goesWith = "Rastouille X or J on its right"
+links = [["Try the joystick", "./#rastouille-j"]]
+family = "rastouille"
+rack_engine = "rastouille"
+
+[[documents]]
+id = "rastouille"
+title = "Rastouille"
+path = "README.md"
+
+[[documents]]
+id = "rastouille-player"
+title = "Pico 2"
+path = "hardware/performance/README.md"
+
+[[documents]]
+id = "rastouille-pcba"
+title = "PCBA"
+path = "../../production/README.md"
+
+[[documents]]
+id = "rastouille-uploads"
+title = "JLCPCB"
+path = "../../JLCPCB.md"
+
+[[pictures]]
+path = "images/Rastouille.png"
+caption = "Rastouille player and its frame buffer"
+
+[[pictures]]
+path = "images/Rastouille-modes.png"
+caption = "The five modes"
+
+[[pictures]]
+path = "images/Rastouille-shapes.png"
+caption = "The twelve shapes"
+
+[[pictures]]
+path = "images/Rastouille-pitch.png"
+caption = "Harmony patch and pitch editor"
+
+[[pictures]]
+path = "hardware/review/Face.png"
+caption = "S7.5 trial front plate"

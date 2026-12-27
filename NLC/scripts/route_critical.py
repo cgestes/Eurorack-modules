@@ -20,8 +20,8 @@ class Router:
     def __init__(self,slug):
         self.slug=slug
         self.geo=json.loads((ROOT/'tmp/layout-revision'/(slug+'-geometry.json')).read_text())
-        self.file=ROOT/slug/'layout-constraints.json';self.spec=json.loads(self.file.read_text())
-        project=json.loads((ROOT/slug/'electronics'/(slug+'.kicad_pro')).read_text())
+        self.file=ROOT/'modules'/slug/'layout-constraints.json';self.spec=json.loads(self.file.read_text())
+        project=json.loads((ROOT/'modules'/slug/'electronics'/(slug+'.kicad_pro')).read_text())
         self.width=max(.2,project['board']['design_settings']['rules']['min_track_width'])
         self.routes=list(self.spec['local_routes']);self.vias=list(self.spec['ground_vias'])
         self.pads=[]

@@ -1,0 +1,15 @@
+id = "waste-sorter-24hp"
+name = "Waste Sorter"
+hp = 24
+collection = "blanks"
+stage = "blank"
+reverse = "Four Channels"
+desc = "“Keep / trash / repeat / burn.” Reversible blank. Four Channels is on the other face."
+rack = "A finished front with no controls. Flip it to show Four Channels."
+hardware = "JLCPCB files in gold hatch (J1) and black relief (J3)"
+family = "waste-sorter-24hp"
+
+[[documents]]
+id = "blanks"
+title = "Blanks de dingue"
+path = "../../README.md"

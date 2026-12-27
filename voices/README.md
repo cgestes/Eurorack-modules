@@ -1,10 +1,10 @@
 # Beyond the kick
 
-**[Play Forge](forge.html)**, one oscillator pair with shared controls, a tuned feedback loop and two EQ bands. [Architecture and patch guide](FORGE.md) · [Six patches](forge-six-patches.wav)
+**[Play Forge](prototypes/forge.html)**, one oscillator pair with shared controls, a tuned feedback loop and two EQ bands. [Architecture and patch guide](FORGE.md) · [Six patches](forge-six-patches.wav)
 
-**[Play Chimère](chimere.html)**, the four-way Eurorack prototype. [Panel and controls](CHIMERE.md) · [Hear all four voices on one held note](chimere-orbit.wav)
+**[Play Chimère](prototypes/chimere.html)**, the four-way Eurorack prototype. [Panel and controls](CHIMERE.md) · [Hear all four voices on one held note](chimere-orbit.wav)
 
-[Play offline](index.html) · [One note, four voices](one-note.wav) · [Seven lines](seven-lines.wav) · [Preview](preview.png)
+[Play offline](prototypes/index.html) · [One note, four voices](one-note.wav) · [Seven lines](seven-lines.wav) · [Preview](preview.png)
 
 BAMBAM can already turn one trigger into punch, bass and metallic texture. Its Plus study adds unison, moving tables, Fold and Grind. What would let you **hold one note across eight kicks and make it speak**?
 

@@ -1,0 +1,24 @@
+id = "divide-and-conquer"
+name = "Divide & Conquer"
+hp = 8
+collection = "nlc"
+stage = "panel"
+desc = "“One clock, fourteen speeds.” Nonlinearcircuits design."
+rack = "A picture of the front at true size. It holds its place and shows how it sits beside its neighbours."
+next = "Playable: place its knobs, switches and jacks from the panel data so they respond."
+hardware = "A0 prototype, bench checks pending"
+family = "divide-and-conquer"
+
+[[documents]]
+id = "divide-and-conquer"
+title = "Build"
+path = "README.md"
+
+[[documents]]
+id = "divide-and-conquer-review"
+title = "Circuit review"
+path = "circuit-review.md"
+
+[[pictures]]
+path = "preview/panel-bare.png"
+caption = "The panel without its hardware"

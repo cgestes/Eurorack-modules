@@ -13,7 +13,9 @@
 .st-bench{--stc:#52a9ff}
 .app{grid-template-columns:minmax(0,1fr) clamp(420px,38vw,620px)}
 a.brand{text-decoration:none;color:inherit}
-[data-page="list"] .work,[data-page="list"] .side,[data-page="module"] .list{display:none}
+.app:not([data-page="module"]) .work,.app:not([data-page="module"]) .side,
+.app:not([data-page="list"]) #list,.app:not([data-page="library"]) #library,
+[data-page="library"] .toPlayers,.app:not([data-page="library"]) .toModules{display:none}
 
 /* the list */
 .list{grid-column:1/-1;overflow:auto;padding:24px 28px 64px}
@@ -35,6 +37,30 @@ a.brand{text-decoration:none;color:inherit}
 .md1{font-size:12px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .has{display:flex;gap:4px;margin-top:2px}
 .has i{font:normal 10.5px var(--mono);border:1px solid var(--line);border-radius:999px;padding:1px 7px;color:var(--mute)}
+
+/* The same launch card in the library and on a module's bench. */
+.players{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,274px),1fr));gap:16px}
+.player{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.player:hover,.player:focus-within{border-color:var(--mute)}
+.launch{display:grid;grid-template-columns:1fr auto;align-items:center;text-decoration:none;color:inherit;flex:1}
+.launch:focus-visible{outline-offset:-3px}
+.launch img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;grid-column:1/-1;background:var(--soft);align-self:start}
+.playerTitle{display:grid;gap:4px;padding:12px 0 12px 14px;font-size:14px;line-height:1.35}
+.playerTitle small{font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.arrow{margin:0 12px;font-size:18px;color:var(--mute)}
+.launch:hover .arrow{color:var(--fg)}
+.related{display:flex;flex-wrap:wrap;gap:4px 12px;padding:0 14px 12px;font-size:12px;color:var(--mute)}
+.related a,.playerBar a{color:inherit;text-underline-offset:3px}
+.related a:hover{color:var(--fg)}
+.related summary{cursor:pointer}
+.related details a{display:inline-block;margin:6px 12px 0 0}
+.playerBar{display:flex;justify-content:space-between;margin:0 0 14px;font-size:12px;color:var(--mute)}
+.t-prototypes .player{margin-bottom:12px}
+.t-prototypes .featured{border-color:var(--mute)}
+.t-prototypes .player:not(.featured) .launch{grid-template-columns:26% 1fr auto}
+.t-prototypes .player:not(.featured) img{grid-column:1;align-self:center}
+.t-prototypes .player:not(.featured) .related{margin-left:26%}
+.has{flex-wrap:wrap}
 
 /* the stage of one module: always dark, like a rack */
 .work{display:flex;flex-direction:column;min-width:0;min-height:0;background:#070808;color-scheme:dark;
@@ -135,9 +161,12 @@ th{color:var(--mute);font-weight:600;white-space:nowrap}
     <a class="brand" href="#">MODUL.ARCORE<b>MODULES</b></a>
     <span class="grp" id="crumbs"></span>
     <span class="sp"></span>
+    <a class="btn toPlayers" href="#prototypes">Prototypes</a>
+    <a class="btn toModules" href="#">All modules</a>
     <a class="btn" href="index.html" title="Build and play a whole system">Rack</a>
   </header>
   <main class="list" id="list"></main>
+  <main class="list" id="library"></main>
   <main class="work">
     <div class="benchbar" id="benchbar"></div>
     <div class="stage" id="stage"><div class="case"><div class="rack" id="rack"></div></div></div>
@@ -148,9 +177,9 @@ th{color:var(--mute);font-weight:600;white-space:nowrap}
 <div id="toast"></div>
 <div id="lightbox"></div>
 
-<script src="modules.js?c2"></script>
-<script src="docs/index.js?d9x"></script>
-<script src="rack.js?c2"></script>
+<script src="modules.js?c3"></script>
+<script src="docs/index.js?c3"></script>
+<script src="rack.js?c3"></script>
 <script src="functional/doseur-map.js"></script>
 <script src="functional/doseur.js?c2"></script>
 <script src="functional/standin.js"></script>
@@ -161,7 +190,7 @@ th{color:var(--mute);font-weight:600;white-space:nowrap}
 <script src="functional/mini-duo.js"></script>
 <script src="functional/cogneuse.js"></script>
 <script src="functional/bench.js"></script>
-<script src="focus.js"></script>
+<script src="focus.js?c3"></script>
 <script src="focus/doseur.js"></script>
 <script src="focus/tapage.js"></script>
 <script src="focus/rastouille.js"></script>

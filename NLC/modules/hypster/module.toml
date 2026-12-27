@@ -1,0 +1,30 @@
+id = "hypster"
+name = "Hypster"
+hp = 12
+collection = "nlc"
+stage = "panel"
+standin = [{ sound = "chaos", out = [52.6, 99] }]
+desc = "“Liked chaos before it was cool.” Nonlinearcircuits design."
+rack = "A picture of the front at true size. It holds its place and shows how it sits beside its neighbours. Its marked jacks play a stand-in sound, so the mixer has something to mix."
+next = "Playable: place its knobs, switches and jacks from the panel data so they respond."
+hardware = "A0 prototype, bench checks pending"
+family = "hypster"
+rack_engine = "standin"
+
+[[documents]]
+id = "hypster"
+title = "Build"
+path = "README.md"
+
+[[documents]]
+id = "hypster-review"
+title = "Circuit review"
+path = "circuit-review.md"
+
+[[pictures]]
+path = "preview/panel-bare.png"
+caption = "The panel without its hardware"
+
+[[pictures]]
+path = "preview/layout-review.png"
+caption = "Board layout"

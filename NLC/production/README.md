@@ -32,13 +32,13 @@ power-up, current, timing/audio, thermals and repeatability remain unqualified.
 
 | Module | Assembly | Separate bare front |
 |---|---|---|
-| [beat-freqs](../beat-freqs/README.md) | [PCB, BOM and CPL](boards/beat-freqs/) | [Faceplate](faceplates/beat-freqs/) |
-| [bindubba](../bindubba/README.md) | [PCB, BOM and CPL](boards/bindubba/) | [Faceplate](faceplates/bindubba/) |
-| [bongo-fury](../bongo-fury/README.md) | [PCB, BOM and CPL](boards/bongo-fury/) | [Faceplate](faceplates/bongo-fury/) |
-| [choral-generator](../choral-generator/README.md) | [PCB, BOM and CPL](boards/choral-generator/) | [Faceplate](faceplates/choral-generator/) |
-| [divide-and-conquer](../divide-and-conquer/README.md) | [PCB, BOM and CPL](boards/divide-and-conquer/) | [Faceplate](faceplates/divide-and-conquer/) |
-| [hypster](../hypster/README.md) | [PCB, BOM and CPL](boards/hypster/) | [Faceplate](faceplates/hypster/) |
-| [lets-splosh](../lets-splosh/README.md) | [PCB, BOM and CPL](boards/lets-splosh/) | [Faceplate](faceplates/lets-splosh/) |
-| [razors](../razors/README.md) | [PCB, BOM and CPL](boards/razors/) | [Faceplate](faceplates/razors/) |
-| [triple-sloth](../triple-sloth/README.md) | [PCB, BOM and CPL](boards/triple-sloth/) | [Faceplate](faceplates/triple-sloth/) |
-| [valmorification](../valmorification/README.md) | [PCB, BOM and CPL](boards/valmorification/) | [Faceplate](faceplates/valmorification/) |
+| [beat-freqs](../modules/beat-freqs/README.md) | [PCB, BOM and CPL](boards/beat-freqs/) | [Faceplate](faceplates/beat-freqs/) |
+| [bindubba](../modules/bindubba/README.md) | [PCB, BOM and CPL](boards/bindubba/) | [Faceplate](faceplates/bindubba/) |
+| [bongo-fury](../modules/bongo-fury/README.md) | [PCB, BOM and CPL](boards/bongo-fury/) | [Faceplate](faceplates/bongo-fury/) |
+| [choral-generator](../modules/choral-generator/README.md) | [PCB, BOM and CPL](boards/choral-generator/) | [Faceplate](faceplates/choral-generator/) |
+| [divide-and-conquer](../modules/divide-and-conquer/README.md) | [PCB, BOM and CPL](boards/divide-and-conquer/) | [Faceplate](faceplates/divide-and-conquer/) |
+| [hypster](../modules/hypster/README.md) | [PCB, BOM and CPL](boards/hypster/) | [Faceplate](faceplates/hypster/) |
+| [lets-splosh](../modules/lets-splosh/README.md) | [PCB, BOM and CPL](boards/lets-splosh/) | [Faceplate](faceplates/lets-splosh/) |
+| [razors](../modules/razors/README.md) | [PCB, BOM and CPL](boards/razors/) | [Faceplate](faceplates/razors/) |
+| [triple-sloth](../modules/triple-sloth/README.md) | [PCB, BOM and CPL](boards/triple-sloth/) | [Faceplate](faceplates/triple-sloth/) |
+| [valmorification](../modules/valmorification/README.md) | [PCB, BOM and CPL](boards/valmorification/) | [Faceplate](faceplates/valmorification/) |

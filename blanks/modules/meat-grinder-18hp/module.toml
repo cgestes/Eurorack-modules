@@ -1,0 +1,15 @@
+id = "meat-grinder-18hp"
+name = "Meat Grinder"
+hp = 18
+collection = "blanks"
+stage = "blank"
+reverse = "Auger"
+desc = "“Signal in / mince out.” Reversible blank. Auger is on the other face."
+rack = "A finished front with no controls. Flip it to show Auger."
+hardware = "JLCPCB files in gold hatch (J1) and black relief (J3)"
+family = "meat-grinder-18hp"
+
+[[documents]]
+id = "blanks"
+title = "Blanks de dingue"
+path = "../../README.md"

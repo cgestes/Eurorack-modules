@@ -1,6 +1,6 @@
 # Repository layout and fabrication workflow
 
-Each subject owns its production files. [Modulation](modulation/production/README.md), [mixers](mixers/production/README.md), [clocks](clocks/production/README.md), [blanks](blanks/production/README.md) and [NLC](NLC/production/README.md) use this layout now. The module and prototype catalogs below are the proposed conventions for future work. Existing CAD projects and Rackapp IDs keep their current paths.
+Each subject owns its production files. [Modulation](modulation/production/README.md), [mixers](mixers/production/README.md), [clocks](clocks/production/README.md), [blanks](blanks/production/README.md) and [NLC](NLC/production/README.md) use this layout now. Local modules now live under their stable Rackapp IDs. [Browse the prototypes](rack/modules.html#prototypes) or [read the build instructions](rack/README.md#player-pages).
 
 ## Where to look
 
@@ -13,7 +13,7 @@ Each subject owns its production files. [Modulation](modulation/production/READM
 | Identify a board in my hand | Search for the printed design ID and revision in the repository |
 | Reorder an exact run or investigate a fault | `<subject>/production/history/`, indexed by board, revision and lot |
 
-Keep the existing subject roots `modulation/`, `clocks/`, `mixers/` and `voices/`. Add `percussion/` on the same pattern. A subject can start with one idea and no hardware. The NLC and blanks collections can participate through their existing generators. Keep their attribution and collection identity.
+The subjects are `modulation/`, `clocks/`, `mixers/`, `voices/` and `percussion/`. A subject can start with one idea and no hardware. NLC and blanks keep their collection identity, attribution and shared generators. Toil remains external.
 
 ```text
 modulation/
@@ -65,7 +65,7 @@ Create folders only as needed. Keep a module's KiCad projects, schematics, custo
 
 Use the existing Rackapp ID as the module folder name. The display name, family, subject and revision can change independently. A real expander gets its own ID. Multiple board revisions or stuffing options stay under the same module. Use a family field to group related designs without another directory level.
 
-This example of `modulation/modules/rastouille/module.toml` gives each board its own ID.
+This abbreviated example shows how future printed board IDs could be recorded. Its revisions and paths are illustrative. See the [current manifest](modulation/modules/rastouille/module.toml) for the actual module.
 
 ```toml
 id = "rastouille"
@@ -73,6 +73,8 @@ name = "Rastouille"
 family = "rastouille"
 hp = 16
 rack_engine = "rastouille"
+collection = "own"
+stage = "functional"
 
 [[boards]]
 id = "RAS-CORE"
@@ -116,7 +118,7 @@ modules = ["rastouille", "rastouille-j"]
 default_for = ["rastouille-j"]
 ```
 
-Rackapp should expose **Prototypes** on the module page. Show the default first, followed by earlier versions and related experiments. Keep the rack engine mapping independent of the default standalone demo. Tapage and Nocturne can both link to a single paired player. Keep Rackapp IDs, saved patch keys and existing URL fragments stable. A new prototype alone never creates another hardware entry.
+Rackapp exposes **Prototypes** on the module page. Show the default first, followed by earlier versions and related experiments. Keep the rack engine mapping independent of the default standalone demo. Tapage and Nocturne can both link to a single paired player. Keep Rackapp IDs, saved patch keys and existing URL fragments stable. A new prototype alone never creates another hardware entry.
 
 Generate the module catalog, document and picture references, and offline prototype copies from these records. Keep handwritten engine and experiment code under `rack/functional/` and `rack/focus/`. The current GitHub Pages workflow publishes only `rack/`. Build all required assets into it, test from disk, and regenerate or check for stale copies in CI on subject changes. Repository-owned modules must build from a clean checkout without sibling worktrees. Retain explicit import support for genuinely external collections.
 
@@ -225,6 +227,10 @@ Build on the existing hardware notes and audio blocks. Keep a single authoritati
 
 For example, keep Alpha bracket measurements in the component note, the protected CV output stage in circuits, and customer-panel rail rules in fabrication. Keep the actual job quote in the job notes and amounts paid with the run. Record whether a claim comes from a datasheet, simulation, prototype measurement or repeated production. Date changing supplier information. Promote a lesson into the checklist only when it should apply to every future design.
 
-## 6. Next steps for the catalog
+## 6. Add a prototype
 
-The fabrication migration keeps the released board artwork, assembly tables and design sources intact. Preserve existing saved racks and URL fragments when introducing module records. Start with the shared Rastouille players and expander relationships, then exercise the shared clock player and Doseur family. Verify every page offline. Backfill past submissions only from actual records. No submission is inferred from a job folder.
+1. Save a self-contained HTML page at `<subject>/prototypes/<name>.html`. Keep related files such as source templates and tests with their generator. A few existing build scripts use relative symlinks to edit the same player from a module folder.
+2. Add one entry to the subject’s `index.toml`. Use a unique, stable page ID. List every related module or use `modules = []` for an independent study. Each linked module has exactly one `default_for` entry. Order the remaining pages as they should appear. Use `module_fragment = true` for a player that accepts a module ID after `#`, such as the [blank finish study](blanks/prototypes/index.toml).
+3. Run [the Rackapp build and offline checks](rack/README.md#player-pages). Commit the sources and the generated Rackapp files together. The library uses snapshots of the pages so the complete published folder also works from disk.
+
+For an existing module, add the new page to its subject index and leave the module ID in place. A new module needs a manifest, a panel image unless it is an idea, and an engine only if it is playable in the rack. See [Rastouille](modulation/modules/rastouille/module.toml) and the [modulation studies](modulation/prototypes/index.toml) for working examples.

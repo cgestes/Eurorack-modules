@@ -1,6 +1,6 @@
 // Streaming adapter for the Mini D9X model. Each worklet owns its own instance.
-#include "../../modulation/Mini-Rastouille/model/voice.h"
-#include "../../modulation/Mini-Rastouille-X/mini_x.h"
+#include "../../modulation/modules/mini-duo/model/voice.h"
+#include "../../modulation/modules/mini-x/mini_x.h"
 using namespace rastouille;
 
 static Voice voices[] = {Voice(123), Voice(794)};

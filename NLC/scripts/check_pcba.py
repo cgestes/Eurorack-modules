@@ -26,7 +26,7 @@ def require(root,slug):
 
 def check(slug,root=None,write=True):
     import pcbnew as p
-    root=root or ROOT/slug;source=root/'electronics'/(slug+'.kicad_pcb')
+    root=root or ROOT/'modules'/slug;source=root/'electronics'/(slug+'.kicad_pcb')
     board=p.LoadBoard(str(source));data=load(slug);dest=root/'output/pcba'
     fitted={};manual=set();bare=set();dnp=set()
     for f in board.GetFootprints():

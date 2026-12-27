@@ -118,7 +118,7 @@ class Circuit:
                                   if c['kind']=='jack' and c.get('output')})
 
     def write(self):
-        root=ROOT/self.slug
+        root=ROOT/'modules'/self.slug
         for folder in ('electronics','panel','preview','validation','output/pdf','output/fabrication'):(root/folder).mkdir(parents=True,exist_ok=True)
         sch.ROOT=root;sch.OUT=root/'electronics';sch.PROJECT=self.slug;sch.CREDIT=self.credit;sch.PARTS={}
         overview=sch.Sheet(self.slug,self.title+' / OVERVIEW','');overview.path='/'+overview.id

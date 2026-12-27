@@ -705,6 +705,7 @@ function renderInspector() {
       idea ? el('button', { class: 'btn', 'data-act': 'forget', text: 'Delete idea' }) : null,
       // The page of the module, for the ones of the catalogue: documents, pictures, curves and a bench.
       m.custom ? null : el('a', { class: 'btn link', href: `modules.html#${m.id}`, title: 'Its documents, its pictures and, with an engine, a bench to experiment on', text: 'Deep dive' }),
+      m.prototypes?.length ? el('a', { class: 'btn link', href: `modules.html#${m.id}/prototypes`, text: 'Prototypes' }) : null,
       (m.links || []).map(([label, href]) => el('a', { class: 'btn link', href, target: '_blank', rel: 'noopener', text: `${label} ↗` }))),
   ];
   if (!keep) return box.replaceChildren(...kids);

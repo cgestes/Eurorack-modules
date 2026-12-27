@@ -14,7 +14,7 @@ import layout_constraints
 ROOT=Path(__file__).resolve().parents[1]
 KEEP=[]  # KiCad SWIG objects need their native owners alive across test cases.
 def load(slug):
-    board=p.LoadBoard(str(ROOT/slug/'electronics'/(slug+'.kicad_pcb')));KEEP.append(board);return board
+    board=p.LoadBoard(str(ROOT/'modules'/slug/'electronics'/(slug+'.kicad_pcb')));KEEP.append(board);return board
 def fp(board,ref):return next(f for f in board.GetFootprints() if f.GetReference()==ref)
 
 class ManufacturingFailures(unittest.TestCase):
@@ -41,7 +41,7 @@ class ManufacturingFailures(unittest.TestCase):
 class PlacementFailures(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name)/'module';self.root.mkdir()
-        slug='beat-freqs';original=ROOT/slug
+        slug='beat-freqs';original=ROOT/'modules'/slug
         for folder in ('electronics','validation','output'):(self.root/folder).mkdir()
         shutil.copyfile(original/'electronics'/(slug+'.kicad_pcb'),self.root/'electronics'/(slug+'.kicad_pcb'))
         shutil.copyfile(original/'validation/pcba-readiness.json',self.root/'validation/pcba-readiness.json')
@@ -62,7 +62,7 @@ class PlacementFailures(unittest.TestCase):
 
 class ClockReplay(unittest.TestCase):
     def test_reviewed_crossing_is_replayable_and_idempotent(self):
-        b=load('choral-generator');ses=ROOT/'choral-generator/electronics/choral-generator.ses'
+        b=load('choral-generator');ses=ROOT/'modules/choral-generator/electronics/choral-generator.ses'
         self.assertEqual(crossing.apply(b,'choral-generator',ses),[])
         kept=[]
         for t in list(b.GetTracks()):
@@ -84,13 +84,13 @@ class BypassPlaneOverride(unittest.TestCase):
         removed=list(b.GetTracks())
         KEEP.extend(removed)
         for track in removed:b.Remove(track)
-        spec=json.loads((ROOT/slug/'layout-constraints.json').read_text())
+        spec=json.loads((ROOT/'modules'/slug/'layout-constraints.json').read_text())
         ref=spec['bypass_connections'][0]['capacitor']
         ground=next(pad for pad in fp(b,ref).Pads() if pad.GetNetname()=='GND')
         spec.setdefault('pad_zone_connections',{}).setdefault(ref,{})[ground.GetNumber()]=int(p.ZONE_CONNECTION_NONE)
         with tempfile.TemporaryDirectory() as folder:
-            root=Path(folder);(root/slug).mkdir()
-            (root/slug/'layout-constraints.json').write_text(json.dumps(spec))
+            root=Path(folder);(root/'modules'/slug).mkdir(parents=True)
+            (root/'modules'/slug/'layout-constraints.json').write_text(json.dumps(spec))
             with patch.object(layout_constraints,'ROOT',root):
                 with self.assertRaisesRegex(AssertionError,'Keep bypass ground'):
                     layout_constraints.apply_constraints(b,slug)

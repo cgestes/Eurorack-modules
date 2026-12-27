@@ -1,6 +1,6 @@
 # Doseur A2.9 / P3 · Economic assembly on both boards
 
-> Archived layout. Use [Doseur P5](../../../Doseur/README.md) for new builds. Run historical rebuilds in a separate checkout.
+> Archived layout. Use [Doseur P5](../../../modules/doseur/README.md) for new builds. Run historical rebuilds in a separate checkout.
 
 **520 factory placements, 19 hand-fitted SMT parts and 37 through-hole parts per mixer.** P3 keeps the A2.9 circuit, 10 HP [P1 panel](../B-MIX/B-MIX-P1.svg), connector positions and two-board stack. The two-layer Face keeps its P1 routing. Engine has a new four-layer layout with all surface-mount parts on the side facing Face.
 

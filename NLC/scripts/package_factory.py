@@ -16,7 +16,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         for module in json.loads((ROOT / "collection.json").read_text())["modules"]:
             slug = module["id"]
-            record = json.loads((ROOT / slug / "validation/fabrication-files.json").read_text())
+            record = json.loads((ROOT/'modules'/slug / "validation/fabrication-files.json").read_text())
             for kind, label in (("electronics", "electronics"), ("panel", "faceplate")):
                 dest = job(slug, kind)
                 path = Path(tmp) / f"UPLOAD-{slug}-{label}-A0-PROTOTYPE.zip"

@@ -81,7 +81,11 @@ run(async ({ page, context, watch, rack, sleep, jack, drag, shot }) => {
     const [p] = await peaks('out');
     ok(`demo "${id}" sounds`, p > 1 && p < 13.5 && await page.evaluate(id => document.querySelector(`.item[data-id=${id}]`).classList.contains('now'), id), p.toFixed(1) + ' V');
   }
+  // The untriggered drone shares a voice with the snare above. Start it on a fresh page
+  // so the snare's envelope tail cannot be mistaken for a new hit at OUT.
+  await page.reload();
   await item('drone').first().click();
+  await page.waitForFunction(() => COGNEUSE.running && COGNEUSE.live?.cables);
   await sleep(300);
   const d = await peaks('waves', 'out');
   ok('the drone runs at WAVES with nothing at OUT', d[0] > 1 && d[1] < .3, d.map(x => x.toFixed(2)).join(' '));

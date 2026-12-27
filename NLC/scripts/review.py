@@ -63,7 +63,7 @@ def note(p,slug=''):
     return 'Exact package in Footprint column; orient by pin 1.'
 
 def bom(d):
-    root=ROOT/d['slug'];groups=defaultdict(list)
+    root=ROOT/'modules'/d['slug'];groups=defaultdict(list)
     for ref,p in d['parts'].items():
         value='PJ301M-12' if p['kind']=='JACK' else p['value']
         chosen=selection(p) or manual(p,d['slug'])
@@ -76,7 +76,7 @@ def bom(d):
         for c in d['controls']:w.writerow([c['ref'],c['kind'],c['label'],c['x'],c['y'],c['hole'],c.get('rotation',0),c.get('up_label',''),c.get('centre_label',''),c.get('down_label','')])
 
 def fit(d):
-    root=ROOT/d['slug'];w,h=d['width'],d['height'];paper=A3 if w>120 else A4
+    root=ROOT/'modules'/d['slug'];w,h=d['width'],d['height'];paper=A3 if w>120 else A4
     c=canvas.Canvas(str(root/'output/pdf/panel-fit-check.pdf'),pagesize=landscape(paper))
     c.setTitle(d['name']+' / 1:1 fit check')
     if paper==A3:c.translate(39*mm,43.5*mm)
@@ -127,7 +127,7 @@ def image_data(path):
 def collection(refresh=None):
     out=ROOT/'preview';out.mkdir(exist_ok=True);data=[];ims=[]
     for slug in SLUGS:
-        root=ROOT/slug
+        root=ROOT/'modules'/slug
         d=load_design(slug)
         if refresh is None or slug in refresh:bom(d);fit(d)
         check=json.loads((root/'validation/board-checks.json').read_text())
@@ -142,7 +142,7 @@ def collection(refresh=None):
     template=(ROOT/'scripts/review.template.html').read_text();(out/'index.html').write_text(template.replace('@@DATA@@',json.dumps(data).replace('</','<\\/')))
     grouped=defaultdict(lambda:{'qty':0,'modules':defaultdict(int),'notes':set()})
     for slug in SLUGS:
-        with (ROOT/slug/'bom.csv').open() as f:
+        with (ROOT/'modules'/slug/'bom.csv').open() as f:
             for r in csv.DictReader(f):
                 if r['Fit A0']!='YES' or r['Assembly'].startswith('Bare test pad'):continue
                 value=r['Value'].replace(' / ',' ');fp=r['Footprint'].replace('Bongo:','Arcore:')
@@ -157,7 +157,7 @@ def collection(refresh=None):
         for (value,fp,_,mfr,mpn,lcsc,code,assembly),g in sorted(grouped.items()):w.writerow([value,fp,g['qty'],'; '.join(m+':'+str(q) for m,q in g['modules'].items()),' | '.join(sorted(g['notes'])),mfr,mpn,lcsc,code,assembly])
     hardware=defaultdict(lambda:{'qty':0,'modules':[],'notes':set()})
     for slug in SLUGS:
-        source=ROOT/slug/'output/pcba/hardware.csv'
+        source=ROOT/'modules'/slug/'output/pcba/hardware.csv'
         if not source.exists():continue
         with source.open(encoding='utf-8-sig',newline='') as f:
             for row in csv.DictReader(f):

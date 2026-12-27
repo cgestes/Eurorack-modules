@@ -24,9 +24,9 @@ The **first digit after the letters** in a factory reference identifies the colu
 
 | Column from left | First digit | Factory → local | Hand assembly |
 |---|---:|---|---|
-| [Doseur P5.1](../../../Doseur/README.md) | 1 | C1713 → C713 | [56 parts](../../../Doseur/Hand-fit.csv) |
-| [Send P2](../../../Doseur-Send/README.md) | 2 | C2706 → C706 | [39 parts](../../../Doseur-Send/Hand-fit.csv) |
-| [CV P2](../../../Doseur-CV/README.md) | 3 | C3704 → C704 | [24 parts](../../../Doseur-CV/Hand-fit.csv) |
+| [Doseur P5.1](../../../modules/doseur/README.md) | 1 | C1713 → C713 | [56 parts](../../../modules/doseur/Hand-fit.csv) |
+| [Send P2](../../../modules/doseur-send/README.md) | 2 | C2706 → C706 | [39 parts](../../../modules/doseur-send/Hand-fit.csv) |
+| [CV P2](../../../modules/doseur-cv/README.md) | 3 | C3704 → C704 | [24 parts](../../../modules/doseur-cv/Hand-fit.csv) |
 
 Support both sides of each tab when separating the boards. Keep each column together. Follow the individual build notes for header alignment, first power and bench tests.
 

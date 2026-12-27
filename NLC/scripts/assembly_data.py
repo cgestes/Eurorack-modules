@@ -6,8 +6,8 @@ from output_resistors import apply as output_ratings
 ROOT=Path(__file__).resolve().parents[1]
 
 def load(slug):
-    if slug!='bongo-fury':return json.loads((ROOT/slug/'design.json').read_text())
-    parts=json.loads((ROOT/slug/'components.json').read_text());controls=[]
+    if slug!='bongo-fury':return json.loads((ROOT/'modules'/slug/'design.json').read_text())
+    parts=json.loads((ROOT/'modules'/slug/'components.json').read_text());controls=[]
     for ref,part in parts.items():
         value=part['value']
         kind=('POT' if ref.startswith('RV') else 'R' if ref.startswith('R') else

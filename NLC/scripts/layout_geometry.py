@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def export(slug):
-    root = ROOT / slug
+    root = ROOT/'modules'/slug
     b = p.LoadBoard(str(root / 'electronics' / (slug + '.kicad_pcb')))
     if slug == 'bongo-fury':
         parts = json.loads((root / 'components.json').read_text())

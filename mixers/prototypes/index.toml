@@ -1,0 +1,42 @@
+[[pages]]
+id = "b-mix-and-b-send"
+title = "Doseur CV + Doseur + Send"
+file = "B-MIX-and-B-SEND.html"
+modules = ["doseur", "doseur-cv", "doseur-send"]
+default_for = ["doseur", "doseur-cv", "doseur-send"]
+
+[[pages]]
+id = "b-mix-a2-system"
+title = "Doseur A2 · Modular mixer"
+file = "B-MIX-A2-system.html"
+modules = ["doseur", "doseur-cv", "doseur-send"]
+
+[[pages]]
+id = "b-mix-12x12"
+title = "Doseur A2 · 12 × 12 stereo matrix"
+file = "B-MIX-12x12.html"
+modules = ["doseur", "doseur-cv", "doseur-send"]
+
+[[pages]]
+id = "b-mix-a2"
+title = "Doseur A2 · Input levels"
+file = "B-MIX-A2.html"
+modules = ["doseur"]
+
+[[pages]]
+id = "b-mix-g"
+title = "Doseur G · Input levels"
+file = "B-MIX-G.html"
+modules = ["doseur"]
+
+[[pages]]
+id = "b-mix-layouts"
+title = "Doseur · Six 10 HP layouts"
+file = "B-MIX-layouts.html"
+modules = ["doseur"]
+
+[[pages]]
+id = "b-mix-a2-vs-xer-dualis"
+title = "Doseur A2 and Xer Dualis · Spacing"
+file = "B-MIX-A2-vs-Xer-Dualis.html"
+modules = ["doseur"]

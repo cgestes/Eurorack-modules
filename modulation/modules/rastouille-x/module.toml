@@ -1,0 +1,32 @@
+id = "rastouille-x"
+name = "Rastouille X"
+hp = 4
+collection = "own"
+stage = "functional"
+expands = { of = "rastouille", side = "right", touching = true }
+desc = "Expander: four bipolar MOD knobs and two more CV inputs."
+rack = "Live when it sits directly right of a Rastouille: its four MOD knobs, CV 5 and CV 6 act on that engine. Anywhere else it is a picture."
+next = "Make the +1 V source of the MOD knobs reachable from the panel."
+hardware = "S7.5 hardware design"
+goesWith = "Sits right of Rastouille"
+family = "rastouille"
+rack_engine = "rastouille"
+
+[[documents]]
+id = "rastouille-x"
+title = "X"
+path = "README.md"
+
+[[documents]]
+id = "rastouille"
+title = "Rastouille"
+path = "../rastouille/README.md"
+
+[[documents]]
+id = "rastouille-uploads"
+title = "JLCPCB"
+path = "../../JLCPCB.md"
+
+[[pictures]]
+path = "Rastouille-X.png"
+caption = "Rastouille with Rastouille X"

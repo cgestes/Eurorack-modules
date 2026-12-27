@@ -7,9 +7,8 @@ Run from anywhere with the shared environment:
 
 Each picture is cropped from a render that already exists and resized to
 8 px per mm, 1028 px tall. Sources outside this checkout are optional: when one
-is missing its picture is left as committed. Three variables say where they are:
+is missing its picture is left as committed. Two variables say where they are:
 
-    RACK_WORKTREES   folder with one checkout per branch (default: the parent of this checkout)
     RACK_TOIL        folder with the Toil repositories (default: ~/src/eurozic/toil)
     RACK_RASTOUILLE  picture written by tools/render_rastouille.cjs (default: tmp/rastouille-panel.png)
 """
@@ -22,11 +21,10 @@ from pathlib import Path
 from PIL import Image
 
 from doseur_map import PANELS
+from catalog import records
 
 RACK = Path(__file__).resolve().parents[1]
 REPO = RACK.parent
-# Sibling worktrees hold the branches that are not merged yet.
-TREES = Path(os.environ.get("RACK_WORKTREES", REPO.parent))
 TOIL = Path(os.environ.get("RACK_TOIL", Path.home() / "src/eurozic/toil"))
 # Written by tools/render_rastouille.cjs.
 RASTOUILLE = Path(os.environ.get("RACK_RASTOUILLE", REPO / "tmp/rastouille-panel.png"))
@@ -35,8 +33,7 @@ PX_MM = 8
 HEIGHT = round(128.5 * PX_MM)
 BLACK = (16, 17, 18)
 
-NLC = ["hypster", "triple-sloth", "bongo-fury", "lets-splosh", "choral-generator", "razors",
-       "valmorification", "beat-freqs", "bindubba", "divide-and-conquer"]
+NLC = [m["id"] for _, m in records() if m["collection"] == "nlc"]
 TOIL_REPOS = {"gargler": "GARGLER", "clonk": "CLONK", "wavefolder": "EurorackWaveFolder",
               "wavefreaker": "EurorackWaveFreaker", "rat": "RAT", "chordseq": "EurorackChordSequencer"}
 
@@ -75,7 +72,7 @@ def blank_faces(folder):
 
 def blank_folders():
     """The blanks that have a front and a reverse to show."""
-    return [f for f in sorted((REPO / "blanks").glob("*-*hp")) if (f / "front-back.png").exists() and f.name != "strips-1hp"]
+    return [folder for folder, m in records() if m["collection"] == "blanks"]
 
 
 def jobs():
@@ -84,14 +81,14 @@ def jobs():
         yield name, lambda box=box: flat(REPO / "mixers/docs/panels/Assembled.png", box)
         yield name + "-bare", lambda box=box: flat(REPO / "mixers/docs/panels/Bare.png", box)
     for name in NLC:
-        yield name, lambda name=name: flat(REPO / "NLC" / name / "preview/panel-assembled.png")
+        yield name, lambda name=name: flat(REPO / "NLC/modules" / name / "preview/panel-assembled.png")
     for folder in blank_folders():
         yield folder.name, lambda folder=folder: blank_faces(folder)[0]
         yield folder.name + "-rev", lambda folder=folder: blank_faces(folder)[1]
     for name, repo in TOIL_REPOS.items():
         yield name, lambda name=name, repo=repo: flat(TOIL / repo / "PanelDesign" / f"{name}-fitted.png")
-    yield "tapage", lambda: flat(TREES / "clock-codex/clocks/Tapage/Tapage-10HP.png")
-    yield "nocturne", lambda: flat(TREES / "clock-codex/clocks/Nocturne/Nocturne-8HP.png")
+    yield "tapage", lambda: flat(REPO / "clocks/modules/tapage/Tapage-10HP.png")
+    yield "nocturne", lambda: flat(REPO / "clocks/modules/nocturne/Nocturne-8HP.png")
     # The player draws both panels in one 101.3 mm wide picture, at 18 px per mm.
     yield "rastouille", lambda: flat(RASTOUILLE, (0, 0, 1456, 2312))
     yield "rastouille-x", lambda: flat(RASTOUILLE, (1464, 0, 1824, 2312))

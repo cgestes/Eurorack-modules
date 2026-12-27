@@ -22,7 +22,7 @@ def check():
               'beat-freqs':16,'bindubba':21,'divide-and-conquer':14}
     selected_count=0
     for slug,count in expected.items():
-        root=ROOT/slug;netfile=root/'electronics'/(slug+'.net')
+        root=ROOT/'modules'/slug;netfile=root/'electronics'/(slug+'.net')
         tree=ET.parse(netfile).getroot();pins=defaultdict(dict)
         values={c.attrib['ref']:c.findtext('value') for c in tree.findall('./components/comp')}
         for net in tree.findall('./nets/net'):

@@ -3,12 +3,12 @@ import json,tempfile
 from pathlib import Path
 import pcbnew as p
 import check_mechanical_envelope as check
-root=Path(__file__).resolve().parents[1];slug='beat-freqs';original=root/slug/'electronics'/f'{slug}.kicad_pcb'
+root=Path(__file__).resolve().parents[1];slug='beat-freqs';original=root/'modules'/slug/'electronics'/f'{slug}.kicad_pcb'
 out=[]
 with tempfile.TemporaryDirectory(prefix='arcore-mechanical-') as name:
-    check.ROOT=Path(name);dest=check.ROOT/slug
+    check.ROOT=Path(name);dest=check.ROOT/'modules'/slug
     (dest/'electronics').mkdir(parents=True);(dest/'validation').mkdir()
-    design=json.loads((root/slug/'design.json').read_text())
+    design=json.loads((root/'modules'/slug/'design.json').read_text())
     for case in ('113 mm board','body above rail envelope'):
         candidate=json.loads(json.dumps(design));b=p.LoadBoard(str(original))
         if case=='113 mm board':

@@ -45,7 +45,7 @@ def placement(ref,code,a,template):
 
 def make(name,folder,data,out):
     mod=name.split('-')[0]
-    rows=read(clocks/mod/'hardware/BOM.csv')
+    rows=read(clocks/'modules'/mod.lower()/'hardware/BOM.csv')
     templates=json.loads((here/'lands.json').read_text())
     stock={row['JLCPCB']:row for row in read(here/'stock-2026-12-26.csv')}
     native={r['Ref']:r for r in read(folder/'positions.csv')}

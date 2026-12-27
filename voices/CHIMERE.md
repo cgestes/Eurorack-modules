@@ -1,6 +1,6 @@
 # Chimère
 
-[Play the 40 HP concept](chimere.html) · [Hear a four-bar orbit](chimere-orbit.wav) · [Panel](chimere.png) · [Earlier sound comparison](index.html)
+[Play the 40 HP concept](prototypes/chimere.html) · [Hear a four-bar orbit](chimere-orbit.wav) · [Panel](chimere.png) · [Earlier sound comparison](prototypes/index.html)
 
 Start with **Play loop → Hold → Orbit**. A single pitch stays under the changing upper voice. Try **BAMBAM Off** to hear the oscillator by itself. To hear Ferraille without the kick exciting its resonators, tap **Strike** and choose **Internal pulse and noise only**.
 

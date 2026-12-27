@@ -19,7 +19,7 @@ def restore_rules(slug, original_bytes=None):
     # Standalone pcbnew writes default project limits; retain the reviewed
     # project rules, including the shared boards' 0.20 mm pin escapes.
     name=slug+'.kicad_pro'
-    source=ROOT/slug/'electronics'/name
+    source=ROOT/'modules'/slug/'electronics'/name
     if original_bytes is not None:source.write_bytes(original_bytes)
     shutil.copyfile(source,directory(slug)/name)
     write_rule(directory(slug),slug) # Staged DRC must apply it too.
@@ -27,8 +27,8 @@ def restore_rules(slug, original_bytes=None):
 
 def prepare(slug):
     dest=directory(slug)
-    if not dest.exists():shutil.copytree(ROOT/slug/'electronics',dest)
-    source=ROOT/slug/'electronics'/(slug+'.kicad_pcb')
+    if not dest.exists():shutil.copytree(ROOT/'modules'/slug/'electronics',dest)
+    source=ROOT/'modules'/slug/'electronics'/(slug+'.kicad_pcb')
     project_bytes=source.with_suffix('.kicad_pro').read_bytes()
     board=p.LoadBoard(str(source))
     removed=list(board.GetTracks())+list(board.Zones());REMOVED.extend(removed)

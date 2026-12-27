@@ -1,0 +1,13 @@
+id = "cogneuse"
+name = "Cogneuse"
+hp = 24
+collection = "own"
+stage = "functional"
+desc = "A study: two scanned oscillators and a clocked noise source behind one trigger, for kicks, snares and metal."
+rack = "Our own sound model of the signal path in the manual of the Hexinverter Mutant Machine, on a front of our own. The manual gives no ranges, so ours are choices."
+next = "Decide which parts Cisaille takes over. The study page lists them."
+hardware = "None. A sound study, with no circuit behind it."
+goesWith = "A clock for TRIG, and Doseur"
+links = [["Study page: sounds, pros and cons", "cogneuse.html"], ["The module it studies", "https://www.ericasynths.lv/hexinverter-mutant-machine-2926/"]]
+family = "cogneuse"
+rack_engine = "cogneuse"

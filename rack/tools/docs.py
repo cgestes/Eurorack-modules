@@ -16,7 +16,7 @@ document of the page opens it there, any other file is linked on GitHub. A link 
 committed has nowhere to go, and is left as plain text.
 
 Sources outside this checkout are optional. When one is missing, what was written before for it is kept.
-RACK_WORKTREES and RACK_TOIL say where they are, as for panels.py. A document and a picture that have not changed
+RACK_TOIL specifies the external source location, as for panels.py. A document and a picture that have not changed
 are left as they are, so a second run writes nothing.
 """
 
@@ -32,15 +32,15 @@ from pathlib import Path
 from PIL import Image
 
 from doseur_map import CSV, KIND, PANELS
-from panels import NLC, RACK, REPO, TOIL, TOIL_REPOS, TREES, blank_folders
-from vendor import git
+from panels import NLC, RACK, REPO, TOIL, TOIL_REPOS
+import catalog
+import subprocess
 
 OUT = RACK / "docs"
 GITHUB = "https://github.com/cgestes"
 MAX_PX = 1400
 
 DOSEUR = {module: panel for panel, (module, _, _) in PANELS.items()}     # module id: its name in the panel map
-BLANKS = [folder.name for folder in blank_folders()]
 # The kinds of hole the page groups, for the maps that name them otherwise.
 KINDS = {"toggle": "switch"}
 
@@ -53,7 +53,7 @@ class Tree:
         self.ref = ref or self.git("rev-parse", "--abbrev-ref", "HEAD") or "main"
 
     def git(self, *args):
-        return git(self.root, *args)
+        return subprocess.run(["git", "-C", str(self.root), *args], capture_output=True, text=True).stdout.strip()
 
     @cached_property
     def files(self):
@@ -80,82 +80,20 @@ class Tree:
 
 # Links from this repository point at main: that is where this branch is going.
 HERE = Tree(REPO, "Eurorack-modules", "main")
-PERCUSSION = Tree(TREES / "uptimate-percussion-module", "Eurorack-modules")
 toil = {name: Tree(TOIL / repo, repo) for name, repo in TOIL_REPOS.items()}
 
-# Document id: (tree, path of the Markdown file)
-DOCS = {
-    "doseur": (HERE, "mixers/Doseur/README.md"),
-    "doseur-cv": (HERE, "mixers/Doseur-CV/README.md"),
-    "doseur-send": (HERE, "mixers/Doseur-Send/README.md"),
-    "doseur-circuit": (HERE, "mixers/shared/circuits/README.md"),
-    "blanks": (HERE, "blanks/README.md"),
-    "tapage": (HERE, "clocks/Tapage/README.md"),
-    "nocturne": (HERE, "clocks/Nocturne/README.md"),
-    "rastouille": (HERE, "modulation/Rastouille/README.md"),
-    "rastouille-x": (HERE, "modulation/Rastouille-X/README.md"),
-    "rastouille-j": (HERE, "modulation/Rastouille-J/README.md"),
-    "rastouille-uploads": (HERE, "modulation/JLCPCB.md"),
-    "rastouille-pcba": (HERE, "modulation/production/README.md"),
-    "rastouille-player": (HERE, "modulation/Rastouille/hardware/performance/README.md"),
-    "mini-duo": (HERE, "modulation/Mini-Rastouille/README.md"),
-    "mini-x": (HERE, "modulation/Mini-Rastouille-X/README.md"),
-    "cisaille": (PERCUSSION, "percussion/README.md"),
-    **{name: (HERE, f"NLC/{name}/README.md") for name in NLC},
-    **{f"{name}-review": (HERE, f"NLC/{name}/circuit-review.md") for name in NLC},
-    **{name: (tree, "README.md") for name, tree in toil.items()},
-}
+sources, SHELF, images = catalog.shelves()
+DOCS = {name: (HERE, path) for name, path in sources.items()}
+PICTURES = {name: [(HERE, path, title) for path, title in pics] for name, pics in images.items()}
+for name, tree in toil.items():
+    DOCS[name] = (tree, "README.md")
+    SHELF[name] = [(name, "README")]
+    PICTURES[name] = [(tree, f"PanelDesign/{name}-artwork.png", "The artwork without hardware")]
 
-# Module id: [(document id, name of its tab)]
-SHELF = {
-    **{name: [(name, "Build and order"), ("doseur-circuit", "Circuit")] for name in DOSEUR},
-    **{name: [("blanks", "Blanks de dingue")] for name in BLANKS},
-    "tapage": [("tapage", "Tapage")],
-    "nocturne": [("nocturne", "Nocturne"), ("tapage", "Tapage")],
-    "rastouille": [("rastouille", "Rastouille"), ("rastouille-player", "Pico 2"), ("rastouille-pcba", "PCBA"), ("rastouille-uploads", "JLCPCB")],
-    "rastouille-x": [("rastouille-x", "X"), ("rastouille", "Rastouille"), ("rastouille-uploads", "JLCPCB")],
-    "rastouille-j": [("rastouille-j", "Joystick"), ("rastouille", "Rastouille"), ("rastouille-player", "Pico 2"), ("rastouille-pcba", "PCBA"), ("rastouille-uploads", "JLCPCB")],
-    "mini-duo": [("mini-duo", "Mini Rastouille"), ("mini-x", "Mini X"), ("rastouille-uploads", "JLCPCB")],
-    "mini-x": [("mini-x", "Mini X"), ("mini-duo", "Mini Rastouille"), ("rastouille-uploads", "JLCPCB")],
-    "cisaille": [("cisaille", "Industrial percussion")],
-    **{name: [(name, "Build"), (f"{name}-review", "Circuit review")] for name in NLC},
-    **{name: [(name, "README")] for name in toil},
-}
-
-# Module id: [(tree, path of a picture, what it shows)]
-PICTURES = {
-    "doseur": [(HERE, "mixers/docs/panels/Assembled.png", "Doseur CV, Doseur and Doseur Send with their hardware"),
-               (HERE, "mixers/Doseur/Preview.png", "Face and Engine on the assembly panel, top side"),
-               (HERE, "mixers/Doseur/Rear.png", "Rear of the stacked module")],
-    "doseur-cv": [(HERE, "mixers/Doseur-CV/Preview.png", "Face and Engine on the assembly panel, top side"),
-                  (HERE, "mixers/Doseur-CV/Rear.png", "Rear of the stacked module")],
-    "doseur-send": [(HERE, "mixers/Doseur-Send/Preview.png", "Face and Engine on the assembly panel, top side"),
-                    (HERE, "mixers/Doseur-Send/Rear.png", "Rear of the stacked module")],
-    "tapage": [(HERE, "clocks/Tapage/Panel-M2.png", "KiCad render of the M2 panel"),
-               (HERE, "clocks/Tapage/Preview.png", "The controls of the prototype page"),
-               (HERE, "clocks/Tapage/Rack.png", "Beside Divide & Conquer, Spin and CLONK at one scale"),
-               (HERE, "clocks/Tapage/Comparison.png", "10 HP and 16 HP compared"),
-               (HERE, "clocks/Tapage/LCD-3x.png", "The screen, three times its size")],
-    "nocturne": [(HERE, "clocks/Nocturne/Duo.png", "Tapage and Nocturne"),
-                 (HERE, "clocks/Nocturne/Panel-N1.png", "KiCad render of the N1 panel"),
-                 (HERE, "clocks/Nocturne/Preview.png", "The controls of the pair page")],
-    "rastouille": [(HERE, "modulation/Rastouille/images/Rastouille.png", "Rastouille player and its frame buffer"),
-                   (HERE, "modulation/Rastouille/images/Rastouille-modes.png", "The five modes"),
-                   (HERE, "modulation/Rastouille/images/Rastouille-shapes.png", "The twelve shapes"),
-                   (HERE, "modulation/Rastouille/images/Rastouille-pitch.png", "Harmony patch and pitch editor"),
-                   (HERE, "modulation/Rastouille/hardware/review/Face.png", "S7.5 trial front plate")],
-    "rastouille-x": [(HERE, "modulation/Rastouille-X/Rastouille-X.png", "Rastouille with Rastouille X")],
-    "rastouille-j": [(HERE, "modulation/Rastouille-J/hardware/review/Rastouille-J.png", "J1 panel and two-layer PCB"),
-                     (HERE, "modulation/Rastouille-J/Rastouille-J-loop-menu.png", "Gesture recorder controls")],
-    "mini-x": [(HERE, "modulation/Mini-Rastouille-X/Mini-Rastouille-X.png", "Mini X on the left of the Duo"),
-               (HERE, "modulation/Mini-Rastouille-X/Mini-Rastouille-X-patched.png", "All twelve jacks patched")],
-    "mini-duo": [(HERE, "modulation/Mini-Rastouille-X/Mini-Rastouille-X.png", "The 8 HP Duo with Mini X"),
-                 (HERE, "modulation/Mini-Rastouille/output/images/Mini-Rastouille.png", "Comparing the Duo and Trio"),
-                 (HERE, "modulation/Mini-Rastouille/output/images/Mini-Rastouille-edit.png", "Editing a channel")],
-    "cisaille": [(PERCUSSION, "percussion/preview.png", "The first panel to try")],
-    **{name: [(HERE, f"NLC/{name}/preview/panel-bare.png", "The panel without its hardware"),
-              (HERE, f"NLC/{name}/preview/layout-review.png", "Board layout")] for name in NLC},
-    **{name: [(tree, f"PanelDesign/{name}-artwork.png", "The artwork without hardware")] for name, tree in toil.items()},
+# Turn source README links into offline launches when a prototype is available.
+PLAYERS = {
+    str((folder / page["file"]).relative_to(REPO)): catalog.destination(folder, page)
+    for folder, pages in catalog.indexes() for page in pages
 }
 
 
@@ -235,6 +173,8 @@ def rewrite(doc, tree, path, text):
                 return f"![{label}]({KEPT}{copy})"
         if full == path and anchor:
             return f"[{label}]({KEPT}{anchor})"
+        if tree is HERE and full in PLAYERS:
+            return f"[{label}]({KEPT}{PLAYERS[full]}{anchor})"
         held = HELD.get((tree.root, full))
         if held:
             return f"[{label}]({KEPT}#doc:{held})"      # the page finds a module that has it
@@ -263,7 +203,7 @@ def write_doc(doc):
     if not source.exists():
         return False
     data = {
-        "source": path, "repo": tree.repo, "branch": tree.ref, "state": tree.state(path), "copied": str(date.today()),
+        "source": path, "repo": tree.repo, "branch": tree.ref, "state": "repository copy" if tree is HERE else tree.state(path), "copied": str(date.today()),
         "url": tree.url(path) if tree.tracked(path) else None,
         "md": rewrite(doc, tree, path, source.read_text()),
     }
@@ -285,7 +225,7 @@ def controls(module):
     if module in ("mini-duo", "mini-x"):
         x = module == "mini-x"
         rows = []
-        with (REPO / "modulation" / ("Mini-Rastouille-X/hardware/XAxes.csv" if x else "Mini-Rastouille/hardware/CAD/Axes.csv")).open() as f:
+        with (REPO / "modulation/modules" / module / "hardware" / ("XAxes.csv" if x else "CAD/Axes.csv")).open() as f:
             for r in csv.DictReader(f):
                 part, label = r["Part"], r["Function"]
                 if part == "Rail":
@@ -302,7 +242,7 @@ def controls(module):
                     for r in csv.DictReader(f) if r["module"] == DOSEUR[module]]
         return {"width": PANELS[DOSEUR[module]][1], "list": rows}
     if module in NLC:
-        folder = REPO / "NLC" / module
+        folder = REPO / "NLC/modules" / module
         # The control map has every hole. Which jacks are outputs is in the design file, when there is one.
         design = folder / "design.json"
         outputs = {c["ref"] for c in json.loads(design.read_text())["controls"] if c.get("output")} if design.exists() else None
@@ -346,7 +286,7 @@ def main(prefixes):
                 pics.append([*done, caption])
         entry = {"docs": docs}
         # A source that is not on this machine keeps what an earlier run found.
-        entry["pictures"] = pics or had.get("pictures", [])
+        entry["pictures"] = (pics or had.get("pictures", [])) if module in toil else pics
         found = controls(module)
         if found or had.get("controls"):
             entry["controls"] = found or had["controls"]

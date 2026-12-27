@@ -12,9 +12,9 @@ Upload one Gerber ZIP per design. Specify a bare two-layer 1.6 mm FR-4 panel, bl
 
 | Front | Width | Upload | Source | Plot checks |
 |---|---:|---|---|---|
-| CV P2 · 8 HP | 40.32 mm | [Gerbers](../../production/faceplates/doseur-cv/) | [KiCad](../../Doseur-CV/FrontPanel/doseur-cv-panel.kicad_pro) | [18 controls + 4 slots](../../Doseur-CV/FrontPanel/Validation.json) |
-| Doseur P5.1 · 10 HP | 50.48 mm | [Gerbers](../../production/faceplates/doseur/) | [KiCad](../../Doseur/FrontPanel/doseur-panel.kicad_pro) | [36 controls + 4 slots](../../Doseur/FrontPanel/Validation.json) |
-| Send P2 · 14 HP | 70.80 mm | [Gerbers](../../production/faceplates/doseur-send/) | [KiCad](../../Doseur-Send/FrontPanel/doseur-send-panel.kicad_pro) | [27 controls + 4 slots](../../Doseur-Send/FrontPanel/Validation.json) |
+| CV P2 · 8 HP | 40.32 mm | [Gerbers](../../production/faceplates/doseur-cv/) | [KiCad](../../modules/doseur-cv/FrontPanel/doseur-cv-panel.kicad_pro) | [18 controls + 4 slots](../../modules/doseur-cv/FrontPanel/Validation.json) |
+| Doseur P5.1 · 10 HP | 50.48 mm | [Gerbers](../../production/faceplates/doseur/) | [KiCad](../../modules/doseur/FrontPanel/doseur-panel.kicad_pro) | [36 controls + 4 slots](../../modules/doseur/FrontPanel/Validation.json) |
+| Send P2 · 14 HP | 70.80 mm | [Gerbers](../../production/faceplates/doseur-send/) | [KiCad](../../modules/doseur-send/FrontPanel/doseur-send-panel.kicad_pro) | [27 controls + 4 slots](../../modules/doseur-send/FrontPanel/Validation.json) |
 
 **Match the Doseur front to the Face PCB by the far-right headphone jack.** Moving J703 within the previous layout allowed only 0.15 mm before the dual pot pin courtyard. P5.1 swaps the controls and rotates RV701 with its pin rows towards the top. J703 is at X = 44.60, Y = 113.10 mm and RV701 is at X = 29.80, Y = 113.80 mm, measured from the front panel’s upper left. The Engine is unchanged.
 
@@ -55,9 +55,9 @@ Meter a loose DW9 before mounting. Both outer terminals share ground in the sche
 
 ## Earlier A2.9 planning notes
 
-The [A2 rack](A2/B-MIX-A2-rack.png) and [interactive study](A2/B-MIX-A2.html) predate the final output lights and headphone layout. Use the front files above for fabrication.
+The [A2 rack](A2/B-MIX-A2-rack.png) and [interactive study](../../prototypes/B-MIX-A2.html) predate the final output lights and headphone layout. Use the front files above for fabrication.
 
-The following notes describe P1. The [current P5 pair](../../Doseur/README.md) uses two four-layer boards and a different stack pinout.
+The following notes describe P1. The [current P5 pair](../../modules/doseur/README.md) uses two four-layer boards and a different stack pinout.
 
 Doseur P1 uses a four-layer Engine with a dedicated ground plane and a two-layer Face with ground pours. Check coupling from LED drive and headphone currents in the prototype. Plan for four layers on Doseur Send. Doseur has 24 chips, Doseur Send 11 and Doseur CV 7. Plan for a two-board stack per module. Typical idle current is 111 mA on +12 V and 77 mA on −12 V per Doseur (plus LEDs and headphones), 67 and 48 mA per Doseur Send, and 33 mA on +12 V per Doseur CV.
 
@@ -67,7 +67,7 @@ Keep the six A2 channel rows at 16 mm pitch and use a 110 mm maximum electronics
 
 ## Rebuild and verify
 
-Run from `mixers/` with KiCad 10 on PATH, ngspice and the [NLC panel environment](../../../NLC/BUILD.md) active. The panel Python needs the [pinned packages](../../../NLC/bongo-fury/requirements.txt), Cairo and DIN fonts. KiCad Python reads the boards. The final command updates the previews, fit sheet, all three FrontPanel projects and their ZIPs.
+Run from `mixers/` with KiCad 10 on PATH, ngspice and the [NLC panel environment](../../../NLC/BUILD.md) active. The panel Python needs the [pinned packages](../../../NLC/modules/bongo-fury/requirements.txt), Cairo and DIN fonts. KiCad Python reads the boards. The final command updates the previews, fit sheet, all three FrontPanel projects and their ZIPs.
 
 ```sh
 kp=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3

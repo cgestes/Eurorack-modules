@@ -27,7 +27,7 @@ def create(t):
         folder=path.parent
         folder.mkdir(parents=True,exist_ok=True)
         module=name.split('-')[0]
-        root=clocks/module/'hardware'
+        root=clocks/'modules'/module.lower()/'hardware'
         panel=name.endswith('Panel')
         if name=='Tapage-M2':
             run(KP,here/'carrier.py',folder)

@@ -21,8 +21,8 @@ import fabrication as fab
 if not __debug__:
     sys.exit("Run with assertions enabled")
 OUT = ROOT / "production/boards"
-J = ROOT / "Rastouille-J/hardware"
-H = ROOT / "Rastouille/hardware"
+J = ROOT / "modules/rastouille-j/hardware"
+H = ROOT / "modules/rastouille/hardware"
 JOBS = {"Core": fab.JOBS[0], "Panel": fab.JOBS[1], "J": fab.JOBS[5]}
 
 

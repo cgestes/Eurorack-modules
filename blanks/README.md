@@ -4,7 +4,7 @@ From the repository root, run `python3 tools/gerbers.py blanks` to build the loc
 
 **JLCPCB production** · 19 reversible 3U blanks in 15 widths. Choose one ZIP per blank. Each contains both faces and uses the front design for its filename.
 
-[Compare both finishes](jlcpcb/finishes.html) · [Ordering guide](jlcpcb/README.md) · [Finish coupon](production/coupons/finish-coupon/hatch/)
+[Compare both finishes](prototypes/finishes.html) · [Ordering guide](jlcpcb/README.md) · [Finish coupon](production/coupons/finish-coupon/hatch/)
 
 - [**J1 · Gold hatch**](production) uses gold lines to shade larger shapes.
 - [**J3 · Black relief**](production) keeps the shading under black mask, with exposed gold accents.
@@ -13,29 +13,29 @@ From the repository root, run `python3 tools/gerbers.py blanks` to build the loc
 
 ## All designs
 
-Click either face to preview it, or [compare Convection and Compression side by side](jlcpcb/finishes.html#convection-compression). The three 1 HP designs are individual boards in both finishes.
+Click either face to preview it, or [compare Convection and Compression side by side](prototypes/finishes.html#convection-compression). The three 1 HP designs are individual boards in both finishes.
 
 | HP | Front | Reverse | Width (mm) | Gold hatch | Black relief |
 |---:|---|---|---:|---|---|
-| 1 | [Arc](jlcpcb/finishes.html#arc-1hp) | [Corona](jlcpcb/finishes.html#corona) | 4.8 | [J1 files](production/faceplates/arc-1hp/hatch/) | [J3 files](production/faceplates/arc-1hp/relief/) |
-| 1 | [Chain](jlcpcb/finishes.html#chain-1hp) | [Weave](jlcpcb/finishes.html#weave) | 4.8 | [J1 files](production/faceplates/chain-1hp/hatch/) | [J3 files](production/faceplates/chain-1hp/relief/) |
-| 1 | [Pulse](jlcpcb/finishes.html#pulse-1hp) | [Echo](jlcpcb/finishes.html#echo) | 4.8 | [J1 files](production/faceplates/pulse-1hp/hatch/) | [J3 files](production/faceplates/pulse-1hp/relief/) |
-| 2 | [Bambam](jlcpcb/finishes.html#bambam-2hp) | [Ratchet](jlcpcb/finishes.html#ratchet) | 9.8 | [J1 files](production/faceplates/bambam-2hp/hatch/) | [J3 files](production/faceplates/bambam-2hp/relief/) |
-| 2 | [La vie c'est bam bam](jlcpcb/finishes.html#la-vie-cest-bam-bam-2hp) | [Double beat](jlcpcb/finishes.html#double-beat) | 9.8 | [J1 files](production/faceplates/la-vie-cest-bam-bam-2hp/hatch/) | [J3 files](production/faceplates/la-vie-cest-bam-bam-2hp/relief/) |
-| 2 | [Big Kick](jlcpcb/finishes.html#big-kick-2hp) | [Shockwave](jlcpcb/finishes.html#shockwave) | 9.8 | [J1.1 files](production/faceplates/big-kick-2hp/hatch/) | [J3.1 files](production/faceplates/big-kick-2hp/relief/) |
-| 3 | [Pressure Washer](jlcpcb/finishes.html#washer-3hp) | [Jet](jlcpcb/finishes.html#jet) | 14.9 | [J1 files](production/faceplates/washer-3hp/hatch/) | [J3 files](production/faceplates/washer-3hp/relief/) |
-| 4 | [Grinder](jlcpcb/finishes.html#grinder-4hp) | [Spin](jlcpcb/finishes.html#spin) | 20.0 | [J1 files](production/faceplates/grinder-4hp/hatch/) | [J3 files](production/faceplates/grinder-4hp/relief/) |
-| 5 | [Shredder](jlcpcb/finishes.html#shredder-5hp) | [Fray](jlcpcb/finishes.html#fray) | 25.1 | [J1 files](production/faceplates/shredder-5hp/hatch/) | [J3 files](production/faceplates/shredder-5hp/relief/) |
-| 6 | [Hazmat](jlcpcb/finishes.html#hazmat-6hp) | [Decay](jlcpcb/finishes.html#decay) | 30.0 | [J1 files](production/faceplates/hazmat-6hp/hatch/) | [J3 files](production/faceplates/hazmat-6hp/relief/) |
-| 7 | [Magnet](jlcpcb/finishes.html#magnet-7hp) | [Flux](jlcpcb/finishes.html#flux) | 35.2 | [J1 files](production/faceplates/magnet-7hp/hatch/) | [J3 files](production/faceplates/magnet-7hp/relief/) |
-| 8 | [Jackhammer](jlcpcb/finishes.html#jackhammer-8hp) | [Impact](jlcpcb/finishes.html#impact) | 40.3 | [J1 files](production/faceplates/jackhammer-8hp/hatch/) | [J3 files](production/faceplates/jackhammer-8hp/relief/) |
-| 10 | [Incinerator](jlcpcb/finishes.html#incinerator-10hp) | [Convection](jlcpcb/finishes.html#convection) | 50.5 | [J1 files](production/faceplates/incinerator-10hp/hatch/) | [J3 files](production/faceplates/incinerator-10hp/relief/) |
-| 12 | [Compactor](jlcpcb/finishes.html#compactor-12hp) | [Compression](jlcpcb/finishes.html#compression) | 60.6 | [J1 files](production/faceplates/compactor-12hp/hatch/) | [J3 files](production/faceplates/compactor-12hp/relief/) |
-| 14 | [BRU(I)TALE](jlcpcb/finishes.html#bruitale-14hp) | [Resonance](jlcpcb/finishes.html#resonance) | 70.8 | [J1 files](production/faceplates/bruitale-14hp/hatch/) | [J3 files](production/faceplates/bruitale-14hp/relief/) |
-| 16 | [Wrecking Ball](jlcpcb/finishes.html#wrecking-ball-16hp) | [Pendulum](jlcpcb/finishes.html#pendulum) | 80.9 | [J1 files](production/faceplates/wrecking-ball-16hp/hatch/) | [J3 files](production/faceplates/wrecking-ball-16hp/relief/) |
-| 18 | [Meat Grinder](jlcpcb/finishes.html#meat-grinder-18hp) | [Auger](jlcpcb/finishes.html#auger) | 91.1 | [J1 files](production/faceplates/meat-grinder-18hp/hatch/) | [J3 files](production/faceplates/meat-grinder-18hp/relief/) |
-| 20 | [Dumpster Fire](jlcpcb/finishes.html#dumpster-fire-20hp) | [Flare](jlcpcb/finishes.html#flare) | 101.3 | [J1 files](production/faceplates/dumpster-fire-20hp/hatch/) | [J3 files](production/faceplates/dumpster-fire-20hp/relief/) |
-| 24 | [Waste Sorter](jlcpcb/finishes.html#waste-sorter-24hp) | [Four Channels](jlcpcb/finishes.html#four-channels) | 121.6 | [J1 files](production/faceplates/waste-sorter-24hp/hatch/) | [J3 files](production/faceplates/waste-sorter-24hp/relief/) |
+| 1 | [Arc](prototypes/finishes.html#arc-1hp) | [Corona](prototypes/finishes.html#corona) | 4.8 | [J1 files](production/faceplates/arc-1hp/hatch/) | [J3 files](production/faceplates/arc-1hp/relief/) |
+| 1 | [Chain](prototypes/finishes.html#chain-1hp) | [Weave](prototypes/finishes.html#weave) | 4.8 | [J1 files](production/faceplates/chain-1hp/hatch/) | [J3 files](production/faceplates/chain-1hp/relief/) |
+| 1 | [Pulse](prototypes/finishes.html#pulse-1hp) | [Echo](prototypes/finishes.html#echo) | 4.8 | [J1 files](production/faceplates/pulse-1hp/hatch/) | [J3 files](production/faceplates/pulse-1hp/relief/) |
+| 2 | [Bambam](prototypes/finishes.html#bambam-2hp) | [Ratchet](prototypes/finishes.html#ratchet) | 9.8 | [J1 files](production/faceplates/bambam-2hp/hatch/) | [J3 files](production/faceplates/bambam-2hp/relief/) |
+| 2 | [La vie c'est bam bam](prototypes/finishes.html#la-vie-cest-bam-bam-2hp) | [Double beat](prototypes/finishes.html#double-beat) | 9.8 | [J1 files](production/faceplates/la-vie-cest-bam-bam-2hp/hatch/) | [J3 files](production/faceplates/la-vie-cest-bam-bam-2hp/relief/) |
+| 2 | [Big Kick](prototypes/finishes.html#big-kick-2hp) | [Shockwave](prototypes/finishes.html#shockwave) | 9.8 | [J1.1 files](production/faceplates/big-kick-2hp/hatch/) | [J3.1 files](production/faceplates/big-kick-2hp/relief/) |
+| 3 | [Pressure Washer](prototypes/finishes.html#washer-3hp) | [Jet](prototypes/finishes.html#jet) | 14.9 | [J1 files](production/faceplates/washer-3hp/hatch/) | [J3 files](production/faceplates/washer-3hp/relief/) |
+| 4 | [Grinder](prototypes/finishes.html#grinder-4hp) | [Spin](prototypes/finishes.html#spin) | 20.0 | [J1 files](production/faceplates/grinder-4hp/hatch/) | [J3 files](production/faceplates/grinder-4hp/relief/) |
+| 5 | [Shredder](prototypes/finishes.html#shredder-5hp) | [Fray](prototypes/finishes.html#fray) | 25.1 | [J1 files](production/faceplates/shredder-5hp/hatch/) | [J3 files](production/faceplates/shredder-5hp/relief/) |
+| 6 | [Hazmat](prototypes/finishes.html#hazmat-6hp) | [Decay](prototypes/finishes.html#decay) | 30.0 | [J1 files](production/faceplates/hazmat-6hp/hatch/) | [J3 files](production/faceplates/hazmat-6hp/relief/) |
+| 7 | [Magnet](prototypes/finishes.html#magnet-7hp) | [Flux](prototypes/finishes.html#flux) | 35.2 | [J1 files](production/faceplates/magnet-7hp/hatch/) | [J3 files](production/faceplates/magnet-7hp/relief/) |
+| 8 | [Jackhammer](prototypes/finishes.html#jackhammer-8hp) | [Impact](prototypes/finishes.html#impact) | 40.3 | [J1 files](production/faceplates/jackhammer-8hp/hatch/) | [J3 files](production/faceplates/jackhammer-8hp/relief/) |
+| 10 | [Incinerator](prototypes/finishes.html#incinerator-10hp) | [Convection](prototypes/finishes.html#convection) | 50.5 | [J1 files](production/faceplates/incinerator-10hp/hatch/) | [J3 files](production/faceplates/incinerator-10hp/relief/) |
+| 12 | [Compactor](prototypes/finishes.html#compactor-12hp) | [Compression](prototypes/finishes.html#compression) | 60.6 | [J1 files](production/faceplates/compactor-12hp/hatch/) | [J3 files](production/faceplates/compactor-12hp/relief/) |
+| 14 | [BRU(I)TALE](prototypes/finishes.html#bruitale-14hp) | [Resonance](prototypes/finishes.html#resonance) | 70.8 | [J1 files](production/faceplates/bruitale-14hp/hatch/) | [J3 files](production/faceplates/bruitale-14hp/relief/) |
+| 16 | [Wrecking Ball](prototypes/finishes.html#wrecking-ball-16hp) | [Pendulum](prototypes/finishes.html#pendulum) | 80.9 | [J1 files](production/faceplates/wrecking-ball-16hp/hatch/) | [J3 files](production/faceplates/wrecking-ball-16hp/relief/) |
+| 18 | [Meat Grinder](prototypes/finishes.html#meat-grinder-18hp) | [Auger](prototypes/finishes.html#auger) | 91.1 | [J1 files](production/faceplates/meat-grinder-18hp/hatch/) | [J3 files](production/faceplates/meat-grinder-18hp/relief/) |
+| 20 | [Dumpster Fire](prototypes/finishes.html#dumpster-fire-20hp) | [Flare](prototypes/finishes.html#flare) | 101.3 | [J1 files](production/faceplates/dumpster-fire-20hp/hatch/) | [J3 files](production/faceplates/dumpster-fire-20hp/relief/) |
+| 24 | [Waste Sorter](prototypes/finishes.html#waste-sorter-24hp) | [Four Channels](prototypes/finishes.html#four-channels) | 121.6 | [J1 files](production/faceplates/waste-sorter-24hp/hatch/) | [J3 files](production/faceplates/waste-sorter-24hp/relief/) |
 
 Each blank is 128.5 mm tall. Upload the chosen ZIP as a single PCB. See the [JLCPCB production notes](jlcpcb/README.md#ordering) for finish settings, marking and placement checks.
 
@@ -45,9 +45,9 @@ Each blank is 128.5 mm tall. Upload the chosen ZIP as a single PCB. See the [JLC
 
 19 reversible 3U Eurorack blanks in 15 widths. Open the [full collection at actual size](output/pdf/blanks-de-dingue-1to1.pdf) or go straight to the [fabrication ZIPs](production). Print on A4 landscape at 100%, with short-edge duplex. Measure the 100 mm scale before checking fit on your rails.
 
-![La vie c'est bam bam and Double beat, shown sideways](la-vie-cest-bam-bam-2hp/landscape.png)
+![La vie c'est bam bam and Double beat, shown sideways](modules/la-vie-cest-bam-bam-2hp/landscape.png)
 
-The three 2 HP blanks are distinct. **La vie c'est bam bam** reads up the panel, with white lettering and two gold accents. Its reverse carries two bursts of sound. [Bambam](bambam-2hp/front-back.png) has stacked letters and a zigzag reverse. [Big Kick](big-kick-2hp/front-back.png) draws the same slogan as a waveform reading down the panel: LA, VIE and C'EST are small blips, and each BAM is a clipped kick drum that fills the full width. Its reverse, Shockwave, shows the kick as pressure fronts that get fatter and further apart.
+The three 2 HP blanks are distinct. **La vie c'est bam bam** reads up the panel, with white lettering and two gold accents. Its reverse carries two bursts of sound. [Bambam](modules/bambam-2hp/front-back.png) has stacked letters and a zigzag reverse. [Big Kick](modules/big-kick-2hp/front-back.png) draws the same slogan as a waveform reading down the panel: LA, VIE and C'EST are small blips, and each BAM is a clipped kick drum that fills the full width. Its reverse, Shockwave, shows the kick as pressure fronts that get fatter and further apart.
 
 ### Rev A files
 
@@ -55,25 +55,25 @@ Every title opens the front and back preview. Choose one ZIP per blank. The [opt
 
 | HP | Front | Reverse | Width (mm) | Fabrication |
 |---:|---|---|---:|---|
-| 1 | [Arc](arc-1hp/front-back.png) | Corona | 5.0 | [Files](production/faceplates/arc-1hp/original/) |
-| 1 | [Chain](chain-1hp/front-back.png) | Weave | 5.0 | [Files](production/faceplates/chain-1hp/original/) |
-| 1 | [Pulse](pulse-1hp/front-back.png) | Echo | 5.0 | [Files](production/faceplates/pulse-1hp/original/) |
-| 2 | [Bambam](bambam-2hp/front-back.png) | Ratchet | 9.8 | [Files](production/faceplates/bambam-2hp/original/) |
-| 2 | [La vie c'est bam bam](la-vie-cest-bam-bam-2hp/front-back.png) | Double beat | 9.8 | [Files](production/faceplates/la-vie-cest-bam-bam-2hp/original/) |
-| 2 | [Big Kick](big-kick-2hp/front-back.png) | Shockwave | 9.8 | [Files](production/faceplates/big-kick-2hp/original/) |
-| 3 | [Pressure Washer](washer-3hp/front-back.png) | Jet | 14.9 | [Files](production/faceplates/washer-3hp/original/) |
-| 4 | [Grinder](grinder-4hp/front-back.png) | Spin | 20.0 | [Files](production/faceplates/grinder-4hp/original/) |
-| 5 | [Shredder](shredder-5hp/front-back.png) | Fray | 25.1 | [Files](production/faceplates/shredder-5hp/original/) |
-| 6 | [Hazmat](hazmat-6hp/front-back.png) | Decay | 30.0 | [Files](production/faceplates/hazmat-6hp/original/) |
-| 7 | [Magnet](magnet-7hp/front-back.png) | Flux | 35.2 | [Files](production/faceplates/magnet-7hp/original/) |
-| 8 | [Jackhammer](jackhammer-8hp/front-back.png) | Impact | 40.3 | [Files](production/faceplates/jackhammer-8hp/original/) |
-| 10 | [Incinerator](incinerator-10hp/front-back.png) | Convection | 50.5 | [Files](production/faceplates/incinerator-10hp/original/) |
-| 12 | [Compactor](compactor-12hp/front-back.png) | Compression | 60.6 | [Files](production/faceplates/compactor-12hp/original/) |
-| 14 | [BRU(I)TALE](bruitale-14hp/front-back.png) | Resonance | 70.8 | [Files](production/faceplates/bruitale-14hp/original/) |
-| 16 | [Wrecking Ball](wrecking-ball-16hp/front-back.png) | Pendulum | 80.9 | [Files](production/faceplates/wrecking-ball-16hp/original/) |
-| 18 | [Meat Grinder](meat-grinder-18hp/front-back.png) | Auger | 91.3 | [Files](production/faceplates/meat-grinder-18hp/original/) |
-| 20 | [Dumpster Fire](dumpster-fire-20hp/front-back.png) | Flare | 101.3 | [Files](production/faceplates/dumpster-fire-20hp/original/) |
-| 24 | [Waste Sorter](waste-sorter-24hp/front-back.png) | Four Channels | 121.6 | [Files](production/faceplates/waste-sorter-24hp/original/) |
+| 1 | [Arc](modules/arc-1hp/front-back.png) | Corona | 5.0 | [Files](production/faceplates/arc-1hp/original/) |
+| 1 | [Chain](modules/chain-1hp/front-back.png) | Weave | 5.0 | [Files](production/faceplates/chain-1hp/original/) |
+| 1 | [Pulse](modules/pulse-1hp/front-back.png) | Echo | 5.0 | [Files](production/faceplates/pulse-1hp/original/) |
+| 2 | [Bambam](modules/bambam-2hp/front-back.png) | Ratchet | 9.8 | [Files](production/faceplates/bambam-2hp/original/) |
+| 2 | [La vie c'est bam bam](modules/la-vie-cest-bam-bam-2hp/front-back.png) | Double beat | 9.8 | [Files](production/faceplates/la-vie-cest-bam-bam-2hp/original/) |
+| 2 | [Big Kick](modules/big-kick-2hp/front-back.png) | Shockwave | 9.8 | [Files](production/faceplates/big-kick-2hp/original/) |
+| 3 | [Pressure Washer](modules/washer-3hp/front-back.png) | Jet | 14.9 | [Files](production/faceplates/washer-3hp/original/) |
+| 4 | [Grinder](modules/grinder-4hp/front-back.png) | Spin | 20.0 | [Files](production/faceplates/grinder-4hp/original/) |
+| 5 | [Shredder](modules/shredder-5hp/front-back.png) | Fray | 25.1 | [Files](production/faceplates/shredder-5hp/original/) |
+| 6 | [Hazmat](modules/hazmat-6hp/front-back.png) | Decay | 30.0 | [Files](production/faceplates/hazmat-6hp/original/) |
+| 7 | [Magnet](modules/magnet-7hp/front-back.png) | Flux | 35.2 | [Files](production/faceplates/magnet-7hp/original/) |
+| 8 | [Jackhammer](modules/jackhammer-8hp/front-back.png) | Impact | 40.3 | [Files](production/faceplates/jackhammer-8hp/original/) |
+| 10 | [Incinerator](modules/incinerator-10hp/front-back.png) | Convection | 50.5 | [Files](production/faceplates/incinerator-10hp/original/) |
+| 12 | [Compactor](modules/compactor-12hp/front-back.png) | Compression | 60.6 | [Files](production/faceplates/compactor-12hp/original/) |
+| 14 | [BRU(I)TALE](modules/bruitale-14hp/front-back.png) | Resonance | 70.8 | [Files](production/faceplates/bruitale-14hp/original/) |
+| 16 | [Wrecking Ball](modules/wrecking-ball-16hp/front-back.png) | Pendulum | 80.9 | [Files](production/faceplates/wrecking-ball-16hp/original/) |
+| 18 | [Meat Grinder](modules/meat-grinder-18hp/front-back.png) | Auger | 91.3 | [Files](production/faceplates/meat-grinder-18hp/original/) |
+| 20 | [Dumpster Fire](modules/dumpster-fire-20hp/front-back.png) | Flare | 101.3 | [Files](production/faceplates/dumpster-fire-20hp/original/) |
+| 24 | [Waste Sorter](modules/waste-sorter-24hp/front-back.png) | Four Channels | 121.6 | [Files](production/faceplates/waste-sorter-24hp/original/) |
 | Test | [Finish coupon](finish-coupon/front-back.png) | Detail samples | 40.3 | [Files](production/coupons/finish-coupon/original/) |
 
 [1 HP details](one-hp.png) · [1 through 7 HP](narrow.png) · [8, 12 and 14 HP](gerber-proof.png) · [10, 16, 18, 20 and 24 HP](wide.png)

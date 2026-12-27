@@ -226,4 +226,6 @@ def generate(name, directory=ROOT):
         if name == COUPON
         else [separate(study(name, side)) for side in ("front", "reverse")]
     )
+    if directory == ROOT and name != COUPON:
+        directory = ROOT / "modules"
     return make_board(name, directory / name, faces), faces

@@ -1,6 +1,6 @@
 # Doseur A2.9 / P2 · Factory assembly trial
 
-> Archived layout. Use [Doseur P5](../../../Doseur/README.md) for new builds. Run historical rebuilds in a separate checkout.
+> Archived layout. Use [Doseur P5](../../../modules/doseur/README.md) for new builds. Run historical rebuilds in a separate checkout.
 
 [Compare assembly costs](Cost.html) · [Cost preview](Cost.png) · [Batch estimates](Cost.csv) · [Assembly check results](Validation.json)
 

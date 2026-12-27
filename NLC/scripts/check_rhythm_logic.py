@@ -12,7 +12,7 @@ import hashlib,heapq,itertools,json,statistics,xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 
 def read(slug):
-    file=ROOT/slug/'electronics'/(slug+'.net');xml=ET.parse(file).getroot()
+    file=ROOT/'modules'/slug/'electronics'/(slug+'.net');xml=ET.parse(file).getroot()
     pins=defaultdict(dict)
     for net in xml.findall('./nets/net'):
         for node in net.findall('node'):pins[node.attrib['ref']][int(node.attrib['pin']) if node.attrib['pin'].isdigit() else node.attrib['pin']]=net.attrib['name']
@@ -75,7 +75,7 @@ def dividers():
             'hardware_verified':False}
 
 def capture(slug):
-    file,values,pins=read(slug);d=json.loads((ROOT/slug/'design.json').read_text())
+    file,values,pins=read(slug);d=json.loads((ROOT/'modules'/slug/'design.json').read_text())
     native_power={(n.attrib['ref'],n.attrib['pin']) for n in ET.parse(file).getroot().findall('./nets/net/node') if n.attrib.get('pintype')=='power_in'}
     checked=0
     for ref,part in d['parts'].items():

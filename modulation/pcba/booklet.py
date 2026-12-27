@@ -13,7 +13,7 @@ import pymupdf as pdf
 from assembly import HERE, LABELS, NAMES, ROOT
 
 OUT = ROOT / "production/boards"
-HOST = ROOT / "Rastouille/hardware"
+HOST = ROOT / "modules/rastouille/hardware"
 MM = 72 / 25.4
 ink = (0.06, 0.15, 0.22)
 teal = (0, 0.39, 0.39)

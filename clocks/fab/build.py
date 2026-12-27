@@ -26,7 +26,7 @@ def destination(filename):
 def inputs():
     files=[*here.glob('*.py'),here/'lands.json',here/'stock-2026-12-26.csv',clocks.parent/'blanks/geometry.py']
     for name in ['Tapage','Nocturne']:
-        root=clocks/name/'hardware'
+        root=clocks/'modules'/name.lower()/'hardware'
         files.extend(root/f for f in ['BOM.csv','checks/layout.json','via_rules.py'])
     return {str(f.relative_to(clocks.parent)):sha(f) for f in files}
 
@@ -40,13 +40,13 @@ def main():
         t=Path(tmp)
         stage=t/'source'
         for name in modules:
-            shutil.copytree(clocks/name,stage/name,ignore=shutil.ignore_patterns(
+            shutil.copytree(clocks/'modules'/name.lower(),stage/name.lower(),ignore=shutil.ignore_patterns(
                 '*.zip','__pycache__','*.kicad_prl','*-backups','.DS_Store'))
         for name in modules:
-            hw=stage/name/'hardware'
+            hw=stage/name.lower()/'hardware'
             run(hw/'check.sh')
             run(hw/'boards.sh')
-            saved=clocks/name/'hardware/checks/layout.json'
+            saved=clocks/'modules'/name.lower()/'hardware/checks/layout.json'
             assert json.loads(saved.read_text())==json.loads((hw/'checks/layout.json').read_text()),name
         create(t)
         run(KP,here/'audit.py',t)
@@ -83,7 +83,7 @@ def verify():
     for name,value in hashes.items():
         assert sha(clocks / name)==value,name
     for name,job in evidence.items():
-        root=clocks/name.split('-')[0]/'hardware'
+        root=clocks/'modules'/name.split('-')[0].lower()/'hardware'
         for src,h in job['sources'].items():
             assert sha(root/src)==h,(name,src)
     print('Release files and source hashes verified.')

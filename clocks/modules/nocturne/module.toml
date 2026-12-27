@@ -1,0 +1,35 @@
+id = "nocturne"
+name = "Nocturne"
+hp = 8
+collection = "own"
+stage = "functional"
+expands = { of = "tapage", side = "right", touching = true }
+desc = "Tapage expander: six trigger inputs, three CV inputs and six more clocks."
+rack = "Live when it sits directly right of a Tapage: clocks G to L come out, and the nine inputs take cables. Anywhere else it is a picture."
+next = "Lock CLK to the phase of the incoming pulses, not only to their tempo, and cut the 30 ms the inputs take to act."
+hardware = "N1.0 routed prototype"
+goesWith = "Sits right of Tapage"
+family = "tapage"
+rack_engine = "tapage"
+
+[[documents]]
+id = "nocturne"
+title = "Nocturne"
+path = "README.md"
+
+[[documents]]
+id = "tapage"
+title = "Tapage"
+path = "../tapage/README.md"
+
+[[pictures]]
+path = "Duo.png"
+caption = "Tapage and Nocturne"
+
+[[pictures]]
+path = "Panel-N1.png"
+caption = "KiCad render of the N1 panel"
+
+[[pictures]]
+path = "Preview.png"
+caption = "The controls of the pair page"

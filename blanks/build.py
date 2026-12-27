@@ -135,7 +135,7 @@ def one(job, cli, release, fab=AFTER_DARK):
     with TemporaryDirectory() as tmp:
         stage = Path(tmp)
         local = stage / "result"
-        directory = local / job
+        directory = local / ("modules" if release == ROOT and job not in (FRAME, COUPON) else "") / job
         directory.mkdir(parents=True)
         if fab != AFTER_DARK:
             from jlcpcb_fab import faces_for
@@ -203,18 +203,24 @@ def one(job, cli, release, fab=AFTER_DARK):
         print(f"Passed {job}", flush=True)
 
 
+def design_dir(release, name):
+    if release == ROOT and name not in (FRAME, COUPON):
+        return release / "modules" / name
+    return release / name
+
+
 def read_collection(release):
     designs = {}
     receipts = {}
     with TemporaryDirectory() as tmp:
         for name in ALL_JOBS:
             archive = released_zip(release, name)
-            receipt = json.loads((release / name / "checks.json").read_text())
+            receipt = json.loads((design_dir(release, name) / "checks.json").read_text())
             receipts[name] = receipt
             require(receipt["zip_sha256"] == digest(archive), name + " ZIP changed")
             require(
                 receipt["kicad_pcb_sha256"]
-                == digest(release / name / f"{name}.kicad_pcb"),
+                == digest(design_dir(release, name) / f"{name}.kicad_pcb"),
                 name + " board changed",
             )
             folder = Path(tmp) / name
@@ -272,7 +278,7 @@ def main():
     if (
         not args.only
         or args.proof_only
-        or all((args.output / name / "checks.json").exists() for name in ALL_JOBS)
+        or all((design_dir(args.output, name) / "checks.json").exists() for name in ALL_JOBS)
     ):
         from series_proofs import proofs
 

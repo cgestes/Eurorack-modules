@@ -150,7 +150,7 @@ if __name__ == "__main__":
     library()
     files = args.boards
     if args.nlc:
-        files += sorted((ROOT / "NLC").glob("*/electronics/*.kicad_pcb"))
+        files += sorted((ROOT / "NLC/modules").glob("*/electronics/*.kicad_pcb"))
         if not files:
             sys.exit("No NLC boards found")
     inspect_boards(files)

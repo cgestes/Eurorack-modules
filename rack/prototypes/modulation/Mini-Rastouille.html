@@ -1,0 +1,2526 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mini Rastouille · Duo in 8 HP</title>
+    <script type="application/json" id="geometry">
+      [
+        {
+          "n": 2,
+          "hp": 8,
+          "trimY": 86.9,
+          "lcd": [20.17, 20.75],
+          "edit": [20.17, 39.4, 0],
+          "keys": [
+            [5.85, 39.4],
+            [34.49, 39.4]
+          ],
+          "potX": [10.085, 30.255],
+          "potY": [53.15, 70.65, 88.15],
+          "potRotation": [
+            [-90, -90],
+            [0, 180],
+            [90, 90]
+          ],
+          "sockets": ["TRIG", "CV", "OUT"],
+          "jackX": [8.5, 20.17, 31.84],
+          "jackY": [
+            [101.8, 98.35, 101.8],
+            [113.8, 112.65, 113.8]
+          ],
+          "jackRotation": [-90, 0, 90],
+          "encoderLayout": {
+            "jackX": [10.085, 30.255],
+            "jackY": [
+              [92, 92],
+              [103, 103],
+              [114, 114]
+            ],
+            "jackRotation": [-90, 90],
+            "logicY": 83.5
+          }
+        },
+        {
+          "n": 3,
+          "hp": 12,
+          "trimY": 79.0,
+          "lcd": [20.22, 20.75],
+          "edit": [50.55, 20.75, -90],
+          "keys": [
+            [9.81, 36.25],
+            [30.33, 36.25],
+            [50.85, 36.25]
+          ],
+          "potX": [9.81, 30.33, 50.85],
+          "potY": [47.8, 64.05, 80.3],
+          "potRotation": [
+            [0, 0, 0],
+            [0, 0, 0],
+            [0, 0, 0]
+          ],
+          "sockets": ["TRIG", "CV", "OUT", "EOR"],
+          "jackX": [8.05, 22.72, 37.38, 52.05],
+          "jackY": [
+            [93.5, 93.5, 93.5, 93.5],
+            [103.7, 103.7, 103.7, 103.7],
+            [113.9, 113.9, 113.9, 113.9]
+          ],
+          "jackRotation": [90, 90, 90, 90],
+          "encoderLayout": {
+            "jackY": [
+              [87, 87, 87, 87],
+              [100.45, 100.45, 100.45, 100.45],
+              [113.9, 113.9, 113.9, 113.9]
+            ]
+          }
+        }
+      ]
+    </script>
+    <script type="application/json" id="duos">
+      [
+        {
+          "id": 9,
+          "n": 2,
+          "hp": 8,
+          "style": "trim",
+          "lcd": [20.17, 20.56],
+          "edit": [20.17, 38.9, 0],
+          "keys": [
+            [5.85, 38.9],
+            [34.49, 38.9]
+          ],
+          "potX": [8, 32.34],
+          "rowX": [
+            [8, 32.34],
+            [11.8, 28.54],
+            [7.12, 33.22]
+          ],
+          "potY": [51.34, 67.37, 80.59],
+          "potRotation": [
+            [-90, -90],
+            [0, 180],
+            [0, 0]
+          ],
+          "sockets": ["TRIG", "CV", "OUT"],
+          "jackX": [8.5, 31.84],
+          "jackY": [
+            [93.74, 93.74],
+            [103.94, 103.94],
+            [114.14, 114.14]
+          ],
+          "jackRotation": [-90, 90],
+          "middle": [
+            ["CLK", 20.17, 83.8, 0],
+            ["EOR 1", 20.17, 98.2, 0],
+            ["EOR 2", 20.17, 112.6, 0]
+          ],
+          "signalY": 63.5
+        },
+        {
+          "id": 10,
+          "n": 2,
+          "hp": 8,
+          "style": "edit",
+          "lcd": [20.17, 20.75],
+          "edit": [20.17, 39.4, 0],
+          "keys": [
+            [5.85, 39.4],
+            [34.49, 39.4]
+          ],
+          "potX": [9.45, 30.89],
+          "potY": [53.15, 69.65],
+          "potRotation": [
+            [-90, -90],
+            [0, 180]
+          ],
+          "sockets": ["TRIG", "CV", "EOR", "OUT"],
+          "jackX": [8.5, 31.84],
+          "jackY": [
+            [83.2, 83.2],
+            [93.5, 93.5],
+            [103.8, 103.8],
+            [114.1, 114.1]
+          ],
+          "jackRotation": [-90, 90],
+          "middle": [
+            ["CLK", 20.17, 88.35, 0],
+            ["RST", 20.17, 108.95, 0]
+          ],
+          "signalY": 65.5
+        }
+      ]
+    </script>
+    <script>
+      // prettier-ignore
+      const wasm64 = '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R2F0ZU1vZGUsIGJvb2wsIGJvb2wsIGJvb2wsIGZsb2F0LCB1bnNpZ25lZCBpbnQpCURyYXN0b3VpbGxlOjpWb2ljZTo6Z2VuZXJhdGUocmFzdG91aWxsZTo6Q29udHJvbHMgY29uc3QmLCBib29sLCBib29sKQpAcmFzdG91aWxsZTo6UXVhbnRpemVyOjpydW4oZmxvYXQsIHJhc3RvdWlsbGU6OlBpdGNoIGNvbnN0JiwgaW50KQsHc2FtcGxlcwwEcGVhaw0ccmFzdG91aWxsZTo6Vm9pY2U6OmRyYXcoaW50KQ5GcmFzdG91aWxsZTo6Vm9pY2U6OnByb2Nlc3NDVihyYXN0b3VpbGxlOjpDb250cm9scyBjb25zdCYsIGZsb2F0LCBib29sKQ9ecmFzdG91aWxsZTo6Vm9pY2U6OnBpbmdTYW1wbGUocmFzdG91aWxsZTo6Q29udHJvbHMgY29uc3QmLCBib29sLCBib29sLCByYXN0b3VpbGxlOjpQYXJhbWV0ZXJzKRAlcmFzdG91aWxsZTo6Vm9pY2U6OmNsb2NrKGJvb2wsIGZsb2F0KREkcmFzdG91aWxsZTo6RW52ZWxvcGVTaGFwZTo6dHJpZ2dlcigpEjlyYXN0b3VpbGxlOjpWb2ljZTo6c3luY1BoYXNlKHJhc3RvdWlsbGU6OkNvbnRyb2xzIGNvbnN0JikTRnJhc3RvdWlsbGU6OlZvaWNlOjplbnZlbG9wZShmbG9hdCwgZmxvYXQsIHJhc3RvdWlsbGU6OkNvbnRyb2xzIGNvbnN0JikUTnJhc3RvdWlsbGU6Ok1vdGlvbjo6dGljayhmbG9hdCwgZmxvYXQsIGludCwgcmFzdG91aWxsZTo6U2hhcGVTZXQgY29uc3QmLCBib29sKRVFcmFzdG91aWxsZTo6UXVhbnRpemVyOjpuZWFyZXN0KGZsb2F0LCByYXN0b3VpbGxlOjpQaXRjaCBjb25zdCYpIGNvbnN0FihyYXN0b3VpbGxlOjpQaW5nQ2xvY2s6OnRpY2soYm9vbCwgZmxvYXQpF05yYXN0b3VpbGxlOjpFbnZlbG9wZVNoYXBlOjpmaXJzdFBlYWsoZmxvYXQsIHJhc3RvdWlsbGU6OlNoYXBlU2V0IGNvbnN0JikgY29uc3QYV3Jhc3RvdWlsbGU6OkVudmVsb3BlU2hhcGU6OnJlbmRlcihmbG9hdCwgZmxvYXQsIGludCwgcmFzdG91aWxsZTo6U2hhcGVTZXQgY29uc3QmKSBjb25zdBkaX0dMT0JBTF9fc3ViX0lfcHJldmlldy5jcHAHEgEAD19fc3RhY2tfcG9pbnRlcgkKAQAHLnJvZGF0YQAvCXByb2R1Y2VycwEMcHJvY2Vzc2VkLWJ5AQ5Ib21lYnJldyBjbGFuZwYyMy4xLjYAlAEPdGFyZ2V0X2ZlYXR1cmVzCCsLYnVsay1tZW1vcnkrD2J1bGstbWVtb3J5LW9wdCsWY2FsbC1pbmRpcmVjdC1vdmVybG9uZysKbXVsdGl2YWx1ZSsPbXV0YWJsZS1nbG9iYWxzKxNub250cmFwcGluZy1mcHRvaW50Kw9yZWZlcmVuY2UtdHlwZXMrCHNpZ24tZXh0';
+    </script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #202421;
+        --dim: #595e59;
+        --line: #c4c5ba;
+        --amber: #f6bd56;
+        --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+        --height: clamp(545px, 69vh, 685px);
+      }
+      body {
+        margin: 0;
+        background: #edece4;
+        color: var(--ink);
+        font:
+          14px/1.45 -apple-system,
+          BlinkMacSystemFont,
+          'Helvetica Neue',
+          Arial,
+          sans-serif;
+      }
+      main {
+        width: min(1140px, 94%);
+        margin: 0 auto;
+      }
+      header,
+      footer,
+      .row,
+      .pick,
+      .brand,
+      .tools,
+      .controls,
+      .section,
+      .patch,
+      .stats,
+      .readout,
+      .meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      header {
+        padding: 21px 0 18px;
+        border-bottom: 1px solid var(--ink);
+        gap: 14px;
+      }
+      .brand {
+        gap: 17px;
+      }
+      h1 {
+        font-size: clamp(29px, 3vw, 40px);
+        font-weight: 730;
+        line-height: 1.04;
+        letter-spacing: -0.05em;
+        margin: 4px 0 0;
+      }
+      small,
+      .eyebrow,
+      .pick,
+      .stats,
+      .unit,
+      .meta,
+      footer {
+        font: 12px/1.45 var(--mono);
+        letter-spacing: 0.04em;
+      }
+      .eyebrow,
+      .unit {
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        font-weight: bold;
+      }
+      .brand .eyebrow {
+        color: var(--dim);
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+        accent-color: #87571c;
+      }
+      button,
+      select {
+        border: 1px solid #b1b2a7;
+        background: #f8f7f1;
+        border-radius: 6px;
+        cursor: pointer;
+        padding: 7px 11px;
+        font-weight: 550;
+      }
+      button:hover,
+      select:hover {
+        background: #fff;
+        border-color: #62695f;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible {
+        outline: 2px solid #a35402;
+        outline-offset: 3px;
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      button[aria-pressed='true'] {
+        color: white;
+        background: #292e29;
+        border-color: #292e29;
+      }
+      .tools,
+      .controls {
+        gap: 10px;
+        font-size: 13px;
+      }
+      .tools button {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 13px;
+      }
+      #barrel {
+        font: 13px var(--mono);
+        padding: 8px 6px;
+      }
+      .collision {
+        color: #a7351f;
+        font-weight: 700;
+      }
+      #patchNote {
+        font-size: 13px;
+        color: var(--dim);
+        margin: 14px 0 0;
+      }
+      #patchNote:empty {
+        display: none;
+      }
+      @media screen and (max-width: 760px) {
+        header {
+          flex-wrap: wrap;
+        }
+        .tools {
+          flex-wrap: wrap;
+        }
+        #barrel {
+          font-size: 12px;
+          padding: 7px 3px;
+        }
+      }
+      @media screen and (max-width: 360px) {
+        .tools {
+          gap: 4px;
+        }
+        .tools button {
+          padding: 6px 3px;
+        }
+        button#plugs svg {
+          display: none;
+        }
+      }
+      .tools svg {
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.65;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .workspace {
+        display: grid;
+        grid-template-columns: calc(var(--height) * 0.786 + 26px) minmax(0, 1fr);
+        gap: clamp(30px, 4vw, 70px);
+        padding: 22px 0 26px;
+      }
+      .panels {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 26px;
+      }
+      article {
+        min-width: 0;
+      }
+      .pick {
+        width: 100%;
+        margin-bottom: 13px;
+        font-size: 13px;
+        padding: 7px 12px;
+        letter-spacing: 0.06em;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .pick span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .pick span:before {
+        content: '';
+        height: 7px;
+        width: 7px;
+        border-radius: 50%;
+        border: 1px solid #878980;
+      }
+      .pick[aria-pressed='true'] span:before {
+        background: var(--amber);
+        border-color: var(--amber);
+      }
+      .panel {
+        user-select: none;
+        display: block;
+        height: var(--height);
+        width: auto;
+        background: #202321;
+        box-shadow:
+          0 12px 20px -7px #221f1766,
+          0 2px 3px #211d1855;
+      }
+      .panel text {
+        pointer-events: none;
+      }
+      .panel [tabindex] {
+        touch-action: none;
+        cursor: ns-resize;
+        outline: none;
+      }
+      .panel [role='button'] {
+        cursor: pointer;
+      }
+      .panel [tabindex]:hover .rim,
+      .panel [tabindex]:focus-visible .rim {
+        stroke: #ffce73;
+        stroke-width: 0.45;
+      }
+      .meta {
+        margin-top: 14px;
+        letter-spacing: 0;
+        font-size: 12px;
+      }
+      .wires {
+        display: none;
+        pointer-events: none;
+      }
+      body.patched .wires {
+        display: block;
+      }
+      .inspector {
+        min-width: 0;
+      }
+      .patch {
+        height: 35px;
+        gap: 8px;
+        margin-bottom: 13px;
+      }
+      .patch select {
+        font-size: 15px;
+        height: 35px;
+        min-width: 138px;
+      }
+      .patch button {
+        font-size: 12px;
+      }
+      .scope {
+        background: #131b1c;
+        color: #f8f6e8;
+        border-radius: 9px;
+        padding: 16px 19px 13px;
+        box-shadow: 0 2px 3px #0001;
+      }
+      .scope .eyebrow {
+        color: #d8dfd8;
+      }
+      .scope .controls {
+        font: 13px var(--mono);
+        white-space: nowrap;
+      }
+      #speed {
+        width: clamp(60px, 8vw, 118px);
+        accent-color: var(--amber);
+        margin: 0;
+      }
+      .scope button {
+        color: #fff;
+        background: none;
+        font: 11px var(--mono);
+        padding: 5px 7px;
+        border-color: #62706e;
+        min-width: 55px;
+      }
+      .scope button:hover {
+        background: #303e3a;
+      }
+      #traces {
+        margin: 10px 0 6px;
+        border-top: 1px solid #384342;
+      }
+      .trace {
+        display: block;
+        text-align: left;
+        background: none;
+        border: none;
+        padding: 8px 0 5px;
+        width: 100%;
+        border-radius: 0;
+        border-bottom: 1px solid #384342;
+      }
+      .trace:hover,
+      .trace:focus-visible {
+        background: #233030;
+        outline-color: var(--amber);
+      }
+      .trace .row {
+        font: 13px var(--mono);
+        padding-bottom: 4px;
+        gap: 4px;
+      }
+      .trace svg {
+        display: block;
+        width: 100%;
+        height: 62px;
+      }
+      #traces.trio svg {
+        height: 46px;
+      }
+      .unit {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+      }
+      .unit:before {
+        content: '';
+        border: 4px solid transparent;
+        border-left: 6px solid transparent;
+      }
+      .focus .unit:before {
+        border-left-color: var(--amber);
+      }
+      .stats {
+        color: #afbdb9;
+        letter-spacing: 0;
+        gap: 5px;
+        margin-top: 8px;
+      }
+      #explain {
+        margin: 14px 0 18px;
+        font-size: 15px;
+        line-height: 1.42;
+        min-height: 43px;
+      }
+      .editor {
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        padding: 14px 0 16px;
+      }
+      #channels {
+        display: flex;
+        gap: 5px;
+      }
+      #channels button {
+        font: 600 13px var(--mono);
+        width: 32px;
+        padding: 5px;
+      }
+      #fields {
+        display: grid;
+        grid-template-columns: 0.9fr 1.15fr 1.15fr;
+        gap: 10px;
+        margin: 12px 0 13px;
+      }
+      #fields select {
+        width: 100%;
+        padding: 7px 4px 7px 8px;
+        font-size: 14px;
+      }
+      #fields label {
+        min-width: 0;
+      }
+      label small {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--dim);
+      }
+      .readout {
+        gap: 12px;
+        font: 13px var(--mono);
+      }
+      .readout input {
+        flex: 1;
+        min-width: 45px;
+      }
+      .readout output {
+        min-width: 52px;
+        text-align: right;
+        font-weight: 600;
+      }
+      #tip {
+        margin: 12px 0 9px;
+        color: var(--dim);
+        font-size: 13px;
+      }
+      .measurements {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 12px;
+      }
+      .measurements strong {
+        display: block;
+        font: 600 16px/1.45 var(--mono);
+        letter-spacing: -0.05em;
+      }
+      .measurements small {
+        font-size: 12px;
+        letter-spacing: 0;
+      }
+      footer {
+        color: var(--dim);
+        border-top: 1px solid var(--line);
+        padding: 13px 0 20px;
+        gap: 10px;
+        letter-spacing: 0;
+        flex-wrap: wrap;
+      }
+      .print {
+        display: none;
+      }
+      @media (min-width: 1001px) and (max-width: 1190px) {
+        :root {
+          --height: 555px;
+        }
+        .workspace {
+          gap: 32px;
+        }
+      }
+      @media (max-width: 1000px) {
+        :root {
+          --height: min(104vw, 635px);
+        }
+        .workspace {
+          display: block;
+        }
+        .panels {
+          justify-content: center;
+          gap: min(5vw, 36px);
+        }
+        .inspector {
+          margin: 35px auto 0;
+          max-width: 620px;
+        }
+        .meta {
+          font-size: 11px;
+        }
+        .measurements {
+          margin-top: 12px;
+        }
+      }
+      @media (max-width: 620px) {
+        header {
+          flex-wrap: wrap;
+          padding: 16px 0;
+        }
+        .tools {
+          width: 100%;
+          gap: 8px;
+        }
+        .tools button {
+          flex: 1;
+          justify-content: center;
+          padding: 7px;
+          font-size: 12px;
+        }
+        .panel {
+          height: var(--height);
+        }
+        .pick {
+          padding: 6px;
+          font-size: 11px;
+        }
+        .pick span {
+          gap: 4px;
+        }
+        .meta {
+          display: block;
+          text-align: center;
+        }
+        .meta span {
+          display: block;
+        }
+        .scope {
+          padding: 10px;
+        }
+        .scope .eyebrow {
+          font-size: 10px;
+          letter-spacing: 0.02em;
+        }
+        .scope .controls {
+          gap: 6px;
+        }
+        .stats {
+          font-size: 10px;
+        }
+        .patch {
+          gap: 4px;
+        }
+        .patch select {
+          min-width: 110px;
+          padding: 6px;
+        }
+        .measurements strong {
+          font-size: 14px;
+        }
+        .measurements small {
+          font-size: 10px;
+        }
+        #fields {
+          gap: 5px;
+        }
+        #fields select {
+          padding: 6px 2px;
+          font-size: 12px;
+        }
+        #explain {
+          font-size: 14px;
+        }
+        #tip {
+          font-size: 13px;
+        }
+      }
+
+      .design {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line);
+        flex-wrap: wrap;
+      }
+      .design select {
+        font-size: 14px;
+      }
+      #costs {
+        display: flex;
+        gap: 18px;
+        margin-left: auto;
+        font: 13px var(--mono);
+        white-space: nowrap;
+        align-items: center;
+      }
+      #costs b {
+        font-size: 16px;
+      }
+      #costs small {
+        letter-spacing: 0;
+        color: var(--dim);
+      }
+      #price-note {
+        font-size: 13px;
+        color: var(--dim);
+        margin-top: 7px;
+        line-height: 1.55;
+      }
+      summary {
+        cursor: pointer;
+      }
+      #price-note a {
+        color: inherit;
+        text-underline-offset: 2px;
+      }
+      #price-note table {
+        border-collapse: collapse;
+        font: 13px/1.5 var(--mono);
+        width: min(560px, 100%);
+        margin: 10px 0;
+      }
+      #price-note :is(th, td) {
+        text-align: right;
+        padding: 3px;
+        border-bottom: 1px solid var(--line);
+      }
+      #price-note :is(th, td):first-child {
+        text-align: left;
+      }
+      #price-note p {
+        max-width: 85ch;
+      }
+      @media (max-width: 850px) {
+        .design {
+          gap: 7px;
+        }
+        #costs {
+          margin: 0;
+          gap: 12px;
+          flex-wrap: wrap;
+        }
+        #costs small {
+          width: 100%;
+        }
+        .design select {
+          max-width: 76%;
+        }
+      }
+      @page {
+        size: A4 portrait;
+        margin: 17mm;
+      }
+      @media print {
+        * {
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+        body {
+          background: white;
+        }
+        main {
+          width: 100%;
+        }
+        header {
+          justify-content: center;
+        }
+        .tools,
+        .design,
+        #price-note,
+        .inspector,
+        footer,
+        .wires,
+        body.patched .wires {
+          display: none;
+        }
+        .workspace {
+          display: block;
+          padding: 9mm 0 5mm;
+        }
+        .panels {
+          gap: 24mm;
+          justify-content: center;
+        }
+        .pick,
+        .pick[aria-pressed] {
+          padding: 0;
+          border: 0;
+          background: none;
+          color: var(--ink);
+          font-size: 10pt;
+          margin-bottom: 3mm;
+        }
+        .pick span::before {
+          display: none;
+        }
+        .panel {
+          height: 128.5mm;
+          box-shadow: none;
+        }
+        .meta {
+          display: block;
+          text-align: center;
+          font-size: 9pt;
+        }
+        .meta span {
+          display: block;
+        }
+        .print {
+          display: block;
+          text-align: center;
+          font-size: 10pt;
+          border-top: 1px solid var(--line);
+          padding-top: 5mm;
+        }
+        .print strong {
+          display: block;
+          font-size: 11pt;
+          margin-bottom: 1mm;
+        }
+        .print p {
+          margin: 3mm auto;
+          max-width: 142mm;
+        }
+        .print small {
+          font-size: 8pt;
+          color: var(--dim);
+        }
+        #fitTest {
+          display: none;
+        }
+        .duos #fitTest {
+          display: block;
+        }
+        .rule {
+          height: 3mm;
+          border: solid black;
+          border-width: 0 0.25mm 0.25mm;
+          width: 50mm;
+          margin: 3mm auto;
+        }
+      }
+
+      @media screen and (min-width: 1001px) {
+        body.duos .workspace {
+          grid-template-columns: calc(var(--height) * 0.628 + 36px) minmax(0, 1fr);
+        }
+        body.duos main {
+          max-width: 1030px;
+        }
+      }
+      @media screen and (max-width: 1000px) {
+        body.duos {
+          --height: min(133vw, 680px);
+        }
+      }
+      @media screen and (max-width: 390px) {
+        body.duos .pick {
+          font-size: 10px;
+          letter-spacing: 0;
+        }
+      }
+
+      .chosen #costs > span:last-child,
+      .chosen #price-note tr > :last-child,
+      .chosen #fitTest,
+      .chosen #price-note label,
+      #d9Test {
+        display: none;
+      }
+      @media screen {
+        body.chosen {
+          --height: min(185vw, clamp(650px, 71vh, 755px));
+        }
+        body.chosen main {
+          max-width: 920px;
+        }
+        body.chosen .panels {
+          justify-content: center;
+        }
+        body.chosen .workspace {
+          grid-template-columns: calc(var(--height) * 0.314) minmax(0, 1fr);
+        }
+      }
+      @media print {
+        .chosen #d9Test {
+          display: block;
+        }
+      }
+
+      body.withX .panels {
+        gap: calc(var(--height) * 0.002335);
+      }
+      .withX #price-note,
+      .withX #costs,
+      body:not(.withX) .xOnly {
+        display: none;
+      }
+      #xSummary {
+        margin-left: auto;
+        color: var(--dim);
+        font: 13px var(--mono);
+      }
+      #xRack {
+        border-top: 1px solid var(--ink);
+        border-bottom: 1px solid var(--line);
+        padding: 12px 0;
+        margin-top: 14px;
+      }
+      #xRack button,
+      #xRack select {
+        font-size: 13px;
+        padding: 5px 8px;
+        min-width: 0;
+      }
+      #xRack select {
+        width: 100%;
+        min-width: 0;
+      }
+      #xRack .row {
+        gap: 8px;
+      }
+      #xRack input {
+        flex: 1;
+        min-width: 0;
+        accent-color: var(--ink);
+      }
+      #xRack output {
+        font: 13px var(--mono);
+        min-width: 5.2em;
+        text-align: right;
+      }
+      #xRack .routes {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr 1.6fr;
+        gap: 5px 10px;
+        align-items: center;
+        margin-top: 8px;
+      }
+      #xRack .routes strong {
+        font: 600 13px var(--mono);
+      }
+      #xRack small {
+        font-size: 11px;
+        color: var(--dim);
+      }
+      #xRack .routes span {
+        font: 13px var(--mono);
+      }
+      #xRack select:disabled {
+        color: var(--dim);
+      }
+      .trace .digital {
+        height: 17px;
+        margin: 2px 0 3px;
+      }
+      .trace .gateName {
+        font-size: 11px;
+        font-family: var(--mono);
+        opacity: 0.85;
+      }
+      .xside .pick {
+        justify-content: center;
+        padding-left: 0;
+        padding-right: 0;
+        letter-spacing: 0;
+      }
+      .xside .meta {
+        justify-content: center;
+      }
+      .xside .panel {
+        box-shadow: 0 12px 20px -7px #221f1766;
+      }
+      @media screen {
+        body.withX main {
+          max-width: 1070px;
+        }
+        body.withX .workspace {
+          grid-template-columns: calc(var(--height) * 0.47208) minmax(0, 1fr);
+        }
+        body.withX .panel {
+          height: var(--height);
+        }
+        body.withX .panels {
+          justify-content: center;
+        }
+        body.withX .trace svg:not(.digital) {
+          height: 46px;
+        }
+        body.withX #explain {
+          margin: 10px 0;
+        }
+        body.withX #tip {
+          margin-top: 9px;
+        }
+        body.withX .pick {
+          box-sizing: border-box;
+          height: 35px;
+          font-size: 12px;
+        }
+        body.withX .xside .pick {
+          font-size: 11px;
+        }
+        body.withX #xRack {
+          margin-bottom: 10px;
+        }
+      }
+      @media screen and (max-width: 1000px) {
+        body.withX {
+          --height: min(185vw, 660px);
+        }
+      }
+      @media screen and (max-width: 600px) {
+        #xRack .routes {
+          gap: 6px 4px;
+          grid-template-columns: 1fr 1fr 1.55fr;
+        }
+        #xRack button,
+        #xRack select {
+          padding: 5px 2px;
+          font-size: 12px;
+        }
+        #xRack small {
+          font-size: 10px;
+        }
+        #xSummary {
+          margin-left: 0;
+          font-size: 11px;
+        }
+        #xRack .routes span,
+        #xRack .routes strong {
+          font-size: 11px;
+        }
+        body.withX .xside .pick {
+          font-size: 10px;
+        }
+      }
+      @media print {
+        body.withX .panels {
+          gap: 0.3mm;
+        }
+        body.withX .panels article.xside { width:20.02mm; }
+        body.withX .panels article:last-child {width:40.34mm;}
+        body.withX .pick {
+          height: 5mm;
+          box-sizing: border-box;
+        }
+        .xside .pick {
+          font-size: 8pt;
+        }
+        .xside .meta {
+          font-size: 8pt;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+            <rect width="48" height="48" rx="9" fill="#222825" />
+            <path
+              d="M5 31h5l7-21 7 28 7-21 4 14h8"
+              stroke="#fdc668"
+              stroke-width="3"
+              stroke-linejoin="round"
+              fill="none"
+            />
+          </svg>
+          <div>
+            <div class="eyebrow">Modul.arcore &nbsp; / &nbsp; Modulation</div>
+            <h1>Mini Rastouille</h1>
+          </div>
+        </div>
+        <div class="tools">
+          <button
+            id="plugs"
+            title="Overlay plug barrels to check clearance. The test patch stays the same."
+            aria-pressed="false"
+          >
+            <svg viewBox="0 0 20 20"><path d="M8 3v5m4-5v5M5 8h10v2a5 5 0 0 1-10 0ZM10 15v4" /></svg
+            ><span>Show plugs</span>
+          </button>
+          <select id="barrel" aria-label="Plug barrel diameter" title="Plug barrel diameter">
+            <option value="8">Ø 8 mm</option>
+            <option value="9.2" selected>Ø 9.2 mm</option>
+            <option value="10">Ø 10 mm</option>
+            <option value="10.5">Ø 10.5 mm</option>
+            <option value="11">Ø 11 mm</option>
+            <option value="12">Ø 12 mm</option>
+          </select>
+          <button onclick="window.print()">
+            <svg viewBox="0 0 20 20"><path d="M5 6V2h10v4M5 14H2V6h16v8h-3M5 11h10v7H5zM14 8.5h1" /></svg
+            >Print 1∶1
+          </button>
+        </div>
+      </header>
+
+      <div class="design">
+        <label for="levelType" class="eyebrow">Study</label>
+        <select id="levelType">
+          <option value="d9">D9 · 8 HP · 9 jacks</option>
+          <option value="d9x">D9X · 8 + 4 HP · 12 jacks</option>
+          <option value="duos">8 HP · 9 vs 10 jacks</option>
+          <optgroup label="Original Duo + Trio · LEVEL">
+            <option value="full">Standard · 10 mm</option>
+            <option value="micro">Micro cap · 7.7 mm</option>
+            <option value="trim">Centre detent · 6 mm</option>
+            <option value="edit">On EDIT · two rows</option>
+          </optgroup>
+        </select>
+        <span class="xOnly" id="xSummary">Mini X &nbsp; / &nbsp; 1 CV in · 2 depths · 2 gates</span>
+        <div id="costs" aria-live="polite">
+          <small>Selected parts only · GBP</small
+          ><span><span class="leftName">Duo</span> <b id="cost2"></b></span
+          ><span><span class="rightName">Trio</span> <b id="cost3"></b></span>
+        </div>
+      </div>
+      <details id="price-note">
+        <summary><span id="trade"></span> &nbsp; <u>Price breakdown</u></summary>
+        <table>
+          <thead>
+            <tr>
+              <th>One module</th>
+              <th class="leftName">Duo</th>
+              <th class="rightName">Trio</th>
+            </tr>
+          </thead>
+          <tbody id="lines"></tbody>
+        </table>
+        <label><input id="reuse" type="checkbox" /> Use the S7 quad DAC for both</label>
+        <p>
+          The study uses the 23 Dec 2026 list prices before tax or shipping. They exclude the Pico, display,
+          EDIT, buttons, supply, analogue stages, logic, passives, fasteners, boards, the EOR drivers,
+          clock/reset inputs and assembly. A complete module costs more.
+        </p>
+        <p>
+          Both models use a four-input
+          <a href="https://www.digikey.co.uk/en/products/detail/texas-instruments/ADS8684AIDBT/5417854"
+            >ADS8684A</a
+          >
+          for CV. The Duo can use a
+          <a
+            href="https://www.mouser.co.uk/en/c/semiconductors/data-converter-ics/digital-to-analog-converters-dac/?interface+type=SPI&amp;number+of+channels=4+Channel&amp;resolution=16+bit"
+            >dual DAC81402 or quad DAC81404</a
+          >
+          with the matching schematic and firmware. The original Trio uses the quad.
+        </p>
+        <p>
+          Thonk parts include
+          <a href="https://www.thonk.co.uk/shop/alpha-9mm-pots-vertical-t18/">Alpha B100K</a>,
+          <a href="https://www.thonk.co.uk/shop/stubby-knobs-t18/">Stubby caps</a> (9.85 mm, drawn at 10 mm),
+          <a href="https://www.thonk.co.uk/shop/micro-knobs/">Micro caps</a>,
+          <a href="https://www.thonk.co.uk/shop/alpha-tall-trimmers/">tall trimmers</a> and
+          <a href="https://www.thonk.co.uk/shop/thonkiconn/">mono jacks</a>. The bare shaft needs a separate
+          footprint and mechanical test.
+        </p>
+      </details>
+      <div class="workspace">
+        <section class="panels" aria-label="Panel comparison at equal scale"></section>
+        <section class="inspector">
+          <div class="patch">
+            <div class="eyebrow">Test patch</div>
+            <div class="controls">
+              <select id="preset" aria-label="Test patch">
+                <option>Ping pair</option>
+                <option>Contours</option>
+                <option>Random + slew</option></select
+              ><button id="reset">Reset</button>
+            </div>
+          </div>
+          <div
+            class="scope"
+            title="Four-beat projection of ideal output voltages. Changes recalculate from reset."
+          >
+            <div class="row">
+              <div id="output" class="eyebrow"></div>
+              <div class="controls">
+                <input type="range" min="60" max="180" value="120" id="speed" aria-label="Tempo" /><span
+                  id="tempo"
+                  >120 BPM</span
+                ><button id="pause">Pause</button>
+              </div>
+            </div>
+            <div id="traces"></div>
+            <div class="stats">
+              <span id="clockPath">CLK → unpatched TRIGs</span><span id="span"></span><span>±5 V</span>
+            </div>
+          </div>
+          <section id="xRack" class="xOnly" aria-label="Expander controls">
+            <div class="row">
+              <label for="cvx" class="eyebrow">CV X</label>
+              <input type="range" id="cvx" min="-5" max="5" step=".05" value="2.5" />
+              <output id="volts" for="cvx"></output>
+              <button id="plugX">Unplug</button>
+            </div>
+            <div class="routes">
+              <small>DEPTH</small><small>CV TARGET</small><small>GATE &nbsp; / &nbsp; 0–5 V</small>
+              <span>1 &nbsp;<strong id="depth0"></strong></span>
+              <select aria-label="Modulation target 1" id="target0">
+                <option>Rate</option>
+                <option selected>Shape</option>
+                <option>Level</option>
+                <option disabled>CV sum</option>
+              </select>
+              <select aria-label="Gate 1 source" id="gate0">
+                <option>End of fall</option>
+                <option>End of rise</option>
+                <option>Clock</option>
+                <option>|OUT| &gt; 2.5 V</option>
+              </select>
+              <span>2 &nbsp;<strong id="depth1"></strong></span>
+              <select aria-label="Modulation target 2" id="target1">
+                <option>Rate</option>
+                <option>Shape</option>
+                <option>Level</option>
+                <option disabled>CV sum</option>
+              </select>
+              <select aria-label="Gate 2 source" id="gate1">
+                <option>End of fall</option>
+                <option>End of rise</option>
+                <option>Clock</option>
+                <option>|OUT| &gt; 2.5 V</option>
+              </select>
+            </div>
+          </section>
+          <p id="explain"></p>
+          <div class="editor">
+            <div class="section">
+              <span id="current" class="eyebrow"></span>
+              <div id="channels"></div>
+            </div>
+            <div id="fields"></div>
+            <div class="readout">
+              <label for="amount" id="parameter"></label><input id="amount" type="range" /><output
+                for="amount"
+                id="value"
+              ></output>
+            </div>
+          </div>
+          <p id="tip">
+            Drag knobs vertically. Press a lit key to select its channel, then press again to cycle modes.
+            Turn EDIT to adjust the setting above. Push it to choose the next field.
+          </p>
+          <div class="measurements"></div>
+          <p id="patchNote"></p>
+        </section>
+      </div>
+      <div class="print">
+        <strong id="printedChoice"></strong>
+        Print on A4 at 100% scale. Check the 50 mm line before placing real parts.
+        <div class="rule"></div>
+        <p id="d9Test">
+          With 9.2 mm plugs the closest barrels have 1 mm between them. Try pulling a CV plug with the
+          adjacent jacks occupied. Turn each LEVEL trim with CLK patched, then check RATE beside the
+          neighbouring module.
+        </p>
+        <p id="fitTest">
+          With 9.2 mm plugs, the closest barrels have 1.0 mm between them on the left and 1.1 mm on the right.
+          Try pulling a CV plug with both adjacent jacks occupied. On the left panel, turn the LEVEL trims
+          with CLK patched.
+        </p>
+        <small>10 mm RATE and SHAPE · 12 mm EDIT · Fit study only · Do not drill from this sheet</small>
+      </div>
+      <footer>
+        <span>Panel study &nbsp; / &nbsp; Rastouille voice model at 8 kHz</span
+        ><span>10 mm RATE and SHAPE · 12 mm EDIT</span>
+      </footer>
+    </main>
+    <script>
+      'use strict';
+      const $ = (q) => document.querySelector(q),
+        all = (q) => [...document.querySelectorAll(q)];
+      const layouts = JSON.parse($('#geometry').textContent);
+      const duos = JSON.parse($('#duos').textContent);
+      const boards = new Map([...layouts, ...duos].map((g) => [g.id ?? g.n, g]));
+      const withX = () => $('#levelType').value === 'd9x';
+      const chosen = () => $('#levelType').value === 'd9' || withX();
+      const depth = [0.65, 0.38],
+        target = [1, 0];
+      let patchedX = true;
+      const comparingJacks = () => chosen() || $('#levelType').value === 'duos';
+      const visibleBoards = () => (chosen() ? [duos[0]] : comparingJacks() ? duos : layouts);
+      const titleOf = (id) =>
+        withX() ? 'D9X' : boards.get(id).middle ? id + ' jacks' : id === 2 ? 'Duo' : 'Trio';
+      const engine = new WebAssembly.Instance(
+        new WebAssembly.Module(Uint8Array.from(atob(wasm64), (c) => c.charCodeAt(0))),
+        { env: { exp2f: (x) => 2 ** x } },
+      ).exports;
+      engine.__wasm_call_ctors();
+      const amber = '#ffc36a',
+        paper = '#fbf6e6',
+        mint = '#84e7be',
+        colors = [mint, amber, '#9cc7ff'];
+      const modes = ['LFO', 'AD', 'RND', 'PING', 'CV'],
+        pots = ['Rate', 'Shape', 'Level'];
+      const env = (c) => [1, 3].includes(c.mode),
+        osc = (c) => c.mode === 0;
+      const patterns = (c) =>
+        osc(c)
+          ? ['Classic', 'Fold', 'Steps', 'FM', 'Morph', 'Drift']
+          : ['Classic', 'Bend', 'Double', 'Ratchet', 'Bounce', 'Vary'];
+      const repeat = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
+      const group = (x, y, content) => '<g transform="translate(' + x + ' ' + y + ')">' + content + '</g>';
+      const txt = (x, y, t, size, color = paper, spacing = 0.12) =>
+        '<text x="' +
+        x +
+        '" y="' +
+        y +
+        '" font-size="' +
+        size +
+        '" fill="' +
+        color +
+        '" letter-spacing="' +
+        spacing +
+        '">' +
+        t +
+        '</text>';
+      const circle = (x, y, r, fill, attr = '') =>
+        '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fill + '" ' + attr + '/>';
+      const rect = (x, y, w, h, r, fill, attr = '') =>
+        '<rect x="' +
+        x +
+        '" y="' +
+        y +
+        '" width="' +
+        w +
+        '" height="' +
+        h +
+        '" rx="' +
+        r +
+        '" fill="' +
+        fill +
+        '" ' +
+        attr +
+        '/>';
+      const path = (d, c, w, attr = '') =>
+        '<path d="' + d + '" stroke="' + c + '" stroke-width="' + w + '" fill="none" ' + attr + '/>';
+      const limit = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+      const gradient = (id, stops, radial = false) => {
+        const tag = radial ? 'radialGradient' : 'linearGradient';
+        return (
+          '<' +
+          tag +
+          ' id="' +
+          id +
+          '" ' +
+          (radial ? 'cx=".34" cy=".28" r=".75"' : 'x2=".68" y2="1"') +
+          '>' +
+          stops
+            .map((v, i) => '<stop offset="' + i / (stops.length - 1) + '" stop-color="' + v + '"/>')
+            .join('') +
+          '</' +
+          tag +
+          '>'
+        );
+      };
+
+      // Prices are in pence, without volume breaks. Each row is a complete control.
+      const levelOptions = {
+        full: {
+          diameter: 10,
+          price: 169 + 63,
+          note: 'Full-size LEVEL keeps direct access on every channel.',
+        },
+        micro: {
+          diameter: 7.7,
+          price: 169 + 75,
+          note: 'The same pots gain 1.15 mm of plug clearance for 12p more per channel.',
+        },
+        trim: {
+          diameter: 6,
+          price: 95,
+          note: 'A bare B100K shaft saves £1.37 per channel and moves up for more plug clearance. Check the new footprint.',
+        },
+        edit: {
+          diameter: 0,
+          price: 0,
+          note: 'Select a channel and turn EDIT for LEVEL. Push once for the usual parameter. The jacks use the extra space.',
+        },
+      };
+      const levelType = (id = active) => boards.get(id).style ?? $('#levelType').value;
+      const onEdit = (id = active) => levelType(id) === 'edit';
+      const money = (pence) => '£' + (pence / 100).toFixed(2);
+      function price() {
+        if (withX()) {
+          $('#printedChoice').textContent = 'Mini X · 4 HP + Mini Rastouille D9X · 8 HP';
+          $('#clockPath').textContent = '10 ms pulses · 5 V';
+          return;
+        }
+        const [left, right = left] = visibleBoards();
+        const level = levelOptions[levelType()];
+        const cost = (g) => {
+          const style = levelOptions[levelType(g.id ?? g.n)];
+          return [
+            1598,
+            g.n === 3 || (!chosen() && $('#reuse').checked) ? 3531 : 2424,
+            g.n * 2 * (169 + 63),
+            g.n * style.price,
+            jackPositions(geometry(g)).length * 38,
+          ];
+        };
+        const a = cost(left),
+          b = cost(right);
+        const sum = (row) => row.reduce((s, v) => s + v, 0);
+        const rows = ['CV input ADC', 'Output DAC', 'Rate + Shape', 'Level', 'Jack bodies'].map((name, i) => [
+          name,
+          a[i],
+          b[i],
+        ]);
+        rows.push(['Subtotal', sum(a), sum(b)], ['Per channel', sum(a) / left.n, sum(b) / right.n]);
+        for (const [name, g] of [
+          ['left', left],
+          ['right', right],
+        ])
+          all('.' + name + 'Name').forEach((e) => (e.textContent = titleOf(g.id ?? g.n)));
+        $('#cost2').textContent = money(sum(a));
+        $('#cost3').textContent = money(sum(b));
+        $('#clockPath').textContent = comparingJacks() ? 'CLK → unpatched TRIGs' : 'TRIG 1 → unpatched TRIGs';
+        $('#trade').textContent = chosen()
+          ? 'Two channels with 6 mm LEVEL trims, a shared clock and independent end-of-rise outputs.'
+          : comparingJacks()
+            ? 'Both add CLK and two end-of-rise outputs. Moving LEVEL to EDIT frees room for RST.'
+            : level.note;
+        $('#printedChoice').textContent = $('#levelType').selectedOptions[0].textContent;
+        $('#lines').innerHTML = rows
+          .map(
+            ([label, a, b]) =>
+              '<tr><td>' + label + '</td><td>' + money(a) + '</td><td>' + money(b) + '</td></tr>',
+          )
+          .join('');
+      }
+      function geometry(g) {
+        if (g.middle) return g;
+        if (levelType(g.n) === 'trim') return { ...g, potY: [...g.potY.slice(0, 2), g.trimY] };
+        return onEdit(g.n) ? { ...g, ...g.encoderLayout, potY: g.potY.slice(0, 2) } : g;
+      }
+      const barrel = () => +$('#barrel').value;
+      const columnJacks = (g) => !!g.middle || (g.n === 2 && onEdit(g.n));
+      const potRow = (g, row) => g.rowX?.[row] ?? g.potX;
+      function jackPositions(g) {
+        const columns = columnJacks(g);
+        const positions = g.jackY.flatMap((row, i) =>
+          row.map((y, j) => ({
+            x: g.jackX[j],
+            y,
+            label: g.sockets[columns ? i : j],
+            channel: columns ? j : i,
+            middle: false,
+          })),
+        );
+        for (const [name, x, y] of g.middle ?? []) {
+          const [label, ch] = name.split(' ');
+          positions.push({ x, y, label, channel: ch ? +ch - 1 : null, middle: true });
+        }
+        return positions;
+      }
+      function panel(g) {
+        const n = g.id ?? g.n,
+          dual = g.n === 2,
+          w = g.hp * 5.08 - 0.3,
+          paint = (k) => 'url(#' + k + n + ')';
+        const chrome = paint('chrome'),
+          steel = paint('steel'),
+          shadow = paint('shadow');
+        let s =
+          '<defs>' +
+          gradient('metal' + n, ['#292c2c', '#202323', '#161a19']) +
+          gradient('chrome' + n, ['#fbf8e9', '#868684', '#fffdf4', '#777978', '#e6e2d9', '#767872']) +
+          gradient('steel' + n, ['#fffcf4', '#a6a6a1', '#f4f4ee', '#b0afaa']) +
+          gradient('cream' + n, ['#fffef2', '#f4efdf', '#cdc6b5'], true) +
+          gradient('honey' + n, ['#ffdf95', '#ffbd53', '#d68c24'], true) +
+          gradient('shadow' + n, ['#191b1d', '#a9a9a3']) +
+          gradient('light' + n, ['#fff1c1', '#ffbc4c', '#d3731f'], true) +
+          '</defs>';
+        s += rect(0.1, 0.1, w - 0.2, 128.3, 0.3, paint('metal'), 'stroke="#535857" stroke-width=".2"');
+        s += '<g font-family="Helvetica Neue,Arial,sans-serif" text-anchor="middle" font-weight="700">';
+        const screw =
+          circle(0, 0.18, 2.7, '#090a0a') +
+          circle(0, 0, 2.5, chrome) +
+          circle(0, 0, 2.05, steel) +
+          '<path d="M-1 0l.5-.87h1L1 0l-.5.87h-1Z" fill="#232726"/>';
+        for (let x of [7.5, 7.5 + (g.hp - 3) * 5.08]) for (let y of [3, 125.5]) s += group(x, y, screw);
+        s +=
+          txt(w / 2, 4.92, 'RASTOUILLE', dual ? 2.7 : 3.55, paper, 0.13) +
+          txt(w / 2, 7.7, dual ? 'M I N I   /   2' : 'M I N I   /   3', 1.85, amber, 0.12);
+        if (!dual)
+          for (let side of [-1, 1])
+            s += group(w / 2 + side * 16.5, 4.1, path('M-3 0H-2L-1 -1.65 0 1.65 1 0H3', amber, 0.3));
+        s += txt(w / 2, 126.12, 'MODUL.ARCORE', dual ? 1.83 : 2.1, paper, 0.1);
+        s += group(
+          ...g.lcd,
+          rect(-17.54, -9.98, 35.08, 19.96, 2.45, '#070d10', 'stroke="#555c5b" stroke-width=".27"') +
+            '<g id="lcd' +
+            n +
+            '" font-family="SFMono-Regular,Consolas,monospace"></g>',
+        );
+        const rib = (r, count, c) =>
+          repeat(count, (i) =>
+            path('M0 -' + (r - 0.12) + 'v.73', c, 0.24, 'transform="rotate(' + (360 * i) / count + ')"'),
+          );
+        const line = 'class="rim" stroke="#69685f" stroke-width=".19"';
+        s += group(
+          g.edit[0],
+          g.edit[1],
+          '<g tabindex="0" role="button" aria-label="Turn or press Edit" data-edit="' +
+            n +
+            '"><title>Drag to edit · Press for the next field</title>' +
+            circle(0, 0.55, 6.32, '#0009') +
+            circle(0, 0, 6, '#151616', line) +
+            rib(6, 48, '#93938e') +
+            circle(0, 0, 5.08, chrome) +
+            circle(0, 0, 4.6, steel) +
+            '<g id="dimple' +
+            n +
+            '">' +
+            circle(0, -2.83, 0.81, shadow) +
+            '</g>' +
+            txt(0, dual ? 8.15 : 9.06, 'EDIT', 1.95, amber) +
+            '</g>',
+        );
+        g.keys.forEach(([x, y], i) => {
+          s += group(
+            x,
+            y,
+            '<g class="key" role="button" tabindex="0" aria-label="Select channel ' +
+              (i + 1) +
+              ' or cycle mode" data-key="' +
+              n +
+              '-' +
+              i +
+              '">' +
+              rect(-4, -4, 8, 8, 1.8, 'none', 'id="sel' + n + i + '" stroke-width=".36"') +
+              rect(-3.5, -3.5, 7, 7, 1.4, '#0b0d0e', line) +
+              rect(-2.87, -2.87, 5.74, 5.74, 1, paint('light'), 'id="led' + n + i + '"') +
+              txt(0, 1.12, i + 1, 3.22, '#1c1a14', 0) +
+              '</g>',
+          );
+        });
+        g.potX.forEach((x, i) => {
+          if (i && !onEdit(n) && !g.middle) {
+            const mx = (x + g.potX[i - 1]) / 2;
+            s += path('M' + mx + ' ' + (dual ? 49 : 42) + 'V' + (g.potY[2] - 3.4), '#747975', 0.12);
+            s += txt(mx, g.potY[2] + 0.64, 'LEVEL', 1.72, amber, 0.045);
+          }
+          g.potY.forEach((y, j) => {
+            const x = potRow(g, j)[i];
+            const level = j === 2,
+              id = 'p' + n + i + j;
+            const diameter = level ? levelOptions[levelType(n)].diameter : 10;
+            const trim = level && levelType(n) === 'trim';
+            const ticks = repeat(21, (k) =>
+              path(
+                'M0 -5.57V-' + (k % 5 ? 6.07 : 6.62),
+                k === 10 || level ? amber : '#e5e5dc',
+                k % 5 ? 0.15 : 0.34,
+                'transform="rotate(' + (k - 10) * (trim ? 14 : 15) + ')"',
+              ),
+            );
+            s += group(
+              x,
+              y,
+              '<g role="slider" tabindex="0" id="' +
+                id +
+                '" aria-label="Channel ' +
+                (i + 1) +
+                ' ' +
+                pots[j] +
+                '" aria-valuemin="0" aria-valuemax="100" data-pot="' +
+                n +
+                '-' +
+                i +
+                '-' +
+                j +
+                '">' +
+                circle(0, 0, 7, 'transparent') +
+                '<g transform="scale(' +
+                diameter / 10 +
+                ')">' +
+                ticks +
+                circle(0.16, 0.68, 5.21, '#0008') +
+                circle(0, 0, 5, '#080b0c', line) +
+                rib(5, trim ? 40 : 36, '#555453') +
+                circle(0, 0, 4.12, trim ? '#333737' : paint(level ? 'honey' : 'cream')) +
+                path(
+                  'M0 -3.97V-1.42',
+                  trim ? paper : '#27251f',
+                  trim ? 1.1 : 0.68,
+                  'stroke-linecap="round" class="pointer"',
+                ) +
+                '</g></g>' +
+                (level ? txt(-5.4, 5.28, '−', 2.4, amber) + txt(5.4, 5.28, '+', 2.4, amber) : '') +
+                (level
+                  ? g.middle
+                    ? txt(0, 6.35, 'LEVEL', 1.85, amber)
+                    : ''
+                  : txt(0, 7.8, pots[j].toUpperCase(), 2.15, paper)),
+            );
+          });
+        });
+        const socket =
+          circle(0, 0.25, 4.51, '#050505') +
+          '<polygon points="4.58,0 2.29,3.966 -2.29,3.966 -4.58,0 -2.29,-3.966 2.29,-3.966" fill="' +
+          chrome +
+          '" stroke="#090a0a" stroke-width=".19"/>' +
+          circle(0, 0, 3.55, shadow) +
+          circle(0, 0, 3.13, chrome) +
+          circle(0, 0, 2.51, '#252828') +
+          circle(0, 0.19, 2.03, '#060808');
+        const columns = columnJacks(g);
+        let wires = '';
+        const positions = jackPositions(g);
+        for (const { x, y, label, channel, middle } of positions) {
+          const gate = label === 'EOR',
+            output = label === 'OUT';
+          const ink = gate ? mint : output ? amber : paper;
+          const name = label + (channel === null ? '' : ' ' + (channel + 1));
+          if (gate || output) {
+            s += group(
+              x,
+              y,
+              rect(
+                -5.17,
+                -4.87,
+                10.34,
+                9.74,
+                1.6,
+                gate ? 'none' : ink,
+                gate ? 'stroke="' + ink + '" stroke-width=".3"' : '',
+              ),
+            );
+          }
+          s += group(x, y, '<g data-jack="' + name + '"><title>' + name + '</title>' + socket + '</g>');
+          if (middle) {
+            s += txt(x, y - 5.77, name, 2.1, ink, 0.07);
+          } else if (g.middle) {
+            s += group(
+              channel ? w - 2.0 : 2.0,
+              y,
+              '<g transform="rotate(-90)">' + txt(0, 0.72, label, 2.04, ink, 0.12) + '</g>',
+            );
+          }
+          const overlap = positions.some(
+            (p) => (p.x !== x || p.y !== y) && Math.hypot(p.x - x, p.y - y) < barrel() - 1e-6,
+          );
+          const cx = overlap ? '#ff624e' : channel === null ? colors[2] : colors[channel];
+          wires += group(
+            x,
+            y,
+            '<g transform="scale(' +
+              barrel() / 9.2 +
+              ')" ' +
+              (overlap ? 'class="overlap"' : '') +
+              '>' +
+              circle(0, 0, 4.6, cx) +
+              circle(0, 0, 3.89, '#252929') +
+              circle(0, 0, 3.36, cx) +
+              circle(0, 0, 1.88, '#0e1111') +
+              '</g>',
+          );
+        }
+        if (g.middle) {
+          g.jackX.forEach((x, j) => {
+            s += txt(x, 121.42, 'CH ' + (j + 1), 1.96, paper);
+          });
+          if (onEdit(n)) s += txt(w / 2, 69.9, '± LVL', 1.8, amber, 0.03);
+        } else {
+          g.jackY.forEach((row, i) => {
+            if (columns) {
+              s += txt(w / 2, row[0] + 0.72, g.sockets[i], 2.08, i === 2 ? amber : paper);
+              if (i === 0) g.jackX.forEach((x, j) => (s += txt(x, row[0] - 6.3, 'CH ' + (j + 1), 2.02)));
+              return;
+            }
+            const a = dual ? 1.65 : 1.82;
+            s += group(
+              a,
+              row[0],
+              rect(-1.16, -1.67, 2.32, 3.34, 0.6, paper) + txt(0, 0.86, i + 1, 2.27, '#111', 0),
+            );
+          });
+          if (!columns)
+            g.sockets.forEach((label, j) => {
+              const y = dual ? (j === 1 ? 92.27 : 95.74) : g.jackY[0][j] - 5.45;
+              s += txt(g.jackX[j], y, label, dual ? 1.87 : 1.82, j === 3 ? mint : j === 2 ? amber : paper);
+            });
+        }
+        s += '<g class="wires">' + wires + '</g></g>';
+        return (
+          '<article><button class="pick" data-choice="' +
+          n +
+          '"><span>' +
+          (withX() ? 'D9X  /  DUO' : chosen() ? 'D9  /  DUO' : titleOf(n).toUpperCase()) +
+          '</span>' +
+          g.hp +
+          ' HP</button>' +
+          '<svg xmlns="http://www.w3.org/2000/svg" class="panel" id="panel' +
+          n +
+          '" aria-label="' +
+          g.n +
+          ' channel Mini Rastouille" viewBox="0 0 ' +
+          w +
+          ' 128.5" style="aspect-ratio:' +
+          w +
+          '/128.5">' +
+          s +
+          '</svg>' +
+          '<div class="meta"><span>' +
+          (g.middle ? (onEdit(n) ? 'LEVEL on EDIT' : '6 mm LEVEL') : w.toFixed(2) + ' mm') +
+          '</span><span>' +
+          (g.middle
+            ? onEdit(n)
+              ? 'CLK + RST'
+              : chosen()
+                ? '9 JACKS'
+                : 'CLK'
+            : positions.length + ' jacks') +
+          '</span></div></article>'
+        );
+      }
+
+      function xPanel() {
+        const metal = (k) => 'url(#' + k + '9)';
+        const nut =
+          circle(0, 0.18, 2.7, '#090a0a') +
+          circle(0, 0, 2.5, metal('chrome')) +
+          circle(0, 0, 2.05, metal('steel')) +
+          '<path d="M-1 0l.5-.87h1L1 0l-.5.87h-1Z" fill="#232726"/>';
+        const x = 10.01;
+        let s =
+          rect(0.1, 0.1, 19.82, 128.3, 0.3, metal('metal'), 'stroke="#535857" stroke-width=".2"') +
+          group(7.5, 3, nut) +
+          group(7.5, 125.5, nut) +
+          txt(x, 10.15, 'MINI X', 2.92, amber, 0.12) +
+          txt(x, 120.93, 'MODUL.ARCORE', 1.69, paper, 0.02) +
+          path('M3.5 56.9H16.52', '#767c76', 0.17);
+        for (const [i, y] of [22, 44].entries()) {
+          const ticks = repeat(11, (k) =>
+            path(
+              'M0 -5.9V-' + (k % 5 ? 6.62 : 7.35),
+              k === 5 ? amber : paper,
+              k % 5 ? 0.21 : 0.38,
+              'transform="rotate(' + (k - 5) * 30 + ')"',
+            ),
+          );
+          const knob =
+            circle(0.16, 0.68, 5.21, '#0008') +
+            circle(0, 0, 5, '#080b0c', 'class="rim" stroke="#525651" stroke-width=".15"') +
+            repeat(36, (k) => path('M0 -4.43V-4.9', '#686763', 0.19, 'transform="rotate(' + k * 10 + ')"')) +
+            circle(0, 0, 4.12, metal('honey')) +
+            path('M0 -3.97V-1.42', '#27251f', 0.68, 'stroke-linecap="round" class="pointer"');
+          s += group(
+            x,
+            y,
+            '<g id="xpot' +
+              i +
+              '" data-pot="9-' +
+              i +
+              '-3" role="slider" aria-label="MOD ' +
+              (i + 1) +
+              ' depth" aria-valuemin="0" aria-valuemax="100" tabindex="0">' +
+              circle(0, 0, 7, 'transparent') +
+              ticks +
+              knob +
+              '</g>' +
+              txt(0, 8.85, 'MOD ' + (i + 1), 2.29, colors[i]),
+          );
+        }
+        let wires = '';
+        const socket = $('#panel9 [data-jack]').innerHTML.replace(/<title>.*?<\/title>/, '');
+        for (const [i, y] of [71, 91, 111].entries()) {
+          const name = i ? 'GATE ' + i : 'CV X',
+            c = i ? colors[i - 1] : paper;
+          s += group(
+            x,
+            y,
+            txt(0, -6.84, name, 2.28, c) +
+              (i ? rect(-5.3, -5.3, 10.6, 10.6, 1.3, 'none', 'stroke="' + c + '" stroke-width=".33"') : '') +
+              '<g data-jack="' +
+              name +
+              '" ' +
+              (i ? '' : 'tabindex="0" role="button" aria-label="Toggle CV X patch" id="xJack"') +
+              '><title>' +
+              name +
+              '</title>' +
+              socket +
+              (i ? '' : circle(0, 0, 1.17, '#9cc7ff', 'id="cvLight"')) +
+              '</g>',
+          );
+          wires += group(
+            x,
+            y,
+            '<g transform="scale(' +
+              barrel() / 9.2 +
+              ')">' +
+              circle(0, 0, 4.6, i ? c : colors[2]) +
+              circle(0, 0, 3.89, '#252929') +
+              circle(0, 0, 3.36, i ? c : colors[2]) +
+              circle(0, 0, 1.88, '#0e1111') +
+              '</g>',
+          );
+        }
+        return (
+          '<article class="xside"><div class="pick">X &nbsp; / &nbsp; 4 HP</div><svg xmlns="http://www.w3.org/2000/svg" id="panelX" class="panel" viewBox="0 0 20.02 128.5" style="aspect-ratio:20.02/128.5" aria-label="Mini X expander"><g font-family="Helvetica Neue,Arial,sans-serif" text-anchor="middle" font-weight="700">' +
+          s +
+          '<g class="wires">' +
+          wires +
+          '</g></g></svg><div class="meta">3 JACKS</div></article>'
+        );
+      }
+      function syncX() {
+        $('#volts').textContent = patchedX
+          ? (+$('#cvx').value > 0 ? '+' : '') + (+$('#cvx').value).toFixed(2) + ' V'
+          : 'Open';
+        $('#plugX').textContent = patchedX ? 'Unplug' : 'Patch';
+        $('#cvx').disabled = !patchedX;
+        $('#cvLight').setAttribute('opacity', patchedX ? 1 : 0);
+        $('#xJack').setAttribute('aria-pressed', patchedX);
+        for (const i of [0, 1]) {
+          const knob = $('#xpot' + i),
+            cv = current().voices[i].mode === 4;
+          knob.setAttribute('aria-valuenow', Math.round(depth[i] * 100));
+          knob.querySelector('.pointer').setAttribute('transform', 'rotate(' + (depth[i] - 0.5) * 300 + ')');
+          $('#depth' + i).textContent = Math.round(depth[i] * 100) + '%';
+          $('#target' + i).disabled = cv;
+          $('#target' + i).selectedIndex = cv ? 3 : target[i];
+        }
+      }
+      function gateTrace(v, i, c) {
+        const samples = v.gates;
+        let d = 'M0 ' + (samples[0] ? 2 : 14),
+          count = samples[0];
+        for (let j = 1; j < samples.length; j++)
+          if (samples[j] !== samples[j - 1]) {
+            d += 'H' + ((j * 500) / samples.length).toFixed(3) + 'V' + (samples[j] ? 2 : 14);
+            count += samples[j];
+          }
+        return (
+          '<div class="gateName" style="color:' +
+          c +
+          '">GATE ' +
+          (i + 1) +
+          ' · ' +
+          $('#gate' + i).selectedOptions[0].textContent +
+          ' · ' +
+          count +
+          ($('#gate' + i).selectedIndex === 3
+            ? count === 1
+              ? ' interval'
+              : ' intervals'
+            : count === 1
+              ? ' pulse'
+              : ' pulses') +
+          '</div>' +
+          '<svg class="digital" viewBox="0 0 500 17" preserveAspectRatio="none">' +
+          path(d + 'H500', c, 1.4, 'vector-effect="non-scaling-stroke"') +
+          path('M0 0V17', '#fff9', 1.25, 'class="playhead"') +
+          '</svg>'
+        );
+      }
+      $('#cvx').oninput = () => update();
+      $('#plugX').onclick = () => {
+        patchedX = !patchedX;
+        update();
+      };
+      for (const i of [0, 1]) {
+        $('#target' + i).onchange = (e) => {
+          target[i] = e.target.selectedIndex;
+          update();
+        };
+        $('#gate' + i).onchange = () => update();
+      }
+
+      const states = {};
+      let active = 9,
+        bpm = 120,
+        phase = 0,
+        paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const period = () => Math.round(480000 / bpm);
+      const selected = () => states[active].voices[states[active].channel];
+      const current = () => states[active];
+      function voice(mode, rate, shape, level, link = 0, model = 0, value = 0, source = -1) {
+        return { mode, p: [rate, shape, level], link, model, value, source, hold: 0 };
+      }
+      function loadPreset(n, k) {
+        const presets = [
+          [voice(3, 0.39, 2 / 9, 0.97), voice(3, 0.61, 0.32, 0.11, 1), voice(0, 0.52, 0.33, 0.84)],
+          [
+            voice(3, 0.39, 0.45, 0.95, 0, 4, 75),
+            voice(1, 0.43, 0.3, 0.85, 1, 2, 70),
+            voice(1, 0.48, 0.27, 0.15, 2, 3, 50),
+          ],
+          [
+            voice(2, 0.64, 0.04, 0.96, 0, 0, 4),
+            voice(4, 0.17, 0.32, 0.94, 0, 0, 0, 0),
+            voice(0, 0.42, 0.68, 0.85, 0, 2, 59),
+          ],
+        ];
+        states[n] = {
+          voices: presets[k].slice(0, boards.get(n).n),
+          channel: 0,
+          preset: k,
+          field: 0,
+          turn: 0,
+        };
+        compute(n);
+      }
+      function compute(n) {
+        const { voices } = states[n];
+        voices.forEach((v, i) => {
+          if (!i || !env(v) || !env(voices[i - 1])) v.link = 0;
+          engine.channel(i, v.mode, ...v.p, v.link, v.model, v.value, v.source, v.hold, 0);
+          const x = withX() && n === 9 && patchedX ? depth[i] * +$('#cvx').value : 0;
+          v.rate = limit(v.p[0] + (target[i] === 0 && v.mode !== 4 ? x / 10 : 0));
+          if (i < 2)
+            engine.expand(
+              i,
+              withX() && n === 9 && patchedX,
+              +$('#cvx').value,
+              depth[i],
+              target[i],
+              $('#gate' + i).selectedIndex,
+            );
+        });
+        engine.project(voices.length, period());
+        voices.forEach((v, i) => {
+          v.samples = new Float32Array(engine.memory.buffer, engine.samples(i), 4 * period()).slice();
+          if (withX()) v.gates = new Uint8Array(engine.memory.buffer, engine.gates(i), 4 * period()).slice();
+          v.peak = engine.peak(i);
+          v.path = wavePath(v.samples);
+          v.p.forEach((p, j) => {
+            const pot = $('#p' + n + i + j);
+            if (j === 2 && onEdit(n)) return;
+            const sweep = j === 2 && levelType(n) === 'trim' ? 280 : 300;
+            pot.setAttribute('aria-valuenow', Math.round(100 * p));
+            pot.querySelector('.pointer').setAttribute('transform', 'rotate(' + (p - 0.5) * sweep + ')');
+          });
+        });
+      }
+      function wavePath(samples) {
+        // Display the extrema of each pixel column, preserving their order in time.
+        const len = samples.length,
+          cols = 500;
+        let p = '';
+        for (let x = 0; x < cols; x++) {
+          const a = Math.floor((x * len) / cols),
+            b = Math.floor(((x + 1) * len) / cols);
+          let min = a,
+            max = a;
+          for (let k = a + 1; k < b; k++) {
+            if (samples[k] < samples[min]) min = k;
+            if (samples[k] > samples[max]) max = k;
+          }
+          p += (x ? 'L' : 'M') + x + ' ' + (50 - samples[Math.min(min, max)] * 9.5).toFixed(2);
+          if (min !== max) p += 'V' + (50 - samples[Math.max(min, max)] * 9.5).toFixed(2);
+        }
+        return p;
+      }
+      function speed(v) {
+        const r = v.rate;
+        if (v.mode === 1) return Math.round(8000 * 2 ** (-10 * r)) + ' ms';
+        if (v.mode === 4) return v.hold ? 'Hold' : 'Live';
+        return (
+          v.mode === 3
+            ? ['÷8', '÷4', '÷3', '÷2', '×1', '×2', '×3', '×4', '×8']
+            : ['÷8', '÷4', '÷2', '×1', '×2', '×3', '×4']
+        )[Math.min(v.mode === 3 ? 8 : 6, Math.floor(r * (v.mode === 3 ? 9 : 7)))];
+      }
+      function route(v, i) {
+        if (withX() && v.mode === 4)
+          return (v.source < 0 ? 'CV ' + (i + 1) : 'OUT ' + (v.source + 1)) + (patchedX ? ' + CV X' : '');
+        if (v.mode === 4) return v.source < 0 ? 'CV ' + (i + 1) + ' · 0 V' : 'OUT ' + (v.source + 1);
+        if (v.link) return i + (v.link === 1 ? ' ↑ Rise' : ' ↓ Fall');
+        return i ? 'Follow 1' : 'Clock';
+      }
+      function lcd(n) {
+        const { voices, channel, turn } = states[n];
+        let s = '';
+        voices.forEach((v, i) => {
+          const y = ((i + 0.5) * 16) / voices.length - 8,
+            c = colors[i],
+            h = voices.length === 2 ? 6.3 : 4.3;
+          s += group(
+            0,
+            y,
+            (i === channel ? '<path d="M-15.78 -.65l.9 .65 -.9 .65Z" fill="' + amber + '"/>' : '') +
+              txt(-14, 0.75, i + 1, 2.1, c, 0) +
+              txt(-10, 0.73, modes[v.mode], 1.85, c, 0) +
+              txt(
+                13.13,
+                0.66,
+                onEdit(n) ? Math.round(v.p[2] * 200 - 100) + '%' : speed(v),
+                speed(v).length > 5 ? 1.39 : 1.63,
+                paper,
+                0,
+              ) +
+              path('M-7 0H10', '#364143', 0.12) +
+              '<g transform="translate(-7 ' +
+              -h / 2 +
+              ') scale(.034 ' +
+              h / 100 +
+              ')">' +
+              path(v.path, c, 1.04, 'vector-effect="non-scaling-stroke"') +
+              '</g>' +
+              '<circle class="scan" data-n="' +
+              n +
+              '" data-i="' +
+              i +
+              '" data-h="' +
+              h +
+              '" r=".36" fill="#fff"/>',
+          );
+          $('#sel' + n + i).setAttribute('stroke', i === channel ? amber : 'none');
+          $('#led' + n + i).setAttribute('opacity', i === channel ? 1 : 0.63);
+        });
+        $('#lcd' + n).innerHTML = s;
+        $('#dimple' + n).setAttribute('transform', 'rotate(' + turn * 12 + ')');
+      }
+      function traces() {
+        const { voices, channel } = current();
+        const el = $('#traces');
+        el.className = voices.length === 3 ? 'trio' : '';
+        $('#output').textContent = withX() ? 'OUT + GATE' : titleOf(active) + ' · OUT 1–' + voices.length;
+        $('#span').textContent = '4 beats · ' + (period() / 2000).toFixed(2) + ' s';
+        el.innerHTML = voices
+          .map((v, i) => {
+            const c = colors[i];
+            const grid = repeat(17, (j) =>
+              path('M' + j * 31.25 + ' 0v100', j % 4 ? '#222f30' : '#3e4c4a', 0.9),
+            );
+            const title = modes[v.mode] + (v.model ? ' · ' + patterns(v)[v.model] : '') + ' ' + speed(v);
+            return (
+              '<button class="trace ' +
+              (i === channel ? 'focus' : '') +
+              '" data-trace="' +
+              i +
+              '"><div class="row"><span class="unit" style="color:' +
+              c +
+              '">' +
+              (i + 1) +
+              ' &nbsp;' +
+              title +
+              '</span><span>' +
+              route(v, i) +
+              '</span></div>' +
+              '<svg viewBox="0 0 500 100" preserveAspectRatio="none">' +
+              grid +
+              path('M0 50h500', '#647371', 0.9) +
+              '<path d="' +
+              v.path +
+              'L499 50H0Z" fill="' +
+              c +
+              '" opacity=".08"/>' +
+              path(v.path, c, 1.9, 'vector-effect="non-scaling-stroke" stroke-linejoin="round"') +
+              (comparingJacks() && v.peak >= 0
+                ? group(
+                    (499 * v.peak) / v.samples.length,
+                    0,
+                    '<title>First EOR ' +
+                      (i + 1) +
+                      ' at ' +
+                      Math.round(v.peak / 8) +
+                      ' ms</title>' +
+                      path('M0 0V100', mint, 1, 'stroke-dasharray="3 4" class="eor"') +
+                      '<path d="M-5 0H5L0 9Z" fill="' +
+                      mint +
+                      '"/>',
+                  )
+                : '') +
+              path('M0 0V100', '#fff9', 1.25, 'class="playhead"') +
+              '</svg>' +
+              (withX() ? gateTrace(v, i, c) : '') +
+              '</button>'
+            );
+          })
+          .join('');
+        const a = voices[0],
+          b = voices[1];
+        let message = '';
+        if (b.link === 1 && a.peak >= 0)
+          message =
+            'Channel 1 peaks at <b>' +
+            Math.round(a.peak / 8) +
+            ' ms</b> and starts channel 2. Drag <b>SHAPE 1</b> to move both events together.';
+        else if (b.link === 2)
+          message =
+            'Channel 2 starts when the first envelope finishes. A retrigger can interrupt the first envelope before it finishes.';
+        else if (b.mode === 4 && b.source === 0)
+          message =
+            'Channel 2 reads OUT 1 internally. Turn <b>RATE 2</b> for slower rises and <b>SHAPE 2</b> for slower falls.';
+        else
+          message =
+            'The test clock feeds every channel. With adjacent AD or PING channels, set <b>Start</b> to link their envelopes.';
+        if (withX()) {
+          syncX();
+          message = patchedX
+            ? 'Drag <b>MOD 1</b> or <b>MOD 2</b> to adjust depth. Click the CV X jack to unplug it.'
+            : '<b>CV X is open.</b> Both depth knobs are idle. Gate outputs keep running independently.';
+        }
+        $('#explain').innerHTML = message;
+      }
+      function parameter(v) {
+        if (v.mode === 2) return ['Loop', 0, 16, 1, v.value ? v.value + ' steps' : 'Free'];
+        if (v.mode === 4) return ['Offset', -50, 50, 1, (v.value / 10).toFixed(1) + ' V'];
+        if (v.model) {
+          const name = (
+            osc(v)
+              ? ['', 'Drive', 'Steps', 'FM depth', 'Sweep', 'Drift']
+              : ['', 'Bend', 'Second peak', 'Count', 'Rebound', 'Variation']
+          )[v.model];
+          let val = v.value + '%';
+          if (env(v) && v.model === 3) val = 2 + Math.round(0.06 * v.value) + ' hits';
+          if (osc(v) && v.model === 2)
+            val = v.value ? 16 - Math.round((Math.max(0, v.value - 5) * 14) / 95) + ' steps' : 'Off';
+          return [name, 0, 100, 5, val];
+        }
+        return osc(v) ? ['Phase', 0, 355, 5, v.value + '°'] : ['Curve', -100, 100, 5, v.value + '%'];
+      }
+      function choices() {
+        const v = selected(),
+          i = current().channel;
+        const f = [['Mode', modes, v.mode, 'mode']];
+        if (env(v) || osc(v)) f.push(['Shape', patterns(v), v.model, 'model']);
+        if (env(v))
+          f.push([
+            'Start',
+            [
+              v.mode === 3 ? 'Cycle' : 'Trigger',
+              ...(i && env(current().voices[i - 1]) ? [i + ' ↑ Rise', i + ' ↓ Fall'] : []),
+            ],
+            v.link,
+            'link',
+          ]);
+        if (v.mode === 4) {
+          const sources = [
+            -1,
+            ...current()
+              .voices.map((_, k) => k)
+              .filter((k) => k !== i),
+          ];
+          f.push(
+            [
+              'Input',
+              sources.map((k) => (k < 0 ? 'CV ' + (i + 1) + ' · 0 V' : 'OUT ' + (k + 1))),
+              sources.indexOf(v.source),
+              'source',
+              sources,
+            ],
+            ['Capture', ['Live', 'Hold'], v.hold, 'hold'],
+          );
+        }
+        return f;
+      }
+      function fields() {
+        const v = selected(),
+          s = current(),
+          f = choices();
+        const levelField = onEdit() && s.field === 0;
+        const percent = Math.round(v.p[2] * 200 - 100);
+        const [title, min, max, step, label] = levelField
+          ? ['Level', -100, 100, 1, percent + '%']
+          : parameter(v);
+        $('#current').textContent = titleOf(active) + ' / channel ' + (s.channel + 1);
+        $('#channels').innerHTML = repeat(
+          s.voices.length,
+          (i) =>
+            '<button data-voice="' +
+            i +
+            '" aria-pressed="' +
+            (s.channel === i) +
+            '">' +
+            (i + 1) +
+            '</button>',
+        );
+        $('#fields').innerHTML = f
+          .map(
+            ([name, options, k, field], j) =>
+              '<label><small>' +
+              (s.field === j + (onEdit() ? 2 : 1) ? '► ' : '') +
+              name +
+              '</small><select data-field="' +
+              field +
+              '">' +
+              options
+                .map((t, r) => '<option ' + (r === k ? 'selected' : '') + '>' + t + '</option>')
+                .join('') +
+              '</select></label>',
+          )
+          .join('');
+        $('#parameter').textContent = (s.field > (onEdit() ? 1 : 0) ? '' : '► ') + 'EDIT · ' + title;
+        const input = $('#amount');
+        input.min = min;
+        input.max = max;
+        input.step = step;
+        input.value = levelField ? percent : v.value;
+        $('#value').textContent = label;
+      }
+      function refresh() {
+        all('[data-choice]').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.choice === active));
+        const s = current();
+        $('#preset').selectedIndex = s.preset;
+        const g = geometry(boards.get(active));
+        const plugs = jackPositions(g).map(({ x, y }) => [x, y]);
+        const bottomRadius = onEdit() ? 5 : levelOptions[levelType()].diameter / 2;
+        const xs = potRow(g, g.potY.length - 1);
+        const m = [
+          Math.min(
+            ...xs.map(
+              (x, i) =>
+                Math.hypot(x - potRow(g, g.potY.length - 2)[i], g.potY.at(-1) - g.potY.at(-2)) -
+                5 -
+                bottomRadius,
+            ),
+          ),
+          Math.min(
+            ...plugs.flatMap(([x, y]) =>
+              xs.map((p) => Math.hypot(x - p, y - g.potY.at(-1)) - barrel() / 2 - bottomRadius),
+            ),
+          ),
+          Math.min(
+            ...plugs.flatMap(([x, y], i) =>
+              plugs.slice(i + 1).map(([a, b]) => Math.hypot(x - a, y - b) - barrel()),
+            ),
+          ),
+        ];
+        $('.measurements').innerHTML = [
+          onEdit() ? 'Rate to shape' : 'Shape to level',
+          onEdit() ? 'Shape to plug' : 'Level to plug',
+          m[2] < -1e-6 ? 'Plug overlap' : 'Plug to plug',
+        ]
+          .map(
+            (l, i) =>
+              '<div class="' +
+              (m[i] < -1e-6 ? 'collision' : '') +
+              '"><small>' +
+              l +
+              '</small><strong>' +
+              Math.abs(m[i]).toFixed(2) +
+              ' mm</strong></div>',
+          )
+          .join('');
+        $('#patchNote').textContent = g.middle
+          ? (onEdit()
+              ? 'Select a channel and turn EDIT for LEVEL. '
+              : 'Each LEVEL trim sets depth and polarity. ') +
+            'Dotted lines mark the first end of rise (EOR) on each trace. The test clock feeds both unpatched triggers. The jack overlay checks fit only.'
+          : '';
+        if (withX())
+          $('#patchNote').textContent =
+            'Host gaps above. X has 12 mm between knobs and ' +
+            (20 - barrel()).toFixed(1) +
+            ' mm between plugs. Gate pulses follow envelope events or the clock. The threshold option stays high when the output magnitude exceeds 2.5 V. The plug overlay only checks fit.';
+        visibleBoards().forEach((b) => lcd(b.id ?? b.n));
+        traces();
+        fields();
+        cursor();
+      }
+      function select(n, i) {
+        active = n;
+        if (i !== undefined && i !== current().channel) {
+          current().channel = i;
+          current().field = 0;
+        }
+        refresh();
+      }
+      function update() {
+        compute(active);
+        refresh();
+      }
+      function change(field, k) {
+        const v = selected();
+        const focus = document.activeElement?.dataset.field;
+        if (field === 'mode') {
+          v.mode = k;
+          v.value = v.model = v.link = v.hold = 0;
+          v.source = k === 4 ? current().channel - 1 : -1;
+        } else if (field === 'model') {
+          v.model = k;
+          v.value = [0, 80, 65, 60, 75, 80][k];
+        } else if (field === 'source') {
+          v.source = choices().find((f) => f[3] === field)[4][k];
+        } else v[field] = k;
+        update();
+        if (focus) $('#fields [data-field="' + focus + '"]')?.focus({ preventScroll: true });
+      }
+      function press(n, i) {
+        if (active === n && current().channel === i) {
+          current().field = 0;
+          change('mode', (selected().mode + 1) % 5);
+        } else select(n, i);
+      }
+      function edit(n, steps) {
+        active = n;
+        const s = current(),
+          f = choices();
+        if (steps === 0) {
+          s.field = (s.field + 1) % (f.length + (onEdit() ? 2 : 1));
+          refresh();
+          return;
+        }
+        s.turn += steps;
+        if (onEdit() && !s.field) {
+          const percent = Math.round(selected().p[2] * 200 - 100);
+          setPot(n, s.channel, 2, (percent + steps * 2 + 100) / 200);
+        } else if (s.field === (onEdit() ? 1 : 0)) {
+          const [name, min, max, step] = parameter(selected());
+          change('value', limit(selected().value + steps * step, min, max));
+        } else {
+          const [, options, k, key] = f[s.field - (onEdit() ? 2 : 1)];
+          change(key, (((k + steps) % options.length) + options.length) % options.length);
+        }
+      }
+      function setPot(n, i, j, val) {
+        active = n;
+        current().channel = i;
+        current().field = 0;
+        if (j === 3) {
+          depth[i] = limit(val);
+          update();
+          return;
+        }
+        selected().p[j] = limit(val);
+        update();
+        const labels = selected().mode === 4 ? ['Rise', 'Fall', 'Gain'] : pots;
+        const value =
+          j === 2 ? Math.round((selected().p[j] * 2 - 1) * 100) : Math.round(selected().p[j] * 100);
+        $('#current').textContent = 'CH ' + (i + 1) + ' / ' + labels[j] + ' ' + value + '%';
+      }
+      function cursor() {
+        all('.playhead').forEach((p) => p.setAttribute('transform', 'translate(' + phase * 500 + ' 0)'));
+        all('.scan').forEach((e) => {
+          const a = states[e.dataset.n].voices[e.dataset.i].samples;
+          e.setAttribute('cx', -7 + phase * 17);
+          e.setAttribute('cy', -a[Math.floor(phase * a.length)] * 0.095 * e.dataset.h);
+        });
+      }
+      let last = 0;
+      function frame(t) {
+        if (t - last > 30) {
+          if (!paused && last) {
+            phase = (phase + ((t - last) * 2) / period()) % 1;
+            cursor();
+          }
+          last = t;
+        }
+        requestAnimationFrame(frame);
+      }
+      function pause() {
+        $('#pause').textContent = paused ? 'Play' : 'Pause';
+      }
+      $('#pause').onclick = () => {
+        paused = !paused;
+        pause();
+      };
+      $('#speed').oninput = (e) => {
+        bpm = +e.target.value;
+        $('#tempo').textContent = bpm + ' BPM';
+        visibleBoards().forEach((b) => compute(b.id ?? b.n));
+        refresh();
+      };
+      function reset() {
+        if (withX()) {
+          patchedX = true;
+          $('#cvx').value = '2.5';
+          depth.splice(0, 2, 0.65, 0.38);
+          target.splice(0, 2, 1, 0);
+          for (const i of [0, 1]) $('#gate' + i).selectedIndex = 0;
+        }
+        loadPreset(active, $('#preset').selectedIndex);
+        phase = 0;
+        refresh();
+      }
+      $('#preset').onchange = reset;
+      $('#reset').onclick = reset;
+      function showPlugs(show) {
+        document.body.classList.toggle('patched', show);
+        $('#plugs').setAttribute('aria-pressed', show);
+        $('#plugs span').textContent = show ? 'Hide plugs' : 'Show plugs';
+      }
+      $('#plugs').onclick = () => showPlugs(!document.body.classList.contains('patched'));
+      $('#barrel').onchange = () => {
+        renderPanels();
+        visibleBoards().forEach((b) => compute(b.id ?? b.n));
+        showPlugs(true);
+        refresh();
+      };
+      $('#fields').onchange = (e) => {
+        current().field = 0;
+        change(e.target.dataset.field, e.target.selectedIndex);
+      };
+      $('#amount').oninput = (e) => {
+        if (onEdit() && !current().field)
+          return setPot(active, current().channel, 2, (+e.target.value + 100) / 200);
+        current().field = onEdit() ? 1 : 0;
+        change('value', +e.target.value);
+      };
+      for (let group of ['channels', 'traces'])
+        $('#' + group).onclick = (e) => {
+          const b = e.target.closest('button');
+          if (b) select(active, +(b.dataset.trace ?? b.dataset.voice));
+        };
+      function renderPanels() {
+        document.body.classList.toggle('duos', comparingJacks());
+        document.body.classList.toggle('chosen', chosen());
+        $('.panels').innerHTML = visibleBoards()
+          .map((g) => panel(geometry(g)))
+          .join('');
+        document.body.classList.toggle('withX', withX());
+        document.title = withX() ? 'Mini Rastouille + X · 12 HP' : 'Mini Rastouille · Panel studies';
+        if (withX()) {
+          $('.panels').insertAdjacentHTML('afterbegin', xPanel());
+          $('#xJack').onclick = () => $('#plugX').click();
+          $('#xJack').onkeydown = (e) => {
+            if (['Enter', ' '].includes(e.key)) {
+              e.preventDefault();
+              if (!e.repeat) $('#plugX').click();
+            }
+          };
+        }
+        price();
+        all('[data-choice]').forEach((b) => (b.onclick = () => select(+b.dataset.choice)));
+        all('[data-key]').forEach((el) => {
+          const [n, i] = el.dataset.key.split('-').map(Number);
+          el.onclick = () => press(n, i);
+          el.onkeydown = (e) => {
+            if (['Enter', ' '].includes(e.key)) {
+              e.preventDefault();
+              if (!e.repeat) press(n, i);
+            }
+          };
+        });
+        all('[data-pot],[data-edit]').forEach((el) => {
+          const knob = el.hasAttribute('data-pot'),
+            [n, i, j] = (el.dataset.pot || el.dataset.edit).split('-').map(Number);
+          const get = () => (j === 3 ? depth[i] : states[n].voices[i].p[j]);
+          const turn = (k) => (knob ? setPot(n, i, j, get() + k * 0.01) : edit(n, k));
+          let drag = null;
+          el.onpointerdown = (e) => {
+            if (e.button !== 0) return;
+            el.setPointerCapture(e.pointerId);
+            el.focus({ preventScroll: true });
+            drag = { y: e.clientY, start: knob ? get() : 0, last: 0, moved: false };
+            select(n, i);
+          };
+          el.onpointermove = (e) => {
+            if (!drag) return;
+            let dy = drag.y - e.clientY;
+            if (knob) setPot(n, i, j, drag.start + dy / 150);
+            else {
+              const next = Math.trunc(dy / 8);
+              if (next !== drag.last) {
+                edit(n, next - drag.last);
+                drag.last = next;
+                drag.moved = true;
+              }
+            }
+          };
+          el.onpointerup = () => {
+            if (drag && !knob && !drag.moved) edit(n, 0);
+            drag = null;
+          };
+          el.onlostpointercapture = el.onpointercancel = () => {
+            drag = null;
+          };
+          el.onwheel = (e) => {
+            e.preventDefault();
+            turn(-Math.sign(e.deltaY));
+          };
+          el.ondblclick = () => {
+            if (knob) setPot(n, i, j, 0.5);
+          };
+          el.onkeydown = (e) => {
+            if (e.key.startsWith('Arrow')) {
+              e.preventDefault();
+              turn(['ArrowUp', 'ArrowRight'].includes(e.key) ? 1 : -1);
+            }
+            if (!knob && ['Enter', ' '].includes(e.key)) {
+              e.preventDefault();
+              edit(n, 0);
+            }
+          };
+        });
+      }
+      $('#reuse').onchange = price;
+      function showStudy() {
+        const ids = visibleBoards().map((g) => g.id ?? g.n);
+        if (!ids.includes(active)) active = ids[0];
+        renderPanels();
+        for (const id of ids) {
+          if (!states[id]) loadPreset(id, 0);
+          else {
+            states[id].field = 0;
+            compute(id);
+          }
+        }
+        refresh();
+      }
+      if (location.hash === '#x') $('#levelType').value = 'd9x';
+      $('#levelType').onchange = showStudy;
+      showStudy();
+      document.addEventListener('keydown', (e) => {
+        if (e.target.matches('input,select') || e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
+        if (+e.key >= 1 && +e.key <= current().voices.length) press(active, +e.key - 1);
+        if (e.key === 'Escape') {
+          current().field = 0;
+          refresh();
+        }
+      });
+      pause();
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>

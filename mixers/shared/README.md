@@ -2,9 +2,9 @@
 
 Open the [module folders](../README.md) for production schematics, routed boards and factory files. Run the commands below from `mixers/`.
 
-- [circuits](circuits/README.md) holds the Send A2.9 and CV A2.11 circuits, family tables, [34-page PDF](circuits/B-MIX-A2-schematics.pdf) and checks. The main mixer has one [P5 schematic](../Doseur/Schematic/B-MIX.kicad_pro).
+- [circuits](circuits/README.md) holds the Send A2.9 and CV A2.11 circuits, family tables, [34-page PDF](circuits/B-MIX-A2-schematics.pdf) and checks. The main mixer has one [P5 schematic](../modules/doseur/Schematic/B-MIX.kicad_pro).
 - [footprints](footprints/MixerLocal.pretty/) holds the six [panel hardware](../../hardware/README.md) footprints and two test pads. Each factory panel keeps its own tooling. Run the [hardware check](../../hardware/check_panel_parts.py) after changing a panel part. Temporary projects get their own library copies.
-- [tools](tools/) generates the circuits and boards. [projects.py](tools/projects.py) maps KiCad identifiers to folders. The [P5](../Doseur/README.md#reproduce) and [expander](tools/expand/README.md) instructions cover board generation and factory exports.
+- [tools](tools/) generates the circuits and boards. [projects.py](tools/projects.py) maps KiCad identifiers to folders. The [P5](../modules/doseur/README.md#reproduce) and [expander](tools/expand/README.md) instructions cover board generation and factory exports.
 
 ## Choosing assembly parts
 
@@ -24,7 +24,7 @@ Edit the sources and regenerate the circuits.
 python3 shared/tools/update_kicad.py
 ```
 
-This replaces the P5 schematic, both base expander projects, tables and PDFs. It runs the circuit checks and records the [results](circuits/Checks/results.txt). It needs KiCad 10, ngspice and pdfunite, and takes about 20 seconds. It stops if `shared/circuits/` or `Doseur/Schematic/` has uncommitted changes. Board-specific expander schematics and factory files have separate build steps. See the [verification notes](circuits/README.md#verification) for what is checked and what is not.
+This replaces the P5 schematic, both base expander projects, tables and PDFs. It runs the circuit checks and records the [results](circuits/Checks/results.txt). It needs KiCad 10, ngspice and pdfunite, and takes about 20 seconds. It stops if `shared/circuits/` or `modules/doseur/Schematic/` has uncommitted changes. Board-specific expander schematics and factory files have separate build steps. See the [verification notes](circuits/README.md#verification) for what is checked and what is not.
 
 Generate drafts in new directories to leave the checked-in projects untouched.
 

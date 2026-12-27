@@ -102,7 +102,7 @@ def main():
     if not __debug__:
         raise SystemExit("Run with assertions enabled")
     argparse.ArgumentParser(description=__doc__).parse_args()
-    base = ROOT / "Rastouille/hardware/Rastouille-Panel/Rastouille-Panel"
+    base = ROOT / "modules/rastouille/hardware/Rastouille-Panel/Rastouille-Panel"
     cli = os.getenv("KICAD_CLI", "kicad-cli")
     with tempfile.TemporaryDirectory() as tmp:
         xml = Path(tmp) / "controls.xml"

@@ -88,7 +88,7 @@ def nets(fp):
 
 
 def connectors(face, engine, bom, module):
-    cv = module == "Doseur-CV"
+    cv = module == "doseur-cv"
     count = 0
     for i in (0, 1):
         a, b = face[f"J{709 + i}"], engine[f"J{711 + i}"]
@@ -105,9 +105,9 @@ def connectors(face, engine, bom, module):
             net = nets(f)
             idcs[f.GetValue()] = [net[i] for i in range(1, len(net) + 1)]
     expected = {
-        "Doseur-CV": {"CV OUT", "POWER"},
-        "Doseur": {"CV IN", "ROW OUT", "MAIN UP", "MAIN DOWN", "POWER"},
-        "Doseur-Send": {"ROW IN", "ROW OUT", "SUM UP", "SUM DOWN", "POWER"},
+        "doseur-cv": {"CV OUT", "POWER"},
+        "doseur": {"CV IN", "ROW OUT", "MAIN UP", "MAIN DOWN", "POWER"},
+        "doseur-send": {"ROW IN", "ROW OUT", "SUM UP", "SUM DOWN", "POWER"},
     }
     assert set(idcs) == expected[module]
     power = idcs.pop("POWER")
@@ -332,13 +332,13 @@ def audit(folder):
             fps = {f.GetReference(): f for f in board.GetFootprints()}
             geometry(board, fps)
             bypass(board, fps)
-            if name == "Engine" and folder.name == "Doseur":
+            if name == "Engine" and folder.name == "doseur":
                 planes(board)
     face, engine = [
         {f.GetReference(): f for f in b.GetFootprints()} for b in boards.values()
     ]
     connectors(face, engine, bom, folder.name)
-    if folder.name == "Doseur-Send":
+    if folder.name == "doseur-send":
         for i in (4, 5, 6):
             pot, resistor = f"RV20{i}", f"R{i}01"
             tabs = [a for a in face[pot].Pads() if not a.GetNumber()]
@@ -346,7 +346,7 @@ def audit(folder):
             clearance = min(gap(a, b) for a in tabs for b in face[resistor].Pads())
             assert clearance >= 0.50, (pot, resistor, clearance)
             print(f"  {pot} to {resistor} pad gap >= {math.floor(clearance * 1e4) / 1e4:.4f} mm")
-    if folder.name == "Doseur-CV":
+    if folder.name == "doseur-cv":
         for ref in ("R706", "R707"):
             assert bom[ref] == "C23179" and nets(engine[ref]) == {1: "+5C", 2: "GND"}
         for i in range(1, 7):
@@ -361,8 +361,8 @@ def audit(folder):
 
 
 if __name__ == "__main__":
-    for module in ("Doseur", "Doseur-Send", "Doseur-CV"):
-        audit(ROOT / module)
+    for module in ("doseur", "doseur-send", "doseur-cv"):
+        audit(ROOT / "modules" / module)
     for drop in [0.35, 0.30, 0]:
         power = 1000 * (12 - drop) ** 2 / (0.99 * v.num(v.R_CLAMP))
         print(f"CV -12 V, -1% R, {drop:g} V diode drop, {power:.3f} mW")

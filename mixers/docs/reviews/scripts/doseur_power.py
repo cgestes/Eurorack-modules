@@ -37,7 +37,7 @@ def report(board, net, bead, current_ma):
 
 if __name__ == "__main__":
     scripts = Path(__file__).resolve().parent
-    pcb = scripts.parents[2] / "Doseur/Engine/Engine.kicad_pcb"
+    pcb = scripts.parents[2] / "modules/doseur/Engine/Engine.kicad_pcb"
     print("Engine", hashlib.sha256(pcb.read_bytes()).hexdigest())
     with tempfile.TemporaryDirectory() as work:
         lib.OUT = work

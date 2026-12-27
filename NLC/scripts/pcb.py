@@ -30,9 +30,9 @@ def control_fab_label(f):
 
 def rules(slug):
     # pcbnew's standalone board writer otherwise emits its default project rules.
-    file=ROOT/slug/'electronics'/(slug+'.kicad_pro');d=json.loads(file.read_text())
+    file=ROOT/'modules'/slug/'electronics'/(slug+'.kicad_pro');d=json.loads(file.read_text())
     d.setdefault('board',{}).setdefault('design_settings',{}).setdefault('rules',{}).update({'min_clearance':.2,'min_track_width':.2,'min_copper_edge_clearance':.3,'min_hole_clearance':.25,'min_via_diameter':.6,'min_through_hole_diameter':.3,'min_silk_clearance':.15,'min_text_thickness':.15})
-    constraints=ROOT/slug/'layout-constraints.json'
+    constraints=ROOT/'modules'/slug/'layout-constraints.json'
     if constraints.exists():d['board']['design_settings']['rules'].update(json.loads(constraints.read_text())['native_design_rules'])
     file.write_text(json.dumps(d,indent=2)+'\n')
     write_rule(file.parent,slug)
@@ -40,7 +40,7 @@ def rules(slug):
 def customs(out):
     dest=out/'Arcore.pretty';dest.mkdir(exist_ok=True)
     for name in ('Alpha_RD901F_A1848','Thonkiconn_PJ301M12'):
-        shutil.copyfile(ROOT/'bongo-fury/electronics/Bongo.pretty'/(name+'.kicad_mod'),dest/(name+'.kicad_mod'))
+        shutil.copyfile(ROOT/'modules/bongo-fury/electronics/Bongo.pretty'/(name+'.kicad_mod'),dest/(name+'.kicad_mod'))
     spline=(dest/'Alpha_RD901F_A1848.kicad_mod').read_text().replace('Alpha_RD901F_A1848','Alpha_RD901F_A4729').replace('Alpha RD901F-40-15R1-B100K-00D / Tayda A-1848 drawing SLH-21-433. Origin = shaft. Pin 1 CCW, 3 CW.','Alpha RD901F-40-15K-B100K / Tayda A-4729. Alpha series drawing RD901F-40-00D: 2.5mm signal pitch at y=7.5, bracket centres x=+/-4.8 (11.4mm outside slot span). 6mm T18 spline, 10mm seat. Origin=shaft; pin 1 CCW, 3 CW.')
     (dest/'Alpha_RD901F_A4729.kicad_mod').write_text(spline)
     for name in ('Alpha_RD901F_A1848','Alpha_RD901F_A4729','Thonkiconn_PJ301M12'):
@@ -69,7 +69,7 @@ def courtyard(f):
     return min(r[0] for r in rects),min(r[1] for r in rects),max(r[2] for r in rects),max(r[3] for r in rects)
 
 def place(slug):
-    root=ROOT/slug;out=root/'electronics';d=json.loads((root/'design.json').read_text());customs(out)
+    root=ROOT/'modules'/slug;out=root/'electronics';d=json.loads((root/'design.json').read_text());customs(out)
     nl=ET.parse(out/(slug+'.net')).getroot();comps={c.attrib['ref']:c for c in nl.findall('./components/comp')}
     b=p.BOARD();b.SetCopperLayerCount(2);b.GetDesignSettings().SetBoardThickness(p.FromMM(1.6));b.SetFileName(str(out/(slug+'.kicad_pcb')))
     tb=p.TITLE_BLOCK();tb.SetTitle(d['name']+' / MODUL.ARCORE');tb.SetRevision('A0 engineering prototype');b.SetTitleBlock(tb)
@@ -176,7 +176,7 @@ def place(slug):
     print(slug,'placed',len(fps),'footprints; DSN exported',flush=True)
 
 def route(slug):
-    root=ROOT/slug;file=root/'electronics'/(slug+'.kicad_pcb');d=json.loads((root/'design.json').read_text());b=p.LoadBoard(str(file))
+    root=ROOT/'modules'/slug;file=root/'electronics'/(slug+'.kicad_pcb');d=json.loads((root/'design.json').read_text());b=p.LoadBoard(str(file))
     assert p.ImportSpecctraSES(b,str(file.with_suffix('.ses')))
     ground_code=next(a.GetNetCode() for f in b.GetFootprints() for a in f.Pads() if a.GetNetname()=='GND')
     existing_layers={z.GetLayer() for z in b.Zones()}
@@ -192,7 +192,7 @@ def route(slug):
     print(slug,'imported',len(list(b.GetTracks())),'track/via items')
 
 def finalize(slug):
-    root=ROOT/slug;file=root/'electronics'/(slug+'.kicad_pcb');b=p.LoadBoard(str(file));changed=0
+    root=ROOT/'modules'/slug;file=root/'electronics'/(slug+'.kicad_pcb');b=p.LoadBoard(str(file));changed=0
     spec=json.loads((root/'design.json').read_text())
     if spec['hp']==4:customs(root/'electronics')
     for f in b.GetFootprints():
@@ -248,7 +248,7 @@ def finalize(slug):
     print(slug,'widened',changed,'neck segments; removed',len(ids),'isolated thermal contacts; moved',edge_moves,'edge vertices')
 
 def verify(slug):
-    root=ROOT/slug;d=json.loads((root/'design.json').read_text());b=p.LoadBoard(str(root/'electronics'/(slug+'.kicad_pcb')));fps={f.GetReference():f for f in b.GetFootprints()}
+    root=ROOT/'modules'/slug;d=json.loads((root/'design.json').read_text());b=p.LoadBoard(str(root/'electronics'/(slug+'.kicad_pcb')));fps={f.GetReference():f for f in b.GetFootprints()}
     assert set(fps)==set(d['parts'])
     mask=0
     for ref,f in fps.items():

@@ -1,0 +1,34 @@
+id = "doseur"
+name = "Doseur"
+hp = 10
+collection = "own"
+stage = "functional"
+bare = true
+desc = "Six stereo channels, main mix and headphones."
+rack = "A Web Audio model of the mixer: level knobs, ON / OFF / TEMP switches, signal and peak lights. The headphone output plays in the browser."
+hardware = "At the fab since 24 Dec 2026"
+goesWith = "CV on its left, Send on its right"
+family = "doseur"
+rack_engine = "doseur"
+
+[[documents]]
+id = "doseur"
+title = "Build and order"
+path = "README.md"
+
+[[documents]]
+id = "doseur-circuit"
+title = "Circuit"
+path = "../../shared/circuits/README.md"
+
+[[pictures]]
+path = "../../docs/panels/Assembled.png"
+caption = "Doseur CV, Doseur and Doseur Send with their hardware"
+
+[[pictures]]
+path = "Preview.png"
+caption = "Face and Engine on the assembly panel, top side"
+
+[[pictures]]
+path = "Rear.png"
+caption = "Rear of the stacked module"

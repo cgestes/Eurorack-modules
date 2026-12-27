@@ -2,7 +2,7 @@
 
 From the repository root, run `python3 tools/gerbers.py blanks` to build the local upload ZIPs. The links below open the job folders. Upload one intact ZIP per job with its matching BOM and CPL for assembly.
 
-[Find a ZIP by either face](../README.md#all-designs) · [Compare all 19 blanks](finishes.html) · [1 HP close-up](one-hp.png) · [Shared test coupon](../production/coupons/finish-coupon/hatch/)
+[Find a ZIP by either face](../README.md#all-designs) · [Compare all 19 blanks](../prototypes/finishes.html) · [1 HP close-up](one-hp.png) · [Shared test coupon](../production/coupons/finish-coupon/hatch/)
 
 ![Gold hatch and black relief on Magnet and La vie c'est bam bam](finishes.png)
 
@@ -13,7 +13,7 @@ Both editions use the same order settings. Choose a design and **one ZIP** from 
 
 The offline comparison reads geometry from the plotted layers. The selector lists both faces of each blank. Change the light and click a panel to magnify both versions together. The lighting, colours and relief are illustrative. No physical sample has been inspected.
 
-[Convection](finishes.html#convection) is the reverse of **Incinerator, 10 HP**. [Compression](finishes.html#compression) is the reverse of **Compactor, 12 HP**. Each ZIP is named after its front face. [Compare both reverses](finishes.html#convection-compression) or [open the PNG](convection-compression.png).
+[Convection](../prototypes/finishes.html#convection) is the reverse of **Incinerator, 10 HP**. [Compression](../prototypes/finishes.html#compression) is the reverse of **Compactor, 12 HP**. Each ZIP is named after its front face. [Compare both reverses](../prototypes/finishes.html#convection-compression) or [open the PNG](convection-compression.png).
 
 ## Ordering
 
@@ -29,7 +29,7 @@ Review both sides of the production files for clipped lettering, removed isolate
 
 ## Big Kick and Shockwave · 2 HP
 
-Choose [gold hatch J1.1](../production/faceplates/big-kick-2hp/hatch/) or [black relief J3.1](../production/faceplates/big-kick-2hp/relief/). Each ZIP contains both faces of one 9.80 × 128.50 mm blank. [Compare the finishes](finishes.html#big-kick-2hp).
+Choose [gold hatch J1.1](../production/faceplates/big-kick-2hp/hatch/) or [black relief J3.1](../production/faceplates/big-kick-2hp/relief/). Each ZIP contains both faces of one 9.80 × 128.50 mm blank. [Compare the finishes](../prototypes/finishes.html#big-kick-2hp).
 
 These revisions replace the four-hole J1 and J3 boards. The two Ø3.40 mm non-plated holes sit at x = 2.42 mm and y = 3.00 and 125.50 mm from the upper left of Big Kick. They appear on the right when Shockwave faces out. Check screw head clearance next to neighbouring panels.
 

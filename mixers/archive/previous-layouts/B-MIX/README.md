@@ -1,6 +1,6 @@
 # Doseur · A2.9 / P1
 
-> Archived layout. Use [Doseur P5](../../../Doseur/README.md) for new builds. Run historical rebuilds in a separate checkout.
+> Archived layout. Use [Doseur P5](../../../modules/doseur/README.md) for new builds. Run historical rebuilds in a separate checkout.
 
 A 10 HP prototype with two stacked 49.73 × 110 mm boards. Open the layouts in KiCad 10. Both boards use the [archived parent circuit](../../README.md#checking-earlier-boards).
 

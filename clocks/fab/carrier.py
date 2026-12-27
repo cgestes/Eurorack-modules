@@ -142,4 +142,4 @@ def create(root,dest):
 
 if __name__=='__main__':
     import sys
-    create(Path(__file__).resolve().parents[1]/'Tapage/hardware',Path(sys.argv[1]))
+    create(Path(__file__).resolve().parents[1]/'modules/tapage/hardware',Path(sys.argv[1]))

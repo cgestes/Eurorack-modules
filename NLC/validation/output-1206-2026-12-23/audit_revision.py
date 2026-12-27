@@ -35,7 +35,7 @@ for slug,item in sorted(migration.items()):
 assert sum(r['output_count'] for r in result.values())==77
 for m in json.loads((ROOT/'collection.json').read_text())['modules']:
  path=ROOT/m['id']/'panel'/(m['id']+'-panel.kicad_pcb');assert old(path)==path.read_bytes(),('panel changed',path)
-beat=ROOT/'beat-freqs/electronics/beat-freqs.kicad_pcb';assert old(beat)==beat.read_bytes(),'Beat Freqs geometry changed'
+beat=ROOT/'modules/beat-freqs/electronics/beat-freqs.kicad_pcb';assert old(beat)==beat.read_bytes(),'Beat Freqs geometry changed'
 report={'baseline_commit':BASE,'modules':result,'unchanged_all_ten_panels':True,'unchanged_beat_freqs_board':True}
 (REV/'scope-audit.json').write_text(json.dumps(report,indent=2)+'\n')
 print('77 output footprints across 9 boards; values, pin nets, project rules, all panels and Beat Freqs geometry unchanged.')

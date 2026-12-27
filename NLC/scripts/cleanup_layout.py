@@ -17,13 +17,13 @@ def key(v):return (v.x,v.y)
 
 
 def main(slug,native=False):
-    file=(ROOT/slug/'electronics' if native else directory(slug))/(slug+'.kicad_pcb')
+    file=(ROOT/'modules'/slug/'electronics' if native else directory(slug))/(slug+'.kicad_pcb')
     project_bytes=file.with_suffix('.kicad_pro').read_bytes()
-    report=ROOT/slug/'validation/pcb-drc.json' if native else ROOT/'tmp/layout-revision'/(slug+'-drc.json')
+    report=ROOT/'modules'/slug/'validation/pcb-drc.json' if native else ROOT/'tmp/layout-revision'/(slug+'-drc.json')
     d=json.loads(report.read_text());b=p.LoadBoard(str(file));log=[]
     from route_crossings import apply as apply_crossings
     log+=apply_crossings(b,slug,file.with_suffix('.ses'))
-    spec=json.loads((ROOT/slug/'layout-constraints.json').read_text())
+    spec=json.loads((ROOT/'modules'/slug/'layout-constraints.json').read_text())
     protected_caps={x['capacitor'] for x in spec['bypass_connections']}
     pads={a.m_Uuid.AsString():(f,a) for f in b.GetFootprints() for a in f.Pads()}
     tracks={t.m_Uuid.AsString():t for t in b.GetTracks()}
@@ -78,7 +78,7 @@ def main(slug,native=False):
             else:
                 for get,setter in ((t.GetStart,t.SetStart),(t.GetEnd,t.SetEnd)):
                     if key(get()) in moved:setter(moved[key(get())])
-    corrections=ROOT/slug/'layout-route-fixes.json'
+    corrections=ROOT/'modules'/slug/'layout-route-fixes.json'
     if corrections.exists():
         fixes=json.loads(corrections.read_text())
         assert hashlib.sha256(file.with_suffix('.ses').read_bytes()).hexdigest()==fixes['ses_sha256'],'Review coordinate corrections for this new router session'
@@ -131,10 +131,10 @@ def main(slug,native=False):
                            for t in b.GetTracks()),('Vertex correction matches no track',correction)
             if count:log.append({'action':'reviewed_vertex','endpoints_updated':count,**correction})
     p.SaveBoard(str(file),b)
-    (ROOT/slug/'layout-constraints.json').write_text(json.dumps(spec,indent=2)+'\n')
+    (ROOT/'modules'/slug/'layout-constraints.json').write_text(json.dumps(spec,indent=2)+'\n')
     if native:file.with_suffix('.kicad_pro').write_bytes(project_bytes)
     else:restore_rules(slug)
-    out=ROOT/slug/'validation/layout-cleanup.json' if native else ROOT/'tmp/layout-revision'/(slug+'-cleanup.json')
+    out=ROOT/'modules'/slug/'validation/layout-cleanup.json' if native else ROOT/'tmp/layout-revision'/(slug+'-cleanup.json')
     previous=json.loads(out.read_text()) if out.exists() else []
     out.write_text(json.dumps(previous+log,indent=2)+'\n')
     print(slug,'applied',len(log),'specific DRC corrections; recheck required')

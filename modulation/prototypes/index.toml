@@ -1,0 +1,107 @@
+[[pages]]
+id = "rastouille"
+title = "Rastouille · Four-channel player"
+file = "Rastouille.html"
+modules = ["rastouille"]
+default_for = ["rastouille"]
+
+[[pages]]
+id = "rastouille-x"
+title = "Rastouille + X · Modulation inputs"
+file = "Rastouille-X.html"
+modules = ["rastouille", "rastouille-x"]
+default_for = ["rastouille-x"]
+
+[[pages]]
+id = "rastouille-j"
+title = "Rastouille J · Joystick and gesture looper"
+file = "Rastouille-J.html"
+modules = ["rastouille", "rastouille-j"]
+default_for = ["rastouille-j"]
+entry = "joystick.html"
+
+[[pages]]
+id = "mini-rastouille"
+title = "Mini Rastouille · Duo and Trio"
+file = "Mini-Rastouille.html"
+modules = ["mini-duo"]
+default_for = ["mini-duo"]
+
+[[pages]]
+id = "mini-rastouille-x"
+title = "Mini Rastouille · Duo + X"
+file = "Mini-Rastouille-X.html"
+modules = ["mini-duo", "mini-x"]
+default_for = ["mini-x"]
+
+[[pages]]
+id = "rastouille-modes"
+title = "Rastouille · Five modes"
+file = "Rastouille-modes.html"
+modules = ["rastouille"]
+
+[[pages]]
+id = "rastouille-shapes"
+title = "Rastouille · Envelopes and LFO shapes"
+file = "Rastouille-shapes.html"
+modules = ["rastouille"]
+
+[[pages]]
+id = "rastouille-ranges"
+title = "Rastouille · Voltage and rate"
+file = "Rastouille-ranges.html"
+modules = ["rastouille"]
+
+[[pages]]
+id = "rastouille-simulation-s7-3"
+title = "Rastouille S7.3 · Simulation bench"
+file = "Rastouille-simulation-S7.3.html"
+modules = ["rastouille"]
+
+[[pages]]
+id = "rastouille-simulation-s7-2"
+title = "Rastouille S7.2 · Simulation bench"
+file = "Rastouille-simulation-S7.2.html"
+modules = ["rastouille"]
+
+[[pages]]
+id = "rastouille-patch"
+title = "Rastouille S6.1 · Patch monitor"
+file = "Rastouille-Patch.html"
+modules = ["rastouille"]
+
+[[pages]]
+id = "b-mod-modes-s4"
+title = "B:MOD S4 · Single-channel guide"
+file = "B-MOD-modes-S4.html"
+modules = ["rastouille"]
+
+[[pages]]
+id = "b-mod-s4"
+title = "B:MOD S4 · Four-channel player"
+file = "B-MOD-S4.html"
+modules = ["rastouille"]
+
+[[pages]]
+id = "b-mod-s3"
+title = "B:MOD S3 · Four-channel player"
+file = "B-MOD-S3.html"
+modules = ["rastouille"]
+
+[[pages]]
+id = "b-mod-s2"
+title = "B:MOD S2 · Four-channel player"
+file = "B-MOD-S2.html"
+modules = ["rastouille"]
+
+[[pages]]
+id = "b-mod-s1"
+title = "B:MOD S1 · Four-channel player"
+file = "B-MOD-S1.html"
+modules = ["rastouille"]
+
+[[pages]]
+id = "b-mod-a0"
+title = "B:MOD A0 · Four-channel player"
+file = "B-MOD-A0.html"
+modules = ["rastouille"]

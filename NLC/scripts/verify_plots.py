@@ -12,7 +12,7 @@ from audit_panel_rails import audit as audit_rails
 ROOT=Path(__file__).resolve().parents[1]
 
 def main(slug):
-    root=ROOT/slug;d=json.loads((root/'design.json').read_text());directory=production_job(slug, 'panel') / 'gerbers'
+    root=ROOT/'modules'/slug;d=json.loads((root/'design.json').read_text());directory=production_job(slug, 'panel') / 'gerbers'
     result,_=verify(d,directory,artwork(d))
     (root/'validation/plotted-panel.json').write_text(json.dumps(result,indent=2)+'\n');print(slug,'outline, drill slots and artwork verified',flush=True)
 

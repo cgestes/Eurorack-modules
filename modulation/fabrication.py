@@ -44,15 +44,15 @@ KP = os.getenv(
 # Explicit allowlist. The D9X.1 electronics are unrouted and have no export job.
 # Each job gives the source, upload stem, finished dimensions, layer count and faceplate HP.
 JOBS = [
-    ("Rastouille/hardware/Rastouille-Core", "Rastouille-S7.5-Core", 80.38, 110, 4, 0),
-    ("Rastouille/hardware/Rastouille-Panel", "Rastouille-S7.5.1-Controls", 80.38, 110, 4, 0),
-    ("Rastouille/hardware/Rastouille-Face", "Rastouille-S7.5.1-Face-FIT", 80.98, 128.5, 2, 16),
-    ("Rastouille-X/hardware/Rastouille-X", "Rastouille-X-S7.5-PCB", 19.42, 110, 4, 0),
-    ("Rastouille-X/hardware/Rastouille-X-Face", "Rastouille-X-S7.5-Face-FIT", 20.02, 128.5, 2, 4),
-    ("Rastouille-J/hardware/Rastouille-J", "Rastouille-J1-PCB", 58, 32, 2, 0),
-    ("Rastouille-J/hardware/Rastouille-J-Face", "Rastouille-J1-Face", 60.6, 128.5, 2, 12),
-    ("Mini-Rastouille/hardware/CAD/Mini-D9X-Face", "Mini-Rastouille-D9X.1-Face-FIT", 40.34, 128.5, 2, 8),
-    ("Mini-Rastouille-X/hardware/Mini-D9X-XFace", "Mini-Rastouille-X-D9X.1-Face-FIT", 20.02, 128.5, 2, 4),
+    ("modules/rastouille/hardware/Rastouille-Core", "Rastouille-S7.5-Core", 80.38, 110, 4, 0),
+    ("modules/rastouille/hardware/Rastouille-Panel", "Rastouille-S7.5.1-Controls", 80.38, 110, 4, 0),
+    ("modules/rastouille/hardware/Rastouille-Face", "Rastouille-S7.5.1-Face-FIT", 80.98, 128.5, 2, 16),
+    ("modules/rastouille-x/hardware/Rastouille-X", "Rastouille-X-S7.5-PCB", 19.42, 110, 4, 0),
+    ("modules/rastouille-x/hardware/Rastouille-X-Face", "Rastouille-X-S7.5-Face-FIT", 20.02, 128.5, 2, 4),
+    ("modules/rastouille-j/hardware/Rastouille-J", "Rastouille-J1-PCB", 58, 32, 2, 0),
+    ("modules/rastouille-j/hardware/Rastouille-J-Face", "Rastouille-J1-Face", 60.6, 128.5, 2, 12),
+    ("modules/mini-duo/hardware/CAD/Mini-D9X-Face", "Mini-Rastouille-D9X.1-Face-FIT", 40.34, 128.5, 2, 8),
+    ("modules/mini-x/hardware/Mini-D9X-XFace", "Mini-Rastouille-X-D9X.1-Face-FIT", 20.02, 128.5, 2, 4),
 ]
 
 
@@ -68,7 +68,7 @@ def native(src, work, layers, hp):
     """KiCad Python reads drill locations directly from the saved designs."""
     import pcbnew as p
 
-    sys.path.insert(0, str(ROOT / "Rastouille/hardware"))
+    sys.path.insert(0, str(ROOT / "modules/rastouille/hardware"))
     import via_rules
 
     b = p.LoadBoard(str(src))
@@ -296,7 +296,7 @@ def export(job, tmp):
     for kind, expected in native_data["holes"].items():
         drill = plots / (src.stem + "-" + kind + ".drl")
         actual = check_drills(drill, expected)
-        if kind == "PTH" and source.split("/")[0] in ("Rastouille", "Rastouille-J"):
+        if kind == "PTH" and source.split("/")[1] in ("rastouille", "rastouille-j"):
             slots = [(a,d) for _,_,a,d in actual if a != d]
             assert all(d >= 0.5 and a >= 2*d for a,d in slots), (stem, slots)
             expected_slots = {

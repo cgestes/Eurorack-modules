@@ -12,16 +12,16 @@ Use **Bottom SMT**, two layers, 1.6 mm FR-4. These dimensions and package pitche
 
 | Module | Corrected pots | Bottom SMT placements | Manual components | Sourcing status observed 2026-12-22 |
 |---|---:|---:|---:|---|
-| [Hypster](hypster/output/pcba/README.md) | 7 | 146 | 25 | Prototype allowance covered |
-| [Triple Sloth](triple-sloth/output/pcba/README.md) | 2 | 92 | 19 | Prototype allowance covered |
-| [Bongo Fury](bongo-fury/output/pcba/README.md) | 6 | 74 | 19 | Prototype allowance covered |
-| [Let's Splosh](lets-splosh/output/pcba/README.md) | 0 | 124 | 37 | Prototype allowance covered |
-| [Choral Generator](choral-generator/output/pcba/README.md) | 9 | 211 | 38 | Prototype allowance covered |
-| [Razors](razors/output/pcba/README.md) | 4 | 46 | 11 | Prototype allowance covered |
-| [Valmorification](valmorification/output/pcba/README.md) | 4 | 38 | 12 | Prototype allowance covered |
-| [Beat Freqs](beat-freqs/output/pcba/README.md) | 0 | 94 | 36 | Prototype allowance covered (`U3 CD40193BNSR` manual after reflow, no paste) |
-| [Bindubba](bindubba/output/pcba/README.md) | 18 | 178 | 66 | Prototype allowance covered |
-| [Divide & Conquer](divide-and-conquer/output/pcba/README.md) | 0 | 94 | 27 | Prototype allowance covered |
+| [Hypster](modules/hypster/output/pcba/README.md) | 7 | 146 | 25 | Prototype allowance covered |
+| [Triple Sloth](modules/triple-sloth/output/pcba/README.md) | 2 | 92 | 19 | Prototype allowance covered |
+| [Bongo Fury](modules/bongo-fury/output/pcba/README.md) | 6 | 74 | 19 | Prototype allowance covered |
+| [Let's Splosh](modules/lets-splosh/output/pcba/README.md) | 0 | 124 | 37 | Prototype allowance covered |
+| [Choral Generator](modules/choral-generator/output/pcba/README.md) | 9 | 211 | 38 | Prototype allowance covered |
+| [Razors](modules/razors/output/pcba/README.md) | 4 | 46 | 11 | Prototype allowance covered |
+| [Valmorification](modules/valmorification/output/pcba/README.md) | 4 | 38 | 12 | Prototype allowance covered |
+| [Beat Freqs](modules/beat-freqs/output/pcba/README.md) | 0 | 94 | 36 | Prototype allowance covered (`U3 CD40193BNSR` manual after reflow, no paste) |
+| [Bindubba](modules/bindubba/output/pcba/README.md) | 18 | 178 | 66 | Prototype allowance covered |
+| [Divide & Conquer](modules/divide-and-conquer/output/pcba/README.md) | 0 | 94 | 27 | Prototype allowance covered |
 | **Total** | **50** | **1,097** | **290** | 3 bare test pads, 2 DNP sites and 1 manual SMD (`U3`) excluded |
 
 “Prototype allowance” means two boards plus five spare parts per BOM line. Actual JLC attrition, package handling, availability and stock reservations must be checked at ordering. The manifest locks 70 SMT purchasing choices (**30 JLCPCB Basic, 16 Preferred, 24 other Extended**) with exact MPN/LCSC codes and dated catalogue receipts, maximizing Basic coverage across standard 0805 resistors, 0805 MLCCs (including Basic Murata `GRM21BR61H106KE43L` 10uF 50V, Samsung 1uF/470nF/47pF/22pF and Yageo 100nF), `SS14`, `1N4148W`, `B5819W SL` (drop-in 1A SOD-123 Schottky for 0.5A MBR0540) and `TL072CDT`. Choral uses stocked **TI CD40106BM / C28847**; TI identifies it and BM96 as the same SOIC device in different carriers. [TI packaging equivalence](https://www.ti.com/product/CD40106B/part-details/CD40106BM)

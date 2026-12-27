@@ -162,7 +162,12 @@ run(async ({ context, page, watch, shot, sleep, jack, drag, centre }) => {
               const jump = a.dataset.jump, heading = jump != null && box.querySelector(`[data-anchor="${CSS.escape(jump)}"]`);
               if (!heading && !C.modules.some(x => x.id === (jump ?? to.split('/')[0]))) problems.push(`document ${doc}: link to ${to} leads nowhere`);
             }
-            for (const a of box.querySelectorAll('a:not([href^="#"])')) if (!/^https?:\/\//.test(a.getAttribute('href'))) problems.push(`document ${doc}: link ${a.getAttribute('href')}`);
+            for (const a of box.querySelectorAll('a:not([href^="#"])')) {
+              const href = a.getAttribute('href');
+              if (!/^https?:\/\//.test(href) && !C.prototypes.some(p => p.href === href.split('#')[0])) {
+                problems.push(`document ${doc}: link ${href}`);
+              }
+            }
             if (shelf.docs.length > 1 && [...side.querySelectorAll('.tabs:not(.big) a.on')].map(a => a.textContent).join() !== name) problems.push(`document tab ${name} is not lit`);
           }
         }
@@ -586,6 +591,7 @@ run(async ({ context, page, watch, shot, sleep, jack, drag, centre }) => {
   await page.mouse.click(...await centre('.mod[data-u=m22]'));
   const deep = await page.getAttribute('#insp a.btn.link >> nth=0', 'href');
   ok('and the inspector of a module to its page', deep === 'modules.html#doseur', deep);
+  ok('the inspector links to the module prototypes', await page.locator('#insp a[href="modules.html#doseur/prototypes"]').count() === 1);
   await page.click('#insp a[href="modules.html#doseur"]');
   await sleep(600);
   ok('which opens that module', /modules\.html#doseur$/.test(page.url()) && (await page.textContent('#side h1')) === 'Doseur' && await page.locator('#rack .mod[data-u=doseur]').count() === 1);

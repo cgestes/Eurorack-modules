@@ -54,7 +54,7 @@ The CMOS drivers, 22R output resistors and BBD loads are grouped. All fifteen in
 
 ## 2026-12-21 snapshot
 
-Historical values before the pot/socket revision, measured from each `validation/design-review/<module>/native-audit.json`, and for U90 from `choral-generator/validation/layout-checks.json`. For current board hashes and measurements, see [manufacturing readiness and corrected factory files](MANUFACTURING-READINESS-2026-12-22.md).
+Historical values before the pot/socket revision, measured from each `validation/design-review/<module>/native-audit.json`, and for U90 from `modules/choral-generator/validation/layout-checks.json`. For current board hashes and measurements, see [manufacturing readiness and corrected factory files](MANUFACTURING-READINESS-2026-12-22.md).
 
 | Measurement | `c7a487a` | 2026-12-21 |
 |---|---:|---:|

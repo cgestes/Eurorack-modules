@@ -1,0 +1,28 @@
+id = "razors"
+name = "Razors"
+hp = 4
+collection = "nlc"
+stage = "panel"
+desc = "Nonlinearcircuits design."
+rack = "A picture of the front at true size. It holds its place and shows how it sits beside its neighbours."
+next = "Playable: place its knobs, switches and jacks from the panel data so they respond."
+hardware = "A0 prototype, bench checks pending"
+family = "razors"
+
+[[documents]]
+id = "razors"
+title = "Build"
+path = "README.md"
+
+[[documents]]
+id = "razors-review"
+title = "Circuit review"
+path = "circuit-review.md"
+
+[[pictures]]
+path = "preview/panel-bare.png"
+caption = "The panel without its hardware"
+
+[[pictures]]
+path = "preview/layout-review.png"
+caption = "Board layout"

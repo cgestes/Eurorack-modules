@@ -227,7 +227,7 @@ def place(board,slug):
     return dict(count)
 
 def apply(slug):
-    file=ROOT/slug/'electronics'/(slug+'.kicad_pcb');project=file.with_suffix('.kicad_pro');raw=project.read_bytes()
+    file=ROOT/'modules'/slug/'electronics'/(slug+'.kicad_pcb');project=file.with_suffix('.kicad_pro');raw=project.read_bytes()
     board=p.LoadBoard(str(file));count=place(board,slug)
     p.SaveBoard(str(file),board);project.write_bytes(raw)
     print(slug,count,flush=True)
@@ -249,7 +249,7 @@ def joins(a,b,label,part):
 
 def check(slug):
     """Independent of the placement above: everything is measured on the saved board."""
-    file=ROOT/slug/'electronics'/(slug+'.kicad_pcb');board=p.LoadBoard(str(file));issues=[];report={}
+    file=ROOT/'modules'/slug/'electronics'/(slug+'.kicad_pcb');board=p.LoadBoard(str(file));issues=[];report={}
     e=rect(board.GetBoardEdgesBoundingBox())
     for flip,side in ((False,'front'),(True,'rear')):
         silk=layers(flip)[0];F=parts(board,flip);holes=openings(board,flip)
@@ -302,7 +302,7 @@ def check(slug):
         report[side]={'parts':len(F),'references_printed':sum(1 for r,l,_ in marks if r==l),'other_labels':sum(1 for r,l,_ in marks if r!=l),
                       'turned_90_degrees':turned,'joined_by_a_line':joined,'smallest_nearest_part_margin_mm':round(min(nearest,default=0),3)}
     result={'board_sha256':hashlib.sha256(file.read_bytes()).hexdigest(),'passed':not issues,'issues':issues,'text_height_mm':HEIGHT,'stroke_mm':STROKE,**report}
-    (ROOT/slug/'validation/printed-references.json').write_text(json.dumps(result,indent=2)+'\n')
+    (ROOT/'modules'/slug/'validation/printed-references.json').write_text(json.dumps(result,indent=2)+'\n')
     print(slug,json.dumps(report),flush=True);assert not issues,(slug,issues[:8])
 
 if __name__=='__main__':

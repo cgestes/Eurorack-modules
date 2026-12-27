@@ -2,7 +2,7 @@
 from pathlib import Path
 import json, math, sys, uuid
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'bongo-fury/scripts'))
+sys.path.insert(0,str(ROOT/'modules/bongo-fury/scripts'))
 import build_panel as base
 from artwork import lettering,region,U
 from geometry import offset,repair,defects
@@ -188,7 +188,7 @@ def rear_credit(d):
     return back
 
 def kicad(d,cu,gold,white,*,directory=None,revision='A0 prototype',rear=None):
-    slug=d['slug'];w,h=d['width'],d['height'];out=directory or ROOT/slug/'panel'
+    slug=d['slug'];w,h=d['width'],d['height'];out=directory or ROOT/'modules'/slug/'panel'
     def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,'modul.arcore/'+slug+'/panel/'+key))
     s=[f'''(kicad_pcb (version 20241229) (generator "modul_arcore") (general (thickness 1.6)) (paper "A4")
     (title_block (title "{d['name']} / MODUL.ARCORE / {d['hp']}HP") (rev "{revision}") (comment 1 "Black mask / ENIG / white legend. Fit not bench verified."))
@@ -209,7 +209,7 @@ def kicad(d,cu,gold,white,*,directory=None,revision='A0 prototype',rear=None):
     (out/(slug+'-panel.kicad_pro')).write_text(json.dumps(pro,indent=2)+'\n')
 
 def main(slug):
-    root=ROOT/slug;d=json.loads((root/'design.json').read_text());cu,gold,white=artwork(d);kicad(d,cu,gold,white)
+    root=ROOT/'modules'/slug;d=json.loads((root/'design.json').read_text());cu,gold,white=artwork(d);kicad(d,cu,gold,white)
     for name,assembled in [('panel-assembled',True),('panel-bare',False)]:
         s=svg(d,cu,gold,white,assembled);(root/'preview'/(name+'.svg')).write_text(s)
         cairosvg.svg2png(bytestring=s.encode(),write_to=str(root/'preview'/(name+'.png')),output_height=1799)

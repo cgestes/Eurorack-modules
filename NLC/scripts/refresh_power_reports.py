@@ -16,9 +16,9 @@ def geometry(slug):
 def measure(slug):
     import measure_power
     file=ROOT/'tmp/review-response/work'/slug/'power-geometry.json'
-    data=json.loads(file.read_text());board=ROOT/slug/'electronics'/(slug+'.kicad_pcb')
+    data=json.loads(file.read_text());board=ROOT/'modules'/slug/'electronics'/(slug+'.kicad_pcb')
     assert data['board_sha256']==hashlib.sha256(board.read_bytes()).hexdigest()
-    out=ROOT/slug/'validation/power-resistance.json'
+    out=ROOT/'modules'/slug/'validation/power-resistance.json'
     if out.exists():
         old=json.loads(out.read_text());archive=out.parent/'historical/power-resistance-before-pot-correction.json'
         if old.get('board_sha256')!=data['board_sha256'] and not archive.exists():

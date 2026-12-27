@@ -14,16 +14,16 @@ Ten NLC-based **A0 engineering prototypes**, with our own native KiCad electroni
 
 | Module | Width | Circuit | Native project | Parts |
 |---|---:|---|---|---:|
-| [Hypster](hypster/README.md) | 12 HP | Ian Fritz voltage-controlled hyperchaos | [KiCad](hypster/electronics/hypster.kicad_pro) | 171 |
-| [Triple Sloth](triple-sloth/README.md) | 8 HP | Three rates of slow chaotic modulation | [KiCad](triple-sloth/electronics/triple-sloth.kicad_pro) | 111 |
-| [Bongo Fury](bongo-fury/README.md) | 8 HP | Three percussion voices | [KiCad](bongo-fury/electronics/bongo-fury.kicad_pro) | 95, 93 fitted |
-| [Let's Splosh](lets-splosh/README.md) | 12 HP | Four inputs, sixteen rectified combinations | [KiCad](lets-splosh/electronics/lets-splosh.kicad_pro) | 161 |
-| [Choral Generator](choral-generator/README.md) | 18 HP | Three BBD chorus channels | [KiCad](choral-generator/electronics/choral-generator.kicad_pro) | 252 |
-| [Razors](razors/README.md) | 4 HP | Two voltage-controlled harmonic generators | [KiCad](razors/electronics/razors.kicad_pro) | 57 |
-| [Valmorification](valmorification/README.md) | 4 HP | Slope, envelope, slew and cycling function generator | [KiCad](valmorification/electronics/valmorification.kicad_pro) | 50 |
-| [Beat Freqs](beat-freqs/README.md) | 8 HP | Two-clock counter with sixteen decoded gates | [KiCad](beat-freqs/electronics/beat-freqs.kicad_pro) | 130 |
-| [Bindubba](bindubba/README.md) | 28 HP | 4×4 sequencer with two vactrol slew channels | [KiCad](bindubba/electronics/bindubba.kicad_pro) | 244 |
-| [Divide & Conquer](divide-and-conquer/README.md) | 8 HP | Binary and odd/fractional clock dividers | [KiCad](divide-and-conquer/electronics/divide-and-conquer.kicad_pro) | 121 |
+| [Hypster](modules/hypster/README.md) | 12 HP | Ian Fritz voltage-controlled hyperchaos | [KiCad](modules/hypster/electronics/hypster.kicad_pro) | 171 |
+| [Triple Sloth](modules/triple-sloth/README.md) | 8 HP | Three rates of slow chaotic modulation | [KiCad](modules/triple-sloth/electronics/triple-sloth.kicad_pro) | 111 |
+| [Bongo Fury](modules/bongo-fury/README.md) | 8 HP | Three percussion voices | [KiCad](modules/bongo-fury/electronics/bongo-fury.kicad_pro) | 95, 93 fitted |
+| [Let's Splosh](modules/lets-splosh/README.md) | 12 HP | Four inputs, sixteen rectified combinations | [KiCad](modules/lets-splosh/electronics/lets-splosh.kicad_pro) | 161 |
+| [Choral Generator](modules/choral-generator/README.md) | 18 HP | Three BBD chorus channels | [KiCad](modules/choral-generator/electronics/choral-generator.kicad_pro) | 252 |
+| [Razors](modules/razors/README.md) | 4 HP | Two voltage-controlled harmonic generators | [KiCad](modules/razors/electronics/razors.kicad_pro) | 57 |
+| [Valmorification](modules/valmorification/README.md) | 4 HP | Slope, envelope, slew and cycling function generator | [KiCad](modules/valmorification/electronics/valmorification.kicad_pro) | 50 |
+| [Beat Freqs](modules/beat-freqs/README.md) | 8 HP | Two-clock counter with sixteen decoded gates | [KiCad](modules/beat-freqs/electronics/beat-freqs.kicad_pro) | 130 |
+| [Bindubba](modules/bindubba/README.md) | 28 HP | 4×4 sequencer with two vactrol slew channels | [KiCad](modules/bindubba/electronics/bindubba.kicad_pro) | 244 |
+| [Divide & Conquer](modules/divide-and-conquer/README.md) | 8 HP | Binary and odd/fractional clock dividers | [KiCad](modules/divide-and-conquer/electronics/divide-and-conquer.kicad_pro) | 121 |
 
 **110 HP total, 3U, 128.5 mm panel height.** Triple Sloth is the current 8 HP version. These are new PCB/panel pairs; compatibility with original NLC boards is not claimed. The two 4 HP designs use 10 mm maximum knobs on 6 mm T18 spline pots and unshrouded power headers.
 

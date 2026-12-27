@@ -1,0 +1,37 @@
+id = "mini-x"
+name = "Mini Rastouille X"
+hp = 4
+mm = 20.02
+collection = "own"
+stage = "functional"
+expands = { of = "mini-duo", side = "left", touching = true }
+desc = "Mini X adds one shared CV input, two depth knobs and two assignable 5 V gates."
+rack = "Fit directly left of Mini Rastouille Duo. MOD 1 and MOD 2 scale CV X independently. On the Duo, press EDIT to reach GATE for each channel. Choose end of fall, end of rise, shared clock or output magnitude above 2.5 V."
+hardware = "Passive D9X.1 expander, first placement, unrouted"
+goesWith = "Directly left of Mini Rastouille Duo"
+links = [["Try the pair", "index.html#mini-duo"]]
+family = "mini-duo"
+rack_engine = "mini-duo"
+
+[[documents]]
+id = "mini-x"
+title = "Mini X"
+path = "README.md"
+
+[[documents]]
+id = "mini-duo"
+title = "Mini Rastouille"
+path = "../mini-duo/README.md"
+
+[[documents]]
+id = "rastouille-uploads"
+title = "JLCPCB"
+path = "../../JLCPCB.md"
+
+[[pictures]]
+path = "Mini-Rastouille-X.png"
+caption = "Mini X on the left of the Duo"
+
+[[pictures]]
+path = "Mini-Rastouille-X-patched.png"
+caption = "All twelve jacks patched"

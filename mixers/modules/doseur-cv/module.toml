@@ -1,0 +1,31 @@
+id = "doseur-cv"
+name = "Doseur CV"
+hp = 8
+collection = "own"
+stage = "functional"
+bare = true
+expands = { of = "doseur", side = "left" }
+desc = "Balance and level CV for the six Doseur channels."
+rack = "Balance knobs, BAL CV and VCA CV act on the Doseur it is linked to, with the gain law of the hardware."
+hardware = "At the fab since 24 Dec 2026"
+goesWith = "Sits left of Doseur"
+family = "doseur"
+rack_engine = "doseur"
+
+[[documents]]
+id = "doseur-cv"
+title = "Build and order"
+path = "README.md"
+
+[[documents]]
+id = "doseur-circuit"
+title = "Circuit"
+path = "../../shared/circuits/README.md"
+
+[[pictures]]
+path = "Preview.png"
+caption = "Face and Engine on the assembly panel, top side"
+
+[[pictures]]
+path = "Rear.png"
+caption = "Rear of the stacked module"

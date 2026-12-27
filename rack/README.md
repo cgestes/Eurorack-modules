@@ -33,9 +33,9 @@ Blanks sit outside the ladder.
 
 ## The modules page
 
-[modules.html](modules.html) lists every module of the catalogue, with a search and a tab for each collection. A card opens one module. **Modules** in the header of the rack leads there, and **Deep dive** in the inspector opens the module that is selected.
+[Modules](modules.html) lists the catalogue by collection. Open a card for its bench and reference material. The [prototype library](modules.html#prototypes) groups playable pages and interactive studies by subject, including experiments with no rack hardware. Search for a version, a module or a title. Each page opens in a new tab. From a module or the rack inspector, **Prototypes** shows its default first.
 
-A module has up to six tabs. Each one has an address: `modules.html#doseur`, `#doseur/bench`, `#doseur/doc/doseur-circuit`.
+Each of the seven possible tabs has its own address, such as `modules.html#doseur/prototypes`, `#doseur/bench` or `#doseur/doc/doseur-circuit`.
 
 | Tab | Shows |
 | --- | --- |
@@ -44,6 +44,7 @@ A module has up to six tabs. Each one has an address: `modules.html#doseur`, `#d
 | Curves | The laws of the module, drawn from the functions its engine plays with. A dot follows each knob of the bench. |
 | Panel | Every hole of the front, from the control map of its design. Point at a line and the hole is ringed on the front. |
 | Docs | Its README, and the circuit notes or the review when there are any. |
+| Prototypes | Standalone players and earlier designs. Links under a shared study open the other modules that use it. |
 | Pictures | The renders its folder keeps. A click opens one large. |
 
 A module without an engine shows its picture at full height, and both faces of a blank.
@@ -80,15 +81,15 @@ A figure in a text has to be one the bench shows. `check-modules.cjs` sets every
 
 ### Documents, pictures and control maps
 
-`rack/tools/docs.py` collects them into [docs/](docs/): the READMEs as Markdown inside scripts, so the page loads them from disk, the pictures as WebP of 1400 px at most, and the control map of each front. Run it again when a README, a render or a panel map changes. A document or a picture that has not changed is left as it is. The lists at the top of the script say which document goes to which module.
+Each local `module.toml` lists its documents and pictures with paths relative to that module. `rack/tools/docs.py` copies the Markdown, downscales images to WebP and rebuilds control maps. Run it when a README, picture or panel map changes. Stage new sources first so GitHub links point to tracked files.
 
-A document is a copy, and says under its title where it comes from and when it was copied. Its pictures are copied with it. A link to another document of the page opens it there, and any other link goes to the file on GitHub. The folders of Tapage, Rastouille and Cisaille are not committed on their branches yet: their documents are copied from the checkouts, and their links to other files are plain text until GitHub has them.
+The reader opens other guides and prototypes offline and links remaining source files to GitHub. Cisaille keeps its existing notes and preview until its own workspace publishes the study. External Toil documents and panels can be refreshed with `RACK_TOIL` set to the folder containing those repositories.
 
 The page uses [rack.js](rack.js) as it is. `RACK.bench(page)` mounts a rack without the header, the library and the inspector, always in Play, and hands the page `open(rack)`, `change(fn)`, `power(on)` and `zoom(px)`. `power` resolves to whether the sound runs. `RACK.module(definition)` adds a module that is not in the catalogue, as the bench instruments are. A module with `drawn: true` has no picture: its engine draws the whole front.
 
 ## Add or change a module
 
-Edit its line in [modules.js](modules.js). The file is plain data.
+Edit `<subject>/modules/<id>/module.toml`. [The layout guide](../REPOSITORY-LAYOUT.md) describes the stable IDs and versioned pages. [modules.js](modules.js) is generated. The folder supplies the source path and subject.
 
 | Field | Meaning |
 | --- | --- |
@@ -96,19 +97,19 @@ Edit its line in [modules.js](modules.js). The file is plain data.
 | `collection` | `own`, `blanks`, `toil` or `nlc`. |
 | `stage` | `idea`, `panel`, `playable`, `functional` or `blank`. |
 | `desc`, `rack`, `next` | What it is, what it does in the rack today, and the next step. |
-| `source`, `hardware`, `goesWith`, `links` | Shown in the inspector. |
+| `hardware`, `goesWith`, `links` | Shown in the inspector. |
 | `mm` | True width when the panel is not a whole number of HP. |
 | `reverse` | Name of the other face of a blank. The picture is `panels/<id>-rev.webp`. |
-| `engine` | Name of the engine that drives it in Play. |
+| `rack_engine` | Name of the engine that drives it in Play. |
 | `bare` | The engine draws the hardware itself, over `panels/<id>-bare.webp`. |
 | `expands` | `{of, side, touching}`: the module this expander links to, and the side it sits on. |
 | `standin` | Test sounds behind real jacks of a module that is still a picture. |
 
-`defaultRack` in the same file is the rack a first visit opens.
+[catalog.json](catalog.json) holds collection and stage labels, external modules, presentation order and `defaultRack` for first visits. New IDs appear after the ordered list until explicitly placed. The rack and saved patches continue to use module IDs.
 
 An expander links to one module, and a module takes one expander of each kind. With `touching`, the link holds only when the expander sits directly beside its module, on the side named: anywhere else it is a picture. Without it the link is a ribbon cable, and reaches the nearest module: the one beside it first, then its row, then the rack.
 
-Pictures come from the renders each collection already keeps. Run `rack/tools/panels.py` to make them again. It reads this repository, the checkouts of the other branches beside it and the Toil repositories, and skips what it cannot find. The comment at the top of the script lists the folders it expects.
+Run `python3 rack/tools/panels.py` with Pillow installed to refresh the panel images from local renders. Missing external sources leave their committed pictures in place.
 
 ## Engines
 
@@ -140,7 +141,7 @@ The model has ideal amplifiers. It has no noise, no distortion below clipping an
 
 ### Tapage and Nocturne
 
-The front is the player page of the clock branch, in a frame. Its screen and keys work as they do on that page. The engine gives the page the audio clock for its time, reads the edges of the next half second from its transport, and a worklet writes them on the jacks: 5 V pulses of 2 ms, on the sample. RUN is a gate.
+The front is the paired clock player, in a frame. Its screen and keys work as they do on that page. The engine gives the page the audio clock for its time, reads the edges of the next half second from its transport, and a worklet writes them on the jacks: 5 V pulses of 2 ms, on the sample. RUN is a gate.
 
 Nocturne has no page of its own. Directly right of a Tapage, the frame of that Tapage covers both, clocks G to L come out, and the nine inputs take cables.
 
@@ -150,7 +151,7 @@ Nocturne has no page of its own. Directly right of a Tapage, the frame of that T
 
 ### Rastouille and Rastouille X
 
-The front is the player page of the modulator branch, which runs the firmware engine as WebAssembly. The engine of the rack clocks it from the audio thread, feeds it the triggers and voltages that arrive at its jacks, and plays its eight outputs through a worklet. Directly right of a Rastouille, Rastouille X is drawn by that same page: its MOD knobs, CV 5 and CV 6 act on the engine.
+The front is the Rastouille X player, which runs the firmware engine as WebAssembly. The engine of the rack clocks it from the audio thread, feeds it the triggers and voltages that arrive at its jacks, and plays its eight outputs through a worklet. Directly right of a Rastouille, Rastouille X is drawn by that same page: its MOD knobs, CV 5 and CV 6 act on the engine.
 
 - The outputs answer a jack 32 ms later. The firmware runs in the page, and that is the time the page may be held up.
 - RST does nothing yet, and the EOR jacks carry only the pulses of a quantized channel.
@@ -167,7 +168,7 @@ Open [Two envelopes](index.html#mini-duo) or choose **Try Mini Rastouille · Two
 - Place Mini X directly left of the Duo. MOD 1 and MOD 2 add independent amounts of CV X to the corresponding CV inputs. Choose CV TO on each channel to set the destination. In CV processor mode the voltage is added to the selected source. GATE defaults to end of fall. EDIT can also select end of rise, shared CLK or a sustained gate above 2.5 V in magnitude.
 - The [Duo bench](modules.html#mini-duo/bench) shows both envelopes and their timing. The [Mini X bench](modules.html#mini-x/bench) measures the two depths and the assignable gate outputs.
 
-Each Duo runs its own instance of the [D9X voice model](../modulation/Mini-Rastouille/model) and [expander model](../modulation/Mini-Rastouille-X/mini_x.h) at 8 kHz in an AudioWorklet. The browser simulates ideal jack voltages. The electronics are unrouted. To rebuild the embedded WebAssembly, SVG fronts, jack positions and library pictures, run `node rack/tools/render_mini.cjs` with Chrome, playwright-core, LLVM clang++ (set `CXX` if needed) and wasm-ld available. Run `rack/tools/docs.py mini-` after a change to the Mini documents or panel axes.
+Each Duo runs its own instance of the [D9X voice model](../modulation/modules/mini-duo/model) and [expander model](../modulation/modules/mini-x/mini_x.h) at 8 kHz in an AudioWorklet. The browser simulates ideal jack voltages. The electronics are unrouted. To rebuild the embedded WebAssembly, SVG fronts, jack positions and library pictures, run `node rack/tools/render_mini.cjs` with Chrome, playwright-core, LLVM clang++ (set `CXX` if needed) and wasm-ld available. Run `rack/tools/docs.py mini-` after a change to the Mini documents or panel axes.
 
 ### Rastouille J · 12 HP
 
@@ -195,9 +196,20 @@ After a change to the front, run `node rack/tools/render_cogneuse.cjs` to refres
 
 ### Player pages
 
-`rack/tools/vendor.py` copies the player pages from their branches into [vendor/](vendor/), as scripts, so the rack can load them from disk. Run it again when a page changes. An engine reaches into its page by the names of its functions and elements, so a page that renames one of them breaks its engine. Its check script will say so.
+From the repository root, use Python 3.11 or newer. The first two commands use only the standard library.
 
-For J, run `python3 rack/tools/vendor.py rastouille-j` from the repository root with the modulator checkout available. This refreshes both the standalone page and the copy that opens from disk inside the rack. Then run `node rack/tools/render_joystick.cjs` to refresh its library picture.
+```sh
+python3 rack/tools/catalog.py
+python3 rack/tools/vendor.py
+python3 rack/tools/docs.py                  # needs Pillow
+node rack/tools/previews.cjs rastouille-j   # optional thumbnail, needs Chrome, playwright-core and cwebp
+python3 rack/tools/catalog.py               # include new thumbnails
+python3 rack/tools/catalog.py --check
+python3 rack/tools/vendor.py --check
+node rack/tools/check-prototypes.cjs
+```
+
+The catalogue builds the standalone pages under `rack/prototypes/` and keeps the original `joystick.html` and `cogneuse.html` addresses. The pinned clock and Rastouille players in [vendor/](vendor/) supply the in-rack engines. Choosing another standalone default leaves the rack sound and controls unchanged. Run the corresponding engine checks when changing a pinned player. For J, `node rack/tools/render_joystick.cjs` refreshes its panel image.
 
 ### Stand-in voices
 
@@ -225,7 +237,7 @@ The first three run against [tools/fixture.json](tools/fixture.json), a rack tha
 
 ## Deploy
 
-GitHub Pages serves this folder at <https://cgestes.github.io/Eurorack-modules/>. A push to `main` that changes it publishes it: [the workflow](../.github/workflows/rack-pages.yml) uploads `rack/` as it is in that commit, and the page follows within a minute or two. Nothing else is needed, and the check scripts do not run first.
+GitHub Pages serves this folder at <https://cgestes.github.io/Eurorack-modules/>. On a push to `main`, [the workflow](../.github/workflows/rack-pages.yml) checks the catalogue, offline pages, engine bundles and guides before publishing `rack/`.
 
 To publish the last commit of `main` again without a change:
 

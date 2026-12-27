@@ -11,7 +11,7 @@ def point(q):
 
 
 def apply_constraints(board, slug):
-    file = ROOT / slug / 'layout-constraints.json'
+    file = ROOT/'modules'/slug / 'layout-constraints.json'
     if not file.exists():
         return False
     spec = json.loads(file.read_text())

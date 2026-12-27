@@ -61,9 +61,9 @@ def inspect(board,slug):
 
 def check(slug):
     import pcbnew as p
-    file=ROOT/slug/'electronics'/f'{slug}.kicad_pcb'
+    file=ROOT/'modules'/slug/'electronics'/f'{slug}.kicad_pcb'
     report=inspect(p.LoadBoard(str(file)),slug);report['board_sha256']=hashlib.sha256(file.read_bytes()).hexdigest()
-    (ROOT/slug/'validation/manufacturing-checks.json').write_text(json.dumps(report,indent=2)+'\n')
+    (ROOT/'modules'/slug/'validation/manufacturing-checks.json').write_text(json.dumps(report,indent=2)+'\n')
     assert report['passed'],(slug,report['issues'])
     print(slug,report['alpha_pots'],'corrected pots,',len(report['bottom_smt_references']),'bottom SMT,',len(report['dnp_no_paste_references']),'DNP without paste',flush=True)
 

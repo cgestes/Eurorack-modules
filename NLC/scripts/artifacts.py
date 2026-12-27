@@ -13,7 +13,7 @@ def run(*args):
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 
 def check(slug):
-    r=ROOT/slug;v=r/'validation';e=r/'electronics'/slug
+    r=ROOT/'modules'/slug;v=r/'validation';e=r/'electronics'/slug
     require_rule(r/'electronics',slug) # Without it, DRC silently accepts vias in solder pads.
     run('sch','erc','--format','json','-o',v/'erc.json',e.with_suffix('.kicad_sch'))
     run('pcb','drc','--format','json','--schematic-parity','--refill-zones','--save-board','-o',v/'pcb-drc.json',e.with_suffix('.kicad_pcb'))
@@ -25,7 +25,7 @@ def check(slug):
         if errors:print([(x['type'],x['description']) for x in errors[:20]]);raise RuntimeError('Check failed')
 
 def check_panel(slug):
-    root=ROOT/slug;report=root/'validation/panel-drc.json'
+    root=ROOT/'modules'/slug;report=root/'validation/panel-drc.json'
     run('pcb','drc','--format','json','-o',report,root/'panel'/(slug+'-panel.kicad_pcb'))
     d=json.loads(report.read_text());errors=sum((d[k] for k in ('violations','unconnected_items','schematic_parity')),[])
     assert not errors,errors
@@ -40,7 +40,7 @@ def assembly_drawings(file,out):
             run('pcb','export','pdf','--mode-single','--black-and-white','--scale','0','--sketch-pads-on-fab-layers',*(['--mirror'] if side=='B' else []),'-l',side+'.Fab,'+side+'.CrtYd,'+side+'.Silkscreen,Edge.Cuts','-o',out/('assembly-'+side+'.pdf'),copy)
 
 def export(slug,only_panel=False,only_electronics=False):
-    root=ROOT/slug;v=root/'validation'
+    root=ROOT/'modules'/slug;v=root/'validation'
     if not only_panel:require_clear(root,slug);require_manufacturing(root,slug)
     for kind in ('erc','pcb-drc','panel-drc'):
         d=json.loads((v/(kind+'.json')).read_text())

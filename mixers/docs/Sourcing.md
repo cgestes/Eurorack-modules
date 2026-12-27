@@ -52,7 +52,7 @@ The [JLCPCB parts library](https://jlcpcb.com/parts/basic_parts/) search covered
 | OPA1688IDR | C206212 | Doseur | Preserve the SOIC-8 headphone driver and its output capability. |
 | 47 kΩ 0.1% | C351697 | Send | C25792 is 1%. Cheaper Extended candidates also lose the 10 ppm/°C grade. |
 | 200 kΩ 0.1% | C7431048 | CV | C25764 is 1%. |
-| 2.2 kΩ 125 mW | C7209894 | CV | At the [66.12 mW clamp limit](../Doseur-CV/README.md), C25879 exceeds its 62.5 mW rating. |
+| 2.2 kΩ 125 mW | C7209894 | CV | At the [66.12 mW clamp limit](../modules/doseur-cv/README.md), C25879 exceeds its 62.5 mW rating. |
 | BAS70-04 | C389351 | CV | Preferred C7502687 permits higher leakage. |
 | BAS70-06 | C8651 | CV | Preferred C22466364 permits higher leakage. |
 

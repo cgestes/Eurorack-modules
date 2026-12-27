@@ -126,7 +126,7 @@ def export(product, d, layers, version):
             wordmark=check_mark(w, plotted),
             output_labels=check_output_labels(d["controls"], plotted),
         )
-        job = product.parent / "production/faceplates" / product.name.lower()
+        job = product.parents[1] / "production/faceplates" / product.name.lower()
         uploads.publish(archive, job, name=f"UPLOAD-{job.name}-faceplate.zip")
         (folder / "Validation.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
         print(name, "verified", result["wordmark"], flush=True)
