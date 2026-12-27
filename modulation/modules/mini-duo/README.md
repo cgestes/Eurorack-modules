@@ -1,6 +1,6 @@
 # Mini Rastouille
 
-**[JLCPCB prototype uploads](../../JLCPCB.md)** · [8 HP fit plate only](../../production/faceplates/mini-rastouille) · R01 electronics are routed for review. Only the fit plate has a fabrication job.
+**[JLCPCB prototype uploads](../../JLCPCB.md)** · [8 HP fit plate only](../../production/faceplates/mini-duo) · R01 electronics are routed for review. Only the fit plate has a fabrication job.
 
 [Module and hardware index](../../README.md) · [Play the Duo offline](../../prototypes/Mini-Rastouille.html) · [Print the selected 8 HP panel](output/pdf/Mini-Rastouille-D9-fit.pdf) · [View D9](output/images/Mini-Rastouille-D9.png) · [All nine plugged](output/images/Mini-Rastouille-D9-patched.png)
 

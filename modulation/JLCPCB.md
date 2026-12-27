@@ -15,8 +15,8 @@ From the repository root, run `python3 tools/gerbers.py modulation` to build the
 | | 4 HP fit plate | [X Face FIT](production/faceplates/rastouille-x/) | 2 | 20.02 × 128.5 |
 | [Rastouille J](modules/rastouille-j/README.md) | Joystick board | [J1 PCB](production/boards/rastouille-j/bare/) | 2 | 58 × 32 |
 | | 12 HP faceplate | [J1 Face](production/faceplates/rastouille-j/) | 2 | 60.60 × 128.5 |
-| [Mini Rastouille](modules/mini-duo/README.md) | 8 HP fit plate only | [D9X.1 Face FIT](production/faceplates/mini-rastouille/) | 2 | 40.34 × 128.5 |
-| [Mini X](modules/mini-x/README.md) | 4 HP fit plate only | [Mini X Face FIT](production/faceplates/mini-rastouille-x/) | 2 | 20.02 × 128.5 |
+| [Mini Rastouille](modules/mini-duo/README.md) | 8 HP fit plate only | [D9X.1 Face FIT](production/faceplates/mini-duo/) | 2 | 40.34 × 128.5 |
+| [Mini X](modules/mini-x/README.md) | 4 HP fit plate only | [Mini X Face FIT](production/faceplates/mini-x/) | 2 | 20.02 × 128.5 |
 
 ## Choosing the boards
 

@@ -20,8 +20,8 @@ sys.path.insert(0, str(ROOT.parent / "tools"))
 import gerbers
 
 BARE = {
-    "Mini-Rastouille-X-D9X.1-Face-FIT": "production/faceplates/mini-rastouille-x",
-    "Mini-Rastouille-D9X.1-Face-FIT": "production/faceplates/mini-rastouille",
+    "Mini-Rastouille-X-D9X.1-Face-FIT": "production/faceplates/mini-x",
+    "Mini-Rastouille-D9X.1-Face-FIT": "production/faceplates/mini-duo",
     "Rastouille-J1-Face": "production/faceplates/rastouille-j",
     "Rastouille-J1-PCB": "production/boards/rastouille-j/bare",
     "Rastouille-X-S7.5-Face-FIT": "production/faceplates/rastouille-x",

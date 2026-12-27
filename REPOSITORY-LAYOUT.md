@@ -154,7 +154,7 @@ Use lowercase names with hyphens. Put all released jobs under `<subject>/product
 ### Naming a set
 
 - Use `<family>-set` for the usual combination. `doseur-set` yields six boards for Doseur, Send and CV. `rastouille-set` yields Core and Controls. `tapage-set` yields Engine and Face. The legacy name Face refers to populated electronics.
-- Give another combination a meaningful qualifier immediately before `-set`. Examples include `rastouille-with-j-set`, `doseur-main-set` and `doseur-send-set`. Keep the suffix once. Reserve `mini-rastouille-set` for routed Mini electronics. Today Mini has only two faceplate fit jobs.
+- Give another combination a meaningful qualifier immediately before `-set`. Examples include `rastouille-with-j-set`, `doseur-main-set` and `doseur-send-set`. Keep the suffix once. Reserve `mini-duo-set` for routed Mini electronics. Today Mini has only two faceplate fit jobs.
 - Keep supplier, date, revision and order quantity out of the directory name. Document the board revisions, yield, construction, assembly side and any job-specific settings in the production guide or release evidence. Use the job name on a carrier rail only when useful. Each PCB keeps its own permanent ID after separation.
 - A BOM-only option may share the same layers and CPL. A different stencil, board stack, drill pattern or placement list needs a separate job folder. Use a short profile such as `bare/` or `hybrid/`. A repeat upload belongs in the run history.
 
