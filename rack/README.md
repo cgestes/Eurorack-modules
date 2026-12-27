@@ -184,15 +184,7 @@ In Build, put J immediately to the right of a Rastouille, in place of X. The phy
 
 ### Cogneuse · drum voice study
 
-[cogneuse.html](cogneuse.html) opens from disk. It answers one question: how does the [Hexinverter Mutant Machine](https://www.ericasynths.lv/hexinverter-mutant-machine-2926/) work, and what would we take from it for Cisaille? The signal path, the 21 controls and the 20 jacks follow [its manual](https://www.ericasynths.lv/service/file/download/product_id/1027/file_id/509/). The front, the name and the sound engine are ours.
-
-- The page has nine sounds, a sixteen-step sequencer, two patch cables, a scope and a spectrum. Each pro and con has a button that plays it, and most cons can be switched to a fixed version.
-- In the rack, open the page at `#cogneuse` or choose **Try Cogneuse · Kick and scanned snare** from the rack menu. **Open this sound in the rack** on the study page carries a sound over.
-- The manual gives no ranges and no schematic. Every range, curve and filter is our choice, and nothing has been compared with the hardware by ear. The study page lists what is known and what is guessed.
-- `lock`, `track` and `split` in [functional/cogneuse.js](functional/cogneuse.js) are the fixed versions: a phase reset, a tuned pitch input, and a second trigger. They are not on the front.
-- The voice runs at four times the sample rate and takes about 6% of one core on the Mac it was written on.
-
-After a change to the front, run `node rack/tools/render_cogneuse.cjs` to refresh its library picture.
+Open the page at `#cogneuse` or choose **Try Cogneuse · Kick and scanned snare** from the rack menu. [Its guide](../percussion/modules/cogneuse/README.md) covers the study page, what is guessed, and how to change it.
 
 ### Player pages
 
@@ -229,7 +221,7 @@ The browser checks use headless Chrome to play the rack with the mouse and measu
 
 `check-cogneuse-sound.cjs` needs no browser. It runs the voice of Cogneuse in Node and measures pitch, decays, noise, scanner and jacks in a few seconds. Give it a folder to get the sounds as WAV files.
 
-The five browser scripts need `playwright-core` and an installed Chrome:
+The browser scripts need `playwright-core` and an installed Chrome:
 
     NODE_PATH=/path/to/node_modules node rack/tools/check.cjs
 
