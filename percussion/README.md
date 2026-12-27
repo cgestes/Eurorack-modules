@@ -9,6 +9,8 @@
 
 Cogneuse exists to help design Cisaille: its page ends with the parts worth taking over.
 
+[Fonderie](prototypes/fonderie.html) is an independent study with no Rackapp module: two sounds from kicks to hats, each with its own distortion, on one stereo output. [Guide](FONDERIE.md)
+
 The first BAMBAM studies explore a [stereo kick](prototypes/bambam-classic.html) and [unison](prototypes/bambam-unison.html). The [interactive signal path](prototypes/bambam-signal-flow.html) compares the Teensy with the proposed hybrid. Both A0 KiCad projects use the [same generator and bench checks](shared/bambam/A0/README.md).
 
 ## Editing the players

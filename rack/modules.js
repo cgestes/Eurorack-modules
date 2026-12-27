@@ -2013,6 +2013,14 @@ window.RACK_CATALOGUE = {
       "preview": "previews/bambam-signal-flow.webp"
     },
     {
+      "id": "fonderie",
+      "title": "Fonderie · Two percussion sounds in stereo",
+      "subject": "percussion",
+      "href": "prototypes/percussion/fonderie.html",
+      "modules": [],
+      "preview": "previews/fonderie.webp"
+    },
+    {
       "id": "forge",
       "title": "Forge · 54 HP wavetable and phase modulation voice",
       "subject": "voices",

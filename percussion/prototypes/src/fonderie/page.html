@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Fonderie · Two percussion sounds in stereo</title>
+<meta name="description" content="A playable simulation of Fonderie, a stereo percussion module for two sounds.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--din:"DIN Condensed","DIN Alternate","Bahnschrift","Roboto Condensed","Arial Narrow",sans-serif;color-scheme:light dark;--bg:light-dark(#d2a94e,#1b1509);--ink:light-dark(#15110a,#f0e6cf);--key:light-dark(#15110a,#d2a94e);--on:light-dark(#f6efdf,#15110a);--rule:light-dark(#15110a55,#d2a94e55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip}
+main{max-width:1000px;margin:auto;padding:24px 16px 48px}
+h1{font:700 clamp(34px,6vw,48px)/1.05 var(--din);margin:0}
+h2{font:700 24px/1.15 var(--din);margin:36px 0 10px}
+p{margin:6px 0;max-width:68ch}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.bar button{min-height:44px;padding:0 14px;border:1.5px solid var(--key);background:none;border-radius:6px;font-weight:600}
+.bar button[aria-pressed=true],#play{background:var(--key);color:var(--on)}
+#play{min-width:104px}.bar button:disabled{opacity:.4;cursor:default}
+.bar label{display:flex;align-items:center;gap:8px;font-weight:600}
+.bar input[type=number]{width:78px;min-height:44px;border:1.5px solid var(--key);background:none;border-radius:6px;padding:0 8px}
+.bar input[type=range]{width:110px;height:44px;accent-color:var(--key)}
+.end{margin-left:auto}
+#panel{background:#111;color:#f3f1ea;border-radius:4px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) 148px;gap:8px;box-shadow:0 10px 0 -4px #0004;--key:#fff}
+.zone{border:1.5px solid var(--z);background:color-mix(in srgb,var(--z) 9%,#111);border-radius:8px;padding:8px 8px 10px}
+.dig{--z:#7fb2d6}.ana{--z:#d2a94e}
+.zone header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.zone header b{color:var(--z);font:700 16px var(--din)}
+.zone header div{display:flex;gap:8px}
+.zone select,.zone header button{min-height:44px;background:#1d1d1d;border:1.5px solid var(--z);border-radius:6px;padding:0 10px;font-weight:600;font-size:16px}
+.zone header button:active{background:var(--z);color:#111}
+.knobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:6px 4px}
+#left{display:grid;gap:8px}#stereo{display:flex;flex-direction:column}#stereo .knobs{grid-template-columns:1fr;gap:14px;flex:1;align-content:space-evenly}
+.knob{text-align:center;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none;border-radius:8px}
+.knob svg{width:54px;height:54px;display:block;margin:auto}#stereo .big svg{width:92px;height:92px}
+.knob b{display:block;font:600 14px/1.1 var(--din)}.knob output{display:block;font-size:13px;line-height:1.25;color:#cfc8b8;font-variant-numeric:tabular-nums}
+.chk{display:flex;justify-content:center;align-items:center;gap:8px;min-height:44px;font:600 14px var(--din)}.chk input{width:20px;height:20px;accent-color:#d2a94e}
+#seq{grid-column:1/-1;display:grid;gap:8px;margin-top:4px}
+.lane{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:center;font:700 18px var(--din)}
+.steps{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px}
+.steps button{height:44px;border:1.5px solid #555;border-radius:5px;background:#1d1d1d;padding:0}
+.steps button:nth-child(4n+1){border-color:#a9a39a}
+.steps button[data-v="1"]{background:#8b7033;border-color:#d2a94e}.steps button[data-v="2"]{background:#e9c062;border-color:#fff}
+.steps .now{box-shadow:0 0 0 2px #fff}
+#wave{display:block;width:100%;height:120px}
+.read{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:14px;color:#cfc8b8}.read b{color:#fff;font-variant-numeric:tabular-nums}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.opts h3{font:700 18px var(--din);margin:0}.opts .bar{margin:8px 0}
+textarea{width:100%;min-height:92px;border:1.5px solid var(--key);background:none;border-radius:6px;padding:10px;font:14px/1.4 ui-monospace,Menlo,monospace}
+ul{padding-left:20px;margin:6px 0;max-width:74ch}li{margin:5px 0}
+#say{min-height:24px;font-weight:600}
+@media(max-width:640px){main{padding-inline:16px}#panel{grid-template-columns:minmax(0,1fr);padding:8px;margin-inline:-8px}#stereo .knobs{grid-template-columns:repeat(3,1fr)}#stereo .big svg{width:72px;height:72px}.steps{grid-template-columns:repeat(8,minmax(0,1fr))}#left .knobs{grid-template-columns:repeat(auto-fit,minmax(76px,1fr))}.end{margin-left:0}.lane{align-items:start}}
+</style></head><body><main>
+<h1>Fonderie</h1>
+<p>Two percussion sounds, their own distortion, one stereo output. Pick a kit, press play, then turn things. This is a simulation: no circuit exists yet.</p>
+<div class="bar" id="kits" role="group" aria-label="Kits"></div>
+<div class="bar">
+  <button id="play">Play</button>
+  <label for="bpm">BPM <input id="bpm" type="number" min="60" max="260" step="1" inputmode="numeric"></label>
+  <label for="vol">Volume <input id="vol" type="range" min="0" max="100"></label>
+  <span class="bar" style="margin:0" role="group" aria-label="Listen in"><button id="stereoOn">Stereo</button><button id="monoOn">Mono</button></span>
+  <span class="bar end" style="margin:0"><button id="undo">Undo</button><button id="reset">Reset kit</button></span>
+</div>
+<section id="panel" aria-label="Module">
+  <div id="left"></div>
+  <div class="zone ana" id="stereo"><header><b>Stereo</b></header><div class="knobs"></div><label class="chk"><input type="checkbox" id="choke">CHOKE</label></div>
+  <div id="seq">
+    <div class="lane"><span>A</span><div class="steps" id="pa"></div></div>
+    <div class="lane"><span>B</span><div class="steps" id="pb"></div></div>
+    <canvas id="wave" role="img" aria-label="One loop of the output: centre in white, sides in gold"></canvas>
+    <div class="read"><span class="key"><i style="background:#f3f1ea"></i>Centre</span><span class="key"><i style="background:#d2a94e"></i>Sides</span><span>Sides against centre, above 150 Hz: <b id="wide"></b></span><span>Bass in the sides: <b id="low"></b></span></div>
+  </div>
+</section>
+<p>Drag a knob up or down, or use the arrow keys. Double-click to put it back. Click a step for on, again for an accent, again for off.</p>
+
+<h2>Two circuit choices to settle by ear</h2>
+<div class="opts">
+  <div><h3>Where WIDEN sits</h3><div class="bar" role="group" aria-label="Where WIDEN sits"><button id="after">After the distortion</button><button id="before">Before it, as in the software</button></div><p>Before the distortion, small WIDEN settings already sound very wide on loud kicks. After it, the knob is gradual.</p></div>
+  <div><h3>Side distortion</h3><div class="bar" role="group" aria-label="Side distortion"><button id="own">One per sound</button><button id="shared">Shared</button></div><p>Sharing saves parts, but a quiet snare or hat then takes the kick’s heavy distortion at the sides and comes out much too wide.</p></div>
+</div>
+
+<h2>Keep a setting you like</h2>
+<p>Copy the text below to keep it or send it, or paste one back here and load it.</p>
+<textarea id="text" spellcheck="false" aria-label="Settings as text"></textarea>
+<div class="bar"><button id="copy">Copy settings</button><button id="load">Load settings</button><span id="say" role="status"></span></div>
+
+<h2>What this does and doesn’t tell you</h2>
+<ul>
+  <li>WIDEN and WIDTH use the same filter corners, 18 dB push and 150 Hz limit as the software versions. WIDTH’s level match is one fixed gain per loop, which is what a simple circuit would do.</li>
+  <li>The reanimator (FOLD, SLOPE, MOTION on sound A) is a simplified model of comparators steering a ramp. FOLD at 0 bypasses it. FOLD on sound B is a plain folder.</li>
+  <li>Distortion is ideal: no noise, no component tolerances, no chip limits. The real module will sound a little different.</li>
+  <li>Loudness is evened out automatically, so a louder setting doesn’t win just by being louder. Very spiky sounds such as hats can still end up quieter.</li>
+  <li>Each sound rings once at a time, and the pattern repeats exactly.</li>
+</ul>
+</main>
+<script>
+/*ENGINE*/
+/*KITS*/
+{
+const $ = i => document.getElementById(i), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const hz = v => v >= 1000 ? (v / 1000).toFixed(2) + ' kHz' : v.toFixed(v < 100 ? 1 : 0) + ' Hz', pc = v => Math.round(v) + '%';
+const SPEC = {
+  tune: ['TUNE', 20, 800, hz, 1], sweep: ['SWEEP', 0, 48, v => v.toFixed(1) + ' st'], decay: ['DECAY', 30, 1500, v => Math.round(v) + ' ms', 1], shape: ['SHAPE', 0, 100, pc], detune: ['DETUNE', 0, 50, v => v.toFixed(1) + ' ct'],
+  fold: ['FOLD', 0, 100, pc], slope: ['SLOPE', 2, 60, v => '×' + v.toFixed(1), 1], motion: ['MOTION', 0, 100, pc], bite: ['BITE', 60, 12000, hz, 1], heat: ['HEAT', 0, 36, v => v.toFixed(1) + ' dB'], cut: ['CUT', 0, -18, v => v.toFixed(1).replace('-0.0', '0.0') + ' dB'], level: ['LEVEL', 0, 100, pc],
+  widen: ['WIDEN', 0, 100, pc], width: ['WIDTH', 0, 100, pc], sides: ['SIDES A/B', -100, 100, v => Math.abs(v) < 1 ? 'even' : (v < 0 ? 'A ' : 'B ') + Math.round(Math.abs(v)) + '%'],
+};
+const DIG = ['tune', 'sweep', 'decay', 'shape', 'detune'], ANA = { a: ['fold', 'slope', 'motion', 'bite', 'heat', 'cut', 'level'], b: ['fold', 'bite', 'heat', 'cut', 'level'] }, TOP = ['widen', 'width', 'sides'], KEEP = 'fonderie-1';
+let st = kit('frenchcore'), vol = 70, past = [], base = kit('frenchcore'), knobs = [];
+
+// ---- settings in and out ----
+const finite = (v, d) => typeof v === 'number' && Number.isFinite(v) ? v : d;
+function clean(o) {                                 // anything pasted or remembered is checked against the ranges
+  const k = kit(Object.hasOwn(KITS, o?.kit) ? o.kit : 'frenchcore'), fit = (n, v, d) => { const [, a, b] = SPEC[n]; return clamp(finite(v, d), Math.min(a, b), Math.max(a, b)); };
+  for (const s of ['a', 'b']) { const q = o?.[s] || {}; if (Object.hasOwn(SOUNDS, q.model)) k[s].model = q.model; for (const n of [...DIG, ...ANA[s]]) k[s][n] = fit(n, q[n], k[s][n]); }
+  for (const n of TOP) k[n] = fit(n, o?.[n], k[n]);
+  for (const p of ['pa', 'pb']) if (Array.isArray(o?.[p]) && o[p].length === 16) k[p] = o[p].map(v => v === 2 ? 2 : v ? 1 : 0);
+  k.bpm = clamp(Math.round(finite(o?.bpm, k.bpm)), 60, 260); k.choke = !!(o?.choke ?? k.choke);
+  if (o?.order === 'before') k.order = 'before'; if (o?.share === 'shared') k.share = 'shared'; if (o?.listen === 'mono') k.listen = 'mono';
+  return k;
+}
+const copyOf = o => JSON.parse(JSON.stringify(o)), text = () => JSON.stringify(st, (k, v) => typeof v === 'number' ? +v.toFixed(2) : v);
+const mark = () => { past.push(copyOf(st)); if (past.length > 60) past.shift(); };
+
+// ---- rendering: in a worker when allowed ----
+let worker = null, direct = null, busy = false, want = null, calls = 0; const wait = new Map();
+const local = m => { direct ||= engine(); return direct(m); };
+try {
+  const src = `const render=(${engine})();onmessage=e=>{const r=render(e.data.st);postMessage({id:e.data.id,r},[r.L.buffer,r.R.buffer])}`;
+  worker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+  worker.onmessage = e => { const w = wait.get(e.data.id); wait.delete(e.data.id); w?.[0](e.data.r); };
+  worker.onerror = () => { worker = null; for (const [ok, m] of wait.values()) ok(local(m)); wait.clear(); };
+} catch { worker = null; }
+const compute = m => new Promise(ok => { if (!worker) return setTimeout(() => ok(local(m))); const id = ++calls; wait.set(id, [ok, m]); worker.postMessage({ id, st: m }); });
+
+// ---- playing ----
+let ac = null, out = null, cur = null, loop = null, playing = false;
+function wake() { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createGain(); out.connect(ac.destination); loud(); } if (ac.state !== 'running') ac.resume().catch(() => {}); }
+const loud = () => { if (out) out.gain.setTargetAtTime((vol / 100) ** 2 * 1.6, ac.currentTime, .01); };
+function sound(r, repeat, phase) {
+  const b = ac.createBuffer(2, r.L.length, 48000); b.copyToChannel(r.L, 0); b.copyToChannel(r.R, 1);
+  const s = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime + .01; s.buffer = b; s.loop = repeat; s.connect(g).connect(out);
+  g.gain.setValueAtTime(phase == null ? 1 : 0, t); if (phase != null) g.gain.linearRampToValueAtTime(1, t + .012);
+  const from = (phase || 0) * b.duration; s.start(t, from); return { s, g, dur: b.duration, zero: t - from };
+}
+const phase = () => cur ? (((ac.currentTime + .01 - cur.zero) / cur.dur) % 1 + 1) % 1 : null;
+function stopCur() { if (!cur) return; const t = ac.currentTime + .01; cur.g.gain.setValueAtTime(1, t); cur.g.gain.linearRampToValueAtTime(0, t + .012); cur.s.stop(t + .03); cur = null; }
+async function refresh() {
+  want = copyOf(st); save(); if (busy) return; busy = true;
+  try {
+    while (want) { const m = want; want = null; loop = await compute({ ...m, seconds: 240 / m.bpm }); draw(); if (playing) { const p = phase(); stopCur(); cur = sound(loop, true, p); } }
+  } finally { busy = false; }
+}
+function toggle() {
+  wake(); playing = !playing; $('play').textContent = playing ? 'Stop' : 'Play';
+  if (playing) { if (loop) cur = sound(loop, true, null); } else stopCur();
+}
+async function once(which) {
+  wake(); const one = [2, ...Array(15).fill(0)], none = Array(16).fill(0), m = { ...copyOf(st), choke: false, seconds: Math.max(.6, st[which].decay / 1000 * 1.3), pa: which === 'a' ? one : none, pb: which === 'b' ? one : none };
+  sound(await compute(m), false, null);
+}
+
+// ---- drawing ----
+function draw() {
+  const c = $('wave'), r = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight; if (!loop || !w) return;
+  c.width = w * r; c.height = h * r; const x = c.getContext('2d'); x.scale(r, r); const { L, R } = loop, n = L.length; let top = 1e-6;
+  for (let i = 0; i < n; i += 3) top = Math.max(top, Math.abs(L[i]), Math.abs(R[i]));
+  x.fillStyle = '#ffffff22'; for (let i = 0; i <= 16; i += 4) x.fillRect(Math.min(w - 1, i * w / 16), 0, 1, h);
+  for (const [colour, f] of [['#f3f1ea', i => (L[i] + R[i]) / 2], ['#d2a94e', i => (L[i] - R[i]) / 2]]) {
+    x.fillStyle = colour;
+    for (let p = 0; p < w; p++) { let a = 0, b = 0; for (let i = p * n / w | 0; i < (p + 1) * n / w; i++) { const v = f(i); if (v < a) a = v; if (v > b) b = v; } if (b - a > 1e-5) x.fillRect(p, h / 2 - b / top * h * .48, 1, Math.max(1, (b - a) / top * h * .48)); }
+  }
+  const say = (v, off) => v == null ? off : (v > 0 ? '+' : '−') + Math.abs(v).toFixed(1) + ' dB';
+  $('wide').textContent = say(loop.wide, 'none'); $('low').textContent = loop.low == null ? 'none' : say(loop.low) + ' against the centre’s bass';
+}
+let lit = -1;
+function tick() {
+  requestAnimationFrame(tick); const s = playing && cur ? Math.floor(phase() * 16) % 16 : -1; if (s === lit) return;
+  for (const p of ['pa', 'pb']) { $(p).children[lit]?.classList.remove('now'); $(p).children[s]?.classList.add('now'); } lit = s;
+}
+
+// ---- knobs ----
+const pos = (n, v) => { const [, a, b, , log] = SPEC[n]; return log ? Math.log(v / a) / Math.log(b / a) : (v - a) / (b - a); };
+const val = (n, p) => { const [, a, b, , log] = SPEC[n]; p = clamp(p, 0, 1); return log ? a * (b / a) ** p : a + (b - a) * p; };
+const arc = (p, r) => { const a = (-135 + 270 * p) * Math.PI / 180; return `${(32 + r * Math.sin(a)).toFixed(2)} ${(32 - r * Math.cos(a)).toFixed(2)}`; };
+function knob(host, n, get, home, big) {
+  const e = document.createElement('div'), [label, a, b, show] = SPEC[n]; e.className = 'knob' + (big ? ' big' : ''); e.tabIndex = 0; e.setAttribute('role', 'slider');
+  e.setAttribute('aria-label', label + (get() === st ? '' : get() === st.a ? ' sound A' : ' sound B')); e.setAttribute('aria-valuemin', Math.min(a, b)); e.setAttribute('aria-valuemax', Math.max(a, b));
+  e.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M${arc(0, 29)}A29 29 0 1 1 ${arc(1, 29)}" fill="none" stroke="#444" stroke-width="4"/><path class="v" fill="none" stroke="var(--z)" stroke-width="4"/><circle cx="32" cy="32" r="23" fill="#2b2b2b" stroke="#8d8d8d"/><path class="p" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><b>${label}</b><output></output>`;
+  const paint = () => { const v = get()[n], p = clamp(pos(n, v), 0, 1); e.querySelector('.v').setAttribute('d', p > .003 ? `M${arc(0, 29)}A29 29 0 ${p > .667 ? 1 : 0} 1 ${arc(p, 29)}` : ''); e.querySelector('.p').setAttribute('d', `M${arc(p, 10)}L${arc(p, 20)}`); e.querySelector('output').textContent = show(v); e.setAttribute('aria-valuenow', +v.toFixed(2)); e.setAttribute('aria-valuetext', show(v)); };
+  const put = v => { get()[n] = v; paint(); refresh(); }; let grab = null;
+  e.addEventListener('pointerdown', ev => { if (ev.button) return; e.setPointerCapture(ev.pointerId); grab = { y: ev.clientY, x: ev.clientX, p: clamp(pos(n, get()[n]), 0, 1), moved: false }; });
+  e.addEventListener('pointermove', ev => { if (!grab) return; const d = grab.y - ev.clientY + (ev.clientX - grab.x) * .5; if (!grab.moved && Math.abs(d) < 2) return; if (!grab.moved) { mark(); grab.moved = true; } put(val(n, grab.p + d / (ev.shiftKey ? 900 : 180))); });
+  for (const t of ['pointerup', 'pointercancel']) e.addEventListener(t, () => { grab = null; });
+  e.addEventListener('dblclick', () => { mark(); put(home()[n]); });
+  e.addEventListener('keydown', ev => { const s = { ArrowUp: .02, ArrowRight: .02, ArrowDown: -.02, ArrowLeft: -.02, PageUp: .1, PageDown: -.1 }[ev.key]; if (!s && ev.key !== 'Home' && ev.key !== 'End') return; ev.preventDefault(); if (!ev.repeat) mark(); put(ev.key === 'Home' ? val(n, 0) : ev.key === 'End' ? val(n, 1) : val(n, pos(n, get()[n]) + s)); });
+  host.append(e); knobs.push(paint); paint();
+}
+
+// ---- page ----
+function build() {
+  $('left').innerHTML = ['a', 'b'].map(s => `<div class="zone dig" id="d${s}"><header><b>Sound ${s.toUpperCase()}, digital source</b><div><select id="m${s}" aria-label="Sound ${s.toUpperCase()}">${Object.entries(SOUNDS).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join('')}</select><button id="h${s}">Hit ${s.toUpperCase()}</button></div></header><div class="knobs"></div></div><div class="zone ana" id="n${s}"><header><b>${s === 'a' ? 'Reanimator and drive, analog' : 'Folder and drive, analog'}</b></header><div class="knobs"></div></div>`).join('');
+  for (const s of ['a', 'b']) {
+    for (const n of DIG) knob($('d' + s).querySelector('.knobs'), n, () => st[s], () => base[s]);
+    for (const n of ANA[s]) knob($('n' + s).querySelector('.knobs'), n, () => st[s], () => base[s]);
+    $('m' + s).onchange = e => { mark(); const keep = st[s], v = (s === 'a' ? lead : voice)(e.target.value, { level: keep.level, detune: keep.detune }); st[s] = v; base[s] = { ...v }; sync(); refresh(); };
+    $('h' + s).onclick = () => once(s);
+    $('p' + s).innerHTML = Array.from({ length: 16 }, () => '<button></button>').join('');
+    [...$('p' + s).children].forEach((b, i) => { b.onclick = () => { mark(); st['p' + s][i] = (st['p' + s][i] + 1) % 3; sync(); refresh(); }; });
+  }
+  for (const n of TOP) knob($('stereo').querySelector('.knobs'), n, () => st, () => base, n !== 'sides');
+  $('kits').innerHTML = Object.entries(KITS).map(([k, v]) => `<button data-k="${k}">${v.name}</button>`).join('');
+  $('kits').onclick = e => { const k = e.target.dataset.k; if (!k) return; mark(); const keep = { order: st.order, share: st.share, listen: st.listen }; st = { ...kit(k), ...keep }; base = kit(k); sync(); refresh(); };
+  $('play').onclick = toggle; $('choke').onchange = e => { mark(); st.choke = e.target.checked; refresh(); };
+  $('bpm').onchange = e => { mark(); st.bpm = clamp(Math.round(+e.target.value) || st.bpm, 60, 260); sync(); refresh(); };
+  $('vol').oninput = e => { vol = +e.target.value; loud(); save(); };
+  for (const [id, key, v] of [['stereoOn', 'listen', 'stereo'], ['monoOn', 'listen', 'mono'], ['after', 'order', 'after'], ['before', 'order', 'before'], ['own', 'share', 'own'], ['shared', 'share', 'shared']]) $(id).onclick = () => { if (st[key] === v) return; mark(); st[key] = v; sync(); refresh(); };
+  $('undo').onclick = () => { if (!past.length) return; st = past.pop(); sync(); refresh(); };
+  $('reset').onclick = () => { mark(); st = { ...kit(st.kit), order: st.order, share: st.share, listen: st.listen }; base = kit(st.kit); sync(); refresh(); };
+  $('copy').onclick = () => { $('text').value = text(); navigator.clipboard.writeText(text()).then(() => tell('Copied.'), () => { $('text').select(); tell('Copying was blocked. The text is selected, so copy it by hand.'); }); };
+  $('load').onclick = () => { try { const o = JSON.parse($('text').value); if (!o || !o.a || !o.b) throw 0; mark(); st = clean(o); base = copyOf(st); sync(); refresh(); tell('Loaded.'); } catch { tell('That text isn’t a Fonderie setting. Copy one again in full.'); } };
+  addEventListener('keydown', e => { if (e.code === 'Space' && !/BUTTON|SELECT|TEXTAREA|INPUT/.test(e.target.tagName)) { e.preventDefault(); toggle(); } });
+  const size = new ResizeObserver(draw); size.observe($('wave'));
+}
+const tell = s => { $('say').textContent = s; };
+function sync() {
+  for (const p of knobs) p();
+  for (const s of ['a', 'b']) { $('m' + s).value = st[s].model; [...$('p' + s).children].forEach((b, i) => { const v = st['p' + s][i]; b.dataset.v = v; b.setAttribute('aria-label', `Sound ${s.toUpperCase()} step ${i + 1}: ${['off', 'on', 'accent'][v]}`); }); }
+  for (const b of $('kits').children) b.setAttribute('aria-pressed', b.dataset.k === st.kit);
+  for (const [id, on] of [['stereoOn', st.listen === 'stereo'], ['monoOn', st.listen === 'mono'], ['after', st.order === 'after'], ['before', st.order === 'before'], ['own', st.share === 'own'], ['shared', st.share === 'shared']]) $(id).setAttribute('aria-pressed', on);
+  $('bpm').value = st.bpm; $('vol').value = vol; $('choke').checked = st.choke;
+}
+function save() { $('undo').disabled = !past.length; if (document.activeElement !== $('text')) $('text').value = text(); try { localStorage.setItem(KEEP, JSON.stringify({ st, vol })); } catch {} }
+function start() {
+  let o; try { o = JSON.parse(localStorage.getItem(KEEP)); } catch {}
+  if (o?.st) { st = clean(o.st); vol = clamp(finite(o.vol, 70), 0, 100); base = kit(st.kit); for (const s of ['a', 'b']) if (base[s].model !== st[s].model) base[s] = (s === 'a' ? lead : voice)(st[s].model); }
+  build(); sync(); refresh(); tick();
+}
+start();
+}
+</script></body></html>
