@@ -398,7 +398,8 @@ const chip = x => el('a', { class: `chip st-${x.stage}`, href: `#${x.id}` }, el(
 function about(m) {
   const { main, expanders } = family(m), here = tabsOf(m).filter(t => t.says);
   const kin = m.expands ? [main, ...expanders.filter(x => x.id !== m.id)] : expanders;
-  const rows = [['In the rack', m.rack], ['Next step', m.next], ['Hardware', m.hardware], ['Source', m.source && el('code', { text: m.source })],
+  const rows = [['In the rack', m.rack], ['Next step', m.next], ['Hardware', m.hardware], ['Orders', RACK.orderInfo(m)],
+    ['Source', m.source && el('code', { text: m.source })],
     ['Goes with', kin.length ? el('span', { class: 'chips' }, kin.map(chip)) : m.goesWith]].filter(r => r[1]);
   return [
     RACK.ladder(m.stage),
@@ -474,6 +475,68 @@ function renderLibrary() {
   box.replaceChildren(el('div', { class: 'lhead' }, el('h1', { text: 'Prototypes' }),
     el('p', { class: 'lead', text: 'Open a study in a new tab, or choose a module below it to compare versions.' }),
     el('div', { class: 'lh' }, search, tabs)), results);
+  filter();
+}
+
+// ---------------------------------------------------------------- fabrication history
+
+function runCard(r) {
+  const modules = r.modules.map(cat);
+  const position = m => ({ left: -1, right: 1 }[m.expands?.side] || 0);
+  const fronts = modules.filter(m => m.stage !== 'idea').sort((a, b) => position(a) - position(b));
+  const source = (path, text, title) => el('a', { href: r.source + '/' + path, target: '_blank', rel: 'noopener', title, text: text + ' ↗' });
+  const boardName = b => {
+    const [id, ...parts] = b.module.split(' ');
+    return [cat(id)?.name || id, ...parts].join(' ');
+  };
+  const table = el('table', { 'aria-label': 'Uploads for ' + r.id },
+    el('thead', {}, el('tr', {}, ['Upload', 'Board', 'Rev', 'Qty', 'Marking on board'].map(text => el('th', { scope: 'col', text })))),
+    r.uploads.map(u => el('tbody', {}, u.boards.map((b, i) => el('tr', {},
+      i === 0 && el('th', { rowspan: u.boards.length, scope: 'rowgroup' },
+        source(`submissions/${u.number}/manifest.json`, u.number, u.job),
+        u.panels != null && el('small', { text: plural(u.panels, 'panel') })),
+      el('th', { scope: 'row', text: boardName(b) }),
+      el('td', { text: b.revision || '—' }), el('td', { text: u.each ?? '—' }),
+      el('td', { text: b.printed || '—' }))))));
+  return el('article', { class: 'run', 'data-run': r.id },
+    el('header', {},
+      el('div', { class: 'runMeta' }, el('a', { href: '#orders/' + r.id, text: r.id }),
+        el('span', { text: r.supplier }), el('time', { datetime: r.sent, text: RACK.runDate(r) }),
+        el('span', { class: 'badge' }, el('i', { class: 'dot' }), RACK.runStatus(r))),
+      el('h2', {}, modules.map((m, i) => [i ? ' + ' : '', el('a', { href: '#' + m.id, text: m.name })]))),
+    el('div', { class: 'shipment' },
+      el('div', { class: 'lot' },
+        fronts.length > 0 && el('div', { class: 'fronts', title: 'Current catalogue fronts' }, fronts.map(m =>
+          el('a', { href: '#' + m.id, style: 'flex:' + RACK.panelWidth(m) },
+            el('img', { alt: m.name, src: `panels/${m.id}${m.bare ? '-bare' : ''}.webp`, loading: 'lazy' })))),
+        el('div', { class: 'amount' }, r.sets != null && el('strong', { text: plural(r.sets, 'set') }),
+          plural(r.uploads.length, 'upload')),
+        r.uploads.some(u => u.assemblyUnknown) && el('p', { text: 'Assembled quantity unknown' }),
+        source('events.md', 'Event log')),
+      table));
+}
+
+function renderOrders(id) {
+  const box = $('#orders');
+  const search = el('input', { type: 'search', placeholder: 'Module, supplier, lot or marking', 'aria-label': 'Search orders' });
+  const results = el('div', { class: 'runs' });
+  const count = el('p', { class: 'lead', 'aria-live': 'polite' });
+  function filter() {
+    const q = search.value.trim().toLowerCase();
+    const matches = C.runs.filter(r => [r.id, r.sent, r.status, r.supplier, ...r.modules, ...r.modules.map(m => cat(m).name),
+      ...r.uploads.flatMap(u => [u.job, ...u.boards.flatMap(b => [b.module, b.revision, b.printed])])]
+      .join(' ').toLowerCase().includes(q));
+    const orders = matches.filter(r => r.ordered), other = matches.filter(r => !r.ordered);
+    count.textContent = plural(orders.length, 'order') + ' · ' + plural(new Set(orders.flatMap(r => r.modules)).size, 'module');
+    results.replaceChildren(...orders.map(runCard));
+    if (!orders.length) results.append(el('p', { class: 'empty', text: q ? 'No matching order.' : 'No orders recorded.' }));
+    if (other.length) results.append(el('h2', { text: 'Other submissions' }), ...other.map(runCard));
+  }
+  search.value = id || '';
+  search.addEventListener('input', filter);
+  box.replaceChildren(el('div', { class: 'lhead' },
+    el('div', {}, el('h1', { text: 'Orders' }), count), el('div', { class: 'lh' }, search)), results);
+  box.scrollTop = 0;
   filter();
 }
 
@@ -563,6 +626,7 @@ function renderSide() {
 /** A front at the scale of the wall, with what is known of it laid over it. */
 function card(m) {
   const mm = RACK.panelWidth(m), marks = tabsOf(m).filter(t => t.mark).map(t => t.mark);
+  if (RACK.ordered.has(m.id)) marks.unshift('ordered');
   const facts = `${STAGE[m.stage]} · ${m.mm ? `${m.mm} mm` : `${m.hp} HP`}`;
   return el('a', { class: `mc st-${m.stage}${mm < 25 ? ' nar' : ''}`, href: `#${m.id}`, 'data-id': m.id, style: `--mm:${mm}`, 'aria-label': `${m.name}, ${facts}. ${m.desc || ''}` },
     m.stage === 'idea' ? ideaFace(m) : el('img', { src: `panels/${m.id}.webp`, alt: '', loading: 'lazy' }),
@@ -581,7 +645,8 @@ function keepInside(e) {
 }
 function renderList() {
   const box = $('#list'), q = query.trim().toLowerCase();
-  const match = m => (shelf === 'all' || m.collection === shelf) && (!q || `${m.name} ${m.desc || ''} ${STAGE[m.stage]} ${m.reverse || ''}`.toLowerCase().includes(q));
+  const onShelf = (m, id) => id === 'ordered' ? RACK.ordered.has(m.id) : id === 'all' || m.collection === id;
+  const match = m => onShelf(m, shelf) && (!q || `${m.name} ${m.desc || ''} ${STAGE[m.stage]} ${m.reverse || ''}`.toLowerCase().includes(q));
   const groups = C.collections.map(c => [c, C.modules.filter(m => m.collection === c.id && match(m))]).filter(g => g[1].length);
   const body = el('div', { class: 'groups' }, groups.length ? groups.map(([c, list]) => el('section', {},
     el('h2', {}, c.name, el('span', { class: 'cnt', text: list.length })), el('div', { class: 'cards' }, list.map(card))))
@@ -590,8 +655,9 @@ function renderList() {
   if (box.firstChild) return box.lastChild.replaceWith(body);
   const search = el('input', { type: 'search', placeholder: 'Search all modules', value: query, 'aria-label': 'Search all modules' });
   search.addEventListener('input', () => { query = search.value; renderList(); });
-  const tabs = el('div', { class: 'tabs' }, [{ id: 'all', name: 'All' }, ...C.collections].map(c => el('button', { class: c.id === shelf ? 'on' : null, 'data-shelf': c.id, text: c.name },
-    el('span', { text: C.modules.filter(m => c.id === 'all' || m.collection === c.id).length }))));
+  const shelves = [{ id: 'all', name: 'All' }, ...C.collections, { id: 'ordered', name: 'Ordered' }];
+  const tabs = el('div', { class: 'tabs' }, shelves.map(c => el('button', { class: c.id === shelf ? 'on' : null, 'data-shelf': c.id, text: c.name },
+    el('span', { text: C.modules.filter(m => onShelf(m, c.id)).length }))));
   tabs.addEventListener('click', e => {
     const b = e.target.closest('[data-shelf]');
     if (!b) return;
@@ -611,13 +677,16 @@ function renderBar() {
   $('#crumbs').replaceChildren(...(m ? [el('a', { class: 'btn', href: '#', text: '‹ All modules' }), el('span', { class: 'grp' }, step(-1, '‹', 'Previous'), step(1, '›', 'Next'))] : []));
 }
 
-function showList(library = false) {
+function showList(id, sub) {
   if (at.id) { bench.power(false); bench.open(); }
   at = { id: null, tab: 'about', sub: '' };
-  $('#app').dataset.page = library ? 'library' : 'list';
-  document.title = library ? 'MODUL.ARCORE · Prototypes' : 'MODUL.ARCORE · Modules';
+  const page = id === 'prototypes' ? 'library' : id === 'orders' ? 'orders' : 'list';
+  $('#app').dataset.page = page;
+  document.title = 'MODUL.ARCORE · ' + ({ library: 'Prototypes', orders: 'Orders', list: 'Modules' })[page];
   renderBar();
-  if (library) renderLibrary(); else renderList();
+  if (page === 'orders') renderOrders(sub);
+  else if (page === 'library') renderLibrary();
+  else renderList();
 }
 function showModule(m, tab, sub) {
   const arrives = at.id !== m.id;
@@ -639,7 +708,7 @@ function route() {
   let address = '';
   try { address = decodeURIComponent(location.hash.slice(1)); } catch { /* not an address of this page: the list */ }
   const [id, tab, sub] = address.split('/'), m = cat(id);
-  if (m) showModule(m, tab, sub); else showList(id === 'prototypes');
+  if (m) showModule(m, tab, sub); else showList(id, tab);
   if (matchMedia('(max-width:900px)').matches) {
     if (m && tab === 'prototypes') $('#side').scrollIntoView();
     else if (!m) window.scrollTo(0, 0);

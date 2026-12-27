@@ -31,6 +31,14 @@ A module climbs four steps. Its entry in [modules.js](modules.js) says where it 
 
 Blanks sit outside the ladder.
 
+## Orders
+
+Open [Orders](modules.html#orders) from the rack or the modules page. Search by module, supplier, lot or the text printed on a board. Each lot shows the date sent, recorded status, uploads and revisions. The pictures show the current catalogue fronts. Use the markings in the table to identify the boards that were sent. The upload numbers and event log link to the original records on GitHub.
+
+The **Ordered** filter on the modules page shows every module with a recorded order. The rack inspector and each module’s **About** tab link to its lots. “No order recorded” means the repository has no confirmed order for that module.
+
+After updating [fabrication history](../REPOSITORY-LAYOUT.md#4-fabrication-history), run `python3 rack/tools/catalog.py`. Each `run.toml` supplies the module IDs, status and set count. Each listed submission supplies its own board markings and quantities. A new lot counts once, even with several uploads. The catalogue counts `ordered`, `at the fab`, `in production`, `shipped`, `delivered`, `received` and `tested` as orders. Quotes and unrecognised states appear under **Other submissions**. Prepared jobs alone never enter the history.
+
 ## The modules page
 
 [Modules](modules.html) shows the fronts themselves by collection, side by side and at one scale, with a row as tall as the window. Point at a front for its name, stage, width and tabs. A touch screen keeps a small label on each. Open a front for its bench and reference material. The [prototype library](modules.html#prototypes) groups playable pages and interactive studies by subject, including experiments with no rack hardware. Search for a version, a module or a title. Each page opens in a new tab. From a module or the rack inspector, **Prototypes** shows its default first.
@@ -222,6 +230,7 @@ Clonk, Bongo Fury, Wavefreaker and Hypster are pictures with test sounds behind 
 The browser checks use headless Chrome to play the rack with the mouse and measure its jacks.
 
 - `check.cjs` builds and patches a rack, and measures the Doseur against the circuit tables.
+- `check-orders.cjs` checks the order history, search, module links and phone layout offline.
 - `check-tapage.cjs` times the pulses of the clock to the sample. It takes a minute and a half.
 - `check-rastouille.cjs` measures the modulator against its firmware.
 - `check-mini.cjs` checks both Mini panels, saved controls, the example, trigger priority, CV mixing and gate timing.

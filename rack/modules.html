@@ -14,8 +14,8 @@
 .app{grid-template-columns:minmax(0,1fr) clamp(420px,38vw,620px)}
 a.brand{text-decoration:none;color:inherit}
 .app:not([data-page="module"]) .work,.app:not([data-page="module"]) .side,
-.app:not([data-page="list"]) #list,.app:not([data-page="library"]) #library,
-[data-page="library"] .toPlayers,.app:not([data-page="library"]) .toModules{display:none}
+.app:not([data-page="list"]) #list,.app:not([data-page="library"]) #library,.app:not([data-page="orders"]) #orders,
+[data-page="library"] .toPlayers,[data-page="orders"] .toOrders,.app:is([data-page="list"],[data-page="module"]) .toModules{display:none}
 
 /* the list */
 .list{grid-column:1/-1;overflow:auto;padding:24px 28px 64px}
@@ -76,6 +76,66 @@ a.brand{text-decoration:none;color:inherit}
 .t-prototypes .player:not(.featured) .launch{grid-template-columns:26% 1fr auto}
 .t-prototypes .player:not(.featured) img{grid-column:1;align-self:center}
 .t-prototypes .player:not(.featured) .related{margin-left:26%}
+
+/* The uploaded boards share a lot, even if they came from different jobs. */
+#orders{padding:36px max(16px, (100% - 1040px)/2) 60px}
+#orders .lhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+#orders .lead{color:var(--mute);margin:5px 0 0}
+#orders .lh input{height:34px;background:var(--card);padding:0 12px;font-size:13px;width:min(280px,86vw)}
+.runs{display:grid;gap:22px}
+.run{--stc:#21ad7a;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+.runs>h2~.run{--stc:var(--mute)}
+.run header{padding:20px 24px;border-bottom:1px solid var(--line)}
+.runMeta{display:flex;align-items:center;gap:10px 18px;font:12px var(--mono);color:var(--mute);flex-wrap:wrap}
+.runMeta .badge{margin-left:auto;font-family:var(--sans);color:var(--fg);padding:5px 12px}
+.run a{color:inherit;text-underline-offset:3px}
+.run a:hover{color:var(--gold);text-decoration:underline}
+.run h2{font:700 25px/1.2 var(--din);letter-spacing:.04em;margin:8px 0 0;color:var(--mute)}
+.run h2 a{color:var(--fg);text-decoration:none}
+.shipment{display:grid;grid-template-columns:30% 1fr;align-items:center}
+.lot{display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:stretch;
+  padding:24px;gap:14px;background:var(--soft);font-size:12px;color:var(--mute)}
+.fronts{display:flex;align-items:center;gap:2px;width:100%;max-width:256px}
+.fronts a{min-width:0}
+.fronts img{display:block;width:100%;max-height:236px;object-fit:contain}
+.amount{display:flex;align-items:center;gap:14px}
+.amount strong{font:700 25px/1.1 var(--din);color:var(--fg)}
+.lot p{margin-top:-8px}
+.run table{border-collapse:collapse;font-size:13px;margin:12px 20px;text-align:left;overflow-wrap:anywhere}
+.run th,.run td{padding:9px 6px}
+.run th{font-weight:550}
+.run th[scope=row]{color:var(--fg);white-space:normal}
+.run thead{font:11px var(--mono);letter-spacing:.07em;color:var(--mute);text-transform:uppercase}
+.run tbody{border-top:1px solid var(--line)}
+.run th[scope=rowgroup]{vertical-align:top;white-space:nowrap}
+.run small{display:block;font-weight:400;color:var(--mute)}
+.run td{font:12px/1.4 var(--mono)}
+.run td:last-child{width:43%;color:var(--mute);font-size:11.5px}
+@media(max-width:900px){
+  #orders{padding-top:20px}
+  .shipment{grid-template-columns:100%}
+  .lot{display:grid;grid-template-columns:40% 1fr;gap:6px 16px;padding:14px;justify-items:start}
+  .fronts{grid-row:span 3}
+  .fronts img{max-height:132px}
+  .lot p{margin-top:0}
+  .amount{flex-wrap:wrap;gap:4px 10px}
+}
+@media(max-width:600px){
+  [data-page="orders"] .brand{width:100%}
+  [data-page="orders"] .bar :is(#crumbs,.sp){display:none}
+  #orders .lh,#orders .lh input{width:100%}
+  .run header{padding:14px}
+  .runMeta{gap:8px 12px}
+  .runMeta .badge{margin:0}
+  .run h2{font-size:20px}
+  .run table{margin:8px 12px}
+  .run thead th:last-child{display:none}
+  .run tr{display:grid;grid-template-columns:54px minmax(0,1fr) 46px 32px}
+  .run th,.run td{padding:6px 2px;border:0}
+  .run tr+tr{border-top:1px solid var(--line)}
+  .run th[scope=row]{grid-column:2}
+  .run td:last-child{grid-column:2/-1;width:auto;padding:0 2px 6px}
+}
 
 /* the wall of fronts and the stage of one module: always dark, like a rack */
 .work{display:flex;flex-direction:column;min-width:0;min-height:0}
@@ -177,12 +237,14 @@ th{color:var(--mute);font-weight:600;white-space:nowrap}
     <a class="brand" href="#">MODUL.ARCORE<b>MODULES</b></a>
     <span class="grp" id="crumbs"></span>
     <span class="sp"></span>
+    <a class="btn toOrders" href="#orders">Orders</a>
     <a class="btn toPlayers" href="#prototypes">Prototypes</a>
     <a class="btn toModules" href="#">All modules</a>
     <a class="btn" href="index.html" title="Build and play a whole system">Rack</a>
   </header>
   <main class="list" id="list"></main>
   <main class="list" id="library"></main>
+  <main class="list" id="orders"></main>
   <main class="work">
     <div class="benchbar" id="benchbar"></div>
     <div class="stage" id="stage"><div class="case"><div class="rack" id="rack"></div></div></div>
@@ -193,9 +255,9 @@ th{color:var(--mute);font-weight:600;white-space:nowrap}
 <div id="toast"></div>
 <div id="lightbox"></div>
 
-<script src="modules.js?c3"></script>
+<script src="modules.js?c4"></script>
 <script src="docs/index.js?c3"></script>
-<script src="rack.js?c3"></script>
+<script src="rack.js?c4"></script>
 <script src="functional/doseur-map.js"></script>
 <script src="functional/doseur.js?c2"></script>
 <script src="functional/standin.js"></script>
@@ -206,7 +268,7 @@ th{color:var(--mute);font-weight:600;white-space:nowrap}
 <script src="functional/mini-duo.js"></script>
 <script src="functional/cogneuse.js"></script>
 <script src="functional/bench.js"></script>
-<script src="focus.js?c4"></script>
+<script src="focus.js?c5"></script>
 <script src="focus/doseur.js"></script>
 <script src="focus/tapage.js"></script>
 <script src="focus/rastouille.js"></script>

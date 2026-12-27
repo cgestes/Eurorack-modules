@@ -35,6 +35,19 @@ function make(ns, tag, attrs, kids) {
 const el = (tag, attrs, ...kids) => make(null, tag, attrs, kids);
 const sv = (tag, attrs, ...kids) => make(NS, tag, attrs, kids);
 
+// Physical orders are independent of how far the browser model has progressed.
+const ordered = new Set((C.runs || []).filter(r => r.ordered).flatMap(r => r.modules));
+const runDate = r => new Date(r.sent).toLocaleDateString('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
+const runStatus = r => r.status.charAt(0).toUpperCase() + r.status.slice(1);
+function orderInfo(m) {
+  if (m.custom) return null;
+  const runs = C.runs.filter(r => r.modules.includes(m.id));
+  if (!runs.length) return 'No order recorded';
+  return el('div', {}, !ordered.has(m.id) && 'No order recorded', runs.map(r =>
+    el('div', {}, el('a', { href: `modules.html#orders/${r.id}`, title: r.id,
+      text: [runStatus(r), runDate(r), r.sets != null && `${r.sets} ${r.sets === 1 ? 'set' : 'sets'}`].filter(Boolean).join(' · ') }))));
+}
+
 // ---------------------------------------------------------------- state
 
 const catalogue = new Map(C.modules.map(m => [m.id, m]));
@@ -685,7 +698,7 @@ function renderInspector() {
   if (!m) return box.replaceChildren(el('p', { class: 'lead', style: 'margin:0', text: 'Click a module to inspect it.' }));
   const idea = m.custom && rack.ideas.find(i => i.id === m.id);
   const rows = [['In the rack', m.rack], ['Next step', m.next], ['Source', m.source && el('code', { text: m.source })],
-    ['Hardware', m.hardware], ['Goes with', m.goesWith]].filter(r => r[1]);
+    ['Hardware', m.hardware], ['Orders', orderInfo(m)], ['Goes with', m.goesWith]].filter(r => r[1]);
   if (it) {
     const link = m.expands, p = parentOf(it), of = link && catalogue.get(link.of).name;
     if (link) rows.push(['Linked to', p ? `${mod(p.id).name} in row ${p.row + 1}` : link.touching ? `Nothing: it works directly ${link.side} of a ${of}` : `Nothing: add a ${of}`]);
@@ -1337,7 +1350,7 @@ function bench(page) {
 return {
   start, bench, hw, el, sv, clamp, HP, PH, signal, embed,
   // What the modules page shows the way the rack does.
-  COLORS, STAGE, ladder, toast, patchList, panelWidth,
+  COLORS, STAGE, ladder, toast, patchList, panelWidth, ordered, runDate, runStatus, orderInfo,
   /** Called by rack/vendor/<name>.js with the source of a player page. */
   vendor(name, html) { vendor[name] = html; },
   /** Register what drives a module: { jacks(module), mount(api), audio(api), width(module), hint }. */

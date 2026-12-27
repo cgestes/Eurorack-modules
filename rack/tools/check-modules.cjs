@@ -190,7 +190,7 @@ run(async ({ context, page, watch, shot, sleep, jack, drag, centre }) => {
             }
             for (const a of box.querySelectorAll('a:not([href^="#"])')) {
               const href = a.getAttribute('href');
-              if (!/^https?:\/\//.test(href) && !C.prototypes.some(p => p.href === href.split('#')[0])) {
+              if (!/^https?:\/\//.test(href) && !C.prototypes.some(p => p.href === href.split(/[?#]/)[0])) {
                 problems.push(`document ${doc}: link ${href}`);
               }
             }
