@@ -11,4 +11,6 @@ Run `python3 tools/gerbers.py mixers` from the repository root. Choose the [comp
 
 Order the mechanical fronts separately as bare boards. The [Doseur](faceplates/doseur/), [Send](faceplates/doseur-send/) and [CV](faceplates/doseur-cv/) jobs each have their own ZIP. See the [front preparation notes](../docs/panels/PREPARATION.md) and [assembly guide](../README.md).
 
+**At the fab since 24 December 2026:** five complete sets. The [fabrication history](history/README.md) lists the exact files sent.
+
 The [archive](archive/) preserves six older P2–P4 single-board releases with their original file names. They support historical checks and comparisons. Use the current jobs above for new builds.

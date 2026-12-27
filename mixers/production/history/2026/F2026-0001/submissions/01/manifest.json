@@ -1,0 +1,81 @@
+{
+  "run": "F2026-0001",
+  "submission": 1,
+  "supplier": "JLCPCB",
+  "sent": "2026-12-24",
+  "release_commit": "859811754f22557dc6ab5caaa61b0bc5f06e2b7923946fd1b0126b71dc64b0fb",
+  "job": "sets/doseur-set",
+  "files": [
+    {
+      "release_path": "mixers/Set/Order/Doseur-Set-P5.1-P2-Gerbers.zip",
+      "sha256": "97db3ab7a7c907437f969330bbf8fc25ef54d5a6dcaa21fc7661677cba01c862",
+      "same_file_today": "mixers/production/sets/doseur-set/ (ZIP built by tools/gerbers.py)"
+    },
+    {
+      "release_path": "mixers/Set/Order/BOM.csv",
+      "sha256": "158427ae2abb35e767bdda8a1c2a9c0058e7d48a638038844f8dc862e7a1842a",
+      "same_file_today": "mixers/production/sets/doseur-set/BOM.csv"
+    },
+    {
+      "release_path": "mixers/Set/Order/CPL.csv",
+      "sha256": "7cc0fe84c7b62341aa1f24c8eb7e73789b2199e1c3d12c7da330852e5bbed3dd",
+      "same_file_today": "mixers/production/sets/doseur-set/CPL.csv"
+    }
+  ],
+  "boards": [
+    {
+      "module": "doseur Face",
+      "revision": "P5.1",
+      "printed": "DOSEUR P5.1"
+    },
+    {
+      "module": "doseur Engine",
+      "revision": "P5",
+      "printed": "DOSEUR / A2.10 ENGINE P5"
+    },
+    {
+      "module": "doseur-send Face",
+      "revision": "P2",
+      "printed": "DOSEUR SEND P2 FACE"
+    },
+    {
+      "module": "doseur-send Engine",
+      "revision": "P2",
+      "printed": "DOSEUR SEND P2 ENGINE"
+    },
+    {
+      "module": "doseur-cv Face",
+      "revision": "P2",
+      "printed": "DOSEUR CV P2 FACE"
+    },
+    {
+      "module": "doseur-cv Engine",
+      "revision": "P2",
+      "printed": "DOSEUR CV P2 ENGINE"
+    }
+  ],
+  "quantity": {
+    "panels": 5,
+    "boards_of_each": 5
+  },
+  "settings_in_order_guide": {
+    "layers": 4,
+    "thickness_mm": 1.6,
+    "panel_mm": [
+      191.35,
+      236
+    ],
+    "panel": "customer-supplied, 6 designs",
+    "mask": "green",
+    "vias": "tented",
+    "assembly": "Economic, top only"
+  },
+  "order_guide_at_release": "mixers/Set/README.md",
+  "unknown": [
+    "time sent",
+    "final order settings",
+    "approved BOM and DFM changes",
+    "cost",
+    "quantity assembled"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "run": "F2026-0001",
+  "submission": 3,
+  "supplier": "JLCPCB",
+  "sent": "2026-12-24",
+  "release_commit": "859811754f22557dc6ab5caaa61b0bc5f06e2b7923946fd1b0126b71dc64b0fb",
+  "job": "faceplates/doseur-send",
+  "files": [
+    {
+      "release_path": "mixers/Doseur-Send/FrontPanel/Doseur-Send-Front-P2-Gerbers.zip",
+      "sha256": "025313e09456a374ec32442160c6aa5c0171c5d0aa19f1fd3138f15fa0003b60",
+      "same_file_today": "mixers/production/faceplates/doseur-send/ (ZIP built by tools/gerbers.py)"
+    }
+  ],
+  "boards": [
+    {
+      "module": "doseur-send front",
+      "revision": "P2",
+      "printed": "No revision."
+    }
+  ],
+  "quantity": {
+    "panels": 5,
+    "boards_of_each": 5
+  },
+  "settings_in_order_guide": {
+    "layers": 2,
+    "thickness_mm": 1.6,
+    "mask": "black",
+    "legend": "white",
+    "finish": "ENIG",
+    "assembly": "none"
+  },
+  "order_guide_at_release": "mixers/docs/panels/PREPARATION.md",
+  "unknown": [
+    "time sent",
+    "final order settings",
+    "approved BOM and DFM changes",
+    "cost"
+  ]
+}

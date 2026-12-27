@@ -1,0 +1,9 @@
+id = "F2026-0001"
+modules = ["doseur", "doseur-send", "doseur-cv"]
+supplier = "JLCPCB"
+sent = 2026-12-24
+status = "at the fab"
+sets = 5
+release_commit = "859811754f22557dc6ab5caaa61b0bc5f06e2b7923946fd1b0126b71dc64b0fb"
+# One upload each: the six-board electronics panel, then the three fronts.
+submissions = ["01", "02", "03", "04"]
