@@ -1,6 +1,6 @@
 # Chimère
 
-[Play the 40 HP concept](prototypes/chimere.html) · [Hear a four-bar orbit](chimere-orbit.wav) · [Panel](chimere.png) · [Earlier sound comparison](prototypes/index.html)
+[Play the 40 HP concept](prototypes/chimere.html) · [Hear a four-bar orbit](prototypes/media/chimere-orbit.wav) · [Panel](prototypes/media/chimere.png) · [Earlier sound comparison](prototypes/index.html)
 
 Start with **Play loop → Hold → Orbit**. A single pitch stays under the changing upper voice. Try **BAMBAM Off** to hear the oscillator by itself. To hear Ferraille without the kick exciting its resonators, tap **Strike** and choose **Internal pulse and noise only**.
 
@@ -44,8 +44,8 @@ The 40 HP drawing uses a 202.88 × 128.5 mm face. The four knob pairs have 24.5 
 From the repository root with Node, FFmpeg and Playwright with Chrome available, run
 
 ```sh
-node voices/chimere-check.mjs --meter --write
-node voices/chimere-browser.cjs --write
+node voices/prototypes/tests/chimere-check.mjs --meter --write
+node voices/prototypes/tests/chimere-browser.cjs --write
 ```
 
 Omit `--write` to keep the existing WAV and screenshot. The first check exercises 441 XY coordinates, all six pairs and the same running generators and sine across 1,024 blocks of mode changes. The browser check verifies the audio signal, continuous switching, controls, jack assignments, saved sounds, seven patterns, touch operation and the downloaded WAV against the reference render. Chrome runs with speaker output disabled.

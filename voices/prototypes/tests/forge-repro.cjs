@@ -12,7 +12,7 @@ const assert=require('node:assert/strict');
   const errors=[];
   page.on('pageerror',e=>errors.push(String(e)));
   page.setDefaultTimeout(7500);
-  await page.goto(pathToFileURL(join(__dirname,'forge.html')).href+'#editor');
+  await page.goto(pathToFileURL(join(__dirname,'../forge.html')).href+'#editor');
   await page.waitForFunction(()=>info.scope?.length===768);
   const choose=(id,i)=>page.selectOption('#'+id,String(i));
   const group=(id,i)=>page.locator('#'+id+' button').nth(i).click();
@@ -86,7 +86,7 @@ const assert=require('node:assert/strict');
   await choose('recipe',1);
   await page.click('#compare');await choose('reference',2);
   await page.waitForTimeout(170);
-  if(process.argv.includes('--write'))await page.screenshot({path:join(__dirname,'forge-compare.png')});
+  if(process.argv.includes('--write'))await page.screenshot({path:join(__dirname,'../media/forge-compare.png')});
   for(const width of [320,375,390,430,595,768,1111,1280,1650]){
    await page.setViewportSize({width,height:855});
    const overflow=await page.evaluate(()=>[document.body,...document.querySelectorAll('#bench, #bench button, #differences, .setting span, #routes span')]

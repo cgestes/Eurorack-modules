@@ -14,7 +14,7 @@ const assert=require('node:assert/strict');
   page.on('pageerror',e=>errors.push(String(e)));
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
   page.on('request',req=>{if(/^https?:/.test(req.url()))errors.push(req.url())});
-  await page.goto(pathToFileURL(join(__dirname,'index.html')).href);
+  await page.goto(pathToFileURL(join(__dirname,'../index.html')).href);
   const ready=()=>page.waitForFunction(()=>!document.querySelector('#save').disabled&&!!result);
   const select=async(id,i)=>{
    const b=page.locator('#'+id+' button').nth(i);
@@ -22,7 +22,7 @@ const assert=require('node:assert/strict');
    assert.equal(await b.getAttribute('aria-pressed'),'true');
   };
   await ready();
-  if(process.argv.includes('--write'))await page.screenshot({path:join(__dirname,'preview.png'),fullPage:true});
+  if(process.argv.includes('--write'))await page.screenshot({path:join(__dirname,'../media/preview.png'),fullPage:true});
   await page.click('#play');
   await page.waitForFunction(()=>running&&current&&ctx.currentTime>.09);
   await page.evaluate(()=>{

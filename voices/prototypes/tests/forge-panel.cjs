@@ -66,11 +66,11 @@ async function fit(page){
    const file=await got,b=readFileSync(await file.path());await file.delete();
    assert(b.subarray(44).some(Boolean));return b;
   };
-  await page.goto(pathToFileURL(join(__dirname,'forge.html')).href);
+  await page.goto(pathToFileURL(join(__dirname,'../forge.html')).href);
   await ready();await fit(page);
   if(process.argv.includes('--write')){
    await page.waitForTimeout(140);
-   await page.screenshot({path:join(__dirname,'forge-panel.png'),clip:{x:0,y:0,width:1440,height:888}});
+   await page.screenshot({path:join(__dirname,'../media/forge-panel.png'),clip:{x:0,y:0,width:1440,height:888}});
   }
   const initial=await state(),wav=await wave();
   assert.match(await page.getAttribute('#lcd','aria-label'),/^Waves · WAVE/);

@@ -1,6 +1,6 @@
 # Forge
 
-[Play the 54 HP rack](prototypes/forge.html) · [See the panel](forge-panel.png) · [Open the editor](prototypes/forge.html#editor) · [Hear PM Wave](forge-pm-wave.wav) · [Hear four sounds](forge-expanded.wav) · [Original six patches](forge-six-patches.wav) · [Chimère](prototypes/chimere.html)
+[Play the 54 HP rack](prototypes/forge.html) · [See the panel](prototypes/media/forge-panel.png) · [Open the editor](prototypes/forge.html#editor) · [Hear PM Wave](prototypes/media/forge-pm-wave.wav) · [Hear four sounds](prototypes/media/forge-expanded.wav) · [Original six patches](prototypes/media/forge-six-patches.wav) · [Chimère](prototypes/chimere.html)
 
 Press **Play loop** to hear **Neuro · Split pulse**. A starts as a triangle. B starts as a pulse. Turn **Shape B** between 75% and 100% and watch the pulse narrow. Sweep **PM Wave** with the third silver encoder to change the waveform bending A’s phase. Switch on **Follow module selection** for complete patches. Leave it off to keep your current CV connections as you change sounds.
 
@@ -16,13 +16,13 @@ The first two black knobs set the waveforms independently. Tap either knob for e
 
 To isolate the effect, turn on **Follow module selection**, choose **Brostep · Ghost B** and the **Brostep** pattern, then tap **Upper**. Both OSC B and A × B are down. A sine LFO moves Shape B. At zero PM Wave that movement disappears from the sound. At full PM Wave it reaches A through phase modulation alone.
 
-The [9.6-second Ghost B comparison](forge-pm-wave.wav) repeats the same two bars at **0%** (0.0 s), **50%** (3.2 s) and **100%** (6.4 s). Each Upper take is matched to −22 LUFS.
+The [9.6-second Ghost B comparison](prototypes/media/forge-pm-wave.wav) repeats the same two bars at **0%** (0.0 s), **50%** (3.2 s) and **100%** (6.4 s). Each Upper take is matched to −22 LUFS.
 
 **Pair** keeps the original sine-to-saw sweep on both knobs. The first twelve factory sounds, including Init, and older saved slots recall Pair with PM Wave at zero. Their shared Shape setting and any Shape CV are copied to A and B. You can edit either one independently. Tap **Wave** and encoder 5 for Full. This reinterprets both positions and their CV across the wider range.
 
 ## Front panel
 
-The **Rack** and **Editor** buttons change the layout while one audio engine keeps running. The [editor](forge.png) exposes the full set of parameters together. Rack follows the BAMBAM Scope layout with a 95 × 54 mm screen over five silver push encoders. On a phone, swipe across the panel or use Mixer and Screen. Enlarge gives extra room for adjustments.
+The **Rack** and **Editor** buttons change the layout while one audio engine keeps running. The [editor](prototypes/media/forge.png) exposes the full set of parameters together. Rack follows the BAMBAM Scope layout with a 95 × 54 mm screen over five silver push encoders. On a phone, swipe across the panel or use Mixer and Screen. Enlarge gives extra room for adjustments.
 
 The nine faders and fourteen black pots stay in place on every page. The first pot row shapes the oscillator pair and the C → B → A modulation chain. The second row tunes the resonator, blends its returns and shapes the EQ and drive. Tap a knob or a fader cap for precise entry. Turn a control by dragging vertically. Shift slows the movement. Tap the fader track to jump to a level. The screen reports the last control touched.
 
@@ -71,7 +71,7 @@ All nine faders have meters and accept CV. Drag vertically, use the arrows for s
 
 ## Four starting points
 
-The [10.67-second reel](forge-expanded.wav) is a direct render of the Voice monitor with matching modulation, Punch as the backing selection and EXT IN disconnected. Voice leaves out the direct kick. Strike can still excite the delays and the sub can still duck. Each example uses its own two-bar pattern.
+The [10.67-second reel](prototypes/media/forge-expanded.wav) is a direct render of the Voice monitor with matching modulation, Punch as the backing selection and EXT IN disconnected. Voice leaves out the direct kick. Strike can still excite the delays and the sub can still duck. Each example uses its own two-bar pattern.
 
 | Start | Module | Pattern | Try this |
 |---:|---|---|---|
@@ -147,7 +147,7 @@ Use the three menus independently by default. Try **Module → Metal**, **Modula
 
 **Follow module selection** immediately recalls the matching modulation and does the same on subsequent module loads. Selecting a different modulation turns Follow off. Hold, root-only pitch, gate overrides, backing mix and monitor stay shared. **Store** and a letter save the module and modulation in local browser storage when available. Tap the letter for both or select that slot in either menu to recall just one part.
 
-The [input display](forge-inputs.png) plots a fresh pass of the actual input signals. The playhead, gate, pitch and percentages follow the live audio engine while playing. Pitch is the incoming note before Tune, Bend and upper pitch transposition. It holds its last value through a rest. Gate shows which portions sound. Strike shows the source waveform before its level control. Sub duck shows attenuation from the kick. Each connected CV shows its destination, source, signed depth and current offset as a percentage of the control range. Curves are scaled individually. Hold sustains the root, so a note decay can die away after its first pass.
+The [input display](prototypes/media/forge-inputs.png) plots a fresh pass of the actual input signals. The playhead, gate, pitch and percentages follow the live audio engine while playing. Pitch is the incoming note before Tune, Bend and upper pitch transposition. It holds its last value through a rest. Gate shows which portions sound. Strike shows the source waveform before its level control. Sub duck shows attenuation from the kick. Each connected CV shows its destination, source, signed depth and current offset as a percentage of the control range. Curves are scaled individually. Hold sustains the root, so a note decay can die away after its first pass.
 
 - Tap **1V/OCT** or **Edit notes** to add, move, shorten or delete notes and set glide in milliseconds. There are 32 sixteenths. Adding a note inside an earlier one shortens the earlier note.
 - Tap kick steps to toggle BAMBAM hits. Tap a CV lane or the matching modulation row to set a source and type a signed depth. Use **+ CV** for a new destination.
@@ -156,7 +156,7 @@ The [input display](forge-inputs.png) plots a fresh pass of the actual input sig
 
 ## Rebuild an exact sound
 
-Start on Reese with its matching modulation. Open [Compare](forge-compare.png), select Growl and choose the module, modulation or both. The target leaves playback alone. Change settings manually or tap a green target value to copy one setting at a time. The difference count updates as you edit.
+Start on Reese with its matching modulation. Open [Compare](prototypes/media/forge-compare.png), select Growl and choose the module, modulation or both. The target leaves playback alone. Change settings manually or tap a green target value to copy one setting at a time. The difference count updates as you edit.
 
 Matching the knobs alone leaves the following differences.
 
@@ -179,7 +179,7 @@ For these starting points, enable **Follow module selection**.
 
 ## Listening guide
 
-The [16.55-second comparison](forge-six-patches.wav) uses the same original two-bar DnB pattern at 174 BPM, Voice monitor and 64% Sub. The kick is absent from the direct mix. Its tap can still excite the loop and the sine still ducks. Each patch gets a two-bar warm-up. To match the comparison, use the matching modulation for each sound and set Sub to 64% after each load.
+The [16.55-second comparison](prototypes/media/forge-six-patches.wav) uses the same original two-bar DnB pattern at 174 BPM, Voice monitor and 64% Sub. The kick is absent from the direct mix. Its tap can still excite the loop and the sine still ducks. Each patch gets a two-bar warm-up. To match the comparison, use the matching modulation for each sound and set Sub to 64% after each load.
 
 | Start | Patch | Distinguishing settings |
 |---:|---|---|
@@ -222,12 +222,12 @@ These are projected gaps. Finger clearance, rear bodies, fader carriage space, d
 Run from the repository root with Node, FFmpeg and Playwright with Chrome available.
 
 ```sh
-node voices/forge-check.mjs --meter --write
-node voices/forge-panel.cjs --write
-node voices/forge-browser.cjs --write
-node voices/forge-repro.cjs --write
-node voices/forge-inputs.cjs --write
-node voices/forge-expanded.cjs --write
+node voices/prototypes/tests/forge-check.mjs --meter --write
+node voices/prototypes/tests/forge-panel.cjs --write
+node voices/prototypes/tests/forge-browser.cjs --write
+node voices/prototypes/tests/forge-repro.cjs --write
+node voices/prototypes/tests/forge-inputs.cjs --write
+node voices/prototypes/tests/forge-expanded.cjs --write
 ```
 
 Omit `--write` to preserve the comparison WAVs and screenshots.

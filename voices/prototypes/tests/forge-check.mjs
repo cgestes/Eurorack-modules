@@ -2,12 +2,12 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 const file=f=>new URL(f,import.meta.url);
-const html=readFileSync(file('forge.html'),'utf8');
+const html=readFileSync(file('../forge.html'),'utf8');
 const core=html.split('<script id="core">')[1].split('</script>')[0];
 const recipesText='const recipes=['+html.split('const recipes=[')[1].split('let P=applyRecipe')[0];
 const {patch,scenes,control,backing,engine,SR,printLoop,wav,recipes,applyRecipe}=Function(core+recipesText+';return {patch,scenes,control,backing,engine,SR,printLoop,wav,recipes,applyRecipe}')();
 const {oscillatorWave,pmSource,cvDestinations,SHAPE_B,PM_WAVE,WAVE_RANGE}=Function(core+';return {oscillatorWave,pmSource,cvDestinations,SHAPE_B,PM_WAVE,WAVE_RANGE}')();
-const chimere=readFileSync(file('chimere.html'),'utf8');
+const chimere=readFileSync(file('../chimere.html'),'utf8');
 assert.equal(core.split('/* begin classic */')[1].split('/* end classic */')[0],chimere.split('/* begin classic */')[1].split('/* end classic */')[0]);
 assert(!/recipe|preset|weights\(|\.mode\b|\.voice\b/i.test(core));
 const peak=x=>x.reduce((m,v)=>Math.max(m,Math.abs(v)),0);
@@ -227,7 +227,7 @@ for(let i=1;i<=6;i++){
 }
 if(scan)console.log('Comparison [LUFS,dBTP]',meter(reel));
 console.log((reel.length/SR).toFixed(2),'seconds');
-if(process.argv.includes('--write'))writeFileSync(file('forge-six-patches.wav'),wav(reel));
+if(process.argv.includes('--write'))writeFileSync(file('../media/forge-six-patches.wav'),wav(reel));
 
 // New sounds in context. Keep the original six-patch reel as a compatibility check.
 const takes=[0,2,3,5].map((scene,i)=>{
@@ -238,7 +238,7 @@ const expanded=new Float32Array(takes.reduce((n,x)=>n+x.length,0));
 let at=0;
 for(const take of takes){expanded.set(take,at);at+=take.length}
 if(scan)console.log('Expanded reel [LUFS,dBTP]',meter(expanded));
-if(process.argv.includes('--write'))writeFileSync(file('forge-expanded.wav'),wav(expanded));
+if(process.argv.includes('--write'))writeFileSync(file('../media/forge-expanded.wav'),wav(expanded));
 
 // Compare the same modulated B through A at equal integrated loudness.
 if(scan){
@@ -253,5 +253,5 @@ if(scan){
   demo.set(matched,i*brostep.n);
   console.log('Ghost B',mix+'% PM Wave',lufs,'LUFS',tp,'dBTP');
  }
- if(process.argv.includes('--write'))writeFileSync(file('forge-pm-wave.wav'),wav(demo));
+ if(process.argv.includes('--write'))writeFileSync(file('../media/forge-pm-wave.wav'),wav(demo));
 }

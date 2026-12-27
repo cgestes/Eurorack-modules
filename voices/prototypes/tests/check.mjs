@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 const local=file=>new URL(file,import.meta.url);
-const html=readFileSync(local('index.html'),'utf8');
+const html=readFileSync(local('../index.html'),'utf8');
 const dsp=html.split('<script id="synth">')[1].split('</script>')[0];
 const {SR,scenes,models,initial,synth,mix,wav}=Function(dsp+';return {SR,scenes,models,initial,synth,mix,wav}')();
 const source=process.argv.indexOf('--bambam');
@@ -105,6 +105,6 @@ const note=new Float32Array(oneNote.length*oneNote[0].sustain.length);
 oneNote.forEach(({sustain},i)=>note.set(sustain,sustain.length*i));
 if(scan)console.log('One note [LUFS, dBTP]',meter(note));
 if(process.argv.includes('--write')){
- writeFileSync(local('seven-lines.wav'),wav(samples));
- writeFileSync(local('one-note.wav'),wav(note));
+ writeFileSync(local('../media/seven-lines.wav'),wav(samples));
+ writeFileSync(local('../media/one-note.wav'),wav(note));
 }

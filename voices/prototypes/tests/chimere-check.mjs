@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 const file=f=>new URL(f,import.meta.url);
-const html=readFileSync(file('chimere.html'),'utf8');
+const html=readFileSync(file('../chimere.html'),'utf8');
 const core=html.split('<script id="core">')[1].split('</script>')[0];
-const previous=readFileSync(file('index.html'),'utf8').split('<script id="synth">')[1].split('</script>')[0];
+const previous=readFileSync(file('../index.html'),'utf8').split('<script id="synth">')[1].split('</script>')[0];
 assert(core.split('function svf()')[0].trim()===previous.split('function initial(')[0].trim());
 const {patch,scenes,backing,engine,weights,SR,printLoop,wav}=Function(core+';return {patch,scenes,backing,engine,weights,SR,printLoop,wav}')();
 const amp=x=>x.reduce((m,v)=>Math.max(m,Math.abs(v)),0);
@@ -84,5 +84,5 @@ if(process.argv.includes('--meter')){
  const tp=+log.match(/Peak:\s+(-?[.\d]+) dBFS/)[1];
  assert(tp<0);console.log('Orbit WAV',log.match(/I:\s+(-?[.\d]+) LUFS/)[1],'LUFS,',tp,'dBTP');
 }
-if(process.argv.includes('--write'))writeFileSync(file('chimere-orbit.wav'),bytes);
+if(process.argv.includes('--write'))writeFileSync(file('../media/chimere-orbit.wav'),bytes);
 console.log(tests,'buffers · peak',peak.toFixed(5),'· 441 XY points, 6 pairs, 1024 blocks with identical sub and generators ·', (reel.length/SR).toFixed(2),'s orbit');

@@ -1,16 +1,16 @@
 # Beyond the kick
 
-**[Play Forge](prototypes/forge.html)**, a 54 HP virtual Eurorack voice with independent Shape A and Shape B, variable B → A phase modulation, a nine-fader mixer, live scope, five page encoders and 21 jacks. [See the panel](forge-panel.png) · [Hear PM Wave](forge-pm-wave.wav) · [Open the editor](prototypes/forge.html#editor) · [Panel and patch guide](FORGE.md) · [Hear four patches](forge-expanded.wav) · [Six patches](forge-six-patches.wav)
+**[Play Forge](prototypes/forge.html)**, a 54 HP virtual Eurorack voice with independent Shape A and Shape B, variable B → A phase modulation, a nine-fader mixer, live scope, five page encoders and 21 jacks. [See the panel](prototypes/media/forge-panel.png) · [Hear PM Wave](prototypes/media/forge-pm-wave.wav) · [Open the editor](prototypes/forge.html#editor) · [Panel and patch guide](FORGE.md) · [Hear four patches](prototypes/media/forge-expanded.wav) · [Six patches](prototypes/media/forge-six-patches.wav)
 
-**[Play Chimère](prototypes/chimere.html)**, the four-way Eurorack prototype. [Panel and controls](CHIMERE.md) · [Hear all four voices on one held note](chimere-orbit.wav)
+**[Play Chimère](prototypes/chimere.html)**, the four-way Eurorack prototype. [Panel and controls](CHIMERE.md) · [Hear all four voices on one held note](prototypes/media/chimere-orbit.wav)
 
-[Play offline](prototypes/index.html) · [One note, four voices](one-note.wav) · [Seven lines](seven-lines.wav) · [Preview](preview.png)
+[Play offline](prototypes/index.html) · [One note, four voices](prototypes/media/one-note.wav) · [Seven lines](prototypes/media/seven-lines.wav) · [Preview](prototypes/media/preview.png)
 
 BAMBAM can already turn one trigger into punch, bass and metallic texture. Its Plus study adds unison, moving tables, Fold and Grind. What would let you **hold one note across eight kicks and make it speak**?
 
 Start with **Dubstep → Hold F♯ → Play loop**. Press **1, 2, 3, 4** to switch sounds at the current position. **Upper** isolates what changes. **Voice** includes the sine when enabled. **Kick** isolates BAMBAM. Try **Travel** at zero, then sweep the middle slider by hand. The controls are remembered per voice until you choose another style. Choosing a style loads a fresh starting patch, including low-end routing.
 
-[One note](one-note.wav) repeats that two-bar F♯1 test at 140 BPM. The BAMBAM punch and ducked sine are identical in all four passes. Only the upper voice changes. Each pass restarts the held note.
+[One note](prototypes/media/one-note.wav) repeats that two-bar F♯1 test at 140 BPM. The BAMBAM punch and ducked sine are identical in all four passes. Only the upper voice changes. Each pass restarts the held note.
 
 | Start | Source | Listen for | Main compromise |
 |---:|---|---|---|
@@ -25,7 +25,7 @@ Start with **Dubstep → Hold F♯ → Play loop**. Press **1, 2, 3, 4** to swit
 - **Voice** turns B off in the Classic patch. Its A and C layers still trigger. A sine follows the played note, ducks for the punch and comes back over 61 ms. On the DnB line the bass can glide while the kick pitch stays fixed.
 - **Both** exposes clashes. The Classic tails stay at their preset pitch while the sine follows the line. An exposed beating or cancelled note here is a reason to split the outputs. The high-pass and ducking do not guarantee separation.
 
-[Seven lines](seven-lines.wav) plays two bars per scene. These are isolated playing tests with a kick as a reference. There are no break samples or backing tracks. The names describe the playing idea used for each test.
+[Seven lines](prototypes/media/seven-lines.wav) plays two bars per scene. These are isolated playing tests with a kick as a reference. There are no break samples or backing tracks. The names describe the playing idea used for each test.
 
 | Start | Style | BPM | Suggested voice | Test |
 |---:|---|---:|---|---|
@@ -62,9 +62,9 @@ The new sources run at 48 kHz. Nonlinear stages can alias, especially on high no
 From this checkout, run these with Node. The optional meter uses FFmpeg. The browser check needs Playwright available to Node and installed Chrome.
 
 ```sh
-node voices/check.mjs
-node voices/check.mjs --bambam ../reanimator-bambam/reanimator/index.html --meter --write
-node voices/browser.cjs --write
+node voices/prototypes/tests/check.mjs
+node voices/prototypes/tests/check.mjs --bambam ../reanimator-bambam/reanimator/index.html --meter --write
+node voices/prototypes/tests/browser.cjs --write
 ```
 
 Omit `--write` to leave the audio and preview files alone. The tests measured −22.0 LUFS for the isolated upper part of each of the 28 starting lines using fixed comparison gains. Holding a note or moving a slider can change that level. The highest true peak across 84 starting mixes was −1.5 dBTP. The one-note and seven-line files measured −18.9 and −17.8 LUFS respectively. Chrome checks Web Audio buffers, playback position and signal at a browser analyser with speaker output disabled. Listening on hardware remains open.
