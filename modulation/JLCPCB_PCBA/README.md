@@ -6,7 +6,9 @@
 
 ## Quote one assembled panel first
 
-**[Factory upload ZIP — Core + Controls + J1](Panels/Core-Controls-J1/UPLOAD-Core-Controls-J1.zip)** · [BOM](Panels/Core-Controls-J1/BOM.csv) · [CPL](Panels/Core-Controls-J1/CPL.csv) · [Rear view and cut lines](Panels/Core-Controls-J1/Rear.svg)
+**[Factory upload ZIP — Core + Controls + J1](Panels/Core-Controls-J1/UPLOAD-Core-Controls-J1.zip)** · [Lower-cost full BOM](Alternates/Cost/BOM-Full.csv) · [CPL](Panels/Core-Controls-J1/CPL.csv) · [Rear view and cut lines](Panels/Core-Controls-J1/Rear.svg)
+
+For the first two sets, [compare costs and review the substitutions](Alternates/Cost/README.md) before uploading. The lower-cost option keeps all 372 placements and uses alternate parts for U2, U9, U11 and U103–U105. Use its [pin 1 sheet](Alternates/Cost/Orientation-Full.csv). The [original BOM](Panels/Core-Controls-J1/BOM.csv) matches the reference design. The [comparator-only option](Alternates/TLV7034PWR/README.md) addresses the TLV7044 shortage on its own. All three use the ZIP and CPL above. **Hybrid has its own ZIP, BOM and CPL** and requires 26 extra parts per set fitted locally.
 
 One **210.76 × 110 mm** panel yields one matched pair of modules. Select **Panel by Customer**, **3 different designs**, 4 layers, 1.6 mm FR4, standard stack, green mask, white legend and **Economic PCBA on Bottom only**. Keep the existing rails and routed tabs. Request confirmation of the process edges and support during reflow. The [assembly limits](https://jlcpcb.com/capabilities/pcb-assembly-capabilities) allow 250 × 250 mm mouse-bite panels and start at two assembled pieces. Qualify one set before building out the rest.
 
@@ -25,7 +27,7 @@ J1 shares the four-layer stack. Its outer copper is unchanged. The two inner lay
 
 For a two-layer joystick, quote the **[Core + Controls ZIP](Panels/Core-Controls/UPLOAD-Core-Controls.zip)** · [BOM](Panels/Core-Controls/BOM.csv) · [CPL](Panels/Core-Controls/CPL.csv) · [Rear view](Panels/Core-Controls/Rear.svg) · [Pin 1 sheet](Panels/Core-Controls/Orientation.csv). This is a 176.76 × 110 mm panel with **2 different designs**, 363 placements and 1,129 paste openings. Add the separate J1 job below. Choose only one manufacturing route.
 
-| Route for complete sets | Paid Extended loads | Stencils | Estimated fee saving per batch |
+| Route for complete sets | Extended codes across jobs | Stencils | Estimated fee saving per batch if all are charged |
 |---|---:|---:|---:|
 | Three individual jobs | 59 | 3 | Baseline |
 | Core + Controls panel and separate J1 | 54 | 2 | $16.88 |
