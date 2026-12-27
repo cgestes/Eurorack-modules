@@ -7,7 +7,7 @@ const file = path.join(__dirname, 'index.html');
 const out = path.join(__dirname, 'BAMBAM-signal-flow');
 
 async function check(page) {
-  const {bank, editor} = await import('../teensy/bank.mjs');
+  const {bank, editor} = await import('../firmware/bank.mjs');
   const patches = bank(editor());
   const errors = [];
   page.on('pageerror', err => errors.push(err.message));

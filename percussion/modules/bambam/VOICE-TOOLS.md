@@ -1,6 +1,6 @@
 # BAMBAM · Six voice tools
 
-[Play the editor](../../prototypes/bambam-plus.html#demo-2) · [Try the rack](../../prototypes/bambam-fracas.html#demo-11) · [Hear the actual Teensy](teensy/measurements/Voices-USB.wav) · [Panel preview](voice-tools.png)
+[Play the editor](../../prototypes/bambam-plus.html#demo-2) · [Try the rack](../../prototypes/bambam-fracas.html#demo-11) · [Hear the actual Teensy](firmware/measurements/Voices-USB.wav) · [Panel preview](voice-tools.png)
 
 The six numbered buttons load examples. **Voice tools** opens the same controls on any of the 80 patches. Changes apply to the current sound and can be combined. Loading a new patch replaces the edit. Reset tools clears the 23 additional controls. The main Reset button also restores the original sources and levels.
 
@@ -52,7 +52,7 @@ With B in Glide or Legato, USB MIDI Note On uses note 36 as the patch root, clam
 
 ## Board measurements · 27 December 2026
 
-[USB recording](teensy/measurements/Voices-USB.wav) · [On-board counters](teensy/voice-bench.log) · [Panel firmware](teensy/README.md#rebuild-and-verify) · [Editable panel sketch](teensy/README.md#rebuild-and-verify)
+[USB recording](firmware/measurements/Voices-USB.wav) · [On-board counters](firmware/measurements/voice-bench.log) · [Panel firmware](firmware/README.md#rebuild-and-verify) · [Editable panel sketch](firmware/README.md#rebuild-and-verify)
 
 The recording contains the six loop excerpts in the table order, with short edge fades and a quarter-second gap between cuts. Capture used the Teensy stereo USB stream at 44.1 kHz. The TFT, ring, bar and LED updates ran during the tests. Each 128-frame block has 2.902 ms. The average measures synthesis and the peak covers the whole audio graph.
 
@@ -82,7 +82,7 @@ node percussion/modules/bambam/panels/embed.mjs --check
 node percussion/modules/bambam/check-voices.cjs --browser
 node percussion/modules/bambam/check-plus.mjs
 node percussion/modules/bambam/panels/check.cjs
-make -C percussion/modules/bambam/teensy check sanitize
+make -C percussion/modules/bambam/firmware check sanitize
 ```
 
-The two firmware builds use `make -C percussion/modules/bambam/teensy panel firmware`. The [bench notes](teensy/README.md) describe the rig. The serial settings for the combined runs are included in the log. The 80 factory WAVs in library order were byte-identical to their pre-integration renders. The original [lab](../../prototypes/bambam-lab.html) remains available for A/B comparisons with the independent studies.
+The two firmware builds use `make -C percussion/modules/bambam/firmware panel firmware`. The [bench notes](firmware/README.md) describe the rig. The serial settings for the combined runs are included in the log. The 80 factory WAVs in library order were byte-identical to their pre-integration renders. The original [lab](../../prototypes/bambam-lab.html) remains available for A/B comparisons with the independent studies.

@@ -13,6 +13,8 @@ Cogneuse exists to help design Cisaille: its page ends with the parts worth taki
 
 The first BAMBAM studies explore a [stereo kick](prototypes/bambam-classic.html) and [unison](prototypes/bambam-unison.html). The [interactive signal path](prototypes/bambam-signal-flow.html) compares the Teensy with the proposed hybrid. Both A0 KiCad projects use the [same generator and bench checks](shared/bambam/A0/README.md).
 
+The [Teensy firmware](modules/bambam/firmware/README.md) and [bench measurements](modules/bambam/firmware/measurements/HEADROOM.md) live with Core. Each module owns its KiCad project under [Core hardware](modules/bambam/hardware/A0/) or [Fracas hardware](modules/fracas/hardware/A0/).
+
 ## Editing the players
 
 Edit the HTML files in [prototypes](prototypes/index.toml). The HTML links under `modules/bambam/` let the existing tests, firmware and listening packs use those sources. After changing the editor's renderer or library, run the following from the repository root.

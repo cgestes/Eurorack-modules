@@ -10,9 +10,9 @@
 
 Working name for a single-trigger, three-layer Eurorack kick. The reanimator is a wavefolder. It bends peaks back on themselves and moves the turning points over the course of a hit. This changes the buzz and growl above a steady bass note. A separate stereo stage widens a copy of that sound. The browser models both stages. The hardware is a proposal.
 
-**[Play the six new voice tools](../../prototypes/bambam-plus.html#demo-2)** · [Rack controls](../../prototypes/bambam-fracas.html#demo-11) · [Teensy USB recording](teensy/measurements/Voices-USB.wav) · [How to play them and board timings](VOICE-TOOLS.md)
+**[Play the six new voice tools](../../prototypes/bambam-plus.html#demo-2)** · [Rack controls](../../prototypes/bambam-fracas.html#demo-11) · [Teensy USB recording](firmware/measurements/Voices-USB.wav) · [How to play them and board timings](VOICE-TOOLS.md)
 
-**[Explore the signal flow](../../prototypes/bambam-signal-flow.html)** · [Diagram](signal-flow/BAMBAM-signal-flow.png) · [Print on one page](signal-flow/BAMBAM-signal-flow.pdf). Compare the all-digital [Teensy test rig](teensy/README.md) with the proposed hybrid [Core and Fracas](../../shared/bambam/A0/README.md). Select Stress 27, Iron Shell or Long Slide to see which layers reach each effect.
+**[Explore the signal flow](../../prototypes/bambam-signal-flow.html)** · [Diagram](signal-flow/BAMBAM-signal-flow.png) · [Print on one page](signal-flow/BAMBAM-signal-flow.pdf). Compare the all-digital [Teensy test rig](firmware/README.md) with the proposed hybrid [Core and Fracas](../../shared/bambam/A0/README.md). Select Stress 27, Iron Shell or Long Slide to see which layers reach each effect.
 
 **[Browse 80 patches](../../prototypes/bambam-plus.html#library)** · [Brostep](../../prototypes/bambam-plus.html#brostep) · [Dubstep](../../prototypes/bambam-plus.html#dubstep) · [Hats](../../prototypes/bambam-plus.html#hats) · [Cymbals](../../prototypes/bambam-plus.html#cymbals) · [Drums](../../prototypes/bambam-plus.html#drums) · [14 approximations](../../prototypes/bambam-plus.html#limits) · [Sound design notes](PATCHES.md) · [Offline players and 60 stereo WAVs](BAMBAM-60.zip)
 

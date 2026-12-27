@@ -36,7 +36,7 @@ Drag a knob up or down. Hold Shift for fine adjustment, double-click to reset on
 - **Decide where audio is available.** The delay, comb, crusher and tape stop act on rendered audio here. To affect the complete analog mix after Fracas, a digital implementation would need a stereo input and return. Processing the voice card before the analog stages would sound different. A 600 ms stereo delay needs 230,400 bytes at 48 kHz with 32-bit samples, before any other buffers.
 - **Bench the expensive cases.** Test two overlapping modal banks and the swept filters alongside the existing voice load before choosing a processor or setting a polyphony limit.
 
-These are isolated browser experiments. The bass and percussion studies synthesize new B voices to expose the requested behavior. The effects process audio from the original renderer. The player renders finite examples in a worker and crossfades edits. Long slide and Big crash use programmed events. The live hat pads act directly on playing buffers. This is separate from the [Teensy USB bench](../teensy/README.md), the [Core and Fracas panel](../../../prototypes/bambam-fracas.html) and the [analog study](../../../shared/bambam/A0/README.md).
+These are isolated browser experiments. The bass and percussion studies synthesize new B voices to expose the requested behavior. The effects process audio from the original renderer. The player renders finite examples in a worker and crossfades edits. Long slide and Big crash use programmed events. The live hat pads act directly on playing buffers. This is separate from the [Teensy USB bench](../firmware/README.md), the [Core and Fracas panel](../../../prototypes/bambam-fracas.html) and the [analog study](../../../shared/bambam/A0/README.md).
 
 ## Verification
 

@@ -59,7 +59,7 @@ Serial accepts one command per line. Start with `demo 21`, `loop`, `reanim 0`, `
 
 ### Measured on the panel build
 
-600 MHz Teensy 4.1, live synthesis, USB stereo, 128 frames per callback. The percent columns are shares of the callback time budget. [Serial log](teensy/circuit-bench.log)
+600 MHz Teensy 4.1, live synthesis, USB stereo, 128 frames per callback. The percent columns are shares of the callback time budget. [Serial log](firmware/measurements/circuit-bench.log)
 
 | Load | Mean | p99 bucket | Peak |
 |---|---:|---:|---:|

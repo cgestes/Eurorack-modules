@@ -43,14 +43,23 @@ check: build/probe build/probe48 build/controls build/screen.raw
 	./build/controls
 	node check.mjs
 
-# Use the drivers already installed by the connected modul.arcore project.
-PANEL_LIBS ?= $(HOME)/src/eurozic/modul.arcore/teensy-modular-core/.pio/libdeps/teensy41
-.PHONY: panel preview
+# The bench driver reports 1.6.2 but includes changes after that release.
+TFT_REV := d8c41a1660503894fa37c2ce598af8c5cf22c4ed
+TFT_DIR := build/arduino/libraries/ILI9341_T4
+PANEL_LIBS ?= $(wildcard build/arduino/libraries)
+PANEL_FLAGS = $(if $(PANEL_LIBS),--library "$(PANEL_LIBS)/ILI9341_T4" --library "$(PANEL_LIBS)/Trill")
+.PHONY: panel-libs panel preview
+panel-libs: | build
+	ARDUINO_DIRECTORIES_USER="$(CURDIR)/build/arduino" $(CLI) lib install Trill@1.1.7
+	git init -q --object-format=sha1 $(TFT_DIR)
+	git -C $(TFT_DIR) fetch -q --depth=1 https://github.com/vindar/ILI9341_T4.git $(TFT_REV)
+	git -C $(TFT_DIR) checkout -q --detach $(TFT_REV)
+
 panel: $(SKETCH) $(HEADERS) $(PANEL_HEADERS) | build
 	mkdir -p build/panel-src/Bambam
 	cp Bambam/engine.cpp $(HEADERS) $(PANEL_HEADERS) build/panel-src/Bambam/
 	(echo '#define BB_PANEL 1'; cat Bambam/Bambam.ino) > build/panel-src/Bambam/Bambam.ino
-	$(CLI) compile --fqbn $(FQBN) --build-path "$(CURDIR)/build/panel-arm" --build-property 'recipe.hooks.postbuild.1.pattern=' --library "$(PANEL_LIBS)/ILI9341_T4" --library "$(PANEL_LIBS)/Trill" build/panel-src/Bambam
+	$(CLI) compile --fqbn $(FQBN) --build-path "$(CURDIR)/build/panel-arm" --build-property 'recipe.hooks.postbuild.1.pattern=' $(PANEL_FLAGS) build/panel-src/Bambam
 	cp build/panel-arm/Bambam.ino.hex build/BAMBAM-41-Panel.hex
 	cd build/panel-src && zip -q - Bambam/* > ../BAMBAM-41-Panel-sketch.zip
 

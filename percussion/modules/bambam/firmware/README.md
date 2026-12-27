@@ -2,11 +2,11 @@
 
 **[SAG](../SAG.md)** adds demos 27–33. Tap FX then Page for amount, time, position and Fold level. Tap Position to cycle Pre, Post and Bite or Focus. The encoder steps between positions. MIDI CC 94 selects Pre at 0–42, Post at 43–85 and the band at 86–127. The hardware measurements below predate this change.
 
-**[Fonderie and Split Grind](../CIRCUITS.md)** add two independent switches and demos 21–26. Tap FX in the header to compare each processor with Classic. Panel, serial and MIDI edits use the same pot positions in both switch settings. [Board recording](../Circuits-USB.wav) · [Measurements](circuit-bench.log)
+**[Fonderie and Split Grind](../CIRCUITS.md)** add two independent switches and demos 21–26. Tap FX in the header to compare each processor with Classic. Panel, serial and MIDI edits use the same pot positions in both switch settings. [Board recording](../Circuits-USB.wav) · [Measurements](measurements/circuit-bench.log)
 
 A bare Teensy 4.1 and a USB data cable are enough. The board synthesizes all 80 patches from the [editor](../../../prototypes/bambam-plus.html) plus a 27-voice stress patch. It sends a stereo stream **to the computer**. No codec, PSRAM, SD card, audio shield or connections to the Eurorack power supply are needed.
 
-**[Voice tools · 27 December](../VOICE-TOOLS.md)** adds six demos, 23 parameters, a filtered mono delay and four-beat glide phrases. Tap Demo, Page or Choke on the waveform. [Board audio](measurements/Voices-USB.wav) · [Benchmark](voice-bench.log). The USB build supports the same serial and MIDI controls.
+**[Voice tools · 27 December](../VOICE-TOOLS.md)** adds six demos, 23 parameters, a filtered mono delay and four-beat glide phrases. Tap Demo, Page or Choke on the waveform. [Board audio](measurements/Voices-USB.wav) · [Benchmark](measurements/voice-bench.log). The USB build supports the same serial and MIDI controls.
 
 ## Connected test rig
 
@@ -131,7 +131,16 @@ make sanitize
 make bench
 ```
 
-`make panel` builds the `build/BAMBAM-41-Panel.hex` and `build/BAMBAM-41-Panel-sketch.zip`. The sketch needs ILI9341_T4 1.6.2 and Trill 1.1.7 alongside the Teensy libraries. The Makefile defaults to the modul.arcore PlatformIO library directory. Set `PANEL_LIBS` to a directory containing those two library folders to override it. The build stages an enabled copy in `build/panel-src`. Neither build target flashes the board. `make preview` uses ffmpeg to export a native-resolution PNG from the same C++ renderer.
+For the panel rig, run the following in `percussion/modules/bambam/firmware/`. The first command uses Git and Arduino CLI to install the [bench revision of ILI9341_T4](https://github.com/vindar/ILI9341_T4/tree/d8c41a1660503894fa37c2ce598af8c5cf22c4ed) and Trill 1.1.7 under `build/arduino/libraries/`. It leaves your global sketchbook alone. The bench display driver reports version 1.6.2 but its source differs from the Arduino 1.6.2 package.
+
+```sh
+make panel-libs
+make panel
+```
+
+Skip `panel-libs` if Arduino CLI already has both libraries. To reuse an existing driver directory such as the modul.arcore PlatformIO installation, run `make panel PANEL_LIBS=/path/to/libdeps/teensy41`. This directory must contain the `ILI9341_T4` and `Trill` folders.
+
+`make panel` stages the sketch in `build/panel-src` and produces `build/BAMBAM-41-Panel.hex` and `build/BAMBAM-41-Panel-sketch.zip`. Neither build target flashes the board. `make preview` uses ffmpeg to export a native-resolution PNG from the same C++ renderer.
 
 `make firmware` builds the `build/BAMBAM-41-USB.hex` and `build/BAMBAM-41-sketch.zip` without launching Teensy Loader. To build in Arduino IDE, generate the header with `node bank.mjs` first, or unpack the sketch ZIP which already contains it. Open `Bambam/Bambam.ino`, select Teensy 4.1, 600 MHz, Fastest, Serial + MIDI + Audio. The repository generator reads the local editor and emits patch data and lookup tables, never rendered hits.
 
