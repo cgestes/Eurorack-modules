@@ -4,6 +4,20 @@
 
 Press **Play loop** to hear **Neuro · Split pulse**. A starts as a triangle. B starts as a pulse. Turn **Shape B** between 75% and 100% and watch the pulse narrow. Sweep **PM Wave** with the third silver encoder to change the waveform bending A’s phase. Switch on **Follow module selection** for complete patches. Leave it off to keep your current CV connections as you change sounds.
 
+## Signal flow
+
+[Open Graph](prototypes/forge.html#graph) · [See the wiring as a PNG](prototypes/media/forge-graph.png)
+
+Choose **Graph** beside Rack and Editor while a loop plays. Select any block to see its job, the DSP functions that implement it and the controls that affect it. Selecting a block leaves the sound alone. **Hear** switches the monitor to the named tap, which can be several stages downstream. The same monitor feeds WAV export. Choose **Rack** in the Monitor menu to restore the full mix.
+
+- **Overview** shows audio in gold, control signals in mint and feedback in coral. Dotted grey paths are off. The lines show routing, so an open path can be quiet between notes. A white dot marks a soloed tap.
+- **Focus** lets you walk from a block to its inputs or destinations. This is the starting view on a phone.
+- **Modulation** follows pitch, gate, note onset, choke and each patched CV. Tap a destination to inspect the function it controls. Stopped values show the base settings. During playback the readouts include CV.
+
+Try **Follow module selection** with **Brostep · Hollow**. Follow B → A and listen at Osc. B bends A even with its own fader at zero. Switch to **Industrial · Teeth**. Now both direct faders are down and the oscillator sound comes from **A × B**. Follow that product through Excite, then switch between **Excite** and **Ring** to hear what the parallel delays add.
+
+To trace BAMBAM, select its block in Focus. **Strike** emphasises kick transients and **EXT IN** can feed the full kick through the voice. **Direct kick** joins the Rack mix after processing. Turn the direct level down to remove the dry kick while keeping the sends and sub ducking.
+
 ## Wavetables
 
 [Compare the banks](prototypes/forge-wavetables.html) or [hear the 17.5-second reel](prototypes/media/forge-wavetables.wav). Each pair starts with Classic and repeats the same two bars through a wavetable. The study plays the Upper output alone, matched to −22 LUFS per take. **Fixed** holds Shape at 50%. **Scan** brings back the patch’s Shape CV. Switch banks during playback with keys 1–4, press M for motion and Space to play or stop.
@@ -38,7 +52,7 @@ The [9.6-second Ghost B comparison](prototypes/media/forge-pm-wave.wav) repeats 
 
 ## Front panel
 
-The **Rack** and **Editor** buttons change the layout while one audio engine keeps running. The [editor](prototypes/media/forge.png) exposes the full set of parameters together. Rack follows the BAMBAM Scope layout with a 95 × 54 mm screen over five silver push encoders. On a phone, swipe across the panel or use Mixer and Screen. Enlarge gives extra room for adjustments.
+The **Rack**, **Editor** and **Graph** buttons change the layout while one audio engine keeps running. The [editor](prototypes/media/forge.png) exposes the full set of parameters together. Rack follows the BAMBAM Scope layout with a 95 × 54 mm screen over five silver push encoders. On a phone, swipe across the panel or use Mixer and Screen. Enlarge gives extra room for adjustments.
 
 The nine faders and fourteen black pots stay in place on every page. The first pot row shapes the oscillator pair and the C → B → A modulation chain. The second row tunes the resonator, blends its returns and shapes the EQ and drive. Tap a knob or a fader cap for precise entry. Turn a control by dragging vertically. Shift slows the movement. Tap the fader track to jump to a level. The screen reports the last control touched.
 
@@ -242,6 +256,7 @@ node voices/prototypes/tests/forge-check.mjs --meter --write
 node voices/prototypes/src/forge-wavetables/build.mjs
 node voices/prototypes/tests/forge-wavetables.cjs --write
 node voices/prototypes/tests/forge-panel.cjs --write
+node voices/prototypes/tests/forge-graph.cjs --write
 node voices/prototypes/tests/forge-browser.cjs --write
 node voices/prototypes/tests/forge-repro.cjs --write
 node voices/prototypes/tests/forge-inputs.cjs --write
@@ -251,6 +266,7 @@ node voices/prototypes/tests/forge-expanded.cjs --write
 Omit `--write` to preserve the comparison WAVs and screenshots. Pass `--check` to the listening study builder to verify the generated page without replacing it. The builder embeds Forge’s DSP, the three patches, scan traces and measured gain offsets. A worker renders the comparisons locally. After changes, [refresh the Rackapp catalogue and offline pages](../rack/README.md#player-pages).
 
 - **Panel.** Chrome checks the drawing, plug spacing, print scale, all 104 endpoints of the 45 parameters, upper trim and six switches, screen views, cursor, encoder assignments, patching, uninterrupted layout changes, WAV equality and twelve viewport widths. The DSP test compares the native-rate display buffers with the two output taps sample by sample.
+- **Graph.** Chrome checks all 20 blocks and 36 CV destinations, pre-fader routes, kick sends, feedback polarity, bypasses, all six taps, continuous playback across layouts and ten viewport widths.
 - **Sound recall.** Chrome rebuilt each of the 17 factory sounds starting from every other sound. All 272 comparisons matched the WAV bytes from a direct load on DnB in Voice. A separate test rebuilds Growl from Reese with panel and modulation controls alone. The tests also load slots from four earlier panel versions.
 - **Waveforms.** The DSP tests check the five landmarks, pulse width, zero mean, continuity at each transition, independent shaping, the pre-fader PM blend and the ring product.
 - **Wavetables.** Tests cover phase wrap, frame interpolation, rapid bank changes, all 24 routes into the live instrument, the six takes on the matching WAV reel and mobile bank selection.

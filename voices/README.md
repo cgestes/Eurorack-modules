@@ -1,6 +1,6 @@
 # Voices
 
-**[Play Forge](prototypes/forge.html)** · [Panel and patch guide](FORGE.md) · [Editor](prototypes/forge.html#editor) · [Panel preview](prototypes/media/forge-panel.png)
+**[Play Forge](prototypes/forge.html)** · [Panel and patch guide](FORGE.md) · [Editor](prototypes/forge.html#editor) · [Signal graph](prototypes/forge.html#graph) · [Panel preview](prototypes/media/forge-panel.png)
 
 [Compare wavetables](prototypes/forge-wavetables.html) at matched loudness, then choose **Open in Forge** to keep playing the same sound. For a direct start, try [Vowel on A](prototypes/forge.html#vowel), [Hollow through phase modulation](prototypes/forge.html#hollow) or [Teeth through the ring product](prototypes/forge.html#teeth).
 
