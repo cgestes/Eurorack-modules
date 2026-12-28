@@ -35,7 +35,9 @@ function arrange(q,find,place){
  const c=q.controls,control=(action,i)=>c.find(d=>d.action===action&&(i===undefined||d.i===i));
  const macros=c.filter(d=>d.dial==='macro');
  const knob=(k,x,y)=>{const pot=find(k);place(pot,x,y,pot.d,8.65)};
- if(flow==='columns'){
+ if(flow==='matrix'){
+   arrangeMatrix(q,find,place,control);
+ }else if(flow==='columns'){
    const voice=[['a2','a3','0scan.start','0drive','a4'],['b2','b3','1scan.start','1drive','b4'],['c0','c1','c3','2drive','c4']];
    voice.forEach((v,i)=>{
      const x=columnX(i);
@@ -69,6 +71,7 @@ function arrange(q,find,place){
 }
 function voiceArt(q){
  const {flow}=q.config;
+ if(flow==='matrix')return matrixArt(q.config);
  let out='';
  if(flow==='columns'){
    for(let i=0;i<3;i++){
@@ -107,14 +110,14 @@ function voiceArt(q){
 let solo=0,focusPanel=1,flow="rows";
 const stepX=(start,end,i,n)=>start+(end-start)*i/(n-1);
 function layout(s){
- const {hp}=s,base=model(hp!==40);
+ const {hp}=s,matrix=s.flow==='matrix',base=model(hp!==40,matrix);
  const controls=base.controls.filter(c=>c.plate===0);
  const plate=base.plates[0],w=wHP(hp);
  const result={...base,controls,plates:[plate],hp,width:w,config:s};
  if(!s.outer)return result;
  Object.assign(plate,{hp,w});
  const [bw,bh]=s.outer,[offsetX,offsetY,sw,sh]=s.glass;
- const housing=result.housing={x:w-s.inset-bw,y:s.top,w:bw,h:bh};
+ const housing=result.housing={x:matrix?s.inset:w-s.inset-bw,y:s.top,w:bw,h:bh};
  const sx=housing.x+offsetX+sw/2,sy=s.top+offsetY+sh/2;
  const small=hp===36,wide=hp===48;
  const mainCap=small?10:11;
@@ -154,8 +157,9 @@ function layout(s){
    }
  }
  const jacks=controls.filter(c=>c.type==='jack');
+ const margin=matrix?8.5:9;
  jacks.forEach((c,j)=>{
-   if(!small)setAt(c,stepX(9,w-9,j,16),111.5,10);
+   if(!small)setAt(c,stepX(margin,w-margin,j,jacks.length),111.5,10);
    else{
      // CV above. Clock, trigger, pitch and all five audio outputs below.
      const upper=j>=3&&j<11,k=upper?j-3:j<3?j:j-8;
@@ -181,6 +185,7 @@ function artwork(q){
 function keyLegend(q,c){
  const {action,label}=c,ink=MA.white;
  if(action==='hit')return '';
+ if(q.config.flow==='matrix')return matrixLegend(c);
  if(action==='page'){
    if(q.hp===36)return txt(0,6.7,label.toUpperCase(),2.28,ink);
    return txt(4.05,.72,label.toUpperCase(),q.hp===48?2.45:2.16,ink,'','start');
@@ -209,12 +214,16 @@ function facts(q){
   line('Plug gap',closestGap(q,'jack')+' mm')+line('With '+partner+' HP Fracas',(hp+partner)+' HP')+'</dl>';
 }
 function defaultHint(){
+ if(matrixActive()){
+   read('Matrix · 64 HP','42 + 22','M1–M4 follow the four screen labels. Arrows show pickup direction. Edit A, B or C opens Voice from Tune or Play. Try Mono to check the bass.');
+   return;
+ }
  read('Try the panels',p.name,'Choose Loop and turn a pot. Each panel follows the same sound, page, switch settings and shaft positions.');
 }
 function drawFace(focusIndex){
  const partner=+$('#partner').value;
  const priorScroll=Array.from(document.querySelectorAll('#device .well'),el=>el.scrollLeft);
- const shown=flow==='compare'?arrangements.map(at42):solo===42?[at42(arrangements.find(a=>a.flow===flow))]:
+ const shown=matrixActive()?[matrixStudy]:flow==='compare'?arrangements.map(at42):solo===42?[at42(arrangements.find(a=>a.flow===flow))]:
    coreStudies.filter(s=>solo?s.hp===solo:s.outer);
  const maxW=wHP(shown[0].hp);
  $('#device').innerHTML=shown.map(s=>{
@@ -224,7 +233,7 @@ function drawFace(focusIndex){
      const full=wHP(hp+partner);
      return '<article class="paired" data-orientation="'+(s.flow||"rows")+'" data-size="'+hp+'" style="--width:'+full+'"><div class="well">'+
        '<div class="pair" style="grid-template-columns:'+q.width+'fr .3fr '+wHP(partner)+'fr">'+plate+
-       '<span></span>'+fracasFace(partner,p,m.controls,!!s.flow&&s.flow!=='rows',key)+'</div></div>'+
+       '<span></span>'+fracasFace(partner,p,m.controls,['blocks','columns'].includes(s.flow),key)+'</div></div>'+
        '<div class="total"><b>'+s.title+' · '+hp+' HP Core + '+partner+' HP Fracas = '+(hp+partner)+' HP</b> · '+s.copy+'</div></article>';
    }
    return '<article data-size="'+hp+'" style="'+style+'"><div class="well">'+plate+'</div><div class="facts">'+facts(q)+'</div></article>';
@@ -237,12 +246,14 @@ function replicas(c){return document.querySelectorAll('#device [data-n="'+m.cont
 function drawPot(c){
  for(const el of replicas(c)){
    el.querySelector('.pointer').setAttribute('transform',rotation(c.key));
-   el.setAttribute('aria-valuenow',get(c.key));
-   el.setAttribute('aria-valuetext',format(c.key));
+   const state=dialState(c);
+   el.setAttribute('aria-valuenow',state.v);
+   el.setAttribute('aria-valuetext',state.text);
  }
 }
 function drawEncoders(c){
  lastDial=c;
+ if(matrixActive())for(const d of m.controls.filter(d=>matrixKeys.includes(d.key)))drawPot(d);
  for(const dial of m.controls.filter(d=>sagKeys.includes(d.key)))drawPot(dial);
  for(const dial of m.controls.filter(d=>d.dial)){
    const k=assigned(dial),state=dialState(dial);
@@ -261,6 +272,8 @@ function drawEncoders(c){
 }
 function initStudy(){
  const params=new URLSearchParams(location.search);
+ setGrip(params.get('grip')==='grid');
+ for(const b of document.querySelectorAll('#grip button'))b.onclick=()=>setGrip(b.dataset.grip==='grid');
  const partner=params.get('fx');
  if([...$('#partner').options].some(o=>o.value===partner))$('#partner').value=partner;
  $('#partner').onchange=()=>{
@@ -272,19 +285,31 @@ function initStudy(){
  };
  device.addEventListener('focusin',e=>{focusPanel=1+[...device.children].indexOf(e.target.closest('article'))});
  function pick(hp,mode='rows'){
+   for(const drag of drags.values())clearTimeout(drag.timer);
+   drags.clear();
    solo=hp;
    flow=mode;
+   if(matrixActive()){
+     $('#partner').value='22';
+     if(p)recallWipers();
+   }
+   $('#partner').disabled=matrixActive();
+   $('#partner').parentElement.hidden=matrixActive();
+   $('#grip').hidden=!matrixActive();
+   $('#strike').hidden=$('#scopeHit').hidden=matrixActive();
+   m=model(large,matrixActive());
    focusPanel=1;
    for(const b of document.querySelectorAll('#orientations button'))b.setAttribute('aria-pressed',hp===42&&b.dataset.layout===flow);
    for(const b of document.querySelectorAll('#sizes button'))b.setAttribute('aria-pressed',+b.dataset.hp===hp);
    $('.scope').hidden=hp!==40;
-   $('#scaleNote').textContent=flow==='compare'?'Three 42 HP layouts share one patch. Try Drive and Level, then compare the sends.':hp?'Both panels are live. Change the Fracas size to try another pairing.':
+   $('#scaleNote').textContent=matrixActive()?'64 HP · Turn M1–M4 beside their screen labels. Compare Level with Dry. Tap a letter below a send to switch its route.':
+    flow==='compare'?'Three 42 HP layouts share one patch. Try Drive and Level, then compare the sends.':hp?'Both panels are live. Change the Fracas size to try another pairing.':
     'Three live panels at one scale. Choose a width above to play it alongside Fracas.';
-   if(p)drawFace();
+   if(p){drawFace();defaultHint()}
  }
  for(const b of document.querySelectorAll('#sizes button'))b.onclick=()=>pick(+b.dataset.hp);
  for(const b of document.querySelectorAll('#orientations button'))b.onclick=()=>pick(42,b.dataset.layout);
  const requested=Number(params.get('core')),choice=params.get('layout');
- if(choice==='compare'||arrangements.some(a=>a.flow===choice))pick(42,choice);
+ if(choice==='matrix'||choice==='compare'||arrangements.some(a=>a.flow===choice))pick(42,choice);
  else pick(coreStudies.some(s=>s.hp===requested)?requested:0);
 }

@@ -10,6 +10,9 @@ h1 span{font-size:.77em;font-weight:600}
 #preset{width:205px}
 .studyOptions{justify-content:space-between;font-size:14px;line-height:1.45;color:var(--muted);margin:0 0 12px}
 .studyOptions select{min-height:28px;padding:0 7px}
+.studyOptions [hidden]{display:none}
+#grip:not([hidden]){display:flex;gap:6px}
+#grip button{min-height:32px;font-size:13px}
 .rack,.rack.zoomed{display:block;background:none;padding:0;overflow:visible}
 #device{filter:none;display:flex;flex-direction:column;gap:14px}
 #device article{display:grid;grid-template-columns:minmax(0,1fr) clamp(265px,23vw,340px);align-items:center;gap:2%;padding:22px;border-radius:8px;color:#eff3ea;background:#142121}
@@ -79,6 +82,16 @@ aside{margin:12px 0;border-radius:6px}
 #device .total b,#device h2 span,#device dd:last-child,#device .pick{color:#f2c168}
 #device .fracas text{font-family:"DIN Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;letter-spacing:.11px}
 @media(max-width:550px){#orientations button{font-size:11px;padding:0 6px}}
+@media print{
+ .matrixSheet .row{width:269mm;flex-wrap:nowrap}
+ .matrixSheet .micro{color:#17665b;font-size:9pt;font-weight:bold}
+ .matrixSheet .heading{border-top:.25mm solid #17665b;padding-top:3mm}
+ .matrixSheet h3{font-size:17pt}
+ .matrixSheet p{line-height:1.55;font-size:10pt}
+ .matrixSheet .scale{display:grid;justify-items:center;gap:2mm}
+ .matrixSheet .footnote{border-top:.25mm solid #9fa9a7;padding-top:4mm}
+ .matrixSheet .face{display:block;width:100%;height:128.5mm}
+}
 </style>
 </head>
 <body><main>
@@ -92,6 +105,7 @@ aside{margin:12px 0;border-radius:6px}
 </header>
 <nav id="orientations" aria-label="42 HP voice layout">
 <strong>42 HP · A / B / C</strong>
+<button data-layout="matrix">Matrix · 64 HP</button>
 <button data-layout="rows">Rows</button><button data-layout="columns">Columns</button>
 <button data-layout="blocks">Voice blocks</button><button data-layout="compare">Compare layouts</button>
 </nav>

@@ -352,6 +352,9 @@ h1 span{font-size:.77em;font-weight:600}
 #preset{width:205px}
 .studyOptions{justify-content:space-between;font-size:14px;line-height:1.45;color:var(--muted);margin:0 0 12px}
 .studyOptions select{min-height:28px;padding:0 7px}
+.studyOptions [hidden]{display:none}
+#grip:not([hidden]){display:flex;gap:6px}
+#grip button{min-height:32px;font-size:13px}
 .rack,.rack.zoomed{display:block;background:none;padding:0;overflow:visible}
 #device{filter:none;display:flex;flex-direction:column;gap:14px}
 #device article{display:grid;grid-template-columns:minmax(0,1fr) clamp(265px,23vw,340px);align-items:center;gap:2%;padding:22px;border-radius:8px;color:#eff3ea;background:#142121}
@@ -421,6 +424,16 @@ aside{margin:12px 0;border-radius:6px}
 #device .total b,#device h2 span,#device dd:last-child,#device .pick{color:#f2c168}
 #device .fracas text{font-family:"DIN Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;letter-spacing:.11px}
 @media(max-width:550px){#orientations button{font-size:11px;padding:0 6px}}
+@media print{
+ .matrixSheet .row{width:269mm;flex-wrap:nowrap}
+ .matrixSheet .micro{color:#17665b;font-size:9pt;font-weight:bold}
+ .matrixSheet .heading{border-top:.25mm solid #17665b;padding-top:3mm}
+ .matrixSheet h3{font-size:17pt}
+ .matrixSheet p{line-height:1.55;font-size:10pt}
+ .matrixSheet .scale{display:grid;justify-items:center;gap:2mm}
+ .matrixSheet .footnote{border-top:.25mm solid #9fa9a7;padding-top:4mm}
+ .matrixSheet .face{display:block;width:100%;height:128.5mm}
+}
 </style>
 </head>
 <body><main>
@@ -434,6 +447,7 @@ aside{margin:12px 0;border-radius:6px}
 </header>
 <nav id="orientations" aria-label="42 HP voice layout">
 <strong>42 HP · A / B / C</strong>
+<button data-layout="matrix">Matrix · 64 HP</button>
 <button data-layout="rows">Rows</button><button data-layout="columns">Columns</button>
 <button data-layout="blocks">Voice blocks</button><button data-layout="compare">Compare layouts</button>
 </nav>
@@ -442,7 +456,12 @@ aside{margin:12px 0;border-radius:6px}
 <button id="strike">HIT</button><button id="repeat" aria-pressed="false">▶ Loop</button><label>VOL<input id="vol" type="range" min="0" max="100" value="28" aria-label="Monitor volume"></label>
 </div><div class="toolset">
 <button id="mono" aria-pressed="false">Mono</button><button id="reset">Reset</button><button id="link" aria-pressed="true">Fracas linked</button><button id="plugs" aria-pressed="false">Plug test</button><button id="zoom" aria-pressed="false">Enlarge</button><button id="print">Print 1:1</button></div></div>
-<div class="studyOptions"><p id="scaleNote"></p><label>Pair with Fracas <select id="partner"><option>28</option><option>24</option><option selected>22</option><option>18</option></select> HP</label></div><div class="rack"><div id="device"></div></div>
+<div class="studyOptions"><p id="scaleNote"></p>
+ <div id="grip" role="group" aria-label="Matrix knob layout" hidden>
+  <button data-grip="stagger">Staggered · 10 mm</button><button data-grip="grid">Grid · 11 mm</button>
+ </div>
+ <label>Pair with Fracas <select id="partner"><option>28</option><option>24</option><option selected>22</option><option>18</option></select> HP</label>
+</div><div class="rack"><div id="device"></div></div>
 <aside>
 <section id="readout" aria-live="polite"><div class="read"><b id="part"></b><output id="value"></output></div><p id="detail"></p></section>
 <section id="scopeGuide"><button id="openReader">Expand waveform ↗</button><p>Press View to cycle through Mix, Attack, Layers and Fold. Drag on the trace to hold a time. Tap the cursor again to release.</p></section>
@@ -456,11 +475,15 @@ aside{margin:12px 0;border-radius:6px}
   <p id="hint"></p>
 </div>
 <details id="guide"><summary>How to try these panels</summary>
+<p><b>Matrix · 64 HP</b> pairs the 42 HP Core with the 22 HP Fracas. The four M labels run down the right edge of the scope. Follow the arrow to pick up a value. The five silver encoders still read across the bottom. From Play or Tune, press A, B or C to open Voice. On a voice page, switch layers without leaving the page.</p>
+<p>Press Loop to play or use the spacebar for one trigger. Switch between <b>Staggered · 10 mm</b> and <b>Grid · 11 mm</b> while a loop plays. Try B Pre-fold, then reach across Dry C to Fold A. The staggered version opens the gap there from 6.64 to 9 mm. SAG and Time keep their 13 mm caps. The silver encoder caps are 9 mm on Staggered and 10 mm on Grid. Print 1:1 follows your selection.</p>
+<p>Try B Level, then B Dry. Level feeds all three paths. The nine lower send pots set independent gains. Each letter below them switches only that path. Dry stays on Core. Fold and Grind stay on Fracas. The Mono key checks the center sum. The two extra Pre-fold pots and three Dry pots have pickup. After an encoder edit, follow the arrow in the control readout to catch the new value.</p>
+<p>On Fracas, white labels are Classic. Gold after a slash is Fonderie or Split. The Band switch position applies SAG to Focus or Bite alone. The proposed VEL input samples velocity on each trigger. C DEC controls texture decay in place of B Detune CV. SAG and TIME modulate both Fracas followers. Click a socket to inspect it. Plug test shows 10 mm heads. The player does not simulate external voltages.</p>
 <p>Choose a patch and press Loop. The panels share one instrument. Change a pot, use the page keys, or tap View on any panel to update all three. Tap a width to play the pair. Enlarge lets you scroll a panel sideways.</p>
 <p>Choose <b>Compare layouts</b> to see three 42 HP panels playing the same patch. Try moving between Drive and Level on each voice. Rows and Voice blocks have four 15 mm performance pots. Columns puts four 13 mm pots beside the display. On the 22 and 18 HP Fracas, Columns and Voice blocks put each voice’s Fold and Grind sends together. The F and G keys below switch those sends independently.</p>
 <p>The three proposals keep 18 fixed pots, four performance pots, five push encoders, 15 buttons and 16 jacks. In the 42 and 36 HP layouts, Edit selects a layer and Dry toggles its direct sound. The smallest version uses the layer letter and D. Press a Tune encoder for precise numeric entry. Hold an encoder, release and tap encoder 1–4 to map a performance pot.</p>
 <p>Fracas size sets the right panel and updates the HP totals. Use Fracas linked to include or bypass the two effects. Plug test assumes 10 mm cable heads. The 40 HP reference has a small status display with its waveform below. The 54 HP drawing has a known 1.23 mm housing overhang.</p>
-<p>Print from a 42 HP view for all three voice layouts. Compare widths prints the five sizes. Use 100% and check the 50 mm marks. The proposed display outlines use Newhaven drawings for
+<p>Print Matrix to get one sheet per module. The other 42 HP views print the three original voice layouts. Compare widths prints the five sizes. Use 100% and check the 50 mm marks. The proposed display outlines use Newhaven drawings for
 <a href="https://newhavendisplay.com/content/specs/NHD-4.3-480272EF-ASXP.pdf#page=4">4.3 inches</a>,
 <a href="https://newhavendisplay.com/content/specs/NHD-3.5-320240JF-ASXP.pdf#page=4">3.5 inches</a> and
 <a href="https://newhavendisplay.com/content/specs/NHD-2.8-240320AF-CSXP-F.pdf#page=4">2.8 inches</a>.
@@ -487,7 +510,7 @@ The browser shows a vector preview. Verify pixel legibility, wiring, FFC bends a
 const decayParams={
  a2:['Pitch Decay',3,62,' ms','Set how quickly the punch pitch settles. Sweep sets the size of the drop. The initial snap stays fixed.'],
  a3:['Decay',40,420,' ms','Set how quickly the punch fades. Pitch Decay controls the pitch drop separately.'],
- b3:['Decay',30,520,' ms','Set the bass envelope duration, including Rise. A single hit ends by the next beat. Legato holds one envelope across the phrase.'],
+ b3:['Decay',30,520,' ms','Set the bass envelope duration, including Attack. A single hit ends by the next beat. Legato holds one envelope across the phrase.'],
  c3:['Decay',8,300,' ms','Set how quickly the texture fades. Metal and Noise tail scale their decays from this time.']
 };
 // The UI spans five decades. Store the actual time in microseconds so
@@ -594,7 +617,7 @@ function rampWindow(scope,sample){
 const extensionPages=[
  ['B · Formants',['vstart','vend','vtime','resonance','formant'],'Choose a bright B source. Sweep U → O → A → E → I above the clean sub.'],
  ['B · Glide',['slide','interval','glide'],'A four-beat audition bends at beat 2 and halfway through beat 3. Glide reopens B. Legato holds it.'],
- ['C · Envelope',['metal','tail','attack','curve','rattle'],'Metal and Noise tail follow the C Decay pot. Rise delays the noise peak. Rattle adds irregular impacts.'],
+ ['C · Envelope',['metal','tail','attack','curve','rattle'],'Metal and Noise tail follow the C Decay pot. Noise attack delays the noise peak. Rattle adds irregular impacts.'],
  ['C · Choke',['closeat','choke'],'Close at is measured from the start of C. Zero leaves the hat open. Choke C cuts this pass by hand.'],
  ['Echo · Sends',['sendA','sendB','sendC','echo'],'Each layer sends independently of Dry, Fold and Grind. Set a send and Return above zero.'],
  ['Echo · Filter',['division','feedback','highpass','lowpass','echo'],'Each echo passes through both filters. Hit and WAV include nine repeat slots. Loop keeps time.']
@@ -838,7 +861,7 @@ function soundBrowser({current,connect,pause,resume,load}){
 <script id="synth">
 'use strict';
 // One trigger for the three layers. Times are in ms, B delay is a percentage of one beat.
-// A = tune / sweep / pitch decay / decay / level. B = tune / gap / rise / decay / level.
+// A = tune / sweep / pitch decay / decay / level. B = tune / gap / attack / decay / level.
 // C = ring / noise / delay / decay / level. Stereo = width %, detune per tap in cents.
 const patches = [
   {name:'Frenchcore', bpm:200, a:[55,200,13,148,94], b:[49,43,6,173,77], c:[1820,37,0,29,54],
@@ -1197,7 +1220,7 @@ const studies=[
    tip:'A short burst of backwards frame motion. Raise B Decay without changing Scan Time to hold the final grain.'},
   {name:'Hydraulic',bpm:140,b:[35,7,125,362,79,'Octave',{scan:['sweep',321,'FM growl'],f:73,widen:51}],
    c:[910,94,0,194,61,'Plate',{color:'Pink',widen:77}],fx:[52,-79,19,479,32,41],stereo:[90,14],
-   tip:'A pink air release falls away as a low piston rises. Turn B Rise down to hear the overlap.'},
+   tip:'A pink air release falls away as a low piston rises. Turn B Attack down to hear the overlap.'},
   {name:'Bit rot',bpm:145,b:[58,0,6,294,75,'Brown Noise',{scan:['sweep',231,null,8,58],dry:71,fold:85,g:62,sat:['Clip',54],widen:59}],
    grind:[69,97,2910,84,6730,30],stereo:[85,17],
    tip:'Folding and hard limiting produce a grainy edge. Cut Pre-fold to separate the two processes.',
@@ -1248,7 +1271,7 @@ function makeStudy(s){
 const notes=[
  'Try Gap at 50% for a true offbeat, then reverse Motion. The bass keeps its pitch while its harmonics move.',
  'All three layers share one folder. Switch off the texture send to hear how the ring changes the whole attack.',
- 'Lengthen Rise to push the bass towards the next hit. Sweep Focus to shift the accent in the distorted tail.',
+ 'Lengthen Attack to push the bass towards the next hit. Sweep Focus to shift the accent in the distorted tail.',
  'Only Texture feeds the folder. Bring up the bass level to add a clean fundamental under the ringing metal.',
  'Solo Bass and switch between one and seven saws. Listen in Side to hear what the clean sub leaves out.',
  'Grind takes the punch and plate together. Bypass it to hear the bass go through the Reanimator alone with the direct layers.',
@@ -1681,8 +1704,8 @@ const motionFields={
   interval:['Interval',12,-19,24,' st','Pitch change in semitones. The four-beat audition returns to the root.'],
   glide:['Glide',240,1,900,' ms','Travel time to each new pitch.'],
   metal:['Metal',100,5,500,'%','Metal decay as a fraction of C Decay.'],
-  tail:['Noise tail',100,5,500,'%','Noise decay as a fraction of C Decay, after the rise.'],
-  attack:['Noise rise',0,0,1500,' ms','Fade in just the noise. At zero the original fast attack is preserved.'],
+  tail:['Noise tail',100,5,500,'%','Noise decay as a fraction of C Decay, after the attack.'],
+  attack:['Noise attack',0,0,1500,' ms','Fade in just the noise. At zero the original fast attack is preserved.'],
   curve:['Curve',1,1,4,'×','Shape of the rising noise. Higher values move the swell toward the end.'],
   rattle:['Rattle',0,0,100,'%','Break the noise into irregular chain impacts.'],
   closeat:['Close at',0,0,1800,' ms','Fade both C sources from this point after their onset. Zero disables timed choke.'],
@@ -2102,9 +2125,9 @@ const drags=new Map();
 const defs={};
 function define(id,label,min,max,unit,tip,log=false,options=null){defs[id]={label,min,max,unit,tip,log,options}}
 function group(id,items){items.forEach((v,k)=>define(id+k,...v))}
-const level=['Level',0,100,'%','Controls the direct signal and both sends after the envelope.'];
+const level=['Level',0,100,'%','Set the voice level before it splits into Dry, Fold and Grind. Dry changes only the direct path.'];
 group('a',[['Pitch',32,115,' Hz','Final pitch after the initial drop.'],['Sweep',0,420,' Hz','Pitch drop above the final note. The short attack snap stays in place.'],decayParams.a2,decayParams.a3,level]);
-group('b',[['Pitch',30,100,' Hz','Tune the bass and its clean sine together.'],['Gap',0,65,'%','Delay from the trigger as a fraction of one beat. At 50% the bass lands on the offbeat.'],['Rise',1,145,' ms','Fade in the tail for a reverse bass swell.'],decayParams.b3,level]);
+group('b',[['Pitch',30,100,' Hz','Tune the bass and its clean sine together.'],['Gap',0,65,'%','Delay from the trigger as a fraction of one beat. At 50% the bass lands on the offbeat.'],['Attack',1,145,' ms','Fade in the tail for a reverse bass swell.'],decayParams.b3,level]);
 group('c',[['Ring',120,4200,' Hz','Tune the metallic resonances and the Tuned noise band.',true],['Noise',0,100,'%','Blend the pitched strike into a noise burst. At 100% only the noise remains.'],['Delay',0,180,' ms','Offset the strike from the punch.'],decayParams.c3,level]);
 group('f',classicFoldParams);
 group('g',classicGrindParams);
@@ -2227,12 +2250,12 @@ groups[0].push(...sagKeys);
 const targets=groups.flat();
 const owner=k=>numeric.includes(k)?'abc'.indexOf(k[0]):+k[0];
 function keyName(k){
- if(k[1]==='+')return ({resonance:'Res',formant:'Formant',interval:'Intvl',tail:'Noise',attack:'Rise',highpass:'HP',lowpass:'LP',division:'Time',feedback:'Fdbk',vstart:'From',vend:'To',slide:'Mode',closeat:'Close'})[k.slice(2)]||defs[k].label;
+ if(k[1]==='+')return ({resonance:'Res',formant:'Formant',interval:'Intvl',tail:'Noise',attack:'Attack',highpass:'HP',lowpass:'LP',division:'Time',feedback:'Fdbk',vstart:'From',vend:'To',slide:'Mode',closeat:'Close'})[k.slice(2)]||defs[k].label;
  return k.endsWith('levels.0')?'Dry trim':k.endsWith('scan.mode')?'Mode':defs[k].label;
 }
 const slotName=k=>k[1]==='+'&&extraOwner(k.slice(2))===0&&k!=='0+sendA'?'FX '+keyName(k):k.includes('+send')?keyName(k):letters[owner(k)]+' '+keyName(k);
 function fieldInfo(k){
- if(k.endsWith('levels.0'))return 'Trim only the dry contribution. The level pot still controls this layer on all three paths.';
+ if(k.endsWith('levels.0'))return 'Set just the direct signal. Fold and Grind keep their levels. Level controls all three paths.';
  if(k.endsWith('scan.target')&&p.channels[owner(k)].shape===brownShape)return 'Brown Noise scans its own frames. This target takes effect when the source changes.';
  return defs[k].tip;
 }
@@ -2366,7 +2389,7 @@ const jackInfo={
  'A POS':'Offset Punch’s wavetable position. It follows the pitch sweep.',
  'B POS':'Offset Bass’s wavetable position after Gap.',
  'A SWP':'Modulate the height of the pitch drop on A.',
- 'B RISE':'Modulate the fade-in time after Gap.',
+ 'B ATTACK':'Modulate the fade-in time after Gap.',
  'B DET':'Modulate the tuning distance of the outer pair on B.',
  'C RING':'Offset the tuning of the texture resonators.',
  'BITE':'Move the emphasis and cut filters together.',
@@ -2406,7 +2429,7 @@ const selectors=[
   get choices(){return ['Pre Fold','Post Fold',p.fonderie?'Bite only':'Focus only']},
   help:'Tap a label or cycle the lever. Pre changes the folds. Post drives the whole signal. The bottom position sustains or chokes only the emphasis band. Grind stays independent.'}
 ];
-function model(big){
+function model(big,matrix=false){
  const hp=big?54:40,fhp=sagPots?28:24,extra=(fhp-24)*5.08;
  const plates=[
   {x:0,hp,w:wHP(hp),color:MA.black,accent:MA.gold,title:'BAMBAM',edition:'CORE'},
@@ -2435,7 +2458,7 @@ function model(big){
  pot(118,19,'s0',cool);
  pot(139,19,'s1',cool,'FX detune');
  button(118,41,8,'B sub','sub',tones[1]);
- button(139,63,10,'Hit','hit','#f35a32');
+ if(!matrix)button(139,63,10,'Hit','hit','#f35a32');
  button(139,41,8,'View','view','#85e3c4');
  for(let i=0;i<4;i++){
    const slot=pageSize+i,label=slotLabel(slot);
@@ -2450,7 +2473,8 @@ function model(big){
  [0,5,1,2,3,4].forEach((i,j)=>{
    button((big?182.5:108)+16*j,big?92.2:96,big?8:6,names[i],'page',i?'#d9ece5':cool,i);
  });
- sockets(9.2,plates[0].w-9.2,['TRIG','CLOCK','V/OCT','GAP','A SWP','B RISE','A POS','B POS','B DET','C RING','WIDTH','A OUT','B OUT','C OUT','L/M','R']);
+ if(matrix)matrixParts(pot,button,sockets);
+ else sockets(9.2,plates[0].w-9.2,['TRIG','CLOCK','V/OCT','GAP','A SWP','B ATTACK','A POS','B POS','B DET','C RING','WIDTH','A OUT','B OUT','C OUT','L/M','R']);
  plate=1;
  for(const j of [1,2]){
    const tone=j===1?'#bd7607':'#ce4923',x0=j===1?10.3:71.32+extra;
@@ -2470,6 +2494,7 @@ function model(big){
    selectors.forEach(({label,tone},i)=>add('switch',plates[1].w/2-5.3,61.8+i*14.5+(i===2?1.05:0),8.5,label,{action:'selectFX',tone,i}));
  }
  sockets(6.81,114.81+extra,['A IN','B IN','C IN','FOLD','MOTION',p?.fonderie?'BITE':'FOCUS','PUSH',p?.splitGrind?'SPLIT':'PEAK','F OUT','G OUT']);
+ if(matrix)sockets(8,24,['SAG','TIME']);
  return {controls,plates,width:wHP(hp+fhp),big};
 }
 let m=model(large);
@@ -2481,8 +2506,9 @@ const line=(x,y,xx,yy,col,width=.25)=>'<path d="M'+x+' '+y+'L'+xx+' '+yy+'" fill
 const txt=(x,y,str,size,color,cls='',anchor='middle',more='')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+color+'" class="'+cls+'" '+more+'>'+str+'</text>';
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 const spin=(deg,inner)=>'<g transform="rotate('+deg+')">'+inner+'</g>';
-const rotation=key=>'rotate('+(position(key)*282-141)+')';
+const rotation=key=>'rotate('+((matrixActive()&&panelWipers.has(key)?panelWipers.get(key)/100:position(key))*282-141)+')';
 function dialState(c){
+ if(wiper(c))return {min:0,max:100,v:panelWipers.get(c.key),unit:1,text:wiperText(c.key)};
  const k=assigned(c);
  if(c.dial==='macro'){
    const v=shaftValue(k,shafts[c.slot-pageSize]);
@@ -2492,6 +2518,7 @@ function dialState(c){
  return {min:defs[k].min,max:defs[k].max,v:get(k),text:format(k),unit:resolution(k)};
 }
 function lit(c){
+ if(c.action==='monitor')return mono;
  if(c.type==='switch')return p[selectors[c.i].field];
  if(c.action==='route')return routes(c.i)[c.j];
  if(c.action==='edit')return (mapping&&!learning()?owner(mapping.key):edit)===c.i;
@@ -2650,10 +2677,10 @@ function vector(prefix,interactive=false,withPlugs=false,single=-1,layout=m){
    }else if(type==='encoder'){
      const k=assigned(c),color=tones[owner(k)],R=5.68;
      const assigning=mapping?.slot===c.slot;
-     svg+=circ(.3,.6,5.3,'#0006')+circ(0,0,5.15,'#0d1414')+circ(0,0,5,url('metal'));
+     svg+='<g transform="scale('+(d/10)+')">'+circ(.3,.6,5.3,'#0006')+circ(0,0,5.15,'#0d1414')+circ(0,0,5,url('metal'));
      svg+=repeat(30,k=>spin(k*12,line(0,4.4,0,4.99,'#343b3c',.22)));
      svg+=circ(0,0,4.4,'#67716c')+circ(0,0,4.13,url('metal'))+circ(0,0,3.62,'#1b2a2a');
-     svg+=txt(0,1.06,c.slot+1,3.15,color);
+     svg+='</g>'+txt(0,1.06,c.slot+1,3.15,color);
      const arc=(v,t,cls)=>circ(0,0,R,'none','class="'+cls+'" stroke="'+t+'" stroke-width=".61" transform="rotate(129)" stroke-dasharray="'+v*R*4.92+' 500"');
      svg+=arc(1,'#476064','track')+arc(assigning?1:position(k),assigning?cream:color,'amount');
      svg+=circ(0,0,R+.88,'none','class="halo" stroke="#fefee0" stroke-width=".42"');
@@ -2672,7 +2699,7 @@ function vector(prefix,interactive=false,withPlugs=false,single=-1,layout=m){
      const active=lit(c),r=d/2;
      svg+=circ(.12,.32,r+.56,'#08080666')+circ(0,0,r+.18,'#11120f')+circ(0,0,r-.58,active?(action==='hit'?'#f05429':action==='edit'?tone:MA.gold):url('cap'),'class="keycap"');
      svg+=circ(0,0,r-.98,'none','stroke="#ffffff3d" stroke-width=".27"');
-     const symbol=action==='view'?'↻':action==='page'?['▶','V','S','↗','↔','T'][i]:action==='hit'?'HIT':action==='sub'?'S':action==='route'&&!plate?'D':letters[i];
+     const symbol=action==='view'?'↻':action==='page'?['▶','V','S','↗','↔','T'][i]:action==='hit'?'HIT':action==='sub'?'S':action==='monitor'?'M':action==='route'&&!plate&&m.config?.flow!=='matrix'?'D':letters[i];
      svg+=txt(0,.94,symbol,action==='hit'?2.63:(!m.big&&action==='page')?2.36:3.04,active&&action!=='hit'?'#19201d':'#fff9ee');
      if(m.study)svg+=keyLegend(m,c);
      else if(action==='page'){
@@ -2687,6 +2714,7 @@ function vector(prefix,interactive=false,withPlugs=false,single=-1,layout=m){
  return svg+'<g pointer-events="none">'+cable+'</g></svg>';
 }
 function description(c){
+ if(matrixActive()){const info=matrixHelp(c);if(info)return info}
  const {key,type,label,action,i,j}=c;
  if(type==='switch'){
    const {choices,help}=selectors[i];
@@ -2804,7 +2832,7 @@ const text=(x,y,s,size=2.3,color=ink,more='')=>`<text x="${x}" y="${y}" fill="${
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 const group=(x,y,inside)=>`<g transform="translate(${x} ${y})">${inside}</g>`;
 const gradient=(id,colors)=>`<linearGradient id="${id}" x2="65%" y2="100%">${colors.map((c,i)=>`<stop offset="${i/(colors.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
-function hardware({hp,w,mid,parts,strip,byLayer}){
+function hardware({hp,w,mid,parts,strip,byLayer,stagger,sendWave=67.1}){
   const steel='url(#steel'+hp+')';
   let s='<defs>'+gradient('steel'+hp,['#fffcf4','#888b83','#e2dfd3','#686d69','#fffdf0'])+
     gradient('knob'+hp,['#555853','#252b28','#111513'])+
@@ -2823,11 +2851,11 @@ function hardware({hp,w,mid,parts,strip,byLayer}){
     s+=MA.path('M'+(mid-8)+' 69h16 M'+(mid-8)+' 84h16',.21);
   }else{
     if(!compact){
-      s+=MA.wave(2,28.75,w-4,.5,3);
+      s+=stagger?MA.wave(2,26,w-4,.26,2):MA.wave(2,28.75,w-4,.5,3);
       s+=MA.path('M'+mid+' 31V65',.24);
     }
     const half=compact?mid-9:mid-3;
-    s+=MA.wave(1.7,67.1,half,.5,3)+MA.wave(w-half-1.7,67.1,half,.5,3);
+    s+=MA.wave(1.7,sendWave,half,.5,3)+MA.wave(w-half-1.7,sendWave,half,.5,3);
   }
   if(byLayer){
     for(let i=0;i<3;i++){
@@ -2846,6 +2874,7 @@ function hardware({hp,w,mid,parts,strip,byLayer}){
   return s;
 }
 function label(p){
+  if(p.caption)return p.caption;
   const {type,id,bank}=p;
   if(type==='lever')return banks[id]+' · '+modeNames()[id][modes[id]];
   if(type==='jack')return ['A IN','B IN','C IN','FOLD','MOTION',modes[0]?'BITE':'FOCUS','PUSH',modes[1]?'SPLIT':'PEAK','F OUT','G OUT'][id];
@@ -2862,11 +2891,11 @@ function dial(p,m){
   const {d,id,bank}=p,r=d/2,small=d===8;
   const ticks=MA.scale(d,id>=14);
   const marks=repeat(32,i=>`<rect x="-.18" y="-${r}" width=".36" height=".66" transform="rotate(${i*11.25})" fill="#141914"/>`);
-  const y=m.strip?9.3:id>=14?7.95:(d===13?9.6:8.65);
+  const y=d===10?7.8:m.strip?9.3:id>=14?7.95:(d===13?9.6:8.65);
   return ticks+dot(r,'#0003',.57)+dot(r,'#42443f')+marks+dot(r-.65,'#131815')+
     dot(r-.96,small?'#28322d':'url(#knob'+m.hp+')')+
     `<g class="pointer" transform="rotate(${knobs[id]*282-141})">`+box(-.43,-r,.86,r*.81,MA.white,.14)+'</g>'+
-    text(0,y,m.byLayer&&id>=14?banks[bank].toUpperCase():label(p).toUpperCase(),m.strip?2.55:id>=14?2.18:2.52);
+    text(0,y,p.legend?p.legend:m.byLayer&&id>=14?banks[bank].toUpperCase():label(p).toUpperCase(),p.legend?2.38:m.strip?2.55:id>=14?2.18:2.52);
 }
 function key(p,m){
   const {d,id,bank}=p,r=d/2,on=routes[id],tone=colors[bank];
@@ -2890,27 +2919,73 @@ function lever(p,m){
     return s+text(0,-5.22,'CL',1.8,!stop?tone:MA.white)+text(0,6.48,id?'SPL':'FND',1.86,stop?tone:MA.white);
   }
   const space=3.85;
-  const words=id===2?['PRE','POST',modes[0]?'BITE':'FOCUS']:['CLASSIC',banks[id].toUpperCase(),choices[1].toUpperCase()];
-  const cx=(style==='left'?-1:1)*(m.strip?8.5:10.45);
+  const words=id===2?['PRE','POST',p.band||(modes[0]?'BITE':'FOCUS')]:['CLASSIC',banks[id].toUpperCase(),choices[1].toUpperCase()];
+  const tab=p.compactLabel?6.4:9.4,cx=p.compactLabel?8.1:(style==='left'?-1:1)*(m.strip?8.5:10.45);
   return s+words.map((word,i)=>{
     const y=(i-1)*space,highlight=id===2?stop===i:i===1;
-    return (highlight?box(cx-4.7,y-space*.43,9.4,space*.83,tone,.42):'')+
+    return (highlight?box(cx-tab/2,y-space*.43,tab,space*.83,tone,.42):'')+
       text(cx,y+.68,word,2.1,highlight?MA.black:(i===2*stop?ink:'#c4bfb1'));
   }).join('');
 }
 function jack(p,m){
-  const out=p.id>=8,steel='url(#steel'+m.hp+')';
+  const out=p.id===8||p.id===9,steel='url(#steel'+m.hp+')';
   const hex='<path d="M-4.64 0L-2.32 -4.02H2.32L4.64 0L2.32 4.02H-2.32Z" fill="'+steel+'"/>';
-  return MA.socket(label(p),out,!m.strip)+
+  return MA.socket(p.legend||label(p),out,!m.strip)+
     (plugged?dot(5,'#050e0c')+dot(4.75,out?'#83c6ad':p.id<3?'#e4b870':'#a9b5b4')+dot(3.9,'#35403e')+dot(2.55,'#1e2d2b'):
       hex+dot(3.85,'#44483e')+dot(3.6,steel)+dot(2.91,'#0e1210')+dot(2.58,steel)+dot(2.21,'#060907'));
 }
 
-  return (hp,patch,controls,byLayer=false,keyId)=>{
+  const dual=(a,b)=>a.toUpperCase()+' / <tspan fill="'+MA.gold+'">'+b.toUpperCase()+'</tspan>';
+  // Continue the stagger across the seam. The six sends and their keys
+  // share Core's straight rows. Keep both jack rows at the same pitch.
+  function staggerFracas(geom,s){
+    geom.stagger=true;
+    geom.sendWave=67.55;
+    for(const p of geom.parts){
+      const {id,type}=p;
+      if(type==='key')p.y=s.keyY;
+      if(type==='jack')p.y+=s.keyY-88.5;
+      if(type==='lever'){
+        // Keep the bat clear of a diagonal pinch on Focus / Motion.
+        p.x=[7.9,geom.w-7.9,49.45][id];
+        p.y=id===2?14.1:15.2;
+        if(id===2)p.compactLabel=true;
+      }
+      if(type!=='knob')continue;
+      if(id===12||id===13){
+        p.x=31.65+(id-12)*2*s.pitch;
+        p.y=15;
+      }else{
+        p.d=s.cap;
+        p.y=id>=14?s.sendY:matrixY(1+Math.floor(id%6/3),3*p.bank+id%3,s);
+      }
+    }
+  }
+  return (hp,patch,controls,byLayer=false,keyId,proof=false)=>{
+    const connected=proof||linked;
     const geom=layout(hp,byLayer);
     const fx=controls.filter(c=>c.plate===1);
+    if(keyId==='matrix'){
+      const cv=geom.parts.filter(p=>p.type==='jack'&&p.id>=3&&p.id<=7);
+      // One row of seven CV inputs and five audio jacks below. Place the
+      // two modulation inputs beside the shared SAG controls.
+      cv.splice(3,0,...[10,11].map(id=>({...cv[0],id,caption:id===10?'SAG':'TIME'})));
+      geom.parts.push(cv[3],cv[4]);
+      cv.forEach((p,i)=>p.x=8.5+(geom.w-17)*i/6);
+      cv[2].legend=dual('Focus','Bite');
+      cv[6].legend=dual('Peak','Split');
+      if(matrixStudy.stagger)staggerFracas(geom,matrixStudy);
+      for(const p of geom.parts){
+        if(p.type==='lever'&&p.id===2)p.band='BAND';
+        if(p.type!=='knob')continue;
+        if(p.id>=14)p.caption=banks[p.bank]+' '+letter(p.id-14);
+        if(p.id>=12)continue;
+        const a=labels[p.bank][p.id%6],b=labels[p.bank+2][p.id%6];
+        if(a!==b)p.legend=dual(a,b);
+      }
+    }
     modes.splice(0,3,+patch.fonderie,+patch.splitGrind,+patch.sagRoute);
-    plugged=patched;
+    plugged=patched&&!proof;
     const shafts=[
       ...(patch.fonderie?['r0','r1','r2','r3','r4']:['f0','f1','f3','f2','f4']),'f5',
       ...(patch.splitGrind?['h0','h1','h2','h3','h4']:['g0','g1','g2','g3','g4']),'g5',
@@ -2933,19 +3008,19 @@ function jack(p,m){
         attrs='role="slider" aria-valuemin="'+info.min+'" aria-valuemax="'+info.max+'" aria-valuenow="'+info.v+'" aria-valuetext="'+info.text+'"';
       }
       const content={knob:dial,key,lever,jack}[type](part,geom);
-      if(!linked)return group(x,y,content);
+      if(!connected)return group(x,y,content);
       let hit='';
       if(type==='lever'){
         const side=part.style==='left'?-1:1;
         const full=part.style==='right'||part.style==='left';
-        hit=full?box(side===1?-4.5:-15.3,-5.7,19.8,11.4,'transparent'):box(-4.4,-5,8.8,10,'transparent');
+        hit=full?box(side===1?-4.5:-15.3,-5.7,part.compactLabel?16:19.8,11.4,'transparent'):box(-4.4,-5,8.8,10,'transparent');
       }
       const target='<circle class="halo" r="'+(d/2+.63)+'" fill="transparent" stroke="#146a71" stroke-width=".52"/>';
-      return '<g transform="translate('+x+' '+y+')" class="control" data-n="'+n+'" data-type="'+c.type+'" aria-label="'+nameOf(part)+'" tabindex="0" '+attrs+'>'+content+hit+target+'</g>';
+      return '<g transform="translate('+x+' '+y+')" class="control" data-n="'+n+'" data-d="'+d+'" data-type="'+c.type+'" aria-label="'+(part.caption||nameOf(part))+'" tabindex="0" '+attrs+'>'+content+hit+target+'</g>';
     }
-    const dim=linked?'':'<rect width="100%" height="100%" fill="#132323ca"/>'+text(geom.mid,65,'LINK OPEN',6,'white');
+    const dim=connected?'':'<rect width="100%" height="100%" fill="#132323ca"/>'+text(geom.mid,65,'LINK OPEN',6,'white');
     const svg='<svg class="face fracas" viewBox="0 0 '+geom.w+' 128.5" aria-label="Fracas '+hp+' HP">'+
-      hardware(geom)+'<g'+(linked?'':' inert style="pointer-events:none"')+'>'+geom.parts.map(draw).join('')+'</g>'+dim+'</svg>';
+      hardware(geom)+'<g'+(connected?'':' inert style="pointer-events:none"')+'>'+geom.parts.map(draw).join('')+'</g>'+dim+'</svg>';
     return svg.replace(/(id="|url\(#)(steel|knob)(\d+)/g,(_,prefix,id,num)=>prefix+id+num+'-'+keyId);
   };
 })();
@@ -2986,7 +3061,9 @@ function arrange(q,find,place){
  const c=q.controls,control=(action,i)=>c.find(d=>d.action===action&&(i===undefined||d.i===i));
  const macros=c.filter(d=>d.dial==='macro');
  const knob=(k,x,y)=>{const pot=find(k);place(pot,x,y,pot.d,8.65)};
- if(flow==='columns'){
+ if(flow==='matrix'){
+   arrangeMatrix(q,find,place,control);
+ }else if(flow==='columns'){
    const voice=[['a2','a3','0scan.start','0drive','a4'],['b2','b3','1scan.start','1drive','b4'],['c0','c1','c3','2drive','c4']];
    voice.forEach((v,i)=>{
      const x=columnX(i);
@@ -3020,6 +3097,7 @@ function arrange(q,find,place){
 }
 function voiceArt(q){
  const {flow}=q.config;
+ if(flow==='matrix')return matrixArt(q.config);
  let out='';
  if(flow==='columns'){
    for(let i=0;i<3;i++){
@@ -3058,14 +3136,14 @@ function voiceArt(q){
 let solo=0,focusPanel=1,flow="rows";
 const stepX=(start,end,i,n)=>start+(end-start)*i/(n-1);
 function layout(s){
- const {hp}=s,base=model(hp!==40);
+ const {hp}=s,matrix=s.flow==='matrix',base=model(hp!==40,matrix);
  const controls=base.controls.filter(c=>c.plate===0);
  const plate=base.plates[0],w=wHP(hp);
  const result={...base,controls,plates:[plate],hp,width:w,config:s};
  if(!s.outer)return result;
  Object.assign(plate,{hp,w});
  const [bw,bh]=s.outer,[offsetX,offsetY,sw,sh]=s.glass;
- const housing=result.housing={x:w-s.inset-bw,y:s.top,w:bw,h:bh};
+ const housing=result.housing={x:matrix?s.inset:w-s.inset-bw,y:s.top,w:bw,h:bh};
  const sx=housing.x+offsetX+sw/2,sy=s.top+offsetY+sh/2;
  const small=hp===36,wide=hp===48;
  const mainCap=small?10:11;
@@ -3105,8 +3183,9 @@ function layout(s){
    }
  }
  const jacks=controls.filter(c=>c.type==='jack');
+ const margin=matrix?8.5:9;
  jacks.forEach((c,j)=>{
-   if(!small)setAt(c,stepX(9,w-9,j,16),111.5,10);
+   if(!small)setAt(c,stepX(margin,w-margin,j,jacks.length),111.5,10);
    else{
      // CV above. Clock, trigger, pitch and all five audio outputs below.
      const upper=j>=3&&j<11,k=upper?j-3:j<3?j:j-8;
@@ -3132,6 +3211,7 @@ function artwork(q){
 function keyLegend(q,c){
  const {action,label}=c,ink=MA.white;
  if(action==='hit')return '';
+ if(q.config.flow==='matrix')return matrixLegend(c);
  if(action==='page'){
    if(q.hp===36)return txt(0,6.7,label.toUpperCase(),2.28,ink);
    return txt(4.05,.72,label.toUpperCase(),q.hp===48?2.45:2.16,ink,'','start');
@@ -3160,12 +3240,16 @@ function facts(q){
   line('Plug gap',closestGap(q,'jack')+' mm')+line('With '+partner+' HP Fracas',(hp+partner)+' HP')+'</dl>';
 }
 function defaultHint(){
+ if(matrixActive()){
+   read('Matrix · 64 HP','42 + 22','M1–M4 follow the four screen labels. Arrows show pickup direction. Edit A, B or C opens Voice from Tune or Play. Try Mono to check the bass.');
+   return;
+ }
  read('Try the panels',p.name,'Choose Loop and turn a pot. Each panel follows the same sound, page, switch settings and shaft positions.');
 }
 function drawFace(focusIndex){
  const partner=+$('#partner').value;
  const priorScroll=Array.from(document.querySelectorAll('#device .well'),el=>el.scrollLeft);
- const shown=flow==='compare'?arrangements.map(at42):solo===42?[at42(arrangements.find(a=>a.flow===flow))]:
+ const shown=matrixActive()?[matrixStudy]:flow==='compare'?arrangements.map(at42):solo===42?[at42(arrangements.find(a=>a.flow===flow))]:
    coreStudies.filter(s=>solo?s.hp===solo:s.outer);
  const maxW=wHP(shown[0].hp);
  $('#device').innerHTML=shown.map(s=>{
@@ -3175,7 +3259,7 @@ function drawFace(focusIndex){
      const full=wHP(hp+partner);
      return '<article class="paired" data-orientation="'+(s.flow||"rows")+'" data-size="'+hp+'" style="--width:'+full+'"><div class="well">'+
        '<div class="pair" style="grid-template-columns:'+q.width+'fr .3fr '+wHP(partner)+'fr">'+plate+
-       '<span></span>'+fracasFace(partner,p,m.controls,!!s.flow&&s.flow!=='rows',key)+'</div></div>'+
+       '<span></span>'+fracasFace(partner,p,m.controls,['blocks','columns'].includes(s.flow),key)+'</div></div>'+
        '<div class="total"><b>'+s.title+' · '+hp+' HP Core + '+partner+' HP Fracas = '+(hp+partner)+' HP</b> · '+s.copy+'</div></article>';
    }
    return '<article data-size="'+hp+'" style="'+style+'"><div class="well">'+plate+'</div><div class="facts">'+facts(q)+'</div></article>';
@@ -3188,12 +3272,14 @@ function replicas(c){return document.querySelectorAll('#device [data-n="'+m.cont
 function drawPot(c){
  for(const el of replicas(c)){
    el.querySelector('.pointer').setAttribute('transform',rotation(c.key));
-   el.setAttribute('aria-valuenow',get(c.key));
-   el.setAttribute('aria-valuetext',format(c.key));
+   const state=dialState(c);
+   el.setAttribute('aria-valuenow',state.v);
+   el.setAttribute('aria-valuetext',state.text);
  }
 }
 function drawEncoders(c){
  lastDial=c;
+ if(matrixActive())for(const d of m.controls.filter(d=>matrixKeys.includes(d.key)))drawPot(d);
  for(const dial of m.controls.filter(d=>sagKeys.includes(d.key)))drawPot(dial);
  for(const dial of m.controls.filter(d=>d.dial)){
    const k=assigned(dial),state=dialState(dial);
@@ -3212,6 +3298,8 @@ function drawEncoders(c){
 }
 function initStudy(){
  const params=new URLSearchParams(location.search);
+ setGrip(params.get('grip')==='grid');
+ for(const b of document.querySelectorAll('#grip button'))b.onclick=()=>setGrip(b.dataset.grip==='grid');
  const partner=params.get('fx');
  if([...$('#partner').options].some(o=>o.value===partner))$('#partner').value=partner;
  $('#partner').onchange=()=>{
@@ -3223,24 +3311,192 @@ function initStudy(){
  };
  device.addEventListener('focusin',e=>{focusPanel=1+[...device.children].indexOf(e.target.closest('article'))});
  function pick(hp,mode='rows'){
+   for(const drag of drags.values())clearTimeout(drag.timer);
+   drags.clear();
    solo=hp;
    flow=mode;
+   if(matrixActive()){
+     $('#partner').value='22';
+     if(p)recallWipers();
+   }
+   $('#partner').disabled=matrixActive();
+   $('#partner').parentElement.hidden=matrixActive();
+   $('#grip').hidden=!matrixActive();
+   $('#strike').hidden=$('#scopeHit').hidden=matrixActive();
+   m=model(large,matrixActive());
    focusPanel=1;
    for(const b of document.querySelectorAll('#orientations button'))b.setAttribute('aria-pressed',hp===42&&b.dataset.layout===flow);
    for(const b of document.querySelectorAll('#sizes button'))b.setAttribute('aria-pressed',+b.dataset.hp===hp);
    $('.scope').hidden=hp!==40;
-   $('#scaleNote').textContent=flow==='compare'?'Three 42 HP layouts share one patch. Try Drive and Level, then compare the sends.':hp?'Both panels are live. Change the Fracas size to try another pairing.':
+   $('#scaleNote').textContent=matrixActive()?'64 HP · Turn M1–M4 beside their screen labels. Compare Level with Dry. Tap a letter below a send to switch its route.':
+    flow==='compare'?'Three 42 HP layouts share one patch. Try Drive and Level, then compare the sends.':hp?'Both panels are live. Change the Fracas size to try another pairing.':
     'Three live panels at one scale. Choose a width above to play it alongside Fracas.';
-   if(p)drawFace();
+   if(p){drawFace();defaultHint()}
  }
  for(const b of document.querySelectorAll('#sizes button'))b.onclick=()=>pick(+b.dataset.hp);
  for(const b of document.querySelectorAll('#orientations button'))b.onclick=()=>pick(42,b.dataset.layout);
  const requested=Number(params.get('core')),choice=params.get('layout');
- if(choice==='compare'||arrangements.some(a=>a.flow===choice))pick(42,choice);
+ if(choice==='matrix'||choice==='compare'||arrangements.some(a=>a.flow===choice))pick(42,choice);
  else pick(coreStudies.some(s=>s.hp===requested)?requested:0);
 }
+// The 42 + 22 HP proposal shares the original player and the same patch.
+// Keep each module independently usable. Dry stays on Core, even when unplugged.
+const matrixGrid=at42({
+ flow:'matrix',title:'Matrix',
+ copy:'A, B and C repeat under Dry, Fold and Grind. Turn a send, then tap its letter to switch the path without losing its level.',
+ test:'Hold M3 and change pages. Check the five encoders. Patch VEL, Clock and Trigger, then pull the middle plug.',
+ cap:11,x:110.2,pitch:18.75,rows:[19.1,37.85,56.6],stagger:0,encoder:[16.1,82.5],encoderShift:-1.4,
+ encoderCap:10,macro:[91.1,18.4,19.9],sendY:75.75,keyY:88.5,pageY:95
+});
+// Work back from Fracas' centred six-column bank. The 42 HP pitch
+// includes the gap between panels, so Dry C to Fold A is also 19 mm.
+const sendPitch=19;
+const matrixStagger=at42({
+ flow:'matrix',title:'Matrix',
+ copy:'The upper columns alternate by 5 mm. All nine sends stay in line on 19 mm centres, including Dry C and Fold A.',
+ test:'Try B Pre-fold between Position and C Decay. Turn the fifth encoder while holding M4. Check Dry C beside Fold A.',
+ cap:10,x:42*5.08+wHP(22)/2-8.5*sendPitch,pitch:sendPitch,rows:[14.7,33.7,52.7],stagger:5,
+ inset:2.4,encoder:[16.25,84],encoderShift:-.6,encoderCap:9,macro:[87.4,14.7,19],sendY:76.7,keyY:89,pageY:96
+});
+let matrixStudy=matrixStagger;
+function setGrip(grid){
+ matrixStudy=grid?matrixGrid:matrixStagger;
+ for(const b of document.querySelectorAll('#grip button'))b.setAttribute('aria-pressed',(b.dataset.grip==='grid')===grid);
+ // Only redraw the hardware. Keep the playing patch and all physical wipers.
+ if(matrixActive()&&p)drawFace();
+}
+const matrixActive=()=>flow==='matrix';
+const matrixKeys=['0fold','1fold','0levels.0','1levels.0','2levels.0'];
+// The five new pots are also available on encoder pages. Keep the
+// physical wiper where the player left it, even after a page edit.
+const panelWipers=new Map();
+function recallWipers(){
+ for(const k of matrixKeys)panelWipers.set(k,get(k));
+}
+function wiper(c){
+ return matrixActive()&&panelWipers.has(c.key);
+}
+function turnWiper(k,value){
+ const old=panelWipers.get(k),target=get(k),next=clamp(Math.round(value),0,100);
+ panelWipers.set(k,next);
+ if((target-old)*(target-next)<=0)set(k,next);
+}
+function wiperText(k){
+ const delta=get(k)-panelWipers.get(k);
+ return (delta>0?'→ ':delta<0?'← ':'')+format(k);
+}
+Object.assign(jackInfo,{
+ VEL:'Proposed velocity CV. Sample at Trig and scale the three voice envelopes together before Dry, Fold and Grind. No CV is simulated.',
+ 'C DEC':'Proposed C Decay CV for open and closed hats or short and ringing tails. It scales both the metal and noise decays. No CV is simulated.',
+ SAG:'Proposed amount CV for both SAG followers. The route switch still selects the Fold insertion point. No CV is simulated.',
+ TIME:'Proposed time CV for both SAG followers. Short for a bite, long to follow the tail. No CV is simulated.'
+});
+function matrixParts(pot,button,sockets){
+ for(const k of matrixKeys){
+   const i=+k[0];
+   pot(0,0,k,tones[i],k.endsWith('fold')?'Pre-fold':'Dry '+letters[i]);
+ }
+ button(0,0,7,'Mono','monitor',cool);
+ sockets(8.5,wHP(42)-8.5,['TRIG','VEL','CLOCK','V/OCT','GAP','A SWP','A POS','B ATTACK','B POS','C RING','C DEC','WIDTH','A OUT','B OUT','C OUT','L/M','R']);
+}
+const matrixX=(j,s=matrixStudy)=>s.x+s.pitch*j;
+const matrixY=(r,j,s)=>s.rows[r]+(j%2)*s.stagger;
+function arrangeMatrix(q,find,place,control){
+ const rows=[
+  ['a2','a3','b2','b3','c0','c1'],
+  ['0scan.start','0fold','1scan.start','1fold','c3','2fold'],
+  ['0drive','a4','1drive','b4','2drive','c4']
+ ];
+ const s=q.config,[mx,my,step]=s.macro;
+ rows.forEach((row,r)=>row.forEach((k,j)=>{
+   place(find(k),matrixX(j,s),matrixY(r,j,s),s.cap,s.stagger?7.8:8.48);
+ }));
+ // Divide the whole span from M4 to Dry A between the two stereo controls.
+ // Leave the larger grid caps below the diagonal grip on A/B Drive.
+ const stereoY=s.stagger?s.sendY:77;
+ for(let i=0;i<2;i++)place(find('s'+i),stepX(mx,matrixX(3,s),i+1,4),stereoY,s.cap,7.8);
+ for(let i=0;i<3;i++)place(find(i+'levels.0'),matrixX(3+i,s),s.sendY,s.cap,s.stagger?7.8:8.05);
+ for(const d of q.controls){
+   if(d.dial==='macro'){
+     // On the higher bank put M1's pins below the shaft, clear of the upper rail.
+     d.pinsDown=!!s.stagger&&d.slot===pageSize;
+     place(d,mx,my+step*(d.slot-pageSize),s.cap,s.stagger?7.8:8.48);
+   }
+   if(d.type==='encoder')place(d,d.x+s.encoderShift,d.y,s.encoderCap);
+   if(d.action==='page')place(d,5.75+13.4*[0,5,1,2,3,4].indexOf(d.i),s.pageY,6.8);
+   if(d.action==='edit')place(d,90.5+12.6*d.i,95,8.2);
+   if(d.action==='route')place(d,matrixX(3+d.i,s),s.keyY,7.5);
+ }
+ place(control('view'),128.5,95,7.6);
+ place(control('sub'),141.3,95,7.6);
+ place(control('monitor'),154.1,95,7.6);
+}
+function matrixArt(study){
+ const {pitch,stagger,rows}=study;
+ let s='';
+ for(let i=0;i<3;i++){
+   const x=matrixX(i*2,study)+pitch/2;
+   s+=MA.type(x+(stagger?3:0),11.3,letters[i]+'   /   '+layers[i].toUpperCase(),2.75);
+   const tilt=Math.atan2(stagger,pitch)*180/Math.PI;
+   for(const y of rows)s+=MA.wrap(x,y+stagger/2,'<g transform="rotate('+tilt+')">'+MA.node(0,0)+'</g>');
+   if(i<2)s+=MA.path('M'+(x+pitch)+' 10V65',.23);
+ }
+ s+=MA.path(stagger?'M98.09 10V65 M155.09 70V91':'M100.6 10V65 M157 69V91',.22);
+ s+=stagger?MA.wave(100,67.55,111,.42,3):MA.wave(102,66.6,109,.42,3);
+ s+=MA.node((study.macro[0]+matrixX(3,study))/2,stagger?study.sendY:77);
+ s+=MA.path('M84 89.2H122 M84 100.6H122',.22);
+ s+=MA.type(103,87.6,'EDIT',2.45);
+ return s;
+}
+function matrixLegend(c){
+ if(c.action==='route'||c.action==='edit')return '';
+ if(c.action==='page')return txt(4.05,.72,c.label.toUpperCase(),2.16,MA.white,'','start');
+ return txt(0,6.45,c.label.toUpperCase(),2.21,MA.white);
+}
+// Keep the waveform cursor in the plot's coordinate system and the five
+// encoder values full width. This rail follows the physical M pot order.
+function macroRail(){
+ let s=rect(522,0,238,346,'#102727',5);
+ for(let i=0;i<4;i++){
+   const slot=i+pageSize,k=slots[slot],y=i*86.5;
+   const name=slotName(k).toUpperCase(),dir=pickup(slot),color=tones[owner(k)];
+   if(i)s+=line(535,y,748,y,'#355251',2);
+   s+=labelAt(535,y+32,'M'+(i+1),amber,23);
+   s+=labelAt(578,y+32,name,color,Math.min(23,270/name.length));
+   const value=slotText(k);
+   s+=labelAt(535,y+66,dir?dir>0?'→':'←':'•',dir?amber:mint,26);
+   s+=labelAt(578,y+66,value,cream,Math.min(26,270/value.length));
+ }
+ return '<g class="macroRail" pointer-events="none">'+s+'</g>';
+}
+function matrixHelp(c){
+ if(c.action==='monitor')return {name:'Mono check',value:mono?'Mono':'Stereo',help:'Listen to the center sum. The stereo settings stay in place.'};
+ if(c.action==='edit'&&!mapping&&(bank===0||bank===5))return {name:'Edit '+letters[c.i],value:layers[c.i],help:'Jump straight to Voice from Play or Tune. On a layer page the same key changes only the layer.'};
+ if(wiper(c)){
+   const k=c.key,dry=k.endsWith('levels.0'),delta=get(k)-panelWipers.get(k);
+   const name=dry?letters[+k[0]]+' · Dry':layers[+k[0]]+' · pre-fold';
+   const help=delta?'Turn '+(delta>0?'clockwise':'counterclockwise')+' to pick up the current value. The sound holds until the pointer catches up.':
+     fieldInfo(k)+(dry?' Tap the letter below to switch this path.':'');
+   return {name,value:wiperText(k),help};
+ }
+}
+function printMatrix(){
+ const sheet=(hp,title,face,test,dimensions)=>`<div class="proof matrixSheet">
+   <div class="row micro"><b>MODUL.ARCORE &nbsp; / &nbsp; BAMBAM + FRACAS &nbsp; / &nbsp; 64 HP</b><span>Grip study &nbsp; / &nbsp; 0${hp===42?1:2} of 02</span></div>
+   <div class="row heading"><h3>${title} &nbsp; / &nbsp; ${hp} HP</h3><span>${wHP(hp).toFixed(2)} × 128.50 mm &nbsp; / &nbsp; 3U</span></div>
+   <div style="width:${wHP(hp)}mm">${face}</div>
+   <div class="row footnote"><p><b>${test}</b><br>${dimensions}<br>Cut both panels at the black edge. Leave 0.30 mm between them. Check with real caps and 10 mm plugs.</p>
+   <div class="scale"><span class="micro">Print at 100%</span><div class="line"></div><small>50 mm between end marks</small></div></div></div>`;
+ const core=vector('proofCore',false,false,0,layout(matrixStudy));
+ const fx=fracasFace(22,p,m.controls,false,'matrix',true).replaceAll('-matrix','-proofFX');
+ $('#sheet').innerHTML=sheet(42,'BAMBAM Core',core,matrixStudy.test,
+   'Use '+matrixStudy.cap+' mm caps on all 27 Core pots and '+matrixStudy.encoderCap+' mm caps on the five encoders.')+
+   sheet(22,'Fracas',fx,'Reach Fold B with every CV input patched. Turn the send without catching the key beneath it.',
+   'Use 13 mm caps on SAG and Time and '+matrixStudy.cap+' mm on all other pots. White is Classic. Gold after a slash is Fonderie or Split.');
+ const t=$('#sheet .trace');if(t)refreshCursor(t,cursor);
+}
 function choose(n){
- previousPage=-1;drags.clear();cursor=hoverTime=null;preset=n;p=reference(n);m=model(large);tools.reset();edit=n<20||p.b[4]?1:p.a[4]?0:2;
+ previousPage=-1;drags.clear();cursor=hoverTime=null;preset=n;p=reference(n);m=model(large,matrixActive());if(matrixActive())recallWipers();tools.reset();edit=n<20||p.b[4]?1:p.a[4]?0:2;
  // Land on the active sound source instead of a silent voice.
  const firstPage=edit===2?2:p.channels[edit].scan.mode!=='hold'?3:1;
  selectBank(n<20?0:firstPage);showSound(n);
@@ -3262,10 +3518,11 @@ function activate(c,index,position){
  }
  if(action==='view'){nextView(index);inspect(c);return}
  if(action==='hit'){hit();return}
+ if(action==='monitor'){$('#mono').click();inspect(c);return}
  if(action==='route')flip(i,j);
  if(action==='edit'){
    if(mapping&&!learning())mapping.key=groups[i][0];
-   else {edit=i;selectBank(bank)}
+   else {edit=i;selectBank(matrixActive()&&(bank===0||bank===5)?1:bank)}
  }
  if(action==='page'){
    const next=!repeated?i:i===0&&bank===0?11:i===3&&bank===3&&edit>0?(edit===1?6:8):
@@ -3287,11 +3544,14 @@ function modify(c,v,index){
    const k=assigned(c),before=get(k);
    if(c.dial==='macro'){
      movePot(c.slot,shaftPosition(k,v));
+   }else if(wiper(c)){
+     turnWiper(k,v);
    }else{
      set(k,v);
      if(get(k)===before)return;
    }
    if(c.dial||sagKeys.includes(k))drawEncoders(c);
+   else if(matrixActive()&&matrixKeys.includes(k))drawEncoders(null);
    else drawPot(c);
    if(k[1]==='+'&&!sagKeys.includes(k))tools.sync();
    if(get(k)!==before)refresh(k==='s0'?REMIX:k==='s1'?RETUNE:SYNTHESIZE);
@@ -3313,7 +3573,7 @@ device.onpointerdown=e=>{
  // Preserve the click target on the two resettable controls.
  const grab=sagKeys.includes(c.key)?e.target.closest('.control'):device;
  grab.setPointerCapture(e.pointerId);
- const pos=c.dial==='macro'?shafts[c.slot-pageSize]:c.dial?d.v:position(c.key);
+ const pos=c.dial==='macro'?shafts[c.slot-pageSize]:c.dial?d.v:wiper(c)?d.v/100:position(c.key);
  const drag={c,pos,y:e.clientY,origin:e.clientY,moved:false};
  drags.set(e.pointerId,drag);
  if(c.dial==='slot'&&!mapping&&drags.size===1){
@@ -3344,7 +3604,7 @@ device.onpointermove=e=>{
    const v=d.log?d.min*(d.max/d.min)**drag.pos:d.min+(d.max-d.min)*drag.pos;
    // Give the bipolar SAG pot a small detent without skipping fine adjustments.
    if(c.key===sagKeys[0]&&!e.shiftKey&&Math.abs(v)<8)modify(c,0);
-   else if(c.dial==='macro'||Math.round(v)!==get(c.key))modify(c,v);
+   else if(c.dial==='macro'||wiper(c)||Math.round(v)!==get(c.key))modify(c,v);
  }
 };
 function pressDial(c,index=m.controls.indexOf(c)){
@@ -3526,8 +3786,9 @@ function scopeMarkup(interactive){
  s+=line(20,299,740,299,'#36534e',2)+labelAt(22,331,p.b[4]||bank===5?'GAP '+p.b[1]+'% / '+Math.round(sound.delay*1000)+' ms':'B SILENT','#ff986e',22);
  s+=labelAt(738,331,end,soft,22,'end');
  s+='<text x="390" y="331" text-anchor="middle" fill="#f3f6e8" font-size="22" class="stamp"></text>';
+ if(matrixActive())s='<g class="plotArea" transform="scale(.68 1)">'+s+'</g>'+macroRail();
  s+=encoderRow();
- if(interactive)s+=rect(0,0,760,432,'transparent');
+ if(interactive&&!matrixActive())s+=rect(0,0,760,432,'transparent');
  return '<g class="trace" '+(interactive?'tabindex="0" role="slider" aria-label="Waveform time in milliseconds" aria-valuemin="0" aria-valuemax="'+Math.round(duration()*1000)+'"':'')+'>'+s+'</g>';
 }
 function cursorTime(){
@@ -3587,12 +3848,12 @@ $('#reader').onclose=()=>{hoverTime=null;updateCursor()};
 // horizontal scrolling and letterboxing in the enlarged view.
 for(const host of [device,$('.scope svg'),$('#reader svg')]){
  function timeAt(e,trace){
-   const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(trace.getScreenCTM().inverse());
+   const point=new DOMPoint(e.clientX,e.clientY).matrixTransform((trace.querySelector('.plotArea')||trace).getScreenCTM().inverse());
    return duration()*clamp((point.x-leftEdge)/span);
  }
  host.addEventListener('pointerdown',e=>{
    const trace=e.target.closest('.trace');
-   if(!trace||e.button!==0||scrub)return;
+   if(!trace||e.button!==0||scrub||(matrixActive()&&!e.target.closest('.plotArea')))return;
    host.setPointerCapture(e.pointerId);
    const t=timeAt(e,trace);
    scrub={host,panel:trace.closest('article')||host,id:e.pointerId,release:cursor!==null&&Math.abs(cursor-t)<duration()*.02,start:t};
@@ -3684,7 +3945,7 @@ $('#vol').oninput=e=>{if(master)master.gain.setTargetAtTime(+e.target.value/100,
 $('#strike').onclick=$('#scopeHit').onclick=()=>hit();
 $('#repeat').onclick=$('#scopeLoop').onclick=()=>hit(true);
 $('#mono').onclick=e=>{
- mono=!mono;e.currentTarget.setAttribute('aria-pressed',String(mono));
+ mono=!mono;if(matrixActive())drawFace();e.currentTarget.setAttribute('aria-pressed',String(mono));
  if(queued)rebuild();
  else{begin(true);paintScreen()}
 };
@@ -3703,8 +3964,9 @@ document.onkeydown=e=>{
  if(e.defaultPrevented||e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.target.matches('button,input,select,summary'))return;
  if(e.code==='Space'){e.preventDefault();hit()}
 };
-function printModels(){return (solo===42?arrangements.map(at42):coreStudies).map(s=>[layout(s),0,s.title])}
+function printModels(){return (matrixActive()?[matrixStudy]:solo===42?arrangements.map(at42):coreStudies).map(s=>[layout(s),0,s.title])}
 function printSheets(){
+ if(matrixActive())return printMatrix();
  $('#sheet').innerHTML=printModels().map(([layout,i,name],n)=>{
    const d=layout.plates[i];
    return '<div class="proof"><h3>BAMBAM / '+name+' / '+d.hp+' HP</h3><div style="width:'+d.w+'mm">'+vector('pr'+n,false,false,i,layout)+'</div><div class="line"></div><small>50 mm   /   Print at 100%   /   Concept only</small></div>';
@@ -3737,7 +3999,7 @@ const tools=motionUI({
 function updateCircuits(sagOnly,focusIndex){
  if(sagOnly){drawFace();refresh();return}
  for(const drag of drags.values())clearTimeout(drag.timer);
- drags.clear();lastDial=null;m=model(large);drawFace(focusIndex);defaultHint();refresh();
+ drags.clear();lastDial=null;m=model(large,matrixActive());drawFace(focusIndex);defaultHint();refresh();
 }
 const circuits=processorUI({read:()=>p,load:choose,showSag:()=>selectBank(sagPots?0:11),update:updateCircuits,trigger:()=>hit()});
 // Keep the rack in place when the drive editor switches to Classic.

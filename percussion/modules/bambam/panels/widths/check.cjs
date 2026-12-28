@@ -10,8 +10,10 @@ const axes=parts=>parts.filter(c=>c.type!=='display').map(c=>[c.type,c.key,c.act
 
 function geometry(q,ref){
  const {hp,width:w,controls,housing:display}=q;
- assert.deepEqual(axes(controls),axes(ref.controls),'Check control order on '+hp);
- for(const [type,n] of Object.entries({pot:22,encoder:5,key:15,jack:16,display:1})){
+ const matrix=q.config.flow==='matrix';
+ if(!matrix)assert.deepEqual(axes(controls),axes(ref.controls),'Check control order on '+hp);
+ const counts=matrix?{pot:27,encoder:5,key:15,jack:17,display:1}:{pot:22,encoder:5,key:15,jack:16,display:1};
+ for(const [type,n] of Object.entries(counts)){
   assert.equal(controls.filter(c=>c.type===type).length,n);
  }
  const pots=controls.filter(c=>c.type==='pot');
@@ -21,8 +23,10 @@ function geometry(q,ref){
  };
  const gaps={pot:capGaps('pot'),encoder:capGaps('encoder'),jack:capGaps('jack')};
  assert.equal(pots.filter(c=>c.dial==='macro').length,4);
- const mainCap={36:10,40:12,42:11,48:11,54:12}[hp];
- for(const c of pots.filter(c=>!c.dial))assert.equal(c.d,mainCap,hp+' HP '+c.label);
+ const mainCap=matrix?q.config.cap:{36:10,40:12,42:11,48:11,54:12}[hp];
+ for(const c of pots.filter(c=>matrix||!c.dial))assert.equal(c.d,mainCap,hp+' HP '+c.label);
+ assert.equal(pots.find(c=>c.key==='b2').label,'Attack');
+ assert(controls.some(c=>c.type==='jack'&&c.label==='B ATTACK'));
  if(q.config.flow==='columns')assert(+gaps.pot>=6.85,'Check C Pre-fold clearance to Decay and M1');
  console.log(hp,'HP',w.toFixed(2),'mm. Minimum edge gaps',gaps);
  if(!display)return gaps;
@@ -40,18 +44,99 @@ function geometry(q,ref){
    if(c.type==='jack'){
      dims=hp===36?[6.25,4.75,7.8,4.75]:[4.75,7.8,4.75,6.25];
    }else if(c.type==='pot'){
-     dims=c.dial==='macro'?[7.15,8.65,7.15,5.1]:[7.15,5.1,7.15,8.65];
+     const pinsUp=c.dial==='macro'?!c.pinsDown:c.key.endsWith('levels.0');
+     dims=pinsUp?[7.15,8.65,7.15,5.1]:[7.15,5.1,7.15,8.65];
    }else if(c.type==='encoder')dims=[7,7.5,7,7.5];
    else dims=new Array(4).fill(c.action==='hit'?4.5:3.5);
    const [l,t,r,b]=dims;
    return {name:(c.key||c.label)+' @ '+[c.x,c.y],l:c.x-l,t:c.y-t,r:c.x+r,b:c.y+b};
  });
  bounds.push({name:'display',l:display.x-.2,t:display.y-.2,r:display.x+display.w+.2,b:display.y+display.h+.2});
+ checkBounds(bounds,w,hp);
+ return gaps;
+}
+function checkBounds(bounds,w,hp){
  for(const a of bounds){
    if(a.l<=0||a.t<9.25||a.r>=w||a.b>119.25)assert.fail('outside '+hp+' HP '+a.name);
    for(const b of bounds)if(a.name<b.name&&a.l<b.r&&a.r>b.l&&a.t<b.b&&a.b>b.t)assert.fail('overlap '+hp+' HP '+a.name+' and '+b.name);
  }
- return gaps;
+}
+// Inspect the rendered Fracas, including both new CV jacks. Use the same
+// provisional rectangular body limits as the Fracas width comparison.
+async function matrixGeometry(page,stagger=true){
+ const {q,parts}=await page.evaluate(()=>{
+   const q=layout(matrixStudy);
+   const parts=[...document.querySelectorAll('#device .fracas .control')].map(e=>{
+     const {e:x,f:y}=e.transform.baseVal.getItem(0).matrix;
+     const c=m.controls[+e.dataset.n];
+     return {x,y,d:+e.dataset.d,name:e.getAttribute('aria-label'),type:c.type,send:c.key?.includes('levels.'),sag:sagKeys.includes(c.key)};
+   });
+   return {q,parts};
+ });
+ const gaps=geometry(q);
+ assert(!q.controls.some(c=>c.action==='hit'));
+ assert.equal(await page.locator('#device [aria-label="Hit"],#strike:visible,#scopeHit:visible').count(),0);
+ assert(q.controls.some(c=>c.type==='jack'&&c.label==='TRIG'));
+ assert.equal(q.config.cap,stagger?10:11);
+ const pots=q.controls.filter(c=>c.type==='pot'||c.type==='encoder');
+ const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)-(a.d+b.d)/2;
+ const minimum=(a,b)=>Math.min(...a.flatMap(c=>b.filter(d=>c!==d).map(d=>distance(c,d))));
+ assert(minimum(pots,pots)>=(stagger?7.249:6.09));
+ assert(+gaps.pot>=(stagger?9:7.75)&&+gaps.jack>=2.25);
+ const w=111.46;
+ const bounds=parts.map(p=>{
+   const {x,y,name,type}=p;
+   assert.equal(p.d,type==='jack'?10:type==='key'?7.5:type==='switch'?8.5:p.sag?13:q.config.cap);
+   const [l,t,r,b]=type==='pot'?(p.send?[7.15,8.65,7.15,5.1]:[7.15,5.1,7.15,8.65]):
+     type==='jack'?[6.25,4.75,7.8,4.75]:type==='switch'?[2.8,4.35,2.8,4.35]:[4.5,4.5,4.5,4.5];
+   return {name:type+' '+name,l:x-l,t:y-t,r:x+r,b:y+b};
+ });
+ checkBounds(bounds,w,22);
+ const by=type=>parts.filter(p=>p.type===type);
+ assert.deepEqual(['pot','key','switch','jack'].map(t=>by(t).length),[20,6,3,12]);
+ assert(minimum(parts,parts)>0);
+ const jacks=by('jack'),keys=by('key');
+ const dry=q.controls.filter(c=>c.key?.endsWith('levels.0'));
+ const onCore=p=>({...p,x:p.x+q.width+.3});
+ const across=by('pot').map(onCore),core=q.controls.filter(c=>c.type==='pot');
+ const sends=[...dry,...across.filter(c=>c.send)].sort((a,b)=>a.x-b.x);
+ const buttons=[...q.controls.filter(c=>c.action==='route'),...keys.map(onCore)].sort((a,b)=>a.x-b.x);
+ const near=(a,b)=>assert(Math.abs(a-b)<.001,a+' vs '+b);
+ assert.equal(sends.length,9);
+ sends.forEach((s,i)=>{
+   near(s.y,stagger?76.7:75.75);
+   near(buttons[i].x,s.x);
+   near(buttons[i].y,stagger?89:88.5);
+   if(stagger&&i)near(s.x-sends[i-1].x,19);
+ });
+ near(minimum(core,across),stagger?9:6.64);
+ assert(minimum(keys,jacks)>=2.949);
+ near(minimum(across,across),stagger?9:8);
+ const macros=core.filter(c=>c.dial==='macro');
+ const stereo=[macros[3],...['s0','s1'].map(key=>core.find(c=>c.key===key)),sends[0]];
+ for(const [i,pot] of stereo.entries()){
+   if(i)near(pot.x-stereo[i-1].x,stagger?25.73:75.35/3);
+ }
+ if(stagger)assert(minimum(macros,pots.filter(c=>c.type==='encoder'))>=9);
+ // Two circular contact pads touch opposite sides of a knob. Include
+ // switches, keys and plugs on both panels, especially above Focus.
+ const bank=[...core.filter(c=>!c.dial&&c.y<60),...across.filter(c=>!c.sag&&!c.send)];
+ const hardware=[...q.controls.filter(c=>c.type!=='display'),...across,...parts.filter(c=>c.type!=='pot').map(onCore)];
+ assert.equal(bank.length,30);
+ function pinch(d,angle){
+   return bank.filter(c=>{
+     const pads=[-1,1].map(side=>{
+       const radius=side*(c.d+d)/2;
+       return {x:c.x+radius*Math.cos(angle),y:c.y+radius*Math.sin(angle),d};
+     });
+     return minimum(pads,hardware.filter(k=>k!==c))>0;
+   }).length;
+ }
+ const grips=[pinch(10,0),pinch(12,0),pinch(12,Math.PI/4),pinch(12,-Math.PI/4)];
+ assert.deepEqual(grips,stagger?[30,0,30,30]:[0,0,28,28]);
+ console.log('Clear out of 30 at 10 mm horizontal, 12 mm horizontal and both 12 mm diagonals',grips);
+ console.log('Dry C to Fold A',distance(sends[2],sends[3]).toFixed(2),'mm');
+ console.log('Matrix Fracas min gaps in mm. Caps, plug heads, key to plug',...[minimum(by('pot'),by('pot')),minimum(jacks,jacks),minimum(keys,jacks)].map(v=>v.toFixed(2)));
 }
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',args:['--disable-audio-output']});
@@ -159,7 +244,7 @@ function geometry(q,ref){
   const face=flow=>page.locator('article[data-orientation="'+flow+'"]');
   const snapshot=()=>page.evaluate(()=>JSON.stringify([p,slots,shafts,view,bank,edit]));
   const original=await snapshot();
-  for(const mode of ['columns','rows','blocks','compare']){
+  for(const mode of ['columns','rows','blocks','matrix','compare']){
     await orient(mode);
     assert.equal(await snapshot(),original);
     assert(await page.evaluate(()=>running));
@@ -190,10 +275,12 @@ function geometry(q,ref){
     await select(hp);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobile '+hp);
   }
-  for(const mode of ['rows','columns','blocks','compare']){
+  for(const mode of ['rows','columns','blocks','compare','matrix']){
     await orient(mode);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobile '+mode);
   }
+  // Keep the M4 assignment from the interaction test out of the panel proofs.
+  await page.evaluate(()=>localStorage.removeItem(storeKey));
   await page.reload();
   await page.waitForSelector('#device .trace');
   async function checkPrint(drawings){
@@ -240,7 +327,111 @@ function geometry(q,ref){
   }
   await checkPrint(variants);
   if(write)fs.writeFileSync(path.join(out,'measurements.json'),JSON.stringify([...stats,...variants.slice(1)]));
+  await page.goto(url+'?layout=matrix');
+  await page.waitForSelector('#device .trace');
+  await page.setViewportSize({width:1540,height:1090});
+  await matrixGeometry(page);
+  assert.deepEqual(await textClashes(),[]);
+  const matrix=face('matrix');
+  const part=name=>matrix.locator('.control[aria-label="'+name+'"]');
+  const board=matrix.locator('svg:not(.fracas)');
+  const fracas=matrix.locator('.fracas');
+  const fxPointers=()=>fracas.locator('.pointer').evaluateAll(ns=>ns.map(n=>n.getAttribute('transform')));
+  const positions=await fxPointers();
+  assert.equal(positions.length,20);
+  const grip=mode=>page.click('#grip [data-grip="'+mode+'"]');
+  await page.click('#repeat');
+  await page.waitForFunction(()=>running&&player.current);
+  await grip('grid');
+  await matrixGeometry(page,false);
+  assert.deepEqual(await textClashes(),[]);
+  await grip('stagger');
+  assert.deepEqual(await fxPointers(),positions);
+  assert(await page.evaluate(()=>running&&player.current&&audioCtx.state==='running'));
+  await page.click('#repeat');
+  await page.waitForFunction(()=>!running);
+  const sw=matrix.locator('[data-type=switch]');
+  for(let i=0;i<2;i++)await sw.nth(i).click();
+  assert.deepEqual(await fxPointers(),positions);
+  assert.doesNotMatch(await matrix.textContent(),/undefined|NaN/);
+  assert.match(await fracas.textContent(),/BIAS \/ BITE/);
+  assert.match(await fracas.textContent(),/BAND/);
+  await page.mouse.move(0,0);
+  await page.waitForFunction(()=>!queued);
+  assert.deepEqual(await textClashes(),[]);
+  const matrixProof=write||process.argv.includes('--matrix');
+  if(matrixProof){
+    fs.mkdirSync(out,{recursive:true});
+    await matrix.screenshot({path:path.join(out,'matrix.png')});
+    await page.emulateMedia({media:'print'});
+    await page.evaluate(()=>printSheets());
+    await page.pdf({path:path.join(out,'matrix.pdf'),preferCSSPageSize:true,printBackground:true});
+    await page.emulateMedia({media:'screen'});
+  }
+  await page.click('#plugs');
+  if(matrixProof)await matrix.screenshot({path:path.join(out,'matrix-plugs.png')});
+  for(const name of ['VEL jack','C DEC jack','SAG','TIME']){
+    await matrix.locator('[data-type=jack][aria-label="'+name+'"]').click();
+    assert.match(await page.textContent('#detail'),/Proposed/);
+  }
+  await page.click('#plugs');
+  const assignments=await page.evaluate(()=>slots.slice(pageSize).map(k=>slotName(k).toUpperCase()));
+  assert(await page.evaluate(()=>slots.every((k,i)=>k===home[i])));
+  for(const s of assignments)assert((await matrix.locator('.macroRail').textContent()).includes(s));
+  const manual=await page.evaluate(()=>shafts[0]);
+  await drag(board.locator('[aria-label^="M1 ·"]'),-12);
+  assert.notEqual(await page.evaluate(()=>shafts[0]),manual);
+  await part('Edit B').click();
+  assert(await page.evaluate(()=>edit===1&&bank===1));
+  await part('Shape').click();
+  await part('Edit A').click();
+  assert(await page.evaluate(()=>edit===0&&bank===2));
+  const a=part('Punch · pre-fold');
+  await a.press('Home');
+  const shaft=()=>a.locator('.pointer').getAttribute('transform');
+  const angle=await shaft();
+  await board.locator('[data-type=encoder]').nth(1).press('End');
+  assert.equal(await shaft(),angle);
+  await a.press('ArrowUp');
+  assert.equal(await page.evaluate(()=>get('0fold')),100,'Ignore the wiper until it reaches the page value');
+  const waiting=await shaft();
+  for(const mode of ['grid','stagger']){
+    await grip(mode);
+    assert.equal(await shaft(),waiting,'Grip comparison must preserve pickup');
+    assert.equal(await page.evaluate(()=>get('0fold')),100);
+  }
+  await a.press('End');
+  await a.press('ArrowDown');
+  assert.equal(await page.evaluate(()=>get('0fold')),99);
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+    const ch='ABC'[i],voice=['Punch','Bass','Texture'][i],path=['Direct','Fold','Grind'][j];
+    const knob=part(j?path+' '+ch:ch+' · Dry'),key=part(j?ch+' '+path:voice+' → Direct');
+    const before=await page.evaluate(()=>p.channels.map(q=>q.levels.slice()));
+    await knob.press(before[i][j]<50?'End':'Home');
+    const after=await page.evaluate(()=>p.channels.map(q=>q.levels.slice()));
+    assert.notEqual(before[i][j],after[i][j]);
+    before[i][j]=after[i][j];
+    assert.deepEqual(after,before);
+    const prior=await page.evaluate(()=>[0,1,2].map(routes));
+    await key.click();
+    prior[i][j]=!prior[i][j];
+    assert.deepEqual(await page.evaluate(()=>[0,1,2].map(routes)),prior);
+    assert.deepEqual(await page.evaluate(()=>p.channels.map(q=>q.levels)),after);
+  }
+  await part('Mono check').click();
+  assert.equal(await page.getAttribute('#mono','aria-pressed'),'true');
+  await page.click('#mono');
+  assert.equal(await part('Mono check').getAttribute('aria-pressed'),'false');
+  await page.click('#reset');
+  await page.waitForFunction(()=>!queued);
+  const rect=await matrix.locator('.plotArea .glass').boundingBox();
+  await page.mouse.click(rect.x+rect.width/2,rect.y+rect.height/3);
+  assert(await page.evaluate(()=>Math.abs(cursor/duration()-.5)<.01));
+  await page.emulateMedia({media:'print'});
+  await page.evaluate(()=>printSheets());
+  const printed=await page.locator('#sheet .face').evaluateAll(ns=>ns.map(n=>[n.getBoundingClientRect().width,n.getBoundingClientRect().height].map(a=>Math.round(a*25.4/96*10)/10)));
+  assert.deepEqual(printed,[[213.1,128.5],[111.5,128.5]]);
   assert.deepEqual(errors,[]);
-  console.log('Offline Chrome passed. 5 widths, 3 voice layouts, 4 Fracas pairings, audio, knobs, assignment, numeric entry, mobile and print.');
+  console.log('Offline Chrome passed. 5 widths, 4 voice layouts, Matrix pickup and routing, 4 Fracas pairings, audio, knobs, assignment, numeric entry, mobile and print.');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exit(1)});

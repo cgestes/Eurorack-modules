@@ -27,8 +27,8 @@ The fixed pots keep their assignments. **Play and M1–M4 have 66 possible desti
 |---|---|
 | Edit B, press Scan twice | Vowel in, Vowel out, Morph, Resonance, Formants |
 | Edit B, press Tune twice | Pitch mode, Interval, Glide, B Pitch, B Gap |
-| Edit C, press Scan | Metal, Noise tail, Noise rise, Curve, Rattle |
-| Edit C, press Scan twice | Close at, Choke, Noise tail, Noise rise, Metal |
+| Edit C, press Scan | Metal, Noise tail, Noise attack, Curve, Rattle |
+| Edit C, press Scan twice | Close at, Choke, Noise tail, Noise attack, Metal |
 | Press Side twice | Send A, Send B, Send C, Return, Feedback |
 | Press Side three times | Division, Feedback, Low cut, High cut, Return |
 

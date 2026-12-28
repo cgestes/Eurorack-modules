@@ -587,7 +587,7 @@ select:hover{border-color:var(--hi)}
 const decayParams={
  a2:['Pitch Decay',3,62,' ms','Set how quickly the punch pitch settles. Sweep sets the size of the drop. The initial snap stays fixed.'],
  a3:['Decay',40,420,' ms','Set how quickly the punch fades. Pitch Decay controls the pitch drop separately.'],
- b3:['Decay',30,520,' ms','Set the bass envelope duration, including Rise. A single hit ends by the next beat. Legato holds one envelope across the phrase.'],
+ b3:['Decay',30,520,' ms','Set the bass envelope duration, including Attack. A single hit ends by the next beat. Legato holds one envelope across the phrase.'],
  c3:['Decay',8,300,' ms','Set how quickly the texture fades. Metal and Noise tail scale their decays from this time.']
 };
 // The UI spans five decades. Store the actual time in microseconds so
@@ -694,7 +694,7 @@ function rampWindow(scope,sample){
 const extensionPages=[
  ['B · Formants',['vstart','vend','vtime','resonance','formant'],'Choose a bright B source. Sweep U → O → A → E → I above the clean sub.'],
  ['B · Glide',['slide','interval','glide'],'A four-beat audition bends at beat 2 and halfway through beat 3. Glide reopens B. Legato holds it.'],
- ['C · Envelope',['metal','tail','attack','curve','rattle'],'Metal and Noise tail follow the C Decay pot. Rise delays the noise peak. Rattle adds irregular impacts.'],
+ ['C · Envelope',['metal','tail','attack','curve','rattle'],'Metal and Noise tail follow the C Decay pot. Noise attack delays the noise peak. Rattle adds irregular impacts.'],
  ['C · Choke',['closeat','choke'],'Close at is measured from the start of C. Zero leaves the hat open. Choke C cuts this pass by hand.'],
  ['Echo · Sends',['sendA','sendB','sendC','echo'],'Each layer sends independently of Dry, Fold and Grind. Set a send and Return above zero.'],
  ['Echo · Filter',['division','feedback','highpass','lowpass','echo'],'Each echo passes through both filters. Hit and WAV include nine repeat slots. Loop keeps time.']
@@ -939,7 +939,7 @@ function soundBrowser({current,connect,pause,resume,load}){
 <script id="synth">
 'use strict';
 // One trigger for the three layers. Times are in ms, B delay is a percentage of one beat.
-// A = tune / sweep / pitch decay / decay / level. B = tune / gap / rise / decay / level.
+// A = tune / sweep / pitch decay / decay / level. B = tune / gap / attack / decay / level.
 // C = ring / noise / delay / decay / level. Stereo = width %, detune per tap in cents.
 const patches = [
   {name:'Frenchcore', bpm:200, a:[55,200,13,148,94], b:[49,43,6,173,77], c:[1820,37,0,29,54],
@@ -1298,7 +1298,7 @@ const studies=[
    tip:'A short burst of backwards frame motion. Raise B Decay without changing Scan Time to hold the final grain.'},
   {name:'Hydraulic',bpm:140,b:[35,7,125,362,79,'Octave',{scan:['sweep',321,'FM growl'],f:73,widen:51}],
    c:[910,94,0,194,61,'Plate',{color:'Pink',widen:77}],fx:[52,-79,19,479,32,41],stereo:[90,14],
-   tip:'A pink air release falls away as a low piston rises. Turn B Rise down to hear the overlap.'},
+   tip:'A pink air release falls away as a low piston rises. Turn B Attack down to hear the overlap.'},
   {name:'Bit rot',bpm:145,b:[58,0,6,294,75,'Brown Noise',{scan:['sweep',231,null,8,58],dry:71,fold:85,g:62,sat:['Clip',54],widen:59}],
    grind:[69,97,2910,84,6730,30],stereo:[85,17],
    tip:'Folding and hard limiting produce a grainy edge. Cut Pre-fold to separate the two processes.',
@@ -1349,7 +1349,7 @@ function makeStudy(s){
 const notes=[
  'Try Gap at 50% for a true offbeat, then reverse Motion. The bass keeps its pitch while its harmonics move.',
  'All three layers share one folder. Switch off the texture send to hear how the ring changes the whole attack.',
- 'Lengthen Rise to push the bass towards the next hit. Sweep Focus to shift the accent in the distorted tail.',
+ 'Lengthen Attack to push the bass towards the next hit. Sweep Focus to shift the accent in the distorted tail.',
  'Only Texture feeds the folder. Bring up the bass level to add a clean fundamental under the ringing metal.',
  'Solo Bass and switch between one and seven saws. Listen in Side to hear what the clean sub leaves out.',
  'Grind takes the punch and plate together. Bypass it to hear the bass go through the Reanimator alone with the direct layers.',
@@ -1782,8 +1782,8 @@ const motionFields={
   interval:['Interval',12,-19,24,' st','Pitch change in semitones. The four-beat audition returns to the root.'],
   glide:['Glide',240,1,900,' ms','Travel time to each new pitch.'],
   metal:['Metal',100,5,500,'%','Metal decay as a fraction of C Decay.'],
-  tail:['Noise tail',100,5,500,'%','Noise decay as a fraction of C Decay, after the rise.'],
-  attack:['Noise rise',0,0,1500,' ms','Fade in just the noise. At zero the original fast attack is preserved.'],
+  tail:['Noise tail',100,5,500,'%','Noise decay as a fraction of C Decay, after the attack.'],
+  attack:['Noise attack',0,0,1500,' ms','Fade in just the noise. At zero the original fast attack is preserved.'],
   curve:['Curve',1,1,4,'×','Shape of the rising noise. Higher values move the swell toward the end.'],
   rattle:['Rattle',0,0,100,'%','Break the noise into irregular chain impacts.'],
   closeat:['Close at',0,0,1800,' ms','Fade both C sources from this point after their onset. Zero disables timed choke.'],
@@ -2194,13 +2194,13 @@ const $=s=>document.querySelector(s);
 const groups=['a','b','c','fx','grind'], titles=['Punch','Bass','Texture'];
 const params={
  a:[['Tune',32,115,' Hz'],['Sweep',0,420,' Hz'],decayParams.a2,decayParams.a3,['Level',0,100,'%']],
- b:[['Tune',30,100,' Hz'],['Gap',0,65,'%'],['Rise',1,145,' ms'],decayParams.b3,['Level',0,100,'%']],
+ b:[['Tune',30,100,' Hz'],['Gap',0,65,'%'],['Attack',1,145,' ms'],decayParams.b3,['Level',0,100,'%']],
  c:[['Ring',120,4200,' Hz',null,true],['Noise',0,100,'%'],['Delay',0,180,' ms'],decayParams.c3,['Level',0,100,'%']],
 };
 const tips={
  Tune:'Set the final pitch of the layer in Hz.', Sweep:'Set the size of the punch pitch drop. A very short snap always starts the hit.',
- Level:'Adjust the direct level and both effect sends.', Gap:'Delay the bass by a fraction of a beat. Set 50% to land exactly on the offbeat.',
- Rise:'Fade in the bass. A long rise makes it swell towards the next hit.', Ring:'Tune the base frequency of the metallic strike.',
+ Level:'Set the voice level before it splits into Dry, Fold and Grind.', Gap:'Delay the bass by a fraction of a beat. Set 50% to land exactly on the offbeat.',
+ Attack:'Fade in the bass. A long attack makes it swell towards the next hit.', Ring:'Tune the base frequency of the metallic strike.',
  Noise:'Blend the strike into the selected noise. At 100% only noise remains. Decay sets how quickly the burst fades.', Delay:'Move the metal strike away from the punch.',
  Return:'Set the output of this effect. The other effect and all three direct levels stay fixed.',
  width:'Scale layer widening, stacks and effect returns together after the bass filter. Zero gives identical channels.',

@@ -210,7 +210,7 @@ h2{font:bold 12px Arial;letter-spacing:.145em;color:#e0e0d4;margin:0}
 <script id="synth">
 'use strict';
 // One trigger for the three layers. Times are in ms, B delay is a percentage of one beat.
-// A = tune / sweep / pitch decay / decay / level. B = tune / gap / rise / decay / level.
+// A = tune / sweep / pitch decay / decay / level. B = tune / gap / attack / decay / level.
 // C = ring / noise / delay / decay / level. Stereo = width %, detune per tap in cents.
 const patches = [
   {name:'Frenchcore', bpm:200, a:[55,200,13,148,94], b:[49,43,6,173,77], c:[1820,37,0,29,54],
@@ -373,16 +373,16 @@ const $=s=>document.querySelector(s);
 const groups=['a','b','c','fx'], titles=['Punch','Bass','Texture'];
 const params={
  a:[['Tune',32,115,' Hz'],['Sweep',0,420,' Hz'],['Pitch Decay',3,62,' ms'],['Decay',40,420,' ms'],['Level',0,100,'%']],
- b:[['Tune',30,100,' Hz'],['Gap',0,65,'%'],['Rise',1,145,' ms'],['Decay',30,520,' ms'],['Level',0,100,'%']],
+ b:[['Tune',30,100,' Hz'],['Gap',0,65,'%'],['Attack',1,145,' ms'],['Decay',30,520,' ms'],['Level',0,100,'%']],
  c:[['Ring',120,4200,' Hz',true],['Noise',0,100,'%'],['Delay',0,180,' ms'],['Decay',8,300,' ms'],['Level',0,100,'%']],
  fx:[['Fold',0,100,'%'],['Motion',-100,100,'%'],['Bias',-100,100,'%'],['Focus',120,3800,' Hz',true],['Drive',0,100,'%'],['Return',0,100,'%']]
 };
 const tips={
  Tune:'Set the final pitch of the layer in Hz.', Sweep:'Set the size of the punch pitch drop. A very short snap always starts the hit.',
  'Pitch Decay':'Set how quickly the punch pitch settles. Sweep sets the size of the drop. The initial snap stays fixed.',
- Decay:'Set how quickly the layer fades. On bass the time includes Rise. The next beat ends the hit.',
+ Decay:'Set how quickly the layer fades. On bass the time includes Attack. The next beat ends the hit.',
  Level:'Adjust both the direct level and the amount hitting the folder.', Gap:'Delay the bass by a fraction of a beat. Set 50% to land exactly on the offbeat.',
- Rise:'Fade in the bass. A long rise makes it swell towards the next hit.', Ring:'Tune the lower of two metallic resonances.',
+ Attack:'Fade in the bass. A long attack makes it swell towards the next hit.', Ring:'Tune the lower of two metallic resonances.',
  Noise:'Crossfade the resonances into a short filtered noise burst.', Delay:'Move the metal strike away from the punch.',
  Fold:'Drive the input across three pairs of fold points. Try this with only Bass sent to the folder.',
  Motion:'Move the middle fold point against the outer two. Zero freezes the curve. A negative setting reverses the sweep.',
@@ -396,7 +396,7 @@ const tips={
 const notes=[
  'Try Gap at 50% for a true offbeat, then reverse Motion. The bass keeps its pitch while its harmonics move.',
  'All three layers share one folder. Switch off the texture send to hear how the ring changes the whole attack.',
- 'Lengthen Rise to push the bass towards the next hit. Sweep Focus to shift the accent in the distorted tail.',
+ 'Lengthen Attack to push the bass towards the next hit. Sweep Focus to shift the accent in the distorted tail.',
  'Only Texture feeds the folder. Bring up the bass level to add a clean fundamental under the ringing metal.'
 ];
 let patchIndex=0, p=patchAt(0), sound, external=null, frame, cursor=null;

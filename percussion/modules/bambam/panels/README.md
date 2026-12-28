@@ -18,6 +18,67 @@ One trigger starts a punch, a bass tail and a texture. Core plays all three on i
 
 **[Try Reanimated with Side selected](../../../prototypes/bambam-fracas.html#reanimated).** On the factory map, M3 and silver encoder 1 both control B Widen. Turn up Side Drive on 2 and then change to Edit A. The five silver encoders now control A. M3 still controls B. [Hear the comparison](../audio/side-comparison.wav).
 
+## Matrix at 64 HP
+
+[Play staggered Matrix](../../../prototypes/bambam-widths.html?layout=matrix) · [Original grid](../../../prototypes/bambam-widths.html?layout=matrix&grip=grid) · [With cables](output/BAMBAM-Matrix-plugs.png) · [Print both faces](output/pdf/BAMBAM-Matrix.pdf)
+
+![Matrix with 42 HP Core and 22 HP Fracas](output/BAMBAM-Matrix.png)
+
+Keep the two modules independent. The three **Level** knobs feed all paths from their respective layers. Below them, the nine send pots set how much of each layer goes to each destination. Switch a letter off and back on to restore that route at the same gain. Try reducing B Dry while B Fold stays up, then reduce B Level. Only the second move changes how hard B drives the folder.
+
+| Bank | A | B | C | Location |
+|---|---|---|---|---|
+| Dry | Punch | Bass including optional clean sub | Texture | Right edge of Core |
+| Fold | A send | B send | C send | Left of Fracas |
+| Grind | A send | B send | C send | Right of Fracas |
+
+Move the scope to the left. M1–M4 follow their assignments and pickup arrows down the right of that screen. The waveform keeps 68% of its original width. The five numeric values still use the full bottom row. From Play or Tune, press A, B or C to open Voice. From a layer page, change layers in place. The three Edit keys sit together by the page keys. The Mono key auditions the center sum.
+
+Pitch, Sweep, Gap and C Delay stay on Tune. A and B gain the same Pre-fold pot as C. Those two pots and the three Dry pots use pickup after encoder edits. On Fracas, white is Classic and gold after a slash is Fonderie or Split. Motion occupies different positions in Classic and Fonderie. Try both while playing before freezing the legends.
+
+### Jack choices
+
+| Module | Keep | Change in this study |
+|---|---|---|
+| Core · 17 | Trigger, Clock, B V/oct, Gap, A Sweep, A/B Position, B Attack, C Ring, Width, A/B/C Out and L/M + R | Add trigger-sampled velocity. Replace B Detune CV with C Decay CV. B Detune stays on Voice and remains assignable to M1–M4. |
+| Fracas · 12 | A/B/C In, F/G Out, Fold, Motion, Focus/Bite, Push and Peak/Split | Add SAG and Time CV. Both followers share the settings and retain separate detector states. |
+
+Keep the three insert points. Each Fracas input overrides its rear normal for both effects. The three Core outs also let a mixer or sampler take individual stems. Keeping those connections lets either module work alone.
+
+The [control comparison](widths/audit.mjs) renders both endpoints on all 80 factory loops. A loop counts if the stereo difference exceeds −40 dB relative to the louder endpoint. This tests where a control has an effect. It cannot predict how often someone will patch it.
+
+| Destination | Endpoints | Loops changed |
+|---|---|---:|
+| B Detune | 0 and 30 cents | 15 |
+| B Attack | 1 and 48 ms | 53 |
+| C Decay | 20 and 200 ms | 61 |
+| Width | 0 and 100% | 76 |
+| SAG | 0 and +160% | 65 |
+| SAG Time | 0.5 and 150 ms | 0 at factory settings, 66 with SAG at +160% |
+
+### Grip and paper test
+
+Switch **Staggered** and **Grid** while the loop runs. The patch, pot angles and pickup positions stay put. Staggered lowers every other column by 5 mm across the 18 voice and 12 effect knobs. All nine sends sit on one straight row at 19 mm centres. M1–M4 keep the same caps as the voice controls. SAG and Time stay at 13 mm.
+
+Both Matrix versions use the TRIG input for hardware triggering. The browser has Loop and the spacebar for a single trigger. Removing the manual trigger button gives Width and FX Detune 25.73 mm between centres on Staggered.
+
+| Minimum gap between rims | Grid | Staggered |
+|---|---:|---:|
+| Core pots | 7.75 mm | 9.00 mm |
+| Fracas pots | 8.00 mm | 9.00 mm |
+| Dry C to Fold A | 6.64 mm | 9.00 mm |
+| Silver encoders | 6.10 mm | 7.25 mm |
+
+For a repeatable comparison, place two circular pads against opposite sides of each voice and effect knob. With the new layout, 10 mm pads clear the surrounding hardware horizontally at all 30 positions. With the original grid, none clear. With 12 mm pads, both layouts need a diagonal grip. At each of the two 45° diagonals, 30 positions clear on Staggered and 28 on Grid. The check includes switches, buttons and plug heads on the two modules. It ignores control height, the next module and the way fingertips compress.
+
+Print the two sheets at 100%. Check the 50 mm bars, cut at the black edges and leave 0.30 mm between modules. Try the 10 mm pots and 9 mm push encoders on Staggered, then print Grid from the player for a comparison with 11 mm pots and 10 mm encoders. Turn B Pre-fold, Focus and Dry C, then try encoder 5 beside M4. The staggered layout assumes M1's pins face down to clear the rail. Check pointer orientation and pot wiring before laying out that board.
+
+The closest 10 mm plugs have 2.25 mm between them on Core and 2.80 mm on Fracas. Try the Fracas route keys over a full row of cables. Only 2.95 mm separates the nearest key and plug.
+
+Stop here for a grip test. The browser checks nominal front and body envelopes. Physical reach, switch hardware, TFT cable exit, permanent legends and PCB routing still need validation. The proposed jacks show their intended wiring only. The A0.1 bench design and firmware are unchanged.
+
+Run `node percussion/modules/bambam/panels/widths/check.cjs --matrix` from the repository root for the Chrome checks, PNGs and print sheets in `tmp/pdfs/core-widths/`. Run `node percussion/modules/bambam/panels/widths/audit.mjs` to repeat the comparison.
+
 ## Three ways to group A, B and C
 
 [Play all three layouts](../../../prototypes/bambam-widths.html?layout=compare) · [Try Voice blocks with Fracas](../../../prototypes/bambam-widths.html?layout=blocks&fx=22) · [Compare the drawings](output/BAMBAM-layouts.png) · [See the 64 HP pair](output/BAMBAM-blocks.png)
@@ -120,7 +181,7 @@ The **black M1–M4 controls** are potentiometers with pointers and end stops. E
 | Section | Fixed controls in panel order | What to listen for |
 |---|---|---|
 | A · Punch | Pitch Decay, Decay, Position, Drive and Level | Sweep sets the size of the drop. Pitch Decay sets how fast pitch settles. Decay sets how quickly the punch fades. |
-| B · Bass | Rise, Decay, Position, Drive and Level | Gap delays the start. Decay covers the full envelope, including Rise. Legato holds one envelope across the phrase. |
+| B · Bass | Attack, Decay, Position, Drive and Level | Gap delays the start. Decay covers the full envelope, including Attack. Legato holds one envelope across the phrase. |
 | C · Texture | Ring, Noise, Decay, Pre-fold, Drive and Level | Delay sets the start. Decay scales both metal and noise tails. Pre-fold folds the resonances before clipping. |
 | Stereo | Width, FX Detune | Width controls filtered Side. FX Detune shifts copies of the wet returns by 0 to ±20 cents. |
 | Fracas · Fold | Fold, Motion, Focus, Bias, Drive, Level | Motion and Bias are bipolar with zero at twelve o'clock. Level sets the return after clipping. |
@@ -146,7 +207,7 @@ The reference picker and Reset simulate setting the fixed pots by hand. The four
 
 See the [A0.1 KiCad study](../../../shared/bambam/A0/README.md) for the implemented bench circuits and remaining controller work. The points below describe the instrument target.
 
-- **Core inputs.** Trigger, quarter-note clock, B 1 V/oct, Gap, A Sweep, B Rise, A Position, B Position, B Detune, C Ring and Width. At 200 BPM, a 50% Gap delays B by 150 ms. Without clock, propose 0–195 ms. A new hit cancels pending events and ramps down active envelopes.
+- **Core inputs.** Trigger, quarter-note clock, B 1 V/oct, Gap, A Sweep, B Attack, A Position, B Position, B Detune, C Ring and Width. At 200 BPM, a 50% Gap delays B by 150 ms. Without clock, propose 0–195 ms. A new hit cancels pending events and ramps down active envelopes.
 - **Core outputs.** A, B and C are post-drive and post-envelope mono taps before Dry switching. B Out carries the processed signal. The optional clean sine lives on B Dry. L/M and R carry the stereo mix. With R unpatched, L/M should output the center sum.
 - **Fracas.** A In, B In and C In break their respective rear normals before both send pots. The other five inputs modulate Fold, Motion, Focus, Push and Peak. F Out and G Out are independent mono returns. Fracas can run alone with external sources. With no rear sweep, try a patched envelope into Motion. Provide independent protected power entries.
 - **Rear link.** Plan for three outbound mono layer feeds, two mono returns, a timing reference and grounds. To follow the [sound engine](../docs/PLUS.md), Fracas needs the delayed B sweep when B Fold is active with nonzero gain and the A/C sweep otherwise. Prototype sending both references and selecting locally. Test cable pickup, grounding, crosstalk, disconnection and switching artifacts before selecting a connector.

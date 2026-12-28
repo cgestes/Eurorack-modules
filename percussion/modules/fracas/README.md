@@ -10,11 +10,15 @@ The [panel study](../bambam/panels/README.md) includes the 28 HP front and earli
 
 ## Can Fracas be narrower?
 
+[Play the 64 HP Matrix](../../prototypes/bambam-widths.html?layout=matrix) · [Paper test](../bambam/panels/output/pdf/BAMBAM-Matrix.pdf)
+
+The Matrix study aligns the two banks on the 22 HP Fracas with the Dry bank on Core. White labels apply to Classic. Gold after a slash applies to Fonderie or Split. The Band position applies SAG to Focus or Bite alone. Two new CV inputs address SAG amount and time across both effects. Front audio jacks and the five existing CV inputs stay in place on the instrument, with new spacing for the seven CV inputs.
+
 [Compare three layouts](../../prototypes/fracas-widths.html) · [Print the six A4 fit sheets](panels/output/pdf/Fracas-widths.pdf) · [View the drawings together](panels/output/Fracas-widths.png)
 
 [Try the 64 HP pair](../../prototypes/bambam-widths.html?layout=blocks&fx=22) · [Compare the three voice layouts](../../prototypes/bambam-widths.html?layout=compare)
 
-Bite and Teeth use the same 11 mm caps as Heat and Tone on every front. Classic keeps those caps for Bias and Res. The only 8 mm Fracas pots are the six sends on the 18 HP study.
+Bite and Teeth use the same caps as Heat and Tone. The staggered Matrix uses 10 mm caps and the original grid and standalone width studies use 11 mm. Classic keeps those caps for Bias and Res. The only 8 mm Fracas pots are the six sends on the 18 HP study.
 
 Choose **Pair sends by voice** on the comparison page to put Fold and Grind side by side for A, B and C on the 22 and 18 HP panels. The F and G keys below each pair keep separate routing and gain settings. The 24 and 28 HP panels retain separate banks around SAG. Pages 5 and 6 show the paired sends at full size.
 

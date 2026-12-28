@@ -28,6 +28,10 @@ The [public kick instrument](https://bambam-kick.cedric-gestes.chatgpt.site) ser
 
 ## Core + Fracas · 64 HP study
 
+[Play Matrix](../../prototypes/bambam-widths.html?layout=matrix) · [Control and jack review](panels/README.md#matrix-at-64-hp) · [Print the two panels](panels/output/pdf/BAMBAM-Matrix.pdf)
+
+The 42 HP Core puts M1–M4 beside their assignments on the display. Switch between the staggered 10 mm knobs and the original 11 mm grid while playing. Dry, Fold and Grind each have three send pots and three route keys in A/B/C order. Try turning B Dry while listening to B through the 22 HP Fracas.
+
 [Compare the three voice layouts](../../prototypes/bambam-widths.html?layout=compare) or [try Voice blocks](../../prototypes/bambam-widths.html?layout=blocks&fx=22). The 42 HP Core keeps four assignable pots and the waveform. The 22 HP Fracas pairs the Fold and Grind sends for each voice. [Drawings and paper tests](panels/README.md#three-ways-to-group-a-b-and-c)
 
 ## Core + Fracas · 82 HP or 68 HP
@@ -91,7 +95,7 @@ The three sends come **after** their envelopes. The sweep follows the B window w
 
 | Starting point | Punch | Bass | Texture | Reanimation |
 |---|---|---|---|---|
-| Frenchcore · 200 BPM | 55 Hz, 13 ms pitch decay | 49 Hz, +129 ms, 6 ms rise | 29 ms tick | B only, forward sweep. At 50% Gap the bass begins at 150 ms. |
+| Frenchcore · 200 BPM | 55 Hz, 13 ms pitch decay | 49 Hz, +129 ms, 6 ms attack | 29 ms tick | B only, forward sweep. At 50% Gap the bass begins at 150 ms. |
 | Industrial · 172 BPM | 48 Hz, 26 ms pitch decay | 45 Hz, +17 ms | 520 Hz ring, +5 ms, 280 ms decay | A+B+C, reversed sweep, 395 Hz emphasis |
 | Reverse bass · 190 BPM | Short 58 Hz hit | 55 Hz, +85 ms, 76 ms swell | Brief high tick | B only, gentler fold |
 | Steel drum · 148 BPM | 72 Hz, 32 ms pitch decay | Level at zero | Resonant pair at the trigger | C only. Mute A to test the texture on its own. |

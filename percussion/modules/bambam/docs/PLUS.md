@@ -12,7 +12,7 @@
 
 Select a sound to preview it without changing your edit. **Limits only** lists the targets the engine approximates. **Load patch** applies the sound and clears external audio. For patches 21–80, Original compares your edit with the same factory patch at the current tempo. The first 20 keep their paired Classic comparisons. [See the library](images/library.png).
 
-On A, **Sweep** sets how far the pitch drops and **Pitch Decay** sets how quickly it settles. **Decay** controls how long each layer stays audible. On B, that time includes **Rise**. **Legato** holds B open across the phrase.
+On A, **Sweep** sets how far the pitch drops and **Pitch Decay** sets how quickly it settles. **Decay** controls how long each layer stays audible. On B, that time includes **Attack**. **Legato** holds B open across the phrase.
 
 ## Side bank
 
@@ -103,7 +103,7 @@ The five main knobs on each layer still control the original kick. The button ne
 | Layer | Sources | Starting distortion | What stays intact |
 |---|---|---|---|
 | A · Punch | Sine, triangle, saw, pulse and six table shapes | Clip, a hard limit for a sharper attack | All voices track the pitch drop and snap together. |
-| B · Bass | Same ten shapes as A | Diode, an asymmetric curve for even harmonics | Gap and Rise time the tail. Clean sub keeps a single sine underneath Direct. |
+| B · Bass | Same ten shapes as A | Diode, an asymmetric curve for even harmonics | Gap and Attack time the tail. Clean sub keeps a single sine underneath Direct. |
 | C · Texture | Twin, bell, plate, spring and four noise colors | Fuzz, a gated curve for a torn edge | Delay sets the strike time. Voices multiply the resonances. The noise source is shared. |
 
 Choose any saturator on any layer, including **Warm** for a rounder edge. At **Drive 0** the extra distortion disappears. A and C retain their original rounding. **Pre-fold** bends each oscillator before the voices are mixed. The shared Reanimator can then act on the combination.

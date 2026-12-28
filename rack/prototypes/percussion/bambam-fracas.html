@@ -386,7 +386,7 @@ const MA=(()=>{
 const decayParams={
  a2:['Pitch Decay',3,62,' ms','Set how quickly the punch pitch settles. Sweep sets the size of the drop. The initial snap stays fixed.'],
  a3:['Decay',40,420,' ms','Set how quickly the punch fades. Pitch Decay controls the pitch drop separately.'],
- b3:['Decay',30,520,' ms','Set the bass envelope duration, including Rise. A single hit ends by the next beat. Legato holds one envelope across the phrase.'],
+ b3:['Decay',30,520,' ms','Set the bass envelope duration, including Attack. A single hit ends by the next beat. Legato holds one envelope across the phrase.'],
  c3:['Decay',8,300,' ms','Set how quickly the texture fades. Metal and Noise tail scale their decays from this time.']
 };
 // The UI spans five decades. Store the actual time in microseconds so
@@ -493,7 +493,7 @@ function rampWindow(scope,sample){
 const extensionPages=[
  ['B · Formants',['vstart','vend','vtime','resonance','formant'],'Choose a bright B source. Sweep U → O → A → E → I above the clean sub.'],
  ['B · Glide',['slide','interval','glide'],'A four-beat audition bends at beat 2 and halfway through beat 3. Glide reopens B. Legato holds it.'],
- ['C · Envelope',['metal','tail','attack','curve','rattle'],'Metal and Noise tail follow the C Decay pot. Rise delays the noise peak. Rattle adds irregular impacts.'],
+ ['C · Envelope',['metal','tail','attack','curve','rattle'],'Metal and Noise tail follow the C Decay pot. Noise attack delays the noise peak. Rattle adds irregular impacts.'],
  ['C · Choke',['closeat','choke'],'Close at is measured from the start of C. Zero leaves the hat open. Choke C cuts this pass by hand.'],
  ['Echo · Sends',['sendA','sendB','sendC','echo'],'Each layer sends independently of Dry, Fold and Grind. Set a send and Return above zero.'],
  ['Echo · Filter',['division','feedback','highpass','lowpass','echo'],'Each echo passes through both filters. Hit and WAV include nine repeat slots. Loop keeps time.']
@@ -737,7 +737,7 @@ function soundBrowser({current,connect,pause,resume,load}){
 <script id="synth">
 'use strict';
 // One trigger for the three layers. Times are in ms, B delay is a percentage of one beat.
-// A = tune / sweep / pitch decay / decay / level. B = tune / gap / rise / decay / level.
+// A = tune / sweep / pitch decay / decay / level. B = tune / gap / attack / decay / level.
 // C = ring / noise / delay / decay / level. Stereo = width %, detune per tap in cents.
 const patches = [
   {name:'Frenchcore', bpm:200, a:[55,200,13,148,94], b:[49,43,6,173,77], c:[1820,37,0,29,54],
@@ -1096,7 +1096,7 @@ const studies=[
    tip:'A short burst of backwards frame motion. Raise B Decay without changing Scan Time to hold the final grain.'},
   {name:'Hydraulic',bpm:140,b:[35,7,125,362,79,'Octave',{scan:['sweep',321,'FM growl'],f:73,widen:51}],
    c:[910,94,0,194,61,'Plate',{color:'Pink',widen:77}],fx:[52,-79,19,479,32,41],stereo:[90,14],
-   tip:'A pink air release falls away as a low piston rises. Turn B Rise down to hear the overlap.'},
+   tip:'A pink air release falls away as a low piston rises. Turn B Attack down to hear the overlap.'},
   {name:'Bit rot',bpm:145,b:[58,0,6,294,75,'Brown Noise',{scan:['sweep',231,null,8,58],dry:71,fold:85,g:62,sat:['Clip',54],widen:59}],
    grind:[69,97,2910,84,6730,30],stereo:[85,17],
    tip:'Folding and hard limiting produce a grainy edge. Cut Pre-fold to separate the two processes.',
@@ -1147,7 +1147,7 @@ function makeStudy(s){
 const notes=[
  'Try Gap at 50% for a true offbeat, then reverse Motion. The bass keeps its pitch while its harmonics move.',
  'All three layers share one folder. Switch off the texture send to hear how the ring changes the whole attack.',
- 'Lengthen Rise to push the bass towards the next hit. Sweep Focus to shift the accent in the distorted tail.',
+ 'Lengthen Attack to push the bass towards the next hit. Sweep Focus to shift the accent in the distorted tail.',
  'Only Texture feeds the folder. Bring up the bass level to add a clean fundamental under the ringing metal.',
  'Solo Bass and switch between one and seven saws. Listen in Side to hear what the clean sub leaves out.',
  'Grind takes the punch and plate together. Bypass it to hear the bass go through the Reanimator alone with the direct layers.',
@@ -1580,8 +1580,8 @@ const motionFields={
   interval:['Interval',12,-19,24,' st','Pitch change in semitones. The four-beat audition returns to the root.'],
   glide:['Glide',240,1,900,' ms','Travel time to each new pitch.'],
   metal:['Metal',100,5,500,'%','Metal decay as a fraction of C Decay.'],
-  tail:['Noise tail',100,5,500,'%','Noise decay as a fraction of C Decay, after the rise.'],
-  attack:['Noise rise',0,0,1500,' ms','Fade in just the noise. At zero the original fast attack is preserved.'],
+  tail:['Noise tail',100,5,500,'%','Noise decay as a fraction of C Decay, after the attack.'],
+  attack:['Noise attack',0,0,1500,' ms','Fade in just the noise. At zero the original fast attack is preserved.'],
   curve:['Curve',1,1,4,'×','Shape of the rising noise. Higher values move the swell toward the end.'],
   rattle:['Rattle',0,0,100,'%','Break the noise into irregular chain impacts.'],
   closeat:['Close at',0,0,1800,' ms','Fade both C sources from this point after their onset. Zero disables timed choke.'],
@@ -2001,9 +2001,9 @@ const drags=new Map();
 const defs={};
 function define(id,label,min,max,unit,tip,log=false,options=null){defs[id]={label,min,max,unit,tip,log,options}}
 function group(id,items){items.forEach((v,k)=>define(id+k,...v))}
-const level=['Level',0,100,'%','Controls the direct signal and both sends after the envelope.'];
+const level=['Level',0,100,'%','Set the voice level before it splits into Dry, Fold and Grind. Dry changes only the direct path.'];
 group('a',[['Pitch',32,115,' Hz','Final pitch after the initial drop.'],['Sweep',0,420,' Hz','Pitch drop above the final note. The short attack snap stays in place.'],decayParams.a2,decayParams.a3,level]);
-group('b',[['Pitch',30,100,' Hz','Tune the bass and its clean sine together.'],['Gap',0,65,'%','Delay from the trigger as a fraction of one beat. At 50% the bass lands on the offbeat.'],['Rise',1,145,' ms','Fade in the tail for a reverse bass swell.'],decayParams.b3,level]);
+group('b',[['Pitch',30,100,' Hz','Tune the bass and its clean sine together.'],['Gap',0,65,'%','Delay from the trigger as a fraction of one beat. At 50% the bass lands on the offbeat.'],['Attack',1,145,' ms','Fade in the tail for a reverse bass swell.'],decayParams.b3,level]);
 group('c',[['Ring',120,4200,' Hz','Tune the metallic resonances and the Tuned noise band.',true],['Noise',0,100,'%','Blend the pitched strike into a noise burst. At 100% only the noise remains.'],['Delay',0,180,' ms','Offset the strike from the punch.'],decayParams.c3,level]);
 group('f',classicFoldParams);
 group('g',classicGrindParams);
@@ -2126,12 +2126,12 @@ groups[0].push(...sagKeys);
 const targets=groups.flat();
 const owner=k=>numeric.includes(k)?'abc'.indexOf(k[0]):+k[0];
 function keyName(k){
- if(k[1]==='+')return ({resonance:'Res',formant:'Formant',interval:'Intvl',tail:'Noise',attack:'Rise',highpass:'HP',lowpass:'LP',division:'Time',feedback:'Fdbk',vstart:'From',vend:'To',slide:'Mode',closeat:'Close'})[k.slice(2)]||defs[k].label;
+ if(k[1]==='+')return ({resonance:'Res',formant:'Formant',interval:'Intvl',tail:'Noise',attack:'Attack',highpass:'HP',lowpass:'LP',division:'Time',feedback:'Fdbk',vstart:'From',vend:'To',slide:'Mode',closeat:'Close'})[k.slice(2)]||defs[k].label;
  return k.endsWith('levels.0')?'Dry trim':k.endsWith('scan.mode')?'Mode':defs[k].label;
 }
 const slotName=k=>k[1]==='+'&&extraOwner(k.slice(2))===0&&k!=='0+sendA'?'FX '+keyName(k):k.includes('+send')?keyName(k):letters[owner(k)]+' '+keyName(k);
 function fieldInfo(k){
- if(k.endsWith('levels.0'))return 'Trim only the dry contribution. The level pot still controls this layer on all three paths.';
+ if(k.endsWith('levels.0'))return 'Set just the direct signal. Fold and Grind keep their levels. Level controls all three paths.';
  if(k.endsWith('scan.target')&&p.channels[owner(k)].shape===brownShape)return 'Brown Noise scans its own frames. This target takes effect when the source changes.';
  return defs[k].tip;
 }
@@ -2265,7 +2265,7 @@ const jackInfo={
  'A POS':'Offset Punch’s wavetable position. It follows the pitch sweep.',
  'B POS':'Offset Bass’s wavetable position after Gap.',
  'A SWP':'Modulate the height of the pitch drop on A.',
- 'B RISE':'Modulate the fade-in time after Gap.',
+ 'B ATTACK':'Modulate the fade-in time after Gap.',
  'B DET':'Modulate the tuning distance of the outer pair on B.',
  'C RING':'Offset the tuning of the texture resonators.',
  'BITE':'Move the emphasis and cut filters together.',
@@ -2349,7 +2349,7 @@ function model(big){
  [0,5,1,2,3,4].forEach((i,j)=>{
    button((big?182.5:108)+16*j,big?92.2:96,big?8:6,names[i],'page',i?'#d9ece5':cool,i);
  });
- sockets(9.2,plates[0].w-9.2,['TRIG','CLOCK','V/OCT','GAP','A SWP','B RISE','A POS','B POS','B DET','C RING','WIDTH','A OUT','B OUT','C OUT','L/M','R']);
+ sockets(9.2,plates[0].w-9.2,['TRIG','CLOCK','V/OCT','GAP','A SWP','B ATTACK','A POS','B POS','B DET','C RING','WIDTH','A OUT','B OUT','C OUT','L/M','R']);
  plate=1;
  for(const j of [1,2]){
    const tone=j===1?'#bd7607':'#ce4923',x0=j===1?10.3:71.32+extra;

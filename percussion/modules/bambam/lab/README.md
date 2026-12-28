@@ -26,7 +26,7 @@ Drag a knob up or down. Hold Shift for fine adjustment, double-click to reset on
 | 20.295 | [24 · Pedal shut](../../../prototypes/bambam-lab.html#pedal-shut) | Press **Open** and then **Close** to choke the ringing hat by hand. Turn Pedal to zero to remove the click. Hit and WAV use the programmed Close at time. |
 | 21.682 | [31 · Rivet ride](../../../prototypes/bambam-lab.html#rivet-ride) | Shorten Metal, then extend Chain. The tail consists of separate, irregular impacts with their own envelope. |
 | 24.037 | [35 · Big crash](../../../prototypes/bambam-lab.html#big-crash) | Set Strike 2 to zero and listen to one decay. Restore it and shorten Gap. Each strike has its own 42 damped modes, so the first keeps ringing. |
-| 29.153 | [36 · Backsplash](../../../prototypes/bambam-lab.html#backsplash) | Set Metal to zero to isolate the rising noise. Rise and Curve produce a reverse-style swell by synthesis. |
+| 29.153 | [36 · Backsplash](../../../prototypes/bambam-lab.html#backsplash) | Set Metal to zero to isolate the rising noise. Attack and Curve produce a reverse-style swell by synthesis. |
 | 30.954 | [39 · Two palms](../../../prototypes/bambam-lab.html#two-palms) | Compare two and eight claps. Each burst gets its own filtered noise and pan. The last opens into a longer tail. |
 
 ## What this implies for the module
