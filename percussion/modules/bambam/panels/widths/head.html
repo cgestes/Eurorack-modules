@@ -1,0 +1,85 @@
+<style>
+main{width:min(97%,1510px)}
+header{height:auto;min-height:75px;flex-wrap:wrap;padding:16px 0}
+h1{font-size:clamp(23px,2.45vw,38px)}
+h1 span{font-size:.77em;font-weight:600}
+#sizes,.studyOptions,.quick,.studyOptions label{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#sizes button{min-height:34px}
+#sizes span{font-size:12px;color:var(--muted);margin:0 3px 0 8px}
+.toolbar{padding:10px 0;background:none;border:0}
+#preset{width:205px}
+.studyOptions{justify-content:space-between;font-size:14px;line-height:1.45;color:var(--muted);margin:0 0 12px}
+.studyOptions select{min-height:28px;padding:0 7px}
+.rack,.rack.zoomed{display:block;background:none;padding:0;overflow:visible}
+#device{filter:none;display:flex;flex-direction:column;gap:14px}
+#device article{display:grid;grid-template-columns:minmax(0,1fr) clamp(265px,23vw,340px);align-items:center;gap:2%;padding:22px;border-radius:8px;color:#eff3ea;background:#142121}
+#device .well{width:100%;overflow-x:auto;padding:7px 0;scrollbar-color:#54706c #162724}
+#device svg.face{width:var(--scale);border-radius:3px;box-shadow:0 4px 6px #0006;overflow:hidden}
+.zoomed #device svg.face{min-width:calc(var(--width) * 6px)}
+#device h2{font-size:clamp(26px,2.25vw,40px);font-weight:760;letter-spacing:-.05em}
+#device h2 span{display:inline-block;font-size:.55em;letter-spacing:-.02em;color:#9be7ce;margin-left:10px}
+#device .tag{font:600 12px/1.6 var(--mono);letter-spacing:.035em;text-transform:uppercase;color:#add2cc}
+#device .pick{color:#ffcb6b}
+#device p{font-size:15px;line-height:1.44;margin:12px 0;color:#d4dfd9}
+#device dl{display:grid;grid-template-columns:1fr auto;margin:15px 0 0;font:14px/1.45 "Helvetica Neue",Arial}
+#device dt,#device dd{padding:6px 0;border-top:1px solid #354746;margin:0}
+#device dt{color:#afc7c1}
+#device dd{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+#device dd:last-child{color:#97e3c9}
+aside{margin:12px 0;border-radius:6px}
+#hint{margin:10px 0}
+#voiceTools{margin:12px 0}
+#guide{margin:12px 0}
+#guide p{max-width:95ch;margin:8px 0}
+#guide a{color:inherit}
+#device .control[role=slider]{touch-action:pan-x}
+@media(max-width:1090px){
+  #device article{padding:14px;grid-template-columns:minmax(0,1fr) 230px}
+  #device p,#device dl{font-size:13px;margin:6px 0}
+  #device dt,#device dd{padding:3px 0}
+  #device .tag{font-size:11px}
+}
+@media(max-width:830px){
+  #device article{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+  #device .facts{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+  #device dl{grid-column:2;grid-row:1/4;margin:0;align-content:center}
+  #device .well{padding:0 0 4px}
+  header{gap:10px;justify-content:flex-start}
+  #sizes button{padding:0 8px;font-size:12px}
+  #device h2{font-size:23px}
+  #sizes span{display:none}
+  .studyOptions{font-size:13px}
+  .transport,.toolset{gap:5px}
+  #tempo{display:none}
+}
+@media(max-width:550px){
+  main{width:96%}header{padding:10px 0}
+  #sizes{gap:4px}#sizes button{font-size:11px;padding:0 6px}
+  #device article{padding:10px;border-radius:5px}
+  #device .facts{display:block}#device h2{font-size:21px}
+  #device .tag{font-size:10px}#device dl{font-size:12px}
+  #preset{width:148px}
+  .toolbar button{font-size:11px;padding:0 7px;min-height:30px}
+  #device .well{padding:0}
+  #device svg.face{box-shadow:none}
+}
+#device .paired{display:block;padding:18px}
+.pair{display:grid;align-items:start}
+#device .pair svg.face{width:100%;min-width:0}
+#device .fracas text{font-weight:750;letter-spacing:0}
+#device .fracas .mono{font-family:Menlo,monospace}
+#device .total{font-size:14px;line-height:1.55;color:#bececa;padding-top:8px}
+.total b{color:#98e8d0}
+.zoomed .pair{width:calc(var(--width) * 5px)}
+@media(max-width:600px){#device .paired{padding:9px}#device .total{font-size:13px}}
+</style>
+</head>
+<body><main>
+<header>
+<h1>BAMBAM <span>Core widths</span></h1>
+<nav id="sizes" aria-label="Compare Core widths">
+<button data-hp="0" aria-pressed="true">Compare</button>
+<button data-hp="48">48 HP</button><button data-hp="42">42 HP</button><button data-hp="36">36 HP</button>
+<span>Originals</span><button data-hp="54">54 HP</button><button data-hp="40">40 HP</button>
+</nav>
+</header>

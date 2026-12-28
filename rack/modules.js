@@ -803,6 +803,7 @@ window.RACK_CATALOGUE = {
       "subject": "percussion",
       "prototypes": [
         "bambam-fracas",
+        "bambam-widths",
         "fracas-widths",
         "bambam-plus",
         "bambam-lab",
@@ -846,6 +847,7 @@ window.RACK_CATALOGUE = {
       "subject": "percussion",
       "prototypes": [
         "bambam-fracas",
+        "bambam-widths",
         "fracas-widths",
         "bambam-plus",
         "bambam-signal-flow"
@@ -2021,6 +2023,17 @@ window.RACK_CATALOGUE = {
         "fracas"
       ],
       "preview": "previews/bambam-fracas.webp"
+    },
+    {
+      "id": "bambam-widths",
+      "title": "BAMBAM Core · Play 48, 42 and 36 HP panels with Fracas",
+      "subject": "percussion",
+      "href": "prototypes/percussion/bambam-widths.html",
+      "modules": [
+        "bambam",
+        "fracas"
+      ],
+      "preview": "previews/bambam-widths.webp"
     },
     {
       "id": "fracas-widths",

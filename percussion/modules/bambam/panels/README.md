@@ -18,6 +18,24 @@ One trigger starts a punch, a bass tail and a texture. Core plays all three on i
 
 **[Try Reanimated with Side selected](../../../prototypes/bambam-fracas.html#reanimated).** On the factory map, M3 and silver encoder 1 both control B Widen. Turn up Side Drive on 2 and then change to Edit A. The five silver encoders now control A. M3 still controls B. [Hear the comparison](../audio/side-comparison.wav).
 
+## Three smaller Core panels
+
+[Play all three at one scale](../../../prototypes/bambam-widths.html) · [Play the 64 HP pair](../../../prototypes/bambam-widths.html?core=42&fx=22) · [Compare the drawings](output/BAMBAM-widths.png) · [See the 64 HP pair](output/BAMBAM-64HP.png) · [Print the five A4 sheets](output/pdf/BAMBAM-widths.pdf)
+
+Start a loop and turn a pot on any panel. The three drawings use the same player, patch, screen view and shaft positions. Choose one Core width to play it with Fracas. The selector offers all four Fracas widths, including the revised 24 HP with both SAG knobs. The 54 HP Scope and 40 HP Compact are the original references. Rackapp still opens the original pair by default.
+
+The three proposals retain all 18 fixed pots, four performance pots, five push encoders, 15 keys and 16 jacks. Every screen shows the waveform and the five values above the encoders. Width and FX Detune remain stereo controls for the whole instrument. The numbers below are minimum edge gaps for each kind of control, with 10 mm cable heads.
+
+| Core | With 22 HP Fracas | Display | Pots | Encoders | Plugs | What to try |
+|---|---:|---|---:|---:|---:|---|
+| 48 HP | 70 HP | [4.3 inch](https://newhavendisplay.com/content/specs/NHD-4.3-480272EF-ASXP.pdf#page=4) | 7.50 mm | 9.01 mm | 5.04 mm | Keep the large waveform. Press the page keys while holding an encoder. |
+| 42 HP | 64 HP | [3.5 inch](https://newhavendisplay.com/content/specs/NHD-3.5-320240JF-ASXP.pdf#page=4) | 9.00 mm | 6.75 mm | 3.00 mm | Start here. Check Edit and Dry at the left of each row. M1–M4 still have 15 mm caps. |
+| 36 HP | 58 HP | [2.8 inch](https://newhavendisplay.com/content/specs/NHD-2.8-240320AF-CSXP-F.pdf#page=4) | 6.40 mm | 5.90 mm | 6.86 mm | Check the small readout and the page buttons above two staggered jack rows. Try 12 mm M caps. |
+
+The preliminary check uses the front views on page 4 of the linked Newhaven drawings, with the 2.8 inch part rotated. It reserves 0.2 mm around the display bodies in a centred 110 mm window. The lower jacks on the 36 HP plate turn sideways. The check uses Alpha single and PJ301M12 bounds from the panel library, provisional 14 × 15 mm encoder bodies and 7 mm square buttons (9 mm for Hit). Verify real parts, the display connector and flex bend, pixel legibility, the rail opening and hand access before cutting a panel. Print at 100% and check the 50 mm bars.
+
+The [builder](widths/build.mjs) combines the playable pair with the [Fracas drawings](../../../prototypes/fracas-widths.html). Regenerate the study after editing either source. From this folder, run `node widths/build.mjs`, `node widths/check.cjs --write` with playwright-core and Chrome, then `python3 widths/fit.py` with Pillow, ReportLab and pypdf. Use `node widths/build.mjs --check` to check the embedded source.
+
 ## Waveform study
 
 **Try Scope first.** The 54 HP Core replaces the small status display with a 95 × 54 mm window, about 4.3 inches diagonally. The default 28 HP Fracas brings the total to 82 HP. Select Compact at the top to play the 68 HP version with your edits intact. Select **Fracas · 28 HP** to compare the older 24 HP plate, for 78 or 64 HP total. Switching sizes preserves the sound, ongoing playback, encoder page and assignments. Compact lists the five settings vertically on a smaller display. Its waveform appears below the panel in the browser.
