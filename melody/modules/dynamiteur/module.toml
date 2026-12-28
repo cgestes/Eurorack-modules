@@ -1,0 +1,30 @@
+id = "dynamiteur"
+name = "Dynamiteur"
+hp = 20
+collection = "own"
+stage = "playable"
+expands = { of = "detonneur", side = "left" }
+desc = "Detonneur expander: twelve ways to end a phrase, and a kick with fills that follows the chords."
+rack = "The drawn front at true size. Its pads and knobs play on the page it shares with Detonneur."
+next = "Choose which fills stay, then an engine for the rack so its kick can play BAMBAM."
+hardware = "None. A proposal, with no circuit behind it."
+goesWith = "Detonneur over a rear ribbon, and BAMBAM or any kick with a pitch input"
+family = "detonneur"
+
+[[documents]]
+id = "dynamiteur"
+title = "Dynamiteur"
+path = "README.md"
+
+[[documents]]
+id = "detonneur"
+title = "Detonneur"
+path = "../detonneur/README.md"
+
+[[pictures]]
+path = "panel.png"
+caption = "The front. White strikes are the kick as written, gold ones are the fill, and the fuse burns where the bar is silent"
+
+[[pictures]]
+path = "rack.png"
+caption = "Dynamiteur, BAMBAM Core and Doseur fill an 84 HP row"

@@ -91,7 +91,7 @@ def jobs():
     yield "forge", lambda: flat(REPO / "voices/modules/forge/panel-assembled.png")
     yield "nocturne", lambda: flat(REPO / "clocks/modules/nocturne/Nocturne-8HP.png")
     # Written by melody/modules/detonneur/tests/browser.cjs --write.
-    for name in ("detonneur", "derailleur"):
+    for name in ("detonneur", "derailleur", "dynamiteur"):
         yield name, lambda name=name: flat(REPO / "melody/modules" / name / "panel.png")
     # The player draws both panels in one 101.3 mm wide picture, at 18 px per mm.
     yield "rastouille", lambda: flat(RASTOUILLE, (0, 0, 1456, 2312))

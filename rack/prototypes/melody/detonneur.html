@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DETONNEUR + DERAILLEUR · MODUL.ARCORE</title>
+<title>DETONNEUR + DERAILLEUR + DYNAMITEUR · MODUL.ARCORE</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.45 var(--font-sans,"Helvetica Neue",Arial,sans-serif);background:var(--background,#f0efe7);color:var(--foreground,#1c2440)}
@@ -14,10 +14,10 @@ button,select,input{font:inherit}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ring,#5668b8);outline-offset:2px}
 .bar label{display:flex;align-items:center;gap:7px;font-size:13px}.bar input{width:92px;accent-color:#c84322}
 #bpmText{min-width:62px;font-variant-numeric:tabular-nums}
-.rack{display:grid;grid-template-columns:243.54fr 121.62fr;gap:14px 2px;overflow-x:auto;padding:18px 14px;border-radius:var(--radius,8px);background:#24262a;outline:none}
-.side{grid-column:1/3;color:#f2f0e8}
-@media(max-width:1180px){.rack{grid-template-columns:50% 1fr;gap:14px 16px}#device{grid-column:1/3}.side{grid-column:auto}}
-#device,#device2{filter:drop-shadow(0 3px 5px #0009)}.zoomed{grid-template-columns:1700px 849px}.zoomed #device{grid-column:auto}.zoomed .side{grid-column:1/3}
+.rack{display:grid;grid-template-columns:101.3fr 142.24fr 121.62fr;gap:14px 2px;overflow-x:auto;padding:18px 14px;border-radius:var(--radius,8px);background:#24262a;outline:none}
+#device{grid-column:1/3}.side{grid-column:2/4;color:#f2f0e8;padding-left:14px;align-self:center}
+@media(max-width:1180px){.rack{grid-template-columns:121.62fr 101.3fr;gap:14px 2px}.side{grid-column:1/3;padding:0}}
+#device,#device2,#device3{filter:drop-shadow(0 3px 5px #0009)}.zoomed{grid-template-columns:707px 991px 849px}.zoomed .side{grid-column:2/4}
 svg.face{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
 #screen text{font-family:Menlo,Consolas,monospace;letter-spacing:0}
 #screen{pointer-events:none}#screen text{font-weight:600}
@@ -30,7 +30,7 @@ svg.face{display:block;width:100%;height:auto;user-select:none;-webkit-user-sele
 @media(min-width:1000px){body.standalone main{width:min(1500px,96%);margin:18px auto}}
 #ruler{display:none}
 @page{size:A4 landscape;margin:0}
-@media print{body{background:#fff}main>*:not(.rack):not(#ruler){display:none}main,.rack{margin:0;padding:0;background:none;width:auto;overflow:visible}.rack{display:block;margin:20mm 0 0 26mm}.side{display:none}#device,#device2{filter:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}#device{width:243.54mm}#device2{width:121.62mm;break-before:page;margin-top:20mm}#ruler{display:block;margin:8mm 0 0 26mm;width:50mm;border:solid #000;border-width:0 .3mm .3mm;font-size:9pt;text-align:center;color:#000}}
+@media print{body{background:#fff}main>*:not(.rack):not(#ruler){display:none}main,.rack{margin:0;padding:0;background:none;width:auto;overflow:visible}.rack{display:block;margin:20mm 0 0 26mm}.side{display:none}#device,#device2,#device3{filter:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}#device{width:243.54mm}#device2{width:121.62mm;break-before:page;margin-top:20mm}#device3{width:101.3mm;break-before:page;margin-top:20mm}#ruler{display:block;margin:8mm 0 0 26mm;width:50mm;border:solid #000;border-width:0 .3mm .3mm;font-size:9pt;text-align:center;color:#000}}
 @media(prefers-reduced-motion:no-preference){.cap{transition:fill .08s}}
 </style></head>
 <body><main>
@@ -40,10 +40,10 @@ svg.face{display:block;width:100%;height:auto;user-select:none;-webkit-user-sele
 <label>Kick <select id="kick" aria-label="Kick pattern"></select></label>
 <label>Volume <input id="vol" type="range" min="0" max="100" value="55"></label>
 <button id="midi">Save MIDI</button><button id="zoom" aria-pressed="false">Enlarge</button><button id="print">Print 1:1</button></div>
-<div class="rack" tabindex="-1"><div id="device"></div><div id="device2"></div>
+<div class="rack" tabindex="-1"><div id="device"></div><div id="device2"></div><div id="device3"></div>
 <div class="side"><section class="read" aria-live="polite"><b id="part"></b><output id="value"></output><p id="detail"></p></section>
-<div class="try"><button data-try="tour">Hear every effect</button><button data-try="set">Hear a short set</button><button data-try="density">Uncover a tune</button><button data-try="pull">Change the chords under it</button><button data-try="duet">Play in the gaps</button><button data-try="canon">Tighten a canon</button></div></div></div>
-<p class="hint">The three letter rows of the keyboard are the pads: QWER, ASDF, ZXCV, and G for Loop. 1 2 3 choose the voices. Double-click an effect knob to centre it. Drag knobs up and down, Shift for fine moves. Space starts and stops. Hold an encoder half a second to give its setting to M1–M4. Hold NEW to go back to the tune before. The synths and the kick are stand-ins for your own modules.</p>
+<div class="try"><button data-try="tour">Hear every effect</button><button data-try="set">Hear a short set</button><button data-try="fills">Hear every fill</button><button data-try="phrases">Let the dice end the phrases</button><button data-try="density">Uncover a tune</button><button data-try="pull">Change the chords under it</button><button data-try="duet">Play in the gaps</button><button data-try="canon">Tighten a canon</button></div></div></div>
+<p class="hint">The three letter rows of the keyboard are the pads. QWER, ASDF and ZXCV play Derailleur, with G for Loop and 1 2 3 for its voices. TYUI, HJKL and BNM, play Dynamiteur. Double-click a knob with a white centre mark to centre it. Drag knobs up and down, Shift for fine moves. Space starts and stops. Hold an encoder half a second to give its setting to M1–M4. Hold NEW to go back to the tune before. The synths and the kick are stand-ins for your own modules.</p>
 <div id="ruler">50 mm</div>
 </main>
 <script id="engine">
@@ -254,9 +254,12 @@ function buildSong(state,pass=0,kick=KICKS.Four){
       const next=onsets[(i+1)%onsets.length],room=mod(next-t-1,total)+1;
       length[t]=slide[next]&&room<=16?room:Math.min(room*.97,gateSteps(q.length));
     });
-    return {...cut,midi,degree,slide,length,chordal,pulled,seed,onsets,n:voice.n,pos:voice.pos};
+    return {...cut,midi,degree,slide,length,chordal,pulled,seed,onsets,n:voice.n,pos:voice.pos,gate:gateSteps(q.length)};
   });
-  return {parts,L,total,chords,hit,lanes,pass,scaleAt};
+  // The kick's own notes, for DYNAMITEUR: the home note between E♭1 and D2, and each chord's root at its nearest.
+  const home=27+mod(g.key-3,12),kickAt=t=>{const up=scale[chords[t].degree];return home+(up>6?up-12:up)};
+  const inScale=m=>scale.includes(mod(m-g.key,12));
+  return {parts,L,total,chords,hit,lanes,pass,scaleAt,home,kickAt,inScale};
 }
 const gateSteps=v=>.15*107**(v/100);
 
@@ -288,7 +291,13 @@ const PRESETS=[
   preset('Odd loops',118,1,[7,11,13],{changes:1,scale:1,key:7,each:3,bars:2,form:1},
     {density:43,steps:7,span:40,pull:80,length:45,line:4,register:-1,rhythm:1,ending:0},
     {density:45,steps:11,span:55,pull:50,length:40,line:1,register:1,ending:0},
-    {density:38,steps:5,span:60,pull:100,length:25,line:2,register:2,rhythm:1,ending:0})
+    {density:38,steps:5,span:60,pull:100,length:25,line:2,register:2,rhythm:1,ending:0}),
+  // The kick is the bass here, as in the generator's frenchcore patches. Voice 1 rests.
+  {...preset('Tuned kick',200,0,[49,1204,88],{changes:2,each:2,bars:3,scale:0,key:9},
+    {density:25,offbeat:100,span:0,pull:100,length:30,kick:-100,line:4,register:-1},
+    {density:56,span:55,pull:70,length:42,rhythm:2,line:3,register:1,contrast:70,ending:6},
+    {density:30,offbeat:60,span:40,pull:100,length:18,line:2,register:2,with:2,timing:-80}),
+   on:[false,true,true],hard:true,dice:1540,blow:{every:3,break:70,land:1}}
 ];
 
 // ---- DERAILLEUR: twelve passes over a finished line ----------------------
@@ -517,6 +526,99 @@ class Derailleur{
     });
   }
 }
+// ---- DYNAMITEUR: how a phrase ends, on the kick and the voices ------------
+// Ported from the VOICE FX page of poc-melo-gen (lanefill.cpp, lanefill.inc).
+// A bar is sixteen steps: x strikes the note, y strikes it at INTERVAL, r rolls,
+// . holds what is sounding, _ is silence. The four numbers are how often the
+// frenchcore records counted there end a phrase this way: at the fourth bar, the
+// eighth, the sixteenth, and at the end of a section.
+const CELLS=[
+  ['Double','x...x...x...x.x.',[.48,.33,.31,.42]],['Lower','x...x.x.x...y...',[.10,.02,0,.07]],
+  ['Dotted','x..xx..xx..xx...',[0,0,0,.05]],['Eighths','x.x.x.x.x.x.x.x.',[.02,.07,0,0]],
+  ['Roll 4','x...x...x...rrrr',[.02,.02,.02,0]],['Roll 3','x...x...rrrrx...',[.03,0,0,0]],
+  ['Build','x...x.x.x.x.rrr_',[.03,0,.02,0]],['Melody','x...x.rrrrrrrrr_',[.01,0,0,.03]],
+  ['Drop','x...x...x...____',[.14,.22,.17,.38]],['Stop','x...____________',[.04,.22,.15,0]],
+  ['Ring','x...............',[0,0,0,0]],['Silent','________________',[.15,.13,.33,.05]]
+];
+const RATES=[['1/8',2],['1/8T',4/3],['1/16',1],['1/16T',2/3],['1/32',.5]],EVERY=[0,1,2,4,8,16],SIZES=[0,1,2,4,8],KICK=3;
+const blowHome={rate:2,interval:-5,step:0,decay:0,every:0,chance:60,break:0,size:0,pads:0,land:0};
+// A cell's own beats run from the first one that is not a plain kick to the end
+// of the bar. A longer SIZE plays that first beat again before them.
+const ownBeats=c=>{for(let b=0;b<4;b++)if(c.slice(4*b,4*b+4)!=='x...')return 4-b;return 1};
+function figure(cell,beats=0){
+  const c=CELLS[cell][1],own=ownBeats(c),n=beats||own;
+  return c.slice(16-4*own,20-4*own).repeat(Math.max(0,n-own))+c.slice(16-4*Math.min(n,own));
+}
+const sounds=(e,T)=>e&&e.t+e.len*1.04>=T; // the note, or the gap a gate leaves before the next
+class Dynamiteur{
+  constructor(dice=0){this.pools=[[],[]];this.dice=[dice];this.stop()}
+  stop(){this.held=[];this.tapped=null;this.live=null;this.now=null}
+  roll(){this.dice.push((this.dice.at(-1)*31+17)%99991)}
+  back(){if(this.dice.length>1)this.dice.pop()}
+  // Which pads the dice may pick, for the phrases (0) and the ends of sections (1). None means all.
+  choose(which,cell){const p=this.pools[which],i=p.indexOf(cell);i<0?p.push(cell):p.splice(i,1)}
+  // Tap a pad: it plays this bar out. Hold it: every bar, until you let go. The last one pressed wins.
+  press(cell){this.held.push({cell,until:null})}
+  release(cell,tap){const i=this.held.findIndex(e=>e.cell===cell);if(i<0)return;const [e]=this.held.splice(i,1);if(tap)this.tapped=e}
+  hand(){return this.held.at(-1)||this.tapped}
+  lay(cell,bar,beats){const chars=figure(cell,beats);return {cell,chars,to:bar*16+16,from:bar*16+16-chars.length}}
+  // What the dice put at the end of this bar.
+  plan(song,bar,set){
+    const bars=song.total/16,count=song.pass*bars+bar+1,every=EVERY[set.every],luck=k=>draw(this.dice.at(-1),300,bar,k);
+    const ends=(bar+1)*16%song.L===0&&luck(0)*100<set.break;
+    if(!ends&&!(every&&count%every===0&&luck(1)*100<set.chance))return null;
+    const place=ends?3:count%16===0?2:count%8===0?1:0,pool=this.pools[ends?1:0],list=pool.length?pool:CELLS.map((_,i)=>i);
+    const counted=list.map(i=>CELLS[i][2][place]),sum=counted.reduce((a,b)=>a+b,0),share=sum?counted:list.map(()=>1);
+    let r=luck(2)*(sum||list.length),k=0;while(k<list.length-1&&(r-=share[k])>=0)k++;
+    while(k&&!share[k])k--;
+    return this.lay(list[k],bar,SIZES[set.size]);
+  }
+  // The fill over step T: a pad under a finger first, then the dice.
+  at(song,T,set){
+    const b=Math.floor(T/16),l=this.live;
+    if(l&&l.bar===b)return T>=l.start?this.lay(l.cell,b,Math.min(4,SIZES[set.size])):null;
+    const long=SIZES[set.size]>4&&(b+1)*16%song.L&&this.plan(song,b+1,set);
+    return long&&T>=long.from?long:this.plan(song,b,set);
+  }
+  // The kick as Detonneur hears it, with a note.
+  kick(song,T,set){
+    if(!song.hit[T])return null;
+    let gap=1;while(gap<16&&!song.hit[mod(T+gap,song.total)])gap++;
+    return {t:T,off:0,len:gap*.97,gap,midi:set.land?song.kickAt(T):song.home,vel:1,slide:0};
+  }
+  // One lane under a fill, on one step. note(v,t) is the lane as it was. Null leaves it alone.
+  play(song,v,T,fill,set,note,fresh){
+    const i=T-fill.from,c=fill.chars,n=c.length;if(i<0)return null;
+    const last=t=>{for(let k=0;k<song.total;k++){const e=note(v,mod(t-k,song.total));if(e)return {...e,t:t-k}}return null};
+    const until=k=>{while(k<n&&c[k]==='.')k++;return k},gate=v===KICK?1e9:song.lanes[v].gate;
+    if(c[i]==='_')return [{choke:1}];
+    if(c[i]==='.'){const e=v===KICK&&(i===0||fresh)&&last(T-1);return e&&sounds(e,T)?[{hold:until(i)-i-.03}]:[]}
+    const base=v===KICK?{midi:set.land?song.kickAt(T):song.home,vel:1}:last(T);if(!base)return [];
+    const strike=(off,len,move,vel)=>{
+      let midi=base.midi+move;
+      if(v===KICK)midi=clamp(midi,16,72);else{midi=clamp(midi,24,103);while(!song.inScale(midi))midi+=move<0?-1:1} // the voices stay in the scale
+      return {off,len:Math.min(len*.97,gate),midi,vel:base.vel*vel,slide:0,cell:fill.cell};
+    };
+    if(c[i]!=='r')return [strike(0,until(i+1)-i,c[i]==='y'?set.interval:0,1)];
+    let s=i,e=i;const line=k=>(fill.from+k)%16===0; // a roll starts over at the bar line
+    while(s&&c[s-1]==='r'&&!line(s))s--;do e++;while(e<n&&c[e]==='r'&&!line(e));
+    const d=RATES[set.rate][1],out=[];
+    for(let k=Math.ceil((i-s)/d-1e-6);s+k*d<Math.min(i+1,e)-1e-6;k++){const at=s+k*d,end=at+d<e-1e-6?at+d:until(e);out.push(strike(Math.max(0,at-i),end-at,set.interval+k*set.step,(1-set.decay/100)**k))}
+    return out;
+  }
+  // n counts every step since Start, T is the place in the song. lists are the three voices as Derailleur left them.
+  step(n,T,song,lists,set,aim,note){
+    const slot=T%16;
+    for(const e of [...this.held,this.tapped])if(e)e.until??=n-slot+15+(slot>11?16:0); // a tap on the last beat runs on through the next bar
+    if(this.tapped&&n>this.tapped.until)this.tapped=null;
+    const h=this.hand(),bar=T>>4,fresh=!!h&&(!this.live||this.live.cell!==h.cell);
+    this.live=h?{cell:h.cell,bar,start:fresh||this.live.bar!==bar?(fresh?T:bar*16):this.live.start}:null;
+    const fill=this.at(song,T,set),k=this.kick(song,T,set),out=[...lists,k?[k]:[]];
+    this.now=fill&&T>=fill.from?{cell:fill.cell,rise:(T-fill.from+1)/fill.chars.length}:null;
+    if(fill)for(let v=0;v<4;v++)if(aim[v]){const x=this.play(song,v,T,fill,set,v===KICK?(_,t)=>this.kick(song,t,set):note,fresh);if(x)out[v]=x}
+    return out;
+  }
+}
 </script>
 <script>
 'use strict';
@@ -582,14 +684,31 @@ const FXP={
  trill:['Trill',-100,100,two('Doubles','Trills'),'Right trills the long notes and puts a quick grace before the short ones. Left strikes notes twice in the space of one.'],
  grid:['When',0,2,v=>['Step','Beat','Bar'][v],'When a pad lands, and how much Loop repeats.']
 };
+const semi=v=>(v>0?'+':'')+v+' st';
+const BLOW={
+ rate:['Rate',0,4,v=>RATES[v][0],'How fast a roll strikes. Turn it while a roll plays.'],
+ interval:['Interval',-12,12,semi,'Where Lower lands and where the rolls start, counted from the note. The records mostly go down.'],
+ step:['Step',-7,7,semi,'How far each strike of a roll moves from the one before. At zero a roll stays on one note. Turned, it becomes a line.'],
+ decay:['Decay',0,100,pct,'How much quieter each strike of a roll is than the one before.'],
+ every:['Every',0,5,v=>EVERY[v]?EVERY[v]+(v>1?' bars':' bar'):'Off','How often the dice may end a phrase with a fill.'],
+ chance:['Chance',0,100,pct,'How often they do. On the records it is about 60% of fourth bars.'],
+ break:['Break',0,100,pct,'How often a section ends with a break. It goes before Every.'],
+ size:['Size',0,4,v=>SIZES[v]?SIZES[v]+(v>1?' beats':' beat'):'As drawn','How many beats a fill takes, counted back from the end of the bar.'],
+ pads:['Pads',0,2,v=>['Play','Fill','Break'][v],'Play: the pads play. Fill and Break: tap the ones the dice may pick, for phrases or for the ends of sections. With none chosen they pick from all twelve.'],
+ land:['Kick note',0,1,v=>['Key','Chord'][v],'Key: the kick stays on the home note. Chord: it follows the chords, so the kick is the bass.']
+};
+const CELLSAY=['A second kick on the last offbeat. The records do this most.','A double on beat two, and the last beat moved by Interval.','Threes against the beat.','Every eighth.',
+ 'A roll through the last beat.','A roll through the third beat.','Doubles, then a roll into the next bar.','A roll through most of the bar. Turn Step and it is a melody.',
+ 'The last beat is missing, so the next bar lands harder.','One kick, then nothing.','One kick, held through the bar.','A whole bar of nothing.'];
 const defs={};
 for(const [k,d] of Object.entries(SHARED))defs['g.'+k]=d;
 for(const [k,d] of Object.entries(FXP))defs['f.'+k]=d;
+for(const [k,d] of Object.entries(BLOW))defs['b.'+k]=d;
 for(let i=0;i<3;i++)for(const [k,d] of Object.entries(VOICE))defs[i+'.'+k]=d;
 const targets=Object.keys(defs);
-const owner=k=>k[0]==='g'||k[0]==='f'?-1:+k[0],toneOf=k=>owner(k)<0?cool:tones[owner(k)];
-const get=k=>{const [o,n]=k.split('.');return o==='g'?state.g[n]:o==='f'?fx[n]:state.v[o][n]};
-const put=(k,x)=>{const [o,n]=k.split('.'),d=defs[k];(o==='g'?state.g:o==='f'?fx:state.v[o])[n]=clamp(Math.round(o==='f'&&d[2]===100&&Math.abs(x)<5?0:x),d[1],d[2])}; // effect knobs click into the centre
+const owner=k=>/^[gfb]/.test(k)?-1:+k[0],toneOf=k=>owner(k)<0?cool:tones[owner(k)];
+const get=k=>{const [o,n]=k.split('.');return o==='g'?state.g[n]:o==='f'?fx[n]:o==='b'?blow[n]:state.v[o][n]};
+const put=(k,x)=>{const [o,n]=k.split('.'),d=defs[k];(o==='g'?state.g:o==='f'?fx:o==='b'?blow:state.v[o])[n]=clamp(Math.round(o==='f'&&d[2]===100&&Math.abs(x)<5?0:x),d[1],d[2])}; // effect knobs click into the centre
 const nameOf=k=>(owner(k)<0?'':LET[owner(k)]+' ')+defs[k][0];
 const show=k=>defs[k][3](get(k),owner(k));
 const place=k=>(get(k)-defs[k][1])/(defs[k][2]-defs[k][1]);
@@ -609,6 +728,7 @@ const home={play:['0.kick','1.kick','1.rhythm','1.line','2.copy'],macro:['g.vary
 let state=copyOf(PRESETS[0]),edit=1,page=1,view=0,wanted,learn=null,browse=-1,last=null;
 let slots=load(),shafts=slots.macro.map(()=>.5),past=[[],[],[]],queued=[null,null,null];
 let fx={...fxHome},rack=new Derailleur(),aim=[true,true,true],demo=null,demoAt=0,count=0,shownCount=0;
+let boom=new Dynamiteur(),blow={...blowHome},hits=[false,false,false,true],kicked=false;
 let song,pass=0,cursor=0,shown=0,running=false,zoom=false;
 function load(){
  try{const x=JSON.parse(localStorage.getItem('detonneur.slots.2'));if([...x.play,...x.macro].every(k=>defs[k])&&x.play.length===5&&x.macro.length===4)return x}catch{}
@@ -626,7 +746,7 @@ function alignShafts(){shafts=slots.macro.map(k=>place(k))}
 
 // ---- Panel layout, millimetres from the upper left ----------------------
 const controls=[];
-const add=(type,x,y,d,label,more={})=>controls.push({type,x,y,d,label,n:controls.length,...more});
+const add=(type,x,y,d,label,more={})=>controls.push({type,x,y,d,label,n:controls.length,face:0,...more});
 const ROW=[22.5,43.5,64.5],COL=[29,48,67,86,105],FIXED=['density','offbeat','span','pull','length'];
 ROW.forEach((y,i)=>{
  add('key',9.5,y,8.6,'Voice '+LET[i],{act:'edit',i});
@@ -655,23 +775,41 @@ GROUP.forEach((x,i)=>[['V/OCT','Pitch of voice '+LET[i]+'. It holds between note
 
 // ---- DERAILLEUR, 24 HP: a knob and a pad for every effect ------------------
 const HP2=24,W2=HP2*5.08-.3,PADX=[17,46.2,75.4,104.6],ROWY=[21.4,46.4,71.4],STAVEY=[31.8,56.8,81.8];
-const add2=(...a)=>{add(...a);controls[controls.length-1].two=true};
+const on=face=>(...a)=>{add(...a);controls[controls.length-1].face=face},add2=on(1),add3=on(2);
 FX.forEach((k,e)=>{
  const x=PADX[e%4],y=ROWY[e>>2];
  add2('pot',x-8,y,10,FXP[k][0]+' amount',{key:'f.'+k,centre:true});
  add2('key',x+6,y,8.4,FXP[k][0],{act:'fx',i:e});
 });
 for(let i=0;i<3;i++)add2('key',10+13.2*i,91.4,6.6,'Aim at voice '+LET[i],{act:'aim',i});
-add2('switch',54.8,91.4,6,'When',{key:'f.grid'});
+add2('switch',54.8,91.4,6,'When',{key:'f.grid',names:['STEP','BEAT','BAR']});
 add2('key',73.6,91.4,6.6,'Loop',{act:'fx',i:LOOP});
 [['dice','Dice'],['keep','Keep'],['clear','Clear']].forEach(([act,label],i)=>add2('key',86.8+13.2*i,91.4,6.6,label,{act}));
 ['1','2','3'].forEach((n,i)=>{
- add2('jack',7.2+26.8*i,JACKY,10,'ROW '+n,{two:true,tip:'Nothing patched, the lit pads of row '+n+' simply play. With a cable they play only while the gate is high. Try a divided clock from Tapage.'});
- add2('jack',20.6+26.8*i,JACKY,10,'CV '+n,{two:true,tip:'Adds to the knobs of the lit pads in row '+n+'. Both directions, through the centre.'});
+ add2('jack',7.2+26.8*i,JACKY,10,'ROW '+n,{tip:'Nothing patched, the lit pads of row '+n+' simply play. With a cable they play only while the gate is high. Try a divided clock from Tapage.'});
+ add2('jack',20.6+26.8*i,JACKY,10,'CV '+n,{tip:'Adds to the knobs of the lit pads in row '+n+'. Both directions, through the centre.'});
 });
 add2('jack',87.6,JACKY,10,'LOOP',{tip:'A gate holds Loop.'});
 add2('jack',101,JACKY,10,'DICE',{tip:'A trigger throws the dice: the same effects pick other notes. Try PTN from Tapage.'});
 add2('jack',114.4,JACKY,10,'ANY',{out:true,tip:'High while any effect is on. Patch it to open a reverb or a send.'});
+
+// ---- DYNAMITEUR, 20 HP: a pad for every fill, in rows of hits, rolls and silences ----
+const HP3=20,W3=HP3*5.08-.3,CELLX=[11.6,28.8,46,63.2],KNOBX=[79.6,93.4],KNOBY=[21.1,39.3,57.5,75.7];
+CELLS.forEach(([name],i)=>add3('key',CELLX[i%4],ROWY[i>>2],9,name,{act:'cell',i}));
+['rate','interval','step','decay'].forEach((k,i)=>add3('pot',KNOBX[0],KNOBY[i],9,BLOW[k][0],{key:'b.'+k,centre:BLOW[k][1]<0}));
+['every','chance','break','size'].forEach((k,i)=>add3('pot',KNOBX[1],KNOBY[i],9,BLOW[k][0],{key:'b.'+k}));
+for(let i=0;i<4;i++)add3('key',8.2+12*i,91.4,6.6,i<3?'Fills on voice '+LET[i]:'Fills on the kick',{act:'lane',i});
+add3('switch',61.5,91.4,6,'Pads',{key:'b.pads',names:['PLAY','FILL','BREAK']});
+add3('switch',79.6,91.4,6,'Kick note',{key:'b.land',names:['KEY','CHORD']});
+add3('key',93.4,91.4,6.6,'Dice',{act:'throw'});
+add3('jack',8,JACKY,10,'NOW',{tip:'While the gate is high, the dice play a fill. Patch a button, or a slow gate from Tapage.'});
+add3('jack',21.4,JACKY,10,'RATE',{tip:'Adds to Rate. A slow ramp speeds a roll up.'});
+[['V/OCT','The note of the kick at 1 V/oct: the home note or the root of the chord, moved by the fill. Patch it to the pitch of a kick drum.'],
+ ['GATE','The kick with its fills. Every strike of a roll is a gate, and a silence is a silence. It stays high until the next kick, for kicks that hold.'],
+ ['ACC','How hard each kick lands. Decay makes it fall through a roll.'],
+ ['FILL','High for as long as a fill lasts. Patch it to a drive, a send or a mute.'],
+ ['RISE','Climbs from the start of a fill to its end, then drops. Patch it to the drive or the sweep of the kick. In the Tuned kick patch it opens the drive.']
+].forEach(([name,tip],i)=>add3('jack',40+13.4*i,JACKY,10,name,{out:true,tip}));
 
 // ---- Drawing: black mask, bare gold, white silk --------------------------
 const rect=(x,y,w,h,fill,r=0,more='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" ${more}/>`;
@@ -731,9 +869,9 @@ function drawPanel(){
  PAGES.forEach((p,i)=>s+=din(p.name.toUpperCase(),151+16*i,97,2));
  for(let i=0;i<4;i++)s+=din('ABCD'[i],121+13*(i%2)-6,81.8+11.4*(i>>1),2.7);
  GROUP.forEach((x,i)=>{s+=din(LET[i],x-9.6,JACKY,4.3)+`<g class="led" data-led="${i}" transform="translate(${x-9.6} ${JACKY-6.6})">${circ(0,0,1.55,'none',`stroke="${GOLD}" stroke-width=".22"`)+circ(0,0,1.05,'#3b2913','class="lamp"')}</g>`});
- s+=controls.filter(c=>!c.two).map(drawControl).join('');
+ s+=controls.filter(c=>c.face===0).map(drawControl).join('');
  s+=`<g transform="translate(${W/2-14} 118)">${LOGO}</g><g id="screen" transform="translate(143.5 12.8) scale(.125)"></g></svg>`;
- $('#device').innerHTML=s;drawSecond();
+ $('#device').innerHTML=s;drawSecond();drawThird();
  controls.forEach(c=>{c.el=$(`[data-n="${c.n}"]`)});
 }
 function drawControl(c){
@@ -751,14 +889,14 @@ function drawControl(c){
    s+=`<g transform="scale(${R})"><use href="#white"/></g>`+circ(0,0,R*.55,'none','stroke="#a9a391" stroke-width=".18"')+circ(0,0,R+1.1,'none',`stroke="${GOLD}" stroke-width=".24" stroke-dasharray=".24 ${(2*Math.PI*(R+1.1)/24-.24).toFixed(3)}"`)+circ(0,0,R+1.9,'none',`class="halo" stroke="${WHITE}" stroke-width=".3"`);
   }else if(c.type==='switch'){
    s+=circ(0,0,4.4,MASK)+`<path d="M0 -4.1L3.55 -2.05V2.05L0 4.1L-3.55 2.05V-2.05Z" fill="url(#metal)" stroke="#5a5e5b" stroke-width=".12"/>`+circ(0,0,2.5,'#4d514e')+circ(0,0,2.1,'#0e0f0f')+`<g class="lever">${rect(-1.05,-5,2.1,5.6,'url(#metal)',1.05,'stroke="#5a5e5b" stroke-width=".12"')}</g>`;
-   s+=din('STEP',-7.4,5.6,2)+din('BEAT',0,5.6,2)+din('BAR',7,5.6,2)+circ(0,0,5.4,'none',`class="halo" stroke="${WHITE}" stroke-width=".3"`);
+   s+=c.names.map((t,i)=>din(t,c.names.length>2?[-7.4,0,7][i]:[-4.4,5][i],5.6,2)).join('')+circ(0,0,5.4,'none',`class="halo" stroke="${WHITE}" stroke-width=".3"`);
   }else if(c.type==='jack'){
    s+=circ(0,0,5.15,MASK)+'<use href="#socket"/>';
-   s+=c.out?circ(0,0,4.95,'none',`stroke="${GOLD}" stroke-width=".25"`)+circ(0,0,5.6,'none',`stroke="${GOLD}" stroke-width=".25"`)+rect(-3.9,-8.75,7.8,2.9,GOLD,.25)+din(c.label,0,-7.3,1.9,MASK,.22):din(c.label,0,-7.3,c.two?1.8:1.9);
+   s+=c.out?circ(0,0,4.95,'none',`stroke="${GOLD}" stroke-width=".25"`)+circ(0,0,5.6,'none',`stroke="${GOLD}" stroke-width=".25"`)+rect(-3.9,-8.75,7.8,2.9,GOLD,.25)+din(c.label,0,-7.3,1.9,MASK,.22):din(c.label,0,-7.3,c.face===1?1.8:1.9);
    s+=circ(0,0,6.15,'none',`class="halo" stroke="${WHITE}" stroke-width=".3"`);
   }else{
    s+=circ(0,.15,R+.35,'#000')+circ(0,0,R+.95,'none',`class="ring" stroke="${GOLD}" stroke-width=".28"`)+circ(0,0,R+.1,'#2a2a28')+circ(0,0,R-.25,'url(#off)','class="cap"');
-   if(c.act==='edit'||c.act==='aim')s+=circ(0,0,R-.25,'url(#coal)')+din(LET[c.i],0,0,c.act==='aim'?3:3.9);
+   if(['edit','aim','lane'].includes(c.act))s+=circ(0,0,R-.25,'url(#coal)')+din((LET+'K')[c.i],0,0,c.act==='edit'?3.9:3);
    if(c.act==='fx'&&c.i<LOOP)s+=[0,1,2].map(v=>circ(R+2.2,(v-1)*3,.95,'#3b2913',`class="dot" stroke="${GOLD}" stroke-width=".2"`)).join('');
    s+=circ(0,0,R+1.6,'none',`class="halo" stroke="${WHITE}" stroke-width=".3"`);
   }
@@ -797,8 +935,44 @@ function drawSecond(){
  s+=din('DERAILLEUR',W2/2,5.7,4.7,WHITE,.42)+rails();
  FX.forEach((k,e)=>s+=din(k.toUpperCase(),PADX[e%4]-1,ROWY[e>>2]-8.9,2.2));
  ['LOOP','DICE','KEEP','CLEAR'].forEach((t,i)=>s+=din(t,73.6+13.2*i,97,2));
- s+=din('VOICES',23.2,97,2)+controls.filter(c=>c.two).map(drawControl).join('')+`<g transform="translate(${W2/2-14} 118)">${LOGO}</g></svg>`;
+ s+=din('VOICES',23.2,97,2)+controls.filter(c=>c.face===1).map(drawControl).join('')+`<g transform="translate(${W2/2-14} 118)">${LOGO}</g></svg>`;
  $('#device2').innerHTML=s;
+}
+// The illustration: a fuse through the twelve fills. White strikes are the kick as written, gold ones
+// are what the fill adds, rings are the kicks it takes away. Where the bar is silent the fuse is burnt.
+function fuse(){
+ const X0=.6,XR=71.4,XL=2.6,r=2.6,pts=[],[a,b,c]=STAVEY,go=(x,y)=>pts.push([x,y]),turn=(cx,cy,from,to)=>times(21,i=>{const t=(from+(to-from)*i/20)*Math.PI/180;go(cx+r*Math.cos(t),cy+r*Math.sin(t));return ''});
+ for(let x=X0;x<XR-r;x+=.2)go(x,a);turn(XR-r,a+r,-90,0);for(let y=a+r;y<b-r;y+=.2)go(XR,y);turn(XR-r,b-r,0,90);
+ for(let x=XR-r;x>XL+r;x-=.2)go(x,b);turn(XL+r,b+r,-90,-180);for(let y=b+r;y<c-r;y+=.2)go(XL,y);turn(XL+r,c-r,180,90);
+ for(let x=XL+r;x<XR-.4;x+=.2)go(x,c);
+ const at=(i,k)=>CELLX[i%4]-6.96+.87*k,burnt=[];
+ CELLS.forEach(([,bar],i)=>{let k=bar.indexOf('_');if(k>=0){while(k>0&&bar[k-1]==='_')k--;burnt.push([at(i,k),i%4===3&&i>>2===2?99:at(i,16),STAVEY[i>>2],16-k])}});
+ let s='',run=0,strands=['',''],pen=false;
+ pts.forEach(([x,y],i)=>{
+  const [px,py]=pts[Math.max(0,i-1)],[nx,ny]=pts[Math.min(pts.length-1,i+1)],d=Math.hypot(nx-px,ny-py)||1;run+=Math.hypot(x-px,y-py);
+  if(burnt.some(([l,h,Y])=>Math.abs(y-Y)<.1&&x>l&&x<h)){pen=false;return}
+  [1,-1].forEach((q,j)=>{const w=.52*q*Math.sin(run*2.1);strands[j]+=(pen?'L':'M')+(x-(ny-py)/d*w).toFixed(2)+' '+(y+(nx-px)/d*w).toFixed(2)});pen=true;
+ });
+ s+=wire2(strands[0],.2)+wire2(strands[1],.2);
+ for(const [x,,y,n] of burnt)if(n>1)s+=times(8,i=>{const t=i*45*Math.PI/180,q=i%2?1.15:1.75,X=x+.44;return i===4?'':line((X+.4*Math.cos(t)).toFixed(2),(y+.4*Math.sin(t)).toFixed(2),(X+q*Math.cos(t)).toFixed(2),(y+q*Math.sin(t)).toFixed(2),GOLD,.24)});
+ CELLS.forEach(([,bar],i)=>[...bar].forEach((ch,k)=>{
+  const x=at(i,k+.5).toFixed(2),y=STAVEY[i>>2],edge=`stroke="${MASK}" stroke-width=".3" paint-order="stroke"`;
+  if(ch==='x')s+=circ(x,y,k%4?.62:.78,k%4?GOLD:WHITE,edge);
+  if(ch==='y')s+=circ(x,y+1.5,.8,GOLD,edge);
+  if(ch==='r')s+=circ(x,y,.44,GOLD,edge);
+  if(k%4===0&&(ch==='.'||ch==='_'&&k!==bar.indexOf('_')||ch==='y'))s+=circ(x,y,.62,ch==='_'?'none':MASK,`stroke="${WHITE}" stroke-width=".18"`);
+ }));
+ return s;
+}
+function drawThird(){
+ let s=`<svg class="face" viewBox="0 0 ${W3} ${H}" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Dynamiteur front panel">`+rect(0,0,W3,H,MASK,.4);
+ for(const cx of [7.5,7.5+(HP3-3)*5.08])for(const cy of [3,125.5])s+=`<g transform="translate(${cx.toFixed(2)} ${cy})"><use href="#bolt"/></g>`;
+ s+=din('DYNAMITEUR',W3/2,5.7,4.7,WHITE,.42)+fuse();
+ CELLS.forEach(([name],i)=>s+=din(name.toUpperCase(),CELLX[i%4],ROWY[i>>2]-8.9,2.2));
+ controls.filter(c=>c.face===2&&c.type==='pot').forEach(c=>s+=din(c.label.toUpperCase(),c.x,c.y-8.6,2));
+ s+=din('VOICES',26.2,97,2)+din('KICK',79.6,84.4,2)+din('DICE',93.4,97,2)+din('K',30.4,JACKY,4.3)+`<g class="led" data-led="3" transform="translate(30.4 ${JACKY-6.6})">${circ(0,0,1.55,'none',`stroke="${GOLD}" stroke-width=".22"`)+circ(0,0,1.05,'#3b2913','class="lamp"')}</g>`;
+ s+=controls.filter(c=>c.face===2).map(drawControl).join('')+`<g transform="translate(${W3/2-14} 118)">${LOGO}</g></svg>`;
+ $('#device3').innerHTML=s;
 }
 function lamp(c){ // off, dim or lit, and whether its gold ring is closed
  const part=song.parts[Math.floor(shown/song.L)],a=c.act;
@@ -807,6 +981,9 @@ function lamp(c){ // off, dim or lit, and whether its gold ring is closed
  if(a==='new')return [queued[c.i]!==null?'lit':'dim',true];
  if(a==='page')return [page===c.i?'lit':'off',false];
  if(a==='aim')return ['off',aim[c.i]];
+ if(a==='lane')return ['off',hits[c.i]];
+ if(a==='throw')return [boom.dice.length>1?'dim':'off',false];
+ if(a==='cell'){const pool=boom.pools[blow.pads===2?1:0];return [boom.now?.cell===c.i?'lit':boom.hand()?.cell===c.i?'dim':'off',!!(blow.pads||blow.every)&&(!pool.length||pool.includes(c.i))]}
  if(a==='dice')return [rack.dice.length>1?'dim':'off',false];
  if(a==='keep')return [rack.kept[part.letter]?'lit':'off',!!rack.kept[part.letter]];
  if(a==='clear')return [rack.any()||rack.want.some(w=>w.on)?'dim':'off',false];
@@ -817,10 +994,11 @@ function lamp(c){ // off, dim or lit, and whether its gold ring is closed
 function lamps(){
  for(const c of controls)if(c.type==='key'){
   const [level,ring]=lamp(c);c.el.querySelector('.cap').setAttribute('fill',`url(#${level})`);c.el.querySelector('.ring').style.opacity=ring?1:0;
-  if(c.act!=='new')c.el.setAttribute('aria-pressed',String(c.act==='edit'||c.act==='aim'?ring:level==='lit'));
+  if(c.act!=='new')c.el.setAttribute('aria-pressed',String(['edit','aim','lane'].includes(c.act)||c.act==='cell'&&blow.pads?ring:level==='lit'));
  }
  for(const c of controls)if(c.act==='fx'&&c.i<LOOP)c.el.querySelectorAll('.dot').forEach((d,v)=>d.setAttribute('fill',rack.on(c.i,v)?'#ffd676':'#3b2913'));
  for(let v=0;v<3;v++)$(`[data-led="${v}"] .lamp`).setAttribute('fill',running&&state.on[v]&&sounding(song.lanes[v],shown)?'#ffd676':'#3b2913');
+ $('[data-led="3"] .lamp').setAttribute('fill',running&&kicked?'#ffd676':'#3b2913');
 }
 function paint(){
  const keys=pageKeys();
@@ -828,7 +1006,7 @@ function paint(){
   if(c.type==='pot'||c.type==='macro'){
    const u=c.type==='pot'?place(c.key):shafts[c.i];
    c.el.querySelector('.pointer').setAttribute('transform',`rotate(${u*270-135})`);aria(c,c.key||slots.macro[c.i]);
-  }else if(c.type==='switch'){c.el.querySelector('.lever').setAttribute('transform',`rotate(${(fx.grid-1)*62})`);aria(c,c.key)}
+  }else if(c.type==='switch'){c.el.querySelector('.lever').setAttribute('transform',`rotate(${place(c.key)*124-62})`);aria(c,c.key)}
   else if(c.type==='encoder')aria(c,keys[c.i]);
  }
  screen();
@@ -843,7 +1021,7 @@ function screen(){
  s+=txt(16,28,VIEWS[view].toUpperCase(),22,cream,'','start');
  for(let v=0;v<3;v++){const x=128+v*116;s+=circ(x,21,6,state.on[v]?tones[v]:'#3a3f46')+txt(x+13,28,queued[v]!==null?'→ '+queued[v]:state.seeds[v],19,state.on[v]?tones[v]:'#747a82','','start')}
  const mac=last?.type==='macro'?last.i:-1;
- const busy=[...FX,'loop'].filter((_,e)=>[0,1,2].some(v=>rack.on(e,v))),named=busy.length>3?busy.length+' EFFECTS':busy.map(k=>k.toUpperCase()).join('+');
+ const busy=[...FX,'loop'].filter((_,e)=>[0,1,2].some(v=>rack.on(e,v))).concat(boom.now?CELLS[boom.now.cell][0]:[]),named=busy.length>3?busy.length+' EFFECTS':busy.map(k=>k.toUpperCase()).join('+');
  const status=learn?'ASSIGN '+nameOf(learn).toUpperCase():mac>=0?'M'+(mac+1)+' '+nameOf(slots.macro[mac])+' '+['← ','','→ '][pickup(mac)+1]+show(slots.macro[mac]):busy.length?named:state.only!=null?'SECTION '+song.parts[part].name+' · '+chord.name:chord.name+' · BAR '+(Math.floor(T/16)+1)+'/'+song.total/16;
  s+=txt(746,28,status,Math.min(20,260/(status.length*.6)),learn||mac>=0||busy.length?cool:cream,'','end');
  s+=view===0?roll(T,part):view===1?stepView(T,part):formView(T,part);
@@ -863,6 +1041,10 @@ function strip(T,part,y){
  const n=song.parts.length,w=728/n;
  return song.parts.map((p,i)=>rect(16+i*w+1.5,y,w-3,20,i===part?cream:'#20262d',3)+txt(16+i*w+w/2,y+15.5,p.name.replace("'",'′'),16,i===part?'#0b0e12':'#a9adb0')).join('');
 }
+// What a lane plays on a step once Dynamiteur has had it, or null when it leaves the step alone.
+const tuneNote=(v,t)=>rack.note(v,t,song,fx),kickNote=(v,t)=>boom.kick(song,t,blow);
+function blown(v,t,b=boom){const f=hits[v]&&b.at(song,t,blow);return f?b.play(song,v,t,f,blow,v===KICK?kickNote:tuneNote):null}
+function cutAt(v,t,len,b=boom){for(let k=1;k<len;k++){const x=t+k<song.total&&blown(v,t+k,b);if(x&&x.length&&!x[0].hold)return k+(x[0].off||0)}return len}
 function roll(T,part){
  const span=Math.min(song.L,64),from=Math.floor(T/span)*span,x=t=>16+(t-from)*728/span,cell=728/span;
  let lo=127,hi=0;song.lanes.forEach((l,v)=>{if(state.on[v])for(const t of l.onsets){lo=Math.min(lo,l.midi[t]);hi=Math.max(hi,l.midi[t])}});
@@ -878,14 +1060,19 @@ function roll(T,part){
    start=t;
   }
  }
- for(let t=from;t<from+span;t++)if(song.hit[t])s+=rect(x(t),bot+8,Math.max(3,cell*.55),8,'#8f959b',1.5);
+ for(let t=from;t<from+span;t++){
+  const f=blown(KICK,t),k=boom.kick(song,t,blow),at=(e,fill,more='')=>rect(x(t+(e.off||0)),bot+9-clamp(e.midi-song.home,-10,10)*.6,Math.max(2.5,cell*Math.min(.55,(e.len||1)*.8)),7,fill,1.5,more);
+  if(f)for(const e of f)if(e.midi)s+=at(e,cool);
+  if(k&&!f)s+=at(k,'#8f959b');else if(k&&!f.some(e=>e.midi&&!e.off))s+=at(k,'none','stroke="#8f959b" stroke-width="1.5" opacity=".6"');
+ }
  for(const v of [0,1,2].sort((a,b)=>(a===edit)-(b===edit)))if(state.on[v]){
   const l=song.lanes[v];
   for(let t=from;t<from+span;t++){
-   const e=rack.note(v,t,song,fx),same=e&&l.on[t]&&e.midi===l.midi[t]&&!e.cut;
+   const f=blown(v,t),e=f?null:rack.note(v,t,song,fx),same=e&&l.on[t]&&e.midi===l.midi[t]&&!e.cut;
    if(l.on[t]&&!same)s+=rect(x(t)+1.5,y(l.midi[t])-th/2+1,Math.max(3,Math.min(l.length[t],from+span-t)*cell-3),th-2,'none',2,`stroke="${tones[v]}" stroke-width="1.5" opacity=".5"`);
-   if(e)for(const h of strikes(e)){
-    const at=t+h.off,live=running&&T>=t&&T<t+e.len,w=Math.max(2.5,Math.min(h.len,from+span-at)*cell-1.5);
+   for(const h of f?f.filter(h=>h.midi):e?strikes(e):[]){
+    const at=t+h.off,len=f?h.len:Math.min(h.len,cutAt(v,t,e.len)-h.off);if(len<=0)continue;
+    const live=running&&T>=t&&T<t+(f?h.len:e.len),w=Math.max(2.5,Math.min(len,from+span-at)*cell-1.5);
     if(at<from+span)s+=rect(x(at)+.75,y(clamp(h.midi,lo,hi))-th/2,w,th,live?'#fff':tones[v],2,v===edit||live||!same?'':'opacity=".72"');
    }
   }
@@ -935,6 +1122,9 @@ function describe(c){
    dice:()=>['Dice','','The same effects pick other notes. Hold for the throw before.'],
    keep:()=>{const L=song.parts[Math.floor(shown/song.L)];return ['Keep',rack.kept[L.letter]?'SECTION '+'ABCD'[L.letter]:'','Tap: what the pads did on the last pass of this section comes back every time it plays. Hold: forget it. The knobs, the chords and NEW still work underneath.']},
    clear:()=>['Clear','','All pads off. Kept moves stay.'],
+   cell:()=>{const p=blow.pads,pool=boom.pools[p-1];return [CELLS[c.i][0],p?!pool.length?'ALL TWELVE':pool.includes(c.i)?'CHOSEN':'':boom.hand()?.cell===c.i?'ON':'',CELLSAY[c.i]+(p?' Tap to choose which fills the dice may pick for '+(p===1?'phrases.':'the ends of sections.'):' Tap: it finishes this bar. Hold: every bar until you let go.')]},
+   lane:()=>[c.i<3?'Fills on voice '+v:'Fills on the kick',hits[c.i]?'YES':'NO','Choose who plays the fills. Voices keep to the scale. Everyone at once is a break.'],
+   throw:()=>['Dice','','Other fills in other bars. Hold for the throw before.'],
    section:()=>{const L='ABCD'[c.i],on=(wanted===undefined?state.only:wanted)===c.i;return ['Section '+L,on?'STAYS':'',on?'Tap again to go back to the form.':'Tap to go there on the next bar and stay. The dim key shows the section playing now.']},
    page:()=>[PAGES[c.i].name,page===c.i?'OPEN':'',(c.i?'Encoders: '+PAGES[c.i].keys.map(k=>(k[1]==='.'?SHARED[k.slice(2)]:VOICE[k])[0]).join(', ')+'.':'Your five favourites. Press an encoder, turn to pick, press again.')+' Tap the lit key to change the picture.']};
   return tell(...say[c.act]());
@@ -977,8 +1167,10 @@ function press(c,long){
   if(a==='aim')aim[c.i]=!aim[c.i];
   if(a==='dice'){long?rack.back():rack.roll()}
   if(a==='clear')rack.clear();
+  if(a==='lane')hits[c.i]=!hits[c.i];
+  if(a==='throw')long?boom.back():boom.roll();
   if(a==='keep'){const L=song.parts[Math.floor(shown/song.L)].letter;long?rack.forget(L):rack.keep(L)}
-  if(a==='fx'){pad(c,true);pad(c,false,true);return}
+  if(a==='fx'||a==='cell'){pad(c,true);pad(c,false,true);return}
   rebuild();
  }
  paint();describe(c);
@@ -986,11 +1178,16 @@ function press(c,long){
 // Pads answer to the press, not the click. Under a third of a second is a tap.
 const pressed=new Map();
 function pad(c,down,tap){
- if(down){endDemo();last=null;pressed.set(c.i,performance.now());rack.press(c.i,aim)}else{rack.release(c.i,tap??performance.now()-(pressed.get(c.i)??0)<300)}
+ tap??=performance.now()-(pressed.get(c.n)??0)<300;
+ if(down){endDemo();last=null;pressed.set(c.n,performance.now())}
+ if(c.act==='fx')down?rack.press(c.i,aim):rack.release(c.i,tap);
+ else if(blow.pads){if(down)boom.choose(blow.pads-1,c.i)}
+ else if(down)boom.press(c.i);
+ else{const again=!running&&boom.tapped?.cell===c.i;boom.release(c.i,tap);if(again&&tap)boom.tapped=null}
  still();running?lamps():paint();describe(c);
 }
 // With the clock stopped, pads land at once so the screen shows what they would do.
-function still(){if(running)return;rack.land();rack.now=rack.live.slice()}
+function still(){if(running)return;rack.land();rack.now=rack.live.slice();const h=boom.hand(),bar=shown>>4;boom.live=h?{cell:h.cell,bar,start:bar*16}:null;boom.now=h?{cell:h.cell,rise:0}:null}
 function wire(){
  const drags=new Map(),find=e=>{const g=e.target.closest?.('.control');return g&&controls[+g.dataset.n]};
  const box=$('.rack');
@@ -999,9 +1196,9 @@ function wire(){
   const c=find(e);if(!c)return;c.el.focus({preventScroll:true});
   const g={c,y:e.clientY,at:e.clientY,moved:false,sum:0,pos:c.key?place(c.key):c.type==='macro'?shafts[c.i]:0};drags.set(e.pointerId,g);
   box.setPointerCapture(e.pointerId);
-  if(c.act==='fx'){g.pad=true;pad(c,true)}
+  if(c.act==='fx'||c.act==='cell'){g.pad=true;pad(c,true)}
   if(c.type==='encoder')g.timer=setTimeout(()=>{if(!g.moved&&!learn){g.held=true;learn=pageKeys()[c.i];paint();tell(nameOf(learn),'ASSIGN','Release, then press encoder 1–4 to give it to M1–M4. Press 5 to cancel.')}},550);
-  if(['new','keep','dice'].includes(c.act))g.timer=setTimeout(()=>{g.held=true;press(c,true)},550);
+  if(['new','keep','dice','throw'].includes(c.act))g.timer=setTimeout(()=>{g.held=true;press(c,true)},550);
   if(c.type!=='key')describe(c);e.preventDefault();
  };
  box.onpointermove=e=>{
@@ -1016,7 +1213,7 @@ function wire(){
  const up=e=>{const g=drags.get(e.pointerId);if(!g)return;clearTimeout(g.timer);drags.delete(e.pointerId);
   if(g.c.centre&&!g.moved){const now=performance.now();if(last2[0]===g.c&&now-last2[1]<450){put(g.c.key,0);paint();describe(g.c)}last2=[g.c,now]}
   if(g.pad)return pad(g.c,false);
-  if(g.c.type==='switch'&&!g.moved){const p=e.clientX-g.c.el.getScreenCTM().e;turn(g.c,0,Math.abs(p)<8?.5:p<0?0:1);return}if(e.type==='pointerup'&&!g.moved&&!g.held&&(g.c.type==='key'||g.c.type==='encoder'))press(g.c)};
+  if(g.c.type==='switch'&&!g.moved){const p=e.clientX-g.c.el.getScreenCTM().e;turn(g.c,0,g.c.names.length>2&&Math.abs(p)<8?.5:p<0?0:1);return}if(e.type==='pointerup'&&!g.moved&&!g.held&&(g.c.type==='key'||g.c.type==='encoder'))press(g.c)};
  box.onpointerup=up;box.onpointercancel=up;
  box.addEventListener('wheel',e=>{const c=find(e);if(!c||c.type==='key'||c.type==='jack')return;e.preventDefault();const dir=e.deltaY<0?1:-1;c.type==='macro'?turn(c,dir*.02):turn(c,dir*(e.shiftKey?1:Math.max(1,Math.round(unit(c)/50))))},{passive:false});
  box.onkeydown=e=>{
@@ -1026,10 +1223,10 @@ function wire(){
   if(e.key==='Enter'){e.preventDefault();if(e.shiftKey&&c.type==='encoder'){learn=pageKeys()[c.i];paint()}else press(c,e.shiftKey)}
  };
  box.onfocusin=e=>{const c=find(e);if(c&&!drags.size)describe(c)};
- const PADKEYS=['KeyQ','KeyW','KeyE','KeyR','KeyA','KeyS','KeyD','KeyF','KeyZ','KeyX','KeyC','KeyV','KeyG'],free=e=>!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|SELECT/.test(e.target.tagName);
- const padOf=e=>controls.find(c=>c.act==='fx'&&c.i===PADKEYS.indexOf(e.code));
- addEventListener('keyup',e=>{const c=padOf(e);if(c&&pressed.has(c.i)){pad(c,false);pressed.delete(c.i)}});
- addEventListener('blur',()=>rack.want.forEach((_,e)=>rack.release(e,false)));
+ const PADKEYS=['KeyQ','KeyW','KeyE','KeyR','KeyA','KeyS','KeyD','KeyF','KeyZ','KeyX','KeyC','KeyV','KeyG'],CELLKEYS=['KeyT','KeyY','KeyU','KeyI','KeyH','KeyJ','KeyK','KeyL','KeyB','KeyN','KeyM','Comma'],free=e=>!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|SELECT/.test(e.target.tagName);
+ const padOf=e=>controls.find(c=>c.act==='fx'&&c.i===PADKEYS.indexOf(e.code)||c.act==='cell'&&c.i===CELLKEYS.indexOf(e.code));
+ addEventListener('keyup',e=>{const c=padOf(e);if(c&&pressed.has(c.n)){pad(c,false);pressed.delete(c.n)}});
+ addEventListener('blur',()=>{rack.want.forEach((_,e)=>rack.release(e,false));boom.held=[]});
 
  addEventListener('keydown',e=>{
   if(free(e)&&!e.repeat){const c=padOf(e),v=['Digit1','Digit2','Digit3'].indexOf(e.code);if(c)pad(c,true);if(v>=0)press(controls.find(x=>x.act==='aim'&&x.i===v))}
@@ -1062,14 +1259,26 @@ function playNote(r,v,at,dur,m,vel,from){
  amp.gain.setValueAtTime(0,at);amp.gain.linearRampToValueAtTime(level*(.35+.65*vel),at+.004);amp.gain.setTargetAtTime(level*(.35+.65*vel)*.7,at+.004,.12);amp.gain.setTargetAtTime(0,at+Math.max(.012,dur),rel/3);
  pan.pan.value=[0,-.22,.3][v];f.connect(amp).connect(pan).connect(r.mix);if(v)pan.connect(r.echo);
 }
-function playKick(r,at){
- const {c}=r,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(210,at);o.frequency.exponentialRampToValueAtTime(50,at+.07);
- g.gain.setValueAtTime(.75,at);g.gain.setTargetAtTime(0,at+.05,.055);o.connect(g).connect(r.mix);o.start(at);o.stop(at+.45);
+const hush=(r,v,at)=>voiceAmp.get(r)?.[v]?.setTargetAtTime(0,at,.004);
+const bend1=Float32Array.from({length:1025},(_,i)=>Math.tanh((i/512-1)*6)); // a hard clip for the frenchcore kick
+function playKick(r,at,e,dur,kit){
+ const {c}=r,o=c.createOscillator(),g=c.createGain(),tune=2**((e.midi-kit.home)/12),held=voiceAmp.get(r)||voiceAmp.set(r,[]).get(r);
+ if(e.cell!==undefined||kit.hard)hush(r,KICK,at);held[KICK]=g.gain;
+ if(kit.hard){ // sweep from ten times the note, clip, and hold until the next kick
+  const f=hz(e.midi),drive=c.createGain(),shape=c.createWaveShaper(),tone=c.createBiquadFilter(),level=.17*(.3+.7*e.vel);
+  o.frequency.setValueAtTime(f*10.5,at);o.frequency.setTargetAtTime(f,at,.026);drive.gain.value=.3+.55*kit.rise;shape.curve=bend1;shape.oversample='4x';tone.type='lowpass';tone.frequency.value=2600+3400*kit.rise;
+  g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(level,at+.0015);g.gain.setTargetAtTime(0,at+Math.max(.012,dur-.01),.006);
+  o.connect(drive).connect(shape).connect(tone).connect(g).connect(r.mix);o.start(at);o.stop(at+dur+.06);r.kick={o,level};return;
+ }
+ o.frequency.setValueAtTime(210*tune,at);o.frequency.exponentialRampToValueAtTime(50*tune,at+.07);
+ g.gain.setValueAtTime(.75*e.vel,at);g.gain.setTargetAtTime(0,at+.05,.055);o.connect(g).connect(r.mix);o.start(at);o.stop(at+.45);
 }
 const accentOf=T=>.3+.7*strength(T);
-function fire(r,kick,notes,on,at,step,mem){
- if(kick)playKick(r,at);
- notes.forEach((list,v)=>{for(const e of list){if(on[v])playNote(r,v,at+e.off*step,e.len*step,e.midi,e.vel,e.slide&&mem[v]);mem[v]=e.midi}});
+// Ring: keep the kick that is sounding. Only the hard kick has a tail to keep.
+function holdKick(r,at,dur){const g=voiceAmp.get(r)?.[KICK];if(!r.kick||!g)return;g.cancelScheduledValues(at-.02);g.setTargetAtTime(r.kick.level,at-.02,.004);g.setTargetAtTime(0,at+dur,.006);r.kick.o.stop(at+dur+.06)}
+function fire(r,notes,on,at,step,mem,kit){
+ for(const e of notes[KICK])e.choke?hush(r,KICK,at):e.hold?holdKick(r,at,e.hold*step):playKick(r,at+e.off*step,e,e.len*step,kit);
+ notes.slice(0,3).forEach((list,v)=>{for(const e of list){if(e.choke){hush(r,v,at);continue}if(on[v])playNote(r,v,at+e.off*step,e.len*step,e.midi,e.vel,e.slide&&mem[v]);mem[v]=e.midi}});
 }
 const stepTime=()=>60/state.bpm/4,lateBy=T=>T%2?(state.g.swing-50)/50*stepTime():0;
 function barLine(){let hit=false;queued.forEach((x,v)=>{if(x!==null){state.seeds[v]=x;queued[v]=null;hit=true}});if(wanted!==undefined){state.only=wanted;wanted=undefined;cursor=0;hit=true}return hit}
@@ -1081,10 +1290,17 @@ const DEMOS={
  set:{steps:256,grid:1,hands:(r,i)=>{for(const [at,k,...aims] of SET)if(at===i){if(k==='clear')r.clear();else{r.press(X[k],aims);r.release(X[k],true)}}},
   say:i=>{const now=SET.filter(x=>x[0]===i);if(i===0)tell('A short set','','Sixteen bars on the pads, over one tune that never changes.');else if(now.length)tell(now.map(x=>x[1]==='clear'?'Clear':x[1]==='loop'?'Loop':FXP[x[1]][0]).join(' + '),'',now.at(-1)[1]==='clear'?'Back to the tune, in place.':'Listen to what stays: the chords, the length, the way it comes back.')}}
 };
+// Every fill after a plain bar, with the roll settings that suit it.
+const SUIT={5:{rate:3},6:{rate:4,decay:4},7:{interval:-5,step:2}};
+DEMOS.fills={patch:'Tuned kick',steps:384,place:i=>(i>>5)*16+i%16,hands:(r,i,b,set)=>{
+  if(i%32===0)Object.assign(set,blowHome,{land:1},SUIT[i>>5]);
+  if(i%32===16){b.press(i>>5);b.release(i>>5,true)}},
+ say:i=>{const k=i>>5;if(i%32===16)tell(CELLS[k][0],'',CELLSAY[k]);else if(i%32===0){paint();tell('Next: '+CELLS[k][0],'four on the floor','A plain bar, then the fill.')}}};
 // step, pad, voices 1 2 3
 const SET=[[32,'bounce',0,1,1],[64,'reach',0,1,0],[96,'trill',0,0,1],[112,'loop',1,1,1],[128,'clear'],[144,'gather',0,1,1],[160,'slip',0,1,1],[192,'clear'],[192,'negative',1,1,1],[208,'colour',0,1,0],[232,'loop',0,1,1],[240,'hinge',0,1,1]];
-function guide(){if(demoAt>=demo.steps){endDemo();tell('Your turn','','Tap a pad and it stays. Hold one and it lasts as long as your finger.');return}if(demo.place)cursor=demo.place(demoAt)%song.total;demo.say(demoAt);demo.hands(rack,demoAt++)}
-function endDemo(){if(demo){demo=null;fx.grid=fxHome.grid;rack.clear();paint()}}
+function guide(){if(demoAt>=demo.steps){endDemo();tell('Your turn','','Tap a pad and it stays. Hold one and it lasts as long as your finger.');return}if(demo.place)cursor=demo.place(demoAt)%song.total;demo.hands(rack,demoAt,boom,blow);demo.say(demoAt++)}
+function endDemo(){if(demo){demo=null;fx.grid=fxHome.grid;rack.clear();boom.stop();blow=blowOf(state);paint()}}
+const blowOf=p=>({...blowHome,...p.blow});
 function advance(){
  cursor++;
  if(cursor>=song.total){cursor=0;pass++;rebuild()}
@@ -1094,18 +1310,18 @@ function pump(){
  while(next<ctx.currentTime+.075){
   if(next<ctx.currentTime-.2)next=ctx.currentTime+.03;
   if(demo)guide();
-  const at=next+lateBy(cursor),notes=rack.step(count,cursor,song,fx);
-  fire(bus,song.hit[cursor],notes,state.on,at,stepTime(),glide);marks.push([at,cursor,count]);next+=stepTime();count++;advance();
+  const at=next+lateBy(cursor),notes=boom.step(count,cursor,song,rack.step(count,cursor,song,fx),blow,hits,tuneNote);
+  fire(bus,notes,state.on,at,stepTime(),glide,{hard:state.hard,home:song.home,rise:boom.now?.rise||0});marks.push([at,cursor,count,notes[KICK].some(e=>e.midi)]);next+=stepTime();count++;advance();
  }
 }
 function frame(){
  if(!running)return;
- let T=null;while(marks.length&&marks[0][0]<=ctx.currentTime)[,T,shownCount]=marks.shift();
+ let T=null;while(marks.length&&marks[0][0]<=ctx.currentTime)[,T,shownCount,kicked]=marks.shift();
  if(T!==null){shown=T%song.total;screen()}
  requestAnimationFrame(frame);
 }
 async function toggle(){
- if(running){running=false;endDemo();rack.stop();still();clearInterval(timer);marks=[];bus.master.gain.setTargetAtTime(0,ctx.currentTime,.02);barLine();rebuild()}
+ if(running){running=false;endDemo();rack.stop();boom.stop();still();clearInterval(timer);marks=[];bus.master.gain.setTargetAtTime(0,ctx.currentTime,.02);barLine();rebuild()}
  else{
   if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();}
   await ctx.resume();bus=rig(ctx);volume();bus.echo.delayTime.value=Math.min(.9,stepTime()*3);
@@ -1113,7 +1329,8 @@ async function toggle(){
  }
  $('#play').textContent=running?'■ Stop':'▶ Play';$('#play').setAttribute('aria-pressed',String(running));paint();
 }
-function volume(){if(bus)bus.master.gain.setTargetAtTime((+$('#vol').value/100)**2*1.6,ctx.currentTime,.01)}
+const levelOf=p=>p.hard?1.6:1; // the hard kick is mixed low under its lead, so that patch is played louder
+function volume(){if(bus)bus.master.gain.setTargetAtTime((+$('#vol').value/100)**2*1.6*levelOf(state),ctx.currentTime,.01)}
 
 // Standard MIDI file: one pass of the form, a track per voice plus the kick.
 function midiFile(s=song,st=state){
@@ -1121,30 +1338,34 @@ function midiFile(s=song,st=state){
  const vlq=n=>{const o=[n&127];while(n>>=7)o.unshift(n&127|128);return o};
  const track=(name,ev)=>{ev.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);let t=0;const d=[0,255,3,name.length,...str(name)];for(const [at,,...b] of ev){d.push(...vlq(at-t),...b);t=at}d.push(0,255,47,0);return [...str('MTrk'),...num(d.length,4),...d]};
  const when=T=>Math.round(T*step+(T%2?(st.g.swing-50)/50*step:0));
- const played=Array.from({length:s.total},(_,T)=>st.on.map((_,v)=>{const e=rack.note(v,T,s,fx);return e?strikes(e):[]}));
+ const dice=Object.assign(new Dynamiteur(),{pools:boom.pools,dice:boom.dice}); // the dice, without the pads under your fingers
+ const played=Array.from({length:s.total},(_,T)=>st.on.map((_,v)=>{const x=blown(v,T,dice);if(x)return x.filter(e=>e.midi);const e=rack.note(v,T,s,fx);return e?strikes(e,cutAt(v,T,e.gap,dice)):[]}));
+ const kicks=Array.from({length:s.total},(_,T)=>{const k=boom.kick(s,T,blow);return (blown(KICK,T,dice)||(k?[k]:[])).filter(e=>e.midi).map(e=>({...e,a:when(T)+Math.round(e.off*step)}))}).flat();
  const out=[track('Detonneur '+st.name,[[0,0,255,81,3,...num(Math.round(6e7/st.bpm),3)]])];
  for(let v=0;v<3;v++){
   const list=st.on[v]?played.flatMap((x,T)=>x[v].map(e=>({a:when(T)+Math.round(e.off*step),z:Math.round(e.len*step),tie:e.len%1?0:12,...e}))).sort((p,q)=>p.a-q.a):[];
   out.push(track('Voice '+LET[v],list.flatMap((e,i)=>{const z=Math.min(s.total*step,Math.max(e.a+6,e.a+e.z+e.tie),i+1<list.length?Math.max(e.a+6,list[i+1].a+e.tie):Infinity);return [[e.a,1,144|v,e.midi,Math.min(127,Math.round(e.vel*115)+12)],[Math.max(z,e.a+6),0,128|v,e.midi,0]]})));
  }
- out.push(track('Kick',Array.from(s.hit).flatMap((h,t)=>h?[[when(t),1,153,36,110],[when(t)+60,0,137,36,0]]:[])));
+ // The kick is a drum on channel 10, or a part on channel 4 when it follows the chords.
+ const drum=!blow.land;out.push(track('Kick',kicks.flatMap(e=>{const m=drum?36:e.midi,z=e.a+Math.max(6,Math.min(drum?60:1e9,Math.floor(e.len*step)));return [[e.a,1,drum?153:147,m,Math.max(1,Math.round(110*e.vel))],[z,0,drum?137:131,m,0]]})));
  return new Uint8Array([...str('MThd'),...num(6,4),...num(1,2),...num(out.length,2),...num(PPQ,2),...out.flat()]);
 }
 async function renderAudio(index,bars=8,demo=null,rate=44100){
- const p=copyOf(PRESETS[index]),sec=60/p.bpm/4,s=buildSong(p,0,KICKS[kickNames[p.kick]]),n=demo?demo.steps:Math.min(bars*16,s.total),off=new OfflineAudioContext(2,Math.ceil((n*sec+.6)*rate),rate),r=rig(off),mem=[0,0,0],d=new Derailleur();
- r.echo.delayTime.value=Math.min(.9,sec*3);
+ const p=copyOf(PRESETS[index]),sec=60/p.bpm/4,s=buildSong(p,0,KICKS[kickNames[p.kick]]),n=demo?demo.steps:Math.min(bars*16,s.total),off=new OfflineAudioContext(2,Math.ceil((n*sec+.6)*rate),rate),r=rig(off),mem=[0,0,0],d=new Derailleur(),b=new Dynamiteur(p.dice),set=blowOf(p);
+ r.echo.delayTime.value=Math.min(.9,sec*3);r.master.gain.value=levelOf(p);
  for(let i=0;i<n;i++){
-  const T=(demo?.place?demo.place(i):i)%s.total;demo?.hands(d,i);
-  fire(r,s.hit[T],d.step(i,T,s,{...fxHome,grid:demo?.grid??1}),p.on,.02+i*sec+(i%2?(p.g.swing-50)/50*sec:0),sec,mem);
+  const T=(demo?.place?demo.place(i):i)%s.total;demo?.hands(d,i,b,set);
+  const amount={...fxHome,grid:demo?.grid??1},notes=b.step(i,T,s,d.step(i,T,s,amount),set,[0,0,0,1],(v,t)=>d.note(v,t,s,amount));
+  fire(r,notes,p.on,.02+i*sec+(i%2?(p.g.swing-50)/50*sec:0),sec,mem,{hard:p.hard,home:s.home,rise:b.now?.rise||0});
  }
  return off.startRendering();
 }
 
 function choose(i){
- endDemo();rack=new Derailleur();
- state=copyOf(PRESETS[i]);past=[[],[],[]];queued=[null,null,null];wanted=undefined;state.only=null;learn=null;browse=-1;last=null;
+ endDemo();rack=new Derailleur();boom=new Dynamiteur(PRESETS[i].dice);hits=[false,false,false,true];
+ state=copyOf(PRESETS[i]);blow=blowOf(state);past=[[],[],[]];queued=[null,null,null];wanted=undefined;state.only=null;learn=null;browse=-1;last=null;
  $('#preset').value=i;$('#bpm').value=state.bpm;$('#bpmText').textContent=state.bpm+' BPM';$('#kick').value=state.kick;
- rebuild();alignShafts();paint();
+ rebuild();alignShafts();paint();if(running)volume();
 }
 function start(){
  $('#preset').innerHTML=PRESETS.map((p,i)=>`<option value="${i}">${p.name}</option>`).join('');
@@ -1163,7 +1384,8 @@ function start(){
 // Each experiment sets the panel up, then leaves the interesting knob to you.
 function experiment(id){
  const go=(preset,e,p,v)=>{choose(PRESETS.findIndex(x=>x.name===preset));edit=e;page=p;view=v;if(running){cursor=shown=pass=0;marks=[]}};
- if(DEMOS[id]){go('Trance',1,1,0);fx={...fxHome,grid:DEMOS[id].grid};demo=DEMOS[id];demoAt=0;paint();if(!running)toggle();return}
+ if(DEMOS[id]){go(DEMOS[id].patch||'Trance',1,1,0);fx={...fxHome,grid:DEMOS[id].grid??1};demo=DEMOS[id];demoAt=0;paint();if(!running)toggle();return}
+ if(id==='phrases'){go('Tuned kick',1,1,0);state.only=null;paint();tell('Every','4 bars','The gold kicks on the screen are the fills to come. Press Play, throw the Dice for others, and hold a pad to play your own over them.')}
  if(id==='density'){go('Trance',1,3,1);state.on=[true,true,false];state.v[1].density=12;rebuild();paint();tell('2 Density','12%','Turn Density on row 2 up slowly. The dashed line drops and uncovers steps. No note already playing moves.')}
  if(id==='pull'){go('Trance',1,1,0);paint();tell('Changes','1 6 3 7','Turn encoder 3. The tune keeps its shape and lands on the new chords. Then try Chord pull on row 2 at 0 and at 100.')}
  if(id==='duet'){go('Call and answer',2,5,0);paint();tell('3 Timing','Gaps 100','Voice 3 only plays where voice 2 is silent. Turn encoder 2 through zero to the right and it doubles voice 2 instead.')}

@@ -56,12 +56,12 @@ The [recording](effects.m4a) plays each bar twice, as written and then with one 
 - **Trill** puts TRILL and DOUBLES on one knob. The grace on short notes borrows the idea of the generator's grace mode.
 - **Quote** always takes runs of one to five notes. The generator has a RUN knob.
 - **Defer is left out.** Here nearly every note already belongs to the chord, so it changed 1 to 9% of them.
-- **Not on the panel:** ACCENT, BREATHE, DETACH, MISS, THIN, THICK and YOKE, the loop settings, phrase TRANSFORM, and the VOICE FX page with its fills and breaks. Density and Length already do most of THIN, THICK and DETACH.
+- **Not on the panel:** ACCENT, BREATHE, DETACH, MISS, THIN, THICK and YOKE, the loop settings, and phrase TRANSFORM. The VOICE FX page, with its fills and breaks, is [Dynamiteur](../dynamiteur/README.md). Density and Length already do most of THIN, THICK and DETACH.
 
 ## Open questions
 
-- **One module or two.** The effects could also be pages inside Detonneur, with the encoders as amounts. That saves 24 HP and loses the pads, the knob beside each one and the inputs.
+- **Which effects to keep.** Twelve is a lot to learn.
 - **Gate inputs.** The page draws the jacks but cannot send signals to them.
 - **Parts.** The drawing assumes 12 pots with a centre click, 19 lit keys, a three-way toggle, 36 small LEDs and 9 jacks. None has been chosen.
 
-The [checks](../detonneur/README.md#checks) cover both modules.
+The [checks](../detonneur/README.md#checks) cover all three modules.

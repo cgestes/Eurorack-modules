@@ -494,7 +494,7 @@ window.RACK_CATALOGUE = {
       "rack": "The drawn front at true size. It plays on its own page, which has its own clock and test sounds. Its jacks do not reach the rack yet.",
       "next": "An engine for the rack, so Tapage can clock it and its V/OCT and gates can play the voices.",
       "hardware": "None. A playable study, with no circuit behind it.",
-      "goesWith": "Tapage for CLOCK and RESET, and Derailleur",
+      "goesWith": "Tapage for CLOCK and RESET, Derailleur and Dynamiteur",
       "family": "detonneur",
       "source": "melody/modules/detonneur",
       "subject": "melody",
@@ -520,7 +520,7 @@ window.RACK_CATALOGUE = {
       },
       "desc": "Detonneur expander: twelve effects that bend its melodies, each with a knob and a pad.",
       "rack": "The drawn front at true size. Its pads and knobs play on the page it shares with Detonneur.",
-      "next": "Decide whether it stays a module or becomes pages inside Detonneur.",
+      "next": "Choose which of the twelve effects stay.",
       "hardware": "None. A proposal, with no circuit behind it.",
       "goesWith": "Sits right of Detonneur",
       "family": "detonneur",
@@ -530,6 +530,34 @@ window.RACK_CATALOGUE = {
         [
           "Folder",
           "https://github.com/cgestes/Eurorack-modules/tree/main/melody/modules/derailleur"
+        ]
+      ],
+      "prototypes": [
+        "detonneur"
+      ]
+    },
+    {
+      "id": "dynamiteur",
+      "name": "Dynamiteur",
+      "hp": 20,
+      "collection": "own",
+      "stage": "playable",
+      "expands": {
+        "of": "detonneur",
+        "side": "left"
+      },
+      "desc": "Detonneur expander: twelve ways to end a phrase, and a kick with fills that follows the chords.",
+      "rack": "The drawn front at true size. Its pads and knobs play on the page it shares with Detonneur.",
+      "next": "Choose which fills stay, then an engine for the rack so its kick can play BAMBAM.",
+      "hardware": "None. A proposal, with no circuit behind it.",
+      "goesWith": "Detonneur over a rear ribbon, and BAMBAM or any kick with a pitch input",
+      "family": "detonneur",
+      "source": "melody/modules/dynamiteur",
+      "subject": "melody",
+      "links": [
+        [
+          "Folder",
+          "https://github.com/cgestes/Eurorack-modules/tree/main/melody/modules/dynamiteur"
         ]
       ],
       "prototypes": [
@@ -1769,12 +1797,13 @@ window.RACK_CATALOGUE = {
     },
     {
       "id": "detonneur",
-      "title": "Detonneur + Derailleur · Melodies and effects",
+      "title": "Detonneur + Derailleur + Dynamiteur · Melodies, effects and fills",
       "subject": "melody",
       "href": "prototypes/melody/detonneur.html",
       "modules": [
         "detonneur",
-        "derailleur"
+        "derailleur",
+        "dynamiteur"
       ],
       "preview": "previews/detonneur.webp"
     },

@@ -1,6 +1,6 @@
 # Detonneur · three voices of melody, 48 HP
 
-[Play it with Derailleur](../../prototypes/detonneur.html) · [Six patches](six-patches.m4a) · [Front](panel.png) · [Full row](rack.png) · [Derailleur](../derailleur/README.md)
+[Play it with its expanders](../../prototypes/detonneur.html) · [Six patches](six-patches.m4a) · [Front](panel.png) · [Full row](rack.png) · [Derailleur](../derailleur/README.md) · [Dynamiteur](../dynamiteur/README.md)
 
 A playable study. No circuit or board exists yet. It turns the ideas of the Detonneur generator into a panel you play by hand. It has no clock of its own: [Tapage](../../../clocks/modules/tapage/README.md) or any sixteenth clock drives it.
 
@@ -21,7 +21,7 @@ A playable study. No circuit or board exists yet. It turns the ideas of the Deto
 
 Voices are numbers and sections are letters.
 
-The [recording](six-patches.m4a) plays eight bars of each starting patch: Trance 0:00, Acid 0:14, Frenchcore 0:29, Call and answer 0:39, Canon 0:55, Odd loops 1:14.
+The [recording](six-patches.m4a) plays eight bars of six starting patches: Trance 0:00, Acid 0:14, Frenchcore 0:29, Call and answer 0:39, Canon 0:55, Odd loops 1:14. The seventh, Tuned kick, is in [Dynamiteur's recording](../dynamiteur/fills.m4a).
 
 ## How a tune is made
 
@@ -33,9 +33,12 @@ The [recording](six-patches.m4a) plays eight bars of each starting patch: Trance
 
 The engine is a small rewrite in JavaScript. It does not contain the ten rhythm and eleven pitch engines of the original generator. It has four and five.
 
-## Derailleur
+## The two expanders
 
-[Derailleur](../derailleur/README.md) is a 24 HP expander that bends these melodies while they play: twelve effects, each with a knob and a pad. It is on the same page.
+- [Derailleur](../derailleur/README.md), 24 HP, bends these melodies while they play: twelve effects, each with a knob and a pad.
+- [Dynamiteur](../dynamiteur/README.md), 20 HP, ends the phrases: twelve fills and breaks, and a kick that follows the chords.
+
+Both are on the same page.
 
 ## Patching with Tapage
 
@@ -62,9 +65,10 @@ The page is its own source. Edit [detonneur.html](../../prototypes/detonneur.htm
 ```sh
 node melody/modules/detonneur/tests/check.mjs
 node melody/modules/derailleur/tests/check.mjs
+node melody/modules/dynamiteur/tests/check.mjs
 node melody/modules/detonneur/tests/browser.cjs --write
 ```
 
-The first tests the engine's promises on every starting patch, the second those of the effects. The third plays the page in Chrome through Playwright. With `--write` it also refreshes the pictures and recordings of both modules, on macOS. Set `PLAYWRIGHT` to its folder if Node cannot find it.
+The first tests the engine's promises on every starting patch, the next two those of the effects and the fills. The last plays the page in Chrome through Playwright. With `--write` it also refreshes the pictures and recordings of all three modules, on macOS. Set `PLAYWRIGHT` to its folder if Node cannot find it.
 
-Then [rebuild the Rackapp copies](../../../rack/README.md#player-pages). After a change to a front, also run `python3 rack/tools/panels.py detonneur derailleur`.
+Then [rebuild the Rackapp copies](../../../rack/README.md#player-pages). After a change to a front, also run `python3 rack/tools/panels.py detonneur derailleur dynamiteur`.

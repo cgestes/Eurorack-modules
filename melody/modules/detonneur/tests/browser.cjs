@@ -1,11 +1,11 @@
-// node melody/modules/detonneur/tests/browser.cjs [--write] : plays Detonneur and Derailleur in Chrome through Playwright.
-// --write also refreshes the pictures and the recordings of both modules. The recordings need afconvert, from macOS.
+// node melody/modules/detonneur/tests/browser.cjs [--write] : plays Detonneur, Derailleur and Dynamiteur in Chrome through Playwright.
+// --write also refreshes the pictures and the recordings of all three modules. The recordings need afconvert, from macOS.
 // Needs playwright or playwright-core (set PLAYWRIGHT to its folder if Node cannot find it).
 const path=require('path'),fs=require('fs'),assert=require('assert');
 const {chromium}=require(process.env.PLAYWRIGHT||'playwright');
-const write=process.argv.includes('--write'),home=path.resolve(__dirname,'..'),second=path.resolve(home,'../derailleur'),root=path.resolve(home,'../../..'),PAGE='file://'+path.join(root,'melody/prototypes/detonneur.html'),shots=process.env.SHOTS||'';
+const write=process.argv.includes('--write'),home=path.resolve(__dirname,'..'),second=path.resolve(home,'../derailleur'),third=path.resolve(home,'../dynamiteur'),root=path.resolve(home,'../../..'),PAGE='file://'+path.join(root,'melody/prototypes/detonneur.html'),shots=process.env.SHOTS||'';
 async function open(browser){
- const page=await browser.newPage({viewport:{width:1500,height:900},deviceScaleFactor:1.5});
+ const page=await browser.newPage({viewport:{width:1500,height:1200},deviceScaleFactor:1.5});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>m.type()==='error'&&errors.push(m.text()));
  await page.goto(PAGE);
  const ev=(f,a)=>page.evaluate(f,a),ok=(name,x)=>{assert(x,name);console.log('ok   '+name)};
@@ -19,12 +19,12 @@ async function open(browser){
 async function controlsPart(browser){
  const {page,errors,ev,ok,id,middle,drag,click}=await open(browser);
  // Drill pattern: caps, sockets and keys against the panel edge and each other.
- const fit=await ev(()=>{let gap=99,who='';for(const a of controls)for(const b of controls)if(a.n<b.n&&a.two===b.two){const g=Math.hypot(a.x-b.x,a.y-b.y)-a.d/2-b.d/2;if(g<gap&&a.type!=='key'&&b.type!=='key'){gap=g;who=a.label+' / '+b.label}}
+ const fit=await ev(()=>{let gap=99,who='';for(const a of controls)for(const b of controls)if(a.n<b.n&&a.face===b.face){const g=Math.hypot(a.x-b.x,a.y-b.y)-a.d/2-b.d/2;if(g<gap&&a.type!=='key'&&b.type!=='key'){gap=g;who=a.label+' / '+b.label}}
   return {gap,who,count:Object.fromEntries(['pot','macro','encoder','key','switch','jack'].map(t=>[t,controls.filter(c=>c.type===t).length]))}});
  console.log('     '+JSON.stringify(fit));ok('plugs clear by 3 mm or more',fit.gap>=3);
- const caps=await ev(()=>{let gap=99;const live=controls.filter(c=>c.type!=='jack');for(const a of live)for(const b of live)if(a.n<b.n&&a.two===b.two)gap=Math.min(gap,Math.hypot(a.x-b.x,a.y-b.y)-a.d/2-b.d/2);return gap});
+ const caps=await ev(()=>{let gap=99;const live=controls.filter(c=>c.type!=='jack');for(const a of live)for(const b of live)if(a.n<b.n&&a.face===b.face)gap=Math.min(gap,Math.hypot(a.x-b.x,a.y-b.y)-a.d/2-b.d/2);return gap});
  console.log('     closest knobs or keys '+caps.toFixed(2)+' mm');ok('knobs and keys clear by 4.5 mm or more',caps>=4.5);
- const reach=await ev(()=>Math.min(...controls.filter(c=>c.type==='jack').flatMap(j=>controls.filter(c=>c.type!=='jack'&&c.two===j.two).map(c=>Math.hypot(c.x-j.x,c.y-j.y)-c.d/2-5))));
+ const reach=await ev(()=>Math.min(...controls.filter(c=>c.type==='jack').flatMap(j=>controls.filter(c=>c.type!=='jack'&&c.face===j.face).map(c=>Math.hypot(c.x-j.x,c.y-j.y)-c.d/2-5))));
  console.log('     closest knob or key to a plug '+reach.toFixed(2)+' mm');
  const clip=await ev(()=>[...document.querySelectorAll('svg.face text, svg.face path')].filter(t=>{if(t.closest('defs'))return false;const b=t.getBoundingClientRect(),d=t.closest('svg.face').getBoundingClientRect();return b.left<d.left-1||b.right>d.right+1||b.top<d.top-1||b.bottom>d.bottom+1}).length);
  ok('no lettering or art leaves the panel',clip===0);
@@ -92,19 +92,49 @@ async function effectsPart(browser){
  await page.click('#play');ok('Stop ends it',await ev(()=>!running&&!rack.any()&&demo===null));
  ok('effects: no page errors'+(errors.length?' '+errors.join(' | '):''),errors.length===0);
 }
+async function fillsPart(browser){
+ const {page,errors,ev,ok,id,middle,drag,click}=await open(browser);
+ const pad=k=>ev(k=>controls.find(c=>c.act==='cell'&&CELLS[c.i][0]===k).n,k),until=(f,a)=>page.waitForFunction(f,a,{timeout:5000,polling:15}),screen=()=>page.locator('#screen').innerHTML();
+ const now=()=>ev(()=>boom.now&&CELLS[boom.now.cell][0]);
+ await ev(()=>choose(0));const plain=await screen(),stop=await pad('Stop');await click(stop);
+ ok('with the clock stopped, a tapped pad shows its fill',await screen()!==plain&&await now()==='Stop');
+ await click(stop);ok('a second tap takes it back',await screen()===plain);
+ await click(stop);await page.click('#play');await until(()=>boom.now);ok('a pad tapped before Play is the first bar',await ev(()=>boom.now.cell===9&&count<=17));
+ await until(()=>!boom.now);ok('a tap ends with its bar',await ev(()=>!boom.hand()));
+ const p=await middle(await pad('Eighths'));await page.mouse.move(p.x,p.y);await page.mouse.down();await until(()=>boom.now);await page.waitForTimeout(2200);
+ ok('a held pad goes on over the bar line',await now()==='Eighths');ok('the screen names the fill',(await page.locator('#screen').textContent()).includes('EIGHTHS'));
+ await page.mouse.up();await until(()=>!boom.now);ok('and lets go',true);
+ await page.keyboard.down('KeyT');await until(()=>boom.hand()?.cell===0);await page.waitForTimeout(350);await page.keyboard.up('KeyT');await until(()=>!boom.hand());ok('the computer keyboard plays the pads',true);
+ for(const code of ['KeyB','Comma']){await page.keyboard.press(code);await until(c=>boom.hand()?.cell===c,code==='KeyB'?8:11);await until(()=>!boom.hand())}ok('down to the last row',true);
+ const sw=await id('switch','b.pads'),q=await middle(sw);await page.mouse.click(q.x,q.y);ok('the middle of the toggle is Fill',await ev(()=>blow.pads===1));
+ await click(await pad('Roll 4'));await click(await pad('Drop'));ok('then the pads choose what the dice may pick',await ev(()=>boom.pools[0].join()==='4,8'&&!boom.hand()));
+ await page.mouse.click(q.x+14,q.y);await click(await pad('Silent'));ok('and Break has its own choice',await ev(()=>blow.pads===2&&boom.pools[1].join()==='11'&&boom.pools[0].length===2));
+ await page.mouse.click(q.x-14,q.y);
+ await ev(()=>{put('b.every',1);put('b.chance',100);paint()});await until(()=>boom.now);ok('the dice play the chosen fills',['Roll 4','Drop'].includes(await now()));
+ const lane=await id('key','lane',1);await click(lane);ok('a voice joins the fills',await ev(()=>hits.join()==='false,true,false,true'));
+ const dice=await id('key','throw');await click(dice);ok('Dice throws',await ev(()=>boom.dice.length===2));
+ const d=await middle(dice);await page.mouse.move(d.x,d.y);await page.mouse.down();await page.waitForTimeout(650);await page.mouse.up();ok('holding Dice takes the throw back',await ev(()=>boom.dice.length===1));
+ const step=await id('pot','b.step'),s0=await middle(step);await drag(step,60);ok('a knob turns',await ev(()=>blow.step>0));await page.mouse.dblclick(s0.x,s0.y);ok('a double click centres it',await ev(()=>blow.step===0));
+ const land=await middle(await id('switch','b.land'));await page.mouse.click(land.x+8,land.y);ok('the kick follows the chords',await ev(()=>blow.land===1));
+ await page.click('[data-try=fills]');await until(()=>boom.now);ok('the fills button plays by itself',await ev(()=>running&&demo!==null&&state.name==='Tuned kick'));
+ if(shots)await page.screenshot({path:path.join(shots,'fill.png')});
+ await page.click('#play');ok('Stop ends it and gives the knobs back',await ev(()=>!running&&!boom.now&&demo===null&&blow.every===3&&blow.break===70));
+ await page.click('[data-try=phrases]');ok('the dice show the fills to come',await ev(()=>boom.plan(song,3,blow)!==null&&!running));
+ ok('fills: no page errors'+(errors.length?' '+errors.join(' | '):''),errors.length===0);
+}
 async function filesPart(browser){
  const {page,errors,ev,ok}=await open(browser);
  const midi=await ev(()=>PRESETS.map((_,i)=>{choose(i);return [...midiFile()]}));
  for(const m of midi){const b=Buffer.from(m);let at=14,tracks=0,on=0,off=0;while(at<b.length){assert.equal(b.toString('latin1',at,at+4),'MTrk');const end=at+8+b.readUInt32BE(at+4);let p=at+8;while(p<end){while(b[p++]&128);if(b[p]===255)p+=3+b[p+2];else{if((b[p]&240)===144)on++;else off++;p+=3}}assert.equal(p,end);at=end;tracks++}assert.equal(tracks,b.readUInt16BE(10));assert(on>0&&on===off)}
- ok('six MIDI files parse, every note ends',true);
- const audio=await ev(async()=>{const all=[],jobs=[...PRESETS.map((p,i)=>[p.name,i]),['Every effect',0,DEMOS.tour],['A short set',0,DEMOS.set]];for(const [name,i,demo] of jobs){const b=await renderAudio(i,8,demo),l=b.getChannelData(0),r=b.getChannelData(1);let peak=0,sum=0;for(let k=0;k<l.length;k++){peak=Math.max(peak,Math.abs(l[k]),Math.abs(r[k]));sum+=(l[k]**2+r[k]**2)/2}
+ ok('seven MIDI files parse, every note ends',true);
+ const audio=await ev(async()=>{const all=[],jobs=[...PRESETS.map((p,i)=>[p.name,i]),['Every effect',0,DEMOS.tour],['A short set',0,DEMOS.set],['Every fill',6,DEMOS.fills],['Tuned kick, 16 bars',6,null,16]];for(const [name,i,demo,bars] of jobs){const b=await renderAudio(i,bars||8,demo),l=b.getChannelData(0),r=b.getChannelData(1);let peak=0,sum=0;for(let k=0;k<l.length;k++){peak=Math.max(peak,Math.abs(l[k]),Math.abs(r[k]));sum+=(l[k]**2+r[k]**2)/2}
    const pcm=new Int16Array(l.length*2);for(let k=0;k<l.length;k++){pcm[2*k]=Math.max(-1,Math.min(1,l[k]*.8))*32767;pcm[2*k+1]=Math.max(-1,Math.min(1,r[k]*.8))*32767}
-   const u=new Uint8Array(pcm.buffer);let s='';for(let k=0;k<u.length;k+=32768)s+=String.fromCharCode(...u.subarray(k,k+32768));all.push({name,demo:!!demo,peak:peak*.8,rms:Math.sqrt(sum/l.length)*.8,sec:b.duration,data:btoa(s)})}return all});
+   const u=new Uint8Array(pcm.buffer);let s='';for(let k=0;k<u.length;k+=32768)s+=String.fromCharCode(...u.subarray(k,k+32768));all.push({name,file:i===6?'fills':demo?'effects':'six-patches',peak:peak*.8,rms:Math.sqrt(sum/l.length)*.8,sec:b.duration,data:btoa(s)})}return all});
  let t=0;for(const a of audio){console.log('     '+t.toFixed(1)+' s  '+a.name+'  peak '+a.peak.toFixed(2)+'  rms '+a.rms.toFixed(3));t+=a.sec}
  ok('every patch makes sound without clipping',audio.every(a=>a.rms>.02&&a.peak<.99));
  if(write){
-  for(const [folder,file,list] of [[home,'six-patches',audio.filter(a=>!a.demo)],[second,'effects',audio.filter(a=>a.demo)]]){
-   const pcm=Buffer.concat(list.map(a=>Buffer.from(a.data,'base64'))),h=Buffer.alloc(44);h.write('RIFF',0);h.writeUInt32LE(36+pcm.length,4);h.write('WAVEfmt ',8);h.writeUInt32LE(16,16);h.writeUInt16LE(1,20);h.writeUInt16LE(2,22);h.writeUInt32LE(44100,24);h.writeUInt32LE(176400,28);h.writeUInt16LE(4,32);h.writeUInt16LE(16,34);h.write('data',36);h.writeUInt32LE(pcm.length,40);
+  for(const [folder,file] of [[home,'six-patches'],[second,'effects'],[third,'fills']]){
+   const pcm=Buffer.concat(audio.filter(a=>a.file===file&&a.name!=='Tuned kick').map(a=>Buffer.from(a.data,'base64'))),h=Buffer.alloc(44);h.write('RIFF',0);h.writeUInt32LE(36+pcm.length,4);h.write('WAVEfmt ',8);h.writeUInt32LE(16,16);h.writeUInt16LE(1,20);h.writeUInt16LE(2,22);h.writeUInt32LE(44100,24);h.writeUInt32LE(176400,28);h.writeUInt16LE(4,32);h.writeUInt16LE(16,34);h.write('data',36);h.writeUInt32LE(pcm.length,40);
    const wav=path.join(require('os').tmpdir(),'detonneur-'+file+'.wav');fs.writeFileSync(wav,Buffer.concat([h,pcm]));
    require('child_process').execFileSync('afconvert',['-f','m4af','-d','aac','-b','160000',wav,path.join(folder,file+'.m4a')]);fs.unlinkSync(wav); // macOS
   }
@@ -113,20 +143,21 @@ async function filesPart(browser){
  await page.setViewportSize({width:800,height:800});if(shots)await page.screenshot({path:path.join(shots,'narrow.png')});
  ok('files: no page errors'+(errors.length?' '+errors.join(' | '):''),errors.length===0);
 }
-// The two fronts at three times their size on screen, then the row they fill with Tapage and a 2 HP blank.
+// The three fronts at three times their size on screen, then the two rows they fill: Tapage and a 2 HP blank with the
+// first two, BAMBAM and Doseur with Dynamiteur.
 async function pictures(browser){
  const page=await browser.newPage({viewport:{width:1500,height:900},deviceScaleFactor:3});await page.goto(PAGE);
  await page.evaluate(()=>{choose(0);edit=1;view=0;page=1;shown=22;running=false;paint();describe(controls[1])});
- for(const [face,folder] of [['#device',home],['#device2',second]])await page.locator(face+' svg.face').screenshot({path:path.join(folder,'panel.png')});
+ for(const [face,folder] of [['#device',home],['#device2',second],['#device3',third]])await page.locator(face+' svg.face').screenshot({path:path.join(folder,'panel.png')});
  const row=await browser.newPage({viewport:{width:2900,height:940}}),panels=path.join(root,'rack/panels');
- const faces=[path.join(panels,'tapage.webp'),path.join(home,'panel.png'),path.join(second,'panel.png'),path.join(panels,'big-kick-2hp.webp')];
- const src=f=>'data:image/'+path.extname(f).slice(1)+';base64,'+fs.readFileSync(f).toString('base64');
+  const src=f=>'data:image/'+path.extname(f).slice(1)+';base64,'+fs.readFileSync(f).toString('base64');
+ for(const [folder,faces] of [[home,[path.join(panels,'tapage.webp'),path.join(home,'panel.png'),path.join(second,'panel.png'),path.join(panels,'big-kick-2hp.webp')]],[third,[path.join(third,'panel.png'),path.join(panels,'bambam.webp'),path.join(panels,'doseur.webp')]]]){
  await row.setContent('<div style="display:inline-flex;gap:3px;padding:16px 3px;background:#2b2d31">'+faces.map(f=>'<img height="900" src="'+src(f)+'">').join('')+'</div>',{waitUntil:'load'});
- await row.locator('div').screenshot({path:path.join(home,'rack.png')});
+ await row.locator('div').screenshot({path:path.join(folder,'rack.png')})}
 }
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',args:['--autoplay-policy=no-user-gesture-required','--disable-audio-output']});
- await Promise.all([controlsPart(browser),transportPart(browser),effectsPart(browser),filesPart(browser)]);
+ await Promise.all([controlsPart(browser),transportPart(browser),effectsPart(browser),fillsPart(browser),filesPart(browser)]);
  if(write)await pictures(browser);
  await browser.close();
 })().catch(e=>{console.error('FAIL '+e.message);process.exit(1)});
