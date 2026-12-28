@@ -13,6 +13,13 @@ function checkMap(rows){
  const width=274.02;
  assert.equal(rows.length,67);
  assert.equal(new Set(rows.map(r=>r.id)).size,rows.length);
+ const bank=rows.filter(r=>r.type==='fader');
+ assert.equal(bank.length,9);
+ for(const [j,f] of bank.entries()){
+  assert.equal(f.x-bank[0].x,j*12,'Alpha fader pitch');
+  assert.equal(f.y,bank[0].y);
+  assert.equal(f.rw,10,'2 mm between adjacent rear reserves');
+ }
  for(const obj of rows){
   const {id,type,x,y,w,h,cw,ch,rw,rh,dx,dy}=obj;
   check(x>=cw/2+.6&&x+cw/2<=width-.6&&y>=ch/2+.6&&y+ch/2<=128.5-.6,id+' aperture');

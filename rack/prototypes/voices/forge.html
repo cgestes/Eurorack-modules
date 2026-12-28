@@ -3465,7 +3465,7 @@ const rackUI=(()=>{
  // The same locations drive the player, fit sheet and control map.
  const fit=[],parts={
   mount:['M3 rail',5,3.25],
-  fader:['Alpha RA2045F-20 / Sifam',2.8,27.6,10,35.6],
+  fader:['Alpha RA2045F-20 B50K / Sifam soft 3/02/LK070 02',2.8,27.6,10,35.6],
   pot:['Alpha T18 single / Stubby',7.2,7.2,13.75,14.3,-1.775],
   route:['Dailywell DW2',5.2,5.2,5.6,8.7],
   encoder:['PEC12R-3220F-S0024 / Sifam',9.5,9.5,16.5,14.4],
@@ -3487,7 +3487,8 @@ const rackUI=(()=>{
  function defs(){
   return `<defs>
   <linearGradient id="chrome"><stop stop-color="#42464a"/><stop offset=".18" stop-color="#dddcd5"/><stop offset=".34" stop-color="white"/><stop offset=".68" stop-color="#96989a"/><stop offset=".87" stop-color="#515357"/><stop offset="1" stop-color="#c1c3be"/></linearGradient>
-  <linearGradient id="railCap" x2="0" y2="1"><stop stop-color="#aaa89c"/><stop offset=".13" stop-color="#595955"/><stop offset=".42" stop-color="#242427"/><stop offset=".58" stop-color="#0e0e10"/><stop offset=".85" stop-color="#303033"/><stop offset="1" stop-color="#060608"/></linearGradient>
+  <linearGradient id="railCap" x2="0" y2="1"><stop stop-color="#58595a"/><stop offset=".09" stop-color="#393a3b"/><stop offset=".44" stop-color="#232427"/><stop offset=".58" stop-color="#1b1c1e"/><stop offset=".89" stop-color="#303133"/><stop offset="1" stop-color="#101113"/></linearGradient>
+  <radialGradient id="faderLight"><stop stop-color="#ffc0a3"/><stop offset=".72" stop-color="#f78366"/><stop offset="1" stop-color="#ce614a"/></radialGradient>
   <linearGradient id="nickel" x2=".85" y2=".55"><stop stop-color="#fffcef"/><stop offset=".32" stop-color="#777b7b"/><stop offset=".59" stop-color="#f6f7ed"/><stop offset="1" stop-color="#808285"/></linearGradient>
   <radialGradient id="keycap" cx=".35" cy=".2" r=".79"><stop stop-color="#696964"/><stop offset=".49" stop-color="#383834"/><stop offset="1" stop-color="#141515"/></radialGradient>
   <radialGradient id="dialCap" cx=".28" cy=".12" r="1"><stop stop-color="#515151"/><stop offset=".48" stop-color="#303132"/><stop offset=".87" stop-color="#191a1b"/><stop offset="1" stop-color="#08090a"/></radialGradient>
@@ -3510,7 +3511,7 @@ const rackUI=(()=>{
   }
   s+=label(W/2,6.55,'FORGE',6.9,ivory,1.72);
   s+=svg(W/2-14,118,logo.replace(/ id="[^"]+"/g,''));
-  s+=path('M4 8.5H270M4 53.1H163M165 10V100.9M4 100.9H163M126 55V99',amber,.2);
+  s+=path('M4 8.5H270M4 53.1H163M165 10V100.9M4 100.9H163M117 10V51.6',amber,.2);
   const {x,y,w,h}=displayBox;
   s+=box(x-1.6,y-1.6,w+3.2,h+3.2,1.4,'none',amber,.24);
   s+=svg(x+w/2,y+h/2,opening('lcd1','display','Routes / scope',x+w/2,y+h/2,w,h));
@@ -3520,21 +3521,24 @@ const rackUI=(()=>{
   }
   return s;
  }
- const travel=20;
+ const travel=20,faderPitch=12;
  function fader(i,j){
-  const x=10.4+18.1*j,y=32.8;
-  let html=box(-8.5,-17.5,17,35,0,'transparent')+ink(0,-18.48,channelLabels[j],3.52);
-  // 20 mm stroke. The 6 mm dimension of the 6 x 2 blade runs along the slot.
-  for(let n=0;n<=10;n++){
-   const k=travel*(.5-n/10),len=n%5?1.32:2.9;
-   html+=path(`M-4.65 ${k}h-${len}M4.65 ${k}h${len}`,amber,n%5?.21:.28);
+  const x=10.5+faderPitch*j,y=32.8,half=faderPitch/2;
+  let html=box(-half,-17.5,faderPitch,35,0,'transparent')+ink(0,-18.48,channelLabels[j],3.52);
+  // Neighbours share a scale in the gap between caps. Keep each drag area
+  // inside its own lane, even where a tick straddles the boundary.
+  let ticks='';
+  for(const mid of j?[half]:[-half,half])for(let n=0;n<=10;n++){
+   const k=travel*(.5-n/10),len=n%5?1.45:3;
+   ticks+=path(`M${mid-len/2} ${k}h${len}`,amber,n%5?.21:.28);
   }
+  html+='<g pointer-events="none">'+ticks+'</g>';
+  // Sifam soft-touch moulding. Only the translucent centre band is 7.4 mm wide.
   html+=hardware(`<g class="thumb">
-   ${box(-3.35,-6.2,7.6,14,.91,'#0009')}
-   ${box(-3.7,-7,7.4,14,.85,'url(#railCap)','#030404',.19)}
-   ${box(-3.33,-6.54,6.66,13.08,.72,'none','#ffffff24',.17)}
-   ${[-4.8,-3.9,3.9,4.8].map(t=>path('M-2.67 '+t+'h5.34','#0008',.22)).join('')}
-   ${box(-3.63,-.73,7.26,1.46,.21,'#ad3924')}${box(-3.35,-.43,6.7,.86,.16,'#ff8157')}
+   ${box(-2.95,-6.2,6.55,14,1,'#0009')}
+   ${box(-3.2,-7,6.4,14,1,'url(#railCap)','#090a0b',.18)}
+   ${box(-2.97,-6.8,5.94,13.6,.83,'none','#ffffff18',.14)}
+   ${box(-3.7,-.75,7.4,1.5,.25,'url(#faderLight)','#411e1b',.11)}
    <rect class="halo" x="-4" y="-7.3" width="8" height="14.6" rx=".8" fill="none" stroke="${amber}" stroke-width=".34"/>
    </g>`);
   return part('level'+i,'fader',x,y,7.4,travel+14,channelLabels[j],html,true);
@@ -3808,8 +3812,8 @@ const rackUI=(()=>{
   face.setAttribute('viewBox',`0 0 ${W} ${H}`);
   let s=plate();
   channelIds.forEach((i,j)=>s+=fader(i,j));
-  pots.forEach((row,n)=>row.forEach((i,j)=>s+=pot(i,9.8+17.9*j,64.1+23.2*n)));
-  Object.keys(wiringControls).forEach((id,n)=>s+=routeToggle(id,133+18.6*(n%2),65.8+22.9*Math.floor(n/2)));
+  Object.keys(wiringControls).forEach((id,n)=>s+=routeToggle(id,124.8+23.2*(n%2),21.4+22*Math.floor(n/2)));
+  pots.forEach((row,n)=>row.forEach((i,j)=>s+=pot(i,12.9+23.2*j,64.1+23.2*n)));
   for(let j=0;j<5;j++)s+=pot(null,displayBox.x+(j+.5)*displayBox.w/5,85.1,j);
   s+=key('view',170.3,97.75,'VIEW')+key('chokeKey',182.1,97.75,'CHOKE');
   [0,6,1,2,3,4,5].forEach((j,n)=>s+=key('page'+j,194.1+11.95*n,97.75,pages[j][0]));

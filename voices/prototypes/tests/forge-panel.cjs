@@ -10,6 +10,14 @@ async function fit(page){
   const svg=$('metal'),bounds=svg.getBoundingClientRect(),glass=$('glass').getBoundingClientRect();
   const mm=svg.viewBox.baseVal.width/bounds.width;
   const centre=e=>{const {e:x,f:y}=e.transform.baseVal.getItem(0).matrix;return {x,y}};
+  // Hit-test both sides of each shared scale, just inside the lane boundary.
+  for(const f of svg.querySelectorAll('[data-part=fader]')){
+   for(const side of [-1,1]){
+    const {x,y}=new DOMPoint(side*5.5,0).matrixTransform(f.getScreenCTM());
+    const target=document.elementFromPoint(x,y)?.closest('[data-part]');
+    if(target!==f)throw Error(f.id+' scale targets '+target?.id);
+   }
+  }
   return {
    parts:Array.from(svg.querySelectorAll('[data-part]'),el=>({...centre(el),type:el.dataset.part,
      w:+el.dataset.w,h:+el.dataset.h,id:el.id})),
@@ -24,13 +32,18 @@ async function fit(page){
  for(const [x,y] of [[7.5,3],[7.5,125.5],[266.58,3],[266.58,125.5]])assert(screws.some(q=>Math.hypot(q.x-x,q.y-y)<.01));
  for(const [kind,count] of Object.entries({pot:14,encoder:5,jack:21,key:9,route:4,fader:9}))assert.equal(parts.filter(p=>p.type===kind).length,count);
  for(const [j,p] of parts.filter(p=>p.type==='encoder').entries())close(p.x,screen.x+screen.w*(j+.5)/5);
+ const bank=parts.filter(p=>p.type==='fader');
+ for(const [j,p] of bank.entries()){
+  close(p.w,7.4);close(p.h,34);
+  close(p.x,bank[0].x+12*j);close(p.y,bank[0].y);
+ }
  // Round caps and plugs, rectangular display and full swept envelope of each fader.
  const rect=p=>['fader','screen','route'].includes(p.type);
  const gap=(a,b)=>{
   const d=axis=>Math.max(0,Math.abs(a[axis]-b[axis])-[a,b].reduce((sum,p)=>sum+(rect(p)?p[axis==='x'?'w':'h']/2:0),0));
   return Math.hypot(d('x'),d('y'))-[a,b].reduce((sum,p)=>sum+(rect(p)?0:p.w/2),0);
  };
- const gaps={knob:Infinity,plug:Infinity,jacks:Infinity,slider:Infinity,route:Infinity,routeToKnob:Infinity};
+ const gaps={knob:Infinity,plug:Infinity,jacks:Infinity,slider:Infinity,capToCap:Infinity,route:Infinity,routeToKnob:Infinity,routeToFader:Infinity};
  parts.push({...screen,type:'screen',x:screen.x+screen.w/2,y:screen.y+screen.h/2});
  for(const [j,p] of parts.entries()){
   assert(p.x>=p.w/2&&p.x+p.w/2<274.02&&p.y>=p.h/2&&p.y+p.h/2<128.5);
@@ -38,17 +51,19 @@ async function fit(page){
    const g=gap(p,q),types=[p.type,q.type];
    assert(g>0,`${p.id} overlaps ${q.id}`);
    if(types.includes('route')){
-    const kind=types.some(t=>t==='pot'||t==='encoder')?'routeToKnob':'route';
+    const kind=types.includes('fader')?'routeToFader':types.some(t=>t==='pot'||t==='encoder')?'routeToKnob':'route';
     gaps[kind]=Math.min(gaps[kind],g);
     continue;
    }
    if(types.includes('key')||types.includes('screen'))continue;
-   const kind=types.includes('jack')?(types.every(t=>t==='jack')?'jacks':'plug'):types.includes('fader')?'slider':'knob';
+   const kind=types.includes('jack')?(types.every(t=>t==='jack')?'jacks':'plug'):
+    types.every(t=>t==='fader')?'capToCap':types.includes('fader')?'slider':'knob';
    gaps[kind]=Math.min(gaps[kind],g);
   }
  }
  assert(gaps.knob>=8&&gaps.slider>=9&&gaps.plug>10&&gaps.jacks>=2.74);
- assert(gaps.route>6&&gaps.routeToKnob>=6);
+ close(gaps.capToCap,4.6);
+ assert(gaps.route>11&&gaps.routeToKnob>=10&&gaps.routeToFader>=10);
  console.log('Minimum gaps, mm',Object.entries(gaps).map(([k,v])=>k+' '+v.toFixed(2)).join(' / '));
  await page.emulateMedia({media:'print'});
  const print=await page.locator('#plate').boundingBox();

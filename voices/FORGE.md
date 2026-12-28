@@ -82,7 +82,7 @@ The [9.6-second Ghost B comparison](prototypes/media/forge-pm-wave.wav) repeats 
 
 The **Rack**, **Editor** and **Graph** buttons change the layout while one audio engine keeps running. The [editor](prototypes/media/forge.png) exposes the full set of parameters together. Rack follows the BAMBAM Scope layout with a 95.04 × 53.86 mm screen over five push encoders. On a phone, swipe across the panel or use Mixer and Screen. Enlarge gives extra room for adjustments.
 
-The nine faders and fourteen black pots stay in place on every page. The first pot row shapes the oscillator pair and sets the depths of the selected modulation paths. The second row tunes the resonator, blends its returns and shapes the EQ and drive. Tap a knob or a fader cap for precise entry. Turn a control by dragging vertically. Shift slows the movement. Tap the fader track to jump to a level. The screen reports the last control touched.
+The nine Alpha faders sit on 12 mm centres with a shared scale between each pair. The four routing toggles sit beside the faders. The fourteen black pots below use a 23.2 mm square grid. These controls stay in place on every page. The first pot row shapes the oscillator pair and sets the depths of the selected modulation paths. The second row tunes the resonator, blends its returns and shapes the EQ and drive. Tap a knob or a fader cap for precise entry. Turn a control by dragging vertically. Shift slows the movement. Tap the fader track to jump to a level. The screen reports the last control touched.
 
 **Pickup** keeps the knobs, sliders and levers in place when you load a module. The engine plays the stored values immediately. Drag a control and follow the arrow on the LCD. When you reach the stored value, the control takes over. A star on Routes shows a lever that differs from the patch. Move it to a new detent to change the sound. **Align** moves all the simulated controls to their targets without affecting the sound. Its number counts the controls left to match.
 
@@ -273,11 +273,15 @@ The 54 HP × 3U plate is 274.02 × 128.50 mm. The four mounting slots sit at X =
 
 | Closest edges in the drawing | Nominal gap |
 |---|---:|
-| Two rotary caps | 8.05 mm |
-| Moving fader cap and its nearest control over 20 mm of travel | 9.37 mm |
-| Rotary cap and a 10 mm plug | 13.73 mm |
-| Two toggle envelopes | 10.10 mm |
-| Toggle envelope and rotary cap | 6.63 mm |
+| Two Sifam soft-touch fader caps with their indicator bands aligned | 4.60 mm |
+| Two Alpha fader reserves behind the front | 2.00 mm |
+| Two pot knobs | 13.35 mm |
+| Two encoder knobs | 9.01 mm |
+| Moving fader cap and nearest pot knob over 20 mm of travel | 9.38 mm |
+| Rotary cap and a 10 mm plug | 13.75 mm |
+| Two toggle envelopes | 11.60 mm |
+| Toggle envelope and fader cap | 10.35 mm |
+| Toggle envelope and rotary cap | 10.58 mm |
 | Two 10 mm plugs | 2.75 mm |
 | Display housing and encoder reserves behind the front | 0.95 mm |
 

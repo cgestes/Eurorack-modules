@@ -98,15 +98,15 @@ def page(number, name, notes):
     c.showPage()
 
 page(1,'Assembled panel',[
-    ('Grip', 'Try 9.85 mm knobs at 17.90 mm pitch. Move PM 2 and Self PM with the neighbouring toggle in each detent.'),
-    ('Travel', 'Slide every cap to both stops. Press all five encoders with the jack row full of 10 mm plugs.'),
+    ('Faders', 'Alpha 20 mm faders on 12 mm centres. Align three Sifam soft caps at halfway and move only the middle one. The bands have a 4.6 mm gap.'),
+    ('Grip', 'Try the 9.85 mm knobs on 23.2 mm centres. Press all five encoders with the jack row full of 10 mm plugs.'),
     ('Rack', 'Cut to the panel edge. Fit between two patched modules and check all four screws on fixed rails.')])
 page(2,'Proposed openings',[
     ('Diameters', 'Pots 7.2    /    Encoders 9.5    /    Toggles 5.2    /    Keys 6.1    /    Jacks 6.4 mm. Try a keyed opening for the DW2 before finalising.'),
-    ('Slots', 'Faders 2.8 x 27.6 mm with R0.45 corners. Four horizontal rail slots 5 x 3.25 mm at X 7.50 and 266.58, Y 3 and 125.5.'),
+    ('Slots', 'Faders 2.8 x 27.6 mm with R0.45 corners, 96 mm from first to last centre. Rail slots 5 x 3.25 mm at X 7.50 and 266.58, Y 3 and 125.5.'),
     ('Check', 'Try a sample of each part on a coupon. Verify washers, shaft indexing, anti-rotation, lever direction and display margins.')])
 page(3,'Rear clearances seen from the front',[
-    ('Bounds', 'Tinted outlines reserve space for parts and leads on a centred 110 mm card. The nine small squares are the keys. Check the flex separately.'),
+    ('Bounds', 'Tinted outlines reserve parts and leads on a centred 110 mm card. The 10 mm fader reserves have 2 mm between them. Check the flex separately.'),
     ('Closest fit', '0.95 mm from display housing to encoder reserves. 0.50 mm from housing to top of card. Check tolerance and mounting details.'),
     ('Stack', 'Test a 10 mm controls board gap and a 1.6 mm faceplate. Check full button and encoder travel before committing to the stack.')])
 c.save()
