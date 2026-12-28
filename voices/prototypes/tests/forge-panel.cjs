@@ -21,27 +21,33 @@ async function fit(page){
  close(screen.w,95);close(screen.h,54);
  assert.equal(screws.length,4);
  for(const [x,y] of [[7.5,3],[7.5,125.5],[266.58,3],[266.58,125.5]])assert(screws.some(q=>Math.hypot(q.x-x,q.y-y)<.01));
- for(const [kind,count] of Object.entries({pot:14,encoder:5,jack:21,key:9,fader:9}))assert.equal(parts.filter(p=>p.type===kind).length,count);
+ for(const [kind,count] of Object.entries({pot:14,encoder:5,jack:21,key:9,route:4,fader:9}))assert.equal(parts.filter(p=>p.type===kind).length,count);
  for(const [j,p] of parts.filter(p=>p.type==='encoder').entries())close(p.x,screen.x+screen.w*(j+.5)/5);
  // Round caps and plugs, rectangular display and full swept envelope of each fader.
- const rect=p=>['fader','screen'].includes(p.type);
+ const rect=p=>['fader','screen','route'].includes(p.type);
  const gap=(a,b)=>{
   const d=axis=>Math.max(0,Math.abs(a[axis]-b[axis])-[a,b].reduce((sum,p)=>sum+(rect(p)?p[axis==='x'?'w':'h']/2:0),0));
   return Math.hypot(d('x'),d('y'))-[a,b].reduce((sum,p)=>sum+(rect(p)?0:p.w/2),0);
  };
- const gaps={knob:Infinity,plug:Infinity,jacks:Infinity,slider:Infinity};
+ const gaps={knob:Infinity,plug:Infinity,jacks:Infinity,slider:Infinity,route:Infinity,routeToKnob:Infinity};
  parts.push({...screen,type:'screen',x:screen.x+screen.w/2,y:screen.y+screen.h/2});
  for(const [j,p] of parts.entries()){
   assert(p.x>=p.w/2&&p.x+p.w/2<274.02&&p.y>=p.h/2&&p.y+p.h/2<128.5);
   for(const q of parts.slice(j+1)){
    const g=gap(p,q),types=[p.type,q.type];
    assert(g>0,`${p.id} overlaps ${q.id}`);
+   if(types.includes('route')){
+    const kind=types.some(t=>t==='pot'||t==='encoder')?'routeToKnob':'route';
+    gaps[kind]=Math.min(gaps[kind],g);
+    continue;
+   }
    if(types.includes('key')||types.includes('screen'))continue;
    const kind=types.includes('jack')?(types.every(t=>t==='jack')?'jacks':'plug'):types.includes('fader')?'slider':'knob';
    gaps[kind]=Math.min(gaps[kind],g);
   }
  }
  assert(gaps.knob>=8.99&&gaps.slider>=8.99&&gaps.plug>10&&gaps.jacks>=2.74);
+ assert(gaps.route>2&&gaps.routeToKnob>=5);
  console.log('Minimum gaps, mm',Object.entries(gaps).map(([k,v])=>k+' '+v.toFixed(2)).join(' / '));
  await page.emulateMedia({media:'print'});
  const print=await page.locator('#plate').boundingBox();

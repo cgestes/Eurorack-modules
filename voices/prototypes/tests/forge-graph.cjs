@@ -7,7 +7,7 @@ const assert=require('node:assert/strict');
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',args:['--disable-audio-output','--mute-audio']});
  try{
-  const page=await browser.newPage({viewport:{width:1440,height:950},offline:true,hasTouch:true});
+  const page=await browser.newPage({viewport:{width:1440,height:1024},offline:true,hasTouch:true});
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   page.setDefaultTimeout(7500);
@@ -24,7 +24,7 @@ const assert=require('node:assert/strict');
    await page.screenshot({path:join(__dirname,'../media/forge-graph.png'),clip:{x:0,y:0,width:1440,height:Math.ceil(box.y+box.height)+12}});
   }
   const initial=await snapshot(),blocks=page.locator('.blockNode');
-  assert.equal(await blocks.count(),20);
+  assert.equal(await blocks.count(),21);
   for(const el of await blocks.all()){
    await el.click();
    assert.equal(await el.getAttribute('aria-pressed'),'true');
@@ -100,9 +100,9 @@ const assert=require('node:assert/strict');
   await page.click('#play');
 
   await page.evaluate(()=>{P.knobs[28]=-30;P.knobs[5]=1;changed()});
-  await edge('drive-a',true);await edge('a-b',true);
+  await edge('filters-a',true);await edge('a-b',true);
   await page.evaluate(()=>{P.knobs[28]=0;P.knobs[5]=0;changed()});
-  await edge('drive-a',false);await edge('a-b',false);
+  await edge('filters-a',false);await edge('a-b',false);
 
   // Inspect every legal destination, including parameters absent from the demo patches.
   const count=await page.evaluate(()=>{for(const i of cvDestinations)P.cv[i]=1;changed();return cvDestinations.length});
@@ -130,6 +130,6 @@ const assert=require('node:assert/strict');
    }
   }
   assert.deepEqual(errors,[]);
-  console.log('20 blocks, '+count+' CV destinations, pre-fader paths, bypass, monitor taps, uninterrupted playback and 10 viewport sizes passed');
+  console.log('21 blocks, '+count+' CV destinations, pre-fader paths, bypass, monitor taps, uninterrupted playback and 10 viewport sizes passed');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});
