@@ -177,8 +177,8 @@ kbd{font:11px var(--mono);border:1px solid #bcc4b9;border-radius:4px;padding:1px
 <script id="synth">
 'use strict';
 // One trigger for the three layers. Times are in ms, B delay is a percentage of one beat.
-// A = tune / sweep / fall / length / level. B = tune / gap / rise / length / level.
-// C = ring / noise / delay / length / level. Stereo = width %, detune per tap in cents.
+// A = tune / sweep / pitch decay / decay / level. B = tune / gap / rise / decay / level.
+// C = ring / noise / delay / decay / level. Stereo = width %, detune per tap in cents.
 const patches = [
   {name:'Frenchcore', bpm:200, a:[55,200,13,148,94], b:[49,43,6,173,77], c:[1820,37,0,29,54],
    send:[false,true,false], fx:[79,82,27,715,78,79], stereo:[60,7]},
@@ -333,7 +333,7 @@ const studies=[
    stereo:[86,0],tip:'White noise through a light fuzz gate. Switch Color to Tuned for a thinner cut.'},
   {name:'Pedal shut',bpm:142,c:[1740,58,0,46,99,'Bell',{sat:['Clip',22],f:41}],
    fx:[19,-24,-10,2880,9,26],stereo:[44,0],
-   tip:'A low clink marks the instant the plates meet. Shorten C Length for a tighter foot sound.',
+   tip:'A low clink marks the instant the plates meet. Shorten C Decay for a tighter foot sound.',
    limit:'This is a separate hit. It cannot choke an open hat that is already playing on another voice.'}
  ]],
  ['Hats','Open hats',[
@@ -518,7 +518,7 @@ const studies=[
  ['Brostep','Screeches',[
   {name:'Laser zip',bpm:150,a:[108,412,32,144,63,'Hard sync',{fold:37,g:68,widen:75}],
    c:[2220,9,4,77,44,'Spring',{widen:57}],grind:[41,63,2510,82,12100,37],stereo:[88,15],
-   tip:'A hard-sync laser drops into a short spring. Drag Fall toward 5 ms to collapse the pitch trail.'},
+   tip:'A hard-sync laser drops into a short spring. Turn Pitch Decay toward 5 ms to collapse the pitch trail.'},
   {name:'Sawblade',bpm:150,b:[74,0,5,239,72,'Saw',{voices:[9,77,47,91],dry:76,fold:76,g:69,widen:47,sat:['Fuzz',39]}],
    grind:[55,83,3220,75,9800,31],stereo:[88,15],
    tip:'Nine tightly clipped saws push an upper-mid peak. Lower Rectify to hear the original teeth.'},
@@ -533,7 +533,7 @@ const studies=[
  ['Brostep','Bass FX',[
   {name:'Dust gate',bpm:148,b:[41,0,3,155,75,'Brown Noise',{scan:['sweep',133,null,63,12],g:71,sat:['Fuzz',33],widen:46}],
    c:[2970,82,11,62,50,'Twin',{widen:74}],grind:[37,47,1620,37,8100,45],stereo:[92,11],
-   tip:'A short burst of backwards frame motion. Raise Length without changing Scan Time to hold the final grain.'},
+   tip:'A short burst of backwards frame motion. Raise B Decay without changing Scan Time to hold the final grain.'},
   {name:'Hydraulic',bpm:140,b:[35,7,125,362,79,'Octave',{scan:['sweep',321,'FM growl'],f:73,widen:51}],
    c:[910,94,0,194,61,'Plate',{color:'Pink',widen:77}],fx:[52,-79,19,479,32,41],stereo:[90,14],
    tip:'A pink air release falls away as a low piston rises. Turn B Rise down to hear the overlap.'},
@@ -1019,8 +1019,8 @@ const motionFields={
   slide:['Pitch mode',0,0,2,'','Glide restarts B at each note. Legato holds the envelope and keeps oscillator phase.',['Reset','Glide','Legato']],
   interval:['Interval',12,-19,24,' st','Pitch change in semitones. The four-beat audition returns to the root.'],
   glide:['Glide',240,1,900,' ms','Travel time to each new pitch.'],
-  metal:['Metal',100,5,500,'%','Metal decay as a fraction of C Length.'],
-  tail:['Noise tail',100,5,500,'%','Noise decay as a fraction of C Length, after the rise.'],
+  metal:['Metal',100,5,500,'%','Metal decay as a fraction of C Decay.'],
+  tail:['Noise tail',100,5,500,'%','Noise decay as a fraction of C Decay, after the rise.'],
   attack:['Noise rise',0,0,1500,' ms','Fade in just the noise. At zero the original fast attack is preserved.'],
   curve:['Curve',1,1,4,'×','Shape of the rising noise. Higher values move the swell toward the end.'],
   rattle:['Rattle',0,0,100,'%','Break the noise into irregular chain impacts.'],

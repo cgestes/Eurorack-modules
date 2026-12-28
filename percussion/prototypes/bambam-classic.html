@@ -73,7 +73,7 @@ h2{font:bold 12px Arial;letter-spacing:.145em;color:#e0e0d4;margin:0}
 .switches button:first-child[aria-pressed=true]{background:var(--paper);border-color:var(--paper)}
 .off .knobs,.off .layer,.bypassed .knobs{opacity:.42}
 .knobs{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-.knob{user-select:none;-webkit-user-select:none;touch-action:none;cursor:ns-resize;display:grid;justify-items:center;gap:4px;border-radius:3px}
+.knob{user-select:none;-webkit-user-select:none;touch-action:none;cursor:ns-resize;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:4px;border-radius:3px}
 .lbl,.val{font-size:10px;letter-spacing:.075em;white-space:nowrap;color:#d4d4c8;line-height:14px}
 .val{letter-spacing:0;color:var(--hi);font-size:11px}
 .dial{width:clamp(54px,5.45vw,67px);aspect-ratio:1;position:relative;background:conic-gradient(from 220deg,var(--hi) 0deg var(--angle), #575952 var(--angle) 280deg,transparent 280deg);border-radius:50%}
@@ -137,6 +137,7 @@ h2{font:bold 12px Arial;letter-spacing:.145em;color:#e0e0d4;margin:0}
   .lbl,.val{font-size:10px}.foot{display:block;font-size:10px}.sub{font-size:10px}.sub span{font-size:9px}
 }
 @media(max-width:360px){
+ .knob .lbl{letter-spacing:0}
  .stereo{gap:10px 5px}.listen button{padding:0 6px}.lock svg{display:none}#timing{display:none}
  .hit,.loop{min-width:0;padding:0 6px}.transport{gap:5px}.head span{font-size:8px}
  .patches button{font-size:10px}.bar b{font-size:9px}.monitor input{width:53px}
@@ -209,8 +210,8 @@ h2{font:bold 12px Arial;letter-spacing:.145em;color:#e0e0d4;margin:0}
 <script id="synth">
 'use strict';
 // One trigger for the three layers. Times are in ms, B delay is a percentage of one beat.
-// A = tune / sweep / fall / length / level. B = tune / gap / rise / length / level.
-// C = ring / noise / delay / length / level. Stereo = width %, detune per tap in cents.
+// A = tune / sweep / pitch decay / decay / level. B = tune / gap / rise / decay / level.
+// C = ring / noise / delay / decay / level. Stereo = width %, detune per tap in cents.
 const patches = [
   {name:'Frenchcore', bpm:200, a:[55,200,13,148,94], b:[49,43,6,173,77], c:[1820,37,0,29,54],
    send:[false,true,false], fx:[79,82,27,715,78,79], stereo:[60,7]},
@@ -371,14 +372,15 @@ function wav(samples,side=null){
 const $=s=>document.querySelector(s);
 const groups=['a','b','c','fx'], titles=['Punch','Bass','Texture'];
 const params={
- a:[['Tune',32,115,' Hz'],['Sweep',0,420,' Hz'],['Fall',3,62,' ms'],['Length',40,420,' ms'],['Level',0,100,'%']],
- b:[['Tune',30,100,' Hz'],['Gap',0,65,'%'],['Rise',1,145,' ms'],['Length',30,520,' ms'],['Level',0,100,'%']],
- c:[['Ring',120,4200,' Hz',true],['Noise',0,100,'%'],['Delay',0,180,' ms'],['Length',8,300,' ms'],['Level',0,100,'%']],
+ a:[['Tune',32,115,' Hz'],['Sweep',0,420,' Hz'],['Pitch Decay',3,62,' ms'],['Decay',40,420,' ms'],['Level',0,100,'%']],
+ b:[['Tune',30,100,' Hz'],['Gap',0,65,'%'],['Rise',1,145,' ms'],['Decay',30,520,' ms'],['Level',0,100,'%']],
+ c:[['Ring',120,4200,' Hz',true],['Noise',0,100,'%'],['Delay',0,180,' ms'],['Decay',8,300,' ms'],['Level',0,100,'%']],
  fx:[['Fold',0,100,'%'],['Motion',-100,100,'%'],['Bias',-100,100,'%'],['Focus',120,3800,' Hz',true],['Drive',0,100,'%'],['Return',0,100,'%']]
 };
 const tips={
  Tune:'Set the final pitch of the layer in Hz.', Sweep:'Set the size of the punch pitch drop. A very short snap always starts the hit.',
- Fall:'Change how quickly the pitch drops to the punch tuning.', Length:'Set the layer length. The model cuts all three layers at the next beat.',
+ 'Pitch Decay':'Set how quickly the punch pitch settles. Sweep sets the size of the drop. The initial snap stays fixed.',
+ Decay:'Set how quickly the layer fades. On bass the time includes Rise. The next beat ends the hit.',
  Level:'Adjust both the direct level and the amount hitting the folder.', Gap:'Delay the bass by a fraction of a beat. Set 50% to land exactly on the offbeat.',
  Rise:'Fade in the bass. A long rise makes it swell towards the next hit.', Ring:'Tune the lower of two metallic resonances.',
  Noise:'Crossfade the resonances into a short filtered noise burst.', Delay:'Move the metal strike away from the punch.',

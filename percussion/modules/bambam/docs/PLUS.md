@@ -12,6 +12,8 @@
 
 Select a sound to preview it without changing your edit. **Limits only** lists the targets the engine approximates. **Load patch** applies the sound and clears external audio. For patches 21–80, Original compares your edit with the same factory patch at the current tempo. The first 20 keep their paired Classic comparisons. [See the library](images/library.png).
 
+On A, **Sweep** sets how far the pitch drops and **Pitch Decay** sets how quickly it settles. **Decay** controls how long each layer stays audible. On B, that time includes **Rise**. **Legato** holds B open across the phrase.
+
 ## Side bank
 
 Loop [Reanimated](../../../prototypes/bambam-plus.html#reanimated) at 200 BPM. Switch between **Original** for the Classic Frenchcore kick and **Stereo** for the edit. Use **Bypass Widen** to remove only the three new widening paths. **Side** in the monitor row lets you hear the entire stereo difference, including unison and the effects. The monitor choice leaves WAV export alone. Bypass Widen is part of the sound and affects export.
@@ -59,7 +61,7 @@ Open **Scan** on either pitched layer. Selecting Brown Noise opens it automatica
 | Hold | Stay at Start. Drag it to scrub by hand. |
 | Sweep | Travel from Start to End once and stay there. Set End below Start for reverse motion. |
 | Return | Go to End and back to Start over the selected total time. |
-| Time | Measured from the trigger on A and from the end of Gap on B. The sound stops at the layer length or next beat, even if the scan is longer. |
+| Time | Measured from the trigger on A and from the end of Gap on B. In Reset mode, the sound stops when Decay ends or the next beat starts, even if the scan is longer. |
 
 For Brown Noise, Start and End address frames 0 through 64 with linear interpolation. On other sources, choose **Morph to** and use 0–100% to blend the source into the target at the same oscillator phase. A Brown Noise target uses its first frame. Select it as the source for access to all 65 frames. Each unison voice follows the same position curve at its own pitch. The small waveform shows the current cycle before folding and drive.
 
@@ -76,7 +78,7 @@ The browser reconstructs Tabasseur's built-in Brown Noise from the phase seeds a
 
 ## Waves and noise
 
-Start with **Waves → Rumble → Loop**. Solo C, choose a noise color next to the metallic source, then release Solo to hear it against the rest of the kick. **Noise** blends between the metallic strike at 0% and noise alone at 100%. **Delay** and **Length** place the burst. **Tuned** follows Ring and preserves the original sound. **White** gives a sharp attack, **Pink** a softer hiss and **Brown** a low wash. Brown runs through a 38 Hz high-pass to keep very slow drift out of the mix.
+Start with **Waves → Rumble → Loop**. Solo C, choose a noise color next to the metallic source, then release Solo to hear it against the rest of the kick. **Noise** blends between the metallic strike at 0% and noise alone at 100%. **Delay** sets when the burst starts. **Decay** sets how quickly it fades. **Tuned** follows Ring and preserves the original sound. **White** gives a sharp attack, **Pink** a softer hiss and **Brown** a low wash. Brown runs through a 38 Hz high-pass to keep very slow drift out of the mix.
 
 The [Waves comparison](../audio/waves-comparison.wav) plays four hits per setting. The first three groups keep Rumble fixed and change only C from White to Pink to Brown. The next groups play Sync press, Talkback and Arc flash. Original compares each Waves patch with the corresponding Classic preset at the same BPM.
 

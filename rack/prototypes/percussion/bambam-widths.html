@@ -483,6 +483,13 @@ The browser shows a vector preview. Verify pixel legibility, wiring, FFC bends a
 <div class="row"><button id="close" type="button">Cancel</button><button type="submit">Set value</button></div>
 </form></dialog><section id="sheet"></section>
 <script id="motionUI">
+// Shared with the Core panels. Keep the saved patch slots and units unchanged.
+const decayParams={
+ a2:['Pitch Decay',3,62,' ms','Set how quickly the punch pitch settles. Sweep sets the size of the drop. The initial snap stays fixed.'],
+ a3:['Decay',40,420,' ms','Set how quickly the punch fades. Pitch Decay controls the pitch drop separately.'],
+ b3:['Decay',30,520,' ms','Set the bass envelope duration, including Rise. A single hit ends by the next beat. Legato holds one envelope across the phrase.'],
+ c3:['Decay',8,300,' ms','Set how quickly the texture fades. Metal and Noise tail scale their decays from this time.']
+};
 // The UI spans five decades. Store the actual time in microseconds so
 // presets and the serial interface need no knowledge of the knob scale.
 const sagPosition=us=>Math.round(40*Math.log10(us/20));
@@ -587,7 +594,7 @@ function rampWindow(scope,sample){
 const extensionPages=[
  ['B · Formants',['vstart','vend','vtime','resonance','formant'],'Choose a bright B source. Sweep U → O → A → E → I above the clean sub.'],
  ['B · Glide',['slide','interval','glide'],'A four-beat audition bends at beat 2 and halfway through beat 3. Glide reopens B. Legato holds it.'],
- ['C · Envelope',['metal','tail','attack','curve','rattle'],'Metal and Noise tail follow the C Length pot. Rise delays the noise peak. Rattle adds irregular impacts.'],
+ ['C · Envelope',['metal','tail','attack','curve','rattle'],'Metal and Noise tail follow the C Decay pot. Rise delays the noise peak. Rattle adds irregular impacts.'],
  ['C · Choke',['closeat','choke'],'Close at is measured from the start of C. Zero leaves the hat open. Choke C cuts this pass by hand.'],
  ['Echo · Sends',['sendA','sendB','sendC','echo'],'Each layer sends independently of Dry, Fold and Grind. Set a send and Return above zero.'],
  ['Echo · Filter',['division','feedback','highpass','lowpass','echo'],'Each echo passes through both filters. Hit and WAV include nine repeat slots. Loop keeps time.']
@@ -831,8 +838,8 @@ function soundBrowser({current,connect,pause,resume,load}){
 <script id="synth">
 'use strict';
 // One trigger for the three layers. Times are in ms, B delay is a percentage of one beat.
-// A = tune / sweep / fall / length / level. B = tune / gap / rise / length / level.
-// C = ring / noise / delay / length / level. Stereo = width %, detune per tap in cents.
+// A = tune / sweep / pitch decay / decay / level. B = tune / gap / rise / decay / level.
+// C = ring / noise / delay / decay / level. Stereo = width %, detune per tap in cents.
 const patches = [
   {name:'Frenchcore', bpm:200, a:[55,200,13,148,94], b:[49,43,6,173,77], c:[1820,37,0,29,54],
    send:[false,true,false], fx:[79,82,27,715,78,79], stereo:[60,7]},
@@ -987,7 +994,7 @@ const studies=[
    stereo:[86,0],tip:'White noise through a light fuzz gate. Switch Color to Tuned for a thinner cut.'},
   {name:'Pedal shut',bpm:142,c:[1740,58,0,46,99,'Bell',{sat:['Clip',22],f:41}],
    fx:[19,-24,-10,2880,9,26],stereo:[44,0],
-   tip:'A low clink marks the instant the plates meet. Shorten C Length for a tighter foot sound.',
+   tip:'A low clink marks the instant the plates meet. Shorten C Decay for a tighter foot sound.',
    limit:'This is a separate hit. It cannot choke an open hat that is already playing on another voice.'}
  ]],
  ['Hats','Open hats',[
@@ -1172,7 +1179,7 @@ const studies=[
  ['Brostep','Screeches',[
   {name:'Laser zip',bpm:150,a:[108,412,32,144,63,'Hard sync',{fold:37,g:68,widen:75}],
    c:[2220,9,4,77,44,'Spring',{widen:57}],grind:[41,63,2510,82,12100,37],stereo:[88,15],
-   tip:'A hard-sync laser drops into a short spring. Drag Fall toward 5 ms to collapse the pitch trail.'},
+   tip:'A hard-sync laser drops into a short spring. Turn Pitch Decay toward 5 ms to collapse the pitch trail.'},
   {name:'Sawblade',bpm:150,b:[74,0,5,239,72,'Saw',{voices:[9,77,47,91],dry:76,fold:76,g:69,widen:47,sat:['Fuzz',39]}],
    grind:[55,83,3220,75,9800,31],stereo:[88,15],
    tip:'Nine tightly clipped saws push an upper-mid peak. Lower Rectify to hear the original teeth.'},
@@ -1187,7 +1194,7 @@ const studies=[
  ['Brostep','Bass FX',[
   {name:'Dust gate',bpm:148,b:[41,0,3,155,75,'Brown Noise',{scan:['sweep',133,null,63,12],g:71,sat:['Fuzz',33],widen:46}],
    c:[2970,82,11,62,50,'Twin',{widen:74}],grind:[37,47,1620,37,8100,45],stereo:[92,11],
-   tip:'A short burst of backwards frame motion. Raise Length without changing Scan Time to hold the final grain.'},
+   tip:'A short burst of backwards frame motion. Raise B Decay without changing Scan Time to hold the final grain.'},
   {name:'Hydraulic',bpm:140,b:[35,7,125,362,79,'Octave',{scan:['sweep',321,'FM growl'],f:73,widen:51}],
    c:[910,94,0,194,61,'Plate',{color:'Pink',widen:77}],fx:[52,-79,19,479,32,41],stereo:[90,14],
    tip:'A pink air release falls away as a low piston rises. Turn B Rise down to hear the overlap.'},
@@ -1673,8 +1680,8 @@ const motionFields={
   slide:['Pitch mode',0,0,2,'','Glide restarts B at each note. Legato holds the envelope and keeps oscillator phase.',['Reset','Glide','Legato']],
   interval:['Interval',12,-19,24,' st','Pitch change in semitones. The four-beat audition returns to the root.'],
   glide:['Glide',240,1,900,' ms','Travel time to each new pitch.'],
-  metal:['Metal',100,5,500,'%','Metal decay as a fraction of C Length.'],
-  tail:['Noise tail',100,5,500,'%','Noise decay as a fraction of C Length, after the rise.'],
+  metal:['Metal',100,5,500,'%','Metal decay as a fraction of C Decay.'],
+  tail:['Noise tail',100,5,500,'%','Noise decay as a fraction of C Decay, after the rise.'],
   attack:['Noise rise',0,0,1500,' ms','Fade in just the noise. At zero the original fast attack is preserved.'],
   curve:['Curve',1,1,4,'×','Shape of the rising noise. Higher values move the swell toward the end.'],
   rattle:['Rattle',0,0,100,'%','Break the noise into irregular chain impacts.'],
@@ -2096,10 +2103,9 @@ const defs={};
 function define(id,label,min,max,unit,tip,log=false,options=null){defs[id]={label,min,max,unit,tip,log,options}}
 function group(id,items){items.forEach((v,k)=>define(id+k,...v))}
 const level=['Level',0,100,'%','Controls the direct signal and both sends after the envelope.'];
-const length=(min,max)=>['Length',min,max,' ms','Sets the layer’s decay. In the demo the next beat ends this hit.'];
-group('a',[['Pitch',32,115,' Hz','Final pitch after the initial drop.'],['Sweep',0,420,' Hz','Pitch drop above the final note. The short attack snap stays in place.'],['Fall',3,62,' ms','Time scale of the punch pitch envelope.'],length(40,420),level]);
-group('b',[['Pitch',30,100,' Hz','Tune the bass and its clean sine together.'],['Gap',0,65,'%','Delay from the trigger as a fraction of one beat. At 50% the bass lands on the offbeat.'],['Rise',1,145,' ms','Fade in the tail for a reverse bass swell.'],length(30,520),level]);
-group('c',[['Ring',120,4200,' Hz','Tune the metallic resonances and the Tuned noise band.',true],['Noise',0,100,'%','Blend the pitched strike into a noise burst. At 100% only the noise remains.'],['Delay',0,180,' ms','Offset the strike from the punch.'],length(8,300),level]);
+group('a',[['Pitch',32,115,' Hz','Final pitch after the initial drop.'],['Sweep',0,420,' Hz','Pitch drop above the final note. The short attack snap stays in place.'],decayParams.a2,decayParams.a3,level]);
+group('b',[['Pitch',30,100,' Hz','Tune the bass and its clean sine together.'],['Gap',0,65,'%','Delay from the trigger as a fraction of one beat. At 50% the bass lands on the offbeat.'],['Rise',1,145,' ms','Fade in the tail for a reverse bass swell.'],decayParams.b3,level]);
+group('c',[['Ring',120,4200,' Hz','Tune the metallic resonances and the Tuned noise band.',true],['Noise',0,100,'%','Blend the pitched strike into a noise burst. At 100% only the noise remains.'],['Delay',0,180,' ms','Offset the strike from the punch.'],decayParams.c3,level]);
 group('f',classicFoldParams);
 group('g',classicGrindParams);
 group('s',[['Width',0,100,'%','Scale the high-passed Side signal. The mono sum stays the same.'],['FX tune',0,20,' ct','Shift the copies of the combined returns in opposite directions.']]);
@@ -2616,7 +2622,8 @@ function vector(prefix,interactive=false,withPlugs=false,single=-1,layout=m){
      svg+=MA.scale(d,c.dial==='macro'||key.includes('levels.'));
      svg+='<g transform="scale('+d/12+')">'+use('dial')+rect(-.39,-5.97,.78,4.91,MA.white,.2,pointer)+'</g>';
      if(c.dial)svg+=txt(0,c.legendY??11.41,label,2.95,MA.white);
-     else svg+=txt(0,c.legendY??9.28,label.toUpperCase(),2.62,ink);
+     else svg+=txt(0,c.legendY??9.28,label.toUpperCase(),2.62,ink,'','middle',
+       key==='a2'?'textLength="11.5" lengthAdjust="spacingAndGlyphs"':'');
      if(key==='f1'||key==='f2'||key===sagKeys[0])svg+=txt(-6,5.2,'−',2.45,ink)+txt(6,5.2,'+',2.45,ink);
      svg+=circ(0,0,R+2.8,'none','stroke="'+tone+'" stroke-width=".5" stroke-dasharray="'+(R+2.8)*4.92+' 500" transform="rotate(129)" class="halo"');
    }else if(type==='switch'){
@@ -2965,14 +2972,14 @@ const coreStudies=[
 // The same panel, display, encoder row and jacks for all three listening tests.
 const arrangements=[
  {flow:'rows',title:'Rows',copy:'The original 42 HP study. Follow each voice from left to right. Width and FX Detune sit at the ends of A and B.',
-  test:'Move from A to B while turning both Length knobs. Try changing pages with a hand on M4.'},
+  test:'Move from A to B while turning both Decay knobs. Try changing pages with a hand on M4.'},
  {flow:'columns',title:'Columns',copy:'Follow a single voice downward to its Level and Dry key. The four performance pots form a square beside the screen.',
   test:'Turn all three Levels in sequence. Hold M1 while reaching for M3. Check access to C Pre-fold.'},
  {flow:'blocks',title:'Voice blocks',copy:'Edit and Dry sit above each voice. Drive and Level form the bottom pair in every block. Width and FX Detune have their own column.',
   test:'Turn Drive and Level together, then hit Dry. Try M4 beside Hit with all the jacks patched.'}
 ];
 const at42=a=>({...coreStudies.find(s=>s.hp===42),...a});
-// Leave 17.85 mm between C Length and Pre-fold, and room for M1 to the right.
+// Leave 17.85 mm between C Decay and Pre-fold, and room for M1 to the right.
 const columnX=i=>9.7+28.8*i;
 function arrange(q,find,place){
  const {flow}=q.config;

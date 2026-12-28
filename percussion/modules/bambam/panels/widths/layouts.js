@@ -21,14 +21,14 @@ const coreStudies=[
 // The same panel, display, encoder row and jacks for all three listening tests.
 const arrangements=[
  {flow:'rows',title:'Rows',copy:'The original 42 HP study. Follow each voice from left to right. Width and FX Detune sit at the ends of A and B.',
-  test:'Move from A to B while turning both Length knobs. Try changing pages with a hand on M4.'},
+  test:'Move from A to B while turning both Decay knobs. Try changing pages with a hand on M4.'},
  {flow:'columns',title:'Columns',copy:'Follow a single voice downward to its Level and Dry key. The four performance pots form a square beside the screen.',
   test:'Turn all three Levels in sequence. Hold M1 while reaching for M3. Check access to C Pre-fold.'},
  {flow:'blocks',title:'Voice blocks',copy:'Edit and Dry sit above each voice. Drive and Level form the bottom pair in every block. Width and FX Detune have their own column.',
   test:'Turn Drive and Level together, then hit Dry. Try M4 beside Hit with all the jacks patched.'}
 ];
 const at42=a=>({...coreStudies.find(s=>s.hp===42),...a});
-// Leave 17.85 mm between C Length and Pre-fold, and room for M1 to the right.
+// Leave 17.85 mm between C Decay and Pre-fold, and room for M1 to the right.
 const columnX=i=>9.7+28.8*i;
 function arrange(q,find,place){
  const {flow}=q.config;

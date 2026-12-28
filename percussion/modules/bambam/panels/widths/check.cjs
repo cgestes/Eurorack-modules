@@ -23,7 +23,7 @@ function geometry(q,ref){
  assert.equal(pots.filter(c=>c.dial==='macro').length,4);
  const mainCap={36:10,40:12,42:11,48:11,54:12}[hp];
  for(const c of pots.filter(c=>!c.dial))assert.equal(c.d,mainCap,hp+' HP '+c.label);
- if(q.config.flow==='columns')assert(+gaps.pot>=6.85,'Check C Pre-fold clearance to Length and M1');
+ if(q.config.flow==='columns')assert(+gaps.pot>=6.85,'Check C Pre-fold clearance to Decay and M1');
  console.log(hp,'HP',w.toFixed(2),'mm. Minimum edge gaps',gaps);
  if(!display)return gaps;
  const face=controls.filter(c=>c.type!=='display');
@@ -106,11 +106,11 @@ function geometry(q,ref){
   assert.equal(await page.evaluate(()=>edit),0);
   for(const hp of [42,36,48,42])await ctl(hp,'View').click();
   assert.equal(await page.evaluate(()=>view),0);
-  const length=()=>page.evaluate(()=>get('a3'));
-  const prev=await length();
+  const punchDecay=()=>page.evaluate(()=>get('a3'));
+  const prev=await punchDecay();
   await drag(byType(42,'pot').nth(1),-26);
-  assert.notEqual(await length(),prev);
-  const pointers=await page.locator('#device article .control[aria-label="Punch · length"] .pointer').evaluateAll(ns=>ns.map(n=>n.getAttribute('transform')));
+  assert.notEqual(await punchDecay(),prev);
+  const pointers=await page.locator('#device article .control[aria-label="Punch · decay"] .pointer').evaluateAll(ns=>ns.map(n=>n.getAttribute('transform')));
   assert.equal(pointers.length,3);
   assert.equal(new Set(pointers).size,1);
   await byType(48,'encoder').first().click();
@@ -180,9 +180,9 @@ function geometry(q,ref){
   const route=await page.evaluate(()=>routes(1)[2]);
   await face('blocks').locator('[aria-label="B Grind"]').click();
   assert.notEqual(await page.evaluate(()=>routes(1)[2]),route);
-  const old=await length();
-  await drag(face('blocks').locator('[aria-label="Punch · length"]'),-20);
-  assert.notEqual(await length(),old);
+  const old=await punchDecay();
+  await drag(face('blocks').locator('[aria-label="Punch · decay"]'),-20);
+  assert.notEqual(await punchDecay(),old);
   await page.click('#repeat');
   assert(!await page.evaluate(()=>running));
   await page.setViewportSize({width:390,height:844});

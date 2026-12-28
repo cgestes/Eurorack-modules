@@ -132,9 +132,9 @@ summary{cursor:pointer;font-size:15px;font-weight:600}
 const $=s=>document.querySelector(s);
 const tips={
  hit:['Hit timing','Loop, MIDI or a panel hit starts one coordinated kick. Gap delays only the bass. The texture layer has a separate delay. The encoder, screen and two Trills edit settings, and the LEDs show progress.'],
- punch:['A · Punch','A sharp pitch drop and a short initial snap give the kick its impact. Fall changes how quickly the pitch settles. Layer drive and its amplitude envelope shape the sound before it is sent anywhere.'],
- bass:['B · Bass','The tuned body of the kick. Gap sets when it starts, Rise sets how quickly it swells, and Length sets how long it lasts. The optional clean sub corrects the low end on the dry route.'],
- texture:['C · Texture','A blend of metallic ringing and filtered noise supplies the click, rattle or crash. Ring sets the pitch, Noise sets the balance, and Delay and Length place this layer around the hit.'],
+ punch:['A · Punch','A sharp pitch drop and a short initial snap give the kick its impact. Pitch Decay sets how fast the pitch settles. Decay sets how quickly the punch fades.'],
+ bass:['B · Bass','The tuned body of the kick. Gap sets when it starts. Decay sets the envelope duration, including Rise. Legato holds one envelope across the phrase. The optional clean sub corrects the low end on the dry route.'],
+ texture:['C · Texture','A blend of metallic ringing and filtered noise supplies the click, rattle or crash. Ring sets the pitch and Noise sets the balance. Delay sets when the strike starts. Decay scales both tails.'],
  matrix:['Send levels','Read each column down. A, B and C each have independent levels for Dry, Fold and Grind. A dash means no signal on that route. Muting a dry path alone can leave its effects audible.'],
  dry:['Dry · direct sound','This path bypasses both shared effects. Layer envelopes, pre-fold and local drive have already shaped each voice. B Sub can restore a clean low fundamental here while its full waveform still excites the effects.'],
  fold:['Fold · moving wavefolder','A shared sum bends back whenever it crosses a moving threshold. Motion moves the thresholds, Bias breaks symmetry, Focus emphasizes a band and Drive soft-clips it. The filtered return adds moving harmonics to the center.'],

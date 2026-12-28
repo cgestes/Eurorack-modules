@@ -126,6 +126,9 @@ async function checkSideEditor(page){
     await page.setViewportSize({width,height:855});
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&
       [...document.querySelectorAll('.sideRow,.banks,.path')].every(e=>e.scrollWidth<=e.clientWidth+1)),'editor '+width);
+    const labels=page.getByRole('slider',{name:/^Punch (Pitch )?Decay$/}).locator('.lbl');
+    const [pitch,amp]=await labels.evaluateAll(els=>els.map(e=>e.getBoundingClientRect().toJSON()));
+    assert(pitch.right<amp.left,'Pitch Decay overlaps Decay at '+width);
   }
   console.log('Side editor, single-voice widening, bypass, monitor, WAV download, bank, reset and layout passed.');
 }
@@ -310,6 +313,9 @@ function metrics(m){
     const fixed=m.controls.filter(c=>c.plate===0&&c.type==='pot'&&!c.dial);
     assert.equal(fixed.length,18);
     assert(fixed.every(c=>c.d===12));
+    for(const key of ['a2','a3','b3','c3']){
+      assert.equal(fixed.find(c=>c.key===key).label,key==='a2'?'Pitch Decay':'Decay');
+    }
     assert(m.controls.filter(c=>c.key==='g5'||c.key==='f5').every(c=>c.label==='Level'));
   }
   // Check every destination on every M knob. A page switch can never

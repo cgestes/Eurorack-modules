@@ -74,7 +74,7 @@ Press **View** to cycle Mix → Attack → Layers → Fold → Mix. Changing vie
 | View | What it shows | Try this |
 |---|---|---|
 | **Mix** | The full rendered Mid in gold and Side in mint. The orange marker points down at B onset. A mint marker points up at C onset when C is delayed and within view. | Loop Brown tail at 200 BPM. Move B Gap from 43% to 50%. The marker moves from 129 to 150 ms. Turn Width down and watch Side disappear. |
-| **Attack** | The first 50 ms at the same amplitude scale as Mix. | Change A Sweep, then Fall. Compare the spacing of the first cycles. |
+| **Attack** | The first 50 ms at the same amplitude scale as Mix. | Change A Sweep, then Pitch Decay. Compare the spacing of the first cycles. |
 | **Layers** | The A, B and C taps after drive and amplitude envelopes, before the dry switches, B sub restoration and effect sends. | Turn down B Gap until the bass overlaps A. Switching B Dry off leaves its signal visible here. |
 | **Fold** | A short Mix trace above the folder transfer curve. Six mint dots mark the fold points at the cursor. Grey shows the sweep endpoint. | Pin the cursor just after B starts. Turn Motion through zero, then try Bias. The curve models the folder before the resonant filter and post-drive. |
 
@@ -119,9 +119,9 @@ The **black M1–M4 controls** are potentiometers with pointers and end stops. E
 
 | Section | Fixed controls in panel order | What to listen for |
 |---|---|---|
-| A · Punch | Fall, Length, Position, Drive and Level | Set the pitch drop on Tune, then change how fast it falls. |
-| B · Bass | Rise, Length, Position, Drive and Level | Tune sets Gap. Rise and Length shape the swell and decay. Position sets the start of the sweep after Gap. |
-| C · Texture | Ring, Noise, Length, Pre-fold, Drive and Level | Set Delay on Tune. The fourth pot folds the resonances before clipping. |
+| A · Punch | Pitch Decay, Decay, Position, Drive and Level | Sweep sets the size of the drop. Pitch Decay sets how fast pitch settles. Decay sets how quickly the punch fades. |
+| B · Bass | Rise, Decay, Position, Drive and Level | Gap delays the start. Decay covers the full envelope, including Rise. Legato holds one envelope across the phrase. |
+| C · Texture | Ring, Noise, Decay, Pre-fold, Drive and Level | Delay sets the start. Decay scales both metal and noise tails. Pre-fold folds the resonances before clipping. |
 | Stereo | Width, FX Detune | Width controls filtered Side. FX Detune shifts copies of the wet returns by 0 to ±20 cents. |
 | Fracas · Fold | Fold, Motion, Focus, Bias, Drive, Level | Motion and Bias are bipolar with zero at twelve o'clock. Level sets the return after clipping. |
 | Fracas · Grind | Push, Rectify, Peak, Res, Tone, Level | Tune the resonant band and how hard it clips. Level sets the return. |
@@ -165,7 +165,7 @@ The faces are 128.50 mm tall. Allow 5.08 mm per HP minus 0.30 mm per face. The d
 | Fracas · 24 HP | 121.62 mm | 11 mm | 9.00 mm | 35.00 mm | 2.00 mm |
 | Fracas · 28 HP | 141.94 mm | 11 mm | 9.00 mm | 35.01 mm | 4.26 mm |
 
-**Knob sizes.** Fall, Pre-fold and FX Detune match the other fixed pots. All 18 use 11 mm caps on the 42 and 48 HP versions, 10 mm on the 36 HP version and 12 mm on Scope and Compact. On the 42 HP Columns layout, try turning Pre-fold with a hand on M1. Fracas uses 11 mm caps for Bite and Teeth, just like Heat and Tone. Their shafts keep those caps in Classic mode for Bias and Res.
+**Knob sizes.** Pitch Decay, Pre-fold and FX Detune match the other fixed pots. All 18 use 11 mm caps on the 42 and 48 HP versions, 10 mm on the 36 HP version and 12 mm on Scope and Compact. On the 42 HP Columns layout, try turning Pre-fold with a hand on M1. Fracas uses 11 mm caps for Bite and Teeth, just like Heat and Tone. Their shafts keep those caps in Classic mode for Bias and Res.
 
 **Display risk.** The 95 × 54 mm Scope window leaves 4.02 mm on the right. The proposed Newhaven housing would extend 1.23 mm beyond the edge. See the [A0 mechanical study](../../../shared/bambam/A0/README.md#display-and-panel) before cutting a panel. Each Scope value column has 19 mm. Compact uses a 26.4 × 54 mm window with five rows. Check both versions with real parts and a hand on M3.
 

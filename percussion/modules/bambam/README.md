@@ -71,7 +71,7 @@ In the model, two read heads restart each beat with a relative delay of 8 ms. Th
 One trigger starts the entire kick. The dry layers have individual levels and on/off switches. Each can also feed a **single shared** nonlinear path. Turning up the texture can therefore change the sound of the bass. This interaction is the main reason to keep the third layer.
 
 ```text
-TRIG ─┬─ A   pitch fall → rounded clip → VCA → A
+TRIG ─┬─ A   pitch drop → rounded clip → VCA → A
       ├─ B   gap → pitched sine → VCA        → B
       └─ C   delay → rings + noise → VCA     → C
 
@@ -91,10 +91,10 @@ The three sends come **after** their envelopes. The sweep follows the B window w
 
 | Starting point | Punch | Bass | Texture | Reanimation |
 |---|---|---|---|---|
-| Frenchcore · 200 BPM | 55 Hz, 13 ms fall | 49 Hz, +129 ms, 6 ms rise | 29 ms tick | B only, forward sweep. At 50% Gap the bass begins at 150 ms. |
-| Industrial · 172 BPM | 48 Hz, 26 ms fall | 45 Hz, +17 ms | 520 Hz ring, +5 ms, 280 ms length | A+B+C, reversed sweep, 395 Hz emphasis |
+| Frenchcore · 200 BPM | 55 Hz, 13 ms pitch decay | 49 Hz, +129 ms, 6 ms rise | 29 ms tick | B only, forward sweep. At 50% Gap the bass begins at 150 ms. |
+| Industrial · 172 BPM | 48 Hz, 26 ms pitch decay | 45 Hz, +17 ms | 520 Hz ring, +5 ms, 280 ms decay | A+B+C, reversed sweep, 395 Hz emphasis |
 | Reverse bass · 190 BPM | Short 58 Hz hit | 55 Hz, +85 ms, 76 ms swell | Brief high tick | B only, gentler fold |
-| Steel drum · 148 BPM | Long 72 Hz fall | Level at zero | Resonant pair at the trigger | C only. Mute A to test the texture on its own. |
+| Steel drum · 148 BPM | 72 Hz, 32 ms pitch decay | Level at zero | Resonant pair at the trigger | C only. Mute A to test the texture on its own. |
 
 ### Why these choices
 

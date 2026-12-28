@@ -9,10 +9,10 @@ The six numbered buttons load examples. **Voice tools** opens the same controls 
 | Demo | What changes | Try this |
 |---|---|---|
 | [02 · Talk box](../../../prototypes/bambam-plus.html#demo-2) | A saw feeds two moving bandpasses after the B stack and local drive. Their center frequencies stay independent of pitch. | Raise Formants, move Vowel in across U, O, A, E and I, then change pitch. Keep B Sub on. |
-| [04 · Long slide](../../../prototypes/bambam-plus.html#demo-4) | B keeps oscillator phase across two pitch changes. Glide reopens its envelope. Legato holds it open. A and C keep their own timing. | Switch between Glide and Legato with a short B Length and negative Interval. Reset restores one-shot operation. |
+| [04 · Long slide](../../../prototypes/bambam-plus.html#demo-4) | B keeps oscillator phase across two pitch changes. Glide reopens its envelope. Legato holds it open. A and C keep their own timing. | Switch between Glide and Legato with a short B Decay and negative Interval. Reset restores one-shot operation. |
 | [06 · Dub tail](../../../prototypes/bambam-plus.html#demo-6) | The extra bell is muted. The original bass stab feeds a filtered, tempo-relative mono delay. | Raise Send C on a drum patch and leave Send B at zero to repeat texture over a clean bass. With Feedback at zero, listen for a single reply. |
 | [10 · Pedal shut](../../../prototypes/bambam-plus.html#demo-10) | The Air gap open hat gets a timed close. Both metal and noise follow Choke time. | Set Close at to zero, hit the sound, then tap Choke C. Try the same move on a kick with texture. |
-| [11 · Rivet ride](../../../prototypes/bambam-plus.html#demo-11) | Independent metal and noise decays, with irregular impacts on the noise. | Move C Length to scale both tails. Reduce Metal to leave a chain wash, or turn Rattle to zero for smooth noise. |
+| [11 · Rivet ride](../../../prototypes/bambam-plus.html#demo-11) | Independent metal and noise decays, with irregular impacts on the noise. | Move C Decay to scale both tails. Reduce Metal to leave a chain wash, or turn Rattle to zero for smooth noise. |
 | [13 · Backsplash](../../../prototypes/bambam-plus.html#demo-13) | Noise rises for 525 ms before it decays. B is muted and C starts immediately. | Adjust Curve while looping. Add some metal with C Noise to put a strike ahead of the swell. |
 
 The browser examples and unkeyed Teensy hits use a four-beat glide phrase with pitch changes at 1 and 2½ beats from the trigger. Echo time comes from BPM. One-shots and WAV exports include nine repeat slots with a final fade. Loop plays the filtered repeats across the beat. Browser loops approximate the steady state by summing the printed tail into the loop. The Teensy carries the delay line across hits. A texture-only loop waits for the next whole beat after its decay. A combined kick still retriggers C with the other layers.
@@ -44,7 +44,7 @@ The serial commands below are case-sensitive. Load a factory patch with `p 0` th
 |---|---|
 | Formants | `formant`, `vstart`, `vend`, `resonance` 0–100, `vtime` 10–1600 ms |
 | B pitch | `slide` 0 Reset, 1 Glide, 2 Legato. `interval` −19 to 24 semitones, `glide` 1–900 ms |
-| C envelopes | `metal` and `tail` 5–500% of C Length, `attack` 0–1500 ms, `curve` 1–4, `rattle` 0–100 |
+| C envelopes | `metal` and `tail` 5–500% of C Decay, `attack` 0–1500 ms, `curve` 1–4, `rattle` 0–100 |
 | C close | `closeat` 0–1800 ms after C starts, zero disables it. `choke 12` sets the fade to 12 ms, range 1–180 ms |
 | Delay | `sendA`, `sendB`, `sendC`, `echo` 0–100. `division` 0–3 selects sixteenth, eighth, dotted eighth or quarter. `feedback` 0–90, `highpass` 20–1200 Hz, `lowpass` 180–16000 Hz |
 
