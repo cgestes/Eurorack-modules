@@ -369,7 +369,7 @@ const MA=(()=>{
 <details><summary>Panel hardware and fit</summary><div class="choices">
 <section><h3>Core · 54 or 40 HP</h3><p>Tune puts both pitches, Sweep, Gap and C Delay on one page. Detune lives on Voice. Choose a layer and tap Voice, Shape, Scan or Side for its sound settings. C uses Shape for noise color. Press a silver encoder in Play to change its assignment. Reference sounds and Reset reposition the fixed pots. Performance pots stay where you left them.</p></section>
 <section><h3 id="fracasTitle">Fracas · 28 HP</h3><p>The left half folds and the right half grinds. The top two switches change the circuits and keep the pots where you set them. The third sets where SAG enters the Fold path. Tap Pre Fold, Post Fold or the band name directly. The lever cycles through all three. The plate size button restores the original 24 HP layout. Each send pot sits above its own switch. Mute a send and bring it back at the same gain. Disconnect the link to hear Core alone. The sockets explain the planned wiring. External audio and CV are not simulated.</p></section>
-<section><h3>Two plates · one scale</h3><p>Print either Core and Fracas at 100% and check the 50 mm line. Try 15 mm performance caps on Scope, 12 mm on Compact and the main Core pots, 11 mm on Fracas including Bite and Teeth, 10 mm silver encoder caps and 8 mm Core trims. Use 10 mm plugs. The closest cap edges are 9 mm apart. Check the send row and lower encoders with cables installed. The 54 HP Core adds a 95 × 54 mm screen. The drawings are provisional.</p></section>
+<section><h3>Two plates · one scale</h3><p>Print either Core and Fracas at 100% and check the 50 mm line. Try 12 mm caps on all 18 fixed Core pots. Use 15 mm performance caps on Scope and 12 mm on Compact. Fracas uses 11 mm caps throughout, including Bite and Teeth. Use 10 mm silver encoder caps and 10 mm plugs. The closest cap edges are 9 mm apart. Check the send row and lower encoders with cables installed. The 54 HP Core adds a 95 × 54 mm screen. The drawings are provisional.</p></section>
 </div></details>
 </main>
 <dialog id="reader" aria-label="Expanded scope">
@@ -2089,7 +2089,6 @@ const numeric=['a0','a1','b0','b1','c2'];
 const pageSize=numeric.length;
 const home=['0stack','1stack','2stack','0cents','1cents','0stack','b1','1widen','2cents'];
 const slotLabel=i=>i<pageSize?'Encoder '+(i+1):'M'+(i-pageSize+1);
-const smallCaps=['a2','2fold','s1'];
 const names=['Play','Voice','Shape','Scan','Side','Tune','Vowels','Glide','Choke','Sends','Echo','Sag'];
 const physicalPage=n=>[0,1,2,3,4,5,3,5,3,4,4,0][n];
 const moreRows=extensionPages.map(([,fields])=>fields.map(extraKey));
@@ -2312,7 +2311,7 @@ function model(big){
    controls.push({x:plates[plate].x+x,y,d,type,label,plate,...props});
  }
  function pot(x,y,key,tone,label=defs[key].label){
-   add('pot',x,y,smallCaps.includes(key)?8:plate?11:12,label,{key,tone});
+   add('pot',x,y,plate?11:12,label,{key,tone});
  }
  function button(x,y,d,label,action,tone,i=-1,j=-1){add('key',x,y,d,label,{action,tone,i,j})}
  function sockets(from,to,names){
@@ -2514,11 +2513,7 @@ function vector(prefix,interactive=false,withPlugs=false,single=-1,layout=m){
    if(type==='pot'){
      const pointer='class="pointer" transform="'+(c.dial?potRotation(c.slot):rotation(key))+'"',R=d/2;
      svg+=MA.scale(d,c.dial==='macro'||key.includes('levels.'));
-     if(d===8){
-       svg+=circ(.28,.65,4.17,'#0006')+circ(0,0,4,'#101615')+
-         repeat(16,k=>spin(k*22.5,rect(-.39,-3.92,.78,1.3,'#48504a',.19)))+
-         circ(0,0,3.38,'#242b29')+rect(-.48,-3.92,.96,4.05,cream,.21,pointer);
-     }else svg+='<g transform="scale('+d/12+')">'+use('dial')+rect(-.39,-5.97,.78,4.91,MA.white,.2,pointer)+'</g>';
+     svg+='<g transform="scale('+d/12+')">'+use('dial')+rect(-.39,-5.97,.78,4.91,MA.white,.2,pointer)+'</g>';
      if(c.dial)svg+=txt(0,c.legendY??11.41,label,2.95,MA.white);
      else svg+=txt(0,c.legendY??9.28,label.toUpperCase(),2.62,ink);
      if(key==='f1'||key==='f2'||key===sagKeys[0])svg+=txt(-6,5.2,'−',2.45,ink)+txt(6,5.2,'+',2.45,ink);

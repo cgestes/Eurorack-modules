@@ -28,12 +28,13 @@ const arrangements=[
   test:'Turn Drive and Level together, then hit Dry. Try M4 beside Hit with all the jacks patched.'}
 ];
 const at42=a=>({...coreStudies.find(s=>s.hp===42),...a});
-const columnX=i=>9.7+29.8*i;
+// Leave 17.85 mm between C Length and Pre-fold, and room for M1 to the right.
+const columnX=i=>9.7+28.8*i;
 function arrange(q,find,place){
  const {flow}=q.config;
  const c=q.controls,control=(action,i)=>c.find(d=>d.action===action&&(i===undefined||d.i===i));
  const macros=c.filter(d=>d.dial==='macro');
- const knob=(k,x,y)=>place(find(k),x,y,smallCaps.includes(k)?8:11,8.65);
+ const knob=(k,x,y)=>{const pot=find(k);place(pot,x,y,pot.d,8.65)};
  if(flow==='columns'){
    const voice=[['a2','a3','0scan.start','0drive','a4'],['b2','b3','1scan.start','1drive','b4'],['c0','c1','c3','2drive','c4']];
    voice.forEach((v,i)=>{
@@ -42,8 +43,8 @@ function arrange(q,find,place){
      place(control('edit',i),x+14.4,17.9,8);
      place(control('route',i),x+14.4,90.7,8);
    });
-   knob('2fold',85.8,54.3);
-   place(control('sub'),53.9,54.3,8);
+   knob('2fold',columnX(2)+17.85,54.3);
+   place(control('sub'),columnX(1)+14.4,54.3,8);
    knob('s0',102.4,17.9);knob('s1',122.25,17.9);
    place(control('hit'),102.4,39,11);place(control('view'),122.25,39,8);
    macros.forEach((d,i)=>place(d,102.4+19.85*(i%2),62+24*Math.floor(i/2),13,10.45));
@@ -75,7 +76,7 @@ function voiceArt(q){
      out+=MA.type(x,35,letters[i],5.4)+MA.type(x,39.3,layers[i].toUpperCase(),2.26);
      out+=MA.wave(x,65,16,.56,4,90);
      if(!i)out+=MA.wave(x,44,16,.56,4,90);
-     out+=MA.path('M'+(x+(i===2?8.9:7.25))+' 10V99',.25);
+     out+=MA.path('M'+(i===2?92.6:x+6.6)+' 10V99',.25);
    }
    out+=MA.wave(94.6,50.7,35.4,.75,4)+MA.node(112.325,62)+MA.node(112.325,86);
  }else if(flow==='blocks'){
@@ -123,7 +124,7 @@ function layout(s){
              ['c0','c1','c3','2fold','2drive','c4']];
  const locate=key=>controls.find(c=>c.key===key);
  pots.forEach((row,i)=>row.forEach((key,j)=>{
-   setAt(locate(key),s.x+s.pitch*j,s.rows[i],smallCaps.includes(key)?8:mainCap,small?8.05:9);
+   setAt(locate(key),s.x+s.pitch*j,s.rows[i],mainCap,small?8.05:9);
  }));
  for(const c of controls){
    if(c.type==='display')Object.assign(c,{x:sx,y:sy,d:sw,w:sw,h:sh});

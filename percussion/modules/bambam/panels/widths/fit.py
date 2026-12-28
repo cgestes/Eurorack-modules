@@ -59,7 +59,7 @@ for n, panel in enumerate(panels, 1):
     text(12, 18.5, f"Minimum edge gaps     /     pots  {gap['pot']} mm     /     encoders  {gap['encoder']} mm     /     plugs  {gap['jack']} mm", 9.5, "Helvetica-Bold")
     main = {48:11,42:11,36:10,54:12,40:12}[hp]
     macro = panel["macro"]
-    text(12, 12.5, f"Try {main} mm main caps, {macro} mm M caps, 8 mm trims, 10 mm encoders and 10 mm plugs. Leave 0.30 mm between fronts. Grip study only.", 9, "Helvetica", grey)
+    text(12, 12.5, f"Try {main} mm caps on all 18 fixed pots, {macro} mm M caps, 10 mm encoders and 10 mm plugs. Leave 0.30 mm between fronts. Grip study only.", 9, "Helvetica", grey)
     text(260, 30, "PRINT AT 100%", 9, "Courier-Bold", red, "center")
     line(235, 21, 285, 21, dark, 1)
     for k in range(11):

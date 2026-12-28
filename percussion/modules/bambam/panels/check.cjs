@@ -307,7 +307,9 @@ function metrics(m){
     assert.equal(m.controls.filter(c=>c.action==='view').length,1);
     assert(pageDials.every(c=>c.y-c.d/2>screen.y+screen.h/2&&c.x>performance.at(-1).x));
     assert.deepEqual(m.controls.filter(c=>c.action==='page').map(c=>c.label),['Play','Tune','Voice','Shape','Scan','Side']);
-    assert.deepEqual(m.controls.filter(c=>c.type==='pot'&&c.d===8).map(c=>c.key).sort(),['2fold','a2','s1']);
+    const fixed=m.controls.filter(c=>c.plate===0&&c.type==='pot'&&!c.dial);
+    assert.equal(fixed.length,18);
+    assert(fixed.every(c=>c.d===12));
     assert(m.controls.filter(c=>c.key==='g5'||c.key==='f5').every(c=>c.label==='Level'));
   }
   // Check every destination on every M knob. A page switch can never

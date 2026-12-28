@@ -21,6 +21,9 @@ function geometry(q,ref){
  };
  const gaps={pot:capGaps('pot'),encoder:capGaps('encoder'),jack:capGaps('jack')};
  assert.equal(pots.filter(c=>c.dial==='macro').length,4);
+ const mainCap={36:10,40:12,42:11,48:11,54:12}[hp];
+ for(const c of pots.filter(c=>!c.dial))assert.equal(c.d,mainCap,hp+' HP '+c.label);
+ if(q.config.flow==='columns')assert(+gaps.pot>=6.85,'Check C Pre-fold clearance to Length and M1');
  console.log(hp,'HP',w.toFixed(2),'mm. Minimum edge gaps',gaps);
  if(!display)return gaps;
  const face=controls.filter(c=>c.type!=='display');

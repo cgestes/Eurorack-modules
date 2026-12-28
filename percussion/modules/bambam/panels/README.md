@@ -160,16 +160,16 @@ The faces are 128.50 mm tall. Allow 5.08 mm per HP minus 0.30 mm per face. The d
 
 | Drawing | Width | Cap diameters | Minimum cap gap | Cap to plug | Plug to plug |
 |---|---:|---:|---:|---:|---:|
-| Scope Core | 274.02 mm | 8, 10, 12 and 15 mm | 9.00 mm | 12.52 mm | 7.04 mm |
-| Compact Core | 202.90 mm | 8, 10 and 12 mm | 9.00 mm | 14.09 mm | 2.30 mm |
+| Scope Core | 274.02 mm | 10, 12 and 15 mm | 9.00 mm | 12.52 mm | 7.04 mm |
+| Compact Core | 202.90 mm | 10 and 12 mm | 9.00 mm | 14.09 mm | 2.30 mm |
 | Fracas · 24 HP | 121.62 mm | 11 mm | 9.00 mm | 35.00 mm | 2.00 mm |
 | Fracas · 28 HP | 141.94 mm | 11 mm | 9.00 mm | 35.01 mm | 4.26 mm |
 
-**Small plastic caps.** Try 8 mm ribbed caps for A Fall, C Pre-fold and FX Detune. Bite and Teeth use the same 11 mm caps as Heat and Tone. Their shafts keep those caps in Classic mode for Bias and Res. These are secondary adjustments. Keep the larger caps for Rise, both Position pots, Motion, Width, all drives, levels and sends. A smaller cap gives the next control more finger room without changing shaft spacing.
+**Knob sizes.** Fall, Pre-fold and FX Detune match the other fixed pots. All 18 use 11 mm caps on the 42 and 48 HP versions, 10 mm on the 36 HP version and 12 mm on Scope and Compact. On the 42 HP Columns layout, try turning Pre-fold with a hand on M1. Fracas uses 11 mm caps for Bite and Teeth, just like Heat and Tone. Their shafts keep those caps in Classic mode for Bias and Res.
 
 **Display risk.** The 95 × 54 mm Scope window leaves 4.02 mm on the right. The proposed Newhaven housing would extend 1.23 mm beyond the edge. See the [A0 mechanical study](../../../shared/bambam/A0/README.md#display-and-panel) before cutting a panel. Each Scope value column has 19 mm. Compact uses a 26.4 × 54 mm window with five rows. Check both versions with real parts and a hand on M3.
 
-Use **Print 1:1** in the rack for the current 28 HP plate. The archived PDF shows the 24 HP layout. Print either Core and the corresponding Fracas sheet at 100%, verify the 50 mm bars, cut along the crop marks and place the faces together. Fit real caps, adjacent modules and a full row of plugs. Try turning M3 while changing pages, then reach for View and read the row with your hand still on M3. Check visibility over the cables, grip on the small caps, access to the page keys and the outermost sockets against neighboring modules. The edge gaps describe the drawing only. Hand clearance, body and footprint fit, depth, display legibility, stock, price and current draw remain open.
+Use **Print 1:1** in the rack for the current 28 HP plate. The archived PDF shows the 24 HP layout. Print either Core and the corresponding Fracas sheet at 100%, verify the 50 mm bars, cut along the crop marks and place the faces together. Fit real caps, adjacent modules and a full row of plugs. Try turning M3 while changing pages, then reach for View and read the row with your hand still on M3. Check visibility over the cables, grip on adjacent knobs, access to the page keys and the outermost sockets against neighboring modules. The edge gaps describe the drawing only. Hand clearance, body and footprint fit, depth, display legibility, stock, price and current draw remain open.
 
 Use the [panel hardware notes](../../../../hardware/README.md), [checklist](../../../../DESIGN-CHECKLIST.md), [board rules](../../../../PCB-DESIGN.md) and [analog building blocks](../../../../hardware/AUDIO-BLOCKS.md) at the next stage. Prefer vertical T18 single pots and switched Thonkiconn mono jacks. Use relative push encoders for the five page controls. Use four linear potentiometers for M1–M4.
 

@@ -62,7 +62,7 @@ for n, card in enumerate(panels):
     caps = {"Scope": "15 mm M caps, 12 mm pots, 10 mm encoders",
             "Compact": "12 mm pot caps, 10 mm encoders",
             "Fracas": "11 mm caps"}[name]
-    text(12, 12.5, f"Use {caps} and 10 mm plugs. Core trims are 8 mm. Leave 0.30 mm between plates. For grip tests only.", 8.5, "Helvetica", grey)
+    text(12, 12.5, f"Use {caps} and 10 mm plugs. Leave 0.30 mm between plates. For grip tests only.", 8.5, "Helvetica", grey)
     text(260, 30, "PRINT AT 100%", 9, "Courier-Bold", red, "center")
     rule(235, 21, 285, 21, 1, dark)
     for k in range(11):
