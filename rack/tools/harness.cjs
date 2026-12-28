@@ -44,8 +44,6 @@ async function run(body, { deviceScaleFactor } = {}) {
   // Headless Chrome only advances audio time with a null output device. It hides the scroll bars unless told not to.
   const browser = await chromium.launch({ channel: 'chrome', args: ['--autoplay-policy=no-user-gesture-required', '--disable-audio-output'], ignoreDefaultArgs: ['--hide-scrollbars'] });
   const context = await browser.newContext({ viewport: { width: 1500, height: 940 }, deviceScaleFactor });
-  await context.addInitScript(([key, db]) => { if (top === self && !localStorage.getItem(key)) localStorage.setItem(key, db); },
-    [STORE, JSON.stringify({ current: FIXTURE.name, racks: { [FIXTURE.name]: FIXTURE } })]);
   const errors = [], answers = [];
   /** Note the errors of a page, and answer its dialogs: yes, and for a prompt the next answer() or what it suggests. */
   const watch = p => {
@@ -56,6 +54,11 @@ async function run(body, { deviceScaleFactor } = {}) {
     return p;
   };
   const page = watch(await context.newPage());
+  // Store the fixture once, from a file beside the rack. Do not use an init script: on a busy computer, a file:// page
+  // that reads localStorage at its very start can get an empty storage of its own.
+  await page.goto('file://' + path.join(__dirname, 'fixture.json'));
+  await page.evaluate(([key, db]) => localStorage.setItem(key, db), [STORE, JSON.stringify({ current: FIXTURE.name, racks: { [FIXTURE.name]: FIXTURE } })]);
+  await page.goto('about:blank');
   await body({
     browser, context, page, watch, ...on(page),
     answer: text => answers.push(text),

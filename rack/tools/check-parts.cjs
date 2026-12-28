@@ -186,6 +186,15 @@ run(async ({ page, context, shot, watch }) => {
   await other.close();
   await page.evaluate(k => window.dispatchEvent(new StorageEvent('storage', { key: k, newValue: null })), store);
   ok('late storage events cannot reverse a newer save', await input('PJ301M12', 0).inputValue() === '18');
+  // Hold the lock that a save waits for, so the edit is still waiting when the page goes away.
+  await page.evaluate(k => new Promise(held => {
+    navigator.locks.request(k, () => { held(); return new Promise(() => {}); });
+  }), store);
+  await input('PJ301M12', 0).fill('21');
+  const waiting = await page.textContent('#saved');
+  await page.reload();
+  ok('an edit still waiting to be saved is kept when the page goes away', waiting === 'Saving…' &&
+    await input('PJ301M12', 0).inputValue() === '21');
   await page.evaluate(k => {
     const prior = { version: 1, modules: { rat: 2 }, parts: {} };
     localStorage.setItem(k, JSON.stringify({ plan: prior, base: prior }));

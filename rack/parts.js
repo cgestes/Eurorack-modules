@@ -109,7 +109,7 @@ function save() {
   if (!navigator.locks) return persist();
   pending = true;
   status();
-  navigator.locks.request(store, persist).catch(() => sessionOnly('Browser storage is unavailable.'));
+  navigator.locks.request(store, () => { if (pending) persist(); }).catch(() => sessionOnly('Browser storage is unavailable.'));
 }
 function change(edit, message, field) {
   const next = structuredClone(plan);
@@ -153,6 +153,8 @@ function refresh() {
 }
 window.addEventListener('storage', e => { if (e.key === store || e.key === null) refresh(); });
 window.addEventListener('pageshow', refresh);
+// A page that goes away never gets the lock it waits for, so write the last edit now.
+window.addEventListener('pagehide', () => { if (pending) persist(); });
 
 function quantity(label, n, max) {
   let initial = n;
