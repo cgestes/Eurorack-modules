@@ -1,5 +1,7 @@
 # Rastouille + J1  /  JLCPCB assembly
 
+**Cost-reduced prototype for two sets.** [S7.7 + J1.1 assembly files](sets/rastouille-with-j-set/eco/README.md) estimate €329.61 for Full or €272.64 for Low-fee including extra parts. Use the [S7.7 firmware](../modules/rastouille/firmware/eco/README.md) with its DAC80504. The S7.5 instructions and downloads below use a different converter.
+
 From the repository root, run `python3 tools/gerbers.py modulation` to build the local upload ZIPs. The links below open the job folders. Upload one intact ZIP per job with its matching BOM and CPL for assembly.
 
 **First article for quotation. Batch release is on hold.** Build one complete 28 HP pair and qualify it before committing to a run. Source the DAC first. The matched Core uses **R1 = 68 Ω** and the new Controls use **four orange Thonk low-profile LED buttons**.
@@ -11,6 +13,7 @@ From the repository root, run `python3 tools/gerbers.py modulation` to build the
 | [rastouille-set](sets/rastouille-set/) | Core and Controls |
 | [rastouille-with-j-set](sets/rastouille-with-j-set/) | Core, Controls and J1, with standard and Full BOMs |
 | [rastouille-with-j-set / hybrid](sets/rastouille-with-j-set/hybrid/) | Same boards with reduced paste and 26 extra parts to fit locally |
+| [rastouille-with-j-set / low-fee](sets/rastouille-with-j-set/low-fee/) | Same boards with reduced paste and 31 extra parts to fit locally |
 
 See [bare PCBs and faceplates](../JLCPCB.md) for all nine separate jobs. Mini currently has only two mechanical fit jobs.
 
@@ -20,7 +23,7 @@ See [bare PCBs and faceplates](../JLCPCB.md) for all nine separate jobs. Mini cu
 
 All S7.5.1 Controls BOMs specify **[TI TLV7034PWR · C3658291](notes/TLV7034PWR/README.md)** for U103–U105. Confirm three per panel, six for two assembled panels, in the JLCPCB match. Keep the 100 kΩ pull-ups.
 
-For the first two sets, [compare costs and review the substitutions](sets/rastouille-with-j-set/README.md). The [standard BOM](sets/rastouille-with-j-set/BOM.csv) and lower-cost Full BOM use the same ZIP and CPL for all 372 placements. Full changes U2, U9 and U11. Use its [pin 1 sheet](sets/rastouille-with-j-set/Orientation-Full.csv). **Hybrid has its own ZIP, BOM and CPL** and requires 26 extra parts per set fitted locally.
+For the first two sets, [compare costs and review the substitutions](sets/rastouille-with-j-set/README.md). The [standard BOM](sets/rastouille-with-j-set/BOM.csv) and lower-cost Full BOM use the same ZIP and CPL for all 372 placements. Full changes U2, U9 and U11. Use its [pin 1 sheet](sets/rastouille-with-j-set/Orientation-Full.csv). **Hybrid and Low-fee each have their own ZIP, BOM and CPL.** Each moves the two SOIC shift registers to the bench along with other parts. For [Low-fee](sets/rastouille-with-j-set/README.md#low-fee), use the [factory files](sets/rastouille-with-j-set/low-fee/), [BOM](sets/rastouille-with-j-set/low-fee/BOM.csv), [CPL](sets/rastouille-with-j-set/low-fee/CPL.csv) and [31-part hand-fit list](sets/rastouille-with-j-set/low-fee/Extra-hand-fit.csv) together.
 
 One **210.76 × 110 mm** panel yields one matched pair of modules. Select **Panel by Customer**, **3 different designs**, 4 layers, 1.6 mm FR4, standard stack, green mask, white legend and **Economic PCBA on Bottom only**. Keep the existing rails and routed tabs. Request confirmation of the process edges and support during reflow. The [assembly limits](https://jlcpcb.com/capabilities/pcb-assembly-capabilities) allow 250 × 250 mm mouse-bite panels and start at two assembled pieces. Qualify one set before building out the rest.
 
@@ -39,13 +42,13 @@ J1 shares the four-layer stack. Its outer copper is unchanged. The two inner lay
 
 For a two-layer joystick, quote the **[Core + Controls files](sets/rastouille-set/)** · [BOM](sets/rastouille-set/BOM.csv) · [CPL](sets/rastouille-set/CPL.csv) · [Rear view](sets/rastouille-set/Rear.svg) · [Pin 1 sheet](sets/rastouille-set/Orientation.csv). This is a 176.76 × 110 mm panel with **2 different designs**, 363 placements and 1,129 paste openings. Add the separate J1 job below. Choose only one manufacturing route.
 
-| Route for complete sets | Extended codes across jobs | Stencils | Estimated fee saving per batch if all are charged |
+| Route for complete sets | Chargeable codes across jobs | Stencils | Estimated fee saving per batch if all are charged |
 |---|---:|---:|---:|
-| Three individual jobs | 59 | 3 | Baseline |
-| Core + Controls panel and separate J1 | 54 | 2 | $16.88 |
-| Core + Controls + J1 panel | 50 | 1 | $30.69 |
+| Three individual jobs | 52 | 3 | Baseline |
+| Core + Controls panel and separate J1 | 48 | 2 | $13.81 |
+| Core + Controls + J1 panel | 45 | 1 | $24.55 |
 
-The [published Economic fees](https://jlcpcb.com/help/article/pcb-assembly-price) include $8.18 for setup and the same amount per additional design, so the setup total stays the same. The estimate counts $3.07 per duplicate Extended load and $1.53 per avoided stencil. J1 shares all four of its Extended codes with the host. Adding it saves **$13.81 per batch** in these fees, or **$2.76 per set for five**. Prefer the three-design panel when the extra costs compared with the two-job option stay below that saving. Compare actual totals including [PCB design surcharges](https://jlcpcb.com/help/article/in-what-cases-will-there-be-charged-extra), four-layer area, order minimums, parts and attrition, current tiers, promotions, shipping and taxes. These figures are estimates only.
+The [published Economic fees](https://jlcpcb.com/help/article/pcb-assembly-price) include $8.18 for setup and the same amount per additional design, so the setup total stays the same. The estimate counts $3.07 per duplicate Extended load and $1.53 per avoided stencil. The [28 December tier check](../pcba/fees-2026-12-28.csv) excludes [Preferred codes](https://jlcpcb.com/help/article/pcb-assembly-faqs) from the chargeable counts. J1 shares all three of its chargeable codes with the host. Adding it saves an estimated **$10.74 per batch** in these fees, or **$2.15 per set for five**. Prefer the three-design panel when the extra costs compared with the two-job option stay below that saving. Compare actual totals including [PCB design surcharges](https://jlcpcb.com/help/article/in-what-cases-will-there-be-charged-extra), four-layer area, order minimums, parts and attrition, current tiers, promotions, shipping and taxes. These figures are estimates only.
 
 ### Separate the boards before fitting hardware
 
@@ -81,6 +84,8 @@ For electronics use 1.6 mm FR4, green solder mask and white legend. Check the st
 | [C2075482](https://jlcpcb.com/partdetail/C2075482) | CRGP2512F1K0 | Core R46, R49, R52, R55 | 4 |
 | [C2864745](https://jlcpcb.com/partdetail/C2864745) | SN74HCS165DR | Controls U106–107 | 2 |
 
+On 28 December the JLCPCB catalog showed zero C2864745 and two C5215493. Both reduced-paste panel options allow local sourcing of C2864745. Confirm the DAC allocation in the quote.
+
 U10 uses the RHBT orderable version of the [TI DAC81404](https://www.ti.com/product/DAC81404) in the same RHB package as RHBR. Keep this exposed-pad QFN in reflow. If the quote cannot cover U10, check [JLCPCB Global Sourcing](https://jlcpcb.com/help/article/how-to-use-jlcpcb-global-sourcing-parts-service) for DAC81404RHBT and wait for warehouse receipt before assigning it. The [DigiKey listing](https://www.digikey.com/en/products/detail/texas-instruments/DAC81404RHBT/13562978) identifies the same device. Confirm any consignment option with the assembler first. Also confirm the [Bourns SRN4018TA-220M](https://www.bourns.com/docs/product-datasheets/srn4018ta.pdf) inductor and its purchase minimum. Do not accept generic HC165 substitutions for the Schmitt devices, or substitute a 1 W output resistor.
 
 If the three remaining lines cannot be sourced through assembly, generate the optional reduced-paste set below. It assigns **8 additional parts to local assembly**. This fallback is available as three individual jobs only, with 230, 126 and 8 factory placements. Never use a reduced BOM with a full-paste panel. Keep each alternate ZIP together with its own BOM, CPL and Hand-fit sheet. The DAC remains in the Core BOM. Use the standard set above when all parts are available.
@@ -110,6 +115,7 @@ uv run --python 3.12 --no-project --with gerbonara==1.6.3 python modulation/fabr
 uv run --python 3.12 --no-project --with gerbonara==1.6.3 python modulation/pcba/build.py
 uv run --python 3.12 --no-project --with gerbonara==1.6.3 python modulation/pcba/panel.py
 python3 modulation/pcba/tlv7034.py
+uv run --python 3.12 --no-project --with gerbonara==1.6.3 python modulation/pcba/optimize.py
 uv run --python 3.12 --no-project --with scipy python modulation/pcba/fields.py
 uv run --python 3.12 --no-project --with scipy python modulation/pcba/fields.py --panel-j
 uv run --python 3.12 --no-project --with pymupdf python modulation/pcba/booklet.py
@@ -117,4 +123,4 @@ uv run --python 3.12 --no-project --with pymupdf python modulation/pcba/booklet.
 uv run --python 3.12 --no-project --with gerbonara==1.6.3 python modulation/pcba/build.py --hand-shortages tmp/rastouille-local-parts
 ```
 
-The three Gerber verification commands compare the shipped outputs by default. After a reviewed change use their respective `--write` switches in order. The assembly builder reruns ERC, refill DRC, schematic parity, via clearance, drill, paste, copper and BOM/CPL checks before publishing all three sets. The panel builder checks input hashes, both saved and refilled DRC, all projected drills and slots, routed outlines, all four copper films, masks and bottom paste against the sources, then refits numbered lands for both placement lists. A passing local verification cannot authorize a production batch.
+The Gerber verification commands compare the shipped outputs by default. After a reviewed change use their respective `--write` switches in order. The assembly builder reruns ERC, refill DRC, schematic parity, via clearance, drill, paste, copper and BOM/CPL checks before publishing all three sets. The panel builder checks input hashes, both saved and refilled DRC, all projected drills and slots, routed outlines, all four copper films, masks and bottom paste against the sources, then refits numbered lands for both placement lists. A passing local verification cannot authorize a production batch.

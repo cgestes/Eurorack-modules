@@ -1,0 +1,81 @@
+{
+  "Core": {
+    "board_sha256": "d3bfaf625d87df01d0848a3676d941d02ecf8a99d8c09e0e9a73777bc08652d5",
+    "footprints": 267,
+    "tracks": 2879,
+    "routed_mm": {
+      "F.Cu": 1668.07,
+      "B.Cu": 3080.64,
+      "In2.Cu": 1270.1
+    },
+    "solder_pad_vias": {
+      "vias": 490,
+      "smd_pads": 761,
+      "minimum_required_hole_to_pad_mm": 0.15,
+      "pad_polygon_error_mode": "ERROR_OUTSIDE",
+      "pad_polygon_max_error_mm": 0.001,
+      "comparison_tolerance_mm": 0,
+      "tightest_hole_to_smd_pad_mm": 0.2123,
+      "vias_in_smd_pads": 0,
+      "offenders": []
+    },
+    "ground_vias_checked": 169,
+    "in1_filled_regions": 1,
+    "drc": {
+      "violations": 0,
+      "unconnected_items": 0,
+      "schematic_parity": 0
+    }
+  },
+  "Panel": {
+    "board_sha256": "112a60516ba21b1b6174f68d356841a580a11983fd95e209405c00de4146840b",
+    "footprints": 178,
+    "tracks": 2088,
+    "routed_mm": {
+      "B.Cu": 2201.12,
+      "F.Cu": 1794.18,
+      "In2.Cu": 1121.47
+    },
+    "solder_pad_vias": {
+      "vias": 325,
+      "smd_pads": 371,
+      "minimum_required_hole_to_pad_mm": 0.15,
+      "pad_polygon_error_mode": "ERROR_OUTSIDE",
+      "pad_polygon_max_error_mm": 0.001,
+      "comparison_tolerance_mm": 0,
+      "tightest_hole_to_smd_pad_mm": 0.2195,
+      "vias_in_smd_pads": 0,
+      "offenders": []
+    },
+    "ground_vias_checked": 88,
+    "in1_filled_regions": 1,
+    "drc": {
+      "violations": 0,
+      "unconnected_items": 0,
+      "schematic_parity": 0
+    }
+  },
+  "J": {
+    "board_sha256": "c143670681e0ba2806fecff6b5647433966f22a13978aae71f46ef65036ed1af",
+    "footprints": 20,
+    "solder_pad_vias": {
+      "vias": 8,
+      "smd_pads": 32,
+      "minimum_required_hole_to_pad_mm": 0.15,
+      "pad_polygon_error_mode": "ERROR_OUTSIDE",
+      "pad_polygon_max_error_mm": 0.001,
+      "comparison_tolerance_mm": 0,
+      "tightest_hole_to_smd_pad_mm": 0.75,
+      "vias_in_smd_pads": 0,
+      "offenders": []
+    },
+    "drc": {
+      "violations": 0,
+      "unconnected_items": 0,
+      "schematic_parity": 0
+    }
+  },
+  "harness_contacts": 14,
+  "stack_contacts": 70,
+  "kicad": "10.0.5"
+}

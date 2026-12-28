@@ -62,6 +62,9 @@ static uint32_t __not_in_flash_func(readChain)(bool full) {
     return shiftIn(bus, full);
 }
 
+#ifdef RASTOUILLE_ECO
+using Startup = SPI;
+#else
 // S7.5 converter startup with all four outputs initially muted and bipolar.
 // Intercept only the initial range and zero writes while the channels are down.
 struct Startup : SPI {
@@ -73,6 +76,7 @@ struct Startup : SPI {
         SPI::dac(reg, data);
     }
 };
+#endif
 struct Flash {
     static_assert(PICO_FLASH_SIZE_BYTES == 4194304 && FLASH_SECTOR_SIZE == 4096 && FLASH_PAGE_SIZE == Page);
     static constexpr uint32_t Base = PICO_FLASH_SIZE_BYTES - Blocks * Block;
@@ -413,8 +417,8 @@ int main() {
         pwm_clear_irq(timerSlice);
         unsigned i = beat & 31, address = (i >> 2) & 3;
         for (unsigned n = 0; n < 4; n++)
-            io.dac(16 + n, arm.armed ? ramp.get(n) : 32768);
-        io.dac(14, 0x10);
+            stageOutput(io, n, arm.armed ? ramp.get(n) : 32768);
+        latchOutputs(io);
         if (i < 16 && !(i & 3)) {
             gpio_put_masked(7u << 20, (4 + address) << 20);
             io.shiftOut(shiftByte((arm.armed ? 8 : 0) | (loop.mode == Record ? 1 : 0) |

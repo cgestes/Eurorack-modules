@@ -80,7 +80,8 @@ int main() {
             s.begin(patch, 0);
             for (int i = 0; i < 4; i++) {
                 s.lane(i);
-                assert(isfinite(s.previous[i]) && fabs(s.previous[i]) <= 5.001f);
+                const float lo = tenVolt(c[i].mode) ? 0.f : -5.f;
+                assert(s.previous[i] >= lo && s.previous[i] <= lo + 10.f);
                 assert(s.output(i) == 32768);
                 movement |= s.dac[i] != 32768;
             }

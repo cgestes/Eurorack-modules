@@ -53,10 +53,72 @@ struct ArmSwitch {
     }
 };
 
+// Keep the synth, calibration and joystick in the original 10 V code domain.
+// The S7.7 network gives 65/3 V per 65536 DAC steps. Round once, symmetrically.
+constexpr uint16_t centeredCode(uint16_t code, bool unipolar) {
+    // A clipped positive command is the full-scale test point (+5 or +10 V).
+    if (code==65535) return unipolar ? 63015 : 47892;
+    const int v = int(code) - (unipolar ? 0 : 32768);
+    return uint16_t(32768 + (6*v + (v<0 ? -6 : 6))/13);
+}
+
+template<class IO> void stageOutput(IO &io, unsigned i, uint16_t value, bool unipolar=false) {
+#ifdef RASTOUILLE_ECO
+    io.dac(8+i, centeredCode(value, unipolar));
+#else
+    (void)unipolar;
+    io.dac(16+i, value);
+#endif
+}
+template<class IO> void latchOutputs(IO &io) {
+#ifdef RASTOUILLE_ECO
+    io.dac(5,0x10);
+#else
+    io.dac(14,0x10);
+#endif
+}
+
+template<class IO> bool setupADC(IO &io) {
+    if ((io.adc(adcWrite(1,0xff),3)&0xff)!=0xff) return false;
+    for (unsigned i=0;i<adcChannels;++i) {
+        auto r=inputRange(i);
+        if ((io.adc(adcWrite(5+i,r),3)&15)!=r) return false;
+    }
+    return true;
+}
+
+#ifdef RASTOUILLE_ECO
+// TI SBAS871C tables 8-17. Check type, channel count and RSTSEL, ignore
+// VERSIONID. PWDWN would ground the DAC and drive the jack negative.
+template<class IO> bool start(IO &io) {
+    constexpr uint16_t id = 0x0494;
+    if ((io.read(1)&0xfffc)!=id) return false;
+    io.dac(5,0x000a);  // software reset to pin-strapped midscale
+    io.adc(0x8500,4);
+    io.delay(30);
+    if ((io.read(1)&0xfffc)!=id || io.read(3)!=0 || io.read(4)!=0 ||
+        (io.read(7)&1)) return false;
+    for (unsigned i=0;i<4;i++)
+        if (io.read(8+i)!=32768) return false;
+    // SYNC resets to FF00. Preserve factory bits, disable broadcast and
+    // arm all four synchronous writes before the first channel update.
+    const uint16_t sync=io.read(2);
+    if ((sync&0x0f0f)!=0x0f00) return false;
+    io.dac(2,(sync&0xf0f0)|0x000f);
+    if ((io.read(2)&0x0f0f)!=0x000f || !setupADC(io)) return false;
+    for (unsigned i=0;i<4;i++) stageOutput(io,i,32768);
+    latchOutputs(io);
+    io.delay(1);
+    if ((io.read(1)&0xfffc)!=id || (io.read(7)&1)) return false;
+    io.adc(0xa000,4);
+    return true;
+}
+#else
 // Startup for DAC81404 + 8-channel ADS8688A (CV1-6, CLK, RST).
 template<class IO> bool start(IO &io) {
-    io.dac(9,0xffff);
+    // Register 9 is live DAC1 data on the S7.7 converter.
     if ((io.read(1)&0xfffc)!=0x0a60) return false;
+    io.dac(9,0xffff);
     io.dac(3,0x0a84);    // DEV-PWDWN cleared, SDO-EN kept
     io.dac(4,0);         // internal reference on
     io.dac(6,0xf);       // all four channels synchronous
@@ -65,12 +127,7 @@ template<class IO> bool start(IO &io) {
     io.delay(30);
     if ((io.read(2)&7) || (io.read(9)&15)!=15 || (io.read(6)&15)!=15 ||
         (io.read(3)&0x20) || (io.read(4)&0x4000)) return false;
-    // Enable channels 0..7 (0xff) in AUTO_SEQ_EN (reg 0x01).
-    if ((io.adc(adcWrite(1,0xff),3)&0xff)!=0xff) return false;
-    for (unsigned i=0;i<adcChannels;++i) {
-        auto r=inputRange(i);
-        if ((io.adc(adcWrite(5+i,r),3)&15)!=r) return false;
-    }
+    if (!setupADC(io)) return false;
     for (unsigned i=0;i<4;++i) io.dac(16+i,zero(i));
     io.dac(14,0x10);     // SOFT-LDAC
     io.delay(1);
@@ -83,4 +140,5 @@ template<class IO> bool start(IO &io) {
     }
     return true;
 }
+#endif
 }

@@ -1,5 +1,7 @@
 # Rastouille · JLCPCB prototype uploads
 
+For the [S7.7 + J1.1 prototype](production/sets/rastouille-with-j-set/eco/README.md), choose its own Full or Low-fee ZIP, BOM and CPL. Use only its matching S7.7 firmware. The original S7.5 uploads follow.
+
 From the repository root, run `python3 tools/gerbers.py modulation` to build the local upload ZIPs. The links below open the job folders. Upload one intact ZIP per job with its matching BOM and CPL for assembly.
 
 **[Quote Core, Controls and J1 on one assembled panel](production/README.md)** with the matching upload ZIP, BOM and CPL. The combined job has 372 bottom placements. The table below is for bare boards and faceplates.

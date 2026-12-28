@@ -25,7 +25,7 @@ JOBS = (
 )
 
 
-def check_outputs(xml):
+def check_outputs(xml, eco=False):
     # TI SLVSE13J, table 4-3, PW14. A push-pull replacement would conflict
     # with a second driver, a pull-up to another rail or a wired-OR output.
     root = ElementTree.parse(xml)
@@ -37,26 +37,38 @@ def check_outputs(xml):
         for p in nodes
         if p.get("pin").isdigit()
     }
+    # TI SNOSDA3H fig. 4-5, PW14. S7.7 has different power pins,
+    # input order and output pins. There are no output pull-ups.
+    power, ground = (3, 12) if eco else (4, 11)
+    channels = (
+        [(5, 4, 2), (7, 6, 1), (9, 8, 14), (11, 10, 13)]
+        if eco else [(3, 2, 1), (5, 6, 7), (10, 9, 8), (12, 13, 14)]
+    )
     outputs = set()
     for ref in DETECTORS:
-        assert components[ref].findtext("value") == "TLV7044"
+        assert components[ref].findtext("value") == ("TLV9034PWR" if eco else "TLV7044")
         assert components[ref].findtext("footprint") == "Package_SO:" + DETECTOR_FOOT
-        assert pins[ref, 4] == "3V3" and pins[ref, 11] == "GND"
-        for plus, minus, out in [(3, 2, 1), (5, 6, 7), (10, 9, 8), (12, 13, 14)]:
+        assert pins[ref, power] == "3V3" and pins[ref, ground] == "GND"
+        for plus, minus, out in channels:
             assert pins[ref, plus] == "TRIP" and pins[ref, minus] != "TRIP"
             name = pins[ref, out]
             nodes = nets[name]
-            assert len(nodes) == 3 and name not in outputs
+            assert len(nodes) == (2 if eco else 3) and name not in outputs
             outputs.add(name)
-            (res,) = [p.get("ref") for p in nodes if p.get("pintype") == "passive"]
-            assert components[res].findtext("value") == "100k"
-            assert pins[res, 1] == "3V3" and pins[res, 2] == name
+            if eco:
+                assert {p.get("pintype") for p in nodes} == {"input", "output"}
+            else:
+                (res,) = [p.get("ref") for p in nodes if p.get("pintype") == "passive"]
+                assert components[res].findtext("value") == "100k"
+                assert pins[res, 1] == "3V3" and pins[res, 2] == name
             (receiver,) = [p for p in nodes if p.get("pintype") == "input"]
             chip = receiver.get("ref")
             assert chip in ("U106", "U107") and receiver.get("pinfunction").startswith(
                 "D"
             )
-            assert components[chip].findtext("value") == "74HCS165D"
+            assert components[chip].findtext("value") == (
+                "74HCS165PW" if eco else "74HCS165D"
+            )
             assert pins[chip, 16] == "3V3" and pins[chip, 8] == "GND"
     assert len(outputs) == 12
 

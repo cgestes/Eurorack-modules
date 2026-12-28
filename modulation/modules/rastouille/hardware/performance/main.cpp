@@ -57,6 +57,9 @@ static uint32_t __not_in_flash_func(readChain)(bool full) {
     return shiftIn(bus, full);
 }
 
+#ifdef RASTOUILLE_ECO
+using Startup = SPI;
+#else
 // S7.5 converter startup with all four outputs initially muted and bipolar.
 // Intercept only the initial range and zero writes while the channels are down.
 struct Startup : SPI {
@@ -72,6 +75,7 @@ struct Startup : SPI {
         SPI::dac(reg, data);
     }
 };
+#endif
 
 static performance::Instrument synth;
 static Patch patch;
@@ -201,9 +205,9 @@ int main() {
         }
         synth.lane(i);
         // Startup overrides data writes only during initialization.
-        io.dac(16 + i, synth.output(i));
+        synth.stage(io, i);
         if (i == 3) {
-            io.dac(14, 0x10);
+            latchOutputs(io);
             if (full)
                 synth.controls(patch.in, !(pins & (1u << 15)));
             lights = synth.indicators();

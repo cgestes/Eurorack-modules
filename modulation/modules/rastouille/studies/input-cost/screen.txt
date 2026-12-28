@@ -1,0 +1,48 @@
+V- -10.85: V- + 4 = -6.85 V, V- + 1.5 = -9.35 V, TLV930x V- - 0.1 = -10.95 V
+V- -11.5: V- + 4 = -7.50 V, V- + 1.5 = -10.00 V, TLV930x V- - 0.1 = -11.60 V
+V- -12.5: V- + 4 = -8.50 V, V- + 1.5 = -11.00 V, TLV930x V- - 0.1 = -12.60 V
+5 V ideal clamp to 0 V: 2.265 mA/pin, 9.06 mA/quad, 18.12 mA for eight
+10 V ideal clamp to 0 V: 4.529 mA/pin, 18.12 mA/quad, 36.24 mA for eight
+13.2 V ideal clamp to 0 V: 5.979 mA/pin, 23.92 mA/quad, 47.83 mA for eight
+No follower, 1.4 V CV, 0 ohm: same-source ADC difference 2.286 mV, 2.74 cents
+No follower, 1.4 V CV, 1000 ohm: same-source ADC difference 3.287 mV, 3.94 cents
+No follower, 1.4 V CV, 2000 ohm: same-source ADC difference 4.268 mV, 5.12 cents
+5 V, 2.2 Mohm jack, 1000 ohm source: 2.272 mV, 2.73 cents loading
+5 V, 2.2 Mohm jack, 2000 ohm source: 4.541 mV, 5.45 cents loading
+Analytical 30 C delta, drift only, typical:
+legacy TL074 0.648 cents
+TL074H 0.072 cents
+TLV9304 0.072 cents
+U11 bypass: ideal DAC at +10 V behind 1k into 50k drops 196.08 mV
+2 sets: candidate / parts saving per set in EUR / change in paid codes per order
+U15/U16 TL074CPWR                 17.06 +0
+U15/U16 TL074HIPWR                17.61 +0
+U15/U16 TLV9304IPWR               16.50 +0
+U15/U16 OPA4191IPWR                7.64 -1
+U15/U16 ADA4096-4ARUZ              8.50 +0
+U10 DAC81404RHBR                   6.78 +0
+U10 DAC61404RHBR                  18.05 +0
+U10 DAC8564IAPWR                  30.65 +0
+U10 DAC80504RTET                  25.30 +0
+DAC80504 incl. gain resistors     24.94 +0
+U11 TLV9304 only                   4.43 +0
+DNP U14 (J4 I2C lost)              0.45 -1
+U106/U107 PWR (new layout)         1.65 -1
+U103-105 TLV9034 (wrong pins)      3.16 -1
+Hypothetical if unavailable. No stock reserved.
+5 sets: candidate / parts saving per set in EUR / change in paid codes per order
+U15/U16 TL074CPWR                 14.98 +0
+U15/U16 TL074HIPWR                15.35 +0
+U15/U16 TLV9304IPWR               14.21 +0
+U15/U16 OPA4191IPWR                7.29 -1
+U15/U16 ADA4096-4ARUZ              7.94 +0
+U10 DAC81404RHBR                   6.78 +0
+U10 DAC61404RHBR                  18.05 +0
+U10 DAC8564IAPWR                  30.65 +0
+U10 DAC80504RTET                  25.30 +0
+DAC80504 incl. gain resistors     24.90 +0
+U11 TLV9304 only                   4.43 +0
+DNP U14 (J4 I2C lost)              0.45 -1
+U106/U107 PWR (new layout)         1.34 -1
+U103-105 TLV9034 (wrong pins)      1.86 -1
+Hypothetical if unavailable. No stock reserved.

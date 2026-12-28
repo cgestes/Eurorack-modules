@@ -147,11 +147,11 @@ int main() {
         unsigned ledMask=0, eorMask=0;
         for (unsigned i=0;i<4;i++) {
             bool active = f.armed && f.held[i];
-            io.dac(16+i,sample(i,f.test,sine,active,patch.width[i]!=0));
+            stageOutput(io,i,sample(i,f.test,sine,active,patch.width[i]!=0),positive(i));
             if (f.held[i] || patch.width[i]) ledMask |= 1u<<i;
             if (f.armed && (f.test==ClockTest ? patch.width[i]!=0 : f.held[i])) eorMask |= 1u<<i;
         }
-        io.dac(14,0x10);
+        latchOutputs(io);
         f.input[adcIdx]=io.adc(0,4);
         if (++adcIdx==adcChannels) adcIdx=0;
         phase+=f.test==Sine1024?137438953u:14763950u;

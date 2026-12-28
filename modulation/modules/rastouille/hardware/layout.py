@@ -21,7 +21,8 @@ b.SetCopperLayerCount(4)
 b.SetFileName(str(project.absolute()) + ".kicad_pcb")
 title = p.TITLE_BLOCK()
 title.SetTitle("Rastouille  /  " + K + "  •  D1 Compact")
-title.SetRevision("S7.5.1" if K=="Panel" else "S7.5")
+eco = "--eco" in sys.argv and not ext
+title.SetRevision("S7.7" if eco else "S7.5.1" if K=="Panel" else "S7.5")
 b.SetTitleBlock(title)
 W, H = (19.42 if ext else 80.38), 110
 v = lambda x, y: p.VECTOR2I(p.FromMM(x), p.FromMM(y))
@@ -318,7 +319,11 @@ else:
             op("C" + str(47 + 2 * i), 5.9, 3.10, -90 * dy)
             op("R" + str(45 + 3 * i), 7.85, 3.10, -90 * dy)
             op("R" + str(72 + i), 10.35, 4.35, -90 * dy)
-            op("C" + str(60 + i), 12.35, 4.35, 90 * dy)
+            if eco:
+                op("R" + str(336 + i), 12.35, 4.35, 90 * dy)
+                op("R" + str(340 + i), 14.35, 4.35, 90 * dy)
+            else:
+                op("C" + str(60 + i), 12.35, 4.35, 90 * dy)
             op("R" + str(46 + 3 * i), 7.15, 9.15, -90 * dy)
             op("C" + str(46 + 2 * i), 2.50, 4.90, 180 if dx < 0 else 0)
             op("R" + str(44 + 3 * i), 2.35, 7.15, 0 if dx < 0 else 180)
@@ -326,7 +331,13 @@ else:
                 op("C" + str(54 + 2 * (dx > 0)), 6.4, 0, 180 if dx < 0 else 0)
                 op("C" + str(55 + 2 * (dx > 0)), 10.55, 0, 90)
         for c, x in [(41, 22.2), (37, 24.45), (39, 26.7), (45, 28.95)]:
-            locate("C" + str(c), x, 76.45, -90)
+            if not eco:
+                locate("C" + str(c), x, 76.45, -90)
+        if eco:
+            locate("D12", 18.25, 74, 90)
+            locate("D13", 32.85, 74, -90)
+            for c, n in [(41, 7), (43, 16), (45, 1)]:
+                cap(c, 10, n)
         locate("C11", 8.4, 51, 180)
         locate("D3", 24.65, 17.1, 90)
         for c, u, n in [
@@ -355,11 +366,14 @@ else:
             (15, 5, 1),
             (16, 5, 3),
         ]:
-            cap(c, u, n)
-        locate("D12", 18.25, 74, 90)
-        locate("D13", 32.85, 74, -90)
+            if not eco or u != 10:
+                cap(c, u, n)
+        if not eco:
+            locate("D12", 18.25, 74, 90)
+            locate("D13", 32.85, 74, -90)
         for c, k in [(29, 28), (31, 30), (33, 32), (35, 36), (38, 37), (40, 39), (42, 41), (44, 43)]:
-            attach("C" + str(c), "C" + str(k), 1)
+            if not eco or c not in (38, 40):
+                attach("C" + str(c), "C" + str(k), 1)
         locate("L1", 13.7, 40.5, -90)
         for i in (12,):
             attach("C" + str(i), "L1", 2)
@@ -376,7 +390,7 @@ else:
             ("R9", "U7", 6, 1),
             ("R16", "U8", 4, 1),
             ("R18", "U9", 36, 1),
-            ("R19", "U10", 9, 1),
+            ("R19", "U10", 15 if eco else 9, 1),
             ("R27", "A1", 14, 1),
             ("R28", "A1", 15, 1),
             ("R29", "A1", 12, 1),
@@ -421,11 +435,12 @@ else:
             (114, 102, 16),
             (123, 106, 16),
             (124, 107, 16),
-            (126, 103, 4),
-            (127, 104, 4),
-            (128, 105, 4),
+            (126, 103, 3 if eco else 4),
+            (127, 104, 3 if eco else 4),
+            (128, 105, 3 if eco else 4),
         ]:
-            cap(c, u, n)
+            if not eco or u != 10:
+                cap(c, u, n)
         for i in [115, 116]:
             attach("C" + str(i), "J103", 1)
         for i in range(12):
@@ -433,7 +448,7 @@ else:
         for i in range(10):
             u = 103 if i < 4 else 104 if i < 8 else 105
             d = "D" + str(101 + i)
-            attach(d, "U" + str(u), [2, 6, 9, 13][i % 4], 3)
+            attach(d, "U" + str(u), ([4, 6, 8, 10] if eco else [2, 6, 9, 13])[i % 4], 3)
             for j in range(3):
                 attach("R" + str(124 + 3 * i + j), d, 3, 1 if j == 2 else 2)
             attach("TP" + str(101 + i), d, 3)
@@ -443,10 +458,10 @@ else:
             attach("C" + str(117 + i), "R" + str(113 + 2 * i), 2)
             attach("R" + str(112 + 2 * i), j, "T")
         for i in range(2):
-            attach("D" + str(111+i), "U105", 9+4*i, 3)
+            attach("D" + str(111+i), "U105", 8+2*i if eco else 9+4*i, 3)
             attach("C" + str(133+i), "D" + str(111+i), 3)
             attach("R" + str(170+i), "D" + str(111+i), 3)
-            attach("R" + str(172+i), "U107", 11+i, 2)
+            if not eco: attach("R" + str(172+i), "U107", 11+i, 2)
         for i, slot in enumerate((1,5,2,4)):
             cap(129+i, 102, slot)
             attach("R" + str(166+i), "C" + str(129+i), 1)
@@ -589,16 +604,16 @@ if core:
     label("-12V", 0.87, 6, 0.86, angle=90)
     label("1  /  -12V", 7.4, 1.82, 0.9, False)
     label("RASTOUILLE", 60, 95, 2.4, False)
-    label("CORE   /   S7.5", 60, 99, 1.35, False)
+    label("RAS-CORE S7.7" if eco else "CORE   /   S7.5", 60, 99, 1.35, False)
     label("PICO 2    +    D1 COMPACT", 60, 103, 0.92, False)
     for i, txt in enumerate(["V", "G", "D", "C"]):
         label(txt, 79.48, 33.19 + 2.54 * i, 0.82)
-    label("J6  /  X", 60, 89.2, 1, False)
+    label("J6  /  J1  68R" if eco else "J6  /  X", 60, 89.2, 1, False)
 elif ext:
     label("X    /    S7.5", W/2, 1.8, 0.95)
     label("J201", 4.4, 33.9, 0.83)
 else:
-    label("RASTOUILLE    /    S7.5.1", 40, 4, 1.6)
+    label("RAS-CTRL S7.7" if eco else "RASTOUILLE    /    S7.5.1", 40, 4, 1.6)
     label("PANEL    +    D1 COMPACT", 40, 8, 0.95)
 
 

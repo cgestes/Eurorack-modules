@@ -10,8 +10,9 @@ import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from assembly import HERE, NAMES, ROOT, place, write
+from assembly import HERE, LANDS, NAMES, ROOT, place, write
 from build import OUT, export, fab, geometry
+from fees import SNAPSHOT, snapshot
 from panel_map import draw
 
 DEST = OUT.parent / "sets"
@@ -30,32 +31,34 @@ def files(key, filename):
         return list(csv.reader(stream))
 
 
-def placements(plan, out):
+def placements(plan, out, *, read=files, library=LANDS, additions=None):
     groups = defaultdict(list)
     cpl = []
     review = []
     all_refs = set()
     fees = []
-    with (OUT / "Sourcing.csv").open() as stream:
-        tiers = {r["Code"]: r["Tier"] for r in csv.DictReader(stream)}
+    tiers = snapshot()
+    if additions:
+        tiers.update(additions)
     for key in plan["boards"]:
-        header, *rows = files(key, "BOM.csv")
-        fees.append(sum(tiers[row[-1]] == "Extended" for row in rows))
+        header, *rows = read(key, "BOM.csv")
+        fees.append(sum(tiers[c][1] == "Extended" for c in {row[-1] for row in rows}))
         codes = {}
         for mpn, refs, foot, code in rows:
+            assert tiers[code][0] == mpn, code
             for ref in refs.split(","):
                 assert ref not in all_refs and plan["refs"][ref] == key
                 assert foot == plan["parts"][ref]["foot"]
                 all_refs.add(ref)
                 groups[code, mpn, foot].append(ref)
                 codes[ref] = code
-        cpl_header, *positions = files(key, "CPL.csv")
-        review_header, *pins = files(key, "Orientation.csv")
+        cpl_header, *positions = read(key, "CPL.csv")
+        review_header, *pins = read(key, "Orientation.csv")
         for r, x, y, side, angle in positions:
             f = plan["parts"][r]
             assert side == "Bottom" and f["bottom"]
             # Refit numbered library lands directly to the combined KiCad file.
-            centre, a, error = place(r, f, codes[r])
+            centre, a, error = place(r, f, codes[r], library)
             actual = (-centre.real, centre.imag)
             expected = transform(plan, key, float(x), float(y))
             assert math.dist(actual, expected) < 0.00001, (r, actual, expected)
@@ -75,11 +78,14 @@ def placements(plan, out):
     }
     assert Counter(row[0] for row in cpl) == Counter(all_refs) == Counter(paste_refs)
     assert len({code for code, _, _ in groups}) == len(groups)
-    extended = sum(tiers[code] == "Extended" for code, _, _ in groups)
+    counts = Counter(tiers[code][1] for code, _, _ in groups)
     full = "J" in plan["boards"]
-    assert (len(cpl), len(groups), extended) == (
-        (372, 74, 50) if full else (363, 73, 50)
-    )
+    if additions:
+        assert full and (len(cpl), len(groups)) == (359, 70)
+        assert counts == {"Basic": 23, "Preferred": 5, "Extended": 42}, counts
+    else:
+        assert (len(cpl), len(groups)) == ((372, 74) if full else (363, 73))
+        assert counts["Extended"] == 45 and counts["Preferred"] == 5
     if full:
         assert ["J201", "181.82249", "81.00000", "Bottom", 90] in cpl
     write(
@@ -109,8 +115,10 @@ def placements(plan, out):
     return {
         "placements": len(cpl),
         "types": len(groups),
-        "extended": extended,
-        "shared_extended_loads_saved": sum(fees) - extended,
+        "extended": counts["Preferred"] + counts["Extended"],
+        "preferred": counts["Preferred"],
+        "chargeable_extended": counts["Extended"],
+        "shared_chargeable_loads_saved": sum(fees) - counts["Extended"],
         "closest_smt_to_tab": ref,
         "tab_gap_mm": round(gap, 5),
     }
@@ -151,7 +159,7 @@ def flash(x, y, d):
     return (("Flash", True), (x, y), (-r, -r, r, r))
 
 
-def films(plan, work, plots):
+def films(plan, work, plots, references=None):
     # Independent reference, including every copper fill boundary, comes from
     # the individual jobs. No refill into the tabs or across boards is allowed.
     expected = defaultdict(Counter)
@@ -159,7 +167,10 @@ def films(plan, work, plots):
     for key in plan["boards"]:
         ox, oy = transform(plan, key, 0, 0)
         name = NAMES[key]
-        with zipfile.ZipFile(OUT / name / ("UPLOAD-" + name + ".zip")) as z:
+        source = (
+            references[key] if references else OUT / name / ("UPLOAD-" + name + ".zip")
+        )
+        with zipfile.ZipFile(source) as z:
             assert z.testzip() is None
             for file in z.namelist():
                 ext = Path(file).suffix
@@ -168,7 +179,7 @@ def films(plan, work, plots):
                 ref = Path(z.extract(file, work / key))
                 art = geometry(ref, -ox, -oy, key == "J")
                 expected[ext].update(art)
-                if key == "J" and ext == ".gtl":
+                if not references and key == "J" and ext == ".gtl":
                     # Only annuli of plated vias and through-hole parts on J1
                     # carry over to the two new inner layers.
                     plated = {
@@ -258,7 +269,12 @@ def generate(work, out, mode):
     info.update(drills(plan, plots))
     info.update(films(plan, work, plots))
     draw(plan, out / "Rear.svg")
-    dest = out / ("UPLOAD-" + out.name + ".zip")
+    pack(plots, out / ("UPLOAD-" + out.name + ".zip"))
+    print(out.name, info, flush=True)
+    return info
+
+
+def pack(plots, dest):
     names = sorted(f.name for f in plots.iterdir() if f.suffix != ".gbrjob")
     assert Counter(Path(f).suffix for f in names) == Counter(
         [
@@ -287,8 +303,6 @@ def generate(work, out, mode):
         assert z.testzip() is None and all(
             z.read(n) == fab.stable((plots / n).read_bytes()) for n in names
         )
-    print(out.name, info, flush=True)
-    return info
 
 
 def main():
@@ -307,6 +321,7 @@ def main():
             name: generate(Path(td) / mode, staged / name, mode)
             for mode, name in JOBS.items()
         }
+        receipt["fee_snapshot_sha256"] = fab.sha(SNAPSHOT)
         receipt["inputs_sha256"] = fab.sha(OUT / "verified.json")
         receipt["files"] = {
             str(f.relative_to(staged)): fab.sha(f)
@@ -334,6 +349,7 @@ def main():
                     "gerbers",
                     "job.json",
                     "hybrid",
+                    "low-fee",
                     "verified.json",
                     "README.md",
                     "Parts-estimate.csv",

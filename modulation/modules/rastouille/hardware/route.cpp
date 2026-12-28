@@ -357,7 +357,7 @@ int main(int argc, char **argv) {
       for (int i : list)
         if (pads[i].mask != 7)
           edges.push_back(
-              {i, i, pads[i].ref == "U10.33" ? -10. : 22., int(edges.size())});
+              {i, i, (pads[i].ref == "U10.33" || pads[i].ref == "U10.17") ? -10. : 22., int(edges.size())});
       continue;
     }
     vector<int> tree{list[0]};
@@ -399,8 +399,9 @@ int main(int argc, char **argv) {
       if (a > b)
         swap(a, b);
       if ((a == "C72.1" && b == "U17.3") || (a == "C73.1" && b == "U18.3") ||
-          (a == "C43.1" && b == "U10.13") || (a == "C126.1" && b == "U103.4") ||
-          (a == "C127.1" && b == "U104.4") || (a == "C128.1" && b == "U105.4"))
+          (a == "C41.1" && b == "U10.7") || (a == "C43.1" && b == "U10.16") ||
+          (a == "C45.1" && b == "U10.1") || (a == "C43.1" && b == "U10.13") || (a == "C126.1" && (b == "U103.4" || b == "U103.3")) ||
+          (a == "C127.1" && (b == "U104.4" || b == "U104.3")) || (a == "C128.1" && (b == "U105.4" || b == "U105.3")))
         key = .6;
       edges.push_back({u, v, key, int(edges.size())});
     }

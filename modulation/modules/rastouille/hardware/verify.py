@@ -65,7 +65,7 @@ def val(r,v):
 link=dict(enumerate('REF3 MOD1 MOD2 MOD3 MOD4 GND XD5 BIAS_X XD6 GND CV5 GND CV6 GND'.split(),1))
 link['MP']='GND'
 
-def check_core_panel():
+def check_core_panel(eco=False):
     global checked,groups,names
     # Verify key active ICs, connectors, power, protection, and every single netlist pin on both boards.
     for front in (False,True):
@@ -82,7 +82,7 @@ def check_core_panel():
         if not front:
             expect('J6',link)
             part('R76','3V3 BIAS_X','1k')
-            part('U16','BUF5 BUF5 CV5 V15 CV6 BUF6 BUF6 BUF_CLK BUF_CLK CLK_IN -12A RST_IN BUF_RST BUF_RST','ADA4096-4ARUZ')
+            part('U16','BUF5 BUF5 CV5 V15 CV6 BUF6 BUF6 BUF_CLK BUF_CLK CLK_IN -12A RST_IN BUF_RST BUF_RST','OPA4991IPWR' if eco else 'ADA4096-4ARUZ')
             for i,buf in enumerate(('BUF5','BUF6')):
                 part(f'R{77+i}',f'CV{5+i} GND','2M2')
                 part(f'C{66+i}',f'CV{5+i} GND','2n2C0G')
@@ -122,7 +122,7 @@ def check_core_panel():
             part('D3','VSYS REG5','SS14')
             part('L1','BOOST V15','22uHSRN4018')
             part('U1','+12A GND REG5','R-78E5.0-0.5')
-            part('U2','REF3 GND GND','LM4040A30IDBZR')
+            part('U2','REF3 GND GND','LM4040AIM3-3.0' if eco else 'LM4040A30IDBZR')
             part('U3',{1:'GND',2:'+12A',3:'NC',5:'NC',6:'BOOST',7:'GND',8:'NC'},'TEC2-1213WI')
             part('U4','+12A GND VA5 GND','TPS7B6950QDCYRQ1')
             part('U5','VA5 GND VIO3 GND','TPS7B6933QDCYRQ1')
@@ -130,15 +130,23 @@ def check_core_panel():
             part('U7','U7_OE_N SCK_SRC CLK_BUF U7_OE_N SDI_SRC TX_BUF GND ADC_CS_N ADC_SEL_N U7_OE_N DAC_CS_N DAC_SEL_N U7_OE_N VIO3','74LVC125APW')
             part('U8','GND RX_BUS GND RX_DRV 3V3','SN74LVC1G125DBVR')
             part('U9','''SPI_TX CONV_RST_N GND GND ADC_REF GND REFCAP GND VA5 GND GND AIN7 GND AIN8 GND
-               AIN1 GND AIN2 GND GND AIN3 GND AIN4 GND AIN5 GND AIN6 GND GND VA5 GND GND GND VIO3 NC ADC_DO SPI_CLK ADC_CS_N''','ADS8688AIDBT')
-            part('U10','''DAC1 NC DAC1 GND GND DAC2 NC DAC2 DAC_DO SPI_CLK SPI_TX DAC_CS_N VIO3 GND VIO3 VIO3
+               AIN1 GND AIN2 GND GND AIN3 GND AIN4 GND AIN5 GND AIN6 GND GND VA5 GND GND GND VIO3 NC ADC_DO SPI_CLK ADC_CS_N''','ADS8688IDBT' if eco else 'ADS8688AIDBT')
+            if eco:
+                part('U10','DAC_REF DAC1 DAC2 DAC3 DAC4 GND VA5 GND VIO3 GND VIO3 DAC_CS_N SPI_CLK SPI_TX DAC_DO VIO3 GND','DAC80504RTET')
+                part('R1','3V3 REF3','68R')
+                expect('TP8','DAC_REF')
+                assert 'R43' not in parts
+                for c,net,value in [(41,'VA5','100n/50V'),(42,'VA5','4u7/16V'),(43,'VIO3','100n/50V'),(44,'VIO3','4u7/16V'),(45,'DAC_REF','220n/25V')]:
+                    part('C'+str(c),net+' GND',value)
+            else:
+                part('U10','''DAC1 NC DAC1 GND GND DAC2 NC DAC2 DAC_DO SPI_CLK SPI_TX DAC_CS_N VIO3 GND VIO3 VIO3
                 DAC3 NC DAC3 GND GND DAC4 NC DAC4 GND DAC_REF -12A V15 GND VA5 FAULT_N CONV_RST_N GND''','DAC81404RHBR')
-            part('U15','BUF1 BUF1 CV1 V15 CV2 BUF2 BUF2 BUF3 BUF3 CV3 -12A CV4 BUF4 BUF4','ADA4096-4ARUZ')
+            part('U15','BUF1 BUF1 CV1 V15 CV2 BUF2 BUF2 BUF3 BUF3 CV3 -12A CV4 BUF4 BUF4','OPA4991IPWR' if eco else 'ADA4096-4ARUZ')
             part('C64','V15 GND','100n/50V')
             part('C65','-12A GND','100n/50V')
             for i in range(4):
                 part(f'R{37+i}',f'BUF{i+1} AIN{i+1}','2k210.1%')
-            val('U11','OPA4197')
+            val('U11','OPA4991IPWR' if eco else 'OPA4197')
             expect('U11',{4:'V15',11:'-12A'})
             part('U12','LED2 LED3 LED4 EOR_L1 EOR_L2 EOR_L3 EOR_L4 GND NC 3V3 SCK_SRC SR_LATCH GND SDI_SRC LED1 3V3','74HC595D')
             part('U13','GND EOR_L1 EOR_D1 GND EOR_L2 EOR_D2 GND EOR_D3 EOR_L3 GND EOR_D4 EOR_L4 GND VA5','SN74LV4T125PWR')
@@ -160,10 +168,16 @@ def check_core_panel():
                 expect('U11',{drv:d,inv:m,inp:a})
                 part(f'R{44+3*i}',f'DAC{i+1} {a}','2k210.1%')
                 part(f'C{46+2*i}',f'{a} GND','10nC0G')
-                part(f'R{45+3*i}',f'{m} OUT{i+1}','4k7')
+                part(f'R{45+3*i}',f'{m} OUT{i+1}','100k0.1%' if eco else '4k7')
                 part(f'C{47+2*i}',f'{m} {d}','180pC0G')
-                part(f'R{72+i}',f'{m} {series}','82k')
-                part(f'C{60+i}',f'{series} {d}','2n2C0G')
+                if eco:
+                    part(f'R{72+i}',f'GND {m}','30k0.1%')
+                    part(f'R{336+i}',f'DAC_REF {m}','100k0.1%')
+                    part(f'R{340+i}',f'DAC_REF {m}','30k0.1%')
+                    assert f'C{60+i}' not in parts
+                else:
+                    part(f'R{72+i}',f'{m} {series}','82k')
+                    part(f'C{60+i}',f'{series} {d}','2n2C0G')
                 part(f'R{46+3*i}',f'{d} OUT{i+1}','1k2W')
             assert sum(1 for r in parts if r.startswith('R') and parts[r][0]=='Core' and parts[r][2]=='1k  2W')==4,'4x 1k 2W missing'
             assert sum(1 for r in parts if r.startswith('R') and parts[r][0]=='Core' and parts[r][2]=='1k  0.5W')==4,'4x 1k 0.5W EOR missing'
@@ -178,10 +192,10 @@ def check_core_panel():
                     tip='!clktip' if i==4 else '!rsttip'
                     part(f'R{112+2*i}',f'{tip} GND','220k')
                     part(f'R{113+2*i}',f'{tip} {net}','2k210.1%')
-            expect('U105',{8:'CV5_N',9:'XD5',10:'TRIP',12:'TRIP',13:'XD6',14:'CV6_N',4:'3V3',11:'GND'})
+            if not eco: expect('U105',{8:'CV5_N',9:'XD5',10:'TRIP',12:'TRIP',13:'XD6',14:'CV6_N',4:'3V3',11:'GND'})
             for i in range(2):
                 part(f'R{170+i}',f'XD{5+i} GND','3M3')
-                part(f'R{172+i}',f'3V3 CV{5+i}_N','100k')
+                if not eco: part(f'R{172+i}',f'3V3 CV{5+i}_N','100k')
                 part(f'D{111+i}',f'GND 3V3 XD{5+i}','BAS70-04')
                 part(f'C{133+i}',f'XD{5+i} GND','1nC0G')
             for i in range(4):
@@ -191,8 +205,30 @@ def check_core_panel():
             expect('SW105',dict(A='ENC_A',B='ENC_B',C='GND',S1='ENC_SW',S2='GND',MP='GND'))
             expect('U101','LEVEL1 LEVEL3 ADC_A LEVEL4 LEVEL2 GND GND GND S2 S1 POT_S0 RATE4 RATE1 RATE2 RATE3 3V3')
             expect('U102','MOD1 MOD3 ADC_B MOD4 MOD2 GND GND GND S2 S1 POT_S0 SHAPE4 SHAPE1 SHAPE2 SHAPE3 3V3')
-            part('U106','SR_LATCH S0 KEY1_N KEY2_N KEY3_N KEY4_N NC GND SR_DATA SR_CASCADE TR1_N TR2_N TR3_N TR4_N GND 3V3','74HCS165D')
-            part('U107','SR_LATCH S0 CV1_N CV2_N CV3_N CV4_N NC GND SR_CASCADE GND CV5_N CV6_N RST_N CLK_N GND 3V3','74HCS165D')
+            if eco:
+                for r in [*range(154,164),172,173]:
+                    assert f'R{r}' not in parts
+                for i,sig in enumerate('CV1 CV2 CV3 CV4 TR1 TR2 TR3 TR4 CLK RST CV5 CV6'.split()):
+                    chip=f'U{103+i//4}'
+                    if i%4==0:
+                        val(chip,'TLV9034PWR')
+                        expect(chip,{3:'3V3',12:'GND'})
+                        part(f'C{126+i//4}','3V3 GND','100n')
+                    sense=f'!sense{i}' if i<10 else f'XD{i-5}'
+                    neg,pos,out=[(4,5,2),(6,7,1),(8,9,14),(10,11,13)][i%4]
+                    expect(chip,{neg:sense,pos:'TRIP',out:sig+'_N'})
+                    if i<10:
+                        part(f'D{101+i}',f'GND 3V3 {sense}','BAS70-04')
+                        if i>=4:
+                            part(f'R{124+3*i}',f'TN_{sig} {sense}','390k')
+                            part(f'R{125+3*i}',f'3V3 {sense}','390k')
+                            part(f'R{126+3*i}',f'{sense} GND','1M')
+                part('R164','3V3 TRIP','150k')
+                part('R165','TRIP GND','270k')
+                for r in ('U106','U107'):
+                    assert parts[r][3]==parts['U23'][3]
+            part('U106','SR_LATCH S0 KEY1_N KEY2_N KEY3_N KEY4_N NC GND SR_DATA SR_CASCADE TR1_N TR2_N TR3_N TR4_N GND 3V3','74HCS165PW' if eco else '74HCS165D')
+            part('U107','SR_LATCH S0 CV1_N CV2_N CV3_N CV4_N NC GND SR_CASCADE GND CV5_N CV6_N RST_N CLK_N GND 3V3','74HCS165PW' if eco else '74HCS165D')
             for i in range(4):
                 ch=i+1
                 expect(f'SW{101+i}',{1:'GND',2:f'KEY{ch}_N','A':f'LED_A{ch}','K':'GND'})
@@ -222,20 +258,28 @@ def check_core_panel():
 
     checked=set(); groups={}; names={}
     expect('J201',link)
-    for i in range(4):
-        part(f'RV{201+i}',f'GND MOD{1+i} REF3','B100k')
+    expander='J' if eco else 'X'
+    if eco:
+        for i in range(3):
+            expect(f'J{204+i}',f'REF3 MOD{1+i} GND')
+        expect('J207','!feed MOD4')
+        part('R207','REF3 !feed','22k')
+        part('R208','MOD4 GND','47k')
+    else:
+        for i in range(4):
+            part(f'RV{201+i}',f'GND MOD{1+i} REF3','B100k')
     for i in range(2):
         expect(f'J{202+i}',dict(S='GND',T=f'!tip{i}',TN=f'!normal{i}'))
         part(f'R{201+i}',f'!tip{i} CV{5+i}','2k210.1%')
         part(f'R{203+i}',f'!normal{i} XD{5+i}','390k')
         part(f'R{205+i}',f'XD{5+i} BIAS_X','1M2')
-    assert checked=={p for p in nodes if parts[p[0]][0]=='X'}
-    print('X',len(checked),'pins checked. Total across three projects',len(nodes))
+    assert checked=={p for p in nodes if parts[p[0]][0]==expander}
+    print(expander,len(checked),'pins checked. Total across three projects',len(nodes))
 
 def write_csv(path,rows):
     with (here/path).open('w',newline='') as f:csv.writer(f,lineterminator='\n').writerows(rows)
 
-def bom():
+def bom(eco=False):
     groups=defaultdict(list)
     for r,spec in parts.items():
         if not r.startswith('TP'):groups[spec].append(r)
@@ -278,10 +322,16 @@ def bom():
         'CV':'X7R, 16V unless indicated, check effective C',
         'CPV':'Positive on 1','CPVN':'Positive on 1 (ground)',
     }
+    if eco:
+        notes_map.update(OPA4991='OPA4991IPWR, PW14, verify powered and unpowered behaviour',
+            DAC80504='DAC80504RTET, RTE0016D, ground EP17, S7.7 firmware only',
+            HCS165='TI SN74HCS165PWR TSSOP16',
+            LM4040='LM4040AIM3-3.0+T, fit R1 68R for J1',
+            ADS8688='ADS8688IDBTR, 8-channel DBT38')
     for (board,sym,v,fp),refs in sorted(groups.items()):
         note=notes_map.get(sym,'')
         if sym=='HCS165' and board=='Core':note='TI SN74HCS165PWR, TSSOP16, parity and gate readout'
-        if sym=='Jack' and board=='X':note='Thonkiconn PJ301M12, switched mono, straight on X'
+        if sym=='Jack' and board in ('X','J'):note='Thonkiconn PJ301M12, switched mono, straight on '+board
         if '0.1%' in v:note='0.1%, thin film, check matching over temperature'
         if '2W' in v:note='2512 high power, >=2 W, 1%, verify temperature derating'
         if '0.5W' in v:note='1206 >=0.5 W, 1%, EOR short/fault protection'
@@ -294,7 +344,7 @@ def bom():
     rows.append(['External','LCD',1,'Waveshare 22224','Accessory','','LCD module and cable to J103, map by name'])
     rows.append(['External','J6-J201',1,'14 x 1 mm','Harness','','Short 1:1 JST SH 14-way SHR-14V-S both ends, confirm continuity'])
     write_csv('BOM.csv',rows)
-    write_csv('Harness.csv',[['Core','X','Pin','Signal']]+[['J6','J201',i,link[i]] for i in range(1,15)])
+    write_csv('Harness.csv',[['Core','J' if eco else 'X','Pin','Signal']]+[['J6','J201',i,link[i]] for i in range(1,15)])
     rows=[['Core','Panel','Pin','Signal']]
     for a,b,n in [('J1','J101',26),('J2','J102',36),('J5','J104',8)]:
         for i in range(1,n+1):
@@ -308,7 +358,8 @@ def bom():
 if __name__=='__main__':
     if not __debug__:raise SystemExit('Run without -O')
     with tempfile.TemporaryDirectory() as work:
-        for name in ('Core','Panel','X'):
+        eco=os.environ.get('RASTOUILLE_ECO')=='1'
+        for name in ('Core','Panel','J' if eco else 'X'):
             read(name,Path(work))
-        check_core_panel()
-        bom()
+        check_core_panel(eco)
+        bom(eco)

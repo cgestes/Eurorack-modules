@@ -8,7 +8,8 @@ sys.path.insert(0,str(ROOT/'mixers/tools'))
 import schematic as sch
 from schematic import Board, Page, DB, reg, pin, rect, poly, circ, diode, libitem
 
-sch.REV='S7.5'
+ECO = '--eco' in sys.argv
+sch.REV='S7.7' if ECO else 'S7.5'
 sch.K='Rastouille'
 G,D,V,P,N='@GND','@3V3','@REF3','@+12A','@-12A'
 X='@VSYS'
@@ -90,7 +91,8 @@ reg('Jumper','JP',[(rect(-1.8,-.9,1.8,.9)+poly((-.6,-.9),(-.6,.9))+poly((.6,-.9)
     'Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm',True,False,(0,-3.2),(0,-1.6))
 
 # ADS8688A: 8-channel pin-compatible TSSOP-38 (AIN2/3/4/5 reversed on package)
-block('ADS8688A','U','Package_SO:TSSOP-38_4.4x9.7mm_P0.5mm',
+ADC='ADS8688' if ECO else 'ADS8688A'
+block(ADC,'U','Package_SO:TSSOP-38_4.4x9.7mm_P0.5mm',
       [(16,'AIN0P',IN),(17,'AIN0GND',IN),(18,'AIN1P',IN),(19,'AIN1GND',IN),
        (21,'AIN2P',IN),(20,'AIN2GND',IN),(23,'AIN3P',IN),(22,'AIN3GND',IN),
        (25,'AIN4P',IN),(24,'AIN4GND',IN),(27,'AIN5P',IN),(26,'AIN5GND',IN),
@@ -98,7 +100,7 @@ block('ADS8688A','U','Package_SO:TSSOP-38_4.4x9.7mm_P0.5mm',
        (10,'AUX_IN',IN),(11,'AUX_GND',IN),(4,'REFSEL',IN),(5,'REFIO'),(6,'REFGND',PI),(7,'REFCAP',OUT)],
       [(38,'CS_N',IN),(37,'SCLK',IN),(1,'SDI',IN),(36,'SDO','tri_state'),(2,'RST_PD_N',IN),(3,'DAISY',IN),(35,'ALARM',OUT),
        (9,'AVDD',PI),(8,'AGND',PI),(30,'AVDD',PI),(31,'AGND',PI),(32,'AGND',PI),
-       (34,'DVDD',PI),(33,'DGND',PI),(28,'AGND',PI),(29,'AGND',PI)],16,4,TI+'ads8688a.pdf')
+       (34,'DVDD',PI),(33,'DGND',PI),(28,'AGND',PI),(29,'AGND',PI)],16,4,TI+ADC.lower()+'.pdf')
 block('DAC81404','U','Package_DFN_QFN:Texas_RHB0032E_VQFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm',
       [(12,'SYNC_N',IN),(10,'SCLK',IN),(11,'SDIN',IN),(9,'SDO','tri_state'),(13,'LDAC_N',IN),(16,'CLR_N',IN),
        (32,'RST_N',IN),(31,'FAULT_N','open_collector'),(26,'REFIO'),(25,'REFGND',PI),(28,'AVDD',PI),(27,'AVSS',PI),
@@ -111,6 +113,7 @@ for inv,pos,out in ((2,3,1),(6,5,7),(9,10,8),(13,12,14)):
     drawing,pins=sch.opunit(inv,pos,out)
     comparators.append((drawing,pins[:2]+[pin(out,'OD',8,0,180,'open_collector',3)]))
 reg('TLV7044','U',comparators+[sch.powunit(4,11)],TSSOP14,False,True,(0,-8.2),(0,-6.6),TI+'tlv7044.pdf')
+reg('OPA4991','U',sch.quad,TSSOP14,False,True,(0,-8.2),(0,-6.6),TI+'opa4991.pdf')
 reg('OPA4197','U',sch.quad,TSSOP14,False,True,(0,-8.2),(0,-6.6),TI+'opa4197.pdf')
 ypins=[13,14,15,12,1,5,2,4]
 block('HC4051','U',SO+'16_3.9x9.9mm_P1.27mm',[(n,'Y'+str(i)) for i,n in enumerate(ypins)],
@@ -178,12 +181,15 @@ class Project(Board):
         folder.mkdir(parents=True)
         for t in self.pages:
             s=t.render([t]).replace('B:MIX family','MODUL.ARCORE    /    Rastouille').replace('Sheet index','Board interface')
-            if self.front == 1:
+            if ECO:
+                s=s.replace('S7.5','S7.7').replace('ADS8688A', ADC).replace('protected follower','unity follower')
+                s=s.replace('open-drain comparator','push-pull comparator')
+            elif self.front == 1:
                 s=s.replace('(rev "S7.5")','(rev "S7.5.1")').replace('Pair only S7.5 boards.', 'S7.5.1 Controls mates with S7.5 Core.')
             (folder/(t.file+'.kicad_sch')).write_text(s)
         lib=sorted({k for t in self.pages for k in t.lib})
         (folder/'Rastouille.kicad_sym').write_text('(kicad_symbol_lib(version 20241209)(generator "kicad_symbol_editor")\n'+'\n'.join(libitem(k) for k in lib)+')\n')
-        (folder/'sym-lib-table').write_text('(sym_lib_table (version 7) (lib (name "Rastouille")(type "KiCad")(uri "${KIPRJMOD}/Rastouille.kicad_sym")(options "")(descr "Rastouille S7.5")))\n')
+        (folder/'sym-lib-table').write_text('(sym_lib_table (version 7) (lib (name "Rastouille")(type "KiCad")(uri "${KIPRJMOD}/Rastouille.kicad_sym")(options "")(descr "Rastouille '+sch.REV+'")))\n')
         if self.front:
             dest=folder/'Rastouille.pretty'
             dest.mkdir()
@@ -301,11 +307,11 @@ def supply(b):
     p.line(14,145,315,145)
     p.heading(15,153,'03     /     ADC reference    •    Pico pin 35')
     p.left(36,169,D)
-    p.R(40,169,'330R')
+    p.R(40,169,'68R' if ECO else '330R')
     p.wire((44,169),(85,169))
     p.wire((57,169),(57,163))
     p.label(57,163,V)
-    p.obj('LM4040',95,173,'LM4040A30IDBZR')
+    p.obj('LM4040',95,173,'LM4040AIM3-3.0' if ECO else 'LM4040A30IDBZR')
     p.left(85,177,G)
     p.right(105,177,G)
     cap(p,137,173,'4u7 / 10V',D,fp=CAP8)
@@ -313,7 +319,7 @@ def supply(b):
           'REF3 now drives up to sixteen B100k pots and Pico ADC_VREF.',
           'Plug detectors run ratiometrically from 3V3 — no REF3 buffer.',
           'Tie auxiliary pin 3 to anode. Return both near Pico AGND.',
-          '330R in parallel with Pico 201R maintains shunt current.')
+          '68R in parallel with Pico 201R for J1.' if ECO else '330R in parallel with Pico 201R maintains shunt current.')
 
 DB['RailClamp']=dict(DB['Schottky'],name='RailClamp',foot='Diode_SMD:D_SOD-128',src='https://assets.nexperia.com/documents/data-sheet/PMEG3030EP.pdf')
 
@@ -345,7 +351,7 @@ def rails(b):
         bridge(p,x+65,103,'10k' if not i else '2k2',rail,G)
     p.txt(15,120,'R2 holds VA5 below 30k to ground with rack off (ADS8688A protection). R3 bleeds VIO3. Both regulator tabs connect to ground.',1.08)
     p.line(14,127,315,127)
-    p.heading(15,136,'03     /     Hold converters in reset during VIO3 startup')
+    p.heading(15,136,'03     /     Hold ADC in reset during VIO3 startup' if ECO else '03     /     Hold converters in reset during VIO3 startup')
     connect(p,'TLV803E',60,160,{1:G,2:'@CONV_RST_N',3:L},v='TLV803EA29DBZR')
     cap(p,23,161,'100n',L)
     bridge(p,127,158,'10k',L,'@CONV_RST_N')
@@ -455,14 +461,14 @@ def buffers(b):
     for i in range(4):
         x=72+152*(i%2);y=54+46*(i//2)
         p.heading(x-54,y-21,f'0{i+1}     /     CV {i+1}     to     ADC filter {i+1}')
-        p.obj('ADA4096',x,y,'ADA4096-4ARUZ',ref='U15',u=i+1)
+        p.obj('OPA4991' if ECO else 'ADA4096',x,y,'OPA4991IPWR' if ECO else 'ADA4096-4ARUZ',ref='U15',u=i+1)
         p.left(x-8,y+3,f'@CV{i+1}',22)
         p.wire((x-8,y-3),(x-16,y-3),(x-16,y-14),(x+18,y-14),(x+18,y))
         p.right(x+8,y,f'@BUF{i+1}',25)
         p.txt(x-54,y+12,'Panel 2k21 / 2.2 nF  >  U15  >  Core 2k21 / 22 nF  >  U9',1.06)
     p.line(14,122,315,122)
     p.heading(15,129,'05     /     U15 supplies')
-    p.obj('ADA4096',42,155,'ADA4096-4ARUZ',ref='U15',u=5,rp=(0,-9),vp=(0,-7))
+    p.obj('OPA4991' if ECO else 'ADA4096',42,155,'OPA4991IPWR' if ECO else 'ADA4096-4ARUZ',ref='U15',u=5,rp=(0,-9),vp=(0,-7))
     p.left(35,152,H)
     p.left(35,158,N)
     cap(p,77,155,'100n / 50V',H,fp=CAP8,ref='C64')
@@ -482,7 +488,7 @@ def adc(b):
           16:'@AIN1',17:G,18:'@AIN2',19:G,20:G,21:'@AIN3',22:G,23:'@AIN4',
           24:G,25:'@AIN5',26:G,27:'@AIN6',
           28:G,29:G,30:A,31:G,32:G,33:G,34:L,35:None,36:'@ADC_DO',37:'@SPI_CLK',38:'@ADC_CS_N'}
-    connect(p,'ADS8688A',60,90,{i:nets[i] for i in range(1,39)},v='ADS8688AIDBT')
+    connect(p,ADC,60,90,{i:nets[i] for i in range(1,39)},v='ADS8688IDBT' if ECO else 'ADS8688AIDBT')
     notes(p,15,155,'Channel map',
           'AIN0-3 = CV1-4. AIN4 = CLK_IN. AIN5 = RST_IN.',
           'AIN6 and AIN7 = CV5 and CV6. AUX_IN grounded.',
@@ -516,7 +522,45 @@ def adc(b):
           '>=10 uF effective @ bias.',
           'No external REF load.')
 
+block('DAC80504','U','Package_DFN_QFN:Texas_RTE0016D_WQFN-16-1EP_3x3mm_P0.5mm_EP0.8x0.8mm',
+      [(12,'CS_N',IN),(13,'SCLK',IN),(14,'SDI',IN),(15,'SDO','tri_state'),
+       (11,'LDAC_N',IN),(9,'RSTSEL',IN),(8,'GAIN',IN),(10,'REFDIV',IN)],
+      [(2,'OUT0',OUT),(3,'OUT1',OUT),(4,'OUT2',OUT),(5,'OUT3',OUT),
+       (1,'REF',OUT),(7,'VDD',PI),(16,'VIO',PI),(6,'GND',PI),(17,'EP',PI)],14,7,TI+'dac80504.pdf')
+
+def eco_dac(b):
+    p=Page(b,'DAC','16-bit centered outputs','DAC80504RTET. Midscale reset. Full reference and unity gain. U11 converts the four unipolar outputs to jack CV.')
+    p.heading(15,32,'01     /     U10     •     synchronous SPI')
+    connect(p,'DAC80504',64,84,dict(enumerate([
+        '@DAC_REF','@DAC1','@DAC2','@DAC3','@DAC4',G,A,G,L,G,L,
+        '@DAC_CS_N','@SPI_CLK','@SPI_TX','@DAC_DO',L,G],1)),v='DAC80504RTET')
+    # Preserve all unrelated reference numbers. TP8 now measures REF.
+    assert b.seq['R']==42 and b.seq['C']==36
+    b.seq['R']=43
+    b.seq['C']=40
+    probe(p,67,133,'@DAC_REF','DAC REF')
+    notes(p,15,149,'RTE0016D     /     Ground EP17',
+          'Connect the exposed pad to the ground plane.',
+          'Pin 9 high sets all four channels to code 32768 on reset.',
+          'Pins 8 and 10 low select a 0 to 2.5 V DAC span.')
+    p.line(120,29,120,186)
+    p.heading(132,32,'02     /     Local bypass and shared reference')
+    for j,(net,pair) in enumerate([(A,'7 / 6'),(L,'16 / 6')]):
+        x=149+92*j
+        p.txt(x,45,'Supply pair '+pair,1.08,True)
+        cap(p,x,61,'100n / 50V',net,fp=CAP8)
+        cap(p,x+36,61,'4u7 / 16V',net,fp=CAP12)
+    cap(p,149,98,'220n / 25V','@DAC_REF',fp=CAP8)
+    p.txt(181,98,'Keep at least 150 nF effective at 2.5 V.',1.08)
+    notes(p,132,127,'03     /     S7.7 firmware only',
+          'Read DEVICE ID before writes. Do not ground outputs with PWDWN.',
+          'Use SYNC bits 0..3, write 08h..0Bh, then TRIGGER bit 4.',
+          'Zero at the jack requires 1.25 V at each local output.',
+          'Check reference coupling, reset transients and rail sequencing.')
+
 def dac(b):
+    if ECO:
+        return eco_dac(b)
     p=Page(b,'DAC','16-bit programmable outputs','DAC81404 in RHB0032E. Local SENSEP at each pin. U11 handles patch faults and senses protected outputs.')
     p.heading(15,32,'01     /     U10     •     synchronous update')
     nets={9:'@DAC_DO',10:'@SPI_CLK',11:'@SPI_TX',12:'@DAC_CS_N',13:L,14:G,15:L,16:L,
@@ -547,33 +591,41 @@ def dac(b):
           'Check mixed ranges, reset glitches and V15 ripple on bench.')
 
 def outputs(b):
-    p=Page(b,'Outputs','Protected CV and EOR jack drivers','U11 senses the jack after 1k. Local 180 pF and series 82k / 2n2 feedback damp capacitive loads. U13 drives EOR1-4.')
+    p=Page(b,'Outputs','Protected CV and EOR jack drivers',
+           'U11 senses each jack after 1k. Gain 26/3 about half DAC_REF. Local 180 pF compensation.' if ECO else 'U11 senses the jack after 1k. Local 180 pF and series 82k / 2n2 feedback damp capacitive loads. U13 drives EOR1-4.')
     for i in range(4):
         x=79+156*(i%2); y=55+50*(i//2)
         p.heading(x-63,y-25,f'0{i+1}     /     OUT {i+1}')
-        p.obj('OPA4197',x,y,ref='U11',u=i+1,rp=(0,-7.5),vp=(0,-5.9))
+        p.obj('OPA4991' if ECO else 'OPA4197',x,y,'OPA4991IPWR' if ECO else 'OPA4197',ref='U11',u=i+1,rp=(0,-7.5),vp=(0,-5.9))
         p.R(x-38,y+3,'2k21  0.1%')
         p.left(x-42,y+3,f'@DAC{i+1}',6)
         p.wire((x-34,y+3),(x-8,y+3))
         p.shunt(x-24,y+3,'C','10n C0G',fp=CAP12,dist=7)
         p.wire((x-8,y-3),(x-14,y-3),(x-14,y-20),(x+9,y-20))
-        p.R(x+13,y-20,'4k7')
+        p.R(x+13,y-20,'100k  0.1%' if ECO else '4k7')
         p.wire((x+17,y-20),(x+41,y-20),(x+41,y))
         p.C(x+6,y-9,'180p C0G')
         p.wire((x-14,y-9),(x+2,y-9))
         p.wire((x+10,y-9),(x+13,y-9),(x+13,y))
-        p.R(x-7,y-15,'82k',ref=f'R{72+i}')
-        p.C(x+6,y-15,'2n2 C0G',ref=f'C{60+i}')
-        p.wire((x-14,y-15),(x-11,y-15))
-        p.wire((x-3,y-15),(x+2,y-15))
-        p.wire((x+10,y-15),(x+13,y-15),(x+13,y-9))
+        if ECO:
+            # Three shunt legs share the inverting node at pin 2.
+            for off,ref,value,target in [(-17,72+i,'30k',G),(-11,336+i,'100k','@DAC_REF'),(-5,340+i,'30k','@DAC_REF')]:
+                p.wire((x-14,y+off),(x-25,y+off))
+                p.R(x-29,y+off,value+'  0.1%',ref=f'R{ref}')
+                p.left(x-33,y+off,target,8)
+        else:
+            p.R(x-7,y-15,'82k',ref=f'R{72+i}')
+            p.C(x+6,y-15,'2n2 C0G',ref=f'C{60+i}')
+            p.wire((x-14,y-15),(x-11,y-15))
+            p.wire((x-3,y-15),(x+2,y-15))
+            p.wire((x+10,y-15),(x+13,y-15),(x+13,y-9))
         p.wire((x+8,y),(x+24,y))
         p.R(x+28,y,'1k  2W',fp='Resistor_SMD:R_2512_6332Metric')
         p.wire((x+32,y),(x+49,y))
         p.label(x+49,y,f'@OUT{i+1}')
     p.line(14,122,315,122)
     p.heading(15,128,'05     /     U11 bypass')
-    p.obj('OPA4197',38,150,ref='U11',u=5,rp=(0,-9),vp=(0,-7))
+    p.obj('OPA4991' if ECO else 'OPA4197',38,150,'OPA4991IPWR' if ECO else 'OPA4197',ref='U11',u=5,rp=(0,-9),vp=(0,-7))
     p.left(31,147,H)
     p.left(31,153,N)
     for i,net in enumerate((H,N)):
@@ -766,7 +818,7 @@ def detection(b):
         p.wire((x+62,y),(x+62,y+1))
         p.left(x+56,y+5,G,3)
         p.right(x+68,y+5,D,3)
-        p.obj('TLV7044',x+94,y+3,'TLV7044',ref=uref,u=unit)
+        p.obj('TLV9034' if ECO else 'TLV7044',x+94,y+3,'TLV9034PWR' if ECO else 'TLV7044',ref=uref,u=unit)
         p.left(x+86,y+6,'@TRIP',5)
         p.right(x+102,y+3,f'@{sig}_N',6)
         p.wire((x+76,y),(x+76,y-7))
@@ -782,22 +834,32 @@ def digital(b):
         11:'@TR1_N',12:'@TR2_N',13:'@TR3_N',14:'@TR4_N',
         3:'@KEY1_N',4:'@KEY2_N',5:'@KEY3_N',6:'@KEY4_N',
         1:'@SR_LATCH',2:'@S0',15:G,10:'@SR_CASCADE',9:'@SR_DATA',7:None,16:D,8:G
-    },v='74HCS165D',ref='U106')
+    },v='74HCS165PW' if ECO else '74HCS165D',fp=DB['HCS165']['foot'] if not ECO else 'Package_SO:TSSOP-16_4.4x5mm_P0.65mm',ref='U106')
     cap(p,104,76,'100n',D)
 
     connect(p,'HCS165',178,65,{
         11:'@CV5_N',12:'@CV6_N',13:'@RST_N',14:'@CLK_N',
         3:'@CV1_N',4:'@CV2_N',5:'@CV3_N',6:'@CV4_N',
         1:'@SR_LATCH',2:'@S0',15:G,10:G,9:'@SR_CASCADE',7:None,16:D,8:G
-    },v='74HCS165D',ref='U107')
+    },v='74HCS165PW' if ECO else '74HCS165D',fp=DB['HCS165']['foot'] if not ECO else 'Package_SO:TSSOP-16_4.4x5mm_P0.65mm',ref='U107')
     cap(p,220,76,'100n',D)
 
-    # Pull-ups for the 10 open-drain comparator outputs
-    p.heading(240,31,'02     /     OD pull-ups (100k)')
-    od_nets=['TR1_N','TR2_N','TR3_N','TR4_N','CV1_N','CV2_N','CV3_N','CV4_N','CLK_N','RST_N']
-    for i,net in enumerate(od_nets):
-        x=256+38*(i//5); y=44+13*(i%5)
-        bridge(p,x,y,'100k',D,'@'+net)
+    if ECO:
+        # Keep R164 onwards stable after retiring the ten output pull-ups.
+        assert b.seq['R']==53
+        b.seq['R']+=10
+        notes(p,240,31,'02     /     Plug detectors',
+              'TLV9034PWR drives each D input directly.',
+              'TRIP on IN+, jack sense on IN-.',
+              'Inserted plug reads low.',
+              'R154-163 and R172-173 removed.')
+    else:
+        # Pull-ups for the 10 open-drain comparator outputs
+        p.heading(240,31,'02     /     OD pull-ups (100k)')
+        od_nets=['TR1_N','TR2_N','TR3_N','TR4_N','CV1_N','CV2_N','CV3_N','CV4_N','CLK_N','RST_N']
+        for i,net in enumerate(od_nets):
+            x=256+38*(i//5); y=44+13*(i%5)
+            bridge(p,x,y,'100k',D,'@'+net)
 
     p.line(14,112,315,112)
     p.heading(15,119,'03     /     Ratiometric TRIP threshold + 100 nF bypass')
@@ -814,7 +876,7 @@ def digital(b):
     p.heading(130,119,'04     /     Comparator supplies & U105C/D on Expansion')
     for i in range(3):
         y=135+20*i
-        p.obj('TLV7044',154,y,'TLV7044',ref=f'U{103+i}',u=5,rp=(0,-8),vp=(0,-6.4))
+        p.obj('TLV9034' if ECO else 'TLV7044',154,y,'TLV9034PWR' if ECO else 'TLV7044',ref=f'U{103+i}',u=5,rp=(0,-8),vp=(0,-6.4))
         p.left(147,y-3,D)
         p.left(147,y+3,G)
         cap(p,182,y,'100n',D)
@@ -844,8 +906,8 @@ def bench(b):
              'Start without Pico or Panel. Confirm U7 stays Hi-Z (ADC_CS_N and DAC_CS_N high) via Q5.'),
             ('Converter rails and VSYS', [(H,'+15 V LC-filt'),(A,'5.0 V'),(L,'3.30 V'),(X,'5 V less Vf')],
              'Verify V15 ripple after L1 (22 uH) + C11 (47 uF). Confirm TP1 stays low 200 ms after VIO3 rises.'),
-            ('Local DAC outputs', [(f'@DAC{i}','0 V command') for i in range(1,5)],
-             'Zero = code 0 (0-10 V) or 32768 (+/-5 V). Verify OUT1-4 into 50k/100nF and EOR1-4 0-5 V swing.')]
+            ('Local DAC outputs', [(f'@DAC{i}','1.25 V' if ECO else '0 V command') for i in range(1,5)],
+             'Zero = code 32768 on all four outputs. Verify startup, reference load and jack swing.' if ECO else 'Zero = code 0 (0-10 V) or 32768 (+/-5 V). Verify OUT1-4 into 50k/100nF and EOR1-4 0-5 V swing.')]
     for j,(title,points,desc) in enumerate(groups):
         y=36+j*52
         p.heading(15,y,f'0{j+1}     /     '+title)
@@ -857,7 +919,7 @@ def bench(b):
         p.line(15,y+41,315,y+41)
     p.txt(15,188,'Compare each measurement to local ground. Record supply voltage, load, firmware and temperature.',1.1,True)
 
-# PW14 pin numbers follow TI table 4-4, NOT the op-amp or X2QFN pinout.
+# PW14 pin numbers follow TI SNOSDA3H figure 4-5, NOT the op-amp or X2QFN pinout.
 reg('TLV9034','U',[sch.opunit(*pins) for pins in [(4,5,2),(6,7,1),(8,9,14),(10,11,13)]]
     +[sch.powunit(3,12)],TSSOP14,False,True,(0,-8),(0,-6.4),TI+'tlv9034.pdf')
 block('AHC74','U',TSSOP14,
@@ -923,7 +985,7 @@ def capture(b):
     for i,k in enumerate(['CLK','RST']):
         x,y=252,111+47*i
         p.heading(195,y-22,'0'+str(3+i)+'    /    '+k+'    •    shared follower')
-        p.obj('ADA4096',x,y,'ADA4096-4ARUZ',ref='U16',u=i+3)
+        p.obj('OPA4991' if ECO else 'ADA4096',x,y,'OPA4991IPWR' if ECO else 'ADA4096-4ARUZ',ref='U16',u=i+3)
         p.left(x-8,y+3,'@'+k+'_IN',18)
         p.wire((x-8,y-3),(x-16,y-3),(x-16,y-14),(x+18,y-14),(x+18,y))
         p.right(x+8,y,'@BUF_'+k,22)
@@ -953,7 +1015,7 @@ def expansion_core(b):
         p.wire((121,y+3),(186,y+3))
         p.shunt(134,y+3,'R','2M2',dist=7,ref=f'R{77+i}',rp=(2,-1),vp=(2,1))
         p.shunt(159,y+3,'C','2n2 C0G',dist=7,ref=f'C{66+i}',fp=CAP12)
-        p.obj('ADA4096',194,y,'ADA4096-4ARUZ',ref='U16',u=i+1)
+        p.obj('OPA4991' if ECO else 'ADA4096',194,y,'OPA4991IPWR' if ECO else 'ADA4096-4ARUZ',ref='U16',u=i+1)
         p.wire((186,y-3),(179,y-3),(179,y-15),(210,y-15),(210,y),(202,y))
         p.wire((210,y),(231,y))
         p.label(215,y,f'@BUF{j}')
@@ -963,7 +1025,7 @@ def expansion_core(b):
         p.label(278,y,f'@AIN{7+i}')
     p.line(103,126,315,126)
     p.heading(105,134,'04     /     U16 supplies')
-    p.obj('ADA4096',126,156,'ADA4096-4ARUZ',ref='U16',u=5,rp=(0,-9),vp=(0,-7))
+    p.obj('OPA4991' if ECO else 'ADA4096',126,156,'OPA4991IPWR' if ECO else 'ADA4096-4ARUZ',ref='U16',u=5,rp=(0,-9),vp=(0,-7))
     p.left(119,153,H)
     p.left(119,159,N)
     cap(p,156,156,'100n / 50V',H,fp=CAP8,ref='C70')
@@ -1000,13 +1062,14 @@ def expansion_panel(b):
         p.wire((x+58,y),(x+58,y+1))
         p.left(x+52,y+5,G,3)
         p.right(x+64,y+5,D,3)
-        p.obj('TLV7044',x+96,y+3,ref='U105',u=3+i)
+        p.obj('TLV9034' if ECO else 'TLV7044',x+96,y+3,'TLV9034PWR' if ECO else 'TLV7044',ref='U105',u=3+i)
         p.left(x+88,y+6,'@TRIP',5)
         p.right(x+104,y+3,f'@CV{j}_N',17)
-        p.R(x+114,y-5,'100k',True,ref=f'R{172+i}',rp=(2,-1),vp=(2,1))
-        p.wire((x+114,y-1),(x+114,y+3))
-        p.wire((x+114,y-9),(x+114,y-13))
-        p.label(x+114,y-13,D)
+        if not ECO:
+            p.R(x+114,y-5,'100k',True,ref=f'R{172+i}',rp=(2,-1),vp=(2,1))
+            p.wire((x+114,y-1),(x+114,y+3))
+            p.wire((x+114,y-9),(x+114,y-13))
+            p.label(x+114,y-13,D)
     notes(p,15,155,'Check against TRIP at 2.12 V nominal',
           'Plug inserted opens TN. XD rises above TRIP, pulling the corresponding 74HCS165 bit low even with a grounded tip.',
           'Empty jack connects TN to the 2M2 tip return through 390k and 2k21. Do not treat the biased tip voltage as a source.',
@@ -1063,6 +1126,8 @@ if __name__=='__main__':
         for draw in sheets:draw(b)
         index(b)
         b.write(dest)
+    if ECO:
+        sys.exit(0)
     b=Project(2)
     expander(b)
     b.write(dest)

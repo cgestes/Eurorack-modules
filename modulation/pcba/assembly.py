@@ -54,7 +54,7 @@ def hand(r):
     return "Fit converter on rear. Verify orientation"
 
 
-def place(r, f, code):
+def place(r, f, code, library=LANDS):
     # KiCad native XY is viewed through the top. Reflect X before comparing to
     # a library face, then reflect only the centre back for the Bottom CPL.
     pads = {
@@ -63,14 +63,14 @@ def place(r, f, code):
         if p["n"] and p["n"] != "MP"
     }
     xy = complex(-f["xy"][0], f["xy"][1])
-    if code not in LANDS:
+    if code not in library:
         assert set(pads) == {"1", "2"} and r.startswith(("C", "R", "L")), r
         vector = pads["2"] - pads["1"]
         angle = round(math.degrees(math.atan2(vector.imag, vector.real))) % 360
         assert angle % 90 == 0 and abs((pads["1"] + pads["2"]) / 2 - xy) < 0.001
         assert not f["foot"].startswith("CP_")
         return xy, angle % 180, "Check inductor axis" if r == "L1" else ""
-    lands = {k: complex(*v) for k, v in LANDS[code]["pads"].items()}
+    lands = {k: complex(*v) for k, v in library[code]["pads"].items()}
     if r in ("J6", "J201"):
         mp = [complex(-p["xy"][0], p["xy"][1]) for p in f["pads"] if p["n"] == "MP"]
         # Pad 16 is the anchor on the pin 1 end.
@@ -86,7 +86,7 @@ def place(r, f, code):
     return centre, a, round(err, 5)
 
 
-def placement(k, data, out, totals, omit):
+def placement(k, data, out, totals, omit, *, eco=False, catalog=PARTS, library=LANDS):
     parts = data["parts"]
     rows = defaultdict(list)
     cpl, manual, review, tests = [], [], [], []
@@ -112,15 +112,18 @@ def placement(k, data, out, totals, omit):
         key = f["value"].replace(" ", "")
         if key == "2n2C0G":
             key += f["foot"].split("_")[1]
-        # Only these S7.5.1 outputs have been checked for push-pull drive.
+        # Only these validated detectors allow the push-pull replacement.
         detector = k == "Panel" and r in DETECTORS
         if detector:
-            assert key == "TLV7044" and f["foot"] == DETECTOR_FOOT
-            key = "TLV7034"
-        part = PARTS[key]
+            assert (
+                key == ("TLV9034PWR" if eco else "TLV7044") and f["foot"] == DETECTOR_FOOT
+            )
+            if not eco:
+                key = "TLV7034"
+        part = catalog[key]
         code = part["JLCPCB"]
         if detector:
-            assert (part["MPN"], code) == ("TLV7034PWR", "C3658291")
+            assert (part["MPN"], code) == (("TLV9034PWR", "C3658293") if eco else ("TLV7034PWR", "C3658291"))
         else:
             assert code != "C3658291"
         if part["Package"].isdigit():
@@ -131,12 +134,15 @@ def placement(k, data, out, totals, omit):
             assert code == "C27592" and key == "68R"
         totals[code].append((k, r))
         rows[code, part["MPN"], f["foot"]].append(r)
-        centre, angle, error = place(r, f, code)
+        centre, angle, error = place(r, f, code, library)
         cpl.append([r, f"{-centre.real:.5f}", f"{centre.imag:.5f}", "Bottom", angle])
         if error != "":
             q = next(p for p in f["pads"] if p["n"] == "1")
             review.append([r, code, *q["xy"], q["net"], angle, error])
-    assert len(cpl) + len(omit) == COUNT[k], (k, len(cpl))
+    assert len(cpl) + len(omit) == ({"Core": 234, "Panel": 116, "J": 9}[k] if eco else COUNT[k]), (
+        k,
+        len(cpl),
+    )
     assert len({r[0] for r in rows}) == len(rows)
     write(
         out / "BOM.csv",

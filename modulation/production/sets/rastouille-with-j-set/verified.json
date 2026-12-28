@@ -1,5 +1,5 @@
 {
-  "parent": "2bedd73df553ed571e185dc4db84978667fd5cc8058c2790cf0631ccee6bcb1b",
+  "parent": "30a1bc1d98ffa38ffb7601857bbe0b12992d9dd142de9859401b4cf37d376844",
   "source_quote_bom": "e8f0a49b4b6b8a285f17b88621b5ff4364e71110ebceb4913aae2bc92db2091b",
   "full": {
     "panel": "UPLOAD-rastouille-with-j-set.zip",
@@ -11,14 +11,24 @@
     "paste": 1047,
     "extra_local": 26
   },
+  "low-fee": {
+    "placements": 341,
+    "paste": 1034,
+    "extra_local": 31
+  },
   "files": {
     "BOM-Full.csv": "77db2b5d2add80a4bc85aa4ff6749e08f6fe66563020f353b3687f0f4b69d12a",
     "Orientation-Full.csv": "2ac1a23d1ed2e2cea6da73378952e1003bceafe7a8ea8d1f7dc4bb5360e1b0fd",
-    "Parts-estimate.csv": "def5c486c604886edcbf614e4079688fa30551b4c69904357091ae04dbf7197a",
+    "Parts-estimate.csv": "592ada77285be9395ebaefaf9117283146a797772f93de9e4cb9502bdae9b740",
     "hybrid/BOM.csv": "875f7a446729caba00b60c6e3ecc69f9b1f77e64f2f85451b27990559c8e9a24",
     "hybrid/CPL.csv": "83d6ec7cda5c5f79c563b555e8af51ddf1e8c0ddde599d2c830dc20ecc58b687",
     "hybrid/Extra-hand-fit.csv": "855f42458c0b1f9d01f2b6a63029fc5eee9f8e2a77d4a00afc14e1cb0f52e62c",
     "hybrid/Orientation.csv": "096892e4420d71cafa568fc1069dfab3629207146f69c4af8d53dfd76a470cc8",
-    "hybrid/UPLOAD-rastouille-with-j-set-hybrid.zip": "0dfa57be63d489b0b2a732e847580a4a4facd97e92301a1f3be2704e71a64b4f"
+    "hybrid/UPLOAD-rastouille-with-j-set-hybrid.zip": "0dfa57be63d489b0b2a732e847580a4a4facd97e92301a1f3be2704e71a64b4f",
+    "low-fee/BOM.csv": "62fb5b88e5f8668da2ac18b1d88bd5c8dd0ba86d0bc1b6955e1b2749a099d359",
+    "low-fee/CPL.csv": "0d28db352e209a28977e5d2e0b133fb6ce4c06e763cf2289ba1d5e137add582e",
+    "low-fee/Extra-hand-fit.csv": "a8c6994cfc5743c7a63568ce03268d1579057d0a40679b4405c5fee817222cc0",
+    "low-fee/Orientation.csv": "7a526fb451d90e9f93943ca3d2d220ec5926e9b11ad21070664472236350372d",
+    "low-fee/UPLOAD-rastouille-with-j-set-low-fee.zip": "69225b1ea7618a2fb18ddcac35188505cffc76ee7fb968b15566b2e52821c776"
   }
 }

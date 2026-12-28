@@ -308,7 +308,9 @@ int main() {
     for(unsigned fault=1; fault<=6; ++fault) {
         Fixture bad;
         bad.fault=fault;
-        assert(!start(bad) && bad.registers[9]==0xffff);
+        assert(!start(bad));
+        if (fault==1) assert(bad.writes.empty());
+        else assert(bad.registers[9]==0xffff);
     }
     puts("PASS S7.5 ADS8688A 8-ch + DAC81404 startup and 6 injected fault checks");
 }

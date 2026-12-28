@@ -4,6 +4,8 @@
 
 ## Experiments and references
 
+- [S7.7 output ranges and costs](input-cost/options.md) covers 0–10 V envelopes, ±5 V or ±10 V modulation, 14 vs 16 bits and the +15 V supply.
+- [CV input and converter cost study](input-cost/README.md) with TL074, TL074H, TLV9304 and OPA4191 simulations for Rastouille + J1.
 - [Joystick player](../../../prototypes/Rastouille-J.html) and [control options](../../rastouille-j/README.md). The [12 HP J1.0 board](../../rastouille-j/hardware/README.md) uses the twist stick with cap switch.
 - [Voltage ranges and audio-rate modulation](../../../prototypes/Rastouille-ranges.html) and [16-bit converter study](cv16/README.md).
 - [Pulse capture on S7.5](../hardware/review/Rastouille-capture.html) and [why the earlier ADC scan missed short triggers](trigger-capture/README.md).

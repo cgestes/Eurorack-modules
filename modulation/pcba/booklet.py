@@ -5,14 +5,23 @@ import hashlib
 import json
 import os
 import subprocess
+import sys
 import tempfile
 import textwrap
 from pathlib import Path
 
 import pymupdf as pdf
-from assembly import HERE, LABELS, NAMES, ROOT
+from assembly import HERE, NAMES, ROOT
 
+ECO = "--eco" in sys.argv
 OUT = ROOT / "production/boards"
+if ECO:
+    from eco import BOARDS, LABELS
+
+    OUT = ROOT / "production/sets/rastouille-with-j-set/eco"
+else:
+    from assembly import LABELS
+
 HOST = ROOT / "modules/rastouille/hardware"
 MM = 72 / 25.4
 ink = (0.06, 0.15, 0.22)
@@ -57,7 +66,7 @@ def new(group, title, sub, level=2):
     page = doc.new_page(width=210 * MM, height=297 * MM)
     contents.append([level, group + "   /   " + title, len(doc)])
     label(14, 14, "RASTOUILLE    /    " + group.upper(), 9, teal, True)
-    label(166, 14, "FIRST ARTICLE", 9, rust, True)
+    label(166, 14, "PROTOTYPE" if ECO else "FIRST ARTICLE", 9, rust, True)
     label(14, 25, title, 21, ink, True)
     label(14, 32, sub, 9, gray)
     line(14, 36, 196, 36, ink)
@@ -65,7 +74,9 @@ def new(group, title, sub, level=2):
     label(
         14,
         288,
-        "S7.5   /   68 ohm Core     +     S7.5.1 Controls     +     J1.0 Joystick",
+        "S7.7    /    ECO     +     J1.1     /     DAC80504 firmware only"
+        if ECO
+        else "S7.5   /   68 ohm Core     +     S7.5.1 Controls     +     J1.0 Joystick",
         8,
         gray,
     )
@@ -331,12 +342,31 @@ def probes(rows):
 
 
 def read(file):
+    if ECO:
+        if file in ("Hand-fit", "Probes"):
+            with (OUT / f"{k}-{file}.csv").open() as f:
+                return list(csv.DictReader(f))
+        with (OUT / (file + ".csv")).open() as f:
+            entries = list(csv.DictReader(f))
+        if file == "Orientation":
+            return [r for r in entries if r["Ref"] in data["parts"]]
+        assert file == "BOM"
+        result = []
+        for r in entries:
+            refs = [ref for ref in r["Designator"].split(",") if ref in data["parts"]]
+            if refs:
+                result.append({**r, "Designator": ",".join(refs)})
+        return result
     with (OUT / NAMES[k] / (file + ".csv")).open() as f:
         return list(csv.DictReader(f))
 
 
 def native(src, temp):
-    layers = ["F.Cu", "B.Cu"] if k == "J" else ["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"]
+    layers = (
+        ["F.Cu", "B.Cu"]
+        if k == "J" and not ECO
+        else ["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"]
+    )
 
     def export(kind, opts, path):
         subprocess.run(
@@ -389,11 +419,51 @@ def native(src, temp):
         doc.insert_pdf(sch, links=False, annots=False)
 
 
+if ECO:
+    new(
+        "Experimental build",
+        "Rastouille + J1    /    Eco",
+        "This pack covers Full assembly on RAS-CORE S7.7, RAS-CTRL S7.7 and RAS-J J1.1.",
+        1,
+    )
+    for n, (title, lines) in enumerate(
+        [
+            (
+                "01    /    Identify the build",
+                [
+                    "Check R1 = 68R, U10 DAC80504, U11/U15/U16 OPA4991, and five TLV9034PW.",
+                    "Flash the matching S7.7 diagnostic before connecting any outputs.",
+                    "Legacy binaries can write full scale to a live channel at startup.",
+                ],
+            ),
+            (
+                "02    /    Choose the assembly profile",
+                [
+                    "Full places 359 parts per set. Low-fee places 330 and leaves 29 for the bench.",
+                    "For Low-fee use its own ZIP, BOM, CPL and Extra-hand-fit.csv together.",
+                    "Placement maps show the complete board. Fit the nine J1 SMT positions at the factory.",
+                ],
+            ),
+            (
+                "03    /    Qualify the first article",
+                [
+                    "Use a current-limited fixture. Verify both supplies and the 2.5 V DAC reference.",
+                    "Scope all four jacks during reset. Check power loss with active patches separately.",
+                    "Measure pitch, reference coupling, temperature, shorts and trigger timing before a batch.",
+                ],
+            ),
+        ]
+    ):
+        y = 60 + 69 * n
+        label(14, y, title, 14, teal, True)
+        for i, t in enumerate(lines):
+            label(14, y + 13 + 9 * i, t, 10)
 fit()
 manifest = json.loads((OUT / "verified.json").read_text())
 for k, name in LABELS.items():
-    src = ROOT / manifest[NAMES[k]]["source"]
-    assert hashlib.sha256(src.read_bytes()).hexdigest() == manifest[NAMES[k]]["sha256"]
+    src = BOARDS[k] if ECO else ROOT / manifest[NAMES[k]]["source"]
+    digest = manifest["boards"][name] if ECO else manifest[NAMES[k]]["sha256"]
+    assert hashlib.sha256(src.read_bytes()).hexdigest() == digest
     with tempfile.TemporaryDirectory() as d:
         temp = Path(d)
         subprocess.run([os.environ["KP"], HERE / "native.py", src, temp], check=True)
@@ -403,7 +473,7 @@ for k, name in LABELS.items():
         table(
             "Factory parts",
             "Fit TLV7034PWR (C3658291) at U103-U105 in place of schematic TLV7044. Keep the 100k pull-ups."
-            if k == "Panel"
+            if k == "Panel" and not ECO
             else "Bottom-side assembly. Match the MPN and part number in the quote before accepting placement.",
             [
                 (16, "JLCPCB", 12),
@@ -443,7 +513,15 @@ for k, name in LABELS.items():
         native(src, temp)
 doc.set_toc(contents)
 doc.set_metadata(
-    {"title": "Rastouille / First article - 68 ohm Core, S7.5.1 Controls, J1"}
+    {
+        "title": "Rastouille + J1 / Eco S7.7 prototype"
+        if ECO
+        else "Rastouille / First article - 68 ohm Core, S7.5.1 Controls, J1"
+    }
 )
-doc.save(OUT.parent / "First-article.pdf", deflate=True, garbage=4)
+doc.save(
+    OUT / "Workshop.pdf" if ECO else OUT.parent / "First-article.pdf",
+    deflate=True,
+    garbage=4,
+)
 print("Saved", len(doc), "pages")

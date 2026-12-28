@@ -62,6 +62,11 @@ decouple = {
         (128, 105, 4), (135,108,14),
     ],
 }
+eco = os.environ.get("RASTOUILLE_ECO") == "1"
+if eco:
+    decouple["Panel"] = [(c,u,3 if u in (103,104,105) else pin) for c,u,pin in decouple["Panel"]]
+    decouple["Core"] = [row for row in decouple["Core"] if row[1] != 10]
+    decouple["Core"].extend([(41, 10, 7), (43, 10, 16), (45, 10, 1)])
 checks = {}
 pins = {}
 power = [["Board", "Rail", "0.50 mm length (mm)", "0.16 mm length (mm)", "Vias", "Longest thin run (mm)"]]
@@ -126,14 +131,24 @@ def audit(k):
     m = via_rules.measure(b)
     assert not m["offenders"] and m["tightest_hole_to_smd_pad_mm"] >= 0.20, m
     print(k, m["vias"], "vias, minimum hole to SMD", m["tightest_hole_to_smd_pad_mm"], "mm")
-    plane = next(z for z in b.Zones() if z.GetLayer() == p.In1_Cu and z.GetNetname() == "GND")
-    copper = plane.GetFilledPolysList(p.In1_Cu)
-    assert copper.OutlineCount() == 1, (k, copper.OutlineCount())
     count = 0
     fp = list(b.GetFootprints())
     for f in fp:
         for pad in f.Pads():
             pins[f.GetReference() + "." + pad.GetNumber()] = (pad.GetNetname(), pad.GetPosition())
+    if k == "J":
+        # Passive two-sided routing on the four-layer carrier, no inner planes.
+        assert all(z.GetLayer() in (p.F_Cu, p.B_Cu) for z in b.Zones())
+        assert all(isinstance(t, p.PCB_VIA) or t.GetLayer() in (p.F_Cu, p.B_Cu) for t in b.GetTracks())
+        checks[k] = dict(
+            board_sha256=hashlib.sha256(board.read_bytes()).hexdigest(),
+            footprints=len(fp), solder_pad_vias=m,
+            drc={field: len(drc[field]) for field in ("violations", "unconnected_items", "schematic_parity")},
+        )
+        return b
+    plane = next(z for z in b.Zones() if z.GetLayer() == p.In1_Cu and z.GetNetname() == "GND")
+    copper = plane.GetFilledPolysList(p.In1_Cu)
+    assert copper.OutlineCount() == 1, (k, copper.OutlineCount())
     graph = defaultdict(lambda: defaultdict(list))
     returns = set()
     quantities = defaultdict(Counter)
@@ -246,7 +261,8 @@ def audit(k):
     return b
 
 
-boards = [audit(k) for k in ("Core", "Panel", "X")]
+expander = "J" if eco else "X"
+boards = [audit(k) for k in ("Core", "Panel", expander)]
 stack = list(csv.DictReader(open("Stack.csv")))
 assert len(stack) == 70
 for row in stack:
@@ -263,7 +279,7 @@ for ref, values in [("D12", ("V15", "GND")), ("D13", ("GND", "-12A"))]:
 cable=list(csv.DictReader(open("Harness.csv")))
 assert len(cable)==14
 for row in cable:
-    for side in ["Core","X"]:
+    for side in ["Core",expander]:
         assert pins[row[side]+"."+row["Pin"]][0]==row["Signal"]
 checks["harness_contacts"]=len(cable)
 print("70 matching contacts at identical coordinates. Both clamps oriented correctly.")

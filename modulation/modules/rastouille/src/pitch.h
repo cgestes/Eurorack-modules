@@ -36,21 +36,24 @@ struct Quantizer {
 
     // Find the two adjacent legal pitches, including across zero and at the rails.
     // Once a note is playing, require passage beyond the midpoint by h cents.
-    int nearest(float semis,const Pitch &q) const {
+    int nearest(float semis,const Pitch &q,int first=-60) const {
+        const int last=first+120;
         int low=int(semis);
         if (low>semis) --low;
         int high=low+1;
-        while (low>=-60 && !q.allows(low)) --low;
-        while (high<=60 && !q.allows(high)) ++high;
-        if (low < -60) return high;
-        if (high > 60) return low;
+        while (low>=first && !q.allows(low)) --low;
+        while (high<=last && !q.allows(high)) ++high;
+        if (low < first) return high;
+        if (high > last) return low;
         float middle=.5f*(low+high), h=.01f*q.hysteresis;
         if (snapped==low) middle+=h;
         if (snapped==high) middle-=h;
         return semis>=middle ? high : low;
     }
 
-    float run(float in, const Pitch &q, int glide=0) {
+    // A ten-octave window, normally -5..+5 V. Unipolar lanes start at 0 V.
+    float run(float in, const Pitch &q, int glide=0, int first=-60) {
+        const int last=first+120;
         input=in;
         changed=false;
         if (!q.scale) {
@@ -58,18 +61,18 @@ struct Quantizer {
             gate=0;
             return volts=in;
         }
-        int base=nearest(in*12,q);
+        int base=nearest(in*12,q,first);
         // Keep harmony in key. Stop at the last scale degree in range.
         int n=base,dir=q.degree<0?-1:1;
         for(int i=0;i!=q.degree;i+=dir) {
             int k=n+dir;
-            while(k>=-60 && k<=60 && !q.allows(k)) k+=dir;
-            if (k < -60 || k > 60) break;
+            while(k>=first && k<=last && !q.allows(k)) k+=dir;
+            if (k < first || k > last) break;
             n=k;
         }
         n+=12*q.octave;
-        if(n>60) {n=60; while(!q.allows(n)) --n;}
-        if(n< -60) {n=-60; while(!q.allows(n)) ++n;}
+        if(n>last) {n=last; while(!q.allows(n)) --n;}
+        if(n<first) {n=first; while(!q.allows(n)) ++n;}
         bool start=note==none;
         changed=n!=note;
         snapped=base;

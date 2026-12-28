@@ -69,3 +69,15 @@ id = "RAS-FP"
 rev = "S7.5.1"
 path = "hardware/Rastouille-Face"
 printed = ["S7.5.1 / FIT"]
+
+[[boards]]
+id = "RAS-CORE"
+rev = "S7.7"
+path = "hardware/Rastouille-Eco-Core"
+printed = ["RAS-CORE S7.7", "J6 / J1 68R"]
+
+[[boards]]
+id = "RAS-CTRL"
+rev = "S7.7"
+path = "hardware/Rastouille-Eco-Panel"
+printed = ["RAS-CTRL S7.7"]

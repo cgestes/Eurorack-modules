@@ -1,0 +1,33 @@
+{
+  "boards": {
+    "RAS-CORE S7.7": "d3bfaf625d87df01d0848a3676d941d02ecf8a99d8c09e0e9a73777bc08652d5",
+    "RAS-CTRL S7.7": "112a60516ba21b1b6174f68d356841a580a11983fd95e209405c00de4146840b",
+    "RAS-J J1.1": "c143670681e0ba2806fecff6b5647433966f22a13978aae71f46ef65036ed1af"
+  },
+  "size_mm": [
+    210.76,
+    110
+  ],
+  "layers": 4,
+  "vias": 823,
+  "via_minimum_mm": 0.2123,
+  "placements": 359,
+  "types": 70,
+  "extended": 47,
+  "preferred": 5,
+  "chargeable_extended": 42,
+  "shared_chargeable_loads_saved": 9,
+  "closest_smt_to_tab": "R24",
+  "tab_gap_mm": 2.425,
+  "plated_slots": 86,
+  "plated_drills": 1197,
+  "nonplated_drills": 125,
+  "paste_flashes": 1114,
+  "edge_segments": 71,
+  "low-fee": {
+    "placements": 330,
+    "chargeable_extended": 24,
+    "extra_local": 29,
+    "paste_flashes": 1019
+  }
+}

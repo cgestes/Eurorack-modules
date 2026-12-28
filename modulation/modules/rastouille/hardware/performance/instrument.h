@@ -7,6 +7,10 @@
 #include "trim.h"
 #endif
 
+#if defined(RASTOUILLE_ENV10) && (!defined(RASTOUILLE_ECO) || defined(METER))
+#error The 10 V envelope player requires the S7.7 DAC80504 performance target.
+#endif
+
 namespace performance {
 using namespace rastouille;
 static_assert(sampleRate == 8000);
@@ -130,7 +134,21 @@ struct Instrument {
         float y = voice[i].tick(c[i], edge, jack);
         previous[i] = y;
         float corrected = (y - outputTrim[i].offset) * outputTrim[i].scale;
+#ifdef RASTOUILLE_ENV10
+        // Both voltage windows use the same midscale zero. Convert to physical
+        // DAC codes once, leaving room beyond the requested endpoints for trim.
+#ifdef BOARD_TRIMS
+        // The meter's +/-4 V commands are rounded to whole DAC codes. Match
+        // their exact spacing when using a measured two-point fit.
+        constexpr float codesPerVolt =
+            (s7::centeredCode(58982, false) - s7::centeredCode(6554, false)) / 8.f;
+#else
+        constexpr float codesPerVolt = 65536.f * 3 / 65;
+#endif
+        dac[i] = uint16_t(clip(32768.f + corrected * codesPerVolt + .5f, 256, 65280));
+#else
         dac[i] = uint16_t(clip(32768.f + corrected * 6553.6f + .5f, 0, 65535));
+#endif
         bool event = isEnvelope(c[i].mode)                        ? voice[i].event == EndRise
                      : c[i].mode == Processor && c[i].pitch.scale ? voice[i].quant.changed
                                                                   : edge;
@@ -160,6 +178,13 @@ struct Instrument {
         if (!arm.armed || keys[0].down == keys[3].down)
             return 0;
         return keys[0].down ? -4 : 4;
+    }
+    template<class IO> void stage(IO &io, unsigned i) const {
+#ifdef RASTOUILLE_ENV10
+        io.dac(8+i, output(i));
+#else
+        s7::stageOutput(io, i, output(i));
+#endif
     }
     uint16_t output(unsigned i) const {
 #ifdef METER

@@ -1,0 +1,139 @@
+Board,References,Quantity,Value,Symbol,Footprint,Selection note
+Core,U9,1,ADS8688IDBT,ADS8688,Package_SO:TSSOP-38_4.4x9.7mm_P0.5mm,"ADS8688IDBTR, 8-channel DBT38"
+Core,U19 U20 U21 U22,4,74AHC74PW,AHC74,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,"TI SN74AHC74PWR dual positive edge flip-flop, TSSOP14"
+Core,C47 C49 C51 C53,4,180p C0G,C,Capacitor_SMD:C_0603_1608Metric,"C0G, 50 V, 5% or better"
+Core,C2,1,22u / 25V,CPV,Capacitor_SMD:CP_Elec_6.3x5.4,Positive on 1
+Core,C11,1,47u / 25V,CPV,Capacitor_SMD:CP_Elec_6.3x5.4,"6.3 mm low ESR aluminium, verify height and ripple"
+Core,C4,1,22u / 25V,CPVN,Capacitor_SMD:CP_Elec_6.3x5.4,Positive on 1 (ground)
+Core,C17 C18 C19 C20 C21 C58 C59 C72 C73 C74 C75 C76 C77 C78 C79 C80,16,100n,CV,Capacitor_SMD:C_0603_1608Metric,"X7R, 16V unless indicated, check effective C"
+Core,C1 C3 C12 C41 C43 C54 C56 C64 C65 C70 C71,11,100n / 50V,CV,Capacitor_SMD:C_0805_2012Metric,"X7R, 16V unless indicated, check effective C"
+Core,C46 C48 C50 C52,4,10n C0G,CV,Capacitor_SMD:C_1206_3216Metric,"C0G, 50 V, 5% or better"
+Core,C6 C7,2,10u / 16V,CV,Capacitor_SMD:C_1206_3216Metric,"X7R, 16V unless indicated, check effective C"
+Core,C10 C55 C57,3,10u / 35V,CV,Capacitor_SMD:C_1210_3225Metric,"X7R, at least 4.7 uF effective for DAC supply"
+Core,C15 C28 C30 C32 C36,5,1u / 16V,CV,Capacitor_SMD:C_0805_2012Metric,"X7R, 16V unless indicated, check effective C"
+Core,C45,1,220n / 25V,CV,Capacitor_SMD:C_0805_2012Metric,"X7R, at least 150 nF effective at 2.5 V"
+Core,C22 C23 C24 C25 C26 C27 C68 C69,8,22n C0G,CV,Capacitor_SMD:C_1206_3216Metric,"C0G, 50 V, 5% or better"
+Core,C29 C31 C33 C34 C35,5,22u / 16V,CV,Capacitor_SMD:C_1210_3225Metric,"X7R, at least 10 uF effective at bias"
+Core,C66 C67,2,2n2 C0G,CV,Capacitor_SMD:C_1206_3216Metric,"C0G, 50 V, 5% or better"
+Core,C8,1,4u7 / 10V,CV,Capacitor_SMD:C_0805_2012Metric,"X7R, 16V unless indicated, check effective C"
+Core,C14 C16 C42 C44,4,4u7 / 16V,CV,Capacitor_SMD:C_1206_3216Metric,"X7R, 16V unless indicated, check effective C"
+Core,C5 C9 C13,3,4u7 / 50V,CV,Capacitor_SMD:C_1206_3216Metric,"X7R, 16V unless indicated, check effective C"
+Core,D4 D5 D6 D7,4,BAS70-04,Clamp,Package_TO_SOT_SMD:SOT-23,"BAS70-04 dual series low-leakage Schottky (<100 nA), SOT-23"
+Core,U10,1,DAC80504RTET,DAC80504,Package_DFN_QFN:Texas_RTE0016D_WQFN-16-1EP_3x3mm_P0.5mm_EP0.8x0.8mm,"DAC80504RTET, RTE0016D, ground EP17, S7.7 firmware only"
+Core,U12,1,74HC595D,HC595,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm,"Nexperia 74HC595D, SO16, LED + EOR shift register"
+Core,U23 U24,2,74HCS165PW,HCS165,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,"TI SN74HCS165PWR, TSSOP16, parity and gate readout"
+Core,J4,1,I2C  1x4,I2C_hdr,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,"1x4 2.54 mm vertical header (PWR via JP1, GND, SDA, SCL)"
+Core,J3,1,RACK  2x5,IDC5,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,"Shrouded, pin 1 = -12V"
+Core,L1,1,22uH  SRN4018,Inductor,Inductor_SMD:L_Bourns-SRN4018,"Bourns SRN4018TA-220M semi-shielded 22 uH, 0.9 A rated, 134 mA converter"
+Core,JP1,1,JP_3V3,Jumper,Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,"Open solder jumper (bridge JP1 for Trill 3V3, JP2/3 for ext pull-ups)"
+Core,JP3,1,JP_SCL,Jumper,Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,"Open solder jumper (bridge JP1 for Trill 3V3, JP2/3 for ext pull-ups)"
+Core,JP2,1,JP_SDA,Jumper,Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,"Open solder jumper (bridge JP1 for Trill 3V3, JP2/3 for ext pull-ups)"
+Core,U2,1,LM4040AIM3-3.0,LM4040,Package_TO_SOT_SMD:SOT-23,"LM4040AIM3-3.0+T, fit R1 68R for J1"
+Core,U13,1,SN74LV4T125PWR,LV4T125,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,"TI SN74LV4T125PWR with Ioff, 3.3V->5V, TSSOP14"
+Core,U7,1,74LVC125APW,LVC125,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,"Nexperia 74LVC125APW with Ioff, TSSOP14"
+Core,U8,1,SN74LVC1G125DBVR,LVC1G125,Package_TO_SOT_SMD:SOT-23-5,"TI SN74LVC1G125DBVR with Ioff, 5-pin SOT-23"
+Core,Q1 Q2 Q3 Q4 Q5,5,MMBT3904,MMBT3904,Package_TO_SOT_SMD:SOT-23,"MMBT3904LT1G, B E C = 1 2 3"
+Core,U11 U15 U16,3,OPA4991IPWR,OPA4991,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,"OPA4991IPWR, PW14, verify powered and unpowered behaviour"
+Core,A1,1,Raspberry Pi Pico 2,Pico_2,Module:RaspberryPi_Pico_Common_THT,
+Core,J1,1,Header    2 x 13,PinHeader13,Connector_PinHeader_2.54mm:PinHeader_2x13_P2.54mm_Vertical,
+Core,J2,1,Header    2 x 18,PinHeader18,Connector_PinHeader_2.54mm:PinHeader_2x18_P2.54mm_Vertical,
+Core,J5,1,Panel J104,PinHeader4,Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical,
+Core,R18 R19 R25 R26 R35 R36,6,100R,R,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Core,R5 R32 R33 R34 R60 R63 R66 R69,8,100k,R,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Core,R45 R48 R51 R54 R301 R305 R309 R313 R317 R321 R325 R329 R336 R337 R338 R339,16,100k  0.1%,R,Resistor_SMD:R_0603_1608Metric,"0.1%, thin film, check matching over temperature"
+Core,R2 R4 R10 R11 R12 R13 R20 R30 R31,9,10k,R,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Core,R333,1,10k  0.1%,R,Resistor_SMD:R_0603_1608Metric,"0.1%, thin film, check matching over temperature"
+Core,R16,1,150R,R,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Core,R76,1,1k,R,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Core,R56 R57 R58 R59,4,1k  0.5W,R,Resistor_SMD:R_1206_3216Metric,"1206 >=0.5 W, 1%, EOR short/fault protection"
+Core,R46 R49 R52 R55,4,1k  2W,R,Resistor_SMD:R_2512_6332Metric,"2512 high power, >=2 W, 1%, verify temperature derating"
+Core,R304 R308 R312 R316 R320 R324 R328 R332,8,274k  0.1%,R,Resistor_SMD:R_0603_1608Metric,"0.1%, thin film, check matching over temperature"
+Core,R3,1,2k2,R,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Core,R37 R38 R39 R40 R41 R42 R44 R47 R50 R53 R79 R80,12,2k21  0.1%,R,Resistor_SMD:R_0603_1608Metric,"0.1%, thin film, check matching over temperature"
+Core,R72 R73 R74 R75 R340 R341 R342 R343,8,30k  0.1%,R,Resistor_SMD:R_0603_1608Metric,"0.1%, thin film, check matching over temperature"
+Core,R8 R9 R27 R28 R29 R335,6,33R,R,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Core,R14 R15 R17,3,47k,R,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Core,R21 R22 R23 R24,4,4k7,R,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Core,R1,1,68R,R,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Core,R334,1,9k76  0.1%,R,Resistor_SMD:R_0603_1608Metric,"0.1%, thin film, check matching over temperature"
+Core,U1,1,R-78E5.0-0.5,R78E,Converter_DCDC:Converter_DCDC_RECOM_R-78E-0.5_THT,
+Core,R6 R61 R64 R67 R70,5,100k,RV,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Core,R7 R62 R65 R68 R71,5,10k,RV,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Core,R302 R303 R306 R307 R310 R311 R314 R315 R318 R319 R322 R323 R326 R327 R330 R331,16,20k  0.1%,RV,Resistor_SMD:R_0603_1608Metric,"0.1%, thin film, check matching over temperature"
+Core,R77 R78,2,2M2,RV,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Core,D12 D13,2,PMEG3030EP,RailClamp,Diode_SMD:D_SOD-128,"PMEG3030EP SOD128, band at K pin 1, check VF under rail loss"
+Core,D8 D9 D10 D11,4,1N4148W,Reverse,Diode_SMD:D_SOD-123,
+Core,D1 D3,2,SS14,Schottky,Diode_SMD:D_SMA,"Fit, band at pin 1"
+Core,D2,1,SS14,SchottkyR,Diode_SMD:D_SMA,"Fit, band at pin 1"
+Core,U14,1,TCA9517ADGK,TCA9517A,Package_SO:VSSOP-8_3x3mm_P0.65mm,"TI TCA9517ADGK, VSSOP-8, Ioff I2C buffer (A-side external)"
+Core,U3,1,TEC 2-1213WI,TEC2,Converter_DCDC:Converter_DCDC_TRACO_TEC2-12xxWI_24xxWI_48xxWI_THT,"TRACO TEC 2-1213WI, single output 15 V 134 mA"
+Core,U6,1,TLV803EA29DBZR,TLV803E,Package_TO_SOT_SMD:SOT-23,"TI TLV803EA29DBZR, pin 1 GND, 2.93 V 200 ms open drain"
+Core,U17 U18,2,TLV9034PWR,TLV9034,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,"TI TLV9034PWR push-pull comparator, PW14 pinout only"
+Core,U5,1,TPS7B6933QDCYRQ1,TPS7B69,Package_TO_SOT_SMD:SOT-223,"TI DCY, pins 2 and 4 ground"
+Core,U4,1,TPS7B6950QDCYRQ1,TPS7B69,Package_TO_SOT_SMD:SOT-223,"TI DCY, pins 2 and 4 ground"
+Core,J6,1,BM14B-SRSS-TB,XLink,Connector_JST:JST_SH_BM14B-SRSS-TB_1x14-1MP_P1.00mm_Vertical,"JST SH top-entry BM14B-SRSS-TB, MP tabs grounded"
+J,J206,1,TWIST  10k,Axis,Rastouille:Wire3,
+J,J204,1,X  10k,Axis,Rastouille:Wire3,
+J,J205,1,Y  10k,Axis,Rastouille:Wire3,
+J,J207,1,CAP  N.O.,Cap,Rastouille:Wire2,
+J,J202,1,CV5,Jack,Rastouille:PJ301M12,"Thonkiconn PJ301M12, switched mono, straight on J"
+J,J203,1,CV6,Jack,Rastouille:PJ301M12,"Thonkiconn PJ301M12, switched mono, straight on J"
+J,R207,1,22k,R,Resistor_SMD:R_0603_1608Metric,1% unless shown
+J,R201 R202,2,2k21  0.1%,R,Resistor_SMD:R_0603_1608Metric,"0.1%, thin film, check matching over temperature"
+J,R203 R204,2,390k,R,Resistor_SMD:R_0603_1608Metric,1% unless shown
+J,R208,1,47k,R,Resistor_SMD:R_0603_1608Metric,1% unless shown
+J,R205 R206,2,1M2,RV,Resistor_SMD:R_0603_1608Metric,1% unless shown
+J,J201,1,BM14B-SRSS-TB,XLink,Connector_JST:JST_SH_BM14B-SRSS-TB_1x14-1MP_P1.00mm_Vertical,"JST SH top-entry BM14B-SRSS-TB, MP tabs grounded"
+Panel,U108,1,74AHC74PW,AHC74,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,"TI SN74AHC74PWR dual positive edge flip-flop, TSSOP14"
+Panel,C101 C102 C103 C104 C105 C106 C107 C108 C109 C110 C111 C112 C113 C114 C115 C123 C124 C125 C126 C127 C128 C129 C130 C131 C132 C135,26,100n,CV,Capacitor_SMD:C_0603_1608Metric,"X7R, 16V unless indicated, check effective C"
+Panel,C116,1,10u / 10V,CV,Capacitor_SMD:C_0805_2012Metric,"X7R, 16V unless indicated, check effective C"
+Panel,C133 C134,2,1n C0G,CV,Capacitor_SMD:C_0603_1608Metric,"C0G, 50 V, 5% or better"
+Panel,C117 C118 C119 C120 C121 C122,6,2n2 C0G,CV,Capacitor_SMD:C_1206_3216Metric,"C0G, 50 V, 5% or better"
+Panel,D101 D102 D103 D104 D105 D106 D107 D108 D109 D110 D111 D112,12,BAS70-04,Clamp,Package_TO_SOT_SMD:SOT-23,"BAS70-04 dual series low-leakage Schottky (<100 nA), SOT-23"
+Panel,SW105,1,EC11E15244B2,Edit,Rastouille:EC11E_Controls,
+Panel,U101 U102,2,74HC4051D,HC4051,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm,"Nexperia 74HC4051D, SO16"
+Panel,U106 U107,2,74HCS165PW,HCS165,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,TI SN74HCS165PWR TSSOP16
+Panel,J115,1,CLK IN,Jack,Rastouille:PJ301M12,"Thonkiconn PJ301M12, switched mono, rotate 60 deg on S7 Panel"
+Panel,J111,1,CV IN 1,Jack,Rastouille:PJ301M12,"Thonkiconn PJ301M12, switched mono, rotate 60 deg on S7 Panel"
+Panel,J112,1,CV IN 2,Jack,Rastouille:PJ301M12,"Thonkiconn PJ301M12, switched mono, rotate 60 deg on S7 Panel"
+Panel,J113,1,CV IN 3,Jack,Rastouille:PJ301M12,"Thonkiconn PJ301M12, switched mono, rotate 60 deg on S7 Panel"
+Panel,J114,1,CV IN 4,Jack,Rastouille:PJ301M12,"Thonkiconn PJ301M12, switched mono, rotate 60 deg on S7 Panel"
+Panel,J116,1,RST IN,Jack,Rastouille:PJ301M12,"Thonkiconn PJ301M12, switched mono, rotate 60 deg on S7 Panel"
+Panel,J121,1,TRIG 1,Jack,Rastouille:PJ301M12,"Thonkiconn PJ301M12, switched mono, rotate 60 deg on S7 Panel"
+Panel,J122,1,TRIG 2,Jack,Rastouille:PJ301M12,"Thonkiconn PJ301M12, switched mono, rotate 60 deg on S7 Panel"
+Panel,J123,1,TRIG 3,Jack,Rastouille:PJ301M12,"Thonkiconn PJ301M12, switched mono, rotate 60 deg on S7 Panel"
+Panel,J124,1,TRIG 4,Jack,Rastouille:PJ301M12,"Thonkiconn PJ301M12, switched mono, rotate 60 deg on S7 Panel"
+Panel,SW101,1,KEY 1 LED,KeyLED,Rastouille:Thonk_LP_LED,"Thonk low-profile LED button, orange, 3 underside reliefs, + on right in front view"
+Panel,SW102,1,KEY 2 LED,KeyLED,Rastouille:Thonk_LP_LED,"Thonk low-profile LED button, orange, 3 underside reliefs, + on right in front view"
+Panel,SW103,1,KEY 3 LED,KeyLED,Rastouille:Thonk_LP_LED,"Thonk low-profile LED button, orange, 3 underside reliefs, + on right in front view"
+Panel,SW104,1,KEY 4 LED,KeyLED,Rastouille:Thonk_LP_LED,"Thonk low-profile LED button, orange, 3 underside reliefs, + on right in front view"
+Panel,J103,1,LCD harness,LCD_cable,Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical,Fit a short direct-solder harness. Check the stack gap before fitting any connector.
+Panel,J141,1,EOR 1,OutJack,Rastouille:PJ301M12,"Thonkiconn PJ301M12, switched mono, rotate 60 deg on S7 Panel"
+Panel,J142,1,EOR 2,OutJack,Rastouille:PJ301M12,"Thonkiconn PJ301M12, switched mono, rotate 60 deg on S7 Panel"
+Panel,J143,1,EOR 3,OutJack,Rastouille:PJ301M12,"Thonkiconn PJ301M12, switched mono, rotate 60 deg on S7 Panel"
+Panel,J144,1,EOR 4,OutJack,Rastouille:PJ301M12,"Thonkiconn PJ301M12, switched mono, rotate 60 deg on S7 Panel"
+Panel,J131,1,OUT 1,OutJack,Rastouille:PJ301M12,"Thonkiconn PJ301M12, switched mono, rotate 60 deg on S7 Panel"
+Panel,J132,1,OUT 2,OutJack,Rastouille:PJ301M12,"Thonkiconn PJ301M12, switched mono, rotate 60 deg on S7 Panel"
+Panel,J133,1,OUT 3,OutJack,Rastouille:PJ301M12,"Thonkiconn PJ301M12, switched mono, rotate 60 deg on S7 Panel"
+Panel,J134,1,OUT 4,OutJack,Rastouille:PJ301M12,"Thonkiconn PJ301M12, switched mono, rotate 60 deg on S7 Panel"
+Panel,J101,1,Socket    2 x 13,PinSocket13,Connector_PinSocket_2.54mm:PinSocket_2x13_P2.54mm_Vertical,
+Panel,J102,1,Socket    2 x 18,PinSocket18,Connector_PinSocket_2.54mm:PinSocket_2x18_P2.54mm_Vertical,
+Panel,J104,1,Core J5,PinSocket4,Connector_PinSocket_2.54mm:PinSocket_2x04_P2.54mm_Vertical,
+Panel,RV101 RV102 RV103 RV104 RV105 RV106 RV107 RV108 RV109 RV110 RV111 RV112,12,B100k,Pot,Rastouille:Alpha_T18_single,Alpha 9 mm T18 single linear
+Panel,R101 R103 R105 R107,4,10k,R,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Panel,R109 R110 R111,3,2k2,R,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Panel,R113 R115 R117 R119 R121 R123,6,2k21  0.1%,R,Resistor_SMD:R_0603_1608Metric,"0.1%, thin film, check matching over temperature"
+Panel,R124 R127 R130 R133 R136 R139 R142 R145 R148 R151,10,390k,R,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Panel,R102 R104 R106 R108,4,470R,R,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Panel,R164,1,150k,RV,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Panel,R138 R141 R144 R147 R150 R153,6,1M,RV,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Panel,R125 R128 R131 R134,4,1M2,RV,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Panel,R120 R122,2,220k,RV,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Panel,R165,1,270k,RV,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Panel,R112 R114 R116 R118,4,2M2,RV,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Panel,R137 R140 R143 R146 R149 R152,6,390k,RV,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Panel,R126 R129 R132 R135 R170 R171,6,3M3,RV,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Panel,R166 R167 R168 R169,4,4M7,RV,Resistor_SMD:R_0603_1608Metric,1% unless shown
+Panel,U103 U104 U105,3,TLV9034PWR,TLV9034,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,"TI TLV9034PWR push-pull comparator, PW14 pinout only"
+External,LCD,1,Waveshare 22224,Accessory,,"LCD module and cable to J103, map by name"
+External,J6-J201,1,14 x 1 mm,Harness,,"Short 1:1 JST SH 14-way SHR-14V-S both ends, confirm continuity"

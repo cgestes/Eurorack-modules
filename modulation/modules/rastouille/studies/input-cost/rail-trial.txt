@@ -1,0 +1,16 @@
+Input model / rails / max trimmed mV over ±10 V / monotonicity errors / gate errors / 1 ms misses per 72 / longest passing us
+TLV9302 10.85 -10.85 0.402211 0 0 9 548.32
+TLV9302 11.5 -11.5 0.011959 0 0 0 547.67
+TLV9302 12.5 -12.5 0.009882 0 0 0 548.50
+Input model / rails / max trimmed mV over ±10 V / monotonicity errors / gate errors / 1 ms misses per 72 / longest passing us
+OPA2991 10.85 -10.85 0.000001 0 0 0 548.44
+OPA2991 11.5 -11.5 0.000001 0 0 0 547.88
+OPA2991 12.5 -12.5 0.000001 0 0 0 548.48
+PASS 45000 phase cases and 135000 captured rises across all 8 inputs at 32 kHz
+Driver / supply / load / cases / normalized AC peak dB / drive V / 4x reference mA / excursion mV / max mV after 0.9 ms with fixed ±4 V trim
+OPAx191 rack 50k/1G 48 -0.00001 10.27584 0.31667 0.11299 0.13063
+OPAx191 low rack 10k 8 -0.00001 10.79688 0.31668 0.10009 251.69009
+OPAx191 low boost 10k/50k/1G 24 -0.00001 11.07582 0.31667 0.11162 0.12881
+OPA2991 rack 50k/1G 48 0.00000 10.27595 0.31667 0.11244 0.11719
+OPA2991 low rack 10k 8 -0.00000 11.14647 0.31667 0.11140 226.85717
+OPA2991 low boost 10k/50k/1G 24 0.00000 11.07593 0.31667 0.09702 0.13239

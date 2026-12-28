@@ -1,7 +1,7 @@
 """Static panel separation guide in rear view. Draw directly from the carrier."""
 
 
-def draw(plan, path):
+def draw(plan, path, eco=False):
     w, h = plan["width"], plan["height"]
     full = "J" in plan["boards"]
     ink, sand, gold = "#152e36", "#f9f7f1", "#fbd298"
@@ -25,7 +25,7 @@ def draw(plan, path):
         0,
         -16,
         3.1,
-        f"{w:.2f} × {h} mm     /     4 layers     /     1.6 mm FR4     /     {372 if full else 363} placements",
+        f"{w:.2f} × {h} mm     /     4 layers     /     1.6 mm FR4     /     {359 if eco else 372 if full else 363} placements",
     )
     label(w, -16, 3.1, "Reference drawing   •   Do not scale", 500, "end")
     contour = " ".join(
@@ -39,6 +39,12 @@ def draw(plan, path):
             "Panel": ("#215266", "Controls   /   128", "S7.5.1   •   4 buttons"),
             "J": ("#455077", "J1   /   9", "Joystick"),
         }[key]
+        if eco:
+            head, sub = {
+                "Core": ("Core   /   234", "RAS-CORE S7.7   •   68 Ω"),
+                "Panel": ("Controls   /   116", "RAS-CTRL S7.7"),
+                "J": ("J1   /   9", "RAS-J J1.1"),
+            }[key]
         left = round(w - x - width, 4)
         label(left, -7, 4, head, 700, color=color)
         label(left, -2.5, 2.9, sub, 500, color=color)

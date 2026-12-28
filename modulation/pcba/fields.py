@@ -37,7 +37,7 @@ supplies = {
 }
 
 
-def run(dest, panel_j=False):
+def run(dest, panel_j=False, eco=False):
     field.OUT = str(dest)
     (dest / "dump").mkdir(exist_ok=True)
     records = []
@@ -49,6 +49,15 @@ def run(dest, panel_j=False):
         if board == "Core":
             base = base / "host-68R"
         src = base / f"Rastouille-{board}" / f"Rastouille-{board}.kicad_pcb"
+        if eco:
+            src = (
+                ROOT
+                / "modules/rastouille/hardware"
+                / f"Rastouille-Eco-{board}"
+                / f"Rastouille-{board}.kicad_pcb"
+            )
+            if board == "J":
+                src = base / "Rastouille-J-Set/Rastouille-J.kicad_pcb"
         if panel_j:
             # Model J1 after cutting the panel, in its original orientation.
             # Its through barrels retain annuli, with no inner routing or zones.
@@ -88,7 +97,9 @@ def run(dest, panel_j=False):
             ):
                 records.append(
                     [
-                        LABELS[board] + ("-4L" if panel_j else ""),
+                        ("J1.1-4L" if board == "J" else f"{board}-S7.7")
+                        if eco
+                        else LABELS[board] + ("-4L" if panel_j else ""),
                         tag,
                         net,
                         dx,
@@ -99,7 +110,11 @@ def run(dest, panel_j=False):
                     ]
                 )
     write(
-        ROOT / "production" / ("Panel-J1-Coupling.csv" if panel_j else "Coupling.csv"),
+        ROOT / "modules/rastouille/hardware/review/eco/Coupling.csv"
+        if eco
+        else ROOT
+        / "production"
+        / ("Panel-J1-Coupling.csv" if panel_j else "Coupling.csv"),
         [
             "Board",
             "PCB SHA256 prefix",
@@ -116,10 +131,12 @@ def run(dest, panel_j=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--eco", action="store_true", help="S7.7 host with DAC80504")
+    mode.add_argument(
         "--panel-j", action="store_true", help="screen J1 on the four-layer panel stack"
     )
     parser.add_argument("work", type=Path, nargs="?")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
-        run(args.work or Path(tmp), args.panel_j)
+        run(args.work or Path(tmp), args.panel_j, args.eco)

@@ -8,12 +8,11 @@ import uuid
 from pathlib import Path
 
 import pcbnew as p
-
 from assembly import NAMES, ROOT
 
 sys.path[:0] = [str(ROOT), str(ROOT.parent / "tools")]
-from boardkit import via_rules
 import fabrication as fab
+from boardkit import via_rules
 
 
 def stable_save(path, b, ids):
@@ -159,8 +158,18 @@ def process(b, work, details):
     b.Add(f)
 
 
-def compose(work, full):
+def compose(work, full, eco=False):
     alljobs = json.loads((ROOT / "production/boards/verified.json").read_text())
+    if eco:
+        assert full
+        alljobs[NAMES["J"]].update(
+            source="modules/rastouille-j/hardware/Rastouille-J-Set/Rastouille-J.kicad_pcb",
+            layers=4,
+        )
+        for key in ("Core", "Panel"):
+            alljobs[NAMES[key]]["source"] = (
+                f"modules/rastouille/hardware/Rastouille-Eco-{key}/Rastouille-{key}.kicad_pcb"
+            )
     boards = {"Core": (7, 80.38, 110), "Panel": (89.38, 80.38, 110)}
     if full:
         boards["J"] = (171.76, 32, 58)
@@ -176,6 +185,7 @@ def compose(work, full):
     drills = {}
     envelope = {}
     libraries = ["Process"]
+    source_vias = 0
     for key, (x, w, h) in boards.items():
         src = ROOT / alljobs[NAMES[key]]["source"]
         if key != "Core":
@@ -188,6 +198,7 @@ def compose(work, full):
         # Read holes from the independent source in its own coordinate system.
         fab.native(src, work, alljobs[NAMES[key]]["layers"], 0)
         data = json.loads((work / "native.json").read_text())
+        source_vias += data["vias"]
         ((left, _, _, bottom),) = data["rectangles"]
         drills[key] = {
             kind: [[u - left, bottom - v, *rest] for u, v, *rest in holes]
@@ -283,7 +294,9 @@ def compose(work, full):
     via_rules.require_rule(work, path.stem)
     gap = via_rules.measure(b)
     assert gap["offenders"] == [] and gap["tightest_hole_to_smd_pad_mm"] >= 0.2
-    assert gap["vias"] == (830 if full else 822)
+    assert gap["vias"] == source_vias
+    if not eco:
+        assert gap["vias"] == (830 if full else 822)
 
     def plot(q):
         x, y = xy(q)
@@ -326,4 +339,4 @@ def compose(work, full):
 
 
 if __name__ == "__main__":
-    compose(Path(sys.argv[1]), sys.argv[2] == "full")
+    compose(Path(sys.argv[1]), sys.argv[2] in ("full", "eco"), sys.argv[2] == "eco")

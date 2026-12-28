@@ -29,7 +29,11 @@ struct Quadrature {
     }
 };
 
-enum Field { Performance, Variation, Source, Destination, Depth, Chain, QScale, QRoot, QOctave, QDegree, QHysteresis, QDelay };
+enum Field { Performance, Variation, Source, Destination, Depth, Chain,
+#ifdef RASTOUILLE_ENV10
+             OutputRange,
+#endif
+             QScale, QRoot, QOctave, QDegree, QHysteresis, QDelay };
 inline int fieldRow(const Controls &c, int field) {
     return field - (field>Variation && !c.hasShapes());
 }
@@ -40,6 +44,9 @@ inline int bound(int x, int lo, int hi) { return x < lo ? lo : x > hi ? hi : x; 
 inline int wrap(int x, int total) { return (x%total+total)%total; }
 
 inline int lastField(const Controls *c, int i) {
+#ifdef RASTOUILLE_ENV10
+    if (c[i].canWiden()) return OutputRange;
+#endif
     if (c[i].mode==Processor) return Destination; // Offset, input, capture
     return hasInputSetting(c,i) ? Chain : Depth;
 }
@@ -110,6 +117,11 @@ struct Editor {
         case Source: c.source = wrap(sourceFor(selected,c)+steps,4); break;
         case Destination: c.target = Target(wrap(c.target+steps,3)); break;
         case Depth: c.amount = bound(c.amount+5*steps,-100,100); break;
+#ifdef RASTOUILLE_ENV10
+        case OutputRange:
+            if (c.canWiden()) c.wide = steps>0;
+            break;
+#endif
         case Chain:
             if (canLink(channels,selected)) c.link = Link(wrap(c.link+steps,3));
             else if (!isEnvelope(c.mode)) c.resetOnly = wrap(int(c.resetOnly)+steps,2);

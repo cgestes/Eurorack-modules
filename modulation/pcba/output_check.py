@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 # Do not redistribute TI's models. See production/sets/rastouille-with-j-set/README.md for the archives.
-def run(folder, amp, resistance, pf, rails):
+def measure(folder, amp, resistance, pf, rails):
     high, low = rails
     deck = f"""Rastouille S7.5, DAC1 to OUT1
 .include {amp}.lib
@@ -57,19 +57,34 @@ quit
     excursion = max(max(-v, v - 10, 0) for t, v in step if t < 0.004) * 1000
 
     def error(delay):
-        return 1000 * max(
-            abs(v - target)
-            for t, v in step
-            for start, end, target in [
-                (0.000005, 0.002, 10),
-                (0.002, 0.004, 0),
-                (0.004, 0.006, -5),
-                (0.006, 0.008, 5),
-            ]
-            if start + delay < t < end
-        )
+        return max(map(abs, errors_mv(step, delay)))
 
-    early, settled = error(0.0009), error(0.0019)
+    return peak, internal, excursion, error(0.0009), error(0.0019)
+
+
+def errors_mv(step, delay):
+    return (
+        1000 * (v - target)
+        for t, v in step
+        for start, end, target in [
+            (0.000005, 0.002, 10),
+            (0.002, 0.004, 0),
+            (0.004, 0.006, -5),
+            (0.006, 0.008, 5),
+        ]
+        if start + delay < t < end
+    )
+
+
+def meets_limits(peak, internal, excursion, settled):
+    return peak < 0.1 and internal < 8 and excursion < 20 and settled < 0.25
+
+
+def run(folder, amp, resistance, pf, rails):
+    high, low = rails
+    peak, internal, excursion, early, settled = measure(
+        folder, amp, resistance, pf, rails
+    )
     print(
         f"{amp} {high:4} {low:5} {resistance:4} {pf:5} {peak:7.3f} {internal:7.3f} {excursion:7.3f} {early:7.3f} {settled:7.3f}",
         flush=True,
@@ -77,7 +92,7 @@ quit
     # Retain the 0.9 ms target even for stress loads, and flag misses explicitly.
     if early >= 0.25:
         print(f"0.9 ms target missed for {amp}, {resistance}, {pf} pF at {rails}")
-    assert peak < 0.1 and internal < 8 and excursion < 20 and settled < 0.25
+    assert meets_limits(peak, internal, excursion, settled)
 
 
 def main():

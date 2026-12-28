@@ -12,6 +12,14 @@ namespace rastouille {
 enum Link { Jack, EndRise, EndFall };
 enum Mode { Wave, Envelope, Random, Ping, Processor, ModeCount };
 inline bool isEnvelope(Mode mode) { return mode == Envelope || mode == Ping; }
+// Only the opt-in S7.7 player has 0..10 V AD and PING. Other builds
+// keep the signed level control and the original bipolar output range.
+#ifdef RASTOUILLE_ENV10
+constexpr bool unipolarEnvelopes = true;
+#else
+constexpr bool unipolarEnvelopes = false;
+#endif
+inline bool tenVolt(Mode mode) { return unipolarEnvelopes && isEnvelope(mode); }
 enum Target { Rate, Shape, Level };
 constexpr float ratios[] = {0.125f, 0.25f, 0.5f, 1, 2, 3, 4};
 constexpr float full = 4294967296.0f;
@@ -63,6 +71,19 @@ struct Controls {
     int loop = 0;              // zero free, otherwise 1..16 steps
     ShapeSet osc{}, ad{}, timed{};
     Pitch pitch{};
+#ifdef RASTOUILLE_ENV10
+    bool wide = false;
+#endif
+    bool canWiden() const {
+        return unipolarEnvelopes && !pitch.scale && (mode==Wave || mode==Random);
+    }
+    bool wideModulation() const {
+#ifdef RASTOUILLE_ENV10
+        return wide && canWiden();
+#else
+        return false;
+#endif
+    }
     bool hasShapes() const { return mode==Wave || isEnvelope(mode); }
     ShapeSet &bank() { return mode==Wave ? osc : mode==Ping ? timed : ad; }
     const ShapeSet &bank() const { return mode==Wave ? osc : mode==Ping ? timed : ad; }
@@ -101,6 +122,8 @@ inline Parameters effective(const Controls &c) {
     float v = c.mode==Processor ? 0.f : clip(c.cv * .2f, -1, 1) * (c.amount * .01f);
     float rate = clip(c.pot[Rate] + (c.target == Rate ? v*.5f : 0));
     float shape = clip(c.pot[Shape] + (c.target == Shape ? v*.5f : 0));
+    if (tenVolt(c.mode))
+        return {rate,shape,clip(c.pot[Level] + (c.target == Level ? .5f*v : 0))};
     float level = clip(c.pot[Level]*2-1 + (c.target == Level ? v : 0), -1, 1);
     if (__builtin_fabsf(level) < .02f) level = 0;
     return {rate,shape,level};
@@ -245,6 +268,17 @@ struct Voice {
             captureIn=0;
         }
         float generated=generate(c,edge,jack);
+        // Keep quantized notes and the CV processor at their original scale.
+        if (c.wideModulation()) generated *= 2;
+        if (tenVolt(c.mode)) {
+            // The contour generator returns 0..5. Scale before pitch processing
+            // and internal routing. Silence stays at zero even with transpose.
+            if (generated<=0) {
+                quant=Quantizer{};
+                return 0;
+            }
+            return quant.run(2*generated,c.pitch,0,0);
+        }
         return quant.run(generated,c.pitch,c.mode==Processor ? glideTime(c.pot[Rate]) : 0);
     }
 

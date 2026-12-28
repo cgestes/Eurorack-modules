@@ -6,7 +6,7 @@ namespace rastouille {
 // Capture every generated sample, including sub-frame envelopes. Only send
 // one small snapshot per 20 ms to the display core, independently of SPI.
 struct Trace {
-    float low = 5, high = -5, last = 0;
+    float low = unipolarEnvelopes ? 10 : 5, high = unipolarEnvelopes ? -10 : -5, last = 0;
     bool edge = false;
     void add(float v, bool triggered) {
         if (v < low) low = v;
@@ -141,6 +141,16 @@ struct Screen {
     void push(const Snapshot &s) {
         for (int i=0; i<4; ++i) {
             history[i][write] = s.traces[i];
+            if (unipolarEnvelopes) {
+                // Map the selected range to the graph. A mode change can leave both
+                // ranges in one column, so clamp display coordinates only.
+                auto &t=history[i][write];
+                const float center=tenVolt(s.controls[i].mode) ? 5.f : 0.f;
+                const float scale=s.controls[i].wideModulation() ? .5f : 1.f;
+                t.high=clip((t.high-center)*scale,-5,5);
+                t.low=clip((t.low-center)*scale,-5,5);
+                t.last=clip((t.last-center)*scale,-5,5);
+            }
             if (s.traces[i].edge) flash[i] = 5;
             else if (flash[i]) --flash[i];
         }
@@ -248,10 +258,11 @@ struct Screen {
         text(301-(time.n*6-1)*size,10,time.text,size,white,21);
         // Keep the trace visible and leave room around the highlighted row.
         bool sixRows = c.hasShapes();  // Last row is either a control or a hint.
-        int pitch = sixRows ? 22 : 25;
+        bool sevenRows = c.canWiden() && sixRows;
+        int pitch = sevenRows ? 19 : (sixRows || c.canWiden()) ? 22 : 25;
         auto row = [&](int field, const char *name, const Label &value) {
             int top = (sixRows ? 35 : 39) + fieldRow(c,field)*pitch;
-            int h = sixRows ? 17 : 21;
+            int h = sevenRows ? 15 : pitch==22 ? 17 : 21;
             bool active = e.field == field;
             if (active) rect(14,top,292,pitch,color);
             text(21,top+2,name,3,active?ink:gray,h);
@@ -300,6 +311,12 @@ struct Screen {
             row(Chain,c.mode==Ping ? "START" : "LINK",link);
         } else if (!isEnvelope(c.mode)) {
             row(Chain,"TRIG",link.add(c.resetOnly ? "RESET" : "SYNC"));
+#ifdef RASTOUILLE_ENV10
+            if (c.canWiden()) {
+                Label range;
+                row(OutputRange,"RANGE",range.add(c.wide ? "+/-10V" : "+/-5V"));
+            }
+#endif
         } else if (c.mode==Ping) {
             text(21,149,"HOLD KEY + TAP EDIT",2,gray);
         } else {
@@ -332,6 +349,7 @@ struct Screen {
                         rect(103+k,y+20+d*(9-k),3,3,white);
                     }
                 }
+                if (c.wideModulation()) text(49,y+33,"+/-10V",1,color);
                 graph(i,117,y+21,1,15,color);
                 auto time = c.pitch.scale ? Label{}.pitch(s.notes[i]) : pace(c,s.division[i]);
                 int size = time.n>3 ? 2 : 3;
@@ -398,7 +416,9 @@ struct Screen {
             else if (c.model()) detail.add("PEAK ").number(attack).add("ms");
             else detail.put('A').number(attack).add(" D").number(int(ms+.5f)-attack).add("ms");
         } else if (s.knob == Level) {
-            detail.add("LEVEL ").put(p.level < 0 ? '-' : '+')
+            if (tenVolt(c.mode)) detail.add("PEAK ").volts(10*p.level);
+            else if (c.wideModulation()) detail.add("LEVEL ").volts(10*p.level);
+            else detail.add("LEVEL ").put(p.level < 0 ? '-' : '+')
                 .number(int(__builtin_fabsf(p.level)*100+.5f)).put('%');
         } else if (s.knob == Shape) {
             detail.add(c.mode==Random ? "GLIDE " : "SHAPE ").number(int(p.shape*100+.5f)).put('%');

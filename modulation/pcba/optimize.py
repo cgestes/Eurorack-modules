@@ -1,4 +1,4 @@
-"""Generate and validate the two cost options for the S7.5 68R + Controls + J1 panel."""
+"""Generate and validate the cost options for the S7.5 68R + Controls + J1 panel."""
 
 import argparse
 import csv
@@ -15,6 +15,7 @@ from xml.etree import ElementTree
 
 from assembly import DETECTORS, HERE, LABELS, LANDS, NAMES, ROOT, write
 from build import OUT, fab, geometry
+from fees import SNAPSHOT, snapshot
 from tlv7034 import check_job, check_outputs
 
 JOB = OUT.parent / "sets/rastouille-with-j-set"
@@ -53,6 +54,14 @@ LOCAL = {
     "U102",
     "U106",
     "U107",
+}
+
+
+# Remove only complete feeder loads. Low-fee adds four 0603 passives and a
+# SOT-23-5, leaving the fine-pitch ICs and both JST connectors in reflow.
+PROFILES = {
+    "hybrid": LOCAL,
+    "low-fee": LOCAL | {"C133", "C134", "R333", "R334", "U8"},
 }
 
 
@@ -118,6 +127,7 @@ def check_core(xml):
 def inputs(tmp):
     singles = json.loads((OUT / "verified.json").read_text())
     panel = json.loads((JOB.parent / "verified.json").read_text())
+    assert panel["fee_snapshot_sha256"] == fab.sha(SNAPSHOT)
     assert panel["inputs_sha256"] == fab.sha(OUT / "verified.json")
     for folder, report in [(OUT, singles), (JOB.parent, panel)]:
         for file, sha in report["files"].items():
@@ -206,10 +216,10 @@ def check_lands():
         print(new, after, a[0], len(a[1]), "identical numbered lands")
 
 
-def stencil(tmp, plan, dest):
+def stencil(tmp, plan, dest, manual, original_zip=JOB / ZIP, paste_count=1161):
     # The KiCad X2 film tags each footprint. Remove only its D03 flashes,
     # retaining aperture selections and all other Gerber state verbatim.
-    with zipfile.ZipFile(JOB / ZIP) as source:
+    with zipfile.ZipFile(original_zip) as source:
         films = {name: source.read(name) for name in source.namelist()}
     (name,) = [n for n in films if n.endswith(".gbp")]
     original = films[name]
@@ -218,7 +228,7 @@ def stencil(tmp, plan, dest):
     def group(match):
         ref = match[1].decode()
         seen[ref] += 1
-        if ref not in LOCAL:
+        if ref not in manual:
             return match[0]
         return re.sub(rb"^X-?\d+Y-?\d+D03\*\n", b"", match[2], flags=re.MULTILINE)
 
@@ -256,16 +266,16 @@ def stencil(tmp, plan, dest):
             if q["paste"]
         )
 
-    removed = points(LOCAL.__contains__)
-    assert base.total() == 1161 and not (final - base)
+    removed = points(manual.__contains__)
+    assert base.total() == paste_count and not (final - base)
     assert (
         Counter(k[1] for k in (base - final).elements() if k[0] == ("Flash", True))
         == removed
     )
     assert Counter(k[1] for k in final.elements() if k[0] == ("Flash", True)) == points(
-        lambda r: r not in LOCAL
+        lambda r: r not in manual
     )
-    assert final.total() + removed.total() == 1161
+    assert final.total() + removed.total() == paste_count
     print(f"Paste {base.total()} to {final.total()}. Eleven other files identical.")
     return final.total()
 
@@ -293,7 +303,7 @@ def variants(tmp, plan, stage):
         "J201",
         *(f"R{n}" for n in range(201, 209)),
     }
-    assert len(LOCAL) == 26 and not any(plan["refs"][r] == "J" for r in LOCAL)
+    assert len(LOCAL) == 26
     c_header, *cpl = rows(JOB / "CPL.csv")
     o_header, *orient = rows(JOB / "Orientation.csv")
     for row in orient:
@@ -303,20 +313,45 @@ def variants(tmp, plan, stage):
         assert [int(p[5]) for p in orient if p[0] == r] == [angle]
     write(stage / "BOM-Full.csv", header, optimized)
     write(stage / "Orientation-Full.csv", o_header, orient)
-    local = stage / "hybrid"
-    local.mkdir()
-    hand_codes = {ids[r] for r in LOCAL}
-    assert len(hand_codes) == 15
-    extended = {r[0] for r in rows(OUT / "Sourcing.csv")[1:] if r[2] == "Extended"}
-    assert len(extended) == 50 and hand_codes - {"C143326"} <= extended
-    hybrid = [row for row in optimized if row[3] not in hand_codes]
-    write(local / "BOM.csv", header, hybrid)
-    write(local / "CPL.csv", c_header, [row for row in cpl if row[0] not in LOCAL])
-    write(
-        local / "Orientation.csv",
-        o_header,
-        [row for row in orient if row[0] not in LOCAL],
-    )
+    check_refs(optimized, JOB / "CPL.csv", set(ids))
+    reports = {}
+    boms = {"Matched": original, "Full": optimized}
+    for name, manual in PROFILES.items():
+        assert all(plan["refs"][r] != "J" for r in manual)
+        codes = {ids[r] for r in manual}
+        assert {r for r, code in ids.items() if code in codes} == manual
+        assert len(codes) == (15 if name == "hybrid" else 19)
+        local = stage / name
+        local.mkdir()
+        factory = [row for row in optimized if row[3] not in codes]
+        write(local / "BOM.csv", header, factory)
+        write(local / "CPL.csv", c_header, [row for row in cpl if row[0] not in manual])
+        write(
+            local / "Orientation.csv",
+            o_header,
+            [row for row in orient if row[0] not in manual],
+        )
+        hand_list(local, plan, optimized, codes)
+        count = stencil(tmp, plan, local / f"UPLOAD-{JOB.name}-{name}.zip", manual)
+        assert count == (1047 if name == "hybrid" else 1034)
+        reports[name] = {
+            "placements": len(ids) - len(manual),
+            "paste": count,
+            "extra_local": len(manual),
+        }
+        boms[name] = factory
+        check_refs(factory, local / "CPL.csv", set(ids) - manual)
+    return boms, reports
+
+
+def check_refs(bom, places, expected):
+    refs = Counter(r for row in bom for r in row[1].split(","))
+    placed = rows(places)[1:]
+    assert all(p[3] == "Bottom" for p in placed)
+    assert refs == Counter(expected) == Counter(p[0] for p in placed)
+
+
+def hand_list(local, plan, optimized, hand_codes, labels=LABELS):
     write(
         local / "Extra-hand-fit.csv",
         [
@@ -331,7 +366,7 @@ def variants(tmp, plan, stage):
         ],
         (
             [
-                LABELS[plan["refs"][refs.split(",")[0]]],
+                labels[plan["refs"][refs.split(",")[0]]],
                 refs,
                 n,
                 2 * n,
@@ -345,21 +380,9 @@ def variants(tmp, plan, stage):
             for n in [len(refs.split(","))]
         ),
     )
-    for bom, places, manual in [
-        (stage / "BOM-Full.csv", JOB / "CPL.csv", set()),
-        (local / "BOM.csv", local / "CPL.csv", LOCAL),
-    ]:
-        refs = Counter(r for row in rows(bom)[1:] for r in row[1].split(","))
-        assert (
-            refs
-            == Counter(set(ids) - manual)
-            == Counter(p[0] for p in rows(places)[1:] if p[3] == "Bottom")
-        )
-    count = stencil(tmp, plan, local / "UPLOAD-rastouille-with-j-set-hybrid.zip")
-    return original, optimized, hybrid, count
 
 
-def estimate(stage, variants):
+def estimate(stage, variants, extra=()):
     """Model the small-quantity offer. No assumption of available stock for five."""
     parts = {
         c: (int(m), int(extra), [s.split("=") for s in tiers.split()])
@@ -372,13 +395,36 @@ def estimate(stage, variants):
         price = next(Decimal(p) for start, p in reversed(levels) if int(start) <= qty)
         return qty, qty * price
 
-    assert parts.keys() == {p[3] for bom in variants for p in bom}
-    # Keep the PCB, placement and nitrogen lines at two-set levels for both routes.
+    audit = snapshot()
+    if extra:
+        for code, mpn, tier, minimum, loss, levels in extra:
+            audit[code] = (mpn, tier)
+            parts[code] = (minimum, loss, [s.split("=") for s in levels.split()])
+        active = {p[3] for bom in variants.values() for p in bom}
+        audit = {c: audit[c] for c in active}
+        parts = {c: parts[c] for c in active}
+    assert {(c, mpn) for c, (mpn, _) in audit.items()} == {
+        (p[3], p[0]) for bom in variants.values() for p in bom
+    }
+    tiers = {c: tier for c, (_, tier) in audit.items()}
+    assert tiers.keys() == parts.keys()
+    full = variants["Full"]
+    paid = {code for code, tier in tiers.items() if tier == "Extended"}
+    full_paid = {row[3] for row in full} & paid
+    assert len(full_paid) == (42 if extra else 45)
+    # Keep the PCB, placement and nitrogen lines at two-set levels for all routes.
     # Only the component prices are extrapolated to five.
     eur = Decimal("246.06") / Decimal("263.6242")
     table = []
     for sets in [2, 5]:
-        for label, bom in zip(("Matched", "Full", "Hybrid"), variants):
+        for name, bom in variants.items():
+            label = name.capitalize()
+            codes = {row[3] for row in bom}
+            counts = Counter(tiers[c] for c in codes)
+            assert counts["Basic"] == (23 if extra else 24) and counts["Preferred"] == 5
+            assert counts["Extended"] == len(bom) - (28 if extra else 29)
+            if name in PROFILES:
+                assert {row[3] for row in full} - codes <= full_paid
             items = [
                 cost(code, sets * len(refs.split(","))) for _, refs, _, code in bom
             ]
@@ -388,13 +434,13 @@ def estimate(stage, variants):
                 assert units == 1047 and materials == Decimal("263.6242")
             eur_parts = materials * eur
             positions = sum(len(row[1].split(",")) for row in bom)
-            local = 372 - positions
+            local = (359 if extra else 372) - positions
             local_proxy = (
                 sum(
                     (
                         cost(code, sets * len(refs.split(",")), False)[1]
-                        for _, refs, _, code in variants[1]
-                        if local and code not in {row[3] for row in bom}
+                        for _, refs, _, code in full
+                        if local and code not in codes
                     ),
                     Decimal(0),
                 )
@@ -404,7 +450,8 @@ def estimate(stage, variants):
             # feeder line, not the paid/waived status of each Extended code.
             if sets == 2:
                 total = Decimal("467.19") - Decimal("246.06") + eur_parts
-                fees = Decimal("123.52") * (74 - len(bom)) / 50
+                removed = 45 - counts["Extended"]
+                fees = Decimal("123.52") * removed / 45
                 print(
                     label,
                     "EUR incl. PCB",
@@ -435,6 +482,9 @@ def estimate(stage, variants):
                     f"{eur_parts:.2f}",
                     f"{eur_parts / sets:.2f}",
                     f"{local_proxy:.2f}",
+                    counts["Basic"],
+                    counts["Preferred"],
+                    counts["Extended"],
                 ]
             )
     write(
@@ -450,6 +500,9 @@ def estimate(stage, variants):
             "Factory EUR",
             "Factory EUR per set",
             "Extra local EUR proxy for batch",
+            "Basic",
+            "Preferred",
+            "Chargeable Extended",
         ],
         table,
     )
@@ -469,13 +522,13 @@ def main():
         stage = tmp / "export"
         stage.mkdir()
         plan = inputs(tmp)
-        original, full, hybrid, paste = variants(tmp, plan, stage)
-        estimate(stage, (original, full, hybrid))
+        boms, reports = variants(tmp, plan, stage)
+        estimate(stage, boms)
         report = {
             "parent": fab.sha(JOB.parent / "verified.json"),
             "source_quote_bom": fab.sha(JOB / "BOM.csv"),
             "full": {"panel": ZIP, "placements": 372, "paste": 1161},
-            "hybrid": {"placements": 346, "paste": paste, "extra_local": len(LOCAL)},
+            **reports,
             "files": {
                 str(p.relative_to(stage)): fab.sha(p)
                 for p in sorted(stage.rglob("*"))
@@ -485,24 +538,23 @@ def main():
         (stage / "verified.json").write_text(json.dumps(report, indent=2) + "\n")
         if args.write:
             shutil.copytree(stage, JOB, dirs_exist_ok=True)
-        folder = JOB / "hybrid"
-        if args.write:
-            fab.gerbers.publish(
-                folder / "UPLOAD-rastouille-with-j-set-hybrid.zip", folder
-            )
-        else:
-            fab.gerbers.build(folder)
+        for name in PROFILES:
+            folder = JOB / name
+            if args.write:
+                fab.gerbers.publish(folder / f"UPLOAD-{JOB.name}-{name}.zip", folder)
+            else:
+                fab.gerbers.build(folder)
+            assert {
+                p.name
+                for p in folder.iterdir()
+                if p.name not in {"gerbers", "job.json"} and not p.name.startswith(".")
+            } == {p.name for p in (stage / name).iterdir()}
         for file in stage.rglob("*"):
             if file.is_file():
                 assert (
                     JOB / file.relative_to(stage)
                 ).read_bytes() == file.read_bytes(), file
-        assert {
-            p.name
-            for p in (JOB / "hybrid").iterdir()
-            if p.name not in {"gerbers", "job.json"} and not p.name.startswith(".")
-        } == {p.name for p in (stage / "hybrid").iterdir()}
-        print("Full and Hybrid panel variants verified.")
+        print("Full, Hybrid and Low-fee panel variants verified.")
 
 
 if __name__ == "__main__":

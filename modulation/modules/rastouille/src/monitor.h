@@ -84,6 +84,9 @@ struct Press {
                 m.edit(i,-1);
             } else if (repeat && !routed && !chord && !choosing && held < 400) {
                 c.mode = Mode((c.mode+1)%ModeCount);
+#ifdef RASTOUILLE_ENV10
+                c.wide = false;  // Require an explicit selection on each mode change.
+#endif
                 m.edit(i,-1);
             }
         }
