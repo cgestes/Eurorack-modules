@@ -11,6 +11,8 @@
   python3 -m unittest discover -s tools     # the layout rules, BOMs, board IDs, shared code, Rackapp copies
   ```
 
+  A [commit hook](.githooks/pre-commit) runs them for you, and the Gerber check only when factory files are staged. Turn it on once per clone with `git config core.hooksPath .githooks`. Fix what it reports rather than using `--no-verify`.
+
   Stale Rackapp copies, or an edited module guide or picture: [rebuild them](rack/README.md#player-pages).
 - **After sending an order to a fab, or hearing back about one, record it** in the subject's `production/history/`. Follow [fabrication history](REPOSITORY-LAYOUT.md#4-fabrication-history) and the [Doseur run](mixers/production/history/README.md).
 - [README.md](README.md) shows how the repo is organised.

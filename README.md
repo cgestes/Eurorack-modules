@@ -22,6 +22,8 @@ python3 tools/gerbers.py --check
 
 Upload the ZIP inside the chosen job folder. Add that job's BOM and CPL separately for assembly. See [repository layout and release conventions](REPOSITORY-LAYOUT.md) for naming, revisions, prototypes and fabrication history.
 
+Before your first commit, turn on the checks that run at each commit: `git config core.hooksPath .githooks`. They need Python 3.11 or newer.
+
 ## Collections and design guides
 
 - [NLC collection](NLC/README.md): Nonlinearcircuits-based modules, with their CAD, panels, BOMs, previews, build tools and reviews.

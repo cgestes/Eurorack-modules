@@ -1,0 +1,28 @@
+#!/bin/sh
+# Runs the repository checks before each commit.
+# Turn it on once per clone:  git config core.hooksPath .githooks
+# It reads the files on disk, so stage everything the commit needs.
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+# Editors and Git apps may start hooks with macOS's own, older Python.
+for python in python3 /opt/homebrew/bin/python3 /usr/local/bin/python3 none; do
+  "$python" -c 'import tomllib' 2>/dev/null && break
+done
+if [ "$python" = none ]; then
+  echo "pre-commit: the checks need Python 3.11 or newer" >&2
+  exit 1
+fi
+
+check() {
+  output=$("$python" "$@" 2>&1 >/dev/null) && return  # keep the errors only
+  printf '%s\n\npre-commit: commit stopped, this check failed:\n  python3 %s\n' "$output" "$*" >&2
+  exit 1
+}
+
+check -m unittest discover -s tools
+
+# Takes a few seconds, and only factory files can change its result.
+if git diff --cached --name-only --no-renames | grep -qE '(^|/)production/|^tools/gerbers\.py$'; then
+  check tools/gerbers.py --check
+fi

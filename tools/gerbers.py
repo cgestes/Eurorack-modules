@@ -7,6 +7,7 @@ import json
 import os
 import tempfile
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
@@ -185,9 +186,15 @@ def main():
         jobs = select(args.jobs)
         if not jobs:
             parser.error("No job manifests found")
-        for job in jobs:
-            result = job if args.list else build(job, check=args.check)
-            print(result.relative_to(ROOT))
+        # Compression and hashing release the GIL, so threads run side by side.
+        with ThreadPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
+            results = (
+                jobs
+                if args.list
+                else pool.map(lambda job: build(job, check=args.check), jobs)
+            )
+            for result in results:
+                print(result.relative_to(ROOT))
         print(
             len(jobs),
             "jobs",
