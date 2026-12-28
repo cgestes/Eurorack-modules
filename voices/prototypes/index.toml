@@ -2,13 +2,14 @@
 id = "forge"
 title = "Forge · 54 HP wavetable and phase modulation voice"
 file = "forge.html"
-modules = []
+default_for = ["forge"]
+modules = ["forge"]
 
 [[pages]]
 id = "forge-wavetables"
 title = "Forge · Wavetable listening study"
 file = "forge-wavetables.html"
-modules = []
+modules = ["forge"]
 
 [[pages]]
 id = "chimere"

@@ -1,0 +1,26 @@
+id = "forge"
+name = "Forge"
+family = "forge"
+hp = 54
+mm = 274.02
+collection = "own"
+stage = "playable"
+desc = "A complex oscillator with two wavetable oscillators, a phase modulator, a clean sub and twin resonators."
+rack = "The rack shows the 54 HP panel at scale. Open Prototypes to play Forge, change the four levers and compare patches."
+next = "Print the fit sheets and test the fader caps, push travel, switch orientation and LCD clearance in a patched rack."
+hardware = "Physical layout study with candidate parts. No electronics board or fabrication release."
+goesWith = "BAMBAM for percussion or an external strike source"
+links = [["Play Forge", "prototypes/voices/forge.html#panel"], ["Hear Cascade", "prototypes/voices/forge.html#cascade"]]
+
+[[documents]]
+id = "forge-panel"
+title = "Panel and fit"
+path = "README.md"
+
+[[pictures]]
+path = "panel-assembled.png"
+caption = "Forge with Arc weld on the Routes screen"
+
+[[pictures]]
+path = "panel-bare.png"
+caption = "Permanent legends and provisional apertures"

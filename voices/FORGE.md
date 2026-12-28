@@ -2,13 +2,13 @@
 
 [Play the 54 HP rack](prototypes/forge.html) · [See the panel](prototypes/media/forge-panel.png) · [Open the editor](prototypes/forge.html#editor) · [Hear PM Wave](prototypes/media/forge-pm-wave.wav) · [Hear four sounds](prototypes/media/forge-expanded.wav) · [Original six patches](prototypes/media/forge-six-patches.wav) · [Chimère](prototypes/chimere.html)
 
-Press **Play loop** to hear **Neuro · Split pulse**. A starts as a triangle. B starts as a pulse. Turn **Shape B** between 75% and 100% and watch the pulse narrow. Sweep **PM Wave** with the third silver encoder to change the waveform bending A’s phase. Switch on **Follow module selection** for complete patches. Leave it off to keep your current CV connections as you change sounds.
+Press **Play loop** to hear **Neuro · Split pulse**. A starts as a triangle. B starts as a pulse. Turn **Shape B** between 75% and 100% and watch the pulse narrow. Sweep **PM Wave** with the third push encoder to change the waveform bending A’s phase. Switch on **Follow module selection** for complete patches. Leave it off to keep your current CV connections as you change sounds.
 
 ## Four routing switches
 
 [Open the routing panel](prototypes/forge.html#panel) · [See the panel](prototypes/media/forge-panel-routes.png) · [Hear both patches](prototypes/media/forge-routes.wav)
 
-Press **Path** to see all four connections. Tap a lit key to step through its three positions or tap the glass to choose any position directly. Graph and Editor share those selectors. Each of the four keys has its own 5 ms crossfade, so you can change another connection while the first one settles. The oscillators and delay memories keep running through all 81 combinations.
+Press **Path** to see all four connections. Drag a metal toggle up or down, tap a printed position or use the arrow keys. The enlarged screen, Graph and Editor share the same selectors. Each of the four switches has its own 5 ms crossfade, so you can change another connection while the first one settles. The oscillators and delay memories keep running through all 81 combinations.
 
 The [5.52-second comparison](prototypes/media/forge-routes.wav) plays the same DnB pattern through **Upper** twice. The links below open the full rack with each patch’s own pattern and modulation.
 
@@ -19,14 +19,14 @@ The [5.52-second comparison](prototypes/media/forge-routes.wav) plays the same D
 
 To isolate the effect of the switches, open [Split pulse with different wiring](prototypes/forge.html#routing) and listen at **Upper**. The [graph](prototypes/media/forge-routing.png) shows A ↔ B, Cross, Pre and Wet only. Choose **Reload** under Module to restore the original wiring while the pattern plays. The oscillator settings, levels and CV connections stay the same.
 
-| Key | First position | Second position | Third position |
+| Toggle | Up | Centre | Down |
 |---|---|---|---|
 | MOD | **C → B → A** sends C into B’s phase. | **B → A ← C** lets B and C bend A independently. | **A ↔ B** sends the previous sample of A into B and parks C. |
 | RING | **PAR** feeds both resonators in parallel. | **SER** feeds R1 into R2 before the R1 fader. | **XFB** feeds each damped return into the other delay. Each receiving line sets its own feedback sign and amount. |
 | DRIVE | **PRE** saturates Excite before the dry and delay paths split. | **MID** saturates the Wet blend before EQ. | **POST** saturates after EQ. |
 | NOISE | **MIX** adds noise to Excite. | **PM** sends noise to A’s phase. | **WET** feeds only the delay input, after the dry split. Raise Wet to hear it. |
 
-**MOD** keeps PM Index and PM Wave on B → A. The second depth knob and its CV jack follow the switch, reading C → B, C → A or A → B. Their value stays in place. Both sides of A ↔ B use pre-fader samples. Muting B stops the exchange.
+**MOD** keeps PM Index and PM Wave on B → A. The **PM 1** knob and jack set the depth of B → A. The **PM 2** knob and jack follow MOD. The display identifies the active path as C → B, C → A or A → B. Their value stays in place. Both sides of A ↔ B use pre-fader samples. Muting B stops the exchange.
 
 **RING** changes the delay connections. The A × B product and its Add/Fade control stay independent. The Ring tap hears the Wet blend. **DRIVE** moves saturation only. The output filters and the Self PM tap always follow it. **NOISE** keeps the same level, colour and decay in every position and leaves the separate Strike burst alone.
 
@@ -80,9 +80,11 @@ The [9.6-second Ghost B comparison](prototypes/media/forge-pm-wave.wav) repeats 
 
 ## Front panel
 
-The **Rack**, **Editor** and **Graph** buttons change the layout while one audio engine keeps running. The [editor](prototypes/media/forge.png) exposes the full set of parameters together. Rack follows the BAMBAM Scope layout with a 95 × 54 mm screen over five silver push encoders. On a phone, swipe across the panel or use Mixer and Screen. Enlarge gives extra room for adjustments.
+The **Rack**, **Editor** and **Graph** buttons change the layout while one audio engine keeps running. The [editor](prototypes/media/forge.png) exposes the full set of parameters together. Rack follows the BAMBAM Scope layout with a 95.04 × 53.86 mm screen over five push encoders. On a phone, swipe across the panel or use Mixer and Screen. Enlarge gives extra room for adjustments.
 
 The nine faders and fourteen black pots stay in place on every page. The first pot row shapes the oscillator pair and sets the depths of the selected modulation paths. The second row tunes the resonator, blends its returns and shapes the EQ and drive. Tap a knob or a fader cap for precise entry. Turn a control by dragging vertically. Shift slows the movement. Tap the fader track to jump to a level. The screen reports the last control touched.
+
+**Pickup** keeps the knobs, sliders and levers in place when you load a module. The engine plays the stored values immediately. Drag a control and follow the arrow on the LCD. When you reach the stored value, the control takes over. A star on Routes shows a lever that differs from the patch. Move it to a new detent to change the sound. **Align** moves all the simulated controls to their targets without affecting the sound. Its number counts the controls left to match.
 
 **Press a key under the encoders** to select a page. Read across the display and turn the encoder below each column. Tap a switch setting to change it. Hold the Play page key for 550 ms or click **Map Play** to assign five favourites. This map follows you across patch loads and is saved locally when browser storage is available.
 
@@ -96,7 +98,7 @@ The nine faders and fourteen black pots stay in place on every page. The first p
 | Tone | Damp | Q | EQ link | High gain | Upper trim |
 | Path | Strike | Ring | EQ | Drive | Sub |
 
-**Wave** opens the waveform overview. **Path** opens Routes and assigns the five encoders to the path switches. Tapping any of the four lit routing keys also opens Routes and keeps your current encoder assignments. **View** cycles through seven screens. The note, gate, bar number and step follow playback. While stopped, the display previews a short render near the first note. Use **Choke** during playback to clear both delay memories.
+**Wave** opens the waveform overview. **Path** opens Routes and assigns the five encoders to the path switches. Moving any of the four toggles also opens Routes and keeps your current encoder assignments. **View** cycles through seven screens. The note, gate, bar number and step follow playback. While stopped, the display previews a short render near the first note. Use **Choke** during playback to clear both delay memories.
 
 | Screen | Signal |
 |---|---|
@@ -116,7 +118,7 @@ Tap the glass or **Expand screen**. On Voice and Stages, tap or drag the plot to
 
 Tap the **Osc** trace. Pull **OSC A** and **OSC B** down to zero, leaving **A × B** up. The oscillators still run and multiply. Sweep **C → B**, then **C Ratio** to move the sidebands. Lower **A × B** to zero and the oscillator tap goes silent. C has no direct audio path.
 
-All nine faders have meters and accept CV. Drag vertically, use the arrows for small steps or tap a value to enter a percentage. Right-click a fader or choose **Patch CV** from its value dialog. The dot shows the modulated value. In Editor, double-click restores the setting from the loaded module.
+All nine faders have meters and accept CV. Drag vertically, use the arrows for small steps or tap a value to enter a percentage. Right-click a fader or choose **Patch CV** from its value dialog. Levels shows the modulated values. The editor also marks them with a dot. In Editor, double-click restores the setting from the loaded module.
 
 | Fader | Signal |
 |---|---|
@@ -251,7 +253,7 @@ The [16.55-second comparison](prototypes/media/forge-six-patches.wav) uses the s
 
 The first five traces follow the upper path in order. Sub runs in parallel. Each trace samples a 21 ms window from its signal at a reduced display rate. These are listening aids. The taps have different fixed monitor gains. Bypass Drive leaves the final high-pass in place. Bypass Ring removes the return while the feedback memory continues to run.
 
-**Patch CV** by tapping an input jack or right-clicking a knob or fader. Choose a clocked waveform, a note decay or the kick envelope, then set signed depth. Dots show moving values. B Ratio has discrete intervals and a separate fine offset. Shift-drag for precision. In Editor, double-click restores that control’s patch value. Each Reload restores the settings from its menu. Module Reload also restores modulation when Follow is on. Store followed by A–D saves a sound in browser storage when available.
+**Patch CV** by tapping an input jack or right-clicking a knob or fader. Choose a clocked waveform, a note decay or the kick envelope, then set signed depth. Editor dots show moving values. B Ratio has discrete intervals and a separate fine offset. Shift-drag for precision. In Editor, double-click restores that control’s patch value. Each Reload restores the settings from its menu. Module Reload also restores modulation when Follow is on. Store followed by A–D saves a sound in browser storage when available.
 
 **Rack** includes the selected BAMBAM backing. Punch leaves bass to Forge. Full lets BAMBAM carry the bass and removes Forge’s sine from Rack only. Voice is the complete instrument. Upper and Sub isolate the module outputs. WAV prints the selected monitor for two bars at 48 kHz mono before Level. A manual movement is captured at its current setting.
 
@@ -263,20 +265,23 @@ The first hardware decision is whether the inharmonic PM and unison survive the 
 
 ## Fit study
 
-The rack drawing is 54 HP × 3U, or 274.02 × 128.50 mm. The four screw centres are at X = 7.50 and 266.58 mm, Y = 3.00 and 125.50 mm. The screen opening starts at X = 172 and Y = 11 mm. The five 10 mm encoders sit on 19 mm centres. The display opening leaves 7.02 mm on the right. A real screen needs additional room for its frame, connection and mounting.
+[Panel parts and switch contacts](modules/forge/README.md) · [Print the 1:1 fit pack](modules/forge/output/pdf/Forge-fit.pdf) · [Bare front](modules/forge/panel-bare.png) · [Control map](modules/forge/control-map.csv)
 
-**Plug test** draws 10 mm heads in every socket. In Rack, print the browser page at 100% on A4 landscape with headers and footers off. Verify the 50 mm line with a ruler. Try both rows of pots with real cables plugged in and a hand on the encoders.
+The 54 HP × 3U plate is 274.02 × 128.50 mm. The four mounting slots sit at X = 7.50 and 266.58 mm, Y = 3.00 and 125.50 mm. The display window starts at X = 171.05, Y = 13.93 mm. Five push encoders on 19.008 mm centres line up with the five readouts.
 
-| Closest edges in the drawing | Gap |
+**Bare panel** hides removable hardware to expose the openings and fixed lettering. **Plug test** draws 10 mm heads in every socket. Print on A4 landscape at 100% and verify the 50 mm line with a ruler.
+
+| Closest edges in the drawing | Nominal gap |
 |---|---:|
-| Two rotary caps, including the encoders | 9.00 mm |
-| A moving fader cap and its nearest control over 30 mm of travel | 9.10 mm |
-| Rotary cap and a 10 mm plug | 11.73 mm |
-| Two routing keys | 2.10 mm |
-| Routing key and rotary cap | 5.05 mm |
+| Two rotary caps | 8.05 mm |
+| Moving fader cap and its nearest control over 20 mm of travel | 9.37 mm |
+| Rotary cap and a 10 mm plug | 13.73 mm |
+| Two toggle envelopes | 10.10 mm |
+| Toggle envelope and rotary cap | 6.63 mm |
 | Two 10 mm plugs | 2.75 mm |
+| Display housing and encoder reserves behind the front | 0.95 mm |
 
-These are projected gaps. Finger clearance, rear bodies, fader carriage space, display mounting and rail fit need physical tests. Recall in the simulator moves the pointers and faders immediately. A physical design would need a way to reconcile preset values with control positions, such as pickup. The controller, scan noise and real-time signal path still need bench work.
+These are projected gaps. Check grip, plug clearance, full travel, the display flex and mounting tolerances with real parts. The controller, scan noise and real-time signal path still need bench work.
 
 ## Verification
 
@@ -287,6 +292,7 @@ node voices/prototypes/tests/forge-check.mjs --meter --write
 node voices/prototypes/src/forge-wavetables/build.mjs
 node voices/prototypes/tests/forge-wavetables.cjs --write
 node voices/prototypes/tests/forge-panel.cjs --write
+node voices/modules/forge/panel.cjs
 node voices/prototypes/tests/forge-graph.cjs --write
 node voices/prototypes/tests/forge-routing.cjs --write
 node voices/prototypes/tests/forge-browser.cjs --write

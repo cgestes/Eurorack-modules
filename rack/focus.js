@@ -594,7 +594,7 @@ function views(m) {
   });
 }
 
-const KINDS = [['jack', 'Jacks'], ['pot', 'Knobs'], ['switch', 'Switches'], ['button', 'Buttons'], ['led', 'Lights']];
+const KINDS = [['jack', 'Jacks'], ['pot', 'Knobs'], ['fader', 'Faders'], ['encoder', 'Encoders'], ['switch', 'Switches'], ['button', 'Buttons'], ['display', 'Displays'], ['led', 'Lights']];
 function panel(m) {
   const map = controlsOf(m), known = new Set(KINDS.map(k => k[0]));
   const groups = [...KINDS, ['other', 'Other holes']].map(([kind, name]) => [name, map.list.filter(c => kind === 'other' ? !known.has(c[0]) : c[0] === kind)]).filter(g => g[1].length);

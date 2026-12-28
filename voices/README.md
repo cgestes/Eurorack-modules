@@ -2,7 +2,7 @@
 
 **[Play Forge](prototypes/forge.html)** · [Panel and patch guide](FORGE.md) · [Editor](prototypes/forge.html#editor) · [Signal graph](prototypes/forge.html#graph) · [Try all four routing switches](prototypes/forge.html#routing) · [Panel preview](prototypes/media/forge-panel-routes.png)
 
-Open [Industrial · Arc weld](prototypes/forge.html#panel) or [Neuro · Cascade](prototypes/forge.html#cascade) to see the signal paths on the rack. Tap the display to change the wiring as you play. [Hear the two patches on the same pattern](prototypes/media/forge-routes.wav).
+Open [Industrial · Arc weld](prototypes/forge.html#panel) or [Neuro · Cascade](prototypes/forge.html#cascade) to see the signal paths on the rack. Drag the toggle levers or tap their labels as you play. [Panel parts](modules/forge/README.md) · [Print at 1:1](modules/forge/output/pdf/Forge-fit.pdf) · [Hear the two patches on the same pattern](prototypes/media/forge-routes.wav).
 
 [Compare wavetables](prototypes/forge-wavetables.html) at matched loudness, then choose **Open in Forge** to keep playing the same sound. For a direct start, try [Vowel on A](prototypes/forge.html#vowel), [Hollow through phase modulation](prototypes/forge.html#hollow) or [Teeth through the ring product](prototypes/forge.html#teeth).
 

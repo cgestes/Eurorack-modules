@@ -88,6 +88,7 @@ def jobs():
     for name, repo in TOIL_REPOS.items():
         yield name, lambda name=name, repo=repo: flat(TOIL / repo / "PanelDesign" / f"{name}-fitted.png")
     yield "tapage", lambda: flat(REPO / "clocks/modules/tapage/Tapage-10HP.png")
+    yield "forge", lambda: flat(REPO / "voices/modules/forge/panel-assembled.png")
     yield "nocturne", lambda: flat(REPO / "clocks/modules/nocturne/Nocturne-8HP.png")
     # Written by melody/modules/detonneur/tests/browser.cjs --write.
     for name in ("detonneur", "derailleur"):

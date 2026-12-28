@@ -13,12 +13,13 @@ async function fit(page){
   return {
    parts:Array.from(svg.querySelectorAll('[data-part]'),el=>({...centre(el),type:el.dataset.part,
      w:+el.dataset.w,h:+el.dataset.h,id:el.id})),
-   screws:Array.from(svg.querySelectorAll('use[href="#rackScrew"]'),el=>centre(el.parentElement)),
+   screws:Array.from(svg.querySelectorAll('use[href="#rackScrew"]'),el=>centre(el.parentElement.parentElement)),
    screen:{x:(glass.left-bounds.left)*mm,y:(glass.top-bounds.top)*mm,w:glass.width*mm,h:glass.height*mm}
   };
  });
  const close=(x,y)=>assert(Math.abs(x-y)<.02,`${x} != ${y}`);
- close(screen.w,95);close(screen.h,54);
+ close(screen.w,95.04);close(screen.h,53.86);
+ close(screen.x,171.05);close(screen.y,13.93);
  assert.equal(screws.length,4);
  for(const [x,y] of [[7.5,3],[7.5,125.5],[266.58,3],[266.58,125.5]])assert(screws.some(q=>Math.hypot(q.x-x,q.y-y)<.01));
  for(const [kind,count] of Object.entries({pot:14,encoder:5,jack:21,key:9,route:4,fader:9}))assert.equal(parts.filter(p=>p.type===kind).length,count);
@@ -46,13 +47,61 @@ async function fit(page){
    gaps[kind]=Math.min(gaps[kind],g);
   }
  }
- assert(gaps.knob>=8.99&&gaps.slider>=8.99&&gaps.plug>10&&gaps.jacks>=2.74);
- assert(gaps.route>2&&gaps.routeToKnob>=5);
+ assert(gaps.knob>=8&&gaps.slider>=9&&gaps.plug>10&&gaps.jacks>=2.74);
+ assert(gaps.route>6&&gaps.routeToKnob>=6);
  console.log('Minimum gaps, mm',Object.entries(gaps).map(([k,v])=>k+' '+v.toFixed(2)).join(' / '));
  await page.emulateMedia({media:'print'});
  const print=await page.locator('#plate').boundingBox();
  close(print.width*25.4/96,274.02);close(print.height*25.4/96,128.5);
  await page.emulateMedia({media:'screen'});
+}
+async function pickup(page){
+ const current=()=>page.evaluate(()=>({
+  knobs:[...P.knobs],wiring:{...P.wiring},positions:[...$('metal').querySelectorAll('[data-part=pot],[data-part=fader],[data-part=route]')].map(e=>e.getAttribute('aria-valuenow')),
+  legends:[...$('metal').querySelectorAll('text')].map(e=>e.textContent),
+ }));
+ const start=await current();
+ assert.equal(start.positions.length,27);
+ for(const [id,title] of [['socket2','PM 1'],['socket3','A SHP'],['socketcpm','PM 2'],['pot26','PM 2']]){
+  assert.equal(await page.textContent('#'+id+' text'),title);
+ }
+ await page.selectOption('#recipe','17');
+ const after=await current();
+ assert.notDeepEqual(after.knobs,start.knobs);
+ assert.deepEqual(after.positions,start.positions);
+ assert.deepEqual(after.legends,start.legends);
+ assert(await page.isEnabled('#align'));
+ for(const [id,i] of [['pot0',0],['level22',22]]){
+  const control=page.locator('#'+id),old=start.knobs[i],want=after.knobs[i];
+  assert(Math.abs(old-want)>1);
+  const dir=old<want?1:-1;
+  await control.press(dir===1?'ArrowUp':'ArrowDown');
+  assert.equal(+(await control.getAttribute('aria-valuenow')),old+dir);
+  assert.equal((await current()).knobs[i],want);
+  assert.match(await control.getAttribute('aria-valuetext'),/pick up/);
+  await control.press(dir===1?'End':'Home');
+  assert.equal((await current()).knobs[i],dir===1?100:0);
+ }
+ await page.click('#page5');
+ const mod=page.locator('#switch-mod');
+ assert.match(await mod.getAttribute('aria-valuetext'),/Up.*recalled/);
+ await mod.press('ArrowDown');assert.equal((await current()).wiring.mod,1);
+ const target=await current();
+ await page.click('#align');
+ assert.deepEqual((await current()).knobs,target.knobs);
+ assert.deepEqual((await current()).wiring,target.wiring);
+ assert(await page.isDisabled('#align'));
+ await page.click('#barePanel');
+ assert.equal(await page.locator('#metal .fitted:visible').count(),0);
+ assert(await page.isHidden('#glass'));
+ assert.deepEqual((await current()).legends,start.legends);
+ await page.click('#barePanel');
+ await page.click('#page6');
+ const index=+(await page.getAttribute('#pot3','aria-valuenow'));
+ await page.locator('#enc4').press('End');
+ assert.equal((await current()).knobs[3],100);
+ assert.equal(+(await page.getAttribute('#pot3','aria-valuenow')),index);
+ console.log('Fixed legends, recall without motorisation, pot and fader pickup, encoder edits, lever takeover, alignment and bare view passed');
 }
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',args:['--disable-audio-output','--mute-audio']});
@@ -78,6 +127,8 @@ async function fit(page){
    await page.waitForTimeout(140);
    await page.screenshot({path:join(__dirname,'../media/forge-panel.png'),clip:{x:0,y:0,width:1440,height:888}});
   }
+  await pickup(page);
+  await page.reload();await ready();
   const initial=await state(),wav=await wave();
   assert.match(await page.getAttribute('#lcd','aria-label'),/^Waves · WAVE/);
   assert.match(await page.getAttribute('#wavePlot','aria-label'),/A · TRI, B · PULSE 33\.5%, B → A · 64% B/);

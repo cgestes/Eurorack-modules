@@ -447,14 +447,14 @@ button.lane:focus-visible{outline-offset:-2px}
 #metal [role=slider]{cursor:ns-resize;touch-action:pan-x}
 #metal .halo{opacity:0;pointer-events:none}
 #metal [data-part]:hover .halo,#metal [data-part]:focus-visible .halo{opacity:.94}
-#metal .lamp{opacity:.14}
-#metal [aria-pressed=true] .lamp,#metal .lit .lamp{opacity:1}
 #metal .plug{display:none}
 #metal.plugged .plug{display:block}
-#metal .pressFace{fill:url(#keycap)}
-#metal [aria-pressed=true] .pressFace,#metal .lit .pressFace{fill:var(--lamp)}
-#metal [aria-pressed=true] .symbol,#metal .lit .symbol{fill:#130e0a}
+#metal .pressFace{fill:#4a3922}
+#metal [aria-pressed=true] .pressFace,#metal .lit .pressFace{fill:#ffd17e;filter:drop-shadow(0 0 .64px #ffae46)}
 #metal .pressed .pressFace{fill:#ffc06d}
+#metal [data-stop]:hover text{fill:#ffc362}
+#plate.bare #glass,#plate.bare .fitted{display:none}
+#plate.bare #metal{pointer-events:none}
 #glass{padding:0;position:absolute;display:block;background:#050d0d;cursor:zoom-in;border:none;border-radius:1cqw;overflow:hidden}
 #lcd,#scopeLarge{display:block;width:100%;height:auto}
 #rackTools{justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 12px;background:#1a1d1e;border:1px solid #383b3c;border-radius:0 0 8px 8px}
@@ -475,7 +475,6 @@ button.lane:focus-visible{outline-offset:-2px}
  #scopeDialog.routing #routeBar{margin:0}
  #scopeDialog.routing .toolKeys{gap:4px}
 }
-#metal [data-part=route] .routeLamp[opacity="1"]{filter:drop-shadow(0 0 .45px currentColor)}
 #measure{font:12px var(--mono);color:#89ead5}
 #options select{padding:7px;grid-column:span 2}
 @media(max-width:1110px){
@@ -508,7 +507,7 @@ button.lane:focus-visible{outline-offset:-2px}
  #rackLevel input{min-width:54px}
  #rackTransport #play:before{display:none}
  #rackStudy #hint{font-size:12px}
- .toolKeys{gap:4px}#rackTools .toolKeys{display:grid;grid-template-columns:repeat(4,1fr);width:100%}#rackTools #scopeZoom{grid-column:span 2}
+ .toolKeys{gap:4px}#rackTools .toolKeys{display:grid;grid-template-columns:repeat(4,1fr);width:100%}#rackTools #scopeZoom{grid-column:auto}
  #railBed{min-width:914px}
  #rackIO .xPatch{gap:5px}
  #rackIO .socket{flex:1 1 100%;min-width:0}
@@ -726,7 +725,7 @@ button.lane:focus-visible{outline-offset:-2px}
   <div id="rackHint"></div>
   <div class="toolKeys">
    <button id="goMix">Mixer</button><button id="goScreen">Screen</button><button id="goView">View ↻</button>
-   <button id="playMap">Map Play</button><button id="plugTest" aria-pressed="false">Plug test</button>
+   <button id="playMap">Map Play</button><button id="align" disabled>Aligned</button><button id="barePanel" aria-pressed="false">Bare panel</button><button id="plugTest" aria-pressed="false">Plug test</button>
    <button id="scopeZoom">Expand screen</button><button id="rackZoom" aria-pressed="false">Enlarge ↗</button>
   </div>
  </div>
@@ -1682,7 +1681,7 @@ const jackMonitor=[6,7,1],firstOut=jackSpecs.length-jackMonitor.length;
 const jackDesc=i=>typeof jackSpecs[i][1]==='number'?control[jackSpecs[i][1]][3]:jackSpecs[i][1];
 const unit=(v,suffix)=>(v>0?'+':'')+v+suffix;
 // The same four physical switches drive the LCD, editor, graph and comparisons.
-// Index order is the order of the three lamps on each panel key.
+// Index order follows the DW2 lever from top to bottom.
 const wiringControls={
  mod:{color:'#78ebce',caps:['C→B','C→A','A⇄B'],choices:['C→B→A','B→A←C','A⇄B'],
   names:['C → B → A','B → A ← C','A ↔ B'],
@@ -1700,7 +1699,8 @@ const wiringControls={
 const depthNames=['C → B','C → A','A → B'];
 const controlName=i=>i===26?depthNames[P.wiring.mod]:control[i][0];
 function setWiring(id,index){
- if(P.wiring[id]===index)return;
+ rackUI.align(id);
+ if(P.wiring[id]===index){rackUI.refresh();return}
  P.wiring[id]=index;rackUI.select(id);edit();
  const spec=wiringControls[id];
  setHint(id.toUpperCase()+' · '+spec.names[index]+' — '+spec.hints[index]);
@@ -1719,24 +1719,16 @@ function buildSwitches(){
 }
 function paintSwitches(){
  for(const [id,spec] of Object.entries(wiringControls)){
-  const n=P.wiring[id],key=$('switch-'+id);
-  press('route-'+id,n);
-  key.querySelector('.capText').textContent=spec.caps[n];
-  key.querySelectorAll('.routeLamp').forEach((lamp,i)=>lamp.setAttribute('opacity',i===n?1:.15));
-  const title=id.toUpperCase()+' · '+spec.names[n];
-  key.setAttribute('aria-label',title);
-  key.querySelector('title').textContent=title+' — '+spec.hints[n]+' Tap to cycle.';
+  press('route-'+id,P.wiring[id]);
+  rackUI.updateToggle(id);
  }
  const name=controlName(26),bypass=P.wiring.mod===2;
  $('label26').textContent=name;
  $('knob26').setAttribute('aria-label',name);
  $('read26').setAttribute('aria-label','Set '+name);
- $('pot26').querySelector('.potName text').textContent=name;
  const jack=$('socketcpm');
- jack.querySelector('text').textContent=name;
  jack.querySelector('title').textContent=name;
  jack.setAttribute('aria-label',name);
- $('pot25').querySelector('.potName text').textContent=bypass?'C IDLE':'C RATIO';
  $('label25').textContent=bypass?'C IDLE':'C RATIO';
 }
 
@@ -2612,9 +2604,10 @@ function showKnob(i){
  el.setAttribute('aria-valuenow',v);el.setAttribute('aria-valuetext',txt);
 }
 let tipTimer;
-function adjust(i,v){
+function adjust(i,v,keepPosition=false){
  const [,lo,hi,hint]=control[i],name=controlName(i);
  if(i===36&&!P.knobs[35]){P.knobs[35]=1;showKnob(35)}
+ if(!keepPosition)rackUI.align(i);
  P.knobs[i]=Math.round(clip(v,lo,hi));showKnob(i);
  if(i===18||i===35||i===36)updateSplit();
  edited=true;changed(true);setHint(hint+' · '+display(i,P.knobs[i]));
@@ -2763,16 +2756,17 @@ function openJack(i){
 $('close').onclick=()=>$('modal').close();
 $('guide').onclick=()=>modal('Inside Forge',`
 <p><b>Graph.</b> Choose a block for its function, settings and a listening tap. Focus follows its inputs and sends. Modulation traces the note, gate and patched CV. Dotted routes are off. Values show base settings when stopped and include modulation during playback. A white dot marks a solo tap. Monitor changes also affect WAV export.</p>
-<p><b>Routing.</b> Tap any of the four lit keys above View and Choke to cycle its three positions. Press Path to see the four connections. Tap the screen to select any position. The meters show the second phase send, wet return, change from saturation and noise level. Try Industrial · Arc weld for crossed feedback or Neuro · Cascade for two delays in series. Wiring follows the module and is stored in slots A–D. You can compare and copy each switch separately.</p>
+<p><b>Routing.</b> Drag a metal toggle up or down or tap its printed position. PM 1 sets B → A. PM 2 follows MOD. Press Path to see the four connections. Tap the screen to select any position. The meters show the second phase send, wet return, change from saturation and noise level. Try Industrial · Arc weld for crossed feedback or Neuro · Cascade for two delays in series. Wiring follows the module and is stored in slots A–D. You can compare and copy each switch separately.</p>
+<p><b>Pickup.</b> Recalling a module keeps the physical pointers, faders and levers where you left them. Move a pot or fader to the displayed target to take over. An asterisk marks a recalled route that differs from its lever. Moving the lever selects its new position. Align simulates matching every control by hand.</p>
 <p><b>Mod.</b> B → A always uses PM Index. The second depth knob and its CV move between C → B, C → A and A → B. The last position uses A one sample late and parks oscillator C.</p>
 <p><b>Ring.</b> Parallel sends the same signal to both lines. Series feeds R1 into R2 before the R1 fader. Cross feeds each damped return into the other delay using the receiving delay’s signed Regen.</p>
 <p><b>Drive.</b> Pre saturates Excite before the dry split. Mid saturates the Wet blend before EQ. Post saturates after EQ. The output filters and Self PM tap stay after all three positions.</p>
 <p><b>Noise.</b> Audio joins Excite. PM bends oscillator A instead. Wet only feeds the delay input after the dry split. Raise Noise and Wet, then try changing Ring. Strike’s short burst stays independent.</p>
-<p><b>54 HP rack.</b> Drag a pot, fader or silver encoder up and down. Shift slows the movement. Tap a knob or a fader cap for an exact value, right-click for CV. Tap a jack to patch it or listen at an output. View cycles the screen. Tap the glass for a larger display. Freeze a waveform to inspect one instant while the voice keeps running.</p>
+<p><b>54 HP rack.</b> Drag a pot, fader or push encoder up and down. Shift slows the movement. Tap a knob or a fader cap for an exact value, right-click for CV. Tap a jack to patch it or listen at an output. View cycles the screen. Tap the glass for a larger display. Freeze a waveform to inspect one instant while the voice keeps running.</p>
 <p><b>Wave.</b> Turn encoders 1 and 2 to choose a bank independently for A and B. Tap either encoder or Shape knob for the bank picker and its live waveform. Drag the black Shape knobs or patch A SHP and B SHP to scan. Encoder 4 adjusts B Fine. Encoder 5 sets PM Index.</p>
 <p><b>Wave banks.</b> Pair is the original sine to saw range. Classic sweeps from sine through triangle, saw and square to a 12.5% pulse. Vowel, Hollow and Teeth each have 33 frames. With Follow on, try DnB · Vowel, Brostep · Hollow and Industrial · Teeth with their matching patterns. Tap Upper to hear them alone.</p>
 <p><b>PM Wave.</b> Encoder 3 blends B’s sine into its shaped waveform before the B fader. PM Index sets how far this bends A. With Follow on, try Ghost B. B’s fader and the product are down, so changes to Shape B reach the output only through phase modulation. The Waves display shows the three curves over one cycle before phase changes. Press View for the actual outputs.</p>
-<p><b>Seven pages.</b> The bottom of the display labels the five silver encoders. Turn them to edit. Tap an on/off setting to toggle it. Hold the Play page key or choose Map Play to assign favourites. Wave, Pitch, Voice, Body, Tone and Path stay fixed. The Editor view exposes all settings at once. Switching layouts keeps the sound, patching and clock intact.</p>
+<p><b>Seven pages.</b> The bottom of the display labels the five push encoders. Turn them to edit. Tap an on/off setting to toggle it. Hold the Play page key or choose Map Play to assign favourites. Wave, Pitch, Voice, Body, Tone and Path stay fixed. The Editor view exposes all settings at once. Switching layouts keeps the sound, patching and clock intact.</p>
 <p><b>Forge.</b> Nine faders set the source and return levels. Osc Bus scales A, B and A × B together. In Add, these three levels are independent. Fade reduces A and B as the product rises. C can modulate B or A. It has no direct fader. The B fader leaves B → A modulation intact. Tap a value for precise input. Enable Follow for the full patch demonstrations. Try Split pulse for the shape controls, Sidebands for the mixer, Fracture for noise and detuned delay, Throat for C → B, Rivet for ringing steel, and Shear for short repeatable attacks.</p>
 <p><b>Excitation.</b> Noise has its own level, colour and decay. Length at Gate sustains. A × B multiplies the oscillators. Self PM feeds the previous filtered upper sample into A. Turn it up gradually. Phase Reset restarts the upper oscillators on each gate.</p>
 <p><b>Resonators.</b> Wet blends in the sum of the independent R1 and R2 returns. R1 Sign reverses Regen. R2 Tune is relative to Ring Tune. R2 Regen is signed. Both share Damp. Choke clears both tails, leaving the dry sound. Steps opens a rhythm lane. Split EQ makes Bands the low gain and High Gain the second gain.</p>
@@ -2811,7 +2805,7 @@ function applyPart(ref,keys){
  }else{modRef=ref;modEdited=false}
 }
 function loadModule(ref,both=$('follow').checked){
- rackUI.select(null);
+ rackUI.select(null);rackUI.holdPanel();
  applyPart(ref,moduleKeys);
  if(both)applyPart(ref,modKeys);
  changed();
@@ -2827,7 +2821,7 @@ $('revert').onclick=()=>loadModule(moduleRef);
 $('modRevert').onclick=()=>loadMod(modRef);
 $('modPreset').onchange=e=>{$('follow').checked=false;loadMod(e.target.value)};
 $('follow').onchange=e=>{if(e.target.checked)loadMod(moduleRef)};
-$('reset').onclick=()=>{loadID++;releaseInput();inputProblem='';P=patch();$('follow').checked=false;loadModule('0',true)};
+$('reset').onclick=()=>{loadID++;releaseInput();inputProblem='';rackUI.holdPanel();P=patch();$('follow').checked=false;loadModule('0',true)};
 $('rate').onchange=e=>{P.rate=e.target.selectedIndex;editMod()};
 $('strike').onchange=e=>{P.exciter=e.target.selectedIndex;editMod()};
 $('trim').oninput=e=>{P.trim=+e.target.value;$('db').textContent=unit(P.trim,' dB');edited=true;changed(true)};
@@ -3436,7 +3430,7 @@ function drawLanes(){
 const rackUI=(()=>{
 
  // Positions are in millimetres from the upper left. Cap and plug sizes are for a front-view fit check.
- const W=+(54*5.08-.30).toFixed(2),H=128.5, displayBox={x:172,y:11,w:95,h:54};
+ const W=+(54*5.08-.30).toFixed(2),H=128.5, displayBox={x:171.05,y:13.93,w:95.04,h:53.86};
  const ivory='#f7f5eb',amber='#f2c168',mint='#78ebce',red='#ff916c',ice='#a5c7ff';
  const pots=[[0,SHAPE_B,1,3,25,26,28],[12,13,15,16,17,18,20]];
  const TRIM=control.length,MUTE=TRIM+1;
@@ -3445,7 +3439,6 @@ const rackUI=(()=>{
   ['BODY',[23,24,31,32,33]],['TONE',[14,19,35,36,TRIM]],['PATH',[MUTE+1,MUTE+2,MUTE+3,MUTE+4,MUTE+5]],
   ['WAVE',[BANK_A,BANK_B,PM_WAVE,2,3]]
  ];
- const pageSymbols=['▶','↗','∿','◈','≋','⇢','⊓'];
  const views=['Voice','Stages','Levels','EQ','CV','Routes','Waves'];
  const ROUTES=views.indexOf('Routes'),WAVES=views.indexOf('Waves');
  const playKey='modularcore.forge.play.3',defaults=pages[0][1].slice();
@@ -3462,117 +3455,230 @@ const rackUI=(()=>{
  const tintFor=i=>i>=TRIM?mint:tint(i);
  const jackOrder=[0,1,6,'ext','choke',3,12,2,13,'cpm',4,5,7,8,'wet',9,10,11,14,15,16];
  const extraJacks={ext:['EXT IN','external'],choke:['CHOKE','choke'],cpm:['C → B',26],wet:['WET',15]};
- const meterBars=[],encoders=[],dials=[],sliders=[],ports=[];
+ const encoders=[],dials=[],sliders=[],ports=[];
  let active=false,page=panelDemo||wiringDemo?5:6,view=page===5?ROUTES:WAVES,last=null,frozen=null,cursor=512,flashTimer;
  const svg=(x,y,content)=>`<g transform="translate(${x} ${y})">${content}</g>`;
  const ink=(x,y,s,size=3.35,color=ivory)=>label(x,y,s,size,color,.105);
  const disk=(r,fill,stroke='none',w=.18)=>`<circle r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
  const box=(x,y,w,h,r,fill,stroke='none',sw=.18)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+ // Millimetres, front view. Rear rectangles include travel or lead clearance.
+ // The same locations drive the player, fit sheet and control map.
+ const fit=[],parts={
+  mount:['M3 rail',5,3.25],
+  fader:['Alpha RA2045F-20 / Sifam',2.8,27.6,10,35.6],
+  pot:['Alpha T18 single / Stubby',7.2,7.2,13.75,14.3,-1.775],
+  route:['Dailywell DW2',5.2,5.2,5.6,8.7],
+  encoder:['PEC12R-3220F-S0024 / Sifam',9.5,9.5,16.5,14.4],
+  key:['Thonk LP LED',6.1,6.1,8,8],
+  jack:['PJ301M12',6.4,6.4,9.5,14.05,0,-.775],
+  display:['NHD-4.3-480272EF-ASXP',displayBox.w,displayBox.h,105.5,67.2,0,2.49]
+ };
+ function opening(id,type,title,x,y,w,h){
+  const [model,cw,ch,rw=0,rh=0,dx=0,dy=0]=parts[type];
+  fit.push({id,type,title,model,x,y,w,h,cw,ch,rw,rh,dx,dy});
+  const edge='#747574';
+  return cw===ch?disk(cw/2,'#030405',edge,.14):
+   box(-cw/2,-ch/2,cw,ch,type==='mount'?ch/2:type==='display'?.75:.45,'#030405',edge,.14);
+ }
+ const hardware=s=>'<g class="fitted">'+s+'</g>';
  function part(id,type,x,y,w,h,title,html,slider=false){
-  return `<g id="${id}" data-part="${type}" data-w="${w}" data-h="${h}" transform="translate(${x} ${y})" tabindex="0" role="${slider?'slider':'button'}" ${slider?'aria-orientation="vertical"':''} aria-label="${title}"><title>${title}</title>${html}</g>`;
+  return `<g id="${id}" data-part="${type}" data-w="${w}" data-h="${h}" transform="translate(${x} ${y})" tabindex="0" role="${slider?'slider':'button'}" ${slider?'aria-orientation="vertical"':''} aria-label="${title}"><title>${title}</title>${opening(id,type,title,x,y,w,h)}${html}</g>`;
  }
  function defs(){
   return `<defs>
-  <linearGradient id="plateTint" x2=".95" y2=".6"><stop stop-color="#23262a"/><stop offset=".46" stop-color="#16181b"/><stop offset="1" stop-color="#101214"/></linearGradient>
+  <linearGradient id="chrome"><stop stop-color="#42464a"/><stop offset=".18" stop-color="#dddcd5"/><stop offset=".34" stop-color="white"/><stop offset=".68" stop-color="#96989a"/><stop offset=".87" stop-color="#515357"/><stop offset="1" stop-color="#c1c3be"/></linearGradient>
   <linearGradient id="railCap" x2="0" y2="1"><stop stop-color="#aaa89c"/><stop offset=".13" stop-color="#595955"/><stop offset=".42" stop-color="#242427"/><stop offset=".58" stop-color="#0e0e10"/><stop offset=".85" stop-color="#303033"/><stop offset="1" stop-color="#060608"/></linearGradient>
   <linearGradient id="nickel" x2=".85" y2=".55"><stop stop-color="#fffcef"/><stop offset=".32" stop-color="#777b7b"/><stop offset=".59" stop-color="#f6f7ed"/><stop offset="1" stop-color="#808285"/></linearGradient>
   <radialGradient id="keycap" cx=".35" cy=".2" r=".79"><stop stop-color="#696964"/><stop offset=".49" stop-color="#383834"/><stop offset="1" stop-color="#141515"/></radialGradient>
   <radialGradient id="dialCap" cx=".28" cy=".12" r="1"><stop stop-color="#515151"/><stop offset=".48" stop-color="#303132"/><stop offset=".87" stop-color="#191a1b"/><stop offset="1" stop-color="#08090a"/></radialGradient>
-  <g id="rackScrew">${box(-3.85,-1.7,7.7,3.4,1.7,'#040404','#535654')}${disk(2.78,'url(#nickel)','#020203')}${disk(2.28,'url(#keycap)','#c7c7bd')}${disk(2,'url(#nickel)')}${path('M-1.42 0H1.42M0 -1.42V1.42','#30302c',.66)}</g>
+  <g id="rackScrew">${disk(3,'#151616','#878984',.12)}${disk(2.78,'url(#nickel)','#020203')}${disk(2.28,'url(#keycap)','#c7c7bd')}${disk(2,'url(#nickel)')}${path('M-1.42 0H1.42M0 -1.42V1.42','#30302c',.66)}</g>
   <g id="rackJack">${disk(4.68,'#040506','#838278')}${path('M-2.27 -3.93H2.27L4.54 0 2.27 3.93H-2.27L-4.54 0Z','#ebe9dc',.17).replace('fill="none"','fill="url(#nickel)"')}${disk(3.63,'#181919')}${disk(3.29,'url(#nickel)','#ddddd6')}${disk(2.57,'#303130','#f0ead4')}${disk(2.09,'#040506','#181a1b')}</g>
   <g id="rackPlug">${disk(5,'#1c1e1e','#030303')}${disk(4.6,'url(#dialCap)','#595a55')}${disk(3.5,'#080808','currentColor',.55)}${disk(2.9,'url(#keycap)')}${disk(1.7,'currentColor')}</g>
   </defs>`;
  }
  function plate(){
-  let s=defs()+box(0,0,W,H,.5,'url(#plateTint)','#5b5c5b',.26);
+  let s=defs()+box(0,0,W,H,.45,'#101112','#515251',.2);
   for(const x of [7.5,7.5+51*5.08])for(const y of [3,125.5])
-   s+=svg(x,y,`<use href="#rackScrew" transform="rotate(${x<20?18:-12})"/>`);
+   s+=svg(x,y,opening('rail'+fit.length,'mount','Rail',x,y,6,6)+hardware(`<use href="#rackScrew" transform="rotate(${x<20?18:-12})"/>`));
   for(const side of [0,1]){
    let lines='';
    for(let j=0;j<7;j++){
     const a=2.7+j*.49,b=1.36+j*.95;
-    lines+=path(`M14 ${a}H36C57 ${a} 58 ${b} 73 ${b}S93 ${7.95-a} 102 ${7.95-a}S113 ${a} 122 ${a}`,amber,.2);
+    lines+=path(`M14 ${a}H36C57 ${a} 58 ${b} 73 ${b}S93 ${7.95-a} 102 ${7.95-a}S113 ${a} 122 ${a}`,amber,.21);
    }
    s+=`<g transform="${side?`translate(${W} 0) scale(-1 1)`:''}">${lines}</g>`;
   }
-  s+=label(W/2,6.65,'FORGE',6.9,ivory,1.72);
+  s+=label(W/2,6.55,'FORGE',6.9,ivory,1.72);
   s+=svg(W/2-14,118,logo.replace(/ id="[^"]+"/g,''));
-  s+=path(`M4 8.5H270M4 100.2H270M169 10V98M4 56H166`,'#8e764a',.19);
-  for(const [x,w,c] of [[4,55,amber],[59.7,53.8,amber],[114.2,17.4,ice],[132.3,34.4,red]]){
-   s+=box(x,10,w,44.5,1.05,'#06080a','#393a38');
-   s+=path(`M${x+1} 10.1h${w-2}`,c,.28);
-  }
-  s+=box(143.5,57,26,42.4,1,'#0b0e10')+box(170.5,9.72,98,56.58,1.42,'#030507','#666968',.23);
-  s+=box(4,101.4,266,16,1.2,'#090b0d','#2d3034');
+  s+=path('M4 8.5H270M4 53.1H163M165 10V100.9M4 100.9H163M126 55V99',amber,.2);
+  const {x,y,w,h}=displayBox;
+  s+=box(x-1.6,y-1.6,w+3.2,h+3.2,1.4,'none',amber,.24);
+  s+=svg(x+w/2,y+h/2,opening('lcd1','display','Routes / scope',x+w/2,y+h/2,w,h));
+  // Gold signal paths converge under the mixer and leave the jack row at the right.
   for(const [x,span] of [[13,105],[W-13,-105]]){
-   s+=path(`M${x} 120.7h${span}`,amber,.22)+svg(x+span,120.7,disk(.68,'none',amber,.28));
+   s+=path(`M${x} 117.3h${span}`,amber,.22)+svg(x+span,117.3,disk(.68,'none',amber,.28));
   }
   return s;
  }
+ const travel=20;
  function fader(i,j){
-  const c=tintFor(i);
-  let html=box(-8.6,-16.5,17.2,37,0,'transparent')+ink(0,-19.5,channelLabels[j],3.52)
-   +box(-1.07,-17,2.14,34,1,'#030404','#4d504f',.22)+path('M-.42 -16V16','#131618',.42);
-  for(let n=0;n<=20;n++)html+=path(`M-7 ${15-1.5*n}h${n%5?1.45:2.55}`,n%5?'#92938e':c,n%5?.15:.31);
-  for(let n=0;n<21;n++)html+=box(5.6,14.55-n*1.5,1.22,1.02,.08,n>=19?'#f86a48':n>=16?amber:mint);
-  html+=`<rect class="mask" x="5.52" y="-15.6" width="1.4" height="31.5" fill="#131819" fill-opacity=".92"/>
-  <g class="thumb">${box(-4.3,-2.36,9.2,6.65,.8,'#000')}${box(-4.5,-3.18,9,6.36,.68,'url(#railCap)','#040507',.26)}
-  ${path('M-3.94 0H3.94',c,.75)}<rect class="halo" x="-4.6" y="-3.3" width="9.2" height="6.6" rx=".7" fill="none" stroke="${c}" stroke-width=".34"/></g>
-  <path class="mod" d="M-8.3 -1.1L-6.75 0 -8.3 1.1Z" fill="${mint}"/>`;
-  return part('level'+i,'fader',13.5+18.1*j,35,9,36.36,fullName(i),html,true);
+  const x=10.4+18.1*j,y=32.8;
+  let html=box(-8.5,-17.5,17,35,0,'transparent')+ink(0,-18.48,channelLabels[j],3.52);
+  // 20 mm stroke. The 6 mm dimension of the 6 x 2 blade runs along the slot.
+  for(let n=0;n<=10;n++){
+   const k=travel*(.5-n/10),len=n%5?1.32:2.9;
+   html+=path(`M-4.65 ${k}h-${len}M4.65 ${k}h${len}`,amber,n%5?.21:.28);
+  }
+  html+=hardware(`<g class="thumb">
+   ${box(-3.35,-6.2,7.6,14,.91,'#0009')}
+   ${box(-3.7,-7,7.4,14,.85,'url(#railCap)','#030404',.19)}
+   ${box(-3.33,-6.54,6.66,13.08,.72,'none','#ffffff24',.17)}
+   ${[-4.8,-3.9,3.9,4.8].map(t=>path('M-2.67 '+t+'h5.34','#0008',.22)).join('')}
+   ${box(-3.63,-.73,7.26,1.46,.21,'#ad3924')}${box(-3.35,-.43,6.7,.86,.16,'#ff8157')}
+   <rect class="halo" x="-4" y="-7.3" width="8" height="14.6" rx=".8" fill="none" stroke="${amber}" stroke-width=".34"/>
+   </g>`);
+  return part('level'+i,'fader',x,y,7.4,travel+14,channelLabels[j],html,true);
  }
  function pot(i,x,y,j=-1){
-  const encoder=j>=0,c=encoder?mint:tintFor(i);
-  let html=disk(9,'transparent')+svg(.5,1.35,disk(6.7,'#0008'));
-  for(let k=0;k<=20;k++)html+=`<path d="M0 -8V${k%5?-7.35:-6.6}" transform="rotate(${-140+14*k})" stroke="${k%5?'#a89774':ivory}" stroke-width="${k%5?.17:.28}"/>`;
-  html+=`<path class="scaleArc" stroke="${c}" stroke-width=".48" stroke-linecap="round" fill="none"/>`;
-  const r=encoder?5:5.7;
-  html+=disk(r,'url(#dialCap)','#060607',.35);
-  for(let k=0;k<36;k++)html+=`<path d="M0 -${r}v1.1" transform="rotate(${k*10})" stroke="${encoder?'#cac9ba':'#0a0a0a'}" stroke-width=".44"/>`;
-  html+=disk(r-.78,encoder?'url(#nickel)':'url(#dialCap)',encoder?'#a7a492':'#555651',.11);
-  if(encoder)html+=disk(3.38,'#171b1c','#414642')+ink(0,1.48,j+1,4.35,ivory);
-  else html+=`<g class="hand">${box(-.48,-5.7,.96,4.98,.12,c)}</g>`+`<g class="potName">${ink(0,9.87,i===12?'RING':i===3?'PM INDEX':controlName(i),3.27)}</g>`;
-  html+=`<circle class="mod" cy="-7.4" r=".68" fill="${mint}" stroke="#111" stroke-width=".17"/>
-   <circle class="halo" r="${r+.31}" fill="none" stroke="${c}" stroke-width=".35"/>`;
-  return part(encoder?'enc'+j:'pot'+i,encoder?'encoder':'pot',x,y,2*r,2*r,encoder?'Encoder '+(j+1):fullName(i),html,true);
+  const encoder=j>=0,r=encoder?5:9.85/2;
+  const name=encoder?'Encoder '+(j+1):({3:'PM 1',12:'RING',18:'BANDS',26:'PM 2'})[i]||control[i][0];
+  let html=disk(8.4,'transparent');
+  if(!encoder){
+   for(let k=0;k<=10;k++)html+=`<path d="M0 -7.17V${k%5?-6.34:-5.72}" transform="rotate(${-140+28*k})" stroke="${amber}" stroke-width="${k%5?.24:.31}"/>`;
+   html+=ink(0,9.5,name,3.34);
+  }else{
+   // A relative encoder has no pointer or end stops.
+   html+=ink(0,-7.2,j+1,3.01,amber);
+  }
+  let cap=svg(.34,.81,disk(r+.3,'#000b'))+disk(r,'url(#dialCap)','#111',.14);
+  for(let k=0;k<32;k++)cap+=`<path d="M0 -${r}v.84" transform="rotate(${k*11.25})" stroke="${encoder?'#5c5c58':'#090909'}" stroke-width=".42"/>`;
+  cap+=disk(r-.61,'url(#dialCap)','#88877b',.13)+disk(r-.92,'url(#keycap)','#141516',.16);
+  if(!encoder)cap+='<g class="hand">'+box(-.48,-4.88,.96,4.26,.15,ivory)+'</g>';
+  cap+=`<circle class="halo" r="${r+.31}" fill="none" stroke="${amber}" stroke-width=".35"/>`;
+  return part(encoder?'enc'+j:'pot'+i,encoder?'encoder':'pot',x,y,2*r,2*r,name,html+hardware(cap),true);
  }
- function routeKey(id,x,y){
-  const c=wiringControls[id].color;
-  let html=box(-6,-5.7,12,13.2,1,'transparent')+box(-5.4,-4.32,10.8,9,.95,'#030507','#474844')
-   +box(-4.84,-3.84,9.68,7.74,.65,'#202528','#646866')
-   +box(-4.55,-3.56,9.1,5.39,.43,'#0c1114')+box(-4.55,-3.56,9.1,5.39,.43,c+'22')
-   +'<text class="capText" text-anchor="middle" y=".26" fill="'+c+'" font-family="var(--mono)" font-weight="700" font-size="3.1" textLength="7.5" lengthAdjust="spacingAndGlyphs"></text>';
-  for(let n=0;n<3;n++)html+='<rect class="routeLamp" x="'+(-4+2.85*n)+'" y="2.29" width="2.3" height="1" rx=".22" color="'+c+'" fill="'+c+'"/>';
-  html+='<rect class="halo" x="-5.27" y="-4.2" width="10.54" height="8.75" rx=".92" fill="none" stroke="'+c+'" stroke-width=".34"/>';
-  return part('switch-'+id,'route',x,y,10.8,9,id.toUpperCase(),html+ink(0,7.65,id.toUpperCase(),3.08,c));
+ function routeToggle(id,x,y){
+  const spec=wiringControls[id];
+  let html=ink(4.5,-6.26,id.toUpperCase(),3.37,amber);
+  html+=path('M-4.92 -2V2M4.92 -2V2',amber,.25);
+  for(const [n,legend] of spec.caps.entries()){
+   const dy=(n-1)*3.93;
+   html+=`<g data-stop="${n}">${box(5.3,dy-1.94,9.15,3.88,0,'transparent')}${ink(9.9,dy+1,legend,2.93)}</g>`;
+  }
+  html+=hardware(disk(4.14,'#030405')+disk(3.92,'url(#nickel)','#353536')+
+   path('M-1.91 -3.31H1.91L3.82 0 1.91 3.31H-1.91L-3.82 0Z','#373734',.17).replace('fill="none"','fill="url(#nickel)"')+
+   disk(2.48,'url(#keycap)','#dddccc',.15)+disk(1.86,'#060607')+
+   `<g class="lever"><rect class="stem" x="-1.18" width="2.36" fill="url(#chrome)"/>
+   <g class="tip">${svg(.36,.52,disk(1.53,'#0009'))}${disk(1.3,'url(#nickel)','#323336',.14)}${disk(.95,'url(#chrome)','#eceae2',.1)}</g></g>
+   <circle class="halo" r="4.48" fill="none" stroke="${amber}" stroke-width=".32"/>
+   <rect class="throw" x="-5.36" y="-5.42" width="10.72" height="10.84" fill="transparent"/>`);
+  return part('switch-'+id,'route',x,y,8.5,10.4,id.toUpperCase(),html,true);
  }
- function key(id,x,y,legend,symbol,color){
-  const html=`<g style="--lamp:${color}">${disk(6.2,'transparent')}${svg(.2,.48,disk(4.6,'#000'))}${disk(4.29,'#090a0b','#414442',.2)}
-   <circle class="pressFace" r="3.47" stroke="#131314" stroke-width=".21"/>
-   <circle class="halo" r="3.84" fill="none" stroke="${color}" stroke-width=".31"/>
-   <text class="symbol" y="1.3" text-anchor="middle" font-size="3.85" font-weight="bold" fill="${color}">${symbol}</text>
-   ${ink(0,7.69,legend,3.01)}</g>`;
-  return part(id,'key',x,y,9,9,legend,html);
+ function key(id,x,y,legend){
+  const html=disk(5.2,'transparent')+ink(0,-4.02,legend,2.95)+hardware(
+   disk(3.01,'#050506','#494944',.13)+'<circle class="pressFace" r="2.75" stroke="#181714" stroke-width=".14"/>'+
+   disk(2.22,'none','#fff6d74a',.18)+'<circle class="halo" r="3.42" fill="none" stroke="#f2c168" stroke-width=".31"/>');
+  return part(id,'key',x,y,5.5,5.5,legend,html);
  }
  function jack(id,j){
-  const title=(extraJacks[id]||jackSpecs[id])[0],out=j>=jackOrder.length-3;
+  const title=id==='cpm'?'PM 2':id===2?'PM 1':(extraJacks[id]||jackSpecs[id])[0],out=j>=jackOrder.length-3;
   const color=out?amber:j<5?red:mint;
-  const html=disk(6.7,'transparent')+(out?box(-5.65,-9.6,11.3,3.83,.56,amber)+disk(5.39,'none',amber,.24)+disk(4.94,'none',amber,.16):'')
-   +ink(0,-6.49,title,3.07,out?'#161419':ivory)
-   +`<use href="#rackJack" transform="rotate(${j*17%60})"/><circle r="1.65" class="lamp" fill="${color}"/>
+  const html=disk(6.13,'transparent')+(out?box(-5.65,-9.32,11.3,3.59,.48,amber)+disk(5.38,'none',amber,.25)+disk(4.91,'none',amber,.23):'')
+   +ink(0,-6.51,title,3.07,out?'#161419':ivory)
+   +hardware(`<use href="#rackJack" transform="rotate(${j*17%60})"/>
    <g class="plug" color="${color}"><use href="#rackPlug"/></g>
-   <circle r="5.49" fill="none" class="halo" stroke="${color}" stroke-width=".32"/>`;
-  return part('socket'+id,'jack',W/2+(j-10)*12.75,111.42,10,10,title,html);
+   <circle r="5.49" fill="none" class="halo" stroke="${color}" stroke-width=".32"/>`);
+  return part('socket'+id,'jack',W/2+(j-10)*12.75,110.95,10,10,title,html);
  }
-
-
+ // A preset changes DSP targets, never the positions of passive controls.
+ // All manual panel movements go through this small, separate pickup state.
+ const held=new Map();
+ const fixed=[...pots.flat(),...channelIds];
+ const setting=id=>typeof id==='string'?P.wiring[id]:P.knobs[id];
+ const position=id=>held.get(id)??setting(id);
+ function holdPanel(){
+  for(const id of [...fixed,...Object.keys(wiringControls)])held.set(id,position(id));
+ }
+ function align(id){held.delete(id)}
+ function pickupLabel(){
+  for(const [id,n] of held)if(n===setting(id))align(id);
+  const el=$('align');
+  el.disabled=!held.size;
+  el.textContent=held.size?'Align '+held.size:'Aligned';
+  el.title=held.size?'Simulate moving the remaining controls to the patch values. Audio stays unchanged.':'All panel positions match the patch.';
+ }
+ function moveControl(i,v){
+  if(held.has(i)){
+   const current=position(i),target=valueOf(i);
+   const [lo,hi]=range(i);
+   v=Math.round(clip(v,lo,hi));
+   if((current-target)*(v-target)>0){
+    held.set(i,v);last=i;refresh();
+    setHint(fullName(i)+' · '+display(i,v)+' on panel. '+(v<target?'Raise':'Lower')+' to '+format(i)+' for pickup.');
+    return;
+   }
+   align(i);
+  }
+  setParam(i,v);
+ }
+ function updateToggle(id){
+  const key=$('switch-'+id),spec=wiringControls[id];
+  const n=position(id),dy=(n-1)*3.78;
+  if(key.dataset.stopIndex===String(n)&&key.dataset.sounding===String(P.wiring[id]))return;
+  key.dataset.stopIndex=n;key.dataset.sounding=P.wiring[id];
+  const stem=key.querySelector('.stem');
+  stem.setAttribute('y',Math.min(0,dy));stem.setAttribute('height',Math.abs(dy));
+  key.querySelector('.tip').setAttribute('transform','translate(0 '+dy+')');
+  const label=['Up','Centre','Down'][n]+' · '+spec.names[n]+(n===P.wiring[id]?'':' · recalled '+spec.names[P.wiring[id]]);
+  key.setAttribute('aria-valuemin',0);key.setAttribute('aria-valuemax',2);
+  key.setAttribute('aria-valuenow',2-n);key.setAttribute('aria-valuetext',label);
+  key.querySelector('title').textContent=id.toUpperCase()+' · '+label+' — Drag the lever or choose a label.';
+ }
+ function wireToggle(id){
+  const key=$('switch-'+id),lever=key.querySelector('.throw');
+  let dragging=null;
+  function choose(n){
+   if(position(id)!==n)setWiring(id,n);
+   select(id);refresh();
+  }
+  const stop=e=>clip(Math.round((e.clientY-key.getScreenCTM().f)/key.getScreenCTM().d/3.78)+1,0,2);
+  for(const label of key.querySelectorAll('[data-stop]'))label.onclick=()=>choose(+label.dataset.stop);
+  lever.onpointerdown=e=>{
+   if(e.button||dragging)return;
+   lever.setPointerCapture(e.pointerId);
+   dragging={id:e.pointerId,y:e.clientY,moved:false};
+  };
+  lever.onpointermove=e=>{
+   if(dragging?.id!==e.pointerId||Math.abs(e.clientY-dragging.y)<3&&!dragging.moved)return;
+   dragging.moved=true;
+   const n=stop(e);
+   if(n!==position(id))choose(n);
+  };
+  lever.onpointerup=e=>{
+   if(dragging?.id!==e.pointerId)return;
+   const n=stop(e);
+   if(n!==position(id))choose(n);
+   else{select(id);refresh();setHint(key.querySelector('title').textContent)}
+   dragging=null;
+  };
+  lever.onlostpointercapture=()=>{dragging=null};
+  key.onkeydown=e=>{
+   const n=position(id),next={ArrowUp:n-1,ArrowLeft:n-1,ArrowDown:n+1,ArrowRight:n+1,
+    Home:2,End:0,Enter:(n+1)%3,' ':(n+1)%3}[e.key];
+   if(next===undefined)return;
+   e.preventDefault();if(!e.repeat&&next!==n&&next>=0&&next<=2)choose(next);
+  };
+ }
  function select(i){
   last=i;
   if(typeof i==='string')setView(ROUTES);
  }
- function setParam(i,v){
+ function setParam(i,v,fromEncoder=false){
   const [lo,hi]=range(i);v=clip(v,lo,hi);
-  if(i<TRIM){adjust(i,v);return}
+  if(i<TRIM){
+   if(fromEncoder&&fixed.includes(i))held.set(i,position(i));
+   adjust(i,v,fromEncoder);return;
+  }
   last=i;
   if(i===TRIM){
    $('trim').value=Math.round(v*2)/2;
@@ -3596,6 +3702,9 @@ const rackUI=(()=>{
  }
  function wire(node,id){
   const fader=node.dataset.part==='fader',knob=()=>typeof id==='function'?id():id;
+  const absolute=node.dataset.part!=='encoder';
+  const physical=i=>absolute?position(i):valueOf(i);
+  const turn=(i,v)=>absolute?moveControl(i,v):setParam(i,v,true);
   let drag,pendingTap=null;
   const mod=()=>{
    const i=knob();
@@ -3607,7 +3716,7 @@ const rackUI=(()=>{
    pendingTap=null;
    node.setPointerCapture(e.pointerId);
    const i=knob(),mm=$('metal').getBoundingClientRect().width/W;
-   drag={pointer:e.pointerId,i,start:valueOf(i),y:e.clientY,moved:false,mm};
+   drag={pointer:e.pointerId,i,start:physical(i),y:e.clientY,moved:false,mm};
    select(i);drawDisplay();
    setHint(fullName(i)+' · '+format(i)+'  /  '+(control[i]?.[3]||'Drag to edit. Tap to change.'));
   };
@@ -3617,17 +3726,17 @@ const rackUI=(()=>{
    if(Math.abs(dy)<3&&!drag.moved)return;
    drag.moved=true;
    const [lo,hi]=range(i);
-   const travel=fader?30*mm:isBinary(i)?48:hi-lo<=16?Math.min(190,(hi-lo)*24):142;
-   const v=start+dy*(hi-lo)/(travel*(e.shiftKey?6:1));
-   if(valueOf(i)!==Math.round(v*(i===TRIM?2:1))/(i===TRIM?2:1))setParam(i,v);
+   const distance=fader?travel*mm:isBinary(i)?48:hi-lo<=16?Math.min(190,(hi-lo)*24):142;
+   const v=start+dy*(hi-lo)/(distance*(e.shiftKey?6:1));
+   if(physical(i)!==Math.round(v*(i===TRIM?2:1))/(i===TRIM?2:1))turn(i,v);
   };
   node.onpointerup=e=>{
    if(drag?.pointer!==e.pointerId)return;
    const {i,moved,mm}=drag;drag=null;
    if(moved)return;
    if(fader){
-    const target=clip((node.getScreenCTM().f-e.clientY)/mm/30+.5)*100;
-    if(Math.abs(target-valueOf(i))>11){setParam(i,target);return}
+    const target=(node.getScreenCTM().f-e.clientY)/mm/travel+.5;
+    if(Math.abs(target*100-physical(i))>35){turn(i,clip(target)*100);return}
    }
    // Opening a dialog on pointerup can deliver the subsequent touch click
    // to a choice in the new dialog. Consume the click on the control first.
@@ -3642,13 +3751,13 @@ const rackUI=(()=>{
   node.onkeydown=e=>{
    const i=knob(),[lo,hi]=range(i);
    if(['Enter',' '].includes(e.key))e.shiftKey?mod():tap(i);
-   else if(e.key==='Home'||e.key==='End')setParam(i,e.key==='Home'?lo:hi);
+   else if(e.key==='Home'||e.key==='End')turn(i,e.key==='Home'?lo:hi);
    else if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){
-    setParam(i,valueOf(i)+(['ArrowUp','ArrowRight'].includes(e.key)?1:-1)*(i===TRIM?.5:1));
+    turn(i,physical(i)+(['ArrowUp','ArrowRight'].includes(e.key)?1:-1)*(i===TRIM?.5:1));
    }else return;
    e.preventDefault();
   };
-  return {node,hand:node.querySelector('.hand'),arc:node.querySelector('.scaleArc'),mod:node.querySelector('.mod'),thumb:node.querySelector('.thumb'),state:''};
+  return {node,hand:node.querySelector('.hand'),thumb:node.querySelector('.thumb'),state:''};
  }
  function button(el,fn){
   el.onclick=fn;
@@ -3676,11 +3785,11 @@ const rackUI=(()=>{
   if(j===6)setView(WAVES);
   if(j===5)setView(ROUTES);
   pages.forEach((p,n)=>$('page'+n).setAttribute('aria-pressed',j===n));
-  setHint(j===5?'Lit keys change the four routes. Silver encoders switch paths on or off. Tap the glass to choose any routing position.':pages[j][0]+'  /  '+pages[j][1].map(fullName).join('  ·  '));
+  setHint(j===5?'Drag the levers or tap their labels. Encoders switch paths on or off. An asterisk marks a recalled route that differs from the lever.':pages[j][0]+'  /  '+pages[j][1].map(fullName).join('  ·  '));
   refresh();
  }
  function mapPlay(){
-  modal('Play encoders','<p>Choose five favourites for the silver encoders. The fixed pages stay available. Assignments are shared across sounds in this browser.</p>');
+  modal('Play encoders','<p>Choose five favourites for the push encoders. The fixed pages stay available. Assignments are shared across sounds in this browser.</p>');
   const selects=pages[0][1].map((id,j)=>{
    const el=document.createElement('select');el.setAttribute('aria-label','Play encoder '+(j+1));
    for(let i=0;i<MUTE+6;i++)el.add(new Option((j+1)+'   /   '+fullName(i),i));
@@ -3699,29 +3808,33 @@ const rackUI=(()=>{
   face.setAttribute('viewBox',`0 0 ${W} ${H}`);
   let s=plate();
   channelIds.forEach((i,j)=>s+=fader(i,j));
-  pots.forEach((row,n)=>row.forEach((i,j)=>s+=pot(i,11.2+20.45*j,68+21*n)));
-  Object.keys(wiringControls).forEach((id,n)=>s+=routeKey(id,150+12.9*(n%2),62.45+14*Math.floor(n/2)));
-  s+=key('view',150,90.55,'VIEW','↻',mint)+key('chokeKey',162.9,90.55,'CHOKE','×',red);
-  for(let j=0;j<5;j++)s+=pot(null,displayBox.x+(j+.5)*19,75,j);
-  [0,6,1,2,3,4,5].forEach((j,n)=>s+=key('page'+j,179+13.5*n,90.65,pages[j][0],pageSymbols[j],j?ivory:amber));
+  pots.forEach((row,n)=>row.forEach((i,j)=>s+=pot(i,9.8+17.9*j,64.1+23.2*n)));
+  Object.keys(wiringControls).forEach((id,n)=>s+=routeToggle(id,133+18.6*(n%2),65.8+22.9*Math.floor(n/2)));
+  for(let j=0;j<5;j++)s+=pot(null,displayBox.x+(j+.5)*displayBox.w/5,85.1,j);
+  s+=key('view',170.3,97.75,'VIEW')+key('chokeKey',182.1,97.75,'CHOKE');
+  [0,6,1,2,3,4,5].forEach((j,n)=>s+=key('page'+j,194.1+11.95*n,97.75,pages[j][0]));
   jackOrder.forEach((id,j)=>s+=jack(id,j));
   face.innerHTML=s;
+  $('barePanel').onclick=()=>{
+   const bare=$('plate').classList.toggle('bare');
+   $('barePanel').setAttribute('aria-pressed',bare);
+   $('barePanel').textContent=bare?'Assemble':'Bare panel';
+   $('metal').inert=bare;
+   $('metal').querySelectorAll('[data-part]').forEach(el=>el.setAttribute('tabindex',bare?-1:0));
+   $('plugTest').disabled=bare;
+  };
+  $('align').onclick=()=>{
+   held.clear();refresh();setHint('Pointers, sliders and levers set to the current patch by hand. Audio unchanged.');
+  };
   const {x,y,w,h}=displayBox;
   Object.assign($('glass').style,{left:x/W*100+'%',top:y/H*100+'%',width:w/W*100+'%',height:h/H*100+'%'});
   channelIds.forEach(i=>{
    const el=$('level'+i);
-   sliders.push(wire(el,i));meterBars.push(el.querySelector('.mask'));
+   sliders.push(wire(el,i));
   });
   pots.flat().forEach(i=>dials.push(wire($('pot'+i),i)));
   for(let j=0;j<5;j++)encoders.push(wire($('enc'+j),()=>encId(j)));
-  for(const id of Object.keys(wiringControls)){
-   const key=$('switch-'+id);
-   button(key,()=>setWiring(id,(P.wiring[id]+1)%3));
-   key.addEventListener('keydown',e=>{
-    if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
-    e.preventDefault();setWiring(id,(P.wiring[id]+(['ArrowLeft','ArrowDown'].includes(e.key)?2:1))%3);
-   });
-  }
+  for(const id of Object.keys(wiringControls))wireToggle(id);
   button($('view'),nextView);
   button($('chokeKey'),()=>playing?$('chokeNow').click():setHint('Play the loop to choke the resonators.'));
   pages.forEach((_,j)=>button($('page'+j),()=>choosePage(j)));
@@ -3750,35 +3863,24 @@ const rackUI=(()=>{
   $('page'+page).setAttribute('aria-pressed','true');
  }
  function syncControl(ui,i){
-  const {node,hand,arc:scale,mod,thumb}=ui;
-  const state=[i,valueOf(i),P.knobs[35],P.wiring.mod,P.cv[i]].join('/');
-  if(state!==ui.state){
-   ui.state=state;
-   const [lo,hi]=range(i),v=amount(i);
-   node.setAttribute('aria-label',fullName(i));node.setAttribute('aria-valuenow',valueOf(i));
-   node.setAttribute('aria-valuetext',format(i));node.setAttribute('aria-valuemin',lo);node.setAttribute('aria-valuemax',hi);
-   node.querySelector('title').textContent=fullName(i)+' · '+format(i);
-   if(thumb)thumb.setAttribute('transform',`translate(0 ${15-30*v})`);
-   else{
-    const ang=degrees(v*100),zero=lo<0?0:-140;
-    hand?.setAttribute('transform',`rotate(${ang})`);
-    scale.setAttribute('d',ang===zero?'':arc(zero,ang,6.43));
-    if(i===18&&hand)node.querySelector('.potName text').textContent=P.knobs[35]?'LOW GAIN':'BANDS';
-   }
-   mod.style.display=P.cv[i]?'':'none';
-  }
-  if(P.cv[i]){
-   const t=fraction(i,info.k[i]);
-   mod.setAttribute('transform',thumb?`translate(0 ${15-30*t})`:`rotate(${degrees(t*100)})`);
-  }
+  const {node,hand,thumb}=ui;
+  const value=hand||thumb?position(i):valueOf(i);
+  const state=[i,value,valueOf(i),P.knobs[35],P.wiring.mod].join('/');
+  if(state===ui.state)return;
+  ui.state=state;
+  const [lo,hi]=range(i),v=(value-lo)/(hi-lo);
+  const read=value===valueOf(i)?format(i):display(i,value)+' on panel · pick up at '+format(i);
+  node.setAttribute('aria-label',fullName(i));node.setAttribute('aria-valuenow',value);
+  node.setAttribute('aria-valuetext',read);node.setAttribute('aria-valuemin',lo);node.setAttribute('aria-valuemax',hi);
+  node.querySelector('title').textContent=fullName(i)+' · '+read;
+  if(thumb)thumb.setAttribute('transform',`translate(0 ${travel*(.5-v)})`);
+  if(hand)hand.setAttribute('transform',`rotate(${degrees(v*100)})`);
  }
  function refresh(){
   if(!active)return;
-  sliders.forEach((ui,j)=>{
-   syncControl(ui,channelIds[j]);
-   const peak=info.meters?.[j]||0;
-   meterBars[j].setAttribute('height',31.5*clip(-20*Math.log10(peak+1e-8)/54));
-  });
+  pickupLabel();
+  for(const id of Object.keys(wiringControls))updateToggle(id);
+  sliders.forEach((ui,j)=>syncControl(ui,channelIds[j]));
   dials.forEach((ui,j)=>syncControl(ui,pots[Math.floor(j/7)][j%7]));
   encoders.forEach((ui,j)=>syncControl(ui,encId(j)));
   ports.forEach((el,j)=>{
@@ -3879,7 +3981,7 @@ const rackUI=(()=>{
   rows.forEach(([id,path,i,muted],j)=>{
    const y=95+j*64,c=wiringControls[id].color;
    if(last===id){fill(12,y-27,926,54,c+'13');fill(12,y-27,5,54,c)}
-   textLCD(29,y+11,id,c,31);
+   textLCD(29,y+11,id+(held.has(id)?'*':''),c,31);
    const parts=path.split(/([><=|])/),three=parts.length===5;
    const span=three?147:218,w=three?98:144;
    parts.forEach((s,n)=>{
@@ -3930,7 +4032,9 @@ const rackUI=(()=>{
   line(24,325,926,325,'#375255');
   const sub=keyName(Math.round(info.inputMidi??scores[P.scene].key));
   const route=typeof last==='string'?wiringControls[last]:null;
-  const read=route?last+'   '+route.names[P.wiring[last]]:last===null?$('recipe').selectedOptions[0]?.text||'FORGE':fullName(last)+'   '+format(last);
+  const pickup=held.has(last)?(typeof last==='string'?last+' '+wiringControls[last].caps[position(last)]+' / LIVE '+wiringControls[last].caps[P.wiring[last]]:
+   fullName(last)+' '+display(last,position(last))+(position(last)<valueOf(last)?' ↑ ':' ↓ ')+format(last)):null;
+  const read=pickup??(route?last+'   '+route.names[P.wiring[last]]:last===null?$('recipe').selectedOptions[0]?.text||'FORGE':fullName(last)+'   '+format(last));
   textLCD(23,367,read,route?route.color:last===null?amber:tintFor(last),29,'left',485);
   textLCD(546,367,sub,mint,28,'center');
   fill(586,344,11,23,info.gate?mint:'#354040');
@@ -4027,7 +4131,7 @@ const rackUI=(()=>{
    if(show)$(to).append(el);else home.after(el);
   }
   $('value').hidden=true;
-  setHint(graph?'Select a block to see its function. Monitor selects what you hear and what WAV exports.':show?'Tap a lit key to change routing or Path to see all four. Tap Shape A or B to browse banks.':'Drag a control, tap a value for exact entry or right-click for CV.');
+  setHint(graph?'Select a block to see its function. Monitor selects what you hear and what WAV exports.':show?'Drag a toggle or tap a position. Path shows the wiring. Tap Shape A or B to browse banks.':'Drag a control, tap a value for exact entry or right-click for CV.');
   if(graph)flowUI.open();else refresh();
  }
  function init(){
@@ -4053,11 +4157,11 @@ const rackUI=(()=>{
   $('toEditor').onclick=()=>layout(false);
   $('toGraph').onclick=()=>layout(true,true);
   layout(location.hash!=='#editor',location.hash==='#graph'||wiringDemo);
-  if(panelDemo)setHint(recipes[activeRecipe][3]+' Tap the glass to change routes.');
+  if(panelDemo)setHint(recipes[activeRecipe][3]+' Drag a lever to change routes.');
   if(wiringDemo)setHint('Split pulse with four routing changes. Module Reload restores the factory connections.');
   if(innerWidth<680&&active)$('goScreen').click();
  }
- return {get active(){return active},init,select,refresh,flash};
+ return {get active(){return active},init,select,refresh,flash,align,holdPanel,updateToggle,fit};
 
 })();
 

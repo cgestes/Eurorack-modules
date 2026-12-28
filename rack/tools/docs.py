@@ -223,6 +223,14 @@ def write_doc(doc):
 
 def controls(module):
     """{width in mm, list of [kind, label, x mm, y mm, note]} for the modules whose control map is in reach."""
+    if module == "forge":
+        rows = []
+        with (REPO / "voices/modules/forge/control-map.csv").open() as f:
+            for r in csv.DictReader(f):
+                kind = {"key": "button", "route": "switch"}.get(r["type"], r["type"])
+                if kind != "mount":
+                    rows.append([kind, r["title"], float(r["x"]), float(r["y"]), r["action"]])
+        return {"width": 274.02, "list": rows}
     if module in ("mini-duo", "mini-x"):
         x = module == "mini-x"
         rows = []

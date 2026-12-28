@@ -180,15 +180,23 @@ async function browserTest(){
   }
   await click('revert');assert.deepEqual(await state(),defaults);
   await click('toRack');
+  await click('align');
   await click('play');await page.waitForFunction(()=>running&&workletReady&&info.total>15000);
   const start=await page.evaluate(()=>{window.firstPlayer=playing.node;return info.total});
   for(const id of Object.keys(defaults)){
    const key=page.locator('#switch-'+id);
-   await key.tap();
-   assert.equal((await state())[id],(defaults[id]+1)%3);
-   await key.press('ArrowLeft');
+   await key.locator('[data-stop="1"]').tap();
+   assert.equal((await state())[id],1);
+   await key.press(defaults[id]===0?'ArrowUp':'ArrowDown');
    assert.equal((await state())[id],defaults[id]);
-   await key.press('Enter');
+   const {x,y,h}=await key.evaluate(el=>{
+    const m=el.getScreenCTM();return {x:m.e,y:m.f,h:3.78*m.d};
+   });
+   await page.mouse.move(x,y+(defaults[id]-1)*h);await page.mouse.down();
+   await page.mouse.move(x,y+h,{steps:4});await page.mouse.up();
+   assert.equal((await state())[id],2);
+   await key.press('End');
+   assert.equal((await state())[id],0);
    assert.match(await page.getAttribute('#lcd','aria-label'),new RegExp(id+' ','i'));
   }
   await click('toGraph');
@@ -200,7 +208,8 @@ async function browserTest(){
      const buttons=$('route-'+id).children;
      if(P.wiring[id]!==n)buttons[n].click();
      check(P.wiring[id]===n&&buttons[n].getAttribute('aria-pressed')==='true','selector '+id);
-     check($('switch-'+id).querySelectorAll('.routeLamp')[n].getAttribute('opacity')==='1','lamp '+id);
+     check(+$('switch-'+id).dataset.stopIndex===n,'switch '+id);
+     check(Math.abs($('switch-'+id).querySelector('.tip').transform.baseVal.getItem(0).matrix.f-(n-1)*3.78)<.001,'lever '+id);
     }
     const split=c.drive===0?'drive':'excite';
     check(edge(['c-b','c-a','a-b-pm'][c.mod])&&edge('pm-a'),'phase');
@@ -245,7 +254,7 @@ async function browserTest(){
   assert(readFileSync(await file.path()).equals(Buffer.from(wav(printLoop(settings,backing(settings.scene))))));
   await file.delete();
   await page.setViewportSize({width:375,height:844});await page.tap('#toRack');
-  await page.tap('#goScreen');await page.tap('#switch-mod');
+  await page.tap('#goScreen');await page.tap('#switch-mod [data-stop="0"]');
   assert.equal((await state()).mod,0);
   await page.tap('#toGraph');await page.locator('#route-noise button').nth(1).tap();
   assert.equal((await state()).noise,1);

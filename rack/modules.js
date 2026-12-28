@@ -1668,6 +1668,40 @@ window.RACK_CATALOGUE = {
       "prototypes": [
         "finishes"
       ]
+    },
+    {
+      "id": "forge",
+      "name": "Forge",
+      "family": "forge",
+      "hp": 54,
+      "mm": 274.02,
+      "collection": "own",
+      "stage": "playable",
+      "desc": "A complex oscillator with two wavetable oscillators, a phase modulator, a clean sub and twin resonators.",
+      "rack": "The rack shows the 54 HP panel at scale. Open Prototypes to play Forge, change the four levers and compare patches.",
+      "next": "Print the fit sheets and test the fader caps, push travel, switch orientation and LCD clearance in a patched rack.",
+      "hardware": "Physical layout study with candidate parts. No electronics board or fabrication release.",
+      "goesWith": "BAMBAM for percussion or an external strike source",
+      "links": [
+        [
+          "Play Forge",
+          "prototypes/voices/forge.html#panel"
+        ],
+        [
+          "Hear Cascade",
+          "prototypes/voices/forge.html#cascade"
+        ],
+        [
+          "Folder",
+          "https://github.com/cgestes/Eurorack-modules/tree/main/voices/modules/forge"
+        ]
+      ],
+      "source": "voices/modules/forge",
+      "subject": "voices",
+      "prototypes": [
+        "forge",
+        "forge-wavetables"
+      ]
     }
   ],
   "prototypes": [
@@ -2111,7 +2145,9 @@ window.RACK_CATALOGUE = {
       "title": "Forge · 54 HP wavetable and phase modulation voice",
       "subject": "voices",
       "href": "prototypes/voices/forge.html",
-      "modules": [],
+      "modules": [
+        "forge"
+      ],
       "preview": "previews/forge.webp"
     },
     {
@@ -2119,7 +2155,9 @@ window.RACK_CATALOGUE = {
       "title": "Forge · Wavetable listening study",
       "subject": "voices",
       "href": "prototypes/voices/forge-wavetables.html",
-      "modules": [],
+      "modules": [
+        "forge"
+      ],
       "preview": "previews/forge-wavetables.webp"
     },
     {
