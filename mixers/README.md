@@ -28,7 +28,7 @@ The [23 December 2026 estimates](docs/Sourcing.md) cover machine-fitted parts an
 | [Doseur Send · 14 HP](modules/doseur-send/README.md) | P2 · A2.9 | [KiCad](modules/doseur-send/Schematic/B-SEND.kicad_pro) · [Build PDF](modules/doseur-send/Build.pdf) | [Gerbers](production/sets/doseur-send-set/) · [BOM](production/sets/doseur-send-set/BOM.csv) · [CPL](production/sets/doseur-send-set/CPL.csv) |
 | [Doseur CV · 8 HP](modules/doseur-cv/README.md) | P2 · A2.11 | [KiCad](modules/doseur-cv/Schematic/B-CV.kicad_pro) · [Build PDF](modules/doseur-cv/Build.pdf) | [Gerbers](production/sets/doseur-cv-set/) · [BOM](production/sets/doseur-cv-set/BOM.csv) · [CPL](production/sets/doseur-cv-set/CPL.csv) |
 
-**Prototype status.** Physical fit and audio performance still need bench checks. Pair the P5.1 Face with the P5.1 front and the P5 Engine. P4 uses different connector assignments.
+**[Sent to fab](../FAB.md#doseur-mixers)** · Doseur, Send and CV still need physical fit and audio checks. Pair the P5.1 Face with the P5.1 front and the P5 Engine. P4 uses different connector assignments.
 
 ## Inside each module
 

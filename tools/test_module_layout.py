@@ -103,7 +103,7 @@ class ModuleLayout(unittest.TestCase):
                 self.assertEqual([n for n in z.namelist() if n.endswith(KICAD)], [])
 
     def test_offline_copies(self):
-        for tool in ("catalog.py", "vendor.py"):
+        for tool in ("catalog.py", "vendor.py", "parts.py"):
             with self.subTest(tool=tool):
                 subprocess.run([sys.executable, ROOT / "rack/tools" / tool, "--check"], check=True)
 

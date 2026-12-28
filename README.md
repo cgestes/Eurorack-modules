@@ -2,7 +2,7 @@
 
 Native KiCad module designs and matched panels.
 
-**[Rackapp](rack/index.html)** · [Modules](rack/modules.html) · [Prototype library](rack/modules.html#prototypes) · [Layout and workflow](REPOSITORY-LAYOUT.md)
+**[Rackapp](rack/index.html)** · [Modules](rack/modules.html) · [Parts](rack/parts.html) · [Prototype library](rack/modules.html#prototypes) · [Layout and workflow](REPOSITORY-LAYOUT.md)
 
 Each subject keeps its designs under `modules/<rack-id>/` and its playable studies under `prototypes/`. Open Rackapp from disk to browse versions and launch a player. [Add a module](rack/README.md#add-or-change-a-module) or [register a prototype](REPOSITORY-LAYOUT.md#6-add-a-prototype).
 
@@ -26,6 +26,7 @@ Before your first commit, turn on the checks that run at each commit: `git confi
 
 ## Collections and design guides
 
+- [Fabrication log](FAB.md) tracks the Toil and Doseur modules sent to fab.
 - [NLC collection](NLC/README.md): Nonlinearcircuits-based modules, with their CAD, panels, BOMs, previews, build tools and reviews.
 - [Mixers](mixers/README.md) includes the selected [Doseur P5.1 stereo mixer](mixers/modules/doseur/README.md) and routed [Doseur Send](mixers/modules/doseur-send/README.md) and [Doseur CV](mixers/modules/doseur-cv/README.md) expanders.
 - [Clocks](clocks/README.md): Tapage, its expander Nocturne and the LINK study.

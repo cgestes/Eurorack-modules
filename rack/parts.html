@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MODUL.ARCORE · Parts</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23101112'/><circle cx='8' cy='8' r='4.2' fill='none' stroke='%23f2c168' stroke-width='1.6'/><circle cx='8' cy='8' r='1.5' fill='%23f2c168'/></svg>">
+<link rel="stylesheet" href="rack.css">
+<link rel="stylesheet" href="parts.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">MODUL.ARCORE<b>PARTS</b></a>
+  <span class="sp"></span>
+  <a class="btn" href="modules.html#orders">Orders</a>
+  <a class="btn" href="modules.html">Modules</a>
+  <a class="btn" href="index.html">Rack</a>
+</header>
+<div id="warning" role="alert" hidden></div>
+<main>
+  <aside>
+    <div class="line"><h2>Build list</h2><span class="sp"></span><strong id="count"></strong></div>
+    <div id="fronts"></div>
+    <div class="line build-actions">
+      <button class="btn pri" id="edit">Edit modules</button>
+      <button class="btn" id="fromRack">From rack</button>
+    </div>
+    <div id="selected"></div>
+    <details class="guide">
+      <summary>What’s included?</summary>
+      <p>Board parts cover hand assembly on PCBA modules and the full BOM for bare Toil boards. The Factory tab shows planned machine placements separately. Check the final assembly report for omissions.</p>
+      <p>Build supplies include Gargler sockets and cables for independent Doseur trios and the five Toil designs. Each Send and CV gets one link cable. Extra inter-row links are excluded. Check knobs, fixings and optional parts under Extras.</p>
+      <p>Stock and open orders follow each part across module selections. Count everything you intend to build together in a single list. No spares or pack rounding are added.</p>
+      <div id="sources"></div>
+    </details>
+  </aside>
+  <section class="sheet">
+    <div class="line title">
+      <h1>Components</h1>
+      <span class="sp"></span>
+      <button class="btn" id="undo" disabled>Undo</button>
+      <button class="btn" id="files">Save / load</button>
+      <button class="btn pri" id="csv">Export CSV</button>
+    </div>
+    <div id="overview" aria-live="polite"></div>
+    <div class="filters">
+      <nav id="views" aria-label="Parts view"></nav>
+      <div class="line">
+        <input id="find" type="search" aria-label="Search components" placeholder="Search parts, codes, modules or notes">
+        <select id="family" aria-label="Part family" class="dd"></select>
+        <button id="batch" class="btn" hidden></button>
+      </div>
+      <div class="line caption"><span id="results" role="status"></span><span class="sp"></span><span id="saved"></span></div>
+    </div>
+    <div id="list"></div>
+  </section>
+</main>
+<dialog id="picker" aria-labelledby="pickTitle">
+  <div class="line">
+    <h2 id="pickTitle">Choose modules</h2><span class="sp"></span>
+    <button class="btn" id="cancel">Cancel</button>
+  </div>
+  <div class="line actions">
+    <button class="btn" id="preset">Saved build</button>
+    <button class="btn" id="mix">Doseur trio +1</button>
+    <button class="btn" id="toil">Toil set +1</button>
+    <button class="btn" id="clear">Clear</button>
+  </div>
+  <p id="missing" hidden></p>
+  <input type="search" id="moduleSearch" placeholder="Find a module" aria-label="Find a module">
+  <div id="choices"></div>
+  <div class="line foot"><span id="pickCount"></span><span class="sp"></span><button class="btn" id="add">Add to build</button><button class="btn pri" id="apply">Use selection</button></div>
+</dialog>
+<dialog id="backup" aria-labelledby="saveTitle">
+  <div class="line"><h2 id="saveTitle">Save or load a plan</h2><span class="sp"></span><button class="btn" id="close">Close</button></div>
+  <p id="storage"></p>
+  <p>Save a JSON copy to move your module counts, stock, open orders and notes between devices. Loading replaces this browser’s list. You can undo it.</p>
+  <div class="line actions">
+    <button class="btn pri" id="download">Save JSON</button>
+    <button class="btn" id="load">Load JSON</button>
+    <button class="btn" id="reset">Load repository plan</button>
+  </div>
+  <input id="upload" type="file" accept=".json,application/json" hidden>
+  <p id="feedback" role="alert"></p>
+  <details class="guide"><summary>Keep a copy in Git</summary>
+    <p>Save the JSON and run this from the repository root with its path. Review the changes to the two files before committing. Rackapp publishes the plan with the site. Keep personal details and private order references out of shared copies.</p>
+    <code>python3 rack/tools/parts.py --save ~/Downloads/parts-plan.json</code>
+  </details>
+</dialog>
+<div id="message" role="status" hidden></div>
+<script src="modules.js?c4"></script>
+<script src="rack.js?c5"></script>
+<script src="parts-data.js"></script>
+<script src="parts.js"></script>
+</body>
+</html>

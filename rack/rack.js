@@ -116,6 +116,21 @@ function loadDb() {
   return { current: C.defaultRack.name, racks: { [C.defaultRack.name]: clone(C.defaultRack) } };
 }
 
+function rackCounts(items) {
+  if (!items) {
+    const saved = loadDb();
+    items = saved.racks[saved.current].items;
+  }
+  const counts = Object.create(null);
+  for (const { id } of items) counts[id] = (counts[id] || 0) + 1;
+  return counts;
+}
+
+function partsLink(counts, text = 'Parts') {
+  const query = new URLSearchParams({ pick: new URLSearchParams(counts).toString() });
+  return el('a', { class: 'btn link', href: 'parts.html?' + query, text });
+}
+
 let saveTimer = 0;
 function save() {
   if (host) return host.save?.(rack);
@@ -718,6 +733,7 @@ function renderInspector() {
       idea ? el('button', { class: 'btn', 'data-act': 'forget', text: 'Delete idea' }) : null,
       // The page of the module, for the ones of the catalogue: documents, pictures, curves and a bench.
       m.custom ? null : el('a', { class: 'btn link', href: `modules.html#${m.id}`, title: 'Its documents, its pictures and, with an engine, a bench to experiment on', text: 'Deep dive' }),
+      !m.custom && m.stage !== 'blank' && partsLink({ [m.id]: 1 }),
       m.prototypes?.length ? el('a', { class: 'btn link', href: `modules.html#${m.id}/prototypes`, text: 'Prototypes' }) : null,
       (m.links || []).map(([label, href]) => el('a', { class: 'btn link', href, target: '_blank', rel: 'noopener', text: `${label} ↗` }))),
   ];
@@ -735,7 +751,8 @@ function groupCard(its) {
     el('p', { class: 'meta', text: `${hpSum(its)} HP · row${rows.length > 1 ? 's' : ''} ${rows.join(', ')}` }),
     el('p', { class: 'desc', text: inOrder.map(i => mod(i.id).name).join(', ') }),
     el('p', { class: 'lead', text: 'Drag one of them, or press the arrow keys, to move them together.' }),
-    el('div', { class: 'acts' }, el('button', { class: 'btn', 'data-act': 'remove', text: 'Remove from rack' })),
+    el('div', { class: 'acts' }, el('button', { class: 'btn', 'data-act': 'remove', text: 'Remove from rack' }),
+      partsLink(rackCounts(its), 'Parts for selection')),
   ];
 }
 
@@ -1348,7 +1365,7 @@ function bench(page) {
 }
 
 return {
-  start, bench, hw, el, sv, clamp, HP, PH, signal, embed,
+  start, bench, hw, el, sv, clamp, HP, PH, signal, embed, rackCounts, partsLink,
   // What the modules page shows the way the rack does.
   COLORS, STAGE, ladder, toast, patchList, panelWidth, ordered, runDate, runStatus, orderInfo,
   /** Called by rack/vendor/<name>.js with the source of a player page. */

@@ -1,0 +1,141 @@
+id,scope,family,name,spec,note,url,counts
+mixA10K,Board,Pots,A10K dual,Alpha 9 mm T18 · 2 × 10 kΩ log,"18 per Send and 1 per Doseur for headphones. Six signal pins, one shaft.",https://www.thonk.co.uk/shop/alpha-9mm-pots-vert-t18-dual-gang/,
+mixB100K,Board,Pots,B100K single,"Alpha 9 mm T18 · linear, plain",Doseur levels and Rastouille controls. Plain shaft rotation with no centre detent. 9.60 mm bracket pitch.,https://www.thonk.co.uk/shop/alpha-9mm-pots-vertical-t18/,
+mixB10K,Board,Pots,B10K single,"Alpha 9 mm T18 · linear, plain",Doseur CV balance. No centre detent.,https://www.thonk.co.uk/shop/alpha-9mm-pots-vertical-t18/,
+toilA50K,Board,Pots,A50K single,Alpha 9 mm · log · Thonk,Thonk PCB. Trial-fit the 10.16 mm tab spacing and check shaft clearance before buying in bulk.,,rat=2
+toilA100K,Board,Pots,A100K single,Alpha 9 mm · log · Thonk,Thonk PCB. Trial-fit the 10.16 mm tab spacing and check shaft clearance before buying in bulk.,,clonk=1 wavefreaker=5 rat=2
+toilA1M,Board,Pots,A1M single,Alpha 9 mm · log · Thonk,Thonk PCB. Trial-fit the 10.16 mm tab spacing and check shaft clearance before buying in bulk.,,clonk=2
+toilB10K,Board,Pots,B10K single,Alpha 9 mm · linear · Thonk,Thonk PCB. Trial-fit the 10.16 mm tab spacing and check shaft clearance before buying in bulk.,,rat=2
+toilB50K,Board,Pots,B50K single,Alpha 9 mm · linear · Thonk,Thonk PCB. Trial-fit the 10.16 mm tab spacing and check shaft clearance before buying in bulk.,,wavefolder=1
+toilB100K,Board,Pots,B100K single,Alpha 9 mm · linear · Thonk,Thonk PCB. Trial-fit the 10.16 mm tab spacing and check shaft clearance before buying in bulk.,,gargler=4 clonk=4 wavefolder=2 wavefreaker=2
+toilB1M,Board,Pots,B1M single,Alpha 9 mm · linear · Thonk,Thonk PCB. Trial-fit the 10.16 mm tab spacing and check shaft clearance before buying in bulk.,,gargler=4
+PJ301M12,Board,Jacks,3.5 mm mono,Thonkiconn PJ301M-12,"Switched mono, WQP518MA. Trial-fit the 6.1 mm Toil jack holes. Check nut packs.",https://www.thonk.co.uk/shop/thonkiconn/,gargler=8 clonk=6 wavefolder=3 wavefreaker=6 rat=4
+PJ366ST,Board,Jacks,3.5 mm stereo,PJ366ST · TRS,Doseur J703 headphones. Larger body. Order matching hardware.,,
+DW9,Board,Switches,SPDT ON-OFF-(ON),Dailywell DW9 · 2.54 mm,"Doseur. Centre off, spring return on one end only.",https://www.thonk.co.uk/shop/sub-mini-toggle-switches/,
+SPDT,Board,Switches,SPDT ON-ON,3 pins · 4.7 mm pitch,Latching. Check the 6.5 mm panel hole.,,gargler=1 clonk=1 wavefreaker=1
+DPDT,Board,Switches,DPDT ON-ON,6 pins · 4.7 mm pitch,Clonk. Latching. 5.08 mm between banks. Check 6.5 mm panel hole.,,clonk=2
+tact,Board,Switches,Momentary button,TL1105SPF160Q1RBLK,Gargler. Example from the BOM. Check actuator height and 5.1 mm panel holes.,,gargler=2
+ledGREEN,Board,LEDs,Yellow-green LED,0402 · SZYY0402YG · C434449,Hand-fit on the front of the mixer Face boards.,https://jlcpcb.com/partdetail/C434449,
+ledRED,Board,LEDs,Red LED,0402 · NCD0402R1 · C130719,Hand-fit on the front of the mixer Face boards.,https://jlcpcb.com/partdetail/C130719,
+led3,Board,LEDs,3 mm LED,Through-hole · single colour,Blue for Gargler. Wavefreaker colour is open. Check brightness first.,,gargler=16 wavefreaker=1
+biled,Board,LEDs,3 mm bicolour LED,Red / green · two leads,Clonk. Two-lead type for both LFO polarities.,,clonk=1
+SSI2164,Board,ICs,SSI2164,SOIC-16 · 3.9 × 9.9 mm,"Doseur U701, U704 and U706. Fit before the headers.",,
+LM13700,Board,ICs,LM13700,SOP-16 · 1.27 mm pitch,Two per Clonk. Surface mount.,,clonk=2
+TL074S,Board,ICs,TL074,SOIC-14 · 1.27 mm pitch,Wavefolder only. Surface mount.,,wavefolder=1
+NJM4580,Board,ICs,NJM4580,SOIC-8 · 1.27 mm pitch,Wavefolder. Check the package drawing.,,wavefolder=1
+TL074,Board,ICs,TL074,DIP-14 · through-hole,"Gargler, Clonk, Wavefreaker and RAT.",,gargler=4 clonk=3 wavefreaker=3 rat=2
+TL072,Board,ICs,TL072,DIP-8 · through-hole,Gargler and Wavefreaker.,,gargler=1 wavefreaker=1
+OP07N,Board,ICs,OP07N,DIP-8 · through-hole,RAT. Two per module.,,rat=2
+LM339,Board,ICs,LM339,DIP-14 · through-hole,Wavefreaker quad comparator.,,wavefreaker=2
+CD4013,Board,ICs,CD4013,DIP-14 · through-hole,Wavefreaker dual flip-flop.,,wavefreaker=1
+CD4066,Board,ICs,CD4066,DIP-14 · through-hole,Wavefreaker analogue switch.,,wavefreaker=1
+CD4094,Board,ICs,CD4094,DIP-16 · through-hole,Gargler shift register.,,gargler=2
+CD4030,Board,ICs,CD4030 or CD4070,DIP-14 · through-hole,Gargler XOR. Choose one type for the listed quantity.,,gargler=1
+MMBT3904,Board,Transistors,MMBT3904,SOT-23 · NPN,Gargler and Wavefreaker. Surface mount.,,gargler=16 wavefreaker=1
+MMBT3906,Board,Transistors,MMBT3906,SOT-23 · PNP,Clonk. Surface mount.,,clonk=3
+2N5457,Board,Transistors,2N5457,TO-92 · N-channel JFET,"Clonk, Wavefreaker and RAT. Check lead order.",,clonk=1 wavefreaker=2 rat=2
+BC547,Board,Transistors,BC547,TO-92 · NPN,Wavefolder. Select one matched pair from the three per board.,,wavefolder=3
+1N4148,Board,Diodes,1N4148,Axial · signal diode,Through-hole.,,gargler=3 clonk=5 wavefolder=20 wavefreaker=3 rat=4
+1N5819,Board,Diodes,1N5819,Axial · Schottky,Through-hole. Check body and lead diameter.,,gargler=2 clonk=2 rat=2
+1N5231,Board,Diodes,1N5231,Axial · Zener,Clonk. Keep separate from the Wavefreaker Zeners.,,clonk=2
+5V-0.5W,Board,Diodes,5 V · 0.5 W,Axial · Zener,Wavefreaker. Nominal value from BOM.,,wavefreaker=2
+10V-0.5W,Board,Diodes,10 V · 0.5 W,Axial · Zener,Wavefreaker. Nominal value from BOM.,,wavefreaker=1
+R47R,Board,Resistors,47 Ω,"¼ W axial · mini, 5.08 mm pitch","Gargler, RAT.",,gargler=4 rat=2
+R100R,Board,Resistors,100 Ω,"¼ W axial · mini, 5.08 mm pitch",Gargler.,,gargler=4
+R220R,Board,Resistors,220 Ω,"¼ W axial · mini, 5.08 mm pitch",Clonk.,,clonk=5
+R330R,Board,Resistors,330 Ω,"¼ W axial · mini, 5.08 mm pitch",Wavefolder.,,wavefolder=1
+R470R,Board,Resistors,470 Ω,"¼ W axial · mini, 5.08 mm pitch","Clonk, Wavefolder.",,clonk=1 wavefolder=1
+R560R,Board,Resistors,560 Ω,"¼ W axial · mini, 5.08 mm pitch",RAT.,,rat=2
+R1K,Board,Resistors,1 kΩ,"¼ W axial · mini, 5.08 mm pitch",Includes one per Clonk for its two-lead LED. Test brightness first.,,gargler=1 clonk=4 rat=8
+R1.8K,Board,Resistors,1.8 kΩ,"¼ W axial · mini, 5.08 mm pitch",Clonk.,,clonk=1
+R2K,Board,Resistors,2 kΩ,"¼ W axial · mini, 5.08 mm pitch",Clonk.,,clonk=1
+R2.7K,Board,Resistors,2.7 kΩ,"¼ W axial · mini, 5.08 mm pitch",Wavefolder.,,wavefolder=1
+R4.7K,Board,Resistors,4.7 kΩ,"¼ W axial · mini, 5.08 mm pitch","Clonk, Wavefreaker.",,clonk=6 wavefreaker=3
+R5.6K,Board,Resistors,5.6 kΩ,"¼ W axial · mini, 5.08 mm pitch","Clonk, Wavefolder.",,clonk=1 wavefolder=2
+R6.8K,Board,Resistors,6.8 kΩ,"¼ W axial · mini, 5.08 mm pitch",Wavefolder.,,wavefolder=1
+R7.5K,Board,Resistors,7.5 kΩ,"¼ W axial · mini, 5.08 mm pitch",Clonk.,,clonk=1
+R10K,Board,Resistors,10 kΩ,"¼ W axial · mini, 5.08 mm pitch","RAT uses six per board. R2, R9, R11, R12, R17 and R26.",,gargler=11 clonk=12 wavefolder=2 wavefreaker=15 rat=6
+R15K,Board,Resistors,15 kΩ,"¼ W axial · mini, 5.08 mm pitch","Clonk, Wavefolder.",,clonk=1 wavefolder=11
+R18K,Board,Resistors,18 kΩ,"¼ W axial · mini, 5.08 mm pitch",Clonk.,,clonk=1
+R20K,Board,Resistors,20 kΩ,"¼ W axial · mini, 5.08 mm pitch",Wavefreaker.,,wavefreaker=11
+R22K,Board,Resistors,22 kΩ,"¼ W axial · mini, 5.08 mm pitch","Clonk, Wavefolder.",,clonk=1 wavefolder=2
+R27K,Board,Resistors,27 kΩ,"¼ W axial · mini, 5.08 mm pitch",Wavefolder.,,wavefolder=1
+R30K,Board,Resistors,30 kΩ,"¼ W axial · mini, 5.08 mm pitch",Clonk.,,clonk=1
+R33K,Board,Resistors,33 kΩ,"¼ W axial · mini, 5.08 mm pitch","Wavefolder, Wavefreaker.",,wavefolder=2 wavefreaker=2
+R39K,Board,Resistors,39 kΩ,"¼ W axial · mini, 5.08 mm pitch","Clonk, Wavefreaker.",,clonk=1 wavefreaker=3
+R47K,Board,Resistors,47 kΩ,"¼ W axial · mini, 5.08 mm pitch","Clonk, Wavefreaker.",,clonk=7 wavefreaker=11
+R56K,Board,Resistors,56 kΩ,"¼ W axial · mini, 5.08 mm pitch","Clonk, Wavefolder, Wavefreaker.",,clonk=1 wavefolder=2 wavefreaker=1
+R68K,Board,Resistors,68 kΩ,"¼ W axial · mini, 5.08 mm pitch","Clonk, Wavefolder.",,clonk=1 wavefolder=1
+R75K,Board,Resistors,75 kΩ,"¼ W axial · mini, 5.08 mm pitch",RAT.,,rat=2
+R91K,Board,Resistors,91 kΩ,"¼ W axial · mini, 5.08 mm pitch",Clonk.,,clonk=1
+R100K,Board,Resistors,100 kΩ,"¼ W axial · mini, 5.08 mm pitch",Includes 16 per Gargler for blue LEDs. Allow one of the 15 per Wavefreaker for R85.,,gargler=42 clonk=12 wavefolder=7 wavefreaker=15
+R120K,Board,Resistors,120 kΩ,"¼ W axial · mini, 5.08 mm pitch",Wavefreaker.,,wavefreaker=4
+R180K,Board,Resistors,180 kΩ,"¼ W axial · mini, 5.08 mm pitch",Wavefreaker.,,wavefreaker=1
+R200K,Board,Resistors,200 kΩ,"¼ W axial · mini, 5.08 mm pitch","Clonk, Wavefreaker.",,clonk=3 wavefreaker=2
+R300K,Board,Resistors,300 kΩ,"¼ W axial · mini, 5.08 mm pitch",Wavefreaker.,,wavefreaker=2
+R470K,Board,Resistors,470 kΩ,"¼ W axial · mini, 5.08 mm pitch",Clonk.,,clonk=1
+R1M,Board,Resistors,1 MΩ,"¼ W axial · mini, 5.08 mm pitch","Gargler, Clonk, Wavefreaker, RAT.",,gargler=16 clonk=2 wavefreaker=4 rat=6
+R2M,Board,Resistors,2 MΩ,¼ W axial · 7.62 mm pitch,Wavefreaker.,,wavefreaker=3
+R3M,Board,Resistors,3 MΩ,¼ W axial · 7.62 mm pitch,Wavefreaker.,,wavefreaker=7
+trim1K,Board,Trimmers,1 kΩ trim,Multi-turn · through-hole,Wavefolder. Check pin layout and screw access.,,wavefolder=1
+trim50K,Board,Trimmers,50 kΩ trim,Multi-turn · through-hole,Wavefolder. Check pin layout and screw access.,,wavefolder=1
+trim100K,Board,Trimmers,100 kΩ trim,Multi-turn · through-hole,Clonk and Wavefreaker. Check pin layout and screw access.,,clonk=2 wavefreaker=2
+Ceramic33pF,Board,Capacitors,33 pF,"Ceramic · radial, through-hole",RAT.,,rat=2
+Ceramic47pF,Board,Capacitors,47 pF,"Ceramic · radial, through-hole",Wavefreaker.,,wavefreaker=5
+Ceramic100pF,Board,Capacitors,100 pF,"Ceramic · radial, through-hole",RAT.,,rat=2
+Ceramic1000pF,Board,Capacitors,1 nF,"Ceramic · radial, through-hole","Clonk, RAT.",,clonk=3 rat=2
+Ceramic2200pF,Board,Capacitors,2.2 nF,"Ceramic · radial, through-hole",Clonk.,,clonk=2
+Ceramic3300pF,Board,Capacitors,3.3 nF,"Ceramic · radial, through-hole",RAT.,,rat=2
+Ceramic4700pF,Board,Capacitors,4.7 nF,"Ceramic · radial, through-hole",Clonk.,,clonk=1
+Ceramic0.022uF,Board,Capacitors,22 nF,"Ceramic · radial, through-hole","Clonk and RAT. Allow four per RAT at C7, C17, C20 and C27.",,clonk=1 rat=4
+Ceramic0.1uF,Board,Capacitors,100 nF,Ceramic · 0603 SMD,"All five Toil designs. 0.1 µF bypass. Imperial 0603, metric 1608.",,gargler=13 clonk=10 wavefolder=4 wavefreaker=19 rat=6
+Ceramic1uF,Board,Capacitors,1 µF,"Ceramic · radial, through-hole",Gargler.,,gargler=4
+Electrolytic1uF,Board,Capacitors,1 µF,"Electrolytic · polar, radial","Wavefreaker, RAT. Check body clearance.",,wavefreaker=3 rat=3
+Electrolytic2.2uF,Board,Capacitors,2.2 µF,"Electrolytic · polar, radial",RAT. Check body clearance.,,rat=2
+Electrolytic4.7uF,Board,Capacitors,4.7 µF,"Electrolytic · polar, radial",RAT. Check body clearance.,,rat=4
+Electrolytic10uF,Board,Capacitors,10 µF,"Electrolytic · polar, radial","Gargler, Clonk, Wavefolder, Wavefreaker, RAT. Check body clearance.",,gargler=2 clonk=3 wavefolder=2 wavefreaker=2 rat=2
+Electrolytic10uF-non-polar,Board,Capacitors,10 µF,Bipolar electrolytic · radial,Wavefreaker. Use a compact body that can lie flat.,,wavefreaker=3
+Tantalum4.7uF,Board,Capacitors,4.7 µF,"Tantalum · polar, radial",Clonk. Check polarity against the PCB.,,clonk=1
+h2,Board,Headers,1 × 2 male,2.54 mm · straight pins,Toil main board. Cut straight strips to length.,,wavefolder=3
+s2,Board,Headers,1 × 2 female,2.54 mm · straight socket,Toil control board. Match the male headers and dry-fit the stack.,,wavefolder=3
+h3,Board,Headers,1 × 3 male,2.54 mm · straight pins,Toil main board. Cut straight strips to length.,,wavefolder=1 wavefreaker=1
+s3,Board,Headers,1 × 3 female,2.54 mm · straight socket,Toil control board. Match the male headers and dry-fit the stack.,,wavefolder=1 wavefreaker=1
+h4,Board,Headers,1 × 4 male,2.54 mm · straight pins,Toil main board. Cut straight strips to length.,,gargler=1 wavefreaker=2
+s4,Board,Headers,1 × 4 female,2.54 mm · straight socket,Toil control board. Match the male headers and dry-fit the stack.,,gargler=1 wavefreaker=2
+h5,Board,Headers,1 × 5 male,2.54 mm · straight pins,Toil main board. Cut straight strips to length.,,gargler=1 clonk=1 wavefreaker=1 rat=1
+s5,Board,Headers,1 × 5 female,2.54 mm · straight socket,Toil control board. Match the male headers and dry-fit the stack.,,gargler=1 clonk=1 wavefreaker=1 rat=1
+h6,Board,Headers,1 × 6 male,2.54 mm · straight pins,Toil main board. Cut straight strips to length.,,clonk=1 rat=1
+s6,Board,Headers,1 × 6 female,2.54 mm · straight socket,Toil control board. Match the male headers and dry-fit the stack.,,clonk=1 rat=1
+h8,Board,Headers,1 × 8 male,2.54 mm · straight pins,Toil main board. Cut straight strips to length.,,clonk=1 rat=1
+s8,Board,Headers,1 × 8 female,2.54 mm · straight socket,Toil control board. Match the male headers and dry-fit the stack.,,clonk=1 rat=1
+h9,Board,Headers,1 × 9 male,2.54 mm · straight pins,Toil main board. Cut straight strips to length.,,clonk=1
+s9,Board,Headers,1 × 9 female,2.54 mm · straight socket,Toil control board. Match the male headers and dry-fit the stack.,,clonk=1
+h10,Board,Headers,1 × 10 male,2.54 mm · straight pins,Toil main board. Cut straight strips to length.,,gargler=2
+s10,Board,Headers,1 × 10 female,2.54 mm · straight socket,Toil control board. Match the male headers and dry-fit the stack.,,gargler=2
+h12,Board,Headers,1 × 12 male,2.54 mm · straight pins,Engine. Use a 2.5 mm body.,,
+s12,Board,Headers,1 × 12 female,2.54 mm · straight socket,Face. Use an 8.5 mm body.,,
+h36,Board,Headers,1 × 36 male,2.54 mm · straight pins,Engine. Use a 2.5 mm body.,,
+s36,Board,Headers,1 × 36 female,2.54 mm · straight socket,Face. Use an 8.5 mm body.,,
+idc3,Board,IDC,2 × 3 male,6-pin IDC · 2.54 mm,Doseur MAIN up / down.,,
+idc5,Board,IDC,2 × 5 male,10-pin IDC · 2.54 mm,"Module power. Check shroud, 0.64 mm pins, key and −12 V orientation.",,gargler=1 clonk=1 wavefolder=1 wavefreaker=1 rat=1
+idc7,Board,IDC,2 × 7 male,14-pin IDC · 2.54 mm,Send SUM up / down.,,
+idc12,Board,IDC,2 × 12 male,24-pin IDC · 2.54 mm,Doseur ROW OUT and Send ROW IN / OUT.,,
+idc13,Board,IDC,2 × 13 male,26-pin IDC · 2.54 mm,CV OUT and Doseur CV IN.,,
+g14,Build,Sockets,DIP-14 socket,"Stamped, bendable legs",Gargler control board. Bend legs outward for surface soldering.,,gargler=2
+g8,Build,Sockets,DIP-8 socket,"Stamped, bendable legs",Gargler control board. Bend legs outward for surface soldering.,,gargler=1
+power,Build,Cables,Power ribbon,10-pin to 16-pin Eurorack,"One per module. Verify the case end, required length and −12 V orientation.",,doseur=1 doseur-send=1 doseur-cv=1 gargler=1 clonk=1 wavefolder=1 wavefreaker=1 rat=1
+audio,Build,Cables,24-way ribbon,Keyed IDC · female to female,Pin-for-pin audio. Doseur J705 to Send J701.,,doseur-send=1
+cv,Build,Cables,26-way ribbon,Keyed IDC · female to female,Pin-for-pin control. Doseur CV J701 to Doseur J704.,,doseur-cv=1
+knob,Check,Hardware,Knob,One per shaft,T18 for mixers. Match Toil shafts. Test a small knob for finger clearance.,,doseur=7 doseur-send=18 doseur-cv=6 gargler=8 clonk=7 wavefolder=3 wavefreaker=7 rat=6
+potnuts,Check,Hardware,Pot hardware,Nut and washer set,Check packs. On Doseur try washers under 11.76 mm outside diameter.,,doseur=7 doseur-send=18 doseur-cv=6 gargler=8 clonk=7 wavefolder=3 wavefreaker=7 rat=6
+mononuts,Check,Hardware,Mono jack nuts,PJ301M-12 hardware,Allow a nut per jack. Check washers or spacers against the panel height.,,doseur=14 doseur-send=6 doseur-cv=12 gargler=8 clonk=6 wavefolder=3 wavefreaker=6 rat=4
+trsnuts,Check,Hardware,Stereo jack nuts,PJ366ST hardware,Verify the included hardware and thread.,,doseur=1
+sw1,Check,Hardware,DW9 hardware,Submini nut and washer set,Check the included hardware.,,doseur=6
+sw2,Check,Hardware,Toil toggle hardware,Nut and washer set,Check SPDT and DPDT bushing sizes and included hardware.,,gargler=1 clonk=3 wavefreaker=1
+screw,Check,Hardware,Rack fixings,Screw and washer set,Four per panel if using every hole. Check rail type. Wavefolder pitch is 19 mm.,,doseur=4 doseur-send=4 doseur-cv=4 gargler=4 clonk=4 wavefolder=4 wavefreaker=4 rat=4
+d8,Option,Sockets,DIP-8 socket,Through-hole · 7.62 mm rows,Optional for remaining DIP ICs. Check stack height. Excludes special Gargler sockets.,,wavefreaker=1 rat=2
+d14,Option,Sockets,DIP-14 socket,Through-hole · 7.62 mm rows,Optional for remaining DIP ICs. Check stack height. Excludes special Gargler sockets.,,gargler=3 clonk=3 wavefreaker=7 rat=2
+d16,Option,Sockets,DIP-16 socket,Through-hole · 7.62 mm rows,Optional for remaining DIP ICs. Check stack height. Excludes special Gargler sockets.,,gargler=2
+guide,Option,Hardware,LED light guide,One per paired LED window,Optional. Test the 2.5 mm window and guide length before ordering.,,doseur=8 doseur-send=3
+cal1,Option,Test pins,1 × 1 test pin,2.54 mm · male,Wavefolder CAL OUT. A bare pad can be probed directly.,,wavefolder=1
+cal4,Option,Test pins,1 × 4 test pins,2.54 mm · male,Wavefreaker HIGH / REF / LOW / GND. Probe pads directly if omitted.,,wavefreaker=1

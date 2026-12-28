@@ -41,6 +41,32 @@ The **Ordered** filter on the modules page shows every module with a recorded or
 
 After updating [fabrication history](../REPOSITORY-LAYOUT.md#4-fabrication-history), run `python3 rack/tools/catalog.py`. Each `run.toml` supplies the module IDs, status and set count. Each listed submission supplies its own board markings and quantities. A new lot counts once, even with several uploads. The catalogue counts `ordered`, `at the fab`, `in production`, `shipped`, `delivered`, `received` and `tested` as orders. Quotes and unrecognised states appear under **Other submissions**. Prepared jobs alone never enter the history.
 
+## Parts
+
+Open [Parts](parts.html) from the rack or modules page. **Edit modules** sets quantities independently or adds a complete Doseur trio or five-module Toil set. **From rack** counts the current saved rack. To start from a few modules, Shift-click them in Build and choose **Parts for selection** in the inspector. An order’s **Parts for this lot** opens its quantities for review. Add the selection to your list or replace the module counts. Both keep your inventory.
+
+- **Build** combines compatible parts by ID. Open a row for quantities per module, fit notes and a purchase note. Stock and open orders belong to the part across the entire list. Include all the modules you plan to build together.
+- **To buy** shows each shortage after stock and pending orders. Type a partial quantity in **On order** or choose **Mark ordered** to cover the balance. Filter by family or search before marking a group. These controls only record purchases.
+- **On order** and **In stock** include parts outside the current selection. **Receive** moves an open order to stock. Expand the row for a partial delivery. Subtract used stock when removing completed modules. The top totals show only quantities allocated to the current build.
+- **Extras** holds knobs, fixings, optional sockets and anything you excluded. Check what ships with your parts before including them. **Factory** shows planned assembly placements separately. Check the supplier's final assembly report for omissions.
+
+The [December batch](../FAB.md) starts with five Doseur sets and five Thonk Toil sets without ChordSeq. The main and CV single pots stay separate from the Toil pots until physical fit is confirmed. RAT uses four 22 nF capacitors and six 10 kΩ resistors per unit per its board and schematic. The source BOM lists two and eight respectively.
+
+The app also reads the ten NLC manual assembly lists, Tapage and Nocturne hand and wave parts, and standard Rastouille Core, Controls and J1 local parts. The hybrid option and shortage substitutions are excluded. The cable and optional hardware estimates are specific to the December designs. The picker flags rack modules that lack a supported parts list.
+
+### Keeping a plan
+
+Browser edits save locally. **Export CSV** downloads visible rows. **Save / load** makes a JSON backup of the whole plan or restores one, including parts outside the current filter. Separate browsers and the hosted and local copies have separate storage. If the repository plan changes, back up your edits before choosing **Load repository plan**.
+
+To make a JSON export the next shared plan, use the commands below. The published app includes the saved notes. Remove any private information before committing.
+
+```sh
+python3 rack/tools/parts.py --save ~/Downloads/parts-plan.json
+git diff -- hardware/parts/plan.json rack/parts-data.js
+```
+
+[components.csv](../hardware/parts/components.csv) holds stable IDs, purchasing specifications, external Thonk quantities and build supplies. The generator reads local assembly lists directly and links each Toil module to its source revision. Run `python3 rack/tools/parts.py` after BOM changes. Keep IDs stable across label changes and give incompatible variants separate IDs. Run `python3 rack/tools/parts.py --check` to verify the offline copy.
+
 ## The modules page
 
 [Modules](modules.html) shows the fronts themselves by collection, side by side and at one scale, with a row as tall as the window. Point at a front for its name, stage, width and tabs. A touch screen keeps a small label on each. Open a front for its bench and reference material. The [prototype library](modules.html#prototypes) groups playable pages and interactive studies by subject, including experiments with no rack hardware. Search for a version, a module or a title. Each page opens in a new tab. From a module or the rack inspector, **Prototypes** shows its default first.
@@ -234,6 +260,7 @@ The browser checks use headless Chrome to play the rack with the mouse and measu
 
 - `check.cjs` builds and patches a rack, and measures the Doseur against the circuit tables.
 - `check-orders.cjs` checks the order history, search, module links and phone layout offline.
+- `check-parts.cjs` exercises module selection, shared quantities, purchases, deliveries, backups and phone layout.
 - `check-tapage.cjs` times the pulses of the clock to the sample. It takes a minute and a half.
 - `check-rastouille.cjs` measures the modulator against its firmware.
 - `check-mini.cjs` checks both Mini panels, saved controls, the example, trigger priority, CV mixing and gate timing.

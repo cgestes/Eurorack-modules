@@ -407,6 +407,7 @@ function about(m) {
     here.length ? el('div', { class: 'here' }, el('h4', { text: 'On this page' }), el('ul', {}, here.map(t => el('li', {}, el('a', { href: `#${m.id}/${t.id}`, text: t.says(m) })))))
       : el('p', { class: 'note', text: 'Nothing more is kept for this one yet.' }),
     el('div', { class: 'acts' }, (m.links || []).map(([label, href]) => el('a', { class: 'btn link', href, target: '_blank', rel: 'noopener', text: `${label} ↗` })),
+      m.stage !== 'blank' && RACK.partsLink({ [m.id]: 1 }),
       el('a', { class: 'btn link', href: 'index.html', text: 'Open the rack' })),
   ];
 }
@@ -520,6 +521,7 @@ function runCard(r) {
         el('div', { class: 'amount' }, r.sets != null && el('strong', { text: plural(r.sets, 'set') }),
           plural(r.uploads.length, 'upload')),
         r.uploads.some(u => u.assemblyUnknown) && el('p', { text: 'Assembled quantity unknown' }),
+        r.sets && RACK.partsLink(Object.fromEntries(r.modules.map(id => [id, r.sets])), 'Parts for this lot'),
         el('a', { href: r.source + '/events.md', target: '_blank', rel: 'noopener', text: 'Event log ↗' })),
       runTable(r, r.uploads, 'Uploads')),
     r.superseded?.length && el('details', { class: 'superseded' },

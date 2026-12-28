@@ -7,6 +7,9 @@ on:
     branches: [main]
     paths:
       - 'rack/**'
+      - 'hardware/parts/**'
+      - '*/production/boards/**/*.csv'
+      - '*/production/sets/**/*.csv'
       - '*/modules/**'
       - '*/prototypes/**'
       - '*/production/history/**'
@@ -40,6 +43,7 @@ jobs:
       - name: Check offline catalogue and players
         run: |
           python3 rack/tools/catalog.py --check
+          python3 rack/tools/parts.py --check
           python3 rack/tools/vendor.py --check
       - name: Check module guides and picture references
         env:
