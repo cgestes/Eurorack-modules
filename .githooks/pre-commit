@@ -1,6 +1,6 @@
 #!/bin/sh
 # Runs the repository checks before each commit.
-# Turn it on once per clone:  git config core.hooksPath .githooks
+# The first run of the tests turns it on: tools/test_commit_hook.py
 # It reads the files on disk, so stage everything the commit needs.
 
 cd "$(git rev-parse --show-toplevel)" || exit 1
