@@ -608,19 +608,43 @@ function engine(settings,bank,observe){
  // The third send is the remainder. Static routing costs no ramp updates.
  const [C_TO_A,A_TO_B,SERIES,CROSS,PRE,MID,NOISE_PM,NOISE_WET]=[0,1,2,3,4,5,6,7];
  const mix=new Float64Array(8),dest=new Float64Array(8);
- let ramp=0;
+ // Each key owns a send pair and an independent 5 ms transition. Changing
+ // another key during that window must not restart the first transition.
+ const ramps=new Uint16Array(4),stepCount=Math.round(SR*.005);
+ let moving=false;
+ const routePeaks=new Float32Array(4);
+ function setPair(i,x,y){
+  if(dest[i]===+x&&dest[i+1]===+y)return;
+  dest[i]=+x;dest[i+1]=+y;
+  ramps[i>>1]=stepCount;moving=true;
+ }
  function connect(){
   const {mod,ring,drive,noise}=p.wiring||defaultWiring();
-  const next=[mod===1,mod===2,ring===1,ring===2,drive===0,drive===1,noise===1,noise===2];
-  for(let i=0;i<8;i++)if(dest[i]!==+next[i]){
-   dest[i]=+next[i];ramp=240;
+  setPair(C_TO_A,mod===1,mod===2);
+  setPair(SERIES,ring===1,ring===2);
+  setPair(PRE,drive===0,drive===1);
+  setPair(NOISE_PM,noise===1,noise===2);
+ }
+ function moveSends(){
+  moving=false;
+  for(let j=0;j<4;j++){
+   const left=ramps[j],i=2*j;
+   if(!left)continue;
+   if(left===1){
+    mix[i]=dest[i];mix[i+1]=dest[i+1];
+   }else{
+    mix[i]+=(dest[i]-mix[i])/left;
+    mix[i+1]+=(dest[i+1]-mix[i+1])/left;
+    moving=true;
+   }
+   ramps[j]--;
   }
  }
  function distort(x,amount){
   return amount?(1-amount)*x+amount*Math.tanh(sat*x)*driveMakeup:x;
  }
  route();routes.set(target);
- connect();mix.set(dest);ramp=0;
+ connect();mix.set(dest);ramps.fill(0);moving=false;
  function update(next,b){
   if(b){B=b;s=B.score;idx=-1;at=0;from=base=0;fadeIn=0;env=0;age=0}
   p=next;route();connect();
@@ -694,11 +718,7 @@ function engine(settings,bank,observe){
    if((p.choke===1&&(B.pulses[at]&1))||(p.choke===3&&(B.pulses[at]&2)))choke();
    if(!(total%12))tick();
    env=gate?Math.min(1,env+1/(.004*SR)):Math.max(0,env-1/(.011*SR));
-   if(ramp){
-    if(ramp===1)mix.set(dest);
-    else for(let r=0;r<8;r++)mix[r]+=(dest[r]-mix[r])/ramp;
-    ramp--;
-   }
+   if(moving)moveSends();
    noiseSeed=(Math.imul(noiseSeed,1664525)+1013904223)>>>0;
    const noise=colour.tick(noiseSeed/2147483648-1,'band')*env*noiseEnv*k[22]*.014;
    const noisePM=mix[NOISE_PM]*noise*5/TAU;
@@ -721,6 +741,8 @@ function engine(settings,bank,observe){
      const bInput=c*(1-mix[C_TO_A]-mix[A_TO_B])+lastA[i]*mix[A_TO_B];
      bPhase=phase(bPhase+depth*bInput/TAU);
      extra+=depth*c*mix[C_TO_A]/TAU;
+     // Centre unison voice. Normalise the second phase send to its 5 rad range.
+     if(!i&&!(total&7))routePeaks[0]=Math.max(routePeaks[0],depth*.2*Math.max(Math.abs(bInput)*on[0],Math.abs(c)*mix[C_TO_A]));
     }
     const sine=Math.sin(TAU*bPhase);
     const modulator=waveB.wave(bPhase,db,sine,shapeB);
@@ -787,6 +809,10 @@ function engine(settings,bank,observe){
     meter(0,sumA*bus*(1-fade));meter(1,sumB*bus*(1-fade));meter(2,sumProduct*bus*product);
     meter(3,noise);meter(4,strikeOut);meter(5,extOut);meter(6,sub);
     meter(7,r1*k[40]*.01*wet);meter(8,r2*k[34]*.01*wet);
+    // Measure the wet return and the change caused by the active saturator.
+    // Like the nine fader meters, these taps never enter the audio mix.
+    routePeaks[1]=Math.max(routePeaks[1],Math.abs(wet*echo));
+    routePeaks[2]=Math.max(routePeaks[2],Math.abs(dry-excited),Math.abs(input-ring),Math.abs(driven-body));
     for(let v=0;v<6;v++)scope[128*v+ptr]=taps[v];
     ptr=(ptr+1)&127;
    }
@@ -802,7 +828,10 @@ function engine(settings,bank,observe){
  function info(){
   const peak=extPeak;extPeak=0;
   const meters=levels.slice();levels.fill(0);
-  return {outputs:outputs.slice(),peak,meters,chokeCount,pos:at/B.n,inputMidi,source:Array.from(source),freq,gate,total,f1,f2,scope:scope.slice(),ptr,k:Array.from(k)};
+  routePeaks[3]=meters[3];
+  const routing={peaks:routePeaks.slice(),sends:mix.slice(),moving};
+  routePeaks.fill(0);
+  return {outputs:outputs.slice(),peak,meters,routing,chokeCount,pos:at/B.n,inputMidi,source:Array.from(source),freq,gate,total,f1,f2,scope:scope.slice(),ptr,k:Array.from(k)};
  }
  return {step,update,info,choke};
 }

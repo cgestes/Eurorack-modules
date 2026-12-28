@@ -93,7 +93,7 @@ async function fit(page){
   await page.locator('#scopeLarge').press('ArrowRight');
   assert.notEqual(await page.textContent('#measure'),frozen);
   await click('scopeClose');
-  for(const label of ['Stages','Levels','EQ','CV','Waves','Voice']){
+  for(const label of ['Stages','Levels','EQ','CV','Routes','Waves','Voice']){
    await click('view');
    assert((await page.getAttribute('#lcd','aria-label')).startsWith(label));
   }
@@ -105,7 +105,10 @@ async function fit(page){
   assert((await wave()).equals(wav));
   const choke=await page.evaluate(()=>info.chokeCount);
   await click('chokeKey');await page.waitForFunction(n=>info.chokeCount>n,choke);
-  console.log('Six screen views, cursor, continuous worklet, identical WAV and physical choke passed');
+  console.log('Seven screen views, cursor, continuous worklet, identical WAV and physical choke passed');
+  await click('page5');
+  assert.equal(await page.getAttribute('#view','aria-label'),'View · Routes');
+  assert.match(await page.getAttribute('#lcd','aria-label'),/^Routes · PATH .*mod C → B → A.*ring Parallel.*drive After EQ.*noise Audio/);
   await click('page6');
   assert.equal(await page.getAttribute('#view','aria-label'),'View · Waves');
   await click('pot41');await page.locator('.waveKeys button').getByText('Pulse').click();

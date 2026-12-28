@@ -25,6 +25,44 @@ function render(wiring={},values={},options={}){
 }
 const equal=(a,b)=>a.every((v,i)=>v===b[i]);
 const silent=x=>x.every(v=>v===0);
+function checkSends(){
+ const p=applyRecipe(patch(),12),e=engine(p,bank);
+ const change=changes=>{
+  Object.assign(p.wiring,changes);e.update(p);
+  e.step(new Float32Array(120));
+  return e.info().routing;
+ };
+ // At 48 kHz, the halfway point of one switch is the start of the next.
+ const half=change({mod:1});
+ assert(half.moving&&Math.abs(half.sends[0]-.5)<1e-10);
+ const overlap=change({ring:2});
+ assert(overlap.sends[0]===1&&Math.abs(overlap.sends[3]-.5)<1e-10);
+ const back=change({mod:2});
+ assert(back.sends[3]===1&&Math.abs(back.sends[1]-.5)<1e-10);
+ const reverse=change({mod:1});
+ assert(Math.abs(reverse.sends[1]-.25)<1e-10);
+ const end=change({});
+ assert(!end.moving);
+ assert.deepEqual([...end.sends],[1,0,0,1,0,0,0,0]);
+ assert(Math.abs(half.sends[0]-.5)<1e-10); // Previous snapshots remain unchanged.
+
+ for(const i of [17,18]){
+  const sound=applyRecipe(patch(),i),metered=engine(sound,bank);
+  const x=new Float32Array(16000),y=new Float32Array(x.length);
+  metered.step(x.subarray(0,8000));
+  const {routing,meters}=metered.info();
+  assert(!routing.moving&&routing.peaks.every(v=>v>0&&Number.isFinite(v)));
+  assert.equal(routing.peaks[3],meters[3]);
+  assert(silent(metered.info().routing.peaks));
+  metered.step(x.subarray(8000));engine(sound,bank).step(y);
+  assert(equal(x,y),'metering changed the sound');
+  sound.cv.fill(0);sound.knobs[22]=sound.knobs[26]=0;
+  sound.muted[2]=sound.muted[4]=true;
+  const bypass=engine(sound,bank);bypass.step(y);
+  assert(silent(bypass.info().routing.peaks)&&!silent(y));
+ }
+ console.log('Independent 5 ms ramps, reversals, route measurements, bypasses and unchanged audio passed');
+}
 function dsp(){
  const variants=configs.map(w=>render(w));
  for(const [i,t] of variants.entries()){
@@ -74,7 +112,52 @@ function dsp(){
  assert.equal(live.info().total,configs.length*128);
  console.log('81 distinct Upper signals, invariant Sub, phase routes, delay impulses, noise isolation, Drive placement and rapid switching passed');
 }
-dsp();
+checkSends();dsp();
+async function screenTest(page,url){
+ const visit=async hash=>{
+  await page.goto(url+hash);
+  await page.waitForFunction(()=>info.routing?.peaks.every(v=>v>0)&&traceData);
+  assert.equal(await page.getAttribute('#view','aria-label'),'View · Routes');
+  assert.equal(await page.getAttribute('#page5','aria-pressed'),'true');
+  assert(await page.isChecked('#follow'));
+ };
+ await visit('#panel');
+ assert.match(await page.getAttribute('#lcd','aria-label'),/^Routes · PATH · Industrial · Arc weld.*Cross feedback/);
+ if(process.argv.includes('--write')){
+  await page.screenshot({path:join(__dirname,'../media/forge-panel-routes.png'),clip:{x:0,y:0,width:1440,height:888}});
+ }
+ await page.tap('#glass');
+ const dialog=page.locator('#scopeDialog');
+ assert.equal(await dialog.locator('#routeBar button').count(),12);
+ await page.click('#scopePlay');
+ await page.waitForFunction(()=>running&&workletReady&&info.total>15000&&info.routing.peaks[0]>0);
+ await page.evaluate(()=>window.screenPlayer=playing.node);
+ for(const [width,height] of [[1280,720],[844,390],[320,844],[375,844]]){
+  await page.setViewportSize({width,height});
+  assert(await dialog.evaluate(el=>el.scrollWidth===el.clientWidth&&el.scrollHeight===el.clientHeight),width+'px');
+ }
+ for(const key of Object.keys(defaults))await page.locator('#route-'+key+' button').nth(1).tap();
+ await page.waitForFunction(()=>!info.routing.moving&&String(info.routing.sends)==='1,0,1,0,0,1,1,0');
+ assert.match(await page.getAttribute('#scopeLarge','aria-label'),/ring Series.*drive Before EQ.*noise A phase/);
+ await page.tap('#scopeView');
+ assert.equal(await dialog.locator('#routeBar').count(),0);
+ await page.tap('#scopeClose');
+ await page.tap('#toGraph');
+ assert.equal(await page.locator('#routeBar button:visible').count(),12);
+ assert(await page.evaluate(()=>playing.node===screenPlayer));
+ await page.tap('#play');await page.tap('#toRack');
+ await page.selectOption('#recipe','12');
+ assert.deepEqual(await page.evaluate(()=>P.wiring),defaults);
+ await page.selectOption('#recipe','18');
+ assert(await page.evaluate(()=>Object.values(P.wiring).every(v=>v===1)&&P.scene===3));
+ await page.goto('about:blank');await visit('#cascade');
+ assert(await page.evaluate(()=>activeRecipe===18&&P.scene===0&&Object.values(P.wiring).every(v=>v===1)));
+ await page.tap('#scopeZoom');await page.tap('#scopeClose');
+ await page.waitForFunction(()=>$('module').contains($('routeBar'))&&$('routeBar').hidden);
+ await page.goto('about:blank');
+ await page.setViewportSize({width:1440,height:1010});
+ console.log('Panel links, factory wiring, worklet sends, enlarged controls and four screen sizes passed');
+}
 async function browserTest(){
  const browser=await chromium.launch({channel:'chrome',args:['--disable-audio-output','--mute-audio']});
  try{
@@ -84,6 +167,7 @@ async function browserTest(){
   page.on('pageerror',e=>errors.push(e.message));
   const click=id=>page.click('#'+id),state=()=>page.evaluate(()=>P.wiring);
   const url=pathToFileURL(path).href;
+  await screenTest(page,url);
   await page.goto(url+'#routing');
   await page.waitForFunction(()=>info.outputs?.length===2048);
   const demo={mod:2,ring:2,drive:0,noise:2};

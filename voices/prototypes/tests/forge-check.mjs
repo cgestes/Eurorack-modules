@@ -267,6 +267,16 @@ for(const take of takes){expanded.set(take,at);at+=take.length}
 if(scan)console.log('Expanded reel [LUFS,dBTP]',meter(expanded));
 if(process.argv.includes('--write'))writeFileSync(file('../media/forge-expanded.wav'),wav(expanded));
 
+// Two routing patches through Upper on the same DnB pattern, at their saved trims.
+const routes=new Float32Array(bank.n*2);
+for(const [i,index] of [17,18].entries()){
+ const p=from(index);p.monitor=6;
+ const take=printLoop(p,bank);
+ if(scan)console.log(recipes[index][0],'printed loop [LUFS,dBTP]',meter(take));
+ routes.set(take,bank.n*i);
+}
+if(process.argv.includes('--write'))writeFileSync(file('../media/forge-routes.wav'),wav(routes));
+
 // Compare the same modulated B through A at equal integrated loudness.
 if(scan){
  const brostep=all[2],demo=new Float32Array(3*brostep.n);

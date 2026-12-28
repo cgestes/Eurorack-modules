@@ -6,11 +6,18 @@ Press **Play loop** to hear **Neuro · Split pulse**. A starts as a triangle. B 
 
 ## Four routing switches
 
-[Play Split pulse with all four switches changed](prototypes/forge.html#routing) · [See the new wiring](prototypes/media/forge-routing.png)
+[Open the routing panel](prototypes/forge.html#panel) · [See the panel](prototypes/media/forge-panel-routes.png) · [Hear both patches](prototypes/media/forge-routes.wav)
 
-Press **Play loop** and listen at **Upper**. The demo uses A ↔ B, Cross, Pre and Wet only. Choose **Reload** under Module to restore the original wiring while the pattern plays. All oscillator settings, levels and CV connections are the same in these two versions.
+Press **Path** to see all four connections. Tap a lit key to step through its three positions or tap the glass to choose any position directly. Graph and Editor share those selectors. Each of the four keys has its own 5 ms crossfade, so you can change another connection while the first one settles. The oscillators and delay memories keep running through all 81 combinations.
 
-In Rack, tap one of the four lit keys above View and Choke. Each tap advances one position. The three lamps show the position, the key shows its abbreviation and the LCD names the connection. In Graph and Editor you can choose any position directly. The four switches give 81 combinations. Each change moves the affected sends over 5 ms while the oscillators and delay memories keep running.
+The [5.52-second comparison](prototypes/media/forge-routes.wav) plays the same DnB pattern through **Upper** twice. The links below open the full rack with each patch’s own pattern and modulation.
+
+| Start | Patch | Try this |
+|---:|---|---|
+| 0.00 s | [Industrial · Arc weld](prototypes/forge.html#panel) | A and B bend each other. Drive hits before the delays. Pull Wet down to hear the attack without the noise in the crossed feedback tails. |
+| 2.76 s | [Neuro · Cascade](prototypes/forge.html#cascade) | B, C and noise modulate A. Turn R1 down, then switch RING between Series and Parallel. In Series, R1 still feeds R2 before its fader. |
+
+To isolate the effect of the switches, open [Split pulse with different wiring](prototypes/forge.html#routing) and listen at **Upper**. The [graph](prototypes/media/forge-routing.png) shows A ↔ B, Cross, Pre and Wet only. Choose **Reload** under Module to restore the original wiring while the pattern plays. The oscillator settings, levels and CV connections stay the same.
 
 | Key | First position | Second position | Third position |
 |---|---|---|---|
@@ -23,7 +30,7 @@ In Rack, tap one of the four lit keys above View and Choke. Each tap advances on
 
 **RING** changes the delay connections. The A × B product and its Add/Fade control stay independent. The Ring tap hears the Wet blend. **DRIVE** moves saturation only. The output filters and the Self PM tap always follow it. **NOISE** keeps the same level, colour and decay in every position and leaves the separate Strike burst alone.
 
-The switches belong to **Module**. Save them with **Store** and A–D or copy one setting at a time in **Compare**. Loading Modulation alone leaves all four in place. The 17 factory sounds and saved patches without switch values use C → B → A, Parallel, Post and Audio.
+The switches belong to **Module**. Save them with **Store** and A–D or copy one setting at a time in **Compare**. Loading Modulation alone leaves all four in place. The original 17 sounds and saved patches without switch values use C → B → A, Parallel, Post and Audio.
 
 ## Signal flow
 
@@ -89,7 +96,7 @@ The nine faders and fourteen black pots stay in place on every page. The first p
 | Tone | Damp | Q | EQ link | High gain | Upper trim |
 | Path | Strike | Ring | EQ | Drive | Sub |
 
-**Wave** opens the waveform overview and selects the Wave encoders. **View** cycles through the six plots while keeping the encoder assignments. The note, gate, bar number and step follow playback. While stopped, the display previews a short render near the first note. Use **Choke** during playback to clear both delay memories.
+**Wave** opens the waveform overview. **Path** opens Routes and assigns the five encoders to the path switches. Tapping any of the four lit routing keys also opens Routes and keeps your current encoder assignments. **View** cycles through seven screens. The note, gate, bar number and step follow playback. While stopped, the display previews a short render near the first note. Use **Choke** during playback to clear both delay memories.
 
 | Screen | Signal |
 |---|---|
@@ -99,6 +106,7 @@ The nine faders and fourteen black pots stay in place on every page. The first p
 | Levels | Nine channel meters from −54 to 0 dB relative to unity, with the current modulated fader percentages. The meters sample every eighth frame and can miss brief peaks. |
 | EQ | The two-band response from 40 Hz to 10 kHz before gain compensation, with the current band centres. |
 | CV | Patched destinations, sources and signed depths. Marks show the base and moving settings. When there are more than five, touch the control you want to inspect. |
+| Routes | MOD shows the second phase send on the centre voice, relative to 5 radians. RING measures the wet return. DRIVE measures the change in the signal caused by saturation. NOISE measures the source before routing. The bars sample every eighth frame and show activity even when a downstream stage cuts the sound. |
 
 Tap the glass or **Expand screen**. On Voice and Stages, tap or drag the plot to freeze the displayed samples and read time and amplitude. Use the arrow keys to step one reading, Shift for ten. Press Enter or Release to resume. The cursor measures a 21.33 ms window. Audio and the sequencer continue during inspection.
 
@@ -133,7 +141,7 @@ The [10.67-second reel](prototypes/media/forge-expanded.wav) is a direct render 
 
 ## One shared instrument
 
-The diagram below shows the factory wiring. Older 22-, 38-, 41- and 44-control slots load into the same panel. A starts at full level for the 22- and 38-control slots. Patches using the old ring crossfade recall Fade. The old resonator balance becomes two complementary fader values with opposite CV depths. You can then change either return freely.
+The diagram below shows the default wiring. Older 22-, 38-, 41- and 44-control slots load into the same panel. A starts at full level for the 22- and 38-control slots. Patches using the old ring crossfade recall Fade. The old resonator balance becomes two complementary fader values with opposite CV depths. You can then change either return freely.
 
 ```text
  C sine → phase of B ┬→ sine ─────┐
@@ -291,12 +299,12 @@ Omit `--write` to preserve the comparison WAVs and screenshots. Pass `--check` t
 
 - **Panel.** Chrome checks the drawing, plug spacing, print scale, all 104 endpoints of the 45 parameters, upper trim and six switches, screen views, cursor, encoder assignments, patching, uninterrupted layout changes, WAV equality and twelve viewport widths. The DSP test compares the native-rate display buffers with the two output taps sample by sample.
 - **Graph.** Chrome checks all 21 blocks and 36 CV destinations, pre-fader routes, kick sends, feedback polarity, bypasses, all six taps, continuous playback across layouts and ten viewport widths.
-- **Routing.** A held Split pulse with CV disconnected produces 81 distinct Upper signals with identical Sub. Tests also check phase modulation, delay arrival times, cross-feedback, saturation order and noise isolation. Chrome checks all 81 diagrams, live changes, recall of a 45-control slot without wiring, Compare, touch and the exported WAV.
-- **Sound recall.** Chrome rebuilt each of the 17 factory sounds starting from every other sound. All 272 comparisons matched the WAV bytes from a direct load on DnB in Voice. A separate test rebuilds Growl from Reese with panel and modulation controls alone. The tests also load slots from four earlier panel versions.
+- **Routing.** A held Split pulse with CV disconnected produces 81 distinct Upper signals with identical Sub. Tests cover phase modulation, delay arrival times, cross-feedback, saturation order, noise isolation, overlapping 5 ms transitions and meter readings. Chrome checks all 81 diagrams, live changes, the enlarged screen, recall of a 45-control slot without wiring, Compare, touch and the exported WAV.
+- **Sound recall.** Chrome rebuilt each of the 19 factory sounds starting from every other sound. All 342 comparisons matched the WAV bytes from a direct load on DnB in Voice. A separate test rebuilds Growl from Reese with panel and modulation controls alone. The tests also load slots from four earlier panel versions.
 - **Waveforms.** The DSP tests check the five landmarks, pulse width, zero mean, continuity at each transition, independent shaping, the pre-fader PM blend and the ring product.
 - **Wavetables.** Tests cover phase wrap, frame interpolation, rapid bank changes, all 24 routes into the live instrument, the six takes on the matching WAV reel and mobile bank selection.
 - **Mixer and routing.** Checks cover independent oscillator and delay levels, modulation through C with no direct output, direct kick isolation, the six bypasses, sub independence, noise envelopes, repeated attacks and both feedback tails.
 - **Inputs.** Tests cover independent recalls, edited notes, slides, kick timing, live pitch, gate, touch, local WAV playback, a synthetic MediaStream through the worklet and two-bar capture.
-- **Levels.** The 17 patches across seven patterns produced 119 initial rack mixes. The highest true peak was −0.9 dBTP. Upper trims gave −22.3 to −21.3 LUFS on the initial DnB pass. Detuning, feedback and edits can change levels over time.
+- **Levels.** The 19 patches across seven patterns produced 133 initial rack mixes. The highest true peak was −0.9 dBTP. Upper trims gave −22.3 to −21.3 LUFS on the initial DnB pass. Detuning, feedback and edits can change levels over time.
 
 Chrome tested the audio graph with speaker output disabled. Physical audio hardware, converter levels and aliasing at extreme phase modulation are unverified.

@@ -466,6 +466,16 @@ button.lane:focus-visible{outline-offset:-2px}
 #rackIO .xFoot{padding-bottom:6px;gap:6px;flex-wrap:wrap}
 #scopeDialog{width:min(95vw,1100px,131vh);max-width:97vw;padding:15px}
 #scopeLarge{margin:12px 0;touch-action:none;cursor:crosshair}
+#scopeDialog.routing{width:min(95vw,1100px,calc((100vh - 264px)*1.75));min-width:min(95vw,480px)}
+#scopeDialog.routing #scopeLarge{cursor:default;touch-action:pan-y}
+#scopeDialog.routing #routeBar{margin:0 0 12px}
+@media(min-width:650px) and (max-height:635px){
+ #scopeDialog.routing[open]{display:grid;grid-template-columns:1fr minmax(292px,35%);width:min(96vw,1080px);padding:10px;gap:8px 14px;align-items:center}
+ #scopeDialog.routing #scopeLarge{grid-area:1/1/4/2;margin:0}
+ #scopeDialog.routing #routeBar{margin:0}
+ #scopeDialog.routing .toolKeys{gap:4px}
+}
+#metal [data-part=route] .routeLamp[opacity="1"]{filter:drop-shadow(0 0 .45px currentColor)}
 #measure{font:12px var(--mono);color:#89ead5}
 #options select{padding:7px;grid-column:span 2}
 @media(max-width:1110px){
@@ -630,7 +640,7 @@ button.lane:focus-visible{outline-offset:-2px}
  .flowRoute small{font-size:10px}
  #flowValues{gap:4px}
 }
-/* One set of direct selectors shared by the graph and editor. */
+/* Direct selectors shared by the enlarged screen, graph and editor. */
 #routeBar{container-type:inline-size;margin:0 0 10px;border:1px solid #44484a;border-radius:8px;background:#191d1f}
 .flowMode #routeBar{margin:0;border-radius:0;border-block:0}
 #routeBar>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;padding:10px 14px}
@@ -1316,19 +1326,43 @@ function engine(settings,bank,observe){
  // The third send is the remainder. Static routing costs no ramp updates.
  const [C_TO_A,A_TO_B,SERIES,CROSS,PRE,MID,NOISE_PM,NOISE_WET]=[0,1,2,3,4,5,6,7];
  const mix=new Float64Array(8),dest=new Float64Array(8);
- let ramp=0;
+ // Each key owns a send pair and an independent 5 ms transition. Changing
+ // another key during that window must not restart the first transition.
+ const ramps=new Uint16Array(4),stepCount=Math.round(SR*.005);
+ let moving=false;
+ const routePeaks=new Float32Array(4);
+ function setPair(i,x,y){
+  if(dest[i]===+x&&dest[i+1]===+y)return;
+  dest[i]=+x;dest[i+1]=+y;
+  ramps[i>>1]=stepCount;moving=true;
+ }
  function connect(){
   const {mod,ring,drive,noise}=p.wiring||defaultWiring();
-  const next=[mod===1,mod===2,ring===1,ring===2,drive===0,drive===1,noise===1,noise===2];
-  for(let i=0;i<8;i++)if(dest[i]!==+next[i]){
-   dest[i]=+next[i];ramp=240;
+  setPair(C_TO_A,mod===1,mod===2);
+  setPair(SERIES,ring===1,ring===2);
+  setPair(PRE,drive===0,drive===1);
+  setPair(NOISE_PM,noise===1,noise===2);
+ }
+ function moveSends(){
+  moving=false;
+  for(let j=0;j<4;j++){
+   const left=ramps[j],i=2*j;
+   if(!left)continue;
+   if(left===1){
+    mix[i]=dest[i];mix[i+1]=dest[i+1];
+   }else{
+    mix[i]+=(dest[i]-mix[i])/left;
+    mix[i+1]+=(dest[i+1]-mix[i+1])/left;
+    moving=true;
+   }
+   ramps[j]--;
   }
  }
  function distort(x,amount){
   return amount?(1-amount)*x+amount*Math.tanh(sat*x)*driveMakeup:x;
  }
  route();routes.set(target);
- connect();mix.set(dest);ramp=0;
+ connect();mix.set(dest);ramps.fill(0);moving=false;
  function update(next,b){
   if(b){B=b;s=B.score;idx=-1;at=0;from=base=0;fadeIn=0;env=0;age=0}
   p=next;route();connect();
@@ -1402,11 +1436,7 @@ function engine(settings,bank,observe){
    if((p.choke===1&&(B.pulses[at]&1))||(p.choke===3&&(B.pulses[at]&2)))choke();
    if(!(total%12))tick();
    env=gate?Math.min(1,env+1/(.004*SR)):Math.max(0,env-1/(.011*SR));
-   if(ramp){
-    if(ramp===1)mix.set(dest);
-    else for(let r=0;r<8;r++)mix[r]+=(dest[r]-mix[r])/ramp;
-    ramp--;
-   }
+   if(moving)moveSends();
    noiseSeed=(Math.imul(noiseSeed,1664525)+1013904223)>>>0;
    const noise=colour.tick(noiseSeed/2147483648-1,'band')*env*noiseEnv*k[22]*.014;
    const noisePM=mix[NOISE_PM]*noise*5/TAU;
@@ -1429,6 +1459,8 @@ function engine(settings,bank,observe){
      const bInput=c*(1-mix[C_TO_A]-mix[A_TO_B])+lastA[i]*mix[A_TO_B];
      bPhase=phase(bPhase+depth*bInput/TAU);
      extra+=depth*c*mix[C_TO_A]/TAU;
+     // Centre unison voice. Normalise the second phase send to its 5 rad range.
+     if(!i&&!(total&7))routePeaks[0]=Math.max(routePeaks[0],depth*.2*Math.max(Math.abs(bInput)*on[0],Math.abs(c)*mix[C_TO_A]));
     }
     const sine=Math.sin(TAU*bPhase);
     const modulator=waveB.wave(bPhase,db,sine,shapeB);
@@ -1495,6 +1527,10 @@ function engine(settings,bank,observe){
     meter(0,sumA*bus*(1-fade));meter(1,sumB*bus*(1-fade));meter(2,sumProduct*bus*product);
     meter(3,noise);meter(4,strikeOut);meter(5,extOut);meter(6,sub);
     meter(7,r1*k[40]*.01*wet);meter(8,r2*k[34]*.01*wet);
+    // Measure the wet return and the change caused by the active saturator.
+    // Like the nine fader meters, these taps never enter the audio mix.
+    routePeaks[1]=Math.max(routePeaks[1],Math.abs(wet*echo));
+    routePeaks[2]=Math.max(routePeaks[2],Math.abs(dry-excited),Math.abs(input-ring),Math.abs(driven-body));
     for(let v=0;v<6;v++)scope[128*v+ptr]=taps[v];
     ptr=(ptr+1)&127;
    }
@@ -1510,7 +1546,10 @@ function engine(settings,bank,observe){
  function info(){
   const peak=extPeak;extPeak=0;
   const meters=levels.slice();levels.fill(0);
-  return {outputs:outputs.slice(),peak,meters,chokeCount,pos:at/B.n,inputMidi,source:Array.from(source),freq,gate,total,f1,f2,scope:scope.slice(),ptr,k:Array.from(k)};
+  routePeaks[3]=meters[3];
+  const routing={peaks:routePeaks.slice(),sends:mix.slice(),moving};
+  routePeaks.fill(0);
+  return {outputs:outputs.slice(),peak,meters,routing,chokeCount,pos:at/B.n,inputMidi,source:Array.from(source),freq,gate,total,f1,f2,scope:scope.slice(),ptr,k:Array.from(k)};
  }
  return {step,update,info,choke};
 }
@@ -1592,13 +1631,21 @@ const recipes=[
   [[41,2,44]],'B is silent in the mix. Its odd harmonics bend A. Compare Hollow with Classic on encoder 2 or lower PM Wave.'],
  ['Industrial · Teeth',[20,4,-17,0,0,0,0,29, 0,0,69,0, 4,78,47,33, 51,19,4,42,36,0,
   0,57,79,150,0,68,0,1, 62,1,-412,84,42,0,-12,45, 0,0,58, 50,0,1,4],
-  [[41,4,48]],'Only A × B excites both resonators. The note decay scans Teeth on B. Sweep B Fine to move the metallic sidebands.']
+  [[41,4,48]],'Only A × B excites both resonators. The note decay scans Teeth on B. Sweep B Fine to move the metallic sidebands.'],
+ ['Industrial · Arc weld',[54,5,-11,11,26,0,0,0, 0,7,67,31, 7,86,35,68, 51,25,7,43,56,62,
+  49,57,51,150,13,38,0,1, 23,1,412,81,54,1,-7,45, 70,0,62, 42,58,1,4],
+  [[26,4,17],[41,4,39],[23,2,13]],'A and B bend each other. Listen for the noise in the crossed delay tails. Pull Wet down to isolate the driven attack.',
+  {mod:2,ring:2,drive:0,noise:2}],
+ ['Neuro · Cascade',[38,2,7,13,0,0,1,29, 0,1,78,0, 0,56,43,41, 46,18,8,55,33,65,
+  12,40,44,200,9,0,0,0, 68,0,702,-66,73,1,-6,45, 100,0,33, 56,78,2,3],
+  [[0,2,29],[26,1,7],[16,2,12],[22,4,17]],'B, C and noise move the phase of A. Solo Ring and lower the R1 return to zero. You can still hear R1 through R2.',
+  {mod:1,ring:1,drive:1,noise:1}]
 ];
 for(const r of recipes)upgradeSound({knobs:r[1]});
 function applyRecipe(p,i){
- const [,values,mods]=recipes[i];
- p.wiring=defaultWiring();p.knobs=values.slice();p.cv.fill(0);p.depth.fill(35);p.muted.fill(false);
- p.exciter=0;p.rate=2;p.trim=[4.5,6.5,-8,1.5,6,5.5,14.5,4.5,-3.5,9.5,3.5,5.5,4.5,1.5,6.5,6.5,9][i];
+ const [,values,mods,,wiring]=recipes[i];
+ p.wiring=wiring?{...wiring}:defaultWiring();p.knobs=values.slice();p.cv.fill(0);p.depth.fill(35);p.muted.fill(false);
+ p.exciter=0;p.rate=2;p.trim=[4.5,6.5,-8,1.5,6,5.5,14.5,4.5,-3.5,9.5,3.5,5.5,4.5,1.5,6.5,6.5,9,10,8][i];
  for(const [id,src,d] of mods){p.cv[id]=src;p.depth[id]=d}
  return p;
 }
@@ -1609,6 +1656,12 @@ const fixedShape=audition?.[3]==='fixed';
 // A routing-only variation of Split pulse. Reload returns to its factory wiring.
 const wiringDemo=location.hash==='#routing';
 if(wiringDemo){P.wiring={mod:2,ring:2,drive:0,noise:2};edited=true}
+const panelDemo=location.hash==='#panel'||location.hash==='#cascade';
+if(panelDemo){
+ activeRecipe=location.hash==='#panel'?17:18;
+ applyRecipe(P,activeRecipe);P.scene=activeRecipe===17?3:0;
+ $('follow').checked=true;
+}
 if(audition){
  const [recipe,scene,bank,shape]={
   vowel:[14,0,BANK_A,0],hollow:[15,2,BANK_B,SHAPE_B],teeth:[16,3,BANK_B,SHAPE_B]
@@ -2670,7 +2723,7 @@ function changed(knobOnly=false){
    e.step(new Float32Array((b.events[0]?.[0]||0)+3850));
    const preview=e.info();
    Object.assign(info,{scope:preview.scope,ptr:preview.ptr,outputs:preview.outputs,previewEnd:preview.total,
-    k:preview.k,meters:preview.meters,gate:preview.gate,inputMidi:preview.inputMidi});
+    k:preview.k,meters:preview.meters,routing:preview.routing,gate:preview.gate,inputMidi:preview.inputMidi});
    updateMeters();
   },65);
  }
@@ -2710,7 +2763,7 @@ function openJack(i){
 $('close').onclick=()=>$('modal').close();
 $('guide').onclick=()=>modal('Inside Forge',`
 <p><b>Graph.</b> Choose a block for its function, settings and a listening tap. Focus follows its inputs and sends. Modulation traces the note, gate and patched CV. Dotted routes are off. Values show base settings when stopped and include modulation during playback. A white dot marks a solo tap. Monitor changes also affect WAV export.</p>
-<p><b>Routing.</b> Tap any of the four lit keys above View and Choke to cycle its three positions. Use Graph or Editor for direct selection. Wiring follows the module and is stored in slots A–D. You can compare and copy each switch separately.</p>
+<p><b>Routing.</b> Tap any of the four lit keys above View and Choke to cycle its three positions. Press Path to see the four connections. Tap the screen to select any position. The meters show the second phase send, wet return, change from saturation and noise level. Try Industrial · Arc weld for crossed feedback or Neuro · Cascade for two delays in series. Wiring follows the module and is stored in slots A–D. You can compare and copy each switch separately.</p>
 <p><b>Mod.</b> B → A always uses PM Index. The second depth knob and its CV move between C → B, C → A and A → B. The last position uses A one sample late and parks oscillator C.</p>
 <p><b>Ring.</b> Parallel sends the same signal to both lines. Series feeds R1 into R2 before the R1 fader. Cross feeds each damped return into the other delay using the receiving delay’s signed Regen.</p>
 <p><b>Drive.</b> Pre saturates Excite before the dry split. Mid saturates the Wet blend before EQ. Post saturates after EQ. The output filters and Self PM tap stay after all three positions.</p>
@@ -3393,7 +3446,8 @@ const rackUI=(()=>{
   ['WAVE',[BANK_A,BANK_B,PM_WAVE,2,3]]
  ];
  const pageSymbols=['▶','↗','∿','◈','≋','⇢','⊓'];
- const views=['Voice','Stages','Levels','EQ','CV','Waves'];
+ const views=['Voice','Stages','Levels','EQ','CV','Routes','Waves'];
+ const ROUTES=views.indexOf('Routes'),WAVES=views.indexOf('Waves');
  const playKey='modularcore.forge.play.3',defaults=pages[0][1].slice();
  const encId=j=>pages[page][1][j];
  const shortNames={0:'Shape A',1:'B ratio',2:'B fine',3:'PM',4:'B level',6:'Unison',10:'Bus',12:'Ring',22:'Noise',23:'Colour',24:'Length',25:'C ratio',28:'Self PM',30:'Time',31:'R1 sign',32:'R2 tune',33:'R2 feed',34:'R2',35:'Link',36:'High',37:'Ext in',38:'A level',39:'Ring mix',40:'R1'};
@@ -3409,7 +3463,7 @@ const rackUI=(()=>{
  const jackOrder=[0,1,6,'ext','choke',3,12,2,13,'cpm',4,5,7,8,'wet',9,10,11,14,15,16];
  const extraJacks={ext:['EXT IN','external'],choke:['CHOKE','choke'],cpm:['C → B',26],wet:['WET',15]};
  const meterBars=[],encoders=[],dials=[],sliders=[],ports=[];
- let active=false,page=6,view=5,last=null,frozen=null,cursor=512,flashTimer;
+ let active=false,page=panelDemo||wiringDemo?5:6,view=page===5?ROUTES:WAVES,last=null,frozen=null,cursor=512,flashTimer;
  const svg=(x,y,content)=>`<g transform="translate(${x} ${y})">${content}</g>`;
  const ink=(x,y,s,size=3.35,color=ivory)=>label(x,y,s,size,color,.105);
  const disk=(r,fill,stroke='none',w=.18)=>`<circle r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
@@ -3484,13 +3538,13 @@ const rackUI=(()=>{
  }
  function routeKey(id,x,y){
   const c=wiringControls[id].color;
-  let html=box(-6,-5.7,12,12.9,1,'transparent')+box(-5.4,-4.32,10.8,9,.95,'#030507','#474844')
-   +box(-4.79,-3.69,9.58,7.53,.61,'#202528','#646866')
-   +box(-4.52,-3.39,9.04,5.08,.43,'#0c1114')
+  let html=box(-6,-5.7,12,13.2,1,'transparent')+box(-5.4,-4.32,10.8,9,.95,'#030507','#474844')
+   +box(-4.84,-3.84,9.68,7.74,.65,'#202528','#646866')
+   +box(-4.55,-3.56,9.1,5.39,.43,'#0c1114')+box(-4.55,-3.56,9.1,5.39,.43,c+'22')
    +'<text class="capText" text-anchor="middle" y=".26" fill="'+c+'" font-family="var(--mono)" font-weight="700" font-size="3.1" textLength="7.5" lengthAdjust="spacingAndGlyphs"></text>';
-  for(let n=0;n<3;n++)html+='<rect class="routeLamp" x="'+(-4+2.85*n)+'" y="2.25" width="2.3" height=".86" rx=".22" fill="'+c+'"/>';
+  for(let n=0;n<3;n++)html+='<rect class="routeLamp" x="'+(-4+2.85*n)+'" y="2.29" width="2.3" height="1" rx=".22" color="'+c+'" fill="'+c+'"/>';
   html+='<rect class="halo" x="-5.27" y="-4.2" width="10.54" height="8.75" rx=".92" fill="none" stroke="'+c+'" stroke-width=".34"/>';
-  return part('switch-'+id,'route',x,y,10.8,9,id.toUpperCase(),html+ink(0,7.65,id.toUpperCase(),2.96));
+  return part('switch-'+id,'route',x,y,10.8,9,id.toUpperCase(),html+ink(0,7.65,id.toUpperCase(),3.08,c));
  }
  function key(id,x,y,legend,symbol,color){
   const html=`<g style="--lamp:${color}">${disk(6.2,'transparent')}${svg(.2,.48,disk(4.6,'#000'))}${disk(4.29,'#090a0b','#414442',.2)}
@@ -3514,6 +3568,7 @@ const rackUI=(()=>{
 
  function select(i){
   last=i;
+  if(typeof i==='string')setView(ROUTES);
  }
  function setParam(i,v){
   const [lo,hi]=range(i);v=clip(v,lo,hi);
@@ -3618,9 +3673,10 @@ const rackUI=(()=>{
  }
  function choosePage(j){
   page=j;last=null;
-  if(j===6)setView(5);
+  if(j===6)setView(WAVES);
+  if(j===5)setView(ROUTES);
   pages.forEach((p,n)=>$('page'+n).setAttribute('aria-pressed',j===n));
-  setHint(pages[j][0]+'  /  '+pages[j][1].map(fullName).join('  ·  '));
+  setHint(j===5?'Lit keys change the four routes. Silver encoders switch paths on or off. Tap the glass to choose any routing position.':pages[j][0]+'  /  '+pages[j][1].map(fullName).join('  ·  '));
   refresh();
  }
  function mapPlay(){
@@ -3803,12 +3859,57 @@ const rackUI=(()=>{
    textLCD(920,y,unit(P.depth[id],'%'),mint,26,'right');
   });
  }
+ // Read from the same engine snapshot as the scopes. The diagram follows
+ // the keys immediately. Don't show old signal levels on a newly chosen path.
+ function routesLCD(m){
+  const {mod,ring,drive,noise}=P.wiring,r=m.routing;
+  const rows=[
+   ['mod',['C>B>A','B>A<C','A=B'][mod],26,mod!==1&&P.muted[0]],
+   ['ring',['R1|R2','R1>R2','R1=R2'][ring],15,P.muted[2]],
+   ['drive',['DRV>RING>EQ','RING>DRV>EQ','RING>EQ>DRV'][drive],20,P.muted[4]],
+   ['noise',['NOISE>BUS','NOISE>A PM','NOISE>RING'][noise],22,false]
+  ];
+  textLCD(350,38,'Signal path',mint,24,'center');
+  textLCD(630,38,'Value',mint,24,'center');
+  function arrow(x,y,dx,c){
+   line(x,y,x+dx,y,c,3);
+   const tip=x+dx-Math.sign(dx)*10;
+   line(tip,y-8,x+dx,y,c,3);line(tip,y+8,x+dx,y,c,3);
+  }
+  rows.forEach(([id,path,i,muted],j)=>{
+   const y=95+j*64,c=wiringControls[id].color;
+   if(last===id){fill(12,y-27,926,54,c+'13');fill(12,y-27,5,54,c)}
+   textLCD(29,y+11,id,c,31);
+   const parts=path.split(/([><=|])/),three=parts.length===5;
+   const span=three?147:218,w=three?98:144;
+   parts.forEach((s,n)=>{
+    const x=350+(n-(parts.length-1)/2)*span/2;
+    if(n%2===0){
+     fill(x-w/2,y-22,w,44,c+'22');
+     textLCD(x,y+11,s,c,31,'center',w-10);
+    }else if(s==='|'){
+     for(const a of [-6,6])line(x+a,y-12,x+a,y+12,c,4);
+    }else if(s==='='){
+     arrow(x-27,y-7,54,c);arrow(x+27,y+7,-54,c);
+    }else{
+     const dx=(span-w-13)*(s==='>'?1:-1);
+     arrow(x-dx/2,y,dx,c);
+    }
+   });
+   textLCD(696,y+10,muted?'Bypass':display(i,Math.round(m.k[i])),muted?'#93aba7':ivory,30,'right',133);
+   const a=r?.sends[j*2],b=r?.sends[j*2+1];
+   const position=(P.wiring[id]+(id==='drive'?1:0))%3;
+   const settled=a===+(position===1)&&b===+(position===2);
+   const level=settled?clip(1+20*Math.log10(r.peaks[j]+1e-8)/54):0;
+   for(let n=0;n<16;n++)fill(721+n*13,y-12,9,24,n<level*16?c:'#203536');
+  });
+ }
  function drawDisplay(){
   if(!active)return;
   const m=frozen||info,wave=view<2;
   fill(0,0,950,540,'#061214');fill(0,0,950,56,'#0d2021');
   textLCD(23,39,views[view],ivory,32);
-  if(view===5)textLCD(168,38,'A '+format(BANK_A)+'  /  B '+format(BANK_B),mint,24,'left',470);
+  if(view===WAVES)textLCD(168,38,'A '+format(BANK_A)+'  /  B '+format(BANK_B),mint,24,'left',470);
   if(view===0){textLCD(182,38,'● Upper',amber);textLCD(326,38,'● Sub',mint)}
   if(view===1){textLCD(182,38,'● Osc',amber);textLCD(302,38,'● Excite',mint);textLCD(467,38,'● Ring',red)}
   if(view===2)textLCD(199,38,'−54 … 0 dB',mint);
@@ -3824,7 +3925,8 @@ const rackUI=(()=>{
    textLCD(926,93,P.muted[3]?'BYPASS':Math.round(fc/sep)+' / '+Math.round(fc*sep)+' Hz',ivory,25,'right');
   }
   if(view===4)modLCD(m);
-  if(view===5)ctx.drawImage($('wavePlot'),25,65);
+  if(view===WAVES)ctx.drawImage($('wavePlot'),25,65);
+  if(view===ROUTES)routesLCD(m);
   line(24,325,926,325,'#375255');
   const sub=keyName(Math.round(info.inputMidi??scores[P.scene].key));
   const route=typeof last==='string'?wiringControls[last]:null;
@@ -3845,26 +3947,39 @@ const rackUI=(()=>{
    fill(x-74,511,148*amount(id),5,c);
    if(P.cv[id])fill(x-76+148*fraction(id,info.k[id]),504,5,18,mint);
   }
-  $('lcd').setAttribute('aria-label',views[view]+' · '+pages[page][0]+' · '+read);
+  const routeText=view===ROUTES?' · '+Object.entries(wiringControls).map(([id,s])=>id+' '+s.names[P.wiring[id]]).join(' · '):'';
+  $('lcd').setAttribute('aria-label',views[view]+' · '+pages[page][0]+' · '+read+routeText);
   if($('scopeDialog').open){
    large.drawImage($('lcd'),0,0);
+   $('scopeLarge').setAttribute('aria-label',$('lcd').getAttribute('aria-label')+(wave?' · Tap a waveform to freeze and measure. Use arrows to move the cursor.':''));
    $('freeze').hidden=!wave;$('freeze').textContent=frozen?'Release':'Freeze';
    $('scopePlay').textContent=running?'Stop':'Play loop';
    $('scopeView').textContent='View · '+views[view];
-   if(!frozen)$('measure').textContent=wave?'21.33 ms  ·  Tap a trace to inspect':'';
+   if(!frozen)$('measure').textContent=wave?'21.33 ms  ·  Tap a trace to inspect':view===ROUTES?'Activity · modulation, wet return, saturation change and noise':'';
+  }
+ }
+ // Reuse the editor's exact-position selectors in the enlarged routing view.
+ function zoomRoutes(){
+  const dlg=$('scopeDialog'),bar=$('routeBar'),show=dlg.open&&view===ROUTES;
+  dlg.classList.toggle('routing',show);
+  if(show&&!dlg.contains(bar)){
+   $('scopeLarge').after(bar);bar.hidden=false;
+  }else if(!show&&dlg.contains(bar)){
+   $('module').prepend(bar);bar.hidden=true;
   }
  }
  function setView(index){
   view=index;frozen=null;
   $('view').setAttribute('aria-label','View · '+views[view]);
+  zoomRoutes();
  }
  function nextView(){
   setView((view+1)%views.length);
-  setHint(['Upper and Sub · 21.33 ms, shared vertical scale','Osc, Excite, Ring · 21.33 ms, top to bottom','Nine source and return meters','EQ response before compensation','CV sources and signed depths · Select a control to bring its route into view','One cycle each of A, B and the modulation waveform before PM Index'][view]);
+  setHint(['Upper and Sub · 21.33 ms, shared vertical scale','Osc, Excite, Ring · 21.33 ms, top to bottom','Nine source and return meters','EQ response before compensation','CV sources and signed depths · Select a control to bring its route into view','Signal activity for the four routes. Tap the glass to change any position.','One cycle each of A, B and the modulation waveform before PM Index'][view]);
   drawDisplay();
  }
  function zoomScreen(){
-  $('scopeDialog').showModal();drawDisplay();
+  $('scopeDialog').showModal();zoomRoutes();drawDisplay();
  }
  function freeze(index){
   if(view>=2)return;
@@ -3873,7 +3988,7 @@ const rackUI=(()=>{
  function setupScreen(){
   $('glass').onclick=$('scopeZoom').onclick=zoomScreen;
   $('scopeClose').onclick=()=>$('scopeDialog').close();
-  $('scopeDialog').onclose=()=>{frozen=null;drawDisplay()};
+  $('scopeDialog').onclose=()=>{frozen=null;zoomRoutes();drawDisplay()};
   $('scopeView').onclick=nextView;$('scopePlay').onclick=toggle;
   $('freeze').onclick=()=>{if(frozen){frozen=null;drawDisplay()}else freeze(view?64:512)};
   const canvas=$('scopeLarge');
@@ -3912,7 +4027,7 @@ const rackUI=(()=>{
    if(show)$(to).append(el);else home.after(el);
   }
   $('value').hidden=true;
-  setHint(graph?'Select a block to see its function. Monitor selects what you hear and what WAV exports.':show?'Tap the four lit keys to change routing. Graph shows the connections. Tap Shape A or B to browse banks.':'Drag a control, tap a value for exact entry or right-click for CV.');
+  setHint(graph?'Select a block to see its function. Monitor selects what you hear and what WAV exports.':show?'Tap a lit key to change routing or Path to see all four. Tap Shape A or B to browse banks.':'Drag a control, tap a value for exact entry or right-click for CV.');
   if(graph)flowUI.open();else refresh();
  }
  function init(){
@@ -3938,6 +4053,7 @@ const rackUI=(()=>{
   $('toEditor').onclick=()=>layout(false);
   $('toGraph').onclick=()=>layout(true,true);
   layout(location.hash!=='#editor',location.hash==='#graph'||wiringDemo);
+  if(panelDemo)setHint(recipes[activeRecipe][3]+' Tap the glass to change routes.');
   if(wiringDemo)setHint('Split pulse with four routing changes. Module Reload restores the factory connections.');
   if(innerWidth<680&&active)$('goScreen').click();
  }
