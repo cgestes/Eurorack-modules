@@ -1,6 +1,6 @@
 # Rastouille S7.5 · Dual CV and trigger inputs
 
-For the cost-reduced [S7.7 Core and Controls](review/eco/README.md), use **S7.7 firmware only**. This S7.5 guide uses a different converter and startup sequence.
+For the cost-reduced [S7.8 Core and Controls](review/eco/README.md), use **S7.8 firmware** and **J1.2**. Earlier X and J plug detectors have different dividers. This S7.5 guide uses a different converter and startup sequence.
 
 **[Try 100 µs pulses](review/Rastouille-capture.html)** · [23-sheet schematic](review/Rastouille-S7.5.pdf) · [Follow the copper](review/Rastouille-routing.html) · [Pico 2 diagnostic](bench/README.md) · [Print the X fit sheet](review/X-fit.pdf)
 

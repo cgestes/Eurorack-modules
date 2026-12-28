@@ -40,13 +40,21 @@ SWINGS = [(0, 3.3), (0, 5), (0, 9), (0, 10), (-5, 5)]
 SOURCES = [0, 1000, 2000]
 
 
-def sim(model, mask, rs, corner, vin, analysis, *, rails=RAILS):
+# Buffer series, upper and lower bias, feedback, FAST_REF top and bottom,
+# optional extra shunt R344. Use ohms, with the original S7.5 default.
+S75 = (100000, 20000, 20000, 274000, 10000, 9760)
+S78 = (150000, 30000, 30000, 390000, 2210, 2210, 100000)
+
+
+def sim(model, mask, rs, corner, vin, analysis, *, rails=RAILS, gate=S75):
+    series, upper, lower, feedback, top, bottom, *trim = gate
+    shunt = f"R344 ref 0 {trim[0]}" if trim else ""
     amp, data = model
     up, down = rails[corner + 1]
     logic = 3.3 + 0.15 * corner
     first = 2.2 * (1 + 0.05 * abs(corner)) + 0.1
     # Ground return is before the first series resistance on Controls, after it on J.
-    net = f"""Rastouille S7.5 + J, one channel
+    net = f"""Rastouille + J, one channel
 .include amp.lib
 .options reltol=1e-5 vntol=1e-7 itl1=400 itl2=300
 .temp 25
@@ -63,13 +71,14 @@ Cfilter adc 0 22n
 Radc adc bias 1meg
 Vbias bias 0 2.25
 Vcc rail 0 {logic}
-Rtop rail ref 10k
-Rbottom ref 0 9760
+Rtop rail ref {top}
+Rbottom ref 0 {bottom}
+{shunt}
 Cref ref 0 100n
-Rseries buf cmp 100k
-Rup rail cmp 20k
-Rdown cmp 0 20k
-Rfb cmp gate 274k
+Rseries buf cmp {series}
+Rup rail cmp {upper}
+Rdown cmp 0 {lower}
+Rfb cmp gate {feedback}
 Cpin cmp 0 15p
 Bcomp out 0 V={logic / 2}*(1+tanh((v(cmp)-v(ref)-{0.003 * corner})*2000))
 Rdelay out gate 100
@@ -109,7 +118,7 @@ quit
         ]
 
 
-def dc(model, mask, rs, corner, *, rails=RAILS):
+def dc(model, mask, rs, corner, *, rails=RAILS, gate=S75):
     # Use settled plateaus. Some PSpice models produce invalid DC sweep
     # points under ngspice. Verify the ADC resistor balance independently.
     import bisect
@@ -126,6 +135,7 @@ def dc(model, mask, rs, corner, *, rails=RAILS):
         "pwl(" + wave + ")",
         "tran 5u 83.1m 0 5u\nwrdata out v(src) v(tip) v(buf) v(adc)",
         rails=rails,
+        gate=gate,
     )
     time = [r[0] for r in data]
     points = []
@@ -158,7 +168,7 @@ def dc(model, mask, rs, corner, *, rails=RAILS):
     )
 
 
-def pulses(model, mask, rs, corner, swing, *, rails=RAILS):
+def pulses(model, mask, rs, corner, swing, *, rails=RAILS, gate=S75):
     lo, hi = swing
     rows = sim(
         model,
@@ -168,6 +178,7 @@ def pulses(model, mask, rs, corner, swing, *, rails=RAILS):
         f"pulse({lo} {hi} 100u 10n 10n 99.99u 200u)",
         "tran 100n 699u\nwrdata out v(gate)",
         rails=rails,
+        gate=gate,
     )
     assert rows[-1][0] > 0.000698
     edges = []

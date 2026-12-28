@@ -1,4 +1,4 @@
-// Simulated SPI peer for the S7.7 builds. Compile with -DRASTOUILLE_ECO.
+// Simulated SPI peer for the S7.8 builds. Compile with -DRASTOUILLE_ECO.
 #include "protocol.h"
 #include <array>
 #include <cassert>
@@ -6,7 +6,7 @@
 #include <cstdio>
 using namespace s7;
 #ifndef RASTOUILLE_ECO
-#error Select S7.7
+#error Select S7.8
 #endif
 #ifdef NDEBUG
 #error Enable assertions

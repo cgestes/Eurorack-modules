@@ -1,4 +1,4 @@
-// Exercise the S7.7 player through the physical DAC register boundary.
+// Exercise the S7.8 player through the physical DAC register boundary.
 #include "instrument.h"
 #include <algorithm>
 #include <cassert>

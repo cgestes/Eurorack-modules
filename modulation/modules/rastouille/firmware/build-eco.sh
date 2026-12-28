@@ -30,7 +30,7 @@ if not (0 < flash < 0x1f8000 and ram > 128*1024):
     sys.exit(f"Review storage or RAM limits, flash={flash}, free RAM={ram}")
 print(f"Flash end +{flash} bytes, static RAM headroom {ram} bytes")
 PY
-    cp "$dir"/*-S7.7.uf2 "$out/Rastouille-S7.7-$name.uf2"
+    cp "$dir"/*-S7.8.uf2 "$out/Rastouille-S7.8-$name.uf2"
 }
 build diagnostic bench
 build performance performance -DMETER=OFF

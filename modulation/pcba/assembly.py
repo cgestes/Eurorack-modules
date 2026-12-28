@@ -139,7 +139,7 @@ def placement(k, data, out, totals, omit, *, eco=False, catalog=PARTS, library=L
         if error != "":
             q = next(p for p in f["pads"] if p["n"] == "1")
             review.append([r, code, *q["xy"], q["net"], angle, error])
-    assert len(cpl) + len(omit) == ({"Core": 234, "Panel": 116, "J": 9}[k] if eco else COUNT[k]), (
+    assert len(cpl) + len(omit) == ({"Core": 235, "Panel": 116, "J": 9}[k] if eco else COUNT[k]), (
         k,
         len(cpl),
     )

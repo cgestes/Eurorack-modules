@@ -98,17 +98,22 @@ def check_core_panel(eco=False):
                     part(f'C{22+i}',f'AIN{i+1} GND','22nC0G')
                 j=301+i*4
                 k=f'!plus{i}'
-                part(f'R{j}',f'{buf} {k}','100k0.1%')
-                part(f'R{j+1}',f'3V3 {k}','20k0.1%')
-                part(f'R{j+2}',f'{k} GND','20k0.1%')
-                part(f'R{j+3}',f'{k} GATE{i}','274k0.1%')
+                part(f'R{j}',f'{buf} {k}','150k' if eco else '100k0.1%')
+                part(f'R{j+1}',f'3V3 {k}','30k0.1%' if eco else '20k0.1%')
+                part(f'R{j+2}',f'{k} GND','30k0.1%' if eco else '20k0.1%')
+                part(f'R{j+3}',f'{k} GATE{i}','390k' if eco else '274k0.1%')
                 part(f'C{72+i}','3V3 GND','100n')
             for i in [0,4]:
                 part(f'U{17+i//4}',f'GATE{i+1} GATE{i} 3V3 FAST_REF !plus{i} FAST_REF !plus{i+1} FAST_REF !plus{i+2} FAST_REF !plus{i+3} GND GATE{i+3} GATE{i+2}','TLV9034PWR')
             for i in range(0,8,2):
                 part(f'U{19+i//2}',f'3V3 INV{i} GATE{i} 3V3 PAR{i} INV{i} GND INV{i+1} PAR{i+1} 3V3 GATE{i+1} INV{i+1} 3V3 3V3','74AHC74PW')
-            part('R333','3V3 FAST_REF','10k0.1%')
-            part('R334','FAST_REF GND','9k760.1%')
+            part('R333','3V3 FAST_REF','2k210.1%' if eco else '10k0.1%')
+            part('R334','FAST_REF GND','2k210.1%' if eco else '9k760.1%')
+            if eco:
+                part('R344','FAST_REF GND','100k0.1%')
+                for c,net in [(6,'REG5'),(7,'VSYS')]:
+                    part(f'C{c}',f'{net} GND','10u/50VX5R')
+                part('C8','3V3 GND','4u7/25VX5R')
             part('C80','FAST_REF GND','100n')
             part('U23','SR_LATCH S0 PAR4 PAR5 PAR6 PAR7 NC GND CAP_DATA LEVEL_Q PAR0 PAR1 PAR2 PAR3 GND 3V3','74HCS165PW')
             part('U24','SR_LATCH S0 GATE4 GATE5 GATE6 GATE7 NC GND LEVEL_Q SR_DATA GATE0 GATE1 GATE2 GATE3 GND 3V3','74HCS165PW')
@@ -194,10 +199,10 @@ def check_core_panel(eco=False):
                     part(f'R{113+2*i}',f'{tip} {net}','2k210.1%')
             if not eco: expect('U105',{8:'CV5_N',9:'XD5',10:'TRIP',12:'TRIP',13:'XD6',14:'CV6_N',4:'3V3',11:'GND'})
             for i in range(2):
-                part(f'R{170+i}',f'XD{5+i} GND','3M3')
+                part(f'R{170+i}',f'XD{5+i} GND','4M7' if eco else '3M3')
                 if not eco: part(f'R{172+i}',f'3V3 CV{5+i}_N','100k')
                 part(f'D{111+i}',f'GND 3V3 XD{5+i}','BAS70-04')
-                part(f'C{133+i}',f'XD{5+i} GND','1nC0G')
+                part(f'C{133+i}',f'XD{5+i} GND','1nX7R' if eco else '1nC0G')
             for i in range(4):
                 part(f'R{166+i}',f'MOD{1+i} GND','4M7')
                 part(f'C{129+i}',f'MOD{1+i} GND','100n')
@@ -223,8 +228,9 @@ def check_core_panel(eco=False):
                             part(f'R{124+3*i}',f'TN_{sig} {sense}','390k')
                             part(f'R{125+3*i}',f'3V3 {sense}','390k')
                             part(f'R{126+3*i}',f'{sense} GND','1M')
-                part('R164','3V3 TRIP','150k')
-                part('R165','TRIP GND','270k')
+                part('C116','3V3 GND','10u/25VX5R')
+                part('R164','3V3 TRIP','110k')
+                part('R165','TRIP GND','150k')
                 for r in ('U106','U107'):
                     assert parts[r][3]==parts['U23'][3]
             part('U106','SR_LATCH S0 KEY1_N KEY2_N KEY3_N KEY4_N NC GND SR_DATA SR_CASCADE TR1_N TR2_N TR3_N TR4_N GND 3V3','74HCS165PW' if eco else '74HCS165D')
@@ -245,8 +251,8 @@ def check_core_panel(eco=False):
                 part(f'R{112+2*i}',f'!cvtip{i+1} GND','2M2')
                 part(f'R{113+2*i}',f'!cvtip{i+1} CV{i+1}','2k210.1%')
                 part(f'R{124+3*i}',f'TN_CV{i+1} !sense{i}','390k')
-                part(f'R{125+3*i}',f'3V3 !sense{i}','1M2')
-                part(f'R{126+3*i}',f'!sense{i} GND','3M3')
+                part(f'R{125+3*i}',f'3V3 !sense{i}','2M' if eco else '1M2')
+                part(f'R{126+3*i}',f'!sense{i} GND','4M7' if eco else '3M3')
             assert any(parts[r][0]=='Panel' and r.startswith('C') and {nodes[r,'1'],nodes[r,'2']}=={'TRIP','GND'} for r in parts),'TRIP bypass missing'
             assert sum(1 for r in parts if r.startswith('R') and parts[r][0]=='Panel' and '0.1%' in parts[r][2])==6,'Only 6 CV RC 0.1% resistors expected on Panel'
         # Verify every single pin on the board is in a valid connected net (or intentional NC)
@@ -272,7 +278,7 @@ def check_core_panel(eco=False):
         expect(f'J{202+i}',dict(S='GND',T=f'!tip{i}',TN=f'!normal{i}'))
         part(f'R{201+i}',f'!tip{i} CV{5+i}','2k210.1%')
         part(f'R{203+i}',f'!normal{i} XD{5+i}','390k')
-        part(f'R{205+i}',f'XD{5+i} BIAS_X','1M2')
+        part(f'R{205+i}',f'XD{5+i} BIAS_X','2M' if eco else '1M2')
     assert checked=={p for p in nodes if parts[p[0]][0]==expander}
     print(expander,len(checked),'pins checked. Total across three projects',len(nodes))
 
@@ -324,7 +330,7 @@ def bom(eco=False):
     }
     if eco:
         notes_map.update(OPA4991='OPA4991IPWR, PW14, verify powered and unpowered behaviour',
-            DAC80504='DAC80504RTET, RTE0016D, ground EP17, S7.7 firmware only',
+            DAC80504='DAC80504RTET, RTE0016D, ground EP17, S7.8 firmware only',
             HCS165='TI SN74HCS165PWR TSSOP16',
             LM4040='LM4040AIM3-3.0+T, fit R1 68R for J1',
             ADS8688='ADS8688IDBTR, 8-channel DBT38')
@@ -336,6 +342,8 @@ def bom(eco=False):
         if '2W' in v:note='2512 high power, >=2 W, 1%, verify temperature derating'
         if '0.5W' in v:note='1206 >=0.5 W, 1%, EOR short/fault protection'
         if 'C0G' in v:note='C0G, 50 V, 5% or better'
+        if 'X5R' in v:note='X5R, 10%, verify capacitance under bias and supply ramp'
+        if '1n X7R' in v:note='X7R, 50 V, 10%, presence only'
         if '22u / 16V' in v:note='X7R, at least 10 uF effective at bias'
         if '220n / 25V' in v:note='X7R, at least 150 nF effective at 2.5 V'
         if '10u / 35V' in v:note='X7R, at least 4.7 uF effective for DAC supply'

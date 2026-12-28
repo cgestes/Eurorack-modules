@@ -1,16 +1,16 @@
 {
   "Core": {
-    "board_sha256": "d3bfaf625d87df01d0848a3676d941d02ecf8a99d8c09e0e9a73777bc08652d5",
-    "footprints": 267,
-    "tracks": 2879,
+    "board_sha256": "4de791a5b2b06993fd4a3aa150e6f0d24898bb3de37dc91af1e4e602072d48da",
+    "footprints": 268,
+    "tracks": 2887,
     "routed_mm": {
-      "F.Cu": 1668.07,
-      "B.Cu": 3080.64,
-      "In2.Cu": 1270.1
+      "F.Cu": 1694.22,
+      "B.Cu": 3073.64,
+      "In2.Cu": 1266.58
     },
     "solder_pad_vias": {
-      "vias": 490,
-      "smd_pads": 761,
+      "vias": 494,
+      "smd_pads": 763,
       "minimum_required_hole_to_pad_mm": 0.15,
       "pad_polygon_error_mode": "ERROR_OUTSIDE",
       "pad_polygon_max_error_mm": 0.001,
@@ -19,7 +19,7 @@
       "vias_in_smd_pads": 0,
       "offenders": []
     },
-    "ground_vias_checked": 169,
+    "ground_vias_checked": 170,
     "in1_filled_regions": 1,
     "drc": {
       "violations": 0,
@@ -28,7 +28,7 @@
     }
   },
   "Panel": {
-    "board_sha256": "112a60516ba21b1b6174f68d356841a580a11983fd95e209405c00de4146840b",
+    "board_sha256": "a7b15b66472462492967c931994f4227b76529c484527d3a38e55e4f1972fac0",
     "footprints": 178,
     "tracks": 2088,
     "routed_mm": {
@@ -56,7 +56,7 @@
     }
   },
   "J": {
-    "board_sha256": "c143670681e0ba2806fecff6b5647433966f22a13978aae71f46ef65036ed1af",
+    "board_sha256": "2aef7e1dc9c9cdbd07de625df80c826f715d68a8a5fd7023f258f3acdbb9a67b",
     "footprints": 20,
     "solder_pad_vias": {
       "vias": 8,

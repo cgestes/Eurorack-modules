@@ -19,13 +19,17 @@ def host(folder=S75, eco=False):
     assert parts["Core", "R1"] == ("68R" if eco else "330R")
     assert parts["Core", "U2"] == ("LM4040AIM3-3.0" if eco else "LM4040A30IDBZR")
     if eco:
+        for i in range(2):
+            assert parts["J", f"R{205+i}"] == "2M"
+            assert parts["Panel", f"R{170+i}"] == "4M7"
+        assert parts["Panel", "R164"] == "110k" and parts["Panel", "R165"] == "150k"
         assert parts["J", "R207"] == "22k" and parts["J", "R208"] == "47k"
         for ref in ("J204", "J205", "J206"):
             assert parts["J", ref].endswith("10k")
     for i in range(4):
         assert parts["Panel", f"R{166+i}"] == "4M7"
         assert parts["Panel", f"C{129+i}"] == "100n"
-    print("S7.7" if eco else "S7.5", "reference, four control filters, J6 and J5 pin maps match")
+    print("S7.8" if eco else "S7.5", "reference, four control filters, J6 and J5 pin maps match")
 
 
 def shunt(feed, accessory):

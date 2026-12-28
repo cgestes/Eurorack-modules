@@ -25,7 +25,7 @@ def draw(plan, path, eco=False):
         0,
         -16,
         3.1,
-        f"{w:.2f} × {h} mm     /     4 layers     /     1.6 mm FR4     /     {359 if eco else 372 if full else 363} placements",
+        f"{w:.2f} × {h} mm     /     4 layers     /     1.6 mm FR4     /     {360 if eco else 372 if full else 363} placements",
     )
     label(w, -16, 3.1, "Reference drawing   •   Do not scale", 500, "end")
     contour = " ".join(
@@ -41,9 +41,9 @@ def draw(plan, path, eco=False):
         }[key]
         if eco:
             head, sub = {
-                "Core": ("Core   /   234", "RAS-CORE S7.7   •   68 Ω"),
-                "Panel": ("Controls   /   116", "RAS-CTRL S7.7"),
-                "J": ("J1   /   9", "RAS-J J1.1"),
+                "Core": ("Core   /   235", "RAS-CORE S7.8   •   68 Ω"),
+                "Panel": ("Controls   /   116", "RAS-CTRL S7.8"),
+                "J": ("J1   /   9", "RAS-J J1.2"),
             }[key]
         left = round(w - x - width, 4)
         label(left, -7, 4, head, 700, color=color)

@@ -1,5 +1,7 @@
 # Rastouille · Four channels, five modes
 
+**[S7.8 Core and Controls + J1.2](../../production/sets/rastouille-with-j-set/eco/README.md)** · [Pico 2 firmware](./firmware/eco/README.md). Use these three revisions together. S7.8 Controls expects the 2 MΩ pull-ups on J1.2. Earlier X and J boards can report false plug states. The older build guides below describe the S7.5 family.
+
 **[PCBA upload sets and assembly guide](../../production/README.md)** · [Pico 2 player and calibration](hardware/performance/README.md)
 
 **[Bare-board prototype uploads](../../JLCPCB.md)** · [Core](../../production/boards/rastouille-core/bare) · [Controls](../../production/boards/rastouille-controls/bare) · [16 HP fit plate](../../production/faceplates/rastouille) · [Plate preview](hardware/review/Face.png)

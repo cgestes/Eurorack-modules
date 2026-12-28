@@ -1,33 +1,33 @@
 {
   "boards": {
-    "RAS-CORE S7.7": "d3bfaf625d87df01d0848a3676d941d02ecf8a99d8c09e0e9a73777bc08652d5",
-    "RAS-CTRL S7.7": "112a60516ba21b1b6174f68d356841a580a11983fd95e209405c00de4146840b",
-    "RAS-J J1.1": "c143670681e0ba2806fecff6b5647433966f22a13978aae71f46ef65036ed1af"
+    "RAS-CORE S7.8": "4de791a5b2b06993fd4a3aa150e6f0d24898bb3de37dc91af1e4e602072d48da",
+    "RAS-CTRL S7.8": "a7b15b66472462492967c931994f4227b76529c484527d3a38e55e4f1972fac0",
+    "RAS-J J1.2": "2aef7e1dc9c9cdbd07de625df80c826f715d68a8a5fd7023f258f3acdbb9a67b"
   },
   "size_mm": [
     210.76,
     110
   ],
   "layers": 4,
-  "vias": 823,
+  "vias": 827,
   "via_minimum_mm": 0.2123,
-  "placements": 359,
-  "types": 70,
-  "extended": 47,
+  "placements": 360,
+  "types": 65,
+  "extended": 37,
   "preferred": 5,
-  "chargeable_extended": 42,
-  "shared_chargeable_loads_saved": 9,
+  "chargeable_extended": 32,
+  "shared_chargeable_loads_saved": 8,
   "closest_smt_to_tab": "R24",
   "tab_gap_mm": 2.425,
   "plated_slots": 86,
-  "plated_drills": 1197,
+  "plated_drills": 1201,
   "nonplated_drills": 125,
-  "paste_flashes": 1114,
+  "paste_flashes": 1116,
   "edge_segments": 71,
   "low-fee": {
-    "placements": 330,
-    "chargeable_extended": 24,
-    "extra_local": 29,
-    "paste_flashes": 1019
+    "placements": 339,
+    "chargeable_extended": 20,
+    "extra_local": 21,
+    "paste_flashes": 1037
   }
 }

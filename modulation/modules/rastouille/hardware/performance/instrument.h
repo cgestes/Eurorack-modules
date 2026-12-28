@@ -8,7 +8,7 @@
 #endif
 
 #if defined(RASTOUILLE_ENV10) && (!defined(RASTOUILLE_ECO) || defined(METER))
-#error The 10 V envelope player requires the S7.7 DAC80504 performance target.
+#error The 10 V envelope player requires the S7.8 DAC80504 performance target.
 #endif
 
 namespace performance {

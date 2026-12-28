@@ -37,7 +37,7 @@ def check_outputs(xml, eco=False):
         for p in nodes
         if p.get("pin").isdigit()
     }
-    # TI SNOSDA3H fig. 4-5, PW14. S7.7 has different power pins,
+    # TI SNOSDA3H fig. 4-5, PW14. S7.8 has different power pins,
     # input order and output pins. There are no output pull-ups.
     power, ground = (3, 12) if eco else (4, 11)
     channels = (

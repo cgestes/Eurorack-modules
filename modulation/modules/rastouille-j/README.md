@@ -1,5 +1,7 @@
 # Rastouille J · Joystick study
 
+**[S7.8 Core and Controls + J1.2](../../production/sets/rastouille-with-j-set/eco/README.md)** · [Pico 2 firmware](../rastouille/firmware/eco/README.md). Use these three revisions together. S7.8 Controls expects the 2 MΩ pull-ups on J1.2. Earlier X and J boards can report false plug states. The older build guides below describe the S7.5 family.
+
 **[PCBA upload sets for the host and joystick](../../production/README.md)** · [68 Ω Core and assembly notes](hardware/README.md)
 
 **[Bare-board prototype uploads](../../JLCPCB.md)** · [Joystick PCB](../../production/boards/rastouille-j/bare) · [12 HP faceplate](../../production/faceplates/rastouille-j)

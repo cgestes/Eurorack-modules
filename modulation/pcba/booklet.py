@@ -74,7 +74,7 @@ def new(group, title, sub, level=2):
     label(
         14,
         288,
-        "S7.7    /    ECO     +     J1.1     /     DAC80504 firmware only"
+        "S7.8    /    ECO     +     J1.2     /     DAC80504 firmware only"
         if ECO
         else "S7.5   /   68 ohm Core     +     S7.5.1 Controls     +     J1.0 Joystick",
         8,
@@ -423,7 +423,7 @@ if ECO:
     new(
         "Experimental build",
         "Rastouille + J1    /    Eco",
-        "This pack covers Full assembly on RAS-CORE S7.7, RAS-CTRL S7.7 and RAS-J J1.1.",
+        "This pack covers Full assembly on RAS-CORE S7.8, RAS-CTRL S7.8 and RAS-J J1.2.",
         1,
     )
     for n, (title, lines) in enumerate(
@@ -432,14 +432,14 @@ if ECO:
                 "01    /    Identify the build",
                 [
                     "Check R1 = 68R, U10 DAC80504, U11/U15/U16 OPA4991, and five TLV9034PW.",
-                    "Flash the matching S7.7 diagnostic before connecting any outputs.",
-                    "Legacy binaries can write full scale to a live channel at startup.",
+                    "Flash the matching S7.8 diagnostic before connecting any outputs.",
+                    "Use J1.2 only. Earlier plug detector resistors can give false readings.",
                 ],
             ),
             (
                 "02    /    Choose the assembly profile",
                 [
-                    "Full places 359 parts per set. Low-fee places 330 and leaves 29 for the bench.",
+                    "Full places 360 parts per set. Low-fee places 339 and leaves 21 for the bench.",
                     "For Low-fee use its own ZIP, BOM, CPL and Extra-hand-fit.csv together.",
                     "Placement maps show the complete board. Fit the nine J1 SMT positions at the factory.",
                 ],
@@ -514,7 +514,7 @@ for k, name in LABELS.items():
 doc.set_toc(contents)
 doc.set_metadata(
     {
-        "title": "Rastouille + J1 / Eco S7.7 prototype"
+        "title": "Rastouille + J1 / Eco S7.8 prototype"
         if ECO
         else "Rastouille / First article - 68 ohm Core, S7.5.1 Controls, J1"
     }

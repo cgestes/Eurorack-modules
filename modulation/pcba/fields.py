@@ -50,6 +50,12 @@ def run(dest, panel_j=False, eco=False):
             base = base / "host-68R"
         src = base / f"Rastouille-{board}" / f"Rastouille-{board}.kicad_pcb"
         if eco:
+            # S7.8 changes the gate reference and the high-impedance plug network.
+            victims = victims + {
+                "Core": ["FAST_REF"],
+                "Panel": ["TRIP", "XD5", "XD6"],
+                "J": ["XD5", "XD6"],
+            }[board]
             src = (
                 ROOT
                 / "modules/rastouille/hardware"
@@ -97,7 +103,7 @@ def run(dest, panel_j=False, eco=False):
             ):
                 records.append(
                     [
-                        ("J1.1-4L" if board == "J" else f"{board}-S7.7")
+                        ("J1.2-4L" if board == "J" else f"{board}-S7.8")
                         if eco
                         else LABELS[board] + ("-4L" if panel_j else ""),
                         tag,
@@ -132,7 +138,7 @@ def run(dest, panel_j=False, eco=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--eco", action="store_true", help="S7.7 host with DAC80504")
+    mode.add_argument("--eco", action="store_true", help="S7.8 host with DAC80504")
     mode.add_argument(
         "--panel-j", action="store_true", help="screen J1 on the four-layer panel stack"
     )

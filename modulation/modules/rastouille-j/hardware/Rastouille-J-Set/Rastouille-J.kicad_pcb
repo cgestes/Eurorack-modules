@@ -9,7 +9,7 @@
 	(paper "A4")
 	(title_block
 		(title "Rastouille J   /   12 HP   /   Passive J6")
-		(rev "J1.1")
+		(rev "J1.2")
 	)
 	(layers
 		(0 "F.Cu" signal)
@@ -1972,7 +1972,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "1M2"
+		(property "Value" "2M"
 			(at 0 -1.43 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -2437,7 +2437,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "1M2"
+		(property "Value" "2M"
 			(at 0 -1.43 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -3082,7 +3082,7 @@
 			)
 		)
 	)
-	(gr_text "J1.1    /    12 HP"
+	(gr_text "J1.2    /    12 HP"
 		(at 109 98 0)
 		(layer "F.SilkS")
 		(uuid "ff37f76c-775c-4738-9e13-bb003e73fdf9")
@@ -3495,7 +3495,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "RAS-J J1.1  /  4L"
+	(gr_text "RAS-J J1.2  /  4L"
 		(at 109 109.65 0)
 		(layer "B.SilkS")
 		(uuid "8c410b9d-ccea-4606-9f8b-a2ab044f5254")

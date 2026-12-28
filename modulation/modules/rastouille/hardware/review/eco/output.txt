@@ -1,9 +1,14 @@
 Input model / rails / max trimmed mV over ±10 V / monotonicity errors / gate errors / 1 ms misses per 72 / longest passing us
-OPA2991 14 -10.85 0.000001 0 0 0 548.44
-OPA2991 15 -11.5 0.000001 0 0 0 547.93
-OPA2991 15 -12.5 0.000001 0 0 0 548.42
+OPA2991 14 -10.85 0.000001 0 0 0 548.53
+OPA2991 15 -11.5 0.000001 0 0 0 547.92
+OPA2991 15 -12.5 0.000001 0 0 0 548.53
 PASS 45000 phase cases and 135000 captured rises across all 8 inputs at 32 kHz
-S7.7 DAC80504, 100k / 30k, OPA4991 with OPA2991 model
+2048 gate corners, rise 1.815..2.320 V, release 0.630..1.033 V
+Replay with resistors at highest rise threshold
+PASS 45000 phase cases and 135000 captured rises across all 8 inputs at 32 kHz
+Replay with resistors at lowest release threshold
+PASS 45000 phase cases and 135000 captured rises across all 8 inputs at 32 kHz
+S7.8 DAC80504, 100k / 30k, OPA4991 with OPA2991 model
 Steps, nominal mV 0.330607, cents 0.3967, -5/0/+5/+10 codes 17644 32768 47892 63015
 32 ratio and reference corners: common ideal span -10.7901 to 10.7950 V, worst midscale 10.87 mV, pretrim +10 V error 36.10 mV
 trim at +15/-11.5 V: offset V, codes/V 0.0010876500000001066 3024.7381581501104

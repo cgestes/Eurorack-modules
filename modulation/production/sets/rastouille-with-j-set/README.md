@@ -1,6 +1,6 @@
 # Rastouille + J1 · Cost options for two prototypes
 
-**S7.5 reference build.** The [S7.7 prototype](eco/README.md) has its own ZIPs, BOMs, CPLs and firmware. Its estimated cost for two sets starts at €272.64 with 29 extra hand placements per set.
+**S7.5 reference build.** The [S7.8 prototype](eco/README.md) has its own ZIPs, BOMs, CPLs and firmware. Its estimated cost for two sets starts at €261.47 with 21 extra hand placements per set.
 
 From the repository root, run `python3 tools/gerbers.py modulation` to build the local upload ZIPs. Upload `UPLOAD-rastouille-with-j-set.zip` with its matching BOM and CPL for full assembly.
 

@@ -3,17 +3,17 @@
 <rect x="-8" y="-32" width="226.76" height="166" fill="#f9f7f1"/>
 <text x="0.000" y="-22" text-anchor="start" font-size="5.6" font-weight="700" fill="#152e36">Rastouille   /   Board separation</text>
 <text x="210.760" y="-22" text-anchor="end" font-size="3.2" font-weight="700" fill="#152e36">REAR VIEW     •     BOTTOM SMT</text>
-<text x="0.000" y="-16" text-anchor="start" font-size="3.1" font-weight="500" fill="#152e36">210.76 × 110 mm     /     4 layers     /     1.6 mm FR4     /     359 placements</text>
+<text x="0.000" y="-16" text-anchor="start" font-size="3.1" font-weight="500" fill="#152e36">210.76 × 110 mm     /     4 layers     /     1.6 mm FR4     /     360 placements</text>
 <text x="210.760" y="-16" text-anchor="end" font-size="3.1" font-weight="500" fill="#152e36">Reference drawing   •   Do not scale</text>
 <path fill="#bac5c1" fill-rule="evenodd" d="M205.760,2.36 203.760,2.36 203.760,0 123.380,0 123.380,24.36 121.380,24.36 121.380,0 41.000,0 41.000,11.36 39.000,11.36 39.000,0 7.000,0 7.000,9.36 5.000,9.36 5.000,0 0.000,0 0.000,110 5.000,110 39.000,110 39.000,97.64 41.000,97.64 41.000,110 121.380,110 121.380,72.64 123.380,72.64 123.380,110 203.760,110 203.760,98.64 205.760,98.64 205.760,110 210.760,110 210.760,0 205.760,0Z M205.760,93.36 203.760,93.36 203.760,53.64 205.760,53.64Z M41.000,92.36 39.000,92.36 39.000,60 5.000,60 5.000,46.64 7.000,46.64 7.000,58 39.000,58 39.000,44.64 41.000,44.64Z M123.380,67.36 121.380,67.36 121.380,50.64 123.380,50.64Z M205.760,48.36 203.760,48.36 203.760,37.64 205.760,37.64Z M123.380,45.36 121.380,45.36 121.380,29.64 123.380,29.64Z M7.000,41.36 5.000,41.36 5.000,14.64 7.000,14.64Z M41.000,39.36 39.000,39.36 39.000,16.64 41.000,16.64Z M205.760,32.36 203.760,32.36 203.760,7.64 205.760,7.64Z"/>
-<text x="123.380" y="-7" text-anchor="start" font-size="4" font-weight="700" fill="#12665d">Core   /   234</text>
-<text x="123.380" y="-2.5" text-anchor="start" font-size="2.9" font-weight="500" fill="#12665d">RAS-CORE S7.7   •   68 Ω</text>
+<text x="123.380" y="-7" text-anchor="start" font-size="4" font-weight="700" fill="#12665d">Core   /   235</text>
+<text x="123.380" y="-2.5" text-anchor="start" font-size="2.9" font-weight="500" fill="#12665d">RAS-CORE S7.8   •   68 Ω</text>
 <rect x="123.38" width="80.38" height="110" fill="#12665d"/>
 <text x="41.000" y="-7" text-anchor="start" font-size="4" font-weight="700" fill="#215266">Controls   /   116</text>
-<text x="41.000" y="-2.5" text-anchor="start" font-size="2.9" font-weight="500" fill="#215266">RAS-CTRL S7.7</text>
+<text x="41.000" y="-2.5" text-anchor="start" font-size="2.9" font-weight="500" fill="#215266">RAS-CTRL S7.8</text>
 <rect x="41.0" width="80.38" height="110" fill="#215266"/>
 <text x="7.000" y="-7" text-anchor="start" font-size="4" font-weight="700" fill="#455077">J1   /   9</text>
-<text x="7.000" y="-2.5" text-anchor="start" font-size="2.9" font-weight="500" fill="#455077">RAS-J J1.1</text>
+<text x="7.000" y="-2.5" text-anchor="start" font-size="2.9" font-weight="500" fill="#455077">RAS-J J1.2</text>
 <rect x="7.0" width="32" height="58" fill="#455077"/>
 <text x="22.000" y="82" text-anchor="middle" font-size="3.5" font-weight="700" fill="#152e36">Offcut</text>
 <text x="22.000" y="87" text-anchor="middle" font-size="2.7" font-weight="500" fill="#152e36">Remove with rails</text>
@@ -686,6 +686,8 @@
 <path d="M163.410 88.825h.01 M163.410 90.475h.01" stroke="#fbd298" stroke-linecap="round" stroke-width=".46"/>
 <rect x="162.655" y="96.845" width="1.510" height="3.010" rx=".25" fill="#152e36" stroke="#91b9b6" stroke-width=".12"><title>R343</title></rect>
 <path d="M163.410 99.175h.01 M163.410 97.525h.01" stroke="#fbd298" stroke-linecap="round" stroke-width=".46"/>
+<rect x="146.655" y="99.445" width="3.010" height="1.510" rx=".25" fill="#152e36" stroke="#91b9b6" stroke-width=".12"><title>R344</title></rect>
+<path d="M148.985 100.200h.01 M147.335 100.200h.01" stroke="#fbd298" stroke-linecap="round" stroke-width=".46"/>
 <rect x="147.605" y="53.395" width="1.510" height="3.010" rx=".25" fill="#152e36" stroke="#91b9b6" stroke-width=".12"><title>R35</title></rect>
 <path d="M148.360 55.725h.01 M148.360 54.075h.01" stroke="#fbd298" stroke-linecap="round" stroke-width=".46"/>
 <rect x="139.455" y="58.945" width="3.010" height="1.510" rx=".25" fill="#152e36" stroke="#91b9b6" stroke-width=".12"><title>R36</title></rect>

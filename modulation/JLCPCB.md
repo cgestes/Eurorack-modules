@@ -1,6 +1,6 @@
 # Rastouille · JLCPCB prototype uploads
 
-For the [S7.7 + J1.1 prototype](production/sets/rastouille-with-j-set/eco/README.md), choose its own Full or Low-fee ZIP, BOM and CPL. Use only its matching S7.7 firmware. The original S7.5 uploads follow.
+For the [S7.8 + J1.2 prototype](production/sets/rastouille-with-j-set/eco/README.md), choose its own Full or Low-fee ZIP, BOM and CPL. Use only its matching S7.8 firmware. S7.8 Controls requires the 2 MΩ pull-ups on J1.2 for joystick CV detection. The original S7.5 uploads follow.
 
 From the repository root, run `python3 tools/gerbers.py modulation` to build the local upload ZIPs. The links below open the job folders. Upload one intact ZIP per job with its matching BOM and CPL for assembly.
 

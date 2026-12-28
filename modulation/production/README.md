@@ -1,6 +1,6 @@
 # Rastouille + J1  /  JLCPCB assembly
 
-**Cost-reduced prototype for two sets.** [S7.7 + J1.1 assembly files](sets/rastouille-with-j-set/eco/README.md) estimate €329.61 for Full or €272.64 for Low-fee including extra parts. Use the [S7.7 firmware](../modules/rastouille/firmware/eco/README.md) with its DAC80504. The S7.5 instructions and downloads below use a different converter.
+**Cost-reduced prototype for two sets.** [S7.8 + J1.2 assembly files](sets/rastouille-with-j-set/eco/README.md) estimate €299.42 for Full or €261.47 for Low-fee including extra parts. Keep the marked S7.8 boards together with J1.2. Earlier joystick and X detectors are incompatible. Use the [S7.8 firmware](../modules/rastouille/firmware/eco/README.md) with its DAC80504. The S7.5 instructions and downloads below use a different converter.
 
 From the repository root, run `python3 tools/gerbers.py modulation` to build the local upload ZIPs. The links below open the job folders. Upload one intact ZIP per job with its matching BOM and CPL for assembly.
 

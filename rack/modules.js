@@ -545,8 +545,8 @@ window.RACK_CATALOGUE = {
       "desc": "Four-channel modulator with five modes, on a Pico 2.",
       "rack": "The panel of its player page runs the firmware engine, and what is set on it is saved with the rack. Its jacks carry volts to and from the rack, 32 ms behind.",
       "next": "Export reset, the clock input, the end-of-rise gates and a mode selector from the engine, then run it in the audio thread to remove the delay.",
-      "hardware": "S7.5 hardware design",
-      "goesWith": "Rastouille X or J on its right",
+      "hardware": "S7.8 Core and Controls with J1.2. First article pending.",
+      "goesWith": "J1.2 on the right for S7.8. X and earlier J use the S7.5 host.",
       "links": [
         [
           "Try the joystick",
@@ -624,7 +624,7 @@ window.RACK_CATALOGUE = {
       },
       "desc": "A three-axis joystick with Hold, optional pressure and two CV inputs.",
       "rack": "Drag to steer, tap the cap to hold, and slide Z to twist. Vector blends all four channels. Direct assigns X, Y, twist and reach or pressure. Press REC to capture up to eight seconds, then PLAY to loop.",
-      "hardware": "Passive J6 study. Reference supply and hand clearance still need testing.",
+      "hardware": "Passive J1.2 for S7.8 Controls. Reference supply and hand clearance still need testing.",
       "goesWith": "Directly right of Rastouille in place of X",
       "links": [
         [

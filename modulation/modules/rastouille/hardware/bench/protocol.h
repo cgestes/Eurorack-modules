@@ -54,7 +54,7 @@ struct ArmSwitch {
 };
 
 // Keep the synth, calibration and joystick in the original 10 V code domain.
-// The S7.7 network gives 65/3 V per 65536 DAC steps. Round once, symmetrically.
+// The S7.8 network gives 65/3 V per 65536 DAC steps. Round once, symmetrically.
 constexpr uint16_t centeredCode(uint16_t code, bool unipolar) {
     // A clipped positive command is the full-scale test point (+5 or +10 V).
     if (code==65535) return unipolar ? 63015 : 47892;
@@ -116,7 +116,7 @@ template<class IO> bool start(IO &io) {
 #else
 // Startup for DAC81404 + 8-channel ADS8688A (CV1-6, CLK, RST).
 template<class IO> bool start(IO &io) {
-    // Register 9 is live DAC1 data on the S7.7 converter.
+    // Register 9 is live DAC1 data on the S7.8 converter.
     if ((io.read(1)&0xfffc)!=0x0a60) return false;
     io.dac(9,0xffff);
     io.dac(3,0x0a84);    // DEV-PWDWN cleared, SDO-EN kept

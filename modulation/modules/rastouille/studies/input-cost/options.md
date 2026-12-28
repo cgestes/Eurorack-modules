@@ -1,8 +1,8 @@
 # Rastouille + J · 0–10 V envelopes and selectable modulation range
 
-28 December 2026 · [S7.7 pair](../../../../production/sets/rastouille-with-j-set/eco/README.md) · [Pico 2 firmware](../../firmware/eco/README.md)
+28 December 2026 · [S7.8 pair](../../../../production/sets/rastouille-with-j-set/eco/README.md) · [Pico 2 firmware](../../firmware/eco/README.md)
 
-**Keep the 16-bit DAC80504, the 100 kΩ / 30 kΩ output network and the filtered +15 V supply.** The [ENV10 player](../../firmware/eco/Rastouille-S7.7-env10.uf2) can use any combination of envelopes and bipolar modulation on the four jacks. S7.7 uses the same gain as S7.6. Wide modulation uses existing DAC headroom and costs nothing extra.
+**Keep the 16-bit DAC80504, the 100 kΩ / 30 kΩ output network and the filtered +15 V supply.** The [ENV10 player](../../firmware/eco/Rastouille-S7.8-env10.uf2) can use any combination of envelopes and bipolar modulation on the four jacks. S7.8 uses the same gain as S7.6. Wide modulation uses existing DAC headroom and costs nothing extra.
 
 ## Voltage ranges
 
@@ -26,17 +26,18 @@ The [calculation](options.py) uses a 5 Hz sine at 8 kHz. A separate fixed 10 V s
 
 ## Cost options for two sets
 
-Only **S7.7** is implemented in the current Eco factory files. The other rows are comparisons. S7.7 keeps I²C, all eight ±10 V input paths, the 68 Ω J1 feed and all nine J1 factory placements. Estimates cover two sets. They exclude ordinary hand parts, labour, plates, taxes and shipping.
+Only **S7.8** is implemented in the current Eco factory files. The other rows are comparisons. S7.8 keeps I²C, all eight ±10 V input paths, the 68 Ω J1 feed and all nine J1 factory placements. Estimates cover two sets. They exclude ordinary hand parts, labour, plates, taxes and shipping.
 
 | Design | Full placements per set / paid codes | Full PCB + PCBA | Low-fee with extra parts |
 |---|---:|---:|---:|
 | Previous S7.6 estimate | 371 / 44 | €349.02 | €292.05 |
-| Share comparators, keep precision U11 | 359 / 43 | €339.92 | €282.95 |
-| **S7.7 shared comparators and amplifiers, keep +15 V** | **359 / 42** | **€329.61** | **€272.64** |
-| As above, drop buffered I²C | 350 / 41 | €325.91 | €268.94 |
-| Share both, keep I²C, drop +15 V · fails low-rail 10 kΩ test | 358 / 41 | €325.27 | €272.00 |
+| Previous S7.7 estimate | 359 / 42 | €329.61 | €272.64 |
+| S7.8 passives, separate amplifiers | 360 / 33 | €309.73 | €271.78 |
+| **S7.8 with shared passives and +15 V** | **360 / 32** | **€299.42** | **€261.47** |
+| As above, drop buffered I²C | 351 / 31 | €295.72 | €257.77 |
+| Share both, keep I²C, drop +15 V · fails low-rail 10 kΩ test | 359 / 31 | €295.08 | €260.83 |
 
-The [factory calculation](../../../../production/sets/rastouille-with-j-set/eco/Parts-estimate.csv) gives a saving of €19.41 relative to the previous estimate. Using the newer prices for both designs gives a one-cent difference in the [alternative comparison](options.txt). With no fee credit, Full is €337.84. U3 is fitted locally, with a price reference of [€10.42 each ex VAT at DigiKey](https://www.digikey.it/en/products/detail/traco-power/TEC-2-1213WI/9382434). It remains in S7.7. No order has been submitted.
+The [factory calculation](../../../../production/sets/rastouille-with-j-set/eco/Parts-estimate.csv) saves €30.19 on Full and €11.17 on Low-fee relative to S7.7. Full removes ten fees, including four from the capacitors and two each from gate bias and feedback, FAST_REF and plug sensing. Eight previously hand-fitted parts return to reflow on Low-fee. See the [matched detector and power checks](../../hardware/review/eco/README.md). With no fee credit, Full is €335.10. U3 is fitted locally, with a price reference of [€10.42 each ex VAT at DigiKey](https://www.digikey.it/en/products/detail/traco-power/TEC-2-1213WI/9382434). It remains in S7.8. No order has been submitted.
 
 - **Comparators.** U103–U105 now share [TLV9034PWR](https://www.ti.com/lit/ds/symlink/tlv9034.pdf) C3658293 with U17/U18. Ten ICs on two sets reach the next price break. Controls was rerouted because supply pins 3/12 differ from 4/11 on TLV7034PWR. Each output drives one 74HCS165 input directly. R154–163 and R172–173 are retired. Verify detector polarity, thresholds, leakage, hot insertion and power-up states on all twelve sockets.
 - **Amplifiers.** [OPA4991IPWR](https://www.ti.com/product/OPA4991) C2873620 is fitted at U11, U15 and U16. Check the real quad for offset, thermal tracking, crossover, noise and stability. [OPA4191](https://www.ti.com/product/OPA4191) at U11 is a fallback if tracking suffers. Keep the existing high-power 1 kΩ jack resistors. Check short circuits, opposing outputs and unpowered input injection independently.
@@ -49,7 +50,7 @@ The [factory calculation](../../../../production/sets/rastouille-with-j-set/eco/
 
 The script counts changed positions against both actual BOMs, applies quantity breaks, minimums and losses, and uses the original quote conversion (€246.06 / $263.6242). Fee credit is a sensitivity estimate of €123.52 / 45 per code. Confirm the price breaks and actual fees in a fresh quote.
 
-[S7.7 results](../../hardware/review/eco/output.txt) use one ±4 V trim on the +15/−11.5 V supply. All 96 mixed cases passed, as did all 72 wide cases at 50 kΩ, 100 kΩ or 1 GΩ. At 10 kΩ, wide modulation passed on the two higher rail pairs and clipped at about −9.74 V with −10.85 V available. The feedback arm also draws about 0.1 mA near −10 V. The driver would need roughly −11.10 V into 10 kΩ, even before amplifier headroom. The [firmware guide](../../firmware/eco/README.md#playing-env10) covers range selection. The following comparison uses the earlier direct-rail calibration.
+[S7.8 results](../../hardware/review/eco/output.txt) use one ±4 V trim on the +15/−11.5 V supply. All 96 mixed cases passed, as did all 72 wide cases at 50 kΩ, 100 kΩ or 1 GΩ. At 10 kΩ, wide modulation passed on the two higher rail pairs and clipped at about −9.74 V with −10.85 V available. The feedback arm also draws about 0.1 mA near −10 V. The driver would need roughly −11.10 V into 10 kΩ, even before amplifier headroom. The [firmware guide](../../firmware/eco/README.md#playing-env10) covers range selection. The following comparison uses the earlier direct-rail calibration.
 
 [ngspice test](rail_trial.py) · [Results](rail-trial.txt). On protected ±10.85, ±11.5 and ±12.5 V rails, the TI OPA2991 family model passed 216 large-step checks and firmware replay captured 135,000 expected edges. TLV9302 missed nine low-rail cases at 1 ms. The real OPA4991 input stage crosses over near the positive supply, so test tracking around +9 to +10 V under rail sag. The single-channel models omit package interaction and power sequencing.
 

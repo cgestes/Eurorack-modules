@@ -1,4 +1,4 @@
-"""Model S7.7 alternatives for a two-set order. Do not write factory files."""
+"""Model S7.8 alternatives for a two-set order. Do not write factory files."""
 
 import csv
 import itertools
@@ -57,7 +57,7 @@ def compare():
             f"{(cost(original, 2) - cost(alternative, 2)) / 2:.2f}",
         )
 
-    for folder, base, fees in [(JOB, 329.61, 42), (JOB / "low-fee", 272.64, 24)]:
+    for folder, base, fees in [(JOB, 299.42, 32), (JOB / "low-fee", 261.47, 20)]:
         profile(folder, base, fees)
 
 
@@ -72,6 +72,10 @@ def profile(folder, base, fees):
         for ref in refs.split(",")
     }
     assert original["U10"] == "C2862796"
+    assert original["R344"] == "C122538"
+    assert original["R333"] == original["R334"] == "C705758"
+    assert original["R205"] == original["R206"] == "C22976"
+    assert original["R170"] == original["R171"] == "C23163"
     for first, code in [(72, "C723585"), (340, "C723585"), (336, "C122538")]:
         assert all(original[f"R{i}"] == code for i in range(first, first + 4))
     new = original.copy()
@@ -120,7 +124,7 @@ def profile(folder, base, fees):
         "U105",
     }
     local = hand = 0
-    show("S7.7 shared, keep boost")
+    show("S7.8 shared, keep boost")
     replace("U11", "C2873620", "C5214822")
     replace("U15 U16", "C2873620", "C2862599")
     show("share only comparators, keep boost")
@@ -128,7 +132,7 @@ def profile(folder, base, fees):
     for idx in [*range(154, 164), 172, 173]:
         assert f"R{idx}" not in original
         new[f"R{idx}"] = "C25803"
-    show("S7.6 separate components at study prices")
+    show("separate ICs and pull-ups with S7.8 passives")
     new = original.copy()
     if "L1" in original:
         replace("L1", "C2042973")

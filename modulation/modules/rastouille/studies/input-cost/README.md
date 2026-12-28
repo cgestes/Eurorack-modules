@@ -1,8 +1,8 @@
 # Rastouille + J1 · CV and component cost study
 
-[S7.7 options](options.md) compare 14 and 16 bits, 0–10 V envelopes alongside ±5 V or ±10 V modulation, direct rack power and fewer component types for the S7.7 pair.
+[S7.8 options](options.md) compare 14 and 16 bits, 0–10 V envelopes alongside ±5 V or ±10 V modulation, direct rack power and fewer component types for the S7.8 pair.
 
-**Follow-up.** The [S7.7 prototype](../../../../production/sets/rastouille-with-j-set/eco/README.md) uses the OPA4991, TLV9034 and DAC80504 with a 100 kΩ / 30 kΩ network. Its [new results](../../hardware/review/eco/output.txt) supersede the 10 kΩ / 3 kΩ experiment for this revision. The original study below describes S7.5.
+**Follow-up.** The [S7.8 prototype](../../../../production/sets/rastouille-with-j-set/eco/README.md) uses the OPA4991, TLV9034 and DAC80504 with a 100 kΩ / 30 kΩ network. Its [new results](../../hardware/review/eco/output.txt) supersede the 10 kΩ / 3 kΩ experiment for this revision. The original study below describes S7.5.
 
 28 December 2026 · [S7.5 Core and Controls](../../hardware/README.md) · [J1](../../../rastouille-j/hardware/README.md) · [Current production options](../../../../production/sets/rastouille-with-j-set/README.md)
 

@@ -1,6 +1,6 @@
 """Generate the Rastouille S7.5 KiCad projects (D1-Compact 18-jack + LED buttons + I2C + 74HCS165 + 74HC595). Use a fresh destination."""
 from pathlib import Path
-import sys, json, shutil
+import sys, json, shutil, re
 
 ROOT=Path(__file__).resolve().parent/'support'
 if not ROOT.exists():ROOT=Path(__file__).resolve().parents[4]
@@ -9,8 +9,9 @@ import schematic as sch
 from schematic import Board, Page, DB, reg, pin, rect, poly, circ, diode, libitem
 
 ECO = '--eco' in sys.argv
-sch.REV='S7.7' if ECO else 'S7.5'
+sch.REV='S7.8' if ECO else 'S7.5'
 sch.K='Rastouille'
+SENSE_UP, SENSE_DOWN, TRIP = ('2M','4M7','1.904 V') if ECO else ('1M2','3M3','2.12 V')
 G,D,V,P,N='@GND','@3V3','@REF3','@+12A','@-12A'
 X='@VSYS'
 H,A,L='@V15','@VA5','@VIO3'
@@ -182,8 +183,11 @@ class Project(Board):
         for t in self.pages:
             s=t.render([t]).replace('B:MIX family','MODUL.ARCORE    /    Rastouille').replace('Sheet index','Board interface')
             if ECO:
-                s=s.replace('S7.5','S7.7').replace('ADS8688A', ADC).replace('protected follower','unity follower')
+                s=s.replace('S7.5','S7.8').replace('ADS8688A', ADC).replace('protected follower','unity follower')
                 s=s.replace('open-drain comparator','push-pull comparator')
+                s=s.replace('4 HP X','12 HP J1.2')
+                # Update accessory names in prose only. Keep the harness net BIAS_X.
+                s=re.sub(r'^\(text "[^"]*',lambda m: re.sub(r'\bX\b','J1.2',m[0]),s,flags=re.M)
             elif self.front == 1:
                 s=s.replace('(rev "S7.5")','(rev "S7.5.1")').replace('Pair only S7.5 boards.', 'S7.5.1 Controls mates with S7.5 Core.')
             (folder/(t.file+'.kicad_sch')).write_text(s)
@@ -256,7 +260,7 @@ def index(b):
           'ADS8688A reads CV1-6 + CLK + RST. 74HC595 + LV4T125 drive LED/EOR.',
           '4x 74HCS165 read 8 edge bits, 8 levels, 4 keys and 12 plug states.',
           'J5 to J104 links X controls. J6 to J201 connects the 4 HP X.')
-    p.txt(216,186,'Use S7.5 firmware only. Never mix revisions.',1.08,True)
+    p.txt(216,186,'Use DAC80504 firmware and J1.2 only.' if ECO else 'Use S7.5 firmware only. Never mix revisions.',1.08,True)
     p.line(15,181,192,181)
     p.txt(15,187,'Rastouille S7.5    /    16 HP D1-Compact    /    18 jacks    •    4 LED keys    •    I2C',1.18,True)
 
@@ -294,10 +298,10 @@ def supply(b):
     p.wire((85,119),(123,119))
     p.wire((94,119),(94,113))
     p.label(94,113,'@REG5',-1)
-    p.shunt(103,119,'C','10u / 16V',fp=CAP12)
+    p.shunt(103,119,'C','10u / 50V X5R' if ECO else '10u / 16V',fp=CAP12)
     p.obj('Schottky',127,119,'SS14')
     p.wire((131,119),(163,119))
-    p.shunt(144,119,'C','10u / 16V',fp=CAP12)
+    p.shunt(144,119,'C','10u / 50V X5R' if ECO else '10u / 16V',fp=CAP12)
     p.label(163,119,X)
     notes(p,184,111,'USB and rack power',
           'Pico includes a VBUS diode. D3 isolates the rack converter.',
@@ -314,7 +318,7 @@ def supply(b):
     p.obj('LM4040',95,173,'LM4040AIM3-3.0' if ECO else 'LM4040A30IDBZR')
     p.left(85,177,G)
     p.right(105,177,G)
-    cap(p,137,173,'4u7 / 10V',D,fp=CAP8)
+    cap(p,137,173,'4u7 / 25V X5R' if ECO else '4u7 / 10V',D,fp=CAP8)
     notes(p,173,158,'Reference loading',
           'REF3 now drives up to sixteen B100k pots and Pico ADC_VREF.',
           'Plug detectors run ratiometrically from 3V3 — no REF3 buffer.',
@@ -552,7 +556,7 @@ def eco_dac(b):
         cap(p,x+36,61,'4u7 / 16V',net,fp=CAP12)
     cap(p,149,98,'220n / 25V','@DAC_REF',fp=CAP8)
     p.txt(181,98,'Keep at least 150 nF effective at 2.5 V.',1.08)
-    notes(p,132,127,'03     /     S7.7 firmware only',
+    notes(p,132,127,'03     /     S7.8 firmware only',
           'Read DEVICE ID before writes. Do not ground outputs with PWDWN.',
           'Use SYNC bits 0..3, write 08h..0Bh, then TRIGGER bit 4.',
           'Zero at the jack requires 1.25 V at each local output.',
@@ -726,7 +730,7 @@ def interface(b):
     p.heading(168,111,'03     /     SPI1     •     1.47 inch LCD')
     connect(p,'LCD_cable',198,146,dict(enumerate([D,G,'@LCD_DIN','@LCD_SCK','@LCD_CS_N','@LCD_DC','@LCD_RST_N',D],1)),v='LCD harness',ref='J103')
     cap(p,228,134,'100n',D)
-    cap(p,244,134,'10u / 10V',D,fp=CAP8)
+    cap(p,244,134,'10u / 25V X5R' if ECO else '10u / 10V',D,fp=CAP8)
     notes(p,226,151,'Waveshare 22224',
           'Wire J103 directly by signal name. Check stack gap.',
           'BL stays on 3V3. GP7 is CAP_DATA.',
@@ -809,10 +813,10 @@ def detection(b):
         p.left(x+18,y,'@'+tn,5)
         p.wire((x+26,y),(x+86,y))
         # High-impedance dividers on CV only
-        p.R(x+40,y-7,'1M2' if idx<4 else '390k',True,rp=(2,-1),vp=(2,1))
+        p.R(x+40,y-7,SENSE_UP if idx<4 else '390k',True,rp=(2,-1),vp=(2,1))
         p.wire((x+40,y-3),(x+40,y))
         p.wire((x+40,y-11),(x+40,y-13));p.label(x+40,y-13,D)
-        p.shunt(x+40,y,'R','3M3' if idx<4 else '1M',dist=7,rp=(2,-1),vp=(2,1))
+        p.shunt(x+40,y,'R',SENSE_DOWN if idx<4 else '1M',dist=7,rp=(2,-1),vp=(2,1))
         # BAS70-04 clamp (Pin 1 GND, Pin 2 3V3, Pin 3 sense)
         p.obj('Clamp',x+62,y+5,'BAS70-04')
         p.wire((x+62,y),(x+62,y+1))
@@ -824,7 +828,7 @@ def detection(b):
         p.wire((x+76,y),(x+76,y-7))
         p.obj('Probe',x+80,y-7,sig,rp=(0,-4.5),vp=(0,-2.8))
     p.line(163,29,163,182)
-    p.txt(15,186,'TRIP = 2.12 V nominal. Check leakage on the 1M2 / 3M3 CV detectors, including contact overlap, unplugging and hot operation.',1.04,True)
+    p.txt(15,186,f'TRIP = {TRIP} nominal. Check leakage on the {SENSE_UP} / {SENSE_DOWN} CV detectors, including contact overlap, unplugging and hot operation.',1.04,True)
 
 def digital(b):
     p=Page(b,'Digital','2x 74HCS165 digital key and plug readout','Panel Q7 feeds Core U24 via SR_DATA. U108 samples the address on SR_LATCH rising, before S0 becomes a shift clock.')
@@ -863,14 +867,14 @@ def digital(b):
 
     p.line(14,112,315,112)
     p.heading(15,119,'03     /     Ratiometric TRIP threshold + 100 nF bypass')
-    p.R(44,136,'150k',True,rp=(2,-1),vp=(2,1))
+    p.R(44,136,'110k' if ECO else '150k',True,rp=(2,-1),vp=(2,1))
     p.wire((44,132),(44,128));p.label(44,128,D)
     p.wire((44,140),(44,146))
-    p.shunt(44,146,'R','270k',dist=7,rp=(2,-1),vp=(2,1))
+    p.shunt(44,146,'R','150k' if ECO else '270k',dist=7,rp=(2,-1),vp=(2,1))
     p.wire((44,146),(86,146))
     p.shunt(66,146,'C','100n',dist=7)
     p.right(86,146,'@TRIP',6)
-    probe(p,98,134,'@TRIP','2.12 V')
+    probe(p,98,134,'@TRIP',TRIP)
 
     p.line(122,115,122,186)
     p.heading(130,119,'04     /     Comparator supplies & U105C/D on Expansion')
@@ -941,22 +945,29 @@ def schmitt(b):
         n=301+i*4
         p.obj('TLV9034',x,y,'TLV9034PWR',ref='U'+str(17+i//4),u=i%4+1)
         p.left(x-8,y-3,'@FAST_REF',6)
-        p.R(x-69,y+3,'100k  0.1%',ref=f'R{n}')
+        p.R(x-69,y+3,'150k' if ECO else '100k  0.1%',ref=f'R{n}')
         p.left(x-73,y+3,'@'+src,6)
         p.wire((x-65,y+3),(x-8,y+3))
-        p.R(x-54,y-4,'20k  0.1%',True,ref=f'R{n+1}',rp=(2,-1),vp=(2,1))
+        p.R(x-54,y-4,'30k  0.1%' if ECO else '20k  0.1%',True,ref=f'R{n+1}',rp=(2,-1),vp=(2,1))
         p.wire((x-54,y-8),(x-54,y-11))
         p.label(x-54,y-11,D)
         p.wire((x-54,y),(x-54,y+3))
-        p.shunt(x-33,y+3,'R','20k  0.1%',dist=6,ref=f'R{n+2}',rp=(2,-1),vp=(2,1))
+        p.shunt(x-33,y+3,'R','30k  0.1%' if ECO else '20k  0.1%',dist=6,ref=f'R{n+2}',rp=(2,-1),vp=(2,1))
         p.wire((x-18,y+3),(x-18,y+14),(x-4,y+14))
-        p.R(x,y+14,'274k  0.1%',ref=f'R{n+3}')
+        p.R(x,y+14,'390k' if ECO else '274k  0.1%',ref=f'R{n+3}')
         p.wire((x+4,y+14),(x+13,y+14),(x+13,y))
         p.right(x+8,y,f'@GATE{i}',11)
     p.line(15,167,314,167)
-    bridge(p,37,181,'10k  0.1%',D,'@FAST_REF',ref='R333')
-    bridge(p,93,181,'9k76  0.1%','@FAST_REF',G,ref='R334')
-    cap(p,118,180,'100n','@FAST_REF',ref='C80')
+    if ECO:
+        # Keep the threshold below half supply with existing thin-film values.
+        bridge(p,32,181,'2k21  0.1%',D,'@FAST_REF',ref='R333')
+        bridge(p,72,181,'2k21  0.1%','@FAST_REF',G,ref='R334')
+        bridge(p,110,181,'100k  0.1%','@FAST_REF',G,ref='R344')
+        cap(p,143,180,'100n','@FAST_REF',ref='C80')
+    else:
+        bridge(p,37,181,'10k  0.1%',D,'@FAST_REF',ref='R333')
+        bridge(p,93,181,'9k76  0.1%','@FAST_REF',G,ref='R334')
+        cap(p,118,180,'100n','@FAST_REF',ref='C80')
     for i in range(2):
         x=175+i*80
         p.obj('TLV9034',x,181,'TLV9034PWR',ref='U'+str(17+i),u=5)
@@ -1038,7 +1049,7 @@ def expansion_core(b):
     p.txt(105,181,'The 2M2 returns keep U16 referenced to ground when X is absent. Calibrate at the two jack tips.',1.05,True)
 
 def expansion_panel(b):
-    p=Page(b,'Expansion','X   /   Wipers and two cable detectors','The two 1M2 pull-ups are on X. Without X, the 3M3 pull-downs hold both comparators in the empty state.')
+    p=Page(b,'Expansion','X   /   Wipers and two cable detectors',f'The two {SENSE_UP} pull-ups are on X. Without X, the {SENSE_DOWN} pull-downs hold both comparators in the empty state.')
     p.heading(15,32,'01     /     J104 mates Core J5')
     connect(p,'PinSocket4',55,59,dict(enumerate(stack_x,1)),v='Core J5',ref='J104')
     for i in range(4):
@@ -1056,8 +1067,8 @@ def expansion_panel(b):
         p.heading(x,96,f'0{i+3}     /     X CV{j}     •     U107 D{i}     •     active low')
         p.left(x+22,y,f'@XD{j}',5)
         p.wire((x+22,y),(x+88,y))
-        p.shunt(x+26,y,'R','3M3',ref=f'R{170+i}',rp=(2,-1),vp=(2,1))
-        p.shunt(x+45,y,'C','1n C0G',ref=f'C{133+i}')
+        p.shunt(x+26,y,'R',SENSE_DOWN,ref=f'R{170+i}',rp=(2,-1),vp=(2,1))
+        p.shunt(x+45,y,'C','1n X7R' if ECO else '1n C0G',ref=f'C{133+i}')
         p.obj('Clamp',x+58,y+5,'BAS70-04',ref=f'D{111+i}')
         p.wire((x+58,y),(x+58,y+1))
         p.left(x+52,y+5,G,3)
@@ -1070,7 +1081,7 @@ def expansion_panel(b):
             p.wire((x+114,y-1),(x+114,y+3))
             p.wire((x+114,y-9),(x+114,y-13))
             p.label(x+114,y-13,D)
-    notes(p,15,155,'Check against TRIP at 2.12 V nominal',
+    notes(p,15,155,f'Check against TRIP at {TRIP} nominal',
           'Plug inserted opens TN. XD rises above TRIP, pulling the corresponding 74HCS165 bit low even with a grounded tip.',
           'Empty jack connects TN to the 2M2 tip return through 390k and 2k21. Do not treat the biased tip voltage as a source.',
           'No cable to X removes BIAS_X pull-ups. XD falls to ground. MOD wipers return to zero through 4M7.')

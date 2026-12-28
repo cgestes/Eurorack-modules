@@ -1,4 +1,4 @@
-"""Replot and verify the experimental S7.7 + J1.1 carrier and both stencils."""
+"""Replot and verify the experimental S7.8 + J1.2 carrier and both stencils."""
 
 import argparse
 import json
@@ -21,7 +21,7 @@ BOARDS = {
     "Panel": H / "Rastouille-Eco-Panel/Rastouille-Panel.kicad_pcb",
     "J": ROOT / "modules/rastouille-j/hardware/Rastouille-J-Set/Rastouille-J.kicad_pcb",
 }
-LABELS = {"Core": "RAS-CORE S7.7", "Panel": "RAS-CTRL S7.7", "J": "RAS-J J1.1"}
+LABELS = {"Core": "RAS-CORE S7.8", "Panel": "RAS-CTRL S7.8", "J": "RAS-J J1.2"}
 # Prices in USD and economic tiers, JLCPCB catalog, 28 December 2026.
 ADDED = [
     ("C2862796", "DAC80504RTET", "Extended", 0, 0, "1=17.6915 10=16.873"),
@@ -42,9 +42,21 @@ ADDED = [
         "1=1.6195 10=1.3253 30=1.1652 100=0.9821",
     ),
     ("C723585", "RT0603BRD0730KL", "Extended", 20, 8, "1=0.029"),
+    ("C22976", "0603WAF2004T5E", "Basic", 20, 10, "1=0.0019 1000=0.0015"),
+    ("C25805", "0603WAF1103T5E", "Preferred", 20, 10, "1=0.0018 1000=0.0015"),
+    ("C1588", "CL10B102KB8NNNC", "Basic", 20, 10, "1=0.0055 500=0.0042"),
+    ("C13585", "CL31A106KBHNNNE", "Basic", 5, 4, "1=0.0713 100=0.0597"),
+    ("C1779", "CL21A475KAQNNNE", "Basic", 20, 10, "1=0.0195 200=0.0147"),
+    ("C15850", "CL21A106KAYNNNE", "Basic", 20, 10, "1=0.0221 200=0.0167"),
 ]
 CATALOG = dict(PARTS)
 for key, code, mpn, package in [
+    ("2M", "C22976", "0603WAF2004T5E", "0603"),
+    ("110k", "C25805", "0603WAF1103T5E", "0603"),
+    ("1nX7R", "C1588", "CL10B102KB8NNNC", "0603"),
+    ("10u/50VX5R", "C13585", "CL31A106KBHNNNE", "1206"),
+    ("4u7/25VX5R", "C1779", "CL21A475KAQNNNE", "0805"),
+    ("10u/25VX5R", "C15850", "CL21A106KAYNNNE", "0805"),
     ("30k0.1%", "C723585", "RT0603BRD0730KL", "0603"),
     ("ADS8688IDBT", "C527390", "ADS8688IDBTR", "DBT38"),
     ("LM4040AIM3-3.0", "C143326", "LM4040AIM3-3.0+T", "SOT23"),
@@ -95,10 +107,15 @@ def build(work, stage):
         w = work / key
         w.mkdir()
         hashes[LABELS[key]] = fab.sha(src)
-        assert any(row[1] == fab.sha(src)[:16] for row in fields), (
-            "stale field study",
-            src,
-        )
+        # Require the coupling screen from these exact boards, including
+        # the two revised reference networks and both ends of the J cable.
+        victims = {row[2] for row in fields if row[1] == fab.sha(src)[:16]}
+        required = {
+            "Core": {"ADC_REF", "DAC_REF", "FAST_REF", *(f"AIN{i}" for i in range(1, 9))},
+            "Panel": {"ADC_A", "ADC_B", "TRIP", "XD5", "XD6"},
+            "J": {"MOD1", "MOD2", "MOD3", "XD5", "XD6"},
+        }[key]
+        assert required <= victims, ("stale field study", src, required - victims)
         assert checks[key]["board_sha256"] == fab.sha(src)
         sheet = src.with_suffix(".kicad_sch")
         fab.run(fab.CLI, "sch", "erc", *flags, "-o", w / "erc", sheet)
@@ -199,10 +216,32 @@ def build(work, stage):
         }
 
     assert len(harness("J6")) == 14 and harness("J6") == harness("J201")
-    manual = PROFILES["low-fee"] - {"U106", "U107"}
+    # Match the 2M pull-ups on J1.2 with the S7.8 Controls divider.
+    for code, refs in [
+        ("C22976", "R125 R128 R131 R134 R205 R206"),
+        ("C23163", "R126 R129 R132 R135 R170 R171"),
+        ("C25805", "R164"),
+        ("C22807", "R165"),
+        ("C1588", "C133 C134"),
+        ("C13585", "C6 C7"),
+        ("C1779", "C8"),
+        ("C15850", "C116"),
+        ("C705758", "R333 R334"),
+        ("C122538", "R344"),
+    ]:
+        assert all(ids[r] == code for r in refs.split()), (code, refs)
+    for first in range(301, 333, 4):
+        assert [ids[f"R{i}"] for i in range(first, first + 4)] == [
+            "C22807", "C723585", "C723585", "C23150"
+        ]
+    # The six capacitors are now Basic. Both reference resistors share
+    # a factory load with precision CV filters. Keep those pads in paste.
+    manual = PROFILES["low-fee"] - {
+        "U106", "U107", "C6", "C7", "C8", "C116", "C133", "C134", "R333", "R334"
+    }
     codes = {ids[r] for r in manual}
     assert all(tiers[code] == "Extended" for code in codes)
-    assert len(codes) == 18 and len(manual) == 29
+    assert len(codes) == 12 and len(manual) == 21
     assert {r for r, c in ids.items() if c in codes} == manual
     assert all(plan["refs"][r] != "J" for r in manual)
     low = stage / "low-fee"

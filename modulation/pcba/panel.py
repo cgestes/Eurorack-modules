@@ -81,8 +81,8 @@ def placements(plan, out, *, read=files, library=LANDS, additions=None):
     counts = Counter(tiers[code][1] for code, _, _ in groups)
     full = "J" in plan["boards"]
     if additions:
-        assert full and (len(cpl), len(groups)) == (359, 70)
-        assert counts == {"Basic": 23, "Preferred": 5, "Extended": 42}, counts
+        assert full and (len(cpl), len(groups)) == (360, 65)
+        assert counts == {"Basic": 28, "Preferred": 5, "Extended": 32}, counts
     else:
         assert (len(cpl), len(groups)) == ((372, 74) if full else (363, 73))
         assert counts["Extended"] == 45 and counts["Preferred"] == 5

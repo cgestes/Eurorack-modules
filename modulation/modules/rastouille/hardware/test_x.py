@@ -1,5 +1,5 @@
 """Reproduce the X divider checks and run a transient detector model using ngspice."""
-import itertools, subprocess, tempfile
+import itertools, subprocess, sys, tempfile
 from pathlib import Path
 from math import inf
 
@@ -49,13 +49,13 @@ def corners():
 # Limitations: ideal contact, 100 pF lumped sense cable, first CV filter,
 # no contact overlap, offset, leakage, noise or op-amp dynamics in this model.
 # Start empty, insert at 50 ms, remove at 250 ms. Include a grounded patch.
-def transient(folder,v,nf):
+def transient(folder,v,nf, *, eco=False, sense_nf=1.1):
     circuit=f"""X presence at {v} V
 VCC rail 0 3.3
 Rbias rail ref 1000
-Rup ref xd 1.2meg
-Rdown xd 0 3.3meg
-Csense xd 0 1.1n
+Rup ref xd {2 if eco else 1.2}meg
+Rdown xd 0 {4.7 if eco else 3.3}meg
+Csense xd 0 {sense_nf}n
 Rtn xd normal 390k
 Snormal normal tip 0 inserted contact
 Scable source tip inserted 0 contact
@@ -80,16 +80,24 @@ quit
     subprocess.run(['ngspice','-b','x.cir'],cwd=folder,check=True,capture_output=True)
     data=[list(map(float,row.split())) for row in (folder/'results').read_text().splitlines()]
     assert data[-1][0]>=.49999
-    threshold=3.3*270/420
+    threshold=3.3*150/260 if eco else 3.3*270/420
     assert data[0][1]<threshold and data[-1][1]<threshold
     assert all(x>threshold and abs(tip-v*2.2e6/(2.2e6+2210))<.001 for t,x,tip in data if .060<t<.249)
     rise=min(t for t,x,_ in data if .050<t<.25 and x>threshold)
     fall=min(t for t,x,_ in data if .250002<t and x<threshold)
-    print(f'Patch {v:+3} V, nominal insert {(rise-.050)*1000:.2f} ms, removal {(fall-.250002)*1000:.2f} ms before debounce')
+    if not eco: print(f'Patch {v:+3} V, nominal insert {(rise-.050)*1000:.2f} ms, removal {(fall-.250002)*1000:.2f} ms before debounce')
     assert rise<.060 and fall<.4
     return (fall-.250002)*1000
 
 if __name__=='__main__':
+    if '--eco' in sys.argv:
+        with tempfile.TemporaryDirectory() as work:
+            for sense in (0.6,1.1,1.5):
+                delays=[transient(Path(work),v,nf,eco=True,sense_nf=sense)
+                        for v,nf in itertools.product((-10,0,5,10),(2.09,2.31))]
+                print(f'J1.2 {sense} nF total, max removal {max(delays):.2f} ms before debounce')
+                assert max(delays)<8
+        sys.exit(0)
     corners()
     with tempfile.TemporaryDirectory() as work:
         for nf in (15,2.2):

@@ -411,7 +411,7 @@ def estimate(stage, variants, extra=()):
     full = variants["Full"]
     paid = {code for code, tier in tiers.items() if tier == "Extended"}
     full_paid = {row[3] for row in full} & paid
-    assert len(full_paid) == (42 if extra else 45)
+    assert len(full_paid) == (32 if extra else 45)
     # Keep the PCB, placement and nitrogen lines at two-set levels for all routes.
     # Only the component prices are extrapolated to five.
     eur = Decimal("246.06") / Decimal("263.6242")
@@ -421,8 +421,8 @@ def estimate(stage, variants, extra=()):
             label = name.capitalize()
             codes = {row[3] for row in bom}
             counts = Counter(tiers[c] for c in codes)
-            assert counts["Basic"] == (23 if extra else 24) and counts["Preferred"] == 5
-            assert counts["Extended"] == len(bom) - (28 if extra else 29)
+            assert counts["Basic"] == (28 if extra else 24) and counts["Preferred"] == 5
+            assert counts["Extended"] == len(bom) - (33 if extra else 29)
             if name in PROFILES:
                 assert {row[3] for row in full} - codes <= full_paid
             items = [
@@ -434,7 +434,7 @@ def estimate(stage, variants, extra=()):
                 assert units == 1047 and materials == Decimal("263.6242")
             eur_parts = materials * eur
             positions = sum(len(row[1].split(",")) for row in bom)
-            local = (359 if extra else 372) - positions
+            local = (360 if extra else 372) - positions
             local_proxy = (
                 sum(
                     (

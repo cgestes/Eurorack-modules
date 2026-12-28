@@ -1,5 +1,5 @@
 #!/bin/sh
-# Audit checked-in S7.7 + J1.1 in a fresh directory, or regenerate from source.
+# Audit checked-in S7.8 + J1.2 in a fresh directory, or regenerate from source.
 set -eu
 : "${1:?Provide a new, unused output directory}"
 mode=${2:---check}

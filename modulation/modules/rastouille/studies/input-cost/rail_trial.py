@@ -1,4 +1,4 @@
-"""Compare mixed CV and wide swings, or verify the S7.7 OPA4991 with --shared."""
+"""Compare mixed CV and wide swings, or verify the S7.8 OPA4991 with --shared."""
 
 import hashlib
 import itertools
@@ -19,14 +19,14 @@ RF, RG = 100000, 30000
 SPAN = 2 * dac.REF * (1 + RF / RG)
 
 
-def check_inputs(pool, model, rails=RAILS):
+def check_inputs(pool, model, rails=RAILS, gate=inputs.S75):
     print(
         "Input model / rails / max trimmed mV over ±10 V / monotonicity errors / gate errors / 1 ms misses per 72 / longest passing us"
     )
     for corner, volts in enumerate(rails, -1):
         cases = list(itertools.product([model], inputs.PATHS, inputs.SOURCES, [corner]))
-        plateaus = list(pool.map(lambda p: inputs.dc(*p, rails=rails), cases))
-        pulses = list(pool.map(lambda p: recovery.run(*p, rails=rails), cases))
+        plateaus = list(pool.map(lambda p: inputs.dc(*p, rails=rails, gate=gate), cases))
+        pulses = list(pool.map(lambda p: recovery.run(*p, rails=rails, gate=gate), cases))
         extra, missed, settle = zip(*pulses)
         peak = max(p[2] for p in plateaus)
         reversals = sum(p[-1] for p in plateaus)
@@ -44,10 +44,14 @@ def check_inputs(pool, model, rails=RAILS):
             assert peak < 0.02 and not (reversals or sum(extra) or sum(missed))
     if model[0] != "OPA2991":
         return
+    replay(pool, model, rails, gate)
+
+
+def replay(pool, model, rails, gate):
     cases = itertools.product(
         [model], inputs.PATHS, inputs.SOURCES, (-1, 0, 1), inputs.SWINGS
     )
-    rows = list(pool.map(lambda p: inputs.pulses(*p, rails=rails), cases))
+    rows = list(pool.map(lambda p: inputs.pulses(*p, rails=rails, gate=gate), cases))
     edges = "".join(" ".join(map(str, [mask, *ts])) + "\n" for mask, ts in rows)
     with tempfile.TemporaryDirectory() as work:
         exe = Path(work) / "phase"
@@ -106,12 +110,42 @@ def drive(case):
     )
 
 
+def gate_extremes():
+    # Worst independent resistor drift for a 60 °C excursion, including
+    # purchase tolerance. The 1% pair is 100 ppm/°C and thin film 25 ppm/°C.
+    tolerances = (0.016, 0.0025, 0.0025, 0.016, 0.0025, 0.0025, 0.0025)
+    results = []
+    for signs in itertools.product((-1, 1), repeat=7):
+        values = tuple(
+            r * (1 + t * sign)
+            for r, t, sign in zip(inputs.S78, tolerances, signs, strict=True)
+        )
+        parallel = 1 / (1 / values[5] + 1 / values[6])
+        for v, offset, low, drop in itertools.product(
+            (3.15, 3.45), (-0.003, 0.003), (0, 0.1), (0, 0.1)
+        ):
+            up, down = inputs.test_capture.trip(
+                v, offset, low, v - drop, *values[:5], parallel
+            )
+            assert 1.7 < up < 2.4 and 0.5 < down < 1.1
+            results.append((up, down, values))
+    rise, fall, _ = zip(*results)
+    print(
+        f"{len(results)} gate corners, rise {min(rise):.3f}..{max(rise):.3f} V, "
+        f"release {min(fall):.3f}..{max(fall):.3f} V", flush=True
+    )
+    return max(results, key=lambda x: x[0])[2], min(results, key=lambda x: x[1])[2]
+
+
 def shared(pool, model):
     # All three OPA4991 packages see filtered V15 and protected -12A.
     # TI supplies the OPA2991 single-channel macromodel for this family.
-    check_inputs(pool, model, inputs.RAILS)
+    check_inputs(pool, model, inputs.RAILS, inputs.S78)
+    for label, gate in zip(("highest rise", "lowest release"), gate_extremes()):
+        print(f"Replay with resistors at {label} threshold", flush=True)
+        replay(pool, model, inputs.RAILS, gate)
     fixed = trim(model, inputs.RAILS[1])
-    print("S7.7 DAC80504, 100k / 30k, OPA4991 with OPA2991 model")
+    print("S7.8 DAC80504, 100k / 30k, OPA4991 with OPA2991 model")
     dac.corners()
     print("trim at +15/-11.5 V: offset V, codes/V", *fixed)
     print(

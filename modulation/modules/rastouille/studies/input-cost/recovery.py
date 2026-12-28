@@ -5,14 +5,14 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from inputs import MODELS, PATHS, RAILS, SOURCES, get_model, sim
+from inputs import MODELS, PATHS, RAILS, S75, SOURCES, get_model, sim
 
 # Initial DC at zero. Use settled ±4 V to trim, then test across the full span.
 LEVELS = (-4, 4, -10, 10, -10, 0, -5, 5)
 LSB = 20.48 / 65536
 
 
-def run(model, mask, rs, corner, *, rails=RAILS):
+def run(model, mask, rs, corner, *, rails=RAILS, gate=S75):
     wave = "0 0 " + " ".join(
         f"{i}.09999m {prev} {i}.10000m {v}"
         for i, (prev, v) in enumerate(zip((0, *LEVELS), LEVELS))
@@ -25,13 +25,14 @@ def run(model, mask, rs, corner, *, rails=RAILS):
         "pwl(" + wave + ")",
         "tran 0.5u 8.0999m 0 0.5u\nwrdata out v(src) v(tip) v(adc) v(gate)",
         rails=rails,
+        gate=gate,
     )
     assert trace[-1][0] >= 0.008099
     segments = [[] for _ in LEVELS]
-    for t, src, tip, adc, gate in trace:
+    for t, src, tip, adc, level in trace:
         i = int((t * 1000 - 0.1) // 1)
         if i >= 0 and t * 1e6 - 1000 * i - 100 < 999.95:
-            segments[i].append((t * 1e6 - 1000 * i - 100, src, tip, adc, gate))
+            segments[i].append((t * 1e6 - 1000 * i - 100, src, tip, adc, level))
     _, _, lo, a, _ = segments[0][-1]
     _, _, hi, b, _ = segments[1][-1]
     assert b > a and hi - lo > 7.9
@@ -45,8 +46,8 @@ def run(model, mask, rs, corner, *, rails=RAILS):
         transitions = 0
         expected = int(state != (goal > 2))
         last_bad = -1
-        for i, (_, _, _, v, gate) in enumerate(samples):
-            high = gate > 1.65 + 0.075 * corner
+        for i, (_, _, _, v, level) in enumerate(samples):
+            high = level > 1.65 + 0.075 * corner
             transitions += high != state
             state = high
             if abs(lo + (v - a) * (hi - lo) / (b - a) - target) > LSB:

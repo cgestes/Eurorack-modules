@@ -22,7 +22,7 @@ b.SetFileName(str(project.absolute()) + ".kicad_pcb")
 title = p.TITLE_BLOCK()
 title.SetTitle("Rastouille  /  " + K + "  •  D1 Compact")
 eco = "--eco" in sys.argv and not ext
-title.SetRevision("S7.7" if eco else "S7.5.1" if K=="Panel" else "S7.5")
+title.SetRevision("S7.8" if eco else "S7.5.1" if K=="Panel" else "S7.5")
 b.SetTitleBlock(title)
 W, H = (19.42 if ext else 80.38), 110
 v = lambda x, y: p.VECTOR2I(p.FromMM(x), p.FromMM(y))
@@ -420,6 +420,7 @@ else:
         near("C80",(55.5,98.5))
         attach("R333","C80",1,2)
         attach("R334","C80",1)
+        if eco: attach("R344","C80",1)
         near("Q5", (20, 34))
         for i in range(3):
             near("JP" + str(1 + i), (69 + i * 3, 45))
@@ -604,7 +605,7 @@ if core:
     label("-12V", 0.87, 6, 0.86, angle=90)
     label("1  /  -12V", 7.4, 1.82, 0.9, False)
     label("RASTOUILLE", 60, 95, 2.4, False)
-    label("RAS-CORE S7.7" if eco else "CORE   /   S7.5", 60, 99, 1.35, False)
+    label("RAS-CORE S7.8" if eco else "CORE   /   S7.5", 60, 99, 1.35, False)
     label("PICO 2    +    D1 COMPACT", 60, 103, 0.92, False)
     for i, txt in enumerate(["V", "G", "D", "C"]):
         label(txt, 79.48, 33.19 + 2.54 * i, 0.82)
@@ -613,7 +614,7 @@ elif ext:
     label("X    /    S7.5", W/2, 1.8, 0.95)
     label("J201", 4.4, 33.9, 0.83)
 else:
-    label("RAS-CTRL S7.7" if eco else "RASTOUILLE    /    S7.5.1", 40, 4, 1.6)
+    label("RAS-CTRL S7.8" if eco else "RASTOUILLE    /    S7.5.1", 40, 4, 1.6)
     label("PANEL    +    D1 COMPACT", 40, 8, 0.95)
 
 

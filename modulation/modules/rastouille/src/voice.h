@@ -12,7 +12,7 @@ namespace rastouille {
 enum Link { Jack, EndRise, EndFall };
 enum Mode { Wave, Envelope, Random, Ping, Processor, ModeCount };
 inline bool isEnvelope(Mode mode) { return mode == Envelope || mode == Ping; }
-// Only the opt-in S7.7 player has 0..10 V AD and PING. Other builds
+// Only the opt-in S7.8 player has 0..10 V AD and PING. Other builds
 // keep the signed level control and the original bipolar output range.
 #ifdef RASTOUILLE_ENV10
 constexpr bool unipolarEnvelopes = true;
