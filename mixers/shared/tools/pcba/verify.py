@@ -27,8 +27,8 @@ from carrier import (
 from pricing import PARTS
 from projects import MIXERS
 
-sys.path.insert(0, str(MIXERS.parent / "NLC" / "scripts"))
-import via_rules
+sys.path.insert(0, str(MIXERS.parent / "tools"))
+from boardkit import via_rules
 
 
 def sha(path):

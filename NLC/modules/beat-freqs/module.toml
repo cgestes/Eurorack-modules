@@ -22,3 +22,15 @@ path = "circuit-review.md"
 [[pictures]]
 path = "preview/panel-bare.png"
 caption = "The panel without its hardware"
+
+[[boards]]
+id = "NLC-BEAT"
+rev = "A0"
+path = "electronics"
+printed = ["BEAT FREQS / A0"]
+
+[[boards]]
+id = "NLC-BEAT-FP"
+rev = "A0"
+path = "panel"
+printed = ["MODUL.ARCORE / BEAT FREQS", "NLC CIRCUIT / A0 PROTOTYPE"]

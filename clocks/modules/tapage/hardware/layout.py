@@ -4,7 +4,10 @@ import os, sys, re, math, json
 from pathlib import Path
 import xml.etree.ElementTree as ET
 import pcbnew as p
-import via_rules
+here = Path(__file__).resolve()
+if len(here.parents) > 4:  # The order build runs a copy and sets PYTHONPATH.
+    sys.path.insert(0, str(here.parents[4] / "tools"))
+from boardkit import via_rules
 
 K = sys.argv[1]
 core=K=="Engine"

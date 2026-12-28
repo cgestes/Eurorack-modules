@@ -10,11 +10,12 @@ from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.units import mm
 from reportlab.pdfgen.canvas import Canvas
 
-from artwork import BLACK, CU, GOLD, WHITE
 from boards import COUPON, PANELS, dimensions
 from proofs import NAMES, PAPER, color, draw_pdf_board, plate, render_board
 from sizes import DESIGNS, LA_VIE, STRIPS
 from verify import require
+
+from boardkit.artwork import BLACK, CU, GOLD, WHITE
 
 RUST = "#974320"
 MUTED = "#575854"

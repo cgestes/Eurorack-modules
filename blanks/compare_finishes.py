@@ -11,13 +11,12 @@ from zipfile import ZipFile
 
 import cairocffi as cairo
 
-from artwork import ROOT
 from boards import JLCPCB, dimensions
 from build import digest, released_zip
 from build_jlcpcb import BLANKS, VARIANTS
 from proofs import contours
 from series_proofs import CATALOG
-from sizes import mount_size
+from sizes import ROOT, mount_size
 from verify import read_plots, require
 
 

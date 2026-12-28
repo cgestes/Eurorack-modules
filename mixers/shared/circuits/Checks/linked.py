@@ -2,11 +2,13 @@
 """Two rows of one Doseur and four Doseur Send modules: 24 inputs, 26 buses per row, simulated in ngspice.
 
 Checks routing gain, crosstalk and rejection of a 50 mV ground difference between the rows. Includes the 100 ohm
-link resistors, loaded send knobs and the shared UP_REF wires. Amplifiers are ideal. Files go to the current directory.
+link resistors, loaded send knobs and the shared UP_REF wires. Amplifiers are ideal.
+
+Usage: linked.py [folder]. Give a folder to keep the netlists and gain tables. Without one they are discarded.
 """
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-import csv, math, subprocess, sys
+import csv, math, subprocess, sys, tempfile
 assert __debug__, "Do not disable assertions."
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'tools'))
@@ -59,11 +61,11 @@ def deck(case, routes):
     net += [f'alter V{k}=0.5' for k in SRC]+read('all')+[f'alter V{k}=0' for k in SRC]
     return net+[f'alter Vgnd={OFFSET}', *read('ground'), 'quit', '.endc', '.end']
 
-def study(case):
+def study(case, folder):
     routes = {(i, DST[j+1]): send_gain(case, i, j) for i in range(1, 13) for j in range(12)}
-    Path(f'grid-{case}.cir').write_text('\n'.join(deck(case, routes))+'\n')
-    subprocess.run(['ngspice', '-b', f'grid-{case}.cir'], check=True, capture_output=True)
-    rows = {l.split()[0]: [float(x) for x in l.split()[1:]] for l in Path(f'grid-{case}.txt').read_text().splitlines()[1:]}
+    (folder/f'grid-{case}.cir').write_text('\n'.join(deck(case, routes))+'\n')
+    subprocess.run(['ngspice', '-b', f'grid-{case}.cir'], cwd=folder, check=True, capture_output=True)
+    rows = {l.split()[0]: [float(x) for x in l.split()[1:]] for l in (folder/f'grid-{case}.txt').read_text().splitlines()[1:]}
     assert len(rows) == 26 and all(len(r) == len(OUT) for r in rows.values())
     error = leak = 0
     for key in [*SRC, 'all']:
@@ -83,9 +85,9 @@ def study(case):
     assert error < 1e-4 and crosstalk < -100 and reject > 45, (case, error, crosstalk, reject)
     if case == 'pattern':
         assert len(set(routes.values())) == 144
-        with open('stereo-gains.csv', 'w') as f:
+        with open(folder/'stereo-gains.csv', 'w') as f:
             csv.writer(f).writerows([['input', *map(str.upper, DST[1:])]]+[[i, *(routes[i, b] for b in DST[1:])] for i in range(1, 13)])
-    with open(f'grid-{case}.csv', 'w') as f:
+    with open(folder/f'grid-{case}.csv', 'w') as f:
         csv.writer(f).writerows([['source', *(f'out{r}{b}{s}' for r, b, s in OUT)]]+[[k, *r] for k, r in rows.items()])
     return f'{case:9}{25*len(OUT)} gains within {1e6*error:.0f} uV. Crosstalk {crosstalk:.0f} dB. Ground difference between rows rejected by {reject:.1f} dB.'
 
@@ -94,7 +96,8 @@ if __name__ == '__main__':
     assert fault < .010 and 20*math.log10(HOP_ROW)*4 > -.1
     print(f'Row input, 12 V source, rail held at 0 V, 0.5 V clamp, -1% resistors: {fault*1e3:.2f} mA per line before pulldown.')
     cases = ('pattern', 'identity', 'silent', 'unity')
-    with ThreadPoolExecutor(4) as pool:
-        print('\n'.join(pool.map(study, cases)))
+    with tempfile.TemporaryDirectory() as scratch, ThreadPoolExecutor(4) as pool:
+        folder = Path(sys.argv[1] if len(sys.argv) > 1 else scratch)
+        print('\n'.join(pool.map(study, cases, [folder]*4)))
     print(f'One row down costs {20*math.log10(HOP_UP):.3f} dB. One bank to the right costs {20*math.log10(HOP_ROW):.4f} dB.')
     print('PASS')

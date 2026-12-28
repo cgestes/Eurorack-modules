@@ -5,8 +5,8 @@ import xml.etree.ElementTree as ET
 import pcbnew as p
 import sys, json, collections
 
-sys.path.insert(0, "lib")
-import via_rules as vr
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools"))
+from boardkit import via_rules as vr
 
 name = "Rastouille-J"
 D = Path(name)

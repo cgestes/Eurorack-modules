@@ -11,9 +11,9 @@ from fontTools.svgLib.path import parse_path
 from shapely import Point,box,LineString,Polygon
 from klayout import db
 here=Path(__file__).resolve().parent
-sys.path[:0]=[str(here.parent),str(here.parents[3]/'blanks')]
-from artwork import Flatten,region,transform
-from geometry import offset,repair,defects
+sys.path[:0]=[str(here.parent),str(here.parents[3]/'tools')]
+from boardkit.artwork import Flatten,region,transform
+from boardkit.geometry import offset,repair,defects
 from panel_art import drawing,signature,text,stroke,GOLD,WHITE,MASK
 from math import radians
 W,H,U=50.5,128.5,1000

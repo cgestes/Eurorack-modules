@@ -13,3 +13,18 @@ family = "shredder-5hp"
 id = "blanks"
 title = "Blanks de dingue"
 path = "../../README.md"
+
+[[boards]]
+id = "BLK-SHREDDER"
+rev = "A"
+path = "."
+
+[[boards]]
+id = "BLK-SHREDDER"
+rev = "J1"
+path = "../../jlcpcb/01-hatch/shredder-5hp"
+
+[[boards]]
+id = "BLK-SHREDDER"
+rev = "J3"
+path = "../../jlcpcb/03-relief/shredder-5hp"

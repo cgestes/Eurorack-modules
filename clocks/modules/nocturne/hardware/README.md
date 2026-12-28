@@ -2,7 +2,7 @@
 
 **JLCPCB prototype uploads** · [Electronics](../../../production/boards/nocturne) · [BOM](../../../production/boards/nocturne/Nocturne-N1-BOM.csv) · [CPL](../../../production/boards/nocturne/Nocturne-N1-CPL.csv) · [Front plate](../../../production/faceplates/nocturne) · [Settings and open checks](../../../production/README.md)
 
-Upload the two ZIPs separately. The editable KiCad archives are for source review only.
+Upload the two ZIPs separately.
 
 [KiCad 10 project](Nocturne/Nocturne.kicad_pro) · [Panel](Panel/Panel.kicad_pcb) · [Schematics](../output/pdf/Nocturne-N1.pdf) · [Assembly and routing](../output/pdf/Nocturne-N1-Boards.pdf) · [Centres](Centres.csv) · [Readiness](CHECKLIST.md)
 
@@ -82,5 +82,4 @@ uv run panel.py
 python3 ../preview.py
 node ../browser.cjs
 ./boards.sh
-python3 ../package.py
 ```

@@ -28,7 +28,7 @@ async function checkLibrary(page,file){
  await click('[data-sound="59"]');
  assert.match(await page.textContent('#s-limit'),/formant/);
  await page.mouse.move(0,0);
- if(!panel&&write)await page.locator('#sounds').screenshot({path:path.join(__dirname,'../library.png')});
+ if(!panel&&write)await page.locator('#sounds').screenshot({path:path.join(__dirname,'../docs/images/library.png')});
  await click('#s-loop');
  assert.equal(await page.textContent('#s-loop'),'Stop');
  await click('[data-sound="67"]');
@@ -90,7 +90,7 @@ async function checkSideEditor(page){
   assert.equal(await page.locator('.sideRow input').count(),6);
   if(write){
     await page.mouse.move(0,0);
-    await page.screenshot({path:path.join(__dirname,'../plus.png'),fullPage:true});
+    await page.screenshot({path:path.join(__dirname,'../docs/images/plus.png'),fullPage:true});
   }
   await click('#loop');
   await page.waitForFunction(()=>looping&&ac.currentTime>.05);
@@ -104,7 +104,7 @@ async function checkSideEditor(page){
   const download=page.waitForEvent('download');
   await click('#save');
   const file=await download;
-  assert(fs.readFileSync(await file.path()).equals(fs.readFileSync(path.join(__dirname,'../reanimated.wav'))));
+  assert(fs.readFileSync(await file.path()).equals(fs.readFileSync(path.join(__dirname,'../audio/reanimated.wav'))));
   await click('[data-mode=mono]');
   for(const name of ['Punch','Bass','Texture']){
     for(const field of ['Widen','Side drive']){

@@ -6,10 +6,9 @@ import shutil
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
-from artwork import ROOT
 from boards import COUPON, JLCPCB, PANELS, RELIEF
 from build import digest, one, released_zip
-from sizes import DESIGNS
+from sizes import DESIGNS, ROOT
 from verify import require
 
 VARIANTS = {"01-hatch": JLCPCB, "03-relief": RELIEF}

@@ -6,8 +6,8 @@ import pcbnew as p
 
 from plot import clocks, here, jobs, origin, pcb, sha
 from carrier import LEFT, STATIONS, SETBACK
-sys.path.insert(0,str(clocks/'modules/tapage/hardware'))
-import via_rules as via
+sys.path.insert(0,str(clocks.parent/'tools'))
+from boardkit import via_rules as via
 
 def via_gate(board,result):
     for key,value in via.METHOD.items():

@@ -7,7 +7,10 @@ import re
 import sys
 from pathlib import Path
 import pcbnew as p
-import via_rules
+here = Path(__file__).resolve()
+if len(here.parents) > 4:  # The order build runs a copy and sets PYTHONPATH.
+    sys.path.insert(0, str(here.parents[4] / "tools"))
+from boardkit import via_rules
 
 temp = Path(sys.argv[1])
 expected = json.loads(Path("checks/expected.json").read_text())

@@ -81,7 +81,7 @@ set -eu
 export KICAD_PYTHON=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
 export PATH="/Applications/KiCad/KiCad.app/Contents/MacOS:$PATH"
 work=$(mktemp -d)
-git archive HEAD mixers hardware NLC/scripts/via_rules.py | tar -xf - -C "$work"
+git archive HEAD mixers hardware tools | tar -xf - -C "$work"
 (
   cd "$work/mixers"
   "$KICAD_PYTHON" shared/tools/p5/factory.py
@@ -93,7 +93,7 @@ git archive HEAD mixers hardware NLC/scripts/via_rules.py | tar -xf - -C "$work"
   python3 shared/circuits/Checks/verify.py
   python3 shared/circuits/Checks/operating_points.py
   python3 shared/circuits/Checks/linked.py
-  uv run --python 3.13 --with numpy --with scipy python shared/tools/expand/fields.py docs/reviews/scripts
+  uv run --python 3.13 --with numpy --with scipy python shared/tools/expand/fields.py
 )
 cd mixers
 "$KICAD_PYTHON" docs/reviews/scripts/doseur.py "$work/mixers" > "$work/boards.txt"

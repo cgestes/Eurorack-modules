@@ -35,3 +35,20 @@ caption = "10 HP and 16 HP compared"
 [[pictures]]
 path = "LCD-3x.png"
 caption = "The screen, three times its size"
+
+[[boards]]
+id = "TAP-ENGINE"
+rev = "M2.0"
+path = "hardware/Engine"
+printed = ["TAPAGE M2", "M2 ENGINE"]
+
+[[boards]]
+id = "TAP-FACE"
+rev = "M2.0"
+path = "hardware/Face"
+printed = ["TAPAGE / FACE M2"]
+
+[[boards]]
+id = "TAP-FP"
+rev = "M2.0"
+path = "hardware/Panel"

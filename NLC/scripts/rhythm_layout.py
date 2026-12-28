@@ -12,7 +12,8 @@ from pcb import rules,route,finalize
 from apply_layout import prepare as stage,directory
 from power_layout import labels,save,POWER_LABEL
 from sexp import parse,dump,children,child,Atom
-from via_rules import write_rule
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'tools'))
+from boardkit.via_rules import write_rule
 from print_references import clear as clear_references,place as print_references
 
 ROOT=Path(__file__).resolve().parents[1]

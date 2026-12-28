@@ -8,7 +8,7 @@ See the [panel design guide](PANEL-DESIGN.md) for worked examples of control mar
 
 <img src="hardware/MODUL.ARCORE.svg" alt="Three gold dots, white MODUL.ARCORE lettering and a gold circuit trace ending in an open pad" width="490">
 
-Use the [1:1 vector master](hardware/MODUL.ARCORE.svg) or call `family_mark(width)` from [panel.py](NLC/scripts/panel.py). The full mark follows the [Blanks de dingue front](blanks/signals.py) and its [production lettering](blanks/jlcpcb_fab.py). Keep the full stop after the L. The three dots and the circuit trace are part of the logo.
+Use the [1:1 vector master](hardware/MODUL.ARCORE.svg) or call `family_mark(width)` from [boardkit](tools/boardkit/panel.py). The full mark follows the [Blanks de dingue front](blanks/signals.py) and its [production lettering](blanks/jlcpcb_fab.py). Keep the full stop after the L. The three dots and the circuit trace are part of the logo.
 
 Measure in millimetres from the upper left of the finished panel. Let **C** be half the finished width. Centre the SVG’s 28 × 6 mm page horizontally with the top at Y = 118. Hide the black preview rectangle before importing the layers.
 

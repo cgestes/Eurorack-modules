@@ -7,7 +7,8 @@ from pathlib import Path
 import json, math, sys, shutil, xml.etree.ElementTree as ET
 import pcbnew as p
 from layout_constraints import apply_constraints
-from via_rules import write_rule
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'tools'))
+from boardkit.via_rules import write_rule
 
 ROOT=Path(__file__).resolve().parents[1]
 SHARE=Path('/Applications/KiCad/KiCad.app/Contents/SharedSupport')

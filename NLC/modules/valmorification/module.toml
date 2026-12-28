@@ -26,3 +26,15 @@ caption = "The panel without its hardware"
 [[pictures]]
 path = "preview/layout-review.png"
 caption = "Board layout"
+
+[[boards]]
+id = "NLC-VAL"
+rev = "A0"
+path = "electronics"
+printed = ["VAL / A0"]
+
+[[boards]]
+id = "NLC-VAL-FP"
+rev = "A0"
+path = "panel"
+printed = ["MODUL.ARCORE", "NLC / A0"]

@@ -5,6 +5,7 @@ cd "$(dirname "$0")"
 : "${1:?Provide a new, unused output directory}"
 mkdir "$1"
 dest=$(cd "$1" && pwd)
+export PYTHONPATH="$(cd ../../../../tools && pwd)${PYTHONPATH:+:$PYTHONPATH}"
 app=/Applications/KiCad/KiCad.app/Contents
 export KICAD_CLI=${KICAD_CLI:-"$app/MacOS/kicad-cli"}
 export KP=${KP:-"$app/Frameworks/Python.framework/Versions/Current/bin/python3"}
@@ -12,7 +13,7 @@ export FP=${KICAD10_FOOTPRINT_DIR:-"$app/SharedSupport/footprints"}
 export KICAD10_FOOTPRINT_DIR="$FP"
 export T="$dest/work"
 mkdir "$T"
-cp projects.py layout.py route.cpp verify.py via_rules.py review_board.py check_layout.py faceplate.py viewer.in.html "$dest"
+cp projects.py layout.py route.cpp verify.py review_board.py check_layout.py faceplate.py viewer.in.html "$dest"
 python3 generate.py "$dest"
 cd "$dest"
 python3 verify.py

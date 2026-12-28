@@ -2,10 +2,11 @@
 
 from klayout import db
 
-from artwork import ROOT, U, lettering, read_study
 from boards import COUPON, JLCPCB, PANELS, RELIEF, coupon, dimensions, study
-from geometry import clean, offset
-from sizes import DESIGNS, FRAME, STRIPS
+from sizes import DESIGNS, FRAME, ROOT, STRIPS
+
+from boardkit.artwork import U, lettering, read_study
+from boardkit.geometry import clean, offset
 
 
 def hatch(field):

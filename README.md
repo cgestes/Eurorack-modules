@@ -26,6 +26,7 @@ Upload the ZIP inside the chosen job folder. Add that job's BOM and CPL separate
 
 - [NLC collection](NLC/README.md): Nonlinearcircuits-based modules, with their CAD, panels, BOMs, previews, build tools and reviews.
 - [Mixers](mixers/README.md) includes the selected [Doseur P5.1 stereo mixer](mixers/modules/doseur/README.md) and routed [Doseur Send](mixers/modules/doseur-send/README.md) and [Doseur CV](mixers/modules/doseur-cv/README.md) expanders.
+- [Clocks](clocks/README.md): Tapage, its expander Nocturne and the LINK study.
 - [LINK](clocks/link/README.md): clock, tempo changes and patterns on one patch cable. Simulated, with a breadboard test ready to build.
 - [Tapage](clocks/modules/tapage/README.md) is a playable 10 HP master clock with six configurable clocks, tempo ramps, [Pico 2 schematics](clocks/modules/tapage/output/pdf/Tapage-M2.pdf), [routed M2 boards](clocks/modules/tapage/output/pdf/Tapage-M2-Boards.pdf) and a rear [EXP-26 header](clocks/modules/tapage/hardware/README.md#expander-contract).
 - [Nocturne](clocks/modules/nocturne/README.md) adds six digital inputs, three CV inputs and six configurable clocks in 8 HP. [Play the 18 HP pair](clocks/prototypes/Nocturne.html) or inspect the [N1 routing](clocks/modules/nocturne/output/pdf/Nocturne-N1-Boards.pdf). [JLCPCB uploads for both modules](clocks/production/README.md) include separate electronics and faceplate ZIPs.

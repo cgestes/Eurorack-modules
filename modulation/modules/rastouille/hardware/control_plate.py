@@ -10,10 +10,10 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 J = HERE.parents[1] / "rastouille-j/hardware"
-sys.path[:0] = [str(J), str(J / "lib")]
+sys.path[:0] = [str(J), str(HERE.parents[3] / "tools")]
 from face import family_mark, kicad, path
-from artwork import lettering, region
-from geometry import offset, repair, clean
+from boardkit.artwork import lettering, region
+from boardkit.geometry import offset, repair, clean
 from shapely import Point, LineString, box
 from shapely.ops import unary_union
 import cairosvg

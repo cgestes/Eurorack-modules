@@ -15,4 +15,4 @@ git show 8598117:mixers/Set/Order/Doseur-Set-P5.1-P2-Gerbers.zip > Doseur-Set-P5
 shasum -a 256 Doseur-Set-P5.1-P2-Gerbers.zip
 ```
 
-These boards predate the [permanent design IDs](../../../PCB-DESIGN.md#pcb-design-id-and-revision). Identify them by the printed text in the manifests. The settings listed there come from the order guides, so check them against the supplier's confirmation. When the boards arrive, add the receipt, the approved BOM and any changes to the events.
+These boards predate the [permanent design IDs](../../../PCB-DESIGN.md#pcb-design-id-and-revision). Identify them by the printed text in the manifests. Each module's `module.toml` gives the matching ID. The settings listed there come from the order guides, so check them against the supplier's confirmation. When the boards arrive, add the receipt, the approved BOM and any changes to the events.

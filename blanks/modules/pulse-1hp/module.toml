@@ -13,3 +13,18 @@ family = "pulse-1hp"
 id = "blanks"
 title = "Blanks de dingue"
 path = "../../README.md"
+
+[[boards]]
+id = "BLK-PULSE"
+rev = "A"
+path = "."
+
+[[boards]]
+id = "BLK-PULSE"
+rev = "J1"
+path = "../../jlcpcb/01-hatch/pulse-1hp"
+
+[[boards]]
+id = "BLK-PULSE"
+rev = "J3"
+path = "../../jlcpcb/03-relief/pulse-1hp"

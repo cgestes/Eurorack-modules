@@ -26,3 +26,15 @@ caption = "The panel without its hardware"
 [[pictures]]
 path = "preview/layout-review.png"
 caption = "Board layout"
+
+[[boards]]
+id = "NLC-CHORAL"
+rev = "A0"
+path = "electronics"
+printed = ["CHORAL GENERATOR / A0"]
+
+[[boards]]
+id = "NLC-CHORAL-FP"
+rev = "A0"
+path = "panel"
+printed = ["MODUL.ARCORE / CHORAL GENERATOR", "NLC CIRCUIT / A0 PROTOTYPE"]

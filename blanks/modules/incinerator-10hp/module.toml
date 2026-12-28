@@ -13,3 +13,18 @@ family = "incinerator-10hp"
 id = "blanks"
 title = "Blanks de dingue"
 path = "../../README.md"
+
+[[boards]]
+id = "BLK-INCINERATOR"
+rev = "A"
+path = "."
+
+[[boards]]
+id = "BLK-INCINERATOR"
+rev = "J1"
+path = "../../jlcpcb/01-hatch/incinerator-10hp"
+
+[[boards]]
+id = "BLK-INCINERATOR"
+rev = "J3"
+path = "../../jlcpcb/03-relief/incinerator-10hp"

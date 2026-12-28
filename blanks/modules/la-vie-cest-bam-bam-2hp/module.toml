@@ -13,3 +13,18 @@ family = "la-vie-cest-bam-bam-2hp"
 id = "blanks"
 title = "Blanks de dingue"
 path = "../../README.md"
+
+[[boards]]
+id = "BLK-LA-VIE"
+rev = "A"
+path = "."
+
+[[boards]]
+id = "BLK-LA-VIE"
+rev = "J1"
+path = "../../jlcpcb/01-hatch/la-vie-cest-bam-bam-2hp"
+
+[[boards]]
+id = "BLK-LA-VIE"
+rev = "J3"
+path = "../../jlcpcb/03-relief/la-vie-cest-bam-bam-2hp"

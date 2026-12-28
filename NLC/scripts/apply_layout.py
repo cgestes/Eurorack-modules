@@ -5,7 +5,8 @@ import shutil
 import sys
 import pcbnew as p
 from layout_constraints import apply_constraints, point
-from via_rules import write_rule
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'tools'))
+from boardkit.via_rules import write_rule
 
 ROOT=Path(__file__).resolve().parents[1]
 REMOVED=[]  # Keep KiCad SWIG wrappers alive while their parent boards are in use.

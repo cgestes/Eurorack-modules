@@ -207,12 +207,12 @@ It needs KiCad 10, ngspice and pdfunite, and takes about 20 seconds. It replaces
 ```sh
 python3 Checks/verify.py
 python3 Checks/operating_points.py
-checks="$PWD/Checks"; (cd "$(mktemp -d)" && python3 "$checks/linked.py")
+python3 Checks/linked.py
 ```
 
 - [verify.py](Checks/verify.py) exports fresh netlists. It checks ERC, every signal path, supply pins, footprints, 81 panel sites and 194 cable pins. It calculates the phase margin of every op-amp stage with gain, and simulates the Doseur CV law from the netlist. It checks the op-amp input limits at every point, including hard left with BAL at −5 V.
 - [operating_points.py](Checks/operating_points.py) covers levels, currents, mute timing, LEDs, crosstalk and supply current.
-- [linked.py](Checks/linked.py) simulates the full 12 × 12 grid: 5,200 gains, crosstalk and ground rejection.
+- [linked.py](Checks/linked.py) simulates the full 12 × 12 grid: 5,200 gains, crosstalk and ground rejection. Add a folder to the command to keep its netlists and tables.
 
 For the A2.7 comparison, run `python3 ../tools/stress_check.py`. For the additional BAL transient, download the [TI SBOMAG1E ZIP](https://www.ti.com/lit/zip/sbomag1) and run `python3 Checks/balance_extreme.py /path/to/sbomag1e.zip`. This optional test uses ngspice in PSpice compatibility mode on a fresh KiCad netlist of the first channel. The manufacturer model is separate from the standard suite.
 

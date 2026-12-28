@@ -4,7 +4,6 @@ cd "$(dirname "$0")"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 player=../../src
-if [ ! -f "$player/monitor.h" ]; then player=../player/src; fi
 for option in -UMETER -DMETER; do
   "${CXX:-c++}" -std=c++17 -O1 -Wall -fsanitize=address,undefined "$option" -I"$player" -I../bench check.cpp -o "$work/check"
   "$work/check"

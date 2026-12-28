@@ -26,3 +26,15 @@ caption = "The panel without its hardware"
 [[pictures]]
 path = "preview/layout-review.png"
 caption = "Board layout"
+
+[[boards]]
+id = "NLC-SLOTH"
+rev = "A0"
+path = "electronics"
+printed = ["TRIPLE SLOTH / A0"]
+
+[[boards]]
+id = "NLC-SLOTH-FP"
+rev = "A0"
+path = "panel"
+printed = ["MODUL.ARCORE / TRIPLE SLOTH", "NLC CIRCUIT / A0 PROTOTYPE"]

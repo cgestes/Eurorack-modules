@@ -21,6 +21,7 @@ kp=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/C
 export PATH="/Applications/KiCad/KiCad.app/Contents/MacOS:$PATH"
 mkdir -p "$run/src/p5" "$run/src/cl" "$run/out/dump" "$run/out/net" "$run/out/field"
 cp -R "$repo/mixers/docs/reviews/scripts" "$run/"
+cp "$repo/tools/boardkit/field.py" "$repo/tools/boardkit/dump.py" "$run/scripts/"
 cp "$repo/mixers/docs/reviews/out/net/p5-to-cl-names.json" "$run/out/net/"
 git -C "$repo" archive 61a5e44 mixers/boards/B-MIX-P5 | tar -xf - -C "$run/src/p5"
 git -C "$repo" archive 7f187df mixers/kicad/B-MIX | tar -xf - -C "$run/src/cl"
@@ -66,5 +67,7 @@ These revisions produce 142 board solves for 70 nets per layout. Both headphone 
 | `h2h_stack.py`, `h2h_panel.py`, `h2h_height.py` | Match stack pins, compare panel copper with each half and check facing part heights. |
 | `hand.py`, `spacer.py`, `h2h_tp.py` | Check solder access, mounting clearance and rear probe access including mask and ribbon coverage. |
 | `cpl.py`, `h2h_bom.py`, `h2h_zip.py` | Check placement transforms, compare fitted parts and order codes, and compare unpacked factory files with fresh plots. |
+
+`dump.py` and `field.py` are shared with later designs and live in [tools/boardkit](../../../tools/boardkit/README.md). The commands above copy them next to the others.
 
 This directory omits environments, source trees, dumps and individual field caches. The [historical review archive](../../archive/README.md#checking-earlier-boards) preserves the recovered solver inputs and outputs separately. For the optional mask and ZIP checks, unpack each order ZIP into `out/zip/p5` or `out/zip/cl` and put matching KiCad exports in `p5-re` and `cl-re` alongside them. The P4-era utilities use their original board keys and paths.

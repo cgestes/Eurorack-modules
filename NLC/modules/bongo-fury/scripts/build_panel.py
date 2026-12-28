@@ -1,6 +1,6 @@
 """Manufacturable artwork, holes and browser preview from the same geometry.
 
-Typography and geometry helpers are vendored from the user's Blanks de dingue.
+Typography and geometry helpers come from tools/boardkit.
 Black solder mask / ENIG accents / white DIN lettering; no printed fake copper.
 """
 from pathlib import Path
@@ -8,26 +8,18 @@ import json
 import math
 import sys
 import uuid
-sys.path.insert(0,str(Path(__file__).parent/'vendor'))
-from artwork import lettering, region, U
-from geometry import offset, repair, defects
+ROOT=Path(__file__).resolve().parents[1]
+sys.path[:0]=[str(ROOT.parents[1]/'scripts'),str(ROOT.parents[2]/'tools')]
+from boardkit.artwork import BLACK, GOLD, U, WHITE, lettering, region
+from boardkit.geometry import offset, repair, defects
+from boardkit.panel import path
 from klayout import db
 from shapely import Point, LineString, box
 from shapely.ops import unary_union
 import cairosvg
 from design import *
 
-ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT.parents[1]/'scripts'))
 from panel_illustrations import embellish, tagline
-GOLD='#f2c168';WHITE='#f7f5eb';BLACK='#101112'
-
-def path(r):
-    chunks=[]
-    for p in r.each_merged():
-        for pts in [list(p.each_point_hull())]+[list(p.each_point_hole(i)) for i in range(p.holes())]:
-            chunks.append('M'+' L'.join(f'{v.x/U:g},{v.y/U:g}' for v in pts)+' Z')
-    return ' '.join(chunks)
 
 def curve(x,y,w=.23): return region(LineString(list(zip(x,y))).buffer(w/2,quad_segs=5))
 

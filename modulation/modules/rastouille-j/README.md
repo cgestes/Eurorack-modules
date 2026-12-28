@@ -6,7 +6,7 @@
 
 [Play J in the rack](https://cgestes.github.io/Eurorack-modules/#rastouille-j) · [Play the offline prototype](../../prototypes/Rastouille-J.html) · [Preview](Rastouille-J.png) · [S7.5 hardware](../rastouille/hardware/README.md)
 
-**[J1.0 routed hardware](hardware/README.md)** · [A4 fit sheet and wiring](hardware/review/Rastouille-J-build.pdf) · [KiCad package](hardware/Rastouille-J1-editable.zip) · [STEP fit model](hardware/review/Rastouille-J1-fit.step)
+**[J1.0 routed hardware](hardware/README.md)** · [A4 fit sheet and wiring](hardware/review/Rastouille-J-build.pdf) · [KiCad projects](hardware/) · [STEP fit model](hardware/review/Rastouille-J1-fit.step)
 
 **Use J in place of X on J6** for the simplest electronics. Keep CV5 and CV6. Use the joystick cap for Hold. A pressure pad can take the fourth wire instead. The routed cap build uses a [68 Ω Core feed](#one-proposed-core-value-change) with the 10 kΩ stick. The original J4 option is available for comparison.
 

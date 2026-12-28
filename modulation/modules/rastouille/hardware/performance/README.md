@@ -29,7 +29,7 @@ Core 0 targets 32,000 slots/s, one voice and one ADC read per slot. Four DAC wri
 
 ## Rebuild and test
 
-Set PICO_SDK_PATH to Pico SDK 2.2.0. Use CMake, Ninja, Arm GNU, picotool and a host C++17 compiler with AddressSanitizer and UndefinedBehaviorSanitizer. From this directory use an external build folder so generated files stay out of the editable archive.
+Set PICO_SDK_PATH to Pico SDK 2.2.0. Use CMake, Ninja, Arm GNU, picotool and a host C++17 compiler with AddressSanitizer and UndefinedBehaviorSanitizer. From this directory use an external build folder so generated files stay out of the repository.
 
 ```sh
 sh check.sh

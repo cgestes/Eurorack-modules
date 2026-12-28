@@ -13,3 +13,18 @@ family = "magnet-7hp"
 id = "blanks"
 title = "Blanks de dingue"
 path = "../../README.md"
+
+[[boards]]
+id = "BLK-MAGNET"
+rev = "A"
+path = "."
+
+[[boards]]
+id = "BLK-MAGNET"
+rev = "J1"
+path = "../../jlcpcb/01-hatch/magnet-7hp"
+
+[[boards]]
+id = "BLK-MAGNET"
+rev = "J3"
+path = "../../jlcpcb/03-relief/magnet-7hp"

@@ -10,7 +10,8 @@ import math
 import sys
 import pcbnew as p
 from layout_constraints import point
-from via_rules import measure,require_rule
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'tools'))
+from boardkit.via_rules import measure,require_rule
 
 ROOT=Path(__file__).resolve().parents[1]
 

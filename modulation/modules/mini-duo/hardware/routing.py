@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 import pcbnew as p
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "NLC/scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools"))
 from copper import BYPASSES
 
 K = sys.argv[1]

@@ -1,22 +1,22 @@
 # BAMBAM Core + Fracas · Scope and Compact
 
-**[Try the three-way SAG switch](../../../prototypes/bambam-fracas.html#sag-bite)** in demo 33. Click the lever to cycle or tap a label directly. Up is Pre Fold, center is Post Fold, down targets only the Bite or Focus boost. [Hear the three positions](../SAG-three-way.wav)
+**[Try the three-way SAG switch](../../../prototypes/bambam-fracas.html#sag-bite)** in demo 33. Click the lever to cycle or tap a label directly. Up is Pre Fold, center is Post Fold, down targets only the Bite or Focus boost. [Hear the three positions](../audio/SAG-three-way.wav)
 
-**[Play the 28 HP Fracas](../../../prototypes/bambam-fracas.html#sag-chain)** with both returns active. The three toggles below SAG and Time select the Fold version, the Grind version and the position of SAG relative to Fold. [Plate](sag-pots.png) · [Compare SAG before and after Fold](../SAG-placement.wav) · [Tabasseur review](../SAG.md#does-it-match-tabasseur)
+**[Play the 28 HP Fracas](../../../prototypes/bambam-fracas.html#sag-chain)** with both returns active. The three toggles below SAG and Time select the Fold version, the Grind version and the position of SAG relative to Fold. [Plate](sag-pots.png) · [Compare SAG before and after Fold](../audio/SAG-placement.wav) · [Tabasseur review](../docs/SAG.md#does-it-match-tabasseur)
 
-**[SAG on the original 24 HP layout](../../../prototypes/bambam-fracas.html?fracas=24#sag)** opens on Play’s second page. Press Play twice to reach Amount, Time and the three dry trims. [Listening guide](../SAG.md)
+**[SAG on the original 24 HP layout](../../../prototypes/bambam-fracas.html?fracas=24#sag)** opens on Play’s second page. Press Play twice to reach Amount, Time and the three dry trims. [Listening guide](../docs/SAG.md)
 
-**[Compare processor versions](../../../prototypes/bambam-fracas.html#twin-bus)** using the Fold and Grind switches on Fracas. Each pot stays at its current angle when you switch. Turning it in either mode also changes its setting in the other mode. View shows the actual ramp on the Fonderie setting. [Controls and audio](../CIRCUITS.md)
+**[Compare processor versions](../../../prototypes/bambam-fracas.html#twin-bus)** using the Fold and Grind switches on Fracas. Each pot stays at its current angle when you switch. Turning it in either mode also changes its setting in the other mode. View shows the actual ramp on the Fonderie setting. [Controls and audio](../docs/CIRCUITS.md)
 
 [Play the panel offline](../../../prototypes/bambam-fracas.html) · [See the whole rack](lineup.png) · [Four waveform views](scope-views.png) · [Print the actual-size sheets](output/pdf/BAMBAM-fit.pdf) · [Open the sound editor](../../../prototypes/bambam-plus.html)
 
-**[Browse 80 patches](../../../prototypes/bambam-fracas.html#library)** · [Brostep](../../../prototypes/bambam-fracas.html#brostep) · [Dubstep](../../../prototypes/bambam-fracas.html#dubstep) · [Hats](../../../prototypes/bambam-fracas.html#hats) · [Cymbals](../../../prototypes/bambam-fracas.html#cymbals) · [Drums](../../../prototypes/bambam-fracas.html#drums) · [14 approximations](../../../prototypes/bambam-fracas.html#limits) · [Sound design notes](../PATCHES.md) · [Offline players and 60 stereo WAVs](../BAMBAM-60.zip)
+**[Browse 80 patches](../../../prototypes/bambam-fracas.html#library)** · [Brostep](../../../prototypes/bambam-fracas.html#brostep) · [Dubstep](../../../prototypes/bambam-fracas.html#dubstep) · [Hats](../../../prototypes/bambam-fracas.html#hats) · [Cymbals](../../../prototypes/bambam-fracas.html#cymbals) · [Drums](../../../prototypes/bambam-fracas.html#drums) · [14 approximations](../../../prototypes/bambam-fracas.html#limits) · [Sound design notes](../docs/PATCHES.md) · [Offline players and 60 stereo WAVs](../downloads/BAMBAM-60.zip)
 
 One trigger starts a punch, a bass tail and a texture. Core plays all three on its own. Fracas takes the same three signals into two parallel effects. Plug another source into any Fracas input to replace the corresponding feed from Core.
 
 **[Start on Tune](../../../prototypes/bambam-fracas.html#tune).** Press Loop. Turn encoder 5 to delay the texture. Watch the mint marker approach the orange bass marker. To keep C Delay available when editing other pages, hold silver encoder 5, release it and tap encoder 4. Turn the M4 pot in the indicated direction until you reach the current delay. Then change pages and play M4.
 
-**[Try Reanimated with Side selected](../../../prototypes/bambam-fracas.html#reanimated).** On the factory map, M3 and silver encoder 1 both control B Widen. Turn up Side Drive on 2 and then change to Edit A. The five silver encoders now control A. M3 still controls B. [Hear the comparison](../side-comparison.wav).
+**[Try Reanimated with Side selected](../../../prototypes/bambam-fracas.html#reanimated).** On the factory map, M3 and silver encoder 1 both control B Widen. Turn up Side Drive on 2 and then change to Edit A. The five silver encoders now control A. M3 still controls B. [Hear the comparison](../audio/side-comparison.wav).
 
 ## Waveform study
 
@@ -75,7 +75,7 @@ The **black M1–M4 controls** are potentiometers with pointers and end stops. E
 
 **Full row** keeps the page until you choose another. **One turn** returns to Play after one silver encoder gesture. Wheel or keyboard changes return after a 650 ms pause. Turning an M knob never closes the page.
 
-**[Voice tools](../VOICE-TOOLS.md)** adds 23 destinations. Select C and press Scan for the split envelope or press it twice for Choke. Select B and press Scan twice for Formants or Tune twice for Glide. Press Side twice for the three Echo sends and a third time for filter settings. The Voice tools tabs above the rack select these pages directly. Brown Noise on A and B uses its own 65 frames. The morph target applies again when you switch to another source.
+**[Voice tools](../docs/VOICE-TOOLS.md)** adds 23 destinations. Select C and press Scan for the split envelope or press it twice for Choke. Select B and press Scan twice for Formants or Tune twice for Glide. Press Side twice for the three Echo sends and a third time for filter settings. The Voice tools tabs above the rack select these pages directly. Brown Noise on A and B uses its own 65 frames. The morph target applies again when you switch to another source.
 
 ### Controls that stay put
 
@@ -96,7 +96,7 @@ The **black M1–M4 controls** are potentiometers with pointers and end stops. E
 
 **Unison.** Stack fades in extra pairs up to 3, 5, 7 or 9 total voices. At zero only the center plays. The browser maps the original single-voice sounds to zero Stack and five voices ready to fade in. Detune sets the outer pair from 0 to ±50 cents. Spread places the pairs on that layer's Dry path. Master Width stays in reach.
 
-**Layer widening.** Side Drive saturates a phase-shifted copy of the selected layer. Widen blends in that copy after saturation. It works on a single voice or noise, independent of Stack. Dry must be on, Dry trim above zero and Master Width up. Unlink Fracas to hear Core’s stereo processing alone. All three layers, the unison pairs and the detuned returns share the final bass filter. See the [signal path and patch settings](../PLUS.md#side-bank).
+**Layer widening.** Side Drive saturates a phase-shifted copy of the selected layer. Widen blends in that copy after saturation. It works on a single voice or noise, independent of Stack. Dry must be on, Dry trim above zero and Master Width up. Unlink Fracas to hear Core’s stereo processing alone. All three layers, the unison pairs and the detuned returns share the final bass filter. See the [signal path and patch settings](../docs/PLUS.md#side-bank).
 
 **Dedicated buttons.** Three Dry switches and six send switches retain the path levels. Each lit switch opens one route. Layer Level sits upstream of all three paths. B Sub keeps a clean fundamental under processed B when B Dry is open. Stereo bass protection stays active independently. Hit fires the kick.
 
@@ -111,7 +111,7 @@ See the [A0.1 KiCad study](../../../shared/bambam/A0/README.md) for the implemen
 - **Core inputs.** Trigger, quarter-note clock, B 1 V/oct, Gap, A Sweep, B Rise, A Position, B Position, B Detune, C Ring and Width. At 200 BPM, a 50% Gap delays B by 150 ms. Without clock, propose 0–195 ms. A new hit cancels pending events and ramps down active envelopes.
 - **Core outputs.** A, B and C are post-drive and post-envelope mono taps before Dry switching. B Out carries the processed signal. The optional clean sine lives on B Dry. L/M and R carry the stereo mix. With R unpatched, L/M should output the center sum.
 - **Fracas.** A In, B In and C In break their respective rear normals before both send pots. The other five inputs modulate Fold, Motion, Focus, Push and Peak. F Out and G Out are independent mono returns. Fracas can run alone with external sources. With no rear sweep, try a patched envelope into Motion. Provide independent protected power entries.
-- **Rear link.** Plan for three outbound mono layer feeds, two mono returns, a timing reference and grounds. To follow the [sound engine](../PLUS.md), Fracas needs the delayed B sweep when B Fold is active with nonzero gain and the A/C sweep otherwise. Prototype sending both references and selecting locally. Test cable pickup, grounding, crosstalk, disconnection and switching artifacts before selecting a connector.
+- **Rear link.** Plan for three outbound mono layer feeds, two mono returns, a timing reference and grounds. To follow the [sound engine](../docs/PLUS.md), Fracas needs the delayed B sweep when B Fold is active with nonzero gain and the A/C sweep otherwise. Prototype sending both references and selecting locally. Test cable pickup, grounding, crosstalk, disconnection and switching artifacts before selecting a connector.
 - **Analog path.** Start with resettable A and B sine cores, resonators and noise for C, local saturation and envelope VCAs. Keep the center sum, six send gains, moving folder and rectifier/clipper paths analog. Try physical send pots followed by click-suppressed analog switches. The controller need only read pots that control envelopes, digital generation or other voltage-controlled functions. A dedicated pot can control a digital parameter. A shared encoder adjusting an analog trim needs a controllable gain stage.
 - **Digital path.** Use DSP for complex tables, unison companions and the stereo difference. Tap each Dry layer separately, including B after clean sub restoration. Give each phase network and saturator its own state. Sum the widened copies only after each Widen gain. Match reset phase, pitch and delay against the analog center. The final Side filter follows saturation and detuning with a stopband through 240 Hz independent of B Sub. Use one Width gain before adding and subtracting Side. Replace the browser's whole-hit gain calculation with real-time headroom and measure mono null, low-frequency leakage and peak levels at the jacks.
 - **Scope.** The model runs the same renderer as [BAMBAM+](../../../prototypes/bambam-plus.html). It simulates the rear link opening. Real external audio, pitch tracking, CV, trigger timing, analog path switching, a closed-loop stereo headroom solution and the choice of physical saturators need bench work. The original [DC experiment](../README.md#analog-folding-experiment) covers the folding core alone.
@@ -140,7 +140,7 @@ Use the [panel hardware notes](../../../../hardware/README.md), [checklist](../.
 From the repository root with Node, Playwright, Chrome, ReportLab and pypdf available, run
 
 ```sh
-node percussion/modules/bambam/check-plus.mjs --write
+node percussion/modules/bambam/tests/check-plus.mjs --write
 node percussion/modules/bambam/panels/embed.mjs --check
 node percussion/modules/bambam/panels/check.cjs --write
 python3 percussion/modules/bambam/panels/fit.py

@@ -7,9 +7,10 @@ from dataclasses import dataclass, replace
 from klayout import db
 from shapely import box
 
-from artwork import ROOT, STUDIES, U, lettering, read_study, region
-from geometry import LIMIT, repair, separate
-from sizes import BIG_KICK, DESIGNS, FRAME, mount_size, outlines, size
+from sizes import ROOT, STUDIES, BIG_KICK, DESIGNS, FRAME, mount_size, outlines, size
+
+from boardkit.artwork import U, lettering, read_study, region
+from boardkit.geometry import LIMIT, repair, separate
 
 WIDTH = {14: 70.8, 12: 60.6, 8: 40.3}
 PANELS = {"bruitale-14hp": 14, "compactor-12hp": 12, "jackhammer-8hp": 8}

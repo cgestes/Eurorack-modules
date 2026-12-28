@@ -8,10 +8,11 @@ import sys
 import tempfile
 from pathlib import Path
 
-import field
+repo = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(repo / "tools"))
+from boardkit import field
 
-scripts = Path(__file__).resolve().parent
-engine = scripts.parents[2] / "modules/doseur/Engine/Engine.kicad_pcb"
+engine = repo / "mixers/modules/doseur/Engine/Engine.kicad_pcb"
 key = hashlib.sha256(engine.read_bytes()).hexdigest()
 writer = csv.writer(sys.stdout, lineterminator="\n")
 writer.writerow(["Engine SHA256", "Input", "+12A fF", "-12A fF", "+5C fF", "POST3R fF"])
@@ -23,7 +24,7 @@ with tempfile.TemporaryDirectory() as work:
         [
             os.environ["KICAD_PYTHON"],
             "-I",
-            scripts / "dump.py",
+            Path(field.__file__).with_name("dump.py"),
             engine,
             dump / (key + ".json"),
         ],

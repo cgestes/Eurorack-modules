@@ -12,7 +12,7 @@ import pcbnew as p
 from assembly_data import load
 from assembly_parts import selection,manual,catalog
 from check_manufacturing import require
-from via_rules import require_clear
+from boardkit.via_rules import require_clear
 
 ROOT=Path(__file__).resolve().parents[1]
 ROTATION_SOURCE='https://github.com/bennymeg/Fabrication-Toolkit/blob/master/plugins/process.py'

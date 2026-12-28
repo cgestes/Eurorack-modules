@@ -28,3 +28,15 @@ caption = "The panel without its hardware"
 [[pictures]]
 path = "preview/layout-review.png"
 caption = "Board layout"
+
+[[boards]]
+id = "NLC-HYPSTER"
+rev = "A0"
+path = "electronics"
+printed = ["HYPSTER / A0"]
+
+[[boards]]
+id = "NLC-HYPSTER-FP"
+rev = "A0"
+path = "panel"
+printed = ["MODUL.ARCORE / HYPSTER", "NLC CIRCUIT / A0 PROTOTYPE"]

@@ -28,7 +28,7 @@ from verify import bounds, bbox, clearance, face_slots, separation, sha, xy
 from audio import check_audio
 from production import verify_legend
 from layout import RAW, RAILS
-import via_rules
+from boardkit import via_rules
 
 ORDER = set_job(OUT)
 CORE = OUT / "Core"

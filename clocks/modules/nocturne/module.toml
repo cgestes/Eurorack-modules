@@ -33,3 +33,14 @@ caption = "KiCad render of the N1 panel"
 [[pictures]]
 path = "Preview.png"
 caption = "The controls of the pair page"
+
+[[boards]]
+id = "NOC"
+rev = "N1.0"
+path = "hardware/Nocturne"
+printed = ["NOCTURNE / N1"]
+
+[[boards]]
+id = "NOC-FP"
+rev = "N1.0"
+path = "hardware/Panel"

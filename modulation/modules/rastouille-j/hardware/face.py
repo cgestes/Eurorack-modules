@@ -3,9 +3,10 @@
 import sys, math, json, uuid
 from pathlib import Path
 
-sys.path.insert(0, "lib")
-from artwork import lettering, region, U
-from geometry import offset, repair, defects, clean
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools"))
+from boardkit.artwork import lettering, region, U
+from boardkit.geometry import offset, repair, defects, clean
+from boardkit.panel import family_mark, path
 from klayout import db
 from shapely import Point, LineString, box
 from shapely.ops import unary_union
@@ -20,31 +21,6 @@ fixings = [("mount", x, y, 2.5, 2.5) for y in (37.75, 70.25) for x in (14.05, 46
 jacks = [("jack", x, 101, 6.4, 6.4) for x in (11.3, 49.3)]
 holes = rails + fixings + jacks
 bore = ("stick", c, 54, 41, 41)
-
-
-# The standard family signature and panel stack are shared with NLC/scripts/panel.py.
-def family_mark(width):
-    """Full Blanks de dingue front signature, from blanks/signals.py and jlcpcb_fab.py."""
-    c = width / 2
-    text = lettering("MODUL.ARCORE", c, 121.95, 3.45, 16.5, gap=0.22)
-    accent = db.Region()
-    for y in (119.45, 120.8, 122.15):
-        accent += region(Point(c - 10.35, y).buffer(0.49))
-    x = c + 9.55
-    pad = Point(x + 3.3, 119.54)
-    trace = LineString([(x, 121.1), (x + 1.75, 121.1), (x + 3.3, 119.54)]).buffer(0.135)
-    accent += region((trace | pad.buffer(0.615)) - pad.buffer(0.345))
-    return text, accent
-
-
-def path(r):
-    chunks = []
-    for p in r.each_merged():
-        for pts in [list(p.each_point_hull())] + [
-            list(p.each_point_hole(i)) for i in range(p.holes())
-        ]:
-            chunks.append("M" + " L".join(f"{v.x / U:g},{v.y / U:g}" for v in pts) + " Z")
-    return " ".join(chunks)
 
 
 def layers():

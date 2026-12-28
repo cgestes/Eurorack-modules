@@ -7,8 +7,8 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 import pcbnew as p
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "NLC/scripts"))
-import via_rules
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools"))
+from boardkit import via_rules
 from copper import DESIGNS
 
 K = sys.argv[1]

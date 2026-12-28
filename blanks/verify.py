@@ -10,10 +10,11 @@ from gerbonara.utils import MM
 from klayout import db
 from shapely import LineString, Point
 
-from artwork import U, region
 from boards import AFTER_DARK, COUPON, PANELS, RELIEF, dimensions
-from geometry import defects
 from sizes import BIG_KICK, DESIGNS, FRAME, STRIPS, mount_size, outlines
+
+from boardkit.artwork import U, region
+from boardkit.geometry import defects
 
 
 def require(test, message):

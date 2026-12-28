@@ -8,7 +8,7 @@ Pick a kit, press **Play**, then turn the knobs. Compare **Frenchcore** with **R
 
 Two other pages use the name:
 
-- The **Fonderie** fold circuit of [BAMBAM and Fracas](modules/bambam/CIRCUITS.md#signal-path) is a port of the reanimator and drive in this study. That guide identifies the source by the checksum of `engine.js`, so a change to the engine here leaves the port behind.
+- The **Fonderie** fold circuit of [BAMBAM and Fracas](modules/bambam/docs/CIRCUITS.md#signal-path) is a port of the reanimator and drive in this study. That guide identifies the source by the checksum of `engine.js`, so a change to the engine here leaves the port behind.
 - The **Fonderie · 28 HP** in the [Cisaille comparison](modules/cisaille/README.md#three-instruments) is a different concept: an analog kick, three digital parts and a resonator bank.
 
 ## Signal path

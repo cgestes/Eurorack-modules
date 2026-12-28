@@ -38,3 +38,20 @@ caption = "Comparing the Duo and Trio"
 [[pictures]]
 path = "output/images/Mini-Rastouille-edit.png"
 caption = "Editing a channel"
+
+[[boards]]
+id = "MRD-CORE"
+rev = "R01"
+path = "hardware/CAD/Mini-D9X-Core"
+printed = ["MRD-CORE R01"]
+
+[[boards]]
+id = "MRD-CTRL"
+rev = "R01"
+path = "hardware/CAD/Mini-D9X-Panel"
+printed = ["MRD-CTRL R01"]
+
+[[boards]]
+id = "MRD-FP"
+rev = "D9X.1"
+path = "hardware/CAD/Mini-D9X-Face"

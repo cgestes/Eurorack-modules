@@ -14,7 +14,6 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from klayout import db
 
-from artwork import ROOT, U, read_study
 from boards import (
     AFTER_DARK,
     COUPON,
@@ -24,10 +23,9 @@ from boards import (
     generate,
     make_board,
 )
-from geometry import defects, repair, separate
 from proofs import preview
 from signals import draw
-from sizes import DESIGNS, FRAME, JOBS, ORIGINS, STRIPS, mount_size
+from sizes import DESIGNS, FRAME, JOBS, ORIGINS, ROOT, STRIPS, mount_size
 from verify import check_plots, read_plots, require
 
 ALL_JOBS = (*JOBS, *PANELS, COUPON)
@@ -36,8 +34,9 @@ LAYERS = "F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts"
 EXTENSIONS = ("gtl", "gbl", "gts", "gbs", "gto", "gbo", "gm1", "drl")
 
 
-sys.path.insert(0, str(ROOT.parent / "tools"))
 import gerbers
+from boardkit.artwork import U, read_study
+from boardkit.geometry import defects, repair, separate
 
 
 def production_job(release, name):

@@ -114,6 +114,7 @@ Edit `<subject>/modules/<id>/module.toml`. [The layout guide](../REPOSITORY-LAYO
 | `bare` | The engine draws the hardware itself, over `panels/<id>-bare.webp`. |
 | `expands` | `{of, side, touching}`: the module this expander links to, and the side it sits on. |
 | `standin` | Test sounds behind real jacks of a module that is still a picture. |
+| `[[boards]]` | The PCBs of the module, for [identifying hardware](../REPOSITORY-LAYOUT.md#1-stable-modules-and-versioned-prototypes). Required as soon as it has one. The rack does not show them. |
 
 [catalog.json](catalog.json) holds collection and stage labels, external modules, presentation order and `defaultRack` for first visits. New IDs appear after the ordered list until explicitly placed. The rack and saved patches continue to use module IDs.
 

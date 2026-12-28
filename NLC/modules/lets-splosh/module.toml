@@ -26,3 +26,15 @@ caption = "The panel without its hardware"
 [[pictures]]
 path = "preview/layout-review.png"
 caption = "Board layout"
+
+[[boards]]
+id = "NLC-SPLOSH"
+rev = "A0"
+path = "electronics"
+printed = ["LET'S SPLOSH / A0"]
+
+[[boards]]
+id = "NLC-SPLOSH-FP"
+rev = "A0"
+path = "panel"
+printed = ["MODUL.ARCORE / LET'S SPLOSH", "NLC CIRCUIT / A0 PROTOTYPE"]

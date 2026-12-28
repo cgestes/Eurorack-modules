@@ -13,3 +13,18 @@ family = "washer-3hp"
 id = "blanks"
 title = "Blanks de dingue"
 path = "../../README.md"
+
+[[boards]]
+id = "BLK-WASHER"
+rev = "A"
+path = "."
+
+[[boards]]
+id = "BLK-WASHER"
+rev = "J1"
+path = "../../jlcpcb/01-hatch/washer-3hp"
+
+[[boards]]
+id = "BLK-WASHER"
+rev = "J3"
+path = "../../jlcpcb/03-relief/washer-3hp"

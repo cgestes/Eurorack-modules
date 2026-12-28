@@ -5,9 +5,10 @@ from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 
-from artwork import BLACK, CU, GOLD, WHITE, U
 from boards import AFTER_DARK, COUPON, PANELS, dimensions
 from sizes import mount_size, outlines
+
+from boardkit.artwork import BLACK, CU, GOLD, WHITE, U
 
 NAMES = {
     "bruitale-14hp": ("BRU(I)TALE", "Resonance"),

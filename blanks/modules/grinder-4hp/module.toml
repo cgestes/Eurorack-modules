@@ -13,3 +13,18 @@ family = "grinder-4hp"
 id = "blanks"
 title = "Blanks de dingue"
 path = "../../README.md"
+
+[[boards]]
+id = "BLK-GRINDER"
+rev = "A"
+path = "."
+
+[[boards]]
+id = "BLK-GRINDER"
+rev = "J1"
+path = "../../jlcpcb/01-hatch/grinder-4hp"
+
+[[boards]]
+id = "BLK-GRINDER"
+rev = "J3"
+path = "../../jlcpcb/03-relief/grinder-4hp"

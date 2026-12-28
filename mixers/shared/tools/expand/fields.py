@@ -1,4 +1,4 @@
-"""Measure local capacitive coupling with the independent review's dump.py and field.py."""
+"""Measure local capacitive coupling with tools/boardkit's dump.py and field.py."""
 
 import csv, os, sys, tempfile, subprocess
 from pathlib import Path
@@ -7,7 +7,8 @@ from concurrent.futures import ProcessPoolExecutor
 for key in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "OMP_NUM_THREADS"):
     os.environ[key] = "1"
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parents[4] / "tools")]
+from boardkit import field
 from projects import PRODUCTS
 
 
@@ -28,10 +29,7 @@ def cases(module):
 
 
 def solve(args):
-    scripts, work, name, victim, step = args
-    sys.path.insert(0, str(scripts))
-    import field
-
+    work, name, victim, step = args
     field.OUT = str(work)
     # The historical solver sanitises both + and minus to '_'. Separate keys
     # keep the positive and negative inputs of one section independent.
@@ -55,7 +53,7 @@ def report(module, results):
                 )
 
 
-def check(module, scripts, work):
+def check(module, work):
     tasks = []
     for name in {name for name, _, _ in cases(module)}:
         folder = work / "dump"
@@ -63,17 +61,16 @@ def check(module, scripts, work):
         source = PRODUCTS[module] / name / (name + ".kicad_pcb")
         data = folder / (name + "-positive.json")
         subprocess.run(
-            [os.environ["KICAD_PYTHON"], "-I", "-B", scripts / "dump.py", source, data], check=True
+            [os.environ["KICAD_PYTHON"], "-I", "-B", Path(field.__file__).with_name("dump.py"), source, data], check=True
         )
         (folder / (name + "-negative.json")).write_bytes(data.read_bytes())
     for name, node, step in cases(module):
-        tasks.append((scripts, work, name, node, step))
+        tasks.append((work, name, node, step))
     with ProcessPoolExecutor(max_workers=3) as pool:
         report(module, list(pool.map(solve, tasks)))
 
 
 if __name__ == "__main__":
-    scripts = Path(sys.argv[1]).resolve()
     for module in ("B-CV", "B-SEND"):
         with tempfile.TemporaryDirectory() as work:
-            check(module, scripts, Path(work))
+            check(module, Path(work))

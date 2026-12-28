@@ -15,10 +15,10 @@ from pathlib import Path
 import pcbnew as p
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path[:0] = [str(ROOT.parent / "NLC/scripts"), str(ROOT / "shared/tools")]
+sys.path[:0] = [str(ROOT.parent / "tools"), str(ROOT / "shared/tools")]
 import values as v
 from projects import set_job, uploads
-import via_rules
+from boardkit import via_rules
 from stress_check import phone_load
 
 assert __debug__
@@ -320,7 +320,7 @@ def audit(folder):
             == record["unconnected_items"]
             == 0
         )
-        assert via_rules.TEXT in path.with_suffix(".kicad_dru").read_text()
+        assert via_rules.BODY in path.with_suffix(".kicad_dru").read_text()
         board = p.LoadBoard(str(path))
         holes = via_rules.measure(board)
         assert holes["offenders"] == [] and holes["vias_in_smd_pads"] == 0

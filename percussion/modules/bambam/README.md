@@ -2,29 +2,29 @@
 
 [Play Core + Fracas](../../prototypes/bambam-fracas.html) · [Fracas guide](../fracas/README.md) · [Core schematic](hardware/A0/Core.kicad_pro) · [Shared hardware study](../../shared/bambam/A0/README.md)
 
-**[Play three-way SAG](../../prototypes/bambam-fracas.html#sag-bite)** · [Stereo comparison](SAG-three-way.wav) · [Both returns](../../prototypes/bambam-fracas.html#sag-chain) · [Bite-only test](SAG-Bite.wav) · [28 HP panel](panels/sag-pots.png) · [Placement A/B](SAG-placement.wav) · [Tabasseur comparison](SAG.md#does-it-match-tabasseur) · [Offline kit](BAMBAM-Fracas.zip)
+**[Play three-way SAG](../../prototypes/bambam-fracas.html#sag-bite)** · [Stereo comparison](audio/SAG-three-way.wav) · [Both returns](../../prototypes/bambam-fracas.html#sag-chain) · [Bite-only test](audio/SAG-Bite.wav) · [28 HP panel](panels/sag-pots.png) · [Placement A/B](audio/SAG-placement.wav) · [Tabasseur comparison](docs/SAG.md#does-it-match-tabasseur) · [Offline kit](downloads/BAMBAM-Fracas.zip)
 
-**[Play SAG](../../prototypes/bambam-plus.html#sag)** · [Rack](../../prototypes/bambam-fracas.html#sag) · [Six A/B pairs](SAG-AB.wav) · [Controls and signal path](SAG.md) · [Offline listening pack](BAMBAM-SAG.zip)
+**[Play SAG](../../prototypes/bambam-plus.html#sag)** · [Rack](../../prototypes/bambam-fracas.html#sag) · [Six A/B pairs](audio/SAG-AB.wav) · [Controls and signal path](docs/SAG.md) · [Offline listening pack](downloads/BAMBAM-SAG.zip)
 
-**[Try Fonderie](../../prototypes/bambam-plus.html#fonderie)** · [Split Grind](../../prototypes/bambam-plus.html#split-grind) · [Both on the rack](../../prototypes/bambam-fracas.html#twin-bus) · [Teensy A/B reel](Circuits-USB.wav) · [Circuit guide and CPU timings](CIRCUITS.md)
+**[Try Fonderie](../../prototypes/bambam-plus.html#fonderie)** · [Split Grind](../../prototypes/bambam-plus.html#split-grind) · [Both on the rack](../../prototypes/bambam-fracas.html#twin-bus) · [Teensy A/B reel](audio/Circuits-USB.wav) · [Circuit guide and CPU timings](docs/CIRCUITS.md)
 
 Working name for a single-trigger, three-layer Eurorack kick. The reanimator is a wavefolder. It bends peaks back on themselves and moves the turning points over the course of a hit. This changes the buzz and growl above a steady bass note. A separate stereo stage widens a copy of that sound. The browser models both stages. The hardware is a proposal.
 
-**[Play the six new voice tools](../../prototypes/bambam-plus.html#demo-2)** · [Rack controls](../../prototypes/bambam-fracas.html#demo-11) · [Teensy USB recording](firmware/measurements/Voices-USB.wav) · [How to play them and board timings](VOICE-TOOLS.md)
+**[Play the six new voice tools](../../prototypes/bambam-plus.html#demo-2)** · [Rack controls](../../prototypes/bambam-fracas.html#demo-11) · [Teensy USB recording](firmware/measurements/Voices-USB.wav) · [How to play them and board timings](docs/VOICE-TOOLS.md)
 
 **[Explore the signal flow](../../prototypes/bambam-signal-flow.html)** · [Diagram](signal-flow/BAMBAM-signal-flow.png) · [Print on one page](signal-flow/BAMBAM-signal-flow.pdf). Compare the all-digital [Teensy test rig](firmware/README.md) with the proposed hybrid [Core and Fracas](../../shared/bambam/A0/README.md). Select Stress 27, Iron Shell or Long Slide to see which layers reach each effect.
 
-**[Browse 80 patches](../../prototypes/bambam-plus.html#library)** · [Brostep](../../prototypes/bambam-plus.html#brostep) · [Dubstep](../../prototypes/bambam-plus.html#dubstep) · [Hats](../../prototypes/bambam-plus.html#hats) · [Cymbals](../../prototypes/bambam-plus.html#cymbals) · [Drums](../../prototypes/bambam-plus.html#drums) · [14 approximations](../../prototypes/bambam-plus.html#limits) · [Sound design notes](PATCHES.md) · [Offline players and 60 stereo WAVs](BAMBAM-60.zip)
+**[Browse 80 patches](../../prototypes/bambam-plus.html#library)** · [Brostep](../../prototypes/bambam-plus.html#brostep) · [Dubstep](../../prototypes/bambam-plus.html#dubstep) · [Hats](../../prototypes/bambam-plus.html#hats) · [Cymbals](../../prototypes/bambam-plus.html#cymbals) · [Drums](../../prototypes/bambam-plus.html#drums) · [14 approximations](../../prototypes/bambam-plus.html#limits) · [Sound design notes](docs/PATCHES.md) · [Offline players and 60 stereo WAVs](downloads/BAMBAM-60.zip)
 
 **[Try all 14 LIMIT prototypes](../../prototypes/bambam-lab.html)** · [32-second A/B reel](lab/compare.wav) · [Listening guide](lab/README.md) · [Offline lab and 28 WAVs](lab/BAMBAM-Lab.zip)
 
-[Play the offline prototype](../../prototypes/bambam-classic.html) · [Compare stereo settings](stereo-comparison.wav) · [Four patches](four-kicks.wav) · [Compare the folder](fold-comparison.wav) · [Screenshot](preview.png)
+[Play the offline prototype](../../prototypes/bambam-classic.html) · [Compare stereo settings](audio/stereo-comparison.wav) · [Four patches](audio/four-kicks.wav) · [Compare the folder](audio/fold-comparison.wav) · [Screenshot](docs/images/preview.png)
 
-The [public kick instrument](https://bambam-kick.cedric-gestes.chatgpt.site) serves the stereo kick from `cc809a6`. The [Unison study](UNISON.md) is a separate experiment that turns one waveform into up to nine detuned voices. [Play Unison locally](../../prototypes/bambam-unison.html) or [compare the two stacks with the original](unison-comparison.wav).
+The [public kick instrument](https://bambam-kick.cedric-gestes.chatgpt.site) serves the stereo kick from `cc809a6`. The [Unison study](docs/UNISON.md) is a separate experiment that turns one waveform into up to nine detuned voices. [Play Unison locally](../../prototypes/bambam-unison.html) or [compare the two stacks with the original](audio/unison-comparison.wav).
 
-[Play BAMBAM+ locally](../../prototypes/bambam-plus.html) to try unison and saturation on each layer, then send any combination of layers to the Reanimator and Grind in parallel. [Listening guide](PLUS.md) · [Original and expanded hits](plus-comparison.wav) · [Waves and noise comparison](waves-comparison.wav) · [Tabasseur Brown Noise and wavetable motion](motion-comparison.wav) · [Panel](plus.png)
+[Play BAMBAM+ locally](../../prototypes/bambam-plus.html) to try unison and saturation on each layer, then send any combination of layers to the Reanimator and Grind in parallel. [Listening guide](docs/PLUS.md) · [Original and expanded hits](audio/plus-comparison.wav) · [Waves and noise comparison](audio/waves-comparison.wav) · [Tabasseur Brown Noise and wavetable motion](audio/motion-comparison.wav) · [Panel](docs/images/plus.png)
 
-**Start with [Reanimated in the editor](../../prototypes/bambam-plus.html#reanimated) or [the B Side page on Core](../../prototypes/bambam-fracas.html#reanimated).** Press Loop. Turn B Widen down and bring it back while moving B Side Drive. Compare with Mono. The 49 Hz bass stays centered while the upper harmonics spread. [Single hit](reanimated.wav) · [Frenchcore and four stereo comparisons](side-comparison.wav) · [Settings and signal path](PLUS.md#side-bank)
+**Start with [Reanimated in the editor](../../prototypes/bambam-plus.html#reanimated) or [the B Side page on Core](../../prototypes/bambam-fracas.html#reanimated).** Press Loop. Turn B Widen down and bring it back while moving B Side Drive. Compare with Mono. The 49 Hz bass stays centered while the upper harmonics spread. [Single hit](audio/reanimated.wav) · [Frenchcore and four stereo comparisons](audio/side-comparison.wav) · [Settings and signal path](docs/PLUS.md#side-bank)
 
 ## Core + Fracas · 82 HP or 68 HP
 
@@ -122,7 +122,7 @@ u = x + b
 F = x − 2H(u,T1) + 2H(u,T2) − 2H(u,T3)
 ```
 
-Six inverting active half-wave rectifiers provide the excess terms. Each has a second steering diode to maintain feedback when inactive. The two summing amplifiers restore the signs and weights. The design needs eight amplifier sections for the rectifiers and sums, plus input conditioning, threshold drivers and filtering. The [ngspice circuit](folder.cir) includes the rectifiers and both sums. The CV sources and input buffers are ideal.
+Six inverting active half-wave rectifiers provide the excess terms. Each has a second steering diode to maintain feedback when inactive. The two summing amplifiers restore the signs and weights. The design needs eight amplifier sections for the rectifiers and sums, plus input conditioning, threshold drivers and filtering. The [ngspice circuit](tests/folder.cir) includes the rectifiers and both sums. The CV sources and input buffers are ideal.
 
 With a scale of 0.30 V per unit, three unit-peak layers at 8× gain give a worst-case input of ±7.2 V. Unity weighting at the first summer would demand up to about 20.5 V there. The experiment scales the first sum to one quarter and restores the factor of four in the second. Across 25,929 DC points with three bias and three motion positions, peak magnitudes were **5.115 V** at the first sum, **6.671 V** at the output and **7.742 V** at the highest steering driver. Worst deviation from the target curve was **1.986 mV**. These are idealized static results with generic high-gain stages limited to ±9 V. They cannot establish bandwidth, diode recovery, stability, real headroom or noise.
 
@@ -131,7 +131,7 @@ With a scale of 0.30 V per unit, three unit-peak layers at 8× gain give a worst
 From the repository root, with Node and ngspice available, run
 
 ```sh
-node percussion/modules/bambam/check.mjs --spice --write
+node percussion/modules/bambam/tests/check.mjs --spice --write
 ```
 
 Omit `--write` to leave the WAVs alone. Omit `--spice` to run the sound checks without ngspice. The tests cover the fold slopes and bias, silence, delay, dry routing, deterministic renders and peak levels. In the simulated Frenchcore bass alone, 24 Fold and Motion combinations changed the measured 49 Hz component by **−0.151 to +0.168 dB** relative to bypass. This uses a Hann-windowed six-cycle projection starting 10 ms into the bass. It says nothing about cancellation from simultaneous A and C or different pitches.

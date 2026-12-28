@@ -153,8 +153,7 @@ python3 shared/tools/p5/design.py
 "$kp" ../hardware/check_panel_parts.py modules/doseur/Face/Face.kicad_pcb
 python3 shared/circuits/Checks/verify.py
 python3 shared/circuits/Checks/operating_points.py
-checks="$PWD/shared/circuits/Checks"
-(cd "$work" && python3 "$checks/linked.py")
+python3 shared/circuits/Checks/linked.py
 kicad-cli pcb render --quality high --width 1800 --height 1720 --zoom 1.06 --background opaque -o modules/doseur/Preview.png modules/doseur/Panel/Panel.kicad_pcb
 kicad-cli pcb render --quality high --width 980 --height 1950 --side bottom --zoom 1.01 --background opaque -o modules/doseur/Rear.png modules/doseur/Engine/Engine.kicad_pcb
 ```

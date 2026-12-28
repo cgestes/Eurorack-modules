@@ -10,9 +10,8 @@ from pathlib import Path
 
 from assembly import LABELS, ROOT, write
 
-scripts = ROOT.parent / "mixers/docs/reviews/scripts"
-sys.path.insert(0, str(scripts))
-import field
+sys.path.insert(0, str(ROOT.parent / "tools"))
+from boardkit import field
 
 targets = {
     "Core": ["ADC_REF", "DAC_REF"] + [f"AIN{i}" for i in range(1, 9)],
@@ -45,9 +44,8 @@ def run(dest, panel_j=False):
     for board, victims in targets.items():
         if panel_j and board != "J":
             continue
-        base = (
-            ROOT / ("Rastouille-J" if board != "Panel" else "Rastouille") / "hardware"
-        )
+        module = "rastouille" if board == "Panel" else "rastouille-j"
+        base = ROOT / "modules" / module / "hardware"
         if board == "Core":
             base = base / "host-68R"
         src = base / f"Rastouille-{board}" / f"Rastouille-{board}.kicad_pcb"
@@ -75,7 +73,7 @@ def run(dest, panel_j=False):
             [
                 os.environ["KP"],
                 "-I",
-                scripts / "dump.py",
+                Path(field.__file__).with_name("dump.py"),
                 src,
                 dest / "dump" / f"{tag}.json",
             ],

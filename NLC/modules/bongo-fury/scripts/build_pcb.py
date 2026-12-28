@@ -130,9 +130,9 @@ def main():
     text('-12V RED',25.23,10.9,.8,p.F_SilkS)
     for i,y in enumerate(POT_Y,1):text(str(i),20.15,y-4,1.2,p.F_SilkS)
     b.BuildListOfNets();b.BuildConnectivity()
-    sys.path.insert(0,str(ROOT.parents[1]/'scripts'))
+    sys.path[:0]=[str(ROOT.parents[1]/'scripts'),str(ROOT.parents[2]/'tools')]
     from layout_constraints import apply_constraints
-    from via_rules import write_rule
+    from boardkit.via_rules import write_rule
     write_rule(OUT,'bongo-fury')
     if apply_constraints(b,'bongo-fury'):
         spec=json.loads((ROOT/'layout-constraints.json').read_text())

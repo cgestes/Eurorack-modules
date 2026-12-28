@@ -6,7 +6,8 @@ from pathlib import Path
 import hashlib,json,math,runpy,subprocess,sys,tempfile,unittest
 import pcbnew as p
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-import artifacts,autoroute,via_rules as v
+import artifacts,autoroute
+from boardkit import via_rules as v
 
 MM=lambda x:int(round(x*1e6))
 

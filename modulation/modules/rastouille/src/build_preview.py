@@ -19,5 +19,5 @@ with tempfile.TemporaryDirectory() as work:
         (here.parent / output).write_text(source.replace('@WASM@', binary).replace('@SHAPES@',(here/'shape-names.js').read_text()))
     player=(here.parent / 'Rastouille.html').read_text()
     assert player.count('preset(7);')==1
-    # In the repository the players share prototypes/. An editable archive keeps them beside src/.
+    # Rastouille.html is a link to the shared prototypes/ folder. The X page goes beside the real file.
     (here.parent / 'Rastouille.html').resolve().with_name('Rastouille-X.html').write_text(player.replace('preset(7);','preset(10);'))

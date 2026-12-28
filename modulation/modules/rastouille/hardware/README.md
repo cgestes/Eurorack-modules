@@ -81,7 +81,7 @@ The X presence model sweeps 4,096 corners per state. It assumes 3.15–3.45 V lo
 
 The [mechanical trial plate](Rastouille-Face/Rastouille-Face.kicad_pro) follows the [saved control axes](review/Face-axes.csv) on the S7.5.1 Panel PCB. The card sits 0.30 mm inboard and 9.25 mm below the upper edge. The EC11E footprint rotates the local shaft offset to +2.5, −7.5 mm. The assumed LCD window is 35.08 × 19.96 mm at (40.49, 20.75) mm, using the Mini aperture. The four Ø6.40 mm key holes clear nominal Ø5.50 mm [Thonk low-profile LED actuators](https://www.thonk.co.uk/shop/low-profile-led-buttons/). Align the two round reliefs above each button and its LED anode on the right. Check the actual display carrier, cable, key travel and shaft heights. [Preview the face](review/Face.png).
 
-Run `python3 control_plate.py` from the hardware folder in the source checkout to rebuild the plate. It uses the J artwork libraries, DIN fonts, KiCad Python in `KP` and the J Python requirements. The editable archive includes the generated KiCad front.
+Run `python3 control_plate.py` from the hardware folder in the source checkout to rebuild the plate. It uses the shared [boardkit](../../../../tools/boardkit/README.md) lettering, DIN fonts, KiCad Python in `KP` and the J Python requirements.
 
 ## Checks before fabrication release
 
@@ -99,6 +99,7 @@ export KP=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Ver
 python3 verify.py
 "$KP" check_layout.py
 "$KP" review_board.py
+python3 check_release.py
 python3 test_x.py
 python3 test_capture.py
 # Use a clang++ with wasm32 support for this command.
@@ -109,4 +110,4 @@ node check_viewer.cjs
 ./rebuild.sh "$(mktemp -d)/s75"
 ```
 
-The archive includes the offline player and sources in the player directory. Run `python3 src/build_preview.py` there with a WebAssembly-capable clang++ on PATH. The two browser tests use Node, playwright-core and installed Chrome. Set CHROME to override the browser path for the player.
+The player sources are in [../src](../src). Run `python3 src/build_preview.py` from the module folder with a WebAssembly-capable clang++ on PATH. The two browser tests use Node, playwright-core and installed Chrome. Set CHROME to override the browser path for the player.

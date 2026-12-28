@@ -6,7 +6,7 @@
 
 **The 8 HP Duo has nine jacks.** Each channel keeps RATE, SHAPE, a signed LEVEL trim, TRIG and CV inputs, a modulation output and its own end-of-rise (EOR) output. CLK sits between the two 6 mm trims. This gives a linked pair an external clock while leaving both local triggers available.
 
-[D9X.1 hardware and checks](../mini-x/README.md) · [Editable KiCad archive for review](hardware/Mini-Rastouille-D9X-editable.zip) · [Cost context](Cost-and-controls.md)
+[D9X.1 hardware and checks](../mini-x/README.md) · [KiCad projects](hardware/CAD/) · [Cost context](Cost-and-controls.md)
 
 The Duo and Mini X share one hardware project. The [four-layer Core, controls and expander](../mini-x/README.md#routed-boards) have [zero open connections](hardware/CAD/Checks.txt). Fit, electrical tests and fabrication approval remain open. See the [Duo faceplate](hardware/CAD/Face.svg) and [Mini X faceplate](../mini-x/hardware/XFace.svg).
 

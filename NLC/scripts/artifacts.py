@@ -2,7 +2,7 @@
 from pathlib import Path
 from production_files import job
 import hashlib,json,os,re,subprocess,sys,tempfile
-from via_rules import require_clear,require_rule
+from boardkit.via_rules import require_clear,require_rule
 from check_manufacturing import require as require_manufacturing
 ROOT=Path(__file__).resolve().parents[1]
 CLI='/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli'

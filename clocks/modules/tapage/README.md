@@ -2,7 +2,7 @@
 
 **JLCPCB prototype uploads** · [Electronics](../../production/sets/tapage-set) · [BOM](../../production/sets/tapage-set/Tapage-M2-BOM.csv) · [CPL](../../production/sets/tapage-set/Tapage-M2-CPL.csv) · [Front plate](../../production/faceplates/tapage) · [Settings and open checks](../../production/README.md)
 
-Upload the two ZIPs separately. The editable KiCad archives are for source review only.
+Upload the two ZIPs separately.
 
 [Play the offline prototype](../../prototypes/Tapage.html) · [Fitted 10 HP panel](Tapage-10HP.png) · [Rack view](Rack.png) · [Prototype controls](Preview.png) · [Compare widths](Comparison.png) · [Print the 10 HP fit study](output/pdf/Tapage-1-to-1.pdf)
 

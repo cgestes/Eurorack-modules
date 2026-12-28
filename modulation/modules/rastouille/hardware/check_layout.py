@@ -1,11 +1,14 @@
 """Re-read three routed KiCad boards. Audit via holes, stack, power widths and bypass routes."""
 
-import csv, hashlib, heapq, json, math, os, subprocess, tempfile
+import csv, hashlib, heapq, json, math, os, subprocess, sys, tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 from projects import project
 import pcbnew as p
-import via_rules
+here = Path(__file__).resolve()
+if len(here.parents) > 4:  # rebuild.sh runs a copy and sets PYTHONPATH.
+    sys.path.insert(0, str(here.parents[4] / "tools"))
+from boardkit import via_rules
 
 assert __debug__
 CLI = os.environ.get("KICAD_CLI", "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli")

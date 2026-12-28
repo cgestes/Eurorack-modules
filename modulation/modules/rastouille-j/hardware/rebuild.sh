@@ -13,4 +13,4 @@ sh models.sh
 sh art.sh
 "$PY" art.py
 "$PY" guide.py
-"$PY" package.py
+"$PY" check_release.py

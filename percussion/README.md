@@ -23,7 +23,7 @@ Edit the HTML files in [prototypes](prototypes/index.toml). The HTML links under
 node percussion/modules/bambam/panels/embed.mjs
 node percussion/modules/bambam/lab/check.mjs --sync
 node percussion/modules/bambam/panels/embed.mjs --check
-node percussion/modules/bambam/check-plus.mjs
+node percussion/modules/bambam/tests/check-plus.mjs
 node percussion/modules/bambam/panels/check.cjs
 ```
 

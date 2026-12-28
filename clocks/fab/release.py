@@ -13,8 +13,8 @@ from gerbonara.utils import MM
 from klayout import db
 from plot import clocks,here,jobs,sha
 from assembly import make
-sys.path.insert(0,str(clocks.parent/'blanks'))
-from geometry import defects
+sys.path.insert(0,str(clocks.parent/'tools'))
+from boardkit.geometry import defects
 
 def drills(path,expected):
     with warnings.catch_warnings():

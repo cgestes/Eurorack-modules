@@ -23,7 +23,7 @@ Check the [selected hardware](hardware/README.md), nut and washer sizes, shaft h
 
 Place the title, [bottom mark](PANEL-STYLE.md#bottom-mark) and functional legends before drawing the illustration. Use DIN Condensed Bold capitals. New active modules omit taglines. On a narrow face, a two-line title can preserve legibility, as on [Valmorification](NLC/modules/valmorification/preview/panel-assembled.png).
 
-The [lettering function](blanks/artwork.py) converts glyphs to polygons. Its `size` sets the font size, `width` fits the line horizontally and `gap` reserves space between character outlines. Set `DIN_DIR` if the fonts are outside the macOS supplemental fonts folder. Inspect the spaces around full stops and the openings inside letters after plotting.
+The [lettering function](tools/boardkit/artwork.py) converts glyphs to polygons. Its `size` sets the font size, `width` fits the line horizontally and `gap` reserves space between character outlines. Set `DIN_DIR` if the fonts are outside the macOS supplemental fonts folder. Inspect the spaces around full stops and the openings inside letters after plotting.
 
 These [NLC control marks](NLC/scripts/panel.py) are starting points. Check them against the actual caps, nuts and inserted plugs.
 

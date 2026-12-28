@@ -13,3 +13,18 @@ family = "compactor-12hp"
 id = "blanks"
 title = "Blanks de dingue"
 path = "../../README.md"
+
+[[boards]]
+id = "BLK-COMPACTOR"
+rev = "A"
+path = "."
+
+[[boards]]
+id = "BLK-COMPACTOR"
+rev = "J1"
+path = "../../jlcpcb/01-hatch/compactor-12hp"
+
+[[boards]]
+id = "BLK-COMPACTOR"
+rev = "J3"
+path = "../../jlcpcb/03-relief/compactor-12hp"

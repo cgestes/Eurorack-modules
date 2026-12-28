@@ -70,7 +70,7 @@ The [bypass report](../mini-duo/hardware/CAD/Bypasses.csv) measures actual trace
 
 ## Reproduce from the source checkout
 
-Run from modulation/modules/mini-duo. The KiCad build refuses an existing output directory. Set KICAD_CLI, KP and KICAD10_FOOTPRINT_DIR for nonstandard installations. The D9X generator uses the repository schematic tools, Panel.pretty, the S7.5.1 controls footprints and via rules. It compiles a C++17 router with `CXX` (default `c++`). It fails on routing, ERC, DRC, parity or copper audit errors. It checks the original 44 contact positions against `host-contacts.csv`. The editable archive contains the five projects, local symbols and footprints, the preview and review reports. Regeneration uses the source checkout.
+Run from modulation/modules/mini-duo. The KiCad build refuses an existing output directory. Set KICAD_CLI, KP and KICAD10_FOOTPRINT_DIR for nonstandard installations. The D9X generator uses the repository schematic tools, Panel.pretty, the S7.5.1 controls footprints and via rules. It compiles a C++17 router with `CXX` (default `c++`). It fails on routing, ERC, DRC, parity or copper audit errors. It checks the original 44 contact positions against `host-contacts.csv`.
 
 ```sh
 ./hardware/build.sh /tmp/mini-d9x-new
@@ -83,4 +83,4 @@ clang++ -std=c++17 ../mini-x/check_bits.cpp -o /tmp/mini-x-test
 (cd ../mini-x/hardware && shasum -a 256 -c SHA256SUMS)
 ```
 
-With only the web page changed, run `python3 ../mini-x/demo.py` to refresh its X-first copy. The browser checks require Chrome and Playwright. The PCB build keeps native reports and intermediate netlists in the new output's work directory. To package the checked CAD already in the checkout, run `python3 hardware/package.py`.
+With only the web page changed, run `python3 ../mini-x/demo.py` to refresh its X-first copy. The browser checks require Chrome and Playwright. The PCB build keeps native reports and intermediate netlists in the new output's work directory. To check the saved CAD against its checksums, run `python3 hardware/collect.py`.

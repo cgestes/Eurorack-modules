@@ -8,8 +8,8 @@ import csv, json, math, sys
 from audit_x import audit
 
 base = Path(__file__).resolve().parents[4]
-sys.path.insert(0, str(base / "NLC/scripts"))
-import via_rules
+sys.path.insert(0, str(base / "tools"))
+from boardkit import via_rules
 import copper
 
 if not __debug__:

@@ -13,3 +13,18 @@ family = "bruitale-14hp"
 id = "blanks"
 title = "Blanks de dingue"
 path = "../../README.md"
+
+[[boards]]
+id = "BLK-BRUITALE"
+rev = "A"
+path = "."
+
+[[boards]]
+id = "BLK-BRUITALE"
+rev = "J1"
+path = "../../jlcpcb/01-hatch/bruitale-14hp"
+
+[[boards]]
+id = "BLK-BRUITALE"
+rev = "J3"
+path = "../../jlcpcb/03-relief/bruitale-14hp"

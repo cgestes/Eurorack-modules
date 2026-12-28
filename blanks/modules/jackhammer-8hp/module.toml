@@ -13,3 +13,18 @@ family = "jackhammer-8hp"
 id = "blanks"
 title = "Blanks de dingue"
 path = "../../README.md"
+
+[[boards]]
+id = "BLK-JACKHAMMER"
+rev = "A"
+path = "."
+
+[[boards]]
+id = "BLK-JACKHAMMER"
+rev = "J1"
+path = "../../jlcpcb/01-hatch/jackhammer-8hp"
+
+[[boards]]
+id = "BLK-JACKHAMMER"
+rev = "J3"
+path = "../../jlcpcb/03-relief/jackhammer-8hp"

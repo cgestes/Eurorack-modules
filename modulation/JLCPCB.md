@@ -4,7 +4,7 @@ From the repository root, run `python3 tools/gerbers.py modulation` to build the
 
 **[Quote Core, Controls and J1 on one assembled panel](production/README.md)** with the matching upload ZIP, BOM and CPL. The combined job has 372 bottom placements. The table below is for bare boards and faceplates.
 
-**Upload one ZIP per bare board. Leave it zipped.** The nine files below contain only flat Gerber layers and Excellon drills. Use the separate editable archives for KiCad. No paste, parts sourcing, placement or assembly files are included.
+**Upload one ZIP per bare board. Leave it zipped.** The nine files below contain only flat Gerber layers and Excellon drills. No paste, parts sourcing, placement or assembly files are included.
 
 | Module | Board | JLCPCB upload | Layers | Size in mm |
 |---|---|---|---:|---|

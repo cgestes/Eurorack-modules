@@ -24,10 +24,11 @@ def destination(filename):
 
 
 def inputs():
-    files=[*here.glob('*.py'),here/'lands.json',here/'stock-2026-12-26.csv',clocks.parent/'blanks/geometry.py']
+    shared=clocks.parent/'tools/boardkit'
+    files=[*here.glob('*.py'),here/'lands.json',here/'stock-2026-12-26.csv',shared/'geometry.py',shared/'via_rules.py']
     for name in ['Tapage','Nocturne']:
         root=clocks/'modules'/name.lower()/'hardware'
-        files.extend(root/f for f in ['BOM.csv','checks/layout.json','via_rules.py'])
+        files.extend(root/f for f in ['BOM.csv','checks/layout.json'])
     return {str(f.relative_to(clocks.parent)):sha(f) for f in files}
 
 
@@ -35,6 +36,8 @@ def main():
     if not __debug__ or os.environ.get('PYTHONOPTIMIZE'):
         raise RuntimeError('Fabrication checks require Python assertions')
     original=inputs()
+    # The checks run on copies of the modules, away from tools/boardkit.
+    os.environ['PYTHONPATH']=os.pathsep.join(filter(None,[str(clocks.parent/'tools'),os.environ.get('PYTHONPATH')]))
     modules=['Tapage','Nocturne']
     with tempfile.TemporaryDirectory(prefix='clock-jlc-') as tmp:
         t=Path(tmp)

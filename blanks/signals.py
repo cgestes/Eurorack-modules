@@ -7,11 +7,12 @@ from math import cos, exp, pi, sin
 
 from shapely import Polygon, box
 
-from artwork import BLACK as K
-from artwork import CU as C
-from artwork import GOLD as G
-from artwork import WHITE as W
 from sizes import BIG_KICK, DESIGNS, LA_VIE, mount_size, size
+
+from boardkit.artwork import BLACK as K
+from boardkit.artwork import CU as C
+from boardkit.artwork import GOLD as G
+from boardkit.artwork import WHITE as W
 
 
 def lerp(a, b, t):

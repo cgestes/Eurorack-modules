@@ -11,10 +11,8 @@ import pcbnew as p
 
 from assembly import NAMES, ROOT
 
-sys.path.insert(0, str(ROOT / "modules/rastouille/hardware"))
-import via_rules
-
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT.parent / "tools")]
+from boardkit import via_rules
 import fabrication as fab
 
 

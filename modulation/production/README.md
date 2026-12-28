@@ -24,7 +24,7 @@ For the first two sets, [compare costs and review the substitutions](sets/rastou
 
 One **210.76 × 110 mm** panel yields one matched pair of modules. Select **Panel by Customer**, **3 different designs**, 4 layers, 1.6 mm FR4, standard stack, green mask, white legend and **Economic PCBA on Bottom only**. Keep the existing rails and routed tabs. Request confirmation of the process edges and support during reflow. The [assembly limits](https://jlcpcb.com/capabilities/pcb-assembly-capabilities) allow 250 × 250 mm mouse-bite panels and start at two assembled pieces. Qualify one set before building out the rest.
 
-Upload the unopened ZIP, then the matching BOM and CPL separately. The plate drawings, editable projects, inspection CSVs and workshop PDF stay out of the upload. Check the [panel verification report](sets/verified.json) and [pin 1 sheet](sets/rastouille-with-j-set/Orientation.csv).
+Upload the unopened ZIP, then the matching BOM and CPL separately. The plate drawings, KiCad projects, inspection CSVs and workshop PDF stay out of the upload. Check the [panel verification report](sets/verified.json) and [pin 1 sheet](sets/rastouille-with-j-set/Orientation.csv).
 
 | Board | Bottom placements | Paste openings | Local assembly |
 |---|---:|---:|---|

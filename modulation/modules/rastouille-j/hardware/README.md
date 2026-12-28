@@ -14,7 +14,7 @@ For bottom-side factory placement, quote the [combined Core, Controls and J1 pan
 
 - [Faceplate prototype plots](../../../production/faceplates/rastouille-j) contain the front-panel artwork, mill profile with the 41 mm internal cutout, and non-plated holes and slots. Use 1.6 mm FR4, 1 oz, two layers, black solder mask on both sides, white legend and ENIG. Leave visible artwork free of supplier markings. There is intentionally no back copper artwork.
 - [Electronics prototype plots](../../../production/boards/rastouille-j/bare) contain both copper layers, masks, silk, profile and separate plated and non-plated drills. Use 1.6 mm FR4, 1 oz and two layers. Keep all six 2.10 × 1.00 mm jack slots plated. Populate the rear by hand, using 0603 to match the host resistors.
-- [Editable KiCad archive](Rastouille-J1-editable.zip) is for design work only. The two plot ZIPs represent separate bare boards. Neither includes a factory assembly order or parts purchase. The host needs no new layout. No order has been placed.
+- The two plot ZIPs represent separate bare boards. Neither includes a factory assembly order or parts purchase. The host needs no new layout. No order has been placed.
 
 **Release status** · CAD and simulation only. Before ordering, print page 1 at actual size, check the 50 mm ruler, fit the chosen joystick and jacks, verify cabling and compare the supplier preview with the drawings. Build and qualify one prototype before any batch. The [drawing](https://core-electronics.com.au/attachments/localcontent/XMS_D400X-R4_409_47110494766.pdf#page=2) leaves some mechanical details unspecified. Check the actual supplier lot, mounting thread, panel stiffness, tolerances, contact resistance and wire exits. Stock and prices have not been qualified.
 
@@ -59,18 +59,18 @@ Use the [S7.5 bring-up checks](../../rastouille/hardware/README.md#checks-before
 
 The cap timing model uses ideal contacts and 100 nF ±20%. Across 32 cases, a press crosses 55% of REF3 in 1.95–3.04 ms and release crosses 20% in 4.48–6.93 ms. The J1 looper uses these thresholds, waits for an initial release and debounces the cap for 12 ms. Calibrate the axes at each startup. The sense simulation assumes a 100 pF cable and omits contact overlap, bounce and amplifier dynamics.
 
-[Play J in the rack](https://cgestes.github.io/Eurorack-modules/#rastouille-j) · [Study](../README.md). The Pico diagnostic exposes the raw controls and CV inputs. After bring-up, the separate [Pico 2 looper](looper/README.md) supports Vector, Direct, Hold, recording and 12 flash slots. The five-mode browser engine and the diagnostic are separate from this image. The [firmware archive](looper/Rastouille-J1-looper.zip) ships separately from the CAD. Verify timing and output levels on the bench. No firmware is required on J itself.
+[Play J in the rack](https://cgestes.github.io/Eurorack-modules/#rastouille-j) · [Study](../README.md). The Pico diagnostic exposes the raw controls and CV inputs. After bring-up, the separate [Pico 2 looper](looper/README.md) supports Vector, Direct, Hold, recording and 12 flash slots. The five-mode browser engine and the diagnostic are separate from this image. The [firmware archive](looper/Rastouille-J1-looper.zip) holds the image and its source. Verify timing and output levels on the bench. No firmware is required on J itself.
 
 ## Rebuild and checks
 
-The editable archive opens directly with KiCad 10. Run generators only in a clean copy of this folder in the source tree. They overwrite generated projects. The scripts use the adjacent `../../rastouille/hardware` and `..` sources. `lib/` includes the shared Blanks artwork geometry, NLC family mark conventions, jack footprint and S7.5 via rule. The generated KiCad projects open independently. Plot archives and relative links to adjacent studies are supplied separately from the editable ZIP.
+Open the projects in this folder with KiCad 10. Run generators only in a clean copy of the repository. They overwrite generated projects. The scripts use the adjacent `../../rastouille/hardware` and `..` sources. `lib/` holds the jack footprint. The lettering, family mark, plot geometry and via rule come from [boardkit](../../../../tools/boardkit/README.md).
 
 Use KiCad 10.0.5 with normal footprints and 3D libraries, ngspice, Python 3.12 with the packages in `requirements.txt`, and CadQuery 2.8.0 in a separate Python environment. On macOS the defaults in `env.sh` point to the KiCad app bundle. Use `KP` for the Python with pcbnew, `FP` for the footprint folder, `PY` for the art and verification environment, `CQ` for CadQuery. DIN Condensed Bold and Arial fonts must be installed. Override `DIN_DIR` and `GUIDE_FONTS` if needed.
 
 ```sh
 # From modulation/modules/rastouille-j/hardware
 sh check.sh        # ERC, DRC, parity, net and plot readback, DC and ngspice
-sh rebuild.sh      # regenerate CAD, check, generate STEP and guide, package
+sh rebuild.sh      # regenerate CAD, check, generate STEP and guide, compare plots with the released ones
 ```
 
 [Route audit](review/route.json) · [Plot audit](review/plots.json) · [J ERC](review/J-erc.txt) · [J DRC](review/J-drc.txt) · [Face DRC](review/Face-drc.txt) · [Core ERC](review/Core-erc.txt) · [Core DRC](review/Core-drc.txt)

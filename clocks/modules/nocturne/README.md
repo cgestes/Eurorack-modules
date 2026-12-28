@@ -2,7 +2,7 @@
 
 **JLCPCB prototype uploads** · [Electronics](../../production/boards/nocturne) · [BOM](../../production/boards/nocturne/Nocturne-N1-BOM.csv) · [CPL](../../production/boards/nocturne/Nocturne-N1-CPL.csv) · [Front plate](../../production/faceplates/nocturne) · [Settings and open checks](../../production/README.md)
 
-Upload the two ZIPs separately. The editable KiCad archives are for source review only.
+Upload the two ZIPs separately.
 
 [Play the 18 HP pair](../../prototypes/Nocturne.html) · [See the controls](Preview.png) · [Print a full-size fit check](output/pdf/Nocturne-1-to-1.pdf) · [Panel render](Panel-N1.png)
 

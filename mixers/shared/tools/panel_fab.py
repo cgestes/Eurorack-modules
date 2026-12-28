@@ -8,7 +8,9 @@ import subprocess
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZIP_DEFLATED
 
-import panel as nlc
+from boardkit import panel
+from boardkit.artwork import lettering
+from boardkit.geometry import repair
 from klayout import db
 from verify_plots import verify
 from projects import uploads
@@ -23,11 +25,11 @@ def digest(file):
 def check_mark(width, plotted):
     """Check all twelve glyphs and the three dots, dogleg and open terminal."""
     band = db.Region(db.Box(0, 118600, round(width * 1000), 122900))
-    mark, accent = nlc.family_mark(width)
+    mark, accent = panel.family_mark(width)
     letters = plotted["gto"] & band
     gold = plotted["gts"] & band
-    assert (letters ^ nlc.repair(mark, 150)).area() < 1000
-    assert (gold ^ nlc.repair(accent, 150)).area() < 1000
+    assert (letters ^ repair(mark, 150)).area() < 1000
+    assert (gold ^ repair(accent, 150)).area() < 1000
     assert (gold - plotted["gtl"]).is_empty()
     # The last shape is a continuous trace terminating in an annular pad.
     parts = sorted(gold.each_merged(), key=lambda p: p.bbox().left)
@@ -73,9 +75,9 @@ def export(product, d, layers, version):
     folder = product / "FrontPanel"
     folder.mkdir(exist_ok=True)
     w = d["width"]
-    rear = nlc.lettering("MODUL.ARCORE / " + d["name"], w / 2, 8, 2.3, min(w - 4, 38), gap=0.20)
-    rear += nlc.lettering("FACE " + version + " / PROTOTYPE", w / 2, 11, 2.1, 25, gap=0.20)
-    nlc.kicad(d, *layers, directory=folder, revision=version, rear=rear)
+    rear = lettering("MODUL.ARCORE / " + d["name"], w / 2, 8, 2.3, min(w - 4, 38), gap=0.20)
+    rear += lettering("FACE " + version + " / PROTOTYPE", w / 2, 11, 2.1, 25, gap=0.20)
+    panel.write_board(d, *layers, rear, folder, revision=version)
     board = folder / (d["slug"] + "-panel.kicad_pcb")
     with TemporaryDirectory() as td:
         temp = Path(td)

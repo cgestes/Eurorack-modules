@@ -3,7 +3,7 @@ from pathlib import Path
 from zipfile import ZipFile
 import hashlib,json
 from production_files import gerbers, job
-from via_rules import require_clear
+from boardkit.via_rules import require_clear
 from check_manufacturing import require as require_manufacturing
 from check_pcba import require as require_pcba
 

@@ -45,3 +45,15 @@ caption = "J1 panel and two-layer PCB"
 [[pictures]]
 path = "Rastouille-J-loop-menu.png"
 caption = "Gesture recorder controls"
+
+[[boards]]
+id = "RAS-J"
+rev = "J1.0"
+path = "hardware/Rastouille-J"
+printed = ["RASTOUILLE J / J1.0"]
+
+[[boards]]
+id = "RAS-J-FP"
+rev = "J1.0"
+path = "hardware/Rastouille-J-Face"
+printed = ["RASTOUILLE J", "J1.0 / 12 HP", "CORE R1 = 68R"]

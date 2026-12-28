@@ -13,3 +13,18 @@ family = "big-kick-2hp"
 id = "blanks"
 title = "Blanks de dingue"
 path = "../../README.md"
+
+[[boards]]
+id = "BLK-BIG-KICK"
+rev = "A"
+path = "."
+
+[[boards]]
+id = "BLK-BIG-KICK"
+rev = "J1.1"
+path = "../../jlcpcb/01-hatch/big-kick-2hp"
+
+[[boards]]
+id = "BLK-BIG-KICK"
+rev = "J3.1"
+path = "../../jlcpcb/03-relief/big-kick-2hp"

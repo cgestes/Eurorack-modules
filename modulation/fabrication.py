@@ -68,8 +68,7 @@ def native(src, work, layers, hp):
     """KiCad Python reads drill locations directly from the saved designs."""
     import pcbnew as p
 
-    sys.path.insert(0, str(ROOT / "modules/rastouille/hardware"))
-    import via_rules
+    from boardkit import via_rules
 
     b = p.LoadBoard(str(src))
     assert b.GetCopperLayerCount() == layers

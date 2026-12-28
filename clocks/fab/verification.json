@@ -181,20 +181,19 @@
     "production/sets/tapage-set/UPLOAD-tapage-set.zip": "baaeded566d960b255b2d1e954a5c392231c8f558e2f42f4b0196c2d39c218fd"
   },
   "inputs": {
-    "blanks/geometry.py": "7a3a32aae3061fc87767261a871651e395409aeec6b80bbd9d6760fe666aace3",
     "clocks/fab/assembly.py": "245f8eda6d02c166a0e8420c90d057cc286b4b9cab775823198e4619f9a2c2f8",
-    "clocks/fab/audit.py": "d103e899b00076f6d1b9040f7fabac60eed62c15a7aebb515ea62ce6489ac1f7",
-    "clocks/fab/build.py": "420cb31abc929f1e3f29a200b1a0e5d61ab7b563fda47a456c840d97d928a774",
+    "clocks/fab/audit.py": "f7765a1dd69ebfbb92fb4c2457197f9523a8b43c07c12061218a59baca1d8190",
+    "clocks/fab/build.py": "3772c063d9b544df5f3a73b5e89264ac5afd9698904fab7dbef5577e835060a5",
     "clocks/fab/carrier.py": "aade96ca320b1d676e51852bbfb295aa5b0b33d7c13ad294f3eadfd2bc398fe7",
     "clocks/fab/lands.json": "ddc98836f0e4764746c3cc5283eab46b00ce78d273e3b29a3c4d0d7dd4672bb6",
     "clocks/fab/plot.py": "7cd9654b78bd189f06a829167c47a322e8b57a7572fede73cc4f06de57b6edbb",
-    "clocks/fab/release.py": "0f12754a2dd2ec6f95f072f9a392c5be3a9489c0051b58425d27677727ff01c7",
+    "clocks/fab/release.py": "5b31fa60f3886eb0d2a2f9be54d47a6f27e5f62ca40df093400c87608ab1e245",
     "clocks/fab/stock-2026-12-26.csv": "3c041b5a42368eaf81c5aebdb7dcfd1a44d14edc26ff381ea8303f34a640fc8c",
     "clocks/modules/nocturne/hardware/BOM.csv": "183141b72574f36115abdf7b6e9eb4910537c9644f53f32d01af443cc56e68af",
     "clocks/modules/nocturne/hardware/checks/layout.json": "ca4f071c6f8e0a1882c94d74be1a1dedca5699b584591781ba862e4c77bb5b29",
-    "clocks/modules/nocturne/hardware/via_rules.py": "7939dec93892873737e490e906abab929d1e283f4ac6007b6486d278c12ad5f3",
     "clocks/modules/tapage/hardware/BOM.csv": "2b85b7b4d0df95aa6adf374dba060112204d8555b5eb9aa69c5bc430b401b9f2",
     "clocks/modules/tapage/hardware/checks/layout.json": "e357f23f66f2dff4f89b3cfebf5249f50db8ef486bd6e0714efd6881df75e371",
-    "clocks/modules/tapage/hardware/via_rules.py": "7939dec93892873737e490e906abab929d1e283f4ac6007b6486d278c12ad5f3"
+    "tools/boardkit/geometry.py": "7a3a32aae3061fc87767261a871651e395409aeec6b80bbd9d6760fe666aace3",
+    "tools/boardkit/via_rules.py": "1b8a2ea8c1452f08ac594db4f7b6702472aa3eefb43c54bd3fb414223dd2f90a"
   }
 }

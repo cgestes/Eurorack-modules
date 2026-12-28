@@ -13,3 +13,18 @@ family = "meat-grinder-18hp"
 id = "blanks"
 title = "Blanks de dingue"
 path = "../../README.md"
+
+[[boards]]
+id = "BLK-MEAT-GRINDER"
+rev = "A"
+path = "."
+
+[[boards]]
+id = "BLK-MEAT-GRINDER"
+rev = "J1"
+path = "../../jlcpcb/01-hatch/meat-grinder-18hp"
+
+[[boards]]
+id = "BLK-MEAT-GRINDER"
+rev = "J3"
+path = "../../jlcpcb/03-relief/meat-grinder-18hp"

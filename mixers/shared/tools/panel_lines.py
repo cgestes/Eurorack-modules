@@ -12,17 +12,17 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "NLC/scripts"))
+sys.path.insert(0, str(ROOT / "tools"))
 import cairosvg
-import panel as nlc
-from projects import PRODUCTS
-from geometry import clean, defects, offset, repair
+from boardkit import panel
+from boardkit.artwork import U, lettering, region
+from boardkit.drawing import Drawing, label_boxes, steps
+from boardkit.geometry import clean, defects, offset, repair
 from klayout import db
-from panel_illustrations import Drawing, label_boxes, steps
+from projects import PRODUCTS
 from shapely import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
-lettering, region, U = nlc.lettering, nlc.region, nlc.U
 H = 128.5
 ROWS = [18 + 16 * i for i in range(6)]
 
@@ -211,7 +211,7 @@ def legends(module, items, w):
 
     title_width = {"B-CV": 19.2, "B-MIX": 16.4, "B-SEND": 30}[module]
     white += lettering(name, w / 2, 6.55, 4.9, title_width)
-    mark, accent = nlc.family_mark(w)
+    mark, accent = panel.family_mark(w)
     white += mark
     gold += accent
 
@@ -300,7 +300,7 @@ def artwork(module, d):
     white, marks = legends(module, items, w)
     drills = [
         LineString([(x - (a - b) / 2, y), (x + (a - b) / 2, y)]).buffer(b / 2 + 0.55, quad_segs=48)
-        for _, x, y, a, b in nlc.holes(d)
+        for _, x, y, a, b in panel.holes(d)
     ]
     allowed = region(box(0.6, 0.6, w - 0.6, H - 0.6).difference(unary_union(drills)))
     assert (white - allowed).is_empty(), module
@@ -315,7 +315,7 @@ def artwork(module, d):
         }[k["kind"]]
         circle = region(Point(k["x"], k["y"]).buffer(radius))
         assert (white & circle).is_empty(), (module, k["ref"], "hidden legend")
-    for ref, x, y, *_ in nlc.holes(d):
+    for ref, x, y, *_ in panel.holes(d):
         if ref == "rail":
             assert ((white | marks) & region(Point(x, y).buffer(3.0))).is_empty(), (module, x, y)
 
@@ -363,7 +363,7 @@ def artwork(module, d):
 
 def hardware(module, d):
     s = []
-    for _, x, y, *_ in nlc.rack_mounts(d["hp"], d["width"]):
+    for _, x, y, *_ in panel.rack_mounts(d["hp"], d["width"]):
         s.append(
             f'<g transform="translate({x} {y})"><circle r="2.5" fill="url(#steel)" stroke="#8d938f" stroke-width=".1"/><path d="M-1.25 0H1.25M0-1.25V1.25" stroke="#3d4341" stroke-width=".66"/></g>'
         )
@@ -426,7 +426,7 @@ def rack(folder, fab=False):
     for module, (slug, _, w) in FAMILY.items():
         d = design(module)
         layers = artwork(module, d)
-        base = nlc.face_svg(d, *layers)
+        base = panel.face_svg(d, *layers)
         if fab:
             from panel_fab import export
 

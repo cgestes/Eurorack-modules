@@ -13,3 +13,18 @@ family = "arc-1hp"
 id = "blanks"
 title = "Blanks de dingue"
 path = "../../README.md"
+
+[[boards]]
+id = "BLK-ARC"
+rev = "A"
+path = "."
+
+[[boards]]
+id = "BLK-ARC"
+rev = "J1"
+path = "../../jlcpcb/01-hatch/arc-1hp"
+
+[[boards]]
+id = "BLK-ARC"
+rev = "J3"
+path = "../../jlcpcb/03-relief/arc-1hp"

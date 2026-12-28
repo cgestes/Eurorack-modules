@@ -13,3 +13,18 @@ family = "chain-1hp"
 id = "blanks"
 title = "Blanks de dingue"
 path = "../../README.md"
+
+[[boards]]
+id = "BLK-CHAIN"
+rev = "A"
+path = "."
+
+[[boards]]
+id = "BLK-CHAIN"
+rev = "J1"
+path = "../../jlcpcb/01-hatch/chain-1hp"
+
+[[boards]]
+id = "BLK-CHAIN"
+rev = "J3"
+path = "../../jlcpcb/03-relief/chain-1hp"

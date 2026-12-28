@@ -1,4 +1,4 @@
-"""Locate S7.5 projects in the source tree, editable ZIP or scratch rebuild."""
+"""Locate S7.5 projects in the source tree or a scratch rebuild."""
 from pathlib import Path
 
 

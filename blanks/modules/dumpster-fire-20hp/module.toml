@@ -13,3 +13,18 @@ family = "dumpster-fire-20hp"
 id = "blanks"
 title = "Blanks de dingue"
 path = "../../README.md"
+
+[[boards]]
+id = "BLK-DUMPSTER-FIRE"
+rev = "A"
+path = "."
+
+[[boards]]
+id = "BLK-DUMPSTER-FIRE"
+rev = "J1"
+path = "../../jlcpcb/01-hatch/dumpster-fire-20hp"
+
+[[boards]]
+id = "BLK-DUMPSTER-FIRE"
+rev = "J3"
+path = "../../jlcpcb/03-relief/dumpster-fire-20hp"

@@ -2,7 +2,7 @@
 
 From the repository root, run `python3 tools/gerbers.py clocks` to build the local upload ZIPs. The links below open the job folders. Upload one intact ZIP per job with its matching BOM and CPL for assembly.
 
-Upload **each of the four ZIPs separately**. Each is a flat set of Gerbers and Excellon drills for one job. Leave it zipped. For assembly, add only the BOM and CPL on the same row. The editable KiCad archives and the repository ZIP are for source review only.
+Upload **each of the four ZIPs separately**. Each is a flat set of Gerbers and Excellon drills for one job. Leave it zipped. For assembly, add only the BOM and CPL on the same row.
 
 | Job | Gerber and drill upload | Assembly BOM | Placement CPL | Size in mm |
 | --- | --- | --- | --- | --- |

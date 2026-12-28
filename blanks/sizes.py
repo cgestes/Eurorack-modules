@@ -1,4 +1,12 @@
-"""Physical sizes, print titles and manufacturing outlines in mm."""
+"""Folders, physical sizes, print titles and manufacturing outlines in mm."""
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+STUDIES = ROOT / "vector-studies"
+# Import this module before boardkit or gerbers. Both live in tools/.
+sys.path.insert(0, str(ROOT.parent / "tools"))
 
 LA_VIE = "la-vie-cest-bam-bam-2hp"
 BIG_KICK = "big-kick-2hp"

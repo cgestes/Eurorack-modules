@@ -6,7 +6,7 @@ import math
 from collections import Counter, defaultdict
 
 import pcbnew as p
-import via_rules
+from boardkit import via_rules
 
 
 DESIGNS = {"Core": "MRD-CORE R01", "Panel": "MRD-CTRL R01", "X": "MRD-X R01"}

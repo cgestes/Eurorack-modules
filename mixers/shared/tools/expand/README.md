@@ -16,8 +16,7 @@ do
 done
 python3 shared/circuits/Checks/verify.py
 python3 shared/circuits/Checks/operating_points.py
-checks="$PWD/shared/circuits/Checks"
-(cd "$work" && python3 "$checks/linked.py")
+python3 shared/circuits/Checks/linked.py
 "$KICAD_PYTHON" ../hardware/check_panel_parts.py modules/doseur-cv/Face/Face.kicad_pcb modules/doseur-send/Face/Face.kicad_pcb
 ```
 
@@ -31,10 +30,10 @@ For CV P2 the Engine router used seed 84 with the revised placement. The saved r
 
 ## Independent checks
 
-Use [the archived review scripts](../../../docs/reviews/README.md) for the comparison.
+The [field solver](../../../../tools/boardkit/README.md) comes from the [independent review](../../../docs/reviews/README.md).
 
 ```sh
-uv run --python 3.13 --with numpy --with scipy python shared/tools/expand/fields.py docs/reviews/scripts
+uv run --python 3.13 --with numpy --with scipy python shared/tools/expand/fields.py
 ```
 
 Each of the 60 local field solutions uses the saved four copper layers including pours and supply conductors. The solver assigns 1 V to one input and grounds the other conductors. The resulting CSV reports individual capacitances above 0.02 fF. Separate input keys prevent plus and minus collisions even with the original cache implementation. A first-order estimate for one injected tone at a virtual earth is 2π f Rfeedback C. Actual transfer depends on source impedance, phase, topology and loop gain. These results exclude cable coupling, return impedance, magnetic coupling and the rest of the physical stack.

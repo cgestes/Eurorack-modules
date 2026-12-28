@@ -21,7 +21,7 @@ These are the owner's defaults. If a module departs from one, write the reason i
 ## 2. Before routing: schematic and parts
 
 - [ ] One schematic commit is frozen under a unique version label, and every board is routed against that commit. Doseur layouts drifted between A2.7, A2.8 and A2.9, and two different commits were both called A2.9.
-- [ ] Each PCB, including each expander and faceplate, has a [permanent design ID and fabrication revision](PCB-DESIGN.md#pcb-design-id-and-revision). Reserve space for both on the finished board before routing.
+- [ ] Each PCB, including each expander and faceplate, has a [permanent design ID and fabrication revision](PCB-DESIGN.md#pcb-design-id-and-revision), listed in the module's `module.toml`. Reserve space for both on the finished board before routing.
 - [ ] The board-to-board connectors are in the schematic, so KiCad's parity check covers the stack pin by pin.
 - [ ] JLCPCB stock is checked for every part. In Doseur, SI2304DDS had 73 in stock and LM2903BIDGKR had 210.
 - [ ] A purchasing-only swap keeps the footprint, value and required rating. A deliberate footprint/rating change needs a documented electrical check, revised placement/routing and fresh exports; it is not a BOM-only substitution.
@@ -49,7 +49,7 @@ These are the owner's defaults. If a module departs from one, write the reason i
 
 - [ ] ERC is clean, and DRC with schematic parity is clean, on the final files.
 - [ ] The fabrication ZIPs were exported from those exact boards.
-- [ ] Read each PCB ID and revision on the exported Gerbers at 1:1. Check that the marks survive separation, match the job's board list and remain legible with parts fitted. Plan a visible mark for any compatibility-critical assembly option.
+- [ ] Read each PCB ID and revision on the exported Gerbers at 1:1. Check that the marks survive separation, match the job's board list and `module.toml`, and remain legible with parts fitted. Plan a visible mark for any compatibility-critical assembly option.
 - [ ] Crosstalk is measured with a field solver, **supply rails included**.
 - [ ] JLCPCB stock is checked again.
 - [ ] Every part's rotation is checked in JLCPCB's placement preview. Some of its footprints are turned, such as U712 in Doseur.

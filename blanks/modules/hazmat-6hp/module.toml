@@ -13,3 +13,18 @@ family = "hazmat-6hp"
 id = "blanks"
 title = "Blanks de dingue"
 path = "../../README.md"
+
+[[boards]]
+id = "BLK-HAZMAT"
+rev = "A"
+path = "."
+
+[[boards]]
+id = "BLK-HAZMAT"
+rev = "J1"
+path = "../../jlcpcb/01-hatch/hazmat-6hp"
+
+[[boards]]
+id = "BLK-HAZMAT"
+rev = "J3"
+path = "../../jlcpcb/03-relief/hazmat-6hp"

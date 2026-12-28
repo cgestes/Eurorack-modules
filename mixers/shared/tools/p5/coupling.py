@@ -10,7 +10,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parents[4] / "tools")]
+from boardkit import field
 from projects import PRODUCTS
 
 OUT = PRODUCTS["B-MIX"]
@@ -158,8 +159,8 @@ def run(review, python, work):
     (work / "scripts").mkdir()
     (work / "out/dump").mkdir(parents=True)
     (work / "out/net").mkdir()
-    for script in ("field.py", "xtalk.py"):
-        shutil.copy(review / "scripts" / script, work / "scripts")
+    shutil.copy(review / "scripts/xtalk.py", work / "scripts")
+    field.OUT = str(work / "out")
     subprocess.run(
         [
             "kicad-cli", "sch", "export", "netlist", "--format", "kicadxml",
@@ -171,14 +172,11 @@ def run(review, python, work):
     with (OUT / "Core/Rear-fields.csv").open() as stream:
         grids = {(r["Board"], r["Victim"], float(r["Grid mm"])) for r in csv.DictReader(stream)}
     assert len(grids) == 56
-    sys.path.insert(0, str(work / "scripts"))
-    import field
-
     for name, rev, content, tag in boards():
         pcb = work / (tag + ".kicad_pcb")
         pcb.write_bytes(content)
         subprocess.run(
-            [python, "-I", review / "scripts/dump.py", pcb, work / "out/dump" / (tag + ".json")],
+            [python, "-I", Path(field.__file__).with_name("dump.py"), pcb, work / "out/dump" / (tag + ".json")],
             check=True,
         )
         for board, victim, dx in sorted(grids):

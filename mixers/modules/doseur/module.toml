@@ -31,3 +31,21 @@ caption = "Face and Engine on the assembly panel, top side"
 [[pictures]]
 path = "Rear.png"
 caption = "Rear of the stacked module"
+
+[[boards]]
+id = "DOS-ENGINE"
+rev = "P5"
+path = "Engine"
+printed = ["DOSEUR / A2.10 ENGINE P5"]
+
+[[boards]]
+id = "DOS-FACE"
+rev = "P5.1"
+path = "Face"
+printed = ["DOSEUR P5.1"]
+
+[[boards]]
+id = "DOS-FP"
+rev = "P5.1"
+path = "FrontPanel"
+printed = ["MODUL.ARCORE / DOSEUR", "FACE P5.1 / PROTOTYPE"]

@@ -2174,7 +2174,7 @@ window.RACK_CATALOGUE = {
             {
               "module": "doseur front",
               "revision": "P5.1",
-              "printed": "No revision. The headphone jack is at the far right."
+              "printed": "Rear: MODUL.ARCORE / DOSEUR, then FACE P5.1 / PROTOTYPE. The headphone jack is at the far right."
             }
           ],
           "panels": 5,
@@ -2188,7 +2188,7 @@ window.RACK_CATALOGUE = {
             {
               "module": "doseur-send front",
               "revision": "P2",
-              "printed": "No revision."
+              "printed": "Rear: MODUL.ARCORE / DOSEUR SEND, then FACE P2 / PROTOTYPE."
             }
           ],
           "panels": 5,
@@ -2202,7 +2202,7 @@ window.RACK_CATALOGUE = {
             {
               "module": "doseur-cv front",
               "revision": "P2",
-              "printed": "No revision."
+              "printed": "Rear: MODUL.ARCORE / DOSEUR CV, then FACE P2 / PROTOTYPE."
             }
           ],
           "panels": 5,

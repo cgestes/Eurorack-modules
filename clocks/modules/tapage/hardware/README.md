@@ -2,7 +2,7 @@
 
 **JLCPCB prototype uploads** · [Electronics](../../../production/sets/tapage-set) · [BOM](../../../production/sets/tapage-set/Tapage-M2-BOM.csv) · [CPL](../../../production/sets/tapage-set/Tapage-M2-CPL.csv) · [Front plate](../../../production/faceplates/tapage) · [Settings and open checks](../../../production/README.md)
 
-Upload the two ZIPs separately. The editable KiCad archives are for source review only.
+Upload the two ZIPs separately.
 
 **Routed prototype.** [Engine](Engine/Engine.kicad_pro) and [Face](Face/Face.kicad_pro) are separate KiCad 10 projects. Keep both in this folder with the shared libraries. [Read the six sheets](../output/pdf/Tapage-M2.pdf) or open the [interactive panel](../../../prototypes/Tapage.html). The [board review](../output/pdf/Tapage-M2-Boards.pdf) covers placement and the copper on each layer. [Panel](Panel/Panel.kicad_pcb) is the separate mechanical PCB. [Pico 2 bench firmware](../firmware/README.md) tests the TFT only. Hardware timing, expander firmware, mechanical qualification and vendor approval remain open.
 

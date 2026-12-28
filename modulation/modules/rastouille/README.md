@@ -10,7 +10,7 @@
 
 ## [Play Rastouille X · 16 + 4 HP](../../prototypes/Rastouille-X.html)
 
-**[S7.5 hardware](hardware/README.md)** · [X panel fit sheet](hardware/review/X-fit.pdf) · [23-sheet schematic](hardware/review/Rastouille-S7.5.pdf) · [Trace the three boards](hardware/review/Rastouille-routing.html) · [Editable review archive](hardware/Rastouille-S7.5-editable.zip)
+**[S7.5 hardware](hardware/README.md)** · [X panel fit sheet](hardware/review/X-fit.pdf) · [23-sheet schematic](hardware/review/Rastouille-S7.5.pdf) · [Trace the three boards](hardware/review/Rastouille-routing.html) · [KiCad projects](hardware/)
 
 [Try S7.5 pulse capture](hardware/review/Rastouille-capture.html) · [Pico bench instructions](hardware/bench/README.md)
 
@@ -20,7 +20,7 @@ X adds four bipolar MOD knobs and two independently detected 16-bit CV inputs. O
 
 ## [Play Rastouille J · 12 HP joystick](../../prototypes/Rastouille-J.html)
 
-**[J1.0 routed 12 HP hardware](../rastouille-j/hardware/README.md)** · [Panel template and assembly guide](../rastouille-j/hardware/review/Rastouille-J-build.pdf) · [Editable KiCad](../rastouille-j/hardware/Rastouille-J1-editable.zip) · [Joystick study](../rastouille-j/README.md)
+**[J1.0 routed 12 HP hardware](../rastouille-j/hardware/README.md)** · [Panel template and assembly guide](../rastouille-j/hardware/review/Rastouille-J-build.pdf) · [Joystick study](../rastouille-j/README.md)
 
 The [dedicated Pico 2 looper](../rastouille-j/hardware/looper/README.md) and browser share a 250 Hz recorder. Record up to 128 seconds, overdub individual axes and recall 12 gestures. Each platform saves its own takes. The [firmware and source](../rastouille-j/hardware/looper/Rastouille-J1-looper.zip) are separate from the CAD package.
 

@@ -10,8 +10,8 @@ from gerbonara import GerberFile, ExcellonFile
 from gerbonara import graphic_objects as go
 from gerbonara.utils import MM
 from klayout import db
-import face
-from geometry import defects
+import face  # Puts tools/ on the path.
+from boardkit.geometry import defects
 
 
 def read(name):

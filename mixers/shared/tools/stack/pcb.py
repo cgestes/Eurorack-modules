@@ -27,8 +27,8 @@ from layout import (
 
 from projects import FOOTPRINTS, MIXERS, footprints
 
-sys.path.insert(0, str(MIXERS.parent / "NLC" / "scripts"))
-import via_rules
+sys.path.insert(0, str(MIXERS.parent / "tools"))
+from boardkit import via_rules
 
 lib = Path(
     os.environ.get(
