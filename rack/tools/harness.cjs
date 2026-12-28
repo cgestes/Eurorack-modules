@@ -18,6 +18,26 @@ function ok(name, pass, detail = '') {
 }
 const near = (a, b, tol) => Math.abs(a - b) <= tol;
 
+/** What the checks do with a page: find a place on it, press it, wait, and photograph it. */
+function on(page) {
+  const box = sel => page.locator(sel).first().boundingBox();
+  const centre = async sel => { const b = await box(sel); return [b.x + b.width / 2, b.y + b.height / 2]; };
+  return {
+    box, centre,
+    shot: async (name, clip) => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '.png'), clip }); },
+    sleep: ms => page.waitForTimeout(ms),
+    jack: (u, j) => centre(`.mod[data-u=${u}] .jk[data-j=${j}]`),
+    /** Press at from, move to to, let go. held() runs before the button is let go. */
+    async drag(from, to, steps = 12, held) {
+      await page.mouse.move(...from);
+      await page.mouse.down();
+      await page.mouse.move(...to, { steps });
+      await held?.();
+      await page.mouse.up();
+    },
+  };
+}
+
 /** Run the checks in body, then report. The exit code is 1 when a check fails or the page logs an error.
     body gets the browser, a context whose first visit finds the fixture, a page of it, and the helpers below. */
 async function run(body, { deviceScaleFactor } = {}) {
@@ -36,25 +56,12 @@ async function run(body, { deviceScaleFactor } = {}) {
     return p;
   };
   const page = watch(await context.newPage());
-  const box = sel => page.locator(sel).first().boundingBox();
-  const centre = async sel => { const b = await box(sel); return [b.x + b.width / 2, b.y + b.height / 2]; };
   await body({
-    browser, context, page, watch, box, centre,
+    browser, context, page, watch, ...on(page),
     answer: text => answers.push(text),
-    shot: async (name, clip) => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '.png'), clip }); },
-    sleep: ms => page.waitForTimeout(ms),
     rack: () => page.evaluate(() => JSON.parse(JSON.stringify(RACK.state.rack))),
     /** The modules of the rack that are selected: their u, sorted, with commas between. */
     selected: () => page.evaluate(() => (RACK.state.sel?.us || []).slice().sort().join()),
-    jack: (u, j) => centre(`.mod[data-u=${u}] .jk[data-j=${j}]`),
-    /** Press at from, move to to, let go. held() runs before the button is let go. */
-    async drag(from, to, steps = 12, held) {
-      await page.mouse.move(...from);
-      await page.mouse.down();
-      await page.mouse.move(...to, { steps });
-      await held?.();
-      await page.mouse.up();
-    },
   });
   ok('no error in the console', errors.length === 0, errors.join(' | '));
   await browser.close();
@@ -63,4 +70,4 @@ async function run(body, { deviceScaleFactor } = {}) {
   process.exit(failed ? 1 : 0);
 }
 
-module.exports = { PAGE, STORE, ok, near, run: (...args) => run(...args).catch(e => { console.error(e); process.exit(1); }) };
+module.exports = { PAGE, STORE, ok, near, on, run: (...args) => run(...args).catch(e => { console.error(e); process.exit(1); }) };

@@ -34,6 +34,7 @@ run(async ({ context, page, shot }) => {
   const ids = await page.locator('#list .mc').evaluateAll(cards => cards.map(c => c.dataset.id));
   ok('Ordered filters across collections', ids.length === modules.size && ids.every(id => modules.has(id)));
   await page.click('#list .mc[data-id=doseur-cv]');
+  await page.click('.toDetails');
   await page.click('#side ' + link);
   await card.waitFor();
   ok('the module opens its lot directly', await search.inputValue() === lot);

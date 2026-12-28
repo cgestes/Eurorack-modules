@@ -601,9 +601,9 @@ run(async ({ context, page, watch, shot, sleep, jack, drag, centre }) => {
   // ------------------------------------------------------------ narrow, and the way from the rack page
   await page.setViewportSize({ width: 760, height: 900 });
   await go('#doseur/bench', 300);
-  const narrow = await page.evaluate(() => ({ wide: document.documentElement.scrollWidth - innerWidth, rack: document.querySelector('#rack').getBoundingClientRect(), side: document.querySelector('#side').getBoundingClientRect() }));
-  ok('on a narrow window the bench sits above the text, and nothing sticks out', narrow.wide <= 0 && narrow.rack.width > 300 && narrow.rack.right <= 760 && narrow.side.top >= narrow.rack.bottom - 1 && narrow.side.width > 300,
-    `rack ${Math.round(narrow.rack.width)} px, side from ${Math.round(narrow.side.top)} px`);
+  const narrow = await page.evaluate(() => ({ wide: document.documentElement.scrollWidth - innerWidth, front: document.querySelector('.mod[data-u=doseur]').getBoundingClientRect(), stage: document.querySelector('#stage').getBoundingClientRect(), side: document.querySelector('#side').getBoundingClientRect() }));
+  ok('on a narrow window the module fills the stage above the text, and nothing sticks out', narrow.wide <= 0 && narrow.front.height > 600 && narrow.front.left >= 0 && narrow.front.right <= 760 && narrow.side.top >= narrow.stage.bottom - 1 && narrow.side.width > 300,
+    `front ${Math.round(narrow.front.width)} by ${Math.round(narrow.front.height)} px`);
   await shot('modules-narrow');
   await page.setViewportSize({ width: 1500, height: 940 });
   await sleep(300);

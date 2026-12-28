@@ -87,9 +87,13 @@ Each of the seven possible tabs has its own address, such as `modules.html#doseu
 
 A module without an engine shows its picture at full height, and both faces of a blank.
 
+The module comes first. When the text would take room from it, as on every bench of a laptop, the side starts closed: **Details** opens and closes it. An address with a tab opens it too. On a phone the text is under the module, a module opens at its front, and Back returns to the place where a page was left.
+
 ### The bench
 
 A module with an engine is live, in a rack of one row: a **Source** on its left and a **Scope** on its right. They are bench instruments, not modules of the collection, and the library of the rack does not have them. Everything else is the rack: the same engines, the same cables, the same knobs.
+
+On a phone the bench is fitted to its module. Swipe for the Source and the Scope, or press their names in the bar. To patch, drag from jack to jack, and hold the finger at the edge to bring in the rest of the bench. Or tap one jack, swipe, and tap the other. Pull a cable off its input to remove it.
 
 - **Source** has an oscillator from 0.05 Hz to 5 kHz in four shapes with level and offset, noise, a clock that gives triggers, gates or 24 pulses a beat, a gate button and a voltage from −10 to +10 V.
 - **Scope** draws four channels, over each other or in lanes. Under its screen it reads the levels and the frequency of each channel, and for a fast signal the level against channel 1 in decibels. A screen wider than half a second scrolls. A narrower one waits for a rising edge of the first channel that is patched.
@@ -268,6 +272,7 @@ The browser checks use headless Chrome to play the rack with the mouse and measu
 - `check-mini.cjs` checks both Mini panels, saved controls, the example, trigger priority, CV mixing and gate timing.
 - `check-joystick.cjs` measures J at the four outputs, exercises the demo, swaps X and J, and checks both layouts. Set `RACK_URL` to check a published copy.
 - `check-cogneuse.cjs` drives the study page and the module in the rack.
+- `check-fit.cjs` holds the size of the modules on a computer, a phone and a tablet, and patches a bench with a finger. It takes thirty seconds.
 - `check-modules.cjs` opens the list and every module of the modules page, reads every document, loads every picture, then sets every experiment up and measures it with the Scope of the bench. It takes a little over three minutes and needs no network: a picture that a README keeps on another site is not fetched.
 
 `check-cogneuse-sound.cjs` needs no browser. It runs the voice of Cogneuse in Node and measures pitch, decays, noise, scanner and jacks in a few seconds. Give it a folder to get the sounds as WAV files.

@@ -150,6 +150,7 @@ run(async ({ browser, context, page, watch, answer, shot, rack, selected, box, c
 
   // A scroll bar of the stage is not the space around the rack: dragging it leaves the selection alone.
   for (let i = 0; i < 4; i++) await page.click('#zoomin');
+  await page.evaluate(() => document.querySelector('#stage').scrollTo(0, 0));     // the zoom kept the middle, and m1 is in the corner
   await click('m1');
   const edge = await box('#stage'), bar = edge.x + edge.width - 6;
   await page.mouse.move(bar, edge.y + 40);

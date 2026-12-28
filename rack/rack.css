@@ -110,9 +110,11 @@ a.btn{text-decoration:none;color:inherit}
 .pick{position:fixed;z-index:9;pointer-events:none;border:1px solid #ffd76a;background:rgba(255,215,106,.12)}
 /* jacks and cables */
 .jk{position:absolute;z-index:5;display:none;left:calc(var(--u)*var(--jx));top:calc(var(--u)*var(--jy));width:calc(var(--u)*8.4);
-  aspect-ratio:1;margin:calc(var(--u)*-4.2) 0 0 calc(var(--u)*-4.2);border-radius:50%;border:0;background:transparent;padding:0;cursor:crosshair}
+  aspect-ratio:1;margin:calc(var(--u)*-4.2) 0 0 calc(var(--u)*-4.2);border-radius:50%;border:0;background:transparent;padding:0;cursor:crosshair;touch-action:none;
+  --ring:0 0 0 max(2px,calc(var(--u)*.7)) #ffd76a,0 0 calc(var(--u)*5) rgba(255,215,106,.7)}
 [data-view="play"] .mod:not(.still) .jk{display:block}
-.jk:hover,.jk.hot{box-shadow:0 0 0 max(2px,calc(var(--u)*.7)) #ffd76a,0 0 calc(var(--u)*5) rgba(255,215,106,.7)}
+.jk.hot,.jk.held{box-shadow:var(--ring)}
+@media (hover:hover){.jk:hover{box-shadow:var(--ring)}}
 .cables{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none;overflow:visible}
 .cables .c{pointer-events:stroke;cursor:pointer}
 [data-view="build"] .cables{opacity:.4}

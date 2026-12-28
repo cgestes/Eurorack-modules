@@ -5,13 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MODUL.ARCORE · Modules</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23101112'/><circle cx='8' cy='8' r='4.2' fill='none' stroke='%23f2c168' stroke-width='1.6'/><circle cx='8' cy='8' r='1.5' fill='%23f2c168'/></svg>">
-<link rel="stylesheet" href="rack.css">
+<link rel="stylesheet" href="rack.css?c5">
 <style>
 /* The modules page. rack.css has the rack, the buttons, the tabs and the cards. */
 :root{--s1:#257de0;--s2:#f47230;--s3:#00b894}
 @media (prefers-color-scheme:dark){:root{--s1:#338ced;--s2:#e76624;--s3:#00a888}}
 .st-bench{--stc:#52a9ff}
-.app{grid-template-columns:minmax(0,1fr) clamp(420px,38vw,620px)}
+.app{grid-template-columns:minmax(0,1fr) clamp(380px,28vw,560px)}
+@media not all and (max-width:900px){
+  .app[data-side="closed"]{grid-template-columns:minmax(0,1fr)}
+  .app[data-side="closed"] .side,.jumps{display:none}
+}
+#crumbs:empty{display:none}
 a.brand{text-decoration:none;color:inherit}
 .app:not([data-page="module"]) .work,.app:not([data-page="module"]) .side,
 .app:not([data-page="list"]) #list,.app:not([data-page="library"]) #library,.app:not([data-page="orders"]) #orders,
@@ -27,7 +32,7 @@ a.brand{text-decoration:none;color:inherit}
 .groups h2{font:700 18px/1 var(--din);letter-spacing:.08em;text-transform:uppercase;margin:28px 0 12px}
 /* The fronts themselves, side by side as in a rack: one row fills the window, all at one scale. --u is the pixels per mm.
    A front wider than the window shrinks to it. Past 1028 px a picture has no more to show. */
-#list{padding:0 14px 48px;scroll-padding:56px 0 12px;--h:clamp(440px,100vh - 148px,1028px)}
+#list{padding:0 14px 48px;scroll-padding:56px 0 12px;--h:clamp(320px,100vh - 148px,1028px)}
 #list .lhead{position:sticky;top:0;z-index:5;margin:0 -14px;padding:8px 14px;background:#101112;border-bottom:1px solid var(--line)}
 #list .groups{container-type:inline-size}
 #list .groups h2{font-size:15px;margin:14px 0 10px}
@@ -126,7 +131,7 @@ a.brand{text-decoration:none;color:inherit}
 }
 @media(max-width:600px){
   [data-page="orders"] .brand{width:100%}
-  [data-page="orders"] .bar :is(#crumbs,.sp){display:none}
+  [data-page="orders"] .bar .sp{display:none}
   #orders .lh,#orders .lh input{width:100%}
   .run header{padding:14px}
   .runMeta{gap:8px 12px}
@@ -152,9 +157,12 @@ a.brand{text-decoration:none;color:inherit}
 #stage,#still{flex:1;min-height:0}
 [data-stage="still"] #stage,[data-stage="bench"] #still{display:none}
 .rl{display:none}
+.case{padding:8px 18px}
 .mod.sel::after{display:none}
-#still{display:flex;align-items:center;justify-content:center;gap:28px;padding:24px;overflow:hidden}
-#still figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+#still{display:flex;align-items:center;gap:28px;padding:24px;overflow:auto hidden}
+#still figure:first-child{margin-left:auto}
+#still figure:last-child{margin-right:auto}
+#still figure{flex:none;margin:0;display:flex;flex-direction:column;align-items:center;gap:12px}
 #still .pic{height:calc(var(--u)*128.5);width:calc(var(--u)*var(--mm));margin:0;border-radius:2px;
   box-shadow:0 0 0 1px rgba(128,128,128,.35),0 12px 40px rgba(0,0,0,.6)}
 #still .pic img{width:100%;height:100%}
@@ -232,8 +240,35 @@ th{color:var(--mute);font-weight:600;white-space:nowrap}
 .values{margin-top:8px;font-size:12px}
 .values summary{cursor:pointer;color:var(--mute)}
 @media (max-width:900px){
-  .work{height:78vh}
+  /* the stage takes the window, and the name of the module shows under it */
+  .work{height:max(460px,100vh - 84px);height:max(460px,100svh - 84px)}
   #library{padding:16px}
+  .case{padding:6px 12px}
+  #still{padding:14px;gap:14px}
+  #stage,#still{overflow-x:scroll}   /* a scroll bar that came and went with the size of the module would change that size again */
+  .toDetails{display:none}
+  .benchbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .benchbar>*{flex:none}
+}
+@media (max-width:600px){
+  /* 92 mm across, so that an 8 HP and a 10 HP front stand side by side */
+  .mc{--u:min((100cqw - 4px)/92,100cqw/var(--mm))}
+  .app:not([data-page="orders"]) .brand b,[data-page="module"] .bar>.btn{display:none}
+  .bar{gap:5px;padding:8px 14px}   /* the name and four links in one line */
+  .bar .btn{padding:0 7px}
+  .brand{font-size:16px}
+  .bar .btn.sq{padding:0}
+  #list .lh{gap:6px}
+  #list .lh input{flex:1 0 100%}
+  #list .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px;width:calc(100% + 28px)}
+}
+@media (max-width:380px){.brand{font-size:14px}.bar .btn{padding:0 5px}}
+/* for a finger */
+@media (pointer:coarse){
+  .btn,.seg button{height:36px}
+  .btn.sq{width:36px}
+  .lh input,#orders .lh input{height:36px;font-size:16px}
+  #list .tabs button,#library .tabs button,.side .tabs a{padding:7px 12px}
 }
 </style>
 </head>
@@ -264,7 +299,7 @@ th{color:var(--mute);font-weight:600;white-space:nowrap}
 
 <script src="modules.js?c4"></script>
 <script src="docs/index.js?c3"></script>
-<script src="rack.js?c5"></script>
+<script src="rack.js?c6"></script>
 <script src="functional/doseur-map.js"></script>
 <script src="functional/doseur.js?c2"></script>
 <script src="functional/standin.js"></script>
@@ -275,7 +310,7 @@ th{color:var(--mute);font-weight:600;white-space:nowrap}
 <script src="functional/mini-duo.js"></script>
 <script src="functional/cogneuse.js"></script>
 <script src="functional/bench.js"></script>
-<script src="focus.js?c6"></script>
+<script src="focus.js?c7"></script>
 <script src="focus/doseur.js"></script>
 <script src="focus/tapage.js"></script>
 <script src="focus/rastouille.js"></script>

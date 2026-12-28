@@ -8,8 +8,8 @@ window.RACK = (() => {
 const C = window.RACK_CATALOGUE;
 const HP = 5.08;            // mm per HP
 const PH = 128.5;           // panel height, mm
-const TOP = 12, PAD = 4;    // mm: the strip above each row for its label, and the margin under the last row
-const PITCH = PH + TOP;     // row to row, mm
+const PAD = 4;              // mm: the margin under the last row
+let TOP, PITCH;             // mm: the strip above each row for its label, and row to row. mountRack() sets both
 const NS = 'http://www.w3.org/2000/svg';
 const STORE = 'modul.arcore.rack.v1';
 const COLORS = ['#f0c04a', '#ee7a3c', '#ea5a7c', '#52a9ff', '#a184ff', '#5fd0a0', '#ece8dc', '#ff9ecb'];
@@ -20,6 +20,8 @@ const WIDTHS = [42, 60, 84, 104, 126, 168];
 const $ = (q, root = document) => root.querySelector(q);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const clone = v => JSON.parse(JSON.stringify(v));
+/** A narrow window scrolls as a whole. The style sheets have the same width. */
+const narrow = () => matchMedia('(max-width:900px)').matches;
 
 function make(ns, tag, attrs, kids) {
   const e = ns ? document.createElementNS(ns, tag) : document.createElement(tag);
@@ -85,6 +87,7 @@ function inspected() {
   return { its, it, id: it?.id ?? sel?.id };
 }
 const colorOf = c => COLORS[c % COLORS.length];
+const nextColor = () => rack.cables.length % COLORS.length;
 
 /** A rack from storage, a file or a link, with every field in the shape the page relies on.
     It throws when there is no rack in it. Modules the catalogue does not know are left out. */
@@ -233,6 +236,7 @@ function settle() {
   for (const u of Object.keys(rack.ctl)) if (!item(u)) delete rack.ctl[u];
   if (sel?.us) sel = selOf(sel.us.filter(item));
   linked = link();
+  letGo();
   save();
   render();
   if (audio.on) buildGraph();
@@ -462,11 +466,12 @@ const hw = {
 let rackEl, cablesEl;
 const rowEls = [];
 
+/** A narrow window has no room for a whole bench. It gets the module the bench is named after, and the rest is a swipe away. */
+const subject = () => host && narrow() ? item(rack.name) : undefined;
 function fitScale() {
-  const stage = $('#stage');
-  const narrow = matchMedia('(max-width:900px)').matches;
-  const w = (stage.clientWidth - 36) / rackW();
-  const h = narrow ? w : (stage.clientHeight - 36) / rackH();
+  const stage = $('#stage'), one = subject(), { paddingLeft, paddingTop } = getComputedStyle(rackEl.parentNode);     // the same on both sides
+  const w = (stage.clientWidth - 2 * parseFloat(paddingLeft)) / (one ? hpOf(one) * HP : rackW());
+  const h = narrow() && !one ? w : (stage.clientHeight - 2 * parseFloat(paddingTop)) / rackH();
   return clamp(Math.min(w, h), 1.1, 8);
 }
 /** Size the rack on screen. The style sheet does the rest from --u, the pixels per mm. */
@@ -478,6 +483,16 @@ function scale() {
 }
 /** Tell every front that the zoom or its neighbours may have changed. */
 function layoutViews() { for (const rec of mods.values()) rec.view?.layout?.(); }
+/** What is in the middle of the stage, in mm. */
+function middle() {
+  const r = $('#stage').getBoundingClientRect();
+  return rackPoint({ clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 });
+}
+/** Scroll the stage sideways until this module is in the middle. */
+function show(u, behavior) {
+  const it = item(u);
+  $('#stage').scrollBy({ left: (leftOf(it) + hpOf(it) * HP / 2 - middle().x) * uPx, behavior });
+}
 
 /** The picture of a front. In the rack an engine may draw the moving parts itself, over a picture without them. */
 const picture = (m, it, bare) => `panels/${m.id}${it?.flip ? '-rev' : bare && m.bare && engines[m.engine] ? '-bare' : ''}.webp`;
@@ -822,18 +837,19 @@ function toast(text) {
 // ---------------------------------------------------------------- drags
 
 /** Follow the pointer from a press until it is released. Under `slop` pixels of travel it stays a click:
-    neither move nor done is called, but click. */
+    neither move nor done is called, but click. done(false) says that the system took the pointer away: nothing was dropped. */
 function follow(e, slop, move, done, click) {
-  const stop = new AbortController(), on = { signal: stop.signal };
+  const stop = new AbortController();
+  // Another finger is not this pointer.
+  const on = (type, fn) => addEventListener(type, ev => { if (ev.pointerId === e.pointerId) fn(ev); }, { signal: stop.signal });
   let moved = false;
-  addEventListener('pointermove', ev => {
+  on('pointermove', ev => {
     if (!moved && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < slop) return;
     moved = true;
     move(ev);
-  }, on);
-  const end = () => { stop.abort(); (moved ? done : click)?.(); };
-  addEventListener('pointerup', end, on);
-  addEventListener('pointercancel', end, on);
+  });
+  on('pointerup', () => { stop.abort(); if (moved) done?.(true); else click?.(); });
+  on('pointercancel', () => { stop.abort(); if (moved) done?.(false); });
 }
 /** Where the pointer is in the rack, in mm. */
 function rackPoint(ev) {
@@ -870,10 +886,11 @@ function trackDrag(e, its, grabMm, click) {
     ghosts.classList.toggle('float', !to);
     ghosts.style.transform = to ? `translate(calc(var(--u)*${to.hp * HP}),calc(var(--u)*${to.rows * PITCH}))`
       : `translate(${ev.clientX - (leftOf(lead) + grabMm) * uPx}px,${ev.clientY - (topOf(lead) + PH / 2) * uPx}px)`;
-  }, () => {
+  }, dropped => {
     document.body.style.cursor = '';
     ghosts.remove();
     for (const it of its) mods.get(it.u)?.el.classList.remove('dragging');
+    if (!dropped) return;
     if (!to) return fresh ? toast('Drop it on a free part of a row') : null;
     if (fresh) return addModule(lead.id, { row: to.rows, x: to.hp });
     moveItems(its.map(i => i.u), to.rows, to.hp);
@@ -896,40 +913,90 @@ const cableAt = (u, j) => rack.cables.findIndex(c => c.b[0] === u && c.b[1] === 
 /** The jack under a point. Cables lie on top of the jacks they are plugged into, so look through them. */
 const jackAt = (x, y) => document.elementsFromPoint(x, y).find(e => e.classList.contains('jk')) || null;
 const jackOfButton = b => [b.closest('.mod').dataset.u, b.dataset.j];
+/** A finger is wider than a jack: the nearest one of this direction, up to 26 pixels away. */
+function jackNear(x, y, dir) {
+  let near = null, least = 26;
+  for (const b of rackEl.querySelectorAll(`.mod:not(.still) .jk[data-dir="${dir}"]`)) {
+    const r = b.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y);
+    if (d < least) { near = b; least = d; }
+  }
+  return near;
+}
+/** Plug a cable from an output into an input, in place of the one that is there. */
+function plug(a, b, c) {
+  const there = cableAt(...b);                    // one cable per input
+  if (there >= 0) rack.cables.splice(there, 1);
+  rack.cables.push({ a, b, c });
+}
+/** By touch a cable also goes from one tap to the next, so the bench can be swiped in between. The first jack is held until then.
+    A second tap on it lets it go, and so does any change of the rack. */
+function tapJack(btn) {
+  const was = rackEl.querySelector('.jk.held');
+  letGo();
+  if (was === btn) return;
+  if (was && was.dataset.dir !== btn.dataset.dir) {
+    const [a, b] = (btn.dataset.dir === 'in' ? [was, btn] : [btn, was]).map(jackOfButton);
+    return change(() => plug(a, b, nextColor()));
+  }
+  btn.classList.add('held');
+}
+function letGo() { rackEl.querySelector('.jk.held')?.classList.remove('held'); }
 
 /** Drag a cable from a press on a jack. The rack changes once, when the cable is dropped. */
 function trackCable(e, btn) {
-  const dir = btn.dataset.dir, held = dir === 'in' ? cableAt(...jackOfButton(btn)) : -1;
   // Pulling on a patched input moves that end of its cable.
-  const from = held >= 0 ? { end: rack.cables[held].a, dir: 'out' } : { end: jackOfButton(btn), dir };
-  const color = held >= 0 ? rack.cables[held].c : rack.cables.length % COLORS.length;
-  let hot = null, loose = null;
+  const old = btn.dataset.dir === 'in' ? rack.cables[cableAt(...jackOfButton(btn))] : undefined;
+  const end = old ? old.a : jackOfButton(btn), want = old || btn.dataset.dir === 'out' ? 'in' : 'out', color = old ? old.c : nextColor();
+  const touch = e.pointerType === 'touch', stage = $('#stage'), EDGE = 44;
+  let hot = null, loose = null, hidden = null, last = null, frame = 0;
   const light = jack => {
     if (jack === hot) return;
     hot?.classList.remove('hot');
     (hot = jack)?.classList.add('hot');
   };
-  follow(e, 4, ev => {
+  /** Draw the loose cable up to the pointer. Returns whether that is right on a jack it fits. */
+  const draw = ev => {
     if (!loose) {
-      cablesEl.querySelector(`.c[data-i="${held}"]`)?.parentNode.remove();
+      letGo();
+      // Hidden, not taken out: a finger that pressed on the cable itself goes on reporting to it.
+      hidden = cablesEl.querySelector(`.c[data-i="${rack.cables.indexOf(old)}"]`)?.parentNode;
+      if (hidden) hidden.style.display = 'none';
       cablesEl.append(loose = sv('g'));
     }
-    const jack = jackAt(ev.clientX, ev.clientY);
-    light(jack?.dataset.dir === from.dir ? null : jack);
-    loose.replaceChildren(drawCable(jackPos(from.end), rackPoint(ev), COLORS[color]));
-  }, () => {
-    const to = hot && jackOfButton(hot);
+    const jack = jackAt(ev.clientX, ev.clientY), on = jack?.dataset.dir === want;
+    light(on ? jack : touch ? jackNear(ev.clientX, ev.clientY, want) : null);
+    loose.replaceChildren(drawCable(jackPos(end), rackPoint(ev), colorOf(color)));
+    return on;
+  };
+  // A finger at the edge of the stage brings the rest of the rack in, for as long as it stays there and there is more.
+  const pan = () => {
+    frame = 0;
+    const r = stage.getBoundingClientRect(), x = last.clientX, was = stage.scrollLeft;
+    stage.scrollLeft += clamp(Math.min(0, x - r.left - EDGE) + Math.max(0, x - r.right + EDGE), -EDGE, EDGE) / 4;
+    if (stage.scrollLeft === was) return;
+    frame = requestAnimationFrame(pan);
+    draw(last);
+  };
+  follow(e, touch ? 8 : 4, ev => {
+    const on = draw(last = ev);
+    if (!touch) return;
+    // A finger that has found its jack stays on it, even at the edge.
+    if (on) { cancelAnimationFrame(frame); frame = 0; } else frame ||= requestAnimationFrame(pan);
+  }, dropped => {
+    cancelAnimationFrame(frame);
+    const to = dropped && hot && jackOfButton(hot);
     light(null);
-    if (!to && held < 0) return loose.remove();       // a new cable dropped on nothing
+    if (!dropped || (!to && !old)) {        // taken away by the system, or a new cable dropped on nothing
+      loose.remove();
+      if (hidden) hidden.style.display = '';
+      return;
+    }
     change(() => {
-      if (held >= 0) rack.cables.splice(held, 1);
-      if (!to) return;
-      const [a, b] = from.dir === 'out' ? [from.end, to] : [to, from.end];
-      const there = cableAt(...b);                    // one cable per input
-      if (there >= 0) rack.cables.splice(there, 1);
-      rack.cables.push({ a, b, c: color });
+      rack.cables = rack.cables.filter(c => c !== old);
+      if (to) plug(...(want === 'in' ? [end, to] : [to, end]), color);
     });
-  });
+    if (!to && touch) toast('Cable unplugged');
+  }, () => { if (touch) tapJack(btn); });
 }
 
 // ---------------------------------------------------------------- sound
@@ -1182,10 +1249,14 @@ function setView(v) {
 }
 /** Zoom to this many pixels per mm, or fit the window when none is given. */
 function setZoom(px) {
+  const was = middle();       // it stays there
   fit = !px;
   if (px) uPx = clamp(px, 1.1, 8);
   scale();
+  const is = middle();
+  $('#stage').scrollBy((was.x - is.x) * uPx, (was.y - is.y) * uPx);
   layoutViews();
+  if (fit && subject()) show(rack.name);
   renderHeader();
 }
 
@@ -1211,6 +1282,11 @@ function wireRack() {
     const lead = item(u), its = [lead, ...picked().filter(i => i !== lead)];
     trackDrag(e, its, (e.clientX - m.getBoundingClientRect().left) / uPx, () => { if (!more) select(one); });
   });
+  // A finger on a jack patches and does not scroll. The style of the jack says so too, but a cable that is plugged in lies over it.
+  rackEl.parentNode.addEventListener('touchstart', e => {
+    const t = e.changedTouches[0];
+    if (view === 'play' && jackAt(t.clientX, t.clientY)) e.preventDefault();
+  }, { passive: false });
   rackEl.addEventListener('click', e => { const b = e.target.closest('.rm'); if (b) removeItems([b.closest('.mod').dataset.u]); });
   rackEl.addEventListener('dblclick', e => {
     const c = e.target.closest('.c');
@@ -1241,7 +1317,12 @@ function wireRack() {
     const [rows, hp] = step, by = rows ? nearestRoom(its, rows, 0) : hp;
     if (by != null) moveItems(sel.us, rows, by);
   });
-  new ResizeObserver(() => { if (fit) { scale(); layoutViews(); } }).observe($('#stage'));
+  new ResizeObserver(() => {
+    if (!fit) return;
+    scale();
+    layoutViews();
+    if (subject()) show(rack.name);
+  }).observe($('#stage'));
 }
 
 /** The header, the library and the inspector of the rack page, and the racks another tab saves. */
@@ -1317,8 +1398,10 @@ function wirePage() {
   });
 }
 
-/** Take the #rack of the page, inside its #stage. */
-function mountRack() {
+/** Take the #rack of the page, inside its #stage. top is the strip above each row, in mm. */
+function mountRack(top = 12) {
+  TOP = top;
+  PITCH = PH + TOP;
   rackEl = $('#rack');
   document.body.insertAdjacentHTML('beforeend', HW_DEFS);
   for (const [k, v] of Object.entries({ hpmm: HP, ph: PH, top: TOP, pitch: PITCH })) rackEl.style.setProperty('--' + k, v);
@@ -1345,27 +1428,37 @@ function start() {
 
 /** One rack inside another page, always in Play: the page has #rack in #stage under an element with data-view="play",
     and #toast. It draws what it shows around the rack in page.render(), keeps the rack in page.save(rack), and hears
-    of every control a hand moves in page.control(u, key, value). */
+    of every control a hand moves in page.control(u, key, value). A narrow window is fitted to the module that the rack
+    is named after. */
 function bench(page) {
   const empty = () => ({ rows: 1, hp: 1, items: [] });
   host = page;
   view = 'play';
   rack = tidy(empty());       // nothing on the bench until open()
-  mountRack();
+  mountRack(4);               // a row without a label gives the room to its modules
   return {
     /** Put this rack on the bench, or clear the bench. Every front is made again, with its engine. */
-    open(next = empty()) { undo.length = redo.length = 0; sel = null; openRack(next); },
+    open(next = empty()) {
+      undo.length = redo.length = 0;
+      sel = null;
+      openRack(next);
+      if (subject()) show(rack.name);
+    },
     /** Change the rack on the bench, as one step for undo. fn gets the rack. */
     change(fn) { change(() => fn(rack)); },
     /** Switch the sound on or off. Resolves to whether it runs: the page is told when the browser refuses. */
     power: async on => on ? switchOn() : (powerOff(), false),
     /** Zoom to this many pixels per mm, or fit the stage when none is given. */
     zoom: setZoom,
+    /** The pixels per mm that would fit the stage as it is now. */
+    fits: fitScale,
+    /** Bring the module with this u to the middle of the stage. behavior is the one of scrollBy(). */
+    show,
   };
 }
 
 return {
-  start, bench, hw, el, sv, clamp, HP, PH, signal, embed, rackCounts, partsLink,
+  start, bench, hw, el, sv, clamp, narrow, HP, PH, signal, embed, rackCounts, partsLink,
   // What the modules page shows the way the rack does.
   COLORS, STAGE, ladder, toast, patchList, panelWidth, ordered, runDate, runStatus, orderInfo,
   /** Called by rack/vendor/<name>.js with the source of a player page. */

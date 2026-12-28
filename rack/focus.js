@@ -5,7 +5,7 @@ window.FOCUS = (() => {
 'use strict';
 
 const C = window.RACK_CATALOGUE, SHELF = window.RACK_DOCS || {};
-const { el, sv, clamp, HP, PH } = RACK;
+const { el, sv, clamp, narrow, HP, PH } = RACK;
 const STORE = 'modul.arcore.bench.v1';
 const GAP = 1;                  // HP between the module and each instrument of its bench
 const SERIES = ['var(--s1)', 'var(--s2)', 'var(--s3)'];
@@ -25,6 +25,8 @@ let at = { id: null, tab: 'about', sub: '' };       // the module on the stage, 
 let benches = {};               // module id -> { rack, experiment }: each bench as it was left
 let mounted = [];               // the views on screen: { update() }
 let query = '', shelf = 'all';
+let details = false, chosen = null;     // whether the side is open, and what the Details button last asked for
+let listAt = 0, placing = 0;    // where the list was left on a narrow window, and the timer of place()
 
 // ---------------------------------------------------------------- what a module has
 
@@ -324,6 +326,7 @@ async function setUp(m, x) {
   const more = RACK.state.rack.items.map(i => i.id).filter(id => cat(id)?.expands);
   benches[m.id] = { experiment: x.id };
   bench.open(withExperiment(m, x, more));
+  if (narrow()) $('.work').scrollIntoView({ behavior: 'smooth' });
   await bench.power(true);
 }
 
@@ -332,24 +335,26 @@ function toggleExpander(m, id) {
   // The one that is added goes first: it takes the seat of an expander that sat where it has to.
   const next = benchRack(m, new Set(fitted.includes(id) ? fitted.filter(i => i !== id) : [id, ...fitted]));
   bench.change(rack => { rack.items = next.items; rack.hp = next.hp; });
+  if (narrow()) bench.show(onBench(id) ? id : m.id);
 }
 
 function renderBenchBar() {
   const m = cat(at.id), bar = $('#benchbar');
   if (!m || !hasBench(m)) return bar.replaceChildren();
-  const s = RACK.state, { expanders } = family(m), on = s.audio.on;
+  const s = RACK.state, { expanders } = family(m), on = s.audio.on, gear = engine({ engine: 'bench' }).modules;
   bar.replaceChildren(
     el('button', { class: `btn${on ? ' on' : ''}`, id: 'power', title: 'Start or stop the sound', text: on ? '⏻ Sound on' : '⏻ Power',
       onclick: () => bench.power(!on) }),
+    el('span', { class: 'seg jumps' }, s.rack.items.map(({ u, id }) => el('button', { 'data-jumpto': u, text: (cat(id) || gear[id]).name, onclick: () => bench.show(u, 'smooth') }))),
     el('span', { class: 'grp' },
       el('button', { class: 'btn sq', title: 'Zoom out', text: '−', onclick: () => bench.zoom(RACK.state.unit / 1.25) }),
-      el('button', { class: `btn${s.fit ? ' pri' : ''}`, title: 'Fit the bench in the window', text: 'Fit', onclick: () => bench.zoom() }),
+      el('button', { class: `btn${s.fit ? ' pri' : ''}`, title: narrow() ? 'Fit the module in the window' : 'Fit the bench in the window', text: 'Fit', onclick: () => bench.zoom() }),
       el('button', { class: 'btn sq', title: 'Zoom in', text: '+', onclick: () => bench.zoom(RACK.state.unit * 1.25) })),
     ...expanders.filter(x => x.id !== m.id && !(m.expands && sameSeat(m, x))).map(x => el('button', { class: `btn${onBench(x.id) ? ' pri' : ''}`, 'data-with': x.id,
       title: onBench(x.id) ? `Take ${x.name} off the bench` : `Put ${x.name} on the bench`, text: `${onBench(x.id) ? '✓' : '+'} ${x.name}`, onclick: () => toggleExpander(m, x.id) })),
     el('span', { class: 'sp' }),
     el('button', { class: 'btn', title: 'Pull every cable', text: 'Unplug all', disabled: !s.rack.cables.length, onclick: () => bench.change(rack => { rack.cables = []; }) }),
-    el('span', { class: 'lbl', text: 'Drag from jack to jack to patch.' }));
+    el('span', { class: 'lbl', text: matchMedia('(pointer:coarse)').matches ? 'Drag from jack to jack, or tap one and then the other.' : 'Drag from jack to jack to patch.' }));
 }
 
 // ---------------------------------------------------------------- the stage of a module without an engine
@@ -370,14 +375,19 @@ function renderStill(m) {
   const box = $('#still');
   box.replaceChildren(face(m), m.reverse ? face(m, true) : '');
   fitStill();
+  box.scrollLeft = 0;             // at the front, whichever face the last one was left on
 }
-/** Size the pictures to the stage: --u is the pixels per mm, as in a rack. */
+/** Size the pictures to the stage: --u is the pixels per mm, as in a rack. Returns it. */
 function fitStill() {
   const box = $('#still'), pics = [...box.querySelectorAll('.pic')];
   if (!pics.length || !box.clientWidth) return;
-  const mm = pics.reduce((n, p) => n + +p.style.getPropertyValue('--mm'), 0);
-  const u = Math.min((box.clientWidth - 48 - 28 * (pics.length - 1)) / mm, (box.clientHeight - 84) / PH);
-  box.style.setProperty('--u', `${clamp(u, 1, 9)}px`);
+  const { paddingLeft, columnGap } = getComputedStyle(box), pad = 2 * parseFloat(paddingLeft), n = pics.length;
+  const mm = +pics[0].style.getPropertyValue('--mm');             // both faces are as wide
+  // Side by side where there is room. On a narrow window each face takes the width, and the other one is a swipe away.
+  const across = narrow() ? (box.clientWidth - pad - 20) / mm : (box.clientWidth - pad - parseFloat(columnGap) * (n - 1)) / (n * mm);
+  const u = clamp(Math.min(across, (box.clientHeight - pad - 36) / PH), 1, 9);
+  box.style.setProperty('--u', `${u}px`);
+  return u;
 }
 
 /** Ring a place of a front, on the bench or on its picture: fractions of its width and height. Nothing takes it off. */
@@ -602,12 +612,13 @@ function panel(m) {
 
 function document_(m) {
   const list = SHELF[m.id].docs, id = list.some(d => d[0] === at.sub) ? at.sub : list[0][0], box = el('div', { class: 'md doc' }, el('p', { class: 'empty', text: 'Loading…' }));
-  loadDoc(id).then(d => {
-    box.replaceChildren(
-      el('p', { class: 'from' }, 'From ', el('code', { text: d.source }), ` in ${d.repo}${d.branch === 'main' ? '' : `, branch ${d.branch}`}, ${d.state}, copied ${d.copied}. `,
-        d.url && el('a', { href: d.url, target: '_blank', rel: 'noopener', text: 'Open on GitHub ↗' })),
-      md(d.md));
-  }, err => box.replaceChildren(el('p', { class: 'empty', text: err.message })));
+  const draw = d => box.replaceChildren(
+    el('p', { class: 'from' }, 'From ', el('code', { text: d.source }), ` in ${d.repo}${d.branch === 'main' ? '' : `, branch ${d.branch}`}, ${d.state}, copied ${d.copied}. `,
+      d.url && el('a', { href: d.url, target: '_blank', rel: 'noopener', text: 'Open on GitHub ↗' })),
+    md(d.md));
+  // One that was read before is there at once: Back needs the height of the page to return to its place.
+  if (docs[id]) draw(docs[id]);
+  else loadDoc(id).then(draw, err => box.replaceChildren(el('p', { class: 'empty', text: err.message })));
   return [
     list.length > 1 && el('div', { class: 'tabs' }, list.map(([d, name]) => el('a', { class: d === id ? 'on' : null, href: `#${m.id}/doc/${d}`, text: name }))),
     box,
@@ -690,8 +701,17 @@ function renderList() {
 
 function renderBar() {
   const m = cat(at.id), i = C.modules.indexOf(m), n = C.modules.length;
+  $('#app').dataset.side = details ? 'open' : 'closed';           // a narrow window has the side under the stage, always
   const step = (d, text, title) => { const to = C.modules[(i + d + n) % n]; return el('a', { class: 'btn sq', href: `#${to.id}`, title: `${title}: ${to.name}`, text }); };
-  $('#crumbs').replaceChildren(...(m ? [el('a', { class: 'btn', href: '#', text: '‹ All modules' }), el('span', { class: 'grp' }, step(-1, '‹', 'Previous'), step(1, '›', 'Next'))] : []));
+  $('#crumbs').replaceChildren(...(m ? [el('a', { class: 'btn', href: '#', text: '‹ All modules' }), el('span', { class: 'grp' }, step(-1, '‹', 'Previous'), step(1, '›', 'Next')),
+    el('button', { class: `btn toDetails${details ? ' pri' : ''}`, 'aria-expanded': String(details), title: 'Show or hide the text beside the module', text: 'Details',
+      onclick: () => { details = chosen = !details; renderBar(); $('.toDetails').focus(); } })] : []));
+}
+/** Whether a module stands as tall with the side open as without it. If not, the module goes first. */
+function roomy(m) {
+  if (narrow()) return false;     // the text is under the module there. Turned on its side, a tablet starts with the module
+  const tall = side => { $('#app').dataset.side = side; return hasBench(m) ? bench.fits() : fitStill(); };
+  return tall('open') >= tall('closed');
 }
 
 function showList(id, sub) {
@@ -703,7 +723,7 @@ function showList(id, sub) {
   renderBar();
   if (page === 'orders') renderOrders(sub);
   else if (page === 'library') renderLibrary();
-  else renderList();
+  else if (!$('#list').firstChild) renderList();      // it draws itself again when the search or the shelf changes
 }
 function showModule(m, tab, sub) {
   const arrives = at.id !== m.id;
@@ -717,19 +737,30 @@ function showModule(m, tab, sub) {
     if (hasBench(m)) { $('#still').replaceChildren(); bench.open(benchOf(m)); }
     else { bench.open(); renderStill(m); }
   }
+  // An address with a tab asks for the side. Without one it opens when there is room, or as the button left it.
+  if (arrives || tab) details = !!tab || (chosen ?? roomy(m));
   renderBar();
   renderBenchBar();
   renderSide();
 }
+/** On a narrow window the page scrolls as a whole. Each entry of the history keeps the place where it was left,
+    because the browser goes back to it before the page it belongs to is drawn. */
+function place() {
+  clearTimeout(placing);
+  history.replaceState({ y: scrollY }, '');
+  if ($('#app').dataset.page === 'list') listAt = scrollY;
+}
 function route() {
+  clearTimeout(placing);          // it was for the page that is left
   let address = '';
   try { address = decodeURIComponent(location.hash.slice(1)); } catch { /* not an address of this page: the list */ }
-  const [id, tab, sub] = address.split('/'), m = cat(id);
+  const [id, tab, sub] = address.split('/'), m = cat(id), arrives = m && at.id !== m.id, y = history.state?.y;
   if (m) showModule(m, tab, sub); else showList(id, address.slice(id.length + 1));
-  if (matchMedia('(max-width:900px)').matches) {
-    if (m && tab === 'prototypes') $('#side').scrollIntoView();
-    else if (!m) window.scrollTo(0, 0);
-  }
+  if (!narrow()) return;
+  // Back and Forward return to where the page was read. Otherwise a module opens at its front, a tab at its text, and the list where it was left.
+  if (y != null) window.scrollTo(0, y);
+  else if (m && tab && (arrives || tab === 'prototypes')) $('#side').scrollIntoView();
+  else if (arrives || !m) window.scrollTo(0, $('#app').dataset.page === 'list' ? listAt : 0);
 }
 
 function start() {
@@ -753,6 +784,7 @@ function start() {
   });
   // A picture opens large, and a link to a heading scrolls to it: the address belongs to the page.
   document.addEventListener('click', e => {
+    if (e.target.closest('a[href^="#"]')) place();
     const big = $('#lightbox');
     if (e.target.closest('#lightbox')) return big.replaceChildren();
     const img = e.target.closest('img.zoom'), jump = e.target.closest('a[data-jump]');
@@ -768,6 +800,7 @@ function start() {
   });
   addEventListener('keydown', e => { if (e.key === 'Escape') $('#lightbox').replaceChildren(); });
   addEventListener('hashchange', route);
+  addEventListener('scroll', () => { clearTimeout(placing); placing = setTimeout(place, 200); }, { passive: true });
   new ResizeObserver(fitStill).observe($('#still'));
   route();
 }
