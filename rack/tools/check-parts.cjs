@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Exercise the offline workflow without touching real browser storage or purchasing anything.
-const { PAGE, run, ok } = require('./harness.cjs');
+const { PAGE, STORE, run, ok } = require('./harness.cjs');
 const fs = require('node:fs/promises');
 
-run(async ({ page, context, shot }) => {
+run(async ({ page, context, shot, watch }) => {
   await context.setOffline(true);
   page.setDefaultTimeout(5000);
   const open = async sel => { await page.click(sel); await page.waitForSelector('#picker[open]'); };
@@ -23,6 +23,19 @@ run(async ({ page, context, shot }) => {
   await page.click('header a[href="parts.html"]');
   await page.waitForSelector('#overview .stat');
   ok('Parts opens offline from the rack', await page.isVisible('#edit'));
+  await open('#edit');
+  await page.click('#apply');
+  ok('applying an unchanged selection keeps the repository plan', await page.isDisabled('#undo') &&
+    await page.textContent('#saved') === 'Repository plan');
+  ok('From rack skips invalid and duplicate items just like the rack', await page.evaluate(key => {
+    const raw = localStorage.getItem(key), db = JSON.parse(raw);
+    const before = RACK.rackCounts(), items = db.racks[db.current].items;
+    items.push(items[0], null);
+    try {
+      localStorage.setItem(key, JSON.stringify(db));
+      return JSON.stringify(before) === JSON.stringify(RACK.rackCounts());
+    } finally { localStorage.setItem(key, raw); }
+  }, STORE));
   await open('#fromRack');
   ok('rack lists unsupported modules for review', await page.isVisible('#missing') && (await page.innerText('#missing')).includes('Rastouille X'));
   await page.click('#cancel');
@@ -35,6 +48,25 @@ run(async ({ page, context, shot }) => {
   ok('December batch includes 3,730 board parts and 65 build supplies', await stats() === '3,795/0/0/3,795' &&
     (await page.innerText('#results')).includes('3,730 board parts') && await page.locator('.item').count() === 127);
   ok('the mixer dual-gang and shared jack totals agree', await n('mixA10K') === 95 && await n('PJ301M12') === 295);
+  const buildCount = page.locator('#selected [data-module=doseur] input');
+  await buildCount.fill('9');
+  await page.click('#selected [data-module=doseur] .more');
+  ok('first plus click after typing increments the new quantity', await buildCount.inputValue() === '10');
+  await page.click('#undo');
+  await page.click('#undo');
+  await buildCount.fill('0');
+  await page.click('#selected [data-module=doseur-send] .more');
+  ok('zeroing a row keeps the click on the next module', await buildCount.count() === 0 &&
+    await page.inputValue('#selected [data-module=doseur-send] input') === '6');
+  await page.click('#undo');
+  await page.click('#undo');
+  await page.getByRole('button', { name: 'Stock', exact: true }).click();
+  await input('PJ301M12', 0).fill('256');
+  await input('PJ301M12', 0).press('Tab');
+  ok('editing a sorted row keeps Tab inside the row', await input('PJ301M12', 1).evaluate(e => document.activeElement === e));
+  await input('PJ301M12', 1).blur();
+  ok('stock is sorted again on leaving the row', await page.locator('.item').first().getAttribute('data-part') === 'PJ301M12');
+  await page.click('#undo');
   await tab('factory');
   ok('factory placements are read-only and excluded', await page.locator('.item').count() === 49 &&
     (await page.innerText('#results')).includes('4,845') && await page.locator('#list input').count() === 0 && await stats() === '3,795/0/0/3,795');
@@ -63,6 +95,8 @@ run(async ({ page, context, shot }) => {
   ok('restores quantities across reload', await page.locator('.item').count() === 1 && await n('mixA10K') === 68);
   await row('mixA10K').locator('.part').click();
   await page.getByLabel('Quantity received').fill('7');
+  await row('mixA10K').getByLabel('Purchase note').fill('=test, batch "one" · seven received');
+  ok('editing a note preserves a pending partial receipt', await page.getByLabel('Quantity received').inputValue() === '7');
   await page.getByText('Move to stock').click();
   ok('partial receipt moves units once', await stats() === '3,795/12/15/3,768');
   await clickAction('mixA10K');
@@ -87,7 +121,9 @@ run(async ({ page, context, shot }) => {
   ok('editing an existing build cannot accidentally double it', !(await page.isVisible('#add')));
   await page.click('#clear');
   await page.click('#mix');
-  await page.click('#choices [data-module=doseur-send] .more');
+  await page.fill('#choices [data-module=doseur-send] input', '3');
+  await page.click('#choices [data-module=doseur-send] .less');
+  ok('picker applies a typed count and a single minus click', await page.textContent('#pickCount') === '4 modules');
   await page.click('#apply');
   ok('repeat Send and CV share their parts', await n('mixA10K', '.num') === 37 && await n('PJ301M12') === 38 && await n('mixA10K') === 0);
   await open('#edit');
@@ -128,4 +164,35 @@ run(async ({ page, context, shot }) => {
   ok('inspector passes the two selected modules', (await page.textContent('#pickCount')) === '2 modules');
   await page.click('#apply');
   ok('the clock pair aggregates 25 jacks', await n('PJ301M12') === 25);
+
+  const store = 'modul.arcore.parts.v1';
+  await page.waitForFunction(() => document.querySelector('#saved').textContent !== 'Saving…');
+  const other = watch(await context.newPage());
+  await other.goto(page.url());
+  await input('PJ301M12', 0).fill('16');
+  await other.waitForFunction(() => document.querySelector('[data-part=PJ301M12] input').value === '16', null, { timeout: 3000 });
+  ok('other tabs follow saved stock changes', await other.isDisabled('#undo'));
+  // Hold back notifications in one tab so an edit predictably races a newer saved plan.
+  await other.addInitScript(() => window.addEventListener('storage', e => e.stopImmediatePropagation()));
+  await other.goto(page.url());
+  await input('PJ301M12', 0).fill('18');
+  await page.waitForFunction(() => document.querySelector('#saved').textContent === 'Saved locally');
+  await other.locator('[data-part=PJ301M12] .grid input').first().fill('9');
+  await other.waitForSelector('#warning:not([hidden])', { timeout: 3000 });
+  ok('a stale tab keeps its edit for export without overwriting newer stock',
+    await other.textContent('#saved') === 'Session only' &&
+    await other.locator('[data-part=PJ301M12] .grid input').first().inputValue() === '9' &&
+    await page.evaluate(k => JSON.parse(localStorage.getItem(k)).plan.parts.PJ301M12.stock === 18, store));
+  await other.close();
+  await page.evaluate(k => window.dispatchEvent(new StorageEvent('storage', { key: k, newValue: null })), store);
+  ok('late storage events cannot reverse a newer save', await input('PJ301M12', 0).inputValue() === '18');
+  await page.evaluate(k => {
+    const prior = { version: 1, modules: { rat: 2 }, parts: {} };
+    localStorage.setItem(k, JSON.stringify({ plan: prior, base: prior }));
+  }, store);
+  await page.reload();
+  ok('a previously reset plan follows the current repository default', await page.evaluate(() =>
+    document.querySelector('#saved').textContent === 'Repository plan' &&
+    Object.entries(RACK_PARTS.plan.modules).every(([id, n]) =>
+      document.querySelector('#selected [data-module="' + id + '"] input')?.valueAsNumber === n)));
 });

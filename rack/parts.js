@@ -18,12 +18,17 @@ const link = (href, text) => el('a', { href, text, target: '_blank', rel: 'noope
 const face = id => el('img', { alt: '', src: 'panels/' + id + (catalogue.get(id).bare ? '-bare' : '') + '.webp' });
 const store = 'modul.arcore.parts.v1';
 const record = x => x && typeof x === 'object' && !Array.isArray(x);
+// The picker and JSON imports can list the same modules or purchases in a different order.
+function same(a, b) {
+  return a === b || (record(a) && record(b) && Object.keys(a).length === Object.keys(b).length &&
+    Object.keys(a).every(k => Object.hasOwn(b, k) && same(a[k], b[k])));
+}
 const whole = (n, max) => Number.isInteger(n) && n >= 0 && n <= max;
 const editable = p => p.scope !== 'Factory';
 const standard = p => p.scope === 'Board' || p.scope === 'Build';
 const undo = [];
 let editing;
-let plan = structuredClone(baseline), writable = true, saved = false, draft;
+let plan = structuredClone(baseline), writable = true, snapshot = null, pending = false, draft;
 let view = 'build', sort = '', direction = 1, expanded = null, timer;
 const views = { build: 'Build', buy: 'To buy', ordered: 'On order', stock: 'In stock', extras: 'Extras', factory: 'Factory' };
 
@@ -50,15 +55,13 @@ function warn(text) {
   $('#warning').hidden = !text;
 }
 function restore(raw) {
-  if (!raw) {
-    plan = structuredClone(baseline);
-    saved = false;
-    return;
-  }
-  const local = JSON.parse(raw);
-  plan = validate(local.plan);
-  saved = true;
-  if (JSON.stringify(local.base) !== JSON.stringify(baseline) && JSON.stringify(plan) !== JSON.stringify(baseline))
+  const local = raw && JSON.parse(raw);
+  // An old browser copy that was reset or undone to its original base has no edits to preserve.
+  const clean = raw === null || (local?.base && same(local.plan, local.base));
+  plan = clean ? structuredClone(baseline) : validate(local.plan);
+  snapshot = raw;
+  warn('');
+  if (!clean && !same(local.base, baseline) && !same(plan, baseline))
     warn('The repository plan changed. Your browser copy is still open. Save a JSON backup before switching plans.');
 }
 try { restore(localStorage.getItem(store)); }
@@ -75,28 +78,54 @@ function notify(text, canUndo = false) {
   box.hidden = false;
   timer = setTimeout(() => { box.hidden = true; }, 3600);
 }
-function save() {
-  if (writable) {
-    try {
-      localStorage.setItem(store, JSON.stringify({ plan, base: baseline }));
-      saved = true;
-    } catch { writable = false; warn('Browser storage is unavailable. Save a JSON copy before leaving.'); }
-  }
-  $('#saved').textContent = !writable ? 'Session only' : saved ? 'Saved locally' : 'Repository plan';
+function status() {
+  $('#saved').textContent = !writable ? 'Session only' : pending ? 'Saving…' :
+    same(plan, baseline) ? 'Repository plan' : 'Saved locally';
   $('#undo').disabled = !undo.length;
+}
+function sessionOnly(reason) {
+  pending = writable = false;
+  warn(reason + ' This tab is session only. Save a JSON copy before leaving.');
+  notify('Changes in this tab are unsaved. Export a JSON copy.');
+  status();
+}
+function persist() {
+  pending = false;
+  try {
+    if (localStorage.getItem(store) !== snapshot) {
+      sessionOnly('Another tab saved a newer plan. Your edit is still here.');
+      return;
+    }
+    const raw = same(plan, baseline) ? null : JSON.stringify({ plan, base: baseline });
+    if (raw === null) localStorage.removeItem(store);
+    else localStorage.setItem(store, raw);
+    snapshot = raw;
+    status();
+  } catch { sessionOnly('Browser storage is unavailable.'); }
+}
+function save() {
+  if (!writable || pending) return status();
+  // Serialize the read/check/write across tabs. Coalesce keystrokes while waiting for the lock.
+  if (!navigator.locks) return persist();
+  pending = true;
+  status();
+  navigator.locks.request(store, persist).catch(() => sessionOnly('Browser storage is unavailable.'));
 }
 function change(edit, message, field) {
   const next = structuredClone(plan);
   edit(next);
   try { validate(next); } catch (e) { notify(e.message); render(); return; }
-  if (JSON.stringify(next) === JSON.stringify(plan)) return;
+  if (same(next, plan)) return;
   if (!field || field !== editing) undo.push(plan);
   editing = field;
   if (undo.length > 60) undo.shift();
   plan = next;
   $('#message').hidden = true;
   save();
-  if (field) renderList(field.closest('.item'));
+  if (field?.closest('.step')) {
+    renderBuild(true);
+    renderList();
+  } else if (field) renderList(field.closest('.item'));
   else render();
   if (message) notify(message, true);
 }
@@ -108,18 +137,24 @@ function revert() {
   render();
 }
 $('#undo').onclick = revert;
-window.addEventListener('storage', e => {
-  if (e.key !== store || !writable) return;
+function refresh() {
+  if (!writable || pending) return;
   try {
-    restore(e.newValue);
+    // Queued storage events may describe an older write than the one on disk.
+    const raw = localStorage.getItem(store);
+    if (raw === snapshot) return;
+    const counts = plan.modules;
+    restore(raw);
     undo.length = 0;
+    if ($('#picker').open && !same(counts, plan.modules)) $('#picker').close();
     render();
     notify('Updated from another tab.');
-  } catch { warn('Another tab saved an unreadable plan. Save a copy before editing.'); }
-});
+  } catch { sessionOnly('Could not read the other tab’s plan.'); }
+}
+window.addEventListener('storage', e => { if (e.key === store || e.key === null) refresh(); });
+window.addEventListener('pageshow', refresh);
 
-// Commit build quantities on blur. Stock and order fields also save while typing.
-function quantity(label, n, max, commit) {
+function quantity(label, n, max) {
   let initial = n;
   const input = el('input', { type: 'number', min: 0, max, step: 1, inputmode: 'numeric', value: n,
     'aria-label': label, onfocus: () => { initial = input.valueAsNumber; input.select(); }, onkeydown: e => {
@@ -131,22 +166,30 @@ function quantity(label, n, max, commit) {
       }
       if (e.key === 'Enter') input.blur();
     } });
-  input.onchange = () => {
-    const value = input.valueAsNumber;
-    if (!whole(value, max)) {
-      input.value = n;
-      if (input.closest('dialog')) input.focus();
-      else notify('Enter a whole number from 0 to ' + num(max) + '.');
-    } else if (value !== n) commit(value);
-  };
   return input;
 }
 function adjust(id, n, commit) {
   const name = nameOf(id);
-  return el('span', { class: 'step' },
-    button('−', () => commit(n - 1), '', { class: 'less', disabled: !n, 'aria-label': 'Remove one ' + name }),
-    quantity(name + ' quantity', n, 999, commit),
-    button('+', () => commit(n + 1), '', { class: 'more', disabled: n === 999, 'aria-label': 'Add one ' + name }));
+  const input = quantity(name + ' quantity', n, 999);
+  const less = button('−', () => update(n - 1), '', { class: 'less', disabled: !n, 'aria-label': 'Remove one ' + name });
+  const more = button('+', () => update(n + 1), '', { class: 'more', disabled: n === 999, 'aria-label': 'Add one ' + name });
+  function update(value, field) {
+    if (value === n || !whole(value, 999)) return;
+    n = value;
+    if (!field) input.value = n;
+    less.disabled = !n;
+    more.disabled = n === 999;
+    commit(n, field);
+  }
+  // Keep the controls mounted as the user types, including when clicking + straight afterwards.
+  input.oninput = () => update(input.valueAsNumber, input);
+  input.onchange = () => {
+    if (!whole(input.valueAsNumber, 999)) {
+      input.value = n;
+      if (!input.closest('dialog')) notify('Enter a whole number from 0 to 999.');
+    }
+  };
+  return el('span', { class: 'step' }, less, input, more);
 }
 function assign(counts, id, n) {
   if (n) counts[id] = n;
@@ -158,16 +201,15 @@ function moduleList(counts, picking) {
     const members = ids.filter(id => modules[id].group === group && (picking || counts[id]) &&
       (nameOf(id) + ' ' + group + ' ' + modules[id].desc).toLowerCase().includes(q));
     if (!members.length) continue;
-    const section = el('section', {}, el('h3', { class: 'section-title' }, group,
+    const section = el('section', { 'data-group': group }, el('h3', { class: 'section-title' }, group,
       !picking && el('small', { text: amount(sum(members.map(id => counts[id])), 'module') })));
     for (const id of members) {
       const row = el('div', { class: 'build-row', 'data-module': id }, picking && face(id),
         picking ? el('span', { class: 'name' }, nameOf(id), el('small', { text: modules[id].desc }))
           : el('a', { href: 'modules.html#' + id, text: nameOf(id), title: modules[id].desc }));
-      const commit = n => {
-        if (!picking) return change(p => assign(p.modules, id, n));
+      const commit = (n, field) => {
+        if (!picking) return change(p => assign(p.modules, id, n), null, field);
         assign(draft, id, n);
-        row.lastChild.replaceWith(adjust(id, n, commit));
         pickCount();
       };
       row.append(adjust(id, counts[id] || 0, commit));
@@ -177,7 +219,7 @@ function moduleList(counts, picking) {
   }
   return nodes;
 }
-function renderBuild() {
+function renderBuild(typing = false) {
   const selected = groups.flatMap(group => ids.filter(id => modules[id].group === group && plan.modules[id]));
   $('#count').textContent = amount(total(plan.modules), 'module');
   $('#fronts').replaceChildren(...(selected.length ? selected.map(id => {
@@ -186,9 +228,41 @@ function renderBuild() {
     img.style.flex = catalogue.get(id).hp || 8;
     return img;
   }) : [el('span', { text: 'Choose a module to start' })]));
-  $('#selected').replaceChildren(...moduleList(plan.modules, false));
+  if (typing) {
+    for (const section of document.querySelectorAll('#selected section')) {
+      const members = selected.filter(id => modules[id].group === section.dataset.group);
+      section.querySelector('small').textContent = amount(sum(members.map(id => plan.modules[id])), 'module');
+    }
+  } else $('#selected').replaceChildren(...moduleList(plan.modules, false));
   $('#sources').replaceChildren(...selected.map(id => link(modules[id].url, nameOf(id) + ' · ' + modules[id].desc + ' ↗')));
 }
+// Moving or deleting a row between pointerdown and click swallows the click on the next row.
+let deferredMoves;
+window.addEventListener('pointerdown', () => { deferredMoves ??= []; }, true);
+function finishPointer() {
+  for (const move of deferredMoves || []) setTimeout(move);
+  deferredMoves = null;
+}
+window.addEventListener('pointerup', finishPointer);
+window.addEventListener('pointercancel', finishPointer);
+function onRowExit(list, selector, settle) {
+  $(list).addEventListener('focusout', e => {
+    editing = null;
+    const row = e.target.closest(selector);
+    if (!row || row.contains(e.relatedTarget)) return;
+    const move = () => {
+      if (row.isConnected && !row.contains(document.activeElement)) settle(row);
+    };
+    if (deferredMoves) deferredMoves.push(move);
+    else move();
+  });
+}
+onRowExit('#selected', '.build-row', row => {
+  if (plan.modules[row.dataset.module]) return;
+  const section = row.parentNode;
+  row.remove();
+  if (!section.querySelector('.build-row')) section.remove();
+});
 
 // Pick from the catalogue, a live rack selection or a recorded fabrication run. Preview before applying.
 function pickCount() {
@@ -309,11 +383,11 @@ function details(x) {
     el('label', {}, 'Purchase note', input),
     detailActions(x)));
 }
-function detailActions(x) {
+function detailActions(x, received = '') {
   const box = el('div', { class: 'detail-actions' },
     button(x.include ? 'Exclude from build' : 'Include in build', () => setPart(x.id, { include: !x.include }, 'Inclusion updated.')));
   if (x.ordered) {
-    const n = el('input', { type: 'number', min: 1, max: x.ordered, value: x.ordered, required: true,
+    const n = el('input', { type: 'number', min: 1, max: x.ordered, value: received, placeholder: 'Qty', required: true,
       'aria-label': 'Quantity received', inputmode: 'numeric' });
     box.append(el('div', { class: 'line partial' }, n, button('Move to stock', () => {
       if (n.reportValidity()) receiveQuantity(x, n.valueAsNumber);
@@ -423,8 +497,10 @@ function renderList(keep) {
     const balance = keep.querySelector('.balance');
     balance.textContent = x.include ? num(x.buy) : '—';
     balance.classList.toggle('buy', !!x.buy);
+    keep.querySelector('.part em').textContent = x.p.family + (x.note ? ' • note' : '');
     keep.querySelector('.action').replaceChildren(action(x));
-    keep.querySelector('.detail-actions')?.replaceWith(detailActions(x));
+    const actions = keep.querySelector('.detail-actions');
+    if (actions) actions.replaceWith(detailActions(x, actions.querySelector('input')?.value));
     keep.classList.toggle('outside', !visible.includes(x));
     return;
   }
@@ -432,17 +508,20 @@ function renderList(keep) {
     [el('div', { class: 'empty' }, noRows, button('Back to build', () => { resetFilters(); renderList(); }))]));
 }
 function render() {
-  $('#saved').textContent = !writable ? 'Session only' : saved ? 'Saved locally' : 'Repository plan';
-  $('#undo').disabled = !undo.length;
+  status();
   renderBuild();
   renderList();
 }
-$('#list').addEventListener('focusout', e => {
-  editing = null;
-  const row = e.target.closest('.outside');
-  if (row && !row.contains(e.relatedTarget)) {
+// Wait for the user to leave the row before moving it. Keep the next input and its focus intact.
+onRowExit('#list', '.item', row => {
+  if (row.classList.contains('outside')) {
     row.remove();
     if (!$('#list .item')) renderList();
+  } else if (['stock', 'ordered', 'buy'].includes(sort)) {
+    const order = filtered(lines()).map(x => x.id);
+    const next = order[order.indexOf(row.dataset.part) + 1];
+    if (row.nextElementSibling?.dataset.part !== next)
+      $('#list').insertBefore(row, next ? $('#list [data-part="' + CSS.escape(next) + '"]') : null);
   }
 });
 function showTop() {

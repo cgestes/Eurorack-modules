@@ -58,6 +58,8 @@ The app also reads the ten NLC manual assembly lists, Tapage and Nocturne hand a
 
 Browser edits save locally. **Export CSV** downloads visible rows. **Save / load** makes a JSON backup of the whole plan or restores one, including parts outside the current filter. Separate browsers and the hosted and local copies have separate storage. If the repository plan changes, back up your edits before choosing **Load repository plan**.
 
+Tabs in the same browser normally pick up each other’s saved changes. If two edits overlap, the tab marked **Session only** keeps its changes in memory. Save its JSON before closing, then reconcile those changes with the saved plan. Loading a JSON file replaces the whole plan. An unchanged or reset build follows the next repository update automatically.
+
 To make a JSON export the next shared plan, use the commands below. The published app includes the saved notes. Remove any private information before committing.
 
 ```sh

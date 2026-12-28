@@ -119,7 +119,7 @@ function loadDb() {
 function rackCounts(items) {
   if (!items) {
     const saved = loadDb();
-    items = saved.racks[saved.current].items;
+    items = tidy(saved.racks[saved.current]).items;
   }
   const counts = Object.create(null);
   for (const { id } of items) counts[id] = (counts[id] || 0) + 1;
