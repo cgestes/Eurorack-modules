@@ -18,6 +18,7 @@ try{
    parts:m.parts})));
  for(const m of measures){
    const parts=m.parts;
+   assert(parts.filter(p=>p.type==='knob'&&p.id<12).every(p=>p.d===11));
    for(const [type,count] of Object.entries({knob:20,key:6,lever:3,jack:10})){
      assert.deepEqual(parts.filter(p=>p.type===type).map(p=>p.id).sort((a,b)=>a-b),Array.from({length:count},(_,i)=>i));
    }
@@ -42,6 +43,21 @@ try{
    }
    console.log(m.hp,'HP',m.w,'mm. Caps, plugs, switches to knobs, keys to plugs',m.caps,m.plugs,m.lever,m.keys);
  }
+ await page.click('#sends');
+ const paired=await page.evaluate(()=>models.filter(m=>m.byLayer).map(m=>({hp:m.hp,parts:m.parts})));
+ assert.deepEqual(paired.map(m=>m.hp),[22,18]);
+ for(const m of paired){
+   const original=measures.find(t=>t.hp===m.hp);
+   // The six physical positions stay fixed and the two banks interleave.
+   for(const type of ['key','knob']){
+     const offset=type==='key'?0:14;
+     const order=parts=>parts.filter(p=>p.type===type&&p.id>=offset).sort((a,b)=>a.x-b.x);
+     const positions=parts=>order(parts).map(({x,y,d})=>[x,y,d]);
+     assert.deepEqual(positions(m.parts),positions(original.parts));
+     assert.deepEqual(order(m.parts).map(p=>p.id-offset),[0,3,1,4,2,5]);
+   }
+ }
+ await page.click('#sends');
  fs.writeFileSync(output+'/measurements.json',JSON.stringify(measures));
  assert.equal(await page.locator('article:visible').count(),3);
  await page.click('#reference');
@@ -107,6 +123,8 @@ try{
  await page.addStyleTag({content:'main,#panels{width:auto;display:block;padding:0;overflow:visible} article{width:calc(var(--mm) * 14px)}.face{border-radius:0;box-shadow:none}h2,.info,.copy,.measures{display:none}'});
  await page.setViewportSize({width:2100,height:2000});
  for(const m of measures)await page.locator('#hp'+m.hp+' svg').screenshot({path:output+'/'+m.hp+'.png'});
+ await page.evaluate(()=>document.querySelector('#sends').click());
+ for(const m of paired)await page.locator('#hp'+m.hp+' svg').screenshot({path:output+'/'+m.hp+'-pairs.png'});
  assert.deepEqual(errors,[]);
  console.log('Offline Chrome OK on all four layouts, twelve switch combinations, plug simulation, mouse, keys, mobile and print.');
 }finally{await browser.close()}

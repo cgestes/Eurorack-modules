@@ -72,14 +72,26 @@ aside{margin:12px 0;border-radius:6px}
 .total b{color:#98e8d0}
 .zoomed .pair{width:calc(var(--width) * 5px)}
 @media(max-width:600px){#device .paired{padding:9px}#device .total{font-size:13px}}
+#orientations{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}
+#orientations strong{font:600 12px var(--mono);letter-spacing:.04em;margin-right:6px}
+#orientations button{min-height:32px}
+#device article{background:#242526}
+#device .total b,#device h2 span,#device dd:last-child,#device .pick{color:#f2c168}
+#device .fracas text{font-family:"DIN Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;letter-spacing:.11px}
+@media(max-width:550px){#orientations button{font-size:11px;padding:0 6px}}
 </style>
 </head>
 <body><main>
 <header>
-<h1>BAMBAM <span>Core widths</span></h1>
+<h1>BAMBAM <span>Core + Fracas</span></h1>
 <nav id="sizes" aria-label="Compare Core widths">
-<button data-hp="0" aria-pressed="true">Compare</button>
+<button data-hp="0" aria-pressed="true">Compare widths</button>
 <button data-hp="48">48 HP</button><button data-hp="42">42 HP</button><button data-hp="36">36 HP</button>
 <span>Originals</span><button data-hp="54">54 HP</button><button data-hp="40">40 HP</button>
 </nav>
 </header>
+<nav id="orientations" aria-label="42 HP voice layout">
+<strong>42 HP · A / B / C</strong>
+<button data-layout="rows">Rows</button><button data-layout="columns">Columns</button>
+<button data-layout="blocks">Voice blocks</button><button data-layout="compare">Compare layouts</button>
+</nav>

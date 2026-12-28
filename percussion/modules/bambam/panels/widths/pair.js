@@ -1,8 +1,8 @@
 // Adapt the Fracas width drawings to the paired player's live switch and shaft state.
 const fracasFace=(()=>{
   /* FRACAS DRAWING */
-  return (hp,patch,controls)=>{
-    const geom=layout(hp);
+  return (hp,patch,controls,byLayer=false,keyId)=>{
+    const geom=layout(hp,byLayer);
     const fx=controls.filter(c=>c.plate===1);
     modes.splice(0,3,+patch.fonderie,+patch.splitGrind,+patch.sagRoute);
     plugged=patched;
@@ -39,7 +39,8 @@ const fracasFace=(()=>{
       return '<g transform="translate('+x+' '+y+')" class="control" data-n="'+n+'" data-type="'+c.type+'" aria-label="'+nameOf(part)+'" tabindex="0" '+attrs+'>'+content+hit+target+'</g>';
     }
     const dim=linked?'':'<rect width="100%" height="100%" fill="#132323ca"/>'+text(geom.mid,65,'LINK OPEN',6,'white');
-    return '<svg class="face fracas" viewBox="0 0 '+geom.w+' 128.5" aria-label="Fracas '+hp+' HP">'+
+    const svg='<svg class="face fracas" viewBox="0 0 '+geom.w+' 128.5" aria-label="Fracas '+hp+' HP">'+
       hardware(geom)+'<g'+(linked?'':' inert style="pointer-events:none"')+'>'+geom.parts.map(draw).join('')+'</g>'+dim+'</svg>';
+    return svg.replace(/(id="|url\(#)(steel|knob)(\d+)/g,(_,prefix,id,num)=>prefix+id+num+'-'+keyId);
   };
 })();

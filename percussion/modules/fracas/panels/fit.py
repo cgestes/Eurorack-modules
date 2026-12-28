@@ -1,4 +1,4 @@
-"""Build four A4 grip tests from the Chrome renders produced by check.cjs."""
+"""Build six A4 grip tests from the Chrome renders produced by check.cjs."""
 from pathlib import Path
 import json
 from reportlab.lib.colors import HexColor
@@ -28,22 +28,26 @@ def line(x,y,x1,y1,color=soft,weight=.6):
     c.setLineWidth(weight)
     c.line(x*mm,(297-y)*mm,x1*mm,(297-y1)*mm)
 details={
-    24:('Six sends at their original diameter. All ten sockets stay in one row.','11 mm caps and 8 mm trims. Test the narrow spaces between plug bodies.'),
-    22:('Three switches move up with SAG and Time. Six full-size sends stay together.','13 mm SAG and Time, 11 mm main caps and sends, 8 mm trims. Check the keys above the CV cables.'),
-    18:('Fold and Grind each use two columns. The three centre switches share a small space.','11 mm main caps, 8 mm sends and trims. Check that the labels stay visible with a hand on the switches.'),
-    28:('Compare the existing positions with each of the narrower panels.','11 mm caps and 8 mm trims. Use both outer sockets and try the same moves beside another module.')
+    24:('Six sends at their original diameter. All ten sockets stay in one row.','11 mm caps throughout. Test the narrow spaces between plug bodies.'),
+    22:('Three switches move up with SAG and Time. Six full-size sends stay together.','13 mm SAG and Time, 11 mm effect and send caps. Check the keys above the CV cables.'),
+    18:('Fold and Grind each use two columns. The three centre switches share a small space.','11 mm main caps, 8 mm sends. Check that the labels stay visible with a hand on the switches.'),
+    28:('Compare the existing positions with each of the narrower panels.','11 mm caps throughout. Use both outer sockets and try the same moves beside another module.')
 }
+cards += [dict(m, paired=True, title='Voice sends', test='Turn B Fold and B Grind together. Tap the two keys below to compare the returns.')
+          for m in cards if m['hp'] in (22,18)]
 for i,m in enumerate(cards,1):
     hp=m['hp']
     text(15,16,'MODUL.ARCORE    /    FRACAS    /    PAPER FIT',9,'Courier-Bold',green)
-    text(195,16,f'3U    /    1:1    /    0{i} OF 04',9,'Courier-Bold',soft,'right')
+    text(195,16,f'3U    /    1:1    /    0{i} OF 06',9,'Courier-Bold',soft,'right')
     line(15,20,195,20)
     text(15,32,f"{hp} HP   /   {m['title']}",21,'Helvetica-Bold')
     text(195,31,f"{hp+54} HP with Scope    /    {hp+40} HP with Compact",10,'Helvetica-Bold',green,'right')
-    text(15,40,details[hp][0],10.75)
+    paired=m.get('paired',False)
+    text(15,40,'Pair the Fold and Grind sends for each voice. F and G switch the sends independently.' if paired else details[hp][0],10.75)
     w=m['w']
     x,y=(210-w)/2,52
-    c.drawImage(str(base/f'{hp}.png'),x*mm,(297-y-128.5)*mm,width=w*mm,height=128.5*mm,mask='auto')
+    image=f'{hp}-pairs.png' if paired else f'{hp}.png'
+    c.drawImage(str(base/image),x*mm,(297-y-128.5)*mm,width=w*mm,height=128.5*mm,mask='auto')
     for u,dx in [(x,-1),(x+w,1)]:
         for v,dy in [(y,-1),(y+128.5,1)]:
             line(u+dx*.75,v,u+dx*4,v)
@@ -69,10 +73,10 @@ for i,m in enumerate(cards,1):
     c.showPage()
 c.save()
 pages=PdfReader(file).pages
-assert len(pages)==4
+assert len(pages)==len(cards)==6
 for m,page in zip(cards,pages):
     assert f"{m['hp']} HP" in page.extract_text()
     assert abs(page.mediabox.width/mm-210)<.01 and abs(page.mediabox.height/mm-297)<.01
     mats=[v for v,op in page.get_contents().operations if op==b'cm' and v[0]>100]
     assert len(mats)==1 and abs(float(mats[0][0])/mm-m['w'])<.01 and abs(float(mats[0][3])/mm-128.5)<.01
-print('All four panel heights and widths match the 1:1 design to 0.01 mm.')
+print('All six panel heights and widths match the 1:1 design to 0.01 mm.')

@@ -10,7 +10,13 @@ The [panel study](../bambam/panels/README.md) includes the 28 HP front and earli
 
 ## Can Fracas be narrower?
 
-[Compare three layouts](../../prototypes/fracas-widths.html) · [Print the four A4 fit sheets](panels/output/pdf/Fracas-widths.pdf) · [View the drawings together](panels/output/Fracas-widths.png)
+[Compare three layouts](../../prototypes/fracas-widths.html) · [Print the six A4 fit sheets](panels/output/pdf/Fracas-widths.pdf) · [View the drawings together](panels/output/Fracas-widths.png)
+
+[Try the 64 HP pair](../../prototypes/bambam-widths.html?layout=blocks&fx=22) · [Compare the three voice layouts](../../prototypes/bambam-widths.html?layout=compare)
+
+Bite and Teeth use the same 11 mm caps as Heat and Tone on every front. Classic keeps those caps for Bias and Res. The only 8 mm Fracas pots are the six sends on the 18 HP study.
+
+Choose **Pair sends by voice** on the comparison page to put Fold and Grind side by side for A, B and C on the 22 and 18 HP panels. The F and G keys below each pair keep separate routing and gain settings. The 24 and 28 HP panels retain separate banks around SAG. Pages 5 and 6 show the paired sends at full size.
 
 The new 24, 22 and 18 HP proposals keep the two SAG pots, three switches, six independent sends and all ten jacks. The silent comparison moves the same controls on every panel. The playable pair above still uses the original 28 HP and earlier 24 HP fronts.
 

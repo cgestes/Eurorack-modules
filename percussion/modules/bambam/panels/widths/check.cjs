@@ -60,7 +60,11 @@ function geometry(q,ref){
   await page.goto(url);
   await page.waitForSelector('#device .trace');
   const models=await page.evaluate(()=>coreStudies.map(layout));
-  const stats=models.map(q=>({hp:q.hp,w:q.width,...q.config,gaps:geometry(q,models[3])}));
+  const measure=q=>({hp:q.hp,w:q.width,...q.config,gaps:geometry(q,models[3]),
+    macro:q.controls.find(c=>c.dial==='macro').d});
+  const stats=models.map(measure);
+  const variants=(await page.evaluate(()=>arrangements.map(a=>layout(at42(a))))).map(measure);
+  assert.deepEqual(variants.map(v=>v.macro),[15,13,15]);
   const plate=n=>page.locator('article[data-size="'+n+'"]');
   const ctl=(hp,name)=>plate(hp).locator('.control[aria-label="'+name+'"]');
   const byType=(hp,type)=>plate(hp).locator('svg:not(.fracas) [data-type="'+type+'"]');
@@ -75,7 +79,7 @@ function geometry(q,ref){
   const heights=await page.locator('#device .face').evaluateAll(ns=>ns.map(n=>n.getBoundingClientRect().height));
   assert.equal(heights.length,3);
   assert(Math.max(...heights)-Math.min(...heights)<.1);
-  const textClashes=await page.evaluate(()=>{
+  const textClashes=()=>page.evaluate(()=>{
     const overlap=[];
     for(const panel of document.querySelectorAll('#device article')){
       const words=[...panel.querySelectorAll('svg text')].filter(e=>!e.closest('.screen'));
@@ -87,7 +91,7 @@ function geometry(q,ref){
     }
     return overlap;
   });
-  assert.deepEqual(textClashes,[]);
+  assert.deepEqual(await textClashes(),[]);
   for(const hp of [48,42,36]){
     assert.equal(await byType(hp,'pot').count(),22);
     assert.equal(await byType(hp,'jack').count(),16);
@@ -148,6 +152,34 @@ function geometry(q,ref){
   assert.notEqual(await page.evaluate(()=>routes(0)[1]),send);
   await page.click('#link');assert(!await page.evaluate(()=>linked));
   await page.click('#link');
+  const orient=flow=>page.click('#orientations [data-layout="'+flow+'"]');
+  const face=flow=>page.locator('article[data-orientation="'+flow+'"]');
+  const snapshot=()=>page.evaluate(()=>JSON.stringify([p,slots,shafts,view,bank,edit]));
+  const original=await snapshot();
+  for(const mode of ['columns','rows','blocks','compare']){
+    await orient(mode);
+    assert.equal(await snapshot(),original);
+    assert(await page.evaluate(()=>running));
+    assert.equal(await page.locator('#device .fracas').count(),mode==='compare'?3:1);
+  }
+  for(const fx of [18,24,28,22]){
+    await page.selectOption('#partner',String(fx));
+    assert.equal(await page.locator('#device .fracas .control').count(),3*39);
+    assert.deepEqual(await textClashes(),[]);
+    assert.equal(await snapshot(),original);
+  }
+  const bGrind='[aria-label="Grind · B Send"]';
+  await face('columns').locator(bGrind).press('ArrowDown');
+  assert.notEqual(await snapshot(),original);
+  const values=await page.locator('#device '+bGrind).evaluateAll(ns=>ns.map(n=>n.getAttribute('aria-valuenow')));
+  assert.equal(values.length,3);
+  assert.equal(new Set(values).size,1);
+  const route=await page.evaluate(()=>routes(1)[2]);
+  await face('blocks').locator('[aria-label="B Grind"]').click();
+  assert.notEqual(await page.evaluate(()=>routes(1)[2]),route);
+  const old=await length();
+  await drag(face('blocks').locator('[aria-label="Punch · length"]'),-20);
+  assert.notEqual(await length(),old);
   await page.click('#repeat');
   assert(!await page.evaluate(()=>running));
   await page.setViewportSize({width:390,height:844});
@@ -155,31 +187,57 @@ function geometry(q,ref){
     await select(hp);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobile '+hp);
   }
+  for(const mode of ['rows','columns','blocks','compare']){
+    await orient(mode);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobile '+mode);
+  }
   await page.reload();
   await page.waitForSelector('#device .trace');
-  await page.emulateMedia({media:'print'});
-  await page.evaluate(()=>printSheets());
-  const sheets=await page.locator('#sheet .face').evaluateAll(ns=>ns.map(n=>{
-    const b=n.getBoundingClientRect();return [b.width,b.height].map(v=>v*25.4/96)
-  }));
-  assert.equal(sheets.length,5);
-  sheets.forEach(([w,h],i)=>assert(Math.abs(w-stats[i].w)<.02&&Math.abs(h-128.5)<.02));
-  await page.emulateMedia({media:'screen'});
+  async function checkPrint(drawings){
+    await page.emulateMedia({media:'print'});
+    await page.evaluate(()=>printSheets());
+    const sheets=await page.locator('#sheet .face').evaluateAll(ns=>ns.map(n=>{
+      const b=n.getBoundingClientRect();return [b.width,b.height].map(v=>v*25.4/96)
+    }));
+    assert.equal(sheets.length,drawings.length);
+    sheets.forEach(([w,h],i)=>assert(Math.abs(w-drawings[i].w)<.02&&Math.abs(h-128.5)<.02));
+    await page.emulateMedia({media:'screen'});
+    if(!write)return;
+    await page.setViewportSize({width:3000,height:1690});
+    const style=await page.addStyleTag({content:'main{display:none!important}#sheet{display:block}.proof{margin:0}.proof>div{width:auto!important}.proof svg.face{height:1285px;width:auto;overflow:hidden}'});
+    for(const [i,m] of drawings.entries()){
+      if(m.flow==='rows')continue; // Already covered by the 42 HP width sheet.
+      await page.locator('#sheet svg.face').nth(i).screenshot({path:path.join(out,(m.flow||m.hp)+'.png')});
+    }
+    await style.evaluate(e=>e.remove());
+  }
   if(write){
     fs.mkdirSync(out,{recursive:true});
     await page.setViewportSize({width:1520,height:1090});
     await page.mouse.move(0,0);
     await page.locator('#device').screenshot({path:path.join(out,'compare.png')});
+  }
+  await checkPrint(stats);
+  if(write){
+    await page.setViewportSize({width:1520,height:1090});
     await select(42);
     await plate(42).screenshot({path:path.join(out,'pair.png')});
-    await page.setViewportSize({width:3000,height:1690});
-    await page.addStyleTag({content:'main{display:none!important}#sheet{display:block}.proof{margin:0}.proof>div{width:auto!important}.proof svg.face{height:1285px;width:auto;overflow:hidden}'});
-    for(const [i,m] of stats.entries()){
-      await page.locator('#sheet svg.face').nth(i).screenshot({path:path.join(out,m.hp+'.png')});
-    }
-    fs.writeFileSync(path.join(out,'measurements.json'),JSON.stringify(stats));
   }
+  await page.goto(url+'?layout=compare&fx=22');
+  await page.waitForSelector('#device .trace');
+  const switches=face('rows').locator('[data-type="switch"]');
+  for(let i=0;i<2;i++)await switches.nth(i).click();
+  assert(await page.evaluate(()=>p.fonderie&&p.splitGrind));
+  assert.equal(await page.locator('#device .fracas .outputTag').count(),6);
+  assert.equal(await page.locator('#device .identity').count(),6);
+  if(write){
+    await page.mouse.move(0,0);
+    await page.locator('#device').screenshot({path:path.join(out,'layouts.png')});
+    await face('blocks').screenshot({path:path.join(out,'pair-blocks.png')});
+  }
+  await checkPrint(variants);
+  if(write)fs.writeFileSync(path.join(out,'measurements.json'),JSON.stringify([...stats,...variants.slice(1)]));
   assert.deepEqual(errors,[]);
-  console.log('Offline Chrome passed. 3 proposals, 2 references, 20 pairings, audio, knobs, assignment, numeric entry, mobile and print.');
+  console.log('Offline Chrome passed. 5 widths, 3 voice layouts, 4 Fracas pairings, audio, knobs, assignment, numeric entry, mobile and print.');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exit(1)});

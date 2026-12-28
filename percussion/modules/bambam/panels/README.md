@@ -18,9 +18,29 @@ One trigger starts a punch, a bass tail and a texture. Core plays all three on i
 
 **[Try Reanimated with Side selected](../../../prototypes/bambam-fracas.html#reanimated).** On the factory map, M3 and silver encoder 1 both control B Widen. Turn up Side Drive on 2 and then change to Edit A. The five silver encoders now control A. M3 still controls B. [Hear the comparison](../audio/side-comparison.wav).
 
+## Three ways to group A, B and C
+
+[Play all three layouts](../../../prototypes/bambam-widths.html?layout=compare) · [Try Voice blocks with Fracas](../../../prototypes/bambam-widths.html?layout=blocks&fx=22) · [Compare the drawings](output/BAMBAM-layouts.png) · [See the 64 HP pair](output/BAMBAM-blocks.png)
+
+Select **Compare layouts**. The three panels share a single patch. Switch Fracas to Fonderie and Split to see Bite and Teeth. Turn B Drive, trim B Level and tap Dry. Try the same move on C. Then switch between B Fold and B Grind while holding their send levels. The circuit switches leave the shaft angles alone.
+
+All three versions have the same 42 HP width, 3.5 inch screen, five encoders, page buttons and patch row. The minimum pot gaps below measure between cap edges. The closest plugs have 3.00 mm between their bodies.
+
+| Layout | Voice controls | M1–M4 | Minimum pot gap |
+|---|---|---|---:|
+| [Rows](../../../prototypes/bambam-widths.html?layout=rows) | Read left to right with Edit and Dry at the left | One row, 15 mm | 9.00 mm |
+| [Columns](../../../prototypes/bambam-widths.html?layout=columns) | Follow the layer down to Level and Dry | Square beside the screen, 13 mm | 6.85 mm |
+| [Voice blocks](../../../prototypes/bambam-widths.html?layout=blocks) | Edit and Dry above each block, Drive and Level together below | One row, 15 mm | 8.00 mm |
+
+Try **Voice blocks** first. Drive and Level repeat in the same position, the four performance pots keep their large caps and Width and FX Detune have a separate column. Check the reach from M4 to Hit. On 18 and 22 HP Fracas, Columns and Voice blocks pair each voice’s two sends. F and G toggle Fold and Grind independently. Rows groups sends by processor. The 24 and 28 HP fronts always keep the two banks on either side of SAG.
+
+For a 64 HP paper mockup, use page 7 of the [Core sheets](output/pdf/BAMBAM-widths.pdf) and page 5 of the [Fracas sheets](../../fracas/panels/output/pdf/Fracas-widths.pdf). Print at 100%, measure the 50 mm bars, trim and leave 0.30 mm between fronts. Page 2 of Core shows Rows and page 6 shows Columns. In the browser, Print from a 42 HP layout produces all three Core arrangements.
+
+The two modules share the [MODUL.ARCORE panel style](../../../../PANEL-STYLE.md). Gold traces divide voice and send groups, hatched arcs mark performance and send pots, and double rings with gold tabs mark outputs. The [drawing code](../../../shared/bambam/panel.js) uses the [family mark](../../../../hardware/MODUL.ARCORE.svg). Run `node embed.mjs` in this folder before rebuilding the widths player when those sources change. These are fitted illustrations. Check the permanent legends and clearances again during panel CAD.
+
 ## Three smaller Core panels
 
-[Play all three at one scale](../../../prototypes/bambam-widths.html) · [Play the 64 HP pair](../../../prototypes/bambam-widths.html?core=42&fx=22) · [Compare the drawings](output/BAMBAM-widths.png) · [See the 64 HP pair](output/BAMBAM-64HP.png) · [Print the five A4 sheets](output/pdf/BAMBAM-widths.pdf)
+[Play all three at one scale](../../../prototypes/bambam-widths.html) · [Play the 64 HP pair](../../../prototypes/bambam-widths.html?core=42&fx=22) · [Compare the drawings](output/BAMBAM-widths.png) · [See the 64 HP pair](output/BAMBAM-64HP.png) · [Print the seven A4 sheets](output/pdf/BAMBAM-widths.pdf)
 
 Start a loop and turn a pot on any panel. The three drawings use the same player, patch, screen view and shaft positions. Choose one Core width to play it with Fracas. The selector offers all four Fracas widths, including the revised 24 HP with both SAG knobs. The 54 HP Scope and 40 HP Compact are the original references. Rackapp still opens the original pair by default.
 
@@ -30,7 +50,7 @@ The three proposals retain all 18 fixed pots, four performance pots, five push e
 |---|---:|---|---:|---:|---:|---|
 | 48 HP | 70 HP | [4.3 inch](https://newhavendisplay.com/content/specs/NHD-4.3-480272EF-ASXP.pdf#page=4) | 7.50 mm | 9.01 mm | 5.04 mm | Keep the large waveform. Press the page keys while holding an encoder. |
 | 42 HP | 64 HP | [3.5 inch](https://newhavendisplay.com/content/specs/NHD-3.5-320240JF-ASXP.pdf#page=4) | 9.00 mm | 6.75 mm | 3.00 mm | Start here. Check Edit and Dry at the left of each row. M1–M4 still have 15 mm caps. |
-| 36 HP | 58 HP | [2.8 inch](https://newhavendisplay.com/content/specs/NHD-2.8-240320AF-CSXP-F.pdf#page=4) | 6.40 mm | 5.90 mm | 6.86 mm | Check the small readout and the page buttons above two staggered jack rows. Try 12 mm M caps. |
+| 36 HP | 58 HP | [2.8 inch](https://newhavendisplay.com/content/specs/NHD-2.8-240320AF-CSXP-F.pdf#page=4) | 6.40 mm | 5.90 mm | 5.97 mm | Check the small readout and the page buttons above two staggered jack rows. Try 12 mm M caps. |
 
 The preliminary check uses the front views on page 4 of the linked Newhaven drawings, with the 2.8 inch part rotated. It reserves 0.2 mm around the display bodies in a centred 110 mm window. The lower jacks on the 36 HP plate turn sideways. The check uses Alpha single and PJ301M12 bounds from the panel library, provisional 14 × 15 mm encoder bodies and 7 mm square buttons (9 mm for Hit). Verify real parts, the display connector and flex bend, pixel legibility, the rail opening and hand access before cutting a panel. Print at 100% and check the 50 mm bars.
 
@@ -142,10 +162,10 @@ The faces are 128.50 mm tall. Allow 5.08 mm per HP minus 0.30 mm per face. The d
 |---|---:|---:|---:|---:|---:|
 | Scope Core | 274.02 mm | 8, 10, 12 and 15 mm | 9.00 mm | 12.52 mm | 7.04 mm |
 | Compact Core | 202.90 mm | 8, 10 and 12 mm | 9.00 mm | 14.09 mm | 2.30 mm |
-| Fracas · 24 HP | 121.62 mm | 8 and 11 mm | 9.00 mm | 35.00 mm | 2.00 mm |
-| Fracas · 28 HP | 141.94 mm | 8 and 11 mm | 9.00 mm | 35.01 mm | 4.26 mm |
+| Fracas · 24 HP | 121.62 mm | 11 mm | 9.00 mm | 35.00 mm | 2.00 mm |
+| Fracas · 28 HP | 141.94 mm | 11 mm | 9.00 mm | 35.01 mm | 4.26 mm |
 
-**Small plastic caps.** Try 8 mm ribbed caps for A Fall, C Pre-fold, FX Detune, Fold Bias and Grind Res. These are secondary adjustments. Keep the larger caps for Rise, both Position pots, Motion, Width, all drives, levels and sends. A smaller cap gives the next control more finger room without changing shaft spacing.
+**Small plastic caps.** Try 8 mm ribbed caps for A Fall, C Pre-fold and FX Detune. Bite and Teeth use the same 11 mm caps as Heat and Tone. Their shafts keep those caps in Classic mode for Bias and Res. These are secondary adjustments. Keep the larger caps for Rise, both Position pots, Motion, Width, all drives, levels and sends. A smaller cap gives the next control more finger room without changing shaft spacing.
 
 **Display risk.** The 95 × 54 mm Scope window leaves 4.02 mm on the right. The proposed Newhaven housing would extend 1.23 mm beyond the edge. See the [A0 mechanical study](../../../shared/bambam/A0/README.md#display-and-panel) before cutting a panel. Each Scope value column has 19 mm. Compact uses a 26.4 × 54 mm window with five rows. Check both versions with real parts and a hand on M3.
 

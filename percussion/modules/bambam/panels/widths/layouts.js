@@ -18,7 +18,92 @@ const coreStudies=[
  {hp:40,title:'Compact',size:'Status only',copy:'The original Compact lists five values vertically. Its waveform is in the browser below the panel.',
   test:'Compare the vertical readout with the waveform and horizontal encoder values on 42 HP.'}
 ];
-let solo=0,focusPanel=48;
+// The same panel, display, encoder row and jacks for all three listening tests.
+const arrangements=[
+ {flow:'rows',title:'Rows',copy:'The original 42 HP study. Follow each voice from left to right. Width and FX Detune sit at the ends of A and B.',
+  test:'Move from A to B while turning both Length knobs. Try changing pages with a hand on M4.'},
+ {flow:'columns',title:'Columns',copy:'Follow a single voice downward to its Level and Dry key. The four performance pots form a square beside the screen.',
+  test:'Turn all three Levels in sequence. Hold M1 while reaching for M3. Check access to C Pre-fold.'},
+ {flow:'blocks',title:'Voice blocks',copy:'Edit and Dry sit above each voice. Drive and Level form the bottom pair in every block. Width and FX Detune have their own column.',
+  test:'Turn Drive and Level together, then hit Dry. Try M4 beside Hit with all the jacks patched.'}
+];
+const at42=a=>({...coreStudies.find(s=>s.hp===42),...a});
+const columnX=i=>9.7+29.8*i;
+function arrange(q,find,place){
+ const {flow}=q.config;
+ const c=q.controls,control=(action,i)=>c.find(d=>d.action===action&&(i===undefined||d.i===i));
+ const macros=c.filter(d=>d.dial==='macro');
+ const knob=(k,x,y)=>place(find(k),x,y,smallCaps.includes(k)?8:11,8.65);
+ if(flow==='columns'){
+   const voice=[['a2','a3','0scan.start','0drive','a4'],['b2','b3','1scan.start','1drive','b4'],['c0','c1','c3','2drive','c4']];
+   voice.forEach((v,i)=>{
+     const x=columnX(i);
+     v.forEach((k,r)=>knob(k,x,17.9+18.2*r));
+     place(control('edit',i),x+14.4,17.9,8);
+     place(control('route',i),x+14.4,90.7,8);
+   });
+   knob('2fold',85.8,54.3);
+   place(control('sub'),53.9,54.3,8);
+   knob('s0',102.4,17.9);knob('s1',122.25,17.9);
+   place(control('hit'),102.4,39,11);place(control('view'),122.25,39,8);
+   macros.forEach((d,i)=>place(d,102.4+19.85*(i%2),62+24*Math.floor(i/2),13,10.45));
+ }else if(flow==='blocks'){
+   for(let i=0;i<3;i++){
+     const x=10.4+38*i;
+     place(control('edit',i),x,14.4,7.4);
+     place(control('route',i),x+19,14.4,7.4);
+     knob(['a2','b2','c0'][i],x,30.25);
+     knob(['a3','b3','c1'][i],x+19,30.25);
+     knob(['0scan.start','1scan.start','c3'][i],x+(i===0?9.5:0),49.25);
+     knob(i+'drive',x,68.25);
+     knob(['a4','b4','c4'][i],x+19,68.25);
+   }
+   knob('2fold',105.4,49.25);
+   place(control('sub'),67.4,49.25,8);
+   knob('s0',124.4,18.75);knob('s1',124.4,40.5);
+   place(control('view'),124.4,62.25,8);
+   place(control('hit'),124.4,89.2,11);
+   macros.forEach((d,i)=>place(d,14.4+28.6*i,89.2,15,11.07));
+ }
+}
+function voiceArt(q){
+ const {flow}=q.config;
+ let out='';
+ if(flow==='columns'){
+   for(let i=0;i<3;i++){
+     const x=columnX(i)+14.4;
+     out+=MA.type(x,35,letters[i],5.4)+MA.type(x,39.3,layers[i].toUpperCase(),2.26);
+     out+=MA.wave(x,65,16,.56,4,90);
+     if(!i)out+=MA.wave(x,44,16,.56,4,90);
+     out+=MA.path('M'+(x+(i===2?8.9:7.25))+' 10V99',.25);
+   }
+   out+=MA.wave(94.6,50.7,35.4,.75,4)+MA.node(112.325,62)+MA.node(112.325,86);
+ }else if(flow==='blocks'){
+   for(let i=0;i<3;i++){
+     const x=19.9+i*38;
+     out+=MA.type(x,16.3,letters[i],5.05)+MA.type(x,21,layers[i].toUpperCase(),2.26);
+     out+=MA.path('M'+(x+19)+' 10V77',.23);
+     out+=MA.node(x,68.25);
+   }
+   out+=MA.wave(2.4,78.42,110,.48,3);
+   for(const x of [28.7,57.3,85.9])out+=MA.node(x,89.2);
+ }else{
+   const {hp,config:s}=q,small=hp===36,wide=hp===48;
+   for(const [i,y] of s.rows.entries()){
+     if(wide)out+=MA.type(3,y+1.6,letters[i],4.8);
+     else out+=MA.path('M'+(small?12.4:16.5)+' '+(y-8.6)+'v17.2',.25);
+     if(!small&&i<2)out+=MA.wave(2,y+10.85,wide?90:111,.5,3);
+   }
+   const x=s.x+4.5*s.pitch;
+   out+=MA.path('M'+x+' 10V'+(s.rows[1]+9.35),.25);
+   if(wide)out+=MA.path('M112.2 10V73',.24);
+   const ms=q.controls.filter(c=>c.dial==='macro');
+   for(let i=1;i<4;i++)out+=MA.node((ms[i-1].x+ms[i].x)/2,ms[i].y);
+   out+=MA.wave(2,small?65.45:75.12,small?90:wide?130:112,.46,3);
+ }
+ return out;
+}
+let solo=0,focusPanel=1,flow="rows";
 const stepX=(start,end,i,n)=>start+(end-start)*i/(n-1);
 function layout(s){
  const {hp}=s,base=model(hp!==40);
@@ -73,61 +158,38 @@ function layout(s){
    else{
      // CV above. Clock, trigger, pitch and all five audio outputs below.
      const upper=j>=3&&j<11,k=upper?j-3:j<3?j:j-8;
-     setAt(c,stepX(9,w-9,2*k+(upper?0:1),16),upper?101.2:114,10,-5.95);
+     setAt(c,stepX(9,w-9,2*k+(upper?0:1),16),upper?101.2:112.8,10);
    }
  });
+ if(s.flow)arrange(result,locate,setAt);
  result.study=true;
  return result;
 }
 function artwork(q){
- const {hp,config:s,width:w,controls}=q,small=hp===36,wide=hp===48;
+ const {hp,controls}=q;
  const screen=controls.find(c=>c.type==='display');
  const x0=screen.x-screen.w/2,y0=screen.y-screen.h/2;
- const edge=q.housing.x,bot=small?92.7:101.15;
- const pad=small?9.05:10.35;
- let out='';
- // Rails and the three layer strips
- s.rows.forEach((y,i)=>{
-   const a=wide?4.7:small?13:17.2;
-   out+=rect(a,y-pad,edge-a-.6,pad*2,tones[i]+'0c',1);
-   if(wide)out+=rect(.95,y-7.8,1.15,15.6,tones[i],.42)+rect(.95,y-2.35,3.6,4.7,tones[i],.62)+txt(2.7,y+.88,letters[i],2.55,'#142322');
-   else out+=rect(1,y-pad+.25,a-1.6,pad*2-.5,tones[i]+'1d',1.25)+rect(1,y-pad+.45,.86,pad*2-.9,tones[i],.35);
-   if(i<2)out+=rect(s.x+s.pitch*4.5,y-pad,s.pitch,pad*2,cool+'23',1);
- });
- if(wide)out+=rect(112.6,10.55,edge-113,63.4,'#0e212480',1.5);
- const top=small?65.7:75.5;
- const left=wide?1.5:small?17.8:19,right=wide?98.5:small?94:115.5;
- out+=rect(left,top,right-left,bot-top-.6,'#102326',1.2)+line(left+1,top+.4,right-1,top+.4,cool,.45);
- const ms=controls.filter(c=>c.dial==='macro');
- for(let i=1;i<4;i++){
-   const x=(ms[i].x+ms[i-1].x)/2;
-   out+=line(x,top+2,x,bot-2,'#345052',.2);
- }
- const enc=controls.filter(c=>c.type==='encoder');
- out+=rect(x0-1.25,y0-1.3,screen.w+2.5,screen.h+2.6,'#0b1618',1.48,'stroke="#6f9c93" stroke-width=".28"');
- const gutter=wide?139:small?104:129.8;
- out+=rect(gutter,screen.y+screen.h/2+2.6,w-gutter-1,bot-(screen.y+screen.h/2+3.1),'#0c191d83',1.25);
- for(const c of enc){
+ let out=voiceArt(q);
+ out+=rect(x0-1.25,y0-1.3,screen.w+2.5,screen.h+2.6,'#0b1618',1.48,'stroke="'+MA.gold+'" stroke-width=".28"');
+ for(const c of controls.filter(c=>c.type==='encoder')){
    const start=x0+(c.slot+.5)*screen.w/5;
-   out+=line(start,y0+screen.h+1.6,c.x,c.y-6.7,'#78b4b1',.33);
+   out+=line(start,y0+screen.h+1.6,c.x,c.y-6.7,MA.gold,.24);
  }
- out+=rect(1.6,bot,w-3.2,120.4-bot,'#111715',1.1);
- const first=controls.find(c=>c.output);
- const x=first.x-(small?6.5:5.9);
- out+=rect(x,small?106.1:102,w-x-2.6,small?13.5:17.4,'#9be1cb',.85);
  return out;
 }
 function keyLegend(q,c){
- const {action,label}=c,ink='#ecf1e7';
+ const {action,label}=c,ink=MA.white;
  if(action==='hit')return '';
  if(action==='page'){
-   if(q.hp===36)return txt(0,6.7,label.toUpperCase(),2.03,ink);
-   return txt(4.05,.72,label.toUpperCase(),q.hp===48?2.16:1.95,ink,'','start');
+   if(q.hp===36)return txt(0,6.7,label.toUpperCase(),2.28,ink);
+   return txt(4.05,.72,label.toUpperCase(),q.hp===48?2.45:2.16,ink,'','start');
  }
- if((action==='route'||action==='edit')&&q.hp!==48){
-   return q.hp===36?'':txt(4.52,.72,label.toUpperCase(),1.89,ink,'','start');
+ if(action==='route'||action==='edit'){
+   if(q.config.flow==='columns')return txt(0,7.8,label.toUpperCase(),2.5,ink);
+   if(q.config.flow==='blocks')return txt(0,6.6,label.toUpperCase(),2.29,ink);
+   if(q.hp!==48)return q.hp===36?'':txt(4.52,.72,label.toUpperCase(),2,ink,'','start');
  }
- return txt(0,q.hp===48?9.2:6.7,label.toUpperCase(),q.hp===48?2.18:1.97,ink);
+ return txt(0,q.hp===48?9.2:6.7,label.toUpperCase(),2.26,ink);
 }
 function closestGap(q,type){
  const parts=q.controls.filter(c=>c.type===type);
@@ -151,23 +213,24 @@ function defaultHint(){
 function drawFace(focusIndex){
  const partner=+$('#partner').value;
  const priorScroll=Array.from(document.querySelectorAll('#device .well'),el=>el.scrollLeft);
- const shown=coreStudies.filter(s=>solo?s.hp===solo:s.outer);
+ const shown=flow==='compare'?arrangements.map(at42):solo===42?[at42(arrangements.find(a=>a.flow===flow))]:
+   coreStudies.filter(s=>solo?s.hp===solo:s.outer);
  const maxW=wHP(shown[0].hp);
  $('#device').innerHTML=shown.map(s=>{
    const q=layout(s),hp=s.hp,style='--scale:'+(100*q.width/maxW)+'%;--width:'+q.width;
-   const plate=vector('panel'+hp,true,patched,0,q);
+   const key=s.flow||hp,plate=vector('panel'+key,true,patched,0,q);
    if(solo){
      const full=wHP(hp+partner);
-     return '<article class="paired" data-size="'+hp+'" style="--width:'+full+'"><div class="well">'+
+     return '<article class="paired" data-orientation="'+(s.flow||"rows")+'" data-size="'+hp+'" style="--width:'+full+'"><div class="well">'+
        '<div class="pair" style="grid-template-columns:'+q.width+'fr .3fr '+wHP(partner)+'fr">'+plate+
-       '<span></span>'+fracasFace(partner,p,m.controls)+'</div></div>'+
-       '<div class="total"><b>'+hp+' HP Core + '+partner+' HP Fracas = '+(hp+partner)+' HP</b> · '+s.copy+'</div></article>';
+       '<span></span>'+fracasFace(partner,p,m.controls,!!s.flow&&s.flow!=='rows',key)+'</div></div>'+
+       '<div class="total"><b>'+s.title+' · '+hp+' HP Core + '+partner+' HP Fracas = '+(hp+partner)+' HP</b> · '+s.copy+'</div></article>';
    }
    return '<article data-size="'+hp+'" style="'+style+'"><div class="well">'+plate+'</div><div class="facts">'+facts(q)+'</div></article>';
  }).join('');
  document.querySelectorAll('#device .well').forEach((el,i)=>el.scrollLeft=priorScroll[i]||0);
  paintScreen();
- if(focusIndex!==undefined)$('#device [data-size="'+focusPanel+'"] [data-n="'+focusIndex+'"]')?.focus({preventScroll:true});
+ if(focusIndex!==undefined)$('#device article:nth-child('+focusPanel+') [data-n="'+focusIndex+'"]')?.focus({preventScroll:true});
 }
 function replicas(c){return document.querySelectorAll('#device [data-n="'+m.controls.indexOf(c)+'"]')}
 function drawPot(c){
@@ -206,17 +269,21 @@ function initStudy(){
      a.querySelector('.facts').innerHTML=facts(q);
    }
  };
- device.addEventListener('focusin',e=>{focusPanel=+e.target.closest('article').dataset.size});
- function pick(hp){
+ device.addEventListener('focusin',e=>{focusPanel=1+[...device.children].indexOf(e.target.closest('article'))});
+ function pick(hp,mode='rows'){
    solo=hp;
-   focusPanel=hp||48;
+   flow=mode;
+   focusPanel=1;
+   for(const b of document.querySelectorAll('#orientations button'))b.setAttribute('aria-pressed',hp===42&&b.dataset.layout===flow);
    for(const b of document.querySelectorAll('#sizes button'))b.setAttribute('aria-pressed',+b.dataset.hp===hp);
    $('.scope').hidden=hp!==40;
-   $('#scaleNote').textContent=hp?'Both panels are live. Change the Fracas size to try another pairing.':
+   $('#scaleNote').textContent=flow==='compare'?'Three 42 HP layouts share one patch. Try Drive and Level, then compare the sends.':hp?'Both panels are live. Change the Fracas size to try another pairing.':
     'Three live panels at one scale. Choose a width above to play it alongside Fracas.';
    if(p)drawFace();
  }
  for(const b of document.querySelectorAll('#sizes button'))b.onclick=()=>pick(+b.dataset.hp);
- const requested=Number(params.get('core'));
- pick(coreStudies.some(s=>s.hp===requested)?requested:0);
+ for(const b of document.querySelectorAll('#orientations button'))b.onclick=()=>pick(42,b.dataset.layout);
+ const requested=Number(params.get('core')),choice=params.get('layout');
+ if(choice==='compare'||arrangements.some(a=>a.flow===choice))pick(42,choice);
+ else pick(coreStudies.some(s=>s.hp===requested)?requested:0);
 }

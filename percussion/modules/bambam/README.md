@@ -26,6 +26,10 @@ The [public kick instrument](https://bambam-kick.cedric-gestes.chatgpt.site) ser
 
 **Start with [Reanimated in the editor](../../prototypes/bambam-plus.html#reanimated) or [the B Side page on Core](../../prototypes/bambam-fracas.html#reanimated).** Press Loop. Turn B Widen down and bring it back while moving B Side Drive. Compare with Mono. The 49 Hz bass stays centered while the upper harmonics spread. [Single hit](audio/reanimated.wav) · [Frenchcore and four stereo comparisons](audio/side-comparison.wav) · [Settings and signal path](docs/PLUS.md#side-bank)
 
+## Core + Fracas · 64 HP study
+
+[Compare the three voice layouts](../../prototypes/bambam-widths.html?layout=compare) or [try Voice blocks](../../prototypes/bambam-widths.html?layout=blocks&fx=22). The 42 HP Core keeps four assignable pots and the waveform. The 22 HP Fracas pairs the Fold and Grind sends for each voice. [Drawings and paper tests](panels/README.md#three-ways-to-group-a-b-and-c)
+
 ## Core + Fracas · 82 HP or 68 HP
 
 [Play the working panel](../../prototypes/bambam-fracas.html) with the BAMBAM+ engine. Compare the 54 HP Core with a [four-view scope](panels/scope-views.png) and the compact 40 HP Core without interrupting playback. Each pairs with the 28 HP Fracas for 38 fixed pots, four assignable performance pots and five encoders. Use the three Fracas toggles to switch the reanimator, Grind and SAG placement. The original 24 HP plate is still available for comparison. [Open Tune](../../prototypes/bambam-fracas.html#tune) for A Pitch, A Sweep, B Pitch, B Gap and C Delay. Scope lines each value up with its encoder. The page keys sit underneath. Hold the silver encoder for a parameter, release and tap encoder 1–4 to assign it to M1–M4. Tap 5 to cancel. Follow the arrow to pick up the current value. A single View button cycles the waveform. Each of the six effect sends has a level pot and a lit switch. [Panel preview](panels/lineup.png) · [Control map and signal paths](panels/README.md) · [Original 24 HP fit sheets](panels/output/pdf/BAMBAM-fit.pdf)
