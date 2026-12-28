@@ -507,4 +507,12 @@ run(async ({ browser, context, page, watch, answer, shot, rack, selected, box, c
   const theirs = await second.evaluate(() => ({ rows: RACK.state.rack.rows, drawn: document.querySelectorAll('.rack .row').length, vol1: RACK.state.rack.ctl.m22.vol1 }));
   ok('and the other tab follows the change made here after it', theirs.rows === rows && theirs.drawn === rows && theirs.vol1 === .25, theirs);
   await second.close();
+
+  // The rack saves a change 300 ms after it. Leaving the page does not wait for that.
+  await Promise.all([page.waitForURL('**/modules.html'), page.evaluate(() => {
+    RACK.state.mods.get('m22').api.set('vol1', .6);
+    document.querySelector('header a[href="modules.html"]').click();
+  })]);
+  await page.goto(PAGE);
+  ok('a knob turned just before the page is left is saved', (await rack()).ctl.m22.vol1 === .6, (await rack()).ctl.m22.vol1);
 });

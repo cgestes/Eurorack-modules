@@ -393,6 +393,9 @@ run(async ({ context, page, watch, shot, sleep, jack, drag, centre }) => {
   await sleep(500);
   ok('a reload brings it back, with the power off', (await order()) === 'source,doseur-cv,doseur,scope'
     && (await page.evaluate(() => RACK.state.rack.ctl.doseur.vol2)) === kept.rack.ctl.doseur.vol2 && !(await powered()) && await page.locator('article.xp.now[data-x=clip]').count() === 1);
+  await Promise.all([page.waitForEvent('load'), page.evaluate(() => { RACK.state.mods.get('doseur').api.set('vol3', .33); location.reload(); })]);
+  await sleep(500);
+  ok('a knob turned just before the page is reloaded is saved', (await page.evaluate(() => RACK.state.rack.ctl.doseur.vol3)) === .33);
   ok('the racks of the rack page are untouched', await page.evaluate(key => Object.keys(JSON.parse(localStorage.getItem(key)).racks).length, STORE) === 1);
   // The page was just loaded, so the sound takes a moment to start. Leaving the bench meanwhile keeps it off.
   const late = await page.evaluate(async () => {

@@ -543,6 +543,12 @@ run(async ({ page, shot, sleep, rack, box, centre, drag, jack: jk, selected }) =
   await sleep(700);
   ok('a reload brings the panel back as it was', same(back, set), `channel 2: ${back.ch[1].join(' ')}`);
   ok('and a panel nobody touches writes nothing', (await rack()).at === at);
+  // The panel hands a change to the rack 120 ms after it, and the rack saves it 300 ms later. Leaving waits for neither.
+  await Promise.all([page.waitForEvent('load'), inside('m5', `for (const type of ['pointerdown', 'pointerup'])
+    document.querySelector('[data-mode="0"]').dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 1 }));
+    parent.location.reload()`)]);
+  await opened('m5');
+  ok('a panel changed just before the page is left is saved', set.sel === 1 && await inside('m5', 'selected()') === 0);
 
   // Every setting at once, from a link: a PING with a scale of its own, a linked AD, a looping RND and a CV channel.
   const hard = { sel: 2, ch: [

@@ -141,6 +141,10 @@ function save() {
   try { localStorage.setItem(STORE, JSON.stringify(db)); } catch { /* private mode */ }
 }
 function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(() => { saveTimer = 0; save(); }, 300); }
+/** Save now what waits to be saved. */
+function saveNow() { if (saveTimer) { clearTimeout(saveTimer); saveTimer = 0; save(); } }
+/** A front may hold a change back for a moment. It hands it in while its rack is still the one that is open. */
+function handIn() { for (const rec of mods.values()) rec.view?.flush?.(); }
 
 function freeName(base) {
   let name = base, n = 2;
@@ -244,10 +248,9 @@ function settle() {
 /** Open another rack. Every front is made again: its knobs and its engine belong to the rack that was open. */
 function openRack(next) {
   const opened = tidy(next);       // it throws here, before anything is touched
-  // A front may hold a change back for a moment. It hands it in while its rack is still the one that is open.
-  for (const rec of mods.values()) rec.view?.flush?.();
+  handIn();
   // A page keeps each of its racks apart: what waited to be saved is saved now, as the rack it belongs to.
-  if (host && saveTimer) { clearTimeout(saveTimer); saveTimer = 0; save(); }
+  if (host) saveNow();
   rack = opened;
   for (const rec of mods.values()) discard(rec);
   mods.clear();
@@ -1407,6 +1410,8 @@ function mountRack(top = 12) {
   for (const [k, v] of Object.entries({ hpmm: HP, ph: PH, top: TOP, pitch: PITCH })) rackEl.style.setProperty('--' + k, v);
   cablesEl = sv('svg', { class: 'cables', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
   wireRack();
+  // The page goes away: what was changed a moment ago is saved first.
+  addEventListener('pagehide', () => { handIn(); saveNow(); });
 }
 
 /** The rack page. */
