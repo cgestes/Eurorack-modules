@@ -71,7 +71,7 @@ function arrange(q,find,place){
 }
 function voiceArt(q){
  const {flow}=q.config;
- if(flow==='matrix')return matrixArt(q.config);
+ if(flow==='matrix')return matrixArt(q.config,q.controls.find(c=>c.type==='display'));
  let out='';
  if(flow==='columns'){
    for(let i=0;i<3;i++){
@@ -302,7 +302,7 @@ function initStudy(){
    for(const b of document.querySelectorAll('#orientations button'))b.setAttribute('aria-pressed',hp===42&&b.dataset.layout===flow);
    for(const b of document.querySelectorAll('#sizes button'))b.setAttribute('aria-pressed',+b.dataset.hp===hp);
    $('.scope').hidden=hp!==40;
-   $('#scaleNote').textContent=matrixActive()?'64 HP · Turn M1–M4 beside their screen labels. Compare Level with Dry. Tap a letter below a send to switch its route.':
+   $('#scaleNote').textContent=matrixActive()?'64 HP · M1–M4 follow the top row of the screen. The five encoders follow the bottom row. Try Plug test to check access.':
     flow==='compare'?'Three 42 HP layouts share one patch. Try Drive and Level, then compare the sends.':hp?'Both panels are live. Change the Fracas size to try another pairing.':
     'Three live panels at one scale. Choose a width above to play it alongside Fracas.';
    if(p){drawFace();defaultHint()}

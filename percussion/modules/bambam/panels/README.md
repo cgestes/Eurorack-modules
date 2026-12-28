@@ -32,11 +32,13 @@ Keep the two modules independent. The three **Level** knobs feed all paths from 
 | Fold | A send | B send | C send | Left of Fracas |
 | Grind | A send | B send | C send | Right of Fracas |
 
-Move the scope to the left. M1–M4 follow their assignments and pickup arrows down the right of that screen. The waveform keeps 68% of its original width. The five numeric values still use the full bottom row. From Play or Tune, press A, B or C to open Voice. From a layer page, change layers in place. The three Edit keys sit together by the page keys. The Mono key auditions the center sum.
+The four M pots sit above the 3.5 inch screen at 20.5 mm centres. Each assignment, pickup arrow and value appears directly below its pot. The waveform now spans the screen between the M readouts and the five encoder values. The encoders sit at 18 mm centres with their page keys underneath. Edit A/B/C, View, B Sub and Mono run down the right side of the display. From Play or Tune, press A, B or C to open Voice. From a layer page, change layers in place. Mono auditions the center sum.
 
 Pitch, Sweep, Gap and C Delay stay on Tune. A and B gain the same Pre-fold pot as C. Those two pots and the three Dry pots use pickup after encoder edits. On Fracas, white is Classic and gold after a slash is Fonderie or Split. Motion occupies different positions in Classic and Fonderie. Try both while playing before freezing the legends.
 
 ### Jack choices
+
+The area under the display is free of patch cables. On Core the upper row of eight CV jacks runs from Gap to Width. The lower row starts with Trig, Vel, Clock and V/Oct, followed by the five outputs. The upper cables pass between the lower plugs in the drawing. Try reaching the Side page and turning encoder 5 with both rows patched.
 
 | Module | Keep | Change in this study |
 |---|---|---|
@@ -67,13 +69,14 @@ Both Matrix versions use the TRIG input for hardware triggering. The browser has
 | Core pots | 7.75 mm | 9.00 mm |
 | Fracas pots | 8.00 mm | 9.00 mm |
 | Dry C to Fold A | 6.64 mm | 9.00 mm |
-| Silver encoders | 6.10 mm | 7.25 mm |
+| M1–M4 | 9.50 mm | 10.50 mm |
+| Silver encoders | 8.00 mm | 9.00 mm |
 
 For a repeatable comparison, place two circular pads against opposite sides of each voice and effect knob. With the new layout, 10 mm pads clear the surrounding hardware horizontally at all 30 positions. With the original grid, none clear. With 12 mm pads, both layouts need a diagonal grip. At each of the two 45° diagonals, 30 positions clear on Staggered and 28 on Grid. The check includes switches, buttons and plug heads on the two modules. It ignores control height, the next module and the way fingertips compress.
 
-Print the two sheets at 100%. Check the 50 mm bars, cut at the black edges and leave 0.30 mm between modules. Try the 10 mm pots and 9 mm push encoders on Staggered, then print Grid from the player for a comparison with 11 mm pots and 10 mm encoders. Turn B Pre-fold, Focus and Dry C, then try encoder 5 beside M4. The staggered layout assumes M1's pins face down to clear the rail. Check pointer orientation and pot wiring before laying out that board.
+Print the two sheets at 100%. Check the 50 mm bars, cut at the black edges and leave 0.30 mm between modules. Try the 10 mm pots and 9 mm push encoders on Staggered, then print Grid from the player for a comparison with 11 mm pots and 10 mm encoders. Turn B Pre-fold, Focus and Dry C, then try M4 beside Edit A. Both layouts assume the M pots have pins down to clear the rail and the Core jacks mount sideways. Check pointer orientation, jack tabs and the screen cable before laying out the board.
 
-The closest 10 mm plugs have 2.25 mm between them on Core and 2.80 mm on Fracas. Try the Fracas route keys over a full row of cables. Only 2.95 mm separates the nearest key and plug.
+The closest 10 mm plugs have 4.44 mm between them on Core and 2.80 mm on Fracas. Try the Fracas route keys over a full row of cables. Only 2.95 mm separates the nearest key and plug.
 
 Stop here for a grip test. The browser checks nominal front and body envelopes. Physical reach, switch hardware, TFT cable exit, permanent legends and PCB routing still need validation. The proposed jacks show their intended wiring only. The A0.1 bench design and firmware are unchanged.
 

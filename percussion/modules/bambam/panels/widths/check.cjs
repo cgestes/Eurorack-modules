@@ -42,7 +42,7 @@ function geometry(q,ref){
  const bounds=face.map(c=>{
    let dims;
    if(c.type==='jack'){
-     dims=hp===36?[6.25,4.75,7.8,4.75]:[4.75,7.8,4.75,6.25];
+     dims=hp===36||c.sideways?[6.25,4.75,7.8,4.75]:[4.75,7.8,4.75,6.25];
    }else if(c.type==='pot'){
      const pinsUp=c.dial==='macro'?!c.pinsDown:c.key.endsWith('levels.0');
      dims=pinsUp?[7.15,8.65,7.15,5.1]:[7.15,5.1,7.15,8.65];
@@ -81,8 +81,8 @@ async function matrixGeometry(page,stagger=true){
  const pots=q.controls.filter(c=>c.type==='pot'||c.type==='encoder');
  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)-(a.d+b.d)/2;
  const minimum=(a,b)=>Math.min(...a.flatMap(c=>b.filter(d=>c!==d).map(d=>distance(c,d))));
- assert(minimum(pots,pots)>=(stagger?7.249:6.09));
- assert(+gaps.pot>=(stagger?9:7.75)&&+gaps.jack>=2.25);
+ assert(minimum(pots,pots)>=(stagger?8.99:7.74));
+ assert(+gaps.pot>=(stagger?9:7.75)&&+gaps.jack>=4.43);
  const w=111.46;
  const bounds=parts.map(p=>{
    const {x,y,name,type}=p;
@@ -112,12 +112,36 @@ async function matrixGeometry(page,stagger=true){
  near(minimum(core,across),stagger?9:6.64);
  assert(minimum(keys,jacks)>=2.949);
  near(minimum(across,across),stagger?9:8);
- const macros=core.filter(c=>c.dial==='macro');
- const stereo=[macros[3],...['s0','s1'].map(key=>core.find(c=>c.key===key)),sends[0]];
+ const macros=core.filter(c=>c.dial==='macro').sort((a,b)=>a.slot-b.slot);
+ const screen=q.controls.find(c=>c.type==='display'),h=q.housing;
+ const encoders=q.controls.filter(c=>c.type==='encoder');
+ const pages=q.controls.filter(c=>c.action==='page');
+ const sockets=q.controls.filter(c=>c.type==='jack');
+ assert.equal(pages.length,6);
+ for(const [i,c] of macros.entries()){
+   assert(c.pinsDown&&c.y+c.d/2<h.y);
+   near(c.x,screen.x+(i-1.5)*20.5);
+   near(c.y,macros[0].y);
+ }
+ near(minimum(macros,macros),stagger?10.5:9.5);
+ for(const c of encoders){
+   near(c.x,screen.x+(c.slot-2)*18);
+   assert(c.y-c.d/2>h.y+h.h&&pages.every(b=>b.y-b.d/2>c.y+c.d/2));
+ }
+ // Keep even the plug bodies clear of the display housing and page keys.
+ assert(sockets.every(c=>c.sideways&&c.x-c.d/2>h.x+h.w));
+ const upper=sockets.filter(c=>c.y<108),lower=sockets.filter(c=>c.y>=108);
+ assert.deepEqual([upper.length,lower.length],[8,9]);
+ assert(lower.every(c=>c.x-c.d/2>Math.max(...pages.map(b=>b.x+b.d/2))));
+ upper.forEach((c,i)=>{
+   near(c.x,(lower[i].x+lower[i+1].x)/2);
+   assert(lower.every(b=>Math.abs(c.x-b.x)>b.d/2+1.5),'3 mm cable crosses lower plug');
+ });
+ assert(minimum(sockets,q.controls.filter(c=>c.type==='key'))>=2.94);
+ const stereo=[...['s0','s1'].map(key=>core.find(c=>c.key===key)),sends[0]];
  for(const [i,pot] of stereo.entries()){
    if(i)near(pot.x-stereo[i-1].x,stagger?25.73:75.35/3);
  }
- if(stagger)assert(minimum(macros,pots.filter(c=>c.type==='encoder'))>=9);
  // Two circular contact pads touch opposite sides of a knob. Include
  // switches, keys and plugs on both panels, especially above Focus.
  const bank=[...core.filter(c=>!c.dial&&c.y<60),...across.filter(c=>!c.sag&&!c.send)];
@@ -378,6 +402,23 @@ async function matrixGeometry(page,stagger=true){
   const assignments=await page.evaluate(()=>slots.slice(pageSize).map(k=>slotName(k).toUpperCase()));
   assert(await page.evaluate(()=>slots.every((k,i)=>k===home[i])));
   for(const s of assignments)assert((await matrix.locator('.macroRail').textContent()).includes(s));
+  // Every assignment and pickup indicator must fit in its own quarter
+  // above the full-width plot, including labels on the longest pages.
+  assert.deepEqual(await page.evaluate(()=>{
+    const saved=slots.slice(),screen=document.querySelector('#device .screen'),bad=[];
+    try{
+      for(let n=0;n<targets.length;n+=4){
+        for(let i=0;i<4;i++)slots[pageSize+i]=targets[(n+i)%targets.length];
+        screen.innerHTML=scopeMarkup(true);
+        const words=[...screen.querySelectorAll('.macroRail text')];
+        words.forEach((word,j)=>{
+          const b=word.getBBox(),left=Math.floor(j/4)*190;
+          if(b.x<left||b.x+b.width>left+190||b.y<0||b.y+b.height>macroHeight)bad.push(word.textContent);
+        });
+      }
+    }finally{slots=saved;paintScreen()}
+    return bad;
+  }),[]);
   const manual=await page.evaluate(()=>shafts[0]);
   await drag(board.locator('[aria-label^="M1 ·"]'),-12);
   assert.notEqual(await page.evaluate(()=>shafts[0]),manual);
@@ -425,8 +466,16 @@ async function matrixGeometry(page,stagger=true){
   await page.click('#reset');
   await page.waitForFunction(()=>!queued);
   const rect=await matrix.locator('.plotArea .glass').boundingBox();
+  const top=await matrix.locator('.macroRail').boundingBox();
+  const bottom=await matrix.locator('.encoderRow').boundingBox();
+  assert(Math.abs(top.width-rect.width)<1&&Math.abs(bottom.width-rect.width)<1);
+  assert(top.y+top.height<=rect.y+1&&rect.y+rect.height<=bottom.y+1);
   await page.mouse.click(rect.x+rect.width/2,rect.y+rect.height/3);
   assert(await page.evaluate(()=>Math.abs(cursor/duration()-.5)<.01));
+  for(const band of [top,bottom]){
+    await page.mouse.click(band.x+band.width/4,band.y+band.height/2);
+    assert(await page.evaluate(()=>Math.abs(cursor/duration()-.5)<.01));
+  }
   await page.emulateMedia({media:'print'});
   await page.evaluate(()=>printSheets());
   const printed=await page.locator('#sheet .face').evaluateAll(ns=>ns.map(n=>[n.getBoundingClientRect().width,n.getBoundingClientRect().height].map(a=>Math.round(a*25.4/96*10)/10)));

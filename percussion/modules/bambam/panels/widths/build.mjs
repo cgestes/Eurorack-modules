@@ -44,12 +44,15 @@ replace('c.dial?d.v:position(c.key);','c.dial?d.v:wiper(c)?d.v/100:position(c.ke
 replace("else if(c.dial==='macro'||Math.round(v)!==get(c.key))", "else if(c.dial==='macro'||wiper(c)||Math.round(v)!==get(c.key))");
 replace('movePot(c.slot,shaftPosition(k,v));','movePot(c.slot,shaftPosition(k,v));\n   }else if(wiper(c)){\n     turnWiper(k,v);');
 replace('if(c.dial||sagKeys.includes(k))drawEncoders(c);', 'if(c.dial||sagKeys.includes(k))drawEncoders(c);\n   else if(matrixActive()&&matrixKeys.includes(k))drawEncoders(null);');
-replace("s+=encoderRow();","if(matrixActive())s='<g class=\"plotArea\" transform=\"scale(.68 1)\">'+s+'</g>'+macroRail();\n s+=encoderRow();");
+replace("s+=encoderRow();","if(matrixActive())s=matrixScope(s);\n s+=encoderRow();");
+replace("rect(0,0,760,432,glass,9,", "rect(0,0,760,matrixActive()?346:432,glass,9,");
+replace('MA.socket(label,c.output,m.hp===36)', 'MA.socket(label,c.output,m.hp===36||c.sideways)');
 // Leave the value ring at the same radius around either encoder cap.
 replace("svg+=circ(.3,.6,5.3,", "svg+='<g transform=\"scale('+(d/10)+')\">'+circ(.3,.6,5.3,");
 replace("svg+=txt(0,1.06,c.slot+1,3.15,color);", "svg+='</g>'+txt(0,1.06,c.slot+1,3.15,color);");
 replace('matrixTransform(trace.getScreenCTM().inverse())',"matrixTransform((trace.querySelector('.plotArea')||trace).getScreenCTM().inverse())");
 replace('if(!trace||e.button!==0||scrub)return;', "if(!trace||e.button!==0||scrub||(matrixActive()&&!e.target.closest('.plotArea')))return;");
+replace('hoverTime=trace?timeAt(e,trace):null;', "hoverTime=trace&&(!matrixActive()||e.target.closest('.plotArea'))?timeAt(e,trace):null;");
 replace('if(interactive)s+=rect(0,0,760,432,', 'if(interactive&&!matrixActive())s+=rect(0,0,760,432,');
 replace('aria-label="BAMBAM Core and Fracas faceplate"', 'aria-label="BAMBAM Core \' +face.hp+\' HP"');
 const other=read('../../../../prototypes/fracas-widths.html');

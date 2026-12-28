@@ -30,7 +30,7 @@ The [public kick instrument](https://bambam-kick.cedric-gestes.chatgpt.site) ser
 
 [Play Matrix](../../prototypes/bambam-widths.html?layout=matrix) · [Control and jack review](panels/README.md#matrix-at-64-hp) · [Print the two panels](panels/output/pdf/BAMBAM-Matrix.pdf)
 
-The 42 HP Core puts M1–M4 beside their assignments on the display. Switch between the staggered 10 mm knobs and the original 11 mm grid while playing. Dry, Fold and Grind each have three send pots and three route keys in A/B/C order. Try turning B Dry while listening to B through the 22 HP Fracas.
+The 42 HP Core puts M1–M4 above the waveform. The top of the display shows their assignments and the bottom shows the five encoder values. The patch jacks sit under the voices, clear of the screen and page keys. Switch between the staggered 10 mm knobs and the 11 mm grid while playing. Dry, Fold and Grind each have three send pots and three route keys in A/B/C order. Try turning B Dry while listening to B through the 22 HP Fracas.
 
 [Compare the three voice layouts](../../prototypes/bambam-widths.html?layout=compare) or [try Voice blocks](../../prototypes/bambam-widths.html?layout=blocks&fx=22). The 42 HP Core keeps four assignable pots and the waveform. The 22 HP Fracas pairs the Fold and Grind sends for each voice. [Drawings and paper tests](panels/README.md#three-ways-to-group-a-b-and-c)
 
