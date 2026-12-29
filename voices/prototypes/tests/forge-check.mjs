@@ -66,13 +66,53 @@ for(let id=2;id<waveNames.length;id++){
 }
 const reader=bankReader(1);
 for(const id of [3,0,2,4,1]){
- const before=reader.wave(.1,.001,.58,.67),after=bankWave(id,.1,.001,.58,.67);
+ const before=reader.wave(.1,.001,.67,0,.58),after=bankWave(id,.1,.001,.58,.67);
  reader.update(id);
- assert(Math.abs(reader.wave(.1,.001,.58,.67)-(.84*before+.16*after))<1e-9);
+ assert(Math.abs(reader.wave(.1,.001,.67,0,.58)-(.84*before+.16*after))<1e-9);
 }
 for(let n=0;n<100;n++)reader.update(2);
-assert.equal(reader.wave(.1,.001,.58,.67),bankWave(2,.1,.001,.58,.67));
+assert.equal(reader.wave(.1,.001,.67,0,.58),bankWave(2,.1,.001,.58,.67));
 console.log('Three wavetable banks · phase wrap · interpolated frames · rapid switches');
+const {phaseBend,phaseDistortion,PD_A,PD_B}=Function(core+';return {phaseBend,phaseDistortion,PD_A,PD_B}')();
+// Phase distortion is monotone, fixes the cycle boundaries, and preserves
+// the centre of a sine. Compare both polarities with the same clean cycle.
+for(const d of [.001,.03,.17,.42]){
+ const clean=bankReader(1),cycle=pd=>Array.from({length:1024},(_,j)=>clean.wave(j/1024,d,0,pd));
+ for(const amount of [-100,-1,0,1,100]){
+  const bend=phaseBend(amount,d);
+  assert(d/(1-Math.abs(bend))<=.45);
+  let previous=-1;
+  for(let n=0;n<=1024;n++){
+   const p=n/1024,q=phaseDistortion(p,bend);
+   assert(q>previous&&q>=0&&q<=1);
+   if(!amount||!(n%512))assert.equal(q,p);
+   previous=q;
+  }
+  assert(Math.abs(cycle(amount).reduce((a,b)=>a+b,0))<1e-9);
+ }
+ assert(cycle(100)[256]<cycle(0)[256]);
+ assert(cycle(-100)[128]>cycle(0)[128]);
+}
+const bite=from(19);
+assert.deepEqual(bite.cv.slice(PD_A),[4,2]);
+const sweep=capture(bite);
+bite.cv.fill(0);
+assert(!equal(capture(bite)[0],sweep[0]));
+for(const id of [PD_A,PD_B]){
+ const solo=from(13);solo.cv.fill(0);solo.knobs[3]=0;solo.knobs[6]=2;
+ solo.knobs[38]=id===PD_A?100:0;solo.knobs[4]=100-solo.knobs[38];
+ for(let bank=0;bank<waveNames.length;bank++){
+  solo.knobs[id===PD_A?BANK_A:BANK_B]=bank;
+  solo.knobs[id]=0;
+  const dry=capture(solo);
+  for(const amount of [-100,100]){
+   solo.knobs[id]=amount;
+   const wet=capture(solo);
+   assert(!equal(dry[0],wet[0])&&equal(dry[5],wet[5]));
+  }
+ }
+}
+console.log('Phase distortion · both directions · independent in all five banks · CV · clean Sub');
 const ghost=from(13);
 assert.equal(ghost.knobs[BANK_B],1);
 ghost.cv.fill(0);
@@ -83,6 +123,10 @@ const ghostOsc=(b,mix,index=26)=>{
  return capture(ghost)[0];
 };
 const sineB=ghostOsc(0,0);
+ghost.knobs[PD_B]=-91;
+assert(equal(sineB,ghostOsc(0,0)));
+assert(!equal(sineB,ghostOsc(0,100)));
+ghost.knobs[PD_B]=0;
 assert(equal(sineB,ghostOsc(100,0)));
 assert(equal(sineB,ghostOsc(0,100)));
 assert(!equal(sineB,ghostOsc(100,100)));
@@ -94,6 +138,12 @@ assert(equal(soloB,ghostOsc(75,100)));
 assert(!equal(soloB,ghostOsc(25,100)));
 ghost.knobs[4]=0;ghost.knobs[27]=100;
 assert(!equal(ghostOsc(25,0),ghostOsc(75,0)));
+const dryProduct=ghostOsc(0,0,0);
+for(const id of [PD_A,PD_B]){
+ ghost.knobs[id]=88;
+ assert(!equal(dryProduct,ghostOsc(0,0,0)));
+ ghost.knobs[id]=0;
+}
 console.log('Full wave landmarks and continuity · independent shapes · pre-fader PM blend · ring input');
 const start=from(5),stem=capture(start);
 for(let index=0;index<6;index++){
@@ -276,6 +326,21 @@ for(const [i,index] of [17,18].entries()){
  routes.set(take,bank.n*i);
 }
 if(process.argv.includes('--write'))writeFileSync(file('../media/forge-routes.wav'),wav(routes));
+
+// Isolate each PD path on Phase bite without moving PM Index, the faders or the banks.
+if(scan){
+ const reel=new Float32Array(bank.n*3);
+ for(let i=0;i<3;i++){
+  const p=from(19);p.monitor=6;
+  for(const id of [PD_A,PD_B].slice(i))p.knobs[id]=p.cv[id]=0;
+  const x=printLoop(p,bank),gain=10**((-22-meter(x)[0])/20);
+  const take=x.map(v=>v*gain),[lufs,tp]=meter(take);
+  assert(peak(take)<1&&Math.abs(lufs+22)<.2&&tp<0);
+  reel.set(take,bank.n*i);
+  console.log('Phase bite',['PD off','PD A','PD A + B'][i],lufs,'LUFS',tp,'dBTP');
+ }
+ if(process.argv.includes('--write'))writeFileSync(file('../media/forge-pd.wav'),wav(reel));
+}
 
 // Compare the same modulated B through A at equal integrated loudness.
 if(scan){

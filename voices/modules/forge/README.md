@@ -6,13 +6,13 @@ Forge is a 54 HP, 3U complex oscillator at the mechanical study stage. The stand
 
 ## What stays on the plate
 
-[Look up all 56 settings](docs/parameters.md) · [Search the current patch](../../prototypes/forge.html#guide)
+[Look up all 58 settings](docs/parameters.md) · [Search the current patch](../../prototypes/forge.html#guide)
 
-The nine faders, fourteen knobs and four levers give direct access to 27 settings. The five push encoders cover the remaining 29. Hold **SHIFT** to use the second row, or tap to lock it and tap again to release. The LCD shows the alternate labels below the current values.
+The nine faders, fourteen knobs and four levers give direct access to 27 settings. The five push encoders cover the remaining 31. Press WAVE encoder 5 to switch between the two [phase distortion depths](../../prototypes/forge.html#pd). Hold **SHIFT** to use the second row, or tap to lock it and tap again to release. The LCD shows the alternate labels below the current values.
 
 | Key | Main row | With SHIFT |
 |---|---|---|
-| WAVE | Banks, PM waveform, B fine tuning and PM 1 | Pitch, bend, phase and sync |
+| WAVE | Banks, PM waveform, B fine tuning and PD A/B | Pitch, bend, phase and sync |
 | BODY | Noise and resonator controls | Damping, EQ and upper trim |
 | PATH | Five mutes and bypasses | Unison, spread, oscillator mix and B mute |
 | PLAY | Five user assignments | Fine adjustment |

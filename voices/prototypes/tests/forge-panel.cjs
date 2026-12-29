@@ -102,10 +102,12 @@ async function layers(page){
  assert.equal(await shifted(),'false');
  assert.deepEqual(await names(),['COLOUR','LENGTH','R1 SIGN','R2 TUNE','R2 REGEN']);
  await page.click('#guide');
- assert.equal(await page.locator('[data-setting]').count(),56);
+ assert.equal(await page.locator('[data-setting]').count(),58);
  await page.fill('#findSetting','upper trim');
  assert.equal(await page.locator('[data-setting]:visible').count(),1);
- assert.match(await page.textContent('[data-setting="45"]'),/SHIFT \+ BODY 5/);
+ assert.match(await page.textContent('[data-setting="47"]'),/SHIFT \+ BODY 5/);
+ await page.fill('#findSetting','phase distortion');
+ assert.equal(await page.locator('[data-setting]:visible').count(),2);
  await page.fill('#findSetting','PM 1');
  assert(await page.locator('[data-setting="3"]').isVisible());
  await page.click('#close');
@@ -177,8 +179,13 @@ async function pickup(page){
  assert.deepEqual((await current()).legends,start.legends);
  await page.click('#barePanel');
  await page.click('#pageWAVE');
+ // PLAY can still edit PM Index without moving its physical knob.
  const index=+(await page.getAttribute('#pot3','aria-valuenow'));
+ await page.click('#playMap');
+ await page.locator('#options select').last().selectOption('3');
+ await page.locator('#options button').first().click();
  await page.locator('#enc4').press('End');
+ await page.evaluate(()=>localStorage.removeItem('modularcore.forge.play.4'));
  assert.equal((await current()).knobs[3],100);
  assert.equal(+(await page.getAttribute('#pot3','aria-valuenow')),index);
  console.log('Fixed legends, recall without motorisation, pot and fader pickup, encoder edits, lever takeover, alignment and bare view passed');
@@ -290,23 +297,27 @@ async function pickup(page){
    function endpoints(node,id){
     for(const [key,limit] of [['Home','aria-valuemin'],['End','aria-valuemax']]){
      node.dispatchEvent(new KeyboardEvent('keydown',{key}));
-     const value=id<45?P.knobs[id]:id===45?P.trim:+!P.muted[id-46];
+     const value=id<47?P.knobs[id]:id===47?P.trim:+!P.muted[id-48];
      if(value!==+node.getAttribute(limit))throw Error(node.id+' failed '+key+' for '+id);
     }
     seen.add(id);
    }
    for(const node of $('metal').querySelectorAll('[data-part=pot],[data-part=fader]'))endpoints(node,+node.id.match(/\d+/)[0]);
-   for(const [name,main,alt] of [['WAVE',[43,44,42,2,3],[8,9,30,29,5]],
-     ['BODY',[23,24,31,32,33],[14,19,35,36,45]],['PATH',[47,48,49,50,51],[6,7,10,39,46]]]){
+   for(const [name,main,alt] of [['WAVE',[43,44,42,2,45],[8,9,30,29,5]],
+     ['BODY',[23,24,31,32,33],[14,19,35,36,47]],['PATH',[49,50,51,52,53],[6,7,10,39,48]]]){
     $('page'+name).dispatchEvent(new MouseEvent('click'));
     for(const row of [main,alt]){
      row.forEach((id,n)=>endpoints($('enc'+n),id));
+     if(row.includes(PD_A)){
+      const toggle=()=>$('enc4').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));
+      toggle();endpoints($('enc4'),PD_B);toggle();
+     }
      $('shiftKey').dispatchEvent(new MouseEvent('click'));
     }
    }
    return seen.size;
   });
-  assert.equal(edited,52);console.log('104 endpoints including trim and bypasses, real drags, precision entry, routing and editor sync passed');
+  assert.equal(edited,54);console.log('108 endpoints including trim and bypasses, real drags, precision entry, routing and editor sync passed');
   await page.evaluate(()=>localStorage.setItem('modularcore.forge.play.1',JSON.stringify([41,42,43,47,0])));
   await page.reload();await ready();await click('pagePLAY');
   assert.deepEqual(await page.locator('[data-part=encoder]').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('aria-label'))),
@@ -315,6 +326,10 @@ async function pickup(page){
   await page.reload();await ready();await click('pagePLAY');
   assert.deepEqual(await page.locator('[data-part=encoder]').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('aria-label'))),
    ['BANK A','Upper trim','B path','Sub path','SHAPE B']);
+  await page.evaluate(()=>localStorage.setItem('modularcore.forge.play.3',JSON.stringify([44,45,46,51,43])));
+  await page.reload();await ready();await click('pagePLAY');
+  assert.deepEqual(await page.locator('[data-part=encoder]').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('aria-label'))),
+   ['BANK B','Upper trim','B path','Sub path','BANK A']);
   await click('playMap');await click('close');
   await page.locator('#pagePLAY').click({delay:620});
   await page.locator('#options select').first().selectOption('26');await option(0);
@@ -334,14 +349,52 @@ async function pickup(page){
   await page.tap('#goMix');await page.tap('#pot0');await page.fill('#precise','44');await page.tap('#options button');
   assert.equal((await state()).knobs[0],44);
   await page.goto('about:blank');
+  await page.setViewportSize({width:1440,height:950});
+  await page.goto(pathToFileURL(join(__dirname,'../forge.html')).href+'#pd');
+  await ready();
+  if(process.argv.includes('--write')){
+   await page.mouse.move(0,0);
+   await page.screenshot({path:join(__dirname,'../media/forge-pd.png'),clip:{x:0,y:0,width:1440,height:888}});
+  }
+  await page.setViewportSize({width:390,height:844});await page.tap('#goScreen');
+  const bite=await state();
+  assert.equal(bite.monitor,1);
+  assert.deepEqual(bite.cv.slice(45),[4,2]);
+  assert.match(await page.getAttribute('#wavePlot','aria-label'),/A PD .*B PD /);
+  await page.tap('#enc4');
+  assert.equal(await page.getAttribute('#enc4','aria-label'),'PD B');
+  assert.deepEqual(await state(),bite);
+  await click('play');await page.waitForFunction(()=>running&&workletReady&&info.total>15000);
+  await page.evaluate(()=>window.initialNode=playing.node);
+  await page.locator('#enc4').press('Home');
+  await page.tap('#enc4');
+  await page.locator('#enc4').press('End');
+  assert.deepEqual((await state()).knobs.slice(45),[100,-100]);
+  await page.tap('#goMix');await page.tap('#pot41');
+  await page.locator('#pdPosition').press('ArrowRight');
+  assert.deepEqual((await state()).knobs.slice(45),[100,-99]);
+  assert.equal((await state()).knobs[41],0);
+  assert(await page.evaluate(()=>playing.node===window.initialNode));
+  await click('close');await click('play');
+  await page.setViewportSize({width:1280,height:844});
+  await click('playMap');
+  await page.locator('#options select').first().selectOption('45');
+  await page.locator('#options select').last().selectOption('46');
+  await option(0);
+  await page.reload();await ready();await click('pagePLAY');
+  assert.equal(await page.getAttribute('#enc0','aria-label'),'PD A');
+  assert.equal(await page.getAttribute('#enc4','aria-label'),'PD B');
+  await page.tap('#enc4');await page.fill('#precise','-77');await option(0);
+  assert.deepEqual((await state()).knobs.slice(45),[18,-77]);
+  await page.goto('about:blank');
   await page.goto(pathToFileURL(join(__dirname,'../forge.html')).href+'#guide');
   for(const width of [320,390,680,720,1280]){
    await page.setViewportSize({width,height:820});
-   assert(await page.evaluate(()=>$('modal').open&&$('modal').scrollWidth<=$('modal').clientWidth+1&&$('guideGroups').querySelectorAll('[data-setting]').length===56));
+   assert(await page.evaluate(()=>$('modal').open&&$('modal').scrollWidth<=$('modal').clientWidth+1&&$('guideGroups').querySelectorAll('[data-setting]').length===58));
   }
   await page.fill('#findSetting','shift body 5');
   assert.equal(await page.locator('[data-setting]:visible').count(),1);
-  assert(await page.locator('[data-setting="45"]').isVisible());
+  assert(await page.locator('[data-setting="47"]').isVisible());
   assert.deepEqual(errors,[]);
   console.log('Stored Play map, 12 widths, mobile pages, touch entry and local-only resources passed');
  }finally{await browser.close()}

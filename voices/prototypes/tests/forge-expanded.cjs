@@ -34,7 +34,7 @@ const assert=require('node:assert/strict');
   };
   await ready();
   assert.equal(await page.locator('#mixStrip .fader').count(),9);
-  assert.equal(await page.locator('#controls .cell').count(),36);
+  assert.equal(await page.locator('#controls .cell').count(),38);
   await click('play');await checkPlay();await page.waitForFunction(()=>info.total>15000);
   assert(await page.evaluate(()=>info.meters.length===9&&info.meters.some(v=>v>0)));
   if(process.argv.includes('--write'))await page.screenshot({path:join(__dirname,'../media/forge-expanded.png')});
@@ -47,14 +47,15 @@ const assert=require('node:assert/strict');
   await page.fill('#kickLevel','41');
   await setExact(38,63);
   assert(await page.evaluate(()=>P.knobs[38]===63&&P.kickLevel===41));
-  for(let i=22;i<45;i++){
+  for(let i=22;i<47;i++){
    const k=await page.evaluate(i=>P.knobs[i],i);
-   if(i>=43){
+   if(i===43||i===44){
     await click('knob'+i);await page.locator('#bankKeys button').nth(i-41).click();await click('close');
    }else if([29,31,35,39].includes(i))await click('knob'+i);
    else await page.locator('#knob'+i).press(k>0?'ArrowDown':'ArrowUp');
    assert(await page.evaluate(([i,k])=>P.knobs[i]!==k,[i,k]),'knob '+i);
   }
+  await setExact(45,76);await setExact(46,-43);
   await setExact(25,1.51);await setExact(26,3.8);await setExact(32,-47);
   assert(await page.evaluate(()=>P.knobs[25]===151&&P.knobs[26]===76&&P.knobs[32]===-47));
   await click('read38');await page.locator('#options').getByText('Patch CV').click();
@@ -69,6 +70,7 @@ const assert=require('node:assert/strict');
   await click('store');await page.locator('#slots button').nth(1).click();
   await click('reset');await page.fill('#kickLevel','72');
   await page.locator('#slots button').nth(1).click();
+  assert.deepEqual(await page.evaluate(()=>P.knobs.slice(45)),[76,-43]);
   assert(await page.evaluate(()=>P.knobs[25]===151&&P.cv[28]===4&&P.depth[28]===-26));
   assert(await page.evaluate(()=>P.knobs[38]===62&&P.cv[38]===1&&P.depth[38]===19&&P.kickLevel===72));
   await page.check('#follow');await index('recipe',9);
@@ -129,7 +131,7 @@ const assert=require('node:assert/strict');
    localStorage.setItem('modularcore.forge.sounds.1',JSON.stringify([legacy(2,22),twin,previous,legacy(12,44)]));
   });
   await page.reload();await ready();await page.locator('#slots button').first().click();
-  assert(await page.evaluate(()=>P.knobs.length===45&&P.knobs[22]===0&&P.knobs[30]===57&&P.depth[17]===-29));
+  assert(await page.evaluate(()=>P.knobs.length===47&&P.knobs[22]===0&&P.knobs[30]===57&&P.depth[17]===-29));
   await page.locator('#slots button').nth(1).click();
   assert(await page.evaluate(()=>P.knobs[38]===100&&P.knobs[39]===1&&P.knobs[40]===100-P.knobs[34]&&P.cv[40]===2&&P.depth[40]===-17));
   await page.evaluate(()=>{

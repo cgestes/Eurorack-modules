@@ -8,9 +8,9 @@ const write=process.argv.includes('--write');
 const fields=['id','type','title','model','x','y','w','h','cw','ch','rw','rh','dx','dy','action'];
 function parameterReference(groups){
  const settings=groups.flatMap(g=>g.rows);
- assert.deepEqual(new Set(settings.map(s=>s.id)),new Set([...Array(52).keys(),'mod','ring','drive','noise']));
- assert.equal(settings.length,56);
- assert.equal(settings.filter(s=>s.cv!=='—').length,36);
+ assert.deepEqual(new Set(settings.map(s=>s.id)),new Set([...Array(54).keys(),'mod','ring','drive','noise']));
+ assert.equal(settings.length,58);
+ assert.equal(settings.filter(s=>s.cv!=='—').length,38);
  assert.equal(settings.filter(s=>!['—','Virtual'].includes(s.cv)).length,13);
  const file=join(__dirname,'docs/parameters.md'),source=fs.readFileSync(file,'utf8');
  const intro=source.split('\n### Faders\n')[0].trimEnd();
@@ -21,7 +21,7 @@ function parameterReference(groups){
  const doc=[intro,...tables].join('\n\n')+'\n';
  if(write)fs.writeFileSync(file,doc);
  else assert.equal(source,doc,'Parameter reference out of date');
- console.log('56 unique sound settings, 36 CV destinations and 13 CV jacks checked');
+ console.log('58 unique sound settings, 38 CV destinations and 13 CV jacks checked');
 }
 function checkMap(rows){
  const check=(v,msg)=>assert(v,msg);

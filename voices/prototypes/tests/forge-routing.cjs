@@ -243,6 +243,7 @@ async function browserTest(){
   await page.evaluate(()=>{
    const slots=JSON.parse(localStorage.getItem(memoryKey));
    slots[1]=structuredClone(slots[0]);delete slots[1].sound.wiring;
+   for(const key of ['knobs','cv','depth'])slots[1].sound[key].length=45;
    localStorage.setItem(memoryKey,JSON.stringify(slots));
   });
   await page.reload();await click('toEditor');

@@ -1705,7 +1705,7 @@ window.RACK_CATALOGUE = {
       "mm": 274.02,
       "collection": "own",
       "stage": "playable",
-      "desc": "A complex oscillator with two wavetable oscillators, a phase modulator, a clean sub and twin resonators.",
+      "desc": "Two wavetable oscillators with independent phase distortion, a phase modulator, a clean sub and twin resonators.",
       "rack": "The rack shows the 54 HP panel at scale. Open Prototypes to play Forge, change the four levers and compare patches.",
       "next": "Print the fit sheets and test the fader caps, push travel, switch orientation and LCD clearance in a patched rack.",
       "hardware": "Physical layout study with candidate parts. No electronics board or fabrication release.",
@@ -1718,6 +1718,10 @@ window.RACK_CATALOGUE = {
         [
           "Hear Cascade",
           "prototypes/voices/forge.html#cascade"
+        ],
+        [
+          "Try phase distortion",
+          "prototypes/voices/forge.html#pd"
         ],
         [
           "Folder",

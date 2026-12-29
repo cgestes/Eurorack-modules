@@ -2,7 +2,7 @@
 
 [Find a setting in the player](../../../prototypes/forge.html#guide) · [Play Forge](../../../prototypes/forge.html) · [Panel and parts](../README.md) · [Signal flow and patches](../../../FORGE.md)
 
-**There are 56 settings in a sound.** Nine faders, fourteen knobs and four routing switches put 27 of them under your fingers at all times. The five push encoders reach the other 29. PM 1 is also on WAVE 5, so the 30 encoder positions include one duplicate. This covers the 45 engine parameters, upper trim, six mutes or bypasses and four routing choices.
+**There are 58 settings in a sound.** Nine faders, fourteen knobs and four routing switches put 27 of them under your fingers at all times. The five push encoders reach the other 31. WAVE 5 selects either of two phase distortion depths. This covers the 47 engine parameters, upper trim, six mutes or bypasses and four routing choices.
 
 ## The nine keys
 
@@ -10,21 +10,23 @@ Read each encoder row from left to right. The bottom line of the LCD previews th
 
 | Key | Encoders 1–5 | With SHIFT |
 |---|---|---|
-| WAVE | Bank A, Bank B, PM Wave, B Fine, PM 1 | Pitch — Tune, Bend, Bend Time, Phase, Sync |
+| WAVE | Bank A, Bank B, PM Wave, B Fine, PD A/B | Pitch — Tune, Bend, Bend Time, Phase, Sync |
 | BODY | Colour, Length, R1 Sign, R2 Tune, R2 Regen | Tone — Damp, Q, EQ Link, High Gain, Upper Trim |
 | PATH | Strike, Ring, EQ, Drive and Sub on/off | Voice — Unison, Spread, Osc Bus, Ring Mix, B on/off |
 | PLAY | Five favourites. Defaults are Tune, Unison, Spread, Colour and Length | Same assignments with finer turns |
+
+**Phase distortion.** Turn **WAVE 5** for PD A. Press it to select PD B, then press again to return to A. Each has its own value and virtual CV input. Centre is clean. With a sine, turn left for a square-like wave or right for a saw-like wave. The bright trace follows CV over a faint undistorted cycle. Map both depths to PLAY for simultaneous control. **SHIFT + WAVE 5** still toggles Sync. [Try Phase bite](../../../prototypes/forge.html#pd).
 
 **Example.** To adjust R2 without losing its return level, press BODY and turn encoder 4 for tuning and 5 for feedback. Hold SHIFT and turn encoder 1 to darken both resonators. Release SHIFT to return to the same R2 controls. The R2 fader only changes what you hear in the return.
 
 **VIEW** cycles Voice, Stages, Levels, EQ, CV, Routes and Waves. **LEVELS** jumps to the nine channel meters. **CV** shows the modulation sources, depths and moving values. These are display shortcuts. They leave the encoders assigned. **CHOKE** clears both delay memories during playback. These four utility keys plus SHIFT and the four page keys occupy the original nine holes.
 
-**PLAY** remembers five assignments across sounds in this browser. Hold PLAY for 550 ms to map any of the 45 engine settings, trim or a mute or bypass. The four routing toggles stay on the panel. In the simulator the computer keyboard's Shift key also slows a drag, independently of the panel key.
+**PLAY** remembers five assignments across sounds in this browser. Hold PLAY for 550 ms to map any of the 47 engine settings, trim or a mute or bypass. The four routing toggles stay on the panel. In the simulator the computer keyboard's Shift key also slows a drag, independently of the panel key.
 
 ## What changes with a patch
 
-- **Module** recalls all 56 sound settings. Passive controls stay where you left them. Move a fader or pot through its recalled value to take over. A changed lever takes over at the next detent. A star on Routes marks a mismatch.
-- **Modulation** recalls the source and signed depth for each of 36 destinations plus the LFO cycle and Strike source. Follow links this recall to the module selection. Loading a modulation separately turns Follow off.
+- **Module** recalls all 58 sound settings. Passive controls stay where you left them. Move a fader or pot through its recalled value to take over. A changed lever takes over at the next detent. A star on Routes marks a mismatch.
+- **Modulation** recalls the source and signed depth for each of 38 destinations plus the LFO cycle and Strike source. Follow links this recall to the module selection. Loading a modulation separately turns Follow off.
 - **Store A–D** saves module and modulation together. Tap a slot to recall both. Choose a slot in just one menu to recall that part independently with Follow off.
 - **Sequencer, connections and monitoring** stay separate. Matching the sound alone can still produce a different performance when those inputs differ.
 
@@ -72,7 +74,7 @@ Positions count from the left of each physical row. Encoder numbers run from 1 t
 | Upper 1 | SHAPE A | 0% to 100% | A SHP | Scan the selected A bank. The result feeds OSC A and the A × B product |
 | Upper 2 | SHAPE B | 0% to 100% | B SHP | Scan the B bank before the B fader, A × B product and PM Wave blend |
 | Upper 3 | B RATIO | 0.5, 0.75, 1, 1.25, 4/3, 1.5, 1.75, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 8 × A | — | Set B relative to the carrier |
-| Upper 4 | PM 1 · PM Index | 0.00 rad to 7.41 rad | PM 1 | Depth of B → A modulation. WAVE encoder 5 adjusts the same value as PM 1 |
+| Upper 4 | PM 1 · PM Index | 0.00 rad to 7.41 rad | PM 1 | Depth of B → A modulation. PM Wave selects the source blend |
 | Upper 5 | C RATIO | 0.25× to 8.00× | Virtual | Tune sine C relative to A. C is idle when A and B modulate one another |
 | Upper 6 | PM 2 | 0.00 rad to 5.00 rad | PM 2 | Second phase depth. MOD chooses C → B, C → A or one-sample-delayed A → B |
 | Upper 7 | SELF PM | -100% to +100% | Virtual | Signed phase feedback to A from the previous filtered Upper sample, before trim |
@@ -106,6 +108,8 @@ Positions count from the left of each physical row. Encoder numbers run from 1 t
 | WAVE 2 | BANK B | Pair / Classic / Vowel / Hollow / Teeth | — | Choose a bank for B. Shape B also feeds the product and PM Wave |
 | WAVE 3 | PM WAVE | 0% to 100% | PM W | Blend the sine of B into shaped B for phase modulation of A. PM Index sets the depth |
 | WAVE 4 | B FINE | -100 ct to +100 ct | B FINE | Offset B in cents, including when it is a silent modulator |
+| WAVE 5 · press A/B | PD A | -100% to +100% | Virtual | Phase distortion after A’s phase inputs. From a sine, turn left for square-like tones or right for saw-like tones |
+| WAVE 5 · press A/B | PD B | -100% to +100% | Virtual | Phase distortion of B feeds its fader, A × B and the shaped end of PM Wave. The sine end stays clean |
 | SHIFT + WAVE 1 | TUNE | -12 st to +12 st | Virtual | Transpose the entire voice, including the sine |
 | SHIFT + WAVE 2 | BEND | -12 st to +12 st | Virtual | Pitch scoop on each gate. The sub and ring tuning stay steady |
 | SHIFT + WAVE 3 | BEND TIME | 5 ms to 300 ms | Virtual | Pitch bend decay time after each gate |
