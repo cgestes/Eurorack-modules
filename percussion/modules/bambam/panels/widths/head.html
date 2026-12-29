@@ -11,7 +11,46 @@ h1 span{font-size:.77em;font-weight:600}
 .studyOptions{justify-content:space-between;font-size:14px;line-height:1.45;color:var(--muted);margin:0 0 12px}
 .studyOptions select{min-height:28px;padding:0 7px}
 .studyOptions [hidden]{display:none}
-#grip:not([hidden]){display:flex;gap:6px}
+#grip:not([hidden]){display:flex;flex-wrap:wrap;gap:6px}
+#weaveOptions:not([hidden]){display:flex;flex-wrap:wrap;width:100%;gap:8px 26px;justify-content:space-between;border-top:1px solid #bec9c1;padding-top:8px;margin-top:3px}
+#weaveOptions div{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#weaveOptions strong,#finishes strong{font:650 12px var(--mono);letter-spacing:.07em;margin-right:6px;color:#294340;text-transform:uppercase}
+#finishes:not([hidden]){display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#finishes button{display:inline-flex;align-items:center;gap:6px;min-height:32px;font-size:13px;padding:0 9px}
+#finishes button:before{content:"";width:20px;height:12px;border-radius:2px;box-shadow:0 0 0 1px #0002;background:linear-gradient(110deg,#ff815e 34%,#ffcc57 34% 66%,#7cdcc2 66%)}
+#finishes [data-finish=bands]:before{background:linear-gradient(110deg,#853f35 34%,#946526 34% 66%,#246259 66%)}
+#finishes [data-finish=etched]:before{background:repeating-linear-gradient(120deg,#101112 0 3px,#f2c168 3px 5px)}
+#finishes [data-finish=original]:before{background:#101112;border-bottom:3px solid #f2c168;height:9px}
+#finishes button[aria-pressed=true]{color:white;background:#205c50;border-color:#205c50}
+@media(max-width:570px){#finishes strong{width:100%}#finishes button{font-size:12px;padding:0 6px;gap:4px}#finishes button:before{width:14px}}
+#weaveOptions button{font-size:13px;min-height:32px}
+#weaveOptions button[aria-pressed=true]{background:#205c50;border-color:#205c50;color:white}
+@media(max-width:570px){#weaveOptions strong{width:100%}#weaveOptions button{font-size:12px;padding:0 6px}}
+#grip #reach{border-color:#32816e}
+#device .reach{pointer-events:none}
+#reachInfo{color:#99e5d3;font-weight:600;display:block}
+#parameterMap .mapTools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.mapTools input,.mapTools select{padding:7px;min-width:0;max-width:100%;border:1px solid #aebfba;border-radius:6px;background:white;color:#142f30;font:inherit}
+.mapTools label{display:flex;align-items:center;gap:6px}
+#mapCount{margin-left:auto;font:13px var(--mono)}
+.mapScroll{max-height:min(65vh,590px);overflow:auto;border:1px solid #c0cac5;border-radius:8px}
+.mapScroll table{border-spacing:0;width:100%;text-align:left;background:#fffdf6;font-size:14px;color:#183130}
+.mapScroll th{position:sticky;top:0;background:#183130;color:#fffdf6}
+.mapScroll td,.mapScroll th{padding:9px 13px;border-bottom:1px solid #d5dad5}
+.mapScroll td:first-child{font-weight:bold;min-width:140px}
+.mapScroll small{display:block;color:#546d68;font-weight:500;line-height:1.55}
+.mapScroll td:nth-child(3){max-width:320px}
+.mapScroll td:nth-child(4){font:600 14px var(--mono);color:#106355}
+.mapScroll button:disabled{background:#146052;color:white;opacity:1}
+@media(max-width:680px){
+ .mapScroll thead{display:none}
+ .mapScroll tr:not([hidden]){display:grid;grid-template-columns:1fr auto;align-items:center;padding:8px;border-bottom:1px solid #b6c4bd}
+ .mapScroll td{border:0;padding:4px}
+ .mapScroll td:nth-child(3){grid-column:1/-1;color:#54716d}
+ .mapScroll td:nth-child(4){grid-column:2;grid-row:1;text-align:right}
+ .mapScroll td:last-child{grid-column:2;grid-row:2;text-align:right}
+}
+
 #grip button{min-height:32px;font-size:13px}
 .rack,.rack.zoomed{display:block;background:none;padding:0;overflow:visible}
 #device{filter:none;display:flex;flex-direction:column;gap:14px}
@@ -36,6 +75,7 @@ aside{margin:12px 0;border-radius:6px}
 #guide p{max-width:95ch;margin:8px 0}
 #guide a{color:inherit}
 #device .control[role=slider]{touch-action:pan-x}
+#device .control[aria-label="Shift"]{touch-action:none;user-select:none}
 @media(max-width:1090px){
   #device article{padding:14px;grid-template-columns:minmax(0,1fr) 230px}
   #device p,#device dl{font-size:13px;margin:6px 0}
@@ -69,7 +109,7 @@ aside{margin:12px 0;border-radius:6px}
 #device .paired{display:block;padding:18px}
 .pair{display:grid;align-items:start}
 #device .pair svg.face{width:100%;min-width:0}
-#device .fracas text{font-weight:750;letter-spacing:0}
+#device :is(.fracas,.effects) text{font-weight:750;letter-spacing:0}
 #device .fracas .mono{font-family:Menlo,monospace}
 #device .total{font-size:14px;line-height:1.55;color:#bececa;padding-top:8px}
 .total b{color:#98e8d0}
@@ -80,10 +120,18 @@ aside{margin:12px 0;border-radius:6px}
 #orientations button{min-height:32px}
 #device article{background:#242526}
 #device .total b,#device h2 span,#device dd:last-child,#device .pick{color:#f2c168}
-#device .fracas text{font-family:"DIN Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;letter-spacing:.11px}
+#device :is(.fracas,.effects) text{font-family:"DIN Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;letter-spacing:.11px}
 @media(max-width:550px){#orientations button{font-size:11px;padding:0 6px}}
+body.singlePanel .historyGuide,body.singlePanel #link,body.singlePanel #sizes>button:not([data-hp="0"]),body.singlePanel #sizes span,body.singlePanel #orientations{display:none}
+body.singlePanel #sizes button{font-size:12px;background:none;color:#405854;border:1px solid #bec9c1}
+body.singlePanel header{padding:9px 0;min-height:60px}
+body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
+#device article[data-orientation=matrix] .pair{display:block}
+#device article[data-orientation=matrix] .face{display:block}
+@page instrument{size:A3 landscape;margin:0}
 @media print{
- .matrixSheet .row{width:269mm;flex-wrap:nowrap}
+ #sheet .matrixSheet{page:instrument;width:419mm;height:296mm}
+ .matrixSheet .row{width:324.82mm;flex-wrap:nowrap}
  .matrixSheet .micro{color:#17665b;font-size:9pt;font-weight:bold}
  .matrixSheet .heading{border-top:.25mm solid #17665b;padding-top:3mm}
  .matrixSheet h3{font-size:17pt}
@@ -96,15 +144,15 @@ aside{margin:12px 0;border-radius:6px}
 </head>
 <body><main>
 <header>
-<h1>BAMBAM <span>Core + Fracas</span></h1>
-<nav id="sizes" aria-label="Compare Core widths">
+<h1>BAMBAM <span>64 HP</span></h1>
+<nav id="sizes" aria-label="Earlier panel studies">
 <button data-hp="0" aria-pressed="true">Compare widths</button>
 <button data-hp="48">48 HP</button><button data-hp="42">42 HP</button><button data-hp="36">36 HP</button>
 <span>Originals</span><button data-hp="54">54 HP</button><button data-hp="40">40 HP</button>
 </nav>
 </header>
 <nav id="orientations" aria-label="42 HP voice layout">
-<strong>42 HP · A / B / C</strong>
+<strong>Earlier layouts</strong>
 <button data-layout="matrix">Matrix · 64 HP</button>
 <button data-layout="rows">Rows</button><button data-layout="columns">Columns</button>
 <button data-layout="blocks">Voice blocks</button><button data-layout="compare">Compare layouts</button>

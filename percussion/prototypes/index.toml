@@ -15,16 +15,17 @@ entry = "cogneuse.html"
 
 [[pages]]
 id = "bambam-fracas"
-title = "BAMBAM Core + Fracas · Performance panels"
+title = "BAMBAM · Earlier two-panel study"
 file = "bambam-fracas.html"
 modules = ["bambam", "fracas"]
-default_for = ["bambam", "fracas"]
+default_for = ["fracas"]
 
 [[pages]]
 id = "bambam-widths"
-title = "BAMBAM Core + Fracas · Compare widths, rows, columns and voice blocks"
+title = "BAMBAM · 64 HP percussion instrument"
 file = "bambam-widths.html"
 modules = ["bambam", "fracas"]
+default_for = ["bambam"]
 
 [[pages]]
 id = "fracas-widths"

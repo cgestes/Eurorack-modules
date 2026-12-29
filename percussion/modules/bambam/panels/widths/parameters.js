@@ -1,0 +1,159 @@
+// The assignment menus, encoder browser and live reference share this list.
+// Only expose parameters the engine implements for a given source. In
+// particular, the per-channel defaults include unused C scan and A/B colour.
+function subGain(b){
+ return b.anchor?(b.subLevel??(b.direct?b.levels[0]:0)):0;
+}
+const isSwitchTarget=k=>['@fonderie','@splitGrind','@sagRoute','1anchor'].includes(k)||k.endsWith('voiceOn')||k.endsWith('fxOn');
+define('1subLevel','Sub level',0,100,'%','Clean mono sine following B pitch, glide, attack, decay and level. Independent of Dry / Dist. Turn up to enable the clean path.');
+defs['1anchor'].tip='On restores the clean mono sine at Sub Level. Off uses the original processed B on Dry and mutes that sine.';
+define('r5','Bite cut',-18,0,' dB','Cut the emphasis after clipping in Fonderie.');
+define('@profile','Profile',0,driveProfiles.length-1,'','Choose the Fonderie drive and filter profile.',false,driveProfiles.map(d=>d[0]));
+define('@bpm','Tempo',100,260,' BPM','Set the internal clock for the loop, Gap, glide and echo.');
+define('@fonderie','Fold mode',0,1,'','Switch the Reanimator circuit, keeping the five knob positions.',false,['Classic','Fonderie']);
+define('@splitGrind','Grind mode',0,1,'','Switch Grind circuits, keeping the five knob positions.',false,['Classic','Split']);
+define('@sagRoute','SAG route',0,2,'','Apply SAG before Fold, after Fold or to the emphasis band.',false,['Pre','Post','Band']);
+for(let i=0;i<3;i++){
+ define(i+'mix','Dry / Dist',0,100,'%','Left is direct. Noon keeps direct and distortion full. Right is distortion only.');
+ define(i+'balance','Fold / Grind',0,100,'%','Left is Fold. Noon sends to both processors at full strength. Right is Grind.');
+ define(i+'voiceOn','ON',0,1,'','Mute or restore the voice, including its sends.',false,['Muted','On']);
+ define(i+'fxOn','FX',0,1,'','Bypass or restore both effects for this voice.',false,['Dry','On']);
+}
+const parameterGroups=groups.map((keys,i)=>[letters[i]+' · '+layers[i],[
+ ...keys.filter(k=>k[1]!=='+'),
+ ...[0,1,2,3,4].map(n=>'abc'[i]+n).filter(k=>!keys.includes(k)),
+ ...(i===2?['2fold']: [i+'scan.start']),
+ i+'drive',i+'mix',i+'balance',i+'voiceOn',i+'fxOn',
+ ...(i===1?['1subLevel','1anchor']:[])
+]]);
+parameterGroups.push(
+ ['B · Formants',moreRows[0]],['B · Glide',moreRows[1].slice(0,3)],
+ ['C · Envelope',moreRows[2]],['C · Choke',moreRows[3].slice(0,2)],
+ ['Echo',[...new Set([...moreRows[4],...moreRows[5]])]],
+ ['SAG',[...sagKeys,'@sagRoute']],
+ ['Fold',['@fonderie','f0','f1','f3','f2','f4','f5']],
+ ['Fonderie',['r0','r1','r2','r3','r4','r5','@profile']],
+ ['Grind',['@splitGrind','g0','g1','g2','g3','g4','g5']],
+ ['Split',['h0','h1','h2','h3','h4']],
+ ['Output & clock',['s1','s0','@bpm']]
+);
+const targets=parameterGroups.flatMap(([,keys])=>keys);
+function mapLabel(k){
+ if(k.startsWith('@'))return defs[k].label;
+ if(k==='1+slide')return 'B Pitch mode';
+ if(k==='2+tail')return 'C Noise tail';
+ if(k==='h1')return 'Split frequency';
+ if(k==='s1')return 'FX Detune';
+ if(k==='s0')return 'Width';
+ if(k.endsWith('scan.start'))return letters[owner(k)]+' Position';
+ const prefix={f:'Fold',r:'Fonderie',g:'Grind',h:'Split'}[k[0]];
+ if(prefix)return k==='f0'?'Classic Fold':prefix+' '+defs[k].label;
+}
+const slotColor=k=>tones[owner(k)]||cool;
+const cvInputs={a1:'A SWP',b0:'V/OCT',b1:'GAP',b2:'B ATTACK','0scan.start':'A POS','1scan.start':'B POS',
+ c0:'C RING',c3:'C DEC',s0:'WIDTH',f0:'FOLD',r0:'FOLD',f1:'MOTION',r2:'MOTION',f3:'FOCUS / BITE',r3:'FOCUS / BITE',
+ '0+sag':'SAG','0+sagUs':'TIME',g0:'PUSH',h0:'PUSH',g2:'PEAK / SPLIT',h1:'PEAK / SPLIT','@bpm':'CLOCK'};
+const mapLocation=k=>{
+ const fixed={'1subLevel':'Output · Sub Level','1anchor':'B · Shape ⇧4',s1:'Output · FX Detune',s0:'Output · Width',
+   '@bpm':'Play assignment','@profile':'Fonderie · Profile',r5:'Fonderie · Cut',
+   '@fonderie':'Fold switch','@splitGrind':'Grind switch','@sagRoute':'SAG switch'};
+ if(fixed[k])return fixed[k];
+ if(k==='f5'||k==='g5')return 'Shared return · Level pot';
+ if(/^[frgh]/.test(k))return ({f:'Classic',r:'Fonderie',g:'Classic',h:'Split'})[k[0]]+' · '+defs[k].label+' pot';
+ if(sagKeys.includes(k))return k===sagKeys[0]?'SAG pot · Play ×2 E1':'Time pot · Play ×2 E2';
+ if(k.endsWith('voiceOn')||k.endsWith('fxOn'))return 'Voice key · '+defs[k].label;
+ const rows=pages[owner(k)].rows;
+ const found=[];
+ rows.forEach((row,i)=>{
+   const n=row?.indexOf(k)??-1;
+   if(n<0)return;
+   const page=['Voice','Shape','Scan','Side','Tune','Scan ×2','Tune ×2','Scan ×2','Side ×2','Side ×3','Play ×2'][i];
+   found.push(page+' '+(n===4?'⇧4':'E'+(n+1)));
+ });
+ if(k.endsWith('fold'))found.unshift('Pre-fold pot');
+ return found.join(' · ')||'Voice pot · '+(k.endsWith('scan.start')?'Position':defs[k].label);
+};
+function mapRange(k){
+ const d=defs[k];
+ if(k===sagKeys[1])return '20 µs – 2 s';
+ if(k.endsWith('scan.start')||k.endsWith('scan.end'))return '0–100% / 0–64 frames';
+ return d.options?d.options.join(' / '):d.min+'–'+d.max+d.unit;
+}
+const destinationName=i=>i>=pageSize?slotLabel(i):i===4?'Play ⇧4':'Play '+(i+1);
+const mappedTo=key=>slots.flatMap((k,i)=>k===key?[destinationName(i)]:[]).join(' · ');
+function mapRows(){
+ return parameterGroups.flatMap(([section,keys])=>keys.map(k=>[k,section,slotName(k),mapLocation(k),mapRange(k),format(k),fieldInfo(k),cvInputs[k]||'',mappedTo(k)]));
+}
+function initParameterMap(){
+ const panel=$('#parameterMap'),rows=$('#parameterRows'),search=$('#findParameter'),dest=$('#destination');
+ const sections=$('#parameterSection');
+ for(const [name] of parameterGroups)sections.add(new Option(name,name));
+ for(const i of [5,6,7,8,0,1,2,3,4])dest.add(new Option(destinationName(i),i));
+ function filter(){
+   const q=search.value.trim().toLowerCase();
+   let count=0;
+   for(const tr of rows.children){
+     tr.hidden=!!(sections.value&&tr.dataset.section!==sections.value||!tr.dataset.match.includes(q));
+     if(!tr.hidden)count++;
+   }
+   $('#mapCount').textContent=count+' / '+targets.length;
+ }
+ search.oninput=sections.onchange=filter;
+ dest.onchange=syncParameterMap;
+ panel.ontoggle=()=>{
+   if(!panel.open)return;
+   rows.replaceChildren();
+   for(const [key,section,label,where,range,,tip,cv] of mapRows()){
+     const tr=rows.insertRow();
+     tr.dataset.key=key;tr.dataset.section=section;
+     tr.dataset.match=[section,label,where,range,key,tip,cv].join(' ').toLowerCase();
+     const name=tr.insertCell();
+     const small=document.createElement('small');small.textContent=section;
+     name.append(small,label);
+     const location=tr.insertCell();
+     location.textContent=where;
+     if(cv){
+       const jack=document.createElement('small');jack.textContent='Jack · '+cv;
+       location.append(jack);
+     }
+     tr.insertCell().textContent=range;
+     tr.insertCell();
+     const assign=document.createElement('button');
+     assign.textContent='Assign';
+     assign.setAttribute('aria-label','Assign '+label);
+     assign.onclick=()=>{
+       const el=$('#assign select[data-slot="'+dest.value+'"]');
+       el.value=key;el.onchange();
+       syncParameterMap();
+     };
+     tr.insertCell().append(assign,document.createElement('small'));
+   }
+   filter();syncParameterMap();
+ };
+ $('#exportMap').onclick=()=>{
+   const data=[['ID','Section','Parameter','64 HP control','Range','Value','Description','Jack','Assigned to'],...mapRows()];
+   const csv=data.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+   const a=document.createElement('a');
+   a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+   a.download='BAMBAM-parameters.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ };
+ function showMap(){
+   if(location.hash!=='#parameters')return;
+   panel.open=true;
+   requestAnimationFrame(()=>panel.scrollIntoView());
+ }
+ window.addEventListener('hashchange',showMap);
+ showMap();
+}
+function syncParameterMap(){
+ if(!$('#parameterMap').open||!p)return;
+ const target=slots[+$('#destination').value];
+ for(const row of $('#parameterRows').children){
+   const key=row.dataset.key,cell=row.cells[3],text=format(key);
+   if(cell.textContent!==text)cell.textContent=text;
+   const button=row.cells[4].firstChild,active=target===key;
+   const saved=row.cells[4].lastChild,bindings=mappedTo(key);
+   if(saved.textContent!==bindings)saved.textContent=bindings;
+   if(button.disabled!==active){button.disabled=active;button.textContent=active?'Mapped':'Assign'}
+ }
+}

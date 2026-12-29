@@ -1,19 +1,19 @@
 id = "bambam"
-name = "BAMBAM Core"
+name = "BAMBAM"
 family = "bambam"
-hp = 54
+hp = 64
 collection = "own"
 stage = "panel"
-desc = "One trigger plays punch, bass and texture. Stack and widen the layers above a centered low end."
-rack = "The rack shows the 54 HP Scope front. Open Prototypes to play it with Fracas, switch to the 40 HP Compact front or edit the 80 patches."
-next = "Bench the analog resonators and check the screen and controls at full scale."
-hardware = "Core A0.1 bench schematics and a separate Teensy 4.1 test instrument."
-goesWith = "Fracas for parallel Fold and Grind returns"
-links = [["Play Core + Fracas", "prototypes/percussion/bambam-fracas.html"], ["Browse patches", "prototypes/percussion/bambam-plus.html#library"]]
+desc = "A single percussion instrument with punch, bass, texture, two parallel distortion paths and stereo control."
+rack = "One 64 HP front. Open the player to try the waveform, two balance knobs per voice and the Fold and Grind switches."
+next = "Check reach on the one-piece A3 print with knobs and cables fitted."
+hardware = "64 HP panel study. The earlier Core and Fracas A0.1 schematics and Teensy test firmware are bench references."
+goesWith = "A trigger source and stereo mixer"
+links = [["Play BAMBAM", "prototypes/percussion/bambam-widths.html"], ["Browse patches", "prototypes/percussion/bambam-plus.html#library"]]
 
 [[documents]]
 id = "bambam"
-title = "Core"
+title = "BAMBAM"
 path = "README.md"
 
 [[documents]]
@@ -67,6 +67,10 @@ title = "Bench"
 path = "../../shared/bambam/A0/BENCH.md"
 
 [[pictures]]
+path = "panels/output/BAMBAM-Matrix.png"
+caption = "BAMBAM · 64 HP with three colour-coded voice strips"
+
+[[pictures]]
 path = "panels/scope-views.png"
 caption = "Core · four scope views"
 
@@ -80,4 +84,4 @@ caption = "Teensy and hybrid A0 signal paths"
 
 [[pictures]]
 path = "panels/output/BAMBAM-blocks.png"
-caption = "64 HP · Core voice blocks and paired Fracas sends"
+caption = "Earlier two-panel voice blocks"

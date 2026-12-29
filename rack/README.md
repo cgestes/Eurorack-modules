@@ -233,11 +233,11 @@ Open the page at `#cogneuse` or choose **Try Cogneuse · Kick and scanned snare*
 
 Open [Cisaille's prototypes](modules.html#cisaille/prototypes) to [compare Pilon, Cisaille and Fonderie](prototypes/percussion/cisaille.html). The rack reserves the proposed width. The standalone player synthesizes five editable grooves and exports a bar as WAV.
 
-### BAMBAM Core and Fracas
+### BAMBAM · 64 HP
 
-[Core](modules.html#bambam/prototypes) and [Fracas](modules.html#fracas/prototypes) share a [playable pair](prototypes/percussion/bambam-fracas.html#sag-bite). The rack shows both fronts at their physical widths. Use the standalone player for audio.
+[BAMBAM](modules.html#bambam/prototypes) includes the three voices, both effects, and stereo controls on one [playable front](prototypes/percussion/bambam-widths.html). The Fracas entry retains the earlier analog study for saved racks.
 
-After rebuilding the catalogue, run `node rack/tools/render_bambam.cjs` to refresh both fronts from the same player. It uses Chrome, playwright-core and cwebp.
+After rebuilding the catalogue, run `node rack/tools/render_bambam.cjs` to refresh the front and historical preview. It uses Chrome, playwright-core and cwebp.
 
 ### Player pages
 

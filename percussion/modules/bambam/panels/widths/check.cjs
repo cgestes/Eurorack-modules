@@ -8,11 +8,12 @@ const url=pathToFileURL(path.resolve(__dirname,'../../../../prototypes/bambam-wi
 const write=process.argv.includes('--write');
 const axes=parts=>parts.filter(c=>c.type!=='display').map(c=>[c.type,c.key,c.action,c.slot,c.i,c.j,c.label]);
 
-function geometry(q,ref){
+function geometry(q,ref,extra=[]){
  const {hp,width:w,controls,housing:display}=q;
  const matrix=q.config.flow==='matrix';
  if(!matrix)assert.deepEqual(axes(controls),axes(ref.controls),'Check control order on '+hp);
- const counts=matrix?{pot:27,encoder:5,key:15,jack:17,display:1}:{pot:22,encoder:5,key:15,jack:16,display:1};
+ const strips=q.config.voice==='mixer';
+ const counts=matrix?{pot:strips?25:q.config.pattern==='blend'?24:27,encoder:4,key:strips?15:16,jack:17,display:1}:{pot:22,encoder:5,key:15,jack:16,display:1};
  for(const [type,n] of Object.entries(counts)){
   assert.equal(controls.filter(c=>c.type===type).length,n);
  }
@@ -24,7 +25,11 @@ function geometry(q,ref){
  const gaps={pot:capGaps('pot'),encoder:capGaps('encoder'),jack:capGaps('jack')};
  assert.equal(pots.filter(c=>c.dial==='macro').length,4);
  const mainCap=matrix?q.config.cap:{36:10,40:12,42:11,48:11,54:12}[hp];
- for(const c of pots.filter(c=>matrix||!c.dial))assert.equal(c.d,mainCap,hp+' HP '+c.label);
+ for(const c of pots.filter(c=>matrix||!c.dial)){
+   const slim=q.config?.voice==='short'&&!c.dial&&!c.key.startsWith('s');
+   const expected=q.config?.pattern&&c.key?.endsWith('levels.0')?8:slim?(/^[2c]/.test(c.key)?8:9):mainCap;
+   assert.equal(c.d,expected,hp+' HP '+c.label);
+ }
  assert.equal(pots.find(c=>c.key==='b2').label,'Attack');
  assert(controls.some(c=>c.type==='jack'&&c.label==='B ATTACK'));
  if(q.config.flow==='columns')assert(+gaps.pot>=6.85,'Check C Pre-fold clearance to Decay and M1');
@@ -34,7 +39,7 @@ function geometry(q,ref){
  // Front envelopes including 10 mm plug bodies, nuts and cap rims.
  for(const a of face){
   for(const b of face)if(a!==b)assert(Math.hypot(a.x-b.x,a.y-b.y)>(a.d+b.d)/2,hp+' '+a.label+' / '+b.label);
-  for(const x of [7.5,7.5+(hp-3)*5.08])for(const y of [3,125.5])assert(Math.hypot(x-a.x,y-a.y)>3+a.d/2);
+  for(const x of matrix?[7.45,w-7.45]:[7.5,7.5+(hp-3)*5.08])for(const y of [3,125.5])assert(Math.hypot(x-a.x,y-a.y)>3+a.d/2);
  }
  // Centred 110 mm window. Rotated Alpha singles, PJ301M12 bounds from
  // hardware/Panel.pretty. Reserve provisional 14 x 15 mm push encoders
@@ -44,15 +49,15 @@ function geometry(q,ref){
    if(c.type==='jack'){
      dims=hp===36||c.sideways?[6.25,4.75,7.8,4.75]:[4.75,7.8,4.75,6.25];
    }else if(c.type==='pot'){
-     const pinsUp=c.dial==='macro'?!c.pinsDown:c.key.endsWith('levels.0');
+     const pinsUp=c.dial==='macro'?!c.pinsDown:c.key.endsWith('levels.0')&&!c.pinsDown;
      dims=pinsUp?[7.15,8.65,7.15,5.1]:[7.15,5.1,7.15,8.65];
    }else if(c.type==='encoder')dims=[7,7.5,7,7.5];
-   else dims=new Array(4).fill(c.action==='hit'?4.5:3.5);
+   else dims=new Array(4).fill(c.action==='hit'||(q.config?.pattern&&c.action==='route')?4.5:3.5);
    const [l,t,r,b]=dims;
    return {name:(c.key||c.label)+' @ '+[c.x,c.y],l:c.x-l,t:c.y-t,r:c.x+r,b:c.y+b};
  });
  bounds.push({name:'display',l:display.x-.2,t:display.y-.2,r:display.x+display.w+.2,b:display.y+display.h+.2});
- checkBounds(bounds,w,hp);
+ checkBounds([...bounds,...extra],w,hp);
  return gaps;
 }
 function checkBounds(bounds,w,hp){
@@ -66,14 +71,27 @@ function checkBounds(bounds,w,hp){
 async function matrixGeometry(page,stagger=true){
  const {q,parts}=await page.evaluate(()=>{
    const q=layout(matrixStudy);
-   const parts=[...document.querySelectorAll('#device .fracas .control')].map(e=>{
-     const {e:x,f:y}=e.transform.baseVal.getItem(0).matrix;
+   const parts=[...document.querySelectorAll('#device .effects .control')].map(e=>{
+     const {e:x,f:y}=e.closest('svg.face').getScreenCTM().inverse().multiply(e.getScreenCTM());
      const c=m.controls[+e.dataset.n];
-     return {x,y,d:+e.dataset.d,name:e.getAttribute('aria-label'),type:c.type,send:c.key?.includes('levels.'),sag:sagKeys.includes(c.key)};
+     return {x,y,d:+e.dataset.d,name:e.getAttribute('aria-label'),type:c.type,field:c.key,id:c.i,
+       send:c.key?.includes('levels.'),sag:sagKeys.includes(c.key),pinsUp:e.dataset.pins==='up'};
    });
    return {q,parts};
  });
- const gaps=geometry(q);
+ assert.equal(q.hp,64);
+ assert.equal(q.width,324.82);
+ assert.equal(await page.locator('#device .face').count(),1);
+ assert.equal(await page.locator('#device .identity').count(),1);
+ assert.equal(await page.locator('#device use[href$="bolt"]').count(),4);
+ assert.equal(await page.locator('#link:visible, #partner:visible').count(),0);
+ assert.equal(await page.locator('#device [data-type=jack]').count(),29);
+ assert.equal(await page.locator('#device .control').count(),q.liveControls.length-1);
+ const {pattern,voice,effects}=q.config,pads=pattern==='pads';
+ const blend=pattern==='blend',mixer=voice==='mixer';
+ const pairs=effects==='inline'||effects==='pairs';
+ const moved=voice&&voice!=='columns';
+ const compare=blend||moved||effects&&effects!=='columns';
  assert(!q.controls.some(c=>c.action==='hit'));
  assert.equal(await page.locator('#device [aria-label="Hit"],#strike:visible,#scopeHit:visible').count(),0);
  assert(q.controls.some(c=>c.type==='jack'&&c.label==='TRIG'));
@@ -81,74 +99,194 @@ async function matrixGeometry(page,stagger=true){
  const pots=q.controls.filter(c=>c.type==='pot'||c.type==='encoder');
  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)-(a.d+b.d)/2;
  const minimum=(a,b)=>Math.min(...a.flatMap(c=>b.filter(d=>c!==d).map(d=>distance(c,d))));
- assert(minimum(pots,pots)>=(stagger?8.99:7.74));
- assert(+gaps.pot>=(stagger?9:7.75)&&+gaps.jack>=4.43);
- const w=111.46;
+ // Measure the staggered strips again below with the effects and balances.
+ const minRim=mixer?9.09:voice==='low'||voice==='short'?8.49:stagger?8.99:7.74;
+ assert(minimum(pots,pots)>=minRim);
+
+ const blendPot=p=>/^[012](mix|balance)$/.test(p.field);
  const bounds=parts.map(p=>{
    const {x,y,name,type}=p;
-   assert.equal(p.d,type==='jack'?10:type==='key'?7.5:type==='switch'?8.5:p.sag?13:q.config.cap);
-   const [l,t,r,b]=type==='pot'?(p.send?[7.15,8.65,7.15,5.1]:[7.15,5.1,7.15,8.65]):
-     type==='jack'?[6.25,4.75,7.8,4.75]:type==='switch'?[2.8,4.35,2.8,4.35]:[4.5,4.5,4.5,4.5];
+   assert.equal(p.d,type==='jack'?10:type==='key'?({arches:10,weave:9.5,pads:10.8,blend:mixer?9:10}[pattern]||7.5):type==='switch'?8.5:mixer?10:p.sag?13:blend&&blendPot(p)?9:pattern&&p.send?8:q.config.cap);
+   const pinsUp=p.pinsUp||p.send&&!(pattern==='weave'&&(pairs||y<78));
+   const [l,t,r,b]=type==='pot'?(pinsUp?[7.15,8.65,7.15,5.1]:[7.15,5.1,7.15,8.65]):
+     type==='jack'?(pads?[4.75,7.8,4.75,6.25]:[6.25,4.75,7.8,4.75]):type==='switch'?[2.8,4.35,2.8,4.35]:[4.5,4.5,4.5,4.5];
    return {name:type+' '+name,l:x-l,t:y-t,r:x+r,b:y+b};
  });
- checkBounds(bounds,w,22);
+ const gaps=geometry(q,null,bounds);
+ assert(!await page.locator('#device').getByText(/FRACAS|CORE ALONE|LINK OPEN/).count());
+ assert.deepEqual(await page.locator('#device svg.face').evaluate(svg=>[svg.viewBox.baseVal.width,svg.viewBox.baseVal.height].map(n=>n.toFixed(2))),['324.82','128.50']);
+ assert(+gaps.pot>=minRim&&+gaps.jack>=(pads?3:4.43));
  const by=type=>parts.filter(p=>p.type===type);
- assert.deepEqual(['pot','key','switch','jack'].map(t=>by(t).length),[20,6,3,12]);
+ assert.deepEqual(['pot','key','switch','jack'].map(t=>by(t).length),[20,blend?3:6,3,12]);
  assert(minimum(parts,parts)>0);
  const jacks=by('jack'),keys=by('key');
  const dry=q.controls.filter(c=>c.key?.endsWith('levels.0'));
- const onCore=p=>({...p,x:p.x+q.width+.3});
- const across=by('pot').map(onCore),core=q.controls.filter(c=>c.type==='pot');
+ const across=by('pot'),core=q.controls.filter(c=>c.type==='pot');
  const sends=[...dry,...across.filter(c=>c.send)].sort((a,b)=>a.x-b.x);
- const buttons=[...q.controls.filter(c=>c.action==='route'),...keys.map(onCore)].sort((a,b)=>a.x-b.x);
+ const buttons=[...q.controls.filter(c=>c.action==='route'),...keys].sort((a,b)=>a.x-b.x);
  const near=(a,b)=>assert(Math.abs(a-b)<.001,a+' vs '+b);
- assert.equal(sends.length,9);
- sends.forEach((s,i)=>{
-   near(s.y,stagger?76.7:75.75);
-   near(buttons[i].x,s.x);
-   near(buttons[i].y,stagger?89:88.5);
-   if(stagger&&i)near(s.x-sends[i-1].x,19);
- });
- near(minimum(core,across),stagger?9:6.64);
- assert(minimum(keys,jacks)>=2.949);
- near(minimum(across,across),stagger?9:8);
+ if(blend||pattern==='weave'){
+   const [fold,grind,sag]=by('switch').sort((a,b)=>a.id-b.id);
+   near(grind.x-fold.x,15);
+   near(grind.y,fold.y);
+   assert(fold.x-sag.x>20);
+ }
+ assert.equal(sends.length,blend?0:9);
+ assert.equal(buttons.length,blend?6:9);
+ if(pattern){
+   const allJacks=[...q.controls.filter(c=>c.type==='jack'),...jacks];
+   const hardware=[...core,...across,...allJacks,...buttons];
+   // A fingertip centred on each individual switch and two small pads
+   // either side of each gain knob must fit, including at the seam.
+   for(const c of buttons)assert(minimum([{...c,d:16}],hardware.filter(k=>k!==c))>0);
+   for(const c of sends)for(const sign of [-1,1]){
+     assert(minimum([{x:c.x+sign*(5+c.d/2),y:c.y,d:10}],hardware.filter(k=>k!==c))>0);
+   }
+   if(blend){
+     const pots=across.filter(blendPot);
+     assert.equal(pots.length,6);
+     for(const [i,key] of keys.entries()){
+       const l=pots.find(p=>p.field===i+'mix'),r=pots.find(p=>p.field===i+'balance');
+       if(mixer){
+         const voiceKey=q.controls.find(c=>c.action==='route'&&c.i===i);
+         const drive=core.find(c=>c.key===i+'drive'),level=core.find(c=>c.key==='abc'[i]+'4');
+         near(l.x,drive.x);near(voiceKey.x-l.x,9.7);
+         near(r.x,level.x);near(key.x-r.x,4.95);
+         near(l.y-drive.y,19.1);near(r.y-level.y,19.1);
+         near(r.x-l.x,19.25);near(l.y-r.y,4.5);
+         if(i)near(key.x-keys[i-1].x,41);
+         assert.equal(voiceKey.d,9);
+         assert.equal(voiceKey.symbol,'ON');
+         near(key.y,voiceKey.y);
+         near(key.x-voiceKey.x,14.5);
+         // With pins up, check both the ON switch and the Drive pot above.
+         assert(l.pinsUp&&!r.pinsUp);
+         near(voiceKey.y-l.y-5.1-4.5,1.25);
+         near(l.y-drive.y-2*8.65,1.8);
+       }else{
+         near((l.x+r.x)/2,key.x);
+         near(r.x-l.x,19.05);
+         assert(key.y<l.y&&l.y===r.y);
+       }
+     }
+     if(mixer){
+       const knobs=[...core,...across];
+       near(minimum(knobs,knobs),9.1);
+       for(const pot of pots){
+         const lane=knobs.filter(c=>Math.abs(c.x-pot.x)<.001).sort((a,b)=>a.y-b.y);
+         assert.equal(lane.length,4);
+         for(const [j,c] of lane.entries()){
+           assert.equal(c.d,10);
+           if(j)near(c.y-lane[j-1].y,19.1);
+         }
+       }
+       const sub=core.find(c=>c.key==='1subLevel'),mono=q.controls.find(c=>c.action==='monitor');
+       const caps=await page.locator('#device [data-type=pot],#device [data-type=encoder]').evaluateAll(nodes=>nodes.map(el=>Number(el.dataset.d)));
+       assert.equal(caps.length,41+4+4);
+       assert(caps.every(d=>d===10));
+       assert(minimum([sub],hardware)>10.72);
+       const output=[sub,core.find(c=>c.key==='s1'),core.find(c=>c.key==='s0'),mono];
+       for(const [i,c] of output.entries()){
+         near(c.y,sub.y);
+         if(i)near(c.x-output[i-1].x,27.5);
+       }
+       assert.equal(across.filter(c=>c.pinsUp).length,3);
+       assert(minimum(buttons,allJacks)>=5);
+       for(const c of buttons)assert(minimum([{...c,d:19}],hardware.filter(k=>k!==c))>=-.001);
+     }
+   }else if(pads){
+     for(const axis of ['x','y']){
+       const coords=[...new Set(buttons.map(b=>b[axis].toFixed(2)))].map(Number).sort((a,b)=>a-b);
+       assert.equal(coords.length,3);
+       near(coords[1]-coords[0],14.1);
+       near(coords[2]-coords[1],14.1);
+     }
+   }else if(pattern==='arches'){
+     assert(minimum(buttons,allJacks)>18);
+   }else if(!compare){
+     sends.forEach((s,i)=>assert.equal(s.y<buttons[i].y,i%2===1));
+   }else{
+     if(voice==='low'||voice==='high'||voice==='rows'){
+       const lane=['c0','c1','c3','2fold','2drive','c4'].map(k=>core.find(c=>c.key===k));
+       for(let i=1;i<6;i++)near(lane[i].x-lane[i-1].x,19);
+       if(voice!=='rows')assert(dry.every(c=>c.x>180));
+     }
+     if(effects!=='columns'){
+       const controls=by('pot').filter(p=>!p.sag&&!p.send);
+       const processor=prefix=>controls.filter(c=>c.field.startsWith(prefix));
+       assert.equal(processor('f').length,6);
+       assert.equal(processor('g').length,6);
+       assert(Math.max(...processor('f').map(c=>c.y))<Math.min(...processor('g').map(c=>c.y)));
+       near(controls.find(c=>c.field==='f5').x,controls.find(c=>c.field==='g5').x);
+     }
+     if(pairs){
+       for(const key of keys){
+         const [letter,bank]=key.name.split(' '),p=by('pot').find(c=>c.name===bank+' '+letter);
+         near(key.x-p.x,19);
+         assert(Math.abs(key.y-p.y)<5);
+       }
+     }
+
+   }
+   for(const a of jacks.filter(c=>c.y<108)){
+     assert(jacks.filter(c=>c.y>108).every(b=>Math.abs(a.x-b.x)>5+(pads?1.25:1.5)));
+   }
+ }else{
+   sends.forEach((s,i)=>{
+     near(s.y,stagger?76.7:75.75);
+     near(buttons[i].x,s.x);
+     near(buttons[i].y,stagger?89:88.5);
+     if(stagger&&i)near(s.x-sends[i-1].x,19);
+   });
+   near(minimum(core,across),stagger?9:6.64);
+   assert(minimum(keys,jacks)>=2.949);
+   near(minimum(across,across),stagger?9:8);
+ }
  const macros=core.filter(c=>c.dial==='macro').sort((a,b)=>a.slot-b.slot);
  const screen=q.controls.find(c=>c.type==='display'),h=q.housing;
  const encoders=q.controls.filter(c=>c.type==='encoder');
  const pages=q.controls.filter(c=>c.action==='page');
  const sockets=q.controls.filter(c=>c.type==='jack');
  assert.equal(pages.length,6);
+ const shifts=q.controls.filter(c=>c.action==='shift');
+ assert.equal(shifts.length,1);
+ assert(pages.every(b=>b.x>shifts[0].x&&b.y===shifts[0].y));
  for(const [i,c] of macros.entries()){
    assert(c.pinsDown&&c.y+c.d/2<h.y);
    near(c.x,screen.x+(i-1.5)*20.5);
    near(c.y,macros[0].y);
  }
  near(minimum(macros,macros),stagger?10.5:9.5);
+ near(minimum(encoders,encoders),10.5);
  for(const c of encoders){
-   near(c.x,screen.x+(c.slot-2)*18);
+   near(c.x,macros[c.slot].x);
+   assert.equal(c.d,10);
    assert(c.y-c.d/2>h.y+h.h&&pages.every(b=>b.y-b.d/2>c.y+c.d/2));
  }
  // Keep even the plug bodies clear of the display housing and page keys.
- assert(sockets.every(c=>c.sideways&&c.x-c.d/2>h.x+h.w));
- const upper=sockets.filter(c=>c.y<108),lower=sockets.filter(c=>c.y>=108);
- assert.deepEqual([upper.length,lower.length],[8,9]);
+ assert(sockets.every(c=>c.sideways!==pads&&c.x-c.d/2>h.x+h.w));
+ const allSockets=pads?sockets:[...sockets,...jacks].sort((a,b)=>a.x-b.x);
+ const upper=allSockets.filter(c=>c.y<108),lower=allSockets.filter(c=>c.y>=108);
+ assert.deepEqual([upper.length,lower.length],pads?[8,9]:[15,14]);
  assert(lower.every(c=>c.x-c.d/2>Math.max(...pages.map(b=>b.x+b.d/2))));
  upper.forEach((c,i)=>{
-   near(c.x,(lower[i].x+lower[i+1].x)/2);
-   assert(lower.every(b=>Math.abs(c.x-b.x)>b.d/2+1.5),'3 mm cable crosses lower plug');
+   if(pads)near(c.x,(lower[i].x+lower[i+1].x)/2);
+   else if(i)near(lower[i-1].x,(upper[i-1].x+c.x)/2);
+   assert(lower.every(b=>Math.abs(c.x-b.x)>=b.d/2+1.5),'3 mm cable crosses lower plug');
  });
- assert(minimum(sockets,q.controls.filter(c=>c.type==='key'))>=2.94);
- const stereo=[...['s0','s1'].map(key=>core.find(c=>c.key===key)),sends[0]];
+ assert(minimum(sockets,q.controls.filter(c=>c.type==='key'))>=(pads?2.45:2.94));
+ const stereo=[...['s0','s1'].map(key=>core.find(c=>c.key===key)),...sends.slice(0,1)];
  for(const [i,pot] of stereo.entries()){
-   if(i)near(pot.x-stereo[i-1].x,stagger?25.73:75.35/3);
+   if(i&&!pads&&!moved)near(pot.x-stereo[i-1].x,stagger?25.73:75.35/3);
  }
  // Two circular contact pads touch opposite sides of a knob. Include
- // switches, keys and plugs on both panels, especially above Focus.
- const bank=[...core.filter(c=>!c.dial&&c.y<60),...across.filter(c=>!c.sag&&!c.send)];
- const hardware=[...q.controls.filter(c=>c.type!=='display'),...across,...parts.filter(c=>c.type!=='pot').map(onCore)];
+ // switches, keys and plugs on the full panel, especially above Focus.
+ const outputPot=c=>c.key==='1subLevel'||c.key?.startsWith('s');
+ const bank=[...core.filter(c=>!c.dial&&!outputPot(c)&&!c.key.includes('levels.')),...across.filter(c=>!c.sag&&!c.send&&!blendPot(c))];
+ const hardware=[...q.controls.filter(c=>c.type!=='display'),...across,...parts.filter(c=>c.type!=='pot')];
  assert.equal(bank.length,30);
- function pinch(d,angle){
-   return bank.filter(c=>{
+ function pinch(d,angle,group=bank){
+   return group.filter(c=>{
      const pads=[-1,1].map(side=>{
        const radius=side*(c.d+d)/2;
        return {x:c.x+radius*Math.cos(angle),y:c.y+radius*Math.sin(angle),d};
@@ -157,11 +295,186 @@ async function matrixGeometry(page,stagger=true){
    }).length;
  }
  const grips=[pinch(10,0),pinch(12,0),pinch(12,Math.PI/4),pinch(12,-Math.PI/4)];
+ if(compare){
+   const controls=[...bank,...core.filter(outputPot),...across.filter(blendPot)];
+   if(mixer){
+     const full=[...controls,...across.filter(c=>c.sag)];
+     assert.equal(pinch(10,0,full),41);
+     const lane=full.filter(c=>c.x<215);
+     assert.equal(lane.length,24);
+     const upper=lane.filter(c=>!blendPot(c));
+     assert.equal(upper.length,18);
+     for(const sign of [-1,1])assert.equal(pinch(12,sign*Math.PI/4,upper),18);
+     // Turn the grip away from the adjacent key on the lowest pair.
+     assert.equal(pinch(12,-55*Math.PI/180,lane.filter(c=>c.field?.endsWith('mix'))),3);
+     assert.equal(pinch(12,25*Math.PI/180,lane.filter(c=>c.field?.endsWith('balance'))),3);
+   }
+   assert.equal(pinch(10,0,controls),mixer?39:blend?38:32,'Horizontal grip on the full panel '+controls.filter(c=>!pinch(10,0,[c])).map(c=>c.name||c.key));
+   for(const c of controls)assert(Array.from({length:36},(_,j)=>j*Math.PI/36).some(a=>pinch(12,a,[c])),c.name||c.key);
+   console.log(pattern,voice,effects,controls.length,'grips horizontally and at a tested angle');
+   return;
+ }
  assert.deepEqual(grips,stagger?[30,0,30,30]:[0,0,28,28]);
  console.log('Clear out of 30 at 10 mm horizontal, 12 mm horizontal and both 12 mm diagonals',grips);
  console.log('Dry C to Fold A',distance(sends[2],sends[3]).toFixed(2),'mm');
  console.log('Matrix Fracas min gaps in mm. Caps, plug heads, key to plug',...[minimum(by('pot'),by('pot')),minimum(jacks,jacks),minimum(keys,jacks)].map(v=>v.toFixed(2)));
 }
+async function subAndAssignments(page){
+  // Isolate B at the fully wet end. Changing its fundamental must not
+  // feed either processor, enter the widening path or bypass the voice mute.
+  const analysis=await page.evaluate(()=>{
+    choose(0);
+    p.solo=1;
+    set('1widen',100);set('s0',100);set('s1',20);
+    set('1balance',50);set('1mix',100);
+    const sub=get('1subLevel'),sends=p.channels[1].levels.slice();
+    const wet=renderMix(p);
+    set('1subLevel',0);
+    const off=renderMix(p);
+    set('1subLevel',50);
+    const half=renderMix(p);
+    set('1voiceOn',0);
+    const muted=renderMix(p);
+    const peak=a=>a.reduce((v,s)=>Math.max(v,Math.abs(s)),0);
+    const same=(a,b)=>a.every((v,i)=>v===b[i]);
+    return {sub,sends,signal:peak(wet.audio.map((v,i)=>v-off.audio[i])),
+      linear:peak(half.audio.map((v,i)=>v-(wet.audio[i]+off.audio[i])/2)),
+      returns:same(wet.send,off.send),side:same(wet.wide,off.wide),
+      silent:peak(muted.audio),level:get('1subLevel')};
+  });
+  assert.deepEqual(analysis.sends,[0,100,100]);
+  assert.equal(analysis.sub,100);
+  assert(analysis.signal>.1&&analysis.linear<1e-6);
+  assert(analysis.returns&&analysis.side);
+  assert.equal(analysis.silent,0);
+  assert.equal(analysis.level,50);
+  await page.evaluate(()=>choose(0));
+  await page.click('#parameters');
+  await page.waitForSelector('#parameterRows tr');
+  assert.deepEqual(await page.evaluate(()=>{
+    const bad=[],rows=mapRows();
+    if(new Set(rows.map(r=>r[2])).size!==targets.length)bad.push('ambiguous name');
+    const panel=m.controls.filter(c=>c.key).map(c=>c.key);
+    for(const k of [...panel,...pages.flatMap(pg=>pg.rows.flat()).filter(Boolean)]){
+      if(!targets.includes(k))bad.push(k);
+    }
+    for(const el of document.querySelectorAll('#assign select')){
+      if([...el.options].some((o,i)=>o.value!==targets[i])||el.length!==targets.length)bad.push(el.id);
+    }
+    for(const k of targets){
+      const {min,max}=defs[k],old=get(k);
+      for(const value of [min,max,old]){
+        set(k,value);
+        if(Math.abs(get(k)-value)>.001||!Number.isFinite(position(k))||/undefined|NaN/.test(format(k)))bad.push(k);
+      }
+    }
+    choose(0);
+    return bad;
+  }),[]);
+  await page.fill('#findParameter','sub level');
+  const row=page.locator('#parameterRows [data-key="1subLevel"]');
+  await row.locator('button').click();
+  assert.equal(await page.inputValue('#macros select[data-slot="5"]'),'1subLevel');
+  const knob=page.locator('#device [aria-label="Bass · sub level"]');
+  const pointer=()=>knob.locator('.pointer').getAttribute('transform');
+  const shaft=await pointer();
+  const macro=page.locator('#device [aria-label^="M1 ·"]');
+  await macro.press('End');
+  await macro.press('Home');
+  assert.equal(await page.evaluate(()=>get('1subLevel')),0);
+  assert.equal(await pointer(),shaft);
+  await knob.press('ArrowDown');
+  assert.equal(await page.evaluate(()=>get('1subLevel')),0);
+  await knob.press('Home');
+  await knob.press('PageUp');
+  await page.waitForFunction(()=>!queued);
+  assert.equal(await row.locator('td').nth(3).textContent(),'10%');
+  await page.selectOption('#destination','4');
+  await row.locator('button').click();
+  await page.reload();
+  await page.waitForSelector('#device .trace');
+  assert.deepEqual(await page.evaluate(()=>slots.slice(4,6)),['1subLevel','1subLevel']);
+  await page.evaluate(()=>{slots=home.slice();saveSlots()});
+}
+async function matrixShift(page,board,part){
+  // Four physical encoders still reach the five original targets on every page.
+  const shift=part('Shift'),four=board.locator('[data-type=encoder]').nth(3);
+  assert.equal(await board.locator('.encoderRow [data-value]').count(),4);
+  assert.deepEqual(await page.evaluate(()=>{
+    const enc=m.controls.filter(c=>c.dial==='slot'),bad=[];
+    for(edit=0;edit<3;edit++){
+      for(const [n,row] of [slots.slice(0,pageSize),...pages[edit].rows].entries()){
+        if(!row)continue;
+        selectBank(n);
+        const plain=enc.map(assigned);
+        shifted=true;
+        const alt=enc.map(assigned);
+        if(plain.some((k,i)=>k!==row[i])||alt.some((k,i)=>k!==row[i===3?4:i]))bad.push([edit,n]);
+      }
+    }
+    edit=1;selectBank(5);drawFace();
+    return bad;
+  }),[]);
+  const gap=await page.evaluate(()=>get('b1'));
+  await shift.click();
+  assert.equal(await shift.getAttribute('aria-pressed'),'true');
+  assert.match(await board.locator('.encoderRow').textContent(),/C DELAY/);
+  await four.click();
+  await page.fill('#hz','37');
+  await page.press('#hz','Enter');
+  assert.deepEqual(await page.evaluate(()=>[get('b1'),get('c2')]),[gap,37]);
+  await four.press('Shift+Enter');
+  assert.equal(await page.evaluate(()=>mapping.key),'c2');
+  await four.press('Enter');
+  assert.equal(await page.evaluate(()=>slots[8]),'c2');
+  await shift.click();
+  assert.match(await board.locator('.encoderRow').textContent(),/B GAP/);
+  const box=await shift.boundingBox();
+  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
+  await page.mouse.down();
+  assert(await page.evaluate(()=>shifted));
+  await page.waitForTimeout(380);
+  await page.mouse.up();
+  assert(await page.evaluate(()=>!shifted));
+  await four.press('Shift+Enter');
+  await shift.click();
+  assert(await page.evaluate(()=>!mapping&&!shifted&&slots[8]==='c2'));
+  await shift.press('Enter');
+  await part('Play').click();
+  assert(await page.evaluate(()=>!shifted&&bank===0));
+  await shift.click();
+  await four.press('Enter');
+  await four.press('ArrowUp');
+  await four.press('Enter');
+  assert(await page.evaluate(()=>slots[3]===home[3]&&slots[4]!==home[4]));
+  await page.evaluate(()=>{slots=home.slice();saveSlots();selectBank(5);buildMapping();drawFace()});
+
+  // Exercise an actual two-finger gesture in Chrome. Lift Shift first and
+  // keep turning. Only C Delay should move, all the way through release.
+  const cdp=await page.context().newCDPSession(page);
+  const touch=(type,...touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type:'touch'+type,touchPoints});
+  const center=({x,y,width,height},id)=>({x:x+width/2,y:y+height/2,id});
+  const thumb=center(box,1),finger=center(await four.boundingBox(),2);
+  await touch('Start',thumb);
+  await touch('Start',thumb,finger);
+  finger.y-=24;
+  await touch('Move',thumb,finger);
+  const mid=await page.evaluate(()=>get('c2'));
+  assert(mid>37);
+  await touch('End',thumb);
+  finger.y-=24;
+  await touch('Move',finger);
+  assert(await page.evaluate(mid=>shifted&&get('c2')>mid,mid));
+  await touch('End');
+  assert.deepEqual(await page.evaluate(()=>[shifted,get('b1')]),[false,gap]);
+  await touch('Start',thumb);
+  await touch('End');
+  assert(await page.evaluate(()=>shifted),'One tap must toggle Shift exactly once');
+  await part('Voice').click();
+  assert(await page.evaluate(()=>!shifted));
+  await cdp.detach();
+}
+
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',args:['--disable-audio-output']});
  const errors=[];
@@ -171,6 +484,65 @@ async function matrixGeometry(page,stagger=true){
   page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
   await page.goto(url);
   await page.waitForSelector('#device .trace');
+  assert.deepEqual(await page.evaluate(()=>[flow,matrixStudy.pattern,matrixStudy.voice,matrixStudy.effects]),['matrix','blend','mixer','rows']);
+  assert.equal(await page.getAttribute('#finishes [aria-pressed=true]','data-finish'),'bands');
+  await matrixGeometry(page);
+  assert.match(await page.textContent('#reachInfo'),/9\.1 mm vertically and 9\.77 mm within each pair/);
+  // The letter beside the screen edits a voice. The two switches at the
+  // bottom of the same colour strip play it without changing the editor.
+  const keyOnPanel=name=>page.locator('#device .control[aria-label="'+name+'"]');
+  await page.click('#plugs');
+  await page.click('#repeat');
+  await page.waitForFunction(()=>running&&player.current);
+  for(const [i,letter] of ['A','B','C'].entries()){
+    const voice=keyOnPanel(['Punch','Bass','Texture'][i]+' · Voice');
+    const fx=keyOnPanel(letter+' FX');
+    const state=()=>page.evaluate(i=>[p.on[i],blendState(p,i).fx,get(i+'mix'),get(i+'balance')],i);
+    const [on,wet,mix,balance]=await state();
+    await keyOnPanel('Edit '+letter).click();
+    assert.deepEqual(await state(),[on,wet,mix,balance]);
+    assert.equal(await voice.textContent(),'ON');
+    // Both rings stay in their own band. Keep 2 mm to the right of FX.
+    for(const button of [voice,fx])assert(await button.evaluate((key,i)=>{
+      const band=document.querySelector('#device path[fill="'+voiceFields[i]+'"]');
+      const ring=key.querySelector('circle[stroke="'+voiceInk(i)+'"]');
+      const r=ring.r.baseVal.value+Number(ring.getAttribute('stroke-width'))/2;
+      const intoBand=band.getCTM().inverse().multiply(key.getCTM());
+      const inside=(x,y)=>band.isPointInFill(new DOMPoint(x,y).matrixTransform(intoBand));
+      for(let deg=0;deg<360;deg+=10){
+        const a=deg*Math.PI/180;
+        if(!inside((r+.25)*Math.cos(a),(r+.25)*Math.sin(a)))return false;
+      }
+      return inside(r+2,0);
+    },i),letter+' ON and FX must stay inside their colour band');
+    await voice.click();
+    assert.deepEqual(await state(),[!on,wet,mix,balance]);
+    await voice.click();
+    await fx.click();
+    assert.deepEqual(await state(),[on,!wet,mix,balance]);
+    await fx.click();
+    assert.deepEqual(await state(),[on,wet,mix,balance]);
+    assert.equal(await page.evaluate(()=>edit),i);
+  }
+  const readOutput=()=>page.evaluate(()=>[get('1subLevel'),mono,get('s0'),get('s1')]);
+  const [,sum,width,detune]=await readOutput();
+  const sub=keyOnPanel('Bass · sub level');
+  await sub.press('Home');
+  await keyOnPanel('Mono check').click();
+  assert.deepEqual(await readOutput(),[0,!sum,width,detune]);
+  await sub.press('End');
+  await keyOnPanel('Mono check').click();
+  assert.deepEqual(await readOutput(),[100,sum,width,detune]);
+  assert(await page.evaluate(()=>running&&patched));
+  await page.click('#repeat');
+  assert.deepEqual(await page.locator('#device svg.face').evaluate(svg=>[...svg.querySelectorAll('use[href$="bolt"]')].map(e=>{
+    const t=svg.getScreenCTM().inverse().multiply(e.getScreenCTM());
+    return [t.e,t.f].map(v=>+v.toFixed(2));
+  })),[[7.45,3],[7.45,125.5],[317.37,3],[317.37,125.5]]);
+  await subAndAssignments(page);
+  await page.goto(url+'?core=0');
+  await page.waitForSelector('#device .trace');
+  assert.equal(await page.isVisible('#finishes'),false);
   const models=await page.evaluate(()=>coreStudies.map(layout));
   const measure=q=>({hp:q.hp,w:q.width,...q.config,gaps:geometry(q,models[3]),
     macro:q.controls.find(c=>c.dial==='macro').d});
@@ -264,7 +636,10 @@ async function matrixGeometry(page,stagger=true){
   assert.notEqual(await page.evaluate(()=>routes(0)[1]),send);
   await page.click('#link');assert(!await page.evaluate(()=>linked));
   await page.click('#link');
-  const orient=flow=>page.click('#orientations [data-layout="'+flow+'"]');
+  const orient=async flow=>{
+    if(await page.locator('#orientations').isHidden())await select(0);
+    await page.click('#orientations [data-layout="'+flow+'"]');
+  };
   const face=flow=>page.locator('article[data-orientation="'+flow+'"]');
   const snapshot=()=>page.evaluate(()=>JSON.stringify([p,slots,shafts,view,bank,edit]));
   const original=await snapshot();
@@ -272,7 +647,7 @@ async function matrixGeometry(page,stagger=true){
     await orient(mode);
     assert.equal(await snapshot(),original);
     assert(await page.evaluate(()=>running));
-    assert.equal(await page.locator('#device .fracas').count(),mode==='compare'?3:1);
+    assert.equal(await page.locator('#device .fracas,.effects').count(),mode==='compare'?3:1);
   }
   for(const fx of [18,24,28,22]){
     await page.selectOption('#partner',String(fx));
@@ -358,10 +733,14 @@ async function matrixGeometry(page,stagger=true){
   assert.deepEqual(await textClashes(),[]);
   const matrix=face('matrix');
   const part=name=>matrix.locator('.control[aria-label="'+name+'"]');
-  const board=matrix.locator('svg:not(.fracas)');
-  const fracas=matrix.locator('.fracas');
+  const board=matrix.locator('svg.face');
+  const fracas=matrix.locator('.effects');
   const fxPointers=()=>fracas.locator('.pointer').evaluateAll(ns=>ns.map(n=>n.getAttribute('transform')));
-  const positions=await fxPointers();
+  const fxShafts=()=>fracas.locator('[data-type=pot]').evaluateAll(ns=>ns
+    .filter(n=>!/levels|mix|balance/.test(m.controls[+n.dataset.n].key))
+    .map(n=>n.querySelector('.pointer').getAttribute('transform')));
+  const positions=await fxPointers(),shafts=await fxShafts();
+  assert.equal(shafts.length,14);
   assert.equal(positions.length,20);
   const grip=mode=>page.click('#grip [data-grip="'+mode+'"]');
   await page.click('#repeat');
@@ -369,6 +748,106 @@ async function matrixGeometry(page,stagger=true){
   await grip('grid');
   await matrixGeometry(page,false);
   assert.deepEqual(await textClashes(),[]);
+  await grip('stagger');
+  await page.click('#reach');
+  assert.match(await page.textContent('#reachInfo'),/^0\/9/);
+  const routeState=await snapshot();
+  for(const id of ['arches','weave','pads']){
+    await grip(id);
+    assert.equal(await snapshot(),routeState);
+    assert.deepEqual(await fxPointers(),positions);
+    assert(await page.evaluate(()=>running&&player.current&&patched));
+    await matrixGeometry(page);
+    assert.deepEqual(await textClashes(),[]);
+    assert.equal(await matrix.locator('.reach').count(),9);
+    assert.match(await page.textContent('#reachInfo'),/^9\/9/);
+    await page.selectOption('#padSize','18');
+    assert.match(await page.textContent('#reachInfo'),id==='pads'?/^0\/9/:/^9\/9/);
+    await page.selectOption('#padSize','20');
+    if(id==='arches')assert.match(await page.textContent('#reachInfo'),/^9\/9/);
+    await page.selectOption('#padSize','16');
+    for(const name of ['Bass → Direct','B Fold','B Grind']){
+      const k=part(name),state=await k.getAttribute('aria-pressed');
+      await k.click();
+      assert.notEqual(await k.getAttribute('aria-pressed'),state);
+      await k.click();
+      assert.equal(await snapshot(),routeState);
+    }
+    await page.evaluate(()=>printSheets());
+    assert.equal(await page.locator('#sheet .face').count(),1);
+    assert.equal(await page.locator('#sheet .reach').count(),0);
+  }
+  await grip('weave');
+  await page.selectOption('#padSize','18');
+  for(const voice of ['columns','low','high','short','rows']){
+    await page.click('[data-voice="'+voice+'"]');
+    for(const effects of ['columns','rows','pairs','inline']){
+      await page.click('[data-effects="'+effects+'"]');
+      assert.deepEqual(await page.evaluate(()=>[matrixStudy.voice,matrixStudy.effects]),[voice,effects]);
+      assert.equal(await snapshot(),routeState);
+      assert.deepEqual(await fxPointers(),positions);
+      assert(await page.evaluate(()=>running&&patched));
+      assert.match(await page.textContent('#reachInfo'),/^9\/9/);
+      await matrixGeometry(page);
+      assert.deepEqual(await textClashes(),[]);
+    }
+  }
+  await grip('blend');
+  await page.click('[data-voice=mixer]');
+  await page.click('[data-effects=rows]');
+  // Changing the print should leave the live instrument exactly where it was.
+  const controlMap=()=>page.locator('#device .control').evaluateAll(nodes=>nodes.map(el=>
+    [el.dataset.n,el.getAttribute('transform'),el.querySelector('.pointer')?.getAttribute('transform')]));
+  const beforeFinish=await controlMap();
+  for(const id of ['signals','etched','original','bands']){
+    await page.click('[data-finish="'+id+'"]');
+    assert.equal(await page.getAttribute('#finishes [aria-pressed=true]','data-finish'),id);
+    assert.equal(await snapshot(),routeState);
+    assert.deepEqual(await controlMap(),beforeFinish);
+    assert(await page.evaluate(()=>running&&patched));
+    assert.deepEqual(await textClashes(),[]);
+    await page.evaluate(()=>printSheets());
+    for(const root of ['#sheet','#device']){
+      const ink=await page.locator(root+' .face').evaluate(svg=>({
+        marks:svg.querySelectorAll('.jackMark path').length,
+        coloured:tones.every(c=>svg.querySelector('.graduations path[stroke="'+c+'"]')),
+        bands:voiceFields.every(c=>svg.querySelector('path[fill="'+c+'"]')),
+        motif:voiceWaves.every(d=>svg.querySelector('path[d="'+d+'"]')),
+      }));
+      assert.deepEqual(ink,{marks:id==='original'?0:24,coloured:['bands','signals'].includes(id),bands:id==='bands',motif:id!=='original'});
+    }
+  }
+  for(const voice of ['mixer','columns','low','high','rows']){
+    await page.click('[data-voice="'+voice+'"]');
+    for(const effects of ['columns','rows']){
+      await page.click('[data-effects="'+effects+'"]');
+      assert.deepEqual(await page.evaluate(()=>[matrixStudy.voice,matrixStudy.effects]),[voice,effects]);
+      assert.equal(await snapshot(),routeState);
+      assert.deepEqual(await fxShafts(),shafts);
+      assert(await page.evaluate(()=>running&&patched));
+      assert.match(await page.textContent('#reachInfo'),/^6\/6/);
+      await matrixGeometry(page);
+      assert.deepEqual(await textClashes(),[]);
+    }
+  }
+  assert.equal(await page.evaluate(()=>{
+    let count=0;
+    for(let n=0;n<soundNames.length;n++){
+      const patch=reference(n);
+      for(const [i,c] of patch.channels.entries()){
+        const active=[c.direct,patch.send[i],c.grind];
+        const converted=blendGains(blendState(patch,i));
+        if(c.levels.some((v,j)=>converted[j]!== (active[j]?v:0)))throw Error(patch.name+' '+i);
+        count++;
+      }
+    }
+    return count;
+  }),240);
+  await page.evaluate(()=>printSheets());
+  assert.equal(await page.locator('#sheet .face').count(),1);
+  assert.equal(await page.locator('#sheet .reach').count(),0);
+  await page.click('#reach');
+  await page.click('#plugs');
   await grip('stagger');
   assert.deepEqual(await fxPointers(),positions);
   assert(await page.evaluate(()=>running&&player.current&&audioCtx.state==='running'));
@@ -386,14 +865,20 @@ async function matrixGeometry(page,stagger=true){
   const matrixProof=write||process.argv.includes('--matrix');
   if(matrixProof){
     fs.mkdirSync(out,{recursive:true});
-    await matrix.screenshot({path:path.join(out,'matrix.png')});
+    await grip('blend');
+    await page.click('[data-voice=mixer]');
+    await page.click('[data-effects=rows]');
+    await page.mouse.move(0,0);
+    await page.waitForFunction(()=>!queued);
+    await matrix.locator('.face').screenshot({path:path.join(out,'matrix.png')});
     await page.emulateMedia({media:'print'});
-    await page.evaluate(()=>printSheets());
     await page.pdf({path:path.join(out,'matrix.pdf'),preferCSSPageSize:true,printBackground:true});
     await page.emulateMedia({media:'screen'});
-  }
-  await page.click('#plugs');
-  if(matrixProof)await matrix.screenshot({path:path.join(out,'matrix-plugs.png')});
+    await page.click('#plugs');
+    await page.mouse.move(0,0);
+    await matrix.locator('.face').screenshot({path:path.join(out,'matrix-plugs.png')});
+    await grip('stagger');
+  }else await page.click('#plugs');
   for(const name of ['VEL jack','C DEC jack','SAG','TIME']){
     await matrix.locator('[data-type=jack][aria-label="'+name+'"]').click();
     assert.match(await page.textContent('#detail'),/Proposed/);
@@ -476,11 +961,47 @@ async function matrixGeometry(page,stagger=true){
     await page.mouse.click(band.x+band.width/4,band.y+band.height/2);
     assert(await page.evaluate(()=>Math.abs(cursor/duration()-.5)<.01));
   }
+  await matrixShift(page,board,part);
+  await grip('blend');
+  await page.evaluate(()=>choose(0));
+  const mix=part('B Dry / Dist'),balance=part('B Fold / Grind');
+  const gains=()=>page.evaluate(()=>p.channels[1].levels);
+  await mix.press('Home');
+  assert.deepEqual(await gains(),[100,0,0]);
+  await balance.press('End');
+  await mix.press('End');
+  assert.deepEqual(await gains(),[0,0,100]);
+  await part('B FX').click();
+  assert.deepEqual(await gains(),[100,0,0]);
+  await balance.press('Home');
+  await part('B FX').click();
+  assert.deepEqual(await gains(),[0,100,0]);
+  for(let n=0;n<5;n++){
+    await mix.press('PageDown');
+    await balance.press('PageUp');
+  }
+  assert.deepEqual(await gains(),[100,100,100]);
+  await page.waitForFunction(()=>!queued);
+  assert.match(await board.locator('.screen').textContent(),/DRY 100  F 100  G 100/);
+  const blendPositions=await fxPointers();
+  for(let i=0;i<2;i++)await sw.nth(i).click();
+  assert.deepEqual(await fxPointers(),blendPositions);
+  await part('Bass · Voice').click();
+  assert.equal(await page.evaluate(()=>p.on[1]),false);
+  await grip('weave');
+  await page.click('#unmute');
+  assert.equal(await page.evaluate(()=>p.on[1]),true);
+  await grip('blend');
+  await drag(mix,-130);
+  assert.deepEqual(await gains(),[0,100,100]);
+  assert.equal(await page.locator('#link').isVisible(),false);
+  await page.click('[data-voice=mixer]');
+  assert.deepEqual(await gains(),[0,100,100]);
   await page.emulateMedia({media:'print'});
   await page.evaluate(()=>printSheets());
   const printed=await page.locator('#sheet .face').evaluateAll(ns=>ns.map(n=>[n.getBoundingClientRect().width,n.getBoundingClientRect().height].map(a=>Math.round(a*25.4/96*10)/10)));
-  assert.deepEqual(printed,[[213.1,128.5],[111.5,128.5]]);
+  assert.deepEqual(printed,[[324.8,128.5]]);
   assert.deepEqual(errors,[]);
-  console.log('Offline Chrome passed. 5 widths, 4 voice layouts, Matrix pickup and routing, 4 Fracas pairings, audio, knobs, assignment, numeric entry, mobile and print.');
+  console.log('Offline Chrome passed. 4 finishes, 5 widths, 20 Weave and 10 Blend combinations, Matrix pickup and routing, 4 Fracas pairings, audio, knobs, assignment, numeric entry, mobile and print.');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exit(1)});

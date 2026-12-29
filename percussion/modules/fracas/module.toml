@@ -1,15 +1,14 @@
 id = "fracas"
-name = "Fracas"
+name = "Fracas · earlier study"
 family = "bambam"
 hp = 28
 collection = "own"
 stage = "panel"
-expands = { of = "bambam", side = "right", touching = false }
-desc = "Three inputs feed parallel Fold and Grind paths. Choose the circuits and move SAG before Fold, after Fold or onto the Bite boost."
-rack = "The rack shows the 28 HP front. Open Prototypes for the playable pair, the two SAG knobs and the 24 HP alternative."
+desc = "Archived Fold and Grind front from the original two-panel study. Both circuits are now part of BAMBAM."
+rack = "This 28 HP drawing remains available for earlier rack plans. Use BAMBAM for the integrated 64 HP design."
 next = "Compare the three SAG positions and validate the moving thresholds on the bench."
 hardware = "Fracas A0.1 analog bench schematics. The 28 HP controls and selectable processors are prototype features."
-goesWith = "BAMBAM Core over a rear ribbon, or external signals at the three inputs"
+goesWith = "Earlier Core bench study"
 links = [["Try three-way SAG", "prototypes/percussion/bambam-fracas.html#sag-bite"], ["Compare circuits", "prototypes/percussion/bambam-plus.html#twin-bus"]]
 
 [[documents]]
@@ -52,4 +51,4 @@ caption = "Fracas with both Core fronts"
 
 [[pictures]]
 path = "../bambam/panels/output/BAMBAM-blocks.png"
-caption = "64 HP · Core voice blocks and paired Fracas sends"
+caption = "Earlier two-panel voice blocks"

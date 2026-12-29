@@ -1,4 +1,174 @@
-# BAMBAM Core + Fracas · Scope and Compact
+# BAMBAM · 64 HP
+
+[Play BAMBAM](../../../prototypes/bambam-widths.html) · [With cables](output/BAMBAM-Matrix-plugs.png) · [Print the single A3 face](output/pdf/BAMBAM-Matrix.pdf)
+
+![BAMBAM with three colour-coded voice strips](output/BAMBAM-Matrix.png)
+
+One 324.82 × 128.50 mm face holds the display, three voices, both parallel processors and the stereo controls. The default **Blend · Strips · Rows** layout repeats the same 41 mm strip for Punch, Bass and Texture. Follow Drive down to Dry / Dist and Level down to Fold / Grind. The ON and FX keys sit side by side at the foot of each strip. [Try the balances](#blend-at-64-hp).
+
+## Panel finishes
+
+[Bands](../../../prototypes/bambam-widths.html?finish=bands) · [Signals](../../../prototypes/bambam-widths.html?finish=signals) · [Etched](../../../prototypes/bambam-widths.html?finish=etched) · [Original](../../../prototypes/bambam-widths.html?finish=original)
+
+**Bands** is the default. Each strip runs from the first pair of knobs to its two switches. The colours match the screen. Follow the coral spike for Punch, amber sine for Bass or mint noise burst for Texture. One, two or three strokes to the left of each voice jack identify A, B or C even with a plug inserted. The double gold rings mark outputs. Fold has gold curves and Grind has white teeth.
+
+**Signals** keeps the coloured scales on black. **Etched** uses only white and gold for the faceplate artwork. **Original** keeps the earlier markings. Switch finishes with a loop running or Plug test on. Print 1:1 follows the current selection. The physical inks and button lighting still need a sample.
+
+## Matrix at 64 HP
+
+[Staggered](../../../prototypes/bambam-widths.html?layout=matrix) · [Original grid](../../../prototypes/bambam-widths.html?layout=matrix&grip=grid) · [Weave](../../../prototypes/bambam-widths.html?layout=matrix&grip=weave)
+
+The **nine-send** alternatives keep independent Dry, Fold and Grind gains. The three **Level** knobs feed all paths from their respective layers. Below them, the nine send pots set how much of each layer goes to each destination. Switch a letter off and back on to restore that route at the same gain. Try reducing B Dry while B Fold stays up, then reduce B Level. Only the second move changes how hard B drives the folder.
+
+| Bank | A | B | C |
+|---|---|---|---|
+| Dry | Punch | Bass including optional clean sub | Texture |
+| Fold | A send | B send | C send |
+| Grind | A send | B send | C send |
+
+The four M pots above the 3.5 inch screen and the four push encoders below it share the same 20.5 mm spacing. The display shows each pot’s assignment, pickup arrow and value at the top, the waveform in the middle and the four encoder values at the bottom.
+
+**Shift** sits to the left of the six page keys. Tap it to latch or hold it for a temporary change. Only encoder 4 changes, and its readout lights amber. Tap again or change pages to clear Shift. If you release Shift during a turn, the encoder stays on the same parameter until you finish.
+
+On **Tune**, the row is A Pitch, A Sweep, B Pitch and B Gap. Shift + 4 gives C Delay. Press the encoder for numeric entry. On **Play**, Shift + 4 recalls the fifth saved assignment. You can assign any shifted target to M1–M4 by holding its encoder, releasing it and pressing 1–4. Press Shift to cancel an assignment.
+
+The default Strips layout puts Edit A/B/C and View beside the screen. From Play or Tune, press A, B or C to open Voice. From a layer page, change layers in place. The Output row runs from Sub Level through FX Detune and Width to Mono. The older comparisons retain the B Sub button.
+
+A and B gain the same Pre-fold pot as C. After a mapped edit, a fixed pot picks up when its pointer crosses the active value. In the effects section, white is Classic and gold after a slash is Fonderie or Split. Motion occupies different positions in Classic and Fonderie. Try both while playing before freezing the legends.
+
+### Parameter map
+
+[Open the live map](../../../prototypes/bambam-widths.html#parameters) to search by name, control, section or jack. Pick M1–M4 or a Play encoder and choose **Assign**. Download CSV includes the current patch values, ranges, suggested CV jacks and assignments. The map counts the parameters of both circuit versions separately. They share five physical pot positions per processor. Turning a mapped control for the alternate circuit also updates the corresponding setting in the active circuit.
+
+| Section | Settings | Access |
+|---|---:|---|
+| A · Punch | 25 | Strip, Tune, Voice, Shape, Scan and Side |
+| B · Bass | 27 | Same pages plus Sub Level and Clean sub |
+| C · Texture | 21 | Strip, Tune, Voice, Shape and Side |
+| B · Formants and Glide | 8 | Edit B, then press Scan or Tune twice |
+| C · Envelope and Choke | 7 | Edit C, then press Scan once or twice |
+| Echo | 8 | Press Side twice for Sends and three times for Echo |
+| SAG | 3 | Amount, Time and placement switch |
+| Fold and Fonderie | 14 | Fold row, version switch, profile and Bite cut |
+| Grind and Split | 12 | Grind row and version switch |
+| Output and clock | 3 | FX Detune, Width and assignable tempo |
+
+All 128 sound settings can be assigned. The four M pots and five Play slots start with their previous assignments. The new player imports older maps and saves its own changes separately. Transport, monitor level, Mono audition, scope view, editors and layout choices are outside the sound map. The six independent effect send gains of the earlier nine-send layouts are derived from the balances and trims in Strips.
+
+### Jack choices
+
+The waveform, encoders and page keys stay clear of all 29 cables. The default socket pitch is 15.6 mm. The lower jacks sit halfway between the upper ones.
+
+| Row | From left to right |
+|---|---|
+| 15 CV inputs | Gap, A Sweep, A Position, B Attack, B Position, C Ring, C Decay, Width, Fold, Motion, Focus / Bite, SAG, Time, Push, Peak / Split |
+| 14 trigger and audio jacks | Trig, Vel, Clock, V/oct, A/B/C In, A/B/C Out, Fold Out, Grind Out, L/M, R |
+
+The three inserts replace the internal A, B and C feeds into both effects. The three direct outputs tap individual layers. Velocity is sampled on Trig. C Decay replaces B Detune CV, which stays on the Voice page. The two SAG detectors have separate states. The player shows proposed socket functions and plug clearances. External voltages and insert audio are not simulated.
+
+The [control comparison](widths/audit.mjs) renders both endpoints on all 80 factory loops. A loop counts if the stereo difference exceeds −40 dB relative to the louder endpoint. This tests where a control has an effect. It cannot predict how often someone will patch it.
+
+| Destination | Endpoints | Loops changed |
+|---|---|---:|
+| B Detune | 0 and 30 cents | 15 |
+| B Attack | 1 and 48 ms | 53 |
+| C Decay | 20 and 200 ms | 61 |
+| Width | 0 and 100% | 76 |
+| SAG | 0 and +160% | 65 |
+| SAG Time | 0.5 and 150 ms | 0 at factory settings, 66 with SAG at +160% |
+
+### Three ways to reach the nine route keys
+
+[Arches](../../../prototypes/bambam-widths.html?layout=matrix&grip=arches) · [Weave](../../../prototypes/bambam-widths.html?layout=matrix&grip=weave) · [Keypad](../../../prototypes/bambam-widths.html?layout=matrix&grip=pads)
+
+All three keep the 64 HP face, 29 sockets, four performance pots, four encoders and Shift. The reference choices below keep the voice controls in place. The nine sends change to 8 mm caps. Turn on **Finger test** and choose a contact diameter. Run the loop, toggle B Dry and B Fold, and turn B Fold with the jacks patched. Switching layouts preserves both the patch and the physical pot positions.
+
+| Layout | Key cap | Smallest clear diameter at a key | Nearest key to plug | What to try |
+|---|---:|---:|---:|---|
+| Staggered | 7.5 mm | 14.6 mm | 3.68 mm | Compare the existing straight row. |
+| Arches | 10 mm | 20.3 mm | 18.16 mm | Follow the three keys above each bank. Check the lower knobs with cables plugged in. |
+| Weave | 9.5 mm | 18.4 mm | 4.47 mm | Follow each key to its knob in the same column. The heights alternate. |
+| Keypad | 10.8 mm | 16.9 mm | 3.04 mm | Play A, B and C as rows. Dry, Fold and Grind form columns on 14.1 mm centres. |
+
+Clear diameter measures the largest centred circle that reaches the closest neighbouring cap, key or 10 mm plug. The plug gap is measured rim to rim. Neither predicts the feel of reaching over tall knobs or bending cables. All nine sends fit a horizontal pinch with two 10 mm pads in these three proposals. Try wider fingertips at an angle.
+
+**Mechanical checks.** Arches and Weave keep sideways sockets. The upper send pots on Weave point their pins down. Keypad turns the sockets upright, tabs up, and moves B Sub and Mono slightly higher. Its right-hand jack pitch is 12.6 mm and the plug view assumes 2.5 mm cords there. The six effect send pots have only 0.03 mm between provisional body envelopes horizontally. Verify component tolerances and cable access before choosing Keypad.
+
+### Blend at 64 HP
+
+[Strips](../../../prototypes/bambam-widths.html) · [C below](../../../prototypes/bambam-widths.html?layout=matrix&grip=blend&voice=low&effects=rows) · [All columns](../../../prototypes/bambam-widths.html?layout=matrix&grip=blend&voice=columns&effects=columns)
+
+Five voice layouts combine with two processor layouts. In Strips, try Frenchcore and press Edit B beside the screen. Keep Bass Level steady, turn Dry / Dist to noon and sweep Fold / Grind. The scope reads out the three send gains. Tap FX next to ON to hear the dry sound. Tap again to restore the mix. ON mutes and restores Bass without changing your editor selection. Try Sub Level, then adjust Width and press Mono beside it to audition the centre sum.
+
+| Physical control | Left | Noon | Right |
+|---|---|---|---|
+| Dry / Dist | Dry | Full dry and full distortion send | Distortion send only |
+| Fold / Grind | Fold | Full send to both circuits | Grind |
+
+These are balances **before** the two shared nonlinear stages. With both knobs at noon a voice reaches all three paths at the stored trim. The centre can sound louder. The two return Levels still affect all three layers. In Strips the **Sub Level** pot sets the clean mono sine independently of those balances. Turn B Dry / Dist all the way up on Frenchcore and lower Sub Level to hear the distorted tail alone. The sub follows B pitch, glide, Gap, envelope, voice Level and ON. Its gain changes only the centre mix. The two processor sends, B Out and the widening input stay unchanged.
+
+The player starts the sine at the original dry gain for each reference sound. This preserves the patch at recall. On B, Shape → Shift + 4 switches Clean sub off for the uncorrected dry voice. Raising Sub Level re-enables it. Source remains on Voice encoder 1. The other layouts retain the older dry-linked response until the independent sub is edited.
+
+**Recall.** The player reads the active gains D, F and G, counting switched-off sends as zero. The common trim is the largest of the three. Dry / Dist balances D against max(F, G). Fold / Grind balances F against G. Each knob raises the quieter path to full over its first half and lowers the other over its second half. If both FX sends are zero the second knob starts at noon. Press Play twice to adjust the three trims in the former Dry slots. A saved Dry assignment controls the corresponding common trim in Blend. Level remains upstream of the split. Use Weave for independent path mutes and gain edits.
+
+**Fit.** Each 41 mm band steps 2.5 mm right around the keys. ON sits between the two knob columns, 9.7 mm right of Dry / Dist. FX is 14.5 mm farther right, with 2.67 mm of colour beyond its ring. The right column sits 4.5 mm higher than the left. With 19.25 mm between columns and 19.1 mm between rows, the rim gaps are **9.77 mm within a pair and 9.1 mm vertically**.
+
+All 41 fixed pots, four performance pots and four encoders use 10 mm caps. This diameter is an estimate based on [Noise Engineering’s Versio photos](https://noiseengineering.us/products/versio/) and the [AV 34 panel drawing](https://github.com/noiseeng/curiositas/blob/main/panels/versio_AV_34.svg). Check the actual rim and grip height on a sample before ordering.
+
+With 10 mm plugs in the model, the closest plug is 5.06 mm from a voice key. Each 9 mm key has at least 19.1 mm of clear diameter. The output controls are 27.5 mm apart, leaving 10.73 mm between Sub Level and C FX. All 41 fixed pots clear a horizontal grip with two 10 mm contact pads. With 12 mm pads the upper 18 voice knobs clear both 45° diagonals. The lowest pairs have less room. Try a steeper grip on Dry / Dist and a shallower grip on Fold / Grind with real caps and cables on the A3 print.
+
+Mount the three Dry / Dist pots with pins up. The provisional rear envelopes then leave 1.25 mm to the ON switch below and 1.8 mm to the Drive pot above.
+
+**Hardware proposal.** Keep three gain cells per voice and add independent gain for the clean B sine at the mono summing point. A shared control scan can read the six balance pots and compute the nine gains internally. There is no detachable effects section or need to detect a missing return link. The older A0.1 schematics are bench references. Control smoothing, board layout, panel stiffness and real reach still need testing.
+
+### Weave at 64 HP
+
+[Play C below with Inline](../../../prototypes/bambam-widths.html?layout=matrix&grip=weave&voice=low&effects=inline) · [Try C above with Rows](../../../prototypes/bambam-widths.html?layout=matrix&grip=weave&voice=high&effects=rows)
+
+Change the two sections while the loop runs. Five voice layouts and four effects layouts give 20 combinations. The screen, M pots, four encoders, Shift and all 29 jacks stay put. The two style toggles sit 15 mm apart with their legends facing outwards. The three-way SAG switch sits separately on the left. The style switches retain the same shaft positions in both algorithms.
+
+| Voices | What moves |
+|---|---|
+| Columns | Three vertical voices above alternating Dry knobs and keys. |
+| C below | A and B keep their original positions. Texture spans the bottom. Dry and the stereo controls move up to the right. |
+| C above | Texture spans the top, leaving A and B in vertical blocks below. |
+| C in two rows | Each Dry pair sits below its voice. Try 9 mm caps on A and B and 8 mm on C. Allow for tight body spacing between C pots. |
+| All rows | Each voice ends with Drive and Level in matching columns. |
+
+| Effects | Where to reach |
+|---|---|
+| Columns | The two effects sit side by side. |
+| Rows | Fold runs above Grind, with both return levels on the right. |
+| Paired sends | Fold and Grind have separate rows of horizontal knob and key pairs below both effects. |
+| Inline | Each processor has its own row of sends immediately below it. Follow the B keys down the middle. |
+
+The default Columns arrangement alternates the upper and lower send controls. With Paired sends or Inline, point the pins down on the six effect send pots. The new vertical Dry bank also uses pins down. Check all of this with the selected parts. The drawing reserves 14.3 mm for each pot body and leaves only 0.12 mm between the compact C envelopes.
+
+The browser test checks the panel outlines and switch, pot, display and socket envelopes. It tests a centred 18 mm contact circle on every route key. The 30 voice and processor knobs plus Width and FX Detune each have room for two 10 mm pads horizontally and two 12 mm pads at some angle in 5° steps. The test only covers this panel in isolation. Print at 100% and check real knobs, switch travel and cable reach before selecting a layout.
+
+### Grip and paper test
+
+Switch **Staggered** and **Grid** while the loop runs. The patch, pot angles and pickup positions stay put. Staggered lowers every other column by 5 mm across the 18 voice and 12 effect knobs. On those two reference panels the nine sends sit on one straight row at 19 mm centres. M1–M4 keep the same caps as the voice controls. SAG and Time stay at 13 mm.
+
+All Matrix versions use the TRIG input for hardware triggering. The browser has Loop and the spacebar for a single trigger. Removing the manual trigger button gives Width and FX Detune 25.73 mm between centres on Staggered.
+
+| Minimum gap between rims | Grid | Staggered |
+|---|---:|---:|
+| Voice pots | 7.75 mm | 9.00 mm |
+| Processor pots | 8.00 mm | 9.00 mm |
+| Dry C to Fold A | 6.64 mm | 9.00 mm |
+| M1–M4 | 9.50 mm | 10.50 mm |
+| Silver encoders | 10.50 mm | 10.50 mm |
+
+For a repeatable comparison, place two circular pads against opposite sides of each voice and effect knob. On Staggered, 10 mm pads clear the surrounding hardware horizontally at all 30 positions. With the original grid, none clear. With 12 mm pads, both layouts need a diagonal grip. At each of the two 45° diagonals, 30 positions clear on Staggered and 28 on Grid. The check includes switches, buttons and plug heads on the module. It ignores control height, the next module and the way fingertips compress.
+
+Print the whole panel on A3 landscape at 100%. Measure the 50 mm scale. Hold Shift with your left thumb while turning encoder 4 with your right hand. Try B Pre-fold and Focus, then M4 beside Edit A. With 10 mm plugs the minimum rim gap between jacks in Strips is 4.73 mm. Check pointer orientation, jack tabs and the screen cable before laying out a board.
+
+Stop here for a grip test. The browser checks nominal front and body envelopes. Physical reach, switch hardware, TFT cable exit, permanent legends and PCB routing still need validation. The proposed jacks show their intended wiring only. The A0.1 bench design and firmware are unchanged.
+
+Run `node percussion/modules/bambam/panels/widths/check.cjs --matrix` from the repository root for the Chrome checks, PNGs and print sheets in `tmp/pdfs/core-widths/`. Run `node percussion/modules/bambam/panels/widths/audit.mjs` to repeat the comparison.
+
+## Earlier two-panel studies
 
 **[Try the three-way SAG switch](../../../prototypes/bambam-fracas.html#sag-bite)** in demo 33. Click the lever to cycle or tap a label directly. Up is Pre Fold, center is Post Fold, down targets only the Bite or Focus boost. [Hear the three positions](../audio/SAG-three-way.wav)
 
@@ -18,70 +188,6 @@ One trigger starts a punch, a bass tail and a texture. Core plays all three on i
 
 **[Try Reanimated with Side selected](../../../prototypes/bambam-fracas.html#reanimated).** On the factory map, M3 and silver encoder 1 both control B Widen. Turn up Side Drive on 2 and then change to Edit A. The five silver encoders now control A. M3 still controls B. [Hear the comparison](../audio/side-comparison.wav).
 
-## Matrix at 64 HP
-
-[Play staggered Matrix](../../../prototypes/bambam-widths.html?layout=matrix) · [Original grid](../../../prototypes/bambam-widths.html?layout=matrix&grip=grid) · [With cables](output/BAMBAM-Matrix-plugs.png) · [Print both faces](output/pdf/BAMBAM-Matrix.pdf)
-
-![Matrix with 42 HP Core and 22 HP Fracas](output/BAMBAM-Matrix.png)
-
-Keep the two modules independent. The three **Level** knobs feed all paths from their respective layers. Below them, the nine send pots set how much of each layer goes to each destination. Switch a letter off and back on to restore that route at the same gain. Try reducing B Dry while B Fold stays up, then reduce B Level. Only the second move changes how hard B drives the folder.
-
-| Bank | A | B | C | Location |
-|---|---|---|---|---|
-| Dry | Punch | Bass including optional clean sub | Texture | Right edge of Core |
-| Fold | A send | B send | C send | Left of Fracas |
-| Grind | A send | B send | C send | Right of Fracas |
-
-The four M pots sit above the 3.5 inch screen at 20.5 mm centres. Each assignment, pickup arrow and value appears directly below its pot. The waveform now spans the screen between the M readouts and the five encoder values. The encoders sit at 18 mm centres with their page keys underneath. Edit A/B/C, View, B Sub and Mono run down the right side of the display. From Play or Tune, press A, B or C to open Voice. From a layer page, change layers in place. Mono auditions the center sum.
-
-Pitch, Sweep, Gap and C Delay stay on Tune. A and B gain the same Pre-fold pot as C. Those two pots and the three Dry pots use pickup after encoder edits. On Fracas, white is Classic and gold after a slash is Fonderie or Split. Motion occupies different positions in Classic and Fonderie. Try both while playing before freezing the legends.
-
-### Jack choices
-
-The area under the display is free of patch cables. On Core the upper row of eight CV jacks runs from Gap to Width. The lower row starts with Trig, Vel, Clock and V/Oct, followed by the five outputs. The upper cables pass between the lower plugs in the drawing. Try reaching the Side page and turning encoder 5 with both rows patched.
-
-| Module | Keep | Change in this study |
-|---|---|---|
-| Core · 17 | Trigger, Clock, B V/oct, Gap, A Sweep, A/B Position, B Attack, C Ring, Width, A/B/C Out and L/M + R | Add trigger-sampled velocity. Replace B Detune CV with C Decay CV. B Detune stays on Voice and remains assignable to M1–M4. |
-| Fracas · 12 | A/B/C In, F/G Out, Fold, Motion, Focus/Bite, Push and Peak/Split | Add SAG and Time CV. Both followers share the settings and retain separate detector states. |
-
-Keep the three insert points. Each Fracas input overrides its rear normal for both effects. The three Core outs also let a mixer or sampler take individual stems. Keeping those connections lets either module work alone.
-
-The [control comparison](widths/audit.mjs) renders both endpoints on all 80 factory loops. A loop counts if the stereo difference exceeds −40 dB relative to the louder endpoint. This tests where a control has an effect. It cannot predict how often someone will patch it.
-
-| Destination | Endpoints | Loops changed |
-|---|---|---:|
-| B Detune | 0 and 30 cents | 15 |
-| B Attack | 1 and 48 ms | 53 |
-| C Decay | 20 and 200 ms | 61 |
-| Width | 0 and 100% | 76 |
-| SAG | 0 and +160% | 65 |
-| SAG Time | 0.5 and 150 ms | 0 at factory settings, 66 with SAG at +160% |
-
-### Grip and paper test
-
-Switch **Staggered** and **Grid** while the loop runs. The patch, pot angles and pickup positions stay put. Staggered lowers every other column by 5 mm across the 18 voice and 12 effect knobs. All nine sends sit on one straight row at 19 mm centres. M1–M4 keep the same caps as the voice controls. SAG and Time stay at 13 mm.
-
-Both Matrix versions use the TRIG input for hardware triggering. The browser has Loop and the spacebar for a single trigger. Removing the manual trigger button gives Width and FX Detune 25.73 mm between centres on Staggered.
-
-| Minimum gap between rims | Grid | Staggered |
-|---|---:|---:|
-| Core pots | 7.75 mm | 9.00 mm |
-| Fracas pots | 8.00 mm | 9.00 mm |
-| Dry C to Fold A | 6.64 mm | 9.00 mm |
-| M1–M4 | 9.50 mm | 10.50 mm |
-| Silver encoders | 8.00 mm | 9.00 mm |
-
-For a repeatable comparison, place two circular pads against opposite sides of each voice and effect knob. With the new layout, 10 mm pads clear the surrounding hardware horizontally at all 30 positions. With the original grid, none clear. With 12 mm pads, both layouts need a diagonal grip. At each of the two 45° diagonals, 30 positions clear on Staggered and 28 on Grid. The check includes switches, buttons and plug heads on the two modules. It ignores control height, the next module and the way fingertips compress.
-
-Print the two sheets at 100%. Check the 50 mm bars, cut at the black edges and leave 0.30 mm between modules. Try the 10 mm pots and 9 mm push encoders on Staggered, then print Grid from the player for a comparison with 11 mm pots and 10 mm encoders. Turn B Pre-fold, Focus and Dry C, then try M4 beside Edit A. Both layouts assume the M pots have pins down to clear the rail and the Core jacks mount sideways. Check pointer orientation, jack tabs and the screen cable before laying out the board.
-
-The closest 10 mm plugs have 4.44 mm between them on Core and 2.80 mm on Fracas. Try the Fracas route keys over a full row of cables. Only 2.95 mm separates the nearest key and plug.
-
-Stop here for a grip test. The browser checks nominal front and body envelopes. Physical reach, switch hardware, TFT cable exit, permanent legends and PCB routing still need validation. The proposed jacks show their intended wiring only. The A0.1 bench design and firmware are unchanged.
-
-Run `node percussion/modules/bambam/panels/widths/check.cjs --matrix` from the repository root for the Chrome checks, PNGs and print sheets in `tmp/pdfs/core-widths/`. Run `node percussion/modules/bambam/panels/widths/audit.mjs` to repeat the comparison.
-
 ## Three ways to group A, B and C
 
 [Play all three layouts](../../../prototypes/bambam-widths.html?layout=compare) · [Try Voice blocks with Fracas](../../../prototypes/bambam-widths.html?layout=blocks&fx=22) · [Compare the drawings](output/BAMBAM-layouts.png) · [See the 64 HP pair](output/BAMBAM-blocks.png)
@@ -98,13 +204,13 @@ All three versions have the same 42 HP width, 3.5 inch screen, five encoders, pa
 
 Try **Voice blocks** first. Drive and Level repeat in the same position, the four performance pots keep their large caps and Width and FX Detune have a separate column. Check the reach from M4 to Hit. On 18 and 22 HP Fracas, Columns and Voice blocks pair each voice’s two sends. F and G toggle Fold and Grind independently. Rows groups sends by processor. The 24 and 28 HP fronts always keep the two banks on either side of SAG.
 
-For a 64 HP paper mockup, use page 7 of the [Core sheets](output/pdf/BAMBAM-widths.pdf) and page 5 of the [Fracas sheets](../../fracas/panels/output/pdf/Fracas-widths.pdf). Print at 100%, measure the 50 mm bars, trim and leave 0.30 mm between fronts. Page 2 of Core shows Rows and page 6 shows Columns. In the browser, Print from a 42 HP layout produces all three Core arrangements.
+For the older split mockup only, use page 7 of the [Core sheets](output/pdf/BAMBAM-widths.pdf) and page 5 of the [Fracas sheets](../../fracas/panels/output/pdf/Fracas-widths.pdf). Print at 100%, measure the 50 mm bars, trim and leave 0.30 mm between fronts. Page 2 of Core shows Rows and page 6 shows Columns. In the browser, Print from a 42 HP layout produces all three Core arrangements.
 
 The two modules share the [MODUL.ARCORE panel style](../../../../PANEL-STYLE.md). Gold traces divide voice and send groups, hatched arcs mark performance and send pots, and double rings with gold tabs mark outputs. The [drawing code](../../../shared/bambam/panel.js) uses the [family mark](../../../../hardware/MODUL.ARCORE.svg). Run `node embed.mjs` in this folder before rebuilding the widths player when those sources change. These are fitted illustrations. Check the permanent legends and clearances again during panel CAD.
 
 ## Three smaller Core panels
 
-[Play all three at one scale](../../../prototypes/bambam-widths.html) · [Play the 64 HP pair](../../../prototypes/bambam-widths.html?core=42&fx=22) · [Compare the drawings](output/BAMBAM-widths.png) · [See the 64 HP pair](output/BAMBAM-64HP.png) · [Print the seven A4 sheets](output/pdf/BAMBAM-widths.pdf)
+[Play all three at one scale](../../../prototypes/bambam-widths.html?core=0) · [Play the 64 HP pair](../../../prototypes/bambam-widths.html?core=42&fx=22) · [Compare the drawings](output/BAMBAM-widths.png) · [See the 64 HP pair](output/BAMBAM-64HP.png) · [Print the seven A4 sheets](output/pdf/BAMBAM-widths.pdf)
 
 Start a loop and turn a pot on any panel. The three drawings use the same player, patch, screen view and shaft positions. Choose one Core width to play it with Fracas. The selector offers all four Fracas widths, including the revised 24 HP with both SAG knobs. The 54 HP Scope and 40 HP Compact are the original references. Rackapp still opens the original pair by default.
 

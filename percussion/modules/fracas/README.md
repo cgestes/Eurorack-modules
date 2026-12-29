@@ -1,4 +1,6 @@
-# Fracas · parallel effects for BAMBAM
+# Fracas · earlier effects study for BAMBAM
+
+[Play the current 64 HP BAMBAM](../../prototypes/bambam-widths.html). Both processors are part of that instrument. The separate front and ribbon below belong to the earlier bench design.
 
 [Play Core + Fracas](../../prototypes/bambam-fracas.html#sag-bite) · [Edit both processors](../../prototypes/bambam-plus.html#twin-bus) · [Explore the signal path](../../prototypes/bambam-signal-flow.html)
 
@@ -12,7 +14,7 @@ The [panel study](../bambam/panels/README.md) includes the 28 HP front and earli
 
 [Play the 64 HP Matrix](../../prototypes/bambam-widths.html?layout=matrix) · [Paper test](../bambam/panels/output/pdf/BAMBAM-Matrix.pdf)
 
-The Matrix study aligns the two banks on the 22 HP Fracas with the Dry bank on Core. White labels apply to Classic. Gold after a slash applies to Fonderie or Split. The Band position applies SAG to Focus or Bite alone. Two new CV inputs address SAG amount and time across both effects. Front audio jacks and the five existing CV inputs stay in place on the instrument, with new spacing for the seven CV inputs.
+The 64 HP Matrix has the voices, Fold and Grind on one panel. White labels apply to Classic. Gold after a slash applies to Fonderie or Split. The Band position applies SAG to Focus or Bite alone. Two new CV inputs address SAG amount and time across both effects. Front audio jacks and the five existing CV inputs stay in place on the instrument, with new spacing for the seven CV inputs.
 
 [Compare three layouts](../../prototypes/fracas-widths.html) · [Print the six A4 fit sheets](panels/output/pdf/Fracas-widths.pdf) · [View the drawings together](panels/output/Fracas-widths.png)
 

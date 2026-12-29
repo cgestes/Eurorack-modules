@@ -1,51 +1,144 @@
-// The 42 + 22 HP proposal shares the original player and the same patch.
-// Keep each module independently usable. Dry stays on Core, even when unplugged.
+// One front, one set of four rack mounts and one set of patch points.
+const fxOrigin=213.36;
+const matrixPitch=20.5;
 const matrixBase=at42({
- flow:'matrix',title:'Matrix',
- inset:5.25,top:26.5,encoder:[18,100.25],macroPitch:20.5,macroY:16.1
+ hp:64,flow:'matrix',title:'Matrix',
+ inset:5.25,top:26.5,encoder:[matrixPitch,100.25],encoderCap:10,macroY:16.1
 });
 const matrixGrid={
  ...matrixBase,
  copy:'A, B and C repeat under Dry, Fold and Grind. Turn a send, then tap its letter to switch the path without losing its level.',
- test:'Hold M3 and change pages. Check the five encoders. Patch VEL, Clock and Trigger, then pull the middle plug.',
+ test:'Hold M3 and change pages. Try Shift and encoder 4 together. Patch VEL, Clock and Trigger, then pull the middle plug.',
  cap:11,x:110.2,pitch:18.75,rows:[19.1,37.85,56.6],stagger:0,
- encoderCap:10,stereoPitch:75.35/3,sendY:75.75,keyY:88.5
+ stereoPitch:75.35/3,sendY:75.75,keyY:88.5
 };
-// Work back from Fracas' centred six-column bank. The 42 HP pitch
-// includes the gap between panels, so Dry C to Fold A is also 19 mm.
+// Keep the twelve staggered lanes on one pitch across the face.
 const sendPitch=19;
 const matrixStagger={
  ...matrixBase,
- copy:'Four performance pots above the waveform. Five encoders below it. The two patch rows keep cables clear of the screen and page keys.',
- test:'Turn M4 while reading its assignment. Change pages under encoder 5 with TRIG, Clock and the upper CV row patched.',
- cap:10,x:42*5.08+wHP(22)/2-8.5*sendPitch,pitch:sendPitch,rows:[14.7,33.7,52.7],stagger:5,
- encoderCap:9,stereoPitch:25.73,sendY:76.7,keyY:89
+ copy:'Four pots above the waveform and four encoders below. Tap Shift to keep the alternate fourth control active, or hold it for a temporary change.',
+ test:'Hold Shift with your left thumb while turning encoder 4. Try the Side key with TRIG and the upper CV row patched.',
+ cap:10,x:107.59,pitch:sendPitch,rows:[14.7,33.7,52.7],stagger:5,
+ stereoPitch:25.73,sendY:76.7,keyY:89
 };
 let matrixStudy=matrixStagger;
-function setGrip(grid){
- matrixStudy=grid?matrixGrid:matrixStagger;
- for(const b of document.querySelectorAll('#grip button'))b.setAttribute('aria-pressed',(b.dataset.grip==='grid')===grid);
+function setGrip(id){
+ if(!Object.hasOwn(routeStudies,id))id='stagger';
+ const previous=matrixStudy;
+ matrixStudy=id==='weave'||id==='blend'?weaveSelection(id):routeStudies[id];
+ syncWeave();
+ for(const b of document.querySelectorAll('[data-grip]'))b.setAttribute('aria-pressed',b.dataset.grip===id);
  // Only redraw the hardware. Keep the playing patch and all physical wipers.
- if(matrixActive()&&p)drawFace();
+ if(matrixActive()&&p){
+   if(previous.pattern!==matrixStudy.pattern||previous.voice!==matrixStudy.voice){
+     for(const drag of drags.values())clearTimeout(drag.timer);
+     drags.clear();
+     lastDial=null;
+     m=model(large,true);
+
+     buildMapping();
+   }
+   drawFace();
+   defaultHint();
+ }
 }
 const matrixActive=()=>flow==='matrix';
+// Keep logical slots 0–4 for the original pages, saved maps and editor.
+// Only the fourth physical encoder ever changes its binding with Shift.
+let shifted=false,shiftPress=null,releaseShift=false;
+const pageSlot=i=>shifted&&i===3?4:i;
+const matrixAssignHelp='Press 1–4 for M1–M4 or Shift to cancel.';
+function resetMatrixShift(){
+ shifted=releaseShift=false;
+ shiftPress=null;
+}
+function setMatrixShift(on,index){
+ shifted=on;
+ lastDial=null;
+ drawFace(index);
+ inspect(m.controls.find(c=>c.action==='shift'));
+}
+function toggleMatrixShift(index){
+ if(mapping){
+   selectBank(bank);
+   drawFace(index);
+   defaultHint();
+ }else setMatrixShift(!shifted,index);
+}
+function bindMatrixShift(){
+ const turningFourth=()=>[...drags.values()].some(d=>d.c.dial==='slot'&&d.c.slot===3);
+ // A release during a turn, number entry or assignment must not send
+ // the rest of that gesture to a different parameter.
+ function finish(){
+   if(releaseShift&&!turningFourth()&&!mapping&&!$('#number').open){
+     releaseShift=false;
+     setMatrixShift(false);
+   }
+ }
+ device.addEventListener('pointerdown',e=>{
+   const c=target(e);
+   if(shiftPress&&c?.dial==='slot')shiftPress.used=true;
+   if(c?.action!=='shift'||e.button!==0)return;
+   e.preventDefault();
+   device.setPointerCapture(e.pointerId);
+   if(shiftPress||turningFourth())return;
+   if(mapping){toggleMatrixShift();return}
+   shiftPress={id:e.pointerId,start:e.timeStamp,used:shifted};
+   if(!shifted)setMatrixShift(true);
+ },true);
+ // Redrawing the face replaces the original touch target. Keep the second
+ // finger on the encoder and ignore the tap click synthesized after release.
+ device.addEventListener('touchstart',e=>{
+   if(shiftPress&&e.cancelable&&target(e)?.dial==='slot')e.preventDefault();
+ },{passive:false});
+ device.addEventListener('click',e=>{
+   if(e.detail&&target(e)?.action==='shift')e.stopPropagation();
+ },true);
+ function release(e){
+   if(shiftPress?.id===e.pointerId){
+     releaseShift=e.type!=='pointerup'||shiftPress.used||e.timeStamp-shiftPress.start>=350;
+     shiftPress=null;
+   }
+   finish();
+ }
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])device.addEventListener(event,release);
+ device.addEventListener('keydown',finish);
+ $('#number').addEventListener('close',finish);
+ window.addEventListener('blur',()=>{
+   if(shiftPress){shiftPress=null;releaseShift=true;finish()}
+ });
+}
 const matrixKeys=['0fold','1fold','0levels.0','1levels.0','2levels.0'];
-// The five new pots are also available on encoder pages. Keep the
-// physical wiper where the player left it, even after a page edit.
+// Save the physical position when another control takes over a fixed pot.
+// The two versions of an effect have different ranges on the same shaft.
 const panelWipers=new Map();
+const sharedShafts=Object.fromEntries(fracasPots.flatMap(([,classic,,order],bank)=>
+ order.map((j,i)=>['rh'[bank]+i,(classic==='fx'?'f':'g')+j])));
+const shaftID=k=>sharedShafts[k]||k;
+const physicalPosition=k=>matrixActive()?(panelWipers.get(shaftID(k))??position(k)):position(k);
 function recallWipers(){
- for(const k of matrixKeys)panelWipers.set(k,get(k));
+ panelWipers.clear();
+ for(const k of matrixKeys)panelWipers.set(k,position(k));
+}
+function holdWiper(k){
+ if(!matrixActive()||panelWipers.has(shaftID(k)))return;
+ const fixed=m.controls.find(c=>c.type==='pot'&&c.key&&shaftID(c.key)===shaftID(k));
+ if(fixed)panelWipers.set(shaftID(k),position(fixed.key));
 }
 function wiper(c){
- return matrixActive()&&panelWipers.has(c.key);
+ return matrixActive()&&panelWipers.has(shaftID(c.key));
 }
+const wiperValue=k=>shaftValue(k,physicalPosition(k));
 function turnWiper(k,value){
- const old=panelWipers.get(k),target=get(k),next=clamp(Math.round(value),0,100);
- panelWipers.set(k,next);
- if((target-old)*(target-next)<=0)set(k,next);
+ const old=wiperValue(k),target=quantize(get(k),resolution(k));
+ const next=clamp(quantize(value,resolution(k)),defs[k].min,defs[k].max);
+ if((target-old)*(target-next)<=0){
+   set(k,next);
+   panelWipers.delete(shaftID(k));
+ }else panelWipers.set(shaftID(k),shaftPosition(k,next));
 }
 function wiperText(k){
- const delta=get(k)-panelWipers.get(k);
+ const delta=quantize(get(k),resolution(k))-wiperValue(k);
  return (delta>0?'→ ':delta<0?'← ':'')+format(k);
 }
 Object.assign(jackInfo,{
@@ -59,14 +152,30 @@ const patchRow=['TRIG','VEL','CLOCK','V/OCT','A OUT','B OUT','C OUT','L/M','R'];
 function matrixParts(pot,button,sockets){
  for(const k of matrixKeys){
    const i=+k[0];
+   if(blendActive()&&k.endsWith('levels.0'))continue;
    pot(0,0,k,tones[i],k.endsWith('fold')?'Pre-fold':'Dry '+letters[i]);
  }
  button(0,0,7,'Mono','monitor',cool);
+ button(0,0,8.4,'Shift','shift',amber);
  sockets(89,204.5,[...cvRow,...patchRow]);
 }
-const matrixX=(j,s)=>s.x+s.pitch*j;
+// All fifteen CVs are on the top row. Put insert inputs together, then
+// the stems, effect taps and the stereo pair in order across the bottom.
+const jackPitch=15.6;
+const cvX=i=>97.59+jackPitch*i;
+const audioX=i=>cvX(i+.5);
+function matrixJacks(q){
+ if(q.config.pattern==='pads')return;
+ for(const jack of q.controls.filter(c=>c.type==='jack')){
+   const cv=cvRow.indexOf(jack.label);
+   const id=patchRow.indexOf(jack.label);
+   jack.x=cv<0?audioX(id<4?id:id<7?id+3:id+5):cvX(cv);
+ }
+}
+// In Strips the extra space between pairs is for the next voice's ON key.
+const matrixX=(j,s)=>s.x+(s.stripPitch?Math.floor(j/2)*s.stripPitch+(j%2)*s.pitch:j*s.pitch);
 const matrixY=(r,j,s)=>s.rows[r]+(j%2)*s.stagger;
-const macroX=(i,s,screen)=>screen.x+(i-1.5)*s.macroPitch;
+const matrixDialX=(i,screen)=>screen.x+(i-1.5)*matrixPitch;
 const keyX=88.2;
 function arrangeMatrix(q,find,place,control){
  const rows=[
@@ -76,16 +185,16 @@ function arrangeMatrix(q,find,place,control){
  ];
  const s=q.config,screen=q.controls.find(d=>d.type==='display');
  rows.forEach((row,r)=>row.forEach((k,j)=>{
-   place(find(k),matrixX(j,s),matrixY(r,j,s),s.cap,s.stagger?7.8:8.48);
+   place(find(k),matrixX(j,s),matrixY(r,j,s),s.cap,s.stagger||s.voice==='mixer'?7.8:8.48);
  }));
  // Leave the larger grid caps below the diagonal grip on A/B Drive.
  const stereoY=s.stagger?s.sendY:77;
  for(let i=0;i<2;i++)place(find('s'+i),matrixX(3,s)-(2-i)*s.stereoPitch,stereoY,s.cap,7.8);
- for(let i=0;i<3;i++)place(find(i+'levels.0'),matrixX(3+i,s),s.sendY,s.cap,s.stagger?7.8:8.05);
+ if(!blendActive())for(let i=0;i<3;i++)place(find(i+'levels.0'),matrixX(3+i,s),s.sendY,s.cap,s.stagger?7.8:8.05);
  for(const d of q.controls){
    if(d.dial==='macro'){
      d.pinsDown=true;
-     place(d,macroX(d.slot-pageSize,s,screen),s.macroY,s.cap,s.stagger?7.8:8.48);
+     place(d,matrixDialX(d.slot-pageSize,screen),s.macroY,s.cap,s.stagger?7.8:8.48);
    }
    if(d.type==='jack'){
      // Sideways PJ301M12s. Upper cables fall between lower plug bodies.
@@ -93,40 +202,63 @@ function arrangeMatrix(q,find,place,control){
      place(d,stepX(89,204.5,col,patchRow.length),cv<0?113.5:100.7,10);
      d.sideways=true;
    }
-   if(d.type==='encoder')place(d,d.x,d.y,s.encoderCap);
-   if(d.action==='page')place(d,5.75+13.4*[0,5,1,2,3,4].indexOf(d.i),113.5,6.8);
-   if(d.action==='edit')place(d,keyX,32.8+11*d.i,8.2);
+   if(d.type==='encoder')place(d,matrixDialX(d.slot,screen),d.y,s.encoderCap);
+   if(d.action==='page')place(d,screen.x+11.3*([0,5,1,2,3,4].indexOf(d.i)-2),113.5,6.8);
+   if(d.action==='edit')place(d,s.editX??keyX,32.8+11*d.i,8.2);
    if(d.action==='route')place(d,matrixX(3+d.i,s),s.keyY,7.5);
  }
- place(control('view'),keyX,65.7,7.6);
- place(control('sub'),keyX,77,7.6);
+ place(control('shift'),screen.x-3*11.3,113.5,8.4);
+ place(control('view'),s.editX??keyX,65.7,7.6);
+ if(s.voice!=='mixer')place(control('sub'),keyX,77,7.6);
  place(control('monitor'),keyX,88.3,7.6);
+ if(s.pattern)routeCore(q,find,control);
+ if(s.voice==='mixer')mixerControls(s,find,control);
+ else if(s.voice&&s.voice!=='columns')weaveCore(q,find,control,rows);
+ matrixJacks(q);
 }
 function matrixArt(study,screen){
  const {pitch,stagger,rows}=study;
+ const mixer=study.voice==='mixer';
  let s='';
- for(let i=0;i<3;i++){
-   const x=matrixX(i*2,study)+pitch/2;
-   s+=MA.type(x+(stagger?3:0),11.3,letters[i]+'   /   '+layers[i].toUpperCase(),2.75);
-   const tilt=Math.atan2(stagger,pitch)*180/Math.PI;
-   for(const y of rows)s+=MA.wrap(x,y+stagger/2,'<g transform="rotate('+tilt+')">'+MA.node(0,0)+'</g>');
-   if(i<2)s+=MA.path('M'+(x+pitch)+' 10V65',.23);
+ if(study.voice&&!['columns','mixer'].includes(study.voice))s+=weaveCoreArt(study);
+ else{
+   for(let i=0;i<3;i++){
+     const x=matrixX(i*2,study)+pitch/2;
+     const rail=stagger&&finish==='etched';
+     const offset=Math.sign(stagger)*(finish==='original'?3:mixer?7.5:6.05);
+     s+=voiceTag(i,x+offset,mixer?10.86:stagger||finish==='original'?11.3:10.45);
+     const tilt=Math.atan2(stagger,pitch)*180/Math.PI;
+     for(const y of rows)s+=voiceLink(i,x,y+stagger/2,tilt,rail);
+     if(rail)for(const y of rows.slice(0,-1))s+=stripTrace(i,x,y+12.5+Math.min(0,stagger),stagger<0);
+     if(!mixer&&i<2)s+=MA.path('M'+(x+pitch)+' 10V65',.23);
+   }
+   if(study.pattern){
+     s+=mixer?mixerArt(study):MA.path('M'+(study.x-pitch/2)+' 10V65',.23)+routeArt(study.pattern,true);
+   }else{
+     s+=MA.path(stagger?'M98.09 10V65 M155.09 70V91':'M100.6 10V65 M157 69V91',.22);
+     s+=stagger?MA.wave(100,67.55,111,.42,3):MA.wave(102,66.6,109,.42,3);
+     s+=MA.node(matrixX(3,study)-1.5*study.stereoPitch,stagger?study.sendY:77);
+   }
  }
- s+=MA.path(stagger?'M98.09 10V65 M155.09 70V91':'M100.6 10V65 M157 69V91',.22);
- s+=stagger?MA.wave(100,67.55,111,.42,3):MA.wave(102,66.6,109,.42,3);
- s+=MA.node(matrixX(3,study)-1.5*study.stereoPitch,stagger?study.sendY:77);
- s+=MA.path('M83.2 20.8h10 M83.2 60.6h10',.22);
- s+=MA.type(keyX,25.9,'EDIT',2.45);
+ const railX=study.editX??keyX;
+ s+=MA.wrap(railX,0,MA.path('M-5 20.8h10 M-5 '+(mixer?75.45:60.6)+'h10',.22));
+ s+=MA.type(railX,25.9,'EDIT',2.45);
  for(let i=0;i<4;i++){
    const x=screen.x+(i-1.5)*screen.w/4;
-   s+=line(macroX(i,study,screen),25.5,x,screen.y-screen.h/2-1.55,MA.gold,.24);
+   s+=line(matrixDialX(i,screen),25.5,x,screen.y-screen.h/2-1.55,MA.gold,.24);
  }
  return s;
 }
 function matrixLegend(c){
+ if(matrixStudy.voice==='mixer'&&c.action==='monitor'){
+   return MA.ring(c.d/2+.24,MA.white,.27)+txt(0,c.legendY,c.label.toUpperCase(),2.62,MA.white);
+ }
+ if(c.action==='route'&&matrixStudy.pattern)return MA.ring(c.d/2+.24,voiceInk(c.i),.23);
+ if(c.action==='edit'&&coloured())return MA.ring(c.d/2+.24,voiceInk(c.i),.26);
  if(c.action==='route'||c.action==='edit')return '';
- if(c.action==='page')return txt(4.05,.72,c.label.toUpperCase(),2.16,MA.white,'','start');
- return txt(0,6.45,c.label.toUpperCase(),2.21,MA.white);
+ if(c.action==='shift')return MA.ring(4.65)+txt(0,6.97,'SHIFT',2.4,MA.gold);
+ if(c.action==='page')return txt(0,6.97,c.label.toUpperCase(),2.36,MA.white);
+ return txt(0,c.legendY??6.45,c.label.toUpperCase(),2.21,MA.white);
 }
 // The scope uses a 760 × 432 viewBox. Leave the existing 86-unit
 // encoder row at the bottom, and give the rest of the width to the plot.
@@ -135,7 +267,7 @@ function macroRail(){
  let s=rect(0,0,760,macroHeight,'#102727',5)+line(0,macroHeight,760,macroHeight,'#436563',2);
  for(let i=0;i<4;i++){
    const slot=i+pageSize,k=slots[slot],x=190*i;
-   const name=slotName(k).toUpperCase(),dir=pickup(slot),color=tones[owner(k)];
+   const name=slotName(k).toUpperCase(),dir=pickup(slot),color=slotColor(k);
    if(i)s+=line(x,7,x,macroHeight-7,'#355251',2);
    s+=labelAt(x+10,29,'M'+(i+1),amber,21);
    s+=labelAt(x+47,29,name,color,Math.min(21,133/(.61*name.length)));
@@ -148,29 +280,56 @@ function macroRail(){
 function matrixScope(plot){
  return '<g class="plotArea" transform="translate(0 '+macroHeight+') scale(1 '+(346-macroHeight)/346+')">'+plot+'</g>'+macroRail();
 }
-function matrixHelp(c){
- if(c.action==='monitor')return {name:'Mono check',value:mono?'Mono':'Stereo',help:'Listen to the center sum. The stereo settings stay in place.'};
- if(c.action==='edit'&&!mapping&&(bank===0||bank===5))return {name:'Edit '+letters[c.i],value:layers[c.i],help:'Jump straight to Voice from Play or Tune. On a layer page the same key changes only the layer.'};
- if(wiper(c)){
-   const k=c.key,dry=k.endsWith('levels.0'),delta=get(k)-panelWipers.get(k);
-   const name=dry?letters[+k[0]]+' · Dry':layers[+k[0]]+' · pre-fold';
-   const help=delta?'Turn '+(delta>0?'clockwise':'counterclockwise')+' to pick up the current value. The sound holds until the pointer catches up.':
-     fieldInfo(k)+(dry?' Tap the letter below to switch this path.':'');
-   return {name,value:wiperText(k),help};
+function matrixEncoderRow(){
+ let s=rect(0,346,760,86,'#0e2426',6)+line(0,346,760,346,'#436563',2);
+ for(let i=0;i<4;i++){
+   const [title,value,color]=displaySlot(i),x=190*i;
+   const alt=i===3&&!learning();
+   if(i)s+=line(x,355,x,424,'#355251',2);
+   if(alt){
+     if(shifted)s+=rect(x+3,349,184,80,'#43341c',5)+line(x+4,348,x+186,348,amber,4);
+     s+=labelAt(x+10,378,'⇧',shifted?amber:soft,24);
+   }
+   s+=txt(x+(alt?106:95),377,title,Math.min(22,(alt?142:172)/(.61*title.length)),alt&&shifted?amber:color);
+   s+=txt(x+95,416,value,Math.min(30,172/(.61*value.length)),cream,'','middle','data-value="'+i+'"');
+ }
+ return '<g class="encoderRow">'+s+'</g>';
+}
+function inspectWiper(c,info){
+ if(wiper(c)&&wiperValue(c.key)!==quantize(get(c.key),resolution(c.key))){
+   const dir=wiperValue(c.key)<get(c.key)?'clockwise':'counterclockwise';
+   info.value=wiperText(c.key);
+   info.help='Turn '+dir+' to pick up the current value. The sound holds until the pointer catches up.';
  }
 }
+function matrixHelp(c){
+ if(blendActive()){const info=blendHelp(c);if(info)return info}
+ if(c.action==='shift')return {name:'Shift',value:mapping?'Cancel':shifted?'On':'Off',
+   help:mapping?'Cancel the assignment.':'Encoder 4 switches between '+slotName(pageKeys()[3])+' and '+slotName(pageKeys()[4])+'. Tap to latch or hold for a temporary change. A page change resets Shift.'};
+ if(c.dial==='slot'&&learning())return {name:'Assign to M'+(c.slot+1),value:slotName(mapping.key),help:matrixAssignHelp};
+ if(c.action==='page'&&c.i===5)return {name:'Tune',value:'A + B + C',help:'A Pitch, A Sweep, B Pitch and B Gap. Use Shift + 4 for C Delay. Press an encoder for numeric entry.'};
+ if(c.action==='page'&&c.i===1)return {name:'Voice',value:layers[edit],help:'Source, voice count, stack and detune. Use Shift + 4 for pan.'};
+ if(c.action==='page'&&c.i===0)return {name:'Play',value:'Favorites',help:'Shift + 4 recalls your fifth Play assignment. Press Play twice for SAG and the dry trims.'};
+ if(c.action==='monitor')return {name:'Mono check',value:mono?'Mono':'Stereo',help:'Listen to the center sum. The stereo settings stay in place.'};
+ if(c.action==='edit'&&!mapping&&(bank===0||bank===5))return {name:'Edit '+letters[c.i],value:layers[c.i],help:'Jump straight to Voice from Play or Tune. On a layer page the same key changes only the layer.'};
+ if(matrixKeys.includes(c.key)){
+   const k=c.key,dry=k.endsWith('levels.0');
+   return {name:dry?letters[+k[0]]+' · Dry':layers[+k[0]]+' · pre-fold',value:format(k),
+     help:fieldInfo(k)+(dry?' Tap the matching letter to switch this path.':'')};
+ }
+}
+function matrixTitle(){
+ return [matrixStudy.title,matrixStudy.voiceTitle,matrixStudy.fxTitle,panelFinishes[finish][0]].filter(Boolean).join(' · ');
+}
 function printMatrix(){
- const sheet=(hp,title,face,test,dimensions)=>`<div class="proof matrixSheet">
-   <div class="row micro"><b>MODUL.ARCORE &nbsp; / &nbsp; BAMBAM + FRACAS &nbsp; / &nbsp; 64 HP</b><span>Grip study &nbsp; / &nbsp; 0${hp===42?1:2} of 02</span></div>
-   <div class="row heading"><h3>${title} &nbsp; / &nbsp; ${hp} HP</h3><span>${wHP(hp).toFixed(2)} × 128.50 mm &nbsp; / &nbsp; 3U</span></div>
-   <div style="width:${wHP(hp)}mm">${face}</div>
-   <div class="row footnote"><p><b>${test}</b><br>${dimensions}<br>Cut both panels at the black edge. Leave 0.30 mm between them. Check with real caps and 10 mm plugs.</p>
-   <div class="scale"><span class="micro">Print at 100%</span><div class="line"></div><small>50 mm between end marks</small></div></div></div>`;
- const core=vector('proofCore',false,false,0,layout(matrixStudy));
- const fx=fracasFace(22,p,m.controls,false,'matrix',true).replaceAll('-matrix','-proofFX');
- $('#sheet').innerHTML=sheet(42,'BAMBAM Core',core,matrixStudy.test,
-   'Use '+matrixStudy.cap+' mm caps on all 27 Core pots and '+matrixStudy.encoderCap+' mm caps on the five encoders.')+
-   sheet(22,'Fracas',fx,'Reach Fold B with every CV input patched. Turn the send without catching the key beneath it.',
-   'Use 13 mm caps on SAG and Time and '+matrixStudy.cap+' mm on all other pots. White is Classic. Gold after a slash is Fonderie or Split.');
+ const caps=matrixStudy.voice==='mixer'?stripGaps(matrixStudy)+'.<br>All pots and encoders use 10 mm caps. ON and FX use 9 mm caps.':
+   matrixStudy.voice==='short'?'Use 9 mm on A and B, 8 mm on C and the sends.':
+   blendActive()?'Use 9 mm caps on both balances per voice.':'Check the selected knobs and switches with real plugs.';
+ $('#sheet').innerHTML=`<div class="proof matrixSheet">
+   <div class="row micro"><b>MODUL.ARCORE &nbsp; / &nbsp; BAMBAM &nbsp; / &nbsp; 64 HP</b><span>3U &nbsp; / &nbsp; ${wHP(64).toFixed(2)} × 128.50 mm</span></div>
+   <div class="row heading"><h3>${matrixTitle()}</h3><span>One faceplate &nbsp; / &nbsp; A3 landscape</span></div>
+   <div style="width:${wHP(64)}mm">${vector('proof64',false,false,0,layout(matrixStudy))}</div>
+   <div class="row footnote"><p><b>${matrixStudy.test}</b><br>${caps}<br>Print at 100% and check the scale before trying real knobs and cables.</p>
+   <div class="scale"><span class="micro">Scale check</span><div class="line"></div><small>50 mm between end marks</small></div></div></div>`;
  const t=$('#sheet .trace');if(t)refreshCursor(t,cursor);
 }

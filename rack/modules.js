@@ -803,20 +803,20 @@ window.RACK_CATALOGUE = {
     },
     {
       "id": "bambam",
-      "name": "BAMBAM Core",
+      "name": "BAMBAM",
       "family": "bambam",
-      "hp": 54,
+      "hp": 64,
       "collection": "own",
       "stage": "panel",
-      "desc": "One trigger plays punch, bass and texture. Stack and widen the layers above a centered low end.",
-      "rack": "The rack shows the 54 HP Scope front. Open Prototypes to play it with Fracas, switch to the 40 HP Compact front or edit the 80 patches.",
-      "next": "Bench the analog resonators and check the screen and controls at full scale.",
-      "hardware": "Core A0.1 bench schematics and a separate Teensy 4.1 test instrument.",
-      "goesWith": "Fracas for parallel Fold and Grind returns",
+      "desc": "A single percussion instrument with punch, bass, texture, two parallel distortion paths and stereo control.",
+      "rack": "One 64 HP front. Open the player to try the waveform, two balance knobs per voice and the Fold and Grind switches.",
+      "next": "Check reach on the one-piece A3 print with knobs and cables fitted.",
+      "hardware": "64 HP panel study. The earlier Core and Fracas A0.1 schematics and Teensy test firmware are bench references.",
+      "goesWith": "A trigger source and stereo mixer",
       "links": [
         [
-          "Play Core + Fracas",
-          "prototypes/percussion/bambam-fracas.html"
+          "Play BAMBAM",
+          "prototypes/percussion/bambam-widths.html"
         ],
         [
           "Browse patches",
@@ -830,8 +830,8 @@ window.RACK_CATALOGUE = {
       "source": "percussion/modules/bambam",
       "subject": "percussion",
       "prototypes": [
-        "bambam-fracas",
         "bambam-widths",
+        "bambam-fracas",
         "fracas-widths",
         "bambam-plus",
         "bambam-lab",
@@ -842,21 +842,16 @@ window.RACK_CATALOGUE = {
     },
     {
       "id": "fracas",
-      "name": "Fracas",
+      "name": "Fracas · earlier study",
       "family": "bambam",
       "hp": 28,
       "collection": "own",
       "stage": "panel",
-      "expands": {
-        "of": "bambam",
-        "side": "right",
-        "touching": false
-      },
-      "desc": "Three inputs feed parallel Fold and Grind paths. Choose the circuits and move SAG before Fold, after Fold or onto the Bite boost.",
-      "rack": "The rack shows the 28 HP front. Open Prototypes for the playable pair, the two SAG knobs and the 24 HP alternative.",
+      "desc": "Archived Fold and Grind front from the original two-panel study. Both circuits are now part of BAMBAM.",
+      "rack": "This 28 HP drawing remains available for earlier rack plans. Use BAMBAM for the integrated 64 HP design.",
       "next": "Compare the three SAG positions and validate the moving thresholds on the bench.",
       "hardware": "Fracas A0.1 analog bench schematics. The 28 HP controls and selectable processors are prototype features.",
-      "goesWith": "BAMBAM Core over a rear ribbon, or external signals at the three inputs",
+      "goesWith": "Earlier Core bench study",
       "links": [
         [
           "Try three-way SAG",
@@ -2082,7 +2077,7 @@ window.RACK_CATALOGUE = {
     },
     {
       "id": "bambam-fracas",
-      "title": "BAMBAM Core + Fracas · Performance panels",
+      "title": "BAMBAM · Earlier two-panel study",
       "subject": "percussion",
       "href": "prototypes/percussion/bambam-fracas.html",
       "modules": [
@@ -2093,7 +2088,7 @@ window.RACK_CATALOGUE = {
     },
     {
       "id": "bambam-widths",
-      "title": "BAMBAM Core + Fracas · Compare widths, rows, columns and voice blocks",
+      "title": "BAMBAM · 64 HP percussion instrument",
       "subject": "percussion",
       "href": "prototypes/percussion/bambam-widths.html",
       "modules": [

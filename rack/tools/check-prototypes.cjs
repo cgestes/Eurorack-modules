@@ -43,12 +43,15 @@ const disk = file => pathToFileURL(path.join(root, file)).href;
       assert.deepEqual(list, m.prototypes);
       assert.equal(await main.locator('.t-prototypes .featured').count(), 1);
     }
-    // Both modules share one player. The panel guide also opens the older front at a specific demo.
+    // The integrated instrument and the archived analog study have different defaults.
     for (const id of ['bambam', 'fracas']) {
       await main.goto(disk('modules.html') + '#' + id + '/prototypes');
       const launch = main.locator(`#side[data-at="${id}/prototypes/"] .featured .launch`);
-      assert.equal(await launch.getAttribute('href'), 'prototypes/percussion/bambam-fracas.html');
+      const file=id==='bambam'?'bambam-widths':'bambam-fracas';
+      assert.equal(await launch.getAttribute('href'), 'prototypes/percussion/'+file+'.html');
     }
+    assert.equal(modules.find(m=>m.id==='bambam').hp,64);
+    assert(!modules.find(m=>m.id==='fracas').expands);
     await main.goto(disk('modules.html') + '#fracas/doc/bambam-panels');
     const oldFront = main.locator('a[href="prototypes/percussion/bambam-fracas.html?fracas=24#sag"]');
     const opened = main.waitForEvent('popup');

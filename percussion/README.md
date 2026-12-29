@@ -4,8 +4,8 @@
 |---|---|---|
 | **Cisaille** · 24 HP | A listening study comparing three ways to share drum voices. No circuit yet. | [Play the comparison](prototypes/cisaille.html) · [Guide](modules/cisaille/README.md) · [17-second demo](prototypes/media/cisaille.wav) · [Rackapp](../rack/modules.html#cisaille/prototypes) |
 | **Cogneuse** · 24 HP | A playable sound study, with no circuit. | [Play it](prototypes/cogneuse.html) · [Guide](modules/cogneuse/README.md) |
-| **BAMBAM Core** · 54 HP | A three-layer kick with a Teensy test instrument and A0.1 analog schematics. | [Play with Fracas](prototypes/bambam-fracas.html) · [Guide](modules/bambam/README.md) · [80 patches](prototypes/bambam-plus.html#library) · [14 experiments](prototypes/bambam-lab.html) |
-| **Fracas** · 28 HP | Parallel Fold and Grind paths with three SAG positions in the player. | [Try SAG](prototypes/bambam-fracas.html#sag-bite) · [Guide](modules/fracas/README.md) · [Compare circuits](prototypes/bambam-plus.html#twin-bus) |
+| **BAMBAM** · 64 HP | One three-layer kick module with Fold, Grind, SAG and a stereo mixer. | [Play BAMBAM](prototypes/bambam-widths.html) · [Guide](modules/bambam/README.md) · [80 patches](prototypes/bambam-plus.html#library) · [14 experiments](prototypes/bambam-lab.html) |
+| **Fracas** · earlier 28 HP study | Parallel Fold and Grind paths with three SAG positions in the player. | [Try SAG](prototypes/bambam-fracas.html#sag-bite) · [Guide](modules/fracas/README.md) · [Compare circuits](prototypes/bambam-plus.html#twin-bus) |
 
 Cogneuse exists to help design Cisaille: its page ends with the parts worth taking over.
 
@@ -13,7 +13,7 @@ Cogneuse exists to help design Cisaille: its page ends with the parts worth taki
 
 The first BAMBAM studies explore a [stereo kick](prototypes/bambam-classic.html) and [unison](prototypes/bambam-unison.html). The [interactive signal path](prototypes/bambam-signal-flow.html) compares the Teensy with the proposed hybrid. Both A0 KiCad projects use the [same generator and bench checks](shared/bambam/A0/README.md).
 
-The [Teensy firmware](modules/bambam/firmware/README.md) and [bench measurements](modules/bambam/firmware/measurements/HEADROOM.md) live with Core. Each module owns its KiCad project under [Core hardware](modules/bambam/hardware/A0/) or [Fracas hardware](modules/fracas/hardware/A0/).
+The [Teensy firmware](modules/bambam/firmware/README.md) and [bench measurements](modules/bambam/firmware/measurements/HEADROOM.md) live with BAMBAM. The two original bench projects remain under [Core hardware](modules/bambam/hardware/A0/) or [Fracas hardware](modules/fracas/hardware/A0/).
 
 ## Editing the players
 

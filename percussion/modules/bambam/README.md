@@ -1,6 +1,6 @@
-# BAMBAM Core · Kick reanimator
+# BAMBAM · 64 HP kick reanimator
 
-[Play Core + Fracas](../../prototypes/bambam-fracas.html) · [Fracas guide](../fracas/README.md) · [Core schematic](hardware/A0/Core.kicad_pro) · [Shared hardware study](../../shared/bambam/A0/README.md)
+[Play BAMBAM](../../prototypes/bambam-widths.html) · [Full-size panel](panels/output/pdf/BAMBAM-Matrix.pdf) · [Fracas guide](../fracas/README.md) · [Core schematic](hardware/A0/Core.kicad_pro) · [Shared hardware study](../../shared/bambam/A0/README.md)
 
 **[Play three-way SAG](../../prototypes/bambam-fracas.html#sag-bite)** · [Stereo comparison](audio/SAG-three-way.wav) · [Both returns](../../prototypes/bambam-fracas.html#sag-chain) · [Bite-only test](audio/SAG-Bite.wav) · [28 HP panel](panels/sag-pots.png) · [Placement A/B](audio/SAG-placement.wav) · [Tabasseur comparison](docs/SAG.md#does-it-match-tabasseur) · [Offline kit](downloads/BAMBAM-Fracas.zip)
 
@@ -26,15 +26,15 @@ The [public kick instrument](https://bambam-kick.cedric-gestes.chatgpt.site) ser
 
 **Start with [Reanimated in the editor](../../prototypes/bambam-plus.html#reanimated) or [the B Side page on Core](../../prototypes/bambam-fracas.html#reanimated).** Press Loop. Turn B Widen down and bring it back while moving B Side Drive. Compare with Mono. The 49 Hz bass stays centered while the upper harmonics spread. [Single hit](audio/reanimated.wav) · [Frenchcore and four stereo comparisons](audio/side-comparison.wav) · [Settings and signal path](docs/PLUS.md#side-bank)
 
-## Core + Fracas · 64 HP study
+## One 64 HP instrument
 
-[Play Matrix](../../prototypes/bambam-widths.html?layout=matrix) · [Control and jack review](panels/README.md#matrix-at-64-hp) · [Print the two panels](panels/output/pdf/BAMBAM-Matrix.pdf)
+[Play the voice strips](../../prototypes/bambam-widths.html) · [Compare routing layouts](panels/README.md#matrix-at-64-hp) · [Check cable clearance](panels/output/BAMBAM-Matrix-plugs.png)
 
-The 42 HP Core puts M1–M4 above the waveform. The top of the display shows their assignments and the bottom shows the five encoder values. The patch jacks sit under the voices, clear of the screen and page keys. Switch between the staggered 10 mm knobs and the 11 mm grid while playing. Dry, Fold and Grind each have three send pots and three route keys in A/B/C order. Try turning B Dry while listening to B through the 22 HP Fracas.
+The three voices and both effects share one panel. M1–M4 and the four encoders line up with the waveform display. Shift reaches the fifth parameter. Follow each coloured strip down to Dry / Dist, Fold / Grind and its ON and FX keys. The letters beside the display select a voice for editing. Sub Level, FX Detune, Width and Mono sit together under the processors. The clean B sine stays available with Dry / Dist fully wet. [Map all 128 parameters](../../prototypes/bambam-widths.html#parameters) to M1–M4 and Play. The 29 sockets form two staggered rows. [Balance law and hardware notes](panels/README.md#blend-at-64-hp)
 
-[Compare the three voice layouts](../../prototypes/bambam-widths.html?layout=compare) or [try Voice blocks](../../prototypes/bambam-widths.html?layout=blocks&fx=22). The 42 HP Core keeps four assignable pots and the waveform. The 22 HP Fracas pairs the Fold and Grind sends for each voice. [Drawings and paper tests](panels/README.md#three-ways-to-group-a-b-and-c)
+The earlier names Core and Fracas refer to sections of BAMBAM and to the original bench projects. The linked designs below document those prototypes.
 
-## Core + Fracas · 82 HP or 68 HP
+## Earlier two-panel studies · 82 HP or 68 HP
 
 [Play the working panel](../../prototypes/bambam-fracas.html) with the BAMBAM+ engine. Compare the 54 HP Core with a [four-view scope](panels/scope-views.png) and the compact 40 HP Core without interrupting playback. Each pairs with the 28 HP Fracas for 38 fixed pots, four assignable performance pots and five encoders. Use the three Fracas toggles to switch the reanimator, Grind and SAG placement. The original 24 HP plate is still available for comparison. [Open Tune](../../prototypes/bambam-fracas.html#tune) for A Pitch, A Sweep, B Pitch, B Gap and C Delay. Scope lines each value up with its encoder. The page keys sit underneath. Hold the silver encoder for a parameter, release and tap encoder 1–4 to assign it to M1–M4. Tap 5 to cancel. Follow the arrow to pick up the current value. A single View button cycles the waveform. Each of the six effect sends has a level pot and a lit switch. [Panel preview](panels/lineup.png) · [Control map and signal paths](panels/README.md) · [Original 24 HP fit sheets](panels/output/pdf/BAMBAM-fit.pdf)
 

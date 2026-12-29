@@ -114,6 +114,7 @@ function layout(s){
  const controls=base.controls.filter(c=>c.plate===0);
  const plate=base.plates[0],w=wHP(hp);
  const result={...base,controls,plates:[plate],hp,width:w,config:s};
+ if(matrix)result.liveControls=base.controls;
  if(!s.outer)return result;
  Object.assign(plate,{hp,w});
  const [bw,bh]=s.outer,[offsetX,offsetY,sw,sh]=s.glass;
@@ -174,10 +175,11 @@ function artwork(q){
  const {hp,controls}=q;
  const screen=controls.find(c=>c.type==='display');
  const x0=screen.x-screen.w/2,y0=screen.y-screen.h/2;
- let out=voiceArt(q);
+ let out=(q.config.flow==='matrix'?bandArt(q):'')+voiceArt(q);
  out+=rect(x0-1.25,y0-1.3,screen.w+2.5,screen.h+2.6,'#0b1618',1.48,'stroke="'+MA.gold+'" stroke-width=".28"');
- for(const c of controls.filter(c=>c.type==='encoder')){
-   const start=x0+(c.slot+.5)*screen.w/5;
+ const encoders=controls.filter(c=>c.type==='encoder');
+ for(const c of encoders){
+   const start=x0+(c.slot+.5)*screen.w/encoders.length;
    out+=line(start,y0+screen.h+1.6,c.x,c.y-6.7,MA.gold,.24);
  }
  return out;
@@ -214,8 +216,12 @@ function facts(q){
   line('Plug gap',closestGap(q,'jack')+' mm')+line('With '+partner+' HP Fracas',(hp+partner)+' HP')+'</dl>';
 }
 function defaultHint(){
+ if(blendActive()){
+   read('Blend · 64 HP','2 balances per voice','Start with Bass Dry / Dist at noon. Sweep Fold / Grind and tap the Bass FX key to compare with the dry sound. Tap again to restore the mix.');
+   return;
+ }
  if(matrixActive()){
-   read('Matrix · 64 HP','42 + 22','M1–M4 follow the four screen labels. Arrows show pickup direction. Edit A, B or C opens Voice from Tune or Play. Try Mono to check the bass.');
+   read('Matrix · 64 HP','BAMBAM','M1–M4 follow the four screen labels. Arrows show pickup direction. Edit A, B or C opens Voice from Tune or Play. Try Mono to check the bass.');
    return;
  }
  read('Try the panels',p.name,'Choose Loop and turn a pot. Each panel follows the same sound, page, switch settings and shaft positions.');
@@ -229,6 +235,10 @@ function drawFace(focusIndex){
  $('#device').innerHTML=shown.map(s=>{
    const q=layout(s),hp=s.hp,style='--scale:'+(100*q.width/maxW)+'%;--width:'+q.width;
    const key=s.flow||hp,plate=vector('panel'+key,true,patched,0,q);
+   if(s.flow==='matrix'){
+     return '<article class="paired" data-orientation="matrix" data-size="64" style="--width:'+q.width+'"><div class="well"><div class="pair">'+plate+'</div></div>'+
+       '<div class="total"><b>'+matrixTitle()+' · 64 HP</b> · '+s.copy+'<span id="reachInfo"></span></div></article>';
+   }
    if(solo){
      const full=wHP(hp+partner);
      return '<article class="paired" data-orientation="'+(s.flow||"rows")+'" data-size="'+hp+'" style="--width:'+full+'"><div class="well">'+
@@ -239,6 +249,10 @@ function drawFace(focusIndex){
    return '<article data-size="'+hp+'" style="'+style+'"><div class="well">'+plate+'</div><div class="facts">'+facts(q)+'</div></article>';
  }).join('');
  document.querySelectorAll('#device .well').forEach((el,i)=>el.scrollLeft=priorScroll[i]||0);
+ if(matrixActive())routeClearance();
+ const muted=Array.from(letters).filter((l,i)=>!p.on[i]);
+ $('#unmute').hidden=blendActive()||!muted.length;
+ $('#unmute').textContent='Unmute '+muted.join(' + ');
  paintScreen();
  if(focusIndex!==undefined)$('#device article:nth-child('+focusPanel+') [data-n="'+focusIndex+'"]')?.focus({preventScroll:true});
 }
@@ -253,8 +267,8 @@ function drawPot(c){
 }
 function drawEncoders(c){
  lastDial=c;
- if(matrixActive())for(const d of m.controls.filter(d=>matrixKeys.includes(d.key)))drawPot(d);
- for(const dial of m.controls.filter(d=>sagKeys.includes(d.key)))drawPot(dial);
+ const changed=c&&shaftID(assigned(c));
+ for(const d of m.controls)if(d.type==='pot'&&d.key&&(!changed||shaftID(d.key)===changed))drawPot(d);
  for(const dial of m.controls.filter(d=>d.dial)){
    const k=assigned(dial),state=dialState(dial);
    for(const el of replicas(dial)){
@@ -272,8 +286,22 @@ function drawEncoders(c){
 }
 function initStudy(){
  const params=new URLSearchParams(location.search);
- setGrip(params.get('grip')==='grid');
- for(const b of document.querySelectorAll('#grip button'))b.onclick=()=>setGrip(b.dataset.grip==='grid');
+ const lesson=$('#lesson p').textContent,assign=$('#assign p').textContent;
+ $('#unmute').onclick=()=>{p.on.fill(true);drawFace();refresh()};
+ bindMatrixShift();
+ initFinishes(params);
+ weaveSelection=initWeave(params);
+ const startHere=!params.has('layout')&&!params.has('core')&&!params.has('fx');
+ setGrip(params.get('grip')||(startHere?'blend':null));
+ for(const b of document.querySelectorAll('[data-grip]'))b.onclick=()=>setGrip(b.dataset.grip);
+ $('#reach').onclick=()=>{
+   const show=$('#padSize').hidden;
+   $('#reach').setAttribute('aria-pressed',show);
+   $('#padSize').hidden=!show;
+   if(show&&!patched)$('#plugs').click();
+   else drawFace();
+ };
+ $('#padSize').onchange=()=>drawFace();
  const partner=params.get('fx');
  if([...$('#partner').options].some(o=>o.value===partner))$('#partner').value=partner;
  $('#partner').onchange=()=>{
@@ -287,29 +315,42 @@ function initStudy(){
  function pick(hp,mode='rows'){
    for(const drag of drags.values())clearTimeout(drag.timer);
    drags.clear();
+   selectBank(bank);
+   const wasLinked=linked;
    solo=hp;
    flow=mode;
    if(matrixActive()){
-     $('#partner').value='22';
+     linked=true;
+     $('#link').textContent='Fracas linked';
+     $('#link').setAttribute('aria-pressed','true');
      if(p)recallWipers();
    }
+   $('#sizes [data-hp="0"]').textContent=matrixActive()?'Earlier studies':'Compare widths';
+   $('#link').hidden=matrixActive();
+   document.body.classList.toggle('singlePanel',matrixActive());
+   $('header h1 span').textContent=matrixActive()?'64 HP':'Earlier studies';
    $('#partner').disabled=matrixActive();
    $('#partner').parentElement.hidden=matrixActive();
    $('#grip').hidden=!matrixActive();
+   $('#finishes').hidden=!matrixActive();
+   $('#scaleNote').hidden=matrixActive();
+   syncWeave();
    $('#strike').hidden=$('#scopeHit').hidden=matrixActive();
+   $('#lesson p').textContent=matrixActive()?'Hold an encoder, release it, then press 1–4 to assign M1–M4. Shift cancels. Follow the arrow on the screen to pick up the value.':lesson;
+   $('#assign p').textContent=matrixActive()?'Use the parameter map to assign any sound control to M1–M4 or Play. Shift + 4 reaches the fifth Play assignment. Both sets are saved in this browser.':assign;
+   if(p)buildMapping();
    m=model(large,matrixActive());
    focusPanel=1;
    for(const b of document.querySelectorAll('#orientations button'))b.setAttribute('aria-pressed',hp===42&&b.dataset.layout===flow);
    for(const b of document.querySelectorAll('#sizes button'))b.setAttribute('aria-pressed',+b.dataset.hp===hp);
    $('.scope').hidden=hp!==40;
-   $('#scaleNote').textContent=matrixActive()?'64 HP · M1–M4 follow the top row of the screen. The five encoders follow the bottom row. Try Plug test to check access.':
-    flow==='compare'?'Three 42 HP layouts share one patch. Try Drive and Level, then compare the sends.':hp?'Both panels are live. Change the Fracas size to try another pairing.':
+   $('#scaleNote').textContent=flow==='compare'?'Three 42 HP layouts share one patch. Try Drive and Level, then compare the sends.':hp?'Both panels are live. Change the Fracas size to try another pairing.':
     'Three live panels at one scale. Choose a width above to play it alongside Fracas.';
-   if(p){drawFace();defaultHint()}
+   if(p){drawFace();defaultHint();if(wasLinked!==linked)refresh()}
  }
  for(const b of document.querySelectorAll('#sizes button'))b.onclick=()=>pick(+b.dataset.hp);
  for(const b of document.querySelectorAll('#orientations button'))b.onclick=()=>pick(42,b.dataset.layout);
- const requested=Number(params.get('core')),choice=params.get('layout');
+ const requested=Number(params.get('core')),choice=params.get('layout')||(startHere?'matrix':null);
  if(choice==='matrix'||choice==='compare'||arrangements.some(a=>a.flow===choice))pick(42,choice);
  else pick(coreStudies.some(s=>s.hp===requested)?requested:0);
 }
