@@ -1,6 +1,6 @@
 # Forge
 
-[Play the 54 HP rack](prototypes/forge.html) · [See the panel](prototypes/media/forge-panel.png) · [Open the editor](prototypes/forge.html#editor) · [Hear PM Wave](prototypes/media/forge-pm-wave.wav) · [Hear four sounds](prototypes/media/forge-expanded.wav) · [Original six patches](prototypes/media/forge-six-patches.wav) · [Chimère](prototypes/chimere.html)
+[Play the 54 HP rack](prototypes/forge.html) · [Parameter map](modules/forge/docs/parameters.md) · [See the panel](prototypes/media/forge-panel.png) · [Open the editor](prototypes/forge.html#editor) · [Hear PM Wave](prototypes/media/forge-pm-wave.wav) · [Hear four sounds](prototypes/media/forge-expanded.wav) · [Original six patches](prototypes/media/forge-six-patches.wav) · [Chimère](prototypes/chimere.html)
 
 Press **Play loop** to hear **Neuro · Split pulse**. A starts as a triangle. B starts as a pulse. Turn **Shape B** between 75% and 100% and watch the pulse narrow. Sweep **PM Wave** with the third push encoder to change the waveform bending A’s phase. Switch on **Follow module selection** for complete patches. Leave it off to keep your current CV connections as you change sounds.
 
@@ -82,23 +82,35 @@ The [9.6-second Ghost B comparison](prototypes/media/forge-pm-wave.wav) repeats 
 
 The **Rack**, **Editor** and **Graph** buttons change the layout while one audio engine keeps running. The [editor](prototypes/media/forge.png) exposes the full set of parameters together. Rack follows the BAMBAM Scope layout with a 95.04 × 53.86 mm screen over five push encoders. On a phone, swipe across the panel or use Mixer and Screen. Enlarge gives extra room for adjustments.
 
-The nine Alpha faders sit on 12 mm centres with a shared scale between each pair. The four routing toggles sit beside the faders. The fourteen black pots below use a 23.2 mm square grid. These controls stay in place on every page. The first pot row shapes the oscillator pair and sets the depths of the selected modulation paths. The second row tunes the resonator, blends its returns and shapes the EQ and drive. Tap a knob or a fader cap for precise entry. Turn a control by dragging vertically. Shift slows the movement. Tap the fader track to jump to a level. The screen reports the last control touched.
+The nine Alpha faders sit on 12 mm centres with a shared scale between each pair. The four routing toggles sit beside the faders. The fourteen black pots below use a 23.2 mm square grid. These controls stay in place on every page. The first pot row shapes the oscillator pair and sets the depths of the selected modulation paths. The second row tunes the resonator, blends its returns and shapes the EQ and drive. Tap a knob or a fader cap for precise entry. Turn a control by dragging vertically. Tap the fader track to jump to a level. The screen reports the last control touched.
 
 **Pickup** keeps the knobs, sliders and levers in place when you load a module. The engine plays the stored values immediately. Drag a control and follow the arrow on the LCD. When you reach the stored value, the control takes over. A star on Routes shows a lever that differs from the patch. Move it to a new detent to change the sound. **Align** moves all the simulated controls to their targets without affecting the sound. Its number counts the controls left to match.
 
-**Press a key under the encoders** to select a page. Read across the display and turn the encoder below each column. Tap a switch setting to change it. Hold the Play page key for 550 ms or click **Map Play** to assign five favourites. This map follows you across patch loads and is saved locally when browser storage is available.
+### Three sound pages and PLAY
 
-| Page | 1 | 2 | 3 | 4 | 5 |
+[Look up a setting](prototypes/forge.html#guide) · [All ranges, functions and CV sockets](modules/forge/docs/parameters.md) · [See SHIFT on WAVE](prototypes/media/forge-shift.png)
+
+The sound contains **56 settings**. The knobs, faders and levers account for 27. The other 29 occupy six rows of five encoder assignments with one spare slot. WAVE 5 uses that slot to duplicate PM 1. PLAY is a set of shortcuts. You can reconstruct a patch without mapping it.
+
+Press **WAVE**, **BODY** or **PATH**. Read the five values across the LCD. The smaller labels below show the other row. Hold **SHIFT** to use it temporarily. Tap SHIFT to lock or unlock that row for one-handed playing. The lit key and amber strip show when SHIFT is active. The computer keyboard's Shift key still slows drags.
+
+| Page key | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
-| Play, default map | Tune | Unison | Spread | Colour | Length |
-| Wave | Bank A | Bank B | PM Wave | B Fine | PM Index |
-| Pitch | Tune | Bend | Bend time | Phase | Sync |
-| Voice | Unison | Spread | Osc bus | Ring mix | B on/off |
-| Body | Noise colour | Noise length | R1 sign | R2 tune | R2 regen |
-| Tone | Damp | Q | EQ link | High gain | Upper trim |
-| Path | Strike | Ring | EQ | Drive | Sub |
+| WAVE | Bank A | Bank B | PM Wave | B Fine | PM 1 |
+| SHIFT + WAVE · Pitch | Tune | Bend | Bend Time | Phase | Sync |
+| BODY | Noise Colour | Noise Length | R1 Sign | R2 Tune | R2 Regen |
+| SHIFT + BODY · Tone | Damp | Q | EQ Link | High Gain | Upper Trim |
+| PATH | Strike on/off | Ring bypass | EQ bypass | Drive bypass | Sub on/off |
+| SHIFT + PATH · Voice | Unison | Spread | Osc Bus | Ring Mix | B on/off |
+| PLAY, defaults | Tune | Unison | Spread | Colour | Length |
 
-**Wave** opens the waveform overview. **Path** opens Routes and assigns the five encoders to the path switches. Moving any of the four toggles also opens Routes and keeps your current encoder assignments. **View** cycles through seven screens. The note, gate, bar number and step follow playback. While stopped, the display previews a short render near the first note. Use **Choke** during playback to clear both delay memories.
+Push an encoder to toggle a switch, pick a bank or enter a precise value. Hold **PLAY** for 550 ms or click **Map Play** to assign five favourites. The map follows you across patch loads and is saved locally when browser storage is available. SHIFT on PLAY keeps your assignments and slows encoder turns.
+
+### Displays and performance keys
+
+**WAVE** opens Waves, **BODY** opens EQ and **PATH** opens Routes. Moving a toggle opens Routes while keeping the encoders assigned. **LEVELS** and **CV** go straight to their displays. **VIEW** cycles all seven displays. These three shortcuts keep the selected page and SHIFT state. **CHOKE** clears both delay memories during playback. These four utility keys plus SHIFT and the four page keys use the same nine button holes.
+
+The note, gate, bar number and step follow playback. While stopped, the display previews a short render near the first note.
 
 | Screen | Signal |
 |---|---|
@@ -307,7 +319,7 @@ node voices/prototypes/tests/forge-expanded.cjs --write
 
 Omit `--write` to preserve the comparison WAVs and screenshots. Pass `--check` to the listening study builder to verify the generated page without replacing it. The builder embeds Forge’s DSP, the three patches, scan traces and measured gain offsets. A worker renders the comparisons locally. After changes, [refresh the Rackapp catalogue and offline pages](../rack/README.md#player-pages).
 
-- **Panel.** Chrome checks the drawing, plug spacing, print scale, all 104 endpoints of the 45 parameters, upper trim and six switches, screen views, cursor, encoder assignments, patching, uninterrupted layout changes, WAV equality and twelve viewport widths. The DSP test compares the native-rate display buffers with the two output taps sample by sample.
+- **Panel.** Chrome checks the drawing, plug spacing, print scale, momentary and latched SHIFT, the parameter search, all 104 endpoints of the 45 parameters, upper trim and six switches, screen views, cursor, encoder assignments, patching, uninterrupted layout changes, WAV equality and twelve viewport widths. The DSP test compares the native-rate display buffers with the two output taps sample by sample.
 - **Graph.** Chrome checks all 21 blocks and 36 CV destinations, pre-fader routes, kick sends, feedback polarity, bypasses, all six taps, continuous playback across layouts and ten viewport widths.
 - **Routing.** A held Split pulse with CV disconnected produces 81 distinct Upper signals with identical Sub. Tests cover phase modulation, delay arrival times, cross-feedback, saturation order, noise isolation, overlapping 5 ms transitions and meter readings. Chrome checks all 81 diagrams, live changes, the enlarged screen, recall of a 45-control slot without wiring, Compare, touch and the exported WAV.
 - **Sound recall.** Chrome rebuilt each of the 19 factory sounds starting from every other sound. All 342 comparisons matched the WAV bytes from a direct load on DnB in Voice. A separate test rebuilds Growl from Reese with panel and modulation controls alone. The tests also load slots from four earlier panel versions.

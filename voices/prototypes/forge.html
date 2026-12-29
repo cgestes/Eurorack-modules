@@ -75,6 +75,35 @@ dialog p{margin-top:12px;color:#c8cccd}
 dialog b{color:var(--ink)}
 #options{display:grid;gap:8px;margin-top:16px}
 #options button{text-align:left}
+#modal:has(#parameterMap){width:min(94vw,920px);max-width:94vw;max-height:90dvh;padding:0 24px 24px;scroll-padding-top:136px}
+#modal:has(#parameterMap)>.split{position:sticky;top:0;background:#202326;z-index:2;height:62px;border-bottom:1px solid #44484c}
+#parameterMap a{color:var(--gold)}
+.encoderGuide{margin-top:16px;background:#0d191b;border:1px solid #35494a;padding:6px 12px;border-radius:6px}
+.guideRow{display:grid;grid-template-columns:1.12fr repeat(5,1fr);align-items:center;text-align:center;padding:8px 0;font:600 13px/1.48 var(--mono);text-transform:uppercase}
+.guideRow+.guideRow{border-top:1px solid #2a3c3e}
+.guideRow strong{text-align:left;color:#88e6cc}
+.guideRow span{color:#8faaa9}
+.guideRow small,.guideSetting small{display:block}
+.guideRow small{color:#ecc174;font:inherit;letter-spacing:inherit;text-transform:inherit}
+.guideFind{display:flex;align-items:center;gap:14px;position:sticky;top:62px;background:#202326;padding:14px 0 10px;border-bottom:1px solid #494d51}
+.guideFind input{flex:1;background:#101315;border:1px solid #61676b;cursor:text;border-radius:5px;padding:8px 10px}
+#foundSettings,.guideLegend{font-size:13px;color:#c0c6c6}
+#guideGroups h3,#guideNotes{font-size:16px;color:var(--gold);margin:24px 0 5px}
+.guideSetting{display:grid;grid-template-columns:24% 1fr 16%;column-gap:12px;padding:11px 0;border-top:1px solid #383e41;color:#dfe3e2}
+.guideSetting b{font-size:13px;text-transform:uppercase}
+.guideSetting small{color:#aab8bc;font-size:12px;letter-spacing:0;text-transform:none;margin-top:3px}
+.guideSetting output{text-align:right;font:600 13px/1.5 var(--mono);color:#89eaca}
+@media(max-width:680px){
+ #modal:has(#parameterMap){padding:0 12px 16px}
+ .encoderGuide{padding:4px 5px}
+ .guideRow{font:600 clamp(10px,2.52vw,13px)/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;text-transform:none;align-items:baseline}
+ .guideRow div,.guideRow strong{min-width:0;overflow-wrap:anywhere}
+ .guideSetting{grid-template-columns:1fr auto;row-gap:6px}
+ .guideSetting div:nth-child(2){grid-column:span 2}
+ .guideSetting output{grid-area:1/2}
+ .guideFind{gap:7px}
+}
+
 #mobile{display:none}
 #module{min-width:0}
 .viewport{overflow:auto;scrollbar-color:#ad8c52 #111}
@@ -2754,7 +2783,12 @@ function openJack(i){
  group('options',items,j=>{P[key]=i===0?!!j:j;i===6?editMod():changed();$('modal').close()});press('options',+P[key]);
 }
 $('close').onclick=()=>$('modal').close();
-$('guide').onclick=()=>modal('Inside Forge',`
+$('guide').onclick=()=>{
+ modal('Forge · Parameter map',rackUI.parameterGuide()+`
+<h3 id="guideNotes">Inputs, recall and playing tips</h3>
+<p><b>Module.</b> The 56 settings above belong to the sound. The five PLAY assignments belong to this browser. PM 1 and WAVE encoder 5 share one setting.</p>
+<p><b>Modulation.</b> Each of the 36 CV destinations remembers a source and depth from −100% to +100%. Choose a sine, triangle, rising ramp, note decay or kick envelope. LFO cycle and Strike source also follow modulation. A–D store module and modulation together.</p>
+<p><b>Rack.</b> Pitch, gate, Hold, EXT IN, Choke, notes, tempo, kick pattern, backing mix and monitoring stay independent of the stored sound.</p>
 <p><b>Graph.</b> Choose a block for its function, settings and a listening tap. Focus follows its inputs and sends. Modulation traces the note, gate and patched CV. Dotted routes are off. Values show base settings when stopped and include modulation during playback. A white dot marks a solo tap. Monitor changes also affect WAV export.</p>
 <p><b>Routing.</b> Drag a metal toggle up or down or tap its printed position. PM 1 sets B → A. PM 2 follows MOD. Press Path to see the four connections. Tap the screen to select any position. The meters show the second phase send, wet return, change from saturation and noise level. Try Industrial · Arc weld for crossed feedback or Neuro · Cascade for two delays in series. Wiring follows the module and is stored in slots A–D. You can compare and copy each switch separately.</p>
 <p><b>Pickup.</b> Recalling a module keeps the physical pointers, faders and levers where you left them. Move a pot or fader to the displayed target to take over. An asterisk marks a recalled route that differs from its lever. Moving the lever selects its new position. Align simulates matching every control by hand.</p>
@@ -2762,11 +2796,10 @@ $('guide').onclick=()=>modal('Inside Forge',`
 <p><b>Ring.</b> Parallel sends the same signal to both lines. Series feeds R1 into R2 before the R1 fader. Cross feeds each damped return into the other delay using the receiving delay’s signed Regen.</p>
 <p><b>Drive.</b> Pre saturates Excite before the dry split. Mid saturates the Wet blend before EQ. Post saturates after EQ. The output filters and Self PM tap stay after all three positions.</p>
 <p><b>Noise.</b> Audio joins Excite. PM bends oscillator A instead. Wet only feeds the delay input after the dry split. Raise Noise and Wet, then try changing Ring. Strike’s short burst stays independent.</p>
-<p><b>54 HP rack.</b> Drag a pot, fader or push encoder up and down. Shift slows the movement. Tap a knob or a fader cap for an exact value, right-click for CV. Tap a jack to patch it or listen at an output. View cycles the screen. Tap the glass for a larger display. Freeze a waveform to inspect one instant while the voice keeps running.</p>
+<p><b>54 HP rack.</b> Drag a pot, fader or push encoder up and down. The computer’s Shift key slows drags. Tap a knob or a fader cap for an exact value, right-click for CV. Tap a jack to patch it or listen at an output. View cycles the screen. Tap the glass for a larger display. Freeze a waveform to inspect one instant while the voice keeps running.</p>
 <p><b>Wave.</b> Turn encoders 1 and 2 to choose a bank independently for A and B. Tap either encoder or Shape knob for the bank picker and its live waveform. Drag the black Shape knobs or patch A SHP and B SHP to scan. Encoder 4 adjusts B Fine. Encoder 5 sets PM Index.</p>
 <p><b>Wave banks.</b> Pair is the original sine to saw range. Classic sweeps from sine through triangle, saw and square to a 12.5% pulse. Vowel, Hollow and Teeth each have 33 frames. With Follow on, try DnB · Vowel, Brostep · Hollow and Industrial · Teeth with their matching patterns. Tap Upper to hear them alone.</p>
 <p><b>PM Wave.</b> Encoder 3 blends B’s sine into its shaped waveform before the B fader. PM Index sets how far this bends A. With Follow on, try Ghost B. B’s fader and the product are down, so changes to Shape B reach the output only through phase modulation. The Waves display shows the three curves over one cycle before phase changes. Press View for the actual outputs.</p>
-<p><b>Seven pages.</b> The bottom of the display labels the five push encoders. Turn them to edit. Tap an on/off setting to toggle it. Hold the Play page key or choose Map Play to assign favourites. Wave, Pitch, Voice, Body, Tone and Path stay fixed. The Editor view exposes all settings at once. Switching layouts keeps the sound, patching and clock intact.</p>
 <p><b>Forge.</b> Nine faders set the source and return levels. Osc Bus scales A, B and A × B together. In Add, these three levels are independent. Fade reduces A and B as the product rises. C can modulate B or A. It has no direct fader. The B fader leaves B → A modulation intact. Tap a value for precise input. Enable Follow for the full patch demonstrations. Try Split pulse for the shape controls, Sidebands for the mixer, Fracture for noise and detuned delay, Throat for C → B, Rivet for ringing steel, and Shear for short repeatable attacks.</p>
 <p><b>Excitation.</b> Noise has its own level, colour and decay. Length at Gate sustains. A × B multiplies the oscillators. Self PM feeds the previous filtered upper sample into A. Turn it up gradually. Phase Reset restarts the upper oscillators on each gate.</p>
 <p><b>Resonators.</b> Wet blends in the sum of the independent R1 and R2 returns. R1 Sign reverses Regen. R2 Tune is relative to Ring Tune. R2 Regen is signed. Both share Damp. Choke clears both tails, leaving the dry sound. Steps opens a rhythm lane. Split EQ makes Bands the low gain and High Gain the second gain.</p>
@@ -2780,6 +2813,27 @@ $('guide').onclick=()=>modal('Inside Forge',`
 <p><b>Modulate.</b> Tap a modulation row to set its source and signed depth. Use + CV, tap a jack or right-click a knob or fader to connect another input. A lit dot marks the moving value. Shift-drag for fine changes. Double-click to restore one control.</p>
 <p><b>Compare</b> shows the settings needed to reach another patch or a saved sound. Copy a green value or adjust the control manually. An off route can remember its depth. The pattern, pitch and gate inputs, Hold, kick and monitor stay shared.</p>
 <p><b>Rack</b> includes the chosen kick. Direct kick controls its mix level independently of the Strike send, EXT IN and sidechain. Full switches the rack bass to BAMBAM. Voice monitors Forge alone. The WAV button renders two bars of the selected monitor before Level. Store and pick a letter to save a sound locally.</p>`);
+ const search=$('findSetting'),groups=$('guideGroups');
+ $('modal').scrollTop=0;
+ const normalize=text=>text.toLowerCase().trim().replace(/[\s+]+/g,' ');
+ search.oninput=()=>{
+  const query=normalize(search.value);
+  let count=0;
+  for(const group of groups.children){
+   let any=false;
+   for(const row of group.querySelectorAll('[data-setting]')){
+    row.hidden=!normalize(row.dataset.search).includes(query);
+    if(!row.hidden){any=true;count++}
+   }
+   group.hidden=!any;
+  }
+  $('foundSettings').textContent=count===1?'1 setting':count+' settings';
+  if(groups.getBoundingClientRect().top<search.getBoundingClientRect().bottom)groups.scrollIntoView();
+ };
+ $('parameterMap').querySelector('a').onclick=e=>{
+  e.preventDefault();$('guideNotes').scrollIntoView();
+ };
+};
 $('hold').onclick=()=>{P.hold=!P.hold;changed()};
 $('scene').innerHTML=scenes.map((s,i)=>`<option value="${i}">${s.name} · ${s.bpm} BPM</option>`).join('');
 $('scene').onchange=e=>{P.scene=+e.target.value;changed()};
@@ -3434,16 +3488,21 @@ const rackUI=(()=>{
  const ivory='#f7f5eb',amber='#f2c168',mint='#78ebce',red='#ff916c',ice='#a5c7ff';
  const pots=[[0,SHAPE_B,1,3,25,26,28],[12,13,15,16,17,18,20]];
  const TRIM=control.length,MUTE=TRIM+1;
- const pages=[
-  ['PLAY',[8,6,7,23,24]],['PITCH',[8,9,30,29,5]],['VOICE',[6,7,10,39,MUTE]],
-  ['BODY',[23,24,31,32,33]],['TONE',[14,19,35,36,TRIM]],['PATH',[MUTE+1,MUTE+2,MUTE+3,MUTE+4,MUTE+5]],
-  ['WAVE',[BANK_A,BANK_B,PM_WAVE,2,3]]
- ];
  const views=['Voice','Stages','Levels','EQ','CV','Routes','Waves'];
  const ROUTES=views.indexOf('Routes'),WAVES=views.indexOf('Waves');
- const playKey='modularcore.forge.play.3',defaults=pages[0][1].slice();
- const encId=j=>pages[page][1][j];
- const shortNames={0:'Shape A',1:'B ratio',2:'B fine',3:'PM',4:'B level',6:'Unison',10:'Bus',12:'Ring',22:'Noise',23:'Colour',24:'Length',25:'C ratio',28:'Self PM',30:'Time',31:'R1 sign',32:'R2 tune',33:'R2 feed',34:'R2',35:'Link',36:'High',37:'Ext in',38:'A level',39:'Ring mix',40:'R1'};
+ // The LCD, key legends, parameter guide and encoder gestures share this map.
+ const pages={
+  PLAY:{main:[8,6,7,23,24],alternate:'Fine'},
+  WAVE:{main:[BANK_A,BANK_B,PM_WAVE,2,3],shift:[8,9,30,29,5],alternate:'Pitch',view:WAVES},
+  BODY:{main:[23,24,31,32,33],shift:[14,19,35,36,TRIM],alternate:'Tone',view:views.indexOf('EQ')},
+  PATH:{main:[MUTE+1,MUTE+2,MUTE+3,MUTE+4,MUTE+5],shift:[6,7,10,39,MUTE],alternate:'Voice',view:ROUTES}
+ };
+ const playKey='modularcore.forge.play.3',defaults=pages.PLAY.main.slice();
+ let page=panelDemo||wiringDemo?'PATH':'WAVE',shifted=false;
+ const encRow=(alt=shifted)=>(alt&&pages[page].shift)||pages[page].main;
+ const encId=j=>encRow()[j];
+ const rowTitle=()=>shifted?'SHIFT / '+pages[page].alternate.toUpperCase():page;
+ const shortNames={0:'Shape A',1:'B ratio',2:'B fine',3:'PM 1',4:'B level',6:'Unison',10:'Bus',12:'Ring',22:'Noise',23:'Colour',24:'Length',25:'C ratio',28:'Self PM',30:'Bend ms',31:'R1 sign',32:'R2 tune',33:'R2 regen',34:'R2',35:'EQ link',36:'High',37:'Ext in',38:'A level',39:'Ring mix',40:'R1'};
  const routeNames=['B','Strike','Ring','EQ','Drive','Sub'];
  const nameOf=i=>i===26?controlName(i):i>=MUTE?routeNames[i-MUTE]:i===TRIM?'Trim':i===18&&P.knobs[35]?'Low':shortNames[i]||controlName(i);
  const fullName=i=>i>=MUTE?routeNames[i-MUTE]+' path':i===TRIM?'Upper trim':i===18&&P.knobs[35]?'Low gain':controlName(i);
@@ -3456,7 +3515,7 @@ const rackUI=(()=>{
  const jackOrder=[0,1,6,'ext','choke',3,12,2,13,'cpm',4,5,7,8,'wet',9,10,11,14,15,16];
  const extraJacks={ext:['EXT IN','external'],choke:['CHOKE','choke'],cpm:['C → B',26],wet:['WET',15]};
  const encoders=[],dials=[],sliders=[],ports=[];
- let active=false,page=panelDemo||wiringDemo?5:6,view=page===5?ROUTES:WAVES,last=null,frozen=null,cursor=512,flashTimer;
+ let active=false,view=pages[page].view,last=null,frozen=null,cursor=512,flashTimer;
  const svg=(x,y,content)=>`<g transform="translate(${x} ${y})">${content}</g>`;
  const ink=(x,y,s,size=3.35,color=ivory)=>label(x,y,s,size,color,.105);
  const disk=(r,fill,stroke='none',w=.18)=>`<circle r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
@@ -3720,7 +3779,8 @@ const rackUI=(()=>{
    pendingTap=null;
    node.setPointerCapture(e.pointerId);
    const i=knob(),mm=$('metal').getBoundingClientRect().width/W;
-   drag={pointer:e.pointerId,i,start:physical(i),y:e.clientY,moved:false,mm};
+   // Finish a turn on its original assignment even if SHIFT is released first.
+   drag={pointer:e.pointerId,i,start:physical(i),y:e.clientY,moved:false,mm,fine:!absolute&&page==='PLAY'&&shifted};
    select(i);drawDisplay();
    setHint(fullName(i)+' · '+format(i)+'  /  '+(control[i]?.[3]||'Drag to edit. Tap to change.'));
   };
@@ -3731,7 +3791,7 @@ const rackUI=(()=>{
    drag.moved=true;
    const [lo,hi]=range(i);
    const distance=fader?travel*mm:isBinary(i)?48:hi-lo<=16?Math.min(190,(hi-lo)*24):142;
-   const v=start+dy*(hi-lo)/(distance*(e.shiftKey?6:1));
+   const v=start+dy*(hi-lo)/(distance*(e.shiftKey||drag.fine?6:1));
    if(physical(i)!==Math.round(v*(i===TRIM?2:1))/(i===TRIM?2:1))turn(i,v);
   };
   node.onpointerup=e=>{
@@ -3784,17 +3844,158 @@ const rackUI=(()=>{
   });
   press('options',menu.selectedIndex);
  }
- function choosePage(j){
-  page=j;last=null;
-  if(j===6)setView(WAVES);
-  if(j===5)setView(ROUTES);
-  pages.forEach((p,n)=>$('page'+n).setAttribute('aria-pressed',j===n));
-  setHint(j===5?'Drag the levers or tap their labels. Encoders switch paths on or off. An asterisk marks a recalled route that differs from the lever.':pages[j][0]+'  /  '+pages[j][1].map(fullName).join('  ·  '));
+ // Describe the saved settings once, in physical order. The player guide and
+ // the printable Markdown reference both read this data, including the CV map.
+ function parameterMap(){
+  const groups=[];
+  function group(title){
+   const rows=[];
+   groups.push({title,rows});
+   return rows;
+  }
+  const limits={
+   1:ratios.map(r=>r===4/3?'4/3':r).join(', ')+' × A',
+   6:stack.join(' / ')+' pairs',7:'0 to ±60 ct',24:'5 to '+Math.round(noiseMs(99))+' ms, then Gate',
+   [TRIM]:'−16 to +16 dB in 0.5 dB steps'
+  };
+  const roles={
+   0:'Scan the selected A bank. The result feeds OSC A and the A × B product',
+   3:'Depth of B → A modulation. WAVE encoder 5 adjusts the same value as PM 1',
+   4:'Direct level of B. At zero, B can still modulate A and feed the product',
+   5:'Restart B at each A cycle. Phase controls note attacks separately',
+   11:'Amount of the selected strike sent into Excite',
+   12:'Tune R1 relative to A. R2 follows this setting plus its own offset',
+   13:'R1 feedback amount. R1 Sign sets polarity. In Cross, R2 feeds R1',
+   14:'Darken the repeats in both resonators',
+   16:'Geometric centre of the two EQ bands',
+   21:'Clean sine level. The backing kick can duck this path',
+   25:'Tune sine C relative to A. C is idle when A and B modulate one another',
+   26:'Second phase depth. MOD chooses C → B, C → A or one-sample-delayed A → B',
+   28:'Signed phase feedback to A from the previous filtered Upper sample, before trim',
+   31:'Choose the polarity of feedback into R1',
+   33:'Signed R2 feedback. In Cross, R1 feeds R2',
+   35:'Link both gains to Bands, or split Bands and High Gain',
+   37:'Amount of the external input sent into Excite',
+   39:'Add the product, or fade out A and B as the A × B fader rises',
+   [SHAPE_B]:'Scan the B bank before the B fader, A × B product and PM Wave blend',
+   [TRIM]:'Upper output gain after the filters. Leaves Sub and the self-PM tap unchanged'
+  };
+  const paths=['Mute B audio, B → A modulation and A × B together','Mute the strike input independently of the backing',
+   'Bypass the return while the delay memories keep running','Bypass both EQ bands',
+   'Bypass saturation while keeping the output filters active','Mute the clean sine output'];
+  function row(rows,id,where){
+   const bypass=id>=MUTE;
+   const name=bypass?routeNames[id-MUTE]+' path':id===TRIM?'Upper trim':
+    ({3:'PM 1 · PM Index',12:'Ring · Ring Tune',26:'PM 2',37:'EXT IN',38:'OSC A',4:'OSC B',34:'R2',40:'R1'})[id]||control[id][0];
+   const options=bypass?(id>=MUTE+2&&id<=MUTE+4?'On / Bypass':'On / Off'):
+    limits[id]||(id===BANK_A||id===BANK_B?waveNames.join(' / '):range(id).map(v=>display(id,v)).join(isBinary(id)?' / ':' to '));
+   const jack=jackOrder.find(k=>(extraJacks[k]||jackSpecs[k])[1]===id);
+   const cv=!cvDestinations.includes(id)?'—':jack===undefined?'Virtual':fit.find(o=>o.id==='socket'+jack).title;
+   const detail=bypass?paths[id-MUTE]:roles[id]||control[id][3];
+   rows.push({id,where,name,options,cv,detail,value:format(id)});
+  }
+  const faders=group('Faders');
+  channelIds.forEach((id,j)=>row(faders,id,'Fader '+(j+1)));
+  pots.forEach((bank,n)=>{
+   const rows=group(n?'Lower knobs':'Upper knobs');
+   bank.forEach((id,j)=>row(rows,id,(n?'Lower ':'Upper ')+(j+1)));
+  });
+  const levers=group('Routing toggles');
+  for(const [id,s] of Object.entries(wiringControls)){
+   levers.push({id,where:'Toggle',name:id.toUpperCase(),options:s.names.join(' / '),cv:'—',
+    detail:s.hints.map((hint,j)=>s.caps[j]+' — '+hint).join(' ').replace(/\.$/,''),value:s.names[P.wiring[id]]});
+  }
+  for(const [name,p] of Object.entries(pages)){
+   if(!p.shift)continue;
+   const rows=group(name+' + '+p.alternate);
+   for(const [layer,ids] of [['',p.main],['SHIFT + ',p.shift]]){
+    ids.forEach((id,j)=>{
+     if(!fixed.includes(id))row(rows,id,layer+name+' '+(j+1));
+    });
+   }
+  }
+  return groups;
+ }
+ function parameterGuide(){
+  const groups=parameterMap();
+  const head=Object.entries(pages).map(([name,p])=>{
+   const cells=p.main.map((id,j)=>'<div>'+nameOf(id)+(p.shift?'<small>'+nameOf(p.shift[j])+'</small>':'')+'</div>');
+   return '<div class="guideRow"><strong>'+name+'<small>'+p.alternate+'</small></strong>'+cells.join('')+'</div>';
+  }).join('');
+  const rows=groups.map(({title,rows})=>'<section><h3>'+title+'</h3>'+rows.map(r=>{
+   const {id,where,name,options,cv,detail,value}=r;
+   const mod=P.cv[id]?cvNames[P.cv[id]]+' '+unit(P.depth[id],'%'):'';
+   const links=pages.PLAY.main.flatMap((v,j)=>v===id?['PLAY '+(j+1)]:[]);
+   if(id===3)links.push('WAVE 5');
+   const also=links.length?' · '+links.join(' · '):'';
+   const patch=cv==='—'?'':(cv==='Virtual'?'Virtual CV':'CV jack · '+cv)+(mod?' · '+mod:'');
+   const section=title.split(' + ')[where.startsWith('SHIFT')?1:0];
+   const search=[name,where,also,section,control[id]?.[0],typeof id==='number'?nameOf(id):'',detail,patch,options].join(' ');
+   return '<div class="guideSetting" data-setting="'+id+'" data-search="'+search+'"><div><b>'+name+'</b><small>'+where+also+'</small></div>'+
+    '<div>'+detail+'.<small>'+options+(patch?' &nbsp; / &nbsp; '+patch:'')+'</small></div><output>'+value+'</output></div>';
+  }).join('')+'</section>').join('');
+  return `<div id="parameterMap">
+   <p><b>Three sound pages and PLAY.</b> Read each row from encoder 1 to 5. Hold <b>SHIFT</b> for the gold assignments, or tap to lock and tap again to release. On PLAY it makes turns finer.</p>
+   <div class="encoderGuide"><div class="guideRow"><strong>KEY</strong><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>${head}</div>
+   <p>Hold <b>PLAY</b> to map favourites. <b>VIEW</b> cycles the seven displays. <b>LEVELS</b> and <b>CV</b> jump straight to those displays. All three keep the current encoder row. <b>CHOKE</b> cuts both tails.</p>
+   <div class="guideFind"><input type="search" id="findSetting" aria-label="Find a sound setting" placeholder="Find a setting, key or CV jack"><span id="foundSettings" role="status">${groups.reduce((n,g)=>n+g.rows.length,0)} settings</span></div>
+   <p class="guideLegend">Panel positions run left to right. Values show the current patch before CV. SHIFT only changes the encoders. <a href="#guideNotes">Inputs, recall and playing tips ↓</a></p>
+   <div id="guideGroups">${rows}</div>
+  </div>`;
+ }
+ function showRow(){
+  last=null;
+  $('shiftKey').setAttribute('aria-pressed',shifted);
+  for(const name of Object.keys(pages))$('page'+name).setAttribute('aria-pressed',page===name);
+  setHint(rowTitle()+'   /   '+encRow().map(fullName).join('  ·  ')+(shifted?'':'   /   SHIFT for '+pages[page].alternate));
   refresh();
+ }
+ function choosePage(name){
+  page=name;
+  if(pages[name].view!=null)setView(pages[name].view);
+  showRow();
+ }
+ // A tap latches for one-handed playing. Holding or using a second control
+ // temporarily inverts the current state and restores it on release.
+ let pressShift=null;
+ function releaseShift(cancel=false){
+  if(!pressShift)return;
+  const {start,used,prior}=pressShift;
+  pressShift=null;
+  if(cancel||used||performance.now()-start>=350){
+   shifted=prior;
+   showRow();
+  }
+ }
+ function wireShift(){
+  const key=$('shiftKey');
+  key.querySelector('title').textContent='SHIFT · Hold for the other row or tap to lock';
+  function down(pointer){
+   if(pressShift)return;
+   pressShift={pointer,start:performance.now(),used:false,prior:shifted};
+   shifted=!shifted;showRow();
+  }
+  key.onpointerdown=e=>{
+   if(e.button||pressShift)return;
+   key.setPointerCapture(e.pointerId);
+   down(e.pointerId);
+  };
+  key.onpointerup=e=>{if(pressShift?.pointer===e.pointerId)releaseShift()};
+  key.onpointercancel=key.onlostpointercapture=e=>{if(pressShift?.pointer===e.pointerId)releaseShift(true)};
+  key.oncontextmenu=e=>e.preventDefault();
+  key.onkeydown=e=>{
+   if(['Enter',' '].includes(e.key)){e.preventDefault();if(!e.repeat)down(e.key)}
+  };
+  document.addEventListener('keyup',e=>{if(pressShift?.pointer===e.key)releaseShift()});
+  key.onclick=e=>{if(!e.detail&&!e.pointerType&&!pressShift){shifted=!shifted;showRow()}};
+  function markUsed(e){if(pressShift&&!key.contains(e.target))pressShift.used=true}
+  $('metal').addEventListener('pointerdown',markUsed,true);
+  $('metal').addEventListener('keydown',markUsed,true);
+  window.addEventListener('blur',()=>releaseShift(true));
  }
  function mapPlay(){
   modal('Play encoders','<p>Choose five favourites for the push encoders. The fixed pages stay available. Assignments are shared across sounds in this browser.</p>');
-  const selects=pages[0][1].map((id,j)=>{
+  const selects=pages.PLAY.main.map((id,j)=>{
    const el=document.createElement('select');el.setAttribute('aria-label','Play encoder '+(j+1));
    for(let i=0;i<MUTE+6;i++)el.add(new Option((j+1)+'   /   '+fullName(i),i));
    el.value=id;$('options').append(el);
@@ -3802,9 +4003,9 @@ const rackUI=(()=>{
   });
   group('options',['Apply','Restore defaults'],j=>{
    if(j){selects.forEach((el,k)=>el.value=defaults[k]);return}
-   pages[0][1]=selects.map(el=>+el.value);
-   $('modal').close();choosePage(0);
-   try{localStorage.setItem(playKey,JSON.stringify(pages[0][1]))}catch{setHint('Play assignments are active for this session.')}
+   pages.PLAY.main=selects.map(el=>+el.value);
+   $('modal').close();choosePage('PLAY');
+   try{localStorage.setItem(playKey,JSON.stringify(pages.PLAY.main))}catch{setHint('Play assignments are active for this session.')}
   });
  }
  function createPanel(){
@@ -3815,8 +4016,9 @@ const rackUI=(()=>{
   Object.keys(wiringControls).forEach((id,n)=>s+=routeToggle(id,124.8+23.2*(n%2),21.4+22*Math.floor(n/2)));
   pots.forEach((row,n)=>row.forEach((i,j)=>s+=pot(i,12.9+23.2*j,64.1+23.2*n)));
   for(let j=0;j<5;j++)s+=pot(null,displayBox.x+(j+.5)*displayBox.w/5,85.1,j);
-  s+=key('view',170.3,97.75,'VIEW')+key('chokeKey',182.1,97.75,'CHOKE');
-  [0,6,1,2,3,4,5].forEach((j,n)=>s+=key('page'+j,194.1+11.95*n,97.75,pages[j][0]));
+  s+=key('shiftKey',170.3,97.75,'SHIFT')+key('chokeKey',182.1,97.75,'CHOKE');
+  const keys=[['view','VIEW'],['levelKey','LEVELS'],['cvKey','CV'],...Object.keys(pages).map(name=>['page'+name,name])];
+  keys.forEach(([id,label],n)=>s+=key(id,194.1+11.95*n,97.75,label));
   jackOrder.forEach((id,j)=>s+=jack(id,j));
   face.innerHTML=s;
   $('barePanel').onclick=()=>{
@@ -3839,10 +4041,17 @@ const rackUI=(()=>{
   pots.flat().forEach(i=>dials.push(wire($('pot'+i),i)));
   for(let j=0;j<5;j++)encoders.push(wire($('enc'+j),()=>encId(j)));
   for(const id of Object.keys(wiringControls))wireToggle(id);
+  wireShift();
   button($('view'),nextView);
+  button($('levelKey'),()=>inspectView(views.indexOf('Levels')));
+  button($('cvKey'),()=>inspectView(views.indexOf('CV')));
   button($('chokeKey'),()=>playing?$('chokeNow').click():setHint('Play the loop to choke the resonators.'));
-  pages.forEach((_,j)=>button($('page'+j),()=>choosePage(j)));
-  const play=$('page0');
+  for(const [name,p] of Object.entries(pages)){
+   const key=$('page'+name);
+   button(key,()=>choosePage(name));
+   key.querySelector('title').textContent=name+' · SHIFT for '+p.alternate;
+  }
+  const play=$('pagePLAY');
   play.querySelector('title').textContent='Play · Hold to assign encoders';
   let mapTimer;
   play.onpointerdown=e=>{
@@ -3862,9 +4071,9 @@ const rackUI=(()=>{
    // Virtual trim and bypass IDs followed the old 41- or 44-control block.
    const oldTrim=previous?44:41;
    if(!mapped&&Array.isArray(saved))saved=saved.map(i=>i>=oldTrim?i+TRIM-oldTrim:i);
-   if(Array.isArray(saved)&&saved.length===5&&saved.every(i=>Number.isInteger(i)&&i>=0&&i<MUTE+6))pages[0][1]=saved;
+   if(Array.isArray(saved)&&saved.length===5&&saved.every(i=>Number.isInteger(i)&&i>=0&&i<MUTE+6))pages.PLAY.main=saved;
   }catch{}
-  $('page'+page).setAttribute('aria-pressed','true');
+  showRow();
  }
  function syncControl(ui,i){
   const {node,hand,thumb}=ui;
@@ -4021,7 +4230,7 @@ const rackUI=(()=>{
   if(view===2)textLCD(199,38,'−54 … 0 dB',mint);
   if(view===3)textLCD(125,38,'40 Hz — 10 kHz',mint);
   if(view===4)textLCD(119,38,cvDestinations.filter(i=>P.cv[i]).length+' routes',mint);
-  textLCD(927,39,(frozen?'HOLD':running?'LIVE':'PREVIEW')+' / '+pages[page][0],frozen?red:mint,26,'right');
+  textLCD(927,39,shifted?rowTitle():(frozen?'HOLD':running?'LIVE':'PREVIEW')+' / '+page,shifted?amber:frozen?red:mint,26,'right',226);
   if(wave)scope(m);
   if(view===2)levelsLCD(m);
   if(view===3){
@@ -4045,18 +4254,20 @@ const rackUI=(()=>{
   const step=Math.floor(32*(info.pos||0));
   textLCD(631,367,step<16?'1':'2',ivory,26,'center');
   for(let n=0;n<16;n++)fill(668+n*16.4,348,12,17,n===step%16?amber:n%4?'#2b4240':'#577473');
-  fill(0,389,950,151,'#0d2325');
+  fill(0,389,950,151,shifted?'#302617':'#0d2325');
   for(let j=0;j<5;j++){
    const id=encId(j),x=95+190*j,c=tintFor(id);
-   if(j)fill(x-96,406,2,117,'#34504c');
-   textLCD(x,438,nameOf(id),c,27,'center',171);
-   textLCD(x,488,format(id),ivory,36,'center',166);
-   fill(x-74,511,148,5,'#213e40');
-   fill(x-74,511,148*amount(id),5,c);
-   if(P.cv[id])fill(x-76+148*fraction(id,info.k[id]),504,5,18,mint);
+   if(j)fill(x-96,401,2,126,shifted?'#604e34':'#34504c');
+   textLCD(x,423,nameOf(id),c,27,'center',171);
+   textLCD(x,463,format(id),ivory,34,'center',166);
+   fill(x-74,478,148,5,shifted?'#564630':'#213e40');
+   fill(x-74,478,148*amount(id),5,c);
+   if(P.cv[id])fill(x-76+148*fraction(id,info.k[id]),471,5,18,mint);
+   const other=page==='PLAY'?(shifted?'Normal':'Fine'):nameOf(encRow(!shifted)[j]);
+   textLCD(x,522,(shifted?'↓ ':'↑ ')+other,shifted?'#e1cda8':'#a7c4c2',22,'center',174);
   }
   const routeText=view===ROUTES?' · '+Object.entries(wiringControls).map(([id,s])=>id+' '+s.names[P.wiring[id]]).join(' · '):'';
-  $('lcd').setAttribute('aria-label',views[view]+' · '+pages[page][0]+' · '+read+routeText);
+  $('lcd').setAttribute('aria-label',views[view]+' · '+rowTitle()+' · '+read+routeText);
   if($('scopeDialog').open){
    large.drawImage($('lcd'),0,0);
    $('scopeLarge').setAttribute('aria-label',$('lcd').getAttribute('aria-label')+(wave?' · Tap a waveform to freeze and measure. Use arrows to move the cursor.':''));
@@ -4079,10 +4290,13 @@ const rackUI=(()=>{
  function setView(index){
   view=index;frozen=null;
   $('view').setAttribute('aria-label','View · '+views[view]);
+  $('levelKey').setAttribute('aria-pressed',views[view]==='Levels');
+  $('cvKey').setAttribute('aria-pressed',views[view]==='CV');
   zoomRoutes();
  }
- function nextView(){
-  setView((view+1)%views.length);
+ function nextView(){inspectView((view+1)%views.length)}
+ function inspectView(index){
+  setView(index);
   setHint(['Upper and Sub · 21.33 ms, shared vertical scale','Osc, Excite, Ring · 21.33 ms, top to bottom','Nine source and return meters','EQ response before compensation','CV sources and signed depths · Select a control to bring its route into view','Signal activity for the four routes. Tap the glass to change any position.','One cycle each of A, B and the modulation waveform before PM Index'][view]);
   drawDisplay();
  }
@@ -4165,11 +4379,12 @@ const rackUI=(()=>{
   if(wiringDemo)setHint('Split pulse with four routing changes. Module Reload restores the factory connections.');
   if(innerWidth<680&&active)$('goScreen').click();
  }
- return {get active(){return active},init,select,refresh,flash,align,holdPanel,updateToggle,fit};
+ return {get active(){return active},init,select,refresh,flash,align,holdPanel,updateToggle,fit,parameterGuide,parameterMap};
 
 })();
 
 art();buildSwitches();makeTaps();rackUI.init();changed();
+if(location.hash==='#guide')$('guide').click();
 </script>
 </body>
 </html>

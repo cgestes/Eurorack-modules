@@ -6,6 +6,23 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
 const player=pathToFileURL(join(__dirname,'../../prototypes/forge.html')).href;
 const write=process.argv.includes('--write');
 const fields=['id','type','title','model','x','y','w','h','cw','ch','rw','rh','dx','dy','action'];
+function parameterReference(groups){
+ const settings=groups.flatMap(g=>g.rows);
+ assert.deepEqual(new Set(settings.map(s=>s.id)),new Set([...Array(52).keys(),'mod','ring','drive','noise']));
+ assert.equal(settings.length,56);
+ assert.equal(settings.filter(s=>s.cv!=='—').length,36);
+ assert.equal(settings.filter(s=>!['—','Virtual'].includes(s.cv)).length,13);
+ const file=join(__dirname,'docs/parameters.md'),source=fs.readFileSync(file,'utf8');
+ const intro=source.split('\n### Faders\n')[0].trimEnd();
+ const tables=groups.map(({title,rows})=>[
+  '### '+title,'','| Position | Setting | Range or choices | CV | Function |','|---|---|---|---|---|',
+  ...rows.map(r=>'| '+[r.where,r.name,r.options,r.cv,r.detail].join(' | ')+' |')
+ ].join('\n'));
+ const doc=[intro,...tables].join('\n\n')+'\n';
+ if(write)fs.writeFileSync(file,doc);
+ else assert.equal(source,doc,'Parameter reference out of date');
+ console.log('56 unique sound settings, 36 CV destinations and 13 CV jacks checked');
+}
 function checkMap(rows){
  const check=(v,msg)=>assert(v,msg);
  const mins={edge:Infinity,rear:Infinity};
@@ -56,7 +73,9 @@ function checkMap(rows){
    if(o.type==='jack')action=['UPPER','SUB','MIX'].includes(o.title)?'output':'input';
    if(o.type==='fader')action='20 mm travel';
    if(o.type==='encoder')action='push';
-   if(o.type==='key')action='momentary';
+   if(o.type==='key')action=({SHIFT:'hold or tap to lock',PLAY:'hold to assign',CHOKE:'clear both tails',
+    LEVELS:'channel meters',CV:'modulation',VIEW:'cycle displays',WAVE:'SHIFT for Pitch',
+    BODY:'SHIFT for Tone',PATH:'SHIFT for Voice'})[o.title];
    if(el&&el.dataset.part){
     const t=el.transform.baseVal.getItem(0).matrix;
     if(Math.hypot(o.x-t.e,o.y-t.f)>.001)throw Error('Control centre '+o.id);
@@ -64,6 +83,7 @@ function checkMap(rows){
    return {...o,action};
   }));
   checkMap(rows);
+  parameterReference(await p.evaluate(()=>rackUI.parameterMap()));
   const csv=[fields.join(','),...rows.map(r=>fields.map(k=>{
    const value=r[k];assert(!/[,"\n]/.test(String(value)));
    return typeof value==='number'?value.toFixed(3):value;

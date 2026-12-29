@@ -118,7 +118,7 @@ async function screenTest(page,url){
   await page.goto(url+hash);
   await page.waitForFunction(()=>info.routing?.peaks.every(v=>v>0)&&traceData);
   assert.equal(await page.getAttribute('#view','aria-label'),'View · Routes');
-  assert.equal(await page.getAttribute('#page5','aria-pressed'),'true');
+  assert.equal(await page.getAttribute('#pagePATH','aria-pressed'),'true');
   assert(await page.isChecked('#follow'));
  };
  await visit('#panel');

@@ -6,6 +6,19 @@ Forge is a 54 HP, 3U complex oscillator at the mechanical study stage. The stand
 
 ## What stays on the plate
 
+[Look up all 56 settings](docs/parameters.md) · [Search the current patch](../../prototypes/forge.html#guide)
+
+The nine faders, fourteen knobs and four levers give direct access to 27 settings. The five push encoders cover the remaining 29. Hold **SHIFT** to use the second row, or tap to lock it and tap again to release. The LCD shows the alternate labels below the current values.
+
+| Key | Main row | With SHIFT |
+|---|---|---|
+| WAVE | Banks, PM waveform, B fine tuning and PM 1 | Pitch, bend, phase and sync |
+| BODY | Noise and resonator controls | Damping, EQ and upper trim |
+| PATH | Five mutes and bypasses | Unison, spread, oscillator mix and B mute |
+| PLAY | Five user assignments | Fine adjustment |
+
+**VIEW**, **LEVELS** and **CV** select displays and keep the encoder assignments. **CHOKE** clears both delay memories. All nine keys use the same momentary LED switches. SHIFT latching happens in the controller.
+
 Four maintained toggles sit between the faders and the display. Move a lever or tap the printed position in the player. **Path** shows the effective wiring. **PM 1** always controls B into A. **PM 2** changes source and destination with MOD. **C Ratio** is idle in the bottom position. **Bands** controls both EQ bands when linked and the low band alone when split.
 
 | Lever | MOD | RING | DRIVE | NOISE | Assumed closed contacts |
@@ -43,7 +56,7 @@ The checks cover the nominal front and rear projections. No electronic layout, n
 
 ## Rebuild
 
-Run from the repository root with Chrome, Playwright, Python 3.11+, Pillow, ReportLab and pypdf. The player defines all axes. The CSV records each centre (x, y), front envelope (w, h), cutout (cw, ch) and rear reserve (rw, rh) shifted by (dx, dy). All entries use millimetres. Fader envelopes include the full stroke. Run the first command without `--write` to check the saved map.
+Run from the repository root with Chrome, Playwright, Python 3.11+, Pillow, ReportLab and pypdf. The player defines all axes. The CSV records each centre (x, y), front envelope (w, h), cutout (cw, ch) and rear reserve (rw, rh) shifted by (dx, dy). All entries use millimetres. Fader envelopes include the full stroke. The first command also rebuilds the parameter tables from the player, starting at the Faders heading. Omit `--write` to check both maps.
 
 ```sh
 node voices/modules/forge/panel.cjs --write
