@@ -836,6 +836,7 @@ window.RACK_CATALOGUE = {
       "prototypes": [
         "bambam-widths",
         "bambam-fracas",
+        "bambam-stereo",
         "bambam-64-flow",
         "fracas-widths",
         "bambam-plus",
@@ -2101,6 +2102,16 @@ window.RACK_CATALOGUE = {
         "fracas"
       ],
       "preview": "previews/bambam-widths.webp"
+    },
+    {
+      "id": "bambam-stereo",
+      "title": "BAMBAM · Compare three stereo paths",
+      "subject": "percussion",
+      "href": "prototypes/percussion/bambam-stereo.html",
+      "modules": [
+        "bambam"
+      ],
+      "preview": "previews/bambam-stereo.webp"
     },
     {
       "id": "bambam-64-flow",

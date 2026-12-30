@@ -30,6 +30,12 @@ The [public kick instrument](https://bambam-kick.cedric-gestes.chatgpt.site) ser
 
 ## One 64 HP instrument
 
+**[Compare three stereo paths](../../prototypes/bambam-stereo.html)** · [36-second audio comparison](https://cgestes.github.io/Eurorack-modules/prototypes/percussion/media/bambam-stereo.m4a)
+
+Start with Chromium, tap **Loop**, then switch between **Current**, **Parallel width** and **Stereo distortion**. Tap **Mono** to hear how the centre changes. The first two share the same centre signal. The third drives separate left and right copies of both processors. These are listening experiments. The 64 HP player still uses Current.
+
+The audio file plays each patch with B fully wet, or C for Rust veil. Each route lasts two seconds in the same order as the buttons. The six sounds start at 0:00 Chromium, 0:06 Ressac, 0:12 Rust veil, 0:18 Scie circulaire, 0:24 Warehouse 92 and 0:30 Jawbreaker.
+
 **[Trace the signal](../../prototypes/bambam-64-flow.html)** · [Reanimated](../../prototypes/bambam-64-flow.html#17/widen) · [Warehouse 92](../../prototypes/bambam-64-flow.html#97/grind) · [One-page diagram](signal-flow/BAMBAM-64-flow.pdf) · [Preview](signal-flow/BAMBAM-64-flow.png)
 
 Choose a factory patch and click a block or jack. Each row gives the setting, panel location and available CV. Expand it for the range and playing notes. The guide reads all 120 settings from the 64 HP instrument. Its two balance sliders explore routing locally without changing audio or the player's stored settings.

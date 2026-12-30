@@ -4,7 +4,7 @@
 |---|---|---|
 | **Cisaille** · 24 HP | A listening study comparing three ways to share drum voices. No circuit yet. | [Play the comparison](prototypes/cisaille.html) · [Guide](modules/cisaille/README.md) · [17-second demo](prototypes/media/cisaille.wav) · [Rackapp](../rack/modules.html#cisaille/prototypes) |
 | **Cogneuse** · 24 HP | A playable sound study, with no circuit. | [Play it](prototypes/cogneuse.html) · [Guide](modules/cogneuse/README.md) |
-| **BAMBAM** · 64 HP | One three-layer kick module with Fold, Grind, SAG and a stereo mixer. | [Play BAMBAM](prototypes/bambam-widths.html) · [Guide](modules/bambam/README.md) · [Signal flow](prototypes/bambam-64-flow.html) · [128 patches](prototypes/bambam-widths.html#library) · [14 experiments](prototypes/bambam-lab.html) |
+| **BAMBAM** · 64 HP | One three-layer kick module with Fold, Grind, SAG and a stereo mixer. | [Play BAMBAM](prototypes/bambam-widths.html) · [Guide](modules/bambam/README.md) · [Signal flow](prototypes/bambam-64-flow.html) · [Stereo comparison](prototypes/bambam-stereo.html) · [128 patches](prototypes/bambam-widths.html#library) · [14 experiments](prototypes/bambam-lab.html) |
 | **Fracas** · earlier 28 HP study | Parallel Fold and Grind paths with three SAG positions in the player. | [Try SAG](prototypes/bambam-fracas.html#sag-bite) · [Guide](modules/fracas/README.md) · [Compare circuits](prototypes/bambam-plus.html#twin-bus) |
 
 Cogneuse exists to help design Cisaille: its page ends with the parts worth taking over.
@@ -34,5 +34,7 @@ node percussion/modules/bambam/panels/widths/build.mjs
 node percussion/modules/bambam/panels/widths/check.cjs
 node percussion/modules/bambam/signal-flow/guide.cjs --write
 ```
+
+For the BAMBAM stereo comparison, edit `modules/bambam/stereo/player.html` and run `node percussion/modules/bambam/stereo/build.cjs --write` with FFmpeg on PATH. This embeds the six patches from the current 64 HP player and writes the optional AAC comparison under both prototype media folders. Omit `--write` to check the embedded renders and audio copies. After rebuilding the catalogue, run `node percussion/modules/bambam/stereo/check.cjs` to test the offline player in Chrome. Add `--live` after publication to check both public files.
 
 [Regenerate the Rackapp copies and previews](../rack/README.md#player-pages) before committing. After a panel change, refresh [both front images](../rack/README.md#bambam-core-and-fracas) too.

@@ -28,6 +28,12 @@ modules = ["bambam", "fracas"]
 default_for = ["bambam"]
 
 [[pages]]
+id = "bambam-stereo"
+title = "BAMBAM · Compare three stereo paths"
+file = "bambam-stereo.html"
+modules = ["bambam"]
+
+[[pages]]
 id = "bambam-64-flow"
 title = "BAMBAM · 64 HP signal flow and control reference"
 file = "bambam-64-flow.html"
