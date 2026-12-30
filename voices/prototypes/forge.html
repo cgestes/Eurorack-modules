@@ -2837,6 +2837,7 @@ $('close').onclick=()=>$('modal').close();
 $('guide').onclick=()=>{
  modal('Forge · Parameter map',rackUI.parameterGuide()+`
 <h3 id="guideNotes">Inputs, recall and playing tips</h3>
+<p><b>iPhone.</b> Tap Play loop and adjust media volume while the loop runs. If the meters move but you hear nothing, check the selected output and try opening the page directly in Safari with Silent Mode off. ↓ WAV saves the current loop for listening outside the synth.</p>
 <p><b>Module.</b> The 58 settings above belong to the sound. The five PLAY assignments belong to this browser. Assign PD A and PD B to two favourites to play them simultaneously.</p>
 <p><b>Modulation.</b> Each of the 38 CV destinations remembers a source and depth from −100% to +100%. Choose a sine, triangle, rising ramp, note decay or kick envelope. LFO cycle and Strike source also follow modulation. A–D store module and modulation together.</p>
 <p><b>Rack.</b> Pitch, gate, Hold, EXT IN, Choke, notes, tempo, kick pattern, backing mix and monitoring stay independent of the stored sound.</p>
@@ -3106,17 +3107,28 @@ function getBank(i){
 }
 let ac,master,workletReady=false,workletInit,frame=0,lastPaint=0,token=0;
 const core=$('core').textContent;
-async function setup(){
+// The iOS default can follow the ringer switch. Use media playback for
+// the synth and let the browser select the input route while capturing.
+function audioRoute(type){
+ try{
+  const session=navigator.audioSession;
+  if(session&&session.type!==type)session.type=type;
+ }catch{} // A web view may expose a read-only session.
+}
+async function setup(capturing=false){
+ audioRoute(capturing||stream?'auto':'playback');
  if(!ac){
   ac=new AudioContext({sampleRate:SR,latencyHint:'interactive'});
   master=ac.createGain();master.gain.value=+$('level').value/100;master.connect(ac.destination);
-  if(ac.audioWorklet){
-   const code=core+'\n'+player.toString()+'\n('+worklet.toString()+')();';
-   const url='data:text/javascript;charset=utf-8,'+encodeURIComponent(code);
-   workletInit=ac.audioWorklet.addModule(url).then(()=>workletReady=true).catch(e=>{console.warn('Fallback',String(e));workletReady=false});
-  }
  }
- await Promise.all([ac.resume(),workletInit]);
+ // Start the device on the user gesture, before loading the processor.
+ const ready=ac.resume();
+ if(ac.audioWorklet&&!workletInit){
+  const code=core+'\n'+player.toString()+'\n('+worklet.toString()+')();';
+  const url='data:text/javascript;charset=utf-8,'+encodeURIComponent(code);
+  workletInit=ac.audioWorklet.addModule(url).then(()=>workletReady=true).catch(e=>{console.warn('Fallback',String(e));workletReady=false});
+ }
+ await Promise.all([ready,workletInit]);
 }
 // These are rack connections, shared across sound changes. Audio stays in this page.
 let sample=null,sampleName='',sampleID=0,stream=null,sourceNode=null,armID=0;
@@ -3152,6 +3164,7 @@ function releaseInput(){
  if(P.external===5)inputProblem='';
  if(stream)for(const track of stream.getTracks())track.stop();
  stream=null;
+ audioRoute(running?'playback':'auto');
  if(recording)cancelRecording();
  $('arm').disabled=false;
 }
@@ -3185,7 +3198,7 @@ $('arm').onclick=async()=>{
  const id=++armID;
  $('arm').disabled=true;inputProblem='Waiting for audio input…';paintJacks();
  try{
-  await setup();
+  await setup(true);
   if(id!==armID)return;
   const incoming=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,autoGainControl:false,noiseSuppression:false}});
   if(id!==armID){incoming.getTracks().forEach(t=>t.stop());return}
@@ -3210,8 +3223,14 @@ function cancelRecording(){
  recording=false;playing?.send({record:0});$('save').disabled=false;
  $('save').textContent='↓ WAV';paintJacks();
 }
+let startTimer=0;
+const startWarning='Audio did not start. Tap Play again or use ↓ WAV to hear the loop.';
 function receive(data,id){
  if(id!==token)return;
+ if(startTimer){
+  clearTimeout(startTimer);startTimer=0;transport();
+  if($('hint').textContent===startWarning)setHint(recipes[activeRecipe][3]);
+ }
  info=data;
  if(data.take&&recording){
   download(wav(data.take),'Forge-Live.wav');
@@ -3230,10 +3249,12 @@ function animate(t){
 }
 function transport(){
  $('play').setAttribute('aria-pressed',String(running));
- $('play').textContent=running?'Stop':'Play loop';$('mobile').textContent=running?'■ Stop':'▶ Play';
+ $('play').textContent=startTimer?'Starting…':running?'Stop':'Play loop';
+ $('mobile').textContent=startTimer?'…':running?'■ Stop':'▶ Play';
 }
 function stop(){
- releaseInput();running=false;token++;transport();cancelAnimationFrame(frame);
+ clearTimeout(startTimer);startTimer=0;
+ running=false;releaseInput();token++;transport();cancelAnimationFrame(frame);
  if(playing){
   const copy=playing;playing=null;
   copy.gain.gain.setTargetAtTime(0,ac.currentTime,.004);
@@ -3246,7 +3267,14 @@ function stop(){
 }
 async function toggle(){
  if(running){stop();return}
- running=true;const id=++token;transport();
+ running=true;const id=++token;
+ // Safari can leave resume() pending. Wait for the first processor block
+ // and make Play available again if the clock never starts.
+ startTimer=setTimeout(()=>{
+  stop();
+  setHint(startWarning);
+ },4000);
+ transport();
  try{
   await setup();if(id!==token)return;
   const gain=ac.createGain();gain.gain.value=0;gain.connect(master);
@@ -3269,7 +3297,7 @@ async function toggle(){
   sendPatch();paintJacks();
   node.connect(gain);gain.gain.setTargetAtTime(1,ac.currentTime,.004);
   frame=requestAnimationFrame(animate);
- }catch(e){stop();setHint('Playback failed. '+e.message);console.error(e)}
+ }catch(e){if(id===token){stop();setHint('Playback failed. '+e.message);console.error(e)}}
 }
 $('play').onclick=$('mobile').onclick=toggle;
 $('level').oninput=e=>{

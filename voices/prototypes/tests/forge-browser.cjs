@@ -109,6 +109,44 @@ const assert=require('node:assert/strict');
   await page.tap('#knob6');assert(await page.evaluate(()=>P.knobs[6]===1));
   await page.tap('#zoom');assert(await page.evaluate(()=>document.querySelector('.viewport').scrollLeft>0));
   await page.tap('#mobile');
+  // Exercise the iPhone media route on a fresh context. Check the order on
+  // the user gesture, before audio can start, and release it again on Stop.
+  await page.goto('about:blank');
+  await page.addInitScript(()=>{
+   window.sessionEvents=[];
+   Object.defineProperty(navigator,'audioSession',{configurable:true,value:{type:'auto'}});
+   window.AudioContext=class extends AudioContext{
+    constructor(options){
+     sessionEvents.push(['create',navigator.audioSession.type,navigator.userActivation.isActive]);
+     super(options);
+    }
+    resume(){
+     sessionEvents.push(['resume',navigator.audioSession.type,navigator.userActivation.isActive]);
+     return super.resume();
+    }
+   };
+  });
+  await page.goto(pathToFileURL(join(__dirname,'../forge.html')).href+'#pd');
+  await page.tap('#play');
+  await page.waitForFunction(()=>running&&info.total>2048&&$('play').textContent==='Stop');
+  assert.deepEqual(await page.evaluate(()=>sessionEvents),[['create','playback',true],['resume','playback',true]]);
+  await page.tap('#play');
+  assert.equal(await page.evaluate(()=>navigator.audioSession.type),'auto');
+  await page.tap('#play');
+  assert.deepEqual(await page.evaluate(()=>sessionEvents.at(-1)),['resume','playback',true]);
+  await page.tap('#play');
+  // A read-only session must not block synthesis. A pending resume must
+  // return to Play and leave the next tap usable.
+  await page.evaluate(()=>{
+   Object.defineProperty(navigator.audioSession,'type',{get:()=> 'auto',set:()=>{throw Error('read only')}});
+   ac.resume=()=>new Promise(()=>{});
+  });
+  await page.tap('#play');
+  await page.waitForFunction(()=>!running&&$('hint').textContent.includes('did not start'),null,{timeout:6500});
+  await page.evaluate(()=>delete ac.resume);
+  await page.tap('#play');await page.waitForFunction(()=>running&&info.total>2048);
+  await page.tap('#play');
+  console.log('Mobile media session on first tap and restart, release on Stop, stalled startup and read-only session passed');
   assert.deepEqual(errors,[]);
   console.log('Chrome passed · worklet signal, 22 controls, taps, bypasses, all 17 editor jacks, storage, WAV, 7 patterns, touch, 12 widths');
  }finally{await browser.close()}

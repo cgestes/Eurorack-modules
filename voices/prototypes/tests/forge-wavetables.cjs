@@ -21,8 +21,10 @@ const {chromium}=require('playwright');
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'layout '+width);
   }
   await p.setViewportSize({width:1370,height:875});
+  await p.evaluate(()=>Object.defineProperty(navigator,'audioSession',{value:{type:'auto'}}));
   await p.tap('#play');
   await p.waitForFunction(()=>playing&&ac.state==='running');
+  assert.equal(await p.evaluate(()=>navigator.audioSession.type),'playback');
   const links=[];
   const reel=readFileSync(path('media/forge-wavetables.wav')).subarray(44);
   let offset=0;
@@ -58,6 +60,7 @@ const {chromium}=require('playwright');
   await p.keyboard.press('1');await p.keyboard.press('m');
   assert(await p.evaluate(()=>bank===0&&scan===0));
   await p.keyboard.press('Space');assert(await p.evaluate(()=>!playing&&!src.length));
+  assert.equal(await p.evaluate(()=>navigator.audioSession.type),'auto');
   await p.click('#openForge');
   await p.waitForURL(live+'#teeth-1-fixed');
   for(const {url,route,i,mode} of links){

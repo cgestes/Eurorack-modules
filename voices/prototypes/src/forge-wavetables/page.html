@@ -264,6 +264,10 @@ function play(){
 }
 function toggle(){
  if(!playing&&!items[route].takes)return;
+ // Match the live instrument's media route on iPhone, including Silent Mode.
+ try{
+  if(navigator.audioSession)navigator.audioSession.type=playing?'auto':'playback';
+ }catch{} // Audio session selection is optional.
  if(playing){
   clear();playing=false;select();
  }else{

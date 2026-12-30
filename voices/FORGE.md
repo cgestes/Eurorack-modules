@@ -4,6 +4,10 @@
 
 Press **Play loop** to hear **Neuro · Split pulse**. A starts as a triangle. B starts as a pulse. Turn **Shape B** between 75% and 100% and watch the pulse narrow. Sweep **PM Wave** with the third push encoder to change the waveform bending A’s phase. Switch on **Follow module selection** for complete patches. Leave it off to keep your current CV connections as you change sounds.
 
+**On iPhone**, tap **Play loop** and adjust media volume while it runs. If the meters move but there is no sound, check which speaker or headphones are selected. Try opening the link directly in Safari and switching Silent Mode off. **↓ WAV** saves two bars of the selected monitor for playback outside Forge.
+
+Forge and the wavetable study request the browser’s [playback audio session](https://developer.mozilla.org/en-US/docs/Web/API/AudioSession/type) on Play to address [iOS muting Web Audio in Silent Mode](https://bugs.webkit.org/show_bug.cgi?id=237322). Stop returns to automatic routing. Live EXT IN also uses automatic routing so the browser can connect the microphone. Browsers without session selection keep their usual audio route.
+
 ## Phase distortion
 
 [Play Neuro · Phase bite](prototypes/forge.html#pd) · [Hear the comparison](prototypes/media/forge-pd.wav) · [See the waveforms](prototypes/media/forge-pd.png)

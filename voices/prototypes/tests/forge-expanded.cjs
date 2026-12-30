@@ -101,7 +101,9 @@ const assert=require('node:assert/strict');
   // Replace the microphone request in this isolated test page before connecting.
   await page.evaluate(()=>{
    window.testRequests=0;
+   Object.defineProperty(navigator,'audioSession',{value:{type:'auto'}});
    Object.defineProperty(navigator,'mediaDevices',{value:{getUserMedia:async()=>{
+    if(navigator.audioSession.type!=='auto')throw Error('Playback route held during capture');
     testRequests++;
     const input=ac.createMediaStreamDestination(),sine=ac.createOscillator(),vca=ac.createGain();
     vca.gain.value=.18;sine.frequency.value=377;sine.connect(vca);vca.connect(input);sine.start();
@@ -110,11 +112,24 @@ const assert=require('node:assert/strict');
   });
   await index('external',5);await ready();
   assert.equal(await page.evaluate(()=>testRequests),0);
+  await click('play');await checkPlay();
+  assert.equal(await page.evaluate(()=>navigator.audioSession.type),'playback');
   await click('arm');await checkPlay();await page.waitForFunction(()=>info.peak>.02);
+  assert.equal(await page.evaluate(()=>navigator.audioSession.type),'auto');
   const live=await save();
   assert.equal(live.length,file.length);assert(!live.equals(file));
+  await click('arm');
+  assert.equal(await page.evaluate(()=>navigator.audioSession.type),'playback');
   await click('play');
+  assert.equal(await page.evaluate(()=>navigator.audioSession.type),'auto');
   assert(await page.evaluate(()=>!stream&&testRequests===1&&testStream.getAudioTracks()[0].readyState==='ended'));
+  await page.evaluate(()=>testTone.stop());
+  // Connecting while stopped starts playback in capture mode. Stop also
+  // releases the stream when the user has not disconnected it manually.
+  await click('arm');await checkPlay();await page.waitForFunction(()=>info.peak>.02);
+  assert.equal(await page.evaluate(()=>navigator.audioSession.type),'auto');
+  await click('play');
+  assert(await page.evaluate(()=>!stream&&testRequests===2&&testStream.getAudioTracks()[0].readyState==='ended'));
   await page.evaluate(()=>testTone.stop());
   console.log('Local file, saw and kick inputs, synthetic MediaStream through worklet, live WAV and disconnect passed');
 
