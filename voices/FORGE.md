@@ -206,13 +206,17 @@ The **Rack**, **Editor** and **Graph** buttons change the layout while one audio
 
 ### Fullscreen
 
-[Play Phase bite fullscreen](prototypes/forge.html?fullscreen=1#pd) · [See the landscape panel](prototypes/media/forge-landscape.png) · [Keep the scrolling rack in landscape](prototypes/forge.html?fullscreen=0)
+[Play Phase bite fullscreen](prototypes/forge.html?fullscreen=1#pd) · [Play Forge and Rastouille together](prototypes/forge.html?fullscreen=1&rastouille=1#four-hands) · [See the landscape panel](prototypes/media/forge-landscape.png) · [Keep the scrolling rack in landscape](prototypes/forge.html?fullscreen=0)
 
 Turn a phone sideways in Rack for automatic fullscreen. Turn it upright to return. For a persistent view, tap **Fullscreen** or open the fullscreen link. On browsers that allow it, the four-corners button under **More** also hides the browser controls. Otherwise Forge fills the available page.
 
 In landscape, the panel uses the full height available as the browser bars appear or disappear. The lower rail extends behind the home indicator. The menu and value readout stay above it. Tap either the icon or the label on **Loop** and **More**.
 
 **Loop** starts and stops playback. **More** opens patch arrows, pattern, Hold, Follow, listening level and **Exit**. Turn Follow off to keep modulation when switching sounds. Tap the panel to resume playing or press Escape to close the menu. Exit and rotation preserve the sound and running loop.
+
+**More → Rastouille** shows or hides the live modulator on the left. It appears automatically when you patch a Rastouille output to Forge. Matching colors mark the two ends of each connection. Drag a Rate, Shape or Level knob to change the modulation while the loop plays. Tap Rastouille’s LCD for presets and the full editor, then **Back to Forge** to return. Hiding Rastouille leaves its patched outputs running.
+
+On a sound with no Rastouille connections, showing the panel leaves the current sources alone. **Patch OUT 1–4** connects all four outputs in order and keeps the existing destinations and depths. Tap any numbered Forge CV jack to change just one route.
 
 Drag a knob up or right to increase its value, down or left to decrease it. Faders move vertically. Read the value over the jacks. In Pickup mode an arrow points to the stored target. Loop and More are player controls. The physical layout and print dimensions stay the same.
 
@@ -460,7 +464,7 @@ node voices/prototypes/tests/forge-expanded.cjs --write
 Omit `--write` to preserve the comparison WAVs and screenshots. Pass `--check` to the listening study builder to verify the generated page without replacing it. The builder embeds Forge’s DSP, the three patches, scan traces and measured gain offsets. A worker renders the comparisons locally. After changes, [refresh the Rackapp catalogue and offline pages](../rack/README.md#player-pages).
 
 - **Panel.** Chrome checks the drawing, plug spacing, print scale, momentary and latched SHIFT, the parameter search, all 108 endpoints of the 47 parameters, upper trim and six switches, screen views, cursor, encoder assignments, patching, uninterrupted layout changes, WAV equality and twelve viewport widths. The DSP test compares the native-rate display buffers with the two output taps sample by sample.
-- **Fullscreen.** Chrome and WebKit check rotation, panel fit, round knobs, menu access, patch recall, Follow, SHIFT and the fallback when the native request fails. Chrome also checks the native fullscreen transition, touch drags and uninterrupted playback across rotation. Pass `--live` to compare the published player against the local file.
+- **Fullscreen.** Chrome and WebKit check rotation, panel fit, round knobs, menu access, patch recall, Follow, SHIFT and the fallback when the native request fails. Both check Rastouille knob drags, jack colors, the expanded editor and the CV stream with the panel hidden. Chrome also checks the native fullscreen transition, touch drags and uninterrupted playback across rotation. Pass `--live` to compare the published player against the local file.
 - **Graph.** Chrome checks all 21 blocks and 38 CV destinations, pre-fader routes, kick sends, feedback polarity, bypasses, all six taps, continuous playback across layouts and ten viewport widths.
 - **Routing.** A held Split pulse with CV disconnected produces 81 distinct Upper signals with identical Sub. Tests cover phase modulation, delay arrival times, cross-feedback, saturation order, noise isolation, overlapping 5 ms transitions and meter readings. Chrome checks all 81 diagrams, live changes, the enlarged screen, recall of a 45-control slot without wiring, Compare, touch and the exported WAV.
 - **Sound recall.** The DSP suite compares complete settings for all 22,952 ordered pairs of factory sounds. In Chrome, `--tour` rebuilds every patch once from a different bank through individual Compare actions, then compares WAV bytes against a direct load on DnB in Voice. Omit `--tour` to exercise all pairs through the UI. A separate test rebuilds Growl from Reese with panel and modulation controls alone. The tests also check 152 numbered and 132 named listening links, independent modulation recall and slots from five earlier panel versions.

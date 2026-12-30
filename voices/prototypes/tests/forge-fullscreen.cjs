@@ -57,25 +57,109 @@ async function fit(page){
  });
  assert.deepEqual(errors,[],JSON.stringify(page.viewportSize())+' '+errors);
 }
-async function touchControls(page){
+async function touchDrag(page){
  const touch=await page.context().newCDPSession(page);
- const drag=async(selector,dx,dy)=>{
-  const {x,y,width,height}=await page.locator(selector).boundingBox();
+ const drag=async(locator,dx,dy)=>{
+  const {x,y,width,height}=await locator.boundingBox();
   const send=(type,a=0,b=0)=>touch.send('Input.dispatchTouchEvent',{type:'touch'+type,
    touchPoints:type==='End'?[]:[{x:x+width/2+a,y:y+height/2+b,id:1}]});
   await send('Start');await send('Move',dx,dy);await send('End');
  };
- await drag('#pot3',152,2);
+ return {drag,detach:()=>touch.detach()};
+}
+async function touchControls(page){
+ const {drag,detach}=await touchDrag(page);
+ const pot=page.locator('#pot3');
+ await drag(pot,152,2);
  assert.equal(await page.evaluate(()=>P.knobs[3]),100);
  assert(await page.isVisible('#playingValue'));
  assert.match(await page.textContent('#playingValue'),/PM INDEX/);
- await drag('#pot3',-152,0);
+ await drag(pot,-152,0);
  assert.equal(await page.evaluate(()=>P.knobs[3]),0);
- await drag('#pot3',0,-70);
+ await drag(pot,0,-70);
  assert(await page.evaluate(()=>P.knobs[3]>0));
- await drag('#level4',0,-85);
+ await drag(page.locator('#level4'),0,-85);
  assert.equal(await page.evaluate(()=>P.knobs[4]),100);
- await touch.detach();
+ await detach();
+}
+async function rastouille(page){
+ await page.setViewportSize({width:844,height:390});
+ const link=new URL(url(null,'four-hands'));
+ link.searchParams.set('rastouille','1');
+ await page.goto(link.href);
+ const child=page.frameLocator('#rastBox iframe');
+ const panel=child.locator('html.forgePanel #panel');
+ const toggle=async()=>{await page.tap('#stageMore');await page.tap('#stageRast')};
+ await page.waitForFunction(()=>signalLive&&document.documentElement.classList.contains('duo'));
+ await panel.waitFor();
+ const sources=()=>page.evaluate(()=>P.motion.inputs.map(r=>r.src));
+ assert.deepEqual(await sources(),[6,7,8,9]);
+ const colors=()=>panel.evaluate(el=>[1,2,3,4].map(n=>el.style.getPropertyValue('--out'+n)));
+ const visible=await page.locator('#metal .linked .plug:visible').evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).getPropertyValue('--cable')));
+ assert.equal(new Set(visible).size,4);
+ assert.deepEqual(await colors(),visible);
+ if(!safari){
+  await page.tap('#stagePlay');
+  await page.waitForFunction(()=>running&&info.total>15000);
+  await page.evaluate(()=>{window.duoNode=playing.node});
+ }
+ for(const [width,height] of [[568,255],[712,390],[932,285],[844,390]]){
+  await page.setViewportSize({width,height});
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const left=await panel.boundingBox(),right=await page.locator('#metal').boundingBox();
+  assert(left.x>=-1&&left.x+left.width<=right.x+1&&right.x+right.width<=width+1);
+  for(const face of [left,right])assert(Math.abs(face.y)<1&&Math.abs(face.height-height)<1);
+  assert(await page.evaluate(()=>Math.abs($('pot3').getScreenCTM().a-$('pot3').getScreenCTM().d)<.002));
+ }
+ // The first drag on the second panel should dismiss More and turn the knob.
+ const knob=panel.locator('[data-i="0"][data-j="0"]');
+ const rate=()=>knob.getAttribute('aria-valuenow');
+ const start=Number(await rate());
+ await page.tap('#stageMore');
+ if(safari){
+  const {x,y,width,height}=await knob.boundingBox();
+  await page.mouse.move(x+width/2,y+height/2);
+  await page.mouse.down();await page.mouse.move(x+width/2,y+height/2-50,{steps:5});await page.mouse.up();
+ }else{
+  const {drag,detach}=await touchDrag(page);
+  await drag(knob,0,-50);await detach();
+ }
+ await page.waitForSelector('#rackBar',{state:'hidden'});
+ const changed=await rate();
+ assert(Number(changed)>start);
+ await toggle();await fit(page);
+ const before=await page.evaluate(()=>incoming);
+ await page.waitForFunction(v=>signalLive&&v.some((x,i)=>Math.abs(incoming[i]-x)>.1),before);
+ assert.deepEqual(await sources(),[6,7,8,9]);
+ await toggle();await panel.waitFor();
+ assert.equal(await rate(),changed);
+ await child.getByRole('button',{name:'Open Rastouille editor'}).tap();
+ await page.waitForSelector('#rastEdit:modal');
+ await child.locator('#presets').selectOption('2');
+ await page.tap('#rastClose');await panel.waitFor();
+ await page.tap('#socket4');await page.selectOption('#cable0','7');
+ await page.tap('#editRast');
+ assert.equal(await child.locator('#presets').inputValue(),'2');
+ await page.tap('#rastClose');await page.tap('#close');await panel.waitFor();
+ const plugs=await colors();
+ assert.equal(plugs[0],'');assert(plugs[1]);
+ await page.setViewportSize({width:390,height:844});
+ await page.waitForSelector('html:not(.fullRack) #showStage');
+ await page.setViewportSize({width:844,height:390});await panel.waitFor();
+ assert.deepEqual(await sources(),[7,7,8,9]);
+ if(!safari){
+  assert(await page.evaluate(()=>running&&playing.node===window.duoNode));
+  await page.tap('#stagePlay');
+ }
+ // Showing an unpatched modulator is separate from changing the CV sources.
+ await page.goto(url(1,'four-hands'));
+ const internal=await sources();
+ await toggle();await panel.waitFor();
+ assert.deepEqual(await sources(),internal);
+ await page.tap('#rastPatch');
+ assert.deepEqual(await sources(),[6,7,8,9]);
+ assert(await page.isHidden('#rastPatch'));
+ console.log('Side-by-side Rastouille, jack colors, panel drag, live CV, editor and rotation passed');
 }
 (async()=>{
  const browser=safari?await webkit.launch():await chromium.launch({channel:'chrome',args:['--disable-audio-output','--mute-audio']});
@@ -255,6 +339,7 @@ async function touchControls(page){
   await size(390,844);await rack();
   assert.equal(await page.locator('#sequence #shotKeys button:visible').count(),13);
   console.log('Searchable bank, processor audition and docked one-shot keyboard passed');
+  await rastouille(page);
   assert.deepEqual(errors,[]);
   console.log((safari?'WebKit':'Chrome')+' fullscreen passed. Rotation, fit, recall, Follow, SHIFT, screen, fallback and exit.');
  }finally{await browser.close()}

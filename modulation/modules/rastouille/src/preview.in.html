@@ -169,6 +169,15 @@ header .group{gap:6px}
 @media(max-width:1090px){.rackhead .kicker{display:none}.rackhead .selector button{padding:6px 5px}}
 @media(max-width:400px){.rackhead .selector button{font-size:11px}.rackhead>button{padding:5px;font-size:11px}#xpatch{padding:10px 6px}}
 @media print{#xpatch,#patch-desc{display:none}#panel{flex:none}}
+/* Forge can show just this live faceplate next to its own panel. */
+html.forgePanel,html.forgePanel body{margin:0;width:100%;height:100%;overflow:hidden;background:#101112}
+.forgePanel main,.forgePanel .grid,.forgePanel .grid>section:first-child,.forgePanel .rack{
+ display:block;margin:0;width:100%;height:100%;max-width:none;padding:0
+}
+.forgePanel main>:not(.grid),.forgePanel .grid>:not(:first-child),
+.forgePanel .grid>section:first-child>:not(.rack){display:none!important}
+.forgePanel #panel{width:100%!important;height:100%;margin:0;box-shadow:none;touch-action:none}
+.forgePanel #panelLCD{cursor:zoom-in}
 </style></head>
 <body><main>
 <header><div class="group"><div class="brand">Rastouille</div><span>Four-channel modulator</span></div><div class="kicker">MODUL.ARCORE &nbsp; / &nbsp; PICO 2 &nbsp; · &nbsp; PITCH STUDY</div><div class="group"><a href="Rastouille-shapes.html">Shapes ↗</a> <a href="Rastouille-modes.html">Mode guide ↗</a></div></header>
@@ -403,6 +412,7 @@ for(const i of ids){
 
 function drawPanel(){
  let w=hp*5.08-.3,p=w/4,y=[39.5,57,74.5,20.75,87.6,99.5,112.5];
+ const plug=n=>circle(0,0,2.1,'var(--out'+n+',transparent)');
  const amber=GOLD;
  const combined=w+(xShown?20.32:0);
  panel.closest('.rack').classList.toggle('with-x',xShown);
@@ -446,6 +456,7 @@ function drawPanel(){
       s+=at(x+7.6,y[0]+3.6,circle(0,0,1.4,'#060907','stroke="#777" stroke-width=".12"')+circle(0,0,1.06,'#ffb945','id="led'+i+'"')+circle(-.31,-.34,.3,'#fff8'));
       for(let k=0;k<3;k++){
         let row=at(0,0,jack),last=k===2;
+        if(last)row+=plug(i+1);
         if(!k&&i<3)row+='<path d="M5 0h'+(p-10)+'m-1.2 -1.02L'+(p-5)+' 0l-1.2 1.02" fill="none" stroke="'+GOLD+'" stroke-width=".24"/>';
         s+=at(x,y[4+k],row+legend(['TRIG','CV','OUT '+(i+1)][k],last));
       }
@@ -459,7 +470,10 @@ function drawPanel(){
       [jx[5],jy[0],'EOR 3','eor'],[jx[5],jy[1],'EOR 4','eor'],[jx[5],jy[2],'RST']
     ];
     // The eight outputs carry gold plates: four CV outputs and four EOR gates. The player flashes an EOR plate through note-pulse.
-    for(const [gx,gy,lbl,kind] of grid)s+=at(gx,gy,jack+legend(lbl,kind,kind==='eor'&&'eor'+(Number(lbl.slice(-1))-1)));
+    for(const [gx,gy,lbl,kind] of grid){
+      const n=Number(lbl.slice(-1));
+      s+=at(gx,gy,jack+(kind==='out'?plug(n):'')+legend(lbl,kind,kind==='eor'&&'eor'+(n-1)));
+    }
  }
  if(xShown)s+=xPanel(w+.3);
  panel.innerHTML=s+'</g>';
@@ -890,10 +904,41 @@ function frame(t){
 // Forge may host this player as a four-output modulation source. Keep
 // ticking the portable engine even while the preview dialog is closed.
 if(window.parent!==window&&new URLSearchParams(location.search).has('forge')){
+ const target=location.protocol==='file:'?'*':location.origin;
+ const compact=()=>document.documentElement.classList.contains('forgePanel');
+ // Opening a guide must not navigate away from the running modulator.
+ for(const link of $$('header a')){link.target='_blank';link.rel='noopener'}
+ window.addEventListener('message',e=>{
+    if(e.source!==parent||target!=='*'&&e.origin!==target||typeof e.data?.forgePanel!=='boolean')return;
+    document.documentElement.classList.toggle('forgePanel',e.data.forgePanel);
+    const lcd=$('#panelLCD');
+    if(compact()){
+      lcd.tabIndex=0;
+      lcd.setAttribute('role','button');
+      lcd.setAttribute('aria-label','Open Rastouille editor');
+    }else{
+      for(const attr of ['tabindex','role','aria-label'])lcd.removeAttribute(attr);
+    }
+    for(const i of ids){
+      const color=e.data.plugs?.[i];
+      panel.style.setProperty('--out'+(i+1),/^#[0-9a-f]{6}$/i.test(color)?color:'');
+    }
+ });
+ panel.addEventListener('pointerdown',()=>{
+    if(compact())parent.postMessage({touchPanel:true},target);
+ });
+ panel.addEventListener('click',e=>{
+    if(compact()&&e.target.id==='panelLCD')parent.postMessage({editPanel:true},target);
+ });
+ panel.addEventListener('keydown',e=>{
+    if(compact()&&e.target.id==='panelLCD'&&['Enter',' '].includes(e.key)){
+      e.preventDefault();if(!e.repeat)e.target.click();
+    }
+ });
  preset(6);
  setInterval(()=>{
     frame(performance.now());
-    parent.postMessage({rastouille:value},location.protocol==='file:'?'*':location.origin);
+    parent.postMessage({rastouille:value},target);
  },16);
 }else requestAnimationFrame(function draw(t){frame(t);requestAnimationFrame(draw)});
 </script></body></html>

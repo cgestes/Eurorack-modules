@@ -513,7 +513,8 @@ button.lane:focus-visible{outline-offset:-2px}
 #metal .halo{opacity:0;pointer-events:none}
 #metal [data-part]:hover .halo,#metal [data-part]:focus-visible .halo{opacity:.94}
 #metal .plug{display:none}
-#metal.plugged .plug{display:block}
+#metal.plugged .plug,.duo #metal .linked .plug{display:block}
+.duo #metal .linked .plug{color:var(--cable)}
 #metal .pressFace{fill:#4a3922}
 #metal [aria-pressed=true] .pressFace,#metal .lit .pressFace{fill:#ffd17e;filter:drop-shadow(0 0 .64px #ffae46)}
 #metal .pressed .pressFace{fill:#ffc06d}
@@ -787,12 +788,9 @@ button.lane:focus-visible{outline-offset:-2px}
  .fullRack #levelText{font:12px var(--mono);width:4ch}
  .fullRack #expandStage{color:#a0f4dc;min-width:40px}
  @container(max-width:980px){
-  .fullRack.stageMenu #rackBar{gap:4px;padding:4px}
+  .fullRack.stageMenu #rackBar{gap:4px;padding:4px;flex-wrap:wrap}
   .fullRack #rackBar :is(button,select){padding-inline:6px;font-size:12px}
   .fullRack #rackLevel small{display:none}
- }
- @container(max-width:775px){
-  .fullRack.stageMenu #rackBar{flex-wrap:wrap}
   .fullRack #rackRecipe{order:-1;flex-basis:100%}
   .fullRack #rackLevel{flex:1}
   .fullRack #rackLevel input{min-width:45px;width:100%}
@@ -878,6 +876,31 @@ button.lane:focus-visible{outline-offset:-2px}
 #rastEdit[open]{display:flex;flex-direction:column;gap:8px}
 #rastEdit #rastBox{position:static;width:100%;height:auto;flex:1;opacity:1;pointer-events:auto}
 #rastEdit .split{gap:10px}
+/* Keep the expanded player available in Editor, where the rack is hidden. */
+#rackStudy[hidden]:has(#rastEdit:modal){display:block!important;position:absolute;inset:0 auto auto 0;width:0;height:0;overflow:hidden}
+@media screen{
+ .fullRack.duo #panRail #railBed{
+  display:grid;grid-template-rows:100%;grid-template-columns:min(63.03cqh,26%) minmax(0,1fr);
+  width:min(100%,313.03cqh);height:min(100%,41cqw)
+ }
+ .fullRack.duo #plate{grid-area:1/2;min-width:0}
+ .fullRack.duo #rastEdit:not(:modal){
+  grid-area:1/1;position:relative;inset:auto;margin:0;min-width:0;max-width:none;max-height:none;
+  width:100%;height:100%;padding:0;border:0;border-radius:0;background:#101112;box-shadow:none;overflow:hidden
+ }
+ .fullRack.duo #rastEdit:not(:modal) .split,#rastEdit:modal #rastPatch{display:none}
+ #rastPatch{position:absolute;bottom:0;left:14%;width:72%;height:9%;padding:0;background:#173c36;border-color:#509388;color:#9be7ce;font-size:clamp(10px,1.35cqw,15px)}
+ #stageRast[aria-pressed=true]{color:#a7f5de;background:#173c36;border-color:#509388}
+ .fullRack.duo #stageKeys{width:26%;right:5%}
+}
+@media screen and (orientation:landscape) and (max-height:540px){
+ .fullRack.duo #panRail #railBed{height:100%;grid-template-columns:min(63.03cqh,33%) minmax(0,1fr)}
+ .fullRack.duo #stageKeys{width:29%;right:4%}
+ .fullRack.duo #stageKeys button{font-size:clamp(8px,1.65cqw,14px)}
+}
+@media screen and (orientation:portrait){
+ .fullRack.duo #stageKeys{right:25%;width:60%}
+}
 #rastEdit output{color:#8be4c7;font:13px monospace}
 @media(max-width:620px){
  #modal:has(#expression){padding:0 10px 10px;width:97vw;max-width:97vw}
@@ -915,6 +938,7 @@ button.lane:focus-visible{outline-offset:-2px}
   </div>
   <div id="rackFollow"></div>
   <div id="rackLevel"></div>
+  <button id="stageRast" class="stageOnly" aria-controls="rastEdit" aria-pressed="false">Rastouille</button>
   <button id="expandStage" class="stageOnly" aria-label="Hide browser controls" title="Hide browser controls"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#corners"/></svg></button>
   <button id="exitStage" class="stageOnly">Exit</button>
  </div>
@@ -954,6 +978,11 @@ button.lane:focus-visible{outline-offset:-2px}
  </section>
  <div id="panRail" tabindex="0" aria-label="Instrument. Scroll sideways to reach both ends on a phone">
   <div id="railBed">
+   <dialog id="rastEdit" aria-label="Rastouille">
+    <div class="split"><output id="rastRead"></output><button id="rastClose">Back to Forge</button></div>
+    <div id="rastBox"></div>
+    <button id="rastPatch" hidden>Patch OUT 1–4</button>
+   </dialog>
    <div id="plate">
     <div id="stageKeys">
      <button id="stagePlay" aria-pressed="false" aria-label="Play loop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12l10-6Z"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg><span>Loop</span></button>
@@ -1111,7 +1140,6 @@ button.lane:focus-visible{outline-offset:-2px}
 <footer><span>MODUL.ARCORE &nbsp; / &nbsp; Forge · Single voice &nbsp; / &nbsp; Browser prototype</span><span>Space &nbsp;play &nbsp; · &nbsp; Shift + drag &nbsp;fine &nbsp; · &nbsp; Double-click &nbsp;reset control &nbsp; · &nbsp; Right-click &nbsp;patch CV</span></footer>
 </main>
 <div id="value" hidden></div>
-<dialog id="rastEdit"><div class="split"><output id="rastRead"></output><button id="rastClose">Back to Forge</button></div><div id="rastBox"></div></dialog>
 <dialog id="modal"><div class="split"><h2 id="modalName"></h2><button id="close" aria-label="Close">✕</button></div><div id="details"></div><div id="options"></div></dialog>
 <dialog id="scopeDialog">
  <div class="split"><h2>Forge</h2><button id="scopeClose" aria-label="Close screen">✕</button></div>
@@ -3576,29 +3604,67 @@ const chordNames=chords.map(c=>c[0]),layouts=['Close','Open','Wide'];
 const lfoNames=['Sine','Triangle','Rise','Fall','Pulse','Sample & hold'];
 const ampNames=['Gate','ENV 1','ENV 2'];
 const triggerNames=['Gate','Kick'];
+const patchIDs=[4,5,10,11];
 const hasRast=()=>P.motion.inputs.some(r=>r.src>=6);
 const cvActive=id=>P.cv[id]||P.motion.inputs.some(r=>r.src&&r.dest===id);
 const voltsText=v=>(v>0?'+':'')+v.toFixed(2)+' V';
 let incoming=[0,0,0,0],rastFrame=null,signalLive=false,timeoutCV;
 function readPorts(){
- if($('signalCV'))$('signalCV').textContent=signalLive?'Rastouille connected':hasRast()?'Waiting for Rastouille…':'';
+ if($('signalCV'))$('signalCV').textContent=!hasRast()?'':signalLive?'Rastouille connected':'Waiting for Rastouille…';
  if($('rastRead'))$('rastRead').textContent=incoming.map(voltsText).join('   ');
 }
+// The same live player serves the narrow panel and the full patch editor.
+// A layout change must never rebuild the modulator or repatch the voice.
+let showRast=null,lastPanel='';
+const cableColors=['#68caff','#ff8169','#f7c55e','#59f0bc'];
+const rastDialog=$('rastEdit');
+function panelMessage(force=false){
+ if(!rastFrame?.contentWindow)return;
+ const forgePanel=rastDialog.open&&!rastDialog.matches(':modal');
+ const plugs=cableColors.map((color,i)=>forgePanel&&P.motion.inputs.some(r=>r.src===i+6)?color:null);
+ const key=forgePanel+plugs.join(',');
+ if(!force&&lastPanel===key)return;
+ lastPanel=key;
+ rastFrame.contentWindow.postMessage({forgePanel,plugs},location.protocol==='file:'?'*':location.origin);
+}
+function openRast(){
+ if(rastDialog.matches(':modal'))return;
+ if(rastDialog.open)rastDialog.close();
+ rastDialog.showModal();panelMessage();
+}
 function patchRast(){
- if(hasRast()&&!rastFrame){
+ const root=document.documentElement;
+ const patched=hasRast(),duo=root.classList.contains('fullRack')&&(showRast??patched);
+ root.classList.toggle('duo',duo);
+ $('stageRast').setAttribute('aria-pressed',String(duo));
+ $('rastPatch').hidden=!duo||patched;
+ P.motion.inputs.forEach((r,i)=>{
+  const socket=$('socket'+patchIDs[i]);
+  socket.classList.toggle('linked',r.src>=6);
+  socket.style.setProperty('--cable',cableColors[r.src-6]||'');
+  socket.setAttribute('aria-description',portLabel(r));
+ });
+ if(!rastDialog.matches(':modal'))rastDialog.toggleAttribute('open',duo);
+ if((patched||duo)&&!rastFrame){
   const prefix=location.pathname.includes('/prototypes/voices/')?'../modulation/':'../../modulation/prototypes/';
   rastFrame=document.createElement('iframe');
   rastFrame.title='Rastouille · live CV outputs';
-  rastFrame.src=prefix+'Rastouille.html?forge=1';
+  rastFrame.onload=()=>panelMessage(true);
+  rastFrame.src=prefix+'Rastouille.html?forge=1&view=panel';
   $('rastBox').append(rastFrame);
- }else if(!hasRast()&&rastFrame){
+ }else if(!patched&&!duo&&rastFrame){
   clearTimeout(timeoutCV);rastFrame.remove();rastFrame=null;signalLive=false;
   incoming=[0,0,0,0];playing?.send({volts:incoming});
- }
+ }else panelMessage();
  readPorts();
 }
 window.addEventListener('message',e=>{
  if(!rastFrame||e.source!==rastFrame.contentWindow||location.protocol!=='file:'&&e.origin!==location.origin)return;
+ if(e.data?.touchPanel||e.data?.editPanel){
+  if(document.documentElement.classList.contains('stageMenu'))$('stageMore').click();
+  if(e.data.editPanel&&rastDialog.open&&!rastDialog.matches(':modal'))openRast();
+  return;
+ }
  const v=e.data?.rastouille;
  if(!Array.isArray(v)||v.length!==4||!v.every(Number.isFinite))return;
  incoming=v.map(x=>clip(x,-5,5));playing?.send({volts:incoming});
@@ -3610,7 +3676,12 @@ window.addEventListener('message',e=>{
  readPorts();
  if(!running)motionReadout();
 });
-$('rastClose').onclick=()=>$('rastEdit').close();
+$('rastClose').onclick=()=>rastDialog.close();
+rastDialog.onclose=patchRast;
+function connectOutputs(){
+ P.motion.inputs.forEach((r,i)=>r.src=i+6);editMod();
+}
+$('rastPatch').onclick=connectOutputs;
 function motionReadout(){
  if(!$('expression')||!$('modal').open)return;
  const m=info,h=P.harmony;
@@ -3715,8 +3786,8 @@ function expression(tab=0,focus=-1){
   const tools=tag(root,'div','auxTools');
   const act=(id,text,run)=>{const b=tag(tools,'button','',text);b.id=id;b.onclick=run};
   function rewire(action){m.inputs.forEach(action);editMod();expression(1)}
-  act('connectRast','Patch Rastouille 1–4',()=>rewire((r,i)=>r.src=i+6));
-  if(hasRast())act('editRast','Edit Rastouille ↗',()=>$('rastEdit').showModal());
+  act('connectRast','Patch Rastouille 1–4',()=>{connectOutputs();expression(1)});
+  if(hasRast())act('editRast','Edit Rastouille ↗',openRast);
   act('chordRoute','Chord targets',()=>rewire((r,i)=>r.dest=motionDefaults().inputs[i].dest));
   act('disconnectCV','Unplug all',()=>rewire(r=>r.src=0));
   tag(tools,'output').id='signalCV';readPorts();
@@ -3888,7 +3959,7 @@ $('findSound').onclick=findSound;
 $('guide').onclick=()=>{
  modal('Forge · Parameter map',rackUI.parameterGuide()+`
 <h3 id="guideNotes">Inputs, recall and playing tips</h3>
-<p><b>Fullscreen.</b> In Rack, turn your phone sideways or tap Fullscreen. Tap Loop above the screen. Drag knobs up or right to increase, down or left to decrease. Values appear over the jacks. An arrow points to the pickup target. Tap More for patches, patterns and volume. Use ‹ and › to change patches. Turn Follow off to keep your CV settings. Exit returns to the rack while playback continues.</p>
+<p><b>Fullscreen.</b> In Rack, turn your phone sideways or tap Fullscreen. Tap Loop above the screen. More → Rastouille toggles the second panel. Tap its LCD to open the full editor. Hiding the panel keeps patched outputs running. Drag knobs up or right to increase, down or left to decrease. Values appear over the jacks. An arrow points to the pickup target. Tap More for patches, patterns and volume. Use ‹ and › to change patches. Turn Follow off to keep your CV settings. Exit returns to the rack while playback continues.</p>
 <p><b>iPhone.</b> Tap Play loop and adjust media volume while the loop runs. If the meters move but you hear nothing, check the selected output and try opening the page directly in Safari with Silent Mode off. ↓ WAV saves the current loop for listening outside the synth.</p>
 <p><b>Module.</b> The 58 panel settings and Harmony belong to the sound. Press SHIFT + PATH encoder 1 or tap a CV 1–4 jack for the harmony and motion controls. The five PLAY assignments belong to this browser. Assign PD A and PD B to two favourites to play them simultaneously.</p>
 <p><b>One shot.</b> Choose One shot in the pattern menu. Tap Hit to retrigger. More in landscape and Inputs in portrait have a keyboard and a 10–2000 ms gate. WAV exports the first attack and decay. With live input, Record hit starts a new 3.2-second capture.</p>
@@ -4778,7 +4849,6 @@ const rackUI=(()=>{
  const amount=i=>{const [a,b]=range(i);return (valueOf(i)-a)/(b-a)};
  const tintFor=i=>i>=TRIM?mint:tint(i);
  const jackOrder=[0,1,6,'ext','choke',3,12,2,13,'cpm',4,5,7,8,'wet',9,10,11,14,15,16];
- const patchIDs=[4,5,10,11];
  const extraJacks={4:['CV 1','aux0'],5:['CV 2','aux1'],10:['CV 3','aux2'],11:['CV 4','aux3'],ext:['EXT IN','external'],choke:['CHOKE','choke'],cpm:['C → B',26],wet:['WET',15]};
  const encoders=[],dials=[],sliders=[],ports=[];
  let active=false,view=pages[page].view,last=null,frozen=null,cursor=512,flashTimer;
@@ -5698,14 +5768,14 @@ const rackUI=(()=>{
   }
   let automatic=false,owned=false,priorY=0,priorLeft=0,bare=false;
   function show(auto){
-   if(!active||inStage()||document.querySelector('dialog[open]'))return;
+   if(!active||inStage()||document.querySelector('dialog:modal'))return;
    priorY=scrollY;automatic=auto;
    const travel=rail.scrollWidth-rail.clientWidth;
    priorLeft=travel?rail.scrollLeft/travel:0;
    bare=$('plate').classList.contains('bare');
    if(bare)$('barePanel').click();
    expand.hidden=!available();
-   root.classList.add('fullRack');dockShotKeys();
+   root.classList.add('fullRack');patchRast();dockShotKeys();
    window.scrollTo(0,0);
    fitStage(true);resize.observe($('plate'));
    rail.setAttribute('aria-label','Instrument. Drag knobs up or right to increase.');
@@ -5714,7 +5784,7 @@ const rackUI=(()=>{
    if(!inStage())return;
    automatic=false;
    menu(false);resize.disconnect();
-   root.classList.remove('fullRack');dockShotKeys();fitStage(false);
+   root.classList.remove('fullRack');patchRast();dockShotKeys();fitStage(false);
    if(bare)$('barePanel').click();
    rail.setAttribute('aria-label',railLabel);
    rail.scrollLeft=priorLeft*(rail.scrollWidth-rail.clientWidth);
@@ -5735,12 +5805,17 @@ const rackUI=(()=>{
   expand.onclick=maximize;
   $('exitStage').onclick=close;
   $('stagePlay').onclick=toggle;
+  $('stageRast').onclick=()=>{
+   showRast=!root.classList.contains('duo');
+   menu(false);patchRast();fitStage(true);
+   if(showRast)readout('Rastouille','Tap its LCD to edit',2400);
+  };
   more.onclick=()=>menu(!root.classList.contains('stageMenu'));
   document.addEventListener('pointerdown',e=>{
    if(root.classList.contains('stageMenu')&&!$('rackBar').contains(e.target)&&!more.contains(e.target))menu(false);
   },true);
   document.addEventListener('keydown',e=>{
-   if(!inStage()||e.key!=='Escape'||e.defaultPrevented||document.querySelector('dialog[open]'))return;
+   if(!inStage()||e.key!=='Escape'||e.defaultPrevented||document.querySelector('dialog:modal'))return;
    if(root.classList.contains('stageMenu')){menu(false);more.focus()}
    else close();
   });
@@ -5822,7 +5897,7 @@ if(location.hash==='#guide')$('guide').click();
 if(location.hash==='#sounds')findSound();
 if(location.hash==='#harmony')expression();
 if(location.hash==='#rastouille'||new URLSearchParams(location.search).get('rastouille')==='1'){
- P.motion.inputs.forEach((r,i)=>r.src=i+6);editMod();
+ connectOutputs();
  if(location.hash==='#rastouille')expression(1);
 }
 </script>
