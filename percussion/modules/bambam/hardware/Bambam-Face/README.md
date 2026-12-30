@@ -1,8 +1,12 @@
 # BAMBAM · 64 HP faceplate
 
-**BB64-FP P1.1** is a single 324.82 × 128.50 mm faceplate for the Bands layout. It uses 1.6 mm FR4, black mask, white lettering and exposed gold. The three voice bands use masked copper. The finish and physical fit need a sample.
+**BB64-FP P1.2** is a single 324.82 × 128.50 mm faceplate for the Bands layout. It uses 1.6 mm FR4, black mask, white lettering and exposed gold. The three voice bands use masked copper. The finish and physical fit need a sample.
 
-[Print on A3](BB64-FP-P1.1-A3.pdf) · [Print on two A4 sheets](BB64-FP-P1.1-A4.pdf) · [KiCad 10](Bambam-panel.kicad_pro) · [Plate](Bambam-panel.kicad_pcb) · [STEP](BB64-FP-P1.1.step) · [DXF](BB64-FP-P1.1.dxf) · [Hole centres](Bands.csv)
+[Print on A3](BB64-FP-P1.2-A3.pdf) · [Print on two A4 sheets](BB64-FP-P1.2-A4.pdf) · [KiCad 10](Bambam-panel.kicad_pro) · [Plate](Bambam-panel.kicad_pcb) · [STEP](BB64-FP-P1.2.step) · [DXF](BB64-FP-P1.2.dxf) · [Hole centres](Bands.csv)
+
+## Display reference
+
+The opening fits the [Newhaven NHD-3.5-320240JF-ASXP](https://newhavendisplay.com/content/specs/NHD-3.5-320240JF-ASXP.pdf#page=4), a 3.5-inch 320 × 240 TFT. The active area is 70.08 × 52.56 mm inside a 76.9 × 63.9 mm body. This part takes 24-bit parallel RGB on a 54-contact flex. The [Teensy bench firmware](../../firmware/README.md) drives an ILI9341 over SPI. Driving this glass requires a different interface and software. Only the mechanical envelope is selected.
 
 ## First fit
 
@@ -11,7 +15,7 @@ Print at **100%** with page fitting disabled. Measure the 100 mm rule before cut
 1. Mount the template on card. Align all four rail slots and check both ends beside adjacent modules. Test the final material for bow across the width of the display opening.
 2. Place 10 mm knobs on the two lowest rows of one voice. Try ON and FX with 10 mm plugs in both jack rows. The model leaves 9.10 mm between successive knobs in a voice column and at least 5.06 mm from a key to a plug.
 3. Check the [display drawing](https://newhavendisplay.com/content/specs/NHD-3.5-320240JF-ASXP.pdf#page=4) against the sample. Centre the active pixels in the opening. The housing extends farther below the glass than above it. Check the retainer, ribbon bend behind the encoders and viewing angle with the plate fitted.
-4. Check the page indicators and Mono on a sample. Allow **3 mm maximum overall diameter** for the page indicator body, including its flange, to leave 0.60 mm beside the assumed encoder envelope. A 3.9 mm flange leaves 0.15 mm. The light shines through a 2.4 mm opening. The narrowest strip of plate is 0.95 mm between Mono and its indicator.
+4. All **18 momentary buttons have built-in LEDs**. Use the [Thonk low-profile LED switch drawing](https://www.thonk.co.uk/wp-content/uploads/2021/12/LowProfileButton.pdf) as a fitting reference. It shows a 7.5 mm square switch with a 5.5 mm round actuator. The original playing diameters require **custom translucent caps** of 6.8 mm for pages, 8.4 mm for Shift, 9 mm for ON/FX, Edit and View, and 10 mm for Mono. These are target dimensions for samples. The switch alone does not fill the opening. The rear check reserves a square as wide as the switch or cap, whichever is larger. Check seating and the [three underside relief holes](https://www.thonk.co.uk/shop/low-profile-led-buttons/) on a future carrier with a jack, switch and cap fitted side by side. Keep the 18 LED drives independent of the key contacts.
 5. Press Shift and the other keys off centre. Their proposed caps have 0.25 mm radial clearance. Check actual cap travel, bushings, washers and seating heights before committing to a guide or cutting a final plate.
 
 ## Cut geometry
@@ -26,7 +30,6 @@ Print at **100%** with page fitting disabled. Measure the 100 mm rule before cut
 | Page key | 6 | Ø7.30 |
 | Toggle | 3 | Ø5.30 |
 | Jack | 29 | Ø6.50 |
-| Indicator | 18 | Ø2.40 |
 | M3 rail slot | 4 | 5.00 × 3.25 |
 | Display | 1 | 71.28 × 53.76, R1 nominal |
 
@@ -34,9 +37,9 @@ In the CSV, X increases right and Y down from the top left. The display opening 
 
 ## What was checked
 
-- [x] KiCad faceplate design rules, exported profile, all 117 round apertures, four rails, display cutout, front and rear artwork clearances. [Measurements](fit-checks.json)
-- [x] The 99 playing positions, cap sizes and display geometry agree with the 64 HP Bands player. Indicator positions are specific to the physical plate.
-- [x] STEP and DXF read back with 122 openings. The STEP solid includes the nominal finished plate thickness. KiCad's bare dielectric export alone measures 1.51 mm.
+- [x] KiCad faceplate design rules, exported profile, all 99 round apertures, four rails, display cutout, front and rear artwork clearances. [Measurements](fit-checks.json)
+- [x] The 99 playing positions, cap sizes and display geometry agree with the 64 HP Bands player. No separate LED windows remain. The narrowest web is 3.20 mm between Shift and Play. The smallest rear gap is 1.00 mm between View and the display envelope.
+- [x] STEP and DXF read back with 104 openings. The STEP solid includes the nominal finished plate thickness. KiCad's bare dielectric export alone measures 1.51 mm.
 - [ ] Physical samples, part tolerances, contact with adjacent modules, real cables, retention and case fit. CAD checks use a centred 110 mm rear envelope with provisional part sizes. The tightest nominal boundary margin is 0.20 mm. Mount the three Dry / Dist pots with pins up and use sideways jacks.
 
 This is a mechanical fit study. The package contains no electronics or supplier submission.

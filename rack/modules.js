@@ -810,8 +810,8 @@ window.RACK_CATALOGUE = {
       "stage": "panel",
       "desc": "A single percussion instrument with punch, bass, texture, two parallel distortion paths and stereo control.",
       "rack": "One 64 HP front and 128 patches. Try Contretemps, Warehouse 92 and Jawbreaker, then turn the two balances on each voice.",
-      "next": "Dry-fit the screen, indicator flanges, keycaps and plugs on the full-size template.",
-      "hardware": "BB64-FP P1.1 is a single 64 HP faceplate for mechanical fit. Physical samples remain untested.",
+      "next": "Dry-fit the screen, illuminated keys and plugs on the full-size template.",
+      "hardware": "BB64-FP P1.2 is a single 64 HP faceplate for mechanical fit. Physical samples remain untested.",
       "goesWith": "A trigger source and stereo mixer",
       "links": [
         [
@@ -823,6 +823,10 @@ window.RACK_CATALOGUE = {
           "prototypes/percussion/bambam-widths.html#library"
         ],
         [
+          "Signal flow",
+          "prototypes/percussion/bambam-64-flow.html"
+        ],
+        [
           "Folder",
           "https://github.com/cgestes/Eurorack-modules/tree/main/percussion/modules/bambam"
         ]
@@ -832,6 +836,7 @@ window.RACK_CATALOGUE = {
       "prototypes": [
         "bambam-widths",
         "bambam-fracas",
+        "bambam-64-flow",
         "fracas-widths",
         "bambam-plus",
         "bambam-lab",
@@ -2096,6 +2101,16 @@ window.RACK_CATALOGUE = {
         "fracas"
       ],
       "preview": "previews/bambam-widths.webp"
+    },
+    {
+      "id": "bambam-64-flow",
+      "title": "BAMBAM · 64 HP signal flow and control reference",
+      "subject": "percussion",
+      "href": "prototypes/percussion/bambam-64-flow.html",
+      "modules": [
+        "bambam"
+      ],
+      "preview": "previews/bambam-64-flow.webp"
     },
     {
       "id": "fracas-widths",

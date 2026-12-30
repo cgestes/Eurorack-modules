@@ -1,13 +1,14 @@
 {
-  "design": "BB64-FP P1.1",
-  "board_sha256": "92db74127fc2f321fb35d37933d8da7b9f2e1deeb83cf724e42159f4df4b50f3",
+  "design": "BB64-FP P1.2",
+  "board_sha256": "3801c5e44ad9557dc6a6928b3ffee5c3c644e7858718bfac76041c9fb4052fee",
   "panel_mm": [
     324.82,
     128.5,
     1.6
   ],
   "control_axes": 99,
-  "indicator_windows": 18,
+  "illuminated_keys": 18,
+  "indicator_windows": 0,
   "rail_centres_mm": [
     [
       7.45,
@@ -33,16 +34,16 @@
     82.78
   ],
   "minimum_material": {
-    "gap_mm": 0.95,
+    "gap_mm": 3.2,
     "between": [
-      "SW11",
-      "D11"
+      "SW12",
+      "SW13"
     ]
   },
   "minimum_edge_mm": 1.375,
   "artwork_to_cuts_mm": {
     "F_Cu": 0.6199,
-    "F_Silkscreen": 0.2861,
+    "F_Silkscreen": 0.4618,
     "B_Silkscreen": 1.687
   },
   "front_rim_gaps_mm": {
@@ -52,18 +53,11 @@
     "key/pot": 5.0538,
     "key/encoder": 4.4193
   },
-  "rear_3mm_indicator": {
-    "gap_mm": 0.6,
+  "rear_clearance": {
+    "gap_mm": 1.0,
     "between": [
-      "D12",
-      "EN1"
-    ]
-  },
-  "rear_3_9mm_flange": {
-    "gap_mm": 0.15,
-    "between": [
-      "D12",
-      "EN1"
+      "LCD",
+      "SW10"
     ]
   },
   "rear_to_110mm_boundary_mm": 0.2

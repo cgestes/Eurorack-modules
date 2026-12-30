@@ -65,7 +65,9 @@ The waveform, encoders and page keys stay clear of all 29 cables. The default so
 | 15 CV inputs | Gap, A Sweep, A Position, B Attack, B Position, C Ring, C Decay, Width, Fold, Motion, Focus / Bite, SAG, Time, Push, Peak / Split |
 | 14 trigger and audio jacks | Trig, Vel, Clock, V/oct, A/B/C In, A/B/C Out, Fold Out, Grind Out, L/M, R |
 
-The three inserts replace the internal A, B and C feeds into both effects. The three direct outputs tap individual layers. Velocity is sampled on Trig. C Decay replaces the B Detune jack. Detune stays on the Voice page. The two SAG detectors have separate states. The player shows proposed socket functions and plug clearances. External voltages and insert audio are not simulated.
+The three inserts replace the internal A, B and C feeds into both effects. A, B and C OUT are **mono** after local shaping, envelope and voice Level, before Dry / Dist. B OUT precedes Clean Sub. F and G OUT are mono after their return Levels. Patch both L/M and R for stereo. With R empty the proposed L/M normal delivers Mid. Velocity is sampled on Trig. C Decay replaces the B Detune jack. Detune stays on the Voice page. The two SAG detectors have separate states. The player shows proposed socket functions and plug clearances. External voltages and insert audio are not simulated.
+
+**Voice width.** Side E1 sets Widen, E2 Side Drive, E3 unison Spread. Each voice sends its own dry source to a 150 Hz high-pass and phase network, then Side Drive and Widen. The dry gain scales that contribution and unison Spread. Widen is parallel to the centre signal, upstream of the dry gain multiplier. Fully wet silences both local Side contributions. The combined wet returns still have a separate FX Detune path. All three sources of Side pass through the final bass filter and Width. The independent clean B sine gain only changes Mid.
 
 **Clock** takes one pulse per quarter note. With no clock, the proposed module uses the internal tempo just like the player. Gap spans 0–65% of a beat, which is 0–195 ms at 200 BPM and 0–325 ms at 120 BPM. Tune → Shift + 4 delays C in milliseconds independently of tempo. A long texture rings out on a single hit. A texture-only loop waits for the next whole beat. A combined kick retriggers C with the other voices.
 
@@ -136,7 +138,7 @@ Mount the three Dry / Dist pots with pins up. The provisional rear envelopes the
 
 ### 64 HP hardware review
 
-[BB64-FP P1.1](../hardware/Bambam-Face/README.md) is the fit plate for the 64 HP Bands layout. [The actual-size drawing](../hardware/Bambam-Face/BB64-FP-P1.1-A3.pdf) includes the openings, rear clearances and three enlarged details.
+[BB64-FP P1.2](../hardware/Bambam-Face/README.md) is the fit plate for the 64 HP Bands layout. [The actual-size drawing](../hardware/Bambam-Face/BB64-FP-P1.2-A3.pdf) includes the openings, rear clearances and three enlarged details. It uses the Newhaven NHD-3.5-320240JF-ASXP mechanical envelope and integrated LED buttons. The SPI bench display uses a different interface.
 
 The [A0.1 controls](../../../shared/bambam/A0/Controls.csv) and [controller allocation](../../../shared/bambam/A0/Controller.csv) describe the earlier two boards. Use the Strips column below for the next controller design. Counts exclude the display, LEDs and mounting holes. Each push encoder counts as one part.
 
@@ -144,7 +146,7 @@ The [A0.1 controls](../../../shared/bambam/A0/Controls.csv) and [controller allo
 |---|---:|---:|---|
 | Pots | 40 | 45 | 41 dedicated and four assignable. Added A/B Pre-fold, SAG, Time and Sub Level. The six old sends become six balances. |
 | Push encoders | 5 | 4 | Shift + 4 reaches the fifth setting. |
-| Keys | 21 | 18 | Six ON/FX, three Edit, six page keys, View, Shift and Mono. |
+| Keys | 21 | 18 | All illuminated. Six ON/FX, three Edit, six page keys, View, Shift and Mono. |
 | Levers | 0 | 3 | Two circuit selectors and the three-position SAG switch. |
 | Jacks | 26 | 29 | Added Velocity, SAG and Time. Swapped B Detune for C Decay. |
 | **Total** | **92** | **99** | One front panel. |

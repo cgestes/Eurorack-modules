@@ -143,9 +143,9 @@ function wiperText(k){
 }
 Object.assign(jackInfo,{
  CLOCK:'Quarter-note clock for Gap and glide. Without a clock, use the internal tempo. At 200 BPM, a 65% Gap lasts 195 ms.',
- 'A OUT':'Punch after envelope and local drive, before Dry / Dist or either processor.',
- 'B OUT':'Processed bass before Dry / Dist and clean sine correction. Sub Level does not change this output.',
- 'C OUT':'Texture after envelope and local drive, before Dry / Dist or either processor.',
+ 'A OUT':'Mono punch after envelope and local drive, before Dry / Dist or either processor.',
+ 'B OUT':'Mono processed bass before Dry / Dist and clean sine correction. Sub Level does not change this output.',
+ 'C OUT':'Mono texture after envelope and local drive, before Dry / Dist or either processor.',
  VEL:'Proposed velocity CV. Sample at Trig and scale the three voice envelopes together before Dry, Fold and Grind. No CV is simulated.',
  'C DEC':'Proposed C Decay CV for open and closed hats or short and ringing tails. It scales both the metal and noise decays. No CV is simulated.',
  SAG:'Proposed amount CV for both SAG followers. The route switch still selects the Fold insertion point. No CV is simulated.',

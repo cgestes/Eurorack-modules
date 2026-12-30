@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 
 FACE = Path(__file__).resolve().parent
-REV = "P1.1"
+REV = "P1.2"
 sys.path.insert(0, str(FACE.parents[4] / "tools"))
 from boardkit import panel
 from boardkit.artwork import lettering, region, U, font
@@ -239,8 +239,8 @@ def paint():
         x, y = p["x"], p["y"]
         text = p["control"].upper()
         if i <= 6:
-            # The legend on each status lamp stays visible under a fingertip.
-            label("ON" if i % 2 else "FX", parts["D" + str(i)]["x"], y + 3.55, 1.69, 4.15, white)
+            # Labels flank the illuminated keys so the legends stay visible while playing.
+            label("ON" if i % 2 else "FX", x + (-8.4 if i % 2 else 7.9), y, 1.96, 4.15, white)
         elif i <= 10:
             label(text[-1] if i <= 9 else "VIEW", x, y - 7.22, 1.85, 9)
         elif i == 11:

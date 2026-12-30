@@ -19,6 +19,7 @@ define('@fonderie','Fold mode',0,1,'','Switch the Reanimator circuit, keeping th
 define('@splitGrind','Grind mode',0,1,'','Switch Grind circuits, keeping the five knob positions.',false,['Classic','Split']);
 define('@sagRoute','SAG route',0,2,'','Apply SAG before Fold, after Fold or to the emphasis band.',false,['Pre','Post','Band']);
 for(let i=0;i<3;i++){
+ defs[i+'widen'].tip='A parallel copy goes through Side Drive, then Widen. Dry gain scales the result. Fully wet removes this local width. The mono voice output stays unchanged.';
  define(i+'mix','Dry / Dist',0,100,'%','Left is direct. Noon keeps direct and distortion full. Right is distortion only.');
  define(i+'balance','Fold / Grind',0,100,'%','Left is Fold. Noon sends to both processors at full strength. Right is Grind.');
  define(i+'voiceOn','ON',0,1,'','Mute or restore the voice, including its sends.',false,['Muted','On']);

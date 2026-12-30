@@ -6,10 +6,10 @@ collection = "own"
 stage = "panel"
 desc = "A single percussion instrument with punch, bass, texture, two parallel distortion paths and stereo control."
 rack = "One 64 HP front and 128 patches. Try Contretemps, Warehouse 92 and Jawbreaker, then turn the two balances on each voice."
-next = "Dry-fit the screen, indicator flanges, keycaps and plugs on the full-size template."
-hardware = "BB64-FP P1.1 is a single 64 HP faceplate for mechanical fit. Physical samples remain untested."
+next = "Dry-fit the screen, illuminated keys and plugs on the full-size template."
+hardware = "BB64-FP P1.2 is a single 64 HP faceplate for mechanical fit. Physical samples remain untested."
 goesWith = "A trigger source and stereo mixer"
-links = [["Play BAMBAM", "prototypes/percussion/bambam-widths.html"], ["Browse patches", "prototypes/percussion/bambam-widths.html#library"]]
+links = [["Play BAMBAM", "prototypes/percussion/bambam-widths.html"], ["Browse patches", "prototypes/percussion/bambam-widths.html#library"], ["Signal flow", "prototypes/percussion/bambam-64-flow.html"]]
 
 [[documents]]
 id = "bambam"
@@ -84,6 +84,10 @@ path = "panels/lineup.png"
 caption = "Scope and Compact with Fracas"
 
 [[pictures]]
+path = "signal-flow/BAMBAM-64-flow.png"
+caption = "BAMBAM 64 HP · Reanimated routing and voice widening"
+
+[[pictures]]
 path = "signal-flow/BAMBAM-signal-flow.png"
 caption = "Teensy and hybrid A0 signal paths"
 
@@ -93,6 +97,6 @@ caption = "Earlier two-panel voice blocks"
 
 [[boards]]
 id = "BB64-FP"
-rev = "P1.1"
+rev = "P1.2"
 path = "hardware/Bambam-Face"
-printed = ["BB64-FP P1.1"]
+printed = ["BB64-FP P1.2"]

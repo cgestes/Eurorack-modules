@@ -715,7 +715,7 @@ async function matrixShift(page,board,part){
   const drilled=bands.trim().split('\n').slice(1).map(row=>{
     const [,i,type,x,y,d,key]=row.split(',');
     return [+i,type,+x,+y,+d,key];
-  }).filter(([,type])=>type!=='indicator').sort((a,b)=>a[0]-b[0]);
+  }).sort((a,b)=>a[0]-b[0]);
   assert.deepEqual(placed,drilled,'Check the 64 HP faceplate against the default panel');
 
   assert.match(await page.textContent('#reachInfo'),/9\.1 mm vertically and 9\.77 mm within each pair/);

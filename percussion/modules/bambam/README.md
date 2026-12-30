@@ -1,6 +1,6 @@
 # BAMBAM · 64 HP kick reanimator
 
-[Play BAMBAM](../../prototypes/bambam-widths.html) · [Full-size panel](panels/output/pdf/BAMBAM-Matrix.pdf) · [64 HP hardware review](panels/README.md#64-hp-hardware-review) · [Earlier Fracas guide](../fracas/README.md) · [A0.1 bench schematics](../../shared/bambam/A0/README.md)
+[Play BAMBAM](../../prototypes/bambam-widths.html) · [Interactive signal flow](../../prototypes/bambam-64-flow.html) · [Full-size panel](panels/output/pdf/BAMBAM-Matrix.pdf) · [64 HP hardware review](panels/README.md#64-hp-hardware-review) · [Earlier Fracas guide](../fracas/README.md) · [A0.1 bench schematics](../../shared/bambam/A0/README.md)
 
 **[Play three-way SAG](../../prototypes/bambam-fracas.html#sag-bite)** · [Stereo comparison](audio/SAG-three-way.wav) · [Both returns](../../prototypes/bambam-fracas.html#sag-chain) · [Bite-only test](audio/SAG-Bite.wav) · [28 HP panel](panels/sag-pots.png) · [Placement A/B](audio/SAG-placement.wav) · [Tabasseur comparison](docs/SAG.md#does-it-match-tabasseur) · [Offline kit](downloads/BAMBAM-Fracas.zip)
 
@@ -12,7 +12,7 @@ Working name for a single-trigger, three-layer Eurorack kick. The reanimator is 
 
 **[Six experiments in BAMBAM+](../../prototypes/bambam-plus.html#demo-2)** · [Earlier rack controls](../../prototypes/bambam-fracas.html#demo-11) · [Teensy USB recording](firmware/measurements/Voices-USB.wav) · [How to play them and board timings](docs/VOICE-TOOLS.md)
 
-**[Explore the signal flow](../../prototypes/bambam-signal-flow.html)** · [Diagram](signal-flow/BAMBAM-signal-flow.png) · [Print on one page](signal-flow/BAMBAM-signal-flow.pdf). Compare the all-digital [Teensy test rig](firmware/README.md) with the proposed hybrid [Core and Fracas](../../shared/bambam/A0/README.md). Select Stress 27, Iron Shell or Long Slide to see which layers reach each effect.
+**[Earlier Teensy and hybrid signal flow](../../prototypes/bambam-signal-flow.html)** · [Diagram](signal-flow/BAMBAM-signal-flow.png) · [Print on one page](signal-flow/BAMBAM-signal-flow.pdf). Compare the all-digital [Teensy test rig](firmware/README.md) with the proposed hybrid [Core and Fracas](../../shared/bambam/A0/README.md). Select Stress 27, Iron Shell or Long Slide to see which layers reach each effect.
 
 **[Browse 128 patches](../../prototypes/bambam-widths.html#library)** · [Frenchcore](../../prototypes/bambam-widths.html#bank-frenchcore) · [Gabber](../../prototypes/bambam-widths.html#bank-gabber) · [Brostep](../../prototypes/bambam-widths.html#bank-brostep) · [Dubstep](../../prototypes/bambam-widths.html#dubstep) · [Hats](../../prototypes/bambam-widths.html#hats) · [Cymbals](../../prototypes/bambam-widths.html#cymbals) · [Drums](../../prototypes/bambam-widths.html#drums) · [Limits](../../prototypes/bambam-widths.html#limits) · [Sound design notes](docs/PATCHES.md)
 
@@ -30,9 +30,19 @@ The [public kick instrument](https://bambam-kick.cedric-gestes.chatgpt.site) ser
 
 ## One 64 HP instrument
 
-**[64 HP faceplate and mechanical fit](hardware/Bambam-Face/README.md)** · [Print on A3](hardware/Bambam-Face/BB64-FP-P1.1-A3.pdf) · [Print on two A4 sheets](hardware/Bambam-Face/BB64-FP-P1.1-A4.pdf)
+**[Trace the signal](../../prototypes/bambam-64-flow.html)** · [Reanimated](../../prototypes/bambam-64-flow.html#17/widen) · [Warehouse 92](../../prototypes/bambam-64-flow.html#97/grind) · [One-page diagram](signal-flow/BAMBAM-64-flow.pdf) · [Preview](signal-flow/BAMBAM-64-flow.png)
 
-BB64-FP P1.1 keeps all 99 control positions from the Bands layout. Use the 100 mm rule to check print size before testing real knobs, plugs, keycaps and the display.
+Choose a factory patch and click a block or jack. Each row gives the setting, panel location and available CV. Expand it for the range and playing notes. The guide reads all 120 settings from the 64 HP instrument. Its two balance sliders explore routing locally without changing audio or the player's stored settings.
+
+**A, B and C OUT are mono.** They tap each voice after local processing and Level, before Dry / Dist. B OUT precedes Clean Sub. F and G OUT are mono after the return levels. For stereo, patch L/M and R. L/M alone is intended to give the centre mix.
+
+In Reanimated, trace B. The local Side path goes through a phase network, Side Drive, Widen and then the dry gain. Move Dry / Dist from noon to fully wet. B Widen and unison Spread drop out, while the combined returns can still feed FX Detune. Master Width scales the filtered Side sum. Sub Level changes only the centre.
+
+### Physical panel
+
+**[64 HP faceplate and mechanical fit](hardware/Bambam-Face/README.md)** · [Print on A3](hardware/Bambam-Face/BB64-FP-P1.2-A3.pdf) · [Print on two A4 sheets](hardware/Bambam-Face/BB64-FP-P1.2-A4.pdf)
+
+BB64-FP P1.2 keeps all 99 control positions from the Bands layout. All 18 buttons include LEDs. Use the 100 mm rule to check print size before testing the custom caps and the Newhaven 3.5-inch display envelope. Its parallel RGB interface differs from the SPI bench display.
 
 [Play the voice strips](../../prototypes/bambam-widths.html) · [Compare routing layouts](panels/README.md#matrix-at-64-hp) · [Check cable clearance](panels/output/BAMBAM-Matrix-plugs.png)
 
@@ -58,7 +68,7 @@ Open [BAMBAM Classic](../../prototypes/bambam-classic.html) in a browser and pre
 - **Load audio** replaces the oscillator in the B send. Try a short vocal, kick or metallic hit with no leading silence. Its start follows Gap and its amplitude follows the bass envelope. The direct B sine stays in place. The file stays local and persists when changing patches until cleared or reset.
 - **Save WAV** renders one beat, stereo 48 kHz, 16-bit PCM, upstream of monitor volume and mode. This is a sound sketch. A rendered hit repeats exactly, including its noise. A real noise source would vary each time.
 
-## Width, detune and mono bass
+## Classic prototype width, detune and mono bass
 
 The original kick remains the center signal **M**. A copy of the folded return feeds the widening signal **S**. Gold on the scope shows M and green shows S. Switch the monitor to **Mono** to hear what a single speaker would reproduce, or **Side** to isolate what the widening adds. A zero return, a bypassed folder or no active sends will give silence in Side.
 

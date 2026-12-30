@@ -143,7 +143,7 @@ def template(tile=None):
         label(
             x + 234,
             150.5,
-            "99 controls and jacks    /    18 lamps    /    4 slots",
+            "99 controls incl. 18 lit keys    /    4 slots    /    1 window",
             2.85,
             INK,
             True,
@@ -190,7 +190,6 @@ def envelopes(detail=False):
         p = parts[ref]
         x, y, k, d = p["x"], p["y"], p["type"], p["hole"]
         color = {
-            "indicator": "#f5cb92",
             "key": "#f6dfcf",
             "encoder": "#c3deda",
             "pot": "#d4e4e6",
@@ -202,10 +201,10 @@ def envelopes(detail=False):
         if detail and p["cap"] and p["type"] != "key":
             r = p["cap"] / 2
             rect(x - r, y - r, 2 * r, 2 * r, None, r, SEA, 0.12)
-        if k != "indicator":
-            label(x, y + 0.65, ref, 1.72, INK, True, True)
-        else:
-            cross(x, y, 0.62, RUST)
+        if k == "key":
+            # The integral actuator sits inside the translucent keycap.
+            rect(x - 2.75, y - 2.75, 5.5, 5.5, "#ffda8b", 2.75, RUST, 0.10)
+        label(x, y + 0.65, ref, 1.72, INK, True, True)
 
 
 def study():
@@ -224,7 +223,7 @@ def study():
     label(
         x,
         151,
-        "Grey bands mark the rails. Tinted shapes reserve space behind the panel. White openings show the actual cuts.",
+        "Grey bands mark the rails. Tinted shapes reserve space behind the panel. Gold centres show the LEDs inside the keys.",
         3.1,
         MUTED,
     )
@@ -238,14 +237,14 @@ def study():
     )
     panels = [
         (
-            "01   /   Page indicators",
+            "01   /   Illuminated keys",
             20,
             106,
             [
                 "Test Shift and Play while turning encoder 1.",
-                "A 3.0 mm indicator body leaves 0.60 mm",
-                "beside the encoder. A 3.9 mm flange leaves",
-                "just 0.15 mm. Check the widest part of the lamp.",
+                "Each of the 18 keys contains its own LED.",
+                "Check the 5.5 mm actuator under a translucent",
+                "cap for free travel, height and uniform light.",
             ],
         ),
         (
@@ -253,21 +252,21 @@ def study():
             79.1,
             83.5,
             [
-                "Centre the active area in the opening. The",
+                "Newhaven NHD-3.5-320240JF-ASXP. The",
                 "nominal margin is 0.60 mm on each straight edge.",
                 "Check the viewing angle, retainer, ribbon bend",
                 "and access to View and encoder 4.",
             ],
         ),
         (
-            "03   /   Mono and lamp",
+            "03   /   Mono key",
             310.8,
             85.3,
             [
-                "The 10.5 mm key opening and the 2.4 mm lamp",
-                "leave 0.95 mm of material. Check the strip on",
-                "a sample and press the cap off centre. Test",
-                "with the PEAK and R sockets both patched.",
+                "Centre the 10 mm illuminated cap in the",
+                "10.5 mm opening. Press it off centre and",
+                "check the light from a playing angle with",
+                "the PEAK and R sockets both patched.",
             ],
         ),
     ]
