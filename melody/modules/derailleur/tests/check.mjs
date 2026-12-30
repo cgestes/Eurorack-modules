@@ -16,6 +16,8 @@ const heard={};let runs=0;
 for(const base of E.PRESETS)for(let s=0;s<20;s++){
   const p=copy(base);if(s)p.seeds=[s*137+3,s*137+4,s*137+5];runs++;
   const song=songOf(p),dry=perform(song,64),scale=E.SCALES[E.scaleNames[p.g.scale]],inScale=m=>scale.includes(E.mod(m-p.g.key,12));
+  // A tune may leave the scale by itself, with a lead-in. An effect may only do it with a note the tune has bent.
+  const bent=song.lanes.map(l=>new Set(l.onsets.map(t=>l.alter[t]))),fits=(v,x)=>bent[v].has(x.alter||0)&&inScale(x.midi-(x.alter||0));
   dry.forEach((voices,T)=>voices.forEach((x,v)=>{const l=song.lanes[v];count('no pads, no change',x.length!==l.on[T]||x.length&&(x[0].midi!==l.midi[T]||Math.abs(x[0].len-Math.max(.25,l.length[T]))>1e-9)?1:0)}));
   E.FX.forEach((k,e)=>{
     count('a knob at the centre changes nothing',key(perform(song,64,{[k]:0},(r,n)=>{if(!n){r.press(e,all);r.release(e,true)}}))!==key(dry)?1:0);
@@ -26,8 +28,8 @@ for(const base of E.PRESETS)for(let s=0;s<20;s++){
         for(let t=0;t<song.total;t++)if(!!b[t]!==!!l.on[t]||b[t]&&(b[t].midi!==l.midi[t]||b[t].cut))changed++;
         for(const x of notes){
           count('every note is in range, and fits before the next',x.midi<12||x.midi>115||!(x.len>0)||x.len>x.gap+1e-9||E.strikes(x).some(h=>h.off+h.len>x.gap+1e-9)?1:0);
-          if(name!=='colour right')count('only Colour turned right leaves the scale',inScale(x.midi)?0:1);
-          if(PITCH.includes(k)&&k!=='colour'&&l.pulled[x.t])count('notes pulled to the chord stay on it',song.chords[x.t].has(x.s)?0:1);
+          if(name!=='colour right')count('only Colour turned right leaves the scale',fits(v,x)?0:1);
+          if(PITCH.includes(k)&&k!=='colour'&&l.pulled[x.t])count('notes pulled to the chord stay on it',(l.fits?.(x.t)||song.chords[x.t].has)(x.s)?0:1);
         }
         if(PITCH.includes(k))count('pitch effects leave the rhythm alone',key(notes.map(x=>x.t))!==key([...was])?1:0);
         if(PLACE.includes(k))count('placing effects keep every pitch, in order',key(notes.map(x=>x.midi))!==key(was.map(t=>l.midi[t]))?1:0);
@@ -55,7 +57,7 @@ for(const base of E.PRESETS)for(let s=0;s<20;s++){
     count('tap stays, hold ends, holding a lit pad mutes it',key(on)!==key(want)?1:0);
   });
   const many=perform(song,96,{bounce:-60+s*6,reach:s*10-100,slip:s%9-4,colour:-80,trill:s%2?80:-80},(r,n)=>{if(n%7===0){r.press((n+s)%13,all);r.release((n+s)%13,true)}});
-  for(const v of many)for(const x of v.flat())count('stacked pads stay in scale and in range',!inScale(x.midi)||x.midi<12||x.midi>115||!(x.len>0)||!(x.off>=0&&x.off<16)?1:0);
+  for(const voices of many)for(const [v,hits] of voices.entries())for(const x of hits)count('stacked pads stay in scale and in range',![...bent[v],0].some(a=>inScale(x.midi-a))||x.midi<12||x.midi>115||!(x.len>0)||!(x.off>=0&&x.off<16)?1:0);
   for(const [grid,size] of E.GRIDS.entries()){
     const at=32,w=perform(song,at+size*3,{grid},(r,n)=>{if(n===at)r.press(E.LOOP,all)}),line=n=>key(w[n].map((x,v)=>x.map(h=>[h.off,h.len])));
     for(let n=at+1;n+size<w.length;n++)if((n-at)%size)count('loop repeats its slice',line(n)!==line(n+size)?1:0);

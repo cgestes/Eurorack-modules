@@ -66,6 +66,7 @@ async function touchPart(browser){
  await tap('pot','1.span');ok('a touched knob shows its value',/2 Span/.test(await page.innerText('#playingValue')));
  await tap('jack','CLOCK');ok('a touched jack says what it is for',/Tapage/.test(await page.innerText('#playingValue')));
  await ev(()=>{page=3;paint()});await tap('key','shift');ok('a tap on SHIFT names the second row',/Clump/.test(await page.innerText('#playingValue'))&&await ev(()=>shifted));await tap('key','shift');ok('a second tap goes back',await ev(()=>!shifted));
+ await ev(()=>{edit=1;put('1.figure',8);put('1.place',4);rebuild();paint()});await tap('encoder','Encoder 4');ok('a tap on Weight shuts a step of the figure',/Weight/.test(await page.innerText('#playingValue'))&&await ev(()=>get('1.weight')===0&&state.v[1].figure===DRAWN));
  const first=await page.inputValue('#preset');await page.tap('#stageMore');await page.tap('#nextPatch');
  ok('More changes the patch',await page.inputValue('#preset')!==first);await page.tap('#prevPatch');assert.equal(await page.inputValue('#preset'),first);
  await tap('key','edit',2);ok('the first touch on the panel closes the menu and plays',await ev(()=>edit===2&&!page0.classList.contains('stageMenu')));
@@ -82,9 +83,9 @@ async function touchPart(browser){
   await slide(['pot','0.density'],50,4);const right=await ev(()=>get('0.density'));await slide(['pot','0.density'],-100,3);const left=await ev(()=>get('0.density'));await slide(['pot','0.density'],2,-60);
   ok('a knob turns sideways as well as up and down',right>70&&left<right-50&&await ev(l=>get('0.density')>l+30,left));
   await ev(()=>{page=1;put('g.key',0);rebuild();paint()});await slide(['encoder','Encoder 1'],70,0);ok('so does an encoder',await ev(()=>get('g.key')>2));
-  await ev(()=>{page=3;put('1.clump',0);put('1.steps',16);edit=1;rebuild();paint()});const up=await at('key','shift'),turned=await at('encoder','Encoder 2');
+  await ev(()=>{page=3;put('1.clump',0);put('1.rhythm',0);edit=1;rebuild();paint()});const up=await at('key','shift'),turned=await at('encoder','Encoder 4');
   await send('Start',1,up.x,up.y);await send('Start',2,turned.x,turned.y);for(let i=1;i<=6;i++)await send('Move',2,turned.x+i*8,turned.y);await send('End',2);await send('End',1);
-  ok('SHIFT under one finger, an encoder under another',await ev(()=>get('1.clump')>10&&get('1.steps')===16&&!shifted));
+  ok('SHIFT under one finger, an encoder under another',await ev(()=>get('1.clump')>10&&get('1.figure')===0&&!shifted));
   // Two pads under two fingers, one of them held while the other screen is open.
   await page.tap('#stagePads');const a=await at('key','fx',3),b=await at('key','cell',4);
   await send('Start',1,a.x,a.y);await send('Start',2,b.x,b.y);await page.waitForTimeout(350);
