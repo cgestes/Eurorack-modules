@@ -488,7 +488,7 @@ button.lane:focus-visible{outline-offset:-2px}
 #metal [data-stop]:hover text{fill:#ffc362}
 #plate.bare #glass,#plate.bare .fitted{display:none}
 #plate.bare #metal{pointer-events:none}
-#glass{padding:0;position:absolute;display:block;background:#050d0d;cursor:zoom-in;border:none;border-radius:1cqw;overflow:hidden}
+#glass{padding:0;position:absolute;top:var(--lcd-top);height:var(--lcd-height);display:block;background:#050d0d;cursor:zoom-in;border:none;border-radius:1cqw;overflow:hidden}
 #lcd,#scopeLarge{display:block;width:100%;height:auto}
 #rackTools{justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 12px;background:#1a1d1e;border:1px solid #383b3c;border-radius:0 0 8px 8px}
 #rackHint{flex:1 1 270px;line-height:1.3}
@@ -758,6 +758,25 @@ button.lane:focus-visible{outline-offset:-2px}
   .fullRack #rackScene{flex:1 1 50%}
   .fullRack #rackFollow{order:1}
   .fullRack #rackLevel{order:2;flex-basis:60%}
+ }
+}
+@media screen and (orientation:landscape) and (max-height:540px){
+ /* Let the lower rail extend behind the home indicator. Keep the notch clear. */
+ .fullRack .rackMode main{padding-block:0}
+ .fullRack #panRail #railBed{height:100%}
+ .fullRack.stageMenu #rackBar{margin-bottom:max(3dvh,env(safe-area-inset-bottom))}
+ .fullRack:not(.stageMenu) #playingValue{bottom:max(4%,env(safe-area-inset-bottom))}
+ /* Use the gap above the encoders for a taller key row. The LCD stays tappable. */
+ .fullRack #plate{--key-row:clamp(9%,44px,16%)}
+ .fullRack #stageKeys{top:0;width:25%;height:var(--key-row)}
+ .fullRack #stageKeys button{font-size:clamp(9px,1.5cqw,14px)}
+ .fullRack #stageKeys svg{width:min(4.7cqw,10cqh,36px)}
+ .fullRack #stageKeys button:active svg{transform:scale(.91)}
+ .fullRack #lcdOpening{display:none}
+ .fullRack #glass{
+  top:calc(var(--key-row) + 1.8%);
+  height:min(var(--lcd-height),calc(54% - var(--key-row)));
+  box-shadow:0 0 0 1cqh #101112,0 0 0 calc(1cqh + 1px) #f2c168
  }
 }
 @media screen and (orientation:portrait){
@@ -3757,8 +3776,8 @@ const rackUI=(()=>{
   s+=svg(W/2-14,118,logo.replace(/ id="[^"]+"/g,''));
   s+=path('M4 8.5H270M4 53.1H163M165 10V100.9M4 100.9H163M117 10V51.6',amber,.2);
   const {x,y,w,h}=displayBox;
-  s+=box(x-1.6,y-1.6,w+3.2,h+3.2,1.4,'none',amber,.24);
-  s+=svg(x+w/2,y+h/2,opening('lcd1','display','Routes / scope',x+w/2,y+h/2,w,h));
+  s+='<g id="lcdOpening">'+box(x-1.6,y-1.6,w+3.2,h+3.2,1.4,'none',amber,.24);
+  s+=svg(x+w/2,y+h/2,opening('lcd1','display','Routes / scope',x+w/2,y+h/2,w,h))+'</g>';
   // Gold signal paths converge under the mixer and leave the jack row at the right.
   for(const [x,span] of [[13,105],[W-13,-105]]){
    s+=path(`M${x} 117.3h${span}`,amber,.22)+svg(x+span,117.3,disk(.68,'none',amber,.28));
@@ -4233,7 +4252,10 @@ const rackUI=(()=>{
    held.clear();refresh();setHint('Pointers, sliders and levers set to the current patch by hand. Audio unchanged.');
   };
   const {x,y,w,h}=displayBox;
-  Object.assign($('glass').style,{left:x/W*100+'%',top:y/H*100+'%',width:w/W*100+'%',height:h/H*100+'%'});
+  const glass=$('glass').style;
+  Object.assign(glass,{left:x/W*100+'%',width:w/W*100+'%'});
+  glass.setProperty('--lcd-top',y/H*100+'%');
+  glass.setProperty('--lcd-height',h/H*100+'%');
   channelIds.forEach(i=>{
    const el=$('level'+i);
    sliders.push(wire(el,i));

@@ -110,6 +110,8 @@ The **Rack**, **Editor** and **Graph** buttons change the layout while one audio
 
 Turn a phone sideways in Rack for automatic fullscreen. Turn it upright to return. For a persistent view, tap **Fullscreen** or open the fullscreen link. On browsers that allow it, the four-corners button under **More** also hides the browser controls. Otherwise Forge fills the available page.
 
+In landscape, the panel uses the full height available as the browser bars appear or disappear. The lower rail extends behind the home indicator. The menu and value readout stay above it. Tap either the icon or the label on **Loop** and **More**.
+
 **Loop** starts and stops playback. **More** opens patch arrows, pattern, Hold, Follow, listening level and **Exit**. Turn Follow off to keep modulation when switching sounds. Tap the panel to resume playing or press Escape to close the menu. Exit and rotation preserve the sound and running loop.
 
 Drag a knob up or right to increase its value, down or left to decrease it. Faders move vertically. Read the value over the jacks. An arrow points to the pickup target. Loop and More are player controls. The physical layout and print dimensions stay the same.

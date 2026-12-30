@@ -20,8 +20,24 @@ async function fit(page){
   const errors=[],svg=$('metal'),view=svg.viewBox.baseVal;
   const rail=$('panRail').getBoundingClientRect();
   const {a,d}=svg.getScreenCTM();
+  const phone=matchMedia('(orientation:landscape) and (max-height:540px)').matches;
+  const height=phone?innerHeight:Math.min(rail.height,rail.width*.54);
   if(Math.abs(a*view.width-Math.min(rail.width,rail.height*2.5))>1||
-     Math.abs(d*view.height-Math.min(rail.height,rail.width*.54))>1)errors.push('scale');
+     Math.abs(d*view.height-height)>1)errors.push('scale');
+  if(phone){
+   const panel=svg.getBoundingClientRect(),lcd=$('glass').getBoundingClientRect();
+   if(Math.abs(panel.top)>1||Math.abs(panel.bottom-innerHeight)>1)errors.push('incomplete height');
+   for(const key of $('stageKeys').children){
+    const box=key.getBoundingClientRect();
+    if(innerHeight>=280&&(box.height<44||box.width<44))errors.push('small '+key.id);
+    if(box.bottom>lcd.top)errors.push(key.id+' covers LCD');
+    for(const child of key.children){
+     const r=child.getBoundingClientRect();
+     if(!key.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)))errors.push('blocked '+key.id);
+    }
+   }
+   if(lcd.bottom>=$('enc0').getBoundingClientRect().top)errors.push('LCD overlaps encoders');
+  }
   for(const el of svg.querySelectorAll('[data-part]:not([data-part=fader])')){
    const matrix=el.getScreenCTM();
    if(Math.abs(matrix.a-matrix.d)>.002)errors.push('oval '+el.id);
@@ -122,14 +138,27 @@ async function touchControls(page){
   assert(await page.evaluate(()=>P.hold));
   await page.tap('#stageMore');
   const settings=await sound();
-  for(const [w,h] of [[568,255],[667,320],[812,295],[932,430]]){
+  for(const [w,h] of [[568,255],[667,320],[812,295],[712,390],[932,430]]){
    await size(w,h);await fit(page);
    await page.tap('#stageMore');await fit(page);await page.tap('#stageMore');
   }
-  // Reserve space like a phone with a sensor housing and a home indicator.
-  const inset=await page.addStyleTag({content:'.fullRack .rackMode main{padding:0 59px 21px}'});
-  await page.tap('#stageMore');await fit(page);await page.tap('#stageMore');
-  await inset.evaluate(el=>el.remove());
+  // Simulate the cutout and home indicator, including the space exposed when Safari hides its bars.
+  const css=page.locator('head style').first();
+  const original=await css.textContent();
+  await css.evaluate((el,text)=>el.textContent=text,original
+   .replaceAll('env(safe-area-inset-bottom)','20px')
+   .replace(/env\(safe-area-inset-(left|right)\)/g,'62px'));
+  for(const h of [292,338,402]){
+   await size(874,h);await fit(page);
+   assert.equal((await page.locator('#metal').boundingBox()).width,Math.min(750,h*2.5));
+   await page.tap('#stageMore span');await fit(page);
+   assert(await page.evaluate(()=>$('rackBar').getBoundingClientRect().bottom<=innerHeight-20));
+   await page.tap('#stageMore svg');
+   await page.evaluate(()=>rackUI.select(3));
+   assert(await page.isVisible('#playingValue'));
+   assert(await page.evaluate(()=>$('playingValue').getBoundingClientRect().bottom<=innerHeight-20));
+  }
+  await css.evaluate((el,text)=>el.textContent=text,original);
   await size(390,844);
   await rack();
   assert.equal(await sound(),settings);
@@ -151,7 +180,8 @@ async function touchControls(page){
   await size(844,390);await fit(page);
   await page.tap('#exitStage');await rack();
   assert.equal(await sound(),settings);
-  await open(1);await fit(page);
+  await size(1180,820);await open(1);await fit(page);
+  await size(844,390);await fit(page);
   assert.match(await page.textContent('#recipe option:checked'),/Phase bite/);
   if(!safari&&process.argv.includes('--write')){
    await page.waitForFunction(()=>info.outputs?.length===2048&&traceData);
