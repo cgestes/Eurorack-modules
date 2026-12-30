@@ -30,9 +30,11 @@ The [public kick instrument](https://bambam-kick.cedric-gestes.chatgpt.site) ser
 
 ## One 64 HP instrument
 
-**[Compare three stereo paths](../../prototypes/bambam-stereo.html)** · [36-second audio comparison](https://cgestes.github.io/Eurorack-modules/prototypes/percussion/media/bambam-stereo.m4a)
+**[Compare three stereo paths](../../prototypes/bambam-stereo.html)** · [Phone audio](https://cgestes.github.io/Eurorack-modules/prototypes/percussion/bambam-stereo.html?audio=phone) · [36-second audio comparison](https://cgestes.github.io/Eurorack-modules/prototypes/percussion/media/bambam-stereo.m4a)
 
 Start with Chromium, tap **Loop**, then switch between **Current**, **Parallel width** and **Stereo distortion**. Tap **Mono** to hear how the centre changes. The first two share the same centre signal. The third drives separate left and right copies of both processors. These are listening experiments. The 64 HP player still uses Current.
+
+If Loop is silent, tap **Try phone audio**. It plays the selected sound through the browser’s media player. Each edit restarts the hit. **Use Web Audio** switches back to continuous playback with crossfades. After leaving the page, tap **Loop** to restart.
 
 The audio file plays each patch with B fully wet, or C for Rust veil. Each route lasts two seconds in the same order as the buttons. The six sounds start at 0:00 Chromium, 0:06 Ressac, 0:12 Rust veil, 0:18 Scie circulaire, 0:24 Warehouse 92 and 0:30 Jawbreaker.
 
