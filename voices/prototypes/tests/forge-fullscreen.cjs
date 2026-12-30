@@ -192,7 +192,10 @@ async function touchControls(page){
    await rack();
   }
   for(const hash of ['editor','graph']){
+   // A fragment-only navigation reuses the editor and returns no HTTP response.
+   await page.goto('about:blank');
    await open(null,hash);
+   assert.equal(await page.getAttribute(hash==='graph'?'#toGraph':'#toEditor','aria-pressed'),'true');
    assert.equal(await page.isVisible('#showStage'),false);
    assert.equal(await page.locator('html.fullRack').count(),0);
   }
