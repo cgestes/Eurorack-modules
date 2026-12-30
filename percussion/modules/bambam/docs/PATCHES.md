@@ -1,4 +1,21 @@
-# BAMBAM · 128 patches
+# BAMBAM · 140 browser patches
+
+## Texture studies · 129–140
+
+[Open Texture](../../../prototypes/bambam-widths.html?texture=1#guillotine) or [browse the Texture family](../../../prototypes/bambam-widths.html#bank-texture). The first ten sounds each use one new feature. The final two combine all five. Loop a sound, compare A and B, then turn individual stages on or off. The comparison keeps the patch levels, with no loudness matching.
+
+| Feature | First patch | Second patch |
+|---|---|---|
+| Noise filter | [129 Guillotine](../../../prototypes/bambam-widths.html?texture=1#guillotine) · falling band-pass hat | [130 Vapeur](../../../prototypes/bambam-widths.html?texture=1#vapeur) · opening pink wash |
+| Material | [131 Porcelaine](../../../prototypes/bambam-widths.html?texture=1#porcelaine) · glass rim | [132 Ferraille](../../../prototypes/bambam-widths.html?texture=1#ferraille) · loose scrap |
+| Cross-modulation | [133 Rotor](../../../prototypes/bambam-widths.html?texture=1#rotor) · ring modulation by B | [134 Torsion](../../../prototypes/bambam-widths.html?texture=1#torsion) · FM tracking A |
+| Stereo noise | [135 Poussiere](../../../prototypes/bambam-widths.html?texture=1#poussiere) · white hat | [136 Embruns](../../../prototypes/bambam-widths.html?texture=1#embruns) · tuned wash |
+| Variation | [137 Cliquet](../../../prototypes/bambam-widths.html?texture=1#cliquet) · metallic ratchet | [138 Braises](../../../prototypes/bambam-widths.html?texture=1#braises) · loose shaker |
+| All five with Stereo FX | [139 Forge froide](../../../prototypes/bambam-widths.html?texture=1&stereo=1#forge-froide) · Frenchcore | [140 Machinerie](../../../prototypes/bambam-widths.html?texture=1&stereo=1#machinerie) · brostep |
+
+The new studies are browser-only. MIDI programs 0–127, the Teensy bank and the earlier WAV archives retain their original ordering. Factory recall selects Mono FX. The last two links enable Stereo FX for the comparison.
+
+## Hard bank · 81–128
 
 [Open the library](../../../prototypes/bambam-widths.html#library) · [Download the player and 48 new stereo WAVs](../downloads/BAMBAM-48.zip)
 

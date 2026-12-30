@@ -432,6 +432,10 @@ async function audibleTargets(page){
           if(j!==2)c.scan={mode:'sweep',start:.2,end:.8,time:65,target:4};
         }
         if(k.endsWith('fxSide')||k==='@sagLink')p.stereoFX=true;
+        if(textureGroups.some(g=>g[3].includes(k.slice(1)))&&k[0]==='2'){
+          Object.assign(p.channels[2],{material:1,filterType:2,envAmt:62,modSource:2,modType:2,modDepth:77});
+          p.b[1]=0;
+        }
         linkFracasPots(p);
         if(k.startsWith('1+'))Object.assign(p.mods,{formant:55,slide:1,glide:75,interval:7});
         if(k.startsWith('2+'))Object.assign(p.mods,{attack:24,curve:2,closeat:65,tail:90,metal:75});
@@ -448,7 +452,7 @@ async function audibleTargets(page){
     return bad;
   });
   assert.deepEqual(failed,[]);
-  console.log('All 125 settings changed stereo samples on an active route, including the four switches');
+  console.log('All 139 settings changed stereo samples on an active route, including the four switches');
 }
 async function externalDelay(page,part){
   // Double Side opens the shared stereo sends, then returns to the selected voice.
@@ -461,7 +465,7 @@ async function externalDelay(page,part){
     await part('Edit '+letter).click();
     for(let n=0;n<3;n++){
       await part('Side').click();
-      assert.deepEqual(await page.evaluate(()=>pageKeys()),n===1?['0fxSide','1fxSide','2fxSide','@sagLink','s1']:['widen','sideDrive','pan','levels.0','stack'].map(k=>i+k));
+      assert.deepEqual(await page.evaluate(()=>pageKeys()),n===1?['0fxSide','1fxSide','2fxSide','@sagLink','s1']:['widen','sideDrive','pan','levels.0',i===2?'noiseSide':'stack'].map(k=>i+k));
     }
   }
   for(const [button,tab] of [['Scan',3],['Scan',0],['Tune',1],['Play',null]]){
@@ -476,6 +480,10 @@ async function externalDelay(page,part){
     await part('Edit '+letter).click();
     await part('Shape').click();
     await part('Shape').click();
+    if(letter==='C'){
+      assert.deepEqual(await page.evaluate(()=>pageKeys()),['2filterType','2cutoff','2qRes','2envAmt','2envTime']);
+      await part('Shape').click();
+    }
     assert.deepEqual(await page.evaluate(()=>pageKeys()),['@bpm','@profile','r5','s0','s1']);
     assert.match(await page.textContent('#device .screen'),/SETUP/);
   }
@@ -489,7 +497,7 @@ async function externalDelay(page,part){
   // favourite intact, including those imported from older player versions.
   assert(await page.evaluate(()=>{
     const retired=['0+sendA','1+sendB','2+sendC','0+division','0+feedback','0+highpass','0+lowpass','0+echo'];
-    if(targets.length!==121||retired.some(k=>k in defs||targets.includes(k)||k.slice(2) in p.mods))return false;
+    if(targets.length!==135||retired.some(k=>k in defs||targets.includes(k)||k.slice(2) in p.mods))return false;
     if([...levers].some(k=>targets.includes(k)))return false;
     const saved=['b0','a1','c2','1+glide','2+tail','1subLevel','s0','f0','g0'];
     for(const key of [storeKey,'bambam.play.v2','bambam.play.v1']){
@@ -565,7 +573,7 @@ async function subAndAssignments(page){
   await page.evaluate(()=>choose(0));
   await page.click('#parameters');
   await page.waitForSelector('#parameterRows tr');
-  assert.equal(await page.textContent('#mapCount'),'125 / 125');
+  assert.equal(await page.textContent('#mapCount'),'139 / 139');
   assert.deepEqual(await page.evaluate(()=>{
     const bad=[],rows=mapRows();
     if(new Set(rows.map(r=>r[2])).size!==settings.length)bad.push('ambiguous name');
@@ -1084,7 +1092,7 @@ async function matrixShift(page,board,part){
       }
     }
     return count;
-  }),384);
+  }),140*3);
   await page.evaluate(()=>printSheets());
   assert.equal(await page.locator('#sheet .face').count(),1);
   assert.equal(await page.locator('#sheet .reach').count(),0);

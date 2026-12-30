@@ -16,8 +16,9 @@ export function editor(rate = 48000, os = 4) {
   // The actual preset list and current signal paths come from the 64 HP panel.
   const panel = readFileSync(url('../../../prototypes/bambam-widths.html'),'utf8')
     .split('<script id="synth">')[1].split('</script>')[0];
+  // The additional Texture programs require the browser's new C engine.
   api.strips = Function(panel.replace('rate=48000, os=4', 'rate='+rate+', os='+os)+
-    ';return {rate,os,patchAt,soundNames,render}')();
+    ';return {rate,os,patchAt,soundNames:soundNames.slice(0,firstTextureSound),render}')();
   assert.equal(api.strips.rate,rate);
   assert.equal(api.strips.os,os);
   return api;

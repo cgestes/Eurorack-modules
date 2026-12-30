@@ -315,6 +315,13 @@ function panelReadout(dial){
 function matrixHelp(c){
  if(c.type==='jack'&&c.label==='MOTION'&&p.fonderie)return {name:'Motion',value:'Input',help:'Modulate Fonderie’s threshold movement from 0 to 100%. The Motion control shares a knob with Classic Focus.'};
  if(c.type==='jack'&&c.label==='FOLD'&&p.fonderie)return {name:'Fold',value:'Input',help:'Modulate the depth of the Fonderie ramp before Bite and Heat.'};
+ if(edit===2&&c.action==='page'){
+   const tips={1:'Press Voice twice for Material, Damping, Inharm and Vary.',
+     2:'Press Shape twice for Filter, Cutoff, Resonance and Env. Shift + 4 sets sweep time. Press Shape again for Setup.',
+     4:'Shift + 4 sets Air side. Press Side twice for FX Side and SAG Link.',
+     5:'Press Tune twice for the A/B modulator, mode, depth and pitch ratio.'};
+   if(tips[c.i])return {name:names[c.i],value:physicalPage(bank)===c.i?names[bank]:'Texture',help:tips[c.i]};
+ }
  if(blendActive()){const info=blendHelp(c);if(info)return info}
  if(c.action==='shift')return {name:'Shift',value:mapping?'Cancel':shifted?'On':'Off',
    help:mapping?'Cancel the assignment.':'Encoder 4 switches between '+slotName(pageKeys()[3])+' and '+slotName(pageKeys()[4])+'. Tap to latch or hold for a temporary change. A page change resets Shift.'};

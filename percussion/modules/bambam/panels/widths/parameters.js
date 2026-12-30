@@ -67,9 +67,9 @@ const cvInputs={a1:'A SWP',b0:'V/OCT',b1:'GAP',b2:'B ATTACK','0scan.start':'A PO
 const mapLocation=k=>{
  if(k.endsWith('fxSide'))return 'Side ×2 E'+(+k[0]+1);
  const fixed={'@stereoFX':'Stereo FX switch','@sagLink':'Side ×2 E4','1subLevel':'Output · Sub Level','1anchor':'B · Shape ⇧4',s1:'Output · FX Detune',s0:'Output · Width',
-   '@bpm':'Shape ×2 E1','@profile':'Shape ×2 E2',r5:'Shape ×2 E3',
+   '@bpm':'Shape ×2 E1 · C ×3','@profile':'Shape ×2 E2 · C ×3',r5:'Shape ×2 E3 · C ×3',
    '@fonderie':'Fold switch','@splitGrind':'Grind switch','@sagRoute':'SAG switch'};
- if(fixed[k])return fixed[k]+(k==='s0'?' · Shape ×2 E4':k==='s1'?' · Shape ×2 ⇧4 · Side ×2 ⇧4':'');
+ if(fixed[k])return fixed[k]+(k==='s0'?' · Shape ×2 E4 · C ×3':k==='s1'?' · Shape ×2 ⇧4 · C ×3 · Side ×2 ⇧4':'');
  if(k==='f5'||k==='g5')return (k==='f5'?'Fold':'Grind')+' Level pot';
  if(/^[frgh]/.test(k))return ({f:'Classic',r:'Fonderie',g:'Classic',h:'Split'})[k[0]]+' · '+defs[k].label+' pot';
  if(sagKeys.includes(k))return k===sagKeys[0]?'SAG pot · Play ×2 E1':'Time pot · Play ×2 E2';

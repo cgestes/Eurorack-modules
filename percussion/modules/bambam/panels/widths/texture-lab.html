@@ -1,0 +1,25 @@
+<dialog id="textureLab" aria-labelledby="texTitle">
+  <div class="txBar">
+   <h2 id="texTitle"><span>C</span> Texture</h2>
+   <div class="txNav">
+    <button id="txPrev" aria-label="Previous texture patch">‹</button>
+    <select id="txPatch" aria-label="Texture patch"></select>
+    <button id="txNext" aria-label="Next texture patch">›</button>
+   </div>
+   <button id="txPanel" aria-label="Return to panel">Panel ↗</button>
+  </div>
+  <div class="txListen">
+   <button id="txLoop">▶ Loop</button><button id="txHit">Hit</button>
+   <canvas id="txWave" width="1000" height="112" aria-label="Output Mid and Side waveforms"></canvas>
+   <div class="txCompare"><button id="txOriginal">A · Bypass</button><button id="txEdit">B · Edited</button></div>
+  </div>
+  <div class="txWork">
+   <div id="txModules"></div>
+   <section id="txEditor">
+    <div class="txTitle"><h3></h3><span></span></div>
+    <div id="txFields"></div>
+    <p id="txHint"></p>
+   </section>
+  </div>
+  <div class="txStrip"><span id="txState"></span><button id="txFX"></button><button id="txMono">Mono</button><button id="txReset">Recall</button></div>
+</dialog>

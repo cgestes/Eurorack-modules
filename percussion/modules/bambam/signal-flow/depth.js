@@ -36,27 +36,32 @@ function voiceMap(i,state){
  ][i];
  const scan=c?'':get('shape')==='Brown Noise'?'Brown Noise · scan its own frames':
    get('scan.mode')==='Hold'&&number(i+'scan.start')===0?get('shape'):get('shape')+' → '+get('scan.target');
- const source=c?'Partial ratios '+({Twin:'1, 1.467',Bell:'1, 2.01, 3.76',Plate:'1, 1.59, 2.71',Spring:'1, 1.071, 2.49'})[get('shape')]:
+ const modal=c&&get('material')!=='Classic',air=c&&v.air;
+ const source=modal?'Eight damped modes per head · Damping '+get('damping')+' · Inharm '+get('inharm')+'. A strike and 2.5 ms of filtered noise excite the bank.':c?'Partial ratios '+({Twin:'1, 1.467',Bell:'1, 2.01, 3.76',Plate:'1, 1.59, 2.71',Spring:'1, 1.071, 2.49'})[get('shape')]:
    scan+' · '+get('scan.mode')+' from '+get('scan.start')+(get('scan.mode')==='Hold'?'':' to '+get('scan.end')+' in '+get('scan.time'));
  const start=series(card('ctrl',src,b?'Trigger → Gap → pitch':c?'Trigger → Delay':'Trigger → pitch sweep',timing,on),
-   card('m',src,c?get('shape')+' resonators':'Wavetable per head',source,on&&!v.noiseOnly),
+   c&&card('ctrl',src,'Variation '+get('vary'),'Each new hit can change strike level, pitch, noise grain, mode spacing and decay. The clock stays fixed.',on&&!!number('2vary')),
+   card('m',src,c?(modal?get('material'):get('shape'))+' resonators':'Wavetable per head',source,on&&!v.noiseOnly),
    card('m',shape,'Stack '+get('stack')+' · Pre-fold '+get('fold'),(v.stack?get('count')+' heads at up to '+get('cents'):'Centre head only')+'. Pre-fold acts per head before summing.',on&&!v.noiseOnly));
- const noise=c&&series(card('m',src,get('color')+' noise · '+param(1),'Seeded burst. This source is independent of the pitched Brown Noise table.',on&&!!number('c1')),
+ const noise=c&&series(card(air?'lr':'m',src,get('color')+' noise · '+param(1),'Seeded burst. This source is independent of the pitched Brown Noise table.',on&&!!number('c1')),
+   card(air?'lr':'m',src,'Air side '+get('noiseSide'),'Two seeded noise streams form a centre and a difference. Air side sets their balance.',on&&air),
+   card(air?'lr':'m',src,'Filter '+get('filterType')+' · '+get('cutoff'),'Res '+get('qRes')+' · Env '+get('envAmt')+' · '+get('envTime')+'. The sweep starts at C Delay.',on&&!!number('c1')&&get('filterType')!=='Off'),
    card('ctrl',shape,'Noise envelope','Attack '+value('2+attack')+' · Curve '+value('2+curve')+' · Tail '+value('2+tail')+' · Rattle '+value('2+rattle'),on&&!!number('c1')));
  const amp='Decay '+param(3)+' · '+(b?'Attack '+param(2):c?'Metal '+value('2+metal')+' · Close '+value('2+closeat')+' · Choke '+value('2+choke'):'0.28 ms attack');
  const clip='Drive '+get('drive')+' · '+get('clip');
  const anchor=b&&value('1anchor')==='On';
- const mid=series(card('m',shape,'Centre sum m',c?'Normalised resonators × metal mix + centred noise.':'Normalised sum of all heads. Pan does not change m.',on),
+ const mid=series(card('m',shape,'Centre sum m',c?'Normalised resonators × metal mix + the noise centre.':'Normalised sum of all heads. Pan does not change m.',on),
    card('m',shape,clip+' → Level '+param(4),'Envelope × drive(m). '+amp+'.',on),
    b?card('m',shape,'Formants '+value('1+formant'),number('1+formant')?'Two tracking bands → soft clip → blend with centre.':'Bypassed. B keeps its shaped centre.',on):'');
- const diff=series(card('side','spread','Spread '+get('pan')+' → p','Signed pan weights on the extra heads only.'+(c?' Noise has no pan term.':''),on&&v.stack&&!!number(i+'pan')),
-   card('side',shape,'Unison difference U','½ [drive(m + p) − drive(m − p)] × envelope × Level. '+(b?'Skips formants and Clean Sub.':'Uses the same Drive curve as the centre.'),on&&v.stack&&!!number(i+'pan')));
+ const diff=series(card('side','spread','Spread '+get('pan')+(air?' + Air side':'')+' → p','Signed pan weights on the extra heads.'+(air?' Add the independent noise difference before Drive.':''),on&&(air||v.stack&&!!number(i+'pan'))),
+   card('side',shape,air?'Stack + noise difference U':'Unison difference U','½ [drive(m + p) − drive(m − p)] × envelope × Level. '+(b?'Skips formants and Clean Sub.':'Uses the same Drive curve as the centre.'),on&&(air||v.stack&&!!number(i+'pan'))));
+ const modulation=c?card('ctrl',shape,get('modType')+' · '+get('modSource')+' · '+get('modDepth'),(get('modSource').endsWith('sine')?'Pitch-tracking sine at '+get('modRatio')+'. ':'Actual shaped voice. B taps before Clean Sub. ')+'FM moves metal pitch. Ring and AM multiply both sums before Drive.',on&&get('modType')!=='Off'&&!!number('2modDepth'))+wire():'';
  const sourcePair=parallel([mid,diff],true,false);
  const drySource=anchor?'V = sine + HP₂(HP₁(B − sine)). Both high-pass stages run at 155 Hz.':'V = '+l+' centre after local processing.';
  const phaseBranch=series(card('m','widen','Copy of V before Dry','Two 150 Hz high-pass sections → all-pass at 250, 700, 2k and 5.6k Hz.',v.widen),
    card('side','widen','Side Drive '+get('sideDrive')+' → Widen '+get('widen'),'Shape the phase copy, scale it, then apply Dry '+percent(v.dry)+'%.',v.widen));
  return intro('64 HP / mono FX · '+(on?'voice on':'voice silent'),tabs[k], 'Follow the two sums separately. The centre feeds the jack, dry copy and effects. Spread has its own difference signal.')+
-   flow((c?parallel([start,noise],false,true):start+wire())+card('m',src,c?'Metal + air · split the sums':'Split the stack into two sums','Each head contributes to m. Only extra heads can contribute to p.',on)+
+   flow((c?parallel([start,noise],false,true):start+wire())+modulation+card('m',src,c?'Metal + air · split the sums':'Split the stack into two sums',air?'The independent noise stream also feeds p.':'Each head contributes to m. With Air side off, only extra heads can contribute to p.',on)+
    sourcePair+'<div class="branchLabel">From the mono centre · three parallel taps</div>'+
    parallel([card('m','tap'+i,l+' OUT','Before Dry and FX'+(b?' and before Clean Sub.':'.'),on),
      card('m',mix,'Fold '+gains(i)[1]+'%','Mono send to F.',!!gains(i)[1]),
@@ -72,7 +77,7 @@ function voiceMap(i,state){
      'Extra heads start at fixed phase offsets. Each weighs 0.008 × Stack in percent. Within a pair, the two pitch offsets have opposite signs. Spread alternates the pan direction between pairs. Normalisation divides by √(1 + number of extras × weight²). Spread scales signed pan weights and never moves the centre head.',
      'At Drive zero, '+['A uses tanh(2.4x).','B passes the input.','C uses tanh(1.7x).'][i]+' Drive blends toward hard clip, asymmetric diode, gated fuzz or warm saturation with a square-root blend.',
      b?'With Glide or Legato the four-beat audition changes pitch at 1 and 2.5 beats after trigger. Glide restarts the envelope, Legato maintains it. Formants morph through U, O, A, E and I after Level.':
-     c?'Noise colour is Tuned band-pass, White low-pass, Pink octave poles or Brown leaky integration. Metal and air have independent envelope weights before the shared Drive. Close attenuates both. At 100% noise only the phase copy creates local width.':
+     c?'Noise colour is Tuned band-pass, White low-pass, Pink octave poles or Brown leaky integration. Metal and air have independent envelope weights before the shared Drive. Close attenuates both. At 100% noise both Air side and Widen can still create local width.':
      'Pitch Decay controls the exponential sweep. Decay controls amplitude. Hold freezes Position, a one-way scan stops at End and Return scans back.')+links('fold','grind','output','stereo');
 }
 function lever(k,title,choices){
@@ -132,7 +137,7 @@ function effectMap(f,state){
 }
 function outputMap(state){
  const phase=card('side','widen','Widen × Dry','Per voice, 150 Hz high-pass pair → four all-pass stages → Side Drive → Widen. Sum weighted copies.',state.widen);
- const stack=card('side','spread','Spread × Dry','Sum weighted differences U. The read position compensates 600 samples, fading in over 2.5 ms.',state.spread);
+ const stack=card('side','spread',state.voices[2].air?'Spread + Air side × Dry':'Spread × Dry','Sum weighted differences U. The read position compensates 600 samples, fading in over 2.5 ms.',state.spread);
  const shift=series(card('m','wet','FX = F + G','Tap after return levels, before the final mix.',state.wet),
     card('side','detune','FX Detune '+value('s1'),'0.60 × (down − up). Offset = larger of 8 ms or 1.2% of the render. Even 0 ct can widen.',state.wet));
  const mid=series(card('m','mid','Mid = weighted Dry + B correction + F + G','Coefficients A 0.93, B 0.84, C 0.52. With Clean Sub, B correction is 0.84 × (Sub Level − Dry gain) × sine.'),
@@ -190,7 +195,8 @@ function studyReadout(){
  const db=v=>v.toFixed(2)+' dB';
  const href='bambam-stereo.html?audio=phone'+(data.wet&&result?'&amp;patch='+(patch+1)+'&amp;route='+experiment+'&amp;balance='+(full?'wet':'factory'):'');
  const live='bambam-widths.html?stereo=1'+(full?'&amp;wet='+letters[data.lane]:'')+'#'+original.slug;
- const buttons='<div class="study-links"><button data-case="factory">Factory</button>'+
+ const textureLink=patch>=128?'<a href="bambam-widths.html?texture=1#'+original.slug+'" target="_blank" rel="noopener">Play Texture ↗</a>':'';
+ const buttons='<div class="study-links">'+textureLink+'<button data-case="factory">Factory</button>'+
    (data.wet?'<button data-case="wet">'+letters[data.lane]+' full Dist</button>':'<button data-case="example">Try Chromium at full Dist</button>')+
    '<a href="'+href+'" target="_blank" rel="noopener">'+(data.wet&&result?'Hear this setting':'Listen to six examples')+' ↗</a>'+
    (result&&twin()?'<a class="live" href="'+live+'" target="_blank" rel="noopener">Play &amp; edit Stereo FX ↗</a>':'')+'</div>';
@@ -207,7 +213,7 @@ function stereoMap(state){
  const {voices,mix,f,g,wet}=state;
  const gainsAt=i=>keep?Math.max(...mix[i]):mix[i][0];
  const gainsText=voices.map((_,i)=>letters[i]+' '+percent(gainsAt(i))+'%').join(' · ');
- const spreadAt=i=>voices[i].stack&&number(i+'pan')>0;
+ const spreadAt=i=>voices[i].air||voices[i].stack&&number(i+'pan')>0;
  const localActive=voices.some((v,i)=>gainsAt(i)&&(spreadAt(i)||number(i+'widen')));
  const stereoInput=voices.some((v,i)=>(mix[i][1]&&f||mix[i][2]&&g)&&(spreadAt(i)||number(i+'widen')));
  const enabled=stereoInput&&dual;
@@ -236,7 +242,7 @@ function stereoMap(state){
  return intro('Stereo lab / '+(keep?'offline experiment':dual?'Stereo FX on':'Stereo FX off'),heading,note)+options+studyReadout()+
   flow(voice+'<div class="branchLabel">Direct path · two independent branches</div>'+
    parallel([card('m','dry','Dry centres × Dry','Add the separate clean sine correction to Mid.'),
-    card('side','local','Local (U + W) × '+(keep?'route trim':'Dry'),gainsText+'. U = Spread, W = phase copy after Side Drive. B uses its dry copy after optional Clean Sub.',localActive)],false,false)+
+    card('side','local','Local (U + W) × '+(keep?'route trim':'Dry'),gainsText+'. U = Spread and C Air side, W = phase copy after Side Drive. B uses its dry copy after optional Clean Sub.',localActive)],false,false)+
    '<div class="branchLabel">Effect path · from the original voice centres</div>'+effects+
    '<div class="branchLabel">Combine direct and effect paths</div>'+
    parallel([card('m','mid','Mid M',middle),card('side','width','Side S',side+' Bass cut → trim → Width '+value('s0')+'.',!!number('s0')&&(localActive||wet))],false,true)+
@@ -244,7 +250,7 @@ function stereoMap(state){
   '<p class="plan"><b>Integration</b> · '+esc(integration)+'</p>'+
   info('What changed in the prototype?','Parallel width uses max(Dry, Fold, Grind) for each voice. It never feeds Side into a nonlinear shared processor. Stereo distortion forms independent sends for each channel. The fourth lever selects Mono FX or Stereo FX in the live player. Parallel width is only available in the listening study.',
   'For stereo distortion, keep the direct dry weighting on both U and W. The sends use a separate pre-anchor phase copy. The wet difference enters with the normal Widen timing. The original FX Detune runs on the wet average. The final Side high-pass, headroom trim and Width remain common.',
-  'Across the 128 factory hits, Parallel width preserved Mid exactly. Stereo distortion changed it on '+study.filter(row=>row.factory[2][1]!=null).length+' patches. Changes to the centre can reach the bass even though the final Side filter still rejects low frequencies.',
+  'Across the 140 factory hits, Parallel width preserved Mid exactly. Stereo distortion changed it on '+study.filter(row=>row.factory[2][1]!=null).length+' patches. Changes to the centre can reach the bass even though the final Side filter still rejects low frequencies.',
   'A real-time build needs a CPU and memory benchmark at maximum stack and both wet buses, gain matching, mono and bass tests, and an explicit policy for mono inserts and F/G outputs. The live player shares the oscillators and envelopes across channels. The comparison renders two complete passes independently.')+
   links('output','fold','grind');
 }

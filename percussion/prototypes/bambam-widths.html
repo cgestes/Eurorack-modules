@@ -605,6 +605,103 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
  .matrixSheet .footnote{border-top:.25mm solid #9fa9a7;padding-top:4mm}
  .matrixSheet .face{display:block;width:100%;height:128.5mm}
 }
+#textureOpen{color:#143f36;background:#d3f0e5;border-color:#427767}
+.stage #textureOpen{color:#8ce5c8;background:#183731}
+#textureLab{--a:#87e2c6;--b:#ffcf77;--line:#364644;--muted:#aac1bb;background:#101818;color:#f1f1e7;border:1px solid #45635d;box-shadow:0 20px 70px #000b;border-radius:13px;width:min(890px,96vw);max-width:96vw;max-height:94dvh;padding:20px;box-sizing:border-box;font:14px/1.35 system-ui,sans-serif;overscroll-behavior:contain;color-scheme:dark;touch-action:manipulation}
+#textureLab::backdrop{background:#050a0adc}
+#textureLab :is(button,select){border-radius:6px;border:1px solid var(--line);font:600 14px system-ui;min-height:40px;padding:0 13px;background:#1f2c2b;color:inherit;white-space:nowrap;cursor:pointer}
+#textureLab :is(button,select):hover{border-color:var(--a)}
+#textureLab :focus-visible{outline:2px solid var(--b);outline-offset:1px}
+#textureLab [aria-pressed=true]{color:#10221f;background:var(--a);border-color:var(--a)}
+#textureLab :is(.txBar,.txListen,.txNav,.txCompare,.txStrip,.txTitle){display:flex;align-items:center;gap:8px}
+#textureLab .txBar{justify-content:space-between}
+#texTitle{font:bold 23px/1 system-ui;margin:0;letter-spacing:-.7px;white-space:nowrap;color:inherit}
+#texTitle span{display:inline-block;background:var(--a);color:#15201e;font:800 21px/32px system-ui;padding:0 10px;margin-right:5px;clip-path:polygon(0 0,85% 0,100% 100%,15% 100%)}
+#textureLab .txNav{min-width:0;gap:4px;flex:0 1 350px}
+#textureLab .txNav button{font-size:22px;min-width:40px}
+#textureLab #txPatch{min-width:0;width:100%;font-size:16px}
+#textureLab .txListen{padding:14px 0}
+#textureLab #txLoop{background:var(--b);border-color:var(--b);color:#171a18;min-width:84px}
+#textureLab .txCompare{gap:4px}
+#textureLab #txOriginal[aria-pressed=true]{background:var(--b);border-color:var(--b)}
+#txWave{display:block;width:1px;flex:1;min-width:0;height:54px;background:#081211;border-radius:6px}
+#textureLab .txWork{display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px}
+#txModules{display:grid;gap:5px}
+#txModules>div{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+#txModules>div.active{border-color:var(--a);background:#193831}
+#txModules button{background:transparent;padding:0 10px;height:100%;min-height:51px;text-align:left;flex:1;border:0}
+#txModules button small{color:var(--a);margin-right:9px;font:12px var(--mono,monospace)}
+#txModules .txEnable{flex:none;padding:0 8px;min-width:44px;text-align:center;color:#8da39d;font:600 11px var(--mono,monospace);text-transform:uppercase}
+#txModules .txEnable[aria-pressed=true]{color:var(--a);background:#224d41;border-color:transparent}
+#txEditor{display:flex;flex-direction:column;background:#162121;padding:16px 21px;border-radius:8px;border:1px solid var(--line);margin:0;min-width:0}
+#txEditor h3{margin:0;font:650 20px system-ui;letter-spacing:-.5px}
+#textureLab .txTitle{align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.txTitle span{color:var(--a);font:12px var(--mono,monospace)}
+#txFields{display:grid;grid-template-columns:1fr 1fr;gap:9px 22px}
+#txFields label{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--muted);gap:0;min-width:0;font-size:13px}
+#txFields label>span{display:flex;width:100%;justify-content:space-between;align-items:baseline}
+#txFields output{font:600 14px var(--mono,monospace);color:var(--b)}
+#txFields :is(select,input){width:100%;margin:1px 0 0;accent-color:var(--a);min-width:0}
+#txFields input{height:30px;cursor:pointer}
+#txFields select{min-height:32px;padding:0 6px}
+#txHint{color:#c6d9d4;font-size:13px;margin:auto 0 0;padding-top:10px;line-height:1.45}
+#textureLab .txStrip{margin-top:14px}
+#txState{flex:1;color:var(--muted);font:12px/1.4 var(--mono,monospace)}
+#textureLab .txStrip button{font-size:13px;min-height:36px}
+@media(max-height:540px) and (orientation:landscape),(max-width:790px){
+ #textureLab{width:min(920px,99vw);max-width:99vw;padding:9px 12px;max-height:99dvh;border-radius:8px}
+ #textureLab :is(button,select){font-size:12px;min-height:34px;padding:0 9px}
+ #texTitle{font-size:18px}
+ #texTitle span{font-size:16px;line-height:26px}
+ #textureLab .txNav{flex-basis:45%}
+ #textureLab .txListen{padding:6px 0}
+ #txWave{height:36px}
+ #textureLab .txWork{grid-template-columns:198px minmax(0,1fr);gap:8px}
+ #txModules button{min-height:38px;padding:0 7px}
+ #txModules .txEnable{min-width:37px}
+ #txModules button small{margin-right:5px;font-size:10px}
+ #txEditor{padding:9px 12px}
+ #txEditor h3{font-size:16px}
+ #textureLab .txTitle{margin-bottom:5px}
+ #txFields{gap:3px 14px}
+ #txFields input{height:23px}
+ #txFields select{min-height:26px}
+ #txHint{font-size:12px;line-height:1.3;padding-top:6px}
+ #textureLab .txStrip{margin-top:6px}
+ #textureLab .txStrip button{min-height:32px}
+ #txState{font-size:10px}
+}
+@media(max-width:600px){
+ #textureLab{width:98vw;padding:12px 9px}
+ #textureLab .txBar{flex-wrap:wrap}
+ #textureLab .txNav{order:3;flex:1 0 100%}
+ #textureLab .txWork{grid-template-columns:minmax(0,1fr)}
+ #txModules{display:flex;flex-wrap:wrap;gap:5px}
+ #txModules>div{flex:auto}
+ #txModules button{font-size:12px;padding:0 5px}
+ #txModules button small{display:none}
+ #textureLab :is(.txCompare,.txListen,.txStrip){gap:4px}
+ #textureLab .txStrip{flex-wrap:wrap}
+ #txState{flex:1 0 100%}
+ #textureLab .txListen button{padding:0 6px;min-width:34px}
+ #textureLab .txTitle span{font-size:10px}
+ #txFields select{font-size:16px;min-height:37px}
+ #txFields input{height:34px}
+}
+
+@media(orientation:landscape) and (max-height:355px) and (min-width:601px){
+ #textureLab{padding:5px 9px}
+ #textureLab .txListen{padding:4px 0}
+ #txModules button{min-height:32px}
+ #txEditor{padding:5px 9px}
+ #txEditor .txTitle{margin:0}
+ #txFields label{font-size:11px}
+ #txFields input{height:20px}
+ #txFields select{min-height:23px}
+ #txHint{font-size:11px;padding-top:2px}
+ #textureLab .txStrip{margin-top:4px}
+ #textureLab .txStrip button{min-height:30px}
+}
 </style>
 </head>
 <body><main>
@@ -629,7 +726,7 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
  <button class="stageOnly" id="prevPatch" aria-label="Previous patch">‹</button>
  <div class="patchName"><select id="preset" aria-label="Set all controls to a reference sound" title="Browser reference · repositions all knobs"></select><span id="tempo"></span></div>
  <button class="stageOnly" id="nextPatch" aria-label="Next patch">›</button></div>
-<button id="strike">HIT</button><button id="repeat" aria-pressed="false">▶︎ Loop</button><label>VOL<input id="vol" type="range" min="0" max="100" value="28" aria-label="Monitor volume"></label>
+<button id="textureOpen" aria-haspopup="dialog">Texture</button><button id="strike">HIT</button><button id="repeat" aria-pressed="false">▶︎ Loop</button><label>VOL<input id="vol" type="range" min="0" max="100" value="28" aria-label="Monitor volume"></label>
 </div><div class="toolset">
 <button id="mono" aria-pressed="false">Mono</button><button id="reset">Reset</button><button id="link" aria-pressed="true">Fracas linked</button><button id="plugs" aria-pressed="false">Plug test</button><button id="zoom" aria-pressed="false">Enlarge</button><button id="print">Print 1:1</button>
  <button class="stageOnly" id="expandStage" aria-label="Hide browser controls" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></button>
@@ -676,7 +773,7 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
   <p id="hint"></p>
 </div>
 <details id="parameterMap"><summary id="parameters">Parameter map · 64 HP</summary>
-<p>Choose an M pot or Play encoder, then assign a parameter. Assignments follow you across patches. The Fold, Grind, SAG and Stereo FX switches always set their own modes. E1–E4 are the encoders and ⇧4 means Shift + encoder 4. Press <b>Shape twice</b> for Setup. E1 sets Tempo, E2 and E3 adjust Fonderie Profile and Bite Cut, E4 sets Width and ⇧4 sets FX Detune. Press <b>Side twice</b> for A, B and C FX Side and SAG Link. On this page ⇧4 adjusts FX Detune. Stereo FX off keeps these four values parked. Each effect shares five knob positions between its two versions. Jack labels show proposed inputs.</p>
+<p>Choose an M pot or Play encoder, then assign a parameter. Assignments follow you across patches. The Fold, Grind, SAG and Stereo FX switches always set their own modes. E1–E4 are the encoders and ⇧4 means Shift + encoder 4. Press <b>Shape twice</b> on A or B, or three times on C, for Setup. E1 sets Tempo, E2 and E3 adjust Fonderie Profile and Bite Cut, E4 sets Width and ⇧4 sets FX Detune. Press <b>Side twice</b> for A, B and C FX Side and SAG Link. On this page ⇧4 adjusts FX Detune. Stereo FX off keeps these four values parked. Each effect shares five knob positions between its two versions. Jack labels show proposed inputs.</p>
 <div class="mapTools">
   <input id="findParameter" type="search" aria-label="Filter parameters" placeholder="Find a parameter">
   <select id="parameterSection" aria-label="Filter section"><option value="">All sections</option></select>
@@ -693,6 +790,8 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
 <p>On Tune, turn encoder 4 for B Gap. Tap <b>Shift</b> at the lower left and the fourth readout turns amber for C Delay. Tap again or change pages to return. You can also hold Shift while turning. On every page the first three controls stay put. On Play, Shift + 4 recalls your fifth assignment.</p>
 <p>Press Loop to play or use the spacebar for one trigger. Switch between <b>Staggered · 10 mm</b> and <b>Grid · 11 mm</b> while a loop plays. On those nine-send layouts, try B Pre-fold, then reach across Dry C to Fold A. The staggered version opens the gap there from 6.64 to 9 mm. SAG and Time keep their 13 mm caps. Both layouts use 10 mm encoder caps. Print 1:1 follows your selection.</p>
 <p><b>Blend · two knobs per voice.</b> In Strips, all pots and encoders have 10 mm caps. The right column of each voice sits 4.5 mm higher. That leaves 9.1 mm between rows and 9.77 mm within each pair. Select a letter beside the screen to edit that voice. Follow the colour past Drive and Level to the two balances, then step right to the keys. ON switches the whole voice. FX beside it switches the processing. Turn Dry / Dist from dry through both to distortion only. Turn Fold / Grind from Fold through both to Grind. At noon both sides are full, which can get louder. These controls feed the shared processors. Tap FX for dry only and again to restore the mix. Press Play twice for the common trims in the former Dry slots. A mapped Dry trim controls the common trim in Blend.</p>
+<p><b>Texture.</b> Use Texture in the toolbar, or More → Texture on a phone. Choose one of <a href="?texture=1#guillotine">12 studies</a>, then tap Loop. A bypasses all five new stages at once. B restores your edits. Each On key toggles a single stage. Panel keeps your edited sound. Recall reloads the factory patch.</p>
+<p>Select C and press <b>Voice twice</b> for Material, Damping, Inharm and Vary. Press <b>Shape twice</b> for the noise filter, and use Shift + 4 for its sweep time. Press <b>Tune twice</b> for cross-modulation. On C’s <b>Side</b> page, Shift + 4 sets Air side. The two sine sources follow pitch. A audio and B audio use the actual voices at their own pitch.</p>
 <p><b>Stereo FX.</b> Use the fourth lever between SAG and Time, or the button below the panel. Press Side twice to set how much of each voice’s Spread and Widen reaches both distortion buses. SAG Link blends independent left and right gains toward a shared gain driven by the louder input on each bus. Try <a href="?stereo=1#chromium">Chromium</a> and sweep Link from 0 to 100%. Mono monitors the resulting centre. Loading a factory patch restores mono sends.</p>
 <p><b>Sub Level.</b> Try Frenchcore with B Dry / Dist fully clockwise. The first pot under Output controls the clean mono sine independently of the distortion. It follows B pitch, glide, envelope, Level and ON. Turn it to zero to hear the processing alone. For the uncorrected B signal on Dry, choose B → Shape → Shift + 4 and turn Clean sub off. Raising Sub Level turns it back on. Width affects the stereo image above the bass. Tap Mono to check the sum.</p>
 <p><b>Try the three route layouts.</b> Arches puts the switches above each bank. Weave alternates the height of each key and gain knob. Keypad puts all three B switches side by side, with A above and C below. The nine sends have 8 mm caps. The compact two-row C option also uses smaller voice knobs.</p>
@@ -719,6 +818,32 @@ The browser shows a vector preview. Verify pixel legibility, wiring, FFC bends a
 <div id="macros"></div><div id="patches"></div><button id="defaults">Restore factory assignments</button>
 </details>
 </main>
+<dialog id="textureLab" aria-labelledby="texTitle">
+  <div class="txBar">
+   <h2 id="texTitle"><span>C</span> Texture</h2>
+   <div class="txNav">
+    <button id="txPrev" aria-label="Previous texture patch">‹</button>
+    <select id="txPatch" aria-label="Texture patch"></select>
+    <button id="txNext" aria-label="Next texture patch">›</button>
+   </div>
+   <button id="txPanel" aria-label="Return to panel">Panel ↗︎</button>
+  </div>
+  <div class="txListen">
+   <button id="txLoop">▶︎ Loop</button><button id="txHit">Hit</button>
+   <canvas id="txWave" width="1000" height="112" aria-label="Output Mid and Side waveforms"></canvas>
+   <div class="txCompare"><button id="txOriginal">A · Bypass</button><button id="txEdit">B · Edited</button></div>
+  </div>
+  <div class="txWork">
+   <div id="txModules"></div>
+   <section id="txEditor">
+    <div class="txTitle"><h3></h3><span></span></div>
+    <div id="txFields"></div>
+    <p id="txHint"></p>
+   </section>
+  </div>
+  <div class="txStrip"><span id="txState"></span><button id="txFX"></button><button id="txMono">Mono</button><button id="txReset">Recall</button></div>
+</dialog>
+
 <dialog id="reader" aria-label="Expanded scope">
 <svg viewBox="0 0 760 432" xmlns="http://www.w3.org/2000/svg"></svg>
 <div class="row"><button id="nextView">View ↻</button><div class="toolset"><button id="scopeHit">HIT</button><button id="scopeLoop" aria-pressed="false">▶︎ Loop</button><button id="shut">Close</button></div></div>
@@ -989,8 +1114,8 @@ function soundBrowser({current,connect,pause,resume,load}){
  document.body.append(popup);
  const find=q=>popup.querySelector(q);
  const list=find('.s-list'),search=find('input'),only=find('#onlyLimits'),loopBtn=find('#s-loop');
- let chosen,preview,group='All',limited=false,repeat=false,master,interrupted=false,request=0;
- const families=['All','Frenchcore','Gabber','Brostep','Dubstep','Hats','Cymbals','Drums','Originals'];
+ let chosen,preview,auditionHit=0,group='All',limited=false,repeat=false,master,interrupted=false,request=0;
+ const families=['All','Texture','Frenchcore','Gabber','Brostep','Dubstep','Hats','Cymbals','Drums','Originals'];
  for(const name of families){
    const b=document.createElement('button');b.textContent=name;b.dataset.family=name;
    b.onclick=()=>{group=name;filter()};
@@ -1038,7 +1163,13 @@ function soundBrowser({current,connect,pause,resume,load}){
      if(!interrupted){pause();interrupted=true}
      if(master.context.state!=='running')await master.context.resume();
      if(token!==request||!popup.open)return;
+     const sample=patchAt(chosen);
+     if(varies(sample)){
+       sample.textureHit=++auditionHit;
+       preview=renderMix(sample,{cycle:loop});
+     }
      audition.play(master,preview.left,preview.right,loop,false);
+     if(loop)variableLoop(audition,master,sample,false);
      loopState(loop);
    }catch(e){silence();find('footer').textContent='Playback failed. '+e.message}
  }
@@ -1821,12 +1952,77 @@ function loadHardPatch(p,s){
   for(const key of ['sag','sagUs','sagRoute','profile'])if(key in s)p[key]=s[key];
   p.mods={...motionDefaults(),...s.mods};
   p.channels[1].subLevel=s.sub;
+  if(s.tex)Object.assign(p.channels[2],s.tex);
   linkFracasPots(p);
   return p;
 }
 
 const firstHardBank=banks.length+studies.length;
+// Browser-only studies. Leave the 128 MIDI programs and bench bank in place.
+// One new block per pair, then two patches with the complete chain.
+function textureBanks(){
+  return [
+    ['Texture','Air & metal',[
+      {name:'Guillotine',bpm:204,c:[3500,96,0,68,94,'Twin',{color:'White'}],
+       tex:{filterType:2,cutoff:1850,qRes:80,envAmt:53,envTime:15},stereo:[74,0],
+       tip:'A closed hat falls from the top octave into a narrow whistle. Reverse Env to make it rise.'},
+      {name:'Vapeur',bpm:172,c:[1450,94,12,250,93,'Plate',{color:'Pink',widen:54}],
+       mods:{attack:38,tail:115,metal:28},tex:{filterType:1,cutoff:11500,qRes:69,envAmt:-87,envTime:75},stereo:[94,0],
+       tip:'A pink noise wash opens slowly. Cutoff sets where it ends. Shorten Env time for an earlier burst.'},
+      {name:'Porcelaine',bpm:126,c:[936,8,0,295,91,'Bell',{widen:29}],
+       tex:{material:2,inharm:50,damping:13},stereo:[63,0],
+       tip:'Strike the rim of a glass. Turn Inharm down to hear the partials lock to a harmonic series.'},
+      {name:'Ferraille',bpm:185,c:[480,29,0,245,88,'Spring',{voices:[3,42,26,88],g:42,sat:['Diode',13]}],
+       tex:{material:7,inharm:83,damping:44},grind:[47,66,1820,42,8200,26],stereo:[84,8],
+       tip:'A low sheet of loose scrap through Grind. Compare Chain with Steel, then raise Damping.'}
+    ]],
+    ['Texture','Cross & space',[
+      {name:'Rotor',bpm:146,a:[56,212,7,82,60,'Sine'],
+       b:[44,9,10,295,84,'Saw',{fold:16,sat:['Warm',22],dry:65}],sub:62,
+       c:[1160,32,41,278,96,'Spring',{color:'Pink',g:46}],grind:[34,28,2320,40,6300,26],
+       tex:{modSource:0,modType:2,modDepth:100},stereo:[65,6],
+       tip:'The shaped B saw multiplies the metal tail. Move B Gap beyond the strike to cut a hole in it.'},
+      {name:'Torsion',bpm:202,a:[57,325,15,113,91,'Triangle',{g:34}],sub:0,
+       c:[1970,12,0,121,90,'Plate',{f:44,widen:23}],fx:[28,28,-5,2370,20,30],
+       tex:{modSource:3,modType:3,modDepth:84,modRatio:4},stereo:[78,4],
+       tip:'A pitch-tracking sine bends C through the punch. Change Ratio from 2× to ½× for a slower tearing sound.'},
+      {name:'Poussiere',bpm:190,c:[2910,100,0,81,92,'Twin',{color:'White'}],
+       tex:{noiseSide:100},stereo:[100,0],
+       tip:'Two independent noise components make a short hat. Widen, Stack and the effects are silent. Compare with Mono.'},
+      {name:'Embruns',bpm:132,c:[1640,94,0,296,87,'Plate',{color:'Tuned'}],
+       mods:{attack:76,tail:124,metal:32},tex:{noiseSide:82},stereo:[96,0],
+       tip:'A delayed, wide cymbal swell. Sweep Air side while the swell plays, then tune the band with Ring.'}
+    ]],
+    ['Texture','Movement & hybrids',[
+      {name:'Cliquet',bpm:223,c:[1690,19,0,59,95,'Bell',{sat:['Warm',11]}],
+       tex:{vary:80},stereo:[55,0],
+       tip:'Loop the ratchet. The pitch, impact and tail change each time. Set Vary to zero to lock the strike.'},
+      {name:'Braises',bpm:158,c:[2440,91,0,179,93,'Plate',{widen:41,color:'Pink'}],
+       mods:{metal:21,rattle:53},tex:{vary:92},stereo:[83,0],
+       tip:'A loose shaker with a new noise grain on every hit. Turn Variation off to hear the rattle repeat exactly.'},
+      {name:'Forge froide',bpm:202,a:[55,354,11,101,96,'Sine',{sat:['Clip',22],g:73}],
+       b:[48,43,6,155,90,'Triangle',{dry:49,f:83,fold:9}],sub:90,
+       c:[1210,57,4,162,64,'Twin',{color:'White',g:56,f:24}],stereo:[89,9],
+       tex:{filterType:2,cutoff:2160,envAmt:51,envTime:27,qRes:65,material:1,damping:27,inharm:74,
+         modSource:1,modType:1,modDepth:78,noiseSide:78,vary:43},
+       ramp:[44,9,78,980,12,-7],profile:1,fx:[0,0,0,740,0,44],split:[55,800,33,74,8600],grind:[0,0,920,0,7400,27],
+       sag:82,sagUs:5100,sagRoute:2,
+       tip:'Frenchcore. A shakes a steel strike above the offbeat tail. Try Stereo FX and raise SAG Link.'},
+      {name:'Machinerie',bpm:145,a:[52,285,12,115,91,'Sine',{g:65}],
+       b:[42,15,22,319,87,'Saw',{fold:12,f:45,g:24,dry:70}],sub:84,
+       c:[705,37,78,284,82,'Spring',{color:'White',f:62,g:38}],stereo:[92,12],
+       mods:{formant:72,vstart:15,vend:83,vtime:249,resonance:60},
+       tex:{filterType:3,cutoff:1480,envAmt:58,envTime:81,qRes:38,material:4,damping:26,inharm:56,
+         modSource:0,modType:2,modDepth:92,noiseSide:93,vary:63},
+       fx:[34,64,5,1310,30,31],grind:[42,63,760,41,6600,30],sag:66,sagUs:7600,sagRoute:1,
+       tip:'Brostep. The moving B vowel multiplies the springs. Compare Ring with AM and try the full chain in stereo.'}
+    ]]
+  ];
+}
+
 studies.push(...hardBanks());
+const firstTextureSound=(banks.length+studies.length)*4;
+studies.push(...textureBanks());
 const additions=studies.flatMap(([, ,sounds])=>sounds);
 for(const [,name,sounds] of studies){
   bankNames.push(name);
@@ -1896,6 +2092,7 @@ function patchAt(i){
   const p=Object.assign(factoryPatch(i),processorDefaults());
   p.stereoFX=false;p.sagLink=0;
   for(const q of p.channels)q.fxSide=100;
+  Object.assign(p.channels[2],textureDefaults);
   return i>=4*firstHardBank?loadHardPatch(p,additions[i-20]):p;
 }
 function factoryPatch(i) {
@@ -2022,8 +2219,132 @@ function oscillator(shape,phase,step,position=0){
 }
 // Noise runs at the oversampled rate, once per hit, independently of the
 // pitched oscillators. Each render starts with the same seed for comparisons.
-function noiseSource(color,ring){
-  let seed=127;
+// The defaults leave C's original signal path and deterministic seeds intact.
+const textureDefaults={
+  material:0,damping:45,inharm:50,vary:0,
+  filterType:0,cutoff:2300,qRes:48,envAmt:0,envTime:84,
+  modSource:0,modType:0,modDepth:65,modRatio:2,noiseSide:0
+};
+const textureRatios=[.25,.5,1,1.5,2,3,4,8];
+// Each row defines eight modes, their excitation weights and a decay multiplier.
+const materials=[
+  ['Classic'],
+  ['Steel',   [1,1.47,2.44,2.9,3.8,4.52,5.64,6.45], [1,.8,.44,.55,.31,.52,.33,.2],1.3],
+  ['Glass',   [1,2.32,3.04,4.26,4.42,5.86,7.44,8.2],[1,.54,.27,.39,.2,.13,.12,.08],1.65],
+  ['Chain',   [1,1.06,1.72,1.83,2.26,3.65,4.3,5.7],[.52,.62,.75,.9,.57,.45,.32,.28],.47],
+  ['Spring',  [1,1.033,1.088,1.55,2.48,2.62,3.7,4.1],[1,.84,.42,.25,.49,.5,.21,.23],1.05],
+  ['Concrete',[1,1.31,1.48,1.77,2.01,2.26,3.14,4.2],[1,.97,.55,.4,.34,.2,.17,.08],.23],
+  ['Cymbal',  [1,1.4,2.23,3.18,4.39,5.23,6.18,7.9],[.26,.42,.38,.55,.63,.89,.54,.76],.96],
+  ['Scrap',   [1,1.17,1.97,2.38,2.83,3.01,4.63,6.3],[.58,.85,.39,.89,.4,.7,.66,.28],.67]
+];
+function varyTexture(q,hit){
+  let seed=Math.imul((hit||0)+1,0x9e3779b1);
+  function offset(){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    return (seed/2147483648-1)*q.vary*.01;
+  }
+  // Vary the strike and decay inside a fixed beat. Never move A, B or the clock.
+  return {pitch:2**(offset()*.17),level:1+.22*offset(),length:1-.32*Math.abs(offset()),
+    tilt:offset()*.72,drift:offset()*.03,seed:(127+Math.round(offset()*1e8))|0};
+}
+// Zero-delay feedback state variable filter. One coefficient set per L/R pair,
+// with separate integrators and an exponential envelope relative to C Delay.
+function airFilter(q){
+  const k=2**(1-q.qRes*.06),gain=1/Math.sqrt(Math.max(1,1/k));
+  const envStep=Math.exp(-16/(.001*fs*q.envTime));
+  let env=q.envAmt*.05,count=0,a,b,c;
+  function channel(){
+    let z1=0,z2=0;
+    return x=>{
+      const bp=a*z1+b*(x-z2),lp=z2+b*z1+c*(x-z2);
+      z1=2*bp-z1;z2=2*lp-z2;
+      if(q.filterType===1)return gain*lp;
+      if(q.filterType===2)return gain*bp;
+      if(q.filterType===3)return gain*(x-k*bp-lp);
+      return x-k*bp;
+    };
+  }
+  const mid=channel(),side=channel();
+  return frame=>{
+    if((count++&15)===0){
+      const g=Math.tan(Math.PI*clamp(q.cutoff*2**env,45,18000)/fs);
+      a=1/(1+g*(g+k));b=g*a;c=g*b;env*=envStep;
+    }
+    frame.hiss=mid(frame.hiss);
+    frame.diff=side(frame.diff);
+  };
+}
+// One stable, damped complex pole pair per mode. The impulse and a short
+// noise burst excite the material. Modulation changes rotation, never radius.
+function modalHead(q,frame,ratio,phase){
+  const [,partials,weights,life]=materials[q.material];
+  const cos=new Float64Array(8),sin=new Float64Array(8),amp=new Float64Array(8);
+  const x=new Float64Array(8),y=new Float64Array(8),step=new Float64Array(8),loss=new Float64Array(8);
+  const fm=q.modType===3&&q.modDepth;
+  let power=0;
+  for(let j=0;j<8;j++){
+    const r=(j+1)*(partials[j]/(j+1))**(q.inharm*.02)*(1+frame.drift*j/7);
+    const hz=frame.ring*ratio*r;
+    const decay=life*frame.decay*.001/(.28+.055*q.damping*(.22+j*.34));
+    loss[j]=Math.exp(-4/(fs*decay));
+    step[j]=tau*hz/fs;
+    cos[j]=loss[j]*Math.cos(step[j]);sin[j]=loss[j]*Math.sin(step[j]);
+    amp[j]=weights[j]*clamp((17500-hz)/2500);
+    power+=amp[j]**2;
+    x[j]=Math.cos(tau*phase*r);y[j]=Math.sin(tau*phase*r);
+  }
+  const norm=.84/Math.sqrt(Math.max(.12,power));
+  return ()=>{
+    let sum=0;
+    for(let j=0;j<8;j++){
+      if(!amp[j])continue;
+      let c=cos[j],s=sin[j];
+      if(fm){
+        const angle=Math.min(.59,step[j]*frame.scale);
+        c=loss[j]*Math.cos(angle);s=loss[j]*Math.sin(angle);
+      }
+      const re=x[j]+frame.excite;
+      x[j]=c*re-s*y[j];y[j]=s*re+c*y[j];
+      sum+=amp[j]*y[j];
+    }
+    return norm*sum;
+  };
+}
+function textureFrame(q,ring,decay,noise,hit){
+  if(!(q.material||q.filterType||q.modType&&q.modDepth||q.noiseSide||q.vary))return null;
+  const v=q.vary?varyTexture(q,hit):null;
+  const frame={ring:ring*(v?.pitch??1),decay:decay*(v?.length??1),level:v?.level??1,
+    drift:v?.drift??0,scale:1,phase:0,amp:1,excite:0,diff:0,hiss:0};
+  const first=noiseSource(q.color,frame.ring,v?.seed);
+  const second=q.noiseSide?noiseSource(q.color,frame.ring,(v?.seed??127)^0x42c13b69):null;
+  // With independent sources M and S, correlation before drive = 1 - Noise Side.
+  const midGain=Math.sqrt(1-.005*q.noiseSide),sideGain=Math.sqrt(.005*q.noiseSide);
+  const filter=q.filterType&&airFilter(q);
+  const depth=q.modDepth*.01,multiple=textureRatios[q.modRatio];
+  let prev=0,prevS=0;
+  frame.tick=(strike,a,b,phaseA,phaseB,ampA,ampB)=>{
+    // Advance the original noise even through C Delay, exactly like Classic.
+    const m=first(),s=second?second():0;
+    if(strike<0)return;
+    frame.hiss=midGain*(m+(v?.tilt??0)*prev);
+    frame.diff=sideGain*(s+(v?.tilt??0)*prevS);
+    prev=m;prevS=s;
+    if(filter)filter(frame);
+    frame.excite=strike<.0025 ? .026*noise*frame.hiss*(1-strike/.0025) : 0;
+    if(q.modType&&depth){
+      const src=q.modSource===0?b:q.modSource===1?a:q.modSource===2?
+        ampB*Math.sin(tau*phaseB*multiple):ampA*Math.sin(tau*phaseA*multiple);
+      const mod=Math.tanh(2.4*src);
+      if(q.modType===1)frame.amp=1+depth*mod;
+      if(q.modType===2)frame.amp=1-depth+depth*mod;
+      if(q.modType===3)frame.scale=2**(mod*depth*2);
+    }
+    frame.phase+=frame.ring/fs*(frame.scale-1);
+  };
+  return frame;
+}
+
+function noiseSource(color,ring,seed=127){
   function white(){
     seed=(Math.imul(seed,1664525)+1013904223)>>>0;
     return seed/2147483648-1;
@@ -2081,7 +2402,7 @@ function shaper(i,q){
 }
 // Reset every head on the trigger. A follows the integral of the pitch sweep,
 // B starts at Gap, C multiplies the resonant frequencies but leaves noise centered.
-function layer(i,q){
+function layer(i,q,frame=null){
   const ratios=[[],[1],[.39,1],[.23,.59,1],[.16,.41,.69,1]][(q.count-1)/2];
   const heads=[], amount=.008*q.stack, drive=shaper(i,q);
   const phases=[.14,-.18,.39,-.39,-.11,.26,-.32,.095];
@@ -2092,8 +2413,10 @@ function layer(i,q){
     });
   });
   const norm=1/Math.sqrt(1+heads.length*amount*amount);
-  const sample=(t,dt,position)=>{
-    const x=i===2?metal(q.shape,tau*t):scanSample(q,t,dt,position);
+  const modal=frame&&q.material?modalHead(q,frame,1,0):null;
+  if(modal)for(const h of heads)h.modal=modalHead(q,frame,h.r,h.phase);
+  const sample=(t,dt,position,head)=>{
+    const x=modal?head():i===2?metal(q.shape,tau*t):scanSample(q,t,dt,position);
     if(!q.fold)return x;
     const u=x*(1+.06*q.fold);
     return 1-Math.abs(((u+13)%4)-2);
@@ -2103,12 +2426,16 @@ function layer(i,q){
   return (amp,t,dt,seconds,noiseMix=0,noise=0,air=0)=>{
     if(!amp){out.m=out.s=0;return out}
     const position=i===2?0:scanPosition(q.scan,seconds);
-    let m=sample(t,dt,position),s=0;
+    let m=sample(t,dt,position,modal),s=0;
     for(const h of heads){
-      const x=amount*sample(t*h.r+h.phase,dt*h.r,position);
+      const x=amount*sample(t*h.r+h.phase,dt*h.r,position,h.modal);
       m+=x;s+=h.pan*x;
     }
     m=norm*m*(1-noiseMix)+noiseMix*noise+air;s*=norm*(1-noiseMix);
+    if(frame){
+      m*=frame.amp;
+      s=(s+frame.airSide)*frame.amp;
+    }
     out.m=amp*drive(m);
     out.s=s?amp*.5*(drive(m+s)-drive(m-s)):0;
     return out;
@@ -2367,7 +2694,7 @@ function textureMotion(x,length,noiseMix){
     }
     const env=Math.max(noiseMix<1?ring:0,noiseMix>0?air:0);
     if(!env)return [0,0,0];
-    return [env*gate,ring/env*(1-noiseMix),air/env*noiseMix*hiss];
+    return [env*gate,ring/env*(1-noiseMix),air/env*noiseMix*hiss,air/env*noiseMix];
   };
 }
 // 64 HP Stereo FX. Both channels of a bus share the knobs and pitch tracker.
@@ -2453,7 +2780,9 @@ function render(p,external=null,captureLayers=false,cycle=false) {
   const [gain,move,shift,hz,drive,ret]=p.fx;
   const [A,B,C]=p.on.map((on,i)=>on&&(p.solo<0||p.solo===i));
   const moving=B&&vb&&x.slide, extended=C&&vc&&splitTexture(x,noise);
-  const texture=extended?textureMotion(x,dc,noise*.01):null;
+  const frame=C&&vc&&!p.muteTexture&&!p.textureBypass?textureFrame(p.channels[2],fc,dc,noise*.01,p.textureHit):null;
+  const decayC=frame?frame.decay:dc;
+  const texture=extended?textureMotion(x,decayC,noise*.01):null;
   const formants=B&&x.formant?vocalFilter(x):null;
   let cEnd=Math.max(noise<100?dc*x.metal*.01:0,noise>0?dc*x.tail*.01+x.attack:0);
   if(x.closeat)cEnd=Math.min(cEnd,x.closeat+x.choke);
@@ -2462,7 +2791,7 @@ function render(p,external=null,captureLayers=false,cycle=false) {
   const textureCycle=(!A||!va)&&(!B||!vb)?Math.ceil(textureFrames/beatFrames)*beatFrames:0;
   const n=Math.max(moving?beatFrames*4:beatFrames,cycle?textureCycle:textureFrames);
   const period=n/rate;
-  const [aLayer,bLayer,cLayer]=p.channels.map((q,i)=>layer(i,q));
+  const [aLayer,bLayer,cLayer]=p.channels.map((q,i)=>layer(i,q,i===2?frame:null));
   const [ma,mb,mc]=p.channels.map(q=>q.direct?q.levels[0]/100:0);
   const [xa,xb,xc]=p.channels.map((q,i)=>p.send[i]?q.levels[1]/100:0);
   const [ga,gb,gc]=p.channels.map(q=>q.grind?q.levels[2]/100:0);
@@ -2475,7 +2804,7 @@ function render(p,external=null,captureLayers=false,cycle=false) {
   const subDelta=sub.anchor&&sub.subLevel!=null ? sub.subLevel/100-mb : 0;
   const color1=filter('lp',15800,.5412),color2=filter('lp',15800,1.3066);
   const unison=new Float32Array(n);
-  const panActive=p.channels.some(q=>q.count>1&&q.pan&&q.stack&&q.direct);
+  const panActive=!!(frame&&p.channels[2].noiseSide)||p.channels.some(q=>q.count>1&&q.pan&&q.stack&&q.direct);
   const [sa,sb,sc]=p.muteSide?[]:p.channels.map(layerSide);
   const localSide=sa||sb||sc||p.stereoFX?new Float32Array(n):null;
   const sideLP1=filter('lp',15800,.5412),sideLP2=filter('lp',15800,1.3066);
@@ -2489,7 +2818,7 @@ function render(p,external=null,captureLayers=false,cycle=false) {
   const bp=filter('bp',hz,2.1), tone=filter('lp',6800);
   const dcBlock=filter('hp',14), low1=filter('lp',15800,.5412),low2=filter('lp',15800,1.3066);
   const tap1=filter('lp',15800,.5412),tap2=filter('lp',15800,1.3066);
-  const nextNoise=noiseSource(p.channels[2].color,fc);
+  const nextNoise=!frame&&noiseSource(p.channels[2].color,fc);
   const audio=new Float32Array(n), motion=new Float32Array(n), send=new Float32Array(n);
   // Optional scope taps, after the envelopes and before the route switches.
   const taps=captureLayers?[0,1,2].map(()=>new Float32Array(n)):null;
@@ -2539,15 +2868,22 @@ function render(p,external=null,captureLayers=false,cycle=false) {
     const fundamental=ampB*eb*sine;
     const directB=p.channels[1].anchor?fundamental+sub2(sub1(bass.m-fundamental)):bass.m;
     // A resonant strike and an inharmonic partner share a filtered noise burst.
-    const hiss=nextNoise();
-    const strike=t-lag*.001,z=strike*1000/dc;
+    const strike=t-lag*.001,z=strike*1000/decayC;
+    if(frame)frame.tick(strike,a.m,bass.m,pitchA,cycles,ampA*ea,ampB*eb);
+    const hiss=frame?frame.hiss:nextNoise();
+    const cPhase=frame?frame.ring*strike+frame.phase:fc*strike;
+    const cLevel=frame?ampC*frame.level:ampC;
     const ec=clamp(strike/.00016)*Math.exp(-3.9*Math.max(0,z))*clamp((1-z)*8);
     let c,envC=ec;
     if(texture&&strike>=0){
-      const [gate,metalScale,air]=texture(strike,hiss);
+      const [gate,metalScale,air,airGain]=texture(strike,hiss);
+      if(frame)frame.airSide=frame.diff*(airGain||0);
       envC=gate;
-      c=cLayer(ampC*gate,fc*strike,fc/fs,strike,1-metalScale,0,air);
-    }else c=cLayer(ampC*ec,fc*strike,fc/fs,strike,noise*.01,hiss);
+      c=cLayer(cLevel*gate,cPhase,fc/fs,strike,1-metalScale,0,air);
+    }else{
+      if(frame)frame.airSide=frame.diff*noise*.01;
+      c=cLayer(cLevel*ec,cPhase,fc/fs,strike,noise*.01,hiss);
+    }
     const m=bend*(2*(followB?v:clamp(t/acWindow))-1);
     // Browser file input replaces only the B send. Keep the oscillator on its direct out.
     let srcB=bass.m;
@@ -2709,6 +3045,7 @@ function createPlayer(ramp){
     if(!current)return;
     const {source,gain,start}=current;
     if(current.closed)current.closed.stop(at);
+    if(current.previous)current.previous.stop(at+fade+.002);
     current=null;
     if(at<=start){source.stop(at);return}
     gain.cancelScheduledValues(at);
@@ -2728,11 +3065,12 @@ function createPlayer(ramp){
     stop(at,fade);
     if(keep){gain.setValueAtTime(0,at);gain.linearRampToValueAtTime(1,at+fade)}
     source.onended=()=>{
-      source.disconnect();amp.disconnect();
+      source.disconnect();
+      if(current?.gain!==gain||current.source===source)amp.disconnect();
       if(current?.source===source)current=null;
     };
     const offset=phase*data.duration;
-    current={source,gain,start:at,period:data.duration,origin:at-offset};
+    current={source,gain,amp,start:at,period:data.duration,origin:at-offset};
     source.start(at,offset);
   }
   // Crossfade to the same transport with C muted. Restore the original
@@ -2756,7 +3094,24 @@ function createPlayer(ramp){
     previous.closed=source;
     source.onended=()=>{source.disconnect();amp.disconnect();previous.closed=null};
   }
-  return {play,stop,choke,phaseAt,get current(){return current}};
+  function queue(master,left,right){
+    const cursor=current,ctx=master.context;
+    const {period,origin,amp}=cursor;
+    const audio=ctx.createBuffer(2,left.length,rate);
+    audio.copyToChannel(left,0);audio.copyToChannel(right,1);
+    const at=origin+Math.ceil((ctx.currentTime+.012-origin)/period)*period;
+    const source=ctx.createBufferSource();
+    source.buffer=audio;source.loop=true;source.connect(amp);
+    cursor.previous=cursor.source;cursor.previous.stop(at);
+    cursor.source=source;
+    source.onended=()=>{
+      source.disconnect();
+      if(current!==cursor||cursor.source===source)amp.disconnect();
+    };
+    source.start(at);
+    return at;
+  }
+  return {play,stop,choke,queue,phaseAt,get current(){return current}};
 }
 // Quantize Mid and Side first so averaging the two PCM channels recovers
 // the very same integer samples as the mono export.
@@ -2782,6 +3137,7 @@ const layers=['Punch','Bass','Texture'],letters='ABC',routeNames=['Direct','Fold
 const tones=['#ff815e','#ffcc57','#7cdcc2'], cool='#93d7e6',cream='#f1eddb';
 
 const wHP=n=>n*5.08-.3,H=128.5, ys=[21,43,65,87];
+let textureUI;
 let preset=12,p,edit=1,linked=true,patched=false;
 const player=createPlayer(.005);
 let sound,audioCtx,master,running=false,mono=false,queued=0;
@@ -2892,9 +3248,9 @@ const numeric=['a0','a1','b0','b1','c2'];
 const pageSize=numeric.length;
 const home=['0stack','1stack','2stack','0cents','1cents','0stack','b1','1widen','2cents'];
 const slotLabel=i=>i<pageSize?'Encoder '+(i+1):'M'+(i-pageSize+1);
-const names=['Play','Voice','Shape','Scan','Side','Tune','Vowels','Glide','Choke','Sag','Setup','Stereo FX'];
+const names=['Play','Voice','Shape','Scan','Side','Tune','Vowels','Glide','Choke','Sag','Setup','Stereo FX','Material','Filter','Modulation'];
 const sagPage=names.indexOf('Sag'),setupPage=names.indexOf('Setup'),stereoPage=names.indexOf('Stereo FX'),toolPages=[6,7,3,8];
-const physicalPage=n=>[0,1,2,3,4,5,3,5,3,0,2,4][n];
+const physicalPage=n=>[0,1,2,3,4,5,3,5,3,0,2,4,1,2,5][n];
 const moreRows=extensionPages.map(([,fields])=>fields.map(extraKey));
 moreRows[1].push('b0','b1');
 moreRows[3].push(extraKey('tail'),extraKey('attack'),extraKey('metal'));
@@ -2912,7 +3268,11 @@ const pages=layers.map((_,i)=>{
  const side=row('widen','sideDrive','pan','levels.0','stack');
  const rows=[voice,shape,i===2?moreRows[2]:[...scan,...row('shape')],side,numeric,
    i===1?moreRows[0]:null,i===1?moreRows[1]:null,i===2?moreRows[3]:null,
-   [...sagKeys,'0levels.0','1levels.0','2levels.0'],['@bpm','@profile','r5','s0','s1'],['0fxSide','1fxSide','2fxSide','@sagLink','s1']];
+   [...sagKeys,'0levels.0','1levels.0','2levels.0'],['@bpm','@profile','r5','s0','s1'],['0fxSide','1fxSide','2fxSide','@sagLink','s1'],
+   i===2?row('material','damping','inharm','vary','shape'):null,
+   i===2?row('filterType','cutoff','qRes','envAmt','envTime'):null,
+   i===2?row('modSource','modType','modDepth','modRatio','noiseSide'):null];
+ if(i===2)side[4]='2noiseSide';
  // Keep the assignment browser order stable, including dry trim before pre-fold.
  const fields=[...voice,...row('clip','levels.0',style),...(i===2?[]:scan),...row('widen','sideDrive')];
  return {rows,fields};
@@ -2930,6 +3290,28 @@ function subGain(b){
 }
 // Latching switches are the source of truth. They remain in the map,
 // but never appear in a selector or a restored assignment.
+const textureGroups=[
+  ['Filter','Noise filter',13,['filterType','cutoff','qRes','envAmt','envTime']],
+  ['Material','Modal resonator',12,['material','damping','inharm']],
+  ['Modulation','Cross-modulation',14,['modSource','modType','modDepth','modRatio']],
+  ['Noise','Stereo noise',4,['noiseSide']],
+  ['Variation','Hit variation',12,['vary']]
+];
+define('2material','Material',0,7,'','Classic uses the Voice source. Each other material replaces it with eight struck, damped modes per head. Turn Noise below 100% to hear them.',false,materials.map(row=>row[0]));
+define('2damping','Damping',0,100,'%','Shorten the upper modes first. C Decay still sets the overall length.');
+define('2inharm','Inharm',0,100,'%','From harmonic partials through the material’s own ratios at 50% to exaggerated spacing at 100%.');
+define('2vary','Vary',0,100,'%','New C tuning, strike level, noise colour, mode spacing and decay on each hit. Zero restores the exact factory strike.');
+define('2filterType','Filter',0,4,'','Apply a resonant filter to the noise before the exciter and Drive. Select a noise mix above zero.',false,['Off','LP','BP','HP','Notch']);
+define('2cutoff','Cutoff',100,16000,' Hz','Resting filter frequency. Noise colour and Ring still act upstream.',true);
+define('2qRes','Res',0,100,'%','Resonance at the filter cutoff. Notch narrows as resonance rises.');
+define('2envAmt','Env',-100,100,'%','Start up to five octaves above or below Cutoff. The sweep starts at C Delay.');
+define('2envTime','Env time',3,700,' ms','Exponential time constant for the filter sweep. Set a nonzero Env amount.',true);
+define('2modSource','Mod src',0,3,'','B or A uses the actual voice after local shaping, B before Clean Sub. The sine options follow that voice’s pitch and amplitude at the selected Ratio.',false,['B audio','A audio','B sine','A sine']);
+define('2modType','Mod',0,3,'','AM moves C gain. Ring multiplies C by the source. FM moves the pitched component up to two octaves. Full Ring needs overlapping voices.',false,['Off','AM','Ring','FM']);
+define('2modDepth','Depth',0,100,'%','Apply the modulator before C Drive and both effect sends. Zero leaves the strike untouched.');
+define('2modRatio','Ratio',0,7,'','Pitch ratio for B sine and A sine. The two audio taps always follow their own pitch.',false,textureRatios.map(r=>r+'×'));
+define('2noiseSide','Air side',0,100,'%','Mix an independent noise difference into C. At full the two noise channels are uncorrelated before Drive. Use Width, and Stereo FX for wet sends.');
+
 const levers=new Set(['@fonderie','@splitGrind','@sagRoute','@stereoFX']);
 const isSwitchTarget=k=>k==='1anchor'||k.endsWith('voiceOn')||k.endsWith('fxOn');
 define('1subLevel','Sub level',0,100,'%','Clean mono sine following B pitch, glide, attack, decay and level. Independent of Dry / Dist. Moving to a positive level enables Clean sub.');
@@ -2959,6 +3341,7 @@ const parameterGroups=groups.map((keys,i)=>[letters[i]+' · '+layers[i],[
 ]]);
 parameterGroups.push(
  ['B · Formants',moreRows[0]],['B · Glide',moreRows[1].slice(0,3)],
+ ...textureGroups.map(([,title,,keys])=>['C · '+title,keys.map(k=>'2'+k)]),
  ['C · Envelope',moreRows[2]],['C · Choke',moreRows[3].slice(0,2)],
  ['SAG',[...sagKeys,'@sagRoute']],
  ['Fold',['@fonderie','f0','f1','f3','f2','f4','f5']],
@@ -2986,12 +3369,18 @@ const slotColor=k=>tones[owner(k)]||cool;
 const cvInputs={a1:'A SWP',b0:'V/OCT',b1:'GAP',b2:'B ATTACK','0scan.start':'A POS','1scan.start':'B POS',
  c0:'C RING',c3:'C DEC',s0:'WIDTH',f0:'FOLD',r0:'FOLD',f1:'MOTION',r2:'MOTION',f3:'FOCUS / BITE',r3:'FOCUS / BITE',
  '0+sag':'SAG','0+sagUs':'TIME',g0:'PUSH',h0:'PUSH',g2:'PEAK / SPLIT',h1:'PEAK / SPLIT','@bpm':'CLOCK'};
+function mapEncoder(n,k){
+ const i=pages[2].rows[n-1].indexOf(k);
+ return i===4?'⇧4':'E'+(i+1);
+}
 const mapLocation=k=>{
+ const tex=textureGroups.find(g=>g[3].includes(k.slice(1))&&k[0]==='2');
+ if(tex)return k==='2noiseSide'?'Side ⇧4 · Tune ×2 ⇧4':({12:'Voice',13:'Shape',14:'Tune'})[tex[2]]+' ×2 '+(mapEncoder(tex[2],k));
  if(k.endsWith('fxSide'))return 'Side ×2 E'+(+k[0]+1);
  const fixed={'@stereoFX':'Stereo FX switch','@sagLink':'Side ×2 E4','1subLevel':'Output · Sub Level','1anchor':'B · Shape ⇧4',s1:'Output · FX Detune',s0:'Output · Width',
-   '@bpm':'Shape ×2 E1','@profile':'Shape ×2 E2',r5:'Shape ×2 E3',
+   '@bpm':'Shape ×2 E1 · C ×3','@profile':'Shape ×2 E2 · C ×3',r5:'Shape ×2 E3 · C ×3',
    '@fonderie':'Fold switch','@splitGrind':'Grind switch','@sagRoute':'SAG switch'};
- if(fixed[k])return fixed[k]+(k==='s0'?' · Shape ×2 E4':k==='s1'?' · Shape ×2 ⇧4 · Side ×2 ⇧4':'');
+ if(fixed[k])return fixed[k]+(k==='s0'?' · Shape ×2 E4 · C ×3':k==='s1'?' · Shape ×2 ⇧4 · C ×3 · Side ×2 ⇧4':'');
  if(k==='f5'||k==='g5')return (k==='f5'?'Fold':'Grind')+' Level pot';
  if(/^[frgh]/.test(k))return ({f:'Classic',r:'Fonderie',g:'Classic',h:'Split'})[k[0]]+' · '+defs[k].label+' pot';
  if(sagKeys.includes(k))return k===sagKeys[0]?'SAG pot · Play ×2 E1':'Time pot · Play ×2 E2';
@@ -3001,7 +3390,7 @@ const mapLocation=k=>{
  rows.forEach((row,i)=>{
    const n=row?.indexOf(k)??-1;
    if(n<0)return;
-   const page=['Voice','Shape','Scan','Side','Tune','Scan ×2','Tune ×2','Scan ×2','Play ×2'][i];
+   const page=['Voice','Shape','Scan','Side','Tune','Scan ×2','Tune ×2','Scan ×2','Play ×2','Setup','Stereo FX','Voice ×2','Shape ×2','Tune ×2'][i];
    found.push(page+' '+(n===4?'⇧4':'E'+(n+1)));
  });
  if(k.endsWith('fold'))found.unshift('Pre-fold pot');
@@ -4616,6 +5005,13 @@ function panelReadout(dial){
 function matrixHelp(c){
  if(c.type==='jack'&&c.label==='MOTION'&&p.fonderie)return {name:'Motion',value:'Input',help:'Modulate Fonderie’s threshold movement from 0 to 100%. The Motion control shares a knob with Classic Focus.'};
  if(c.type==='jack'&&c.label==='FOLD'&&p.fonderie)return {name:'Fold',value:'Input',help:'Modulate the depth of the Fonderie ramp before Bite and Heat.'};
+ if(edit===2&&c.action==='page'){
+   const tips={1:'Press Voice twice for Material, Damping, Inharm and Vary.',
+     2:'Press Shape twice for Filter, Cutoff, Resonance and Env. Shift + 4 sets sweep time. Press Shape again for Setup.',
+     4:'Shift + 4 sets Air side. Press Side twice for FX Side and SAG Link.',
+     5:'Press Tune twice for the A/B modulator, mode, depth and pitch ratio.'};
+   if(tips[c.i])return {name:names[c.i],value:physicalPage(bank)===c.i?names[bank]:'Texture',help:tips[c.i]};
+ }
  if(blendActive()){const info=blendHelp(c);if(info)return info}
  if(c.action==='shift')return {name:'Shift',value:mapping?'Cancel':shifted?'On':'Off',
    help:mapping?'Cancel the assignment.':'Encoder 4 switches between '+slotName(pageKeys()[3])+' and '+slotName(pageKeys()[4])+'. Tap to latch or hold for a temporary change. A page change resets Shift.'};
@@ -5298,10 +5694,14 @@ function processorArt(geom){
  return s;
 }
 function choose(n){
+ textureUI?.reset(n);
  previousPage=-1;drags.clear();cursor=hoverTime=null;preset=n;p=reference(n);m=model(large,matrixActive());if(matrixActive())recallWipers();tools.reset(p.mods);edit=n<20||p.b[4]?1:p.a[4]?0:2;
  // Land on the active sound source instead of a silent voice.
  const firstPage=edit===2?2:p.channels[edit].scan.mode!=='hold'?3:1;
- selectBank(n<20?0:firstPage);showSound(n);
+ if(n>=firstTextureSound)edit=2;
+ selectBank(n>=firstTextureSound?textureGroups[textureTab(n)][2]:n<20?0:firstPage);
+ if(n>=firstTextureSound&&textureTab(n)===3&&matrixActive())shifted=true;
+ showSound(n);
  shafts??=slots.slice(pageSize).map(k=>position(k));
  $('#preset').value=n;$('#tempo').textContent=p.bpm+' BPM';
  drawFace();defaultHint();refresh();
@@ -5329,7 +5729,8 @@ function activate(c,index,position){
  }
  if(action==='page'){
    const next=!repeated?i:i===0&&bank===0?sagPage:i===3&&bank===3&&edit>0?(edit===1?6:8):
-     i===5&&bank===5&&edit===1?7:i===2&&bank===2?setupPage:i===4&&bank===4?stereoPage:i;
+     i===5&&bank===5&&edit===1?7:edit===2&&i===1&&bank===1?12:edit===2&&i===5&&bank===5?14:
+     edit===2&&i===2&&bank===2?13:i===2&&(bank===2||bank===13)?setupPage:i===4&&bank===4?stereoPage:i;
    selectBank(next);
    const tab=toolPages.indexOf(bank);
    if(tab>=0&&(bank!==3||edit===2)&&!$('#voiceTools .vbody').hidden)tools.page(tab,true,false);
@@ -5704,6 +6105,7 @@ for(const host of [device,$('.scope svg'),$('#reader svg')]){
 }
 
 function refresh(stage=SYNTHESIZE){
+ textureUI?.sync();
  circuits.sync();
  if(!p.fonderie){
    $('#focusRead').textContent=format('f3');
@@ -5725,13 +6127,78 @@ function rebuild(resume=true){
  sound=renderMix(q,{stage:queued,previous:sound,captureLayers:true,cycle:running});
  queued=0;
  if(resume)begin(true);
- paintScreen();
+ paintScreen();textureUI?.trace();
 }
+// The player normally repeats one immutable AudioBuffer. Prepare the next
+// C strike off the UI thread, then swap buffers at a sample-clock boundary.
+// A slow render can repeat an old hit but can never delay the next beat.
+let textureWorker,variationJob=0,variationTimer;
+function varies(patch){
+  return !patch.textureBypass&&patch.channels[2].vary&&patch.on[2]&&patch.c[4]&&!patch.muteTexture;
+}
+function variableLoop(player,master,patch,mono,show){
+  const voice=player.current,job=++variationJob;
+  clearTimeout(variationTimer);
+  if(!voice?.source.loop||!varies(patch))return;
+  const valid=()=>job===variationJob&&voice===player.current;
+  let seq=patch.textureHit||0;
+  function receive(next){
+    if(!valid())return;
+    const time=player.queue(master,mono?next.audio:next.left,mono?next.audio:next.right);
+    const ready=()=>{
+      if(!valid())return;
+      const wait=time-master.context.currentTime;
+      if(wait>0){variationTimer=setTimeout(ready,Math.max(4,wait*1000));return}
+      patch.textureHit=seq;
+      if(show)show(next);
+      prepare();
+    };
+    ready();
+  }
+  function prepare(){
+    if(!valid())return;
+    seq++;
+    const next={...patch,textureHit:seq};
+    if(textureWorker){
+      textureWorker.onmessage=e=>{if(e.data.job===job)receive(e.data.mix)};
+      textureWorker.postMessage({job,patch:next});
+    }else{
+      variationTimer=setTimeout(()=>{if(valid())receive(renderMix(next,{cycle:true,captureLayers:true}))},0);
+    }
+  }
+  if(textureWorker===undefined){
+    const code=$('#synth').textContent+`
+self.onmessage=({data:{job,patch}})=>{
+ const mix=renderMix(patch,{cycle:true,captureLayers:true});
+ self.postMessage({job,mix});
+};`;
+    const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+    try{
+      textureWorker=new Worker(url);
+      textureWorker.onerror=()=>{
+        textureWorker.terminate();textureWorker=null;
+        if(valid())prepare();
+      };
+    }catch{textureWorker=null}
+    finally{URL.revokeObjectURL(url)}
+  }
+  prepare();
+}
+
 function begin(keep){
  const {audio,left,right}=sound;
  player.play(master,mono?audio:left,mono?audio:right,running,keep);
+ if(running&&player.current){
+   const active=p;
+   variableLoop(player,master,linked?p:{...p,bypass:true,muteGrind:true},mono,next=>{
+     if(p!==active||queued)return;
+     if(!linked)p.textureHit=(p.textureHit||0)+1;
+     sound=next;paintScreen();textureUI?.trace();
+   });
+ }
 }
 function syncTransport(){
+ textureUI?.sync();
  const playLabel=running?'Stop':'Loop';
  $('#stagePlay').setAttribute('aria-pressed',String(running));
  $('#stagePlay').setAttribute('aria-label',playLabel);
@@ -5773,6 +6240,7 @@ async function hit(loop=false){
    connectAudio();
    if(audioCtx.state!=='running')await audioCtx.resume();
    if(loop)running=true;
+   if(varies(p)){p.textureHit=(p.textureHit||0)+1;queued=SYNTHESIZE}
    if(sound?.cycle!==running)queued=SYNTHESIZE;
    rebuild(false);
    begin(false);updateCursor();
@@ -5850,10 +6318,11 @@ $('#circuits .shapeLine').insertAdjacentHTML('afterend',`
 $('#circuits .routeNote').insertAdjacentHTML('beforebegin','<div id="paths" aria-live="polite"></div>');
 initStudy();
 buildMapping();
-choose(soundFromHash(preset));
+choose(soundFromHash(new URLSearchParams(location.search).get('texture')==='1'?firstTextureSound:preset));
 initParameterMap();
 const demoFX=new URLSearchParams(location.search);
-if(demoFX.get('stereo')==='1'){
+function applyDemoFX(){
+ if(demoFX.get('stereo')!=='1')return;
  p.stereoFX=true;
  if(demoFX.has('link'))set('@sagLink',Number(demoFX.get('link'))||0);
  const full=letters.indexOf(demoFX.get('wet')||'-');
@@ -5862,8 +6331,10 @@ if(demoFX.get('stereo')==='1'){
    recallWipers();
  }
  selectBank(stereoPage);
- refresh();
-}else if(preset===16)selectBank(4);
+ drawFace();refresh();
+}
+if(demoFX.get('stereo')==='1')applyDemoFX();
+else if(preset===16)selectBank(4);
 else if(preset<20&&location.hash!=='#play')selectBank(5);
 pickMode(mode);
 // Spread the rows across the available height. Counter-scale each shaft,
@@ -6013,6 +6484,171 @@ function showPanelValue({name,value}){
  clearTimeout(feedbackTimer);
  feedbackTimer=setTimeout(()=>{el.hidden=true},1650);
 }
+function textureTab(i){
+  if(i<firstTextureSound)return 0;
+  return i>=firstTextureSound+10?2:Math.floor((i-firstTextureSound)/2);
+}
+function initTextureLab(){
+ const lab=$('#textureLab'),patch=$('#txPatch'),modules=$('#txModules'),fields=$('#txFields');
+ const canvas=$('#txWave'),ctx=canvas.getContext('2d');
+ const toggles=['2filterType','2material','2modType','2noiseSide','2vary'];
+ const pages=['C · Shape ×2 / ⇧4 time','C · Voice ×2','C · Tune ×2','C · Side ⇧4','C · Voice ×2 E4'];
+ const descriptions=[
+   'The envelope starts at C Delay. Positive Env sweeps down to Cutoff. Negative sweeps up.',
+   'Ring tunes eight vibrating modes per head. Raise Damping to shorten the bright overtones.',
+   'AM moves the gain. Ring multiplies the strike. FM bends the metal. Use a sine source to change Ratio.',
+   'Air side adds a second noise stream before Drive. Width controls the output. Stereo FX carries it through distortion.',
+   'Loop to hear changes in pitch, strike level, noise and decay. The clock, A and B stay fixed.'
+ ];
+ const controls=[['c1'],['c0','c1','c3'],['c0','c1'],['c1','s0','2fxSide'],['c0','c1','c3']];
+ let tab,parked;
+ function reset(i){
+   tab=textureTab(i);
+   parked=[2,1,2,85,65];
+ }
+ function trace(){
+   if(!lab.open||!sound)return;
+   const w=canvas.width,h=canvas.height;
+   let peak=.12;
+   for(let j=0;j<sound.audio.length;j++)peak=Math.max(peak,Math.abs(sound.audio[j]),Math.abs(sound.side[j]));
+   const gain=.93/peak;
+   ctx.clearRect(0,0,w,h);
+   ctx.fillStyle='#213737';
+   for(let j=1;j<16;j++)ctx.fillRect(j*w/16,0,1,h);
+   ctx.fillRect(0,h/2,w,1);
+   for(const [a,ink] of [[sound.audio,'#ffcb71'],[sound.side,'#77e4c4']]){
+     if(mono&&a===sound.side)continue;
+     ctx.beginPath();ctx.strokeStyle=ink;ctx.lineWidth=1.8;
+     for(let i=0;i<w;i++){
+       let lo=1,hi=-1;
+       for(let j=Math.floor(i*a.length/w);j<(i+1)*a.length/w;j++){
+         lo=Math.min(lo,a[j]);hi=Math.max(hi,a[j]);
+       }
+       ctx.moveTo(i,(1-hi*gain)*h/2);ctx.lineTo(i,(1-lo*gain)*h/2);
+     }
+     ctx.stroke();
+   }
+ }
+ function sync(){
+   if(!lab.open)return;
+   function mark(id,on,text){
+     const el=typeof id==='string'?$(id):id;
+     el.setAttribute('aria-pressed',String(on));
+     if(text)el.textContent=text;
+   }
+   const bypass=!!p.textureBypass;
+   mark('#txOriginal',bypass);mark('#txEdit',!bypass);
+   mark('#txLoop',running,running?'■ Stop':'▶︎ Loop');
+   mark('#txFX',p.stereoFX,p.stereoFX?'Stereo FX':'Mono FX');
+   mark('#txMono',mono);
+   for(const [i,row] of [...modules.children].entries()){
+     const on=!!get(toggles[i]);
+     row.classList.toggle('active',i===tab);
+     row.firstChild.setAttribute('aria-current',String(i===tab));
+     mark(row.lastChild,on,on?'On':'Off');
+   }
+   for(const el of fields.querySelectorAll('[data-tex]')){
+     const k=el.dataset.tex;
+     el.value=el.tagName==='SELECT'?get(k):Math.round(position(k)*10000);
+     el.setAttribute('aria-valuetext',format(k));
+     const out=el.parentElement.querySelector('output');
+     if(out)out.value=format(k);
+     el.disabled=k==='2modRatio'&&get('2modSource')<2;
+   }
+   const warning=!p.on[2]||!p.c[4]?'C is muted. Raise Level and enable C on the panel.':
+     (tab===0||tab===3)&&!p.c[1]?'Raise Noise to hear the noise path.':
+     tab===1&&p.c[1]===100?'Lower Noise to hear the material.':
+     tab===2&&get('2modType')&&(!(get('2modSource')%2?p.on[0]&&p.a[4]:p.on[1]&&p.b[4]))?'This source is silent. Enable it or choose another voice.':
+     tab===2&&get('2modType')===3&&p.c[1]===100?'Lower Noise to hear FM on the metal.':
+     tab===3&&(!p.stereo[0]||mono)?'Raise Width and turn off Mono to hear stereo noise.':'';
+   $('#txHint').textContent=warning||descriptions[tab];
+   $('#txState').textContent=bypass?'A · All five additions bypassed':p.bpm+' BPM · '+(preset>=firstTextureSound?notes[preset]:'Edits stay on the panel.');
+ }
+ function change(key,v){
+   p.textureBypass=false;
+   set(key,v);
+   panelWipers.delete(shaftID(key));
+   drawFace();refresh();
+ }
+ function display(i){
+   tab=i;
+   const [,title,bank,keys]=textureGroups[i];
+   edit=2;selectBank(bank);previousPage=-1;
+   if(i===3&&matrixActive())shifted=true;
+   drawFace();
+   $('#txEditor h3').textContent=title;
+   $('#txEditor .txTitle span').textContent=pages[i];
+   fields.replaceChildren();
+   for(const key of [...keys.map(k=>'2'+k),...controls[i]]){
+     const d=defs[key],label=document.createElement('label');
+     const name=key==='2fxSide'?'C FX Side':key==='2inharm'?'Inharmonicity':key==='2qRes'?'Resonance':key==='2envTime'?'Env decay':key==='2vary'?'Variation':d.label;
+     const text=document.createElement('span');text.textContent=name;
+     const el=document.createElement(d.options?'select':'input');
+     if(d.options){
+       d.options.forEach((v,j)=>el.add(new Option(v,j)));
+       el.onchange=()=>change(key,+el.value);
+     }else{
+       text.append(document.createElement('output'));
+       el.type='range';el.min=0;el.max=10000;
+       el.oninput=()=>change(key,shaftValue(key,+el.value/10000));
+     }
+     el.dataset.tex=key;el.setAttribute('aria-label',name);
+     label.append(text,el);fields.append(label);
+   }
+   sync();trace();
+ }
+ textureGroups.forEach(([name,title],i)=>{
+    const row=document.createElement('div'),select=document.createElement('button'),power=document.createElement('button');
+    select.innerHTML='<small>0'+(i+1)+'</small>'+name;
+    select.onclick=()=>display(i);
+    power.className='txEnable';
+    power.setAttribute('aria-label','Enable '+title);
+    power.onclick=()=>{
+      const k=toggles[i],v=get(k);
+      if(v)parked[i]=v;
+      change(k,v?0:parked[i]);display(i);
+    };
+    row.append(select,power);modules.append(row);
+ });
+ function options(){
+   patch.replaceChildren();
+   if(preset<firstTextureSound)patch.add(new Option(p.name+' · panel',preset));
+   for(let i=firstTextureSound;i<soundNames.length;i++)patch.add(new Option((i+1)+' · '+soundNames[i],i));
+   patch.value=preset;
+ }
+ function load(i){choose(i);options();display(tab)}
+ patch.onchange=()=>load(+patch.value);
+ $('#txNext').onclick=()=>load(preset<firstTextureSound||preset===soundNames.length-1?firstTextureSound:preset+1);
+ $('#txPrev').onclick=()=>load(preset<=firstTextureSound?soundNames.length-1:preset-1);
+ $('#txReset').onclick=()=>load(preset);
+ $('#txHit').onclick=()=>hit();
+ $('#txLoop').onclick=()=>hit(true);
+ $('#txMono').onclick=()=>{$('#mono').click();sync();trace()};
+ $('#txFX').onclick=()=>{$('#stereoFX').click();sync()};
+ function compare(bypass){p.textureBypass=bypass;refresh()}
+ $('#txOriginal').onclick=()=>compare(true);
+ $('#txEdit').onclick=()=>compare(false);
+ $('#txPanel').onclick=()=>lab.close();
+ lab.onclose=()=>{if(p.textureBypass)compare(false);drawFace()};
+ function open(){
+   if(document.documentElement.classList.contains('stageMenu'))$('#stageMore').click();
+   options();if(!lab.open)lab.showModal();display(tab);lab.scrollTop=0;
+ }
+ $('#textureOpen').onclick=open;
+ reset(preset);
+ const requested=demoFX.get('texture')==='1';
+ if(requested&&(!location.hash||soundFromHash(-1)>=0))open();
+ // Two shared links can differ only by their fragment. The library has
+ // already recalled the new program when this listener runs.
+ window.addEventListener('hashchange',()=>{
+   if(soundFromHash(-1)<0){if(lab.open)lab.close();return}
+   applyDemoFX();
+   if(requested||lab.open)open();
+ });
+ return {sync,trace,reset};
+}
+
 initFullscreen();
+textureUI=initTextureLab();
 </script>
 </body></html>

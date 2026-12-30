@@ -1,0 +1,97 @@
+#textureOpen{color:#143f36;background:#d3f0e5;border-color:#427767}
+.stage #textureOpen{color:#8ce5c8;background:#183731}
+#textureLab{--a:#87e2c6;--b:#ffcf77;--line:#364644;--muted:#aac1bb;background:#101818;color:#f1f1e7;border:1px solid #45635d;box-shadow:0 20px 70px #000b;border-radius:13px;width:min(890px,96vw);max-width:96vw;max-height:94dvh;padding:20px;box-sizing:border-box;font:14px/1.35 system-ui,sans-serif;overscroll-behavior:contain;color-scheme:dark;touch-action:manipulation}
+#textureLab::backdrop{background:#050a0adc}
+#textureLab :is(button,select){border-radius:6px;border:1px solid var(--line);font:600 14px system-ui;min-height:40px;padding:0 13px;background:#1f2c2b;color:inherit;white-space:nowrap;cursor:pointer}
+#textureLab :is(button,select):hover{border-color:var(--a)}
+#textureLab :focus-visible{outline:2px solid var(--b);outline-offset:1px}
+#textureLab [aria-pressed=true]{color:#10221f;background:var(--a);border-color:var(--a)}
+#textureLab :is(.txBar,.txListen,.txNav,.txCompare,.txStrip,.txTitle){display:flex;align-items:center;gap:8px}
+#textureLab .txBar{justify-content:space-between}
+#texTitle{font:bold 23px/1 system-ui;margin:0;letter-spacing:-.7px;white-space:nowrap;color:inherit}
+#texTitle span{display:inline-block;background:var(--a);color:#15201e;font:800 21px/32px system-ui;padding:0 10px;margin-right:5px;clip-path:polygon(0 0,85% 0,100% 100%,15% 100%)}
+#textureLab .txNav{min-width:0;gap:4px;flex:0 1 350px}
+#textureLab .txNav button{font-size:22px;min-width:40px}
+#textureLab #txPatch{min-width:0;width:100%;font-size:16px}
+#textureLab .txListen{padding:14px 0}
+#textureLab #txLoop{background:var(--b);border-color:var(--b);color:#171a18;min-width:84px}
+#textureLab .txCompare{gap:4px}
+#textureLab #txOriginal[aria-pressed=true]{background:var(--b);border-color:var(--b)}
+#txWave{display:block;width:1px;flex:1;min-width:0;height:54px;background:#081211;border-radius:6px}
+#textureLab .txWork{display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px}
+#txModules{display:grid;gap:5px}
+#txModules>div{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+#txModules>div.active{border-color:var(--a);background:#193831}
+#txModules button{background:transparent;padding:0 10px;height:100%;min-height:51px;text-align:left;flex:1;border:0}
+#txModules button small{color:var(--a);margin-right:9px;font:12px var(--mono,monospace)}
+#txModules .txEnable{flex:none;padding:0 8px;min-width:44px;text-align:center;color:#8da39d;font:600 11px var(--mono,monospace);text-transform:uppercase}
+#txModules .txEnable[aria-pressed=true]{color:var(--a);background:#224d41;border-color:transparent}
+#txEditor{display:flex;flex-direction:column;background:#162121;padding:16px 21px;border-radius:8px;border:1px solid var(--line);margin:0;min-width:0}
+#txEditor h3{margin:0;font:650 20px system-ui;letter-spacing:-.5px}
+#textureLab .txTitle{align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.txTitle span{color:var(--a);font:12px var(--mono,monospace)}
+#txFields{display:grid;grid-template-columns:1fr 1fr;gap:9px 22px}
+#txFields label{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--muted);gap:0;min-width:0;font-size:13px}
+#txFields label>span{display:flex;width:100%;justify-content:space-between;align-items:baseline}
+#txFields output{font:600 14px var(--mono,monospace);color:var(--b)}
+#txFields :is(select,input){width:100%;margin:1px 0 0;accent-color:var(--a);min-width:0}
+#txFields input{height:30px;cursor:pointer}
+#txFields select{min-height:32px;padding:0 6px}
+#txHint{color:#c6d9d4;font-size:13px;margin:auto 0 0;padding-top:10px;line-height:1.45}
+#textureLab .txStrip{margin-top:14px}
+#txState{flex:1;color:var(--muted);font:12px/1.4 var(--mono,monospace)}
+#textureLab .txStrip button{font-size:13px;min-height:36px}
+@media(max-height:540px) and (orientation:landscape),(max-width:790px){
+ #textureLab{width:min(920px,99vw);max-width:99vw;padding:9px 12px;max-height:99dvh;border-radius:8px}
+ #textureLab :is(button,select){font-size:12px;min-height:34px;padding:0 9px}
+ #texTitle{font-size:18px}
+ #texTitle span{font-size:16px;line-height:26px}
+ #textureLab .txNav{flex-basis:45%}
+ #textureLab .txListen{padding:6px 0}
+ #txWave{height:36px}
+ #textureLab .txWork{grid-template-columns:198px minmax(0,1fr);gap:8px}
+ #txModules button{min-height:38px;padding:0 7px}
+ #txModules .txEnable{min-width:37px}
+ #txModules button small{margin-right:5px;font-size:10px}
+ #txEditor{padding:9px 12px}
+ #txEditor h3{font-size:16px}
+ #textureLab .txTitle{margin-bottom:5px}
+ #txFields{gap:3px 14px}
+ #txFields input{height:23px}
+ #txFields select{min-height:26px}
+ #txHint{font-size:12px;line-height:1.3;padding-top:6px}
+ #textureLab .txStrip{margin-top:6px}
+ #textureLab .txStrip button{min-height:32px}
+ #txState{font-size:10px}
+}
+@media(max-width:600px){
+ #textureLab{width:98vw;padding:12px 9px}
+ #textureLab .txBar{flex-wrap:wrap}
+ #textureLab .txNav{order:3;flex:1 0 100%}
+ #textureLab .txWork{grid-template-columns:minmax(0,1fr)}
+ #txModules{display:flex;flex-wrap:wrap;gap:5px}
+ #txModules>div{flex:auto}
+ #txModules button{font-size:12px;padding:0 5px}
+ #txModules button small{display:none}
+ #textureLab :is(.txCompare,.txListen,.txStrip){gap:4px}
+ #textureLab .txStrip{flex-wrap:wrap}
+ #txState{flex:1 0 100%}
+ #textureLab .txListen button{padding:0 6px;min-width:34px}
+ #textureLab .txTitle span{font-size:10px}
+ #txFields select{font-size:16px;min-height:37px}
+ #txFields input{height:34px}
+}
+
+@media(orientation:landscape) and (max-height:355px) and (min-width:601px){
+ #textureLab{padding:5px 9px}
+ #textureLab .txListen{padding:4px 0}
+ #txModules button{min-height:32px}
+ #txEditor{padding:5px 9px}
+ #txEditor .txTitle{margin:0}
+ #txFields label{font-size:11px}
+ #txFields input{height:20px}
+ #txFields select{min-height:23px}
+ #txHint{font-size:11px;padding-top:2px}
+ #textureLab .txStrip{margin-top:4px}
+ #textureLab .txStrip button{min-height:30px}
+}

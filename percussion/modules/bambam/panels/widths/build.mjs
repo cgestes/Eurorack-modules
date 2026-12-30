@@ -1,5 +1,6 @@
 // Bundle the actual instrument, including its scope, editor and assignment system.
 // The original two-plate player and BAMBAM+ remain separate experiments.
+import { texturePlayer } from './texture-build.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 const path=name=>new URL(name,import.meta.url), read=name=>readFileSync(path(name),'utf8');
 const dest='../../../../prototypes/bambam-widths.html';
@@ -413,8 +414,10 @@ insert('function printModels(){','function printSheets(){',
 replace("const trace=$('#sheet .trace');\n if(trace)refreshCursor(trace,cursor);","for(const t of document.querySelectorAll('#sheet .trace'))refreshCursor(t,cursor);");
 replace('function printSheets(){','function printSheets(){\n if(matrixActive())return printMatrix();');
 insert('function syncPlate(){','buildMapping();\nchoose(soundFromHash', 'initStudy();\n');
+replace('choose(soundFromHash(preset));', "choose(soundFromHash(new URLSearchParams(location.search).get('texture')==='1'?firstTextureSound:preset));");
 replace('if(preset===16)selectBank(4);',`const demoFX=new URLSearchParams(location.search);
-if(demoFX.get('stereo')==='1'){
+function applyDemoFX(){
+ if(demoFX.get('stereo')!=='1')return;
  p.stereoFX=true;
  if(demoFX.has('link'))set('@sagLink',Number(demoFX.get('link'))||0);
  const full=letters.indexOf(demoFX.get('wet')||'-');
@@ -423,8 +426,10 @@ if(demoFX.get('stereo')==='1'){
    recallWipers();
  }
  selectBank(stereoPage);
- refresh();
-}else if(preset===16)selectBank(4);`);
+ drawFace();refresh();
+}
+if(demoFX.get('stereo')==='1')applyDemoFX();
+else if(preset===16)selectBank(4);`);
 insert('function sagDemo(){','</script>\n</body>',read('fullscreen.js'));
 // Make the mono detector gain and the Bite band accessible to the paired path.
 // Leave the original 64 HP signal untouched when the new switch is off.
@@ -477,6 +482,8 @@ replace('      motion[j]=m;',`      if(pair){
         send[j]=.5*(send[j]+wetR);
       }
       motion[j]=m;`);
+
+texturePlayer({replace,read});
 
 // iOS otherwise substitutes blue emoji tiles for the panel and transport icons.
 html=html.replace(/[▶↗↔](?!\uFE0E)/gu,'$&\uFE0E');

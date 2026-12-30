@@ -30,7 +30,7 @@ function measurements(){
    worst[i]=Math.max(worst[i],leak);
    return [render.ratio,render.delta];
  });
- const data=Array.from({length:128},(_,i)=>{
+ const data=Array.from({length:140},(_,i)=>{
    const p=main.patchAt(i),lane=wetLane.get(i+1);
    const factory=measure(p);
    if(lane===undefined)return {factory};
@@ -90,6 +90,6 @@ module.exports={measurements,checkSag};
 if(require.main===module){
  checkSag();
  const bank=measurements();
- console.log('128 factory patches. Changed Mid with stereo FX',bank.filter(x=>x.factory[2][1]!=null).length);
+ console.log('140 factory patches. Changed Mid with stereo FX',bank.filter(x=>x.factory[2][1]!=null).length);
  console.log('Full Dist',bank.filter(x=>x.wet).map(x=>x.wet.flat()));
 }

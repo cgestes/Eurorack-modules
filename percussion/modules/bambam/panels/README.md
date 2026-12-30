@@ -47,14 +47,27 @@ A and B gain the same Pre-fold pot as C. After a mapped edit, a fixed pot picks 
 | C · Texture | 21 | Strip, Tune, Voice, Shape and Side |
 | B · Formants and Glide | 8 | Edit B, then press Scan or Tune twice |
 | C · Envelope and Choke | 7 | Edit C, then press Scan once or twice |
+| C · Material and Variation | 4 | Edit C, then Voice twice |
+| C · Noise filter | 5 | Edit C, then Shape twice. Shift + 4 adjusts sweep time |
+| C · Modulation | 4 | Edit C, then Tune twice |
+| C · Air side | 1 | Edit C, Side, Shift + 4. Also on Tune twice, Shift + 4 |
+| Stereo FX | 5 | FX lever plus Side twice for three FX Side levels and SAG Link |
 | SAG | 3 | Amount, Time and placement switch |
 | Fold and Fonderie | 14 | Fold row, version switch, profile and Bite cut |
 | Grind and Split | 12 | Grind row and version switch |
 | Output and clock | 3 | FX Detune, Width and Tempo on Setup |
 
-**121 settings can be assigned.** Fold mode, Grind mode, SAG route and Stereo FX stay visible in the 125-row map as switch-only settings. The virtual levers follow the example you load. The proposed physical card always reads its actual lever positions after recall. An old M or Play assignment to a lever or an Echo control resets only that slot. Transport, monitor level, Mono audition, scope view, editors and layout preferences are outside the sound map. The six former send gains are derived from balances and trims. The ten shared effect shafts have two names each.
+**135 settings can be assigned.** Fold mode, Grind mode, SAG route and Stereo FX stay visible in the 139-row map as switch-only settings. The virtual levers follow the example you load. The proposed physical card always reads its actual lever positions after recall. An old M or Play assignment to a lever or an Echo control resets only that slot. Transport, monitor level, Mono audition, scope view, editors and layout preferences are outside the sound map. The six former send gains are derived from balances and trims. The ten shared effect shafts have two names each.
 
-**Press Shape twice for Setup.** E1 sets the internal tempo, E2 the Fonderie profile, E3 Bite Cut and E4 Width. Shift + 4 adjusts FX Detune. Profile and Bite Cut take effect in Fonderie. All 125 settings now have a direct control or page. Hold a Setup encoder, release it and press 1–4 to assign its setting to M1–M4. Press Side once to edit the selected voice.
+**Press Shape twice for Setup on A or B, three times on C.** E1 sets the internal tempo, E2 the Fonderie profile, E3 Bite Cut and E4 Width. Shift + 4 adjusts FX Detune. Profile and Bite Cut take effect in Fonderie. All 139 settings now have a direct control or page. Hold a Setup encoder, release it and press 1–4 to assign its setting to M1–M4. Press Side once to edit the selected voice.
+
+**[C · Texture](../../../prototypes/bambam-widths.html?texture=1#guillotine)** adds 14 destinations without changing the panel holes. On C the shifted fourth Side encoder now adjusts Air side. Stack remains on Voice. The five stages are independent. Compare the edited patch to the same settings with only those stages bypassed in the Texture window.
+
+- **Filter** offers low-pass, band-pass, high-pass and notch responses. The signed envelope starts at C Delay, up to five octaves away from Cutoff. The sweep time is its exponential time constant. The same coefficients shape two independent streams before the noise envelope and the material exciter.
+- **Material** replaces Twin, Bell, Plate or Spring with eight damped modes per head. The strike includes an impulse and up to 2.5 ms of noise. Ring tunes the bank. Damping shortens the upper modes first. At 0% Inharm the ratios are harmonic, at 50% they match the chosen material. C Decay and Choke still bound the tail.
+- **Modulation** uses either the shaped A or B sample, or a sine following the chosen voice’s pitch and envelope. Ratio affects the sines. The B audio tap follows the vowel stage and precedes Clean Sub. AM and Ring act on C before Drive. FM integrates a pitch deviation on the metal only. Full-depth Ring goes silent when its source is silent.
+- **Air side** scales independent noise components with square-root gains. At 0% the noise is centred. At 100% the two derived channels are uncorrelated before Drive. The difference travels with Spread and follows Dry, plus FX Side when Stereo FX is on. The final Side filter and Width apply to all of it.
+- **Variation** changes pitch, decay, strike, noise and the modal frequencies for each trigger. A worker prepares the next C strike during a loop. The buffer switches at the next available audio boundary. Slow devices may repeat a hit while waiting. The waveform display follows playback. Turn Variation down to zero to repeat the original strike.
 
 **Press Side twice for Stereo FX.** [Open Chromium with B fully wet](../../../prototypes/bambam-widths.html?stereo=1&wet=B#chromium). Flip the fourth lever between SAG and Time to compare mono and stereo distortion at the same knob positions. E1, E2 and E3 adjust A, B and C FX Side independently. They scale the existing Spread and Widen in the sends only. E4 adjusts SAG Link from independent L/R gains to the same gain for both channels of a bus. The common detector follows the larger absolute input at the active SAG point. Intermediate values blend the gains. The controls can be assigned to M1–M4. Factory recall sets Mono FX, FX Side 100% on each voice and SAG Link 0%.
 
@@ -75,7 +88,7 @@ The three inserts replace the internal A, B and C feeds into both effects. A, B 
 
 **Motion CV** follows the function, even though Motion moves from the second knob in Classic to the third in Fonderie. Focus / Bite and Peak / Split also follow the selected circuit. The available modulation range and scaling still need hardware tests.
 
-The [control comparison](widths/audit.mjs) renders both endpoints on all 128 factory loops. A loop counts if the stereo difference exceeds −40 dB relative to the louder endpoint. This tests where a control has an effect. It cannot predict how often someone will patch it.
+The [control comparison](widths/audit.mjs) was measured at both endpoints on the original 128 factory loops. A loop counts if the stereo difference exceeds −40 dB relative to the louder endpoint. This tests where a control has an effect. It cannot predict how often someone will patch it.
 
 | Destination | Endpoints | Loops changed |
 |---|---|---:|
@@ -211,7 +224,7 @@ Print the whole panel on A3 landscape at 100%. Measure the 50 mm scale. Hold Shi
 
 Stop here for a grip test. The browser checks nominal front and body envelopes. Physical reach, switch hardware, TFT cable exit, permanent legends and PCB routing still need validation. The proposed jacks show their intended wiring only. The A0.1 schematic remains the earlier two-board study. The Teensy firmware has the new bank and independent sub path.
 
-Run `node percussion/modules/bambam/panels/widths/check.cjs --matrix --sound` from the repository root for the Chrome checks, PNGs and print sheets in `tmp/pdfs/core-widths/`. The sound check exercises each of the 125 settings on an active route and checks for a change in the stereo samples. Run `node percussion/modules/bambam/panels/widths/audit.mjs` to repeat the factory loop comparison.
+Run `node percussion/modules/bambam/panels/widths/check.cjs --matrix --sound` from the repository root for the Chrome checks, PNGs and print sheets in `tmp/pdfs/core-widths/`. The sound check exercises each of the 139 settings on an active route and checks for a change in the stereo samples. Run `node percussion/modules/bambam/panels/widths/audit.mjs` to repeat the factory loop comparison.
 
 ## Earlier two-panel studies
 
