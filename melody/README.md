@@ -6,4 +6,4 @@
 | **Derailleur** · 24 HP | A playable proposal, with no circuit. Twelve effects that bend Detonneur's melodies. | [Play it](prototypes/detonneur.html) · [Guide](modules/derailleur/README.md) |
 | **Dynamiteur** · 20 HP | A playable proposal, with no circuit. Twelve fills and breaks, and a kick that follows the chords. | [Play it](prototypes/detonneur.html#tuned-kick) · [Guide](modules/dynamiteur/README.md) |
 
-All three play on one page. [Tapage](../clocks/modules/tapage/README.md) is their clock.
+All three play on one page. [On a phone](https://cgestes.github.io/Eurorack-modules/prototypes/melody/detonneur.html?fullscreen=1), turn it sideways and they fill the screen. [Tapage](../clocks/modules/tapage/README.md) is their clock.

@@ -1,6 +1,6 @@
 # Detonneur · three voices of melody, 48 HP
 
-[Play it with its expanders](../../prototypes/detonneur.html) · [Six patches](six-patches.m4a) · [Front](panel.png) · [Full row](rack.png) · [Derailleur](../derailleur/README.md) · [Dynamiteur](../dynamiteur/README.md)
+[Play it with its expanders](../../prototypes/detonneur.html) · [Play fullscreen on a phone](https://cgestes.github.io/Eurorack-modules/prototypes/melody/detonneur.html?fullscreen=1) · [Six patches](six-patches.m4a) · [Front](panel.png) · [Full row](rack.png) · [Derailleur](../derailleur/README.md) · [Dynamiteur](../dynamiteur/README.md)
 
 A playable study. No circuit or board exists yet. It turns the ideas of the Detonneur generator into a panel you play by hand. It has no clock of its own: [Tapage](../../../clocks/modules/tapage/README.md) or any sixteenth clock drives it.
 
@@ -22,6 +22,20 @@ A playable study. No circuit or board exists yet. It turns the ideas of the Deto
 Voices are numbers and sections are letters.
 
 The [recording](six-patches.m4a) plays eight bars of six starting patches: Trance 0:00, Acid 0:14, Frenchcore 0:29, Call and answer 0:39, Canon 0:55, Odd loops 1:14. The seventh, Tuned kick, is in [Dynamiteur's recording](../dynamiteur/fills.m4a).
+
+## On a phone
+
+Turn the phone sideways and the panel fills the screen. Turn it back for the whole page. **Fullscreen** does the same by hand.
+
+![The two fullscreen views: Detonneur, then Derailleur beside Dynamiteur](phone.png)
+
+- **Play** starts and stops. **Pads** flips to Derailleur and Dynamiteur, **Tune** flips back. The button is gold while a pad is changing the tune. A pad you hold keeps playing while you flip.
+- **Drag a knob up and down or sideways.** Its value appears over the jacks. Touch a jack to read what it is for. Several fingers can play at once.
+- **More** has the patches, kick, tempo, volume and **Exit**. Touching the panel closes it.
+- **To hide Safari's bars**, choose Share, then Add to Home Screen, and open Detonneur from there. iPhones do not let a web page hide them.
+- The page asks the phone to keep its screen on while it plays, and to play with the ringer switched to silent. If a call or another app stops the sound, tap Play again.
+
+`?fullscreen=1` opens it filled, `&pads=1` on the pads, `?fullscreen=0` keeps the page when the phone turns. A patch name can follow, as in `?fullscreen=1&pads=1#tuned-kick`.
 
 ## How a tune is made
 
@@ -67,8 +81,10 @@ node melody/modules/detonneur/tests/check.mjs
 node melody/modules/derailleur/tests/check.mjs
 node melody/modules/dynamiteur/tests/check.mjs
 node melody/modules/detonneur/tests/browser.cjs --write
+node melody/modules/detonneur/tests/fullscreen.cjs --write
+node melody/modules/detonneur/tests/fullscreen.cjs --webkit
 ```
 
-The first tests the engine's promises on every starting patch, the next two those of the effects and the fills. The last plays the page in Chrome through Playwright. With `--write` it also refreshes the pictures and recordings of all three modules, on macOS. Set `PLAYWRIGHT` to its folder if Node cannot find it.
+The first tests the engine's promises on every starting patch, the next two those of the effects and the fills. `browser.cjs` plays the page in Chrome through Playwright. With `--write` it also refreshes the pictures and recordings of all three modules, on macOS. `fullscreen.cjs` plays the phone view with touches at six iPhone sizes, in Chrome and in Safari's engine. With `--live` it compares the published page with this one first. Set `PLAYWRIGHT` to its folder if Node cannot find it.
 
 Then [rebuild the Rackapp copies](../../../rack/README.md#player-pages). After a change to a front, also run `python3 rack/tools/panels.py detonneur derailleur dynamiteur`.

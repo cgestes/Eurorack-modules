@@ -1,6 +1,6 @@
 # Derailleur · effects for Detonneur, 24 HP
 
-[Play it with Detonneur](../../prototypes/detonneur.html) · [Every effect](effects.m4a) · [Front](panel.png) · [Detonneur](../detonneur/README.md)
+[Play it with Detonneur](../../prototypes/detonneur.html) · [Play the pads on a phone](https://cgestes.github.io/Eurorack-modules/prototypes/melody/detonneur.html?fullscreen=1&pads=1) · [Every effect](effects.m4a) · [Front](panel.png) · [Detonneur](../detonneur/README.md)
 
 A playable proposal. No circuit or board exists yet.
 

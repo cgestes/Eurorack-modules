@@ -1,6 +1,6 @@
 # Dynamiteur · fills and breaks for Detonneur, 20 HP
 
-[Play it with Detonneur](../../prototypes/detonneur.html#tuned-kick) · [Every fill](fills.m4a) · [Front](panel.png) · [Row with BAMBAM](rack.png) · [Detonneur](../detonneur/README.md)
+[Play it with Detonneur](../../prototypes/detonneur.html#tuned-kick) · [Play the pads on a phone](https://cgestes.github.io/Eurorack-modules/prototypes/melody/detonneur.html?fullscreen=1&pads=1#tuned-kick) · [Every fill](fills.m4a) · [Front](panel.png) · [Row with BAMBAM](rack.png) · [Detonneur](../detonneur/README.md)
 
 A playable proposal. No circuit or board exists yet.
 
