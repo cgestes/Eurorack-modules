@@ -5,21 +5,61 @@ function fitStage(){
  const face=$('#device svg.face');
  if(!face)return;
  const active=document.documentElement.classList.contains('stage');
- $('#stageKeys').classList.toggle('alt',matrixStudy.voice!=='mixer');
+ const mixer=matrixStudy.voice==='mixer';
+ $('#stageKeys').classList.toggle('alt',!mixer);
  if(active)face.setAttribute('preserveAspectRatio','none');
  else face.removeAttribute('preserveAspectRatio');
  const box=face.getBoundingClientRect(),panel=face.viewBox.baseVal;
  if(!box.width||!box.height)return;
  const sx=box.width/panel.width,sy=box.height/panel.height;
  const scale=Math.min(sx*1.08,sy);
+ // On the landscape player only, tighten the three output pots from
+ // 27.5 to 22 mm pitch, leaving room for two thumb-sized buttons.
+ const pitchChange=active&&mixer&&innerWidth>innerHeight?-5.5:0;
+ const link=face.querySelector('.outputLink');
+ if(link)link.setAttribute('transform',translate(1.5*pitchChange,0));
  for(const part of face.querySelectorAll('.control, .mount')){
    const base=part.dataset.mountAt??part.getAttribute('transform');
    if(active){
      part.dataset.mountAt=base;
-     part.setAttribute('transform',base+' scale('+scale/sx+' '+scale/sy+')');
+     const key=pitchChange&&m.controls[part.dataset.n]?.key;
+     const shift=key==='s0'?2*pitchChange:key==='s1'?pitchChange:0;
+     part.setAttribute('transform',base+(shift?' '+translate(shift,0):'')+' scale('+scale/sx+' '+scale/sy+')');
    }else if(part.dataset.mountAt){
      part.setAttribute('transform',base);
      delete part.dataset.mountAt;
+   }
+ }
+}
+
+// WebKit can leave the first resume suspended or reject it when the audio
+// device starts up. Retry once on that context, before scheduling any audio.
+async function startStageLoop(){
+ const play=$('#stagePlay');
+ if(running)return hit(true);
+ if(play.hasAttribute('aria-busy'))return;
+ $('#playingValue').hidden=true;
+ play.setAttribute('aria-busy','true');
+ play.lastElementChild.textContent='Wait';
+ let timer;
+ try{
+   const ctx=connectAudio().context;
+   for(let attempt=0;ctx.state!=='running'&&attempt<2;attempt++){
+     try{
+       await Promise.race([ctx.resume(),new Promise((_,reject)=>{
+         timer=setTimeout(()=>reject(new Error('Audio start timed out')),2000);
+       })]);
+     }catch(err){
+       if(attempt||ctx.state!=='suspended'||err.name==='NotAllowedError')throw err;
+     }finally{clearTimeout(timer)}
+   }
+   if(ctx.state==='running'&&!running&&!document.hidden&&document.documentElement.classList.contains('stage'))await hit(true);
+ }catch(err){read('Playback error','',err.message)}
+ finally{
+   play.removeAttribute('aria-busy');
+   if(!running){
+     play.lastElementChild.textContent='Loop';
+     showPanelValue({name:'Audio paused',value:'Tap Loop again'});
    }
  }
 }
@@ -72,7 +112,7 @@ function initFullscreen(){
  enter.onclick=()=>{show(false);maximize()};
  expand.onclick=maximize;
  leave.onclick=close;
- $('#stagePlay').onclick=()=>hit(true);
+ $('#stagePlay').onclick=startStageLoop;
  more.onclick=()=>menu(!root.classList.contains('stageMenu'));
  document.addEventListener('pointerdown',e=>{
    if(root.classList.contains('stageMenu')&&!bar.contains(e.target)&&!more.contains(e.target))menu(false);

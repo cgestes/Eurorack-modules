@@ -544,9 +544,23 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
  #stagePlay[aria-pressed=true] svg{background:#ff926e}
  #stagePlay[aria-pressed=false] rect,#stagePlay[aria-pressed=true] path{display:none}
  .stagePair button:focus-visible{outline-color:#f2c168}
+ .stagePair button:active svg{transform:scale(.91)}
+ @media(orientation:landscape){
+   .stage #stageKeys:not(.alt) .stagePair{width:12.4%;right:.35%;top:55.8%;height:16.1%}
+   .stage #stageKeys:not(.alt) button{font-size:clamp(8px,1.35cqw,14px)}
+   .stage #stageKeys:not(.alt) svg{width:min(4.7cqw,10cqh)}
+ }
  /* Earlier 64 HP layouts leave a column between the screen and jacks. */
  .stage #stageKeys.alt .stagePair{left:24.7%;right:auto;top:73%;width:4%;height:26%;flex-direction:column}
  .alt .stagePair svg{width:min(3.5cqw,8cqh)}
+ /* Landscape phones can draw the lower rail behind the home indicator.
+    Keep the cutout clear on either side and the floating controls above it. */
+ @media(orientation:landscape) and (max-height:540px){
+   .stage main{padding-block:0}
+   .stage #device,.stage #stageKeys{height:100%}
+   .stage .row.toolbar{margin-bottom:max(3dvh,env(safe-area-inset-bottom))}
+   .stage #playingValue:not([hidden]){bottom:max(4%,env(safe-area-inset-bottom))}
+ }
  @media(max-width:745px){
    .stage #tempo{display:none}
    .stage .row.toolbar{gap:5px;padding:4px}
@@ -665,7 +679,7 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
 <div class="mapScroll"><table><thead><tr><th>Parameter</th><th>Control</th><th>Range</th><th>Live</th><th>Mapping</th></tr></thead><tbody id="parameterRows"></tbody></table></div>
 </details>
 <details id="guide"><summary>How to try these panels</summary>
-<p><b>Fullscreen.</b> Turn a phone sideways or tap Fullscreen on the 64 HP page. Tap Loop beside Width. Drag up or right to increase a knob, down or left to decrease it. Its value appears over the jacks. Tap More to change patches or volume. Touch the panel to close the menu or tap Exit to return to the layout options while the loop keeps playing.</p>
+<p><b>Fullscreen.</b> Turn a phone sideways or tap Fullscreen on the 64 HP page. Beside Width, tap the gold triangle to loop and the square to stop. If it says Wait, audio is starting. Tap the three dots for the patch arrows, volume and Exit. Each button responds to taps on its icon or label. Touch the panel to close the menu. Drag up or right to increase a knob, down or left to decrease it. Its value appears over the jacks.</p>
 <p><b>Finish</b> changes the artwork on the 64 HP panel and its print. Try switching with a loop running and Plug test on. The default <b>Bands</b> finish carries the screen colours down the voice strips. Punch has a coral spike, Bass an amber sine and Texture a mint noise burst. One, two or three dashes mark the corresponding jacks. <b>Signals</b> keeps the coloured scales on a black background. <b>Etched</b> uses gold and white waveforms. <b>Original</b> restores the plain gold scales.</p>
 <p><b>Matrix · 64 HP</b> puts all voices, effects and controls on one faceplate. M1–M4 sit above their assignments and pickup arrows. Four silver encoders line up with the bottom row of the screen. Use Edit A, B or C to the right of the display to open Voice from Play or Tune. On a voice page, switch layers without leaving the page.</p>
 <p>On Tune, turn encoder 4 for B Gap. Tap <b>Shift</b> at the lower left and the fourth readout turns amber for C Delay. Tap again or change pages to return. You can also hold Shift while turning. On every page the first three controls stay put. On Play, Shift + 4 recalls your fifth assignment.</p>
@@ -4977,7 +4991,7 @@ function mixerArt(s){
  for(let i=0;i<=3;i++)out+=stripRule(s,i);
  for(let i=0;i<3;i++)out+=voiceLink(i,matrixX(2*i,s)+s.dryLabelX,s.keyY+1.25,0);
  out+=MA.wave(219,70.6,42,.35,2)+MA.type(outputX(1.5),71.55,'OUTPUT',2.8,MA.gold)+MA.wave(280,70.6,43,.35,2);
- out+=MA.node(outputX(1.5),outputY);
+ out+='<g class="outputLink">'+MA.node(outputX(1.5),outputY)+'</g>';
  return out;
 }
 // The same A/B/C identities are used on the screen, panel, mixer and patch bay.
@@ -5691,21 +5705,61 @@ function fitStage(){
  const face=$('#device svg.face');
  if(!face)return;
  const active=document.documentElement.classList.contains('stage');
- $('#stageKeys').classList.toggle('alt',matrixStudy.voice!=='mixer');
+ const mixer=matrixStudy.voice==='mixer';
+ $('#stageKeys').classList.toggle('alt',!mixer);
  if(active)face.setAttribute('preserveAspectRatio','none');
  else face.removeAttribute('preserveAspectRatio');
  const box=face.getBoundingClientRect(),panel=face.viewBox.baseVal;
  if(!box.width||!box.height)return;
  const sx=box.width/panel.width,sy=box.height/panel.height;
  const scale=Math.min(sx*1.08,sy);
+ // On the landscape player only, tighten the three output pots from
+ // 27.5 to 22 mm pitch, leaving room for two thumb-sized buttons.
+ const pitchChange=active&&mixer&&innerWidth>innerHeight?-5.5:0;
+ const link=face.querySelector('.outputLink');
+ if(link)link.setAttribute('transform',translate(1.5*pitchChange,0));
  for(const part of face.querySelectorAll('.control, .mount')){
    const base=part.dataset.mountAt??part.getAttribute('transform');
    if(active){
      part.dataset.mountAt=base;
-     part.setAttribute('transform',base+' scale('+scale/sx+' '+scale/sy+')');
+     const key=pitchChange&&m.controls[part.dataset.n]?.key;
+     const shift=key==='s0'?2*pitchChange:key==='s1'?pitchChange:0;
+     part.setAttribute('transform',base+(shift?' '+translate(shift,0):'')+' scale('+scale/sx+' '+scale/sy+')');
    }else if(part.dataset.mountAt){
      part.setAttribute('transform',base);
      delete part.dataset.mountAt;
+   }
+ }
+}
+
+// WebKit can leave the first resume suspended or reject it when the audio
+// device starts up. Retry once on that context, before scheduling any audio.
+async function startStageLoop(){
+ const play=$('#stagePlay');
+ if(running)return hit(true);
+ if(play.hasAttribute('aria-busy'))return;
+ $('#playingValue').hidden=true;
+ play.setAttribute('aria-busy','true');
+ play.lastElementChild.textContent='Wait';
+ let timer;
+ try{
+   const ctx=connectAudio().context;
+   for(let attempt=0;ctx.state!=='running'&&attempt<2;attempt++){
+     try{
+       await Promise.race([ctx.resume(),new Promise((_,reject)=>{
+         timer=setTimeout(()=>reject(new Error('Audio start timed out')),2000);
+       })]);
+     }catch(err){
+       if(attempt||ctx.state!=='suspended'||err.name==='NotAllowedError')throw err;
+     }finally{clearTimeout(timer)}
+   }
+   if(ctx.state==='running'&&!running&&!document.hidden&&document.documentElement.classList.contains('stage'))await hit(true);
+ }catch(err){read('Playback error','',err.message)}
+ finally{
+   play.removeAttribute('aria-busy');
+   if(!running){
+     play.lastElementChild.textContent='Loop';
+     showPanelValue({name:'Audio paused',value:'Tap Loop again'});
    }
  }
 }
@@ -5758,7 +5812,7 @@ function initFullscreen(){
  enter.onclick=()=>{show(false);maximize()};
  expand.onclick=maximize;
  leave.onclick=close;
- $('#stagePlay').onclick=()=>hit(true);
+ $('#stagePlay').onclick=startStageLoop;
  more.onclick=()=>menu(!root.classList.contains('stageMenu'));
  document.addEventListener('pointerdown',e=>{
    if(root.classList.contains('stageMenu')&&!bar.contains(e.target)&&!more.contains(e.target))menu(false);

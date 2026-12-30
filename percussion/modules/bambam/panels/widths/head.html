@@ -202,9 +202,23 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
  #stagePlay[aria-pressed=true] svg{background:#ff926e}
  #stagePlay[aria-pressed=false] rect,#stagePlay[aria-pressed=true] path{display:none}
  .stagePair button:focus-visible{outline-color:#f2c168}
+ .stagePair button:active svg{transform:scale(.91)}
+ @media(orientation:landscape){
+   .stage #stageKeys:not(.alt) .stagePair{width:12.4%;right:.35%;top:55.8%;height:16.1%}
+   .stage #stageKeys:not(.alt) button{font-size:clamp(8px,1.35cqw,14px)}
+   .stage #stageKeys:not(.alt) svg{width:min(4.7cqw,10cqh)}
+ }
  /* Earlier 64 HP layouts leave a column between the screen and jacks. */
  .stage #stageKeys.alt .stagePair{left:24.7%;right:auto;top:73%;width:4%;height:26%;flex-direction:column}
  .alt .stagePair svg{width:min(3.5cqw,8cqh)}
+ /* Landscape phones can draw the lower rail behind the home indicator.
+    Keep the cutout clear on either side and the floating controls above it. */
+ @media(orientation:landscape) and (max-height:540px){
+   .stage main{padding-block:0}
+   .stage #device,.stage #stageKeys{height:100%}
+   .stage .row.toolbar{margin-bottom:max(3dvh,env(safe-area-inset-bottom))}
+   .stage #playingValue:not([hidden]){bottom:max(4%,env(safe-area-inset-bottom))}
+ }
  @media(max-width:745px){
    .stage #tempo{display:none}
    .stage .row.toolbar{gap:5px;padding:4px}

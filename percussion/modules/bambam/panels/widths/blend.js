@@ -152,6 +152,6 @@ function mixerArt(s){
  for(let i=0;i<=3;i++)out+=stripRule(s,i);
  for(let i=0;i<3;i++)out+=voiceLink(i,matrixX(2*i,s)+s.dryLabelX,s.keyY+1.25,0);
  out+=MA.wave(219,70.6,42,.35,2)+MA.type(outputX(1.5),71.55,'OUTPUT',2.8,MA.gold)+MA.wave(280,70.6,43,.35,2);
- out+=MA.node(outputX(1.5),outputY);
+ out+='<g class="outputLink">'+MA.node(outputX(1.5),outputY)+'</g>';
  return out;
 }

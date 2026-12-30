@@ -15,13 +15,21 @@ async function check(page){
     const panel=$('#device svg.face'),plate=panel.viewBox.baseVal;
     const rack=box($('.rack'));
     const {a,d}=panel.getScreenCTM();
+    const phone=matchMedia('(orientation:landscape) and (max-height:540px)').matches;
+    const fullHeight=phone?innerHeight:Math.min(rack.height,rack.width*.54);
     if(Math.abs(a*plate.width-Math.min(rack.width,rack.height*2.95))>1||
-       Math.abs(d*plate.height-Math.min(rack.height,rack.width*.54))>1)errors.push('panel fit');
+       Math.abs(d*plate.height-fullHeight)>1||(phone&&Math.abs(box(panel).top)>1))errors.push('panel fit');
     const pot=$('#device [data-type=pot]').getScreenCTM();
     if(Math.abs(pot.a-pot.d)>.002)errors.push('oval knob');
+    const strips=phone&&!$('#stageKeys').classList.contains('alt');
+    if(strips){
+      const knob=$('#device [aria-label="Stereo · width"] > rect[fill="transparent"]');
+      if(box(knob).right>box($('#stagePlay')).x+.5)errors.push('Loop overlaps Width');
+    }
     for(const key of document.querySelectorAll('.stagePair button')){
       const {x,y,width,height}=box(key);
       if(!key.contains(document.elementFromPoint(x+width/2,y+height/2)))errors.push('covered '+key.id);
+      if(strips&&box(panel).width>=710&&innerHeight>=280&&(width<44||height<44))errors.push('small '+key.id);
     }
     for(const el of document.querySelectorAll('.toolbar button,#preset,#vol,#device .control,.stagePair button')){
       // Rotated pointers have oversized SVG bounds. Check the actual hit rectangle.
@@ -96,7 +104,7 @@ async function check(page){
       await touch.detach();
     }
     const settings=await page.evaluate(()=>JSON.stringify(p));
-    for(const [w,h] of [[568,255],[667,320],[812,295],[932,430]]){
+    for(const [w,h] of [[568,255],[667,320],[812,295],[712,390],[932,430]]){
       await size(w,h);
       await check(page);
       await page.tap('#stageMore');
@@ -149,7 +157,49 @@ async function check(page){
     await check(page);
     // The first touch outside the drawer must also operate the panel.
     await page.goto(url+'?fullscreen=1#chromium');
+    // Model an iPhone cutout and home indicator in desktop browser engines.
+    await size(812,375);
+    await page.evaluate(()=>{
+      for(const rule of document.querySelectorAll('head style')){
+        if(rule.textContent.includes('env(safe-area-inset-'))rule.textContent=rule.textContent
+          .replaceAll('env(safe-area-inset-bottom)','20px')
+          .replace(/env\(safe-area-inset-(left|right)\)/g,'50px');
+      }
+    });
+    await check(page);
+    assert.equal((await face.boundingBox()).width,712);
+    // A cold device may refuse the first start. Exercise recovery and a
+    // persistent failure without playing audio through the test machine.
+    await page.evaluate(()=>{
+      $('#vol').value=0;
+      window.originalConnect=connectAudio;
+      window.starts=0;
+      connectAudio=()=>({context:{state:'suspended',resume(){
+        starts++;
+        return Promise.reject(new Error('Audio device unavailable'));
+      }}});
+    });
+    await page.tap('#stagePlay');
+    await page.waitForFunction(()=>starts===2&&!$('#stagePlay').hasAttribute('aria-busy'));
+    assert.match(await page.innerText('#playingValue'),/Tap Loop again/);
+    assert.equal(await page.evaluate(()=>running),false);
+    await page.evaluate(()=>{
+      const ctx={state:'suspended',async resume(){
+        if(++starts===3)return new Promise(()=>{});
+        connectAudio=originalConnect;
+        this.state='running';
+      }};
+      connectAudio=()=>({context:ctx});
+    });
+    await page.tap('#stagePlay');
+    assert.equal(await page.textContent('#stagePlay span'),'Wait');
+    assert(await page.isHidden('#playingValue'));
+    await page.waitForFunction(()=>running&&player.current);
+    assert.equal(await page.evaluate(()=>starts),4);
+    await page.tap('#stagePlay');
+    await page.waitForFunction(()=>!running);
     await page.tap('#stageMore');
+    assert(await page.evaluate(()=>$('#transportBar').getBoundingClientRect().bottom<=innerHeight-20));
     await page.tap('#device [aria-label="Shape"]');
     assert(await page.isHidden('#transportBar'));
     assert(await page.isVisible('#device [aria-label="Encoder 3 · B Spread"]'));
