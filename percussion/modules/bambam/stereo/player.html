@@ -71,6 +71,7 @@ a{color:#ffd18a;text-decoration:underline;text-underline-offset:3px}button{touch
 <p>These are offline DSP tests. They do not change the instrument, firmware or panel.</p>
 </details></footer></main>
 <script>
+/* AUDIO SESSION */
 // The first patch plays as soon as its two variants arrive. The rest follow in this file.
 const data=[];
 const $=s=>document.querySelector(s),ctx=$('canvas').getContext('2d');
@@ -82,7 +83,11 @@ const notes=['Compare 1 and 2 on headphones for the width of the bass layer. Swi
 'Compare the formant movement in Stereo and Mono. Try the factory balance before pushing B fully wet.'];
 const phone=$('#phone');
 let patch=0,wet=1,mode=0,mon=0,ac,main,bus=null,playing=false,stamp=0,animation,pcm;
-let usePhone=new URLSearchParams(location.search).get('audio')==='phone';
+// Use the media element on iOS, including iPad's desktop browser mode.
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||
+  (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const audioChoice=new URLSearchParams(location.search).get('audio');
+let usePhone=audioChoice==='phone'||(ios&&audioChoice!=='web');
 let mediaURL,watch,attempt=0,starting=false;
 function addPatch(pair,channels){
  const index=data.length/2,p=pair[0];
@@ -207,12 +212,12 @@ function start(){
  starting=true;paint();$('#warning').textContent='';
  try{
    // Start the source inside the tap, before yielding to a promise.
+   requestBambamPlayback();
    if(usePhone){
      mediaURL=URL.createObjectURL(phoneLoop());phone.src=mediaURL;
      phone.play().catch(failed);
    }else{
      if(!ac){
-       try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
        ac=new (window.AudioContext||window.webkitAudioContext)();
        main=ac.createGain();main.gain.value=+$('#vol').value/100;main.connect(ac.destination);
      }

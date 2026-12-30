@@ -7,6 +7,65 @@ const path=require('node:path');
 const local=path.resolve(__dirname,'../../../../rack/prototypes/percussion/bambam-stereo.html');
 const live=process.argv.includes('--live');
 const href=live?'https://cgestes.github.io/Eurorack-modules/prototypes/percussion/bambam-stereo.html':pathToFileURL(local).href;
+async function checkPhoneSession(browser){
+ // Simulate the session API and record its state at the audio calls. This
+ // checks routing and user activation, not the physical Ring/Silent switch.
+ const page=await browser.newPage({offline:!live,viewport:{width:390,height:844},hasTouch:true,isMobile:true,
+   userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148'});
+ page.setDefaultTimeout(7500);
+ const errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.addInitScript(()=>{
+   window.trace=[];
+   let type='auto';
+   Object.defineProperty(navigator,'audioSession',{configurable:true,value:{
+     get type(){return type},set type(v){type=v;trace.push(v)}
+   }});
+   const log=name=>trace.push([name,type,navigator.userActivation.isActive]);
+   const play=HTMLMediaElement.prototype.play;
+   HTMLMediaElement.prototype.play=function(){log('media');return play.call(this)};
+   window.AudioContext=class extends AudioContext{
+     constructor(...opts){log('context');super(...opts)}
+     resume(){log('resume');return super.resume()}
+   };
+ });
+ await page.goto(href);
+ assert.equal(await page.textContent('#output'),'Phone audio');
+ assert.deepEqual(await page.evaluate(()=>trace),[]);
+ await page.tap('#play');
+ await page.waitForFunction(()=>playing&&phone.currentTime>0);
+ assert.deepEqual(await page.evaluate(()=>trace),['playback',['media','playback',true]]);
+ await page.evaluate(()=>{window.dispatchEvent(new Event('pagehide'));trace.length=0});
+ await page.tap('#play');
+ await page.waitForFunction(()=>playing);
+ assert.deepEqual(await page.evaluate(()=>trace),['ambient','playback',['media','playback',true]]);
+ await page.evaluate(()=>{navigator.audioSession.type='auto';trace.length=0});
+ await page.tap('#engine');
+ await page.waitForFunction(()=>playing&&!usePhone);
+ assert.deepEqual(await page.evaluate(()=>trace),['playback',['context','playback',true],['resume','playback',true]]);
+ await page.tap('#play');
+ // A read-only session must not block native playback.
+ await page.evaluate(()=>{
+   Object.defineProperty(navigator,'audioSession',{value:{get type(){return 'auto'},set type(v){throw new Error('read only')}}});
+ });
+ await page.tap('#engine');
+ await page.waitForFunction(()=>playing&&usePhone);
+ await page.tap('#play');
+ await page.goto(new URL('bambam-widths.html',href).href+'#library');
+ await page.tap('#s-loop');
+ await page.waitForFunction(()=>document.querySelector('#s-loop').getAttribute('aria-pressed')==='true');
+ assert.deepEqual(await page.evaluate(()=>trace.slice(0,2)),['playback',['context','playback',true]]);
+ for(const button of ['#s-hit','#repeat']){
+   if(button==='#repeat')await page.tap('#s-close');
+   await page.evaluate(()=>{navigator.audioSession.type='auto';trace.length=0});
+   await page.tap(button);
+   assert.equal(await page.evaluate(()=>trace[0]),'playback');
+ }
+ await page.waitForFunction(()=>running&&player.current&&audioCtx.state==='running');
+ await page.tap('#repeat');
+ assert.deepEqual(errors,[]);
+ await page.close();
+}
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',args:['--disable-audio-output']});
  try{
@@ -120,6 +179,7 @@ const href=live?'https://cgestes.github.io/Eurorack-modules/prototypes/percussio
      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Page overflow at '+width);
    }
    assert.deepEqual(errors,[]);
-   console.log((live?'Public':'Offline')+' comparison passed. 108 combinations in both players, mobile taps, frozen clock recovery and fresh playback after pagehide.');
+   await checkPhoneSession(browser);
+   console.log((live?'Public':'Offline')+' comparison passed. 108 combinations, frozen clock recovery, iPhone routing, 64 HP transport and library sessions.');
  } finally {await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

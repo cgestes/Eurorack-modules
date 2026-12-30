@@ -103,7 +103,9 @@ for(const [id,wet] of [[124,1],[86,1],[26,2],[93,1],[97,1],[113,1]]){
  parts.push('<script>addPatch('+partsJSON+', [\n'+[...channels.keys()].map(s=>JSON.stringify(s)).join(',\n')+'\n])</script>');
 }
 const template=fs.readFileSync(path.join(__dirname,'player.html'),'utf8');
-const html=change(template,'<!-- PATCHES -->',()=>parts.join('\n'));
+const playback=fs.readFileSync(path.resolve(pages,'../shared/bambam/playback.js'),'utf8');
+const player=change(template,'/* AUDIO SESSION */',()=>playback);
+const html=change(player,'<!-- PATCHES -->',()=>parts.join('\n'));
 const source=path.join(pages,name);
 const audio=path.join(pages,reel);
 const copy=path.join(deployed,reel);
