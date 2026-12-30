@@ -109,6 +109,34 @@ const assert=require('node:assert/strict');
   await page.tap('#knob6');assert(await page.evaluate(()=>P.knobs[6]===1));
   await page.tap('#zoom');assert(await page.evaluate(()=>document.querySelector('.viewport').scrollLeft>0));
   await page.tap('#mobile');
+  // Listening links recall a complete sound and a suggested pattern once.
+  const demos=await page.evaluate(()=>recipes.flatMap((r,index)=>r[5].slug?[{index,...r[5]}]:[]));
+  assert.equal(demos.length,8);
+  for(const {index,slug,scene} of demos){
+   await page.goto('about:blank');
+   await page.goto(pathToFileURL(join(__dirname,'../forge.html')).href+'#'+slug);
+   assert(await page.evaluate(i=>activeRecipe===i&&$('follow').checked&&!running&&
+    $('recipe').value===String(i)&&$('modPreset').value===String(i)&&
+    $('reference').querySelector('option[value="'+i+'"]')?.text===recipes[i][0],index),slug);
+   assert.deepEqual(await page.evaluate(()=>P),await page.evaluate(({index,scene})=>
+    ({...applyRecipe(patch(),index),monitor:1,scene}),{index,scene}),slug);
+  }
+  // Changing the module alone keeps the modulation. Changing modulation
+  // alone keeps the new controls. Both keep the selected pattern.
+  await page.click('#toEditor');
+  await page.uncheck('#follow');
+  const original=await page.evaluate(()=>P);
+  await page.selectOption('#recipe','20');
+  const changed=await page.evaluate(()=>P);
+  for(const key of ['cv','depth','rate','exciter','scene'])assert.deepEqual(changed[key],original[key]);
+  await page.selectOption('#modPreset','23');
+  const hybrid=await page.evaluate(()=>P);
+  for(const key of ['knobs','muted','trim','wiring','scene'])assert.deepEqual(hybrid[key],changed[key]);
+  assert.equal(hybrid.exciter,1);assert.equal(hybrid.rate,1);
+  await page.check('#follow');
+  assert.deepEqual(await page.evaluate(()=>P),await page.evaluate(scene=>
+   ({...applyRecipe(patch(),20),scene,monitor:1}),original.scene));
+  console.log(demos.length+' listening links and independent module, modulation and pattern recall passed');
   // Exercise the iPhone media route on a fresh context. Check the order on
   // the user gesture, before audio can start, and release it again on Stop.
   await page.goto('about:blank');

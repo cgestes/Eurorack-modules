@@ -8,6 +8,25 @@ Press **Play loop** to hear **Neuro · Split pulse**. A starts as a triangle. B 
 
 Forge and the wavetable study request the browser’s [playback audio session](https://developer.mozilla.org/en-US/docs/Web/API/AudioSession/type) on Play to address [iOS muting Web Audio in Silent Mode](https://bugs.webkit.org/show_bug.cgi?id=237322). Stop returns to automatic routing. Live EXT IN also uses automatic routing so the browser can connect the microphone. Browsers without session selection keep their usual audio route.
 
+## Eight more patches
+
+[Hear all eight in 22.61 seconds](prototypes/media/forge-contrasts.wav) · [Play Backdraft fullscreen](prototypes/forge.html?fullscreen=1#backdraft)
+
+The reel plays two bars of each sound through **Voice**, matched to −22 LUFS. The direct kick stays out of the recording. Its envelope still moves the synth. Switch the monitor to **Rack** to hear how the parts fit together with BAMBAM.
+
+| Start | Play in Forge | Pattern | What to try |
+|---:|---|---|---|
+| 0.00 s | [Frenchcore · Backdraft](prototypes/forge.html#backdraft) | Frenchcore · 200 BPM | The kick ducks the saws so they swell between hits. Move the Osc Bus CV depth from −91% towards zero to hear the overlap. |
+| 2.52 s | [Dubstep · Low tide](prototypes/forge.html#low-tide) | Dubstep · 140 BPM | A dark bass with a two-bar swell. Hold a note and bring B down to hear what the octave adds. |
+| 6.07 s | [Brostep · Jaw lock](prototypes/forge.html#jaw-lock) | Brostep · 150 BPM | One triangle opens the oscillator bus and sweeps the vowel on every beat. Set LFO cycle to ½ beat to double the wobble speed. |
+| 9.39 s | [Industrial · Steam pipe](prototypes/forge.html#steam-pipe) | Industrial · 172 BPM | A burst and a sustained hiss excite two tuned delays. Pull Noise down to leave just the strike ringing through them. |
+| 12.30 s | [Speedcore · Needle](prototypes/forge.html#needle) | Speedcore · 250 BPM | An 8 ms bend and phase reset sharpen the attack. Raise Osc Bus to let the sound sustain through long gates. |
+| 14.34 s | [Terrorcore · Redline](prototypes/forge.html#redline) | Terrorcore · 260 BPM | A rising pitch scoop runs into cross-feedback. Reduce PM 2 to break the feedback between A and B. |
+| 16.31 s | [Rave · Minor stab](prototypes/forge.html#minor-stab) | DnB · 174 BPM | Five detuned pairs play a minor third. Move B Fine from −86 to +14 cents for a major third. |
+| 19.18 s | [Break · Cold glass](prototypes/forge.html#cold-glass) | Dubstep · 140 BPM | A high chime rings through two delays tuned a fifth apart. Tap Choke to cut off the tail. |
+
+Each link opens its suggested pattern with **Follow** on. Tap **Loop**, then **More → ›** in landscape to try the next patch over the same notes. Switching patches manually keeps your pattern. For a hybrid, open **Editor**, leave Backdraft on the module and choose Jaw lock under **Modulation**. The beat now drives the saws in place of the kick.
+
 ## Phase distortion
 
 [Play Neuro · Phase bite](prototypes/forge.html#pd) · [Hear the comparison](prototypes/media/forge-pd.wav) · [See the waveforms](prototypes/media/forge-pd.png)
@@ -361,12 +380,12 @@ Omit `--write` to preserve the comparison WAVs and screenshots. Pass `--check` t
 - **Fullscreen.** Chrome and WebKit check rotation, panel fit, round knobs, menu access, patch recall, Follow, SHIFT and the fallback when the native request fails. Chrome also checks the native fullscreen transition, touch drags and uninterrupted playback across rotation. Pass `--live` to compare the published player against the local file.
 - **Graph.** Chrome checks all 21 blocks and 38 CV destinations, pre-fader routes, kick sends, feedback polarity, bypasses, all six taps, continuous playback across layouts and ten viewport widths.
 - **Routing.** A held Split pulse with CV disconnected produces 81 distinct Upper signals with identical Sub. Tests cover phase modulation, delay arrival times, cross-feedback, saturation order, noise isolation, overlapping 5 ms transitions and meter readings. Chrome checks all 81 diagrams, live changes, the enlarged screen, recall of a 45-control slot without wiring, Compare, touch and the exported WAV.
-- **Sound recall.** Chrome rebuilt each of the 20 factory sounds starting from every other sound. All 380 comparisons matched the WAV bytes from a direct load on DnB in Voice. A separate test rebuilds Growl from Reese with panel and modulation controls alone. The tests also load slots from five earlier panel versions.
+- **Sound recall.** Chrome checks all 756 ordered pairs of the 28 factory sounds. It rebuilds the target one setting at a time and compares the WAV bytes against a direct load on DnB in Voice. A separate test rebuilds Growl from Reese with panel and modulation controls alone. The tests also check the eight listening links, independent modulation recall and slots from five earlier panel versions.
 - **Phase distortion.** Tests cover cycle boundaries, monotonic phase, both polarities in each bank, clean sine PM, the ring product, CV sweeps and sub isolation.
 - **Waveforms.** The DSP tests check the five landmarks, pulse width, zero mean, continuity at each transition, independent shaping, the pre-fader PM blend and the ring product.
 - **Wavetables.** Tests cover phase wrap, frame interpolation, rapid bank changes, all 24 routes into the live instrument, the six takes on the matching WAV reel and mobile bank selection.
 - **Mixer and routing.** Checks cover independent oscillator and delay levels, modulation through C with no direct output, direct kick isolation, the six bypasses, sub independence, noise envelopes, repeated attacks and both feedback tails.
 - **Inputs.** Tests cover independent recalls, edited notes, slides, kick timing, live pitch, gate, touch, local WAV playback, a synthetic MediaStream through the worklet and two-bar capture.
-- **Levels.** The 20 patches across seven patterns produced 140 initial rack mixes. The highest true peak was −0.9 dBTP. Upper trims gave −22.3 to −21.3 LUFS on the initial DnB pass. Detuning, feedback and edits can change levels over time.
+- **Levels.** The 28 patches across seven patterns produced 196 initial rack mixes. The highest true peak was −0.9 dBTP. Upper trims gave −22.3 to −21.3 LUFS on the initial DnB pass. Detuning, feedback and edits can change levels over time.
 
 Chrome tested the audio graph with speaker output disabled. Physical audio hardware, converter levels and aliasing at extreme phase modulation are unverified.

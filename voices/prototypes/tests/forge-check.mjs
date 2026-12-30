@@ -271,9 +271,25 @@ assert(rms(stemsFor(sustained,bank)[1].subarray(24000))>.01);
 assert(rms(stemsFor(burst,bank)[1].subarray(24000))<1e-10);
 console.log(control.length+' controls · both feedback tails · phase reset · noise contour · five external inputs');
 const scan=process.argv.includes('--meter');
+const demos=new Map();
 let max=0,worstTP=-Infinity,count=0;
 for(let i=0;i<recipes.length;i++){
  const p=from(i);
+ assert.equal(p.knobs.length,control.length);
+ assert(Number.isInteger(p.trim*2)&&Math.abs(p.trim)<=16);
+ assert(Number.isInteger(p.rate)&&p.rate>=0&&p.rate<=4);
+ assert([0,1,2].includes(p.exciter));
+ const [,,routes,,,{slug,scene}]=recipes[i];
+ assert.equal(p.cv.filter(Boolean).length,routes.length);
+ for(const [id,source,depth] of routes){
+  assert(cvDestinations.includes(id));
+  assert(Number.isInteger(source)&&source>=1&&source<=5);
+  assert(Number.isInteger(depth)&&Math.abs(depth)<=100);
+ }
+ if(slug){
+  assert(!demos.has(slug)&&scenes[scene]);
+  demos.set(slug,{...p,scene,monitor:1});
+ }
  p.knobs.forEach((v,j)=>assert(v>=control[j][1]&&v<=control[j][2]));
  let upper;
  for(const [scene,bank] of all.entries()){
@@ -297,6 +313,18 @@ for(const edge of [1,2]){
  assert(peak(x)<=.876);
 }
 console.log(count,'starter mixes · peak',max.toFixed(5),scan?worstTP+' dBTP':'');
+// Hold a single pitch to isolate the kick envelope and the clocked wobble
+// from any rhythm in the note pattern. Measure Upper on the second beat.
+for(const slug of ['backdraft','jaw-lock']){
+ const p=demos.get(slug),beat=Math.round(SR*60/scenes[p.scene].bpm);
+ const upper=capture({...p,hold:true},beat*2)[4];
+ const hit=rms(upper.subarray(beat,beat+SR*.05));
+ const swell=rms(upper.subarray(beat*1.4,beat*1.6));
+ assert(swell>.05&&swell>3*hit,slug);
+}
+const pipe=capture(demos.get('steam-pipe'));
+assert(peak(pipe[0])===0&&peak(pipe[5])===0&&rms(pipe[4])>.01);
+console.log('Backdraft kick ducking · Jaw lock beat cycle · Steam pipe without oscillators');
 const reel=new Float32Array(bank.n*6);
 for(let i=1;i<=6;i++){
  const p=from(i);p.monitor=1;p.knobs[21]=64;
@@ -316,6 +344,23 @@ let at=0;
 for(const take of takes){expanded.set(take,at);at+=take.length}
 if(scan)console.log('Expanded reel [LUFS,dBTP]',meter(expanded));
 if(process.argv.includes('--write'))writeFileSync(file('../media/forge-expanded.wav'),wav(expanded));
+
+// Two bars per listening link. Match Voice levels here, leaving the patch trims intact.
+if(scan||process.argv.includes('--write')){
+ const gap=Math.round(.12*SR);
+ const length=[...demos.values()].reduce((n,p)=>n+all[p.scene].n+gap,0)-gap;
+ const contrasts=new Float32Array(length);
+ let offset=0;
+ for(const [slug,p] of demos){
+  const take=printLoop(p,all[p.scene]),gain=10**((-22-meter(take)[0])/20);
+  const matched=take.map(x=>x*gain),[lufs,tp]=meter(matched);
+  assert(peak(matched)<1&&Math.abs(lufs+22)<.2&&tp<0);
+  console.log((offset/SR).toFixed(2)+' s',slug,lufs,'LUFS',tp,'dBTP');
+  contrasts.set(matched,offset);offset+=matched.length+gap;
+ }
+ console.log((length/SR).toFixed(2)+' seconds of new sounds');
+ if(process.argv.includes('--write'))writeFileSync(file('../media/forge-contrasts.wav'),wav(contrasts));
+}
 
 // Two routing patches through Upper on the same DnB pattern, at their saved trims.
 const routes=new Float32Array(bank.n*2);
