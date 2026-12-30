@@ -82,6 +82,8 @@ replace('any of the 66 parameters','any of the available parameters');
 replace('const additions=studies.flatMap',read('hard.js')+'\nconst firstHardBank=banks.length+studies.length;\nstudies.push(...hardBanks());\nconst additions=studies.flatMap');
 replace('function patchAt(i) { return Object.assign(factoryPatch(i),processorDefaults()); }',`function patchAt(i){
   const p=Object.assign(factoryPatch(i),processorDefaults());
+  p.stereoFX=false;p.sagLink=0;
+  for(const q of p.channels)q.fxSide=100;
   return i>=4*firstHardBank?loadHardPatch(p,additions[i-20]):p;
 }`);
 replace("const families=['All','Hats','Cymbals','Drums','Dubstep','Brostep','Originals'];",
@@ -158,21 +160,21 @@ replace("if(!player.current||!p.c[4])return;", "if(!player.current||!p.on[2]||!p
 replace('!p.muteTexture && p.c[4] && (p.a[4]||p.b[4])', '!p.muteTexture && p.on[2] && p.c[4] && (p.on[0]&&p.a[4]||p.on[1]&&p.b[4])');
 replace('if(!p.a[4]&&!p.b[4]){','if(!(p.on[0]&&p.a[4]||p.on[1]&&p.b[4])){');
 
-// Side always controls the selected voice. Play twice still opens SAG.
+// Side edits one voice. Side twice opens the shared Stereo FX page.
 replace(",'sendB'].includes(k)", "].includes(k)");
 replace(",'sendC'].includes(k)", "].includes(k)");
-replace("'Choke','Sends','Echo','Sag'", "'Choke','Sag','Setup'");
+replace("'Choke','Sends','Echo','Sag'", "'Choke','Sag','Setup','Stereo FX'");
 replace('const physicalPage=n=>[0,1,2,3,4,5,3,5,3,4,4,0][n];',
- "const sagPage=names.indexOf('Sag'),setupPage=names.indexOf('Setup'),toolPages=[6,7,3,8];\nconst physicalPage=n=>[0,1,2,3,4,5,3,5,3,0,2][n];");
-replace("[...sagKeys,'0levels.0','1levels.0','2levels.0']];","[...sagKeys,'0levels.0','1levels.0','2levels.0'],['@bpm','@profile','r5','s0','s1']];");
+ "const sagPage=names.indexOf('Sag'),setupPage=names.indexOf('Setup'),stereoPage=names.indexOf('Stereo FX'),toolPages=[6,7,3,8];\nconst physicalPage=n=>[0,1,2,3,4,5,3,5,3,0,2,4][n];");
+replace("[...sagKeys,'0levels.0','1levels.0','2levels.0']];","[...sagKeys,'0levels.0','1levels.0','2levels.0'],['@bpm','@profile','r5','s0','s1'],['0fxSide','1fxSide','2fxSide','@sagLink','s1']];");
 dropLine('moreRows[4].push');
 replace(',moreRows[4],moreRows[5],',',');
 replace("highpass:'HP',lowpass:'LP',division:'Time',feedback:'Fdbk',",'');
-replace("bank===11?'FX SAG'", "bank===setupPage?'SETUP':bank===sagPage?'FX SAG'");
-replace("bank>=9?'FX / '", "bank===setupPage?'':bank===sagPage?'FX / '");
+replace("bank===11?'FX SAG'", "bank===stereoPage?'STEREO FX':bank===setupPage?'SETUP':bank===sagPage?'FX SAG'");
+replace("bank>=9?'FX / '", "bank===stereoPage?(p.stereoFX?'ON / ':'OFF / '):bank===setupPage?'':bank===sagPage?'FX / '");
 replace('selectBank(sagPots?0:11)','selectBank(sagPots?0:sagPage)');
 replace('i===0&&bank===0?11:', 'i===0&&bank===0?sagPage:');
-insert('i===4&&bank===4?9:'," if(action==='sub')set(",`i===2&&bank===2?setupPage:i;
+insert('i===4&&bank===4?9:'," if(action==='sub')set(",`i===2&&bank===2?setupPage:i===4&&bank===4?stereoPage:i;
    selectBank(next);
    const tab=toolPages.indexOf(bank);
    if(tab>=0&&(bank!==3||edit===2)&&!$('#voiceTools .vbody').hidden)tools.page(tab,true,false);
@@ -191,6 +193,34 @@ replace("button(118,41,8,'B sub','sub',tones[1]);",`if(matrix&&matrixStudy.voice
  else button(118,41,8,'B sub','sub',tones[1]);`);
 html=html.replaceAll('tones[owner(k)]','slotColor(k)').replaceAll('tones[owner(key)]','slotColor(key)');
 replace("const targets=groups.flat();",read('parameters.js'));
+replace("function model(big){",`selectors.push({field:'stereoFX',label:'Stereo FX',section:'FX',choices:['Mono','Stereo'],tone:'#116053',help:defs['@stereoFX'].tip});
+function model(big){`);
+replace("selectors.forEach(({label,tone},i)=>add('switch'", "selectors.slice(0,3).forEach(({label,tone},i)=>add('switch'");
+// Keep the older panel comparisons playable using the same switches in the editor.
+replace(' <div class="circuitLine sagLine">',read('fx-controls.html')+' <div class="circuitLine sagLine">');
+replace("const stops=root.querySelectorAll('#sagRoute button');",`const stereo=root.querySelector('#stereoFX');
+ const widths=root.querySelectorAll('[data-fx-width]');
+ stereo.onclick=()=>changeStereo('stereoFX',!read().stereoFX);
+ function changeStereo(k,v){
+   if(k==='stereoFX')read().stereoFX=v;
+   else set(k,v);
+   update(true);
+ }
+ for(const input of widths)input.oninput=()=>changeStereo(input.dataset.fxWidth,+input.value);
+ const stops=root.querySelectorAll('#sagRoute button');`);
+replace('if(p!==examplePatch)examples.value=',`stereo.setAttribute('aria-pressed',String(p.stereoFX));
+   stereo.textContent=p.stereoFX?'Stereo FX on':'Stereo FX off';
+   for(const input of widths){
+     const key=input.dataset.fxWidth;
+     input.value=get(key,p);
+     input.nextElementSibling.value=input.value+'%';
+     input.setAttribute('aria-valuetext',input.value+'%');
+   }
+   root.querySelector('#fxSideHint').textContent=!p.stereoFX?'Mono sends · Side ×2 edits the parked values':
+     !p.sag?'Stereo sends · SAG bypassed':!p.sagLink?'Stereo sends · independent SAG':p.sagLink===100?'Stereo sends · shared gain per bus':'Stereo sends · partial SAG link';
+   if(p!==examplePatch)examples.value=`);
+replace("const paths='<span><b>F · '+f", "const paths='<span><b>F · '+(p.stereoFX?'L/R · ':'')+f");
+replace("'</span><span><b>G · '+g", "'</span><span><b>G · '+(p.stereoFX?'L/R · ':'')+g");
 // Older players only know the original encoder targets. Import their maps
 // without writing unknown keys back into the shared storage slot.
 replace("const storeKey='bambam.play.v2';","const storeKey='bambam.strips.v1';");
@@ -234,6 +264,7 @@ replace('function model(big){','function model(big,matrix=false){');
 // integrated instrument one physical face in the interaction model too.
 replace('return {controls,plates,width:wHP(hp+fhp),big};', `if(matrix){
    sockets(8,24,['SAG','TIME']);
+   if(matrixStudy.voice==='mixer')add('switch',295.1-fxOrigin,15.05,8.5,selectors[3].label,{action:'selectFX',tone:selectors[3].tone,i:3});
    return {controls,plates:[{...plates[0],hp:64,w:wHP(64)}],width:wHP(64),big};
  }
  return {controls,plates,width:wHP(hp+fhp),big};`);
@@ -340,6 +371,12 @@ const other=read('../../../../prototypes/fracas-widths.html');
 const drawing=other.slice(other.indexOf('const colors='),other.indexOf('function control(p,m)'));
 if(!drawing.includes('function hardware('))throw new Error('Review Fracas drawing');
 const pair=read('pair.js').replace('/* FRACAS DRAWING */',()=>drawing
+  .replace("if(style==='short'){",`if(p.title){
+    const labels=id===3?['MONO','STEREO']:['CLASSIC',id?'SPLIT':'FONDERIE'];
+    return s+text(0,-5.25,labels[0],2.2,stop?MA.white:tone)+text(0,6.42,labels[1],2.2,stop?tone:MA.white)+
+      box(-5.3,7.15,10.6,2.95,tone,.38)+text(0,9.38,p.title,2.14,MA.black);
+  }
+  if(style==='short'){`)
   .replace('const ticks=MA.scale(d,id>=14);','const ticks=p.ink?inkScale(d,id>=14,p.ink):MA.scale(d,id>=14);')
   .replace('tone=colors[bank];','tone=p.ink||colors[bank];')
   .replace('dot(r-1,on?MA.gold:', 'dot(r-1,on?(p.ink||MA.gold):')
@@ -376,7 +413,71 @@ insert('function printModels(){','function printSheets(){',
 replace("const trace=$('#sheet .trace');\n if(trace)refreshCursor(trace,cursor);","for(const t of document.querySelectorAll('#sheet .trace'))refreshCursor(t,cursor);");
 replace('function printSheets(){','function printSheets(){\n if(matrixActive())return printMatrix();');
 insert('function syncPlate(){','buildMapping();\nchoose(soundFromHash', 'initStudy();\n');
+replace('if(preset===16)selectBank(4);',`const demoFX=new URLSearchParams(location.search);
+if(demoFX.get('stereo')==='1'){
+ p.stereoFX=true;
+ if(demoFX.has('link'))set('@sagLink',Number(demoFX.get('link'))||0);
+ const full=letters.indexOf(demoFX.get('wet')||'-');
+ if(full>=0&&blendActive()){
+   set(full+'mix',100);
+   recallWipers();
+ }
+ selectBank(stereoPage);
+ refresh();
+}else if(preset===16)selectBank(4);`);
 insert('function sagDemo(){','</script>\n</body>',read('fullscreen.js'));
+// Make the mono detector gain and the Bite band accessible to the paired path.
+// Leave the original 64 HP signal untouched when the new switch is off.
+replace('function sagStage(percent,timeUs,sampleRate=fs){',
+ 'function sagStage(percent,timeUs,sampleRate=fs,gainOnly=false){');
+replace('return x*(1+amount*(boost-1));','return (gainOnly?1:x)*(1+amount*(boost-1));');
+replace('return x*Math.max(0,1+amount*(1-gate*gate));','return (gainOnly?1:x)*Math.max(0,1+amount*(1-gate*gate));');
+replace('return x=>{\n    const band=pre(x);','return (x,band=pre(x))=>{');
+replace('function render(p,external=null,captureLayers=false,cycle=false) {',
+  read('stereo-fx.js')+'\nfunction render(p,external=null,captureLayers=false,cycle=false) {');
+replace("const grind=!p.muteGrind&&p.grind[5]&&(ga||gb||gc)?",`const levelG=!p.muteGrind&&(ga||gb||gc)?p.grind[5]:0;
+  const grind=!p.stereoFX&&levelG?`);
+replace('const localSide=sa||sb||sc?', 'const localSide=sa||sb||sc||p.stereoFX?');
+replace('const sagF=returnGain&&(xa||xb||xc)?',`const stereoWet=p.stereoFX?stereoReturns(p,(xa||xb||xc)?returnGain:0,levelG,[xa,xb,xc],[ga,gb,gc]):null;
+  const dcR=stereoWet&&filter('hp',14),lowR1=stereoWet&&filter('lp',15800,.5412),lowR2=stereoWet&&filter('lp',15800,1.3066);
+  const tapR1=stereoWet&&filter('lp',15800,.5412),tapR2=stereoWet&&filter('lp',15800,1.3066);
+  const sagF=!stereoWet&&returnGain&&(xa||xb||xc)?`);
+// Share pitch/envelope tracking and the original dry, unison and Widen sums.
+// Keep float32 rounding at the same boundaries as the offline L/R experiment.
+const track=html.slice(html.indexOf('      // Follow the largest *envelope*'),html.indexOf('      ramped=ramp(input'));
+if(!track.includes('const env=Math.max(pa,pb,pc);'))throw Error('Review Fonderie tracker');
+replace(track,`      const {env,pitch,progress}=tracking;
+`);
+const mono=html.slice(html.indexOf('    const rawF=xa*'),html.indexOf('    const mix=.93*ma*'));
+if(!mono.includes('const inputG=ga*'))throw Error('Review original FX path');
+replace(mono,`    if(ramp){
+${track}      tracking.env=env;tracking.pitch=env?pitch:0;tracking.progress=progress;
+    }
+    let input,ramped,returns,pair;
+    if(stereoWet){
+      pair=stereoWet(a,bass,c,srcB,external&&b>=0,tracking,m);
+      input=pair.input;ramped=pair.ramped;returns=pair.l;
+    }else{
+${mono.trimEnd().replace(/^/gm,'  ')}
+    }
+`);
+replace('const input=sagIn?sagIn(rawF):rawF;', 'input=sagIn?sagIn(rawF):rawF;');
+replace('let hot,ramped;', 'let hot;');
+replace('let returns=returnGain*foldedReturn;', 'returns=returnGain*foldedReturn;');
+replace('const followB=B&&vb>0&&xb>0;', 'const tracking={env:0,pitch:0,progress:0};\n  const followB=B&&vb>0&&xb>0;');
+replace('    const mix=.93*ma*a.m+.84*mb*directB+.52*mc*c.m+returns+.84*subDelta*fundamental;',`    const dry=.93*ma*a.m+.84*mb*directB+.52*mc*c.m;
+    const mix=dry+returns+.84*subDelta*fundamental;
+    const yR=pair?lowR2(lowR1(dcR(dry+pair.r+.84*subDelta*fundamental))):0;
+    const tapR=pair?tapR2(tapR1(pair.r)):0;`);
+replace('      motion[j]=m;',`      if(pair){
+        const right=Math.fround(.40*clamp(yR,-2.36,2.36)*clamp((n-1-j)/(rate*.004)));
+        const wetR=Math.fround(.40*tapR);
+        audio[j]=.5*(audio[j]+right);
+        localSide[j]+=Math.fround(.5*(send[j]-wetR));
+        send[j]=.5*(send[j]+wetR);
+      }
+      motion[j]=m;`);
+
 // iOS otherwise substitutes blue emoji tiles for the panel and transport icons.
 html=html.replace(/[▶↗↔](?!\uFE0E)/gu,'$&\uFE0E');
 if(process.argv.includes('--check')){

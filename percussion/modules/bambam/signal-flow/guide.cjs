@@ -17,7 +17,7 @@ async function collect(page){
     const fields=mapRows().map(([id,section,label,where,range,,tip,cv])=>({id,section,label,where,range,tip,cv}));
     const patches=soundNames.map((name,i)=>{
       p=reference(i);linkFracasPots(p);
-      return {name,values:settings.map(format),routes:p.channels.map((_,j)=>({...blendState(p,j),on:p.on[j],level:p['abc'[j]][4]}))};
+      return {name,slug:soundId(i),values:settings.map(format),routes:p.channels.map((_,j)=>({...blendState(p,j),on:p.on[j],level:p['abc'[j]][4]}))};
     });
     return {fields,patches,driveProfiles,law:splitGain.toString()};
   });
@@ -29,7 +29,7 @@ async function collect(page){
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     const {fields,patches,driveProfiles,law}=await collect(page);
-    assert.equal(fields.length,120);
+    assert.equal(fields.length,125);
     assert.equal(patches.length,128);
     assert(patches.every(p=>p.values.every(v=>v&&!/undefined|NaN/.test(v))));
     checkSag();
@@ -135,7 +135,7 @@ async function collect(page){
     if(errors.length)throw Error(errors.join('\n'));
     await page.waitForSelector('[data-id="widen"]',{timeout:3000});
     const counts=await page.evaluate(()=>[Object.keys(nodes).length,new Set(Object.values(nodes).flatMap(n=>n.keys)).size]);
-    assert.equal(counts[1],120);
+    assert.equal(counts[1],125);
     const links=page.locator('#drawing [data-id]');
     const ids=await links.evaluateAll(xs=>xs.map(n=>n.dataset.id));
     assert.deepEqual([...new Set(ids)].sort(),await page.evaluate(()=>Object.keys(nodes).sort()));
@@ -216,6 +216,7 @@ async function collect(page){
     await page.waitForSelector('#depth .readings');
     assert.match(await page.innerText('#depth tr.chosen'),/Stereo distortion.*-11.16/);
     assert.match(await page.getAttribute('.study-links a','href'),/patch=124&route=twin&balance=wet/);
+    assert.equal(await page.getAttribute('.study-links .live','href'),'bambam-widths.html?stereo=1&wet=B#chromium');
     assert.equal(await page.evaluate(()=>gains(1)[0]),0);
     for(const mode of ['current','hold','twin']){
       await page.click('[data-experiment="'+mode+'"]');
@@ -224,6 +225,9 @@ async function collect(page){
       const gain=await page.innerText('#depth [data-id="local"]');
       assert.match(gain,mode==='hold'?/B 76%/:/B 0%/);
     }
+    await page.click('#depth [data-id=stereoFX].ctrl');
+    assert.equal(await page.innerText('#detail [data-key="@stereoFX"] summary span'),'Stereo');
+    assert.equal(await page.innerText('#detail [data-key="@sagLink"] summary span'),'0%');
     await page.click('[data-case=factory]');
     assert.match(await page.innerText('#depth tr.chosen'),/-11.86/);
     await page.click('.tabs [data-view=fold]');

@@ -344,6 +344,14 @@ const MA=(()=>{
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BAMBAM">
 <style>
+#circuits .fxWidths{border-top:1px solid #364849;padding:8px 0 0;margin-top:8px;gap:8px 18px}
+#circuits .fxWidths label{flex:1 1 190px;max-width:290px;flex-wrap:nowrap}
+#circuits .fxWidths input{width:auto;min-width:76px;flex:1;height:24px;cursor:pointer}
+#circuits .fxWidths output{min-width:44px;text-align:right}
+#circuits #stereoFX{min-width:112px}
+#circuits #stereoFX[aria-pressed=true]{background:#8be0c4;color:#102321}
+#fxSideHint{color:#b6cec8;font-size:12px}
+@media(max-width:620px){#circuits .fxWidths label{flex-basis:100%;max-width:none}}
 main{width:min(97%,1510px)}
 header{height:auto;min-height:75px;flex-wrap:wrap;padding:16px 0}
 h1{font-size:clamp(23px,2.45vw,38px)}
@@ -668,7 +676,7 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
   <p id="hint"></p>
 </div>
 <details id="parameterMap"><summary id="parameters">Parameter map · 64 HP</summary>
-<p>Choose an M pot or Play encoder, then assign a parameter. Assignments follow you across patches. The Fold, Grind and SAG switches always set their own modes. E1–E4 are the encoders and ⇧4 means Shift + encoder 4. Press <b>Shape twice</b> for Setup. E1 sets Tempo, E2 and E3 adjust Fonderie Profile and Bite Cut, E4 sets Width and ⇧4 sets FX Detune. Side always edits the selected voice. Each effect shares five knob positions between its two versions. Jack labels show proposed inputs.</p>
+<p>Choose an M pot or Play encoder, then assign a parameter. Assignments follow you across patches. The Fold, Grind, SAG and Stereo FX switches always set their own modes. E1–E4 are the encoders and ⇧4 means Shift + encoder 4. Press <b>Shape twice</b> for Setup. E1 sets Tempo, E2 and E3 adjust Fonderie Profile and Bite Cut, E4 sets Width and ⇧4 sets FX Detune. Press <b>Side twice</b> for A, B and C FX Side and SAG Link. On this page ⇧4 adjusts FX Detune. Stereo FX off keeps these four values parked. Each effect shares five knob positions between its two versions. Jack labels show proposed inputs.</p>
 <div class="mapTools">
   <input id="findParameter" type="search" aria-label="Filter parameters" placeholder="Find a parameter">
   <select id="parameterSection" aria-label="Filter section"><option value="">All sections</option></select>
@@ -685,6 +693,7 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
 <p>On Tune, turn encoder 4 for B Gap. Tap <b>Shift</b> at the lower left and the fourth readout turns amber for C Delay. Tap again or change pages to return. You can also hold Shift while turning. On every page the first three controls stay put. On Play, Shift + 4 recalls your fifth assignment.</p>
 <p>Press Loop to play or use the spacebar for one trigger. Switch between <b>Staggered · 10 mm</b> and <b>Grid · 11 mm</b> while a loop plays. On those nine-send layouts, try B Pre-fold, then reach across Dry C to Fold A. The staggered version opens the gap there from 6.64 to 9 mm. SAG and Time keep their 13 mm caps. Both layouts use 10 mm encoder caps. Print 1:1 follows your selection.</p>
 <p><b>Blend · two knobs per voice.</b> In Strips, all pots and encoders have 10 mm caps. The right column of each voice sits 4.5 mm higher. That leaves 9.1 mm between rows and 9.77 mm within each pair. Select a letter beside the screen to edit that voice. Follow the colour past Drive and Level to the two balances, then step right to the keys. ON switches the whole voice. FX beside it switches the processing. Turn Dry / Dist from dry through both to distortion only. Turn Fold / Grind from Fold through both to Grind. At noon both sides are full, which can get louder. These controls feed the shared processors. Tap FX for dry only and again to restore the mix. Press Play twice for the common trims in the former Dry slots. A mapped Dry trim controls the common trim in Blend.</p>
+<p><b>Stereo FX.</b> Use the fourth lever between SAG and Time, or the button below the panel. Press Side twice to set how much of each voice’s Spread and Widen reaches both distortion buses. SAG Link blends independent left and right gains toward a shared gain driven by the louder input on each bus. Try <a href="?stereo=1#chromium">Chromium</a> and sweep Link from 0 to 100%. Mono monitors the resulting centre. Loading a factory patch restores mono sends.</p>
 <p><b>Sub Level.</b> Try Frenchcore with B Dry / Dist fully clockwise. The first pot under Output controls the clean mono sine independently of the distortion. It follows B pitch, glide, envelope, Level and ON. Turn it to zero to hear the processing alone. For the uncorrected B signal on Dry, choose B → Shape → Shift + 4 and turn Clean sub off. Raising Sub Level turns it back on. Width affects the stereo image above the bass. Tap Mono to check the sum.</p>
 <p><b>Try the three route layouts.</b> Arches puts the switches above each bank. Weave alternates the height of each key and gain knob. Keypad puts all three B switches side by side, with A above and C below. The nine sends have 8 mm caps. The compact two-row C option also uses smaller voice knobs.</p>
 <p><b>Weave · 20 combinations.</b> Compare voice and processor positions. Start with C below and Inline. C reads left to right, and each effect has its own row of send knobs and keys. Try C above or All rows during playback. The adjacent switches above the effects change Fold and Grind without moving their controls. The separate three-way switch sets SAG routing.</p>
@@ -748,6 +757,14 @@ function processorUI({read,load,update,trigger,showSag}){
   <label>Cut <input type="range" min="-18" max="0" aria-label="Bite band cut"><output></output></label>
   <span>Boost at Bite → clip → cut → second clip above 12 dB</span>
  </div>
+ <div class="circuitLine fxWidths">
+  <button id="stereoFX" aria-label="Toggle Stereo FX">Stereo FX off</button>
+  <label>A FX Side <input data-fx-width="0fxSide" type="range" min="0" max="100" aria-label="A FX Side"><output></output></label>
+  <label>B FX Side <input data-fx-width="1fxSide" type="range" min="0" max="100" aria-label="B FX Side"><output></output></label>
+  <label>C FX Side <input data-fx-width="2fxSide" type="range" min="0" max="100" aria-label="C FX Side"><output></output></label>
+  <label>SAG Link <input data-fx-width="@sagLink" type="range" min="0" max="100" aria-label="SAG Link"><output></output></label>
+  <span id="fxSideHint"></span>
+ </div>
  <div class="circuitLine sagLine">
   <button id="sagAB" aria-label="Toggle SAG" title="Compare zero SAG with the last amount">SAG</button>
   <label>Amount <input id="sagAmount" type="range" min="-300" max="300" aria-label="SAG percentage"><output for="sagAmount"></output></label>
@@ -760,6 +777,15 @@ function processorUI({read,load,update,trigger,showSag}){
  const [examples,profile]=root.querySelectorAll('select'),cut=root.querySelector('input');
  const f=root.querySelectorAll('[data-f]'),g=root.querySelectorAll('[data-g]');
  const amount=root.querySelector('#sagAmount'),time=root.querySelector('#sagTime'),ab=root.querySelector('#sagAB');
+ const stereo=root.querySelector('#stereoFX');
+ const widths=root.querySelectorAll('[data-fx-width]');
+ stereo.onclick=()=>changeStereo('stereoFX',!read().stereoFX);
+ function changeStereo(k,v){
+   if(k==='stereoFX')read().stereoFX=v;
+   else set(k,v);
+   update(true);
+ }
+ for(const input of widths)input.oninput=()=>changeStereo(input.dataset.fxWidth,+input.value);
  const stops=root.querySelectorAll('#sagRoute button');
  stops.forEach((b,i)=>b.onclick=()=>{read().sagRoute=i;update(true)});
  let examplePatch=null,lastPatch=null,lastSag=100;
@@ -771,6 +797,16 @@ function processorUI({read,load,update,trigger,showSag}){
  ab.onclick=()=>changeSag('sag',read().sag?0:lastSag);
  function sync(){
    const p=read();
+   stereo.setAttribute('aria-pressed',String(p.stereoFX));
+   stereo.textContent=p.stereoFX?'Stereo FX on':'Stereo FX off';
+   for(const input of widths){
+     const key=input.dataset.fxWidth;
+     input.value=get(key,p);
+     input.nextElementSibling.value=input.value+'%';
+     input.setAttribute('aria-valuetext',input.value+'%');
+   }
+   root.querySelector('#fxSideHint').textContent=!p.stereoFX?'Mono sends · Side ×2 edits the parked values':
+     !p.sag?'Stereo sends · SAG bypassed':!p.sagLink?'Stereo sends · independent SAG':p.sagLink===100?'Stereo sends · shared gain per bus':'Stereo sends · partial SAG link';
    if(p!==examplePatch)examples.value='';
    if(lastPatch!==p){lastSag=100;lastPatch=p;linkFracasPots(p)}
    if(p.sag)lastSag=p.sag;
@@ -1858,6 +1894,8 @@ function channel(i){
 }
 function patchAt(i){
   const p=Object.assign(factoryPatch(i),processorDefaults());
+  p.stereoFX=false;p.sagLink=0;
+  for(const q of p.channels)q.fxSide=100;
   return i>=4*firstHardBank?loadHardPatch(p,additions[i-20]):p;
 }
 function factoryPatch(i) {
@@ -2165,7 +2203,7 @@ function processorDefaults(){
 // Tabasseur drive SAG (Eurozic base/sag.hpp and drive/drive.hpp).
 // One pair of knobs, separate held peak and envelope per wet bus. The
 // audio here already runs at 4x, so measure release and hold in 4x samples.
-function sagStage(percent,timeUs,sampleRate=fs){
+function sagStage(percent,timeUs,sampleRate=fs,gainOnly=false){
   if(!percent)return null;
   const amount=percent*.01,ceiling=2**(4+2*Math.max(1,amount));
   const fall=Math.min(1,1e6/(timeUs*sampleRate)),stand=2*sampleRate,release=1/stand;
@@ -2179,10 +2217,10 @@ function sagStage(percent,timeUs,sampleRate=fs){
     const top=Math.max(peak,.0001);
     if(amount>0){
       const boost=clamp(top/Math.max(env,top/ceiling),1,ceiling);
-      return x*(1+amount*(boost-1));
+      return (gainOnly?1:x)*(1+amount*(boost-1));
     }
     const gate=Math.min(1,4*env/top);
-    return x*Math.max(0,1+amount*(1-gate*gate));
+    return (gainOnly?1:x)*Math.max(0,1+amount*(1-gate*gate));
   };
 }
 function reanimate([fold,slope,motion]){
@@ -2201,8 +2239,7 @@ function biteDrive([,,,bite,heat,cut],profile,sagBand=null){
   const [,boost,q,hz]=driveProfiles[profile],db=d=>10**(d/20);
   const pre=filter('bp',bite,q),post=filter('bp',bite,q),tone=filter('lp',hz);
   const g=db(heat),k=db(boost*Math.min(1,heat/6))-1,c=1-db(cut),two=clamp((heat-12)/6),g2=db(heat-10);
-  return x=>{
-    const band=pre(x);
+  return (x,band=pre(x))=>{
     let z=Math.tanh(g*(x+k*(sagBand?sagBand(band):band)));
     z-=c*post(z);
     if(two)z+=two*(Math.tanh(g2*z)-z);
@@ -2333,6 +2370,82 @@ function textureMotion(x,length,noiseMix){
     return [env*gate,ring/env*(1-noiseMix),air/env*noiseMix*hiss];
   };
 }
+// 64 HP Stereo FX. Both channels of a bus share the knobs and pitch tracker.
+// Only detector *gains* are linked. The audio never crosses between channels.
+// One instance per bus, evaluated at that bus's selected SAG position.
+function sagPair(percent,timeUs,link){
+  if(!percent)return null;
+  const amount=clamp(link*.01);
+  const detector=()=>sagStage(percent,timeUs,fs,true);
+  const left=amount<1&&detector(),right=amount<1&&detector(),common=amount>0&&detector();
+  return pair=>{
+    const a=pair.l,b=pair.r;
+    const g=common?common(Math.max(Math.abs(a),Math.abs(b))):0;
+    pair.l=a*(left?(1-amount)*left(a)+amount*g:g);
+    pair.r=b*(right?(1-amount)*right(b)+amount*g:g);
+  };
+}
+function stereoReturns(p,levelF,levelG,[xa,xb,xc],[ga,gb,gc]){
+  const [gain,,shift,hz,drive]=p.fx;
+  const bias=shift*.005,route=p.sagRoute,link=p.sagLink??0;
+  const sagF=levelF&&sagPair(p.sag,p.sagUs,link);
+  const sagG=levelG&&sagPair(p.sag,p.sagUs,link);
+  function channel(){
+    const ramp=p.fonderie?reanimate(p.ramp):null;
+    const heat=p.fonderie?biteDrive(p.ramp,p.profile):null;
+    const emphasis=p.fonderie?filter('bp',p.ramp[3],driveProfiles[p.profile][2]):filter('bp',hz,2.1);
+    const tone=filter('lp',6800),hp1=filter('hp',120),hp2=filter('hp',120);
+    const grind=levelG&&(p.splitGrind?splitGrinder(p.split,levelG):grinder(p.grind));
+    return {
+      shape:ramp||((x,env,pitch,progress,m)=>fold((.5+.075*gain)*x,m,bias)),
+      emphasis,grind,
+      finish(x,band){
+        const hot=heat?heat(x,band):tone(Math.tanh((.65+.058*drive)*(x+3.6*band)));
+        return levelF*hp2(hp1(hot));
+      }
+    };
+  }
+  const left=channel(),right=channel();
+  const [a,b,c]=p.channels.map((q,i)=>{
+    const gain=(q.fxSide??100)*.01;
+    if(!gain||!(levelF&&p.send[i]||levelG&&q.grind))return ()=>0;
+    // The send has its own phase network. B here is after formants but before
+    // Clean Sub. Keep the existing dry copy and its gain completely independent.
+    const phase=layerSide({...q,direct:true,levels:[100]});
+    return voice=>gain*(voice.s+(phase?phase(voice.m):0));
+  });
+  const f={l:0,r:0},g={l:0,r:0},band={l:0,r:0};
+  const out={l:0,r:0,input:0,ramped:0};
+  // Reuse every pair over the entire 192 kHz inner loop.
+  return (A,B,C,sourceB,externalB,{env,pitch,progress},m)=>{
+    const sa=a(A),sb=b(B),sc=c(C);
+    if(levelF){
+      const sideB=externalB?0:sb;
+      f.l=xa*(A.m+sa)+xb*(sourceB+sideB)+xc*(C.m+sc);
+      f.r=xa*(A.m-sa)+xb*(sourceB-sideB)+xc*(C.m-sc);
+      if(sagF&&route===0)sagF(f);
+      out.input=.5*(f.l+f.r);
+      f.l=left.shape(f.l,env,pitch,progress,m);
+      f.r=right.shape(f.r,env,pitch,progress,m);
+      out.ramped=.5*(f.l+f.r);
+      if(sagF&&route===1)sagF(f);
+      band.l=left.emphasis(f.l);
+      band.r=right.emphasis(f.r);
+      if(sagF&&route===2)sagF(band);
+      out.l=left.finish(f.l,band.l);
+      out.r=right.finish(f.r,band.r);
+    }else out.l=out.r=0;
+    if(levelG){
+      g.l=ga*(A.m+sa)+gb*(B.m+sb)+gc*(C.m+sc);
+      g.r=ga*(A.m-sa)+gb*(B.m-sb)+gc*(C.m-sc);
+      if(sagG)sagG(g);
+      out.l+=left.grind(g.l);
+      out.r+=right.grind(g.r);
+    }
+    return out;
+  };
+}
+
 function render(p,external=null,captureLayers=false,cycle=false) {
   const beatFrames=Math.round(60*rate/p.bpm),beat=beatFrames/rate;
   const x=p.mods||motionDefaults();
@@ -2353,7 +2466,8 @@ function render(p,external=null,captureLayers=false,cycle=false) {
   const [ma,mb,mc]=p.channels.map(q=>q.direct?q.levels[0]/100:0);
   const [xa,xb,xc]=p.channels.map((q,i)=>p.send[i]?q.levels[1]/100:0);
   const [ga,gb,gc]=p.channels.map(q=>q.grind?q.levels[2]/100:0);
-  const grind=!p.muteGrind&&p.grind[5]&&(ga||gb||gc)?(p.splitGrind?splitGrinder(p.split,p.grind[5]):grinder(p.grind)):null;
+  const levelG=!p.muteGrind&&(ga||gb||gc)?p.grind[5]:0;
+  const grind=!p.stereoFX&&levelG?(p.splitGrind?splitGrinder(p.split,p.grind[5]):grinder(p.grind)):null;
   const ramp=p.fonderie?reanimate(p.ramp):null;
   const scope=ramp?[new Float32Array(n),new Float32Array(n)]:null;
   const sub1=filter('hp',155),sub2=filter('hp',155);
@@ -2363,7 +2477,7 @@ function render(p,external=null,captureLayers=false,cycle=false) {
   const unison=new Float32Array(n);
   const panActive=p.channels.some(q=>q.count>1&&q.pan&&q.stack&&q.direct);
   const [sa,sb,sc]=p.muteSide?[]:p.channels.map(layerSide);
-  const localSide=sa||sb||sc?new Float32Array(n):null;
+  const localSide=sa||sb||sc||p.stereoFX?new Float32Array(n):null;
   const sideLP1=filter('lp',15800,.5412),sideLP2=filter('lp',15800,1.3066);
   const delay=beat*gap/100;
   const lenB=moving?beat*4-delay:Math.min(db*.001,beat-delay);
@@ -2380,13 +2494,17 @@ function render(p,external=null,captureLayers=false,cycle=false) {
   // Optional scope taps, after the envelopes and before the route switches.
   const taps=captureLayers?[0,1,2].map(()=>new Float32Array(n)):null;
   const returnGain=p.bypass?0:ret*.0088;
-  const sagF=returnGain&&(xa||xb||xc)?sagStage(p.sag,p.sagUs):null;
+  const stereoWet=p.stereoFX?stereoReturns(p,(xa||xb||xc)?returnGain:0,levelG,[xa,xb,xc],[ga,gb,gc]):null;
+  const dcR=stereoWet&&filter('hp',14),lowR1=stereoWet&&filter('lp',15800,.5412),lowR2=stereoWet&&filter('lp',15800,1.3066);
+  const tapR1=stereoWet&&filter('lp',15800,.5412),tapR2=stereoWet&&filter('lp',15800,1.3066);
+  const sagF=!stereoWet&&returnGain&&(xa||xb||xc)?sagStage(p.sag,p.sagUs):null;
   // One F detector per hit. Move it before Fold, after Fold (default),
   // or into the parallel Bite / Focus boost before the first clipper.
   const sagIn=p.sagRoute===0?sagF:null,sagBand=p.sagRoute===2?sagF:null;
   const sagDrive=sagIn||sagBand?null:sagF;
   const heat=ramp?biteDrive(p.ramp,p.profile,sagBand):null;
   const sagG=grind?sagStage(p.sag,p.sagUs):null;
+  const tracking={env:0,pitch:0,progress:0};
   const followB=B&&vb>0&&xb>0;
   const acWindow=Math.min(beat,Math.max(1,A&&va?da:0,C&&vc?dc+lag:0)*.001);
   const rise=Math.min(.82*lenB,attack*.001);
@@ -2437,9 +2555,6 @@ function render(p,external=null,captureLayers=false,cycle=false) {
       const j=b*rate,k=Math.floor(j),s=external[k]||0;
       srcB=ampB*eb*(s+(j-k)*((external[k+1]||0)-s));
     }
-    const rawF=xa*a.m+xb*srcB+xc*c.m;
-    const input=sagIn?sagIn(rawF):rawF;
-    let hot,ramped;
     if(ramp){
       // Follow the largest *envelope*, never the zero crossings of the bus.
       const pa=xa*ampA*ea,pb=xb*ampB*eb,pc=xc*ampC*envC;
@@ -2447,22 +2562,38 @@ function render(p,external=null,captureLayers=false,cycle=false) {
       const progress=owner===0?clamp(u):owner===1?envPos:clamp(z);
       const pitch=owner===0?freqA:owner===1?fb*ratio:fc;
       const env=Math.max(pa,pb,pc);
-      ramped=ramp(input,env,env?pitch:0,progress);
-      hot=heat(sagDrive?sagDrive(ramped):ramped);
+      tracking.env=env;tracking.pitch=env?pitch:0;tracking.progress=progress;
+    }
+    let input,ramped,returns,pair;
+    if(stereoWet){
+      pair=stereoWet(a,bass,c,srcB,external&&b>=0,tracking,m);
+      input=pair.input;ramped=pair.ramped;returns=pair.l;
     }else{
-      const folded=fold((.5+.075*gain)*input,m,bias);
-      const driven=sagDrive?sagDrive(folded):folded;
-      const band=bp(driven);
-      const peaked=driven+3.6*(sagBand?sagBand(band):band);
-      hot=tone(Math.tanh((.65+.058*drive)*peaked));
+      const rawF=xa*a.m+xb*srcB+xc*c.m;
+      input=sagIn?sagIn(rawF):rawF;
+      let hot;
+      if(ramp){
+        const {env,pitch,progress}=tracking;
+        ramped=ramp(input,env,env?pitch:0,progress);
+        hot=heat(sagDrive?sagDrive(ramped):ramped);
+      }else{
+        const folded=fold((.5+.075*gain)*input,m,bias);
+        const driven=sagDrive?sagDrive(folded):folded;
+        const band=bp(driven);
+        const peaked=driven+3.6*(sagBand?sagBand(band):band);
+        hot=tone(Math.tanh((.65+.058*drive)*peaked));
+      }
+      const foldedReturn=hp2(hp1(hot));
+      returns=returnGain*foldedReturn;
+      if(grind){
+        const inputG=ga*a.m+gb*bass.m+gc*c.m;
+        returns+=grind(sagG?sagG(inputG):inputG);
+      }
     }
-    const foldedReturn=hp2(hp1(hot));
-    let returns=returnGain*foldedReturn;
-    if(grind){
-      const inputG=ga*a.m+gb*bass.m+gc*c.m;
-      returns+=grind(sagG?sagG(inputG):inputG);
-    }
-    const mix=.93*ma*a.m+.84*mb*directB+.52*mc*c.m+returns+.84*subDelta*fundamental;
+    const dry=.93*ma*a.m+.84*mb*directB+.52*mc*c.m;
+    const mix=dry+returns+.84*subDelta*fundamental;
+    const yR=pair?lowR2(lowR1(dcR(dry+pair.r+.84*subDelta*fundamental))):0;
+    const tapR=pair?tapR2(tapR1(pair.r)):0;
     // The mix is linear. Output pad and end ramp belong to the audition tool.
     const y=low2(low1(dcBlock(mix)));
     const tap=tap2(tap1(returns));
@@ -2477,6 +2608,13 @@ function render(p,external=null,captureLayers=false,cycle=false) {
       send[j]=.40*tap;
       unison[j]=.40*pan;
       if(localSide)localSide[j]=.40*local;
+      if(pair){
+        const right=Math.fround(.40*clamp(yR,-2.36,2.36)*clamp((n-1-j)/(rate*.004)));
+        const wetR=Math.fround(.40*tapR);
+        audio[j]=.5*(audio[j]+right);
+        localSide[j]+=Math.fround(.5*(send[j]-wetR));
+        send[j]=.5*(send[j]+wetR);
+      }
       motion[j]=m;
       if(scope){scope[0][j]=input;scope[1][j]=ramped}
       if(taps){taps[0][j]=a.m;taps[1][j]=bass.m;taps[2][j]=c.m}
@@ -2754,9 +2892,9 @@ const numeric=['a0','a1','b0','b1','c2'];
 const pageSize=numeric.length;
 const home=['0stack','1stack','2stack','0cents','1cents','0stack','b1','1widen','2cents'];
 const slotLabel=i=>i<pageSize?'Encoder '+(i+1):'M'+(i-pageSize+1);
-const names=['Play','Voice','Shape','Scan','Side','Tune','Vowels','Glide','Choke','Sag','Setup'];
-const sagPage=names.indexOf('Sag'),setupPage=names.indexOf('Setup'),toolPages=[6,7,3,8];
-const physicalPage=n=>[0,1,2,3,4,5,3,5,3,0,2][n];
+const names=['Play','Voice','Shape','Scan','Side','Tune','Vowels','Glide','Choke','Sag','Setup','Stereo FX'];
+const sagPage=names.indexOf('Sag'),setupPage=names.indexOf('Setup'),stereoPage=names.indexOf('Stereo FX'),toolPages=[6,7,3,8];
+const physicalPage=n=>[0,1,2,3,4,5,3,5,3,0,2,4][n];
 const moreRows=extensionPages.map(([,fields])=>fields.map(extraKey));
 moreRows[1].push('b0','b1');
 moreRows[3].push(extraKey('tail'),extraKey('attack'),extraKey('metal'));
@@ -2774,7 +2912,7 @@ const pages=layers.map((_,i)=>{
  const side=row('widen','sideDrive','pan','levels.0','stack');
  const rows=[voice,shape,i===2?moreRows[2]:[...scan,...row('shape')],side,numeric,
    i===1?moreRows[0]:null,i===1?moreRows[1]:null,i===2?moreRows[3]:null,
-   [...sagKeys,'0levels.0','1levels.0','2levels.0'],['@bpm','@profile','r5','s0','s1']];
+   [...sagKeys,'0levels.0','1levels.0','2levels.0'],['@bpm','@profile','r5','s0','s1'],['0fxSide','1fxSide','2fxSide','@sagLink','s1']];
  // Keep the assignment browser order stable, including dry trim before pre-fold.
  const fields=[...voice,...row('clip','levels.0',style),...(i===2?[]:scan),...row('widen','sideDrive')];
  return {rows,fields};
@@ -2792,7 +2930,7 @@ function subGain(b){
 }
 // Latching switches are the source of truth. They remain in the map,
 // but never appear in a selector or a restored assignment.
-const levers=new Set(['@fonderie','@splitGrind','@sagRoute']);
+const levers=new Set(['@fonderie','@splitGrind','@sagRoute','@stereoFX']);
 const isSwitchTarget=k=>k==='1anchor'||k.endsWith('voiceOn')||k.endsWith('fxOn');
 define('1subLevel','Sub level',0,100,'%','Clean mono sine following B pitch, glide, attack, decay and level. Independent of Dry / Dist. Moving to a positive level enables Clean sub.');
 defs['1anchor'].tip='On restores the clean mono sine at the stored Sub Level. Off uses the original processed B on Dry and keeps the Sub Level setting.';
@@ -2801,9 +2939,12 @@ define('@profile','Profile',0,driveProfiles.length-1,'','Choose the Fonderie dri
 define('@bpm','Tempo',100,260,' BPM','Set the internal clock for the loop, Gap and glide.');
 define('@fonderie','Fold mode',0,1,'','Switch the Reanimator circuit, keeping the five knob positions.',false,['Classic','Fonderie']);
 define('@splitGrind','Grind mode',0,1,'','Switch Grind circuits, keeping the five knob positions.',false,['Classic','Split']);
+define('@stereoFX','Stereo FX',0,1,'','Mono sends preserve the original sound. Stereo feeds both processors with left and right voices. Press Side twice for FX Side and SAG Link. Width still controls the final image.',false,['Mono','Stereo']);
+define('@sagLink','SAG Link',0,100,'%','Blend independent SAG gains toward one gain from the louder channel of each bus. At 100% L and R move together. Fold and Grind stay independent. Requires Stereo FX and nonzero SAG.');
 define('@sagRoute','SAG route',0,2,'','Apply SAG before Fold, after Fold or to the emphasis band.',false,['Pre','Post','Band']);
 for(let i=0;i<3;i++){
- defs[i+'widen'].tip='A parallel copy goes through Side Drive, then Widen. Dry gain scales the result. Fully wet removes this local width. The mono voice output stays unchanged.';
+ define(i+'fxSide','FX Side',0,100,'%','Scale this voice’s Spread and Widen in the stereo sends. Zero sends the centre. Requires Stereo FX, some Spread or Widen, and an active send. Dry width is independent.');
+ defs[i+'widen'].tip='A parallel copy goes through Side Drive, then Widen. Dry gain scales the result. At full Dist the dry width vanishes. Stereo FX can still use this copy on the sends. The mono voice output stays unchanged.';
  define(i+'mix','Dry / Dist',0,100,'%','Left is direct. Noon keeps direct and distortion full. Right is distortion only.');
  define(i+'balance','Fold / Grind',0,100,'%','Left is Fold. Noon sends to both processors at full strength. Right is Grind.');
  define(i+'voiceOn','ON',0,1,'','Mute or restore the voice, including its sends.',false,['Muted','On']);
@@ -2824,6 +2965,7 @@ parameterGroups.push(
  ['Fonderie',['r0','r1','r2','r3','r4','r5','@profile']],
  ['Grind',['@splitGrind','g0','g1','g2','g3','g4','g5']],
  ['Split',['h0','h1','h2','h3','h4']],
+ ['Stereo FX',['@stereoFX','0fxSide','1fxSide','2fxSide','@sagLink']],
  ['Output & clock',['s1','s0','@bpm']]
 );
 const settings=parameterGroups.flatMap(([,keys])=>keys);
@@ -2845,10 +2987,11 @@ const cvInputs={a1:'A SWP',b0:'V/OCT',b1:'GAP',b2:'B ATTACK','0scan.start':'A PO
  c0:'C RING',c3:'C DEC',s0:'WIDTH',f0:'FOLD',r0:'FOLD',f1:'MOTION',r2:'MOTION',f3:'FOCUS / BITE',r3:'FOCUS / BITE',
  '0+sag':'SAG','0+sagUs':'TIME',g0:'PUSH',h0:'PUSH',g2:'PEAK / SPLIT',h1:'PEAK / SPLIT','@bpm':'CLOCK'};
 const mapLocation=k=>{
- const fixed={'1subLevel':'Output · Sub Level','1anchor':'B · Shape ⇧4',s1:'Output · FX Detune',s0:'Output · Width',
+ if(k.endsWith('fxSide'))return 'Side ×2 E'+(+k[0]+1);
+ const fixed={'@stereoFX':'Stereo FX switch','@sagLink':'Side ×2 E4','1subLevel':'Output · Sub Level','1anchor':'B · Shape ⇧4',s1:'Output · FX Detune',s0:'Output · Width',
    '@bpm':'Shape ×2 E1','@profile':'Shape ×2 E2',r5:'Shape ×2 E3',
    '@fonderie':'Fold switch','@splitGrind':'Grind switch','@sagRoute':'SAG switch'};
- if(fixed[k])return fixed[k]+(k==='s0'?' · Shape ×2 E4':k==='s1'?' · Shape ×2 ⇧4':'');
+ if(fixed[k])return fixed[k]+(k==='s0'?' · Shape ×2 E4':k==='s1'?' · Shape ×2 ⇧4 · Side ×2 ⇧4':'');
  if(k==='f5'||k==='g5')return (k==='f5'?'Fold':'Grind')+' Level pot';
  if(/^[frgh]/.test(k))return ({f:'Classic',r:'Fonderie',g:'Classic',h:'Split'})[k[0]]+' · '+defs[k].label+' pot';
  if(sagKeys.includes(k))return k===sagKeys[0]?'SAG pot · Play ×2 E1':'Time pot · Play ×2 E2';
@@ -3140,6 +3283,7 @@ const selectors=[
   get choices(){return ['Pre Fold','Post Fold',p.fonderie?'Bite only':'Focus only']},
   help:'Tap a label or cycle the lever. Pre changes the folds. Post drives the whole signal. The bottom position sustains or chokes only the emphasis band. Grind stays independent.'}
 ];
+selectors.push({field:'stereoFX',label:'Stereo FX',section:'FX',choices:['Mono','Stereo'],tone:'#116053',help:defs['@stereoFX'].tip});
 function model(big,matrix=false){
  const hp=big?54:40,fhp=sagPots?28:24,extra=(fhp-24)*5.08;
  const plates=[
@@ -3206,11 +3350,12 @@ function model(big,matrix=false){
  if(sagPots){
    pot(plates[1].w/2,ys[0],sagKeys[0],'#008274','SAG');
    pot(plates[1].w/2,ys[1],sagKeys[1],'#008274','Time');
-   selectors.forEach(({label,tone},i)=>add('switch',plates[1].w/2-5.3,61.8+i*14.5+(i===2?1.05:0),8.5,label,{action:'selectFX',tone,i}));
+   selectors.slice(0,3).forEach(({label,tone},i)=>add('switch',plates[1].w/2-5.3,61.8+i*14.5+(i===2?1.05:0),8.5,label,{action:'selectFX',tone,i}));
  }
  sockets(6.81,114.81+extra,['A IN','B IN','C IN','FOLD','MOTION',p?.fonderie?'BITE':'FOCUS','PUSH',p?.splitGrind?'SPLIT':'PEAK','F OUT','G OUT']);
  if(matrix){
    sockets(8,24,['SAG','TIME']);
+   if(matrixStudy.voice==='mixer')add('switch',295.1-fxOrigin,15.05,8.5,selectors[3].label,{action:'selectFX',tone:selectors[3].tone,i:3});
    return {controls,plates:[{...plates[0],hp:64,w:wHP(64)}],width:wHP(64),big};
  }
  return {controls,plates,width:wHP(hp+fhp),big};
@@ -3271,7 +3416,7 @@ function encoderRow(){
 }
 function compactDisplay(){
  const pot=!mapping&&lastDial?.dial==='macro'?lastDial:null;
- const header=learning()?'ASSIGN':pot?pot.label:bank===5?'ABC TUNE':bank===setupPage?'SETUP':bank===sagPage?'FX SAG':(bank?letters[edit]+' ':'')+names[bank].toUpperCase();
+ const header=learning()?'ASSIGN':pot?pot.label:bank===5?'ABC TUNE':bank===stereoPage?'STEREO FX':bank===setupPage?'SETUP':bank===sagPage?'FX SAG':(bank?letters[edit]+' ':'')+names[bank].toUpperCase();
  const sub=learning()?slotName(mapping.key):pot?slotName(assigned(pot))+' '+pickupArrow(pot)+slotText(assigned(pot)):'';
  let s=rect(-13.2,-27,26.4,54,'#060d0f',1,'stroke="#56706a" stroke-width=".25"');
  s+=txt(-12,-23.3,header,1.98,cool,'mark','start')+txt(12,-23.3,viewNames[view].toUpperCase(),1.77,cream,'mark','end');
@@ -3637,6 +3782,11 @@ function lever(p,m){
     return s+'</g>'+['PRE','POST',modes[0]?'BITE':'FOCUS'].map((word,i)=>
       text((i-1)*8,i===1?6.6:1,word,1.8,i===stop?tone:MA.white)).join('');
   }
+  if(p.title){
+    const labels=id===3?['MONO','STEREO']:['CLASSIC',id?'SPLIT':'FONDERIE'];
+    return s+text(0,-5.25,labels[0],2.2,stop?MA.white:tone)+text(0,6.42,labels[1],2.2,stop?tone:MA.white)+
+      box(-5.3,7.15,10.6,2.95,tone,.38)+text(0,9.38,p.title,2.14,MA.black);
+  }
   if(style==='short'){
     return s+text(0,-5.22,'CL',1.8,!stop?tone:MA.white)+text(0,6.48,id?'SPL':'FND',1.86,stop?tone:MA.white);
   }
@@ -3726,7 +3876,7 @@ function jack(p,m){
         if(a!==b)p.legend=dual(a,b);
       }
     }
-    modes.splice(0,3,+patch.fonderie,+patch.splitGrind,+patch.sagRoute);
+    modes.splice(0,4,+patch.fonderie,+patch.splitGrind,+patch.sagRoute,+patch.stereoFX);
     plugged=patched&&!proof;
     const shafts=[
       ...(patch.fonderie?['r0','r1','r2','r3','r4']:['f0','f1','f3','f2','f4']),'f5',
@@ -3754,6 +3904,10 @@ function jack(p,m){
         const info=dialState(c);
         attrs='role="slider" aria-valuemin="'+info.min+'" aria-valuemax="'+info.max+'" aria-valuenow="'+info.v+'" aria-valuetext="'+info.text+'"';
       }
+      if(type==='lever'){
+        attrs+=' aria-description="'+selectors[id].choices[modes[id]]+'"';
+        if(id!==2)attrs+=' aria-pressed="'+(!!modes[id])+'"';
+      }
       const rim=pattern&&type==='key'?MA.ring(d/2+.24,part.ink||MA.gold,.23):'';
       const content={knob:dial,key,lever,jack}[type](part,geom)+rim+(integrated&&type==='jack'?jackMark(c.label):'');
       if(!connected)return group(x,y,content);
@@ -3761,7 +3915,7 @@ function jack(p,m){
       if(type==='lever'){
         const side=part.style==='left'?-1:1;
         const full=part.style==='right'||part.style==='left';
-        hit=full?box(side===1?-4.5:-15.3,-5.7,part.compactLabel?16:19.8,11.4,'transparent'):box(-4.4,-5,8.8,10,'transparent');
+        hit=part.title?box(-7.6,-7.3,15.2,17,'transparent'):full?box(side===1?-4.5:-15.3,-5.7,part.compactLabel?16:19.8,11.4,'transparent'):box(-4.4,-5,8.8,10,'transparent');
       }
       const target='<circle class="halo" r="'+(d/2+.63)+'" fill="transparent" stroke="#146a71" stroke-width=".52"/>';
       if(part.pinsUp)attrs+=' data-pins="up"';
@@ -3772,7 +3926,7 @@ function jack(p,m){
     ).join(''):'';
     const dim=connected?'':'<rect width="100%" height="100%" fill="#132323ca"/>'+text(geom.mid,65,'LINK OPEN',6,'white');
     const bank=integrated&&matrixStudy.processor;
-    const stylePair=bank?MA.path('M42.1 9.8V20.6',.22)+MA.node(278.5-fxOrigin,15.2):
+    const stylePair=bank?'':
       ['weave','blend'].includes(pattern)?MA.path('M40.1 9.8V20.6',.22)+MA.node(63.95,15.2):'';
     const silk=stylePair+(bank?(rows?weaveRule(bank.rows[0]+10,bank.x-fxOrigin,0,bank.stagger,bank.pitch):''):
       pattern==='blend'?blendFXArt()+(rows?weaveRule(43.9,8.23):''):rows?weaveFXArt(rows):pattern?routeArt(pattern,false):'');
@@ -4467,6 +4621,7 @@ function matrixHelp(c){
    help:mapping?'Cancel the assignment.':'Encoder 4 switches between '+slotName(pageKeys()[3])+' and '+slotName(pageKeys()[4])+'. Tap to latch or hold for a temporary change. A page change resets Shift.'};
  if(c.dial==='slot'&&learning())return {name:'Assign to M'+(c.slot+1),value:slotName(mapping.key),help:matrixAssignHelp};
  if(c.action==='page'&&c.i===5)return {name:'Tune',value:'A + B + C',help:'A Pitch, A Sweep, B Pitch and B Gap. Use Shift + 4 for C Delay. Press an encoder for numeric entry.'};
+ if(c.action==='page'&&c.i===4)return {name:'Side',value:bank===stereoPage?'Stereo FX':layers[edit],help:'One press edits Widen, Side Drive and Spread. Press Side twice for A, B and C FX Side and SAG Link. Shift + 4 adjusts FX Detune.'};
  if(c.action==='page'&&c.i===1)return {name:'Voice',value:layers[edit],help:'Source, voice count, stack and detune. Use Shift + 4 for Spread.'};
  if(c.action==='page'&&c.i===0)return {name:'Play',value:'Favorites',help:'Shift + 4 recalls your fifth Play assignment. Press Play twice for SAG and the dry trims.'};
  if(c.action==='monitor')return {name:'Mono check',value:mono?'Mono':'Stereo',help:'Listen to the center sum. The stereo settings stay in place.'};
@@ -4961,11 +5116,13 @@ function mixerControls(s,find,control){
 }
 function mixerFX(geom,s){
  geom.mid=matrixX(2.5,s.processor)-fxOrigin;
+ geom.parts.push({type:'lever',id:3,d:8.5,caption:'Stereo FX',style:'vertical'});
  for(const part of geom.parts){
    const {id,type}=part;
    if(type==='key')Object.assign(part,{x:mixerKeyX(2*id+1,s)-fxOrigin,y:s.keyY,d:s.keyCap,symbol:'FX',caption:letters[id]+' FX'});
    if(type==='lever'){
-     part.x=[271,286,249.8][id]-fxOrigin;
+     part.x=[263.9,279.5,248.3,295.1][id]-fxOrigin;
+     if(id!==2)Object.assign(part,{y:15.05,style:'vertical',title:['FOLD','GRIND',null,'FX'][id]});
      if(id===2)part.compactLabel=true;
    }
    if(type!=='knob')continue;
@@ -5172,7 +5329,7 @@ function activate(c,index,position){
  }
  if(action==='page'){
    const next=!repeated?i:i===0&&bank===0?sagPage:i===3&&bank===3&&edit>0?(edit===1?6:8):
-     i===5&&bank===5&&edit===1?7:i===2&&bank===2?setupPage:i;
+     i===5&&bank===5&&edit===1?7:i===2&&bank===2?setupPage:i===4&&bank===4?stereoPage:i;
    selectBank(next);
    const tab=toolPages.indexOf(bank);
    if(tab>=0&&(bank!==3||edit===2)&&!$('#voiceTools .vbody').hidden)tools.page(tab,true,false);
@@ -5418,7 +5575,7 @@ function scopeMarkup(interactive){
  const dial=learning()?null:mapping||(interactive&&lastDial);
  const key=dial&&(mapping?mapping.key:assigned(dial));
  const accent=key?slotColor(key):bank===5||!bank?cool:tones[edit];
- let meta=(bank===5?'ABC / ':bank===setupPage?'':bank===sagPage?'FX / ':bank?letters[edit]+' / ':'')+page+(bank&&mode==='once'?'  ONE TURN':'');
+ let meta=(bank===5?'ABC / ':bank===stereoPage?(p.stereoFX?'ON / ':'OFF / '):bank===setupPage?'':bank===sagPage?'FX / ':bank?letters[edit]+' / ':'')+page+(bank&&mode==='once'?'  ONE TURN':'');
  if(learning())meta='ASSIGN '+slotName(mapping.key).toUpperCase()+' → M1–4';
  if(dial&&!dial.dial&&!mapping){
    meta=matrixActive()?panelReadout(dial):'F + G   '+dial.label.toUpperCase()+'  '+format(key);
@@ -5556,8 +5713,8 @@ function refresh(stage=SYNTHESIZE){
  const drive=p.fonderie?'Bite → Heat':'Focus → Drive';
  const order=['<em>SAG</em> → Fold → '+drive,'Fold → <em>SAG</em> → '+drive,
    'Fold → <em>SAG on '+(p.fonderie?'Bite only':'Focus only')+'</em> → '+(p.fonderie?'Heat':'Drive')];
- const paths='<span><b>F · '+f+'</b> '+order[p.sagRoute]+
-   '</span><span><b>G · '+g+'</b> <em>SAG</em> → '+(p.splitGrind?'Split → Body + Teeth':'Rectify → Peak')+' → Tone</span>';
+ const paths='<span><b>F · '+(p.stereoFX?'L/R · ':'')+f+'</b> '+order[p.sagRoute]+
+   '</span><span><b>G · '+(p.stereoFX?'L/R · ':'')+g+'</b> <em>SAG</em> → '+(p.splitGrind?'Split → Body + Teeth':'Rectify → Peak')+' → Tone</span>';
  if($('#paths').innerHTML!==paths)$('#paths').innerHTML=paths;
  if(!queued)requestAnimationFrame(()=>rebuild());
  queued=Math.max(stage,queued);
@@ -5695,7 +5852,18 @@ initStudy();
 buildMapping();
 choose(soundFromHash(preset));
 initParameterMap();
-if(preset===16)selectBank(4);
+const demoFX=new URLSearchParams(location.search);
+if(demoFX.get('stereo')==='1'){
+ p.stereoFX=true;
+ if(demoFX.has('link'))set('@sagLink',Number(demoFX.get('link'))||0);
+ const full=letters.indexOf(demoFX.get('wet')||'-');
+ if(full>=0&&blendActive()){
+   set(full+'mix',100);
+   recallWipers();
+ }
+ selectBank(stereoPage);
+ refresh();
+}else if(preset===16)selectBank(4);
 else if(preset<20&&location.hash!=='#play')selectBank(5);
 pickMode(mode);
 // Spread the rows across the available height. Counter-scale each shaft,

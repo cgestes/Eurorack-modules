@@ -122,11 +122,13 @@ function mixerControls(s,find,control){
 }
 function mixerFX(geom,s){
  geom.mid=matrixX(2.5,s.processor)-fxOrigin;
+ geom.parts.push({type:'lever',id:3,d:8.5,caption:'Stereo FX',style:'vertical'});
  for(const part of geom.parts){
    const {id,type}=part;
    if(type==='key')Object.assign(part,{x:mixerKeyX(2*id+1,s)-fxOrigin,y:s.keyY,d:s.keyCap,symbol:'FX',caption:letters[id]+' FX'});
    if(type==='lever'){
-     part.x=[271,286,249.8][id]-fxOrigin;
+     part.x=[263.9,279.5,248.3,295.1][id]-fxOrigin;
+     if(id!==2)Object.assign(part,{y:15.05,style:'vertical',title:['FOLD','GRIND',null,'FX'][id]});
      if(id===2)part.compactLabel=true;
    }
    if(type!=='knob')continue;

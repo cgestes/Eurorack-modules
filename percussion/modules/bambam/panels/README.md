@@ -52,9 +52,11 @@ A and B gain the same Pre-fold pot as C. After a mapped edit, a fixed pot picks 
 | Grind and Split | 12 | Grind row and version switch |
 | Output and clock | 3 | FX Detune, Width and Tempo on Setup |
 
-**117 settings can be assigned.** Fold mode, Grind mode and SAG route stay visible in the 120-row map as switch-only settings. The virtual levers follow the example you load. The proposed physical card always reads its actual lever positions after recall. An old M or Play assignment to a lever or an Echo control resets only that slot. Transport, monitor level, Mono audition, scope view, editors and layout preferences are outside the sound map. The six former send gains are derived from balances and trims. The ten shared effect shafts have two names each.
+**121 settings can be assigned.** Fold mode, Grind mode, SAG route and Stereo FX stay visible in the 125-row map as switch-only settings. The virtual levers follow the example you load. The proposed physical card always reads its actual lever positions after recall. An old M or Play assignment to a lever or an Echo control resets only that slot. Transport, monitor level, Mono audition, scope view, editors and layout preferences are outside the sound map. The six former send gains are derived from balances and trims. The ten shared effect shafts have two names each.
 
-**Press Shape twice for Setup.** E1 sets the internal tempo, E2 the Fonderie profile, E3 Bite Cut and E4 Width. Shift + 4 adjusts FX Detune. Profile and Bite Cut take effect in Fonderie. All 120 settings now have a direct control or page. Hold a Setup encoder, release it and press 1–4 to assign its setting to M1–M4. Side always edits the selected voice.
+**Press Shape twice for Setup.** E1 sets the internal tempo, E2 the Fonderie profile, E3 Bite Cut and E4 Width. Shift + 4 adjusts FX Detune. Profile and Bite Cut take effect in Fonderie. All 125 settings now have a direct control or page. Hold a Setup encoder, release it and press 1–4 to assign its setting to M1–M4. Press Side once to edit the selected voice.
+
+**Press Side twice for Stereo FX.** [Open Chromium with B fully wet](../../../prototypes/bambam-widths.html?stereo=1&wet=B#chromium). Flip the fourth lever between SAG and Time to compare mono and stereo distortion at the same knob positions. E1, E2 and E3 adjust A, B and C FX Side independently. They scale the existing Spread and Widen in the sends only. E4 adjusts SAG Link from independent L/R gains to the same gain for both channels of a bus. The common detector follows the larger absolute input at the active SAG point. Intermediate values blend the gains. The controls can be assigned to M1–M4. Factory recall sets Mono FX, FX Side 100% on each voice and SAG Link 0%.
 
 ### Jack choices
 
@@ -65,9 +67,9 @@ The waveform, encoders and page keys stay clear of all 29 cables. The default so
 | 15 CV inputs | Gap, A Sweep, A Position, B Attack, B Position, C Ring, C Decay, Width, Fold, Motion, Focus / Bite, SAG, Time, Push, Peak / Split |
 | 14 trigger and audio jacks | Trig, Vel, Clock, V/oct, A/B/C In, A/B/C Out, Fold Out, Grind Out, L/M, R |
 
-The three inserts replace the internal A, B and C feeds into both effects. A, B and C OUT are **mono** after local shaping, envelope and voice Level, before Dry / Dist. B OUT precedes Clean Sub. F and G OUT are mono after their return Levels. Patch both L/M and R for stereo. With R empty the proposed L/M normal delivers Mid. Velocity is sampled on Trig. C Decay replaces the B Detune jack. Detune stays on the Voice page. The two SAG detectors have separate states. The player shows proposed socket functions and plug clearances. External voltages and insert audio are not simulated.
+The three inserts replace the internal A, B and C feeds into both effects. A, B and C OUT are **mono** after local shaping, envelope and voice Level, before Dry / Dist. B OUT precedes Clean Sub. F and G OUT are mono after their return Levels. Patch both L/M and R for stereo. With R empty the proposed L/M normal delivers Mid. Velocity is sampled on Trig. C Decay replaces the B Detune jack. Detune stays on the Voice page. SAG Link works within each bus. The two buses always have separate states. The player shows proposed socket functions and plug clearances. External voltages and insert audio are not simulated.
 
-**Voice width.** Side E1 sets Widen, E2 Side Drive, E3 unison Spread. Each voice sends its own dry source to a 150 Hz high-pass and phase network, then Side Drive and Widen. The dry gain scales that contribution and unison Spread. Widen is parallel to the centre signal, upstream of the dry gain multiplier. Fully wet silences both local Side contributions. The combined wet returns still have a separate FX Detune path. All three sources of Side pass through the final bass filter and Width. The independent clean B sine gain only changes Mid.
+**Voice width.** Side E1 sets Widen, E2 Side Drive, E3 unison Spread. Each voice sends its own dry source to a 150 Hz high-pass and phase network, then Side Drive and Widen. The dry gain scales that contribution and unison Spread. Widen is parallel to the centre signal, upstream of the dry gain multiplier. Fully wet silences both direct contributions. Stereo FX can still send both into distortion, tapping B before Clean Sub. The wet half-difference joins Side. The wet average feeds FX Detune. All Side sources pass through the final bass filter and Width. The independent clean B sine gain only changes Mid.
 
 **Clock** takes one pulse per quarter note. With no clock, the proposed module uses the internal tempo just like the player. Gap spans 0–65% of a beat, which is 0–195 ms at 200 BPM and 0–325 ms at 120 BPM. Tune → Shift + 4 delays C in milliseconds independently of tempo. A long texture rings out on a single hit. A texture-only loop waits for the next whole beat. A combined kick retriggers C with the other voices.
 
@@ -138,9 +140,9 @@ Mount the three Dry / Dist pots with pins up. The provisional rear envelopes the
 
 ### 64 HP hardware review
 
-[BB64-FP P1.2](../hardware/Bambam-Face/README.md) is the fit plate for the 64 HP Bands layout. [The actual-size drawing](../hardware/Bambam-Face/BB64-FP-P1.2-A3.pdf) includes the openings, rear clearances and three enlarged details. It uses the Newhaven NHD-3.5-320240JF-ASXP mechanical envelope and integrated LED buttons. The SPI bench display uses a different interface.
+[BB64-FP P1.2](../hardware/Bambam-Face/README.md) is the fit plate for the three-lever Bands layout. The browser prototype now spaces four levers across that row, adding Stereo FX. The fit plate and the control card below still use the original three positions. [The actual-size drawing](../hardware/Bambam-Face/BB64-FP-P1.2-A3.pdf) includes the openings, rear clearances and three enlarged details. It uses the Newhaven NHD-3.5-320240JF-ASXP mechanical envelope and integrated LED buttons. The SPI bench display uses a different interface.
 
-The [A0.1 controls](../../../shared/bambam/A0/Controls.csv) and [controller allocation](../../../shared/bambam/A0/Controller.csv) describe the earlier two boards. Use the Strips column below for the next controller design. Counts exclude the display, LEDs and mounting holes. Each push encoder counts as one part.
+The [A0.1 controls](../../../shared/bambam/A0/Controls.csv) and [controller allocation](../../../shared/bambam/A0/Controller.csv) describe the earlier two boards. The Strips column describes the P1.2 fit study. Counts exclude the display, LEDs and mounting holes. Each push encoder counts as one part.
 
 | Part | A0.1 pair | 64 HP Strips | Change |
 |---|---:|---:|---|
@@ -209,7 +211,7 @@ Print the whole panel on A3 landscape at 100%. Measure the 50 mm scale. Hold Shi
 
 Stop here for a grip test. The browser checks nominal front and body envelopes. Physical reach, switch hardware, TFT cable exit, permanent legends and PCB routing still need validation. The proposed jacks show their intended wiring only. The A0.1 schematic remains the earlier two-board study. The Teensy firmware has the new bank and independent sub path.
 
-Run `node percussion/modules/bambam/panels/widths/check.cjs --matrix --sound` from the repository root for the Chrome checks, PNGs and print sheets in `tmp/pdfs/core-widths/`. The sound check exercises each of the 120 targets on an active route and checks for a change in the stereo samples. Run `node percussion/modules/bambam/panels/widths/audit.mjs` to repeat the factory loop comparison.
+Run `node percussion/modules/bambam/panels/widths/check.cjs --matrix --sound` from the repository root for the Chrome checks, PNGs and print sheets in `tmp/pdfs/core-widths/`. The sound check exercises each of the 125 settings on an active route and checks for a change in the stereo samples. Run `node percussion/modules/bambam/panels/widths/audit.mjs` to repeat the factory loop comparison.
 
 ## Earlier two-panel studies
 

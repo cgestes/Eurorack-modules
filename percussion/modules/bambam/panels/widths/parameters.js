@@ -8,7 +8,7 @@ function subGain(b){
 }
 // Latching switches are the source of truth. They remain in the map,
 // but never appear in a selector or a restored assignment.
-const levers=new Set(['@fonderie','@splitGrind','@sagRoute']);
+const levers=new Set(['@fonderie','@splitGrind','@sagRoute','@stereoFX']);
 const isSwitchTarget=k=>k==='1anchor'||k.endsWith('voiceOn')||k.endsWith('fxOn');
 define('1subLevel','Sub level',0,100,'%','Clean mono sine following B pitch, glide, attack, decay and level. Independent of Dry / Dist. Moving to a positive level enables Clean sub.');
 defs['1anchor'].tip='On restores the clean mono sine at the stored Sub Level. Off uses the original processed B on Dry and keeps the Sub Level setting.';
@@ -17,9 +17,12 @@ define('@profile','Profile',0,driveProfiles.length-1,'','Choose the Fonderie dri
 define('@bpm','Tempo',100,260,' BPM','Set the internal clock for the loop, Gap and glide.');
 define('@fonderie','Fold mode',0,1,'','Switch the Reanimator circuit, keeping the five knob positions.',false,['Classic','Fonderie']);
 define('@splitGrind','Grind mode',0,1,'','Switch Grind circuits, keeping the five knob positions.',false,['Classic','Split']);
+define('@stereoFX','Stereo FX',0,1,'','Mono sends preserve the original sound. Stereo feeds both processors with left and right voices. Press Side twice for FX Side and SAG Link. Width still controls the final image.',false,['Mono','Stereo']);
+define('@sagLink','SAG Link',0,100,'%','Blend independent SAG gains toward one gain from the louder channel of each bus. At 100% L and R move together. Fold and Grind stay independent. Requires Stereo FX and nonzero SAG.');
 define('@sagRoute','SAG route',0,2,'','Apply SAG before Fold, after Fold or to the emphasis band.',false,['Pre','Post','Band']);
 for(let i=0;i<3;i++){
- defs[i+'widen'].tip='A parallel copy goes through Side Drive, then Widen. Dry gain scales the result. Fully wet removes this local width. The mono voice output stays unchanged.';
+ define(i+'fxSide','FX Side',0,100,'%','Scale this voice’s Spread and Widen in the stereo sends. Zero sends the centre. Requires Stereo FX, some Spread or Widen, and an active send. Dry width is independent.');
+ defs[i+'widen'].tip='A parallel copy goes through Side Drive, then Widen. Dry gain scales the result. At full Dist the dry width vanishes. Stereo FX can still use this copy on the sends. The mono voice output stays unchanged.';
  define(i+'mix','Dry / Dist',0,100,'%','Left is direct. Noon keeps direct and distortion full. Right is distortion only.');
  define(i+'balance','Fold / Grind',0,100,'%','Left is Fold. Noon sends to both processors at full strength. Right is Grind.');
  define(i+'voiceOn','ON',0,1,'','Mute or restore the voice, including its sends.',false,['Muted','On']);
@@ -40,6 +43,7 @@ parameterGroups.push(
  ['Fonderie',['r0','r1','r2','r3','r4','r5','@profile']],
  ['Grind',['@splitGrind','g0','g1','g2','g3','g4','g5']],
  ['Split',['h0','h1','h2','h3','h4']],
+ ['Stereo FX',['@stereoFX','0fxSide','1fxSide','2fxSide','@sagLink']],
  ['Output & clock',['s1','s0','@bpm']]
 );
 const settings=parameterGroups.flatMap(([,keys])=>keys);
@@ -61,10 +65,11 @@ const cvInputs={a1:'A SWP',b0:'V/OCT',b1:'GAP',b2:'B ATTACK','0scan.start':'A PO
  c0:'C RING',c3:'C DEC',s0:'WIDTH',f0:'FOLD',r0:'FOLD',f1:'MOTION',r2:'MOTION',f3:'FOCUS / BITE',r3:'FOCUS / BITE',
  '0+sag':'SAG','0+sagUs':'TIME',g0:'PUSH',h0:'PUSH',g2:'PEAK / SPLIT',h1:'PEAK / SPLIT','@bpm':'CLOCK'};
 const mapLocation=k=>{
- const fixed={'1subLevel':'Output · Sub Level','1anchor':'B · Shape ⇧4',s1:'Output · FX Detune',s0:'Output · Width',
+ if(k.endsWith('fxSide'))return 'Side ×2 E'+(+k[0]+1);
+ const fixed={'@stereoFX':'Stereo FX switch','@sagLink':'Side ×2 E4','1subLevel':'Output · Sub Level','1anchor':'B · Shape ⇧4',s1:'Output · FX Detune',s0:'Output · Width',
    '@bpm':'Shape ×2 E1','@profile':'Shape ×2 E2',r5:'Shape ×2 E3',
    '@fonderie':'Fold switch','@splitGrind':'Grind switch','@sagRoute':'SAG switch'};
- if(fixed[k])return fixed[k]+(k==='s0'?' · Shape ×2 E4':k==='s1'?' · Shape ×2 ⇧4':'');
+ if(fixed[k])return fixed[k]+(k==='s0'?' · Shape ×2 E4':k==='s1'?' · Shape ×2 ⇧4 · Side ×2 ⇧4':'');
  if(k==='f5'||k==='g5')return (k==='f5'?'Fold':'Grind')+' Level pot';
  if(/^[frgh]/.test(k))return ({f:'Classic',r:'Fonderie',g:'Classic',h:'Split'})[k[0]]+' · '+defs[k].label+' pot';
  if(sagKeys.includes(k))return k===sagKeys[0]?'SAG pot · Play ×2 E1':'Time pot · Play ×2 E2';

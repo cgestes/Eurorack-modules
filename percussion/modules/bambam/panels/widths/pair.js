@@ -70,7 +70,7 @@ const fracasFace=(()=>{
         if(a!==b)p.legend=dual(a,b);
       }
     }
-    modes.splice(0,3,+patch.fonderie,+patch.splitGrind,+patch.sagRoute);
+    modes.splice(0,4,+patch.fonderie,+patch.splitGrind,+patch.sagRoute,+patch.stereoFX);
     plugged=patched&&!proof;
     const shafts=[
       ...(patch.fonderie?['r0','r1','r2','r3','r4']:['f0','f1','f3','f2','f4']),'f5',
@@ -98,6 +98,10 @@ const fracasFace=(()=>{
         const info=dialState(c);
         attrs='role="slider" aria-valuemin="'+info.min+'" aria-valuemax="'+info.max+'" aria-valuenow="'+info.v+'" aria-valuetext="'+info.text+'"';
       }
+      if(type==='lever'){
+        attrs+=' aria-description="'+selectors[id].choices[modes[id]]+'"';
+        if(id!==2)attrs+=' aria-pressed="'+(!!modes[id])+'"';
+      }
       const rim=pattern&&type==='key'?MA.ring(d/2+.24,part.ink||MA.gold,.23):'';
       const content={knob:dial,key,lever,jack}[type](part,geom)+rim+(integrated&&type==='jack'?jackMark(c.label):'');
       if(!connected)return group(x,y,content);
@@ -105,7 +109,7 @@ const fracasFace=(()=>{
       if(type==='lever'){
         const side=part.style==='left'?-1:1;
         const full=part.style==='right'||part.style==='left';
-        hit=full?box(side===1?-4.5:-15.3,-5.7,part.compactLabel?16:19.8,11.4,'transparent'):box(-4.4,-5,8.8,10,'transparent');
+        hit=part.title?box(-7.6,-7.3,15.2,17,'transparent'):full?box(side===1?-4.5:-15.3,-5.7,part.compactLabel?16:19.8,11.4,'transparent'):box(-4.4,-5,8.8,10,'transparent');
       }
       const target='<circle class="halo" r="'+(d/2+.63)+'" fill="transparent" stroke="#146a71" stroke-width=".52"/>';
       if(part.pinsUp)attrs+=' data-pins="up"';
@@ -116,7 +120,7 @@ const fracasFace=(()=>{
     ).join(''):'';
     const dim=connected?'':'<rect width="100%" height="100%" fill="#132323ca"/>'+text(geom.mid,65,'LINK OPEN',6,'white');
     const bank=integrated&&matrixStudy.processor;
-    const stylePair=bank?MA.path('M42.1 9.8V20.6',.22)+MA.node(278.5-fxOrigin,15.2):
+    const stylePair=bank?'':
       ['weave','blend'].includes(pattern)?MA.path('M40.1 9.8V20.6',.22)+MA.node(63.95,15.2):'';
     const silk=stylePair+(bank?(rows?weaveRule(bank.rows[0]+10,bank.x-fxOrigin,0,bank.stagger,bank.pitch):''):
       pattern==='blend'?blendFXArt()+(rows?weaveRule(43.9,8.23):''):rows?weaveFXArt(rows):pattern?routeArt(pattern,false):'');

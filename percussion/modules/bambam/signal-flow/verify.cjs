@@ -19,6 +19,12 @@ function measurements(){
  const wetLane=new Map(examples);
  const worst=[-Infinity,-Infinity,-Infinity];
  const measure=p=>compare(p).map((render,i)=>{
+   // The live single-pass implementation must reproduce the pre-existing
+   // independent L/R experiment with the lever on and the link at zero.
+   if(i===2){
+     const live=main.renderMix({...p,stereoFX:true});
+     for(const k of ['audio','side','left','right'])assert.deepEqual(live[k],render[k],p.name+' '+k);
+   }
    const leak=bassLeak(render);
    assert(leak < -65,p.name+' route '+i+' low Side '+leak);
    worst[i]=Math.max(worst[i],leak);
@@ -40,8 +46,8 @@ function checkSag(){
  const raw=fs.readFileSync(path.resolve(__dirname,'../../../prototypes/bambam-widths.html'),'utf8').split('<script id="synth">')[1].split('</script>')[0];
  let taps;
  const recordSag=(k,v)=>{(taps[k]??=[]).push(v);return v};
- let src=change(raw,'const input=sagIn?', "recordSag('raw',rawF);const input=sagIn?");
- src=change(src,'const sagF=','const stageF=');
+ let src=change(raw,'input=sagIn?', "recordSag('raw',rawF);input=sagIn?");
+ src=change(src,'const sagF=!stereoWet','const stageF=!stereoWet');
  src=change(src,'const sagIn=p.sagRoute',"const sagF=stageF?x=>stageF(recordSag('F',x)):null;const sagIn=p.sagRoute");
  src=change(src,'const sagG=grind?sagStage(p.sag,p.sagUs):null;', "const stageG=grind?sagStage(p.sag,p.sagUs):null,sagG=stageG?x=>stageG(recordSag('G',x)):null;");
  src=change(src,'const driven=sagDrive?', "recordSag('folded',folded);const driven=sagDrive?");

@@ -2,6 +2,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BAMBAM">
 <style>
+#circuits .fxWidths{border-top:1px solid #364849;padding:8px 0 0;margin-top:8px;gap:8px 18px}
+#circuits .fxWidths label{flex:1 1 190px;max-width:290px;flex-wrap:nowrap}
+#circuits .fxWidths input{width:auto;min-width:76px;flex:1;height:24px;cursor:pointer}
+#circuits .fxWidths output{min-width:44px;text-align:right}
+#circuits #stereoFX{min-width:112px}
+#circuits #stereoFX[aria-pressed=true]{background:#8be0c4;color:#102321}
+#fxSideHint{color:#b6cec8;font-size:12px}
+@media(max-width:620px){#circuits .fxWidths label{flex-basis:100%;max-width:none}}
 main{width:min(97%,1510px)}
 header{height:auto;min-height:75px;flex-wrap:wrap;padding:16px 0}
 h1{font-size:clamp(23px,2.45vw,38px)}

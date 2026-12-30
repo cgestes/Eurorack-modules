@@ -117,7 +117,7 @@ async function matrixGeometry(page,stagger=true){
  assert.deepEqual(await page.locator('#device svg.face').evaluate(svg=>[svg.viewBox.baseVal.width,svg.viewBox.baseVal.height].map(n=>n.toFixed(2))),['324.82','128.50']);
  assert(+gaps.pot>=minRim&&+gaps.jack>=(pads?3:4.43));
  const by=type=>parts.filter(p=>p.type===type);
- assert.deepEqual(['pot','key','switch','jack'].map(t=>by(t).length),[20,blend?3:6,3,12]);
+ assert.deepEqual(['pot','key','switch','jack'].map(t=>by(t).length),[20,blend?3:6,mixer?4:3,12]);
  assert(minimum(parts,parts)>0);
  const jacks=by('jack'),keys=by('key');
  const dry=q.controls.filter(c=>c.key?.endsWith('levels.0'));
@@ -126,10 +126,13 @@ async function matrixGeometry(page,stagger=true){
  const buttons=[...q.controls.filter(c=>c.action==='route'),...keys].sort((a,b)=>a.x-b.x);
  const near=(a,b)=>assert(Math.abs(a-b)<.001,a+' vs '+b);
  if(blend||pattern==='weave'){
-   const [fold,grind,sag]=by('switch').sort((a,b)=>a.id-b.id);
-   near(grind.x-fold.x,15);
+   const [fold,grind,sag,stereo]=by('switch').sort((a,b)=>a.id-b.id);
+   near(grind.x-fold.x,mixer?15.6:15);
    near(grind.y,fold.y);
-   assert(fold.x-sag.x>20);
+   if(mixer){
+     near(fold.x-sag.x,15.6);near(stereo.x-grind.x,15.6);
+     near(stereo.y,grind.y);
+   }else assert(fold.x-sag.x>20);
  }
  assert.equal(sends.length,blend?0:9);
  assert.equal(buttons.length,blend?6:9);
@@ -397,7 +400,7 @@ async function signalPaths(page){
     }finally{p=saved}
   });
   assert.deepEqual(report,{
-    counts:{pot:45,key:18,encoder:4,jack:29,switch:3,display:1},
+    counts:{pot:45,key:18,encoder:4,jack:29,switch:4,display:1},
     needsAssignment:[],parked:[100,0,100],
     silentA:true,silentB:true,silentC:true,expired:true,isolated:true,timing:[[.375,.6],[.375,.6]]
   });
@@ -428,6 +431,7 @@ async function audibleTargets(page){
           Object.assign(c,{levels:[71,50,50],grind:true,clip:1,shape:1,stack:45,drive:32,widen:40,sideDrive:25});
           if(j!==2)c.scan={mode:'sweep',start:.2,end:.8,time:65,target:4};
         }
+        if(k.endsWith('fxSide')||k==='@sagLink')p.stereoFX=true;
         linkFracasPots(p);
         if(k.startsWith('1+'))Object.assign(p.mods,{formant:55,slide:1,glide:75,interval:7});
         if(k.startsWith('2+'))Object.assign(p.mods,{attack:24,curve:2,closeat:65,tail:90,metal:75});
@@ -444,11 +448,10 @@ async function audibleTargets(page){
     return bad;
   });
   assert.deepEqual(failed,[]);
-  console.log('All 120 settings changed stereo samples on an active route, including the three switches');
+  console.log('All 125 settings changed stereo samples on an active route, including the four switches');
 }
 async function externalDelay(page,part){
-  // Side has no shared effects subpages. The other double presses still
-  // change pages, even with the software controls open.
+  // Double Side opens the shared stereo sends, then returns to the selected voice.
   assert.deepEqual(await page.evaluate(()=>m.controls.filter(c=>c.type==='jack'&&c.output).map(c=>c.label)),
     ['A OUT','B OUT','C OUT','L/M','R','F OUT','G OUT']);
   assert.deepEqual(await page.evaluate(()=>Object.keys(motionDemos)),['2','4','10','11','13']);
@@ -458,7 +461,7 @@ async function externalDelay(page,part){
     await part('Edit '+letter).click();
     for(let n=0;n<3;n++){
       await part('Side').click();
-      assert.deepEqual(await page.evaluate(()=>pageKeys()),['widen','sideDrive','pan','levels.0','stack'].map(k=>i+k));
+      assert.deepEqual(await page.evaluate(()=>pageKeys()),n===1?['0fxSide','1fxSide','2fxSide','@sagLink','s1']:['widen','sideDrive','pan','levels.0','stack'].map(k=>i+k));
     }
   }
   for(const [button,tab] of [['Scan',3],['Scan',0],['Tune',1],['Play',null]]){
@@ -486,7 +489,7 @@ async function externalDelay(page,part){
   // favourite intact, including those imported from older player versions.
   assert(await page.evaluate(()=>{
     const retired=['0+sendA','1+sendB','2+sendC','0+division','0+feedback','0+highpass','0+lowpass','0+echo'];
-    if(targets.length!==117||retired.some(k=>k in defs||targets.includes(k)||k.slice(2) in p.mods))return false;
+    if(targets.length!==121||retired.some(k=>k in defs||targets.includes(k)||k.slice(2) in p.mods))return false;
     if([...levers].some(k=>targets.includes(k)))return false;
     const saved=['b0','a1','c2','1+glide','2+tail','1subLevel','s0','f0','g0'];
     for(const key of [storeKey,'bambam.play.v2','bambam.play.v1']){
@@ -562,7 +565,7 @@ async function subAndAssignments(page){
   await page.evaluate(()=>choose(0));
   await page.click('#parameters');
   await page.waitForSelector('#parameterRows tr');
-  assert.equal(await page.textContent('#mapCount'),'120 / 120');
+  assert.equal(await page.textContent('#mapCount'),'125 / 125');
   assert.deepEqual(await page.evaluate(()=>{
     const bad=[],rows=mapRows();
     if(new Set(rows.map(r=>r[2])).size!==settings.length)bad.push('ambiguous name');
@@ -716,7 +719,12 @@ async function matrixShift(page,board,part){
     const [,i,type,x,y,d,key]=row.split(',');
     return [+i,type,+x,+y,+d,key];
   }).sort((a,b)=>a[0]-b[0]);
-  assert.deepEqual(placed,drilled,'Check the 64 HP faceplate against the default panel');
+  // P1.2 remains the three-lever mechanical prototype. The player adds one
+  // switch and re-spaces only this row. All other control centres must match.
+  const leverCenters=[[263.9,15.05],[279.5,15.05],[248.3,14.1],[295.1,15.05]];
+  const planned=drilled.map(([i,type,x,y,d,key])=>[i,type,...(type==='switch'?leverCenters[i-85]:[x,y]),d,key]);
+  planned.push([100,'switch',...leverCenters[3],8.5,'']);
+  assert.deepEqual(placed,planned,'Check all controls against the P1.2 panel plus the Stereo FX row');
 
   assert.match(await page.textContent('#reachInfo'),/9\.1 mm vertically and 9\.77 mm within each pair/);
   // The letter beside the screen edits a voice. The two switches at the

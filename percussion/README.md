@@ -4,7 +4,7 @@
 |---|---|---|
 | **Cisaille** · 24 HP | A listening study comparing three ways to share drum voices. No circuit yet. | [Play the comparison](prototypes/cisaille.html) · [Guide](modules/cisaille/README.md) · [17-second demo](prototypes/media/cisaille.wav) · [Rackapp](../rack/modules.html#cisaille/prototypes) |
 | **Cogneuse** · 24 HP | A playable sound study, with no circuit. | [Play it](prototypes/cogneuse.html) · [Guide](modules/cogneuse/README.md) |
-| **BAMBAM** · 64 HP | One three-layer kick module with Fold, Grind, SAG and a stereo mixer. | [Play BAMBAM](prototypes/bambam-widths.html) · [Guide](modules/bambam/README.md) · [Signal flow](prototypes/bambam-64-flow.html) · [Stereo comparison](prototypes/bambam-stereo.html) · [128 patches](prototypes/bambam-widths.html#library) · [14 experiments](prototypes/bambam-lab.html) |
+| **BAMBAM** · 64 HP | Three-layer kick with switchable stereo Fold and Grind, SAG Link and a stereo mixer. | [Play BAMBAM](prototypes/bambam-widths.html) · [Guide](modules/bambam/README.md) · [Signal flow](prototypes/bambam-64-flow.html) · [Stereo comparison](prototypes/bambam-stereo.html) · [128 patches](prototypes/bambam-widths.html#library) · [14 experiments](prototypes/bambam-lab.html) |
 | **Fracas** · earlier 28 HP study | Parallel Fold and Grind paths with three SAG positions in the player. | [Try SAG](prototypes/bambam-fracas.html#sag-bite) · [Guide](modules/fracas/README.md) · [Compare circuits](prototypes/bambam-plus.html#twin-bus) |
 
 Cogneuse exists to help design Cisaille: its page ends with the parts worth taking over.
@@ -27,12 +27,16 @@ node percussion/modules/bambam/tests/check-plus.mjs
 node percussion/modules/bambam/panels/check.cjs
 ```
 
+[Try Stereo FX](prototypes/bambam-widths.html?stereo=1&wet=B#chromium) in the 64 HP player. Press Side twice for the three FX Side controls and SAG Link. The paired processing lives in `modules/bambam/panels/widths/stereo-fx.js`. The guide checks its default stereo output against independent left and right passes.
+
 For the 64 HP guide, edit `modules/bambam/signal-flow/manual.html`, `depth.js` and `depth.css`. The generator probes the two SAG inputs and renders the 128 patches through the three paths from `modules/bambam/stereo/routes.cjs`. The listening page uses the same code. Run these checks from the repository root with Chrome and `playwright-core`. The guide bundles patch values, control locations and the balance law from the current player. Omit `--write` to test the saved page without regenerating the HTML, PNG and A3 drawing.
 
 ```sh
 node percussion/modules/bambam/panels/widths/build.mjs
 node percussion/modules/bambam/panels/widths/check.cjs
 node percussion/modules/bambam/panels/widths/check-fullscreen.cjs
+node percussion/modules/bambam/panels/widths/check-stereo.cjs
+node percussion/modules/bambam/panels/widths/check-stereo.cjs --webkit
 node percussion/modules/bambam/signal-flow/guide.cjs --write
 ```
 
