@@ -140,7 +140,7 @@ const tips={
  fold:['Fold · moving wavefolder','A shared sum bends back whenever it crosses a moving threshold. Motion moves the thresholds, Bias breaks symmetry, Focus emphasizes a band and Drive soft-clips it. The filtered return adds moving harmonics to the center.'],
  grind:['Grind · parallel distortion','Blend the signal with a full-wave rectified copy, boost a resonant band and push it into a hard clipper. A tone filter and bass cut shape this second return. It can process a different set of layers from Fold.'],
  mid:['Mid · mono center','The centered sound combines direct voices with the Fold and Grind returns. It carries the low end and remains when the stereo channels are averaged.'],
- sideSrc:['Stereo copies','Panning the unison voices and phase-shifting each widened layer create local differences. A separate pair of delayed, detuned reads of the combined effects adds motion to the stereo field.'],
+ sideSrc:['Stereo sources','Spread pans stacked oscillators through the local drive. Widen phase-shifts and shapes a separate copy of each voice. Its dry gain scales both paths. FX Detune creates another difference from the combined mono returns, even at zero cents because the read times differ.'],
  side:['Side · stereo difference','A high-pass filter suppresses bass in the difference signal, targeting the region through 240 Hz. Width scales the result. At zero width the two USB channels are identical.'],
  usb:['Stereo over USB','The Teensy adds Side to Mid for left and subtracts it for right. It sends 16-bit stereo at 44.1 kHz to the computer. The computer or audio interface converts it to analog for listening.'],
  voices:['Voice card · proposed','A Teensy would compute programmable A, B and C, including pitch sweeps, unison, wavetable motion, per-layer shaping and metallic noise. This needs new multichannel firmware. The current USB firmware produces the final stereo pair.'],
@@ -155,7 +155,8 @@ const tips={
  midRack:['Core · analog Mid','An op-amp summer combines the three dry paths, optional bass correction and both analog Fracas returns. It can feed the outputs without routing the whole mix back through a converter.'],
  monitor:['Analog taps','Core provides taps for post-envelope A, B and C, Mid, the wet sum and Side. These can supply the scope and the signals needed for stereo processing. The main audio continues directly through the analog mix.'],
  adc:['Audio ADC','The proposed codec would digitize the taps for the scope and the stereo branch. Input conditioning, clocking and converter delay still need validation. Mid and Side monitors are for observation.'],
- dsp:['Digital Side','Use the layer signals and the effects return to build stereo width. Combine unison panning, per-layer widening and detuned effects, then remove low frequencies before sending the difference signal to DAC 5.'],
+ stack:['Spread from voice DSP','The digital voice generator must retain its panned stack difference internally. A mono tap cannot recover it. The proposed firmware would match envelope, level, dry gain and converter delay. Disable this contribution on a layer using a fixed analog resonator.'],
+ dsp:['Digital Side','Widen uses the three digitized voice taps. FX Detune uses the combined effects return. Mix those with the stack differences retained by the voice DSP, then cut bass before DAC 5. The local paths follow each layer’s dry gain. Timing and gain matching still need bench tests.'],
  dac5:['Audio DAC 5','A dedicated converter returns one filtered stereo difference signal. This is separate from the dry audio and both distortion paths. The analog Width stage expects the bass cut to have happened in DSP.'],
  width:['Width VCA','One analog gain cell sets the amount of Side. Both stereo channels use the same gain, with opposite polarity. At zero, the centered signal reaches both channels.'],
  outs:['Analog outputs','A0.1 adds half the Width-scaled Side to Mid for L and subtracts it for R. With R unplugged, the normal contact feeds a passive average so L/Mono delivers Mid. This still needs a hardware null test.'],
@@ -239,7 +240,9 @@ function live(key){
  s+=wire('M898 80H925V164',false,false)+wire('M898 248H925V164',!wet,false)+wire('M898 164H925',!wet,false)+h(925,164,953)+dot(925,164);
  s+=box('mid','d',956,115,148,98,['Mid','Dry + returns','Mono center']);
  s+=box('hit','d',2,298,232,54,[e.bpm+' BPM · Gap '+e.gap+'%','B +'+gap+' ms  /  C '+(e.voices[2]?'+'+e.delay+' ms':'off')]);
- s+=box('sideSrc','d',274,298,623,54,['Stereo copies',wet?'Dry pan and widening  +  detuned Fold and Grind returns':'Dry pan and widening only']);
+ const sources={stress:'Spread A B C   ·   Widen A B C   ·   FX Detune ±20 ct',
+   iron:'Widen A B C   ·   FX Detune ±8 ct',slide:'Spread A B   ·   Widen B'};
+ s+=box('sideSrc','d',274,298,623,54,['Stereo sources',sources[key]]);
  s+=h(898,325,953)+box('side','d',956,280,148,76,['Side','Bass cut','Width '+e.width+'%']);
  s+=wire('M1105 164H1165')+wire('M1105 325H1128Q1139 325 1139 314V253Q1139 242 1150 242H1165');
  s+=node('usb','d',rect(1168,108,190,192)+t(1263,142,'USB stereo','label','middle')+t(1263,166,'44.1 kHz · 16-bit','copy','middle')+t(1263,203,'L = M + S','symbol','middle')+t(1263,229,'R = M − S','symbol','middle')+t(1263,274,'To computer','copy','middle'));
@@ -266,16 +269,17 @@ function rack(){
  s+=box('midRack','a',1026,120,128,98,['Mid','Dry + F + G','+ correction']);
  s+=h(1155,169,1177);
  s+=box('controls','d',2,219,381,67,['Control path · separate from audio','Timing, CV and knobs → control DACs']);
- s+=t(2,311,'STEREO BRANCH  /  COPIES OF THE ANALOG SIGNALS','cap');
+ s+=t(2,311,'STEREO BRANCH  /  ANALOG TAPS + VOICE DSP','cap');
+ s+=node('stack','d',rect(445,282,264,27)+t(577,301,'Spread from voice DSP','tiny','middle'))+wire('M577 310V321');
  s+=box('monitor','a',2,324,253,60,['Layer + wet taps','A / B / C and F + G'])+h(256,354,285);
  s+=box('adc','c',288,324,115,60,['ADC','Audio in'])+h(404,354,436);
- s+=box('dsp','d',439,324,276,60,['Side DSP','Widen, detune and cut bass'])+h(716,354,751);
+ s+=box('dsp','d',439,324,276,60,['Side DSP','Widen + FX Detune + bass cut'])+h(716,354,751);
  s+=box('dac5','c',754,324,141,60,['DAC 5','Side out'])+h(896,354,929);
  s+=box('width','a',932,324,222,60,['Width VCA','Scale Side once']);
  s+=wire('M1155 354H1159Q1167 354 1167 345V253Q1167 245 1175 245H1177');
  s+=node('outs','a',rect(1180,106,178,197)+t(1269,140,'L / Mono · R','label','middle')+t(1269,164,'Analog jacks','copy','middle')+t(1269,201,'L = M + S/2','symbol','middle')+t(1269,228,'R = M − S/2','symbol','middle')+t(1269,264,'R unplugged','copy','middle')+t(1269,285,'L / Mono = Mid','copy','middle'));
  $('#rack').innerHTML=s+'</svg>';
- showInfo('rack',['Where it changes','The proposed audio DACs turn each programmable layer into a voltage before the level controls. Fold, Grind and the center mix then stay analog. Only copies go back to DSP for stereo width and monitoring.'],'a');
+ showInfo('rack',['Where it changes','Fold, Grind and the center mix stay analog. Widen and FX Detune use digitized copies. Spread needs the original stack difference from the digital voices. A mono tap alone cannot recover it.'],'a');
 }
 function explain(el){
  const section=el.closest('.diagram');

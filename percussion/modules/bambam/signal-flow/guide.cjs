@@ -38,7 +38,17 @@ async function collect(page){
     if(write)fs.writeFileSync(target,html);
     else assert(read(target)===html,'Stale 64 HP guide. Run guide.cjs --write.');
 
-    // Prove the tap positions against rendered samples, separate from the drawing.
+    // Compare the drawing with measured signals, independently of its routing logic.
+    const bank=await page.evaluate(()=>{
+      const active=buf=>!!buf?.some(v=>Math.abs(v)>1e-8);
+      return soundNames.map((name,i)=>{
+        p=reference(i);
+        const hit=renderMix(p,{cycle:true});
+        if(!hit.audio.every((m,j)=>Math.abs((hit.left[j]+hit.right[j])*.5-m)<1e-7))
+          throw Error(name+' failed the mono sum');
+        return [hit.unison,hit.localSide,hit.send,hit.side].map(active);
+      });
+    });
     const probes=await page.evaluate(()=>{
       const same=(a,b)=>a.every((v,i)=>v===b[i]);
       const peak=a=>a?.reduce((max,x)=>Math.max(max,Math.abs(x)),0)??0;
@@ -47,6 +57,22 @@ async function collect(page){
         p.on=p.on.map((_,j)=>i===j);
         const render=()=>renderMix(p,{captureLayers:true});
         const ch=p.channels[i];
+        ch.count=5;
+        ch.stack=60;
+        ch.pan=100;
+        ch.widen=0;
+        const panned=render();
+        ch.pan=0;
+        const centre=render();
+        ch.pan=100;
+        if(i===2){
+          const noise=p.c[1];
+          p.c[1]=100;
+          ch.widen=100;
+          const air=render();
+          if(peak(air.unison)||!peak(air.localSide))throw Error('Pure noise must widen without panning');
+          p.c[1]=noise;
+        }
         ch.stack=0;
         ch.widen=100;
         ch.sideDrive=65;
@@ -54,18 +80,47 @@ async function collect(page){
         ch.widen=0;
         const narrow=render();
         ch.widen=100;
+        ch.stack=60;
+        const both=render();
+        ch.sideDrive=0;
+        const clean=render();
+        p.stereo[1]=0;
         const state=blendState(p,i);
         state.mix=100;state.balance=50;applyBlend(i);
         const wet=render();
+        p.stereo[0]=0;
+        const mono=render();
         return {
-          tap:peak(full.taps[i])>0&&same(full.taps[i],narrow.taps[i])&&same(full.taps[i],wet.taps[i]),
+          tap:peak(full.taps[i])>0&&same(full.taps[i],narrow.taps[i])&&same(panned.taps[i],wet.taps[i]),
           mid:same(full.audio,narrow.audio),
+          pan:peak(panned.unison)>0&&!peak(centre.unison)&&!peak(full.unison)&&!peak(wet.unison),
+          centre:same(panned.audio,centre.audio)&&same(panned.taps[i],centre.taps[i])&&same(panned.send,centre.send),
           side:peak(full.localSide)>0&&!peak(narrow.localSide)&&!peak(wet.localSide),
-          wet:peak(wet.send)>0&&peak(wet.side)>0
+          parallel:same(panned.unison,both.unison)&&same(both.unison,clean.unison)&&!same(both.localSide,clean.localSide),
+          wet:peak(wet.send)>0&&peak(wet.side)>0,
+          width:same(mono.left,mono.right)&&same(mono.left,wet.audio)
         };
       });
     });
-    for(const result of probes)assert.deepEqual(result,{tap:true,mid:true,side:true,wet:true});
+    for(const result of probes)assert.deepEqual(result,{tap:true,mid:true,pan:true,centre:true,side:true,parallel:true,wet:true,width:true});
+    const bass=await page.evaluate(()=>{
+      p=reference(123); // Chromium has both local paths running on B.
+      p.on=[false,true,false];
+      const b=p.channels[1];
+      function test(formant,anchor,subLevel){
+        p.mods.formant=formant;
+        Object.assign(b,{anchor,subLevel});
+        return renderMix(p,{captureLayers:true});
+      }
+      const plain=test(0,false,0),vocal=test(100,false,0),anchored=test(100,true,0),sub=test(100,true,100);
+      const same=(a,b)=>a.every((v,i)=>v===b[i]);
+      return {
+        formant:!same(plain.taps[1],vocal.taps[1])&&!same(plain.localSide,vocal.localSide)&&same(plain.unison,vocal.unison),
+        anchor:same(vocal.taps[1],anchored.taps[1])&&!same(vocal.localSide,anchored.localSide)&&same(vocal.unison,anchored.unison),
+        level:!same(anchored.audio,sub.audio)&&same(anchored.wide,sub.wide)&&same(anchored.send,sub.send)
+      };
+    });
+    assert.deepEqual(bass,{formant:true,anchor:true,level:true});
     await page.goto(pathToFileURL(target).href);
     if(errors.length)throw Error(errors.join('\n'));
     await page.waitForSelector('[data-id="widen"]',{timeout:3000});
@@ -86,6 +141,15 @@ async function collect(page){
     assert.equal(await page.locator('#matches button').count(),3);
     await page.locator('#matches button').nth(1).click();
     assert.equal(await page.getAttribute('#inspector','data-current'),'widen');
+    await page.selectOption('#patch','92');
+    await page.fill('#find','B Spread');
+    await page.locator('#matches button').first().click();
+    assert.equal(await page.getAttribute('#inspector','data-current'),'spread');
+    assert.equal(await page.evaluate(()=>lane),1);
+    assert.match(await page.innerText('#explain'),/Spread feeds Side even with Widen at zero/);
+    await page.locator('#sweep').fill('100');
+    assert.match(await page.innerText('#explain'),/Dry is zero/);
+    assert.equal(await page.locator('#chain .end').count(),1);
     await page.selectOption('#patch','0');
     await page.fill('#find','B Target');
     await page.locator('#matches button').first().click();
@@ -102,17 +166,20 @@ async function collect(page){
     assert.deepEqual(await page.evaluate(()=>gains(2)),[26,100,100]);
     await page.locator('#reset').click();
     assert(await page.evaluate(()=>gains(1)[0]>0));
-    const bad=await page.evaluate(()=>{
+    const bad=await page.evaluate(bank=>{
       const out=[];
       for(let i=0;i<patches.length;i++){
         load(i);
+        const active=id=>!document.querySelector('#drawing [data-id="'+id+'"]').classList.contains('faint');
+        const status=['spread','widen','detune','width'].map(active);
+        if(status.some((on,j)=>on!==bank[i][j]))out.push([patches[i].name,status,bank[i]]);
         for(const t of document.querySelectorAll('#drawing [data-fit]')){
           if(t.getComputedTextLength()>Number(t.dataset.fit)+.1)out.push([i,t.textContent,t.getComputedTextLength(),t.dataset.fit]);
         }
       }
       load(16);select('widen');lane=1;trace();
       return out;
-    });
+    },bank);
     assert.deepEqual(bad.slice(0,5),[]);
     for(const [width,height] of [[1540,970],[1180,800],[820,1100],[390,844]]){
       await page.setViewportSize({width,height});
@@ -135,6 +202,6 @@ async function collect(page){
     assert.equal(await page.evaluate(()=>patch),96);
     assert.equal(await page.getAttribute('#inspector','data-current'),'grind');
     assert.deepEqual(errors,[]);
-    console.log(counts[0]+' blocks, '+counts[1]+' fields, 128 patches · A/B/C mono taps and wet width · offline Chrome passed');
+    console.log(counts[0]+' blocks, '+counts[1]+' fields, 128 renders · Spread, Widen, FX, mono sums and A/B/C taps · offline Chrome passed');
   } finally {await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

@@ -13,17 +13,23 @@ async function check(page) {
   page.on('pageerror', err => errors.push(err.message));
   await page.goto(pathToFileURL(file).href);
   await page.evaluate(() => document.fonts.ready);
-  for (const [key, id] of [['stress', 80], ['iron', 17], ['slide', 71]]) {
-    const p = patches[id];
+  for (const [key, name] of [['stress', 'Stress 27'], ['iron', 'Iron shell'], ['slide', 'Long slide']]) {
+    const p = patches.find(patch => patch.name === name);
+    assert(p, name);
     // Long Slide uses the saved bench edit, with the original sends.
-    if (id === 71) { p.b[1] = 30; p.fx[0] = 93; p.stereo[0] = 97; }
+    if (key === 'slide') { p.b[1] = 30; p.fx[0] = 93; p.stereo[0] = 97; }
     await page.locator('[data-patch="' + key + '"]').click();
     const matrix = await page.locator('[data-id="matrix"] text').allTextContents();
+    const spread = [], widen = [];
     for (let i=0; i<3; ++i) {
       const q = p.channels[i];
       const routes = [q.direct, p.send[i], q.grind];
       const enabled = p.on[i] && [p.a, p.b, p.c][i].at(-1);
       const voices = enabled ? (q.stack ? q.count : 1) : 0;
+      if (enabled && q.direct && q.levels[0]) {
+        if (voices > 1 && q.pan && (i !== 2 || p.c[1] < 100)) spread.push('ABC'[i]);
+        if (q.widen) widen.push('ABC'[i]);
+      }
       const label = await page.locator('[data-id="' + ['punch','bass','texture'][i] + '"]').textContent();
       assert(label.includes(voices ? voices + ' voice' : 'muted'));
       routes.forEach((on, j) => {
@@ -31,6 +37,11 @@ async function check(page) {
         assert.equal(matrix[4 + j*4 + i], gain ? String(gain) : '–', key);
       });
     }
+    const wet = matrix.slice(8).some(v => Number(v) > 0);
+    const sources = [spread.length && 'Spread '+spread.join(' '), widen.length && 'Widen '+widen.join(' '),
+      wet && 'FX Detune ±'+p.stereo[1]+' ct'].filter(Boolean).join(' · ');
+    const shown = await page.locator('[data-id="sideSrc"] text').last().textContent();
+    assert.equal(shown.replace(/\s+/g,' '), sources, key);
     const hit = await page.locator('[data-id="hit"]').textContent();
     assert(hit.includes(p.bpm + ' BPM · Gap ' + p.b[1] + '%'));
     assert(hit.includes('B +' + Math.round(6000*p.b[1]/p.bpm)/10 + ' ms'));

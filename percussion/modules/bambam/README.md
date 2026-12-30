@@ -44,13 +44,15 @@ The comparison and the 64 HP instrument request media playback when you play a s
 
 The audio file plays each patch with B fully wet, or C for Rust veil. Each route lasts two seconds in the same order as the buttons. The six sounds start at 0:00 Chromium, 0:06 Ressac, 0:12 Rust veil, 0:18 Scie circulaire, 0:24 Warehouse 92 and 0:30 Jawbreaker.
 
-**[Trace the signal](../../prototypes/bambam-64-flow.html)** · [Reanimated](../../prototypes/bambam-64-flow.html#17/widen) · [Warehouse 92](../../prototypes/bambam-64-flow.html#97/grind) · [One-page diagram](signal-flow/BAMBAM-64-flow.pdf) · [Preview](signal-flow/BAMBAM-64-flow.png)
+**[Trace the signal](../../prototypes/bambam-64-flow.html)** · [Reanimated](../../prototypes/bambam-64-flow.html#17/widen) · [Scie circulaire](../../prototypes/bambam-64-flow.html#93/spread) · [Chromium](../../prototypes/bambam-64-flow.html#124/local) · [Warehouse 92](../../prototypes/bambam-64-flow.html#97/grind) · [One-page diagram](signal-flow/BAMBAM-64-flow.pdf) · [Preview](signal-flow/BAMBAM-64-flow.png)
 
 Choose a factory patch and click a block or jack. Each row gives the setting, panel location and available CV. Expand it for the range and playing notes. The guide reads all 120 settings from the 64 HP instrument. Its two balance sliders explore routing locally without changing audio or the player's stored settings.
 
 **A, B and C OUT are mono.** They tap each voice after local processing and Level, before Dry / Dist. B OUT precedes Clean Sub. F and G OUT are mono after the return levels. For stereo, patch L/M and R. L/M alone is intended to give the centre mix.
 
-In Reanimated, trace B. The local Side path goes through a phase network, Side Drive, Widen and then the dry gain. Move Dry / Dist from noon to fully wet. B Widen and unison Spread drop out, while the combined returns can still feed FX Detune. Master Width scales the filtered Side sum. Sub Level changes only the centre.
+Trace B on three patches. **Reanimated** uses Widen with Stack at zero. **Scie circulaire** uses Spread with Widen at zero. **Chromium** uses both. Move B Dry / Dist to fully wet. Both local contributions from B disappear. FX Detune still has its own feed from the combined mono returns, even at zero cents because its two copies have different delays.
+
+The local Drive shapes the centre and the stacked difference separately. B's optional vowel filters process the centre. Widen uses a copy of the dry source after any vowel and clean bass processing. Side Drive shapes only that copy. Sub Level adjusts the sine in Mid alone. The three types of Side contribution share a final bass cut and Width control. A hardware implementation needs to retain each stack's difference inside the voice DSP. The mono output taps alone cannot reconstruct Spread.
 
 ### Physical panel
 
