@@ -4,7 +4,7 @@
 
 Press **Play loop** to hear **Neuro · Split pulse**. A starts as a triangle. B starts as a pulse. Turn **Shape B** between 75% and 100% and watch the pulse narrow. Sweep **PM Wave** with the third push encoder to change the waveform bending A’s phase. Switch on **Follow module selection** for complete patches. Leave it off to keep your current CV connections as you change sounds.
 
-**On iPhone**, tap **Play loop** and adjust media volume while it runs. If the meters move but there is no sound, check which speaker or headphones are selected. Try opening the link directly in Safari and switching Silent Mode off. **↓ WAV** saves two bars of the selected monitor for playback outside Forge.
+**On iPhone**, turn the phone sideways in Rack and tap **Loop** above the screen. In portrait, tap **Play loop**. Adjust media volume while it runs. If the meters move but there is no sound, check which speaker or headphones are selected. Try opening the link directly in Safari and switching Silent Mode off. **↓ WAV** saves two bars of the selected monitor for playback outside Forge.
 
 Forge and the wavetable study request the browser’s [playback audio session](https://developer.mozilla.org/en-US/docs/Web/API/AudioSession/type) on Play to address [iOS muting Web Audio in Silent Mode](https://bugs.webkit.org/show_bug.cgi?id=237322). Stop returns to automatic routing. Live EXT IN also uses automatic routing so the browser can connect the microphone. Browsers without session selection keep their usual audio route.
 
@@ -103,6 +103,18 @@ The [9.6-second Ghost B comparison](prototypes/media/forge-pm-wave.wav) repeats 
 ## Front panel
 
 The **Rack**, **Editor** and **Graph** buttons change the layout while one audio engine keeps running. The [editor](prototypes/media/forge.png) exposes the full set of parameters together. Rack follows the BAMBAM Scope layout with a 95.04 × 53.86 mm screen over five push encoders. On a phone, swipe across the panel or use Mixer and Screen. Enlarge gives extra room for adjustments.
+
+### Fullscreen
+
+[Play Phase bite fullscreen](prototypes/forge.html?fullscreen=1#pd) · [See the landscape panel](prototypes/media/forge-landscape.png) · [Keep the scrolling rack in landscape](prototypes/forge.html?fullscreen=0)
+
+Turn a phone sideways in Rack for automatic fullscreen. Turn it upright to return. For a persistent view, tap **Fullscreen** or open the fullscreen link. On browsers that allow it, the four-corners button under **More** also hides the browser controls. Otherwise Forge fills the available page.
+
+**Loop** starts and stops playback. **More** opens patch arrows, pattern, Hold, Follow, listening level and **Exit**. Turn Follow off to keep modulation when switching sounds. Tap the panel to resume playing or press Escape to close the menu. Exit and rotation preserve the sound and running loop.
+
+Drag a knob up or right to increase its value, down or left to decrease it. Faders move vertically. Read the value over the jacks. An arrow points to the pickup target. Loop and More are player controls. The physical layout and print dimensions stay the same.
+
+### Physical controls
 
 The nine Alpha faders sit on 12 mm centres with a shared scale between each pair. The four routing toggles sit beside the faders. The fourteen black pots below use a 23.2 mm square grid. These controls stay in place on every page. The first pot row shapes the oscillator pair and sets the depths of the selected modulation paths. The second row tunes the resonator, blends its returns and shapes the EQ and drive. Tap a knob or a fader cap for precise entry. Turn a control by dragging vertically. Tap the fader track to jump to a level. The screen reports the last control touched.
 
@@ -323,13 +335,15 @@ These are projected gaps. Check grip, plug clearance, full travel, the display f
 
 ## Verification
 
-Run from the repository root with Node, FFmpeg and Playwright with Chrome available.
+Run from the repository root with Node, FFmpeg and Playwright with Chrome and WebKit available.
 
 ```sh
 node voices/prototypes/tests/forge-check.mjs --meter --write
 node voices/prototypes/src/forge-wavetables/build.mjs
 node voices/prototypes/tests/forge-wavetables.cjs --write
 node voices/prototypes/tests/forge-panel.cjs --write
+node voices/prototypes/tests/forge-fullscreen.cjs --write
+node voices/prototypes/tests/forge-fullscreen.cjs --webkit
 node voices/modules/forge/panel.cjs
 node voices/prototypes/tests/forge-graph.cjs --write
 node voices/prototypes/tests/forge-routing.cjs --write
@@ -342,6 +356,7 @@ node voices/prototypes/tests/forge-expanded.cjs --write
 Omit `--write` to preserve the comparison WAVs and screenshots. Pass `--check` to the listening study builder to verify the generated page without replacing it. The builder embeds Forge’s DSP, the three patches, scan traces and measured gain offsets. A worker renders the comparisons locally. After changes, [refresh the Rackapp catalogue and offline pages](../rack/README.md#player-pages).
 
 - **Panel.** Chrome checks the drawing, plug spacing, print scale, momentary and latched SHIFT, the parameter search, all 108 endpoints of the 47 parameters, upper trim and six switches, screen views, cursor, encoder assignments, patching, uninterrupted layout changes, WAV equality and twelve viewport widths. The DSP test compares the native-rate display buffers with the two output taps sample by sample.
+- **Fullscreen.** Chrome and WebKit check rotation, panel fit, round knobs, menu access, patch recall, Follow, SHIFT and the fallback when the native request fails. Chrome also checks the native fullscreen transition, touch drags and uninterrupted playback across rotation. Pass `--live` to compare the published player against the local file.
 - **Graph.** Chrome checks all 21 blocks and 38 CV destinations, pre-fader routes, kick sends, feedback polarity, bypasses, all six taps, continuous playback across layouts and ten viewport widths.
 - **Routing.** A held Split pulse with CV disconnected produces 81 distinct Upper signals with identical Sub. Tests cover phase modulation, delay arrival times, cross-feedback, saturation order, noise isolation, overlapping 5 ms transitions and meter readings. Chrome checks all 81 diagrams, live changes, the enlarged screen, recall of a 45-control slot without wiring, Compare, touch and the exported WAV.
 - **Sound recall.** Chrome rebuilt each of the 20 factory sounds starting from every other sound. All 380 comparisons matched the WAV bytes from a direct load on DnB in Voice. A separate test rebuilds Growl from Reese with panel and modulation controls alone. The tests also load slots from five earlier panel versions.

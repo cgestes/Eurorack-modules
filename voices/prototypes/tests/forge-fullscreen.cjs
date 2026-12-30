@@ -1,0 +1,202 @@
+// Offline Chrome interaction checks, WebKit layout checks and optional deployed-player verification.
+const {chromium,webkit}=require('playwright');
+const assert=require('node:assert/strict');
+const {join}=require('node:path');
+const {readFileSync}=require('node:fs');
+const {pathToFileURL}=require('node:url');
+const file=join(__dirname,'../forge.html');
+const safari=process.argv.includes('--webkit'),live=process.argv.includes('--live');
+function url(fullscreen,hash='pd'){
+ const dest=live?new URL('https://cgestes.github.io/Eurorack-modules/prototypes/voices/forge.html'):pathToFileURL(file);
+ if(live)dest.searchParams.set('v',process.env.FORGE_VERSION||Date.now());
+ if(fullscreen!=null)dest.searchParams.set('fullscreen',fullscreen);
+ dest.hash=hash;
+ return dest.href;
+}
+async function fit(page){
+ await page.waitForSelector('html.fullRack #metal');
+ await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ const errors=await page.evaluate(()=>{
+  const errors=[],svg=$('metal'),view=svg.viewBox.baseVal;
+  const rail=$('panRail').getBoundingClientRect();
+  const {a,d}=svg.getScreenCTM();
+  if(Math.abs(a*view.width-Math.min(rail.width,rail.height*2.5))>1||
+     Math.abs(d*view.height-Math.min(rail.height,rail.width*.54))>1)errors.push('scale');
+  for(const el of svg.querySelectorAll('[data-part]:not([data-part=fader])')){
+   const matrix=el.getScreenCTM();
+   if(Math.abs(matrix.a-matrix.d)>.002)errors.push('oval '+el.id);
+  }
+  for(const el of document.querySelectorAll('#metal,#glass,#stageKeys button,#rackBar button,#rackBar select,#level,#follow')){
+   const {x,y,right,bottom,width,height}=el.getBoundingClientRect();
+   if(!width&&!height&&(el.hidden||el.id==='play'||el.closest('#rackBar')&&!document.documentElement.classList.contains('stageMenu')))continue;
+   if(!width||!height||x<-.5||y<-.5||right>innerWidth+.5||bottom>innerHeight+.5)errors.push(el.id);
+   if(el.closest('#stageKeys,#rackBar')&&!el.contains(document.elementFromPoint(x+width/2,y+height/2)))errors.push('covered '+el.id);
+  }
+  for(const el of [document.documentElement,$('rackBar'),$('panRail')]){
+   // Portrait places Loop and More just under the panel, in the space below the rail.
+   const keysBelow=el.id==='panRail'&&matchMedia('(orientation:portrait)').matches;
+   if(el.scrollWidth>el.clientWidth+1||(!keysBelow&&el.scrollHeight>el.clientHeight+1))errors.push('overflow '+el.id);
+  }
+  return errors;
+ });
+ assert.deepEqual(errors,[],JSON.stringify(page.viewportSize())+' '+errors);
+}
+async function touchControls(page){
+ const touch=await page.context().newCDPSession(page);
+ const drag=async(selector,dx,dy)=>{
+  const {x,y,width,height}=await page.locator(selector).boundingBox();
+  const send=(type,a=0,b=0)=>touch.send('Input.dispatchTouchEvent',{type:'touch'+type,
+   touchPoints:type==='End'?[]:[{x:x+width/2+a,y:y+height/2+b,id:1}]});
+  await send('Start');await send('Move',dx,dy);await send('End');
+ };
+ await drag('#pot3',152,2);
+ assert.equal(await page.evaluate(()=>P.knobs[3]),100);
+ assert(await page.isVisible('#playingValue'));
+ assert.match(await page.textContent('#playingValue'),/PM INDEX/);
+ await drag('#pot3',-152,0);
+ assert.equal(await page.evaluate(()=>P.knobs[3]),0);
+ await drag('#pot3',0,-70);
+ assert(await page.evaluate(()=>P.knobs[3]>0));
+ await drag('#level4',0,-85);
+ assert.equal(await page.evaluate(()=>P.knobs[4]),100);
+ await touch.detach();
+}
+(async()=>{
+ const browser=safari?await webkit.launch():await chromium.launch({channel:'chrome',args:['--disable-audio-output','--mute-audio']});
+ try{
+  const page=await browser.newPage({offline:!live,isMobile:true,hasTouch:true,viewport:{width:390,height:844},deviceScaleFactor:2});
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.setDefaultTimeout(7500);
+  const size=(width,height)=>page.setViewportSize({width,height});
+  const rack=()=>page.waitForSelector('html:not(.fullRack) #showStage');
+  const sound=()=>page.evaluate(()=>JSON.stringify(P));
+  const open=async(...args)=>{
+   const response=await page.goto(url(...args));
+   if(live)assert((await response.body()).equals(readFileSync(file)),'Deployed page differs from source');
+  };
+  await open();
+  await rack();
+  const initial=await sound();
+  if(!safari){
+   await page.tap('#play');
+   await page.waitForFunction(()=>running&&workletReady&&info.total>15000);
+   await page.evaluate(()=>{window.firstNode=playing.node});
+  }
+  await size(844,390);
+  await fit(page);
+  assert.equal(await sound(),initial);
+  assert.equal(await page.getAttribute('#stagePlay','aria-pressed'),String(!safari));
+  assert(await page.isHidden('#rackBar'));
+  const before=await page.locator('#metal').boundingBox();
+  await page.tap('#stageMore');
+  assert(await page.isVisible('#exitStage'));
+  assert.deepEqual(await page.locator('#metal').boundingBox(),before);
+  // The first touch outside the menu must still operate the panel.
+  await page.tap('#enc4');
+  assert(await page.isHidden('#rackBar'));
+  assert.equal(await page.getAttribute('#enc4','aria-label'),'PD B');
+  await page.tap('#shiftKey');
+  assert.equal(await page.getAttribute('#shiftKey','aria-pressed'),'true');
+  await page.tap('#shiftKey');
+  if(!safari)await touchControls(page);
+  await page.tap('#glass');
+  await page.waitForSelector('#scopeDialog[open]');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('#scopeDialog',{state:'hidden'});
+  await fit(page);
+  await page.tap('#stageMore');
+  await fit(page);
+  await page.uncheck('#follow');
+  const first=await page.inputValue('#recipe'),pattern=await page.inputValue('#scene');
+  await page.tap('#nextPatch');
+  assert.notEqual(await page.inputValue('#recipe'),first);
+  assert.equal(await page.inputValue('#modPreset'),first);
+  assert.equal(await page.inputValue('#scene'),pattern);
+  await page.check('#follow');
+  assert.equal(await page.inputValue('#recipe'),await page.inputValue('#modPreset'));
+  await page.tap('#prevPatch');
+  assert.equal(await page.inputValue('#recipe'),first);
+  assert.equal(await page.inputValue('#modPreset'),first);
+  await page.tap('#hold');
+  assert(await page.evaluate(()=>P.hold));
+  await page.tap('#stageMore');
+  const settings=await sound();
+  for(const [w,h] of [[568,255],[667,320],[812,295],[932,430]]){
+   await size(w,h);await fit(page);
+   await page.tap('#stageMore');await fit(page);await page.tap('#stageMore');
+  }
+  // Reserve space like a phone with a sensor housing and a home indicator.
+  const inset=await page.addStyleTag({content:'.fullRack .rackMode main{padding:0 59px 21px}'});
+  await page.tap('#stageMore');await fit(page);await page.tap('#stageMore');
+  await inset.evaluate(el=>el.remove());
+  await size(390,844);
+  await rack();
+  assert.equal(await sound(),settings);
+  assert(await page.evaluate(()=>$('panRail').scrollLeft+$('panRail').clientWidth>=$('panRail').scrollWidth-2));
+  if(!safari){
+   const t=await page.evaluate(()=>info.total);
+   await page.waitForFunction(n=>info.total>n+12000,t);
+   assert(await page.evaluate(()=>running&&playing.node===window.firstNode));
+   await page.tap('#play');
+  }
+  await page.evaluate(()=>{
+   Object.defineProperty(document,'fullscreenEnabled',{value:true});
+   document.documentElement.requestFullscreen=()=>Promise.reject(new Error('Unavailable in embedded browser'));
+  });
+  await page.tap('#showStage');
+  await fit(page);
+  assert(await page.isVisible('#turnHint'));
+  await page.tap('#stageMore');await fit(page);
+  await size(844,390);await fit(page);
+  await page.tap('#exitStage');await rack();
+  assert.equal(await sound(),settings);
+  await open(1);await fit(page);
+  assert.match(await page.textContent('#recipe option:checked'),/Phase bite/);
+  if(!safari&&process.argv.includes('--write')){
+   await page.waitForFunction(()=>info.outputs?.length===2048&&traceData);
+   await page.screenshot({path:join(__dirname,'../media/forge-landscape.png')});
+  }
+  await page.tap('#stageMore');
+  await page.keyboard.press('Escape');
+  await fit(page);
+  assert(await page.isHidden('#rackBar'));
+  if(!safari){
+   await page.tap('#stagePlay');
+   await page.waitForFunction(()=>running&&info.total>15000);
+   await page.tap('#stagePlay');
+   await page.waitForFunction(()=>!running);
+   await page.evaluate(()=>{ac.resume=()=>new Promise(()=>{})});
+   await page.tap('#stagePlay');
+   await page.waitForFunction(()=>!running&&$('playingValue').textContent.includes('Tap Loop to retry'));
+   assert(await page.isVisible('#playingValue'));
+   await page.evaluate(()=>delete ac.resume);
+   await page.tap('#stagePlay');
+   await page.waitForFunction(()=>running&&playing&&info.total>15000);
+   assert(await page.isHidden('#playingValue'));
+   await page.evaluate(()=>{window.retryNode=playing.node});
+  }
+  await page.keyboard.press('Escape');await rack();
+  if(!safari){
+   assert(await page.evaluate(()=>running&&playing.node===window.retryNode));
+   await page.tap('#play');
+  }
+  await open(0);await rack();
+  if(!safari){
+   await page.tap('#showStage');
+   await page.waitForFunction(()=>document.fullscreenElement===document.documentElement);
+   await fit(page);
+   await page.tap('#stageMore');
+   await page.tap('#exitStage');
+   await page.waitForFunction(()=>!document.fullscreenElement);
+   await rack();
+  }
+  for(const hash of ['editor','graph']){
+   await open(null,hash);
+   assert.equal(await page.isVisible('#showStage'),false);
+   assert.equal(await page.locator('html.fullRack').count(),0);
+  }
+  assert.deepEqual(errors,[]);
+  console.log((safari?'WebKit':'Chrome')+' fullscreen passed. Rotation, fit, recall, Follow, SHIFT, screen, fallback and exit.');
+ }finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});

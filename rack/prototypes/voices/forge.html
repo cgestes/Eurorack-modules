@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Forge">
 <title>Forge · MODUL.ARCORE</title>
 <style>
 :root{color-scheme:dark;--ink:#f4f3ec;--quiet:#aaadad;--gold:#edc379;--base:#111316;--line:#393b3e;--mono:'SFMono-Regular',Menlo,Consolas,monospace;--din:'DIN Condensed','Arial Narrow',sans-serif}
@@ -688,6 +691,90 @@ button.lane:focus-visible{outline-offset:-2px}
  #routeBar>div{grid-template-columns:1fr;padding:8px;gap:6px}
  #routeBar button{padding-block:8px}
 }
+/* Keep the same rack, screen and transport mounted while the phone rotates. */
+#showStage,.stageOnly,#stageKeys,#turnHint,#playingValue{display:none}
+#showStage{margin-left:auto;align-items:center;gap:7px;min-height:40px;background:#193332;border-color:#45796e;color:#a0f4dc}
+#showStage:hover,#expandStage:hover{background:#28514a}
+#showStage svg,#expandStage svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2}
+@media screen{
+ html:not(.fullRack) body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ .rackMode:not(.flowMode) #showStage{display:flex}
+ /* Safari can offset hit testing on fixed layers when the address bar moves on rotation. */
+ html.fullRack,.fullRack body{overflow:hidden;overscroll-behavior:none;height:100vh;height:100dvh;min-height:0;background:#101113}
+ .fullRack .rackMode main{position:relative;width:100%;height:100%;margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ .fullRack main>:not(#rackStudy),.fullRack #rackTools,.fullRack #railBed:before,.fullRack #railBed:after{display:none}
+ .fullRack #rackStudy{container-type:inline-size;display:grid;grid-template:minmax(0,1fr) / 100%;height:100%;margin:0;-webkit-text-size-adjust:100%}
+ .fullRack #panRail{grid-area:1/1;container-type:size;display:grid;grid-template:100% / 100%;place-items:center;overflow:hidden;background:none}
+ .fullRack #panRail #railBed{min-width:0;padding:0;width:min(100%,250cqh);height:min(100%,54cqw);background:none}
+ .fullRack #plate{height:100%;box-shadow:none;-webkit-touch-callout:none;container-type:size}
+ .fullRack #metal,.fullRack #lcd{height:100%}
+ .fullRack #metal [role=slider]{touch-action:none}
+ /* Two player keys occupy the decorative band above the LCD. */
+ .fullRack #stageKeys{display:flex;position:absolute;top:.3%;right:5.2%;width:21%;height:8.8%;background:#101112}
+ #stageKeys button{flex:1;display:flex;align-items:center;justify-content:center;gap:.7cqw;padding:0;border:0;background:none;color:#f8eaca;font:700 clamp(8px,1.3cqw,17px)/1 Arial;letter-spacing:.04em;text-transform:uppercase}
+ #stageKeys svg{width:min(3.6cqw,7.2cqh);aspect-ratio:1;border-radius:50%;box-shadow:0 2px 3px #0008,inset 0 0 0 1px #fff3;fill:#241d12;background:#f2c168}
+ #stagePlay[aria-pressed=true] svg{background:#ff926e}
+ #stagePlay[aria-pressed=false] rect,#stagePlay[aria-pressed=true] path{display:none}
+ #stageMore svg{background:#282828;fill:#f4efe4;border:1px solid #b0aca1}
+ #stageMore[aria-expanded=true] svg{background:#94dcc8;fill:#142224;border-color:#94dcc8}
+ .fullRack #playingValue{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);pointer-events:none;display:flex;align-items:center;max-width:90%;gap:14px;padding:8px 13px;border:1px solid #54716c;border-radius:7px;box-shadow:0 2px 8px #0009;background:#10211ff5;color:#c1ede2;font:600 14px/1.3 var(--mono)}
+ .stageMenu #playingValue{top:12%;bottom:auto}
+ #playingValue>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #playingValue b{color:#ffd27c}
+ .fullRack #rackBar,.fullRack #rackTransport #play{display:none}
+ .fullRack.stageMenu #rackBar{
+  display:flex;grid-area:1/1;place-self:end center;z-index:3;width:min(98%,1080px);min-width:0;margin-bottom:3dvh;
+  gap:6px;flex-wrap:nowrap;padding:6px;border:1px solid #797359;border-radius:10px;box-shadow:0 4px 22px #000b;background:#171b1b;
+  user-select:none;-webkit-user-select:none
+ }
+ .fullRack .stageOnly{display:flex;align-items:center;justify-content:center}
+ .fullRack #rackBar :is(button,select){height:40px;padding:0 9px;white-space:nowrap;font-size:13px;font-weight:600}
+ .fullRack #rackScene{width:clamp(150px,18cqw,220px)}
+ .fullRack #rackRecipe{display:flex;flex:1;min-width:0}
+ .fullRack #rackBar #rackRecipe button{min-width:40px;padding:0;font:25px/1 Arial;color:#ffd88d}
+ .fullRack #prevPatch{border-radius:6px 0 0 6px}
+ .fullRack #nextPatch{order:1;border-radius:0 6px 6px 0}
+ .fullRack #recipe{flex:1;border-radius:0}
+ .fullRack #exitStage{min-width:40px}
+ .fullRack #rackFollow label{height:40px;font-size:12px}
+ .fullRack #rackFollow input{width:17px;height:17px}
+ .fullRack #rackFollow span span{display:none}
+ .fullRack #rackLevel{flex:none;width:auto;margin:0}
+ .fullRack #rackLevel input{width:clamp(76px,10cqw,140px);height:34px;margin:0}
+ .fullRack #levelText{font:12px var(--mono);width:4ch}
+ .fullRack #expandStage{color:#a0f4dc;min-width:40px}
+ @container(max-width:980px){
+  .fullRack.stageMenu #rackBar{gap:4px;padding:4px}
+  .fullRack #rackBar :is(button,select){padding-inline:6px;font-size:12px}
+  .fullRack #rackLevel small{display:none}
+ }
+ @container(max-width:775px){
+  .fullRack.stageMenu #rackBar{flex-wrap:wrap}
+  .fullRack #rackRecipe{order:-1;flex-basis:100%}
+  .fullRack #rackLevel{flex:1}
+  .fullRack #rackLevel input{min-width:45px;width:100%}
+ }
+ @container(max-width:525px){
+  .fullRack #rackScene{flex:1 1 50%}
+  .fullRack #rackFollow{order:1}
+  .fullRack #rackLevel{order:2;flex-basis:60%}
+ }
+}
+@media screen and (orientation:portrait){
+ .fullRack #rackStudy{grid-template-rows:1fr auto 1fr}
+ .fullRack #turnHint{display:block;grid-row:1;align-self:end;text-align:center;color:#a0f4dc;margin:0 12px 18px;font-size:15px}
+ .fullRack #panRail{grid-row:2;aspect-ratio:2/1;width:100%;overflow:visible}
+ .fullRack #stageKeys{top:100%;right:25%;width:50%;height:50px}
+ .fullRack #stageKeys button{font-size:11px;gap:6px}
+ .fullRack #stageKeys svg{width:30px}
+ .fullRack.stageMenu #rackBar{grid-row:3;align-self:start;margin:54px 0 0}
+}
+@media(max-width:1000px){
+ header{flex-wrap:wrap}
+}
+@media(max-width:680px){
+ #showStage{padding:8px;gap:4px;font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -697,6 +784,7 @@ button.lane:focus-visible{outline-offset:-2px}
   <svg viewBox="0 0 60 48" fill="none" stroke="currentColor" aria-hidden="true" id="mark"></svg>
   <div><h1>Forge</h1><p><span id="format">54 HP · 3U · Complex oscillator</span></p></div>
  </div>
+ <button id="showStage"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="corners" d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg>Fullscreen</button>
  <div class="actions">
   <div class="modePair" role="group" aria-label="Instrument layout"><button id="toRack">Rack</button><button id="toEditor">Editor</button><button id="toGraph" aria-controls="flow">Graph</button></div>
   <button id="order" aria-controls="sequence">Inputs first ↑</button><button id="mobile">▶ Play</button><button id="guide">Guide</button><button id="reset">Reset</button><button id="save">↓ WAV</button>
@@ -706,10 +794,16 @@ button.lane:focus-visible{outline-offset:-2px}
  <div id="rackBar">
   <div id="rackTransport"></div>
   <div id="rackScene"></div>
-  <div id="rackRecipe"></div>
+  <div id="rackRecipe">
+   <button id="prevPatch" class="stageOnly" aria-label="Previous patch">‹</button>
+   <button id="nextPatch" class="stageOnly" aria-label="Next patch">›</button>
+  </div>
   <div id="rackFollow"></div>
   <div id="rackLevel"></div>
+  <button id="expandStage" class="stageOnly" aria-label="Hide browser controls" title="Hide browser controls"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#corners"/></svg></button>
+  <button id="exitStage" class="stageOnly">Exit</button>
  </div>
+ <p id="turnHint">Turn your phone sideways for a larger panel.</p>
  <section id="flow" aria-label="Forge signal flow" hidden>
   <div class="flowBar">
    <h2>Signal flow</h2>
@@ -746,6 +840,11 @@ button.lane:focus-visible{outline-offset:-2px}
  <div id="panRail" tabindex="0" aria-label="Instrument. Scroll sideways to reach both ends on a phone">
   <div id="railBed">
    <div id="plate">
+    <div id="stageKeys">
+     <button id="stagePlay" aria-pressed="false" aria-label="Play loop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12l10-6Z"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg><span>Loop</span></button>
+     <button id="stageMore" aria-controls="rackBar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg><span>More</span></button>
+    </div>
+    <output id="playingValue" hidden><span></span><b></b></output>
     <svg id="metal" role="group" aria-label="Forge front panel"></svg>
     <button id="glass" aria-label="Expand the instrument screen" title="Expand screen"><canvas id="lcd" width="950" height="540"></canvas></button>
    </div>
@@ -867,7 +966,7 @@ button.lane:focus-visible{outline-offset:-2px}
     <button class="compact" id="modRevert">Reload</button>
    </div></div>
    <select id="modPreset" aria-label="Modulation settings"></select>
-   <label class="follow"><input id="follow" type="checkbox"> Follow module selection</label>
+   <label class="follow"><input id="follow" type="checkbox"> <span>Follow<span> module selection</span></span></label>
    <div class="rate">
     <label><small>LFO cycle</small><select id="rate" aria-label="LFO period"><option>2 bars</option><option>1 bar</option><option>½ bar</option><option>1 beat</option><option>½ beat</option></select></label>
     <label><small>Strike in</small><select id="strike" aria-label="Strike source"><option>Punch</option><option>Noise burst</option><option>Full kick</option></select></label>
@@ -879,7 +978,7 @@ button.lane:focus-visible{outline-offset:-2px}
    <label class="level"><small>Direct kick</small><input type="range" id="kickLevel" min="0" max="100" value="85"><output id="kickDB">85%</output></label>
    <div class="segment" id="drums" role="group" aria-label="BAMBAM kick"></div>
    <div class="segment" id="listen" role="group" aria-label="Monitor"></div>
-   <label class="level"><small>Level</small><input type="range" id="level" min="0" max="100" value="48"><span id="levelText">48%</span></label>
+   <label class="level"><small>Level</small><input type="range" id="level" aria-label="Listening level" min="0" max="100" value="48"><span id="levelText">48%</span></label>
   </section>
   <section id="patches" class="block">
    <div class="split"><span class="kicker">Module + CV</span><button class="compact" id="store" aria-pressed="false">Store</button></div>
@@ -2837,6 +2936,7 @@ $('close').onclick=()=>$('modal').close();
 $('guide').onclick=()=>{
  modal('Forge · Parameter map',rackUI.parameterGuide()+`
 <h3 id="guideNotes">Inputs, recall and playing tips</h3>
+<p><b>Fullscreen.</b> In Rack, turn your phone sideways or tap Fullscreen. Tap Loop above the screen. Drag knobs up or right to increase, down or left to decrease. Values appear over the jacks. An arrow points to the pickup target. Tap More for patches, patterns and volume. Use ‹ and › to change patches. Turn Follow off to keep your CV settings. Exit returns to the rack while playback continues.</p>
 <p><b>iPhone.</b> Tap Play loop and adjust media volume while the loop runs. If the meters move but you hear nothing, check the selected output and try opening the page directly in Safari with Silent Mode off. ↓ WAV saves the current loop for listening outside the synth.</p>
 <p><b>Module.</b> The 58 settings above belong to the sound. The five PLAY assignments belong to this browser. Assign PD A and PD B to two favourites to play them simultaneously.</p>
 <p><b>Modulation.</b> Each of the 38 CV destinations remembers a source and depth from −100% to +100%. Choose a sine, triangle, rising ramp, note decay or kick envelope. LFO cycle and Strike source also follow modulation. A–D store module and modulation together.</p>
@@ -3250,6 +3350,8 @@ function animate(t){
 function transport(){
  $('play').setAttribute('aria-pressed',String(running));
  $('play').textContent=startTimer?'Starting…':running?'Stop':'Play loop';
+ $('stagePlay').setAttribute('aria-pressed',String(running));
+ $('stagePlay').lastElementChild.textContent=startTimer?'…':running?'Stop':'Loop';
  $('mobile').textContent=startTimer?'…':running?'■ Stop':'▶ Play';
 }
 function stop(){
@@ -3265,15 +3367,17 @@ function stop(){
  }
  changed();
 }
+function playbackFailure(message){
+ stop();setHint(message);
+ rackUI.readout('Audio stopped','Tap Loop to retry',6000);
+}
 async function toggle(){
  if(running){stop();return}
+ rackUI.readout(null);
  running=true;const id=++token;
  // Safari can leave resume() pending. Wait for the first processor block
  // and make Play available again if the clock never starts.
- startTimer=setTimeout(()=>{
-  stop();
-  setHint(startWarning);
- },4000);
+ startTimer=setTimeout(()=>playbackFailure(startWarning),4000);
  transport();
  try{
   await setup();if(id!==token)return;
@@ -3282,7 +3386,7 @@ async function toggle(){
   if(workletReady){
    node=new AudioWorkletNode(ac,'forge',{numberOfInputs:1,channelCount:1,channelCountMode:'explicit',numberOfOutputs:1,outputChannelCount:[1]});
    node.port.onmessage=e=>receive(e.data,id);
-   node.onprocessorerror=()=>{if(id===token){stop();setHint('Audio processor stopped. Press Play to retry.')}};
+   node.onprocessorerror=()=>{if(id===token)playbackFailure('Audio processor stopped. Press Play to retry.')};
    send=m=>node.port.postMessage(m);
   }else{
    const unit=player();node=ac.createScriptProcessor(1024,1,1);
@@ -3297,7 +3401,7 @@ async function toggle(){
   sendPatch();paintJacks();
   node.connect(gain);gain.gain.setTargetAtTime(1,ac.currentTime,.004);
   frame=requestAnimationFrame(animate);
- }catch(e){if(id===token){stop();setHint('Playback failed. '+e.message);console.error(e)}}
+ }catch(e){if(id===token){playbackFailure('Playback failed. '+e.message);console.error(e)}}
 }
 $('play').onclick=$('mobile').onclick=toggle;
 $('level').oninput=e=>{
@@ -3757,7 +3861,7 @@ const rackUI=(()=>{
    const [lo,hi]=range(i);
    v=Math.round(clip(v,lo,hi));
    if((current-target)*(v-target)>0){
-    held.set(i,v);last=i;refresh();
+    held.set(i,v);select(i);refresh();
     setHint(fullName(i)+' · '+display(i,v)+' on panel. '+(v<target?'Raise':'Lower')+' to '+format(i)+' for pickup.');
     return;
    }
@@ -3816,6 +3920,7 @@ const rackUI=(()=>{
  function select(i){
   last=i;
   if(typeof i==='string')setView(ROUTES);
+  showPanelValue(i);
  }
  function setParam(i,v,fromEncoder=false){
   const [lo,hi]=range(i);v=clip(v,lo,hi);
@@ -3828,6 +3933,7 @@ const rackUI=(()=>{
    $('trim').value=Math.round(v*2)/2;
    $('trim').dispatchEvent(new Event('input'));
   }else if(Math.round(v)!==valueOf(i))$('bypass'+(i-MUTE)).click();
+  showPanelValue(i);
   setHint(fullName(i)+' · '+format(i));
  }
  function tap(i){
@@ -3865,20 +3971,24 @@ const rackUI=(()=>{
    if(e.button!==0||drag)return;
    pendingTap=null;
    node.setPointerCapture(e.pointerId);
-   const i=knob(),mm=$('metal').getBoundingClientRect().width/W;
+   const i=knob(),mm=node.getScreenCTM().d;
    // Finish a turn on its original assignment even if SHIFT is released first.
-   drag={pointer:e.pointerId,i,start:physical(i),y:e.clientY,moved:false,mm,fine:!absolute&&page==='PLAY'&&shifted};
+   drag={pointer:e.pointerId,i,start:physical(i),x:e.clientX,y:e.clientY,moved:false,mm,fine:!absolute&&page==='PLAY'&&shifted};
    select(i);drawDisplay();
    setHint(fullName(i)+' · '+format(i)+'  /  '+(control[i]?.[3]||'Drag to edit. Tap to change.'));
   };
   node.onpointermove=e=>{
    if(!drag||drag.pointer!==e.pointerId)return;
-   const {y,i,start,mm}=drag,dy=y-e.clientY;
-   if(Math.abs(dy)<3&&!drag.moved)return;
-   drag.moved=true;
+   const {x,y,i,start,mm}=drag,dx=e.clientX-x,dy=y-e.clientY;
+   if(!drag.moved){
+    // Lock the gesture to one axis. The scrolling rack reserves sideways drags for panning.
+    drag.sideways=!fader&&inStage()&&Math.abs(dx)>Math.abs(dy);
+    if(Math.abs(drag.sideways?dx:dy)<3)return;
+    drag.moved=true;
+   }
    const [lo,hi]=range(i);
    const distance=fader?travel*mm:isBinary(i)?48:hi-lo<=16?Math.min(190,(hi-lo)*24):142;
-   const v=start+dy*(hi-lo)/(distance*(e.shiftKey||drag.fine?6:1));
+   const v=start+(drag.sideways?dx:dy)*(hi-lo)/(distance*(e.shiftKey||drag.fine?6:1));
    if(physical(i)!==Math.round(v*(i===TRIM?2:1))/(i===TRIM?2:1))turn(i,v);
   };
   node.onpointerup=e=>{
@@ -4033,7 +4143,7 @@ const rackUI=(()=>{
   </div>`;
  }
  function showRow(){
-  last=null;
+  select(null);
   $('shiftKey').setAttribute('aria-pressed',shifted);
   for(const name of Object.keys(pages))$('page'+name).setAttribute('aria-pressed',page===name);
   const tip=page==='WAVE'&&!shifted?'   /   Press 5 for '+(encId(4)===PD_A?'PD B':'PD A'):'';
@@ -4426,6 +4536,125 @@ const rackUI=(()=>{
  }
 
 
+ const root=document.documentElement;
+ const inStage=()=>root.classList.contains('fullRack');
+ let feedbackTimer;
+ function readout(name,value,duration=1650){
+  if(!inStage())return;
+  const el=$('playingValue');
+  clearTimeout(feedbackTimer);
+  if(name==null){el.hidden=true;return}
+  el.firstElementChild.textContent=name;
+  el.lastElementChild.textContent=value;
+  el.hidden=false;
+  feedbackTimer=setTimeout(()=>{el.hidden=true},duration);
+ }
+ function showPanelValue(i){
+  if(!inStage())return;
+  if(i==null||root.classList.contains('stageMenu'))return readout(null);
+  const route=typeof i==='string'?wiringControls[i]:null;
+  const live=route?route.names[P.wiring[i]]:format(i);
+  const pickup=held.has(i)&&position(i)!==setting(i);
+  const value=pickup?(route?route.caps[position(i)]:display(i,position(i)))+' → '+live:live;
+  readout(route?i.toUpperCase()+' route':fullName(i),value);
+ }
+ function initFullscreen(){
+  const landscape=matchMedia('(orientation:landscape) and (pointer:coarse) and (max-height:540px) and (max-width:1024px)');
+  const enter=$('showStage'),expand=$('expandStage'),rail=$('panRail');
+  const available=()=>document.fullscreenEnabled&&root.requestFullscreen;
+  const railLabel=rail.getAttribute('aria-label'),face=$('metal'),more=$('stageMore');
+  // Stretch the spacing, keeping the knobs, sockets and switches round. Faders
+  // follow the full height of their lanes, including their touch calibration.
+  const mounts=Array.from(face.querySelectorAll('use[href="#rackScrew"]'),el=>el.parentElement.parentElement);
+  const centered=[...face.querySelectorAll('[data-part]:not([data-part=fader])'),...mounts];
+  const original=centered.map(el=>[el,el.getAttribute('transform')]);
+  function fitStage(on){
+   if(on){
+    face.setAttribute('preserveAspectRatio','none');
+    const {a:sx,d:sy}=face.getScreenCTM(),scale=Math.min(sx,sy);
+    if(!scale)return;
+    const correction=' scale('+scale/sx+' '+scale/sy+')';
+    for(const [el,base] of original)el.setAttribute('transform',base+correction);
+   }else{
+    face.removeAttribute('preserveAspectRatio');
+    for(const [el,base] of original)el.setAttribute('transform',base);
+   }
+  }
+  const resize=new ResizeObserver(()=>{if(inStage())fitStage(true)});
+  function menu(on){
+   root.classList.toggle('stageMenu',on);
+   more.setAttribute('aria-expanded',String(on));
+   more.lastElementChild.textContent=on?'Close':'More';
+   readout(null);
+  }
+  let automatic=false,owned=false,priorY=0,priorLeft=0,bare=false;
+  function show(auto){
+   if(!active||inStage()||document.querySelector('dialog[open]'))return;
+   priorY=scrollY;automatic=auto;
+   const travel=rail.scrollWidth-rail.clientWidth;
+   priorLeft=travel?rail.scrollLeft/travel:0;
+   bare=$('plate').classList.contains('bare');
+   if(bare)$('barePanel').click();
+   expand.hidden=!available();
+   root.classList.add('fullRack');
+   window.scrollTo(0,0);
+   fitStage(true);resize.observe($('plate'));
+   rail.setAttribute('aria-label','Instrument. Drag knobs up or right to increase.');
+  }
+  function close(){
+   if(!inStage())return;
+   automatic=false;
+   menu(false);resize.disconnect();
+   root.classList.remove('fullRack');fitStage(false);
+   if(bare)$('barePanel').click();
+   rail.setAttribute('aria-label',railLabel);
+   rail.scrollLeft=priorLeft*(rail.scrollWidth-rail.clientWidth);
+   if(owned&&document.fullscreenElement===root)document.exitFullscreen().catch(()=>{});
+   window.scrollTo(0,priorY);
+  }
+  async function maximize(){
+   if(!inStage()||!available())return;
+   expand.hidden=true;
+   // The fitted rack also works when a browser or embedded viewer denies this request.
+   try{await root.requestFullscreen({navigationUI:'hide'})}catch{}
+  }
+  document.addEventListener('fullscreenchange',()=>{
+   if(document.fullscreenElement===root){owned=true;automatic=false;expand.hidden=true}
+   else if(owned){owned=false;close()}
+  });
+  enter.onclick=()=>{show(false);maximize()};
+  expand.onclick=maximize;
+  $('exitStage').onclick=close;
+  $('stagePlay').onclick=toggle;
+  more.onclick=()=>menu(!root.classList.contains('stageMenu'));
+  document.addEventListener('pointerdown',e=>{
+   if(root.classList.contains('stageMenu')&&!$('rackBar').contains(e.target)&&!more.contains(e.target))menu(false);
+  },true);
+  document.addEventListener('keydown',e=>{
+   if(!inStage()||e.key!=='Escape'||e.defaultPrevented||document.querySelector('dialog[open]'))return;
+   if(root.classList.contains('stageMenu')){menu(false);more.focus()}
+   else close();
+  });
+  window.addEventListener('beforeprint',()=>{if(inStage())fitStage(false)});
+  window.addEventListener('afterprint',()=>{if(inStage())fitStage(true)});
+  function step(dir){
+   const menu=$('recipe');
+   loadModule(menu.options[(menu.selectedIndex+dir+menu.length)%menu.length].value);
+  }
+  $('prevPatch').onclick=()=>step(-1);
+  $('nextPatch').onclick=()=>step(1);
+  const param=new URLSearchParams(location.search).get('fullscreen');
+  if(param==='1')show(false);
+  else if(param!=='0'&&location.hash!=='#guide'){
+   const rotate=()=>{
+    if(landscape.matches)show(true);
+    else if(automatic)close();
+   };
+   landscape.addEventListener('change',rotate);
+   rotate();
+  }
+ }
+
  const movable=[];
  function layout(show,graph=false){
   active=show&&!graph;
@@ -4472,8 +4701,9 @@ const rackUI=(()=>{
   if(panelDemo)setHint(recipes[activeRecipe][3]+' Drag a lever to change routes.');
   if(wiringDemo)setHint('Split pulse with four routing changes. Module Reload restores the factory connections.');
   if(innerWidth<680&&active)$('goScreen').click();
+  initFullscreen();
  }
- return {get active(){return active},init,select,refresh,flash,align,holdPanel,updateToggle,fit,parameterGuide,parameterMap};
+ return {get active(){return active},init,select,refresh,flash,align,holdPanel,updateToggle,fit,parameterGuide,parameterMap,readout};
 
 })();
 
