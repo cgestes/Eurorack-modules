@@ -131,6 +131,17 @@ const assert=require('node:assert/strict');
   await click('play');
   assert(await page.evaluate(()=>!stream&&testRequests===2&&testStream.getAudioTracks()[0].readyState==='ended'));
   await page.evaluate(()=>testTone.stop());
+  await index('scene',15);await ready();
+  await click('arm');await page.waitForFunction(()=>running&&info.peak>.02);
+  assert.equal(await page.textContent('#save'),'Record hit');
+  const recorded=await save();
+  assert.equal(recorded.length,44+48000*3.2*2);
+  assert(recorded.subarray(44,44+4800).some(Boolean));
+  await page.waitForFunction(()=>!playing&&!running&&!stream&&!recording);
+  assert(await page.evaluate(()=>testStream.getAudioTracks()[0].readyState==='ended'));
+  await page.evaluate(()=>testTone.stop());
+  await index('scene',0);await ready();
+  console.log('Live hit recording starts at the retrigger, runs once and closes its stream');
   console.log('Local file, saw and kick inputs, synthetic MediaStream through worklet, live WAV and disconnect passed');
 
   await page.evaluate(()=>{

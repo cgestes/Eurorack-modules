@@ -31,7 +31,7 @@ const assert=require('node:assert/strict');
    while(true){
     const button=document.querySelector('#differences button:enabled');
     if(!button)break;
-    if(++steps>60)throw Error('Failed to converge');
+    if(++steps>control.length+cvDestinations.length+13)throw Error('Failed to converge');
     button.click();
    }
    if(!steps||$('matchMessage').hidden)throw Error('No match');
@@ -96,7 +96,9 @@ const assert=require('node:assert/strict');
   await page.setViewportSize({width:1380,height:980});
   let pairs=0,steps=0;
   for(let from=0;from<total;from++)for(let to=0;to<total;to++){
-   if(from===to)continue;
+   // --tour visits every sound as both source and target across banks.
+   // The default still exercises every pair through the UI and WAV export.
+   if(from===to||process.argv.includes('--tour')&&to!==(from+53)%total)continue;
    await choose('recipe',from);await page.click('#revert');
    const before=await state();
    await choose('reference',to);

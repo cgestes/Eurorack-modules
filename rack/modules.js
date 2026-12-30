@@ -1717,6 +1717,14 @@ window.RACK_CATALOGUE = {
           "prototypes/voices/forge.html#panel"
         ],
         [
+          "Browse 128 sounds",
+          "prototypes/voices/forge.html#sounds"
+        ],
+        [
+          "One shots",
+          "prototypes/voices/forge.html?shot=1#detonator"
+        ],
+        [
           "Hear Cascade",
           "prototypes/voices/forge.html#cascade"
         ],

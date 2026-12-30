@@ -2,6 +2,8 @@
 
 **[Play Forge](prototypes/forge.html)** · [Panel and patch guide](FORGE.md) · [Editor](prototypes/forge.html#editor) · [Signal graph](prototypes/forge.html#graph) · [Try all four routing switches](prototypes/forge.html#routing) · [Panel preview](prototypes/media/forge-panel-routes.png)
 
+[Browse 128 sounds](prototypes/forge.html#sounds) · [Try one shots](prototypes/forge.html?shot=1#detonator) · [Hear the sampler](prototypes/media/forge-128.wav) · [15 loop patterns](FORGE.md#patterns-and-one-shots)
+
 [Hear eight more Forge patches](prototypes/media/forge-contrasts.wav) or [play them individually](FORGE.md#eight-more-patches). Start with [Backdraft](prototypes/forge.html#backdraft) for kick-driven reverse bass or [Steam pipe](prototypes/forge.html#steam-pipe) for pitched noise through the twin resonators.
 
 Open [Industrial · Arc weld](prototypes/forge.html#panel) or [Neuro · Cascade](prototypes/forge.html#cascade) to see the signal paths on the rack. Drag the toggle levers or tap their labels as you play. [Panel parts](modules/forge/README.md) · [Print at 1:1](modules/forge/output/pdf/Forge-fit.pdf) · [Hear the two patches on the same pattern](prototypes/media/forge-routes.wav).

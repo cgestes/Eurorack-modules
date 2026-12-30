@@ -104,6 +104,34 @@ const assert=require('node:assert/strict');
   await page.locator('#hits button').last().tap();await ready();
   assert.equal((await state()).score.kick.at(-1),31);
   assert(await page.evaluate(()=>$('scoreScroll').scrollLeft>0&&document.body.scrollWidth<=innerWidth));
+  // A single gate starts cold. Hold, repeated gates and the direct kick
+  // are set aside until a looping score is selected again.
+  await page.check('#follow');await select('recipe',76);
+  await click('hold');await click('gateInput');await page.locator('#options button').nth(1).click();
+  const saved=(await state()).score;
+  await select('scene',15);await ready();
+  assert(await page.evaluate(()=>!P.hold&&P.monitor===1&&P.gateMode===0));
+  await page.fill('#shotGate','95');await page.locator('#shotGate').blur();await ready();
+  assert(await page.evaluate(()=>traceData[1][39]===1&&traceData[1].slice(50).every(x=>!x)));
+  await page.tap('#shotKeys button:nth-child(3)');
+  await page.waitForFunction(()=>workletReady&&running&&info.total>15000&&info.inputMidi===26);
+  await page.evaluate(()=>window.initialNode=playing.node);
+  await page.keyboard.press('k');
+  await page.waitForFunction(()=>info.inputMidi===36&&info.total>2048&&info.trigger===trigger);
+  assert(await page.evaluate(()=>playing.node===window.initialNode));
+  const shot=await page.evaluate(()=>({p:P,score:scores[P.scene]}));
+  assert.equal(shot.score.key,36);assert.equal(shot.score.notes[0][1],.95);
+  const event=page.waitForEvent('download');await click('save');
+  const file=await event;
+  assert.match(file.suggestedFilename(),/Forge-077-C2-Voice/);
+  const bytes=readFileSync(await file.path());
+  assert(bytes.equals(render(shot.p,shot.score)));
+  assert(bytes.length>44+.095*48000*2&&bytes.length<=44+3.2*48000*2);
+  await page.waitForFunction(()=>!running&&playing===null);
+  await select('scene',0);await ready();
+  assert(await page.evaluate(()=>P.hold&&P.monitor===0&&P.gateMode===1));
+  assert.deepEqual((await state()).score,saved);
+  console.log('One shot · gate, keyboard, touch retrigger, auto-stop, WAV attack and decay, loop restoration passed');
   assert.deepEqual(errors,[]);
   console.log('Mobile editing and scrolling all the way to step 32 passed');
  }finally{await browser.close()}

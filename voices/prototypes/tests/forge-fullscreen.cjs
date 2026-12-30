@@ -229,6 +229,32 @@ async function touchControls(page){
    assert.equal(await page.isVisible('#showStage'),false);
    assert.equal(await page.locator('html.fullRack').count(),0);
   }
+  await page.goto('about:blank');await open(null,'sounds');
+  await page.waitForSelector('#soundResults');
+  assert.equal(await page.locator('#soundResults button:visible').count(),128);
+  await page.selectOption('#soundFamily',{label:'Processors'});
+  assert.equal(await page.locator('#soundResults button:visible').count(),25);
+  await page.fill('#soundSearch','talkback');
+  await page.tap('[data-program="114"]');
+  assert(await page.evaluate(()=>activeRecipe===113&&P.external===3&&P.monitor===1&&$('follow').checked));
+  await page.tap('#stageMore');
+  await page.selectOption('#scene','15');
+  for(const [w,h] of [[568,255],[667,320],[844,390],[932,430]]){
+   await size(w,h);await fit(page);
+   assert.equal(await page.locator('#rackBar #shotKeys button:visible').count(),13);
+  }
+  await page.selectOption('#recipe','76');
+  assert(await page.evaluate(()=>inShot()&&P.external===3&&P.exciter===1));
+  if(!safari){
+   await page.tap('#shotKeys button:nth-child(4)');
+   await page.waitForFunction(()=>running&&info.total>8000&&info.inputMidi===27);
+   await page.tap('#shotKeys button:nth-child(6)');
+   await page.waitForFunction(()=>running&&info.inputMidi===29&&info.trigger===trigger);
+   await page.tap('#hold');await page.waitForFunction(()=>!running);
+  }
+  await size(390,844);await rack();
+  assert.equal(await page.locator('#sequence #shotKeys button:visible').count(),13);
+  console.log('Searchable bank, processor audition and docked one-shot keyboard passed');
   assert.deepEqual(errors,[]);
   console.log((safari?'WebKit':'Chrome')+' fullscreen passed. Rotation, fit, recall, Follow, SHIFT, screen, fallback and exit.');
  }finally{await browser.close()}

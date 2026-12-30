@@ -278,7 +278,26 @@ const scenes=[
  {name:'Speedcore',bpm:250,key:31,patch:0,oct:1,
   kick:[0,4,8,12,14,16,20,24,28,30],notes:[[0,7.8,0],[8,1.6,12],[10,1.6,7],[12,3.7,0,50],[16,5.9,1],[22,1.6,0],[24,1.6,0],[26,1.6,7],[28,3.7,12,60]]},
  {name:'Terrorcore',bpm:260,key:31,patch:1,oct:1,
-  kick:[0,4,8,10,12,16,20,24,26,28,30],notes:[[0,10,0],[10,5.8,6,155],[16,3.6,7],[20,2.4,6],[24,7.7,0,240]]}
+  kick:[0,4,8,10,12,16,20,24,26,28,30],notes:[[0,10,0],[10,5.8,6,155],[16,3.6,7],[20,2.4,6],[24,7.7,0,240]]},
+ // Alternate two-bar input scores. Keep the first seven scene IDs stable.
+ {name:'Long arc',bpm:96,key:30,patch:0,oct:0,
+  kick:[0,16],notes:[[0,31.9,0]]},
+ {name:'Glass steps',bpm:128,key:33,patch:0,oct:0,
+  kick:[0,8,16,24],notes:[[0,2.1,0],[3,1.3,7],[6,1.6,12],[8,3,15],[12,2,10],[14,1,7],[16,2.2,0],[19,1.5,7],[22,1.2,12],[24,3,19],[27,1.5,15],[30,1,10]]},
+ {name:'Half-time slides',bpm:142,key:27,patch:0,oct:0,
+  kick:[0,7,10,16,22,27],notes:[[0,5.8,0],[6,3.8,12,190],[10,5.8,3,240],[16,7.8,0,85],[24,2.8,-2,72],[27,4.9,7,290]]},
+ {name:'Factory floor',bpm:158,key:31,patch:1,oct:0,
+  kick:[0,3,6,8,11,14,16,19,22,24,27,30],notes:[[0,.6,0],[5,.9,6],[10,1.2,1],[15,1,0],[20,.6,12],[25,1.5,6],[30,.9,1]],chokes:[4,13,23,29]},
+ {name:'Acid relay',bpm:168,key:28,patch:0,oct:0,
+  kick:[0,4,8,12,16,20,24,28],notes:[[0,.7,0],[2,1.8,12],[4,2,10,70],[6,.6,0],[7,1.8,3],[9,.7,0],[11,2,7],[13,1.7,12,75],[15,.7,0],[16,1.8,0],[18,.7,15],[20,3,12],[23,.7,3,49],[25,1.8,0],[27,1,10],[28,2.7,7,82],[31,.7,-2]]},
+ {name:'Broken roller',bpm:176,key:29,patch:1,oct:0,
+  kick:[0,5,10,16,19,25,30],notes:[[0,2.6,0],[3,1.7,0],[5,1.6,3],[7,3.6,0,63],[11,.7,12],[13,2.6,-2],[16,3.7,0],[20,.8,0],[22,1.6,7],[24,2.7,5,59],[27,2.5,3],[30,1.7,0]]},
+ {name:'Skyline',bpm:186,key:33,patch:0,oct:1,
+  kick:[0,4,8,12,16,20,24,28],notes:[[0,3.6,0],[4,1.8,7],[6,1.9,10],[8,5.6,12],[14,1.6,7],[16,2.6,3],[19,2.7,10],[22,1.6,7],[24,3.8,5],[28,3.8,0,90]]},
+ {name:'Reverse gallop',bpm:212,key:30,patch:0,oct:1,
+  kick:[0,4,8,12,16,20,24,26,28],notes:[[2,1.8,0],[6,1.8,0],[10,1.8,7],[14,1.8,3],[18,1.8,0],[22,1.8,0],[25,.8,7],[27,.8,12],[30,1.8,-2]]},
+ // At 150 BPM a sixteenth is 100 ms. Reserve the rest of the pass for decay.
+ {name:'One shot',once:true,bpm:150,key:29,patch:0,oct:0,kick:[0],notes:[[0,2,0]]}
 ];
 function svf(){
  let s1=0,s2=0,a1=0,a2=0,a3=0,k=1;
@@ -736,6 +755,7 @@ function engine(settings,bank,observe){
  }
  function step(out,stems,live){
   for(let j=0;j<out.length;j++){
+   if(at===B.n){out.fill(0,j);break} // A single hit never wraps around.
    if(!at)idx=-1;
    if(idx+1<B.events.length&&at===B.events[idx+1][0]){
     const e=B.events[++idx];begin=e[0];end=e[1];from=idx?base:e[2];glide=e[3];
@@ -800,6 +820,7 @@ function engine(settings,bank,observe){
    else if(p.external===3)ext=.5*saw(phase(at*Math.round(110*B.n/SR)/B.n),110/SR);
    else if(p.external===4&&B.sample?.length)ext=B.sample[at%B.sample.length];
    else if(p.external===5&&live)ext=clip(live[j],-1,1);
+   if(s.once&&p.external>=3)ext*=env;
    extPeak=Math.max(extPeak,Math.abs(ext));
    if(observe)observe(j,inputMidi,gate,strike,duck*(1-B.duck[at]),source,ext);
    const strikeOut=strike*k[11]*.01*on[1],extOut=ext*k[37]*.01;
@@ -849,7 +870,8 @@ function engine(settings,bank,observe){
     val+=routes[v]*(v<6?taps[v]:v===6?B.short[at]:B.full[at]);
    }
    fadeIn=Math.min(1,fadeIn+1/300);out[j]=fadeIn*soft(.72*val);
-   age+=1/SR;if(++at===B.n)at=0;total++;
+   if(s.once&&at>=B.n-480)out[j]*=(B.n-1-at)/480;
+   age+=1/SR;if(++at===B.n&&!s.once)at=0;total++;
   }
  }
  function info(){
@@ -858,7 +880,7 @@ function engine(settings,bank,observe){
   routePeaks[3]=meters[3];
   const routing={peaks:routePeaks.slice(),sends:mix.slice(),moving};
   routePeaks.fill(0);
-  return {outputs:outputs.slice(),peak,meters,routing,chokeCount,pos:at/B.n,inputMidi,source:Array.from(source),freq,gate,total,f1,f2,scope:scope.slice(),ptr,k:Array.from(k)};
+  return {outputs:outputs.slice(),peak,meters,routing,chokeCount,ended:at===B.n,pos:at/B.n,inputMidi,source:Array.from(source),freq,gate,total,f1,f2,scope:scope.slice(),ptr,k:Array.from(k)};
  }
  return {step,update,info,choke};
 }
@@ -884,7 +906,15 @@ function inputTrace(p,b){
 }
 function printLoop(p,b){
  const synth=engine(p,b),loop=new Float32Array(b.n);
- synth.step(loop);synth.step(loop);
+ synth.step(loop);
+ if(b.score.once){
+  // The actual attack from a cold engine, plus 60 ms after the last
+  // sample above -84 dBFS. Keep the entire gate even on a silent tap.
+  let end=loop.length;
+  while(end>b.events[0][1]&&Math.abs(loop[end-1])<.000063)end--;
+  return loop.subarray(0,end+Math.round(.06*SR));
+ }
+ synth.step(loop);
  for(let i=0;i<240;i++){loop[i]*=i/240;loop[loop.length-i-1]*=i/240}
  return loop;
 }

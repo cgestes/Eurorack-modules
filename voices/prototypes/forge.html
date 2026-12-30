@@ -81,6 +81,32 @@ dialog b{color:var(--ink)}
 #modal:has(#parameterMap){width:min(94vw,920px);max-width:94vw;max-height:90dvh;padding:0 24px 24px;scroll-padding-top:136px}
 #modal:has(#parameterMap)>.split{position:sticky;top:0;background:#202326;z-index:2;height:62px;border-bottom:1px solid #44484c}
 #parameterMap a{color:var(--gold)}
+#findSound{float:left;color:var(--gold);font-size:13px;font-weight:600;margin-right:10px;text-underline-offset:3px}
+#modal:has(#soundBank){width:min(94vw,740px);max-width:94vw;max-height:92dvh;padding:14px 18px}
+#modal:has(#soundBank) #options{display:none}
+.bankFilter,.bankChoices{display:flex;align-items:center;gap:8px;margin-top:12px}
+.bankFilter input{background:#121618;border:1px solid #61676b;border-radius:6px;flex:1;padding:9px 10px;cursor:text}
+.bankFilter select{max-width:45%}
+.bankChoices{justify-content:space-between;margin-top:7px}
+.bankChoices select{background:#1b2929;color:#9be3d3;border-color:#41645d}
+#resultCount{font:12px var(--mono);white-space:nowrap;color:var(--gold)}
+#bankNote{font-size:12px;color:#b9c3c4;margin:8px 0 12px}
+#soundResults{max-height:clamp(128px,calc(92dvh - 238px),530px);overflow-y:auto;overscroll-behavior:contain}
+#soundResults button{width:100%;text-align:left;display:grid;align-items:center;grid-template-columns:34px 1fr auto;gap:8px;border:0;border-top:1px solid #393e40;border-radius:0;background:transparent;padding:11px 6px}
+#soundResults button:hover,#soundResults button:focus-visible{background:#303638;outline-offset:-2px}
+#soundResults button[aria-current]{background:#352f25}
+#soundResults span,#soundResults em{font:12px var(--mono);color:var(--gold)}
+#soundResults em{font-size:11px;color:#89daca}
+#soundResults b{font-size:14px;font-weight:600}
+#soundResults small{display:block;color:#b5bbbd;font:12px/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif;text-transform:none;letter-spacing:0;margin-top:3px}
+@media(max-width:550px),(max-height:450px){
+ #modal:has(#soundBank){padding:10px 12px}
+ .bankFilter input{font-size:16px}
+ #soundBank select{padding:9px 6px;font-size:12px}
+ #soundResults button{grid-template-columns:28px 1fr;gap:5px}
+ #soundResults em{display:none}
+}
+
 .encoderGuide{margin-top:16px;background:#0d191b;border:1px solid #35494a;padding:6px 12px;border-radius:6px}
 .guideRow{display:grid;grid-template-columns:1.12fr repeat(5,1fr);align-items:center;text-align:center;padding:8px 0;font:600 13px/1.48 var(--mono);text-transform:uppercase}
 .guideRow+.guideRow{border-top:1px solid #2a3c3e}
@@ -287,6 +313,12 @@ button.lane:focus-visible{outline-offset:-2px}
 #noteSteps{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:14px}
 #noteSteps button{padding:5px 1px;font:12px var(--mono)}
 #noteSteps em{display:block;font:10px var(--mono);color:var(--quiet);margin-bottom:4px}
+#shotKeys{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:10px 0 6px}
+#shotKeys button{padding:9px 0;font:600 12px var(--mono);min-height:44px;background:#d9d4c7;color:#18191b}
+#shotKeys .accidental{background:#141719;color:var(--ink)}
+#shotKeys button[aria-pressed=true]{background:var(--gold);color:#171717}
+#shotPad p{font-size:12px;color:var(--quiet);margin-bottom:10px}
+@media(max-width:600px){#shotKeys{grid-template-columns:repeat(7,1fr)}}
 #noteError{grid-column:span 2;color:#ffab90}
 #noteForm button[type=submit]{color:var(--gold);border-color:#8f734c}
 #order{color:#94e6d1}
@@ -715,6 +747,17 @@ button.lane:focus-visible{outline-offset:-2px}
  #stageKeys svg{width:min(3.6cqw,7.2cqh);aspect-ratio:1;border-radius:50%;box-shadow:0 2px 3px #0008,inset 0 0 0 1px #fff3;fill:#241d12;background:#f2c168}
  #stagePlay[aria-pressed=true] svg{background:#ff926e}
  #stagePlay[aria-pressed=false] rect,#stagePlay[aria-pressed=true] path{display:none}
+ .fullRack.stageMenu #rackBar{position:relative}
+ .fullRack #shotPad{position:absolute;bottom:calc(100% + 5px);left:0;right:0;display:flex;align-items:center;gap:8px;
+  padding:6px;border:1px solid #797359;border-radius:9px;background:#171b1b}
+ .fullRack #shotPad p{display:none}
+ .fullRack #shotKeys{flex:1;grid-template-columns:repeat(13,1fr);margin:0}
+ .fullRack #rackBar #shotKeys button{padding:0;font:600 12px var(--mono)}
+ .fullRack #gateLabel{display:grid;font-size:10px;line-height:1.4;color:#bec8c8}
+ .fullRack #shotGate{width:64px;font-size:16px;background:#292d30;border:1px solid #535859;border-radius:4px;padding:3px}
+ @container(max-width:525px){
+  .fullRack #shotKeys{grid-template-columns:repeat(7,1fr)}
+ }
  #stageMore svg{background:#282828;fill:#f4efe4;border:1px solid #b0aca1}
  #stageMore[aria-expanded=true] svg{background:#94dcc8;fill:#142224;border-color:#94dcc8}
  .fullRack #playingValue{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);pointer-events:none;display:flex;align-items:center;max-width:90%;gap:14px;padding:8px 13px;border:1px solid #54716c;border-radius:7px;box-shadow:0 2px 8px #0009;background:#10211ff5;color:#c1ede2;font:600 14px/1.3 var(--mono)}
@@ -870,7 +913,7 @@ button.lane:focus-visible{outline-offset:-2px}
   </div>
  </div>
  <div id="rackTools">
-  <div id="rackHint"></div>
+  <div id="rackHint"><a href="#sounds" id="findSound">Find a sound</a></div>
   <div class="toolKeys">
    <button id="goMix">Mixer</button><button id="goScreen">Screen</button><button id="goView">View ↻</button>
    <button id="playMap">Map Play</button><button id="align" disabled>Aligned</button><button id="barePanel" aria-pressed="false">Bare panel</button><button id="plugTest" aria-pressed="false">Plug test</button>
@@ -925,14 +968,19 @@ button.lane:focus-visible{outline-offset:-2px}
   <div id="rackIO" hidden></div>
   <section id="sequence" aria-label="Two-bar input monitor and sequencer">
    <div class="split">
-    <h2 class="kicker">Inputs <span> / 2 bars</span></h2>
+    <h2 class="kicker">Inputs <span id="inputSpan"> / 2 bars</span></h2>
     <div class="row"><output id="now"></output><button class="compact" id="undoScore">Restore pattern</button></div>
    </div>
    <div class="params">
-    <label>Tempo<input id="bpm" type="number" step="1" min="80" max="320" aria-label="Tempo in BPM"></label>
+    <label hidden id="gateLabel">Gate · ms<input id="shotGate" type="number" step="1" min="10" max="2000" value="200"></label>
+    <label id="tempoLabel">Tempo<input id="bpm" type="number" step="1" min="80" max="320" aria-label="Tempo in BPM"></label>
     <label>Root<select id="key"></select></label>
     <label>Upper pitch<select id="register"><option>+1 oct</option><option>+2 oct</option></select></label>
     <label>Kick voice<select id="kickType"><option>Frenchcore</option><option>Industrial</option></select></label>
+   </div>
+   <div id="shotPad" hidden>
+    <div id="shotKeys" aria-label="Trigger one shot at a pitch"></div>
+    <p>Tap a note or use A W S E D F T G Y H U J K. Space repeats the last pitch. WAV keeps the tail.</p>
    </div>
    <div id="scoreScroll" tabindex="0" aria-label="Input lanes">
     <div id="timeline">
@@ -1143,7 +1191,26 @@ const scenes=[
  {name:'Speedcore',bpm:250,key:31,patch:0,oct:1,
   kick:[0,4,8,12,14,16,20,24,28,30],notes:[[0,7.8,0],[8,1.6,12],[10,1.6,7],[12,3.7,0,50],[16,5.9,1],[22,1.6,0],[24,1.6,0],[26,1.6,7],[28,3.7,12,60]]},
  {name:'Terrorcore',bpm:260,key:31,patch:1,oct:1,
-  kick:[0,4,8,10,12,16,20,24,26,28,30],notes:[[0,10,0],[10,5.8,6,155],[16,3.6,7],[20,2.4,6],[24,7.7,0,240]]}
+  kick:[0,4,8,10,12,16,20,24,26,28,30],notes:[[0,10,0],[10,5.8,6,155],[16,3.6,7],[20,2.4,6],[24,7.7,0,240]]},
+ // Alternate two-bar input scores. Keep the first seven scene IDs stable.
+ {name:'Long arc',bpm:96,key:30,patch:0,oct:0,
+  kick:[0,16],notes:[[0,31.9,0]]},
+ {name:'Glass steps',bpm:128,key:33,patch:0,oct:0,
+  kick:[0,8,16,24],notes:[[0,2.1,0],[3,1.3,7],[6,1.6,12],[8,3,15],[12,2,10],[14,1,7],[16,2.2,0],[19,1.5,7],[22,1.2,12],[24,3,19],[27,1.5,15],[30,1,10]]},
+ {name:'Half-time slides',bpm:142,key:27,patch:0,oct:0,
+  kick:[0,7,10,16,22,27],notes:[[0,5.8,0],[6,3.8,12,190],[10,5.8,3,240],[16,7.8,0,85],[24,2.8,-2,72],[27,4.9,7,290]]},
+ {name:'Factory floor',bpm:158,key:31,patch:1,oct:0,
+  kick:[0,3,6,8,11,14,16,19,22,24,27,30],notes:[[0,.6,0],[5,.9,6],[10,1.2,1],[15,1,0],[20,.6,12],[25,1.5,6],[30,.9,1]],chokes:[4,13,23,29]},
+ {name:'Acid relay',bpm:168,key:28,patch:0,oct:0,
+  kick:[0,4,8,12,16,20,24,28],notes:[[0,.7,0],[2,1.8,12],[4,2,10,70],[6,.6,0],[7,1.8,3],[9,.7,0],[11,2,7],[13,1.7,12,75],[15,.7,0],[16,1.8,0],[18,.7,15],[20,3,12],[23,.7,3,49],[25,1.8,0],[27,1,10],[28,2.7,7,82],[31,.7,-2]]},
+ {name:'Broken roller',bpm:176,key:29,patch:1,oct:0,
+  kick:[0,5,10,16,19,25,30],notes:[[0,2.6,0],[3,1.7,0],[5,1.6,3],[7,3.6,0,63],[11,.7,12],[13,2.6,-2],[16,3.7,0],[20,.8,0],[22,1.6,7],[24,2.7,5,59],[27,2.5,3],[30,1.7,0]]},
+ {name:'Skyline',bpm:186,key:33,patch:0,oct:1,
+  kick:[0,4,8,12,16,20,24,28],notes:[[0,3.6,0],[4,1.8,7],[6,1.9,10],[8,5.6,12],[14,1.6,7],[16,2.6,3],[19,2.7,10],[22,1.6,7],[24,3.8,5],[28,3.8,0,90]]},
+ {name:'Reverse gallop',bpm:212,key:30,patch:0,oct:1,
+  kick:[0,4,8,12,16,20,24,26,28],notes:[[2,1.8,0],[6,1.8,0],[10,1.8,7],[14,1.8,3],[18,1.8,0],[22,1.8,0],[25,.8,7],[27,.8,12],[30,1.8,-2]]},
+ // At 150 BPM a sixteenth is 100 ms. Reserve the rest of the pass for decay.
+ {name:'One shot',once:true,bpm:150,key:29,patch:0,oct:0,kick:[0],notes:[[0,2,0]]}
 ];
 function svf(){
  let s1=0,s2=0,a1=0,a2=0,a3=0,k=1;
@@ -1601,6 +1668,7 @@ function engine(settings,bank,observe){
  }
  function step(out,stems,live){
   for(let j=0;j<out.length;j++){
+   if(at===B.n){out.fill(0,j);break} // A single hit never wraps around.
    if(!at)idx=-1;
    if(idx+1<B.events.length&&at===B.events[idx+1][0]){
     const e=B.events[++idx];begin=e[0];end=e[1];from=idx?base:e[2];glide=e[3];
@@ -1665,6 +1733,7 @@ function engine(settings,bank,observe){
    else if(p.external===3)ext=.5*saw(phase(at*Math.round(110*B.n/SR)/B.n),110/SR);
    else if(p.external===4&&B.sample?.length)ext=B.sample[at%B.sample.length];
    else if(p.external===5&&live)ext=clip(live[j],-1,1);
+   if(s.once&&p.external>=3)ext*=env;
    extPeak=Math.max(extPeak,Math.abs(ext));
    if(observe)observe(j,inputMidi,gate,strike,duck*(1-B.duck[at]),source,ext);
    const strikeOut=strike*k[11]*.01*on[1],extOut=ext*k[37]*.01;
@@ -1714,7 +1783,8 @@ function engine(settings,bank,observe){
     val+=routes[v]*(v<6?taps[v]:v===6?B.short[at]:B.full[at]);
    }
    fadeIn=Math.min(1,fadeIn+1/300);out[j]=fadeIn*soft(.72*val);
-   age+=1/SR;if(++at===B.n)at=0;total++;
+   if(s.once&&at>=B.n-480)out[j]*=(B.n-1-at)/480;
+   age+=1/SR;if(++at===B.n&&!s.once)at=0;total++;
   }
  }
  function info(){
@@ -1723,7 +1793,7 @@ function engine(settings,bank,observe){
   routePeaks[3]=meters[3];
   const routing={peaks:routePeaks.slice(),sends:mix.slice(),moving};
   routePeaks.fill(0);
-  return {outputs:outputs.slice(),peak,meters,routing,chokeCount,pos:at/B.n,inputMidi,source:Array.from(source),freq,gate,total,f1,f2,scope:scope.slice(),ptr,k:Array.from(k)};
+  return {outputs:outputs.slice(),peak,meters,routing,chokeCount,ended:at===B.n,pos:at/B.n,inputMidi,source:Array.from(source),freq,gate,total,f1,f2,scope:scope.slice(),ptr,k:Array.from(k)};
  }
  return {step,update,info,choke};
 }
@@ -1749,7 +1819,15 @@ function inputTrace(p,b){
 }
 function printLoop(p,b){
  const synth=engine(p,b),loop=new Float32Array(b.n);
- synth.step(loop);synth.step(loop);
+ synth.step(loop);
+ if(b.score.once){
+  // The actual attack from a cold engine, plus 60 ms after the last
+  // sample above -84 dBFS. Keep the entire gate even on a silent tap.
+  let end=loop.length;
+  while(end>b.events[0][1]&&Math.abs(loop[end-1])<.000063)end--;
+  return loop.subarray(0,end+Math.round(.06*SR));
+ }
+ synth.step(loop);
  for(let i=0;i<240;i++){loop[i]*=i/240;loop[loop.length-i-1]*=i/240}
  return loop;
 }
@@ -1861,6 +1939,263 @@ const recipes=[
   {mod:1,ring:0,drive:1,noise:0},{trim:8.5,slug:'cold-glass',scene:1,rate:0}]
 ];
 for(const r of recipes)upgradeSound({knobs:r[1]});
+// Named settings for the four extended banks. Each entry expands once into a
+// complete patch. Nothing is inherited from the previously selected sound.
+{
+ const keys=['shapeA','ratio','fine','pm','b','sync','unison','spread','tune','bend','bus','strike',
+  'pitch','regen','damp','wet','focus','gap','bands','q','drive','sub','noise','colour','length',
+  'cRatio','pm2','product','self','reset','bendMs','negative','offset','regen2','r2','split','high',
+  'ext','a','fade','r1','shapeB','pmWave','bankA','bankB','pdA','pdB'];
+ const index=Object.fromEntries(keys.map((key,i)=>[key,i]));
+ const sine=d=>[1,d],tri=d=>[2,d],ramp=d=>[3,d],note=d=>[4,d],kick=d=>[5,d];
+ const base={shapeA:50,b:0,bus:70,sub:0,bankA:'Classic',bankB:'Classic',shapeB:50,pmWave:100,
+  regen:50,damp:42,wet:0,r1:80,r2:0,regen2:55,ext:0};
+ function family(group,kind,defaults){
+  // Scene, Hold and the example source are for listening links only.
+  return (name,trim,scene,settings,modulation,tip)=>{
+   const {mod='chain',ring='parallel',driveAt='post',noiseTo='mix',rate=0,exciter=0,
+    hold=false,external=0,...params}={...base,...defaults,...settings};
+   const wiring={mod:['chain','fork','mutual'].indexOf(mod),ring:['parallel','series','cross'].indexOf(ring),
+    drive:['pre','mid','post'].indexOf(driveAt),noise:['mix','pm','wet'].indexOf(noiseTo)};
+   const knobs=init.slice();
+   if('high' in params)params.split=1;
+   for(const [key,value] of Object.entries(params)){
+    if(!(key in index))throw Error(name+' · unknown setting '+key);
+    knobs[index[key]]=key==='ratio'?ratios.indexOf(value):key==='unison'?stack.indexOf(value):
+     key==='bankA'||key==='bankB'?waveNames.indexOf(value):value;
+   }
+   const routes=Object.entries(modulation).map(([key,[source,depth]])=>[index[key],source,depth]);
+   const slug=name.toLowerCase().replaceAll(' ','-');
+   recipes.push([kind+' · '+name,knobs,routes,tip,wiring,{trim,scene,group,rate,exciter,slug,hold,external}]);
+  };
+ }
+ // 029–053 · Slow movement, sustained chords and acoustic textures.
+ const drone=family('Atmospheres','Drone',{hold:true,tune:-7,b:55,shapeA:17,shapeB:23,sub:35,drive:19});
+ drone('Underpass',11.5,4,{tune:-4,shapeA:33,bus:86,ratio:.5,fine:-9,unison:3,spread:14,pdA:-37,wet:24,pitch:-5,regen:82,damp:73},
+  {fine:sine(4),pdA:tri(12),wet:ramp(12)},'Hold the root. Turn B down to remove the beating octave below A.');
+ drone('Event horizon',8,3,{ratio:.75,pm:19,fine:4,bankB:'Hollow',pmWave:23,pm2:6,cRatio:51,focus:32,bands:11,q:64,sub:0},
+  {pmWave:tri(22),cRatio:sine(1),bands:sine(-19),b:tri(-19)},'Sweep PM Wave from a smooth orbit into hollow sidebands. The moving band crosses from boost to cut.');
+ drone('Black ice',8.5,0,{tune:0,ratio:3.5,b:9,bankA:'Hollow',bankB:'Teeth',product:27,fade:1,noise:8,colour:74,noiseTo:'pm',wet:44,regen:88,r2:59,regen2:-82,offset:12},
+  {product:sine(24),shapeA:tri(43),r2:tri(-39),colour:ramp(19)},'Lift A × B to replace the brittle drone with a higher pair of sidebands.');
+ drone('Generator',8,4,{tune:-12,ratio:1,fine:-17,shapeA:71,shapeB:94,b:71,pdB:55,sub:0,drive:50,driveAt:'pre',wet:50,regen:93,pitch:-12,negative:1},
+  {a:sine(-38),b:sine(28),damp:tri(39),pdB:ramp(-19)},'A and B trade places above a long negative feedback loop. Raise Damp for a muffled motor.');
+ drone('Mantle',3.5,3,{tune:-5,ratio:1.5,pm:8,mod:'mutual',pm2:19,self:8,shapeA:0,shapeB:0,sub:15,focus:22,gap:9,bands:14,high:-17,q:74},
+  {self:tri(6),pm2:sine(17),gap:ramp(21),sub:tri(11)},'Bring Self PM through zero. Listen for the fifth emerging between two rougher tones.');
+ const pad=family('Atmospheres','Pad',{hold:true,unison:5,spread:29,b:60,wet:25,regen:76,damp:59,r2:52,regen2:72,offset:702,drive:10});
+ pad('Dusk',14,1,{ratio:1.25,fine:-86,shapeA:30,shapeB:20,pdA:-22,focus:31,bands:-9},
+  {spread:sine(16),pdA:tri(12),bus:ramp(21),r2:sine(-24)},'Let the minor third bloom. Narrow Spread to bring the individual beating pairs into focus.');
+ pad('Halation',4.5,0,{ratio:1.5,tune:7,shapeA:4,shapeB:14,pdB:38,bankA:'Vowel',wet:46,pitch:12,offset:-498},
+  {shapeA:sine(40),pdB:tri(18),b:ramp(-32),r1:tri(-34)},'A vocal fifth thins into a high sustained note. Raise R1 to brighten the octave.');
+ pad('Warm front',7,0,{ratio:1.25,fine:14,shapeA:45,shapeB:48,b:72,noise:10,colour:42,length:100,noiseTo:'wet',offset:400,ring:'series',wet:43,focus:38,bands:-12,high:4},
+  {a:tri(31),b:tri(-22),high:sine(23),r2:ramp(26)},'The major third follows the second return. Pull R1 down to hear the second pipe in series.');
+ pad('Polar night',13.5,3,{ratio:2,fine:-5,shapeA:11,bankB:'Hollow',tune:-5,pm:5,wet:61,offset:-1200,regen2:-88,ring:'cross',r2:78},
+  {shapeB:ramp(-42),regen2:tri(14),damp:sine(30),pmWave:tri(-36)},'The octave passes between two crossed returns. Ease the negative R2 feedback towards zero.');
+ pad('Soft focus',4.5,2,{ratio:1,fine:9,shapeA:75,shapeB:76,spread:44,bankB:'Pair',pdA:19,pdB:-23,focus:48,bands:-17,high:-11,gap:30,wet:15},
+  {pdA:sine(21),pdB:sine(-22),focus:tri(25),q:ramp(27)},'Two moving cuts soften the saw stack. Bring both PD amounts to the centre to steady the timbre.');
+ const choir=family('Atmospheres','Choir',{hold:true,bankA:'Vowel',shapeA:45,b:21,ratio:2,shapeB:13,focus:54,gap:17,bands:11,high:5,q:54,drive:16});
+ choir('Vespers',2.5,1,{unison:3,spread:27,ratio:1.5,bankB:'Vowel',shapeB:68,b:58,wet:27,regen:83},
+  {shapeA:tri(41),shapeB:tri(-28),high:sine(17),b:ramp(17)},'The two vowels move in opposite directions. Raise B for the harmony above the root.');
+ choir('Mouth of stone',6.5,3,{tune:-4,ratio:.5,b:0,pm:15,cRatio:75,pm2:9,bankB:'Teeth',pmWave:17,wet:46,negative:1,pitch:7,regen:86,driveAt:'mid'},
+  {shapeA:sine(27),focus:tri(-26),pmWave:ramp(15),q:sine(32)},'A silent suboctave shapes the consonants. Reduce PM 1 to leave the resonant vowel.');
+ choir('Vapour',-2,0,{tune:12,b:0,a:62,noise:47,noiseTo:'wet',colour:69,length:100,wet:70,regen:94,damp:20,offset:702,r2:64,regen2:91},
+  {colour:sine(23),noise:tri(37),shapeA:ramp(-40),damp:tri(16)},'Turn down A to uncover a breathy tuned chord. R2 adds a fifth to the hiss.');
+ choir('Low mass',6,5,{tune:-12,ratio:.75,bankB:'Vowel',b:65,product:13,shapeA:21,shapeB:80,pdA:-28,pdB:37,gap:25,bands:6,high:-13},
+  {pdA:ramp(11),shapeB:sine(-18),shapeA:sine(20),bands:tri(30),high:tri(-19)},'One voice sits a fourth under the other. The two EQ gains exchange emphasis over two bars.');
+ choir('Afterimage',4,2,{ratio:2.5,bankB:'Hollow',b:8,pm:8,mod:'fork',pm2:10,cRatio:200,wet:32,ring:'series',r2:87,r1:0,offset:-702,regen2:89},
+  {gap:tri(-22),shapeA:ramp(47),pm2:sine(9),r2:kick(-53)},'The second return echoes the vowel in the spaces between kicks. Turn R1 up to hear the intermediate pitch.');
+ const machine=family('Atmospheres','Machine',{hold:true,rate:1,noise:17,length:100,wet:48,regen:83,r2:58,offset:316,regen2:-77,drive:37});
+ machine('Lathe',8,3,{ratio:4.5,bankA:'Teeth',shapeA:25,pm:18,noiseTo:'pm',colour:70,mod:'mutual',pm2:11,negative:1,pitch:11},
+  {shapeA:tri(25),fine:sine(44),noise:kick(35),pm2:ramp(-9)},'A coarse rotating tone picks up a scrape on each kick. Reduce Noise to smooth the blade.');
+ machine('Piston bank',8,4,{shapeA:90,b:58,ratio:.5,shapeB:55,tune:-12,rate:3,driveAt:'pre',colour:22,pitch:-7,ring:'cross',regen2:81,sub:29},
+  {bus:tri(57),r1:kick(-60),r2:kick(35),drive:ramp(31)},'Each beat trades a low pulse for a crossed echo. Compare one beat with half a beat.');
+ machine('Ball bearing',6.5,0,{a:0,product:88,bankB:'Teeth',ratio:5,fine:-19,noiseTo:'wet',pitch:14,offset:-813,ring:'series',r1:28,rate:4},
+  {shapeB:sine(39),fine:ramp(47),r1:tri(25),wet:kick(43)},'The fast chattering comes from the ring product. Lower A × B for a trail of rolling noise.');
+ machine('Pressure valve',0.5,1,{bus:0,a:0,noise:82,noiseTo:'wet',colour:34,wet:100,pitch:5,regen:95,offset:94,regen2:89,damp:29,r2:82,driveAt:'mid'},
+  {noise:kick(-81),colour:ramp(32),regen2:sine(5),offset:tri(3)},'Noise rushes back after each kick. Sweep R2 Tune across unison to change the pressure beating.');
+ machine('Station six',5.5,6,{tune:-10,ratio:1.75,pm:32,cRatio:125,pm2:17,pmWave:52,shapeA:6,shapeB:90,self:-22,noise:7,drive:53,ring:'cross',offset:600},
+  {cRatio:ramp(7),self:tri(-12),damp:sine(16),r2:kick(-57)},'Turn C Ratio while the carrier holds. Listen for changing sidebands above the rumble.');
+ const air=family('Atmospheres','Texture',{hold:true,wet:66,regen:93,noise:30,noiseTo:'wet',length:100,colour:59,r2:67,regen2:87,damp:37,drive:20});
+ air('Frost',5.5,1,{tune:12,shapeA:0,a:26,pitch:17,offset:-498,pm:6,ratio:4,negative:1,noise:44},
+  {r1:sine(-39),r2:sine(32),colour:tri(25),a:ramp(-20)},'A faint sine sits under the frost. Pull Noise down to expose the pitched thread.');
+ air('Cable hum',7.5,3,{shapeA:4,ratio:1,fine:14,b:68,noise:8,colour:21,tune:-7,wet:30,offset:16,regen2:-96,drive:39},
+  {fine:tri(-6),r2:ramp(31),a:sine(-43),b:sine(28)},'Nudge B Fine towards zero. The low beating slows while the two delay lines keep moving.');
+ air('Static field',10.5,0,{shapeA:91,bankA:'Hollow',noiseTo:'pm',noise:44,wet:35,driveAt:'pre',ring:'series',pitch:19,offset:601,r1:35,negative:1,regen2:-75},
+  {noise:tri(42),colour:ramp(36),shapeA:sine(-33),wet:tri(-26)},'Noise bends the oscillator phase. Lower Noise to recover the pitched hollow wave.');
+ air('Sunken room',-5,4,{tune:-12,bus:0,a:0,noise:77,colour:25,pitch:-9,offset:1200,r2:94,wet:100,ring:'cross',regen2:96,damp:65,focus:13,bands:14},
+  {colour:sine(21),r1:tri(-47),r2:tri(27),damp:ramp(-26)},'Two long pipes share their feedback. Increase Damp to sink the upper octave.');
+ air('Ghost train',6.5,2,{shapeA:15,ratio:1.5,b:42,bankB:'Vowel',shapeB:18,pm:5,pitch:7,offset:-1200,negative:1,noise:21,driveAt:'mid'},
+  {tune:tri(4),shapeB:ramp(18),bus:sine(36),r2:tri(-32)},'A distant fifth drifts in pitch while the air holds. Set Tune CV depth to zero to stop the drift.');
+ // 054–078 · Sweeps use the two-bar clock. Hits use a fresh note gate.
+ const rise=family('Transitions','Rise',{hold:true,shapeA:50,unison:3,spread:30,wet:22,regen:75,drive:30});
+ rise('Launch rail',3.5,4,{b:55,ratio:1,fine:14,noise:21,length:100,noiseTo:'wet',pitch:12,driveAt:'pre'},
+  {tune:ramp(50),spread:ramp(29),colour:ramp(37),bus:ramp(29),drive:ramp(26)},'A two-octave ascent opens into a detuned saw cloud. Set LFO cycle to one bar for two climbs.');
+ rise('Whiteout',-4.5,0,{bus:0,a:0,noise:75,colour:49,length:100,wet:53,damp:50,regen:84,focus:55,bands:17,q:41},
+  {colour:ramp(43),noise:ramp(22),focus:ramp(39),q:ramp(39),damp:ramp(-39)},'Noise rises from a low rush into a narrow whistle. Lower Q to widen the top of the sweep.');
+ rise('Stairwell',1.5,2,{shapeA:3,ratio:3,b:0,cRatio:337,pm:24,pm2:37,pmWave:52,shapeB:70,wet:27,ring:'series',r2:78,offset:500},
+  {cRatio:ramp(40),pm2:ramp(34),pmWave:ramp(43),r2:tri(21)},'C sweeps up through the harmonics with no change to the root. Turn PM 2 down to stop the climb.');
+ rise('Critical mass',9.5,3,{shapeA:11,bankB:'Hollow',ratio:1.75,pm:21,mod:'mutual',pm2:30,self:27,wet:46,ring:'cross',r2:74,regen2:68,offset:580,drive:52},
+  {self:ramp(13),pm2:ramp(30),regen:ramp(20),regen2:ramp(14),wet:ramp(38)},'Three feedback paths build together. Kill Wet first, then compare PM 2 and Self PM.');
+ rise('Flywheel',4,6,{sync:1,b:83,ratio:4.5,shapeB:93,shapeA:24,product:43,fade:1,rate:1,wet:0},
+  {fine:ramp(50),product:ramp(41),pdB:ramp(47),shapeB:tri(-42)},'Sync locks each sweep to A. Turn Sync off to let the product slide freely.');
+ const dive=family('Transitions','Fall',{hold:true,wet:35,regen:81,drive:40,rate:0});
+ dive('Power cut',-0.5,3,{shapeA:73,shapeB:19,ratio:1.5,b:63,sub:33,unison:3,spread:24,driveAt:'mid'},
+  {tune:ramp(-50),bus:ramp(-27),pdA:ramp(-26),sub:ramp(24)},'The top pair drops two octaves and leaves a low sine behind. Pull Sub down for a thinner stop.');
+ dive('Drain',-4,4,{a:0,bus:0,noise:87,length:100,colour:67,wet:100,regen:95,noiseTo:'wet',pitch:6,offset:-601,r2:79,regen2:-86,damp:45},
+  {pitch:ramp(-46),damp:ramp(42),colour:ramp(-30),r2:ramp(-21)},'Only the pipes change pitch. Open Damp to keep the falling whistle bright.');
+ dive('Spent shell',1.5,5,{hold:false,tune:7,bend:12,bendMs:148,ratio:6,pm:13,shapeA:0,noise:27,colour:78,length:17,reset:1,wet:66,pitch:10,negative:1,r2:53,offset:318},
+  {bendMs:sine(46),pm:note(32),noise:note(26),damp:note(-29)},'Bend Time moves between fast clicks and long drops. Reset makes the attacks repeat.');
+ dive('Gravity well',6,1,{bankA:'Vowel',ratio:.5,pm:32,cRatio:244,pm2:17,focus:58,gap:12,q:61,bands:14,high:-8,sub:30},
+  {shapeA:ramp(-50),pm:ramp(-31),cRatio:ramp(-24),focus:ramp(-44),high:ramp(26)},'The formant and C descend while the bass holds. Listen to the static root at Sub.');
+ dive('Afterburn',-3.5,2,{b:36,ratio:2,shapeB:85,tune:5,noise:39,noiseTo:'pm',length:100,colour:64,drive:65,wet:70,regen:93,ring:'series',regen2:92,offset:-702,r2:81},
+  {bus:ramp(-55),noise:ramp(-36),r1:ramp(-19),r2:ramp(17),damp:ramp(41)},'The source drops out before the second delay. Lower R2 Regen to shorten the last breath.');
+ const siren=family('Transitions','Siren',{hold:true,tune:5,shapeA:25,ratio:2,b:40,rate:1,drive:36,wet:19,regen:62});
+ siren('Air raid',0,0,{unison:5,spread:23,shapeB:76,shapeA:53,bankB:'Pair',pdA:28},
+  {tune:sine(22),b:sine(37),spread:tri(21),bus:sine(20)},'The stack revs once a bar. Reduce Tune modulation to narrow the pitch swing.');
+ siren('Two tone',2.5,3,{ratio:1.5,shapeA:9,shapeB:27,b:52,a:52,rate:3,wet:0,pdB:-50},
+  {a:tri(95),b:tri(-95),drive:sine(24)},'The two horns alternate a fifth apart. Reduce both fader depths to make them overlap.');
+ siren('Doppler',3.5,1,{tune:0,b:0,ratio:2.5,pm:14,pm2:10,cRatio:300,bankB:'Teeth',pmWave:34,rate:0,noise:16,noiseTo:'wet',wet:49,pitch:7,regen:88},
+  {tune:sine(28),bus:tri(47),pmWave:tri(32),damp:sine(-33)},'The loudest point falls on the downward crossing. Raise Wet to stretch the passing tone.');
+ siren('Quarantine',-4,6,{tune:8,ratio:7,shapeB:89,b:9,pm:31,mod:'fork',pm2:22,cRatio:150,rate:2,focus:69,bands:16,gap:7,q:75},
+  {pm2:tri(-18),focus:sine(17),pm:ramp(26),bus:kick(-53)},'The kick breaks up a high warning tone. Cut PM 1 to isolate the lower C modulation.');
+ siren('Emergency band',4,4,{sync:1,ratio:4/3,b:91,shapeB:67,product:34,unison:3,spread:18,rate:3,negative:1,wet:42,pitch:15,regen:84},
+  {tune:tri(13),fine:ramp(43),product:tri(-32),r1:kick(-66)},'A repeating narrow yelp with a metallic return. Release Sync for a rougher falling edge.');
+ const chop=family('Transitions','Chop',{hold:true,bus:47,rate:4,drive:44,sub:21});
+ chop('Shutter',8.5,2,{bankA:'Teeth',unison:3,spread:33,ratio:2,pm:7,noise:9,colour:77},
+  {bus:tri(99),shapeA:tri(47),noise:kick(35),sub:tri(20)},'Hard gaps between eighth-note teeth. Reduce Osc Bus depth for a smoother tremolo.');
+ chop('Backspin',10,0,{shapeA:92,shapeB:43,b:60,ratio:.75,product:47,fade:1,wet:36,regen:73,pitch:-5,driveAt:'pre'},
+  {bus:ramp(52),product:ramp(-46),fine:ramp(-35),wet:kick(39)},'The product recedes as the saw swells, then cuts off. Reverse the Osc Bus depth to invert the chop.');
+ chop('Cutout',1.5,5,{shapeA:3,shapeB:82,pm:27,ratio:3.5,pmWave:53,rate:3,drive:51,self:-8,focus:63,bands:12,high:-16},
+  {pmWave:ramp(47),self:tri(7),bus:kick(-65),high:sine(27)},'The kick punches holes through a changing PM texture. Change the kick lane to move the holes.');
+ chop('Static clutch',1.5,3,{bus:0,a:0,sub:0,noise:59,colour:49,length:100,wet:68,noiseTo:'mix',regen:91,negative:1,offset:-314,regen2:88,r2:92,ring:'cross',driveAt:'mid'},
+  {noise:ramp(-78),colour:sine(40),r1:tri(-20),r2:kick(-87)},'Gated noise catches in the two crossed returns. Raise Wet to hear the metallic spaces between bursts.');
+ chop('Rotor wash',5,1,{unison:5,spread:52,ratio:.5,b:71,shapeA:81,shapeB:23,mod:'mutual',pm:6,pm2:19,rate:3},
+  {bus:sine(49),spread:tri(-44),pm2:kick(23),pdB:sine(-29)},'A slow blade passes over the suboctave. Switch from one beat to half a beat for a faster pass.');
+ const impact=family('Transitions','Impact',{reset:1,rate:1,wet:50,regen:88,drive:46,bend:11,bendMs:60,bus:9});
+ impact('Pile driver',7.5,4,{shapeA:14,ratio:2,pm:5,strike:34,sub:63,pitch:-12,damp:66,driveAt:'pre',exciter:2},
+  {bus:note(88),pm:note(33),strike:tri(31),sub:note(27)},'A short pitch drop hits a pipe an octave below. Turn Strike down to separate the played note from BAMBAM.');
+ impact('Glass floor',-0.5,3,{tune:12,ratio:5,b:12,shapeA:0,pm:12,pm2:11,cRatio:348,noise:44,length:31,colour:85,noiseTo:'wet',wet:73,regen:96,r2:87,regen2:94,offset:377,damp:12,bendMs:9},
+  {bus:note(77),length:tri(21),pm2:note(30),r2:kick(-58)},'The high noisy transient changes length from hit to hit. Choke the two glassy returns together.');
+ impact('Vacuum seal',7,1,{tune:-5,shapeA:84,ratio:1.5,b:57,bend:-9,bendMs:206,negative:1,ring:'series',offset:-498,regen2:-86,r2:83,wet:72,noise:31,colour:43,length:31},
+  {bus:note(74),bend:tri(11),colour:note(47),damp:note(42)},'Each onset starts low and opens up. Pull R2 down to hear the first negative loop.');
+ impact('Detonator',6.5,6,{shapeA:0,ratio:8,pm:11,product:36,strike:27,exciter:1,noise:46,noiseTo:'pm',length:23,drive:70,wet:38,ring:'cross',offset:600,r2:72,regen2:-88},
+  {bus:note(91),product:note(63),strike:kick(47),bendMs:ramp(18)},'The burst is strongest where a gate meets a kick. Raise A × B to harden the tail.');
+ impact('Last word',5,0,{ratio:1.25,fine:-86,b:68,unison:5,spread:42,bend:-4,bendMs:24,wet:73,regen:96,pitch:7,offset:-702,r2:72,regen2:96,driveAt:'mid'},
+  {bus:note(93),spread:note(36),r1:tri(-26),regen2:kick(-35)},'A short minor chord leaves a fifth ringing behind it. The kick clears part of the lower return.');
+ // 079–103 · Leads are played with the existing pitch and gate lanes.
+ const anthem=family('Hardcore leads','Anthem',{tune:7,unison:5,spread:43,shapeA:50,shapeB:50,b:72,drive:34,rate:1});
+ anthem('High water',4,4,{ratio:2,fine:7,bend:-2,bendMs:43,wet:12,pitch:7,regen:71},
+  {spread:note(24),b:tri(19),pdA:sine(8),bus:kick(-37)},'An octave of saws lifts into each note. Narrow Spread and pull B back for a more focused line.');
+ anthem('Break of day',2.5,0,{ratio:1.25,fine:14,shapeA:43,shapeB:64,wet:24,offset:702,r2:52,regen:79,regen2:81,driveAt:'mid'},
+  {shapeB:note(27),r2:tri(31),drive:kick(-23),a:ramp(-18)},'A major third cuts through a short fifth return. Set B Fine to −86 cents for its minor counterpart.');
+ anthem('Night runners',4,4,{tune:0,ratio:1.25,fine:-86,shapeA:73,shapeB:52,pdB:-37,b:84,spread:25,focus:60,bands:6,high:-7,q:45,rate:3},
+  {pdB:tri(17),bus:kick(-75),focus:note(29),b:kick(-44)},'A minor chord pumps against the kick. Shorten the gap by easing the negative Osc Bus CV.');
+ anthem('Floodlights',6.5,2,{tune:12,ratio:1.5,bankA:'Pair',shapeA:99,shapeB:25,pdA:34,pm:3,spread:32,wet:29,negative:1,pitch:12,regen:75},
+  {pm:note(12),pdA:ramp(-15),shapeB:tri(24),r1:kick(-61)},'A thin high fifth rides a broad saw. Turn PM 1 down for a cleaner attack.');
+ anthem('Crowd surge',3,5,{tune:0,ratio:.5,fine:-5,shapeA:58,shapeB:81,b:64,drive:61,driveAt:'pre',noise:16,length:15,colour:77,reset:1,rate:2},
+  {bus:note(29),noise:note(35),fine:sine(3),spread:tri(16)},'The suboctave is a shaped pulse through drive. Pull B down and compare it with the clean Sub fader.');
+ const hoover=family('Hardcore leads','Hoover',{unison:5,spread:64,shapeA:58,shapeB:94,b:78,bend:8,bendMs:129,drive:43,rate:1});
+ hoover('Vacuum tube',5.5,4,{ratio:.5,fine:-14,bankA:'Pair',shapeA:97,pdB:-31,wet:22,regen:68},
+  {bendMs:sine(29),spread:note(30),shapeB:tri(-19)},'The upper saw and low pulse fall together. Bend Time stretches the swoop across successive notes.');
+ hoover('Magnetron',4.5,2,{ratio:3.5,sync:1,pm:11,shapeA:34,product:32,fade:1,bend:-7,bendMs:82,rate:3},
+  {fine:tri(47),product:note(50),pm:note(19),pdB:ramp(34)},'A hard-synced product bites before the stack opens. Raise A × B to keep that edge.');
+ hoover('Bad weather',2.5,1,{ratio:1,fine:23,bend:12,bendMs:290,bankB:'Hollow',shapeB:47,noise:28,noiseTo:'pm',length:44,colour:65,spread:77},
+  {noise:note(37),shapeB:ramp(47),fine:tri(12),drive:sine(23)},'A long pitch fall starts in a burst of phase noise. Sweep Shape B to change the hollow tail.');
+ hoover('Car alarm',2.5,5,{tune:5,ratio:2.5,sync:1,shapeA:84,pm:5,shapeB:37,bend:-10,bendMs:59,unison:3,rate:4,focus:65,bands:10,q:68},
+  {fine:ramp(50),focus:tri(24),bend:tri(8),shapeA:note(15)},'Fast sync sweeps chase the upward bend. Move the LFO from half a beat to a full beat.');
+ hoover('Night shift',5.5,6,{ratio:.75,fine:-3,shapeA:46,shapeB:81,pm:7,mod:'mutual',pm2:8,driveAt:'mid',wet:43,ring:'cross',r2:69,regen:83,regen2:-81,offset:498},
+  {pm2:note(24),wet:kick(-31),r2:tri(29),bendMs:ramp(-31)},'The fourth below A shouts through crossed returns. Reduce Wet to expose the paired oscillators.');
+ const scream=family('Hardcore leads','Screech',{shapeA:17,shapeB:78,ratio:3.5,pm:33,pm2:16,drive:65,reset:1,rate:2});
+ scream('Arc flash',6,6,{bankA:'Teeth',bankB:'Hollow',pmWave:63,mod:'mutual',self:14,bend:-6,bendMs:33,focus:69,bands:16,high:-9,q:67},
+  {pm2:note(43),self:tri(10),shapeA:ramp(17),focus:kick(-33)},'A and B scream into each other on the attack. Lower PM 2 to calm the feedback without removing B from A.');
+ scream('Pinch point',6.5,4,{ratio:5,pm:17,cRatio:150,pm2:12,shapeA:0,pdA:45,shapeB:95,sync:1,product:27,driveAt:'pre',wet:37,pitch:12,regen:81,negative:1},
+  {pmWave:note(-75),pdA:note(21),fine:tri(36),product:sine(24)},'B starts close to a sine and sharpens into a narrow pulse. Reduce PM Wave depth to keep the attack bright.');
+ scream('Needle eye',4.5,5,{ratio:7,bankB:'Vowel',shapeB:42,mod:'fork',cRatio:350,pm2:26,pm:13,bus:22,bend:9,bendMs:7,rate:4,noise:16,length:8,colour:81},
+  {bus:note(75),cRatio:tri(14),shapeB:ramp(40),pm:note(22)},'Two parallel modulators spit out short high notes. Set PM 2 to zero to leave the vowel alone.');
+ scream('Rail brake',7.5,3,{ratio:4/3,fine:100,pm:19,mod:'mutual',pm2:33,product:55,fade:1,self:-27,wet:51,ring:'cross',pitch:6,r2:63,regen:86,regen2:73,offset:-605,driveAt:'mid'},
+  {product:tri(42),self:note(23),r2:kick(35),damp:ramp(-33)},'A rough tritone slides into the product. Turn Self PM positive and listen to the change in attack.');
+ scream('Overvoltage',4,2,{tune:7,bankA:'Hollow',bankB:'Teeth',ratio:1.75,pm:28,pmWave:25,cRatio:225,noiseTo:'pm',noise:17,length:58,colour:75,focus:58,bands:12,gap:12,q:60},
+  {pmWave:tri(25),pm2:ramp(15),noise:kick(22),gap:note(37)},'B swings from smooth to serrated over a hollow carrier. Open Gap for a wider vowel.');
+ const acid=family('Hardcore leads','Acid',{shapeA:51,focus:39,gap:12,bands:19,q:77,high:-11,drive:52,reset:1,rate:2});
+ acid('Solvent',1.5,0,{tune:7,wet:14,pitch:12,regen:63,driveAt:'mid'},
+  {focus:note(48),q:tri(18),drive:kick(25)},'One saw hits a narrow moving EQ peak. Lower Q to soften the snap.');
+ acid('Lime',2,4,{shapeA:85,ratio:.5,b:32,shapeB:22,pdA:-34,bend:-3,bendMs:33,rate:3,gap:19,high:8},
+  {focus:note(52),gap:tri(-34),q:kick(-39),pdA:sine(13)},'A pulse and its suboctave feed two positive peaks. Change Gap while the decaying sweep runs.');
+ acid('Corrosion',8.5,6,{bankA:'Teeth',shapeA:35,pm:8,ratio:1.5,noise:19,noiseTo:'pm',length:19,colour:70,self:-13,drive:74,driveAt:'pre',wet:22,regen:71,negative:1},
+  {focus:note(56),bands:kick(-42),shapeA:tri(31),self:ramp(11)},'Kicks turn the lower peak into a cut. Reduce the Bands CV to let the resonance speak through the beat.');
+ acid('Battery',4,2,{shapeA:0,pdA:34,pdB:-62,ratio:2,shapeB:0,b:42,pm:4,high:16,bands:-16,q:57,rate:4},
+  {focus:tri(38),high:note(15),pdA:note(29),b:ramp(-36)},'The peaks come from two bent sines. Centre both PD controls to hear how much grit the bend adds.');
+ acid('Acid rain',1.5,1,{bankA:'Vowel',shapeA:52,focus:49,ratio:1.5,product:18,shapeB:22,wet:41,regen:87,offset:498,r2:52,regen2:-83,ring:'series',rate:1},
+  {shapeA:note(-51),focus:sine(34),r1:tri(-38),r2:tri(46),product:note(29)},'The vowel snaps shut over a series return. Push R2 up to accent the fourth.');
+ const rave=family('Hardcore leads','Rave',{reset:1,tune:12,drive:38,bus:34,rate:1});
+ rave('Strobe',1.5,0,{shapeA:25,ratio:2,shapeB:50,b:65,pm:5,unison:3,spread:17,wet:34,regen:84,pitch:7},
+  {bus:note(66),pm:note(21),b:tri(29),r1:kick(-58)},'The bright octave decays into a short fifth echo. Raise the bus for legato playing.');
+ rave('Hard organ',-0.5,4,{tune:0,shapeA:0,shapeB:0,ratio:3,b:44,product:32,pdA:-19,unison:3,spread:11,bus:74,drive:55},
+  {product:note(39),pdA:tri(12),b:kick(-37)},'A sine and its third harmonic feed the product fader. Add A × B for the second and fourth harmonics.');
+ rave('Bitten reed',10.5,3,{shapeA:24,bankB:'Hollow',shapeB:74,ratio:2.5,b:29,pm:12,pm2:6,cRatio:200,noise:25,length:20,colour:56,wet:42,negative:1,regen:83,pitch:12},
+  {bus:note(58),length:sine(16),pm2:note(18),shapeB:ramp(-23)},'A short breath leads the reed tone. Set Noise to zero to expose the phase attack.');
+ rave('Bounce house',2,0,{tune:0,shapeA:80,shapeB:52,ratio:1.25,b:49,fine:14,bend:-12,bendMs:34,unison:3,spread:27,focus:59,bands:14,gap:15,q:61,rate:4},
+  {bus:note(57),focus:note(-30),shapeA:tri(17),bendMs:tri(9)},'A fast upward scoop meets a moving pulse width. Adjust Bend Time for the amount of bounce.');
+ rave('Last train',0,1,{tune:7,ratio:1.5,fine:2,bankA:'Vowel',shapeA:20,bankB:'Pair',shapeB:83,b:57,unison:5,spread:28,wet:51,ring:'series',regen:91,r2:78,regen2:90,offset:702,r1:19,driveAt:'mid'},
+  {bus:note(54),shapeA:tri(20),r2:kick(-49),pdB:sine(24)},'A sustained vocal fifth follows the pluck. Pull the direct A and B faders down after a note to hear the tail.');
+ // 104–128 · Dedicated processors. The Strike fader is a second send.
+ // With Strike down only EXT IN reaches the effect, even on an open gate.
+ const fx={bus:0,a:0,sub:0,strike:92,ext:38,exciter:2,external:1,rate:1};
+ const punch=family('Processors','Punch',{...fx,driveAt:'pre',drive:55,wet:23,regen:71});
+ punch('Concrete',8.5,4,{pitch:-7,damp:66,focus:24,bands:12,high:-8,q:35,wet:39},
+  {drive:kick(35),wet:kick(-37),damp:tri(21)},'The transient hits pre-drive before the low return swells. Lower Wet to keep only the clipped attack.');
+ punch('Tin can',7.5,0,{pitch:22,negative:1,regen:88,r2:61,offset:413,regen2:-84,wet:76,damp:19,focus:76,bands:13,q:57},
+  {r1:tri(-41),r2:tri(38),damp:kick(-17)},'Two short negative loops alternate. Turn R1 Sign positive to change the hollow attack.');
+ punch('Split skin',11.5,0,{external:2,exciter:1,ext:23,driveAt:'mid',pitch:5,r2:81,offset:-701,regen2:85,regen:92,wet:64,focus:36,gap:21,bands:-9,high:15,q:68},
+  {high:kick(-36),r2:note(15),wet:sine(29),focus:tri(22)},'The upper band backs off during the kick. Move R2 Tune to change the lower drum pitch.');
+ punch('Hydraulic',10.5,5,{drive:83,wet:48,ring:'series',r1:38,r2:87,regen2:69,offset:-1200,regen:77,pitch:7,damp:61,rate:3},
+  {ext:tri(33),damp:kick(-49),r1:ramp(34)},'A short bright impact turns into a low double hit. Lift R1 for more of the initial blow.');
+ punch('Broken cone',11,4,{driveAt:'post',drive:79,wet:34,ring:'cross',r2:41,offset:612,regen2:-91,regen:89,focus:34,bands:20,high:-19,q:77},
+  {bands:kick(-43),focus:sine(24),q:ramp(-19),drive:tri(18)},'A wandering low peak hits the final drive. Lower Drive to hear the peak move through the dry input.');
+ const tank=family('Processors','Tank',{...fx,exciter:2,external:1,wet:91,regen:94,r2:73,regen2:91,drive:33});
+ tank('Water tower',2,3,{pitch:-12,offset:701,damp:52,driveAt:'mid',focus:28,bands:11,q:54},
+  {damp:sine(34),r2:kick(-67),regen2:tri(3)},'A fifth rises out of the low pipe between kicks. Damping changes both decay time and colour.');
+ tank('Steel lattice',7.5,2,{pitch:16,offset:-313,negative:1,regen2:-94,ring:'series',r1:0,damp:12,driveAt:'pre',drive:48},
+  {offset:tri(5),wet:kick(-44),regen:ramp(4)},'The first pipe feeds the second with its own fader down. Lift R1 for a harder first reflection.');
+ tank('Pendulum',9,1,{pitch:0,offset:1200,r2:51,r1:52,ring:'cross',regen2:-89,damp:30,rate:2},
+  {r1:sine(48),r2:sine(-48),regen2:tri(5),pitch:tri(2)},'Crossed octave returns trade level. Slow the LFO down to separate the two pitches.');
+ tank('Spring steel',3.5,4,{pitch:12,offset:26,regen:97,regen2:96,damp:25,r2:86,wet:73,drive:17,rate:0},
+  {offset:sine(1),damp:kick(51),r1:tri(-37)},'Nearly unison returns wobble around one another. Set R2 Tune to zero to centre the beating.');
+ tank('Freight lift',4.5,6,{ring:'series',r1:47,r2:81,pitch:-5,offset:600,regen2:-86,damp:63,drive:57,driveAt:'mid',negative:1},
+  {pitch:ramp(16),r1:kick(-45),r2:tri(-46),wet:note(-36)},'The long pipes climb a tritone apart. Switch to Parallel to remove the first stage from the second.');
+ const formant=family('Processors','Formant',{...fx,external:3,exciter:1,ext:26,drive:37,focus:58,gap:14,bands:17,high:11,q:69});
+ formant('Talkback',12,0,{rate:3,wet:14,pitch:7,regen:70,driveAt:'mid'},
+  {focus:tri(27),gap:tri(-25),high:kick(-39)},'The vowel pulses once a beat. Set Strike to zero to hear the filter on the saw alone.');
+ formant('Telephone',8.5,3,{ext:18,focus:68,gap:31,bands:-23,high:19,q:33,drive:74,driveAt:'pre',rate:0},
+  {focus:sine(17),gap:ramp(-12),q:tri(27)},'The broad lower cut leaves a nasal top. Tighten Q to bring the surrounding frequencies back.');
+ formant('Word clock',13,2,{rate:4,wet:29,pitch:12,regen:82,negative:1,q:78,high:-17,drive:47},
+  {bands:tri(37),high:tri(-39),focus:note(-25),ext:kick(-24)},'One peak becomes a notch while the other opens. Reduce both gain depths to soften the syllables.');
+ formant('Carbon mouth',10,1,{focus:31,gap:19,high:14,driveAt:'pre',drive:63,wet:46,pitch:-5,r2:68,regen:82,regen2:-78,offset:700,ring:'cross'},
+  {focus:ramp(30),gap:sine(32),r2:kick(-57),q:tri(24)},'The two bands spread across a gritty crossed return. Lower Wet to isolate the slow vowel sweep.');
+ formant('Loudhailer',11.5,5,{focus:73,gap:8,bands:12,high:21,q:82,drive:69,wet:25,regen:88,pitch:18,rate:2},
+  {focus:kick(-42),high:note(-46),drive:ramp(-24)},'Each kick drags a narrow peak down. Ease the Focus depth to leave a bright fixed whistle.');
+ const gateFx=family('Processors','Gate',{...fx,external:3,ext:29,exciter:2,drive:42,rate:3});
+ gateFx('Side door',10,4,{wet:17,pitch:-7,regen:74,driveAt:'mid'},
+  {ext:kick(-83),wet:kick(59),drive:sine(17)},'The kick closes EXT IN and opens the return. Flip the Ext Level CV positive to accent the beat.');
+ gateFx('Relay',7,2,{rate:4,wet:44,pitch:17,negative:1,regen:86,damp:38,focus:54,bands:8,high:-7},
+  {ext:tri(80),wet:tri(-42),damp:kick(47)},'The saw chops into eighths. A short pipe rings through the closed part of the gate.');
+ gateFx('Keyhole',4,0,{ext:5,wet:36,ring:'series',r2:69,offset:-702,regen2:84,regen:84,driveAt:'pre',focus:55,bands:13},
+  {ext:note(75),focus:note(36),r1:ramp(-24)},'Note decay plucks a sustained input. Raise Ext Level to fill the spaces.');
+ gateFx('Undertow',10,1,{rate:0,wet:67,ring:'cross',regen:91,r2:74,offset:498,regen2:-87,damp:62,drive:28},
+  {ext:ramp(47),r1:ramp(-47),r2:sine(25),damp:ramp(-34)},'The input fades up as the first return recedes. Reverse Ext Level depth for a two-bar fade out.');
+ gateFx('Chain saw',4,6,{rate:4,wet:39,regen:82,r2:52,offset:-316,regen2:76,drive:71,driveAt:'pre',focus:42,bands:14,q:62},
+  {ext:ramp(-76),focus:ramp(37),r2:kick(46),drive:note(-43)},'Fast downward ramps carve the input before drive. Lower Strike and sweep Focus to hear the teeth.');
+ const crush=family('Processors','Drive',{...fx,drive:74,wet:52,r2:68,regen:83,regen2:77,offset:600,rate:2});
+ crush('Kiln',12,4,{pitch:-12,damp:64,driveAt:'pre',drive:94,ring:'cross',negative:1,offset:1200,regen2:94},
+  {wet:kick(-43),regen2:tri(3),damp:note(-51)},'The full kick clips before the crossed octave. Change Drive to Post to harden the whole decay.');
+ crush('Wrecking bar',4.5,3,{ring:'series',driveAt:'mid',pitch:5,offset:498,regen:92,regen2:-92,r1:28,wet:88,focus:43,bands:-19,high:14,q:53},
+  {r1:kick(69),r2:kick(-61),drive:sine(22),gap:tri(26)},'Drive catches the handoff between the two pipes. Bring R1 up for a shorter hammer sound.');
+ crush('Hot wire',11,5,{external:1,exciter:2,drive:88,wet:26,negative:1,pitch:17,damp:16,focus:67,bands:17,high:9,q:76,rate:4},
+  {drive:tri(-54),focus:tri(29),offset:ramp(-13)},'A bright moving band hits the final saturator. Reduce Q to spread the grit across more of the signal.');
+ crush('Rust bloom',6.5,0,{external:3,ext:18,driveAt:'mid',ring:'cross',pitch:7,offset:-51,regen:96,regen2:-91,damp:39,wet:83,rate:0},
+  {wet:ramp(17),drive:ramp(-53),regen:kick(-46),r2:sine(29)},'The slow sweep trades saturation for a rusty pair of returns. Kill R2 to hear the first line alone.');
+ crush('Black box',6,6,{drive:96,ring:'series',pitch:-7,offset:900,r2:82,negative:1,regen:94,regen2:92,wet:75,focus:34,gap:28,bands:15,high:-16,q:73},
+  {r1:tri(-51),high:ramp(42),ext:kick(44),damp:note(-36),wet:kick(-63)},'The dry input punches through a rising abrasive tail. Set Wet to zero to compare the final drive on its own.');
+}
 function applyRecipe(p,i){
  const [,values,mods,,wiring,{trim,rate=2,exciter=0}]=recipes[i];
  p.wiring=wiring?{...wiring}:defaultWiring();p.knobs=values.slice();p.cv.fill(0);p.depth.fill(35);p.muted.fill(false);
@@ -1868,12 +2203,18 @@ function applyRecipe(p,i){
  for(const [id,src,d] of mods){p.cv[id]=src;p.depth[id]=d}
  return p;
 }
+const programNumber=i=>String(i+1).padStart(3,'0');
+const programGroup=i=>recipes[i][5].group||'Originals';
+function listeningPatch(i){
+ const {scene=0,hold=false,external=0}=recipes[i][5];
+ return Object.assign(applyRecipe(patch(),i),{scene,hold,external,monitor:1});
+}
 let P=applyRecipe(patch(),12),running=false,playing=null,activeRecipe=12,edited=false;
 // Direct listening links set up a complete example on first load only.
-const demoIndex=recipes.findIndex(r=>r[5].slug&&location.hash==='#'+r[5].slug);
+const demoIndex=recipes.findIndex((r,i)=>location.hash==='#'+programNumber(i)||
+ (r[5].slug&&location.hash==='#'+r[5].slug));
 if(demoIndex>=0){
- activeRecipe=demoIndex;applyRecipe(P,activeRecipe);
- P.scene=recipes[demoIndex][5].scene;P.monitor=1;
+ activeRecipe=demoIndex;P=listeningPatch(demoIndex);
  $('follow').checked=true;
 }
 const pdDemo=location.hash==='#pd';
@@ -1903,7 +2244,23 @@ if(audition){
  if(fixedShape)P.cv[shape]=0;
  $('follow').checked=!fixedShape;
 }
-let info={pos:0,freq:hz(scenes[0].key),k:P.knobs};
+const shotScene=scenes.findIndex(s=>s.once);
+const inShot=()=>P.scene===shotScene;
+let priorInputs;
+function chooseScene(i){
+ if(inShot()&&i!==shotScene&&priorInputs){Object.assign(P,priorInputs);priorInputs=null}
+ if(i===shotScene&&!inShot()){
+  const {hold,gateMode,root,monitor}=P;
+  priorInputs={hold,gateMode,root,monitor};
+  Object.assign(P,{hold:false,gateMode:0,root:false,monitor:monitor||1});
+ }
+ P.scene=i;
+}
+const params=new URLSearchParams(location.search);
+const requestedPattern=scenes.findIndex(s=>s.name.toLowerCase().replaceAll(' ','-')===params.get('pattern'));
+if(params.get('shot')==='1')chooseScene(shotScene);
+else if(requestedPattern>=0){chooseScene(requestedPattern);P.hold=false}
+let info={pos:0,freq:hz(scenes[P.scene].key),k:P.knobs};
 const dialNodes=[],jackNodes=[],reads=[],trace=[],colors=['#f3c776','#ff9677','#7ce2cd','#b9acff'];
 const degrees=k=>-140+2.8*k;
 const fraction=(i,v)=>(v-control[i][1])/(control[i][2]-control[i][1]);
@@ -2823,7 +3180,7 @@ function updateMeters(){
  [...$('clock').children].forEach((el,i)=>el.classList.toggle('active',i===step%16&&running));
  const key=keyName(Math.round(info.inputMidi));
  updateCursor();
- $('position').textContent='BAR '+(step<16?1:2)+'/2 · '+key;
+ $('position').textContent=(inShot()?'HIT':'BAR '+(step<16?1:2)+'/2')+' · '+key;
 }
 function showKnob(i){
  const el=dialNodes[i],v=P.knobs[i],txt=display(i,v);
@@ -2919,14 +3276,15 @@ $('gateInput').onclick=()=>openJack(1);
 function paint(){
  paintSwitches();paintRoutes();
  paintSequence();updateSplit();paintJacks();
- $('pitchInput').textContent='Pitch · '+(P.root?'Root':'Pattern');
- $('gateInput').textContent='Gate · '+['Pattern','8ths','16ths'][P.gateMode];
+ $('pitchInput').textContent='Pitch · '+(inShot()?keyName(scores[P.scene].key):P.root?'Root':'Pattern');
+ $('gateInput').textContent='Gate · '+(inShot()?Math.round(scores[P.scene].notes[0][1]*100)+' ms':['Pattern','8ths','16ths'][P.gateMode]);
  const s=scores[P.scene];
  $('scene').value=P.scene;$('recipe').value=moduleRef;$('modPreset').value=modRef;
  $('modRevert').textContent=modEdited?'Reload •':'Reload';
  $('rate').selectedIndex=P.rate;$('strike').selectedIndex=P.exciter;
  $('demo').textContent=recipes[activeRecipe][3];
- $('hold').textContent='Hold '+keyName(s.key).slice(0,-1);
+ $('hold').textContent=inShot()?'Stop':'Hold '+keyName(s.key).slice(0,-1);
+ transport();
  $('hold').setAttribute('aria-pressed',String(P.hold));
  $('kickLevel').value=P.kickLevel;$('kickDB').textContent=P.kickLevel+'%';
  $('kick').textContent=s.patch?'Industrial':'Frenchcore';
@@ -2991,6 +3349,12 @@ function modDialog(i){
  number.onblur=()=>number.value=P.depth[i];
 }
 function openJack(i){
+ if(inShot()&&i<2){
+  if(document.documentElement.classList.contains('fullRack')){
+   if($('stageMore').getAttribute('aria-expanded')!=='true')$('stageMore').click();
+  }else $('shotKeys').scrollIntoView({block:'center'});
+  return;
+ }
  if(i>=firstOut){toggleMonitor(jackMonitor[i-firstOut]);return}
  const [name,id]=jackSpecs[i];
  if(typeof id==='number'){modDialog(id);return}
@@ -3000,12 +3364,82 @@ function openJack(i){
  group('options',items,j=>{P[key]=i===0?!!j:j;i===6?editMod():changed();$('modal').close()});press('options',+P[key]);
 }
 $('close').onclick=()=>$('modal').close();
+let soundQuery='',soundGroup='';
+function findSound(e){
+ e?.preventDefault();
+ if($('modal').open)$('modal').close();
+ modal('Forge · Sound bank',`<section id="soundBank">
+  <div class="bankFilter">
+   <input type="search" id="soundSearch" placeholder="Name, number or CV" aria-label="Find a sound">
+   <select id="soundFamily" aria-label="Sound family"><option value="">All families</option></select>
+  </div>
+  <div class="bankChoices">
+   <select id="soundMode" aria-label="What to load">
+    <option value="sound">Sound + CV · keep inputs</option>
+    <option value="demo">Example · pattern + Voice</option>
+    <option value="module">Module only · keep CV</option>
+   </select>
+   <output id="resultCount" aria-live="polite"></output>
+  </div>
+  <p id="bankNote"></p>
+  <div id="soundResults"></div>
+ </section>`);
+ const search=$('soundSearch'),family=$('soundFamily'),mode=$('soundMode'),results=$('soundResults');
+ for(const name of new Set(recipes.map((_,i)=>programGroup(i))))family.add(new Option(name,name));
+ search.value=soundQuery;family.value=soundGroup;
+ mode.value=e?($('follow').checked?'sound':'module'):'demo';
+ mode.onchange=()=>$('bankNote').textContent={
+  module:'Keeps your modulation and inputs. Follow turns off.',
+  sound:'Loads the sound and its modulation. Keeps your current pattern, Hold and EXT IN.',
+  demo:'Loads modulation, pattern, Hold, Voice and an example source. File and live inputs stay connected.'
+ }[mode.value];
+ mode.onchange();
+ const rows=recipes.map(([name,knobs,routes,tip,wiring,opts],i)=>{
+  const n=programNumber(i),group=programGroup(i),s=scenes[opts.scene??0];
+  const cv=routes.map(([id,src])=>cvNames[src]+' '+(id===26?depthNames[wiring?.mod||0]:control[id][0]));
+  const tags=[group,n,name,tip,s.name,...cv];
+  if(knobs[10])tags.push(waveNames[knobs[BANK_A]],waveNames[knobs[BANK_B]]);
+  if(knobs[15])tags.push(wiringControls.ring.names[wiring?.ring||0]);
+  if(opts.external)tags.push('EXT IN',opts.external===3?'saw':'BAMBAM');
+  const row=document.createElement('button');row.dataset.program=n;
+  row.innerHTML='<span>'+n+'</span><div><b>'+name+'</b><small>'+tip.split('. ')[0]+'</small></div>'+
+   '<em>'+s.name+(opts.hold?' · Hold':'')+'</em>';
+  if(i===activeRecipe)row.setAttribute('aria-current','true');
+  row.onclick=()=>{
+   const example=mode.value==='demo';
+   $('modal').close();
+   if(example){
+    chooseScene(opts.scene??0);P.hold=!!opts.hold;P.monitor=1;P.root=false;P.gateMode=0;
+    if(P.external<4)P.external=opts.external||0;
+   }
+   $('follow').checked=mode.value!=='module';
+   loadModule(String(i));
+  };
+  results.append(row);
+  return {row,group,text:tags.join(' ').toLowerCase()};
+ });
+ function filter(){
+  soundQuery=search.value;soundGroup=family.value;
+  const terms=soundQuery.toLowerCase().trim().split(/\s+/);
+  let count=0;
+  for(const {row,group,text} of rows){
+   row.hidden=!!(soundGroup&&group!==soundGroup)||!terms.every(term=>text.includes(term));
+   if(!row.hidden)count++;
+  }
+  $('resultCount').textContent=count+' / '+recipes.length;
+  results.scrollTop=0;
+ }
+ search.oninput=family.onchange=filter;filter();
+ $('modal').scrollTop=0;
+}
+$('findSound').onclick=findSound;
 $('guide').onclick=()=>{
  modal('Forge · Parameter map',rackUI.parameterGuide()+`
 <h3 id="guideNotes">Inputs, recall and playing tips</h3>
 <p><b>Fullscreen.</b> In Rack, turn your phone sideways or tap Fullscreen. Tap Loop above the screen. Drag knobs up or right to increase, down or left to decrease. Values appear over the jacks. An arrow points to the pickup target. Tap More for patches, patterns and volume. Use ‹ and › to change patches. Turn Follow off to keep your CV settings. Exit returns to the rack while playback continues.</p>
 <p><b>iPhone.</b> Tap Play loop and adjust media volume while the loop runs. If the meters move but you hear nothing, check the selected output and try opening the page directly in Safari with Silent Mode off. ↓ WAV saves the current loop for listening outside the synth.</p>
 <p><b>Module.</b> The 58 settings above belong to the sound. The five PLAY assignments belong to this browser. Assign PD A and PD B to two favourites to play them simultaneously.</p>
+<p><b>One shot.</b> Choose One shot in the pattern menu. Tap Hit to retrigger. More in landscape and Inputs in portrait have a keyboard and a 10–2000 ms gate. WAV exports the first attack and decay. With live input, Record hit starts a new 3.2-second capture.</p>
 <p><b>Modulation.</b> Each of the 38 CV destinations remembers a source and depth from −100% to +100%. Choose a sine, triangle, rising ramp, note decay or kick envelope. LFO cycle and Strike source also follow modulation. A–D store module and modulation together.</p>
 <p><b>Rack.</b> Pitch, gate, Hold, EXT IN, Choke, notes, tempo, kick pattern, backing mix and monitoring stay independent of the stored sound.</p>
 <p><b>Graph.</b> Choose a block for its function, settings and a listening tap. Focus follows its inputs and sends. Modulation traces the note, gate and patched CV. Dotted routes are off. Values show base settings when stopped and include modulation during playback. A white dot marks a solo tap. Monitor changes also affect WAV export.</p>
@@ -3050,13 +3484,18 @@ $('guide').onclick=()=>{
   $('foundSettings').textContent=count===1?'1 setting':count+' settings';
   if(groups.getBoundingClientRect().top<search.getBoundingClientRect().bottom)groups.scrollIntoView();
  };
- $('parameterMap').querySelector('a').onclick=e=>{
+ $('guideSounds').onclick=findSound;
+ $('parameterMap').querySelector('a[href="#guideNotes"]').onclick=e=>{
   e.preventDefault();$('guideNotes').scrollIntoView();
  };
 };
-$('hold').onclick=()=>{P.hold=!P.hold;changed()};
-$('scene').innerHTML=scenes.map((s,i)=>`<option value="${i}">${s.name} · ${s.bpm} BPM</option>`).join('');
-$('scene').onchange=e=>{P.scene=+e.target.value;changed()};
+$('hold').onclick=()=>{if(inShot()){if(running)stop();return}P.hold=!P.hold;changed()};
+const sceneName=s=>s.once?'One shot · '+Math.round(s.notes[0][1]*100)+' ms':s.name+' · '+s.bpm+' BPM';
+scenes.forEach((s,i)=>$('scene').add(new Option(sceneName(s),i)));
+$('scene').onchange=e=>{
+ chooseScene(+e.target.value);changed();
+ if(inShot())setHint('Tap Hit to trigger or retrigger. Use the keys under Inputs to play different pitches. WAV saves the attack and its tail.');
+};
 $('clock').innerHTML='<i></i>'.repeat(16);
 for(let i=0;i<16;i+=4)$('clock').children[i].className='beat';
 let moduleRef=String(activeRecipe),modRef=moduleRef,modEdited=fixedShape;
@@ -3067,8 +3506,16 @@ function refSound(ref){
 function fillSounds(menu){
  const previous=menu.value;
  menu.replaceChildren();
- recipes.forEach(([name],i)=>menu.add(new Option(i===0&&menu.id==='modPreset'?'Init · No CV':name,i)));
- slots.forEach((s,i)=>{if(s)menu.add(new Option('Saved '+'ABCD'[i]+' · '+recipes[s.index][0],'slot'+i))});
+ let section;
+ function add(label,title,value){
+  if(section?.label!==label){
+   section=document.createElement('optgroup');section.label=label;menu.append(section);
+  }
+  section.append(new Option(title,value));
+ }
+ recipes.forEach(([name],i)=>add(programGroup(i),programNumber(i)+'  '+
+  (i===0&&menu.id==='modPreset'?'Init · No CV':name),i));
+ slots.forEach((s,i)=>{if(s)add('Saved','Saved '+'ABCD'[i]+' · '+recipes[s.index][0],'slot'+i)});
  if(previous)menu.value=previous;
 }
 function applyPart(ref,keys){
@@ -3084,7 +3531,12 @@ function loadModule(ref,both=$('follow').checked){
  if(both)applyPart(ref,modKeys);
  changed();
  const recipe=recipes[activeRecipe],scene=recipe[5].scene;
- const tip=scene!==undefined&&scene!==P.scene&&!ref.startsWith('slot')?'Try the '+scenes[scene].name+' pattern. ':'';
+ let tip='';
+ if(!ref.startsWith('slot')){
+  if(recipe[5].external)tip='Lower Strike to isolate EXT IN. ';
+  else if(recipe[5].hold&&!P.hold)tip='Try Hold for the full sweep. ';
+  else if(scene!==undefined&&scene!==P.scene)tip='Try the '+scenes[scene].name+' pattern. ';
+ }
  setHint((both?'Module and modulation loaded. ':'Modulation unchanged. Turn on Follow to load it. ')+tip+recipe[3]);
 }
 function loadMod(ref){
@@ -3097,7 +3549,7 @@ $('revert').onclick=()=>loadModule(moduleRef);
 $('modRevert').onclick=()=>loadMod(modRef);
 $('modPreset').onchange=e=>{$('follow').checked=false;loadMod(e.target.value)};
 $('follow').onchange=e=>{if(e.target.checked)loadMod(moduleRef)};
-$('reset').onclick=()=>{loadID++;releaseInput();inputProblem='';rackUI.holdPanel();P=patch();$('follow').checked=false;loadModule('0',true)};
+$('reset').onclick=()=>{priorInputs=null;loadID++;releaseInput();inputProblem='';rackUI.holdPanel();P=patch();$('follow').checked=false;loadModule('0',true)};
 $('rate').onchange=e=>{P.rate=e.target.selectedIndex;editMod()};
 $('strike').onchange=e=>{P.exciter=e.target.selectedIndex;editMod()};
 $('trim').oninput=e=>{P.trim=+e.target.value;$('db').textContent=unit(P.trim,' dB');edited=true;changed(true)};
@@ -3225,12 +3677,17 @@ function renderComparison(){
 // Audio engine shared by the worklet, the local fallback and offline tests.
 // Bank changes fade out the previous pattern before restarting at bar one.
 function player(){
- let active,queued=null,atten=1,take=null,written=0;
- function message({p,b,choke,record}){
+ let active,queued=null,atten=1,take=null,written=0,fire=0;
+ function message({p,b,choke,record,trigger}){
   if(choke){active?.choke();return}
-  if(record!==undefined){take=record?new Float32Array(record):null;written=0;return}
+  if(record!==undefined){
+   take=record&&!b?new Float32Array(record):null;written=0;
+   if(queued)queued.record=0;
+   if(!b)return;
+  }
+  if(trigger!==undefined)fire=trigger;
   if(!active)active=engine(p,b);
-  else if(b)queued={p,b};
+  else if(b)queued={p,b,record};
   else if(queued)queued.p=p;
   else active.update(p);
  }
@@ -3243,11 +3700,18 @@ function player(){
   }
   if(queued){
    for(let i=0;i<out.length;i++){atten=Math.max(0,atten-1/320);out[i]*=atten}
-   if(!atten){active.update(queued.p,queued.b);queued=null;atten=1}
+   if(!atten){
+    if(queued.b.score.once)active=engine(queued.p,queued.b);
+    else active.update(queued.p,queued.b);
+    // Arm live hit capture after the outgoing fade, before sample zero.
+    if(queued.record)take=new Float32Array(queued.record);
+    queued=null;atten=1;
+   }
   }
  }
  function info(){
   const data=active?.info();
+  if(data){data.trigger=fire;if(queued)data.ended=false}
   if(take&&written===take.length&&data){data.take=take;take=null}
   return data;
  }
@@ -3316,8 +3780,8 @@ function paintJacks(){
  $('chokeInfo').textContent=['Clears both tails','Choke on each kick','Choke on new notes','Edit the Choke lane below'][P.choke];
  $('chokeNow').disabled=!playing;
  if(!recording&&P.external===5){
-  $('save').textContent='Record 2 bars';$('save').disabled=!stream||!playing;
- }else if(!recording&&$('save').textContent==='Record 2 bars'){
+  $('save').textContent=inShot()?'Record hit':'Record 2 bars';$('save').disabled=!stream||!playing;
+ }else if(!recording&&$('save').textContent.startsWith('Record ')){
   $('save').textContent='↓ WAV';$('save').disabled=false;
  }
 }
@@ -3392,24 +3856,28 @@ function cancelRecording(){
  recording=false;playing?.send({record:0});$('save').disabled=false;
  $('save').textContent='↓ WAV';paintJacks();
 }
-let startTimer=0;
+let startTimer=0,trigger=0;
 const startWarning='Audio did not start. Tap Play again or use ↓ WAV to hear the loop.';
 function receive(data,id){
- if(id!==token)return;
+ if(id!==token||data.trigger!==trigger)return;
  if(startTimer){
   clearTimeout(startTimer);startTimer=0;transport();
   if($('hint').textContent===startWarning)setHint(recipes[activeRecipe][3]);
  }
  info=data;
  if(data.take&&recording){
-  download(wav(data.take),'Forge-Live.wav');
-  cancelRecording();setHint('Saved two bars of the live monitor.');
+  download(wav(data.take),inShot()?'Forge-Live-Hit.wav':'Forge-Live.wav');
+  cancelRecording();setHint(inShot()?'Saved the live hit.':'Saved two bars of the live monitor.');
  }
+ if(data.ended&&inShot())stop();
 }
-function sendPatch(){
+function sendPatch(retrigger=false){
  if(!playing)return;
- const bank=getBank(P.scene),b=playing.bank===bank?null:bank;
- playing.scene=P.scene;playing.bank=bank;playing.send({p:P,b});
+ const bank=getBank(P.scene),b=!retrigger&&playing.bank===bank?null:bank;
+ if(b)trigger++;
+ if(recording&&playing.scene!==P.scene)cancelRecording();
+ const record=recording&&b?.score.once?b.n:undefined;
+ playing.scene=P.scene;playing.bank=bank;playing.send({p:P,b,trigger,record});
 }
 function animate(t){
  if(!running)return;
@@ -3417,11 +3885,14 @@ function animate(t){
  frame=requestAnimationFrame(animate);
 }
 function transport(){
- $('play').setAttribute('aria-pressed',String(running));
- $('play').textContent=startTimer?'Starting…':running?'Stop':'Play loop';
- $('stagePlay').setAttribute('aria-pressed',String(running));
- $('stagePlay').lastElementChild.textContent=startTimer?'…':running?'Stop':'Loop';
- $('mobile').textContent=startTimer?'…':running?'■ Stop':'▶ Play';
+ const hit=inShot(),stoppable=running&&!hit;
+ $('hold').disabled=hit&&!running;
+ $('play').setAttribute('aria-pressed',String(stoppable));
+ $('play').textContent=startTimer?'Starting…':hit?'Hit '+keyName(scores[P.scene].key):running?'Stop':'Play loop';
+ $('stagePlay').setAttribute('aria-pressed',String(stoppable));
+ $('stagePlay').setAttribute('aria-label',hit?'Trigger one shot':running?'Stop loop':'Play loop');
+ $('stagePlay').lastElementChild.textContent=startTimer?'…':hit?'Hit':running?'Stop':'Loop';
+ $('mobile').textContent=startTimer?'…':hit?'▶ Hit':running?'■ Stop':'▶ Play';
 }
 function stop(){
  clearTimeout(startTimer);startTimer=0;
@@ -3441,7 +3912,7 @@ function playbackFailure(message){
  rackUI.readout('Audio stopped','Tap Loop to retry',6000);
 }
 async function toggle(){
- if(running){stop();return}
+ if(running){if(inShot())sendPatch(true);else stop();return}
  rackUI.readout(null);
  running=true;const id=++token;
  // Safari can leave resume() pending. Wait for the first processor block
@@ -3482,6 +3953,10 @@ document.addEventListener('pointerdown',e=>lastPointerButton=e.target.closest('b
 document.addEventListener('keydown',e=>{
  if(e.key==='Tab')lastPointerButton=null;
  if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||$('modal').open||$('scopeDialog').open||e.target.closest('input,select,[data-part],.blockNode'))return;
+ if(inShot()&&e.code.startsWith('Key')){
+  const index=shotLetters.indexOf(e.code.slice(3).toLowerCase());
+  if(index>=0){e.preventDefault();hitNote(index);return}
+ }
  if(e.code==='Space'&&(e.target.tagName!=='BUTTON'||lastPointerButton===e.target)){
   e.preventDefault();toggle();
  }
@@ -3491,14 +3966,18 @@ $('save').onclick=()=>{
  if(P.external===5){
   if(!stream||!playing||recording)return;
   recording=true;el.textContent='Recording…';el.disabled=true;
-  playing.send({record:getBank(P.scene).n});return;
+  if(inShot())sendPatch(true);
+  else playing.send({record:getBank(P.scene).n});
+  return;
  }
  el.disabled=true;el.textContent='Saving…';
  const code=core+'\nonmessage=e=>{const {p,score,sample}=e.data,b=wav(printLoop(p,backing(p.scene,score,sample)));postMessage(b,[b.buffer])};';
  const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
  const worker=new Worker(url);URL.revokeObjectURL(url);
  const done=()=>{worker.terminate();el.disabled=false;el.textContent='↓ WAV';paintJacks()};
- const file='Forge-'+scenes[P.scene].name+'-'+listenNames[P.monitor]+'.wav';
+ const single=inShot();
+ const file=single?'Forge-'+programNumber(activeRecipe)+'-'+keyName(scores[P.scene].key)+'-'+listenNames[P.monitor]+'.wav':
+  'Forge-'+scenes[P.scene].name+'-'+listenNames[P.monitor]+'.wav';
  worker.onerror=()=>{done();setHint('Export failed. Try another browser.')};
  worker.onmessage=e=>{
   download(e.data,file);done();
@@ -3512,8 +3991,9 @@ for(let midi=24;midi<=36;midi++)$('key').add(new Option(keyName(midi),midi));
 $('ruler').innerHTML=Array.from({length:32},(_,i)=>'<span>'+(i+1)+'</span>').join('');
 function commitScore(){
  const s=scores[P.scene],dirty=JSON.stringify(s)!==JSON.stringify(scenes[P.scene]);
- $('scene').options[P.scene].text=s.name+' · '+s.bpm+' BPM'+(dirty?' •':'');
+ $('scene').options[P.scene].text=sceneName(s)+(dirty?' •':'');
  banks.delete(P.scene);changed();
+ if(s.once){setHint('One shot · '+keyName(s.key)+' · '+Math.round(s.notes[0][1]*100)+' ms gate. Tap Hit to replay.');return}
  setHint('Pattern '+s.name+' · '+s.bpm+' BPM · '+s.notes.length+' notes · '+s.kick.length+' kick hits'+(running?' · Restarting at bar 1.':''));
 }
 $('bpm').onchange=e=>{
@@ -3527,12 +4007,14 @@ $('kickType').onchange=e=>{scores[P.scene].patch=e.target.selectedIndex;commitSc
 $('undoScore').onclick=()=>{scores[P.scene]=structuredClone(scenes[P.scene]);commitScore()};
 $('editNotes').onclick=()=>editNote(0);
 function toggleKick(step){
+ if(inShot())return;
  const s=scores[P.scene];
  if(s.kick.includes(step))s.kick=s.kick.filter(x=>x!==step);
  else{s.kick.push(step);s.kick.sort((a,b)=>a-b)}
  commitScore();
 }
 function editNote(step){
+ if(inShot())return;
  const s=scores[P.scene];
  modal('Notes · '+s.name,`<p>Pick a sixteenth to insert or edit a note. Inserting a note shortens the preceding one if they overlap.</p>
   <div id="noteSteps" aria-label="Note starts"></div>
@@ -3602,8 +4084,43 @@ function requestTrace(bank){
  $('timeline').setAttribute('aria-busy','true');
  traceWorker.postMessage({id:++traceID,p:P,b:bank});
 }
+const shotLetters='awsedftgyhujk';
+function hitNote(i){
+ const s=scores[shotScene];
+ if(!inShot())return;
+ if(s.key!==24+i){s.key=24+i;commitScore();if(running)return}
+ toggle();
+}
+for(let i=0;i<shotLetters.length;i++){
+ const key=document.createElement('button');
+ key.textContent=keyName(24+i);key.title=shotLetters[i].toUpperCase();
+ if([1,3,6,8,10].includes(i))key.className='accidental';
+ key.onclick=()=>hitNote(i);$('shotKeys').append(key);
+}
+$('shotGate').onchange=e=>{
+ const x=e.target,s=scores[shotScene];
+ if(!inShot()||!x.value||!x.validity.valid){x.value=Math.round(s.notes[0][1]*100);return}
+ s.notes[0][1]=x.valueAsNumber/100;commitScore();
+};
+function dockShotKeys(){
+ const pad=$('shotPad'),gate=$('gateLabel');
+ const dock=inShot()&&document.documentElement.classList.contains('fullRack');
+ if(dock&&pad.parentElement!==$('rackBar')){
+  pad.prepend(gate);$('rackBar').append(pad);
+ }else if(!dock&&pad.parentElement===$('rackBar')){
+  $('tempoLabel').before(gate);$('scoreScroll').before(pad);
+ }
+}
 function paintSequence(){
+ dockShotKeys();
  const s=scores[P.scene];
+ $('inputSpan').textContent=s.once?' / One shot':' / 2 bars';
+ $('gateLabel').hidden=$('shotPad').hidden=!s.once;
+ $('tempoLabel').hidden=$('seqHelp').hidden=!!s.once;
+ if(s.once){
+  if(document.activeElement!==$('shotGate'))$('shotGate').value=Math.round(s.notes[0][1]*100);
+  press('shotKeys',s.key-24);
+ }
  $('bpm').value=s.bpm;$('key').value=s.key;
  $('register').selectedIndex=s.oct;$('kickType').selectedIndex=s.patch;
  $('undoScore').disabled=JSON.stringify(s)===JSON.stringify(scenes[P.scene]);
@@ -3679,6 +4196,7 @@ function drawLanes(){
  hits.innerHTML='<span>KICK<small>Triggers</small></span><div id="hits"></div>';$('lanes').append(hits);
  for(let i=0;i<32;i++){
   const b=document.createElement('button');b.setAttribute('aria-label','Kick step '+(i+1));
+  if(s.once)b.disabled=true;
   b.setAttribute('aria-pressed',String(s.kick.includes(i)));b.onclick=()=>toggleKick(i);$('hits').append(b);
  }
  if(P.choke){
@@ -4202,6 +4720,7 @@ const rackUI=(()=>{
     '<div>'+detail+'.<small>'+options+(patch?' &nbsp; / &nbsp; '+patch:'')+'</small></div><output>'+value+'</output></div>';
   }).join('')+'</section>').join('');
   return `<div id="parameterMap">
+   <p><a id="guideSounds" href="#sounds">Browse all 128 sounds</a> · Search by instrument, number, waveform or CV route.</p>
    <p><b>Three sound pages and PLAY.</b> Read each row from encoder 1 to 5. Hold <b>SHIFT</b> for the gold assignments, or tap to lock and tap again to release. On PLAY it makes turns finer.</p>
    <div class="encoderGuide"><div class="guideRow"><strong>KEY</strong><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>${head}</div>
    <p>Turn <b>WAVE 5</b> for phase distortion. Press it to switch between A and B. Zero is clean. Start with a sine and turn left for a square-like wave or right for a saw-like wave.</p>
@@ -4547,7 +5066,7 @@ const rackUI=(()=>{
    large.drawImage($('lcd'),0,0);
    $('scopeLarge').setAttribute('aria-label',$('lcd').getAttribute('aria-label')+(wave?' · Tap a waveform to freeze and measure. Use arrows to move the cursor.':''));
    $('freeze').hidden=!wave;$('freeze').textContent=frozen?'Release':'Freeze';
-   $('scopePlay').textContent=running?'Stop':'Play loop';
+   $('scopePlay').textContent=inShot()?'Hit':running?'Stop':'Play loop';
    $('scopeView').textContent='View · '+views[view];
    if(!frozen)$('measure').textContent=wave?'21.33 ms  ·  Tap a trace to inspect':view===ROUTES?'Activity · modulation, wet return, saturation change and noise':'';
   }
@@ -4668,7 +5187,7 @@ const rackUI=(()=>{
    bare=$('plate').classList.contains('bare');
    if(bare)$('barePanel').click();
    expand.hidden=!available();
-   root.classList.add('fullRack');
+   root.classList.add('fullRack');dockShotKeys();
    window.scrollTo(0,0);
    fitStage(true);resize.observe($('plate'));
    rail.setAttribute('aria-label','Instrument. Drag knobs up or right to increase.');
@@ -4677,7 +5196,7 @@ const rackUI=(()=>{
    if(!inStage())return;
    automatic=false;
    menu(false);resize.disconnect();
-   root.classList.remove('fullRack');fitStage(false);
+   root.classList.remove('fullRack');dockShotKeys();fitStage(false);
    if(bare)$('barePanel').click();
    rail.setAttribute('aria-label',railLabel);
    rail.scrollLeft=priorLeft*(rail.scrollWidth-rail.clientWidth);
@@ -4770,6 +5289,7 @@ const rackUI=(()=>{
   $('toGraph').onclick=()=>layout(true,true);
   layout(location.hash!=='#editor',location.hash==='#graph'||wiringDemo);
   if(pdDemo||demoIndex>=0)setHint(recipes[activeRecipe][3]);
+  if(inShot())setHint('Tap Hit to trigger a single note. Play other pitches under Inputs or change Gate to set the length.');
   if(panelDemo)setHint(recipes[activeRecipe][3]+' Drag a lever to change routes.');
   if(wiringDemo)setHint('Split pulse with four routing changes. Module Reload restores the factory connections.');
   if(innerWidth<680&&active)$('goScreen').click();
@@ -4781,6 +5301,7 @@ const rackUI=(()=>{
 
 art();buildSwitches();makeTaps();rackUI.init();changed();
 if(location.hash==='#guide')$('guide').click();
+if(location.hash==='#sounds')findSound();
 </script>
 </body>
 </html>

@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 const file=f=>new URL(f,import.meta.url);
 const html=readFileSync(file('../forge.html'),'utf8');
 const core=html.split('<script id="core">')[1].split('</script>')[0];
 const recipesText='const recipes=['+html.split('const recipes=[')[1].split('let P=applyRecipe')[0];
-const {patch,scenes,control,backing,engine,SR,printLoop,wav,recipes,applyRecipe}=Function(core+recipesText+';return {patch,scenes,control,backing,engine,SR,printLoop,wav,recipes,applyRecipe}')();
+const {patch,scenes,control,backing,engine,SR,printLoop,wav,recipes,applyRecipe,listeningPatch}=Function(core+recipesText+';return {patch,scenes,control,backing,engine,SR,printLoop,wav,recipes,applyRecipe,listeningPatch}')();
 const {oscillatorWave,pmSource,cvDestinations,SHAPE_B,PM_WAVE,BANK_A,BANK_B,bankWave,waveNames,bankReader}=Function(core+';return {oscillatorWave,pmSource,cvDestinations,SHAPE_B,PM_WAVE,BANK_A,BANK_B,bankWave,waveNames,bankReader}')();
 const chimere=readFileSync(file('../chimere.html'),'utf8');
 assert.equal(core.split('/* begin classic */')[1].split('/* end classic */')[0],chimere.split('/* begin classic */')[1].split('/* end classic */')[0]);
@@ -271,7 +272,30 @@ assert(rms(stemsFor(sustained,bank)[1].subarray(24000))>.01);
 assert(rms(stemsFor(burst,bank)[1].subarray(24000))<1e-10);
 console.log(control.length+' controls · both feedback tails · phase reset · noise contour · five external inputs');
 const scan=process.argv.includes('--meter');
-const demos=new Map();
+const demos=new Map(),extended=new Map();
+assert.equal(all.length,16);
+assert.equal(all.filter(b=>b.score.once).length,1);
+for(const {score:s} of all){
+ assert(s.key>=24&&s.key<=36&&s.bpm>=80&&s.bpm<=320);
+ assert(s.kick.every(k=>Number.isInteger(k)&&k>=0&&k<32));
+ let end=0;
+ for(const [start,len] of s.notes){
+  assert(Number.isInteger(start)&&start>=end&&len>0&&start+len<=32,s.name);
+  end=start+len;
+ }
+}
+assert.equal(recipes.length,128);
+assert.equal(new Set(recipes.map(r=>r[0])).size,128);
+const factory=recipes.map((_,i)=>from(i));
+for(const [i,p] of factory.entries()){
+ for(const [j,target] of factory.entries()){
+  if(i===j)continue;
+  assert.deepEqual(applyRecipe(structuredClone(p),j),target);
+ }
+}
+for(const j of cvDestinations)assert(factory.some(p=>p.cv[j]),control[j][0]);
+for(const j of control.keys())assert(factory.some(p=>p.knobs[j]!==factory[0].knobs[j]),control[j][0]);
+console.log('All 16,256 ordered patch loads match · all 47 controls and 38 CV destinations used');
 let max=0,worstTP=-Infinity,count=0;
 for(let i=0;i<recipes.length;i++){
  const p=from(i);
@@ -279,7 +303,16 @@ for(let i=0;i<recipes.length;i++){
  assert(Number.isInteger(p.trim*2)&&Math.abs(p.trim)<=16);
  assert(Number.isInteger(p.rate)&&p.rate>=0&&p.rate<=4);
  assert([0,1,2].includes(p.exciter));
- const [,,routes,,,{slug,scene}]=recipes[i];
+ const [,,routes,,,{slug,scene,group,external=0}]=recipes[i];
+ assert(Object.values(p.wiring).every(v=>[0,1,2].includes(v)));
+ assert([0,1,2,3].includes(external));
+ if(external){
+  // Strike is the only second send. A disconnected jack with Strike
+  // down must leave silence. With a signal it must pass the effect.
+  const isolated=from(i);isolated.knobs[11]=0;isolated.scene=scene;
+  assert.equal(peak(capture(isolated,32000)[4]),0);
+  assert(peak(capture({...isolated,external},32000)[4])>.001);
+ }
  assert.equal(p.cv.filter(Boolean).length,routes.length);
  for(const [id,source,depth] of routes){
   assert(cvDestinations.includes(id));
@@ -287,20 +320,41 @@ for(let i=0;i<recipes.length;i++){
   assert(Number.isInteger(depth)&&Math.abs(depth)<=100);
  }
  if(slug){
-  assert(!demos.has(slug)&&scenes[scene]);
-  demos.set(slug,{...p,scene,monitor:1});
+  assert(!demos.has(slug)&&!extended.has(slug)&&scenes[scene]);
+  (group?extended:demos).set(slug,listeningPatch(i));
  }
  p.knobs.forEach((v,j)=>assert(v>=control[j][1]&&v<=control[j][2]));
  let upper;
  for(const [scene,bank] of all.entries()){
-  const x=new Float32Array(bank.n);p.scene=scene;engine(p,bank).step(x);
-  const a=peak(x);assert(a>.05&&a<=.876);max=Math.max(max,a);count++;
+  const x=new Float32Array(bank.n);p.scene=scene;
+  const single=bank.score.once;
+  p.monitor=single?1:0;
+  const unit=engine(p,bank);
+  unit.step(x);
+  if(single){
+   assert(unit.info().ended);
+   const more=new Float32Array(4096).fill(1);unit.step(more);
+   assert.equal(peak(more),0);
+   const saved=printLoop(p,bank);
+   assert(saved.length<=x.length&&equal(saved,x.subarray(0,saved.length)),recipes[i][0]);
+  }
+  const a=peak(x);assert(a>(single ? .002 : .05)&&a<=.876,recipes[i][0]+' scene '+scene+' peak '+a);max=Math.max(max,a);count++;
+  // Verify the ordinary disconnected Rack as well as each processor's
+  // suggested input. Trim against the same source used in its audition.
+  if(external){
+   const connected=new Float32Array(bank.n);
+   engine({...p,external},bank).step(connected);
+   assert(peak(connected)>(single ? .002 : .05)&&peak(connected)<=.876);
+   if(scan){
+    const tp=meter(connected)[1];assert(tp<0,recipes[i][0]+' connected '+scene+' '+tp);worstTP=Math.max(worstTP,tp);
+   }
+  }
   if(scan){
-   const tp=meter(x)[1];assert(tp<0);worstTP=Math.max(worstTP,tp);
+   const tp=meter(x)[1];assert(tp<0,recipes[i][0]+' scene '+scene+' '+tp);worstTP=Math.max(worstTP,tp);
    if(!scene){
     const y=new Float32Array(bank.n);
-    engine({...p,monitor:6},bank).step(y);
-    upper=meter(y)[0];assert(Math.abs(upper+22)<1);
+    engine({...p,monitor:6,external},bank).step(y);
+    upper=meter(y)[0];assert(Math.abs(upper+22)<1,recipes[i][0]+' DnB '+upper);
    }
   }
  }
@@ -312,7 +366,7 @@ for(const edge of [1,2]){
  const e=engine(p,bank),x=new Float32Array(bank.n);e.step(x);
  assert(peak(x)<=.876);
 }
-console.log(count,'starter mixes · peak',max.toFixed(5),scan?worstTP+' dBTP':'');
+console.log(count,'pattern and hit renders · peak',max.toFixed(5),scan?worstTP+' dBTP':'');
 // Hold a single pitch to isolate the kick envelope and the clocked wobble
 // from any rhythm in the note pattern. Measure Upper on the second beat.
 for(const slug of ['backdraft','jaw-lock']){
@@ -360,6 +414,42 @@ if(scan||process.argv.includes('--write')){
  }
  console.log((length/SR).toFixed(2)+' seconds of new sounds');
  if(process.argv.includes('--write'))writeFileSync(file('../media/forge-contrasts.wav'),wav(contrasts));
+}
+
+// All extended sounds use their listening-link setup. A short sampler
+// includes three contrasting examples from each family.
+const sampler=['underpass','vespers','pressure-valve','launch-rail','two-tone','glass-floor',
+ 'high-water','arc-flash','solvent','water-tower','talkback','black-box'];
+assert.equal(extended.size,100);
+assert.equal(demos.size,8);
+const audio=new Set(),clips=new Map();
+for(const [slug,p] of extended){
+ const take=printLoop(p,all[p.scene]);
+ assert(peak(take)>.02&&peak(take)<=.876,slug);
+ audio.add(createHash('sha256').update(wav(take)).digest('hex'));
+ if(scan||process.argv.includes('--write')){
+  const [lufs,tp]=meter(take);
+  assert(tp<0&&lufs>-30&&lufs<-12,slug+' '+lufs+' LUFS '+tp+' dBTP');
+  if(sampler.includes(slug)){
+   const gain=10**((-22-lufs)/20);
+   const matched=take.map(x=>x*gain);
+   const [level,peakDB]=meter(matched);
+   assert(peak(matched)<1&&Math.abs(level+22)<.2&&peakDB<0,slug);
+   clips.set(slug,matched);
+  }
+ }
+}
+assert.equal(audio.size,100);
+if(clips.size){
+ const gap=Math.round(.12*SR);
+ const mix=new Float32Array(sampler.reduce((n,slug)=>n+clips.get(slug).length+gap,0)-gap);
+ let offset=0;
+ for(const slug of sampler){
+  console.log((offset/SR).toFixed(2)+' s',slug);
+  mix.set(clips.get(slug),offset);offset+=clips.get(slug).length+gap;
+ }
+ console.log((mix.length/SR).toFixed(2)+' s sampler');
+ if(process.argv.includes('--write'))writeFileSync(file('../media/forge-128.wav'),wav(mix));
 }
 
 // Two routing patches through Upper on the same DnB pattern, at their saved trims.

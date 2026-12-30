@@ -40,6 +40,12 @@ const assert=require('node:assert/strict');
   await audible();
   await page.click('#hold');await page.check('#follow');
   const sounds=await page.locator('#recipe option').count();
+  assert.equal(sounds,128);
+  for(const id of ['recipe','modPreset','reference']){
+   assert.deepEqual(await page.locator('#'+id+' optgroup').evaluateAll(groups=>
+    groups.map(g=>[g.label,g.children.length])),[
+    ['Originals',28],['Atmospheres',25],['Transitions',25],['Hardcore leads',25],['Processors',25]]);
+  }
   for(let i=0;i<sounds;i++){
    await page.selectOption('#recipe',String(i));
    await page.waitForFunction(i=>activeRecipe===i&&P.knobs.every((v,n)=>v===recipes[i][1][n]),i);
@@ -81,7 +87,7 @@ const assert=require('node:assert/strict');
   await page.click('#store');await group('slots',0);
   await page.selectOption('#recipe','3');await group('slots',0);
   assert(await page.evaluate(()=>activeRecipe===2&&P.cv[17]===2));
-  for(let i=0;i<7;i++){
+  for(let i=0;i<15;i++){
    await page.selectOption('#scene',String(i));
    await page.waitForFunction(i=>playing.scene===i&&info.pos<.5,i);
    await audible();
@@ -110,16 +116,23 @@ const assert=require('node:assert/strict');
   await page.tap('#zoom');assert(await page.evaluate(()=>document.querySelector('.viewport').scrollLeft>0));
   await page.tap('#mobile');
   // Listening links recall a complete sound and a suggested pattern once.
-  const demos=await page.evaluate(()=>recipes.flatMap((r,index)=>r[5].slug?[{index,...r[5]}]:[]));
-  assert.equal(demos.length,8);
-  for(const {index,slug,scene} of demos){
+  const demos=await page.evaluate(()=>recipes.flatMap((r,index)=>{
+   const {slug,scene=0,hold=false,external=0}=r[5];
+   const setup={index,scene,hold,external};
+   const examples=[{...setup,hash:programNumber(index)}];
+   if(slug)examples.push({...setup,hash:slug});
+   return examples;
+  }));
+  assert.equal(demos.length,236);
+  const player=pathToFileURL(join(__dirname,'../forge.html')).href;
+  for(const {index,hash,scene,hold,external} of demos){
    await page.goto('about:blank');
-   await page.goto(pathToFileURL(join(__dirname,'../forge.html')).href+'#'+slug);
+   await page.goto(player+'#'+hash);
    assert(await page.evaluate(i=>activeRecipe===i&&$('follow').checked&&!running&&
     $('recipe').value===String(i)&&$('modPreset').value===String(i)&&
-    $('reference').querySelector('option[value="'+i+'"]')?.text===recipes[i][0],index),slug);
-   assert.deepEqual(await page.evaluate(()=>P),await page.evaluate(({index,scene})=>
-    ({...applyRecipe(patch(),index),monitor:1,scene}),{index,scene}),slug);
+    $('reference').querySelector('option[value="'+i+'"]')?.text.endsWith(recipes[i][0]),index),hash);
+   assert.deepEqual(await page.evaluate(()=>P),await page.evaluate(({index,scene,hold,external})=>
+    ({...applyRecipe(patch(),index),monitor:1,scene,hold,external}),{index,scene,hold,external}),hash);
   }
   // Changing the module alone keeps the modulation. Changing modulation
   // alone keeps the new controls. Both keep the selected pattern.
@@ -128,14 +141,14 @@ const assert=require('node:assert/strict');
   const original=await page.evaluate(()=>P);
   await page.selectOption('#recipe','20');
   const changed=await page.evaluate(()=>P);
-  for(const key of ['cv','depth','rate','exciter','scene'])assert.deepEqual(changed[key],original[key]);
+  for(const key of ['cv','depth','rate','exciter','scene','external','hold'])assert.deepEqual(changed[key],original[key]);
   await page.selectOption('#modPreset','23');
   const hybrid=await page.evaluate(()=>P);
-  for(const key of ['knobs','muted','trim','wiring','scene'])assert.deepEqual(hybrid[key],changed[key]);
+  for(const key of ['knobs','muted','trim','wiring','scene','external','hold'])assert.deepEqual(hybrid[key],changed[key]);
   assert.equal(hybrid.exciter,1);assert.equal(hybrid.rate,1);
   await page.check('#follow');
-  assert.deepEqual(await page.evaluate(()=>P),await page.evaluate(scene=>
-   ({...applyRecipe(patch(),20),scene,monitor:1}),original.scene));
+  assert.deepEqual(await page.evaluate(()=>P),await page.evaluate(({scene,external,hold})=>
+   ({...applyRecipe(patch(),20),scene,monitor:1,external,hold}),original));
   console.log(demos.length+' listening links and independent module, modulation and pattern recall passed');
   // Exercise the iPhone media route on a fresh context. Check the order on
   // the user gesture, before audio can start, and release it again on Stop.
@@ -176,6 +189,6 @@ const assert=require('node:assert/strict');
   await page.tap('#play');
   console.log('Mobile media session on first tap and restart, release on Stop, stalled startup and read-only session passed');
   assert.deepEqual(errors,[]);
-  console.log('Chrome passed · worklet signal, 22 controls, taps, bypasses, all 17 editor jacks, storage, WAV, 7 patterns, touch, 12 widths');
+  console.log('Chrome passed · worklet signal, 22 controls, taps, bypasses, all 17 editor jacks, storage, WAV, 15 patterns, touch, 12 widths');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

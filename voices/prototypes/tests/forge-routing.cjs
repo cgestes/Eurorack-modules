@@ -122,7 +122,7 @@ async function screenTest(page,url){
   assert(await page.isChecked('#follow'));
  };
  await visit('#panel');
- assert.match(await page.getAttribute('#lcd','aria-label'),/^Routes · PATH · Industrial · Arc weld.*Cross feedback/);
+ assert.match(await page.getAttribute('#lcd','aria-label'),/^Routes · PATH · 018 Industrial · Arc weld.*Cross feedback/);
  if(process.argv.includes('--write')){
   await page.screenshot({path:join(__dirname,'../media/forge-panel-routes.png'),clip:{x:0,y:0,width:1440,height:888}});
  }
