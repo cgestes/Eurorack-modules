@@ -249,7 +249,10 @@ function drawFace(focusIndex){
    return '<article data-size="'+hp+'" style="'+style+'"><div class="well">'+plate+'</div><div class="facts">'+facts(q)+'</div></article>';
  }).join('');
  document.querySelectorAll('#device .well').forEach((el,i)=>el.scrollLeft=priorScroll[i]||0);
- if(matrixActive())routeClearance();
+ if(matrixActive()){
+   routeClearance();
+   if(document.documentElement.classList.contains('stage'))fitStage();
+ }
  const muted=Array.from(letters).filter((l,i)=>!p.on[i]);
  $('#unmute').hidden=blendActive()||!muted.length;
  $('#unmute').textContent='Unmute '+muted.join(' + ');

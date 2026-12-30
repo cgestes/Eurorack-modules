@@ -1,6 +1,6 @@
 # BAMBAM · 64 HP kick reanimator
 
-**[Play fullscreen on a phone](https://cgestes.github.io/Eurorack-modules/prototypes/percussion/bambam-widths.html?fullscreen=1)** · Turn sideways and tap **Loop**. Drag knobs vertically or horizontally. The toolbar shows the control and its value. Tap **Exit** to return to the panel options without stopping playback.
+**[Play fullscreen on a phone](https://cgestes.github.io/Eurorack-modules/prototypes/percussion/bambam-widths.html?fullscreen=1)** · Turn sideways and tap **Loop** beside Width. Drag knobs vertically or horizontally to see their values over the jacks. Tap **More** for patches, volume and **Exit**. The loop keeps playing when you leave fullscreen.
 
 [Play BAMBAM](../../prototypes/bambam-widths.html) · [Interactive signal flow](../../prototypes/bambam-64-flow.html) · [Full-size panel](panels/output/pdf/BAMBAM-Matrix.pdf) · [64 HP hardware review](panels/README.md#64-hp-hardware-review) · [Earlier Fracas guide](../fracas/README.md) · [A0.1 bench schematics](../../shared/bambam/A0/README.md)
 
@@ -31,6 +31,8 @@ The [public kick instrument](https://bambam-kick.cedric-gestes.chatgpt.site) ser
 **Start with [Reanimated in the editor](../../prototypes/bambam-plus.html#reanimated) or [the B Side page on Core](../../prototypes/bambam-fracas.html#reanimated).** Press Loop. Turn B Widen down and bring it back while moving B Side Drive. Compare with Mono. The 49 Hz bass stays centered while the upper harmonics spread. [Single hit](audio/reanimated.wav) · [Frenchcore and four stereo comparisons](audio/side-comparison.wav) · [Settings and signal path](docs/PLUS.md#side-bank)
 
 ## One 64 HP instrument
+
+**Spread** pans the extra voices in each layer's stack. **Widen** also works on a single voice. Both feed the dry stereo mix. B OUT and the sends to Fold and Grind carry the mono centre. Turn B to 100% Dist and its Spread and Widen fade out. **FX Detune** can still widen the returns. The clean sub stays centred.
 
 **[Compare three stereo paths](../../prototypes/bambam-stereo.html)** · [Phone audio](https://cgestes.github.io/Eurorack-modules/prototypes/percussion/bambam-stereo.html?audio=phone) · [36-second audio comparison](https://cgestes.github.io/Eurorack-modules/prototypes/percussion/media/bambam-stereo.m4a)
 

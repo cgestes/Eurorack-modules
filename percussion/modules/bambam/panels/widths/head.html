@@ -133,7 +133,7 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
 #device article[data-orientation=matrix] .face{display:block}
 /* Keep the same SVG, transport and patch editor alive across rotations. */
 .patchBar,.patchName{display:contents}
-#showStage,.stageOnly,#turnHint,#playingValue{display:none}
+#showStage,.stageOnly,#turnHint,#stageKeys,#playingValue{display:none}
 #showStage svg,.stageOnly svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9}
 @media screen{
  html:not(.stage) body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -148,56 +148,83 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
  .stage main{
    position:fixed;inset:0;width:100%;height:100vh;height:100dvh;margin:0;
    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-   display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr);
+   display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);
    color:#f6f2e7;background:#101112;color-scheme:dark;-webkit-text-size-adjust:100%;
  }
- .stage main>:not(.toolbar,.rack,#turnHint),.stage .toolset>button:not(#mono,.stageOnly),.stage #device .total{display:none}
- .stage .row.toolbar{flex-wrap:nowrap;gap:8px;padding:4px 8px;min-width:0;background:#191c1e;border-bottom:1px solid #333739;border-radius:0}
+ .stage main>:not(.toolbar,.rack,#turnHint),.stage .toolset>button:not(.stageOnly),.stage #device .total,.stage #repeat{display:none}
+ .stage .row.toolbar{
+   display:none;grid-area:1/1;place-self:end center;z-index:4;
+   width:min(69%,196dvh,760px);transform:translateX(20%);margin-bottom:3dvh;
+   gap:7px;flex-wrap:nowrap;padding:6px;min-width:0;background:#171b1b;
+   border:1px solid #797359;border-radius:10px;box-shadow:0 4px 22px #000b;
+ }
+ .stage.stageMenu .row.toolbar{display:flex}
  .stage .toolbar :is(.transport,.toolset){display:contents}
  .stage .toolbar :is(button,select){min-height:40px;min-width:40px;background:#282c2e;border:1px solid #424749;color:#f7f4ed;font-size:14px;padding:0 11px;touch-action:manipulation}
  .stage .toolbar :is(button,select):focus-visible{outline-color:#ffc664}
  .stage .toolbar button:active{background:#393f40}
- .stage .toolbar #repeat{order:-1;background:#f3be62;color:#171613;border:0;min-width:80px;font-weight:750}
- .stage .toolbar #repeat[aria-pressed=true]{background:#ff9174}
  .stage .patchBar,.stage .patchName,.stage .stageOnly:not([hidden]){display:flex;align-items:center;justify-content:center;gap:6px}
  .stage .patchBar{flex:1;min-width:0;max-width:570px;gap:0}
  .stage .patchName{flex:1;min-width:0;position:relative;background:#24282a;border-block:1px solid #424749;height:40px}
  .stage #preset{flex:1;width:0;min-width:0;max-width:none;padding-inline:8px 4px;min-height:38px;border:0;background:transparent;font-size:16px;border-radius:0}
  .stage #preset option,.stage #preset optgroup{background:#24282a}
  .stage #tempo{display:block;color:#a6cfc6;white-space:nowrap;font-size:11px;padding:0 10px 0 6px}
- .stage #playingValue:not([hidden]){position:absolute;inset:0;background:#162824;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 9px;pointer-events:none;color:#b1e6d9;font-size:14px}
+ .stage #playingValue:not([hidden]){
+   position:absolute;bottom:4%;left:50%;transform:translateX(-50%);
+   display:flex;align-items:center;gap:15px;max-width:82%;padding:8px 13px;
+   pointer-events:none;color:#c1ede2;font-size:14px;background:#10211ff5;
+   border:1px solid #54716c;box-shadow:0 2px 8px #0009;border-radius:7px;
+ }
  .stage #playingValue>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .stage #playingValue b{color:#ffd27c;font:600 14px var(--mono);flex-shrink:0;max-width:55%}
  .stage .patchBar button{font:24px/1 Arial;padding:0;border-radius:5px 0 0 5px}
  .stage .patchBar #nextPatch{border-radius:0 5px 5px 0}
  .stage .toolbar label{margin:0 4px;color:#c5cfcd;font-weight:600}
  .stage #vol{accent-color:#efbf6b;width:clamp(70px,12vw,140px);margin:0;height:36px}
- .stage #mono[aria-pressed=true]{background:#8ad6be;color:#131b1c}
  .stage #expandStage{padding:0}
  .stage #exitStage{background:transparent}
- .stage .rack{container-type:size;display:grid;place-items:center;overflow:hidden;padding:0;min-height:0;grid-template-columns:100%;grid-template-rows:100%}
- .stage #device{width:100%;width:min(100%,calc(100cqh * 324.82 / 128.5));height:100%;display:block}
+ .stage .rack{grid-area:1/1;container-type:size;display:grid;place-items:center;overflow:hidden;padding:0;min-height:0;grid-template-columns:100%;grid-template-rows:100%}
+ .stage #device,.stage #stageKeys{grid-area:1/1;width:100%;height:100%;width:min(100%,295cqh);height:min(100%,54cqw);display:block}
  .stage #device :is(article.paired,.well,.pair,svg.face){width:100%;height:100%;min-width:0;display:block;padding:0;overflow:hidden;box-shadow:none;background:none;border-radius:0}
  .stage #device .control[role=slider]{touch-action:none}
+ .stage #device [aria-label="Mono check"]{visibility:hidden;pointer-events:none}
+ .stage #stageKeys{position:relative;z-index:2;pointer-events:none;container-type:size}
+ .stagePair{display:flex;position:absolute;right:.4%;top:56.2%;width:9.25%;height:15.4%}
+ .stagePair button{
+   display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.65cqh;
+   flex:1;padding:0;min-width:0;min-height:0;pointer-events:auto;touch-action:manipulation;
+   border:0;background:transparent;color:#ffe7b0;font:700 clamp(7px,1.08cqw,14px)/1 Arial,sans-serif;
+   text-transform:uppercase;letter-spacing:.03em;
+ }
+ .stagePair svg{display:block;width:min(3.75cqw,9.5cqh);aspect-ratio:1;border-radius:50%;box-shadow:0 2px 3px #0008,inset 0 0 0 1px #fff3;fill:#241d12;background:#f2c168}
+ #stageMore svg{background:#282828;fill:#f4efe4;border:1px solid #b0aca1}
+ #stageMore[aria-expanded=true] svg{background:#94dcc8;fill:#142224;border-color:#94dcc8}
+ #stagePlay[aria-pressed=true] svg{background:#ff926e}
+ #stagePlay[aria-pressed=false] rect,#stagePlay[aria-pressed=true] path{display:none}
+ .stagePair button:focus-visible{outline-color:#f2c168}
+ /* Earlier 64 HP layouts leave a column between the screen and jacks. */
+ .stage #stageKeys.alt .stagePair{left:24.7%;right:auto;top:73%;width:4%;height:26%;flex-direction:column}
+ .alt .stagePair svg{width:min(3.5cqw,8cqh)}
  @media(max-width:745px){
    .stage #tempo{display:none}
-   .stage .row.toolbar{gap:5px;padding-inline:4px}
+   .stage .row.toolbar{gap:5px;padding:4px}
    .stage #vol{width:68px}
    .stage #exitStage svg{display:none}
  }
  @media(max-width:590px){
    .stage .toolbar label{font-size:0;gap:0;margin:0}
    .stage #vol{width:58px}
-   .stage #repeat,.stage .toolbar :is(button,select){padding-inline:6px;font-size:12px}
-   .stage .toolbar #repeat{min-width:62px}
-   .stage #playingValue:not([hidden]){font-size:12px;padding-inline:4px;flex-direction:column;justify-content:center;gap:1px}
-   .stage #playingValue>*{max-width:100%}
+   .stage .toolbar :is(button,select){padding-inline:6px;font-size:12px}
+   .stage #playingValue:not([hidden]){font-size:12px}
  }
  @media(orientation:portrait){
-   .stage main{grid-template-rows:auto 1fr auto 1fr}
-   .stage #turnHint{display:block;grid-row:2;align-self:end;text-align:center;padding:12px 4px 18px;color:#e3c18a}
-   .stage .rack{width:100%;aspect-ratio:324.82 / 128.5}
-   .stage .row.toolbar{flex-wrap:wrap}
+   .stage main{grid-template-rows:1fr auto 1fr}
+   .stage #turnHint{display:block;grid-row:1;align-self:end;text-align:center;padding:12px 4px 18px;color:#e3c18a}
+   .stage .rack{grid-row:2;width:100%;aspect-ratio:2/1;overflow:visible}
+   .stage .row.toolbar{grid-row:3;align-self:start;margin:58px 0 0;transform:none;width:96%;flex-wrap:wrap;justify-content:center}
+   .stage #stageKeys .stagePair,.stage #stageKeys.alt .stagePair{top:100%;left:auto;right:25%;width:50%;height:56px;flex-direction:row}
+   .stage #stageKeys .stagePair button{flex-direction:row;gap:6px;font-size:11px}
+   .stage #stageKeys .stagePair svg{width:30px}
    .stage .patchBar{order:-2;flex:1 0 100%;max-width:none}
    .stage #vol{width:22vw}
  }

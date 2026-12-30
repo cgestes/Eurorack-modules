@@ -1,23 +1,61 @@
+// Spread the rows across the available height. Counter-scale each shaft,
+// key and socket around its own centre so it stays round. Only the live
+// SVG changes. The physical drawing and printed panel stay at 1:1.
+function fitStage(){
+ const face=$('#device svg.face');
+ if(!face)return;
+ const active=document.documentElement.classList.contains('stage');
+ $('#stageKeys').classList.toggle('alt',matrixStudy.voice!=='mixer');
+ if(active)face.setAttribute('preserveAspectRatio','none');
+ else face.removeAttribute('preserveAspectRatio');
+ const box=face.getBoundingClientRect(),panel=face.viewBox.baseVal;
+ if(!box.width||!box.height)return;
+ const sx=box.width/panel.width,sy=box.height/panel.height;
+ const scale=Math.min(sx*1.08,sy);
+ for(const part of face.querySelectorAll('.control, .mount')){
+   const base=part.dataset.mountAt??part.getAttribute('transform');
+   if(active){
+     part.dataset.mountAt=base;
+     part.setAttribute('transform',base+' scale('+scale/sx+' '+scale/sy+')');
+   }else if(part.dataset.mountAt){
+     part.setAttribute('transform',base);
+     delete part.dataset.mountAt;
+   }
+ }
+}
+
 // Phone landscape is also usable in web views without the Fullscreen API.
 // Only ask to hide browser controls on an explicit tap.
 function initFullscreen(){
  const root=document.documentElement;
  const landscape=matchMedia('(orientation:landscape) and (pointer:coarse) and (max-height:540px) and (max-width:1024px)');
  const enter=$('#showStage'),leave=$('#exitStage'),expand=$('#expandStage');
+ const more=$('#stageMore'),bar=$('#transportBar');
  const available=()=>!!(document.fullscreenEnabled&&root.requestFullscreen);
  const active=()=>root.classList.contains('stage');
  let automatic=false,owned=false,priorY=0;
+ const observer=new ResizeObserver(()=>{if(active())fitStage()});
+ function menu(on){
+   root.classList.toggle('stageMenu',on);
+   more.setAttribute('aria-expanded',String(on));
+   more.lastElementChild.textContent=on?'Close':'More';
+   $('#playingValue').hidden=true;
+ }
  function show(auto){
    if(!matrixActive()||active())return;
    priorY=scrollY;automatic=auto;
    expand.hidden=!available();
    root.classList.add('stage');
+   fitStage();
+   observer.observe(device);
  }
  function close(){
    if(!active())return;
    automatic=false;
+   observer.disconnect();
+   menu(false);
    root.classList.remove('stage');
-   $('#playingValue').hidden=true;
+   fitStage();
    if(owned&&document.fullscreenElement===root)document.exitFullscreen().catch(()=>{});
    window.scrollTo(0,priorY);
  }
@@ -34,12 +72,18 @@ function initFullscreen(){
  enter.onclick=()=>{show(false);maximize()};
  expand.onclick=maximize;
  leave.onclick=close;
+ $('#stagePlay').onclick=()=>hit(true);
+ more.onclick=()=>menu(!root.classList.contains('stageMenu'));
+ document.addEventListener('pointerdown',e=>{
+   if(root.classList.contains('stageMenu')&&!bar.contains(e.target)&&!more.contains(e.target))menu(false);
+ },true);
  document.addEventListener('keydown',e=>{
-   if(e.key==='Escape'&&!e.defaultPrevented&&!$('dialog[open]')&&!mapping)close();
+   if(!active()||e.key!=='Escape'||e.defaultPrevented||$('dialog[open]')||mapping)return;
+   if(root.classList.contains('stageMenu')){menu(false);more.focus()}
+   else close();
  },true);
  $('#prevPatch').onclick=()=>choose((preset+soundNames.length-1)%soundNames.length);
  $('#nextPatch').onclick=()=>choose((preset+1)%soundNames.length);
- $('.toolbar').addEventListener('pointerdown',()=>{$('#playingValue').hidden=true});
  const param=new URLSearchParams(location.search).get('fullscreen');
  if(param==='1')show(false);
  else if(param!=='0'){
@@ -53,7 +97,7 @@ function initFullscreen(){
 }
 let feedbackTimer;
 function showPanelValue({name,value}){
- if(!document.documentElement.classList.contains('stage'))return;
+ if(!document.documentElement.matches('.stage:not(.stageMenu)'))return;
  const el=$('#playingValue');
  el.firstElementChild.textContent=name;
  el.lastElementChild.textContent=value;
