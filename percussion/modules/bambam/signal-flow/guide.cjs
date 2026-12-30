@@ -17,7 +17,7 @@ async function collect(page){
     const fields=mapRows().map(([id,section,label,where,range,,tip,cv])=>({id,section,label,where,range,tip,cv}));
     const patches=soundNames.map((name,i)=>{
       p=reference(i);linkFracasPots(p);
-      return {name,slug:soundId(i),values:settings.map(format),routes:p.channels.map((_,j)=>({...blendState(p,j),on:p.on[j],level:p['abc'[j]][4]}))};
+      return {name,slug:soundId(i),compare:i>=firstStereoSound||undefined,values:settings.map(format),routes:p.channels.map((_,j)=>({...blendState(p,j),on:p.on[j],level:p['abc'[j]][4]}))};
     });
     return {fields,patches,driveProfiles,law:splitGain.toString()};
   });
@@ -30,7 +30,7 @@ async function collect(page){
     page.on('pageerror',e=>errors.push(e.message));
     const {fields,patches,driveProfiles,law}=await collect(page);
     assert.equal(fields.length,139);
-    assert.equal(patches.length,164);
+    assert.equal(patches.length,184);
     assert(patches.every(p=>p.values.every(v=>v&&!/undefined|NaN/.test(v))));
     checkSag();
     const study=measurements();
@@ -56,7 +56,12 @@ async function collect(page){
         const hit=renderMix(p,{cycle:true});
         if(!hit.audio.every((m,j)=>Math.abs((hit.left[j]+hit.right[j])*.5-m)<1e-7))
           throw Error(name+' failed the mono sum');
-        return [hit.unison,hit.localSide,hit.send,hit.side].map(active);
+        // The Mono FX overview labels the dry Widen path. Stereo FX also
+        // adds half the wet L/R difference to localSide, even at full Dist.
+        const mono=p.stereoFX?renderMix({...p,stereoFX:false},{cycle:true}):hit;
+        if(i>=firstStereoSound&&!hit.localSide.some((x,j)=>Math.abs(x-(mono.localSide?.[j]??0))>1e-6))
+          throw Error(name+' has no wet stereo difference');
+        return [hit.unison,mono.localSide,hit.send,hit.side].map(active);
       });
     });
     const probes=await page.evaluate(()=>{
@@ -211,6 +216,9 @@ async function collect(page){
     await page.reload();
     assert.equal(await page.evaluate(()=>patch),96);
     assert.equal(await page.getAttribute('#inspector','data-current'),'grind');
+    await page.goto(pathToFileURL(target).href+'#169/stereoFX/stereo');
+    await page.waitForFunction(()=>patch===168&&view==='stereo');
+    assert.equal(await page.getAttribute('#depth a[href*="#compare-"]','href'),'bambam-widths.html#compare-double-piston');
     // Deep links open the exact balance measured by the offline listening study.
     await page.goto(pathToFileURL(target).href+'#160/stereoFX/stereo');
     await page.waitForFunction(()=>patch===159&&view==='stereo');

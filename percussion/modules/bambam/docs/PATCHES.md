@@ -1,10 +1,32 @@
-# BAMBAM · 164 browser patches
+# BAMBAM · 184 browser patches
 
-[Find a sound by control](../../../prototypes/bambam-widths.html#parameters) · [Texture](../../../prototypes/bambam-widths.html#bank-texture) · [Live](../../../prototypes/bambam-widths.html#bank-live)
+[Find a sound by control](../../../prototypes/bambam-widths.html#parameters) · [Stereo FX](../../../prototypes/bambam-widths.html#bank-stereo) · [Texture](../../../prototypes/bambam-widths.html#bank-texture) · [Live](../../../prototypes/bambam-widths.html#bank-live)
 
 In the parameter map, search a control and choose **Load example**. Start Loop, then move the control. Loading replaces your edits. The map contains 252 examples across 139 controls. Each discrete choice has its own entry. Continuous controls have one starting point each. Some sounds demonstrate several controls.
 
 The test recalls the preset, moves one control and measures the difference between the two stereo renders. The difference must reach 1% of the original RMS level. This catches inactive settings, such as a ratio on an audio modulator. It measures a signal change. It cannot predict how obvious the change will be by ear.
+
+## Stereo FX and SAG Link · 165–184
+
+[Open Stereo](../../../prototypes/bambam-widths.html#bank-stereo), choose a sound and press **Loop**. Switch paths mid-loop. The player holds timing, source variation, Width, FX Detune and SAG amount and time steady. Only the preview gain changes to match the stereo RMS of the quietest path.
+
+- **Mono FX** feeds the centre of each voice to the effects. The final output can still be stereo.
+- **Link 0%** feeds different left and right signals to Fold and Grind. Each side controls its own SAG gain.
+- **Link 72%, 84% or 100%** blends each side’s gain towards a common gain driven by the louder input. At 100% both sides move together. Fold and Grind have separate detectors.
+
+**Load linked** recalls the linked preset at its original level. Turn E1–3 to change how much Side each voice sends into distortion. Turn E4 to sweep Link. Close all three FX Side controls and the three paths agree. [Trace Double piston through Fold](../../../prototypes/bambam-64-flow.html#169/stereoFX/stereo).
+
+| Family | Compare a patch | Listen for |
+|---|---|---|
+| Frenchcore | [165 Contre jour](../../../prototypes/bambam-widths.html#compare-contre-jour) · [166 Volet](../../../prototypes/bambam-widths.html#compare-volet) · [167 Foudre](../../../prototypes/bambam-widths.html#compare-foudre) · [168 Balancier](../../../prototypes/bambam-widths.html#compare-balancier) | Listen to the bell and the offbeat arriving together in Balancier. |
+| Gabber | [169 Double piston](../../../prototypes/bambam-widths.html#compare-double-piston) · [170 Pave](../../../prototypes/bambam-widths.html#compare-pave) · [171 Roulement](../../../prototypes/bambam-widths.html#compare-roulement) · [172 Barrage](../../../prototypes/bambam-widths.html#compare-barrage) | Link softens the first hit in Double piston. In Roulement it brings the front of the hit forward. |
+| Brostep | [173 Gorge](../../../prototypes/bambam-widths.html#compare-gorge) · [174 Etau](../../../prototypes/bambam-widths.html#compare-etau) · [175 Radar](../../../prototypes/bambam-widths.html#compare-radar) · [176 Eventail](../../../prototypes/bambam-widths.html#compare-eventail) | Follow the vowel in Gorge, then the high scrape in Radar as the pulse moves into hard sync. |
+| Industrial | [177 Laminoir](../../../prototypes/bambam-widths.html#compare-laminoir) · [178 Massue](../../../prototypes/bambam-widths.html#compare-massue) · [179 Treuil](../../../prototypes/bambam-widths.html#compare-treuil) · [180 Tenailles](../../../prototypes/bambam-widths.html#compare-tenailles) | Laminoir uses negative SAG on Grind. In Treuil the spring and the swelling bass compete for Fold. |
+| Hats and rides | [181 Laiton](../../../prototypes/bambam-widths.html#compare-laiton) · [182 Loquet](../../../prototypes/bambam-widths.html#compare-loquet) · [183 Verriere](../../../prototypes/bambam-widths.html#compare-verriere) · [184 Ressort libre](../../../prototypes/bambam-widths.html#compare-ressort-libre) | Compare the sudden choke in Loquet with the glassy tail in Verriere. |
+
+The fast SAG times here range from 20 to 400 µs. Linking can change the harmonics within a single cycle. In Double piston the first 37.5 ms drop by 2.7 dB going from independent to linked SAG. In Radar the energy above 3.5 kHz rises by 3.9 dB. Both measurements use the matched previews.
+
+The [bank test](../tests/stereo-bank.cjs) compares the stereo waveforms at equal energy, checks the change in the mono sum and tracks four frequency bands in 15 ms windows. All 20 change when switching from mono to independent processing and again when linking SAG. These measurements describe the same patch with one routing change at a time.
 
 ## Live · 161–164
 

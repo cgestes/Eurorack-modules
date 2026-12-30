@@ -195,8 +195,9 @@ function studyReadout(){
  const db=v=>v.toFixed(2)+' dB';
  const href='bambam-stereo.html?audio=phone'+(data.wet&&result?'&amp;patch='+(patch+1)+'&amp;route='+experiment+'&amp;balance='+(full?'wet':'factory'):'');
  const live='bambam-widths.html?stereo=1'+(full?'&amp;wet='+letters[data.lane]:'')+'#'+original.slug;
- const textureLink=patch>=128?'<a href="bambam-widths.html?texture=1#'+original.slug+'" target="_blank" rel="noopener">Play Texture ↗</a>':'';
- const buttons='<div class="study-links">'+textureLink+'<button data-case="factory">Factory</button>'+
+ const listenLink=original.compare?'<a class="live" href="bambam-widths.html#compare-'+original.slug+'" target="_blank" rel="noopener">Compare SAG Link ↗</a>':
+   patch>=128?'<a href="bambam-widths.html?texture=1#'+original.slug+'" target="_blank" rel="noopener">Play Texture ↗</a>':'';
+ const buttons='<div class="study-links">'+listenLink+'<button data-case="factory">Factory</button>'+
    (data.wet?'<button data-case="wet">'+letters[data.lane]+' full Dist</button>':'<button data-case="example">Try Chromium at full Dist</button>')+
    '<a href="'+href+'" target="_blank" rel="noopener">'+(data.wet&&result?'Hear this setting':'Listen to six examples')+' ↗</a>'+
    (result&&twin()?'<a class="live" href="'+live+'" target="_blank" rel="noopener">Play &amp; edit Stereo FX ↗</a>':'')+'</div>';

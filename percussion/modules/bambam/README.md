@@ -24,7 +24,9 @@ Working name for a single-trigger, three-layer Eurorack kick. The reanimator is 
 
 **[Earlier Teensy and hybrid signal flow](../../prototypes/bambam-signal-flow.html)** · [Diagram](signal-flow/BAMBAM-signal-flow.png) · [Print on one page](signal-flow/BAMBAM-signal-flow.pdf). Compare the all-digital [Teensy test rig](firmware/README.md) with the proposed hybrid [Core and Fracas](../../shared/bambam/A0/README.md). Select Stress 27, Iron Shell or Long Slide to see which layers reach each effect.
 
-**[Browse 164 patches](../../prototypes/bambam-widths.html#library)** · [Frenchcore](../../prototypes/bambam-widths.html#bank-frenchcore) · [Gabber](../../prototypes/bambam-widths.html#bank-gabber) · [Brostep](../../prototypes/bambam-widths.html#bank-brostep) · [Dubstep](../../prototypes/bambam-widths.html#dubstep) · [Hats](../../prototypes/bambam-widths.html#hats) · [Cymbals](../../prototypes/bambam-widths.html#cymbals) · [Drums](../../prototypes/bambam-widths.html#drums) · [Limits](../../prototypes/bambam-widths.html#limits) · [Sound design notes](docs/PATCHES.md)
+**[Browse 184 patches](../../prototypes/bambam-widths.html#library)** · [Frenchcore](../../prototypes/bambam-widths.html#bank-frenchcore) · [Gabber](../../prototypes/bambam-widths.html#bank-gabber) · [Brostep](../../prototypes/bambam-widths.html#bank-brostep) · [Dubstep](../../prototypes/bambam-widths.html#dubstep) · [Hats](../../prototypes/bambam-widths.html#hats) · [Cymbals](../../prototypes/bambam-widths.html#cymbals) · [Drums](../../prototypes/bambam-widths.html#drums) · [Limits](../../prototypes/bambam-widths.html#limits) · [Sound design notes](docs/PATCHES.md)
+
+**[20 Stereo FX patches](../../prototypes/bambam-widths.html#bank-stereo)** · Loop [Double piston](../../prototypes/bambam-widths.html#compare-double-piston) and switch from **Mono FX** to **Link 0%** to hear the two sides drive Fold separately. Switch to **Link 100%** to hear the louder side control SAG for both. The previews match stereo RMS. **Load linked** restores the programmed level and opens the FX Side and SAG Link controls.
 
 [Download the 64 HP player with 48 new one-shots and three previews](downloads/BAMBAM-48.zip) · [Earlier players and 60 stereo WAVs](downloads/BAMBAM-60.zip)
 
@@ -89,7 +91,7 @@ SAG amount and time are shared. Fold tracks the selected point in its circuit. G
 
 [Compare the routing diagrams](../../prototypes/bambam-64-flow.html#124/local/stereo/hold/wet) · [Hear Chromium with B fully wet](https://cgestes.github.io/Eurorack-modules/prototypes/percussion/bambam-stereo.html?audio=phone&patch=124&route=hold&balance=wet)
 
-The **Stereo lab** measures one render per route for all 164 patches and a second balance for the six listening examples. The last column measures the RMS of the waveform left after subtracting Mono FX Mid, relative to Mono FX Mid. Two sounds with the same level can still have a large waveform difference.
+The **Stereo lab** measures one render per route for all 184 patches and a second balance for the six listening examples. The last column measures the RMS of the waveform left after subtracting Mono FX Mid, relative to Mono FX Mid. Two sounds with the same level can still have a large waveform difference.
 
 | Chromium · B at full Dist | Side / Mid | Mid difference |
 |---|---:|---:|
@@ -97,11 +99,11 @@ The **Stereo lab** measures one render per route for all 164 patches and a secon
 | [Parallel width](../../prototypes/bambam-64-flow.html#124/local/stereo/hold/wet) | −8.43 dB | Identical |
 | [Stereo distortion](../../prototypes/bambam-64-flow.html#124/wet/stereo/twin/wet) | −9.01 dB | −11.16 dB |
 
-For the 164 factory renders plus six fully wet examples, the worst Side energy through 240 Hz relative to total Mid was −118.76 dB for Mono FX and Parallel width, and −118.02 dB for Stereo distortion. These are measurements of the 48 kHz floating-point renders before playback encoding. They test stereo bass leakage. A different Mid waveform can still change the sound of the bass.
+For the 184 factory renders plus six fully wet examples, the worst Side energy through 240 Hz relative to total Mid was −118.76 dB for Mono FX, −112.83 dB for Parallel width and −115.33 dB for Stereo distortion. These are measurements of the 48 kHz floating-point renders before playback encoding. They test stereo bass leakage. A different Mid waveform can still change the sound of the bass.
 
-**Parallel width** keeps Spread and Widen at the largest of the Dry, Fold and Grind gains, even at full Dist. The centre matched Mono FX sample for sample on all 164 patches.
+**Parallel width** keeps Spread and Widen at the largest of the Dry, Fold and Grind gains, even at full Dist. The centre matched Mono FX sample for sample on all 184 patches.
 
-**Stereo distortion** changed Mid on 118 of the 164 factory patches using their stored FX Side and SAG Link. Each send starts from the voice centre plus or minus its scaled stack difference, C noise difference and phase copy. B takes this copy before Clean Sub and its dry copy after Clean Sub. The two Fold and two Grind channels share knob settings. The player averages the two completed centre passes, sends the wet average to FX Detune and adds the wet half-difference to Side. Width at zero removes Side but leaves the new centre.
+**Stereo distortion** changed Mid on 138 of the 184 factory patches using their stored FX Side and SAG Link. Each send starts from the voice centre plus or minus its scaled stack difference, C noise difference and phase copy. B takes this copy before Clean Sub and its dry copy after Clean Sub. The two Fold and two Grind channels share knob settings. The player averages the two completed centre passes, sends the wet average to FX Detune and adds the wet half-difference to Side. Width at zero removes Side but leaves the new centre.
 
 The listening study renders two complete passes offline. The live browser player shares sources, envelopes and unison sums across the two channels. The two implementations matched sample for sample at full FX Side and zero Link. Variation uses the initial seed for this comparison. A hardware version still needs matched processor channels and a CPU and memory test with maximum stacks and both processors enabled. The proposed mono inserts would replace both sends for a voice equally on left and right. F and G OUT would each carry the mean of their two channels. The player does not simulate patch cables.
 

@@ -485,6 +485,38 @@ replace('      motion[j]=m;',`      if(pair){
 
 texturePlayer({replace,read});
 
+// Stereo-bank comparisons live in the patch library. The editor always
+// recalls the programmed link, even when previewing another path.
+replace('studies.push(...extraBanks.live);',`studies.push(...extraBanks.live);
+${read('stereo-bank.js')}
+const firstStereoSound=(banks.length+studies.length)*4;
+studies.push(...stereoBanks());`);
+replace("const families=['All','Texture'", "const families=['All','Stereo','Texture'");
+replace('selectBank(texturePreset(n)?','selectBank(n>=firstStereoSound?stereoPage:texturePreset(n)?');
+replace('</style>\n</head>',read('stereo-compare.css')+'</style>\n</head>');
+replace('audition.play(master,preview.left,preview.right,loop,false);',
+  'audition.play(master,preview.left,preview.right,loop,keep&&loop&&!!audition.current);');
+replace('<div class="s-actions">',`<div hidden class="s-compare">
+   <div class="s-heading"><b>Stereo FX · SAG Link</b><span>Level matched</span></div>
+   <div class="s-routes" role="group" aria-label="Compare stereo distortion and SAG Link">
+     <button>Mono FX</button><button>Link 0%</button><button></button>
+   </div>
+  </div>
+  <div class="s-actions">`);
+replace(' function select(i){',read('stereo-compare.js')+'\n function select(i){');
+replace('preview=renderMix(patch);\n   find', 'preparePreview(patch);\n   find');
+replace('   const data=preview.audio;', '   mark();\n }\n function drawPreview(){\n   const data=preview.audio;');
+replace("find('#s-wave').setAttribute('d',path);\n   mark();","find('#s-wave').setAttribute('d',path);");
+replace("function openLibrary(familyName='All',limits=false){\n   select(current());",`function openLibrary(familyName='All',limits=false,initial=current()){
+ if(popup.open)silence();
+ select(initial);`);
+replace('const selected=soundFromHash(-1);',`if(key.startsWith('compare-')){
+   const i=soundNames.findIndex((_,j)=>key==='compare-'+soundId(j));
+   if(i>=firstStereoSound)return openLibrary('Stereo',false,i);
+ }
+ const selected=soundFromHash(-1);`);
+replace('async function listen(loop){','async function listen(loop,keep=false){');
+
 // iOS otherwise substitutes blue emoji tiles for the panel and transport icons.
 html=html.replace(/[▶↗↔](?!\uFE0E)/gu,'$&\uFE0E');
 if(process.argv.includes('--check')){
