@@ -48,7 +48,7 @@ int main() {
     usb_audio_transmit_setting = 0;
     send("bench");
     advance(4001);
-    assert(current.index == 80 && stage == Stress && meters.usbOff == meters.blocks);
+    assert(current.index == bb::patchCount - 1 && stage == Stress && meters.usbOff == meters.blocks);
     usb_audio_transmit_setting = 1;
     advance(4001);
     assert(stage == Warmup && kick.player.repeats == 0 && !meters.usbOff);
@@ -133,5 +133,11 @@ int main() {
         assert(current.mods.sagRoute==(v<43?0:v<86?1:2));
     }
     send("p 1");assert(current.mods.sag==0 && current.mods.sagUs==120000 && current.mods.sagRoute==1);
+    programChange(1,112);
+    assert(current.mods.formant==94 && current.mods.reanim && current.mods.grind && current.mods.sub==92);
+    send("sub 0");assert(!current.mods.sub);
+    controlChange(1,95,127);assert(current.mods.sub==100);
+    send("p 127");assert(current.mods.formant==78 && current.mods.profile==3 && current.mods.sagRoute==2);
+    send("p 0");assert(current.mods.sub==-1 && !current.mods.formant && !current.mods.reanim);
     puts("Sketch controls, cache reuse and benchmark restore OK (host shim)");
 }

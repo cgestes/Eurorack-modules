@@ -268,7 +268,10 @@ function drawPot(c){
 function drawEncoders(c){
  lastDial=c;
  const changed=c&&shaftID(assigned(c));
- for(const d of m.controls)if(d.type==='pot'&&d.key&&(!changed||shaftID(d.key)===changed))drawPot(d);
+ // Source changes the unit of Position. Clean sub changes the level
+ // readout without moving the knob. Refresh both sides of each pairing.
+ const related={'0shape':'0scan.start','1shape':'1scan.start','1anchor':'1subLevel'}[changed];
+ for(const d of m.controls)if(d.type==='pot'&&d.key&&(!changed||shaftID(d.key)===changed||d.key===related))drawPot(d);
  for(const dial of m.controls.filter(d=>d.dial)){
    const k=assigned(dial),state=dialState(dial);
    for(const el of replicas(dial)){

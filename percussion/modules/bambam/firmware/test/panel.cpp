@@ -50,7 +50,7 @@ int main() {
     tap(310, 40);
     assert(current.index == 17);
     change(-18);
-    assert(current.index == 79);
+    assert(current.index == bb::patchCount - 2);
     change(1);
     assert(current.index == 0);
     for (int i = 0; i < bb::patchCount; ++i) {

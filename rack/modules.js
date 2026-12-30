@@ -809,7 +809,7 @@ window.RACK_CATALOGUE = {
       "collection": "own",
       "stage": "panel",
       "desc": "A single percussion instrument with punch, bass, texture, two parallel distortion paths and stereo control.",
-      "rack": "One 64 HP front. Open the player to try the waveform, two balance knobs per voice and the Fold and Grind switches.",
+      "rack": "One 64 HP front and 128 patches. Try Contretemps, Warehouse 92 and Jawbreaker, then turn the two balances on each voice.",
       "next": "Check reach on the one-piece A3 print with knobs and cables fitted.",
       "hardware": "64 HP panel study. The earlier Core and Fracas A0.1 schematics and Teensy test firmware are bench references.",
       "goesWith": "A trigger source and stereo mixer",
@@ -820,7 +820,7 @@ window.RACK_CATALOGUE = {
         ],
         [
           "Browse patches",
-          "prototypes/percussion/bambam-plus.html#library"
+          "prototypes/percussion/bambam-widths.html#library"
         ],
         [
           "Folder",

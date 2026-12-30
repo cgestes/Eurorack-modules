@@ -102,7 +102,7 @@ static void testStacks(const Program& program, bool stress, const std::vector<St
 
 static void benchmark(int id, int rounds, bool cached) {
     Slot slot{};
-    slot.program.prepare(patches[id]);
+    slot.program.prepare(patches[id], factoryMods(id));
     slot.revision = 1;
     Control ctl{&slot, true, cached, 127};
     Player player(cache);
@@ -132,7 +132,7 @@ int main(int argc, char** argv) {
     fprintf(stderr, "Rate %d | %d patches | Program %zu bytes | Engine %zu bytes\n", rate, patchCount,
             sizeof(Program), sizeof(Engine));
     if (argc > 1) {
-        for (int id : {14, 16, 70, 80})
+        for (int id : {14, 16, 70, 80, 96, 112, patchCount - 1})
             for (bool cached : {false, true})
                 benchmark(id, std::max(1, atoi(argv[1])), cached);
         return 0;
@@ -146,7 +146,7 @@ int main(int argc, char** argv) {
     for (int id = 0; id < stock + 12; id++) {
         Patch patch{};
         Mods mods{};
-        if (id < patchCount) patch = patches[id];
+        if (id < patchCount) { patch = patches[id]; mods = factoryMods(id); }
         else {
             int base;
             assert(demo(id < stock ? 21 + id - patchCount : 32, base, patch, mods));
@@ -162,6 +162,7 @@ int main(int argc, char** argv) {
         slot.revision = id + 1;
         Control ctl{&slot, true, true, 127};
         const int n = slot.program.frames;
+        assert(n == slot.program.cycle); // Factory hits all fit their beat.
         assert(n > 0 && n <= maxFrames);
         engine.start(slot.program);
         std::vector<Frame> data(n);
@@ -179,9 +180,13 @@ int main(int argc, char** argv) {
             }
         }
         // PCM from the actual player, across callbacks that straddle the beat.
+        const auto repeats = player.repeats;
         auto stereo = render(player, ctl, 2 * n);
-        assert(!memcmp(stereo.data(), stereo.data() + n, n * sizeof(Stereo)));
-        assert(player.repeats == uint32_t(id + 1) && player.limited == 0);
+        if (memcmp(stereo.data(), stereo.data() + n, n * sizeof(Stereo))) {
+            fprintf(stderr, "Repeat mismatch %s\n", patch.name);
+            return 1;
+        }
+        assert(player.repeats == repeats + !slot.program.dynamic() && player.limited == 0);
         ctl.cache = false;
         auto live = render(player, ctl, n);
         assert(!memcmp(stereo.data(), live.data(), n * sizeof(Stereo)));
@@ -196,7 +201,7 @@ int main(int argc, char** argv) {
             edit.fold.gain = 100;
             edit.bass.gap = 65;
             slot.program.prepare(edit, mods);
-            auto mono = render(player, ctl, slot.program.frames);
+            auto mono = render(player, ctl, slot.program.cycle);
             for (auto f : mono)
                 assert(f.l == f.r);
         }

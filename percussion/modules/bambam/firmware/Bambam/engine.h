@@ -48,6 +48,7 @@ struct Patch {
 };
 extern const Patch patches[];
 extern const int patchCount;
+Mods factoryMods(int index);
 void linkFracasPots(Patch& patch, Mods& mods, const int* edited = nullptr);
 bool demo(int id, int& index, Patch& patch, Mods& mods);
 
@@ -136,11 +137,11 @@ struct Program {
     float echoHP, echoLP;
     void bend(float ratio, float onset);
     float vocal(float sample, float age);
-    bool dynamic() const { return x.slide || split || echoLength; }
+    bool dynamic() const { return x.slide || split || echoLength || frames != cycle || frames > maxFrames; }
     Layer layer[3];
     float base, bassStep, sweep, snap, sweepDelta, snapDelta;
     float depth, bias, move, focusGain, ret, grindGain, blend, push, invWindow;
-    float width, down, up;
+    float width, down, up, subDelta;
     bool useGrind, useFold, useSide, anchor, panOrWiden;
     Filter sub1, sub2, bp, tone, bass1, bass2, dc, low1, low2;
     Filter grit, hissHP, hissLP, rectHP, peak, cut, lo1, lo2;

@@ -1,4 +1,20 @@
-# BAMBAM · 60 more one-shots
+# BAMBAM · 128 patches
+
+[Open the library](../../../prototypes/bambam-widths.html#library) · [Download the player and 48 new stereo WAVs](../downloads/BAMBAM-48.zip)
+
+The 64 HP instrument keeps the original 80 slots. The three new groups recall their own circuit positions, voice tools, Sub Level, SAG and stereo settings. Press **Browse**, select a family and tap a sound. Press **Loop** to compare patches at their own speeds. Press **Load patch** to edit the one you hear.
+
+| Bank | Browser numbers | MIDI programs | Start here |
+|---|---|---|---|
+| [Frenchcore](../../../prototypes/bambam-widths.html#bank-frenchcore) | 81–96 | 80–95 | [Contretemps](../../../prototypes/bambam-widths.html#contretemps) puts B exactly halfway between kicks. [Ressac](../../../prototypes/bambam-widths.html#ressac) scans pitched Brown Noise over a steady sine. Try [Coup de rein](../../../prototypes/bambam-widths.html#coup-de-rein) with the sub down. |
+| [Gabber](../../../prototypes/bambam-widths.html#bank-gabber) | 97–112 | 96–111 | [Warehouse 92](../../../prototypes/bambam-widths.html#warehouse-92) overlaps two sines into one clipper. Compare [Gietijzer](../../../prototypes/bambam-widths.html#gietijzer) for a low industrial wash and [Hakblok](../../../prototypes/bambam-widths.html#hakblok) for a gated hit. |
+| [Brostep](../../../prototypes/bambam-widths.html#bank-brostep) | 113–128 | 112–127 | [Jawbreaker](../../../prototypes/bambam-widths.html#jawbreaker) uses moving formants. [Black ice](../../../prototypes/bambam-widths.html#black-ice) has a nine-voice tail. [Rim cannon](../../../prototypes/bambam-widths.html#rim-cannon) is a backbeat. The filter also finds the earlier brostep patches. |
+
+Two new sounds carry **LIMIT**. Air quotes can make one vowel transition per trigger. Error rate needs an external trigger pattern for rapid repeats. For a dub response, send C OUT from Afterimage to an external delay.
+
+The previews alternate two hits each of the first and third sounds on every page, retaining the level differences between sounds. The WAVs are 48 kHz, stereo, 16-bit. Run `node percussion/modules/bambam/tests/hard-bank.mjs tmp/bambam-audio` from the repository root to regenerate them and the listening order.
+
+## Earlier 60 one-shots in BAMBAM+
 
 [Browse the editor](../../../prototypes/bambam-plus.html#library) · [Browse Core + Fracas](../../../prototypes/bambam-fracas.html#library) · [Hear the approximations](../../../prototypes/bambam-plus.html#limits)
 

@@ -1,8 +1,10 @@
-# BAMBAM · Six voice tools
+# BAMBAM+ · Six voice experiments
 
 [Play the editor](../../../prototypes/bambam-plus.html#demo-2) · [Try the rack](../../../prototypes/bambam-fracas.html#demo-11) · [Hear the actual Teensy](../firmware/measurements/Voices-USB.wav) · [Panel preview](images/voice-tools.png)
 
-The six numbered buttons load examples. **Voice tools** opens the same controls on any of the 80 patches. Changes apply to the current sound and can be combined. Loading a new patch replaces the edit. Reset tools clears the 23 additional controls. The main Reset button also restores the original sources and levels.
+The [64 HP instrument](../../../prototypes/bambam-widths.html) keeps five of these experiments and 15 voice settings. Experiment 06 uses [an external delay](../panels/README.md#external-delay) in the rack. The internal delay remains available in BAMBAM+, the earlier two-panel player and the Teensy test rig described below.
+
+In BAMBAM+ the six numbered buttons load examples. **Voice tools** opens the same controls on any of the 80 patches. Changes apply to the current sound and can be combined. Loading a new patch replaces the edit. Reset tools clears the 23 additional controls. The main Reset button also restores the original sources and levels.
 
 ## What to play
 
@@ -19,7 +21,7 @@ The browser examples and unkeyed Teensy hits use a four-beat glide phrase with p
 
 The browser's live choke crossfades to a render without C until the next pass. It can also cut echoes from C. The Teensy closes C at the source, allowing previously sent echoes to ring. Close at programs the timing for WAV export. A manual tap affects monitoring only.
 
-## Core + Fracas controls
+## Earlier Core + Fracas controls
 
 The fixed pots keep their assignments. **Play and M1–M4 have 66 possible destinations**, including the 23 new parameters. Use the Voice tools tabs or the existing page buttons in Full row mode.
 

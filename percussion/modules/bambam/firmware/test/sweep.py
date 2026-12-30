@@ -7,7 +7,7 @@ from pathlib import Path
 
 import serial
 
-status = re.compile(r'p (\d+) (.+?) \| bpm (\d+) \| gap (\d+) \| width (\d+) \| fold (\d+) \| (loop|one-shot) (live|cache)')
+status = re.compile(r'p (\d+) (.+?) \| bpm (\d+) \| gap (\d+) \| width (\d+) \| fold (\d+) \| (loop|one-shot) (live|cache)(?: \| .*)?')
 
 
 def send(port, commands):
@@ -19,7 +19,7 @@ def send(port, commands):
 
 
 def measure(port, index, edits=False):
-    initial = send(port, ['stress'] if index == 80 else [f'p {index}', 'loop', 'reset'])
+    initial = send(port, ['stress'] if index == 128 else [f'p {index}', 'loop', 'reset'])
     if edits:
         # Same ranges as the live benchmark. Keep the three attacks close together.
         deadline = time.monotonic() + 13
@@ -34,11 +34,11 @@ def measure(port, index, edits=False):
         print('Control commands', count)
     else:
         bpm = int(status.fullmatch(initial).group(3))
-        time.sleep(24 if index == 80 else 3 * 60 / bpm + 0.045)
+        time.sleep(24 if index == 128 else 3 * 60 / bpm + 0.045)
     patch, name, bpm, *_ = status.fullmatch(initial).groups()
     current = send(port, ['stats'])
     stats = port.readline().decode().strip()
-    if current != initial or int(patch) != index or not current.endswith('loop live'):
+    if current != initial or int(patch) != index or status.fullmatch(current).groups()[-2:] != ('loop', 'live'):
         raise RuntimeError(f'Controls changed during measurement of {initial} to {current}')
     values = {k: float(v) if '.' in v else int(v) for k, v in re.findall(r'(\w+)=([\d.]+)', stats)}
     print(current, stats, flush=True)
@@ -63,7 +63,7 @@ def run(port, mode):
     rows = []
     try:
         send(port, ['live'])
-        for index in ([80] if stress else range(80)):
+        for index in ([128] if stress else range(128)):
             rows.append(measure(port, index, edits=mode == 'edits'))
     finally:
         print('Restored', send(port, restore))

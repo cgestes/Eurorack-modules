@@ -1,5 +1,5 @@
 // Bundle the actual instrument, including its scope, editor and assignment system.
-// Keep the original player and the Rackapp default independent of this fit study.
+// The original two-plate player and BAMBAM+ remain separate experiments.
 import { readFileSync, writeFileSync } from 'node:fs';
 const path=name=>new URL(name,import.meta.url), read=name=>readFileSync(path(name),'utf8');
 const dest='../../../../prototypes/bambam-widths.html';
@@ -33,6 +33,109 @@ insert('<div class="foot">','<details id="assign">',read('guide.html'));
 insert('<details><summary>Panel hardware and fit','</main>','');
 replace('any of the 66 parameters','any of the available parameters');
 
+// Keep the first 80 indices stable. Voice-tool and processor settings are
+// part of each new patch in both the audition browser and the editor.
+replace('const additions=studies.flatMap',read('hard.js')+'\nconst firstHardBank=banks.length+studies.length;\nstudies.push(...hardBanks());\nconst additions=studies.flatMap');
+replace('function patchAt(i) { return Object.assign(factoryPatch(i),processorDefaults()); }',`function patchAt(i){
+  const p=Object.assign(factoryPatch(i),processorDefaults());
+  return i>=4*firstHardBank?loadHardPatch(p,additions[i-20]):p;
+}`);
+replace("const families=['All','Hats','Cymbals','Drums','Dubstep','Brostep','Originals'];",
+ "const families=['All','Frenchcore','Gabber','Brostep','Dubstep','Hats','Cymbals','Drums','Originals'];");
+replace('const bank=(j+5)%banks.length','const bank=(j+firstHardBank)%banks.length');
+// Keep #frenchcore pointing at the original single kick. A family can
+// always be addressed explicitly, even from an already open player.
+replace('const name=families.find(f=>f.toLowerCase()===key);',`const selected=soundFromHash(-1);
+   if(selected>=0){
+     if(popup.open)popup.close();
+     if(current()!==selected)load(selected);
+     return;
+   }
+   const name=families.find(f=>f.toLowerCase()===key.replace(/^bank-/,''));`);
+replace('const patch=patchAt(n);patch.mods=motionDefaults();','const patch=patchAt(n);patch.mods??=motionDefaults();');
+replace('function reset(){\n    example=0;\n    read().mods=motionDefaults();','function reset(mods=motionDefaults()){\n    example=0;\n    read().mods=mods;');
+replace('tools.reset();edit=', 'tools.reset(p.mods);edit=');
+
+// Echo lives in BAMBAM+ and the original bench player. Omit its controls
+// and delay line from this instrument, including the library's renderer.
+function dropLine(start){
+  const line=html.split('\n').find(s=>s.startsWith(start));
+  if(!line)throw new Error('Review player hook '+start);
+  replace(line+'\n','');
+}
+insert(" ['Echo · Sends'",'];\nfunction motionUI','');
+dropLine('    if(p.mods.echo');
+insert("  sendA:['Send A'",'};\nconst motionDefaults','');
+dropLine("  6:['Dub tail'");
+dropLine('  if(num===6)p.c[4]');
+replace('4:1,6:4,10:3','4:1,10:3');
+// An old demo bookmark should still load the factory sound and patching tip.
+replace('const patch=motionDemos[n];',"if(n===6)return load(soundNames.indexOf('Dub tail'));\n    const patch=motionDemos[n];");
+replace('The reply is a second source. There is no tempo-synced feedback delay to repeat and darken the actual stab.',
+ 'C plays the bell reply. For repeats of the bass stab, mute C and patch B OUT to an external delay. Return it to your mixer.');
+insert('function echoBus(','function render(p,external','');
+dropLine('  const echo=x.echo');
+dropLine('  const wet=echo?');
+replace('const period=(wet&&!cycle?wet.length:n)/rate;', 'const period=n/rate;');
+dropLine('  const total=wet');
+replace('audio=new Float32Array(total), motion=new Float32Array(total)', 'audio=new Float32Array(n), motion=new Float32Array(n)');
+replace('map(()=>new Float32Array(total))','map(()=>new Float32Array(n))');
+dropLine('    const toEcho=');
+dropLine('      if(echo)wet[');
+insert('  if(echo){','  return {audio,motion,delay,period','');
+insert('  if(wide.length<stems.audio.length){','  const result={...stems,wide','');
+replace('let wide=stage>=RETUNE?', 'const wide=stage>=RETUNE?');
+
+// ON gates modulation as well as audio. Classic follows a live B send,
+// otherwise it uses the shared A/C timing window of the original patches.
+insert('  // Keep the classic B clock','  const rise=Math.min(.82*lenB',`  const followB=B&&vb>0&&xb>0;
+  const acWindow=Math.min(beat,Math.max(1,A&&va?da:0,C&&vc?dc+lag:0)*.001);
+`);
+replace('clamp(t/(Math.min(beat,Math.max(da,dc+lag)*.001)))','clamp(t/acWindow)');
+// An expired or fully mixed-out source cannot steer Fonderie's pitch
+// tracker or set the gain into C's nonlinear drive.
+insert('function splitTexture(x){','function textureMotion(',`function splitTexture(x,noise){
+  return x.closeat||(noise<100&&x.metal!==100)||(noise>0&&(x.tail!==100||x.attack||x.rattle));
+}
+`);
+replace('extended=C&&vc&&splitTexture(x);','extended=C&&vc&&splitTexture(x,noise);');
+replace('const env=Math.max(ring,air)||1;',
+ `const env=Math.max(noiseMix<1?ring:0,noiseMix>0?air:0);
+    if(!env)return [0,0,0];`);
+// C duration must not depend on whether a voice tool happens to be
+// enabled. Count an audible tail once, and only round up for a solo loop.
+replace('Math.max(dc*x.metal*.01,dc*x.tail*.01+x.attack)',
+ 'Math.max(noise<100?dc*x.metal*.01:0,noise>0?dc*x.tail*.01+x.attack:0)');
+replace('const textureFrames=extended?', 'const textureFrames=C&&vc?');
+replace('if(p.c[4]&&delayC>0', 'if(p.on[2]&&p.c[4]&&delayC>0');
+replace('if(p.b[4]&&sound.delay<duration())','if(p.on[1]&&p.b[4]&&sound.delay<duration())');
+replace("p.b[4]||bank===5?'GAP '","p.on[1]&&(p.b[4]||bank===5)?'GAP '");
+replace("if(!player.current||!p.c[4])return;", "if(!player.current||!p.on[2]||!p.c[4])return;");
+replace('!p.muteTexture && p.c[4] && (p.a[4]||p.b[4])', '!p.muteTexture && p.on[2] && p.c[4] && (p.on[0]&&p.a[4]||p.on[1]&&p.b[4])');
+replace('if(!p.a[4]&&!p.b[4]){','if(!(p.on[0]&&p.a[4]||p.on[1]&&p.b[4])){');
+
+// Side always controls the selected voice. Play twice still opens SAG.
+replace(",'sendB'].includes(k)", "].includes(k)");
+replace(",'sendC'].includes(k)", "].includes(k)");
+replace("'Choke','Sends','Echo','Sag'", "'Choke','Sag','Setup'");
+replace('const physicalPage=n=>[0,1,2,3,4,5,3,5,3,4,4,0][n];',
+ "const sagPage=names.indexOf('Sag'),setupPage=names.indexOf('Setup'),toolPages=[6,7,3,8];\nconst physicalPage=n=>[0,1,2,3,4,5,3,5,3,0,2][n];");
+replace("[...sagKeys,'0levels.0','1levels.0','2levels.0']];","[...sagKeys,'0levels.0','1levels.0','2levels.0'],['@bpm','@profile','r5','s0','s1']];");
+dropLine('moreRows[4].push');
+replace(',moreRows[4],moreRows[5],',',');
+replace("highpass:'HP',lowpass:'LP',division:'Time',feedback:'Fdbk',",'');
+replace("bank===11?'FX SAG'", "bank===setupPage?'SETUP':bank===sagPage?'FX SAG'");
+replace("bank>=9?'FX / '", "bank===setupPage?'':bank===sagPage?'FX / '");
+replace('selectBank(sagPots?0:11)','selectBank(sagPots?0:sagPage)');
+replace('i===0&&bank===0?11:', 'i===0&&bank===0?sagPage:');
+insert('i===4&&bank===4?9:'," if(action==='sub')set(",`i===2&&bank===2?setupPage:i;
+   selectBank(next);
+   const tab=toolPages.indexOf(bank);
+   if(tab>=0&&(bank!==3||edit===2)&&!$('#voiceTools .vbody').hidden)tools.page(tab,true,false);
+ }
+`);
+replace('selectBank([6,7,3,8,9,10][i])','selectBank(toolPages[i])');
+
 // Keep the panel experiment scoped to this player. Only the difference
 // from the existing direct sine goes into Mid. Neither send nor Side
 // sees a sub-level edit, and the original gain gives an exact null.
@@ -47,7 +150,21 @@ replace("const targets=groups.flat();",read('parameters.js'));
 // Older players only know the original encoder targets. Import their maps
 // without writing unknown keys back into the shared storage slot.
 replace("const storeKey='bambam.play.v2';","const storeKey='bambam.strips.v1';");
-replace("JSON.parse(localStorage.getItem(storeKey))","JSON.parse(localStorage.getItem(storeKey)??localStorage.getItem('bambam.play.v2'))");
+// Resolve each slot after converting the oldest six-encoder layout. A
+// retired assignment must never reset all the other Play and M controls.
+insert('function loadSlots(){','let slots=loadSlots()',`function loadSlots(){
+ const restore=map=>map.map((key,i)=>targets.includes(key)?key:home[i]);
+ try{
+   const map=JSON.parse(localStorage.getItem(storeKey)??localStorage.getItem('bambam.play.v2'));
+   if(Array.isArray(map)&&map.length===home.length)return restore(map);
+   const old=JSON.parse(localStorage.getItem('bambam.play.v1'));
+   if(Array.isArray(old)&&(old.length===6||old.length===10)){
+     return restore(old.slice(0,pageSize).concat(old.length===10?old.slice(6):home.slice(pageSize)));
+   }
+ }catch{}
+ return home.slice();
+}
+`);
 replace("return quantize(d.min+(d.max-d.min)*pos,resolution(k));","return quantize(d.log?d.min*(d.max/d.min)**pos:d.min+(d.max-d.min)*pos,resolution(k));");
 replace("return Math.sign(get(k)-v);","return Math.sign(quantize(get(k),resolution(k))-v);");
 replace("return clamp((value-d.min)/(d.max-d.min));","return clamp(d.log?Math.log(value/d.min)/Math.log(d.max/d.min):(value-d.min)/(d.max-d.min));");
@@ -57,13 +174,13 @@ replace('function paintScreen(){','function paintScreen(){\n syncParameterMap();
 replace('if(preset===16)selectBank(4);','initParameterMap();\nif(preset===16)selectBank(4);');
 replace("const owner=k=>numeric.includes(k)?'abc'.indexOf(k[0]):+k[0];",
  "const owner=k=>'abc'.includes(k[0])?'abc'.indexOf(k[0]):/^[012]/.test(k)?+k[0]:3;");
-replace("const slotName=k=>k[1]==='+'", "const slotName=k=>mapLabel(k)||(k[1]==='+'");
-replace("letters[owner(k)]+' '+keyName(k);", "letters[owner(k)]+' '+keyName(k));");
-replace("const options=groups.map((keys,i)=>'<optgroup label=\"'+layers[i]","const options=parameterGroups.map(([name,keys])=>'<optgroup label=\"'+name");
+insert("const slotName=k=>","function fieldInfo(k){",
+ "const slotName=k=>mapLabel(k)||((sagKeys.includes(k)?'FX':letters[owner(k)])+' '+keyName(k));\n");
+replace("const options=groups.map((keys,i)=>'<optgroup label=\"'+layers[i]","const options=assignableGroups.map(([name,keys])=>'<optgroup label=\"'+name");
 replace("if(k==='anchor')v=!!v;", "if(typeof o[k]==='boolean')v=!!v;");
 replace("const [o,k]=binding(obj,key),x=o[k];",`const [o,k]=binding(obj,key),x=o[k];
  if(key==='1subLevel')return subGain(o);`);
-replace("if(o[k]===v)return;",`if(key==='1subLevel'&&v>0)o.anchor=true;
+replace("if(o[k]===v)return;",`if(key==='1subLevel'&&v>0&&v!==subGain(o))o.anchor=true;
  if(o[k]===v)return;`);
 
 // The Matrix variant exposes five existing parameters as dedicated pots.
@@ -91,6 +208,7 @@ replace("read(slotLabel(slot),slotName(slots[slot]),", "read(matrixActive()&&slo
 replace("read(slotName(mapping.key),'Assign','Press 1–4 for M1–M4 or 5 to cancel.');",
   "read(slotName(mapping.key),'Assign',matrixActive()?matrixAssignHelp:'Press 1–4 for M1–M4 or 5 to cancel.');");
 replace('function activate(c,index,position){', "function activate(c,index,position){\n if(c.action==='shift'){toggleMatrixShift(index);return}");
+replace("if(action==='route')flip(i,j);", "if(action==='route'){lastDial=null;flip(i,j)}");
 replace("button(139,63,10,'Hit','hit',","if(!matrix)button(139,63,10,'Hit','hit',");
 replace("sockets(9.2,plates[0].w-9.2,", "if(matrix)matrixParts(pot,button,sockets);\n else sockets(9.2,plates[0].w-9.2,");
 
@@ -152,21 +270,27 @@ replace('function flip(i,j){',`function flip(i,j){
 replace("if(c.action==='route')return routes(c.i)[c.j];",
  "if(c.action==='route')return blendActive()?(c.j?blendState(p,c.i).fx:p.on[c.i]):routes(c.i)[c.j];");
 replace("function keyName(k){","function keyName(k){\n if(blendActive()&&k.endsWith('levels.0'))return 'Trim';");
-replace("function fieldInfo(k){","function fieldInfo(k){\n if(blendActive()&&k.endsWith('levels.0'))return trimHelp;");
+replace("function fieldInfo(k){",`function fieldInfo(k){
+ if(blendActive()&&k.endsWith('levels.0'))return trimHelp;
+ if(blendActive()&&/^[abc]4$/.test(k))return blendLevelHelp(k);`);
+replace('Edit → Voices chooses the stack size.', 'Voice encoder 2 sets the stack size.');
+replace('Dry and Master Width must be up.', 'Keep some dry signal and raise Width.');
 replace("pot(x,ys[2],i+'levels.'+j,tone,letters[i]+' send');",`if(matrix&&blendActive()){
        pot(x,ys[2],i+(j===1?'mix':'balance'),tone);
        if(j===2)continue;
      }else pot(x,ys[2],i+'levels.'+j,tone,letters[i]+' send');`);
-replace("if(key===sagKeys[0])return sagText(v);", "if(blendActive()&&blendField(key)&&!d.options)return Math.round(v)+'%';\n if(key===sagKeys[0])return sagText(v);");
+replace("if(key===sagKeys[0])return sagText(v);", `if(blendActive()&&blendField(key)&&!d.options)return Math.round(v)+'%';
+ if(key==='1subLevel'&&!p.channels[1].anchor)return 'Off · '+v+'%';
+ if(key===sagKeys[0])return sagText(v);`);
 
 replace("if(c.dial||sagKeys.includes(k))drawEncoders(c);",`if(k==='@bpm')$('#tempo').textContent=p.bpm+' BPM';
    if(c.dial&&get(k)!==before&&isSwitchTarget(k)){
+     lastDial=c;
      m=model(large,matrixActive());
      drawFace(index);
-   }else if(c.dial||sagKeys.includes(k)||c.key==='1subLevel'||blendActive()&&c.key&&blendField(k))drawEncoders(c);
-   else if(matrixActive()&&(matrixKeys.includes(k)||slots.some(s=>shaftID(s)===shaftID(k))))drawEncoders(null);`);
+   }else if(matrixActive()||c.dial||sagKeys.includes(k))drawEncoders(c);`);
 replace("meta='F + G   '+dial.label.toUpperCase()+'  '+format(key);",
- "meta=key==='1subLevel'?'B SUB LEVEL  '+format(key):blendActive()&&blendField(key)?blendReadout(+key[0]):'F + G   '+dial.label.toUpperCase()+'  '+format(key);");
+ "meta=matrixActive()?panelReadout(dial):'F + G   '+dial.label.toUpperCase()+'  '+format(key);");
 const other=read('../../../../prototypes/fracas-widths.html');
 const drawing=other.slice(other.indexOf('const colors='),other.indexOf('function control(p,m)'));
 if(!drawing.includes('function hardware('))throw new Error('Review Fracas drawing');

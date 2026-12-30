@@ -106,7 +106,7 @@ static const bb::Slot* preparePatch() {
 }
 static void selectPatch(int index, Event event = None) {
     current.index = index;
-    current.mods = {}; current.demo = 0;
+    current.mods = bb::factoryMods(index); current.demo = 0;
     current.patch = bb::patches[index];
     bb::linkFracasPots(current.patch, current.mods);
     if (event == Measure) {
@@ -207,6 +207,7 @@ static void controlChange(uint8_t, uint8_t cc, uint8_t v) {
     }
     if (cc == 93) edit(current.mods.sagUs, int(roundf(20.f*powf(10.f,5.f*v/127.f))));
     if (cc == 94) edit(current.mods.sagRoute, (3 * v) / 128);
+    if (cc == 95) edit(current.mods.sub, percent);
     if (cc == 75) edit(current.patch.bass.gap, (v * 65 + 63) / 127);
 }
 static void advanceBench() {
@@ -308,7 +309,7 @@ static void command(char* s) {
         for (int i = 0; i < bb::patchCount; i++)
             Serial.printf("%d %s\n", i, bb::patches[i].name);
     } else {
-        Serial.println("p 0..79 | list | hit | loop | stop | bpm 100..260 | gap 0..65 | width 0..100 | fold "
+        Serial.println("p 0..127 | list | hit | loop | stop | bpm 100..260 | gap 0..65 | width 0..100 | sub 0..100 | fold "
                        "0..100 | reanim 0/1 | grind 0/1 | sag -300..300 | sagUs 20..2000000 | sagms 1..2000 | sagRoute 0..2 | demo 2 4 6 10 11 13 21..33 | choke | live | cache | stress | reset | stats | bench");
     }
     status();

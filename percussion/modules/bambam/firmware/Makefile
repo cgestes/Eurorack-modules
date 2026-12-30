@@ -10,7 +10,7 @@ PANEL_HEADERS := Bambam/panel.h Bambam/screen.h Bambam/scope.h
 all: check firmware
 Bambam/mods.h: Bambam/generated.h
 	@test -f $@ || node bank.mjs
-Bambam/generated.h: bank.mjs ../plus.html
+Bambam/generated.h: bank.mjs ../plus.html ../../../prototypes/bambam-widths.html
 	node bank.mjs
 
 build:
@@ -39,7 +39,11 @@ sanitize: $(SOURCES) $(HEADERS) $(PANEL_HEADERS) $(SKETCH) test/Arduino.h test/p
 build/controls: test/controls.cpp test/Arduino.h $(SKETCH) $(HEADERS) | build
 	$(CXX) $(CPP) -O2 -Itest test/controls.cpp Bambam/engine.cpp -o $@
 
-check: build/probe build/probe48 build/controls build/screen.raw
+build/strips: test/strips.cpp ../hardware/Strips/strips.h $(HEADERS) | build
+	$(CXX) $(CPP) -O2 test/strips.cpp -o $@
+
+check: build/probe build/probe48 build/controls build/screen.raw build/strips
+	./build/strips
 	./build/controls
 	node check.mjs
 

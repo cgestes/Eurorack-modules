@@ -1,6 +1,6 @@
 # BAMBAM · 64 HP kick reanimator
 
-[Play BAMBAM](../../prototypes/bambam-widths.html) · [Full-size panel](panels/output/pdf/BAMBAM-Matrix.pdf) · [Fracas guide](../fracas/README.md) · [Core schematic](hardware/A0/Core.kicad_pro) · [Shared hardware study](../../shared/bambam/A0/README.md)
+[Play BAMBAM](../../prototypes/bambam-widths.html) · [Full-size panel](panels/output/pdf/BAMBAM-Matrix.pdf) · [64 HP hardware review](panels/README.md#64-hp-hardware-review) · [Earlier Fracas guide](../fracas/README.md) · [A0.1 bench schematics](../../shared/bambam/A0/README.md)
 
 **[Play three-way SAG](../../prototypes/bambam-fracas.html#sag-bite)** · [Stereo comparison](audio/SAG-three-way.wav) · [Both returns](../../prototypes/bambam-fracas.html#sag-chain) · [Bite-only test](audio/SAG-Bite.wav) · [28 HP panel](panels/sag-pots.png) · [Placement A/B](audio/SAG-placement.wav) · [Tabasseur comparison](docs/SAG.md#does-it-match-tabasseur) · [Offline kit](downloads/BAMBAM-Fracas.zip)
 
@@ -10,11 +10,13 @@
 
 Working name for a single-trigger, three-layer Eurorack kick. The reanimator is a wavefolder. It bends peaks back on themselves and moves the turning points over the course of a hit. This changes the buzz and growl above a steady bass note. A separate stereo stage widens a copy of that sound. The browser models both stages. The hardware is a proposal.
 
-**[Play the six new voice tools](../../prototypes/bambam-plus.html#demo-2)** · [Rack controls](../../prototypes/bambam-fracas.html#demo-11) · [Teensy USB recording](firmware/measurements/Voices-USB.wav) · [How to play them and board timings](docs/VOICE-TOOLS.md)
+**[Six experiments in BAMBAM+](../../prototypes/bambam-plus.html#demo-2)** · [Earlier rack controls](../../prototypes/bambam-fracas.html#demo-11) · [Teensy USB recording](firmware/measurements/Voices-USB.wav) · [How to play them and board timings](docs/VOICE-TOOLS.md)
 
 **[Explore the signal flow](../../prototypes/bambam-signal-flow.html)** · [Diagram](signal-flow/BAMBAM-signal-flow.png) · [Print on one page](signal-flow/BAMBAM-signal-flow.pdf). Compare the all-digital [Teensy test rig](firmware/README.md) with the proposed hybrid [Core and Fracas](../../shared/bambam/A0/README.md). Select Stress 27, Iron Shell or Long Slide to see which layers reach each effect.
 
-**[Browse 80 patches](../../prototypes/bambam-plus.html#library)** · [Brostep](../../prototypes/bambam-plus.html#brostep) · [Dubstep](../../prototypes/bambam-plus.html#dubstep) · [Hats](../../prototypes/bambam-plus.html#hats) · [Cymbals](../../prototypes/bambam-plus.html#cymbals) · [Drums](../../prototypes/bambam-plus.html#drums) · [14 approximations](../../prototypes/bambam-plus.html#limits) · [Sound design notes](docs/PATCHES.md) · [Offline players and 60 stereo WAVs](downloads/BAMBAM-60.zip)
+**[Browse 128 patches](../../prototypes/bambam-widths.html#library)** · [Frenchcore](../../prototypes/bambam-widths.html#bank-frenchcore) · [Gabber](../../prototypes/bambam-widths.html#bank-gabber) · [Brostep](../../prototypes/bambam-widths.html#bank-brostep) · [Dubstep](../../prototypes/bambam-widths.html#dubstep) · [Hats](../../prototypes/bambam-widths.html#hats) · [Cymbals](../../prototypes/bambam-widths.html#cymbals) · [Drums](../../prototypes/bambam-widths.html#drums) · [Limits](../../prototypes/bambam-widths.html#limits) · [Sound design notes](docs/PATCHES.md)
+
+[Download the 64 HP player with 48 new one-shots and three previews](downloads/BAMBAM-48.zip) · [Earlier players and 60 stereo WAVs](downloads/BAMBAM-60.zip)
 
 **[Try all 14 LIMIT prototypes](../../prototypes/bambam-lab.html)** · [32-second A/B reel](lab/compare.wav) · [Listening guide](lab/README.md) · [Offline lab and 28 WAVs](lab/BAMBAM-Lab.zip)
 
@@ -30,7 +32,9 @@ The [public kick instrument](https://bambam-kick.cedric-gestes.chatgpt.site) ser
 
 [Play the voice strips](../../prototypes/bambam-widths.html) · [Compare routing layouts](panels/README.md#matrix-at-64-hp) · [Check cable clearance](panels/output/BAMBAM-Matrix-plugs.png)
 
-The three voices and both effects share one panel. M1–M4 and the four encoders line up with the waveform display. Shift reaches the fifth parameter. Follow each coloured strip down to Dry / Dist, Fold / Grind and its ON and FX keys. The letters beside the display select a voice for editing. Sub Level, FX Detune, Width and Mono sit together under the processors. The clean B sine stays available with Dry / Dist fully wet. [Map all 128 parameters](../../prototypes/bambam-widths.html#parameters) to M1–M4 and Play. The 29 sockets form two staggered rows. [Balance law and hardware notes](panels/README.md#blend-at-64-hp)
+The three voices and both effects share one panel. M1–M4 and the four encoders line up with the waveform display. Shift reaches the fifth parameter. Follow each coloured strip down to Dry / Dist, Fold / Grind and its ON and FX keys. The letters beside the display select a voice for editing. Sub Level, FX Detune, Width and Mono sit together under the processors. The clean B sine stays available with Dry / Dist fully wet. Double-tap Shape for Setup. [The parameter map](../../prototypes/bambam-widths.html#parameters) covers 117 assignable settings and three physical switches. The 29 sockets form two staggered rows. [Balance law and hardware notes](panels/README.md#blend-at-64-hp)
+
+**Delay is external.** Use A, B, C, F or G OUT to feed a delay and mix the repeats alongside the stereo output. [Try the Dub Tail patch](panels/README.md#external-delay). C Delay still sets when the texture starts.
 
 The earlier names Core and Fracas refer to sections of BAMBAM and to the original bench projects. The linked designs below document those prototypes.
 
@@ -40,7 +44,7 @@ The earlier names Core and Fracas refer to sections of BAMBAM and to the origina
 
 **[A0.1 hardware study](../../shared/bambam/A0/README.md)** · [Core schematic](../../shared/bambam/A0/output/pdf/Core.pdf) · [Fracas schematic](../../shared/bambam/A0/output/pdf/Fracas.pdf) · [Component list](../../shared/bambam/A0/BOM.csv). These are editable KiCad bench designs with external voice and control ports. Validate the moving folder and stereo matrix before building the controller or cutting panels.
 
-## First listen
+## First listen with BAMBAM Classic
 
 Open [BAMBAM Classic](../../prototypes/bambam-classic.html) in a browser and press **Loop**. Start with **Frenchcore**. Turn off Texture to try the two-layer instrument. Move **Gap** from 0 to 50% to hear the bass separate from the punch. Then move **Motion** through zero to reverse the harmonic sweep. Hover over the waveform to see the transfer curve at that time. The dots mark the six knees. The curve shows the folder alone, before Focus, Drive and the return filter.
 
@@ -70,7 +74,7 @@ L = M + S          R = M − S          (L + R) / 2 = M
 
 In the model, two read heads restart each beat with a relative delay of 8 ms. Their rates are 2^(±cents/1200). The faster head starts later so that even at 100 BPM and +20 cents it reads only past samples. A 1,201-tap linear-phase high-pass adds 12.5 ms to Side only. Its full response fits inside the beat because the input to the filter fades before the final 25 ms. The processor trades some width at the end of the hit for a clean retrigger. The prototype applies a single headroom trim to Side for the whole rendered hit, then sets Width. It quantizes M and S separately before adding and subtracting them for 16-bit export.
 
-## The instrument
+## Original Classic signal path
 
 One trigger starts the entire kick. The dry layers have individual levels and on/off switches. Each can also feed a **single shared** nonlinear path. Turning up the texture can therefore change the sound of the bass. This interaction is the main reason to keep the third layer.
 
@@ -104,7 +108,7 @@ The three sends come **after** their envelopes. The sweep follows the B window w
 
 I took the phrase “waveform reanimator” to refer to the moving thresholds in [WMD Skorpion](https://wmdevices.com/products/skorpion-waveform-reanimator). That instrument uses a target-seeking vector core. This proposal uses a continuous piecewise-linear transfer and one hit-synchronous sweep. The [DAFx paper on parallel wavefolding](https://www.dafx17.eca.ed.ac.uk/papers/DAFx17_paper_82.pdf) is a useful reference for summing separate folding cells. [On Point Samples' Frenchcore production walkthrough](https://onpointsamples.com/blogs/tutorials/frenchcore-kicks-serum-2) informed the separate attack and the combination of folding, EQ and distortion. The timings and tunings here are audition settings.
 
-## What should be digital?
+## Original Classic hardware ideas
 
 Keep the oscillators, folder, direct path and mono mix analog. Use a controller for trigger timing, pitch and amplitude envelopes, and the sweep voltage. Smooth the output of a multichannel DAC and derive the three threshold references from one bipolar sweep voltage with fixed analog gains and offsets.
 
@@ -117,7 +121,7 @@ Keep the oscillators, folder, direct path and mono mix analog. Use a controller 
 
 ### Front panel
 
-The [current design](panels/README.md) expands this first sound experiment into a three-layer instrument and a standalone dual processor. The A/B/C inputs on Fracas replace the matching internal feeds to both effects. The original player’s file input still substitutes for the B Fold send alone.
+The [current design](panels/README.md) puts all three layers and both processors on a single 64 HP front. Each A/B/C input replaces its matching internal feed to both processors. The original Classic player’s file input substitutes for the B Fold send alone.
 
 ## Analog folding experiment
 

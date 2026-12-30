@@ -12,12 +12,21 @@ export function editor(rate = 48000, os = 4) {
     ';return {rate,os,patchAt,soundNames,cycles,brownBand,render,motionFields,motionDemos,applyMotionDemo,circuitExamples,processorDefaults,driveProfiles,rampParams,splitParams,fracasPots,linkFracasPots}')();
   assert.equal(api.rate, rate);
   assert.equal(api.os, os);
+  // Keep the historical BAMBAM+ demos, including external-delay study 06.
+  // The actual preset list and current signal paths come from the 64 HP panel.
+  const panel = readFileSync(url('../../../prototypes/bambam-widths.html'),'utf8')
+    .split('<script id="synth">')[1].split('</script>')[0];
+  api.strips = Function(panel.replace('rate=48000, os=4', 'rate='+rate+', os='+os)+
+    ';return {rate,os,patchAt,soundNames,render}')();
+  assert.equal(api.strips.rate,rate);
+  assert.equal(api.strips.os,os);
   return api;
 }
 
 export function bank(api) {
-  const patches = api.soundNames.map((_, i) => api.patchAt(i));
-  assert.equal(patches.length, 80);
+  const patches = api.strips.soundNames.map((_, i) => api.strips.patchAt(i));
+  assert.deepEqual(api.strips.soundNames.slice(0,80),api.soundNames);
+  assert.equal(patches.length, 128);
   // Same settings as check-plus.mjs. Put all three attacks together to stress the ISR.
   const p = api.patchAt(5);
   p.name = 'Stress 27';
@@ -32,7 +41,7 @@ export function bank(api) {
 
 function generate() {
   const api = editor();
-  const lines = ['// Generated from plus.html by bank.mjs.'];
+  const lines = ['// Generated from BAMBAM Strips and BAMBAM+ by bank.mjs.'];
   const list = a => '{' + a.join(',') + '}';
   const f = x => Math.fround(x).toExponential(8) + 'f';
   const fields=Object.entries(api.motionFields);
@@ -48,10 +57,12 @@ function generate() {
     names.forEach((name,i)=>extra[name]=[id,...params[i].slice(1,3),i]);
   const read=(p,[id,,,i])=>Number(i===undefined?p[id]:p[id][i]);
   const options=Object.entries(extra).map(([name,spec])=>[name,[name,read(defaults,spec),spec[1],spec[2]]]);
-  const controls=['// Generated from plus.html by bank.mjs.','#pragma once','#include <string.h>','namespace bb {','struct Mods {'];
+  const controls=['// Generated from BAMBAM Strips and BAMBAM+ by bank.mjs.','#pragma once','#include <string.h>','namespace bb {','struct Mods {',
+    '    int sub = -1; // Legacy patches follow B Dry until Sub Level is edited.'];
   for(const [name,[,def]] of [...fields,...options])controls.push('    int '+name+' = '+def+';');
   controls.push('    static constexpr int circuitCount = '+Object.keys(api.circuitExamples).length+';');
   controls.push('    int* field(const char* key, long v) {');
+  controls.push('        if (!strcmp(key, "sub") && v >= 0 && v <= 100) return &sub;');
   for(const [name,[,,min,max]] of [...fields,...options])
     controls.push('        if (!strcmp(key, "'+name+'") && v >= '+min+' && v <= '+max+') return &'+name+';');
   controls.push('        return nullptr;', '    }', '};','} // namespace bb');
@@ -72,7 +83,8 @@ function generate() {
   for(const [,boost,q,hz] of api.driveProfiles) lines.push('  '+list([boost,q,hz].map(f))+',');
   lines.push('};');
   lines.push('const Patch patches[] BB_FLASH = {');
-  for (const p of bank(api)) {
+  const patches=bank(api);
+  for (const p of patches) {
     assert(p.bpm >= 100 && p.bpm <= 260 && p.stereo[1] >= 0 && p.stereo[1] <= 20);
     const layers = p.channels.map((q, i) => {
       const s = q.scan;
@@ -86,6 +98,18 @@ function generate() {
     lines.push('  '+list([JSON.stringify(p.name),p.bpm,list(p.a),list(p.b),list(p.c),list(layers),list(p.fx),list(p.grind),list(p.stereo)])+',');
   }
   lines.push('};','const int patchCount = sizeof patches / sizeof *patches;');
+  lines.push('Mods factoryMods(int index) {','    Mods mods{};','    switch (index) {');
+  for(const [i,p] of patches.entries()){
+    if(!p.mods)continue;
+    lines.push('    case '+i+':');
+    for(const [name,[,def]] of fields)
+      if(name in p.mods && p.mods[name]!==def)lines.push('        mods.'+name+' = '+p.mods[name]+';');
+    for(const [name,spec] of Object.entries(extra))
+      if(read(p,spec)!==read(defaults,spec))lines.push('        mods.'+name+' = '+read(p,spec)+';');
+    if(p.channels[1].subLevel!=null)lines.push('        mods.sub = '+p.channels[1].subLevel+';');
+    lines.push('        break;');
+  }
+  lines.push('    }','    return mods;','}');
   lines.push('bool demo(int id, int& index, Patch& patch, Mods& mods) {','    switch (id) {');
   for(const [num,[title,id]] of Object.entries(api.motionDemos)){
     const p=api.patchAt(id);api.applyMotionDemo(p,+num);

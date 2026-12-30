@@ -1,15 +1,20 @@
 // The assignment menus, encoder browser and live reference share this list.
 // Only expose parameters the engine implements for a given source. In
 // particular, the per-channel defaults include unused C scan and A/B colour.
+// The switch gates the clean path in the renderer. Its pot keeps the
+// recalled position even if Dry / Dist moves with Clean sub switched off.
 function subGain(b){
- return b.anchor?(b.subLevel??(b.direct?b.levels[0]:0)):0;
+ return b.subLevel??(b.direct?b.levels[0]:0);
 }
-const isSwitchTarget=k=>['@fonderie','@splitGrind','@sagRoute','1anchor'].includes(k)||k.endsWith('voiceOn')||k.endsWith('fxOn');
-define('1subLevel','Sub level',0,100,'%','Clean mono sine following B pitch, glide, attack, decay and level. Independent of Dry / Dist. Turn up to enable the clean path.');
-defs['1anchor'].tip='On restores the clean mono sine at Sub Level. Off uses the original processed B on Dry and mutes that sine.';
+// Latching switches are the source of truth. They remain in the map,
+// but never appear in a selector or a restored assignment.
+const levers=new Set(['@fonderie','@splitGrind','@sagRoute']);
+const isSwitchTarget=k=>k==='1anchor'||k.endsWith('voiceOn')||k.endsWith('fxOn');
+define('1subLevel','Sub level',0,100,'%','Clean mono sine following B pitch, glide, attack, decay and level. Independent of Dry / Dist. Moving to a positive level enables Clean sub.');
+defs['1anchor'].tip='On restores the clean mono sine at the stored Sub Level. Off uses the original processed B on Dry and keeps the Sub Level setting.';
 define('r5','Bite cut',-18,0,' dB','Cut the emphasis after clipping in Fonderie.');
 define('@profile','Profile',0,driveProfiles.length-1,'','Choose the Fonderie drive and filter profile.',false,driveProfiles.map(d=>d[0]));
-define('@bpm','Tempo',100,260,' BPM','Set the internal clock for the loop, Gap, glide and echo.');
+define('@bpm','Tempo',100,260,' BPM','Set the internal clock for the loop, Gap and glide.');
 define('@fonderie','Fold mode',0,1,'','Switch the Reanimator circuit, keeping the five knob positions.',false,['Classic','Fonderie']);
 define('@splitGrind','Grind mode',0,1,'','Switch Grind circuits, keeping the five knob positions.',false,['Classic','Split']);
 define('@sagRoute','SAG route',0,2,'','Apply SAG before Fold, after Fold or to the emphasis band.',false,['Pre','Post','Band']);
@@ -29,7 +34,6 @@ const parameterGroups=groups.map((keys,i)=>[letters[i]+' · '+layers[i],[
 parameterGroups.push(
  ['B · Formants',moreRows[0]],['B · Glide',moreRows[1].slice(0,3)],
  ['C · Envelope',moreRows[2]],['C · Choke',moreRows[3].slice(0,2)],
- ['Echo',[...new Set([...moreRows[4],...moreRows[5]])]],
  ['SAG',[...sagKeys,'@sagRoute']],
  ['Fold',['@fonderie','f0','f1','f3','f2','f4','f5']],
  ['Fonderie',['r0','r1','r2','r3','r4','r5','@profile']],
@@ -37,7 +41,9 @@ parameterGroups.push(
  ['Split',['h0','h1','h2','h3','h4']],
  ['Output & clock',['s1','s0','@bpm']]
 );
-const targets=parameterGroups.flatMap(([,keys])=>keys);
+const settings=parameterGroups.flatMap(([,keys])=>keys);
+const assignableGroups=parameterGroups.map(([name,keys])=>[name,keys.filter(k=>!levers.has(k))]);
+const targets=settings.filter(k=>!levers.has(k));
 function mapLabel(k){
  if(k.startsWith('@'))return defs[k].label;
  if(k==='1+slide')return 'B Pitch mode';
@@ -55,10 +61,10 @@ const cvInputs={a1:'A SWP',b0:'V/OCT',b1:'GAP',b2:'B ATTACK','0scan.start':'A PO
  '0+sag':'SAG','0+sagUs':'TIME',g0:'PUSH',h0:'PUSH',g2:'PEAK / SPLIT',h1:'PEAK / SPLIT','@bpm':'CLOCK'};
 const mapLocation=k=>{
  const fixed={'1subLevel':'Output · Sub Level','1anchor':'B · Shape ⇧4',s1:'Output · FX Detune',s0:'Output · Width',
-   '@bpm':'Play assignment','@profile':'Fonderie · Profile',r5:'Fonderie · Cut',
+   '@bpm':'Shape ×2 E1','@profile':'Shape ×2 E2',r5:'Shape ×2 E3',
    '@fonderie':'Fold switch','@splitGrind':'Grind switch','@sagRoute':'SAG switch'};
- if(fixed[k])return fixed[k];
- if(k==='f5'||k==='g5')return 'Shared return · Level pot';
+ if(fixed[k])return fixed[k]+(k==='s0'?' · Shape ×2 E4':k==='s1'?' · Shape ×2 ⇧4':'');
+ if(k==='f5'||k==='g5')return (k==='f5'?'Fold':'Grind')+' Level pot';
  if(/^[frgh]/.test(k))return ({f:'Classic',r:'Fonderie',g:'Classic',h:'Split'})[k[0]]+' · '+defs[k].label+' pot';
  if(sagKeys.includes(k))return k===sagKeys[0]?'SAG pot · Play ×2 E1':'Time pot · Play ×2 E2';
  if(k.endsWith('voiceOn')||k.endsWith('fxOn'))return 'Voice key · '+defs[k].label;
@@ -67,7 +73,7 @@ const mapLocation=k=>{
  rows.forEach((row,i)=>{
    const n=row?.indexOf(k)??-1;
    if(n<0)return;
-   const page=['Voice','Shape','Scan','Side','Tune','Scan ×2','Tune ×2','Scan ×2','Side ×2','Side ×3','Play ×2'][i];
+   const page=['Voice','Shape','Scan','Side','Tune','Scan ×2','Tune ×2','Scan ×2','Play ×2'][i];
    found.push(page+' '+(n===4?'⇧4':'E'+(n+1)));
  });
  if(k.endsWith('fold'))found.unshift('Pre-fold pot');
@@ -80,7 +86,7 @@ function mapRange(k){
  return d.options?d.options.join(' / '):d.min+'–'+d.max+d.unit;
 }
 const destinationName=i=>i>=pageSize?slotLabel(i):i===4?'Play ⇧4':'Play '+(i+1);
-const mappedTo=key=>slots.flatMap((k,i)=>k===key?[destinationName(i)]:[]).join(' · ');
+const mappedTo=key=>levers.has(key)?'Switch only':slots.flatMap((k,i)=>k===key?[destinationName(i)]:[]).join(' · ');
 function mapRows(){
  return parameterGroups.flatMap(([section,keys])=>keys.map(k=>[k,section,slotName(k),mapLocation(k),mapRange(k),format(k),fieldInfo(k),cvInputs[k]||'',mappedTo(k)]));
 }
@@ -96,7 +102,7 @@ function initParameterMap(){
      tr.hidden=!!(sections.value&&tr.dataset.section!==sections.value||!tr.dataset.match.includes(q));
      if(!tr.hidden)count++;
    }
-   $('#mapCount').textContent=count+' / '+targets.length;
+   $('#mapCount').textContent=count+' / '+settings.length;
  }
  search.oninput=sections.onchange=filter;
  dest.onchange=syncParameterMap;
@@ -118,6 +124,10 @@ function initParameterMap(){
      }
      tr.insertCell().textContent=range;
      tr.insertCell();
+     if(levers.has(key)){
+       tr.insertCell().textContent='Switch only';
+       continue;
+     }
      const assign=document.createElement('button');
      assign.textContent='Assign';
      assign.setAttribute('aria-label','Assign '+label);
@@ -151,6 +161,7 @@ function syncParameterMap(){
  for(const row of $('#parameterRows').children){
    const key=row.dataset.key,cell=row.cells[3],text=format(key);
    if(cell.textContent!==text)cell.textContent=text;
+   if(levers.has(key))continue;
    const button=row.cells[4].firstChild,active=target===key;
    const saved=row.cells[4].lastChild,bindings=mappedTo(key);
    if(saved.textContent!==bindings)saved.textContent=bindings;

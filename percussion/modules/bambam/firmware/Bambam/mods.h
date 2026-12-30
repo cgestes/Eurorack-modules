@@ -1,8 +1,9 @@
-// Generated from plus.html by bank.mjs.
+// Generated from BAMBAM Strips and BAMBAM+ by bank.mjs.
 #pragma once
 #include <string.h>
 namespace bb {
 struct Mods {
+    int sub = -1; // Legacy patches follow B Dry until Sub Level is edited.
     int vstart = 0;
     int vend = 100;
     int vtime = 360;
@@ -45,6 +46,7 @@ struct Mods {
     int tone = 6200;
     static constexpr int circuitCount = 13;
     int* field(const char* key, long v) {
+        if (!strcmp(key, "sub") && v >= 0 && v <= 100) return &sub;
         if (!strcmp(key, "vstart") && v >= 0 && v <= 100) return &vstart;
         if (!strcmp(key, "vend") && v >= 0 && v <= 100) return &vend;
         if (!strcmp(key, "vtime") && v >= 10 && v <= 1600) return &vtime;

@@ -319,6 +319,217 @@ async function matrixGeometry(page,stagger=true){
  console.log('Dry C to Fold A',distance(sends[2],sends[3]).toFixed(2),'mm');
  console.log('Matrix Fracas min gaps in mm. Caps, plug heads, key to plug',...[minimum(by('pot'),by('pot')),minimum(jacks,jacks),minimum(keys,jacks)].map(v=>v.toFixed(2)));
 }
+async function signalPaths(page){
+  // Every physical pot owns one ADC input, including both circuit names
+  // for a shared shaft. Check this against the live 64 HP control model.
+  const csv=fs.readFileSync(path.resolve(__dirname,'../../hardware/Strips/Controls.csv'),'utf8');
+  const rows=csv.trim().split(/\r?\n/).slice(1).map(s=>s.split(','));
+  assert.equal(rows.length,6);
+  const inputs=rows.flatMap(([n,...channels],i)=>{
+    assert.equal(+n,i);
+    assert.equal(channels.length,8);
+    return channels;
+  });
+  assert.deepEqual(inputs.slice(45),['','','']);
+  const panel=await page.evaluate(()=>m.controls.filter(c=>c.type==='pot').map(c=>{
+    if(c.dial==='macro')return slotLabel(c.slot);
+    const key=shaftID(c.key);
+    const alt=Object.keys(sharedShafts).find(k=>sharedShafts[k]===key);
+    return alt?key+'/'+alt:key;
+  }));
+  assert.deepEqual(inputs.slice(0,45).sort(),panel.sort());
+  const report=await page.evaluate(()=>{
+    const same=(a,b,start=0)=>a.length===b.length&&a.subarray(start).every((v,i)=>v===b[start+i]);
+    const counts={};
+    for(const c of m.controls)counts[c.type]=(counts[c.type]||0)+1;
+    const manual=new Set([...m.controls.filter(c=>c.key).map(c=>c.key),...pages.flatMap(pg=>pg.rows.flat()),
+      ...selectors.map(s=>'@'+s.field),...['0','1','2'].flatMap(i=>[i+'voiceOn',i+'fxOn'])].map(k=>k&&shaftID(k)));
+    const needsAssignment=settings.filter(k=>!manual.has(shaftID(k)));
+    const saved=p;
+    try{
+      p=reference(0);
+      set('1anchor',0);set('1mix',100);
+      const parked=[get('1subLevel'),get('1anchor')];
+      set('1anchor',1);parked.push(get('1subLevel'));
+      // Changing a muted lane must not steer the shared folder.
+      p=reference(0);p.send.fill(true);p.on[1]=false;
+      const a=render(p);
+      p.send[1]=false;p.b[1]=0;
+      const silentB=same(a.audio,render(p).audio);
+      p.on[2]=false;
+      const b=render(p);
+      p.c[2]=180;p.c[3]=300;
+      const silentC=same(b.audio,render(p).audio);
+      p.on=[false,false,true];
+      const c=render(p);
+      p.a[3]=420;
+      const silentA=same(c.audio,render(p).audio);
+      // With the strike over, the B ramp must converge to the same trace
+      // whether C was sent to Fonderie or left dry.
+      p=reference(0);p.fonderie=true;p.send.fill(true);
+      p.c=[1200,45,0,18,80];p.mods.tail=130;
+      const sent=render(p);p.send[2]=false;
+      const dry=render(p);
+      const expired=same(sent.scope[1],dry.scope[1],rate*.05);
+      // At either end of Noise the unused envelope must be inaudible,
+      // including its contribution to the shared pitch tracker.
+      p.send[2]=true;
+      const isolated=[0,100].every(noise=>{
+        p.c[1]=noise;
+        const key=noise?'metal':'tail';
+        p.mods=motionDefaults();
+        const a=render(p);
+        p.mods[key]=500;
+        const b=render(p);
+        const other=noise?'tail':'metal';
+        p.mods[other]=125;
+        const c=render(p);
+        p.mods[key]=100;
+        const d=render(p);
+        return same(a.audio,b.audio)&&same(a.scope[1],b.scope[1])&&same(c.audio,d.audio)&&same(c.scope[1],d.scope[1]);
+      });
+      p=reference(0);p.on=[false,false,true];p.c=[1200,80,135,240,72];
+      const timing=[100,99].map(metal=>{
+        p.mods.metal=metal;
+        return [render(p).period,render(p,null,false,true).period];
+      });
+      return {counts,needsAssignment,parked,silentA,silentB,silentC,expired,isolated,timing};
+    }finally{p=saved}
+  });
+  assert.deepEqual(report,{
+    counts:{pot:45,key:18,encoder:4,jack:29,switch:3,display:1},
+    needsAssignment:[],parked:[100,0,100],
+    silentA:true,silentB:true,silentC:true,expired:true,isolated:true,timing:[[.375,.6],[.375,.6]]
+  });
+  await page.evaluate(()=>choose(0));
+  const part=name=>page.locator('#device .control[aria-label="'+name+'"]');
+  await part('B Fold / Grind').press('End');
+  await part('Bass · attack').press('End');
+  await page.waitForFunction(()=>!queued);
+  assert.match(await page.textContent('#device .plotArea'),/B ATTACK\s+145 ms/);
+  await part('Bass · Voice').click();
+  await page.waitForFunction(()=>!queued);
+  assert.match(await page.textContent('#device .plotArea'),/B SILENT/);
+  await page.evaluate(()=>choose(0));
+}
+
+// Exercise the audio path for every assignment, including the alternate
+// circuits. A long Close At is indistinguishable from Off on a short hat.
+async function audibleTargets(page){
+  const failed=await page.evaluate(()=>{
+    const saved=p,bad=[];
+    try{
+      for(const k of settings){
+        p=reference(0);p.bpm=178;p.c=[1300,33,5,120,72];p.a[4]=68;p.b[4]=76;
+        p.fonderie=k.startsWith('r')||k==='@profile';p.splitGrind=k.startsWith('h');
+        p.grind[5]=p.fx[5]=48;p.sag=100;p.sagUs=4300;
+        for(const [j,c] of p.channels.entries()){
+          p.send[j]=true;
+          Object.assign(c,{levels:[71,50,50],grind:true,clip:1,shape:1,stack:45,drive:32,widen:40,sideDrive:25});
+          if(j!==2)c.scan={mode:'sweep',start:.2,end:.8,time:65,target:4};
+        }
+        linkFracasPots(p);
+        if(k.startsWith('1+'))Object.assign(p.mods,{formant:55,slide:1,glide:75,interval:7});
+        if(k.startsWith('2+'))Object.assign(p.mods,{attack:24,curve:2,closeat:65,tail:90,metal:75});
+        const mix=v=>{set(k,v);return renderMix(p)};
+        const a=mix(defs[k].min),b=mix(k==='2+closeat'?32:defs[k].max);
+        let diff=0;
+        for(const ch of ['left','right']){
+          for(let i=0;i<Math.max(a[ch].length,b[ch].length);i++)
+            diff=Math.max(diff,Math.abs((a[ch][i]??0)-(b[ch][i]??0)));
+        }
+        if(!Number.isFinite(diff)||diff<1e-6)bad.push(k);
+      }
+    }finally{p=saved}
+    return bad;
+  });
+  assert.deepEqual(failed,[]);
+  console.log('All 120 settings changed stereo samples on an active route, including the three switches');
+}
+async function externalDelay(page,part){
+  // Side has no shared effects subpages. The other double presses still
+  // change pages, even with the software controls open.
+  assert.deepEqual(await page.evaluate(()=>m.controls.filter(c=>c.type==='jack'&&c.output).map(c=>c.label)),
+    ['A OUT','B OUT','C OUT','L/M','R','F OUT','G OUT']);
+  assert.deepEqual(await page.evaluate(()=>Object.keys(motionDemos)),['2','4','10','11','13']);
+  assert.equal(await page.locator('#voiceTools [data-tab]').count(),4);
+  await page.click('#voiceTools .vmore');
+  for(const [i,letter] of ['A','B','C'].entries()){
+    await part('Edit '+letter).click();
+    for(let n=0;n<3;n++){
+      await part('Side').click();
+      assert.deepEqual(await page.evaluate(()=>pageKeys()),['widen','sideDrive','pan','levels.0','stack'].map(k=>i+k));
+    }
+  }
+  for(const [button,tab] of [['Scan',3],['Scan',0],['Tune',1],['Play',null]]){
+    if(tab===0)await part('Edit B').click();
+    await part(button).click();
+    await part(button).click();
+    if(tab===null)assert.deepEqual(await page.evaluate(()=>pageKeys()),['0+sag','0+sagUs','0levels.0','1levels.0','2levels.0']);
+    else assert.equal(await page.getAttribute('#voiceTools [data-tab][aria-pressed=true]','data-tab'),String(tab));
+  }
+  await page.click('#voiceTools .vmore');
+  for(const letter of 'ABC'){
+    await part('Edit '+letter).click();
+    await part('Shape').click();
+    await part('Shape').click();
+    assert.deepEqual(await page.evaluate(()=>pageKeys()),['@bpm','@profile','r5','s0','s1']);
+    assert.match(await page.textContent('#device .screen'),/SETUP/);
+  }
+  const enc=page.locator('#device [data-type="encoder"]');
+  await enc.nth(0).press('End');
+  assert.equal(await page.textContent('#tempo'),'260 BPM');
+  await enc.nth(1).press('End');
+  await enc.nth(2).press('Home');
+  assert.deepEqual(await page.evaluate(()=>[p.profile,p.ramp[5]]),[8,-18]);
+  // Echo could previously occupy any of the nine slots. Keep every other
+  // favourite intact, including those imported from older player versions.
+  assert(await page.evaluate(()=>{
+    const retired=['0+sendA','1+sendB','2+sendC','0+division','0+feedback','0+highpass','0+lowpass','0+echo'];
+    if(targets.length!==117||retired.some(k=>k in defs||targets.includes(k)||k.slice(2) in p.mods))return false;
+    if([...levers].some(k=>targets.includes(k)))return false;
+    const saved=['b0','a1','c2','1+glide','2+tail','1subLevel','s0','f0','g0'];
+    for(const key of [storeKey,'bambam.play.v2','bambam.play.v1']){
+      for(const [n,retiredKey] of [...retired,...levers].entries()){
+        const i=n%saved.length;
+        const map=saved.slice();
+        map[i]=retiredKey;
+        if(key==='bambam.play.v1')map.splice(5,0,'a0');
+        localStorage.setItem(key,JSON.stringify(map));
+        const restored=loadSlots();
+        localStorage.removeItem(key);
+        if(restored.length!==saved.length||restored.some((v,j)=>v!==(i===j?home[j]:saved[j])))return false;
+      }
+    }
+    return true;
+  }));
+  await page.goto(url+'#demo-6');
+  await page.waitForFunction(()=>p.name==='Dub tail');
+  assert.match(await page.textContent('#soundStrip'),/B OUT to an external delay/);
+  await page.goto(url+'#jawbreaker');
+  await page.waitForFunction(()=>p.name==='Jawbreaker');
+  assert.deepEqual(await page.evaluate(()=>[p.mods.formant,p.fonderie,p.splitGrind,p.channels[1].subLevel]),[94,true,true,92]);
+  await page.click('#soundStrip .browse');
+  for(const family of ['Frenchcore','Gabber','Brostep']){
+    await page.click('#sounds [data-family="'+family+'"]');
+    assert.equal(await page.locator('#sounds [data-sound]').evaluateAll(ls=>ls.filter(b=>+b.dataset.sound>=80).length),16);
+  }
+  await page.click('#sounds [data-sound="127"]');
+  await page.click('#s-load');
+  assert.deepEqual(await page.evaluate(()=>[p.name,p.mods.formant,p.profile,p.sagRoute]),['Afterimage',78,3,2]);
+  assert.deepEqual(await page.evaluate(()=>{
+    const bad=[];
+    for(let i=80;i<soundNames.length;i++){
+      p=reference(i);
+      for(const k of settings){
+        const value=get(k),{min,max}=defs[k];
+        if(!Number.isFinite(value)||value<min||value>max)bad.push([i,k,value]);
+      }
+    }
+    return bad;
+  }),[]);
+  await page.goto(url);
+}
 async function subAndAssignments(page){
   // Isolate B at the fully wet end. Changing its fundamental must not
   // feed either processor, enter the widening path or bypass the voice mute.
@@ -351,9 +562,11 @@ async function subAndAssignments(page){
   await page.evaluate(()=>choose(0));
   await page.click('#parameters');
   await page.waitForSelector('#parameterRows tr');
+  assert.equal(await page.textContent('#mapCount'),'120 / 120');
   assert.deepEqual(await page.evaluate(()=>{
     const bad=[],rows=mapRows();
-    if(new Set(rows.map(r=>r[2])).size!==targets.length)bad.push('ambiguous name');
+    if(new Set(rows.map(r=>r[2])).size!==settings.length)bad.push('ambiguous name');
+    if(document.querySelectorAll('#parameterRows button').length!==targets.length)bad.push('lever assignment');
     const panel=m.controls.filter(c=>c.key).map(c=>c.key);
     for(const k of [...panel,...pages.flatMap(pg=>pg.rows.flat()).filter(Boolean)]){
       if(!targets.includes(k))bad.push(k);
@@ -539,6 +752,9 @@ async function matrixShift(page,board,part){
     const t=svg.getScreenCTM().inverse().multiply(e.getScreenCTM());
     return [t.e,t.f].map(v=>+v.toFixed(2));
   })),[[7.45,3],[7.45,125.5],[317.37,3],[317.37,125.5]]);
+  await signalPaths(page);
+  if(process.argv.includes('--sound'))await audibleTargets(page);
+  await externalDelay(page,keyOnPanel);
   await subAndAssignments(page);
   await page.goto(url+'?core=0');
   await page.waitForSelector('#device .trace');
@@ -842,7 +1058,7 @@ async function matrixShift(page,board,part){
       }
     }
     return count;
-  }),240);
+  }),384);
   await page.evaluate(()=>printSheets());
   assert.equal(await page.locator('#sheet .face').count(),1);
   assert.equal(await page.locator('#sheet .reach').count(),0);

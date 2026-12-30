@@ -1,10 +1,14 @@
 # BAMBAM+ · Teensy 4.1 USB and panel bench
 
+**New bank.** Programs 80–95 are Frenchcore, 96–111 gabber and 112–127 brostep. Browser numbers are one higher. The previous 0–79 stay in order. The 27-voice stress test is outside the MIDI bank. Use `stress` for it. Earlier USB recordings and timing results predate these additions.
+
+Sub Level has its own gain in Mid, even with no B dry feed. The decay of the vowel bands continues past the oscillator envelope. C ignores silent metal or noise sources when calculating duration and drive. Repeat caching is disabled when the cycle and single-hit lengths differ or the hit exceeds the cache. Browser and firmware use separate stereo implementations.
+
 **[SAG](../docs/SAG.md)** adds demos 27–33. Tap FX then Page for amount, time, position and Fold level. Tap Position to cycle Pre, Post and Bite or Focus. The encoder steps between positions. MIDI CC 94 selects Pre at 0–42, Post at 43–85 and the band at 86–127. The hardware measurements below predate this change.
 
 **[Fonderie and Split Grind](../docs/CIRCUITS.md)** add two independent switches and demos 21–26. Tap FX in the header to compare each processor with Classic. Panel, serial and MIDI edits use the same pot positions in both switch settings. [Board recording](../audio/Circuits-USB.wav) · [Measurements](measurements/circuit-bench.log)
 
-A bare Teensy 4.1 and a USB data cable are enough. The board synthesizes all 80 patches from the [editor](../../../prototypes/bambam-plus.html) plus a 27-voice stress patch. It sends a stereo stream **to the computer**. No codec, PSRAM, SD card, audio shield or connections to the Eurorack power supply are needed.
+A bare Teensy 4.1 and a USB data cable are enough. The board synthesizes all 128 patches from the [64 HP instrument](../../../prototypes/bambam-widths.html#library) plus a 27-voice stress patch. It sends a stereo stream **to the computer**. No codec, PSRAM, SD card, audio shield or connections to the Eurorack power supply are needed.
 
 **[Voice tools · 27 December](../docs/VOICE-TOOLS.md)** adds six demos, 23 parameters, a filtered mono delay and four-beat glide phrases. Tap Demo, Page or Choke on the waveform. [Board audio](measurements/Voices-USB.wav) · [Benchmark](measurements/voice-bench.log). The USB build supports the same serial and MIDI controls.
 
@@ -16,7 +20,7 @@ The [panel firmware](#rebuild-and-verify) uses the existing modul.arcore wiring.
 
 | Control | Action |
 |---|---|
-| Turn the encoder | Cycle through factory patches 0–79. Tap the patch name to return to patch selection. The arrows step directly. |
+| Turn the encoder | Cycle through factory patches 0–127. Tap the patch name to return to patch selection. The arrows step directly. |
 | Press the encoder | Stop or restart the loop. |
 | Tap Fold, Gap, Width or BPM | Assign the encoder to the highlighted parameter. A patch change loads its saved defaults. |
 | Trill Ring | Turn relative to the current Fold value. A full revolution spans 100 units. |
@@ -47,7 +51,7 @@ Run `make monitor` in this directory with Homebrew PortAudio and pkg-config inst
 3. Open the board's serial monitor at 115200 with newline or CRLF. Send `bench`. It runs for about 13 seconds. Keep monitoring or recording throughout. The three lines of measurements are the first useful results to save. Send `stop` to cancel.
 4. Try `p 0` for Frenchcore, `p 14` for Undertow, `p 17` for Iron shell, or `p 70` for Split reed. If you stopped the loop, send `loop` or `hit`.
 
-[Reference WAV](measurements/BAMBAM-USB-preview.wav) plays four hits each of 16, 0, 14, 17, 7, 70 and 80. The desktop C++ player rendered the WAV using the same sample rate and fixed pad as the firmware. It is not a recording from USB.
+[Reference WAV](measurements/BAMBAM-USB-preview.wav) plays four hits each of 16, 0, 14, 17, 7, 70 and Stress 27 (formerly 80, now 128). The desktop C++ player rendered the WAV using the same sample rate and fixed pad as the firmware. It is not a recording from USB.
 
 ## On-board profiling
 
@@ -91,16 +95,17 @@ Serial commands are case-sensitive, one per line. The extra send commands use ca
 
 | Command | Action |
 |---|---|
-| `list`, `p 0` … `p 79` | List or load a factory patch and its tempo. Patch 80 is the stress test. |
+| `list`, `p 0` … `p 127` | List or load a factory patch and its tempo. Stress 27 has moved to index 128. |
 | `hit`, `loop`, `stop` | One hit, restart the loop, silence. |
 | `bpm 200`, `gap 43` | Tempo 100–260. B onset 0–65 percent of a beat. |
 | `demo 33`, `sagRoute 0`, `sagRoute 1`, `sagRoute 2` | Load Industrial with Bite-only SAG, or select Pre Fold, Post Fold or the Bite/Focus boost. Grind has its own detector. |
+| `sub 75` | Clean mono sine level, 0–100. The first 80 sounds follow the original dry gain until edited. |
 | `fold 91`, `width 72` | Fold input gain and stereo width, each 0–100. Width zero gives identical channels. |
 | `live`, `cache` | Synthesize every hit (default) or reuse the last complete identical hit. An edit invalidates reuse. Repeating an unchanged parameter value preserves the cached sound. |
-| `stress`, `reset`, `stats` | Start patch 80 live and reset counters, clear counters only, print current counters. |
+| `stress`, `reset`, `stats` | Start the separate stress patch live and reset counters, clear counters only, print current counters. |
 | `bench` | Run the three timed tests. |
 
-USB MIDI is omnichannel. A nonzero Note On plays a velocity-scaled one-shot and stops auto-looping. With pitch mode Reset every key triggers the selected patch. Glide and Legato retarget B within a four-beat window. Note Off is ignored. Program Change uses zero-based patch numbers. CC 1 controls Width, CC 74 Fold, CC 75 Gap. CC 120 or 123 stops the instrument. Tempo comes from the patch or the serial command. MIDI clock sync and persistent edits are outside this build.
+USB MIDI is omnichannel. A nonzero Note On plays a velocity-scaled one-shot and stops auto-looping. With pitch mode Reset every key triggers the selected patch. Glide and Legato retarget B within a four-beat window. Note Off is ignored. Program Change uses zero-based patch numbers. CC 1 controls Width, CC 74 Fold, CC 75 Gap, CC 95 Sub Level. CC 120 or 123 stops the instrument. Tempo comes from the patch or the serial command. MIDI clock sync and persistent edits are outside this build.
 
 ## DSP decisions
 
@@ -114,11 +119,11 @@ USB MIDI is omnichannel. A nonzero Note On plays a velocity-scaled one-shot and 
 
 ## Measure all factory patches
 
-The [measured factory bank](measurements/HEADROOM.md) averaged 26.14% synth time across 34,368 callbacks. Split Reed had the highest graph peak at 59.26%. Iron Shell peaked at 52.85%. Every factory patch finished with zero late blocks. [Listen to all 80 patches over USB](measurements/Teensy-80-live.wav).
+The original [80-patch factory bank](measurements/HEADROOM.md) averaged 26.14% synth time across 34,368 callbacks. Split Reed had the highest graph peak at 59.26%. Iron Shell peaked at 52.85%. Every factory patch finished with zero late blocks. [Listen to all 80 patches over USB](measurements/Teensy-80-live.wav).
 
-Keep the USB monitor connected and leave the controls untouched. Run `python3 test/sweep.py /dev/cu.usbmodem179797901` with pyserial, substituting the current serial port. This plays every factory patch live for three beats plus 45 ms, also exercising the next attack. It restores the prior selection, edits and transport. Append `--stress` for 24 seconds of steady playback ([stress.csv](measurements/stress.csv)) or `--edits` for 13 seconds of live parameter commands ([edits.csv](measurements/edits.csv)). Both use Stress 27. The edits row reports the final tempo. All three tests fail at a graph peak of 80% or higher, a missed deadline, inactive USB, a failed allocation, Side limiting, an incomplete run or a cached hit.
+Keep the USB monitor connected and leave the controls untouched. Run `python3 test/sweep.py /dev/cu.usbmodem179797901` with pyserial, substituting the current serial port. This plays every factory patch live for three beats plus 45 ms, also exercising the next attack. It restores the prior patch, BPM, Gap, Width, Fold, cache and transport. Other unsaved edits are discarded. Append `--stress` for 24 seconds of steady playback ([stress.csv](measurements/stress.csv)) or `--edits` for 13 seconds of live parameter commands ([edits.csv](measurements/edits.csv)). Both use Stress 27. The edits row reports the final tempo. All three tests fail at a graph peak of 80% or higher, a missed deadline, inactive USB, a failed allocation, Side limiting, an incomplete run or a cached hit.
 
-The sweep writes [factory.csv](measurements/factory.csv). The synth average and p99 measure the kick callback, and graph peak includes USB output. Peak headroom is 100 minus the graph peak, expressed as a percentage of one 128-frame deadline. It is an observed timing margin for these settings. Firmware work outside the callback, other parameter combinations and clock drift need separate checks. Inspect a recording as well as the counters.
+The sweep writes `build/factory.csv`. The archived [factory.csv](measurements/factory.csv) covers the earlier 80-patch build. The synth average and p99 measure the kick callback, and graph peak includes USB output. Peak headroom is 100 minus the graph peak, expressed as a percentage of one 128-frame deadline. It is an observed timing margin for these settings. Firmware work outside the callback, other parameter combinations and clock drift need separate checks. Inspect a recording as well as the counters.
 
 ## Rebuild and verify
 

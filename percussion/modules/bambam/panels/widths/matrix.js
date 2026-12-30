@@ -142,6 +142,10 @@ function wiperText(k){
  return (delta>0?'→ ':delta<0?'← ':'')+format(k);
 }
 Object.assign(jackInfo,{
+ CLOCK:'Quarter-note clock for Gap and glide. Without a clock, use the internal tempo. At 200 BPM, a 65% Gap lasts 195 ms.',
+ 'A OUT':'Punch after envelope and local drive, before Dry / Dist or either processor.',
+ 'B OUT':'Processed bass before Dry / Dist and clean sine correction. Sub Level does not change this output.',
+ 'C OUT':'Texture after envelope and local drive, before Dry / Dist or either processor.',
  VEL:'Proposed velocity CV. Sample at Trig and scale the three voice envelopes together before Dry, Fold and Grind. No CV is simulated.',
  'C DEC':'Proposed C Decay CV for open and closed hats or short and ringing tails. It scales both the metal and noise decays. No CV is simulated.',
  SAG:'Proposed amount CV for both SAG followers. The route switch still selects the Fold insertion point. No CV is simulated.',
@@ -302,13 +306,21 @@ function inspectWiper(c,info){
    info.help='Turn '+dir+' to pick up the current value. The sound holds until the pointer catches up.';
  }
 }
+function panelReadout(dial){
+ const k=dial.key;
+ if(blendActive()&&blendField(k)&&!wiper(dial))return blendReadout(+k[0]);
+ const name=k.includes('levels.')?letters[+k[0]]+' '+routeNames[+k.at(-1)]:slotName(k);
+ return name.toUpperCase()+'  '+(wiper(dial)?wiperText(k):format(k));
+}
 function matrixHelp(c){
+ if(c.type==='jack'&&c.label==='MOTION'&&p.fonderie)return {name:'Motion',value:'Input',help:'Modulate Fonderie’s threshold movement from 0 to 100%. The Motion control shares a knob with Classic Focus.'};
+ if(c.type==='jack'&&c.label==='FOLD'&&p.fonderie)return {name:'Fold',value:'Input',help:'Modulate the depth of the Fonderie ramp before Bite and Heat.'};
  if(blendActive()){const info=blendHelp(c);if(info)return info}
  if(c.action==='shift')return {name:'Shift',value:mapping?'Cancel':shifted?'On':'Off',
    help:mapping?'Cancel the assignment.':'Encoder 4 switches between '+slotName(pageKeys()[3])+' and '+slotName(pageKeys()[4])+'. Tap to latch or hold for a temporary change. A page change resets Shift.'};
  if(c.dial==='slot'&&learning())return {name:'Assign to M'+(c.slot+1),value:slotName(mapping.key),help:matrixAssignHelp};
  if(c.action==='page'&&c.i===5)return {name:'Tune',value:'A + B + C',help:'A Pitch, A Sweep, B Pitch and B Gap. Use Shift + 4 for C Delay. Press an encoder for numeric entry.'};
- if(c.action==='page'&&c.i===1)return {name:'Voice',value:layers[edit],help:'Source, voice count, stack and detune. Use Shift + 4 for pan.'};
+ if(c.action==='page'&&c.i===1)return {name:'Voice',value:layers[edit],help:'Source, voice count, stack and detune. Use Shift + 4 for Spread.'};
  if(c.action==='page'&&c.i===0)return {name:'Play',value:'Favorites',help:'Shift + 4 recalls your fifth Play assignment. Press Play twice for SAG and the dry trims.'};
  if(c.action==='monitor')return {name:'Mono check',value:mono?'Mono':'Stereo',help:'Listen to the center sum. The stereo settings stay in place.'};
  if(c.action==='edit'&&!mapping&&(bank===0||bank===5))return {name:'Edit '+letters[c.i],value:layers[c.i],help:'Jump straight to Voice from Play or Tune. On a layer page the same key changes only the layer.'};

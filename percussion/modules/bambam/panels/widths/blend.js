@@ -39,12 +39,17 @@ function blendField(key){
  return key.endsWith('levels.0')?'trim':key.endsWith('mix')?'mix':key.endsWith('balance')?'balance':key.endsWith('fxOn')?'fx':null;
 }
 const trimHelp='Scale all three paths after the voice. This preserves quieter patches. The two balances stay where you left them.';
+function blendLevelHelp(key){
+ return 'Set the voice level before the two balances.'+(key==='b4'?' This also scales the clean sub.':'');
+}
 function blendHelp(c){
  const {key,action,i,j}=c;
  if(action==='route'){
    if(!j)return {name:layers[i]+' · Voice',value:p.on[i]?'On':'Muted',help:'Switch the whole layer on or off. Both mix knobs stay put.'};
    const b=blendState(p,i);
-   return {name:letters[i]+' FX',value:b.fx?'On':'Dry',help:'Bypass both sends for this voice and restore its dry sound. Tap again to resume the mix.'};
+   return {name:letters[i]+' FX',value:b.fx?'On':'Dry',help:
+     b.fx&&!b.mix?'FX is enabled, but Dry / Dist is fully dry. Turn it clockwise to feed the processors.':
+     'Bypass both sends for this voice and restore its dry sound. Tap again to resume the mix.'};
  }
  if(key&&blendField(key)){
    const n=+key[0],b=blendState(p,n);
@@ -53,8 +58,11 @@ function blendHelp(c){
      (!p.on[n]?'Voice muted. ':!b.fx?'FX bypassed. ':'')+
      'Dry '+gains[0]+' · Fold '+gains[1]+' · Grind '+gains[2]+'. '+defs[key].tip};
  }
- if(key&&/^[abc]4$/.test(key))return {name:layers['abc'.indexOf(key[0])]+' · level',value:format(key),help:'Set the voice level before the two balances.'};
- if(action==='page'&&(i===0||i===2))return {name:names[i],value:i?layers[edit]:'Favorites',help:i?'Clip, timbre, pan and overall route trim.':'Press Play twice for SAG, Time and the three route trims.'};
+ if(key&&/^[abc]4$/.test(key))return {name:layers['abc'.indexOf(key[0])]+' · level',value:format(key),help:blendLevelHelp(key)};
+ if(action==='page'&&i===2)return bank===setupPage?
+   {name:'Shape',value:'Setup',help:'Tempo, Profile, Bite Cut and Width. Shift + 4 adjusts FX Detune. Profile and Bite Cut affect Fonderie only.'}:
+   {name:'Shape',value:layers[edit],help:'Clip, '+(edit===2?'noise colour':'pre-fold')+', spread and route trim. Shift + 4 selects '+(edit===1?'Clean sub.':'the source.')+' Press Shape twice for Setup.'};
+ if(action==='page'&&i===0)return {name:'Play',value:'Favorites',help:'Shift + 4 recalls your fifth Play assignment. Press Play twice for SAG, Time and the three route trims.'};
 }
 function blendKey(i,j){
  if(!j)p.on[i]=!p.on[i];

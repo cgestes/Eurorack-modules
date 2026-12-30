@@ -27,7 +27,7 @@ function wav(hits,rate){
 const report=[];
 for (const rate of [44100,48000]) {
   const ref=editor(rate);
-  const stream=execFileSync(rate===44100?'build/probe':'build/probe48',[],{maxBuffer:32*1024*1024});
+  const stream=execFileSync(rate===44100?'build/probe':'build/probe48',[],{maxBuffer:64*1024*1024});
   const rows=[],hits=[];
   let offset=0;
   const variants=Object.values(ref.circuitExamples).map(([name,id,params])=>({...ref.patchAt(id),name,...params}));
@@ -38,7 +38,7 @@ for (const rate of [44100,48000]) {
     variants.push({...p,fonderie:!!(i&1),splitGrind:!!(i&2),sagRoute:Math.floor(i/4)});
   }
   for(const [id,p] of [...bank(ref),...variants].entries()){
-    const {audio}=ref.render(p);
+    const {audio}=ref.strips.render(p);
     const n=audio.length;
     const pcm=stream.subarray(offset+n*8,offset+n*12);
     hits.push(pcm);
@@ -72,7 +72,7 @@ for (const rate of [44100,48000]) {
     ' dB | peak '+max('peak').toFixed(4));
   report.push({rate,rows});
   if(rate===44100) {
-    const demo=[16,0,14,17,7,70,80].flatMap(id=>Array(4).fill(hits[id]));
+    const demo=[16,0,14,17,7,70,ref.strips.soundNames.length].flatMap(id=>Array(4).fill(hits[id]));
     writeFileSync('build/BAMBAM-USB-preview.wav',wav(demo,rate));
   }
 }

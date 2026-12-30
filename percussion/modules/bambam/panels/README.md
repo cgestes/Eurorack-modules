@@ -47,13 +47,14 @@ A and B gain the same Pre-fold pot as C. After a mapped edit, a fixed pot picks 
 | C · Texture | 21 | Strip, Tune, Voice, Shape and Side |
 | B · Formants and Glide | 8 | Edit B, then press Scan or Tune twice |
 | C · Envelope and Choke | 7 | Edit C, then press Scan once or twice |
-| Echo | 8 | Press Side twice for Sends and three times for Echo |
 | SAG | 3 | Amount, Time and placement switch |
 | Fold and Fonderie | 14 | Fold row, version switch, profile and Bite cut |
 | Grind and Split | 12 | Grind row and version switch |
-| Output and clock | 3 | FX Detune, Width and assignable tempo |
+| Output and clock | 3 | FX Detune, Width and Tempo on Setup |
 
-All 128 sound settings can be assigned. The four M pots and five Play slots start with their previous assignments. The new player imports older maps and saves its own changes separately. Transport, monitor level, Mono audition, scope view, editors and layout choices are outside the sound map. The six independent effect send gains of the earlier nine-send layouts are derived from the balances and trims in Strips.
+**117 settings can be assigned.** Fold mode, Grind mode and SAG route stay visible in the 120-row map as switch-only settings. The virtual levers follow the example you load. The proposed physical card always reads its actual lever positions after recall. An old M or Play assignment to a lever or an Echo control resets only that slot. Transport, monitor level, Mono audition, scope view, editors and layout preferences are outside the sound map. The six former send gains are derived from balances and trims. The ten shared effect shafts have two names each.
+
+**Press Shape twice for Setup.** E1 sets the internal tempo, E2 the Fonderie profile, E3 Bite Cut and E4 Width. Shift + 4 adjusts FX Detune. Profile and Bite Cut take effect in Fonderie. All 120 settings now have a direct control or page. Hold a Setup encoder, release it and press 1–4 to assign its setting to M1–M4. Side always edits the selected voice.
 
 ### Jack choices
 
@@ -64,18 +65,28 @@ The waveform, encoders and page keys stay clear of all 29 cables. The default so
 | 15 CV inputs | Gap, A Sweep, A Position, B Attack, B Position, C Ring, C Decay, Width, Fold, Motion, Focus / Bite, SAG, Time, Push, Peak / Split |
 | 14 trigger and audio jacks | Trig, Vel, Clock, V/oct, A/B/C In, A/B/C Out, Fold Out, Grind Out, L/M, R |
 
-The three inserts replace the internal A, B and C feeds into both effects. The three direct outputs tap individual layers. Velocity is sampled on Trig. C Decay replaces B Detune CV, which stays on the Voice page. The two SAG detectors have separate states. The player shows proposed socket functions and plug clearances. External voltages and insert audio are not simulated.
+The three inserts replace the internal A, B and C feeds into both effects. The three direct outputs tap individual layers. Velocity is sampled on Trig. C Decay replaces the B Detune jack. Detune stays on the Voice page. The two SAG detectors have separate states. The player shows proposed socket functions and plug clearances. External voltages and insert audio are not simulated.
 
-The [control comparison](widths/audit.mjs) renders both endpoints on all 80 factory loops. A loop counts if the stereo difference exceeds −40 dB relative to the louder endpoint. This tests where a control has an effect. It cannot predict how often someone will patch it.
+**Clock** takes one pulse per quarter note. With no clock, the proposed module uses the internal tempo just like the player. Gap spans 0–65% of a beat, which is 0–195 ms at 200 BPM and 0–325 ms at 120 BPM. Tune → Shift + 4 delays C in milliseconds independently of tempo. A long texture rings out on a single hit. A texture-only loop waits for the next whole beat. A combined kick retriggers C with the other voices.
+
+**Motion CV** follows the function, even though Motion moves from the second knob in Classic to the third in Fonderie. Focus / Bite and Peak / Split also follow the selected circuit. The available modulation range and scaling still need hardware tests.
+
+The [control comparison](widths/audit.mjs) renders both endpoints on all 128 factory loops. A loop counts if the stereo difference exceeds −40 dB relative to the louder endpoint. This tests where a control has an effect. It cannot predict how often someone will patch it.
 
 | Destination | Endpoints | Loops changed |
 |---|---|---:|
-| B Detune | 0 and 30 cents | 15 |
-| B Attack | 1 and 48 ms | 53 |
-| C Decay | 20 and 200 ms | 61 |
-| Width | 0 and 100% | 76 |
-| SAG | 0 and +160% | 65 |
-| SAG Time | 0.5 and 150 ms | 0 at factory settings, 66 with SAG at +160% |
+| B Detune | 0 and 30 cents | 27 |
+| B Attack | 1 and 48 ms | 101 |
+| C Decay | 20 and 200 ms | 109 |
+| Width | 0 and 100% | 124 |
+| SAG | 0 and +160% | 113 |
+| SAG Time | 0.5 and 150 ms | 48 at factory settings, 114 with SAG at +160% |
+
+### External delay
+
+The 64 HP design uses the existing outputs. Send A OUT for the attack, B OUT for the processed bass before the clean sine is restored, or C OUT for hats and texture. F OUT and G OUT tap Fold and Grind after their return levels. For parallel delay, set the delay fully wet and mix its output alongside L/M and R. A/B/C IN replace feeds into the distortion paths, so returning there processes the repeats again.
+
+To try [Dub Tail](../../../prototypes/bambam-widths.html#dub-tail) in a rack, mute C to remove the bell reply. Patch B OUT to a dotted-eighth delay at 140 BPM (321 ms). Start with 63% feedback and filter the repeats between 48 Hz and 1.25 kHz. Keep the return mono for the [original experiment in BAMBAM+](../../../prototypes/bambam-plus.html#demo-6). Tune → Shift + 4 still controls C Delay, the offset of the texture from the trigger.
 
 ### Three ways to reach the nine route keys
 
@@ -107,7 +118,9 @@ Five voice layouts combine with two processor layouts. In Strips, try Frenchcore
 
 These are balances **before** the two shared nonlinear stages. With both knobs at noon a voice reaches all three paths at the stored trim. The centre can sound louder. The two return Levels still affect all three layers. In Strips the **Sub Level** pot sets the clean mono sine independently of those balances. Turn B Dry / Dist all the way up on Frenchcore and lower Sub Level to hear the distorted tail alone. The sub follows B pitch, glide, Gap, envelope, voice Level and ON. Its gain changes only the centre mix. The two processor sends, B Out and the widening input stay unchanged.
 
-The player starts the sine at the original dry gain for each reference sound. This preserves the patch at recall. On B, Shape → Shift + 4 switches Clean sub off for the uncorrected dry voice. Raising Sub Level re-enables it. Source remains on Voice encoder 1. The other layouts retain the older dry-linked response until the independent sub is edited.
+The first 80 patches start the sine at their original dry gain. Patches 81–128 have an explicit Sub Level. On B, Shape → Shift + 4 switches Clean sub off for the uncorrected dry voice. The pot keeps its setting even while the balance moves. Switch Clean sub back on to restore it, or move Sub Level to a positive value. Source remains on Voice encoder 1. The other layouts retain the older dry-linked response until the independent sub is edited.
+
+**ON** mutes the layer, including its effect feeds, clean sine and contribution to Fold timing. **FX** bypasses both sends and restores the dry path at the stored trim. With Dry / Dist fully dry the key can be lit without sending any signal. Classic Fold takes its timing from B when B feeds it. Otherwise it uses the longer active A or C timing window, capped at one beat. Fonderie follows the strongest envelope feeding Fold.
 
 **Recall.** The player reads the active gains D, F and G, counting switched-off sends as zero. The common trim is the largest of the three. Dry / Dist balances D against max(F, G). Fold / Grind balances F against G. Each knob raises the quieter path to full over its first half and lowers the other over its second half. If both FX sends are zero the second knob starts at noon. Press Play twice to adjust the three trims in the former Dry slots. A saved Dry assignment controls the corresponding common trim in Blend. Level remains upstream of the split. Use Weave for independent path mutes and gain edits.
 
@@ -120,6 +133,32 @@ With 10 mm plugs in the model, the closest plug is 5.06 mm from a voice key. Eac
 Mount the three Dry / Dist pots with pins up. The provisional rear envelopes then leave 1.25 mm to the ON switch below and 1.8 mm to the Drive pot above.
 
 **Hardware proposal.** Keep three gain cells per voice and add independent gain for the clean B sine at the mono summing point. A shared control scan can read the six balance pots and compute the nine gains internally. There is no detachable effects section or need to detect a missing return link. The older A0.1 schematics are bench references. Control smoothing, board layout, panel stiffness and real reach still need testing.
+
+### 64 HP hardware review
+
+The [A0.1 controls](../../../shared/bambam/A0/Controls.csv) and [controller allocation](../../../shared/bambam/A0/Controller.csv) describe the earlier two boards. Use the Strips column below for the next controller design. Counts exclude the display, LEDs and mounting holes. Each push encoder counts as one part.
+
+| Part | A0.1 pair | 64 HP Strips | Change |
+|---|---:|---:|---|
+| Pots | 40 | 45 | 41 dedicated and four assignable. Added A/B Pre-fold, SAG, Time and Sub Level. The six old sends become six balances. |
+| Push encoders | 5 | 4 | Shift + 4 reaches the fifth setting. |
+| Keys | 21 | 18 | Six ON/FX, three Edit, six page keys, View, Shift and Mono. |
+| Levers | 0 | 3 | Two circuit selectors and the three-position SAG switch. |
+| Jacks | 26 | 29 | Added Velocity, SAG and Time. Swapped B Detune for C Decay. |
+| **Total** | **92** | **99** | One front panel. |
+
+#### Control card and B signal path
+
+- **Pot scan.** [The Strips channel list](../hardware/Strips/Controls.csv) allocates six [MCP3208](https://ww1.microchip.com/downloads/en/devicedoc/21298e.pdf) converters, each with its own select on a shared mode-0 SPI bus. Banks 0–2 each handle one voice. Bank 3 reads Fold and SAG. Bank 4 reads Grind and the two stereo controls. Bank 5 reads M1–M4 and Sub Level, leaving CH5–7 spare. Read 45 channels with 24 clocks per conversion, or 1.08 ms of wire time at a proposed 1 MHz. Measure acquisition with the actual pots and filters. Keep bipolar external CVs on their own conditioned inputs.
+- **Pickup and switches.** [The control code](../hardware/Strips/strips.h) scans one pot per call, outside the audio interrupt. Re-arm pickup after an edit from another control. Use the same wiper for each pair of alternate effect names. Read the two circuit switches and the two contacts of the centre-off SAG lever after debouncing. An impossible dual closure holds the last valid route. The three levers always win over stored modes. Recalculate both processor scales from the same five angles before publishing a change.
+- **Routing.** Use nine independently controlled gain cells for the three paths on A/B/C. FX bypass restores the voice trim on Dry and zeros both sends. ON mutes all three and the B sine. Apply the normalized gains after the voice Level stages. An insert replaces only that voice’s two processor feeds. Keep the processed B tap independent of Clean Sub, and trim the clean B sine with its own tenth cell. For external Fonderie excitation, use the magnitude envelope after the insert and the corresponding internal pitch reference. This avoids tracking the zero crossings of noisy drums. This insert behaviour still needs bench qualification.
+- **Sub.** The [B summing circuit](../hardware/Strips/Bass.cir) uses synchronized processed, residual and sine sources from the voice card. For Clean Sub, the dry cell takes the twice high-passed difference between processed B and its fundamental at 155 Hz. The sub cell takes the fundamental at Sub Level. When Clean Sub is off, Dry takes processed B and the sine cell closes. Only the two cells enter the Mid summer. The browser and digital bench implement the equivalent sum by adding the difference between desired and dry sine gains after the split. The widening feed stays unchanged as Sub Level moves.
+
+Run `ngspice -b percussion/modules/bambam/hardware/Strips/Bass.cir` to sweep 101 sub settings with wet, noon, bypass, mute and insert cases. The circuit uses ideal gain cells and amplifiers. Run `make check` in the firmware folder for SPI command bytes, pickup, the 12 lever combinations, the balance law and the audio comparisons. The browser checks the 45 wipers and all ten alternate names against the CSV.
+
+**Still to qualify.** The control card code is tested with a simulated bus. The Teensy test rig uses its own temporary controls. The 64 HP card still needs physical pin assignments, VCA voltage conversion and calibration, component-level analog processor circuits, layout and bench measurements. Check both SAG followers, headroom at noon with both returns up, low-end mono recovery, side headroom and the switched jacks before committing to a PCB.
+
+The Teensy test rig is a separate digital instrument. Its CPU results and USB recordings do not qualify the 64 HP analog signal path, scanning, or switched-jack behaviour.
 
 ### Weave at 64 HP
 
@@ -164,9 +203,9 @@ For a repeatable comparison, place two circular pads against opposite sides of e
 
 Print the whole panel on A3 landscape at 100%. Measure the 50 mm scale. Hold Shift with your left thumb while turning encoder 4 with your right hand. Try B Pre-fold and Focus, then M4 beside Edit A. With 10 mm plugs the minimum rim gap between jacks in Strips is 4.73 mm. Check pointer orientation, jack tabs and the screen cable before laying out a board.
 
-Stop here for a grip test. The browser checks nominal front and body envelopes. Physical reach, switch hardware, TFT cable exit, permanent legends and PCB routing still need validation. The proposed jacks show their intended wiring only. The A0.1 bench design and firmware are unchanged.
+Stop here for a grip test. The browser checks nominal front and body envelopes. Physical reach, switch hardware, TFT cable exit, permanent legends and PCB routing still need validation. The proposed jacks show their intended wiring only. The A0.1 schematic remains the earlier two-board study. The Teensy firmware has the new bank and independent sub path.
 
-Run `node percussion/modules/bambam/panels/widths/check.cjs --matrix` from the repository root for the Chrome checks, PNGs and print sheets in `tmp/pdfs/core-widths/`. Run `node percussion/modules/bambam/panels/widths/audit.mjs` to repeat the comparison.
+Run `node percussion/modules/bambam/panels/widths/check.cjs --matrix --sound` from the repository root for the Chrome checks, PNGs and print sheets in `tmp/pdfs/core-widths/`. The sound check exercises each of the 120 targets on an active route and checks for a change in the stereo samples. Run `node percussion/modules/bambam/panels/widths/audit.mjs` to repeat the factory loop comparison.
 
 ## Earlier two-panel studies
 
@@ -283,7 +322,7 @@ The **black M1–M4 controls** are potentiometers with pointers and end stops. E
 
 **Full row** keeps the page until you choose another. **One turn** returns to Play after one silver encoder gesture. Wheel or keyboard changes return after a 650 ms pause. Turning an M knob never closes the page.
 
-**[Voice tools](../docs/VOICE-TOOLS.md)** adds 23 destinations. Select C and press Scan for the split envelope or press it twice for Choke. Select B and press Scan twice for Formants or Tune twice for Glide. Press Side twice for the three Echo sends and a third time for filter settings. The Voice tools tabs above the rack select these pages directly. Brown Noise on A and B uses its own 65 frames. The morph target applies again when you switch to another source.
+**[Voice tools](../docs/VOICE-TOOLS.md)** on the earlier two-panel player add 23 destinations. Select C and press Scan for the split envelope or press it twice for Choke. Select B and press Scan twice for Formants or Tune twice for Glide. The earlier player also includes the eight experimental delay settings. The 64 HP design uses [external delay](#external-delay). Brown Noise on A and B uses its own 65 frames. The morph target applies again when you switch to another source.
 
 ### Controls that stay put
 

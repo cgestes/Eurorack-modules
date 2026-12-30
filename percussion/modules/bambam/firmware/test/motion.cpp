@@ -13,7 +13,7 @@ static std::vector<int16_t> play(int demoId, bool loop, int cut=-1, bool combine
     Mods x;
     assert(demo(demoId,index,patch,x));
     if (combined) {
-        patch = patches[80];
+        patch = patches[patchCount - 1];
         x.slide=2; x.formant=88; x.attack=100; x.tail=370; x.rattle=65;
         x.sendA=11; x.sendB=46; x.sendC=93; x.feedback=69;
     }
@@ -34,6 +34,31 @@ static std::vector<int16_t> play(int demoId, bool loop, int cut=-1, bool combine
     return l;
 }
 int main(){
+    // At full distortion the processed B has no dry gain. Raising the
+    // clean sine must still change Mid while leaving Side untouched.
+    for (const int slide : {0, 1, 2}) {
+        Patch patch=patches[83];
+        assert(patch.channel[1].dry==0);
+        auto mods=factoryMods(83);
+        mods.slide=slide;
+        auto render=[&](int sub){
+            Program pg{};
+            mods.sub=sub;
+            pg.prepare(patch,mods);
+            std::vector<Frame> frames(pg.frames);
+            Engine e{};
+            e.start(pg);
+            e.render(frames.data(),pg.frames);
+            return frames;
+        };
+        auto wet=render(0),withSub=render(100);
+        float difference=0;
+        for(size_t i=0;i<wet.size();++i) {
+            assert(wet[i].side==withSub[i].side);
+            difference=fmaxf(difference,fabsf(wet[i].mid-withSub[i].mid));
+        }
+        assert(difference>.1f);
+    }
     for(int id:{2,4,6,10,11,13}){
         auto a=play(id,false);
         auto b=play(id,true);

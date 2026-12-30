@@ -195,7 +195,8 @@ void Program::prepare(const Patch& patch, Mods mods) {
         glideStep = 1 / (ms * x.glide);
         bendRatio = exp2f(x.interval / 12.f);
     }
-    split = c.level && (x.metal != 100 || x.tail != 100 || x.attack || x.rattle || x.closeat);
+    split = c.level && (x.closeat || (c.noise < 100 && x.metal != 100) ||
+                        (c.noise > 0 && (x.tail != 100 || x.attack || x.rattle)));
     shut = x.closeat ? ms * x.closeat : 1e12f;
     chokeStep = 1 / (ms * x.choke);
     if (split) {
@@ -207,8 +208,10 @@ void Program::prepare(const Patch& patch, Mods mods) {
         ringDecay = expf(-3.9f / metal); airDecay = expf(-3.9f / tail);
         ringGain = airGain = 1;
         impacts = 139;
-        const float duration = fminf(fmaxf(metal, rise + tail), shut + ms * x.choke);
+        const float duration = fminf(fmaxf(c.noise < 100 ? metal : 0, c.noise > 0 ? rise + tail : 0), shut + ms * x.choke);
         layer[2].last = int(ceilf(layer[2].delay + duration));
+    }
+    if (c.level) {
         frames = int(fmaxf(frames, ceilf(float(layer[2].last) / os)));
         if (!a.level && !b.level) cycle = ((frames + beat - 1) / beat) * beat;
     }
@@ -227,7 +230,7 @@ void Program::prepare(const Patch& patch, Mods mods) {
     snapDelta = expm1f(-1 / (ms * 1.3f));
     sweep = -a.sweep * (.001f * a.fall) * sweepDelta;
     snap = -1.16f * snapDelta;
-    invWindow = 1 / fminf(period, ms * fmaxf(a.length, c.length + c.delay));
+    invWindow = 1 / fminf(period, ms * fmaxf(a.level ? a.length : 1, c.level ? c.length + c.delay : 1));
     for (const Layer& l : layer) {
         useFold |= l.send != 0;
         useGrind |= l.grind != 0;
@@ -237,7 +240,8 @@ void Program::prepare(const Patch& patch, Mods mods) {
     const Layer& bass = layer[1];
     const Channel& q = bass.q;
     const bool plainSine = bass.voices == 1 && q.shape == 0 && !q.drive && !q.fold && q.start == 0 && !q.mode;
-    anchor = q.anchor && bass.dry && !plainSine;
+    subDelta = q.anchor && x.sub >= 0 ? .0084f * (x.sub - q.dry) : 0;
+    anchor = subDelta || (q.anchor && bass.dry && !plainSine);
     sub1.tune(155);
     sub2 = sub1;
     const auto& fx = patch.fold;
@@ -484,7 +488,8 @@ void Program::bend(float ratio, float onset) {
 inline float Program::vocal(float input, float age) {
     constexpr float f1[] = {285, 460, 870, 540, 310};
     constexpr float f2[] = {750, 900, 1250, 1850, 2320};
-    if ((int(age) & 15) == 0) {
+    // Follow the moving vowel continuously. Stepping both resonances every
+    // 16 samples is audible when the result drives a high-gain clipper.
     const float v = .04f * lerp(x.vstart, x.vend, sat(age * vRate));
     const int i = int(fminf(v, 3));
     auto pass = [&](Filter& f, const float* hz) {
@@ -496,7 +501,6 @@ inline float Program::vocal(float input, float age) {
     };
     pass(first, f1);
     pass(second, f2);
-    }
     float y = first.bp(input) + 1.35f * second.bp(input);
     return lerp(input, .85f * tanhFast(5*y), formMix);
 }
@@ -594,8 +598,8 @@ template <int I> void Layer::render(Frame* block, Program& p, int base, int coun
                 air *= 1 + .01f * p.x.rattle * (1.9f*p.intensity-1);
                 p.intensity *= 1 - 240.f/fs;
             }
-            const float envelope = fmaxf(1e-10f, fmaxf(metal, air));
-            const float scale = 1 / envelope;
+            const float envelope = fmaxf(noiseMix < 1 ? metal : 0, noiseMix > 0 ? air : 0);
+            const float scale = envelope ? 1 / envelope : 0;
             const float ring = norm*(1-noiseMix)*metal*scale;
             block[i].mid = block[i].mid*ring + noiseMix*p.noise()*air*scale;
             block[i].side *= ring;
@@ -623,15 +627,13 @@ template <int I> void Layer::render(Frame* block, Program& p, int base, int coun
         }
     }
     shape<I>(block, level, n);
-    if (I == 1 && p.formMix)
-        for (int i=0; i<n; ++i) block[i].mid = p.vocal(block[i].mid, base + begin + i - delay);
 }
 
 void Engine::start(const Program& program, bool loop) {
     if (!program.echoLength || p.echoLength != program.echoLength) clearDelay();
     p = program;
     if (loop) p.frames = p.cycle;
-    if (p.formMix) p.anchor = p.layer[1].q.anchor && p.layer[1].dry;
+    if (p.formMix && p.layer[1].q.anchor && p.layer[1].dry) p.anchor = true;
     pos = 0;
     memset(grid, 0, sizeof grid);
     // Only the preceding 2*radius raw samples can be read before being overwritten.
@@ -808,11 +810,23 @@ void Engine::renderBatch(Frame* output, int frames) {
     p.fundamental = dryB;
     if (p.x.slide && p.anchor) memset(dryB,0,n*sizeof(float));
     B.render<1>(b, p, base, n);
+    // The formant filters ring after the oscillator envelope ends. Feed
+    // zeros through the same filter up to the end of the hit, including
+    // blocks in which the source is entirely silent.
+    if (p.formMix && !p.x.slide) {
+        const int begin = B.first > base ? B.first - base : 0;
+        for (int i = begin; i < n; ++i)
+            b[i].mid = p.vocal(b[i].mid, base + i - B.delay);
+    }
     C.render<2>(c, p, base, n);
     for (int i = 0; i < n; ++i) {
         const int t = base + i;
+        // Keep the clean-sine correction out of sends and widening. Reuse
+        // the Mid scratch space until both nonlinear returns are ready.
+        mono[i] = 0;
         if (p.x.slide && p.anchor) {
             const float tone = dryB[i];
+            mono[i] = p.subDelta * tone;
             dryB[i] = tone + p.sub2.hp(p.sub1.hp(b[i].mid-tone));
             continue;
         }
@@ -823,6 +837,7 @@ void Engine::renderBatch(Frame* output, int frames) {
             const float sine =
                 B.gain * sat(age * B.invRise) * (.99f - .28f * v) * sat((1 - v) * 6) * wave(phase);
             dryB[i] = sine + p.sub2.hp(p.sub1.hp(b[i].mid - sine));
+            mono[i] = p.subDelta * sine;
             phase += B.head[0].step[0];
         }
     }
@@ -833,7 +848,7 @@ void Engine::renderBatch(Frame* output, int frames) {
     } else if (p.useFold) {
         for (int i = 0; i < n; ++i) {
             const int t = base + i;
-            const float progress = B.send ? sat((t - B.delay) * B.invLength) : sat(t * p.invWindow);
+            const float progress = B.gain && B.send ? sat((t - B.delay) * B.invLength) : sat(t * p.invWindow);
             returns[i] = p.ret * p.fold(A.send * a[i].mid + B.send * b[i].mid + C.send * c[i].mid, progress);
         }
     } else {
@@ -849,7 +864,7 @@ void Engine::renderBatch(Frame* output, int frames) {
 
     for (int i = 0; i < n; ++i) {
         const float dry = A.dry * a[i].mid + B.dry * dryB[i] + C.dry * c[i].mid;
-        mono[i] = p.low2.lp(p.low1.lp(p.dc.hp(dry + returns[i])));
+        mono[i] = p.low2.lp(p.low1.lp(p.dc.hp(dry + returns[i] + mono[i])));
     }
     if (p.useSide && p.panOrWiden) {
         if (A.widen)

@@ -1,0 +1,49 @@
+BAMBAM Strips - B dry and independent sub, normalized gain study
+* Bench interface, voltages in V. Audio source, residual, and tracking sine
+* arrive from the same clocked voice path after envelope and voice Level.
+* Bhigh = HP155(HP155(Bproc - Bsin)). Never feed Bhigh to B OUT or effects.
+* Bsrc is the normalled B IN node. Opening the normal leaves B OUT intact.
+* All VCA inputs below are gain commands, NOT raw SSI2164 pin voltages.
+.subckt strips_b bproc bhigh bsin bsrc dry sub on clean fold grind bmid bout fsend gsend
+Eout bout 0 bproc 0 1
+Bfold fsend 0 v=v(on)*v(fold)*v(bsrc)
+Bgrind gsend 0 v=v(on)*v(grind)*v(bsrc)
+Bdirect drycell 0 v=v(on)*v(dry)*(v(clean)*v(bhigh)+(1-v(clean))*v(bproc))
+Bsine subcell 0 v=v(on)*v(clean)*v(sub)*v(bsin)
+* Two buffered unity-gain cells into the same virtual-earth summer.
+Rd drycell sum 11.9k
+Rs subcell sum 11.9k
+Rf inv sum 10k
+Eamp inv 0 0 sum 1e6
+* Unity second inversion, also used to restore polarity at Mid.
+Ri inv sum2 10k
+Rf2 bmid sum2 10k
+Erestore bmid 0 0 sum2 1e6
+.ends strips_b
+
+Vb bproc 0 0.8
+Vhi bhigh 0 0.22
+Vs bsin 0 0.5
+Vext ext 0 -0.3
+Vone one 0 1
+Vlevel sub 0 0
+Xwet bproc bhigh bsin bproc 0 sub one one one one wet bo fw gw strips_b
+Xnoon bproc bhigh bsin bproc one sub one one one one noon bo2 fn gn strips_b
+Xoff bproc bhigh bsin bproc one sub 0 one one one off bo3 fo go strips_b
+Xraw bproc bhigh bsin ext one sub one 0 one one raw bo4 fr gr strips_b
+.control
+dc Vlevel 0 1 0.01
+let errwet=abs(v(wet)-0.84*v(sub)*v(bsin))
+let errnoon=abs(v(noon)-0.84*(v(bhigh)+v(sub)*v(bsin)))
+let errraw=abs(v(raw)-0.84*v(bproc))
+let errmute=abs(v(off))+abs(v(fo))+abs(v(go))
+let errtap=abs(v(bo)-v(bproc))+abs(v(fw)-v(bproc))+abs(v(gw)-v(bproc))+abs(v(bo4)-v(bproc))+abs(v(fr)-v(ext))+abs(v(gr)-v(ext))
+let worst=maximum(errwet+errnoon+errraw+errmute+errtap)
+print worst
+if worst > 0.001
+  quit 1
+end
+echo PASS clean gain, wet, noon, bypass, mute and external insert
+quit 0
+.endc
+.end
