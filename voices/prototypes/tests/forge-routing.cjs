@@ -180,7 +180,7 @@ async function browserTest(){
   }
   await click('revert');assert.deepEqual(await state(),defaults);
   await click('toRack');
-  await click('align');
+  assert(await page.isDisabled('#align'));
   await click('play');await page.waitForFunction(()=>running&&workletReady&&info.total>15000);
   const start=await page.evaluate(()=>{window.firstPlayer=playing.node;return info.total});
   for(const id of Object.keys(defaults)){

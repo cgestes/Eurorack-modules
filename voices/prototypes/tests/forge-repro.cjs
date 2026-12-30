@@ -31,7 +31,7 @@ const assert=require('node:assert/strict');
    while(true){
     const button=document.querySelector('#differences button:enabled');
     if(!button)break;
-    if(++steps>control.length+cvDestinations.length+13)throw Error('Failed to converge');
+    if(++steps>control.length+cvDestinations.length+78)throw Error('Failed to converge');
     button.click();
    }
    if(!steps||$('matchMessage').hidden)throw Error('No match');
@@ -50,7 +50,7 @@ const assert=require('node:assert/strict');
   for(let i=0;i<total;i++){
    await choose('recipe',i);
    const p=(await state()).p;
-   assert.equal(await page.locator('#routes button').count(),p.cv.filter(Boolean).length);
+   assert.equal(await page.locator('#routes button').count(),p.cv.filter(Boolean).length+p.motion.inputs.filter(r=>r.src).length);
    refs.push({p,wav:await print()});
   }
 

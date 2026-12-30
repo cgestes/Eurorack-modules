@@ -11,7 +11,7 @@ function parameterReference(groups){
  assert.deepEqual(new Set(settings.map(s=>s.id)),new Set([...Array(54).keys(),'mod','ring','drive','noise']));
  assert.equal(settings.length,58);
  assert.equal(settings.filter(s=>s.cv!=='—').length,38);
- assert.equal(settings.filter(s=>!['—','Virtual'].includes(s.cv)).length,13);
+ assert.equal(settings.filter(s=>!['—','Virtual'].includes(s.cv)).length,9);
  const file=join(__dirname,'docs/parameters.md'),source=fs.readFileSync(file,'utf8');
  const intro=source.split('\n### Faders\n')[0].trimEnd();
  const tables=groups.map(({title,rows})=>[
@@ -21,7 +21,7 @@ function parameterReference(groups){
  const doc=[intro,...tables].join('\n\n')+'\n';
  if(write)fs.writeFileSync(file,doc);
  else assert.equal(source,doc,'Parameter reference out of date');
- console.log('58 unique sound settings, 38 CV destinations and 13 CV jacks checked');
+ console.log('58 front-panel settings, 38 destinations, nine fixed and four assignable CV jacks checked');
 }
 function checkMap(rows){
  const check=(v,msg)=>assert(v,msg);
@@ -82,6 +82,7 @@ function checkMap(rows){
    }
    return {...o,action};
   }));
+  assert.deepEqual(rows.filter(o=>o.type==='jack'&&/^CV [1-4]$/.test(o.title)).map(o=>o.title),['CV 1','CV 2','CV 3','CV 4']);
   checkMap(rows);
   parameterReference(await p.evaluate(()=>rackUI.parameterMap()));
   const csv=[fields.join(','),...rows.map(r=>fields.map(k=>{

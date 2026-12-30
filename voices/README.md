@@ -2,7 +2,7 @@
 
 **[Play Forge](prototypes/forge.html)** · [Panel and patch guide](FORGE.md) · [Editor](prototypes/forge.html#editor) · [Signal graph](prototypes/forge.html#graph) · [Try all four routing switches](prototypes/forge.html#routing) · [Panel preview](prototypes/media/forge-panel-routes.png)
 
-[Browse 128 sounds](prototypes/forge.html#sounds) · [Try one shots](prototypes/forge.html?shot=1#detonator) · [Hear the sampler](prototypes/media/forge-128.wav) · [15 loop patterns](FORGE.md#patterns-and-one-shots)
+[Play Four hands with Rastouille](prototypes/forge.html?rastouille=1#four-hands) · [Browse 152 sounds](prototypes/forge.html#sounds) · [Try one shots](prototypes/forge.html?shot=1#detonator) · [Hear the sampler](prototypes/media/forge-128.wav) · [15 loop patterns](FORGE.md#patterns-and-one-shots)
 
 [Hear eight more Forge patches](prototypes/media/forge-contrasts.wav) or [play them individually](FORGE.md#eight-more-patches). Start with [Backdraft](prototypes/forge.html#backdraft) for kick-driven reverse bass or [Steam pipe](prototypes/forge.html#steam-pipe) for pitched noise through the twin resonators.
 

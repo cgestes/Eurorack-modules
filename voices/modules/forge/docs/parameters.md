@@ -2,7 +2,7 @@
 
 [Find a setting in the player](../../../prototypes/forge.html#guide) · [Play Forge](../../../prototypes/forge.html) · [Panel and parts](../README.md) · [Signal flow and patches](../../../FORGE.md)
 
-**There are 58 settings in a sound.** Nine faders, fourteen knobs and four routing switches put 27 of them under your fingers at all times. The five push encoders reach the other 31. WAVE 5 selects either of two phase distortion depths. This covers the 47 engine parameters, upper trim, six mutes or bypasses and four routing choices.
+**The front panel maps 58 settings directly.** Nine faders, fourteen knobs and four routing switches put 27 of them under your fingers at all times. The five push encoders reach the other 31. WAVE 5 selects either of two phase distortion depths. This covers the 47 engine parameters, upper trim, six mutes or bypasses and four routing choices.
 
 ## The nine keys
 
@@ -25,16 +25,39 @@ Read each encoder row from left to right. The bottom line of the LCD previews th
 
 ## What changes with a patch
 
-- **Module** recalls all 58 sound settings. Passive controls stay where you left them. Move a fader or pot through its recalled value to take over. A changed lever takes over at the next detent. A star on Routes marks a mismatch.
-- **Modulation** recalls the source and signed depth for each of 38 destinations plus the LFO cycle and Strike source. Follow links this recall to the module selection. Loading a modulation separately turns Follow off.
+- **Module** recalls the 58 panel settings and Harmony. The simulated controls follow the loaded sound. Enable **Pickup** to test a panel with passive controls. Move a fader or pot through its recalled value to take over. A changed lever takes over at the next detent. A star on Routes marks a mismatch.
+- **Modulation** recalls the source and signed depth for each of 38 destinations plus both envelope and LFO configurations, the amplitude source, four jack routes, the original LFO cycle and Strike source. Follow links this recall to the module selection. Loading a modulation separately turns Follow off.
 - **Store A–D** saves module and modulation together. Tap a slot to recall both. Choose a slot in just one menu to recall that part independently with Follow off.
 - **Sequencer, connections and monitoring** stay separate. Matching the sound alone can still produce a different performance when those inputs differ.
+
+## Harmony and CV
+
+Tap [Harmony & CV](../../../prototypes/forge.html#harmony) below the panel, press **SHIFT + PATH encoder 1** or tap **CV 1–4**. In the editor use the link under Modulation. **Playing** shows the effective chord after CV, semitones above the incoming note and the current B/A ratio. The selectors show the unchanged base values.
+
+| Module setting | Range | Action |
+|---|---|---|
+| B Ratio scale | Harmonic or Musical | Switching picks the closest pitch on the other scale. The knob and precise menu follow the selection. B Fine adds ±100 cents on either scale. |
+| Chord | Off, Power, Minor, Major, Sus2, Diminished, Tritone, Minor 7, Minor 9, Cluster, Custom | Off restores the saved Unison count. The other choices assign one A/B pair per interval. Both tuning scales work with any stack. |
+| Inversion | Root through fourth | Rotate the lower pairs up an octave, stopping at the last available pair. |
+| Voicing | Close, Open, Wide | Close keeps the rotated pitches. Open raises pairs 2 and 4 by an octave. Wide raises pairs 3 and 4 by one octave and pair 5 by two. |
+| Stretch | 0–200% | Scales semitone offsets after voicing. Zero brings all A pitches together. Spread still adds detune. |
+| Custom | 2–5 pairs, −24 to +36 st each | Offsets are relative to the incoming pitch. Pair order is editable. The clean sub and delay tracking keep their root. |
+
+| Modulation setting | Range | Action |
+|---|---|---|
+| CV 1–4 source | Off, ENV 1/2, LFO 1/2, Test voltage or any Rastouille OUT 1–4 | Each jack can listen to the same source. Test voltage covers −5 to +5 V in 50 mV steps. |
+| Destination | 38 continuous controls plus Chord, Inversion, Stretch and B interval | Add each signed contribution to the control after its virtual route. Chord and inversion step with a small hysteresis. |
+| Depth | −100% to +100% per jack | At full positive depth +5 V adds a full knob range, 10 chord indices, four inversions, 200 percentage points of stretch or 24 st on B. Negative voltages reverse direction. |
+| Amplitude | Gate, ENV 1 or ENV 2 | Shapes the oscillator bank, noise and sub. A resonator can keep ringing. |
+| ENV 1 and 2 | Gate AD, gate ADSR or kick AD | Attack 0–4000 ms, decay 1–8000 ms, sustain 0–100%, release 1–8000 ms. Kick always completes the AD contour. Curve −100 to +100 changes the shape from fast-start to slow-start. |
+| LFO 1 and 2 | Sine, triangle, rise, fall, pulse or sample and hold | Free 0.01–40 Hz or ⅛–16 beats per cycle including triplets. Restart freely, on gates or on kicks. Phase 0–359°, skew 1–99%. |
+| External patch | Patch Rastouille 1–4, Edit Rastouille, Chord targets, Unplug all | OUT 1–4 feed CV 1–4 in order. Chord targets sets Chord, Inversion, Spread and B interval. Routing and depths are saved with modulation. Rastouille runs its own patch and clock outside the saved Forge sound. |
 
 ## Modulation, inputs and monitoring
 
 | Setting | Range or choices | What it controls |
 |---|---|---|
-| Source per destination | Unpatched, sine LFO, triangle LFO, rising ramp, note decay, kick envelope | The three LFOs are bipolar. The envelopes are unipolar. |
+| Source per destination | Unpatched, sine LFO, triangle LFO, rising ramp, note decay, kick envelope, ENV 1/2 or LFO 1/2 | The LFOs are bipolar. The envelopes are unipolar. |
 | Depth per destination | −100% to +100% | Scales the source by the control's range before clamping. An unplugged route remembers its depth. |
 | LFO cycle | 2 bars, 1 bar, half a bar, 1 beat, half a beat | Shared by the clocked waveforms. |
 | Strike input | Punch, noise burst, full kick | Selects the signal heard through the Strike fader. |
@@ -51,7 +74,7 @@ Read each encoder row from left to right. The bottom line of the LCD previews th
 
 ## Sound settings
 
-Positions count from the left of each physical row. Encoder numbers run from 1 to 5. The CV column names the 13 dedicated CV sockets. **Virtual** means the player can patch that setting through + CV. A dash means no CV input. The ranges use displayed units, with st for semitones and ct for cents.
+Positions count from the left of each physical row. Encoder numbers run from 1 to 5. The CV column names the nine dedicated CV sockets. **Virtual** marks settings reached through + CV or any assignable jack. All 38 patchable controls accept CV 1–4. A dash means no CV input. The ranges use displayed units, with st for semitones and ct for cents.
 
 ### Faders
 
@@ -73,7 +96,7 @@ Positions count from the left of each physical row. Encoder numbers run from 1 t
 |---|---|---|---|---|
 | Upper 1 | SHAPE A | 0% to 100% | A SHP | Scan the selected A bank. The result feeds OSC A and the A × B product |
 | Upper 2 | SHAPE B | 0% to 100% | B SHP | Scan the B bank before the B fader, A × B product and PM Wave blend |
-| Upper 3 | B RATIO | 0.5, 0.75, 1, 1.25, 4/3, 1.5, 1.75, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 8 × A | — | Set B relative to the carrier |
+| Upper 3 | B RATIO | 0.5, 0.75, 1, 1.25, 4/3, 1.5, 1.75, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 8 × A or -12, -7, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 19, 24 st | — | Set B relative to the carrier |
 | Upper 4 | PM 1 · PM Index | 0.00 rad to 7.41 rad | PM 1 | Depth of B → A modulation. PM Wave selects the source blend |
 | Upper 5 | C RATIO | 0.25× to 8.00× | Virtual | Tune sine C relative to A. C is idle when A and B modulate one another |
 | Upper 6 | PM 2 | 0.00 rad to 5.00 rad | PM 2 | Second phase depth. MOD chooses C → B, C → A or one-sample-delayed A → B |
@@ -87,8 +110,8 @@ Positions count from the left of each physical row. Encoder numbers run from 1 t
 | Lower 2 | REGEN | 0% to 100% | REGEN | R1 feedback amount. R1 Sign sets polarity. In Cross, R2 feeds R1 |
 | Lower 3 | WET | 0% to 100% | WET | Choose how much of the delayed signal reaches the filter |
 | Lower 4 | FOCUS | 180 Hz to 2880 Hz | FOCUS | Geometric centre of the two EQ bands |
-| Lower 5 | GAP | 0 st to 36 st | GAP | Separate the filter bands in semitones |
-| Lower 6 | BANDS | -24 dB to +24 dB | BANDS | Gain for both bands when linked, or the lower band when split |
+| Lower 5 | GAP | 0 st to 36 st | Virtual | Separate the filter bands in semitones |
+| Lower 6 | BANDS | -24 dB to +24 dB | Virtual | Gain for both bands when linked, or the lower band when split |
 | Lower 7 | DRIVE | 0% to 100% | Virtual | Saturate before the delays, before EQ or after EQ, according to the Drive switch |
 
 ### Routing toggles
@@ -107,7 +130,7 @@ Positions count from the left of each physical row. Encoder numbers run from 1 t
 | WAVE 1 | BANK A | Pair / Classic / Vowel / Hollow / Teeth | — | Choose a bank for A. Shape A and its CV scan the selected bank |
 | WAVE 2 | BANK B | Pair / Classic / Vowel / Hollow / Teeth | — | Choose a bank for B. Shape B also feeds the product and PM Wave |
 | WAVE 3 | PM WAVE | 0% to 100% | PM W | Blend the sine of B into shaped B for phase modulation of A. PM Index sets the depth |
-| WAVE 4 | B FINE | -100 ct to +100 ct | B FINE | Offset B in cents, including when it is a silent modulator |
+| WAVE 4 | B FINE | -100 ct to +100 ct | Virtual | Offset B in cents, including when it is a silent modulator |
 | WAVE 5 · press A/B | PD A | -100% to +100% | Virtual | Phase distortion after A’s phase inputs. From a sine, turn left for square-like tones or right for saw-like tones |
 | WAVE 5 · press A/B | PD B | -100% to +100% | Virtual | Phase distortion of B feeds its fader, A × B and the shaped end of PM Wave. The sine end stays clean |
 | SHIFT + WAVE 1 | TUNE | -12 st to +12 st | Virtual | Transpose the entire voice, including the sine |
@@ -141,7 +164,7 @@ Positions count from the left of each physical row. Encoder numbers run from 1 t
 | PATH 4 | Drive path | On / Bypass | — | Bypass saturation while keeping the output filters active |
 | PATH 5 | Sub path | On / Off | — | Mute the clean sine output |
 | SHIFT + PATH 1 | UNISON | 1 / 3 / 5 pairs | — | Repeat the same oscillator pair at slightly different pitches |
-| SHIFT + PATH 2 | SPREAD | 0 to ±60 ct | SPREAD | Set detuning across the unison copies |
+| SHIFT + PATH 2 | SPREAD | 0 to ±60 ct | Virtual | Set detuning across the unison copies |
 | SHIFT + PATH 3 | OSC BUS | 0% to 100% | Virtual | Overall level of A, B and their product before the resonators |
 | SHIFT + PATH 4 | RING MIX | ADD / FADE | — | Add the product, or fade out A and B as the A × B fader rises |
 | SHIFT + PATH 5 | B path | On / Off | — | Mute B audio, B → A modulation and A × B together |

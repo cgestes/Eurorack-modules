@@ -142,6 +142,7 @@ async function pickup(page){
   knobs:[...P.knobs],wiring:{...P.wiring},positions:[...$('metal').querySelectorAll('[data-part=pot],[data-part=fader],[data-part=route]')].map(e=>e.getAttribute('aria-valuenow')),
   legends:[...$('metal').querySelectorAll('text')].map(e=>e.textContent),
  }));
+ await page.check('#pickup');
  const start=await current();
  assert.equal(start.positions.length,27);
  for(const [id,title] of [['socket2','PM 1'],['socket3','A SHP'],['socketcpm','PM 2'],['pot26','PM 2']]){
@@ -395,6 +396,9 @@ async function pickup(page){
   await page.fill('#findSetting','shift body 5');
   assert.equal(await page.locator('[data-setting]:visible').count(),1);
   assert(await page.locator('[data-setting="47"]').isVisible());
+  await page.fill('#findSetting','Rastouille');
+  await page.click('[data-expression="1"] a');
+  assert.equal(await page.getAttribute('#exprTab1','aria-pressed'),'true');
   assert.deepEqual(errors,[]);
   console.log('Stored Play map, 12 widths, mobile pages, touch entry and local-only resources passed');
  }finally{await browser.close()}

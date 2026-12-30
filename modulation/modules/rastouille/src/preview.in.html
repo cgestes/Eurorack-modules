@@ -885,7 +885,15 @@ function frame(t){
  wasm.elapsed(Math.max(0,Math.min(2000,Math.round(t-last))),keys);
  if(!paused){fraction+=clamp((t-last)/200)*.2*sr;const n=Math.floor(fraction);advance(n);fraction-=n}
  if(t-lastDraw>=49){plot();lastDraw=t}
- last=t;requestAnimationFrame(frame);
+ last=t;
 }
-requestAnimationFrame(frame);
+// Forge may host this player as a four-output modulation source. Keep
+// ticking the portable engine even while the preview dialog is closed.
+if(window.parent!==window&&new URLSearchParams(location.search).has('forge')){
+ preset(6);
+ setInterval(()=>{
+    frame(performance.now());
+    parent.postMessage({rastouille:value},location.protocol==='file:'?'*':location.origin);
+ },16);
+}else requestAnimationFrame(function draw(t){frame(t);requestAnimationFrame(draw)});
 </script></body></html>

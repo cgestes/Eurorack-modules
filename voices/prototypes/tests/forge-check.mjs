@@ -284,8 +284,10 @@ for(const {score:s} of all){
   end=start+len;
  }
 }
-assert.equal(recipes.length,128);
-assert.equal(new Set(recipes.map(r=>r[0])).size,128);
+assert.equal(recipes.length,152);
+assert.equal(new Set(recipes.map(r=>r[0])).size,152);
+const slugs=recipes.map(r=>r[5].slug).filter(Boolean);
+assert.equal(new Set(slugs).size,slugs.length,'Listening links must be unique');
 const factory=recipes.map((_,i)=>from(i));
 for(const [i,p] of factory.entries()){
  for(const [j,target] of factory.entries()){
@@ -295,7 +297,7 @@ for(const [i,p] of factory.entries()){
 }
 for(const j of cvDestinations)assert(factory.some(p=>p.cv[j]),control[j][0]);
 for(const j of control.keys())assert(factory.some(p=>p.knobs[j]!==factory[0].knobs[j]),control[j][0]);
-console.log('All 16,256 ordered patch loads match · all 47 controls and 38 CV destinations used');
+console.log('All 22,952 ordered patch loads match · all 47 controls and 38 CV destinations used');
 let max=0,worstTP=-Infinity,count=0;
 for(let i=0;i<recipes.length;i++){
  const p=from(i);
@@ -316,7 +318,7 @@ for(let i=0;i<recipes.length;i++){
  assert.equal(p.cv.filter(Boolean).length,routes.length);
  for(const [id,source,depth] of routes){
   assert(cvDestinations.includes(id));
-  assert(Number.isInteger(source)&&source>=1&&source<=5);
+  assert(Number.isInteger(source)&&source>=1&&source<=9);
   assert(Number.isInteger(depth)&&Math.abs(depth)<=100);
  }
  if(slug){
@@ -420,7 +422,8 @@ if(scan||process.argv.includes('--write')){
 // includes three contrasting examples from each family.
 const sampler=['underpass','vespers','pressure-valve','launch-rail','two-tone','glass-floor',
  'high-water','arc-flash','solvent','water-tower','talkback','black-box'];
-assert.equal(extended.size,100);
+const harmonySampler=['iron-fifth','neon-rain','double-spring','relay-chatter','four-hands','stretch-marks'];
+assert.equal(extended.size,124);
 assert.equal(demos.size,8);
 const audio=new Set(),clips=new Map();
 for(const [slug,p] of extended){
@@ -430,7 +433,7 @@ for(const [slug,p] of extended){
  if(scan||process.argv.includes('--write')){
   const [lufs,tp]=meter(take);
   assert(tp<0&&lufs>-30&&lufs<-12,slug+' '+lufs+' LUFS '+tp+' dBTP');
-  if(sampler.includes(slug)){
+  if(sampler.includes(slug)||harmonySampler.includes(slug)){
    const gain=10**((-22-lufs)/20);
    const matched=take.map(x=>x*gain);
    const [level,peakDB]=meter(matched);
@@ -439,17 +442,17 @@ for(const [slug,p] of extended){
   }
  }
 }
-assert.equal(audio.size,100);
-if(clips.size){
+assert.equal(audio.size,124);
+if(clips.size)for(const [list,name] of [[sampler,'128'],[harmonySampler,'harmony']]){
  const gap=Math.round(.12*SR);
- const mix=new Float32Array(sampler.reduce((n,slug)=>n+clips.get(slug).length+gap,0)-gap);
+ const mix=new Float32Array(list.reduce((n,slug)=>n+clips.get(slug).length+gap,0)-gap);
  let offset=0;
- for(const slug of sampler){
+ for(const slug of list){
   console.log((offset/SR).toFixed(2)+' s',slug);
   mix.set(clips.get(slug),offset);offset+=clips.get(slug).length+gap;
  }
  console.log((mix.length/SR).toFixed(2)+' s sampler');
- if(process.argv.includes('--write'))writeFileSync(file('../media/forge-128.wav'),wav(mix));
+ if(process.argv.includes('--write'))writeFileSync(file('../media/forge-'+name+'.wav'),wav(mix));
 }
 
 // Two routing patches through Upper on the same DnB pattern, at their saved trims.

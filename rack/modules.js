@@ -1710,15 +1710,19 @@ window.RACK_CATALOGUE = {
       "rack": "The rack shows the 54 HP panel at scale. Open Prototypes to play Forge, change the four levers and compare patches.",
       "next": "Print the fit sheets and test the fader caps, push travel, switch orientation and LCD clearance in a patched rack.",
       "hardware": "Physical layout study with candidate parts. No electronics board or fabrication release.",
-      "goesWith": "BAMBAM for percussion or an external strike source",
+      "goesWith": "Rastouille for four CV inputs and BAMBAM for percussion or an external strike source",
       "links": [
         [
           "Play Forge",
           "prototypes/voices/forge.html#panel"
         ],
         [
-          "Browse 128 sounds",
+          "Browse 152 sounds",
           "prototypes/voices/forge.html#sounds"
+        ],
+        [
+          "Four hands + Rastouille",
+          "prototypes/voices/forge.html?rastouille=1#four-hands"
         ],
         [
           "One shots",

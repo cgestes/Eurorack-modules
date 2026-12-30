@@ -40,11 +40,11 @@ const assert=require('node:assert/strict');
   await audible();
   await page.click('#hold');await page.check('#follow');
   const sounds=await page.locator('#recipe option').count();
-  assert.equal(sounds,128);
+  assert.equal(sounds,152);
   for(const id of ['recipe','modPreset','reference']){
    assert.deepEqual(await page.locator('#'+id+' optgroup').evaluateAll(groups=>
     groups.map(g=>[g.label,g.children.length])),[
-    ['Originals',28],['Atmospheres',25],['Transitions',25],['Hardcore leads',25],['Processors',25]]);
+    ['Originals',28],['Atmospheres',25],['Transitions',25],['Hardcore leads',25],['Processors',25],['Harmony',12],['Motion',6],['Four inputs',6]]);
   }
   for(let i=0;i<sounds;i++){
    await page.selectOption('#recipe',String(i));
@@ -123,7 +123,7 @@ const assert=require('node:assert/strict');
    if(slug)examples.push({...setup,hash:slug});
    return examples;
   }));
-  assert.equal(demos.length,236);
+  assert.equal(demos.length,284);
   const player=pathToFileURL(join(__dirname,'../forge.html')).href;
   for(const {index,hash,scene,hold,external} of demos){
    await page.goto('about:blank');

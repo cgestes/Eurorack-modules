@@ -6,9 +6,9 @@ Forge is a 54 HP, 3U complex oscillator at the mechanical study stage. The stand
 
 ## What stays on the plate
 
-[Look up all 58 settings](docs/parameters.md) · [Search the current patch](../../prototypes/forge.html#guide)
+[Look up the panel, harmony and modulation settings](docs/parameters.md) · [Search the current patch](../../prototypes/forge.html#guide)
 
-The nine faders, fourteen knobs and four levers give direct access to 27 settings. The five push encoders cover the remaining 31. Press WAVE encoder 5 to switch between the two [phase distortion depths](../../prototypes/forge.html#pd). Hold **SHIFT** to use the second row, or tap to lock it and tap again to release. The LCD shows the alternate labels below the current values.
+The nine faders, fourteen knobs and four levers give direct access to 27 settings. The five push encoders cover another 31. Press **SHIFT + PATH encoder 1** for Harmony, four CV inputs, envelopes and LFOs. Turning the same encoder still controls Unison. Press WAVE encoder 5 to switch between the two [phase distortion depths](../../prototypes/forge.html#pd). Hold **SHIFT** to use the second row, or tap to lock it and tap again to release. The LCD shows the alternate labels below the current values.
 
 | Key | Main row | With SHIFT |
 |---|---|---|
@@ -29,7 +29,9 @@ Four maintained toggles sit between the faders and the display. Move a lever or 
 
 Use the [Dailywell DW2 drawing](https://www.thonk.co.uk/wp-content/uploads/2017/05/DW2-SPDT-ON-OFF-ON-2MS3T1B1M2QES.pdf) with pin 1 toward the top in front view. Orient the shared DW9 land pattern 180° for that pad order. DW9 has a momentary end. Specify DW2 for three maintained positions. Confirm the table on a loose part with a meter. Read both throws with pull-ups and common to ground. Debounce in the controller before changing the DSP route. Reject both contacts active. Check centre dwell during a fast throw and test the 5 ms audio crossfade separately.
 
-**Recall** keeps physical positions. A stored patch immediately controls the audio. Move a pot or fader through its saved value to take over. The display shows the direction during pickup. A star beside a route means the lever differs from the patch. The next change of detent takes over. The player’s Align button simulates matching the remaining controls by hand. Direct entry and the browser’s position selectors simulate manual adjustments. The nine channel meters live on the Levels screen.
+**CV 1–4** reuse the B Fine, Spread, Gap and Bands jack positions. The other nine dedicated CV inputs stay in place. All four displaced destinations remain available in the routing menu. Tap any numbered jack, then **Patch Rastouille 1–4** to connect [the two players](../../prototypes/forge.html?rastouille=1#four-hands). The ±5 V range models Rastouille’s outputs. The analog input circuits, calibration and protection still need a hardware design.
+
+**Recall** moves the simulated controls to the patch. Enable **Pickup** to leave physical positions unchanged. A stored patch immediately controls the audio. Move a pot or fader through its saved value to take over. The display shows the direction during pickup. A star beside a route means the lever differs from the patch. The next change of detent takes over. The player’s Align button simulates matching the remaining controls by hand. Direct entry and the browser’s position selectors simulate manual adjustments. The nine channel meters live on the Levels screen.
 
 ## Parts for a first fit
 

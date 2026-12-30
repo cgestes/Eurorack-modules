@@ -10,7 +10,7 @@ Forge and the wavetable study request the browser’s [playback audio session](h
 
 ## Sound bank
 
-[Browse all 128 sounds](prototypes/forge.html#sounds) · [Hear 12 examples in 33 seconds](prototypes/media/forge-128.wav) · [Play one shots](prototypes/forge.html?shot=1#detonator)
+[Browse all 152 sounds](prototypes/forge.html#sounds) · [Hear 12 examples in 33 seconds](prototypes/media/forge-128.wav) · [Play one shots](prototypes/forge.html?shot=1#detonator)
 
 Use **Find a sound** below the panel or open **Guide**. Search by program number, family, name, waveform or CV route. Try **kick envelope**, **C ratio**, **Hollow** or **cross feedback**. Each result includes a playing tip. In landscape, **More** also has the numbered menu and previous and next arrows.
 
@@ -18,7 +18,7 @@ Use **Find a sound** below the panel or open **Guide**. Search by program number
 - **Module only** keeps the current CV, LFO and Strike source. Loading a module this way turns Follow off.
 - **Example** includes the suggested pattern, Hold, Voice monitor and any built-in example input. Connected file and live inputs stay in place. The [sound bank link](prototypes/forge.html#sounds) starts here.
 
-The original 28 sounds keep their order and settings. The 100 additions use all 47 sound controls and all 38 CV destinations, including the 14 destinations that previously had no factory routes. The bank includes all five LFO periods, all three Strike sources and 29 of the 81 switch combinations. Some switch positions make no audible difference on a given sound, for example MOD with the oscillator bus silent.
+The first 128 sounds keep their order and settings. Programs 029–128 use all 47 sound controls and all 38 CV destinations, including the 14 destinations that previously had no factory routes. The bank includes all five LFO periods, all three Strike sources and 29 of the 81 switch combinations. Some switch positions make no audible difference on a given sound, for example MOD with the oscillator bus silent.
 
 | Programs | Family | Starting points |
 |---|---|---|
@@ -27,6 +27,9 @@ The original 28 sounds keep their order and settings. The 100 additions use all 
 | 054–078 | Transitions | [Risers](prototypes/forge.html#054), [falls](prototypes/forge.html#059), [sirens](prototypes/forge.html#064), [chops](prototypes/forge.html#069), [impacts](prototypes/forge.html#074) |
 | 079–103 | Hardcore leads | [Anthems](prototypes/forge.html#079), [hoovers](prototypes/forge.html#084), [screeches](prototypes/forge.html#089), [acid](prototypes/forge.html#094), [rave keys](prototypes/forge.html#099) |
 | 104–128 | Processors | [Punch](prototypes/forge.html#104), [tanks](prototypes/forge.html#109), [formants](prototypes/forge.html#114), [gates](prototypes/forge.html#119), [drive](prototypes/forge.html#124) |
+| 129–140 | Harmony | [Iron fifth](prototypes/forge.html#129), [Velvet concrete](prototypes/forge.html#135), [Neon rain](prototypes/forge.html#136), [Outside air](prototypes/forge.html#138), [Split third](prototypes/forge.html#139) |
+| 141–146 | Motion | [Double spring](prototypes/forge.html#141), [Long exposure](prototypes/forge.html#142), [Kick vacuum](prototypes/forge.html#143), [Relay chatter](prototypes/forge.html#146) |
+| 147–152 | Four inputs | [Four hands](prototypes/forge.html#147), [Inversion wheel](prototypes/forge.html#148), [Stretch marks](prototypes/forge.html#149), [Scrap magnet](prototypes/forge.html#152) |
 
 **Processors** take two signals. Strike provides a built-in percussive input. EXT IN can take BAMBAM, the test saw, a file or live audio. Lower Strike to zero to process only the external source. Select Voice to leave the direct kick out of the mix. In [Keyhole](prototypes/forge.html#keyhole), the note envelope opens EXT IN. In [Side door](prototypes/forge.html#side-door), the kick closes it.
 
@@ -38,6 +41,30 @@ The [sampler](prototypes/media/forge-128.wav) uses the linked Voice examples at 
 | Transitions | 9.62 s [Launch rail](prototypes/forge.html#launch-rail) | 12.14 s [Two tone](prototypes/forge.html#two-tone) | 15.05 s [Glass floor](prototypes/forge.html#glass-floor) |
 | Leads | 17.96 s [High water](prototypes/forge.html#high-water) | 20.48 s [Arc flash](prototypes/forge.html#arc-flash) | 22.44 s [Solvent](prototypes/forge.html#solvent) |
 | Processors | 25.32 s [Water tower](prototypes/forge.html#water-tower) | 28.23 s [Talkback](prototypes/forge.html#talkback) | 31.11 s [Black box](prototypes/forge.html#black-box) |
+
+## Harmony and modulation
+
+[Hear six patches](prototypes/media/forge-harmony.wav) · [Four hands with Rastouille](prototypes/forge.html?rastouille=1#four-hands) · [Full parameter ranges](modules/forge/docs/parameters.md#harmony-and-cv)
+
+The 20.31 s sampler plays Iron fifth at 0.00 s, Neon rain at 2.52 s, Double spring at 6.39 s, Relay chatter at 9.24 s, Four hands at 12.40 s and Stretch marks at 17.52 s. Each take uses Voice at −22 LUFS, with the original pattern and modulation.
+
+**Try the four jacks.** Play [Four hands](prototypes/forge.html#four-hands). One held root feeds the whole voice. LFO 1 chooses the chord, LFO 2 changes inversion and the two kick envelopes control Spread and B interval. Listen to Sub alone to hear the pitch that stays put. Switch back to Voice and tap a numbered CV jack. **Patch Rastouille 1–4** replaces the internal sources with the actual outputs of the embedded [Rastouille player](../modulation/prototypes/Rastouille.html). **Edit Rastouille** opens its Contours patch. Try Free run or CV lab. The two clocks are independent. Unplug all to hear the base chord or reload the sound with Follow on to restore its internal cables.
+
+Two other live patches use the same four outputs. [Inversion wheel](prototypes/forge.html?rastouille=1#inversion-wheel) starts at a minor seventh and gives the second output nearly two inversions of travel. [Scrap magnet](prototypes/forge.html?rastouille=1#scrap-magnet) routes the four outputs to B Fine, Spread, Gap and Bands.
+
+**Choose the notes.** Open [Harmony & CV](prototypes/forge.html#harmony) below the panel. In landscape tap a numbered CV input and choose Harmony. The panel shortcut is **SHIFT + PATH encoder 1**. Choose Musical on B Ratio for semitone intervals or Harmonic for frequency ratios. A and B keep independent shapes, levels, phase distortion and fine detuning on B. The chord offsets below apply to A. B and the C modulator follow each A in the stack. The resonators and Sub keep tracking the incoming note. Off restores Unison.
+
+| Stack | Semitones | Stack | Semitones |
+|---|---|---|---|
+| Power | 0, 7, 12 | Tritone | 0, 6, 12 |
+| Minor | 0, 3, 7 | Minor 7 | 0, 3, 7, 10 |
+| Major | 0, 4, 7 | Minor 9 | 0, 3, 7, 10, 14 |
+| Sus2 | 0, 2, 7 | Cluster | 0, 1, 2, 6, 7 |
+| Diminished | 0, 3, 6 | Custom | Two to five editable offsets |
+
+**Shape the movement.** Each ENV runs as a gate-triggered AD or ADSR, or a one-shot AD on each kick. Choose an envelope for Amplitude to hear release after a gate. For an independent, slower sweep, set an LFO to Hz, then change its phase and skew. The four generators remain available in **+ CV** even when all four jacks are busy. Each can drive several destinations at different signed depths. Inputs shows the source curves. The LCD CV view includes the four cable voltages.
+
+**Recall and export.** Harmony follows Module. The four assignments, signed depths, test voltages, amplitude source and generator settings follow Modulation. Store A–D and Compare include both groups. The embedded Rastouille patch and its live voltages remain external. Its four ±5 V outputs reach Forge at browser timer speed, roughly every 16 ms. Use the built-in generators for faster shapes. With a live route, start playback and use **Record 2 bars** or **Record hit**. The browser records what arrives. A standalone Forge file plays all 152 sounds without a connection. To patch the external player offline, keep the two prototype folders in their original relative locations.
 
 ## Patterns and one shots
 
@@ -60,7 +87,7 @@ Choose **One shot** in the pattern menu or open [Detonator](prototypes/forge.htm
 
 **↓ WAV** prints the first attack and decay at 48 kHz mono. It keeps up to 3.2 seconds, fades the final 10 ms and trims trailing silence with a 60 ms margin. With live input connected, **Record hit** retriggers and records the full 3.2 seconds. Automatic stop releases the stream. Ordinary loop export still prints a warmed two-bar pass.
 
-**Limits to keep in mind.** Forge plays one pitch at a time. The chord patches tune the two oscillators to fixed intervals, and each unison pair follows the same note. Its clocked CV sources share one cycle length. Rises and falls repeat with the clock, and a one shot can capture only part of a slow sweep. A longer independent envelope and separately timed modulation would give these patches more range.
+**Limits to keep in mind.** Stacked notes share one gate, one pitch sequence and one processing chain. A one shot captures up to 3.2 seconds, so long releases and slow sweeps can extend beyond the recording.
 
 ## Eight more patches
 
@@ -187,19 +214,19 @@ In landscape, the panel uses the full height available as the browser bars appea
 
 **Loop** starts and stops playback. **More** opens patch arrows, pattern, Hold, Follow, listening level and **Exit**. Turn Follow off to keep modulation when switching sounds. Tap the panel to resume playing or press Escape to close the menu. Exit and rotation preserve the sound and running loop.
 
-Drag a knob up or right to increase its value, down or left to decrease it. Faders move vertically. Read the value over the jacks. An arrow points to the pickup target. Loop and More are player controls. The physical layout and print dimensions stay the same.
+Drag a knob up or right to increase its value, down or left to decrease it. Faders move vertically. Read the value over the jacks. In Pickup mode an arrow points to the stored target. Loop and More are player controls. The physical layout and print dimensions stay the same.
 
 ### Physical controls
 
 The nine Alpha faders sit on 12 mm centres with a shared scale between each pair. The four routing toggles sit beside the faders. The fourteen black pots below use a 23.2 mm square grid. These controls stay in place on every page. The first pot row shapes the oscillator pair and sets the depths of the selected modulation paths. The second row tunes the resonator, blends its returns and shapes the EQ and drive. Tap a knob or a fader cap for precise entry. Turn a control by dragging vertically. Tap the fader track to jump to a level. The screen reports the last control touched.
 
-**Pickup** keeps the knobs, sliders and levers in place when you load a module. The engine plays the stored values immediately. Drag a control and follow the arrow on the LCD. When you reach the stored value, the control takes over. A star on Routes shows a lever that differs from the patch. Move it to a new detent to change the sound. **Align** moves all the simulated controls to their targets without affecting the sound. Its number counts the controls left to match.
+Loading a sound moves the simulated knobs, faders and levers to the recalled values. Enable **Pickup** to leave them in place like passive hardware. The engine plays the stored values immediately. Drag a control and follow the arrow on the LCD. When you reach the stored value, the control takes over. A star on Routes shows a lever that differs from the patch. Move it to a new detent to change the sound. **Align** moves all the simulated controls to their targets without affecting the sound. Its number counts the controls left to match.
 
 ### Three sound pages and PLAY
 
 [Look up a setting](prototypes/forge.html#guide) · [All ranges, functions and CV sockets](modules/forge/docs/parameters.md) · [See SHIFT on WAVE](prototypes/media/forge-shift.png)
 
-The sound contains **58 settings**. The knobs, faders and levers account for 27. Six rows of five encoders cover the remaining 31 because WAVE 5 switches between PD A and PD B. PM 1 has its own knob. PLAY is a set of shortcuts. You can reconstruct a patch without mapping it.
+The panel directly maps **58 settings**. [Harmony and modulation](#harmony-and-modulation) open from the existing push encoders and CV jacks. The knobs, faders and levers account for 27. Six rows of five encoders cover the remaining 31 because WAVE 5 switches between PD A and PD B. PM 1 has its own knob. PLAY is a set of shortcuts. You can reconstruct a patch without mapping it.
 
 Press **WAVE**, **BODY** or **PATH**. Read the five values across the LCD. The smaller labels below show the other row. Hold **SHIFT** to use it temporarily. Tap SHIFT to lock or unlock that row for one-handed playing. The lit key and amber strip show when SHIFT is active. The computer keyboard's Shift key still slows drags.
 
@@ -323,8 +350,8 @@ Use the three menus independently by default. Try **Module → Metal**, **Modula
 
 | Selection | What it changes |
 |---|---|
-| Module | All 47 panel settings, four routing switches, upper trim and the six mutes or bypasses |
-| Modulation | CV sources and signed depths, LFO cycle and the strike input source |
+| Module | Harmony, all 47 panel settings, four routing switches, upper trim and the six mutes or bypasses |
+| Modulation | CV sources and signed depths, ENV and LFO settings, four assignable CV routes, amplitude source, LFO cycle and the strike input source |
 | Sequencer | Notes, gates, slides, tempo, root, upper pitch register, kick hits, choke steps and kick voice for this two-bar pattern |
 
 **Follow module selection** immediately recalls the matching modulation and does the same on subsequent module loads. Selecting a different modulation turns Follow off. Hold, root-only pitch, gate overrides, backing mix and monitor stay shared. **Store** and a letter save the module and modulation in local browser storage when available. Tap the letter for both or select that slot in either menu to recall just one part.
@@ -374,7 +401,7 @@ The [16.55-second comparison](prototypes/media/forge-six-patches.wav) uses the s
 
 The first five traces follow the upper path in order. Sub runs in parallel. Each trace samples a 21 ms window from its signal at a reduced display rate. These are listening aids. The taps have different fixed monitor gains. Bypass Drive leaves the final high-pass in place. Bypass Ring removes the return while the feedback memory continues to run.
 
-**Patch CV** by tapping an input jack or right-clicking a knob or fader. Choose a clocked waveform, a note decay or the kick envelope, then set signed depth. Editor dots show moving values. B Ratio has discrete intervals and a separate fine offset. Shift-drag for precision. In Editor, double-click restores that control’s patch value. Each Reload restores the settings from its menu. Module Reload also restores modulation when Follow is on. Store followed by A–D saves a sound in browser storage when available.
+**Patch CV** by tapping an input jack or right-clicking a knob or fader. Choose a clocked waveform, note decay, kick envelope, ENV 1/2 or LFO 1/2, then set signed depth. Editor dots show moving values. B Ratio has discrete intervals and a separate fine offset. Shift-drag for precision. In Editor, double-click restores that control’s patch value. Each Reload restores the settings from its menu. Module Reload also restores modulation when Follow is on. Store followed by A–D saves a sound in browser storage when available.
 
 **Rack** includes the selected BAMBAM backing. Punch leaves bass to Forge. Full lets BAMBAM carry the bass and removes Forge’s sine from Rack only. Voice is the complete instrument. Upper and Sub isolate the module outputs. WAV prints the selected monitor for two bars at 48 kHz mono before Level. A manual movement is captured at its current setting.
 
@@ -423,6 +450,8 @@ node voices/modules/forge/panel.cjs
 node voices/prototypes/tests/forge-graph.cjs --write
 node voices/prototypes/tests/forge-routing.cjs --write
 node voices/prototypes/tests/forge-browser.cjs --write
+node voices/prototypes/tests/forge-harmony.cjs
+node voices/prototypes/tests/forge-harmony.cjs --webkit
 node voices/prototypes/tests/forge-repro.cjs --tour
 node voices/prototypes/tests/forge-inputs.cjs --write
 node voices/prototypes/tests/forge-expanded.cjs --write
@@ -434,12 +463,12 @@ Omit `--write` to preserve the comparison WAVs and screenshots. Pass `--check` t
 - **Fullscreen.** Chrome and WebKit check rotation, panel fit, round knobs, menu access, patch recall, Follow, SHIFT and the fallback when the native request fails. Chrome also checks the native fullscreen transition, touch drags and uninterrupted playback across rotation. Pass `--live` to compare the published player against the local file.
 - **Graph.** Chrome checks all 21 blocks and 38 CV destinations, pre-fader routes, kick sends, feedback polarity, bypasses, all six taps, continuous playback across layouts and ten viewport widths.
 - **Routing.** A held Split pulse with CV disconnected produces 81 distinct Upper signals with identical Sub. Tests cover phase modulation, delay arrival times, cross-feedback, saturation order, noise isolation, overlapping 5 ms transitions and meter readings. Chrome checks all 81 diagrams, live changes, the enlarged screen, recall of a 45-control slot without wiring, Compare, touch and the exported WAV.
-- **Sound recall.** The DSP suite compares complete settings for all 16,256 ordered pairs of factory sounds. In Chrome, `--tour` rebuilds every patch once from a different bank through individual Compare actions, then compares WAV bytes against a direct load on DnB in Voice. Omit `--tour` to exercise all pairs through the UI. A separate test rebuilds Growl from Reese with panel and modulation controls alone. The tests also check 128 numbered and 108 named listening links, independent modulation recall and slots from five earlier panel versions.
+- **Sound recall.** The DSP suite compares complete settings for all 22,952 ordered pairs of factory sounds. In Chrome, `--tour` rebuilds every patch once from a different bank through individual Compare actions, then compares WAV bytes against a direct load on DnB in Voice. Omit `--tour` to exercise all pairs through the UI. A separate test rebuilds Growl from Reese with panel and modulation controls alone. The tests also check 152 numbered and 132 named listening links, independent modulation recall and slots from five earlier panel versions.
 - **Phase distortion.** Tests cover cycle boundaries, monotonic phase, both polarities in each bank, clean sine PM, the ring product, CV sweeps and sub isolation.
 - **Waveforms.** The DSP tests check the five landmarks, pulse width, zero mean, continuity at each transition, independent shaping, the pre-fader PM blend and the ring product.
 - **Wavetables.** Tests cover phase wrap, frame interpolation, rapid bank changes, all 24 routes into the live instrument, the six takes on the matching WAV reel and mobile bank selection.
 - **Mixer and routing.** Checks cover independent oscillator and delay levels, modulation through C with no direct output, direct kick isolation, the six bypasses, sub independence, noise envelopes, repeated attacks and both feedback tails.
 - **Inputs.** Tests cover independent recalls, edited notes, slides, kick timing, live pitch, gate, touch, local WAV playback, a synthetic MediaStream through the worklet, two-bar capture, one-shot retriggering, auto-stop, loop restoration and single-hit WAV equality.
-- **Levels.** The 128 patches across 15 loops and One shot produced 2,048 renders. The 25 processors also ran with their suggested external sources on all 16 scores for another 400 renders. The highest true peak was −0.5 dBTP. Upper trims gave −22.4 to −21.3 LUFS on the initial DnB pass, using the suggested sources for the processors. Detuning, feedback and edits can change levels over time.
+- **Levels.** The 152 patches across 15 loops and One shot cover 2,432 renders. The 25 processors also ran with their suggested external sources on all 16 scores for another 400 renders. The highest true peak was −0.5 dBTP. Upper trims gave −22.4 to −21.3 LUFS on the initial DnB pass, using the suggested sources for the processors. Detuning, feedback and edits can change levels over time.
 
 Chrome tested the audio graph with speaker output disabled. Physical audio hardware, converter levels and aliasing at extreme phase modulation are unverified.

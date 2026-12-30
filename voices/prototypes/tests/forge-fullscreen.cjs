@@ -231,7 +231,7 @@ async function touchControls(page){
   }
   await page.goto('about:blank');await open(null,'sounds');
   await page.waitForSelector('#soundResults');
-  assert.equal(await page.locator('#soundResults button:visible').count(),128);
+  assert.equal(await page.locator('#soundResults button:visible').count(),152);
   await page.selectOption('#soundFamily',{label:'Processors'});
   assert.equal(await page.locator('#soundResults button:visible').count(),25);
   await page.fill('#soundSearch','talkback');

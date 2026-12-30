@@ -1,0 +1,147 @@
+// Exercise the shared DSP and the real four-output player. Use --live after Pages publishes.
+const {chromium,webkit}=require('playwright');
+const {join}=require('node:path');
+const {pathToFileURL}=require('node:url');
+const {readFileSync}=require('node:fs');
+const assert=require('node:assert/strict');
+const file=join(__dirname,'../forge.html'),html=readFileSync(file,'utf8');
+const core=html.split('<script id="core">')[1].split('</script>')[0];
+const recipesText='const recipes=['+html.split('const recipes=[')[1].split('let P=applyRecipe')[0];
+const {engine,backing,patch,chords,intervals,recipes,applyRecipe}=Function(core+recipesText+
+ ';return {engine,backing,patch,chords,intervals,recipes,applyRecipe}')();
+const b=backing(0);
+const run=(p,volts=[0,0,0,0],n=16000)=>{
+ const e=engine(p,b),out=new Float32Array(n),stems=Array.from({length:6},()=>new Float32Array(n));
+ e.setCV(volts);e.step(out,stems);assert(out.every(Number.isFinite));
+ return {...e.info(),upper:stems[4],sub:stems[5]};
+};
+function dsp(){
+ const p=patch();p.hold=true;
+ const base=run(p);
+ for(const [j,[name,steps]] of chords.entries()){
+  p.harmony.chord=j;
+  const a=run(p);
+  assert.deepEqual(a.notes,j===10?[0,3,7,10]:steps,name);
+  assert.deepEqual(a.sub,base.sub);
+  if(j)assert.notDeepEqual(a.upper,base.upper);
+ }
+ p.harmony.chord=2;p.harmony.inversion=1;
+ assert.deepEqual(run(p).notes,[3,7,12]);
+ p.harmony.voicing=1;assert.deepEqual(run(p).notes,[3,19,12]);
+ p.harmony.voicing=2;assert.deepEqual(run(p).notes,[3,7,24]);
+ p.harmony.chord=0;assert.deepEqual(run(p).upper,base.upper);
+ p.harmony.musical=true;
+ for(const [i,n] of intervals.entries()){
+  p.knobs[1]=i;assert.equal(run(p,undefined,128).ratio,2**(n/12));
+ }
+ p.knobs[1]=2;p.knobs[4]=64;
+ Object.assign(p.harmony,{inversion:0,voicing:0,chord:2});
+ p.motion.inputs.forEach((r,i)=>Object.assign(r,{src:i+6,depth:100}));
+ const a=run(p,[1,1.25,2.5,-2.5]);
+ assert.deepEqual(a.ports,[.2,.25,.5,-.5]);
+ assert.equal(a.chord,4);assert.deepEqual(a.notes,[2,7,12]);
+ assert(Math.abs(a.k[7]-50)<.001);assert(Math.abs(a.ratio-.5)<.001);
+ assert.deepEqual(a.sub,base.sub);
+ for(let i=0;i<4;i++){
+  const volts=[1,1.25,2.5,-2.5];volts[i]=0;
+  assert.notDeepEqual(run(p,volts).upper,a.upper);
+ }
+ assert.deepEqual(run(p,[6,-8,8,7]).ports,[1,-1,1,1]);
+ const x=patch();x.motion.amp=2;
+ Object.assign(x.motion.env[1],{attack:10,decay:20,sustain:50,release:200});
+ const gate=backing(0,{...b.score,notes:[[0,.5,0]]});
+ const e=engine(x,gate);
+ e.step(new Float32Array(1800));assert.equal(e.info().source[7],.5);
+ e.step(new Float32Array(2000));assert(e.info().source[7]>0&&e.info().source[7]<.5);
+ e.step(new Float32Array(10000));assert.equal(e.info().source[7],0);
+ const added=recipes.slice(128).map((_,i)=>applyRecipe(patch(),128+i));
+ assert.equal(added.length,24);
+ assert.equal(new Set(added.map(p=>p.harmony.chord)).size,chords.length);
+ assert.equal(new Set(added.flatMap(p=>p.motion.lfo.map(l=>l.shape))).size,6);
+ assert(added.filter(p=>p.motion.inputs.every(r=>r.src)).length>=4);
+ console.log('Chord pitches, inversions, all interval steps, root isolation, four simultaneous CV inputs and ADSR release passed');
+}
+async function browserTest(){
+ const safari=process.argv.includes('--webkit'),live=process.argv.includes('--live');
+ const browser=safari?await webkit.launch():await chromium.launch({channel:'chrome',args:['--disable-audio-output','--mute-audio']});
+ try{
+  const page=await browser.newPage({viewport:{width:1310,height:940},hasTouch:true,acceptDownloads:true});
+  const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.setDefaultTimeout(7500);
+  const local=pathToFileURL(file),url=live?new URL('https://cgestes.github.io/Eurorack-modules/prototypes/voices/forge.html'):local;
+  if(live)url.searchParams.set('v',process.env.FORGE_VERSION||Date.now());
+  url.hash='four-hands';
+  const response=await page.goto(url.href);if(live)assert.equal(await response.text()===html,true,'deployed Forge differs');
+  const click=id=>page.click('#'+id),select=(id,i)=>page.selectOption('#'+id,{value:String(i)});
+  await page.waitForFunction(()=>activeRecipe===146&&info.ports?.length===4);
+  const checkPositions=()=>page.evaluate(()=>[...document.querySelectorAll('#metal [data-part=pot],#metal [data-part=fader],#metal [data-part=route]')].filter(e=>{
+   const v=+e.getAttribute('aria-valuenow');
+   return e.dataset.part==='route'?v!==2-P.wiring[e.id.slice(7)]:v!==P.knobs[Number(e.id.replace(/\D/g,''))];
+  }).map(e=>e.id));
+  for(const i of [2,17,0,146]){
+   await select('recipe',i);assert.deepEqual(await checkPositions(),[]);
+   assert(await page.isDisabled('#align'));
+  }
+  await click('pagePATH');await click('shiftKey');await click('enc0');
+  await select('chord',10);await select('toneCount',3);
+  await page.fill('#tone4','17');await select('layout',2);
+  assert(await page.evaluate(()=>P.harmony.custom[4]===17&&P.harmony.voicing===2));
+  await select('tuning',0);await select('interval',7);
+  assert(await page.evaluate(()=>!P.harmony.musical&&P.knobs[1]===7));
+  await select('tuning',1);assert(await page.evaluate(()=>P.harmony.musical&&P.knobs[1]===14));
+  await click('exprTab2');await select('env0trigger',0);await select('env0kind',1);
+  await page.fill('#env0release','670');await select('ampEnv',1);
+  await click('exprTab3');await select('lfo0sync',0);await page.fill('#lfo0hz','3.41');
+  await click('exprTab1');await select('cable0',5);await page.fill('#volts0','2.5');
+  await click('close');
+  await click('store');await page.locator('#slots button').first().click();
+  const original=await page.evaluate(()=>capture(P));
+  await select('recipe',0);
+  await page.locator('#slots button').first().click();
+  assert.deepEqual(await page.evaluate(()=>capture(P)),original);
+  await select('recipe',146);
+  if(!safari){await click('play');await page.waitForFunction(()=>running&&info.total>15000)}
+  for(const id of [4,5,10,11]){
+   await click('socket'+id);assert.equal(await page.locator('#exprTab1').getAttribute('aria-pressed'),'true');
+   if(id!==11)await click('close');
+  }
+  await click('connectRast');
+  await page.waitForFunction(()=>signalLive&&incoming.some(v=>Math.abs(v)>.2));
+  const first=await page.evaluate(()=>incoming);
+  await page.waitForFunction(v=>v.some((x,i)=>Math.abs(incoming[i]-x)>.1),first);
+  await click('editRast');
+  const child=page.frameLocator('#rastBox iframe');
+  assert.equal(await child.locator('#presets').inputValue(),'6');
+  await child.locator('#presets').selectOption('2');
+  await child.locator('#pause').click();
+  await click('rastClose');
+  if(!safari){
+   await page.waitForFunction(()=>info.ports.every((v,i)=>Math.abs(v*5-incoming[i])<.0001));
+   assert.equal(await page.textContent('#save'),'Record 2 bars');
+   // The worklet must receive the moving voltages even with both dialogs closed.
+   const before=await page.evaluate(()=>info.ports);
+   await click('editRast');await child.locator('#pause').click();await click('rastClose');await click('close');
+   const saved=page.waitForEvent('download',{timeout:14000});
+   await click('save');
+   await page.waitForFunction(v=>info.ports.some((x,i)=>Math.abs(x-v[i])>.05),before);
+   const download=await saved,bytes=readFileSync(await download.path());
+   assert.equal(bytes.toString('ascii',0,4),'RIFF');
+   assert.equal(bytes.length,44+2*await page.evaluate(()=>getBank(P.scene).n));
+   assert(bytes.subarray(44).some(Boolean));
+   await download.delete();await click('socket4');
+  }
+  for(const [w,h] of [[320,680],[390,844],[844,390],[568,272]]){
+   await page.setViewportSize({width:w,height:h});
+   for(const i of [0,1,2,3]){
+    await click('exprTab'+i);
+    assert(await page.evaluate(()=>$('modal').scrollWidth<=$('modal').clientWidth+1),w+' / tab '+i);
+   }
+  }
+  await page.setViewportSize({width:1310,height:940});
+  await click('exprTab1');await click('disconnectCV');await click('close');
+  assert(await page.evaluate(()=>!signalLive&&!rastFrame&&P.motion.inputs.every(r=>r.src===0)));
+  if(!safari)await click('play');
+  assert.deepEqual(errors,[]);
+  console.log((live?'Live ':'')+(safari?'WebKit':'Chrome')+' · panel recall, four sockets, saved motion, CV stream, embedded Rastouille controls and phone layouts passed');
+ }finally{await browser.close()}
+}
+dsp();browserTest().catch(e=>{console.error(e);process.exitCode=1});
