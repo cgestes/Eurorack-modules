@@ -1,0 +1,118 @@
+ref,id,type,x,y,cap,field,control,hole
+RV1,0,pot,105,19.05,10,a2,Punch · pitch decay,7.3
+RV2,1,pot,124.25,14.55,10,a3,Punch · decay,7.3
+RV3,2,pot,105,38.15,10,0scan.start,Punch · position,7.3
+RV5,3,pot,105,57.25,10,0drive,Punch · drive,7.3
+RV6,4,pot,124.25,52.75,10,a4,Punch · level,7.3
+RV9,7,pot,146,19.05,10,b2,Bass · attack,7.3
+RV10,8,pot,165.25,14.55,10,b3,Bass · decay,7.3
+RV11,9,pot,146,38.15,10,1scan.start,Bass · position,7.3
+RV13,10,pot,146,57.25,10,1drive,Bass · drive,7.3
+RV14,11,pot,165.25,52.75,10,b4,Bass · level,7.3
+RV17,14,pot,187,19.05,10,c0,Texture · ring,7.3
+RV18,15,pot,206.25,14.55,10,c1,Texture · noise,7.3
+RV19,16,pot,187,38.15,10,c3,Texture · decay,7.3
+RV20,17,pot,206.25,33.65,10,2fold,Texture · pre-fold,7.3
+RV21,18,pot,187,57.25,10,2drive,Texture · drive,7.3
+RV22,19,pot,206.25,52.75,10,c4,Texture · level,7.3
+RV39,22,pot,285.65,81.65,10,s0,Stereo · width,7.3
+RV40,23,pot,258.15,81.65,10,s1,Stereo · fx detune,7.3
+RV45,24,pot,230.65,81.65,10,1subLevel,Bass · sub level,7.3
+RV41,26,pot,10.7,16.1,10,M1,M1,7.3
+RV42,27,pot,31.2,16.1,10,M2,M2,7.3
+RV43,28,pot,51.7,16.1,10,M3,M3,7.3
+RV44,29,pot,72.2,16.1,10,M4,M4,7.3
+RV4,41,pot,124.25,33.65,10,0fold,Punch · pre-fold,7.3
+RV12,42,pot,165.25,33.65,10,1fold,Bass · pre-fold,7.3
+RV25,62,pot,226.35,35.25,10,f0,Fold,7.3
+RV28,63,pot,280.65,41.45,10,f2,Bias,7.3
+RV7,64,pot,105,76.35,10,0mix,A Dry / Dist,7.3
+RV26,66,pot,244.45,41.45,10,f1,Motion,7.3
+RV29,67,pot,298.75,35.25,10,f4,Drive,7.3
+RV15,68,pot,146,76.35,10,1mix,B Dry / Dist,7.3
+RV27,70,pot,262.55,35.25,10,f3,Focus,7.3
+RV30,71,pot,316.85,41.45,10,f5,Fold · Level,7.3
+RV23,72,pot,187,76.35,10,2mix,C Dry / Dist,7.3
+RV33,74,pot,226.35,54.45,10,g0,Push,7.3
+RV36,75,pot,280.65,60.65,10,g3,Res,7.3
+RV8,76,pot,124.25,71.85,10,0balance,A Fold / Grind,7.3
+RV34,77,pot,244.45,60.65,10,g1,Rectify,7.3
+RV37,78,pot,298.75,54.45,10,g4,Tone,7.3
+RV16,79,pot,165.25,71.85,10,1balance,B Fold / Grind,7.3
+RV35,80,pot,262.55,54.45,10,g2,Peak,7.3
+RV38,81,pot,316.85,60.65,10,g5,Grind · Level,7.3
+RV24,82,pot,206.25,71.85,10,2balance,C Fold / Grind,7.3
+RV31,83,pot,228.65,14.7,10,0+sag,SAG,7.3
+RV32,84,pot,314.82,14.7,10,0+sagUs,Time,7.3
+SW1,5,key,114.7,87.2,9,,A ON,9.5
+D1,,indicator,107.3,87.2,,,A ON lamp,2.4
+SW2,65,key,129.2,87.2,9,,A FX,9.5
+D2,,indicator,136.6,87.2,,,A FX lamp,2.4
+SW3,12,key,155.7,87.2,9,,B ON,9.5
+D3,,indicator,148.3,87.2,,,B ON lamp,2.4
+SW4,69,key,170.2,87.2,9,,B FX,9.5
+D4,,indicator,177.6,87.2,,,B FX lamp,2.4
+SW5,20,key,196.7,87.2,9,,C ON,9.5
+D5,,indicator,189.3,87.2,,,C ON lamp,2.4
+SW6,73,key,211.2,87.2,9,,C FX,9.5
+D6,,indicator,218.6,87.2,,,C FX lamp,2.4
+SW7,6,key,85.6,32.1,9,,Edit A,9.5
+D7,,indicator,93,32.1,,,Edit A lamp,2.4
+SW8,13,key,85.6,49.5,9,,Edit B,9.5
+D8,,indicator,93,49.5,,,Edit B lamp,2.4
+SW9,21,key,85.6,66.9,9,,Edit C,9.5
+D9,,indicator,93,66.9,,,Edit C lamp,2.4
+SW10,25,key,85.6,84,9,,View,9.5
+D10,,indicator,93,84,,,View lamp,2.4
+SW11,43,key,313.15,81.65,10,,Mono check,10.5
+D11,,indicator,313.15,89.05,,,Mono check lamp,2.4
+SW12,44,key,7.55,113.5,8.4,,Shift,8.9
+D12,,indicator,13.2,109.85,,,Shift lamp,2.4
+SW13,35,key,18.85,113.5,6.8,,Play,7.3
+D13,,indicator,24.5,109.85,,,Play lamp,2.4
+SW14,36,key,30.15,113.5,6.8,,Tune,7.3
+D14,,indicator,35.8,109.85,,,Tune lamp,2.4
+SW15,37,key,41.45,113.5,6.8,,Voice,7.3
+D15,,indicator,47.1,109.85,,,Voice lamp,2.4
+SW16,38,key,52.75,113.5,6.8,,Shape,7.3
+D16,,indicator,58.4,109.85,,,Shape lamp,2.4
+SW17,39,key,64.05,113.5,6.8,,Scan,7.3
+D17,,indicator,69.7,109.85,,,Scan lamp,2.4
+SW18,40,key,75.35,113.5,6.8,,Side,7.3
+D18,,indicator,81,109.85,,,Side lamp,2.4
+SW19,85,switch,271,15.2,8.5,,Fold,5.3
+SW20,86,switch,286,15.2,8.5,,Grind,5.3
+SW21,87,switch,249.8,14.1,8.5,,SAG,5.3
+EN1,31,encoder,10.7,100.25,10,,Encoder 1,7.4
+EN2,32,encoder,31.2,100.25,10,,Encoder 2,7.4
+EN3,33,encoder,51.7,100.25,10,,Encoder 3,7.4
+EN4,34,encoder,72.2,100.25,10,,Encoder 4,7.4
+J1,45,jack,97.59,101.75,10,,GAP,6.5
+J2,53,jack,105.39,114.25,10,,TRIG,6.5
+J3,46,jack,113.19,101.75,10,,A SWP,6.5
+J4,54,jack,120.99,114.25,10,,VEL,6.5
+J5,47,jack,128.79,101.75,10,,A POS,6.5
+J6,55,jack,136.59,114.25,10,,CLOCK,6.5
+J7,48,jack,144.39,101.75,10,,B ATTACK,6.5
+J8,56,jack,152.19,114.25,10,,V/OCT,6.5
+J9,49,jack,159.99,101.75,10,,B POS,6.5
+J10,88,jack,167.79,114.25,10,,A IN,6.5
+J11,50,jack,175.59,101.75,10,,C RING,6.5
+J12,89,jack,183.39,114.25,10,,B IN,6.5
+J13,51,jack,191.19,101.75,10,,C DEC,6.5
+J14,90,jack,198.99,114.25,10,,C IN,6.5
+J15,52,jack,206.79,101.75,10,,WIDTH,6.5
+J16,57,jack,214.59,114.25,10,,A OUT,6.5
+J17,91,jack,222.39,101.75,10,,FOLD,6.5
+J18,58,jack,230.19,114.25,10,,B OUT,6.5
+J19,92,jack,237.99,101.75,10,,MOTION,6.5
+J20,59,jack,245.79,114.25,10,,C OUT,6.5
+J21,93,jack,253.59,101.75,10,,FOCUS,6.5
+J22,96,jack,261.39,114.25,10,,F OUT,6.5
+J23,98,jack,269.19,101.75,10,,SAG,6.5
+J24,97,jack,276.99,114.25,10,,G OUT,6.5
+J25,99,jack,284.79,101.75,10,,TIME,6.5
+J26,60,jack,292.59,114.25,10,,L/M,6.5
+J27,94,jack,300.39,101.75,10,,PUSH,6.5
+J28,61,jack,308.19,114.25,10,,R,6.5
+J29,95,jack,315.99,101.75,10,,PEAK,6.5

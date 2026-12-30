@@ -700,6 +700,24 @@ async function matrixShift(page,board,part){
   assert.deepEqual(await page.evaluate(()=>[flow,matrixStudy.pattern,matrixStudy.voice,matrixStudy.effects]),['matrix','blend','mixer','rows']);
   assert.equal(await page.getAttribute('#finishes [aria-pressed=true]','data-finish'),'bands');
   await matrixGeometry(page);
+  // Compare final SVG positions, including nested effects transforms, to the faceplate openings.
+  const bands=fs.readFileSync(path.resolve(__dirname,'../../hardware/Bambam-Face/Bands.csv'),'utf8');
+  const lcd=await page.evaluate(()=>{
+    const study=layout(matrixStudy), glass=study.controls.find(c=>c.type==='display');
+    return [study.housing,[glass.x,glass.y,glass.w,glass.h].map(v=>+v.toFixed(3))];
+  });
+  assert.deepEqual(lcd,[{x:3,y:26.5,w:76.9,h:63.9},[41.45,55.9,70.08,52.56]]);
+  const placed=await page.evaluate(()=>[...document.querySelectorAll('#device .control')].map(e=>{
+    const {e:x,f:y}=e.closest('svg.face').getScreenCTM().inverse().multiply(e.getScreenCTM());
+    const i=+e.dataset.n,c=m.controls[i];
+    return [i,c.type,+x.toFixed(3),+y.toFixed(3),+e.dataset.d,c.key||(c.type==='pot'?c.label:'')];
+  }).sort((a,b)=>a[0]-b[0]));
+  const drilled=bands.trim().split('\n').slice(1).map(row=>{
+    const [,i,type,x,y,d,key]=row.split(',');
+    return [+i,type,+x,+y,+d,key];
+  }).filter(([,type])=>type!=='indicator').sort((a,b)=>a[0]-b[0]);
+  assert.deepEqual(placed,drilled,'Check the 64 HP faceplate against the default panel');
+
   assert.match(await page.textContent('#reachInfo'),/9\.1 mm vertically and 9\.77 mm within each pair/);
   // The letter beside the screen edits a voice. The two switches at the
   // bottom of the same colour strip play it without changing the editor.

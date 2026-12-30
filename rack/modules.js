@@ -810,8 +810,8 @@ window.RACK_CATALOGUE = {
       "stage": "panel",
       "desc": "A single percussion instrument with punch, bass, texture, two parallel distortion paths and stereo control.",
       "rack": "One 64 HP front and 128 patches. Try Contretemps, Warehouse 92 and Jawbreaker, then turn the two balances on each voice.",
-      "next": "Check reach on the one-piece A3 print with knobs and cables fitted.",
-      "hardware": "64 HP panel study. The earlier Core and Fracas A0.1 schematics and Teensy test firmware are bench references.",
+      "next": "Dry-fit the screen, indicator flanges, keycaps and plugs on the full-size template.",
+      "hardware": "BB64-FP P1.1 is a single 64 HP faceplate for mechanical fit. Physical samples remain untested.",
       "goesWith": "A trigger source and stereo mixer",
       "links": [
         [

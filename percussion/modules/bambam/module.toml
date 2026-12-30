@@ -6,8 +6,8 @@ collection = "own"
 stage = "panel"
 desc = "A single percussion instrument with punch, bass, texture, two parallel distortion paths and stereo control."
 rack = "One 64 HP front and 128 patches. Try Contretemps, Warehouse 92 and Jawbreaker, then turn the two balances on each voice."
-next = "Check reach on the one-piece A3 print with knobs and cables fitted."
-hardware = "64 HP panel study. The earlier Core and Fracas A0.1 schematics and Teensy test firmware are bench references."
+next = "Dry-fit the screen, indicator flanges, keycaps and plugs on the full-size template."
+hardware = "BB64-FP P1.1 is a single 64 HP faceplate for mechanical fit. Physical samples remain untested."
 goesWith = "A trigger source and stereo mixer"
 links = [["Play BAMBAM", "prototypes/percussion/bambam-widths.html"], ["Browse patches", "prototypes/percussion/bambam-widths.html#library"]]
 
@@ -15,6 +15,11 @@ links = [["Play BAMBAM", "prototypes/percussion/bambam-widths.html"], ["Browse p
 id = "bambam"
 title = "BAMBAM"
 path = "README.md"
+
+[[documents]]
+id = "bambam-face"
+title = "Faceplate"
+path = "hardware/Bambam-Face/README.md"
 
 [[documents]]
 id = "bambam-panels"
@@ -85,3 +90,9 @@ caption = "Teensy and hybrid A0 signal paths"
 [[pictures]]
 path = "panels/output/BAMBAM-blocks.png"
 caption = "Earlier two-panel voice blocks"
+
+[[boards]]
+id = "BB64-FP"
+rev = "P1.1"
+path = "hardware/Bambam-Face"
+printed = ["BB64-FP P1.1"]

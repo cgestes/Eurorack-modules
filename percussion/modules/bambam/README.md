@@ -30,6 +30,10 @@ The [public kick instrument](https://bambam-kick.cedric-gestes.chatgpt.site) ser
 
 ## One 64 HP instrument
 
+**[64 HP faceplate and mechanical fit](hardware/Bambam-Face/README.md)** · [Print on A3](hardware/Bambam-Face/BB64-FP-P1.1-A3.pdf) · [Print on two A4 sheets](hardware/Bambam-Face/BB64-FP-P1.1-A4.pdf)
+
+BB64-FP P1.1 keeps all 99 control positions from the Bands layout. Use the 100 mm rule to check print size before testing real knobs, plugs, keycaps and the display.
+
 [Play the voice strips](../../prototypes/bambam-widths.html) · [Compare routing layouts](panels/README.md#matrix-at-64-hp) · [Check cable clearance](panels/output/BAMBAM-Matrix-plugs.png)
 
 The three voices and both effects share one panel. M1–M4 and the four encoders line up with the waveform display. Shift reaches the fifth parameter. Follow each coloured strip down to Dry / Dist, Fold / Grind and its ON and FX keys. The letters beside the display select a voice for editing. Sub Level, FX Detune, Width and Mono sit together under the processors. The clean B sine stays available with Dry / Dist fully wet. Double-tap Shape for Setup. [The parameter map](../../prototypes/bambam-widths.html#parameters) covers 117 assignable settings and three physical switches. The 29 sockets form two staggered rows. [Balance law and hardware notes](panels/README.md#blend-at-64-hp)

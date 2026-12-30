@@ -136,6 +136,8 @@ Mount the three Dry / Dist pots with pins up. The provisional rear envelopes the
 
 ### 64 HP hardware review
 
+[BB64-FP P1.1](../hardware/Bambam-Face/README.md) is the fit plate for the 64 HP Bands layout. [The actual-size drawing](../hardware/Bambam-Face/BB64-FP-P1.1-A3.pdf) includes the openings, rear clearances and three enlarged details.
+
 The [A0.1 controls](../../../shared/bambam/A0/Controls.csv) and [controller allocation](../../../shared/bambam/A0/Controller.csv) describe the earlier two boards. Use the Strips column below for the next controller design. Counts exclude the display, LEDs and mounting holes. Each push encoder counts as one part.
 
 | Part | A0.1 pair | 64 HP Strips | Change |
