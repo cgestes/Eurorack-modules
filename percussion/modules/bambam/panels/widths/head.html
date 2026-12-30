@@ -1,3 +1,6 @@
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BAMBAM">
 <style>
 main{width:min(97%,1510px)}
 header{height:auto;min-height:75px;flex-wrap:wrap;padding:16px 0}
@@ -128,6 +131,77 @@ body.singlePanel header{padding:9px 0;min-height:60px}
 body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
 #device article[data-orientation=matrix] .pair{display:block}
 #device article[data-orientation=matrix] .face{display:block}
+/* Keep the same SVG, transport and patch editor alive across rotations. */
+.patchBar,.patchName{display:contents}
+#showStage,.stageOnly,#turnHint,#playingValue{display:none}
+#showStage svg,.stageOnly svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9}
+@media screen{
+ html:not(.stage) body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ body.singlePanel #showStage{display:flex;align-items:center;gap:7px;min-height:40px;margin-left:auto;background:#173634;color:#fffaf0;border-color:transparent}
+ @media(max-width:440px){
+   body.singlePanel header{gap:6px}
+   body.singlePanel #showStage{font-size:12px;padding:0 8px;min-width:40px;justify-content:center}
+   body.singlePanel #sizes button{font-size:11px;padding:0 6px}
+ }
+ @media(max-width:368px){#showStage span{display:none}}
+ html.stage,.stage body{overflow:hidden;overscroll-behavior:none;background:#101112}
+ .stage main{
+   position:fixed;inset:0;width:100%;height:100vh;height:100dvh;margin:0;
+   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+   display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr);
+   color:#f6f2e7;background:#101112;color-scheme:dark;-webkit-text-size-adjust:100%;
+ }
+ .stage main>:not(.toolbar,.rack,#turnHint),.stage .toolset>button:not(#mono,.stageOnly),.stage #device .total{display:none}
+ .stage .row.toolbar{flex-wrap:nowrap;gap:8px;padding:4px 8px;min-width:0;background:#191c1e;border-bottom:1px solid #333739;border-radius:0}
+ .stage .toolbar :is(.transport,.toolset){display:contents}
+ .stage .toolbar :is(button,select){min-height:40px;min-width:40px;background:#282c2e;border:1px solid #424749;color:#f7f4ed;font-size:14px;padding:0 11px;touch-action:manipulation}
+ .stage .toolbar :is(button,select):focus-visible{outline-color:#ffc664}
+ .stage .toolbar button:active{background:#393f40}
+ .stage .toolbar #repeat{order:-1;background:#f3be62;color:#171613;border:0;min-width:80px;font-weight:750}
+ .stage .toolbar #repeat[aria-pressed=true]{background:#ff9174}
+ .stage .patchBar,.stage .patchName,.stage .stageOnly:not([hidden]){display:flex;align-items:center;justify-content:center;gap:6px}
+ .stage .patchBar{flex:1;min-width:0;max-width:570px;gap:0}
+ .stage .patchName{flex:1;min-width:0;position:relative;background:#24282a;border-block:1px solid #424749;height:40px}
+ .stage #preset{flex:1;width:0;min-width:0;max-width:none;padding-inline:8px 4px;min-height:38px;border:0;background:transparent;font-size:16px;border-radius:0}
+ .stage #preset option,.stage #preset optgroup{background:#24282a}
+ .stage #tempo{display:block;color:#a6cfc6;white-space:nowrap;font-size:11px;padding:0 10px 0 6px}
+ .stage #playingValue:not([hidden]){position:absolute;inset:0;background:#162824;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 9px;pointer-events:none;color:#b1e6d9;font-size:14px}
+ .stage #playingValue>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .stage #playingValue b{color:#ffd27c;font:600 14px var(--mono);flex-shrink:0;max-width:55%}
+ .stage .patchBar button{font:24px/1 Arial;padding:0;border-radius:5px 0 0 5px}
+ .stage .patchBar #nextPatch{border-radius:0 5px 5px 0}
+ .stage .toolbar label{margin:0 4px;color:#c5cfcd;font-weight:600}
+ .stage #vol{accent-color:#efbf6b;width:clamp(70px,12vw,140px);margin:0;height:36px}
+ .stage #mono[aria-pressed=true]{background:#8ad6be;color:#131b1c}
+ .stage #expandStage{padding:0}
+ .stage #exitStage{background:transparent}
+ .stage .rack{container-type:size;display:grid;place-items:center;overflow:hidden;padding:0;min-height:0;grid-template-columns:100%;grid-template-rows:100%}
+ .stage #device{width:100%;width:min(100%,calc(100cqh * 324.82 / 128.5));height:100%;display:block}
+ .stage #device :is(article.paired,.well,.pair,svg.face){width:100%;height:100%;min-width:0;display:block;padding:0;overflow:hidden;box-shadow:none;background:none;border-radius:0}
+ .stage #device .control[role=slider]{touch-action:none}
+ @media(max-width:745px){
+   .stage #tempo{display:none}
+   .stage .row.toolbar{gap:5px;padding-inline:4px}
+   .stage #vol{width:68px}
+   .stage #exitStage svg{display:none}
+ }
+ @media(max-width:590px){
+   .stage .toolbar label{font-size:0;gap:0;margin:0}
+   .stage #vol{width:58px}
+   .stage #repeat,.stage .toolbar :is(button,select){padding-inline:6px;font-size:12px}
+   .stage .toolbar #repeat{min-width:62px}
+   .stage #playingValue:not([hidden]){font-size:12px;padding-inline:4px;flex-direction:column;justify-content:center;gap:1px}
+   .stage #playingValue>*{max-width:100%}
+ }
+ @media(orientation:portrait){
+   .stage main{grid-template-rows:auto 1fr auto 1fr}
+   .stage #turnHint{display:block;grid-row:2;align-self:end;text-align:center;padding:12px 4px 18px;color:#e3c18a}
+   .stage .rack{width:100%;aspect-ratio:324.82 / 128.5}
+   .stage .row.toolbar{flex-wrap:wrap}
+   .stage .patchBar{order:-2;flex:1 0 100%;max-width:none}
+   .stage #vol{width:22vw}
+ }
+}
 @page instrument{size:A3 landscape;margin:0}
 @media print{
  #sheet .matrixSheet{page:instrument;width:419mm;height:296mm}
@@ -145,12 +219,14 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
 <body><main>
 <header>
 <h1>BAMBAM <span>64 HP</span></h1>
+<button id="showStage" aria-label="Fullscreen" title="Play fullscreen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg><span>Fullscreen</span></button>
 <nav id="sizes" aria-label="Earlier panel studies">
 <button data-hp="0" aria-pressed="true">Compare widths</button>
 <button data-hp="48">48 HP</button><button data-hp="42">42 HP</button><button data-hp="36">36 HP</button>
 <span>Originals</span><button data-hp="54">54 HP</button><button data-hp="40">40 HP</button>
 </nav>
 </header>
+<p id="turnHint">Turn your phone sideways to fill the screen.</p>
 <nav id="orientations" aria-label="42 HP voice layout">
 <strong>Earlier layouts</strong>
 <button data-layout="matrix">Matrix · 64 HP</button>

@@ -32,6 +32,7 @@ For the 64 HP guide, edit `modules/bambam/signal-flow/manual.html`. Run these ch
 ```sh
 node percussion/modules/bambam/panels/widths/build.mjs
 node percussion/modules/bambam/panels/widths/check.cjs
+node percussion/modules/bambam/panels/widths/check-fullscreen.cjs
 node percussion/modules/bambam/signal-flow/guide.cjs --write
 ```
 

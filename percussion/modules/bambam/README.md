@@ -1,5 +1,7 @@
 # BAMBAM · 64 HP kick reanimator
 
+**[Play fullscreen on a phone](https://cgestes.github.io/Eurorack-modules/prototypes/percussion/bambam-widths.html?fullscreen=1)** · Turn sideways and tap **Loop**. Drag knobs vertically or horizontally. The toolbar shows the control and its value. Tap **Exit** to return to the panel options without stopping playback.
+
 [Play BAMBAM](../../prototypes/bambam-widths.html) · [Interactive signal flow](../../prototypes/bambam-64-flow.html) · [Full-size panel](panels/output/pdf/BAMBAM-Matrix.pdf) · [64 HP hardware review](panels/README.md#64-hp-hardware-review) · [Earlier Fracas guide](../fracas/README.md) · [A0.1 bench schematics](../../shared/bambam/A0/README.md)
 
 **[Play three-way SAG](../../prototypes/bambam-fracas.html#sag-bite)** · [Stereo comparison](audio/SAG-three-way.wav) · [Both returns](../../prototypes/bambam-fracas.html#sag-chain) · [Bite-only test](audio/SAG-Bite.wav) · [28 HP panel](panels/sag-pots.png) · [Placement A/B](audio/SAG-placement.wav) · [Tabasseur comparison](docs/SAG.md#does-it-match-tabasseur) · [Offline kit](downloads/BAMBAM-Fracas.zip)
