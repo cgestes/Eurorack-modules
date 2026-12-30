@@ -52,7 +52,7 @@ The [recording](fills.m4a) plays each fill after a plain bar, in panel order. Fr
 
 ACC carries the DECAY of a roll. FILL is high for as long as a fill lasts, for a drive, a send or a mute. NOW plays a fill while its gate is high, and RATE adds to the knob.
 
-![Dynamiteur, BAMBAM Core and Doseur fill an 84 HP row](rack.png)
+![Dynamiteur and BAMBAM fill an 84 HP row](rack.png)
 
 ## What differs from the generator
 

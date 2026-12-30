@@ -46,6 +46,35 @@ async function controlsPart(browser){
  for(let i=0;i<3;i++){if(shots)await page.screenshot({path:path.join(shots,'view'+i+'.png')});await click(form)}
  ok('controls: no page errors'+(errors.length?' '+errors.join(' | '):''),errors.length===0);
 }
+async function shiftPart(browser){
+ const {page,errors,ev,ok,id,middle,drag,click}=await open(browser);
+ const key=await id('key','shift'),s=await middle(key),e2=await id('encoder',null,1),row=()=>ev(()=>pageKeys().join()),strip=()=>page.locator('#screen').textContent();
+ await click(await id('key','page',3));const first=await row(),tune=await ev(()=>JSON.stringify(song.lanes.map(l=>[l.onsets,[...l.midi]])));
+ await click(key);ok('a tap locks SHIFT',await row()==='1.anticipate,1.clump,1.miss,1.accent,1.restrike'&&(await strip()).includes('2 CLUMP')&&await ev(()=>controls.find(c=>c.act==='shift').el.getAttribute('aria-pressed')==='true'));
+ ok('and changes nothing by itself',await ev(()=>JSON.stringify(song.lanes.map(l=>[l.onsets,[...l.midi]])))===tune);
+ await drag(e2,60);ok('the encoders turn the second row',await ev(()=>get('1.clump')>10&&get('1.steps')===16));
+ await click(await id('key','page',4));ok('it stays when the page changes',await row()==='1.transform,1.richness,1.landings,1.lead,1.glide');
+ await click(await id('key','page',3));await click(key);ok('a second tap lets go',await row()===first);
+ ok('a dot and the glowing key show what is turned behind it',await ev(()=>behind().join()==='false,true,false,false,false'&&lamp(controls.find(c=>c.act==='shift'))[0]==='dim'));
+ await page.mouse.move(s.x,s.y);await page.mouse.down();const during=await row();await page.waitForTimeout(450);await page.mouse.up();ok('held, it lasts as long as the hold',during!==first&&await row()===first);
+ // Two pointers: SHIFT under one, encoder 2 under the other. The turn outlives the press.
+ await ev(()=>{put('1.clump',0);rebuild();paint()});const p=await middle(e2);
+ const point=(type,n,at)=>ev(([type,n,at])=>{const el=type==='pointerdown'?document.elementFromPoint(at.x,at.y):$('.rack');el.dispatchEvent(new PointerEvent(type,{pointerId:n,pointerType:'touch',clientX:at.x,clientY:at.y,bubbles:true,cancelable:true}))},[type,n,at]);
+ await ev(()=>{$('.rack').setPointerCapture=()=>{}});
+ await point('pointerdown',21,s);await point('pointerdown',22,p);await point('pointermove',22,{x:p.x,y:p.y-30});const mid=await ev(()=>get('1.clump'));await point('pointerup',21,s);
+ await point('pointermove',22,{x:p.x,y:p.y-60});await point('pointerup',22,p);
+ ok('a quick hold and turn goes back to the first row',await row()===first);ok('a turn ends on the setting it began with',mid>5&&await ev(m=>get('1.clump')>m&&get('1.steps')===16,mid));
+ await page.mouse.move(s.x,s.y);await page.mouse.down();await ev(()=>dispatchEvent(new Event('blur')));ok('leaving the window lets go',await row()===first);await page.mouse.up();ok('and the late release does nothing',await row()===first);
+ // A second row setting on M1, and finer turns on Play.
+ await click(key);const e5=await id('encoder',null,4),q=await middle(e5);await page.mouse.move(q.x,q.y);await page.mouse.down();await page.waitForTimeout(650);await page.mouse.up();await click(await id('encoder',null,0));
+ ok('Assign takes a setting of the second row',await ev(()=>slots.macro[0]==='1.restrike'));
+ await click(key);await click(await id('key','page',0));await ev(()=>{slots.play[0]='1.density';put('1.density',20);paint()});const e1=await id('encoder',null,0);await drag(e1,60);const coarse=await ev(()=>get('1.density')-20);
+ await click(key);await ev(()=>{put('1.density',20);paint()});await drag(e1,60);const fine=await ev(()=>get('1.density')-20);ok('on Play it makes the encoders finer',fine>3&&coarse>2*fine);
+ await page.click('[data-try=hands]');ok('two voices share a tune',await ev(()=>shifted&&song.lanes[2].onsets.length>8&&song.lanes[2].onsets.every(t=>!song.lanes[1].on[t])));
+ let still=[];for(const pg of [1,2,3,4,5]){await click(await id('key','page',pg));for(let i=0;i<5;i++){const [k,was,top]=await ev(i=>{const k=pageKeys()[i];return [k,get(k),defs[k][2]]},i);await drag(await id('encoder',null,i),was===top?-60:60);if(await ev(k=>get(k),k)===was)still.push(k)}}
+ assert.deepStrictEqual(still,[]);ok('all 25 settings of the second row turn',true);
+ ok('SHIFT: no page errors'+(errors.length?' '+errors.join(' | '):''),errors.length===0);
+}
 async function transportPart(browser){
  const {page,errors,ev,ok,id,middle,click}=await open(browser);
  await ev(()=>choose(0));await page.click('#play');await page.waitForTimeout(1200);
@@ -99,7 +128,7 @@ async function fillsPart(browser){
  await ev(()=>choose(0));const plain=await screen(),stop=await pad('Stop');await click(stop);
  ok('with the clock stopped, a tapped pad shows its fill',await screen()!==plain&&await now()==='Stop');
  await click(stop);ok('a second tap takes it back',await screen()===plain);
- await click(stop);await page.click('#play');await until(()=>boom.now);ok('a pad tapped before Play is the first bar',await ev(()=>boom.now.cell===9&&count<=17));
+ await click(stop);await page.click('#play');await until(()=>count&&boom.now);ok('a pad tapped before Play is the first bar',await ev(()=>boom.now.cell===9&&count<=17));
  await until(()=>!boom.now);ok('a tap ends with its bar',await ev(()=>!boom.hand()));
  const p=await middle(await pad('Eighths'));await page.mouse.move(p.x,p.y);await page.mouse.down();await until(()=>boom.now);await page.waitForTimeout(2200);
  ok('a held pad goes on over the bar line',await now()==='Eighths');ok('the screen names the fill',(await page.locator('#screen').textContent()).includes('EIGHTHS'));
@@ -139,25 +168,25 @@ async function filesPart(browser){
    require('child_process').execFileSync('afconvert',['-f','m4af','-d','aac','-b','160000',wav,path.join(folder,file+'.m4a')]);fs.unlinkSync(wav); // macOS
   }
  }
- for(const t of ['density','pull','duet','canon']){await page.click(`[data-try=${t}]`);if(shots)await page.screenshot({path:path.join(shots,'try-'+t+'.png')})}
+ for(const t of ['density','pull','duet','canon','hands']){await page.click(`[data-try=${t}]`);if(shots)await page.screenshot({path:path.join(shots,'try-'+t+'.png')})}
  await page.setViewportSize({width:800,height:800});if(shots)await page.screenshot({path:path.join(shots,'narrow.png')});
  ok('files: no page errors'+(errors.length?' '+errors.join(' | '):''),errors.length===0);
 }
 // The three fronts at three times their size on screen, then the two rows they fill: Tapage and a 2 HP blank with the
-// first two, BAMBAM and Doseur with Dynamiteur.
+// first two, BAMBAM with Dynamiteur.
 async function pictures(browser){
  const page=await browser.newPage({viewport:{width:1500,height:900},deviceScaleFactor:3});await page.goto(PAGE);
  await page.evaluate(()=>{choose(0);edit=1;view=0;page=1;shown=22;running=false;paint();describe(controls[1])});
  for(const [face,folder] of [['#device',home],['#device2',second],['#device3',third]])await page.locator(face+' svg.face').screenshot({path:path.join(folder,'panel.png')});
  const row=await browser.newPage({viewport:{width:2900,height:940}}),panels=path.join(root,'rack/panels');
   const src=f=>'data:image/'+path.extname(f).slice(1)+';base64,'+fs.readFileSync(f).toString('base64');
- for(const [folder,faces] of [[home,[path.join(panels,'tapage.webp'),path.join(home,'panel.png'),path.join(second,'panel.png'),path.join(panels,'big-kick-2hp.webp')]],[third,[path.join(third,'panel.png'),path.join(panels,'bambam.webp'),path.join(panels,'doseur.webp')]]]){
+ for(const [folder,faces] of [[home,[path.join(panels,'tapage.webp'),path.join(home,'panel.png'),path.join(second,'panel.png'),path.join(panels,'big-kick-2hp.webp')]],[third,[path.join(third,'panel.png'),path.join(panels,'bambam.webp')]]]){
  await row.setContent('<div style="display:inline-flex;gap:3px;padding:16px 3px;background:#2b2d31">'+faces.map(f=>'<img height="900" src="'+src(f)+'">').join('')+'</div>',{waitUntil:'load'});
  await row.locator('div').screenshot({path:path.join(folder,'rack.png')})}
 }
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',args:['--autoplay-policy=no-user-gesture-required','--disable-audio-output']});
- await Promise.all([controlsPart(browser),transportPart(browser),effectsPart(browser),fillsPart(browser),filesPart(browser)]);
+ await Promise.all([controlsPart(browser),shiftPart(browser),transportPart(browser),effectsPart(browser),fillsPart(browser),filesPart(browser)]);
  if(write)await pictures(browser);
  await browser.close();
 })().catch(e=>{console.error('FAIL '+e.message);process.exit(1)});

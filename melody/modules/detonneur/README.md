@@ -18,10 +18,32 @@ A playable study. No circuit or board exists yet. It turns the ideas of the Deto
 | **M1–M4** | Any four settings you want under your hand. Hold an encoder, release, press 1–4. They wait for the pointer to reach the current value, as on BAMBAM. |
 | **A B C D** | Go to a section on the next bar and stay there. Tap again to return to the form. The dim key is the section playing now. |
 | **Play, Chords, Form, Rhythm, Pitch, Duet** | What the five encoders edit. Each page brings the picture that explains it. Tap the lit key to change the picture. |
+| **SHIFT** | Five more settings on each of those pages. Hold it, or tap it to lock it. |
 
 Voices are numbers and sections are letters.
 
 The [recording](six-patches.m4a) plays eight bars of six starting patches: Trance 0:00, Acid 0:14, Frenchcore 0:29, Call and answer 0:39, Canon 0:55, Odd loops 1:14. The seventh, Tuned kick, is in [Dynamiteur's recording](../dynamiteur/fills.m4a).
+
+## Behind SHIFT
+
+Hold SHIFT and the encoders reach the second row of the page. Let go and they are back. Tap it and it stays, also when you change pages. The strip on the screen turns amber while the second row is under your hands.
+
+| Page | Encoder 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| **Chords** | Sub A | Sub B | Sub C | Sub D | Cadence |
+| **Form** | Energy A | Energy B | Energy C | Energy D | Vary |
+| **Rhythm** | Anticipate | Clump | Miss | Accent | Restrike |
+| **Pitch** | Transform | Richness | Landings | Lead | Glides |
+| **Duet** | Split | Gap | Every | Drift | Alter |
+
+- **Sub** gives a section other chords: relative, suspended, secondary, 2 5 into the next, or a turnaround. **Cadence** decides how the form ends.
+- **Anticipate** leans the rhythm a sixteenth early or late. **Clump** gathers notes into groups. **Miss** leaves out every so many. **Restrike** repeats a held note until the next.
+- **Transform** answers, inverts, reverses or cuts the end of each section. **Richness** limits the line to a few notes of the scale.
+- **Split** with **Every** deals one tune out to two voices. **Drift** makes a canon slide a little further every bar. **Alter** is the one setting that leaves the scale.
+- At rest they change nothing. When one is turned, SHIFT glows and a dot marks its encoder.
+- They can go on M1–M4 like the others. On Play, SHIFT makes the encoders turn finer.
+
+They come from the SHIFT pages of the generator, simplified. Its chord swaps may borrow notes from other scales. These stay in the scale.
 
 ## On a phone
 
@@ -30,7 +52,7 @@ Turn the phone sideways and the panel fills the screen. Turn it back for the who
 ![The two fullscreen views: Detonneur, then Derailleur beside Dynamiteur](phone.png)
 
 - **Play** starts and stops. **Pads** flips to Derailleur and Dynamiteur, **Tune** flips back. The button is gold while a pad is changing the tune. A pad you hold keeps playing while you flip.
-- **Drag a knob up and down or sideways.** Its value appears over the jacks. Touch a jack to read what it is for. Several fingers can play at once.
+- **Drag a knob up and down or sideways.** Its value appears over the jacks. Touch a jack to read what it is for. Several fingers can play at once, so one can hold SHIFT while another turns.
 - **More** has the patches, kick, tempo, volume and **Exit**. Touching the panel closes it.
 - **To hide Safari's bars**, choose Share, then Add to Home Screen, and open Detonneur from there. iPhones do not let a web page hide them.
 - The page asks the phone to keep its screen on while it plays, and to play with the ringer switched to silent. If a call or another app stops the sound, tap Play again.
@@ -67,7 +89,7 @@ Mult the kick trigger to KICK. ROOT moves the key at 1 V/oct. ENERGY and VARY ad
 ## Open questions
 
 - **Rackapp.** The page plays on its own. Clocking it from Tapage in the rack, and sending its notes to the voices there, needs an engine.
-- **Parts.** The drawing assumes a 95 × 54 mm display window, 20 pots, 5 push encoders, 19 lit keys and 16 jacks. None has been chosen. Three accurate pitch outputs need a calibrated converter.
+- **Parts.** The drawing assumes a 95 × 54 mm display window, 20 pots, 5 push encoders, 20 lit keys and 16 jacks. None has been chosen. Three accurate pitch outputs need a calibrated converter.
 - **Fit.** On the drawing the closest knobs and keys are 4.8 mm apart, plugs 3.4 mm apart, and no control is closer than 7.7 mm to a plug. Print the page at 1:1 and try real caps and cables.
 - **Live kick.** The page knows the kick pattern in advance. Hardware has to learn it over one bar.
 - **Panel artwork.** It follows the [panel style](../../../PANEL-STYLE.md) but has not been checked for fabrication.
