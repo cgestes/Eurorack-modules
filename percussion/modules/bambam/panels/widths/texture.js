@@ -4,7 +4,6 @@ const textureDefaults={
   filterType:0,cutoff:2300,qRes:48,envAmt:0,envTime:84,
   modSource:0,modType:0,modDepth:65,modRatio:2,noiseSide:0
 };
-const textureRatios=[.25,.5,1,1.5,2,3,4,8];
 // Each row defines eight modes, their excitation weights and a decay multiplier.
 const materials=[
   ['Classic'],

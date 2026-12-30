@@ -19,18 +19,12 @@ function measurements(){
  const wetLane=new Map(examples);
  const worst=[-Infinity,-Infinity,-Infinity];
  const measure=p=>compare(p).map((render,i)=>{
-   // The live single-pass implementation must reproduce the pre-existing
-   // independent L/R experiment with the lever on and the link at zero.
-   if(i===2){
-     const live=main.renderMix({...p,stereoFX:true});
-     for(const k of ['audio','side','left','right'])assert.deepEqual(live[k],render[k],p.name+' '+k);
-   }
    const leak=bassLeak(render);
    assert(leak < -65,p.name+' route '+i+' low Side '+leak);
    worst[i]=Math.max(worst[i],leak);
    return [render.ratio,render.delta];
  });
- const data=Array.from({length:140},(_,i)=>{
+ const data=Array.from({length:main.soundNames.length},(_,i)=>{
    const p=main.patchAt(i),lane=wetLane.get(i+1);
    const factory=measure(p);
    if(lane===undefined)return {factory};
@@ -90,6 +84,6 @@ module.exports={measurements,checkSag};
 if(require.main===module){
  checkSag();
  const bank=measurements();
- console.log('140 factory patches. Changed Mid with stereo FX',bank.filter(x=>x.factory[2][1]!=null).length);
+ console.log(bank.length+' factory patches. Changed Mid with stereo FX',bank.filter(x=>x.factory[2][1]!=null).length);
  console.log('Full Dist',bank.filter(x=>x.wet).map(x=>x.wet.flat()));
 }

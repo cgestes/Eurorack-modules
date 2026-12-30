@@ -1,5 +1,6 @@
 function textureTab(i){
-  if(i<firstTextureSound)return 0;
+  if(!texturePreset(i))return 0;
+  if(additions[i-20].tab!=null)return additions[i-20].tab;
   return i>=firstTextureSound+10?2:Math.floor((i-firstTextureSound)/2);
 }
 function initTextureLab(){
@@ -126,14 +127,14 @@ function initTextureLab(){
  });
  function options(){
    patch.replaceChildren();
-   if(preset<firstTextureSound)patch.add(new Option(p.name+' · panel',preset));
-   for(let i=firstTextureSound;i<soundNames.length;i++)patch.add(new Option((i+1)+' · '+soundNames[i],i));
+   if(!texturePreset(preset))patch.add(new Option(p.name+' · panel',preset));
+   for(let i=firstTextureSound;i<afterTexture;i++)patch.add(new Option((i+1)+' · '+soundNames[i],i));
    patch.value=preset;
  }
  function load(i){choose(i);options();display(tab)}
  patch.onchange=()=>load(+patch.value);
- $('#txNext').onclick=()=>load(preset<firstTextureSound||preset===soundNames.length-1?firstTextureSound:preset+1);
- $('#txPrev').onclick=()=>load(preset<=firstTextureSound?soundNames.length-1:preset-1);
+ $('#txNext').onclick=()=>load(!texturePreset(preset)||preset===afterTexture-1?firstTextureSound:preset+1);
+ $('#txPrev').onclick=()=>load(!texturePreset(preset)||preset===firstTextureSound?afterTexture-1:preset-1);
  $('#txReset').onclick=()=>load(preset);
  $('#txHit').onclick=()=>hit();
  $('#txLoop').onclick=()=>hit(true);

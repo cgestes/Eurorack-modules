@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const pages=path.resolve(__dirname,'../../../prototypes');
 const raw=fs.readFileSync(path.join(pages,'bambam-widths.html'),'utf8').split('<script id="synth">')[1].split('</script>')[0];
-const api=code=>Function(code+';return {patchAt, render, renderMix, spread, matrix, rate}')();
+const api=code=>Function(code+';return {patchAt, render, renderMix, spread, matrix, rate, soundNames}')();
 const main=api(raw);
 assert.equal(main.rate,48000);
 function change(src,from,to){
@@ -21,13 +21,13 @@ const hold=api(pre);
 // Independent left and right passes: add/subtract per-voice unison difference and phase side
 // into the sends *only*, before the unchanged SAG/shape/drive/return path. Use B before sine correction.
 let lr=change(raw,'const [sa,sb,sc]=p.muteSide?',`
+ const [la,lb,lc]=p.channels.map(q=>p.sign*(q.fxSide??100)*.01);
  const [wa,wb,wc]=p.channels.map(q=>layerSide({...q,direct:true,levels:[100]}));
  const [sa,sb,sc]=p.muteSide?`);
 lr=change(lr,'const rawF=xa*a.m+xb*srcB+xc*c.m;',`
- const L=p.sign;
- const Afx=a.m+L*(a.s+(wa?wa(a.m):0));
- const Bfx=bass.m+L*(bass.s+(wb?wb(bass.m):0));
- const Cfx=c.m+L*(c.s+(wc?wc(c.m):0));
+ const Afx=a.m+la*(a.s+(wa?wa(a.m):0));
+ const Bfx=bass.m+lb*(bass.s+(wb?wb(bass.m):0));
+ const Cfx=c.m+lc*(c.s+(wc?wc(c.m):0));
  const rawF=xa*Afx+xb*Bfx+xc*Cfx;`);
 lr=change(lr,'const inputG=ga*a.m+gb*bass.m+gc*c.m;', 'const inputG=ga*Afx+gb*Bfx+gc*Cfx;');
 const stereo=api(lr);
@@ -56,7 +56,14 @@ function forceWet(p,j){
 // Index and voice used for the fully wet pass in the listening study.
 const examples=[[124,1],[86,1],[26,2],[93,1],[97,1],[113,1]];
 function compare(p){
- const variants=[main.renderMix(p),hold.renderMix(p),twin(p)];
+ // Keep the first two reference paths mono even on stereo factory sounds.
+ // Independent passes can verify each scaled send with the link open. A linked
+ // detector needs both channels at once, as in the actual player.
+ const mono={...p,stereoFX:false};
+ const separate=twin(mono);
+ const open=main.renderMix({...p,stereoFX:true,sagLink:0});
+ for(const k of ['audio','side','left','right'])assert.deepEqual(open[k],separate[k],p.name+' '+k);
+ const variants=[main.renderMix(mono),hold.renderMix(mono),p.sagLink?main.renderMix({...p,stereoFX:true}):separate];
  const base=variants[0].audio;
  assert.deepEqual(base,variants[1].audio);
  return variants.map(v=>{

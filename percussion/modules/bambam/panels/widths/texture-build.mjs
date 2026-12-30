@@ -60,10 +60,26 @@ const mapLocation=k=>{`);
   replace("studies.push(...hardBanks());",read('texture-bank.js')+`
 studies.push(...hardBanks());
 const firstTextureSound=(banks.length+studies.length)*4;
-studies.push(...textureBanks());`);
+const extraBanks=extendedBanks();
+studies.push(...textureBanks(),...extraBanks.texture);
+const afterTexture=(banks.length+studies.length)*4;
+studies.push(...extraBanks.live);
+const texturePreset=i=>i>=firstTextureSound&&i<afterTexture;`);
   replace("p.channels[1].subLevel=s.sub;",`p.channels[1].subLevel=s.sub;
-  if(s.tex)Object.assign(p.channels[2],s.tex);`);
-  replace("const families=['All','Frenchcore'", "const families=['All','Texture','Frenchcore'");
+  if(s.tex)Object.assign(p.channels[2],s.tex);
+  if(s.fxSide){
+    p.stereoFX=true;
+    p.sagLink=s.sagLink;
+    p.channels.forEach((q,i)=>q.fxSide=s.fxSide[i]);
+  }
+  if(s.muted!=null)p.on[s.muted]=false;
+  if(s.dryOnly!=null){
+    const i=s.dryOnly,q=p.channels[i];
+    q.parkedFX=[q.direct?q.levels[0]:0,p.send[i]?q.levels[1]:0,q.grind?q.levels[2]:0];
+    q.levels=[Math.max(...q.parkedFX),0,0];
+    q.direct=true;p.send[i]=q.grind=false;
+  }`);
+  replace("const families=['All','Frenchcore'", "const families=['All','Texture','Live','Frenchcore'");
   replace("const page=['Voice','Shape','Scan','Side','Tune','Scan ×2','Tune ×2','Scan ×2','Play ×2'][i];",
     "const page=['Voice','Shape','Scan','Side','Tune','Scan ×2','Tune ×2','Scan ×2','Play ×2','Setup','Stereo FX','Voice ×2','Shape ×2','Tune ×2'][i];");
   replace('    if(current.closed)current.closed.stop(at);',`    if(current.closed)current.closed.stop(at);
@@ -115,9 +131,11 @@ studies.push(...textureBanks());`);
   replace('</main>', '</main>\n'+read('texture-lab.html'));
   replace('let preset=12,p,edit=1,linked=true,patched=false;', 'let textureUI;\nlet preset=12,p,edit=1,linked=true,patched=false;');
   replace('function choose(n){', 'function choose(n){\n textureUI?.reset(n);');
-  replace('selectBank(n<20?0:firstPage);showSound(n);',`if(n>=firstTextureSound)edit=2;
- selectBank(n>=firstTextureSound?textureGroups[textureTab(n)][2]:n<20?0:firstPage);
- if(n>=firstTextureSound&&textureTab(n)===3&&matrixActive())shifted=true;
+  replace('const firstPage=edit===2?',`if(!p.on[edit])edit=p.on.findIndex((on,j)=>on&&p['abc'[j]][4]);
+ const firstPage=edit===2?`);
+  replace('selectBank(n<20?0:firstPage);showSound(n);',`if(texturePreset(n))edit=2;
+ selectBank(texturePreset(n)?textureGroups[textureTab(n)][2]:n<20?0:firstPage);
+ if(texturePreset(n)&&textureTab(n)===3&&matrixActive())shifted=true;
  showSound(n);`);
   replace('function refresh(stage=SYNTHESIZE){','function refresh(stage=SYNTHESIZE){\n textureUI?.sync();');
   replace('if(resume)begin(true);\n paintScreen();','if(resume)begin(true);\n paintScreen();textureUI?.trace();');

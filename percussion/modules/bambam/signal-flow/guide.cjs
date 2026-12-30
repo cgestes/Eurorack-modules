@@ -30,7 +30,7 @@ async function collect(page){
     page.on('pageerror',e=>errors.push(e.message));
     const {fields,patches,driveProfiles,law}=await collect(page);
     assert.equal(fields.length,139);
-    assert.equal(patches.length,140);
+    assert.equal(patches.length,164);
     assert(patches.every(p=>p.values.every(v=>v&&!/undefined|NaN/.test(v))));
     checkSag();
     const study=measurements();
@@ -212,6 +212,12 @@ async function collect(page){
     assert.equal(await page.evaluate(()=>patch),96);
     assert.equal(await page.getAttribute('#inspector','data-current'),'grind');
     // Deep links open the exact balance measured by the offline listening study.
+    await page.goto(pathToFileURL(target).href+'#160/stereoFX/stereo');
+    await page.waitForFunction(()=>patch===159&&view==='stereo');
+    assert.match(await page.innerText('#depth tr.chosen'),/Stereo distortion/);
+    assert.equal(await page.evaluate(()=>value('@sagLink')),'76%');
+    await page.click('[data-experiment=current]');
+    assert.equal(await page.evaluate(()=>value('@stereoFX')),'Mono');
     await page.goto(pathToFileURL(target).href+'#140/src2/c');
     await page.waitForFunction(()=>patch===139&&view==='c');
     for(const text of ['Variation 63%','Spring resonators','Filter HP','Ring · B audio','Air side 93%'])
@@ -268,6 +274,6 @@ async function collect(page){
     await page.click('#fit');
     assert(await page.evaluate(()=>$('#drawing').clientWidth===$('.scroll').clientWidth));
     assert.deepEqual(errors,[]);
-    console.log(counts[0]+' blocks, '+counts[1]+' fields, 140 renders · Spread, Widen, FX, mono sums and A/B/C taps · offline Chrome passed');
+    console.log(counts[0]+' blocks, '+counts[1]+' fields, '+patches.length+' renders · Spread, Widen, FX, mono sums and A/B/C taps · offline Chrome passed');
   } finally {await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

@@ -238,7 +238,7 @@ function stereoMap(state){
  const side='Local U and W + FX Detune from '+(dual?'the average wet tap + the wet half-difference.':'the mono return sum.');
  const integration=keep?'Use the largest active gain of Dry, Fold and Grind for both local Side paths. Keep those generators running when Dry reaches zero. The mono effects, detectors and jacks stay as designed.':
   dual?'On the 64 HP panel, switch FX from Mono to Stereo. Press Side twice for A / B / C FX Side and SAG Link. The five individual sockets remain mono in the proposed hardware.':
-  'This is the default when you recall a patch. Turn on Stereo FX with the fourth lever between SAG and Time.';
+  'Use the fourth lever between SAG and Time to switch between Mono and Stereo FX.';
  return intro('Stereo lab / '+(keep?'offline experiment':dual?'Stereo FX on':'Stereo FX off'),heading,note)+options+studyReadout()+
   flow(voice+'<div class="branchLabel">Direct path · two independent branches</div>'+
    parallel([card('m','dry','Dry centres × Dry','Add the separate clean sine correction to Mid.'),
@@ -250,8 +250,8 @@ function stereoMap(state){
   '<p class="plan"><b>Integration</b> · '+esc(integration)+'</p>'+
   info('What changed in the prototype?','Parallel width uses max(Dry, Fold, Grind) for each voice. It never feeds Side into a nonlinear shared processor. Stereo distortion forms independent sends for each channel. The fourth lever selects Mono FX or Stereo FX in the live player. Parallel width is only available in the listening study.',
   'For stereo distortion, keep the direct dry weighting on both U and W. The sends use a separate pre-anchor phase copy. The wet difference enters with the normal Widen timing. The original FX Detune runs on the wet average. The final Side high-pass, headroom trim and Width remain common.',
-  'Across the 140 factory hits, Parallel width preserved Mid exactly. Stereo distortion changed it on '+study.filter(row=>row.factory[2][1]!=null).length+' patches. Changes to the centre can reach the bass even though the final Side filter still rejects low frequencies.',
-  'A real-time build needs a CPU and memory benchmark at maximum stack and both wet buses, gain matching, mono and bass tests, and an explicit policy for mono inserts and F/G outputs. The live player shares the oscillators and envelopes across channels. The comparison renders two complete passes independently.')+
+  'Across the '+patches.length+' factory renders, Parallel width preserved Mid exactly. Stereo distortion changed it on '+study.filter(row=>row.factory[2][1]!=null).length+' patches. Changes to the centre can reach the bass even though the final Side filter still rejects low frequencies.',
+  'A real-time build needs a CPU and memory benchmark at maximum stack and both wet buses, gain matching, mono and bass tests, and an explicit policy for mono inserts and F/G outputs. The live player shares the oscillators and envelopes across channels. The comparison checks the independent channels in two passes with Link at zero, then measures each programmed Link value in the player.')+
   links('output','fold','grind');
 }
 function scaleDrawing(){
@@ -269,7 +269,7 @@ function drawDepth(state){
  $('.sheetFoot').hidden=!overview;
  $('.trace').hidden=!overview;
  for(const el of document.querySelectorAll('.tabs [data-view]'))el.setAttribute('aria-pressed',el.dataset.view===view);
- $('#hint').textContent=overview?'Mono FX overview · See Stereo lab for L/R sends.':'Select a stage for controls. Changes affect the drawing only.';
+ $('#hint').textContent=!lab()&&value('@stereoFX')==='Stereo'?'Stereo FX recalled · See Stereo lab for L/R sends. Other diagrams show the mono reference.':overview?'Mono FX overview · See Stereo lab for L/R sends.':'Select a stage for controls. Changes affect the drawing only.';
  $('#depth').innerHTML=overview?'':i>=0?voiceMap(i,state):lab()?stereoMap(state):view==='output'?outputMap(state):effectMap(view==='fold',state);
 }
 function goView(next,scroll=true){
@@ -290,11 +290,10 @@ function wetExample(){
 function openGuide(){
  const [slot,initial,section,mode,balance]=location.hash.slice(1).split('/');
  view=Object.hasOwn(tabs,section)?section:'map';
- experiment=Object.hasOwn(modes,mode)?mode:'current';
  current=Object.hasOwn(nodes,initial)?initial:'widen';
  const i=['a','b','c'].indexOf(view);
  if(i>=0)lane=i;
- load(+slot>0&&+slot<=patches.length&&Number.isInteger(+slot)?+slot-1:16);
+ load(+slot>0&&+slot<=patches.length&&Number.isInteger(+slot)?+slot-1:16,mode);
  if(lab()&&balance==='wet')wetExample();
 }
 $('.tabs').onclick=e=>{if(e.target.dataset.view)goView(e.target.dataset.view,false)};
@@ -314,7 +313,7 @@ $('#depth').onclick=e=>{
    $('#depth [data-experiment="'+mode+'"]').focus({preventScroll:true});
  }
  if(which){
-   load(which==='example'?123:patch);
+   load(which==='example'?123:patch,experiment);
    if(which!=='factory')wetExample();
    $('#depth [data-case="'+(which==='factory'?'factory':'wet')+'"]').focus({preventScroll:true});
  }

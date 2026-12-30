@@ -52,9 +52,11 @@ h1 span{font-size:.77em;font-weight:600}
 .mapScroll small{display:block;color:#546d68;font-weight:500;line-height:1.55}
 .mapScroll td:nth-child(3){max-width:320px}
 .mapScroll td:nth-child(4){font:600 14px var(--mono);color:#106355}
+.mapScroll .example{display:block;width:100%;margin-top:5px;max-width:230px;font:inherit;color:#14514b;background:#eef7f2;border:1px solid #97c2b9;border-radius:6px;padding:5px}
 .mapScroll button:disabled{background:#146052;color:white;opacity:1}
 @media(max-width:680px){
  .mapScroll thead{display:none}
+ .mapScroll .example{min-height:42px;width:100%;max-width:none;font-size:16px}
  .mapScroll tr:not([hidden]){display:grid;grid-template-columns:1fr auto;align-items:center;padding:8px;border-bottom:1px solid #b6c4bd}
  .mapScroll td{border:0;padding:4px}
  .mapScroll td:nth-child(3){grid-column:1/-1;color:#54716d}

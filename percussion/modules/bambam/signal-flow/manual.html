@@ -123,7 +123,7 @@ const letters='ABC',names=['Punch','Bass','Texture'],colour=['#f79a79','#f9c563'
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const index=Object.fromEntries(fields.map((f,i)=>[f.id,i]));
 let patch,values,routes,current='widen',edited=false,lane=1;
-const value=k=>k==='@stereoFX'&&twin()?'Stereo':values[index[k]],number=k=>parseFloat(value(k));
+const value=k=>k==='@stereoFX'&&lab()?(twin()?'Stereo':'Mono'):values[index[k]],number=k=>parseFloat(value(k));
 const nodes={};
 function define(id,title,part,text,keys,links,tip=''){
   nodes[id]={title,part,text,keys:keys.split(' ').filter(Boolean),links:links.split(' ').filter(Boolean),tip};
@@ -368,12 +368,13 @@ function select(id,key='',scroll=false,follow=true){
    item.querySelector('summary').focus({preventScroll:true});
  }
 }
-function load(i){
+function load(i,mode){
  patch=(i+patches.length)%patches.length;
  const p=patches[patch];
  closeSearch();
  routes=p.routes.map(r=>({...r}));
  values=p.values.slice();
+ experiment=Object.hasOwn(modes,mode)?mode:(values[index['@stereoFX']]==='Stereo'?'twin':'current');
  edited=false;
  $('#patch').value=patch;
  draw();select(current,'',false,view==='map');

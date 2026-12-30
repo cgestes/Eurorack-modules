@@ -193,7 +193,7 @@ replace('+.52*mc*c.m+returns;', '+.52*mc*c.m+returns+.84*subDelta*fundamental;')
 replace("button(118,41,8,'B sub','sub',tones[1]);",`if(matrix&&matrixStudy.voice==='mixer')pot(118,41,'1subLevel',tones[1]);
  else button(118,41,8,'B sub','sub',tones[1]);`);
 html=html.replaceAll('tones[owner(k)]','slotColor(k)').replaceAll('tones[owner(key)]','slotColor(key)');
-replace("const targets=groups.flat();",read('parameters.js'));
+replace("const targets=groups.flat();",'const presetExamples='+read('examples.json')+';\n'+read('parameters.js'));
 replace("function model(big){",`selectors.push({field:'stereoFX',label:'Stereo FX',section:'FX',choices:['Mono','Stereo'],tone:'#116053',help:defs['@stereoFX'].tip});
 function model(big){`);
 replace("selectors.forEach(({label,tone},i)=>add('switch'", "selectors.slice(0,3).forEach(({label,tone},i)=>add('switch'");

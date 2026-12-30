@@ -11,9 +11,9 @@ function balanceOf(a,b){
 function blendState(patch,i){
  const c=patch.channels[i];
  if(!blendMemory.has(c)){
-   const [dry,fold,grind]=c.levels.map((v,j)=>[c.direct,patch.send[i],c.grind][j]?v:0);
+   const [dry,fold,grind]=c.parkedFX||c.levels.map((v,j)=>[c.direct,patch.send[i],c.grind][j]?v:0);
    const dist=Math.max(fold,grind);
-   blendMemory.set(c,{mix:balanceOf(dry,dist),balance:balanceOf(fold,grind),trim:Math.max(dry,dist),fx:true});
+   blendMemory.set(c,{mix:balanceOf(dry,dist),balance:balanceOf(fold,grind),trim:Math.max(dry,dist),fx:!c.parkedFX});
  }
  return blendMemory.get(c);
 }
@@ -29,6 +29,7 @@ function applyBlend(i){
  // patches and the earlier dry-switch panels retain their original signal.
  if(i===1&&matrixStudy.voice==='mixer')c.subLevel??=subGain(c);
  c.levels=blendGains(blendState(p,i));
+ delete c.parkedFX;
  [c.direct,p.send[i],c.grind]=c.levels.map(Boolean);
 }
 function blendReadout(i){

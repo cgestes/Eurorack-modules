@@ -128,7 +128,24 @@ function initParameterMap(){
        const jack=document.createElement('small');jack.textContent='Jack · '+cv;
        location.append(jack);
      }
-     tr.insertCell().textContent=range;
+     const limits=tr.insertCell();
+     limits.textContent=range;
+     const pick=document.createElement('select');
+     pick.className='example';
+     pick.setAttribute('aria-label','Load example for '+label);
+     pick.add(new Option('Load example…',''));
+     const choices=presetExamples[key];
+     choices.forEach((slot,i)=>{
+       const mode=choices.length>1?(defs[key].options?.[i]??i+defs[key].min)+' · ':'';
+       pick.add(new Option(mode+slot+' '+soundNames[slot-1],slot));
+     });
+     pick.onchange=()=>{
+       if(!pick.value)return;
+       choose(+pick.value-1);
+       pick.value='';
+       $('#device').scrollIntoView({block:'center'});
+     };
+     limits.append(pick);
      tr.insertCell();
      if(levers.has(key)){
        tr.insertCell().textContent='Switch only';

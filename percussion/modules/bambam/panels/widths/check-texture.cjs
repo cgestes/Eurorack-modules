@@ -7,16 +7,22 @@ const file=path.resolve(__dirname,'../../../../prototypes/bambam-widths.html');
 const live=process.argv.includes('--live'),mobile=process.argv.includes('--webkit');
 const base=live?'https://cgestes.github.io/Eurorack-modules/prototypes/percussion/bambam-widths.html':pathToFileURL(file).href;
 const src=fs.readFileSync(file,'utf8').split('<script id="synth">')[1].split('</script>')[0];
-const {patchAt,renderMix,textureDefaults,firstTextureSound,soundNames,soundId,textureFrame}=Function(src+';return {patchAt,renderMix,textureDefaults,firstTextureSound,soundNames,soundId,textureFrame}')();
+const {patchAt,renderMix,textureDefaults,firstTextureSound,afterTexture,soundNames,soundId,textureFrame}=Function(src+';return {patchAt,renderMix,textureDefaults,firstTextureSound,afterTexture,soundNames,soundId,textureFrame}')();
 const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
 const effects=['filterType','material','modType','noiseSide','vary'];
 function audio(){
   assert.equal(firstTextureSound,128);
-  assert.equal(soundNames.length,140);
+  assert.equal(afterTexture,160);
+  assert.equal(soundNames.length,164);
+  const combinations=new Set(),ratios=new Set();
   const hits=new Set();
-  for(let i=128;i<140;i++){
+  for(let i=128;i<afterTexture;i++){
     const p=patchAt(i),q=p.channels[2];
-    assert.deepEqual(effects.filter(k=>q[k]),i<138?[effects[(i-128)>>1]]:effects);
+    if(i<140)assert.deepEqual(effects.filter(k=>q[k]),i<138?[effects[(i-128)>>1]]:effects);
+    if(q.modType){
+      combinations.add(q.modSource+'-'+q.modType);
+      if(q.modSource>=2)ratios.add(q.modSource+'-'+q.modRatio);
+    }
     const render=opts=>renderMix({...p,...opts},{captureLayers:true,cycle:true});
     const dry=render({textureBypass:true}),wet=render(),second=render({textureHit:1});
     hits.add(Buffer.from(wet.left.buffer).toString('base64'));
@@ -41,7 +47,22 @@ function audio(){
     assert.deepEqual(render().right,dry.right);
     assert.deepEqual(renderMix(patchAt(i),{cycle:true}).left,wet.left);
   }
-  assert.equal(hits.size,12);
+  assert.equal(hits.size,32);
+  assert.equal(combinations.size,12);
+  assert.equal(ratios.size,16);
+  for(let i=160;i<164;i++){
+    const p=patchAt(i),m=renderMix(p);
+    assert(m.left.every((x,j)=>Math.max(Math.abs(x),Math.abs(m.right[j]))<=.981));
+    assert(!hits.has(Buffer.from(m.left.buffer).toString('base64')));
+    hits.add(Buffer.from(m.left.buffer).toString('base64'));
+    if(i===163){
+      assert(p.stereoFX&&p.sagLink);
+      for(const k of effects){
+        const copy=patchAt(i);copy.channels[2][k]=0;
+        assert(!same(m.left,renderMix(copy).left),p.name+' inactive '+k);
+      }
+    }
+  }
   const p=patchAt(134),q=p.channels[2];
   const air=textureFrame(q,2910,80,1,0);
   let ll=0,lr=0,rr=0;
@@ -77,7 +98,7 @@ function audio(){
     modes.add(Buffer.from(w.left.buffer).toString('base64'));
   }
   assert.equal(modes.size,7);
-  console.log('12 distinct programs, five independent bypasses, variation, source isolation, seven materials, noise correlation and mono sums passed.');
+  console.log('36 distinct programs, 12 modulation combinations, 16 sine ratios, five independent bypasses, variation, source isolation, seven materials, noise correlation and mono sums passed.');
 }
 async function ui(){
   const browser=mobile?await webkit.launch():await chromium.launch({channel:'chrome',args:['--disable-audio-output']});
@@ -90,7 +111,7 @@ async function ui(){
     const control=label=>'#device .control[aria-label="'+label+'"]';
     await t.goto(base+'?texture=1&stereo=1&v='+Date.now()+'#forge-froide');
     await t.waitForSelector('#textureLab[open]');
-    assert.equal(await t.locator('#txPatch option').count(),12);
+    assert.equal(await t.locator('#txPatch option').count(),32);
     assert.equal(await t.locator('#txModules [aria-pressed=true]').count(),5);
     assert.equal(await t.getAttribute('#txFX','aria-pressed'),'true');
     const active=()=>t.evaluate(()=>[p.name,p.textureBypass||false,...p.channels.map(q=>q.material??0)]);
@@ -105,7 +126,7 @@ async function ui(){
     await press('#txFX');assert.equal(await t.evaluate(()=>p.stereoFX),false);
     await press('#txMono');assert.equal(await t.evaluate(()=>mono),true);
     await press('#txMono');
-    for(let i=128;i<140;i++){
+    for(let i=128;i<afterTexture;i++){
       await t.selectOption('#txPatch',String(i));
       assert.equal(await t.evaluate(()=>p.name),soundNames[i]);
       assert.equal(await t.locator('#txModules .active .txEnable').getAttribute('aria-pressed'),'true');
@@ -113,6 +134,9 @@ async function ui(){
     }
     await t.evaluate(()=>location.hash='machinerie');
     await t.waitForFunction(()=>p.name==='Machinerie'&&p.stereoFX&&$('#txPatch').value==='139');
+    await press('#txNext');assert.equal(await t.inputValue('#txPatch'),'140');
+    await t.selectOption('#txPatch','159');
+    assert.deepEqual(await t.evaluate(()=>[p.name,p.stereoFX,p.sagLink,...p.channels.map(q=>q.fxSide)]),['Broyage',true,76,41,68,92]);
     await press('#txNext');assert.equal(await t.inputValue('#txPatch'),'128');
     await t.selectOption('[data-tex="2filterType"]','4');
     await t.locator('[data-tex="2envAmt"]').fill('10000');

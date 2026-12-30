@@ -809,7 +809,7 @@ window.RACK_CATALOGUE = {
       "collection": "own",
       "stage": "panel",
       "desc": "A single percussion instrument with punch, bass, texture, two parallel distortion paths and stereo control.",
-      "rack": "One 64 HP front. The browser has 140 patches, including 12 Texture studies. Try Forge froide or Machinerie. The Teensy bank has 128 programs.",
+      "rack": "One 64 HP front. The browser has 164 patches, including 32 Texture studies and 4 Live patches. Find a preset for any control in the parameter map. The Teensy bank has 128 programs.",
       "next": "Dry-fit the screen, illuminated keys and plugs on the full-size template.",
       "hardware": "BB64-FP P1.2 is a single 64 HP faceplate for mechanical fit. Physical samples remain untested.",
       "goesWith": "A trigger source and stereo mixer",
