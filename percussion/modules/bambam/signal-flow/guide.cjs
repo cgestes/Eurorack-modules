@@ -1,5 +1,6 @@
 // Bundle the 64 HP manual from the player's actual panel labels, patch values and balances.
 // node guide.cjs --write   or   node guide.cjs   to check offline in Chrome.
+const {measurements,checkSag}=require('./verify.cjs');
 const {chromium}=require('playwright-core');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
@@ -15,10 +16,10 @@ async function collect(page){
     p=reference(0);
     const fields=mapRows().map(([id,section,label,where,range,,tip,cv])=>({id,section,label,where,range,tip,cv}));
     const patches=soundNames.map((name,i)=>{
-      p=reference(i);
+      p=reference(i);linkFracasPots(p);
       return {name,values:settings.map(format),routes:p.channels.map((_,j)=>({...blendState(p,j),on:p.on[j],level:p['abc'[j]][4]}))};
     });
-    return {fields,patches,law:splitGain.toString()};
+    return {fields,patches,driveProfiles,law:splitGain.toString()};
   });
 }
 (async()=>{
@@ -27,14 +28,23 @@ async function collect(page){
     const page=await browser.newPage({offline:true,viewport:{width:1540,height:970},deviceScaleFactor:1});
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
-    const {fields,patches,law}=await collect(page);
+    const {fields,patches,driveProfiles,law}=await collect(page);
     assert.equal(fields.length,120);
     assert.equal(patches.length,128);
     assert(patches.every(p=>p.values.every(v=>v&&!/undefined|NaN/.test(v))));
-    const html=read(path.join(__dirname,'manual.html')).replace('/*PLAYER_DATA*/',()=>{
-      const data=JSON.stringify({fields,patches}).replaceAll('<','\\u003c');
-      return law+'\nconst {fields,patches}='+data+';';
-    });
+    checkSag();
+    const study=measurements();
+    assert.equal(study.length,patches.length);
+    assert(study.every(row=>row.factory[1][1]===null));
+    assert.deepEqual(study[96].wet,Array(3).fill(study[96].wet[0])); // Warehouse 92, no local width
+    console.log('Factory patches with a changed centre under stereo distortion',study.filter(r=>r.factory[2][1]!=null).length);
+    const html=read(path.join(__dirname,'manual.html'))
+      .replace('/*DEPTH_JS*/',()=>read(path.join(__dirname,'depth.js')))
+      .replace('/*DEPTH_CSS*/',()=>read(path.join(__dirname,'depth.css')))
+      .replace('/*PLAYER_DATA*/',()=>{
+        const data=JSON.stringify({fields,patches,driveProfiles,study}).replaceAll('<','\\u003c');
+        return law+'\nconst {fields,patches,driveProfiles,study}='+data+';';
+      });
     if(write)fs.writeFileSync(target,html);
     else assert(read(target)===html,'Stale 64 HP guide. Run guide.cjs --write.');
 
@@ -201,6 +211,54 @@ async function collect(page){
     await page.reload();
     assert.equal(await page.evaluate(()=>patch),96);
     assert.equal(await page.getAttribute('#inspector','data-current'),'grind');
+    // Deep links open the exact balance measured by the offline listening study.
+    await page.goto(pathToFileURL(target).href+'#124/wet/stereo/twin/wet');
+    await page.waitForSelector('#depth .readings');
+    assert.match(await page.innerText('#depth tr.chosen'),/Stereo distortion.*-11.16/);
+    assert.match(await page.getAttribute('.study-links a','href'),/patch=124&route=twin&balance=wet/);
+    assert.equal(await page.evaluate(()=>gains(1)[0]),0);
+    for(const mode of ['current','hold','twin']){
+      await page.click('[data-experiment="'+mode+'"]');
+      const pairs=await page.locator('#depth .stage.lr').count();
+      assert.equal(pairs>1,mode==='twin');
+      const gain=await page.innerText('#depth [data-id="local"]');
+      assert.match(gain,mode==='hold'?/B 76%/:/B 0%/);
+    }
+    await page.click('[data-case=factory]');
+    assert.match(await page.innerText('#depth tr.chosen'),/-11.86/);
+    await page.click('.tabs [data-view=fold]');
+    for(const mode of ['Classic','Fonderie']){
+      await page.selectOption('[data-switch="@fonderie"]',mode);
+      for(const pos of ['Pre','Post','Band']){
+        await page.selectOption('[data-switch="@sagRoute"]',pos);
+        assert.equal(await page.locator('#depth [data-id=sag]').count(),1);
+        assert.equal(await page.locator('#depth .fork [data-id=sag]').count(),pos==='Band'?1:0);
+        const chain=await page.locator('#depth .flow>.stage').evaluateAll(ns=>ns.map(n=>n.dataset.id));
+        assert.equal(chain.indexOf('sag'),({Pre:1,Post:2,Band:-1})[pos]);
+      }
+    }
+    await page.click('.tabs [data-view=grind]');
+    for(const mode of ['Classic','Split']){
+      await page.selectOption('[data-switch="@splitGrind"]',mode);
+      assert.equal(await page.locator('#depth .flow>.stage').nth(1).getAttribute('data-id'),'sagG');
+      assert.equal(await page.locator('[data-switch="@sagRoute"]').count(),0);
+    }
+    await page.click('.tabs [data-view=stereo]');
+    assert.equal(await page.locator('#depth table').count(),0,'do not show measurements after a switch edit');
+    await page.click('#reset');
+    for(const width of [320,390,844,1390]){
+      await page.setViewportSize({width,height:844});
+      for(const view of ['a','b','c','fold','grind','output','stereo']){
+        await page.click('.tabs [data-view='+view+']');
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow '+view+' at '+width);
+        assert.doesNotMatch(await page.innerText('#depth'),/undefined|NaN/);
+      }
+    }
+    await page.click('.tabs [data-view=map]');
+    await page.click('#larger');
+    assert(await page.evaluate(()=>$('#drawing').clientWidth>$('.scroll').clientWidth));
+    await page.click('#fit');
+    assert(await page.evaluate(()=>$('#drawing').clientWidth===$('.scroll').clientWidth));
     assert.deepEqual(errors,[]);
     console.log(counts[0]+' blocks, '+counts[1]+' fields, 128 renders · Spread, Widen, FX, mono sums and A/B/C taps · offline Chrome passed');
   } finally {await browser.close()}

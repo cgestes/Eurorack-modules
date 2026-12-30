@@ -27,7 +27,7 @@ node percussion/modules/bambam/tests/check-plus.mjs
 node percussion/modules/bambam/panels/check.cjs
 ```
 
-For the 64 HP guide, edit `modules/bambam/signal-flow/manual.html`. Run these checks from the repository root with Chrome and `playwright-core`. The guide bundles patch values, control locations and the balance law from the current player. Omit `--write` to test the saved page without regenerating the HTML, PNG and A3 drawing.
+For the 64 HP guide, edit `modules/bambam/signal-flow/manual.html`, `depth.js` and `depth.css`. The generator probes the two SAG inputs and renders the 128 patches through the three paths from `modules/bambam/stereo/routes.cjs`. The listening page uses the same code. Run these checks from the repository root with Chrome and `playwright-core`. The guide bundles patch values, control locations and the balance law from the current player. Omit `--write` to test the saved page without regenerating the HTML, PNG and A3 drawing.
 
 ```sh
 node percussion/modules/bambam/panels/widths/build.mjs

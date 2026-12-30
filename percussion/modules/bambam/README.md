@@ -54,6 +54,41 @@ Trace B on three patches. **Reanimated** uses Widen with Stack at zero. **Scie c
 
 The local Drive shapes the centre and the stacked difference separately. B's optional vowel filters process the centre. Widen uses a copy of the dry source after any vowel and clean bass processing. Side Drive shapes only that copy. Sub Level adjusts the sine in Mid alone. The three types of Side contribution share a final bass cut and Width control. A hardware implementation needs to retain each stack's difference inside the voice DSP. The mono output taps alone cannot reconstruct Spread.
 
+### Inside the 64 HP signal path
+
+[Zoom the overview](../../prototypes/bambam-64-flow.html) or open an individual path. The drawings show the 48 kHz browser instrument. Jacks and CV are the hardware plan. The Teensy streaming filter and timing differ from the offline renderer.
+
+| Path | Follow this signal |
+|---|---|
+| [A · Punch](../../prototypes/bambam-64-flow.html#17/src0/a) | Trigger, sweep, wavetable, stacked heads, per-head pre-fold, local drive and envelope |
+| [B · Bass](../../prototypes/bambam-64-flow.html#93/spread/b) | Gap, glide, Spread, formants, B OUT, Clean Sub and the separate phase copy |
+| [C · Texture](../../prototypes/bambam-64-flow.html#26/shape2/c) | Metal and noise envelopes, rattle, close, choke and the two local Side paths |
+| [Fold](../../prototypes/bambam-64-flow.html#119/sag/fold) | Move SAG F to Pre, Post or Band. Band processes just the Focus or Bite boost before clipping. At zero Heat the Bite boost is zero. |
+| [Grind](../../prototypes/bambam-64-flow.html#124/sagG/grind) | SAG G stays on the summed mono input, before Classic rectification or Split's 52 Hz high-pass. |
+| [Output](../../prototypes/bambam-64-flow.html#124/width/output) | Dry, sine correction, return sum, FX Detune, Side filter, headroom and the stereo decoder |
+
+SAG amount and time are shared. Each active bus follows its own peak and envelope. Zero amount bypasses both. A silent return contributes nothing. The Fold lever never moves SAG G.
+
+### What changes if we widen earlier?
+
+[Compare the routing diagrams](../../prototypes/bambam-64-flow.html#124/local/stereo/hold/wet) · [Hear Chromium with B fully wet](https://cgestes.github.io/Eurorack-modules/prototypes/percussion/bambam-stereo.html?audio=phone&patch=124&route=hold&balance=wet)
+
+The **Stereo lab** measures one hit per route for all 128 patches and a second balance for the six listening examples. The last column measures the RMS of the waveform left after subtracting Current Mid, relative to Current Mid. Two sounds with the same level can still have a large waveform difference.
+
+| Chromium · B at full Dist | Side / Mid | Mid difference |
+|---|---:|---:|
+| [Current](../../prototypes/bambam-64-flow.html#124/wet/stereo/current/wet) | −10.61 dB | Reference |
+| [Parallel width](../../prototypes/bambam-64-flow.html#124/local/stereo/hold/wet) | −8.43 dB | Identical |
+| [Stereo distortion](../../prototypes/bambam-64-flow.html#124/wet/stereo/twin/wet) | −9.01 dB | −11.16 dB |
+
+For the 128 factory hits plus six fully wet examples, the worst Side energy through 240 Hz relative to total Mid was −118.76 dB for Current and Parallel width, and −118.02 dB for Stereo distortion. These are measurements of the 48 kHz floating-point renders before playback encoding. They test stereo bass leakage. A different Mid waveform can still change the sound of the bass.
+
+**Parallel width** is the smaller integration. Keep both local generators running when Dry reaches zero. Scale each voice's Spread and Widen by the largest of its Dry, Fold and Grind gains. Preserve the existing Mid, inserts, mono processors, two detectors and jacks. The centre matched sample for sample on all 128 patches. A setup option could retain Current as the default for existing patches.
+
+**Stereo distortion** changes timbre. It changed Mid on 93 of the 128 factory patches. The experiment feeds each send from the voice centre plus or minus its unison difference and phase copy. For B, make the send copy before Clean Sub and keep the dry copy after it. The direct Side gains still follow Dry. Run two F and two G chains with linked controls and independent SAG states. Average the two completed centre passes. Send the wet average to FX Detune and add the wet half-difference to Side. Keep the final high-pass and shared Width. Width at zero removes Side but leaves the new centre.
+
+The stereo test renders two complete passes offline. A live implementation could share the sources, envelopes and unison sums. Duplicate the nonlinear processing and its state, or provide matched analog channels. Check drive levels, detector balance, CPU and memory on the board with maximum stacks and both processors enabled. To keep the panel, a proposed mono insert would replace both sends for its voice equally on left and right, suppressing the internal width on those sends. The proposed F and G jacks would each carry the mean of their two channels. The listening experiment does not model those sockets.
+
 ### Physical panel
 
 **[64 HP faceplate and mechanical fit](hardware/Bambam-Face/README.md)** · [Print on A3](hardware/Bambam-Face/BB64-FP-P1.2-A3.pdf) · [Print on two A4 sheets](hardware/Bambam-Face/BB64-FP-P1.2-A4.pdf)

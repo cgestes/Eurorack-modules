@@ -79,6 +79,7 @@ summary b{font-size:13px}summary span,.where{font-size:12px}.field summary div{f
 .trace{padding-top:6px}.strip{gap:3px;margin:4px 0}.strip button{padding:2px 6px}.trace p{margin:3px 0}
 .tools .tag,h1 small{color:#37544b}.traceHead label{gap:4px}#detail .route{margin:7px 0}.keyhead{margin-top:11px}
 }
+/*DEPTH_CSS*/
 </style></head>
 <body>
 <header><nav>
@@ -88,10 +89,15 @@ summary b{font-size:13px}summary span,.where{font-size:12px}.field summary div{f
 <button id="prev" aria-label="Previous patch">‹</button><select id="patch" aria-label="Factory patch"></select><button id="next" aria-label="Next patch">›</button></div>
 <button id="reset">Reset</button><button id="print">Print</button></div></nav></header>
 <main>
-<div class="bar"><div class="legend"><span><i></i>Audio</span><span class="ctrl"><i></i>Control</span><span class="side"><i></i>Side</span><span>◉ &nbsp;Jack</span></div>
-<p>Select a block or jack to see its controls. Dim paths are idle in this patch.</p><span class="mobile">Swipe the diagram or pick a block below.</span></div>
+<div class="tabs" aria-label="Diagram views" role="group">
+<button data-view="map">Overview</button><button data-view="a">A · Punch</button><button data-view="b">B · Bass</button><button data-view="c">C · Texture</button><button data-view="fold">Fold</button><button data-view="grind">Grind</button><button data-view="output">Output</button><button data-view="stereo">Stereo lab</button>
+</div>
+<div class="bar"><div class="legend"><span><i></i>Mono</span><span class="side"><i></i>Side</span><span class="pair"><i></i>Stereo L/R</span><span class="ctrl"><i></i>Control</span></div>
+<div class="zoom"><button id="smaller" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit diagram">Fit</button><button id="larger" aria-label="Zoom in">+</button></div>
+<p id="hint">Select any stage to inspect its controls.</p></div>
 <article>
 <section class="sheet" aria-label="Signal diagram">
+<div id="depth" hidden></div>
 <div class="scroll"><svg id="drawing" viewBox="0 0 1140 816" role="group" aria-label="BAMBAM signal flow from trigger to stereo outputs"></svg></div>
 <div class="trace">
 <div class="traceHead">
@@ -104,13 +110,14 @@ summary b{font-size:13px}summary span,.where{font-size:12px}.field summary div{f
 <aside id="inspector" aria-label="Block inspector">
 <div class="search"><div class="overline">Control reference <span>120 settings</span></div>
 <select id="jump" aria-label="Choose a block"></select><input id="find" type="search" placeholder="Find a control or jack…" aria-label="Find a control or jack" autocomplete="off">
-<div id="matches" hidden></div></div><div id="detail"></div>
+<div id="matches" hidden></div></div><button id="return">↑ Back to diagram</button><div id="detail"></div>
 </aside>
 </article></main>
-<footer><span>64 HP player · Current routing. Jacks and CV show the proposed hardware. Changes here affect the drawing only.</span><b>MODUL.ARCORE &nbsp; / &nbsp; BB64</b></footer>
+<footer><span>64 HP browser player · Jacks and CV are hardware proposals. Stereo lab compares offline renders. Edits here change the diagram only.</span><b>MODUL.ARCORE &nbsp; / &nbsp; BB64</b></footer>
 <script>
 'use strict';
 /*PLAYER_DATA*/
+let view='map',experiment='current',zoom=0;
 const $=q=>document.querySelector(q);
 const letters='ABC',names=['Punch','Bass','Texture'],colour=['#f79a79','#f9c563','#7fd2c6'];
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -121,7 +128,7 @@ const nodes={};
 function define(id,title,part,text,keys,links,tip=''){
   nodes[id]={title,part,text,keys:keys.split(' ').filter(Boolean),links:links.split(' ').filter(Boolean),tip};
 }
-define('clock','Trigger & clock','01 / Timing','TRIG starts the three envelopes. VEL scales their levels together. CLOCK sets a quarter note. B Gap follows the beat while C Delay is in milliseconds. V/OCT sets B pitch, including the clean sine.','@bpm b1 c2','src0 src1 src2','With no clock, tempo comes from Setup. Double-tap Shape to reach it.');
+define('clock','Trigger & clock','01 / Timing','TRIG starts the three envelopes. VEL scales their levels together. CLOCK sets a quarter note. These jack functions are the hardware plan. B Gap follows the beat while C Delay is in milliseconds. V/OCT sets B pitch, including the clean sine.','@bpm b1 c2','src0 src1 src2','With no clock, tempo comes from Setup. Double-tap Shape to reach it.');
 for(let i=0;i<3;i++){
  const l=letters[i],v='abc'[i],keys=s=>s.split(' ').map(k=>i+k).join(' ');
  const gen=['Pitch sweeps down to the target note. Choose a wavetable and scan it through the attack. Stack adds symmetric detuned pairs around the centre oscillator.',
@@ -140,22 +147,23 @@ for(let i=0;i<3;i++){
  keys('mix balance levels.0 voiceOn fxOn')+' '+v+'4','tap'+i+' dry fold grind local','Try 100% Dist. The mono jack still carries the voice. Its local Widen and Spread drop to zero.'+(i===1?' The independent clean sine can stay in Mid.':''));
 }
 define('insert','A / B / C IN','03 / Audio inserts','Each mono input replaces only its corresponding internal source for Fold and Grind. Dry and the voice output keep the internal source. These are proposed switched sockets.','0mix 0balance 1mix 1balance 2mix 2balance','mix0 mix1 mix2 fold grind','Use an external mixer for a delay return. Patching into these inputs sends it through distortion again.');
-define('dry','Dry voices','04 / Direct','V carries three voice copies before dry gain. Each has its own Widen circuit. D carries the same voices after their individual dry gains to the centre mix. The mono jacks branch off earlier.','0mix 1mix 2mix 0levels.0 1levels.0 2levels.0','widen local sub mid','On B, Clean Sub replaces the lows of the dry source before Widen. The independent Sub Level adjustment is applied only in Mid.');
+define('dry','Dry voices','04 / Direct','V carries three voice copies before dry gain. Each has its own Widen circuit. D carries the same voices after their individual dry gains to the centre mix. The voice jacks branch off earlier.','0mix 1mix 2mix 0levels.0 1levels.0 2levels.0','widen local sub mid','On B, Clean Sub replaces the lows of the dry source before Widen. The independent Sub Level adjustment is applied only in Mid.');
 define('sub','Clean sub','05 / Bass anchor','The B sine follows pitch, glide, attack, decay, Level and ON. With Clean Sub enabled, Mid uses the high-passed difference between B and the sine, plus the sine at Sub Level.','1subLevel 1anchor b0 b4 1voiceOn','src1 tap1 mix1 mid','Sub Level affects Mid alone. The extra sine correction bypasses Widen, the effects and B OUT. It remains available at 100% Dist.');
 define('fold','Fold · Reanimator','04 / Parallel effects','Voices feed one moving folder. Classic bends the signal at moving thresholds. Fonderie uses a pitch-tracking ramp, then Bite and Heat. A 120 Hz high-pass pair precedes the return Level.','@fonderie f0 f1 f3 f2 f4 f5 r0 r1 r2 r3 r4 r5 @profile','sag fjack wet grind','The two modes share five physical shafts and one return Level. Alternate labels are listed below the active circuit.');
-define('grind','Grind','04 / Parallel effects','Classic uses rectification, resonant emphasis and clipping. Split separates Body from Teeth at the crossover. Both feed a 145 Hz high-pass pair before Grind Level.','@splitGrind g0 g1 g2 g3 g4 g5 h0 h1 h2 h3 h4','sag gjack wet fold','Grind has its own SAG follower at the input. The Fold route lever does not move it.');
-define('sag','SAG','04 / Dynamics','SAG amount and time control two independent followers. Positive amounts sustain a tail into drive. Negative amounts choke it. Zero bypasses both.','0+sag 0+sagUs @sagRoute','fold grind','Pre acts before Fold. Post is after folding and before drive. Band treats only Focus or Bite. Grind always receives its own SAG at the input.');
+define('grind','Grind','04 / Parallel effects','Classic uses rectification, resonant emphasis and clipping. Split separates Body from Teeth at the crossover. Both feed a 145 Hz high-pass pair before Grind Level.','@splitGrind g0 g1 g2 g3 g4 g5 h0 h1 h2 h3 h4','sagG gjack wet fold','Grind has its own SAG follower at the input. The Fold route lever does not move it.');
+define('sag','SAG · Fold','04 / Dynamics','SAG amount and time control two independent followers. Positive amounts sustain a tail into drive. Negative amounts choke it. Zero bypasses both.','0+sag 0+sagUs @sagRoute','fold grind','Pre acts before Fold. Post is after folding and before drive. Band treats only Focus or Bite. Grind always receives its own SAG at the input.');
+define('sagG','SAG · Grind','04 / Dynamics','Grind has a separate detector on the sum of its sends. It runs before Rectify in Classic and before the input high-pass in Split. The Pre / Post / Band switch only moves the Fold detector.','0+sag 0+sagUs','grind sag gjack','Time and amount are shared. Zero bypasses both detectors. A muted return cannot contribute to the output.');
 for(const [id,l,b,k] of [['fjack','F','Fold','f5'],['gjack','G','Grind','g5']]){
  define(id,l+' OUT · Mono','04 / Return jack','The '+b+' tap comes after its low cut and return Level, before the two returns combine. FX Detune and master Width are downstream.',k+' 0balance 1balance 2balance',b.toLowerCase()+' wet detune');
 }
 define('wet','FX returns','04 / Wet sum','Fold and Grind are parallel buses. Their mono returns add after their Level controls. The sum goes straight to Mid and separately to FX Detune.','f5 g5 s1','fold grind detune mid','The two processors interact with the voices sent into them. They do not feed one another.');
-define('mid','Mid · Centre','05 / Stereo mixer','Mid sums the three dry layers, the clean B correction and both mono returns. The mix is DC blocked and low-pass filtered. This is what remains when left and right are averaged.','0mix 1mix 2mix 1subLevel f5 g5','dry wet sub out','Mono check auditions the centre while preserving Width, Widen and Detune.');
-define('spread','Spread · Unison','05 / Stereo mixer','Each stack produces a centre signal and a separate difference signal (U). Spread pans the extra voices before local Drive. The difference between the two driven sides feeds the stereo mixer. On B this bypasses the vowel filters and clean sub.','0pan 1pan 2pan 0stack 1stack 2stack 0count 1count 2count 0cents 1cents 2cents','shape0 shape1 shape2 local widen','Stack at zero leaves nothing to pan. On C, Spread moves the resonators. At 100% Noise only Widen can create local width. Try B on 093 Scie circulaire with Widen at zero.');
-define('widen','Widen · Phase','05 / Stereo mixer','Each voice copy (V) passes through its own 150 Hz high-pass and phase shifter. Side Drive saturates the copy, then Widen sets its level. B uses the dry source after the optional vowel and clean bass processing. Sub Level changes Mid alone.','1widen 1sideDrive 0widen 0sideDrive 2widen 2sideDrive','dry spread local sub','Widen works with one oscillator or pure noise. Side Drive affects only the phase copy. Spread runs in parallel. Try 017 Reanimated with all three Stack settings at zero.');
+define('mid','Mid · Centre','05 / Stereo mixer','Mid sums the three dry layers, the clean B correction and both mono returns. The mix is DC blocked and low-pass filtered. This is what remains when left and right are averaged.','0mix 1mix 2mix 1subLevel f5 g5','dry wet sub out','The listening study’s Mono button auditions the centre without changing any width control.');
+define('spread','Spread · Unison','05 / Stereo mixer','Each stack produces a centre signal and a separate difference signal (U). Spread pans the extra voices before local Drive. Half the difference between the two driven sides feeds the stereo mixer. On B this bypasses the vowel filters and clean sub.','0pan 1pan 2pan 0stack 1stack 2stack 0count 1count 2count 0cents 1cents 2cents','shape0 shape1 shape2 local widen','Stack at zero leaves nothing to pan. On C, Spread moves the resonators. At 100% Noise only Widen can create local width. Try B on 093 Scie circulaire with Widen at zero.');
+define('widen','Widen · Phase','05 / Stereo mixer','Each mono voice copy (V) has its own 150 Hz high-pass pair and four all-pass stages. Side Drive saturates the copy, then Widen sets its level. B uses the dry source after the optional vowel and clean bass processing. Sub Level changes Mid alone.','1widen 1sideDrive 0widen 0sideDrive 2widen 2sideDrive','dry spread local sub','Widen works with one oscillator or pure noise. Side Drive affects only the phase copy. Spread runs in parallel. Try 017 Reanimated with all three Stack settings at zero.');
 define('local','Dry gain · Local Side','05 / Stereo mixer','Each voice has two independent sources of width. Its dry gain scales both Spread and Widen. The mixer combines these contributions from A, B and C with the FX difference.','0mix 1mix 2mix 0levels.0 1levels.0 2levels.0','spread widen mix0 mix1 mix2 width','At 100% Dist a voice loses both local paths. The combined effects can still create stereo through FX Detune.');
 define('detune','FX detune','05 / Stereo mixer','Two delayed copies of the combined returns run at opposite pitch offsets. Their difference joins Side. A short time offset still creates width at zero cents.','s1 f5 g5','wet width widen','At ±9 cents the copies are 18 cents apart. Voice Detune is a separate setting on the Voice page.');
 define('width','Width · Bass mono','05 / Stereo mixer','Spread, Widen and the FX difference meet here. The final Side high-pass rejects bass through 240 Hz and reaches its transition midpoint at 400 Hz. The player applies a shared headroom trim and Width before decoding left and right.','s0 s1 0widen 1widen 2widen 0pan 1pan 2pan','local spread widen detune out','Width at zero gives identical channels. Bass protection works even with Clean Sub off.');
-define('out','L/M + R · Stereo','06 / Output jacks','Patch both sockets for stereo. Left adds Side to Mid. Right subtracts it. With R empty, L/M is designed to give Mid alone. Mono check also auditions Mid.','s0 s1 1subLevel f5 g5','mid width tap0 tap1 tap2','A, B, C, F and G OUT are mono. Use L/M and R to hear Widen, Spread and the stereo effects.');
+define('out','L/M + R · Stereo','06 / Output jacks','Patch both sockets for stereo. Left adds Side to Mid. Right subtracts it. With R empty, L/M is designed to give Mid alone. In the listening study, Mono auditions Mid.','s0 s1 1subLevel f5 g5','mid width tap0 tap1 tap2','A, B, C, F and G OUT are mono. Use L/M and R to hear Widen, Spread and the stereo effects.');
 function rawGains(i){
  const r=routes[i], [d,fx]=splitGain(r.on&&r.level?r.trim:0,r.fx?r.mix:0);
  return [d,...splitGain(fx,r.balance)].map(n=>Math.round(n*1e8)/1e8);
@@ -230,9 +238,9 @@ function draw(){
  const label=(x,y,t)=>text(x,y,t,'code','start');
  const {mix,voices,f,g,wet,spread,widen,side}=state;
  const live=routes.map(r=>!!(r.on&&r.level)),dry=mix.some(g=>g[0]),local=spread||widen;
- const sub=live[1]&&number('1subLevel')>0;
+ const sub=live[1]&&value('1anchor')==='On'&&number('1subLevel')>0;
  const title=(x,y,w,t)=>label(x,y,t)+'<path d="M'+x+' '+(y+11)+'h'+w+'" stroke="#b1bab2" stroke-width="1.3"/>';
- s+=title(10,25,109,'01  TIMING')+title(140,25,334,'02  VOICES  /  MONO TAPS')+title(498,25,179,'03  MIXER  %')+title(709,25,417,'04  PARALLEL PATHS');
+ s+=title(10,25,109,'01  TIMING')+title(140,25,334,'02  VOICES  /  MONO TAPS')+title(498,25,179,'03  MIXER  %')+title(709,25,417,'04  PARALLEL PATHS  /  MONO');
  // Independent trigger and audio signals. Only dots indicate a branch.
  s+=edge('M104 218H119M119 92V344','ctrl',true,false)+dot(119,218,3,rust);
  s+=node('clock',8,218,96,108,text(48,25,'TRIG','head')+text(48,46,'VEL','code red')+text(48,70,'CLOCK','code red')+text(48,91,value('@bpm'),'note','middle',86));
@@ -245,24 +253,31 @@ function draw(){
    const l=letters[i],y=92+126*i,v='abc'[i],c=colour[i],on=live[i];
    s+=edge('M119 '+y+'H138','ctrl',on)+edge('M286 '+y+'H315','',on)+edge('M459 '+y+'H495','',on);
    s+=node('src'+i,140,y,146,84,box(1.2,1.2,143.6,29,c,3)+text(73,22,l+'   '+names[i].toUpperCase(),'head')+waveform(i,31,46)+text(73,74,value(i+'shape')+' · '+value(v+'0'),'note','middle',137),on);
-   s+=block('shape'+i,317,y,142,'Drive + env',value(i+'clip')+' · Level '+value(v+'4'),on,c);
+   s+=block('shape'+i,317,y,142,i===1&&number('1+formant')?'Drive · vowels':'Drive + env',value(i+'clip')+' · Level '+value(v+'4'),on,c);
    s+='<g class="'+(voices[i].spread?'':'faint')+'">'+text(221,y+67,l+' Spread','code t','end')+token(232,y+62,'U',true)+edge('M317 '+(y+19)+'H303v43H284','side')+'</g>';
    s+=dot(475,y)+edge('M475 '+y+'v56H455','',on)+jack('tap'+i,325,y+56,128,l+' OUT MONO',on);
    const fields=gains(i).map((n,j)=>text(27+j*55,30,n||'–','big')).join('');
    s+=node('mix'+i,506,116+102*i,164,74,fields+box(1.3,45,161.4,27.7,c,2)+text(82,64,l+'   '+(!on?'MUTED':routes[i].fx?'ON   /   FX':'DRY ONLY'),'code'),true);
  }
  s+='<text x="588" y="380" text-anchor="middle" class="code" style="fill:#fffefa">3 × 3   GAINS</text>';
- s+=jack('insert',498,430,180,'A / B / C  IN')+edge('M588 414V393')+text(693,435,'Replaces both effect feeds only','note','start');
- s+=edge('M680 92H718','',dry)+edge('M680 218H718','',f)+edge('M680 344H718','',g);
+ s+=jack('insert',498,430,180,'A / B / C  IN')+edge('M588 414V393')+text(693,435,'Proposed mono inputs · replace FX feeds only','note','start');
+ s+=edge('M680 92H718','',dry)+edge('M680 218H700','',f)+edge('M680 344H700','',g);
  s+=block('dry',720,92,177,'Dry × 3','Independent gains',dry)+edge('M897 92H960','',dry)+token(962,92,'D')+text(1021,97,'After gain','note','start');
  s+=edge('M809 124V151H960','',dry)+token(962,151,'V')+text(1021,156,'Before gain','note','start');
- s+=block('fold',720,218,177,'Fold',value('@fonderie')+' · '+value('f5'),f,'#c9862a');
- s+=block('grind',720,344,177,'Grind',value('@splitGrind')+' · '+value('g5'),g,'#c9862a');
  const sag=number('0+sag')!==0;
- s+=edge('M752 264V251','ctrl',sag)+edge('M752 298V310','ctrl',sag);
- s+=node('sag',720,281,177,34,text(88,22,'SAG  '+value('0+sag')+'  '+value('@sagRoute'),'code red','middle',166),sag);
+ const stage=(id,x,y,w,name,detail,on,accent=ink)=>node(id,x,y,w,68,
+   box(1,1,w-2,5,accent,2)+text(w/2,31,name,'head','middle',w-8)+text(w/2,53,detail,'note','middle',w-6),on);
+ const position=value('@sagRoute');
+ // F has one movable detector *inside* the processor. G is fixed in series.
+ const bypassF=!sag||position==='Band'&&value('@fonderie')==='Fonderie'&&!number('r4');
+ s+=node('fold',702,218,211,95,text(105,24,'Fold · '+value('@fonderie')+' '+value('f5'),'head','middle',201)+
+   text(105,45,bypassF?'Shape → drive':position==='Pre'?'SAG → shape → drive':position==='Post'?'Shape → SAG → drive':'SAG on '+(value('@fonderie')==='Classic'?'Focus':'Bite')+' branch','note'),f);
+ s+=node('sag',710,242,195,31,text(97,20,'SAG F · '+position+(bypassF?' · bypass':''),'code red','middle',188),!bypassF&&f);
+ s+=text(807,289,'SAG  '+value('0+sag')+'  ·  '+value('0+sagUs'),'code red','middle',220);
+ s+=stage('sagG',702,344,81,'SAG G',sag?'Input':'Bypass',g&&sag,rust)+edge('M783 344H802','',g);
+ s+=stage('grind',804,344,109,'Grind',value('@splitGrind')+' '+value('g5'),g,'#c9862a');
  for(const [id,y,name,on] of [['fjack',218,'F',f],['gjack',344,'G',g]]){
-   s+=edge('M897 '+y+'H980','',on)+dot(939,y)+edge('M939 '+y+'V281','',on,false);
+   s+=edge('M913 '+y+'H980','',on)+dot(939,y)+edge('M939 '+y+'V281','',on,false);
    s+=jack(id,982,y,138,name+' OUT MONO',on);
  }
  s+=dot(939,281)+edge('M939 281H965','',wet);
@@ -271,11 +286,11 @@ function draw(){
  // Mid and Side use independent copies. The sine correction enters Mid only.
  s+=token(14,521,'D')+token(14,562,'FX')+edge('M63 521H117V541','',dry,false)+edge('M63 562H117V541','',wet,false)+dot(117,541)+edge('M117 541H433','',dry||wet);
  s+=node('sub',147,582,222,44,text(111,28,'B · Sub level  '+(value('1subLevel').startsWith('Off')?'Off':value('1subLevel')),'head','middle',212),sub)+edge('M369 582H398V543','',sub)+dot(398,541);
- s+=block('mid',435,541,174,'Mid','Centre sum',dry||wet||sub);
- s+=edge('M609 541H910V580H946','',dry||wet||sub)+text(765,528,'M   /   CENTRE','code');
+ s+=block('mid',435,541,174,'Mid','Mono sum',dry||wet||sub);
+ s+=edge('M609 541H910V580H946','',dry||wet||sub)+text(765,528,'M   /   MONO CENTRE','code');
  const levels=(path,key)=>voices.map((v,i)=>letters[i]+' '+(v[path]?value(i+key):'–')).join('  ·  ');
  s+=token(14,646,'U')+edge('M63 646H96','side',spread);
- s+=block('spread',98,646,246,'Spread · Stack',levels('spread','pan'),spread,sea);
+ s+=block('spread',98,646,246,'Stack difference · Spread',levels('spread','pan'),spread,sea);
  s+=token(14,720,'V')+edge('M63 720H96','',widen);
  s+=block('widen',98,720,246,'Widen · Phase + drive',levels('widen','widen'),widen,sea);
  s+=edge('M344 646H373V683','side',spread,false)+edge('M344 720H373V683','side',widen,false)+dot(373,683,4,sea)+edge('M373 683H401','side',local);
@@ -285,17 +300,21 @@ function draw(){
  s+=edge('M591 683H632','side',local,false)+edge('M344 783H632V683','side',wet,false)+dot(632,683,4,sea)+edge('M632 683H666','side',wet||local);
  s+=text(487,772,'WET DIFFERENCE','code t')+text(778,637,'S   /   FILTERED SIDE','code t');
  s+=block('width',668,683,218,'Width  '+value('s0'),'Bass cut through 240 Hz',side,sea)+edge('M886 683H910V650H946','side',side);
- s+=node('out',948,615,177,151,text(88,23,'STEREO','code')+dot(29,52,10)+dot(29,52,5,'#fffefa')+text(48,58,'L/M = M + S','head','start')+dot(29,91,10)+dot(29,91,5,'#fffefa')+text(48,97,'R     = M − S','head','start')+text(88,134,'L/M alone = M','note'));
+ s+=node('out',948,615,177,151,'<path d="M12 16H43M12 21H43M133 16H165M133 21H165" stroke="#634586" stroke-width="2.4"/>'+text(88,23,'STEREO','code pair')+dot(29,52,10)+dot(29,52,5,'#fffefa')+text(48,58,'L/M = M + S','head','start')+dot(29,91,10)+dot(29,91,5,'#fffefa')+text(48,97,'R     = M − S','head','start')+text(88,134,'L/M alone = M','note'));
  $('#drawing').innerHTML=s;
  if(selected)$('#drawing [data-id="'+selected+'"]')?.focus({preventScroll:true});
+ drawDepth(state);
  $('#status').textContent=(edited?'Edited · ':'')+patches[patch].name+'   /   '+value('@bpm')+'   /   '+(side?'Stereo':'Centre only');
 }
+/*DEPTH_JS*/
 function field(k,open){
  const f=fields[index[k]];
  const content=f.cv?'<span class="cv">CV · '+esc(f.cv)+'</span>':'';
  let where=f.where;
  if(/^[012]/.test(k)&&!k.includes('+sag')&&!where.includes('pot')&&!where.includes('key')&&k!=='1subLevel'&&k!=='1anchor')where='Edit '+letters[+k[0]]+' · '+where;
  let tip=f.tip;
+ if(held()&&k.endsWith('widen'))tip='Parallel width applies the active route trim to the phase copy. This keeps local width at full Dist.';
+ if(twin()&&k.endsWith('widen'))tip='The dry copy follows Dry. The sends use a separate phase copy before the processors and before B’s Clean Sub.';
  if(k.endsWith('scan.target')&&value(k[0]+'shape')==='Brown Noise')tip='Brown Noise scans its own frames. This target becomes active when you change source.';
  return '<details class="field" data-key="'+k+'" '+(open?'open':'')+'><summary><div><b>'+esc(f.label)+'</b><span>'+esc(value(k))+'</span><em>+</em></div><div class="where">'+esc(where)+' '+content+'</div></summary><span class="range">'+esc(f.range)+'</span><p>'+esc(tip)+'</p></details>';
 }
@@ -308,13 +327,13 @@ function sliders(i){
  return '<div class="move">'+slide('mix','Dry / Dist')+slide('balance','Fold / Grind')+'<small id="gains">'+esc(readout(i))+'</small></div>';
 }
 function select(id,key='',scroll=false,follow=true){
- const n=nodes[id];
+ const n=describe(id);
  current=id;
  $('#jump').value=id;
  $('#inspector').dataset.current=id;
  if(follow&&/^(src|shape|tap|mix)[012]$/.test(id)){lane=+id.at(-1);trace()}
  if(follow&&/^[012](pan|widen|sideDrive)$/.test(key)){lane=+key[0];trace()}
- for(const el of document.querySelectorAll('#drawing [data-id]')){
+ for(const el of document.querySelectorAll('#drawing [data-id],#depth [data-id]')){
    const active=el.dataset.id===id;
    el.classList.toggle('active',active); el.setAttribute('aria-pressed',active);
  }
@@ -327,11 +346,15 @@ function select(id,key='',scroll=false,follow=true){
  const hasSliders=id.startsWith('mix');
  const title=(t,num)=>'<div class="keyhead"><small>'+t+'</small><small>'+num+'</small></div>';
  const render=list=>'<div class="fields">'+list.map(k=>field(k,k===key)).join('')+'</div>';
- const links=n.links.map(k=>'<button data-go="'+k+'">'+nodes[k].title+' →</button>').join('');
+ const links=n.links.map(k=>'<button data-go="'+k+'">'+describe(k).title+' →</button>').join('');
+ // The selected voice's settings come first when a stage spans all voices.
+ if(['spread','widen','local','dry'].includes(id)){
+   keys=keys.slice().sort((a,b)=>Number(b[0]==lane)-Number(a[0]==lane));
+ }
  const panel=$('#detail');
  panel.innerHTML='<div class="overline">'+n.part+'</div><h2>'+n.title+'</h2><p>'+n.text+'</p>'+
    (hasSliders?sliders(+id.at(-1)):'')+(n.tip?'<div class="route">'+n.tip+'</div>':'')+
-   title('Controls · '+patches[patch].name,keys.length)+render(keys)+(other.length?title('Other switch position',other.length)+render(other):'')+
+   inspectLinks(id)+title('Controls · '+patches[patch].name,keys.length)+render(keys)+(other.length?title('Other switch position',other.length)+render(other):'')+
    title('Follow the signal','↗')+'<div class="links">'+links+'</div>';
  panel.scrollTop=0;
  if(scroll&&matchMedia('(max-width:1170px)').matches)$('#inspector').scrollIntoView({block:'start'});
@@ -349,9 +372,9 @@ function load(i){
  values=p.values.slice();
  edited=false;
  $('#patch').value=patch;
- draw();select(current);
+ draw();select(current,'',false,view==='map');
 }
-$('.pick').onclick=e=>{if(e.target.dataset.lane){lane=+e.target.dataset.lane;trace()}};
+$('.pick').onclick=e=>{if(e.target.dataset.lane){lane=+e.target.dataset.lane;trace();select(current,'',false,false)}};
 $('#chain').onclick=e=>{if(e.target.dataset.go)select(e.target.dataset.go,'',true)};
 $('#sweep').oninput=e=>{
  const i=lane,v=+e.target.value;
@@ -417,8 +440,7 @@ $('.search').onkeydown=e=>{
  if(e.key==='ArrowUp'&&!matches.hidden){e.preventDefault();(e.target.previousElementSibling?.matches('button')?e.target.previousElementSibling:find).focus()}
 };
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.search'))closeSearch()});
-const [slot,initial]=location.hash.slice(1).split('/');
-if(Object.hasOwn(nodes,initial))current=initial;
-load(+slot>0&&+slot<=patches.length&&Number.isInteger(+slot)?+slot-1:16);
+openGuide();
+window.addEventListener('hashchange',openGuide);
 </script>
 </body></html>

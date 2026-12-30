@@ -5,67 +5,12 @@ const {execFileSync}=require('node:child_process');
 const pages=path.resolve(__dirname,'../../../prototypes');
 const deployed=path.resolve(pages,'../../rack/prototypes/percussion');
 const name='bambam-stereo.html',reel='media/bambam-stereo.m4a';
-const raw=fs.readFileSync(path.join(pages,'bambam-widths.html'),'utf8').split('<script id="synth">')[1].split('</script>')[0];
-const api=code=>Function(code+';return {patchAt, render, renderMix, spread, matrix, rate}')();
-const main=api(raw);
-assert.equal(main.rate,48000);
-function change(src,from,to){
- assert(src.includes(from)&&src.indexOf(from)===src.lastIndexOf(from),'Review hook '+from);
- return src.replace(from,to);
-}
-// Hold the gain on BOTH direct side components at the route trim, independently of the wet balance.
-// For this test use the active route maximum at the selected balance.
-let pre=change(raw,'const [sa,sb,sc]=p.muteSide?[]:p.channels.map(layerSide);',`
- const [la,lb,lc]=[Math.max(ma,xa,ga),Math.max(mb,xb,gb),Math.max(mc,xc,gc)];
- const [sa,sb,sc]=p.muteSide?[]:p.channels.map(q=>layerSide({...q,direct:true,levels:[100]}));`);
-pre=change(pre,'q.stack&&q.direct','q.stack');
-pre=change(pre,'.93*ma*a.s+.84*mb*bass.s+.52*mc*c.s','.93*la*a.s+.84*lb*bass.s+.52*lc*c.s');
-for(const c of 'abc')pre=change(pre,'*m'+c+'*s'+c+'(', '*l'+c+'*s'+c+'(');
-const hold=api(pre);
-// Independent left and right passes: add/subtract per-voice unison difference and phase side
-// into the sends *only*, before the unchanged SAG/shape/drive/return path. Use B before sine correction.
-let lr=change(raw,'const [sa,sb,sc]=p.muteSide?',`
- const [wa,wb,wc]=p.channels.map(q=>layerSide({...q,direct:true,levels:[100]}));
- const [sa,sb,sc]=p.muteSide?`);
-lr=change(lr,'const rawF=xa*a.m+xb*srcB+xc*c.m;',`
- const L=p.sign;
- const Afx=a.m+L*(a.s+(wa?wa(a.m):0));
- const Bfx=bass.m+L*(bass.s+(wb?wb(bass.m):0));
- const Cfx=c.m+L*(c.s+(wc?wc(c.m):0));
- const rawF=xa*Afx+xb*Bfx+xc*Cfx;`);
-lr=change(lr,'const inputG=ga*a.m+gb*bass.m+gc*c.m;', 'const inputG=ga*Afx+gb*Bfx+gc*Cfx;');
-const stereo=api(lr);
-const combine=(a,b,f)=>Float32Array.from(a,(v,i)=>f(v,b[i]));
-const avg=(a,b)=>combine(a,b,(x,y)=>(x+y)*.5);
-const diff=(a,b)=>combine(a,b,(x,y)=>x-y);
-const rms=a=>Math.sqrt(a.reduce((s,v)=>s+v*v,0)/a.length);
-const dB=(a,b)=>20*Math.log10(rms(a)/rms(b));
-const round=v=>Number.isFinite(v)?+v.toFixed(2):null;
-function twin(p){
- const l=stereo.render({...p,sign:1}),r=stereo.render({...p,sign:-1});
- const audio=avg(l.audio,r.audio),send=avg(l.send,r.send);
- const local=combine(l.send,r.send,(x,y)=>(x-y)*.5);
- if(l.localSide)for(let i=0;i<local.length;i++)local[i]+=l.localSide[i];
- const wide=main.spread(send,p.stereo[1],l.unison,local);
- return {audio,...main.matrix(audio,wide,p.stereo[0])};
-}
-function forceWet(p,j){
- const q=p.channels[j],f=p.send[j]?q.levels[1]:0,g=q.grind?q.levels[2]:0,d=q.direct?q.levels[0]:0,
- wet=Math.max(f,g),trim=Math.max(d,wet);
- assert(wet);
- if(j===1)q.subLevel??=d;
- q.direct=false;q.levels=[0,f*trim/wet,g*trim/wet];
-}
+const {main,compare,forceWet,examples,change}=require('./routes.cjs');
 const parts=[],samples=[];
 function pack(p,id,wet,full,channels){
- const variants=[main.renderMix(p),hold.renderMix(p),twin(p)];
- const base=variants[0].audio;
- assert.deepEqual(base,variants[1].audio);
+ const variants=compare(p);
  const peak=variants.reduce((a,v)=>Math.max(a,...[v.left,v.right].map(buf=>buf.reduce((pk,x)=>Math.max(pk,Math.abs(x)),0))),0);
  const sets=variants.map(v=>{
-   const m=avg(v.left,v.right);
-   assert(rms(diff(m,v.audio))<1e-7);
-   const ratio=dB(v.side,v.audio),delta=dB(diff(v.audio,base),base);
    const n=v.audio.length;
    const mid=Buffer.alloc(n*2),side=Buffer.alloc(n*2),stereo=Buffer.alloc(n*4);
    for(let j=0;j<n;j++){
@@ -87,14 +32,14 @@ function pack(p,id,wet,full,channels){
      if(!channels.has(s))channels.set(s,channels.size);
      return channels.get(s);
    });
-   return {ratio:round(ratio),delta:round(delta),pcm};
+   return {ratio:v.ratio,delta:v.delta,pcm};
  });
  assert.equal(sets[0].pcm[0],sets[1].pcm[0]);
  if(id===97)assert.deepEqual(sets,[sets[0],sets[0],sets[0]]);
  return {id,name:p.name,bank:wet===2?'Hats':id<=96?'Frenchcore':id<=112?'Gabber':'Brostep',
    n:wet===1?'B':'C',bpm:p.bpm,width:p.stereo[0],sets};
 }
-for(const [id,wet] of [[124,1],[86,1],[26,2],[93,1],[97,1],[113,1]]){
+for(const [id,wet] of examples){
  const p=main.patchAt(id-1),channels=new Map();
  const pair=[pack(p,id,wet,false,channels)];
  forceWet(p,wet);

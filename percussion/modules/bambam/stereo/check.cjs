@@ -166,6 +166,10 @@ async function checkPhoneSession(browser){
    await page.tap('#play');
    // The direct phone link must work without creating any Web Audio context.
    await page.addInitScript(()=>{window.AudioContext=window.webkitAudioContext=undefined});
+   await page.goto(href+'?audio=phone&patch=93&route=twin&balance=factory');
+   assert.deepEqual(await page.evaluate(()=>[get().id,mode,wet,playing,starting]),[93,2,0,false,false]);
+   await page.goto(href+'?audio=phone&patch=26&route=hold&balance=wet');
+   assert.deepEqual(await page.evaluate(()=>[get().id,mode,wet,playing,starting]),[26,1,1,false,false]);
    await page.goto(href+'?audio=phone');
    await page.tap('#play');
    await phoneReady();

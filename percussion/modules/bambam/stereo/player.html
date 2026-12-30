@@ -86,7 +86,12 @@ let patch=0,wet=1,mode=0,mon=0,ac,main,bus=null,playing=false,stamp=0,animation,
 // Use the media element on iOS, including iPad's desktop browser mode.
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||
   (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const audioChoice=new URLSearchParams(location.search).get('audio');
+const params=new URLSearchParams(location.search),audioChoice=params.get('audio');
+// Open a measured signal-guide example without auto-playing a different patch
+// while the browser is still reading the embedded samples.
+const requested=Number(params.get('patch'));
+if(params.get('balance')==='factory')wet=0;
+mode=Math.max(0,['current','hold','twin'].indexOf(params.get('route')));
 let usePhone=audioChoice==='phone'||(ios&&audioChoice!=='web');
 let mediaURL,watch,attempt=0,starting=false;
 function addPatch(pair,channels){
@@ -96,7 +101,8 @@ function addPatch(pair,channels){
    data.push(part);
  }
  $('#patch').add(new Option(String(p.id).padStart(3,'0')+' · '+p.name,index));
- if(index===0){
+ if(!pcm&&(!requested||p.id===requested)){
+   patch=index;$('#patch').value=String(patch);
    decode();size();paint();
    $('#play').disabled=$('#patch').disabled=$('#engine').disabled=false;
  }
@@ -259,5 +265,12 @@ document.addEventListener('keydown',e=>{if(e.repeat||e.target.matches('input,sel
 addEventListener('resize',size);
 </script>
 <!-- PATCHES -->
-<script>$('#loading').hidden=true</script>
+<script>
+// Fall back to Chromium for an unknown patch ID.
+if(!pcm){
+ decode();size();paint();
+ $('#play').disabled=$('#patch').disabled=$('#engine').disabled=false;
+}
+$('#loading').hidden=true
+</script>
 </html>
