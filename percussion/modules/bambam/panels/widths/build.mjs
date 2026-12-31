@@ -31,7 +31,7 @@ replace('<button id="print">Print 1:1</button>',`<button id="print">Print 1:1</b
 replace('const drag={c,pos,y:e.clientY,origin:e.clientY,moved:false};',
   'const drag={c,pos,x:e.clientX,y:e.clientY,moved:false,sideways:false};');
 replace('if(!drag.moved&&Math.abs(drag.origin-e.clientY)<3)return;',`if(!drag.moved){
-   const dx=document.documentElement.classList.contains('stage')?Math.abs(e.clientX-drag.x):0;
+   const dx=(e.currentTarget===values||document.documentElement.classList.contains('stage'))?Math.abs(e.clientX-drag.x):0;
    const dy=Math.abs(e.clientY-drag.y);
    if(Math.max(dx,dy)<3)return;
    drag.sideways=dx>dy;
@@ -300,6 +300,13 @@ replace("mono=!mono;e.currentTarget.setAttribute", "mono=!mono;if(matrixActive()
 replace('else {edit=i;selectBank(bank)}','else {edit=i;selectBank(matrixActive()&&(bank===0||bank===5)?1:bank)}');
 replace('function dialState(c){', 'function dialState(c){\n if(wiper(c))return {...defs[c.key],v:wiperValue(c.key),unit:resolution(c.key),text:wiperText(c.key)};');
 replace("const rotation=key=>'rotate('+(position(key)*282-141)", "const rotation=key=>'rotate('+(physicalPosition(key)*282-141)");
+// Touch the actual M value without stealing pickup from its absolute shaft.
+replace('return el?m.controls[+el.dataset.n]:null;',`const c=el&&m.controls[+el.dataset.n];
+ return c?.dial==='macro'&&el.closest('#readerMacros')?{...c,screen:true}:c;`);
+replace("e.target.closest('.control'):device;", "e.target.closest('.control'):e.currentTarget;");
+replace("c.dial==='macro'?shafts[c.slot-pageSize]", "c.dial==='macro'?(c.screen?position(assigned(c)):shafts[c.slot-pageSize])");
+replace("if(c.dial==='macro'){\n   const v=shaftValue", "if(c.dial==='macro'&&!c.screen){\n   const v=shaftValue");
+replace("if(c.dial==='macro'){\n     movePot", "if(c.dial==='macro'&&!c.screen){\n     movePot");
 replace('c.dial?d.v:position(c.key);','c.dial?d.v:physicalPosition(c.key);');
 replace('const k=assigned(c),before=get(k);','const k=assigned(c),before=get(k);\n   if(c.dial)holdWiper(k);');
 replace("else if(c.dial==='macro'||Math.round(v)!==get(c.key))", "else if(c.dial==='macro'||wiper(c)||Math.round(v)!==get(c.key))");
@@ -312,10 +319,9 @@ replace(`data-type="'+type+'" tabindex=`, `data-type="'+type+'" data-d="'+d+'" t
 // Leave the value ring at the same radius around either encoder cap.
 replace("svg+=circ(.3,.6,5.3,", "svg+='<g transform=\"scale('+(d/10)+')\">'+circ(.3,.6,5.3,");
 replace("svg+=txt(0,1.06,c.slot+1,3.15,color);", "svg+='</g>'+txt(0,1.06,c.slot+1,3.15,color);");
-replace('matrixTransform(trace.getScreenCTM().inverse())',"matrixTransform((trace.querySelector('.plotArea')||trace).getScreenCTM().inverse())");
-replace('if(!trace||e.button!==0||scrub)return;', "if(!trace||e.button!==0||scrub||(matrixActive()&&!e.target.closest('.plotArea')))return;");
-replace('hoverTime=trace?timeAt(e,trace):null;', "hoverTime=trace&&(!matrixActive()||e.target.closest('.plotArea'))?timeAt(e,trace):null;");
-replace('if(interactive)s+=rect(0,0,760,432,', 'if(interactive&&!matrixActive())s+=rect(0,0,760,432,');
+// Make the top assignment strip and the gaps between labels tappable.
+replace('if(interactive)s+=rect(0,0,760,432,', `if(interactive&&matrixActive())s+=rect(0,0,760,macroHeight,'transparent');
+ if(interactive&&!matrixActive())s+=rect(0,0,760,432,`);
 replace('aria-label="BAMBAM Core and Fracas faceplate"', 'aria-label="BAMBAM \' +face.hp+\' HP"');
 replace("svg+=MA.scale(d,c.dial==='macro'||key.includes('levels.'));",
  "svg+=m.config?.flow==='matrix'?faceScale(c):MA.scale(d,c.dial==='macro'||key.includes('levels.'));");
@@ -405,10 +411,11 @@ insert('function defaultHint(){','function choose(n){',pair+read('layouts.js')+r
 replace("let sagPots=new URLSearchParams(location.search).get('fracas')!=='24';","const sagPots=true;");
 replace("$(large?'#device .screen':'.scope .screen').innerHTML=scopeMarkup(true);",
   "const data=scopeMarkup(true);\n for(const el of document.querySelectorAll('#device .screen,.scope .screen'))el.innerHTML=data;");
-insert('function setSize(big){',"$('#nextView').onclick",'');
-replace("$(large?'#device .trace':'.scope .trace').cloneNode(true)","($('#device .trace')||$('.scope .trace')).cloneNode(true)");
-replace('scrub={host,id:e.pointerId','scrub={host,panel:trace.closest(\'article\')||host,id:e.pointerId');
-replace("const trace=host.querySelector('.trace');","const trace=scrub.panel.querySelector('.trace');");
+insert('#reader{border:none;', '@media(max-width:600px){',read('reader.css'));
+replace('#size button,#reader button{','#size button{');
+replace(' #reader{padding:7px}', '');
+insert('<dialog id="reader"', '<dialog id="number"',read('reader.html'));
+insert('function setSize(big){','function refresh(',read('reader.js')+'\n');
 insert('function printModels(){','function printSheets(){',
  "function printModels(){return (matrixActive()?[matrixStudy]:solo===42?arrangements.map(at42):coreStudies).map(s=>[layout(s),0,s.title])}\n");
 replace("const trace=$('#sheet .trace');\n if(trace)refreshCursor(trace,cursor);","for(const t of document.querySelectorAll('#sheet .trace'))refreshCursor(t,cursor);");

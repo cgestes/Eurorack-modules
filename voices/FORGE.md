@@ -308,7 +308,11 @@ The note, gate, bar number and step follow playback. While stopped, the display 
 | CV | Patched destinations, sources and signed depths. Marks show the base and moving settings. When there are more than five, touch the control you want to inspect. |
 | Routes | MOD shows the second phase send on the centre voice, relative to 5 radians. RES measures the wet return. AB shows operator contribution and TONE shows the change through EQ or VCF. DRIVE measures the change in the signal caused by saturation. NOISE measures the source before routing. The bars sample every eighth frame and show activity even when a downstream stage cuts the sound. |
 
-Tap the glass or **Expand screen**. On Voice and Stages, tap or drag the plot to freeze the displayed samples and read time and amplitude. Use the arrow keys to step one reading, Shift for ten. Press Enter or Release to resume. The cursor measures a 21.33 ms window. Audio and the sequencer continue during inspection.
+Tap the glass or **Expand screen** to play from the display. Slide a value up or right to increase it, down or left to decrease it. Tap it for its push action. Hold **PLAY** to assign favourites. Hold **SHIFT** or tap to latch the fourth value’s alternate setting. The page keys and routing switches remain in place as you work.
+
+Slide any meter on **Levels** to set its fader, a wave on **Waves** to shape it, or the **EQ** curve to move the frequency. On **CV**, drag a row to change depth or tap it to edit the patch. On **Routes**, drag a row to change the value shown beside the route.
+
+On Voice and Stages, tap or drag the plot to freeze the displayed samples and read time and amplitude. Use the arrow keys to step one reading, Shift for ten. Press Enter or Release to resume. The cursor measures a 21.33 ms window. Audio and the sequencer continue during inspection.
 
 **Jacks** run left to right from pitch, gate, Strike, external audio and Choke through thirteen CV inputs to the three gold outputs. A SHP, B SHP and PM W patch Shape A, Shape B and PM Wave separately. Tap a jack to choose its simulated connection. Upper, Sub and Mix select listening taps. Mix plays the complete Forge voice. Press that output again for the rack with BAMBAM. Right-click a parameter or use **+ CV** for other simulated destinations. These extra virtual routes can exceed the physical input count.
 

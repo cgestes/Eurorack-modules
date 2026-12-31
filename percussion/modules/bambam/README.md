@@ -159,6 +159,8 @@ BB64-FP P1.2 has the original 99 control positions. The browser study now has 10
 
 The three voices and both effects share one panel. M1–M4 and the four encoders line up with the waveform display. Shift reaches the fifth parameter. Follow each coloured strip down to Dry / Dist, Fold / Grind and its ON and FX keys. The letters beside the display select a voice for editing. Sub Level, FX Detune, Width and Mono sit together under the processors. The clean B sine stays available with Dry / Dist fully wet. Press Shape twice for Setup on A or B, or three times on C. [The parameter map](../../prototypes/bambam-widths.html#parameters) covers 135 assignable settings and four switches. The 29 sockets form two staggered rows. [Balance law and hardware notes](panels/README.md#blend-at-64-hp)
 
+**Play from the display.** Tap the glass to open the touchscreen. Drag a value up or right to increase it, down or left to decrease it. Edit M1–M4 directly on the top row. The physical pots retain their positions until pickup. Use the coloured voice keys and page keys to change the bottom row. Tap a Tune value for numeric entry. Hold a bottom value, release, then tap a destination to assign a macro. Drag the waveform to measure time. Tap the cursor to release it.
+
 **Delay is external.** Use A, B, C, F or G OUT to feed a delay and mix the repeats alongside the stereo output. [Try the Dub Tail patch](panels/README.md#external-delay). C Delay still sets when the texture starts.
 
 The earlier names Core and Fracas refer to sections of BAMBAM and to the original bench projects. The linked designs below document those prototypes.

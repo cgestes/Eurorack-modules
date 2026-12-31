@@ -178,9 +178,12 @@ async function screenTest(page,url){
  for(const key of Object.keys(defaults))await page.locator('#route-'+key+' button').nth(1).tap();
  await page.waitForFunction(()=>!info.routing.moving&&String(info.routing.sends)==='1,0,1,0,0,1,1,0,1,0,1,0');
  assert.match(await page.getAttribute('#scopeLarge','aria-label'),/ring Series.*drive Before Tone.*noise A phase/);
+ const pathKey=dialog.locator('[data-key=pagePATH]'),before=await pathKey.boundingBox();
  await page.tap('#scopeView');
- assert.equal(await dialog.locator('#routeBar').count(),0);
+ assert.equal(await dialog.locator('#routeBar button:visible').count(),18);
+ assert.deepEqual(await pathKey.boundingBox(),before,'Keep the page keys fixed when the view changes');
  await page.tap('#scopeClose');
+ await dialog.locator('#routeBar').waitFor({state:'detached'});
  await page.tap('#toGraph');
  assert.equal(await page.locator('#routeBar button:visible').count(),18);
  assert(await page.evaluate(()=>playing.node===screenPlayer));

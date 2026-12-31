@@ -1205,11 +1205,15 @@ async function matrixShift(page,board,part){
   const bottom=await matrix.locator('.encoderRow').boundingBox();
   assert(Math.abs(top.width-rect.width)<1&&Math.abs(bottom.width-rect.width)<1);
   assert(top.y+top.height<=rect.y+1&&rect.y+rect.height<=bottom.y+1);
-  await page.mouse.click(rect.x+rect.width/2,rect.y+rect.height/3);
-  assert(await page.evaluate(()=>Math.abs(cursor/duration()-.5)<.01));
-  for(const band of [top,bottom]){
+  await page.mouse.move(rect.x+rect.width/4,rect.y+rect.height/3);
+  await page.mouse.down();
+  await page.mouse.move(rect.x+rect.width/2,rect.y+rect.height/3);
+  await page.mouse.up();
+  assert(await page.evaluate(()=>!$('#reader').open&&Math.abs(cursor/duration()-.5)<.01));
+  for(const band of [top,rect,bottom]){
     await page.mouse.click(band.x+band.width/4,band.y+band.height/2);
-    assert(await page.evaluate(()=>Math.abs(cursor/duration()-.5)<.01));
+    assert(await page.evaluate(()=>$('#reader').open&&Math.abs(cursor/duration()-.5)<.01));
+    await page.click('#shut');
   }
   await matrixShift(page,board,part);
   await grip('blend');

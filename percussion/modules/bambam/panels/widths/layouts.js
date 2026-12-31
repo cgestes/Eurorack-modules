@@ -341,7 +341,7 @@ function initStudy(){
    $('#finishes').hidden=!matrixActive();
    $('#scaleNote').hidden=matrixActive();
    syncWeave();
-   $('#strike').hidden=$('#scopeHit').hidden=matrixActive();
+   $('#strike').hidden=matrixActive();
    $('#lesson p').textContent=matrixActive()?'Hold an encoder, release it, then press 1–4 to assign M1–M4. Shift cancels. Follow the arrow on the screen to pick up the value.':lesson;
    $('#assign p').textContent=matrixActive()?'Use the parameter map to assign any sound control to M1–M4 or Play. Shift + 4 reaches the fifth Play assignment. Both sets are saved in this browser.':assign;
    if(p)buildMapping();

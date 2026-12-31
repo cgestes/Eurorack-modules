@@ -82,6 +82,58 @@ async function touchControls(page){
  assert.equal(await page.evaluate(()=>P.knobs[4]),100);
  await detach();
 }
+async function screenControls(page){
+ const touch=safari?null:await touchDrag(page);
+ const slide=async(locator,dx,dy)=>{
+  if(touch)return touch.drag(locator,dx,dy);
+  const {x,y,width,height}=await locator.boundingBox(),a=x+width/2,b=y+height/2;
+  await page.mouse.move(a,b);await page.mouse.down();
+  await page.mouse.move(a+dx,b+dy,{steps:5});await page.mouse.up();
+ };
+ const key=name=>page.tap('#scopeKeys [data-key='+name+']');
+ const field=i=>page.locator('#scopePane [role=slider]').nth(i);
+ const value=i=>page.evaluate(i=>P.knobs[i],i);
+ await page.tap('#glass');
+ await page.waitForSelector('#scopeDialog[open]');
+ if(!safari){
+  await page.tap('#scopePlay');await page.waitForFunction(()=>running&&info.total>15000);
+  await page.evaluate(()=>window.screenNode=playing.node);
+ }
+ await key('pagePATH');await key('pagePATH');
+ await field(2).press('Home');assert.equal(await value(10),0);
+ await slide(field(2),65,0);assert(await value(10)>0);
+ assert.equal(await field(2).getAttribute('aria-valuenow'),await page.getAttribute('#enc2','aria-valuenow'));
+ await page.tap('#scopeShift');assert.equal(await field(3).getAttribute('aria-label'),'B path');
+ const muted=await page.evaluate(()=>P.muted[0]);
+ await field(3).tap();assert.equal(await page.evaluate(()=>P.muted[0]),!muted);
+ await field(3).tap();await page.tap('#scopeShift');
+ await key('envKey');
+ const a=await value(38);
+ await slide(page.locator('#scopePane .touchValue:visible').nth(4),0,a>50?62:-62);
+ assert.notEqual(await value(38),a);
+ await key('envKey');await field(1).press('End');
+ assert.equal(await page.evaluate(()=>P.motion.env[0].decay),8000);
+ await key('cvKey');await field(1).tap();await page.waitForSelector('#expression');
+ await page.tap('#close');assert(await page.isVisible('#scopeDialog'));
+ await key('pageWAVE');await field(3).tap();
+ assert.equal(await field(3).getAttribute('aria-label'),'PD B');
+ await slide(field(3),0,-62);assert(await value(46)>0);
+ await page.tap('#scopeView');
+ await page.tap('#scopeLarge');assert.equal(await page.textContent('#freeze'),'Release');
+ await field(2).press('ArrowUp');assert.equal(await page.textContent('#freeze'),'Release');
+ await page.tap('#freeze');await key('pageBODY');
+ await field(0).tap();await page.waitForSelector('#precise');
+ await page.tap('#close');
+ const preset=await page.inputValue('#recipe');await page.tap('#scopeNext');
+ assert.notEqual(await page.inputValue('#recipe'),preset);
+ await page.tap('#scopePrev');
+ await page.tap('#scopeClose');await fit(page);
+ if(!safari){
+  assert(await page.evaluate(()=>running&&playing.node===window.screenNode));
+  await page.tap('#stagePlay');await touch.detach();
+ }
+ console.log('Touchscreen controls, page changes, nested editors, meter slides, patch stepping and trace freeze passed');
+}
 async function rastouille(page){
  await page.setViewportSize({width:844,height:390});
  const link=new URL(url(null,'four-hands'));
@@ -342,6 +394,7 @@ async function rastouille(page){
   assert.equal(await page.locator(oscCaps).count(),0);
   assert.doesNotMatch(await lcd(),/Bus 0%/);
   console.log('Keyhole faders, Levels, fullscreen readout and PATH recovery passed');
+  await page.goto('about:blank');await open(1,'keyhole');await fit(page);await screenControls(page);
   for(const hash of ['editor','graph']){
    // A fragment-only navigation reuses the editor and returns no HTTP response.
    await page.goto('about:blank');

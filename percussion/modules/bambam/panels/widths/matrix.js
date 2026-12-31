@@ -65,7 +65,7 @@ function toggleMatrixShift(index){
    defaultHint();
  }else setMatrixShift(!shifted,index);
 }
-function bindMatrixShift(){
+function bindMatrixShift(host=device){
  const turningFourth=()=>[...drags.values()].some(d=>d.c.dial==='slot'&&d.c.slot===3);
  // A release during a turn, number entry or assignment must not send
  // the rest of that gesture to a different parameter.
@@ -75,12 +75,12 @@ function bindMatrixShift(){
      setMatrixShift(false);
    }
  }
- device.addEventListener('pointerdown',e=>{
+ host.addEventListener('pointerdown',e=>{
    const c=target(e);
    if(shiftPress&&c?.dial==='slot')shiftPress.used=true;
    if(c?.action!=='shift'||e.button!==0)return;
    e.preventDefault();
-   device.setPointerCapture(e.pointerId);
+   host.setPointerCapture(e.pointerId);
    if(shiftPress||turningFourth())return;
    if(mapping){toggleMatrixShift();return}
    shiftPress={id:e.pointerId,start:e.timeStamp,used:shifted};
@@ -88,10 +88,10 @@ function bindMatrixShift(){
  },true);
  // Redrawing the face replaces the original touch target. Keep the second
  // finger on the encoder and ignore the tap click synthesized after release.
- device.addEventListener('touchstart',e=>{
+ host.addEventListener('touchstart',e=>{
    if(shiftPress&&e.cancelable&&target(e)?.dial==='slot')e.preventDefault();
  },{passive:false});
- device.addEventListener('click',e=>{
+ host.addEventListener('click',e=>{
    if(e.detail&&target(e)?.action==='shift')e.stopPropagation();
  },true);
  function release(e){
@@ -101,8 +101,8 @@ function bindMatrixShift(){
    }
    finish();
  }
- for(const event of ['pointerup','pointercancel','lostpointercapture'])device.addEventListener(event,release);
- device.addEventListener('keydown',finish);
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])host.addEventListener(event,release);
+ host.addEventListener('keydown',finish);
  $('#number').addEventListener('close',finish);
  window.addEventListener('blur',()=>{
    if(shiftPress){shiftPress=null;releaseShift=true;finish()}

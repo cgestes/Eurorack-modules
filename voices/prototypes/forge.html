@@ -532,22 +532,72 @@ button.lane:focus-visible{outline-offset:-2px}
 #goMix,#goScreen,#goView{display:none}
 #rackIO{container-type:inline-size}
 #rackIO .xFoot{padding-bottom:6px;gap:6px;flex-wrap:wrap}
-#scopeDialog{width:min(95vw,1100px,131vh);max-width:97vw;padding:15px}
-#scopeLarge{margin:12px 0;touch-action:none;cursor:crosshair}
-#scopeDialog.routing{width:min(95vw,1100px,calc((100vh - 315px)*1.75));min-width:min(95vw,480px)}
-#scopeDialog.routing #scopeLarge{cursor:default;touch-action:pan-y}
-#scopeDialog.routing #routeBar{margin:0 0 12px}
-@media(min-width:650px) and (max-height:635px){
- #scopeDialog.routing[open]{display:grid;grid-template-columns:1fr minmax(292px,35%);width:min(96vw,1080px);padding:6px;gap:5px 14px;align-items:center}
- #scopeDialog.routing #scopeLarge{grid-area:1/1/4/2;margin:0}
- #scopeDialog.routing #routeBar{margin:0}
- #scopeDialog.routing .toolKeys{gap:4px}
- #scopeDialog.routing #routeBar>div{padding:4px;gap:3px}
- #scopeDialog.routing #routeBar button{padding:4px 2px}
- #scopeDialog.routing #measure{display:none}
- #scopeDialog.routing .toolKeys button{padding:5px 6px}
+/* The touch targets stay put while the LCD repaints underneath them. */
+#scopeDialog{--rail:clamp(246px,29vw,310px);--gap:10px;width:min(97vw,1280px,calc(163dvh + var(--rail) - 36px));max-width:calc(98vw - 2 * max(env(safe-area-inset-left),env(safe-area-inset-right)));max-height:98dvh;padding:14px;overflow:auto;background:#111b1d;border-color:#485957;color:#f5f2e7}
+#scopeDialog[open]{display:grid;grid-template-columns:minmax(0,1fr) var(--rail);gap:14px;align-items:center}
+#scopeDialog::backdrop{background:#050a0de6}
+#scopePane{position:relative;isolation:isolate;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px #41635c}
+#scopeLarge{touch-action:none;cursor:crosshair}
+#scopePane .touchValue{position:absolute;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline-offset:-3px}
+#scopePane .touchValue:is(:focus-visible,.editing){background:#78ebce14;box-shadow:inset 0 0 0 2px #78ebce;border-radius:5px}
+@media(hover:hover){#scopePane .touchValue:hover{background:#78ebce12}}
+#measure{display:block;min-height:1.4em;color:#a4c7c1;text-align:center;font:12px/1.4 var(--mono);margin-top:10px;overflow-wrap:anywhere}
+#scopeDock{display:grid;min-width:0;gap:var(--gap);align-content:center}
+#scopeDock .scopeHead{display:flex;align-items:center;gap:5px}
+#scopeDock h2{flex:1;font:700 16px var(--mono);letter-spacing:.13em}
+#scopeDock .scopeHead button{width:38px;font:20px/1 var(--mono)}
+#scopeDock .scopeHead #scopeClose{margin-left:5px;color:#f6ddd1}
+#scopePatch{font:12px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#b5cbc7}
+#scopeKeys,#scopeTransport{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#scopeTransport{grid-template-columns:1fr 1.4fr 1fr}
+#scopeTransport:has(#freeze[hidden]) #scopeView{grid-column:span 2}
+#scopeShift{touch-action:none}
+#scopeKeys{border-top:1px solid #344647;padding-top:var(--gap)}
+#scopeDock :is(.scopeHead,.scopeGrid) button{font-weight:700;font-size:12px;min-height:42px;padding:4px 1px;background:#1f3033;border:1px solid #435456;color:#e3eae6;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#scopeDock .scopeHead button{font-size:20px;min-height:36px}
+#scopeDock :is(.scopeHead,.scopeGrid) button:is([aria-pressed=true],.lit){color:#191816;background:#f2c168;border-color:#ffd58a}
+#scopeDock #scopePlay{background:#8ae0c6;color:#0c2821;border-color:#8ae0c6}
+#scopeDock #scopePlay[aria-pressed=true]{background:#ff9677;color:#251612;border-color:#ff9677}
+#scopeDock button:active{filter:brightness(1.35)}
+#scopeDock #routeBar{min-width:0;margin:0;background:#0b1416;border-color:#344647}
+#scopeDock #routeBar>div{grid-template-columns:1fr;padding:7px;gap:5px}
+#scopeDock #routeBar button{padding:7px 2px}
+#scopeDock #routeBar strong{width:42px;font-size:11px}
+@media(max-height:610px){
+ #scopeDialog[open]{--gap:6px;padding:7px;gap:10px}
+ #scopeDock :is(.scopeHead,.scopeGrid) button{min-height:clamp(30px,10.5dvh,42px)}
+ #scopeDock .scopeHead button{min-height:30px}
+ #scopeDock #routeBar>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;padding:5px}
+ #scopeDock #routeBar section{display:grid;grid-template-columns:1fr;gap:2px}
+ #scopeDock #routeBar strong{width:auto;font-size:10px;line-height:1}
+ #scopeDock #routeBar button{padding:0 1px;min-height:clamp(21px,7.8dvh,34px);font-size:clamp(9px,1.3vw,11px)}
+ #scopeDialog{--rail:clamp(246px,33vw,320px)}
+ #measure{font-size:11px;margin-top:6px}
 }
-#measure{font:12px var(--mono);color:#89ead5}
+@media(max-height:330px){
+ #scopeDialog[open]{--gap:4px;padding:4px}
+ #scopeDock :is(.scopeHead,.scopeGrid) button{min-height:26px;padding:2px 0}
+ #scopeDialog #scopePatch{display:none}
+ #scopeDock #routeBar>div{padding:3px;gap:2px 6px}
+ #scopeDock #routeBar strong{font-size:9px}
+ #scopeDock #routeBar button{min-height:20px}
+}
+@media(max-width:540px),(orientation:portrait) and (max-width:900px){
+ #scopeDialog[open]{width:min(96vw,740px);padding:10px;grid-template-columns:minmax(0,1fr);gap:10px}
+ #scopeDock{grid-row:2}
+ #scopeDock #routeBar>div{grid-template-columns:minmax(0,1fr);gap:4px}
+ #scopeDock #routeBar section{display:flex;gap:6px}
+ #scopeDock #routeBar button{font-size:12px;min-height:32px}
+ #scopeDock #routeBar strong{width:42px}
+ #measure{font-size:11px}
+}
+@media(max-width:540px) and (max-height:740px){
+ #scopeDock #routeBar>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;padding:5px}
+ #scopeDock #routeBar section{display:grid;grid-template-columns:1fr;gap:2px}
+ #scopeDock #routeBar strong{font-size:10px;line-height:1}
+ #scopeDock #routeBar button{padding:1px;min-height:26px;font-size:10px}
+ #measure{margin-top:5px}
+}
 #options select{padding:7px;grid-column:span 2}
 @media(max-width:1110px){
  #rackBar{gap:6px}#rackLevel{flex-grow:1}#rackLevel input{width:100%;max-width:none}
@@ -1158,10 +1208,20 @@ button.lane:focus-visible{outline-offset:-2px}
 </main>
 <div id="value" hidden></div>
 <dialog id="modal"><div class="split"><h2 id="modalName"></h2><button id="close" aria-label="Close">✕</button></div><div id="details"></div><div id="options"></div></dialog>
-<dialog id="scopeDialog">
- <div class="split"><h2>Forge</h2><button id="scopeClose" aria-label="Close screen">✕</button></div>
- <canvas id="scopeLarge" width="950" height="540" tabindex="0" aria-label="Instrument screen. Tap a waveform to freeze and measure. Use arrows to move the cursor."></canvas>
- <div class="toolKeys"><button id="scopePlay">Play loop</button><button id="scopeView">View</button><button id="freeze">Freeze</button><output id="measure"></output></div>
+<dialog id="scopeDialog" aria-label="Forge touchscreen">
+ <div>
+  <div id="scopePane"><canvas id="scopeLarge" width="950" height="540" tabindex="0" aria-label="Instrument screen"></canvas></div>
+  <output id="measure"></output>
+ </div>
+ <div id="scopeDock">
+  <div class="scopeHead"><h2>FORGE</h2><button id="scopePrev" aria-label="Previous patch">‹</button><button id="scopeNext" aria-label="Next patch">›</button><button id="scopeClose" aria-label="Close screen" autofocus>×</button></div>
+  <div id="scopePatch"></div>
+  <div id="scopeTransport" class="scopeGrid"><button id="scopePlay">Play loop</button><button id="scopeView">View</button><button id="freeze">Freeze</button></div>
+  <div id="scopeKeys" class="scopeGrid">
+   <button id="scopeShift">SHIFT</button><button data-key="chokeKey">CHOKE</button><button data-key="envKey">ENV</button><button data-key="cvKey">CV</button>
+   <button data-key="pagePLAY">PLAY</button><button data-key="pageWAVE">WAVE</button><button data-key="pageBODY">BODY</button><button data-key="pagePATH">PATH</button>
+  </div>
+ </div>
 </dialog>
 <script id="core">
 
@@ -4256,6 +4316,7 @@ $('guide').onclick=()=>{
 <p><b>Res.</b> Parallel sends the same signal to both lines. Series feeds R1 into R2 before the R1 fader. Cross feeds each damped return into the other delay using the receiving delay’s signed Regen.</p>
 <p><b>Drive.</b> Pre saturates Excite before the dry split. Mid saturates the Wet blend before Tone. Post saturates after Tone. The output filters and Self PM tap stay after all three positions.</p>
 <p><b>Noise.</b> Audio joins Excite. PM bends oscillator A instead. Wet only feeds the delay input after the dry split. Raise Noise and Wet, then try changing RES. Strike’s short burst stays independent.</p>
+<p><b>Touchscreen.</b> Tap the display. Slide a value up or right to increase it, down or left to decrease it. Tap for the panel press action. Hold PLAY to assign favourites. Hold or latch SHIFT for the fourth value. You can also drag a meter, wave, EQ curve, routing row or CV depth. The Voice and Stages traces retain their time cursors.</p>
 <p><b>54 HP rack.</b> Drag a pot, fader or push encoder up and down. The computer’s Shift key slows drags. Tap a knob or a fader cap for an exact value, right-click for CV. Tap a jack to patch it or listen at an output. View cycles the screen. Tap the glass for a larger display. Freeze a waveform to inspect one instant while the voice keeps running.</p>
 <p><b>Wave.</b> Turn encoders 1 and 2 to choose a bank independently for A and B. Tap either encoder or Shape knob for the bank picker and its live waveform. Drag the black Shape knobs or patch A SHP and B SHP to scan. Encoder 4 adjusts B Fine. The PM 1 knob sets PM Index.</p>
 <p><b>Wave banks.</b> Pair is the original sine to saw range. Classic sweeps from sine through triangle, saw and square to a 12.5% pulse. Vowel, Hollow and Teeth each have 33 frames. With Follow on, try DnB · Vowel, Brostep · Hollow and Industrial · Teeth with their matching patterns. Tap Upper to hear them alone.</p>
@@ -5148,7 +5209,15 @@ const rackUI=(()=>{
  // Keep stable IDs during drags, even when the page changes under another finger.
  const VCA=MUTE+6,CV=VCA+4,ENV=CV+4,targets=[...Object.keys(portTargets),...cvDestinations];
  const contours=[['Attack',0,4000],['Decay',1,8000],['Sustain',0,100],['Release',1,8000],['Curve',-100,100]];
+ const DEPTH=ENV+contours.length*2,depthRows=[];
  function special(id){
+  // The first four depths belong to patch jacks. The rest are virtual CVs.
+  if(id>=DEPTH){
+   const n=id-DEPTH,j=n-4,r=P.motion.inputs[n];
+   const v=n<4?r.depth:P.depth[j];
+   return {name:(n<4?'CV '+(n+1):controlName(j))+' depth',v,text:unit(v,'%'),range:[-100,100],
+    set:x=>{if(n<4)r.depth=x;else P.depth[j]=x}};
+  }
   if(id<CV){
    const j=id-VCA,v=vcaSource(P.motion,j);
    return {name:vcaBuses[j]+' VCA',v,text:vcaNames[v],range:[0,3],set:x=>assignVca(j,x)};
@@ -5452,6 +5521,7 @@ const rackUI=(()=>{
   setHint(fullName(i)+' · '+format(i));
  }
  function tap(i){
+  if(i>=DEPTH)return i<DEPTH+4?expression(1,i-DEPTH):modDialog(i-DEPTH-4);
   if(i>=ENV)return expression(2);
   if(i>=CV)return expression(1,i-CV);
   if(i>=VCA)return setParam(i,(valueOf(i)+1)%4);
@@ -5478,22 +5548,23 @@ const rackUI=(()=>{
    $('options').append(input);$('modalName').textContent='Upper trim · '+format(i);
   }else precise(i);
  }
- function wire(node,id){
+ function wire(node,id,screen=false,pressValue=tap){
   const fader=node.dataset.part==='fader',knob=()=>typeof id==='function'?id():id;
-  const absolute=node.dataset.part!=='encoder';
+  const absolute=!screen&&node.dataset.part!=='encoder';
   const physical=i=>absolute?position(i):valueOf(i);
   const turn=(i,v)=>absolute?moveControl(i,v):setParam(i,v,true);
   let drag,pendingTap=null;
   const mod=()=>{
    const i=knob();
-   if(cvDestinations.includes(i))modDialog(i);else tap(i);
+   if(cvDestinations.includes(i))modDialog(i);else pressValue(i);
   };
   node.oncontextmenu=e=>{e.preventDefault();drag=null;mod()};
   node.onpointerdown=e=>{
    if(e.button!==0||drag)return;
    pendingTap=null;
    node.setPointerCapture(e.pointerId);
-   const i=knob(),mm=node.getScreenCTM().d;
+   const i=knob(),mm=fader?node.getScreenCTM().d:1;
+   if(screen)node.classList.add('editing');
    // Finish a turn on its original assignment even if SHIFT is released first.
    drag={pointer:e.pointerId,i,start:physical(i),x:e.clientX,y:e.clientY,moved:false,mm};
    select(i);drawDisplay();
@@ -5504,7 +5575,7 @@ const rackUI=(()=>{
    const {x,y,i,start,mm}=drag,dx=e.clientX-x,dy=y-e.clientY;
    if(!drag.moved){
     // Lock the gesture to one axis. The scrolling rack reserves sideways drags for panning.
-    drag.sideways=!fader&&inStage()&&Math.abs(dx)>Math.abs(dy);
+    drag.sideways=!fader&&(screen||inStage())&&Math.abs(dx)>Math.abs(dy);
     if(Math.abs(drag.sideways?dx:dy)<3)return;
     drag.moved=true;
    }
@@ -5525,15 +5596,18 @@ const rackUI=(()=>{
    // to a choice in the new dialog. Consume the click on the control first.
    pendingTap=i;
   };
-  node.onlostpointercapture=()=>{drag=null};
+  node.onpointercancel=node.onlostpointercapture=()=>{
+   drag=null;
+   if(screen)node.classList.remove('editing');
+  };
   node.onclick=e=>{
    const i=e.detail===0?knob():pendingTap;
    pendingTap=null;
-   if(i!==null)tap(i);
+   if(i!==null)pressValue(i);
   };
   node.onkeydown=e=>{
    const i=knob(),[lo,hi]=range(i);
-   if(['Enter',' '].includes(e.key))e.shiftKey?mod():tap(i);
+   if(['Enter',' '].includes(e.key))e.shiftKey?mod():pressValue(i);
    else if(e.key==='Home'||e.key==='End')turn(i,e.key==='Home'?lo:hi);
    else if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){
     turn(i,physical(i)+(['ArrowUp','ArrowRight'].includes(e.key)?1:-1)*(i===TRIM?.5:1));
@@ -5714,9 +5788,9 @@ const rackUI=(()=>{
    showRow();
   }
  }
- function wireShift(){
-  const key=$('shiftKey');
-  key.querySelector('title').textContent='SHIFT · Hold for encoder 4 or tap to lock';
+ function wireShift(key,host){
+  const title=key.querySelector('title');
+  if(title)title.textContent='SHIFT · Hold for encoder 4 or tap to lock';
   function down(pointer){
    if(pressShift)return;
    pressShift={pointer,start:performance.now(),used:false,prior:shifted};
@@ -5736,8 +5810,8 @@ const rackUI=(()=>{
   document.addEventListener('keyup',e=>{if(pressShift?.pointer===e.key)releaseShift()});
   key.onclick=e=>{if(!e.detail&&!e.pointerType&&!pressShift){shifted=!shifted;showRow()}};
   function markUsed(e){if(pressShift&&!key.contains(e.target))pressShift.used=true}
-  $('metal').addEventListener('pointerdown',markUsed,true);
-  $('metal').addEventListener('keydown',markUsed,true);
+  host.addEventListener('pointerdown',markUsed,true);
+  host.addEventListener('keydown',markUsed,true);
   window.addEventListener('blur',()=>releaseShift(true));
  }
  function mapPlay(){
@@ -5754,6 +5828,16 @@ const rackUI=(()=>{
    $('modal').close();choosePage('PLAY');
    try{localStorage.setItem(playKey,JSON.stringify(pages.PLAY.main))}catch{setHint('Play assignments are active for this session.')}
   });
+ }
+ function bindPlayHold(play){
+  let mapTimer;
+  play.onpointerdown=e=>{
+   if(e.button)return;
+   play.setPointerCapture(e.pointerId);
+   mapTimer=setTimeout(mapPlay,550);
+  };
+  play.oncontextmenu=e=>e.preventDefault();
+  play.onlostpointercapture=()=>clearTimeout(mapTimer);
  }
  function createPanel(){
   const face=$('metal');
@@ -5795,7 +5879,7 @@ const rackUI=(()=>{
   pots.flat().forEach(i=>dials.push(wire($('pot'+i),i)));
   for(let j=0;j<4;j++)encoders.push(wire($('enc'+j),()=>encId(j)));
   for(const id of Object.keys(wiringControls))wireToggle(id);
-  wireShift();
+  wireShift($('shiftKey'),$('metal'));
   button($('view'),nextView);
   button($('envKey'),()=>choosePage(({ENV:'E1',E1:'E2'})[page]||'ENV'));
   button($('cvKey'),()=>choosePage('CV'));
@@ -5807,14 +5891,7 @@ const rackUI=(()=>{
   }
   const play=$('pagePLAY');
   play.querySelector('title').textContent='Play · Hold to assign encoders';
-  let mapTimer;
-  play.onpointerdown=e=>{
-   if(e.button)return;
-   play.setPointerCapture(e.pointerId);
-   mapTimer=setTimeout(mapPlay,550);
-  };
-  play.oncontextmenu=e=>e.preventDefault();
-  play.onlostpointercapture=()=>clearTimeout(mapTimer);
+  bindPlayHold(play);
   jackOrder.forEach(id=>{
    const el=$('socket'+id);ports.push(el);button(el,()=>connect(id));
   });
@@ -5844,7 +5921,9 @@ const rackUI=(()=>{
   if(thumb)node.classList.toggle('blocked',!!block);
   const tip=hint||(dual?'Press to switch to '+(i===PD_A?'PD B':'PD A'):page==='WAVE'&&[FOLD,PM_WAVE].includes(i)?'Press for PM Wave / Fold':'');
   node.setAttribute('aria-description',tip);
-  node.querySelector('title').textContent=fullName(i)+' · '+read+(tip?' · '+tip:'');
+  const title=fullName(i)+' · '+read+(tip?' · '+tip:'');
+  if(node instanceof HTMLElement)node.title=title;
+  else node.querySelector('title').textContent=title;
   if(thumb)thumb.setAttribute('transform',`translate(0 ${travel*(.5-v)})`);
   if(hand)hand.setAttribute('transform',`rotate(${degrees(v*100)})`);
  }
@@ -5868,8 +5947,9 @@ const rackUI=(()=>{
  }
  function flash(){
   if(!active)return;
-  $('chokeKey').classList.add('lit');clearTimeout(flashTimer);
-  flashTimer=setTimeout(()=>$('chokeKey').classList.remove('lit'),100);
+  const keys=[$('chokeKey'),$('scopeKeys').querySelector('[data-key=chokeKey]')];
+  keys.forEach(el=>el.classList.add('lit'));clearTimeout(flashTimer);
+  flashTimer=setTimeout(()=>keys.forEach(el=>el.classList.remove('lit')),100);
  }
 
 
@@ -5915,8 +5995,10 @@ const rackUI=(()=>{
  }
  function busTip(){
   if(!active)return 'Osc Bus 0% · raise Osc Bus';
+  if($('scopeDialog').open&&encId(2)===10)return 'Slide Osc Bus up';
   if(encId(2)===10)return 'Osc Bus 0% · Turn enc 3';
-  return page==='PATH'?'Bus 0% · PATH → Enc 3':'Bus 0% · PATH ×2 → Enc 3';
+  const target=$('scopeDialog').open?'Osc Bus':'Enc 3';
+  return (page==='PATH'?'Bus 0% · PATH → ':'Bus 0% · PATH ×2 → ')+target;
  }
  function muteTip(index){
   const name=routeNames[index],id=MUTE+index;
@@ -5925,7 +6007,8 @@ const rackUI=(()=>{
   const key=(voice?pages.PATH.shift:pages.PATH.main).indexOf(id);
   const here=page==='PATH'&&second===voice;
   const path=here?'':voice&&page!=='PATH'?'PATH ×2 → ':'PATH → ';
-  const action=key===4?(here&&shifted?'Enc 4':'Shift 4'):'Enc '+(key+1);
+  const target=$('scopeDialog').open?'Tap '+name:'Enc '+(key+1);
+  const action=key===4?(here&&shifted?($('scopeDialog').open?'Tap '+name:'Enc 4'):'Shift 4'):target;
   return name+' muted · '+path+action;
  }
  function levelsLCD(m){
@@ -5947,10 +6030,12 @@ const rackUI=(()=>{
   });
  }
  function modLCD(m){
+  depthRows.length=0;
   const ids=cvDestinations.filter(i=>P.cv[i]);
   let n=0;
   P.motion.inputs.forEach((r,i)=>{
    if(!r.src)return;
+   depthRows.push(DEPTH+i);
    const y=96+n++*50;
    textLCD(24,y,'CV '+(i+1),amber,26);textLCD(142,y,portSources[r.src],ivory,25,'left',200);
    textLCD(370,y,voltsText(5*(m.ports?.[i]||0)),mint,25);
@@ -5960,6 +6045,7 @@ const rackUI=(()=>{
   if(!ids.length&&!n)textLCD(475,200,'No CV connected',mint,32,'center');
   const start=Math.max(0,ids.indexOf(last)-4+n);
   ids.slice(start,start+5-n).forEach((id,j)=>{
+   depthRows.push(DEPTH+4+id);
    const y=96+(j+n)*50,a=fraction(id,P.knobs[id]),b=fraction(id,m.k[id]);
    textLCD(24,y,fullName(id),tintFor(id),26,'left',175);
    textLCD(212,y,cvNames[P.cv[id]],ivory,24,'left',196);
@@ -5971,6 +6057,7 @@ const rackUI=(()=>{
  }
  // Read from the same engine snapshot as the scopes. The diagram follows
  // the keys immediately. Don't show old signal levels on a newly chosen path.
+ const routeValues=[];
  function routesLCD(m){
   const {mod,ring,drive,noise}=P.wiring,r=m.routing;
   const rows=[
@@ -5989,6 +6076,7 @@ const rackUI=(()=>{
    line(tip,y-8,x+dx,y,c,3);line(tip,y+8,x+dx,y,c,3);
   }
   rows.forEach(([id,path,i,muted],j)=>{
+   routeValues[j]=i;
    const y=81+j*43,c=wiringControls[id].color;
    if(last===id){fill(12,y-21,926,42,c+'13');fill(12,y-21,5,42,c)}
    textLCD(29,y+11,routeName(id)+(held.has(id)?'*':''),c,31);
@@ -6094,15 +6182,15 @@ const rackUI=(()=>{
    $('freeze').hidden=!wave;$('freeze').textContent=frozen?'Release':'Freeze';
    $('scopePlay').textContent=inShot()?'Hit':running?'Stop':'Play loop';
    $('scopeView').textContent='View · '+views[view];
-   if(!frozen)$('measure').textContent=wave?'21.33 ms  ·  Tap a trace to inspect':view===ROUTES?'Activity · PM 2, wet return, drive, noise, AB and tone':'';
+   syncScreen();
   }
  }
- // Reuse the editor's exact-position selectors in the enlarged routing view.
+ // Keep the six switches in the dock across views. In particular, PATH
+ // must stay under the finger when a second press selects the Voice row.
  function zoomRoutes(){
-  const dlg=$('scopeDialog'),bar=$('routeBar'),show=dlg.open&&view===ROUTES;
-  dlg.classList.toggle('routing',show);
+  const dlg=$('scopeDialog'),bar=$('routeBar'),show=dlg.open;
   if(show&&!dlg.contains(bar)){
-   $('scopeLarge').after(bar);bar.hidden=false;
+   $('scopeDock').append(bar);bar.hidden=false;
   }else if(!show&&dlg.contains(bar)){
    $('module').prepend(bar);bar.hidden=true;
   }
@@ -6110,7 +6198,6 @@ const rackUI=(()=>{
  function setView(index){
   view=index;frozen=null;
   $('view').setAttribute('aria-label','View · '+views[view]);
-  zoomRoutes();
  }
  function nextView(){inspectView((view+1)%views.length)}
  function inspectView(index){
@@ -6125,10 +6212,62 @@ const rackUI=(()=>{
   if(view>=2)return;
   frozen??=info;cursor=clip(Math.round(index),0,view===0?1023:127);drawDisplay();
  }
+ // A screen value uses the same relative motion, pickup and press action
+ // as its panel control. The underlying canvas remains the trace scrubber.
+ const touchFields=[];
+ function screenField(id,x,y,w,h,visible,press){
+  const node=document.createElement('div');
+  node.className='touchValue';node.tabIndex=0;node.setAttribute('role','slider');
+  Object.assign(node.style,{left:x/9.5+'%',top:y/5.4+'%',width:w/9.5+'%',height:h/5.4+'%'});
+  $('scopePane').append(node);
+  const target=typeof id==='function'?id:()=>id;
+  touchFields.push({ui:wire(node,target,true,press),target,visible});
+ }
+ function syncScreen(){
+  for(const {ui,target,visible} of touchFields){
+   const show=visible();
+   if(ui.node.hidden===show)ui.node.hidden=!show;
+   if(show)syncControl(ui,target());
+  }
+  $('scopeShift').setAttribute('aria-pressed',shifted);
+  for(const key of $('scopeKeys').querySelectorAll('[data-key]')){
+   const on=$(key.dataset.key).getAttribute('aria-pressed');
+   if(on!==null)key.setAttribute('aria-pressed',on);
+  }
+  const patch=$('recipe').selectedOptions[0]?.text||'';
+  if($('scopePatch').textContent!==patch)$('scopePatch').textContent=patch;
+  $('scopePlay').setAttribute('aria-pressed',running&&!inShot());
+  if(!frozen)$('measure').textContent=[
+   'Drag a value to edit · Drag the trace to measure',
+   'Drag a value to edit · Drag a trace to measure',
+   'Drag a meter or a value · Tap for options',
+   'Slide the curve for frequency · Drag a value to edit',
+   'Drag a row for depth · Tap to patch',
+   'Drag a row to edit · Tap a switch to reroute',
+   'Slide a wave to shape it · Drag or tap the values'
+  ][view];
+ }
+ function wireScreen(){
+  for(let j=0;j<4;j++)screenField(()=>encId(j),65+j*205,389,205,151,()=>true);
+  channelIds.forEach((id,j)=>screenField(id,24+100*j,57,100,266,()=>view===2,i=>precise(i)));
+  [0,SHAPE_B,PM_WAVE].forEach((id,j)=>screenField(id,25+300*j,60,300,262,()=>view===WAVES,i=>precise(i)));
+  screenField(16,25,60,900,262,()=>view===3,i=>precise(i));
+  for(let j=0;j<6;j++)screenField(()=>routeValues[j],20,60+43*j,910,43,()=>view===ROUTES,i=>precise(i));
+  for(let j=0;j<5;j++)screenField(()=>depthRows[j],20,62+j*50,910,50,()=>view===4&&j<depthRows.length);
+  for(const key of $('scopeKeys').querySelectorAll('[data-key]')){
+   const original=$(key.dataset.key);
+   key.onclick=()=>original.onclick();
+   if(original.id==='pagePLAY')bindPlayHold(key);
+  }
+  wireShift($('scopeShift'),$('scopeDialog'));
+  $('scopePrev').onclick=()=>$('prevPatch').click();
+  $('scopeNext').onclick=()=>$('nextPatch').click();
+ }
  function setupScreen(){
+  wireScreen();
   $('glass').onclick=$('scopeZoom').onclick=zoomScreen;
   $('scopeClose').onclick=()=>$('scopeDialog').close();
-  $('scopeDialog').onclose=()=>{frozen=null;zoomRoutes();drawDisplay()};
+  $('scopeDialog').onclose=()=>{releaseShift(true);frozen=null;zoomRoutes();drawDisplay()};
   $('scopeView').onclick=nextView;$('scopePlay').onclick=toggle;
   $('freeze').onclick=()=>{if(frozen){frozen=null;drawDisplay()}else freeze(view?64:512)};
   const canvas=$('scopeLarge');

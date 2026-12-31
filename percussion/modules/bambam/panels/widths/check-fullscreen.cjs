@@ -6,6 +6,68 @@ const path=require('node:path');
 const live=process.argv.includes('--live'),safari=process.argv.includes('--webkit');
 const url=live?'https://cgestes.github.io/Eurorack-modules/prototypes/percussion/bambam-widths.html':
   pathToFileURL(path.resolve(__dirname,'../../../../prototypes/bambam-widths.html')).href;
+async function screenControls(page){
+ const touch=safari?null:await page.context().newCDPSession(page);
+ const slide=async(locator,dx,dy)=>{
+  const box=await locator.boundingBox(),x=box.x+box.width/2,y=box.y+box.height/2;
+  if(touch){
+   const send=(type,a=0,b=0)=>touch.send('Input.dispatchTouchEvent',{type:'touch'+type,
+     touchPoints:type==='End'?[]:[{x:x+a,y:y+b,id:1}]});
+   await send('Start');await send('Move',dx,dy);await send('End');
+  }else{
+   await page.mouse.move(x,y);await page.mouse.down();
+   await page.mouse.move(x+dx,y+dy,{steps:5});await page.mouse.up();
+  }
+ };
+ const key=name=>page.locator('#readerDock').getByRole('button',{name,exact:true}).tap();
+ const slot=i=>page.locator('#readerSlots .control').nth(i);
+ const macro=i=>page.locator('#readerMacros .control').nth(i);
+ const state=()=>page.evaluate(()=>JSON.stringify(p));
+ const original=await state();
+ await slide(page.locator('#device .trace'),30,0);
+ assert(await page.evaluate(()=>cursor!==null&&!$('#reader').open));
+ await page.tap('#device .trace');await page.waitForSelector('#reader[open]');
+ assert.equal(await state(),original);
+ for(const [width,height] of [[390,844],[568,255],[844,390]]){
+  await page.setViewportSize({width,height});
+  assert(await page.locator('#reader').evaluate(d=>d.scrollWidth===d.clientWidth&&d.scrollHeight===d.clientHeight));
+ }
+ await page.tap('#scopeLoop');await page.waitForFunction(()=>running&&player.current);
+ await key('Edit B');await key('Tune');
+ await slot(0).tap();await page.fill('#hz','74.5');await page.press('#hz','Enter');
+ assert(await page.evaluate(()=>get('a0')===74.5&&$('#reader').open));
+ await slide(slot(0),0,-60);assert(await page.evaluate(()=>get('a0')>74.5));
+ await key('Shift');
+ assert(await page.evaluate(()=>shifted));
+ const before=await page.evaluate(()=>get('c2'));
+ await slide(slot(3),before>50?-70:70,0);
+ assert(await page.evaluate(v=>get('c2')!==v,before));
+ await key('Shift');
+ const shaft=await page.evaluate(()=>shafts[0]);
+ await macro(0).press('Home');
+ await slide(macro(0),60,0);
+ assert(await page.evaluate(v=>get(slots[pageSize])>0&&shafts[0]===v,shaft));
+ await key('Edit C');await key('Voice');await key('Voice');
+ assert.equal(await page.evaluate(()=>names[bank]),'Material');
+ const on=await page.evaluate(()=>p.on[2]);
+ await page.locator('#readerVoices [data-action=route]').nth(4).tap();
+ assert.equal(await page.evaluate(()=>p.on[2]),!on);
+ await key('Mono');assert(await page.evaluate(()=>mono&&running));
+ await page.tap('#nextView');await slide(page.locator('#reader svg'),55,0);
+ assert(await page.evaluate(()=>cursor!==null&&running));
+ assert.match(await page.textContent('#readerHelp'),/release/);
+ await page.locator('#reader .trace').press('Enter');
+ assert(await page.evaluate(()=>cursor===null));
+ assert.match(await page.textContent('#readerHelp'),/Slide a value/);
+ const preset=await page.inputValue('#preset');
+ await page.tap('#readerNext');assert.notEqual(await page.inputValue('#preset'),preset);
+ await page.tap('#readerPrev');await page.tap('#scopeLoop');
+ const final=await state();
+ await page.tap('#shut');await page.waitForSelector('#reader',{state:'hidden'});
+ assert.equal(await state(),final);await check(page);
+ if(touch)await touch.detach();
+ console.log('Screen tap, trace drag, macros, assignment pages, numeric entry, shifted value and transport passed');
+}
 async function check(page){
   await page.waitForSelector('html.stage .face');
   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
@@ -203,6 +265,8 @@ async function check(page){
     await page.tap('#device [aria-label="Shape"]');
     assert(await page.isHidden('#transportBar'));
     assert(await page.isVisible('#device [aria-label="Encoder 3 · B Spread"]'));
+    await page.goto(url+'?fullscreen=1');
+    await screenControls(page);
     await page.goto(url+'?core=42');
     assert.equal(await stage(),0);
     assert.equal(await page.locator('#showStage').isVisible(),false);
