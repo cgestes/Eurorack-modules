@@ -351,6 +351,38 @@ a{color:var(--mint)}
  h2{font-size:16px}
  .measure,.indicator{font-size:9px}
 }
+#fades[aria-pressed=true]{background:#352f49;color:#c5b8ff;border-color:#a197eb}
+#fadeEditor{width:min(94vw,540px);padding:18px;border-color:#51516c}
+#fadeEditor .title{flex-wrap:wrap;gap:8px 14px}
+#fadeLength{color:#c5b8ff}
+#fadeDone{background:var(--mint);color:#102821;border:0;min-width:76px}
+#fadeShape{display:block;width:100%;height:100px;margin:15px 0;background:#111719;border-radius:8px}
+#fadeShape path{vector-effect:non-scaling-stroke}
+#fadePresets button{font-size:14px}
+#fadePresets button[aria-pressed=true]{color:#211d31;background:#c5b8ff}
+.fadeTimes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin:20px 4px 0}
+.fadeTimes .eyebrow{margin-bottom:3px;letter-spacing:0;gap:2px}
+.fadeTimes output{font-size:14px;text-transform:none;letter-spacing:0}
+.fadeTimes input{height:42px}
+@media(max-width:900px){
+ .options{gap:4px}
+ .options button{padding:0 2px}
+}
+@media(max-width:370px),(min-width:540px) and (max-width:740px){
+ .options svg{display:none}
+}
+@media(max-width:430px){
+ #fadeEditor{padding:12px}
+ .fadeTimes{gap:18px}
+ .fadeTimes .eyebrow{display:grid;gap:5px}
+ #fadePresets button{font-size:13px}
+}
+@media(max-height:440px){
+ #fadeEditor{padding:12px 16px;max-height:96svh}
+ #fadeShape{height:clamp(44px,20svh,78px);margin:9px 0}
+ #fadeDone,#fadePresets button{min-height:36px}
+ .fadeTimes{margin-top:12px}
+}
 </style>
 </head>
 <body>
@@ -399,6 +431,7 @@ a{color:var(--mint)}
   <div><div class="eyebrow">Launch <small id="quant"></small></div><div class="rail" id="sync" role="group" aria-label="Launch timing"></div></div>
   <div><label class="eyebrow" for="depth">Depth <output id="pct" for="depth"></output></label><input id="depth" type="range" min="0" max="100" step="1" value="92"></div>
   <div class="options">
+   <button id="fades" aria-haspopup="dialog" aria-controls="fadeEditor" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19C6 19 5 5 10 5H14C19 5 18 19 22 19"/></svg>Fades</button>
    <button id="reverse" aria-pressed="false" title="Swap the direction of the pan"><svg viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg>Flip</button>
    <button id="grit" aria-pressed="false" title="Bring in the unlinked, detuned distortion as the move builds"><svg viewBox="0 0 24 24"><path d="M2 14h4l4-11 3 18 4-13 2 6h3"/></svg>Grit</button>
    <button id="mono" aria-pressed="false" title="Hear the mono sum"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="6.5"/><circle cx="15" cy="12" r="6.5"/></svg>Mono</button>
@@ -410,10 +443,28 @@ a{color:var(--mint)}
 <p id="failure" role="alert" hidden>Couldn’t render the room here. Choose Stereo or try Listener again.</p>
 <p id="msg" role="alert" hidden>Audio hasn't started. Try Safari or <a href="media/bambam-travel-live.wav">play the stereo WAV</a>.</p>
 </main>
+<dialog id="fadeEditor" aria-labelledby="fadeTitle">
+ <div class="row">
+  <div class="title"><h2 id="fadeTitle">Effect fades</h2><span class="measure" id="fadeLength"></span></div>
+  <button id="fadeDone">Done</button>
+ </div>
+ <svg id="fadeShape" viewBox="0 0 480 100" preserveAspectRatio="none" role="img" aria-label="Effect depth over the phrase">
+  <path id="fadeGrid" stroke="#334343" fill="none"/>
+  <path id="fadeFill" fill="#aa98ff2b"/>
+  <path id="fadeCurve" stroke="#c5b8ff" stroke-width="2.6" fill="none"/>
+  <path id="fadeMarks" stroke="#d7ccff" stroke-dasharray="3 4"/>
+ </svg>
+ <div class="rail" id="fadePresets" role="group" aria-label="Fade presets"></div>
+ <div class="fadeTimes">
+  <div><label class="eyebrow" for="fadeIn">Fade in <output id="inTime" for="fadeIn"></output></label><input id="fadeIn" type="range" min="0" max="8" value="0" step="1"></div>
+  <div><label class="eyebrow" for="fadeOut">Fade out <output id="outTime" for="fadeOut"></output></label><input id="fadeOut" type="range" min="0" max="8" value="0" step="1"></div>
+ </div>
+</dialog>
 <dialog id="guide" aria-labelledby="guide-title">
  <div class="row"><h2 id="guide-title">Play Travel</h2><button id="close">Close</button></div>
  <p>Press <b>Play loop</b> for the original kick. Pick a movement and its length, then tap <b>Travel</b> once. It starts now, on the next beat or on the next bar. The kick keeps playing when the movement ends.</p>
  <p>While queued, tap <b>Cancel</b> to stay on the original. During travel, ride <b>Depth</b> or tap <b>Release</b> to return early. A different kick starts a fresh bar at its own tempo.</p>
+ <p>Choose <b>Fades</b> before launching. <b>Both</b> eases in for the first quarter and out for the last quarter. <b>Swell</b> reaches full Depth halfway through and immediately eases back. Set either time from zero to half the phrase. The times scale with Length. <b>Release</b> uses the selected fade out and always finishes by the original end. <b>Off</b> restores the original transitions.</p>
  <p>On <b>Stereo</b>, choose <b>Balance</b> to steer the full kick above the mono bass. Use Hold to stay on one side, Stir to sweep across, Ping Pong for alternating hits or Pinball for accelerating bounces. <b>Follow</b> moves the effects with the dry kick. <b>Trail</b> delays their movement. <b>Oppose</b> sends them the other way. The gold trace shows the dry path, the mint trace the effects.</p>
  <p><b>Tails</b> shapes each kick around its own bass entry. Try Fourth Hit for a sweep at the end of every bar or Crosscut to separate Fold from Grind. <b>Classic</b> keeps the original six moves.</p>
  <p>Pick <b>Listener</b> for 3D movement. Try Foudre, 4 bars, 100% Depth and <b>Headphones</b> for the listening study. The map tracks the sources around a simulated listener. Head turns are automated. The graph shows the two ears of the prepared effect before mixing in the kick.</p>
@@ -499,6 +550,22 @@ const clamp = x => Math.min(1, Math.max(0, x));
 function ease(x,a,b) {
   const v=clamp((x-a)/(b-a));
   return v*v*(3-2*v);
+}
+
+// A phrase fade affects only the difference from the running kick. Both
+// ears follow the same curve. The short anti-click ramps remain in place.
+function fadeAt(spec,u) {
+  const up=spec.fadeIn?ease(u,0,spec.fadeIn):1;
+  const down=spec.fadeOut?ease(1-u,0,spec.fadeOut):1;
+  return up*down;
+}
+
+// Short linear segments let an early release interrupt the curve in WebKit
+// without cancelling an entire setValueCurveAtTime event.
+function smoothRamp(param,start,duration,from,to) {
+  param.setValueAtTime(from,start);
+  for(let i=1;i<=64;i++)
+    param.linearRampToValueAtTime(from+(to-from)*ease(i/64,0,1),start+duration*i/64);
 }
 
 // Position jumps happen just before a subdivision, so the transient lands
@@ -777,6 +844,10 @@ function transport(ctx, data, kit, depth, mono) {
       for(const [key,values] of Object.entries(automation(spec,kit,phase)))
         schedule(source(key),bus,values,offset%kit.n);
     }
+    for(const {gain} of buses) {
+      if(spec.fadeIn)smoothRamp(gain,when,duration*spec.fadeIn,0,1);
+      if(spec.fadeOut)smoothRamp(gain,when+duration*(1-spec.fadeOut),duration*spec.fadeOut,1,0);
+    }
     shot={spec,nodes,buses,start:when+lead,end:when+lead+duration,duration,phase,
       shift:shift/(4*spec.bars*kit.n),beat:offset/kit.n};
     return shot;
@@ -791,11 +862,16 @@ function transport(ctx, data, kit, depth, mono) {
       return;
     }
     run.releasing=true;
-    for(const bus of run.buses) {
-      bus.gain.setValueAtTime(1,now);
-      bus.gain.linearRampToValueAtTime(0,now+.025);
+    const seconds=run.spec.fadeOut?run.duration*run.spec.fadeOut:.025;
+    // Already in the final fade. Let it finish on the original downbeat.
+    if(now+seconds+lead>=run.end)return;
+    const u=(now+lead-run.start)/run.duration;
+    const amount=fadeAt(run.spec,u);
+    for(const {gain} of run.buses) {
+      gain.cancelScheduledValues(now);
+      smoothRamp(gain,now,seconds,amount,0);
     }
-    run.end=Math.min(run.end,now+.025+lead);
+    run.end=now+seconds+lead;
   }
   function stop() {
     const t=ctx.currentTime;
@@ -1308,7 +1384,7 @@ function drawRoom(c,w,h) {
       const end=first+Math.min(frames,Math.floor((i+2)*step));
       for(let j=first+Math.floor(i*step);j<end;j+=Math.max(1,Math.floor(step/56)))
         peak=Math.max(peak,Math.abs(m[j]+dir*s[j]));
-      const size=peak*height*.46;
+      const size=peak*height*.46*fadeAt(spec,i/width);
       c.fillRect(start+i,y-size,1.45,2*size);
     }
   }
@@ -1316,6 +1392,58 @@ function drawRoom(c,w,h) {
 
 group($('#length'),lengths.map(b=>b===.5?'½':b),i=>{spec.bars=lengths[i];refresh()});
 group($('#sync'),rates,i=>{spec.sync=i;refresh()});
+
+const fadeEditor=$('#fadeEditor'),fades=$('#fades');
+const presets=[
+  ['Off',0,0],['Rise',8,0],['Fall',0,8],['Both',4,4],['Swell',8,8]
+];
+function setFades(inSteps,outSteps) {
+  spec.fadeIn=inSteps/16;
+  spec.fadeOut=outSteps/16;
+}
+const requestedFade=new URLSearchParams(location.search).get('fade');
+const initial=presets.find(([name])=>name.toLowerCase()===requestedFade)||presets[0];
+setFades(initial[1],initial[2]);
+
+function fadeTime(fraction) {
+  const beats=spec.bars*4*fraction;
+  if(!beats)return 'Off';
+  if(beats%4===0)return lengthText(beats/4);
+  const part=['','⅛','¼','⅜','½','⅝','¾','⅞'][beats*8%8];
+  return (Math.floor(beats)||'')+part+(beats<=1?' beat':' beats');
+}
+function drawFades() {
+  const {fadeIn,fadeOut,bars}=spec;
+  const x=u=>10+460*u;
+  const grid=bars>4?bars:bars*4;
+  $('#fadeLength').textContent=lengthText(bars);
+  $('#fadeGrid').setAttribute('d',Array.from({length:grid+1},(_,i)=>'M'+x(i/grid)+' 10V90').join(''));
+  const line=Array.from({length:129},(_,i)=>
+    (i?'L':'M')+x(i/128)+' '+(90-80*fadeAt(spec,i/128))).join('');
+  $('#fadeFill').setAttribute('d',line+'V90H10Z');
+  $('#fadeCurve').setAttribute('d',line);
+  $('#fadeMarks').setAttribute('d',[fadeIn,1-fadeOut].filter(t=>t>0&&t<1).map(t=>'M'+x(t)+' 10V90').join(''));
+  [...$('#fadePresets').children].forEach((el,i)=>{
+    const [,up,down]=presets[i];
+    pressed(el,up===fadeIn*16&&down===fadeOut*16);
+  });
+  for(const [slider,label,fraction] of [[$('#fadeIn'),$('#inTime'),fadeIn],[$('#fadeOut'),$('#outTime'),fadeOut]]) {
+    slider.value=fraction*16;
+    slider.style.setProperty('--pct',fraction*200+'%');
+    label.value=fadeTime(fraction);
+    slider.setAttribute('aria-valuetext',label.value);
+  }
+}
+function editFades(up,down) {
+  setFades(up,down);
+  drawFades();
+  refresh();
+}
+group($('#fadePresets'),presets.map(([name])=>name),i=>editFades(presets[i][1],presets[i][2]));
+for(const slider of [$('#fadeIn'),$('#fadeOut')])
+  slider.oninput=()=>editFades(+$('#fadeIn').value,+$('#fadeOut').value);
+fades.onclick=()=>{drawFades();fadeEditor.showModal()};
+$('#fadeDone').onclick=()=>fadeEditor.close();
 
 function draw() {
   const w=plot.clientWidth, h=plot.clientHeight, ratio=Math.min(3,devicePixelRatio);
@@ -1358,7 +1486,7 @@ function draw() {
     const u=j/steps,m=movement(spec.mode,u,b,phase,kit,spec.route);
     const x=left+u*n;
     const sign=spec.reverse?-1:1;
-    const amount=m.amount*d;
+    const amount=m.amount*d*fadeAt(spec,u);
     const strength=amount*(1-m.collapse);
     const at=mid+sign*m.f*strength*reach*.86;
     const radius=(kit.trim*(1-amount)+strength*m.width)*reach*(widthOnly ? .61 : .24);
@@ -1396,6 +1524,8 @@ function refresh() {
   for(const [parent,key] of [[pads,currentPage.ids.indexOf(spec.mode)],[balanceRoutes,spec.route],[$('#length'),lengths.indexOf(spec.bars)],[$('#sync'),spec.sync]]) {
     [...parent.children].filter(el=>el.tagName==='BUTTON').forEach((el,i)=>pressed(el,i===key));
   }
+  pressed(fades,!!(spec.fadeIn||spec.fadeOut));
+  fades.title='Fade in '+fadeTime(spec.fadeIn)+' · Fade out '+fadeTime(spec.fadeOut);
   pressed($('#phones'),!spec.club);
   pressed($('#club'),spec.club);
   pressed($('#chaos'),spec.chaos);
@@ -1410,7 +1540,7 @@ function changeLock(run) {
   lastShot=run;
   run=run||waiting;
   document.body.classList.toggle('locked',!!run);
-  for(const el of document.querySelectorAll('.pad,.rail button,.routing button,#grit,#reverse,#kit'))el.disabled=!!run;
+  for(const el of document.querySelectorAll('.pad,.rail button,.routing button,#fades,#grit,#reverse,#kit'))el.disabled=!!run;
   $('#reverse').disabled=!!run||widthMove(spec.mode);
   draw();
 }
@@ -1449,7 +1579,9 @@ function update() {
     run?Math.round(fraction*100)+'%':(mono?'Mono':listening()?(spec.club?'Club':'Headphones')+(spec.grit?' + Grit':''):spec.grit?'Stereo + Grit':'Stereo'));
   const progress=queued?1-clamp((run.beat-beat)/(spec.sync===2?4:1)):fraction;
   $('#meter').style.transform='scaleX('+progress+')';
-  put(launch.querySelector('small'),waiting?'Preparing scene':queued?'Starts in '+countdown:run?'Return to original':length+' · '+['Now','Next beat','Next bar'][spec.sync]);
+  const liveHint=run?.releasing||fraction>1-spec.fadeOut?'Fading out':
+    fraction<spec.fadeIn?'Fading in':'Return to original';
+  put(launch.querySelector('small'),waiting?'Preparing scene':queued?'Starts in '+countdown:run?liveHint:length+' · '+['Now','Next beat','Next bar'][spec.sync]);
   put($('#hint'),waiting?'Travel will launch when the scene is ready. Tap Cancel to stay on the original.':run?queued?'Queued for the next '+(spec.sync===2?'bar':'beat')+'. Cancel to keep the loop unchanged.':'Ride Depth while the movement plays. It ends automatically.':
     player?'Original loop playing. Tap Travel for one pass.':'Start the loop, then tap Travel to fire the effect once.');
 }
@@ -1525,7 +1657,7 @@ depth.oninput=()=>{player?.depth(level());refresh()};
 $('#help').onclick=()=>guide.showModal();
 $('#close').onclick=()=>guide.close();
 document.addEventListener('keydown',e=>{
-  if(guide.open || e.ctrlKey || e.metaKey || e.altKey || e.target===kitSelect)return;
+  if(guide.open || fadeEditor.open || e.ctrlKey || e.metaKey || e.altKey || e.target===kitSelect)return;
   if(!['Space','KeyT','Escape'].includes(e.code)&&!/^[1-6]$/.test(e.key))return;
   e.preventDefault();
   if(e.repeat)return;
@@ -1538,7 +1670,7 @@ document.addEventListener('keydown',e=>{
 // Optional external trigger. No access is requested on page load.
 let midi=null;
 function note({data:[status,key,value]}) {
-  if((status&240)===144 && value>0 && player && !waiting && !player.current())trigger();
+  if((status&240)===144 && value>0 && player && !fadeEditor.open && !waiting && !player.current())trigger();
   if((status&240)===176 && key===1) {
     depth.value=Math.round(value*100/127);
     depth.oninput();

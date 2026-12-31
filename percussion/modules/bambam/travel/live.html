@@ -351,6 +351,38 @@ a{color:var(--mint)}
  h2{font-size:16px}
  .measure,.indicator{font-size:9px}
 }
+#fades[aria-pressed=true]{background:#352f49;color:#c5b8ff;border-color:#a197eb}
+#fadeEditor{width:min(94vw,540px);padding:18px;border-color:#51516c}
+#fadeEditor .title{flex-wrap:wrap;gap:8px 14px}
+#fadeLength{color:#c5b8ff}
+#fadeDone{background:var(--mint);color:#102821;border:0;min-width:76px}
+#fadeShape{display:block;width:100%;height:100px;margin:15px 0;background:#111719;border-radius:8px}
+#fadeShape path{vector-effect:non-scaling-stroke}
+#fadePresets button{font-size:14px}
+#fadePresets button[aria-pressed=true]{color:#211d31;background:#c5b8ff}
+.fadeTimes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin:20px 4px 0}
+.fadeTimes .eyebrow{margin-bottom:3px;letter-spacing:0;gap:2px}
+.fadeTimes output{font-size:14px;text-transform:none;letter-spacing:0}
+.fadeTimes input{height:42px}
+@media(max-width:900px){
+ .options{gap:4px}
+ .options button{padding:0 2px}
+}
+@media(max-width:370px),(min-width:540px) and (max-width:740px){
+ .options svg{display:none}
+}
+@media(max-width:430px){
+ #fadeEditor{padding:12px}
+ .fadeTimes{gap:18px}
+ .fadeTimes .eyebrow{display:grid;gap:5px}
+ #fadePresets button{font-size:13px}
+}
+@media(max-height:440px){
+ #fadeEditor{padding:12px 16px;max-height:96svh}
+ #fadeShape{height:clamp(44px,20svh,78px);margin:9px 0}
+ #fadeDone,#fadePresets button{min-height:36px}
+ .fadeTimes{margin-top:12px}
+}
 </style>
 </head>
 <body>
@@ -399,6 +431,7 @@ a{color:var(--mint)}
   <div><div class="eyebrow">Launch <small id="quant"></small></div><div class="rail" id="sync" role="group" aria-label="Launch timing"></div></div>
   <div><label class="eyebrow" for="depth">Depth <output id="pct" for="depth"></output></label><input id="depth" type="range" min="0" max="100" step="1" value="92"></div>
   <div class="options">
+   <button id="fades" aria-haspopup="dialog" aria-controls="fadeEditor" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19C6 19 5 5 10 5H14C19 5 18 19 22 19"/></svg>Fades</button>
    <button id="reverse" aria-pressed="false" title="Swap the direction of the pan"><svg viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg>Flip</button>
    <button id="grit" aria-pressed="false" title="Bring in the unlinked, detuned distortion as the move builds"><svg viewBox="0 0 24 24"><path d="M2 14h4l4-11 3 18 4-13 2 6h3"/></svg>Grit</button>
    <button id="mono" aria-pressed="false" title="Hear the mono sum"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="6.5"/><circle cx="15" cy="12" r="6.5"/></svg>Mono</button>
@@ -410,10 +443,28 @@ a{color:var(--mint)}
 <p id="failure" role="alert" hidden>Couldn’t render the room here. Choose Stereo or try Listener again.</p>
 <p id="msg" role="alert" hidden>Audio hasn't started. Try Safari or <a href="media/bambam-travel-live.wav">play the stereo WAV</a>.</p>
 </main>
+<dialog id="fadeEditor" aria-labelledby="fadeTitle">
+ <div class="row">
+  <div class="title"><h2 id="fadeTitle">Effect fades</h2><span class="measure" id="fadeLength"></span></div>
+  <button id="fadeDone">Done</button>
+ </div>
+ <svg id="fadeShape" viewBox="0 0 480 100" preserveAspectRatio="none" role="img" aria-label="Effect depth over the phrase">
+  <path id="fadeGrid" stroke="#334343" fill="none"/>
+  <path id="fadeFill" fill="#aa98ff2b"/>
+  <path id="fadeCurve" stroke="#c5b8ff" stroke-width="2.6" fill="none"/>
+  <path id="fadeMarks" stroke="#d7ccff" stroke-dasharray="3 4"/>
+ </svg>
+ <div class="rail" id="fadePresets" role="group" aria-label="Fade presets"></div>
+ <div class="fadeTimes">
+  <div><label class="eyebrow" for="fadeIn">Fade in <output id="inTime" for="fadeIn"></output></label><input id="fadeIn" type="range" min="0" max="8" value="0" step="1"></div>
+  <div><label class="eyebrow" for="fadeOut">Fade out <output id="outTime" for="fadeOut"></output></label><input id="fadeOut" type="range" min="0" max="8" value="0" step="1"></div>
+ </div>
+</dialog>
 <dialog id="guide" aria-labelledby="guide-title">
  <div class="row"><h2 id="guide-title">Play Travel</h2><button id="close">Close</button></div>
  <p>Press <b>Play loop</b> for the original kick. Pick a movement and its length, then tap <b>Travel</b> once. It starts now, on the next beat or on the next bar. The kick keeps playing when the movement ends.</p>
  <p>While queued, tap <b>Cancel</b> to stay on the original. During travel, ride <b>Depth</b> or tap <b>Release</b> to return early. A different kick starts a fresh bar at its own tempo.</p>
+ <p>Choose <b>Fades</b> before launching. <b>Both</b> eases in for the first quarter and out for the last quarter. <b>Swell</b> reaches full Depth halfway through and immediately eases back. Set either time from zero to half the phrase. The times scale with Length. <b>Release</b> uses the selected fade out and always finishes by the original end. <b>Off</b> restores the original transitions.</p>
  <p>On <b>Stereo</b>, choose <b>Balance</b> to steer the full kick above the mono bass. Use Hold to stay on one side, Stir to sweep across, Ping Pong for alternating hits or Pinball for accelerating bounces. <b>Follow</b> moves the effects with the dry kick. <b>Trail</b> delays their movement. <b>Oppose</b> sends them the other way. The gold trace shows the dry path, the mint trace the effects.</p>
  <p><b>Tails</b> shapes each kick around its own bass entry. Try Fourth Hit for a sweep at the end of every bar or Crosscut to separate Fold from Grind. <b>Classic</b> keeps the original six moves.</p>
  <p>Pick <b>Listener</b> for 3D movement. Try Foudre, 4 bars, 100% Depth and <b>Headphones</b> for the listening study. The map tracks the sources around a simulated listener. Head turns are automated. The graph shows the two ears of the prepared effect before mixing in the kick.</p>

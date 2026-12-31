@@ -58,6 +58,10 @@ Start Loop. B is fully wet. Flip the **FX** lever beside Grind to hear the origi
 
 Start **Play loop** on Foudre. Select **Slingshot**, leave **Bar** selected and tap **Travel** once. The effect begins on the next downbeat, swings left then right for two bars and returns to the original kick. Try **Kickback** for one bar or **Scissors** for four. Orbit sweeps the field, Expansion opens it and Vacuum pulls it into the centre.
 
+**[Try Ping Pong with fades](../../prototypes/bambam-travel-live.html?fade=both#ping-pong)**. Tap **Fades** before launching any Stereo or Listener move. **Rise** builds to the selected Depth over the first half. **Fall** eases back over the last half. **Both** uses the first and last quarters, leaving the middle at full Depth. **Swell** peaks halfway. **Off** keeps the original transitions.
+
+Adjust the two times separately in steps of 1/16 of the phrase, up to half its length each. The preview and beat counts scale with **Length**. The fades affect only the change from the original kick. **Release** fades from the current amount using the selected fade-out time and never extends the phrase.
+
 **Stereo** has three pages. Classic contains the six original moves. [Balance](../../prototypes/bambam-travel-live.html#balance) steers the dry kick and the effects together or separately. [Tails](../../prototypes/bambam-travel-live.html#tails) repeats a gesture within each kick, using the preset's bass entry as a timing reference.
 
 - Use **Hold** to keep everything above the mono bass on one side. **Flip** chooses the other side. **Stir** gathers the sound on the left and whips it across. **Ping Pong** switches on each beat. **Pinball** speeds up through eighths and sixteenths.

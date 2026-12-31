@@ -48,7 +48,7 @@ async function renderTests(full) {
       const samples=n*bars*4;
       const offline=new OfflineAudioContext(2,n*(lead+1)+samples+2400,data.rate);
       const run=transport(offline,data,k,1,false);
-      const shot=run.launch({mode,bars,sync,grit,route,reverse:grit});
+      const shot=run.launch({mode,bars,sync,grit,route,reverse:grit,fadeIn:grit?.25:0,fadeOut:grit?.25:0});
       const start=Math.round(shot.start*data.rate), offset=Math.round(run.origin*data.rate);
       if(start!==offset+n*lead || Math.round(shot.duration*data.rate)!==samples)
         throw Error('Wrong launch frame or length');
@@ -93,7 +93,7 @@ async function roomTests(full) {
     const n=k.n, sr=data.rate;
     const cases=full?[[.5,true,true],[4,false,false],[16,false,true]]:[[1,false,false]];
     for(const [bars,grit,chaos] of cases) {
-      const spec={mode,bars,sync:2,grit,chaos};
+      const spec={mode,bars,sync:2,grit,chaos,fadeIn:chaos?.5:0,fadeOut:chaos?.5:0};
       const take=await renderRoom(data,k,spec);
       const length=bars*4*n;
       for(const club of [false,true]) {
@@ -229,6 +229,85 @@ async function touchPages(page,tap,status) {
   await page.waitForFunction(()=>spec.mode===19&&!listening());
 }
 
+// Compare both output channels with the original loop and an unfaded take.
+// The fade multiplies the effect before the final high pass, so a small
+// difference from post-filter multiplication is expected during ramps.
+async function fadeTests() {
+  const kit=data.kits[1], n=kit.n, sr=data.rate, lead=(data.kernel.length-1)/2;
+  let worst=0;
+  for(const [mode,club] of [[27,false],[12,false],[12,true]]) {
+    const spec={mode,club,sync:2,bars:2};
+    const take=isListener(mode)?await renderRoom(data,kit,spec):null;
+    async function render(fades,releaseBeat) {
+      const ctx=new OfflineAudioContext(2,n*14+2048,sr);
+      const loop=transport(ctx,data,kit,1,false);
+      const shot=loop.launch({...spec,...fades},take);
+      let release=Infinity;
+      const event=releaseBeat&&ctx.suspend(shot.start+releaseBeat*loop.period-lead/sr).then(()=>{
+        release=(ctx.currentTime+lead/sr-shot.start)/loop.period;
+        loop.release();
+        if(Math.abs((shot.end-shot.start)/loop.period-Math.min(8,release+4))>1e-5)
+          throw Error('Release moved the end of the phrase');
+        return ctx.resume();
+      });
+      const [audio]=await Promise.all([ctx.startRendering(),event]);
+      const first=Math.round(shot.start*sr);
+      const change=[0,1].map(ch=>{
+        const x=audio.getChannelData(ch);
+        return x.slice(first,first+9*n).map((v,i)=>v-x[first-2*n+i%n]);
+      });
+      return {change,release};
+    }
+    const full=await render({});
+    for(const beat of [0,1,6]) {
+      const {change,release}=await render({fadeIn:.25,fadeOut:.5},beat);
+      let error=0,energy=0;
+      const curve=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+      for(let j=0;j<9*n;j++) {
+        const t=j/n;
+        const expected=t>release&&release<4?
+          curve(release/2)*curve(1-(t-release)/4):curve(t/2)*curve((8-t)/4);
+        for(let ch=0;ch<2;ch++) {
+          const ref=full.change[ch][j]*expected;
+          energy+=ref*ref;
+          error+=(change[ch][j]-ref)**2;
+        }
+      }
+      const relative=Math.sqrt(error/energy);
+      if(!(relative<.003))throw Error('Fade tracking '+JSON.stringify({mode,club,beat,relative}));
+      worst=Math.max(worst,relative);
+    }
+  }
+  return worst;
+}
+
+async function touchFades(page,tap,sizes) {
+  for(const [width,height] of sizes) {
+    await page.setViewportSize({width,height});
+    await tap('#fades');
+    assert(await page.evaluate(()=>fadeEditor.open&&fadeEditor.scrollHeight<=fadeEditor.clientHeight+1));
+    await tap('#fadePresets button:nth-child(4)');
+    assert(await page.evaluate(()=>spec.fadeIn===.25&&spec.fadeOut===.25));
+    await tap('#fadeDone');
+  }
+  await tap('#length button:nth-child(4)');
+  await tap('#fades');
+  assert.equal(await page.locator('#outTime').textContent(),'1 bar');
+  await page.locator('#fadeIn').fill('2');
+  await page.locator('#fadeOut').fill('6');
+  assert(await page.evaluate(()=>spec.fadeIn===.125&&spec.fadeOut===.375));
+  await tap('#fadeDone');
+  await tap('#length button:nth-child(3)');
+  await tap('#fades');
+  assert.equal(await page.locator('#inTime').textContent(),'1 beat');
+  assert.equal(await page.locator('#outTime').textContent(),'3 beats');
+  await tap('#fadePresets button:last-child');
+  assert(await page.evaluate(()=>spec.fadeIn===.5&&spec.fadeOut===.5));
+  await tap('#fadePresets button:first-child');
+  await tap('#fadeDone');
+  assert(await page.evaluate(()=>!spec.fadeIn&&!spec.fadeOut));
+}
+
 async function check(mobile) {
   const b=mobile?await webkit.launch():await chromium.launch({channel:'chrome',args:['--disable-audio-output']});
   try {
@@ -320,6 +399,8 @@ async function check(mobile) {
     assert.equal(stats.tested,live?144:864);
     await touchRooms(page,tap,status,clockRunning,sizes);
     await touchPages(page,tap,status);
+    await touchFades(page,tap,sizes);
+    console.log('Fade tracking',await page.evaluate(fadeTests));
     const rooms=await page.evaluate(roomTests,!live);
     assert.equal(rooms.tested,live?24:216);
     console.log('Listener',JSON.stringify(rooms));

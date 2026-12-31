@@ -55,6 +55,22 @@ function ease(x,a,b) {
   return v*v*(3-2*v);
 }
 
+// A phrase fade affects only the difference from the running kick. Both
+// ears follow the same curve. The short anti-click ramps remain in place.
+function fadeAt(spec,u) {
+  const up=spec.fadeIn?ease(u,0,spec.fadeIn):1;
+  const down=spec.fadeOut?ease(1-u,0,spec.fadeOut):1;
+  return up*down;
+}
+
+// Short linear segments let an early release interrupt the curve in WebKit
+// without cancelling an entire setValueCurveAtTime event.
+function smoothRamp(param,start,duration,from,to) {
+  param.setValueAtTime(from,start);
+  for(let i=1;i<=64;i++)
+    param.linearRampToValueAtTime(from+(to-from)*ease(i/64,0,1),start+duration*i/64);
+}
+
 // Position jumps happen just before a subdivision, so the transient lands
 // on its new side. Gate the one-shot at both ends, including mid-hit starts.
 function balance(mode,u,beats,phase,kit,route) {
@@ -331,6 +347,10 @@ function transport(ctx, data, kit, depth, mono) {
       for(const [key,values] of Object.entries(automation(spec,kit,phase)))
         schedule(source(key),bus,values,offset%kit.n);
     }
+    for(const {gain} of buses) {
+      if(spec.fadeIn)smoothRamp(gain,when,duration*spec.fadeIn,0,1);
+      if(spec.fadeOut)smoothRamp(gain,when+duration*(1-spec.fadeOut),duration*spec.fadeOut,1,0);
+    }
     shot={spec,nodes,buses,start:when+lead,end:when+lead+duration,duration,phase,
       shift:shift/(4*spec.bars*kit.n),beat:offset/kit.n};
     return shot;
@@ -345,11 +365,16 @@ function transport(ctx, data, kit, depth, mono) {
       return;
     }
     run.releasing=true;
-    for(const bus of run.buses) {
-      bus.gain.setValueAtTime(1,now);
-      bus.gain.linearRampToValueAtTime(0,now+.025);
+    const seconds=run.spec.fadeOut?run.duration*run.spec.fadeOut:.025;
+    // Already in the final fade. Let it finish on the original downbeat.
+    if(now+seconds+lead>=run.end)return;
+    const u=(now+lead-run.start)/run.duration;
+    const amount=fadeAt(run.spec,u);
+    for(const {gain} of run.buses) {
+      gain.cancelScheduledValues(now);
+      smoothRamp(gain,now,seconds,amount,0);
     }
-    run.end=Math.min(run.end,now+.025+lead);
+    run.end=now+seconds+lead;
   }
   function stop() {
     const t=ctx.currentTime;

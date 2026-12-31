@@ -214,7 +214,7 @@ function drawRoom(c,w,h) {
       const end=first+Math.min(frames,Math.floor((i+2)*step));
       for(let j=first+Math.floor(i*step);j<end;j+=Math.max(1,Math.floor(step/56)))
         peak=Math.max(peak,Math.abs(m[j]+dir*s[j]));
-      const size=peak*height*.46;
+      const size=peak*height*.46*fadeAt(spec,i/width);
       c.fillRect(start+i,y-size,1.45,2*size);
     }
   }
@@ -222,6 +222,58 @@ function drawRoom(c,w,h) {
 
 group($('#length'),lengths.map(b=>b===.5?'½':b),i=>{spec.bars=lengths[i];refresh()});
 group($('#sync'),rates,i=>{spec.sync=i;refresh()});
+
+const fadeEditor=$('#fadeEditor'),fades=$('#fades');
+const presets=[
+  ['Off',0,0],['Rise',8,0],['Fall',0,8],['Both',4,4],['Swell',8,8]
+];
+function setFades(inSteps,outSteps) {
+  spec.fadeIn=inSteps/16;
+  spec.fadeOut=outSteps/16;
+}
+const requestedFade=new URLSearchParams(location.search).get('fade');
+const initial=presets.find(([name])=>name.toLowerCase()===requestedFade)||presets[0];
+setFades(initial[1],initial[2]);
+
+function fadeTime(fraction) {
+  const beats=spec.bars*4*fraction;
+  if(!beats)return 'Off';
+  if(beats%4===0)return lengthText(beats/4);
+  const part=['','⅛','¼','⅜','½','⅝','¾','⅞'][beats*8%8];
+  return (Math.floor(beats)||'')+part+(beats<=1?' beat':' beats');
+}
+function drawFades() {
+  const {fadeIn,fadeOut,bars}=spec;
+  const x=u=>10+460*u;
+  const grid=bars>4?bars:bars*4;
+  $('#fadeLength').textContent=lengthText(bars);
+  $('#fadeGrid').setAttribute('d',Array.from({length:grid+1},(_,i)=>'M'+x(i/grid)+' 10V90').join(''));
+  const line=Array.from({length:129},(_,i)=>
+    (i?'L':'M')+x(i/128)+' '+(90-80*fadeAt(spec,i/128))).join('');
+  $('#fadeFill').setAttribute('d',line+'V90H10Z');
+  $('#fadeCurve').setAttribute('d',line);
+  $('#fadeMarks').setAttribute('d',[fadeIn,1-fadeOut].filter(t=>t>0&&t<1).map(t=>'M'+x(t)+' 10V90').join(''));
+  [...$('#fadePresets').children].forEach((el,i)=>{
+    const [,up,down]=presets[i];
+    pressed(el,up===fadeIn*16&&down===fadeOut*16);
+  });
+  for(const [slider,label,fraction] of [[$('#fadeIn'),$('#inTime'),fadeIn],[$('#fadeOut'),$('#outTime'),fadeOut]]) {
+    slider.value=fraction*16;
+    slider.style.setProperty('--pct',fraction*200+'%');
+    label.value=fadeTime(fraction);
+    slider.setAttribute('aria-valuetext',label.value);
+  }
+}
+function editFades(up,down) {
+  setFades(up,down);
+  drawFades();
+  refresh();
+}
+group($('#fadePresets'),presets.map(([name])=>name),i=>editFades(presets[i][1],presets[i][2]));
+for(const slider of [$('#fadeIn'),$('#fadeOut')])
+  slider.oninput=()=>editFades(+$('#fadeIn').value,+$('#fadeOut').value);
+fades.onclick=()=>{drawFades();fadeEditor.showModal()};
+$('#fadeDone').onclick=()=>fadeEditor.close();
 
 function draw() {
   const w=plot.clientWidth, h=plot.clientHeight, ratio=Math.min(3,devicePixelRatio);
@@ -264,7 +316,7 @@ function draw() {
     const u=j/steps,m=movement(spec.mode,u,b,phase,kit,spec.route);
     const x=left+u*n;
     const sign=spec.reverse?-1:1;
-    const amount=m.amount*d;
+    const amount=m.amount*d*fadeAt(spec,u);
     const strength=amount*(1-m.collapse);
     const at=mid+sign*m.f*strength*reach*.86;
     const radius=(kit.trim*(1-amount)+strength*m.width)*reach*(widthOnly ? .61 : .24);
@@ -302,6 +354,8 @@ function refresh() {
   for(const [parent,key] of [[pads,currentPage.ids.indexOf(spec.mode)],[balanceRoutes,spec.route],[$('#length'),lengths.indexOf(spec.bars)],[$('#sync'),spec.sync]]) {
     [...parent.children].filter(el=>el.tagName==='BUTTON').forEach((el,i)=>pressed(el,i===key));
   }
+  pressed(fades,!!(spec.fadeIn||spec.fadeOut));
+  fades.title='Fade in '+fadeTime(spec.fadeIn)+' · Fade out '+fadeTime(spec.fadeOut);
   pressed($('#phones'),!spec.club);
   pressed($('#club'),spec.club);
   pressed($('#chaos'),spec.chaos);
@@ -316,7 +370,7 @@ function changeLock(run) {
   lastShot=run;
   run=run||waiting;
   document.body.classList.toggle('locked',!!run);
-  for(const el of document.querySelectorAll('.pad,.rail button,.routing button,#grit,#reverse,#kit'))el.disabled=!!run;
+  for(const el of document.querySelectorAll('.pad,.rail button,.routing button,#fades,#grit,#reverse,#kit'))el.disabled=!!run;
   $('#reverse').disabled=!!run||widthMove(spec.mode);
   draw();
 }
@@ -355,7 +409,9 @@ function update() {
     run?Math.round(fraction*100)+'%':(mono?'Mono':listening()?(spec.club?'Club':'Headphones')+(spec.grit?' + Grit':''):spec.grit?'Stereo + Grit':'Stereo'));
   const progress=queued?1-clamp((run.beat-beat)/(spec.sync===2?4:1)):fraction;
   $('#meter').style.transform='scaleX('+progress+')';
-  put(launch.querySelector('small'),waiting?'Preparing scene':queued?'Starts in '+countdown:run?'Return to original':length+' · '+['Now','Next beat','Next bar'][spec.sync]);
+  const liveHint=run?.releasing||fraction>1-spec.fadeOut?'Fading out':
+    fraction<spec.fadeIn?'Fading in':'Return to original';
+  put(launch.querySelector('small'),waiting?'Preparing scene':queued?'Starts in '+countdown:run?liveHint:length+' · '+['Now','Next beat','Next bar'][spec.sync]);
   put($('#hint'),waiting?'Travel will launch when the scene is ready. Tap Cancel to stay on the original.':run?queued?'Queued for the next '+(spec.sync===2?'bar':'beat')+'. Cancel to keep the loop unchanged.':'Ride Depth while the movement plays. It ends automatically.':
     player?'Original loop playing. Tap Travel for one pass.':'Start the loop, then tap Travel to fire the effect once.');
 }
@@ -431,7 +487,7 @@ depth.oninput=()=>{player?.depth(level());refresh()};
 $('#help').onclick=()=>guide.showModal();
 $('#close').onclick=()=>guide.close();
 document.addEventListener('keydown',e=>{
-  if(guide.open || e.ctrlKey || e.metaKey || e.altKey || e.target===kitSelect)return;
+  if(guide.open || fadeEditor.open || e.ctrlKey || e.metaKey || e.altKey || e.target===kitSelect)return;
   if(!['Space','KeyT','Escape'].includes(e.code)&&!/^[1-6]$/.test(e.key))return;
   e.preventDefault();
   if(e.repeat)return;
@@ -444,7 +500,7 @@ document.addEventListener('keydown',e=>{
 // Optional external trigger. No access is requested on page load.
 let midi=null;
 function note({data:[status,key,value]}) {
-  if((status&240)===144 && value>0 && player && !waiting && !player.current())trigger();
+  if((status&240)===144 && value>0 && player && !fadeEditor.open && !waiting && !player.current())trigger();
   if((status&240)===176 && key===1) {
     depth.value=Math.round(value*100/127);
     depth.oninput();
