@@ -86,7 +86,7 @@ h3{margin:0 0 5px;font-size:16px}
 #hint b{color:var(--ink)}#hint span{color:#b13c23;font-weight:bold}
 #macros{grid-template-columns:repeat(4,minmax(0,1fr))}
 #macros,#patches{display:grid;gap:10px;margin-bottom:12px}
-#patches{grid-template-columns:repeat(5,minmax(0,1fr))}
+#patches{grid-template-columns:repeat(4,minmax(0,1fr))}
 #assign label{font:11px var(--mono);letter-spacing:.04em}
 #assign select{width:100%;margin-top:5px;padding:0 5px}
 #assign{padding:10px 0 16px}
@@ -99,7 +99,7 @@ h3{margin:0 0 5px;font-size:16px}
 #hz{width:130px;font:bold 29px var(--mono);background:#112e30;color:#ffdd79;border:none;border-radius:5px;padding:6px 12px}
 #number .row{margin-top:14px;gap:8px}
 #number button[type=submit]{background:var(--ink);color:white}
-@media(max-width:940px){#patches{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:940px){#patches{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
  #modes{width:100%;gap:1px}#modes button{flex:1;font-size:12px;padding:0 3px}
  #macros,#patches{grid-template-columns:repeat(2,minmax(0,1fr))}#hint{font-size:12px}
@@ -132,20 +132,24 @@ h3{margin:0 0 5px;font-size:16px}
 #reader .readerHead strong{flex:1;font:bold 16px var(--mono);letter-spacing:.13em;color:#ffca60}
 #reader .readerHead button{width:38px;min-height:min(var(--key),36px);font:20px/1 var(--mono)}
 #reader #shut{margin-left:5px;color:#f6ddd1}
-.readerKeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.readerKeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#readerTransport:has([data-action=monitor]),#readerPages:has([data-action=shift]){grid-template-columns:repeat(4,minmax(0,1fr))}
 #readerPages,#readerVoices{border-top:1px solid #344647;padding-top:var(--gap)}
-#readerTools{display:flex}
-#readerTools button{flex:1}
+#readerPages button{text-transform:uppercase;font:700 12px var(--mono);letter-spacing:.04em}
+#readerTransport button{font-size:clamp(11px,1.4vw,12px)}
 #reader button{font:bold 12px/1.1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;min-height:var(--key);padding:2px 1px;color:#e3eae6;background:#1f3033;border:1px solid #435456;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#reader button[data-action=shift]{touch-action:none}
+#reader [data-action=shift]{grid-row:span 2;touch-action:none;color:#ffca60;border-color:#967a4a;background:#302a20}
+#reader [data-action=shift]::before{content:'⇧';display:block;font:21px/1.1 var(--mono);margin-bottom:3px}
+#reader [data-action=sub]{grid-column:1/-1}
 #reader button[aria-pressed=true]{color:#191816;background:var(--led,#ffca60);border-color:var(--led,#ffdc90)}
 #reader #scopeLoop{background:#8ae0c6;color:#0c2821;border-color:#8ae0c6}
 #reader #scopeLoop[aria-pressed=true]{background:#ff9677;color:#251612;border-color:#ff9677}
 #reader button:active{filter:brightness(1.35)}
 #reader button:focus-visible{outline-color:#80f5d6}
-#readerVoices>div{display:grid;gap:4px}
-#readerVoices .sends{display:flex;gap:2px}
-#readerVoices .sends button{min-width:0;flex:1;min-height:min(var(--key),33px);font:700 11px var(--mono);color:#92a4a4;background:#0b1416}
+#readerVoices>div{display:grid;gap:5px}
+#readerVoices [data-action=edit]{border-top:2px solid var(--led)}
+#readerVoices .sends{display:flex;gap:3px}
+#readerVoices .sends button{min-width:0;flex:1;min-height:var(--key);font:700 11px var(--mono);color:#92a4a4;background:#0b1416}
 #readerVoices .sends button[aria-pressed=true]{border-color:var(--led);color:var(--led);background:#222a2a}
 @media(max-height:610px){
  #reader{--gap:clamp(4px,1.9dvh,10px);--key:clamp(25px,10.5dvh,42px);padding:7px}
@@ -859,7 +863,7 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
   <p id="hint"></p>
 </div>
 <details id="parameterMap"><summary id="parameters">Parameter map · 64 HP</summary>
-<p>Use <b>Load example</b> to recall a sound for a control or one of its modes. This replaces the current edits. Choose an M pot or Play encoder, then assign a parameter. Assignments follow you across patches. The Fold, Grind, SAG and Stereo FX switches always set their own modes. E1–E4 are the encoders and ⇧4 means Shift + encoder 4. Press <b>Shape twice</b> on A or B, or three times on C, for Setup. E1 sets Tempo, E2 and E3 adjust Fonderie Profile and Bite Cut, E4 sets Width and ⇧4 sets FX Detune. Press <b>Side twice</b> for A, B and C FX Side and SAG Link. On this page ⇧4 adjusts FX Detune. Stereo FX off keeps these four values parked. Each effect shares five knob positions between its two versions. Jack labels show proposed inputs.</p>
+<p>Use <b>Load example</b> to recall a sound for a control or one of its modes. This replaces the current edits. Choose an M pot or Play encoder, then assign a parameter. Assignments follow you across patches. The Fold, Grind, SAG and Stereo FX switches always set their own modes. E1–E4 are the encoders. ⇧1–⇧4 are their Shift assignments. Press <b>Shape twice</b> on A or B, or three times on C, for Setup. E1 sets Tempo, E2 and E3 adjust Fonderie Profile and Bite Cut, E4 sets Width and ⇧4 sets FX Detune. Press <b>Side twice</b> for A, B and C FX Side and SAG Link. On this page ⇧4 adjusts FX Detune. Stereo FX off keeps these four values parked. Each effect shares five knob positions between its two versions. Jack labels show proposed inputs.</p>
 <div class="mapTools">
   <input id="findParameter" type="search" aria-label="Filter parameters" placeholder="Find a parameter">
   <select id="parameterSection" aria-label="Filter section"><option value="">All sections</option></select>
@@ -870,11 +874,11 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
 <div class="mapScroll"><table><thead><tr><th>Parameter</th><th>Control</th><th>Range &amp; examples</th><th>Live</th><th>Mapping</th></tr></thead><tbody id="parameterRows"></tbody></table></div>
 </details>
 <details id="guide"><summary>How to try these panels</summary>
-<p><b>Touchscreen.</b> Tap the display to play on the enlarged screen. Slide any value up or right to increase it, down or left to decrease it. Tap a bottom value for its press action or hold to assign it to M1–M4. Tap Shift to latch or hold it for the fifth value. Repeat a page key to reach its other settings. Drag the waveform to measure time. Tap the cursor to release it.</p>
+<p><b>Touchscreen.</b> Tap the display to play on the enlarged screen. Slide any value up or right to increase it, down or left to decrease it. Tap a bottom value for its press action or hold to assign it to M1–M4. Tap Shift to latch the second row of four or hold it for a temporary change. Repeat a page key to reach its other settings. Drag the waveform to measure time. Tap the cursor to release it.</p>
 <p><b>Fullscreen.</b> Turn a phone sideways or tap Fullscreen on the 64 HP page. Beside Width, tap the gold triangle to loop and the square to stop. If it says Wait, audio is starting. Tap the three dots for the patch arrows, volume and Exit. Each button responds to taps on its icon or label. Touch the panel to close the menu. Drag up or right to increase a knob, down or left to decrease it. Its value appears over the jacks.</p>
 <p><b>Finish</b> changes the artwork on the 64 HP panel and its print. Try switching with a loop running and Plug test on. The default <b>Bands</b> finish carries the screen colours down the voice strips. Punch has a coral spike, Bass an amber sine and Texture a mint noise burst. One, two or three dashes mark the corresponding jacks. <b>Signals</b> keeps the coloured scales on a black background. <b>Etched</b> uses gold and white waveforms. <b>Original</b> restores the plain gold scales.</p>
 <p><b>Matrix · 64 HP</b> puts all voices, effects and controls on one faceplate. M1–M4 sit above their assignments and pickup arrows. Four silver encoders line up with the bottom row of the screen. Use Edit A, B or C to the right of the display to open Voice from Play or Tune. On a voice page, switch layers without leaving the page.</p>
-<p>On Tune, turn encoder 4 for B Gap. Tap <b>Shift</b> at the lower left and the fourth readout turns amber for C Delay. Tap again or change pages to return. You can also hold Shift while turning. On every page the first three controls stay put. On Play, Shift + 4 recalls your fifth assignment.</p>
+<p>On Tune, start with A Pitch, A Sweep, B Pitch and B Gap. <b>Shift</b> turns all four readouts amber for A Pitch Decay, A Decay, B Attack and C Delay. Tap Shift again or change pages to return. On Play, both rows are assignable. Saved fifth assignments stay on ⇧4.</p>
 <p>Press Loop to play or use the spacebar for one trigger. Switch between <b>Staggered · 10 mm</b> and <b>Grid · 11 mm</b> while a loop plays. On those nine-send layouts, try B Pre-fold, then reach across Dry C to Fold A. The staggered version opens the gap there from 6.64 to 9 mm. SAG and Time keep their 13 mm caps. Both layouts use 10 mm encoder caps. Print 1:1 follows your selection.</p>
 <p><b>Blend · two knobs per voice.</b> In Strips, all pots and encoders have 10 mm caps. The right column of each voice sits 4.5 mm higher. That leaves 9.1 mm between rows and 9.77 mm within each pair. Select a letter beside the screen to edit that voice. Follow the colour past Drive and Level to the two balances, then step right to the keys. ON switches the whole voice. FX beside it switches the processing. Turn Dry / Dist from dry through both to distortion only. Turn Fold / Grind from Fold through both to Grind. At noon both sides are full, which can get louder. These controls feed the shared processors. Tap FX for dry only and again to restore the mix. Press Play twice for the common trims in the former Dry slots. A mapped Dry trim controls the common trim in Blend.</p>
 <p><b>Download a one shot.</b> Tap ↓ One shot in the toolbar, or More → ↓ One shot on a phone. Step through the patches or turn any control, tap Hit, then Save WAV. You get the hit you last heard. Full level raises the peak to −1 dB. Use the ON keys to save one voice at a time.</p>
@@ -947,12 +951,11 @@ The browser shows a vector preview. Verify pixel legibility, wiring, FFC bends a
    <button id="shut" aria-label="Close screen" autofocus>×</button>
   </div>
   <div id="readerPatch"></div>
-  <div class="readerKeys">
+  <div id="readerTransport" class="readerKeys" role="group" aria-label="Playback and display">
    <button id="scopeLoop" aria-pressed="false">▶︎ Loop</button><button id="scopeHit">Hit</button><button id="nextView">View ↻</button>
   </div>
-  <div id="readerVoices" class="readerKeys"></div>
-  <div id="readerPages" class="readerKeys"></div>
-  <div id="readerTools" class="readerKeys"></div>
+  <div id="readerPages" class="readerKeys" role="group" aria-label="Encoder pages"></div>
+  <div id="readerVoices" class="readerKeys" role="group" aria-label="Voice selection and routing"></div>
  </div>
 </dialog>
 <dialog id="number"><form id="numeric">
@@ -3716,10 +3719,10 @@ function reference(n){
  patch.channels.forEach(q=>{if(q.count===1){q.count=5;q.stack=0}});
  return patch;
 }
-// The first five slots follow the page. The last four are absolute pots.
+// Play 1–4, Shift 4, M1–M4 and Shift 1–3, in storage order.
 const numeric=['a0','a1','b0','b1','c2'];
 const pageSize=numeric.length;
-const home=['0stack','1stack','2stack','0cents','1cents','0stack','b1','1widen','2cents'];
+const home=['0stack','1stack','2stack','0cents','1cents','0stack','b1','1widen','2cents','0widen','1widen','2widen'];
 const slotLabel=i=>i<pageSize?'Encoder '+(i+1):'M'+(i-pageSize+1);
 const names=['Play','Voice','Shape','Scan','Side','Tune','Vowels','Glide','Choke','Sag','Setup','Stereo FX','Material','Filter','Modulation'];
 const sagPage=names.indexOf('Sag'),setupPage=names.indexOf('Setup'),stereoPage=names.indexOf('Stereo FX'),toolPages=[6,7,3,8];
@@ -4017,16 +4020,59 @@ function mapRange(k){
  if(k.endsWith('scan.start')||k.endsWith('scan.end'))return '0–100% / 0–64 frames';
  return d.options?d.options.join(' / '):d.min+'–'+d.max+d.unit;
 }
-const destinationName=i=>i>=pageSize?slotLabel(i):i===4?'Play ⇧4':'Play '+(i+1);
-const mappedTo=key=>levers.has(key)?'Switch only':slots.flatMap((k,i)=>k===key?[destinationName(i)]:[]).join(' · ');
+// Keep the first nine stored IDs stable across the earlier five-encoder
+// studies and Matrix. The original fifth favourite stays on Shift + 4.
+const macroSlots=[5,6,7,8],shiftedPlay=[9,10,11,4];
+const playSlots=()=>matrixActive()?[0,1,2,3,...shiftedPlay]:[0,1,2,3,4];
+const playLabel=i=>i<4||!matrixActive()?String(i+1):'Shift + '+(shiftedPlay.indexOf(i)+1);
+const destinationName=i=>macroSlots.includes(i)?slotLabel(i):'Play '+playLabel(i).replace('Shift + ','⇧');
+function syncDestinations(){
+ const dest=$('#destination'),previous=dest.value,ids=[...macroSlots,...playSlots()];
+ dest.replaceChildren(...ids.map(i=>new Option(destinationName(i),i)));
+ if(previous&&ids.includes(+previous))dest.value=previous;
+}
+// The first three Shift controls complement each five-parameter page.
+// The last one is supplied by the page itself, including voice-specific variants.
+const shiftRows=pages.map(({rows},i)=>{
+ const voice=(...keys)=>keys.map(k=>i+k);
+ const level='abc'[i]+'4',decay='abc'[i]+'3';
+ const extra=[
+   [level,decay,i===2?'c0':i+'scan.start'],                 // Voice
+   voice('drive','mix','balance'),                          // Shape
+   i===2?['c0','c1','c3']:voice('scan.start','stack','cents'), // Scan
+   voice('fxSide','cents',i===2?'stack':'count'),           // Side
+   ['a2','a3','b2'],                                       // Tune
+   ['1drive','1fold','1clip'],                             // Vowels
+   ['b2','b3','1subLevel'],                                // Glide
+   ['c2','c3','2+rattle'],                                 // Choke
+   ['0mix','1mix','2mix'],                                  // SAG
+   ['f5','g5','1subLevel'],                                // Setup
+   ['0widen','1widen','2widen'],                            // Stereo FX
+   ['c0','c1','2color'],                                   // Material
+   ['2color','2+attack','2+tail'],                          // Filter
+   ['c0','2inharm','2damping']                              // Modulation
+ ];
+ return rows.map((row,j)=>row&&[...extra[j],row[4]]);
+});
+const shortcuts=new Map();
+shiftRows.forEach((rows,i)=>rows.forEach((row,j)=>{
+ if(!row)return;
+ const page=['Voice','Shape','Scan','Side','Tune','Scan ×2','Tune ×2','Scan ×2','Play ×2','Setup','Side ×2','Voice ×2','Shape ×2','Tune ×2'][j];
+ const prefix=[4,8,9,10].includes(j)?'':letters[i]+' ';
+ row.slice(0,3).forEach((key,n)=>{
+   if(!shortcuts.has(key))shortcuts.set(key,new Set());
+   shortcuts.get(key).add(prefix+page+' ⇧'+(n+1));
+ });
+}));
+const controlLocation=k=>[mapLocation(k),...(shortcuts.get(k)||[])].join(' · ');
+const mappedTo=key=>levers.has(key)?'Switch only':[...playSlots(),...macroSlots].filter(i=>slots[i]===key).map(destinationName).join(' · ');
 function mapRows(){
- return parameterGroups.flatMap(([section,keys])=>keys.map(k=>[k,section,slotName(k),mapLocation(k),mapRange(k),format(k),fieldInfo(k),cvInputs[k]||'',mappedTo(k)]));
+ return parameterGroups.flatMap(([section,keys])=>keys.map(k=>[k,section,slotName(k),controlLocation(k),mapRange(k),format(k),fieldInfo(k),cvInputs[k]||'',mappedTo(k)]));
 }
 function initParameterMap(){
  const panel=$('#parameterMap'),rows=$('#parameterRows'),search=$('#findParameter'),dest=$('#destination');
  const sections=$('#parameterSection');
  for(const [name] of parameterGroups)sections.add(new Option(name,name));
- for(const i of [5,6,7,8,0,1,2,3,4])dest.add(new Option(destinationName(i),i));
  function filter(){
    const q=search.value.trim().toLowerCase();
    let count=0;
@@ -4132,15 +4178,15 @@ function fieldInfo(k){
  if(k.endsWith('scan.target')&&p.channels[owner(k)].shape===brownShape)return 'Brown Noise scans its own frames. This target takes effect when the source changes.';
  return defs[k].tip;
 }
-const storeKey='bambam.strips.v1';
+const storeKey='bambam.strips.v2';
 function loadSlots(){
- const restore=map=>map.map((key,i)=>targets.includes(key)?key:home[i]);
+ const restore=map=>home.map((fallback,i)=>targets.includes(map[i])?map[i]:fallback);
  try{
-   const map=JSON.parse(localStorage.getItem(storeKey)??localStorage.getItem('bambam.play.v2'));
-   if(Array.isArray(map)&&map.length===home.length)return restore(map);
+   const map=JSON.parse(localStorage.getItem(storeKey)??localStorage.getItem('bambam.strips.v1')??localStorage.getItem('bambam.play.v2'));
+   if(Array.isArray(map)&&(map.length===9||map.length===home.length))return restore(map);
    const old=JSON.parse(localStorage.getItem('bambam.play.v1'));
    if(Array.isArray(old)&&(old.length===6||old.length===10)){
-     return restore(old.slice(0,pageSize).concat(old.length===10?old.slice(6):home.slice(pageSize)));
+     return restore(old.slice(0,pageSize).concat(old.slice(6)));
    }
  }catch{}
  return home.slice();
@@ -4153,7 +4199,7 @@ function pageKeys(){return bank?pages[edit].rows[bank-1]:slots.slice(0,pageSize)
 function assigned(c){
  if(!c.dial)return c.key;
  if(c.dial==='slot'&&mapping?.slot===c.slot)return mapping.key;
- return c.dial==='macro'?slots[c.slot]:pageKeys()[pageSlot(c.slot)];
+ return c.dial==='macro'?slots[c.slot]:encoderKey(c.slot);
 }
 function slotText(k){
  if(k.endsWith('scan.target')&&p.channels[owner(k)].shape===brownShape)return 'Bank only';
@@ -4211,16 +4257,20 @@ function pickMode(next){
 function buildMapping(){
  const options=assignableGroups.map(([name,keys])=>'<optgroup label="'+name+'">'+keys.map(k=>'<option value="'+k+'">'+slotName(k)+'</option>').join('')+'</optgroup>').join('');
  function selector(i){
-   const id=matrixActive()&&i===4?'Shift + 4':i<pageSize?i+1:slotLabel(i);
-   return '<label>'+(i<pageSize?'PLAY ':'PERFORMANCE ')+id+'<select data-slot="'+i+'" aria-label="Assign '+id+'">'+options+'</select></label>';
+   const macro=macroSlots.includes(i),id=macro?slotLabel(i):playLabel(i);
+   return '<label>'+(macro?'PERFORMANCE ':'PLAY ')+id+'<select data-slot="'+i+'" aria-label="Assign '+id+'">'+options+'</select></label>';
  }
- $('#patches').innerHTML=slots.slice(0,pageSize).map((_,i)=>selector(i)).join('');
- $('#macros').innerHTML=slots.slice(pageSize).map((_,i)=>selector(i+pageSize)).join('');
- for(const [i,el] of [...document.querySelectorAll('#patches select'),...document.querySelectorAll('#macros select')].entries()){
+ syncDestinations();
+ $('#patches').innerHTML=playSlots().map(selector).join('');
+ $('#macros').innerHTML=macroSlots.map(selector).join('');
+ for(const el of document.querySelectorAll('#assign select')){
+   const i=+el.dataset.slot;
    el.value=slots[i];
    el.onchange=()=>{
-     drags.clear();slots[i]=el.value;saveSlots();selectBank(i<pageSize?0:bank);drawFace();
-     read(matrixActive()&&i===4?'Shift + 4':slotLabel(i),slotName(slots[i]),'Assignment saved for all reference sounds.');
+     drags.clear();slots[i]=el.value;saveSlots();selectBank(macroSlots.includes(i)?bank:0);
+     if(matrixActive()&&shiftedPlay.includes(i))shifted=true;
+     drawFace();
+     read(destinationName(i),slotName(slots[i]),'Assignment saved for all reference sounds.');
    };
  }
 }
@@ -4237,9 +4287,9 @@ function editSlot(c,index){
    const slot=learning()?pageSize+c.slot:pageSlot(c.slot);
    slots[slot]=mapping.key;
    saveSlots();mapping=null;buildMapping();
-   lastDial=slot<pageSize?c:m.controls.find(d=>d.dial&&d.slot===slot);
+   lastDial=macroSlots.includes(slot)?m.controls.find(d=>d.dial&&d.slot===slot):c;
    drawFace(index);
-   read(matrixActive()&&slot===4?'Shift + 4':slotLabel(slot),slotName(slots[slot]),slot>=pageSize?pickupHelp(slot):'The next turn changes this value.');
+   read(destinationName(slot),slotName(slots[slot]),macroSlots.includes(slot)?pickupHelp(slot):'The next turn changes this value.');
  }else{
    mapping={slot:c.slot,key:slots[pageSlot(c.slot)]};
    drawFace(index);inspect(c);
@@ -5303,7 +5353,7 @@ function initStudy(){
    syncWeave();
    $('#strike').hidden=matrixActive();
    $('#lesson p').textContent=matrixActive()?'Hold an encoder, release it, then press 1–4 to assign M1–M4. Shift cancels. Follow the arrow on the screen to pick up the value.':lesson;
-   $('#assign p').textContent=matrixActive()?'Use the parameter map to assign any sound control to M1–M4 or Play. Shift + 4 reaches the fifth Play assignment. Both sets are saved in this browser.':assign;
+   $('#assign p').textContent=matrixActive()?'Play has two rows of four favourites. Shift swaps rows while M1–M4 stay available. This browser saves all twelve assignments across patches.':assign;
    if(p)buildMapping();
    m=model(large,matrixActive());
    focusPanel=1;
@@ -5338,7 +5388,7 @@ const matrixGrid={
 const sendPitch=19;
 const matrixStagger={
  ...matrixBase,
- copy:'Four pots above the waveform and four encoders below. Tap Shift to keep the alternate fourth control active, or hold it for a temporary change.',
+ copy:'Four pots above the waveform and four encoders below. Tap Shift to keep the alternate row active, or hold it for a temporary change.',
  test:'Hold Shift with your left thumb while turning encoder 4. Try the Side key with TRIG and the upper CV row patched.',
  cap:10,x:107.59,pitch:sendPitch,rows:[14.7,33.7,52.7],stagger:5,
  stereoPitch:25.73,sendY:76.7,keyY:89
@@ -5365,10 +5415,12 @@ function setGrip(id){
  }
 }
 const matrixActive=()=>flow==='matrix';
-// Keep logical slots 0–4 for the original pages, saved maps and editor.
-// Only the fourth physical encoder ever changes its binding with Shift.
 let shifted=false,shiftPress=null,releaseShift=false;
-const pageSlot=i=>shifted&&i===3?4:i;
+const pageSlot=i=>shifted?shiftedPlay[i]:i;
+function encoderKey(i){
+ if(!bank)return slots[pageSlot(i)];
+ return shifted?shiftRows[edit][bank-1][i]:pageKeys()[i];
+}
 const matrixAssignHelp='Press 1–4 for M1–M4 or Shift to cancel.';
 function resetMatrixShift(){
  shifted=releaseShift=false;
@@ -5388,11 +5440,11 @@ function toggleMatrixShift(index){
  }else setMatrixShift(!shifted,index);
 }
 function bindMatrixShift(host=device){
- const turningFourth=()=>[...drags.values()].some(d=>d.c.dial==='slot'&&d.c.slot===3);
+ const turning=()=>[...drags.values()].some(d=>d.c.dial==='slot');
  // A release during a turn, number entry or assignment must not send
  // the rest of that gesture to a different parameter.
  function finish(){
-   if(releaseShift&&!turningFourth()&&!mapping&&!$('#number').open){
+   if(releaseShift&&!turning()&&!mapping&&!$('#number').open){
      releaseShift=false;
      setMatrixShift(false);
    }
@@ -5403,7 +5455,7 @@ function bindMatrixShift(host=device){
    if(c?.action!=='shift'||e.button!==0)return;
    e.preventDefault();
    host.setPointerCapture(e.pointerId);
-   if(shiftPress||turningFourth())return;
+   if(shiftPress||turning())return;
    if(mapping){toggleMatrixShift();return}
    shiftPress={id:e.pointerId,start:e.timeStamp,used:shifted};
    if(!shifted)setMatrixShift(true);
@@ -5610,13 +5662,13 @@ function matrixEncoderRow(){
  let s=rect(0,346,760,86,'#0e2426',6)+line(0,346,760,346,'#436563',2);
  for(let i=0;i<4;i++){
    const [title,value,color]=displaySlot(i),x=190*i;
-   const alt=i===3&&!learning();
+   const alt=shifted&&!learning();
    if(i)s+=line(x,355,x,424,'#355251',2);
    if(alt){
-     if(shifted)s+=rect(x+3,349,184,80,'#43341c',5)+line(x+4,348,x+186,348,amber,4);
-     s+=labelAt(x+10,378,'⇧',shifted?amber:soft,24);
+     s+=rect(x+3,349,184,80,'#43341c',5)+line(x+4,348,x+186,348,amber,4);
+     s+=labelAt(x+10,378,'⇧',amber,24);
    }
-   s+=txt(x+(alt?106:95),377,title,Math.min(22,(alt?142:172)/(.61*title.length)),alt&&shifted?amber:color);
+   s+=txt(x+(alt?106:95),377,title,Math.min(22,(alt?142:172)/(.61*title.length)),alt?amber:color);
    s+=txt(x+95,416,value,Math.min(30,172/(.61*value.length)),cream,'','middle','data-value="'+i+'"');
  }
  return '<g class="encoderRow">'+s+'</g>';
@@ -5646,12 +5698,12 @@ function matrixHelp(c){
  }
  if(blendActive()){const info=blendHelp(c);if(info)return info}
  if(c.action==='shift')return {name:'Shift',value:mapping?'Cancel':shifted?'On':'Off',
-   help:mapping?'Cancel the assignment.':'Encoder 4 switches between '+slotName(pageKeys()[3])+' and '+slotName(pageKeys()[4])+'. Tap to latch or hold for a temporary change. A page change resets Shift.'};
+   help:mapping?'Cancel the assignment.':'Shift · '+(bank?shiftRows[edit][bank-1]:shiftedPlay.map(i=>slots[i])).map(slotName).join(' · ')+'. Hold or tap to latch. Changing pages releases Shift.'};
  if(c.dial==='slot'&&learning())return {name:'Assign to M'+(c.slot+1),value:slotName(mapping.key),help:matrixAssignHelp};
- if(c.action==='page'&&c.i===5)return {name:'Tune',value:'A + B + C',help:'A Pitch, A Sweep, B Pitch and B Gap. Use Shift + 4 for C Delay. Press an encoder for numeric entry.'};
+ if(c.action==='page'&&c.i===5)return {name:'Tune',value:'A + B + C',help:'A Pitch, A Sweep, B Pitch and B Gap. Shift for A Pitch Decay, A Decay, B Attack and C Delay. Press an encoder for numeric entry.'};
  if(c.action==='page'&&c.i===4)return {name:'Side',value:bank===stereoPage?'Stereo FX':layers[edit],help:'One press edits Widen, Side Drive and Spread. Press Side twice for A, B and C FX Side and SAG Link. Shift + 4 adjusts FX Detune.'};
  if(c.action==='page'&&c.i===1)return {name:'Voice',value:layers[edit],help:'Source, voice count, stack and detune. Use Shift + 4 for Spread.'};
- if(c.action==='page'&&c.i===0)return {name:'Play',value:'Favorites',help:'Shift + 4 recalls your fifth Play assignment. Press Play twice for SAG and the dry trims.'};
+ if(c.action==='page'&&c.i===0)return {name:'Play',value:'Favorites',help:'Shift recalls your other four favourites. Press Play twice for SAG and the dry trims.'};
  if(c.action==='monitor')return {name:'Mono check',value:mono?'Mono':'Stereo',help:'Listen to the center sum. The stereo settings stay in place.'};
  if(c.action==='edit'&&!mapping&&(bank===0||bank===5))return {name:'Edit '+letters[c.i],value:layers[c.i],help:'Jump straight to Voice from Play or Tune. On a layer page the same key changes only the layer.'};
  if(matrixKeys.includes(c.key)){
@@ -6085,7 +6137,7 @@ function blendHelp(c){
  if(action==='page'&&i===2)return bank===setupPage?
    {name:'Shape',value:'Setup',help:'Tempo, Profile, Bite Cut and Width. Shift + 4 adjusts FX Detune. Profile and Bite Cut affect Fonderie only.'}:
    {name:'Shape',value:layers[edit],help:'Clip, '+(edit===2?'noise colour':'pre-fold')+', spread and route trim. Shift + 4 selects '+(edit===1?'Clean sub.':'the source.')+' Press Shape twice for Setup.'};
- if(action==='page'&&i===0)return {name:'Play',value:'Favorites',help:'Shift + 4 recalls your fifth Play assignment. Press Play twice for SAG, Time and the three route trims.'};
+ if(action==='page'&&i===0)return {name:'Play',value:'Favorites',help:'Shift recalls your other four favourites. Press Play twice for SAG, Time and the three route trims.'};
 }
 function blendKey(i,j){
  if(!j)p.on[i]=!p.on[i];
@@ -6336,7 +6388,7 @@ function choose(n){
  selectBank(n>=firstStereoSound?stereoPage:texturePreset(n)?textureGroups[textureTab(n)][2]:n<20?0:firstPage);
  if(texturePreset(n)&&textureTab(n)===3&&matrixActive())shifted=true;
  showSound(n);
- shafts??=slots.slice(pageSize).map(k=>position(k));
+ shafts??=macroSlots.map(i=>position(slots[i]));
  $('#preset').value=n;$('#tempo').textContent=p.bpm+' BPM';
  drawFace();defaultHint();refresh();
  if(oneShot?.open&&!running)hit();
@@ -6462,7 +6514,7 @@ device.onpointermove=e=>{
 function pressDial(c,index=m.controls.indexOf(c)){
  if(c.dial!=='slot')return;
  if(learning()||!bank)editSlot(c,index);
- else if(numeric.includes(assigned(c)))numberEntry(assigned(c),index);
+ else if(numeric.includes(assigned(c))||bank===5&&shifted)numberEntry(assigned(c),index);
 }
 device.onpointerup=device.onlostpointercapture=device.onpointercancel=e=>{
  const drag=drags.get(e.pointerId);if(!drag)return;
@@ -6706,8 +6758,12 @@ function bindReader(){
    parent.append(el);
    return el;
  };
- const voices=$('#readerVoices'),pages=$('#readerPages'),tools=$('#readerTools');
- voices.replaceChildren();pages.replaceChildren();tools.replaceChildren();
+ const voices=$('#readerVoices'),pages=$('#readerPages'),transport=$('#readerTransport');
+ voices.replaceChildren();pages.replaceChildren();
+ for(const button of transport.querySelectorAll('.control'))button.remove();
+ key(transport,'monitor','Mono');
+ key(pages,'shift','Shift');
+ for(const i of [0,5,4,1,2,3])key(pages,'page',names[i],i);
  for(let i=0;i<3;i++){
    const col=document.createElement('div'),sends=document.createElement('div');
    col.style.setProperty('--led',tones[i]);
@@ -6720,8 +6776,7 @@ function bindReader(){
    });
    col.append(sends);voices.append(col);
  }
- for(const i of [0,5,1,2,3,4])key(pages,'page',names[i],i);
- key(tools,'shift','Shift');key(tools,'monitor','Mono');key(tools,'sub','B sub');
+ key(voices,'sub','B sub');
  for(const [dial,row] of [['slot',$('#readerSlots')],['macro',$('#readerMacros')]]){
    row.replaceChildren();
    if(dial==='macro'&&!matrixActive())continue;
@@ -6741,7 +6796,10 @@ function showReader(){
  for(const key of reader.querySelectorAll('button.control')){
    const c=m.controls[key.dataset.n];
    key.setAttribute('aria-pressed',!!lit(c));
-   if(c.action==='shift')key.textContent=mapping?'Cancel':'Shift';
+   if(c.action==='shift'){
+     key.textContent=mapping?'Cancel':'Shift';
+     key.setAttribute('aria-label',key.textContent);
+   }
  }
  for(const el of values.querySelectorAll('.control')){
    const c=m.controls[el.dataset.n],k=assigned(c);

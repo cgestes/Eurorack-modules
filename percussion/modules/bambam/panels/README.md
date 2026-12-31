@@ -28,9 +28,28 @@ The **nine-send** alternatives keep independent Dry, Fold and Grind gains. The t
 
 The four M pots above the 3.5 inch screen and the four push encoders below it share the same 20.5 mm spacing. The display shows each pot’s assignment, pickup arrow and value at the top, the waveform in the middle and the four encoder values at the bottom.
 
-**Shift** sits to the left of the six page keys. Tap it to latch or hold it for a temporary change. Only encoder 4 changes, and its readout lights amber. Tap again or change pages to clear Shift. If you release Shift during a turn, the encoder stays on the same parameter until you finish.
+**Shift** sits to the left of the six page keys. Tap it to latch or hold it for a temporary change. All four readouts turn amber and show a second row of assignments. M1–M4 stay available. Tap again or change pages to clear Shift. If you release Shift during a turn, the encoder stays on the same parameter until you finish.
 
-On **Tune**, the row is A Pitch, A Sweep, B Pitch and B Gap. Shift + 4 gives C Delay. Press the encoder for numeric entry. On **Play**, Shift + 4 recalls the fifth saved assignment. You can assign any shifted target to M1–M4 by holding its encoder, releasing it and pressing 1–4. Press Shift to cancel an assignment.
+On **Tune**, the row is A Pitch, A Sweep, B Pitch and B Gap. Press any Tune encoder to enter an exact number on either row. On **Play**, you can assign all eight positions. Earlier favourites stay in place, including the fifth on Shift + 4. You can assign any shifted target to M1–M4 by holding its encoder, releasing it and pressing 1–4. Press Shift to cancel an assignment.
+
+| Page | Shift + 1 | Shift + 2 | Shift + 3 | Shift + 4 |
+|---|---|---|---|---|
+| Play defaults | A Widen | B Widen | C Widen | B Detune |
+| Play ×2 · SAG | A Dry / Dist | B Dry / Dist | C Dry / Dist | C trim |
+| Tune | A Pitch Decay | A Decay | B Attack | C Delay |
+| B Tune ×2 · Glide | B Attack | B Decay | Sub Level | B Gap |
+| C Tune ×2 · Modulation | C Ring | Inharm | Damping | Air side |
+| Voice | Level | Decay | Position or C Ring | Spread |
+| C Voice ×2 · Material | C Ring | C Noise | Colour | Source |
+| Shape | Drive | Dry / Dist | Fold / Grind | Source or B clean sub |
+| C Shape ×2 · Filter | Colour | Attack | Noise tail | Sweep time |
+| Setup | Fold Level | Grind Level | Sub Level | FX Detune |
+| A or B Scan | Position | Stack | Detune | Source |
+| B Scan ×2 · Vowels | Drive | Pre-fold | Clip | Formant |
+| C Scan | C Ring | C Noise | C Decay | Rattle |
+| C Scan ×2 · Choke | C Delay | C Decay | Rattle | Metal |
+| Side | FX Side | Detune | Count or C Stack | Stack or C Air side |
+| Side ×2 · Stereo FX | A Widen | B Widen | C Widen | FX Detune |
 
 The default Strips layout puts Edit A/B/C and View beside the screen. From Play or Tune, press A, B or C to open Voice. From a layer page, change layers in place. The Output row runs from Sub Level through FX Detune and Width to Mono. The older comparisons retain the B Sub button.
 
@@ -160,7 +179,7 @@ The [A0.1 controls](../../../shared/bambam/A0/Controls.csv) and [controller allo
 | Part | A0.1 pair | 64 HP Strips | Change |
 |---|---:|---:|---|
 | Pots | 40 | 45 | 41 dedicated and four assignable. Added A/B Pre-fold, SAG, Time and Sub Level. The six old sends become six balances. |
-| Push encoders | 5 | 4 | Shift + 4 reaches the fifth setting. |
+| Push encoders | 5 | 4 | Shift selects a second row of four. |
 | Keys | 21 | 18 | All illuminated. Six ON/FX, three Edit, six page keys, View, Shift and Mono. |
 | Levers | 0 | 3 | Two circuit selectors and the three-position SAG switch. |
 | Jacks | 26 | 29 | Added Velocity, SAG and Time. Swapped B Detune for C Decay. |

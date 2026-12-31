@@ -13,11 +13,10 @@
    <button id="shut" aria-label="Close screen" autofocus>×</button>
   </div>
   <div id="readerPatch"></div>
-  <div class="readerKeys">
+  <div id="readerTransport" class="readerKeys" role="group" aria-label="Playback and display">
    <button id="scopeLoop" aria-pressed="false">▶ Loop</button><button id="scopeHit">Hit</button><button id="nextView">View ↻</button>
   </div>
-  <div id="readerVoices" class="readerKeys"></div>
-  <div id="readerPages" class="readerKeys"></div>
-  <div id="readerTools" class="readerKeys"></div>
+  <div id="readerPages" class="readerKeys" role="group" aria-label="Encoder pages"></div>
+  <div id="readerVoices" class="readerKeys" role="group" aria-label="Voice selection and routing"></div>
  </div>
 </dialog>

@@ -108,7 +108,7 @@ dialog b{color:var(--ink)}
 }
 
 .encoderGuide{margin-top:16px;background:#0d191b;border:1px solid #35494a;padding:6px 12px;border-radius:6px}
-.guideRow{display:grid;grid-template-columns:1.12fr repeat(5,1fr);align-items:center;text-align:center;padding:8px 0;font:600 13px/1.48 var(--mono);text-transform:uppercase}
+.guideRow{display:grid;grid-template-columns:1.12fr repeat(4,1fr);align-items:center;text-align:center;padding:8px 0;font:600 13px/1.48 var(--mono);text-transform:uppercase}
 .guideRow+.guideRow{border-top:1px solid #2a3c3e}
 .guideRow strong{text-align:left;color:#88e6cc}
 .guideRow span{color:#8faaa9}
@@ -548,13 +548,16 @@ button.lane:focus-visible{outline-offset:-2px}
 #scopeDock .scopeHead button{width:38px;font:20px/1 var(--mono)}
 #scopeDock .scopeHead #scopeClose{margin-left:5px;color:#f6ddd1}
 #scopePatch{font:12px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#b5cbc7}
-#scopeKeys,#scopeTransport{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-#scopeTransport{grid-template-columns:1fr 1.4fr 1fr}
+#scopeKeys,#scopeTransport{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
 #scopeTransport:has(#freeze[hidden]) #scopeView{grid-column:span 2}
-#scopeShift{touch-action:none}
 #scopeKeys{border-top:1px solid #344647;padding-top:var(--gap)}
 #scopeDock :is(.scopeHead,.scopeGrid) button{font-weight:700;font-size:12px;min-height:42px;padding:4px 1px;background:#1f3033;border:1px solid #435456;color:#e3eae6;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #scopeDock .scopeHead button{font-size:20px;min-height:36px}
+#scopeDock #scopeShift{grid-row:span 2;touch-action:none;color:#f2c168;border-color:#967a4a;background:#302a20;font:700 12px var(--mono)}
+#scopeDock #scopeShift::before{content:'⇧';display:block;font:21px/1.1 var(--mono);margin-bottom:3px}
+#scopeDock #scopeShift[aria-pressed=true]{color:#241906;background:#f2c168;border-color:#ffdb93}
+#scopeKeys button[data-key]{font-family:var(--mono);letter-spacing:.04em}
+#scopeDock #scopeTransport button{font-size:clamp(11px,1.4vw,12px)}
 #scopeDock :is(.scopeHead,.scopeGrid) button:is([aria-pressed=true],.lit){color:#191816;background:#f2c168;border-color:#ffd58a}
 #scopeDock #scopePlay{background:#8ae0c6;color:#0c2821;border-color:#8ae0c6}
 #scopeDock #scopePlay[aria-pressed=true]{background:#ff9677;color:#251612;border-color:#ff9677}
@@ -599,6 +602,24 @@ button.lane:focus-visible{outline-offset:-2px}
  #measure{margin-top:5px}
 }
 #options select{padding:7px;grid-column:span 2}
+#modal:has(.playAssignment){width:min(94vw,760px);max-width:94vw;padding:16px}
+#modal #options:has(.playAssignment){grid-template-columns:repeat(4,minmax(0,1fr))}
+#options label.playAssignment{grid-column:span 1;margin:0;color:#9be0d9;font:700 12px var(--mono);min-width:0}
+#options label.playAssignment:nth-child(n+5){color:var(--gold)}
+#options .playAssignment select{display:block;width:100%;margin-top:5px;height:38px;color:var(--ink);font-size:13px}
+#options:has(.playAssignment) button{grid-column:span 2;text-align:center}
+#options:has(.playAssignment) button:first-of-type{background:#8ae0c6;color:#0c2821}
+@media(max-width:620px){
+ #modal #options:has(.playAssignment){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #options:has(.playAssignment) button{grid-column:span 1;font-size:12px;padding:5px}
+}
+@media(max-height:350px) and (min-width:520px){
+ #modal:has(.playAssignment){padding:6px 12px}
+ #modal #options:has(.playAssignment){grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:5px}
+ #modal:has(.playAssignment) #details{display:none}
+ #options .playAssignment select{height:30px;font-size:11px;padding:2px;margin-top:2px}
+ #options:has(.playAssignment) button{grid-column:span 2}
+}
 @media(max-width:1110px){
  #rackBar{gap:6px}#rackLevel{flex-grow:1}#rackLevel input{width:100%;max-width:none}
  #rackTools{padding:8px}
@@ -1216,10 +1237,13 @@ button.lane:focus-visible{outline-offset:-2px}
  <div id="scopeDock">
   <div class="scopeHead"><h2>FORGE</h2><button id="scopePrev" aria-label="Previous patch">‹</button><button id="scopeNext" aria-label="Next patch">›</button><button id="scopeClose" aria-label="Close screen" autofocus>×</button></div>
   <div id="scopePatch"></div>
-  <div id="scopeTransport" class="scopeGrid"><button id="scopePlay">Play loop</button><button id="scopeView">View</button><button id="freeze">Freeze</button></div>
-  <div id="scopeKeys" class="scopeGrid">
-   <button id="scopeShift">SHIFT</button><button data-key="chokeKey">CHOKE</button><button data-key="envKey">ENV</button><button data-key="cvKey">CV</button>
-   <button data-key="pagePLAY">PLAY</button><button data-key="pageWAVE">WAVE</button><button data-key="pageBODY">BODY</button><button data-key="pagePATH">PATH</button>
+  <div id="scopeTransport" class="scopeGrid" role="group" aria-label="Playback and display">
+   <button id="scopePlay">▶ Loop</button><button data-key="chokeKey">Choke</button><button id="scopeView">View ↻</button><button id="freeze">Freeze</button>
+  </div>
+  <div id="scopeKeys" class="scopeGrid" role="group" aria-label="Encoder pages">
+   <button id="scopeShift" aria-label="Shift">SHIFT</button>
+   <button data-key="pagePLAY">PLAY</button><button data-key="envKey">ENV</button><button data-key="cvKey">CV</button>
+   <button data-key="pageWAVE">WAVE</button><button data-key="pageBODY">BODY</button><button data-key="pagePATH">PATH</button>
   </div>
  </div>
 </dialog>
@@ -4301,7 +4325,7 @@ $('guide').onclick=()=>{
 <h3 id="guideNotes">Inputs, recall and playing tips</h3>
 <p><b>Fullscreen.</b> In Rack, turn your phone sideways or tap Fullscreen. Tap Loop above the screen. More → Rastouille toggles the second panel. Tap its LCD to open the full editor. Hiding the panel keeps patched outputs running. Drag knobs up or right to increase, down or left to decrease. Values appear over the jacks. An arrow points to the pickup target. Tap More for patches, patterns and volume. Use ‹ and › to change patches. Turn Follow off to keep your CV settings. Exit returns to the rack while playback continues.</p>
 <p><b>iPhone.</b> Tap Play loop and adjust media volume while the loop runs. If the meters move but you hear nothing, check the selected output and try opening the page directly in Safari with Silent Mode off. ↓ WAV saves the current loop for listening outside the synth.</p>
-<p><b>Module.</b> The 61 panel settings and Harmony belong to the sound. Press SHIFT + PATH encoder 1 or tap a CV 1–4 jack for the harmony and motion controls. PLAY has four assignments plus SHIFT + 4. It starts with PM Wave, PD A, PD B and Fold.</p>
+<p><b>Module.</b> The 61 panel settings and Harmony belong to the sound. Press SHIFT + PATH encoder 1 or tap a CV 1–4 jack for the harmony and motion controls. PLAY has two rows of four favourites. It starts with PM Wave, PD A, PD B and Fold.</p>
 <p><b>Download a one shot.</b> Tap ↓ One shot, or More → ↓ One shot in landscape. It takes the first note of the pattern you were hearing. Step through the sounds, turn any control, set Note and Gate, then Save WAV. Full level raises the peak to −1 dB. Turn it off to keep the level you hear. Close it to return to your pattern.</p>
 <p><b>One shot.</b> Choose One shot in the pattern menu. Tap Hit to retrigger. More in landscape and Inputs in portrait have a keyboard and a gate from 10 ms to 8 seconds. WAV exports the first attack and decay. With live input, Record hit starts a new capture of 3.2 seconds or more.</p>
 <p><b>Modulation.</b> Each of the 39 CV destinations remembers a source and depth from −100% to +100%. Choose a sine, triangle, rising ramp, note decay, kick envelope or either custom ENV or LFO. LFO cycle and Strike source also follow modulation. A–D store module and modulation together.</p>
@@ -4316,7 +4340,7 @@ $('guide').onclick=()=>{
 <p><b>Res.</b> Parallel sends the same signal to both lines. Series feeds R1 into R2 before the R1 fader. Cross feeds each damped return into the other delay using the receiving delay’s signed Regen.</p>
 <p><b>Drive.</b> Pre saturates Excite before the dry split. Mid saturates the Wet blend before Tone. Post saturates after Tone. The output filters and Self PM tap stay after all three positions.</p>
 <p><b>Noise.</b> Audio joins Excite. PM bends oscillator A instead. Wet only feeds the delay input after the dry split. Raise Noise and Wet, then try changing RES. Strike’s short burst stays independent.</p>
-<p><b>Touchscreen.</b> Tap the display. Slide a value up or right to increase it, down or left to decrease it. Tap for the panel press action. Hold PLAY to assign favourites. Hold or latch SHIFT for the fourth value. You can also drag a meter, wave, EQ curve, routing row or CV depth. The Voice and Stages traces retain their time cursors.</p>
+<p><b>Touchscreen.</b> Tap the display. Slide a value up or right to increase it, down or left to decrease it. Tap for the panel press action. Hold PLAY to assign favourites. Hold or latch SHIFT to swap all four values. You can also drag a meter, wave, EQ curve, routing row or CV depth. The Voice and Stages traces retain their time cursors.</p>
 <p><b>54 HP rack.</b> Drag a pot, fader or push encoder up and down. The computer’s Shift key slows drags. Tap a knob or a fader cap for an exact value, right-click for CV. Tap a jack to patch it or listen at an output. View cycles the screen. Tap the glass for a larger display. Freeze a waveform to inspect one instant while the voice keeps running.</p>
 <p><b>Wave.</b> Turn encoders 1 and 2 to choose a bank independently for A and B. Tap either encoder or Shape knob for the bank picker and its live waveform. Drag the black Shape knobs or patch A SHP and B SHP to scan. Encoder 4 adjusts B Fine. The PM 1 knob sets PM Index.</p>
 <p><b>Wave banks.</b> Pair is the original sine to saw range. Classic sweeps from sine through triangle, saw and square to a 12.5% pulse. Vowel, Hollow and Teeth each have 33 frames. With Follow on, try DnB · Vowel, Brostep · Hollow and Industrial · Teeth with their matching patterns. Tap Upper to hear them alone.</p>
@@ -5197,18 +5221,21 @@ const rackUI=(()=>{
  const views=['Voice','Stages','Levels','EQ','CV','Routes','Waves'];
  const ROUTES=views.indexOf('Routes'),WAVES=views.indexOf('Waves');
  // The LCD, key legends, parameter guide and encoder gestures share this map.
+ // Each page has two rows of four. A repeated key selects another pair of rows.
  const pages={
-  PLAY:{main:[PM_WAVE,PD_A,PD_B,FOLD,2],alternate:'Assign'},
-  WAVE:{main:[BANK_A,BANK_B,PM_WAVE,PD_A,2],shift:[8,9,30,29,5],alternate:'Pitch',view:WAVES},
-  BODY:{main:[23,24,31,32,33],shift:[14,19,35,36,TRIM],alternate:'Tone',view:views.indexOf('EQ')},
-  PATH:{main:[MUTE+1,MUTE+2,MUTE+3,MUTE+4,MUTE+5],shift:[6,7,10,39,MUTE],alternate:'Voice',view:ROUTES}
+  PLAY:{main:[PM_WAVE,PD_A,PD_B,FOLD, 3,26,28,2],alternate:'Assign'},
+  WAVE:{main:[BANK_A,BANK_B,PM_WAVE,PD_A, 0,SHAPE_B,3,2],again:[8,9,30,29, 1,25,26,5],alternate:'Pitch',view:WAVES},
+  BODY:{main:[23,24,31,32, 22,13,34,33],again:[14,19,35,36, 16,17,18,TRIM],alternate:'Tone',view:views.indexOf('EQ')},
+  PATH:{main:[MUTE+1,MUTE+2,MUTE+3,MUTE+4, 11,15,20,MUTE+5],again:[6,7,10,39, 1,38,4,MUTE],alternate:'Voice',view:ROUTES}
  };
+ const slotLabel=j=>j<4?String(j+1):'SHIFT + '+(j-3);
  const pdPair=[PD_A,PD_B];
- const playKey='modularcore.forge.play.5',defaults=pages.PLAY.main.slice();
+ const playKey='modularcore.forge.play.6',defaults=pages.PLAY.main.slice();
  let page=panelDemo||wiringDemo?'PATH':demoIndex>=152?'PLAY':'WAVE',shifted=false,second=false;
  // Keep stable IDs during drags, even when the page changes under another finger.
  const VCA=MUTE+6,CV=VCA+4,ENV=CV+4,targets=[...Object.keys(portTargets),...cvDestinations];
- const contours=[['Attack',0,4000],['Decay',1,8000],['Sustain',0,100],['Release',1,8000],['Curve',-100,100]];
+ const contours=[['Attack',0,4000],['Decay',1,8000],['Sustain',0,100],['Release',1,8000],
+  ['Trigger',0,1,triggerNames],['Contour',0,1,['AD','ADSR']],['Amp',0,2,ampNames],['Curve',-100,100]];
  const DEPTH=ENV+contours.length*2,depthRows=[];
  function special(id){
   // The first four depths belong to patch jacks. The rest are virtual CVs.
@@ -5226,16 +5253,20 @@ const rackUI=(()=>{
    const j=id-CV,r=P.motion.inputs[j];
    return {name:'CV '+(j+1),v:targets.indexOf(r.dest),text:portName(r.dest),range:[0,targets.length-1],set:x=>r.dest=targets[x]};
   }
-  const j=id-ENV,env=P.motion.env[Math.floor(j/5)],[name,lo,hi]=contours[j%5],key=name.toLowerCase(),v=env[key];
-  return {name,v,text:v+(hi===100?'%':' ms'),range:[lo,hi],set:x=>env[key]=x};
+  const j=id-ENV,env=P.motion.env[Math.floor(j/contours.length)];
+  const [name,lo,hi,labels]=contours[j%contours.length];
+  const target=name==='Amp'?P.motion:env,key=name==='Contour'?'kind':name.toLowerCase(),v=target[key];
+  return {name:name==='Amp'?(P.motion.vca?'Noise env':'All env'):name,v,
+   text:labels?labels[v]:v+(hi===100?'%':' ms'),range:[lo,hi],set:x=>target[key]=x};
  }
  const extraPages={
-  ENV:[VCA,VCA+1,VCA+2,VCA+3,24],CV:[CV,CV+1,CV+2,CV+3,PM_WAVE],
-  E1:contours.map((_,j)=>ENV+j),E2:contours.map((_,j)=>ENV+5+j)
+  ENV:[VCA,VCA+1,VCA+2,VCA+3, 38,4,27,21],
+  CV:[CV,CV+1,CV+2,CV+3, DEPTH,DEPTH+1,DEPTH+2,DEPTH+3],
+  E1:contours.map((_,j)=>ENV+j),E2:contours.map((_,j)=>ENV+contours.length+j)
  };
  const encRow=(alt=shifted)=>{
-  const row=extraPages[page]||(second?pages[page].shift:pages[page].main);
-  return [row[0],row[1],row[2],row[alt?4:3]];
+  const row=extraPages[page]||(second?pages[page].again:pages[page].main);
+  return alt?row.slice(4):row.slice(0,4);
  };
  const encId=j=>encRow()[j];
  const rowTitle=()=>(second?pages[page].alternate:page)+(shifted?' / SHIFT':'');
@@ -5703,11 +5734,11 @@ const rackUI=(()=>{
     detail:s.hints.map((hint,j)=>s.caps[j]+' — '+hint).join(' ').replace(/\.$/,''),value:s.names[P.wiring[id]]});
   }
   for(const [name,p] of Object.entries(pages)){
-   if(!p.shift)continue;
+   if(!p.again)continue;
    const rows=group(name+' + '+p.alternate);
-   for(const [layer,ids] of [['',p.main],[' ×2',p.shift]]){
+   for(const [layer,ids] of [['',p.main],[' ×2',p.again]]){
     ids.forEach((id,j)=>{
-     const position=name+layer+' '+(j===4?'SHIFT + 4':j+1);
+     const position=name+layer+' '+slotLabel(j);
      if(name==='WAVE'&&!layer&&j===2){
       row(rows,PM_WAVE,position+' · press PM/Fold');row(rows,FOLD,position+' · press PM/Fold');return;
      }
@@ -5720,14 +5751,19 @@ const rackUI=(()=>{
  }
  function parameterGuide(){
   const groups=parameterMap();
-  const head=Object.entries(pages).map(([name,p])=>{
-   const cells=p.main.map((id,j)=>'<div>'+(name==='WAVE'&&pdPair.includes(id)?'PD A/B':name==='WAVE'&&j===2?'PM / Fold':nameOf(id))+(p.shift?'<small>'+nameOf(p.shift[j])+'</small>':'')+'</div>');
-   return '<div class="guideRow"><strong>'+name+'<small>'+p.alternate+'</small></strong>'+cells.join('')+'</div>';
+  const guideRows=Object.entries(pages).flatMap(([name,p])=>
+   p.again?[[name,p.main],[name+' ×2',p.again]]:[[name,p.main]]);
+  const head=[...guideRows,...Object.entries(extraPages)].map(([name,ids])=>{
+   const cells=ids.slice(0,4).map((id,j)=>{
+    const label=name==='WAVE'&&j===3?'PD A/B':name==='WAVE'&&j===2?'PM / Fold':nameOf(id);
+    return '<div>'+label+'<small>'+nameOf(ids[j+4])+'</small></div>';
+   });
+   return '<div class="guideRow"><strong>'+name+'<small>⇧</small></strong>'+cells.join('')+'</div>';
   }).join('');
   const rows=groups.map(({title,rows})=>'<section><h3>'+title+'</h3>'+rows.map(r=>{
    const {id,where,name,options,cv,detail,value}=r;
    const mod=P.cv[id]?cvNames[P.cv[id]]+' '+unit(P.depth[id],'%'):'';
-   const links=pages.PLAY.main.flatMap((v,j)=>v===id?['PLAY '+(j===4?'SHIFT + 4':j+1)]:[]);
+   const links=pages.PLAY.main.flatMap((v,j)=>v===id?['PLAY '+slotLabel(j)]:[]);
    const also=links.length?' · '+links.join(' · '):'';
    const patch=cv==='—'?'':(cv==='Virtual'?'Virtual CV':'CV jack · '+cv)+(mod?' · '+mod:'');
    const section=title.split(' + ')[where.includes('×2')?1:0];
@@ -5747,10 +5783,10 @@ const rackUI=(()=>{
    '<div><a href="#harmony">'+name+' ↗</a><small>'+where+'</small></div><div>'+detail+'</div><output>'+now+'</output></div>').join('');
   return `<div id="parameterMap">
    <p><a id="guideSounds" href="#sounds">Browse all ${recipes.length} sounds</a> · Search by instrument, number, waveform or CV route.</p>
-   <p><b>Four push encoders.</b> Hold SHIFT or tap to latch the fourth encoder’s second assignment. Press WAVE, BODY or PATH again for the gold row.</p>
-   <div class="encoderGuide"><div class="guideRow"><strong>KEY</strong><span>1</span><span>2</span><span>3</span><span>4</span><span>SHIFT 4</span></div>${head}</div>
+   <p><b>Four push encoders.</b> Hold SHIFT for the gold row of four or tap to latch it. Press WAVE, BODY or PATH twice for the ×2 pages.</p>
+   <div class="encoderGuide"><div class="guideRow"><strong>KEY</strong><span>1</span><span>2</span><span>3</span><span>4</span></div>${head}</div>
    <p>Press <b>WAVE 3</b> for PM Wave or Fold. Press <b>WAVE 4</b> to switch PD between A and B. Hold PLAY to assign favourites. Press SHIFT + PATH encoder 1 for Harmony.</p>
-   <p><b>ENV</b> cycles A / B / AB / Sub assignments, ENV 1 and ENV 2. Turn to set ADSR, SHIFT + 4 for curve. Press a contour encoder for shape and trigger. <b>CV</b> assigns four destinations. Press to patch a source. VIEW cycles all seven displays, including Levels. CHOKE cuts both tails.</p>
+   <p><b>ENV</b> cycles A / B / AB / Sub assignments, ENV 1 and ENV 2. SHIFT selects four levels or the trigger, contour, amp source and curve. The amp source controls noise when VCAs are independent, otherwise all voices. Kick always uses AD. <b>CV</b> assigns four destinations. SHIFT adjusts their depths. Press to patch a source. VIEW cycles all seven displays, including Levels. CHOKE cuts both tails.</p>
    <div class="guideFind"><input type="search" id="findSetting" aria-label="Find a sound setting" placeholder="Find a setting, key or CV jack"><span id="foundSettings" role="status"> ${groups.reduce((n,g)=>n+g.rows.length,editors.length)} entries</span></div>
    <p class="guideLegend">Panel positions run left to right. Values show the current patch before CV. SHIFT only changes the encoders. <a href="#guideNotes">Inputs, recall and playing tips ↓</a></p>
    <div id="guideGroups"><section><h3>Harmony &amp; CV</h3>${extra}</section>${rows}</div>
@@ -5762,14 +5798,14 @@ const rackUI=(()=>{
   for(const name of Object.keys(pages))$('page'+name).setAttribute('aria-pressed',page===name);
   $('envKey').setAttribute('aria-pressed',['ENV','E1','E2'].includes(page));
   $('cvKey').setAttribute('aria-pressed',page==='CV');
-  const tip=page==='WAVE'&&!second?'Press 3 for PM / Fold, 4 for PD A / B':
+  const tip=shifted?(page==='PATH'?'Press 1 for Harmony':'SHIFT · Alternate row'):page==='WAVE'&&!second?'Press 3 for PM / Fold, 4 for PD A / B':
    page==='PATH'?'SHIFT + press 1 for Harmony':page==='ENV'?'Press ENV for the first contour':
-   page==='CV'?'Press an encoder to patch a source':'SHIFT + 4 for '+fullName(encRow(true)[3]);
+   page==='CV'?'Press an encoder to patch a source':'SHIFT for the second row';
   setHint(rowTitle()+'   /   '+encRow().map(fullName).join('  ·  ')+'   /   '+tip);
   refresh();
  }
  function choosePage(name){
-  second=!!pages[name]?.shift&&page===name&&!second;
+  second=!!pages[name]?.again&&page===name&&!second;
   page=name;shifted=false;
   if(name==='CV')setView(4);
   else if(['ENV','E1','E2'].includes(name))setView(2);
@@ -5790,7 +5826,7 @@ const rackUI=(()=>{
  }
  function wireShift(key,host){
   const title=key.querySelector('title');
-  if(title)title.textContent='SHIFT · Hold for encoder 4 or tap to lock';
+  if(title)title.textContent='SHIFT · Hold for the alternate row or tap to lock';
   function down(pointer){
    if(pressShift)return;
    pressShift={pointer,start:performance.now(),used:false,prior:shifted};
@@ -5815,11 +5851,13 @@ const rackUI=(()=>{
   window.addEventListener('blur',()=>releaseShift(true));
  }
  function mapPlay(){
-  modal('Play encoders','<p>Choose four favourites and a SHIFT + 4 assignment. The fixed pages stay available. Assignments are shared across sounds in this browser.</p>');
+  modal('Play encoders','<p>Hold or tap SHIFT for the gold row. These assignments apply to every patch in this browser.</p>');
   const selects=pages.PLAY.main.map((id,j)=>{
-   const el=document.createElement('select'),label=j===4?'SHIFT + 4':String(j+1);el.setAttribute('aria-label','Play encoder '+label);
-   for(let i=0;i<MUTE+6;i++)el.add(new Option(label+'   /   '+fullName(i),i));
-   el.value=id;$('options').append(el);
+   const label=document.createElement('label'),el=document.createElement('select');
+   label.className='playAssignment';label.textContent=j<4?'PLAY '+(j+1):slotLabel(j);
+   el.setAttribute('aria-label','Play encoder '+slotLabel(j));
+   for(let i=0;i<MUTE+6;i++)el.add(new Option(fullName(i),i));
+   el.value=id;label.append(el);$('options').append(label);
    return el;
   });
   group('options',['Apply','Restore defaults'],j=>{
@@ -5896,13 +5934,14 @@ const rackUI=(()=>{
    const el=$('socket'+id);ports.push(el);button(el,()=>connect(id));
   });
   try{
-   const mapped=localStorage.getItem(playKey);
+   const mapped=localStorage.getItem(playKey)??localStorage.getItem('modularcore.forge.play.5');
    const v4=localStorage.getItem('modularcore.forge.play.4'),v3=localStorage.getItem('modularcore.forge.play.3'),v2=localStorage.getItem('modularcore.forge.play.2');
    let saved=JSON.parse(mapped??v4??v3??v2??localStorage.getItem('modularcore.forge.play.1'));
    // Older assignments numbered trim and bypasses immediately after the last knob.
    const oldTrim=v4?47:v3?45:v2?44:41;
    if(!mapped&&Array.isArray(saved))saved=saved.map(i=>i>=oldTrim?i+TRIM-oldTrim:i);
-   if(Array.isArray(saved)&&saved.length===5&&saved.every(i=>Number.isInteger(i)&&i>=0&&i<MUTE+6))pages.PLAY.main=saved;
+   if(Array.isArray(saved)&&saved.length===5)saved.splice(4,0,...defaults.slice(4,7));
+   if(Array.isArray(saved)&&saved.length===defaults.length&&saved.every(i=>Number.isInteger(i)&&i>=0&&i<MUTE+6))pages.PLAY.main=saved;
   }catch{}
   showRow();
  }
@@ -5911,7 +5950,7 @@ const rackUI=(()=>{
   const value=hand||thumb?position(i):valueOf(i);
   const dual=page==='WAVE'&&pdPair.includes(i);
   const block=signalBlock(i),hint=idleHint(i,block);
-  const state=[i,value,valueOf(i),P.knobs[35],P.wiring.mod,P.wiring.tone,P.inlets.pm,hint,dual,P.harmony.musical].join('/');
+  const state=[i,value,valueOf(i),P.knobs[35],P.wiring.mod,P.wiring.tone,P.inlets.pm,hint,dual,P.harmony.musical,!!P.motion.vca].join('/');
   if(state===ui.state)return;
   ui.state=state;
   const [lo,hi]=range(i),v=(value-lo)/(hi-lo);
@@ -5947,7 +5986,7 @@ const rackUI=(()=>{
  }
  function flash(){
   if(!active)return;
-  const keys=[$('chokeKey'),$('scopeKeys').querySelector('[data-key=chokeKey]')];
+  const keys=[$('chokeKey'),$('scopeTransport').querySelector('[data-key=chokeKey]')];
   keys.forEach(el=>el.classList.add('lit'));clearTimeout(flashTimer);
   flashTimer=setTimeout(()=>keys.forEach(el=>el.classList.remove('lit')),100);
  }
@@ -5998,17 +6037,18 @@ const rackUI=(()=>{
   if($('scopeDialog').open&&encId(2)===10)return 'Slide Osc Bus up';
   if(encId(2)===10)return 'Osc Bus 0% · Turn enc 3';
   const target=$('scopeDialog').open?'Osc Bus':'Enc 3';
+  if(page==='PATH'&&second)return 'Bus 0% · Release Shift → '+target;
   return (page==='PATH'?'Bus 0% · PATH → ':'Bus 0% · PATH ×2 → ')+target;
  }
  function muteTip(index){
   const name=routeNames[index],id=MUTE+index;
   if(!active)return name+' muted · restore '+name;
-  const voice=pages.PATH.shift.includes(id);
-  const key=(voice?pages.PATH.shift:pages.PATH.main).indexOf(id);
+  const voice=pages.PATH.again.includes(id);
+  const key=(voice?pages.PATH.again:pages.PATH.main).indexOf(id);
   const here=page==='PATH'&&second===voice;
   const path=here?'':voice&&page!=='PATH'?'PATH ×2 → ':'PATH → ';
-  const target=$('scopeDialog').open?'Tap '+name:'Enc '+(key+1);
-  const action=key===4?(here&&shifted?($('scopeDialog').open?'Tap '+name:'Enc 4'):'Shift 4'):target;
+  const target=$('scopeDialog').open?'Tap '+name:'Enc '+(key%4+1);
+  const action=key>=4?(here&&shifted?target:'Shift 4'):here&&shifted?'Release Shift → '+target:target;
   return name+' muted · '+path+action;
  }
  function levelsLCD(m){
@@ -6169,9 +6209,7 @@ const rackUI=(()=>{
    fill(x-74,478,148,5,shifted?'#564630':'#213e40');
    fill(x-74,478,148*amount(id),5,c);
    if(cvActive(id))fill(x-76+148*fraction(id,info.k[id]),471,5,18,mint);
-   const other=j===3?(shifted?'Release · ':'Shift · ')+nameOf(encRow(!shifted)[j]):
-    page==='WAVE'&&!second&&j===2?'Press PM / Fold':pages[page]?.shift?'↻ '+nameOf((second?pages[page].main:pages[page].shift)[j]):
-    page==='CV'?portSources[P.motion.inputs[j].src]:page==='ENV'?'Push to cycle':page==='PLAY'?'Hold PLAY':'Push to edit';
+   const other=(shifted?'↩ ':'⇧ ')+nameOf(encRow(!shifted)[j]);
    textLCD(x,522,other,shifted?'#e1cda8':'#a7c4c2',22,'center',174);
   }
   const routeText=view===ROUTES?' · '+Object.entries(wiringControls).map(([id,s])=>id+' '+s.names[P.wiring[id]]).join(' · '):'';
@@ -6180,8 +6218,8 @@ const rackUI=(()=>{
    large.drawImage($('lcd'),0,0);
    $('scopeLarge').setAttribute('aria-label',$('lcd').getAttribute('aria-label')+(wave?' · Tap a waveform to freeze and measure. Use arrows to move the cursor.':''));
    $('freeze').hidden=!wave;$('freeze').textContent=frozen?'Release':'Freeze';
-   $('scopePlay').textContent=inShot()?'Hit':running?'Stop':'Play loop';
-   $('scopeView').textContent='View · '+views[view];
+   $('scopePlay').textContent=inShot()?'Hit':running?'■ Stop':'▶ Loop';
+   $('scopeView').textContent=wave?'View ↻':'View · '+views[view];
    syncScreen();
   }
  }
@@ -6230,7 +6268,7 @@ const rackUI=(()=>{
    if(show)syncControl(ui,target());
   }
   $('scopeShift').setAttribute('aria-pressed',shifted);
-  for(const key of $('scopeKeys').querySelectorAll('[data-key]')){
+  for(const key of $('scopeDock').querySelectorAll('button[data-key]')){
    const on=$(key.dataset.key).getAttribute('aria-pressed');
    if(on!==null)key.setAttribute('aria-pressed',on);
   }
@@ -6254,7 +6292,7 @@ const rackUI=(()=>{
   screenField(16,25,60,900,262,()=>view===3,i=>precise(i));
   for(let j=0;j<6;j++)screenField(()=>routeValues[j],20,60+43*j,910,43,()=>view===ROUTES,i=>precise(i));
   for(let j=0;j<5;j++)screenField(()=>depthRows[j],20,62+j*50,910,50,()=>view===4&&j<depthRows.length);
-  for(const key of $('scopeKeys').querySelectorAll('[data-key]')){
+  for(const key of $('scopeDock').querySelectorAll('button[data-key]')){
    const original=$(key.dataset.key);
    key.onclick=()=>original.onclick();
    if(original.id==='pagePLAY')bindPlayHold(key);

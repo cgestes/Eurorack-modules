@@ -500,7 +500,7 @@ async function externalDelay(page,part){
     if(targets.length!==135||retired.some(k=>k in defs||targets.includes(k)||k.slice(2) in p.mods))return false;
     if([...levers].some(k=>targets.includes(k)))return false;
     const saved=['b0','a1','c2','1+glide','2+tail','1subLevel','s0','f0','g0'];
-    for(const key of [storeKey,'bambam.play.v2','bambam.play.v1']){
+    for(const key of [storeKey,'bambam.strips.v1','bambam.play.v2','bambam.play.v1']){
       for(const [n,retiredKey] of [...retired,...levers].entries()){
         const i=n%saved.length;
         const map=saved.slice();
@@ -509,7 +509,7 @@ async function externalDelay(page,part){
         localStorage.setItem(key,JSON.stringify(map));
         const restored=loadSlots();
         localStorage.removeItem(key);
-        if(restored.length!==saved.length||restored.some((v,j)=>v!==(i===j?home[j]:saved[j])))return false;
+        if(restored.length!==12||restored.some((v,j)=>v!==(i===j||j>=9?home[j]:saved[j])))return false;
       }
     }
     return true;
@@ -618,10 +618,21 @@ async function subAndAssignments(page){
   await page.reload();
   await page.waitForSelector('#device .trace');
   assert.deepEqual(await page.evaluate(()=>slots.slice(4,6)),['1subLevel','1subLevel']);
+  assert.equal(await page.locator('#patches select').count(),8);
+  assert.deepEqual(await page.evaluate(()=>{
+    const saved=slots.slice(),changes=['a2','b2','c3'];
+    const selectors=document.querySelectorAll('#patches select');
+    changes.forEach((key,j)=>{
+      const el=selectors[j+4];el.value=key;el.onchange();
+    });
+    const result=[shifted,bank,loadSlots().slice(0,9).every((k,i)=>k===saved[i]),
+      m.controls.filter(c=>c.dial==='slot').map(assigned)];
+    return result;
+  }),[true,0,true,['a2','b2','c3','1subLevel']]);
   await page.evaluate(()=>{slots=home.slice();saveSlots()});
 }
 async function matrixShift(page,board,part){
-  // Four physical encoders still reach the five original targets on every page.
+  // Every valid page offers four different Shift targets and keeps the old fifth.
   const shift=part('Shift'),four=board.locator('[data-type=encoder]').nth(3);
   assert.equal(await board.locator('.encoderRow [data-value]').count(),4);
   assert.deepEqual(await page.evaluate(()=>{
@@ -633,7 +644,8 @@ async function matrixShift(page,board,part){
         const plain=enc.map(assigned);
         shifted=true;
         const alt=enc.map(assigned);
-        if(plain.some((k,i)=>k!==row[i])||alt.some((k,i)=>k!==row[i===3?4:i]))bad.push([edit,n]);
+        if(plain.some((k,i)=>k!==row[i])||alt[3]!==row[4]||new Set([...plain,...alt]).size!==8||
+           alt.some(k=>!targets.includes(k)||!Number.isFinite(get(k))))bad.push([edit,n,plain,alt]);
       }
     }
     edit=1;selectBank(5);drawFace();
@@ -642,6 +654,7 @@ async function matrixShift(page,board,part){
   const gap=await page.evaluate(()=>get('b1'));
   await shift.click();
   assert.equal(await shift.getAttribute('aria-pressed'),'true');
+  assert.deepEqual(await page.evaluate(()=>m.controls.filter(c=>c.dial==='slot').map(assigned)),['a2','a3','b2','c2']);
   assert.match(await board.locator('.encoderRow').textContent(),/C DELAY/);
   await four.click();
   await page.fill('#hz','37');
@@ -673,24 +686,27 @@ async function matrixShift(page,board,part){
   assert(await page.evaluate(()=>slots[3]===home[3]&&slots[4]!==home[4]));
   await page.evaluate(()=>{slots=home.slice();saveSlots();selectBank(5);buildMapping();drawFace()});
 
-  // Exercise an actual two-finger gesture in Chrome. Lift Shift first and
-  // keep turning. Only C Delay should move, all the way through release.
+  // Lift Shift first and keep turning. The drag keeps its original target.
   const cdp=await page.context().newCDPSession(page);
   const touch=(type,...touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type:'touch'+type,touchPoints});
   const center=({x,y,width,height},id)=>({x:x+width/2,y:y+height/2,id});
-  const thumb=center(box,1),finger=center(await four.boundingBox(),2);
-  await touch('Start',thumb);
-  await touch('Start',thumb,finger);
-  finger.y-=24;
-  await touch('Move',thumb,finger);
-  const mid=await page.evaluate(()=>get('c2'));
-  assert(mid>37);
-  await touch('End',thumb);
-  finger.y-=24;
-  await touch('Move',finger);
-  assert(await page.evaluate(mid=>shifted&&get('c2')>mid,mid));
-  await touch('End');
-  assert.deepEqual(await page.evaluate(()=>[shifted,get('b1')]),[false,gap]);
+  const thumb=center(box,1);
+  for(const [index,base,alt] of [[3,'b1','c2'],[0,'a0','a2']]){
+    const finger=center(await board.locator('[data-type=encoder]').nth(index).boundingBox(),2);
+    const [normal,start]=await page.evaluate(([base,alt])=>[get(base),get(alt)],[base,alt]);
+    await touch('Start',thumb);
+    await touch('Start',thumb,finger);
+    finger.y-=24;
+    await touch('Move',thumb,finger);
+    const mid=await page.evaluate(k=>get(k),alt);
+    assert(mid>start);
+    await touch('End',thumb);
+    finger.y-=24;
+    await touch('Move',finger);
+    assert(await page.evaluate(([k,mid])=>shifted&&get(k)>mid,[alt,mid]));
+    await touch('End');
+    assert.deepEqual(await page.evaluate(k=>[shifted,get(k)],base),[false,normal]);
+  }
   await touch('Start',thumb);
   await touch('End');
   assert(await page.evaluate(()=>shifted),'One tap must toggle Shift exactly once');
@@ -1134,7 +1150,7 @@ async function matrixShift(page,board,part){
     assert.match(await page.textContent('#detail'),/Proposed/);
   }
   await page.click('#plugs');
-  const assignments=await page.evaluate(()=>slots.slice(pageSize).map(k=>slotName(k).toUpperCase()));
+  const assignments=await page.evaluate(()=>macroSlots.map(i=>slotName(slots[i]).toUpperCase()));
   assert(await page.evaluate(()=>slots.every((k,i)=>k===home[i])));
   for(const s of assignments)assert((await matrix.locator('.macroRail').textContent()).includes(s));
   // Every assignment and pickup indicator must fit in its own quarter

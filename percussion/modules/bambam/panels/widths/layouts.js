@@ -343,7 +343,7 @@ function initStudy(){
    syncWeave();
    $('#strike').hidden=matrixActive();
    $('#lesson p').textContent=matrixActive()?'Hold an encoder, release it, then press 1–4 to assign M1–M4. Shift cancels. Follow the arrow on the screen to pick up the value.':lesson;
-   $('#assign p').textContent=matrixActive()?'Use the parameter map to assign any sound control to M1–M4 or Play. Shift + 4 reaches the fifth Play assignment. Both sets are saved in this browser.':assign;
+   $('#assign p').textContent=matrixActive()?'Play has two rows of four favourites. Shift swaps rows while M1–M4 stay available. This browser saves all twelve assignments across patches.':assign;
    if(p)buildMapping();
    m=model(large,matrixActive());
    focusPanel=1;

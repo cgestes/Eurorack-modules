@@ -13,8 +13,12 @@ function bindReader(){
    parent.append(el);
    return el;
  };
- const voices=$('#readerVoices'),pages=$('#readerPages'),tools=$('#readerTools');
- voices.replaceChildren();pages.replaceChildren();tools.replaceChildren();
+ const voices=$('#readerVoices'),pages=$('#readerPages'),transport=$('#readerTransport');
+ voices.replaceChildren();pages.replaceChildren();
+ for(const button of transport.querySelectorAll('.control'))button.remove();
+ key(transport,'monitor','Mono');
+ key(pages,'shift','Shift');
+ for(const i of [0,5,4,1,2,3])key(pages,'page',names[i],i);
  for(let i=0;i<3;i++){
    const col=document.createElement('div'),sends=document.createElement('div');
    col.style.setProperty('--led',tones[i]);
@@ -27,8 +31,7 @@ function bindReader(){
    });
    col.append(sends);voices.append(col);
  }
- for(const i of [0,5,1,2,3,4])key(pages,'page',names[i],i);
- key(tools,'shift','Shift');key(tools,'monitor','Mono');key(tools,'sub','B sub');
+ key(voices,'sub','B sub');
  for(const [dial,row] of [['slot',$('#readerSlots')],['macro',$('#readerMacros')]]){
    row.replaceChildren();
    if(dial==='macro'&&!matrixActive())continue;
@@ -48,7 +51,10 @@ function showReader(){
  for(const key of reader.querySelectorAll('button.control')){
    const c=m.controls[key.dataset.n];
    key.setAttribute('aria-pressed',!!lit(c));
-   if(c.action==='shift')key.textContent=mapping?'Cancel':'Shift';
+   if(c.action==='shift'){
+     key.textContent=mapping?'Cancel':'Shift';
+     key.setAttribute('aria-label',key.textContent);
+   }
  }
  for(const el of values.querySelectorAll('.control')){
    const c=m.controls[el.dataset.n],k=assigned(c);

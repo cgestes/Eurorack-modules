@@ -222,19 +222,18 @@ replace('if(p!==examplePatch)examples.value=',`stereo.setAttribute('aria-pressed
    if(p!==examplePatch)examples.value=`);
 replace("const paths='<span><b>F · '+f", "const paths='<span><b>F · '+(p.stereoFX?'L/R · ':'')+f");
 replace("'</span><span><b>G · '+g", "'</span><span><b>G · '+(p.stereoFX?'L/R · ':'')+g");
-// Older players only know the original encoder targets. Import their maps
-// without writing unknown keys back into the shared storage slot.
-replace("const storeKey='bambam.play.v2';","const storeKey='bambam.strips.v1';");
-// Resolve each slot after converting the oldest six-encoder layout. A
-// retired assignment must never reset all the other Play and M controls.
+// Preserve the IDs of all five original favourites and four physical pots.
+replace('// The first five slots follow the page. The last four are absolute pots.', '// Play 1–4, Shift 4, M1–M4 and Shift 1–3, in storage order.');
+replace("'1widen','2cents'];","'1widen','2cents','0widen','1widen','2widen'];");
+replace("const storeKey='bambam.play.v2';","const storeKey='bambam.strips.v2';");
 insert('function loadSlots(){','let slots=loadSlots()',`function loadSlots(){
- const restore=map=>map.map((key,i)=>targets.includes(key)?key:home[i]);
+ const restore=map=>home.map((fallback,i)=>targets.includes(map[i])?map[i]:fallback);
  try{
-   const map=JSON.parse(localStorage.getItem(storeKey)??localStorage.getItem('bambam.play.v2'));
-   if(Array.isArray(map)&&map.length===home.length)return restore(map);
+   const map=JSON.parse(localStorage.getItem(storeKey)??localStorage.getItem('bambam.strips.v1')??localStorage.getItem('bambam.play.v2'));
+   if(Array.isArray(map)&&(map.length===9||map.length===home.length))return restore(map);
    const old=JSON.parse(localStorage.getItem('bambam.play.v1'));
    if(Array.isArray(old)&&(old.length===6||old.length===10)){
-     return restore(old.slice(0,pageSize).concat(old.length===10?old.slice(6):home.slice(pageSize)));
+     return restore(old.slice(0,pageSize).concat(old.slice(6)));
    }
  }catch{}
  return home.slice();
@@ -244,7 +243,6 @@ replace("return quantize(d.min+(d.max-d.min)*pos,resolution(k));","return quanti
 replace("return Math.sign(get(k)-v);","return Math.sign(quantize(get(k),resolution(k))-v);");
 replace("return clamp((value-d.min)/(d.max-d.min));","return clamp(d.log?Math.log(value/d.min)/Math.log(d.max/d.min):(value-d.min)/(d.max-d.min));");
 replace("const shape=row('clip',style,'pan','levels.0','shape');","const shape=row('clip',style,'pan','levels.0',i===1?'anchor':'shape');");
-replace("+'<select aria-label=\"Assign '", "+'<select data-slot=\"'+i+'\" aria-label=\"Assign '");
 replace('function paintScreen(){','function paintScreen(){\n syncParameterMap();');
 replace('if(preset===16)selectBank(4);','initParameterMap();\nif(preset===16)selectBank(4);');
 replace("const owner=k=>numeric.includes(k)?'abc'.indexOf(k[0]):+k[0];",
@@ -269,18 +267,32 @@ replace('return {controls,plates,width:wHP(hp+fhp),big};', `if(matrix){
    return {controls,plates:[{...plates[0],hp:64,w:wHP(64)}],width:wHP(64),big};
  }
  return {controls,plates,width:wHP(hp+fhp),big};`);
-// Keep the five saved Play assignments and four M slots shared with the
-// earlier studies. Matrix only changes the physical count and the last binding.
+// Earlier panels keep five physical encoders. Matrix uses two banks of four.
 replace("for(let slot=0;slot<pageSize;slot++){\n   add('encoder',",
   "for(let slot=0;slot<(matrix?4:pageSize);slot++){\n   add('encoder',");
-replace('pageKeys()[c.slot]', 'pageKeys()[pageSlot(c.slot)]');
+replace('pageKeys()[c.slot]', 'encoderKey(c.slot)');
 replace('function selectBank(n){','function selectBank(n){\n resetMatrixShift();');
-replace("const id=i<pageSize?i+1:slotLabel(i);", "const id=matrixActive()&&i===4?'Shift + 4':i<pageSize?i+1:slotLabel(i);");
-replace("read(slotLabel(i),slotName(slots[i]),", "read(matrixActive()&&i===4?'Shift + 4':slotLabel(i),slotName(slots[i]),");
+replace('#patches{grid-template-columns:repeat(5,', '#patches{grid-template-columns:repeat(4,');
+replace('#patches{grid-template-columns:repeat(3,', '#patches{grid-template-columns:repeat(2,');
+replace('shafts??=slots.slice(pageSize).map(k=>position(k));','shafts??=macroSlots.map(i=>position(slots[i]));');
+insert('   const id=i<pageSize?', '   el.value=slots[i];', `   const macro=macroSlots.includes(i),id=macro?slotLabel(i):playLabel(i);
+   return '<label>'+(macro?'PERFORMANCE ':'PLAY ')+id+'<select data-slot="'+i+'" aria-label="Assign '+id+'">'+options+'</select></label>';
+ }
+ syncDestinations();
+ $('#patches').innerHTML=playSlots().map(selector).join('');
+ $('#macros').innerHTML=macroSlots.map(selector).join('');
+ for(const el of document.querySelectorAll('#assign select')){
+   const i=+el.dataset.slot;
+`);
+replace('selectBank(i<pageSize?0:bank);drawFace();',`selectBank(macroSlots.includes(i)?bank:0);
+     if(matrixActive()&&shiftedPlay.includes(i))shifted=true;
+     drawFace();`);
+replace("read(slotLabel(i),slotName(slots[i]),", "read(destinationName(i),slotName(slots[i]),");
 replace("const slot=learning()?pageSize+c.slot:c.slot;", "const slot=learning()?pageSize+c.slot:pageSlot(c.slot);");
 replace("mapping={slot:c.slot,key:slots[c.slot]};", "mapping={slot:c.slot,key:slots[pageSlot(c.slot)]};");
-replace("lastDial=m.controls.find(d=>d.dial&&d.slot===slot);", "lastDial=slot<pageSize?c:m.controls.find(d=>d.dial&&d.slot===slot);");
-replace("read(slotLabel(slot),slotName(slots[slot]),", "read(matrixActive()&&slot===4?'Shift + 4':slotLabel(slot),slotName(slots[slot]),");
+replace("lastDial=m.controls.find(d=>d.dial&&d.slot===slot);", "lastDial=macroSlots.includes(slot)?m.controls.find(d=>d.dial&&d.slot===slot):c;");
+replace("read(slotLabel(slot),slotName(slots[slot]),slot>=pageSize?", "read(destinationName(slot),slotName(slots[slot]),macroSlots.includes(slot)?");
+replace("else if(numeric.includes(assigned(c)))", "else if(numeric.includes(assigned(c))||bank===5&&shifted)");
 replace("read(slotName(mapping.key),'Assign','Press 1–4 for M1–M4 or 5 to cancel.');",
   "read(slotName(mapping.key),'Assign',matrixActive()?matrixAssignHelp:'Press 1–4 for M1–M4 or 5 to cancel.');");
 replace('function activate(c,index,position){', "function activate(c,index,position){\n if(c.action==='shift'){toggleMatrixShift(index);return}");

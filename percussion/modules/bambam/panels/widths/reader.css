@@ -18,20 +18,24 @@
 #reader .readerHead strong{flex:1;font:bold 16px var(--mono);letter-spacing:.13em;color:#ffca60}
 #reader .readerHead button{width:38px;min-height:min(var(--key),36px);font:20px/1 var(--mono)}
 #reader #shut{margin-left:5px;color:#f6ddd1}
-.readerKeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.readerKeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#readerTransport:has([data-action=monitor]),#readerPages:has([data-action=shift]){grid-template-columns:repeat(4,minmax(0,1fr))}
 #readerPages,#readerVoices{border-top:1px solid #344647;padding-top:var(--gap)}
-#readerTools{display:flex}
-#readerTools button{flex:1}
+#readerPages button{text-transform:uppercase;font:700 12px var(--mono);letter-spacing:.04em}
+#readerTransport button{font-size:clamp(11px,1.4vw,12px)}
 #reader button{font:bold 12px/1.1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;min-height:var(--key);padding:2px 1px;color:#e3eae6;background:#1f3033;border:1px solid #435456;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#reader button[data-action=shift]{touch-action:none}
+#reader [data-action=shift]{grid-row:span 2;touch-action:none;color:#ffca60;border-color:#967a4a;background:#302a20}
+#reader [data-action=shift]::before{content:'⇧';display:block;font:21px/1.1 var(--mono);margin-bottom:3px}
+#reader [data-action=sub]{grid-column:1/-1}
 #reader button[aria-pressed=true]{color:#191816;background:var(--led,#ffca60);border-color:var(--led,#ffdc90)}
 #reader #scopeLoop{background:#8ae0c6;color:#0c2821;border-color:#8ae0c6}
 #reader #scopeLoop[aria-pressed=true]{background:#ff9677;color:#251612;border-color:#ff9677}
 #reader button:active{filter:brightness(1.35)}
 #reader button:focus-visible{outline-color:#80f5d6}
-#readerVoices>div{display:grid;gap:4px}
-#readerVoices .sends{display:flex;gap:2px}
-#readerVoices .sends button{min-width:0;flex:1;min-height:min(var(--key),33px);font:700 11px var(--mono);color:#92a4a4;background:#0b1416}
+#readerVoices>div{display:grid;gap:5px}
+#readerVoices [data-action=edit]{border-top:2px solid var(--led)}
+#readerVoices .sends{display:flex;gap:3px}
+#readerVoices .sends button{min-width:0;flex:1;min-height:var(--key);font:700 11px var(--mono);color:#92a4a4;background:#0b1416}
 #readerVoices .sends button[aria-pressed=true]{border-color:var(--led);color:var(--led);background:#222a2a}
 @media(max-height:610px){
  #reader{--gap:clamp(4px,1.9dvh,10px);--key:clamp(25px,10.5dvh,42px);padding:7px}

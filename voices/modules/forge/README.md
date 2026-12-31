@@ -12,24 +12,24 @@ Nine faders, fourteen pots and six maintained levers put 29 settings under your 
 
 In the simulator, a dim fader strip means the current routing or monitor blocks that level. Move the fader to see why. **Osc Bus 0%** groups A, B and AB on Levels. Press **PATH** until **Voice** appears and turn **encoder 3** up. A closed gate leaves the lights steady. See [the sound guide](../../FORGE.md#sound-bank) for the other cases.
 
-Four push encoders line up with the four readouts. Hold **SHIFT** to change encoder 4, or tap to latch and tap again to release. Press WAVE, BODY or PATH a second time for the next row. Changing pages releases SHIFT. On PATH, hold SHIFT and press encoder 1 for Harmony.
+Four push encoders line up with the four readouts. Hold **SHIFT** to swap all four assignments, or tap to latch and tap again to release. Changing pages releases SHIFT. Press WAVE, BODY or PATH twice to open the ×2 page. The display previews the other row under each value.
 
-| Key | 1 | 2 | 3 | 4 | SHIFT + 4 |
-|---|---|---|---|---|---|
-| PLAY defaults | PM Wave | PD A | PD B | Fold | B Fine |
-| WAVE | Bank A | Bank B | PM Wave / Fold | PD A / B | B Fine |
-| WAVE ×2 | Tune | Bend | Bend time | Phase | Sync |
-| BODY | Noise colour | Length | R1 sign | R2 tune | R2 regen |
-| BODY ×2 | Damp | EQ Q | EQ link | High gain | Upper trim |
-| PATH | Strike | Resonators | Tone | Drive | Sub |
-| PATH ×2 | Unison | Spread | Osc bus | AB mix | B |
-| ENV | A VCA | B VCA | AB VCA | Sub VCA | Noise length |
-| ENV ×2 or ×3 | Attack | Decay | Sustain | Release | Curve |
-| CV | CV 1 target | CV 2 target | CV 3 target | CV 4 target | PM Wave |
+| Page | Encoders 1–4 | SHIFT + 1–4 |
+|---|---|---|
+| PLAY defaults | PM Wave, PD A, PD B, Fold | PM 1, PM 2, Self PM, B Fine |
+| WAVE | Bank A, Bank B, PM Wave / Fold, PD A / B | Shape A, Shape B, PM 1, B Fine |
+| WAVE ×2 · Pitch | Tune, Bend, Bend time, Phase | B ratio, C ratio, PM 2, Sync |
+| BODY | Noise colour, Length, R1 sign, R2 tune | Noise level, R1 regen, R2 level, R2 regen |
+| BODY ×2 · Tone | Damp, EQ Q, EQ link, High gain | Focus, Gap, Bands, Upper trim |
+| PATH | Strike, Resonators, Tone, Drive switches | Strike level, Wet, Drive amount, Sub switch |
+| PATH ×2 · Voice | Unison, Spread, Osc bus, AB mix | B ratio, A level, B level, B switch |
+| ENV | A, B, AB, Sub VCA sources | A, B, AB, Sub levels |
+| ENV ×2 or ×3 | Attack, Decay, Sustain, Release | Trigger, Contour, Amp source, Curve |
+| CV | CV 1–4 destinations | CV 1–4 signed depths |
 
-Press WAVE 3 to alternate PM Wave and Fold. Press WAVE 4 to alternate PD A and B. These selectors belong to the panel. Hold PLAY to remap the four favourites and SHIFT + 4 across sounds. A previous fifth assignment moves to SHIFT + 4.
+Press WAVE 3 to alternate PM Wave and Fold. Press WAVE 4 to alternate PD A and B. Hold PLAY to remap the eight favourites across sounds. Earlier assignments stay in place, including the fifth on SHIFT + 4. On PATH, hold SHIFT and press encoder 1 for Harmony. Noise length is on BODY 2 and PM Wave is on WAVE 3.
 
-Press ENV to assign Gate, ENV 1, ENV 2 or On to each VCA. Press ENV again to edit ENV 1, then ENV 2. Press a contour encoder for trigger and shape. Sustain and release apply to gate ADSR. Press a CV encoder to patch its source and set signed depth. VIEW cycles all seven displays, including Levels. CHOKE clears both delay memories.
+Press ENV to assign Gate, ENV 1, ENV 2 or On to each VCA. Press ENV again to edit ENV 1, then ENV 2. Press a contour encoder for trigger and shape. Sustain and release apply to gate ADSR. Kick triggers use AD. Amp source controls all voices until a VCA is assigned separately, then it controls noise. Press a CV encoder to patch its source and set signed depth. VIEW cycles all seven displays, including Levels. CHOKE clears both delay memories.
 
 ## Signal switches
 

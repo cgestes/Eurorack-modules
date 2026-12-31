@@ -91,16 +91,59 @@ function mapRange(k){
  if(k.endsWith('scan.start')||k.endsWith('scan.end'))return '0–100% / 0–64 frames';
  return d.options?d.options.join(' / '):d.min+'–'+d.max+d.unit;
 }
-const destinationName=i=>i>=pageSize?slotLabel(i):i===4?'Play ⇧4':'Play '+(i+1);
-const mappedTo=key=>levers.has(key)?'Switch only':slots.flatMap((k,i)=>k===key?[destinationName(i)]:[]).join(' · ');
+// Keep the first nine stored IDs stable across the earlier five-encoder
+// studies and Matrix. The original fifth favourite stays on Shift + 4.
+const macroSlots=[5,6,7,8],shiftedPlay=[9,10,11,4];
+const playSlots=()=>matrixActive()?[0,1,2,3,...shiftedPlay]:[0,1,2,3,4];
+const playLabel=i=>i<4||!matrixActive()?String(i+1):'Shift + '+(shiftedPlay.indexOf(i)+1);
+const destinationName=i=>macroSlots.includes(i)?slotLabel(i):'Play '+playLabel(i).replace('Shift + ','⇧');
+function syncDestinations(){
+ const dest=$('#destination'),previous=dest.value,ids=[...macroSlots,...playSlots()];
+ dest.replaceChildren(...ids.map(i=>new Option(destinationName(i),i)));
+ if(previous&&ids.includes(+previous))dest.value=previous;
+}
+// The first three Shift controls complement each five-parameter page.
+// The last one is supplied by the page itself, including voice-specific variants.
+const shiftRows=pages.map(({rows},i)=>{
+ const voice=(...keys)=>keys.map(k=>i+k);
+ const level='abc'[i]+'4',decay='abc'[i]+'3';
+ const extra=[
+   [level,decay,i===2?'c0':i+'scan.start'],                 // Voice
+   voice('drive','mix','balance'),                          // Shape
+   i===2?['c0','c1','c3']:voice('scan.start','stack','cents'), // Scan
+   voice('fxSide','cents',i===2?'stack':'count'),           // Side
+   ['a2','a3','b2'],                                       // Tune
+   ['1drive','1fold','1clip'],                             // Vowels
+   ['b2','b3','1subLevel'],                                // Glide
+   ['c2','c3','2+rattle'],                                 // Choke
+   ['0mix','1mix','2mix'],                                  // SAG
+   ['f5','g5','1subLevel'],                                // Setup
+   ['0widen','1widen','2widen'],                            // Stereo FX
+   ['c0','c1','2color'],                                   // Material
+   ['2color','2+attack','2+tail'],                          // Filter
+   ['c0','2inharm','2damping']                              // Modulation
+ ];
+ return rows.map((row,j)=>row&&[...extra[j],row[4]]);
+});
+const shortcuts=new Map();
+shiftRows.forEach((rows,i)=>rows.forEach((row,j)=>{
+ if(!row)return;
+ const page=['Voice','Shape','Scan','Side','Tune','Scan ×2','Tune ×2','Scan ×2','Play ×2','Setup','Side ×2','Voice ×2','Shape ×2','Tune ×2'][j];
+ const prefix=[4,8,9,10].includes(j)?'':letters[i]+' ';
+ row.slice(0,3).forEach((key,n)=>{
+   if(!shortcuts.has(key))shortcuts.set(key,new Set());
+   shortcuts.get(key).add(prefix+page+' ⇧'+(n+1));
+ });
+}));
+const controlLocation=k=>[mapLocation(k),...(shortcuts.get(k)||[])].join(' · ');
+const mappedTo=key=>levers.has(key)?'Switch only':[...playSlots(),...macroSlots].filter(i=>slots[i]===key).map(destinationName).join(' · ');
 function mapRows(){
- return parameterGroups.flatMap(([section,keys])=>keys.map(k=>[k,section,slotName(k),mapLocation(k),mapRange(k),format(k),fieldInfo(k),cvInputs[k]||'',mappedTo(k)]));
+ return parameterGroups.flatMap(([section,keys])=>keys.map(k=>[k,section,slotName(k),controlLocation(k),mapRange(k),format(k),fieldInfo(k),cvInputs[k]||'',mappedTo(k)]));
 }
 function initParameterMap(){
  const panel=$('#parameterMap'),rows=$('#parameterRows'),search=$('#findParameter'),dest=$('#destination');
  const sections=$('#parameterSection');
  for(const [name] of parameterGroups)sections.add(new Option(name,name));
- for(const i of [5,6,7,8,0,1,2,3,4])dest.add(new Option(destinationName(i),i));
  function filter(){
    const q=search.value.trim().toLowerCase();
    let count=0;

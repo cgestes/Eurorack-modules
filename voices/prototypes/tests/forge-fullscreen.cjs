@@ -103,7 +103,9 @@ async function screenControls(page){
  await field(2).press('Home');assert.equal(await value(10),0);
  await slide(field(2),65,0);assert(await value(10)>0);
  assert.equal(await field(2).getAttribute('aria-valuenow'),await page.getAttribute('#enc2','aria-valuenow'));
- await page.tap('#scopeShift');assert.equal(await field(3).getAttribute('aria-label'),'B path');
+ const row=()=>Promise.all([0,1,2,3].map(i=>field(i).getAttribute('aria-label')));
+ await page.tap('#scopeShift');
+ assert.deepEqual(await row(),['B RATIO','A LEVEL','B LEVEL','B path']);
  const muted=await page.evaluate(()=>P.muted[0]);
  await field(3).tap();assert.equal(await page.evaluate(()=>P.muted[0]),!muted);
  await field(3).tap();await page.tap('#scopeShift');
@@ -115,6 +117,14 @@ async function screenControls(page){
  assert.equal(await page.evaluate(()=>P.motion.env[0].decay),8000);
  await key('cvKey');await field(1).tap();await page.waitForSelector('#expression');
  await page.tap('#close');assert(await page.isVisible('#scopeDialog'));
+ await page.tap('#scopeShift');
+ assert.deepEqual(await row(),[1,2,3,4].map(i=>'CV '+i+' depth'));
+ const destinations=await page.evaluate(()=>P.motion.inputs.map(r=>r.dest));
+ for(let i=0;i<4;i++){
+  await field(i).press('Home');await slide(field(i),52,0);
+  assert(await page.evaluate(i=>P.motion.inputs[i].depth>-100,i));
+ }
+ assert.deepEqual(await page.evaluate(()=>P.motion.inputs.map(r=>r.dest)),destinations);
  await key('pageWAVE');await field(3).tap();
  assert.equal(await field(3).getAttribute('aria-label'),'PD B');
  await slide(field(3),0,-62);assert(await value(46)>0);

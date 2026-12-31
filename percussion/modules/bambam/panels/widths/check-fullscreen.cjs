@@ -39,10 +39,16 @@ async function screenControls(page){
  await slide(slot(0),0,-60);assert(await page.evaluate(()=>get('a0')>74.5));
  await key('Shift');
  assert(await page.evaluate(()=>shifted));
+ const row=()=>page.locator('#readerSlots .control').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('aria-label')));
+ assert.deepEqual(await row(),['A PITCH DECAY','A DECAY','B ATTACK','C DELAY']);
+ const pitch=await page.evaluate(()=>get('a0'));
+ await slot(0).press('Home');await slide(slot(0),55,0);
+ assert(await page.evaluate(v=>get('a2')>defs.a2.min&&get('a0')===v,pitch));
  const before=await page.evaluate(()=>get('c2'));
  await slide(slot(3),before>50?-70:70,0);
  assert(await page.evaluate(v=>get('c2')!==v,before));
  await key('Shift');
+ assert.deepEqual(await row(),['A PITCH','A SWEEP','B PITCH','B GAP']);
  const shaft=await page.evaluate(()=>shafts[0]);
  await macro(0).press('Home');
  await slide(macro(0),60,0);
