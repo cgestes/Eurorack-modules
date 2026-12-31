@@ -42,16 +42,31 @@ async function renderTests(full) {
     const length=full ? lengths : [1];
     // An unmodified downbeat precedes the gesture. Leave another beat after
     // it so a stuck automation lane cannot masquerade as a clean return.
-    for(const bars of length)for(let mode=0;mode<6;mode++)for(const grit of [false,true]) {
+    for(const bars of length)for(const mode of stereoPages.flatMap(p=>p.ids))
+    for(const route of isBalance(mode)?[0,1,2]:[0])for(const grit of [false,true]) {
       const sync=grit?2:1, lead=sync===2?4:1;
       const samples=n*bars*4;
       const offline=new OfflineAudioContext(2,n*(lead+1)+samples+2400,data.rate);
       const run=transport(offline,data,k,1,false);
-      const shot=run.launch({mode,bars,sync,grit,reverse:grit});
+      const shot=run.launch({mode,bars,sync,grit,route,reverse:grit});
       const start=Math.round(shot.start*data.rate), offset=Math.round(run.origin*data.rate);
       if(start!==offset+n*lead || Math.round(shot.duration*data.rate)!==samples)
         throw Error('Wrong launch frame or length');
       const buf=await offline.startRendering(),l=buf.getChannelData(0),r=buf.getChannelData(1);
+      // Check the actual bright content in each channel. The common sub
+      // would hide a pan mistake in a full-band RMS comparison.
+      if(bars===1&&route===0&&!grit&&[19,27].includes(mode)) {
+        for(const beat of [1,2]) {
+          const energy=x=>{
+            let sum=0;
+            for(let j=start+n*beat;j<start+n*(beat+.94);j++)sum+=(x[j]-x[j-1])**2;
+            return sum;
+          };
+          const ratio=energy(l)/energy(r);
+          if(!(mode===19&&beat===1?ratio<.1:ratio>10))
+            throw Error('Wrong balance '+JSON.stringify({name:k.name,mode,beat,ratio}));
+        }
+      }
       let delta=0, ref=0;
       for(let j=offset;j<buf.length;j++) {
         const a=(j-offset)%n, s=l[j]-l[offset+a];
@@ -63,7 +78,7 @@ async function renderTests(full) {
         }else returnError=Math.max(returnError,Math.abs(s));
       }
       if(!(delta/ref>.001 && peak<.98 && monoError<1e-6 && returnError<1e-5))
-        throw Error(JSON.stringify({name:k.name,mode,bars,grit,delta,ref,peak,monoError,returnError}));
+        throw Error(JSON.stringify({name:k.name,mode,bars,grit,route,delta,ref,peak,monoError,returnError}));
       tested++;
     }
   }
@@ -74,7 +89,7 @@ async function renderTests(full) {
 // Project the entire change (including the FIR tails) onto low kick harmonics.
 async function roomTests(full) {
   let tested=0,peak=0,bassError=0,clubError=0,returnError=0;
-  for(const k of (full?data.kits:[data.kits[1]]))for(const mode of [6,7,8]) {
+  for(const k of (full?data.kits:[data.kits[1]]))for(const mode of listenerPages.flatMap(p=>p.ids)) {
     const n=k.n, sr=data.rate;
     const cases=full?[[.5,true,true],[4,false,false],[16,false,true]]:[[1,false,false]];
     for(const [bars,grit,chaos] of cases) {
@@ -98,7 +113,7 @@ async function roomTests(full) {
           centre+=(dl+dr)**2;
           stereo+=(dl-dr)**2;
           if(club)clubError=Math.max(clubError,Math.abs(dl+dr));
-          if(i>=length+n+600)returnError=Math.max(returnError,Math.abs(dl),Math.abs(dr));
+          if(i<n||i>=length+n)returnError=Math.max(returnError,Math.abs(dl),Math.abs(dr));
           residual[i%n]+=dl;
         }
         for(const harmonic of [8,17,35,48,64]) {
@@ -175,6 +190,43 @@ async function touchRooms(page,tap,status,clockRunning,sizes) {
   await tap('#loop');
   await tap('#stereo');
   assert(await page.evaluate(()=>!player&&spec.mode===0&&spec.grit&&level()===.45));
+}
+
+async function touchPages(page,tap,status) {
+  await tap('#pages button:nth-child(2)');
+  assert.equal(await page.locator('.pad').count(),4);
+  await tap('.pad:nth-child(3)');
+  await tap('#trail');
+  await tap('#sync button:last-child');
+  await tap('#launch');
+  await status('queued');
+  assert(await page.evaluate(()=>{
+    const shot=player.current();
+    return shot.spec.mode===19&&shot.spec.route===1&&shot.beat===4&&
+      $('#follow').disabled&&$('#pages button').disabled;
+  }));
+  await tap('#launch');
+  await status('ready');
+  await tap('#loop');
+  await tap('#oppose');
+  await tap('#pages button:last-child');
+  await tap('.pad:nth-child(4)');
+  assert(await page.evaluate(()=>spec.mode===24&&balanceRoutes.hidden&&routes.hidden));
+  await tap('#pages button:nth-child(2)');
+  assert(await page.evaluate(()=>spec.mode===19&&spec.route===2));
+  await tap('#listenerBank');
+  for(const [index,pad,mode] of [[2,3,11],[3,1,12],[4,2,16]]) {
+    await tap('#pages button:nth-child('+index+')');
+    await tap('.pad:nth-child('+pad+')');
+    assert(await page.evaluate(i=>spec.mode===i&&listening()&&!routes.hidden,mode));
+  }
+  await page.waitForFunction(()=>prepared&&requested.spec.mode===16);
+  await tap('#stereo');
+  assert(await page.evaluate(()=>spec.mode===19&&!prepared&&spec.route===2));
+  await page.goto(url+'#scissors-x');
+  await page.waitForFunction(()=>prepared&&spec.mode===12);
+  await page.goto(url+'#ping-pong');
+  await page.waitForFunction(()=>spec.mode===19&&!listening());
 }
 
 async function check(mobile) {
@@ -265,10 +317,11 @@ async function check(mobile) {
     }
     assert(await page.evaluate(delayedTest),'delayed or repeated trigger changed the kick phase');
     const stats=await page.evaluate(renderTests,!live);
-    assert.equal(stats.tested,live?36:216);
+    assert.equal(stats.tested,live?144:864);
     await touchRooms(page,tap,status,clockRunning,sizes);
+    await touchPages(page,tap,status);
     const rooms=await page.evaluate(roomTests,!live);
-    assert.equal(rooms.tested,live?6:54);
+    assert.equal(rooms.tested,live?24:216);
     console.log('Listener',JSON.stringify(rooms));
     assert.deepEqual(errors,[]);
     console.log(mobile?'WebKit touch':'Chrome',live?'online':'offline',JSON.stringify(stats));

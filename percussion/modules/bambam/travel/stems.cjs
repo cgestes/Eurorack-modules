@@ -25,7 +25,7 @@ function capture(p) {
   assert(original.send.every((v, j) => Math.abs(v - fold.send[j] - grind.send[j]) < 1e-6));
   const parts = [original.audio, original.side, fold.send, grind.send, drySide, wetSide(fold), wetSide(grind)];
   assert(parts.every(x => x.length === n));
-  return {parts, wide:original.wide, taps:original.taps};
+  return {parts, wide:original.wide, taps:original.taps, dryMid:dry.audio};
 }
 
 const slots = [165, 167, 180];

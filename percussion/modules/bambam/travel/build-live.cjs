@@ -54,7 +54,7 @@ function listenerBank(mid,side,taps,fold,grind,hotF,hotG) {
 function kick(i) {
   const p = patchAt(i - 1);
   assert(p.stereoFX && !p.channels[2].vary);
-  const {parts, wide, taps} = capture(p);
+  const {parts, wide, taps, dryMid} = capture(p);
   const [mid, side, fold, grind, dry, fs, gs] = parts;
   const n = mid.length;
   assert.equal(n, Math.round(60*rate/p.bpm));
@@ -71,9 +71,11 @@ function kick(i) {
   const bright = hs.map((x,j) => x + ht[j]);
   const match = Math.sqrt(dot(wet,wet)/dot(bright,bright));
   const gate = a => a.map((v,j) => v*smooth((j-pad)/240)*smooth((n-1-pad-j)/240));
-  // All Side taps have 600 frames of guard space at either end for the FIR.
+  // Separating the dry centre lets Balance steer the complete wet return
+  // (mid - dryMid), including its attack, independently from the dry kick.
+  assert.equal(dryMid.length,n);
   const lanes = {
-    mid, base: dry.map((v,j) => (v+wet[j])*trim),
+    mid, dryMid, base: dry.map((v,j) => (v+wet[j])*trim),
     wet, f:gate(fold), g:gate(grind), grit:bright.map(x => x*match),
     hotF:gate(hf), hotG:gate(hg)
   };

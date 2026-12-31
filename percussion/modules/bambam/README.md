@@ -54,23 +54,33 @@ Start Loop. B is fully wet. Flip the **FX** lever beside Grind to hear the origi
 
 **Spread** pans the extra voices in each layer's stack. **Widen** also works on a single voice. Both feed the dry stereo mix. At full Dist their direct contribution disappears. Stereo FX can carry them through distortion, and **FX Detune** can widen either type of return. Air side adds an independent C noise difference before Drive. The clean sub stays centred.
 
-**[Play Travel Live](../../prototypes/bambam-travel-live.html)** · **[Open Listener](../../prototypes/bambam-travel-live.html#listener)** · [17-second stereo WAV](https://cgestes.github.io/Eurorack-modules/prototypes/percussion/media/bambam-travel-live.wav)
+**[Play Travel Live](../../prototypes/bambam-travel-live.html)** · **[Balance](../../prototypes/bambam-travel-live.html#ping-pong)** · **[Listener](../../prototypes/bambam-travel-live.html#listener)** · [17-second stereo WAV](https://cgestes.github.io/Eurorack-modules/prototypes/percussion/media/bambam-travel-live.wav)
 
 Start **Play loop** on Foudre. Select **Slingshot**, leave **Bar** selected and tap **Travel** once. The effect begins on the next downbeat, swings left then right for two bars and returns to the original kick. Try **Kickback** for one bar or **Scissors** for four. Orbit sweeps the field, Expansion opens it and Vacuum pulls it into the centre.
 
-**Listener** uses the same three kicks and transport. For the original headphone experiments, pick Foudre, 4 bars, 100% Depth and Headphones. Leave Grit, Flip and Chaos off. The dot with a nose is your head. The traces show the left and right signals of the prepared scene before mixing.
+**Stereo** has three pages. Classic contains the six original moves. [Balance](../../prototypes/bambam-travel-live.html#balance) steers the dry kick and the effects together or separately. [Tails](../../prototypes/bambam-travel-live.html#tails) repeats a gesture within each kick, using the preset's bass entry as a timing reference.
 
-- **Scissors 3D** sends Punch and Grind around the head in one direction, Bass and Fold in the other. Texture circles twice as fast.
-- **Tunnel** accelerates past eight groups of sources, alternating sides with reflections from the opposite wall.
-- **Time Freeze** pulls away from the dry kick and surrounds the listener with slices of Bass, Fold and Texture. Some slices play backwards.
-- **Chaos** adds quick head turns to all three movements. It also adds orbits to Scissors 3D and pulses to Time Freeze.
+- Use **Hold** to keep everything above the mono bass on one side. **Flip** chooses the other side. **Stir** gathers the sound on the left and whips it across. **Ping Pong** switches on each beat. **Pinball** speeds up through eighths and sixteenths.
+- **Follow** moves Fold, Grind and their stereo returns with the dry kick. The width narrows at the edges. **Trail** delays the effects movement, by half a beat for Ping Pong. **Oppose** sends the effects the other way. Gold shows the dry path and mint shows the effects path. Their relative loudness depends on the kick.
+- **Alternate**, **Bloom**, **Pull In** and **Fourth Hit** bring back the four-hit study. **Crosscut** crosses Fold and Grind on every hit. **Rebound** sends Fold first and returns Grind on the offbeat.
+
+**Listener** uses the same three kicks and transport. For the original headphone experiments, pick Foudre, 4 bars, 100% Depth and Headphones. Leave Grit, Flip and Chaos off. The centre dot shows the simulated head and the tip shows which way it faces. The traces show the two ears of the prepared scene before mixing.
+
+| Page | Movements |
+|---|---|
+| [Original](../../prototypes/bambam-travel-live.html#listener) | **Scissors 3D** circles in opposite directions, **Tunnel** races past eight sound sources and **Time Freeze** suspends fragments around the listener. |
+| [Gravity](../../prototypes/bambam-travel-live.html#gravity) | **Black Hole** contracts to a bass-only break in Headphones. **Catapult** launches the listener through a wall of kicks. **Vertigo** tumbles around a steady punch. |
+| [Shards](../../prototypes/bambam-travel-live.html#scissors-x) | **Scissors X** sheds fragments at each crossing. **Mirror Maze** adds eight reflections. **Time Split** accelerates slices on one side and gradually reverses them on the other. |
+| [Warp](../../prototypes/bambam-travel-live.html#warp) | **Possession** locks granular distortion to the virtual head. **Teleport** jumps between four speakers. **Ricochet** bounces the kick across the room with delayed reflections. |
+
+**Chaos** adds quick head turns to every scene. It also speeds up selected movements and changes the timings in Mirror Maze.
 
 **Headphones** moves the upper part of the kick in both ears. **Club** keeps the original mono sum by adding only the change in stereo difference. Both paths protect the mono bass with the same 240–560 Hz transition as the main player. Use **Mono** to hear the actual sum, including upper-band changes in Headphones.
 
 - Set the length from ½ to 16 bars in 4/4. **Now**, **Beat** and **Bar** choose the start. Cancel a queued move or release it early. The kick loop keeps its place.
 - Set **Flip** before launch to reverse the pan. **Grit** uses a second render with unlinked SAG, full Fold and Grind Push and 20 cents of FX detune. Stereo blends in its moving returns. Listener uses its Fold and Grind taps to build the scene. Ride **Depth** while playing.
 - The browser prepares a new binaural scene when the kick, movement, length, Grit or Chaos changes. You can tap **Travel** during preparation to fire at the first available launch point once ready. The prepared scene can be triggered repeatedly.
-- Use **Space** for the loop, **1–6** to select a move (**1–3** in Listener) and **T** to fire. On browsers with MIDI input, enable it under **?** and start the loop. A note triggers the selected move when idle. CC1 controls Depth.
+- Use **Space** for the loop, **1–6** to select a move (**1–4** on Balance, **1–3** in Listener) and **T** to fire. On browsers with MIDI input, enable it under **?** and start the loop. A note triggers the selected move when idle. CC1 controls Depth.
 
 The stereo WAV plays Foudre at 221 BPM. Listen for Kickback on bar 4, Slingshot on bars 7–8 and Scissors on bars 11–14.
 
