@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eurozic · Wavetable presets</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#101616;--panel:#1a2222;--line:#36423f;--muted:#a9bab6;--ink:#f4f3e8;--gold:#ffbf70;--mint:#83dfca}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 system-ui,sans-serif}
+main{width:min(1120px,94%);margin:24px auto}
+header,nav,.row,.actions,.modes,.foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,.foot{justify-content:space-between}
+header{padding-bottom:17px;border-bottom:1px solid var(--line)}
+.word{font-weight:860;letter-spacing:.13em}small,.type,.num,.caps,kbd{font:600 11px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.055em;color:var(--muted)}
+.word em{font-size:12px;letter-spacing:.08em;font-style:normal;color:var(--gold);margin-left:10px}
+button,a{color:inherit;font:inherit;border:1px solid var(--line);border-radius:7px;background:var(--panel);cursor:pointer;padding:9px 14px;text-decoration:none}
+button:hover,a:hover{border-color:var(--muted)}
+button[aria-pressed=true]{color:var(--mint);background:#16322d;border-color:#509c89}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+nav button{font-weight:640}nav button span{font-size:12px;margin-left:6px;opacity:.72}
+h1{font-size:clamp(27px,4vw,39px);line-height:1.04;letter-spacing:-.045em;margin:24px 0 7px}
+p{margin:0 0 17px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:256px 1fr;gap:22px;margin-top:24px}
+aside{display:flex;flex-direction:column;gap:5px}
+aside button{text-align:left;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:580;padding:11px 12px}
+aside button[aria-pressed=true]{background:#34291c;color:var(--gold);border-color:#b88648}
+article{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:21px}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.12;letter-spacing:-.035em;margin:2px 0}
+#tableName{color:var(--gold)}
+.modes{display:grid;grid-template-columns:1fr 1fr;margin:18px 0 12px}
+.modes button{text-align:left;background:#121919;min-width:0;padding:12px 15px}
+.modes button strong{display:block;font-size:20px;letter-spacing:-.03em}
+.modes button[aria-pressed=true] small{color:var(--mint)}
+canvas{display:block;width:100%;height:136px;background:#0b1413;border-radius:8px}
+#caption{color:var(--ink);margin:14px 0;min-height:3em;font-size:15px}
+.foot{margin-top:8px}
+.actions{border-top:1px solid var(--line);padding-top:16px;margin-top:15px}
+#play{background:var(--gold);font-weight:730;color:#211912;width:110px}
+input{accent-color:var(--mint);vertical-align:middle}
+[type=range]{width:94px}
+label{color:var(--muted);font-size:13px}
+#download{margin-left:auto}
+#open{color:var(--gold)}
+footer{display:flex;justify-content:space-between;gap:18px;font-size:13px;color:var(--muted);margin:20px 0}
+kbd{border:1px solid var(--line);border-radius:4px;padding:3px 6px}
+@media(max-width:920px){.layout{grid-template-columns:218px 1fr;gap:12px}.actions{gap:7px}article{padding:14px}.actions a{padding:9px;font-size:13px}#download{margin-left:0}}
+@media(max-width:730px){main{margin:14px auto}.layout{grid-template-columns:1fr;margin:12px 0}aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}aside button{gap:7px;padding:7px;font-size:12px}.num{font-size:10px}h1{margin-top:16px}nav{gap:6px}nav button{padding:7px 10px;font-size:13px}canvas{height:82px}.modes{gap:7px;margin:10px 0}.modes button{padding:8px}.modes button strong{font-size:16px}.actions{margin-top:8px;padding-top:10px}.actions #play{width:85px}.actions label{font-size:12px}#caption{font-size:13px;min-height:0}footer span:last-child{display:none}header{padding-bottom:10px}p{font-size:13px;margin:8px 0}#counter{font-size:10px}.modes small{font-size:10px}article{padding:11px}}
+</style>
+<main>
+<header>
+ <div class="word">EUROZIC<em>40 PRESETS</em></div>
+ <nav aria-label="Instrument"><button id="bam">BAMBAM <span>185–204</span></button><button id="forge">Forge <span>161–180</span></button></nav>
+</header>
+<h1>Two takes on each table</h1>
+<p id="intro"></p>
+<div class="layout">
+ <aside aria-label="Wavetable"></aside>
+ <article>
+  <div class="row"><small id="tableName"></small><small id="counter"></small></div>
+  <div class="modes" aria-label="Presets"><button></button><button></button></div>
+  <canvas width="1650" height="288" aria-label="Audio waveform and play position"></canvas>
+  <div class="foot"><small id="time"></small><small id="format"></small></div>
+  <p id="caption"></p>
+  <div class="actions">
+   <button id="play">▶ Play</button>
+   <label>Level <input type="range" min="0" max="100" value="52" id="level"></label>
+   <label><input id="match" type="checkbox" checked> Match level</label>
+   <a id="download" download>↓ WAV</a><a id="open" target="_blank" rel="noopener"></a>
+  </div>
+ </article>
+</div>
+<footer><span>Listen at −22 LUFS or the factory level. WAV downloads keep the original gain.</span><span><kbd>←</kbd> <kbd>→</kbd> Table &nbsp; <kbd>1</kbd> <kbd>2</kbd> Preset &nbsp; <kbd>Space</kbd> Play</span></footer>
+</main>
+<script>
+const takes=__TAKES__;
+const $=id=>document.getElementById(id),list=document.querySelector('aside'),buttons=[...document.querySelectorAll('.modes button')];
+const canvas=document.querySelector('canvas'),c=canvas.getContext('2d');
+const cache=new Map();
+let ctx,master,node,fader,started,anim,offset=0,pair=0,choice=0,active,pcm,downloadUrl;
+function unpack(row){
+ if(cache.has(row))return cache.get(row);
+ const bytes=Uint8Array.from(atob(row.wav),v=>v.charCodeAt(0)),sample=new Int16Array(bytes.buffer,44);
+ const channels=Array.from({length:bytes[22]},(_,i)=>Float32Array.from({length:sample.length/bytes[22]},(_,j)=>sample[j*bytes[22]+i]/32768));
+ const bars=[];
+ for(const a of channels){
+  const values=[];
+  for(let i=0;i<550;i++){
+   let peak=0;
+   for(let j=Math.floor(i*a.length/550);j<Math.floor((i+1)*a.length/550);j++)peak=Math.max(peak,Math.abs(a[j]));
+   values.push(peak);
+  }
+  bars.push(values);
+ }
+ const clip={bytes,channels,bars,duration:channels[0].length/48000};
+ cache.set(row,clip);return clip;
+}
+function draw(){
+ const t=node?(Math.max(0,ctx.currentTime-started)/pcm.duration)%1:0;
+ c.clearRect(0,0,1650,288);
+ const h=288/pcm.bars.length;
+ for(const [j,values] of pcm.bars.entries()){
+  c.fillStyle='#31433f';c.fillRect(0,(j+.5)*h,1650,1);
+  const scale=h*.44/Math.max(.4,...values);
+  values.forEach((v,i)=>{
+   c.fillStyle=i/550<t?'#ffbf70':j?'#57a796':'#83dfca';
+   const radius=Math.max(1,v*scale);c.fillRect(3*i,(j+.5)*h-radius,2,2*radius);
+  });
+ }
+ if(node){c.fillStyle='#ffcb84';c.fillRect(t*1650,0,3,288);anim=requestAnimationFrame(draw)}
+}
+function volume(){return (+$('level').value/100)*($('match').checked?10**((-22-active.lufs)/20):1)}
+function stop(){
+ if(!node)return;
+ const t=ctx.currentTime,old=node,g=fader;
+ g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.012);
+ old.onended=()=>{old.disconnect();g.disconnect()};old.stop(t+.014);
+ cancelAnimationFrame(anim);node=null;
+}
+function start(){
+ stop();
+ const buffer=ctx.createBuffer(pcm.channels.length,pcm.channels[0].length,48000);
+ pcm.channels.forEach((a,i)=>buffer.copyToChannel(a,i));
+ node=ctx.createBufferSource();node.buffer=buffer;node.loop=true;
+ master.gain.value=volume();fader=ctx.createGain();node.connect(fader);fader.connect(master);
+ started=ctx.currentTime+.012;node.start(started);draw();
+}
+function select(i){
+ choice=i;active=takes[offset+pair*2+i];pcm=unpack(active);
+ [...list.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===pair));
+ $('tableName').textContent=active.table;
+ $('counter').textContent='Table '+(pair+1)+' / 10';
+ buttons.forEach((b,j)=>{
+  const r=takes[offset+pair*2+j];
+  b.setAttribute('aria-pressed',i===j);
+  b.innerHTML='<small>'+r.number+' · '+r.role+'</small><strong>'+r.name+'</strong><small>'+(r.scene?r.scene+' · ':'')+r.bpm+' BPM</small>';
+ });
+ $('caption').textContent=active.tip;
+ $('time').textContent=pcm.duration.toFixed(2)+' s · '+(offset?'Two bars':'One hit');
+ $('format').textContent=(offset?'Mono':'Stereo')+' · 48 kHz';
+ $('open').textContent='Open in '+active.module+' ↗';$('open').href=active.url;
+ if(downloadUrl)URL.revokeObjectURL(downloadUrl);
+ $('download').download=active.filename;
+ $('download').href=downloadUrl=URL.createObjectURL(new Blob([pcm.bytes],{type:'audio/wav'}));
+ if(node)start();else draw();
+}
+function instrument(index){
+ const name=active?.table;
+ offset=index;pair=Math.max(0,takes.slice(offset,offset+20).findIndex(r=>r.table===name)/2);
+ $('bam').setAttribute('aria-pressed',!index);$('forge').setAttribute('aria-pressed',!!index);
+ $('intro').textContent=index?'Compare a carrier with a second use of the same table on B. Each preset plays its own two-bar pattern.':'Compare Punch A and Bass B. Each preset loops one kick at its own tempo.';
+ list.replaceChildren();
+ for(let i=0;i<10;i++){
+  const b=document.createElement('button');
+  b.innerHTML='<span class="num">'+String(i+1).padStart(2,'0')+'</span>'+takes[offset+2*i].table;
+  b.onclick=()=>{pair=i;select(0)};list.append(b);
+ }
+ select(0);
+}
+$('bam').onclick=()=>instrument(0);$('forge').onclick=()=>instrument(20);
+buttons.forEach((b,i)=>b.onclick=()=>select(i));
+$('play').onclick=()=>{
+ if(!ctx){ctx=new AudioContext();master=ctx.createGain();master.connect(ctx.destination)}
+ ctx.resume();if(node){stop();draw()}else start();
+ $('play').textContent=node?'■ Stop':'▶ Play';
+};
+$('level').oninput=$('match').onchange=()=>{if(master)master.gain.setTargetAtTime(volume(),ctx.currentTime,.01)};
+document.onkeydown=e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.target.matches('input'))return;
+ if(e.code==='Space'){e.preventDefault();$('play').click()}
+ if(e.key==='1'||e.key==='2')select(+e.key-1);
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pair=(pair+(e.key==='ArrowRight'?1:9))%10;select(choice)}
+};
+instrument(0);
+</script>
+</html>

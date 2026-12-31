@@ -67,7 +67,7 @@ async function coverage(){
            if(value===null&&(x===0||k.endsWith('fxSide')&&x===100))continue;
            const lane=+k[0],q=patch.channels[lane];
            if(q&&!k.endsWith('voiceOn')&&(!patch.on[lane]||!patch['abc'[lane]][4]))continue;
-           if(k.endsWith('scan.target')&&(q.shape===brownShape||q.shape===x||(!q.scan.start&&q.scan.mode==='hold')))continue;
+           if(k.endsWith('scan.target')&&(q.shape>=brownShape||q.shape===x||(!q.scan.start&&q.scan.mode==='hold')))continue;
            if((k==='1+glide'||k==='1+interval')&&!patch.mods.slide)continue;
            if((k.endsWith('scan.time')||k.endsWith('scan.end'))&&q.scan.mode==='hold')continue;
            if(k.endsWith('sideDrive')&&!q.widen)continue;

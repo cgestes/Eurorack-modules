@@ -13,7 +13,7 @@ const effects=['filterType','material','modType','noiseSide','vary'];
 function audio(){
   assert.equal(firstTextureSound,128);
   assert.equal(afterTexture,160);
-  assert.equal(soundNames.length,184);
+  assert.equal(soundNames.length,204);
   const combinations=new Set(),ratios=new Set();
   const hits=new Set();
   for(let i=128;i<afterTexture;i++){

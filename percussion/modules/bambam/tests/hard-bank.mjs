@@ -7,8 +7,8 @@ const html=readFileSync(new URL('../../../prototypes/bambam-widths.html',import.
 const src=html.split('<script id="synth">')[1].split('</script>')[0];
 const {renderMix,patchAt,wav,soundId,notes,rate,soundNames,hardBanks}=Function(src+';return {renderMix,patchAt,wav,soundId,notes,rate,soundNames,hardBanks}')();
 const dir=process.argv[2],list=[],files=new Set(),rows=[];
-assert.equal(soundNames.length,184);
-assert.equal(new Set(soundNames.map((_,i)=>soundId(i))).size,184);
+assert.equal(soundNames.length,204);
+assert.equal(new Set(soundNames.map((_,i)=>soundId(i))).size,204);
 let i=80;
 for(const family of ['Frenchcore','Gabber','Brostep']){
   const pages=hardBanks().filter(b=>b[0]===family);

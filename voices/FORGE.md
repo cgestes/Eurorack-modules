@@ -10,7 +10,7 @@ Forge and the wavetable study request the browser’s [playback audio session](h
 
 ## Sound bank
 
-[Browse all 160 sounds](prototypes/forge.html#sounds) · [Hear 12 examples in 33 seconds](prototypes/media/forge-128.wav) · [Play one shots](prototypes/forge.html?shot=1#detonator) · [Download one shots](prototypes/forge.html?download=1)
+[Browse all 180 sounds](prototypes/forge.html#sounds) · [Hear 12 examples in 33 seconds](prototypes/media/forge-128.wav) · [Play one shots](prototypes/forge.html?shot=1#detonator) · [Download one shots](prototypes/forge.html?download=1)
 
 Use **Find a sound** below the panel or open **Guide**. Search by program number, family, name, waveform or CV route. Try **kick envelope**, **C ratio**, **Hollow** or **cross feedback**. Each result includes a playing tip. In landscape, **More** also has the numbered menu and previous and next arrows.
 
@@ -18,7 +18,7 @@ Use **Find a sound** below the panel or open **Guide**. Search by program number
 - **Module only** keeps the current CV, LFO and Strike source. Loading a module this way turns Follow off.
 - **Example** includes the suggested pattern, Hold, Voice monitor and any built-in example input. Connected file and live inputs stay in place. The [sound bank link](prototypes/forge.html#sounds) starts here.
 
-All 160 sounds keep their program numbers. Programs 029–128 use the original 47 controls and 38 CV destinations, including the 14 destinations that previously had no factory routes. The bank includes all five LFO periods, all three Strike sources and 29 of the 81 switch combinations. Some switch positions make no audible difference on a given sound, for example MOD with the oscillator bus silent.
+Programs 001–160 keep their numbers. Programs 029–128 use the original 47 controls and 38 CV destinations, including the 14 destinations that previously had no factory routes. The bank includes all five LFO periods, all three Strike sources and 29 of the 81 switch combinations. Some switch positions make no audible difference on a given sound, for example MOD with the oscillator bus silent.
 
 | Programs | Family | Starting points |
 |---|---|---|
@@ -32,6 +32,7 @@ All 160 sounds keep their program numbers. Programs 029–128 use the original 4
 | 147–152 | Four inputs | [Four hands](prototypes/forge.html#147), [Inversion wheel](prototypes/forge.html#148), [Stretch marks](prototypes/forge.html#149), [Scrap magnet](prototypes/forge.html#152) |
 | 153–156 | Operators | [Fold pair](prototypes/forge.html#fold-pair), [Steel seam](prototypes/forge.html#steel-seam), [Rectifier](prototypes/forge.html#rectifier), [Cold weld](prototypes/forge.html#cold-weld) |
 | 157–160 | Patch cables | [Counterweight](prototypes/forge.html#counterweight), [External teeth](prototypes/forge.html#external-teeth), [Reset drill](prototypes/forge.html#reset-drill), [Borrowed tank](prototypes/forge.html#borrowed-tank) |
+| 161–180 | Wavetables | [Slipstream](prototypes/forge.html#slipstream), [Blue hour](prototypes/forge.html#blue-hour), [Jaw spring](prototypes/forge.html#jaw-spring), [Arc runner](prototypes/forge.html#arc-runner) |
 
 **Processors** take two signals. Strike provides a built-in percussive input. EXT IN can take BAMBAM, the test saw, a file or live audio. Lower Strike to zero to process only the external source. Select Voice to leave the direct kick out of the mix. In [Keyhole](prototypes/forge.html#keyhole), the note envelope opens EXT IN. In [Side door](prototypes/forge.html#side-door), the kick closes it.
 
@@ -102,7 +103,7 @@ The sequencer now offers **15 editable two-bar loops**. The first seven are the 
 Tap **↓ One shot** when you hear a sound you like. On a phone in landscape it is under **More**. A strip opens along the bottom and the panel stays playable. [Open it directly](prototypes/forge.html?download=1).
 
 - It starts with the first note of the pattern you were hearing, at its pitch, length and tempo. With Hold on it lasts two seconds.
-- **‹ ›** step through the 160 sounds with their modulation and play each one. Processors bring their example input. Until you touch Gate, each sound sets its own length.
+- **‹ ›** step through the 180 sounds with their modulation and play each one. Processors bring their example input. Until you touch Gate, each sound sets its own length.
 - **Note** runs from C1 to C2 and **Gate** from 50 ms to 8 seconds. The tail comes on top.
 - **Save WAV** writes what **Hit** plays as 48 kHz, 16-bit mono, cut to the sound with a 5 ms fade. The name holds the program, sound and note, such as `Forge-013-Neuro-Split-pulse-F1.wav`.
 - **Full level** raises the peak to −1 dB. Turn it off to keep the levels between takes.
@@ -208,6 +209,21 @@ Try **Follow module selection** with **Brostep · Hollow**. Follow B → A and l
 To trace BAMBAM, select its block in Focus. **Strike** emphasises kick transients and **EXT IN** can feed the full kick through the voice. **Direct kick** joins the Rack mix after processing. Turn the direct level down to remove the dry kick while keeping the sends and sub ducking.
 
 ## Wavetables
+
+In **Find a sound**, select **Wavetables** and **Example** to recall the suggested pattern. The first sound of each pair plays the table on A. The second uses B as a voice, phase modulator or input to the A × B processor. Turn Follow off to keep your modulation when switching sounds.
+
+| Table | Carrier A | Oscillator B |
+|---|---|---|
+| Flange Squeeze | [161 · Slipstream](prototypes/forge.html#slipstream) | [162 · Tin veil](prototypes/forge.html#tin-veil) |
+| CZ Resonance | [163 · Acid wick](prototypes/forge.html#acid-wick) | [164 · Porcelain](prototypes/forge.html#porcelain) |
+| Talk Formants | [165 · Short answer](prototypes/forge.html#short-answer) | [166 · Radio ghost](prototypes/forge.html#radio-ghost) |
+| Drawbars | [167 · Blue hour](prototypes/forge.html#blue-hour) | [168 · Chime teeth](prototypes/forge.html#chime-teeth) |
+| Sine Burst | [169 · Pin drop](prototypes/forge.html#pin-drop) | [170 · Rotor bass](prototypes/forge.html#rotor-bass) |
+| Riddim Growl | [171 · Low argument](prototypes/forge.html#low-argument) | [172 · Underbite](prototypes/forge.html#underbite) |
+| Tanh Body | [173 · Warm piston](prototypes/forge.html#warm-piston) | [174 · Slow current](prototypes/forge.html#slow-current) |
+| Flange Chain Damped | [175 · Chain brake](prototypes/forge.html#chain-brake) | [176 · Wire mill](prototypes/forge.html#wire-mill) |
+| Riddim Growl II | [177 · Jaw spring](prototypes/forge.html#jaw-spring) | [178 · Split tongue](prototypes/forge.html#split-tongue) |
+| Saw Teeth | [179 · Concrete heel](prototypes/forge.html#concrete-heel) | [180 · Arc runner](prototypes/forge.html#arc-runner) |
 
 [Compare the banks](prototypes/forge-wavetables.html) or [hear the 17.5-second reel](prototypes/media/forge-wavetables.wav). Each pair starts with Classic and repeats the same two bars through a wavetable. The study plays the Upper output alone, matched to −22 LUFS per take. **Fixed** holds Shape at 50%. **Scan** brings back the patch’s Shape CV. Use the left and right arrow keys to step through fourteen banks during playback. Press M for motion and Space to play or stop.
 
@@ -537,13 +553,13 @@ Omit `--write` from the tests to preserve their WAVs and screenshots. Pass `--ch
 - **Fullscreen.** Chrome and WebKit check rotation, panel fit, round knobs, menu access, patch recall, Follow, SHIFT and the fallback when the native request fails. Both check Rastouille knob drags, jack colors, the expanded editor and the CV stream with the panel hidden. Chrome also checks the native fullscreen transition, touch drags and uninterrupted playback across rotation. Pass `--live` to compare the published player against the local file.
 - **Graph.** Chrome checks all 21 blocks and 39 CV destinations, pre-fader routes, kick sends, feedback polarity, bypasses, all six taps, continuous playback across layouts and ten viewport widths.
 - **Routing.** Across 729 combinations, held Split pulse produces 648 distinct Upper signals with identical Sub. Mid and Post Drive coincide when Tone is off. Tests also cover all four VCAs, B pitch, sync, PM substitution, operator isolation, independent resonator sends and raw taps.
-- **Sound recall.** The DSP suite compares complete settings for all 25,440 ordered pairs of factory sounds. In Chrome, `--tour` rebuilds every patch once from a different bank through individual Compare actions, then compares WAV bytes against a direct load on DnB in Voice. Omit `--tour` to exercise all pairs through the UI. A separate test rebuilds Growl from Reese with panel and modulation controls alone. The tests also check 152 numbered and 132 named listening links, independent modulation recall and slots from five earlier panel versions.
+- **Sound recall.** The DSP suite compares complete settings for all 32,220 ordered pairs of factory sounds. In Chrome, `--tour` rebuilds every patch once from a different bank through individual Compare actions, then compares WAV bytes against a direct load on DnB in Voice. Omit `--tour` to exercise all pairs through the UI. A separate test rebuilds Growl from Reese with panel and modulation controls alone. The tests also check 180 numbered and 160 named listening links, independent modulation recall and slots from five earlier panel versions.
 - **Phase distortion.** Tests cover cycle boundaries, monotonic phase, both polarities in each bank, clean sine PM, the ring product, CV sweeps and sub isolation.
 - **Waveforms.** The DSP tests check the five landmarks, pulse width, zero mean, continuity at each transition, independent shaping, the pre-fader PM blend and the ring product.
 - **Wavetables.** Tests cover phase wrap, frame interpolation, rapid bank changes, all 84 comparison links into the live instrument, the six takes on the matching WAV reel and mobile bank selection.
 - **Mixer and routing.** Checks cover independent oscillator and delay levels, modulation through C with no direct output, direct kick isolation, the six bypasses, sub independence, noise envelopes, repeated attacks and both feedback tails.
 - **Inputs.** Tests cover independent recalls, edited notes, slides, kick timing, live pitch, gate, touch, local WAV playback, a synthetic MediaStream through the worklet, two-bar capture, one-shot retriggering, auto-stop, loop restoration and single-hit WAV equality.
-- **Download mode.** Every saved file is compared byte for byte with a separate render, in Chrome and WebKit. All 160 sounds are audible at −1 dB and start and end cleanly. The strip is shared with BAMBAM. After editing [oneshot.js](../percussion/shared/oneshot.js), run `node percussion/shared/oneshot-embed.mjs` and rebuild BAMBAM.
-- **Levels.** The default check renders all 160 sounds across 15 loops and One shot. The optional meter pass checks the Upper trims against −22 LUFS on DnB. The sampler uses the suggested sources for the processors. Detuning, feedback and edits can change levels over time.
+- **Download mode.** Every saved file is compared byte for byte with a separate render, in Chrome and WebKit. All 180 sounds are audible at −1 dB and start and end cleanly. The strip is shared with BAMBAM. After editing [oneshot.js](../percussion/shared/oneshot.js), run `node percussion/shared/oneshot-embed.mjs` and rebuild BAMBAM.
+- **Levels.** The default check renders all 180 sounds across 15 loops and One shot. The optional meter pass checks the Upper trims against −22 LUFS on DnB. The sampler uses the suggested sources for the processors. Detuning, feedback and edits can change levels over time.
 
 Chrome tested the audio graph with speaker output disabled. Physical audio hardware, converter levels and aliasing at extreme phase modulation are unverified.

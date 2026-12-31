@@ -290,8 +290,8 @@ for(const {score:s} of all){
   end=start+len;
  }
 }
-assert.equal(recipes.length,160);
-assert.equal(new Set(recipes.map(r=>r[0])).size,160);
+assert.equal(recipes.length,180);
+assert.equal(new Set(recipes.map(r=>r[0])).size,180);
 const slugs=recipes.map(r=>r[5].slug).filter(Boolean);
 assert.equal(new Set(slugs).size,slugs.length,'Listening links must be unique');
 const factory=recipes.map((_,i)=>from(i));
@@ -303,7 +303,7 @@ for(const [i,p] of factory.entries()){
 }
 for(const j of cvDestinations)assert(factory.some(p=>p.cv[j]),control[j][0]);
 for(const j of control.keys())assert(factory.some(p=>p.knobs[j]!==factory[0].knobs[j]),control[j][0]);
-console.log('All 25,440 ordered patch loads match · all 48 controls and 39 CV destinations used');
+console.log(factory.length*(factory.length-1),'ordered patch loads match · all 48 controls and 39 CV destinations used');
 // Processors and six noise patches used to silence the oscillators twice.
 // Compare the example audio with the old send, then lift each fader alone.
 const quietPairs=[24,47,52,55,60,72,...Array.from({length:25},(_,j)=>104+j)];
@@ -452,7 +452,7 @@ if(scan||process.argv.includes('--write')){
 const sampler=['underpass','vespers','pressure-valve','launch-rail','two-tone','glass-floor',
  'high-water','arc-flash','solvent','water-tower','talkback','black-box'];
 const harmonySampler=['iron-fifth','neon-rain','double-spring','relay-chatter','four-hands','stretch-marks'];
-assert.equal(extended.size,132);
+assert.equal(extended.size,152);
 assert.equal(demos.size,8);
 const audio=new Set(),clips=new Map();
 for(const [slug,p] of extended){
@@ -471,7 +471,7 @@ for(const [slug,p] of extended){
   }
  }
 }
-assert.equal(audio.size,132);
+assert.equal(audio.size,152);
 if(clips.size)for(const [list,name] of [[sampler,'128'],[harmonySampler,'harmony']]){
  const gap=Math.round(.12*SR);
  const mix=new Float32Array(list.reduce((n,slug)=>n+clips.get(slug).length+gap,0)-gap);

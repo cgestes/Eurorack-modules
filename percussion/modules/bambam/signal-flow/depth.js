@@ -34,7 +34,7 @@ function voiceMap(i,state){
    'Gap '+param(1)+' → '+param(0)+' · '+value('1+slide')+'. The clean sine follows the same pitch and envelope.',
    'Delay '+param(2)+' → Ring '+param(0)+'. Metal and noise start together. Noise can fade in separately.'
  ][i];
- const scan=c?'':get('shape')==='Brown Noise'?'Brown Noise · scan its own frames':
+ const scan=c?'':get('scan.start').startsWith('Frame ')?get('shape')+' · scan its own frames':
    get('scan.mode')==='Hold'&&number(i+'scan.start')===0?get('shape'):get('shape')+' → '+get('scan.target');
  const modal=c&&get('material')!=='Classic',air=c&&v.air;
  const source=modal?'Eight damped modes per head · Damping '+get('damping')+' · Inharm '+get('inharm')+'. A strike and 2.5 ms of filtered noise excite the bank.':c?'Partial ratios '+({Twin:'1, 1.467',Bell:'1, 2.01, 3.76',Plate:'1, 1.59, 2.71',Spring:'1, 1.071, 2.49'})[get('shape')]:

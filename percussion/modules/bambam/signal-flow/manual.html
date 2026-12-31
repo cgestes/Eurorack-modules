@@ -191,10 +191,10 @@ function token(x,y,label,left=false){
  const shape=left?'h-39l-10 14 10 14h39Z':'h39l10 14 -10 14h-39Z';
  return '<path d="M'+(left?x+49:x)+' '+(y-14)+shape+'" fill="'+(label==='U'?sea:ink)+'"/><text x="'+(x+(left?28:21))+'" y="'+(y+5)+'" class="code" text-anchor="middle" style="fill:white">'+label+'</text>';
 }
-function waveform(i,x,y){
+function waveform(i,x,y,height=12){
  const points=Array.from({length:92},(_,j)=>{
    const a=j/91,v=i===0?Math.sin(38*Math.sqrt(a))*(1-a)**2:i===1?Math.sin(5*Math.PI*a)*(.95-.55*a):(Math.sin(92*a)+Math.cos(201*a)+Math.cos(135*a))*.38*(1-.66*a);
-   return (x+j*.92).toFixed(1)+' '+(y-12*v).toFixed(1);
+   return (x+j*.92).toFixed(1)+' '+(y-height*v).toFixed(1);
  });
  return '<path d="M'+points.join('L')+'" stroke="'+ink+'" fill="none" stroke-width="1.8"/>';
 }
@@ -255,7 +255,12 @@ function draw(){
  for(let i=0;i<3;i++){
    const l=letters[i],y=92+126*i,v='abc'[i],c=colour[i],on=live[i];
    s+=edge('M119 '+y+'H138','ctrl',on)+edge('M286 '+y+'H315','',on)+edge('M459 '+y+'H495','',on);
-   s+=node('src'+i,140,y,146,84,box(1.2,1.2,143.6,29,c,3)+text(73,22,l+'   '+names[i].toUpperCase(),'head')+waveform(i,31,46)+text(73,74,(i===2&&value('2material')!=='Classic'?value('2material'):value(i+'shape'))+' · '+value(v+'0'),'note','middle',137),on);
+   const source=i===2&&value('2material')!=='Classic'?value('2material'):value(i+'shape');
+   const title=source+' · '+value(v+'0');
+   const split=title.length>17?source.lastIndexOf(' '):-1;
+   const sourceLabel=split<0?waveform(i,31,46)+text(73,74,title,'note','middle',137):
+     waveform(i,31,41,9)+text(73,63,title.slice(0,split),'note','middle',137)+text(73,79,title.slice(split+1),'note','middle',137);
+   s+=node('src'+i,140,y,146,84,box(1.2,1.2,143.6,29,c,3)+text(73,22,l+'   '+names[i].toUpperCase(),'head')+sourceLabel,on);
    s+=block('shape'+i,317,y,142,i===1&&number('1+formant')?'Drive · vowels':'Drive + env',value(i+'clip')+' · Level '+value(v+'4'),on,c);
    s+='<g class="'+(voices[i].spread?'':'faint')+'">'+text(221,y+67,l+(voices[i].air?' Air side':' Spread'),'code t','end')+token(232,y+62,'U',true)+edge('M317 '+(y+19)+'H303v43H284','side')+'</g>';
    s+=dot(475,y)+edge('M475 '+y+'v56H455','',on)+jack('tap'+i,325,y+56,128,l+' OUT MONO',on);
@@ -319,7 +324,7 @@ function field(k,open){
  let tip=f.tip;
  if(held()&&k.endsWith('widen'))tip='Parallel width applies the active route trim to the phase copy. This keeps local width at full Dist.';
  if(twin()&&k.endsWith('widen'))tip='The dry copy follows Dry. The sends use a separate phase copy before the processors and before B’s Clean Sub.';
- if(k.endsWith('scan.target')&&value(k[0]+'shape')==='Brown Noise')tip='Brown Noise scans its own frames. This target becomes active when you change source.';
+ if(k.endsWith('scan.target')&&value(k[0]+'scan.start').startsWith('Frame '))tip=value(k[0]+'shape')+' scans its own frames. This target becomes active when you change source.';
  return '<details class="field" data-key="'+k+'" '+(open?'open':'')+'><summary><div><b>'+esc(f.label)+'</b><span>'+esc(value(k))+'</span><em>+</em></div><div class="where">'+esc(where)+' '+content+'</div></summary><span class="range">'+esc(f.range)+'</span><p>'+esc(tip)+'</p></details>';
 }
 function readout(i){

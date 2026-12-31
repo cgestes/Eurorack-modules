@@ -63,3 +63,23 @@ Both players interpolate across phase and frame position. As the highest
 retained partial passes 0.36 of the synthesis sample rate the next lower
 octave fades in, reaching full weight at 0.48. The oscillator cutoff does
 not limit new frequencies from phase modulation, sync or downstream drive.
+
+## Factory presets and audio examples
+
+BAMBAM programs 185–204 live in `percussion/modules/bambam/panels/widths/wave-bank.js`.
+Forge programs 161–180 are in `voices/prototypes/forge.html`. Each table first
+appears on A and then on B. The BAMBAM support voice morphs toward or away
+from the table’s first frame. In Forge the second sound can use B directly or
+route it through phase modulation or the A × B processor.
+
+Run `node tools/wavetables/presets.mjs` to check the order, detect duplicate
+renders, compare each featured bank with a basic oscillator and measure what
+changes with its scan disabled. The two differences in the JSON file are RMS
+ratios in dB relative to the original signal. They describe the size of the
+change, not perceived quality.
+
+Run `node tools/wavetables/presets.mjs tmp/wavetable-presets` with FFmpeg on
+the path to also write both players, the comparison page, a listening order,
+a manifest and 40 WAVs. Open `index.html` in the output folder. The comparison
+page applies playback gain from a two-bar measurement for Forge and eight
+repeated hits for BAMBAM. The WAVs preserve the programmed levels.

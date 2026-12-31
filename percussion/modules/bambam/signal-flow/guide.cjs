@@ -17,7 +17,7 @@ async function collect(page){
     const fields=mapRows().map(([id,section,label,where,range,,tip,cv])=>({id,section,label,where,range,tip,cv}));
     const patches=soundNames.map((name,i)=>{
       p=reference(i);linkFracasPots(p);
-      return {name,slug:soundId(i),compare:i>=firstStereoSound||undefined,values:settings.map(format),routes:p.channels.map((_,j)=>({...blendState(p,j),on:p.on[j],level:p['abc'[j]][4]}))};
+      return {name,slug:soundId(i),compare:stereoPreset(i)||undefined,values:settings.map(format),routes:p.channels.map((_,j)=>({...blendState(p,j),on:p.on[j],level:p['abc'[j]][4]}))};
     });
     return {fields,patches,driveProfiles,law:splitGain.toString()};
   });
@@ -30,7 +30,7 @@ async function collect(page){
     page.on('pageerror',e=>errors.push(e.message));
     const {fields,patches,driveProfiles,law}=await collect(page);
     assert.equal(fields.length,139);
-    assert.equal(patches.length,184);
+    assert.equal(patches.length,204);
     assert(patches.every(p=>p.values.every(v=>v&&!/undefined|NaN/.test(v))));
     checkSag();
     const study=measurements();
@@ -59,7 +59,7 @@ async function collect(page){
         // The Mono FX overview labels the dry Widen path. Stereo FX also
         // adds half the wet L/R difference to localSide, even at full Dist.
         const mono=p.stereoFX?renderMix({...p,stereoFX:false},{cycle:true}):hit;
-        if(i>=firstStereoSound&&!hit.localSide.some((x,j)=>Math.abs(x-(mono.localSide?.[j]??0))>1e-6))
+        if(stereoPreset(i)&&!hit.localSide.some((x,j)=>Math.abs(x-(mono.localSide?.[j]??0))>1e-6))
           throw Error(name+' has no wet stereo difference');
         return [hit.unison,mono.localSide,hit.send,hit.side].map(active);
       });

@@ -510,9 +510,15 @@ texturePlayer({replace,read});
 replace('studies.push(...extraBanks.live);',`studies.push(...extraBanks.live);
 ${read('stereo-bank.js')}
 const firstStereoSound=(banks.length+studies.length)*4;
-studies.push(...stereoBanks());`);
-replace("const families=['All','Texture'", "const families=['All','Stereo','Texture'");
-replace('selectBank(texturePreset(n)?','selectBank(n>=firstStereoSound?stereoPage:texturePreset(n)?');
+studies.push(...stereoBanks());
+${read('wave-bank.js')}
+const firstWaveSound=(banks.length+studies.length)*4;
+const stereoPreset=i=>i>=firstStereoSound&&i<firstWaveSound;
+studies.push(...waveBanks());`);
+replace("const families=['All','Texture'", "const families=['All','Waves','Stereo','Texture'");
+replace('const firstPage=edit===2?',`if(n>=firstWaveSound)edit=p.channels[0].shape>brownShape?0:1;
+ const firstPage=edit===2?`);
+replace('selectBank(texturePreset(n)?','selectBank(stereoPreset(n)?stereoPage:texturePreset(n)?');
 replace('</style>\n</head>',read('stereo-compare.css')+'</style>\n</head>');
 replace('audition.play(master,preview.left,preview.right,loop,false);',
   'audition.play(master,preview.left,preview.right,loop,keep&&loop&&!!audition.current);');
@@ -532,7 +538,7 @@ replace("function openLibrary(familyName='All',limits=false){\n   select(current
  select(initial);`);
 replace('const selected=soundFromHash(-1);',`if(key.startsWith('compare-')){
    const i=soundNames.findIndex((_,j)=>key==='compare-'+soundId(j));
-   if(i>=firstStereoSound)return openLibrary('Stereo',false,i);
+   if(stereoPreset(i))return openLibrary('Stereo',false,i);
  }
  const selected=soundFromHash(-1);`);
 replace('async function listen(loop){','async function listen(loop,keep=false){');

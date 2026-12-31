@@ -2710,6 +2710,90 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
   {fine:tri(36)},'An 88 Hz pulse resets A. Switch off internal Sync to free B.',{inlets:{sync:3}});
  sockets('Borrowed tank',14,1,{a:91,b:0,shapeA:72,pm:0,wet:52,r1:48,regen:93,offset:702,r2:34,regen2:89,ring:'cross',pitch:12},
   {damp:tri(22)},'The short kick feeds the resonators independently of A. Turn Wet down and tap Res Out.',{inlets:{res:2}});
+ // 161–180 · The first patch exposes the table on A. The second changes
+ // its role, keeping the other oscillator on Classic for a clean comparison.
+ const table=(bank)=>family('Wavetables',bank,{bankA:bank,reset:1,drive:18,sub:30});
+ const partner=(bank)=>family('Wavetables',bank,{bankB:bank,shapeA:0,ratio:1.5,pmWave:100,drive:14,sub:24});
+ perform(table('Flange Squeeze'),'Slipstream',5,0,
+  {shapeA:48,unison:3,spread:16,drive:31,bands:5,focus:55},
+  {shapeA:lfo1(43),drive:env1(20),bus:kick(-40)},
+  'A narrow bass opens between kicks. Slow LFO 1 to stretch the sweep across two bars.',{l1:{shape:1,beats:2},e1:{decay:87,curve:-40}});
+ perform(partner('Flange Squeeze'),'Tin veil',16,8,
+  {shapeB:76,ratio:2.5,a:16,product:94,wet:42,pitch:12,regen:79,r2:48,regen2:72,offset:702,damp:36,sub:0},
+  {shapeB:env1(-65),product:env2(27)},
+  'The product strikes two resonators a fifth apart. Lower Wet to expose the dry metallic pluck.',{amp:1,e1:{attack:2,decay:115},e2:{attack:7,decay:70}});
+ perform(table('CZ Resonance'),'Acid wick',8.5,11,
+  {shapeA:12,bend:-3,bendMs:38,pdA:18,drive:32,sub:49},
+  {shapeA:env1(73),pdA:tri(18),drive:note(23)},
+  'A short upward scoop meets a falling resonant peak. Increase ENV 1 decay for a longer vowel.',{e1:{attack:3,decay:125,curve:-40}});
+ perform(partner('CZ Resonance'),'Porcelain',3.5,13,
+  {tune:12,ratio:3.5,pm:3,shapeB:24,wet:39,regen:81,damp:53,offset:1200,r2:47,regen2:69,sub:0,drive:6},
+  {pm:env2(39),shapeB:lfo2(22),wet:env1(28)},
+  'B puts a bright edge on the sine that fades into a softer bell. Pull PM down to hear the centre.',{amp:1,e1:{attack:2,decay:342,curve:-26},e2:{kind:0,attack:1,decay:104,curve:-23},l2:{beats:8}});
+ perform(table('Talk Formants'),'Short answer',6,9,
+  {shapeA:11,drive:23,sub:57,focus:52,bands:6},
+  {shapeA:env1(68),focus:tri(13),sub:kick(-31)},
+  'Each gate reads a short syllable. Adjust the starting frame with Shape A to change the consonant.',{e1:{attack:85,decay:224,curve:24}});
+ perform(partner('Talk Formants'),'Radio ghost',3.5,2,
+  {ratio:.75,pm:40,b:14,shapeB:53,pdA:-22,drive:35,wet:12,regen:60},
+  {shapeB:lfo1(-43),pm:note(29),pdA:kick(25)},
+  'The voice interrupts a continuous carrier. Turn PM Wave toward sine to smooth the spaces between syllables.',{l1:{shape:1,beats:1.5}});
+ perform(table('Drawbars'),'Blue hour',7,7,
+  {hold:true,tune:12,shapeA:37,reset:0,wet:28,regen:68,r2:41,regen2:62,offset:702,sub:0,drive:8},
+  {shapeA:lfo2(29),wet:env2(22)},
+  'A slow change of registers inside a minor seventh. Raise Shape A to bring out the upper pipes.',{chord:7,amp:1,e1:{kind:1,attack:44,decay:276,sustain:66,release:424},l2:{beats:8}});
+ perform(partner('Drawbars'),'Chime teeth',15,3,
+  {shapeB:25,ratio:3.5,product:98,bus:89,a:25,drive:31,shapeA:27,wet:38,regen:85,pitch:7,negative:1,r2:34,regen2:-69,offset:-701,sub:0},
+  {shapeB:env1(65),product:note(15),damp:tri(-19)},
+  'A ring product makes the organ strike like metal. Change B Ratio to retune the inharmonic attack.',{amp:1,e1:{attack:1,decay:120,curve:-42}});
+ perform(table('Sine Burst'),'Pin drop',15.5,12,
+  {shapeA:9,bus:84,bend:10,bendMs:32,sub:51,wet:15,regen:59,drive:21},
+  {shapeA:env1(81),wet:tri(12)},
+  'The burst narrows as the pitch drops. Shorten ENV 1 to turn the first bounce into a click.',{amp:1,e1:{attack:1,decay:118,curve:-37}});
+ perform(partner('Sine Burst'),'Rotor bass',1.5,1,
+  {pm:44,ratio:.5,shapeB:55,sub:52,drive:31,driveAt:'pre'},
+  {shapeB:lfo1(36),pm:lfo2(22),bus:kick(-45)},
+  'A half-speed modulator opens in pulses above a clean sub. Double LFO 1 rate for a tighter wobble.',{l1:{beats:1},l2:{shape:1,beats:4}});
+ perform(table('Riddim Growl'),'Low argument',2,2,
+  {shapeA:48,pdA:13,drive:45,sub:58,focus:34,bands:5},
+  {shapeA:lfo1(46),pdA:env1(-38),bus:kick(-41)},
+  'A long forward sweep snaps back to the first growl. Turn PD A through zero for a softer onset.',{l1:{shape:2,beats:2},e1:{decay:76,curve:-43}});
+ perform(partner('Riddim Growl'),'Underbite',5.5,1,
+  {ratio:.5,b:53,a:40,shapeA:20,shapeB:18,ab:1,product:51,drive:28,sub:18},
+  {shapeB:env1(67),product:tri(35),fine:sine(5)},
+  'The low growl rubs against a brighter octave in Difference. Lower Product to separate the two pitches.',{e1:{attack:8,decay:184}});
+ perform(table('Tanh Body'),'Warm piston',14,4,
+  {shapeA:15,bend:12,bendMs:51,drive:30,sub:52,focus:28,bands:5},
+  {shapeA:env1(76),drive:note(24),bus:kick(-24)},
+  'Soft clipping is strongest at the strike. Lengthen Bend time to pull the punch down into the bass.',{amp:1,e1:{attack:1,decay:148,curve:-31}});
+ perform(partner('Tanh Body'),'Slow current',7,7,
+  {hold:true,tune:7,shapeA:5,b:88,a:22,shapeB:47,reset:0,wet:20,regen:72,damp:68,sub:0,bus:91,drive:13},
+  {shapeB:lfo2(42),b:env2(11),wet:lfo1(13)},
+  'A saturated fifth swells over a quiet sine chord. Shape B adds upper partials without changing the interval.',{chord:4,semi:7,amp:1,e1:{kind:1,attack:95,decay:380,sustain:61,release:490},l1:{beats:4},l2:{beats:8}});
+ perform(table('Flange Chain Damped'),'Chain brake',7,12,
+  {shapeA:84,drive:45,bus:89,sub:46,wet:19,regen:69,damp:55,pitch:-5},
+  {shapeA:env1(-75),wet:note(21),drive:kick(-25)},
+  'A low comb opens over the length of the gate. Shorten ENV 1 to pull the notches into the attack.',{e1:{attack:2,decay:235,curve:-7}});
+ perform(partner('Flange Chain Damped'),'Wire mill',4.5,3,
+  {shapeA:44,ratio:1.75,shapeB:51,ab:2,product:81,fold:24,a:9,sub:12,ring:'series',wet:44,regen:68,r2:73,regen2:74,offset:497,drive:23},
+  {shapeB:tri(43),fold:env1(38),damp:ramp(27)},
+  'A folded pair scrapes through two short delays. Pull Fold down to hear the comb between strikes.',{e1:{attack:2,decay:84}});
+ perform(table('Riddim Growl II'),'Jaw spring',5,9,
+  {shapeA:19,sub:55,drive:37,unison:3,spread:10,focus:51,bands:6},
+  {shapeA:env1(69),spread:env2(28),bus:kick(-46)},
+  'The upper band opens just behind the gate and falls back. Increase ENV 1 attack to delay the bite.',{e1:{attack:62,decay:171},e2:{attack:85,decay:235}});
+ perform(partner('Riddim Growl II'),'Split tongue',1,0,
+  {ratio:1.5,pm:36,shapeB:52,shapeA:12,b:12,pm2:8,cRatio:300,sub:46,drive:36},
+  {shapeB:lfo1(44),pm:env1(25),pm2:lfo2(7)},
+  'The voiced modulator rasps at a different speed from the notes. Turn down C → B to isolate the growl.',{l1:{beats:.5},l2:{beats:4},e1:{decay:94,curve:-31}});
+ perform(table('Saw Teeth'),'Concrete heel',15.5,4,
+  {shapeA:26,drive:47,bend:12,bendMs:29,sub:48,pdA:9,driveAt:'pre'},
+  {shapeA:env1(62),pdA:note(34),bus:kick(-39)},
+  'A hard tooth folds down onto a centred bass. Lengthen ENV 1 decay to carry the edge through the tail.',{amp:1,e1:{attack:1,decay:192,curve:-24}});
+ perform(partner('Saw Teeth'),'Arc runner',8,13,
+  {a:8,b:79,ratio:2,shapeB:47,unison:3,spread:24,drive:33,sub:30,sync:1,fine:29},
+  {shapeB:lfo1(44),fine:env1(58),spread:tri(16)},
+  'A hard-synced octave lead tears above the root. Release Sync for a beating pair.',{l1:{shape:1,beats:1},e1:{attack:2,decay:71}});
 }
 function applyRecipe(p,i){
  const [,values,mods,,wiring,{trim,rate=2,exciter=0,harmony,motion}]=recipes[i];

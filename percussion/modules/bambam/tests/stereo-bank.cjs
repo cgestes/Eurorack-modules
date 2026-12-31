@@ -4,8 +4,8 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const html=fs.readFileSync(path.resolve(__dirname,'../../../prototypes/bambam-widths.html'),'utf8');
 const src=html.split('<script id="synth">')[1].split('</script>')[0];
-const {firstStereoSound,stereoBanks,soundNames,soundId,patchAt,renderMix,stereoAuditions,notes,rate,wav}=
-  Function(src+';return {firstStereoSound,stereoBanks,soundNames,soundId,patchAt,renderMix,stereoAuditions,notes,rate,wav}')();
+const {firstStereoSound,firstWaveSound,stereoBanks,soundNames,soundId,patchAt,renderMix,stereoAuditions,notes,rate,wav}=
+  Function(src+';return {firstStereoSound,firstWaveSound,stereoBanks,soundNames,soundId,patchAt,renderMix,stereoAuditions,notes,rate,wav}')();
 const dir=process.argv[2];
 const power=x=>x.reduce((s,v)=>s+v*v,0);
 const norm=x=>Math.sqrt(power(x));
@@ -46,9 +46,9 @@ const stats=[],seen=new Set(),guide=['BAMBAM 64 HP · Stereo FX · 165–184','4
 assert.equal(rate,48000);
 assert.equal(firstStereoSound,164);
 assert.deepEqual(stereoBanks().map(b=>b[2].length),[4,4,4,4,4]);
-assert.equal(soundNames.length-firstStereoSound,20);
+assert.equal(firstWaveSound-firstStereoSound,20);
 if(dir)for(const d of ['Hits','Comparisons'])fs.mkdirSync(path.join(dir,d),{recursive:true});
-for(let i=firstStereoSound;i<soundNames.length;i++){
+for(let i=firstStereoSound;i<firstWaveSound;i++){
   const p=patchAt(i),name=p.name;
   assert(p.stereoFX&&p.sagLink>0&&p.sag&&!p.channels[2].vary,name);
   const original=renderMix(p);

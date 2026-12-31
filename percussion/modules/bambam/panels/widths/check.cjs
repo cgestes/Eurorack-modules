@@ -1108,7 +1108,7 @@ async function matrixShift(page,board,part){
       }
     }
     return count;
-  }),184*3);
+  }),204*3);
   await page.evaluate(()=>printSheets());
   assert.equal(await page.locator('#sheet .face').count(),1);
   assert.equal(await page.locator('#sheet .reach').count(),0);
