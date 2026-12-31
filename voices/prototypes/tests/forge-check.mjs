@@ -298,6 +298,29 @@ for(const [i,p] of factory.entries()){
 for(const j of cvDestinations)assert(factory.some(p=>p.cv[j]),control[j][0]);
 for(const j of control.keys())assert(factory.some(p=>p.knobs[j]!==factory[0].knobs[j]),control[j][0]);
 console.log('All 25,440 ordered patch loads match · all 48 controls and 39 CV destinations used');
+// Processors and six noise patches used to silence the oscillators twice.
+// Compare the example audio with the old send, then lift each fader alone.
+const quietPairs=[24,47,52,55,60,72,...Array.from({length:25},(_,j)=>104+j)];
+for(const n of quietPairs){
+ const p=listeningPatch(n-1),b=all[p.scene],ids=[38,4,27];
+ assert.deepEqual(ids.map(id=>p.knobs[id]),[0,0,0]);
+ assert.equal(p.knobs[10],35);
+ const render=()=>{
+  const out=new Float32Array(b.n);
+  engine(p,b).step(out);
+  return out;
+ };
+ const original=render();
+ p.knobs[10]=0;
+ assert(equal(original,render()),'Changed original audio on '+n);
+ p.knobs[10]=35;
+ for(const id of ids){
+  p.knobs[id]=70;
+  assert(render().some((v,j)=>Math.abs(v-original[j])>.001),n+' '+control[id][0]+' inaudible');
+  p.knobs[id]=0;
+ }
+}
+console.log('31 identical two-bar examples · 93 independent oscillator fader changes');
 let max=0,worstTP=-Infinity,count=0;
 for(let i=0;i<recipes.length;i++){
  const p=from(i);

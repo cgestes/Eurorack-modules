@@ -300,15 +300,16 @@ const scenes=[
  {name:'One shot',once:true,bpm:150,key:29,patch:0,oct:0,kick:[0],notes:[[0,2,0]]}
 ];
 function svf(){
- let s1=0,s2=0,a1=0,a2=0,a3=0,k=1;
+ let s1=0,s2=0,a1=0,a2=0,a3=0,k=1,vBand=0;
  return {
+  band:()=>vBand,
   set(freq,q=.7071){
    const g=Math.tan(Math.PI*freq/SR);
    k=1/q;a1=1/(1+g*(g+k));a2=g*a1;a3=g*a2;
   },
   tick(x,mode){
    const v=x-s2,b=a1*s1+a2*v,l=s2+a2*s1+a3*v;
-   s1=2*b-s1;s2=2*l-s2;
+   s1=2*b-s1;s2=2*l-s2;vBand=k*b;
    if(mode==='low')return l;
    if(mode==='band')return k*b;
    if(mode==='notch')return x-k*b;
@@ -483,7 +484,7 @@ function wav(samples){
 // Control positions, in stable storage order. A value in a patch is always a physical control.
 const ratios=[.5,.75,1,1.25,4/3,1.5,1.75,2,2.5,3,3.5,4,4.5,5,6,7,8];
 const stack=[1,3,5];
-const SHAPE_B=41,PM_WAVE=42,BANK_A=43,BANK_B=44,PD_A=45,PD_B=46;
+const SHAPE_B=41,PM_WAVE=42,BANK_A=43,BANK_B=44,PD_A=45,PD_B=46,FOLD=47;
 const control=[
  ['SHAPE A',0,100,'Waveform of A after phase modulation, before its fader and the ring product'],
  ['B RATIO',0,ratios.length-1,'Set B relative to the carrier'],
@@ -505,7 +506,7 @@ const control=[
  ['GAP',0,36,'Separate the filter bands in semitones'],
  ['BANDS',-24,24,'Gain for both bands when linked, or the lower band when split'],
  ['Q',0,100,'Narrow both filter bands'],
- ['DRIVE',0,100,'Saturate before the delays, before EQ or after EQ, according to the Drive switch'],
+ ['DRIVE',0,100,'Saturate before the delays, before Tone or after Tone, according to the Drive switch'],
  ['SUB',0,100,'Level of the clean sine, independent of the upper sound'],
  // Expansion. Keep original indices intact for patches and CV assignments.
  ['NOISE',0,100,'Set the level of coloured noise sent to Excite, A phase or the delays only'],
@@ -513,7 +514,7 @@ const control=[
  ['LENGTH',0,100,'Noise decay after each note. Turn fully up to sustain for the whole gate'],
  ['C RATIO',25,800,'Pitch of sine C relative to A, in hundredths of the ratio'],
  ['C → B',0,100,'Second phase depth. Mod selects C → B, C → A or the previous sample of A → B'],
- ['A × B',0,100,'Level of the ring product taken before the A and B faders'],
+ ['AB',0,100,'Level of Ring, Difference or Fold taken before the A and B faders'],
  ['SELF PM',-100,100,'Return the previous sample of the filtered upper path into the phase of A'],
  ['PHASE',0,1,'Reset A, B and C on each new gate or let them run freely'],
  ['BEND TIME',5,300,'Pitch bend decay time after each gate'],
@@ -525,18 +526,19 @@ const control=[
  ['HIGH GAIN',-24,24,'Gain of the upper EQ band when split. Turning this control splits the bands'],
  ['EXT LEVEL',0,100,'External input before the resonators, EQ and drive'],
  ['A LEVEL',0,100,'Direct level of A. The A × B product remains available at zero'],
- ['RING MIX',0,1,'Add A × B independently, or fade A and B out as their product comes up'],
+ ['AB MIX',0,1,'Add AB independently or fade the direct pair out as AB comes up'],
  ['R1 LEVEL',0,100,'First delay return level before Wet. Regen stays independent'],
  ['SHAPE B',0,100,'Waveform of B before its fader. Also feeds A × B and PM Wave'],
  ['PM WAVE',0,100,'Blend the sine of B into shaped B for phase modulation of A. PM Index sets the depth'],
  ['BANK A',0,4,'Choose a bank for A. Shape A and its CV scan the selected bank'],
  ['BANK B',0,4,'Choose a bank for B. Shape B also feeds the product and PM Wave'],
  ['PD A',-100,100,'Phase distortion after A’s phase inputs. From a sine, turn left for square-like tones or right for saw-like tones'],
- ['PD B',-100,100,'Phase distortion of B feeds its fader, A × B and the shaped end of PM Wave. The sine end stays clean']
+ ['PD B',-100,100,'Phase distortion of B feeds its fader, A × B and the shaped end of PM Wave. The sine end stays clean'],
+ ['FOLD',0,100,'Drive the folded sum of A and B from 1× to 6× before the AB fader']
 ];
 const expansion=[0,60,100,200,0,0,0,0, 57,0,700,62,0,0,0,45];
 // Upgrade the former R1/R2 crossfade to two returns. Mirror legacy automation too.
-function defaultWiring(){return {mod:0,ring:0,drive:2,noise:0}}
+function defaultWiring(){return {mod:0,ring:0,drive:2,noise:0,ab:0,tone:0}}
 function upgradeSound(a){
  if(a.knobs.length===22){
   a.knobs.push(...expansion);
@@ -563,6 +565,9 @@ function upgradeSound(a){
   a.knobs.push(0,0);
   a.cv?.push(0,0);a.depth?.push(35,35);
  }
+ if(a.knobs.length===47){
+  a.knobs.push(50);a.cv?.push(0);a.depth?.push(35);
+ }
  return a;
 }
 const init=upgradeSound({knobs:[86,2,0,0,0,0,0,0, 0,0,80,0, 0,62,34,0, 43,16,0,40,0,68]}).knobs;
@@ -572,6 +577,7 @@ const switches=[5,6,29,31,35,39,BANK_A,BANK_B];
 // Meter order follows the channel strip, independent of the stored control indices.
 const channelIds=[38,4,27,22,11,37,21,40,34];
 const cvDestinations=control.map((_,i)=>i).filter(i=>i!==1&&!switches.includes(i));
+const cutoffHz=k=>50*240**(k/100),vcfQ=k=>.58*2**(k/9.2);
 const focusHz=k=>180*2**(k/25);
 const qOf=k=>.65*2**(k/23);
 const detune=k=>.006*k*k;
@@ -585,7 +591,9 @@ const chords=[
 const harmonyDefaults=()=>({musical:false,chord:0,inversion:0,voicing:0,stretch:100,custom:[0,3,7,10,14],count:4});
 const envelopeDefaults=()=>({kind:0,trigger:0,attack:4,decay:180,sustain:45,release:240,curve:0});
 const lfoDefaults=()=>({shape:0,sync:1,beats:1,hz:2,phase:0,reset:0,skew:50});
-const motionDefaults=()=>({amp:0,env:[envelopeDefaults(),{...envelopeDefaults(),kind:1,attack:60,decay:350}],
+// Unassigned VCAs follow the original common envelope, including in saved patches.
+const vcaSource=(m,i)=>m.vca?.[i]??m.amp;
+const motionDefaults=()=>({amp:0,vca:null,env:[envelopeDefaults(),{...envelopeDefaults(),kind:1,attack:60,decay:350}],
  lfo:[lfoDefaults(),{...lfoDefaults(),shape:1,beats:4,hz:.35}],
  inputs:['chord','inversion',7,'interval'].map(dest=>({src:0,dest,depth:35,volts:0}))});
 const pairCount=(p,id)=>id===10?p.harmony.count:id?chords[id][1].length:stack[p.knobs[6]];
@@ -629,14 +637,16 @@ function slowOsc(seed){
  };
 }
 function patch(){
- return {harmony:harmonyDefaults(),motion:motionDefaults(),wiring:defaultWiring(),knobs:init.slice(),cv:Array(control.length).fill(0),depth:Array(control.length).fill(35),
+ return {inlets:{pitch:null,pm:0,sync:0,res:0},harmony:harmonyDefaults(),motion:motionDefaults(),wiring:defaultWiring(),knobs:init.slice(),cv:Array(control.length).fill(0),depth:Array(control.length).fill(35),
   trim:0,scene:0,external:0,choke:0,hold:false,root:false,gateMode:0,drums:1,kickLevel:85,monitor:0,rate:2,exciter:0,muted:Array(6).fill(false)};
 }
 const tapNames=['Osc','Excite','Ring','Bands','Upper','Sub'];
-const listenNames=['Rack','Voice',...tapNames];
+const listenNames=['Rack','Voice',...tapNames,'Raw A','Raw B','Res Out','AB'];
 const soft=v=>Math.abs(v)<.77?v:Math.sign(v)*(.77+.105*Math.tanh((Math.abs(v)-.77)/.105));
+const gateMs=s=>Math.round(s.notes[0][1]*15000/s.bpm);
 function backing(scene,s=scenes[scene],sample=null){
- const step=SR*15/s.bpm,n=Math.round(step*32);
+ // A one shot lasts 3.2 seconds, or 1.2 seconds past a longer gate.
+ const step=SR*15/s.bpm,n=Math.round(s.once?SR*Math.max(3.2,gateMs(s)/1000+1.2):step*32);
  const bank=()=>new Float32Array(n);
  const full=bank(),short=bank(),duck=bank().fill(1);
  const tail=kickAt(s,true),hit=kickAt(s,false);
@@ -708,7 +718,7 @@ function engine(settings,bank,observe){
   }
  }
  let inputMidi=s.key;
- const k=Float64Array.from(p.knobs),routes=new Float64Array(8),target=new Float64Array(8);
+ const k=Float64Array.from(p.knobs),routes=new Float64Array(12),target=new Float64Array(12);
  const on=Float64Array.from(p.muted,m=>m?0:1);
  const lastA=new Float64Array(5);
  const pc=new Float64Array(5),pa=new Float64Array(5),pb=new Float64Array(5),inc=new Float64Array(5);
@@ -721,7 +731,11 @@ function engine(settings,bank,observe){
  let ratio=bRatio(p)*2**(k[2]/1200),bend=1,pm=0,norm=1,delay=0,regen=0,damp=0;
  let gain=10**(p.trim/20),f1=0,f2=0,eq=0,trim=1,sat=1,driveMakeup=1,duck=p.drums?1:0;
  const taps=new Float64Array(6),scope=new Float32Array(6*128);
- const line2=comb(),colour=svf();
+ const line2=comb(),colour=svf(),vcf=svf();
+ const amps=new Float64Array(4),diffDC=new Float64Array(5);
+ let lastSync=0,mode=0,compensation=1,externalPM=+!!p.inlets.pm,externalRes=+!!p.inlets.res;
+ // In the simulator each independent socket can take the EXT bus, the short kick or a local probe.
+ function inlet(src,ext,test){return src===1?ext:src===2?B.short[at]:src===3?test:0}
  let ptr=0,delay2=0,eq2=0,noiseEnv=1,noiseSeed=431,polarity=1-2*p.knobs[31];
  let previousUpper=0,previousEcho=0,previousOsc=0,echoTail=0,oscTail=0,echoFade=0,oscFade=0;
  const levels=new Float32Array(channelIds.length);
@@ -746,32 +760,34 @@ function engine(settings,bank,observe){
    target[4]=1;
    target[5]=+(p.monitor===1||p.drums!==2);
    if(p.monitor===0&&p.drums)target[5+p.drums]=p.kickLevel/100;
-  }else target[p.monitor-2]=1;
+  }else target[p.monitor<8?p.monitor-2:p.monitor]=1;
  }
  // Interpolate the two alternative sends of each switch over 5 ms.
  // The third send is the remainder. Static routing costs no ramp updates.
- const [C_TO_A,A_TO_B,SERIES,CROSS,PRE,MID,NOISE_PM,NOISE_WET]=[0,1,2,3,4,5,6,7];
- const mix=new Float64Array(8),dest=new Float64Array(8);
+ const [C_TO_A,A_TO_B,SERIES,CROSS,PRE,MID,NOISE_PM,NOISE_WET,DIFF,FOLDED,THRU,VCF]=[0,1,2,3,4,5,6,7,8,9,10,11];
+ const mix=new Float64Array(12),dest=new Float64Array(12);
  // Each key owns a send pair and an independent 5 ms transition. Changing
  // another key during that window must not restart the first transition.
- const ramps=new Uint16Array(4),stepCount=Math.round(SR*.005);
+ const ramps=new Uint16Array(6),stepCount=Math.round(SR*.005);
  let moving=false;
- const routePeaks=new Float32Array(4);
+ const routePeaks=new Float32Array(6);
  function setPair(i,x,y){
   if(dest[i]===+x&&dest[i+1]===+y)return;
   dest[i]=+x;dest[i+1]=+y;
   ramps[i>>1]=stepCount;moving=true;
  }
  function connect(){
-  const {mod,ring,drive,noise}=p.wiring||defaultWiring();
+  const {mod,ring,drive,noise,ab,tone}=p.wiring||defaultWiring();
   setPair(C_TO_A,mod===1,mod===2);
   setPair(SERIES,ring===1,ring===2);
   setPair(PRE,drive===0,drive===1);
   setPair(NOISE_PM,noise===1,noise===2);
+  setPair(DIFF,ab===1,ab===2);
+  setPair(THRU,tone===1,tone===2);
  }
  function moveSends(){
   moving=false;
-  for(let j=0;j<4;j++){
+  for(let j=0;j<ramps.length;j++){
    const left=ramps[j],i=2*j;
    if(!left)continue;
    if(left===1){
@@ -834,7 +850,10 @@ function engine(settings,bank,observe){
    inc[j]=Math.min(.42,aHz*bend*2**((offsets[j]*spread+100*pitches[j])/1200)/SR);
   }
   norm=1/(sum**.62);
-  ratio+=.05*(bRatio(p)*2**((k[2]+100*interval)/1200)-ratio);
+  // B V/oct breaks the note normal. Tune, bend, chord offsets, ratio and fine remain shared offsets.
+  const independent=p.inlets.pitch==null?0:p.inlets.pitch-note;
+  const tuned=bRatio(p)*2**((k[2]+100*(interval+independent))/1200);
+  ratio=rise&&p.inlets.pitch!=null?tuned:ratio+.05*(tuned-ratio);
   pm=k[3]*.0118*on[0];
   const fund=clip(aHz*2**(k[12]/12),26,5000);
   damp=.93-.84*k[14]/100;
@@ -845,6 +864,10 @@ function engine(settings,bank,observe){
   regen=.996*k[13]/100*polarity;
   colour.set(noiseHz(k[23]),1.35);
   noiseEnv=k[24]>=99.95?1:Math.exp(-age*1000/noiseMs(k[24]));
+  mode=k[18]/24;
+  const resonance=vcfQ(k[17]);
+  compensation=1/Math.sqrt(Math.max(1,resonance));
+  vcf.set(cutoffHz(k[16]),resonance);
   const f=focusHz(k[16]),sep=2**(k[17]/24),q=qOf(k[19]);
   f1=f/sep;f2=f*sep;
   band1.set(f1,q);band2.set(f2,q);
@@ -873,21 +896,42 @@ function engine(settings,bank,observe){
    noiseSeed=(Math.imul(noiseSeed,1664525)+1013904223)>>>0;
    const noise=colour.tick(noiseSeed/2147483648-1,'band')*amplitude*noiseEnv*k[22]*.014;
    const noisePM=mix[NOISE_PM]*noise*5/TAU;
-   let raw=0,sumA=0,sumB=0,sumProduct=0;
+   let ext=0;
+   if(p.external===1)ext=B.short[at];
+   else if(p.external===2)ext=B.full[at];
+   else if(p.external===3)ext=.5*saw(phase(at*Math.round(110*B.n/SR)/B.n),110/SR);
+   else if(p.external===4&&B.sample?.length)ext=B.sample[at%B.sample.length];
+   else if(p.external===5&&live)ext=clip(live[j],-1,1);
+   if(s.once&&p.external>=3)ext*=env;
+   extPeak=Math.max(extPeak,Math.abs(ext));
+   const m=p.motion,io=p.inlets;
+   for(let v=0;v<4;v++){
+    const src=vcaSource(m,v);
+    if(!m.vca)amps[v]=amplitude;
+    else amps[v]+=.045*((src===3?1:src?source[5+src]:env)-amps[v]);
+   }
+   externalPM+=.012*(+!!io.pm-externalPM);
+   externalRes+=.012*(+!!io.res-externalRes);
+   const externalMod=inlet(io.pm,ext,io.pm===3?Math.sin(TAU*total*163/SR):0);
+   const clock=inlet(io.sync,ext,+(total%545<12));
+   const restart=clock>.08&&lastSync<=.08;
+   lastSync=clock;
+   let raw=0,sumA=0,sumB=0,sumProduct=0,rawA=0,rawB=0,operator=0;
    const shapeA=k[0]*.01,shapeB=k[SHAPE_B]*.01,waveMix=k[PM_WAVE]*.01;
    const alevel=k[38]*.01,blevel=k[4]*.01*on[0];
    const product=k[27]*.01*on[0],fade=product*k[39];
    for(let i=0;i<5;i++){
     const da=inc[i],db=Math.min(.42,da*ratio);
     let a=pa[i]+da,b=pb[i]+db;
-    if(a>=1){a-=1;if(p.knobs[5])b=a/da*db}
+    if(restart){a=0;if(p.knobs[5])b=0}
+    else if(a>=1){a-=1;if(p.knobs[5])b=a/da*db}
     pa[i]=a;pb[i]=phase(b);
     pc[i]=phase(pc[i]+Math.min(.42,da*k[25]*.01));
     if(enabled[i]<.000001)continue;
     let bPhase=pb[i],extra=noisePM;
     if(k[26]>.0001){
      const depth=k[26]*.05;
-     const c=mix[A_TO_B]===1?0:Math.sin(TAU*pc[i]);
+     const c=mix[A_TO_B]===1?0:Math.sin(TAU*pc[i])*(1-externalPM)+externalMod*externalPM;
      // Reciprocal PM reads A one sample late, before the A fader.
      const bInput=c*(1-mix[C_TO_A]-mix[A_TO_B])+lastA[i]*mix[A_TO_B];
      bPhase=phase(bPhase+depth*bInput/TAU);
@@ -900,16 +944,28 @@ function engine(settings,bank,observe){
     const modPhase=phase(a+pm*pmSource(sine,modulator,waveMix)+previousUpper*k[28]*.008+extra);
     const carrier=waveA.wave(modPhase,da,shapeA,k[PD_A]);
     lastA[i]=carrier;
-    // Both direct levels act after modulation and the product tap.
-    const aOut=alevel*carrier,bOut=blevel*modulator;
-    const dry=aOut+bOut,rm=2*carrier*modulator;
+    // Raw sockets take the centre pair after PM and PD, before levels, VCAs and bus mutes.
+    if(!i){rawA=carrier;rawB=modulator}
+    let rm=2*carrier*modulator;
+    if(mix[DIFF]||mix[FOLDED]){
+     const difference=Math.abs(carrier-modulator)-.76;
+     diffDC[i]+=.0016*(difference-diffDC[i]);
+     const x=(carrier+modulator)*.5*(1+k[FOLD]*.05);
+     const folded=1-Math.abs(4*phase((x+1)*.25)-2);
+     rm+=(1.3*(difference-diffDC[i])-rm)*mix[DIFF]+(folded-rm)*mix[FOLDED];
+    }
+    operator+=enabled[i]*rm;
+    let aOut=alevel*carrier,bOut=blevel*modulator;
+    if(m.vca){aOut*=amps[0];bOut*=amps[1];rm*=amps[2]}
+    const dry=aOut+bOut;
     raw+=enabled[i]*(dry+product*(rm-k[39]*dry));
     if(!(total%8)){
      sumA+=enabled[i]*aOut;sumB+=enabled[i]*bOut;
      sumProduct+=enabled[i]*rm;
     }
    }
-   let osc=norm*raw*amplitude*.63;
+   const common=m.vca?1:amplitude;
+   let osc=norm*raw*common*.63;
    if(oscFade>0){osc+=oscFade*(oscTail-osc);oscFade-=1/48}
    previousOsc=osc;
    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
@@ -918,21 +974,17 @@ function engine(settings,bank,observe){
    const edge=hit-prevHit;prevHit=hit;
    const strike=p.exciter===1?hiss:.65*hit+4*edge;
    // Audio and choke are separate jacks. The direct BAMBAM mix never enters this return.
-   let ext=0;
-   if(p.external===1)ext=B.short[at];
-   else if(p.external===2)ext=B.full[at];
-   else if(p.external===3)ext=.5*saw(phase(at*Math.round(110*B.n/SR)/B.n),110/SR);
-   else if(p.external===4&&B.sample?.length)ext=B.sample[at%B.sample.length];
-   else if(p.external===5&&live)ext=clip(live[j],-1,1);
-   if(s.once&&p.external>=3)ext*=env;
-   extPeak=Math.max(extPeak,Math.abs(ext));
    if(observe)observe(j,inputMidi,gate,strike,duck*(1-B.duck[at]),source,ext,ports);
    const strikeOut=strike*k[11]*.01*on[1],extOut=ext*k[37]*.01;
    const excited=osc*k[10]/100+strikeOut+noise*(1-mix[NOISE_PM]-mix[NOISE_WET])+extOut;
    const hot=k[20]*.01*on[4];
    const dry=distort(excited,hot*mix[PRE]);
    // Wet-only noise joins after the split. Series taps R1 before its fader.
-   const send=dry+noise*mix[NOISE_WET];
+   let send=dry+noise*mix[NOISE_WET];
+   if(externalRes>1e-6){
+    const test=io.res===3?(noiseSeed/2147483648-1)*Math.exp(-(total%24000)/360):0;
+    send+=externalRes*(inlet(io.res,ext,test)-send);
+   }
    const r1=line.read(delay,damp),r2=line2.read(delay2,damp);
    const d1=line.damped(),d2=line2.damped();
    line.write(send+regen*((1-mix[CROSS])*d1+mix[CROSS]*d2));
@@ -945,33 +997,40 @@ function engine(settings,bank,observe){
    const ring=dry+k[15]*.01*on[2]*(echo-dry);
    const input=distort(ring,hot*mix[MID]);
    const lo=input+eq*band1.tick(input,'band');
-   const body=(lo+eq2*band2.tick(lo,'band'))*trim;
+   const eqOut=(lo+eq2*band2.tick(lo,'band'))*trim;
+   // Keep the filter warm through switch changes. The Tone mute bypasses either processor.
+   const low=vcf.tick(input,'low'),band=vcf.band(),high=input-low-band;
+   const filteredTone=band*(1-Math.abs(mode))+(mode<0?-low:high)*mode*compensation;
+   const body=eqOut+(input-eqOut)*mix[THRU]+(input+on[3]*(filteredTone-input)-eqOut)*mix[VCF];
    const driven=distort(body,hot*(1-mix[PRE]-mix[MID]));
    const filtered=hp2.tick(hp1.tick(lp.tick(driven,'low'),'high'),'high');
    previousUpper=Math.tanh(filtered);
    const upper=gain*.385*filtered;
    ph=phase(ph+freq/SR);
    duck+=.006*((p.drums?1:0)-duck);
-   const sub=.0036*k[21]*amplitude*on[5]*(1-duck*(1-B.duck[at]))*Math.sin(TAU*ph);
+   const sub=.0036*k[21]*amps[3]*on[5]*(1-duck*(1-B.duck[at]))*Math.sin(TAU*ph);
    taps[0]=.31*osc;taps[1]=.31*excited;taps[2]=.34*ring;taps[3]=.34*body;taps[4]=upper;taps[5]=sub;
    outputs[total&1023]=upper;outputs[1024+(total&1023)]=sub;
    if(stems)for(let v=0;v<6;v++)stems[v][j]=taps[v];
    if(!(total%8)){
-    const bus=norm*amplitude*.63*k[10]/100,wet=k[15]*.01*on[2];
+    const bus=norm*common*.63*k[10]/100,wet=k[15]*.01*on[2];
     meter(0,sumA*bus*(1-fade));meter(1,sumB*bus*(1-fade));meter(2,sumProduct*bus*product);
     meter(3,noise);meter(4,strikeOut);meter(5,extOut);meter(6,sub);
     meter(7,r1*k[40]*.01*wet);meter(8,r2*k[34]*.01*wet);
     // Measure the wet return and the change caused by the active saturator.
     // Like the nine fader meters, these taps never enter the audio mix.
+    routePeaks[4]=Math.max(routePeaks[4],Math.abs(sumProduct*bus*product));
+    routePeaks[5]=Math.max(routePeaks[5],Math.abs(input-body));
     routePeaks[1]=Math.max(routePeaks[1],Math.abs(wet*echo));
     routePeaks[2]=Math.max(routePeaks[2],Math.abs(dry-excited),Math.abs(input-ring),Math.abs(driven-body));
     for(let v=0;v<6;v++)scope[128*v+ptr]=taps[v];
     ptr=(ptr+1)&127;
    }
    let val=0;
-   for(let v=0;v<8;v++){
+   for(let v=0;v<routes.length;v++){
     routes[v]+=.004*(target[v]-routes[v]);
-    val+=routes[v]*(v<6?taps[v]:v===6?B.short[at]:B.full[at]);
+    val+=routes[v]*(v<6?taps[v]:v===6?B.short[at]:v===7?B.full[at]:
+     v===8?.31*rawA:v===9?.31*rawB:v===10?.35*echo:.32*operator*norm);
    }
    fadeIn=Math.min(1,fadeIn+1/300);out[j]=fadeIn*soft(.72*val);
    if(s.once&&at>=B.n-480)out[j]*=(B.n-1-at)/480;
@@ -1026,7 +1085,7 @@ function printLoop(p,b){
 }
 </script>
 <script>
-const items=[{"scene":"DnB","target":"A","patch":{"harmony":{"musical":false,"chord":0,"inversion":0,"voicing":0,"stretch":100,"custom":[0,3,7,10,14],"count":4},"motion":{"amp":0,"env":[{"kind":0,"trigger":0,"attack":4,"decay":180,"sustain":45,"release":240,"curve":0},{"kind":1,"trigger":0,"attack":60,"decay":350,"sustain":45,"release":240,"curve":0}],"lfo":[{"shape":0,"sync":1,"beats":1,"hz":2,"phase":0,"reset":0,"skew":50},{"shape":1,"sync":1,"beats":4,"hz":0.35,"phase":0,"reset":0,"skew":50}],"inputs":[{"src":0,"dest":"chord","depth":35,"volts":0},{"src":0,"dest":"inversion","depth":35,"volts":0},{"src":0,"dest":7,"depth":35,"volts":0},{"src":0,"dest":"interval","depth":35,"volts":0}]},"wiring":{"mod":0,"ring":0,"drive":2,"noise":0},"knobs":[50,2,0,0,0,0,1,26,0,0,80,0,0,62,34,0,43,16,0,40,24,0,0,60,100,200,0,0,0,1,57,0,700,62,0,0,0,45,100,0,100,86,0,2,1,0,0],"cv":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"depth":[43,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35],"trim":0,"scene":0,"external":0,"choke":0,"hold":false,"root":false,"gateMode":0,"drums":1,"kickLevel":85,"monitor":6,"rate":2,"exciter":0,"muted":[false,false,false,false,false,false]},"scan":[[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],[0.5021,0.5226,0.5441,0.5644,0.5856,0.6057,0.6264,0.6459,0.6659,0.6856,0.7039,0.7225,0.7399,0.7574,0.7736,0.7898,0.8046,0.8194,0.8328,0.846,0.8583,0.8692,0.8797,0.8889,0.8976,0.9049,0.9116,0.917,0.9216,0.9252,0.9276,0.9291,0.9296,0.9289,0.9274,0.9246,0.9211,0.9163,0.9104,0.9039,0.8961,0.8877,0.8779,0.8677,0.8562,0.8443,0.831,0.8175,0.8026,0.787,0.7714,0.7543,0.7375,0.7193,0.7014,0.6821,0.6633,0.6432,0.6227,0.6029,0.5819,0.5616,0.5403,0.5198,0.4982,0.4777,0.4563,0.4349,0.4147,0.3937,0.3739,0.3535,0.3344,0.3147,0.2964,0.2777,0.2604,0.2428,0.2259,0.2104,0.1949,0.1808,0.1668,0.1542,0.1419,0.1309,0.1204,0.1108,0.1026,0.0949,0.0885,0.0829,0.0784,0.0748,0.0724,0.0709,0.0704,0.071,0.0727,0.0753,0.0791,0.0836,0.0895,0.096,0.1038,0.1122,0.1219,0.1326,0.1437,0.1561,0.1688,0.1829,0.1972,0.2128,0.2284,0.2454,0.2631,0.2805,0.2992,0.3176,0.3373,0.3565,0.377,0.3968,0.4178,0.439,0.4594,0.4809,0.5014,0.523,0.5434,0.5648,0.585,0.606,0.6258,0.6462,0.6663,0.685,0.7042,0.722,0.7402,0.7569,0.7738,0.7893,0.8049,0.8197,0.833,0.8462,0.8579,0.8694,0.8795,0.8891,0.8973,0.905,0.9117,0.9171,0.9217,0.9251,0.9277,0.9291,0.9296,0.929,0.9273,0.9247,0.921,0.9162,0.9106,0.9038,0.8963,0.8875,0.8782,0.8676,0.8565,0.8441,0.8307,0.8173,0.8024,0.7874,0.7711,0.7548,0.7372,0.7198,0.701,0.6818,0.663,0.6428,0.6233,0.6025,0.5825,0.5613,0.5409,0.5194,0.4989,0.4773,0.4559,0.4355,0.4143,0.3943,0.3736,0.3541,0.334,0.3153,0.2961,0.2774,0.2601,0.2425,0.2264,0.2102,0.1953,0.1805,0.1672,0.154,0.1417,0.1308,0.1202,0.1111,0.1024,0.0951,0.0884,0.083,0.0784,0.0749,0.0724,0.0709,0.0704,0.0711,0.0726,0.0754,0.0789,0.0837,0.0893,0.0961,0.1039,0.1123,0.1221,0.1323,0.1439,0.1558,0.1691,0.1825,0.1974,0.2131,0.2287,0.2457,0.2626,0.2808,0.2987,0.318,0.3368,0.3569,0.3764,0.3972,0.4182,0.4384,0.4598,0.4803,0.5018,0.5224,0.5438,0.5642,0.5854,0.6064,0.6261,0.6465,0.6657,0.6853,0.7036,0.7223,0.7397,0.7572,0.7741,0.7896,0.8051,0.8192,0.8332,0.8458,0.8582,0.8691,0.8796,0.8888,0.8975,0.9051,0.9115,0.9171,0.9216,0.9252,0.9276,0.9291,0.9296,0.929,0.9273,0.9247,0.9209,0.9163,0.9105,0.904,0.8962,0.8878,0.8781,0.8674,0.8563,0.8438,0.8311,0.817,0.8028,0.7872,0.7715,0.7545,0.7377,0.7195,0.7007,0.6823,0.6626,0.6434,0.623,0.6031,0.5821,0.5619,0.5405,0.519,0.4985,0.477,0.4565,0.4351,0.4149,0.3939,0.3742,0.3537,0.3337,0.3149,0.2958,0.2779,0.2598,0.243,0.2261,0.2106,0.1951,0.181,0.1669,0.1538,0.142,0.1306,0.1205,0.1109,0.1027,0.095,0.0886,0.0829,0.0783,0.0749,0.0723,0.0709,0.0704,0.071,0.0727,0.0753,0.079,0.0838,0.0894,0.0962,0.1037,0.1125,0.1218,0.1325,0.1435,0.156,0.1687,0.1828,0.1977,0.2126,0.229,0.2452,0.2629,0.2803,0.299,0.3174,0.3371,0.3572,0.3767,0.3975,0.4176,0.4388,0.4592,0.4807,0.5012,0.5227,0.5442,0.5646,0.5857,0.6058,0.6265,0.646,0.666,0.6848,0.704,0.7218,0.74,0.7575,0.7736,0.7899,0.8047,0.8195,0.8329,0.846,0.8578,0.8693,0.8798,0.889,0.8976,0.9049,0.9116,0.917,0.9216,0.9251,0.9276,0.9291,0.9296,0.9289,0.9273,0.9246,0.921,0.9163,0.9107,0.9039,0.8964,0.8876,0.8779,0.8677,0.8561,0.8442,0.8309,0.8174,0.8025,0.7876,0.7713,0.7542,0.7374,0.7192,0.7013,0.682,0.6632,0.6431,0.6235,0.6028,0.5818,0.5615,0.5401,0.5196,0.4981,0.4776,0.4561,0.4357,0.4146,0.3945,0.3738,0.3534,0.3343,0.3146,0.2963,0.2776,0.2603,0.2427,0.2266,0.2103,0.1948,0.1807,0.1667,0.1541,0.1418,0.1309,0.1203,0.1112,0.1025,0.0949,0.0885,0.0828,0.0784,0.0748,0.0724,0.0709,0.0704,0.071,0.0726,0.0753,0.0791,0.0837,0.0895,0.096,0.1038,0.1122,0.122,0.1322,0.1437,0.1562,0.1689,0.183,0.1972,0.2129,0.2285,0.2455,0.2623,0.2806,0.2993,0.3177,0.3374,0.3566,0.3771,0.3969,0.4179,0.4382,0.4596,0.4801]],"gains":[2.4,5.9,8.8,7.3,1.9,6.5,9.1,6.7],"shape":0,"bank":43},{"scene":"Brostep","target":"B","patch":{"harmony":{"musical":false,"chord":0,"inversion":0,"voicing":0,"stretch":100,"custom":[0,3,7,10,14],"count":4},"motion":{"amp":0,"env":[{"kind":0,"trigger":0,"attack":4,"decay":180,"sustain":45,"release":240,"curve":0},{"kind":1,"trigger":0,"attack":60,"decay":350,"sustain":45,"release":240,"curve":0}],"lfo":[{"shape":0,"sync":1,"beats":1,"hz":2,"phase":0,"reset":0,"skew":50},{"shape":1,"sync":1,"beats":4,"hz":0.35,"phase":0,"reset":0,"skew":50}],"inputs":[{"src":0,"dest":"chord","depth":35,"volts":0},{"src":0,"dest":"inversion","depth":35,"volts":0},{"src":0,"dest":7,"depth":35,"volts":0},{"src":0,"dest":"interval","depth":35,"volts":0}]},"wiring":{"mod":0,"ring":0,"drive":2,"noise":0},"knobs":[18,5,-4,18,0,0,0,0,0,0,72,0,0,54,60,0,46,18,5,55,27,0,0,50,100,150,0,0,0,1,57,0,700,62,0,0,10,45,100,0,100,50,100,1,3,0,0],"cv":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0],"depth":[35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,44,35,35,35,35,35],"trim":0,"scene":2,"external":0,"choke":0,"hold":false,"root":false,"gateMode":0,"drums":1,"kickLevel":85,"monitor":6,"rate":2,"exciter":0,"muted":[false,false,false,false,false,false]},"scan":[[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],[0.0689,0.0781,0.0905,0.1039,0.1176,0.1313,0.145,0.1588,0.1725,0.1863,0.2,0.2138,0.2275,0.2413,0.255,0.2688,0.2825,0.2963,0.31,0.3238,0.3375,0.3513,0.365,0.3788,0.3925,0.4063,0.42,0.4338,0.4475,0.4613,0.475,0.4888,0.5025,0.5163,0.53,0.5438,0.5575,0.5713,0.585,0.5988,0.6125,0.6263,0.64,0.6538,0.6675,0.6813,0.695,0.7088,0.7225,0.7363,0.75,0.7638,0.7775,0.7913,0.805,0.8188,0.8325,0.8463,0.86,0.8738,0.8875,0.9013,0.915,0.9288,0.9311,0.9219,0.9095,0.8961,0.8824,0.8687,0.855,0.8412,0.8275,0.8137,0.8,0.7862,0.7725,0.7587,0.745,0.7312,0.7175,0.7037,0.69,0.6762,0.6625,0.6487,0.635,0.6212,0.6075,0.5937,0.58,0.5662,0.5525,0.5387,0.525,0.5112,0.4975,0.4837,0.47,0.4562,0.4425,0.4287,0.415,0.4012,0.3875,0.3737,0.36,0.3462,0.3325,0.3187,0.305,0.2912,0.2775,0.2637,0.25,0.2362,0.2225,0.2087,0.195,0.1812,0.1675,0.1537,0.14,0.1262,0.1125,0.0987,0.085,0.0712,0.0689,0.0781,0.0905,0.1039,0.1176,0.1313,0.145,0.1588,0.1725,0.1863,0.2,0.2138,0.2275,0.2413,0.255,0.2688,0.2825,0.2963,0.31,0.3238,0.3375,0.3513,0.365,0.3788,0.3925,0.4063,0.42,0.4338,0.4475,0.4613,0.475,0.4888,0.5025,0.5163,0.53,0.5438,0.5575,0.5713,0.585,0.5988,0.6125,0.6263,0.64,0.6538,0.6675,0.6813,0.695,0.7088,0.7225,0.7363,0.75,0.7638,0.7775,0.7913,0.805,0.8188,0.8325,0.8463,0.86,0.8738,0.8875,0.9013,0.915,0.9288,0.9311,0.9219,0.9095,0.8961,0.8824,0.8687,0.855,0.8412,0.8275,0.8137,0.8,0.7862,0.7725,0.7587,0.745,0.7312,0.7175,0.7037,0.69,0.6762,0.6625,0.6487,0.635,0.6212,0.6075,0.5937,0.58,0.5662,0.5525,0.5387,0.525,0.5112,0.4975,0.4837,0.47,0.4562,0.4425,0.4287,0.415,0.4012,0.3875,0.3737,0.36,0.3462,0.3325,0.3187,0.305,0.2912,0.2775,0.2637,0.25,0.2362,0.2225,0.2087,0.195,0.1812,0.1675,0.1537,0.14,0.1262,0.1125,0.0987,0.085,0.0712,0.0689,0.0781,0.0905,0.1039,0.1176,0.1313,0.145,0.1588,0.1725,0.1863,0.2,0.2138,0.2275,0.2413,0.255,0.2688,0.2825,0.2963,0.31,0.3238,0.3375,0.3513,0.365,0.3788,0.3925,0.4063,0.42,0.4338,0.4475,0.4613,0.475,0.4888,0.5025,0.5163,0.53,0.5438,0.5575,0.5713,0.585,0.5988,0.6125,0.6263,0.64,0.6538,0.6675,0.6813,0.695,0.7088,0.7225,0.7363,0.75,0.7638,0.7775,0.7913,0.805,0.8188,0.8325,0.8463,0.86,0.8738,0.8875,0.9013,0.915,0.9288,0.9311,0.9219,0.9095,0.8961,0.8824,0.8687,0.855,0.8412,0.8275,0.8137,0.8,0.7862,0.7725,0.7587,0.745,0.7312,0.7175,0.7037,0.69,0.6762,0.6625,0.6487,0.635,0.6212,0.6075,0.5937,0.58,0.5662,0.5525,0.5387,0.525,0.5112,0.4975,0.4837,0.47,0.4562,0.4425,0.4287,0.415,0.4012,0.3875,0.3737,0.36,0.3462,0.3325,0.3187,0.305,0.2912,0.2775,0.2637,0.25,0.2362,0.2225,0.2087,0.195,0.1812,0.1675,0.1537,0.14,0.1262,0.1125,0.0987,0.085,0.0712,0.0689,0.0781,0.0905,0.1039,0.1176,0.1313,0.145,0.1588,0.1725,0.1863,0.2,0.2138,0.2275,0.2413,0.255,0.2688,0.2825,0.2963,0.31,0.3238,0.3375,0.3513,0.365,0.3788,0.3925,0.4063,0.42,0.4338,0.4475,0.4613,0.475,0.4888,0.5025,0.5163,0.53,0.5438,0.5575,0.5713,0.585,0.5988,0.6125,0.6263,0.64,0.6538,0.6675,0.6813,0.695,0.7088,0.7225,0.7363,0.75,0.7638,0.7775,0.7913,0.805,0.8188,0.8325,0.8463,0.86,0.8738,0.8875,0.9013,0.915,0.9288,0.9311,0.9219,0.9095,0.8961,0.8824,0.8687,0.855,0.8412,0.8275,0.8137,0.8,0.7862,0.7725,0.7587,0.745,0.7312,0.7175,0.7037,0.69,0.6762,0.6625,0.6487,0.635,0.6212,0.6075,0.5937,0.58,0.5662,0.5525,0.5387,0.525,0.5112,0.4975,0.4837,0.47,0.4562,0.4425,0.4287,0.415,0.4012,0.3875,0.3737,0.36,0.3462,0.3325,0.3187,0.305,0.2912,0.2775,0.2637,0.25,0.2362,0.2225,0.2087,0.195,0.1812,0.1675,0.1537,0.14,0.1262,0.1125,0.0987,0.085,0.0712]],"gains":[6.1,5.5,6.3,5.6,4.8,5.6,6.3,5.3],"shape":41,"bank":44},{"scene":"Industrial","target":"B","patch":{"harmony":{"musical":false,"chord":0,"inversion":0,"voicing":0,"stretch":100,"custom":[0,3,7,10,14],"count":4},"motion":{"amp":0,"env":[{"kind":0,"trigger":0,"attack":4,"decay":180,"sustain":45,"release":240,"curve":0},{"kind":1,"trigger":0,"attack":60,"decay":350,"sustain":45,"release":240,"curve":0}],"lfo":[{"shape":0,"sync":1,"beats":1,"hz":2,"phase":0,"reset":0,"skew":50},{"shape":1,"sync":1,"beats":4,"hz":0.35,"phase":0,"reset":0,"skew":50}],"inputs":[{"src":0,"dest":"chord","depth":35,"volts":0},{"src":0,"dest":"inversion","depth":35,"volts":0},{"src":0,"dest":7,"depth":35,"volts":0},{"src":0,"dest":"interval","depth":35,"volts":0}]},"wiring":{"mod":0,"ring":0,"drive":2,"noise":0},"knobs":[20,4,-17,0,0,0,0,29,0,0,69,0,4,78,47,33,51,19,4,42,36,0,0,57,79,150,0,68,0,1,62,1,-412,84,42,0,-12,45,0,0,58,50,0,1,4,0,0],"cv":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0],"depth":[35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,48,35,35,35,35,35],"trim":0,"scene":3,"external":0,"choke":0,"hold":false,"root":false,"gateMode":0,"drums":1,"kickLevel":85,"monitor":6,"rate":2,"exciter":0,"muted":[false,false,false,false,false,false]},"scan":[[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],[0.8024,0.8925,0.9054,0.8944,0.8756,0.8552,0.835,0.8158,0.7983,0.781,0.7647,0.7493,0.7349,0.7218,0.709,0.6968,0.6854,0.6747,0.665,0.6554,0.6464,0.6379,0.6299,0.6223,0.6156,0.6089,0.6025,0.5966,0.591,0.5859,0.5809,0.5763,0.5718,0.5677,0.5639,0.5602,0.5567,0.5534,0.5503,0.5475,0.5448,0.5422,0.5397,0.5374,0.5353,0.5333,0.5314,0.5295,0.5278,0.5263,0.5248,0.5233,0.522,0.5207,0.5195,0.5184,0.5173,0.5163,0.5154,0.5145,0.5137,0.5129,0.5121,0.5114,0.5108,0.5102,0.5096,0.509,0.5085,0.508,0.5076,0.5071,0.5067,0.5063,0.506,0.5056,0.5053,0.505,0.5047,0.5044,0.5042,0.5039,0.5037,0.5035,0.5033,0.5031,0.5029,0.5028,0.5026,0.5025,0.5023,0.5022,0.5021,0.5019,0.5018,0.5017,0.5016,0.5015,0.5014,0.5014,0.5013,0.5012,0.5011,0.5011,0.501,0.501,0.5009,0.5008,0.5008,0.5008,0.5007,0.5007,0.5006,0.5006,0.5006,0.5005,0.5005,0.5005,0.5004,0.5004,0.5004,0.5004,0.5003,0.5003,0.5003,0.5003,0.5003,0.5003,0.5002,0.5002,0.5002,0.5002,0.5002,0.5002,0.5002,0.5002,0.5002,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.8022,0.8925,0.9054,0.8944,0.8756,0.8552,0.835,0.8158,0.7975,0.781,0.7647,0.7493,0.7349,0.7212,0.709,0.6968,0.6854,0.6747,0.6645,0.6554,0.6464,0.6379,0.6299,0.6223,0.6156,0.6089,0.6025,0.5966,0.591,0.5859,0.5809,0.5763,0.5718,0.5677,0.5639,0.5602,0.5567,0.5534,0.5503,0.5475,0.5448,0.5422,0.5397,0.5374,0.5353,0.5333,0.5314,0.5295,0.5278,0.5263,0.5248,0.5233,0.522,0.5207,0.5195,0.5184,0.5173,0.5163,0.5154,0.5145,0.5137,0.5129,0.5121,0.5114,0.7986,0.8921,0.906,0.8946,0.8757,0.8562,0.836,0.8166,0.7983,0.781,0.7654,0.75,0.7355,0.7218,0.709,0.6974,0.6859,0.6751,0.665,0.6554,0.6468,0.6383,0.6302,0.6227,0.6156,0.6091,0.6028,0.5968,0.5912,0.5859,0.5812,0.5765,0.572,0.5678,0.5639,0.5602,0.5569,0.5536,0.5504,0.5475,0.5448,0.5423,0.5398,0.5375,0.5353,0.5333,0.5314,0.5296,0.5279,0.5263,0.5248,0.5234,0.522,0.5207,0.5195,0.5184,0.5174,0.5164,0.5154,0.5145,0.5137,0.5129,0.5122,0.5115,0.5108,0.5102,0.5096,0.5091,0.5085,0.508,0.5076,0.5072,0.5067,0.5063,0.506,0.5056,0.5053,0.505,0.5047,0.5044,0.5042,0.504,0.5037,0.5035,0.5033,0.5031,0.5029,0.5028,0.5026,0.5025,0.5023,0.5022,0.5021,0.5019,0.5018,0.5017,0.5016,0.5015,0.5014,0.5014,0.5013,0.5012,0.5011,0.5011,0.501,0.501,0.5009,0.5008,0.5008,0.5008,0.5007,0.5007,0.8024,0.8925,0.9054,0.8937,0.8756,0.8552,0.835,0.8158,0.7975,0.781,0.7647,0.7493,0.7349,0.7212,0.7084,0.6968,0.6854,0.6747,0.6645,0.655,0.6464,0.6379,0.6299,0.6223,0.6152,0.6089,0.6025,0.5966,0.591,0.5857,0.5809,0.5763,0.8287,0.9012,0.9083,0.8954,0.876,0.8553,0.8351,0.8158,0.7983,0.781,0.7647,0.7493,0.7349,0.7218,0.709,0.6968,0.6854,0.6747,0.665,0.6554,0.6464,0.6379,0.6299,0.6227,0.6156,0.6089,0.6025,0.5966,0.5912,0.5859,0.5809,0.5763,0.5718,0.5678,0.5639,0.5602,0.5567,0.5534,0.5504,0.5475,0.5448,0.5422,0.5397,0.5375,0.5353,0.5333,0.5314,0.5295,0.5279,0.5263,0.5248,0.5233,0.522,0.5207,0.5195,0.5184,0.5173,0.5163,0.5154,0.5145,0.5137,0.5129,0.5121,0.5115,0.5108,0.5102,0.5096,0.509,0.5085,0.508,0.5076,0.5071,0.5067,0.5063,0.506,0.5056,0.5053,0.505,0.5047,0.5044,0.5042,0.5039,0.5037,0.5035,0.5033,0.5031,0.5029,0.5028,0.5026,0.5025,0.5023,0.5022,0.5021,0.5019,0.5018,0.5017,0.5016,0.5015,0.5014,0.5014,0.5013,0.5012,0.5011,0.5011,0.501,0.501,0.5009,0.5008,0.5008,0.5008,0.5007,0.5007]],"gains":[5.8,8.9,10,9.2,4.9,9.1,10.3,9.1],"shape":41,"bank":44}];
+const items=[{"scene":"DnB","target":"A","patch":{"inlets":{"pitch":null,"pm":0,"sync":0,"res":0},"harmony":{"musical":false,"chord":0,"inversion":0,"voicing":0,"stretch":100,"custom":[0,3,7,10,14],"count":4},"motion":{"amp":0,"vca":null,"env":[{"kind":0,"trigger":0,"attack":4,"decay":180,"sustain":45,"release":240,"curve":0},{"kind":1,"trigger":0,"attack":60,"decay":350,"sustain":45,"release":240,"curve":0}],"lfo":[{"shape":0,"sync":1,"beats":1,"hz":2,"phase":0,"reset":0,"skew":50},{"shape":1,"sync":1,"beats":4,"hz":0.35,"phase":0,"reset":0,"skew":50}],"inputs":[{"src":0,"dest":"chord","depth":35,"volts":0},{"src":0,"dest":"inversion","depth":35,"volts":0},{"src":0,"dest":7,"depth":35,"volts":0},{"src":0,"dest":"interval","depth":35,"volts":0}]},"wiring":{"mod":0,"ring":0,"drive":2,"noise":0,"ab":0,"tone":0},"knobs":[50,2,0,0,0,0,1,26,0,0,80,0,0,62,34,0,43,16,0,40,24,0,0,60,100,200,0,0,0,1,57,0,700,62,0,0,0,45,100,0,100,86,0,2,1,0,0,50],"cv":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"depth":[43,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35],"trim":0,"scene":0,"external":0,"choke":0,"hold":false,"root":false,"gateMode":0,"drums":1,"kickLevel":85,"monitor":6,"rate":2,"exciter":0,"muted":[false,false,false,false,false,false]},"scan":[[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],[0.5021,0.5226,0.5441,0.5644,0.5856,0.6057,0.6264,0.6459,0.6659,0.6856,0.7039,0.7225,0.7399,0.7574,0.7736,0.7898,0.8046,0.8194,0.8328,0.846,0.8583,0.8692,0.8797,0.8889,0.8976,0.9049,0.9116,0.917,0.9216,0.9252,0.9276,0.9291,0.9296,0.9289,0.9274,0.9246,0.9211,0.9163,0.9104,0.9039,0.8961,0.8877,0.8779,0.8677,0.8562,0.8443,0.831,0.8175,0.8026,0.787,0.7714,0.7543,0.7375,0.7193,0.7014,0.6821,0.6633,0.6432,0.6227,0.6029,0.5819,0.5616,0.5403,0.5198,0.4982,0.4777,0.4563,0.4349,0.4147,0.3937,0.3739,0.3535,0.3344,0.3147,0.2964,0.2777,0.2604,0.2428,0.2259,0.2104,0.1949,0.1808,0.1668,0.1542,0.1419,0.1309,0.1204,0.1108,0.1026,0.0949,0.0885,0.0829,0.0784,0.0748,0.0724,0.0709,0.0704,0.071,0.0727,0.0753,0.0791,0.0836,0.0895,0.096,0.1038,0.1122,0.1219,0.1326,0.1437,0.1561,0.1688,0.1829,0.1972,0.2128,0.2284,0.2454,0.2631,0.2805,0.2992,0.3176,0.3373,0.3565,0.377,0.3968,0.4178,0.439,0.4594,0.4809,0.5014,0.523,0.5434,0.5648,0.585,0.606,0.6258,0.6462,0.6663,0.685,0.7042,0.722,0.7402,0.7569,0.7738,0.7893,0.8049,0.8197,0.833,0.8462,0.8579,0.8694,0.8795,0.8891,0.8973,0.905,0.9117,0.9171,0.9217,0.9251,0.9277,0.9291,0.9296,0.929,0.9273,0.9247,0.921,0.9162,0.9106,0.9038,0.8963,0.8875,0.8782,0.8676,0.8565,0.8441,0.8307,0.8173,0.8024,0.7874,0.7711,0.7548,0.7372,0.7198,0.701,0.6818,0.663,0.6428,0.6233,0.6025,0.5825,0.5613,0.5409,0.5194,0.4989,0.4773,0.4559,0.4355,0.4143,0.3943,0.3736,0.3541,0.334,0.3153,0.2961,0.2774,0.2601,0.2425,0.2264,0.2102,0.1953,0.1805,0.1672,0.154,0.1417,0.1308,0.1202,0.1111,0.1024,0.0951,0.0884,0.083,0.0784,0.0749,0.0724,0.0709,0.0704,0.0711,0.0726,0.0754,0.0789,0.0837,0.0893,0.0961,0.1039,0.1123,0.1221,0.1323,0.1439,0.1558,0.1691,0.1825,0.1974,0.2131,0.2287,0.2457,0.2626,0.2808,0.2987,0.318,0.3368,0.3569,0.3764,0.3972,0.4182,0.4384,0.4598,0.4803,0.5018,0.5224,0.5438,0.5642,0.5854,0.6064,0.6261,0.6465,0.6657,0.6853,0.7036,0.7223,0.7397,0.7572,0.7741,0.7896,0.8051,0.8192,0.8332,0.8458,0.8582,0.8691,0.8796,0.8888,0.8975,0.9051,0.9115,0.9171,0.9216,0.9252,0.9276,0.9291,0.9296,0.929,0.9273,0.9247,0.9209,0.9163,0.9105,0.904,0.8962,0.8878,0.8781,0.8674,0.8563,0.8438,0.8311,0.817,0.8028,0.7872,0.7715,0.7545,0.7377,0.7195,0.7007,0.6823,0.6626,0.6434,0.623,0.6031,0.5821,0.5619,0.5405,0.519,0.4985,0.477,0.4565,0.4351,0.4149,0.3939,0.3742,0.3537,0.3337,0.3149,0.2958,0.2779,0.2598,0.243,0.2261,0.2106,0.1951,0.181,0.1669,0.1538,0.142,0.1306,0.1205,0.1109,0.1027,0.095,0.0886,0.0829,0.0783,0.0749,0.0723,0.0709,0.0704,0.071,0.0727,0.0753,0.079,0.0838,0.0894,0.0962,0.1037,0.1125,0.1218,0.1325,0.1435,0.156,0.1687,0.1828,0.1977,0.2126,0.229,0.2452,0.2629,0.2803,0.299,0.3174,0.3371,0.3572,0.3767,0.3975,0.4176,0.4388,0.4592,0.4807,0.5012,0.5227,0.5442,0.5646,0.5857,0.6058,0.6265,0.646,0.666,0.6848,0.704,0.7218,0.74,0.7575,0.7736,0.7899,0.8047,0.8195,0.8329,0.846,0.8578,0.8693,0.8798,0.889,0.8976,0.9049,0.9116,0.917,0.9216,0.9251,0.9276,0.9291,0.9296,0.9289,0.9273,0.9246,0.921,0.9163,0.9107,0.9039,0.8964,0.8876,0.8779,0.8677,0.8561,0.8442,0.8309,0.8174,0.8025,0.7876,0.7713,0.7542,0.7374,0.7192,0.7013,0.682,0.6632,0.6431,0.6235,0.6028,0.5818,0.5615,0.5401,0.5196,0.4981,0.4776,0.4561,0.4357,0.4146,0.3945,0.3738,0.3534,0.3343,0.3146,0.2963,0.2776,0.2603,0.2427,0.2266,0.2103,0.1948,0.1807,0.1667,0.1541,0.1418,0.1309,0.1203,0.1112,0.1025,0.0949,0.0885,0.0828,0.0784,0.0748,0.0724,0.0709,0.0704,0.071,0.0726,0.0753,0.0791,0.0837,0.0895,0.096,0.1038,0.1122,0.122,0.1322,0.1437,0.1562,0.1689,0.183,0.1972,0.2129,0.2285,0.2455,0.2623,0.2806,0.2993,0.3177,0.3374,0.3566,0.3771,0.3969,0.4179,0.4382,0.4596,0.4801]],"gains":[2.4,5.9,8.8,7.3,1.9,6.5,9.1,6.7],"shape":0,"bank":43},{"scene":"Brostep","target":"B","patch":{"inlets":{"pitch":null,"pm":0,"sync":0,"res":0},"harmony":{"musical":false,"chord":0,"inversion":0,"voicing":0,"stretch":100,"custom":[0,3,7,10,14],"count":4},"motion":{"amp":0,"vca":null,"env":[{"kind":0,"trigger":0,"attack":4,"decay":180,"sustain":45,"release":240,"curve":0},{"kind":1,"trigger":0,"attack":60,"decay":350,"sustain":45,"release":240,"curve":0}],"lfo":[{"shape":0,"sync":1,"beats":1,"hz":2,"phase":0,"reset":0,"skew":50},{"shape":1,"sync":1,"beats":4,"hz":0.35,"phase":0,"reset":0,"skew":50}],"inputs":[{"src":0,"dest":"chord","depth":35,"volts":0},{"src":0,"dest":"inversion","depth":35,"volts":0},{"src":0,"dest":7,"depth":35,"volts":0},{"src":0,"dest":"interval","depth":35,"volts":0}]},"wiring":{"mod":0,"ring":0,"drive":2,"noise":0,"ab":0,"tone":0},"knobs":[18,5,-4,18,0,0,0,0,0,0,72,0,0,54,60,0,46,18,5,55,27,0,0,50,100,150,0,0,0,1,57,0,700,62,0,0,10,45,100,0,100,50,100,1,3,0,0,50],"cv":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0],"depth":[35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,44,35,35,35,35,35,35],"trim":0,"scene":2,"external":0,"choke":0,"hold":false,"root":false,"gateMode":0,"drums":1,"kickLevel":85,"monitor":6,"rate":2,"exciter":0,"muted":[false,false,false,false,false,false]},"scan":[[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],[0.0689,0.0781,0.0905,0.1039,0.1176,0.1313,0.145,0.1588,0.1725,0.1863,0.2,0.2138,0.2275,0.2413,0.255,0.2688,0.2825,0.2963,0.31,0.3238,0.3375,0.3513,0.365,0.3788,0.3925,0.4063,0.42,0.4338,0.4475,0.4613,0.475,0.4888,0.5025,0.5163,0.53,0.5438,0.5575,0.5713,0.585,0.5988,0.6125,0.6263,0.64,0.6538,0.6675,0.6813,0.695,0.7088,0.7225,0.7363,0.75,0.7638,0.7775,0.7913,0.805,0.8188,0.8325,0.8463,0.86,0.8738,0.8875,0.9013,0.915,0.9288,0.9311,0.9219,0.9095,0.8961,0.8824,0.8687,0.855,0.8412,0.8275,0.8137,0.8,0.7862,0.7725,0.7587,0.745,0.7312,0.7175,0.7037,0.69,0.6762,0.6625,0.6487,0.635,0.6212,0.6075,0.5937,0.58,0.5662,0.5525,0.5387,0.525,0.5112,0.4975,0.4837,0.47,0.4562,0.4425,0.4287,0.415,0.4012,0.3875,0.3737,0.36,0.3462,0.3325,0.3187,0.305,0.2912,0.2775,0.2637,0.25,0.2362,0.2225,0.2087,0.195,0.1812,0.1675,0.1537,0.14,0.1262,0.1125,0.0987,0.085,0.0712,0.0689,0.0781,0.0905,0.1039,0.1176,0.1313,0.145,0.1588,0.1725,0.1863,0.2,0.2138,0.2275,0.2413,0.255,0.2688,0.2825,0.2963,0.31,0.3238,0.3375,0.3513,0.365,0.3788,0.3925,0.4063,0.42,0.4338,0.4475,0.4613,0.475,0.4888,0.5025,0.5163,0.53,0.5438,0.5575,0.5713,0.585,0.5988,0.6125,0.6263,0.64,0.6538,0.6675,0.6813,0.695,0.7088,0.7225,0.7363,0.75,0.7638,0.7775,0.7913,0.805,0.8188,0.8325,0.8463,0.86,0.8738,0.8875,0.9013,0.915,0.9288,0.9311,0.9219,0.9095,0.8961,0.8824,0.8687,0.855,0.8412,0.8275,0.8137,0.8,0.7862,0.7725,0.7587,0.745,0.7312,0.7175,0.7037,0.69,0.6762,0.6625,0.6487,0.635,0.6212,0.6075,0.5937,0.58,0.5662,0.5525,0.5387,0.525,0.5112,0.4975,0.4837,0.47,0.4562,0.4425,0.4287,0.415,0.4012,0.3875,0.3737,0.36,0.3462,0.3325,0.3187,0.305,0.2912,0.2775,0.2637,0.25,0.2362,0.2225,0.2087,0.195,0.1812,0.1675,0.1537,0.14,0.1262,0.1125,0.0987,0.085,0.0712,0.0689,0.0781,0.0905,0.1039,0.1176,0.1313,0.145,0.1588,0.1725,0.1863,0.2,0.2138,0.2275,0.2413,0.255,0.2688,0.2825,0.2963,0.31,0.3238,0.3375,0.3513,0.365,0.3788,0.3925,0.4063,0.42,0.4338,0.4475,0.4613,0.475,0.4888,0.5025,0.5163,0.53,0.5438,0.5575,0.5713,0.585,0.5988,0.6125,0.6263,0.64,0.6538,0.6675,0.6813,0.695,0.7088,0.7225,0.7363,0.75,0.7638,0.7775,0.7913,0.805,0.8188,0.8325,0.8463,0.86,0.8738,0.8875,0.9013,0.915,0.9288,0.9311,0.9219,0.9095,0.8961,0.8824,0.8687,0.855,0.8412,0.8275,0.8137,0.8,0.7862,0.7725,0.7587,0.745,0.7312,0.7175,0.7037,0.69,0.6762,0.6625,0.6487,0.635,0.6212,0.6075,0.5937,0.58,0.5662,0.5525,0.5387,0.525,0.5112,0.4975,0.4837,0.47,0.4562,0.4425,0.4287,0.415,0.4012,0.3875,0.3737,0.36,0.3462,0.3325,0.3187,0.305,0.2912,0.2775,0.2637,0.25,0.2362,0.2225,0.2087,0.195,0.1812,0.1675,0.1537,0.14,0.1262,0.1125,0.0987,0.085,0.0712,0.0689,0.0781,0.0905,0.1039,0.1176,0.1313,0.145,0.1588,0.1725,0.1863,0.2,0.2138,0.2275,0.2413,0.255,0.2688,0.2825,0.2963,0.31,0.3238,0.3375,0.3513,0.365,0.3788,0.3925,0.4063,0.42,0.4338,0.4475,0.4613,0.475,0.4888,0.5025,0.5163,0.53,0.5438,0.5575,0.5713,0.585,0.5988,0.6125,0.6263,0.64,0.6538,0.6675,0.6813,0.695,0.7088,0.7225,0.7363,0.75,0.7638,0.7775,0.7913,0.805,0.8188,0.8325,0.8463,0.86,0.8738,0.8875,0.9013,0.915,0.9288,0.9311,0.9219,0.9095,0.8961,0.8824,0.8687,0.855,0.8412,0.8275,0.8137,0.8,0.7862,0.7725,0.7587,0.745,0.7312,0.7175,0.7037,0.69,0.6762,0.6625,0.6487,0.635,0.6212,0.6075,0.5937,0.58,0.5662,0.5525,0.5387,0.525,0.5112,0.4975,0.4837,0.47,0.4562,0.4425,0.4287,0.415,0.4012,0.3875,0.3737,0.36,0.3462,0.3325,0.3187,0.305,0.2912,0.2775,0.2637,0.25,0.2362,0.2225,0.2087,0.195,0.1812,0.1675,0.1537,0.14,0.1262,0.1125,0.0987,0.085,0.0712]],"gains":[6.1,5.5,6.3,5.6,4.8,5.6,6.3,5.3],"shape":41,"bank":44},{"scene":"Industrial","target":"B","patch":{"inlets":{"pitch":null,"pm":0,"sync":0,"res":0},"harmony":{"musical":false,"chord":0,"inversion":0,"voicing":0,"stretch":100,"custom":[0,3,7,10,14],"count":4},"motion":{"amp":0,"vca":null,"env":[{"kind":0,"trigger":0,"attack":4,"decay":180,"sustain":45,"release":240,"curve":0},{"kind":1,"trigger":0,"attack":60,"decay":350,"sustain":45,"release":240,"curve":0}],"lfo":[{"shape":0,"sync":1,"beats":1,"hz":2,"phase":0,"reset":0,"skew":50},{"shape":1,"sync":1,"beats":4,"hz":0.35,"phase":0,"reset":0,"skew":50}],"inputs":[{"src":0,"dest":"chord","depth":35,"volts":0},{"src":0,"dest":"inversion","depth":35,"volts":0},{"src":0,"dest":7,"depth":35,"volts":0},{"src":0,"dest":"interval","depth":35,"volts":0}]},"wiring":{"mod":0,"ring":0,"drive":2,"noise":0,"ab":0,"tone":0},"knobs":[20,4,-17,0,0,0,0,29,0,0,69,0,4,78,47,33,51,19,4,42,36,0,0,57,79,150,0,68,0,1,62,1,-412,84,42,0,-12,45,0,0,58,50,0,1,4,0,0,50],"cv":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0],"depth":[35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,48,35,35,35,35,35,35],"trim":0,"scene":3,"external":0,"choke":0,"hold":false,"root":false,"gateMode":0,"drums":1,"kickLevel":85,"monitor":6,"rate":2,"exciter":0,"muted":[false,false,false,false,false,false]},"scan":[[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],[0.8024,0.8925,0.9054,0.8944,0.8756,0.8552,0.835,0.8158,0.7983,0.781,0.7647,0.7493,0.7349,0.7218,0.709,0.6968,0.6854,0.6747,0.665,0.6554,0.6464,0.6379,0.6299,0.6223,0.6156,0.6089,0.6025,0.5966,0.591,0.5859,0.5809,0.5763,0.5718,0.5677,0.5639,0.5602,0.5567,0.5534,0.5503,0.5475,0.5448,0.5422,0.5397,0.5374,0.5353,0.5333,0.5314,0.5295,0.5278,0.5263,0.5248,0.5233,0.522,0.5207,0.5195,0.5184,0.5173,0.5163,0.5154,0.5145,0.5137,0.5129,0.5121,0.5114,0.5108,0.5102,0.5096,0.509,0.5085,0.508,0.5076,0.5071,0.5067,0.5063,0.506,0.5056,0.5053,0.505,0.5047,0.5044,0.5042,0.5039,0.5037,0.5035,0.5033,0.5031,0.5029,0.5028,0.5026,0.5025,0.5023,0.5022,0.5021,0.5019,0.5018,0.5017,0.5016,0.5015,0.5014,0.5014,0.5013,0.5012,0.5011,0.5011,0.501,0.501,0.5009,0.5008,0.5008,0.5008,0.5007,0.5007,0.5006,0.5006,0.5006,0.5005,0.5005,0.5005,0.5004,0.5004,0.5004,0.5004,0.5003,0.5003,0.5003,0.5003,0.5003,0.5003,0.5002,0.5002,0.5002,0.5002,0.5002,0.5002,0.5002,0.5002,0.5002,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5001,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.8022,0.8925,0.9054,0.8944,0.8756,0.8552,0.835,0.8158,0.7975,0.781,0.7647,0.7493,0.7349,0.7212,0.709,0.6968,0.6854,0.6747,0.6645,0.6554,0.6464,0.6379,0.6299,0.6223,0.6156,0.6089,0.6025,0.5966,0.591,0.5859,0.5809,0.5763,0.5718,0.5677,0.5639,0.5602,0.5567,0.5534,0.5503,0.5475,0.5448,0.5422,0.5397,0.5374,0.5353,0.5333,0.5314,0.5295,0.5278,0.5263,0.5248,0.5233,0.522,0.5207,0.5195,0.5184,0.5173,0.5163,0.5154,0.5145,0.5137,0.5129,0.5121,0.5114,0.7986,0.8921,0.906,0.8946,0.8757,0.8562,0.836,0.8166,0.7983,0.781,0.7654,0.75,0.7355,0.7218,0.709,0.6974,0.6859,0.6751,0.665,0.6554,0.6468,0.6383,0.6302,0.6227,0.6156,0.6091,0.6028,0.5968,0.5912,0.5859,0.5812,0.5765,0.572,0.5678,0.5639,0.5602,0.5569,0.5536,0.5504,0.5475,0.5448,0.5423,0.5398,0.5375,0.5353,0.5333,0.5314,0.5296,0.5279,0.5263,0.5248,0.5234,0.522,0.5207,0.5195,0.5184,0.5174,0.5164,0.5154,0.5145,0.5137,0.5129,0.5122,0.5115,0.5108,0.5102,0.5096,0.5091,0.5085,0.508,0.5076,0.5072,0.5067,0.5063,0.506,0.5056,0.5053,0.505,0.5047,0.5044,0.5042,0.504,0.5037,0.5035,0.5033,0.5031,0.5029,0.5028,0.5026,0.5025,0.5023,0.5022,0.5021,0.5019,0.5018,0.5017,0.5016,0.5015,0.5014,0.5014,0.5013,0.5012,0.5011,0.5011,0.501,0.501,0.5009,0.5008,0.5008,0.5008,0.5007,0.5007,0.8024,0.8925,0.9054,0.8937,0.8756,0.8552,0.835,0.8158,0.7975,0.781,0.7647,0.7493,0.7349,0.7212,0.7084,0.6968,0.6854,0.6747,0.6645,0.655,0.6464,0.6379,0.6299,0.6223,0.6152,0.6089,0.6025,0.5966,0.591,0.5857,0.5809,0.5763,0.8287,0.9012,0.9083,0.8954,0.876,0.8553,0.8351,0.8158,0.7983,0.781,0.7647,0.7493,0.7349,0.7218,0.709,0.6968,0.6854,0.6747,0.665,0.6554,0.6464,0.6379,0.6299,0.6227,0.6156,0.6089,0.6025,0.5966,0.5912,0.5859,0.5809,0.5763,0.5718,0.5678,0.5639,0.5602,0.5567,0.5534,0.5504,0.5475,0.5448,0.5422,0.5397,0.5375,0.5353,0.5333,0.5314,0.5295,0.5279,0.5263,0.5248,0.5233,0.522,0.5207,0.5195,0.5184,0.5173,0.5163,0.5154,0.5145,0.5137,0.5129,0.5121,0.5115,0.5108,0.5102,0.5096,0.509,0.5085,0.508,0.5076,0.5071,0.5067,0.5063,0.506,0.5056,0.5053,0.505,0.5047,0.5044,0.5042,0.5039,0.5037,0.5035,0.5033,0.5031,0.5029,0.5028,0.5026,0.5025,0.5023,0.5022,0.5021,0.5019,0.5018,0.5017,0.5016,0.5015,0.5014,0.5014,0.5013,0.5012,0.5011,0.5011,0.501,0.501,0.5009,0.5008,0.5008,0.5008,0.5007,0.5007]],"gains":[5.8,8.9,10,9.2,4.9,9.1,10.3,9.1],"shape":41,"bank":44}];
 const el=id=>document.getElementById(id);
 const entries=id=>[...el(id).querySelectorAll('button')];
 const names=['Classic','Vowel','Hollow','Teeth'];

@@ -18,7 +18,7 @@ Use **Find a sound** below the panel or open **Guide**. Search by program number
 - **Module only** keeps the current CV, LFO and Strike source. Loading a module this way turns Follow off.
 - **Example** includes the suggested pattern, Hold, Voice monitor and any built-in example input. Connected file and live inputs stay in place. The [sound bank link](prototypes/forge.html#sounds) starts here.
 
-The first 152 sounds keep their order and settings. Programs 029–128 use the original 47 controls and 38 CV destinations, including the 14 destinations that previously had no factory routes. The bank includes all five LFO periods, all three Strike sources and 29 of the 81 switch combinations. Some switch positions make no audible difference on a given sound, for example MOD with the oscillator bus silent.
+All 160 sounds keep their program numbers. Programs 029–128 use the original 47 controls and 38 CV destinations, including the 14 destinations that previously had no factory routes. The bank includes all five LFO periods, all three Strike sources and 29 of the 81 switch combinations. Some switch positions make no audible difference on a given sound, for example MOD with the oscillator bus silent.
 
 | Programs | Family | Starting points |
 |---|---|---|
@@ -34,6 +34,20 @@ The first 152 sounds keep their order and settings. Programs 029–128 use the o
 | 157–160 | Patch cables | [Counterweight](prototypes/forge.html#counterweight), [External teeth](prototypes/forge.html#external-teeth), [Reset drill](prototypes/forge.html#reset-drill), [Borrowed tank](prototypes/forge.html#borrowed-tank) |
 
 **Processors** take two signals. Strike provides a built-in percussive input. EXT IN can take BAMBAM, the test saw, a file or live audio. Lower Strike to zero to process only the external source. Select Voice to leave the direct kick out of the mix. In [Keyhole](prototypes/forge.html#keyhole), the note envelope opens EXT IN. In [Side door](prototypes/forge.html#side-door), the kick closes it.
+
+**Try [Keyhole](prototypes/forge.html#keyhole).** Start the loop and raise A. Lower A and raise AB on its own. The operator takes both oscillators before their faders. Programs 104–128 and 024, 047, 052, 055, 060 and 072 start with A, B and AB at zero and their shared **Osc Bus at 35%**. Their examples sound the same until you move a fader.
+
+**When a fader looks dim**, move it to read the reason on the screen. In fullscreen the same hint appears over the jacks. You can set a dim fader in advance. It keeps its setting when the path opens.
+
+| What you see | What to try |
+|---|---|
+| A, B and AB dim together, **Osc Bus 0%** on Levels | Press **PATH** until the screen says **Voice**. Turn **encoder 3** up. From WAVE this takes two presses of PATH. |
+| B and AB dim | Restore B with **SHIFT + 4** on the Voice row of PATH. B’s own fader only changes its direct level. |
+| A and B dim, AB lit | In **Fade**, AB at 100% replaces both direct signals. Lower AB or choose **Add** on Voice encoder 4. |
+| **Raw A**, **Raw B** or **AB** solo | Select **Voice** to hear the final mix. These solos tap the sound before the faders. **Osc** lets you hear the fader mix before Osc Bus. |
+| R1 and R2 dim | Raise **Wet**, restore **Res** on PATH, or monitor **Res Out** to hear the return directly. A patched **RES IN** replaces the internal send. |
+| **EXT IN** dim or **Tone off** | Connect an input or load a file for EXT IN. Select EQ or VCF on the Tone lever to use the three shared pots. |
+| **Waiting for gate** or **Waiting for kick** | Check the selected VCA and envelope trigger on **ENV**. A rest leaves the fader lights steady. A control with nonzero CV depth can move away from its stop, so the panel keeps that path lit. |
 
 The [sampler](prototypes/media/forge-128.wav) uses the linked Voice examples at −22 LUFS per take. These gain adjustments apply only to the recording.
 
@@ -226,6 +240,8 @@ The [9.6-second Ghost B comparison](prototypes/media/forge-pm-wave.wav) repeats 
 **Pair** keeps the original sine-to-saw sweep. The first twelve factory sounds and slots with a shared Shape setting recall Pair on A and B, including any Shape CV. The 44-control slots recall their former Pair or Full range as Pair or Classic on each oscillator. Either bank can then change independently. A favourite mapped to Range now selects Bank A.
 
 ## Front panel
+
+[Compare the high-density display candidates](modules/forge/docs/displays.md) · [See the same patch at each native resolution](modules/forge/docs/forge-displays.html)
 
 The **Rack**, **Editor** and **Graph** buttons change the layout while one audio engine keeps running. The [editor](prototypes/media/forge.png) exposes the full set of parameters together. Rack follows the BAMBAM Scope layout with a 95.04 × 53.86 mm screen over four push encoders. On a phone, swipe across the panel or use Mixer and Screen. Enlarge gives extra room for adjustments.
 

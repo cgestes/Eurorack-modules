@@ -70,6 +70,68 @@ async function fit(page){
  close(print.width*25.4/96,274.02);close(print.height*25.4/96,128.5);
  await page.emulateMedia({media:'screen'});
 }
+async function signalFeedback(page){
+ // Feed the panel known patch and worklet states, including endpoints with
+ // a cable attached. Fader lamps indicate routing, never instantaneous peaks.
+ const results=await page.evaluate(()=>{
+  P=patch();P.monitor=1;
+  const osc=[38,4,27],out={};
+  function caps(name,ids=osc){
+   rackUI.refresh();
+   out[name]=ids.map(id=>$('level'+id).classList.contains('blocked')?$('level'+id).getAttribute('aria-description'):'');
+  }
+  P.knobs[10]=0;caps('closed');
+  P.cv[10]=1;caps('cv');
+  P.depth[10]=0;caps('zero');
+  const input=P.motion.inputs[0];
+  Object.assign(input,{src:6,dest:10,depth:50});caps('jack');
+  input.src=0;
+  for(const mon of [2,8,9,11]){P.monitor=mon;caps(listenNames[mon])}
+  P.monitor=1;P.knobs[10]=35;P.muted[0]=true;caps('mute');
+  P.muted[0]=false;P.knobs[39]=1;P.knobs[27]=100;caps('fade');
+  P.cv[27]=1;caps('modFade');
+  P.knobs[15]=0;caps('dry',[40,34,37]);
+  P.monitor=10;caps('tap',[40,34]);
+  P.inlets.res=1;caps('patched');
+  P.monitor=1;P.knobs[15]=100;caps('returnOnly');
+  P.knobs[15]=80;caps('blend');
+  P.inlets.res=0;P.wiring.tone=1;
+  rackUI.select(16);rackUI.refresh();out.tone=$('lcd').getAttribute('aria-label');
+  P.wiring.tone=2;rackUI.refresh();out.vcf=$('lcd').getAttribute('aria-label');
+  P.motion.vca=[0,1,3,2];P.motion.env[0].trigger=1;
+  running=true;info.gate=0;info.source=Array(10).fill(0);
+  const read=id=>{rackUI.select(id);rackUI.refresh();return $('lcd').getAttribute('aria-label')};
+  out.kick=read(4);out.open=read(27);out.gate=read(38);
+  info.gate=1;caps('note');
+  info.gate=0;caps('rest');
+  out.after=$('lcd').getAttribute('aria-label');
+  running=false;
+  return out;
+ });
+ const on=['','',''];
+ for(const name of ['cv','jack','Osc','modFade','note','rest'])assert.deepEqual(results[name],on,name);
+ assert.deepEqual(results.zero,results.closed);
+ assert(results.closed.every(t=>t.includes('Bus 0%')));
+ for(const name of ['Raw A','Raw B','AB'])assert(results[name].every(t=>t.includes(name+' solo · pre-fader')));
+ assert.equal(results.mute[0],'');assert(results.mute.slice(1).every(t=>t.includes('B muted')));
+ assert.deepEqual(results.fade,['AB Fade · lower AB','AB Fade · lower AB','']);
+ assert(results.dry.slice(0,2).every(t=>t.includes('raise Wet')));
+ assert.equal(results.dry[2],'Connect EXT IN');
+ assert.deepEqual(results.tap,['','']);assert(results.patched.every(t=>t.includes('RES IN patched')));
+ assert(results.returnOnly.every(t=>t.includes('lower Wet')));assert.deepEqual(results.blend,on);
+ assert.match(results.tone,/Tone off/);assert.doesNotMatch(results.vcf,/Tone off/);
+ assert.match(results.kick,/Waiting for kick/);assert.match(results.gate,/Waiting for gate/);
+ assert.doesNotMatch(results.open+results.after,/Waiting/);
+ await page.evaluate(()=>{P.muted[0]=true;rackUI.refresh()});
+ const tip=()=>page.getAttribute('#level4','aria-description');
+ assert.match(await tip(),/PATH ×2 → Shift 4/);
+ await page.click('#pagePATH');assert.match(await tip(),/PATH → Shift 4/);
+ await page.click('#pagePATH');assert.equal(await tip(),'B muted · Shift 4');
+ await page.click('#shiftKey');assert.equal(await tip(),'B muted · Enc 4');
+ await page.click('#enc3');assert.doesNotMatch(await tip(),/muted/);
+ console.log('Fader lamps and recovery hints for CV, monitor taps, mutes, Fade, wet, EXT, tone and envelopes passed');
+}
+
 async function layers(page){
  const names=()=>page.locator('[data-part=encoder]').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('aria-label')));
  const shifted=()=>page.getAttribute('#shiftKey','aria-pressed');
@@ -211,6 +273,8 @@ async function pickup(page){
    await page.waitForTimeout(140);
    await page.screenshot({path:join(__dirname,'../media/forge-panel.png'),clip:{x:0,y:0,width:1440,height:888}});
   }
+  await signalFeedback(page);
+  await page.reload();await ready();
   await layers(page);
   await page.reload();await ready();
   await pickup(page);

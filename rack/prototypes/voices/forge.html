@@ -515,8 +515,10 @@ button.lane:focus-visible{outline-offset:-2px}
 #metal .plug{display:none}
 #metal.plugged .plug,.duo #metal .linked .plug{display:block}
 .duo #metal .linked .plug{color:var(--cable)}
+#metal .blocked .thumb rect[fill="url(#faderLight)"]{fill:#4c4540;stroke:#997747}
+.fader.blocked .cap:after{background:#997747;box-shadow:none}
 #metal .pressFace{fill:#4a3922}
-#metal [aria-pressed=true] .pressFace,#metal .lit .pressFace{fill:#ffd17e;filter:drop-shadow(0 0 .64px #ffae46)}
+#metal.busGuide #pagePATH .pressFace,#metal [aria-pressed=true] .pressFace,#metal .lit .pressFace{fill:#ffd17e;filter:drop-shadow(0 0 .64px #ffae46)}
 #metal .pressed .pressFace{fill:#ffc06d}
 #metal [data-stop]:hover text{fill:#ffc362}
 #plate.bare #glass,#plate.bare .fitted{display:none}
@@ -2175,7 +2177,7 @@ const recipes=[
   [[10,2,62],[0,2,44],[16,2,31],[3,2,9],[26,4,14]],
   'A beat-long triangle opens the oscillator bus and the vowel together. Hold the root, then switch the LFO to half a beat for double time.',
   {mod:1,ring:0,drive:2,noise:0},{trim:8.5,slug:'jaw-lock',scene:2,rate:3}],
- ['Industrial · Steam pipe',[0,2,0,0,0,0,0,0, 0,0,0,29, 12,95,36,100, 51,25,9,48,38,0,
+ ['Industrial · Steam pipe',[0,2,0,0,0,0,0,0, 0,0,35,29, 12,95,36,100, 51,25,9,48,38,0,
   21,54,100,200,0,0,0,1, 57,0,477,-88,71,1,-5,45, 0,0,83, 0,0,1,1, 0,0],
   [[22,4,70],[23,1,25],[14,4,-23],[32,2,2],[34,1,-22]],
   'No pitched oscillators. A short noise strike and a coloured hiss ring in two pipes. Lower Noise for the strike alone. Sweep Colour to change the hiss.',
@@ -2273,7 +2275,7 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
   {bus:tri(57),r1:kick(-60),r2:kick(35),drive:ramp(31)},'Each beat trades a low pulse for a crossed echo. Compare one beat with half a beat.');
  machine('Ball bearing',6.5,0,{a:0,product:88,bankB:'Teeth',ratio:5,fine:-19,noiseTo:'wet',pitch:14,offset:-813,ring:'series',r1:28,rate:4},
   {shapeB:sine(39),fine:ramp(47),r1:tri(25),wet:kick(43)},'The fast chattering comes from the ring product. Lower A × B for a trail of rolling noise.');
- machine('Pressure valve',0.5,1,{bus:0,a:0,noise:82,noiseTo:'wet',colour:34,wet:100,pitch:5,regen:95,offset:94,regen2:89,damp:29,r2:82,driveAt:'mid'},
+ machine('Pressure valve',0.5,1,{bus:35,a:0,noise:82,noiseTo:'wet',colour:34,wet:100,pitch:5,regen:95,offset:94,regen2:89,damp:29,r2:82,driveAt:'mid'},
   {noise:kick(-81),colour:ramp(32),regen2:sine(5),offset:tri(3)},'Noise rushes back after each kick. Sweep R2 Tune across unison to change the pressure beating.');
  machine('Station six',5.5,6,{tune:-10,ratio:1.75,pm:32,cRatio:125,pm2:17,pmWave:52,shapeA:6,shapeB:90,self:-22,noise:7,drive:53,ring:'cross',offset:600},
   {cRatio:ramp(7),self:tri(-12),damp:sine(16),r2:kick(-57)},'Turn C Ratio while the carrier holds. Listen for changing sidebands above the rumble.');
@@ -2284,7 +2286,7 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
   {fine:tri(-6),r2:ramp(31),a:sine(-43),b:sine(28)},'Nudge B Fine towards zero. The low beating slows while the two delay lines keep moving.');
  air('Static field',10.5,0,{shapeA:91,bankA:'Hollow',noiseTo:'pm',noise:44,wet:35,driveAt:'pre',ring:'series',pitch:19,offset:601,r1:35,negative:1,regen2:-75},
   {noise:tri(42),colour:ramp(36),shapeA:sine(-33),wet:tri(-26)},'Noise bends the oscillator phase. Lower Noise to recover the pitched hollow wave.');
- air('Sunken room',-5,4,{tune:-12,bus:0,a:0,noise:77,colour:25,pitch:-9,offset:1200,r2:94,wet:100,ring:'cross',regen2:96,damp:65,focus:13,bands:14},
+ air('Sunken room',-5,4,{tune:-12,bus:35,a:0,noise:77,colour:25,pitch:-9,offset:1200,r2:94,wet:100,ring:'cross',regen2:96,damp:65,focus:13,bands:14},
   {colour:sine(21),r1:tri(-47),r2:tri(27),damp:ramp(-26)},'Two long pipes share their feedback. Increase Damp to sink the upper octave.');
  air('Ghost train',6.5,2,{shapeA:15,ratio:1.5,b:42,bankB:'Vowel',shapeB:18,pm:5,pitch:7,offset:-1200,negative:1,noise:21,driveAt:'mid'},
   {tune:tri(4),shapeB:ramp(18),bus:sine(36),r2:tri(-32)},'A distant fifth drifts in pitch while the air holds. Set Tune CV depth to zero to stop the drift.');
@@ -2292,7 +2294,7 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
  const rise=family('Transitions','Rise',{hold:true,shapeA:50,unison:3,spread:30,wet:22,regen:75,drive:30});
  rise('Launch rail',3.5,4,{b:55,ratio:1,fine:14,noise:21,length:100,noiseTo:'wet',pitch:12,driveAt:'pre'},
   {tune:ramp(50),spread:ramp(29),colour:ramp(37),bus:ramp(29),drive:ramp(26)},'A two-octave ascent opens into a detuned saw cloud. Set LFO cycle to one bar for two climbs.');
- rise('Whiteout',-4.5,0,{bus:0,a:0,noise:75,colour:49,length:100,wet:53,damp:50,regen:84,focus:55,bands:17,q:41},
+ rise('Whiteout',-4.5,0,{bus:35,a:0,noise:75,colour:49,length:100,wet:53,damp:50,regen:84,focus:55,bands:17,q:41},
   {colour:ramp(43),noise:ramp(22),focus:ramp(39),q:ramp(39),damp:ramp(-39)},'Noise rises from a low rush into a narrow whistle. Lower Q to widen the top of the sweep.');
  rise('Stairwell',1.5,2,{shapeA:3,ratio:3,b:0,cRatio:337,pm:24,pm2:37,pmWave:52,shapeB:70,wet:27,ring:'series',r2:78,offset:500},
   {cRatio:ramp(40),pm2:ramp(34),pmWave:ramp(43),r2:tri(21)},'C sweeps up through the harmonics with no change to the root. Turn PM 2 down to stop the climb.');
@@ -2303,7 +2305,7 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
  const dive=family('Transitions','Fall',{hold:true,wet:35,regen:81,drive:40,rate:0});
  dive('Power cut',-0.5,3,{shapeA:73,shapeB:19,ratio:1.5,b:63,sub:33,unison:3,spread:24,driveAt:'mid'},
   {tune:ramp(-50),bus:ramp(-27),pdA:ramp(-26),sub:ramp(24)},'The top pair drops two octaves and leaves a low sine behind. Pull Sub down for a thinner stop.');
- dive('Drain',-4,4,{a:0,bus:0,noise:87,length:100,colour:67,wet:100,regen:95,noiseTo:'wet',pitch:6,offset:-601,r2:79,regen2:-86,damp:45},
+ dive('Drain',-4,4,{a:0,bus:35,noise:87,length:100,colour:67,wet:100,regen:95,noiseTo:'wet',pitch:6,offset:-601,r2:79,regen2:-86,damp:45},
   {pitch:ramp(-46),damp:ramp(42),colour:ramp(-30),r2:ramp(-21)},'Only the pipes change pitch. Open Damp to keep the falling whistle bright.');
  dive('Spent shell',1.5,5,{hold:false,tune:7,bend:12,bendMs:148,ratio:6,pm:13,shapeA:0,noise:27,colour:78,length:17,reset:1,wet:66,pitch:10,negative:1,r2:53,offset:318},
   {bendMs:sine(46),pm:note(32),noise:note(26),damp:note(-29)},'Bend Time moves between fast clicks and long drops. Reset makes the attacks repeat.');
@@ -2329,7 +2331,7 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
   {bus:ramp(52),product:ramp(-46),fine:ramp(-35),wet:kick(39)},'The product recedes as the saw swells, then cuts off. Reverse the Osc Bus depth to invert the chop.');
  chop('Cutout',1.5,5,{shapeA:3,shapeB:82,pm:27,ratio:3.5,pmWave:53,rate:3,drive:51,self:-8,focus:63,bands:12,high:-16},
   {pmWave:ramp(47),self:tri(7),bus:kick(-65),high:sine(27)},'The kick punches holes through a changing PM texture. Change the kick lane to move the holes.');
- chop('Static clutch',1.5,3,{bus:0,a:0,sub:0,noise:59,colour:49,length:100,wet:68,noiseTo:'mix',regen:91,negative:1,offset:-314,regen2:88,r2:92,ring:'cross',driveAt:'mid'},
+ chop('Static clutch',1.5,3,{bus:35,a:0,sub:0,noise:59,colour:49,length:100,wet:68,noiseTo:'mix',regen:91,negative:1,offset:-314,regen2:88,r2:92,ring:'cross',driveAt:'mid'},
   {noise:ramp(-78),colour:sine(40),r1:tri(-20),r2:kick(-87)},'Gated noise catches in the two crossed returns. Raise Wet to hear the metallic spaces between bursts.');
  chop('Rotor wash',5,1,{unison:5,spread:52,ratio:.5,b:71,shapeA:81,shapeB:23,mod:'mutual',pm:6,pm2:19,rate:3},
   {bus:sine(49),spread:tri(-44),pm2:kick(23),pdB:sine(-29)},'A slow blade passes over the suboctave. Switch from one beat to half a beat for a faster pass.');
@@ -2401,8 +2403,8 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
  rave('Last train',0,1,{tune:7,ratio:1.5,fine:2,bankA:'Vowel',shapeA:20,bankB:'Pair',shapeB:83,b:57,unison:5,spread:28,wet:51,ring:'series',regen:91,r2:78,regen2:90,offset:702,r1:19,driveAt:'mid'},
   {bus:note(54),shapeA:tri(20),r2:kick(-49),pdB:sine(24)},'A sustained vocal fifth follows the pluck. Pull the direct A and B faders down after a note to hear the tail.');
  // 104–128 · Dedicated processors. The Strike fader is a second send.
- // With Strike down only EXT IN reaches the effect, even on an open gate.
- const fx={bus:0,a:0,sub:0,strike:92,ext:38,exciter:2,external:1,rate:1};
+ // The three oscillator faders start down. Leave their common send open for live edits.
+ const fx={bus:35,a:0,sub:0,strike:92,ext:38,exciter:2,external:1,rate:1};
  const punch=family('Processors','Punch',{...fx,driveAt:'pre',drive:55,wet:23,regen:71});
  punch('Concrete',8.5,4,{pitch:-7,damp:66,focus:24,bands:12,high:-8,q:35,wet:39},
   {drive:kick(35),wet:kick(-37),damp:tri(21)},'The transient hits pre-drive before the low return swells. Lower Wet to keep only the clipped attack.');
@@ -2848,7 +2850,7 @@ function drawBank(k){
  draw(x,true);
 }
 function precise(i){
- const [,lo,hi]=control[i],name=controlName(i),hint=functionHint(i);
+ const [,lo,hi]=control[i],name=controlName(i),hint=signalBlock(i)||waitingHint(i)||functionHint(i);
  const factor=i===25?100:i===26?20:1;
  const units=(channelIds.includes(i)||[0,SHAPE_B,PM_WAVE,PD_A,PD_B].includes(i))?'%':({25:'ratio',26:'radians',30:'milliseconds',32:'cents',36:'dB'})[i]||'control steps';
  modal(name,'<p>'+hint.replace(/\.$/,'')+'.</p><p>'+lo/factor+' to '+hi/factor+' '+units+' · '+display(i,P.knobs[i])+'</p>');
@@ -3581,6 +3583,12 @@ function updateMeters(){
  dialNodes.forEach((d,i)=>{
   const ch=channelIds.indexOf(i);
   if(ch!==-1){
+   const block=signalBlock(i);
+   if(d.title!==(block||functionHint(i)))d.title=block||functionHint(i);
+   if(d.getAttribute('aria-description')!==block){
+    d.classList.toggle('blocked',!!block);
+    d.setAttribute('aria-description',block);
+   }
    const strength=info.meters?.[ch]||0;
    channelMeters[ch].style.setProperty('--silence',clip(-20*Math.log10(strength+1e-8)/54)*100+'%');
    d.querySelector('.cvPos').style.display=cvActive(i)?'block':'none';
@@ -3638,11 +3646,12 @@ function adjust(i,v,keepPosition=false){
  if(!keepPosition)rackUI.align(i);
  P.knobs[i]=Math.round(clip(v,lo,hi));showKnob(i);
  if(i===17||i===18||i===35||i===36)updateSplit();
- edited=true;changed(true);setHint((idleHint(i)||hint)+' · '+display(i,P.knobs[i]));
  rackUI.select(i);
+ const block=signalBlock(i),reason=block||waitingHint(i);
+ edited=true;changed(true);setHint((reason||idleHint(i,block)||hint)+' · '+display(i,P.knobs[i]));
  if(rackUI.active)return;
  const r=dialNodes[i].getBoundingClientRect(),tip=$('value');
- tip.hidden=false;tip.textContent=name+'  '+display(i,P.knobs[i]);
+ tip.hidden=false;tip.textContent=name+'  '+display(i,P.knobs[i])+(reason?' · '+reason:'');
  tip.style.left=clip(r.left+(r.width-tip.offsetWidth)/2,4,innerWidth-tip.offsetWidth-5)+'px';
  tip.style.top=Math.max(2,r.top-29)+'px';
  clearTimeout(tipTimer);tipTimer=setTimeout(()=>tip.hidden=true,850);
@@ -3658,7 +3667,7 @@ function wireKnob(dial,i,fader=false){
    const bounds=dial.querySelector('.travel').getBoundingClientRect();range=bounds.height;
    if(!e.target.closest('.cap')&&!e.shiftKey)adjust(i,100*(bounds.bottom-y)/range);
   }
-  start=P.knobs[i];setHint(control[i][3]+' · '+display(i,start));
+  start=P.knobs[i];setHint((signalBlock(i)||waitingHint(i)||functionHint(i))+' · '+display(i,start));
  };
  dial.onpointermove=e=>{if(finger===e.pointerId)adjust(i,start+(y-e.clientY)*(hi-lo)/(e.shiftKey?660:range))};
  dial.onlostpointercapture=()=>{finger=null};
@@ -3774,9 +3783,77 @@ function assignVca(i,value){
  m.vca??=Array(4).fill(m.amp);
  m.vca[i]=value;
 }
-function idleHint(id){
- const active=i=>P.knobs[i]||cvActive(i);
- const {mod,ab,tone,noise}=P.wiring,io=P.inlets;
+// Test the patch, never a momentary meter reading. Either kind of cable
+// can move a control off its end stop, even if its source is at rest now.
+const canMove=id=>!!(P.cv[id]&&P.depth[id])||P.motion.inputs.some(r=>r.dest===id&&r.src&&r.depth);
+const fixedAt=(id,value)=>P.knobs[id]===value&&!canMove(id);
+const oscFaders=channelIds.slice(0,3);
+const resControls=[12,13,14,31,32,33,34,40];
+// RES IN breaks the normalled internal send. At 100% wet it takes over
+// the whole upper path. Res Out always taps the return before Wet.
+function resOnly(){
+ return P.inlets.res&&(P.monitor===10||([0,1,4,5,6].includes(P.monitor)&&!P.muted[2]&&fixedAt(15,100)));
+}
+function blockedByBus(){
+ return [0,1,3,4,5,6,10].includes(P.monitor)&&!resOnly()&&fixedAt(10,0);
+}
+function signalBlock(id){
+ const mon=P.monitor,tone=P.wiring.tone,osc=oscFaders.includes(id);
+ const res=resControls.includes(id),noise=id===22?P.wiring.noise:null;
+ if(channelIds.includes(id)){
+  if([8,9,11].includes(mon))return listenNames[mon]+' solo · pre-fader';
+  if(mon===7&&id!==21)return 'Sub solo · choose Voice';
+  if(id===21){
+   if(P.muted[5])return rackUI.muteTip(5);
+   if((mon===0&&P.drums===2)||![0,1,7].includes(mon))return 'Sub out · choose Voice';
+   return '';
+  }
+  if(mon===2&&!osc&&noise!==1)return 'Osc solo · choose Voice';
+  if(!res){
+   if(resOnly())return mon===10?'Res Out · RES IN patched':'RES IN only · lower Wet';
+   if(P.inlets.res&&noise===2)return 'RES IN replaces noise send';
+   if(osc||noise===1){
+    if(blockedByBus())return rackUI.busTip();
+    if((id===4||id===27)&&P.muted[0])return rackUI.muteTip(0);
+    if((id===38||id===4)&&!P.muted[0]&&P.knobs[39]&&fixedAt(27,100))return 'AB Fade · lower AB';
+   }
+   if(id===11&&P.muted[1])return rackUI.muteTip(1);
+   if(id===37){
+    if(!P.external)return 'Connect EXT IN';
+    if(P.external===4&&!sample?.length)return 'EXT IN · load a file';
+    if(P.external===5&&!stream)return 'EXT IN · start live input';
+   }
+  }
+ }
+ if((res||noise===2)&&mon!==10){
+  if([2,3,7].includes(mon))return listenNames[mon]+' solo · choose Voice';
+  if(P.muted[2])return rackUI.muteTip(2);
+  if(fixedAt(15,0))return 'Dry · raise Wet or tap Res Out';
+ }
+ if(id===15&&P.muted[2])return rackUI.muteTip(2);
+ if(id===20&&P.muted[4])return rackUI.muteTip(4);
+ if(id>=16&&id<=19||id===35||id===36){
+  if(P.muted[3])return rackUI.muteTip(3);
+  if(tone===1)return 'Tone off · choose EQ or VCF';
+  if(tone===2&&id>18)return 'EQ only · select EQ';
+ }
+ return '';
+}
+// A closed envelope is transient. Report it on touch and clear it on
+// the next opening, without blinking the cap at the rhythm of the gate.
+function waitingHint(id){
+ if(!running)return '';
+ const i=id===21?3:oscFaders.indexOf(id);
+ if(i<0&&id!==22)return '';
+ const m=P.motion,src=i<0?m.amp:vcaSource(m,i);
+ if(!src)return info.gate?'':'Waiting for gate';
+ if(src===3||info.source?.[5+src]>0)return '';
+ return 'ENV '+src+' · '+(m.env[src-1].trigger?'Waiting for kick':info.gate?'Retrigger gate':'Waiting for gate');
+}
+function idleHint(id,block=signalBlock(id)){
+ if(block)return block;
+ const active=i=>!fixedAt(i,0);
+ const {mod,ab,tone}=P.wiring,io=P.inlets;
  if(id===25){
   if(mod===2)return 'C idle · A feeds PM 2';
   if(io.pm)return 'C idle · EXT PM replaces C';
@@ -3785,17 +3862,9 @@ function idleHint(id){
  if((id===25||id===26)&&mod===0&&!active(4)&&!active(27)&&!active(3)&&P.monitor!==9)return 'Raise B, PM 1 or AB';
  if(id===FOLD&&ab!==2)return 'Switch AB to Fold';
  if(id===FOLD&&!active(27)&&P.monitor!==11)return 'Raise AB or solo AB';
- if(id>=16&&id<=19||id===35||id===36){
-  if(P.muted[3])return 'Restore Tone on PATH';
-  if(tone===1)return 'Tone off · choose EQ or VCF';
-  if(tone===2&&id>18)return 'EQ only · select EQ';
-  if(!tone&&id<18&&!active(18)&&!(P.knobs[35]&&active(36)))return 'EQ flat · turn Bands';
- }
- if([12,13,14,31,32,33,34,40].includes(id)&&(!active(15)||P.muted[2])&&P.monitor!==10)return 'Dry · raise Wet or tap Res Out';
- if(id===37&&!P.external)return 'Connect EXT IN';
- if(id===22&&noise===2&&io.res)return 'RES IN replaces internal send';
+ if((id===16||id===17)&&!tone&&!active(18)&&!(P.knobs[35]&&active(36)))return 'EQ flat · turn Bands';
+ if(oscFaders.includes(id)&&P.monitor===2&&fixedAt(10,0))return 'Osc solo · before Osc Bus';
  if(id===4&&!active(4)&&active(3))return 'B still feeds PM 1';
- if(id===27&&P.monitor===11)return 'AB solo is pre-fader';
  return '';
 }
 const triggerNames=['Gate','Kick'];
@@ -4130,7 +4199,7 @@ function findSound(e){
    tags.push(chordNames[opts.harmony.chord],opts.harmony.musical?'Musical':'Harmonic');
    for(const r of opts.motion.inputs)if(r.src)tags.push(portLabel(r));
   }
-  if(knobs[10])tags.push(waveNames[knobs[BANK_A]],waveNames[knobs[BANK_B]]);
+  if(knobs[10]&&oscFaders.some(id=>knobs[id]))tags.push(waveNames[knobs[BANK_A]],waveNames[knobs[BANK_B]]);
   if(knobs[15])tags.push(wiringControls.ring.names[wiring?.ring||0]);
   if(opts.external)tags.push('EXT IN',opts.external===3?'saw':'BAMBAM');
   const row=document.createElement('button');row.dataset.program=n;
@@ -4192,6 +4261,7 @@ $('guide').onclick=()=>{
 <p><b>Wave banks.</b> Pair is the original sine to saw range. Classic sweeps from sine through triangle, saw and square to a 12.5% pulse. Vowel, Hollow and Teeth each have 33 frames. With Follow on, try DnB · Vowel, Brostep · Hollow and Industrial · Teeth with their matching patterns. Tap Upper to hear them alone.</p>
 <p><b>Phase distortion.</b> Press WAVE 4 to select PD A or PD B, then turn. Try Phase bite with Follow on. The faint cycle shows the original shape and the bright trace follows CV. Tap Shape for a slider, or use the editor for exact amounts.</p>
 <p><b>PM Wave.</b> Encoder 3 blends B’s sine into its shaped waveform before the B fader. PM Index sets how far this bends A. With Follow on, try Ghost B. B’s fader and the product are down, so changes to Shape B reach the output only through phase modulation. The Waves display shows the three curves over one cycle before phase changes. Press View for the actual outputs.</p>
+<p><b>Dim fader?</b> Move it to see what blocks its signal. If the screen says <b>Osc Bus 0%</b>, press PATH until the Voice row appears, then turn encoder 3. On Keyhole, try raising A straight away. Its shared bus now starts at 35%. A temporary wait for a gate or kick leaves the lights steady.</p>
 <p><b>Forge.</b> Nine faders set the source and return levels. Osc Bus scales A, B and AB together. In Add, these three levels are independent. Fade reduces A and B as the product rises. C can modulate B or A. It has no direct fader. The B fader leaves B → A modulation intact. Tap a value for precise input. Enable Follow for the full patch demonstrations. Try Split pulse for the shape controls, Sidebands for the mixer, Fracture for noise and detuned delay, Throat for C → B, Rivet for ringing steel, and Shear for short repeatable attacks.</p>
 <p><b>Excitation.</b> Noise has its own level, colour and decay. Length at Gate sustains. AB in Ring multiplies the oscillators. Self PM feeds the previous filtered upper sample into A. Turn it up gradually. Phase Reset restarts the upper oscillators on each gate.</p>
 <p><b>Resonators.</b> Wet blends in the sum of the independent R1 and R2 returns. R1 Sign reverses Regen. R2 Tune is relative to Ring Tune. R2 Regen is signed. Both share Damp. Choke clears both tails, leaving the dry sound. Steps opens a rhythm lane. Split EQ makes Bands the low gain and High Gain the second gain.</p>
@@ -5100,7 +5170,7 @@ const rackUI=(()=>{
  };
  const encId=j=>encRow()[j];
  const rowTitle=()=>(second?pages[page].alternate:page)+(shifted?' / SHIFT':'');
- const shortNames={0:'Shape A',1:'B ratio',2:'B fine',3:'PM 1',4:'B level',6:'Unison',10:'Bus',12:'Tune',22:'Noise',23:'Colour',24:'Length',25:'C ratio',28:'Self PM',30:'Bend ms',31:'R1 sign',32:'R2 tune',33:'R2 regen',34:'R2',35:'EQ link',36:'High',37:'Ext in',38:'A level',39:'AB mix',40:'R1'};
+ const shortNames={0:'Shape A',1:'B ratio',2:'B fine',3:'PM 1',4:'B level',6:'Unison',10:'Osc bus',12:'Tune',22:'Noise',23:'Colour',24:'Length',25:'C ratio',28:'Self PM',30:'Bend ms',31:'R1 sign',32:'R2 tune',33:'R2 regen',34:'R2',35:'EQ link',36:'High',37:'Ext in',38:'A level',39:'AB mix',40:'R1'};
  const routeNames=['B','Strike','Res','Tone','Drive','Sub'];
  const nameOf=i=>i>=VCA?special(i).name:i===26?controlName(i):i>=MUTE?routeNames[i-MUTE]:i===TRIM?'Trim':i===18&&!P.wiring.tone&&P.knobs[35]?'Low':shortNames[i]||controlName(i);
  const fullName=i=>i>=VCA?special(i).name:i>=MUTE?routeNames[i-MUTE]+' path':i===TRIM?'Upper trim':i===18&&!P.wiring.tone&&P.knobs[35]?'Low gain':controlName(i);
@@ -5117,7 +5187,7 @@ const rackUI=(()=>{
   bpitch:['B V/OCT','bpitch'],sync:['SYNC','syncIn'],expm:['EXT PM','extPm'],resIn:['RES IN','resIn'],
   rawA:['RAW A','monitor',8],rawB:['RAW B','monitor',9],resOut:['RES OUT','monitor',10]};
  const encoders=[],dials=[],sliders=[],ports=[];
- let active=false,view=pages[page].view??WAVES,last=null,frozen=null,cursor=512,flashTimer;
+ let active=false,view=pages[page].view??WAVES,last=null,waiting='',frozen=null,cursor=512,flashTimer;
  const svg=(x,y,content)=>`<g transform="translate(${x} ${y})">${content}</g>`;
  const ink=(x,y,s,size=3.35,color=ivory)=>label(x,y,s,size,color,.105);
  const disk=(r,fill,stroke='none',w=.18)=>`<circle r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
@@ -5360,6 +5430,7 @@ const rackUI=(()=>{
  }
  function select(i){
   last=i;
+  waiting=signalBlock(i)?'':waitingHint(i);
   if(typeof i==='string')setView(ROUTES);
   showPanelValue(i);
  }
@@ -5372,7 +5443,7 @@ const rackUI=(()=>{
    if(fromEncoder&&$('pickup').checked&&fixed.includes(i))held.set(i,position(i));
    adjust(i,v,fromEncoder);return;
   }
-  last=i;
+  last=i;waiting='';
   if(i===TRIM){
    $('trim').value=Math.round(v*2)/2;
    $('trim').dispatchEvent(new Event('input'));
@@ -5762,14 +5833,16 @@ const rackUI=(()=>{
   const {node,hand,thumb}=ui;
   const value=hand||thumb?position(i):valueOf(i);
   const dual=page==='WAVE'&&pdPair.includes(i);
-  const state=[i,value,valueOf(i),P.knobs[35],P.wiring.mod,P.wiring.tone,P.inlets.pm,idleHint(i),dual,P.harmony.musical].join('/');
+  const block=signalBlock(i),hint=idleHint(i,block);
+  const state=[i,value,valueOf(i),P.knobs[35],P.wiring.mod,P.wiring.tone,P.inlets.pm,hint,dual,P.harmony.musical].join('/');
   if(state===ui.state)return;
   ui.state=state;
   const [lo,hi]=range(i),v=(value-lo)/(hi-lo);
   const read=value===valueOf(i)?format(i):display(i,value)+' on panel · pick up at '+format(i);
   node.setAttribute('aria-label',fullName(i));node.setAttribute('aria-valuenow',value);
   node.setAttribute('aria-valuetext',read);node.setAttribute('aria-valuemin',lo);node.setAttribute('aria-valuemax',hi);
-  const tip=idleHint(i)||(dual?'Press to switch to '+(i===PD_A?'PD B':'PD A'):page==='WAVE'&&[FOLD,PM_WAVE].includes(i)?'Press for PM Wave / Fold':'');
+  if(thumb)node.classList.toggle('blocked',!!block);
+  const tip=hint||(dual?'Press to switch to '+(i===PD_A?'PD B':'PD A'):page==='WAVE'&&[FOLD,PM_WAVE].includes(i)?'Press for PM Wave / Fold':'');
   node.setAttribute('aria-description',tip);
   node.querySelector('title').textContent=fullName(i)+' · '+read+(tip?' · '+tip:'');
   if(thumb)thumb.setAttribute('transform',`translate(0 ${travel*(.5-v)})`);
@@ -5840,10 +5913,35 @@ const rackUI=(()=>{
    $('measure').textContent=(cursor*(view===0?1:8)/48).toFixed(2)+' ms  ·  '+(view===0?'Upper '+v(0)+'   Sub '+v(1):'Osc '+v(2)+'   Excite '+v(3)+'   Ring '+v(4));
   }
  }
+ function busTip(){
+  if(!active)return 'Osc Bus 0% · raise Osc Bus';
+  if(encId(2)===10)return 'Osc Bus 0% · Turn enc 3';
+  return page==='PATH'?'Bus 0% · PATH → Enc 3':'Bus 0% · PATH ×2 → Enc 3';
+ }
+ function muteTip(index){
+  const name=routeNames[index],id=MUTE+index;
+  if(!active)return name+' muted · restore '+name;
+  const voice=pages.PATH.shift.includes(id);
+  const key=(voice?pages.PATH.shift:pages.PATH.main).indexOf(id);
+  const here=page==='PATH'&&second===voice;
+  const path=here?'':voice&&page!=='PATH'?'PATH ×2 → ':'PATH → ';
+  const action=key===4?(here&&shifted?'Enc 4':'Shift 4'):'Enc '+(key+1);
+  return name+' muted · '+path+action;
+ }
  function levelsLCD(m){
+  const closed=blockedByBus();
+  if(closed){
+   fill(27,77,294,161,'#2e241a');
+   fill(27,77,294,4,amber);
+   textLCD(174,123,'OSC BUS',amber,30,'center');
+   textLCD(174,180,'0%',ivory,54,'center');
+   textLCD(174,219,'A / B / AB',amber,25,'center');
+  }
   channelLabels.forEach((s,j)=>{
    const x=74+j*100,p=m.meters?.[j]||0,t=clip(1+20*Math.log10(p+1e-8)/54),i=channelIds[j];
-   for(let a=0;a<15;a++)fill(x-31,231-a*11,62,8,a>=15*t?'#1d3334':a>12?red:a>10?amber:mint);
+   if(j>=3||!closed){
+    for(let a=0;a<15;a++)fill(x-31,231-a*11,62,8,a>=15*t?'#1d3334':a>12?red:a>10?amber:mint);
+   }
    textLCD(x,270,s,tintFor(i),23,'center',94);
    textLCD(x,305,display(i,Math.round(m.k[i])),ivory,26,'center');
   });
@@ -5949,10 +6047,20 @@ const rackUI=(()=>{
    fullName(last)+' '+display(last,position(last))+(position(last)<valueOf(last)?' ↑ ':' ↓ ')+format(last)):null;
   const read=pickup??(route?routeName(last)+'   '+route.names[P.wiring[last]]:last===null?location.hash==='#instrument'?'FORGE · MANUAL':$('recipe').selectedOptions[0]?.text||'FORGE':fullName(last)+'   '+format(last));
   textLCD(23,367,read,route?route.color:last===null?amber:tintFor(last),29,'left',485);
-  const warning=idleHint(last)||(last==='mod'&&P.wiring.mod===2?'C idle · A feeds PM 2':
+  if(waiting&&(signalBlock(last)||!waitingHint(last))){
+   waiting='';
+   if(inStage()&&!$('playingValue').hidden)showPanelValue(last);
+  }
+  const block=signalBlock(last);
+  const guide=blockedByBus()&&(last===null||last===10||oscFaders.includes(last)||(last===22&&P.wiring.noise===1));
+  $('metal').classList.toggle('busGuide',guide&&encId(2)!==10);
+  const warning=block||(guide?busTip():'')||waiting||idleHint(last,block)||(last==='mod'&&P.wiring.mod===2?'C idle · A feeds PM 2':
    last==='ab'&&P.wiring.ab===2?'Fold depth · PLAY 4 or WAVE 3':
    last==='tone'&&P.wiring.tone===2?'Freq · Q · LP / BP / HP':'');
-  if(warning)textLCD(927,367,warning,amber,25,'right',410);
+  if(guide||block){
+   fill(506,332,429,51,amber);
+   textLCD(721,367,warning,'#151616',29,'center',407);
+  }else if(warning)textLCD(927,367,warning,amber,25,'right',410);
   else{
    textLCD(546,367,sub,mint,28,'center');
   fill(586,344,11,23,info.gate?mint:'#354040');
@@ -5964,6 +6072,10 @@ const rackUI=(()=>{
   for(let j=0;j<4;j++){
    const id=encId(j),x=475+(j-1.5)*205,c=tintFor(id);
    if(j)fill(x-103,401,2,126,shifted?'#604e34':'#34504c');
+   if(id===10&&blockedByBus()){
+    fill(x-94,398,188,135,'#3b2a1b');
+    fill(x-94,398,188,4,amber);
+   }
    textLCD(x,423,nameOf(id)+(page==='WAVE'&&pdPair.includes(id)?' ↔':''),c,27,'center',171);
    textLCD(x,463,format(id),ivory,34,'center',166);
    fill(x-74,478,148,5,shifted?'#564630':'#213e40');
@@ -6059,7 +6171,8 @@ const rackUI=(()=>{
   const live=route?route.names[P.wiring[i]]:format(i);
   const pickup=held.has(i)&&position(i)!==setting(i);
   const value=pickup?(route?route.caps[position(i)]:display(i,position(i)))+' → '+live:live;
-  readout(route?routeName(i)+' route':fullName(i),value+(idleHint(i)?' · '+idleHint(i):''));
+  const hint=waiting||idleHint(i);
+  readout(route?routeName(i)+' route':fullName(i),value+(hint?' · '+hint:''));
  }
  function initFullscreen(){
   const landscape=matchMedia('(orientation:landscape) and (pointer:coarse) and (max-height:540px) and (max-width:1024px)');
@@ -6214,7 +6327,7 @@ const rackUI=(()=>{
   if(innerWidth<680&&active)$('goScreen').click();
   initFullscreen();
  }
- return {get active(){return active},init,select,refresh,flash,align,holdPanel,updateToggle,fit,parameterGuide,parameterMap,readout};
+ return {busTip,muteTip,get active(){return active},init,select,refresh,flash,align,holdPanel,updateToggle,fit,parameterGuide,parameterMap,readout};
 
 })();
 

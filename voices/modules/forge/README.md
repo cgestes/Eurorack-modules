@@ -10,6 +10,8 @@ Forge is a 54 HP, 3U complex oscillator at the mechanical study stage. The stand
 
 Nine faders, fourteen pots and six maintained levers put 29 settings under your fingers. Four push encoders reach the other 32. The two rows of pots group Shape A/B, B Ratio and PM 1, C Ratio and PM 2, the resonators, tone and drive. The screen explains inactive controls on touch. For example, turning C Ratio while EXT PM is patched explains why C is idle.
 
+In the simulator, a dim fader strip means the current routing or monitor blocks that level. Move the fader to see why. **Osc Bus 0%** groups A, B and AB on Levels. Press **PATH** until **Voice** appears and turn **encoder 3** up. A closed gate leaves the lights steady. See [the sound guide](../../FORGE.md#sound-bank) for the other cases.
+
 Four push encoders line up with the four readouts. Hold **SHIFT** to change encoder 4, or tap to latch and tap again to release. Press WAVE, BODY or PATH a second time for the next row. Changing pages releases SHIFT. On PATH, hold SHIFT and press encoder 1 for Harmony.
 
 | Key | 1 | 2 | 3 | 4 | SHIFT + 4 |
@@ -60,6 +62,8 @@ SYNC, EXT PM and RES IN each accept a dedicated test signal, BAMBAM Punch or the
 **Recall** moves the simulated controls to the patch. Enable **Pickup** to leave physical positions unchanged. A stored patch immediately controls the audio. Move a pot or fader through its saved value to take over. The display shows the direction during pickup. A star beside a route means the lever differs from the patch. The next change of detent takes over. The player’s Align button simulates matching the remaining controls by hand. Direct entry and the browser’s position selectors simulate manual adjustments. The nine channel meters live on the Levels screen.
 
 ## Parts for a first fit
+
+The [Forge and BAMBAM display study](docs/displays.md) compares the original screens with three higher-density candidates. It includes a printable size comparison and a Teensy 4.1 bench plan. The table below retains the original fit reference.
 
 | Qty | Candidate | Trial opening | What to check |
 |---:|---|---|---|

@@ -305,6 +305,43 @@ async function rastouille(page){
    await page.waitForFunction(()=>!document.fullscreenElement);
    await rack();
   }
+  await size(852,393);
+  await open(1,'keyhole');
+  await fit(page);
+  assert.deepEqual(await page.evaluate(()=>[activeRecipe+1,P.knobs[10],P.knobs[38]]),[121,35,0]);
+  const oscCaps='#level38.blocked,#level4.blocked,#level27.blocked';
+  const lcd=()=>page.getAttribute('#lcd','aria-label');
+  if(!safari){
+   await page.tap('#stagePlay');
+   await page.waitForFunction(()=>running&&info.total>2048);
+   const {drag,detach}=await touchDrag(page);
+   await drag(page.locator('#level38'),0,-35);
+   await page.waitForFunction(()=>info.meters[0]>.01);
+   await detach();
+  }
+  await page.tap('#pagePATH');await page.tap('#pagePATH');
+  await page.press('#enc2','Home');await page.tap('#envKey');
+  await page.press('#level38','ArrowUp');
+  assert.equal(await page.locator(oscCaps).count(),3);
+  assert.equal(await page.locator('#metal.busGuide').count(),1);
+  assert.match(await lcd(),/^Levels .*Bus 0% · PATH ×2 → Enc 3/);
+  assert.match(await page.textContent('#playingValue'),/Bus 0% · PATH ×2/);
+  await page.tap('#pagePATH');
+  assert.match(await lcd(),/Bus 0% · PATH → Enc 3/);
+  await page.tap('#pagePATH');
+  assert.match(await lcd(),/Osc Bus 0% · Turn enc 3/);
+  assert.equal(await page.locator('#metal.busGuide').count(),0);
+  if(safari)await page.press('#enc2','ArrowUp');
+  else{
+   const {drag,detach}=await touchDrag(page);
+   await drag(page.locator('#enc2'),50,0);
+   await detach();
+   await page.waitForFunction(()=>P.knobs[10]>0&&info.meters[0]>.01);
+   await page.tap('#stagePlay');
+  }
+  assert.equal(await page.locator(oscCaps).count(),0);
+  assert.doesNotMatch(await lcd(),/Bus 0%/);
+  console.log('Keyhole faders, Levels, fullscreen readout and PATH recovery passed');
   for(const hash of ['editor','graph']){
    // A fragment-only navigation reuses the editor and returns no HTTP response.
    await page.goto('about:blank');
