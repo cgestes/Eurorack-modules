@@ -517,6 +517,23 @@ replace('const selected=soundFromHash(-1);',`if(key.startsWith('compare-')){
  const selected=soundFromHash(-1);`);
 replace('async function listen(loop){','async function listen(loop,keep=false){');
 
+// Download mode saves the hit you hear as a WAV, here and in the library.
+replace('<div class="toolset">\n<button id="mono"','<div class="toolset">\n<button id="oneShot">↓ One shot</button><button id="mono"');
+replace('let textureUI;','let textureUI,oneShot;');
+replace(' paintScreen();textureUI?.trace();\n}',' paintScreen();textureUI?.trace();oneShot?.sync();\n}');
+replace('sound=next;paintScreen();textureUI?.trace();','sound=next;paintScreen();textureUI?.trace();oneShot?.sync();');
+replace(' drawFace();defaultHint();refresh();\n}\nlet previousPage',
+  ' drawFace();defaultHint();refresh();\n if(oneShot?.open&&!running)hit();\n}\nlet previousPage');
+replace(' else{begin(true);paintScreen()}\n',' else{begin(true);paintScreen();oneShot?.sync()}\n');
+replace('<button id="s-load">Load patch ↗</button></div>','<button id="s-load">Load patch ↗</button><button id="s-save" aria-label="Save as WAV">↓ WAV</button></div>');
+replace(" find('#s-close').onclick",` find('#s-save').onclick=()=>{
+   const cut=trimOneShot({channels:[preview.left,preview.right],rate}),file=oneShotFile('BAMBAM',soundNames[chosen]);
+   if(!cut)return;
+   saveOneShot(cut,file,oneShot.full);find('footer').textContent='Saved '+file;
+ };
+ find('#s-close').onclick`);
+insert('\n</script>\n</body>',null,'\n'+read('../../../../shared/oneshot.js')+read('download.js')+'</script>\n</body>');
+
 // iOS otherwise substitutes blue emoji tiles for the panel and transport icons.
 html=html.replace(/[▶↗↔](?!\uFE0E)/gu,'$&\uFE0E');
 if(process.argv.includes('--check')){

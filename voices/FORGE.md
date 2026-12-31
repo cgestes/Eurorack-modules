@@ -4,13 +4,13 @@
 
 Press **Play loop** to hear **Neuro · Split pulse**. A starts as a triangle. B starts as a pulse. Turn **Shape B** between 75% and 100% and watch the pulse narrow. Sweep **PM Wave** with the third push encoder to change the waveform bending A’s phase. Switch on **Follow module selection** for complete patches. Leave it off to keep your current CV connections as you change sounds.
 
-**On iPhone**, turn the phone sideways in Rack and tap **Loop** above the screen. In portrait, tap **Play loop**. Adjust media volume while it runs. If the meters move but there is no sound, check which speaker or headphones are selected. Try opening the link directly in Safari and switching Silent Mode off. **↓ WAV** saves two bars of the selected monitor for playback outside Forge.
+**On iPhone**, turn the phone sideways in Rack and tap **Loop** above the screen. In portrait, tap **Play loop**. Adjust media volume while it runs. If the meters move but there is no sound, check which speaker or headphones are selected. Try opening the link directly in Safari and switching Silent Mode off. **↓ WAV** saves two bars of the selected monitor for playback outside Forge. **↓ One shot** saves [a single hit](#download-a-one-shot).
 
 Forge and the wavetable study request the browser’s [playback audio session](https://developer.mozilla.org/en-US/docs/Web/API/AudioSession/type) on Play to address [iOS muting Web Audio in Silent Mode](https://bugs.webkit.org/show_bug.cgi?id=237322). Stop returns to automatic routing. Live EXT IN also uses automatic routing so the browser can connect the microphone. Browsers without session selection keep their usual audio route.
 
 ## Sound bank
 
-[Browse all 160 sounds](prototypes/forge.html#sounds) · [Hear 12 examples in 33 seconds](prototypes/media/forge-128.wav) · [Play one shots](prototypes/forge.html?shot=1#detonator)
+[Browse all 160 sounds](prototypes/forge.html#sounds) · [Hear 12 examples in 33 seconds](prototypes/media/forge-128.wav) · [Play one shots](prototypes/forge.html?shot=1#detonator) · [Download one shots](prototypes/forge.html?download=1)
 
 Use **Find a sound** below the panel or open **Guide**. Search by program number, family, name, waveform or CV route. Try **kick envelope**, **C ratio**, **Hollow** or **cross feedback**. Each result includes a playing tip. In landscape, **More** also has the numbered menu and previous and next arrows.
 
@@ -83,13 +83,28 @@ The sequencer now offers **15 editable two-bar loops**. The first seven are the 
 | Skyline | 186 | [High water](prototypes/forge.html?pattern=skyline#high-water) plays a high melodic line. |
 | Reverse gallop | 212 | [Backdraft](prototypes/forge.html?pattern=reverse-gallop#backdraft) answers the kick on the offbeats. |
 
+### Download a one shot
+
+Tap **↓ One shot** when you hear a sound you like. On a phone in landscape it is under **More**. A strip opens along the bottom and the panel stays playable. [Open it directly](prototypes/forge.html?download=1).
+
+- It starts with the first note of the pattern you were hearing, at its pitch, length and tempo. With Hold on it lasts two seconds.
+- **‹ ›** step through the 160 sounds with their modulation and play each one. Processors bring their example input. Until you touch Gate, each sound sets its own length.
+- **Note** runs from C1 to C2 and **Gate** from 50 ms to 8 seconds. The tail comes on top.
+- **Save WAV** writes what **Hit** plays as 48 kHz, 16-bit mono, cut to the sound with a 5 ms fade. The name holds the program, sound and note, such as `Forge-013-Neuro-Split-pulse-F1.wav`.
+- **Full level** raises the peak to −1 dB. Turn it off to keep the levels between takes.
+- The monitor choice applies. Select Upper or Sub to save one part.
+
+Close the strip to return to your pattern. With live input or Rastouille patched, the button becomes **Record hit** and saves the next hit as it happens.
+
+### The One shot pattern
+
 Choose **One shot** in the pattern menu or open [Detonator](prototypes/forge.html?shot=1#detonator), [Minor stab](prototypes/forge.html?shot=1#minor-stab) or [Steel lattice](prototypes/forge.html?shot=1#steel-lattice). Tap **Hit** to play. Each retrigger starts from a fresh oscillator and delay state. The first kick supplies Strike and kick CV. Entering from Rack selects Voice so the direct kick stays out. Returning to a loop restores the previous monitor, Hold, pitch and gate overrides.
 
-**More** in landscape and **Inputs** in portrait expose 13 pitches from C1 through C2 and a 10–2000 ms gate. On a computer play **A W S E D F T G Y H U J K**. Space repeats the pitch. Stop cuts the sound early. On a shot the gate also shapes the test saw, file or live input.
+**More** in landscape and **Inputs** in portrait expose 13 pitches from C1 through C2 and a gate from 10 ms to 8 seconds. On a computer play **A W S E D F T G Y H U J K**. Space repeats the pitch. Stop cuts the sound early. On a shot the gate also shapes the test saw, file or live input.
 
-**↓ WAV** prints the first attack and decay at 48 kHz mono. It keeps up to 3.2 seconds, fades the final 10 ms and trims trailing silence with a 60 ms margin. With live input connected, **Record hit** retriggers and records the full 3.2 seconds. Automatic stop releases the stream. Ordinary loop export still prints a warmed two-bar pass.
+**↓ WAV** prints the first attack and decay at 48 kHz mono. It keeps up to 3.2 seconds, or 1.2 seconds past a longer gate, fades the final 10 ms and trims trailing silence with a 60 ms margin. With live input connected, **Record hit** retriggers and records the full length. Automatic stop releases the stream. Ordinary loop export still prints a warmed two-bar pass.
 
-**Limits to keep in mind.** Stacked notes share one gate, one pitch sequence and one processing chain. A one shot captures up to 3.2 seconds, so long releases and slow sweeps can extend beyond the recording.
+**Limits to keep in mind.** Stacked notes share one gate, one pitch sequence and one processing chain. A one shot captures at most 1.2 seconds after a gate of 2 seconds or more, so long releases and slow sweeps can extend beyond the recording.
 
 ## Eight more patches
 
@@ -486,6 +501,8 @@ node voices/prototypes/tests/forge-harmony.cjs
 node voices/prototypes/tests/forge-harmony.cjs --webkit
 node voices/prototypes/tests/forge-repro.cjs --tour
 node voices/prototypes/tests/forge-inputs.cjs --write
+node voices/prototypes/tests/forge-download.cjs
+node voices/prototypes/tests/forge-download.cjs --webkit
 node voices/prototypes/tests/forge-expanded.cjs --write
 ```
 
@@ -501,6 +518,7 @@ Omit `--write` to preserve the comparison WAVs and screenshots. Pass `--check` t
 - **Wavetables.** Tests cover phase wrap, frame interpolation, rapid bank changes, all 24 routes into the live instrument, the six takes on the matching WAV reel and mobile bank selection.
 - **Mixer and routing.** Checks cover independent oscillator and delay levels, modulation through C with no direct output, direct kick isolation, the six bypasses, sub independence, noise envelopes, repeated attacks and both feedback tails.
 - **Inputs.** Tests cover independent recalls, edited notes, slides, kick timing, live pitch, gate, touch, local WAV playback, a synthetic MediaStream through the worklet, two-bar capture, one-shot retriggering, auto-stop, loop restoration and single-hit WAV equality.
+- **Download mode.** Every saved file is compared byte for byte with a separate render, in Chrome and WebKit. All 160 sounds are audible at −1 dB and start and end cleanly. The strip is shared with BAMBAM. After editing [oneshot.js](../percussion/shared/oneshot.js), run `node percussion/shared/oneshot-embed.mjs` and rebuild BAMBAM.
 - **Levels.** The default check renders all 160 sounds across 15 loops and One shot. The optional meter pass checks the Upper trims against −22 LUFS on DnB. The sampler uses the suggested sources for the processors. Detuning, feedback and edits can change levels over time.
 
 Chrome tested the audio graph with speaker output disabled. Physical audio hardware, converter levels and aliasing at extreme phase modulation are unverified.

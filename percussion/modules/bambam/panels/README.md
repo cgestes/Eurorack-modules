@@ -224,7 +224,7 @@ Print the whole panel on A3 landscape at 100%. Measure the 50 mm scale. Hold Shi
 
 Stop here for a grip test. The browser checks nominal front and body envelopes. Physical reach, switch hardware, TFT cable exit, permanent legends and PCB routing still need validation. The proposed jacks show their intended wiring only. The A0.1 schematic remains the earlier two-board study. The Teensy firmware has the new bank and independent sub path.
 
-Run `node percussion/modules/bambam/panels/widths/check.cjs --matrix --sound` from the repository root for the Chrome checks, PNGs and print sheets in `tmp/pdfs/core-widths/`. The sound check exercises each of the 139 settings on an active route and checks for a change in the stereo samples. Run `node percussion/modules/bambam/panels/widths/audit.mjs` to repeat the factory loop comparison.
+Run `node percussion/modules/bambam/panels/widths/check.cjs --matrix --sound` from the repository root for the Chrome checks, PNGs and print sheets in `tmp/pdfs/core-widths/`. The sound check exercises each of the 139 settings on an active route and checks for a change in the stereo samples. Run `node percussion/modules/bambam/panels/widths/audit.mjs` to repeat the factory loop comparison. Run `node percussion/modules/bambam/panels/widths/check-download.cjs` to compare the saved one shots with separate renders, and again with `--webkit`.
 
 ## Earlier two-panel studies
 

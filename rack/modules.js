@@ -823,6 +823,10 @@ window.RACK_CATALOGUE = {
           "prototypes/percussion/bambam-widths.html#library"
         ],
         [
+          "Download one shots",
+          "prototypes/percussion/bambam-widths.html?download=1"
+        ],
+        [
           "Signal flow",
           "prototypes/percussion/bambam-64-flow.html"
         ],
@@ -1737,6 +1741,10 @@ window.RACK_CATALOGUE = {
         [
           "One shots",
           "prototypes/voices/forge.html?shot=1#detonator"
+        ],
+        [
+          "Download one shots",
+          "prototypes/voices/forge.html?download=1"
         ],
         [
           "Hear Cascade",

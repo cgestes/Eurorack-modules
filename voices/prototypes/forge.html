@@ -791,6 +791,7 @@ button.lane:focus-visible{outline-offset:-2px}
  .fullRack #rackLevel input{width:clamp(76px,10cqw,140px);height:34px;margin:0}
  .fullRack #levelText{font:12px var(--mono);width:4ch}
  .fullRack #expandStage{color:#a0f4dc;min-width:40px}
+ .fullRack #stageShot{color:#ffd88d}
  @container(max-width:980px){
   .fullRack.stageMenu #rackBar{gap:4px;padding:4px;flex-wrap:wrap}
   .fullRack #rackBar :is(button,select){padding-inline:6px;font-size:12px}
@@ -798,6 +799,10 @@ button.lane:focus-visible{outline-offset:-2px}
   .fullRack #rackRecipe{order:-1;flex-basis:100%}
   .fullRack #rackLevel{flex:1}
   .fullRack #rackLevel input{min-width:45px;width:100%}
+ }
+ @container(max-width:680px){
+  .fullRack #stageShot{min-width:40px}
+  .fullRack #stageShot span{display:none}
  }
  @container(max-width:525px){
   .fullRack #rackScene{flex:1 1 50%}
@@ -929,7 +934,7 @@ button.lane:focus-visible{outline-offset:-2px}
  <button id="showStage"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="corners" d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg>Fullscreen</button>
  <div class="actions">
   <div class="modePair" role="group" aria-label="Instrument layout"><button id="toRack">Rack</button><button id="toEditor">Editor</button><button id="toGraph" aria-controls="flow">Graph</button></div>
-  <button id="order" aria-controls="sequence">Inputs first ↑</button><button id="mobile">▶ Play</button><button id="guide">Guide</button><button id="reset">Reset</button><button id="save">↓ WAV</button>
+  <button id="order" aria-controls="sequence">Inputs first ↑</button><button id="mobile">▶ Play</button><button id="guide">Guide</button><button id="reset">Reset</button><button id="save">↓ WAV</button><button id="oneShot">↓ One shot</button>
  </div>
 </header>
 <section id="rackStudy" aria-label="Forge 54 HP rack" hidden>
@@ -942,6 +947,7 @@ button.lane:focus-visible{outline-offset:-2px}
   </div>
   <div id="rackFollow"></div>
   <div id="rackLevel"></div>
+  <button id="stageShot" class="stageOnly" aria-label="Download a one shot">↓<span>&nbsp;One shot</span></button>
   <button id="stageRast" class="stageOnly" aria-controls="rastEdit" aria-pressed="false">Rastouille</button>
   <button id="expandStage" class="stageOnly" aria-label="Hide browser controls" title="Hide browser controls"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#corners"/></svg></button>
   <button id="exitStage" class="stageOnly">Exit</button>
@@ -1063,7 +1069,7 @@ button.lane:focus-visible{outline-offset:-2px}
     <div class="row"><output id="now"></output><button class="compact" id="undoScore">Restore pattern</button></div>
    </div>
    <div class="params">
-    <label hidden id="gateLabel">Gate · ms<input id="shotGate" type="number" step="1" min="10" max="2000" value="200"></label>
+    <label hidden id="gateLabel">Gate · ms<input id="shotGate" type="number" step="1" min="10" max="8000" value="200"></label>
     <label id="tempoLabel">Tempo<input id="bpm" type="number" step="1" min="80" max="320" aria-label="Tempo in BPM"></label>
     <label>Root<select id="key"></select></label>
     <label>Upper pitch<select id="register"><option>+1 oct</option><option>+2 oct</option></select></label>
@@ -1648,8 +1654,10 @@ function patch(){
 const tapNames=['Osc','Excite','Ring','Bands','Upper','Sub'];
 const listenNames=['Rack','Voice',...tapNames,'Raw A','Raw B','Res Out','AB'];
 const soft=v=>Math.abs(v)<.77?v:Math.sign(v)*(.77+.105*Math.tanh((Math.abs(v)-.77)/.105));
+const gateMs=s=>Math.round(s.notes[0][1]*15000/s.bpm);
 function backing(scene,s=scenes[scene],sample=null){
- const step=SR*15/s.bpm,n=Math.round(step*32);
+ // A one shot lasts 3.2 seconds, or 1.2 seconds past a longer gate.
+ const step=SR*15/s.bpm,n=Math.round(s.once?SR*Math.max(3.2,gateMs(s)/1000+1.2):step*32);
  const bank=()=>new Float32Array(n);
  const full=bank(),short=bank(),duck=bank().fill(1);
  const tail=kickAt(s,true),hit=kickAt(s,false);
@@ -2591,7 +2599,7 @@ if(audition){
 }
 const shotScene=scenes.findIndex(s=>s.once);
 const inShot=()=>P.scene===shotScene;
-let priorInputs;
+let priorInputs,oneShot;
 function chooseScene(i){
  if(inShot()&&i!==shotScene&&priorInputs){Object.assign(P,priorInputs);priorInputs=null}
  if(i===shotScene&&!inShot()){
@@ -3700,7 +3708,7 @@ function paint(){
  patchRast();paintSwitches();paintRoutes();
  paintSequence();updateSplit();paintJacks();
  $('pitchInput').textContent='Pitch · '+(inShot()?keyName(scores[P.scene].key):P.root?'Root':'Pattern');
- $('gateInput').textContent='Gate · '+(inShot()?Math.round(scores[P.scene].notes[0][1]*100)+' ms':['Pattern','8ths','16ths'][P.gateMode]);
+ $('gateInput').textContent='Gate · '+(inShot()?gateMs(scores[P.scene])+' ms':['Pattern','8ths','16ths'][P.gateMode]);
  const s=scores[P.scene];
  $('scene').value=P.scene;$('recipe').value=moduleRef;$('modPreset').value=modRef;
  $('modRevert').textContent=modEdited?'Reload •':'Reload';
@@ -3733,6 +3741,7 @@ function changed(knobOnly=false){
  if(!$('comparison').hidden)renderComparison();
  $('revert').textContent=edited?'Reload •':'Reload';
  sendPatch();
+ if(oneShot?.open){if(inShot())oneShot.sync();else oneShot.toggle(false)}
  if(!running){
   info={pos:0,k:P.knobs,gate:0,inputMidi:scores[P.scene].key,freq:hz(scores[P.scene].key+P.knobs[8]),ptr:0};
   updateMeters();clearTimeout(previewTimer);
@@ -4132,7 +4141,8 @@ function findSound(e){
    const example=mode.value==='demo';
    $('modal').close();
    if(example){
-    chooseScene(opts.scene??0);P.hold=!!opts.hold;P.monitor=1;P.root=false;P.gateMode=0;
+    if(!oneShot?.open){chooseScene(opts.scene??0);P.hold=!!opts.hold}
+    P.monitor=1;P.root=false;P.gateMode=0;
     if(P.external<4)P.external=opts.external||0;
     P.inlets={...patch().inlets,...opts.inlets};
    }
@@ -4163,7 +4173,8 @@ $('guide').onclick=()=>{
 <p><b>Fullscreen.</b> In Rack, turn your phone sideways or tap Fullscreen. Tap Loop above the screen. More → Rastouille toggles the second panel. Tap its LCD to open the full editor. Hiding the panel keeps patched outputs running. Drag knobs up or right to increase, down or left to decrease. Values appear over the jacks. An arrow points to the pickup target. Tap More for patches, patterns and volume. Use ‹ and › to change patches. Turn Follow off to keep your CV settings. Exit returns to the rack while playback continues.</p>
 <p><b>iPhone.</b> Tap Play loop and adjust media volume while the loop runs. If the meters move but you hear nothing, check the selected output and try opening the page directly in Safari with Silent Mode off. ↓ WAV saves the current loop for listening outside the synth.</p>
 <p><b>Module.</b> The 61 panel settings and Harmony belong to the sound. Press SHIFT + PATH encoder 1 or tap a CV 1–4 jack for the harmony and motion controls. PLAY has four assignments plus SHIFT + 4. It starts with PM Wave, PD A, PD B and Fold.</p>
-<p><b>One shot.</b> Choose One shot in the pattern menu. Tap Hit to retrigger. More in landscape and Inputs in portrait have a keyboard and a 10–2000 ms gate. WAV exports the first attack and decay. With live input, Record hit starts a new 3.2-second capture.</p>
+<p><b>Download a one shot.</b> Tap ↓ One shot, or More → ↓ One shot in landscape. It takes the first note of the pattern you were hearing. Step through the sounds, turn any control, set Note and Gate, then Save WAV. Full level raises the peak to −1 dB. Turn it off to keep the level you hear. Close it to return to your pattern.</p>
+<p><b>One shot.</b> Choose One shot in the pattern menu. Tap Hit to retrigger. More in landscape and Inputs in portrait have a keyboard and a gate from 10 ms to 8 seconds. WAV exports the first attack and decay. With live input, Record hit starts a new capture of 3.2 seconds or more.</p>
 <p><b>Modulation.</b> Each of the 39 CV destinations remembers a source and depth from −100% to +100%. Choose a sine, triangle, rising ramp, note decay, kick envelope or either custom ENV or LFO. LFO cycle and Strike source also follow modulation. A–D store module and modulation together.</p>
 <p><b>Rack.</b> Pitch, gate, Hold, EXT IN, Choke, notes, tempo, kick pattern, backing mix and monitoring stay independent of the stored sound.</p>
 <p><b>Graph.</b> Choose a block for its function, settings and a listening tap. Focus follows its inputs and sends. Modulation traces the note, gate and patched CV. Dotted routes are off. Values show base settings when stopped and include modulation during playback. A white dot marks a solo tap. Monitor changes also affect WAV export.</p>
@@ -4220,7 +4231,7 @@ $('guide').onclick=()=>{
  };
 };
 $('hold').onclick=()=>{if(inShot()){if(running)stop();return}P.hold=!P.hold;changed()};
-const sceneName=s=>s.once?'One shot · '+Math.round(s.notes[0][1]*100)+' ms':s.name+' · '+s.bpm+' BPM';
+const sceneName=s=>s.once?'One shot · '+gateMs(s)+' ms':s.name+' · '+s.bpm+' BPM';
 scenes.forEach((s,i)=>$('scene').add(new Option(sceneName(s),i)));
 $('scene').onchange=e=>{
  chooseScene(+e.target.value);changed();
@@ -4259,6 +4270,7 @@ function loadModule(ref,both=$('follow').checked){
  rackUI.select(null);rackUI.holdPanel();
  applyPart(ref,moduleKeys);
  if(both)applyPart(ref,modKeys);
+ if(oneShot?.open)fitShot(activeRecipe);
  changed();
  const recipe=recipes[activeRecipe],scene=recipe[5].scene;
  let tip='';
@@ -4268,6 +4280,7 @@ function loadModule(ref,both=$('follow').checked){
   else if(scene!==undefined&&scene!==P.scene)tip='Try the '+scenes[scene].name+' pattern. ';
  }
  setHint((both?'Module and modulation loaded. ':'Modulation unchanged. Turn on Follow to load it. ')+tip+recipe[3]);
+ if(oneShot?.open)playShot();
 }
 function loadMod(ref){
  applyPart(ref,modKeys);changed();
@@ -4769,7 +4782,7 @@ function commitScore(){
  const s=scores[P.scene],dirty=JSON.stringify(s)!==JSON.stringify(scenes[P.scene]);
  $('scene').options[P.scene].text=sceneName(s)+(dirty?' •':'');
  banks.delete(P.scene);changed();
- if(s.once){setHint('One shot · '+keyName(s.key)+' · '+Math.round(s.notes[0][1]*100)+' ms gate. Tap Hit to replay.');return}
+ if(s.once){setHint('One shot · '+keyName(s.key)+' · '+gateMs(s)+' ms gate. Tap Hit to replay.');return}
  setHint('Pattern '+s.name+' · '+s.bpm+' BPM · '+s.notes.length+' notes · '+s.kick.length+' kick hits'+(running?' · Restarting at bar 1.':''));
 }
 $('bpm').onchange=e=>{
@@ -4878,8 +4891,8 @@ for(let i=0;i<shotLetters.length;i++){
 }
 $('shotGate').onchange=e=>{
  const x=e.target,s=scores[shotScene];
- if(!inShot()||!x.value||!x.validity.valid){x.value=Math.round(s.notes[0][1]*100);return}
- s.notes[0][1]=x.valueAsNumber/100;commitScore();
+ if(!inShot()||!x.value||!x.validity.valid){x.value=gateMs(s);return}
+ s.notes[0][1]=x.valueAsNumber*s.bpm/15000;commitScore();
 };
 function dockShotKeys(){
  const pad=$('shotPad'),gate=$('gateLabel');
@@ -4897,7 +4910,7 @@ function paintSequence(){
  $('gateLabel').hidden=$('shotPad').hidden=!s.once;
  $('tempoLabel').hidden=$('seqHelp').hidden=!!s.once;
  if(s.once){
-  if(document.activeElement!==$('shotGate'))$('shotGate').value=Math.round(s.notes[0][1]*100);
+  if(document.activeElement!==$('shotGate'))$('shotGate').value=gateMs(s);
   press('shotKeys',s.key-24);
  }
  $('bpm').value=s.bpm;$('key').value=s.key;
@@ -4928,7 +4941,7 @@ function updateCursor(){
  }
 }
 function drawLanes(){
- const s=scores[P.scene],rows=traceData;
+ const s=scores[P.scene],rows=traceData,span=s.once?getBank(P.scene).n*s.bpm/(15*SR):32;
  $('lanes').replaceChildren();modOutputs=[];
  const W=rows[0].length;
  const gold='#efc27b',mint='#84e1cb',peach='#ff9d80',violet='#baaeff';
@@ -4967,8 +4980,8 @@ function drawLanes(){
  plot(pitch,rows[0],bottom,scale);
  pitch.font='bold 22px Menlo,monospace';
  notes.forEach(([pos,len,d,ms=0])=>{
-  const x=pos*W/32,midi=s.key+d,y=bottom-midi*scale;
-  pitch.fillStyle=gold+'42';pitch.fillRect(x,y+3,Math.max(2,len*W/32-2),7);
+  const x=pos*W/span,midi=s.key+d,y=bottom-midi*scale;
+  pitch.fillStyle=gold+'42';pitch.fillRect(x,y+3,Math.max(2,len*W/span-2),7);
   const textY=Math.min(y,bottom-rows[0][pos*W/32]*scale)-7;
   pitch.fillStyle=gold;pitch.fillText(keyName(midi),x+5,textY,len<1.6?40:76);
   if(ms&&len>2.65){pitch.font='18px Menlo,monospace';pitch.fillText(ms+'ms',x+60,textY,len*W/32-65);pitch.font='bold 22px Menlo,monospace'}
@@ -6205,7 +6218,277 @@ const rackUI=(()=>{
 
 })();
 
+/* begin download strip */
+// Download mode, shared by BAMBAM and Forge. The page renders the sound.
+// This strip trims it, draws it, plays it and saves it as a WAV.
+// BAMBAM's build inserts this file. forge.html carries the same text, and
+// voices/prototypes/tests/forge-download.cjs checks that the two match.
+function trimOneShot({channels,rate}){
+ const n=channels[0].length,level=new Float32Array(n),ms=x=>Math.round(x*rate/1000);
+ let peak=0,start=0,end=n;
+ for(const c of channels)for(let i=0;i<n;i++){level[i]=Math.max(level[i],Math.abs(c[i]));peak=Math.max(peak,level[i])}
+ if(peak<.00001)return null;
+ // From 1 ms before the sound passes −60 dB to 10 ms after it falls below −72 dB.
+ while(level[start]<peak*.001)start++;
+ while(level[end-1]<peak*.00025)end--;
+ start=Math.max(0,start-ms(1));end=Math.min(n,end+ms(10));
+ const rise=start?ms(1):0,fall=Math.min(ms(5),end-start);
+ const cut=channels.map(c=>{
+  const x=c.slice(start,end);
+  for(let i=0;i<rise;i++)x[i]*=i/rise;
+  for(let i=0;i<fall;i++)x[x.length-1-i]*=i/fall;
+  return x;
+ });
+ // Two equal sides need only one channel.
+ const same=cut.length===2&&cut[0].every((x,i)=>x===cut[1][i]);
+ return {channels:same?[cut[0]]:cut,rate,peak};
+}
+function oneShotWav({channels,rate,peak},full){
+ const n=channels[0].length,width=2*channels.length,bytes=new Uint8Array(44+n*width),view=new DataView(bytes.buffer);
+ const tag=(at,s)=>[...s].forEach((c,i)=>{bytes[at+i]=c.charCodeAt(0)});
+ const u16=(at,x)=>view.setUint16(at,x,true),u32=(at,x)=>view.setUint32(at,x,true);
+ tag(0,'RIFF');u32(4,bytes.length-8);tag(8,'WAVEfmt ');u32(16,16);u16(20,1);u16(22,channels.length);
+ u32(24,rate);u32(28,rate*width);u16(32,width);u16(34,16);tag(36,'data');u32(40,n*width);
+ const gain=32767*(full?10**(-1/20)/peak:1);
+ channels.forEach((c,k)=>{
+  for(let i=0;i<n;i++)view.setInt16(44+i*width+2*k,Math.max(-32767,Math.min(32767,Math.round(c[i]*gain))),true);
+ });
+ return bytes;
+}
+const oneShotFile=(...parts)=>parts.join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/♯/g,'s').replace(/♭/g,'b')
+ .replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.wav';
+function saveOneShot(cut,file,full=true){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([oneShotWav(cut,full)],{type:'audio/wav'}));
+ a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+}
+// sound() returns {channels,rate}, null while it renders, or {live} when only a recording can catch it.
+// exact() can replace it in the file when the page shows something close, such as a loop.
+function downloadStrip({button,sound,exact=()=>null,name,hit,step,record,steppers=[],show,hide}){
+ const root=document.documentElement,el=document.createElement('section');
+ el.id='oneShotStrip';el.hidden=true;el.setAttribute('aria-label','Download a one shot');
+ el.innerHTML=`<style>
+#oneShotStrip{position:sticky;bottom:0;z-index:6;box-sizing:border-box;width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;
+ padding:8px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+ background:#171b1b;border-top:1px solid #797359;box-shadow:0 -4px 22px #0007;color:#f7f4ed;font:600 13px/1.2 -apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
+ -webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+#oneShotStrip[hidden]{display:none}
+#oneShotStrip :is(div,span){box-sizing:border-box;min-width:0}
+#oneShotStrip button{margin:0;min-width:40px;height:44px;min-height:0;padding:0 11px;border:1px solid #424749;border-radius:6px;background:#282c2e;color:#f7f4ed;font:inherit;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+#oneShotStrip button:active{background:#393f40}
+#oneShotStrip button:focus-visible{outline:2px solid #ffc664;outline-offset:1px}
+#oneShotStrip button:disabled{opacity:.45;cursor:default}
+#oneShotStrip .os-sound{display:flex;flex:1 1 230px;max-width:620px}
+#oneShotStrip .os-sound button{font:24px/1 Arial;padding:0;color:#ffd88d;border-radius:6px 0 0 6px}
+#oneShotStrip .os-sound button:last-child{border-radius:0 6px 6px 0}
+#oneShotStrip .os-wave{position:relative;flex:1;height:44px;background:#0e1414;border-block:1px solid #424749;overflow:hidden}
+#oneShotStrip canvas{position:absolute;inset:0;width:100%;height:100%}
+#oneShotStrip.busy canvas{opacity:.35}
+#oneShotStrip .os-wave :is(b,output){position:absolute;left:8px;right:8px;font-size:12px;line-height:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 0 3px #0e1414,0 0 3px #0e1414,0 0 5px #0e1414}
+#oneShotStrip .os-wave b{top:4px}
+#oneShotStrip .os-wave output{bottom:4px;color:#a6cfc6;font-weight:500}
+#oneShotStrip :is(.os-set,.os-do){display:flex;gap:6px}
+#oneShotStrip .os-set:empty{display:none}
+#oneShotStrip .os-step{display:flex}
+#oneShotStrip .os-step button{min-width:36px;padding:0;font-size:19px;font-weight:400;border-radius:6px 0 0 6px}
+#oneShotStrip .os-step button:last-child{border-radius:0 6px 6px 0}
+#oneShotStrip .os-step span{display:grid;align-content:center;justify-items:center;width:52px;height:44px;white-space:nowrap;font-size:13px;border-block:1px solid #424749;background:#1e2324;font-variant-numeric:tabular-nums}
+#oneShotStrip small{font-size:9.5px;letter-spacing:.05em;color:#a9b3b1;text-transform:uppercase}
+#oneShotStrip .os-full[aria-pressed=true]{color:#94dcc8;border-color:#4b7c70;background:#17342f}
+#oneShotStrip .os-save{background:#f2c168;border-color:#f2c168;color:#241d12;font-weight:700}
+#oneShotStrip .os-save:active{background:#ffd88d}
+#oneShotStrip .os-close{font-size:20px;font-weight:400;padding:0}
+@media(max-width:700px){#oneShotStrip:has(.os-step) .os-sound{flex-basis:100%;max-width:none}#oneShotStrip button{padding-inline:9px}}
+@media(max-width:520px){#oneShotStrip .os-sound{flex-basis:100%}}
+@media(max-width:420px){#oneShotStrip .os-set .os-step{flex:1}#oneShotStrip .os-step span{flex:1}#oneShotStrip .os-set{flex:1 0 100%}}
+@media(min-width:560px){#oneShotStrip:not(:has(.os-step)){flex-wrap:nowrap}}
+@media(max-height:540px) and (min-width:701px){#oneShotStrip{flex-wrap:nowrap;gap:6px;padding-top:5px;padding-bottom:max(5px,env(safe-area-inset-bottom))}
+ #oneShotStrip button,#oneShotStrip .os-wave,#oneShotStrip .os-step span{height:42px}#oneShotStrip button{padding-inline:8px}#oneShotStrip .os-step button{min-width:34px}#oneShotStrip .os-sound{flex-basis:130px}}
+/* Fullscreen: the panel gives up the height of the strip and stays whole. */
+@media screen{
+ .oneShot.stage main{height:calc(100vh - var(--strip));height:calc(100dvh - var(--strip));padding-bottom:0}
+ .stage #oneShotStrip{position:fixed;left:0}
+ .oneShot.fullRack .rackMode main{height:calc(100% - var(--strip));padding-bottom:0}
+ .fullRack #oneShotStrip{position:relative}
+}
+@media print{#oneShotStrip{display:none}}
+</style>
+<div class="os-sound"><button aria-label="Previous sound">‹</button><div class="os-wave"><canvas width="900" height="88" aria-hidden="true"></canvas><b></b><output></output></div><button aria-label="Next sound">›</button></div>
+<div class="os-set"></div>
+<div class="os-do"><button class="os-full" aria-pressed="true" title="Raise the peak to −1 dB. Off keeps the level you hear.">Full level</button><button class="os-hit">Hit</button><button class="os-save">↓ Save WAV</button><button class="os-close" aria-label="Close download mode">×</button></div>`;
+ document.querySelector('main').after(el);
+ const $=s=>el.querySelector(s),[prev,next]=el.querySelectorAll('.os-sound button');
+ const canvas=$('canvas'),full=$('.os-full'),save=$('.os-save'),read=$('output');
+ let cut=null,live=false,waiting=false,notice=0;
+ const values=steppers.map(({label,value,step})=>{
+  const group=document.createElement('div');group.className='os-step';group.setAttribute('role','group');group.setAttribute('aria-label',label);
+  group.innerHTML=`<button aria-label="${label} down">−</button><span><small>${label}</small><b></b></span><button aria-label="${label} up">+</button>`;
+  const [down,up]=group.querySelectorAll('button');
+  down.onclick=()=>step(-1);up.onclick=()=>step(1);
+  $('.os-set').append(group);
+  return ()=>{group.querySelector('b').textContent=value()};
+ });
+ function draw(){
+  const c=canvas.getContext('2d'),{width:w,height:h}=canvas;
+  c.clearRect(0,0,w,h);if(!cut)return;
+  c.fillStyle='#94713a';
+  const n=cut.channels[0].length;
+  for(let x=0;x<w;x++){
+   let lo=0,hi=0;
+   for(let i=Math.floor(x*n/w),to=Math.max(i+1,Math.floor((x+1)*n/w));i<to&&i<n;i++)
+    for(const k of cut.channels){lo=Math.min(lo,k[i]);hi=Math.max(hi,k[i])}
+   const scale=.47*h/cut.peak;
+   c.fillRect(x,h/2-hi*scale,1,Math.max(1.5,(hi-lo)*scale));
+  }
+ }
+ function write(){
+  clearTimeout(notice);
+  read.textContent=live||(cut?(cut.channels[0].length/cut.rate).toFixed(2)+' s · '+(cut.channels.length===2?'Stereo':'Mono'):
+   el.classList.contains('busy')?'Rendering…':'Silent');
+ }
+ function store(){
+  const file=name().file,better=exact();
+  waiting=false;saveOneShot(better?trimOneShot(better):cut,file,full.getAttribute('aria-pressed')==='true');
+  read.textContent='Saved '+file;clearTimeout(notice);notice=setTimeout(write,2600);
+ }
+ function sync(){
+  if(el.hidden)return;
+  const now=sound();
+  live=now?.live||'';
+  el.classList.toggle('busy',!now);
+  if(now)cut=live?null:trimOneShot(now);
+  $('.os-wave b').textContent=name().title;
+  for(const v of values)v();
+  save.textContent=live?'Record hit':'↓ Save WAV';
+  save.disabled=!!now&&!live&&!cut;
+  full.disabled=!!live;
+  draw();write();
+  if(waiting&&now){if(cut)store();else waiting=false}
+ }
+ const measure=()=>root.style.setProperty('--strip',el.offsetHeight+'px');
+ new ResizeObserver(measure).observe(el);
+ function toggle(on=el.hidden){
+  if(on===!el.hidden)return;
+  if(on)show?.();
+  el.hidden=!on;root.classList.toggle('oneShot',on);button.setAttribute('aria-pressed',String(on));
+  measure();waiting=false;
+  if(on)sync();else hide?.();
+ }
+ button.setAttribute('aria-pressed','false');
+ button.onclick=()=>toggle();
+ prev.onclick=()=>step(-1);next.onclick=()=>step(1);
+ $('.os-hit').onclick=()=>hit();
+ $('.os-close').onclick=()=>{toggle(false);button.focus()};
+ full.onclick=()=>full.setAttribute('aria-pressed',String(full.getAttribute('aria-pressed')!=='true'));
+ save.onclick=()=>{
+  if(live)record();
+  else if(el.classList.contains('busy'))waiting=true;
+  else if(cut)store();
+ };
+ el.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();toggle(false);button.focus()}
+ });
+ return {sync,toggle,get open(){return !el.hidden},get full(){return full.getAttribute('aria-pressed')==='true'}};
+}
+/* end download strip */
+// Download mode. The strip shows the patch as one hit, rendered off the audio thread.
+const shotGates=[50,100,150,200,300,400,500,700,1000,1500,2000,3000,4000,6000,8000];
+let shotBefore=null,ownGate=false;
+const tidyGate=ms=>clip(10*Math.round(ms/10),10,8000);
+function setShotGate(ms){
+ const s=scores[shotScene];s.notes[0][1]=ms*s.bpm/15000;
+ banks.delete(shotScene);$('scene').options[shotScene].text=sceneName(s);
+}
+// Until you choose a gate, held sounds last two seconds and the others keep
+// the first note of their suggested pattern.
+function fitShot(i){
+ if(ownGate)return;
+ const {hold,scene=shotBefore.scene}=recipes[i][5],s=scenes[scene];
+ setShotGate(hold?2000:tidyGate(gateMs(s)));
+}
+function playShot(){if(inShot())toggle()}
+const shotRender=(()=>{
+ let worker,busy=false,next=null,key='',job=0,take=null;
+ function post(){
+  if(busy||!next)return;
+  if(!worker){
+   const url=URL.createObjectURL(new Blob([core+
+    '\nonmessage=e=>{const {id,p,score,sample}=e.data,x=printLoop(p,backing(p.scene,score,sample)).slice();postMessage({id,x},[x.buffer])};'],{type:'text/javascript'}));
+   worker=new Worker(url);URL.revokeObjectURL(url);
+   worker.onmessage=({data})=>{
+    busy=false;
+    if(data.id===job){take=data.x;oneShot.sync()}
+    post();
+   };
+   worker.onerror=()=>{worker.terminate();worker=null;busy=false;setHint('The one shot did not render. Try another browser.')};
+  }
+  busy=true;worker.postMessage(next);next=null;
+ }
+ return ()=>{
+  const score=scores[shotScene],now=JSON.stringify([P,score,sampleID]);
+  if(now!==key){
+   key=now;take=null;
+   next={id:++job,p:structuredClone(P),score,sample:P.external===4?sample:null};
+   post();
+  }
+  return take&&{channels:[take],rate:SR};
+ };
+})();
+oneShot=downloadStrip({
+ button:$('oneShot'),
+ sound:()=>P.external===5||hasRast()?{live:'Live input · records the next hit'}:shotRender(),
+ name(){
+  const n=programNumber(activeRecipe),sound=recipes[activeRecipe][0],heard=P.monitor===1?'':listenNames[P.monitor];
+  return {title:n+' '+sound+(heard?' · '+heard:''),file:oneShotFile('Forge',n,sound,keyName(scores[shotScene].key),heard)};
+ },
+ hit:playShot,
+ step(d){
+  const i=(activeRecipe+recipes.length+d)%recipes.length,{external=0,inlets}=recipes[i][5];
+  // Processors need their example input to make a sound.
+  if(P.external<4)P.external=external;
+  P.inlets={...patch().inlets,...inlets};
+  loadModule(String(i),true);
+ },
+ async record(){
+  if(P.external===5&&!stream){setHint('Connect the live input first.');return}
+  if(!playing)await toggle();
+  $('save').click();
+ },
+ steppers:[
+  {label:'Note',value:()=>keyName(scores[shotScene].key),step(d){
+   const s=scores[shotScene],key=clip(s.key+d,24,36);
+   if(key!==s.key){s.key=key;commitScore();if(running)return}
+   playShot();
+  }},
+  {label:'Gate',value:()=>+(gateMs(scores[shotScene])/1000).toFixed(2)+' s',step(d){
+   const now=gateMs(scores[shotScene]),ms=d>0?shotGates.find(x=>x>now):shotGates.findLast(x=>x<now);
+   ownGate=true;
+   if(ms){setShotGate(ms);commitScore();if(running)return}
+   playShot();
+  }}
+ ],
+ // Start with the first note of the pattern you were hearing, at its tempo.
+ show(){
+  if(inShot()){ownGate=true;return}
+  const s=scores[P.scene],[note=[0,2,0]]=s.notes;
+  shotBefore={scene:P.scene,score:scores[shotScene]};ownGate=false;
+  scores[shotScene]={...structuredClone(scenes[shotScene]),bpm:s.bpm,key:clip(s.key+note[2],24,36),oct:s.oct,patch:s.patch};
+  setShotGate(P.hold?2000:tidyGate(note[1]*15000/s.bpm));
+  chooseScene(shotScene);changed();
+  setHint('Hit plays the one shot. Change the sound, note or gate, then save it as a WAV.');
+ },
+ hide(){
+  if(!shotBefore)return;
+  const {scene,score}=shotBefore;
+  shotBefore=null;scores[shotScene]=score;setShotGate(gateMs(score));
+  if(inShot())chooseScene(scene);
+  changed();
+ }
+});
+$('stageShot').onclick=()=>{$('stageMore').click();$('oneShot').click()};
+
 art();buildSwitches();makeTaps();rackUI.init();changed();
+if(params.get('download')==='1')oneShot.toggle(true);
 if(location.hash==='#guide')$('guide').click();
 if(location.hash==='#sounds')findSound();
 if(location.hash==='#harmony')expression();

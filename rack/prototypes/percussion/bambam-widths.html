@@ -485,6 +485,7 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
 #device article[data-orientation=matrix] .face{display:block}
 /* Keep the same SVG, transport and patch editor alive across rotations. */
 .patchBar,.patchName{display:contents}
+#sounds .s-actions button{white-space:nowrap;padding-inline:8px}
 #showStage,.stageOnly,#turnHint,#stageKeys,#playingValue{display:none}
 #showStage svg,.stageOnly svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9}
 @media screen{
@@ -534,6 +535,9 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
  .stage .toolbar label{margin:0 4px;color:#c5cfcd;font-weight:600}
  .stage #vol{accent-color:#efbf6b;width:clamp(70px,12vw,140px);margin:0;height:36px}
  .stage #expandStage{padding:0}
+ /* The scope already shows the tempo. Leave the room to the patch name. */
+ @media(max-width:1024px){.stage :is(#tempo,#exitStage svg){display:none}.stage #vol{width:70px}}
+ .stage .toolset>#oneShot{display:block;color:#ffd88d;white-space:nowrap;padding-inline:9px}
  .stage #exitStage{background:transparent}
  .stage .rack{grid-area:1/1;container-type:size;display:grid;place-items:center;overflow:hidden;padding:0;min-height:0;grid-template-columns:100%;grid-template-rows:100%}
  .stage #device,.stage #stageKeys{grid-area:1/1;width:100%;height:100%;width:min(100%,295cqh);height:min(100%,54cqw);display:block}
@@ -769,7 +773,7 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
  <button class="stageOnly" id="nextPatch" aria-label="Next patch">›</button></div>
 <button id="textureOpen" aria-haspopup="dialog">Texture</button><button id="strike">HIT</button><button id="repeat" aria-pressed="false">▶︎ Loop</button><label>VOL<input id="vol" type="range" min="0" max="100" value="28" aria-label="Monitor volume"></label>
 </div><div class="toolset">
-<button id="mono" aria-pressed="false">Mono</button><button id="reset">Reset</button><button id="link" aria-pressed="true">Fracas linked</button><button id="plugs" aria-pressed="false">Plug test</button><button id="zoom" aria-pressed="false">Enlarge</button><button id="print">Print 1:1</button>
+<button id="oneShot">↓ One shot</button><button id="mono" aria-pressed="false">Mono</button><button id="reset">Reset</button><button id="link" aria-pressed="true">Fracas linked</button><button id="plugs" aria-pressed="false">Plug test</button><button id="zoom" aria-pressed="false">Enlarge</button><button id="print">Print 1:1</button>
  <button class="stageOnly" id="expandStage" aria-label="Hide browser controls" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></button>
  <button class="stageOnly" id="exitStage" aria-label="Exit fullscreen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h5V2m6 0v5h5m0 6h-5v5m-6 0v-5H2"/></svg>Exit</button></div></div>
 <div class="studyOptions"><p id="scaleNote"></p>
@@ -831,6 +835,7 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
 <p>On Tune, turn encoder 4 for B Gap. Tap <b>Shift</b> at the lower left and the fourth readout turns amber for C Delay. Tap again or change pages to return. You can also hold Shift while turning. On every page the first three controls stay put. On Play, Shift + 4 recalls your fifth assignment.</p>
 <p>Press Loop to play or use the spacebar for one trigger. Switch between <b>Staggered · 10 mm</b> and <b>Grid · 11 mm</b> while a loop plays. On those nine-send layouts, try B Pre-fold, then reach across Dry C to Fold A. The staggered version opens the gap there from 6.64 to 9 mm. SAG and Time keep their 13 mm caps. Both layouts use 10 mm encoder caps. Print 1:1 follows your selection.</p>
 <p><b>Blend · two knobs per voice.</b> In Strips, all pots and encoders have 10 mm caps. The right column of each voice sits 4.5 mm higher. That leaves 9.1 mm between rows and 9.77 mm within each pair. Select a letter beside the screen to edit that voice. Follow the colour past Drive and Level to the two balances, then step right to the keys. ON switches the whole voice. FX beside it switches the processing. Turn Dry / Dist from dry through both to distortion only. Turn Fold / Grind from Fold through both to Grind. At noon both sides are full, which can get louder. These controls feed the shared processors. Tap FX for dry only and again to restore the mix. Press Play twice for the common trims in the former Dry slots. A mapped Dry trim controls the common trim in Blend.</p>
+<p><b>Download a one shot.</b> Tap ↓ One shot in the toolbar, or More → ↓ One shot on a phone. Step through the patches or turn any control, tap Hit, then Save WAV. You get the hit you last heard. Full level raises the peak to −1 dB. Use the ON keys to save one voice at a time.</p>
 <p><b>Texture.</b> Use Texture in the toolbar, or More → Texture on a phone. Choose one of <a href="?texture=1#guillotine">32 studies</a>, then tap Loop. A bypasses all five new stages at once. B restores your edits. Each On key toggles a single stage. Panel keeps your edited sound. Recall reloads the factory patch.</p>
 <p>Select C and press <b>Voice twice</b> for Material, Damping, Inharm and Vary. Press <b>Shape twice</b> for the noise filter, and use Shift + 4 for its sweep time. Press <b>Tune twice</b> for cross-modulation. On C’s <b>Side</b> page, Shift + 4 sets Air side. The two sine sources follow pitch. A audio and B audio use the actual voices at their own pitch.</p>
 <p><b>Stereo FX.</b> Use the fourth lever between SAG and Time, or the button below the panel. Press Side twice to set how much of each voice’s Spread and Widen reaches both distortion buses. SAG Link blends independent left and right gains toward a shared gain driven by the louder input on each bus. Try <a href="?stereo=1#chromium">Chromium</a> and sweep Link from 0 to 100%. Mono monitors the resulting centre. Presets 1–140 recall mono sends. New presets can also recall Stereo FX, FX Side and SAG Link.</p>
@@ -1154,7 +1159,7 @@ function soundBrowser({current,connect,pause,resume,load}){
      <button>Mono FX</button><button>Link 0%</button><button></button>
    </div>
   </div>
-  <div class="s-actions"><button id="s-hit">Hit</button><button id="s-loop" aria-pressed="false">Loop</button><button id="s-load">Load patch ↗︎</button></div>
+  <div class="s-actions"><button id="s-hit">Hit</button><button id="s-loop" aria-pressed="false">Loop</button><button id="s-load">Load patch ↗︎</button><button id="s-save" aria-label="Save as WAV">↓ WAV</button></div>
     <footer>Tap a sound to preview. Loading replaces your edits.</footer>
    </div>
  </div>`;
@@ -1293,6 +1298,11 @@ function preparePreview(patch){
  only.onclick=()=>{limited=!limited;filter()};
  loopBtn.onclick=()=>repeat?silence():listen(true);
  find('#s-hit').onclick=()=>listen(false);
+ find('#s-save').onclick=()=>{
+   const cut=trimOneShot({channels:[preview.left,preview.right],rate}),file=oneShotFile('BAMBAM',soundNames[chosen]);
+   if(!cut)return;
+   saveOneShot(cut,file,oneShot.full);find('footer').textContent='Saved '+file;
+ };
  find('#s-close').onclick=()=>popup.close();
  find('#s-load').onclick=()=>{load(chosen);popup.close()};
  popup.onclose=()=>{silence();if(interrupted)resume();interrupted=false};
@@ -3540,7 +3550,7 @@ const layers=['Punch','Bass','Texture'],letters='ABC',routeNames=['Direct','Fold
 const tones=['#ff815e','#ffcc57','#7cdcc2'], cool='#93d7e6',cream='#f1eddb';
 
 const wHP=n=>n*5.08-.3,H=128.5, ys=[21,43,65,87];
-let textureUI;
+let textureUI,oneShot;
 let preset=12,p,edit=1,linked=true,patched=false;
 const player=createPlayer(.005);
 let sound,audioCtx,master,running=false,mono=false,queued=0;
@@ -6269,6 +6279,7 @@ function choose(n){
  shafts??=slots.slice(pageSize).map(k=>position(k));
  $('#preset').value=n;$('#tempo').textContent=p.bpm+' BPM';
  drawFace();defaultHint();refresh();
+ if(oneShot?.open&&!running)hit();
 }
 let previousPage=-1;
 function activate(c,index,position){
@@ -6691,7 +6702,7 @@ function rebuild(resume=true){
  sound=renderMix(q,{stage:queued,previous:sound,captureLayers:true,cycle:running});
  queued=0;
  if(resume)begin(true);
- paintScreen();textureUI?.trace();
+ paintScreen();textureUI?.trace();oneShot?.sync();
 }
 // The player normally repeats one immutable AudioBuffer. Prepare the next
 // C strike off the UI thread, then swap buffers at a sample-clock boundary.
@@ -6757,7 +6768,7 @@ function begin(keep){
    variableLoop(player,master,linked?p:{...p,bypass:true,muteGrind:true},mono,next=>{
      if(p!==active||queued)return;
      if(!linked)p.textureHit=(p.textureHit||0)+1;
-     sound=next;paintScreen();textureUI?.trace();
+     sound=next;paintScreen();textureUI?.trace();oneShot?.sync();
    });
  }
 }
@@ -6817,7 +6828,7 @@ $('#repeat').onclick=$('#scopeLoop').onclick=()=>hit(true);
 $('#mono').onclick=e=>{
  mono=!mono;if(matrixActive())drawFace();e.currentTarget.setAttribute('aria-pressed',String(mono));
  if(queued)rebuild();
- else{begin(true);paintScreen()}
+ else{begin(true);paintScreen();oneShot?.sync()}
 };
 $('#plugs').onclick=e=>{patched=!patched;drawFace();defaultHint();e.currentTarget.setAttribute('aria-pressed',String(patched))};
 $('#zoom').onclick=e=>e.currentTarget.setAttribute('aria-pressed',String($('.rack').classList.toggle('zoomed')));
@@ -7215,5 +7226,202 @@ function initTextureLab(){
 
 initFullscreen();
 textureUI=initTextureLab();
+// Download mode, shared by BAMBAM and Forge. The page renders the sound.
+// This strip trims it, draws it, plays it and saves it as a WAV.
+// BAMBAM's build inserts this file. forge.html carries the same text, and
+// voices/prototypes/tests/forge-download.cjs checks that the two match.
+function trimOneShot({channels,rate}){
+ const n=channels[0].length,level=new Float32Array(n),ms=x=>Math.round(x*rate/1000);
+ let peak=0,start=0,end=n;
+ for(const c of channels)for(let i=0;i<n;i++){level[i]=Math.max(level[i],Math.abs(c[i]));peak=Math.max(peak,level[i])}
+ if(peak<.00001)return null;
+ // From 1 ms before the sound passes −60 dB to 10 ms after it falls below −72 dB.
+ while(level[start]<peak*.001)start++;
+ while(level[end-1]<peak*.00025)end--;
+ start=Math.max(0,start-ms(1));end=Math.min(n,end+ms(10));
+ const rise=start?ms(1):0,fall=Math.min(ms(5),end-start);
+ const cut=channels.map(c=>{
+  const x=c.slice(start,end);
+  for(let i=0;i<rise;i++)x[i]*=i/rise;
+  for(let i=0;i<fall;i++)x[x.length-1-i]*=i/fall;
+  return x;
+ });
+ // Two equal sides need only one channel.
+ const same=cut.length===2&&cut[0].every((x,i)=>x===cut[1][i]);
+ return {channels:same?[cut[0]]:cut,rate,peak};
+}
+function oneShotWav({channels,rate,peak},full){
+ const n=channels[0].length,width=2*channels.length,bytes=new Uint8Array(44+n*width),view=new DataView(bytes.buffer);
+ const tag=(at,s)=>[...s].forEach((c,i)=>{bytes[at+i]=c.charCodeAt(0)});
+ const u16=(at,x)=>view.setUint16(at,x,true),u32=(at,x)=>view.setUint32(at,x,true);
+ tag(0,'RIFF');u32(4,bytes.length-8);tag(8,'WAVEfmt ');u32(16,16);u16(20,1);u16(22,channels.length);
+ u32(24,rate);u32(28,rate*width);u16(32,width);u16(34,16);tag(36,'data');u32(40,n*width);
+ const gain=32767*(full?10**(-1/20)/peak:1);
+ channels.forEach((c,k)=>{
+  for(let i=0;i<n;i++)view.setInt16(44+i*width+2*k,Math.max(-32767,Math.min(32767,Math.round(c[i]*gain))),true);
+ });
+ return bytes;
+}
+const oneShotFile=(...parts)=>parts.join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/♯/g,'s').replace(/♭/g,'b')
+ .replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.wav';
+function saveOneShot(cut,file,full=true){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([oneShotWav(cut,full)],{type:'audio/wav'}));
+ a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+}
+// sound() returns {channels,rate}, null while it renders, or {live} when only a recording can catch it.
+// exact() can replace it in the file when the page shows something close, such as a loop.
+function downloadStrip({button,sound,exact=()=>null,name,hit,step,record,steppers=[],show,hide}){
+ const root=document.documentElement,el=document.createElement('section');
+ el.id='oneShotStrip';el.hidden=true;el.setAttribute('aria-label','Download a one shot');
+ el.innerHTML=`<style>
+#oneShotStrip{position:sticky;bottom:0;z-index:6;box-sizing:border-box;width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;
+ padding:8px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+ background:#171b1b;border-top:1px solid #797359;box-shadow:0 -4px 22px #0007;color:#f7f4ed;font:600 13px/1.2 -apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
+ -webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+#oneShotStrip[hidden]{display:none}
+#oneShotStrip :is(div,span){box-sizing:border-box;min-width:0}
+#oneShotStrip button{margin:0;min-width:40px;height:44px;min-height:0;padding:0 11px;border:1px solid #424749;border-radius:6px;background:#282c2e;color:#f7f4ed;font:inherit;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+#oneShotStrip button:active{background:#393f40}
+#oneShotStrip button:focus-visible{outline:2px solid #ffc664;outline-offset:1px}
+#oneShotStrip button:disabled{opacity:.45;cursor:default}
+#oneShotStrip .os-sound{display:flex;flex:1 1 230px;max-width:620px}
+#oneShotStrip .os-sound button{font:24px/1 Arial;padding:0;color:#ffd88d;border-radius:6px 0 0 6px}
+#oneShotStrip .os-sound button:last-child{border-radius:0 6px 6px 0}
+#oneShotStrip .os-wave{position:relative;flex:1;height:44px;background:#0e1414;border-block:1px solid #424749;overflow:hidden}
+#oneShotStrip canvas{position:absolute;inset:0;width:100%;height:100%}
+#oneShotStrip.busy canvas{opacity:.35}
+#oneShotStrip .os-wave :is(b,output){position:absolute;left:8px;right:8px;font-size:12px;line-height:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 0 3px #0e1414,0 0 3px #0e1414,0 0 5px #0e1414}
+#oneShotStrip .os-wave b{top:4px}
+#oneShotStrip .os-wave output{bottom:4px;color:#a6cfc6;font-weight:500}
+#oneShotStrip :is(.os-set,.os-do){display:flex;gap:6px}
+#oneShotStrip .os-set:empty{display:none}
+#oneShotStrip .os-step{display:flex}
+#oneShotStrip .os-step button{min-width:36px;padding:0;font-size:19px;font-weight:400;border-radius:6px 0 0 6px}
+#oneShotStrip .os-step button:last-child{border-radius:0 6px 6px 0}
+#oneShotStrip .os-step span{display:grid;align-content:center;justify-items:center;width:52px;height:44px;white-space:nowrap;font-size:13px;border-block:1px solid #424749;background:#1e2324;font-variant-numeric:tabular-nums}
+#oneShotStrip small{font-size:9.5px;letter-spacing:.05em;color:#a9b3b1;text-transform:uppercase}
+#oneShotStrip .os-full[aria-pressed=true]{color:#94dcc8;border-color:#4b7c70;background:#17342f}
+#oneShotStrip .os-save{background:#f2c168;border-color:#f2c168;color:#241d12;font-weight:700}
+#oneShotStrip .os-save:active{background:#ffd88d}
+#oneShotStrip .os-close{font-size:20px;font-weight:400;padding:0}
+@media(max-width:700px){#oneShotStrip:has(.os-step) .os-sound{flex-basis:100%;max-width:none}#oneShotStrip button{padding-inline:9px}}
+@media(max-width:520px){#oneShotStrip .os-sound{flex-basis:100%}}
+@media(max-width:420px){#oneShotStrip .os-set .os-step{flex:1}#oneShotStrip .os-step span{flex:1}#oneShotStrip .os-set{flex:1 0 100%}}
+@media(min-width:560px){#oneShotStrip:not(:has(.os-step)){flex-wrap:nowrap}}
+@media(max-height:540px) and (min-width:701px){#oneShotStrip{flex-wrap:nowrap;gap:6px;padding-top:5px;padding-bottom:max(5px,env(safe-area-inset-bottom))}
+ #oneShotStrip button,#oneShotStrip .os-wave,#oneShotStrip .os-step span{height:42px}#oneShotStrip button{padding-inline:8px}#oneShotStrip .os-step button{min-width:34px}#oneShotStrip .os-sound{flex-basis:130px}}
+/* Fullscreen: the panel gives up the height of the strip and stays whole. */
+@media screen{
+ .oneShot.stage main{height:calc(100vh - var(--strip));height:calc(100dvh - var(--strip));padding-bottom:0}
+ .stage #oneShotStrip{position:fixed;left:0}
+ .oneShot.fullRack .rackMode main{height:calc(100% - var(--strip));padding-bottom:0}
+ .fullRack #oneShotStrip{position:relative}
+}
+@media print{#oneShotStrip{display:none}}
+</style>
+<div class="os-sound"><button aria-label="Previous sound">‹</button><div class="os-wave"><canvas width="900" height="88" aria-hidden="true"></canvas><b></b><output></output></div><button aria-label="Next sound">›</button></div>
+<div class="os-set"></div>
+<div class="os-do"><button class="os-full" aria-pressed="true" title="Raise the peak to −1 dB. Off keeps the level you hear.">Full level</button><button class="os-hit">Hit</button><button class="os-save">↓ Save WAV</button><button class="os-close" aria-label="Close download mode">×</button></div>`;
+ document.querySelector('main').after(el);
+ const $=s=>el.querySelector(s),[prev,next]=el.querySelectorAll('.os-sound button');
+ const canvas=$('canvas'),full=$('.os-full'),save=$('.os-save'),read=$('output');
+ let cut=null,live=false,waiting=false,notice=0;
+ const values=steppers.map(({label,value,step})=>{
+  const group=document.createElement('div');group.className='os-step';group.setAttribute('role','group');group.setAttribute('aria-label',label);
+  group.innerHTML=`<button aria-label="${label} down">−</button><span><small>${label}</small><b></b></span><button aria-label="${label} up">+</button>`;
+  const [down,up]=group.querySelectorAll('button');
+  down.onclick=()=>step(-1);up.onclick=()=>step(1);
+  $('.os-set').append(group);
+  return ()=>{group.querySelector('b').textContent=value()};
+ });
+ function draw(){
+  const c=canvas.getContext('2d'),{width:w,height:h}=canvas;
+  c.clearRect(0,0,w,h);if(!cut)return;
+  c.fillStyle='#94713a';
+  const n=cut.channels[0].length;
+  for(let x=0;x<w;x++){
+   let lo=0,hi=0;
+   for(let i=Math.floor(x*n/w),to=Math.max(i+1,Math.floor((x+1)*n/w));i<to&&i<n;i++)
+    for(const k of cut.channels){lo=Math.min(lo,k[i]);hi=Math.max(hi,k[i])}
+   const scale=.47*h/cut.peak;
+   c.fillRect(x,h/2-hi*scale,1,Math.max(1.5,(hi-lo)*scale));
+  }
+ }
+ function write(){
+  clearTimeout(notice);
+  read.textContent=live||(cut?(cut.channels[0].length/cut.rate).toFixed(2)+' s · '+(cut.channels.length===2?'Stereo':'Mono'):
+   el.classList.contains('busy')?'Rendering…':'Silent');
+ }
+ function store(){
+  const file=name().file,better=exact();
+  waiting=false;saveOneShot(better?trimOneShot(better):cut,file,full.getAttribute('aria-pressed')==='true');
+  read.textContent='Saved '+file;clearTimeout(notice);notice=setTimeout(write,2600);
+ }
+ function sync(){
+  if(el.hidden)return;
+  const now=sound();
+  live=now?.live||'';
+  el.classList.toggle('busy',!now);
+  if(now)cut=live?null:trimOneShot(now);
+  $('.os-wave b').textContent=name().title;
+  for(const v of values)v();
+  save.textContent=live?'Record hit':'↓ Save WAV';
+  save.disabled=!!now&&!live&&!cut;
+  full.disabled=!!live;
+  draw();write();
+  if(waiting&&now){if(cut)store();else waiting=false}
+ }
+ const measure=()=>root.style.setProperty('--strip',el.offsetHeight+'px');
+ new ResizeObserver(measure).observe(el);
+ function toggle(on=el.hidden){
+  if(on===!el.hidden)return;
+  if(on)show?.();
+  el.hidden=!on;root.classList.toggle('oneShot',on);button.setAttribute('aria-pressed',String(on));
+  measure();waiting=false;
+  if(on)sync();else hide?.();
+ }
+ button.setAttribute('aria-pressed','false');
+ button.onclick=()=>toggle();
+ prev.onclick=()=>step(-1);next.onclick=()=>step(1);
+ $('.os-hit').onclick=()=>hit();
+ $('.os-close').onclick=()=>{toggle(false);button.focus()};
+ full.onclick=()=>full.setAttribute('aria-pressed',String(full.getAttribute('aria-pressed')!=='true'));
+ save.onclick=()=>{
+  if(live)record();
+  else if(el.classList.contains('busy'))waiting=true;
+  else if(cut)store();
+ };
+ el.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();toggle(false);button.focus()}
+ });
+ return {sync,toggle,get open(){return !el.hidden},get full(){return full.getAttribute('aria-pressed')==='true'}};
+}
+// Download mode. The strip holds the hit on the scope: the last one heard or edited.
+// Name a single voice, so a kick and its texture can be saved separately.
+function takeName(){
+ const heard=q=>[...letters].filter((_,i)=>q.on[i]&&q['abc'[i]][4]&&(q.solo<0||q.solo===i)).join('');
+ const voices=heard(p);
+ return voices===heard(reference(preset))?'':voices.split('').join('+');
+}
+oneShot=downloadStrip({
+ button:$('#oneShot'),
+ sound:()=>queued||!sound?null:{channels:mono?[sound.audio]:[sound.left,sound.right],rate},
+ // A loop can cut a long texture at the beat. The file keeps its tail.
+ exact(){
+  if(!sound.cycle)return null;
+  const hit=renderMix(linked?p:{...p,bypass:true,muteGrind:true});
+  return {channels:mono?[hit.audio]:[hit.left,hit.right],rate};
+ },
+ name:()=>({title:[p.name,takeName()].filter(Boolean).join(' · '),file:oneShotFile('BAMBAM',p.name,takeName())}),
+ hit:()=>{if(running)stop();hit()},
+ step:d=>choose((preset+soundNames.length+d)%soundNames.length),
+ // One shots never loop. Keep the hit that was playing.
+ show:()=>{if(running)stop()}
+});
+$('#oneShot').addEventListener('click',()=>{
+ if(oneShot.open&&document.documentElement.classList.contains('stageMenu'))$('#stageMore').click();
+});
+if(new URLSearchParams(location.search).get('download')==='1')oneShot.toggle(true);
 </script>
 </body></html>

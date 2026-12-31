@@ -143,6 +143,7 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
 #device article[data-orientation=matrix] .face{display:block}
 /* Keep the same SVG, transport and patch editor alive across rotations. */
 .patchBar,.patchName{display:contents}
+#sounds .s-actions button{white-space:nowrap;padding-inline:8px}
 #showStage,.stageOnly,#turnHint,#stageKeys,#playingValue{display:none}
 #showStage svg,.stageOnly svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9}
 @media screen{
@@ -192,6 +193,9 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
  .stage .toolbar label{margin:0 4px;color:#c5cfcd;font-weight:600}
  .stage #vol{accent-color:#efbf6b;width:clamp(70px,12vw,140px);margin:0;height:36px}
  .stage #expandStage{padding:0}
+ /* The scope already shows the tempo. Leave the room to the patch name. */
+ @media(max-width:1024px){.stage :is(#tempo,#exitStage svg){display:none}.stage #vol{width:70px}}
+ .stage .toolset>#oneShot{display:block;color:#ffd88d;white-space:nowrap;padding-inline:9px}
  .stage #exitStage{background:transparent}
  .stage .rack{grid-area:1/1;container-type:size;display:grid;place-items:center;overflow:hidden;padding:0;min-height:0;grid-template-columns:100%;grid-template-rows:100%}
  .stage #device,.stage #stageKeys{grid-area:1/1;width:100%;height:100%;width:min(100%,295cqh);height:min(100%,54cqw);display:block}
