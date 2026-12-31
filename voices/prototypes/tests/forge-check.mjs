@@ -95,7 +95,7 @@ for(const d of [.001,.03,.17,.42]){
  assert(cycle(-100)[128]>cycle(0)[128]);
 }
 const bite=from(19);
-assert.deepEqual(bite.cv.slice(PD_A),[4,2]);
+assert.deepEqual(bite.cv.slice(PD_A,PD_B+1),[4,2]);
 const sweep=capture(bite);
 bite.cv.fill(0);
 assert(!equal(capture(bite)[0],sweep[0]));
@@ -187,7 +187,7 @@ for(let i=0;i<22;i++){
 }
 console.log('22 controls · six bypasses · unchanged sub over 1,200 live blocks');
 // Provide each optional control with a signal. In particular Phase needs a second gate.
-const extra=from(7);extra.external=3;extra.knobs[24]=68;
+const extra=from(7);extra.external=3;extra.wiring.ab=2;extra.knobs[27]=57;extra.knobs[24]=68;
 const before=capture(extra,44000);
 for(let i=22;i<control.length;i++){
  const p=structuredClone(extra),[,lo,hi]=control[i];
@@ -284,8 +284,8 @@ for(const {score:s} of all){
   end=start+len;
  }
 }
-assert.equal(recipes.length,152);
-assert.equal(new Set(recipes.map(r=>r[0])).size,152);
+assert.equal(recipes.length,160);
+assert.equal(new Set(recipes.map(r=>r[0])).size,160);
 const slugs=recipes.map(r=>r[5].slug).filter(Boolean);
 assert.equal(new Set(slugs).size,slugs.length,'Listening links must be unique');
 const factory=recipes.map((_,i)=>from(i));
@@ -297,7 +297,7 @@ for(const [i,p] of factory.entries()){
 }
 for(const j of cvDestinations)assert(factory.some(p=>p.cv[j]),control[j][0]);
 for(const j of control.keys())assert(factory.some(p=>p.knobs[j]!==factory[0].knobs[j]),control[j][0]);
-console.log('All 22,952 ordered patch loads match · all 47 controls and 38 CV destinations used');
+console.log('All 25,440 ordered patch loads match · all 48 controls and 39 CV destinations used');
 let max=0,worstTP=-Infinity,count=0;
 for(let i=0;i<recipes.length;i++){
  const p=from(i);
@@ -423,7 +423,7 @@ if(scan||process.argv.includes('--write')){
 const sampler=['underpass','vespers','pressure-valve','launch-rail','two-tone','glass-floor',
  'high-water','arc-flash','solvent','water-tower','talkback','black-box'];
 const harmonySampler=['iron-fifth','neon-rain','double-spring','relay-chatter','four-hands','stretch-marks'];
-assert.equal(extended.size,124);
+assert.equal(extended.size,132);
 assert.equal(demos.size,8);
 const audio=new Set(),clips=new Map();
 for(const [slug,p] of extended){
@@ -442,7 +442,7 @@ for(const [slug,p] of extended){
   }
  }
 }
-assert.equal(audio.size,124);
+assert.equal(audio.size,132);
 if(clips.size)for(const [list,name] of [[sampler,'128'],[harmonySampler,'harmony']]){
  const gap=Math.round(.12*SR);
  const mix=new Float32Array(list.reduce((n,slug)=>n+clips.get(slug).length+gap,0)-gap);

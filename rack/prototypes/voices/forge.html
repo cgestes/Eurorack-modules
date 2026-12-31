@@ -379,7 +379,7 @@ button.lane:focus-visible{outline-offset:-2px}
 #face svg{display:block;overflow:visible}
 #mixStrip,#controls{display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}
 #controls{grid-template-columns:repeat(8,minmax(0,1fr))}
-#wavePlot{grid-column:span 3;width:100%;height:auto;align-self:center;border-radius:4px;background:#061214}
+#wavePlot{grid-column:span 2;width:100%;height:auto;align-self:center;border-radius:4px;background:#061214}
 #bankColumn{display:grid;grid-template-rows:1fr 1fr}
 #bankColumn .cell{padding:2px}
 #bankColumn .bankButton{width:93%;min-height:26px;font:700 clamp(12px,1.8cqw,18px)/1.2 var(--din);background:#121719;border:1px solid #485050;border-radius:4px}
@@ -532,14 +532,18 @@ button.lane:focus-visible{outline-offset:-2px}
 #rackIO .xFoot{padding-bottom:6px;gap:6px;flex-wrap:wrap}
 #scopeDialog{width:min(95vw,1100px,131vh);max-width:97vw;padding:15px}
 #scopeLarge{margin:12px 0;touch-action:none;cursor:crosshair}
-#scopeDialog.routing{width:min(95vw,1100px,calc((100vh - 264px)*1.75));min-width:min(95vw,480px)}
+#scopeDialog.routing{width:min(95vw,1100px,calc((100vh - 315px)*1.75));min-width:min(95vw,480px)}
 #scopeDialog.routing #scopeLarge{cursor:default;touch-action:pan-y}
 #scopeDialog.routing #routeBar{margin:0 0 12px}
 @media(min-width:650px) and (max-height:635px){
- #scopeDialog.routing[open]{display:grid;grid-template-columns:1fr minmax(292px,35%);width:min(96vw,1080px);padding:10px;gap:8px 14px;align-items:center}
+ #scopeDialog.routing[open]{display:grid;grid-template-columns:1fr minmax(292px,35%);width:min(96vw,1080px);padding:6px;gap:5px 14px;align-items:center}
  #scopeDialog.routing #scopeLarge{grid-area:1/1/4/2;margin:0}
  #scopeDialog.routing #routeBar{margin:0}
  #scopeDialog.routing .toolKeys{gap:4px}
+ #scopeDialog.routing #routeBar>div{padding:4px;gap:3px}
+ #scopeDialog.routing #routeBar button{padding:4px 2px}
+ #scopeDialog.routing #measure{display:none}
+ #scopeDialog.routing .toolKeys button{padding:5px 6px}
 }
 #measure{font:12px var(--mono);color:#89ead5}
 #options select{padding:7px;grid-column:span 2}
@@ -708,7 +712,7 @@ button.lane:focus-visible{outline-offset:-2px}
 /* Direct selectors shared by the enlarged screen, graph and editor. */
 #routeBar{container-type:inline-size;margin:0 0 10px;border:1px solid #44484a;border-radius:8px;background:#191d1f}
 .flowMode #routeBar{margin:0;border-radius:0;border-block:0}
-#routeBar>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;padding:10px 14px}
+#routeBar>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;padding:10px 14px}
 #routeBar section{display:flex;align-items:center;gap:8px;min-width:0}
 #routeBar strong{font:700 12px var(--mono);letter-spacing:.06em;color:var(--lamp)}
 #routeBar .modePair{flex:1}
@@ -1034,6 +1038,11 @@ button.lane:focus-visible{outline-offset:-2px}
      <select id="choke" aria-label="Choke source"><option>Manual</option><option>Kick hits</option><option>Note gates</option><option>Steps</option></select>
      <button id="chokeNow" title="Clear both resonator tails">Choke now</button>
     </div>
+    <div class="socket"><label for="bpitch"><i></i>B V/OCT</label><select id="bpitch"></select></div>
+    <div class="socket"><label for="syncIn"><i></i>SYNC</label><select id="syncIn"></select></div>
+    <div class="socket"><label for="extPm"><i></i>EXT PM</label><select id="extPm"></select></div>
+    <div class="socket"><label for="resIn"><i></i>RES IN</label><select id="resIn"></select></div>
+    <div class="socket"><label for="tapOut">MONITOR</label><select id="tapOut"></select></div>
    </div>
    <div class="xFoot">
     <span id="extInfo" role="status"></span>
@@ -1296,15 +1305,16 @@ const scenes=[
  {name:'One shot',once:true,bpm:150,key:29,patch:0,oct:0,kick:[0],notes:[[0,2,0]]}
 ];
 function svf(){
- let s1=0,s2=0,a1=0,a2=0,a3=0,k=1;
+ let s1=0,s2=0,a1=0,a2=0,a3=0,k=1,vBand=0;
  return {
+  band:()=>vBand,
   set(freq,q=.7071){
    const g=Math.tan(Math.PI*freq/SR);
    k=1/q;a1=1/(1+g*(g+k));a2=g*a1;a3=g*a2;
   },
   tick(x,mode){
    const v=x-s2,b=a1*s1+a2*v,l=s2+a2*s1+a3*v;
-   s1=2*b-s1;s2=2*l-s2;
+   s1=2*b-s1;s2=2*l-s2;vBand=k*b;
    if(mode==='low')return l;
    if(mode==='band')return k*b;
    if(mode==='notch')return x-k*b;
@@ -1479,7 +1489,7 @@ function wav(samples){
 // Control positions, in stable storage order. A value in a patch is always a physical control.
 const ratios=[.5,.75,1,1.25,4/3,1.5,1.75,2,2.5,3,3.5,4,4.5,5,6,7,8];
 const stack=[1,3,5];
-const SHAPE_B=41,PM_WAVE=42,BANK_A=43,BANK_B=44,PD_A=45,PD_B=46;
+const SHAPE_B=41,PM_WAVE=42,BANK_A=43,BANK_B=44,PD_A=45,PD_B=46,FOLD=47;
 const control=[
  ['SHAPE A',0,100,'Waveform of A after phase modulation, before its fader and the ring product'],
  ['B RATIO',0,ratios.length-1,'Set B relative to the carrier'],
@@ -1501,7 +1511,7 @@ const control=[
  ['GAP',0,36,'Separate the filter bands in semitones'],
  ['BANDS',-24,24,'Gain for both bands when linked, or the lower band when split'],
  ['Q',0,100,'Narrow both filter bands'],
- ['DRIVE',0,100,'Saturate before the delays, before EQ or after EQ, according to the Drive switch'],
+ ['DRIVE',0,100,'Saturate before the delays, before Tone or after Tone, according to the Drive switch'],
  ['SUB',0,100,'Level of the clean sine, independent of the upper sound'],
  // Expansion. Keep original indices intact for patches and CV assignments.
  ['NOISE',0,100,'Set the level of coloured noise sent to Excite, A phase or the delays only'],
@@ -1509,7 +1519,7 @@ const control=[
  ['LENGTH',0,100,'Noise decay after each note. Turn fully up to sustain for the whole gate'],
  ['C RATIO',25,800,'Pitch of sine C relative to A, in hundredths of the ratio'],
  ['C → B',0,100,'Second phase depth. Mod selects C → B, C → A or the previous sample of A → B'],
- ['A × B',0,100,'Level of the ring product taken before the A and B faders'],
+ ['AB',0,100,'Level of Ring, Difference or Fold taken before the A and B faders'],
  ['SELF PM',-100,100,'Return the previous sample of the filtered upper path into the phase of A'],
  ['PHASE',0,1,'Reset A, B and C on each new gate or let them run freely'],
  ['BEND TIME',5,300,'Pitch bend decay time after each gate'],
@@ -1521,18 +1531,19 @@ const control=[
  ['HIGH GAIN',-24,24,'Gain of the upper EQ band when split. Turning this control splits the bands'],
  ['EXT LEVEL',0,100,'External input before the resonators, EQ and drive'],
  ['A LEVEL',0,100,'Direct level of A. The A × B product remains available at zero'],
- ['RING MIX',0,1,'Add A × B independently, or fade A and B out as their product comes up'],
+ ['AB MIX',0,1,'Add AB independently or fade the direct pair out as AB comes up'],
  ['R1 LEVEL',0,100,'First delay return level before Wet. Regen stays independent'],
  ['SHAPE B',0,100,'Waveform of B before its fader. Also feeds A × B and PM Wave'],
  ['PM WAVE',0,100,'Blend the sine of B into shaped B for phase modulation of A. PM Index sets the depth'],
  ['BANK A',0,4,'Choose a bank for A. Shape A and its CV scan the selected bank'],
  ['BANK B',0,4,'Choose a bank for B. Shape B also feeds the product and PM Wave'],
  ['PD A',-100,100,'Phase distortion after A’s phase inputs. From a sine, turn left for square-like tones or right for saw-like tones'],
- ['PD B',-100,100,'Phase distortion of B feeds its fader, A × B and the shaped end of PM Wave. The sine end stays clean']
+ ['PD B',-100,100,'Phase distortion of B feeds its fader, A × B and the shaped end of PM Wave. The sine end stays clean'],
+ ['FOLD',0,100,'Drive the folded sum of A and B from 1× to 6× before the AB fader']
 ];
 const expansion=[0,60,100,200,0,0,0,0, 57,0,700,62,0,0,0,45];
 // Upgrade the former R1/R2 crossfade to two returns. Mirror legacy automation too.
-function defaultWiring(){return {mod:0,ring:0,drive:2,noise:0}}
+function defaultWiring(){return {mod:0,ring:0,drive:2,noise:0,ab:0,tone:0}}
 function upgradeSound(a){
  if(a.knobs.length===22){
   a.knobs.push(...expansion);
@@ -1559,6 +1570,9 @@ function upgradeSound(a){
   a.knobs.push(0,0);
   a.cv?.push(0,0);a.depth?.push(35,35);
  }
+ if(a.knobs.length===47){
+  a.knobs.push(50);a.cv?.push(0);a.depth?.push(35);
+ }
  return a;
 }
 const init=upgradeSound({knobs:[86,2,0,0,0,0,0,0, 0,0,80,0, 0,62,34,0, 43,16,0,40,0,68]}).knobs;
@@ -1568,6 +1582,7 @@ const switches=[5,6,29,31,35,39,BANK_A,BANK_B];
 // Meter order follows the channel strip, independent of the stored control indices.
 const channelIds=[38,4,27,22,11,37,21,40,34];
 const cvDestinations=control.map((_,i)=>i).filter(i=>i!==1&&!switches.includes(i));
+const cutoffHz=k=>50*240**(k/100),vcfQ=k=>.58*2**(k/9.2);
 const focusHz=k=>180*2**(k/25);
 const qOf=k=>.65*2**(k/23);
 const detune=k=>.006*k*k;
@@ -1581,7 +1596,9 @@ const chords=[
 const harmonyDefaults=()=>({musical:false,chord:0,inversion:0,voicing:0,stretch:100,custom:[0,3,7,10,14],count:4});
 const envelopeDefaults=()=>({kind:0,trigger:0,attack:4,decay:180,sustain:45,release:240,curve:0});
 const lfoDefaults=()=>({shape:0,sync:1,beats:1,hz:2,phase:0,reset:0,skew:50});
-const motionDefaults=()=>({amp:0,env:[envelopeDefaults(),{...envelopeDefaults(),kind:1,attack:60,decay:350}],
+// Unassigned VCAs follow the original common envelope, including in saved patches.
+const vcaSource=(m,i)=>m.vca?.[i]??m.amp;
+const motionDefaults=()=>({amp:0,vca:null,env:[envelopeDefaults(),{...envelopeDefaults(),kind:1,attack:60,decay:350}],
  lfo:[lfoDefaults(),{...lfoDefaults(),shape:1,beats:4,hz:.35}],
  inputs:['chord','inversion',7,'interval'].map(dest=>({src:0,dest,depth:35,volts:0}))});
 const pairCount=(p,id)=>id===10?p.harmony.count:id?chords[id][1].length:stack[p.knobs[6]];
@@ -1625,11 +1642,11 @@ function slowOsc(seed){
  };
 }
 function patch(){
- return {harmony:harmonyDefaults(),motion:motionDefaults(),wiring:defaultWiring(),knobs:init.slice(),cv:Array(control.length).fill(0),depth:Array(control.length).fill(35),
+ return {inlets:{pitch:null,pm:0,sync:0,res:0},harmony:harmonyDefaults(),motion:motionDefaults(),wiring:defaultWiring(),knobs:init.slice(),cv:Array(control.length).fill(0),depth:Array(control.length).fill(35),
   trim:0,scene:0,external:0,choke:0,hold:false,root:false,gateMode:0,drums:1,kickLevel:85,monitor:0,rate:2,exciter:0,muted:Array(6).fill(false)};
 }
 const tapNames=['Osc','Excite','Ring','Bands','Upper','Sub'];
-const listenNames=['Rack','Voice',...tapNames];
+const listenNames=['Rack','Voice',...tapNames,'Raw A','Raw B','Res Out','AB'];
 const soft=v=>Math.abs(v)<.77?v:Math.sign(v)*(.77+.105*Math.tanh((Math.abs(v)-.77)/.105));
 function backing(scene,s=scenes[scene],sample=null){
  const step=SR*15/s.bpm,n=Math.round(step*32);
@@ -1704,7 +1721,7 @@ function engine(settings,bank,observe){
   }
  }
  let inputMidi=s.key;
- const k=Float64Array.from(p.knobs),routes=new Float64Array(8),target=new Float64Array(8);
+ const k=Float64Array.from(p.knobs),routes=new Float64Array(12),target=new Float64Array(12);
  const on=Float64Array.from(p.muted,m=>m?0:1);
  const lastA=new Float64Array(5);
  const pc=new Float64Array(5),pa=new Float64Array(5),pb=new Float64Array(5),inc=new Float64Array(5);
@@ -1717,7 +1734,11 @@ function engine(settings,bank,observe){
  let ratio=bRatio(p)*2**(k[2]/1200),bend=1,pm=0,norm=1,delay=0,regen=0,damp=0;
  let gain=10**(p.trim/20),f1=0,f2=0,eq=0,trim=1,sat=1,driveMakeup=1,duck=p.drums?1:0;
  const taps=new Float64Array(6),scope=new Float32Array(6*128);
- const line2=comb(),colour=svf();
+ const line2=comb(),colour=svf(),vcf=svf();
+ const amps=new Float64Array(4),diffDC=new Float64Array(5);
+ let lastSync=0,mode=0,compensation=1,externalPM=+!!p.inlets.pm,externalRes=+!!p.inlets.res;
+ // In the simulator each independent socket can take the EXT bus, the short kick or a local probe.
+ function inlet(src,ext,test){return src===1?ext:src===2?B.short[at]:src===3?test:0}
  let ptr=0,delay2=0,eq2=0,noiseEnv=1,noiseSeed=431,polarity=1-2*p.knobs[31];
  let previousUpper=0,previousEcho=0,previousOsc=0,echoTail=0,oscTail=0,echoFade=0,oscFade=0;
  const levels=new Float32Array(channelIds.length);
@@ -1742,32 +1763,34 @@ function engine(settings,bank,observe){
    target[4]=1;
    target[5]=+(p.monitor===1||p.drums!==2);
    if(p.monitor===0&&p.drums)target[5+p.drums]=p.kickLevel/100;
-  }else target[p.monitor-2]=1;
+  }else target[p.monitor<8?p.monitor-2:p.monitor]=1;
  }
  // Interpolate the two alternative sends of each switch over 5 ms.
  // The third send is the remainder. Static routing costs no ramp updates.
- const [C_TO_A,A_TO_B,SERIES,CROSS,PRE,MID,NOISE_PM,NOISE_WET]=[0,1,2,3,4,5,6,7];
- const mix=new Float64Array(8),dest=new Float64Array(8);
+ const [C_TO_A,A_TO_B,SERIES,CROSS,PRE,MID,NOISE_PM,NOISE_WET,DIFF,FOLDED,THRU,VCF]=[0,1,2,3,4,5,6,7,8,9,10,11];
+ const mix=new Float64Array(12),dest=new Float64Array(12);
  // Each key owns a send pair and an independent 5 ms transition. Changing
  // another key during that window must not restart the first transition.
- const ramps=new Uint16Array(4),stepCount=Math.round(SR*.005);
+ const ramps=new Uint16Array(6),stepCount=Math.round(SR*.005);
  let moving=false;
- const routePeaks=new Float32Array(4);
+ const routePeaks=new Float32Array(6);
  function setPair(i,x,y){
   if(dest[i]===+x&&dest[i+1]===+y)return;
   dest[i]=+x;dest[i+1]=+y;
   ramps[i>>1]=stepCount;moving=true;
  }
  function connect(){
-  const {mod,ring,drive,noise}=p.wiring||defaultWiring();
+  const {mod,ring,drive,noise,ab,tone}=p.wiring||defaultWiring();
   setPair(C_TO_A,mod===1,mod===2);
   setPair(SERIES,ring===1,ring===2);
   setPair(PRE,drive===0,drive===1);
   setPair(NOISE_PM,noise===1,noise===2);
+  setPair(DIFF,ab===1,ab===2);
+  setPair(THRU,tone===1,tone===2);
  }
  function moveSends(){
   moving=false;
-  for(let j=0;j<4;j++){
+  for(let j=0;j<ramps.length;j++){
    const left=ramps[j],i=2*j;
    if(!left)continue;
    if(left===1){
@@ -1830,7 +1853,10 @@ function engine(settings,bank,observe){
    inc[j]=Math.min(.42,aHz*bend*2**((offsets[j]*spread+100*pitches[j])/1200)/SR);
   }
   norm=1/(sum**.62);
-  ratio+=.05*(bRatio(p)*2**((k[2]+100*interval)/1200)-ratio);
+  // B V/oct breaks the note normal. Tune, bend, chord offsets, ratio and fine remain shared offsets.
+  const independent=p.inlets.pitch==null?0:p.inlets.pitch-note;
+  const tuned=bRatio(p)*2**((k[2]+100*(interval+independent))/1200);
+  ratio=rise&&p.inlets.pitch!=null?tuned:ratio+.05*(tuned-ratio);
   pm=k[3]*.0118*on[0];
   const fund=clip(aHz*2**(k[12]/12),26,5000);
   damp=.93-.84*k[14]/100;
@@ -1841,6 +1867,10 @@ function engine(settings,bank,observe){
   regen=.996*k[13]/100*polarity;
   colour.set(noiseHz(k[23]),1.35);
   noiseEnv=k[24]>=99.95?1:Math.exp(-age*1000/noiseMs(k[24]));
+  mode=k[18]/24;
+  const resonance=vcfQ(k[17]);
+  compensation=1/Math.sqrt(Math.max(1,resonance));
+  vcf.set(cutoffHz(k[16]),resonance);
   const f=focusHz(k[16]),sep=2**(k[17]/24),q=qOf(k[19]);
   f1=f/sep;f2=f*sep;
   band1.set(f1,q);band2.set(f2,q);
@@ -1869,21 +1899,42 @@ function engine(settings,bank,observe){
    noiseSeed=(Math.imul(noiseSeed,1664525)+1013904223)>>>0;
    const noise=colour.tick(noiseSeed/2147483648-1,'band')*amplitude*noiseEnv*k[22]*.014;
    const noisePM=mix[NOISE_PM]*noise*5/TAU;
-   let raw=0,sumA=0,sumB=0,sumProduct=0;
+   let ext=0;
+   if(p.external===1)ext=B.short[at];
+   else if(p.external===2)ext=B.full[at];
+   else if(p.external===3)ext=.5*saw(phase(at*Math.round(110*B.n/SR)/B.n),110/SR);
+   else if(p.external===4&&B.sample?.length)ext=B.sample[at%B.sample.length];
+   else if(p.external===5&&live)ext=clip(live[j],-1,1);
+   if(s.once&&p.external>=3)ext*=env;
+   extPeak=Math.max(extPeak,Math.abs(ext));
+   const m=p.motion,io=p.inlets;
+   for(let v=0;v<4;v++){
+    const src=vcaSource(m,v);
+    if(!m.vca)amps[v]=amplitude;
+    else amps[v]+=.045*((src===3?1:src?source[5+src]:env)-amps[v]);
+   }
+   externalPM+=.012*(+!!io.pm-externalPM);
+   externalRes+=.012*(+!!io.res-externalRes);
+   const externalMod=inlet(io.pm,ext,io.pm===3?Math.sin(TAU*total*163/SR):0);
+   const clock=inlet(io.sync,ext,+(total%545<12));
+   const restart=clock>.08&&lastSync<=.08;
+   lastSync=clock;
+   let raw=0,sumA=0,sumB=0,sumProduct=0,rawA=0,rawB=0,operator=0;
    const shapeA=k[0]*.01,shapeB=k[SHAPE_B]*.01,waveMix=k[PM_WAVE]*.01;
    const alevel=k[38]*.01,blevel=k[4]*.01*on[0];
    const product=k[27]*.01*on[0],fade=product*k[39];
    for(let i=0;i<5;i++){
     const da=inc[i],db=Math.min(.42,da*ratio);
     let a=pa[i]+da,b=pb[i]+db;
-    if(a>=1){a-=1;if(p.knobs[5])b=a/da*db}
+    if(restart){a=0;if(p.knobs[5])b=0}
+    else if(a>=1){a-=1;if(p.knobs[5])b=a/da*db}
     pa[i]=a;pb[i]=phase(b);
     pc[i]=phase(pc[i]+Math.min(.42,da*k[25]*.01));
     if(enabled[i]<.000001)continue;
     let bPhase=pb[i],extra=noisePM;
     if(k[26]>.0001){
      const depth=k[26]*.05;
-     const c=mix[A_TO_B]===1?0:Math.sin(TAU*pc[i]);
+     const c=mix[A_TO_B]===1?0:Math.sin(TAU*pc[i])*(1-externalPM)+externalMod*externalPM;
      // Reciprocal PM reads A one sample late, before the A fader.
      const bInput=c*(1-mix[C_TO_A]-mix[A_TO_B])+lastA[i]*mix[A_TO_B];
      bPhase=phase(bPhase+depth*bInput/TAU);
@@ -1896,16 +1947,28 @@ function engine(settings,bank,observe){
     const modPhase=phase(a+pm*pmSource(sine,modulator,waveMix)+previousUpper*k[28]*.008+extra);
     const carrier=waveA.wave(modPhase,da,shapeA,k[PD_A]);
     lastA[i]=carrier;
-    // Both direct levels act after modulation and the product tap.
-    const aOut=alevel*carrier,bOut=blevel*modulator;
-    const dry=aOut+bOut,rm=2*carrier*modulator;
+    // Raw sockets take the centre pair after PM and PD, before levels, VCAs and bus mutes.
+    if(!i){rawA=carrier;rawB=modulator}
+    let rm=2*carrier*modulator;
+    if(mix[DIFF]||mix[FOLDED]){
+     const difference=Math.abs(carrier-modulator)-.76;
+     diffDC[i]+=.0016*(difference-diffDC[i]);
+     const x=(carrier+modulator)*.5*(1+k[FOLD]*.05);
+     const folded=1-Math.abs(4*phase((x+1)*.25)-2);
+     rm+=(1.3*(difference-diffDC[i])-rm)*mix[DIFF]+(folded-rm)*mix[FOLDED];
+    }
+    operator+=enabled[i]*rm;
+    let aOut=alevel*carrier,bOut=blevel*modulator;
+    if(m.vca){aOut*=amps[0];bOut*=amps[1];rm*=amps[2]}
+    const dry=aOut+bOut;
     raw+=enabled[i]*(dry+product*(rm-k[39]*dry));
     if(!(total%8)){
      sumA+=enabled[i]*aOut;sumB+=enabled[i]*bOut;
      sumProduct+=enabled[i]*rm;
     }
    }
-   let osc=norm*raw*amplitude*.63;
+   const common=m.vca?1:amplitude;
+   let osc=norm*raw*common*.63;
    if(oscFade>0){osc+=oscFade*(oscTail-osc);oscFade-=1/48}
    previousOsc=osc;
    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
@@ -1914,21 +1977,17 @@ function engine(settings,bank,observe){
    const edge=hit-prevHit;prevHit=hit;
    const strike=p.exciter===1?hiss:.65*hit+4*edge;
    // Audio and choke are separate jacks. The direct BAMBAM mix never enters this return.
-   let ext=0;
-   if(p.external===1)ext=B.short[at];
-   else if(p.external===2)ext=B.full[at];
-   else if(p.external===3)ext=.5*saw(phase(at*Math.round(110*B.n/SR)/B.n),110/SR);
-   else if(p.external===4&&B.sample?.length)ext=B.sample[at%B.sample.length];
-   else if(p.external===5&&live)ext=clip(live[j],-1,1);
-   if(s.once&&p.external>=3)ext*=env;
-   extPeak=Math.max(extPeak,Math.abs(ext));
    if(observe)observe(j,inputMidi,gate,strike,duck*(1-B.duck[at]),source,ext,ports);
    const strikeOut=strike*k[11]*.01*on[1],extOut=ext*k[37]*.01;
    const excited=osc*k[10]/100+strikeOut+noise*(1-mix[NOISE_PM]-mix[NOISE_WET])+extOut;
    const hot=k[20]*.01*on[4];
    const dry=distort(excited,hot*mix[PRE]);
    // Wet-only noise joins after the split. Series taps R1 before its fader.
-   const send=dry+noise*mix[NOISE_WET];
+   let send=dry+noise*mix[NOISE_WET];
+   if(externalRes>1e-6){
+    const test=io.res===3?(noiseSeed/2147483648-1)*Math.exp(-(total%24000)/360):0;
+    send+=externalRes*(inlet(io.res,ext,test)-send);
+   }
    const r1=line.read(delay,damp),r2=line2.read(delay2,damp);
    const d1=line.damped(),d2=line2.damped();
    line.write(send+regen*((1-mix[CROSS])*d1+mix[CROSS]*d2));
@@ -1941,33 +2000,40 @@ function engine(settings,bank,observe){
    const ring=dry+k[15]*.01*on[2]*(echo-dry);
    const input=distort(ring,hot*mix[MID]);
    const lo=input+eq*band1.tick(input,'band');
-   const body=(lo+eq2*band2.tick(lo,'band'))*trim;
+   const eqOut=(lo+eq2*band2.tick(lo,'band'))*trim;
+   // Keep the filter warm through switch changes. The Tone mute bypasses either processor.
+   const low=vcf.tick(input,'low'),band=vcf.band(),high=input-low-band;
+   const filteredTone=band*(1-Math.abs(mode))+(mode<0?-low:high)*mode*compensation;
+   const body=eqOut+(input-eqOut)*mix[THRU]+(input+on[3]*(filteredTone-input)-eqOut)*mix[VCF];
    const driven=distort(body,hot*(1-mix[PRE]-mix[MID]));
    const filtered=hp2.tick(hp1.tick(lp.tick(driven,'low'),'high'),'high');
    previousUpper=Math.tanh(filtered);
    const upper=gain*.385*filtered;
    ph=phase(ph+freq/SR);
    duck+=.006*((p.drums?1:0)-duck);
-   const sub=.0036*k[21]*amplitude*on[5]*(1-duck*(1-B.duck[at]))*Math.sin(TAU*ph);
+   const sub=.0036*k[21]*amps[3]*on[5]*(1-duck*(1-B.duck[at]))*Math.sin(TAU*ph);
    taps[0]=.31*osc;taps[1]=.31*excited;taps[2]=.34*ring;taps[3]=.34*body;taps[4]=upper;taps[5]=sub;
    outputs[total&1023]=upper;outputs[1024+(total&1023)]=sub;
    if(stems)for(let v=0;v<6;v++)stems[v][j]=taps[v];
    if(!(total%8)){
-    const bus=norm*amplitude*.63*k[10]/100,wet=k[15]*.01*on[2];
+    const bus=norm*common*.63*k[10]/100,wet=k[15]*.01*on[2];
     meter(0,sumA*bus*(1-fade));meter(1,sumB*bus*(1-fade));meter(2,sumProduct*bus*product);
     meter(3,noise);meter(4,strikeOut);meter(5,extOut);meter(6,sub);
     meter(7,r1*k[40]*.01*wet);meter(8,r2*k[34]*.01*wet);
     // Measure the wet return and the change caused by the active saturator.
     // Like the nine fader meters, these taps never enter the audio mix.
+    routePeaks[4]=Math.max(routePeaks[4],Math.abs(sumProduct*bus*product));
+    routePeaks[5]=Math.max(routePeaks[5],Math.abs(input-body));
     routePeaks[1]=Math.max(routePeaks[1],Math.abs(wet*echo));
     routePeaks[2]=Math.max(routePeaks[2],Math.abs(dry-excited),Math.abs(input-ring),Math.abs(driven-body));
     for(let v=0;v<6;v++)scope[128*v+ptr]=taps[v];
     ptr=(ptr+1)&127;
    }
    let val=0;
-   for(let v=0;v<8;v++){
+   for(let v=0;v<routes.length;v++){
     routes[v]+=.004*(target[v]-routes[v]);
-    val+=routes[v]*(v<6?taps[v]:v===6?B.short[at]:B.full[at]);
+    val+=routes[v]*(v<6?taps[v]:v===6?B.short[at]:v===7?B.full[at]:
+     v===8?.31*rawA:v===9?.31*rawB:v===10?.35*echo:.32*operator*norm);
    }
    fadeIn=Math.min(1,fadeIn+1/300);out[j]=fadeIn*soft(.72*val);
    if(s.once&&at>=B.n-480)out[j]*=(B.n-1-at)/480;
@@ -2134,7 +2200,7 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
  const keys=['shapeA','ratio','fine','pm','b','sync','unison','spread','tune','bend','bus','strike',
   'pitch','regen','damp','wet','focus','gap','bands','q','drive','sub','noise','colour','length',
   'cRatio','pm2','product','self','reset','bendMs','negative','offset','regen2','r2','split','high',
-  'ext','a','fade','r1','shapeB','pmWave','bankA','bankB','pdA','pdB'];
+  'ext','a','fade','r1','shapeB','pmWave','bankA','bankB','pdA','pdB','fold'];
  const index=Object.fromEntries(keys.map((key,i)=>[key,i]));
  const sine=d=>[1,d],tri=d=>[2,d],ramp=d=>[3,d],note=d=>[4,d],kick=d=>[5,d];
  const base={shapeA:50,b:0,bus:70,sub:0,bankA:'Classic',bankB:'Classic',shapeB:50,pmWave:100,
@@ -2143,8 +2209,8 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
   // Scene, Hold and the example source are for listening links only.
   return (name,trim,scene,settings,modulation,tip,extra={})=>{
    const {mod='chain',ring='parallel',driveAt='post',noiseTo='mix',rate=0,exciter=0,
-    hold=false,external=0,...params}={...base,...defaults,...settings};
-   const wiring={mod:['chain','fork','mutual'].indexOf(mod),ring:['parallel','series','cross'].indexOf(ring),
+    hold=false,external=0,ab=0,tone=0,...params}={...base,...defaults,...settings};
+   const wiring={ab,tone,mod:['chain','fork','mutual'].indexOf(mod),ring:['parallel','series','cross'].indexOf(ring),
     drive:['pre','mid','post'].indexOf(driveAt),noise:['mix','pm','wet'].indexOf(noiseTo)};
    const knobs=init.slice();
    if('high' in params)params.split=1;
@@ -2447,12 +2513,37 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
   {shapeA:env2(49)},'CV 1 holds a positive offset. Sweep the test voltage through Sus2 and Diminished.',{chord:3,semi:0,l1:{beats:2,shape:5},cables:[[5,'chord',50,1],[3,'inversion',46],[4,7,31],[1,'interval',12]]});
  perform(patchbay,'Scrap magnet',1,10,{shapeA:73,b:42,bankB:'Teeth',pm:7,drive:51,wet:27,regen:80,bands:8},
   {pm:env1(14)},'All four inputs return to tone controls. Try switching CV 4 from Bands to Drive.',{chord:1,l1:{shape:5,beats:.5},l2:{beats:1.5},cables:[[3,2,34],[1,7,49],[4,17,28],[2,18,-33]]});
+ // 153–160 · Listening links include patch cables. Module recall never moves them.
+ const pairs=family('Operators','Pair',{b:21,a:48,product:72,ratio:1.5,shapeA:6,shapeB:11,drive:27,sub:33});
+ const dual=(vca,attack=97)=>{
+  const m=motionDefaults();m.vca=vca;
+  Object.assign(m.env[0],{kind:1,attack:1,decay:125,release:90});
+  Object.assign(m.env[1],{kind:1,attack,decay:330,release:210});
+  return m;
+ };
+ pairs('Fold pair',11,1,{ab:2,fold:24,tone:2,focus:64,gap:15,bands:-24},
+  {fold:env1(48),focus:env2(20)},'ENV 1 strikes the fold. ENV 2 swells B and opens the low pass. Solo AB to hear the folded pair.',{motion:dual([0,2,1,0])});
+ pairs('Steel seam',7,4,{ab:1,ratio:1.75,shapeB:55,wet:26,regen:81,drive:43},
+  {fine:tri(30)},'A short difference tone snaps over a longer B. Try Ring at the same levels.',{motion:dual([0,2,1,1])});
+ pairs('Rectifier',14,3,{ab:1,tone:2,bands:0,focus:45,gap:24,ratio:2,shapeA:28},
+  {focus:tri(32),bands:note(-36)},'The filter moves from band pass toward low pass on each hit. Turn Gap for resonance.');
+ pairs('Cold weld',15,2,{ab:2,fold:34,bankB:'Hollow',tone:2,focus:34,bands:24,gap:18},
+  {fold:tri(29),bands:env2(-55)},'A high pass sweeps toward band pass as the sub decays. Set ENV on AB to Gate for a shorter sound.',{motion:dual([0,1,2,1],42)});
+ const sockets=family('Patch cables','Jack',{shapeA:24,b:38,ratio:1.5,pm:6,drive:19,sub:24});
+ sockets('Counterweight',4.5,4,{ab:1,product:42,tone:1},
+  {shapeB:tri(34)},'B holds a fifth over the root as A changes notes. Listen to Raw B, then unplug B V/oct.',{inlets:{pitch:0}});
+ sockets('External teeth',0,3,{shapeA:72,pm2:58,mod:'fork',tone:2,focus:63,bands:-19,gap:11},
+  {pm2:note(33)},'The 163 Hz probe replaces C. Choose the EXT bus to use a sample as a phase source.',{inlets:{pm:3}});
+ sockets('Reset drill',4,5,{sync:1,bend:12,bendMs:173,shapeB:71,ab:2,product:44,fold:41},
+  {fine:tri(36)},'An 88 Hz pulse resets A. Switch off internal Sync to free B.',{inlets:{sync:3}});
+ sockets('Borrowed tank',14,1,{a:91,b:0,shapeA:72,pm:0,wet:52,r1:48,regen:93,offset:702,r2:34,regen2:89,ring:'cross',pitch:12},
+  {damp:tri(22)},'The short kick feeds the resonators independently of A. Turn Wet down and tap Res Out.',{inlets:{res:2}});
 }
 function applyRecipe(p,i){
  const [,values,mods,,wiring,{trim,rate=2,exciter=0,harmony,motion}]=recipes[i];
  p.harmony=harmony?structuredClone(harmony):harmonyDefaults();
  p.motion=motion?structuredClone(motion):motionDefaults();
- p.wiring=wiring?{...wiring}:defaultWiring();p.knobs=values.slice();p.cv.fill(0);p.depth.fill(35);p.muted.fill(false);
+ p.wiring={...defaultWiring(),...wiring};p.knobs=values.slice();p.cv.fill(0);p.depth.fill(35);p.muted.fill(false);
  p.exciter=exciter;p.rate=rate;p.trim=trim;
  for(const [id,src,d] of mods){p.cv[id]=src;p.depth[id]=d}
  return p;
@@ -2460,8 +2551,8 @@ function applyRecipe(p,i){
 const programNumber=i=>String(i+1).padStart(3,'0');
 const programGroup=i=>recipes[i][5].group||'Originals';
 function listeningPatch(i){
- const {scene=0,hold=false,external=0}=recipes[i][5];
- return Object.assign(applyRecipe(patch(),i),{scene,hold,external,monitor:1});
+ const {scene=0,hold=false,external=0,inlets}=recipes[i][5];
+ return Object.assign(applyRecipe(patch(),i),{scene,hold,external,inlets:{...patch().inlets,...inlets},monitor:1});
 }
 let P=applyRecipe(patch(),12),running=false,playing=null,activeRecipe=12,edited=false;
 // Direct listening links set up a complete example on first load only.
@@ -2480,7 +2571,7 @@ const audition=/^#(vowel|hollow|teeth)(?:-([1-4])-(fixed|scan))?$/.exec(location
 const fixedShape=audition?.[3]==='fixed';
 // A routing-only variation of Split pulse. Reload returns to its factory wiring.
 const wiringDemo=location.hash==='#routing';
-if(wiringDemo){P.wiring={mod:2,ring:2,drive:0,noise:2};edited=true}
+if(wiringDemo){P.wiring={...defaultWiring(),mod:2,ring:2,drive:0,noise:2};edited=true}
 const panelDemo=location.hash==='#panel'||location.hash==='#cascade';
 if(panelDemo){
  activeRecipe=location.hash==='#panel'?17:18;
@@ -2532,24 +2623,42 @@ const wiringControls={
   names:['Parallel','Series','Cross feedback'],
   hints:['Both delays take the same input.','R1 feeds R2 before the R1 fader. Both returns stay available.','Each delay feeds back into the other. The receiving delay sets the gain and sign.']},
  drive:{color:'#f2c168',caps:['PRE','MID','POST'],choices:['Pre','Mid','Post'],
-  names:['Before delays','Before EQ','After EQ'],
-  hints:['Saturate Excite before it splits into dry and delay sends.','Saturate the wet blend before both EQ bands.','Saturate after both EQ bands. The final filters always follow.']},
+  names:['Before delays','Before Tone','After Tone'],
+  hints:['Saturate Excite before it splits into dry and delay sends.','Saturate the wet blend before Tone.','Saturate after Tone. The final filters always follow.']},
  noise:{color:'#a5c7ff',caps:['MIX','PM','WET'],choices:['Audio','PM','Wet only'],
   names:['Audio','A phase','Delays only'],
-  hints:['Add coloured noise to Excite.','Noise moves A’s phase. Use Noise for depth.','Send noise directly into the delays. Raise Wet to hear it.']}
+  hints:['Add coloured noise to Excite.','Noise moves A’s phase. Use Noise for depth.','Send noise directly into the delays. Raise Wet to hear it.']},
+ ab:{color:'#78ebce',caps:['RING','DIFF','FOLD'],choices:['Ring','Diff','Fold'],
+  names:['Ring','Difference','Fold'],
+  hints:['Multiply shaped A by B.','Rectify A minus B and block its DC offset.','Fold the sum of A and B before the AB fader. Set depth on PLAY 4.']},
+ tone:{color:'#f2c168',caps:['EQ','OFF','VCF'],choices:['EQ','Off','VCF'],
+  names:['Two-band EQ','Bypass','Multimode VCF'],
+  hints:['Focus, Gap and Bands set centre, spacing and gain.','Skip tone processing. The output filters remain active.','Use Freq, Q and Mode to sweep from low pass through band pass to high pass.']}
 };
 const depthNames=['C → B','C → A','A → B'];
-const controlName=i=>i===26?depthNames[P.wiring.mod]:control[i][0];
+const routeName=id=>id==='ring'?'RES':id.toUpperCase();
+function functionHint(i){
+ if(P.wiring.tone===2&&i>=16&&i<=18)return [
+  'Sweep filter cutoff from 50 Hz to 12 kHz',
+  'Set filter resonance from Q 0.58 to 8.74',
+  'Low pass at −24, band pass at zero, high pass at +24'
+ ][i-16];
+ if(i===26&&P.inlets.pm&&P.wiring.mod!==2)return 'External phase depth up to five radians';
+ if(i===27)return wiringControls.ab.hints[P.wiring.ab];
+ return control[i]?.[3];
+}
+const controlName=i=>i===26?(P.inlets.pm&&P.wiring.mod!==2?'EXT → '+(P.wiring.mod?'A':'B'):depthNames[P.wiring.mod]):
+ P.wiring.tone===2&&i>=16&&i<=18?['FREQ','Q','MODE'][i-16]:control[i][0];
 function setWiring(id,index){
  rackUI.align(id);
  if(P.wiring[id]===index){rackUI.refresh();return}
  P.wiring[id]=index;rackUI.select(id);edit();
  const spec=wiringControls[id];
- setHint(id.toUpperCase()+' · '+spec.names[index]+' — '+spec.hints[index]);
+ setHint(routeName(id)+' · '+spec.names[index]+' — '+spec.hints[index]);
 }
 function buildSwitches(){
  for(const [id,spec] of Object.entries(wiringControls)){
-  const section=document.createElement('section'),name=id.toUpperCase();
+  const section=document.createElement('section'),name=routeName(id);
   section.style.setProperty('--lamp',spec.color);
   section.innerHTML='<strong>'+name+'</strong><div class="modePair" id="route-'+id+'" role="group" aria-label="'+name+' routing"></div>';
   $('routeBar').firstElementChild.append(section);
@@ -2564,7 +2673,14 @@ function paintSwitches(){
   press('route-'+id,P.wiring[id]);
   rackUI.updateToggle(id);
  }
- const name=controlName(26),bypass=P.wiring.mod===2;
+ const name=controlName(26),bypass=P.wiring.mod===2||P.inlets.pm;
+ for(const i of [16,17,18]){
+  $('label'+i).textContent=controlName(i);
+  $('knob'+i).setAttribute('aria-label',controlName(i));
+  $('label'+i).title=$('knob'+i).title=functionHint(i);
+  $('read'+i).setAttribute('aria-label','Set '+controlName(i));
+ }
+ $('label27').textContent='AB · '+wiringControls.ab.caps[P.wiring.ab];
  $('label26').textContent=name;
  $('knob26').setAttribute('aria-label',name);
  $('read26').setAttribute('aria-label','Set '+name);
@@ -2574,7 +2690,13 @@ function paintSwitches(){
  $('label25').textContent=bypass?'C IDLE':'C RATIO';
 }
 
-function display(i,v,h=P.harmony){
+function display(i,v,h=P.harmony,tone=P.wiring.tone){
+ if(i===FOLD)return (1+v*.05).toFixed(2)+'×';
+ if(tone===2){
+  if(i===16)return Math.round(cutoffHz(v))+' Hz';
+  if(i===17)return vcfQ(v).toFixed(2);
+  if(i===18)return v===0?'BP':(v<0?'LP ':'HP ')+Math.round(Math.abs(v)/.24)+'%';
+ }
  if(i===BANK_A||i===BANK_B)return waveNames[v].toUpperCase();
  if(i===1)return h.musical?unit(intervals[v],' st'):ratios[v].toFixed(2)+'×';
  if(i===2)return unit(v,' ct');
@@ -2603,13 +2725,13 @@ function display(i,v,h=P.harmony){
 const arc=(a,b,r=9.25)=>`M${r*Math.sin(a*Math.PI/180)} ${-r*Math.cos(a*Math.PI/180)} A${r} ${r} 0 ${b-a>180?1:0} 1 ${r*Math.sin(b*Math.PI/180)} ${-r*Math.cos(b*Math.PI/180)}`;
 // Display order is independent of the control IDs used by the audio engine and saved sounds.
 const panelRows=[
- [0,PD_A,SHAPE_B,PD_B,BANK_A,BANK_B],
+ [0,PD_A,SHAPE_B,PD_B,BANK_A,BANK_B,FOLD],
  [1,2,3,PM_WAVE,25,26,28,39],
  [8,9,30,29,5,6,7,10],
  [23,24,12,13,31,32,33,14],
  [15,16,17,18,35,36,19,20]
 ];
-const channelLabels=['OSC A','OSC B','A × B','NOISE','STRIKE','EXT IN','SUB','R1','R2'];
+const channelLabels=['OSC A','OSC B','AB','NOISE','STRIKE','EXT IN','SUB','R1','R2'];
 const channelMeters=[];
 function tint(i){
  if(i===SHAPE_B||i===BANK_B||i===PD_B)return colors[2];
@@ -2718,10 +2840,10 @@ function drawBank(k){
  draw(x,true);
 }
 function precise(i){
- const [,lo,hi,hint]=control[i],name=controlName(i);
+ const [,lo,hi]=control[i],name=controlName(i),hint=functionHint(i);
  const factor=i===25?100:i===26?20:1;
  const units=(channelIds.includes(i)||[0,SHAPE_B,PM_WAVE,PD_A,PD_B].includes(i))?'%':({25:'ratio',26:'radians',30:'milliseconds',32:'cents',36:'dB'})[i]||'control steps';
- modal(name,'<p>'+hint+'.</p><p>'+lo/factor+' to '+hi/factor+' '+units+' · '+display(i,P.knobs[i])+'</p>');
+ modal(name,'<p>'+hint.replace(/\.$/,'')+'.</p><p>'+lo/factor+' to '+hi/factor+' '+units+' · '+display(i,P.knobs[i])+'</p>');
  const x=document.createElement('input');x.id='precise';x.type='number';x.required=true;
  x.min=lo/factor;x.max=hi/factor;x.step=1/factor;x.value=P.knobs[i]/factor;x.setAttribute('aria-label',name+' in '+units);
  if(i===0||i===SHAPE_B)wavePicker(i,x);
@@ -2739,7 +2861,8 @@ function updateSplit(){
  const split=P.knobs[35],gain=P.knobs[18];
  $('eqRead').textContent='EQ  '+unit(gain,'')+' / '+unit(split?P.knobs[36]:gain,' dB');
  $('label36').textContent=split?'HIGH GAIN':'HIGH · LINK';
- $('label18').textContent=split?'LOW GAIN':'BANDS';
+ $('label18').textContent=P.wiring.tone===2?'MODE':split?'LOW GAIN':'BANDS';
+ if(P.wiring.tone)$('eqRead').textContent=P.wiring.tone===1?'TONE OFF':'VCF  '+display(18,gain)+'  Q '+display(17,P.knobs[17]);
 }
 function art(){
  let silk=`<defs>
@@ -2842,7 +2965,7 @@ $('zoom').onclick=()=>{
  const v=document.querySelector('.viewport');v.scrollLeft=(v.scrollWidth-v.clientWidth)/2;
 };
 const cvNames=['Unpatched','Sine LFO','Triangle LFO','Rising ramp','Note decay','Kick envelope','ENV 1','ENV 2','LFO 1','LFO 2'];
-const mutedLabels=['Mute B','Mute strike','Bypass ring','Bypass EQ','Bypass drive','Mute sub'];
+const mutedLabels=['Mute B','Mute strike','Bypass res','Bypass tone','Bypass drive','Mute sub'];
 const tapColors=[colors[0],colors[1],colors[1],colors[2],colors[2],colors[3]];
 function setHint(text){$('hint').textContent=text}
 function toggleMonitor(m){
@@ -2858,6 +2981,8 @@ const flowUI=(()=>{
  const pct=x=>Math.round(x)+'%';
  const rate=x=>Math.round(x)+' Hz';
  const value=i=>display(i,P.knobs[i]);
+ const phaseSource=()=>P.inlets.pm?'EXT PM':'C';
+ const pmWiring=()=>P.inlets.pm&&P.wiring.mod!==2?'EXT PM bends '+(P.wiring.mod?'A':'B')+'. C is idle.':wiringControls.mod.hints[P.wiring.mod];
  const isKick=()=>P.external===1||P.external===2;
  const extReady=()=>P.external>0&&(P.external!==4||!!sample)&&(P.external!==5||!!stream);
  const strikeName=()=>['Punch','Burst','Full'][P.exciter];
@@ -2875,28 +3000,28 @@ const flowUI=(()=>{
  // the next available downstream tap and gives that tap its actual name.
  const nodes={
   c:{x:24,y:56,name:'Osc C',type:'control',icon:'sine',params:[25,26],tap:2,
-   status:k=>P.wiring.mod===2?'Idle':(k[25]/100).toFixed(2)+'× sine',off:()=>P.wiring.mod===2,
-   get text(){return P.wiring.mod===2?'A feeds back to B instead of C. C Ratio and its CV stay stored for the other two positions.':'Each unison voice has a sine C. It has no direct output. '+wiringControls.mod.hints[P.wiring.mod]},
-   fn:'engine.step() · phase()',get formula(){return P.wiring.mod===2?'C has no active destination.':(P.wiring.mod?'A':'B')+' phase offset = sin(C phase) × depth in radians. Maximum depth is 5 radians.'}},
-  b:{x:208,y:56,name:'Osc B',icon:'pulse',params:[BANK_B,SHAPE_B,PD_B,1,2,5,4],tap:2,
+   status:k=>P.wiring.mod===2?'Idle':P.inlets.pm?$('extPm').selectedOptions[0].text:(k[25]/100).toFixed(2)+'× sine',off:()=>P.wiring.mod===2,
+   get text(){return P.inlets.pm&&P.wiring.mod!==2?inletMenus.extPm[1]:P.wiring.mod===2?'A feeds back to B instead of C. C Ratio and its CV stay stored for the other two positions.':'Each unison voice has a sine C. It has no direct output. '+wiringControls.mod.hints[P.wiring.mod]},
+   fn:'engine.step() · phase()',get formula(){return P.wiring.mod===2?'C has no active destination.':P.inlets.pm?'EXT PM × PM 2 depth → phase.':(P.wiring.mod?'A':'B')+' phase offset = sin(C phase) × depth in radians. Maximum depth is 5 radians.'}},
+  b:{x:208,y:56,name:'Osc B',icon:'pulse',params:[BANK_B,SHAPE_B,PD_B,1,2,5,4],tap:9,solo:true,
    status:k=>P.muted[0]?'Muted':bank(BANK_B,SHAPE_B,k),off:()=>P.muted[0],
-   get text(){return 'B follows each A at a harmonic ratio or musical interval, plus fine detuning and B interval CV. Sync restarts B when A wraps. '+wiringControls.mod.hints[P.wiring.mod]+' The B fader affects only the direct sound. Mute B also removes the product and B → A.'},
-   fn:'phase() → phaseDistortion() → waveB.wave()',get formula(){return ['Read B at phase B shifted by the sine of C.','Read B at phase B. C joins B at A’s phase input.','Read B at phase B shifted by the previous pre-fader A sample × A → B depth.'][P.wiring.mod]+' PD B warps this phase for the bank. PM Wave gets its clean sine before PD B.'}},
+   get text(){return (P.inlets.pitch==null?'B follows each A':'B V/oct takes the root '+unit(P.inlets.pitch,' st'))+' at a harmonic ratio or musical interval, plus fine detuning and B interval CV. Sync restarts B when A wraps. '+pmWiring()+' The B fader affects only the direct sound. Mute B removes AB and B → A. RAW B stays open.'},
+   fn:'phase() → phaseDistortion() → waveB.wave()',get formula(){return ['Read B at phase B shifted by '+phaseSource()+'.','Read B at phase B. '+phaseSource()+' joins B at A’s phase input.','Read B at phase B shifted by the previous pre-fader A sample × A → B depth.'][P.wiring.mod]+' PD B warps this phase for the bank. PM Wave gets its clean sine before PD B.'}},
   pm:{x:392,y:56,name:'B → A',icon:'phase',type:'control',params:[PM_WAVE,3],tap:2,
    status:k=>P.muted[0]?'Muted':(k[3]*.0118*TAU).toFixed(2)+' rad',off:k=>P.muted[0]||k[3]<.001,
    text:'PM Wave blends B’s clean sine with its phase-distorted waveform, before the B fader. PM Index sets how far this signal moves A’s phase. At zero index neither waveform bends A.',
    fn:'pmSource() → phase()',formula:'Source = (1 − mix) × sine B + mix × shaped B. A’s offset = source × the PM Index in radians.'},
-  a:{x:576,y:56,name:'Osc A',icon:'saw',params:[BANK_A,0,PD_A,38,28],tap:2,
+  a:{x:576,y:56,name:'Osc A',icon:'saw',params:[BANK_A,0,PD_A,38,28],tap:8,solo:true,
    status:k=>bank(BANK_A,0,k),
-   get text(){return 'A is the carrier. The product takes A before its fader. PD A bends the read phase within each cycle. Shape scans the chosen bank. '+wiringControls.mod.hints[P.wiring.mod]+(P.wiring.noise===1?' Noise also shifts the read phase.':'')},
-   fn:'phase() → phaseDistortion() → waveA.wave() → bankWave()',get formula(){return 'Read phase = PD A applied to A phase + B modulation + Self PM'+(P.wiring.mod===1?' + C':'')+(P.wiring.noise===1?' + noise':'')+'. Pair and Classic shape waves directly. The other banks interpolate between samples and frames.'}},
-  product:{x:392,y:150,name:'A × B',icon:'multiply',params:[27,39],tap:2,
+   get text(){return 'A is the carrier. RAW A and AB take A before its fader. External sync resets A on a rising edge. PD A bends the read phase within each cycle. Shape scans the chosen bank. '+pmWiring()+(P.wiring.noise===1?' Noise also shifts the read phase.':'')},
+   fn:'phase() → phaseDistortion() → waveA.wave() → bankWave()',get formula(){return 'Read phase = PD A applied to A phase + B modulation + Self PM'+(P.wiring.mod===1?' + '+phaseSource():'')+(P.wiring.noise===1?' + noise':'')+'. Pair and Classic shape waves directly. The other banks interpolate between samples and frames.'}},
+  product:{x:392,y:150,name:'A × B',icon:'multiply',params:[27,39,FOLD],tap:11,solo:true,
    status:k=>value(39)+' · '+pct(product(k)),off:k=>product(k)<.001,
-   text:'Ring modulation multiplies the two shaped oscillators before either fader. You can hear only their product with both faders down. The later Ring tap measures a different stage, the tuned delays.',
-   fn:'engine.step() · rm',formula:'Product signal = 2 × A × B. The A × B fader sets its contribution. Fade also turns down the direct pair.'},
+   get text(){return wiringControls.ab.hints[P.wiring.ab]+' Both inputs precede their faders and VCAs. AB solo is pre-fader.'},
+   fn:'engine.step() · rm',get formula(){return ['2 × A × B','DC block of 1.3 × |A − B|','Triangle fold of (A + B) / 2 × (1 + Fold / 20)'][P.wiring.ab]+'. Fade turns down the direct pair.'}},
   osc:{x:576,y:244,name:'Osc mix',icon:'sum',params:[38,4,27,39,6,7,10],tap:2,solo:true,
    status:k=>'Bus '+pct(k[10])+' · '+(info.chord?chordNames[info.chord]:stack[P.knobs[6]]+'×'),
-   text:'The A and B faders mix with their ring product. Unison sums detuned copies. Chord replaces them with pitched pairs, then Gate or the selected ENV shapes their level. Osc is before Osc Bus, Strike and EXT IN. Noise is present here only in PM mode.',
+   get text(){return 'VCA routing A / B / AB / Sub · '+vcaLabel(P.motion)+'. The A and B faders mix with AB. Unison sums detuned copies. Chord replaces them with pitched pairs, then Gate or the selected ENV shapes their level. Osc is before Osc Bus, Strike and EXT IN. Noise is present here only in PM mode.'},
    fn:'engine.step() · raw → osc',formula:'Add sums direct A, direct B and product. Fade scales the direct pair by 1 − product level. Osc Bus sets the send to Excite.'},
   kick:{x:24,y:244,name:'BAMBAM',icon:'kick',params:[],tap:0,
    status:()=>['Direct off','Punch','Full kick'][P.drums],
@@ -2907,8 +3032,9 @@ const flowUI=(()=>{
    text:'Strike adds a sharp excitation. Pick a BAMBAM tap to emphasize each kick’s leading edge, or use a short noise burst triggered by note onsets. This send is independent of the dry kick.',
    fn:'engine.step() · strikeOut',formula:'Kick mode uses 0.65 × hit + 4 × change since the last sample. Burst uses noise with a 9 ms decay. Strike scales either source.'},
   ext:{x:208,y:430,name:'EXT IN',icon:'jack',params:[37],tap:3,
-   status:k=>externalName()+(extReady()?' · '+pct(k[37]):''),off:k=>!extReady()||k[37]<.001,
-   text:'The selected external source joins the excitation bus before both delays, the EQ and drive. It can play through the module with no open note gate. Turn down the other sends to isolate it.',
+   status:k=>P.inlets.res===3?'Burst → RES IN':externalName()+(extReady()?' · '+pct(k[37]):''),
+   off:k=>P.inlets.res!==3&&(!extReady()||k[37]<.001&&P.inlets.res!==1),
+   text:'EXT Level sends audio into Excite. Sync, EXT PM and RES IN can use the same source before that fader or their own test signal.',
    fn:'engine.step() · extOut',formula:'EXT Level × selected kick, test saw, local file or live audio. The live stream enters the worklet at its audio input.'},
   noise:{x:576,y:430,name:'Noise',icon:'noise',params:[22,23,24],tap:3,
    status:k=>pct(k[22])+' · '+rate(noiseHz(k[23])),off:k=>k[22]<.001,
@@ -2928,15 +3054,15 @@ const flowUI=(()=>{
    fn:'comb() · line2.read() → line2.write()',get formula(){return 'Write tanh('+(P.wiring.ring===1?'pre-fader R1':'send')+' + R2 Regen × 0.996 × damped '+(P.wiring.ring===2?'R1':'R2')+'). R2 Tune offsets Ring Tune by up to ±1200 cents.'}},
   wet:{x:1128,y:244,name:'Wet mix',icon:'cross',params:[40,34,15],tap:4,solo:true,
    status:k=>P.muted[2]?'Bypassed':pct(wet(k))+' wet',
-   text:'Wet blends the two return faders with the dry path. Bypass Ring removes the returns from the mix while the delays keep running. Choke clears their memory and leaves dry audio alone.',
+   get text(){return (P.inlets.res?'RES IN replaces the delay send. ':'')+'Res Out taps the pair before Wet. Wet blends the two return faders with the dry path. Bypass Ring removes the returns from the mix while the delays keep running. Choke clears their memory and leaves dry audio alone.'},
    fn:'engine.step() · echo → ring',get formula(){return 'Ring = (1 − wet) × '+(P.wiring.drive===0?'driven Excite':'Excite')+' + wet × (R1 × level 1 + R2 × level 2). The Ring tap is after this blend.'}},
   eq:{x:1128,y:56,name:'Bands',icon:'eq',params:[16,17,18,19,35,36],tap:5,solo:true,
-   status:k=>P.muted[3]?'Bypassed':Math.round(f1(k))+' / '+Math.round(f2(k))+' Hz',
-   text:'Two EQ bands act in series. Focus moves their centre, Gap separates them and Q controls their width. Link gives them the same gain. Split lets the upper band move independently.',
-   fn:'svf() · band1.tick() → band2.tick()',formula:'Low = Focus / ratio. High = Focus × ratio. Ratio = 2^(Gap / 24). Each band adds or subtracts a band-pass signal. Gain compensation follows both bands.'},
+   status:k=>P.muted[3]||P.wiring.tone===1?'Bypassed':P.wiring.tone===2?display(16,k[16])+' '+display(18,k[18]):Math.round(f1(k))+' / '+Math.round(f2(k))+' Hz',
+   get text(){return wiringControls.tone.hints[P.wiring.tone]},
+   fn:'svf() · tick()',get formula(){return ['Low = Focus / ratio. High = Focus × ratio. Ratio = 2^(Gap / 24). Two band passes in series with gain compensation.','Pass the wet blend unchanged.','Crossfade low → band → high. Cutoff = 50 × 240^(Freq / 100) Hz. Q = 0.58 × 2^(Gap / 9.2).'][P.wiring.tone]}},
   drive:{x:1312,y:56,name:'Drive',icon:'drive',params:[20],tap:6,
    status:k=>P.muted[4]?'Bypassed':wiringControls.drive.caps[P.wiring.drive]+' · '+pct(k[20]),
-   get text(){return wiringControls.drive.hints[P.wiring.drive]+' Drive blends a saturated copy with the original signal at that point. Bypass leaves the EQ, fixed filters and Self PM available.'},
+   get text(){return wiringControls.drive.hints[P.wiring.drive]+' Drive blends a saturated copy with the original signal at that point. Bypass leaves Tone, fixed filters and Self PM available.'},
    fn:'engine.step() · distort()',formula:'Gain = 1 + 9 × depth². Blend the input with tanh(gain × input) after compensating the saturated signal for gain.'},
   filters:{x:1312,y:150,name:'Filters',icon:'eq',params:[28],tap:6,
    status:k=>'Self '+unit(Math.round(k[28]),'%'),
@@ -2952,8 +3078,8 @@ const flowUI=(()=>{
    fn:'backing() → tick() → noteOn()',formula:'Pitch and CV update every 12 samples at 48 kHz. The gate envelope rises in 4 ms and falls in 11 ms. Sub phase runs continuously.'},
   sub:{x:1128,y:430,name:'Sub',icon:'sine',params:[8,21],tap:7,solo:true,
    status:k=>P.muted[5]?'Muted':rate(info.freq)+' · '+pct(k[21]),off:k=>P.muted[5]||k[21]<.001,
-   text:'A clean sine follows the tuned note below the upper oscillators. It has its own level and shares the gate. It skips Bend, unison, both delays, EQ and drive. The kick can duck it even with Direct kick at zero.',
-   fn:'engine.step() · taps[5]',formula:'Sub = 0.36 × sine × gate envelope × level × ducking. Full kick replaces it in Rack. It remains available at Sub and in Voice.'},
+   text:'A clean sine follows the tuned note below the upper oscillators. It has its own level and VCA assignment. It skips Bend, unison, both delays, Tone and drive. The kick can duck it even with Direct kick at zero.',
+   fn:'engine.step() · taps[5]',formula:'Sub = 0.36 × sine × VCA × level × ducking. Full kick replaces it in Rack. It remains available at Sub and in Voice.'},
   out:{x:1312,y:430,name:'Monitor',icon:'out',params:[],tap:0,
    status:()=>listenNames[P.monitor],
    text:'Rack combines the selected kick with Forge. Voice takes Upper and Sub alone. A solo tap replaces the mix with its stage. WAV captures the selected monitor before the listening Level.',
@@ -2967,11 +3093,17 @@ const flowUI=(()=>{
  function wire(from,to,type,label,points,enabled=()=>true,caption){
   edges.push({from,to,type,label,points,enabled,caption});
  }
- function rewire({mod,ring,drive,noise}){
+ function rewire({mod,ring,drive,noise,ab,tone}){
+  const external=P.inlets.pm&&mod!==2;
+  for(const [id,title] of Object.entries({c:external?'EXT PM':'Osc C',ext:P.inlets.res===3?'EXT / Probe':'EXT IN',product:['A × B','|A − B|','Fold A+B'][ab],eq:['Bands','Tone off','VCF'][tone]})){
+   const node=nodes[id];node.name=title;
+   node.el.querySelector('.nodeName').textContent=title;
+   jump.querySelector('option[value="'+id+'"]').text=title;
+  }
   edges.length=0;
   const depth=k=>k[26]>.001&&(mod===1||!P.muted[0]);
-  if(mod===0)wire('c','b','control','C → B',[168,89,208,89],depth);
-  if(mod===1)wire('c','a','control','C → A',[96,56,96,13,648,13,648,56],depth,[383,13]);
+  if(mod===0)wire('c','b','control',external?'EXT → B':'C → B',[168,89,208,89],depth);
+  if(mod===1)wire('c','a','control',external?'EXT → A':'C → A',[96,56,96,13,648,13,648,56],depth,[383,13]);
   if(mod===2)wire('a','b','feedback','A → B · 1 sample',[648,56,648,13,246,13,246,56],depth,[443,13]);
   wire('b','pm','control','Sine + shape',[352,89,392,89],k=>k[3]>.001&&!P.muted[0]);
   wire('pm','a','control','Phase offset',[536,89,576,89],k=>k[3]>.001&&!P.muted[0]);
@@ -2987,12 +3119,17 @@ const flowUI=(()=>{
   wire('kick','strike','audio','Strike source',[168,277,188,277,188,369,208,369],()=>P.exciter!==1);
   wire('kick','ext','audio','Kick input',[139,310,139,463,208,463],isKick);
   wire('strike','excite','audio','Strike level',[352,369,798,369,798,310],k=>!nodes.strike.off(k),[534,369]);
-  wire('ext','excite','audio','External level',[352,463,384,463,384,405,832,405,832,310],k=>!nodes.ext.off(k),[534,405]);
+  wire('ext','excite','audio','External level',[352,463,384,463,384,405,832,405,832,310],k=>extReady()&&k[37]>.001,[534,405]);
   const pre=drive===0;
   if(pre)wire('excite','drive','audio','Excite tap',[832,244,832,216]);
   const split=pre?'drive':'excite';
-  wire(split,'r1','audio','Send 1',pre?[904,164,924,164,924,89,944,89]:[904,257,924,257,924,89,944,89]);
-  if(ring!==1)wire(split,'r2','audio','Send 2',pre?[904,201,924,201,924,369,944,369]:[904,297,924,297,924,369,944,369]);
+  if(P.inlets.res){
+   const src=P.inlets.res===2?'kick':'ext',y=src==='kick'?264:452,x=src==='kick'?168:352;
+   const live=()=>P.inlets.res!==1||extReady();
+   wire(src,'r1','audio','RES IN',[x,y,src==='kick'?178:368,y,src==='kick'?178:368,135,934,135,934,89,944,89],live,[758,135]);
+   if(ring!==1)wire(src,'r2','audio','RES IN',[x,y,src==='kick'?180:371,y,src==='kick'?180:371,414,924,414,924,369,944,369],live);
+  }else wire(split,'r1','audio','Send 1',pre?[904,164,924,164,924,89,944,89]:[904,257,924,257,924,89,944,89]);
+  if(!P.inlets.res&&ring!==1)wire(split,'r2','audio','Send 2',pre?[904,201,924,201,924,369,944,369]:[904,297,924,297,924,369,944,369]);
   wire(split,'wet','audio','Dry',pre?[904,182,936,182,936,277,1128,277]:[904,277,1128,277],k=>wet(k)<99.999,[1016,277]);
   const regen1=k=>k[13]>.001,regen2=k=>Math.abs(k[33])>.001;
   if(ring===2){
@@ -3019,8 +3156,8 @@ const flowUI=(()=>{
   if(noise===0)wire('noise','excite','audio','Noise level',[720,463,865,463,865,310],noiseOn);
   if(noise===1)wire('noise','a','control','Noise PM',[720,448,739,448,739,139,698,139,698,122],noiseOn,[739,228]);
   if(noise===2){
-   wire('noise','r1','audio','Wet noise',[720,448,739,448,739,115,944,115],noiseOn,[818,115]);
-   if(ring!==1)wire('noise','r2','audio','Wet noise',[720,476,895,476,895,388,944,388],noiseOn);
+   wire('noise','r1','audio','Wet noise',[720,448,739,448,739,115,944,115],k=>!P.inlets.res&&noiseOn(k),[818,115]);
+   if(ring!==1)wire('noise','r2','audio','Wet noise',[720,476,895,476,895,388,944,388],k=>!P.inlets.res&&noiseOn(k));
   }
   wire('notes','a','control','Pitch + bend',[944,453,913,453,913,89,720,89],undefined,[816,89]);
   wire('notes','sub','control','Pitch + gate',[1088,463,1128,463]);
@@ -3029,8 +3166,7 @@ const flowUI=(()=>{
   wire('sub','out','audio','Sine',[1272,463,1312,463],k=>subOn()&&!nodes.sub.off(k));
   wire('upper','out','audio','Upper',[1384,310,1384,430],()=>P.monitor<2||P.monitor===6);
   // A white dot links the soloed stage to a matching port above Monitor.
-  for(const id of ['osc','excite','wet','eq']){
-   const tap=nodes[id].tap;
+  for(const [id,tap] of Object.entries({osc:2,excite:3,wet:4,eq:5,a:8,b:9,r1:10,product:11})){
    edges.push({from:id,to:'out',type:'audio',label:'● '+listenNames[tap]+' tap',points:[1422,374,1422,430],
     enabled:()=>P.monitor===tap,caption:[1408,374],solo:true});
   }
@@ -3192,10 +3328,15 @@ const flowUI=(()=>{
    if(live)live.cell=el.querySelector('output');
   }
   heading('Note and trigger paths');
-  const oscillators=P.wiring.mod===2?'A · B':'A · B · C';
+  const oscillators='A'+(P.inlets.pitch==null?' · B':'')+(P.wiring.mod===2||P.inlets.pm?'':' · C');
+  for(const [id,[key]] of Object.entries(inletMenus)){
+   if(!$(id).selectedIndex)continue;
+   const [target,label]=({pitch:['b','B V/oct'],sync:['a','External sync'],pm:[P.wiring.mod?'a':'b','External PM'],res:['r1','Resonator send']})[key];
+   row($(id).selectedOptions[0].text,label,target,nodes[target].name,key==='pm'&&P.wiring.mod===2?'Idle in Mutual':$(id).title);
+  }
   row(P.hold?'Held root':P.root?'Root only':'Pitch sequence','Tune','notes',oscillators+' · Sub','Upper register skips Sub');
   if(P.harmony.chord)row('Pitch sequence',chordNames[P.harmony.chord]+' · '+layouts[P.harmony.voicing],'osc','A/B pairs','One shared gate');
-  row(P.hold?'Hold':['Note gates','8ths','16ths'][P.gateMode],ampNames[P.motion.amp]+' envelope','osc','Osc mix · Noise · Sub','Amplitude');
+  row(P.hold?'Hold':['Note gates','8ths','16ths'][P.gateMode],P.motion.vca?vcaLabel(P.motion):ampNames[P.motion.amp]+' envelope','osc','Osc mix · Noise · Sub','Amplitude');
   row('Note onset','Bend + phase reset','a',oscillators,P.knobs[29]?'Reset':'Free running');
   row('Note onset','Restart decay','noise','Noise'+(P.exciter===1?' · Strike':''),'Length envelope');
   row('Unbent note','Ring Tune + R2 offset','r1','R1 · R2','Delay pitch');
@@ -3222,13 +3363,20 @@ const flowUI=(()=>{
   values.replaceChildren();
   const options=n.params.map(i=>{
    const source=P.cv[i]?cvNames[P.cv[i]]+' '+unit(P.depth[i],'%'):'';
-   const label=i===18&&P.knobs[35]?'LOW GAIN':controlName(i);
+   const idle=(i===25&&(P.inlets.pm||P.wiring.mod===2))||(i===FOLD&&P.wiring.ab!==2)||
+    ([16,17,18,19,35,36].includes(i)&&(P.wiring.tone===1||P.wiring.tone===2&&i>18));
+   const label=(i===18&&!P.wiring.tone&&P.knobs[35]?'LOW GAIN':controlName(i))+(idle?' · idle':'');
    return [label,k=>P.cv[i]?display(i,Math.round(k[i])):value(i),source];
   });
   const add=(name,read)=>options.push([name,read,'']);
-  for(const [id,members] of Object.entries({mod:['a','b','c','pm'],noise:['noise','excite'],ring:['r1','r2','wet'],drive:['drive','eq','filters']})){
-   if(members.includes(selected))add(id.toUpperCase()+' PATH',()=>wiringControls[id].names[P.wiring[id]]);
+  for(const [id,members] of Object.entries({mod:['a','b','c','pm'],noise:['noise','excite'],ring:['r1','r2','wet'],drive:['drive','eq','filters'],ab:['product','osc'],tone:['eq']})){
+   if(members.includes(selected))add(routeName(id)+' PATH',()=>wiringControls[id].names[P.wiring[id]]);
   }
+  if(selected==='a')add('SYNC',()=>$('syncIn').selectedOptions[0].text);
+  if(selected==='b')add('B V/OCT',()=>$('bpitch').selectedOptions[0].text);
+  if(['r1','r2','wet'].includes(selected))add('RES IN',()=>$('resIn').selectedOptions[0].text);
+  const channel=['a','b','product','sub'].indexOf(selected);
+  if(channel>=0)add('VCA',()=>vcaNames[vcaSource(P.motion,channel)]);
   if(selected==='upper'||selected==='out')add('UPPER TRIM',()=>unit(P.trim,' dB'));
   if(selected==='kick'||selected==='out'){
    add('KICK',()=>['Off','Punch','Full'][P.drums]);add('DIRECT',()=>pct(P.kickLevel));
@@ -3251,7 +3399,7 @@ const flowUI=(()=>{
  function refresh(){
   if(!ready||$('flow').hidden)return;
   const {mod,ring,drive,noise}=P.wiring;
-  const topology=mod+3*ring+9*drive+27*noise;
+  const topology=JSON.stringify([P.wiring,P.inlets,P.motion.vca]);
   if(wired!==topology){
    wired=topology;detailKey='';signature='';
    rewire(P.wiring);
@@ -3259,7 +3407,7 @@ const flowUI=(()=>{
   }
   const k=running?info.k:P.knobs,n=nodes[selected];
   if(monitor.selectedIndex!==P.monitor)monitor.selectedIndex=P.monitor;
-  const tap=P.monitor-2;
+  const tap=P.monitor>=8?-1:P.monitor-2;
   $('flowTrace').hidden=tap<0;
   if(tap>=0){
    const ctx=$('flowTrace').getContext('2d');
@@ -3281,7 +3429,7 @@ const flowUI=(()=>{
    e.el.classList.toggle('near',near);
    e.title.textContent=nodes[e.from].name+' → '+nodes[e.to].name+' · '+e.label+(active?'':' · off');
   }
-  const key=[selected,P.monitor,P.hold,P.root,P.gateMode,P.exciter,P.choke,P.rate,P.knobs[29],P.knobs[35],P.cv,P.depth].join('/');
+  const key=[wired,selected,P.monitor,P.hold,P.root,P.gateMode,P.exciter,P.choke,P.rate,P.knobs[29],P.knobs[35],P.cv,P.depth].join('/');
   if(mode===0){
    for(const [id,b] of Object.entries(nodes)){
     const status=b.status(k);
@@ -3339,6 +3487,14 @@ function makeTaps(){
 function showCurve(k){
  const c=$('curve').getContext('2d'),fc=focusHz(k[16]),sep=2**(k[17]/24),q=qOf(k[19]);
  const f1=fc/sep,f2=fc*sep;
+ const vcf=P.wiring.tone===2,bypass=P.muted[3]||P.wiring.tone===1;
+ const cutoff=cutoffHz(k[16]),resonance=vcfQ(k[17]),shape=k[18]/24;
+ function filterResponse(freq){
+  const u=prewarp(freq)/prewarp(cutoff),s=u/resonance;
+  const real=Math.abs(shape)*(shape<0?1:-u*u)/Math.sqrt(Math.max(1,resonance));
+  const imag=(1-Math.abs(shape))*s;
+  return 10*Math.log10((real*real+imag*imag)/((1-u*u)**2+s*s));
+ }
  const g=P.muted[3]?1:10**(k[18]/20),g2=P.muted[3]?1:10**(((1-k[35])*k[18]+k[35]*k[36])/20);
  const prewarp=f=>Math.tan(Math.PI*f/SR);
  const a=prewarp(f1),b=prewarp(f2);
@@ -3348,15 +3504,15 @@ function showCurve(k){
  }
  c.clearRect(0,0,510,270);
  c.font='bold 27px Menlo,monospace';c.textBaseline='middle';
- c.fillStyle='#98e9d4';c.fillText(P.muted[3]?'EQ BYPASS':P.knobs[35]?'SPLIT':(g===1?'FLAT':g<1?'CUT':'BOOST'),21,32);
- c.fillStyle='#cbe0dc';c.textAlign='right';c.fillText(Math.round(f1)+' / '+Math.round(f2)+' Hz',489,32);c.textAlign='left';
+ c.fillStyle='#98e9d4';c.fillText(bypass?'BYPASS':vcf?'VCF '+display(18,k[18]):P.knobs[35]?'SPLIT':(g===1?'FLAT':g<1?'CUT':'BOOST'),21,32);
+ c.fillStyle='#cbe0dc';c.textAlign='right';c.fillText(vcf?Math.round(cutoff)+' Hz':Math.round(f1)+' / '+Math.round(f2)+' Hz',489,32);c.textAlign='left';
  c.strokeStyle='#253536';c.lineWidth=2;c.beginPath();
  for(let x=22;x<490;x+=58){c.moveTo(x,65);c.lineTo(x,245)}
  for(let y=65;y<=245;y+=45){c.moveTo(22,y);c.lineTo(487,y)}c.stroke();
  c.strokeStyle='#456161';c.beginPath();c.moveTo(22,155);c.lineTo(486,155);c.stroke();
  c.lineWidth=4;c.strokeStyle=g>=1?'#83f8d3':'#ffc378';c.beginPath();
  for(let i=0;i<=464;i++){
-  const hz=prewarp(40*250**(i/464)),db=response(hz/a,g)+response(hz/b,g2);
+  const hz=prewarp(40*250**(i/464)),db=bypass?0:vcf?filterResponse(hz):response(hz/a,g)+response(hz/b,g2);
   c.lineTo(22+i,clip(155-db*3.4,59,252));
  }
  c.stroke();c.lineTo(486,155);c.lineTo(22,155);c.closePath();c.fillStyle=c.strokeStyle+'30';c.fill();
@@ -3469,12 +3625,12 @@ function showKnob(i){
 }
 let tipTimer;
 function adjust(i,v,keepPosition=false){
- const [,lo,hi,hint]=control[i],name=controlName(i);
+ const [,lo,hi]=control[i],name=controlName(i),hint=functionHint(i);
  if(i===36&&!P.knobs[35]){P.knobs[35]=1;showKnob(35)}
  if(!keepPosition)rackUI.align(i);
  P.knobs[i]=Math.round(clip(v,lo,hi));showKnob(i);
- if(i===18||i===35||i===36)updateSplit();
- edited=true;changed(true);setHint(hint+' · '+display(i,P.knobs[i]));
+ if(i===17||i===18||i===35||i===36)updateSplit();
+ edited=true;changed(true);setHint((idleHint(i)||hint)+' · '+display(i,P.knobs[i]));
  rackUI.select(i);
  if(rackUI.active)return;
  const r=dialNodes[i].getBoundingClientRect(),tip=$('value');
@@ -3567,7 +3723,7 @@ function paint(){
  trace.forEach((_,i)=>{
   $('solo'+i).setAttribute('aria-pressed',String(P.monitor===i+2));
   $('bypass'+i).setAttribute('aria-pressed',String(P.muted[i]));
-  $('bypass'+i).textContent=P.muted[i]?'Restore '+['B','strike','ring','EQ','drive','sub'][i]:mutedLabels[i];
+  $('bypass'+i).textContent=P.muted[i]?'Restore '+['B','strike','res','tone','drive','sub'][i]:mutedLabels[i];
  });
 }
 let previewTimer;
@@ -3602,7 +3758,37 @@ const portName=id=>portTargets[id]||controlName(id);
 const portLabel=r=>portSources[r.src]+' → '+portName(r.dest)+' '+unit(r.depth,'%');
 const chordNames=chords.map(c=>c[0]),layouts=['Close','Open','Wide'];
 const lfoNames=['Sine','Triangle','Rise','Fall','Pulse','Sample & hold'];
-const ampNames=['Gate','ENV 1','ENV 2'];
+const ampNames=['Gate','ENV 1','ENV 2'],vcaNames=[...ampNames,'On'],vcaBuses=['A','B','AB','Sub'];
+const vcaLabel=m=>m.vca?m.vca.map(i=>vcaNames[i]).join(' / '):'Linked';
+function assignVca(i,value){
+ const m=P.motion;
+ m.vca??=Array(4).fill(m.amp);
+ m.vca[i]=value;
+}
+function idleHint(id){
+ const active=i=>P.knobs[i]||cvActive(i);
+ const {mod,ab,tone,noise}=P.wiring,io=P.inlets;
+ if(id===25){
+  if(mod===2)return 'C idle · A feeds PM 2';
+  if(io.pm)return 'C idle · EXT PM replaces C';
+  if(!active(26))return 'Raise PM 2 to hear C';
+ }
+ if((id===25||id===26)&&mod===0&&!active(4)&&!active(27)&&!active(3)&&P.monitor!==9)return 'Raise B, PM 1 or AB';
+ if(id===FOLD&&ab!==2)return 'Switch AB to Fold';
+ if(id===FOLD&&!active(27)&&P.monitor!==11)return 'Raise AB or solo AB';
+ if(id>=16&&id<=19||id===35||id===36){
+  if(P.muted[3])return 'Restore Tone on PATH';
+  if(tone===1)return 'Tone off · choose EQ or VCF';
+  if(tone===2&&id>18)return 'EQ only · select EQ';
+  if(!tone&&id<18&&!active(18)&&!(P.knobs[35]&&active(36)))return 'EQ flat · turn Bands';
+ }
+ if([12,13,14,31,32,33,34,40].includes(id)&&(!active(15)||P.muted[2])&&P.monitor!==10)return 'Dry · raise Wet or tap Res Out';
+ if(id===37&&!P.external)return 'Connect EXT IN';
+ if(id===22&&noise===2&&io.res)return 'RES IN replaces internal send';
+ if(id===4&&!active(4)&&active(3))return 'B still feeds PM 1';
+ if(id===27&&P.monitor===11)return 'AB solo is pre-fader';
+ return '';
+}
 const triggerNames=['Gate','Kick'];
 const patchIDs=[4,5,10,11];
 const hasRast=()=>P.motion.inputs.some(r=>r.src>=6);
@@ -3794,7 +3980,17 @@ function expression(tab=0,focus=-1){
   desc('±5 V at full depth spans 10 chord steps, four inversions, the full Spread range or ±24 semitones on B. Inputs add to the panel and virtual CV. Stretch changes distances inside the chord.');
   desc('Patch Rastouille connects its four outputs in order and keeps your destinations. Edit its clock and patch separately. Live voltages are sampled at browser speed.');
  }else{
-  if(tab===2)field(tag(root,'div','auxTools'),'ampEnv','Amplitude',m,'amp',ampNames);
+  if(tab===2){
+   const tools=tag(root,'div','auxTools');
+   field(tools,'ampEnv',m.vca?'Noise':'All voices',m,'amp',ampNames,{build:true});
+   vcaBuses.forEach((name,i)=>{
+    const selector={src:vcaSource(m,i)};
+    field(tools,'vca'+i,name,selector,'src',vcaNames,{change:()=>assignVca(i,selector.src),build:true});
+   });
+   const link=tag(tools,'button','',m.vca?'Link to common envelope':'Linked');link.disabled=!m.vca;
+   link.onclick=()=>{m.vca=null;editMod();expression(2)};
+   desc('Each fader can follow Gate, ENV 1, ENV 2 or stay on. The raw outputs and phase sends stay open.');
+  }
   const pair=tag(root,'div','pair');
   for(let i=0;i<2;i++){
    const j=tab===2?i:i+2,prefix=(tab===2?'env':'lfo')+i;
@@ -3910,13 +4106,17 @@ function findSound(e){
  mode.onchange=()=>$('bankNote').textContent={
   module:'Keeps your modulation and inputs. Follow turns off.',
   sound:'Loads the sound and its modulation. Keeps your current pattern, Hold and EXT IN.',
-  demo:'Loads modulation, pattern, Hold, Voice and an example source. File and live inputs stay connected.'
+  demo:'Loads modulation, pattern, Hold, Voice and example cables. File and live inputs stay connected.'
  }[mode.value];
  mode.onchange();
  const rows=recipes.map(([name,knobs,routes,tip,wiring,opts],i)=>{
   const n=programNumber(i),group=programGroup(i),s=scenes[opts.scene??0];
   const cv=routes.map(([id,src])=>cvNames[src]+' '+(id===26?depthNames[wiring?.mod||0]:control[id][0]));
   const tags=[group,n,name,tip,s.name,...cv];
+  if(knobs[27])tags.push(wiringControls.ab.names[wiring?.ab||0]);
+  if(wiring?.tone===2)tags.push('VCF filter');
+  if(opts.motion?.vca)tags.push('VCA',vcaLabel(opts.motion));
+  if(opts.inlets)tags.push(...Object.keys(opts.inlets).map(k=>({pitch:'B V/oct',pm:'EXT PM',res:'RES IN',sync:'SYNC'})[k]));
   if(opts.harmony){
    tags.push(chordNames[opts.harmony.chord],opts.harmony.musical?'Musical':'Harmonic');
    for(const r of opts.motion.inputs)if(r.src)tags.push(portLabel(r));
@@ -3934,6 +4134,7 @@ function findSound(e){
    if(example){
     chooseScene(opts.scene??0);P.hold=!!opts.hold;P.monitor=1;P.root=false;P.gateMode=0;
     if(P.external<4)P.external=opts.external||0;
+    P.inlets={...patch().inlets,...opts.inlets};
    }
    $('follow').checked=mode.value!=='module';
    loadModule(String(i));
@@ -3961,24 +4162,27 @@ $('guide').onclick=()=>{
 <h3 id="guideNotes">Inputs, recall and playing tips</h3>
 <p><b>Fullscreen.</b> In Rack, turn your phone sideways or tap Fullscreen. Tap Loop above the screen. More → Rastouille toggles the second panel. Tap its LCD to open the full editor. Hiding the panel keeps patched outputs running. Drag knobs up or right to increase, down or left to decrease. Values appear over the jacks. An arrow points to the pickup target. Tap More for patches, patterns and volume. Use ‹ and › to change patches. Turn Follow off to keep your CV settings. Exit returns to the rack while playback continues.</p>
 <p><b>iPhone.</b> Tap Play loop and adjust media volume while the loop runs. If the meters move but you hear nothing, check the selected output and try opening the page directly in Safari with Silent Mode off. ↓ WAV saves the current loop for listening outside the synth.</p>
-<p><b>Module.</b> The 58 panel settings and Harmony belong to the sound. Press SHIFT + PATH encoder 1 or tap a CV 1–4 jack for the harmony and motion controls. The five PLAY assignments belong to this browser. Assign PD A and PD B to two favourites to play them simultaneously.</p>
+<p><b>Module.</b> The 61 panel settings and Harmony belong to the sound. Press SHIFT + PATH encoder 1 or tap a CV 1–4 jack for the harmony and motion controls. PLAY has four assignments plus SHIFT + 4. It starts with PM Wave, PD A, PD B and Fold.</p>
 <p><b>One shot.</b> Choose One shot in the pattern menu. Tap Hit to retrigger. More in landscape and Inputs in portrait have a keyboard and a 10–2000 ms gate. WAV exports the first attack and decay. With live input, Record hit starts a new 3.2-second capture.</p>
-<p><b>Modulation.</b> Each of the 38 CV destinations remembers a source and depth from −100% to +100%. Choose a sine, triangle, rising ramp, note decay, kick envelope or either custom ENV or LFO. LFO cycle and Strike source also follow modulation. A–D store module and modulation together.</p>
+<p><b>Modulation.</b> Each of the 39 CV destinations remembers a source and depth from −100% to +100%. Choose a sine, triangle, rising ramp, note decay, kick envelope or either custom ENV or LFO. LFO cycle and Strike source also follow modulation. A–D store module and modulation together.</p>
 <p><b>Rack.</b> Pitch, gate, Hold, EXT IN, Choke, notes, tempo, kick pattern, backing mix and monitoring stay independent of the stored sound.</p>
 <p><b>Graph.</b> Choose a block for its function, settings and a listening tap. Focus follows its inputs and sends. Modulation traces the note, gate and patched CV. Dotted routes are off. Values show base settings when stopped and include modulation during playback. A white dot marks a solo tap. Monitor changes also affect WAV export.</p>
-<p><b>Routing.</b> Drag a metal toggle up or down or tap its printed position. PM 1 sets B → A. PM 2 follows MOD. Press Path to see the four connections. Tap the screen to select any position. The meters show the second phase send, wet return, change from saturation and noise level. Try Industrial · Arc weld for crossed feedback or Neuro · Cascade for two delays in series. Wiring follows the module and is stored in slots A–D. You can compare and copy each switch separately.</p>
+<p><b>Routing.</b> Drag a metal toggle up or down or tap its printed position. PM 1 sets B → A. PM 2 follows MOD. Press PATH to see the six connections. Tap the screen to select any position. The meters show the second phase send, wet return, change from saturation, noise level, AB and tone change. Try Industrial · Arc weld for crossed feedback or Neuro · Cascade for two delays in series. Wiring follows the module and is stored in slots A–D. You can compare and copy each switch separately.</p>
 <p><b>Pickup.</b> Knobs, sliders and switches follow each preset. Enable Pickup to simulate passive hardware. Move a pot or fader to the displayed target to take over. An asterisk marks a recalled route that differs from its lever. Moving the lever selects its new position. Align simulates matching every control by hand.</p>
 <p><b>Mod.</b> B → A always uses PM Index. The second depth knob and its CV move between C → B, C → A and A → B. The last position uses A one sample late and parks oscillator C.</p>
-<p><b>Ring.</b> Parallel sends the same signal to both lines. Series feeds R1 into R2 before the R1 fader. Cross feeds each damped return into the other delay using the receiving delay’s signed Regen.</p>
-<p><b>Drive.</b> Pre saturates Excite before the dry split. Mid saturates the Wet blend before EQ. Post saturates after EQ. The output filters and Self PM tap stay after all three positions.</p>
-<p><b>Noise.</b> Audio joins Excite. PM bends oscillator A instead. Wet only feeds the delay input after the dry split. Raise Noise and Wet, then try changing Ring. Strike’s short burst stays independent.</p>
+<p><b>AB.</b> Ring multiplies A and B. Diff rectifies their difference. Fold reflects their sum at the limits. Raise AB and turn PLAY 4 or press WAVE 3 for Fold depth. Use the Monitor menu for AB solo.</p>
+<p><b>Tone.</b> EQ and VCF share three knobs and their incoming CV. Off bypasses both. VCF uses cutoff, resonance and a continuous low / band / high pass blend. Its mode is band pass at noon.</p>
+<p><b>Patch cables.</b> B V/oct replaces the pitch sequence for B. Sync resets A. EXT PM replaces C in the two forward modes. RES IN replaces the resonator send. Those three audio jacks can take a probe, kick punch or the shared EXT bus before its fader. Set EXT Level to zero for an isolated send. RAW A and RAW B take the centre pair before levels and envelopes. RES OUT follows both return faders before Wet.</p>
+<p><b>Res.</b> Parallel sends the same signal to both lines. Series feeds R1 into R2 before the R1 fader. Cross feeds each damped return into the other delay using the receiving delay’s signed Regen.</p>
+<p><b>Drive.</b> Pre saturates Excite before the dry split. Mid saturates the Wet blend before Tone. Post saturates after Tone. The output filters and Self PM tap stay after all three positions.</p>
+<p><b>Noise.</b> Audio joins Excite. PM bends oscillator A instead. Wet only feeds the delay input after the dry split. Raise Noise and Wet, then try changing RES. Strike’s short burst stays independent.</p>
 <p><b>54 HP rack.</b> Drag a pot, fader or push encoder up and down. The computer’s Shift key slows drags. Tap a knob or a fader cap for an exact value, right-click for CV. Tap a jack to patch it or listen at an output. View cycles the screen. Tap the glass for a larger display. Freeze a waveform to inspect one instant while the voice keeps running.</p>
 <p><b>Wave.</b> Turn encoders 1 and 2 to choose a bank independently for A and B. Tap either encoder or Shape knob for the bank picker and its live waveform. Drag the black Shape knobs or patch A SHP and B SHP to scan. Encoder 4 adjusts B Fine. The PM 1 knob sets PM Index.</p>
 <p><b>Wave banks.</b> Pair is the original sine to saw range. Classic sweeps from sine through triangle, saw and square to a 12.5% pulse. Vowel, Hollow and Teeth each have 33 frames. With Follow on, try DnB · Vowel, Brostep · Hollow and Industrial · Teeth with their matching patterns. Tap Upper to hear them alone.</p>
-<p><b>Phase distortion.</b> Press WAVE 5 to select PD A or PD B, then turn. Try Phase bite with Follow on. The faint cycle shows the original shape and the bright trace follows CV. Tap Shape for a slider, or use the editor for exact amounts.</p>
+<p><b>Phase distortion.</b> Press WAVE 4 to select PD A or PD B, then turn. Try Phase bite with Follow on. The faint cycle shows the original shape and the bright trace follows CV. Tap Shape for a slider, or use the editor for exact amounts.</p>
 <p><b>PM Wave.</b> Encoder 3 blends B’s sine into its shaped waveform before the B fader. PM Index sets how far this bends A. With Follow on, try Ghost B. B’s fader and the product are down, so changes to Shape B reach the output only through phase modulation. The Waves display shows the three curves over one cycle before phase changes. Press View for the actual outputs.</p>
-<p><b>Forge.</b> Nine faders set the source and return levels. Osc Bus scales A, B and A × B together. In Add, these three levels are independent. Fade reduces A and B as the product rises. C can modulate B or A. It has no direct fader. The B fader leaves B → A modulation intact. Tap a value for precise input. Enable Follow for the full patch demonstrations. Try Split pulse for the shape controls, Sidebands for the mixer, Fracture for noise and detuned delay, Throat for C → B, Rivet for ringing steel, and Shear for short repeatable attacks.</p>
-<p><b>Excitation.</b> Noise has its own level, colour and decay. Length at Gate sustains. A × B multiplies the oscillators. Self PM feeds the previous filtered upper sample into A. Turn it up gradually. Phase Reset restarts the upper oscillators on each gate.</p>
+<p><b>Forge.</b> Nine faders set the source and return levels. Osc Bus scales A, B and AB together. In Add, these three levels are independent. Fade reduces A and B as the product rises. C can modulate B or A. It has no direct fader. The B fader leaves B → A modulation intact. Tap a value for precise input. Enable Follow for the full patch demonstrations. Try Split pulse for the shape controls, Sidebands for the mixer, Fracture for noise and detuned delay, Throat for C → B, Rivet for ringing steel, and Shear for short repeatable attacks.</p>
+<p><b>Excitation.</b> Noise has its own level, colour and decay. Length at Gate sustains. AB in Ring multiplies the oscillators. Self PM feeds the previous filtered upper sample into A. Turn it up gradually. Phase Reset restarts the upper oscillators on each gate.</p>
 <p><b>Resonators.</b> Wet blends in the sum of the independent R1 and R2 returns. R1 Sign reverses Regen. R2 Tune is relative to Ring Tune. R2 Regen is signed. Both share Damp. Choke clears both tails, leaving the dry sound. Steps opens a rhythm lane. Split EQ makes Bands the low gain and High Gain the second gain.</p>
 <p><b>EXT IN.</b> The external source and choke jack stay connected across patch loads. Load file plays a local loop from bar 1, using up to six seconds. Live input uses the browser’s audio device after you press Connect. Use headphones. Stop releases the input. Record 2 bars captures the monitor while it plays. To hear the external signal alone, choose Upper and zero Osc Bus, Noise and Strike. Set EXT Level and Wet to taste.</p>
 <p><b>Oscillators.</b> A carries the note. B adds a second pitch through the OSC B fader, and changes the phase of A through PM Index. B can do either job alone. Sync resets B to A. Unison repeats the same settings across one, three or five pairs.</p>
@@ -4089,7 +4293,7 @@ group('drums',['Off','Punch','Full'],i=>{
 });
 group('listen',['Rack','Voice','Upper','Sub'],i=>{P.monitor=[0,1,6,7][i];changed()});
 const memoryKey='modularcore.forge.sounds.4';
-const capture=({scene,hold,drums,kickLevel,monitor,root,gateMode,external,choke,...sound})=>({sound:structuredClone(sound),index:activeRecipe});
+const capture=({scene,hold,drums,kickLevel,monitor,root,gateMode,external,choke,inlets,...sound})=>({sound:structuredClone(sound),index:activeRecipe});
 let slots=[null,null,null,null],storing=false;
 try{
  const saved=JSON.parse(localStorage.getItem(memoryKey)??localStorage.getItem('modularcore.forge.sounds.3')??localStorage.getItem('modularcore.forge.sounds.2')??localStorage.getItem('modularcore.forge.sounds.1'));
@@ -4097,9 +4301,9 @@ try{
   slots=saved.map(q=>{
    if(!q||!recipes[q.index])return null;
    const a=q.sound,n=a?.knobs?.length;
-   if(![22,38,41,44,45,control.length].includes(n)||![a.cv,a.depth].every(x=>Array.isArray(x)&&x.length===n)||a.muted?.length!==6)return null;
+   if(![22,38,41,44,45,47,control.length].includes(n)||![a.cv,a.depth].every(x=>Array.isArray(x)&&x.length===n)||a.muted?.length!==6)return null;
    upgradeSound(a);
-   a.harmony??=harmonyDefaults();a.motion??=motionDefaults();
+   a.harmony??=harmonyDefaults();a.motion??=motionDefaults();a.motion.vca??=null;
    const wiring=defaultWiring();
    for(const id of Object.keys(wiring)){
     const value=a.wiring?.[id];
@@ -4184,11 +4388,12 @@ function renderComparison(){
  compareFields('Harmony','Custom ',P.harmony.custom,target.harmony.custom,['1','2','3','4','5']);
  for(const [id,spec] of Object.entries(wiringControls)){
   const now=P.wiring[id],want=target.wiring[id];
-  row('Routing',id.toUpperCase()+' path',spec.names[now],spec.names[want],now===want,()=>P.wiring[id]=want);
+  row('Routing',routeName(id)+' path',spec.names[now],spec.names[want],now===want,()=>P.wiring[id]=want);
  }
  scalar('rate','LFO cycle',v=>$('rate').options[v].text);
  scalar('exciter','Strike in',v=>$('strike').options[v].text);
  const a=P.motion,b=target.motion;
+ row('Modulation','A / B / AB / Sub',vcaLabel(a),vcaLabel(b),vcaLabel(a)===vcaLabel(b),()=>a.vca=b.vca?.slice()??null);
  compareFields('Modulation','',a,b,{amp:['Amp',v=>ampNames[v]]});
  a.inputs.forEach((r,i)=>compareFields('Modulation','CV '+(i+1)+' ',r,b.inputs[i],{
   src:['source',v=>portSources[v]],dest:['target',portName],depth:'depth %',volts:'volts'}));
@@ -4205,7 +4410,7 @@ function renderComparison(){
  }
  P.knobs.forEach((v,i)=>{
   const want=target.knobs[i];
-  row('Panel',controlName(i),display(i,v),display(i,want,target.harmony),v===want,()=>P.knobs[i]=want);
+  row('Panel',controlName(i),display(i,v),display(i,want,target.harmony,target.wiring.tone),v===want,()=>P.knobs[i]=want);
  });
  P.muted.forEach((v,i)=>{
   const want=target.muted[i];
@@ -4313,7 +4518,29 @@ async function setup(capturing=false){
 // These are rack connections, shared across sound changes. Audio stays in this page.
 let sample=null,sampleName='',sampleID=0,stream=null,sourceNode=null,armID=0;
 let chokeSeen=0,chokeTimer,recording=false,loadID=0,inputProblem='';
+const inletMenus={bpitch:['pitch','B follows A until patched. Set a pitch relative to the pattern root before ratio and fine.'],
+ syncIn:['sync','A resets at the rising edge. Internal Sync also locks B to A.','88 Hz pulse'],
+ extPm:['pm','Replace C before PM 2. Mutual A ↔ B keeps its internal feedback.','163 Hz sine'],
+ resIn:['res','Replace the internal delay send. Res Out follows both return faders before Wet.','Noise burst']};
+for(const [id,[key,help,probe]] of Object.entries(inletMenus)){
+ const el=$(id);el.title=help;
+ const names=key==='pitch'?['Follow A',...Array.from({length:49},(_,i)=>'Root '+unit(i-24,' st'))]:
+  ['Normal','EXT bus','Kick · Punch',probe];
+ names.forEach((name,i)=>el.add(new Option(name,i)));
+ el.onchange=()=>{
+  P.inlets[key]=key==='pitch'?(el.selectedIndex?el.selectedIndex-25:null):el.selectedIndex;
+  changed();setHint(help+(probe&&el.selectedIndex===1&&!P.external?' Choose an EXT IN source.':''));
+ };
+}
+listenNames.forEach((name,i)=>$('tapOut').add(new Option(name,i)));
+$('tapOut').onchange=e=>{P.monitor=e.target.selectedIndex;changed()};
 function paintJacks(){
+ $('tapOut').selectedIndex=P.monitor;
+ for(const [id,[key]] of Object.entries(inletMenus)){
+  const v=P.inlets[key];
+  $(id).selectedIndex=key==='pitch'?(v==null?0:v+25):v;
+  $(id).previousElementSibling.firstChild.classList.toggle('lit',!!$(id).selectedIndex);
+ }
  $('external').selectedIndex=P.external;$('choke').selectedIndex=P.choke;
  $('arm').hidden=P.external!==5;$('arm').textContent=stream?'Disconnect':'Connect';
  $('loadAudio').hidden=P.external===5;
@@ -4676,8 +4903,8 @@ function paintSequence(){
  $('bpm').value=s.bpm;$('key').value=s.key;
  $('register').selectedIndex=s.oct;$('kickType').selectedIndex=s.patch;
  $('undoScore').disabled=JSON.stringify(s)===JSON.stringify(scenes[P.scene]);
- const nextTrace=JSON.stringify([s,P.motion,P.rate,P.root,P.gateMode,P.hold,P.exciter,P.choke,P.external,sampleID,!!P.drums]);
- const nextLanes=JSON.stringify([P.cv,P.depth,P.wiring.mod]);
+ const nextTrace=JSON.stringify([s,P.motion,P.rate,P.root,P.gateMode,P.hold,P.exciter,P.choke,P.external,P.inlets,sampleID,!!P.drums]);
+ const nextLanes=JSON.stringify([P.cv,P.depth,P.wiring,P.inlets]);
  if(nextTrace!==traceKey){
   traceKey=nextTrace;laneKey=nextLanes;traceData=null;requestTrace(getBank(P.scene));
  }else if(traceData&&laneKey!==nextLanes){
@@ -4827,31 +5054,57 @@ const rackUI=(()=>{
  const ROUTES=views.indexOf('Routes'),WAVES=views.indexOf('Waves');
  // The LCD, key legends, parameter guide and encoder gestures share this map.
  const pages={
-  PLAY:{main:[8,6,7,23,24],alternate:'Fine'},
-  WAVE:{main:[BANK_A,BANK_B,PM_WAVE,2,PD_A],shift:[8,9,30,29,5],alternate:'Pitch',view:WAVES},
+  PLAY:{main:[PM_WAVE,PD_A,PD_B,FOLD,2],alternate:'Assign'},
+  WAVE:{main:[BANK_A,BANK_B,PM_WAVE,PD_A,2],shift:[8,9,30,29,5],alternate:'Pitch',view:WAVES},
   BODY:{main:[23,24,31,32,33],shift:[14,19,35,36,TRIM],alternate:'Tone',view:views.indexOf('EQ')},
   PATH:{main:[MUTE+1,MUTE+2,MUTE+3,MUTE+4,MUTE+5],shift:[6,7,10,39,MUTE],alternate:'Voice',view:ROUTES}
  };
  const pdPair=[PD_A,PD_B];
- const playKey='modularcore.forge.play.4',defaults=pages.PLAY.main.slice();
- let page=panelDemo||wiringDemo?'PATH':'WAVE',shifted=false;
- const encRow=(alt=shifted)=>(alt&&pages[page].shift)||pages[page].main;
+ const playKey='modularcore.forge.play.5',defaults=pages.PLAY.main.slice();
+ let page=panelDemo||wiringDemo?'PATH':demoIndex>=152?'PLAY':'WAVE',shifted=false,second=false;
+ // Keep stable IDs during drags, even when the page changes under another finger.
+ const VCA=MUTE+6,CV=VCA+4,ENV=CV+4,targets=[...Object.keys(portTargets),...cvDestinations];
+ const contours=[['Attack',0,4000],['Decay',1,8000],['Sustain',0,100],['Release',1,8000],['Curve',-100,100]];
+ function special(id){
+  if(id<CV){
+   const j=id-VCA,v=vcaSource(P.motion,j);
+   return {name:vcaBuses[j]+' VCA',v,text:vcaNames[v],range:[0,3],set:x=>assignVca(j,x)};
+  }
+  if(id<ENV){
+   const j=id-CV,r=P.motion.inputs[j];
+   return {name:'CV '+(j+1),v:targets.indexOf(r.dest),text:portName(r.dest),range:[0,targets.length-1],set:x=>r.dest=targets[x]};
+  }
+  const j=id-ENV,env=P.motion.env[Math.floor(j/5)],[name,lo,hi]=contours[j%5],key=name.toLowerCase(),v=env[key];
+  return {name,v,text:v+(hi===100?'%':' ms'),range:[lo,hi],set:x=>env[key]=x};
+ }
+ const extraPages={
+  ENV:[VCA,VCA+1,VCA+2,VCA+3,24],CV:[CV,CV+1,CV+2,CV+3,PM_WAVE],
+  E1:contours.map((_,j)=>ENV+j),E2:contours.map((_,j)=>ENV+5+j)
+ };
+ const encRow=(alt=shifted)=>{
+  const row=extraPages[page]||(second?pages[page].shift:pages[page].main);
+  return [row[0],row[1],row[2],row[alt?4:3]];
+ };
  const encId=j=>encRow()[j];
- const rowTitle=()=>shifted?'SHIFT / '+pages[page].alternate.toUpperCase():page;
- const shortNames={0:'Shape A',1:'B ratio',2:'B fine',3:'PM 1',4:'B level',6:'Unison',10:'Bus',12:'Ring',22:'Noise',23:'Colour',24:'Length',25:'C ratio',28:'Self PM',30:'Bend ms',31:'R1 sign',32:'R2 tune',33:'R2 regen',34:'R2',35:'EQ link',36:'High',37:'Ext in',38:'A level',39:'Ring mix',40:'R1'};
- const routeNames=['B','Strike','Ring','EQ','Drive','Sub'];
- const nameOf=i=>i===26?controlName(i):i>=MUTE?routeNames[i-MUTE]:i===TRIM?'Trim':i===18&&P.knobs[35]?'Low':shortNames[i]||controlName(i);
- const fullName=i=>i>=MUTE?routeNames[i-MUTE]+' path':i===TRIM?'Upper trim':i===18&&P.knobs[35]?'Low gain':controlName(i);
- const valueOf=i=>i>=MUTE?+!P.muted[i-MUTE]:i===TRIM?P.trim:P.knobs[i];
- const format=i=>i>=MUTE?(valueOf(i)?'ON':i>=MUTE+2&&i<=MUTE+4?'BYP':'OFF'):i===TRIM?unit(P.trim,'dB'):display(i,P.knobs[i]);
- const isBinary=i=>i>=MUTE||(switches.includes(i)&&control[i][2]===1);
- const range=i=>i>=MUTE?[0,1]:i===TRIM?[-16,16]:control[i].slice(1,3);
+ const rowTitle=()=>(second?pages[page].alternate:page)+(shifted?' / SHIFT':'');
+ const shortNames={0:'Shape A',1:'B ratio',2:'B fine',3:'PM 1',4:'B level',6:'Unison',10:'Bus',12:'Tune',22:'Noise',23:'Colour',24:'Length',25:'C ratio',28:'Self PM',30:'Bend ms',31:'R1 sign',32:'R2 tune',33:'R2 regen',34:'R2',35:'EQ link',36:'High',37:'Ext in',38:'A level',39:'AB mix',40:'R1'};
+ const routeNames=['B','Strike','Res','Tone','Drive','Sub'];
+ const nameOf=i=>i>=VCA?special(i).name:i===26?controlName(i):i>=MUTE?routeNames[i-MUTE]:i===TRIM?'Trim':i===18&&!P.wiring.tone&&P.knobs[35]?'Low':shortNames[i]||controlName(i);
+ const fullName=i=>i>=VCA?special(i).name:i>=MUTE?routeNames[i-MUTE]+' path':i===TRIM?'Upper trim':i===18&&!P.wiring.tone&&P.knobs[35]?'Low gain':controlName(i);
+ const valueOf=i=>i>=VCA?special(i).v:i>=MUTE?+!P.muted[i-MUTE]:i===TRIM?P.trim:P.knobs[i];
+ const format=i=>i>=VCA?special(i).text:i>=MUTE?(valueOf(i)?'ON':i>=MUTE+2&&i<=MUTE+4?'BYP':'OFF'):i===TRIM?unit(P.trim,'dB'):display(i,P.knobs[i]);
+ const isBinary=i=>i>=MUTE&&i<VCA||(switches.includes(i)&&control[i][2]===1);
+ const range=i=>i>=VCA?special(i).range:i>=MUTE?[0,1]:i===TRIM?[-16,16]:control[i].slice(1,3);
  const amount=i=>{const [a,b]=range(i);return (valueOf(i)-a)/(b-a)};
  const tintFor=i=>i>=TRIM?mint:tint(i);
- const jackOrder=[0,1,6,'ext','choke',3,12,2,13,'cpm',4,5,7,8,'wet',9,10,11,14,15,16];
- const extraJacks={4:['CV 1','aux0'],5:['CV 2','aux1'],10:['CV 3','aux2'],11:['CV 4','aux3'],ext:['EXT IN','external'],choke:['CHOKE','choke'],cpm:['C → B',26],wet:['WET',15]};
+ const jackOrder=[0,1,'sync',3,2,13,7,8,4,5,'bpitch',6,'choke',12,'cpm','expm','wet',9,10,11,
+  'ext','resIn','rawA','rawB','resOut',14,15,16];
+ const extraJacks={4:['CV 1','aux0'],5:['CV 2','aux1'],10:['CV 3','aux2'],11:['CV 4','aux3'],
+  ext:['EXT IN','external'],choke:['CHOKE','choke'],cpm:['PM 2',26],wet:['WET',15],
+  bpitch:['B V/OCT','bpitch'],sync:['SYNC','syncIn'],expm:['EXT PM','extPm'],resIn:['RES IN','resIn'],
+  rawA:['RAW A','monitor',8],rawB:['RAW B','monitor',9],resOut:['RES OUT','monitor',10]};
  const encoders=[],dials=[],sliders=[],ports=[];
- let active=false,view=pages[page].view,last=null,frozen=null,cursor=512,flashTimer;
+ let active=false,view=pages[page].view??WAVES,last=null,frozen=null,cursor=512,flashTimer;
  const svg=(x,y,content)=>`<g transform="translate(${x} ${y})">${content}</g>`;
  const ink=(x,y,s,size=3.35,color=ivory)=>label(x,y,s,size,color,.105);
  const disk=(r,fill,stroke='none',w=.18)=>`<circle r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
@@ -4905,14 +5158,14 @@ const rackUI=(()=>{
    s+=`<g transform="${side?`translate(${W} 0) scale(-1 1)`:''}">${lines}</g>`;
   }
   s+=label(W/2,6.55,'FORGE',6.9,ivory,1.72);
-  s+=svg(W/2-14,118,logo.replace(/ id="[^"]+"/g,''));
-  s+=path('M4 8.5H270M4 53.1H163M165 10V100.9M4 100.9H163M117 10V51.6',amber,.2);
+  s+=svg(W/2-14,122.4,logo.replace(/ id="[^"]+"/g,''));
+  s+=path('M4 8.5H270M4 51.7H163M166.7 10V117M4 90.9H163M115.2 10V50.2',amber,.2);
   const {x,y,w,h}=displayBox;
   s+='<g id="lcdOpening">'+box(x-1.6,y-1.6,w+3.2,h+3.2,1.4,'none',amber,.24);
   s+=svg(x+w/2,y+h/2,opening('lcd1','display','Routes / scope',x+w/2,y+h/2,w,h))+'</g>';
   // Gold signal paths converge under the mixer and leave the jack row at the right.
   for(const [x,span] of [[13,105],[W-13,-105]]){
-   s+=path(`M${x} 117.3h${span}`,amber,.22)+svg(x+span,117.3,disk(.68,'none',amber,.28));
+   s+=path(`M${x} 124.3h${span}`,amber,.22)+svg(x+span,124.3,disk(.68,'none',amber,.28));
   }
   return s;
  }
@@ -4940,11 +5193,11 @@ const rackUI=(()=>{
  }
  function pot(i,x,y,j=-1){
   const encoder=j>=0,r=encoder?5:9.85/2;
-  const name=encoder?'Encoder '+(j+1):({3:'PM 1',12:'RING',18:'BANDS',26:'PM 2'})[i]||control[i][0];
+  const name=encoder?'Encoder '+(j+1):({3:'PM 1',12:'TUNE',16:'FOCUS / FREQ',17:'GAP / Q',18:'BANDS / MODE',26:'PM 2'})[i]||control[i][0];
   let html=disk(8.4,'transparent');
   if(!encoder){
    for(let k=0;k<=10;k++)html+=`<path d="M0 -7.17V${k%5?-6.34:-5.72}" transform="rotate(${-140+28*k})" stroke="${amber}" stroke-width="${k%5?.24:.31}"/>`;
-   html+=ink(0,9.5,name,3.34);
+   html+=ink(0,9.05,name,3.17);
   }else{
    // A relative encoder has no pointer or end stops.
    html+=ink(0,-7.2,j+1,3.01,amber);
@@ -4958,11 +5211,11 @@ const rackUI=(()=>{
  }
  function routeToggle(id,x,y){
   const spec=wiringControls[id];
-  let html=ink(4.5,-6.26,id.toUpperCase(),3.37,amber);
+  let html=ink(4.5,-6.26,routeName(id),3.37,amber);
   html+=path('M-4.92 -2V2M4.92 -2V2',amber,.25);
   for(const [n,legend] of spec.caps.entries()){
    const dy=(n-1)*3.93;
-   html+=`<g data-stop="${n}">${box(5.3,dy-1.94,9.15,3.88,0,'transparent')}${ink(9.9,dy+1,legend,2.93)}</g>`;
+   html+=`<g data-stop="${n}">${box(5.3,dy-1.94,9.15,3.88,0,'transparent')}${ink(9.15,dy+1,legend,id==='mod'?2.63:2.81)}</g>`;
   }
   html+=hardware(disk(4.14,'#030405')+disk(3.92,'url(#nickel)','#353536')+
    path('M-1.91 -3.31H1.91L3.82 0 1.91 3.31H-1.91L-3.82 0Z','#373734',.17).replace('fill="none"','fill="url(#nickel)"')+
@@ -4971,7 +5224,7 @@ const rackUI=(()=>{
    <g class="tip">${svg(.36,.52,disk(1.53,'#0009'))}${disk(1.3,'url(#nickel)','#323336',.14)}${disk(.95,'url(#chrome)','#eceae2',.1)}</g></g>
    <circle class="halo" r="4.48" fill="none" stroke="${amber}" stroke-width=".32"/>
    <rect class="throw" x="-5.36" y="-5.42" width="10.72" height="10.84" fill="transparent"/>`);
-  return part('switch-'+id,'route',x,y,8.5,10.4,id.toUpperCase(),html,true);
+  return part('switch-'+id,'route',x,y,8.5,10.4,routeName(id),html,true);
  }
  function key(id,x,y,legend){
   const html=disk(5.2,'transparent')+ink(0,-4.02,legend,2.95)+hardware(
@@ -4980,18 +5233,42 @@ const rackUI=(()=>{
   return part(id,'key',x,y,5.5,5.5,legend,html);
  }
  function jack(id,j){
-  const title=id==='cpm'?'PM 2':id===2?'PM 1':(extraJacks[id]||jackSpecs[id])[0],out=j>=jackOrder.length-3;
-  const color=out?amber:j<5?red:mint;
-  const html=disk(6.13,'transparent')+(out?box(-5.65,-9.32,11.3,3.59,.48,amber)+disk(5.38,'none',amber,.25)+disk(4.91,'none',amber,.23):'')
-   +ink(0,-6.51,title,3.07,out?'#161419':ivory)
+  const names={0:'A V/OCT',2:'PM 1',7:'TUNE'};
+  const title=names[id]||(extraJacks[id]||jackSpecs[id])[0],out=j>=22;
+  const color=out?amber:mint;
+  const x=j<20?10.1+(j%10)*16:173.7+(j-20)*12.98;
+  const y=j<20?97.65+14.65*Math.floor(j/10):111.6;
+  const html=disk(5.8,'transparent')+(out?box(-5.96,5.84,11.92,3.55,.45,amber)+disk(5.38,'none',amber,.25)+disk(4.91,'none',amber,.23):'')
+   +ink(0,8.68,title,3.10,out?'#161419':ivory)
    +hardware(`<use href="#rackJack" transform="rotate(${j*17%60})"/>
    <g class="plug" color="${color}"><use href="#rackPlug"/></g>
    <circle r="5.49" fill="none" class="halo" stroke="${color}" stroke-width=".32"/>`);
-  return part('socket'+id,'jack',W/2+(j-10)*12.75,110.95,10,10,title,html);
+  return part('socket'+id,'jack',x,y,10,10,title,html);
  }
  // Default to the recalled sound. Pickup can simulate passive hardware.
  const held=new Map();
  const fixed=[...pots.flat(),...channelIds];
+ // A no-preset power cycle. Physical pots, faders and levers stay at their starting
+ // positions in this simulation. Only the hidden controls are retained on this link.
+ function instrumentStartup(){
+  const key='modularcore.forge.instrument.1';
+  const digital=control.map((_,i)=>i).filter(i=>!fixed.includes(i));
+  P=patch();activeRecipe=0;moduleRef=modRef='0';edited=modEdited=true;
+  try{
+   const saved=JSON.parse(localStorage.getItem(key));
+   if(saved?.values?.length===digital.length){
+    digital.forEach((id,j)=>P.knobs[id]=saved.values[j]);
+    for(const field of ['muted','trim','harmony','motion','exciter','rate'])P[field]=saved[field];
+   }
+  }catch{}
+  const persist=()=>{
+   const {muted,trim,harmony,motion,exciter,rate}=P;
+   const values=digital.map(i=>P.knobs[i]);
+   try{localStorage.setItem(key,JSON.stringify({values,muted,trim,harmony,motion,exciter,rate}))}catch{}
+  };
+  window.addEventListener('pagehide',persist);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)persist()});
+ }
  const setting=id=>typeof id==='string'?P.wiring[id]:P.knobs[id];
  const position=id=>held.get(id)??setting(id);
  function holdPanel(){
@@ -5031,7 +5308,7 @@ const rackUI=(()=>{
   const label=['Up','Centre','Down'][n]+' · '+spec.names[n]+(n===P.wiring[id]?'':' · recalled '+spec.names[P.wiring[id]]);
   key.setAttribute('aria-valuemin',0);key.setAttribute('aria-valuemax',2);
   key.setAttribute('aria-valuenow',2-n);key.setAttribute('aria-valuetext',label);
-  key.querySelector('title').textContent=id.toUpperCase()+' · '+label+' — Drag the lever or choose a label.';
+  key.querySelector('title').textContent=routeName(id)+' · '+label+' — Drag the lever or choose a label.';
  }
  function wireToggle(id){
   const key=$('switch-'+id),lever=key.querySelector('.throw');
@@ -5075,6 +5352,9 @@ const rackUI=(()=>{
  }
  function setParam(i,v,fromEncoder=false){
   const [lo,hi]=range(i);v=clip(v,lo,hi);
+  if(i>=VCA){
+   special(i).set(Math.round(v));select(i);editMod();return;
+  }
   if(i<TRIM){
    if(fromEncoder&&$('pickup').checked&&fixed.includes(i))held.set(i,position(i));
    adjust(i,v,fromEncoder);return;
@@ -5088,10 +5368,16 @@ const rackUI=(()=>{
   setHint(fullName(i)+' · '+format(i));
  }
  function tap(i){
-  if(page==='PATH'&&shifted&&i===6)return expression();
+  if(i>=ENV)return expression(2);
+  if(i>=CV)return expression(1,i-CV);
+  if(i>=VCA)return setParam(i,(valueOf(i)+1)%4);
+  if(page==='PATH'&&(shifted||i===6)&&encId(0)===i)return expression();
+  if(page==='WAVE'&&(i===PM_WAVE||i===FOLD)){
+   pages.WAVE.main[2]=i===PM_WAVE?FOLD:PM_WAVE;showRow();return;
+  }
   if(page==='WAVE'&&pdPair.includes(i)){
    // The target belongs to the page, never the sound or a PLAY assignment.
-   pages.WAVE.main[4]=i===PD_A?PD_B:PD_A;
+   pages.WAVE.main[3]=i===PD_A?PD_B:PD_A;
    showRow();
    return;
   }
@@ -5125,9 +5411,9 @@ const rackUI=(()=>{
    node.setPointerCapture(e.pointerId);
    const i=knob(),mm=node.getScreenCTM().d;
    // Finish a turn on its original assignment even if SHIFT is released first.
-   drag={pointer:e.pointerId,i,start:physical(i),x:e.clientX,y:e.clientY,moved:false,mm,fine:!absolute&&page==='PLAY'&&shifted};
+   drag={pointer:e.pointerId,i,start:physical(i),x:e.clientX,y:e.clientY,moved:false,mm};
    select(i);drawDisplay();
-   setHint(fullName(i)+' · '+format(i)+'  /  '+(control[i]?.[3]||'Drag to edit. Tap to change.'));
+   setHint(fullName(i)+' · '+format(i)+'  /  '+(idleHint(i)||functionHint(i)||'Drag to edit. Tap to change.'));
   };
   node.onpointermove=e=>{
    if(!drag||drag.pointer!==e.pointerId)return;
@@ -5140,7 +5426,7 @@ const rackUI=(()=>{
    }
    const [lo,hi]=range(i);
    const distance=fader?travel*mm:isBinary(i)?48:hi-lo<=16?Math.min(190,(hi-lo)*24):142;
-   const v=start+(drag.sideways?dx:dy)*(hi-lo)/(distance*(e.shiftKey||drag.fine?6:1));
+   const v=start+(drag.sideways?dx:dy)*(hi-lo)/(distance*(e.shiftKey?6:1));
    if(physical(i)!==Math.round(v*(i===TRIM?2:1))/(i===TRIM?2:1))turn(i,v);
   };
   node.onpointerup=e=>{
@@ -5181,10 +5467,11 @@ const rackUI=(()=>{
  function connect(id){
   if(patchIDs.includes(id))return expression(1,patchIDs.indexOf(id));
   if(!extraJacks[id])return openJack(id);
-  const [name,target]=extraJacks[id];
+  const [name,target,monitor]=extraJacks[id];
+  if(target==='monitor')return toggleMonitor(monitor);
   if(typeof target==='number')return modDialog(target);
   const menu=$(target);
-  modal(name,target==='external'?'<p>Feed the audio path before the resonators. File and live input controls are below the rack.</p>':'<p>Clear both delay memories with a trigger. The Choke key always works during playback.</p>');
+  modal(name,inletMenus[target]?'<p>'+inletMenus[target][1]+'</p>':target==='external'?'<p>Feed the audio path before the resonators. File and live input controls are below the rack.</p>':'<p>Clear both delay memories with a trigger. The Choke key always works during playback.</p>');
   group('options',Array.from(menu.options,o=>o.text),j=>{
    menu.selectedIndex=j;menu.dispatchEvent(new Event('change'));
    $('modal').close();
@@ -5209,7 +5496,7 @@ const rackUI=(()=>{
    [TRIM]:'−16 to +16 dB in 0.5 dB steps'
   };
   const roles={
-   0:'Scan the selected A bank. The result feeds OSC A and the A × B product',
+   0:'Scan the selected A bank. The result feeds OSC A and the AB operator',
    3:'Depth of B → A modulation. PM Wave selects the source blend',
    4:'Direct level of B. At zero, B can still modulate A and feed the product',
    5:'Restart B at each A cycle. Phase controls note attacks separately',
@@ -5217,26 +5504,28 @@ const rackUI=(()=>{
    12:'Tune R1 relative to A. R2 follows this setting plus its own offset',
    13:'R1 feedback amount. R1 Sign sets polarity. In Cross, R2 feeds R1',
    14:'Darken the repeats in both resonators',
-   16:'Geometric centre of the two EQ bands',
+   16:'EQ centre or VCF cutoff from 50 Hz to 12 kHz',
+   17:'EQ spacing or VCF resonance from Q 0.58 to 8.74',
+   18:'EQ gain or continuous LP to BP to HP filter mode. Centre selects BP',
    21:'Clean sine level. The backing kick can duck this path',
-   25:'Tune sine C relative to A. C is idle when A and B modulate one another',
-   26:'Second phase depth. MOD chooses C → B, C → A or one-sample-delayed A → B',
+   25:'Tune sine C relative to A. Mutual or EXT PM parks C',
+   26:'MOD selects C → B, C → A or delayed A → B. EXT PM replaces C',
    28:'Signed phase feedback to A from the previous filtered Upper sample, before trim',
    31:'Choose the polarity of feedback into R1',
    33:'Signed R2 feedback. In Cross, R1 feeds R2',
    35:'Link both gains to Bands, or split Bands and High Gain',
    37:'Amount of the external input sent into Excite',
-   39:'Add the product, or fade out A and B as the A × B fader rises',
-   [SHAPE_B]:'Scan the B bank before the B fader, A × B product and PM Wave blend',
+   39:'Add the product, or fade out A and B as the AB fader rises',
+   [SHAPE_B]:'Scan the B bank before the B fader, AB operator and PM Wave blend',
    [TRIM]:'Upper output gain after the filters. Leaves Sub and the self-PM tap unchanged'
   };
-  const paths=['Mute B audio, B → A modulation and A × B together','Mute the strike input independently of the backing',
-   'Bypass the return while the delay memories keep running','Bypass both EQ bands',
+  const paths=['Mute B audio, B → A modulation and AB together','Mute the strike input independently of the backing',
+   'Bypass the return while the delay memories keep running','Bypass EQ or VCF',
    'Bypass saturation while keeping the output filters active','Mute the clean sine output'];
   function row(rows,id,where){
    const bypass=id>=MUTE;
    const name=bypass?routeNames[id-MUTE]+' path':id===TRIM?'Upper trim':
-    ({3:'PM 1 · PM Index',12:'Ring · Ring Tune',26:'PM 2',37:'EXT IN',38:'OSC A',4:'OSC B',34:'R2',40:'R1'})[id]||control[id][0];
+    ({3:'PM 1 · PM Index',12:'Tune · Ring Tune',26:'PM 2',37:'EXT IN',38:'OSC A',4:'OSC B',34:'R2',40:'R1'})[id]||control[id][0];
    const options=bypass?(id>=MUTE+2&&id<=MUTE+4?'On / Bypass':'On / Off'):
     limits[id]||(id===BANK_A||id===BANK_B?waveNames.join(' / '):range(id).map(v=>display(id,v)).join(isBinary(id)?' / ':' to '));
    const jack=jackOrder.find(k=>(extraJacks[k]||jackSpecs[k])[1]===id);
@@ -5252,15 +5541,18 @@ const rackUI=(()=>{
   });
   const levers=group('Routing toggles');
   for(const [id,s] of Object.entries(wiringControls)){
-   levers.push({id,where:'Toggle',name:id.toUpperCase(),options:s.names.join(' / '),cv:'—',
+   levers.push({id,where:'Toggle',name:routeName(id),options:s.names.join(' / '),cv:'—',
     detail:s.hints.map((hint,j)=>s.caps[j]+' — '+hint).join(' ').replace(/\.$/,''),value:s.names[P.wiring[id]]});
   }
   for(const [name,p] of Object.entries(pages)){
    if(!p.shift)continue;
    const rows=group(name+' + '+p.alternate);
-   for(const [layer,ids] of [['',p.main],['SHIFT + ',p.shift]]){
+   for(const [layer,ids] of [['',p.main],[' ×2',p.shift]]){
     ids.forEach((id,j)=>{
-     const position=layer+name+' '+(j+1);
+     const position=name+layer+' '+(j===4?'SHIFT + 4':j+1);
+     if(name==='WAVE'&&!layer&&j===2){
+      row(rows,PM_WAVE,position+' · press PM/Fold');row(rows,FOLD,position+' · press PM/Fold');return;
+     }
      if(pdPair.includes(id))pdPair.forEach(target=>row(rows,target,position+' · press A/B'));
      else if(!fixed.includes(id))row(rows,id,position);
     });
@@ -5271,16 +5563,16 @@ const rackUI=(()=>{
  function parameterGuide(){
   const groups=parameterMap();
   const head=Object.entries(pages).map(([name,p])=>{
-   const cells=p.main.map((id,j)=>'<div>'+(name==='WAVE'&&pdPair.includes(id)?'PD A/B':nameOf(id))+(p.shift?'<small>'+nameOf(p.shift[j])+'</small>':'')+'</div>');
+   const cells=p.main.map((id,j)=>'<div>'+(name==='WAVE'&&pdPair.includes(id)?'PD A/B':name==='WAVE'&&j===2?'PM / Fold':nameOf(id))+(p.shift?'<small>'+nameOf(p.shift[j])+'</small>':'')+'</div>');
    return '<div class="guideRow"><strong>'+name+'<small>'+p.alternate+'</small></strong>'+cells.join('')+'</div>';
   }).join('');
   const rows=groups.map(({title,rows})=>'<section><h3>'+title+'</h3>'+rows.map(r=>{
    const {id,where,name,options,cv,detail,value}=r;
    const mod=P.cv[id]?cvNames[P.cv[id]]+' '+unit(P.depth[id],'%'):'';
-   const links=pages.PLAY.main.flatMap((v,j)=>v===id?['PLAY '+(j+1)]:[]);
+   const links=pages.PLAY.main.flatMap((v,j)=>v===id?['PLAY '+(j===4?'SHIFT + 4':j+1)]:[]);
    const also=links.length?' · '+links.join(' · '):'';
    const patch=cv==='—'?'':(cv==='Virtual'?'Virtual CV':'CV jack · '+cv)+(mod?' · '+mod:'');
-   const section=title.split(' + ')[where.startsWith('SHIFT')?1:0];
+   const section=title.split(' + ')[where.includes('×2')?1:0];
    const search=[name,where,also,section,control[id]?.[0],typeof id==='number'?nameOf(id):'',detail,patch,options].join(' ');
    return '<div class="guideSetting" data-setting="'+id+'" data-search="'+search+'"><div><b>'+name+'</b><small>'+where+also+'</small></div>'+
     '<div>'+detail+'.<small>'+options+(patch?' &nbsp; / &nbsp; '+patch:'')+'</small></div><output>'+value+'</output></div>';
@@ -5297,10 +5589,10 @@ const rackUI=(()=>{
    '<div><a href="#harmony">'+name+' ↗</a><small>'+where+'</small></div><div>'+detail+'</div><output>'+now+'</output></div>').join('');
   return `<div id="parameterMap">
    <p><a id="guideSounds" href="#sounds">Browse all ${recipes.length} sounds</a> · Search by instrument, number, waveform or CV route.</p>
-   <p><b>Three sound pages and PLAY.</b> Read each row from encoder 1 to 5. Hold <b>SHIFT</b> for the gold assignments, or tap to lock and tap again to release. On PLAY it makes turns finer.</p>
-   <div class="encoderGuide"><div class="guideRow"><strong>KEY</strong><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>${head}</div>
-   <p>Turn <b>WAVE 5</b> for phase distortion. Press it to switch between A and B. Zero is clean. Start with a sine and turn left for a square-like wave or right for a saw-like wave.</p>
-   <p>Hold <b>PLAY</b> to map favourites. <b>VIEW</b> cycles the seven displays. <b>LEVELS</b> and <b>CV</b> jump straight to those displays. All three keep the current encoder row. <b>CHOKE</b> cuts both tails.</p>
+   <p><b>Four push encoders.</b> Hold SHIFT or tap to latch the fourth encoder’s second assignment. Press WAVE, BODY or PATH again for the gold row.</p>
+   <div class="encoderGuide"><div class="guideRow"><strong>KEY</strong><span>1</span><span>2</span><span>3</span><span>4</span><span>SHIFT 4</span></div>${head}</div>
+   <p>Press <b>WAVE 3</b> for PM Wave or Fold. Press <b>WAVE 4</b> to switch PD between A and B. Hold PLAY to assign favourites. Press SHIFT + PATH encoder 1 for Harmony.</p>
+   <p><b>ENV</b> cycles A / B / AB / Sub assignments, ENV 1 and ENV 2. Turn to set ADSR, SHIFT + 4 for curve. Press a contour encoder for shape and trigger. <b>CV</b> assigns four destinations. Press to patch a source. VIEW cycles all seven displays, including Levels. CHOKE cuts both tails.</p>
    <div class="guideFind"><input type="search" id="findSetting" aria-label="Find a sound setting" placeholder="Find a setting, key or CV jack"><span id="foundSettings" role="status"> ${groups.reduce((n,g)=>n+g.rows.length,editors.length)} entries</span></div>
    <p class="guideLegend">Panel positions run left to right. Values show the current patch before CV. SHIFT only changes the encoders. <a href="#guideNotes">Inputs, recall and playing tips ↓</a></p>
    <div id="guideGroups"><section><h3>Harmony &amp; CV</h3>${extra}</section>${rows}</div>
@@ -5310,14 +5602,20 @@ const rackUI=(()=>{
   select(null);
   $('shiftKey').setAttribute('aria-pressed',shifted);
   for(const name of Object.keys(pages))$('page'+name).setAttribute('aria-pressed',page===name);
-  const tip=page==='WAVE'&&!shifted?'   /   Press 5 for '+(encId(4)===PD_A?'PD B':'PD A'):
-   page==='PATH'&&shifted?'   /   Press 1 for Harmony & CV':'';
-  setHint(rowTitle()+'   /   '+encRow().map(fullName).join('  ·  ')+tip+(shifted?'':'   /   SHIFT for '+pages[page].alternate));
+  $('envKey').setAttribute('aria-pressed',['ENV','E1','E2'].includes(page));
+  $('cvKey').setAttribute('aria-pressed',page==='CV');
+  const tip=page==='WAVE'&&!second?'Press 3 for PM / Fold, 4 for PD A / B':
+   page==='PATH'?'SHIFT + press 1 for Harmony':page==='ENV'?'Press ENV for the first contour':
+   page==='CV'?'Press an encoder to patch a source':'SHIFT + 4 for '+fullName(encRow(true)[3]);
+  setHint(rowTitle()+'   /   '+encRow().map(fullName).join('  ·  ')+'   /   '+tip);
   refresh();
  }
  function choosePage(name){
-  page=name;
-  if(pages[name].view!=null)setView(pages[name].view);
+  second=!!pages[name]?.shift&&page===name&&!second;
+  page=name;shifted=false;
+  if(name==='CV')setView(4);
+  else if(['ENV','E1','E2'].includes(name))setView(2);
+  else if(pages[name].view!=null)setView(pages[name].view);
   showRow();
  }
  // A tap latches for one-handed playing. Holding or using a second control
@@ -5334,7 +5632,7 @@ const rackUI=(()=>{
  }
  function wireShift(){
   const key=$('shiftKey');
-  key.querySelector('title').textContent='SHIFT · Hold for the other row or tap to lock';
+  key.querySelector('title').textContent='SHIFT · Hold for encoder 4 or tap to lock';
   function down(pointer){
    if(pressShift)return;
    pressShift={pointer,start:performance.now(),used:false,prior:shifted};
@@ -5359,10 +5657,10 @@ const rackUI=(()=>{
   window.addEventListener('blur',()=>releaseShift(true));
  }
  function mapPlay(){
-  modal('Play encoders','<p>Choose five favourites for the push encoders. The fixed pages stay available. Assignments are shared across sounds in this browser.</p>');
+  modal('Play encoders','<p>Choose four favourites and a SHIFT + 4 assignment. The fixed pages stay available. Assignments are shared across sounds in this browser.</p>');
   const selects=pages.PLAY.main.map((id,j)=>{
-   const el=document.createElement('select');el.setAttribute('aria-label','Play encoder '+(j+1));
-   for(let i=0;i<MUTE+6;i++)el.add(new Option((j+1)+'   /   '+fullName(i),i));
+   const el=document.createElement('select'),label=j===4?'SHIFT + 4':String(j+1);el.setAttribute('aria-label','Play encoder '+label);
+   for(let i=0;i<MUTE+6;i++)el.add(new Option(label+'   /   '+fullName(i),i));
    el.value=id;$('options').append(el);
    return el;
   });
@@ -5378,12 +5676,15 @@ const rackUI=(()=>{
   face.setAttribute('viewBox',`0 0 ${W} ${H}`);
   let s=plate();
   channelIds.forEach((i,j)=>s+=fader(i,j));
-  Object.keys(wiringControls).forEach((id,n)=>s+=routeToggle(id,124.8+23.2*(n%2),21.4+22*Math.floor(n/2)));
-  pots.forEach((row,n)=>row.forEach((i,j)=>s+=pot(i,12.9+23.2*j,64.1+23.2*n)));
-  for(let j=0;j<5;j++)s+=pot(null,displayBox.x+(j+.5)*displayBox.w/5,85.1,j);
-  s+=key('shiftKey',170.3,97.75,'SHIFT')+key('chokeKey',182.1,97.75,'CHOKE');
-  const keys=[['view','VIEW'],['levelKey','LEVELS'],['cvKey','CV'],...Object.keys(pages).map(name=>['page'+name,name])];
-  keys.forEach(([id,label],n)=>s+=key(id,194.1+11.95*n,97.75,label));
+  for(const [x,y,w,c] of [[2.3,52.8,44.4,ivory],[48.7,52.8,44.4,ice],[95.1,52.8,44.4,mint],[141.5,52.8,21.6,red],
+   [2.3,72.8,67.6,mint],[71.9,72.8,67.6,amber],[141.5,72.8,21.6,red]]){
+   s+=box(x,y,w,17.4,2,c+'09',c+'96',.23);
+  }
+  ['mod','ab','noise','ring','tone','drive'].forEach((id,n)=>s+=routeToggle(id,120.4+16.35*(n%3),21.1+20.75*Math.floor(n/3)));
+  pots.forEach((row,n)=>row.forEach((i,j)=>s+=pot(i,12.9+23.2*j,60.1+20.1*n)));
+  for(let j=0;j<4;j++)s+=pot(null,218.57+(j-1.5)*20.5,85.1,j);
+  const keys=[['shiftKey','SHIFT'],['chokeKey','CHOKE'],['view','VIEW'],['envKey','ENV'],['cvKey','CV'],...Object.keys(pages).map(name=>['page'+name,name])];
+  keys.forEach(([id,label],n)=>s+=key(id,170.3+11.935*n,97.75,label));
   jackOrder.forEach((id,j)=>s+=jack(id,j));
   face.innerHTML=s;
   $('barePanel').onclick=()=>{
@@ -5408,17 +5709,17 @@ const rackUI=(()=>{
    sliders.push(wire(el,i));
   });
   pots.flat().forEach(i=>dials.push(wire($('pot'+i),i)));
-  for(let j=0;j<5;j++)encoders.push(wire($('enc'+j),()=>encId(j)));
+  for(let j=0;j<4;j++)encoders.push(wire($('enc'+j),()=>encId(j)));
   for(const id of Object.keys(wiringControls))wireToggle(id);
   wireShift();
   button($('view'),nextView);
-  button($('levelKey'),()=>inspectView(views.indexOf('Levels')));
-  button($('cvKey'),()=>inspectView(views.indexOf('CV')));
+  button($('envKey'),()=>choosePage(({ENV:'E1',E1:'E2'})[page]||'ENV'));
+  button($('cvKey'),()=>choosePage('CV'));
   button($('chokeKey'),()=>playing?$('chokeNow').click():setHint('Play the loop to choke the resonators.'));
   for(const [name,p] of Object.entries(pages)){
    const key=$('page'+name);
    button(key,()=>choosePage(name));
-   key.querySelector('title').textContent=name+' · SHIFT for '+p.alternate;
+   key.querySelector('title').textContent=name+' · Press again for '+p.alternate;
   }
   const play=$('pagePLAY');
   play.querySelector('title').textContent='Play · Hold to assign encoders';
@@ -5435,10 +5736,10 @@ const rackUI=(()=>{
   });
   try{
    const mapped=localStorage.getItem(playKey);
-   const v3=localStorage.getItem('modularcore.forge.play.3'),v2=localStorage.getItem('modularcore.forge.play.2');
-   let saved=JSON.parse(mapped??v3??v2??localStorage.getItem('modularcore.forge.play.1'));
+   const v4=localStorage.getItem('modularcore.forge.play.4'),v3=localStorage.getItem('modularcore.forge.play.3'),v2=localStorage.getItem('modularcore.forge.play.2');
+   let saved=JSON.parse(mapped??v4??v3??v2??localStorage.getItem('modularcore.forge.play.1'));
    // Older assignments numbered trim and bypasses immediately after the last knob.
-   const oldTrim=v3?45:v2?44:41;
+   const oldTrim=v4?47:v3?45:v2?44:41;
    if(!mapped&&Array.isArray(saved))saved=saved.map(i=>i>=oldTrim?i+TRIM-oldTrim:i);
    if(Array.isArray(saved)&&saved.length===5&&saved.every(i=>Number.isInteger(i)&&i>=0&&i<MUTE+6))pages.PLAY.main=saved;
   }catch{}
@@ -5448,14 +5749,14 @@ const rackUI=(()=>{
   const {node,hand,thumb}=ui;
   const value=hand||thumb?position(i):valueOf(i);
   const dual=page==='WAVE'&&pdPair.includes(i);
-  const state=[i,value,valueOf(i),P.knobs[35],P.wiring.mod,dual,P.harmony.musical].join('/');
+  const state=[i,value,valueOf(i),P.knobs[35],P.wiring.mod,P.wiring.tone,P.inlets.pm,idleHint(i),dual,P.harmony.musical].join('/');
   if(state===ui.state)return;
   ui.state=state;
   const [lo,hi]=range(i),v=(value-lo)/(hi-lo);
   const read=value===valueOf(i)?format(i):display(i,value)+' on panel · pick up at '+format(i);
   node.setAttribute('aria-label',fullName(i));node.setAttribute('aria-valuenow',value);
   node.setAttribute('aria-valuetext',read);node.setAttribute('aria-valuemin',lo);node.setAttribute('aria-valuemax',hi);
-  const tip=dual?'Press to switch to '+(i===PD_A?'PD B':'PD A'):'';
+  const tip=idleHint(i)||(dual?'Press to switch to '+(i===PD_A?'PD B':'PD A'):page==='WAVE'&&[FOLD,PM_WAVE].includes(i)?'Press for PM Wave / Fold':'');
   node.setAttribute('aria-description',tip);
   node.querySelector('title').textContent=fullName(i)+' · '+read+(tip?' · '+tip:'');
   if(thumb)thumb.setAttribute('transform',`translate(0 ${travel*(.5-v)})`);
@@ -5470,7 +5771,9 @@ const rackUI=(()=>{
   encoders.forEach((ui,j)=>syncControl(ui,encId(j)));
   ports.forEach((el,j)=>{
    const id=jackOrder[j];
-   const lit=id==='ext'?P.external&&(P.external!==5||stream):id==='choke'?P.choke:
+   const [,target,tap]=extraJacks[id]||[];
+   const lit=target==='monitor'?P.monitor===tap:inletMenus[target]?$(target).selectedIndex:
+    id==='ext'?P.external&&(P.external!==5||stream):id==='choke'?P.choke:
     patchIDs.includes(id)?P.motion.inputs[patchIDs.indexOf(id)].src:extraJacks[id]?P.cv[extraJacks[id][1]]:id===1?(P.gateMode||info.gate):id===0?(P.root||running):
     jackNodes[id].getAttribute('aria-pressed')==='true';
    el.setAttribute('aria-pressed',!!lit);
@@ -5560,10 +5863,12 @@ const rackUI=(()=>{
  function routesLCD(m){
   const {mod,ring,drive,noise}=P.wiring,r=m.routing;
   const rows=[
-   ['mod',['C>B>A','B>A<C','A=B'][mod],26,mod!==1&&P.muted[0]],
+   ['mod',(P.inlets.pm?['EXT>B>A','B>A<EXT','A=B']:['C>B>A','B>A<C','A=B'])[mod],26,mod!==1&&P.muted[0]],
    ['ring',['R1|R2','R1>R2','R1=R2'][ring],15,P.muted[2]],
-   ['drive',['DRV>RING>EQ','RING>DRV>EQ','RING>EQ>DRV'][drive],20,P.muted[4]],
-   ['noise',['NOISE>BUS','NOISE>A PM','NOISE>RING'][noise],22,false]
+   ['drive',['DRV>RES>TONE','RES>DRV>TONE','RES>TONE>DRV'][drive],20,P.muted[4]],
+   ['noise',['NOISE>BUS','NOISE>A PM','NOISE>RES'][noise],22,false],
+   ['ab','AB>'+wiringControls.ab.caps[P.wiring.ab],27,P.muted[0]],
+   ['tone','RES>'+wiringControls.tone.caps[P.wiring.tone],16,P.muted[3]||P.wiring.tone===1]
   ];
   textLCD(350,38,'Signal path',mint,24,'center');
   textLCD(630,38,'Value',mint,24,'center');
@@ -5573,15 +5878,15 @@ const rackUI=(()=>{
    line(tip,y-8,x+dx,y,c,3);line(tip,y+8,x+dx,y,c,3);
   }
   rows.forEach(([id,path,i,muted],j)=>{
-   const y=95+j*64,c=wiringControls[id].color;
-   if(last===id){fill(12,y-27,926,54,c+'13');fill(12,y-27,5,54,c)}
-   textLCD(29,y+11,id+(held.has(id)?'*':''),c,31);
+   const y=81+j*43,c=wiringControls[id].color;
+   if(last===id){fill(12,y-21,926,42,c+'13');fill(12,y-21,5,42,c)}
+   textLCD(29,y+11,routeName(id)+(held.has(id)?'*':''),c,31);
    const parts=path.split(/([><=|])/),three=parts.length===5;
    const span=three?147:218,w=three?98:144;
    parts.forEach((s,n)=>{
     const x=350+(n-(parts.length-1)/2)*span/2;
     if(n%2===0){
-     fill(x-w/2,y-22,w,44,c+'22');
+     fill(x-w/2,y-18,w,36,c+'22');
      textLCD(x,y+11,s,c,31,'center',w-10);
     }else if(s==='|'){
      for(const a of [-6,6])line(x+a,y-12,x+a,y+12,c,4);
@@ -5604,7 +5909,7 @@ const rackUI=(()=>{
   if(!active)return;
   const m=frozen||info,wave=view<2;
   fill(0,0,950,540,'#061214');fill(0,0,950,56,'#0d2021');
-  textLCD(23,39,views[view],ivory,32);
+  textLCD(23,39,view===3&&P.wiring.tone?(P.wiring.tone===1?'OFF':'VCF'):views[view],ivory,32);
   if(view===WAVES)textLCD(168,38,'A '+format(BANK_A)+'  /  B '+format(BANK_B),mint,24,'left',470);
   if(view===0){textLCD(182,38,'● Upper',amber);textLCD(326,38,'● Sub',mint)}
   if((view===0||view===4)&&m.chord)textLCD(500,38,chordNames[m.chord]+' / '+m.notes.length,amber,25,'left',185);
@@ -5612,14 +5917,14 @@ const rackUI=(()=>{
   if(view===2)textLCD(199,38,'−54 … 0 dB',mint);
   if(view===3)textLCD(125,38,'40 Hz — 10 kHz',mint);
   if(view===4)textLCD(119,38,(cvDestinations.filter(i=>P.cv[i]).length+P.motion.inputs.filter(r=>r.src).length)+' routes',mint);
-  textLCD(927,39,shifted?rowTitle():(frozen?'HOLD':running?'LIVE':'PREVIEW')+' / '+page,shifted?amber:frozen?red:mint,26,'right',226);
+  textLCD(927,39,shifted?rowTitle():(frozen?'HOLD':running?'LIVE':'PREVIEW')+' / '+rowTitle(),shifted?amber:frozen?red:mint,26,'right',226);
   if(wave)scope(m);
   if(view===2)levelsLCD(m);
   if(view===3){
    ctx.drawImage($('curve'),21,60,468,189,25,108,900,206);
    textLCD(24,93,$('eqRead').textContent,mint,25);
    const k=m.k,fc=focusHz(k[16]),sep=2**(k[17]/24);
-   textLCD(926,93,P.muted[3]?'BYPASS':Math.round(fc/sep)+' / '+Math.round(fc*sep)+' Hz',ivory,25,'right');
+   textLCD(926,93,P.muted[3]||P.wiring.tone===1?'BYPASS':P.wiring.tone===2?display(16,k[16]):Math.round(fc/sep)+' / '+Math.round(fc*sep)+' Hz',ivory,25,'right');
   }
   if(view===4)modLCD(m);
   if(view===WAVES)ctx.drawImage($('wavePlot'),25,65);
@@ -5629,34 +5934,42 @@ const rackUI=(()=>{
   const route=typeof last==='string'?wiringControls[last]:null;
   const pickup=held.has(last)?(typeof last==='string'?last+' '+wiringControls[last].caps[position(last)]+' / LIVE '+wiringControls[last].caps[P.wiring[last]]:
    fullName(last)+' '+display(last,position(last))+(position(last)<valueOf(last)?' ↑ ':' ↓ ')+format(last)):null;
-  const read=pickup??(route?last+'   '+route.names[P.wiring[last]]:last===null?$('recipe').selectedOptions[0]?.text||'FORGE':fullName(last)+'   '+format(last));
+  const read=pickup??(route?routeName(last)+'   '+route.names[P.wiring[last]]:last===null?location.hash==='#instrument'?'FORGE · MANUAL':$('recipe').selectedOptions[0]?.text||'FORGE':fullName(last)+'   '+format(last));
   textLCD(23,367,read,route?route.color:last===null?amber:tintFor(last),29,'left',485);
-  textLCD(546,367,sub,mint,28,'center');
+  const warning=idleHint(last)||(last==='mod'&&P.wiring.mod===2?'C idle · A feeds PM 2':
+   last==='ab'&&P.wiring.ab===2?'Fold depth · PLAY 4 or WAVE 3':
+   last==='tone'&&P.wiring.tone===2?'Freq · Q · LP / BP / HP':'');
+  if(warning)textLCD(927,367,warning,amber,25,'right',410);
+  else{
+   textLCD(546,367,sub,mint,28,'center');
   fill(586,344,11,23,info.gate?mint:'#354040');
   const step=Math.floor(32*(info.pos||0));
   textLCD(631,367,step<16?'1':'2',ivory,26,'center');
   for(let n=0;n<16;n++)fill(668+n*16.4,348,12,17,n===step%16?amber:n%4?'#2b4240':'#577473');
+  }
   fill(0,389,950,151,shifted?'#302617':'#0d2325');
-  for(let j=0;j<5;j++){
-   const id=encId(j),x=95+190*j,c=tintFor(id);
-   if(j)fill(x-96,401,2,126,shifted?'#604e34':'#34504c');
+  for(let j=0;j<4;j++){
+   const id=encId(j),x=475+(j-1.5)*205,c=tintFor(id);
+   if(j)fill(x-103,401,2,126,shifted?'#604e34':'#34504c');
    textLCD(x,423,nameOf(id)+(page==='WAVE'&&pdPair.includes(id)?' ↔':''),c,27,'center',171);
    textLCD(x,463,format(id),ivory,34,'center',166);
    fill(x-74,478,148,5,shifted?'#564630':'#213e40');
    fill(x-74,478,148*amount(id),5,c);
    if(cvActive(id))fill(x-76+148*fraction(id,info.k[id]),471,5,18,mint);
-   const other=page==='PLAY'?(shifted?'Normal':'Fine'):nameOf(encRow(!shifted)[j]);
-   textLCD(x,522,(shifted?'↓ ':'↑ ')+other,shifted?'#e1cda8':'#a7c4c2',22,'center',174);
+   const other=j===3?(shifted?'Release · ':'Shift · ')+nameOf(encRow(!shifted)[j]):
+    page==='WAVE'&&!second&&j===2?'Press PM / Fold':pages[page]?.shift?'↻ '+nameOf((second?pages[page].main:pages[page].shift)[j]):
+    page==='CV'?portSources[P.motion.inputs[j].src]:page==='ENV'?'Push to cycle':page==='PLAY'?'Hold PLAY':'Push to edit';
+   textLCD(x,522,other,shifted?'#e1cda8':'#a7c4c2',22,'center',174);
   }
   const routeText=view===ROUTES?' · '+Object.entries(wiringControls).map(([id,s])=>id+' '+s.names[P.wiring[id]]).join(' · '):'';
-  $('lcd').setAttribute('aria-label',views[view]+' · '+rowTitle()+' · '+read+routeText);
+  $('lcd').setAttribute('aria-label',views[view]+' · '+rowTitle()+' · '+read+routeText+(warning?' · '+warning:''));
   if($('scopeDialog').open){
    large.drawImage($('lcd'),0,0);
    $('scopeLarge').setAttribute('aria-label',$('lcd').getAttribute('aria-label')+(wave?' · Tap a waveform to freeze and measure. Use arrows to move the cursor.':''));
    $('freeze').hidden=!wave;$('freeze').textContent=frozen?'Release':'Freeze';
    $('scopePlay').textContent=inShot()?'Hit':running?'Stop':'Play loop';
    $('scopeView').textContent='View · '+views[view];
-   if(!frozen)$('measure').textContent=wave?'21.33 ms  ·  Tap a trace to inspect':view===ROUTES?'Activity · modulation, wet return, saturation change and noise':'';
+   if(!frozen)$('measure').textContent=wave?'21.33 ms  ·  Tap a trace to inspect':view===ROUTES?'Activity · PM 2, wet return, drive, noise, AB and tone':'';
   }
  }
  // Reuse the editor's exact-position selectors in the enlarged routing view.
@@ -5672,14 +5985,12 @@ const rackUI=(()=>{
  function setView(index){
   view=index;frozen=null;
   $('view').setAttribute('aria-label','View · '+views[view]);
-  $('levelKey').setAttribute('aria-pressed',views[view]==='Levels');
-  $('cvKey').setAttribute('aria-pressed',views[view]==='CV');
   zoomRoutes();
  }
  function nextView(){inspectView((view+1)%views.length)}
  function inspectView(index){
   setView(index);
-  setHint(['Upper and Sub · 21.33 ms, shared vertical scale','Osc, Excite, Ring · 21.33 ms, top to bottom','Nine source and return meters','EQ response before compensation','CV sources and signed depths · Select a control to bring its route into view','Signal activity for the four routes. Tap the glass to change any position.','A, B and the PM source. Faint traces show zero PD. Press WAVE 5 to switch between PD A and PD B.'][view]);
+  setHint(['Upper and Sub · 21.33 ms, shared vertical scale','Osc, Excite, Ring · 21.33 ms, top to bottom','Nine source and return meters','EQ response before compensation','CV sources and signed depths · Select a control to bring its route into view','Signal activity for the four routes. Tap the glass to change any position.','A, B and the PM source. Faint traces show zero PD. Press WAVE 4 to switch between PD A and PD B.'][view]);
   drawDisplay();
  }
  function zoomScreen(){
@@ -5735,7 +6046,7 @@ const rackUI=(()=>{
   const live=route?route.names[P.wiring[i]]:format(i);
   const pickup=held.has(i)&&position(i)!==setting(i);
   const value=pickup?(route?route.caps[position(i)]:display(i,position(i)))+' → '+live:live;
-  readout(route?i.toUpperCase()+' route':fullName(i),value);
+  readout(route?routeName(i)+' route':fullName(i),value+(idleHint(i)?' · '+idleHint(i):''));
  }
  function initFullscreen(){
   const landscape=matchMedia('(orientation:landscape) and (pointer:coarse) and (max-height:540px) and (max-width:1024px)');
@@ -5859,6 +6170,7 @@ const rackUI=(()=>{
   if(graph)flowUI.open();else refresh();
  }
  function init(){
+  if(location.hash==='#instrument')instrumentStartup();
   createPanel();setupScreen();setView(view);
   for(const [selector,to] of [['#play','rackTransport'],['#hold','rackTransport'],['#scene','rackScene'],['#recipe','rackRecipe'],
    ['.follow','rackFollow'],['#levelText','rackLevel'],['#hint','rackHint'],['.xPatch','rackIO'],['.xFoot','rackIO']]){
@@ -5884,6 +6196,7 @@ const rackUI=(()=>{
   if(pdDemo||demoIndex>=0)setHint(recipes[activeRecipe][3]);
   if(inShot())setHint('Tap Hit to trigger a single note. Play other pitches under Inputs or change Gate to set the length.');
   if(panelDemo)setHint(recipes[activeRecipe][3]+' Drag a lever to change routes.');
+  if(location.hash==='#instrument')setHint('Manual start · physical controls at initial positions. Digital controls resume in this browser.');
   if(wiringDemo)setHint('Split pulse with four routing changes. Module Reload restores the factory connections.');
   if(innerWidth<680&&active)$('goScreen').click();
   initFullscreen();

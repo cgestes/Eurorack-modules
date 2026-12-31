@@ -1706,8 +1706,8 @@ window.RACK_CATALOGUE = {
       "mm": 274.02,
       "collection": "own",
       "stage": "playable",
-      "desc": "Two wavetable oscillators with independent phase distortion, a phase modulator, a clean sub and twin resonators.",
-      "rack": "The rack shows the 54 HP panel at scale. Open Prototypes to play Forge, change the four levers and compare patches.",
+      "desc": "Two wavetable oscillators with phase modulation, a folding mixer, four VCAs, switchable EQ or VCF and twin resonators.",
+      "rack": "The rack shows the 54 HP panel at scale. Open Prototypes to play Forge, change the six levers and compare patches.",
       "next": "Print the fit sheets and test the fader caps, push travel, switch orientation and LCD clearance in a patched rack.",
       "hardware": "Physical layout study with candidate parts. No electronics board or fabrication release.",
       "goesWith": "Rastouille for four CV inputs and BAMBAM for percussion or an external strike source",
@@ -1717,7 +1717,15 @@ window.RACK_CATALOGUE = {
           "prototypes/voices/forge.html#panel"
         ],
         [
-          "Browse 152 sounds",
+          "Try Fold and VCF",
+          "prototypes/voices/forge.html#fold-pair"
+        ],
+        [
+          "Manual start",
+          "prototypes/voices/forge.html#instrument"
+        ],
+        [
+          "Browse 160 sounds",
           "prototypes/voices/forge.html#sounds"
         ],
         [

@@ -193,9 +193,9 @@ async function rastouille(page){
   assert(await page.isVisible('#exitStage'));
   assert.deepEqual(await page.locator('#metal').boundingBox(),before);
   // The first touch outside the menu must still operate the panel.
-  await page.tap('#enc4');
+  await page.tap('#enc3');
   assert(await page.isHidden('#rackBar'));
-  assert.equal(await page.getAttribute('#enc4','aria-label'),'PD B');
+  assert.equal(await page.getAttribute('#enc3','aria-label'),'PD B');
   await page.tap('#shiftKey');
   assert.equal(await page.getAttribute('#shiftKey','aria-pressed'),'true');
   await page.tap('#shiftKey');
@@ -315,7 +315,7 @@ async function rastouille(page){
   }
   await page.goto('about:blank');await open(null,'sounds');
   await page.waitForSelector('#soundResults');
-  assert.equal(await page.locator('#soundResults button:visible').count(),152);
+  assert.equal(await page.locator('#soundResults button:visible').count(),160);
   await page.selectOption('#soundFamily',{label:'Processors'});
   assert.equal(await page.locator('#soundResults button:visible').count(),25);
   await page.fill('#soundSearch','talkback');

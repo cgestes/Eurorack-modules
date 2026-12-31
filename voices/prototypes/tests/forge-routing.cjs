@@ -1,4 +1,4 @@
-// Exercise the four switches in the shipped engine and the offline browser.
+// Exercise the six switches in the shipped engine and the offline browser.
 const assert=require('node:assert/strict');
 const {join}=require('node:path');
 const {readFileSync}=require('node:fs');
@@ -12,7 +12,7 @@ const {engine,applyRecipe,patch,backing,scenes,wav,printLoop}=Function(core+reci
 const defaults=patch().wiring;
 const hit=new Float32Array(32000);hit[0]=1;
 const bank=backing(0,scenes[0],hit);
-const configs=Array.from({length:81},(_,i)=>({mod:i%3,ring:Math.floor(i/3)%3,drive:Math.floor(i/9)%3,noise:Math.floor(i/27)}));
+const configs=Array.from({length:729},(_,i)=>({mod:i%3,ring:Math.floor(i/3)%3,drive:Math.floor(i/9)%3,noise:Math.floor(i/27)%3,ab:Math.floor(i/81)%3,tone:Math.floor(i/243)}));
 function render(wiring={},values={},options={}){
  const p=applyRecipe(patch(),12);
  p.hold=true;p.cv.fill(0);Object.assign(p,options);
@@ -43,7 +43,7 @@ function checkSends(){
  assert(Math.abs(reverse.sends[1]-.25)<1e-10);
  const end=change({});
  assert(!end.moving);
- assert.deepEqual([...end.sends],[1,0,0,1,0,0,0,0]);
+ assert.deepEqual([...end.sends],[1,0,0,1,0,0,0,0,0,0,0,0]);
  assert(Math.abs(half.sends[0]-.5)<1e-10); // Previous snapshots remain unchanged.
 
  for(const i of [17,18]){
@@ -51,23 +51,28 @@ function checkSends(){
   const x=new Float32Array(16000),y=new Float32Array(x.length);
   metered.step(x.subarray(0,8000));
   const {routing,meters}=metered.info();
-  assert(!routing.moving&&routing.peaks.every(v=>v>0&&Number.isFinite(v)));
+  assert(!routing.moving&&routing.peaks.every((v,n)=>Number.isFinite(v)&&(n===4&&i===18?v===0:v>0)));
   assert.equal(routing.peaks[3],meters[3]);
   assert(silent(metered.info().routing.peaks));
   metered.step(x.subarray(8000));engine(sound,bank).step(y);
   assert(equal(x,y),'metering changed the sound');
-  sound.cv.fill(0);sound.knobs[22]=sound.knobs[26]=0;
-  sound.muted[2]=sound.muted[4]=true;
+  sound.cv.fill(0);sound.knobs[22]=sound.knobs[26]=sound.knobs[27]=0;
+  sound.muted[2]=sound.muted[3]=sound.muted[4]=true;
   const bypass=engine(sound,bank);bypass.step(y);
   assert(silent(bypass.info().routing.peaks)&&!silent(y));
  }
  console.log('Independent 5 ms ramps, reversals, route measurements, bypasses and unchanged audio passed');
 }
 function dsp(){
- const variants=configs.map(w=>render(w));
- for(const [i,t] of variants.entries()){
-  assert(equal(t[5],variants[0][5]),'sub changed');
-  assert(!silent(t[4])&&!variants.slice(0,i).some(u=>equal(u[4],t[4])),'repeated Upper '+i);
+ const variants=[],sub=render()[5];
+ for(const [i,w] of configs.entries()){
+  const t=render(w);
+  assert(equal(t[5],sub),'sub changed');
+  assert(!silent(t[4]));
+  // Mid and Post coincide only when the tone stage is bypassed.
+  if(w.tone===1&&w.drive===2)assert(equal(t[4],variants[i-9]));
+  else assert(!variants.some(u=>equal(u,t[4])),'repeated Upper '+i);
+  variants.push(t[4]);
  }
  // Solo the oscillator paths. Independent C → A survives Mute B.
  const plain=render({},{26:0}),b={4:100,38:0,27:0},a={4:0,38:100,27:0,3:0};
@@ -110,13 +115,47 @@ function dsp(){
   assert(block.every(x=>Number.isFinite(x)&&Math.abs(x)<.876));
  }
  assert.equal(live.info().total,configs.length*128);
- console.log('81 distinct Upper signals, invariant Sub, phase routes, delay impulses, noise isolation, Drive placement and rapid switching passed');
+ console.log('729 routings including 648 distinct Upper signals, invariant Sub, phase routes, delay impulses, noise isolation, Drive placement and rapid switching passed');
 }
-checkSends();dsp();
+function sockets(){
+ function listen(m,knobs={},inlets={},options={}){
+  const p=patch();p.monitor=m;p.hold=true;
+  Object.assign(p.knobs,knobs);Object.assign(p.inlets,inlets);Object.assign(p,options);
+  const x=new Float32Array(15000);engine(p,bank).step(x);
+  assert(x.every(Number.isFinite));return x;
+ }
+ for(const m of [8,9,11]){
+  const tap=listen(m);
+  assert(!silent(tap)&&equal(tap,listen(m,{4:0,38:0,27:0,10:0})));
+ }
+ assert(!equal(listen(8),listen(8,{},{sync:3})));
+ assert(!equal(listen(9),listen(9,{},{pitch:7})));
+ assert(equal(listen(8),listen(8,{},{pitch:7})));
+ assert(!equal(listen(9,{26:50}),listen(9,{26:50},{pm:3})));
+ assert(equal(listen(9,{26:50},{pm:3}),listen(9,{26:50,25:600},{pm:3})));
+ const send=listen(10,{10:0,15:0},{res:1},{external:4});
+ assert(!silent(send)&&equal(send,listen(10,{15:100},{res:1},{external:4})));
+ assert(silent(listen(10,{10:0,15:0})));
+ assert(equal(listen(6,{15:0}),listen(6,{15:0},{res:3})));
+ assert(equal(listen(11,{47:100}),listen(11,{47:0})));
+ const w={wiring:{...defaults,ab:2}};
+ assert(!equal(listen(11,{47:100},{},w),listen(11,{47:0},{},w)));
+ const tone={wiring:{...defaults,tone:2}};
+ assert(!equal(listen(6,{18:24},{},tone),listen(6,{18:-24},{},tone)));
+ for(const [j,id] of [38,4,27,21].entries()){
+  const p=patch(),levels={38:0,4:0,27:0,21:0,[id]:90};
+  p.motion.vca=[0,0,0,0];p.motion.vca[j]=2;
+  const split=listen(id===21?7:2,levels,{},{motion:p.motion});
+  assert(!silent(split)&&!equal(split,listen(id===21?7:2,levels)));
+  assert(equal(listen(8,levels),listen(8,levels,{},{motion:p.motion})));
+ }
+ console.log('Independent VCA assignments, operator, filter, pitch, sync, external PM, raw and return sockets passed');
+}
+checkSends();sockets();dsp();
 async function screenTest(page,url){
  const visit=async hash=>{
   await page.goto(url+hash);
-  await page.waitForFunction(()=>info.routing?.peaks.every(v=>v>0)&&traceData);
+  await page.waitForFunction(()=>info.routing?.peaks.slice(0,4).every(v=>v>0)&&traceData);
   assert.equal(await page.getAttribute('#view','aria-label'),'View · Routes');
   assert.equal(await page.getAttribute('#pagePATH','aria-pressed'),'true');
   assert(await page.isChecked('#follow'));
@@ -128,7 +167,7 @@ async function screenTest(page,url){
  }
  await page.tap('#glass');
  const dialog=page.locator('#scopeDialog');
- assert.equal(await dialog.locator('#routeBar button').count(),12);
+ assert.equal(await dialog.locator('#routeBar button').count(),18);
  await page.click('#scopePlay');
  await page.waitForFunction(()=>running&&workletReady&&info.total>15000&&info.routing.peaks[0]>0);
  await page.evaluate(()=>window.screenPlayer=playing.node);
@@ -137,21 +176,21 @@ async function screenTest(page,url){
   assert(await dialog.evaluate(el=>el.scrollWidth===el.clientWidth&&el.scrollHeight===el.clientHeight),width+'px');
  }
  for(const key of Object.keys(defaults))await page.locator('#route-'+key+' button').nth(1).tap();
- await page.waitForFunction(()=>!info.routing.moving&&String(info.routing.sends)==='1,0,1,0,0,1,1,0');
- assert.match(await page.getAttribute('#scopeLarge','aria-label'),/ring Series.*drive Before EQ.*noise A phase/);
+ await page.waitForFunction(()=>!info.routing.moving&&String(info.routing.sends)==='1,0,1,0,0,1,1,0,1,0,1,0');
+ assert.match(await page.getAttribute('#scopeLarge','aria-label'),/ring Series.*drive Before Tone.*noise A phase/);
  await page.tap('#scopeView');
  assert.equal(await dialog.locator('#routeBar').count(),0);
  await page.tap('#scopeClose');
  await page.tap('#toGraph');
- assert.equal(await page.locator('#routeBar button:visible').count(),12);
+ assert.equal(await page.locator('#routeBar button:visible').count(),18);
  assert(await page.evaluate(()=>playing.node===screenPlayer));
  await page.tap('#play');await page.tap('#toRack');
  await page.selectOption('#recipe','12');
  assert.deepEqual(await page.evaluate(()=>P.wiring),defaults);
  await page.selectOption('#recipe','18');
- assert(await page.evaluate(()=>Object.values(P.wiring).every(v=>v===1)&&P.scene===3));
+ assert(await page.evaluate(()=>['mod','ring','noise','drive'].every(id=>P.wiring[id]===1)&&!P.wiring.ab&&!P.wiring.tone&&P.scene===3));
  await page.goto('about:blank');await visit('#cascade');
- assert(await page.evaluate(()=>activeRecipe===18&&P.scene===0&&Object.values(P.wiring).every(v=>v===1)));
+ assert(await page.evaluate(()=>activeRecipe===18&&P.scene===0&&['mod','ring','noise','drive'].every(id=>P.wiring[id]===1)&&!P.wiring.ab&&!P.wiring.tone));
  await page.tap('#scopeZoom');await page.tap('#scopeClose');
  await page.waitForFunction(()=>$('module').contains($('routeBar'))&&$('routeBar').hidden);
  await page.goto('about:blank');
@@ -170,7 +209,7 @@ async function browserTest(){
   await screenTest(page,url);
   await page.goto(url+'#routing');
   await page.waitForFunction(()=>info.outputs?.length===2048);
-  const demo={mod:2,ring:2,drive:0,noise:2};
+  const demo={...defaults,mod:2,ring:2,drive:0,noise:2};
   assert.deepEqual(await state(),demo);
   await click('flow-r2');
   if(process.argv.includes('--write')){
@@ -223,19 +262,20 @@ async function browserTest(){
    }
    return all.length;
   },configs);
-  assert.equal(results,81);
+  assert.equal(results,729);
   assert(await page.evaluate(t=>running&&playing.node===firstPlayer&&info.total>t,start));
   await click('play');
   await click('toEditor');
   await page.locator('#route-drive button').first().click();
+  demo.ab=demo.tone=2;
   assert.deepEqual(await state(),demo);
   assert.equal(await page.textContent('#label26'),'A → B');
   await click('store');await page.locator('#slots button').first().click();
   await click('revert');assert.deepEqual(await state(),defaults);
   await click('compare');await page.selectOption('#reference','slot0');
   const differences=page.locator('#differences button:enabled');
-  assert.equal(await differences.count(),4);
-  for(let i=0;i<4;i++)await differences.first().click();
+  assert.equal(await differences.count(),6);
+  for(let i=0;i<6;i++)await differences.first().click();
   assert.deepEqual(await state(),demo);
   await click('compare');await page.selectOption('#modPreset','0');
   assert.deepEqual(await state(),demo);
@@ -260,7 +300,7 @@ async function browserTest(){
   await page.tap('#toGraph');await page.locator('#route-noise button').nth(1).tap();
   assert.equal((await state()).noise,1);
   assert.deepEqual(errors,[]);
-  console.log('81 graph layouts, live player, panel keys, editor, Compare, independent recall, migration, WAV and touch passed');
+  console.log('729 graph layouts, live player, panel keys, editor, Compare, independent recall, migration, WAV and touch passed');
  }finally{await browser.close()}
 }
 browserTest().catch(err=>{console.error(err);process.exitCode=1});

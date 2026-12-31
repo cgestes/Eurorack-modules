@@ -12,7 +12,7 @@ pdf = root / 'output/pdf/Forge-fit.pdf'
 pdf.parent.mkdir(parents=True, exist_ok=True)
 with (root/'control-map.csv').open() as f:
     rows = list(csv.DictReader(f))
-assert len(rows) == 67
+assert len(rows) == 75
 width, height = 274.02, 128.5
 x0, y0 = (297-width)/2, 52
 c = Canvas(str(pdf), pagesize=landscape(A4), invariant=1, pageCompression=1)
@@ -73,7 +73,12 @@ def diagram(rear):
                 continue
             if rear and kind == 'pot':
                 lift = 4.65
-            text(x, y+lift, name, 6.15, ink, True, 'centre')
+                # Both legends share one shaft. Fit the label inside the component reserve.
+                name = name.replace(' / ', '/')
+            size = 6.15
+            if rear and kind == 'pot':
+                size = min(size, (rw-1.0)*mm / c.stringWidth(name, 'Helvetica-Bold', 1))
+            text(x, y+lift, name, size, ink, True, 'centre')
     text(148.5, y0+3.1, 'FORGE    /    54 HP    /    FRONT VIEW', 8, grey, True, 'centre')
 
 def page(number, name, notes):
@@ -99,7 +104,7 @@ def page(number, name, notes):
 
 page(1,'Assembled panel',[
     ('Faders', 'Alpha 20 mm faders on 12 mm centres. Align three Sifam soft caps at halfway and move only the middle one. The bands have a 4.6 mm gap.'),
-    ('Grip', 'Try the 9.85 mm knobs on 23.2 mm centres. Press all five encoders with the jack row full of 10 mm plugs.'),
+    ('Grip', 'Try the 9.85 mm knobs on the 23.2 x 20.1 mm grid. Press all four encoders with both rows full of 10 mm plugs.'),
     ('Rack', 'Cut to the panel edge. Fit between two patched modules and check all four screws on fixed rails.')])
 page(2,'Proposed openings',[
     ('Diameters', 'Pots 7.2    /    Encoders 9.5    /    Toggles 5.2    /    Keys 6.1    /    Jacks 6.4 mm. Try a keyed opening for the DW2 before finalising.'),
@@ -107,7 +112,7 @@ page(2,'Proposed openings',[
     ('Check', 'Try a sample of each part on a coupon. Verify washers, shaft indexing, anti-rotation, lever direction and display margins.')])
 page(3,'Rear clearances seen from the front',[
     ('Bounds', 'Tinted outlines reserve parts and leads on a centred 110 mm card. The 10 mm fader reserves have 2 mm between them. Check the flex separately.'),
-    ('Closest fit', '0.95 mm from display housing to encoder reserves. 0.50 mm from housing to top of card. Check tolerance and mounting details.'),
+    ('Closest fit', 'Jack rows 0.60 mm apart behind the panel. Display to encoder reserves 0.95 mm. Display to top edge 0.50 mm. Check tolerances.'),
     ('Stack', 'Test a 10 mm controls board gap and a 1.6 mm faceplate. Check full button and encoder travel before committing to the stack.')])
 c.save()
 pages = PdfReader(pdf).pages

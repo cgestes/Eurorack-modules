@@ -54,7 +54,7 @@ function dsp(){
  e.step(new Float32Array(1800));assert.equal(e.info().source[7],.5);
  e.step(new Float32Array(2000));assert(e.info().source[7]>0&&e.info().source[7]<.5);
  e.step(new Float32Array(10000));assert.equal(e.info().source[7],0);
- const added=recipes.slice(128).map((_,i)=>applyRecipe(patch(),128+i));
+ const added=recipes.slice(128,152).map((_,i)=>applyRecipe(patch(),128+i));
  assert.equal(added.length,24);
  assert.equal(new Set(added.map(p=>p.harmony.chord)).size,chords.length);
  assert.equal(new Set(added.flatMap(p=>p.motion.lfo.map(l=>l.shape))).size,6);
@@ -140,6 +140,34 @@ async function browserTest(){
   await click('exprTab1');await click('disconnectCV');await click('close');
   assert(await page.evaluate(()=>!signalLive&&!rastFrame&&P.motion.inputs.every(r=>r.src===0)));
   if(!safari)await click('play');
+  await select('recipe',152);
+  assert.deepEqual(await checkPositions(),[]);
+  await click('envKey');
+  await page.locator('#enc0').press('End');
+  assert.equal(await page.evaluate(()=>P.motion.vca[0]),3);
+  await click('envKey');await page.locator('#enc0').press('Home');
+  await click('shiftKey');await page.locator('#enc3').press('End');
+  assert(await page.evaluate(()=>P.motion.env[0].attack===0&&P.motion.env[0].curve===100));
+  await click('cvKey');await page.locator('#enc1').press('End');
+  assert(await page.evaluate(()=>P.motion.inputs[1].dest===FOLD));
+  await click('enc1');await click('exprTab2');await select('vca2',2);
+  assert.equal(await page.evaluate(()=>P.motion.vca[2]),2);await click('close');
+  for(const [id,m] of [['rawA',8],['rawB',9],['resOut',10]]){
+   await click('socket'+id);assert.equal(await page.evaluate(()=>P.monitor),m);
+   await click('socket'+id);assert.equal(await page.evaluate(()=>P.monitor),0);
+  }
+  for(const id of ['expm','resIn','sync','bpitch']){
+   await click('socket'+id);await page.locator('#options button').nth(id==='bpitch'?25:3).click();
+  }
+  await select('recipe',0);
+  assert.deepEqual(await page.evaluate(()=>P.inlets),{pm:3,res:3,sync:3,pitch:0});
+  await click('pot25');await click('close');
+  assert.match(await page.getAttribute('#lcd','aria-label'),/EXT PM replaces C/);
+  await page.goto('about:blank');url.hash='instrument';await page.goto(url.href);
+  await click('pagePLAY');await page.locator('#enc3').press('End');
+  await page.locator('#pot3').press('End');await page.locator('#switch-ab').press('Home');
+  await page.reload();await page.waitForFunction(()=>info.outputs);
+  assert(await page.evaluate(()=>P.knobs[FOLD]===100&&P.knobs[3]===init[3]&&P.wiring.ab===0));
   assert.deepEqual(errors,[]);
   console.log((live?'Live ':'')+(safari?'WebKit':'Chrome')+' · panel recall, four sockets, saved motion, CV stream, embedded Rastouille controls and phone layouts passed');
  }finally{await browser.close()}

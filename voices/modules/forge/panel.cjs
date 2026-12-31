@@ -8,9 +8,9 @@ const write=process.argv.includes('--write');
 const fields=['id','type','title','model','x','y','w','h','cw','ch','rw','rh','dx','dy','action'];
 function parameterReference(groups){
  const settings=groups.flatMap(g=>g.rows);
- assert.deepEqual(new Set(settings.map(s=>s.id)),new Set([...Array(54).keys(),'mod','ring','drive','noise']));
- assert.equal(settings.length,58);
- assert.equal(settings.filter(s=>s.cv!=='—').length,38);
+ assert.deepEqual(new Set(settings.map(s=>s.id)),new Set([...Array(55).keys(),'mod','ring','drive','noise','ab','tone']));
+ assert.equal(settings.length,61);
+ assert.equal(settings.filter(s=>s.cv!=='—').length,39);
  assert.equal(settings.filter(s=>!['—','Virtual'].includes(s.cv)).length,9);
  const file=join(__dirname,'docs/parameters.md'),source=fs.readFileSync(file,'utf8');
  const intro=source.split('\n### Faders\n')[0].trimEnd();
@@ -21,14 +21,14 @@ function parameterReference(groups){
  const doc=[intro,...tables].join('\n\n')+'\n';
  if(write)fs.writeFileSync(file,doc);
  else assert.equal(source,doc,'Parameter reference out of date');
- console.log('58 front-panel settings, 38 destinations, nine fixed and four assignable CV jacks checked');
+ console.log('61 front-panel settings, 39 destinations, nine fixed and four assignable CV jacks checked');
 }
 function checkMap(rows){
  const check=(v,msg)=>assert(v,msg);
  const mins={edge:Infinity,rear:Infinity};
  const rects=[];
  const width=274.02;
- assert.equal(rows.length,67);
+ assert.equal(rows.length,75);
  assert.equal(new Set(rows.map(r=>r.id)).size,rows.length);
  const bank=rows.filter(r=>r.type==='fader');
  assert.equal(bank.length,9);
@@ -65,17 +65,17 @@ function checkMap(rows){
   const p=await browser.newPage({offline:true,viewport:{width:2800,height:1320}});
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.goto(player+'#panel');
-  await p.waitForFunction(()=>info.routing?.peaks.every(v=>v>0)&&traceData);
+  await p.waitForFunction(()=>info.routing?.peaks.every(v=>v>0)&&info.routing.peaks.length===6&&traceData);
   const rows=await p.evaluate(()=>rackUI.fit.map(o=>{
    const el=$(o.id);
    let action='';
    if(o.type==='route')action=wiringControls[o.id.slice(7)].caps.join(' / ');
-   if(o.type==='jack')action=['UPPER','SUB','MIX'].includes(o.title)?'output':'input';
+   if(o.type==='jack')action=['RAW A','RAW B','RES OUT','UPPER','SUB','MIX'].includes(o.title)?'output':'input';
    if(o.type==='fader')action='20 mm travel';
    if(o.type==='encoder')action='push';
    if(o.type==='key')action=({SHIFT:'hold or tap to lock',PLAY:'hold to assign',CHOKE:'clear both tails',
-    LEVELS:'channel meters',CV:'modulation',VIEW:'cycle displays',WAVE:'SHIFT for Pitch',
-    BODY:'SHIFT for Tone',PATH:'SHIFT for Voice'})[o.title];
+    ENV:'VCA then ENV 1 and 2',CV:'four destinations',VIEW:'cycle displays',WAVE:'again for Pitch',
+    BODY:'again for Tone',PATH:'again for Voice'})[o.title];
    if(el&&el.dataset.part){
     const t=el.transform.baseVal.getItem(0).matrix;
     if(Math.hypot(o.x-t.e,o.y-t.f)>.001)throw Error('Control centre '+o.id);
@@ -122,6 +122,6 @@ function checkMap(rows){
    return errors;
   });
   assert.deepEqual(issues,[]);assert.deepEqual(errors,[]);
-  console.log('67 axes including four rail slots, control map and legends passed');
+  console.log('75 axes including four rail slots, control map and legends passed');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});
