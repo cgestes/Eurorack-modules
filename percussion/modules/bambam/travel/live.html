@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101215">
+<title>BAMBAM Travel Live · Stereo performance</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#101215;--panel:#1a1e22;--line:#333a3e;--text:#f6f4ea;--dim:#a2abad;--mint:#73e2c1;--gold:#ffbf59;--coral:#ff977c;--mono:ui-monospace,Menlo,Consolas,'Liberation Mono',monospace;--pad:clamp(16px,2.1vw,26px);--gap:clamp(12px,1.5vw,19px)}
+body{margin:0;min-height:100svh;display:grid;align-content:center;color:var(--text);background:var(--bg);font:500 16px/1.35 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%;user-select:none;-webkit-user-select:none}
+button,select,input{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit;-webkit-tap-highlight-color:transparent}
+button,select{background:#24292e;border:1px solid #393f43;border-radius:8px;font-size:15px;font-weight:650;min-width:0;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px}
+button:active:not(:disabled){filter:brightness(.85)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(hover:hover){button:hover:not(:disabled),.choice:hover{border-color:var(--dim)}}
+button:disabled,select:disabled{cursor:default}
+button svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+h1,h2,p{margin:0}
+main{width:min(1090px,100%);margin:auto;padding:20px max(var(--pad),env(safe-area-inset-right)) 18px max(var(--pad),env(safe-area-inset-left))}
+header,.row,.clock,.brand,.head,.title,footer,.pair{display:flex;align-items:center}
+header{gap:16px;margin-bottom:var(--gap);padding-bottom:17px;border-bottom:1px solid var(--line)}
+.brand{gap:10px;margin-right:auto}
+.brand svg{width:44px;height:38px;flex:none}
+h1{font-size:clamp(21px,2.4vw,27px);font-weight:860;letter-spacing:-.05em;white-space:nowrap}
+h1 span{font-weight:500;letter-spacing:-.04em;color:var(--mint)}
+.meta,.eyebrow,.clock,output,.choice small,.num,.indicator,.measure,.legend,.bar{font:600 12px/1.2 var(--mono);letter-spacing:.065em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.eyebrow,.meta,.num,.legend,.bar{color:var(--dim)}
+.choice{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:0 13px;position:relative;min-height:44px;font-size:16px;font-weight:650}
+.choice select{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;font-size:16px}
+.choice:focus-within{outline:2px solid white}
+.choice:after{content:'';border-bottom:1.7px solid;border-right:1.7px solid;transform:rotate(45deg);width:6px;height:6px;margin:-3px 1px 0 0}
+#bpm{color:var(--dim);font-size:12px;letter-spacing:0}
+.clock{gap:10px;white-space:nowrap}
+#beats{display:flex;gap:4px}
+#beats i{display:block;width:8px;height:13px;border-radius:2px;background:#3a4247}
+#beats i.on{background:var(--mint);box-shadow:0 0 9px #73e2c14d}
+#loop{color:#102821;border-color:var(--mint);background:var(--mint);min-width:125px;font-weight:750}
+#loop[aria-pressed=true]{background:#243931;color:var(--mint);border-color:#407965}
+#loop svg{fill:currentColor;stroke:none}
+#loop[aria-pressed=false] rect,#loop[aria-pressed=true] path{display:none}
+#help{width:34px;min-height:34px;border-radius:100%;padding:0;background:none;color:var(--dim);font-size:17px}
+.deck{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(330px,1fr);gap:var(--gap)}
+.stage{display:grid;gap:var(--gap);grid-template-rows:1fr auto;min-width:0}
+.scope{border:1px solid #344641;background:#111b1b;border-radius:15px;overflow:hidden;padding:18px 20px 14px;display:flex;flex-direction:column}
+.head,.row,footer{justify-content:space-between}
+.head{gap:6px}
+.title{gap:12px}
+h2{font-size:clamp(21px,2.3vw,27px);letter-spacing:-.04em;line-height:1.15}
+#state{display:flex;align-items:center;gap:6px;color:var(--dim)}
+#state:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+#state[data-status=queued]{color:var(--gold)}
+#state[data-status=live]{color:var(--mint)}
+#state[data-status=ending]{color:var(--coral)}
+.measure{color:var(--mint);letter-spacing:.02em;white-space:nowrap;text-align:right}
+.plot{flex:1;position:relative;min-height:174px;margin:9px 0 5px}
+canvas{display:block;width:100%;height:100%;position:absolute}
+#cursor{position:absolute;top:3px;bottom:15px;background:#fffcda;box-shadow:0 0 12px #fff9;width:1.5px;pointer-events:none}
+#cursor:before{content:'';position:absolute;left:-4px;top:-1px;border-top:6px solid #fff9dd;border-left:5px solid transparent;border-right:5px solid transparent}
+.under{margin-top:4px;gap:12px;border-top:1px solid #293936;padding-top:12px}
+.legend{display:flex;font-size:10px;gap:12px;align-items:center}
+.legend span{display:inline-flex;gap:5px;align-items:center}
+.legend span:before{content:'';width:14px;height:3px;background:currentColor;border-radius:2px}
+#panKey{color:var(--gold)}
+#widthKey{color:var(--mint)}
+#description{font-size:14px;color:#c5d5d0;line-height:1.4;margin-top:8px;min-height:2.8em;max-width:65ch}
+#progress{color:#c6d1ce;font-size:11px}
+.pads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pad{position:relative;flex-direction:column;font-size:16px;letter-spacing:-.025em;gap:7px;border-color:#343b3e;background:#1c2024;border-radius:11px;min-height:90px;padding:11px 0}
+.pad svg{width:62%;max-width:103px;height:31px;color:var(--accent);stroke-width:2.6px}
+.pad .num{position:absolute;font-size:10px;top:10px;left:11px;opacity:.8}
+.pad[aria-pressed=true]{border-color:var(--mint);background:#19352e;color:#b1f5df;box-shadow:inset 0 0 0 1px var(--mint)}
+.pad[aria-pressed=true] .num{color:var(--mint)}
+.panel{display:flex;flex-direction:column;justify-content:space-between;gap:19px;border:1px solid var(--line);background:var(--panel);border-radius:15px;padding:var(--pad)}
+.eyebrow{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.eyebrow small{font-size:11px;color:#99a5a8;text-transform:none;letter-spacing:0;font-weight:400}
+.rail{display:flex;gap:3px;border-radius:9px;padding:4px;background:#101316}
+.rail button{border:1px solid transparent;flex:1;background:none;color:#c7cfd0;padding:0 1px;min-height:40px;font-size:16px;border-radius:6px}
+.rail button[aria-pressed=true]{background:#e8ede7;color:#121d1a}
+#sync button{font-size:14px}
+output{color:var(--mint);font-size:15px}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:34px;margin:0;display:block;background:transparent;--pct:92%;touch-action:none}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:5px;background:linear-gradient(to right,var(--mint) var(--pct),#3b4548 var(--pct))}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;border:3px solid #8ff7d9;background:#152523;box-shadow:0 0 0 3px #162725;width:23px;height:23px;border-radius:50%;margin-top:-8.5px}
+input[type=range]::-moz-range-track{height:6px;border-radius:5px;background:#3b4548}
+input[type=range]::-moz-range-progress{height:6px;background:var(--mint)}
+input[type=range]::-moz-range-thumb{border:3px solid #8ff7d9;background:#152523;width:18px;height:18px;border-radius:50%}
+.options{display:flex;gap:7px}
+.options button{flex:1;padding:0 4px;min-height:43px;font-size:13px;gap:5px;}
+.options button[aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:#263d36}
+#grit[aria-pressed=true]{border-color:var(--coral);color:var(--coral);background:#482a25}
+#mono[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:#442f18}
+#launch{position:relative;border:0;border-radius:11px;min-height:90px;padding:10px;gap:13px;background:var(--gold);color:#281c0e;overflow:hidden;isolation:isolate}
+#launch svg{width:36px;height:36px;stroke-width:1.65}
+#launch strong{display:block;font-size:26px;font-weight:850;line-height:1.15;letter-spacing:.025em}
+#launch small{display:block;font-size:12px;font-weight:600;line-height:1.1;margin-top:4px;letter-spacing:0}
+#launch[data-status=live]{background:var(--mint);color:#0a2720}
+#launch[data-status=queued]{background:#543c1a;color:#ffdb97;box-shadow:inset 0 0 0 1.5px var(--gold)}
+#meter{position:absolute;inset:0;z-index:-1;background:#0002;transform:scaleX(0);transform-origin:left}
+#launch[data-status=queued] #meter{background:#ffbf5935}
+.locked button:disabled:not([aria-pressed=true]){opacity:.52}
+footer{padding-top:16px;color:var(--dim);font-size:12px;gap:12px}
+footer .pair{gap:12px}
+kbd{font:11px var(--mono);border:1px solid #444d4f;border-radius:4px;padding:2px 6px;margin-right:3px}
+#hint{color:var(--dim)}
+[hidden]{display:none!important}
+.options button:disabled{opacity:.55}
+dialog{background:#191f22;color:var(--text);width:min(92vw,480px);max-height:90svh;overflow:auto;border:1px solid #43504e;border-radius:14px;padding:20px}
+dialog::backdrop{background:#000b}
+dialog p{margin:14px 0;font-size:15px;color:#ced6d5}
+dialog b{color:var(--mint)}
+dialog .pair{gap:12px}
+#msg{color:var(--coral);text-align:center}
+a{color:var(--mint)}
+@media(max-width:900px){
+ header{gap:11px}
+ #loop{min-width:107px}
+ .brand{gap:6px}
+ .brand svg{width:34px}
+ .pad{font-size:15px}
+ .scope{padding:14px}
+ .options button{gap:4px}
+ .options svg{width:15px}
+ .clock{gap:6px}
+ .deck{grid-template-columns:minmax(0,1.5fr) minmax(292px,1fr)}
+ .pad .num{display:none}
+ .bar{font-size:11px}
+ footer .pair{display:none}
+}
+@media(max-width:750px) and (min-height:551px),(max-width:599px){
+ main{padding:12px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+ header{display:grid;grid-template-columns:1fr auto auto;gap:9px 10px;margin-bottom:10px;padding-bottom:0;border:0}
+ .brand{grid-column:1;grid-row:1}
+ h1{font-size:20px}
+ #loop{grid-area:1/2;font-size:14px;min-height:40px;min-width:98px}
+ #help{grid-area:1/3;min-height:32px;width:32px}
+ .choice{grid-area:2/1/3/2;min-height:36px;padding:0 8px;gap:6px;justify-content:space-between;font-size:14px}
+ #bpm{font-size:11px}
+ .clock{grid-area:2/2/3/4;justify-content:flex-end;gap:11px}
+ .deck,.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ .scope{border-radius:11px;padding:12px}
+ h2{font-size:20px}
+ .plot{min-height:clamp(108px,17vh,164px);margin:5px 0 0}
+ .measure,.indicator{font-size:10px}
+ .title{gap:8px}
+ .under{margin:4px 0 0;padding-top:8px}
+ #description{font-size:13px;margin:5px 0 0}
+ .pads{gap:6px}
+ .pad{min-height:60px;font-size:14px;gap:4px;padding:5px 0;border-radius:8px}
+ .pad svg{height:20px}
+ .panel{border:0;background:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;padding:0}
+ .duration{grid-column:span 2}
+ .eyebrow{margin-bottom:5px;font-size:10px}
+ .eyebrow small{font-size:10px}
+ .rail{padding:3px;background:#1b2023;gap:2px}
+ .rail button{min-height:37px;font-size:15px}
+ #sync button{font-size:13px}
+ output{font-size:12px}
+ .options{grid-column:span 2}
+ .options button{min-height:37px}
+ #launch{grid-column:span 2;min-height:64px;gap:10px}
+ #launch strong{font-size:21px}
+ #launch svg{width:28px;height:28px}
+ #depth{height:42px}
+ footer{display:none}
+}
+@media(max-width:370px){
+ .brand svg{display:none}
+ h1{font-size:18px}
+ .choice{letter-spacing:-.03em}
+ #bpm{font-size:10px}
+ #source{font-size:13px}
+ .clock{gap:6px}
+}
+@media(max-height:760px) and (max-width:600px){
+ main{padding-top:7px;padding-bottom:7px}
+ header{gap:6px}
+ .deck,.stage,.panel{gap:7px}
+ .plot{min-height:96px}
+ .pad{min-height:48px}
+ .pad svg{height:17px}
+ #description{display:none}
+ .scope{padding:9px}
+ #launch{min-height:54px}
+ .options button{min-height:34px}
+ .rail button{min-height:33px}
+ .duration .eyebrow{display:none}
+}
+@media(max-height:645px) and (max-width:599px){
+ .under{display:none}
+ .plot{min-height:74px}
+ .pad{padding:2px 0;min-height:43px;font-size:13px}
+ h2{font-size:17px}
+ .measure{font-size:9px}
+}
+@media(max-height:550px) and (min-width:600px){
+ body{--pad:12px;--gap:9px}
+ main{padding-top:6px;padding-bottom:6px;max-width:1040px}
+ header{padding-bottom:0;border:0;margin-bottom:8px;gap:11px}
+ h1{font-size:19px}
+ #loop,.choice{min-height:36px;font-size:14px}
+ .choice{gap:8px;padding:0 10px}
+ #loop{min-width:106px}
+ .deck{grid-template-columns:minmax(0,1.55fr) minmax(254px,1fr)}
+ .scope{padding:10px 12px;border-radius:10px}
+ .panel{background:none;border:0;gap:8px;padding:0}
+ .pads{gap:6px}
+ .pad{min-height:clamp(44px,14svh,78px);font-size:14px;padding:5px 0;gap:3px;border-radius:8px}
+ .pad svg{height:20px}
+ .plot{min-height:clamp(90px,28svh,180px);margin:2px 0 0}
+ .eyebrow{font-size:10px;margin-bottom:4px}
+ .rail{padding:3px;background:#1b2023}
+ .rail button{min-height:33px}
+ .options button{min-height:34px}
+ .options svg{width:14px}
+ #launch{min-height:clamp(50px,16svh,85px);border-radius:8px;padding:6px}
+ #launch strong{font-size:21px}
+ #launch small{font-size:11px}
+ #launch svg{width:28px}
+ h2{font-size:20px}
+ #description,footer{display:none}
+ .under{margin:4px 0 0;padding-top:6px}
+ .measure,.indicator{font-size:11px}
+}
+@media(max-height:360px) and (min-width:600px){
+ .panel{gap:5px}
+ .pad{min-height:42px;font-size:13px}
+ .pad svg{height:15px}
+ .plot{min-height:79px}
+ #help{width:30px;min-height:30px}
+ .brand svg{display:none}
+ .rail button{min-height:32px}
+ .options button{font-size:12px}
+ .options svg{display:none}
+ .clock{gap:6px}
+ #beats i{width:6px}
+ .scope{padding:7px 10px}
+ #launch{min-height:48px}
+ .panel .eyebrow{margin-bottom:2px}
+ #depth{height:29px}
+ .choice{font-size:13px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand">
+  <svg viewBox="0 0 50 42" fill="none" stroke-width="4" stroke-linecap="round" aria-hidden="true">
+   <path d="M3 19v4m7-11v18m7-24v30" stroke="#ff977c"/>
+   <path d="M24 13v16m7-11v6" stroke="#ffbf59"/>
+   <path d="M38 10v22m7-17v12" stroke="#73e2c1"/>
+  </svg>
+  <h1>BAMBAM <span>Travel</span></h1>
+ </div>
+ <label class="choice"><span id="source"></span><small id="bpm"></small><select id="kit" aria-label="Kick preset"></select></label>
+ <div class="clock"><span id="clock">BAR 01</span><span id="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+ <button id="loop" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3L21 12L5 21Z"/><rect x="4" y="4" width="16" height="16" rx="2"/></svg><span>Play loop</span></button>
+ <button id="help" aria-label="How to play">?</button>
+</header>
+<div class="deck">
+ <section class="stage">
+  <div class="scope">
+   <div class="head"><div class="title"><h2 id="name"></h2><span class="indicator" id="state" role="status">Ready</span></div><div class="measure" id="time"></div></div>
+   <div class="plot"><canvas aria-label="Planned stereo movement from left through centre to right"></canvas><div hidden id="cursor"></div></div>
+   <div class="row under"><div class="legend"><span id="panKey"></span><span id="widthKey"></span></div><div class="meta" id="progress"></div></div>
+   <p id="description"></p>
+  </div>
+  <div class="pads" aria-label="Choose a movement" role="group"></div>
+ </section>
+ <section class="panel" aria-label="Travel controls">
+  <div class="duration"><div class="eyebrow">Length <small>Bars · 4/4</small></div><div class="rail" id="length" role="group" aria-label="Length in bars"></div></div>
+  <div><div class="eyebrow">Launch <small id="quant"></small></div><div class="rail" id="sync" role="group" aria-label="Launch timing"></div></div>
+  <div><label class="eyebrow" for="depth">Depth <output id="pct" for="depth"></output></label><input id="depth" type="range" min="0" max="100" step="1" value="92"></div>
+  <div class="options">
+   <button id="reverse" aria-pressed="false" title="Swap the direction of the pan"><svg viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg>Flip</button>
+   <button id="grit" aria-pressed="false" title="Bring in the unlinked, detuned distortion as the move builds"><svg viewBox="0 0 24 24"><path d="M2 14h4l4-11 3 18 4-13 2 6h3"/></svg>Grit</button>
+   <button id="mono" aria-pressed="false" title="Hear the mono sum"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="6.5"/><circle cx="15" cy="12" r="6.5"/></svg>Mono</button>
+  </div>
+  <button id="launch"><span id="meter"></span><svg viewBox="0 0 32 32"><path d="m3 17 26-13-9 24-5-9-12-2Zm12 2L29 4"/></svg><span><strong>TRAVEL</strong><small>Fire once</small></span></button>
+ </section>
+</div>
+<footer><span id="hint">Start the loop, then tap Travel to fire the effect once.</span><span class="pair"><span><kbd>Space</kbd> Loop</span><span><kbd>1–6</kbd> Select</span><span><kbd>T</kbd> Travel</span></span></footer>
+<p id="msg" role="alert" hidden>Audio hasn't started. Try Safari or <a href="media/bambam-travel-live.wav">play the stereo WAV</a>.</p>
+</main>
+<dialog id="guide" aria-labelledby="guide-title">
+ <div class="row"><h2 id="guide-title">Play Travel</h2><button id="close">Close</button></div>
+ <p>Press <b>Play loop</b> for the original kick. Pick a movement and its length, then tap <b>Travel</b> once. It starts now, on the next beat or on the next bar. The kick keeps playing when the movement ends.</p>
+ <p>While queued, tap <b>Cancel</b> to stay on the original. During travel, ride <b>Depth</b> or tap <b>Release</b> to return early. A different kick starts a fresh bar at its own tempo.</p>
+ <p><b>Flip</b> swaps the pan direction. <b>Grit</b> blends in a second render with independent SAG, extra Fold and Grind and 20 cents of FX detune. Only the stereo difference changes. Tap <b>Mono</b> to check.</p>
+ <p>The trace shows the planned stereo motion. A dotted line marks each beat. At long lengths each division is a bar. The progress line follows your one-shot.</p>
+ <p>Use <b>Space</b> for the loop, <b>1–6</b> for a movement, <b>T</b> to fire or release, and <b>Esc</b> to cancel.</p>
+ <p><a href="media/bambam-travel-live.wav">Listen to the 17-second stereo WAV</a> with Kickback, Slingshot and Scissors on Foudre.</p>
+ <div class="pair" id="midiRow"><button id="midi">Enable MIDI</button><small id="midiState">Note on fires Travel. CC1 sets Depth.</small></div>
+</dialog>
+<script>
+/* PLAYBACK */
+/* ENGINE */
+const data=/* STEMS */;
+/* CONTROLS */
+</script>
+</body>
+</html>

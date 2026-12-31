@@ -836,6 +836,7 @@ window.RACK_CATALOGUE = {
       "prototypes": [
         "bambam-widths",
         "bambam-fracas",
+        "bambam-travel-live",
         "bambam-travel",
         "bambam-stereo",
         "bambam-64-flow",
@@ -2123,6 +2124,16 @@ window.RACK_CATALOGUE = {
         "fracas"
       ],
       "preview": "previews/bambam-widths.webp"
+    },
+    {
+      "id": "bambam-travel-live",
+      "title": "BAMBAM Travel Live · Fire a stereo effect for ½ to 16 bars",
+      "subject": "percussion",
+      "href": "prototypes/percussion/bambam-travel-live.html",
+      "modules": [
+        "bambam"
+      ],
+      "preview": "previews/bambam-travel-live.webp"
     },
     {
       "id": "bambam-travel",

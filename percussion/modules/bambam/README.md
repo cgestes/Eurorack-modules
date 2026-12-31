@@ -52,7 +52,19 @@ Start Loop. B is fully wet. Flip the **FX** lever beside Grind to hear the origi
 
 **Spread** pans the extra voices in each layer's stack. **Widen** also works on a single voice. Both feed the dry stereo mix. At full Dist their direct contribution disappears. Stereo FX can carry them through distortion, and **FX Detune** can widen either type of return. Air side adds an independent C noise difference before Drive. The clean sub stays centred.
 
-**[Try BAMBAM Travel](../../prototypes/bambam-travel.html)** · [14-second stereo WAV](https://cgestes.github.io/Eurorack-modules/prototypes/percussion/media/bambam-travel.wav)
+**[Play Travel Live](../../prototypes/bambam-travel-live.html)** · [17-second stereo WAV](https://cgestes.github.io/Eurorack-modules/prototypes/percussion/media/bambam-travel-live.wav)
+
+Start **Play loop** on Foudre. Select **Slingshot**, leave **Bar** selected and tap **Travel** once. The effect begins on the next downbeat, swings left then right for two bars and returns to the original kick. Try **Kickback** for one bar or **Scissors** for four. Orbit sweeps the field, Expansion opens it and Vacuum pulls it into the centre.
+
+- Set the length from ½ to 16 bars in 4/4. **Now**, **Beat** and **Bar** choose the start. Cancel a queued move or release it early. The kick loop keeps its place.
+- Set **Flip** before launch to reverse the pan. **Grit** blends in another stereo render with unlinked SAG, full Fold and Grind Push and 20 cents of FX detune. Ride **Depth** while playing. **Mono** monitors the unchanged centre.
+- Use **Space** for the loop, **1–6** to select a move and **T** to fire. On browsers with MIDI input, enable it under **?** and start the loop. A note triggers the selected move when idle. CC1 controls Depth.
+
+The WAV plays Foudre at 221 BPM. Listen for Kickback on bar 4, Slingshot on bars 7–8 and Scissors on bars 11–14.
+
+This standalone study uses the original tempo of each of the three kicks. The clock drives the movements independently of each trigger. The player filters Side after modulation and compensates for the filter delay before stereo decoding.
+
+**[Try the original four-hit Travel study](../../prototypes/bambam-travel.html)** · [14-second stereo WAV](https://cgestes.github.io/Eurorack-modules/prototypes/percussion/media/bambam-travel.wav)
 
 Loop Foudre on headphones. Kickback moves the distortion across the stereo field as the offbeat comes in. Scissors sends Fold and Grind in opposite directions. Drag **Depth** to blend the movement with the original sound, then tap **Mono** to check the centre. This separate listening study offers six movements on Contre jour, Foudre and Tenailles. The WAV plays four original hits of Foudre, then eight hits per movement in button order.
 

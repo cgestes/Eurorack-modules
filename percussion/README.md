@@ -4,7 +4,7 @@
 |---|---|---|
 | **Cisaille** · 24 HP | A listening study comparing three ways to share drum voices. No circuit yet. | [Play the comparison](prototypes/cisaille.html) · [Guide](modules/cisaille/README.md) · [17-second demo](prototypes/media/cisaille.wav) · [Rackapp](../rack/modules.html#cisaille/prototypes) |
 | **Cogneuse** · 24 HP | A playable sound study, with no circuit. | [Play it](prototypes/cogneuse.html) · [Guide](modules/cogneuse/README.md) |
-| **BAMBAM** · 64 HP | Three-layer kick with switchable stereo Fold and Grind, SAG Link and a stereo mixer. | [Play BAMBAM](prototypes/bambam-widths.html) · [Guide](modules/bambam/README.md) · [Signal flow](prototypes/bambam-64-flow.html) · [Travel](prototypes/bambam-travel.html) · [Stereo comparison](prototypes/bambam-stereo.html) · [Texture](prototypes/bambam-widths.html?texture=1#forge-froide) · [Stereo FX bank](prototypes/bambam-widths.html#bank-stereo) · [184 patches](prototypes/bambam-widths.html#library) · [14 experiments](prototypes/bambam-lab.html) |
+| **BAMBAM** · 64 HP | Three-layer kick with switchable stereo Fold and Grind, SAG Link and a stereo mixer. | [Play BAMBAM](prototypes/bambam-widths.html) · [Guide](modules/bambam/README.md) · [Signal flow](prototypes/bambam-64-flow.html) · [Travel Live](prototypes/bambam-travel-live.html) · [Travel](prototypes/bambam-travel.html) · [Stereo comparison](prototypes/bambam-stereo.html) · [Texture](prototypes/bambam-widths.html?texture=1#forge-froide) · [Stereo FX bank](prototypes/bambam-widths.html#bank-stereo) · [184 patches](prototypes/bambam-widths.html#library) · [14 experiments](prototypes/bambam-lab.html) |
 | **Fracas** · earlier 28 HP study | Parallel Fold and Grind paths with three SAG positions in the player. | [Try SAG](prototypes/bambam-fracas.html#sag-bite) · [Guide](modules/fracas/README.md) · [Compare circuits](prototypes/bambam-plus.html#twin-bus) |
 
 Cogneuse exists to help design Cisaille: its page ends with the parts worth taking over.
@@ -46,6 +46,14 @@ node percussion/modules/bambam/panels/widths/check-stereo-bank.cjs --webkit
 node percussion/modules/bambam/panels/widths/check-texture.cjs
 node percussion/modules/bambam/panels/widths/check-texture.cjs --webkit
 node percussion/modules/bambam/signal-flow/guide.cjs --write
+```
+
+[Travel Live](prototypes/bambam-travel-live.html) schedules one-shot effects on the audio clock. Edit `live.html`, `phrase.js` and `controls.js` under `modules/bambam/travel/`. The builder packs the 64 HP kick stems, the second Grit render and the Side filter. Chrome renders the optional stereo WAV with the same audio graph. Omit `--write` to check the saved page. Run the browser test with `--live` after publication.
+
+```sh
+node percussion/modules/bambam/travel/build-live.cjs --write
+node percussion/modules/bambam/travel/reel.cjs --write
+node percussion/modules/bambam/travel/check-live.cjs
 ```
 
 [BAMBAM Travel](prototypes/bambam-travel.html) uses the 64 HP player's Fold and Grind returns to demonstrate six stereo movements. Edit `modules/bambam/travel/player.html` and `build.py`. Use Node and Python with NumPy to rebuild the page and [Foudre WAV](prototypes/media/bambam-travel.wav). Omit `--write` to verify the saved files.
