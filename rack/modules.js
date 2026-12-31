@@ -836,6 +836,7 @@ window.RACK_CATALOGUE = {
       "prototypes": [
         "bambam-widths",
         "bambam-fracas",
+        "bambam-travel",
         "bambam-stereo",
         "bambam-64-flow",
         "fracas-widths",
@@ -2122,6 +2123,16 @@ window.RACK_CATALOGUE = {
         "fracas"
       ],
       "preview": "previews/bambam-widths.webp"
+    },
+    {
+      "id": "bambam-travel",
+      "title": "BAMBAM Travel · Six stereo movements for Fold and Grind",
+      "subject": "percussion",
+      "href": "prototypes/percussion/bambam-travel.html",
+      "modules": [
+        "bambam"
+      ],
+      "preview": "previews/bambam-travel.webp"
     },
     {
       "id": "bambam-stereo",

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BAMBAM • Travel listening sheet</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0e1011;color:#efeee8;font:16px/1.4 system-ui,sans-serif;--g:#87dcc6;--y:#ffc567;--r:#ff906c;--soft:#aab8b6;color-scheme:dark}
+main{max-width:900px;margin:auto;padding:clamp(12px,3vw,30px)}
+header,.row,.key,.ctrl,.sub{display:flex;align-items:center;gap:12px;justify-content:space-between}
+header{border-bottom:1px solid #53605f;padding-bottom:14px}
+h1{font-size:clamp(22px,4vw,36px);margin:0;letter-spacing:-.04em;font-weight:840}
+h1 span{font-weight:430;color:var(--g)}
+h1 b{font-size:15px;letter-spacing:.11em;vertical-align:middle;margin-right:15px}
+small,.key,.sub,.meta,output{font:12px ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+.sub{margin:16px 0 10px}
+.meta{color:var(--y)}
+button,select{font:inherit;font-weight:620;cursor:pointer;touch-action:manipulation;min-height:44px;background:#1a2021;border:1px solid #384343;border-radius:6px;color:inherit;padding:8px 14px}
+button:hover,select:hover{border-color:var(--g)}
+button[aria-pressed=true]{color:#102322;background:var(--g);border-color:var(--g)}
+.viewer{margin:18px 0 14px;background:#111b1c;border:1px solid #3d5752;border-radius:10px;padding:14px 18px}
+.key{justify-content:flex-start;gap:20px}
+.key span:last-child{margin-left:auto;color:var(--soft)}
+.key b{display:inline-block;width:12px;height:3px;margin:0 6px 3px 0;background:currentColor}
+#plot{position:relative;margin:10px 0}
+canvas{display:block;width:100%;height:clamp(125px,25vh,220px)}
+#marker{position:absolute;background:#fff;top:3px;bottom:2px;width:1px;left:0;pointer-events:none;box-shadow:0 0 7px white}
+#marker:before{content:'';position:absolute;left:-4px;top:-2px;border-top:6px solid white;border-left:4px solid transparent;border-right:4px solid transparent}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.row button{text-align:left;display:flex;align-items:center;gap:12px;min-height:56px;font-size:17px}
+.row button span{font:12px monospace;opacity:.72}
+.ctrl{margin-top:16px;justify-content:flex-start;gap:8px}
+.ctrl label{font-size:14px;margin-left:auto}
+input{width:24%;height:36px;margin:0;accent-color:var(--g);cursor:pointer}
+output{color:var(--g);width:4ch;text-align:right}
+#loop,#loop[aria-pressed=true]{color:#131b1c;border-color:var(--y);background:var(--y);min-width:108px}
+p{margin:0;line-height:1.55;color:#d9e7e4;font-size:15px;min-height:3.1em}
+footer{margin-top:18px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #384343;padding-top:12px;color:var(--soft);font-size:13px}
+.stripes{height:5px;width:80px;background:linear-gradient(to right,var(--r) 32%, transparent 32% 35%, var(--y) 35% 65%, transparent 65% 68%,var(--g) 68%)}
+@media(max-width:620px){h1 b{display:block;font-size:10px}
+select{font-size:14px;padding:6px;max-width:56%}
+.row{grid-template-columns:repeat(2,1fr);gap:6px}
+.row button{font-size:15px;padding:6px 8px;min-height:45px;gap:8px}
+.ctrl{display:grid;grid-template-columns:1fr 1.2fr 1fr}
+.ctrl button{padding:5px;font-size:15px;min-width:0!important}
+.ctrl label{grid-row:2;grid-column:1;margin:0}
+.ctrl input{grid-row:2;grid-column:2/4;width:calc(100% - 46px)}
+output{grid-column:3;grid-row:2;justify-self:end}
+.sub,.key{font-size:10px}
+.viewer{padding:12px;margin:10px 0}
+.key{gap:10px}
+canvas{height:154px}
+p{font-size:14px;min-height:4.65em}
+footer{font-size:11px;margin-top:8px}
+.stripes{width:40px}
+}
+@media(max-height:500px) and (min-width:621px){main{max-width:1000px;padding:8px 16px;display:grid;grid-template-columns:56fr 44fr;gap:6px 12px}
+header,.ctrl{grid-column:1/3}
+header{padding-bottom:5px}
+h1{font-size:21px}
+.sub{grid-column:2;grid-row:2;margin:5px 0;font-size:10px}
+.row{grid-template-columns:1fr 1fr;grid-column:2;grid-row:3;gap:5px}
+.row button{font-size:14px;padding:4px 7px;gap:6px;min-height:39px}
+.viewer{grid-row:2/4;grid-column:1;padding:8px 10px;margin:0}
+canvas{height:clamp(76px,29vh,135px)}
+.key{font-size:10px;gap:10px}
+p{font-size:12px;line-height:1.35;min-height:2.7em}
+#plot{margin:4px 0}
+.ctrl{margin:0;gap:6px}
+select,.ctrl button{min-height:37px;padding:4px 8px;font-size:14px}
+.ctrl input{height:35px}
+footer{display:none}
+}
+</style>
+<main>
+<header><h1><b>MODUL.ARCORE</b>BAMBAM <span>Travel</span></h1><select id="kit" aria-label="Source preset"></select></header>
+<div class="sub"><span>Choose a movement</span><span class="meta" id="tempo"></span></div>
+<div class="row" id="modes"></div>
+<section class="viewer">
+<div class="key"><span id="k1" style="color:var(--y)"></span><span id="k2" style="color:var(--g)"></span><span id="num">4 hits</span></div>
+<div id="plot"><canvas aria-label="Movement over four hits"></canvas><div hidden id="marker"></div></div>
+<p id="info"></p>
+</section>
+<div class="ctrl"><button id="loop">▶︎ Loop</button><button id="ref" aria-pressed="false">Original</button><button id="mono" aria-pressed="false">Mono</button><label for="depth">Depth</label><input id="depth" type="range" min="0" max="100" value="86"><output id="pct" for="depth">86%</output></div>
+<footer><span>48 kHz stereo · Compare on headphones · Same mono sum in all six</span><div class="stripes"></div></footer>
+</main>
+<script>
+/* AUDIO SESSION */
+const kits=__DATA__;
+const $=q=>document.querySelector(q);
+const types=[
+ ['Kickback','The punch starts in the centre. Its grit goes left and the offbeat answers on the right. The next kick reverses the move.'],
+ ['Alternate','The attack holds centre, then the distortion leans to one side for the whole tail. Each new trigger flips it.'],
+ ['Bloom','The effects start narrow and open on the offbeat, then pull in before the next trigger. Listen to the edges of the bass.'],
+ ['Pull in','The wide attack closes into a single point just as the bass arrives. The dry layers keep their original spread.'],
+ ['Scissors','Fold and Grind start together and fan out in opposite directions. They swap sides during the tail.'],
+ ['Fourth hit','The first three hits stay tight. Only the fourth throws the distorted tail from left to right.']
+];
+let id=1,mode=0,ctx,voice,playing=false,ref=false,mono=false;
+const kit=$('#kit'),loop=$('#loop'),plot=$('canvas'),marker=$('#marker'),depth=$('#depth');
+function unpack(b){
+ const a=atob(b),x=new Float32Array(a.length/2);
+ for(let i=0;i<x.length;i++)x[i]=((a.charCodeAt(2*i)|a.charCodeAt(2*i+1)<<8)<<16>>16)/32767;
+ return x;
+}
+function pcm(item,key){
+ return item[key+'Audio']||=unpack(item[key]);
+}
+kits.forEach((v,i)=>kit.add(new Option(v.i+' · '+v.name,i))); kit.value=id;
+types.forEach(([label],i)=>{
+ const btn=document.createElement('button');
+ btn.innerHTML='<span>0'+(i+1)+'</span>'+label;
+ btn.onclick=()=>{mode=i;ref=false;mono=false;rebuild(true)};
+ $('#modes').appendChild(btn);
+});
+kit.onchange=()=>{id=+kit.value;rebuild(false)};
+function draw(){
+ const W=plot.clientWidth,H=plot.clientHeight,dpr=Math.min(devicePixelRatio,3);
+ plot.width=W*dpr;plot.height=H*dpr;
+ const c=plot.getContext('2d'); c.scale(dpr,dpr);
+ const sound=kits[id],curves=sound.moves[mode].curves;
+ const l=20,w=(W-l-2)/4,cy=H*.56,amp=H*.35;
+ const amount=mono||ref?0:depth.value*.01;
+ const push=(x,y)=>c.lineTo(x,y),line=(color,width)=>{c.strokeStyle=color;c.lineWidth=width;c.stroke()};
+ const col='#87dcc6',gold='#ffc567',isWide=mode===2||mode===3;
+ c.font='11px monospace';c.textBaseline='middle';
+ for(let i=0;i<4;i++){
+   const x=l+i*w;
+   c.fillStyle='#849993';c.fillText(String(i+1),x+5,9);
+   c.beginPath();c.moveTo(x,1);push(x,H-1);line('#37514e',1);
+   if(sound.gap){const g=x+w*sound.gap/100;c.setLineDash([2,4]);c.beginPath();c.moveTo(g,18);push(g,H);line('#416660',1);c.setLineDash([])}
+   const a=pcm(sound,'m');
+   c.beginPath();
+   for(let j=0;j<w;j++){
+     let peak=0;for(let t=Math.floor(j*a.length/w);t<Math.min(a.length,(j+1)*a.length/w);t++)peak=Math.max(peak,Math.abs(a[t]));
+     c.moveTo(x+j,cy-peak*amp*.85);push(x+j,cy+peak*amp*.85);
+   }line('#2a4340',1);
+   const coords=curves[i],N=coords[0].length;
+   const dest=(k,j)=>[x+(w-1)*j/(N-1),cy+amp*amount*(isWide?(k?1:-1)*coords[2][j]/1.55:coords[k][j])];
+   if(isWide){
+    c.beginPath();for(let j=0;j<N;j++)push(...dest(0,j));for(let j=N-1;j>=0;j--)push(...dest(1,j));c.closePath();c.fillStyle='#88e7cf29';c.fill();
+   }
+   for(let k=0;k<(mode===4||isWide?2:1);k++){
+    c.beginPath();for(let j=0;j<N;j++)push(...dest(k,j));line(isWide||k?col:gold,2.4);
+   }
+ }
+ c.fillStyle='#a1b5b1';['L','C','R'].forEach((v,i)=>c.fillText(v,1,cy+(i-1)*amp));
+}
+function sync(){
+ const sound=kits[id],wide=mode===2||mode===3;
+ $('#tempo').textContent=sound.bpm+' BPM · '+(sound.gap?'Gap '+sound.gap+'%':'Texture');
+ $('#k1').innerHTML=wide?'':('<b></b>'+(mode===4?'Fold':'FX pan'));
+ $('#k2').innerHTML=wide?'<b></b>FX width':mode===4?'<b></b>Grind':'';
+ $('#info').textContent=mono?'Mono check. You hear the original centre. All six movements disappear when the two outputs are averaged.':ref?'Original stereo preset, including SAG Link, FX Detune and Width. Press Original again to restore motion.':id===2?types[mode][1].replace('the offbeat answers','the metallic tail answers').replace('on the offbeat','on the ringing tail').replace('the bass arrives','the metal rings out'):types[mode][1];
+ $('#mono').setAttribute('aria-pressed',mono);$('#ref').setAttribute('aria-pressed',ref);
+ Array.from($('#modes').children).forEach((b,j)=>b.setAttribute('aria-pressed',mode===j));
+ $('#pct').textContent=depth.value+'%';
+ loop.setAttribute('aria-pressed',playing);
+ loop.textContent=playing?'■ Stop':'▶︎ Loop';
+ draw();
+}
+function mix(){
+ if(voice){
+  const wet=ref?0:+depth.value/100;
+  const gains=mono?[0,0,1]:[1-wet,wet,0];
+  gains.forEach((v,j)=>voice.tracks[j].gain.gain.setTargetAtTime(v,ctx.currentTime,.006));
+ }
+ sync();
+}
+function fadeOut(){
+ if(!voice)return;
+ const t=ctx.currentTime;
+ voice.master.gain.cancelAndHoldAtTime?.(t);
+ voice.master.gain.linearRampToValueAtTime(0,t+.012);
+ for(const a of voice.tracks)a.source.stop(t+.017);
+ voice=null;
+}
+function rebuild(keep){
+ if(!playing){sync();return}
+ const sound=kits[id],m=pcm(sound,'m'),n=m.length*4,secs=n/48000;
+ const sides=[pcm(sound,'s'),pcm(sound.moves[mode],'buf'),null];
+ const at=ctx.currentTime+.004,offset=keep&&voice?Math.max(0,at-voice.origin)%secs:0;
+ const master=ctx.createGain();master.connect(ctx.destination);
+ const tracks=sides.map((s,k)=>{
+  const source=ctx.createBufferSource(),gain=ctx.createGain();
+  const buf=ctx.createBuffer(2,n,48000);
+  for(let ch=0;ch<2;ch++){
+    const a=buf.getChannelData(ch);
+    for(let i=0;i<n;i++)a[i]=m[i%m.length]+(s?(ch?-1:1)*s[i%s.length]:0);
+  }
+  source.buffer=buf;source.loop=true;source.connect(gain);gain.connect(master);
+  gain.gain.value=(mono?+(k===2):k===2?0:k?(ref?0:depth.value/100):(ref?1:1-depth.value/100));
+  source.start(at,offset);
+  return {source,gain};
+ });
+ master.gain.setValueAtTime(0,at);master.gain.linearRampToValueAtTime(.68,at+.008);
+ fadeOut(); voice={master,tracks,origin:at-offset,secs};
+ mix();
+}
+loop.onclick=async()=>{
+ if(playing){playing=false;fadeOut();sync();return}
+ try{
+  requestBambamPlayback()
+  ctx||=new AudioContext({sampleRate:48000});await ctx.resume();
+  playing=true;rebuild(false);
+ }catch(e){playing=false;sync();$('#info').textContent='Audio could not start. Open the file in a browser and press Loop.'}
+};
+$('#ref').onclick=()=>{ref=!ref;mono=false;mix()};
+$('#mono').onclick=()=>{mono=!mono;mix()};
+depth.oninput=()=>{mono=ref=false;mix()};
+function anim(){
+ marker.hidden=!playing;
+ if(playing&&voice){
+  const u=Math.max(0,ctx.currentTime-voice.origin)%voice.secs/voice.secs;
+  marker.style.left=20+u*(plot.clientWidth-22)+'px';
+  $('#num').textContent='Hit '+(1+Math.floor(u*4))+' / 4';
+ }else $('#num').textContent='4 hits';
+ requestAnimationFrame(anim);
+}
+window.onresize=draw;window.onpagehide=()=>{playing=false;fadeOut();sync()};sync();anim();
+</script></html>

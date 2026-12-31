@@ -52,6 +52,10 @@ Start Loop. B is fully wet. Flip the **FX** lever beside Grind to hear the origi
 
 **Spread** pans the extra voices in each layer's stack. **Widen** also works on a single voice. Both feed the dry stereo mix. At full Dist their direct contribution disappears. Stereo FX can carry them through distortion, and **FX Detune** can widen either type of return. Air side adds an independent C noise difference before Drive. The clean sub stays centred.
 
+**[Try BAMBAM Travel](../../prototypes/bambam-travel.html)** · [14-second stereo WAV](https://cgestes.github.io/Eurorack-modules/prototypes/percussion/media/bambam-travel.wav)
+
+Loop Foudre on headphones. Kickback moves the distortion across the stereo field as the offbeat comes in. Scissors sends Fold and Grind in opposite directions. Drag **Depth** to blend the movement with the original sound, then tap **Mono** to check the centre. This separate listening study offers six movements on Contre jour, Foudre and Tenailles. The WAV plays four original hits of Foudre, then eight hits per movement in button order.
+
 **[Compare three stereo paths](../../prototypes/bambam-stereo.html)** · [Phone audio](https://cgestes.github.io/Eurorack-modules/prototypes/percussion/bambam-stereo.html?audio=phone) · [36-second audio comparison](https://cgestes.github.io/Eurorack-modules/prototypes/percussion/media/bambam-stereo.m4a)
 
 Start with Chromium, tap **Loop**, then switch between **Current**, **Parallel width** and **Stereo distortion**. Tap **Mono** to hear how the centre changes. The first two share the same centre signal. The third drives separate left and right copies of both processors. The live lever reproduces Current and Stereo distortion with FX Side at 100% and SAG Link at 0%. Parallel width remains a listening experiment.
