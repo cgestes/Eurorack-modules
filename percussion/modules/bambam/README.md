@@ -54,15 +54,25 @@ Start Loop. B is fully wet. Flip the **FX** lever beside Grind to hear the origi
 
 **Spread** pans the extra voices in each layer's stack. **Widen** also works on a single voice. Both feed the dry stereo mix. At full Dist their direct contribution disappears. Stereo FX can carry them through distortion, and **FX Detune** can widen either type of return. Air side adds an independent C noise difference before Drive. The clean sub stays centred.
 
-**[Play Travel Live](../../prototypes/bambam-travel-live.html)** · [17-second stereo WAV](https://cgestes.github.io/Eurorack-modules/prototypes/percussion/media/bambam-travel-live.wav)
+**[Play Travel Live](../../prototypes/bambam-travel-live.html)** · **[Open Listener](../../prototypes/bambam-travel-live.html#listener)** · [17-second stereo WAV](https://cgestes.github.io/Eurorack-modules/prototypes/percussion/media/bambam-travel-live.wav)
 
 Start **Play loop** on Foudre. Select **Slingshot**, leave **Bar** selected and tap **Travel** once. The effect begins on the next downbeat, swings left then right for two bars and returns to the original kick. Try **Kickback** for one bar or **Scissors** for four. Orbit sweeps the field, Expansion opens it and Vacuum pulls it into the centre.
 
-- Set the length from ½ to 16 bars in 4/4. **Now**, **Beat** and **Bar** choose the start. Cancel a queued move or release it early. The kick loop keeps its place.
-- Set **Flip** before launch to reverse the pan. **Grit** blends in another stereo render with unlinked SAG, full Fold and Grind Push and 20 cents of FX detune. Ride **Depth** while playing. **Mono** monitors the unchanged centre.
-- Use **Space** for the loop, **1–6** to select a move and **T** to fire. On browsers with MIDI input, enable it under **?** and start the loop. A note triggers the selected move when idle. CC1 controls Depth.
+**Listener** uses the same three kicks and transport. For the original headphone experiments, pick Foudre, 4 bars, 100% Depth and Headphones. Leave Grit, Flip and Chaos off. The dot with a nose is your head. The traces show the left and right signals of the prepared scene before mixing.
 
-The WAV plays Foudre at 221 BPM. Listen for Kickback on bar 4, Slingshot on bars 7–8 and Scissors on bars 11–14.
+- **Scissors 3D** sends Punch and Grind around the head in one direction, Bass and Fold in the other. Texture circles twice as fast.
+- **Tunnel** accelerates past eight groups of sources, alternating sides with reflections from the opposite wall.
+- **Time Freeze** pulls away from the dry kick and surrounds the listener with slices of Bass, Fold and Texture. Some slices play backwards.
+- **Chaos** adds quick head turns to all three movements. It also adds orbits to Scissors 3D and pulses to Time Freeze.
+
+**Headphones** moves the upper part of the kick in both ears. **Club** keeps the original mono sum by adding only the change in stereo difference. Both paths protect the mono bass with the same 240–560 Hz transition as the main player. Use **Mono** to hear the actual sum, including upper-band changes in Headphones.
+
+- Set the length from ½ to 16 bars in 4/4. **Now**, **Beat** and **Bar** choose the start. Cancel a queued move or release it early. The kick loop keeps its place.
+- Set **Flip** before launch to reverse the pan. **Grit** uses a second render with unlinked SAG, full Fold and Grind Push and 20 cents of FX detune. Stereo blends in its moving returns. Listener uses its Fold and Grind taps to build the scene. Ride **Depth** while playing.
+- The browser prepares a new binaural scene when the kick, movement, length, Grit or Chaos changes. You can tap **Travel** during preparation to fire at the first available launch point once ready. The prepared scene can be triggered repeatedly.
+- Use **Space** for the loop, **1–6** to select a move (**1–3** in Listener) and **T** to fire. On browsers with MIDI input, enable it under **?** and start the loop. A note triggers the selected move when idle. CC1 controls Depth.
+
+The stereo WAV plays Foudre at 221 BPM. Listen for Kickback on bar 4, Slingshot on bars 7–8 and Scissors on bars 11–14.
 
 This standalone study uses the original tempo of each of the three kicks. The clock drives the movements independently of each trigger. The player filters Side after modulation and compensates for the filter delay before stereo decoding.
 

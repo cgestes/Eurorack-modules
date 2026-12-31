@@ -21,17 +21,46 @@ function pack(x) {
   return [peak, pcm.toString('base64')];
 }
 
+// Make one beat of isolated upper-band material per source. Low-pass the
+// moving copies before Doppler and grain playback. A ramp from 14 to 18 kHz
+// gives a sinc kernel with another sinc for the width of the transition.
+const lp = Float64Array.from({length:129}, (_,j) => {
+  const x = Math.PI*(j-64)/rate;
+  return x ? Math.sin(32000*x)*Math.sin(4000*x)/(4000*rate*x*x) : 32000/rate;
+});
+function filter(samples, coefficients) {
+  const half = (coefficients.length-1)/2;
+  return samples.map((_,i) => {
+    let v = 0;
+    for(let j=Math.max(0,half-i);j<Math.min(coefficients.length,samples.length+half-i);j++)
+      v += samples[i+j-half]*coefficients[j];
+    return v;
+  });
+}
+function listenerBank(mid,side,taps,fold,grind,hotF,hotG) {
+  const high = filter(mid,kernel), stereo = filter(side,kernel);
+  const rms = Math.sqrt((dot(high,high)+dot(stereo,stereo))/mid.length);
+  const [a,b,c] = taps;
+  const pcm = {};
+  for(const [key,raw] of Object.entries({high,a,b,c,fold,grind,hotF,hotG})) {
+    const layer = filter(key==='high'?high:filter(raw,kernel),lp);
+    const energy = Math.sqrt(dot(layer,layer)/layer.length);
+    // Tenailles has no B. Never amplify leakage from a silent layer.
+    if(energy>1e-6)pcm[key]=pack(layer.map(v=>v/energy));
+  }
+  return {rms, pcm, centre:pack(high)};
+}
+
 function kick(i) {
   const p = patchAt(i - 1);
   assert(p.stereoFX && !p.channels[2].vary);
-  const {parts, wide} = capture(p);
+  const {parts, wide, taps} = capture(p);
   const [mid, side, fold, grind, dry, fs, gs] = parts;
   const n = mid.length;
   assert.equal(n, Math.round(60*rate/p.bpm));
   const trim = dot(side,wide)/dot(wide,wide);
   assert(side.every((v,j) => Math.abs(v - wide[j]*trim) < 1e-6));
-  // The Grit layer is a second paired DSP render. Use only its side and
-  // pan taps, so even this timbre change cannot replace the original Mid.
+  // The Grit layer is a second paired DSP render of the same patch.
   const hot = structuredClone(p);
   hot.sagLink = 0;
   hot.stereo[1] = 20;
@@ -49,6 +78,7 @@ function kick(i) {
     hotF:gate(hf), hotG:gate(hg)
   };
   return {i, name:p.name, bpm:p.bpm, n, gap:p.b[1]/100, trim,
+    listener:listenerBank(mid,side,taps,fold,grind,hf,hg),
     pcm:Object.fromEntries(Object.entries(lanes).map(([k,x]) => [k,pack(x)]))};
 }
 const data = {rate, kernel:Array.from(kernel), kits:slots.map(kick)};
@@ -57,6 +87,7 @@ for (const [hook, value] of Object.entries({
   '/* PLAYBACK */': read(path.resolve(pages,'../shared/bambam/playback.js')),
   '/* CONTROLS */': read(path.join(__dirname,'controls.js')),
   '/* ENGINE */': read(path.join(__dirname,'phrase.js')),
+  '/* LISTENER */': read(path.join(__dirname,'listener.js')),
   '/* STEMS */': JSON.stringify(data)
 })) {
   assert.equal(html.split(hook).length,2);

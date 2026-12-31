@@ -6,7 +6,10 @@ const phrases = [
   ['Orbit',4,'Sweep from side to side, opening the image at each crossing.'],
   ['Expansion',4,'Start narrow, spread the tail wide, then snap back on the downbeat.'],
   ['Vacuum',2,'Pull the whole stereo image into the centre. Let go on the downbeat.'],
-  ['Scissors',4,'Cross Fold and Grind in opposite directions, doubling the speed twice.']
+  ['Scissors',4,'Cross Fold and Grind in opposite directions, doubling the speed twice.'],
+  ['Scissors 3D',4,'Punch and Grind fly past Bass and Fold in tightening circles. Texture doubles their speed.'],
+  ['Tunnel',4,'Rush between eight pairs of sounds and reflections. Each pass gets faster and closer.'],
+  ['Time Freeze',4,'Leave the kick behind and turn through a cloud of flickering, reversed fragments.']
 ];
 const lengths = [.5, 1, 2, 4, 8, 16];
 const rates = ['Now','Beat','Bar'];
@@ -111,6 +114,13 @@ function gainNode(ctx, value) {
   return g;
 }
 
+function highPass(ctx,data) {
+  const filter=ctx.createConvolver();
+  filter.normalize=false;
+  filter.buffer=monoBuffer(ctx,Float32Array.from(data.kernel));
+  return filter;
+}
+
 // Both the uninterrupted loop and all gain curves run on the audio clock.
 // The UI samples that clock but never schedules a beat from a timer.
 function transport(ctx, data, kit, depth, mono) {
@@ -121,6 +131,7 @@ function transport(ctx, data, kit, depth, mono) {
   const buffers={};
   for(const [key,packed] of Object.entries(kit.pcm))
     buffers[key]=monoBuffer(ctx,unpack(packed));
+  buffers.centre=monoBuffer(ctx,unpack(kit.listener.centre));
   function source(key) {
     const src=ctx.createBufferSource();
     src.buffer=buffers[key];
@@ -128,9 +139,7 @@ function transport(ctx, data, kit, depth, mono) {
     return src;
   }
   const base=source('base'),mid=source('mid');
-  const filter=ctx.createConvolver();
-  filter.normalize=false;
-  filter.buffer=monoBuffer(ctx,Float32Array.from(data.kernel));
+  const filter=highPass(ctx,data);
   const side=gainNode(ctx,mono?0:1), invert=gainNode(ctx,-1);
   const depthNode=gainNode(ctx,depth);
   const output=ctx.createChannelMerger(2), master=gainNode(ctx,.59);
@@ -142,6 +151,12 @@ function transport(ctx, data, kit, depth, mono) {
   side.connect(invert).connect(output,0,1);
   mid.connect(output,0,0);
   mid.connect(output,0,1);
+  // In headphone mode the same FIR protects the mono bass from changes
+  // to the centre. Club and the original six moves never send to this path.
+  const midDepth=gainNode(ctx,depth), upper=highPass(ctx,data);
+  midDepth.connect(upper);
+  upper.connect(output,0,0);
+  upper.connect(output,0,1);
   output.connect(master).connect(ctx.destination);
   const firstFrame=Math.ceil(ctx.currentTime*sr)+1024;
   const origin=firstFrame/sr+lead;
@@ -156,7 +171,7 @@ function transport(ctx, data, kit, depth, mono) {
       src.disconnect();
       level.disconnect();
     }
-    run.bus.disconnect();
+    for(const bus of run.buses)bus.disconnect();
   }
   function current() {
     if(shot && ctx.currentTime>=shot.end) {
@@ -165,7 +180,7 @@ function transport(ctx, data, kit, depth, mono) {
     }
     return shot;
   }
-  function launch(spec) {
+  function launch(spec,take) {
     if(current())return;
     const grid=spec.sync===2?4:spec.sync;
     // Leave scheduling headroom before the FIR. Quantise to whole source
@@ -173,23 +188,46 @@ function transport(ctx, data, kit, depth, mono) {
     const earliest=Math.max(0,Math.ceil(ctx.currentTime*sr)+1024-firstFrame);
     const offset=grid?Math.max(1,Math.ceil(earliest/(grid*kit.n)))*grid*kit.n:earliest;
     const phase=(offset%kit.n)/kit.n;
-    const lines=automation(spec,kit,phase);
     const when=(firstFrame+offset)/sr;
     const duration=period*4*spec.bars;
-    const bus=gainNode(ctx,1), nodes=[];
+    const bus=gainNode(ctx,1), buses=[bus], nodes=[];
     bus.connect(depthNode);
-    for(const [key,values] of Object.entries(lines)) {
+    function schedule(src,target,values,skip) {
       const level=gainNode(ctx,0);
       level.gain.setValueCurveAtTime(values,when,duration);
-      // Start each tap at the kick's exact frame. Unconnected looping
-      // sources can lose phase in Chrome before the first live trigger.
-      const src=source(key);
-      src.connect(level).connect(bus);
-      src.start(when,(offset%kit.n)/sr);
+      src.connect(level).connect(target);
+      src.start(when,skip/sr);
       src.stop(when+duration);
       nodes.push([src,level]);
     }
-    shot={spec,nodes,bus,start:when+lead,end:when+lead+duration,duration,phase,beat:offset/kit.n};
+    let shift=0;
+    if(spec.mode>=6) {
+      const count=spec.bars*4*128;
+      const envelope=Float32Array.from({length:count+1},(_,i)=>
+        ease(i*duration/count,0,.117)*ease((count-i)*duration/count,0,.034));
+      const remove=envelope.map(x=>-x);
+      shift=offset%kit.n-(phase>.5?kit.n:0);
+      function replace(target,key,buffer,sign) {
+        schedule(source(key),target,remove,offset%kit.n);
+        const src=ctx.createBufferSource();
+        src.buffer=buffer;
+        schedule(src,target,sign<0?remove:envelope,take.half+shift);
+      }
+      replace(bus,'base',take.side,spec.reverse?-1:1);
+      if(!spec.club) {
+        const centre=gainNode(ctx,1);
+        centre.connect(midDepth);
+        buses.push(centre);
+        replace(centre,'centre',take.mid,1);
+      }
+    } else {
+      // Start each tap at the kick's exact frame. Unconnected looping
+      // sources can lose phase in Chrome before the first live trigger.
+      for(const [key,values] of Object.entries(automation(spec,kit,phase)))
+        schedule(source(key),bus,values,offset%kit.n);
+    }
+    shot={spec,nodes,buses,start:when+lead,end:when+lead+duration,duration,phase,
+      shift:shift/(4*spec.bars*kit.n),beat:offset/kit.n};
     return shot;
   }
   function release() {
@@ -202,8 +240,10 @@ function transport(ctx, data, kit, depth, mono) {
       return;
     }
     run.releasing=true;
-    run.bus.gain.setValueAtTime(1,now);
-    run.bus.gain.linearRampToValueAtTime(0,now+.025);
+    for(const bus of run.buses) {
+      bus.gain.setValueAtTime(1,now);
+      bus.gain.linearRampToValueAtTime(0,now+.025);
+    }
     run.end=Math.min(run.end,now+.025+lead);
   }
   function stop() {
@@ -217,7 +257,9 @@ function transport(ctx, data, kit, depth, mono) {
   }
   return {
     period,origin,beatAt,current,launch,release,stop,
-    depth:v=>depthNode.gain.setTargetAtTime(v,ctx.currentTime,.009),
+    depth:v=>{
+      for(const node of [depthNode,midDepth])node.gain.setTargetAtTime(v,ctx.currentTime,.009);
+    },
     mono:on=>side.gain.setTargetAtTime(on?0:1,ctx.currentTime,.009)
   };
 }

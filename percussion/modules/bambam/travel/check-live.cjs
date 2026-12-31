@@ -42,7 +42,7 @@ async function renderTests(full) {
     const length=full ? lengths : [1];
     // An unmodified downbeat precedes the gesture. Leave another beat after
     // it so a stuck automation lane cannot masquerade as a clean return.
-    for(const bars of length)for(let mode=0;mode<phrases.length;mode++)for(const grit of [false,true]) {
+    for(const bars of length)for(let mode=0;mode<6;mode++)for(const grit of [false,true]) {
       const sync=grit?2:1, lead=sync===2?4:1;
       const samples=n*bars*4;
       const offline=new OfflineAudioContext(2,n*(lead+1)+samples+2400,data.rate);
@@ -68,6 +68,113 @@ async function renderTests(full) {
     }
   }
   return {tested,peak,monoError,returnError};
+}
+
+// Exercise the prepared binaural signal through the actual one-shot graph.
+// Project the entire change (including the FIR tails) onto low kick harmonics.
+async function roomTests(full) {
+  let tested=0,peak=0,bassError=0,clubError=0,returnError=0;
+  for(const k of (full?data.kits:[data.kits[1]]))for(const mode of [6,7,8]) {
+    const n=k.n, sr=data.rate;
+    const cases=full?[[.5,true,true],[4,false,false],[16,false,true]]:[[1,false,false]];
+    for(const [bars,grit,chaos] of cases) {
+      const spec={mode,bars,sync:2,grit,chaos};
+      const take=await renderRoom(data,k,spec);
+      const length=bars*4*n;
+      for(const club of [false,true]) {
+        const ctx=new OfflineAudioContext(2,length+6*n+2048,sr);
+        const loop=transport(ctx,data,k,1,false);
+        const shot=loop.launch({...spec,club,reverse:club},take);
+        const start=Math.round(shot.start*sr);
+        if(shot.beat!==4||Math.round(shot.duration*sr)!==length)
+          throw Error('Room timing');
+        const out=await ctx.startRendering(), l=out.getChannelData(0),r=out.getChannelData(1);
+        let centre=0,stereo=0;
+        const residual=new Float64Array(n);
+        for(let i=0;i<length+2*n;i++) {
+          const index=start-n+i,ref=start-3*n+i%n;
+          const dl=l[index]-l[ref],dr=r[index]-r[ref];
+          peak=Math.max(peak,Math.abs(l[index]),Math.abs(r[index]));
+          centre+=(dl+dr)**2;
+          stereo+=(dl-dr)**2;
+          if(club)clubError=Math.max(clubError,Math.abs(dl+dr));
+          if(i>=length+n+600)returnError=Math.max(returnError,Math.abs(dl),Math.abs(dr));
+          residual[i%n]+=dl;
+        }
+        for(const harmonic of [8,17,35,48,64]) {
+          if(harmonic*sr/n>240)continue;
+          let re=0,im=0;
+          for(let j=0;j<n;j++) {
+            const a=j*harmonic*2*Math.PI/n;
+            re+=residual[j]*Math.cos(a);
+            im+=residual[j]*Math.sin(a);
+          }
+          bassError=Math.max(bassError,Math.hypot(re,im)/length);
+        }
+        if(!(peak<.95&&clubError<1e-5&&returnError<1e-5&&bassError<1e-6&&
+             stereo/length>1e-5&&(club||centre/length>1e-5)))
+          throw Error(JSON.stringify({k:k.name,mode,bars,club,peak,clubError,returnError,bassError,centre,stereo}));
+        tested++;
+      }
+    }
+  }
+  return {tested,peak,bassError,clubError,returnError};
+}
+
+async function touchRooms(page,tap,status,clockRunning,sizes) {
+  await page.goto('about:blank');
+  await page.goto(url+'#listener');
+  await page.waitForFunction(()=>prepared&&spec.mode===6&&level()===1);
+  assert.equal(await page.locator('.pad').count(),3);
+  for(const [width,height] of sizes) {
+    await page.setViewportSize({width,height});
+    assert(await page.evaluate(()=>[...document.querySelectorAll('main button,main select,input')].every(b=>{
+      const r=b.getBoundingClientRect();
+      return r.top>=0 && r.left>=0 && r.right<=innerWidth+.5 && r.bottom<=innerHeight+.5;
+    })),'Listener clipped at '+width+'×'+height);
+  }
+  await tap('#loop');
+  await page.waitForFunction(()=>!!player);
+  await tap('#launch');
+  await status('queued');
+  assert(await page.evaluate(()=>player.current().beat%4===0&&$('#stereo').disabled));
+  await tap('#launch');
+  await status('ready');
+  await tap('.pad:nth-child(2)');
+  await tap('#length button:last-child');
+  await tap('#launch');
+  await page.waitForFunction(()=>waiting||player.current());
+  await tap('#launch');
+  await status('ready');
+  await tap('.pad:nth-child(3)');
+  await tap('#grit');
+  await tap('#chaos');
+  await tap('#club');
+  await tap('#reverse');
+  await tap('#length button:nth-child(4)');
+  await tap('#sync button:first-child');
+  await tap('#launch');
+  await page.waitForFunction(()=>!!player.current());
+  assert(await page.evaluate(()=>{
+    const s=player.current().spec;
+    return s.mode===8&&s.chaos&&s.grit&&s.club&&s.reverse&&s.bars===4&&
+      prepared.mid.length===kit.n*16+prepared.half*2;
+  }));
+  if(clockRunning)await status('live');
+  await page.locator('#depth').fill('45');
+  await tap('#mono');
+  assert(await page.evaluate(()=>mono&&level()===.45&&$('#club').disabled));
+  await tap('#launch');
+  await status('ready');
+  await tap('#mono');
+  await tap('#phones');
+  await tap('#sync button:nth-child(2)');
+  await tap('#launch');
+  await page.waitForFunction(()=>player.current()?.buses.length===2);
+  assert(await page.evaluate(()=>Number.isInteger(player.current().beat)));
+  await tap('#loop');
+  await tap('#stereo');
+  assert(await page.evaluate(()=>!player&&spec.mode===0&&spec.grit&&level()===.45));
 }
 
 async function check(mobile) {
@@ -159,6 +266,10 @@ async function check(mobile) {
     assert(await page.evaluate(delayedTest),'delayed or repeated trigger changed the kick phase');
     const stats=await page.evaluate(renderTests,!live);
     assert.equal(stats.tested,live?36:216);
+    await touchRooms(page,tap,status,clockRunning,sizes);
+    const rooms=await page.evaluate(roomTests,!live);
+    assert.equal(rooms.tested,live?6:54);
+    console.log('Listener',JSON.stringify(rooms));
     assert.deepEqual(errors,[]);
     console.log(mobile?'WebKit touch':'Chrome',live?'online':'offline',JSON.stringify(stats));
   } finally {await b.close()}

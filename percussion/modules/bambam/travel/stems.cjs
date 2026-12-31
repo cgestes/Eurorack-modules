@@ -13,7 +13,7 @@ assert.equal(rate, 48000);
 const kernel = Float64Array.from([...highPass.slice(1).reverse(), ...highPass]);
 
 function capture(p) {
-  const original = renderMix(p, {cycle:true});
+  const original = renderMix(p, {cycle:true, captureLayers:true});
   // Muting one return leaves the other bus's SAG detector and the dry path intact.
   const dry = render({...p, bypass:true, muteGrind:true});
   const fold = render({...p, muteGrind:true});
@@ -25,7 +25,7 @@ function capture(p) {
   assert(original.send.every((v, j) => Math.abs(v - fold.send[j] - grind.send[j]) < 1e-6));
   const parts = [original.audio, original.side, fold.send, grind.send, drySide, wetSide(fold), wetSide(grind)];
   assert(parts.every(x => x.length === n));
-  return {parts, wide:original.wide};
+  return {parts, wide:original.wide, taps:original.taps};
 }
 
 const slots = [165, 167, 180];
