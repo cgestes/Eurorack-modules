@@ -50,7 +50,8 @@ for(const x of [.25,.5,.75])for(let i=0;i<1024;i++){
 assert.equal(pmSource(-.5,1,.5),.25);
 // Bank interpolation must wrap in phase, stay continuous when scanning and
 // drop the top octave of harmonics before it reaches Nyquist.
-assert.equal(waveNames.length,12);
+assert.equal(waveNames.length,15);
+assert.deepEqual(waveNames.slice(11),['Tanh Body','Flange Chain Damped','Riddim Growl II','Saw Teeth']);
 for(let id=2;id<waveNames.length;id++){
  const sample=(x,p,d=.001)=>bankWave(id,p,d,0,x);
  for(const d of [.001,.013,.0225,.03,.044,.061,.17,.42]){
@@ -78,7 +79,7 @@ for(const id of [3,0,2,4,1]){
 }
 for(let n=0;n<100;n++)reader.update(2);
 assert.equal(reader.wave(.1,.001,.67,0,.58),bankWave(2,.1,.001,.58,.67));
-console.log('Ten wavetable banks · phase wrap · interpolated frames · rapid switches');
+console.log('Thirteen wavetable banks · phase wrap · interpolated frames · rapid switches');
 const {phaseBend,phaseDistortion,PD_A,PD_B}=Function(core+';return {phaseBend,phaseDistortion,PD_A,PD_B}')();
 // Phase distortion is monotone, fixes the cycle boundaries, and preserves
 // the centre of a sine. Compare both polarities with the same clean cycle.
@@ -118,7 +119,7 @@ for(const id of [PD_A,PD_B]){
   }
  }
 }
-console.log('Phase distortion · both directions · independent in all twelve banks · CV · clean Sub');
+console.log('Phase distortion · both directions · independent in all fifteen banks · CV · clean Sub');
 const ghost=from(13);
 assert.equal(ghost.knobs[BANK_B],1);
 ghost.cv.fill(0);

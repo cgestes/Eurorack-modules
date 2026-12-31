@@ -7,10 +7,11 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-BUILTINS = ["Tanh Body", "Climbing Band", "Chirp Fold", "CZ Resonance", "Drawbars", "Sine Burst"]
+BUILTINS = ["Tanh Body", "Climbing Band", "Chirp Fold", "CZ Resonance", "Drawbars", "Sine Burst", "Saw Teeth"]
 WAVS = {"Body Band Sparse": "Body Band", "Kick Steps Free": "Cycle Design",
         "Riddim Growl": "Growl", "Square Phrase": "Square Steps",
-        "Flange Squeeze": "Flange", "Talk Formants": "Talk"}
+        "Flange Squeeze": "Flange", "Talk Formants": "Talk",
+        "Flange Chain Damped": "Flange", "Riddim Growl II": "Growl"}
 CYCLE = 2048
 LIMIT = 256
 

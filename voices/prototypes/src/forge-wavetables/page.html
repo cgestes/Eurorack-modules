@@ -115,6 +115,9 @@ kbd{padding:1px 4px;border-radius:4px;border:1px solid #494f50;color:#d0d6d6}
  #play{min-width:82px}.transport{gap:7px}
 }
 #banks button{padding:9px 10px}
+#banks b{line-height:1.2}
+@media(min-width:821px) and (max-width:980px){#banks b{font-size:14px}#banks span{font-size:11px}}
+@media(max-width:380px){#banks b{overflow-wrap:anywhere}}
 #banks svg{width:39px;right:9px;top:auto;bottom:5px;height:20px}
 @media(max-width:820px){#banks svg{display:none}#banks b{font-size:14px}}
 @media(max-width:460px){#title{font-size:24px}#banks b{font-size:13px}}
@@ -156,10 +159,13 @@ kbd{padding:1px 4px;border-radius:4px;border:1px solid #494f50;color:#d0d6d6}
   <button><b>Sine Burst</b><span>Short sine trains</span></button>
   <button><b>Riddim Growl</b><span>Rough bass</span></button>
   <button><b>Tanh Body</b><span>Soft saturation</span></button>
+  <button><b>Flange Chain Damped</b><span>Damped comb</span></button>
+  <button><b>Riddim Growl II</b><span>Focused formants</span></button>
+  <button><b>Saw Teeth</b><span>Frenchcore body</span></button>
  </div>
 </section>
 <footer><span>Two-bar renders of Forge’s Upper output, matched to −22 LUFS. Switch banks during playback to compare the same phrase.</span>
-<span class="keys"><kbd>1–9, 0, −</kbd> Bank &nbsp; <kbd>M</kbd> Motion &nbsp; <kbd>Space</kbd> Play</span></footer>
+<span class="keys"><kbd>← →</kbd> Bank &nbsp; <kbd>M</kbd> Motion &nbsp; <kbd>Space</kbd> Play</span></footer>
 </main>
 <script id="core">__CORE__</script>
 <script>
@@ -335,6 +341,11 @@ document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
  if(e.code==='Space'){e.preventDefault();toggle()}
  if(e.key.toLowerCase()==='m'){scan=1-scan;select()}
+ if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&e.target!==el('volume')){
+  e.preventDefault();
+  bank=(bank+names.length+(e.key==='ArrowRight'?1:-1))%names.length;
+  select();
+ }
  const key='1234567890-'.indexOf(e.key);
  if(e.key.length===1&&key>=0&&key<names.length){bank=key;select()}
 });

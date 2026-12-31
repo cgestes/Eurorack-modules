@@ -1,4 +1,4 @@
-// Export only these six built-ins from a little-endian Tabasseur build.
+// Export only these seven built-ins from a little-endian Tabasseur build.
 #include "tabasseur/tabasseur_wavetable.hpp"
 #include <bit>
 #include <filesystem>
@@ -12,7 +12,7 @@ int main(int argc, char **argv) {
     using namespace tabasseur;
     Wavetable::wantVitalSpectral = false;
     std::set<std::string> names{"Tanh Body", "Climbing Band", "Chirp Fold",
-                                "CZ Resonance", "Drawbars", "Sine Burst"};
+                                "CZ Resonance", "Drawbars", "Sine Burst", "Saw Teeth"};
     std::filesystem::create_directories(argv[1]);
     for (int i = 0; i < builtinCount(); ++i) {
         const std::string name = builtinName(i);

@@ -25,7 +25,7 @@ for(const n of [2,4,8,16,32,64,128,256]){
 for(const player of ['forge','bambam']){
  const {zicBank,zicPacked}=Function(banks(player)+';return {zicBank,zicPacked}')();
  const steps=player==='forge'?32:64;
- assert.equal(Object.keys(zicPacked).length,7);
+ assert.equal(Object.keys(zicPacked).length,10);
  for(const name of Object.keys(zicPacked)){
   const rows=zicBank(name,steps).at(-1);
   let live=0;
@@ -42,4 +42,4 @@ for(const player of ['forge','bambam']){
   assert.equal(live,active[name]??steps+1,name);
  }
 }
-console.log('14 banks · DC, peaks, gaps · 2–256 partials at full gain, midpoint and cutoff');
+console.log('20 bank loads · DC, peaks, gaps · 2–256 partials at full gain, midpoint and cutoff');

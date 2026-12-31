@@ -7,10 +7,14 @@
 #wavePicker select{margin-left:auto;max-width:65%;width:235px;min-height:36px;font-size:14px}
 #wavePicker footer{display:flex;gap:6px;margin-top:18px}
 #wavePicker footer button:last-child{margin-left:auto;background:var(--ink);color:var(--paper)}
+@media(max-width:440px){
+ #wavePicker label:has(select){display:grid;gap:4px}
+ #wavePicker select{width:100%;max-width:100%}
+}
 </style>
 <dialog id="wavePicker" aria-labelledby="wavesTitle">
  <h2 id="wavesTitle">Pitch sources</h2>
- <p>Try Chirp Fold on the attack and Riddim Growl on the tail. For a rounder bass, sweep Tanh Body from sine to saturation.</p>
+ <p>Try Saw Teeth on the attack with Riddim Growl II on the tail. Switch B to Flange Chain Damped for a moving comb, or Tanh Body for a rounder bass.</p>
  <label>A · Punch<select id="waveA"></select></label>
  <label>B · Bass<select id="waveB"></select></label>
  <label><input id="waveSweep" type="checkbox" checked> Sweep new selections</label>

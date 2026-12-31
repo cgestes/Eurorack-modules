@@ -146,8 +146,8 @@ Positions count from the left of each physical row. Encoder numbers run from 1 t
 
 | Position | Setting | Range or choices | CV | Function |
 |---|---|---|---|---|
-| WAVE 1 | BANK A | Pair / Classic / Vowel / Hollow / Teeth / Flange Squeeze / CZ Resonance / Talk Formants / Drawbars / Sine Burst / Riddim Growl / Tanh Body | — | Choose a bank for A. Shape A and its CV scan the selected bank |
-| WAVE 2 | BANK B | Pair / Classic / Vowel / Hollow / Teeth / Flange Squeeze / CZ Resonance / Talk Formants / Drawbars / Sine Burst / Riddim Growl / Tanh Body | — | Choose a bank for B. Shape B also feeds the product and PM Wave |
+| WAVE 1 | BANK A | Pair / Classic / Vowel / Hollow / Teeth / Flange Squeeze / CZ Resonance / Talk Formants / Drawbars / Sine Burst / Riddim Growl / Tanh Body / Flange Chain Damped / Riddim Growl II / Saw Teeth | — | Choose a bank for A. Shape A and its CV scan the selected bank |
+| WAVE 2 | BANK B | Pair / Classic / Vowel / Hollow / Teeth / Flange Squeeze / CZ Resonance / Talk Formants / Drawbars / Sine Burst / Riddim Growl / Tanh Body / Flange Chain Damped / Riddim Growl II / Saw Teeth | — | Choose a bank for B. Shape B also feeds the product and PM Wave |
 | WAVE 3 · press PM/Fold | PM WAVE | 0% to 100% | PM W | Blend the sine of B into shaped B for phase modulation of A. PM Index sets the depth |
 | WAVE 3 · press PM/Fold | FOLD | 1.00× to 6.00× | Virtual | Drive the folded sum of A and B from 1× to 6× before the AB fader |
 | WAVE 4 · press A/B | PD A | -100% to +100% | Virtual | Phase distortion after A’s phase inputs. From a sine, turn left for square-like tones or right for saw-like tones |

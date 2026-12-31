@@ -2,9 +2,10 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 const file=name=>new URL(name,import.meta.url);
 const read=name=>readFileSync(file(name),'utf8');
+const sharedTail=['Flange Chain Damped','Riddim Growl II','Saw Teeth'];
 const lists={
-  bambam:['Climbing Band','Chirp Fold','Body Band Sparse','Riddim Growl','Square Phrase','Kick Steps Free','Tanh Body'],
-  forge:['Flange Squeeze','CZ Resonance','Talk Formants','Drawbars','Sine Burst','Riddim Growl','Tanh Body']
+  bambam:['Climbing Band','Chirp Fold','Body Band Sparse','Riddim Growl','Square Phrase','Kick Steps Free','Tanh Body',...sharedTail],
+  forge:['Flange Squeeze','CZ Resonance','Talk Formants','Drawbars','Sine Burst','Riddim Growl','Tanh Body',...sharedTail]
 };
 export function banks(player){
  const packed=JSON.parse(read('spectra.json')),data={};

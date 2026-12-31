@@ -13,7 +13,7 @@ Open [Industrial · Arc weld](prototypes/forge.html#panel) or [Neuro · Cascade]
 | Study | What to try | Listen |
 |---|---|---|
 | [Forge](prototypes/forge.html) | Patch both wave banks, phase modulation and twin resonators on one 54 HP panel. | [PM Wave](prototypes/media/forge-pm-wave.wav) · [Four patches](prototypes/media/forge-expanded.wav) · [Original six](prototypes/media/forge-six-patches.wav) |
-| [Wavetable study](prototypes/forge-wavetables.html) | Compare eleven banks, three signal paths and two scan settings. | [Six comparisons in pairs](prototypes/media/forge-wavetables.wav) |
+| [Wavetable study](prototypes/forge-wavetables.html) | Compare fourteen banks, three signal paths and two scan settings. | [Six comparisons in pairs](prototypes/media/forge-wavetables.wav) |
 | [Chimère](prototypes/chimere.html) | Move between four synthesis engines. [Panel and controls](CHIMERE.md) | [Four voices on one note](prototypes/media/chimere-orbit.wav) |
 | [Beyond the kick](prototypes/index.html) | Compare four voice ideas alongside BAMBAM. [Notes and tests](BEYOND-THE-KICK.md) | [One note](prototypes/media/one-note.wav) · [Seven lines](prototypes/media/seven-lines.wav) |
 

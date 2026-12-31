@@ -28,9 +28,10 @@ node voices/prototypes/tests/forge-check.mjs
 
 ## Source material
 
-The checked-in coefficients come from Eurozic POC `349a2ae5ad`. Six banks
-come from Tabasseur's built-in generators, the other six from the project's
-WAVs under `vcv/tables`. Riddim Growl and Tanh Body go to both instruments.
+The checked-in coefficients come from Eurozic POC `349a2ae5ad`. Seven banks
+come from Tabasseur's built-in generators, the other eight from the project's
+WAVs under `vcv/tables`. Both players include Riddim Growl, Tanh Body,
+Flange Chain Damped, Riddim Growl II and Saw Teeth.
 The table names and folders are in `pack.py`. This is a browser asset.
 The embedded firmware reads its own data.
 

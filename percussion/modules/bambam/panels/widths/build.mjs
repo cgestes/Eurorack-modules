@@ -554,7 +554,7 @@ replace(" find('#s-close').onclick",` find('#s-save').onclick=()=>{
  find('#s-close').onclick`);
 insert('\n</script>\n</body>',null,'\n'+read('../../../../shared/oneshot.js')+read('download.js')+'</script>\n</body>');
 
-// Append new IDs after Brown Noise. All eight banks own their scan frames.
+// Append new IDs after Brown Noise. All eleven banks own their scan frames.
 replace("const pitchedShapes=[...basicShapes,...Object.keys(tables),'Brown Noise'];",
  wavetableSource('bambam')+`const pitchedShapes=[...basicShapes,...Object.keys(tables),'Brown Noise',...Object.keys(zicPacked)];
 const pitchedBanks=[];`);

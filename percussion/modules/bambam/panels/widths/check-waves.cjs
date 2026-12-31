@@ -9,12 +9,12 @@ const player=pathToFileURL(join(__dirname,'../../../../prototypes/bambam-widths.
   const page=await browser.newPage({offline:true,viewport:{width:1370,height:875}});
   const errors=[];
   page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
-  await page.goto(player+'?waveA=Chirp+Fold&waveB=Tanh+Body#brown-tail');
+  await page.goto(player+'?waveA=Saw+Teeth&waveB=Riddim+Growl+II#brown-tail');
   await page.click('#waves');
   const menu=await page.locator('#waveA option').allTextContents();
   assert.deepEqual(menu.slice(9),['Brown Noise','Climbing Band','Chirp Fold','Body Band Sparse',
-    'Riddim Growl','Square Phrase','Kick Steps Free','Tanh Body']);
-  assert.deepEqual(await page.evaluate(()=>[preset,p.channels[0].shape,p.channels[1].shape]),[12,11,16]);
+    'Riddim Growl','Square Phrase','Kick Steps Free','Tanh Body','Flange Chain Damped','Riddim Growl II','Saw Teeth']);
+  assert.deepEqual(await page.evaluate(()=>[preset,p.channels[0].shape,p.channels[1].shape]),[12,19,18]);
   if(process.env.WAVE_PREVIEW)await page.screenshot({path:join(process.env.WAVE_PREVIEW,'bambam.png')});
   for(const width of [320,375,720,1280]){
    await page.setViewportSize({width,height:720});
@@ -37,7 +37,7 @@ const player=pathToFileURL(join(__dirname,'../../../../prototypes/bambam-widths.
     assert(Number.isFinite(state.target)&&state.peak<=1&&state.level>0,JSON.stringify(state));
     signatures.push(state.level);
    }
-   assert.equal(new Set(signatures).size,7);
+   assert.equal(new Set(signatures).size,10);
   }
   await page.click('#waveLoop');
   await page.waitForFunction(()=>!running);
@@ -49,6 +49,6 @@ const player=pathToFileURL(join(__dirname,'../../../../prototypes/bambam-widths.
   await page.click('#reset');
   assert.equal(await page.evaluate(()=>p.channels[1].shape),9);
   assert.deepEqual(errors,[]);
-  console.log('Both layers · all seven banks · scan times · loop · morph target · reset · mobile fit');
+  console.log('Both layers · all ten banks · scan times · loop · morph target · reset · mobile fit');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
