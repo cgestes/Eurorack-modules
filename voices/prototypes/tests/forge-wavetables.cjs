@@ -15,7 +15,9 @@ const {chromium}=require('playwright');
   p.on('pageerror',e=>errors.push(String(e)));
   p.on('request',req=>{if(/^https?:/.test(req.url()))errors.push(req.url())});
   await p.goto(study);
-  await p.waitForFunction(()=>items.every(i=>i.takes?.length===8));
+  const count=await p.locator('#banks button').count();
+  assert.equal(count,11);
+  await p.waitForFunction(()=>items.every(i=>i.takes?.length===2*names.length),null,{timeout:120000});
   for(const width of [320,375,390,540,680,820,910,1080,1520]){
    await p.setViewportSize({width,height:844});
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'layout '+width);
@@ -33,9 +35,9 @@ const {chromium}=require('playwright');
    const time=await p.evaluate(()=>start);
    for(let mode=0;mode<2;mode++){
     await p.locator('#motion button').nth(mode).click();
-    for(let i=0;i<4;i++){
+    for(let i=0;i<count;i++){
      await p.locator('#banks button').nth(i).click();
-     await p.waitForFunction(j=>src.every(({gain},n)=>Math.abs(gain.gain.value-+(j===n))<.0001),mode*4+i);
+     await p.waitForFunction(j=>src.every(({gain},n)=>Math.abs(gain.gain.value-+(j===n))<.0001),mode*count+i);
      const state=await p.evaluate(()=>{
       const a=new Float32Array(analyser.fftSize);analyser.getFloatTimeDomainData(a);
       return {time:start,peak:Math.max(...a.map(Math.abs)),url:el('openForge').href};
@@ -84,15 +86,15 @@ const {chromium}=require('playwright');
   const label=await p.getAttribute('#bankPlot','aria-label');
   await p.waitForFunction(l=>$('bankPlot').getAttribute('aria-label')!==l,label);
   await p.setViewportSize({width:375,height:720});
-  await p.locator('#bankKeys button').getByText('Teeth').tap();
+  await p.locator('#bankKeys button').getByText('Tanh Body').tap();
   await p.tap('#close');await p.tap('#goScreen');await p.tap('#enc1');
-  await p.locator('#bankKeys button').getByText('Hollow').tap();
-  assert(await p.evaluate(t=>info.total>t&&P.knobs[43]===4&&P.knobs[44]===3&&$('modal').scrollWidth<innerWidth,t));
+  await p.locator('#bankKeys button').getByText('CZ Resonance').tap();
+  assert(await p.evaluate(t=>info.total>t&&P.knobs[43]===11&&P.knobs[44]===6&&$('modal').scrollWidth<innerWidth,t));
   await p.tap('#waveListen');await p.tap('#close');
   await p.tap('#toEditor');await p.click('#store');await p.locator('#slots button').first().click();
   await p.reload();await p.click('#toEditor');await p.locator('#slots button').first().click();
-  assert(await p.evaluate(()=>P.knobs[43]===4&&P.knobs[44]===3&&P.cv[0]===1&&P.depth[0]===43));
+  assert(await p.evaluate(()=>P.knobs[43]===11&&P.knobs[44]===6&&P.cv[0]===1&&P.depth[0]===43));
   assert.deepEqual(errors,[]);
-  console.log('24 bank comparisons, synchronized playback, six WAVs, all live links, CV, touch and saved banks passed');
+  console.log('66 bank comparisons, synchronized playback, six WAVs, all live links, CV, touch and saved banks passed');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

@@ -155,7 +155,7 @@ Each take repeats the same two bars of DnB, matched to −22 LUFS. The player op
 
 **WAVE 4** turns the selected PD depth from −100% to +100%. Press to switch between A and B. Map both to PLAY for two-handed sweeps. Tap either Shape knob for a slider beside the bank preview, or use the editor for exact amounts. Each depth has its own virtual CV. The two base values belong to Module and their routes belong to Modulation.
 
-**What it does.** PM moves the read position using another signal. PD bends the time spent in different parts of each cycle, after those offsets and before the waveform lookup. Positive PD speeds past the wrap. Negative PD speeds past both sine zero crossings. Try both on a sine, then switch to Vowel or Teeth without moving Shape. All five banks and every unison pair use the same bend. The running phase, hard sync, C and the sub stay independent. The bend eases at high pitches and the wavetable reader uses the fastest phase speed to choose its harmonic limit.
+**What it does.** PM moves the read position using another signal. PD bends the time spent in different parts of each cycle, after those offsets and before the waveform lookup. Positive PD speeds past the wrap. Negative PD speeds past both sine zero crossings. Try both on a sine, then switch to Vowel or Teeth without moving Shape. All twelve banks and every unison pair use the same bend. The running phase, hard sync, C and the sub stay independent. The bend eases at high pitches and the wavetable reader uses the fastest phase speed to choose its harmonic limit.
 
 ## Six routing switches
 
@@ -209,7 +209,7 @@ To trace BAMBAM, select its block in Focus. **Strike** emphasises kick transient
 
 ## Wavetables
 
-[Compare the banks](prototypes/forge-wavetables.html) or [hear the 17.5-second reel](prototypes/media/forge-wavetables.wav). Each pair starts with Classic and repeats the same two bars through a wavetable. The study plays the Upper output alone, matched to −22 LUFS per take. **Fixed** holds Shape at 50%. **Scan** brings back the patch’s Shape CV. Switch banks during playback with keys 1–4, press M for motion and Space to play or stop.
+[Compare the banks](prototypes/forge-wavetables.html) or [hear the 17.5-second reel](prototypes/media/forge-wavetables.wav). Each pair starts with Classic and repeats the same two bars through a wavetable. The study plays the Upper output alone, matched to −22 LUFS per take. **Fixed** holds Shape at 50%. **Scan** brings back the patch’s Shape CV. Switch among eleven banks during playback with keys 1–9, 0 and −, press M for motion and Space to play or stop.
 
 | Direct link | Path | Shape CV | What to listen for |
 |---|---|---|---|
@@ -217,11 +217,13 @@ To trace BAMBAM, select its block in Focus. **Strike** emphasises kick transient
 | [Brostep · Hollow](prototypes/forge.html#hollow) | B → A phase modulation | Triangle ±44% on B | Both B and A × B are down. Lower PM Wave to isolate the effect of B’s odd harmonics. |
 | [Industrial · Teeth](prototypes/forge.html#teeth) | A × B through the twin resonators | Note decay +48% on B | Both direct faders are down. B Fine moves the metallic overtones. |
 
+**Try the Eurozic banks** in three roles. On A, [Flange Squeeze](prototypes/forge.html#vowel-5-scan) sweeps notches, [Talk Formants](prototypes/forge.html#vowel-7-scan) articulates vowels with quiet gaps and [Riddim Growl](prototypes/forge.html#vowel-10-scan) adds a rough bass voice. Use [Tanh Body](prototypes/forge.html#vowel-11-scan) for a steady fundamental and increasing saturation. On B, [CZ Resonance](prototypes/forge.html#hollow-6-scan) and [Sine Burst](prototypes/forge.html#hollow-9-scan) change the texture of phase modulation. [Drawbars](prototypes/forge.html#teeth-8-scan) changes the balance of the partials entering the ring product.
+
 **Open in Forge** carries the path, bank, motion, pattern and Upper monitor into the live instrument. Press Play loop. The live patch uses its visible Upper trim and normal mixer controls. The study’s per-take loudness adjustment applies only to the comparison. A Fixed link disconnects Shape CV and leaves Follow off. Scan links start with Follow on. Loading a module from the regular menu still respects the current modulation and sequencer selections.
 
 On the rack, tap **Shape A** or **Shape B** to open the [bank picker](prototypes/media/forge-bank.png). On the Wave page, turn encoders 1 and 2 to change the banks, or press either for its picker. In the editor use **Bank A** and **Bank B**. The gold trace follows the modulated position. The slider and number set the base Shape. The same A SHP and B SHP jacks now scan the two banks. Bank selection belongs to the module. CV source and signed depth belong to modulation. Both can be saved, compared and recalled separately.
 
-Each new table uses 33 single-cycle frames of 1,024 samples. The renderer interpolates within a cycle and between adjacent frames. It builds six harmonic limits once per audio context and blends them as pitch rises. Switching banks crossfades the waveforms while preserving phase, the current gate and the resonator tails. High PM, sync and drive can still introduce aliasing. C remains a sine modulator. The sub stays independent.
+Each of the ten tables uses 33 single-cycle frames of 2,048 samples. Pair and Classic keep their original oscillators. The renderer interpolates within a cycle and between adjacent frames. It builds nine harmonic limits from 1 through 256 once per audio context and blends them as pitch rises. Switching banks crossfades the waveforms while preserving phase, the current gate and the resonator tails. High PM, sync and drive can still introduce aliasing. C remains a sine modulator. The sub stays independent.
 
 ## Shape A, Shape B and PM Wave
 
@@ -508,6 +510,7 @@ Run from the repository root with Node, FFmpeg and Playwright with Chrome and We
 
 ```sh
 node voices/prototypes/tests/forge-check.mjs --meter --write
+node tools/wavetables/banks.mjs --check
 node voices/prototypes/src/forge-wavetables/build.mjs
 node voices/prototypes/tests/forge-wavetables.cjs --write
 node voices/prototypes/tests/forge-panel.cjs --write
@@ -526,7 +529,7 @@ node voices/prototypes/tests/forge-download.cjs --webkit
 node voices/prototypes/tests/forge-expanded.cjs --write
 ```
 
-Omit `--write` to preserve the comparison WAVs and screenshots. Pass `--check` to the listening study builder to verify the generated page without replacing it. The builder embeds Forge’s DSP, the three patches, scan traces and measured gain offsets. A worker renders the comparisons locally. After changes, [refresh the Rackapp catalogue and offline pages](../rack/README.md#player-pages).
+Omit `--write` from the tests to preserve their WAVs and screenshots. Pass `--check` to the listening study builder to verify the generated page without replacing the page or its six-take reel. The builder embeds Forge’s DSP, the three patches, scan traces and measured gain offsets. A worker renders the comparisons locally. After changes, [refresh the Rackapp catalogue and offline pages](../rack/README.md#player-pages).
 
 - **Panel.** Chrome checks the drawing, plug spacing, print scale, momentary and latched SHIFT, the parameter search, all 110 endpoints of the 48 parameters, upper trim and six switches, screen views, cursor, encoder assignments, patching, uninterrupted layout changes, WAV equality and twelve viewport widths. The DSP test compares the native-rate display buffers with the two output taps sample by sample.
 - **Fullscreen.** Chrome and WebKit check rotation, panel fit, round knobs, menu access, patch recall, Follow, SHIFT and the fallback when the native request fails. Both check Rastouille knob drags, jack colors, the expanded editor and the CV stream with the panel hidden. Chrome also checks the native fullscreen transition, touch drags and uninterrupted playback across rotation. Pass `--live` to compare the published player against the local file.
@@ -535,7 +538,7 @@ Omit `--write` to preserve the comparison WAVs and screenshots. Pass `--check` t
 - **Sound recall.** The DSP suite compares complete settings for all 25,440 ordered pairs of factory sounds. In Chrome, `--tour` rebuilds every patch once from a different bank through individual Compare actions, then compares WAV bytes against a direct load on DnB in Voice. Omit `--tour` to exercise all pairs through the UI. A separate test rebuilds Growl from Reese with panel and modulation controls alone. The tests also check 152 numbered and 132 named listening links, independent modulation recall and slots from five earlier panel versions.
 - **Phase distortion.** Tests cover cycle boundaries, monotonic phase, both polarities in each bank, clean sine PM, the ring product, CV sweeps and sub isolation.
 - **Waveforms.** The DSP tests check the five landmarks, pulse width, zero mean, continuity at each transition, independent shaping, the pre-fader PM blend and the ring product.
-- **Wavetables.** Tests cover phase wrap, frame interpolation, rapid bank changes, all 24 routes into the live instrument, the six takes on the matching WAV reel and mobile bank selection.
+- **Wavetables.** Tests cover phase wrap, frame interpolation, rapid bank changes, all 66 comparison links into the live instrument, the six takes on the matching WAV reel and mobile bank selection.
 - **Mixer and routing.** Checks cover independent oscillator and delay levels, modulation through C with no direct output, direct kick isolation, the six bypasses, sub independence, noise envelopes, repeated attacks and both feedback tails.
 - **Inputs.** Tests cover independent recalls, edited notes, slides, kick timing, live pitch, gate, touch, local WAV playback, a synthetic MediaStream through the worklet, two-bar capture, one-shot retriggering, auto-stop, loop restoration and single-hit WAV equality.
 - **Download mode.** Every saved file is compared byte for byte with a separate render, in Chrome and WebKit. All 160 sounds are audible at −1 dB and start and end cleanly. The strip is shared with BAMBAM. After editing [oneshot.js](../percussion/shared/oneshot.js), run `node percussion/shared/oneshot-embed.mjs` and rebuild BAMBAM.

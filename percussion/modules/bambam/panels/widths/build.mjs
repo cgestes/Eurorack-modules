@@ -1,5 +1,6 @@
 // Bundle the actual instrument, including its scope, editor and assignment system.
 // The original two-plate player and BAMBAM+ remain separate experiments.
+import { banks as wavetableSource } from '../../../../../tools/wavetables/banks.mjs';
 import { texturePlayer } from './texture-build.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 const path=name=>new URL(name,import.meta.url), read=name=>readFileSync(path(name),'utf8');
@@ -552,6 +553,27 @@ replace(" find('#s-close').onclick",` find('#s-save').onclick=()=>{
  };
  find('#s-close').onclick`);
 insert('\n</script>\n</body>',null,'\n'+read('../../../../shared/oneshot.js')+read('download.js')+'</script>\n</body>');
+
+// Append new IDs after Brown Noise. All eight banks own their scan frames.
+replace("const pitchedShapes=[...basicShapes,...Object.keys(tables),'Brown Noise'];",
+ wavetableSource('bambam')+`const pitchedShapes=[...basicShapes,...Object.keys(tables),'Brown Noise',...Object.keys(zicPacked)];
+const pitchedBanks=[];`);
+replace('if(shape===brownShape)return brownSample(t,step,position);',
+ `if(shape===brownShape)return brownSample(t,step,position);
+  if(shape>brownShape){
+   const levels=pitchedBanks[shape]??=zicBank(pitchedShapes[shape],64,.39/.43);
+   return zicWave(levels,64,position,t,step);
+  }`);
+html=html.replaceAll('.shape===brownShape','.shape>=brownShape');
+replace('0..64 for Brown Noise','0..64 for scanning tables');
+replace('Brown Noise plays Tabasseur’s pitched table. Select a different source to morph between two shapes.',
+ 'Tabasseur banks scan 65 frames. Other sources morph between two shapes.');
+replace('Position in the 65-frame Brown Noise table','Position in the selected 65-frame table');
+replace('Brown Noise as a source uses its own frames.', 'A Tabasseur source scans its own frames.');
+replace('Brown Noise scans its own frames.', 'This bank scans its own frames.');
+replace('<button id="oneShot">','<button id="waves" aria-haspopup="dialog">Waves</button><button id="oneShot">');
+replace('<dialog id="number"',read('waves.html')+'<dialog id="number"');
+replace('initParameterMap();','initParameterMap();\n'+read('waves.js'));
 
 // iOS otherwise substitutes blue emoji tiles for the panel and transport icons.
 html=html.replace(/[▶↗↔](?!\uFE0E)/gu,'$&\uFE0E');

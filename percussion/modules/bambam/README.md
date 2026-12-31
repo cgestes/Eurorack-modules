@@ -42,6 +42,12 @@ The [public kick instrument](https://bambam-kick.cedric-gestes.chatgpt.site) ser
 
 **Start with [Reanimated in the editor](../../prototypes/bambam-plus.html#reanimated) or [the B Side page on Core](../../prototypes/bambam-fracas.html#reanimated).** Press Loop. Turn B Widen down and bring it back while moving B Side Drive. Compare with Mono. The 49 Hz bass stays centered while the upper harmonics spread. [Single hit](audio/reanimated.wav) · [Frenchcore and four stereo comparisons](audio/side-comparison.wav) · [Settings and signal path](docs/PLUS.md#side-bank)
 
+## Waves on Punch and Bass
+
+Open **Waves** in the [64 HP player](../../prototypes/bambam-widths.html). Try **Climbing Band**, **Chirp Fold** or **Body Band Sparse** on A for the first 48 ms. On B, try **Riddim Growl**, **Square Phrase** or **Kick Steps Free** over 146 ms. **Tanh Body** moves from a sine toward soft clipping on either layer. Use **Loop** to compare while the rest of the patch stays put.
+
+The seven new banks and Brown Noise each scan 65 positions. **Sweep new selections** sets a forward sweep from frame 5 to 59. Turn it off to keep the current scan. Edit Start, End, Time and Mode on Scan. Target only affects sources that morph into a second wave. These additions are in the browser player.
+
 ## One 64 HP instrument
 
 **[Play Stereo FX on Chromium](../../prototypes/bambam-widths.html?stereo=1&wet=B#chromium)** · [Same hit with SAG fully linked](../../prototypes/bambam-widths.html?stereo=1&wet=B&link=100#chromium) · [Trace the L/R sends](../../prototypes/bambam-64-flow.html#124/stereoFX/stereo/twin/wet)

@@ -1,0 +1,19 @@
+<style>
+#wavePicker{width:min(450px,94vw);padding:20px;border:0;border-radius:12px;background:var(--paper);color:var(--ink);box-shadow:0 12px 50px #0005}
+#wavePicker::backdrop{background:#0b181aaa}
+#wavePicker h2{margin:0;font:700 22px var(--mono);letter-spacing:-.8px}
+#wavePicker p{font-size:14px;line-height:1.45;margin:10px 0 16px}
+#wavePicker label{font:600 13px var(--mono);display:flex;align-items:center;gap:8px;margin:10px 0}
+#wavePicker select{margin-left:auto;max-width:65%;width:235px;min-height:36px;font-size:14px}
+#wavePicker footer{display:flex;gap:6px;margin-top:18px}
+#wavePicker footer button:last-child{margin-left:auto;background:var(--ink);color:var(--paper)}
+</style>
+<dialog id="wavePicker" aria-labelledby="wavesTitle">
+ <h2 id="wavesTitle">Pitch sources</h2>
+ <p>Try Chirp Fold on the attack and Riddim Growl on the tail. For a rounder bass, sweep Tanh Body from sine to saturation.</p>
+ <label>A · Punch<select id="waveA"></select></label>
+ <label>B · Bass<select id="waveB"></select></label>
+ <label><input id="waveSweep" type="checkbox" checked> Sweep new selections</label>
+ <p>For tables, scan frames 5 to 59 over 48 ms on A or 146 ms on B. Uncheck to keep the current scan. Fine-tune on the Scan page.</p>
+ <footer><button id="waveHit">HIT</button><button id="waveLoop">Loop</button><button id="waveDone">Done</button></footer>
+</dialog>
