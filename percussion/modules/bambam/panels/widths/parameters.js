@@ -64,27 +64,19 @@ const slotColor=k=>tones[owner(k)]||cool;
 const cvInputs={a1:'A SWP',b0:'V/OCT',b1:'GAP',b2:'B ATTACK','0scan.start':'A POS','1scan.start':'B POS',
  c0:'C RING',c3:'C DEC',s0:'WIDTH',f0:'FOLD',r0:'FOLD',f1:'MOTION',r2:'MOTION',f3:'FOCUS / BITE',r3:'FOCUS / BITE',
  '0+sag':'SAG','0+sagUs':'TIME',g0:'PUSH',h0:'PUSH',g2:'PEAK / SPLIT',h1:'PEAK / SPLIT','@bpm':'CLOCK'};
-const mapLocation=k=>{
- if(k.endsWith('fxSide'))return 'Side ×2 E'+(+k[0]+1);
- const fixed={'@stereoFX':'Stereo FX switch','@sagLink':'Side ×2 E4','1subLevel':'Output · Sub Level','1anchor':'B · Shape ⇧4',s1:'Output · FX Detune',s0:'Output · Width',
-   '@bpm':'Shape ×2 E1 · C ×3','@profile':'Shape ×2 E2 · C ×3',r5:'Shape ×2 E3 · C ×3',
+function fixedControl(k){
+ const fixed={'@stereoFX':'Stereo FX switch','1subLevel':'Output · Sub Level',s1:'Output · FX Detune',s0:'Output · Width',
    '@fonderie':'Fold switch','@splitGrind':'Grind switch','@sagRoute':'SAG switch'};
- if(fixed[k])return fixed[k]+(k==='s0'?' · Shape ×2 E4 · C ×3':k==='s1'?' · Shape ×2 ⇧4 · C ×3 · Side ×2 ⇧4':'');
+ if(fixed[k])return fixed[k];
  if(k==='f5'||k==='g5')return (k==='f5'?'Fold':'Grind')+' Level pot';
+ if(k==='r5')return '';
  if(/^[frgh]/.test(k))return ({f:'Classic',r:'Fonderie',g:'Classic',h:'Split'})[k[0]]+' · '+defs[k].label+' pot';
- if(sagKeys.includes(k))return k===sagKeys[0]?'SAG pot · Play ×2 E1':'Time pot · Play ×2 E2';
+ if(sagKeys.includes(k))return k===sagKeys[0]?'SAG pot':'Time pot';
  if(k.endsWith('voiceOn')||k.endsWith('fxOn'))return 'Voice key · '+defs[k].label;
- const rows=pages[owner(k)].rows;
- const found=[];
- rows.forEach((row,i)=>{
-   const n=row?.indexOf(k)??-1;
-   if(n<0)return;
-   const page=['Voice','Shape','Scan','Side','Tune','Scan ×2','Tune ×2','Scan ×2','Play ×2'][i];
-   found.push(page+' '+(n===4?'⇧4':'E'+(n+1)));
- });
- if(k.endsWith('fold'))found.unshift('Pre-fold pot');
- return found.join(' · ')||'Voice pot · '+(k.endsWith('scan.start')?'Position':defs[k].label);
-};
+ if(k.endsWith('fold'))return 'Pre-fold pot';
+ if(k.endsWith('scan.start'))return 'Position pot';
+ return '';
+}
 function mapRange(k){
  const d=defs[k];
  if(k===sagKeys[1])return '20 µs – 2 s';
@@ -102,40 +94,78 @@ function syncDestinations(){
  dest.replaceChildren(...ids.map(i=>new Option(destinationName(i),i)));
  if(previous&&ids.includes(+previous))dest.value=previous;
 }
-// The first three Shift controls complement each five-parameter page.
-// The last one is supplied by the page itself, including voice-specific variants.
-const shiftRows=pages.map(({rows},i)=>{
+// The six physical keys cycle through their own family. The touchscreen
+// links to the very same pages directly. Keep saved Play slot IDs intact.
+const globalPages=[0,5,setupPage,sagPage,stereoPage];
+const voicePages=[1,2,3,4,6,7,12,13,8,14];
+const availablePage=(layer,n)=>n===0||!!pages[layer].rows[n-1];
+function nextEncoderPage(i,repeated){
+ if(!repeated)return i;
+ // Five-encoder comparison layouts keep Setup on Shape.
+ const family=!matrixActive()&&i===2?[2,13,setupPage]:pageFamilies[i];
+ const cycle=family.filter(n=>availablePage(edit,n)&&(matrixActive()||n!==setupPage||i===2));
+ return cycle[(cycle.indexOf(bank)+1)%cycle.length];
+}
+function openEncoderPage(n){
+ selectBank(n);
+ const tab=toolPages.indexOf(bank);
+ if(tab>=0&&(bank!==3||edit===2)&&!$('#voiceTools .vbody').hidden)tools.page(tab,true,false);
+}
+const pageTitle=(n,i)=>n===3&&i===2?'Envelope':n===sagPage?'SAG':names[n];
+// Eight controls per 64 HP page, in E1–4 order, then Shift + E1–4.
+// The earlier five-encoder panels still read their original rows.
+const encoderPages=pages.map(({rows},i)=>{
  const voice=(...keys)=>keys.map(k=>i+k);
- const level='abc'[i]+'4',decay='abc'[i]+'3';
- const extra=[
-   [level,decay,i===2?'c0':i+'scan.start'],                 // Voice
-   voice('drive','mix','balance'),                          // Shape
-   i===2?['c0','c1','c3']:voice('scan.start','stack','cents'), // Scan
-   voice('fxSide','cents',i===2?'stack':'count'),           // Side
-   ['a2','a3','b2'],                                       // Tune
-   ['1drive','1fold','1clip'],                             // Vowels
-   ['b2','b3','1subLevel'],                                // Glide
-   ['c2','c3','2+rattle'],                                 // Choke
-   ['0mix','1mix','2mix'],                                  // SAG
-   ['f5','g5','1subLevel'],                                // Setup
-   ['0widen','1widen','2widen'],                            // Stereo FX
-   ['c0','c1','2color'],                                   // Material
-   ['2color','2+attack','2+tail'],                          // Filter
-   ['c0','2inharm','2damping']                              // Modulation
- ];
- return rows.map((row,j)=>row&&[...extra[j],row[4]]);
+ const map=[];
+ // Where the five-encoder layout already has the desired first four,
+ // keep its fifth setting on Shift + 4.
+ function extend(n,...extra){
+   const row=rows[n-1];
+   if(row)map[n]=[...row.slice(0,4),...extra,row[4]];
+ }
+ extend(1,'abc'[i]+'4','abc'[i]+'3',i===2?'c0':i+'scan.start');
+ extend(2,...voice('drive','mix','balance'));
+ if(i===2)extend(3,'c0','c1','c3');
+ else map[3]=voice('scan.mode','scan.start','scan.end','scan.time','shape','scan.target','fold','clip');
+ extend(4,...voice('fxSide','cents',i===2?'stack':'count'));
+ extend(5,'a2','a3','b2');
+ extend(6,'1drive','1fold','1clip');
+ extend(7,'b2','b3','1subLevel');
+ extend(8,'c2','c3','2+rattle');
+ map[sagPage]=['0levels.0','1levels.0','2levels.0',sagKeys[0],'0mix','1mix','2mix',sagKeys[1]];
+ map[setupPage]=['@bpm','1subLevel','s0','s1','f5','g5','@profile','r5'];
+ extend(stereoPage,'0widen','1widen','2widen');
+ extend(12,'c0','c1','2color');
+ extend(13,'2color','2+attack','2+tail');
+ extend(14,'c0','2inharm','2damping');
+ return map;
 });
+function encoderRowKeys(layer,n,alt){
+ if(!n)return (alt?shiftedPlay:[0,1,2,3]).map(id=>slots[id]);
+ const offset=alt?4:0,row=encoderPages[layer][n].slice(offset,offset+4);
+ // A bank already owns all its frames. Target only works on two-wave morphs.
+ if(n===3&&layer<2&&alt&&p.channels[layer].shape>=brownShape)row[1]=layer+'drive';
+ return row;
+}
+// Generate the reference from the actual two rows, including voice-specific
+// pages. Global controls should appear only once in the reference.
 const shortcuts=new Map();
-shiftRows.forEach((rows,i)=>rows.forEach((row,j)=>{
- if(!row)return;
- const page=['Voice','Shape','Scan','Side','Tune','Scan ×2','Tune ×2','Scan ×2','Play ×2','Setup','Side ×2','Voice ×2','Shape ×2','Tune ×2'][j];
- const prefix=[4,8,9,10].includes(j)?'':letters[i]+' ';
- row.slice(0,3).forEach((key,n)=>{
-   if(!shortcuts.has(key))shortcuts.set(key,new Set());
-   shortcuts.get(key).add(prefix+page+' ⇧'+(n+1));
+encoderPages.forEach((map,i)=>map.forEach((row,n)=>{
+ if(!row||i&&globalPages.includes(n))return;
+ const key=pageFamilies.findIndex(f=>f.includes(n)),cycle=pageFamilies[key].filter(page=>availablePage(i,page));
+ const pos=cycle.indexOf(n)+1;
+ const page=(globalPages.includes(n)?'':letters[i]+' ')+names[key]+(pos>1?' ×'+pos:'');
+ function add(k,j,note=''){
+   if(!shortcuts.has(k))shortcuts.set(k,[]);
+   shortcuts.get(k).push(page+' '+(j<4?'E'+(j+1):'⇧'+(j-3))+note);
+ }
+ row.forEach((k,j)=>{
+   if(k.endsWith('scan.target')){
+     add(k,j,' (morph)');add(i+'drive',j,' (bank)');
+   }else add(k,j);
  });
 }));
-const controlLocation=k=>[mapLocation(k),...(shortcuts.get(k)||[])].join(' · ');
+const controlLocation=k=>[fixedControl(k),...(shortcuts.get(k)||[])].filter(Boolean).join(' · ')||'Voice pot · '+defs[k].label;
 const mappedTo=key=>levers.has(key)?'Switch only':[...playSlots(),...macroSlots].filter(i=>slots[i]===key).map(destinationName).join(' · ');
 function mapRows(){
  return parameterGroups.flatMap(([section,keys])=>keys.map(k=>[k,section,slotName(k),controlLocation(k),mapRange(k),format(k),fieldInfo(k),cvInputs[k]||'',mappedTo(k)]));

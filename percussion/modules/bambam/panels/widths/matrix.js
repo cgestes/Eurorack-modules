@@ -43,18 +43,22 @@ function setGrip(id){
  }
 }
 const matrixActive=()=>flow==='matrix';
-let shifted=false,shiftPress=null,releaseShift=false;
+let shifted=false,shiftPress=null,releaseShift=false,keyShift=false;
+const turningEncoder=()=>[...drags.values()].some(d=>d.c.dial==='slot');
 const pageSlot=i=>shifted?shiftedPlay[i]:i;
-function encoderKey(i){
- if(!bank)return slots[pageSlot(i)];
- return shifted?shiftRows[edit][bank-1][i]:pageKeys()[i];
-}
 const matrixAssignHelp='Press 1–4 for M1–M4 or Shift to cancel.';
 function resetMatrixShift(){
- shifted=releaseShift=false;
- shiftPress=null;
+ releaseShift=false;
+ if(!matrixActive()){keyShift=false;shiftPress=null}
+ if(shiftPress)shiftPress.used=true;
+ shifted=!!(keyShift||shiftPress);
 }
 function setMatrixShift(on,index){
+ if(!matrixActive())return;
+ // Rebuilding the panel replaces the focused SVG encoder. Restore it
+ // so Shift followed by arrows continues on that encoder.
+ if(index===undefined&&device.contains(document.activeElement))
+   index=document.activeElement.closest('.control')?.dataset.n;
  shifted=on;
  lastDial=null;
  drawFace(index);
@@ -67,23 +71,38 @@ function toggleMatrixShift(index){
    defaultHint();
  }else setMatrixShift(!shifted,index);
 }
-function bindMatrixShift(host=device){
- const turning=()=>[...drags.values()].some(d=>d.c.dial==='slot');
- // A release during a turn, number entry or assignment must not send
- // the rest of that gesture to a different parameter.
- function finish(){
-   if(releaseShift&&!turning()&&!mapping&&!$('#number').open){
-     releaseShift=false;
-     setMatrixShift(false);
-   }
+// Hold the row until a turn, assignment or numeric edit is complete.
+function finishShift(){
+ if(releaseShift&&!shiftPress&&!keyShift&&!turningEncoder()&&!mapping&&!$('#number').open){
+   releaseShift=false;
+   setMatrixShift(false);
  }
+}
+window.addEventListener('keydown',e=>{
+ if(e.key!=='Shift'||e.repeat||e.ctrlKey||e.metaKey||!matrixActive()||shifted||mapping||turningEncoder()||
+    e.target.closest?.('input,textarea,select,[contenteditable=true]')||
+    document.querySelector('dialog[open]:not(#reader)'))return;
+ keyShift=true;
+ setMatrixShift(true);
+});
+window.addEventListener('keyup',e=>{
+ if(e.key==='Shift'&&keyShift){
+   keyShift=false;releaseShift=true;finishShift();
+ }
+});
+window.addEventListener('blur',()=>{
+ if(shiftPress||keyShift){
+   shiftPress=null;keyShift=false;releaseShift=true;finishShift();
+ }
+});
+function bindMatrixShift(host=device){
  host.addEventListener('pointerdown',e=>{
    const c=target(e);
    if(shiftPress&&c?.dial==='slot')shiftPress.used=true;
    if(c?.action!=='shift'||e.button!==0)return;
    e.preventDefault();
    host.setPointerCapture(e.pointerId);
-   if(shiftPress||turning())return;
+   if(shiftPress||turningEncoder()||keyShift)return;
    if(mapping){toggleMatrixShift();return}
    shiftPress={id:e.pointerId,start:e.timeStamp,used:shifted};
    if(!shifted)setMatrixShift(true);
@@ -101,14 +120,11 @@ function bindMatrixShift(host=device){
      releaseShift=e.type!=='pointerup'||shiftPress.used||e.timeStamp-shiftPress.start>=350;
      shiftPress=null;
    }
-   finish();
+   finishShift();
  }
  for(const event of ['pointerup','pointercancel','lostpointercapture'])host.addEventListener(event,release);
- host.addEventListener('keydown',finish);
- $('#number').addEventListener('close',finish);
- window.addEventListener('blur',()=>{
-   if(shiftPress){shiftPress=null;releaseShift=true;finish()}
- });
+ host.addEventListener('keydown',finishShift);
+ $('#number').addEventListener('close',finishShift);
 }
 const matrixKeys=['0fold','1fold','0levels.0','1levels.0','2levels.0'];
 // Save the physical position when another control takes over a fixed pot.
@@ -319,21 +335,26 @@ function matrixHelp(c){
  if(c.type==='jack'&&c.label==='FOLD'&&p.fonderie)return {name:'Fold',value:'Input',help:'Modulate the depth of the Fonderie ramp before Bite and Heat.'};
  if(edit===2&&c.action==='page'){
    const tips={1:'Press Voice twice for Material, Damping, Inharm and Vary.',
-     2:'Press Shape twice for Filter, Cutoff, Resonance and Env. Shift + 4 sets sweep time. Press Shape again for Setup.',
+     2:'Press Shape twice for Filter, Cutoff, Resonance and Env. Shift + 4 sets sweep time.',
      4:'Shift + 4 sets Air side. Press Side twice for FX Side and SAG Link.',
      5:'Press Tune twice for the A/B modulator, mode, depth and pitch ratio.'};
    if(tips[c.i])return {name:names[c.i],value:physicalPage(bank)===c.i?names[bank]:'Texture',help:tips[c.i]};
  }
  if(blendActive()){const info=blendHelp(c);if(info)return info}
  if(c.action==='shift')return {name:'Shift',value:mapping?'Cancel':shifted?'On':'Off',
-   help:mapping?'Cancel the assignment.':'Shift · '+(bank?shiftRows[edit][bank-1]:shiftedPlay.map(i=>slots[i])).map(slotName).join(' · ')+'. Hold or tap to latch. Changing pages releases Shift.'};
+   help:mapping?'Cancel the assignment.':'Shift · '+encoderRowKeys(edit,bank,true).map(slotName).join(' · ')+'. Hold or tap to latch. Changing pages releases Shift.'};
  if(c.dial==='slot'&&learning())return {name:'Assign to M'+(c.slot+1),value:slotName(mapping.key),help:matrixAssignHelp};
  if(c.action==='page'&&c.i===5)return {name:'Tune',value:'A + B + C',help:'A Pitch, A Sweep, B Pitch and B Gap. Shift for A Pitch Decay, A Decay, B Attack and C Delay. Press an encoder for numeric entry.'};
  if(c.action==='page'&&c.i===4)return {name:'Side',value:bank===stereoPage?'Stereo FX':layers[edit],help:'One press edits Widen, Side Drive and Spread. Press Side twice for A, B and C FX Side and SAG Link. Shift + 4 adjusts FX Detune.'};
  if(c.action==='page'&&c.i===1)return {name:'Voice',value:layers[edit],help:'Source, voice count, stack and detune. Use Shift + 4 for Spread.'};
- if(c.action==='page'&&c.i===0)return {name:'Play',value:'Favorites',help:'Shift recalls your other four favourites. Press Play twice for SAG and the dry trims.'};
+ if(c.action==='page'&&c.i===0)return {name:'Play',value:physicalPage(bank)===0?pageTitle(bank,edit):'Favorites',
+   help:bank===setupPage?'Tempo, Sub Level, Width and FX Detune. Shift for the two FX levels, Profile and Bite Cut.':
+     bank===sagPage?'A, B and C trims, then SAG. Shift for each Dry / Dist balance and SAG Time. Press Play again for Setup.':
+     'Shift for four more favourites. Press Play twice for SAG and three times for Setup.'};
+ if(c.action==='page'&&c.i===3&&edit<2)return {name:'Scan',value:bank===6?'Vowels':layers[edit],
+   help:'Mode, Position, End and Time. Shift for Source, '+(p.channels[edit].shape>=brownShape?'Drive':'Target')+', Pre-fold and Clip.'+(edit===1?' Press Scan twice for Vowels.':'')};
  if(c.action==='monitor')return {name:'Mono check',value:mono?'Mono':'Stereo',help:'Listen to the center sum. The stereo settings stay in place.'};
- if(c.action==='edit'&&!mapping&&(bank===0||bank===5))return {name:'Edit '+letters[c.i],value:layers[c.i],help:'Jump straight to Voice from Play or Tune. On a layer page the same key changes only the layer.'};
+ if(c.action==='edit'&&!mapping&&globalPages.includes(bank))return {name:'Edit '+letters[c.i],value:layers[c.i],help:'Jump straight to Voice from a global page. On a layer page the same key changes only the layer.'};
  if(matrixKeys.includes(c.key)){
    const k=c.key,dry=k.endsWith('levels.0');
    return {name:dry?letters[+k[0]]+' · Dry':layers[+k[0]]+' · pre-fold',value:format(k),

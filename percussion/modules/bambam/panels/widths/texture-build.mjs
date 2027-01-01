@@ -38,25 +38,14 @@ export function texturePlayer({replace,read}){
       c=cLayer(cLevel*ec,cPhase,fc/fs,strike,noise*.01,hiss);
     }`);
   replace("'Setup','Stereo FX']", "'Setup','Stereo FX','Material','Filter','Modulation']");
-  replace('3,0,2,4][n];','3,0,2,4,1,2,5][n];');
   replace("['0fxSide','1fxSide','2fxSide','@sagLink','s1']];",`['0fxSide','1fxSide','2fxSide','@sagLink','s1'],
    i===2?row('material','damping','inharm','vary','shape'):null,
    i===2?row('filterType','cutoff','qRes','envAmt','envTime'):null,
    i===2?row('modSource','modType','modDepth','modRatio','noiseSide'):null];
  if(i===2)side[4]='2noiseSide';`);
-  replace("i===2&&bank===2?setupPage:i===4&&bank===4?stereoPage:i;",`edit===2&&i===1&&bank===1?12:edit===2&&i===5&&bank===5?14:
-     edit===2&&i===2&&bank===2?13:i===2&&(bank===2||bank===13)?setupPage:i===4&&bank===4?stereoPage:i;`);
   replace("const levers=new Set(",read('texture-controls.js')+'\nconst levers=new Set(');
   replace(" ['C · Envelope',moreRows[2]]",` ...textureGroups.map(([,title,,keys])=>['C · '+title,keys.map(k=>'2'+k)]),
  ['C · Envelope',moreRows[2]]`);
-  replace("if(k.endsWith('fxSide'))return",`const tex=textureGroups.find(g=>g[3].includes(k.slice(1))&&k[0]==='2');
- if(tex)return k==='2noiseSide'?'Side ⇧4 · Tune ×2 ⇧4':({12:'Voice',13:'Shape',14:'Tune'})[tex[2]]+' ×2 '+(mapEncoder(tex[2],k));
- if(k.endsWith('fxSide'))return`);
-  replace('const mapLocation=k=>{',`function mapEncoder(n,k){
- const i=pages[2].rows[n-1].indexOf(k);
- return i===4?'⇧4':'E'+(i+1);
-}
-const mapLocation=k=>{`);
   replace("studies.push(...hardBanks());",read('texture-bank.js')+`
 studies.push(...hardBanks());
 const firstTextureSound=(banks.length+studies.length)*4;
@@ -80,8 +69,6 @@ const texturePreset=i=>i>=firstTextureSound&&i<afterTexture;`);
     q.direct=true;p.send[i]=q.grind=false;
   }`);
   replace("const families=['All','Frenchcore'", "const families=['All','Texture','Live','Frenchcore'");
-  replace("const page=['Voice','Shape','Scan','Side','Tune','Scan ×2','Tune ×2','Scan ×2','Play ×2'][i];",
-    "const page=['Voice','Shape','Scan','Side','Tune','Scan ×2','Tune ×2','Scan ×2','Play ×2','Setup','Stereo FX','Voice ×2','Shape ×2','Tune ×2'][i];");
   replace('    if(current.closed)current.closed.stop(at);',`    if(current.closed)current.closed.stop(at);
     if(current.previous)current.previous.stop(at+fade+.002);`);
   replace('      source.disconnect();amp.disconnect();\n      if(current?.source===source)current=null;',`      source.disconnect();

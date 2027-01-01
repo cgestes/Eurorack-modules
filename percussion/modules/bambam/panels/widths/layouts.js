@@ -221,7 +221,7 @@ function defaultHint(){
    return;
  }
  if(matrixActive()){
-   read('Matrix · 64 HP','BAMBAM','M1–M4 follow the four screen labels. Arrows show pickup direction. Edit A, B or C opens Voice from Tune or Play. Try Mono to check the bass.');
+   read('Matrix · 64 HP','BAMBAM','M1–M4 follow the four screen labels. Arrows show pickup direction. Edit A, B or C opens Voice from a global page. Try Mono to check the bass.');
    return;
  }
  read('Try the panels',p.name,'Choose Loop and turn a pot. Each panel follows the same sound, page, switch settings and shaft positions.');
@@ -282,6 +282,12 @@ function drawEncoders(c){
      else if(dial.slot!==mapping?.slot){
        const arc=el.querySelector('.amount');
        arc.setAttribute('stroke-dasharray',position(k)*arc.r.baseVal.value*4.92+' 500');
+     }
+     if(dial.dial==='slot'&&matrixActive()&&bank===3&&
+        (changed==='0shape'||changed==='1shape')){
+       el.setAttribute('aria-label',description(dial).name);
+       el.setAttribute('aria-valuemin',state.min);
+       el.setAttribute('aria-valuemax',state.max);
      }
      el.setAttribute('aria-valuenow',state.v);
      el.setAttribute('aria-valuetext',state.text);

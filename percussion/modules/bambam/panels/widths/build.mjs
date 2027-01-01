@@ -29,8 +29,11 @@ replace('<button id="print">Print 1:1</button>',`<button id="print">Print 1:1</b
  <button class="stageOnly" id="expandStage" aria-label="Hide browser controls" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></button>
  <button class="stageOnly" id="exitStage" aria-label="Exit fullscreen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h5V2m6 0v5h5m0 6h-5v5m-6 0v-5H2"/></svg>Exit</button>`);
 // Near the top and bottom of the phone a horizontal drag gives a full turn.
+// On Scan, changing the source with another finger can change the
+// function of E2. Never pass an in-flight turn on to that new parameter.
+replace('if(!drag||drag.held)return;', 'if(!drag||drag.held||(!mapping&&drag.key!==assigned(drag.c)))return;');
 replace('const drag={c,pos,y:e.clientY,origin:e.clientY,moved:false};',
-  'const drag={c,pos,x:e.clientX,y:e.clientY,moved:false,sideways:false};');
+  'const drag={c,key:assigned(c),pos,x:e.clientX,y:e.clientY,moved:false,sideways:false};');
 replace('if(!drag.moved&&Math.abs(drag.origin-e.clientY)<3)return;',`if(!drag.moved){
    const dx=(e.currentTarget===values||document.documentElement.classList.contains('stage'))?Math.abs(e.clientX-drag.x):0;
    const dy=Math.abs(e.clientY-drag.y);
@@ -167,7 +170,7 @@ replace(",'sendB'].includes(k)", "].includes(k)");
 replace(",'sendC'].includes(k)", "].includes(k)");
 replace("'Choke','Sends','Echo','Sag'", "'Choke','Sag','Setup','Stereo FX'");
 replace('const physicalPage=n=>[0,1,2,3,4,5,3,5,3,4,4,0][n];',
- "const sagPage=names.indexOf('Sag'),setupPage=names.indexOf('Setup'),stereoPage=names.indexOf('Stereo FX'),toolPages=[6,7,3,8];\nconst physicalPage=n=>[0,1,2,3,4,5,3,5,3,0,2,4][n];");
+ "const sagPage=names.indexOf('Sag'),setupPage=names.indexOf('Setup'),stereoPage=names.indexOf('Stereo FX'),toolPages=[6,7,3,8];\nconst pageFamilies=[[0,9,10],[1,12],[2,13],[3,6,8],[4,11],[5,7,14]];\nconst physicalPage=n=>!matrixActive()&&n===setupPage?2:pageFamilies.findIndex(f=>f.includes(n));");
 replace("[...sagKeys,'0levels.0','1levels.0','2levels.0']];","[...sagKeys,'0levels.0','1levels.0','2levels.0'],['@bpm','@profile','r5','s0','s1'],['0fxSide','1fxSide','2fxSide','@sagLink','s1']];");
 dropLine('moreRows[4].push');
 replace(',moreRows[4],moreRows[5],',',');
@@ -175,11 +178,7 @@ replace("highpass:'HP',lowpass:'LP',division:'Time',feedback:'Fdbk',",'');
 replace("bank===11?'FX SAG'", "bank===stereoPage?'STEREO FX':bank===setupPage?'SETUP':bank===sagPage?'FX SAG'");
 replace("bank>=9?'FX / '", "bank===stereoPage?(p.stereoFX?'ON / ':'OFF / '):bank===setupPage?'':bank===sagPage?'FX / '");
 replace('selectBank(sagPots?0:11)','selectBank(sagPots?0:sagPage)');
-replace('i===0&&bank===0?11:', 'i===0&&bank===0?sagPage:');
-insert('i===4&&bank===4?9:'," if(action==='sub')set(",`i===2&&bank===2?setupPage:i===4&&bank===4?stereoPage:i;
-   selectBank(next);
-   const tab=toolPages.indexOf(bank);
-   if(tab>=0&&(bank!==3||edit===2)&&!$('#voiceTools .vbody').hidden)tools.page(tab,true,false);
+insert('   const next=!repeated?', " if(action==='sub')set(",`   openEncoderPage(nextEncoderPage(i,repeated));
  }
 `);
 replace('selectBank([6,7,3,8,9,10][i])','selectBank(toolPages[i])');
@@ -271,8 +270,9 @@ replace('return {controls,plates,width:wHP(hp+fhp),big};', `if(matrix){
 // Earlier panels keep five physical encoders. Matrix uses two banks of four.
 replace("for(let slot=0;slot<pageSize;slot++){\n   add('encoder',",
   "for(let slot=0;slot<(matrix?4:pageSize);slot++){\n   add('encoder',");
-replace('pageKeys()[c.slot]', 'encoderKey(c.slot)');
+replace('function pageKeys(){return bank?', 'function pageKeys(){return matrixActive()?encoderRowKeys(edit,bank,shifted):bank?');
 replace('function selectBank(n){','function selectBank(n){\n resetMatrixShift();');
+replace('const step=e.shiftKey?unit/14:', 'const step=(matrixActive()?e.altKey:e.shiftKey)?unit/14:');
 replace('#patches{grid-template-columns:repeat(5,', '#patches{grid-template-columns:repeat(4,');
 replace('#patches{grid-template-columns:repeat(3,', '#patches{grid-template-columns:repeat(2,');
 replace('shafts??=slots.slice(pageSize).map(k=>position(k));','shafts??=macroSlots.map(i=>position(slots[i]));');
@@ -310,7 +310,7 @@ replace('const t=description(c);read(t.name,t.value,t.help);','const t=descripti
 replace(`'<g transform="'+translate(cx,cy)+'">'+rect(-3.2`,`'<g class="mount" transform="'+translate(cx,cy)+'">'+rect(-3.2`);
 replace("if(action==='hit'){hit();return}", "if(action==='hit'){hit();return}\n if(action==='monitor'){$('#mono').click();inspect(c);return}");
 replace("mono=!mono;e.currentTarget.setAttribute", "mono=!mono;if(matrixActive())drawFace();e.currentTarget.setAttribute");
-replace('else {edit=i;selectBank(bank)}','else {edit=i;selectBank(matrixActive()&&(bank===0||bank===5)?1:bank)}');
+replace('else {edit=i;selectBank(bank)}','else {edit=i;selectBank(matrixActive()&&globalPages.includes(bank)?1:bank)}');
 replace('function dialState(c){', 'function dialState(c){\n if(wiper(c))return {...defs[c.key],v:wiperValue(c.key),unit:resolution(c.key),text:wiperText(c.key)};');
 replace("const rotation=key=>'rotate('+(position(key)*282-141)", "const rotation=key=>'rotate('+(physicalPosition(key)*282-141)");
 // Touch the actual M value without stealing pickup from its absolute shaft.

@@ -4,6 +4,7 @@
    <svg viewBox="0 0 760 432" xmlns="http://www.w3.org/2000/svg"></svg>
    <div id="readerValues"><div id="readerMacros"></div><div id="readerSlots"></div></div>
   </div>
+  <button id="readerOther" class="control" hidden></button>
   <div id="readerHelp"></div>
  </div>
  <div id="readerDock">
@@ -16,7 +17,13 @@
   <div id="readerTransport" class="readerKeys" role="group" aria-label="Playback and display">
    <button id="scopeLoop" aria-pressed="false">▶ Loop</button><button id="scopeHit">Hit</button><button id="nextView">View ↻</button>
   </div>
-  <div id="readerPages" class="readerKeys" role="group" aria-label="Encoder pages"></div>
-  <div id="readerVoices" class="readerKeys" role="group" aria-label="Voice selection and routing"></div>
+  <div id="readerPages">
+   <div class="sectionName">Global</div>
+   <div id="readerGlobal" class="readerKeys" role="group" aria-label="Global pages"></div>
+   <div id="readerLayerName" class="sectionName"></div>
+   <div id="readerVoices" class="readerKeys" role="group" aria-label="Voice selection and routing"></div>
+   <div id="readerLocal" class="readerKeys" role="group" aria-label="Voice pages"></div>
+   <div id="readerExtra" class="readerKeys" role="group" aria-label="More voice pages"></div>
+  </div>
  </div>
 </dialog>

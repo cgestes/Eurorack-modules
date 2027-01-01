@@ -53,7 +53,27 @@ async function screenControls(page){
  await macro(0).press('Home');
  await slide(macro(0),60,0);
  assert(await page.evaluate(v=>get(slots[pageSize])>0&&shafts[0]===v,shaft));
- await key('Edit C');await key('Voice');await key('Voice');
+ // Direct access to every page, without cycling past another page.
+ for(const [layer,nums] of [[0,[]],[1,[6,7]],[2,[12,13,8,14]]]){
+   await key('Edit '+'ABC'[layer]);
+   const available=page.locator('#readerPages button[data-page]:visible');
+   const pages=await available.evaluateAll(els=>els.map(el=>+el.dataset.page));
+   assert.deepEqual(pages,[0,5,10,9,11,1,2,3,4,...nums]);
+   for(const n of pages){
+     await page.locator('#readerPages [data-page="'+n+'"]').tap();
+     assert.deepEqual(await page.evaluate(()=>[edit,bank,shifted]),[layer,n,false]);
+     const normal=await row();
+     await key('Shift');
+     const alt=await row();
+     assert.equal(new Set([...normal,...alt]).size,8);
+     assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('#readerOther span')].map(e=>e.textContent.slice(3).toUpperCase())),normal);
+   }
+ }
+ for(const [width,height] of [[320,568],[375,667],[568,255],[844,390]]){
+   await page.setViewportSize({width,height});
+   assert(await page.locator('#reader').evaluate(d=>d.scrollWidth===d.clientWidth&&d.scrollHeight===d.clientHeight));
+ }
+ await key('Material');
  assert.equal(await page.evaluate(()=>names[bank]),'Material');
  const on=await page.evaluate(()=>p.on[2]);
  await page.locator('#readerVoices [data-action=route]').nth(4).tap();

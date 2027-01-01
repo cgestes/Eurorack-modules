@@ -14,11 +14,34 @@ function bindReader(){
    return el;
  };
  const voices=$('#readerVoices'),pages=$('#readerPages'),transport=$('#readerTransport');
- voices.replaceChildren();pages.replaceChildren();
+ voices.replaceChildren();
+ for(const group of ['#readerGlobal','#readerLocal','#readerExtra'])$(group).replaceChildren();
+ pages.querySelector('[data-action=shift]')?.remove();
  for(const button of transport.querySelectorAll('.control'))button.remove();
  key(transport,'monitor','Mono');
- key(pages,'shift','Shift');
- for(const i of [0,5,4,1,2,3])key(pages,'page',names[i],i);
+ const shift=key(pages,'shift','Shift');
+ // The preview strip is another hit area for the same Shift key.
+ const other=$('#readerOther');
+ if(shift){
+   other.dataset.n=shift.dataset.n;
+   other.onclick=shift.onclick;
+ }
+ // Unlike the six physical keys, every available page has its own button.
+ for(const n of [...globalPages,...voicePages]){
+   const el=document.createElement('button');
+   el.textContent=n===14?'Mod':pageTitle(n,edit);
+   if(n===14)el.setAttribute('aria-label',names[n]);
+   el.dataset.page=n;
+   el.onclick=()=>{
+     if(drags.size)return;
+     previousPage=-1;
+     openEncoderPage(n);
+     drawFace();
+     inspect(readerKey('page',physicalPage(n)));
+   };
+   $(globalPages.includes(n)?'#readerGlobal':n<=4?'#readerLocal':'#readerExtra').append(el);
+ }
+
  for(let i=0;i<3;i++){
    const col=document.createElement('div'),sends=document.createElement('div');
    col.style.setProperty('--led',tones[i]);
@@ -48,12 +71,37 @@ function showReader(){
  if(!trace)return;
  $('#reader svg').replaceChildren(trace.cloneNode(true));
  $('#readerPatch').textContent=$('#preset').selectedOptions[0]?.textContent||'';
- for(const key of reader.querySelectorAll('button.control')){
+ for(const key of $('#readerDock').querySelectorAll('button.control')){
    const c=m.controls[key.dataset.n];
    key.setAttribute('aria-pressed',!!lit(c));
    if(c.action==='shift'){
      key.textContent=mapping?'Cancel':'Shift';
      key.setAttribute('aria-label',key.textContent);
+   }
+ }
+ const layer=letters[edit]+' · '+layers[edit];
+ $('#readerLayerName').textContent=layer;
+ $('#readerPages').style.setProperty('--led',tones[edit]);
+ for(const el of reader.querySelectorAll('[data-page]')){
+   const n=+el.dataset.page;
+   el.hidden=!availablePage(edit,n);
+   el.setAttribute('aria-pressed',bank===n);
+   if(n===3)el.textContent=pageTitle(n,edit);
+ }
+ const other=$('#readerOther');
+ other.hidden=!matrixActive()||!!mapping;
+ if(!other.hidden){
+   other.classList.toggle('base',shifted);
+   other.setAttribute('aria-pressed',shifted);
+   const labels=encoderRowKeys(edit,bank,!shifted).map(slotName);
+   const caption=(shifted?'Main':'Shift')+' · '+labels.join(' · ');
+   if(other.getAttribute('aria-label')!==caption){
+     other.setAttribute('aria-label',caption);
+     other.replaceChildren(...labels.map((label,i)=>{
+       const item=document.createElement('span');
+       item.textContent=(shifted?'E':'⇧')+(i+1)+' '+label;
+       return item;
+     }));
    }
  }
  for(const el of values.querySelectorAll('.control')){
@@ -70,8 +118,9 @@ function showReader(){
 function readerHint(){
  $('#readerHelp').textContent=learning()?'Tap M1–M4 on the bottom row to assign':
    mapping?'Slide to choose the assignment · Tap again to save':
-   cursor!==null?'Drag the trace to measure · Tap the cursor to release':
-   'Slide a value to edit · Hold a bottom value to assign';
+   cursor!==null?'Drag to measure · Tap cursor to release':
+   !matrixActive()?'Slide a value to edit · Hold a bottom value to assign':
+   'Slide a value to edit · Tap strip to swap';
 }
 function openReader(){
  if(reader.open)return;

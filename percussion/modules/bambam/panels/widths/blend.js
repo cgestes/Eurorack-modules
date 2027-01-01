@@ -60,10 +60,7 @@ function blendHelp(c){
      'Dry '+gains[0]+' · Fold '+gains[1]+' · Grind '+gains[2]+'. '+defs[key].tip};
  }
  if(key&&/^[abc]4$/.test(key))return {name:layers['abc'.indexOf(key[0])]+' · level',value:format(key),help:blendLevelHelp(key)};
- if(action==='page'&&i===2)return bank===setupPage?
-   {name:'Shape',value:'Setup',help:'Tempo, Profile, Bite Cut and Width. Shift + 4 adjusts FX Detune. Profile and Bite Cut affect Fonderie only.'}:
-   {name:'Shape',value:layers[edit],help:'Clip, '+(edit===2?'noise colour':'pre-fold')+', spread and route trim. Shift + 4 selects '+(edit===1?'Clean sub.':'the source.')+' Press Shape twice for Setup.'};
- if(action==='page'&&i===0)return {name:'Play',value:'Favorites',help:'Shift recalls your other four favourites. Press Play twice for SAG, Time and the three route trims.'};
+ if(action==='page'&&i===2)return {name:'Shape',value:layers[edit],help:'Clip, '+(edit===2?'noise colour':'pre-fold')+', spread and route trim. Shift for Drive, Dry / Dist, Fold / Grind and '+(edit===1?'Clean sub.':'the source.')};
 }
 function blendKey(i,j){
  if(!j)p.on[i]=!p.on[i];

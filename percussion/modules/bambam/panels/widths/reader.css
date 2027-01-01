@@ -1,5 +1,5 @@
 #device .trace,#device .compactScreen,.scope .trace{cursor:zoom-in;touch-action:none}
-#reader{--rail:clamp(238px,29vw,302px);--gap:10px;--key:42px;width:min(97vw,1280px,calc(163dvh + var(--rail) - 36px));max-width:calc(98vw - 2 * max(env(safe-area-inset-left),env(safe-area-inset-right)));max-height:98dvh;overflow:auto;padding:14px;background:#111b1d;border:1px solid #485957;border-radius:12px;color:#f5f2e7}
+#reader{--rail:clamp(246px,32vw,350px);--gap:10px;--key:42px;width:min(97vw,1280px,calc(156dvh + var(--rail) - 45px));max-width:calc(98vw - 2 * max(env(safe-area-inset-left),env(safe-area-inset-right)));max-height:98dvh;overflow:auto;padding:14px;background:#111b1d;border:1px solid #485957;border-radius:12px;color:#f5f2e7}
 #reader[open]{display:grid;grid-template-columns:minmax(0,1fr) var(--rail);gap:14px;align-items:center}
 #reader::backdrop{background:#050a0de6}
 #readerPane{position:relative;overflow:hidden;border-radius:8px;box-shadow:0 0 0 1px #41635c;touch-action:none}
@@ -19,15 +19,29 @@
 #reader .readerHead button{width:38px;min-height:min(var(--key),36px);font:20px/1 var(--mono)}
 #reader #shut{margin-left:5px;color:#f6ddd1}
 .readerKeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-#readerTransport:has([data-action=monitor]),#readerPages:has([data-action=shift]){grid-template-columns:repeat(4,minmax(0,1fr))}
-#readerPages,#readerVoices{border-top:1px solid #344647;padding-top:var(--gap)}
-#readerPages button{text-transform:uppercase;font:700 12px var(--mono);letter-spacing:.04em}
+#readerTransport:has([data-action=monitor]),#readerLocal{grid-template-columns:repeat(4,minmax(0,1fr))}
+#readerPages{display:grid;gap:7px;min-width:0}
+#readerPages .sectionName{display:flex;align-items:center;gap:9px;color:#a4c7c1;text-transform:uppercase;letter-spacing:.13em;font:bold 11px var(--mono);margin:7px 0 2px}
+#readerPages .sectionName:after{content:'';flex:1;height:1px;background:#38514d}
+#readerPages #readerLayerName{color:var(--led)}
+#readerGlobal{grid-template-columns:repeat(5,minmax(0,1fr))}
+#readerExtra{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+#readerExtra:not(:has(button:not([hidden]))){display:none}
+#reader #readerOther:not([hidden]){width:100%;padding:0;min-height:0;border:1px solid #6b5938;touch-action:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:5px;color:#ffca60;background:#28271f;border-radius:5px;font:700 clamp(10px,1.3vw,15px)/1.2 var(--mono)}
+#reader #readerOther.base:not([hidden]){background:#19302f;color:#95d3c7;border-color:#41635c}
+#readerOther span{display:grid;align-content:center;min-height:32px;text-align:center;padding:3px;overflow-wrap:anywhere}
+#readerOther span+span{border-left:1px solid #ffffff1f}
 #readerTransport button{font-size:clamp(11px,1.4vw,12px)}
 #reader button{font:bold 12px/1.1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;min-height:var(--key);padding:2px 1px;color:#e3eae6;background:#1f3033;border:1px solid #435456;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#reader [data-action=shift]{grid-row:span 2;touch-action:none;color:#ffca60;border-color:#967a4a;background:#302a20}
-#reader [data-action=shift]::before{content:'⇧';display:block;font:21px/1.1 var(--mono);margin-bottom:3px}
+#reader [data-action=shift]{touch-action:none;color:#ffca60;border-color:#967a4a;background:#302a20;font:700 14px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+#reader [data-action=shift]::before{content:'⇧';font-size:18px;margin-right:8px;vertical-align:middle}
+#reader [data-action=shift][aria-label=Shift]::after{content:'  ·  1–4'}
 #reader [data-action=sub]{grid-column:1/-1}
-#reader button[aria-pressed=true]{color:#191816;background:var(--led,#ffca60);border-color:var(--led,#ffdc90)}
+#reader button[aria-pressed=true]{color:#191816;background:#ffca60;border-color:#ffdc90}
+#reader #readerVoices [data-action=edit][aria-pressed=true],#reader :is(#readerLocal,#readerExtra) button[aria-pressed=true]{background:var(--led);border-color:var(--led)}
+#reader [data-page]{font-weight:650;font-size:clamp(11px,1.35vw,13px)}
+#reader [data-page][hidden]{display:none}
+#reader #readerLocal{margin-top:3px}
 #reader #scopeLoop{background:#8ae0c6;color:#0c2821;border-color:#8ae0c6}
 #reader #scopeLoop[aria-pressed=true]{background:#ff9677;color:#251612;border-color:#ff9677}
 #reader button:active{filter:brightness(1.35)}
@@ -37,16 +51,42 @@
 #readerVoices .sends{display:flex;gap:3px}
 #readerVoices .sends button{min-width:0;flex:1;min-height:var(--key);font:700 11px var(--mono);color:#92a4a4;background:#0b1416}
 #readerVoices .sends button[aria-pressed=true]{border-color:var(--led);color:var(--led);background:#222a2a}
+@media(max-height:530px) and (orientation:landscape){
+ #readerPages .sectionName{display:none}
+ #readerPages{gap:4px}
+ #reader .readerKeys,#readerVoices>div{gap:4px}
+ #reader #readerLocal{margin-top:0}
+ #reader #readerVoices{padding-top:4px;border-top:1px solid #344647}
+ #readerOther span{min-height:24px;padding:2px}
+ #reader [data-page]{font-size:11px}
+}
 @media(max-height:610px){
- #reader{--gap:clamp(4px,1.9dvh,10px);--key:clamp(25px,10.5dvh,42px);padding:7px}
+ #reader{--gap:clamp(4px,1.9dvh,10px);--key:clamp(22px,9dvh,42px);padding:7px}
  #reader[open]{gap:10px}
  #readerHelp{font-size:11px;margin-top:6px}
 }
 @media(max-height:350px){
- #reader{--gap:4px;padding:4px}
+ #reader{--gap:3px;--key:clamp(20px,8.5dvh,28px);padding:4px}
+ #reader [data-action=shift]::before{font-size:14px}
  #readerPatch{display:none}
 }
 @media(max-width:540px),(orientation:portrait) and (max-width:900px){
  #reader[open]{width:min(96vw,740px);padding:10px;grid-template-columns:minmax(0,1fr);gap:10px}
+ #reader{--key:clamp(32px,5dvh,42px);--gap:6px}
  #readerHelp{font-size:11px}
+ #readerPages{gap:5px}
+}
+@media(orientation:portrait) and (max-height:740px){
+ #reader{--key:clamp(28px,5dvh,36px);padding:7px;--gap:4px}
+ #readerPages .sectionName{margin:0}
+ #readerHelp{margin-top:4px}
+ #readerPages,#readerVoices>div,#reader .readerKeys{gap:4px}
+ #reader #readerLocal{margin-top:0}
+ #reader[open]{gap:5px}
+}
+@media(orientation:portrait) and (max-height:610px){
+ #readerPages .sectionName,#readerPatch{display:none}
+}
+@media(max-width:700px){
+ #readerOther span{height:31px;line-height:1.05}
 }
