@@ -150,7 +150,10 @@ static void wideRange() {
             assert(!c.wideModulation());
             editor.turn(b.controls,1);
             s.monitor.edit(i,-1);
-            for (int n=0;n<40;++n) s.keys[i].poll(i,c,n<20,s.monitor);
+            for (int n=0;n<80;++n) s.keys[i].poll(i,c,n%40<20,s.monitor);
+            turnEncoder(s.keys,b.controls,s.monitor,1);
+            assert(c.mode==mode && c.wide);
+            s.monitor.click(b.controls);
             assert(c.mode!=mode && !c.wide);
             b.traces[i]={};
         }

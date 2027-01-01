@@ -9,7 +9,7 @@ function fullscreenPlayer(){
  const landscape=matchMedia('(orientation:landscape) and (pointer:coarse) and (max-height:540px) and (max-width:1024px)');
  const installed=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
  const browserFull=matchMedia('(display-mode: fullscreen)');
- let automatic=false,owned=false,priorY=0,timer,zoom=false;
+ let automatic=false,owned=false,priorY=0,timer,zoom=false,picking=false,tilesKey='';
  const active=()=>!app.hidden;
  const parts=new Map(),placed=[],rack=panel.closest('.rack');
  const observer=new ResizeObserver(fit);
@@ -42,7 +42,6 @@ function fullscreenPlayer(){
    cancelKeys();
    rackSlot=place('.rack','#deck');
    place('#presets','#soundBank');
-   place('#mode','#modeKey');
    place('#pause','#shortcuts');
    place('#reading','#readout');
    place('.transport .group','#clock');
@@ -58,6 +57,7 @@ function fullscreenPlayer(){
  function close(){
    if(!active())return;
    cancelKeys();menu.close();help.close();
+   if(picking)edit(0,2);
    automatic=false;zoom=false;observer.disconnect();
    clearTimeout(timer);message.hidden=true;
    restore();
@@ -120,14 +120,15 @@ function fullscreenPlayer(){
    if(!w||!h)return;
    const wide=w>h*1.08,quick=$('#quick'),pt=hp*5.08-.3;
    const band=Math.min(h*.26,Math.max(58,h*.17));
-   deck.classList.toggle('wide',wide||zoom);
-   app.classList.toggle('upright',!wide&&!zoom);
-   deck.classList.toggle('zoom',zoom);
+   const enlarged=zoom||(picking&&(!wide||w<950));
+   deck.classList.toggle('wide',wide||enlarged);
+   app.classList.toggle('upright',!wide&&!enlarged);
+   deck.classList.toggle('zoom',enlarged);
    screen.setAttribute('aria-expanded',zoom);
    screen.title=zoom?'Return to panel':'Enlarge LCD';
    screen.setAttribute('aria-label',screen.title);
    restore();
-   if(!wide&&!zoom){
+   if(!wide&&!enlarged){
      // The original upright drawing, including X, always keeps its aspect ratio.
      const mw=pt+(xShown?20.32:0),scale=Math.min(w/mw,(h-band)/128.5);
      const width=scale*mw,height=scale*128.5;
@@ -141,9 +142,9 @@ function fullscreenPlayer(){
    panel.setAttribute('viewBox','0 0 '+w+' '+h);
    // Landscape is the same faceplate folded into two banks. Use a single
    // scale per control, including its hit target, so the shafts stay round.
-   const split=zoom ? 0 : w*(xShown ? .575 : .505),room=w-split;
+   const split=enlarged ? 0 : w*(xShown ? .575 : .505),room=w-split;
    let trim='';
-   if(!zoom){
+   if(!enlarged){
      const bank=split*(xShown?.81:1),col=bank/4;
      const d=Math.min(col/18,h/87),row=h*.192;
      if(s7Panel)placePart('waves',0,h*.043-32.5*row/17.5,bank/pt,row/17.5);
@@ -165,12 +166,14 @@ function fullscreenPlayer(){
      }
    }
    // The enlarged view keeps all physical channel keys and EDIT within reach.
-   const side=zoom&&wide,base=h-band;
-   const sw=side?Math.min(w*.73,base*1.70):Math.min(room*.95,base*(zoom?1.18:1.13));
+   const side=enlarged&&wide,base=h-band;
+   const sw=side?Math.min(w*.73,base*1.70):Math.min(room*.95,base*(enlarged?1.18:1.13));
    const cx=side?w*.40:split+room/2,sh=sw*20/35;
    const top=side?(base-sh)/2:Math.max(3,(base*.72-sh)/2);
    placePart('screen',cx,top+sh/2,sw/35);
    box(screen,cx-sw/2,top,sw,sh);
+   // Match the glass inside its bezel, in the same 35 × 20 units as drawPanel.
+   box($('#tiles'),cx-sw*16.175/35,top+sh*1.305/20,sw*32.35/35,sh*17.39/20);
    const qw=Math.min(room*.94,Math.max(510,w*.55));
    box(quick,split+(room-qw)/2,base,qw,band);
    const meters=[];
@@ -197,11 +200,43 @@ function fullscreenPlayer(){
  }
  function updateMeters(){
    if(!active())return;
+   showTiles();
    for(const e of panel.querySelectorAll('[data-meter]')){
      const i=+e.dataset.meter;
-     e.textContent=format(value[i],2);
+     e.textContent=read(i,33)?'MUTE':format(value[i],2);
      e.setAttribute('fill',selected()===i?GOLD:WHITE);
    }
+ }
+ // Transparent targets sit over the actual Pico framebuffer. A mode and its
+ // variation are both provisional until the encoder (or Apply) is pressed.
+ function showTiles(){
+   const row=read(0,30),mode=read(0,31),shape=read(0,32);
+   const key=[row,mode,shape].join();
+   if(tilesKey===key)return;
+   tilesKey=key;
+   if(picking!==!!row){
+     picking=!!row;
+     deck.classList.toggle('picking',picking);
+     for(const id of ['modeKey','pitchKey','inputsKey','pause'])$('#'+id).hidden=picking;
+     for(const id of ['applyPick','cancelPick','tiles'])$('#'+id).hidden=!picking;
+     message.hidden=true;
+     fit();
+   }
+   if(!picking)return;
+   function targets(id,items,chosen,action){
+     const holder=$(id);
+     holder.replaceChildren(...items.map(([i,label])=>{
+       const b=document.createElement('button');
+       b.setAttribute('aria-label',label);
+       b.setAttribute('aria-pressed',chosen===i);
+       b.title=label;
+       b.onclick=()=>{wasm.encode(i,action);refresh();plot()};
+       return b;
+     }));
+   }
+   targets('#modeTiles',modes.map((name,i)=>[i,name]),mode,4);
+   const indices=mode===2?[-2,-1,0,1,2].map(n=>(shape+n+17)%17):mode===4?[0,1]:[0,1,2,3,4,5];
+   targets('#shapeTiles',indices.map(i=>[i,pickName(mode,i)]),shape,5);
  }
  function feedback(i,name,val){
    if(!active())return;
@@ -242,7 +277,10 @@ function fullscreenPlayer(){
    }
  });
  $('#toggleX').onclick=()=>$('#widths [data-s7="1"]'+(xShown?':not([data-x])':'[data-x]')).click();
- screen.onclick=()=>{zoom=!zoom;fit()};
+ $('#modeKey').onclick=()=>edit(0,3);
+ $('#cancelPick').onclick=()=>edit(0,2);
+ $('#applyPick').onclick=()=>edit(0,1);
+ screen.onclick=()=>{if(!picking){zoom=!zoom;fit()}};
  play.onclick=async()=>{
    if(play.hasAttribute('aria-busy'))return;
    play.setAttribute('aria-busy','true');
@@ -263,7 +301,8 @@ function fullscreenPlayer(){
  $('#nextPatch').onclick=()=>step(1);
  document.addEventListener('keydown',e=>{
    if(!active()||e.key!=='Escape'||menu.open||help.open||e.defaultPrevented)return;
-   if(zoom){zoom=false;fit()}
+   if(picking||read(0,34))edit(0,2);
+   else if(zoom){zoom=false;fit()}
    else close();
  });
 

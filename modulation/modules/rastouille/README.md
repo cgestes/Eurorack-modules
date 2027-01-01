@@ -15,8 +15,26 @@
 Tap **Fullscreen** or turn a phone sideways. The knobs and jacks move beside the display in landscape. The patch keeps running. The mint corners ask the browser to hide its toolbars. Tap **More → Exit fullscreen** to return to the full editor. A link ending in `?fullscreen=1` starts in the panel view and `?fullscreen=0` keeps the editor on rotation.
 
 - Use the arrows beside the patch name to change patches. **Listen** plays the quantized channels at 1 V/oct. When no channel is quantized, the fullscreen player previews all four outputs at 5 V/oct to keep modulation audible. This changes only the preview oscillators. **Hold** freezes the engine and silences them.
-- Tap the LCD to enlarge it. The four channel keys and EDIT still work. Drag up or right to increase a value. The mode selector below the display changes the selected channel.
+- Tap the LCD to enlarge it. The four channel keys and EDIT still work. Drag up or right to increase a value. **Mode / Shape** opens the same picker as the channel keys. Tap the drawings, then **Apply** or **Cancel**.
 - Tap **TR** to send a pulse or **CV** to reach that input. **Inputs** also sets clock divisions and routing. **Pitch** opens the scale editor. **More** gives access to tempo, patch reset, shape variations and the X expander.
+
+## Choosing a mode and shape
+
+Tap a channel once to select it. Tap it again to see all five modes. Turn EDIT to move across the top row. Tap the same channel to switch rows and turn EDIT to choose the variation. **Click EDIT once to apply both choices.** For example, choose AD, tap the channel again, turn to Bounce and click. The output keeps playing the old setting while you browse.
+
+![Channel 1 with AD and Bounce selected before applying](images/Rastouille-picker.png)
+
+The solid tile shows what the encoder changes. The outline shows the choice in the other row. LFO, AD and PING each offer six shapes. RND offers Free or a loop of 1–16 steps. CV offers Live or Hold. To cancel, hold EDIT, select another channel or leave the picker alone for six seconds.
+
+| On the module | Result |
+|---|---|
+| Hold a number and turn EDIT from the overview | Switch the variation live. Release the number and turn EDIT to adjust the amount on a non-Classic shape. |
+| Hold a number and click EDIT | Mute or unmute that channel. OUT and its internal CV feed go to zero, EOR stops and the LCD shows MUTE. The voice keeps running and envelope links keep their timing. |
+| Hold a number alone for half a second and release | Open the quantizer for that channel. Turn left for OFF and right for ON. ON restores the previous scale or starts chromatic. Push while on to edit the scale, then the root. |
+| Hold EDIT in a menu | Return to the overview. Release before a separate global arm or mute. |
+| Hold EDIT alone from the overview for 0.8 seconds | Arm or mute all hardware outputs. Individual channel mutes survive this toggle. |
+
+Presets are browser-only. Power cycling clears performance edits and channel mutes. The Pico starts with all outputs globally muted.
 
 ## [Play Rastouille X · 16 + 4 HP](../../prototypes/Rastouille-X.html)
 
@@ -41,9 +59,9 @@ J replaces X on Core J6. The 12 HP prototype has X, Y, twist, an isolated cap sw
 Open the HTML directly. The larger screen mirrors the one in the panel. Every row shows a channel number, mode or shape abbreviation, 2.4 seconds of output history and a time, clock ratio or quantized target note. A white triangle marks the selection. The browser also outlines the selected key in gold. The channel number flashes on a trigger, or on target changes when quantized. The amber lights beside RATE track output magnitude. Voltages show the digital commands sent toward the DAC. The screen cannot measure the voltage actually arriving at a patched destination.
 
 - **Keyboard 1–4** presses the four channel buttons, including holds and adjacent envelope links. Selecting a channel with the keyboard puts focus on EDIT. Use arrows to turn, Enter to push and Escape to return home. The top number row and the numeric keypad both work.
-- **Tap a number once** to select a channel. Repeated taps in the player keep the mode. Use the mode selector beside Quantize to change it.
+- **Tap a number once** to select a channel, then again to browse. On a keyboard, hold the number and press Enter to mute or unmute. The editor also has a direct mode selector beside Quantize.
 - **Turn EDIT** to adjust the selected channel immediately. In the browser drag the silver knob vertically, scroll over it, or focus it and use the arrow keys. The highlighted setting stays visible for 1.6 seconds after a turn from the overview. The setting and channel selection survive the timeout.
-- **Press EDIT** from the overview to keep the first field open. Each subsequent press advances one row. If a quick turn already opened the first row, the next press advances directly to the second row. Turn the encoder to change the highlighted value. Press after the last row or **hold for 0.55 seconds** to return to the overview. In the browser Enter advances and Escape returns.
+- **Press EDIT** from the overview to keep the first field open. Each subsequent press advances one row. If a quick turn already opened the first row, the next press advances directly to the second row. Turn the encoder to change the highlighted value. Press after the last row to exit or reach tap tempo in PING. **Hold for 0.55 seconds** in a menu to return to the overview. In the browser Enter advances and Escape returns.
 - **Turn a channel pot** to see a larger trace, output voltage, parameter value, CV target and incoming voltage. Classic AD shows separate attack and decay times. Other AD shapes show total length or time to the first peak. This also selects that channel for EDIT unless a press has pinned the editor. External CV alone leaves the overview in place. In the browser drag vertically, use arrow keys or double-click for centre.
 - **Hold a number and turn one of its pots** by more than 5% of travel to assign the local CV input to that parameter. The pot value changes too. This shortcut keeps the current depth. In CV mode it chooses the local jack and leaves the generator routing intact.
 
@@ -62,7 +80,7 @@ Open the HTML directly. The larger screen mirrors the one in the panel. Every ro
 ## Clocking and tap tempo
 
 - **PING** waits for two pings between 20 ms and 60 s apart. Its display reads WAIT until the second edge. The rate ratio latches on an input beat. If the external clock stops, PING keeps predicting beats from the last measured interval. Change modes to clear that tempo.
-- **Tap tempo** by holding the PING channel number and clicking EDIT twice. Each click release supplies one local ping. In the browser, choose 0 V on the row to silence any incoming clock and click Tap twice. This simulates a pulse at the jack, which also passes to later normalled inputs. The physical button chord is local to the selected channel. Clock and tap pulses both enter the timing measurement, so disconnect the clock before tapping.
+- **Tap tempo** by pressing EDIT through the PING settings until the screen reads TAP EDIT. Click twice to set the tempo. Each click release supplies one local ping to the selected channel. Turn to exit. Disconnect the incoming clock before tapping, since both sources enter the measurement. In the browser you can also choose 0 V and click Tap twice in the input row. This simulates pulses at the jack, including later normalled inputs.
 - **Cycle** repeats at the chosen ratio. A linked PING fires only on its neighbour’s selected event after the clock is established. It takes its duration at that moment. Changes to clock or ratio affect subsequent shots. A second event restarts the shot.
 - **LFO and RND** offer TRIG on the last row of EDIT. Sync uses the incoming interval to select a clock ratio. Reset keeps the free speed set by RATE and restarts the cycle on each edge. Random draws a new value on reset. An R marks Reset on the overview.
 

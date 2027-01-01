@@ -17,10 +17,15 @@
   </div>
   <div id="deck">
    <button id="screenKey" aria-label="Enlarge LCD" aria-expanded="false"></button>
+   <div id="tiles" hidden aria-label="Choose a mode and variation">
+    <div id="modeTiles"></div><div id="shapeTiles"></div>
+   </div>
    <div id="quick">
     <div id="readout"><output id="playingValue" hidden></output></div>
     <div id="shortcuts">
-     <label id="modeKey"></label>
+     <button id="modeKey">Mode / Shape</button>
+     <button id="cancelPick" hidden>Cancel</button>
+     <button id="applyPick" hidden>Apply</button>
      <button id="pitchKey">Pitch</button>
      <button id="inputsKey">Inputs</button>
     </div>
@@ -43,7 +48,8 @@
     <button id="exitStage">Exit fullscreen</button>
    </div>
    <p id="listenHint"></p>
-   <p>Drag up or right to turn a knob. Tap the LCD to enlarge it. Tap a number to select a channel. Hold it and turn EDIT to change shape. Press EDIT to step through settings, or hold to return home.</p>
+   <p>Tap a number to select a channel. Tap again to browse modes, then again for shapes. Turn EDIT to choose and press it to apply. You can also tap the drawings. Hold a number and turn EDIT for live shape changes.</p>
+   <p>Hold a number and click EDIT to mute or unmute it. Hold the number alone for half a second and release for the quantizer. Turn left for OFF or right for ON, then push for scale. In PING, press EDIT through the settings to reach tap tempo.</p>
   </div>
   <div class="page" id="pitchTab" hidden></div>
   <div class="page" id="inputTab" hidden></div>

@@ -8,7 +8,9 @@
 | [Meter](Rastouille-meter.uf2) | Untrimmed input readings and fixed output levels for calibration. No EOR pulses. |
 | [J1 looper](../../../rastouille-j/hardware/looper/README.md) | Separate application for joystick centring, cap hold, recording and gesture slots. Use 68 Ω at Core R1. |
 
-## Playing
+## Playing the archived S7.5 images
+
+For current builds, follow the [S7.8 controls](../../firmware/eco/README.md#playing-either-performance-image). The current firmware uses a visual picker and reserves holding a channel and clicking EDIT for per-channel mute.
 
 Power up with EDIT released. Wait for the SPI check. Hold EDIT alone for 0.8 s to arm or mute and release before repeating. The startup check requests zero on all four channels and verifies the bipolar range before enabling the DAC. Mute commands nominal midscale. A high-impedance disconnect requires external equipment.
 

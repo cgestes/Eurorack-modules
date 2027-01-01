@@ -71,6 +71,8 @@ button,select,input{accent-color:#363d37}
 #encoder.pressed .face{transform:translateY(.25px)}
 #panel [data-mode] .sel{visibility:hidden}
 #panel [data-mode].selected .sel{visibility:visible}
+#panel [data-mode].muted text{fill:#ff917c}
+#panel [data-mode].muted .rim{stroke:#ff917c}
 #panel [data-mode].pressed .rim{fill:#ffcb6e}
 #panel [data-mode].pressed .button-cap{fill:#945807}
 @media(max-width:1010px){.patch .route{font-size:11px}}
@@ -244,7 +246,7 @@ html.forgePanel,html.forgePanel body{margin:0;width:100%;height:100%;overflow:hi
 <div class="patch keys"><span></span><span>Trigger</span><span>Hit</span><span>Start</span><span>CV in</span><span style="text-align:right">CV route</span></div>
 <div id="matrix"></div>
 <div class="help" id="tip"></div>
-<div class="help"><b>EDIT</b> &nbsp; Push twice for Shape in LFO, AD or PING. Turn to choose. Hold EDIT to go home, then turn for amount.</div>
+<div class="help"><b>EDIT</b> &nbsp; Tap a channel twice to browse modes. Tap again to browse shapes. Turn EDIT to choose and press to apply. Hold a number and click EDIT to mute or unmute.</div>
 <div class="help"><b>Listen</b> &nbsp; Preview oscillators follow quantized outputs. 0 V is C3. Hold pauses playback and mutes the preview.</div>
 <div class="help"><b>Keys</b> &nbsp; Press 1–4 to select. Enter advances EDIT, arrows turn it and Esc goes home. Hold 1–4 and use arrows to change shape directly.</div>
 
@@ -283,6 +285,7 @@ function routeText(i){
  const depth=read(i,7);
  return (read(i,5)+1)+'→'+names[read(i,6)]+' '+(depth>0?'+':'')+depth+'%';
 }
+const pickName=(m,k)=>m===2?(k?k+(k===1?' step':' steps'):'Free'):m===4?(k?'Hold':'Live'):shapesFor(m)[k];
 function showSetting(){
  const i=selected(),mode=read(i,3),f=field();
  const trigger=env(i)?[mode===3?'Cycle':'Jack','End of rise','End of fall'][read(i,4)]:(read(i,9)?'Reset':'Sync');
@@ -292,11 +295,17 @@ function showSetting(){
    : [[soundName[mode],setting(i)],['CV in',read(i,5)+1],['Target',names[read(i,6)]],['Depth',read(i,7)+'%'],[env(i)?'Link':'Trigger',trigger]];
  if(mode===0||env(i))fields.splice(1,0,['Shape',shapesFor(mode)[model]]);
  const pf=read(i,25);
- const [title,value]=pf>=0?[pitchFields[pf],[scales[read(i,15)],notes[read(i,16)],signed(read(i,17)),signed(read(i,18)),read(i,19)+'¢',read(i,20)+' ms'][pf]]:f<0&&model ? [shapesFor(mode)[model],valueFor(mode,model,read(i,14))] : fields[Math.max(0,f)];
- const label='CH '+(i+1)+' · '+modes[mode]+' · '+title+' '+value;
+ const [title,value]=read(0,35)?['Quantizer',read(i,15)?'ON · '+scales[read(i,15)]:'OFF']:
+   pf>=0?[pitchFields[pf],[scales[read(i,15)],notes[read(i,16)],signed(read(i,17)),signed(read(i,18)),read(i,19)+'¢',read(i,20)+' ms'][pf]]:f<0&&model ? [shapesFor(mode)[model],valueFor(mode,model,read(i,14))] : fields[Math.max(0,f)];
+ const picking=read(0,30),draft=read(0,31),tapping=read(0,34);
+ const info=picking?modes[draft]+' / '+pickName(draft,read(0,32)):
+   tapping?'PING · Tap EDIT':modes[mode]+' · '+title+' '+value;
+ const label='CH '+(i+1)+(read(i,33)?' MUTE':'')+' · '+info;
  if($('#reading').textContent!==label)$('#reading').textContent=label;
- $('#encoder').setAttribute('aria-label','Edit channel '+(i+1)+' · '+title+' '+value+'. Arrow keys to turn, Enter to push, Escape to return.');
- const hint=f>=0?'Turn to adjust · Push for next · Hold for home':'1–4 select a channel · Q opens pitch settings';
+ $('#encoder').setAttribute('aria-label',label+'. Arrow keys to turn, Enter to push, Escape to return.');
+ const hint=read(0,35)?'Turn left for OFF or right for ON · Push for scale':
+   picking?'Turn to choose · Tap '+(i+1)+' to switch rows · Push to apply':
+   tapping?'Tap EDIT for tempo · Turn to exit':f>=0?'Turn to adjust · Push for next · Hold for home':'Tap a channel twice for mode and shape · Hold + click EDIT to mute';
  if($('#status').textContent!==hint)$('#status').textContent=hint;
 }
 const format=(v,n=1)=>(v<-.5*10**-n?'−':v>.5*10**-n?'+':'')+Math.abs(v).toFixed(n)+' V';
@@ -554,11 +563,13 @@ function attachEncoder(){
  const el=$('#encoder');
  let x0=0,y0=0, pos=0, moved=false, long=false, timer=null, pointer=null;
  const cancel=()=>{
+   wasm.encode(0,7);
    clearTimeout(timer);el.classList.remove('pressed');pointer=null;
  };
  el.onpointerdown=e=>{
     if(pointer!==null||e.button!==0)return;
     pointer=e.pointerId;el.setPointerCapture(pointer);
+    wasm.encode(0,6);
     e.preventDefault();el.focus({preventScroll:true});
     el.classList.add('pressed');x0=e.clientX;y0=e.clientY;pos=0;moved=long=false;
     timer=setTimeout(()=>{long=true;edit(0,2);el.classList.remove('pressed')},550);
@@ -567,6 +578,7 @@ function attachEncoder(){
     if(pointer!==e.pointerId||long)return;
     const steps=Math.round(travel(e.clientX-x0,y0-e.clientY)/7);
     if(steps!==pos){
+       if(!moved)wasm.encode(0,7);
        moved=true;clearTimeout(timer);el.classList.remove('pressed');
        edit(steps-pos);pos=steps;
     }
@@ -689,11 +701,12 @@ function livePitches(){
  for(const i of ids){
   const n=read(i,22),evt=read(i,24),b=$('#qn'+i);
   if(evt!==displayEvent[i]){displayEvent[i]=evt;glow[i]=now+100}
-  b.classList.toggle('note-on',now<glow[i]);
-  b.querySelector('b').textContent=read(i,15)?noteLabel(n):modes[read(i,3)];
+  const muted=read(i,33);
+  b.classList.toggle('note-on',!muted&&now<glow[i]);
+  b.querySelector('b').textContent=muted?'MUTE':read(i,15)?noteLabel(n):modes[read(i,3)];
   b.querySelector('span').textContent=format(value[i],3);
   b.title='Channel '+(i+1)+' · '+modes[read(i,3)]+' · '+notes[read(i,16)]+' '+scales[read(i,15)]+' · Input '+format(read(i,23)/1e4,3);
-  const led=$('#eor'+i);if(led)led.classList.toggle('note-pulse',now<glow[i]);
+  const led=$('#eor'+i);if(led)led.classList.toggle('note-pulse',!muted&&now<glow[i]);
  }
  const i=selected(),n=read(i,22);
  [...$('#qtone').children].forEach((b,k)=>b.classList.toggle('playing',n!==-128&&k===(n%12+12)%12));
@@ -710,7 +723,7 @@ function gainUpdate(){
  if(!audio)return;
  const t=audio.currentTime;
  master.gain.setTargetAtTime(listening&&!paused&&!document.hidden ? .06 : 0,t,.012);
- ids.forEach(i=>voiceGain[i].gain.setTargetAtTime(previewCV||read(i,15)?1:0,t,.006));
+ ids.forEach(i=>voiceGain[i].gain.setTargetAtTime(!read(i,33)&&(previewCV||read(i,15))?1:0,t,.006));
 }
 async function listen(){
  if(!window.AudioContext){
@@ -769,7 +782,8 @@ function refresh(){
     $('#hit'+i).textContent=mode===3?'Tap':'↑';
     $('#hit'+i).setAttribute('aria-label',(mode===3?'Ping ':'Pulse ')+(i+1));
     const key=$('[data-mode="'+i+'"]');
-    key.setAttribute('aria-label','Channel '+(i+1)+' · '+modes[mode]+' · select');
+    key.setAttribute('aria-label','Channel '+(i+1)+' · '+modes[mode]+(read(i,33)?' · muted':'')+' · select');
+    key.classList.toggle('muted',!!read(i,33));
     key.classList.toggle('selected',selected()===i);
     key.classList.toggle('pressed',!!(keys & (1<<i)));
     $('#tr'+i).selectedIndex=c.tr;
@@ -917,7 +931,7 @@ function plot(){
  showSetting();
  for(const i of ids){
    const brightness=Math.abs(value[i])*.17;
-   $('#led'+i).setAttribute('opacity',(stage?.active() && s7Panel ? .57 : .15)+brightness);
+    $('#led'+i).setAttribute('opacity',read(i,33)?0:(stage?.active() && s7Panel ? .57 : .15)+brightness);
  }
 }
 function hold(){paused=!paused;gainUpdate();$('#pause').textContent=paused?'▶ Run':'Ⅱ Hold';stage?.sync()}

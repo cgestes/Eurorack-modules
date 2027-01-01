@@ -82,7 +82,7 @@ static void gestures() {
     };
     auto turn=[&](int n){turnEncoder(keys,c,m,n);};
     poll(true);poll(false);poll(true);turn(Bounce);
-    assert(tapChannel(keys,c,m)==-1);
+    assert(muteKey(keys,m)==-1);
     poll(false);
     assert(c[0].mode==Ping && c[0].model()==Bounce);
     turn(1);

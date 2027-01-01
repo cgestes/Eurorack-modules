@@ -12,7 +12,7 @@ async function fit(page,width,height){
  await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
  const failed=await page.evaluate(()=>{
    const errors=[];
-   const check='#stageKeys button,#soundBank>*,#shortcuts button,#mode,#screenKey,#panel [role=slider],#panel [role=button]';
+   const check='#stageKeys button,#soundBank>*,#shortcuts button,#tiles:not([hidden]) button,#deck:not(.picking) #screenKey,#panel [role=slider],#panel [role=button]';
    for(const e of document.querySelectorAll(check)){
      const name=e.id||e.getAttribute('aria-label');
      const {x,y,right,bottom,width,height}=e.getBoundingClientRect();
@@ -75,6 +75,13 @@ async function fit(page,width,height){
      await send('Move',thumb,{...finger,x:finger.x+86});await send('End',thumb);await send('End');
      await p.waitForFunction(()=>keys===0&&channels[0].p[0]>.95);
      assert(await p.isVisible('#playingValue'));
+     const knob=await point(p.locator('#encoder'),3);
+     await send('Start',thumb);await send('Start',thumb,knob);
+     await send('End',thumb);await send('End');
+     await p.waitForFunction(()=>keys===0&&read(0,33)===1);
+     await send('Start',thumb);await send('Start',thumb,knob);
+     await send('End',knob);await send('End');
+     await p.waitForFunction(()=>keys===0&&read(0,33)===0);
      await session.detach();
    }
    await pot.press('Home');assert.equal(await p.evaluate(()=>channels[0].p[0]),0);
@@ -92,8 +99,33 @@ async function fit(page,width,height){
    await tap('#qall');
    await tap('#pitchPage');
    assert.deepEqual(await p.evaluate(()=>[read(3,15),read(0,25),$('#stageMenu').open]),[3,0,false]);
-   await p.selectOption('#mode',{label:'PING'});
-   assert.equal(await p.evaluate(()=>read(0,3)),3);
+   await tap('#modeKey');
+   await tap('#modeTiles [aria-label="PING"]');
+   await tap('#shapeTiles [aria-label="Bounce"]');
+   assert.deepEqual(await p.evaluate(()=>[read(0,3),read(0,30),read(0,31),read(0,32)]),[4,2,3,4]);
+   for(const [w,h] of sizes)await fit(p,w,h);
+   await fit(p,844,390);
+   await tap('#applyPick');
+   assert.deepEqual(await p.evaluate(()=>[read(0,3),read(0,13),read(0,30)]),[3,4,0]);
+   const ch='#panel [data-mode="0"]';
+   await tap(ch);await tap(ch);
+   assert.equal(await p.evaluate(()=>read(0,30)),1);
+   await tap(ch);
+   await p.locator('#encoder').press('ArrowLeft');
+   assert.deepEqual(await p.evaluate(()=>[read(0,30),read(0,32),read(0,13)]),[2,3,4]);
+   await tap('#cancelPick');
+   assert.deepEqual(await p.evaluate(()=>[read(0,30),read(0,13)]),[0,4]);
+   await p.keyboard.down('1');await tap('#encoder');await p.keyboard.up('1');
+   await p.waitForFunction(()=>read(0,27)===0);
+   assert.deepEqual(await p.evaluate(()=>[read(0,33),read(0,26),field(),$('#qn0 b').textContent]),[1,0,-1,'MUTE']);
+   await p.keyboard.down('1');await p.keyboard.press('Enter');await p.keyboard.up('1');
+   assert.equal(await p.evaluate(()=>read(0,33)),0);
+   await p.keyboard.down('1');await p.waitForTimeout(600);await p.keyboard.up('1');
+   assert.equal(await p.evaluate(()=>read(0,35)),1);
+   await p.keyboard.press('ArrowLeft');
+   assert.equal(await p.evaluate(()=>read(0,15)),0);
+   await p.keyboard.press('ArrowRight');await p.keyboard.press('Enter');
+   assert.deepEqual(await p.evaluate(()=>[read(0,15),read(0,25)]),[3,0]);
    await tap('#prevPatch');
    if(!safari){
      const rms=()=>p.evaluate(async()=>{
@@ -143,6 +175,6 @@ async function fit(page,width,height){
    await tap('#stageMore');await tap('#toggleX');await tap('#closeMenu');
    assert.equal(await p.locator('#panel [data-i]').count(),12);
    assert.deepEqual(errors,[]);
-   console.log((safari?'WebKit':'Chrome')+' fullscreen passed. Rotation, sizing, LCD, patch, CV, pitch, X, exit and fallback.');
+   console.log((safari?'WebKit':'Chrome')+' fullscreen passed. Rotation, sizing, LCD, picker, mute, quantizer, patch, CV, X, exit and fallback.');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exit(1)});

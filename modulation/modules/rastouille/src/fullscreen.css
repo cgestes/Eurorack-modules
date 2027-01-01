@@ -90,10 +90,18 @@
 #playingValue{color:var(--mint)}
 #shortcuts{justify-content:center;gap:2%;height:clamp(32px,6.1cqh,61px)}
 #shortcuts>*{flex:1;min-width:0}
-#shortcuts #modeKey{position:relative;display:flex}
+#shortcuts #modeKey{color:var(--mint);flex:1.55}
+#shortcuts #applyPick{color:var(--black);background:var(--gold);border-color:var(--gold)}
+#deck #tiles{position:absolute;z-index:2;pointer-events:none}
+#tiles>div{display:flex;position:absolute;left:3.125%;width:93.75%;height:30.2%}
+#modeTiles{top:19%}
+#shapeTiles{top:50.5%}
+#stage #tiles button{pointer-events:auto;flex:1;min-width:0;background:transparent;border:0;padding:0;cursor:pointer}
+#stage #tiles button:hover{outline:2px solid white;outline-offset:-2px}
+#stage #deck.picking #screenKey:after{display:none}
+#stage #deck.picking #screenKey{cursor:default}
 #shortcuts button,#shortcuts select{font-size:var(--small);padding:0 3px;white-space:nowrap;letter-spacing:.03em}
 #shortcuts button,#shortcuts label,#shortcuts select{height:100%;width:100%}
-#shortcuts select{color:var(--mint);text-align:center;text-align-last:center}
 #shortcuts #pause{color:var(--gold)}
 #shortcuts #pause[aria-pressed=true]{color:#25241d}
 #stage dialog{

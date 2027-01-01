@@ -85,13 +85,15 @@ int main() {
         assert(v.period==3200);
         c[0].resetOnly=true;
     }
-    Press buttons[4];
     m.edit(0,-1);
     c[0].mode=Ping;
-    for (int i=0;i<50;++i) buttons[0].poll(0,c[0],true,m);
-    assert(tapChannel(buttons,c,m)==0);
-    for (int i=0;i<50;++i) buttons[0].poll(0,c[0],false,m);
-    assert(c[0].mode==Ping && tapChannel(buttons,c,m)==-1);
+    unsigned taps=0;
+    for (int f=0;f<=lastField(c,0)+1;f++) pushEncoder(-1,c,m,taps);
+    assert(m.editor.tapping && !taps);
+    pushEncoder(-1,c,m,taps);
+    assert(taps==1 && !c[0].muted);
+    m.rotate(c,1);
+    assert(!m.editor.tapping && m.editor.field<0);
     Snapshot s;
     for (int i=0; i<4; ++i) {
         s.controls[i]={{.5f,.5f,.5f},0,Ping,Shape,i?EndRise:Jack};

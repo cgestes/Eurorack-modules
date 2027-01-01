@@ -7,15 +7,35 @@ struct Monitor {
     float anchor[4][3] = {};
     int channel = -1, knob = -1;
     unsigned remaining = 0;
+    int lastTap = -1;
     Editor editor;
     void home() {
         editor.home();
+        lastTap=-1;
         channel = knob = -1;
         remaining = 0;
     }
+    void browse(int i, const Controls &c) {
+        home();
+        editor.select(i);
+        editor.picker.chooseMode(c.mode,c);
+        editor.quickMs=6000;
+    }
+    void pitch(int i, int field=QScale) {
+        home();
+        editor.select(i);
+        editor.field=field;
+    }
     void rotate(Controls *channels, int detents) {
         if (detents) {
+            lastTap=-1;
             auto &c=channels[editor.selected];
+            if (editor.tapping) { home(); return; }
+            if (editor.picker.row) {
+                editor.picker.turn(detents,c);
+                editor.quickMs=6000;
+                return;
+            }
             if (c.model() && editor.field<0) {
                 auto &a=c.bank().amount[c.model()];
                 // Discrete controls move one count per detent. Store a
@@ -34,7 +54,13 @@ struct Monitor {
             editor.turn(channels,detents);
         }
     }
-    void click(const Controls *channels) {
+    void click(Controls *channels) {
+        lastTap=-1;
+        if (editor.picker.row) {
+            editor.picker.apply(channels,editor.selected);
+            home();
+            return;
+        }
         channel = knob = -1;
         editor.click(channels);
     }
@@ -44,6 +70,7 @@ struct Monitor {
         s.editor=editor;
     }
     void edit(int i, int j) {
+        lastTap=-1;
         editor.select(i);
         channel = i;
         knob = j;
@@ -55,7 +82,7 @@ struct Monitor {
             if (__builtin_fabsf(anchor[i][j]-c.pot[j]) > .012f) {
                 anchor[i][j] = c.pot[j];
                 // Keep explicit menu edits on the chosen channel while playing.
-                if (editor.field < 0 || editor.quickMs) edit(i,j);
+                if (!editor.picker.row && !editor.tapping && (editor.field < 0 || editor.quickMs)) edit(i,j);
             }
         }
     }
@@ -68,7 +95,7 @@ struct Monitor {
 struct Press {
     unsigned stable = 0, held = 0;
     bool choosing=false;
-    bool down = false, routed = false, chord = false, repeat = false;
+    bool down = false, routed = false, chord = false, repeat = false, consumed = false;
     float start[3] = {};
     int moved = 0;
     void poll(int i, Controls &c, bool active, Monitor &m) {  // 1 kHz
@@ -78,21 +105,26 @@ struct Press {
             down = active;
             if (down) {
                 for (int j=0; j<3; ++j) start[j] = c.pot[j];
-                repeat = m.channel==i && m.knob==-1;
-                choosing = routed = chord = false;
+                repeat = m.lastTap==i;
+                choosing = routed = chord = consumed = false;
                 held = 0;
-                m.edit(i,-1);
-            } else if (repeat && !routed && !chord && !choosing && held < 400) {
-                c.mode = Mode((c.mode+1)%ModeCount);
-#ifdef RASTOUILLE_ENV10
-                c.wide = false;  // Require an explicit selection on each mode change.
-#endif
-                m.edit(i,-1);
+                if (m.editor.selected!=i || !m.editor.picker.row) m.edit(i,-1);
+            } else if (choosing && m.editor.selected==i) {
+                m.edit(i,c.hasShapes() ? -2 : -1);
+            } else if (!routed && !chord && !consumed && m.editor.selected==i) {
+                auto &p=m.editor.picker;
+                if (held>=500) m.pitch(i,QEnable);
+                else if (p.row) {
+                    p.row=p.row==Picker::Modes ? Picker::Shapes : Picker::Modes;
+                    m.editor.quickMs=6000;
+                } else if (repeat) m.browse(i,c);
+                else m.lastTap=i;
             }
         }
-        if (down && !chord) {
-            if (held < 400) ++held;
-            if (choosing) { m.edit(i,-2); return; }
+        if (down && !chord && !consumed) {
+            if (held < 500) ++held;
+            if (m.editor.picker.row) return;
+            if (choosing) { m.edit(i,Snapshot::LiveShape); return; }
             if (!routed) {
                 m.edit(i,-1);
                 for (int j=0; j<3; ++j) {
@@ -116,28 +148,50 @@ inline void turnEncoder(Press *keys, Controls *c, Monitor &m, int steps) {
     if (!steps) return;
     int i=m.editor.selected;
     auto &key=keys[i];
-    if (key.down && !key.chord && !key.routed && c[i].hasShapes()) {
+    if (key.down && !key.chord && !key.routed && !key.consumed && !m.editor.picker.row) {
         key.choosing=true;
-        c[i].bank().index=wrap(c[i].model()+steps,shapeCount);
-        m.edit(i,-2);
-    } else m.rotate(c,steps);
+        Picker live;
+        live.chooseMode(c[i].mode,c[i]);
+        live.row=Picker::Shapes;
+        live.turn(steps,c[i]);
+        live.apply(c,i);
+        m.edit(i,Snapshot::LiveShape);
+    } else {
+        if (key.down && m.editor.picker.row) key.consumed=true;
+        m.rotate(c,steps);
+    }
 }
 
-// A held PING key turns an EDIT click into a local ping, without changing mode.
-inline int tapChannel(Press *keys, const Controls *c, Monitor &m) {
+// Remember the held key on EDIT down. A player can release either finger
+// first. A route, link or shape gesture must not also mute the channel.
+inline int muteKey(Press *keys, const Monitor &m) {
     int i=m.editor.selected;
-    auto &key=keys[i];
-    if (c[i].mode!=Ping || !key.down || key.chord || key.routed || key.choosing) return -1;
-    key.repeat=false;
-    m.edit(i,-1);
+    if (!keys[i].down || keys[i].chord || keys[i].routed || keys[i].choosing) return -1;
+    for (int j=0;j<4;j++) if (i!=j && keys[j].down) return -1;
+    keys[i].consumed=true;
     return i;
+}
+
+inline void pushEncoder(int mute, Controls *c, Monitor &m, unsigned &taps) {
+    auto &e=m.editor;
+    int i=e.selected;
+    if (mute>=0) {
+        c[mute].muted=!c[mute].muted;
+        m.home();
+        e.select(mute);
+    } else if (e.tapping) {
+        taps|=1u<<i;
+    } else if (c[i].mode==Ping && e.field==lastField(c,i)) {
+        m.home();
+        e.tapping=true;
+    } else m.click(c);
 }
 
 inline void updateLinks(Press *keys, Controls *c, Monitor &m) {
     for (int i=1; i<4; ++i) {
         auto &a = keys[i-1], &b = keys[i];
         if (!canLink(c,i)) c[i].link = Jack;
-        else if (a.down && b.down && !a.chord && !b.chord && !a.routed && !b.routed && !a.choosing && !b.choosing) {
+        else if (a.down && b.down && !a.chord && !b.chord && !a.routed && !b.routed && !a.choosing && !b.choosing && !a.consumed && !b.consumed) {
             a.chord = b.chord = true;
             c[i].link = Link((c[i].link+1)%3);
             m.edit(i,-1);

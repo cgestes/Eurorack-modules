@@ -16,6 +16,7 @@ struct Trace {
     }
 };
 struct Snapshot {
+    static constexpr int LiveShape = -3; // Held channel + EDIT, no pending change.
     Trace traces[4];
     Controls controls[4];
     int division[4] = {-1,-1,-1,-1};
@@ -197,6 +198,86 @@ struct Screen {
         }
     }
     static constexpr const char *modes[] = {"LFO","AD","RND","PING","CV"};
+    // Draw recognisable examples with local oscillators. Neither browsing nor
+    // LCD refresh may advance a playing voice or its random sequence.
+    void icon(int x,int y,int w,Mode mode,int index,uint16_t color) {
+        Motion osc{127};
+        EnvelopeShape env{84};
+        ShapeSet bank;
+        if (index>=0 && (mode==Wave || isEnvelope(mode))) bank.index=index;
+        osc.from=-.8f; osc.to=.9f;
+        env.skew=.92f; env.weight=.64f;
+        const int steps[]={4,14,7,18,11,3,13};
+        int previous=0;
+        for (int k=0;k<w;k++) {
+            float t=float(k)/(w-1);
+            int h;
+            if (mode==Random) {
+                const int count=index ? index : 7;
+                h=steps[(k*count/w)%7];
+            }
+            else if (mode==Processor) h=index ? 2+5*(k*4/w) : int(2+16*t);
+            else if (mode==Wave) {
+                float val=osc.tick(t,.33333f,0,bank,false);
+                h=int(10+9*val);
+            } else if (mode==Ping && index<0) h=int(18*env.render(wrapUnit(t*2),.23f,0,ShapeSet{}));
+            else h=int(18*env.render(t,.31f,50,bank));
+            if (!k) previous=h;
+            int a=h>previous?h:previous, b=h<previous?h:previous;
+            rect(x+k,y+19-a,1,a-b+2,color);
+            previous=h;
+        }
+    }
+    void tile(int x,int y,int w,const char *name,Mode mode,int shape,bool chosen,bool focus) {
+        const auto color=colors[mode],bg=rgb(0x132229);
+        const uint16_t pen=chosen&&focus ? ink : color;
+        rect(x,y,w,48,chosen ? color : bg);
+        if (chosen && !focus) rect(x+2,y+2,w-4,44,ink);
+        icon(x+6,y+4,w-12,mode,shape,pen);
+        int n=0;
+        while (name[n]) ++n;
+        text(x+(w-12*n+2)/2,y+29,name,2,chosen ? pen : white);
+    }
+    void drawPicker(const Snapshot &s, bool live=false) {
+        auto p=s.editor.picker;
+        const int i=s.editor.selected;
+        if (live) {
+            p.chooseMode(s.controls[i].mode,s.controls[i]);
+            p.row=Picker::Shapes;
+        }
+        const uint16_t color=colors[p.mode];
+        const bool top=p.row==Picker::Modes;
+        Label title,option,hint;
+        title.number(i+1).put(' ').add(top ? "MODE" : p.rowName());
+        text(14,15,title.text,2,color);
+        option.add(modes[p.mode]).add(" - ");
+        if (p.mode==Processor) option.add(p.shape ? "HOLD" : "LIVE");
+        else if (p.mode==Random) {
+            if (p.shape) option.number(p.shape).add(p.shape==1 ? " STEP" : " STEPS"); else option.add("FREE");
+        } else option.add((p.mode==Wave ? oscNames : envNames)[p.shape]);
+        right(305,15,option,2,white);
+        for (int k=0;k<ModeCount;k++)
+            tile(11+k*60,35,58,modes[k],Mode(k),k==Ping ? -1 : 0,k==p.mode,top);
+        // The random loop row is a five-position window around the draft.
+        const int count=p.mode==Random ? 5 : p.options(), step=300/count;
+        for (int k=0;k<count;k++) {
+            const int pos=p.mode==Random ? wrap(p.shape+k-2,p.options()) : k;
+            Label label;
+            if (p.mode==Random) {
+                if (pos) label.number(pos); else label.add("FREE");
+            } else if (p.mode==Processor) label.add(pos ? "HOLD" : "LIVE");
+            else label.add(pos ? (p.mode==Wave ? oscShort : envShort)[pos] : "STD");
+            tile(11+k*step,89,step-2,label.text,p.mode,pos,pos==p.shape,!top);
+        }
+        if (live) {
+            text(15,145,"LIVE",2,color);
+            text(127,145,"RELEASE TO EXIT",2,white);
+            return;
+        }
+        hint.add("TAP ").number(i+1).put(' ').add(top ? p.rowName() : "MODE");
+        text(15,145,hint.text,2,color);
+        text(187,145,"PUSH APPLY",2,white);
+    }
     static constexpr const char *target[] = {"RATE","SHAPE","LEVEL"};
 
     void drawPitch(const Snapshot &s,int i,int field) {
@@ -228,6 +309,7 @@ struct Screen {
             if(k==q.root) rect(x,125,21,3,color);
         }
         switch(field) {
+        case QEnable: detail.add(q.scale ? "LEFT OFF   PUSH SCALE" : "Q OFF   RIGHT ON");break;
         case QScale: detail.add("SCALE  ").add(scaleNames[q.scale]);break;
         case QRoot: detail.add("ROOT  ").add(noteNames[q.root]);break;
         case QOctave: detail.add("OCTAVE  ").signedNumber(q.octave);break;
@@ -247,7 +329,7 @@ struct Screen {
         const auto &e = s.editor;
         int i = e.selected;
         const Controls &c = s.controls[i];
-        if(e.field>=QScale) {drawPitch(s,i,e.field);return;}
+        if(e.field>=QEnable) {drawPitch(s,i,e.field);return;}
         uint16_t color = colors[c.mode];
         Label title;
         title.number(i+1).put(' ').add(modes[c.mode]);
@@ -318,7 +400,7 @@ struct Screen {
             }
 #endif
         } else if (c.mode==Ping) {
-            text(21,149,"HOLD KEY + TAP EDIT",2,gray);
+            text(21,149,"NEXT AFTER DEPTH  TAP",2,gray);
         } else {
             text(21,149,"PUSH NEXT   HOLD HOME",2,gray);
         }
@@ -326,6 +408,17 @@ struct Screen {
 
     void draw(const Snapshot &s) {
         rect(0,0,width,height,ink);
+        if (s.editor.picker.row) { drawPicker(s); return; }
+        if (s.focus>=0 && s.knob==Snapshot::LiveShape) { drawPicker(s,true); return; }
+        if (s.editor.tapping) {
+            int i=s.editor.selected;
+            Label title;
+            text(22,20,title.number(i+1).add(" PING").text,3,colors[Ping]);
+            right(298,20,pace(s.controls[i],s.division[i]),3,white);
+            graph(i,40,78,2,25,colors[Ping]);
+            text(22,128,"TAP EDIT   TURN TO EXIT",2,white);
+            return;
+        }
         if (s.editor.field>=0) { drawEditor(s); return; }
         if (s.focus < 0) {
             for (int i=0; i<4; ++i) {
@@ -338,8 +431,18 @@ struct Screen {
                 text(23,y+11,id,3,ink);
                 if (i==s.editor.selected)
                     for (int k=0;k<6;++k) rect(8+k,y+15+k,1,13-2*k,white);
-                const char *tag=c.model()?c.shortName():modes[c.mode];
-                text(49,y+11,tag,(c.mode==Ping || c.model())?2:3,color,21);
+                if (c.muted) {
+                    rect(18,y+8,25,28,rgb(0x334049));
+                    text(23,y+11,id,3,gray);
+                    text(49,y+14,modes[c.mode],2,gray);
+                    rect(117,y+21,120,1,gray);
+                    text(254,y+14,"MUTE",2,colors[Envelope]);
+                    continue;
+                }
+                if (c.model()) {
+                    text(49,y+5,modes[c.mode],2,color);
+                    text(49,y+23,c.shortName(),2,white,c.wideModulation()?9:14);
+                } else text(49,y+11,modes[c.mode],c.mode==Ping?2:3,color,21);
                 if ((c.mode==Wave || c.mode==Random) && c.resetOnly) text(104,y+14,"R",2,white);
                 if (c.link != Jack) {
                     int d = c.link==EndRise ? -1 : 1;
@@ -350,6 +453,7 @@ struct Screen {
                     }
                 }
                 if (c.wideModulation()) text(49,y+33,"+/-10V",1,color);
+                if (c.pitch.scale) text(240,y+5,"Q",1,color);
                 graph(i,117,y+21,1,15,color);
                 auto time = c.pitch.scale ? Label{}.pitch(s.notes[i]) : pace(c,s.division[i]);
                 int size = time.n>3 ? 2 : 3;
@@ -359,6 +463,21 @@ struct Screen {
         }
         int i = s.focus;
         auto &c = s.controls[i];
+        if (s.knob==-1) {
+            Label hint;
+            text(22,18,hint.number(i+1).put(' ').add(modes[c.mode]).text,3,colors[c.mode]);
+            Label shape;
+            if (c.muted) shape.add("MUTE");
+            else if (c.hasShapes()) shape.add(c.modelName());
+            else if (c.mode==Processor) shape.add(c.hold?"HOLD":"LIVE");
+            else if (c.loop) shape.number(c.loop).add(c.loop==1 ? " STEP" : " STEPS"); else shape.add("FREE");
+            right(298,18,shape,2,white);
+            graph(i,40,74,2,24,colors[c.mode]);
+            text(22,114,"TAP AGAIN  MODE + SHAPE",2,white);
+            Label hold;
+            text(22,140,hold.add("HOLD ").number(i+1).add("  Q   +EDIT MUTE").text,2,gray);
+            return;
+        }
         if(c.pitch.scale && s.knob!=-2) {drawPitch(s,i,-1);return;}
         auto p = effective(c);
         auto color = colors[c.mode];
@@ -380,7 +499,7 @@ struct Screen {
                 graph(i+j,40,row,2,12,tint);
             }
         } else graph(i,40,67,2,24,color);
-        if (s.knob==-2 || (c.model() && s.knob==-1)) {
+        if (s.knob==-2) {
             int amount=c.bank().value();
             detail.add(c.modelName());
             if (c.model()) {

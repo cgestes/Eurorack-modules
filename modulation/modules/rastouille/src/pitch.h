@@ -19,6 +19,11 @@ inline int glideTime(float knob) { return int(500*knob*knob+.5f); }
 struct Pitch {
     int scale=Bypass, root=0, octave=0, degree=0, hysteresis=4, delayMs=1;
     unsigned custom=masks[Major];
+    int savedScale=Chromatic;
+    void setScale(int next) {
+        if (!next && scale) savedScale=scale;
+        scale=next;
+    }
     unsigned mask() const { return scale==Custom ? custom : masks[scale]; }
     bool allows(int n) const { return (mask() >> chroma(n-root)) & 1; }
     void toggle(int n) {

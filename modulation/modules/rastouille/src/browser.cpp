@@ -6,6 +6,7 @@ static Snapshot block;
 static auto &control = block.controls;
 static Monitor monitor;
 static Press buttons[4];
+static int mute=-1;
 static float inputs[4], lastOut[4];
 static unsigned samples, taps, events[4];
 
@@ -29,6 +30,7 @@ void setMod(int i,float knob,int source) {
 }
 // Focus loss cancels a held shortcut without treating it as a tap.
 void cancelKeys() {
+    mute=-1;
     for (auto &b : buttons) b = Press{};
 }
 void init() {
@@ -75,8 +77,6 @@ void elapsed(unsigned ms, unsigned keys) {
         monitor.tick();
         for (int i=0; i<4; ++i) {
             buttons[i].poll(i,control[i],keys & (1u<<i),monitor);
-            // The player has a mode selector. Rapid taps must preserve the voice.
-            buttons[i].repeat=false;
         }
         updateLinks(buttons,control,monitor);
     }
@@ -94,14 +94,14 @@ void pitchControl(int i,int command,int value) {
     auto &c=control[i];
     auto &q=c.pitch;
     switch(command) {
-        case 0: q.scale=wrap(value,ScaleCount); break;
+        case 0: q.setScale(wrap(value,ScaleCount)); break;
         case 1: q.root=wrap(value,12); break;
         case 2: q.octave=bound(value,-4,4); break;
         case 3: q.degree=bound(value,-12,12); break;
         case 4: q.hysteresis=bound(value,0,25); break;
         case 5: q.delayMs=bound(value,0,5); break;
         case 6: q.toggle(value); break;
-        case 7: monitor.home(); monitor.editor.select(i); monitor.editor.field=QScale; return;
+        case 7: monitor.pitch(i); return;
         case 8: monitor.home(); monitor.editor.select(i); return;
         case 9:
             c.mode=Mode(wrap(value,ModeCount));
@@ -114,7 +114,7 @@ void pitchControl(int i,int command,int value) {
             break;
         case 11:
             for(auto &dst:control){
-                dst.pitch.scale=q.scale;dst.pitch.custom=q.custom;dst.pitch.root=q.root;
+                dst.pitch.setScale(q.scale);dst.pitch.custom=q.custom;dst.pitch.root=q.root;
             }
             break;
     }
@@ -127,11 +127,27 @@ void routePage(int i) {
 }
 void encode(int steps, int action) {
     if (action==1) {
-        int tapped=tapChannel(buttons,control,monitor);
-        if (tapped>=0) taps |= 1u<<tapped;
-        else monitor.click(control);
+        pushEncoder(mute>=0 ? mute : muteKey(buttons,monitor),control,monitor,taps);
+        mute=-1;
+    }
+    else if (action==6) mute=muteKey(buttons,monitor);
+    else if (action==7) {
+        if (mute>=0) buttons[mute].consumed=false;
+        mute=-1;
     }
     else if (action==2) monitor.home();
+    else if (action==3) monitor.browse(monitor.editor.selected,control[monitor.editor.selected]);
+    else if (action==4 || action==5) {
+        // A tap on an enlarged LCD picks an absolute position in the same draft.
+        auto &p=monitor.editor.picker;
+        if (!p.row) return;
+        if (action==4) p.chooseMode(Mode(wrap(steps,ModeCount)),control[monitor.editor.selected]);
+        else {
+            p.row=Picker::Shapes;
+            p.shape=wrap(steps,p.options());
+        }
+        monitor.editor.quickMs=6000;
+    }
     else turnEncoder(buttons,control,monitor,steps);
     routeAll();
 }
@@ -164,10 +180,16 @@ int state(int i, int key) {
         case 23: return int(voices[i].quant.input*10000);
         case 24: return events[i];
         case 25: return monitor.editor.field>=QScale ? monitor.editor.field-QScale : -1;
-        case 26: return voices[i].quant.gate>0;
+        case 26: return !c.muted && voices[i].quant.gate>0;
         case 27: return int(lastOut[i]*10000);
         case 28: return x.selected(i);
         case 29: return int(x.contribution(i)*10000);
+        case 30: return monitor.editor.picker.row;
+        case 31: return monitor.editor.picker.mode;
+        case 32: return monitor.editor.picker.shape;
+        case 33: return c.muted;
+        case 34: return monitor.editor.tapping;
+        case 35: return monitor.editor.field==QEnable;
         default: return -1;
     }
 }
@@ -184,8 +206,9 @@ float sample(int i, int pulse) {
     taps &= ~(1u<<i);
     bool edge = inputEdge(i,control,voices,jack);
     float value = voices[i].tick(control[i],edge,jack);
+    if (control[i].muted) value=0;
     lastOut[i]=value;
-    if (voices[i].quant.changed) ++events[i];
+    if (!control[i].muted && voices[i].quant.changed) ++events[i];
     block.traces[i].add(value,control[i].pitch.scale ? voices[i].quant.changed : edge);
     if (i == 3 && ++samples == samplesPerColumn) {
         screen.push(block);

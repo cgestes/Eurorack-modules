@@ -1,6 +1,6 @@
 # RAS-CORE S7.8 · Raspberry Pi Pico 2
 
-The five S7.8 builds are byte-identical to their S7.7 equivalents. The resistor changes affect physical detection. Pair S7.8 Controls with J1.2 even though the digital interface is unchanged.
+Pair S7.8 Controls with J1.2. The resistor changes affect physical detection. Both S7.8 performance images below use the visual mode and shape picker. Older images use different gestures.
 
 **Use these images only with U10 DAC80504RTET.** Keep output cables unplugged for installation and first power-up. Archived S7.5 binaries write 0xFFFF to register 9, which addresses a live output on this DAC. Flash the matching diagnostic first and scope all four jacks before patching. A Pico reboot alone does not reset a separately powered converter.
 
@@ -9,16 +9,26 @@ The five S7.8 builds are byte-identical to their S7.7 equivalents. The resistor 
 | [Diagnostic](Rastouille-S7.8-diagnostic.uf2) | Check inputs, controls and outputs. OUT1/3 use 0 to +10 V and OUT2/4 use ±5 V. |
 | [Meter](Rastouille-S7.8-meter.uf2) | Untrimmed ±4 V calibration points on all four jacks. |
 | **[ENV10 performance](Rastouille-S7.8-env10.uf2)** | Recommended for AD and PING at 0–10 V alongside LFO, Random and CV at ±5 V on any jack. LFO and Random can also use ±10 V. Nominal coefficients. |
-| [Original performance](Rastouille-S7.8-performance.uf2) | Four bipolar lanes with signed envelope LEVEL, nominal coefficients. |
+| [Bipolar performance](Rastouille-S7.8-performance.uf2) | Four bipolar lanes with signed envelope LEVEL, nominal coefficients. |
 | [J1 looper](Rastouille-S7.8-J1-looper.uf2) | Joystick control and recording, four bipolar outputs. Flash this on the Core. J1 is passive. |
 
 Choose one UF2 at a time. Use the Pico 2 BOOTSEL drive. Leave the external circuit unpowered and disconnected when flashing a loose Pico. For board-specific calibration, use the [meter procedure](../../hardware/performance/README.md) with the images above. Add `-DRASTOUILLE_ECO=ON` to **every** CMake configuration for this board. Use a new build tree and the measured trims for that Core. Never substitute the S7.5 binaries linked in older guides.
 
 The shared [driver](../../hardware/bench/protocol.h) identifies the converter before configuration. The S7.8 build verifies resolution, channels, midscale strap, gain, reference status, startup codes and synchronous mode. It updates all four outputs together. Register checks cannot verify physical reset transients or the analog rails.
 
+## Playing either performance image
+
+- Hold EDIT alone from the overview for 0.8 s to arm or mute all outputs. In a menu the same hold goes home. Release EDIT before arming.
+- Tap a number to select a lane, then again to open the [visual picker](../../README.md#choosing-a-mode-and-shape). Turn EDIT to browse. Tap the same number to alternate rows. Press EDIT to apply. Hold EDIT to cancel, or wait six seconds. The live shortcut is to hold the number and turn EDIT.
+- **Hold a number and click EDIT** to mute or restore just that lane. This requests 0 V at OUT and on its internal CV feed and silences EOR. Timing and links keep running.
+- Hold a number alone for half a second and release for the quantizer. Turn left to bypass or right to restore the scale. Push while enabled to edit the scale and root.
+- In PING press EDIT through the settings to TAP EDIT. Tap EDIT twice and turn to leave. Hold a number and move a pot for CV routing. Press adjacent envelope keys together to change the link.
+
+Presets belong to the browser. The module starts globally muted with no individual mutes or saved edits.
+
 ## Playing ENV10
 
-Hold EDIT alone for 0.8 seconds to arm or mute. Tap a lane to focus it, then tap it again to cycle modes. Each lane selects its own range. OUT1 through OUT4 can all be envelopes at the same time. The odd/even jack assignment applies only in Diagnostic.
+Each lane selects its own range. OUT1 through OUT4 can all be envelopes at the same time. The odd/even jack assignment applies only in Diagnostic.
 
 - AD and PING have a unipolar LEVEL control. With pitch processing and LEVEL modulation off, the left stop gives zero, centre gives a +5 V peak and full clockwise gives +10 V. The display shows the requested peak when the control moves. A PING needs two clock edges to learn its period. Inactive envelopes stay at zero even with pitch transpose.
 - LFO, Random and CV keep the signed LEVEL control, with centre off. The separate joystick looper stays bipolar. EOR pulses keep their original 0–5 V range.

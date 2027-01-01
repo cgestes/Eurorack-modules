@@ -33,6 +33,8 @@ struct Instrument {
     Monitor monitor{};
     Press keys[4]{};
     EncoderSwitch edit{};
+    int mute = -1;
+    bool blockArm = false;
     s7::ArmSwitch arm{};
     Quadrature encoder{};
     Expander extra{};
@@ -91,21 +93,32 @@ struct Instrument {
             if (released < 15)
                 return;
         }
+#ifdef METER
+        // The meter has no editor. Its keys select reference voltages.
+        edit.poll(pressed);
+        arm.update(edit.down,!in.canArm());
+#else
+        bool wasDown=edit.down;
         auto action = edit.poll(pressed);
-        arm.update(edit.down, !in.canArm());
+        if (!wasDown && edit.down) {
+            const auto &e=monitor.editor;
+            // Remember where the press began. Going home after 550 ms must
+            // never turn the same press into a global toggle at 800 ms.
+            blockArm=e.field>=0 || e.picker.row || e.tapping;
+            mute=-1;
+        }
+        if (edit.down) {
+            if (mute<0) mute=muteKey(keys,monitor);
+            for (const auto &key : keys) if (key.down) blockArm=true;
+        }
+        arm.update(edit.down && !blockArm, !in.canArm());
         if (action == EncoderSwitch::Click) {
-            int tapped = tapChannel(keys, c, monitor);
-            int i = monitor.editor.selected;
-            if (tapped >= 0)
-                taps |= 1u << tapped;
-            else if (keys[i].down && c[i].mode == Processor) {
-                keys[i].repeat = false;
-                monitor.home();
-                monitor.editor.field = QScale;
-            } else
-                monitor.click(c);
-        } else if (action == EncoderSwitch::Home)
+            pushEncoder(mute, c, monitor, taps);
+            if (mute>=0) eor[mute]=lights[mute]=0;
+        }
+        else if (action == EncoderSwitch::Home)
             monitor.home();
+#endif
     }
     void begin(s7::Patch &patch, unsigned pins) {
         auto &c = block.controls;
@@ -132,6 +145,8 @@ struct Instrument {
         bool jack = pulse & (1u << i);
         bool edge = inputEdge(i, c, voice, jack);
         float y = voice[i].tick(c[i], edge, jack);
+        // Continue timing and link events. Silence the jack and CV normals.
+        if (c[i].muted) y=0;
         previous[i] = y;
         float corrected = (y - outputTrim[i].offset) * outputTrim[i].scale;
 #ifdef RASTOUILLE_ENV10
@@ -152,11 +167,12 @@ struct Instrument {
         bool event = isEnvelope(c[i].mode)                        ? voice[i].event == EndRise
                      : c[i].mode == Processor && c[i].pitch.scale ? voice[i].quant.changed
                                                                   : edge;
-        if (event)
+        if (c[i].muted) eor[i]=lights[i]=0;
+        else if (event)
             eor[i] = sampleRate / 200;
         else if (eor[i])
             --eor[i];
-        if (edge || event)
+        if (!c[i].muted && (edge || event))
             lights[i] = sampleRate / 16;
         else if (lights[i])
             --lights[i];

@@ -9,7 +9,8 @@ check() {
     "$tmp/check"
 }
 check -DRASTOUILLE_ECO -Ibench ../tests/dac80504.cpp
-for test in ../tests/env10.cpp performance/check.cpp; do
+check -DRASTOUILLE_ECO -I../src -Ibench -Iperformance ../tests/gestures.cpp
+for test in ../tests/env10.cpp performance/check.cpp ../tests/gestures.cpp; do
     check -DRASTOUILLE_ECO -DRASTOUILLE_ENV10 -I../src -Ibench -Iperformance "$test"
 done
 # Fit four different transfer curves with the actual board calibration tool.

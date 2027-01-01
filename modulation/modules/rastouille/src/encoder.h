@@ -33,7 +33,7 @@ enum Field { Performance, Variation, Source, Destination, Depth, Chain,
 #ifdef RASTOUILLE_ENV10
              OutputRange,
 #endif
-             QScale, QRoot, QOctave, QDegree, QHysteresis, QDelay };
+             QEnable, QScale, QRoot, QOctave, QDegree, QHysteresis, QDelay };
 inline int fieldRow(const Controls &c, int field) {
     return field - (field>Variation && !c.hasShapes());
 }
@@ -51,12 +51,48 @@ inline int lastField(const Controls *c, int i) {
     return hasInputSetting(c,i) ? Chain : Depth;
 }
 
+// A draft is separate from the playing controls. Crossing AD or PING while
+// browsing must not trigger an envelope, switch output range or break a link.
+struct Picker {
+    enum Row { Closed, Modes, Shapes };
+    Row row = Closed;
+    Mode mode = Wave;
+    int shape = 0;
+    int options() const { return mode==Random ? 17 : mode==Processor ? 2 : shapeCount; }
+    const char *rowName() const { return mode==Random ? "LOOP" : mode==Processor ? "INPUT" : "SHAPE"; }
+    void chooseMode(Mode next, const Controls &c) {
+        mode = next;
+        shape = mode==Wave ? c.osc.index : mode==Ping ? c.timed.index :
+                mode==Envelope ? c.ad.index : mode==Random ? c.loop : int(c.hold);
+        row = Modes;
+    }
+    void turn(int steps, const Controls &c) {
+        if (row==Shapes) shape=wrap(shape+steps,options());
+        else chooseMode(Mode(wrap(mode+steps,ModeCount)),c);
+    }
+    void apply(Controls *channels, int i) const {
+        auto &c=channels[i];
+        if (mode!=c.mode) {
+            c.mode=mode;
+#ifdef RASTOUILLE_ENV10
+            c.wide=false;
+#endif
+            for (int j=0;j<4;j++) if (!canLink(channels,j)) channels[j].link=Jack;
+        }
+        if (mode==Random) c.loop=shape;
+        else if (mode==Processor) c.hold=shape;
+        else c.bank().index=shape;
+    }
+};
+
 struct Editor {
     int selected = 0;
     int field = -1;
     unsigned quickMs = 0;
 
-    void home() { field = -1; quickMs = 0; }
+    Picker picker{};
+    bool tapping = false;
+    void home() { field = -1; quickMs = 0; picker.row=Picker::Closed; tapping=false; }
     void tick(unsigned ms=1) {
         if (quickMs && ms >= quickMs) home();
         else if (quickMs) quickMs -= ms;
@@ -67,7 +103,7 @@ struct Editor {
     }
     void click(const Controls *c) {
         quickMs = 0;
-        if (field>=QScale) {
+        if (field>=QEnable) {
             if (!c[selected].pitch.scale || ++field>(c[selected].mode==Processor && c[selected].hold ? QDelay : QHysteresis)) home();
             return;
         }
@@ -82,10 +118,14 @@ struct Editor {
             field = Performance;
             quickMs = 1600;
         }
-        if (field>=QScale) {
+        if (field>=QEnable) {
             auto &q=c.pitch;
             switch(field) {
-            case QScale: q.scale=wrap(q.scale+steps,ScaleCount); break;
+            case QEnable:
+                if (steps<0) q.setScale(Bypass);
+                else if (!q.scale) q.setScale(q.savedScale);
+                break;
+            case QScale: q.setScale(wrap(q.scale+steps,ScaleCount)); break;
             case QRoot: q.root=wrap(q.root+steps,12); break;
             case QOctave: q.octave=bound(q.octave+steps,-4,4); break;
             case QDegree: q.degree=bound(q.degree+steps,-12,12); break;

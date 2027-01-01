@@ -71,6 +71,7 @@ struct Controls {
     int loop = 0;              // zero free, otherwise 1..16 steps
     ShapeSet osc{}, ad{}, timed{};
     Pitch pitch{};
+    bool muted = false;
 #ifdef RASTOUILLE_ENV10
     bool wide = false;
 #endif

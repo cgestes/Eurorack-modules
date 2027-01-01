@@ -41,7 +41,8 @@ int main() {
     };
     poll(600,1);
     poll(30,0);
-    assert(c[0].mode==Envelope && monitor.channel==0);
+    assert(c[0].mode==Envelope && monitor.editor.field==QEnable);
+    monitor.home();
     poll(1600,0);
     assert(monitor.channel==-1);
     poll(120,3);
@@ -57,6 +58,10 @@ int main() {
     assert(c[0].mode==Envelope && monitor.editor.selected==0);
     poll(50,1);  // second tap while the channel detail is visible
     poll(20,0);
+    assert(monitor.editor.picker.row==Picker::Modes);
+    turnEncoder(press,c,monitor,1);
+    assert(c[0].mode==Envelope && c[1].link==EndFall);
+    monitor.click(c);
     assert(c[0].mode==Random && c[1].link==Jack);
     c[2].cv=5;
     poll(1700,0);

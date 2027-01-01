@@ -65,7 +65,10 @@ int main() {
     routeInputs(c,jacks,out);
     assert(voice.tick(u,false)==-4);
     m.edit(0,-1);
-    for (int n=0;n<100;n++) key.poll(0,u,n<50,m);
+    for (int n=0;n<200;n++) key.poll(0,u,n%100<50,m);
+    m.rotate(c,1);
+    assert(m.editor.picker.mode==Wave && u.mode==Processor && sourceFor(0,u)==7);
+    m.click(c);
     assert(u.mode==Wave && u.target==Level && u.amount==-75 && sourceFor(0,u)==2);
     Snapshot s;
     for (int i=0;i<4;i++) {
