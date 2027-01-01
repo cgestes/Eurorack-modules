@@ -153,7 +153,7 @@ async function check(page){
     if(Math.abs(pot.a-pot.d)>.002)errors.push('oval knob');
     const landscape=innerWidth>innerHeight;
     const buttons=document.querySelectorAll('.stagePair button');
-    if([...buttons].map(b=>b.id).join()!=='stagePlay,stageMore')errors.push('unexpected transport');
+    if([...buttons].map(b=>b.id).join()!=='stagePlay,expandStage,stageMore')errors.push('unexpected transport');
     const macros=[...panel.querySelectorAll('.control')].filter(el=>m.controls[el.dataset.n].dial==='macro');
     const hit=el=>box(el.querySelector(':scope > rect[fill="transparent"]')||el);
     const firstRow=Math.min(...macros.map(el=>hit(el).top));
@@ -171,6 +171,7 @@ async function check(page){
       }
     }
     for(const key of buttons){
+      if(key.hidden)continue;
       const {bottom,width,height}=box(key);
       if(landscape&&bottom>firstRow)errors.push('overlaps macro row '+key.id);
       if(phone&&box(panel).width>=710&&innerHeight>=280&&(width<44||height<44))errors.push('small '+key.id);
@@ -182,7 +183,7 @@ async function check(page){
     for(const el of document.querySelectorAll('.toolbar button,#preset,#vol,#device .control,.stagePair button')){
       // Rotated pointers have oversized SVG bounds. Check the actual hit rectangle.
       const {x,y,right,bottom,width,height}=hit(el);
-      if(!width&&!height&&el.closest('.toolbar'))continue;
+      if(!width&&!height&&(el.hidden||el.closest('.toolbar')))continue;
       if(x<-.5||y<-.5||right>innerWidth+.5||bottom>innerHeight+.5||!width||!height)errors.push(el.id||el.getAttribute('aria-label'));
     }
     if(document.documentElement.scrollWidth>innerWidth||document.documentElement.scrollHeight>innerHeight)errors.push('overflow');
@@ -297,6 +298,9 @@ async function check(page){
       document.documentElement.requestFullscreen=()=>Promise.reject(new Error('web view'));
     });
     await page.tap('#showStage');
+    await page.waitForSelector('#fullscreenHelp[open]');
+    await page.tap('#fullscreenHelp button');
+    assert(await page.isVisible('#expandStage'));
     await check(page);
     await size(844,390);
     await check(page);
@@ -323,7 +327,25 @@ async function check(page){
       await page.waitForFunction(()=>!document.fullscreenElement);
       assert.equal(await stage(),0);
     }
+    await page.goto(url+'?fullscreen=1');
+    assert(await page.isVisible('#expandStage'));
+    if(!safari){
+      await page.tap('#expandStage');
+      await page.waitForFunction(()=>document.fullscreenElement===document.documentElement&&$('#expandStage').hidden);
+      await check(page);
+      await page.tap('#stageMore');await page.tap('#exitStage');
+      await page.waitForFunction(()=>!document.fullscreenElement);
+      assert.equal(await stage(),0);
+    }
     await page.goto(url+'?fullscreen=1&grip=grid');
+    await page.evaluate(()=>{
+      Object.defineProperty(navigator,'userAgent',{value:'iPhone Safari'});
+      Object.defineProperty(document,'fullscreenEnabled',{value:false});
+    });
+    await page.tap('#expandStage');
+    await page.waitForSelector('#fullscreenHelp[open] #safariHelp:visible');
+    await page.tap('#fullscreenHelp button');
+    await check(page);
     await page.tap('#stageMore');
     await check(page);
     // The first touch outside the drawer must also operate the panel.
@@ -382,6 +404,11 @@ async function check(page){
     await page.goto(url+'?core=42');
     assert.equal(await stage(),0);
     assert.equal(await page.locator('#showStage').isVisible(),false);
+    await size(390,844);
+    await page.addInitScript(()=>Object.defineProperty(navigator,'standalone',{value:true}));
+    await page.goto(url+'?installed=1');
+    await check(page);
+    assert(await page.isHidden('#expandStage'));
     assert.deepEqual(errors,[]);
     console.log((safari?'WebKit':'Chrome')+' landscape passed. Rotation, fit, patch changes, fullscreen fallback, exit and earlier panels.');
   }finally{await browser.close()}

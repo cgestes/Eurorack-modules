@@ -28,6 +28,7 @@ async function fit(page){
    const panel=svg.getBoundingClientRect(),lcd=$('glass').getBoundingClientRect();
    if(Math.abs(panel.top)>1||Math.abs(panel.bottom-innerHeight)>1)errors.push('incomplete height');
    for(const key of $('stageKeys').children){
+    if(key.hidden)continue;
     const box=key.getBoundingClientRect();
     if(innerHeight>=280&&(box.height<44||box.width<44))errors.push('small '+key.id);
     if(box.bottom>lcd.top)errors.push(key.id+' covers LCD');
@@ -343,6 +344,9 @@ async function rastouille(page){
    document.documentElement.requestFullscreen=()=>Promise.reject(new Error('Unavailable in embedded browser'));
   });
   await page.tap('#showStage');
+  await page.waitForSelector('#fullscreenHelp[open]');
+  await page.tap('#fullscreenHelp button');
+  assert(await page.isVisible('#expandStage'));
   await fit(page);
   assert(await page.isVisible('#turnHint'));
   await page.tap('#stageMore');await fit(page);
@@ -391,7 +395,24 @@ async function rastouille(page){
    await rack();
   }
   await size(852,393);
-  await open(1,'keyhole');
+  await open(1);
+  assert(await page.isVisible('#expandStage'));
+  if(!safari){
+   await page.tap('#expandStage');
+   await page.waitForFunction(()=>document.fullscreenElement===document.documentElement&&$('expandStage').hidden);
+   await fit(page);
+   await page.tap('#stageMore');await page.tap('#exitStage');
+   await page.waitForFunction(()=>!document.fullscreenElement);
+   await rack();
+  }
+  await page.goto('about:blank');await open(1,'keyhole');
+  await page.evaluate(()=>{
+   Object.defineProperty(navigator,'userAgent',{value:'iPhone Safari'});
+   Object.defineProperty(document,'fullscreenEnabled',{value:false});
+  });
+  await page.tap('#expandStage');
+  await page.waitForSelector('#fullscreenHelp[open] #safariHelp:visible');
+  await page.tap('#fullscreenHelp button');
   await fit(page);
   assert.deepEqual(await page.evaluate(()=>[activeRecipe+1,P.knobs[10],P.knobs[38]]),[121,35,0]);
   const oscCaps='#level38.blocked,#level4.blocked,#level27.blocked';
@@ -463,6 +484,11 @@ async function rastouille(page){
   assert.equal(await page.locator('#sequence #shotKeys button:visible').count(),13);
   console.log('Searchable bank, processor audition and docked one-shot keyboard passed');
   await rastouille(page);
+  await size(390,844);
+  await page.addInitScript(()=>Object.defineProperty(navigator,'standalone',{value:true}));
+  await page.goto('about:blank');await open();
+  await fit(page);
+  assert(await page.isHidden('#expandStage'));
   assert.deepEqual(errors,[]);
   console.log((safari?'WebKit':'Chrome')+' fullscreen passed. Rotation, fit, recall, Follow, SHIFT, screen, fallback and exit.');
  }finally{await browser.close()}

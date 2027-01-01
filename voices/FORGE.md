@@ -162,7 +162,7 @@ Each take repeats the same two bars of DnB, matched to −22 LUFS. The player op
 
 [Open the routing panel](prototypes/forge.html#panel) · [See the panel](prototypes/media/forge-panel-routes.png) · [Hear both patches](prototypes/media/forge-routes.wav)
 
-Press **Path** to see all six connections. Drag a metal toggle up or down, tap a printed position or use the arrow keys. The enlarged screen, Graph and Editor share the same selectors. Each of the six switches has its own 5 ms crossfade, so you can change another connection while the first one settles. The oscillators and delay memories keep running through all 81 combinations.
+Press **Path** to see all six connections. Drag a metal toggle up or down, tap a printed position or use the arrow keys. Graph and Editor share the same selectors. Each of the six switches has its own 5 ms crossfade, so you can change another connection while the first one settles. The oscillators and delay memories keep running through all 81 combinations.
 
 The [5.52-second comparison](prototypes/media/forge-routes.wav) plays the same DnB pattern through **Upper** twice. The links below open the full rack with each patch’s own pattern and modulation.
 
@@ -269,7 +269,9 @@ The **Rack**, **Editor** and **Graph** buttons change the layout while one audio
 
 [Play Phase bite fullscreen](prototypes/forge.html?fullscreen=1#pd) · [Play Forge and Rastouille together](prototypes/forge.html?fullscreen=1&rastouille=1#four-hands) · [See the landscape panel](prototypes/media/forge-landscape.png) · [Keep the scrolling rack in landscape](prototypes/forge.html?fullscreen=0)
 
-Turn a phone sideways in Rack for automatic fullscreen. Turn it upright to return. For a persistent view, tap **Fullscreen** or open the fullscreen link. On browsers that allow it, the four-corners button under **More** also hides the browser controls. Otherwise Forge fills the available page.
+Turn a phone sideways in Rack to fill the page. Turn it upright to return. Tap **Fullscreen** for a persistent view. When you open a fullscreen link or rotate the phone, tap the mint corners between **Loop** and **More** to request browser fullscreen.
+
+On iPhone, use Safari’s page menu → **Hide Toolbar**. For a launch without browser bars, choose **Share → Add to Home Screen**, turn on **Open as Web App** and use the new icon.
 
 In landscape, the panel uses the full height available as the browser bars appear or disappear. The lower rail extends behind the home indicator. The menu and value readout stay above it. Tap either the icon or the label on **Loop** and **More**.
 
@@ -308,7 +310,7 @@ Each setting has one home. The 29 physical controls stay off the encoder pages a
 
 Press WAVE 3 to swap PM Wave and Fold between rows. WAVE 4 swaps PD A and B. Use the Shape pots for position. Hold PLAY to assign eight favourites. A saved slot that used a physical control gets a digital replacement. The TONE lever bypasses EQ and VCF at OFF. On PATH ×2, turn encoder 4 for Chord and press for Harmony. SHIFT + PATH encoder 1 also opens Harmony. On ENV, press a shifted encoder for the LFO editor. Rates follow each LFO’s clock in beats or Hz.
 
-**Init** in the toolbar or enlarged screen resets encoder values, bypass states, harmony, envelopes, LFOs, VCA assignments and four CV destinations and depths. It preserves panel positions, input connections, source voltages, the sequence, favourites and the editor’s separate tone audition bypass. Full-panel presets and **Reset simulation** are audition tools in the browser.
+**Init** in the toolbar (More in fullscreen) resets encoder values, bypass states, harmony, envelopes, LFOs, VCA assignments and four CV destinations and depths. It preserves panel positions, input connections, source voltages, the sequence, favourites and the editor’s separate tone audition bypass. Full-panel presets and **Reset simulation** are audition tools in the browser.
 
 Press ENV to assign Gate, ENV 1, ENV 2 or On to each VCA. Press ENV again to edit ENV 1, then ENV 2. Press a contour encoder for trigger and shape. Sustain and release apply to gate ADSR. Kick triggers use AD. Amp source controls all voices until a VCA is assigned separately, then it controls noise. Press a CV encoder to patch its source and set signed depth. VIEW cycles all seven displays, including Levels. CHOKE clears both delay memories.
 
@@ -328,11 +330,11 @@ The note, gate, bar number and step follow playback. While stopped, the display 
 | CV | Patched destinations, sources and signed depths. Marks show the base and moving settings. When there are more than five, touch the control you want to inspect. |
 | Routes | MOD shows the second phase send on the centre voice, relative to 5 radians. RES measures the wet return. AB shows operator contribution and TONE shows the change through EQ or VCF. DRIVE measures the change in the signal caused by saturation. NOISE measures the source before routing. The bars sample every eighth frame and show activity even when a downstream stage cuts the sound. |
 
-Tap the glass or **Expand screen** to play from the display. Slide a value up or right to increase it, down or left to decrease it. Tap it for its push action. Hold **PLAY** to assign favourites. Hold **SHIFT** for the alternate row of four or tap to latch it. The page keys and routing switches remain in place as you work.
+Tap the glass or **Expand screen** to play from the display. Slide a value up or right to increase it, down or left to decrease it. Tap it for its push action. Hold **PLAY** to assign favourites. Hold **SHIFT** for the alternate row of four or tap to latch it. Press ENV or PATH repeatedly to step through the same pages as on the panel. Choke and the routing switches stay on the panel.
 
 Slide any meter on **Levels** to set its fader, a wave on **Waves** to shape it, or the **EQ** curve to move the frequency. On **CV**, drag a row to change depth or tap it to edit the patch. On **Routes**, drag a row to change the value shown beside the route.
 
-On Voice and Stages, tap or drag the plot to freeze the displayed samples and read time and amplitude. Use the arrow keys to step one reading, Shift for ten. Press Enter or Release to resume. The cursor measures a 21.33 ms window. Audio and the sequencer continue during inspection.
+On Voice and Stages, tap or drag the plot to freeze the displayed samples and read time and amplitude. Use the arrow keys to step one reading, Shift for ten. Press Enter or tap the trace again to resume. The cursor measures a 21.33 ms window. Audio and the sequencer continue during inspection.
 
 **Jacks** run left to right from pitch, gate, Strike, external audio and Choke through thirteen CV inputs to the three gold outputs. A SHP, B SHP and PM W patch Shape A, Shape B and PM Wave separately. Tap a jack to choose its simulated connection. Upper, Sub and Mix select listening taps. Mix plays the complete Forge voice. Press that output again for the rack with BAMBAM. Right-click a parameter or use **+ CV** for other simulated destinations. These extra virtual routes can exceed the physical input count.
 

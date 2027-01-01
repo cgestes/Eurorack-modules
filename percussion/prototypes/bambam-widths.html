@@ -394,6 +394,7 @@ const MA=(()=>{
 })();
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#101112">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BAMBAM">
 <style>
@@ -539,7 +540,19 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
 /* Keep the same SVG, transport and patch editor alive across rotations. */
 .patchBar,.patchName{display:contents}
 #sounds .s-actions button{white-space:nowrap;padding-inline:8px}
-#showStage,.stageOnly,#turnHint,#stageKeys,#playingValue{display:none}
+#fullscreenHelp{
+ box-sizing:border-box;width:min(94vw,480px);max-width:94vw;max-height:92dvh;overflow:auto;
+ margin:auto;padding:16px 20px;background:#141a1b;color:#e3e9e6;border:1px solid #495a59;
+ border-radius:12px;font:14px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif;
+}
+#fullscreenHelp::backdrop{background:#050a0dc9}
+#fullscreenHelp h2{margin:0;color:#f2c168;font-size:18px}
+#fullscreenHelp p{margin:9px 0;color:#c7d2ce}
+#fullscreenHelp b{color:#fff}
+#fullscreenHelp form{margin:12px 0 0;text-align:right}
+#fullscreenHelp button{border:0;border-radius:6px;min-height:40px;padding:0 16px;color:#10221d;background:#94dcc8;font:bold 14px Arial,sans-serif}
+@media(max-height:300px){#fullscreenHelp{padding:10px 15px;font-size:13px}}
+#showStage,.stageOnly,#stageKeys,#turnHint,#playingValue{display:none}
 #showStage svg,.stageOnly svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9}
 @media screen{
  html:not(.stage) body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -587,7 +600,17 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
  .stage .patchBar #nextPatch{border-radius:0 5px 5px 0}
  .stage .toolbar label{margin:0 4px;color:#c5cfcd;font-weight:600}
  .stage #vol{accent-color:#efbf6b;width:clamp(70px,12vw,140px);margin:0;height:36px}
- .stage #expandStage{padding:0}
+ #stageKeys #expandStage{flex:0 0 clamp(44px,5.5cqw,66px);color:#94dcc8}
+ #stageKeys #expandStage svg{fill:none;stroke:currentColor;stroke-width:2;background:#192a29;border:1px solid #69bca5}
+ #stageKeys #expandStage:active svg{background:#29524b}
+ @container(max-width:750px){
+  #stageKeys:has(#expandStage:not([hidden])) button{gap:3px;font-size:10px}
+ }
+ @container(max-width:620px){
+  #stageKeys:has(#expandStage:not([hidden])) button span{
+    position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+  }
+ }
  /* The scope already shows the tempo. Leave the room to the patch name. */
  @media(max-width:1024px){.stage :is(#tempo,#exitStage svg){display:none}.stage #vol{width:70px}}
  .stage .toolset>#oneShot{display:block;color:#ffd88d;white-space:nowrap;padding-inline:9px}
@@ -825,7 +848,6 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
 <button id="textureOpen" aria-haspopup="dialog">Texture</button><button id="strike">HIT</button><button id="repeat" aria-pressed="false">▶︎ Loop</button><label>VOL<input id="vol" type="range" min="0" max="100" value="28" aria-label="Monitor volume"></label>
 </div><div class="toolset">
 <button id="waves" aria-haspopup="dialog">Waves</button><button id="oneShot">↓ One shot</button><button id="mono" aria-pressed="false">Mono</button><button id="reset" title="Reload the full simulation preset">Reload preset</button><button id="link" aria-pressed="true">Fracas linked</button><button id="plugs" aria-pressed="false">Plug test</button><button id="zoom" aria-pressed="false">Enlarge</button><button id="print">Print 1:1</button><button id="initEncoders" title="Reset encoder settings and keep the panel and assignments">Init</button>
- <button class="stageOnly" id="expandStage" aria-label="Hide browser controls" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></button>
  <button class="stageOnly" id="exitStage" aria-label="Exit fullscreen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h5V2m6 0v5h5m0 6h-5v5m-6 0v-5H2"/></svg>Exit</button></div></div>
 <div class="studyOptions"><p id="scaleNote"></p>
  <div id="finishes" role="group" aria-label="Panel finish" hidden><strong>Finish</strong></div>
@@ -847,6 +869,9 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
    <button id="stagePlay" aria-label="Loop" aria-pressed="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 19 12 8 19Z"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
     <span>Loop</span>
+   </button>
+   <button id="expandStage" aria-label="Browser fullscreen" title="Browser fullscreen" hidden>
+    <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7 12V7h5m4 0h5v5m0 4v5h-5m-4 0H7v-5"/></svg>
    </button>
    <button id="stageMore" aria-label="More controls" aria-expanded="false" aria-controls="transportBar">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg>
@@ -881,7 +906,7 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
 </details>
 <details id="guide"><summary>How to try these panels</summary>
 <p><b>Touchscreen.</b> Tap the display to play on the enlarged screen. Slide any value up or right to increase it, down or left to decrease it. Tap a bottom value for its press action or hold to assign it to M1–M4. Tap Shift to latch the second row of four or hold it for a temporary change. Use Edit A, B or C to select a voice. Press the same page key again to step through its pages, just as on the panel. View changes the plot without changing the encoders. Drag the waveform to measure time. Tap the cursor to release it.</p>
-<p><b>Fullscreen.</b> Turn a phone sideways or tap Fullscreen on the 64 HP page. In landscape, Loop and More sit above M1–M4. Tap the gold triangle to loop and the square to stop. If it says Wait, audio is starting. Tap More for the patch arrows, volume, Init and Exit. Each button responds to taps on its icon or label. Touch the panel to close the menu. Drag up or right to increase a knob, down or left to decrease it. Its value appears over the jacks.</p>
+<p><b>Fullscreen.</b> Turn a phone sideways or tap Fullscreen on the 64 HP page. In landscape, Loop and More sit above M1–M4. Tap the mint corners between them to hide browser controls. On iPhone, use Safari’s page menu → Hide Toolbar or launch from the Home Screen as a web app. Tap the gold triangle to loop and the square to stop. If it says Wait, audio is starting. Tap More for the patch arrows, volume, Init and Exit. Each button responds to taps on its icon or label. Touch the panel to close the menu. Drag up or right to increase a knob, down or left to decrease it. Its value appears over the jacks.</p>
 <p><b>Finish</b> changes the artwork on the 64 HP panel and its print. Try switching with a loop running and Plug test on. The default <b>Bands</b> finish carries the screen colours down the voice strips. Punch has a coral spike, Bass an amber sine and Texture a mint noise burst. One, two or three dashes mark the corresponding jacks. <b>Signals</b> keeps the coloured scales on a black background. <b>Etched</b> uses gold and white waveforms. <b>Original</b> restores the plain gold scales.</p>
 <p><b>Matrix · 64 HP</b> puts all voices, effects and controls on one faceplate. M1–M4 sit above their assignments and pickup arrows. Four silver encoders line up with the bottom row of the screen. Use Edit A, B or C to the right of the display to open Voice from any global page. On a voice page, switch layers without leaving the page.</p>
 <p>On Tune, start with A Pitch, A Sweep, B Pitch and B Gap. <b>Shift</b> turns all four readouts amber for B Pitch mode, Interval, Glide and C Delay. Tap Shift again or change pages to return. On Play, both rows are assignable. Saved fifth assignments stay on ⇧4. Hold keyboard Shift to turn the alternate encoders with the mouse, wheel or arrow keys. Hold Alt for fine encoder drags.</p>
@@ -947,6 +972,15 @@ The browser shows a vector preview. Verify pixel legibility, wiring, FFC bends a
   <div class="txStrip"><span id="txState"></span><button id="txFX"></button><button id="txMono">Mono</button><button id="txReset">Recall</button></div>
 </dialog>
 
+<dialog id="fullscreenHelp" aria-labelledby="fullscreenTitle">
+ <h2 id="fullscreenTitle">Hide browser controls</h2>
+ <div id="safariHelp" hidden>
+  <p>Open the player in <b>Safari</b>. Tap the page menu by the address bar and choose <b>Hide Toolbar</b>. Look under <b>More</b> if needed.</p>
+  <p>To launch without browser bars every time, choose <b>Share → Add to Home Screen</b>, enable <b>Open as Web App</b> and launch from the new icon.</p>
+ </div>
+ <p id="browserHelp" hidden>This browser didn’t allow fullscreen. Open the player directly in a browser that supports fullscreen and try again.</p>
+ <form method="dialog"><button autofocus>Back to panel</button></form>
+</dialog>
 <dialog id="reader" aria-label="BAMBAM touchscreen">
  <div id="readerPane">
   <svg viewBox="0 0 760 432" xmlns="http://www.w3.org/2000/svg"></svg>
@@ -8149,7 +8183,7 @@ function fitStage(){
  else face.removeAttribute('preserveAspectRatio');
  const box=face.getBoundingClientRect(),panel=face.viewBox.baseVal;
  if(!box.width||!box.height)return;
- // Use the decorative rail over the macros for the two app controls.
+ // Use the decorative rail over the macros for the app controls.
  // On short screens extend just that rail until their hit boxes clear M1–4.
  // All 102 hardware positions keep a common coordinate system.
  const rail=active&&innerWidth>innerHeight?$('.stagePair').getBoundingClientRect().height:0;
@@ -8214,7 +8248,13 @@ function initFullscreen(){
  const landscape=matchMedia('(orientation:landscape) and (pointer:coarse) and (max-height:540px) and (max-width:1024px)');
  const enter=$('#showStage'),leave=$('#exitStage'),expand=$('#expandStage');
  const more=$('#stageMore'),bar=$('#transportBar');
- const available=()=>!!(document.fullscreenEnabled&&root.requestFullscreen);
+ const installed=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+ const help=document.getElementById('fullscreenHelp');
+ const browserFull=matchMedia('(display-mode: fullscreen)');
+ browserFull.addEventListener('change',syncExpand);
+ function syncExpand(){
+   expand.hidden=installed||!!document.fullscreenElement||browserFull.matches;
+ }
  const active=()=>root.classList.contains('stage');
  let automatic=false,owned=false,priorY=0;
  const observer=new ResizeObserver(()=>{if(active())fitStage()});
@@ -8227,7 +8267,7 @@ function initFullscreen(){
  function show(auto){
    if(!matrixActive()||active())return;
    priorY=scrollY;automatic=auto;
-   expand.hidden=!available();
+   syncExpand();
    root.classList.add('stage');
    fitStage();
    observer.observe(device);
@@ -8236,21 +8276,34 @@ function initFullscreen(){
    if(!active())return;
    automatic=false;
    observer.disconnect();
-   menu(false);
+   menu(false);help.close();
    root.classList.remove('stage');
    fitStage();
    if(owned&&document.fullscreenElement===root)document.exitFullscreen().catch(()=>{});
    window.scrollTo(0,priorY);
  }
+ // Only a user gesture can enter browser fullscreen. A direct link and
+ // automatic rotation fit the panel and leave the fullscreen key available.
  async function maximize(){
-   if(!available())return;
-   expand.hidden=true;
-   try{await root.requestFullscreen({navigationUI:'hide'})}
-   catch{} // Keep the fitted panel when the browser refuses native fullscreen.
+   if(!active()||installed||browserFull.matches||document.fullscreenElement)return;
+   menu(false);
+   if(document.fullscreenEnabled&&root.requestFullscreen){
+     try{
+       await root.requestFullscreen({navigationUI:'hide'});
+       return;
+     }catch{} // Embedded browsers can advertise fullscreen and still deny it.
+   }
+   if(!active()||help.open)return;
+   const ios=/iPhone|iPod|iPad/.test(navigator.userAgent)||
+     (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+   document.getElementById('safariHelp').hidden=!ios;
+   document.getElementById('browserHelp').hidden=ios;
+   help.showModal();
  }
  document.addEventListener('fullscreenchange',()=>{
-   if(document.fullscreenElement===root){owned=true;automatic=false;expand.hidden=true}
+   if(document.fullscreenElement===root){owned=true;automatic=false}
    else if(owned){owned=false;close()}
+   syncExpand();
  });
  enter.onclick=()=>{show(false);maximize()};
  expand.onclick=maximize;
@@ -8268,7 +8321,7 @@ function initFullscreen(){
  $('#prevPatch').onclick=()=>choose((preset+soundNames.length-1)%soundNames.length);
  $('#nextPatch').onclick=()=>choose((preset+1)%soundNames.length);
  const param=new URLSearchParams(location.search).get('fullscreen');
- if(param==='1')show(false);
+ if(param==='1'||(installed&&param!=='0'))show(false);
  else if(param!=='0'){
    const rotate=()=>{
      if(landscape.matches)show(true);

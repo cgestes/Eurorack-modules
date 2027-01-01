@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#101112">
 <meta name="apple-mobile-web-app-title" content="Forge">
 <title>Forge · MODUL.ARCORE</title>
 <style>
@@ -778,10 +779,22 @@ button.lane:focus-visible{outline-offset:-2px}
  #routeBar button{padding-block:8px}
 }
 /* Keep the same rack, screen and transport mounted while the phone rotates. */
+#fullscreenHelp{
+ box-sizing:border-box;width:min(94vw,480px);max-width:94vw;max-height:92dvh;overflow:auto;
+ margin:auto;padding:16px 20px;background:#141a1b;color:#e3e9e6;border:1px solid #495a59;
+ border-radius:12px;font:14px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif;
+}
+#fullscreenHelp::backdrop{background:#050a0dc9}
+#fullscreenHelp h2{margin:0;color:#f2c168;font-size:18px}
+#fullscreenHelp p{margin:9px 0;color:#c7d2ce}
+#fullscreenHelp b{color:#fff}
+#fullscreenHelp form{margin:12px 0 0;text-align:right}
+#fullscreenHelp button{border:0;border-radius:6px;min-height:40px;padding:0 16px;color:#10221d;background:#94dcc8;font:bold 14px Arial,sans-serif}
+@media(max-height:300px){#fullscreenHelp{padding:10px 15px;font-size:13px}}
 #showStage,.stageOnly,#stageKeys,#turnHint,#playingValue{display:none}
 #showStage{margin-left:auto;align-items:center;gap:7px;min-height:40px;background:#193332;border-color:#45796e;color:#a0f4dc}
-#showStage:hover,#expandStage:hover{background:#28514a}
-#showStage svg,#expandStage svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2}
+#showStage:hover{background:#28514a}
+#showStage svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2}
 @media screen{
  html:not(.fullRack) body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
  .rackMode:not(.flowMode) #showStage{display:flex}
@@ -795,7 +808,7 @@ button.lane:focus-visible{outline-offset:-2px}
  .fullRack #plate{height:100%;box-shadow:none;-webkit-touch-callout:none;container-type:size}
  .fullRack #metal,.fullRack #lcd{height:100%}
  .fullRack #metal [role=slider]{touch-action:none}
- /* Two player keys occupy the decorative band above the LCD. */
+ /* Player keys occupy the decorative band above the LCD. */
  .fullRack #stageKeys{display:flex;position:absolute;top:.3%;right:5.2%;width:21%;height:8.8%;background:#101112}
  #stageKeys button{flex:1;display:flex;align-items:center;justify-content:center;gap:.7cqw;padding:0;border:0;background:none;color:#f8eaca;font:700 clamp(8px,1.3cqw,17px)/1 Arial;letter-spacing:.04em;text-transform:uppercase}
  #stageKeys svg{width:min(3.6cqw,7.2cqh);aspect-ratio:1;border-radius:50%;box-shadow:0 2px 3px #0008,inset 0 0 0 1px #fff3;fill:#241d12;background:#f2c168}
@@ -839,7 +852,17 @@ button.lane:focus-visible{outline-offset:-2px}
  .fullRack #rackLevel{flex:none;width:auto;margin:0}
  .fullRack #rackLevel input{width:clamp(76px,10cqw,140px);height:34px;margin:0}
  .fullRack #levelText{font:12px var(--mono);width:4ch}
- .fullRack #expandStage{color:#a0f4dc;min-width:40px}
+ #stageKeys #expandStage{flex:0 0 clamp(44px,5.5cqw,66px);color:#94dcc8}
+ #stageKeys #expandStage svg{fill:none;stroke:currentColor;stroke-width:2;background:#192a29;border:1px solid #69bca5}
+ #stageKeys #expandStage:active svg{background:#29524b}
+ @container(max-width:750px){
+  #stageKeys:has(#expandStage:not([hidden])) button{gap:3px;font-size:10px}
+ }
+ @container(max-width:620px){
+  #stageKeys:has(#expandStage:not([hidden])) button span{
+    position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+  }
+ }
  .fullRack #stageShot{color:#ffd88d}
  @container(max-width:980px){
   .fullRack.stageMenu #rackBar{gap:4px;padding:4px;flex-wrap:wrap}
@@ -998,7 +1021,6 @@ button.lane:focus-visible{outline-offset:-2px}
   <div id="rackLevel"></div>
   <button id="stageShot" class="stageOnly" aria-label="Download a one shot">↓<span>&nbsp;One shot</span></button>
   <button id="stageRast" class="stageOnly" aria-controls="rastEdit" aria-pressed="false">Rastouille</button>
-  <button id="expandStage" class="stageOnly" aria-label="Hide browser controls" title="Hide browser controls"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#corners"/></svg></button>
   <button id="exitStage" class="stageOnly">Exit</button>
  </div>
  <p id="turnHint">Turn your phone sideways for a larger panel.</p>
@@ -1045,6 +1067,9 @@ button.lane:focus-visible{outline-offset:-2px}
    <div id="plate">
     <div id="stageKeys">
      <button id="stagePlay" aria-pressed="false" aria-label="Play loop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12l10-6Z"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg><span>Loop</span></button>
+     <button id="expandStage" aria-label="Browser fullscreen" title="Browser fullscreen" hidden>
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7 12V7h5m4 0h5v5m0 4v5h-5m-4 0H7v-5"/></svg>
+     </button>
      <button id="stageMore" aria-controls="rackBar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg><span>More</span></button>
     </div>
     <output id="playingValue" hidden><span></span><b></b></output>
@@ -1205,6 +1230,15 @@ button.lane:focus-visible{outline-offset:-2px}
 </main>
 <div id="value" hidden></div>
 <dialog id="modal"><div class="split"><h2 id="modalName"></h2><button id="close" aria-label="Close">✕</button></div><div id="details"></div><div id="options"></div></dialog>
+<dialog id="fullscreenHelp" aria-labelledby="fullscreenTitle">
+ <h2 id="fullscreenTitle">Hide browser controls</h2>
+ <div id="safariHelp" hidden>
+  <p>Open the player in <b>Safari</b>. Tap the page menu by the address bar and choose <b>Hide Toolbar</b>. Look under <b>More</b> if needed.</p>
+  <p>To launch without browser bars every time, choose <b>Share → Add to Home Screen</b>, enable <b>Open as Web App</b> and launch from the new icon.</p>
+ </div>
+ <p id="browserHelp" hidden>This browser didn’t allow fullscreen. Open the player directly in a browser that supports fullscreen and try again.</p>
+ <form method="dialog"><button autofocus>Back to panel</button></form>
+</dialog>
 <dialog id="scopeDialog" aria-label="Forge touchscreen" autofocus>
  <div id="scopePane"><canvas id="scopeLarge" width="950" height="540" tabindex="0" aria-label="Instrument screen"></canvas></div>
  <output id="measure"></output>
@@ -4469,7 +4503,7 @@ $('findSound').onclick=findSound;
 $('guide').onclick=()=>{
  modal('Forge · Parameter map',rackUI.parameterGuide()+`
 <h3 id="guideNotes">Inputs, recall and playing tips</h3>
-<p><b>Fullscreen.</b> In Rack, turn your phone sideways or tap Fullscreen. Tap Loop above the screen. More → Rastouille toggles the second panel. Tap its LCD to open the full editor. Hiding the panel keeps patched outputs running. Drag knobs up or right to increase, down or left to decrease. Values appear over the jacks. An arrow points to the pickup target. Tap More for patches, patterns and volume. Use ‹ and › to change patches. Turn Follow off to keep your CV settings. Exit returns to the rack while playback continues.</p>
+<p><b>Fullscreen.</b> In Rack, turn your phone sideways or tap Fullscreen. Tap the mint corners between Loop and More to hide browser controls. On iPhone, use Safari’s page menu → Hide Toolbar or launch from the Home Screen as a web app. Tap Loop above the screen. More → Rastouille toggles the second panel. Tap its LCD to open the full editor. Hiding the panel keeps patched outputs running. Drag knobs up or right to increase, down or left to decrease. Values appear over the jacks. An arrow points to the pickup target. Tap More for patches, patterns and volume. Use ‹ and › to change patches. Turn Follow off to keep your CV settings. Exit returns to the rack while playback continues.</p>
 <p><b>iPhone.</b> Tap Play loop and adjust media volume while the loop runs. If the meters move but you hear nothing, check the selected output and try opening the page directly in Safari with Silent Mode off. ↓ WAV saves the current loop for listening outside the synth.</p>
 <p><b>Module.</b> The 61 panel settings and Harmony belong to the sound. Press SHIFT + PATH encoder 1 or tap a CV 1–4 jack for the harmony and motion controls. PLAY has two rows of four favourites. It starts with PM Wave, PD A, PD B and Fold.</p>
 <p><b>Download a one shot.</b> Tap ↓ One shot, or More → ↓ One shot in landscape. It takes the first note of the pattern you were hearing. Step through the sounds, turn any control, set Note and Gate, then Save WAV. Full level raises the peak to −1 dB. Turn it off to keep the level you hear. Close it to return to your pattern.</p>
@@ -6542,7 +6576,13 @@ const rackUI=(()=>{
  function initFullscreen(){
   const landscape=matchMedia('(orientation:landscape) and (pointer:coarse) and (max-height:540px) and (max-width:1024px)');
   const enter=$('showStage'),expand=$('expandStage'),rail=$('panRail');
-  const available=()=>document.fullscreenEnabled&&root.requestFullscreen;
+  const installed=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+  const help=document.getElementById('fullscreenHelp');
+  const browserFull=matchMedia('(display-mode: fullscreen)');
+  browserFull.addEventListener('change',syncExpand);
+  function syncExpand(){
+    expand.hidden=installed||!!document.fullscreenElement||browserFull.matches;
+  }
   const railLabel=rail.getAttribute('aria-label'),face=$('metal'),more=$('stageMore');
   // Stretch the spacing, keeping the knobs, sockets and switches round. Faders
   // follow the full height of their lanes, including their touch calibration.
@@ -6576,7 +6616,7 @@ const rackUI=(()=>{
    priorLeft=travel?rail.scrollLeft/travel:0;
    bare=$('plate').classList.contains('bare');
    if(bare)$('barePanel').click();
-   expand.hidden=!available();
+   syncExpand();
    $('stageShot').before($('initEncoders'));
    root.classList.add('fullRack');patchRast();dockShotKeys();
    window.scrollTo(0,0);
@@ -6586,7 +6626,7 @@ const rackUI=(()=>{
   function close(){
    if(!inStage())return;
    automatic=false;
-   menu(false);resize.disconnect();
+   menu(false);help.close();resize.disconnect();
    $('playMap').before($('initEncoders'));
    root.classList.remove('fullRack');patchRast();dockShotKeys();fitStage(false);
    if(bare)$('barePanel').click();
@@ -6595,15 +6635,28 @@ const rackUI=(()=>{
    if(owned&&document.fullscreenElement===root)document.exitFullscreen().catch(()=>{});
    window.scrollTo(0,priorY);
   }
+  // Only a user gesture can enter browser fullscreen. A direct link and
+  // automatic rotation fit the panel and leave the fullscreen key available.
   async function maximize(){
-   if(!inStage()||!available())return;
-   expand.hidden=true;
-   // The fitted rack also works when a browser or embedded viewer denies this request.
-   try{await root.requestFullscreen({navigationUI:'hide'})}catch{}
+    if(!inStage()||installed||browserFull.matches||document.fullscreenElement)return;
+    menu(false);
+    if(document.fullscreenEnabled&&root.requestFullscreen){
+      try{
+        await root.requestFullscreen({navigationUI:'hide'});
+        return;
+      }catch{} // Embedded browsers can advertise fullscreen and still deny it.
+    }
+    if(!inStage()||help.open)return;
+    const ios=/iPhone|iPod|iPad/.test(navigator.userAgent)||
+      (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    document.getElementById('safariHelp').hidden=!ios;
+    document.getElementById('browserHelp').hidden=ios;
+    help.showModal();
   }
   document.addEventListener('fullscreenchange',()=>{
-   if(document.fullscreenElement===root){owned=true;automatic=false;expand.hidden=true}
-   else if(owned){owned=false;close()}
+    if(document.fullscreenElement===root){owned=true;automatic=false}
+    else if(owned){owned=false;close()}
+    syncExpand();
   });
   enter.onclick=()=>{show(false);maximize()};
   expand.onclick=maximize;
@@ -6632,7 +6685,7 @@ const rackUI=(()=>{
   $('prevPatch').onclick=()=>step(-1);
   $('nextPatch').onclick=()=>step(1);
   const param=new URLSearchParams(location.search).get('fullscreen');
-  if(param==='1')show(false);
+  if(param==='1'||(installed&&param!=='0'&&location.hash!=='#guide'))show(false);
   else if(param!=='0'&&location.hash!=='#guide'){
    const rotate=()=>{
     if(landscape.matches)show(true);

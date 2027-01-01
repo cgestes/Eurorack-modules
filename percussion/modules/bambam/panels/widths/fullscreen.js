@@ -9,7 +9,7 @@ function fitStage(){
  else face.removeAttribute('preserveAspectRatio');
  const box=face.getBoundingClientRect(),panel=face.viewBox.baseVal;
  if(!box.width||!box.height)return;
- // Use the decorative rail over the macros for the two app controls.
+ // Use the decorative rail over the macros for the app controls.
  // On short screens extend just that rail until their hit boxes clear M1–4.
  // All 102 hardware positions keep a common coordinate system.
  const rail=active&&innerWidth>innerHeight?$('.stagePair').getBoundingClientRect().height:0;
@@ -74,7 +74,13 @@ function initFullscreen(){
  const landscape=matchMedia('(orientation:landscape) and (pointer:coarse) and (max-height:540px) and (max-width:1024px)');
  const enter=$('#showStage'),leave=$('#exitStage'),expand=$('#expandStage');
  const more=$('#stageMore'),bar=$('#transportBar');
- const available=()=>!!(document.fullscreenEnabled&&root.requestFullscreen);
+ const installed=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+ const help=document.getElementById('fullscreenHelp');
+ const browserFull=matchMedia('(display-mode: fullscreen)');
+ browserFull.addEventListener('change',syncExpand);
+ function syncExpand(){
+   expand.hidden=installed||!!document.fullscreenElement||browserFull.matches;
+ }
  const active=()=>root.classList.contains('stage');
  let automatic=false,owned=false,priorY=0;
  const observer=new ResizeObserver(()=>{if(active())fitStage()});
@@ -87,7 +93,7 @@ function initFullscreen(){
  function show(auto){
    if(!matrixActive()||active())return;
    priorY=scrollY;automatic=auto;
-   expand.hidden=!available();
+   syncExpand();
    root.classList.add('stage');
    fitStage();
    observer.observe(device);
@@ -96,21 +102,34 @@ function initFullscreen(){
    if(!active())return;
    automatic=false;
    observer.disconnect();
-   menu(false);
+   menu(false);help.close();
    root.classList.remove('stage');
    fitStage();
    if(owned&&document.fullscreenElement===root)document.exitFullscreen().catch(()=>{});
    window.scrollTo(0,priorY);
  }
+ // Only a user gesture can enter browser fullscreen. A direct link and
+ // automatic rotation fit the panel and leave the fullscreen key available.
  async function maximize(){
-   if(!available())return;
-   expand.hidden=true;
-   try{await root.requestFullscreen({navigationUI:'hide'})}
-   catch{} // Keep the fitted panel when the browser refuses native fullscreen.
+   if(!active()||installed||browserFull.matches||document.fullscreenElement)return;
+   menu(false);
+   if(document.fullscreenEnabled&&root.requestFullscreen){
+     try{
+       await root.requestFullscreen({navigationUI:'hide'});
+       return;
+     }catch{} // Embedded browsers can advertise fullscreen and still deny it.
+   }
+   if(!active()||help.open)return;
+   const ios=/iPhone|iPod|iPad/.test(navigator.userAgent)||
+     (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+   document.getElementById('safariHelp').hidden=!ios;
+   document.getElementById('browserHelp').hidden=ios;
+   help.showModal();
  }
  document.addEventListener('fullscreenchange',()=>{
-   if(document.fullscreenElement===root){owned=true;automatic=false;expand.hidden=true}
+   if(document.fullscreenElement===root){owned=true;automatic=false}
    else if(owned){owned=false;close()}
+   syncExpand();
  });
  enter.onclick=()=>{show(false);maximize()};
  expand.onclick=maximize;
@@ -128,7 +147,7 @@ function initFullscreen(){
  $('#prevPatch').onclick=()=>choose((preset+soundNames.length-1)%soundNames.length);
  $('#nextPatch').onclick=()=>choose((preset+1)%soundNames.length);
  const param=new URLSearchParams(location.search).get('fullscreen');
- if(param==='1')show(false);
+ if(param==='1'||(installed&&param!=='0'))show(false);
  else if(param!=='0'){
    const rotate=()=>{
      if(landscape.matches)show(true);

@@ -27,7 +27,6 @@ replace('<select id="preset"',`<div class="patchBar">
 replace('<span id="tempo"></span>',`<span id="tempo"></span></div>
  <button class="stageOnly" id="nextPatch" aria-label="Next patch">›</button></div>`);
 replace('<button id="print">Print 1:1</button>',`<button id="print">Print 1:1</button><button id="initEncoders" title="Reset encoder settings and keep the panel and assignments">Init</button>
- <button class="stageOnly" id="expandStage" aria-label="Hide browser controls" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></button>
  <button class="stageOnly" id="exitStage" aria-label="Exit fullscreen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h5V2m6 0v5h5m0 6h-5v5m-6 0v-5H2"/></svg>Exit</button>`);
 // Near the top and bottom of the phone a horizontal drag gives a full turn.
 // On Scan, changing the source with another finger can change the
@@ -65,6 +64,9 @@ insert('<div id="voiceTools"></div>','<aside>',`<div class="studyOptions"><p id=
    <button id="stagePlay" aria-label="Loop" aria-pressed="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 19 12 8 19Z"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
     <span>Loop</span>
+   </button>
+   <button id="expandStage" aria-label="Browser fullscreen" title="Browser fullscreen" hidden>
+    <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7 12V7h5m4 0h5v5m0 4v5h-5m-4 0H7v-5"/></svg>
    </button>
    <button id="stageMore" aria-label="More controls" aria-expanded="false" aria-controls="transportBar">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg>
@@ -440,7 +442,16 @@ replace("$(large?'#device .screen':'.scope .screen').innerHTML=scopeMarkup(true)
 insert('#reader{border:none;', '@media(max-width:600px){',read('reader.css'));
 replace('#size button,#reader button{','#size button{');
 replace(' #reader{padding:7px}', '');
-insert('<dialog id="reader"', '<dialog id="number"',read('reader.html'));
+insert('<dialog id="reader"', '<dialog id="number"',`<dialog id="fullscreenHelp" aria-labelledby="fullscreenTitle">
+ <h2 id="fullscreenTitle">Hide browser controls</h2>
+ <div id="safariHelp" hidden>
+  <p>Open the player in <b>Safari</b>. Tap the page menu by the address bar and choose <b>Hide Toolbar</b>. Look under <b>More</b> if needed.</p>
+  <p>To launch without browser bars every time, choose <b>Share → Add to Home Screen</b>, enable <b>Open as Web App</b> and launch from the new icon.</p>
+ </div>
+ <p id="browserHelp" hidden>This browser didn’t allow fullscreen. Open the player directly in a browser that supports fullscreen and try again.</p>
+ <form method="dialog"><button autofocus>Back to panel</button></form>
+</dialog>
+`+read('reader.html'));
 insert('function setSize(big){','function refresh(',read('reader.js')+'\n');
 insert('function printModels(){','function printSheets(){',
  "function printModels(){return (matrixActive()?[matrixStudy]:solo===42?arrangements.map(at42):coreStudies).map(s=>[layout(s),0,s.title])}\n");

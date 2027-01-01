@@ -1,4 +1,5 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#101112">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BAMBAM">
 <style>
@@ -144,7 +145,19 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
 /* Keep the same SVG, transport and patch editor alive across rotations. */
 .patchBar,.patchName{display:contents}
 #sounds .s-actions button{white-space:nowrap;padding-inline:8px}
-#showStage,.stageOnly,#turnHint,#stageKeys,#playingValue{display:none}
+#fullscreenHelp{
+ box-sizing:border-box;width:min(94vw,480px);max-width:94vw;max-height:92dvh;overflow:auto;
+ margin:auto;padding:16px 20px;background:#141a1b;color:#e3e9e6;border:1px solid #495a59;
+ border-radius:12px;font:14px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif;
+}
+#fullscreenHelp::backdrop{background:#050a0dc9}
+#fullscreenHelp h2{margin:0;color:#f2c168;font-size:18px}
+#fullscreenHelp p{margin:9px 0;color:#c7d2ce}
+#fullscreenHelp b{color:#fff}
+#fullscreenHelp form{margin:12px 0 0;text-align:right}
+#fullscreenHelp button{border:0;border-radius:6px;min-height:40px;padding:0 16px;color:#10221d;background:#94dcc8;font:bold 14px Arial,sans-serif}
+@media(max-height:300px){#fullscreenHelp{padding:10px 15px;font-size:13px}}
+#showStage,.stageOnly,#stageKeys,#turnHint,#playingValue{display:none}
 #showStage svg,.stageOnly svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9}
 @media screen{
  html:not(.stage) body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -192,7 +205,17 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
  .stage .patchBar #nextPatch{border-radius:0 5px 5px 0}
  .stage .toolbar label{margin:0 4px;color:#c5cfcd;font-weight:600}
  .stage #vol{accent-color:#efbf6b;width:clamp(70px,12vw,140px);margin:0;height:36px}
- .stage #expandStage{padding:0}
+ #stageKeys #expandStage{flex:0 0 clamp(44px,5.5cqw,66px);color:#94dcc8}
+ #stageKeys #expandStage svg{fill:none;stroke:currentColor;stroke-width:2;background:#192a29;border:1px solid #69bca5}
+ #stageKeys #expandStage:active svg{background:#29524b}
+ @container(max-width:750px){
+  #stageKeys:has(#expandStage:not([hidden])) button{gap:3px;font-size:10px}
+ }
+ @container(max-width:620px){
+  #stageKeys:has(#expandStage:not([hidden])) button span{
+    position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+  }
+ }
  /* The scope already shows the tempo. Leave the room to the patch name. */
  @media(max-width:1024px){.stage :is(#tempo,#exitStage svg){display:none}.stage #vol{width:70px}}
  .stage .toolset>#oneShot{display:block;color:#ffd88d;white-space:nowrap;padding-inline:9px}

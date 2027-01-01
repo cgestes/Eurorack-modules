@@ -1,6 +1,6 @@
 # BAMBAM · 64 HP kick reanimator
 
-**[Play fullscreen on a phone](https://cgestes.github.io/Eurorack-modules/prototypes/percussion/bambam-widths.html?fullscreen=1)** · Turn sideways to find **Loop** and **More** above M1–M4. Loop changes to Stop during playback. Tap More for patches, volume and Exit. Drag knobs vertically or horizontally to see their values over the jacks. All six output controls stay in their panel positions, including Mono, Mode and Travel. The loop keeps playing when you leave fullscreen.
+**[Play fullscreen on a phone](https://cgestes.github.io/Eurorack-modules/prototypes/percussion/bambam-widths.html?fullscreen=1)** · Turn sideways to find **Loop** and **More** above M1–M4. Tap the mint corners between them for browser fullscreen. On iPhone, use Safari’s page menu → **Hide Toolbar** or launch from the Home Screen as a web app. Loop changes to Stop during playback. Tap More for patches, volume and Exit. Drag knobs vertically or horizontally to see their values over the jacks. All six output controls stay in their panel positions, including Mono, Mode and Travel. The loop keeps playing when you leave fullscreen.
 
 **[Play Travel on Foudre](../../prototypes/bambam-widths.html?fullscreen=1&travel=ping-pong#foudre)** · [Scissors with Swell](../../prototypes/bambam-widths.html?travel=scissors&fade=swell#foudre) · [Stir on Contre jour](../../prototypes/bambam-widths.html?travel=stir#contre-jour)
 
