@@ -903,8 +903,8 @@ dialog .hints{font-size:13px;row-gap:6px;grid-template-columns:125px auto}
 <p>In the editor, click any clock jack or its letter above the ratios. Arrows show pending changes next to each live setting. Solid gold is live and a dashed outline means queued. The pulse display follows the selected jack.</p>
 <p>Try <b>5:4</b> or <b>7:4</b> for five or seven pulses over four beats. <b>2:3</b> runs across the bar line. <b>×24</b> gives 24 pulses per quarter note. <b>OFF</b> mutes one jack.</p>
 <h3>Count the mix</h3>
-<p>Hold the encoder or Enter for <b>Config</b>. Turn to set beats per bar (1–16), push for bars per pattern (1–32), then push for patterns per loop (1–99). The last push saves. Hold to save at any row or press OUT to cancel. New settings start on the next pattern, or immediately while stopped.</p>
-<p>The pattern counter returns to 01 at the end of each loop without sending reset. The white block marks this bar. The countdown switches to beats on the final bar.</p>
+<p>Hold the encoder or Enter for <b>Config</b>. Turn to set beats per bar (1–16), push for bars per pattern (1–32), then push again to save. Hold to save at any row or press OUT to cancel. New settings start on the next pattern, or immediately while stopped.</p>
+<p>The pattern counter returns to 01 after 99 without sending reset. The white block marks this bar. The countdown switches to beats on the final bar.</p>
 <p>Hold <b>PTN</b> and turn the dial to change the pattern length, or use the buttons beside the panel. The current pattern finishes first. Stop rewinds and clears pending events. Start sends reset.</p>
 <h3>Make a transition</h3>
 <p>Exit OUT to set the timing of the next change. You can queue several outputs and a tempo move for the same boundary.</p>
@@ -978,8 +978,8 @@ dialog .hints{font-size:13px;row-gap:6px;grid-template-columns:125px auto}
       <p>Play Tapage with its eight keys and push encoder. Watch the LCD and the lamps above the jacks. Only the keys and encoder respond to touch.</p>
       <p><b>Tempo</b> · Choose BEAT, BAR or PTN. Cycle RAMP to set the transition time. Drag or scroll the encoder, then press it to confirm. Tap − / + for one BPM or hold to bend.</p>
       <p><b>Clocks A–F</b> · Press OUT or push the idle encoder. Turn to a channel, push to edit its ratio, turn and push to set. Gold marks a queued change. OUT returns to tempo.</p>
-      <p><b>Config</b> · Hold the encoder or Enter for half a second. Turn for beats per bar, push for bars per pattern, then push for patterns per loop. Push once more to save. The counter wraps to 01 and keeps playing.</p>
-      <p>BEAT, BAR and PTN jump to a row. Hold the encoder or tap RAMP to save early. OUT cancels. Changes land at the next pattern, or immediately when stopped.</p>
+      <p><b>Config</b> · Hold the encoder or Enter for half a second. Turn for beats per bar, push for bars per pattern, then push again to save. The pattern counter wraps from 99 to 01 and keeps playing.</p>
+      <p>BEAT and BAR jump to their rows. Hold the encoder or tap RAMP to save early. OUT cancels. Changes land at the next pattern, or immediately when stopped.</p>
       <div class="legend" id="monitorLabel">Monitor</div>
       <div id="soundSlot"></div>
       <p>Listen and Mute control browser audio. Use the play/stop key on the panel to start or stop the clock.</p>
@@ -1014,7 +1014,6 @@ class Transport {
   constructor(bpm=128, length=8) {
     this.beats = 4;
     this.length = length;
-    this.loops = 99;
     this.base = clampBpm(bpm);
     this.clocks = DEFAULTS.map(label=>({ratio:ratioFor(label)}));
     this.rewind();
@@ -1028,8 +1027,7 @@ class Transport {
   applyMeter() {
     this.beats = this.nextBeats ?? this.beats;
     this.length = this.nextLength ?? this.length;
-    this.loops = this.nextLoops ?? this.loops;
-    this.nextBeats = this.nextLength = this.nextLoops = null;
+    this.nextBeats = this.nextLength = null;
   }
   rewind() {
     this.applyMeter();
@@ -1050,8 +1048,8 @@ class Transport {
   get bar() { return 1 + Math.floor((this.tick / GRID - this.origin) / this.beats) }
   get barStart() { return this.origin + (this.bar-1)*this.beats }
   get beat() { return 1 + Math.floor(this.tick / GRID) - this.barStart }
-  get followingPattern() { return this.pattern >= (this.nextLoops ?? this.loops) ? 1 : this.pattern+1 }
-  get meter() { return [this.nextBeats??this.beats,this.nextLength??this.length,this.nextLoops??this.loops] }
+  get followingPattern() { return this.pattern%99+1 }
+  get meter() { return [this.nextBeats??this.beats,this.nextLength??this.length] }
   pulse(index) {
     const {ratio,origin}=this.clocks[index];
     return this.running && ratio.period>0 && (this.tick-origin)%ratio.period===0;
@@ -1070,16 +1068,15 @@ class Transport {
     if (when === 'ptn') return this.nextPattern;
     return when==='bar' ? this.barStart+this.beats : 1+Math.floor(this.tick/GRID);
   }
-  setMeter(beats,length,loops) {
-    if (![beats,length,loops].every(Number.isInteger) || beats<1 || beats>16 ||
-        length<1 || length>32 || loops<1 || loops>99) throw new RangeError('clock structure');
+  setMeter(beats,length) {
+    if (!Number.isInteger(beats) || !Number.isInteger(length) || beats<1 || beats>16 ||
+        length<1 || length>32) throw new RangeError('clock structure');
     this.nextBeats = beats===this.beats ? null : beats;
     this.nextLength = length===this.length ? null : length;
-    this.nextLoops = loops===this.loops ? null : loops;
     if (!this.running) this.applyMeter();
   }
   setLength(bars) {
-    this.setMeter(this.nextBeats??this.beats,bars,this.nextLoops??this.loops);
+    this.setMeter(this.nextBeats??this.beats,bars);
   }
   setOutput(index,label,when) {
     const c=this.clocks[index], ratio=ratioFor(label);
@@ -1183,7 +1180,7 @@ let when = 'bar', bars = 0, draft = null, angle = 20;
 let outMode = false, selected = 0, ratioDraft = null;
 const current = ()=>t.clocks[selected];
 const wrap=(n,size)=>(n%size+size)%size;
-const configLabels=['Beats per bar','Bars per pattern','Patterns per loop'];
+const configLabels=['Beats per bar','Bars per pattern'];
 let config=null, editingRatio=false;
 // Retain the output settings of the original Mesure prototype.
 const storageKey='mesure.outputs.v1';
@@ -1191,7 +1188,8 @@ const meterKey=storageKey+'.meter';
 if (window===window.top) {
   try {
     const saved=JSON.parse(localStorage.getItem(meterKey));
-    if (Array.isArray(saved) && saved.length===3) t.setMeter(...saved);
+    // Earlier saves had a third field. Only restore the two meter values.
+    if (Array.isArray(saved) && (saved.length===2 || saved.length===3)) t.setMeter(saved[0],saved[1]);
   } catch {} // Old or unavailable storage leaves the clock at its defaults.
 }
 const liveSettings = ()=>JSON.stringify(t.clocks.map(c=>c.ratio.label));
@@ -1303,10 +1301,12 @@ function showOutputs() {
     b.classList.toggle('waiting',b.dataset.ratio===pending?.ratio.label);
   });
   fast.forEach((b,i)=>{
+    const inactive=!!config && b===ptn;
+    if (b.disabled!==inactive) b.disabled=inactive;
     if (config) {
       pressed(b,i===config.row);
       b.classList.remove('waiting');
-      const title=configLabels[i]??'Save configuration';
+      const title=configLabels[i]??(inactive?'':'Save configuration');
       if (b.title!==title) b.title=title;
       return;
     }
@@ -1336,10 +1336,10 @@ function sync() {
   now = stamp;
 }
 // Single display implementation. The Pico and WebAssembly both build display.cpp.
-const binary=/* LCD WASM */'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'/* END LCD WASM */;
+const binary=/* LCD WASM */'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'/* END LCD WASM */;
 const screenDriver=new WebAssembly.Instance(new WebAssembly.Module(
   Uint8Array.from(atob(binary),c=>c.charCodeAt(0)))).exports;
-const panelState=new Uint8Array(screenDriver.memory.buffer,screenDriver.view(),486);
+const panelState=new Uint8Array(screenDriver.memory.buffer,screenDriver.view(),485);
 const rgb565=new Uint16Array(screenDriver.memory.buffer,screenDriver.pixels(),160*128);
 const surface=$('lcd').getContext('2d',{alpha:false});
 const detail=$('pixelCanvas').getContext('2d',{alpha:false});
@@ -1355,7 +1355,7 @@ function paintScreen(highlight) {
   // Tail of the firmware View: page, cursor, meter, draft, bank and pending LEDs.
   const first=selected-selected%6, bank=outMode?t.clocks.slice(first,first+6):[];
   const page=config?3:outMode?(editingRatio?2:1):0;
-  const meta=[page,config?.row??selected%6,t.beats,...(config?.values??[0,0,0]),first,
+  const meta=[page,config?.row??selected%6,t.beats,...(config?.values??[0,0]),first,
     bank.reduce((bits,c,i)=>bits|(c.pending?1<<i:0),0)];
   const labels=bank.map(c=>c.ratio.label);
   const key=fields.join()+'|'+meta.join()+'|'+labels.join()+'|'+values.join('|');
@@ -1364,7 +1364,7 @@ function paintScreen(highlight) {
   panelState.fill(0);panelState.set(fields);
   panelState.set(meta,454);
   labels.forEach((s,i)=>{
-    for(let j=0;j<s.length;j++)panelState[462+4*i+j]=(aliases[s[j]]??s[j]).charCodeAt(0);
+    for(let j=0;j<s.length;j++)panelState[461+4*i+j]=(aliases[s[j]]??s[j]).charCodeAt(0);
   });
   values.forEach((s,i)=>{
     const str=s.replace(/\s+/gu,' ').replace(/[^ -~]/gu,c=>aliases[c]??'?');
@@ -1438,7 +1438,7 @@ function display() {
     dest=t.running?'NEXT PTN':'SET NOW';
     goal=config.values.join(' / ');
     banner='CONFIG '+configLabels[config.row].toUpperCase()+' '+config.values[config.row];
-    status=configLabels[config.row]+' · '+config.values[config.row]+' · Turn to edit, push '+(config.row===2?'to save':'for next');
+    status=configLabels[config.row]+' · '+config.values[config.row]+' · Turn to edit, push '+(config.row===1?'to save':'for next');
   } else if (outMode) {
     dest='CH '+name;
     goal=editingRatio?(ratioDraft??pending?.ratio??ratio).label:ratio.label+(pending?' → '+pending.ratio.label:'');
@@ -1453,7 +1453,7 @@ function display() {
     banner='OUT '+CLOCK_NAMES[i]+' '+next.ratio.label+' → '+p.ratio.label+' · '+p.when.toUpperCase()+' IN '+count(p.at-t.phase);
     if (waiting.length>1) banner+='  +'+(waiting.length-1);
   }
-  if (!config && !outMode && !q && !g && draft===null && (t.nextBeats || t.nextLength || t.nextLoops)) {
+  if (!config && !outMode && !q && !g && draft===null && (t.nextBeats || t.nextLength)) {
     status='Next pattern · '+t.meter.join(' / ');
     if (!waiting.length && now>=showRampUntil) banner='NEXT PTN  '+t.meter.join(' · ');
   }
@@ -1557,7 +1557,7 @@ function openConfig() {
 }
 function push() {
   if (config) {
-    if (config.row===2) finishConfig(true);
+    if (config.row===1) finishConfig(true);
     else act(()=>config.row++);
     return;
   }
@@ -1580,7 +1580,7 @@ function turn(steps,fine=false) {
   if (config) {
     act(()=>{
       const {values,row}=config;
-      values[row]=1+wrap(values[row]-1+steps,[16,32,99][row]);
+      values[row]=1+wrap(values[row]-1+steps,[16,32][row]);
       angle+=steps*10;
     });
   } else if (lengthHeld) {
@@ -1643,7 +1643,7 @@ function chooseWhen(boundary) { act(()=>{when=boundary}) }
 fast.forEach((b,i)=>b.onclick=()=>{
   if (config) {
     if (i===3) finishConfig(true);
-    else act(()=>config.row=i);
+    else if (i<configLabels.length) act(()=>config.row=i);
     return;
   }
   if (outMode) {chooseRatio(b.dataset.fast);return}
@@ -1706,7 +1706,7 @@ knob.onwheel=e=>{
 let held=null;
 function hold(sign,source) {
   if (held) return;
-  if (config) {act(()=>{config.row=wrap(config.row+sign,3)});return}
+  if (config) {act(()=>{config.row=wrap(config.row+sign,configLabels.length)});return}
   if (outMode) {pickOutput(selected+sign);return}
   const key=$(sign<0?'minus':'plus');
   key.classList.add('held');
@@ -2008,8 +2008,8 @@ function fullscreenPlayer() {
     if (!active() || !restore.length) return;
     lamps.forEach((lamp,i)=>lamp.classList.toggle('on',sockets[i].classList.contains('on')));
     $('keySlot').classList.toggle('editing-output',outMode&&!config);
-    put('turnHint',config?['Beats','Bars','Patterns'][config.row]:lengthHeld?'Length':outMode?editingRatio?'Ratio':'Channel':'Tempo');
-    put('pushHint',config?config.row===2?'Save':'Next':outMode?editingRatio?ratioDraft?t.running?'Arm':'Set':'Back':'Edit ratio':
+    put('turnHint',config?['Beats','Bars'][config.row]:lengthHeld?'Length':outMode?editingRatio?'Ratio':'Channel':'Tempo');
+    put('pushHint',config?config.row===1?'Save':'Next':outMode?editingRatio?ratioDraft?t.running?'Arm':'Set':'Back':'Edit ratio':
         draft!==null?t.running?'Arm':'Set':t.queued?'Cancel':t.glide?'Freeze':'Channels');
     put('holdHint',config?'Save':'Config');
     put('outHint',config?'Cancel':outMode?'Tempo':'Channels');

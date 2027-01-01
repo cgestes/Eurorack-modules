@@ -14,7 +14,7 @@ Upload the two ZIPs separately.
 
 ## Fullscreen with Tapage
 
-Tap **Fullscreen** or turn a phone sideways. All jacks and the LCD are passive. Press **OUT** on Tapage or push its idle encoder. Turn to select A–L. Push to edit the ratio, turn and push to confirm. The four gold shortcuts also set ratios. Hold the encoder for [Config](../tapage/README.md#config) to set beats, bars and patterns per loop for both banks. The six Nocturne lamps follow G–L.
+Tap **Fullscreen** or turn a phone sideways. All jacks and the LCD are passive. Press **OUT** on Tapage or push its idle encoder. Turn to select A–L. Push to edit the ratio, turn and push to confirm. The four gold shortcuts also set ratios. Hold the encoder for [Config](../tapage/README.md#config) to set beats per bar and bars per pattern for both banks. The six Nocturne lamps follow G–L.
 
 Use **More → External signals** to simulate triggers, CV and a 24 PPQN source patched into Nocturne. **Listen** monitors the beat and the selected output. Choose **Groove** or exit fullscreen under **More**. [Tapage player controls](../tapage/README.md#fullscreen-player)
 

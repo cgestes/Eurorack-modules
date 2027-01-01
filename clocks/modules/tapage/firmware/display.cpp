@@ -87,21 +87,21 @@ void position(int x,int n,bool pair,uint16_t c){
 }
 constexpr uint16_t mint=rgb(99,234,201), tile=rgb(19,35,43);
 void number(int n,int x,int y,uint16_t c){
-    digit(n/10,x,y,10,15,c);
-    digit(n%10,x+12,y,10,15,c);
+    digit(n/10,x,y,14,21,c);
+    digit(n%10,x+16,y,14,21,c);
 }
 void configPage(const View& v) {
     text("CONFIG",2,3,80,mint,0,2);
     text(v.destination,82,7,76,gold,2);
-    const char* labels[]={"BEATS|BAR","BARS|PTN","PTN|LOOP"};
-    for(int i=0;i<3;i++){
-        int y=23+27*i;
+    const char* labels[]={"BEATS|BAR","BARS|PTN"};
+    for(int i=0;i<2;i++){
+        int y=23+39*i;
         bool focus=i==v.cursor;
-        box(1,y,158,24,focus?mint:tile);
-        text(labels[i],6,y+5,112,focus?ink:paper,0,2);
-        number(v.config[i],131,y+4,focus?ink:gold);
+        box(1,y,158,36,focus?mint:tile);
+        text(labels[i],6,y+11,112,focus?ink:paper,0,2);
+        number(v.config[i],122,y+7,focus?ink:gold);
     }
-    text(v.cursor==2?"PUSH TO SAVE":"PUSH FOR NEXT",2,105,156,mint,1);
+    text(v.cursor==1?"PUSH TO SAVE":"PUSH FOR BARS",2,105,156,mint,1);
     text("TURN VALUE  ~  OUT CANCEL",2,118,156,muted,1);
 }
 void channelPage(const View& v) {
@@ -150,7 +150,7 @@ extern "C" int render(){
         return faults;
     }
     if(v.page==Config){
-        if(v.cursor>2)return 16;
+        if(v.cursor>1)return 16;
         configPage(v);
         return faults;
     }

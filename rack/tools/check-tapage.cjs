@@ -340,23 +340,21 @@ run(async ({ context, page, shot, sleep, rack, box, centre, drag, jack, selected
   await sleep(700);
   k = await clock('m1');
   r = await rack();
-  const set = { bpm: k.goal, length: 2, ramp: 2, when: 'beat', beats: 4, loops: 99 };
+  const set = { bpm: k.goal, length: 2, ramp: 2, when: 'beat', beats: 4 };
   ok('the tempo, the pattern length, WHEN and the ramp are saved with the rack', JSON.stringify(r.ctl.m1.clock) === JSON.stringify(set)
     && JSON.stringify(k.panel) === JSON.stringify(set), JSON.stringify(r.ctl.m1.clock));
 
-  // Configure a non-preset three-beat, three-bar pattern and a one-pattern loop.
+  // Configure a non-preset three-beat, three-bar pattern.
   await press('m1', '#run');
   await key('m1', '#encoder').click({ delay: 650 });
   await page.mouse.wheel(0, 100);
   await press('m1', '#encoder');
   await page.mouse.wheel(0, -100);
   await press('m1', '#encoder');
-  await page.mouse.wheel(0, -100);
-  await press('m1', '#encoder');
-  Object.assign(set, { bpm: (await clock('m1')).goal, beats: 3, length: 3, loops: 1 });
+  Object.assign(set, { bpm: (await clock('m1')).goal, beats: 3, length: 3 });
   await sleep(350);
   r = await rack();
-  ok('the encoder saves a custom meter and loop with the rack', JSON.stringify(r.ctl.m1.clock) === JSON.stringify(set), r.ctl.m1.clock);
+  ok('the encoder saves a custom meter with the rack', JSON.stringify(r.ctl.m1.clock) === JSON.stringify(set), r.ctl.m1.clock);
 
   // All of it comes back after a reload.
   await page.click('#views [data-v=build]');
@@ -365,7 +363,7 @@ run(async ({ context, page, shot, sleep, rack, box, centre, drag, jack, selected
   await ready('m1');
   k = await clock('m1');
   ok('a reload brings the saved ratios back', k.ratios[11] === '×2' && k.ratios[0] === '×1' && k.ratios[6] === '÷4', k.ratios.join(' '));
-  ok('and the tempo, meter, loop, WHEN and ramp', JSON.stringify(k.panel) === JSON.stringify(set) && k.base === set.bpm && k.length === 3 && k.next == null,
+  ok('and the tempo, meter, WHEN and ramp', JSON.stringify(k.panel) === JSON.stringify(set) && k.base === set.bpm && k.length === 3 && k.next == null,
     `${JSON.stringify(k.panel)}, ${k.base} BPM, ${k.length} bars`);
 
   // ------------------------------------------------------------ two pairs, a Tapage alone and a Nocturne alone

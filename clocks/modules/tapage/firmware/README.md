@@ -1,6 +1,6 @@
 # Tapage M2 · Pico 2 screen test
 
-[Open the interactive clock](../../../prototypes/Tapage.html) and click its screen in the editor. The browser runs the transport and encodes the current position, countdown, status, pending changes and encoder picker in a 486-byte [View](display.h). [display.cpp](display.cpp) paints a 160 × 128 bitmap using RGB565 and built-in digits and glyphs. The same source compiles to WebAssembly inside the single HTML file and to Cortex-M33 instructions for the Pico 2. A full frame is 40,960 bytes. The browser expands the colour channels for display and scales the canvas with nearest-neighbour sampling. The simulation tests pixel placement. Colour response, refresh, viewing angle, glare and the bezel depend on the real hardware.
+[Open the interactive clock](../../../prototypes/Tapage.html) and click its screen in the editor. The browser runs the transport and encodes the current position, countdown, status, pending changes and encoder picker in a 485-byte [View](display.h). [display.cpp](display.cpp) paints a 160 × 128 bitmap using RGB565 and built-in digits and glyphs. The same source compiles to WebAssembly inside the single HTML file and to Cortex-M33 instructions for the Pico 2. A full frame is 40,960 bytes. The browser expands the colour channels for display and scales the canvas with nearest-neighbour sampling. The simulation tests pixel placement. Colour response, refresh, viewing angle, glare and the bezel depend on the real hardware.
 
 ## Bench image
 

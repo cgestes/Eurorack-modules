@@ -8,10 +8,10 @@ struct View {
     uint8_t pattern, bar, beat, bars, fraction, highlight;
     char length[64], next[64], source[64], tempo[64], destination[64], target[64], message[64];
     Page page;
-    uint8_t cursor, beats, config[3], firstChannel, pending;
+    uint8_t cursor, beats, config[2], firstChannel, pending;
     char ratios[6][4];
 };
-static_assert(sizeof(View)==486);
+static_assert(sizeof(View)==485);
 constexpr int W=160,H=128;
 extern "C" View* view();
 extern "C" const uint16_t* pixels();

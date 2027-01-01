@@ -34,7 +34,7 @@ The eight keys and the push encoder operate the clock. The jacks and screen are 
 
 - Pick **Beat**, **Bar** or **PTN** before a change. Tap **Ramp** to cycle the transition time. Drag or scroll the encoder to preview the tempo and press to arm it. Hold **PTN** and turn the encoder with a second finger to change pattern length.
 - Press **OUT** or push the idle encoder. Turn to browse A–F. [Nocturne](../../prototypes/Nocturne.html?fullscreen=1) adds G–L. Push to edit the ratio, turn and push to confirm. **OUT** returns to tempo.
-- Hold the encoder for **Config**. Turn for beats per bar, push for bars per pattern, then push for patterns per loop. One more push saves.
+- Hold the encoder for **Config**. Turn for beats per bar, push for bars per pattern, then push again to save.
 - On a keyboard use **Q** for OUT, **1 / 2 / 3 / R** for the top row, **− / +** for the nudge keys and **Space** for play/stop. The up and down arrows turn the encoder and **Enter** presses it. Hold **Enter** for Config. Hold **3** and use the arrows to change pattern length.
 - **Listen** and **Mute** change browser audio only. Choose **Groove** under **More** to hear the selected output and C together.
 
@@ -80,13 +80,12 @@ Hold the encoder still for **550 ms**. Config opens on the first row. Turn to ch
 | --- | --- | --- | --- |
 | Beats per bar | 1–16 quarter notes | 4 | BEAT |
 | Bars per pattern | 1–32 | 8 | BAR |
-| Patterns per loop | 1–99 | 99 | PTN |
 
-**− / +** move between rows. Hold the encoder again or press **RAMP** to save from any row. **OUT** cancels the draft. All three values take effect together at the next pattern, or immediately when stopped. Stop also accepts a saved change. The standalone player remembers saved Config values when storage is available. The rack saves them with each module.
+**− / +** move between rows. Hold the encoder again or press **RAMP** to save from any row. **OUT** cancels the draft. Both values take effect together at the next pattern, or immediately when stopped. Stop also accepts a saved change. The standalone player remembers saved Config values when storage is available. The rack saves them with each module.
 
 ## Reading the clock
 
-A beat is a quarter note. For example, 7 beats × 3 bars × 2 patterns gives a 42-beat loop. The pattern counter goes from 01 to 02 and back to 01. The clock keeps running without a RESET pulse. An output that spans a bar or loop keeps its phase.
+A beat is a quarter note. With 7 beats per bar and 3 bars per pattern, the pattern counter advances every 21 beats. It counts from 01 through 99, then returns to 01 without sending RESET. Outputs keep their phase across pattern boundaries.
 
 - The strip on the home screen marks groups of four bars with a larger gap. In other meters the length field shows beats × bars. The countdown includes the current partial bar and switches to beats during the last bar.
 - Hold **PTN** and turn to step through the 1, 2, 4, 8, 16 and 32 bar presets, also available in the editor. Config allows every value in between.

@@ -135,8 +135,10 @@ test('stop rewinds and drops all pending output, stopped edits are safe, start r
 test('pattern number wraps cleanly after ninety-nine and a queued output edit still lands',()=>{
   const t=playing(120,1);
   t.advance(196); assert.equal(t.pattern,99);
-  t.setOutput(0,'÷2','ptn'); t.advance(2);
+  t.setOutput(0,'÷2','ptn');
+  t.advance(2,(s,_,reset)=>assert.equal(reset,false));
   assert.equal(t.pattern,1); assert.equal(t.clocks[0].ratio.label,'÷2'); assert.equal(t.nextPattern,400);
+  assert(t.running);
 });
 
 const slots=[0,1,2,5,6,7];
@@ -253,7 +255,7 @@ test('5:4 and 7:4 follow exact ramp time through irregular frames alongside 24 P
 
 test('meter changes latch at the old pattern edge and rebase bars without resetting clocks',()=>{
   const t=new Transport(120), bars=[], patterns=[], reset=[], sync=[];
-  t.setMeter(5,3,3);
+  t.setMeter(5,3);
   const observe=(s,_,start)=>{
     const event=outputs(s,start);
     if(event[8]) bars.push(s.phase);
@@ -265,8 +267,8 @@ test('meter changes latch at the old pattern edge and rebase bars without resett
   t.advance(2.4,observe);
   assert.deepEqual([t.beat,t.bar,t.edge('bar'),t.nextPattern],[5,1,5,15]);
   t.setOutput(0,'5:4','ptn');
-  t.setMeter(7,2,2);
-  assert.deepEqual([t.beats,t.length,t.loops,t.nextPattern],[5,3,3,15]);
+  t.setMeter(7,2);
+  assert.deepEqual([t.beats,t.length,t.nextPattern],[5,3,15]);
   const forecast=t.preview();
   forecast.advance(5.1);
   assert.deepEqual([forecast.beats,forecast.pattern,forecast.nextPattern],[7,2,29]);
@@ -276,7 +278,7 @@ test('meter changes latch at the old pattern edge and rebase bars without resett
   assert.equal(t.clocks[0].origin,15*GRID);
   t.advance(7,observe);
   assert.deepEqual(bars,[0,5,10,15,22,29]);
-  assert.deepEqual(patterns,[[0,1],[15,2],[29,1]]);
+  assert.deepEqual(patterns,[[0,1],[15,2],[29,3]]);
   assert.deepEqual(reset,[0]);
   assert.deepEqual(sync,Array.from({length:15},(_,i)=>i*2));
 });
@@ -284,18 +286,18 @@ test('meter changes latch at the old pattern edge and rebase bars without resett
 test('queued ramps take the incoming meter, and stop accepts the entire pending structure',()=>{
   const t=playing(120,1);
   t.arm(160,'ptn',2);
-  t.setMeter(3,5,1);
+  t.setMeter(3,5);
   t.advance(2);
-  assert.deepEqual([t.glide.start,t.glide.end,t.pattern,t.bar,t.beat],[4,10,1,1,1]);
+  assert.deepEqual([t.glide.start,t.glide.end,t.pattern,t.bar,t.beat],[4,10,2,1,1]);
   t.advance(60*Math.log(160/120)/(40/6));
   near(t.phase,10);
   near(t.bpm,160);
   assert.equal(t.bar,3);
-  t.setMeter(16,32,99);
+  t.setMeter(16,32);
   t.setLength(9);
   t.rewind();
-  assert.deepEqual([t.beats,t.length,t.loops,t.nextPattern],[16,9,99,144]);
-  assert.deepEqual([t.nextBeats,t.nextLength,t.nextLoops],[null,null,null]);
-  for(const meter of [[0,2,3],[17,2,3],[1,1.5,3],[1,33,3],[1,3,0],[1,3,100]])
+  assert.deepEqual([t.beats,t.length,t.nextPattern],[16,9,144]);
+  assert.deepEqual([t.nextBeats,t.nextLength],[null,null]);
+  for(const meter of [[0,2],[17,2],[1,1.5],[1,33],[1,0],[1,NaN]])
     assert.throws(()=>t.setMeter(...meter),/clock structure/);
 });

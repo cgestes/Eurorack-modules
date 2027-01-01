@@ -188,7 +188,7 @@ The front is the paired clock player, in a frame. Its screen and keys work as th
 
 Nocturne has no page of its own. Directly right of a Tapage, the frame of that Tapage covers both, clocks G to L come out, and the nine inputs take cables.
 
-- Tempo, beats per bar, bars per pattern, patterns per loop, WHEN, ramp and the twelve ratios are saved with the rack, each time a hand changes one of them on the panel. A tempo that only a jack commands is not saved.
+- Tempo, beats per bar, bars per pattern, WHEN, ramp and the twelve ratios are saved with the rack, each time a hand changes one of them on the panel. A tempo that only a jack commands is not saved.
 - The jacks run about 30 ms behind the screen, so RESET and RUN act that much late.
 - CLK follows the tempo of the pulses it gets, not their phase.
 
