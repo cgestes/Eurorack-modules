@@ -61,8 +61,10 @@ async function fit(page,width,height){
    const menu=()=>p.evaluate(()=>[read(0,37),read(0,38)]);
    await tap('#menuKey');
    assert.deepEqual(await menu(),[1,0]);
+   assert.equal(await p.evaluate(()=>$('#deck').classList.contains('zoom')),false);
    for(const [w,h] of sizes)await fit(p,w,h);
    await fit(p,844,390);
+   assert.equal(await p.evaluate(()=>$('#deck').classList.contains('zoom')),false);
    await tile('PHASE');await tap('#plusKey');await tap('#plusKey');await tap('#minusKey');
    assert.equal(await p.evaluate(()=>read(0,8)),5);
    await tap('#applyPick');
@@ -152,6 +154,7 @@ async function fit(page,width,height){
    await tap('#pitchPage');
    assert.deepEqual(await p.evaluate(()=>[read(3,15),read(0,25),$('#stageMenu').open]),[3,0,false]);
    await tap('#modeKey');
+   assert.equal(await p.evaluate(()=>$('#deck').classList.contains('zoom')),false);
    await tap('#modeTiles [aria-label="PING"]');
    assert.deepEqual(await p.evaluate(()=>[read(0,3),read(0,30),read(0,31)]),[3,1,3]);
    await tap('#shapeTiles [aria-label="Bounce"]');

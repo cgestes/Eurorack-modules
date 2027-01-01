@@ -1460,7 +1460,7 @@ function fullscreenPlayer(){
    if(!w||!h)return;
    const wide=w>h*1.08,quick=$('#quick'),pt=hp*5.08-.3;
    const band=Math.min(h*.26,Math.max(58,h*.17));
-   const enlarged=zoom||(picking&&(!wide||w<950));
+   const enlarged=zoom;
    deck.classList.toggle('wide',wide||enlarged);
    app.classList.toggle('upright',!wide&&!enlarged);
    deck.classList.toggle('zoom',enlarged);
@@ -1475,6 +1475,7 @@ function fullscreenPlayer(){
      const top=(h-band-height)/2;
      box(rack,(w-width)/2,top,width,height);
      box(screen,(w-width)/2+(pt/2-17.5)*scale,top+10.75*scale,35*scale,20*scale);
+     box($('#tiles'),(w-width)/2+(pt/2-16.175)*scale,top+12.055*scale,32.35*scale,17.39*scale);
      box(quick,(w-Math.min(w*.96,580))/2,h-band,Math.min(w*.96,580),band);
      return;
    }
