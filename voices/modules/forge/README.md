@@ -10,30 +10,29 @@ Forge is a 54 HP, 3U complex oscillator at the mechanical study stage. The stand
 
 Nine faders, fourteen pots and six maintained levers put 29 settings under your fingers. Four push encoders reach the digital settings. The two rows of pots group Shape A/B, B Ratio and MOD 1, C Ratio and MOD 2, the resonators, tone and drive. The screen explains inactive controls on touch. For example, turning C Ratio while EXT MOD is patched explains why C is idle.
 
-In the simulator, a dim fader strip means the current routing or monitor blocks that level. Move the fader to see why. **Osc Bus 0%** groups A, B and AB on Levels. Press **PATH** until **Voice** appears and turn **encoder 3** up. A closed gate leaves the lights steady. See [the sound guide](../../FORGE.md#sound-bank) for the other cases.
+In the simulator, a dim fader strip means the current routing or monitor blocks that level. Move the fader to see why. **Osc Bus 0%** groups A, B and AB on Levels. Press **PATH**, hold **SHIFT** and turn **encoder 3** up. A closed gate leaves the lights steady. See [the sound guide](../../FORGE.md#sound-bank) for the other cases.
 
-The 29 physical controls stay off the encoder pages and out of the PLAY assignment menu. WAVE, BODY and the two PATH pages cover the other 32 base settings. A second WAVE page adds five settings for cross modulation. Hold **SHIFT** to change all four encoders or tap to latch. Changing pages releases SHIFT.
+The five sound pages give each of the 40 digital settings one position. Hold **SHIFT** for the gold row or tap to latch. Changing pages releases SHIFT. The nine faders, fourteen pots and six levers stay on the panel.
 
 | Page | Encoders 1–4 | SHIFT + 1–4 |
 |---|---|---|
-| PLAY defaults | Mod Wave, PD A, PD B, Fold | Unison, Spread, Osc bus, B Fine |
-| WAVE | Bank A, Bank B, Mod Wave, PD A | Sync, B Fine, Fold, PD B |
-| WAVE ×2 · XMOD | MOD 1 type, MOD 2 type, C bank, Shape C | C range, Mod Wave, PD A, PD B |
-| BODY | Noise colour, Length, R1 sign, R2 tune | EQ Q, EQ link, High gain, R2 regen |
-| PATH | Strike, Resonators, AB mix, Drive | Phase reset, Damp, Upper trim, Sub switch |
-| PATH ×2 · Voice | Unison, Spread, Osc bus, Chord | Tune, Bend, Bend time, B switch |
+| VOICE | Unison, Spread, Tune, B Fine | Chord, Voicing, Inversion, Stretch |
+| WAVE | Bank A, Bank B, Bank C, Shape C | PD A, PD B, C range, Phase reset |
+| WAVE ×2 · XMOD | MOD 1 type, MOD 2 type, Mod Wave, AB Fold | Bend, Bend time, Sync, AB mix |
+| BODY | R1 sign, R2 tune, R2 regen, Damp | EQ Q, EQ link, High gain, Drive bypass |
+| PATH | B, Strike, Resonators, Sub on/off | Noise colour, Noise length, Osc bus, Upper trim |
 | ENV | A, B, AB, Sub VCA sources | LFO 1 wave and rate, LFO 2 wave and rate |
 | ENV ×2 or ×3 | Attack, Decay, Sustain, Release | Trigger, Contour, Amp source, Curve |
 | CV | CV 1–4 signed depths | CV 1–4 destinations |
 | CV ×2 | Slot, source, destination, signed depth | SHIFT + press 4 clears the selected slot |
 
-On **XMOD**, turn encoders 1 and 2 to choose PM, Scan, PD, TZFM, AM or Fold independently. Press 4 to switch C between pitch tracking and LFO. The C Ratio pot sets the speed in both ranges.
+**VOICE** opens tuning. Tap SHIFT while on VOICE for the chord row. Press the Chord encoder for Harmony and custom intervals. A chord replaces unison until you turn Chord to Off. To recall a digital preset, hold SHIFT first and press VOICE. Press VOICE to return.
 
-Press WAVE 3 to swap Mod Wave and Fold between rows. WAVE 4 swaps PD A and B. Use the Shape pots for position. A saved slot that used a physical control gets a digital replacement. The TONE lever bypasses EQ and VCF at OFF. On PATH ×2, turn encoder 4 for Chord and press for Harmony. SHIFT + PATH encoder 1 also opens Harmony. On ENV, press a shifted encoder for the LFO editor. Rates follow each LFO’s clock in beats or Hz.
+**WAVE** puts A, B and C in order. Press any bank encoder for the waveform picker. Use the Shape A and B pots and turn encoder 4 for Shape C. Press 4 to switch C between pitch tracking and LFO. The C Ratio pot sets the speed in both ranges.
 
-**Tap the display** to enlarge it. Drag the four bottom values to turn the encoders and tap to press. Use SHIFT, VIEW, ENV, CV, PLAY, WAVE, BODY and PATH as on the panel. Press PATH again for Voice. Hold PLAY to assign eight favourites. On the Voice and Stages plots, drag to measure and tap again to release. Choke and the routing switches stay on the panel.
+Press **WAVE** again for **XMOD**. Choose PM, Scan, PD, TZFM, AM or Fold independently on encoders 1 and 2. Encoder 3 blends the sine and shaped B sources. Encoder 4 sets the separate AB folder. On the enlarged screen, tap the gold XMOD or BANKS shortcut to switch between pages.
 
-**Init** in the toolbar (More in fullscreen) resets digital sound values, bypass states, harmony, envelopes, LFOs, modulation slots and VCA assignments. It preserves the four CV destinations and depths, panel positions, input connections, source voltages, the sequence, favourites and the editor’s separate tone audition bypass. Full-panel presets and **Reset simulation** are audition tools in the browser.
+**Init** in the toolbar (More in fullscreen) resets digital sound values, bypass states, harmony, envelopes, LFOs, modulation slots and VCA assignments. It preserves the four CV destinations and depths, panel positions, input connections, source voltages, the sequence and the editor’s separate tone audition bypass. Full-panel presets and **Reset simulation** are audition tools in the browser.
 
 Press ENV to assign Gate, ENV 1, ENV 2 or On to each VCA. Press ENV again to edit ENV 1, then ENV 2. Press a contour encoder for trigger and shape. Sustain and release apply to gate ADSR. Kick triggers use AD. Amp source controls all voices until a VCA is assigned separately, then it controls noise. On CV, turn to adjust signed depth or hold SHIFT and turn to change the destination. Press an encoder to restore its printed destination and keep the depth. Tap a jack or the corresponding screen row to patch its source. VIEW cycles all seven displays, including Levels. CHOKE clears both delay memories.
 
@@ -88,7 +87,7 @@ The [patch book](../../prototypes/patch-book.html#forge) lists the digital edits
 
 [Open Recall](../../prototypes/forge.html#recall). Try **Motion → Wobble** with A up and Tone on. Patch a CV into Drive and hold encoder 2 while a loop plays. Release to compare. The cable continues controlling Drive.
 
-Hold or latch **Shift** and tap **Play** to open Recall. Tap Play again to leave. On the enlarged screen, slide or press the four bottom fields. No additional panel key is needed.
+Hold or latch **SHIFT** and tap **VOICE** to open Recall. Tap VOICE again to leave. On the enlarged screen, slide or press the four bottom fields. No additional panel key is needed.
 
 | Encoder | Turn | Press |
 |---|---|---|

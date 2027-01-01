@@ -94,7 +94,8 @@ async function browserTest(){
    await select('recipe',i);assert.deepEqual(await checkPositions(),[]);
    assert(await page.isDisabled('#align'));
   }
-  await click('pagePATH');await click('shiftKey');await click('enc0');
+  await click('pageVOICE');await click('shiftKey');await click('enc0');
+  assert.equal(await page.locator('#unison,#detune').count(),0);
   await select('chord',10);await select('toneCount',3);
   await page.fill('#tone4','17');await select('layout',2);
   assert(await page.evaluate(()=>P.harmony.custom[4]===17&&P.harmony.voicing===2));
@@ -184,7 +185,7 @@ async function browserTest(){
   await click('pot25');await click('close');
   assert.match(await page.getAttribute('#lcd','aria-label'),/EXT MOD replaces C/);
   await page.goto('about:blank');url.hash='instrument';await page.goto(url.href);
-  await click('pagePLAY');await page.locator('#enc3').press('End');
+  await click('pageWAVE');await page.locator('#enc3').press('End');
   await page.locator('#pot3').press('End');await page.locator('#switch-ab').press('Home');
   await page.reload();await page.waitForFunction(()=>info.outputs);
   assert(await page.evaluate(()=>P.knobs[FOLD]===100&&P.knobs[3]===init[3]&&P.wiring.ab===0));

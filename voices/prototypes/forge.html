@@ -408,11 +408,7 @@ button.lane:focus-visible{outline-offset:-2px}
 #face svg{display:block;overflow:visible}
 #mixStrip,#controls{display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}
 #controls{grid-template-columns:repeat(8,minmax(0,1fr))}
-#wavePlot{grid-column:span 2;width:100%;height:auto;align-self:center;border-radius:4px;background:#061214}
-#bankColumn{display:grid;grid-template-rows:1fr 1fr}
-#bankColumn .cell{padding:2px}
-#bankColumn .bankButton{width:93%;min-height:26px;font:700 clamp(12px,1.8cqw,18px)/1.2 var(--din);background:#121719;border:1px solid #485050;border-radius:4px}
-#bankColumn .read{display:none}
+#wavePlot{grid-column:span 3;width:100%;height:auto;align-self:center;border-radius:4px;background:#061214}
 #modal:has(#bankPlot){width:min(94vw,560px);padding:16px}
 #bankKeys,#waveBar,#pdBar{display:flex;align-items:center;gap:6px;margin-top:12px}
 #bankKeys{flex-wrap:wrap}
@@ -573,6 +569,8 @@ button.lane:focus-visible{outline-offset:-2px}
 #scopeDialog[open]{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);outline:none}
 #scopeDialog::backdrop{background:#050a0de6}
 #scopePane{width:min(100%,var(--lcd));justify-self:center;position:relative;isolation:isolate;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px #41635c}
+#wavePageLink{position:absolute;left:52%;top:0;width:19%;height:11%;border:0;padding:0;background:transparent}
+#wavePageLink:is(:hover,:focus-visible){background:#f2c16818;outline:1px solid #f2c168}
 #scopeLarge{touch-action:none;cursor:crosshair}
 #scopePane .touchValue{position:absolute;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline-offset:-3px}
 #scopePane .touchValue:is(:focus-visible,.editing){background:#78ebce14;box-shadow:inset 0 0 0 2px #78ebce;border-radius:5px}
@@ -607,24 +605,6 @@ button.lane:focus-visible{outline-offset:-2px}
  #measure{height:36px;font-size:11px}
 }
 #options select{padding:7px;grid-column:span 2}
-#modal:has(.playAssignment){width:min(94vw,760px);max-width:94vw;padding:16px}
-#modal #options:has(.playAssignment){grid-template-columns:repeat(4,minmax(0,1fr))}
-#options label.playAssignment{grid-column:span 1;margin:0;color:#9be0d9;font:700 12px var(--mono);min-width:0}
-#options label.playAssignment:nth-child(n+5){color:var(--gold)}
-#options .playAssignment select{display:block;width:100%;margin-top:5px;height:38px;color:var(--ink);font-size:13px}
-#options:has(.playAssignment) button{grid-column:span 2;text-align:center}
-#options:has(.playAssignment) button:first-of-type{background:#8ae0c6;color:#0c2821}
-@media(max-width:620px){
- #modal #options:has(.playAssignment){grid-template-columns:repeat(2,minmax(0,1fr))}
- #options:has(.playAssignment) button{grid-column:span 1;font-size:12px;padding:5px}
-}
-@media(max-height:350px) and (min-width:520px){
- #modal:has(.playAssignment){padding:6px 12px}
- #modal #options:has(.playAssignment){grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:5px}
- #modal:has(.playAssignment) #details{display:none}
- #options .playAssignment select{height:30px;font-size:11px;padding:2px;margin-top:2px}
- #options:has(.playAssignment) button{grid-column:span 2}
-}
 @media(max-width:1110px){
  #rackBar{gap:6px}#rackLevel{flex-grow:1}#rackLevel input{width:100%;max-width:none}
  #rackTools{padding:8px}
@@ -788,10 +768,22 @@ button.lane:focus-visible{outline-offset:-2px}
  #flowValues{gap:4px}
 }
 /* Direct selectors shared by the graph and editor. */
-#operatorBar{display:flex;flex-wrap:wrap;gap:8px 13px;background:#141d1e;padding:9px 13px;border:1px solid #39474a;border-radius:8px;margin-bottom:8px}
-#operatorBar label{flex:1 1 98px;font:700 11px var(--mono);color:#89e1cc}
-#operatorBar select,#operatorBar input{width:100%;margin-top:5px;height:32px;display:block}
-#operatorBar label:nth-child(3){flex-basis:134px}
+#operatorBar{display:grid;grid-template-columns:repeat(3,minmax(0,1.45fr)) repeat(4,minmax(0,1fr));gap:8px;background:#141d1e;padding:9px 13px;border:1px solid #39474a;border-radius:8px;margin-bottom:8px}
+#operatorBar label,#operatorBar .bankField{min-width:0;font:700 11px var(--mono);color:#89e1cc}
+#operatorBar select,#operatorBar input,#operatorBar .bankButton{width:100%;margin:5px 0 0;height:32px;display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#operatorBar .bankButton{text-align:left;padding:4px 7px;color:var(--ink);height:auto;min-height:38px;line-height:1.13;white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
+#operatorBar .bankField{color:var(--gold)}
+#operatorBar .bankField.idle{color:#a7a7a7}
+@media(max-width:1100px){
+ #operatorBar{grid-template-columns:repeat(12,minmax(0,1fr))}
+ #operatorBar .bankField{grid-column:span 4}
+ #operatorBar label{grid-column:span 3}
+}
+@media(max-width:560px){
+ #operatorBar label{grid-column:span 6}
+ #operatorBar .bankButton{font-size:11px;padding:2px 3px;min-height:44px}
+}
+#operatorBar[hidden]{display:none}
 #operatorBar label.idle{color:#a7a7a7}
 #routeBar{container-type:inline-size;margin:0 0 10px;border:1px solid #44484a;border-radius:8px;background:#191d1f}
 .flowMode #routeBar{margin:0;border-radius:0;border-block:0}
@@ -1115,7 +1107,7 @@ button.lane:focus-visible{outline-offset:-2px}
   <div id="rackHint"><a href="#sounds" id="findSound">Find a sound</a><a href="#harmony" id="motionRack">Harmony &amp; CV</a></div>
   <div class="toolKeys">
    <button id="goMix">Mixer</button><button id="goScreen">Screen</button><button id="goView">View ↻</button>
-   <button id="initEncoders" title="Reset the digital sound and keep panel positions, CV assignments, depths and cables">Init</button><button id="playMap">Map Play</button><label id="pickupLabel"><input type="checkbox" id="pickup">Pickup</label><button id="align" disabled>Aligned</button><button id="barePanel" aria-pressed="false">Bare panel</button><button id="plugTest" aria-pressed="false">Plug test</button>
+   <button id="initEncoders" title="Reset the digital sound and keep panel positions, CV assignments, depths and cables">Init</button><button id="recallKey" title="Recall digital settings · SHIFT + VOICE">Recall</button><label id="pickupLabel"><input type="checkbox" id="pickup">Pickup</label><button id="align" disabled>Aligned</button><button id="barePanel" aria-pressed="false">Bare panel</button><button id="plugTest" aria-pressed="false">Plug test</button>
    <button id="scopeZoom">Expand screen</button><button id="rackZoom" aria-pressed="false">Enlarge ↗</button>
   </div>
  </div>
@@ -1276,7 +1268,7 @@ button.lane:focus-visible{outline-offset:-2px}
  <form method="dialog"><button autofocus>Back to panel</button></form>
 </dialog>
 <dialog id="scopeDialog" aria-label="Forge touchscreen" autofocus>
- <div id="scopePane"><canvas id="scopeLarge" width="950" height="540" tabindex="0" aria-label="Instrument screen"></canvas></div>
+ <div id="scopePane"><canvas id="scopeLarge" width="950" height="540" tabindex="0" aria-label="Instrument screen"></canvas><button id="wavePageLink" hidden></button></div>
  <output id="measure"></output>
  <div id="scopeDock">
   <div id="scopeKeys" role="group" aria-label="Display and encoder pages"></div>
@@ -2466,7 +2458,7 @@ const recipes=[
   {mod:1,ring:1,drive:1,noise:1},{trim:8}],
  ['Neuro · Phase bite',[0,5,0,12,0,0,0,0, 0,0,78,0, 0,62,34,0, 47,17,3,41,20,62,
   0,60,100,200,0,0,0,1, 57,0,700,62,0,0,0,45, 100,0,100, 0,100,1,1, 18,-66],
-  [[PD_A,4,40],[PD_B,'Triangle',16]],'Two sines. Note decay bends A towards a saw. B drives A through Mod Wave with a hollow, moving edge. Press WAVE encoder 4 to select PD A or PD B.',null,{trim:3.5}],
+  [[PD_A,4,40],[PD_B,'Triangle',16]],'Two sines. Note decay bends A towards a saw. B drives A through Mod Wave with a hollow, moving edge. On WAVE, hold SHIFT and turn 1 or 2 for PD A or B.',null,{trim:3.5}],
  ['Frenchcore · Backdraft',[57,2,11,7,67,0,1,39, 0,-5,74,0, 0,58,43,9, 44,14,7,39,66,73,
   0,48,41,200,0,0,0,1, 142,0,700,58,0,1,-7,45, 98,0,100, 47,36,1,1, 29,0],
   [[10,5,-91],[16,5,-28],[0,4,-21],[20,5,-43]],
@@ -3128,15 +3120,18 @@ const wiringControls={
   hints:['Add coloured noise to Excite.','Noise moves A’s phase. Use Noise for depth.','Send noise directly into the delays. Raise Wet to hear it.']},
  ab:{color:'#78ebce',caps:['RING','DIFF','FOLD'],choices:['Ring','Diff','Fold'],
   names:['Ring','Difference','Fold'],
-  hints:['Multiply shaped A by B.','Rectify A minus B and block its DC offset.','Fold the sum of A and B before the AB fader. Set depth on PLAY 4.']},
+  hints:['Multiply shaped A by B.','Rectify A minus B and block its DC offset.','Fold the sum of A and B before the AB fader. Set depth on XMOD 4.']},
  tone:{color:'#f2c168',caps:['EQ','OFF','VCF'],choices:['EQ','Off','VCF'],
   names:['Two-band EQ','Bypass','Multimode VCF'],
   hints:['Focus, Gap and Bands set centre, spacing and gain.','Skip tone processing. The output filters remain active.','Use Freq, Q and Mode to sweep from low pass through band pass to high pass.']}
 };
 const depthNames=['C → B','C → A','A → B'];
 const modDescriptions=['Offset read phase','Scan the carrier bank','Change phase distortion','Change the signed frequency','Modulate amplitude','Fold the carrier before the fader'];
+// Extra digital settings occupy IDs above the knob and CV ranges.
+const OP=160,VOICING=165,INVERSION=166,STRETCH=167;
+const isOp=id=>id>=OP&&id<OP+opFields.length;
 const opFields=[
- ['one','MOD 1 type',modTypes],['two','MOD 2 type',modTypes],['bank','C bank',waveNames],
+ ['one','MOD 1 type',modTypes],['two','MOD 2 type',modTypes],['bank','BANK C',waveNames],
  ['shape','Shape C'],['slow','C range',['Audio','LFO']]
 ];
 const send2=()=>P.inlets.pm&&P.wiring.mod!==2?'EXT → '+(P.wiring.mod?'A':'B'):depthNames[P.wiring.mod];
@@ -3164,6 +3159,7 @@ function setWiring(id,index){
 }
 function buildSwitches(){
  for(const [key,name,labels] of opFields){
+  if(key==='bank')continue;
   const wrap=document.createElement('label'),input=document.createElement(labels?'select':'input');
   wrap.textContent=name;input.id='op-'+key;
   if(labels)labels.forEach((v,i)=>input.add(new Option(v,i)));
@@ -3189,7 +3185,11 @@ function buildSwitches(){
 function paintSwitches(){
  for(const [key,,labels] of opFields){
   const el=$('op-'+key),v=P.operators[key],idle=!['one','two'].includes(key)&&(P.wiring.mod===2||P.inlets.pm);
-  el.value=v;el.parentElement.classList.toggle('idle',!!idle);
+  if(key==='bank'){
+   el.textContent=waveNames[v].toUpperCase()+'\u00a0▾';
+   el.setAttribute('aria-label','BANK C '+waveNames[v]);
+  }else el.value=v;
+  el.parentElement.classList.toggle('idle',!!idle);
   el.title=idle?'C idle · '+(P.wiring.mod===2?'Mutual':'external modulation'):labels?labels[v]:v+'%';
  }
 
@@ -3304,9 +3304,12 @@ function placeControl(i,dial,read){
 }
 // Both previews use the audio reader at a fixed pitch and omit incoming PM.
 const previewReaders=waveNames.map((_,bank)=>bankReader(bank));
+function openCBank(){
+ modal('Wave bank','');wavePicker('C');
+}
 function wavePicker(i,input){
- const bankId=i===0?BANK_A:BANK_B,pdId=i===0?PD_A:PD_B;
- const position=i===0?'A':'B';
+ const third=i==='C',bankId=i===0?BANK_A:BANK_B,pdId=i===0?PD_A:PD_B;
+ const position=third?'C':i===0?'A':'B';
  $('modalName').textContent=input?'Shape '+position+' · Wave bank':'Wave bank '+position;
  $('details').innerHTML=`<div id="bankKeys" role="group" aria-label="Bank ${position}"></div>
   <canvas id="bankPlot" width="920" height="340" role="img"></canvas>
@@ -3330,18 +3333,27 @@ function wavePicker(i,input){
   'A second growl with narrower formants and a reworked low end. Try a slow sweep on A.',
   'A Frenchcore kick body with a tooth on each corner. Try a short Shape envelope on A.'];
  function select(){
-  const bank=P.knobs[bankId];
+  const bank=third?P.operators.bank:P.knobs[bankId];
   press('bankKeys',bank);
-  $('bankNote').textContent=notes[bank]+(bank>1?' Scan all 33 frames with Shape or CV.':'');
+  $('bankNote').textContent=notes[bank]+(third?' '+(idleHint(25)||'C follows the MOD 2 route.'):(bank>1?' Scan all 33 frames with Shape or CV.':''));
   $('waveSteps').replaceChildren();
   const labels=bank===0?['Sine','Saw']:bank===1?['Sine','Triangle','Saw','Square','Pulse']:[];
   if(input)group('waveSteps',labels,j=>{adjust(i,100*j/(labels.length-1));$('modal').close()});
   drawBank(info.k);
  }
- group('bankKeys',waveNames,j=>{adjust(bankId,j);select()});
+ group('bankKeys',waveNames,j=>{
+  if(third){P.operators.bank=j;edit()}else adjust(bankId,j);
+  select();
+ });
  $('waveListen').onclick=()=>{toggle();drawBank(info.k)};
  const slider=$('scanPosition');
- slider.value=P.knobs[i];
+ slider.value=third?P.operators.shape:P.knobs[i];
+ if(third){
+  slider.oninput=()=>{P.operators.shape=+slider.value;edit()};
+  $('pdBar').remove();
+  $('bankPlot').dataset.shape='C';
+  select();return;
+ }
  if(input){
   slider.oninput=()=>{input.value=slider.value;adjust(i,+input.value)};
   input.oninput=()=>{if(input.value&&input.validity.valid)slider.value=input.value};
@@ -3359,15 +3371,16 @@ function wavePicker(i,input){
 function drawBank(k){
  const canvas=$('bankPlot');
  if(!canvas||!$('modal').open)return;
- const i=+canvas.dataset.shape,bank=P.knobs[i===0?BANK_A:BANK_B],x=k[i]/100;
- const pdId=i===0?PD_A:PD_B,pd=k[pdId];
- const state=[bank,x,routeSummary(i),P.knobs[i],pd,P.knobs[pdId],running].join('/');
+ const third=canvas.dataset.shape==='C',i=third?OP+3:+canvas.dataset.shape;
+ const bank=third?P.operators.bank:P.knobs[i===0?BANK_A:BANK_B],x=(third?P.operators.shape:k[i])/100;
+ const pdId=i===0?PD_A:PD_B,pd=third?0:k[pdId];
+ const state=(third?[bank,x,running]:[bank,x,routeSummary(i),P.knobs[i],pd,P.knobs[pdId],running]).join('/');
  if(canvas.dataset.state===state)return;
  canvas.dataset.state=state;
  const c=canvas.getContext('2d'),pct=Math.round(x*100)+'%';
  $('waveListen').textContent=running?'■ Stop':'▶ Play';
- $('scanRead').textContent=P.knobs[i]+'%';
- $('pdRead').textContent=display(pdId,P.knobs[pdId]);
+ $('scanRead').textContent=third?pct:P.knobs[i]+'%';
+ if(!third)$('pdRead').textContent=display(pdId,P.knobs[pdId]);
  const depth=Math.round(pd)?'  PD '+display(pdId,Math.round(pd)):'';
  canvas.setAttribute('aria-label',waveNames[bank]+' · '+pct+depth);
  c.fillStyle='#061214';c.fillRect(0,0,920,340);
@@ -3470,8 +3483,12 @@ function art(){
  for(const row of panelRows){
   for(const i of row)if(i!==BANK_A&&i!==BANK_B)$('controls').append(units[i]);
   if(row.includes(BANK_A)){
-   const choices=document.createElement('div');choices.id='bankColumn';
-   choices.append(units[BANK_A],units[BANK_B]);$('controls').append(choices);
+   const c=document.createElement('button');
+   c.id='op-bank';c.className='bankButton';c.onclick=openCBank;
+   for(const [name,button] of [['A',dialNodes[BANK_A]],['B',dialNodes[BANK_B]],['C',c]]){
+    const field=document.createElement('div');field.className='bankField';
+    field.append('BANK '+name,button);$('operatorBar').append(field);
+   }
    const canvas=document.createElement('canvas');
    canvas.id='wavePlot';canvas.width=900;canvas.height=250;
    canvas.setAttribute('role','img');
@@ -3558,7 +3575,7 @@ const flowUI=(()=>{
  const nodes={
   c:{x:24,y:56,name:'Osc C',type:'control',icon:'sine',params:[25,26],tap:2,
    status:k=>P.wiring.mod===2?'Idle':P.inlets.pm?$('extPm').selectedOptions[0].text:display(25,k[25])+' '+waveNames[P.operators.bank],off:()=>P.wiring.mod===2,
-   get text(){return P.inlets.pm&&P.wiring.mod!==2?inletMenus.extPm[1]:P.wiring.mod===2?'A feeds back to B instead of C. C Ratio and its CV stay stored for the other two positions.':'C has no direct output. WAVE ×2 selects its bank, shape and range. '+pmWiring()},
+   get text(){return P.inlets.pm&&P.wiring.mod!==2?inletMenus.extPm[1]:P.wiring.mod===2?'A feeds back to B instead of C. C Ratio and its CV stay stored for the other two positions.':'C has no direct output. WAVE selects its bank, shape and range. '+pmWiring()},
    fn:'engine.step() · waveC.wave()',get formula(){return P.wiring.mod===2?'C has no active destination.':send2()+' · '+modTypes[P.operators.two]+' · '+modDescriptions[P.operators.two]+'.'}},
   b:{x:208,y:56,name:'Osc B',icon:'pulse',params:[BANK_B,SHAPE_B,PD_B,1,2,5,4],tap:9,solo:true,
    status:k=>P.muted[0]?'Muted':bank(BANK_B,SHAPE_B,k),off:()=>P.muted[0],
@@ -4092,10 +4109,9 @@ function waveLabel(v,bank){
 // Upstream modulation changes how quickly the engine traverses these curves.
 function showWaves(k){
  const canvas=$('wavePlot'),c=canvas.getContext('2d');
- const a=k[0],b=k[SHAPE_B],mix=k[PM_WAVE],bankA=P.knobs[BANK_A],bankB=P.knobs[BANK_B];
- const titles=['A','B','B → A'];
- const pd=[k[PD_A],k[PD_B],mix?k[PD_B]:0];
- const labels=[waveLabel(a,bankA),waveLabel(b,bankB),Math.round(mix)+'% B'];
+ const shapes=[k[0],k[SHAPE_B],P.operators.shape],banks=[P.knobs[BANK_A],P.knobs[BANK_B],P.operators.bank];
+ const titles=['A','B','C'],pd=[k[PD_A],k[PD_B],0];
+ const labels=shapes.map((v,j)=>waveLabel(v,banks[j]));
  for(let j=0;j<2;j++)if(Math.round(pd[j]))titles[j]+=' PD '+unit(Math.round(pd[j]),'%');
  const ink=[colors[0],colors[2],colors[1]];
  canvas.setAttribute('aria-label',titles.map((t,i)=>t+' · '+labels[i]).join(', '));
@@ -4110,14 +4126,12 @@ function showWaves(k){
    c.fillRect(x+69.5*n,50,2,194);c.fillRect(x,50+48*n,279,2);
   }
   c.fillStyle='#436160';c.fillRect(x,146,279,2);
-  const reader=previewReaders[j?bankB:bankA],shape=(j?b:a)*.01;
+  const reader=previewReaders[banks[j]],shape=shapes[j]*.01;
   // Keep the unbent cycle visible behind the live CV sweep.
   for(let ref=Math.round(pd[j])?1:0;ref>=0;ref--){
    c.strokeStyle=ref?'#567472':ink[j];c.lineWidth=ref?2.5:4;c.beginPath();
    for(let n=0;n<=278;n++){
-    const p=phase(n/278),sine=j===2?Math.sin(TAU*p):undefined;
-    const wave=reader.wave(p,1/278,shape,ref?0:pd[j],sine);
-    const sample=j===2?pmSource(sine,wave,mix*.01):wave;
+    const sample=reader.wave(phase(n/278),1/278,shape,ref?0:pd[j]);
     c.lineTo(x+n,147-84*sample);
    }
    c.stroke();
@@ -4171,7 +4185,7 @@ function showKnob(i){
  const el=dialNodes[i],v=P.knobs[i],txt=display(i,v);
  reads[i].classList.toggle('active',!!cvActive(i));
  if(i===BANK_A||i===BANK_B){
-  el.textContent=txt+' ▾';el.setAttribute('aria-label',controlName(i)+' '+txt);
+  el.textContent=txt+'\u00a0▾';el.setAttribute('aria-label',controlName(i)+' '+txt);
   reads[i].hidden=true;return;
  }
  if(switches.includes(i)){
@@ -4458,7 +4472,9 @@ function idleHint(id,block=signalBlock(id)){
  if(block)return block;
  const active=i=>!fixedAt(i,0);
  const {mod,ab,tone}=P.wiring,io=P.inlets;
- if(id===25||id>=162&&id<=164){
+ if(id===6&&P.harmony.chord)return 'Chord active · VOICE ⇧ 1 to Off';
+ if(id>=VOICING&&id<=STRETCH&&!P.harmony.chord)return 'Choose a chord · VOICE ⇧ 1';
+ if(id===25||id>=OP+2&&id<=OP+4){
   if(mod===2)return 'C idle · A feeds MOD 2';
   if(io.pm)return 'C idle · EXT MOD replaces C';
   if(!active(26))return 'Raise MOD 2 to hear C';
@@ -4639,8 +4655,7 @@ function expression(tab=0,focus=-1){
   }});
   const names=['Octave down','Fifth down','Unison','Minor 2','Major 2','Minor 3','Major 3','Fourth','Tritone','Fifth','Minor 6','Major 6','Minor 7','Major 7','Octave','Twelfth','Two octaves'];
   field(osc,'interval','B relative to A',P.knobs,1,h.musical?intervals.map((v,i)=>names[i]+' · '+unit(v,' st')):ratios.map(x=>x.toFixed(3)+'×'),{change:()=>rackUI.align(1)});
-  field(osc,'detune','Spread',P.knobs,7,slide(0,100),{unit:'%'});
-  field(osc,'unison','Unison when off',P.knobs,6,['1 pair','3 pairs','5 pairs']);
+  desc('Use VOICE 1 for Unison and VOICE 2 for Spread. A chord replaces the unison stack.');
   desc('Switching scales picks the nearest B interval. B Fine adds up to ±100 cents. Hard sync can mask an interval.');
  }else if(tab===1){
   const dests=[...Object.entries(portTargets),...cvDestinations.map(i=>[i,controlName(i)])];
@@ -4913,30 +4928,30 @@ $('guide').onclick=()=>{
 <h3 id="guideNotes">Inputs, recall and playing tips</h3>
 <p><b>Fullscreen.</b> In Rack, turn your phone sideways or tap Fullscreen. Tap the mint corners between Loop and More to hide browser controls. On iPhone, use Safari’s page menu → Hide Toolbar or launch from the Home Screen as a web app. Tap Loop above the screen. More → Rastouille toggles the second panel. Tap its LCD to open the full editor. Hiding the panel keeps patched outputs running. Drag knobs up or right to increase, down or left to decrease. Values appear over the jacks. An arrow points to the pickup target. Tap More for patches, patterns and volume. Use ‹ and › to change patches. Turn Follow off to keep your CV settings. Exit returns to the rack while playback continues.</p>
 <p><b>iPhone.</b> Tap Play loop and adjust media volume while the loop runs. If the meters move but you hear nothing, check the selected output and try opening the page directly in Safari with Silent Mode off. ↓ WAV saves the current loop for listening outside the synth.</p>
-<p><b>Module.</b> The 61 base settings, XMOD and Harmony belong to the sound. Press SHIFT + PATH encoder 1 or tap a CV 1–4 jack for the harmony and motion controls. PLAY has two rows of four favourites. It starts with Mod Wave, PD A, PD B and Fold.</p>
+<p><b>Module.</b> The physical controls and the five sound pages belong to the sound. VOICE has Unison, Spread, Tune and B Fine. Tap SHIFT on VOICE for the chord row. Press the Chord encoder to open Harmony. Hold SHIFT and press VOICE for Recall.</p>
 <p><b>Download a one shot.</b> Tap ↓ One shot, or More → ↓ One shot in landscape. It takes the first note of the pattern you were hearing. Step through the sounds, turn any control, set Note and Gate, then Save WAV. Full level raises the peak to −1 dB. Turn it off to keep the level you hear. Close it to return to your pattern.</p>
 <p><b>One shot.</b> Choose One shot in the pattern menu. Tap Hit to retrigger. More in landscape and Inputs in portrait have a keyboard and a gate from 10 ms to 8 seconds. WAV exports the first attack and decay. With live input, Record hit starts a new capture of 3.2 seconds or more.</p>
 <p><b>CV 1–4.</b> Turn for depth, SHIFT + turn for destination. Press to restore the printed target. The browser remembers these settings separately from sounds. Tap a jack for Reset CV 1–4 or Chord targets.</p>
 <p><b>Modulation.</b> Press CV twice for eight shared slots. Turn 1–4 for slot, source, destination and signed depth (±100%). Press 1 to see all slots. SHIFT + press 4 clears the selected slot. Each LFO sends one waveform everywhere. Multiple slots can move the same control and their amounts add. CV 1–4 remain patched through recall. A–D save the module and modulation together.</p>
 <p><b>Rack.</b> Pitch, gate, Hold, EXT IN, Choke, notes, tempo, kick pattern, backing mix and monitoring stay independent of the stored sound.</p>
 <p><b>Graph.</b> Choose a block for its function, settings and a listening tap. Focus follows its inputs and sends. Modulation traces the note, gate and patched CV. Dotted routes are off. Values show base settings when stopped and include modulation during playback. A white dot marks a solo tap. Monitor changes also affect WAV export.</p>
-<p><b>Routing.</b> Drag a metal toggle up or down or tap its printed position. MOD 1 sets B → A. MOD 2 follows MOD. Press PATH to see the six connections. The panel switches set the routes. The meters show the second modulation send, wet return, change from saturation, noise level, AB and tone change. Try Industrial · Arc weld for crossed feedback or Neuro · Cascade for two delays in series. Wiring follows the module and is stored in slots A–D. You can compare and copy each switch separately.</p>
+<p><b>Routing.</b> Drag a metal toggle up or down or tap its printed position. MOD 1 sets B → A. MOD 2 follows MOD. Press PATH to see the six connections. The meters show the second modulation send, wet return, change from saturation, noise level, AB and tone change. Try Industrial · Arc weld for crossed feedback or Neuro · Cascade for two delays in series. Wiring follows the module and is stored in slots A–D. You can compare and copy each switch separately.</p>
 <p><b>Pickup.</b> Knobs, sliders and switches follow each preset. Enable Pickup to simulate passive hardware. Move a pot or fader to the displayed target to take over. An asterisk marks a recalled route that differs from its lever. Moving the lever selects its new position. Align simulates matching every control by hand.</p>
 <p><b>Mod.</b> B → A always uses MOD 1. The second depth knob and its CV move between C → B, C → A and A → B. The last position uses A one sample late and parks oscillator C.</p>
-<p><b>AB.</b> Ring multiplies A and B. Diff rectifies their difference. Fold reflects their sum at the limits. Raise AB and turn PLAY 4 or press WAVE 3 for Fold depth. Use the Monitor menu for AB solo.</p>
+<p><b>AB.</b> Ring multiplies A and B. Diff rectifies their difference. Fold reflects their sum at the limits. Raise AB and turn XMOD 4 for Fold depth. Use the Monitor menu for AB solo.</p>
 <p><b>Tone.</b> EQ and VCF share three knobs and their incoming CV. Off bypasses both. VCF uses cutoff, resonance and a continuous low / band / high pass blend. Its mode is band pass at noon.</p>
 <p><b>Patch cables.</b> B V/oct replaces the pitch sequence for B. Sync resets A. EXT MOD replaces C in the two forward modes. RES IN replaces the resonator send. Those three audio jacks can take a probe, kick punch or the shared EXT bus before its fader. Set EXT Level to zero for an isolated send. RAW A and RAW B take the centre pair before levels and envelopes. RES OUT follows both return faders before Wet.</p>
 <p><b>Res.</b> Parallel sends the same signal to both lines. Series feeds R1 into R2 before the R1 fader. Cross feeds each damped return into the other delay using the receiving delay’s signed Regen.</p>
 <p><b>Drive.</b> Pre saturates Excite before the dry split. Mid saturates the Wet blend before Tone. Post saturates after Tone. The output filters and Self PM tap stay after all three positions.</p>
 <p><b>Noise.</b> Audio joins Excite. PM bends oscillator A instead. Wet only feeds the delay input after the dry split. Raise Noise and Wet, then try changing RES. Strike’s short burst stays independent.</p>
-<p><b>Touchscreen.</b> Tap the display. Slide a value up or right to increase it, down or left to decrease it. Tap for the panel press action. Hold PLAY to assign favourites. Hold or latch SHIFT to swap all four values. You can also drag a meter, wave, EQ curve, routing row or CV depth. Press ENV repeatedly for ENV, E1 and E2. Press PATH again for Voice. On Voice and Stages, drag the trace to measure time and tap again to release.</p>
+<p><b>Touchscreen.</b> Tap the display. Slide a value up or right to increase it, down or left to decrease it. Tap for the panel press action. Hold or latch SHIFT to swap all four values. You can also drag a meter, wave, EQ curve, routing row or CV depth. Press ENV repeatedly for ENV, E1 and E2. Press WAVE again for XMOD. On Voice and Stages, drag the trace to measure time and tap again to release.</p>
 <p><b>54 HP rack.</b> Drag a pot, fader or push encoder up and down. The computer’s Shift key slows drags. Tap a knob or a fader cap for an exact value, right-click for CV. Tap a jack to patch it or listen at an output. View cycles the screen. Tap the glass for a larger display. Freeze a waveform to inspect one instant while the voice keeps running.</p>
-<p><b>Wave.</b> Turn encoders 1 and 2 to choose a bank independently for A and B. Tap either encoder or Shape knob for the bank picker and its live waveform. Drag the black Shape knobs or patch A SHP and B SHP to scan. Turn 4 for PD A or press it for PD B. SHIFT + 2 adjusts B Fine.</p>
-<p><b>XMOD.</b> Press WAVE again. Turn encoders 1 and 2 for the MOD 1 and MOD 2 types. Choose PM, Scan, PD, TZFM, AM or Fold. Turn 3 for C bank and 4 for Shape C. Press 4 to use C Ratio as an LFO rate. The Fold type processes one oscillator before its fader. AB Fold processes the sum separately. Try programs 181–216 in Cross modulation.</p>
+<p><b>Wave.</b> Turn 1, 2 or 3 for Bank A, B or C. Tap a bank to preview it. Turn 4 for Shape C. Press 4 to use C Ratio as an LFO rate. The A and B pots set Shape A and Shape B.</p>
+<p><b>XMOD.</b> Press WAVE again. Use 1 and 2 for the MOD 1 and MOD 2 types. Choose PM, Scan, PD, TZFM, AM or Fold. The Fold type processes one oscillator before its fader. AB Fold processes the sum separately. Try programs 181–216 in Cross modulation.</p>
 <p><b>Wave banks.</b> Pair is the original sine to saw range. Classic sweeps from sine through triangle, saw and square to a 12.5% pulse. Vowel, Hollow and Teeth each have 33 frames. With Follow on, try DnB · Vowel, Brostep · Hollow and Industrial · Teeth with their matching patterns. Tap Upper to hear them alone.</p>
-<p><b>Phase distortion.</b> Press WAVE 4 to select PD A or PD B, then turn. Try Phase bite with Follow on. The faint cycle shows the original shape and the bright trace follows CV. Tap Shape for a slider, or use the editor for exact amounts.</p>
-<p><b>Mod Wave.</b> Encoder 3 blends B’s sine into its shaped waveform before the B fader. MOD 1 sets how strongly B modulates A. With Follow on, try Ghost B. B’s fader and the product are down, so changes to Shape B reach the output only through phase modulation. The Waves display shows the three curves over one cycle before phase changes. Press View for the actual outputs.</p>
-<p><b>Dim fader?</b> Move it to see what blocks its signal. If the screen says <b>Osc Bus 0%</b>, press PATH until the Voice row appears, then turn encoder 3. On Keyhole, try raising A straight away. Its shared bus now starts at 35%. A temporary wait for a gate or kick leaves the lights steady.</p>
+<p><b>Phase distortion.</b> On WAVE, hold SHIFT and turn encoder 1 for PD A or 2 for PD B. Try Phase bite with Follow on. The faint cycle shows the original shape and the bright trace follows CV. Tap Shape for a slider, or use the editor for exact amounts.</p>
+<p><b>Mod Wave.</b> XMOD encoder 3 blends B’s sine into its shaped waveform before the B fader. MOD 1 sets how strongly B modulates A. With Follow on, try Ghost B. B’s fader and the product are down, so changes to Shape B reach the output only through phase modulation. The Waves display shows the three curves over one cycle before phase changes. Press View for the actual outputs.</p>
+<p><b>Dim fader?</b> Move it to see what blocks its signal. If the screen says <b>Osc Bus 0%</b>, press PATH, hold SHIFT and turn encoder 3. On Keyhole, try raising A straight away. Its shared bus now starts at 35%. A temporary wait for a gate or kick leaves the lights steady.</p>
 <p><b>Forge.</b> Nine faders set the source and return levels. Osc Bus scales A, B and AB together. In Add, these three levels are independent. Fade reduces A and B as the product rises. C can modulate B or A. It has no direct fader. The B fader leaves B → A modulation intact. Tap a value for precise input. Enable Follow for the full patch demonstrations. Try Split pulse for the shape controls, Sidebands for the mixer, Fracture for noise and detuned delay, Throat for C → B, Rivet for ringing steel, and Shear for short repeatable attacks.</p>
 <p><b>Excitation.</b> Noise has its own level, colour and decay. Length at Gate sustains. AB in Ring multiplies the oscillators. Self PM feeds the previous filtered upper sample into A. Turn it up gradually. Phase Reset restarts the upper oscillators on each gate.</p>
 <p><b>Resonators.</b> Wet blends in the sum of the independent R1 and R2 returns. R1 Sign reverses Regen. R2 Tune is relative to Ring Tune. R2 Regen is signed. Both share Damp. Choke clears both tails, leaving the dry sound. Steps opens a rhythm lane. Split EQ makes Bands the low gain and High Gain the second gain.</p>
@@ -5201,7 +5216,7 @@ function renderComparison(){
   }
  }
  compareFields('Module','',P.operators,target.operators,{
-  one:['MOD 1 type',v=>modTypes[v]],two:['MOD 2 type',v=>modTypes[v]],bank:['C bank',v=>waveNames[v]],
+  one:['MOD 1 type',v=>modTypes[v]],two:['MOD 2 type',v=>modTypes[v]],bank:['Bank C',v=>waveNames[v]],
   shape:['Shape C',v=>v+'%'],slow:['C range',v=>v?'LFO':'Audio']});
  compareFields('Harmony','',P.harmony,target.harmony,{musical:['B scale',v=>v?'Musical':'Harmonic'],
   chord:['Chord',v=>chordNames[v]],inversion:'Inversion',voicing:['Voicing',v=>layouts[v]],stretch:'Stretch %',count:'Custom pairs'});
@@ -6079,22 +6094,26 @@ const rackUI=(()=>{
  const pots=[[0,SHAPE_B,1,3,25,26,28],[12,13,15,16,17,18,20]];
  const TRIM=control.length,MUTE=TRIM+1,CHORD=MUTE+6;
  // TONE already has an OFF detent. Keep the editor's audition bypass
- // out of the panel and preserve the IDs of all other PLAY assignments.
+ // out of the panel.
  const pathIds=[0,1,2,4,5].map(i=>MUTE+i);
  const views=['Voice','Stages','Levels','EQ','CV','Routes','Waves'];
  const ROUTES=views.indexOf('Routes'),WAVES=views.indexOf('Waves');
  // The LCD, key legends, parameter guide and encoder gestures share this map.
- // Each page has two rows of four. A repeated key selects another pair of rows.
+ // One home per digital setting. WAVE cycles through the two oscillator rows.
+ const harmonyFields=[
+  ['voicing','Voicing',layouts],['inversion','Inversion',['Root','First','Second','Third','Fourth']],['stretch','Stretch']
+ ];
+ const isHarmony=id=>id===CHORD||id>=VOICING&&id<=STRETCH;
  const pages={
-  PLAY:{main:[PM_WAVE,PD_A,PD_B,FOLD, 6,7,10,2],alternate:'Assign'},
-  WAVE:{main:[BANK_A,BANK_B,PM_WAVE,PD_A, 5,2,FOLD,PD_B],view:WAVES},
-  BODY:{main:[23,24,31,32, 19,35,36,33],view:views.indexOf('EQ')},
-  PATH:{main:[MUTE+1,MUTE+2,39,MUTE+4, 29,14,TRIM,MUTE+5],again:[6,7,10,CHORD, 8,9,30,MUTE],alternate:'Voice',view:ROUTES}
+  VOICE:{main:[6,7,8,2, CHORD,VOICING,INVERSION,STRETCH],view:0},
+  WAVE:{main:[BANK_A,BANK_B,OP+2,OP+3, PD_A,PD_B,OP+4,29],view:WAVES},
+  XMOD:{main:[OP,OP+1,PM_WAVE,FOLD, 9,30,5,39],view:WAVES,key:'WAVE'},
+  BODY:{main:[31,32,33,14, 19,35,36,MUTE+4],view:views.indexOf('EQ')},
+  PATH:{main:[MUTE,MUTE+1,MUTE+2,MUTE+5, 23,24,10,TRIM],view:ROUTES}
  };
+ const pageKeys=Object.keys(pages).filter(name=>!pages[name].key);
  const slotLabel=j=>j<4?String(j+1):'SHIFT + '+(j-3);
- const pdPair=[PD_A,PD_B];
- const playKey='modularcore.forge.play.6',defaults=pages.PLAY.main.slice();
- let page=panelDemo||wiringDemo?'PATH':demoIndex>=152?'PLAY':'WAVE',shifted=false,second=false;
+ let page=panelDemo||wiringDemo?'PATH':'WAVE',shifted=false;
  // Keep stable IDs during drags, even when the page changes under another finger.
  const VCA=CHORD+1,CV=VCA+4,ENV=CV+4;
  const contours=[['Attack',0,4000],['Decay',1,8000],['Sustain',0,100],['Release',1,8000],
@@ -6102,13 +6121,13 @@ const rackUI=(()=>{
  const LFO=ENV+contours.length*2,DEPTH=LFO+4,SLOT=DEPTH+4;
  const slotControl=j=>SLOT+1+3*j;
  const slotFor=id=>Math.floor((id-SLOT-1)/3);
- const OP=160,isOp=id=>id>=OP&&id<OP+opFields.length;
  const jackIndex=id=>id>=CV&&id<ENV?id-CV:id>=DEPTH&&id<DEPTH+4?id-DEPTH:-1;
  function special(id){
   if(id>=RCL)return library.control(id-RCL);
-  if(isOp(id)){
-   const [key,name,labels]=opFields[id-OP],v=P.operators[key];
-   return {name,v,text:labels?labels[v]:v+'%',range:[0,labels?labels.length-1:100],set:x=>P.operators[key]=x};
+  if(isOp(id)||id>=VOICING&&id<=STRETCH){
+   const op=isOp(id),values=op?P.operators:P.harmony;
+   const [key,name,labels]=op?opFields[id-OP]:harmonyFields[id-VOICING],v=values[key];
+   return {name,v,text:labels?labels[v]:v+'%',range:[0,labels?labels.length-1:op?100:200],set:x=>values[key]=x};
   }
   if(id===CHORD)return {name:'Chord',v:P.harmony.chord,text:chordNames[P.harmony.chord],
    range:[0,chordNames.length-1],set:x=>P.harmony.chord=x};
@@ -6146,19 +6165,18 @@ const rackUI=(()=>{
    text:labels?labels[v]:v+(hi===100?'%':' ms'),range:[lo,hi],set:x=>target[key]=x};
  }
  const extraPages={
-  XMOD:[OP,OP+1,OP+2,OP+3, OP+4,PM_WAVE,PD_A,PD_B],
   ENV:[VCA,VCA+1,VCA+2,VCA+3, LFO,LFO+1,LFO+2,LFO+3],
-  CV:[DEPTH,DEPTH+1,DEPTH+2,DEPTH+3, CV,CV+1,CV+2,CV+3],
-  E1:contours.map((_,j)=>ENV+j),E2:contours.map((_,j)=>ENV+contours.length+j)
+  E1:contours.map((_,j)=>ENV+j),E2:contours.map((_,j)=>ENV+contours.length+j),
+  CV:[DEPTH,DEPTH+1,DEPTH+2,DEPTH+3, CV,CV+1,CV+2,CV+3]
  };
  const encRow=(alt=shifted)=>{
   if(library.open)return [RCL,RCL+1,RCL+2,RCL+3];
   if(page==='MOD'){const i=slotControl(selectedSlot);return [SLOT,i,i+1,i+2]}
-  const row=extraPages[page]||(second?pages[page].again:pages[page].main);
+  const row=extraPages[page]||pages[page].main;
   return alt?row.slice(4):row.slice(0,4);
  };
  const encId=j=>encRow()[j];
- const rowTitle=()=>(second?pages[page].alternate:page)+(shifted?' / SHIFT':'');
+ const rowTitle=()=>page+(shifted?' / SHIFT':'');
  const shortNames={0:'Shape A',1:'B ratio',2:'B fine',3:'MOD 1',4:'B level',6:'Unison',10:'Osc bus',12:'Tune',22:'Noise',23:'Colour',24:'Length',25:'C ratio',28:'Self PM',30:'Bend ms',31:'R1 sign',32:'R2 tune',33:'R2 regen',34:'R2',35:'EQ link',36:'High',37:'Ext in',38:'A level',39:'AB mix',40:'R1'};
  const routeNames=['B','Strike','Res','Tone','Drive','Sub'];
  const nameOf=i=>i>=CHORD?special(i).name:i===26||i===25&&P.operators.slow?controlName(i):i>=MUTE?routeNames[i-MUTE]:i===TRIM?'Trim':i===18&&!P.wiring.tone&&P.knobs[35]?'Low':shortNames[i]||controlName(i);
@@ -6324,7 +6342,6 @@ const rackUI=(()=>{
  const held=new Map();
  const fixed=[...pots.flat(),...channelIds];
  const digital=control.map((_,i)=>i).filter(i=>!fixed.includes(i));
- const encoderIds=[...digital,TRIM,...pathIds,CHORD];
  // Only these fields can travel with a sound. Jack targets, depths, cable sources,
  // panel levers, faders, pots and the browser score stay with the instrument.
  const RCL=200;
@@ -6612,7 +6629,7 @@ const rackUI=(()=>{
    if(i===SLOT){select(null);refresh();return}
    if(i>SLOT&&i<OP)selectedSlot=slotFor(i);
    select(i);
-   if(i===CHORD||isOp(i))edit();
+   if(isHarmony(i)||isOp(i))edit();
    else if(jackIndex(i)>=0)changeJacks(jackIndex(i),i>=DEPTH?'depth':'dest');
    else editMod();
    return;
@@ -6631,7 +6648,9 @@ const rackUI=(()=>{
  }
  function tap(i){
   if(i>=RCL)return library.press(i-RCL);
+  if(isHarmony(i))return expression();
   if(isOp(i)){
+   if(i===OP+2)return openCBank();
    if(i===OP+3||i===OP+4)return setParam(OP+4,1-P.operators.slow);
    return setParam(i,(valueOf(i)+1)%(range(i)[1]+1));
   }
@@ -6655,14 +6674,6 @@ const rackUI=(()=>{
   if(i>=ENV)return expression(2);
   if(i>=CV)return expression(1,i-CV);
   if(i>=VCA)return setParam(i,(valueOf(i)+1)%4);
-  if(i===CHORD)return expression();
-  if(page==='PATH'&&(shifted||i===6)&&encId(0)===i)return expression();
-  if(page==='WAVE'&&[PM_WAVE,FOLD,...pdPair].includes(i)){
-   // Press swaps the primary and Shift assignments together.
-   const row=pages.WAVE.main,j=pdPair.includes(i)?3:2;
-   [row[j],row[j+4]]=[row[j+4],row[j]];
-   showRow();return;
-  }
   select(i);drawDisplay();
   if(isBinary(i))setParam(i,1-valueOf(i));
   else if(i===BANK_A||i===BANK_B){
@@ -6819,6 +6830,23 @@ const rackUI=(()=>{
      detail:'Stack intervals above the root. Off returns to Unison. Press for voicing and inversion',value:format(id)});
     return;
    }
+   if(isOp(id)||isHarmony(id)){
+    const field=special(id);
+    const labels=(isOp(id)?opFields[id-OP]:harmonyFields[id-VOICING])[2];
+    const detail=isOp(id)?[
+     'Choose how B modulates A. The MOD 1 pot controls depth',
+     'Choose how the second send modulates its destination. The MOD lever sets the route',
+     'Choose a bank for C. Press to open the waveform preview',
+     'Scan the C bank. Press to switch between audio and LFO',
+     'Use the C Ratio pot for pitch tracking or free LFO speed'
+    ][id-OP]:[
+     'Space the chord tones. Press for Harmony',
+     'Raise the lowest chord tones by one octave',
+     'Scale the intervals of the chord. At 100% the intervals are unchanged'
+    ][id-VOICING];
+    rows.push({id,where,name:field.name,options:labels?labels.join(' / '):'0–'+field.range[1]+'%',cv:'—',detail,value:field.text});
+    return;
+   }
    const bypass=id>=MUTE;
    const name=bypass?routeNames[id-MUTE]+' path':id===TRIM?'Upper trim':
     ({3:'MOD 1',12:'Tune · Ring Tune',26:'MOD 2',37:'EXT IN',38:'OSC A',4:'OSC B',34:'R2',40:'R1'})[id]||control[id][0];
@@ -6841,39 +6869,34 @@ const rackUI=(()=>{
     detail:s.hints.map((hint,j)=>s.caps[j]+' — '+hint).join(' ').replace(/\.$/,''),value:s.names[P.wiring[id]]});
   }
   for(const [name,p] of Object.entries(pages)){
-   if(name==='PLAY')continue;
-   const rows=group(p.again?name+' + '+p.alternate:name);
-   for(const [layer,ids] of [['',p.main],[' ×2',p.again]]){
-    ids?.forEach((id,j)=>row(rows,id,name+layer+' '+slotLabel(j)));
-   }
+   const title=p.key?p.key+' ×2 · '+name:name;
+   const rows=group(title);
+   p.main.forEach((id,j)=>row(rows,id,title+' '+slotLabel(j)));
   }
   return groups;
  }
  function parameterGuide(){
   const groups=parameterMap();
-  const guideRows=Object.entries(pages).flatMap(([name,p])=>
-   p.again?[[name,p.main],[name+' ×2',p.again]]:[[name,p.main]]);
-  const head=[...guideRows,...Object.entries(extraPages)].map(([name,ids])=>{
+  const guideRows=Object.entries(pages).map(([name,p])=>[p.key?name+'<br>'+p.key+' ×2':name,p.main]);
+  const head=[...guideRows,...Object.entries(extraPages),['MOD<br>CV ×2',[SLOT,slotControl(0),slotControl(0)+1,slotControl(0)+2]]].map(([name,ids])=>{
    const cells=ids.slice(0,4).map((id,j)=>{
     const label=nameOf(id);
-    return '<div>'+label+'<small>'+nameOf(ids[j+4])+'</small></div>';
+    const alt=ids.length===4?(j===3?'Press to clear':''):nameOf(ids[j+4]);
+    return '<div>'+label+'<small>'+alt+'</small></div>';
    });
    return '<div class="guideRow"><strong>'+name+'<small>⇧</small></strong>'+cells.join('')+'</div>';
   }).join('');
   const rows=groups.map(({title,rows})=>'<section><h3>'+title+'</h3>'+rows.map(r=>{
    const {id,where,name,options,cv,detail,value}=r;
    const mod=routeSummary(id);
-   const links=pages.PLAY.main.flatMap((v,j)=>v===id?['PLAY '+slotLabel(j)]:[]);
-   const also=links.length?' · '+links.join(' · '):'';
    const patch=cv==='—'?'':(cv==='Virtual'?'Mod slot or CV 1–4':'CV jack · '+cv)+(mod?' · '+mod:'');
-   const section=title.split(' + ')[where.includes('×2')?1:0];
-   const search=[name,where,also,section,control[id]?.[0],typeof id==='number'?nameOf(id):'',detail,patch,options].join(' ');
-   return '<div class="guideSetting" data-setting="'+id+'" data-search="'+search+'"><div><b>'+name+'</b><small>'+where+also+'</small></div>'+
+   const search=[name,where,title,control[id]?.[0],typeof id==='number'?nameOf(id):'',detail,patch,options].join(' ');
+   return '<div class="guideSetting" data-setting="'+id+'" data-search="'+search+'"><div><b>'+name+'</b><small>'+where+'</small></div>'+
     '<div>'+detail+'.<small>'+options+(patch?' &nbsp; / &nbsp; '+patch:'')+'</small></div><output>'+value+'</output></div>';
   }).join('')+'</section>').join('');
   const {harmony:h,motion:m}=P;
   const editors=[
-   ['Harmony','SHIFT + PATH 1','Choose a harmonic ratio or musical interval. Edit chord, inversion, voicing, Stretch and custom offsets.',chordNames[h.chord],chordNames.join(' ')],
+   ['Harmony','VOICE · SHIFT + 1','Choose a harmonic ratio or musical interval. Edit chord, inversion, voicing, Stretch and custom offsets.',chordNames[h.chord],chordNames.join(' ')],
    ['Four CV inputs','Tap CV 1–4','PD A, PD B, Fold and Drive start at +35%. CV assignments and depths stay through recall and Init. Patch Rastouille or test a voltage.',m.inputs.filter(r=>r.src).length+' / 4','CV 1 CV 2 CV 3 CV 4 Spread B interval Chord'],
    ['Envelopes','ENV 1 and 2','Set gate or kick trigger, attack, decay, sustain, release and curve. Choose which source controls amplitude.','Amp '+ampNames[m.amp],'AD ADSR ENV 2'],
    ['LFOs','ENV + SHIFT','Set wave, tempo sync or free Hz, restart, phase and skew. Each LFO sends one waveform to all its slots.',m.lfo.map(l=>l.sync?l.beats===1/3?'⅓ beat':l.beats===2/3?'⅔ beat':l.beats+' bt':l.hz+' Hz').join(' / '),lfoNames.join(' ')+' LFO 2'],
@@ -6884,11 +6907,11 @@ const rackUI=(()=>{
    '<div><a href="#harmony">'+name+' ↗</a><small>'+where+'</small></div><div>'+detail+'</div><output>'+now+'</output></div>').join('');
   return `<div id="parameterMap">
    <p><a id="guideSounds" href="#sounds">Browse all ${recipes.length} sounds</a> · Search by instrument, number, waveform or CV route.</p>
-   <p><b>Shift + Play opens Recall.</b> Use 1 for a scope, 2 to browse, 3 for timing and protections, 4 for your slot. Hold 2 to audition and release to return. Press 2 to load. Press 4 to cancel or compare. Hold 4 and press again to save. Play exits. Inputs and physical positions stay live.</p>
-   <p><b>Four push encoders.</b> Hold SHIFT for the gold row of four or tap to latch it. Press PATH twice for Voice. Init resets the digital sound and keeps the physical panel, CV assignments, depths, cables and favourites.</p>
+   <p><b>SHIFT + VOICE opens Recall.</b> Use 1 for a scope, 2 to browse, 3 for timing and protections, 4 for your slot. Hold 2 to audition and release to return. Press 2 to load. Press 4 to cancel or compare. Hold 4 and press again to save. VOICE exits. Inputs and physical positions stay live.</p>
+   <p><b>Four push encoders.</b> Hold SHIFT for the gold row of four or tap to latch it. VOICE groups tuning and unison. Press VOICE, then SHIFT for chord settings. Init keeps panel positions, CV assignments, depths and cables.</p>
    <div class="encoderGuide"><div class="guideRow"><strong>KEY</strong><span>1</span><span>2</span><span>3</span><span>4</span></div>${head}</div>
-   <p><b>WAVE ×2 · XMOD.</b> Choose MOD 1 and MOD 2 independently from PM, Scan, PD, TZFM, AM and Fold. Turn 3 for C bank and 4 for Shape C. Press 4 for LFO or audio. The C Ratio knob sets the speed. Fold acts on the destination oscillator before its fader, separately from AB Fold.</p>
-   <p>Press <b>WAVE 3</b> to swap Mod Wave and Fold or <b>WAVE 4</b> to swap PD A and B between rows. Hold PLAY to assign favourites. Use PATH ×2 encoder 4 for Chord. Press for Harmony. Set the TONE lever to OFF to bypass it.</p>
+   <p><b>WAVE.</b> Use 1–3 for banks A, B and C. Press a bank for a preview. Turn 4 for Shape C and press it to switch between audio and LFO. SHIFT puts PD A and B under their banks and C range under Bank C.</p>
+   <p><b>WAVE ×2 · XMOD.</b> Turn 1 and 2 to set each modulation type. Turn 3 for Mod Wave and 4 for the separate AB Fold depth. Set the TONE lever to OFF to bypass it.</p>
    <p><b>ENV</b> cycles A / B / AB / Sub assignments, ENV 1 and ENV 2. SHIFT selects wave and rate for both LFOs or the trigger, contour, amp source and curve. The amp source controls noise when VCAs are independent, otherwise all voices. Kick always uses AD. <b>CV</b> adjusts four signed depths. Hold SHIFT to assign destinations. Press to restore one printed target at the current depth. Tap a jack or screen row for sources and Reset CV 1–4. <b>CV again</b> opens eight modulation slots. Press 1 to see all slots or SHIFT + press 4 to clear the selected slot. VIEW cycles all seven displays, including Levels. CHOKE cuts both tails.</p>
    <div class="guideFind"><input type="search" id="findSetting" aria-label="Find a sound setting" placeholder="Find a setting, key or CV jack"><span id="foundSettings" role="status"> ${groups.reduce((n,g)=>n+g.rows.length,editors.length)} entries</span></div>
    <p class="guideLegend">Panel positions run left to right. Values show the current patch before CV. SHIFT only changes the encoders. <a href="#guideNotes">Inputs, recall and playing tips ↓</a></p>
@@ -6898,28 +6921,28 @@ const rackUI=(()=>{
  function showRow(){
   select(null);
   $('shiftKey').setAttribute('aria-pressed',shifted);
-  for(const name of Object.keys(pages))$('page'+name).setAttribute('aria-pressed',page===name||name==='WAVE'&&page==='XMOD');
+  for(const name of pageKeys)$('page'+name).setAttribute('aria-pressed',(pages[page]?.key||page)===name);
+  $('recallKey').setAttribute('aria-pressed',library.open);
   $('envKey').setAttribute('aria-pressed',['ENV','E1','E2'].includes(page));
   $('cvKey').setAttribute('aria-pressed',page==='CV'||page==='MOD');
-  const tip=page==='MOD'?'Press 1 for all slots · SHIFT + press 4 to clear · CV for jacks':page==='XMOD'?modSummary()+' · Press Shape C for Audio / LFO':shifted?(page==='PATH'?'Press 1 for Harmony':page==='ENV'?'Press for LFO settings':'SHIFT · Alternate row'):page==='WAVE'&&!second?'Press WAVE again for modulation types and C':
-   page==='PATH'?'SHIFT + press 1 for Harmony':page==='ENV'?'Press ENV for the first contour':
+  const tip=page==='MOD'?'Press 1 for all slots · SHIFT + press 4 to clear · CV for jacks':page==='XMOD'?modSummary()+' · WAVE for banks':
+   page==='VOICE'?(shifted?'Press Chord for Harmony':'SHIFT for chord settings · SHIFT + VOICE for Recall'):
+   page==='WAVE'?(shifted?'PD A and B · C range · phase reset':'Press a bank to preview · WAVE again for XMOD'):
+   page==='ENV'?(shifted?'Press for LFO settings':'Press ENV for the first contour'):
    page==='CV'?'Turn for depth · SHIFT to assign · Press to restore · CV again for mod slots':'SHIFT for the second row';
-  setHint(library.open?'Recall · Turn 1 for scope · Hold 2 to audition · Press PLAY to exit':rowTitle()+'   /   '+encRow().map(fullName).join('  ·  ')+'   /   '+tip);
+  setHint(library.open?'Recall · Turn 1 for scope · Hold 2 to audition · Press VOICE to exit':rowTitle()+'   /   '+encRow().map(fullName).join('  ·  ')+'   /   '+tip);
   refresh();
  }
+ function toggleRecall(){
+  shifted=false;pressShift=null;page='VOICE';setView(pages.VOICE.view);
+  library.toggle();showRow();
+ }
  function choosePage(name){
-  if(name==='PLAY'&&(shifted||library.open)){
-   shifted=false;pressShift=null;second=false;page='PLAY';frozen=null;
-   library.toggle();showRow();return;
-  }
+  if(name==='VOICE'&&(shifted||library.open))return toggleRecall();
   library.close();
-  if(name==='WAVE'&&page==='WAVE')name='XMOD';
-  second=!!pages[name]?.again&&page===name&&!second;
-  page=name;shifted=false;
-  if(name==='XMOD')setView(WAVES);
-  else if(name==='CV'||name==='MOD')setView(4);
-  else if(['ENV','E1','E2'].includes(name))setView(2);
-  else if(pages[name].view!=null)setView(pages[name].view);
+  if(name==='WAVE'&&page==='WAVE'&&view===WAVES)name='XMOD';
+  page=name;shifted=false;pressShift=null;
+  setView(name==='CV'||name==='MOD'?4:pages[name]?.view??2);
   showRow();
  }
  // A tap latches for one-handed playing. Holding or using a second control
@@ -6960,35 +6983,7 @@ const rackUI=(()=>{
   host.addEventListener('keydown',markUsed,true);
   window.addEventListener('blur',()=>releaseShift(true));
  }
- function mapPlay(){
-  library.close();shifted=false;refresh();
-  modal('Play encoders','<p>Hold or tap SHIFT for the gold row. These assignments apply to every patch in this browser.</p>');
-  const selects=pages.PLAY.main.map((id,j)=>{
-   const label=document.createElement('label'),el=document.createElement('select');
-   label.className='playAssignment';label.textContent=j<4?'PLAY '+(j+1):slotLabel(j);
-   el.setAttribute('aria-label','Play encoder '+slotLabel(j));
-   for(const i of encoderIds)el.add(new Option(fullName(i),i));
-   el.value=id;label.append(el);$('options').append(label);
-   return el;
-  });
-  group('options',['Apply','Restore defaults'],j=>{
-   if(j){selects.forEach((el,k)=>el.value=defaults[k]);return}
-   pages.PLAY.main=selects.map(el=>+el.value);
-   $('modal').close();shifted=false;choosePage('PLAY');
-   try{localStorage.setItem(playKey,JSON.stringify(pages.PLAY.main))}catch{setHint('Play assignments are active for this session.')}
-  });
- }
- function bindPlayHold(play){
-  let mapTimer;
-  play.onpointerdown=e=>{
-   if(e.button)return;
-   play.setPointerCapture(e.pointerId);
-   if(!library.open)mapTimer=setTimeout(mapPlay,550);
-  };
-  play.oncontextmenu=e=>e.preventDefault();
-  play.onlostpointercapture=()=>clearTimeout(mapTimer);
- }
- const panelKeys=[['shiftKey','SHIFT'],['chokeKey','CHOKE'],['view','VIEW'],['envKey','ENV'],['cvKey','CV'],...Object.keys(pages).map(name=>['page'+name,name])];
+ const panelKeys=[['shiftKey','SHIFT'],['chokeKey','CHOKE'],['view','VIEW'],['envKey','ENV'],['cvKey','CV'],...pageKeys.map(name=>['page'+name,name])];
  function createPanel(){
   const face=$('metal');
   face.setAttribute('viewBox',`0 0 ${W} ${H}`);
@@ -7033,43 +7028,26 @@ const rackUI=(()=>{
   button($('envKey'),()=>choosePage(({ENV:'E1',E1:'E2'})[page]||'ENV'));
   button($('cvKey'),()=>choosePage(page==='CV'?'MOD':'CV'));
   button($('chokeKey'),()=>playing?$('chokeNow').click():setHint('Play the loop to choke the resonators.'));
-  for(const [name,p] of Object.entries(pages)){
+  for(const name of pageKeys){
    const key=$('page'+name);
    button(key,()=>choosePage(name));
-   key.querySelector('title').textContent=name==='WAVE'?'WAVE · Press again for XMOD':p.again?name+' · Press again for '+p.alternate:name;
+   key.querySelector('title').textContent=({
+    VOICE:'VOICE · Unison and tuning · SHIFT row for chords · SHIFT + VOICE for Recall',
+    WAVE:'WAVE · Banks A, B and C · Press again for XMOD',
+    BODY:'BODY · Resonators · SHIFT for EQ and drive',
+    PATH:'PATH · Signal paths · SHIFT for noise and levels'
+   })[name];
   }
-  const play=$('pagePLAY');
-  play.querySelector('title').textContent='Play · Shift + tap for Recall · Hold to assign encoders';
-  bindPlayHold(play);
   jackOrder.forEach(id=>{
    const el=$('socket'+id);ports.push(el);button(el,()=>connect(id));
   });
-  try{
-   const mapped=localStorage.getItem(playKey)??localStorage.getItem('modularcore.forge.play.5');
-   const v4=localStorage.getItem('modularcore.forge.play.4'),v3=localStorage.getItem('modularcore.forge.play.3'),v2=localStorage.getItem('modularcore.forge.play.2');
-   let saved=JSON.parse(mapped??v4??v3??v2??localStorage.getItem('modularcore.forge.play.1'));
-   // Older assignments numbered trim and bypasses immediately after the last knob.
-   const oldTrim=v4?47:v3?45:v2?44:41;
-   if(!mapped&&Array.isArray(saved))saved=saved.map(i=>i>=oldTrim?i+TRIM-oldTrim:i);
-   if(Array.isArray(saved)&&saved.length===5)saved.splice(4,0,...defaults.slice(4,7));
-   if(Array.isArray(saved)&&saved.length===defaults.length){
-    // Retire old panel assignments without displacing any valid favourites.
-    const free=defaults.filter(i=>!saved.includes(i));
-    pages.PLAY.main=saved.map((v,j)=>{
-     if(encoderIds.includes(v))return v;
-     const i=free.indexOf(defaults[j]);
-     return free.splice(i<0?0:i,1)[0];
-    });
-   }
-  }catch{}
   showRow();
  }
  function syncControl(ui,i){
   const {node,hand,thumb}=ui;
   const value=hand||thumb?position(i):valueOf(i);
-  const dual=page==='WAVE'&&pdPair.includes(i);
   const block=signalBlock(i),hint=idleHint(i,block);
-  const state=[i,value,valueOf(i),P.operators.one,P.operators.two,P.operators.slow,(i>=RCL||i>=LFO&&i<DEPTH)?nameOf(i)+format(i):'',P.knobs[35],P.wiring.mod,P.wiring.tone,P.inlets.pm,hint,dual,P.harmony.musical,!!P.motion.vca].join('/');
+  const state=[i,value,valueOf(i),P.operators.one,P.operators.two,P.operators.slow,(i>=RCL||i>=LFO&&i<DEPTH)?nameOf(i)+format(i):'',P.knobs[35],P.wiring.mod,P.wiring.tone,P.inlets.pm,hint,P.harmony.musical,!!P.motion.vca].join('/');
   if(state===ui.state)return;
   ui.state=state;
   const [lo,hi]=range(i),v=(value-lo)/(hi-lo);
@@ -7077,7 +7055,8 @@ const rackUI=(()=>{
   node.setAttribute('aria-label',fullName(i));node.setAttribute('aria-valuenow',value);
   node.setAttribute('aria-valuetext',read);node.setAttribute('aria-valuemin',lo);node.setAttribute('aria-valuemax',hi);
   if(thumb)node.classList.toggle('blocked',!!block);
-  const tip=hint||(dual?'Press to switch to '+(i===PD_A?'PD B':'PD A'):page==='WAVE'&&[FOLD,PM_WAVE].includes(i)?'Press for Mod Wave / Fold':'');
+  const tip=hint||(isHarmony(i)?'Press for Harmony':i===OP+3?'Press for Audio / LFO':
+   [BANK_A,BANK_B,OP+2].includes(i)?'Press to preview the bank':'');
   node.setAttribute('aria-description',tip);
   const title=fullName(i)+' · '+read+(tip?' · '+tip:'');
   if(node instanceof HTMLElement)node.title=title;
@@ -7156,20 +7135,17 @@ const rackUI=(()=>{
   if($('scopeDialog').open&&encId(2)===10)return 'Slide Osc Bus up';
   if(encId(2)===10)return 'Osc Bus 0% · Turn enc 3';
   const target=$('scopeDialog').open?'Osc Bus':'Enc 3';
-  if(page==='PATH'&&second)return 'Bus 0% · Release Shift → '+target;
-  return (page==='PATH'?'Bus 0% · PATH → ':'Bus 0% · PATH ×2 → ')+target;
+  return 'Bus 0% · '+(page==='PATH'&&!library.open?'':'PATH → ')+'Shift + '+target;
  }
  function muteTip(index){
   if(index===3)return 'Editor · Restore tone';
   const name=routeNames[index],id=MUTE+index;
   if(!active)return name+' muted · restore '+name;
-  const voice=pages.PATH.again.includes(id);
-  const key=(voice?pages.PATH.again:pages.PATH.main).indexOf(id);
-  const here=page==='PATH'&&second===voice;
-  const path=here?'':voice&&page!=='PATH'?'PATH ×2 → ':'PATH → ';
-  const target=$('scopeDialog').open?'Tap '+name:'Enc '+(key%4+1);
-  const action=key>=4?(here&&shifted?target:'Shift 4'):here&&shifted?'Release Shift → '+target:target;
-  return name+' muted · '+path+action;
+  const [key,p]=Object.entries(pages).find(([,p])=>p.main.includes(id));
+  const slot=p.main.indexOf(id),here=page===key&&!library.open;
+  const target=$('scopeDialog').open?'Tap '+name:'Enc '+(slot%4+1);
+  const action=slot>=4?(here&&shifted?target:'Shift '+(slot-3)):here&&shifted?'Release Shift → '+target:target;
+  return name+' muted · '+(here?'':key+' → ')+action;
  }
  function levelsLCD(m){
   const closed=blockedByBus();
@@ -7274,7 +7250,9 @@ const rackUI=(()=>{
   const m=frozen||info,wave=view<2&&!library.open;
   fill(0,0,950,540,'#061214');fill(0,0,950,56,'#0d2021');
   textLCD(23,39,view===3&&P.wiring.tone?(P.wiring.tone===1?'OFF':'VCF'):views[view],ivory,32);
-  if(view===WAVES)textLCD(168,38,'A '+format(BANK_A)+'  /  B '+format(BANK_B),mint,24,'left',470);
+  if(view===WAVES)textLCD(168,38,page==='XMOD'?'B → A   /   '+send2():
+   'C · '+(P.wiring.mod===2?'Idle · Mutual':P.inlets.pm?'Idle · EXT MOD':display(25,m.k[25])+' · '+(P.operators.slow?'LFO':'Audio')),mint,24,'left',325);
+  if(view===WAVES)textLCD(511,38,page==='XMOD'?'→ BANKS':'→ XMOD',amber,23,'left',158);
   if(view===0){textLCD(182,38,'● Upper',amber);textLCD(326,38,'● Sub',mint)}
   if((view===0||view===4)&&m.chord)textLCD(500,38,chordNames[m.chord]+' / '+m.notes.length,amber,25,'left',185);
   if(view===1){textLCD(182,38,'● Osc',amber);textLCD(302,38,'● Excite',mint);textLCD(467,38,'● Ring',red)}
@@ -7303,7 +7281,15 @@ const rackUI=(()=>{
      fill(25,y+15,883,5,'#243d3c');fill(25,y+15,883*clip(m.k[id]/100),5,amber);
     }
     textLCD(25,263,cOff?'C idle · '+(P.wiring.mod===2?'Mutual feedback':'EXT MOD'):'C · '+waveNames[op.bank]+' · '+op.shape+'% · '+display(25,m.k[25]),cOff?ice:mint,29,'left',874);
-    textLCD(25,305,'Press Shape C to switch Audio / LFO',amber,23);
+    textLCD(25,305,'B → A · '+Math.round(m.k[PM_WAVE])+'% shaped B',amber,23);
+    const reader=previewReaders[P.knobs[BANK_B]];
+    ctx.beginPath();ctx.strokeStyle=amber;ctx.lineWidth=2;
+    for(let n=0;n<240;n++){
+     const phaseB=n/240,sine=Math.sin(TAU*phaseB);
+     const wave=reader.wave(phaseB,1/240,m.k[SHAPE_B]*.01,m.k[PD_B],sine);
+     ctx.lineTo(410+n*2.08,292-22*pmSource(sine,wave,m.k[PM_WAVE]*.01));
+    }
+    ctx.stroke();
    }else ctx.drawImage($('wavePlot'),25,65);
   }
   if(view===ROUTES)routesLCD(m);
@@ -7323,7 +7309,7 @@ const rackUI=(()=>{
   $('metal').classList.toggle('busGuide',guide&&encId(2)!==10);
   const jack=page==='CV'?P.motion.inputs[jackIndex(last)]:null;
   const warning=block||(guide?busTip():'')||waiting||(jack?idleHint(jack.dest):idleHint(last,block))||(last==='mod'&&P.wiring.mod===2?'C idle · A feeds MOD 2':
-   last==='ab'&&P.wiring.ab===2?'Fold depth · PLAY 4 or WAVE 3':
+   last==='ab'&&P.wiring.ab===2?'Fold depth · XMOD 4':
    last==='tone'&&P.wiring.tone===2?'Freq · Q · LP / BP / HP':'');
   if(guide||block){
    fill(506,332,429,51,amber);
@@ -7338,14 +7324,16 @@ const rackUI=(()=>{
   }
   fill(0,389,950,151,shifted?'#302617':'#0d2325');
   for(let j=0;j<4;j++){
-   const id=encId(j),x=475+(j-1.5)*205,c=tintFor(id);
+   const id=encId(j),x=475+(j-1.5)*205;
+   const idle=id===6&&m.chord||id>=VOICING&&id<=STRETCH&&!m.chord||[OP+2,OP+3,OP+4].includes(id)&&(P.wiring.mod===2||P.inlets.pm);
+   const c=idle?'#93aba7':id===OP+2||id===OP+3?colors[1]:tintFor(id);
    if(j)fill(x-103,401,2,126,shifted?'#604e34':'#34504c');
    if(id===10&&blockedByBus()){
     fill(x-94,398,188,135,'#3b2a1b');
     fill(x-94,398,188,4,amber);
    }
-   textLCD(x,423,nameOf(id)+(page==='WAVE'&&pdPair.includes(id)?' ↔':''),c,27,'center',171);
-   textLCD(x,463,format(id),ivory,34,'center',166);
+   textLCD(x,423,nameOf(id),c,27,'center',171);
+   textLCD(x,463,format(id),idle?'#93aba7':ivory,34,'center',166);
    fill(x-74,478,148,5,shifted?'#564630':'#213e40');
    fill(x-74,478,148*amount(id),5,c);
    if(cvActive(id))fill(x-76+148*fraction(id,info.k[id]),471,5,18,mint);
@@ -7381,10 +7369,10 @@ const rackUI=(()=>{
   view=index;frozen=null;
   $('view').setAttribute('aria-label','View · '+views[view]);
  }
- function nextView(){library.close();inspectView((view+1)%views.length)}
+ function nextView(){if(library.open){library.close();showRow()}inspectView((view+1)%views.length)}
  function inspectView(index){
   setView(index);
-  setHint(['Upper and Sub · 21.33 ms, shared vertical scale','Osc, Excite, Ring · 21.33 ms, top to bottom','Nine source and return meters','EQ response before compensation','CV for jacks · CV again for eight internal slots','Signal activity for the four routes. Tap the glass to change any position.','A, B and the PM source. Faint traces show zero PD. Press WAVE 4 to switch between PD A and PD B.'][view]);
+  setHint(['Upper and Sub · 21.33 ms, shared vertical scale','Osc, Excite, Ring · 21.33 ms, top to bottom','Nine source and return meters','EQ response before compensation','CV for jacks · CV again for eight internal slots','Signal activity for the four routes. Tap the glass to change any position.','A, B and C. Faint traces show zero PD. WAVE again shows XMOD and the B → A blend.'][view]);
   drawDisplay();
  }
  function zoomScreen(){
@@ -7411,11 +7399,14 @@ const rackUI=(()=>{
    if(ui.node.hidden===show)ui.node.hidden=!show;
    if(show)syncControl(ui,target());
   }
+  const jump=$('wavePageLink');
+  jump.hidden=library.open||view!==WAVES;
+  if(!jump.hidden)jump.setAttribute('aria-label',page==='XMOD'?'Show wave banks':'Show XMOD');
   for(const key of $('scopeKeys').children){
    const on=$(key.dataset.key).getAttribute('aria-pressed');
    if(on!==null)key.setAttribute('aria-pressed',on);
   }
-  if(library.open)$('measure').textContent='Slide to browse · Hold 2 to audition · PLAY to exit';
+  if(library.open)$('measure').textContent='Slide to browse · Hold 2 to audition · VOICE to exit';
   else if(!frozen)$('measure').textContent=[
    'Drag the trace to measure · Tap to release',
    'Drag a trace to measure · Tap to release',
@@ -7423,20 +7414,20 @@ const rackUI=(()=>{
    'Slide the curve to change frequency',
    page==='CV'?'Drag for depth · Tap to patch · CV again for slots':'Tap a slot to select · Drag for depth',
    'Drag to edit · Route with the panel switches',
-   page==='XMOD'?'Drag a type or tap to cycle · Tap Shape C for LFO':'Slide a wave · Drag or tap a value'
+   page==='XMOD'?'Tap a type to cycle · Turn 3 for Mod Wave and 4 for AB Fold':'Slide a wave to scan · Tap a bank to preview · WAVE again for XMOD'
   ][view];
  }
  function wireScreen(){
   for(let j=0;j<4;j++)screenField(()=>encId(j),65+j*205,389,205,151,()=>true);
   channelIds.forEach((id,j)=>screenField(id,24+100*j,57,100,266,()=>view===2,i=>precise(i)));
-  [0,SHAPE_B,PM_WAVE].forEach((id,j)=>screenField(id,25+300*j,60,300,262,()=>view===WAVES&&page!=='XMOD',i=>precise(i)));
+  [0,SHAPE_B,OP+3].forEach((id,j)=>screenField(id,25+300*j,60,300,262,()=>view===WAVES&&page!=='XMOD',i=>j===2?openCBank():precise(i)));
   screenField(16,25,60,900,262,()=>view===3,i=>precise(i));
   for(let j=0;j<6;j++)screenField(()=>routeValues[j],20,60+43*j,910,43,()=>view===ROUTES,i=>precise(i));
   for(let j=0;j<slotCount;j++)screenField(slotControl(j)+2,20+460*(j>>2),58+64*(j%4),450,59,
    ()=>view===4&&page!=='CV',()=>{selectedSlot=j;choosePage('MOD')});
   for(let j=0;j<4;j++)screenField(DEPTH+j,20,57+j*61,910,61,()=>view===4&&page==='CV',()=>expression(1,j));
   // Preserve panel order and use the panel handlers, including repeated
-  // ENV / PATH presses, momentary Shift and long-press PLAY assignments.
+  // ENV / WAVE presses and momentary Shift.
   for(const [id,label] of panelKeys){
    if(id==='chokeKey')continue;
    const key=document.createElement('button'),original=$(id);
@@ -7446,13 +7437,14 @@ const rackUI=(()=>{
     key.id='scopeShift';
     wireShift(key,$('scopeDialog'));
    }else{
+    key.title=original.querySelector('title').textContent;
     key.onclick=()=>original.onclick();
-    if(id==='pagePLAY')bindPlayHold(key);
    }
   }
  }
  function setupScreen(){
   wireScreen();
+  $('wavePageLink').onclick=()=>choosePage(page==='XMOD'?'WAVE':'XMOD');
   $('glass').onclick=$('scopeZoom').onclick=zoomScreen;
   $('scopeClose').onclick=()=>$('scopeDialog').close();
   $('scopeDialog').onclose=()=>{releaseShift(true);frozen=null;drawDisplay()};
@@ -7564,7 +7556,7 @@ const rackUI=(()=>{
    if(!inStage())return;
    automatic=false;
    menu(false);help.close();resize.disconnect();
-   $('playMap').before($('initEncoders'));
+   $('recallKey').before($('initEncoders'));
    root.classList.remove('fullRack');patchRast();dockShotKeys();fitStage(false);
    if(bare)$('barePanel').click();
    rail.setAttribute('aria-label',railLabel);
@@ -7636,6 +7628,7 @@ const rackUI=(()=>{
  const movable=[];
  function layout(show,graph=false){
   active=show&&!graph;
+  $('operatorBar').hidden=show;
   $('routeBar').hidden=active;
   if(graph)$('flow').before($('routeBar'));else $('module').prepend($('routeBar'));
   document.body.classList.toggle('flowMode',graph);
@@ -7675,7 +7668,7 @@ const rackUI=(()=>{
    if(right)pane.scrollLeft=pane.scrollWidth;
   };
   $('plugTest').onclick=()=>$('plugTest').setAttribute('aria-pressed',$('metal').classList.toggle('plugged'));
-  $('playMap').onclick=mapPlay;
+  $('recallKey').onclick=toggleRecall;
   $('initEncoders').onclick=initEncoders;
   $('toRack').onclick=()=>layout(true);
   $('toEditor').onclick=()=>layout(false);
@@ -7685,8 +7678,9 @@ const rackUI=(()=>{
   if(inShot())setHint('Tap Hit to trigger a single note. Play other pitches under Inputs or change Gate to set the length.');
   if(panelDemo)setHint(recipes[activeRecipe][3]+' Drag a lever to change routes.');
   if(location.hash==='#instrument')setHint('Manual start · physical controls at initial positions. Digital controls resume in this browser.');
-  if(demoIndex>=180){page='WAVE';choosePage('WAVE')}
-  if(location.hash==='#recall'){page='PLAY';library.toggle();showRow()}
+  if(demoIndex>=180||location.hash==='#xmod')choosePage('XMOD');
+  if(location.hash==='#voice')choosePage('VOICE');
+  if(location.hash==='#recall')toggleRecall();
   if(wiringDemo)setHint('Split pulse with four routing changes. Module Reload restores the factory connections.');
   if(innerWidth<680&&active)$('goScreen').click();
   initFullscreen();

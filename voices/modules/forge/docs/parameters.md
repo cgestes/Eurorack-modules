@@ -2,38 +2,37 @@
 
 [Find a setting in the player](../../../prototypes/forge.html#guide) · [Play Forge](../../../prototypes/forge.html) · [Panel and parts](../README.md) · [Signal flow and patches](../../../FORGE.md)
 
-The front panel maps **61 base settings**. Nine faders, fourteen pots and six maintained switches give direct access to 29. The four push encoders cover another 32. Harmony and modulation have additional controls below.
+The front panel maps **69 settings**. The tables below also cover the envelope, LFO and CV pages.
 
 ## The nine keys
 
-The 29 physical controls stay off the encoder pages and out of the PLAY assignment menu. WAVE, BODY and the two PATH pages cover the other 32 base settings. A second WAVE page adds five settings for cross modulation. Hold **SHIFT** to change all four encoders or tap to latch. Changing pages releases SHIFT.
+The five sound pages give each of the 40 digital settings one position. Hold **SHIFT** for the gold row or tap to latch. Changing pages releases SHIFT. The nine faders, fourteen pots and six levers stay on the panel.
 
 | Page | Encoders 1–4 | SHIFT + 1–4 |
 |---|---|---|
-| PLAY defaults | Mod Wave, PD A, PD B, Fold | Unison, Spread, Osc bus, B Fine |
-| WAVE | Bank A, Bank B, Mod Wave, PD A | Sync, B Fine, Fold, PD B |
-| WAVE ×2 · XMOD | MOD 1 type, MOD 2 type, C bank, Shape C | C range, Mod Wave, PD A, PD B |
-| BODY | Noise colour, Length, R1 sign, R2 tune | EQ Q, EQ link, High gain, R2 regen |
-| PATH | Strike, Resonators, AB mix, Drive | Phase reset, Damp, Upper trim, Sub switch |
-| PATH ×2 · Voice | Unison, Spread, Osc bus, Chord | Tune, Bend, Bend time, B switch |
+| VOICE | Unison, Spread, Tune, B Fine | Chord, Voicing, Inversion, Stretch |
+| WAVE | Bank A, Bank B, Bank C, Shape C | PD A, PD B, C range, Phase reset |
+| WAVE ×2 · XMOD | MOD 1 type, MOD 2 type, Mod Wave, AB Fold | Bend, Bend time, Sync, AB mix |
+| BODY | R1 sign, R2 tune, R2 regen, Damp | EQ Q, EQ link, High gain, Drive bypass |
+| PATH | B, Strike, Resonators, Sub on/off | Noise colour, Noise length, Osc bus, Upper trim |
 | ENV | A, B, AB, Sub VCA sources | LFO 1 wave and rate, LFO 2 wave and rate |
 | ENV ×2 or ×3 | Attack, Decay, Sustain, Release | Trigger, Contour, Amp source, Curve |
 | CV | CV 1–4 signed depths | CV 1–4 destinations |
 | CV ×2 | Slot, source, destination, signed depth | SHIFT + press 4 clears the selected slot |
 
-On **XMOD**, turn encoders 1 and 2 to choose PM, Scan, PD, TZFM, AM or Fold independently. Press 4 to switch C between pitch tracking and LFO. The C Ratio pot sets the speed in both ranges.
+**VOICE** opens tuning. Tap SHIFT while on VOICE for the chord row. Press the Chord encoder for Harmony and custom intervals. A chord replaces unison until you turn Chord to Off. To recall a digital preset, hold SHIFT first and press VOICE. Press VOICE to return.
 
-Press WAVE 3 to swap Mod Wave and Fold between rows. WAVE 4 swaps PD A and B. Use the Shape pots for position. A saved slot that used a physical control gets a digital replacement. The TONE lever bypasses EQ and VCF at OFF. On PATH ×2, turn encoder 4 for Chord and press for Harmony. SHIFT + PATH encoder 1 also opens Harmony. On ENV, press a shifted encoder for the LFO editor. Rates follow each LFO’s clock in beats or Hz.
+**WAVE** puts A, B and C in order. Press any bank encoder for the waveform picker. Use the Shape A and B pots and turn encoder 4 for Shape C. Press 4 to switch C between pitch tracking and LFO. The C Ratio pot sets the speed in both ranges.
 
-**Tap the display** to enlarge it. Drag the four bottom values to turn the encoders and tap to press. Use SHIFT, VIEW, ENV, CV, PLAY, WAVE, BODY and PATH as on the panel. Press PATH again for Voice. Hold PLAY to assign eight favourites. On the Voice and Stages plots, drag to measure and tap again to release. Choke and the routing switches stay on the panel.
+Press **WAVE** again for **XMOD**. Choose PM, Scan, PD, TZFM, AM or Fold independently on encoders 1 and 2. Encoder 3 blends the sine and shaped B sources. Encoder 4 sets the separate AB folder. On the enlarged screen, tap the gold XMOD or BANKS shortcut to switch between pages.
 
-**Init** in the toolbar (More in fullscreen) resets digital sound values, bypass states, harmony, envelopes, LFOs, modulation slots and VCA assignments. It preserves the four CV destinations and depths, panel positions, input connections, source voltages, the sequence, favourites and the editor’s separate tone audition bypass. Full-panel presets and **Reset simulation** are audition tools in the browser.
+**Init** in the toolbar (More in fullscreen) resets digital sound values, bypass states, harmony, envelopes, LFOs, modulation slots and VCA assignments. It preserves the four CV destinations and depths, panel positions, input connections, source voltages, the sequence and the editor’s separate tone audition bypass. Full-panel presets and **Reset simulation** are audition tools in the browser.
 
 Press ENV to assign Gate, ENV 1, ENV 2 or On to each VCA. Press ENV again to edit ENV 1, then ENV 2. Press a contour encoder for trigger and shape. Sustain and release apply to gate ADSR. Kick triggers use AD. Amp source controls all voices until a VCA is assigned separately, then it controls noise. On CV, turn to adjust signed depth or hold SHIFT and turn to change the destination. Press an encoder to restore its printed destination and keep the depth. Tap a jack or the corresponding screen row to patch its source. VIEW cycles all seven displays, including Levels. CHOKE clears both delay memories.
 
-## Shift + Play
+## Shift + Voice
 
-[Digital Recall](../README.md#digital-recall) has four controls. Select a scope on 1, browse or hold to audition on 2, set timing and protections on 3, and compare or save on 4. Press 2 to load. Press Play to exit. Loading a block preserves the other blocks and the live panel.
+[Digital Recall](../README.md#digital-recall) has four controls. Select a scope on 1, browse or hold to audition on 2, set timing and protections on 3, and compare or save on 4. Press 2 to load. Press VOICE to exit. Loading a block preserves the other blocks and the live panel.
 
 **Motion** recalls the two LFOs, envelopes, VCA settings and all eight modulation slots. Press **CV** twice to inspect or edit them. A Motion recall replaces the previous slots. Static and Split VCA clear all eight. Other blocks preserve them. CV 1–4 retain their independent assignments and depths.
 
@@ -52,7 +51,7 @@ Rise and Fall start with an eight-beat rising ramp. Fall uses four slots for the
 
 ## What changes with a patch
 
-- **Module** recalls the 61 base settings, XMOD and Harmony. The simulated controls follow the loaded sound. Enable **Pickup** to test a panel with passive controls. Move a fader or pot through its recalled value to take over. A changed lever takes over at the next detent. A star on Routes marks a mismatch.
+- **Module** recalls the 69 panel settings and custom harmony values. The simulated controls follow the loaded sound. Enable **Pickup** to test a panel with passive controls. Move a fader or pot through its recalled value to take over. A changed lever takes over at the next detent. A star on Routes marks a mismatch.
 - **Modulation** recalls eight slots with a source, destination and signed depth each plus both envelope and LFO configurations, the amplitude source and Strike source. Follow links this recall to the module selection. Loading a modulation separately turns Follow off.
 - **CV 1–4** belong to player configuration. The printed targets are PD A, PD B, Fold and Drive at +35%. The browser remembers edited targets and depths independently of sounds. Ordinary recall, Compare and Init leave the four jacks alone.
 - **Store A–D** saves module and modulation together. Tap a slot to recall both. Choose a slot in just one menu to recall that part independently with Follow off.
@@ -60,7 +59,7 @@ Rise and Fall start with an eight-beat rising ramp. Fall uses four slots for the
 
 ## Harmony and CV
 
-Tap [Harmony & CV](../../../prototypes/forge.html#harmony) below the panel, press **SHIFT + PATH encoder 1** or tap **CV 1–4**. In the editor use the link under Modulation. **Playing** shows the effective chord after CV, semitones above the incoming note and the current B/A ratio. The selectors show the unchanged base values.
+Tap [Harmony & CV](../../../prototypes/forge.html#harmony) below the panel, press the Chord encoder on the shifted VOICE row or tap **CV 1–4**. In the editor use the link under Modulation. **Playing** shows the effective chord after CV, semitones above the incoming note and the current B/A ratio. The selectors show the unchanged base values.
 
 | Module setting | Range | Action |
 |---|---|---|
@@ -165,8 +164,21 @@ Positions count from the left of each physical row. Encoder numbers run from 1 t
 | Toggle | RES | Parallel / Series / Cross feedback | — | PAR — Both delays take the same input. SER — R1 feeds R2 before the R1 fader. Both returns stay available. XFB — Each delay feeds back into the other. The receiving delay sets the gain and sign |
 | Toggle | DRIVE | Before delays / Before Tone / After Tone | — | PRE — Saturate Excite before it splits into dry and delay sends. MID — Saturate the wet blend before Tone. POST — Saturate after Tone. The final filters always follow |
 | Toggle | NOISE | Audio / A phase / Delays only | — | MIX — Add coloured noise to Excite. PM — Noise moves A’s phase. Use Noise for depth. WET — Send noise directly into the delays. Raise Wet to hear it |
-| Toggle | AB | Ring / Difference / Fold | — | RING — Multiply shaped A by B. DIFF — Rectify A minus B and block its DC offset. FOLD — Fold the sum of A and B before the AB fader. Set depth on PLAY 4 |
+| Toggle | AB | Ring / Difference / Fold | — | RING — Multiply shaped A by B. DIFF — Rectify A minus B and block its DC offset. FOLD — Fold the sum of A and B before the AB fader. Set depth on XMOD 4 |
 | Toggle | TONE | Two-band EQ / Bypass / Multimode VCF | — | EQ — Focus, Gap and Bands set centre, spacing and gain. OFF — Skip tone processing. The output filters remain active. VCF — Use Freq, Q and Mode to sweep from low pass through band pass to high pass |
+
+### VOICE
+
+| Position | Setting | Range or choices | CV | Function |
+|---|---|---|---|---|
+| VOICE 1 | UNISON | 1 / 3 / 5 pairs | — | Repeat the same oscillator pair at slightly different pitches |
+| VOICE 2 | SPREAD | 0 to ±60 ct | Virtual | Set detuning across the unison copies |
+| VOICE 3 | TUNE | -12 st to +12 st | Virtual | Transpose the entire voice, including the sine |
+| VOICE 4 | B FINE | -100 ct to +100 ct | Virtual | Offset B in cents, including when it is a silent modulator |
+| VOICE SHIFT + 1 | Chord | Off · Unison / Power / Minor / Major / Sus2 / Diminished / Tritone / Minor 7 / Minor 9 / Cluster / Custom | — | Stack intervals above the root. Off returns to Unison. Press for voicing and inversion |
+| VOICE SHIFT + 2 | Voicing | Close / Open / Wide | — | Space the chord tones. Press for Harmony |
+| VOICE SHIFT + 3 | Inversion | Root / First / Second / Third / Fourth | — | Raise the lowest chord tones by one octave |
+| VOICE SHIFT + 4 | Stretch | 0–200% | — | Scale the intervals of the chord. At 100% the intervals are unchanged |
 
 ### WAVE
 
@@ -174,43 +186,48 @@ Positions count from the left of each physical row. Encoder numbers run from 1 t
 |---|---|---|---|---|
 | WAVE 1 | BANK A | Pair / Classic / Vowel / Hollow / Teeth / Flange Squeeze / CZ Resonance / Talk Formants / Drawbars / Sine Burst / Riddim Growl / Tanh Body / Flange Chain Damped / Riddim Growl II / Saw Teeth | — | Choose a bank for A. Shape A and its CV scan the selected bank |
 | WAVE 2 | BANK B | Pair / Classic / Vowel / Hollow / Teeth / Flange Squeeze / CZ Resonance / Talk Formants / Drawbars / Sine Burst / Riddim Growl / Tanh Body / Flange Chain Damped / Riddim Growl II / Saw Teeth | — | Choose a bank for B. Shape B also feeds the product and Mod Wave |
-| WAVE 3 | MOD WAVE | 0% to 100% | MOD W | Blend the sine of B into shaped B before MOD 1 |
-| WAVE 4 | PD A | -100% to +100% | Virtual | Phase distortion after A’s phase inputs. From a sine, turn left for square-like tones or right for saw-like tones |
-| WAVE SHIFT + 1 | SYNC | FREE / SYNC | — | Restart B at each A cycle. Phase controls note attacks separately |
-| WAVE SHIFT + 2 | B FINE | -100 ct to +100 ct | Virtual | Offset B in cents, including when it is a silent modulator |
-| WAVE SHIFT + 3 | FOLD | 1.00× to 6.00× | Virtual | Drive the folded sum of A and B from 1× to 6× before the AB fader |
-| WAVE SHIFT + 4 | PD B | -100% to +100% | Virtual | Phase distortion of B feeds its fader, A × B and the shaped end of Mod Wave. The sine end stays clean |
+| WAVE 3 | BANK C | Pair / Classic / Vowel / Hollow / Teeth / Flange Squeeze / CZ Resonance / Talk Formants / Drawbars / Sine Burst / Riddim Growl / Tanh Body / Flange Chain Damped / Riddim Growl II / Saw Teeth | — | Choose a bank for C. Press to open the waveform preview |
+| WAVE 4 | Shape C | 0–100% | — | Scan the C bank. Press to switch between audio and LFO |
+| WAVE SHIFT + 1 | PD A | -100% to +100% | Virtual | Phase distortion after A’s phase inputs. From a sine, turn left for square-like tones or right for saw-like tones |
+| WAVE SHIFT + 2 | PD B | -100% to +100% | Virtual | Phase distortion of B feeds its fader, A × B and the shaped end of Mod Wave. The sine end stays clean |
+| WAVE SHIFT + 3 | C range | Audio / LFO | — | Use the C Ratio pot for pitch tracking or free LFO speed |
+| WAVE SHIFT + 4 | PHASE | FREE / RESET | — | Reset A, B and C on each new gate or let them run freely |
+
+### WAVE ×2 · XMOD
+
+| Position | Setting | Range or choices | CV | Function |
+|---|---|---|---|---|
+| WAVE ×2 · XMOD 1 | MOD 1 type | PM / SCAN / PD / TZFM / AM / FOLD | — | Choose how B modulates A. The MOD 1 pot controls depth |
+| WAVE ×2 · XMOD 2 | MOD 2 type | PM / SCAN / PD / TZFM / AM / FOLD | — | Choose how the second send modulates its destination. The MOD lever sets the route |
+| WAVE ×2 · XMOD 3 | MOD WAVE | 0% to 100% | MOD W | Blend the sine of B into shaped B before MOD 1 |
+| WAVE ×2 · XMOD 4 | FOLD | 1.00× to 6.00× | Virtual | Drive the folded sum of A and B from 1× to 6× before the AB fader |
+| WAVE ×2 · XMOD SHIFT + 1 | BEND | -12 st to +12 st | Virtual | Pitch scoop on each gate. The sub and ring tuning stay steady |
+| WAVE ×2 · XMOD SHIFT + 2 | BEND TIME | 5 ms to 300 ms | Virtual | Pitch bend decay time after each gate |
+| WAVE ×2 · XMOD SHIFT + 3 | SYNC | FREE / SYNC | — | Restart B at each A cycle. Phase controls note attacks separately |
+| WAVE ×2 · XMOD SHIFT + 4 | AB MIX | ADD / FADE | — | Add the product, or fade out A and B as the AB fader rises |
 
 ### BODY
 
 | Position | Setting | Range or choices | CV | Function |
 |---|---|---|---|---|
-| BODY 1 | COLOUR | 140 Hz to 9603 Hz | Virtual | Centre frequency of the noise band |
-| BODY 2 | LENGTH | 5 to 986 ms, then Gate | Virtual | Noise decay after each note. Turn fully up to sustain for the whole gate |
-| BODY 3 | R1 SIGN | POS / NEG | — | Choose the polarity of feedback into R1 |
-| BODY 4 | R2 TUNE | -1200 ct to +1200 ct | Virtual | Second resonator offset from Ring Tune in cents |
+| BODY 1 | R1 SIGN | POS / NEG | — | Choose the polarity of feedback into R1 |
+| BODY 2 | R2 TUNE | -1200 ct to +1200 ct | Virtual | Second resonator offset from Ring Tune in cents |
+| BODY 3 | R2 REGEN | -100% to +100% | Virtual | Signed R2 feedback. In Cross, R1 feeds R2 |
+| BODY 4 | DAMP | 0% to 100% | Virtual | Darken the repeats in both resonators |
 | BODY SHIFT + 1 | Q | 0.65 to 13.24 | Virtual | Narrow both filter bands |
 | BODY SHIFT + 2 | EQ LINK | LINK / SPLIT | — | Link both gains to Bands, or split Bands and High Gain |
 | BODY SHIFT + 3 | HIGH GAIN | -24 dB to +24 dB | Virtual | Gain of the upper EQ band when split. Turning this control splits the bands |
-| BODY SHIFT + 4 | R2 REGEN | -100% to +100% | Virtual | Signed R2 feedback. In Cross, R1 feeds R2 |
+| BODY SHIFT + 4 | Drive path | On / Bypass | — | Bypass saturation while keeping the output filters active |
 
-### PATH + Voice
+### PATH
 
 | Position | Setting | Range or choices | CV | Function |
 |---|---|---|---|---|
-| PATH 1 | Strike path | On / Off | — | Mute the strike input independently of the backing |
-| PATH 2 | Res path | On / Bypass | — | Bypass the return while the delay memories keep running |
-| PATH 3 | AB MIX | ADD / FADE | — | Add the product, or fade out A and B as the AB fader rises |
-| PATH 4 | Drive path | On / Bypass | — | Bypass saturation while keeping the output filters active |
-| PATH SHIFT + 1 | PHASE | FREE / RESET | — | Reset A, B and C on each new gate or let them run freely |
-| PATH SHIFT + 2 | DAMP | 0% to 100% | Virtual | Darken the repeats in both resonators |
-| PATH SHIFT + 3 | Upper trim | −16 to +16 dB in 0.5 dB steps | — | Upper output gain after the filters. Leaves Sub and the self-PM tap unchanged |
-| PATH SHIFT + 4 | Sub path | On / Off | — | Mute the clean sine output |
-| PATH ×2 1 | UNISON | 1 / 3 / 5 pairs | — | Repeat the same oscillator pair at slightly different pitches |
-| PATH ×2 2 | SPREAD | 0 to ±60 ct | Virtual | Set detuning across the unison copies |
-| PATH ×2 3 | OSC BUS | 0% to 100% | Virtual | Overall level of A, B and their product before the resonators |
-| PATH ×2 4 | Chord | Off · Unison / Power / Minor / Major / Sus2 / Diminished / Tritone / Minor 7 / Minor 9 / Cluster / Custom | — | Stack intervals above the root. Off returns to Unison. Press for voicing and inversion |
-| PATH ×2 SHIFT + 1 | TUNE | -12 st to +12 st | Virtual | Transpose the entire voice, including the sine |
-| PATH ×2 SHIFT + 2 | BEND | -12 st to +12 st | Virtual | Pitch scoop on each gate. The sub and ring tuning stay steady |
-| PATH ×2 SHIFT + 3 | BEND TIME | 5 ms to 300 ms | Virtual | Pitch bend decay time after each gate |
-| PATH ×2 SHIFT + 4 | B path | On / Off | — | Mute B audio, B → A modulation and AB together |
+| PATH 1 | B path | On / Off | — | Mute B audio, B → A modulation and AB together |
+| PATH 2 | Strike path | On / Off | — | Mute the strike input independently of the backing |
+| PATH 3 | Res path | On / Bypass | — | Bypass the return while the delay memories keep running |
+| PATH 4 | Sub path | On / Off | — | Mute the clean sine output |
+| PATH SHIFT + 1 | COLOUR | 140 Hz to 9603 Hz | Virtual | Centre frequency of the noise band |
+| PATH SHIFT + 2 | LENGTH | 5 to 986 ms, then Gate | Virtual | Noise decay after each note. Turn fully up to sustain for the whole gate |
+| PATH SHIFT + 3 | OSC BUS | 0% to 100% | Virtual | Overall level of A, B and their product before the resonators |
+| PATH SHIFT + 4 | Upper trim | −16 to +16 dB in 0.5 dB steps | — | Upper output gain after the filters. Leaves Sub and the self-PM tap unchanged |

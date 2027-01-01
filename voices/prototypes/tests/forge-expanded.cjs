@@ -34,7 +34,8 @@ const assert=require('node:assert/strict');
   };
   await ready();
   assert.equal(await page.locator('#mixStrip .fader').count(),9);
-  assert.equal(await page.locator('#controls .cell').count(),39);
+  assert.equal(await page.locator('#controls .cell').count(),37);
+  assert.equal(await page.locator('#operatorBar .bankField button').count(),3);
   await click('play');await checkPlay();await page.waitForFunction(()=>info.total>15000);
   assert(await page.evaluate(()=>info.meters.length===9&&info.meters.some(v=>v>0)));
   if(process.argv.includes('--write'))await page.screenshot({path:join(__dirname,'../media/forge-expanded.png')});
@@ -238,7 +239,7 @@ const assert=require('node:assert/strict');
   await page.check('#follow');await index('recipe',9);await index('external',2);await index('choke',3);await ready();
   for(const width of [320,375,390,425,600,768,856,950,1080,1130,1280,1650]){
    await page.setViewportSize({width,height:855});
-   const overflow=await page.evaluate(()=>[document.body,...document.querySelectorAll('#face, #mixStrip, .channel, .cell, .controlName, #jacks, .socket, #face button, .xFoot, #bench button')]
+   const overflow=await page.evaluate(()=>[document.body,...document.querySelectorAll('#face, #mixStrip, .channel, .cell, .controlName, #jacks, .socket, #face button, #operatorBar .bankButton, .xFoot, #bench button')]
     .filter(x=>x.scrollWidth-x.clientWidth>2).map(x=>[x.id||x.textContent.slice(0,20),x.scrollWidth-x.clientWidth]));
    assert.deepEqual(overflow,[],String(width)+' px '+JSON.stringify(overflow));
   }

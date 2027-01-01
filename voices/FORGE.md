@@ -2,7 +2,7 @@
 
 [Play the 54 HP rack](prototypes/forge.html) · [Parameter map](modules/forge/docs/parameters.md) · [See the panel](prototypes/media/forge-panel.png) · [Open the editor](prototypes/forge.html#editor) · [Hear Mod Wave](prototypes/media/forge-pm-wave.wav) · [Hear four sounds](prototypes/media/forge-expanded.wav) · [Original six patches](prototypes/media/forge-six-patches.wav) · [Chimère](prototypes/chimere.html)
 
-Press **Play loop** to hear **Neuro · Split pulse**. A starts as a triangle. B starts as a pulse. Turn **Shape B** between 75% and 100% and watch the pulse narrow. Sweep **Mod Wave** with the third push encoder to change the waveform bending A’s phase. Switch on **Follow module selection** for complete patches. Leave it off to keep your current CV connections as you change sounds.
+Press **Play loop** to hear **Neuro · Split pulse**. A starts as a triangle. B starts as a pulse. Turn **Shape B** between 75% and 100% and watch the pulse narrow. Press **WAVE** until **XMOD** appears. Sweep **Mod Wave** with encoder 3 to change the waveform bending A’s phase. Switch on **Follow module selection** for complete patches. Leave it off to keep your current CV connections as you change sounds.
 
 **On iPhone**, turn the phone sideways in Rack and tap **Loop** above the screen. In portrait, tap **Play loop**. Adjust media volume while it runs. If the meters move but there is no sound, check which speaker or headphones are selected. Try opening the link directly in Safari and switching Silent Mode off. **↓ WAV** saves two bars of the selected monitor for playback outside Forge. **↓ One shot** saves [a single hit](#download-a-one-shot).
 
@@ -12,7 +12,7 @@ Forge and the wavetable study request the browser’s [playback audio session](h
 
 The [patch book](prototypes/patch-book.html#forge) lists the digital edits, physical positions and performance inputs for all 420 examples across Forge and BAMBAM. [Hear the 36 cross-modulation patches](prototypes/forge-modulation.html#bank) and use Compare in Forge to inspect their settings.
 
-[Open Shift + Play](prototypes/forge.html#recall) for six whole-voice starters and independent Voice, Body, Harmony, Motion and Routing blocks. **Turn 1** for scope and **turn 2** for sound. **Hold 2** to audition over live gates or **press 2** to load. **Turn and press 3** for Next / Now and Tune, Levels or Paths protection. **Press 4** to cancel or compare. **Hold 4 then press again** to save. Press Play to return. See the [complete list](modules/forge/README.md#digital-recall) and [Motion routings](modules/forge/docs/parameters.md#shift--play).
+[Open Shift + Voice](prototypes/forge.html#recall) for six whole-voice starters and independent Voice, Body, Harmony, Motion and Routing blocks. **Turn 1** for scope and **turn 2** for sound. **Hold 2** to audition over live gates or **press 2** to load. **Turn and press 3** for Next / Now and Tune, Levels or Paths protection. **Press 4** to cancel or compare. **Hold 4 then press again** to save. Press VOICE to return. See the [complete list](modules/forge/README.md#digital-recall) and [Motion routings](modules/forge/docs/parameters.md#shift--voice).
 
 Each block keeps eight local slots. These leave physical positions and all cable assignments in place. The complete examples below are a separate browser audition bank.
 
@@ -51,9 +51,9 @@ Programs 001–180 keep their numbers. Programs 029–128 use the original 47 co
 
 | What you see | What to try |
 |---|---|
-| A, B and AB dim together, **Osc Bus 0%** on Levels | Press **PATH** until the screen says **Voice**. Turn **encoder 3** up. From WAVE this takes two presses of PATH. |
-| B and AB dim | Restore B with **SHIFT + 4** on the Voice row of PATH. B’s own fader only changes its direct level. |
-| A and B dim, AB lit | In **Fade**, AB at 100% replaces both direct signals. Lower AB or choose **Add** on Voice encoder 4. |
+| A, B and AB dim together, **Osc Bus 0%** on Levels | Press **PATH**, hold **SHIFT** and turn **encoder 3** up. |
+| B and AB dim | Press **PATH** and tap **encoder 1** to restore B. B’s own fader only changes its direct level. |
+| A and B dim, AB lit | In **Fade**, AB at 100% replaces both direct signals. Lower AB or choose **Add** on XMOD with SHIFT + 4. |
 | **Raw A**, **Raw B** or **AB** solo | Select **Voice** to hear the final mix. These solos tap the sound before the faders. **Osc** lets you hear the fader mix before Osc Bus. |
 | R1 and R2 dim | Raise **Wet**, restore **Res** on PATH, or monitor **Res Out** to hear the return directly. A patched **RES IN** replaces the internal send. |
 | **EXT IN** dim or **Tone off** | Connect an input or load a file for EXT IN. Select EQ or VCF on the Tone lever to use the three shared pots. |
@@ -82,7 +82,7 @@ The 20.31 s sampler plays Iron fifth at 0.00 s, Neon rain at 2.52 s, Double spri
 
 Two other live patches use the same four outputs. [Inversion wheel](prototypes/forge.html?rastouille=1#inversion-wheel) starts at a minor seventh and gives the second output nearly two inversions of travel. [Scrap magnet](prototypes/forge.html?rastouille=1#scrap-magnet) routes the four outputs to B Fine, Spread, Gap and Bands.
 
-**Choose the notes.** Open [Harmony & CV](prototypes/forge.html#harmony) below the panel. In landscape tap a numbered CV input and choose Harmony. The panel shortcut is **SHIFT + PATH encoder 1**. Choose Musical on B Ratio for semitone intervals or Harmonic for frequency ratios. A and B keep independent shapes, levels, phase distortion and fine detuning on B. The chord offsets below apply to A. B and the C modulator follow each A in the stack. The resonators and Sub keep tracking the incoming note. Off restores Unison.
+**Choose the notes.** Open [Harmony & CV](prototypes/forge.html#harmony) below the panel. In landscape tap a numbered CV input and choose Harmony. On VOICE, tap SHIFT and press encoder 1. Choose Musical on B Ratio for semitone intervals or Harmonic for frequency ratios. A and B keep independent shapes, levels, phase distortion and fine detuning on B. The chord offsets below apply to A. B and the C modulator follow each A in the stack. The resonators and Sub keep tracking the incoming note. Off restores Unison.
 
 | Stack | Semitones | Stack | Semitones |
 |---|---|---|---|
@@ -177,7 +177,7 @@ Press **Play loop**. Both oscillators start with a sine. The note envelope sweep
 
 Each take repeats the same two bars of DnB, matched to −22 LUFS. The player opens on **Voice**, which also includes the clean sub.
 
-**WAVE 4** turns the selected PD depth from −100% to +100%. Press to switch between A and B. Map both to PLAY for two-handed sweeps. Tap either Shape knob for a slider beside the bank preview, or use the editor for exact amounts. Either depth can be a modulation destination. The two base values belong to Module and their routes belong to Modulation.
+On **WAVE**, tap SHIFT to turn PD A and PD B together on encoders 1 and 2. Both run from −100% to +100%. Tap either Shape knob for a slider beside the bank preview, or use the editor for exact amounts. Either depth can be a modulation destination. The two base values belong to Module and their routes belong to Modulation.
 
 **What it does.** PM moves the read position using another signal. PD bends the time spent in different parts of each cycle, after those offsets and before the waveform lookup. Positive PD speeds past the wrap. Negative PD speeds past both sine zero crossings. Try both on a sine, then switch to Vowel or Teeth without moving Shape. All fifteen banks and every unison pair use the same bend. The running phase, hard sync, C and the sub stay independent. The bend eases at high pitches and the wavetable reader uses the fastest phase speed to choose its harmonic limit.
 
@@ -213,7 +213,7 @@ To isolate the effect of the switches, open [Split pulse with different wiring](
 
 **Compare body processors.** Open the [Body tab](prototypes/forge-resonators.html#body) and play **Split pulse**. Hold **Dry** to hear the untreated voice or **Twin comb** for a smoother attack. Release to return to **Pressure**. Sweep Shape on **Throat** for vowels, try **Skin** on a BAMBAM punch and push **Crush** on **Teeth**. Switch from **Voice** to **Osc A** to isolate the modulated carrier. Tune, Shape, Pressure and Mix stay put as you switch. Body uses one processor at a time. Its Twin comb uses the original delay lines in parallel, a fifth apart.
 
-**Try Fold pair.** Open [153](prototypes/forge.html#153), turn PLAY 4 and compare Ring, Diff and Fold. The folder acts on the average of the two shaped waveforms, driven from 1× to 6×. Its output has a dedicated AB VCA and fader. Direct A, direct B and Sub stay independent. The former A × B level and Add/Fade control now work in all three modes. For the isolated operator, choose AB in Monitor.
+**Try Fold pair.** Open [153](prototypes/forge.html#153), open XMOD, turn encoder 4 and compare Ring, Diff and Fold. The folder acts on the average of the two shaped waveforms, driven from 1× to 6×. Its output has a dedicated AB VCA and fader. Direct A, direct B and Sub stay independent. The former A × B level and Add/Fade control now work in all three modes. For the isolated operator, choose AB in Monitor.
 
 **Sweep the filter.** In VCF, the three shared pots sweep 50 Hz–12 kHz, Q 0.58–8.74 and low pass through band pass to high pass. Switch back to EQ to hear the same positions and CV as centre, spacing and gain. This is one switchable stage. The clean sub skips it.
 
@@ -287,7 +287,7 @@ For two A/B tests, switch between Flange Squeeze and [Flange Chain Damped](proto
 
 **Open in Forge** carries the path, bank, motion, pattern and Upper monitor into the live instrument. Press Play loop. The live patch uses its visible Upper trim and normal mixer controls. The study’s per-take loudness adjustment applies only to the comparison. A Fixed link disconnects Shape CV and leaves Follow off. Scan links start with Follow on. Loading a module from the regular menu still respects the current modulation and sequencer selections.
 
-On the rack, tap **Shape A** or **Shape B** to open the [bank picker](prototypes/media/forge-bank.png). On the Wave page, turn encoders 1 and 2 to change the banks, or press either for its picker. In the editor use **Bank A** and **Bank B**. The gold trace follows the modulated position. The slider and number set the base Shape. The same A SHP and B SHP jacks now scan the two banks. Bank selection belongs to the module. CV source and signed depth belong to modulation. Both can be saved, compared and recalled separately.
+On the rack, tap **Shape A** or **Shape B** to open the [bank picker](prototypes/media/forge-bank.png). On WAVE, turn encoders 1–3 to change banks A, B and C. Press any of them to preview it. In the editor the three banks share the top row. The gold trace follows the modulated position. The slider and number set the base Shape. The same A SHP and B SHP jacks now scan the two banks. Bank selection belongs to the module. CV source and signed depth belong to modulation. Both can be saved, compared and recalled separately.
 
 Each of the thirteen tables uses 33 single-cycle frames of 2,048 samples. Pair and Classic keep their original oscillators. The renderer interpolates within a cycle and between adjacent frames. It builds nine harmonic limits from 1 through 256 once per audio context and blends them as pitch rises. Switching banks crossfades the waveforms while preserving phase, the current gate and the resonator tails. High modulation depths, sync and drive can still introduce aliasing. C defaults to a sine and offers the same banks as A and B. The sub stays independent.
 
@@ -305,7 +305,7 @@ To isolate the effect, turn on **Follow module selection**, choose **Brostep · 
 
 The [9.6-second Ghost B comparison](prototypes/media/forge-pm-wave.wav) repeats the same two bars at **0%** (0.0 s), **50%** (3.2 s) and **100%** (6.4 s). Each Upper take is matched to −22 LUFS.
 
-**Pair** keeps the original sine-to-saw sweep. The first twelve factory sounds and slots with a shared Shape setting recall Pair on A and B, including any Shape CV. The 44-control slots recall their former Pair or Full range as Pair or Classic on each oscillator. Either bank can then change independently. A favourite mapped to Range now selects Bank A.
+**Pair** keeps the original sine-to-saw sweep. The first twelve factory sounds and slots with a shared Shape setting recall Pair on A and B, including any Shape CV. The 44-control slots recall their former Pair or Full range as Pair or Classic on each oscillator. Either bank can then change independently.
 
 ## Front panel
 
@@ -343,38 +343,39 @@ Loading a sound moves the simulated knobs, faders and levers to the recalled val
 
 The manual link remembers digital settings on page hide in this browser. Absolute controls start at their initial positions. Sound banks and slots are browser audition tools.
 
-The 29 physical controls stay off the encoder pages and out of the PLAY assignment menu. WAVE, BODY and the two PATH pages cover the other 32 base settings. A second WAVE page adds five settings for cross modulation. Hold **SHIFT** to change all four encoders or tap to latch. Changing pages releases SHIFT.
+The five sound pages give each of the 40 digital settings one position. Hold **SHIFT** for the gold row or tap to latch. Changing pages releases SHIFT. The nine faders, fourteen pots and six levers stay on the panel.
 
 | Page | Encoders 1–4 | SHIFT + 1–4 |
 |---|---|---|
-| PLAY defaults | Mod Wave, PD A, PD B, Fold | Unison, Spread, Osc bus, B Fine |
-| WAVE | Bank A, Bank B, Mod Wave, PD A | Sync, B Fine, Fold, PD B |
-| WAVE ×2 · XMOD | MOD 1 type, MOD 2 type, C bank, Shape C | C range, Mod Wave, PD A, PD B |
-| BODY | Noise colour, Length, R1 sign, R2 tune | EQ Q, EQ link, High gain, R2 regen |
-| PATH | Strike, Resonators, AB mix, Drive | Phase reset, Damp, Upper trim, Sub switch |
-| PATH ×2 · Voice | Unison, Spread, Osc bus, Chord | Tune, Bend, Bend time, B switch |
+| VOICE | Unison, Spread, Tune, B Fine | Chord, Voicing, Inversion, Stretch |
+| WAVE | Bank A, Bank B, Bank C, Shape C | PD A, PD B, C range, Phase reset |
+| WAVE ×2 · XMOD | MOD 1 type, MOD 2 type, Mod Wave, AB Fold | Bend, Bend time, Sync, AB mix |
+| BODY | R1 sign, R2 tune, R2 regen, Damp | EQ Q, EQ link, High gain, Drive bypass |
+| PATH | B, Strike, Resonators, Sub on/off | Noise colour, Noise length, Osc bus, Upper trim |
 | ENV | A, B, AB, Sub VCA sources | LFO 1 wave and rate, LFO 2 wave and rate |
 | ENV ×2 or ×3 | Attack, Decay, Sustain, Release | Trigger, Contour, Amp source, Curve |
 | CV | CV 1–4 signed depths | CV 1–4 destinations |
 | CV ×2 | Slot, source, destination, signed depth | SHIFT + press 4 clears the selected slot |
 
-On **XMOD**, turn encoders 1 and 2 to choose PM, Scan, PD, TZFM, AM or Fold independently. Press 4 to switch C between pitch tracking and LFO. The C Ratio pot sets the speed in both ranges.
+**VOICE** opens tuning. Tap SHIFT while on VOICE for the chord row. Press the Chord encoder for Harmony and custom intervals. A chord replaces unison until you turn Chord to Off. To recall a digital preset, hold SHIFT first and press VOICE. Press VOICE to return.
 
-Press WAVE 3 to swap Mod Wave and Fold between rows. WAVE 4 swaps PD A and B. Use the Shape pots for position. Hold PLAY to assign eight favourites. A saved slot that used a physical control gets a digital replacement. The TONE lever bypasses EQ and VCF at OFF. On PATH ×2, turn encoder 4 for Chord and press for Harmony. SHIFT + PATH encoder 1 also opens Harmony. On ENV, press a shifted encoder for the LFO editor. Rates follow each LFO’s clock in beats or Hz.
+**WAVE** puts A, B and C in order. Press any bank encoder for the waveform picker. Use the Shape A and B pots and turn encoder 4 for Shape C. Press 4 to switch C between pitch tracking and LFO. The C Ratio pot sets the speed in both ranges.
 
-**Init** in the toolbar (More in fullscreen) resets digital sound values, bypass states, harmony, envelopes, LFOs, modulation slots and VCA assignments. It preserves the four CV destinations and depths, panel positions, input connections, source voltages, the sequence, favourites and the editor’s separate tone audition bypass. Full-panel presets and **Reset simulation** are audition tools in the browser.
+Press **WAVE** again for **XMOD**. Choose PM, Scan, PD, TZFM, AM or Fold independently on encoders 1 and 2. Encoder 3 blends the sine and shaped B sources. Encoder 4 sets the separate AB folder. On the enlarged screen, tap the gold XMOD or BANKS shortcut to switch between pages.
+
+**Init** in the toolbar (More in fullscreen) resets digital sound values, bypass states, harmony, envelopes, LFOs, modulation slots and VCA assignments. It preserves the four CV destinations and depths, panel positions, input connections, source voltages, the sequence and the editor’s separate tone audition bypass. Full-panel presets and **Reset simulation** are audition tools in the browser.
 
 Press ENV to assign Gate, ENV 1, ENV 2 or On to each VCA. Press ENV again to edit ENV 1, then ENV 2. Press a contour encoder for trigger and shape. Sustain and release apply to gate ADSR. Kick triggers use AD. Amp source controls all voices until a VCA is assigned separately, then it controls noise. On CV, turn to adjust signed depth or hold SHIFT and turn to change the destination. Press an encoder to restore its printed destination and keep the depth. Tap a jack or the corresponding screen row to patch its source. VIEW cycles all seven displays, including Levels. CHOKE clears both delay memories.
 
 ### Displays and performance keys
 
-**WAVE** opens Waves, **BODY** opens the tone response and **PATH** opens Routes. Moving a toggle opens Routes while keeping the encoders assigned. **ENV** opens Levels. **CV** shows the modulation sources. **VIEW** cycles seven displays independently of the encoders.
+**VOICE** opens the output traces, **WAVE** opens Waves, **BODY** opens the tone response and **PATH** opens Routes. Moving a toggle opens Routes while keeping the encoders assigned. **ENV** opens Levels. **CV** shows the modulation sources. **VIEW** cycles seven displays independently of the encoders.
 
 The note, gate, bar number and step follow playback. While stopped, the display previews a short render near the first note.
 
 | Screen | Signal |
 |---|---|
-| Waves | One cycle each of A, B and the B → A blend before MOD 1. Bright traces include Shape and PD with their CV. Faint traces show the same Shape without PD. The preview omits incoming oscillator modulation. Press View for the actual output waveforms. |
+| Waves | One cycle each of A, B and C. XMOD shows the B → A blend before MOD 1. Bright traces include Shape and PD with their CV. Faint traces show the same Shape without PD. The preview omits incoming oscillator modulation. Press View for the actual output waveforms. |
 | Voice | Upper in gold and Sub in mint, before the rack mix. The two share a vertical scale that adapts to the louder peak. The buffer holds the last 1,024 samples of each jack at 48 kHz. |
 | Stages | Osc, Excite and Ring from top to bottom. Each trace uses 128 readings at one eighth of the audio rate. |
 | Levels | Nine channel meters from −54 to 0 dB relative to unity, with the current modulated fader percentages. The meters sample every eighth frame and can miss brief peaks. |
@@ -382,7 +383,7 @@ The note, gate, bar number and step follow playback. While stopped, the display 
 | CV | Press CV for the four jacks with voltages, destinations and depths. Press CV again to see all eight modulation slots and the selected row. |
 | Routes | MOD shows the second phase send on the centre voice, relative to 5 radians. RES measures the wet return. AB shows operator contribution and TONE shows the change through EQ or VCF. DRIVE measures the change in the signal caused by saturation. NOISE measures the source before routing. The bars sample every eighth frame and show activity even when a downstream stage cuts the sound. |
 
-Tap the glass or **Expand screen** to play from the display. Slide a value up or right to increase it, down or left to decrease it. Tap it for its push action. Hold **PLAY** to assign favourites. Hold **SHIFT** for the alternate row of four or tap to latch it. Press ENV, PATH or CV repeatedly to step through the same pages as on the panel. Choke and the routing switches stay on the panel.
+Tap the glass or **Expand screen** to play from the display. Slide a value up or right to increase it, down or left to decrease it. Tap it for its push action. Hold **SHIFT** for the alternate row of four or tap to latch it. Press ENV, WAVE or CV repeatedly to step through the same pages as on the panel. Choke and the routing switches stay on the panel.
 
 Slide any meter on **Levels** to set its fader, a wave on **Waves** to shape it, or the **EQ** curve to move the frequency. On **CV**, drag a row to change depth or tap it to edit the patch. On **Routes**, drag a row to change the value shown beside the route.
 
@@ -608,7 +609,7 @@ node voices/prototypes/tests/forge-expanded.cjs --write
 
 Omit `--write` from the tests to preserve their WAVs and screenshots. Pass `--check` to the listening study builder to verify the generated page without replacing the page or its six-take reel. The builder embeds Forge’s DSP, the three patches, scan traces and measured gain offsets. A worker renders the comparisons locally. After changes, [refresh the Rackapp catalogue and offline pages](../rack/README.md#player-pages).
 
-- **Panel.** Chrome checks the drawing, plug spacing, print scale, momentary and latched SHIFT, the parameter search, all 110 endpoints of the 48 parameters, upper trim, five path switches and Chord, screen views, cursor, encoder assignments, patching, uninterrupted layout changes, WAV equality and twelve viewport widths. The DSP test compares the native-rate display buffers with the two output taps sample by sample.
+- **Panel.** Chrome checks the drawing, plug spacing, print scale, momentary and latched SHIFT, the parameter search, both endpoints of all 63 faders, knobs and encoder settings, screen views, cursor, encoder assignments, patching, uninterrupted layout changes, WAV equality and twelve viewport widths. The DSP test compares the native-rate display buffers with the two output taps sample by sample.
 - **Fullscreen.** Chrome and WebKit check rotation, panel fit, round knobs, menu access, patch recall, Follow, SHIFT and the fallback when the native request fails. Both check Rastouille knob drags, jack colors, the expanded editor and the CV stream with the panel hidden. Chrome also checks the native fullscreen transition, touch drags and uninterrupted playback across rotation. Pass `--live` to compare the published player against the local file.
 - **Graph.** Chrome checks all 21 blocks and 39 CV destinations, pre-fader routes, kick sends, feedback polarity, bypasses, all six taps, continuous playback across layouts and ten viewport widths.
 - **Cross modulation.** The 36 examples cover every pair of types. Tests mute each send independently, compare the Sub samples and check that all types give the same result at zero depth.

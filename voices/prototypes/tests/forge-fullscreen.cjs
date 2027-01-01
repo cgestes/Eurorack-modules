@@ -100,23 +100,23 @@ async function screenControls(page){
  }
  await page.tap('#glass');
  await page.waitForSelector('#scopeDialog[open]');
- assert.deepEqual(await page.locator('#scopeDialog button').allTextContents(),
-  ['SHIFT','VIEW','ENV','CV','PLAY','WAVE','BODY','PATH','×']);
- await page.locator('#scopeKeys [data-key=pagePLAY]').click({delay:620});
- await page.waitForSelector('#modal[open] .playAssignment');await page.tap('#close');
- await key('pagePATH');await key('pagePATH');
- await field(3).press('Home');await field(3).press('ArrowUp');
+ assert.deepEqual(await page.locator('#scopeDock button').allTextContents(),
+  ['SHIFT','VIEW','ENV','CV','VOICE','WAVE','BODY','PATH','×']);
+ await key('pageVOICE');
+ await page.tap('#scopeShift');
+ await field(0).press('Home');await field(0).press('ArrowUp');
  assert.equal(await page.evaluate(()=>P.harmony.chord),1);
- await field(3).tap();await page.waitForSelector('#chord');await page.tap('#close');
+ await field(0).tap();await page.waitForSelector('#chord');await page.tap('#close');
+ await key('pagePATH');await page.tap('#scopeShift');
  await field(2).press('Home');assert.equal(await value(10),0);
  await slide(field(2),65,0);assert(await value(10)>0);
  assert.equal(await field(2).getAttribute('aria-valuenow'),await page.getAttribute('#enc2','aria-valuenow'));
  const row=()=>Promise.all([0,1,2,3].map(i=>field(i).getAttribute('aria-label')));
  await page.tap('#scopeShift');
- assert.deepEqual(await row(),['TUNE','BEND','BEND TIME','B path']);
+ assert.deepEqual(await row(),['B path','Strike path','Res path','Sub path']);
  const muted=await page.evaluate(()=>P.muted[0]);
- await field(3).tap();assert.equal(await page.evaluate(()=>P.muted[0]),!muted);
- await field(3).tap();await page.tap('#scopeShift');
+ await field(0).tap();assert.equal(await page.evaluate(()=>P.muted[0]),!muted);
+ await field(0).tap();
  for(const title of ['ENV','E1','E2']){
   await key('envKey');
   assert.equal(await page.getAttribute('#scopeKeys [data-key=envKey]','aria-pressed'),'true');
@@ -165,15 +165,23 @@ async function screenControls(page){
  await page.tap('#scopeShift');await field(3).tap();
  assert(await page.evaluate(()=>vacant(P.motion.routes[7])));
  assert.deepEqual(await page.evaluate(()=>P.motion.inputs),inputs);
- await key('pageWAVE');await field(3).tap();
- assert.equal(await field(3).getAttribute('aria-label'),'PD B');
- await slide(field(3),0,-62);assert(await value(46)>0);
+ await key('pageWAVE');
+ assert.deepEqual(await row(),['BANK A','BANK B','BANK C','Shape C']);
+ await page.tap('#wavePageLink');
+ assert.deepEqual(await row(),['MOD 1 type','MOD 2 type','MOD WAVE','FOLD']);
+ await page.tap('#wavePageLink');
+ await field(2).tap();await page.waitForSelector('#bankPlot');
+ await page.tap('#bankKeys button:nth-child(4)');await page.tap('#close');
+ assert.equal(await page.evaluate(()=>P.operators.bank),3);
+ await page.tap('#scopeShift');
+ assert.equal(await field(1).getAttribute('aria-label'),'PD B');
+ await slide(field(1),0,-62);assert(await value(46)>0);
  await key('view');
  await page.tap('#scopeLarge');assert.match(await page.textContent('#measure'),/Upper/);
  await field(2).press('ArrowUp');assert.match(await page.textContent('#measure'),/Upper/);
  await page.tap('#scopeLarge');assert.match(await page.textContent('#measure'),/Tap to release/);
  await key('pageBODY');
- await field(0).tap();await page.waitForSelector('#precise');
+ await field(3).tap();await page.waitForSelector('#precise');
  await page.tap('#close');
  await key('envKey');await page.tap('#scopeShift');
  await field(0).press('End');assert.equal(await page.evaluate(()=>P.motion.lfo[0].shape),5);
@@ -189,7 +197,7 @@ async function screenControls(page){
   assert(await page.evaluate(()=>running&&playing.node===window.screenNode));
   await page.tap('#stagePlay');await touch.detach();
  }
- console.log('Touchscreen controls, page changes, nested editors, meter slides, Play assignments and trace freeze passed');
+ console.log('Touchscreen controls, page changes, nested editors, meter slides, bank selection and trace freeze passed');
 }
 async function rastouille(page){
  await page.setViewportSize({width:844,height:390});
@@ -304,7 +312,9 @@ async function rastouille(page){
   // The first touch outside the menu must still operate the panel.
   await page.tap('#enc3');
   assert(await page.isHidden('#rackBar'));
-  assert.equal(await page.getAttribute('#enc3','aria-label'),'PD B');
+  assert.equal(await page.getAttribute('#enc3','aria-label'),'Shape C');
+  assert.equal(await page.evaluate(()=>P.operators.slow),1);
+  await page.tap('#enc3');assert.equal(await page.evaluate(()=>P.operators.slow),0);
   await page.tap('#shiftKey');
   assert.equal(await page.getAttribute('#shiftKey','aria-pressed'),'true');
   await page.tap('#shiftKey');
@@ -451,16 +461,16 @@ async function rastouille(page){
    await page.waitForFunction(()=>info.meters[0]>.01);
    await detach();
   }
-  await page.tap('#pagePATH');await page.tap('#pagePATH');
+  await page.tap('#pagePATH');await page.tap('#shiftKey');
   await page.press('#enc2','Home');await page.tap('#envKey');
   await page.press('#level38','ArrowUp');
   assert.equal(await page.locator(oscCaps).count(),3);
   assert.equal(await page.locator('#metal.busGuide').count(),1);
-  assert.match(await lcd(),/^Levels .*Bus 0% · PATH ×2 → Enc 3/);
-  assert.match(await page.textContent('#playingValue'),/Bus 0% · PATH ×2/);
+  assert.match(await lcd(),/^Levels .*Bus 0% · PATH → Shift \+ Enc 3/);
+  assert.match(await page.textContent('#playingValue'),/Bus 0% · PATH → Shift/);
   await page.tap('#pagePATH');
-  assert.match(await lcd(),/Bus 0% · PATH → Enc 3/);
-  await page.tap('#pagePATH');
+  assert.match(await lcd(),/Bus 0% · Shift \+ Enc 3/);
+  await page.tap('#shiftKey');
   assert.match(await lcd(),/Osc Bus 0% · Turn enc 3/);
   assert.equal(await page.locator('#metal.busGuide').count(),0);
   if(safari)await page.press('#enc2','ArrowUp');

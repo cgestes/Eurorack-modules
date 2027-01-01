@@ -124,11 +124,11 @@ async function signalFeedback(page){
  assert.doesNotMatch(results.open+results.after,/Waiting/);
  await page.evaluate(()=>{P.muted[0]=true;rackUI.refresh()});
  const tip=()=>page.getAttribute('#level4','aria-description');
- assert.match(await tip(),/PATH ×2 → Shift 4/);
- await page.click('#pagePATH');assert.match(await tip(),/PATH → Shift 4/);
- await page.click('#pagePATH');assert.equal(await tip(),'B muted · Shift 4');
- await page.click('#shiftKey');assert.equal(await tip(),'B muted · Enc 4');
- await page.click('#enc3');assert.doesNotMatch(await tip(),/muted/);
+ assert.match(await tip(),/PATH → Enc 1/);
+ await page.click('#pagePATH');assert.equal(await tip(),'B muted · Enc 1');
+ await page.click('#shiftKey');assert.equal(await tip(),'B muted · Release Shift → Enc 1');
+ await page.click('#pagePATH');assert.equal(await tip(),'B muted · Enc 1');
+ await page.click('#enc0');assert.doesNotMatch(await tip(),/muted/);
  console.log('Fader lamps and recovery hints for CV, monitor taps, mutes, Fade, wet, EXT, tone and envelopes passed');
 }
 
@@ -137,9 +137,10 @@ async function layers(page){
  const shifted=()=>page.getAttribute('#shiftKey','aria-pressed');
  const before=await page.evaluate(()=>structuredClone(P));
  assert.deepEqual(await page.locator('[data-part=key] text').allTextContents(),
-   ['SHIFT','CHOKE','VIEW','ENV','CV','PLAY','WAVE','BODY','PATH']);
+   ['SHIFT','CHOKE','VIEW','ENV','CV','VOICE','WAVE','BODY','PATH']);
  const wave=await names();
- const shiftedWave=['SYNC','B FINE','FOLD','PD B'];
+ assert.deepEqual(wave,['BANK A','BANK B','BANK C','Shape C']);
+ const shiftedWave=['PD A','PD B','C range','PHASE'];
  await page.click('#shiftKey',{delay:420});
  assert.equal(await shifted(),'false');
  await page.tap('#shiftKey');
@@ -158,9 +159,9 @@ async function layers(page){
  await page.mouse.up();
  await page.tap('#shiftKey');
  await page.tap('#pageBODY');
- assert.deepEqual(await names(),['COLOUR','LENGTH','R1 SIGN','R2 TUNE']);
+ assert.deepEqual(await names(),['R1 SIGN','R2 TUNE','R2 REGEN','DAMP']);
  await page.tap('#shiftKey');
- assert.deepEqual(await names(),['Q','EQ LINK','HIGH GAIN','R2 REGEN']);
+ assert.deepEqual(await names(),['Q','EQ LINK','HIGH GAIN','Drive path']);
  await page.tap('#envKey');
  assert.deepEqual(await names(),['A VCA','B VCA','AB VCA','Sub VCA']);
  await page.tap('#shiftKey');
@@ -173,10 +174,10 @@ async function layers(page){
  assert.deepEqual(await names(),[1,2,3,4].map(i=>'CV '+i+' depth'));
  await page.tap('#shiftKey');assert.deepEqual(await names(),['CV 1','CV 2','CV 3','CV 4']);
  await page.click('#guide');
- assert.equal(await page.locator('[data-setting]').count(),61);
+ assert.equal(await page.locator('[data-setting]').count(),69);
  await page.fill('#findSetting','upper trim');
  assert.equal(await page.locator('[data-setting]:visible').count(),1);
- assert.match(await page.textContent('[data-setting="48"]'),/PATH SHIFT \+ 3/);
+ assert.match(await page.textContent('[data-setting="48"]'),/PATH SHIFT \+ 4/);
  await page.fill('#findSetting','phase distortion');
  assert.equal(await page.locator('[data-setting]:visible').count(),2);
  await page.fill('#findSetting','MOD 1');
@@ -191,14 +192,14 @@ async function layers(page){
  await page.mouse.move(u,v);await page.mouse.down();
  await page.keyboard.up('Space');await page.mouse.move(u,v-60,{steps:5});await page.mouse.up();
  const after=await page.evaluate(()=>P);
- assert.notEqual(after.knobs[2],before.knobs[2]);
- after.knobs[2]=before.knobs[2];assert.deepEqual(after,before);
+ assert.notEqual(after.knobs[46],before.knobs[46]);
+ after.knobs[46]=before.knobs[46];assert.deepEqual(after,before);
  assert.equal(await shifted(),'false');
- await page.click('#pagePLAY');
- assert.deepEqual(await names(),['MOD WAVE','PD A','PD B','FOLD']);
+ await page.click('#pageVOICE');
+ assert.deepEqual(await names(),['UNISON','SPREAD','TUNE','B FINE']);
  await page.tap('#shiftKey');
- assert.deepEqual(await names(),['UNISON','SPREAD','OSC BUS','B FINE']);
- console.log('Nine keys, held and latched SHIFT, independent displays, guide lookup, captured encoder and PLAY assignments passed');
+ assert.deepEqual(await names(),['Chord','Voicing','Inversion','Stretch']);
+ console.log('Nine keys, held and latched SHIFT, independent displays, guide lookup, captured encoder and VOICE settings passed');
 }
 async function pickup(page){
  const current=()=>page.evaluate(()=>({
@@ -243,12 +244,11 @@ async function pickup(page){
  assert.deepEqual((await current()).legends,start.legends);
  await page.click('#barePanel');
  await page.click('#pageWAVE');
- // The assignment menu and Init must agree about ownership.
- await page.click('#playMap');
- const ids=await page.locator('#options select').first().evaluate(s=>[...s.options].map(o=>+o.value));
+ // The displayed parameter map and Init must agree about ownership.
+ const ids=await page.evaluate(()=>rackUI.parameterMap().slice(4).flatMap(g=>g.rows.map(r=>r.id)));
  const fixed=await page.evaluate(()=>[...$('metal').querySelectorAll('[data-part=pot],[data-part=fader]')].map(e=>+e.id.match(/\d+/)[0]));
- assert.deepEqual(ids,Array.from({length:56},(_,i)=>i).filter(i=>i!==52&&!fixed.includes(i)));
- await page.click('#close');
+ assert.equal(new Set(ids).size,40);
+ assert.deepEqual(ids.sort((a,b)=>a-b),[...Array.from({length:56},(_,i)=>i).filter(i=>i!==52&&!fixed.includes(i)),160,161,162,163,164,165,166,167]);
  await page.evaluate(()=>{
   P.motion.inputs[2]={src:6,volts:3.75,depth:-77,dest:7};
   P.motion.routes=makeRoutes([[0,6,-60]]);P.trim=-9;P.muted.fill(true);
@@ -308,7 +308,7 @@ async function pickup(page){
   await page.reload();await ready();
   const initial=await state(),wav=await wave();
   assert.match(await page.getAttribute('#lcd','aria-label'),/^Waves · WAVE/);
-  assert.match(await page.getAttribute('#wavePlot','aria-label'),/A · TRI, B · PULSE 33\.5%, B → A · 64% B/);
+  assert.match(await page.getAttribute('#wavePlot','aria-label'),/A · TRI, B · PULSE 33\.5%, C · SIN/);
   await click('play');await page.waitForFunction(()=>running&&workletReady&&info.total>15000);
   await page.evaluate(()=>window.initialNode=playing.node);
   await click('view');
@@ -340,8 +340,9 @@ async function pickup(page){
   await click('pageWAVE');
   assert.equal(await page.getAttribute('#view','aria-label'),'View · Waves');
   await click('pot41');await page.locator('.waveKeys button').getByText('Pulse').click();
-  await page.locator('#enc2').press('Home');
-  await page.waitForFunction(()=>$('wavePlot').getAttribute('aria-label').includes('PULSE 12.5%, B → A · 0% B'));
+  await click('pageWAVE');await page.locator('#enc2').press('Home');
+  await page.waitForFunction(()=>$('wavePlot').getAttribute('aria-label').includes('PULSE 12.5%, C · SIN'));
+  await click('pageWAVE');
   assert(await page.evaluate(()=>P.knobs[0]===25&&P.knobs[41]===100&&P.knobs[42]===0));
   await click('socket12');await option(1);await click('close');
   await click('socket13');await option(2);await click('close');
@@ -358,6 +359,7 @@ async function pickup(page){
    await page.mouse.move(x,y);await page.mouse.down();
    await page.mouse.move(x,y-33,{steps:5});await page.mouse.up();
   };
+  await click('pageWAVE');
   for(const [id,i] of [['pot0',0],['level4',4],['enc2',42]]){
    const before=(await state()).knobs[i];
    await drag(id);assert((await state()).knobs[i]>before,id);
@@ -372,9 +374,9 @@ async function pickup(page){
   for(const [id,m] of [[14,6],[15,7],[16,1]]){
    await click('socket'+id);assert.equal((await state()).monitor,m);
   }
-  await click('pagePATH');await click('shiftKey');
-  await page.locator('#enc0').press('Home');assert.equal((await state()).knobs[29],0);
-  await click('enc2');await page.fill('#rackTrim','4.5');await click('close');
+  await click('pageWAVE');await click('shiftKey');
+  await page.locator('#enc3').press('Home');assert.equal((await state()).knobs[29],0);
+  await click('pagePATH');await click('shiftKey');await click('enc3');await page.fill('#rackTrim','4.5');await click('close');
   assert.equal((await state()).trim,4.5);await click('shiftKey');
   await click('toEditor');
   assert.equal(await page.getAttribute('#knob25','aria-valuenow'),'175');
@@ -388,55 +390,37 @@ async function pickup(page){
    function endpoints(node,id){
     for(const [key,limit] of [['Home','aria-valuemin'],['End','aria-valuemax']]){
      node.dispatchEvent(new KeyboardEvent('keydown',{key}));
-     const value=id<48?P.knobs[id]:id===48?P.trim:id===55?P.harmony.chord:+!P.muted[id-49];
+     const value=id>=165?P.harmony[['voicing','inversion','stretch'][id-165]]:
+      id>=160?P.operators[['one','two','bank','shape','slow'][id-160]]:
+      id<48?P.knobs[id]:id===48?P.trim:id===55?P.harmony.chord:+!P.muted[id-49];
      if(value!==+node.getAttribute(limit))throw Error(node.id+' failed '+key+' for '+id);
     }
     seen.add(id);
    }
    for(const node of $('metal').querySelectorAll('[data-part=pot],[data-part=fader]'))endpoints(node,+node.id.match(/\d+/)[0]);
    const press=id=>$(id).dispatchEvent(new MouseEvent('click'));
-   press('pagePLAY');
-   for(const [name,main,alt] of [['WAVE',[43,44,42,45,5,2,47,46]],
-     ['BODY',[23,24,31,32,19,35,36,33]],
-     ['PATH',[50,51,39,53,29,14,48,54],[6,7,10,55,8,9,30,49]]]){
-    for(const row of [main,alt].filter(Boolean)){
-     press('page'+name);
-     row.slice(0,4).forEach((id,n)=>endpoints($('enc'+n),id));
-     if(row.includes(PD_A)){
-      for(const [key,id] of [['enc2',FOLD],['enc3',PD_B]]){
-       press(key);endpoints($(key),id);press(key);
-      }
-     }
-     press('shiftKey');row.slice(4).forEach((id,n)=>endpoints($('enc'+n),id));press('shiftKey');
-    }
+   for(const [name,row] of [
+    ['VOICE',[6,7,8,2,55,165,166,167]],
+    ['WAVE',[43,44,162,163,45,46,164,29]],
+    ['WAVE',[160,161,42,47,9,30,5,39]],
+    ['BODY',[31,32,33,14,19,35,36,53]],
+    ['PATH',[49,50,51,54,23,24,10,48]]]){
+    press('page'+name);
+    row.slice(0,4).forEach((id,n)=>endpoints($('enc'+n),id));
+    press('shiftKey');row.slice(4).forEach((id,n)=>endpoints($('enc'+n),id));press('shiftKey');
    }
    return seen.size;
   });
-  assert.equal(edited,55);console.log('110 endpoints including trim and bypasses, real drags, precision entry, routing and editor sync passed');
-  await page.evaluate(()=>localStorage.setItem('modularcore.forge.play.1',JSON.stringify([41,42,43,47,0])));
-  await page.reload();await ready();await click('pagePLAY');
+  assert.equal(edited,63);console.log('126 endpoints including trim and bypasses, real drags, precision entry, routing and editor sync passed');
+  // A retired PLAY map must never move the fixed VOICE settings or erase stored data.
+  await page.evaluate(()=>localStorage.setItem('modularcore.forge.play.6','[7,6,6,6,7,6,6,6]'));
+  await page.reload();await ready();await click('pageVOICE');
+  assert.equal(await page.locator('#pagePLAY,#playMap').count(),0);
   assert.deepEqual(await page.locator('[data-part=encoder]').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('aria-label'))),
-   ['Upper trim','B path','Strike path','Sub path']);
-  await click('shiftKey');assert.equal(await page.getAttribute('#enc3','aria-label'),'B FINE');
-  await page.evaluate(()=>localStorage.setItem('modularcore.forge.play.2',JSON.stringify([43,44,45,50,41])));
-  await page.reload();await ready();await click('pagePLAY');
-  assert.deepEqual(await page.locator('[data-part=encoder]').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('aria-label'))),
-   ['BANK A','Upper trim','B path','Sub path']);
-  await click('shiftKey');assert.equal(await page.getAttribute('#enc3','aria-label'),'B FINE');
-  await page.evaluate(()=>localStorage.setItem('modularcore.forge.play.3',JSON.stringify([44,45,46,51,43])));
-  await page.reload();await ready();await click('pagePLAY');
-  assert.deepEqual(await page.locator('[data-part=encoder]').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('aria-label'))),
-   ['BANK B','Upper trim','B path','Sub path']);
-  await click('shiftKey');assert.equal(await page.getAttribute('#enc3','aria-label'),'BANK A');
-  await click('playMap');await click('close');
-  await page.locator('#pagePLAY').click({delay:620});
-  assert.equal(await page.locator('#options select').count(),8);
-  await page.locator('#options select').nth(4).selectOption('23');
-  await page.locator('#options select').first().selectOption('24');await option(0);
-  await page.reload();await ready();await click('pagePLAY');
-  await page.locator('#enc0').press('End');assert.equal((await state()).knobs[24],100);
-  await click('shiftKey');assert.equal(await page.getAttribute('#enc0','aria-label'),'COLOUR');
-  await click('shiftKey');
+   ['UNISON','SPREAD','TUNE','B FINE']);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('modularcore.forge.play.6')),'[7,6,6,6,7,6,6,6]');
+  await click('recallKey');assert(await page.evaluate(()=>rackUI.library.open));
+  await click('pageVOICE');assert(!await page.evaluate(()=>rackUI.library.open));
   await click('rackZoom');assert(await page.evaluate(()=>$('panRail').scrollWidth>$('panRail').clientWidth));
   await click('rackZoom');
   for(const width of [320,375,390,425,600,768,856,950,1080,1130,1280,1650]){
@@ -446,8 +430,8 @@ async function pickup(page){
    assert.deepEqual(overflow,[],String(width)+' px '+JSON.stringify(overflow));
   }
   await page.setViewportSize({width:390,height:844});
-  await page.tap('#goScreen');await page.tap('#pagePLAY');await page.tap('#pageWAVE');await page.tap('#shiftKey');await page.locator('#enc0').press('End');
-  assert.equal((await state()).knobs[5],1);
+  await page.tap('#goScreen');await page.tap('#pageVOICE');await page.tap('#pageWAVE');await page.tap('#shiftKey');await page.locator('#enc0').press('End');
+  assert.equal((await state()).knobs[45],100);
   await page.tap('#goMix');await page.tap('#pot0');await page.fill('#precise','44');await page.tap('#options button');
   assert.equal((await state()).knobs[0],44);
   await page.goto('about:blank');
@@ -463,14 +447,13 @@ async function pickup(page){
   assert.equal(bite.monitor,1);
   assert.deepEqual([45,46].map(i=>bite.motion.routes.find(r=>r.dest===i).src),[4,8]);
   assert.match(await page.getAttribute('#wavePlot','aria-label'),/A PD .*B PD /);
-  await page.tap('#enc3');
-  assert.equal(await page.getAttribute('#enc3','aria-label'),'PD B');
+  await page.tap('#shiftKey');
+  assert.equal(await page.getAttribute('#enc1','aria-label'),'PD B');
   assert.deepEqual(await state(),bite);
   await click('play');await page.waitForFunction(()=>running&&workletReady&&info.total>15000);
   await page.evaluate(()=>window.initialNode=playing.node);
-  await page.locator('#enc3').press('Home');
-  await page.tap('#enc3');
-  await page.locator('#enc3').press('End');
+  await page.locator('#enc1').press('Home');
+  await page.locator('#enc0').press('End');
   assert.deepEqual((await state()).knobs.slice(45,47),[100,-100]);
   await page.tap('#goMix');await page.tap('#pot41');
   await page.locator('#pdPosition').press('ArrowRight');
@@ -479,20 +462,16 @@ async function pickup(page){
   assert(await page.evaluate(()=>playing.node===window.initialNode));
   await click('close');await click('play');
   await page.setViewportSize({width:1280,height:844});
-  await click('playMap');
-  await page.locator('#options select').first().selectOption('45');
-  await page.locator('#options select').last().selectOption('46');
-  await option(0);
-  await page.reload();await ready();await click('pagePLAY');
-  assert.equal(await page.getAttribute('#enc0','aria-label'),'PD A');await click('shiftKey');
-  assert.equal(await page.getAttribute('#enc3','aria-label'),'PD B');
-  await page.tap('#enc3');await page.fill('#precise','-77');await option(0);
+  await page.reload();await ready();await click('shiftKey');
+  assert.equal(await page.getAttribute('#enc0','aria-label'),'PD A');
+  assert.equal(await page.getAttribute('#enc1','aria-label'),'PD B');
+  await page.tap('#enc1');await page.fill('#precise','-77');await option(0);
   assert.deepEqual((await state()).knobs.slice(45,47),[18,-77]);
   await page.goto('about:blank');
   await page.goto(pathToFileURL(join(__dirname,'../forge.html')).href+'#guide');
   for(const width of [320,390,680,720,1280]){
    await page.setViewportSize({width,height:820});
-   assert(await page.evaluate(()=>$('modal').open&&$('modal').scrollWidth<=$('modal').clientWidth+1&&$('guideGroups').querySelectorAll('[data-setting]').length===61));
+   assert(await page.evaluate(()=>$('modal').open&&$('modal').scrollWidth<=$('modal').clientWidth+1&&$('guideGroups').querySelectorAll('[data-setting]').length===69));
   }
   await page.fill('#findSetting','upper trim');
   assert.equal(await page.locator('[data-setting]:visible').count(),1);
@@ -501,6 +480,6 @@ async function pickup(page){
   await page.click('[data-expression="1"] a');
   assert.equal(await page.getAttribute('#exprTab1','aria-pressed'),'true');
   assert.deepEqual(errors,[]);
-  console.log('Stored Play map, 12 widths, mobile pages, touch entry and local-only resources passed');
+  console.log('Fixed encoder map, 12 widths, mobile pages, touch entry and local-only resources passed');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

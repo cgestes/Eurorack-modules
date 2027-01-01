@@ -22,7 +22,7 @@ async function check(browser,forge){
  };
  await init();
  const index=await page.evaluate(f=>f?[]:['shift','page',0,1,2,3].map(key=>m.controls.findIndex(c=>typeof key==='string'?c.action===key&&(key!=='page'||c.i===0):c.dial==='slot'&&c.slot===key)),forge);
- const face=i=>page.locator(forge?['#shiftKey','#pagePLAY','#enc0','#enc1','#enc2','#enc3'][i]:'#device .control[data-n="'+index[i]+'"]');
+ const face=i=>page.locator(forge?['#shiftKey','#pageVOICE','#enc0','#enc1','#enc2','#enc3'][i]:'#device .control[data-n="'+index[i]+'"]');
  const tap=i=>face(i).tap();
  const key=(i,k)=>face(i+2).press(k);
  const screen=i=>page.locator(forge?'#scopePane .touchValue':'#readerSlots .control').nth(i);
@@ -65,7 +65,7 @@ async function check(browser,forge){
  await tap(1);assert(!await page.evaluate(()=>lib.open));
  await page.tap(forge?'#glass':'#device .trace');
  await page.tap(forge?'#scopeShift':'#reader [data-action=shift]');
- await page.tap(forge?'#scopeDock [data-key=pagePLAY]':'#readerPages [aria-label="Play"]');
+ await page.tap(forge?'#scopeDock [data-key=pageVOICE]':'#readerPages [aria-label="Play"]');
  assert(await page.evaluate(()=>lib.open));
  await screen(1).press('ArrowUp');
  await hold(screen(1),async()=>assert.equal(await state(),'AUDITION'));
