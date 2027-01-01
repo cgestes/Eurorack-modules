@@ -2304,7 +2304,7 @@ window.RACK_CATALOGUE = {
     },
     {
       "id": "forge-resonators",
-      "title": "Forge · Resonator lab",
+      "title": "Forge · Resonator and Body lab",
       "subject": "voices",
       "href": "prototypes/voices/forge-resonators.html",
       "modules": [

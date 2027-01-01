@@ -97,11 +97,11 @@ function pressureBank(){
  const bottom=svf(),middle=svf(),edge=svf();
  let air,body,hot;
  return {
-  set(root,feedback,dark){
+  set(root,feedback,dark,spread=1){
    const f=Math.abs(feedback)/100;
    bottom.set(root,1.1+f*f*7);
-   middle.set(Math.min(17000,root*(feedback<0?2.38:3.13)),.8+3*f);
-   edge.set(Math.min(18300,root*(feedback<0?6.31:8.7)),.62+1.4*f);
+   middle.set(Math.min(17000,root*spread*(feedback<0?2.38:3.13)),.8+3*f);
+   edge.set(Math.min(18300,root*spread*(feedback<0?6.31:8.7)),.62+1.4*f);
    air=.95-.009*dark;body=feedback<0 ? .45 : 1;
    hot=1.35+f;
   },
@@ -131,6 +131,88 @@ function makePair(model,route){
    const other=b.tick(series?Math.tanh(next*makeup):signal+(cross?sb*ax:0));
    ax=next;bx=other;
    return (l*next+r*other)*.01*makeup;
+  }
+ };
+}
+
+// Body study. Each processor takes one input, an already transposed root
+// frequency, and the same two normalized gestures. Mix stays downstream.
+function bodyProcessor(type,shape,pressure){
+ const dark=100*(1-shape);
+ if(type==='comb'){
+  // Forge delay lines in parallel, tuned a fifth apart. Dampen the feedback
+  // on the left of Shape, keeping the initial delayed attack intact.
+  const pair=delayPair(false,0),regen=pressure*96;
+  return {
+   tune(hz){pair.set(hz,Math.min(5000,1.5*hz),regen,.95*regen,dark)},
+   tick(x){return pair.tick(x,62,38)}
+  };
+ }
+ if(type==='pressure'||type==='skin'){
+  const skin=type==='skin',bank=skin?modalBank(false):pressureBank();
+  const spread=2**(1.7*(shape-.5));
+  return {
+   tune(hz){bank.set(hz,pressure*100,dark,spread)},
+   tick(x){return (skin?2.1:1.35)*bank.tick(Math.tanh(x))}
+  };
+ }
+ if(type==='throat')return throat(shape,pressure);
+ if(type==='crush')return crushBands(shape,pressure);
+ throw Error('Unknown body processor');
+}
+
+// Voiced to travel from round vowels to a narrow growl. Tune transposes
+// the whole tract. A partial pitch follow leaves the vowel recognizable.
+const vowels=[[315,760,2230],[490,920,2420],[795,1260,2650],[535,1840,2540],[295,2310,3120]];
+function throat(shape,p){
+ const bands=[svf(),svf(),svf()],q=3+10*p;
+ const focus=shape*4,drive=1.2+4*p;
+ let envelope=0;
+ return {
+  tune(hz){
+   const tilt=clip((hz/110)**.52,.42,3.8);
+   // Each attack opens the vowel, then gradually returns it to Shape.
+   const v=focus+Math.min(4-focus,1.6)*p*envelope/(.09+envelope);
+   const index=Math.min(3,Math.floor(v)),a=vowels[index],b=vowels[index+1];
+   for(let j=0;j<3;j++){
+    const f=a[j]+(b[j]-a[j])*(v-index);
+    bands[j].set(f*tilt,q/(1+.18*j));
+   }
+  },
+  tick(x){
+   const level=Math.abs(x);
+   envelope+=(level>envelope ? .0045 : .00021)*(level-envelope);
+   const y=Math.tanh(drive*x);
+   const mouth=bands[0].tick(y,'band')+.91*bands[1].tick(y,'band')+.54*bands[2].tick(y,'band');
+   return Math.tanh((1.65+p)*mouth);
+  }
+ };
+}
+
+// First-order antiderivative antialiasing of x / sqrt(1 + x²).
+// The divided difference simplifies without a near-zero denominator.
+function softBand(drive){
+ let last=0,prev=1;
+ const trim=1/Math.sqrt(drive);
+ return x=>{
+  const v=drive*x,s=Math.sqrt(1+v*v);
+  const y=(v+last)/(s+prev);
+  last=v;prev=s;
+  return trim*y;
+ };
+}
+function crushBands(shape,p){
+ const hot=32*p*p,tilt=2**(3*(shape-.5));
+ const low=softBand(1+hot*.48/tilt),mid=softBand(1+hot*1.35),high=softBand(1+hot*3*tilt);
+ const balance=Math.sqrt(tilt);
+ let a,b,lo=0,hi=0;
+ const pole=f=>1-Math.exp(-TAU*Math.min(f,18000)/SR);
+ return {
+  tune(hz){a=pole(hz*1.8);b=pole(hz*15)},
+  tick(x){
+   lo+=a*(x-lo);hi+=b*(x-hi);
+   // The three bands sum to x before their separate saturation stages.
+   return low(lo)/balance+mid(hi-lo)+high(x-hi)*balance;
   }
  };
 }

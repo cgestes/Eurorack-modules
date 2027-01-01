@@ -17,9 +17,9 @@ function capture(src,shot){
  const p=structuredClone(src.p),s=scenes[p.scene];
  const b=backing(p.scene,shot?{...s,once:true,kick:[0],notes:[[0,2,0]],chokes:[]}:s);
  const n=b.n,len=shot?n:2*n,make=()=>new Float64Array(len);
- const dry=make(),send=make(),reference=make(),sum=make(),rows=new Float64Array(Math.ceil(len/12)*9);
- p.record=(j,d,x,echo,mix,root,k)=>{
-  dry[j]=d;send[j]=x;reference[j]=echo;sum[j]=mix;
+ const osc=make(),dry=make(),send=make(),reference=make(),sum=make(),rows=new Float64Array(Math.ceil(len/12)*9);
+ p.record=(j,d,x,echo,mix,root,k,rawA)=>{
+  osc[j]=rawA;dry[j]=d;send[j]=x;reference[j]=echo;sum[j]=mix;
   if(!(j%12)){
    const at=j/12*9;
    rows[at]=root;
@@ -28,7 +28,7 @@ function capture(src,shot){
  };
  // Let the oscillator, CV and resonators settle for one pattern.
  engine(p,b).step(new Float32Array(len));
- return {n,dry,send,rows,reference,sum,src,shot};
+ return {n,osc,dry,send,rows,reference,sum,src,shot};
 }
 function tune(pair,root,v,sign){
  const f1=clip(root*2**(v[0]/12),26,5000);
@@ -78,7 +78,8 @@ function listen(samples,targetRMS,shot){
  // De-click the loop seam without fading out the next attack. One-shots
  // taper to silence. The probe and the reference comparison stay untouched.
  const target=shot ? 0 : audio[0];
- for(let i=0;i<144;i++){
+ audio[audio.length-1]=target;
+ for(let i=1;i<144;i++){
   const j=audio.length-1-i;
   audio[j]+=(target-audio[j])*(.5+.5*Math.cos(Math.PI*i/144));
  }
@@ -88,26 +89,64 @@ function render(model,take,values,route,sign,match,stock){
  const {n,dry,send,src}=take,begin=send.length-n;
  const {out,blend}=model===0?stock:excite(model,take,values,route,sign);
  const raw=dry.subarray(begin);
- const wet=measure(out).rms,ref=measure(stock.out).rms;
- const scale=match&&wet>1e-9&&ref>1e-9?clip(ref/wet,.03125,32):1;
- const mix=new Float64Array(n);
- for(let i=0;i<n;i++)mix[i]=raw[i]+blend[i]*(out[i]*scale-raw[i]);
  // A separate stationary impulse probe, with the note and CV frozen.
  const probe=makePair(model,route),freq=tune(probe,src.hz,values,sign);
  const ir=new Float32Array(32768);
  for(let i=0;i<ir.length;i++)ir[i]=probe.tick(i?0:.25,values[6],values[7]);
+ return {...monitors(take,raw,out,blend,stock.out,match),ir,freq};
+}
+function monitors(take,raw,out,blend,reference,match){
+ const {n,src}=take;
+ const wet=measure(out).rms,ref=measure(reference).rms;
+ const scale=match&&wet>1e-9&&ref>1e-9?clip(ref/wet,.03125,32):1;
+ const mix=new Float64Array(n);
+ for(let i=0;i<n;i++){
+  const amount=typeof blend==='number'?blend:blend[i];
+  mix[i]=amount===0?raw[i]:amount===1?out[i]*scale:raw[i]+amount*(out[i]*scale-raw[i]);
+ }
  // The unaccompanied test strikes have a much higher crest factor.
  const target=src.type==='tap' ? .022 : src.type==='kick' ? .040 : take.shot ? .050 : .068;
  const monitor=x=>listen(x,match?target:0,take.shot);
- return {mix:monitor(mix),dry:monitor(raw),wet:monitor(out),ir,freq,scale};
+ return {mix:monitor(mix),dry:monitor(raw),wet:monitor(out),scale};
+}
+
+// The Body comparison starts at the dry split (or the gated A socket).
+// Skip patch-specific tank CV and return levels. Keep note movement, the
+// oscillator modulation and the warm-up pass identical across all designs.
+function renderBody(type,take,values,soloA,match){
+ const [tune,shape,pressure,mix]=values;
+ const {n,rows,src}=take,input=soloA&&take.osc?take.osc:take.dry;
+ const begin=input.length-n,dry=input.subarray(begin),out=new Float64Array(n);
+ const processor=bodyProcessor(type,shape*.01,pressure*.01);
+ const ratio=2**(tune/12);
+ let previous=-1,peakAt=0;
+ for(let j=0;j<input.length;j++){
+  if(j%12===0){
+   const f=clip((rows?rows[j/12*9]:src.hz)*ratio,26,5000);
+   if(f!==previous||type==='throat')processor.tune(f);
+   previous=f;
+  }
+  const sample=processor.tick(input[j]);
+  if(j<begin)continue;
+  const i=j-begin;
+  out[i]=sample;
+  if(Math.abs(dry[i])>Math.abs(dry[peakAt]))peakAt=i;
+ }
+ // Center the spectral window on the same input transient for all modes.
+ return {...monitors(take,dry,out,mix*.01,dry,match),peakAt};
 }
 let lastSource,take,stock,lastRevision;
 self.onmessage=({data})=>{
- const {src,shot,revision,model,values,route,sign,match}=data;
+ const {src,shot,revision,model,values,route,sign,match,bodyType,soloA}=data;
  const key=src.name+shot;
  if(lastSource!==key){
   take=capture(src,shot);
   lastSource=key;
+ }
+ if(bodyType){
+  const result=renderBody(bodyType,take,values,soloA,match);
+  self.postMessage({model,revision,result},[result.dry.audio.buffer,result.wet.audio.buffer,result.mix.audio.buffer]);
+  return;
  }
  if(lastRevision!==revision){
   stock=excite(0,take,values,route,sign);

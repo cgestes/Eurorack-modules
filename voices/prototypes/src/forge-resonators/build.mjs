@@ -26,7 +26,7 @@ for(const s of sources){
 // Observe both sides of the stock tank. Nothing in forge.html is rewritten.
 const needle='   const input=distort(ring,hot*mix[MID]);';
 assert.equal(core.split(needle).length,2);
-const tapped=core.replace(needle,'   p.record(total,dry,send,echo,ring,freq*(2<<s.oct),k);\n'+needle);
+const tapped=core.replace(needle,'   p.record(total,dry,send,echo,ring,freq*(2<<s.oct),k,rawA*env*.63);\n'+needle);
 const code=tapped+'\n'+read('models.js')+'\n'+read('render.js');
 const template=read('page.html');
 const wav=core.match(/function wav\(samples\)\{[\s\S]*?\n\}/)[0];

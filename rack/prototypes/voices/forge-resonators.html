@@ -153,51 +153,123 @@ details b{color:var(--ink)}
  .graph{height:103px}.about p{font-size:12px}.about,.plot{padding:9px 12px;gap:6px}
  .about h2{font-size:15px}.compare{min-height:34px}.brand{font-size:16px}
 }
+#tabs{border:1px solid var(--edge);background:#191d1d}
+#tabs button{padding:0 20px;font-size:14px}
+#tabs button[aria-pressed=true]{background:#38433f;color:var(--mint)}
+#input button{min-height:29px;font-size:12px}
+#input{border:1px solid var(--edge)}
+#bodyCompare{display:flex;gap:8px;margin-left:auto}
+#bodyCompare .compare{min-height:37px;font-size:13px;gap:6px}
+#bodyCompare .compare:first-child{background:transparent;color:var(--ink);border-color:#54615e}
+#bodyCompare .compare:first-child[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.body-lab .parameters{margin:0 0 12px;padding-top:12px;padding-bottom:15px}
+.body-lab .controls{margin-top:9px}
+.body-lab .control{font-size:14px}
+.body-lab .about{justify-content:center}
+.body-lab #reset{min-height:37px}
+.body-lab .lead{margin:15px 0 9px}
+.body-lab .lead .time{margin-left:auto;margin-right:20px}
+.hint{display:block;color:var(--dim);font-size:12px;font-weight:400}
+@media(max-width:850px){
+ .brand .micro,.meta .rate{display:none}
+}
+@media(max-width:700px){
+ #tabs button{padding:0 10px;font-size:12px;min-height:30px}
+ .brand{font-size:14px;letter-spacing:.06em}
+ #bodyCompare{gap:6px}
+ #bodyCompare .compare{padding:0 9px}
+ .body-lab .lead{margin:8px 0}
+ .body-lab .parameters{padding:10px 12px;margin:0 0 9px}
+ .body-lab .controls{gap:10px 18px}
+ .body-lab .parameters h2{display:none}
+ .body-lab .bar{justify-content:space-between}
+ #bodyCompare{margin:0}
+ .hint{font-size:11px}
+}
+@media(max-width:545px){
+ #tabs button{padding:0 8px}
+ .meta{gap:6px}
+ .meta #vol{width:53px}
+ .meta label svg{display:none}
+ .brand{font-size:0;gap:0}
+}
+@media(max-width:370px){
+ .meta #vol{width:42px}
+ .indicator{font-size:9px;gap:3px}
+ #tabs button{padding:0 5px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .body-lab .lead{display:flex;margin:0 0 5px}
+ .body-lab .lead h2{font-size:15px}
+ .body-lab .lead .time,.body-lab .hint,.brand .micro,.meta .rate{display:none}
+ #input button,#tabs button{min-height:24px}
+ .body-lab .controls{grid-template-columns:repeat(4,1fr);gap:18px;margin-top:3px}
+ .body-lab .control{font-size:12px}
+ .body-lab .parameters{padding:6px 12px 2px}
+ #bodyCompare .compare,.body-lab #reset{min-height:30px}
+ .body-lab .control input{height:28px}
+}
 </style>
 </head>
 <body>
 <main>
 <header>
  <div class="brand"><svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true"><path fill="#ff965e" d="M1 1h31l-4 6H1zm0 10h24l-4 6H1zm0 10h15l-4 6H1z"/></svg>FORGE <span class="micro">Voice studies</span></div>
+ <nav class="segment" id="tabs" aria-label="Listening study"><button data-id="resonators">Resonators</button><button data-id="body">Body</button></nav>
  <div class="meta"><span class="indicator" id="status" role="status">Rendering</span><span class="rate">48 kHz</span>
  <label><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 7h3l5-4v14l-5-4H2zm11-1q4 4 0 8m3-11q6 7 0 14"/></svg><input id="vol" type="range" min="0" max="100" value="60" aria-label="Listening volume"></label></div>
 </header>
-<div class="title"><h1>Resonator lab</h1><p>One input. Five ways to make it ring.</p></div>
+<div class="title"><h1 id="heading">Resonator lab</h1><p id="subtitle">One input. Five ways to make it ring.</p></div>
 <section class="panel listen" aria-label="Playback">
  <div class="transport">
   <div class="pick"><select id="source" aria-label="Sound source"></select></div>
   <button class="textbutton" id="play"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 1L15 8L2 15Z"/></svg><span>Play loop</span></button>
   <button class="textbutton" id="shot"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>One hit</button>
   <div class="monitor">
-   <div id="listen" class="segment" role="group" aria-label="Monitor"><button data-id="dry">Dry</button><button data-id="mix">Mix</button><button data-id="wet">Return</button></div>
+   <div id="listen" class="segment" role="group" aria-label="Monitor"><button data-id="dry">Dry</button><button data-id="mix">Mix</button><button data-id="wet" id="wetLabel">Return</button></div>
    <label class="choice"><input type="checkbox" id="match" checked>Level match</label>
    <button id="save" class="textbutton" title="Download the selected audio as WAV" aria-label="Download WAV" disabled><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 1v10m-4-4 4 4 4-4M2 11v5h14v-5"/></svg></button>
   </div>
  </div>
  <div class="sub"><span id="info" class="time"></span><div class="wave"><canvas id="wave" aria-label="Monitor waveform"></canvas><div id="cursor"></div></div><span class="time" id="duration"></span></div>
 </section>
-<div class="lead"><h2>Resonator</h2><span class="time">1–5 &nbsp; Switch model &nbsp; · &nbsp; Space &nbsp; Play / stop</span></div>
+<div class="lead"><h2 id="modelLabel">Resonator</h2><span class="time">1–5 &nbsp; Switch model &nbsp; · &nbsp; Space &nbsp; Play / stop</span>
+ <div id="input" class="segment" role="group" aria-label="Body input" hidden><button data-id="voice">Voice</button><button data-id="osc">Osc A</button></div>
+</div>
 <div class="models" id="models" role="group" aria-label="Resonator model"></div>
-<section class="scope panel" aria-label="Comparison">
+<section class="scope panel" id="scope" aria-label="Comparison">
  <div class="plot">
   <div class="row"><div class="legend"><span id="active"></span><span id="reference">Twin comb</span></div>
-  <div id="graph" class="segment" role="group" aria-label="Impulse plot"><button data-id="time">Time</button><button data-id="freq">Spectrum</button></div></div>
+  <div id="graph" class="segment" role="group" aria-label="Graph view"><button data-id="time">Time</button><button data-id="freq">Spectrum</button></div></div>
   <div class="graph"><canvas id="plot" aria-label="Response to a short impulse at the root note"></canvas></div>
-  <div class="row time"><span>Impulse · fixed pitch</span><span id="pitch"></span></div>
+  <div class="row time"><span id="plotLabel">Impulse · fixed pitch</span><span id="pitch"></span></div>
  </div>
  <div class="about">
   <div><h2 id="description"></h2><p id="note"></p></div>
   <button class="compare" id="compare" aria-pressed="false">Hold for Twin comb <kbd>C</kbd></button>
  </div>
 </section>
-<section class="parameters panel" aria-label="Resonator controls">
+<section id="parameters" class="parameters panel" aria-label="Resonator controls">
  <div class="bar"><h2>Shared controls</h2>
+  <div id="bodyCompare" hidden>
+   <button class="compare" id="dryHold" aria-pressed="false">Hold Dry <kbd>D</kbd></button>
+   <button class="compare" id="combHold" aria-pressed="false">Hold Twin comb <kbd>C</kbd></button>
+  </div>
   <div class="pick"><select id="route" aria-label="Resonator routing"><option>Parallel</option><option>Series</option><option>Cross-feed</option></select></div>
   <button id="reset">Reset</button>
  </div>
  <div id="controls" class="controls"></div>
 </section>
-<details>
+<details id="bodyGuide" hidden>
+ <summary>What am I hearing?</summary>
+ <p><b>Start with Split pulse.</b> Play the loop and hold Dry to hear the untreated voice. Hold Twin comb to compare the softened attack. Release either button to return to the selected processor. Press 1–5 to switch models, C for Twin comb or D for Dry.</p>
+ <p><b>One processor, four controls.</b> Each design follows the notes. Tune shifts its frequency range. Shape changes the balance of frequencies. Pressure sets the strength of the effect. Mix blends the result with the input. All four settings stay put across patches and processors. Solo bypasses Mix.</p>
+ <p><b>Input.</b> Voice taps the patch before the resonators, with its oscillator modulation, levels and excitation intact. Osc A takes the centre carrier with its waveform and modulation, gated for listening. The kick and noise tests feed Body directly. Dry bypasses Body. The comparison ends before Tone, sub and the final VCA.</p>
+ <p><b>Twin comb.</b> The two Forge delays run in parallel, tuned a fifth apart. For the patch’s original settings, open Resonators. That tab keeps the full R1 and R2 controls.</p>
+ <p><b>Level match.</b> The processed sound is balanced against the input before mixing. Monitors use K-weighted RMS matching with peak protection. Short transients can stay quieter. WAV exports the selected monitor before the listening volume.</p>
+ <p><b>Graph.</b> Both traces use the same moment of the source. Time shows 80 ms around the strongest input peak. Spectrum uses a window around that peak. Each trace is normalized to its own maximum.</p>
+</details>
+<details id="resGuide">
  <summary>What am I hearing?</summary>
  <p><b>Try Noise tap → Return → One hit.</b> Compare the separate ticks in Twin comb with the continuous decay in Skin. For a sustained sound, play Water tower and hold C over Pressure. The two combs should sound close. Try high tuning and heavy damping to hear the refinement.</p>
  <p><b>Signal path.</b> Each Forge source uses the real send from the named patch, including its note movement and CV. Dry is the signal before the resonators. Return isolates R1 + R2. Mix blends them at Wet, before downstream distortion, Tone, sub and the final VCA. BAMBAM punch and Noise tap feed the resonators directly. One hit retriggers a single root note. Play loop restores the pattern.</p>
@@ -1222,7 +1294,7 @@ function engine(settings,bank,observe){
    if(echoFade>0){echo+=echoFade*(echoTail-echo);echoFade-=1/48}
    previousEcho=echo;
    const ring=dry+k[15]*.01*on[2]*(echo-dry);
-   p.record(total,dry,send,echo,ring,freq*(2<<s.oct),k);
+   p.record(total,dry,send,echo,ring,freq*(2<<s.oct),k,rawA*env*.63);
    const input=distort(ring,hot*mix[MID]);
    const lo=input+eq*band1.tick(input,'band');
    const eqOut=(lo+eq2*band2.tick(lo,'band'))*trim;
@@ -1411,11 +1483,11 @@ function pressureBank(){
  const bottom=svf(),middle=svf(),edge=svf();
  let air,body,hot;
  return {
-  set(root,feedback,dark){
+  set(root,feedback,dark,spread=1){
    const f=Math.abs(feedback)/100;
    bottom.set(root,1.1+f*f*7);
-   middle.set(Math.min(17000,root*(feedback<0?2.38:3.13)),.8+3*f);
-   edge.set(Math.min(18300,root*(feedback<0?6.31:8.7)),.62+1.4*f);
+   middle.set(Math.min(17000,root*spread*(feedback<0?2.38:3.13)),.8+3*f);
+   edge.set(Math.min(18300,root*spread*(feedback<0?6.31:8.7)),.62+1.4*f);
    air=.95-.009*dark;body=feedback<0 ? .45 : 1;
    hot=1.35+f;
   },
@@ -1449,6 +1521,88 @@ function makePair(model,route){
  };
 }
 
+// Body study. Each processor takes one input, an already transposed root
+// frequency, and the same two normalized gestures. Mix stays downstream.
+function bodyProcessor(type,shape,pressure){
+ const dark=100*(1-shape);
+ if(type==='comb'){
+  // Forge delay lines in parallel, tuned a fifth apart. Dampen the feedback
+  // on the left of Shape, keeping the initial delayed attack intact.
+  const pair=delayPair(false,0),regen=pressure*96;
+  return {
+   tune(hz){pair.set(hz,Math.min(5000,1.5*hz),regen,.95*regen,dark)},
+   tick(x){return pair.tick(x,62,38)}
+  };
+ }
+ if(type==='pressure'||type==='skin'){
+  const skin=type==='skin',bank=skin?modalBank(false):pressureBank();
+  const spread=2**(1.7*(shape-.5));
+  return {
+   tune(hz){bank.set(hz,pressure*100,dark,spread)},
+   tick(x){return (skin?2.1:1.35)*bank.tick(Math.tanh(x))}
+  };
+ }
+ if(type==='throat')return throat(shape,pressure);
+ if(type==='crush')return crushBands(shape,pressure);
+ throw Error('Unknown body processor');
+}
+
+// Voiced to travel from round vowels to a narrow growl. Tune transposes
+// the whole tract. A partial pitch follow leaves the vowel recognizable.
+const vowels=[[315,760,2230],[490,920,2420],[795,1260,2650],[535,1840,2540],[295,2310,3120]];
+function throat(shape,p){
+ const bands=[svf(),svf(),svf()],q=3+10*p;
+ const focus=shape*4,drive=1.2+4*p;
+ let envelope=0;
+ return {
+  tune(hz){
+   const tilt=clip((hz/110)**.52,.42,3.8);
+   // Each attack opens the vowel, then gradually returns it to Shape.
+   const v=focus+Math.min(4-focus,1.6)*p*envelope/(.09+envelope);
+   const index=Math.min(3,Math.floor(v)),a=vowels[index],b=vowels[index+1];
+   for(let j=0;j<3;j++){
+    const f=a[j]+(b[j]-a[j])*(v-index);
+    bands[j].set(f*tilt,q/(1+.18*j));
+   }
+  },
+  tick(x){
+   const level=Math.abs(x);
+   envelope+=(level>envelope ? .0045 : .00021)*(level-envelope);
+   const y=Math.tanh(drive*x);
+   const mouth=bands[0].tick(y,'band')+.91*bands[1].tick(y,'band')+.54*bands[2].tick(y,'band');
+   return Math.tanh((1.65+p)*mouth);
+  }
+ };
+}
+
+// First-order antiderivative antialiasing of x / sqrt(1 + x²).
+// The divided difference simplifies without a near-zero denominator.
+function softBand(drive){
+ let last=0,prev=1;
+ const trim=1/Math.sqrt(drive);
+ return x=>{
+  const v=drive*x,s=Math.sqrt(1+v*v);
+  const y=(v+last)/(s+prev);
+  last=v;prev=s;
+  return trim*y;
+ };
+}
+function crushBands(shape,p){
+ const hot=32*p*p,tilt=2**(3*(shape-.5));
+ const low=softBand(1+hot*.48/tilt),mid=softBand(1+hot*1.35),high=softBand(1+hot*3*tilt);
+ const balance=Math.sqrt(tilt);
+ let a,b,lo=0,hi=0;
+ const pole=f=>1-Math.exp(-TAU*Math.min(f,18000)/SR);
+ return {
+  tune(hz){a=pole(hz*1.8);b=pole(hz*15)},
+  tick(x){
+   lo+=a*(x-lo);hi+=b*(x-hi);
+   // The three bands sum to x before their separate saturation stages.
+   return low(lo)/balance+mid(hi-lo)+high(x-hi)*balance;
+  }
+ };
+}
+
 // The same audio and the same control-rate trajectory drive every candidate.
 // Preserve CV by adding the user's change to the captured knob curve.
 const indices=[12,13,14,15,32,33,40,34];
@@ -1468,9 +1622,9 @@ function capture(src,shot){
  const p=structuredClone(src.p),s=scenes[p.scene];
  const b=backing(p.scene,shot?{...s,once:true,kick:[0],notes:[[0,2,0]],chokes:[]}:s);
  const n=b.n,len=shot?n:2*n,make=()=>new Float64Array(len);
- const dry=make(),send=make(),reference=make(),sum=make(),rows=new Float64Array(Math.ceil(len/12)*9);
- p.record=(j,d,x,echo,mix,root,k)=>{
-  dry[j]=d;send[j]=x;reference[j]=echo;sum[j]=mix;
+ const osc=make(),dry=make(),send=make(),reference=make(),sum=make(),rows=new Float64Array(Math.ceil(len/12)*9);
+ p.record=(j,d,x,echo,mix,root,k,rawA)=>{
+  osc[j]=rawA;dry[j]=d;send[j]=x;reference[j]=echo;sum[j]=mix;
   if(!(j%12)){
    const at=j/12*9;
    rows[at]=root;
@@ -1479,7 +1633,7 @@ function capture(src,shot){
  };
  // Let the oscillator, CV and resonators settle for one pattern.
  engine(p,b).step(new Float32Array(len));
- return {n,dry,send,rows,reference,sum,src,shot};
+ return {n,osc,dry,send,rows,reference,sum,src,shot};
 }
 function tune(pair,root,v,sign){
  const f1=clip(root*2**(v[0]/12),26,5000);
@@ -1529,7 +1683,8 @@ function listen(samples,targetRMS,shot){
  // De-click the loop seam without fading out the next attack. One-shots
  // taper to silence. The probe and the reference comparison stay untouched.
  const target=shot ? 0 : audio[0];
- for(let i=0;i<144;i++){
+ audio[audio.length-1]=target;
+ for(let i=1;i<144;i++){
   const j=audio.length-1-i;
   audio[j]+=(target-audio[j])*(.5+.5*Math.cos(Math.PI*i/144));
  }
@@ -1539,26 +1694,64 @@ function render(model,take,values,route,sign,match,stock){
  const {n,dry,send,src}=take,begin=send.length-n;
  const {out,blend}=model===0?stock:excite(model,take,values,route,sign);
  const raw=dry.subarray(begin);
- const wet=measure(out).rms,ref=measure(stock.out).rms;
- const scale=match&&wet>1e-9&&ref>1e-9?clip(ref/wet,.03125,32):1;
- const mix=new Float64Array(n);
- for(let i=0;i<n;i++)mix[i]=raw[i]+blend[i]*(out[i]*scale-raw[i]);
  // A separate stationary impulse probe, with the note and CV frozen.
  const probe=makePair(model,route),freq=tune(probe,src.hz,values,sign);
  const ir=new Float32Array(32768);
  for(let i=0;i<ir.length;i++)ir[i]=probe.tick(i?0:.25,values[6],values[7]);
+ return {...monitors(take,raw,out,blend,stock.out,match),ir,freq};
+}
+function monitors(take,raw,out,blend,reference,match){
+ const {n,src}=take;
+ const wet=measure(out).rms,ref=measure(reference).rms;
+ const scale=match&&wet>1e-9&&ref>1e-9?clip(ref/wet,.03125,32):1;
+ const mix=new Float64Array(n);
+ for(let i=0;i<n;i++){
+  const amount=typeof blend==='number'?blend:blend[i];
+  mix[i]=amount===0?raw[i]:amount===1?out[i]*scale:raw[i]+amount*(out[i]*scale-raw[i]);
+ }
  // The unaccompanied test strikes have a much higher crest factor.
  const target=src.type==='tap' ? .022 : src.type==='kick' ? .040 : take.shot ? .050 : .068;
  const monitor=x=>listen(x,match?target:0,take.shot);
- return {mix:monitor(mix),dry:monitor(raw),wet:monitor(out),ir,freq,scale};
+ return {mix:monitor(mix),dry:monitor(raw),wet:monitor(out),scale};
+}
+
+// The Body comparison starts at the dry split (or the gated A socket).
+// Skip patch-specific tank CV and return levels. Keep note movement, the
+// oscillator modulation and the warm-up pass identical across all designs.
+function renderBody(type,take,values,soloA,match){
+ const [tune,shape,pressure,mix]=values;
+ const {n,rows,src}=take,input=soloA&&take.osc?take.osc:take.dry;
+ const begin=input.length-n,dry=input.subarray(begin),out=new Float64Array(n);
+ const processor=bodyProcessor(type,shape*.01,pressure*.01);
+ const ratio=2**(tune/12);
+ let previous=-1,peakAt=0;
+ for(let j=0;j<input.length;j++){
+  if(j%12===0){
+   const f=clip((rows?rows[j/12*9]:src.hz)*ratio,26,5000);
+   if(f!==previous||type==='throat')processor.tune(f);
+   previous=f;
+  }
+  const sample=processor.tick(input[j]);
+  if(j<begin)continue;
+  const i=j-begin;
+  out[i]=sample;
+  if(Math.abs(dry[i])>Math.abs(dry[peakAt]))peakAt=i;
+ }
+ // Center the spectral window on the same input transient for all modes.
+ return {...monitors(take,dry,out,mix*.01,dry,match),peakAt};
 }
 let lastSource,take,stock,lastRevision;
 self.onmessage=({data})=>{
- const {src,shot,revision,model,values,route,sign,match}=data;
+ const {src,shot,revision,model,values,route,sign,match,bodyType,soloA}=data;
  const key=src.name+shot;
  if(lastSource!==key){
   take=capture(src,shot);
   lastSource=key;
+ }
+ if(bodyType){
+  const result=renderBody(bodyType,take,values,soloA,match);
+  self.postMessage({model,revision,result},[result.dry.audio.buffer,result.wet.audio.buffer,result.mix.audio.buffer]);
+  return;
  }
  if(lastRevision!==revision){
   stock=excite(0,take,values,route,sign);
@@ -1581,14 +1774,14 @@ function wav(samples){
 }
 const SR=48000,clip=(x,l,h)=>Math.max(l,Math.min(h,x));
 const $=id=>document.getElementById(id);
-const models=[
+const resonators=[
  ['Twin comb','Current Forge','Two tuned echoes','Each line plays back a delayed copy of the attack. Listen for the gap before the first return, then the repeating hollow tail.'],
  ['Fine comb','Cubic delay','Same echoes, finer tuning','Cubic interpolation preserves more treble. Damping compensation follows the first resonance more closely. The gaps between repeats remain.'],
  ['Skin','6 modes per bank','A struck membrane','Six frequencies ring together from the instant of impact. The upper modes die away first. Try BAMBAM punch and listen for weight just behind the attack.'],
  ['Plate','10 modes per bank','A metallic spray','Ten unevenly spaced frequencies sustain a bright, dissonant tail. Try Steam pipe with lower Damp for more upper partials.'],
  ['Pressure','3 driven bands','Short, dense resonance','Three broad bands feed a soft saturator. Try Split pulse or Teeth. Raise Regen to push a narrow growl through the dry voice.']
 ];
-const specs=[
+const resSpecs=[
  ['R1 tune',-12,24,' st'],['R1 regen',-100,100,'%'],['Damp',0,100,'%'],['Wet',0,100,'%'],
  ['R2 offset',-1200,1200,' ct'],['R2 regen',-100,100,'%'],['R1 level',0,100,'%'],['R2 level',0,100,'%']
 ];
@@ -1605,13 +1798,31 @@ function icon(index){
   for(let i=1;i<=5;i++)paths+='<ellipse cx="38" cy="'+(13+i*1.6)+'" rx="'+(6*i)+'" ry="'+(2.5*i)+'"/>';
  }else if(index===3){
   for(let i=0;i<4;i++)paths+=line('M4 '+(15+4*i)+'l43 -12 25 9 -43 12Z');
+ }else if(index===5){
+  paths+=line('M1 34Q8 34 10 16T16 16Q18 34 24 34C32 34 30 4 38 4S44 34 50 34Q57 34 60 21T68 21Q70 34 75 34');
+  paths+=line('M2 25Q15 7 28 10T54 13T74 20');
+ }else if(index===6){
+  paths+=line('M1 28h7l4-19h9l3 19h8l4-19h9l3 19h8l4-19h9l4 19h2M1 4h74M1 33h74');
  }else{
   paths+=line('M0 33C11 33 9 4 17 4S22 33 34 33 M17 33C31 33 30 10 39 10S48 33 60 33 M35 33C46 33 50 16 58 16S66 33 76 33');
  }
  return '<svg viewBox="0 0 76 38" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+paths+'</svg>';
 }
-let selected=2,held=false,src=sources[2],shot=false,monitor='mix',axis='time',values,route,sign;
-const current=()=>held?0:selected;
+const bodyModels=[
+ ['Twin comb','Damped delays','Round the attack','Two parallel delays a fifth apart soften the leading edge. Reduce Shape to darken the repeats, then bring Mix back until the original attack comes through.','comb','Dark → bright','Feedback'],
+ ['Pressure','Driven filters','Weight and growl','Three pitch-tracking bands push into a soft saturator. Sweep Shape to move the upper bands away from the fundamental. Try Teeth or Split pulse.','pressure','Narrow → wide','Focus and drive'],
+ ['Throat','Vowel motion','A moving mouth','Shape moves through oo, oh, ah, eh and ee. Pressure sharpens the vowels and lets each attack open the mouth. Listen to the glide back as the note fades.','throat','Oo → ah → ee','Bite and motion'],
+ ['Skin','Struck membrane','A short, tuned tail','Six modes respond immediately. The upper modes die away first. Raise Shape to let the higher frequencies ring through. Try BAMBAM punch.','skin','Muted → bright','Decay time'],
+ ['Crush','Multiband drive','Bass, grit and air','Two crossovers follow the note. Lows, mids and highs saturate separately. Turn Shape up for more high-frequency grit or down for a heavier low end.','crush','Low → high drive','Saturation']
+];
+const bodySpecs=[['Tune',-12,24,' st'],['Shape',0,100,'%'],['Pressure',0,100,'%'],['Mix',0,100,'%']];
+const bodyDefault=[0,50,68,65];
+const isBody=()=>location.hash==='#body';
+let body=isBody(),soloA=false,models,specs;
+let selected=body?1:2,held=null,src=sources[body?5:2],shot=false,monitor='mix',axis='time',values,route,sign;
+const current=()=>held==='comb'?0:selected;
+const listening=()=>held==='dry'?'dry':monitor;
+const saved=new Map();
 const worker=new Worker(URL.createObjectURL(new Blob([$('engine').textContent],{type:'text/javascript'})));
 const clips=new Map();
 let busy=false,revision=0,waiting=false;
@@ -1620,7 +1831,7 @@ function request(){
  const model=[current(),0,selected,2,4,3,1].find(i=>!clips.has(i));
  if(model===undefined)return;
  busy=true;
- worker.postMessage({src,revision,model,shot,values,route,sign,match:$('match').checked});
+ worker.postMessage({src,revision,model,shot,values,route,sign,bodyType:body?models[model][4]:null,soloA,match:$('match').checked});
 }
 worker.onmessage=({data})=>{
  busy=false;
@@ -1713,31 +1924,52 @@ function status(){
  $('play').querySelector('span').textContent=loop?'Stop':'Play loop';
  $('play').querySelector('path').setAttribute('d',loop?'M2 2H14V14H2Z':'M2 1L15 8L2 15Z');
  $('status').classList.toggle('busy',!ready);
- $('status').textContent=!ready?'Rendering':clips.get(current())[monitor].peak<1e-6?'Silent':one?'One hit':loop?'Playing':'Ready';
+ $('status').textContent=!ready?'Rendering':clips.get(current())[listening()].peak<1e-6?'Silent':one?'One hit':loop?'Playing':'Ready';
  $('save').disabled=!ready;
 }
 function choose(id,key){
  for(const b of $(id).children)b.setAttribute('aria-pressed',String(b.dataset.id===String(key)));
 }
 function refresh(){
- const i=current(),result=clips.get(i),clip=result?.[monitor];
- choose('models',i);choose('listen',monitor);choose('graph',axis);
- $('active').textContent=models[i][0];$('reference').hidden=i===0;
- $('description').textContent=models[i][2];
- $('note').textContent=monitor==='dry'?'Dry bypasses both resonators. Choose Mix or Return to hear the selected model.':models[i][3];
- $('compare').setAttribute('aria-pressed',String(held));
- $('compare').disabled=selected===0||monitor==='dry';
+ const i=current(),result=clips.get(i),output=listening(),clip=result?.[output];
+ const dry=output==='dry',bypass=body&&dry;
+ choose('models',bypass?-1:i);choose('listen',output);choose('graph',axis);
+ choose('input',soloA?'osc':'voice');
+ $('input').hidden=!body||!src.p;
+ $('active').textContent=bypass?'Dry':models[i][0];
+ $('reference').textContent=body?'Dry':'Twin comb';
+ $('reference').hidden=body?dry:i===0;
+ $('description').textContent=bypass?(soloA&&src.p?'Oscillator A':'Dry input'):models[i][2];
+ $('note').textContent=dry?(body?'Body is bypassed. Select a processor or tap Mix to bring it back.':'Dry bypasses both resonators. Choose Mix or Return to hear the selected model.'):models[i][3];
+ if(body){
+  const hints=['Relative to note',models[i][5],models[i][6],output==='mix'?'Dry → processed':'Mix bypassed'];
+  hints.forEach((text,j)=>$('hint'+j).textContent=text);
+  $('param3').disabled=output!=='mix';
+ }
+ for(const id of ['compare','combHold','dryHold']){
+  const target=id==='dryHold'?'dry':'comb';
+  $(id).setAttribute('aria-pressed',String(held===target));
+  $(id).disabled=monitor==='dry'||(target==='comb'&&selected===0);
+ }
  $('info').textContent=src.p?(shot?'Root hit':src.pattern+' · '+src.bpm+' BPM'):'Single strike';
  $('duration').textContent=clip?(clip.audio.length/48000).toFixed(2)+' s':'—';
- $('pitch').textContent=result?result.freq.map(x=>x.toFixed(1)).join(' / ')+' Hz':'…';
+ $('pitch').textContent=body?(output==='wet'?'Solo':output==='mix'?values[3]+'% mix':'Bypass'):(result?result.freq.map(x=>x.toFixed(1)).join(' / ')+' Hz':'…');
+ $('plotLabel').textContent=body?'Source peak · '+(axis==='time'?'80 ms':'relative dB'):'Impulse · fixed pitch';
  soundClip(clip);status();drawWave();plot();request();
 }
 function selectModel(i){
- selected=i;held=false;refresh();
+ if(body&&monitor==='dry')monitor='mix';
+ selected=i;held=null;refresh();
 }
-function compare(down){
- if(down&&(selected===0||monitor==='dry')||held===down)return;
- held=down;refresh();
+function compare(target,down){
+ if(down){
+  if(held||monitor==='dry'||(target==='dry'&&!body)||(target==='comb'&&selected===0))return;
+  held=target;
+ }else{
+  if(!held||(target&&held!==target))return;
+  held=null;
+ }
+ refresh();
 }
 function fill(el){
  el.style.setProperty('--pct',(el.value-el.min)/(el.max-el.min)*100+'%');
@@ -1745,78 +1977,128 @@ function fill(el){
 function read(i){
  const el=$('param'+i);
  const v=Number(el.value);
- if(i===1){sign=v<0?-1:1;values[i]=Math.abs(v)}
+ if(!body&&i===1){sign=v<0?-1:1;values[i]=Math.abs(v)}
  else values[i]=v;
  fill(el);
  $('out'+i).textContent=(specs[i][1]<0&&v>0?'+':'')+v+specs[i][3];
 }
-function reset(){
- values=src.initial.slice();route=src.route;sign=src.sign;
+function defaults(){
+ if(body)return bodyDefault.slice();
+ const initial=src.initial.slice();
+ initial[1]*=src.sign;
+ return initial;
+}
+function reset(state){
+ const positions=state?.positions??defaults();
+ route=state?.route??src.route;
  $('route').selectedIndex=route;
- for(let i=0;i<8;i++){
-  $('param'+i).value=values[i]*(i===1?sign:1);
+ values=[];
+ positions.forEach((v,i)=>{
+  $('param'+i).value=v;
   read(i);
- }
+ });
  change();
 }
-for(const [i,[name,min,max]] of specs.entries()){
- const label=document.createElement('label');
- label.className='control';
- label.innerHTML='<span class="row"><span>'+name+'</span><output id="out'+i+'"></output></span><input type="range" min="'+min+'" max="'+max+'" id="param'+i+'" aria-label="'+name+'">';
- $('controls').append(label);
- const el=$('param'+i);
- el.oninput=()=>{read(i);change(true)};
- el.ondblclick=()=>{el.value=src.initial[i]*(i===1?src.sign:1);el.oninput()};
+function showStudy(){
+ const state=saved.get(body);
+ selected=state?.selected??(body?1:2);
+ monitor=state?.monitor??'mix';axis=state?.axis??(body?'freq':'time');held=null;
+ models=body?bodyModels:resonators;specs=body?bodySpecs:resSpecs;
+ document.body.classList.toggle('body-lab',body);
+ choose('tabs',body?'body':'resonators');
+ const name=body?'Body':'Resonator';
+ $('heading').textContent=name+' lab';document.title='Forge · '+name+' lab';
+ $('subtitle').textContent=body?'One voice. Five processors. Four controls.':'One input. Five ways to make it ring.';
+ $('modelLabel').textContent=body?'Processor':'Resonator';
+ $('models').setAttribute('aria-label',name+' model');
+ $('parameters').setAttribute('aria-label',name+' controls');
+ $('wetLabel').textContent=body?'Solo':'Return';
+ $('plot').setAttribute('aria-label',body?'Selected audio compared with the dry input':'Response to a short impulse at the root note');
+ $('route').parentElement.hidden=body;
+ $('compare').hidden=body;
+ $('bodyCompare').hidden=!body;
+ $('bodyGuide').hidden=!body;$('resGuide').hidden=body;
+ if(body)$('scope').before($('parameters'));
+ else $('scope').after($('parameters'));
+ $('controls').replaceChildren();$('models').replaceChildren();
+ for(const [i,[name,min,max]] of specs.entries()){
+  const label=document.createElement('label');
+  label.className='control';
+  label.innerHTML='<span class="row"><span>'+name+'</span><output id="out'+i+'"></output></span><input type="range" min="'+min+'" max="'+max+'" id="param'+i+'" aria-label="'+name+'">'+(body?'<span class="hint" id="hint'+i+'"></span>':'');
+  $('controls').append(label);
+  const el=$('param'+i);
+  el.oninput=()=>{read(i);change(true)};
+  el.ondblclick=()=>{el.value=defaults()[i];el.oninput()};
+ }
+ for(const [i,model] of models.entries()){
+  const b=document.createElement('button');b.dataset.id=i;b.className='model';
+  b.innerHTML='<span class="micro">0'+(i+1)+'</span>'+icon(body?[0,4,5,2,6][i]:i)+'<b>'+model[0]+'</b><small>'+model[1]+'</small>';
+  b.onclick=()=>selectModel(i);
+  $('models').append(b);
+ }
+ reset(state);
 }
-for(const [i,model] of models.entries()){
- const b=document.createElement('button');b.dataset.id=i;b.className='model';
- b.innerHTML='<span class="micro">0'+(i+1)+'</span>'+icon(i)+'<b>'+model[0]+'</b><small>'+model[1]+'</small>';
- b.onclick=()=>selectModel(i);
- $('models').append(b);
-}
+for(const button of $('tabs').children)button.onclick=()=>{location.hash=button.dataset.id};
+addEventListener('hashchange',()=>{
+ if(body===isBody())return;
+ const positions=specs.map((_,i)=>Number($('param'+i).value));
+ saved.set(body,{positions,selected,route,axis,monitor});
+ body=isBody();showStudy();
+});
+for(const button of $('input').children)button.onclick=()=>{
+ soloA=button.dataset.id==='osc';
+ change();
+};
 for(const [i,s] of sources.entries())$('source').add(new Option((s.id?'#'+String(s.id).padStart(3,'0')+'  ·  ':'')+s.name,i));
-$('source').value=2;
+$('source').value=sources.indexOf(src);
 $('source').onchange=()=>{
  $('source').blur();
  release();origin=null;src=sources[$('source').selectedIndex];
- reset();
+ saved.delete(false);
+ if(body)change();else reset();
 };
 $('route').onchange=()=>{route=$('route').selectedIndex;$('route').blur();change()};
-$('reset').onclick=reset;
+$('reset').onclick=()=>reset();
 $('match').onchange=()=>change();
 $('vol').oninput=volume;
 $('play').onclick=()=>play(false);
 $('shot').onclick=()=>play(true);
-for(const b of $('listen').children)b.onclick=()=>{compare(false);monitor=b.dataset.id;refresh()};
-for(const b of $('graph').children)b.onclick=()=>{axis=b.dataset.id;choose('graph',axis);plot()};
-$('compare').onpointerdown=e=>{
- if(e.button!==0)return;
- e.currentTarget.setPointerCapture(e.pointerId);compare(true);
-};
-for(const evt of ['pointerup','pointercancel','lostpointercapture','blur'])$('compare').addEventListener(evt,()=>compare(false));
-$('compare').oncontextmenu=e=>e.preventDefault();
-addEventListener('blur',()=>compare(false));
+for(const b of $('listen').children)b.onclick=()=>{held=null;monitor=b.dataset.id;refresh()};
+for(const b of $('graph').children)b.onclick=()=>{axis=b.dataset.id;refresh()};
+for(const id of ['compare','combHold','dryHold']){
+ const b=$(id),target=id==='dryHold'?'dry':'comb';
+ b.onpointerdown=e=>{
+  if(e.button!==0)return;
+  b.setPointerCapture(e.pointerId);compare(target,true);
+ };
+ for(const evt of ['pointerup','pointercancel','lostpointercapture','blur'])b.addEventListener(evt,()=>compare(target,false));
+ b.oncontextmenu=e=>e.preventDefault();
+}
+addEventListener('blur',()=>compare(null,false));
 addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='SELECT')return;
- if(e.code==='Space'||e.code==='Enter'&&e.target===$('compare')){
+ if(e.code==='Space'||e.code==='Enter'&&e.target.classList.contains('compare')){
   e.preventDefault();
-  if(e.target===$('compare'))compare(true);
+  if(e.target.classList.contains('compare'))compare(e.target.id==='dryHold'?'dry':'comb',true);
   else if(!e.repeat){if(playing)stop();else play(false)}
  }
  if(e.repeat)return;
- if(e.code==='KeyC')compare(true);
+ if(e.code==='KeyC')compare('comb',true);
+ if(e.code==='KeyD')compare('dry',true);
  if(/^[1-5]$/.test(e.key))selectModel(+e.key-1);
- if(e.code==='Escape'){compare(false);stop()}
+ if(e.code==='Escape'){compare(null,false);stop()}
 });
 addEventListener('keyup',e=>{
- if(['KeyC','Space','Enter'].includes(e.code))compare(false);
+ if(e.code==='KeyC')compare('comb',false);
+ if(e.code==='KeyD')compare('dry',false);
+ if(['Space','Enter'].includes(e.code))compare(null,false);
 });
 $('save').onclick=()=>{
- const clip=clips.get(current())?.[monitor];
+ const clip=clips.get(current())?.[listening()];
  if(!clip)return;
  const url=URL.createObjectURL(new Blob([wav(clip.audio)],{type:'audio/wav'}));
  const link=document.createElement('a');
- link.href=url;link.download=[src.name,models[current()][0],monitor,shot?'hit':'loop'].join('-').replaceAll(' ','-')+'.wav';
+ link.href=url;link.download=[body?'Body':'Res',src.name,body&&soloA&&src.p?'OscA':'Voice',models[current()][0],listening(),shot?'hit':'loop'].join('-').replaceAll(' ','-')+'.wav';
  link.click();setTimeout(()=>URL.revokeObjectURL(url),20000);
 };
 
@@ -1829,7 +2111,7 @@ function surface(id){
 }
 function drawWave(){
  const {ctx,w,h}=surface('wave');
- const clip=clips.get(current())?.[monitor];
+ const clip=clips.get(current())?.[listening()];
  if(!clip)return;
  const {audio,peak}=clip;
  ctx.fillStyle='#809390';
@@ -1866,6 +2148,19 @@ function spectrum(ir){
   peak=Math.max(peak,bins[i]);
  }
  return bins.map(b=>Math.max(-60,20*Math.log10(b/peak)));
+}
+// Look at the same moment of the dry and processed performance. Zero pad
+// at the ends so even a strike at sample zero is inside the Hann window.
+function excerpt(clip,peakAt){
+ const size=axis==='time'?3840:32768;
+ if(clip[axis])return clip[axis];
+ const ir=new Float32Array(size);
+ const start=axis==='time'?Math.max(0,peakAt-480):peakAt-size/2;
+ for(let j=0;j<size;j++){
+  const w=axis==='time'?1:.5-.5*Math.cos(2*Math.PI*j/size);
+  ir[j]=(clip.audio[j+start]??0)*w;
+ }
+ return clip[axis]={ir};
 }
 function plot(){
  const {ctx,w,h}=surface('plot'),left=axis==='time'?2:25,right=w-3,bottom=h-21,top=6;
@@ -1912,11 +2207,18 @@ function plot(){
   }
   ctx.stroke();
  }
- if(current()!==0)curve(clips.get(0),true);
- curve(clips.get(current()),false);
+ const result=clips.get(current());
+ if(body){
+  if(!result)return;
+  if(listening()!=='dry')curve(excerpt(result.dry,result.peakAt),true);
+  curve(excerpt(result[listening()],result.peakAt),false);
+ }else{
+  if(current()!==0)curve(clips.get(0),true);
+  curve(result,false);
+ }
 }
 addEventListener('resize',()=>{plot();drawWave()});
-volume();reset();follow();
+volume();showStudy();follow();
 
 </script>
 </body>

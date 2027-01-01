@@ -4,9 +4,11 @@ import assert from 'node:assert/strict';
 const html=readFileSync(new URL('../forge-resonators.html',import.meta.url),'utf8');
 const core=html.split('<script id="engine" type="text/plain">')[1].split('</script>')[0];
 const sources=JSON.parse(html.split('const sources=')[1].split(';\nfunction wav(')[0]);
-const {capture,excite,render,makePair}=Function('self',core+';return {capture,excite,render,makePair}')({});
+const {capture,excite,render,makePair,renderBody,bodyProcessor}=Function('self',
+ core+';return {capture,excite,render,makePair,renderBody,bodyProcessor}')({});
 assert.equal(sources.length,13);
-let checks=0;
+const types=['comb','pressure','throat','skin','crush'];
+let checks=0,bodyChecks=0;
 for(const src of sources){
  for(const shot of [false,true]){
   const t=capture(src,shot),args=[t,src.initial,src.route,src.sign],stock=excite(0,...args);
@@ -42,6 +44,43 @@ for(const src of sources){
    }
    checks++;
   }
+  for(const solo of src.p?[false,true]:[false]){
+   let baseline;
+   const input=solo?t.osc:t.dry;
+   for(const type of types){
+    const r=renderBody(type,t,[0,50,68,65],solo,true);
+    for(const clip of [r.dry,r.mix,r.wet]){
+     assert.equal(clip.audio.length,t.n);
+     assert(clip.rms>0&&clip.peak<=.91001,src.name+' '+type);
+     assert(clip.audio.every(x=>Math.abs(x)<=.91001));
+     assert.equal(clip.audio.at(-1),shot?0:clip.audio[0]);
+    }
+    // All models must hear exactly the same dry performance.
+    baseline??=r.dry.audio;
+    assert.deepEqual(r.dry.audio,baseline);
+    assert.equal(baseline[r.peakAt],Math.fround(r.dry.gain*input[input.length-t.n+r.peakAt]));
+    assert(r.mix.audio.some((x,i)=>Math.abs(x-baseline[i])>.001));
+    bodyChecks++;
+   }
+  }
+ }
+}
+const pulse=capture(sources.find(s=>s.id===13),false);
+for(const type of types){
+ const result=values=>renderBody(type,pulse,values,false,false);
+ const zero=result([0,50,68,0]),full=result([0,50,68,100]);
+ assert.deepEqual(zero.mix.audio,zero.dry.audio);
+ assert.deepEqual(full.mix.audio,full.wet.audio);
+ for(const change of [[12,50,68,100],[0,90,68,100],[0,50,15,100]]){
+  const other=result(change);
+  assert(other.wet.audio.some((x,i)=>Math.abs(x-full.wet.audio[i])>.001),type+' '+change);
+ }
+ for(const shape of [0,1])for(const pressure of [0,1]){
+  const model=bodyProcessor(type,shape,pressure);
+  for(let i=0;i<96000;i++){
+   if(i%12===0)model.tune(i%4800<2400?26:5000);
+   assert(Math.abs(model.tick(i%1024?0:1))<100);
+  }
  }
 }
 // Silence, feedback at both signs and extremes of pitch during a tail.
@@ -58,3 +97,4 @@ for(let m=0;m<5;m++)for(let route=0;route<3;route++){
  assert.equal(Math.abs(pair.tick(1,0,0)),0);
 }
 console.log(checks+' source, playback and model combinations passed. Both stock returns and blends match Forge.');
+console.log(bodyChecks+' Body comparisons passed, including oscillator isolation, bypass and full mix.');
