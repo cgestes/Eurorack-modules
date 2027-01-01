@@ -76,7 +76,7 @@ const {chromium}=require('playwright');
     const ref=applyRecipe(patch(),route+14);
     ref.scene=[0,2,3][route];ref.monitor=6;
     ref.knobs[route?BANK_B:BANK_A]=i+1;
-    if(!mode)ref.cv[route?SHAPE_B:0]=0;
+    if(!mode)routeTo(ref,route?SHAPE_B:0).src=0;
     return JSON.stringify(P)===JSON.stringify(ref)&&$('follow').checked===!!mode;
    },{route,i,mode});
    assert(ok,url);
@@ -98,7 +98,7 @@ const {chromium}=require('playwright');
   await p.tap('#waveListen');await p.tap('#close');
   await p.tap('#toEditor');await p.click('#store');await p.locator('#slots button').first().click();
   await p.reload();await p.click('#toEditor');await p.locator('#slots button').first().click();
-  assert(await p.evaluate(()=>P.knobs[43]===12&&P.knobs[44]===13&&P.cv[0]===1&&P.depth[0]===43));
+  assert(await p.evaluate(()=>P.knobs[43]===12&&P.knobs[44]===13&&routeTo(P,0)?.src===8&&P.motion.lfo[0].shape===0&&routeTo(P,0)?.depth===43));
   assert.deepEqual(errors,[]);
   console.log('84 bank comparisons, synchronized playback, six WAVs, all live links, CV, touch and saved banks passed');
  }finally{await browser.close()}

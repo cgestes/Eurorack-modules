@@ -51,7 +51,7 @@ const assert=require('node:assert/strict');
   await page.selectOption('#recipe','15'); // Hollow
   await edge('b-osc',false);await edge('b-pm',true);await edge('product-osc',false);
   await page.click('#flow-b');
-  assert.match(await page.textContent('#flowValues'),/Triangle LFO/);
+  assert.match(await page.textContent('#flowValues'),/LFO 1/);
   await page.click('#bypass0');await edge('b-pm',false);
   await page.click('#bypass0');await edge('b-pm',true);
   await page.selectOption('#recipe','16'); // Teeth
@@ -105,19 +105,24 @@ const assert=require('node:assert/strict');
   await edge('filters-a',false);await edge('a-b',false);
 
   // Inspect every legal destination, including parameters absent from the demo patches.
-  const count=await page.evaluate(()=>{for(const i of cvDestinations)P.cv[i]=1;changed();return cvDestinations.length});
+  const count=await page.evaluate(()=>cvDestinations.length);
   await views.nth(2).click();
-  assert.equal(await page.locator('#flowMod output').count(),count);
-  assert(await page.locator('#flowMod output').evaluateAll(all=>all.every(e=>e.textContent&&!e.textContent.includes('NaN'))));
-  await page.evaluate(()=>{
-   for(const [j,i] of cvDestinations.entries()){
-    const target=$('flowMod').querySelectorAll('output')[j].parentElement;
-    target.click();
-    const label=i===18&&P.knobs[35]?'LOW GAIN':control[i][0];
-    if($('flowFocus').hidden||!$('flowValues').textContent.includes(label))throw Error('Missing '+label);
-    $('flowModes').lastElementChild.click();
-   }
-  });
+  for(let offset=0;offset<count;offset+=8){
+   await page.evaluate(start=>{
+    P.motion.routes=makeRoutes(cvDestinations.slice(start,start+8).map(id=>[id,8,35]));changed();
+   },offset);
+   assert.equal(await page.locator('#flowMod output').count(),Math.min(count-offset,8));
+   assert(await page.locator('#flowMod output').evaluateAll(all=>all.every(e=>e.textContent&&!e.textContent.includes('NaN'))));
+   await page.evaluate(start=>{
+    for(const [j,i] of cvDestinations.slice(start,start+8).entries()){
+     const target=$('flowMod').querySelectorAll('output')[j].parentElement;
+     target.click();
+     const label=i===18&&P.knobs[35]?'LOW GAIN':control[i][0];
+     if($('flowFocus').hidden||!$('flowValues').textContent.includes(label))throw Error('Missing '+label);
+     $('flowModes').lastElementChild.click();
+    }
+   },offset);
+  }
   await page.setViewportSize({width:390,height:844});await page.reload();
   assert(await page.isVisible('#flowFocus'));
   await page.locator('.flowNeighbor').filter({hasText:'Product level'}).tap();

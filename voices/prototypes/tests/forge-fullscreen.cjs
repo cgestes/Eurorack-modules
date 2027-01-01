@@ -146,6 +146,25 @@ async function screenControls(page){
   await field(i).tap();
   assert.equal(await page.evaluate(i=>P.motion.inputs[i].dest,i),[45,46,47,20][i]);
  }
+ // CV again switches from physical inputs to the eight shared sound slots.
+ const inputs=await page.evaluate(()=>P.motion.inputs);
+ await key('cvKey');
+ assert.deepEqual(await row(),['Slot','Source','Destination','Depth']);
+ await field(0).press('End');await field(1).press('Home');await field(1).press('ArrowUp');
+ await field(2).press('End');await field(3).press('Home');
+ assert.deepEqual(await page.evaluate(()=>P.motion.routes[7]),{src:8,dest:'interval',depth:-100});
+ await field(0).tap();
+ assert.equal(await page.locator('#matrixGrid select').count(),16);
+ await page.selectOption('[aria-label="Slot 8 destination"]','0');
+ await page.fill('[aria-label="Slot 8 depth"]','-19');
+ await page.tap('#close');
+ assert.match(await page.getAttribute('#scopeLarge','aria-label'),/8 LFO 1 → SHAPE A -19%/);
+ await page.locator('#scopePane .touchValue:visible').nth(4).tap();
+ assert.equal(await field(0).getAttribute('aria-valuenow'),'0');
+ await page.locator('#scopePane .touchValue:visible').nth(11).tap();
+ await page.tap('#scopeShift');await field(3).tap();
+ assert(await page.evaluate(()=>vacant(P.motion.routes[7])));
+ assert.deepEqual(await page.evaluate(()=>P.motion.inputs),inputs);
  await key('pageWAVE');await field(3).tap();
  assert.equal(await field(3).getAttribute('aria-label'),'PD B');
  await slide(field(3),0,-62);assert(await value(46)>0);
@@ -467,6 +486,12 @@ async function rastouille(page){
   await page.goto('about:blank');await open(null,'sounds');
   await page.waitForSelector('#soundResults');
   assert.equal(await page.locator('#soundResults button:visible').count(),216);
+  await page.selectOption('#soundFamily',{label:'Reworked · 30'});
+  assert.equal(await page.locator('#soundResults button:visible').count(),30);
+  assert(await page.evaluate(()=>[...reworked].every(n=>{
+   const slots=applyRecipe(patch(),n-1).motion.routes;
+   return new Set(slots.filter(r=>r.src>=8).map(r=>r.src)).size===2;
+  })));
   await page.selectOption('#soundFamily',{label:'Processors'});
   assert.equal(await page.locator('#soundResults button:visible').count(),25);
   await page.fill('#soundSearch','talkback');

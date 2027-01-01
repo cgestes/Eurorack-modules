@@ -40,7 +40,7 @@ async function check(browser,forge){
   if(f){P.knobs[7]=19;P.motion.inputs[0]={src:6,dest:17,depth:-37,volts:0};P.trim=-9;P.knobs[10]=87;P.knobs[8]=5}
   else {set('0shape',2);set('a0',65);set('b1',25)}
   window.untouched=()=>JSON.stringify(f?
-   [P.scene,P.rate,P.wiring,P.inlets,P.cv,P.depth,P.motion.inputs,P.trim,[8,10,0,41,1,3,25,26,28,12,13,15,16,17,18,20,...channelIds].map(i=>P.knobs[i])]:
+   [P.scene,P.wiring,P.inlets,P.motion.inputs,P.trim,[8,10,0,41,1,3,25,26,28,12,13,15,16,17,18,20,...channelIds].map(i=>P.knobs[i])]:
    [p.on,p.bpm,p.fonderie,p.splitGrind,p.stereoFX,slots,shafts,[...panelWipers],p.a[0],p.b[1],p.c[2],p.a[1],p.b[0],...[0,1,2].map(j=>p.channels[j].levels)]);
   window.before=untouched();
  },forge);
@@ -88,6 +88,7 @@ async function check(browser,forge){
     n++;lib.turn(1,j);lib.press(1);
     if(untouched()!==before)trouble.push(row.name+' changed protected controls');
     if(f){
+     if(!validRoutes(P.motion.routes)||'gesture' in P.motion)trouble.push(row.name+' invalid matrix');
      if(P.knobs.some((v,i)=>!Number.isFinite(v)||v<control[i][1]||v>control[i][2]))trouble.push(row.name+' range');
      const e=engine(P,getBank(P.scene)),o=new Float32Array(4096);
      e.step(o);if(!o.every(Number.isFinite))trouble.push(row.name+' invalid audio');
@@ -139,14 +140,36 @@ async function check(browser,forge){
  if(forge){
   // The Fall template generates all four signed movements with empty CV ports.
   const moves=await page.evaluate(()=>{
+   lib.turn(0,lib.scopes.indexOf('Motion'));
+   lib.turn(1,lib.bank.Motion.findIndex(row=>row.name==='Fall'));lib.press(1);
    const x=digitalInit();
-   Object.assign(x.motion,rackUI.library.bank.Motion.find(row=>row.name==='Fall').values);
+   x.motion=structuredClone(P.motion);x.motion.inputs=jackDefaults();
+   if(x.motion.routes.filter(connected).length!==4)throw Error('Missing Fall slots');
    x.knobs[21]=50;
    const e=engine(x,getBank(0));e.step(new Float32Array(4096));
    const {k,ports}=e.info();
    return [k[8]>5,k[10]>85,k[21]<40,k[45]>30,ports.every(v=>v===0)];
   });
   assert(moves.every(Boolean),JSON.stringify(moves));
+  // The shared library serializes both numeric controls and harmony targets.
+  // Simulate one legacy Motion memory alongside a new eight-slot memory.
+  const matrix=await page.evaluate(()=>{
+   P.motion.routes=makeRoutes([['chord',9,-37],[3,8,7],[3,6,-13],['interval',7,54]]);
+   lib.turn(3,0);lib.hold(3);lib.press(3);
+   const key='modularcore.forge.library.1',store=JSON.parse(localStorage.getItem(key));
+   store.Motion[1]={...store.Motion[0],gesture:2};delete store.Motion[1].routes;
+   localStorage.setItem(key,JSON.stringify(store));
+   return P.motion.routes;
+  });
+  await page.reload();await init();await open();
+  const after=await page.evaluate(()=>{
+   lib.turn(0,lib.scopes.indexOf('Motion'));
+   const select=i=>{lib.turn(1,lib.bank.Motion.length+i);lib.press(1);return structuredClone(P.motion.routes)};
+   const restored=select(0),wobble=select(1);
+   return {restored,wobble:wobble.filter(connected)};
+  });
+  assert.deepEqual(after.restored,matrix);
+  assert.deepEqual(after.wobble,[{src:8,dest:16,depth:29},{src:8,dest:3,depth:22}]);
  }
  assert.deepEqual(errors,[]);
  console.log(file,report.n,'starters · live panel · touch · preview · protected controls · save/reload · blockers',safari?'':'· next trigger');

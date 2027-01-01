@@ -13,7 +13,7 @@ const sources=[
   const p=listeningPatch(id-1),s=scenes[p.scene],name=recipes[id-1][0].split(' · ')[1];
   // The comparison reuses one captured excitation. No selected patch may
   // feed its processed voice back into the oscillator or choke mid-take.
-  assert(!p.knobs[28]&&!p.cv[28]&&!p.motion.inputs.some(r=>r.src&&r.dest===28));
+  assert(!p.knobs[28]&&!p.motion.routes.some(r=>r.src&&r.dest===28)&&!p.motion.inputs.some(r=>r.src&&r.dest===28));
   assert(!p.choke&&!p.muted[2]&&p.external<4);
   return {id,name,p,hz:hz(s.key+p.knobs[8])*(2<<s.oct),bpm:s.bpm,pattern:s.name};
  })

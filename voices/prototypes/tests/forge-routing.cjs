@@ -15,7 +15,7 @@ const bank=backing(0,scenes[0],hit);
 const configs=Array.from({length:729},(_,i)=>({mod:i%3,ring:Math.floor(i/3)%3,drive:Math.floor(i/9)%3,noise:Math.floor(i/27)%3,ab:Math.floor(i/81)%3,tone:Math.floor(i/243)}));
 function render(wiring={},values={},options={}){
  const p=applyRecipe(patch(),12);
- p.hold=true;p.cv.fill(0);Object.assign(p,options);
+ p.hold=true;p.motion.routes.forEach(r=>r.src=0);Object.assign(p,options);
  Object.assign(p.knobs,values);Object.assign(p.wiring,wiring);
  const taps=Array.from({length:6},()=>new Float32Array(12000));
  const out=new Float32Array(12000);
@@ -56,7 +56,7 @@ function checkSends(){
   assert(silent(metered.info().routing.peaks));
   metered.step(x.subarray(8000));engine(sound,bank).step(y);
   assert(equal(x,y),'metering changed the sound');
-  sound.cv.fill(0);sound.knobs[22]=sound.knobs[26]=sound.knobs[27]=0;
+  sound.motion.routes.forEach(r=>r.src=0);sound.knobs[22]=sound.knobs[26]=sound.knobs[27]=0;
   sound.muted[2]=sound.muted[3]=sound.muted[4]=true;
   const bypass=engine(sound,bank);bypass.step(y);
   assert(silent(bypass.info().routing.peaks)&&!silent(y));
@@ -286,7 +286,7 @@ async function browserTest(){
   await page.evaluate(()=>{
    const slots=JSON.parse(localStorage.getItem(memoryKey));
    slots[1]=structuredClone(slots[0]);delete slots[1].sound.wiring;
-   for(const key of ['knobs','cv','depth'])slots[1].sound[key].length=45;
+   slots[1].sound.knobs.length=45;
    localStorage.setItem(memoryKey,JSON.stringify(slots));
   });
   await page.reload();await click('toEditor');

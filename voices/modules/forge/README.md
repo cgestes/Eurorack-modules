@@ -25,6 +25,7 @@ The 29 physical controls stay off the encoder pages and out of the PLAY assignme
 | ENV | A, B, AB, Sub VCA sources | LFO 1 wave and rate, LFO 2 wave and rate |
 | ENV ×2 or ×3 | Attack, Decay, Sustain, Release | Trigger, Contour, Amp source, Curve |
 | CV | CV 1–4 signed depths | CV 1–4 destinations |
+| CV ×2 | Slot, source, destination, signed depth | SHIFT + press 4 clears the selected slot |
 
 On **XMOD**, turn encoders 1 and 2 to choose PM, Scan, PD, TZFM, AM or Fold independently. Press 4 to switch C between pitch tracking and LFO. The C Ratio pot sets the speed in both ranges.
 
@@ -32,7 +33,7 @@ Press WAVE 3 to swap Mod Wave and Fold between rows. WAVE 4 swaps PD A and B. Us
 
 **Tap the display** to enlarge it. Drag the four bottom values to turn the encoders and tap to press. Use SHIFT, VIEW, ENV, CV, PLAY, WAVE, BODY and PATH as on the panel. Press PATH again for Voice. Hold PLAY to assign eight favourites. On the Voice and Stages plots, drag to measure and tap again to release. Choke and the routing switches stay on the panel.
 
-**Init** in the toolbar (More in fullscreen) resets digital sound values, bypass states, harmony, envelopes, LFOs and VCA assignments. It preserves the four CV destinations and depths, panel positions, input connections, source voltages, the sequence, favourites and the editor’s separate tone audition bypass. Full-panel presets and **Reset simulation** are audition tools in the browser.
+**Init** in the toolbar (More in fullscreen) resets digital sound values, bypass states, harmony, envelopes, LFOs, modulation slots and VCA assignments. It preserves the four CV destinations and depths, panel positions, input connections, source voltages, the sequence, favourites and the editor’s separate tone audition bypass. Full-panel presets and **Reset simulation** are audition tools in the browser.
 
 Press ENV to assign Gate, ENV 1, ENV 2 or On to each VCA. Press ENV again to edit ENV 1, then ENV 2. Press a contour encoder for trigger and shape. Sustain and release apply to gate ADSR. Kick triggers use AD. Amp source controls all voices until a VCA is assigned separately, then it controls noise. On CV, turn to adjust signed depth or hold SHIFT and turn to change the destination. Press an encoder to restore its printed destination and keep the depth. Tap a jack or the corresponding screen row to patch its source. VIEW cycles all seven displays, including Levels. CHOKE clears both delay memories.
 
@@ -75,13 +76,15 @@ The 28 sockets provide 22 inputs and six outputs. The nine dedicated CV destinat
 
 SYNC, EXT MOD and RES IN each accept a dedicated test signal, BAMBAM Punch or the EXT bus before its level fader. Set EXT Level to zero to keep that bus out of the dry mix. The browser shares one file or live audio stream across sockets. Select an output to monitor or export it. AB solo is an additional software tap.
 
-**Manual power-up study.** [Start without a preset](../../prototypes/forge.html#instrument). The simulation starts its physical controls at initial positions and remembers hidden encoder settings, harmony, motion, strike choice and LFO cycle when this page is hidden. File, live audio, incoming pitch and the other external connections stay out of that memory. The hardware concept has no program selector. Browser examples and A–D storage remain available for testing.
+**Modulation.** Press **CV** twice. Turn 1–4 for slot, source, destination and signed depth. Press 1 for the full matrix. Eight slots can share a source or add together at one destination. Each LFO sends one waveform everywhere. Press ENV and hold SHIFT to change it. The editor offers **Mod slots** and **Edit LFOs**. All four CV inputs remain available.
+
+**Manual power-up study.** [Start without a preset](../../prototypes/forge.html#instrument). The simulation starts its physical controls at initial positions and remembers encoder settings, modulation slots, harmony, both LFOs, envelopes and strike choice when this page is hidden. File, live audio, incoming pitch and the other external connections stay out of that memory. The hardware concept has no program selector. Browser examples and A–D storage remain available for testing.
 
 **Browser example recall** moves the simulated controls to the patch. Enable **Pickup** to leave physical positions unchanged. A stored patch immediately controls the audio. Move a pot or fader through its saved value to take over. The display shows the direction during pickup. A star beside a route means the lever differs from the patch. The next change of detent takes over. The player’s Align button simulates matching the remaining controls by hand. Direct entry and the browser’s position selectors simulate manual adjustments. The nine channel meters live on the Levels screen.
 
 ## Digital Recall
 
-The [patch book](../../prototypes/patch-book.html#forge) lists the digital edits, physical positions and performance inputs for all 384 browser examples.
+The [patch book](../../prototypes/patch-book.html#forge) lists the digital edits, physical positions and performance inputs for all 420 browser examples across Forge and BAMBAM.
 
 [Open Recall](../../prototypes/forge.html#recall). Try **Motion → Wobble** with A up and Tone on. Patch a CV into Drive and hold encoder 2 while a loop plays. Release to compare. The cable continues controlling Drive.
 
@@ -102,7 +105,7 @@ Each scope has its own eight browser-local user slots after the starters. A slot
 | Voice | Banks, XMOD, phase, PD, Mod Wave, Fold, B Fine, Sync, unison, spread and bend | Classic, Reese, Phase, Growl, Formants, Sync, Hoover, Fold, Hammer, Throat, Hinge, Reverse, Chopper, Press |
 | Body | Noise colour and length, resonator sign, damping and detune, R2 Regen, Q and band linking | Clean, Wood, Steel, Glass, Pipe, Scream, Spring, Abyss |
 | Harmony | Ratio scale, chord, inversion, voicing, stretch and custom intervals | Off, Power, Minor, Major, Suspended, Diminished, Tritone, Minor 7, Minor 9, Cluster, Custom |
-| Motion | ENV 1–2, LFO 1–2, VCA sources and a fixed internal gesture | Static, Pluck, Wobble, Growl, Kick duck, Rise, Fall, Split VCA |
+| Motion | ENV 1–2, LFO 1–2, VCA sources and eight editable modulation slots | Static, Pluck, Wobble, Growl, Kick duck, Rise, Fall, Split VCA |
 | Routing | AB mix and digital path switches | Parallel, Crossfade, Dry, Bare, Upper, Carrier |
 
 **Tune** preserves transpose. **Levels** preserves Upper trim and Osc Bus. **Paths** preserves the B, Strike, resonator, Drive and Sub enables. All start on. To load the bypasses in Dry or Bare, select Paths on encoder 3 and press to unlock it. The six physical levers, faders, pots, monitor taps, pattern, test signals, cable sources, assignments and depths stay live. Next applies at the rising gate in the audio engine. Stopped, held and one-shot voices load immediately.

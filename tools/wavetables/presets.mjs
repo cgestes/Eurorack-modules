@@ -69,11 +69,12 @@ for(let n=0;n<20;n++){
  const scene=f.scenes[p.scene],bank=f.backing(p.scene),table=f.waveNames[p.knobs[id]];
  assert.equal(group,'Wavetables');
  assert.equal(title.split(' · ')[0],table);
- assert(p.cv[shape]&&p.depth[shape],title);
+ const slot=p.motion.routes.findIndex(r=>r.dest===shape&&r.src&&r.depth);
+ assert(slot!==-1,title);
  const original=f.printLoop(p,bank),other=structuredClone(p),fixed=structuredClone(p);
  // Catch a short one-shot envelope accidentally silencing the second bar.
  assert(norm(original.subarray(original.length/2))>norm(original)*.1,title+' · missing second bar');
- other.knobs[id]=1;fixed.cv[shape]=0;
+ other.knobs[id]=1;fixed.motion.routes[slot].src=0;
  const role=layer?p.knobs[27]?'A × B':p.knobs[3]?'B → A':'Oscillator B':'Carrier A';
  add({module:'Forge',number:i+1,name:title.split(' · ')[1],table,role,bpm:scene.bpm,scene:scene.name,
   url:'forge.html#'+slug,tip},original,f.printLoop(other,bank),f.printLoop(fixed,bank),Buffer.from(f.wav(original)));

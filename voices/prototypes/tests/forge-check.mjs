@@ -6,7 +6,7 @@ const file=f=>new URL(f,import.meta.url);
 const html=readFileSync(file('../forge.html'),'utf8');
 const core=html.split('<script id="core">')[1].split('</script>')[0];
 const recipesText='const recipes=['+html.split('const recipes=[')[1].split('let P=applyRecipe')[0];
-const {patch,scenes,control,backing,engine,SR,printLoop,wav,recipes,applyRecipe,listeningPatch}=Function(core+recipesText+';return {patch,scenes,control,backing,engine,SR,printLoop,wav,recipes,applyRecipe,listeningPatch}')();
+const {patch,scenes,control,backing,engine,SR,printLoop,wav,recipes,applyRecipe,listeningPatch,sourceCount,routeTo,makeRoutes,connected}=Function(core+recipesText+';return {patch,scenes,control,backing,engine,SR,printLoop,wav,recipes,applyRecipe,listeningPatch,sourceCount,routeTo,makeRoutes,connected}')();
 const {oscillatorWave,pmSource,cvDestinations,SHAPE_B,PM_WAVE,BANK_A,BANK_B,bankWave,waveNames,bankReader}=Function(core+';return {oscillatorWave,pmSource,cvDestinations,SHAPE_B,PM_WAVE,BANK_A,BANK_B,bankWave,waveNames,bankReader}')();
 const chimere=readFileSync(file('../chimere.html'),'utf8');
 assert.equal(core.split('/* begin classic */')[1].split('/* end classic */')[0],chimere.split('/* begin classic */')[1].split('/* end classic */')[0]);
@@ -101,12 +101,13 @@ for(const d of [.001,.03,.17,.42]){
  assert(cycle(-100)[128]>cycle(0)[128]);
 }
 const bite=from(19);
-assert.deepEqual(bite.cv.slice(PD_A,PD_B+1),[4,2]);
+assert.deepEqual([PD_A,PD_B].map(id=>routeTo(bite,id).src),[4,8]);
+assert.equal(bite.motion.lfo[0].shape,1);
 const sweep=capture(bite);
-bite.cv.fill(0);
+bite.motion.routes=makeRoutes();
 assert(!equal(capture(bite)[0],sweep[0]));
 for(const id of [PD_A,PD_B]){
- const solo=from(13);solo.cv.fill(0);solo.knobs[3]=0;solo.knobs[6]=2;
+ const solo=from(13);solo.motion.routes=makeRoutes();solo.knobs[3]=0;solo.knobs[6]=2;
  solo.knobs[38]=id===PD_A?100:0;solo.knobs[4]=100-solo.knobs[38];
  for(let bank=0;bank<waveNames.length;bank++){
   solo.knobs[id===PD_A?BANK_A:BANK_B]=bank;
@@ -122,7 +123,7 @@ for(const id of [PD_A,PD_B]){
 console.log('Phase distortion · both directions · independent in all fifteen banks · CV · clean Sub');
 const ghost=from(13);
 assert.equal(ghost.knobs[BANK_B],1);
-ghost.cv.fill(0);
+ghost.motion.routes=makeRoutes();
 assert.equal(ghost.knobs[4]+ghost.knobs[27],0);
 assert.equal(ghost.knobs[BANK_A],1);
 const ghostOsc=(b,mix,index=26)=>{
@@ -161,7 +162,7 @@ for(let index=0;index<6;index++){
  if(index<5)assert(equal(y[5],stem[5]),'sub changed');
 }
 const single=from(5);single.muted[0]=true;
-const noB=from(5);noB.knobs[3]=0;noB.knobs[4]=0;noB.cv[3]=0;
+const noB=from(5);noB.knobs[3]=0;noB.knobs[4]=0;routeTo(noB,3).src=0;
 assert(equal(capture(single)[0],capture(noB)[0]));
 const metal=from(4);metal.knobs[10]=0;metal.knobs[15]=100;
 const tail=capture(metal,bank.n);
@@ -252,7 +253,7 @@ const reset=from(0);reset.knobs[29]=1;
 const sameAttack=x=>equal(x.slice(96,6100),x.slice(19200+96,19200+6100));
 assert(sameAttack(stemsFor(reset,repeatBank)[0]));
 reset.knobs[29]=0;assert(!sameAttack(stemsFor(reset,repeatBank)[0]));
-const r=from(9);r.cv.fill(0);r.knobs[10]=r.knobs[22]=0;r.knobs[15]=100;
+const r=from(9);r.motion.routes=makeRoutes();r.knobs[10]=r.knobs[22]=0;r.knobs[15]=100;
 const chokeBank=backing(0,{...repeatScore,chokes:[5]});
 for(const blend of [0,50,100]){
  r.knobs[34]=blend;r.knobs[40]=100-blend;
@@ -294,14 +295,56 @@ assert.equal(recipes.length,216);
 assert.equal(new Set(recipes.map(r=>r[0])).size,216);
 const slugs=recipes.map(r=>r[5].slug).filter(Boolean);
 assert.equal(new Set(slugs).size,slugs.length,'Listening links must be unique');
+// Underpass uses opposite depths from the same LFO for pitch and Wet.
+{
+ const p=from(28);
+ assert.equal(routeTo(p,2).src,8);
+ assert.equal(routeTo(p,45).src,9);
+ assert.equal(routeTo(p,15).src,8);
+ assert.equal(routeTo(p,15).depth,-9);
+ assert.equal(sourceCount,10);
+ assert.throws(()=>makeRoutes(Array(9).fill([2,8,1])),/eight/);
+ // Eight independent amounts can share a source and sum on a destination.
+ const q=patch();q.knobs[0]=50;
+ q.motion.routes=makeRoutes(Array.from({length:8},(_,j)=>[0,8,j===7?-5:5]));
+ Object.assign(q.motion.lfo[0],{shape:4,beats:8});
+ const e=engine(q,bank);e.step(new Float32Array(4800));
+ assert(Math.abs(e.info().k[0]-80)<.001);
+ q.motion.lfo[0].phase=180;
+ e.step(new Float32Array(4800));
+ assert(Math.abs(e.info().k[0]-20)<.001);
+ q.motion.routes=makeRoutes([[0,8,20],[0,9,20],['chord',9,20]]);
+ Object.assign(q.motion.lfo[1],{shape:4,beats:8});
+ e.step(new Float32Array(4800));
+ assert(Math.abs(e.info().k[0]-50)<.001);
+ assert.equal(e.info().chord,2);
+}
 const factory=recipes.map((_,i)=>from(i));
+// The companion must describe the exact visible waveforms and slot order.
+const book=JSON.parse(readFileSync(file('../patch-book.html'),'utf8').split('<script id="data" type="application/json">')[1].split('</script>')[0]).F;
+assert.equal(book.recipes.length,factory.length);
+for(const [i,p] of factory.entries()){
+ const {settings,readout,name}=book.recipes[i];
+ assert.equal(name,recipes[i][0]);
+ assert(!('gesture' in settings));
+ for(const [key,value] of Object.entries(p.operators))assert.equal(settings['op.'+key],value,name);
+ for(const [j,lfo] of p.motion.lfo.entries()){
+  for(const [key,value] of Object.entries(lfo))assert.equal(settings['lfo'+(j+1)+'.'+key],value,name);
+ }
+ for(const [j,row] of p.motion.routes.entries()){
+  for(const [key,value] of Object.entries(row)){
+   const id='slot'+(j+1)+'.'+key;
+   assert.equal(settings[id],value,name+' '+id);assert(readout[id]);
+  }
+ }
+}
 for(const [i,p] of factory.entries()){
  for(const [j,target] of factory.entries()){
   if(i===j)continue;
   assert.deepEqual(applyRecipe(structuredClone(p),j),target);
  }
 }
-for(const j of cvDestinations)assert(factory.some(p=>p.cv[j]),control[j][0]);
+for(const j of cvDestinations)assert(factory.some(p=>routeTo(p,j)),control[j][0]);
 for(const j of control.keys())assert(factory.some(p=>p.knobs[j]!==factory[0].knobs[j]),control[j][0]);
 console.log(factory.length*(factory.length-1),'ordered patch loads match · all 48 controls and 39 CV destinations used');
 // Processors and six noise patches used to silence the oscillators twice.
@@ -332,7 +375,9 @@ for(let i=0;i<recipes.length;i++){
  const p=from(i);
  assert.equal(p.knobs.length,control.length);
  assert(Number.isInteger(p.trim*2)&&Math.abs(p.trim)<=16);
- assert(Number.isInteger(p.rate)&&p.rate>=0&&p.rate<=4);
+ assert(!('rate' in p));
+ assert.equal(p.motion.lfo.length,2);
+ for(const l of p.motion.lfo)assert(l.beats>0&&l.shape>=0&&l.shape<6);
  assert([0,1,2].includes(p.exciter));
  const [,,routes,,,{slug,scene,group,external=0}]=recipes[i];
  assert(Object.values(p.wiring).every(v=>[0,1,2].includes(v)));
@@ -344,10 +389,12 @@ for(let i=0;i<recipes.length;i++){
   assert.equal(peak(capture(isolated,32000)[4]),0);
   assert(peak(capture({...isolated,external},32000)[4])>.001);
  }
- assert.equal(p.cv.filter(Boolean).length,routes.length);
+ assert.equal(p.motion.routes.length,8);
+ assert.equal(p.motion.routes.filter(connected).length,routes.length);
+ assert(!('cv' in p||'depth' in p||'gesture' in p.motion));
  for(const [id,source,depth] of routes){
   assert(cvDestinations.includes(id));
-  assert(Number.isInteger(source)&&source>=1&&source<=9);
+  assert(Number.isInteger(source)&&source>=4&&source<sourceCount);
   assert(Number.isInteger(depth)&&Math.abs(depth)<=100);
  }
  if(slug){
@@ -393,7 +440,7 @@ for(let i=0;i<recipes.length;i++){
 }
 for(const edge of [1,2]){
  const p=from(4);p.knobs=control.map(c=>c[edge]);p.trim=16;
- for(const i of cvDestinations){p.cv[i]=1;p.depth[i]=100}
+ p.motion.routes=makeRoutes(cvDestinations.slice(0,8).map(i=>[i,8,100]));
  const e=engine(p,bank),x=new Float32Array(bank.n);e.step(x);
  assert(peak(x)<=.876);
 }
@@ -499,7 +546,7 @@ if(scan){
  const reel=new Float32Array(bank.n*3);
  for(let i=0;i<3;i++){
   const p=from(19);p.monitor=6;
-  for(const id of [PD_A,PD_B].slice(i))p.knobs[id]=p.cv[id]=0;
+  for(const id of [PD_A,PD_B].slice(i)){p.knobs[id]=0;routeTo(p,id).src=0;}
   const x=printLoop(p,bank),gain=10**((-22-meter(x)[0])/20);
   const take=x.map(v=>v*gain),[lufs,tp]=meter(take);
   assert(peak(take)<1&&Math.abs(lufs+22)<.2&&tp<0);

@@ -17,7 +17,7 @@ function render(p,n=36000){
  for(const a of taps)assert(a.every(Number.isFinite));
  return taps;
 }
-function mute(p,id){p.knobs[id]=p.cv[id]=0}
+function mute(p,id){p.knobs[id]=0;for(const r of p.motion.routes)if(r.dest===id)r.src=0}
 function delta(a,b){return Math.sqrt(a.reduce((s,x,i)=>s+(x-b[i])**2,0)/a.length)}
 let minimum=Infinity;
 assert.deepEqual(modTypes,['PM','SCAN','PD','TZFM','AM','FOLD']);

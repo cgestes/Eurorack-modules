@@ -19,8 +19,8 @@ const assert=require('node:assert/strict');
   const select=(id,v)=>page.selectOption('#'+id,String(v));
   const index=(id,i)=>page.selectOption('#'+id,{index:i});
   const state=()=>page.evaluate(()=>{
-   const {knobs,trim,muted,cv,depth,exciter,rate}=P;
-   return {panel:{knobs,trim,muted},mod:{cv,depth,exciter,rate},score:scores[P.scene]};
+   const {knobs,trim,muted,exciter,motion}=P;
+   return {panel:{knobs,trim,muted},mod:{exciter,motion},score:scores[P.scene]};
   });
   const click=id=>page.click('#'+id);
   await ready();
@@ -29,11 +29,12 @@ const assert=require('node:assert/strict');
   assert.equal(await page.locator('#hits button[aria-pressed=true]').count(),5);
   assert(!await page.isChecked('#follow'));
   assert(await page.evaluate(()=>{
-   const [midi,gate,hit,duck,sine,tri,ramp,decay,kick]=traceData;
+   const [midi,gate,hit,duck]=traceData;
+   const [tri,decay,kick]=[8,4,5].map(src=>traceData[cvRow(src)]);
    const at=step=>Math.round(step*48);
    return midi[0]===29&&midi[at(17)]>29&&midi[at(17)]<36&&midi[at(18)]===36&&
     gate[at(10.5)]===0&&gate[at(11.5)]===1&&Math.max(...hit)>.05&&duck[0]>.9&&kick[0]>.9&&
-    Math.abs(sine[at(2)]-1)<.01&&tri[0]===-1&&ramp[0]===-1&&decay[0]===1;
+    routeTo(P,16)?.src===8&&tri[0]===-1&&Math.abs(tri[at(4)]-1)<.01&&decay[0]===1;
   }));
   const initial=await state();
   const panelFirst=()=>page.evaluate(()=>$('face').getBoundingClientRect().top<$('sequence').getBoundingClientRect().top);
@@ -46,15 +47,15 @@ const assert=require('node:assert/strict');
   assert.notDeepEqual(reese.panel,initial.panel);assert.deepEqual(reese.mod,initial.mod);
   await select('modPreset',2);
   await ready();await click('cvLane17');await page.fill('#depthValue','-44');await click('close');
-  await index('rate',3);await index('strike',2);await ready();
+  await click('editLfos');await page.selectOption('#lfo0beats',{label:'1'});await click('close');await index('strike',2);await ready();
   const custom=await state();
   assert.deepEqual(custom.panel,reese.panel);
   assert.deepEqual(custom.score,initial.score);
-  assert.equal(custom.mod.depth[17],-44);assert.equal(custom.mod.rate,3);assert.equal(custom.mod.exciter,2);
+  assert.equal(custom.mod.motion.routes.find(r=>r.dest===17).depth,-44);assert.equal(custom.mod.motion.lfo[0].beats,1);assert.equal(custom.mod.exciter,2);
   await click('store');await page.locator('#slots button').first().click();
   await select('recipe',4);await select('modPreset',0);
   const plain=await state();
-  assert.equal(plain.mod.cv.filter(Boolean).length,0);
+  assert.equal(plain.mod.motion.routes.filter(r=>r.src).length,0);
   await select('recipe','slot0');assert.deepEqual(await state(),{...plain,panel:custom.panel});
   await select('modPreset','slot0');assert.deepEqual(await state(),custom);
   await select('scene',3);await ready();

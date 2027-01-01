@@ -8,8 +8,8 @@ const read=file=>readFileSync(path(file),'utf8');
 const forge=read('../../forge.html');
 const core=forge.split('<script id="core">')[1].split('</script>')[0];
 const recipes='const recipes=['+forge.split('const recipes=[')[1].split('let P=applyRecipe')[0];
-const {scenes,patch,applyRecipe,engine,backing,printLoop,wav,waveNames,BANK_A,BANK_B,SHAPE_B}=Function(core+recipes+
- ';return {scenes,patch,applyRecipe,engine,backing,printLoop,wav,waveNames,BANK_A,BANK_B,SHAPE_B}')();
+const {scenes,patch,applyRecipe,engine,backing,printLoop,wav,waveNames,routeTo,BANK_A,BANK_B,SHAPE_B}=Function(core+recipes+
+ ';return {scenes,patch,applyRecipe,engine,backing,printLoop,wav,waveNames,routeTo,BANK_A,BANK_B,SHAPE_B}')();
 function loudness(x){
  const r=spawnSync('ffmpeg',['-hide_banner','-nostats','-i','-','-filter:a','ebur128=framelog=verbose','-f','null','-'],{input:wav(x)});
  assert.equal(r.status,0);
@@ -33,7 +33,7 @@ const items=[0,2,3].map((scene,route)=>{
  const scan=[],gains=[];
  for(const moving of [false,true]){
   const q=structuredClone(p);
-  if(!moving)q.cv[shape]=0;
+  if(!moving)routeTo(q,shape).src=0;
   scan.push(trace(q,b,shape));
   for(let id=1;id<waveNames.length;id++){
    q.knobs[bank]=id;

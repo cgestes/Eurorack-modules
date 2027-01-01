@@ -77,7 +77,7 @@ else(async()=>{
   // Next sound loads its modulation, plays, and sets a length until you choose one.
   await page.click('[aria-label="Next sound"]');await page.waitForFunction(()=>running);await ready();
   now=await state();assert.equal(await page.evaluate(()=>activeRecipe),13);
-  assert.deepEqual(now.p.cv,applyRecipe(patch(),13).cv);assert.deepEqual(now.p.knobs,applyRecipe(patch(),13).knobs);
+  assert.deepEqual(now.p.motion.routes,applyRecipe(patch(),13).motion.routes);assert.deepEqual(now.p.knobs,applyRecipe(patch(),13).knobs);
   await page.evaluate(()=>{loadModule('33',true)});await ready();assert.equal(gateMs((await state()).score),2000);
   await page.click('[aria-label="Gate up"]');await page.click('[aria-label="Note down"]');await ready();
   now=await state();assert.equal(gateMs(now.score),3000);assert.equal(now.score.key,34);

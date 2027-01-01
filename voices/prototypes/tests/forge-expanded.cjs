@@ -64,15 +64,15 @@ const assert=require('node:assert/strict');
   await page.waitForSelector('#cvLane38');
   await page.waitForSelector('#knob38 .cvPos');
   await page.locator('#knob28').click({button:'right'});
-  await page.locator('#options button').nth(4).click();
+  await page.locator('#options').getByText('Note decay',{exact:true}).click();
   await page.fill('#depthValue','-26');await click('close');
   await page.waitForSelector('#cvLane28');
   await click('store');await page.locator('#slots button').nth(1).click();
   await click('reset');await page.fill('#kickLevel','72');
   await page.locator('#slots button').nth(1).click();
   assert.deepEqual(await page.evaluate(()=>P.knobs.slice(45,47)),[76,-43]);
-  assert(await page.evaluate(()=>P.knobs[25]===151&&P.cv[28]===4&&P.depth[28]===-26));
-  assert(await page.evaluate(()=>P.knobs[38]===62&&P.cv[38]===1&&P.depth[38]===19&&P.kickLevel===72));
+  assert(await page.evaluate(()=>P.knobs[25]===151&&routeTo(P,28)?.src===4&&routeTo(P,28)?.depth===-26));
+  assert(await page.evaluate(()=>P.knobs[38]===62&&routeTo(P,38)?.src===8&&routeTo(P,38)?.depth===19&&P.kickLevel===72));
   await page.check('#follow');await index('recipe',9);
   const before=await page.evaluate(()=>info.chokeCount);
   await click('chokeNow');await page.waitForFunction(n=>info.chokeCount>n,before);
@@ -146,7 +146,12 @@ const assert=require('node:assert/strict');
 
   await page.evaluate(()=>{
    function legacy(index,n){
-    const {knobs,cv,depth,trim,muted,rate,exciter}=applyRecipe(patch(),index);
+    const {knobs,trim,muted,exciter,motion}=applyRecipe(patch(),index);
+    const rate=2;
+    const cv=knobs.map(()=>0),depth=knobs.map(()=>35);
+    for(const r of motion.routes.filter(connected)){
+     cv[r.dest]=r.src>=8?motion.lfo[r.src-8].shape+1:r.src;depth[r.dest]=r.depth;
+    }
     return {sound:{knobs:knobs.slice(0,n),cv:cv.slice(0,n),depth:depth.slice(0,n),trim,muted,rate,exciter},index};
    }
    const twin=legacy(9,38);
@@ -157,18 +162,79 @@ const assert=require('node:assert/strict');
    localStorage.setItem('modularcore.forge.sounds.1',JSON.stringify([legacy(2,22),twin,previous,legacy(12,44)]));
   });
   await page.reload();await ready();await page.locator('#slots button').first().click();
-  assert(await page.evaluate(()=>P.knobs.length===48&&P.knobs[22]===0&&P.knobs[30]===57&&P.depth[17]===-29));
+  assert(await page.evaluate(()=>P.knobs.length===48&&P.knobs[22]===0&&P.knobs[30]===57&&routeTo(P,17)?.depth===-29));
   await page.locator('#slots button').nth(1).click();
-  assert(await page.evaluate(()=>P.knobs[38]===100&&P.knobs[39]===1&&P.knobs[40]===100-P.knobs[34]&&P.cv[40]===2&&P.depth[40]===-17));
+  assert(await page.evaluate(()=>P.knobs[38]===100&&P.knobs[39]===1&&P.knobs[40]===100-P.knobs[34]&&routeTo(P,40)?.src===routeTo(P,34)?.src&&P.motion.lfo[routeTo(P,40)?.src-8].shape===1&&routeTo(P,40)?.depth===-17));
   await page.evaluate(()=>{
    localStorage.setItem('modularcore.forge.sounds.2',localStorage.getItem('modularcore.forge.sounds.1'));
    localStorage.removeItem('modularcore.forge.sounds.1');
   });
   await page.reload();await ready();await page.locator('#slots button').nth(2).click();
-  assert(await page.evaluate(()=>P.knobs[41]===68&&P.knobs[42]===0&&P.knobs[43]===0&&P.knobs[44]===0&&P.cv[41]===3&&P.depth[41]===-23));
+  assert(await page.evaluate(()=>P.knobs[41]===68&&P.knobs[42]===0&&P.knobs[43]===0&&P.knobs[44]===0&&P.motion.routes.some(r=>r.dest===41&&r.depth===-23&&r.src===routeTo(P,0)?.src)&&P.motion.lfo[routeTo(P,0)?.src-8].shape===2&&!routeTo(P,23)&&!$('routeWarning').hidden));
   await page.evaluate(()=>localStorage.setItem('modularcore.forge.sounds.3',localStorage.getItem('modularcore.forge.sounds.2')));
   await page.reload();await ready();await page.locator('#slots button').nth(3).click();
   assert(await page.evaluate(()=>P.knobs[43]===1&&P.knobs[44]===1&&P.knobs[41]===86));
+  // An old save can combine a separate cycle with one or both editable LFOs.
+  await page.evaluate(()=>{
+   const a=capture(patch());a.sound.rate=3;delete a.sound.motion.routes;
+   a.sound.cv=control.map(()=>0);a.sound.depth=control.map(()=>35);
+   Object.assign(a.sound.motion.lfo[0],{sync:0,hz:2.75,shape:4});
+   Object.assign(a.sound.cv,{0:8,2:2,3:3});
+   const b=structuredClone(a);b.sound.cv[7]=9;
+   localStorage.setItem('modularcore.forge.sounds.4',JSON.stringify([a,b,null,null]));
+  });
+  await page.reload();await ready();
+  await page.locator('#slots button').nth(0).click();
+  assert(await page.evaluate(()=>!('rate' in P)&&P.motion.lfo[0].hz===2.75&&routeTo(P,0)?.src===8&&
+   routeTo(P,2)?.src===9&&P.motion.lfo[1].beats===1&&P.motion.lfo[1].shape===1&&!routeTo(P,3)));
+  await page.locator('#slots button').nth(1).click();
+  assert(await page.evaluate(()=>routeTo(P,0)?.src===8&&routeTo(P,7)?.src===9&&P.motion.lfo[0].hz===2.75&&
+   P.motion.lfo[1].beats===4&&!routeTo(P,2)&&!routeTo(P,3)));
+  assert.match(await page.textContent('#feedback'),/Needs Triangle.*Needs Rise/);
+  await click('route3');
+  assert.deepEqual(await page.locator('#options > button').allTextContents(),
+   ['Unpatched','LFO 1','LFO 2','ENV 1','ENV 2','Note decay','Kick envelope']);
+  assert.equal(await page.locator('#routeWave').count(),0);
+  await page.getByRole('button',{name:'LFO 2',exact:true}).click();
+  assert(await page.evaluate(()=>routeTo(P,3)?.src===9&&P.motion.lfo[1].shape===1));
+  await click('close');
+  await click('store');await page.locator('#slots button').nth(2).click();
+  assert(await page.evaluate(()=>JSON.parse(localStorage.getItem('modularcore.forge.sounds.4'))[0].sound.rate===3&&
+   JSON.parse(localStorage.getItem(memoryKey))[2].sound.motion.routes.find(r=>r.dest===3).src===9));
+  // A v5 secondary waveform may use a free LFO. Do not steal a patched one.
+  await page.evaluate(()=>{
+   const a=JSON.parse(localStorage.getItem('modularcore.forge.sounds.4'))[0];
+   a.sound.cv.fill(0);delete a.sound.rate;
+   Object.assign(a.sound.cv,{0:8,2:13});
+   const b=structuredClone(a);b.sound.cv[7]=9;
+   const c=structuredClone(a);c.sound.motion.gesture=4;
+   const d=structuredClone(a);
+   for(const i of cvDestinations.slice(0,9))d.sound.cv[i]=8;
+   localStorage.removeItem(memoryKey);
+   localStorage.setItem('modularcore.forge.sounds.5',JSON.stringify([a,b,c,d]));
+  });
+  await page.reload();await ready();
+  const recall=i=>page.locator('#slots button').nth(i).click();
+  await recall(0);assert(await page.evaluate(()=>routeTo(P,2).src===9&&P.motion.lfo[1].shape===3&&P.motion.lfo[1].hz===2.75));
+  await recall(1);assert.match(await page.textContent('#routeWarning'),/Needs Fall/);
+  await recall(2);assert(await page.evaluate(()=>!('gesture' in P.motion)&&routeTo(P,10).depth===-56));
+  await recall(3);assert.match(await page.textContent('#routeWarning'),/eight slots full/);
+  assert(await page.isDisabled('#addRoute'));
+  await click('modMatrix');
+  for(let n=1;n<=8;n++){
+   await page.selectOption('[aria-label="Slot '+n+' source"]',n===8?'6':'8');
+   await page.selectOption('[aria-label="Slot '+n+' destination"]',n===8?'chord':'3');
+   await page.fill('[aria-label="Slot '+n+' depth"]',String(n*-3));
+  }
+  await click('close');
+  const matrix=await page.evaluate(()=>P.motion.routes);
+  assert.equal(matrix.filter(r=>r.dest===3&&r.src===8).length,7);
+  assert.equal(await page.locator('#routes button').count(),8);
+  assert.equal(await page.locator('#routes button').evaluateAll(nodes=>new Set(nodes.map(n=>n.id)).size),8);
+  await click('store');await recall(0);await page.reload();await ready();await recall(0);
+  assert.deepEqual(await page.evaluate(()=>P.motion.routes),matrix);
+  await click('modMatrix');await page.click('[aria-label="Clear slot 4"]');await click('close');
+  assert(await page.isEnabled('#addRoute'));
   await page.check('#follow');await index('recipe',9);await index('external',2);await index('choke',3);await ready();
   for(const width of [320,375,390,425,600,768,856,950,1080,1130,1280,1650]){
    await page.setViewportSize({width,height:855});

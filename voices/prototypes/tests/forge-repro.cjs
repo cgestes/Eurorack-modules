@@ -50,7 +50,7 @@ const assert=require('node:assert/strict');
   for(let i=0;i<total;i++){
    await choose('recipe',i);
    const p=(await state()).p;
-   assert.equal(await page.locator('#routes button').count(),p.cv.filter(Boolean).length+p.motion.inputs.filter(r=>r.src).length);
+   assert.equal(await page.locator('#routes button').count(),p.motion.routes.filter(r=>r.src&&r.dest!==-1).length+p.motion.inputs.filter(r=>r.src).length);
    refs.push({p,wav:await print()});
   }
 
@@ -78,7 +78,9 @@ const assert=require('node:assert/strict');
   await page.click('#route16');await page.fill('#depthValue','18');await page.click('#close');
   await page.click('#route17');await group('options',1);await page.fill('#depthValue','-29');await page.click('#close');
   await page.click('#addRoute');await page.locator('#options').getByText('MOD 1',{exact:true}).click();
-  await group('options',4);await page.fill('#depthValue','22');await page.click('#close');
+  await page.locator('#options').getByText('Note decay',{exact:true}).click();await page.fill('#depthValue','22');await page.click('#close');
+  // Growl leaves the second oscillator at its defaults, ready for another route.
+  await page.click('#editLfos');await choose('lfo1reset',0);await page.selectOption('#lfo1beats',{label:'4'});await page.click('#close');
   assert.deepEqual(await state(),{p:goal.p,index:1});
   assert((await print()).equals(goal.wav));
   console.log('Reese to Growl via panel, trim and modulation matched the directly loaded WAV byte for byte');
@@ -112,9 +114,9 @@ const assert=require('node:assert/strict');
 
   // Capture a non-factory sound. Changing playback context must leave it reproducible.
   await page.click('#compare');
-  await page.selectOption('#strike',{index:1});await page.selectOption('#rate',{index:4});
+  await page.selectOption('#strike',{index:1});await page.click('#editLfos');await page.selectOption('#lfo0beats',{label:'0.5'});await page.click('#close');
   for(let i=0;i<6;i++)await page.click('#bypass'+i);
-  await page.click('#knob21',{button:'right'});await group('options',5);
+  await page.click('#knob21',{button:'right'});await page.locator('#options').getByText('Kick envelope',{exact:true}).click();
   await page.fill('#depthValue','-100');await page.click('#close');
   await page.click('#store');await group('slots',0);
   const custom=(await state()).p;

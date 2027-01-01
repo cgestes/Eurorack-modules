@@ -81,15 +81,15 @@ async function signalFeedback(page){
    out[name]=ids.map(id=>$('level'+id).classList.contains('blocked')?$('level'+id).getAttribute('aria-description'):'');
   }
   P.knobs[10]=0;caps('closed');
-  P.cv[10]=1;caps('cv');
-  P.depth[10]=0;caps('zero');
+  P.motion.routes=makeRoutes([[10,8,35]]);caps('cv');
+  P.motion.routes[0].depth=0;caps('zero');
   const input=P.motion.inputs[0];
   Object.assign(input,{src:6,dest:10,depth:50});caps('jack');
   input.src=0;
   for(const mon of [2,8,9,11]){P.monitor=mon;caps(listenNames[mon])}
   P.monitor=1;P.knobs[10]=35;P.muted[0]=true;caps('mute');
   P.muted[0]=false;P.knobs[39]=1;P.knobs[27]=100;caps('fade');
-  P.cv[27]=1;caps('modFade');
+  P.motion.routes=makeRoutes([[27,8,35]]);caps('modFade');
   P.knobs[15]=0;caps('dry',[40,34,37]);
   P.monitor=10;caps('tap',[40,34]);
   P.inlets.res=1;caps('patched');
@@ -99,7 +99,7 @@ async function signalFeedback(page){
   rackUI.select(16);rackUI.refresh();out.tone=$('lcd').getAttribute('aria-label');
   P.wiring.tone=2;rackUI.refresh();out.vcf=$('lcd').getAttribute('aria-label');
   P.motion.vca=[0,1,3,2];P.motion.env[0].trigger=1;
-  running=true;info.gate=0;info.source=Array(10).fill(0);
+  running=true;info.gate=0;info.source=Array(sourceCount).fill(0);
   const read=id=>{rackUI.select(id);rackUI.refresh();return $('lcd').getAttribute('aria-label')};
   out.kick=read(4);out.open=read(27);out.gate=read(38);
   info.gate=1;caps('note');
@@ -251,7 +251,7 @@ async function pickup(page){
  await page.click('#close');
  await page.evaluate(()=>{
   P.motion.inputs[2]={src:6,volts:3.75,depth:-77,dest:7};
-  P.depth[0]=-60;P.cv[0]=3;P.trim=-9;P.muted.fill(true);
+  P.motion.routes=makeRoutes([[0,6,-60]]);P.trim=-9;P.muted.fill(true);
   P.motion.lfo[0].shape=3;P.motion.env[1].attack=17;P.harmony.chord=3;
  });
  const snapshot=await current();
@@ -345,14 +345,14 @@ async function pickup(page){
   assert(await page.evaluate(()=>P.knobs[0]===25&&P.knobs[41]===100&&P.knobs[42]===0));
   await click('socket12');await option(1);await click('close');
   await click('socket13');await option(2);await click('close');
-  assert(await page.evaluate(()=>P.cv[41]===1&&P.cv[42]===2&&P.cv[0]===0));
+  assert(await page.evaluate(()=>routeTo(P,41)?.src===8&&routeTo(P,42)?.src===9&&!routeTo(P,0)));
   await click('enc0');await page.locator('#bankKeys button').getByText('Vowel').click();
   assert.equal(await page.locator('#scanPosition,#waveSteps button,#precise').count(),0);
   await click('close');await click('pot0');
   await page.fill('#scanPosition','38');await click('close');
   await click('enc1');await page.locator('#bankKeys button').getByText('Hollow').click();await click('close');
   await page.waitForFunction(()=>$('wavePlot').getAttribute('aria-label').includes('B · HOLLOW'));
-  assert(await page.evaluate(()=>P.knobs[43]===2&&P.knobs[44]===3&&P.knobs[0]===38&&P.cv[41]===1&&playing.node===window.initialNode));
+  assert(await page.evaluate(()=>P.knobs[43]===2&&P.knobs[44]===3&&P.knobs[0]===38&&routeTo(P,41)?.src===8&&playing.node===window.initialNode));
   const drag=async id=>{
    const {x,y}=await page.evaluate(id=>{const {e:x,f:y}=$(id).getScreenCTM();return {x,y}},id);
    await page.mouse.move(x,y);await page.mouse.down();
@@ -368,7 +368,7 @@ async function pickup(page){
   await click('socketwet');await option(3);await click('close');
   await click('socketext');await option(3);
   await click('socketchoke');await option(1);
-  assert(await page.evaluate(()=>P.cv[26]===2&&P.depth[26]===-28&&P.cv[15]===3&&P.external===3&&P.choke===1));
+  assert(await page.evaluate(()=>routeTo(P,26)?.src===9&&routeTo(P,26)?.depth===-28&&routeTo(P,15)?.src===6&&P.external===3&&P.choke===1));
   for(const [id,m] of [[14,6],[15,7],[16,1]]){
    await click('socket'+id);assert.equal((await state()).monitor,m);
   }
@@ -461,7 +461,7 @@ async function pickup(page){
   await page.setViewportSize({width:390,height:844});await page.tap('#goScreen');
   const bite=await state();
   assert.equal(bite.monitor,1);
-  assert.deepEqual(bite.cv.slice(45,47),[4,2]);
+  assert.deepEqual([45,46].map(i=>bite.motion.routes.find(r=>r.dest===i).src),[4,8]);
   assert.match(await page.getAttribute('#wavePlot','aria-label'),/A PD .*B PD /);
   await page.tap('#enc3');
   assert.equal(await page.getAttribute('#enc3','aria-label'),'PD B');

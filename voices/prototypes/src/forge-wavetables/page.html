@@ -183,7 +183,7 @@ const focusNotes=[
  'B bends A’s phase at a 1.5× ratio. Only A is audible. Listen for the edges that B adds.',
  'Only A × B feeds the twin resonators. Listen for the ringing at each attack.'
 ];
-const cvs=['Sine LFO · ±43%','Triangle LFO · ±44%','Note decay · +48%'];
+const cvs=['LFO 1 · sine ±43%','LFO 1 · triangle ±44%','Note decay · +48%'];
 const canvas=el('scope'),ctx=canvas.getContext('2d');
 const grid=Array.from({length:32},()=>el('clock').appendChild(document.createElement('i')));
 let route=0,bank=1,scan=1,playing=false,ac,mainGain,analyser,start=0,last=-1,previous=-1,src=[],length=0;
@@ -356,10 +356,10 @@ select();resize();
 function renderRoutes(){
  self.onmessage=({data})=>{
   for(const [route,{patch:p,bank,shape,gains}] of data.entries()){
-   const b=backing(p.scene),source=p.cv[shape];
+   const b=backing(p.scene),row=routeTo(p,shape),source=row.src;
    const takes=gains.map((db,i)=>{
     const count=waveNames.length-1;
-    p.knobs[bank]=1+i%count;p.cv[shape]=i<count?0:source;
+    p.knobs[bank]=1+i%count;row.src=i<count?0:source;
     const gain=10**(db/20);
     const x=printLoop(p,b).map(v=>v*gain);
     return Int16Array.from(x,v=>Math.round(32767*clip(v,-1,1)));

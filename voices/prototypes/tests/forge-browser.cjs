@@ -69,6 +69,11 @@ const assert=require('node:assert/strict');
    assert.equal(await page.evaluate(()=>P.monitor),0);
   }
   for(let i=0;i<14;i++){
+   if(i===2)await page.selectOption('#modPreset','0');
+   if(i===10)await page.evaluate(()=>{
+    for(const r of P.motion.routes)if(r.dest!==7)Object.assign(r,emptyRoute());
+    changed();
+   });
    await page.click('#jack'+i);
    await group('options',1);
    if(await page.locator('#modal').isVisible()){
@@ -76,7 +81,7 @@ const assert=require('node:assert/strict');
    }
    assert.equal(await page.locator('#jack'+i).getAttribute('aria-pressed'),'true');
   }
-  assert(await page.evaluate(()=>P.depth[7]===-21&&P.cv[7]===1&&P.exciter===1&&P.cv[41]===1&&P.cv[42]===1));
+  assert(await page.evaluate(()=>routeTo(P,7)?.depth===-21&&routeTo(P,7)?.src===8&&P.exciter===1&&routeTo(P,41)?.src===8&&routeTo(P,42)?.src===8));
   for(const [i,m] of [[14,6],[15,7],[16,1]]){
    await page.click('#jack'+i);assert.equal(await page.evaluate(()=>P.monitor),m);await audible();
   }
@@ -86,7 +91,7 @@ const assert=require('node:assert/strict');
   await page.click('#knob17',{button:'right'});await group('options',2);await page.click('#close');
   await page.click('#store');await group('slots',0);
   await page.selectOption('#recipe','3');await group('slots',0);
-  assert(await page.evaluate(()=>activeRecipe===2&&P.cv[17]===2));
+  assert(await page.evaluate(()=>activeRecipe===2&&routeTo(P,17)?.src===9));
   for(let i=0;i<15;i++){
    await page.selectOption('#scene',String(i));
    await page.waitForFunction(i=>playing.scene===i&&info.pos<.5,i);
@@ -104,7 +109,7 @@ const assert=require('node:assert/strict');
   console.log('WAV max difference vs Node',max,'LSB');
   assert(max<=2);
   await page.click('#play');await page.waitForFunction(()=>!running&&playing===null&&window.peak()<.0001);
-  await page.reload();await group('slots',0);assert(await page.evaluate(()=>activeRecipe===2&&P.cv[17]===2));
+  await page.reload();await group('slots',0);assert(await page.evaluate(()=>activeRecipe===2&&routeTo(P,17)?.src===9));
   for(const width of [320,375,390,430,600,768,856,950,1080,1130,1280,1650]){
    await page.setViewportSize({width,height:855});
    const overflow=await page.evaluate(()=>[document.body,...document.querySelectorAll('#bench, #bench button, #taps button,header, .actions')].filter(e=>e.scrollWidth-e.clientWidth>2).map(e=>[e.id||e.textContent.slice(0,22),e.scrollWidth-e.clientWidth]));
@@ -141,11 +146,11 @@ const assert=require('node:assert/strict');
   const original=await page.evaluate(()=>P);
   await page.selectOption('#recipe','20');
   const changed=await page.evaluate(()=>P);
-  for(const key of ['cv','depth','rate','exciter','scene','external','hold','inlets'])assert.deepEqual(changed[key],original[key]);
+  for(const key of ['motion','exciter','scene','external','hold','inlets'])assert.deepEqual(changed[key],original[key]);
   await page.selectOption('#modPreset','23');
   const hybrid=await page.evaluate(()=>P);
   for(const key of ['knobs','muted','trim','wiring','operators','scene','external','hold','inlets'])assert.deepEqual(hybrid[key],changed[key]);
-  assert.equal(hybrid.exciter,1);assert.equal(hybrid.rate,1);
+  assert.equal(hybrid.exciter,1);assert.deepEqual(hybrid.motion.lfo.map(l=>l.beats),[4,4]);
   await page.check('#follow');
   assert.deepEqual(await page.evaluate(()=>P),await page.evaluate(({scene,external,hold,inlets})=>
    ({...applyRecipe(patch(),20),scene,monitor:1,external,hold,inlets}),original));
