@@ -20,6 +20,8 @@ const ids = process.argv.slice(2);
       if (ids.length && !ids.includes(id)) continue;
       await load(href);
       await page.evaluate(() => document.fonts.ready);
+      // The lab draws its waveform and impulse response from a worker render.
+      if (id === 'forge-resonators') await page.locator('#status:text-is("Ready")').waitFor();
       await page.waitForTimeout(300);
       // The sound picker and routing controls put the two plates below the fold.
       if (id === 'bambam-fracas') await page.locator('#device').evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));

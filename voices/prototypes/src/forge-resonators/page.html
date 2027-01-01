@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111414">
+<title>Forge · Resonator lab</title>
+<style>
+:root{color-scheme:dark;--paper:#111414;--tile:#1c2020;--well:#141818;--edge:#333a39;--ink:#f3f2ea;--dim:#a1aba9;--orange:#ff965e;--mint:#8fe0cc;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(1120px,94%);margin:0 auto;padding:24px 0 42px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(32px,3.8vw,48px);font-weight:550;letter-spacing:-.05em;line-height:1.04}
+h2{font-size:18px;font-weight:550;letter-spacing:-.02em}
+button,select{cursor:pointer;appearance:none;color:inherit;font:inherit;line-height:1.1;border:1px solid var(--edge);background:#262b2b;border-radius:8px;min-height:42px;padding:0 15px;font-size:14px;font-weight:550;transition:background .1s}
+button,summary,select{touch-action:manipulation}
+button,.choice,select{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button:disabled{opacity:.4;cursor:default}
+button:active{background:#393f40}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+svg{display:block;flex:none}
+.row,header,.bar,.transport,.monitor,.choice,.legend,.compare,.title,.textbutton,.details,.lead,.sub,.meta{display:flex;align-items:center}
+.row,header,.bar,.title,.details,.lead,.meta{justify-content:space-between}
+.micro,.legend,output,.time,.meta{font:12px/1.35 var(--mono);letter-spacing:.025em;font-variant-numeric:tabular-nums}
+.micro{font-size:11px;text-transform:uppercase;letter-spacing:.125em;font-weight:550;color:var(--dim)}
+header{border-bottom:1px solid var(--edge);padding-bottom:18px}
+.brand{font-size:21px;letter-spacing:.12em;font-weight:800;display:flex;gap:12px;align-items:center}
+.brand .micro{border-left:1px solid #444d4b;padding-left:17px;margin-left:4px}
+.meta{gap:15px;color:var(--dim)}
+.indicator{display:inline-flex;align-items:center;gap:7px}
+.indicator:before{display:block;content:'';height:6px;width:6px;background:var(--mint);border-radius:50%}
+.indicator.busy:before{background:var(--orange)}
+.meta label{display:flex;align-items:center;gap:9px}
+.meta input{width:90px}
+.title{margin:24px 0 20px;align-items:flex-end;gap:15px}
+.title p{font-size:15px;letter-spacing:.01em;color:var(--dim)}
+.panel{background:var(--tile);border:1px solid var(--edge);border-radius:14px}
+.listen{padding:18px 20px 14px}
+.transport{gap:10px}
+#play{background:var(--orange);border-color:transparent;color:#171914;min-width:125px}
+#play.on{background:#f8bc97}
+.textbutton{gap:8px;justify-content:center;white-space:nowrap}
+#shot.on{color:var(--orange);border-color:var(--orange)}
+.pick{position:relative;display:flex}
+.pick:after{content:'';position:absolute;right:16px;top:calc(50% - 6px);width:7px;height:7px;transform:rotate(45deg);border-right:1.5px solid var(--dim);border-bottom:1.5px solid var(--dim);pointer-events:none}
+select{background:var(--well);padding:0 35px 0 13px;width:100%}
+#source{min-width:210px;font-size:15px;font-weight:500}
+.monitor{margin-left:auto;gap:15px}
+.segment{display:flex;align-items:center;background:var(--well);border-radius:8px;padding:3px;gap:2px}
+.segment button{flex:1;background:transparent;color:var(--dim);border:0;min-height:35px;padding:0 15px;font-size:13px;border-radius:6px;white-space:nowrap}
+.segment button[aria-pressed=true]{color:var(--ink);background:#38403f}
+.choice{cursor:pointer;gap:8px;color:#d1d9d5;font-size:13px;white-space:nowrap}
+.choice input{margin:0;appearance:none;border:1px solid #56605f;width:30px;height:18px;border-radius:15px;position:relative;background:var(--well)}
+.choice input:before{content:'';width:10px;height:10px;background:var(--dim);position:absolute;border-radius:50%;top:3px;left:4px}
+.choice input:checked{background:var(--mint);border-color:var(--mint)}
+.choice input:checked:before{left:14px;background:#102824}
+.choice input{cursor:pointer}
+#save{padding:0 11px;background:transparent}
+.sub{gap:16px;margin-top:12px}
+.wave{height:39px;min-width:0;flex:1;position:relative}
+canvas{display:block;width:100%;height:100%}
+#cursor{display:none;position:absolute;inset:0 auto 0 0;width:2px;background:var(--orange)}
+.time{color:var(--dim);white-space:nowrap;font-size:11px}
+#status{color:var(--mint)}
+.lead{margin:21px 0 11px}
+.models{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:12px}
+.model{position:relative;border-radius:11px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px;text-align:left;background:var(--tile);padding:11px 16px 14px}
+.model svg{height:39px;width:76px;color:#acb8b6;justify-self:end}
+.model:first-child svg{color:var(--mint)}
+.model b,.model small{grid-column:span 2}
+.model b{font-size:19px;letter-spacing:-.025em;font-weight:550}
+.model small{font-size:13px;font-weight:400;color:var(--dim);margin-top:2px}
+.model[aria-pressed=true]{border-color:var(--orange);background:#35271f;color:var(--orange);box-shadow:inset 0 0 0 1px var(--orange)}
+.model[aria-pressed=true] *{color:inherit}
+.model[aria-pressed=true] small{color:#edd3c3}
+.scope{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(295px,1fr);overflow:hidden}
+.plot{background:#161a1a;padding:15px 20px 12px}
+.plot .segment button{min-height:28px;padding:0 11px;font-size:12px}
+.legend{gap:15px;font-size:11px;color:var(--dim)}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend span:before{content:'';width:16px;height:2px;background:var(--orange)}
+#reference:before{background:repeating-linear-gradient(to right,var(--mint) 0 4px,transparent 4px 6px)}
+#reference[hidden]{display:none}
+.graph{height:150px;margin:9px 0 1px}
+.about{display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px;gap:13px;border-left:1px solid var(--edge)}
+.about p{font-size:14px;line-height:1.5;color:#c4cdca;margin-top:6px}
+.compare{color:var(--mint);justify-content:center;border-color:#4b6a62;gap:10px;background:#23322e;touch-action:none;-webkit-touch-callout:none}
+.compare[aria-pressed=true]{background:var(--mint);color:#163129}
+kbd{font:11px var(--mono);line-height:15px;border:1px solid #57756f;padding:1px 5px;border-radius:4px}
+.parameters{margin-top:12px;padding:15px 20px 9px}
+.parameters .bar{gap:12px}
+.parameters .pick{margin-left:auto}
+.parameters select,.parameters button{min-height:32px;font-size:13px}
+#reset{color:var(--dim);background:transparent}
+.controls{margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px 32px}
+.control{display:block;color:#ced5d3;font-size:13px;font-weight:500}
+output{color:var(--orange)}
+input[type=range]{appearance:none;display:block;margin:0;width:100%;height:32px;cursor:pointer;background:linear-gradient(to right,var(--orange) var(--pct),#434b4a var(--pct)) center / 100% 3px no-repeat;touch-action:pan-y}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:50%;background:#faf4eb;border:2px solid #222726;box-shadow:0 0 0 1px #0f1212}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#faf4eb;border:2px solid #222726}
+#vol{background:linear-gradient(to right,#afbfbb var(--pct),#434b4a var(--pct)) center / 100% 3px no-repeat}
+details{margin:17px 4px;font-size:14px;max-width:86ch;color:var(--dim)}
+summary{cursor:pointer;width:fit-content;color:#c5cfcc}
+details p{margin:12px 0}
+details b{color:var(--ink)}
+[hidden]{display:none!important}
+@media (hover:hover){button:hover:not(:disabled),select:hover{border-color:#788380}.segment button:hover{color:white}#play:hover{background:#ffb48a}}
+@media(max-width:980px){
+ .monitor{gap:9px}.monitor .segment button{padding:0 11px}
+ #source{min-width:166px}.title p{font-size:13px}
+ .listen{padding:14px}.transport{flex-wrap:wrap}
+ .model{padding:9px 12px 14px}.model b{font-size:17px}
+ .model svg{width:64px}.models{gap:7px}
+ .about{padding:14px}.plot{padding:12px 14px}.controls{gap:5px 22px}
+}
+@media(max-width:880px){
+ .transport{display:grid;grid-template-columns:1fr auto auto}.monitor{grid-column:1/-1;width:100%;gap:16px}
+ .monitor .segment{flex:1}.scope{grid-template-columns:minmax(0,1.8fr) minmax(245px,1fr)}
+ .legend{gap:8px}.meta{gap:10px}
+}
+@media(max-width:700px){
+ main{padding:13px 0;width:94%}header{padding-bottom:10px}.brand{font-size:16px;gap:7px}.brand svg{width:24px}
+ .brand .micro,.title p,.meta .rate,.lead .time,.model small,kbd{display:none}
+ .title{margin:15px 0}.meta input{width:64px}
+ .listen{padding:10px}.monitor{gap:10px}.monitor .segment button{padding:0 7px}
+ .lead{margin:15px 1px 8px}.model{display:flex;flex-direction:column;padding:7px 0 10px;gap:3px}
+ .model b{font-size:clamp(11px,3.2vw,15px);letter-spacing:-.03em}.model .micro{font-size:10px}
+ .model svg{height:28px;width:95%;max-width:58px}.models{gap:4px;margin-bottom:9px}
+ .scope{grid-template-columns:1fr}.graph{height:124px}
+ .about{border:0;border-top:1px solid var(--edge);padding:12px 14px;gap:10px}.about p{margin-top:4px;font-size:13px}
+ .about h2{font-size:16px}.controls{grid-template-columns:repeat(2,1fr);gap:4px 20px}
+ .parameters{padding:12px 14px;margin-top:9px}.parameters .bar{gap:7px}.parameters h2{font-size:15px}.parameters .bar button{padding:0 8px}
+ .plot{padding:9px 12px 7px}.plot .segment button{padding:0 7px}.legend{font-size:10px}.legend span{gap:4px}.legend span:before{width:11px}
+ .sub{gap:9px;margin-top:8px}.wave{height:29px}#source{min-width:0}
+ #info{font-size:10px}
+}
+@media(max-width:530px){
+ .transport{grid-template-columns:1.25fr 1fr 40px;gap:8px}
+ .transport>.pick{grid-column:1/3;grid-row:1}#play{grid-column:1/2;grid-row:2;min-width:0}#shot{grid-column:2/4;grid-row:2}
+ .monitor{display:contents}#save{grid-row:1;grid-column:3/4;padding:0 10px}
+ .monitor .segment{grid-column:1/2}.monitor .choice{grid-column:2/4;justify-content:center;font-size:12px}
+ .segment button{font-size:12px}.monitor .segment button{padding:0 6px}
+ #status{font-size:10px}.parameters .pick select{padding-left:9px}.parameters h2{max-width:110px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ main{padding-top:6px}header{border:0;padding:0}.title,.lead,.model small,.sub{display:none}
+ .listen{padding:6px 9px;margin:4px 0 8px}.transport{display:flex;gap:6px;flex-wrap:nowrap}
+ #source{min-width:135px;font-size:12px;padding-left:9px}.transport button{padding:0 10px;font-size:12px}
+ #play{min-width:87px}.monitor{display:flex;gap:9px;min-width:260px;max-width:385px}
+ .monitor .segment button{padding:0 6px}.model{padding:5px 10px 8px;display:grid}.model svg{height:27px}
+ .model b{font-size:14px}.models{margin-bottom:7px}.scope{grid-template-columns:minmax(0,1.8fr) minmax(245px,1fr)}
+ .graph{height:103px}.about p{font-size:12px}.about,.plot{padding:9px 12px;gap:6px}
+ .about h2{font-size:15px}.compare{min-height:34px}.brand{font-size:16px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true"><path fill="#ff965e" d="M1 1h31l-4 6H1zm0 10h24l-4 6H1zm0 10h15l-4 6H1z"/></svg>FORGE <span class="micro">Voice studies</span></div>
+ <div class="meta"><span class="indicator" id="status" role="status">Rendering</span><span class="rate">48 kHz</span>
+ <label><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 7h3l5-4v14l-5-4H2zm11-1q4 4 0 8m3-11q6 7 0 14"/></svg><input id="vol" type="range" min="0" max="100" value="60" aria-label="Listening volume"></label></div>
+</header>
+<div class="title"><h1>Resonator lab</h1><p>One input. Five ways to make it ring.</p></div>
+<section class="panel listen" aria-label="Playback">
+ <div class="transport">
+  <div class="pick"><select id="source" aria-label="Sound source"></select></div>
+  <button class="textbutton" id="play"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 1L15 8L2 15Z"/></svg><span>Play loop</span></button>
+  <button class="textbutton" id="shot"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>One hit</button>
+  <div class="monitor">
+   <div id="listen" class="segment" role="group" aria-label="Monitor"><button data-id="dry">Dry</button><button data-id="mix">Mix</button><button data-id="wet">Return</button></div>
+   <label class="choice"><input type="checkbox" id="match" checked>Level match</label>
+   <button id="save" class="textbutton" title="Download the selected audio as WAV" aria-label="Download WAV" disabled><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 1v10m-4-4 4 4 4-4M2 11v5h14v-5"/></svg></button>
+  </div>
+ </div>
+ <div class="sub"><span id="info" class="time"></span><div class="wave"><canvas id="wave" aria-label="Monitor waveform"></canvas><div id="cursor"></div></div><span class="time" id="duration"></span></div>
+</section>
+<div class="lead"><h2>Resonator</h2><span class="time">1–5 &nbsp; Switch model &nbsp; · &nbsp; Space &nbsp; Play / stop</span></div>
+<div class="models" id="models" role="group" aria-label="Resonator model"></div>
+<section class="scope panel" aria-label="Comparison">
+ <div class="plot">
+  <div class="row"><div class="legend"><span id="active"></span><span id="reference">Twin comb</span></div>
+  <div id="graph" class="segment" role="group" aria-label="Impulse plot"><button data-id="time">Time</button><button data-id="freq">Spectrum</button></div></div>
+  <div class="graph"><canvas id="plot" aria-label="Response to a short impulse at the root note"></canvas></div>
+  <div class="row time"><span>Impulse · fixed pitch</span><span id="pitch"></span></div>
+ </div>
+ <div class="about">
+  <div><h2 id="description"></h2><p id="note"></p></div>
+  <button class="compare" id="compare" aria-pressed="false">Hold for Twin comb <kbd>C</kbd></button>
+ </div>
+</section>
+<section class="parameters panel" aria-label="Resonator controls">
+ <div class="bar"><h2>Shared controls</h2>
+  <div class="pick"><select id="route" aria-label="Resonator routing"><option>Parallel</option><option>Series</option><option>Cross-feed</option></select></div>
+  <button id="reset">Reset</button>
+ </div>
+ <div id="controls" class="controls"></div>
+</section>
+<details>
+ <summary>What am I hearing?</summary>
+ <p><b>Try Noise tap → Return → One hit.</b> Compare the separate ticks in Twin comb with the continuous decay in Skin. For a sustained sound, play Water tower and hold C over Pressure. The two combs should sound close. Try high tuning and heavy damping to hear the refinement.</p>
+ <p><b>Signal path.</b> Each Forge source uses the real send from the named patch, including its note movement and CV. Dry is the signal before the resonators. Return isolates R1 + R2. Mix blends them at Wet, before downstream distortion, Tone, sub and the final VCA. BAMBAM punch and Noise tap feed the resonators directly. One hit retriggers a single root note. Play loop restores the pattern.</p>
+ <p><b>Shared controls.</b> A source change recalls its settings. Switching models keeps them. Regen sets feedback in the delays, decay in Skin and Plate, and focus in Pressure. Negative values change the emphasis of the non-delay models. R2 is tuned relative to R1. Series feeds R1 into R2 before the R1 fader. Cross-feed couples the two banks.</p>
+ <p><b>Level match.</b> First the return is balanced against Twin comb in the mix. Then the monitor targets the same K-weighted RMS across clips, subject to peak headroom. Short transients can stay quieter. Switch it off for fixed gain with peak protection. WAV follows the monitor and ignores the listening volume.</p>
+ <p><b>Graph.</b> Both curves show the isolated return from a single test impulse at the patch root with CV frozen. Each is scaled to its own peak. The spectrum shows relative level in dB. The waveform above follows the current monitor.</p>
+</details>
+</main>
+<script id="engine" type="text/plain">/* ENGINE */</script>
+<script>
+const sources=/* SOURCES */;
+/* PLAYER */
+</script>
+</body>
+</html>

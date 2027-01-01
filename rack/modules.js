@@ -1790,6 +1790,7 @@ window.RACK_CATALOGUE = {
         "forge",
         "forge-wavetables",
         "forge-modulation",
+        "forge-resonators",
         "patch-book"
       ]
     }
@@ -2300,6 +2301,16 @@ window.RACK_CATALOGUE = {
         "forge"
       ],
       "preview": "previews/forge-modulation.webp"
+    },
+    {
+      "id": "forge-resonators",
+      "title": "Forge · Resonator lab",
+      "subject": "voices",
+      "href": "prototypes/voices/forge-resonators.html",
+      "modules": [
+        "forge"
+      ],
+      "preview": "previews/forge-resonators.webp"
     },
     {
       "id": "chimere",

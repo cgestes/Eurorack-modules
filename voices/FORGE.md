@@ -199,6 +199,8 @@ To isolate the effect of the switches, open [Split pulse with different wiring](
 
 **RES** changes the delay connections. The Ring tap hears the Wet blend. **DRIVE** moves saturation. The output filters and the Self PM tap always follow.
 
+**Compare resonators.** Open the [resonator lab](prototypes/forge-resonators.html) and play **Water tower** on **Return**. Hold **C** for the current twin comb and release to hear **Skin**. Try **Steam pipe** with **Plate**, then **Split pulse** with **Pressure**. The lab replays the same send and CV through each design. Its Mix tap sits before Tone and the output stages. These alternatives are listening experiments. The 54 HP player still uses both original delays.
+
 **Try Fold pair.** Open [153](prototypes/forge.html#153), turn PLAY 4 and compare Ring, Diff and Fold. The folder acts on the average of the two shaped waveforms, driven from 1× to 6×. Its output has a dedicated AB VCA and fader. Direct A, direct B and Sub stay independent. The former A × B level and Add/Fade control now work in all three modes. For the isolated operator, choose AB in Monitor.
 
 **Sweep the filter.** In VCF, the three shared pots sweep 50 Hz–12 kHz, Q 0.58–8.74 and low pass through band pass to high pass. Switch back to EQ to hear the same positions and CV as centre, spacing and gain. This is one switchable stage. The clean sub skips it.
