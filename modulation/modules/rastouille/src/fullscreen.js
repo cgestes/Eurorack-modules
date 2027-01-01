@@ -216,8 +216,8 @@ function fullscreenPlayer(){
      e.setAttribute('fill',selected()===i?GOLD:WHITE);
    }
  }
- // Transparent targets sit over the actual Pico framebuffer. A mode and its
- // variation are both provisional until the encoder (or Apply) is pressed.
+ // Transparent targets sit over the actual Pico framebuffer. Modes and
+ // variations switch immediately on turn or tap, with no auto-cancel.
  function showTiles(){
    const row=read(0,30),mode=read(0,31),shape=read(0,32);
    const page=read(0,37),cursor=read(0,38),count=read(0,39);
@@ -237,10 +237,12 @@ function fullscreenPlayer(){
    $('#minusKey').hidden=$('#plusKey').hidden=!editing||!!tapping;
    $('#mirrorPush').textContent=field()<0?'Menu':'Push EDIT';
    if(!picking)return;
-   $('#cancelPick').textContent=row?'Cancel':tapping||page===2&&!editing?'Back':'Overview';
-   $('#mirrorPush').textContent=$('#applyPick').textContent=row?'Apply':tapping?'Tap':editing?'Done':
+   $('#cancelPick').textContent=row?'Overview':tapping||page===2&&!editing?'Back':'Overview';
+   const rowNext=mode===2?'Loop':mode===4?'Capture':'Shape';
+   $('#mirrorPush').textContent=$('#applyPick').textContent=row===1?rowNext:row===2?'Done':tapping?'Tap':editing?'Done':
      page===2&&!cursor?(read(selected(),15)?'Switch off':'Switch on'):menuLabel(cursor)==='BACK'?'Back':'Open';
    $('#modeTiles').hidden=$('#shapeTiles').hidden=!row;
+   $('#shapeTiles').classList.toggle('carousel',!!row&&mode===2);
    $('#menuTiles').hidden=cursor<0;
    $('#tiles').setAttribute('aria-label',row?'Choose a mode and variation':page===2?'Quantizer settings':'Channel menu');
    function targets(id,items,chosen,action){

@@ -16,11 +16,14 @@ struct Trace {
     }
 };
 struct Snapshot {
-    static constexpr int LiveShape = -3; // Held channel + EDIT, no pending change.
+    static constexpr int LiveShape = -3; // Held channel + EDIT, live variation.
+    enum Notice { NoNotice, NoticeUnlinked, NoticeRouted, NoticeLinked };
     Trace traces[4];
     Controls controls[4];
     int division[4] = {-1,-1,-1,-1};
     unsigned duration[4] = {};
+    unsigned pingInterval[4] = {};
+    bool pingArmed[4] = {};
     float firstPeak[4] = {};
     int notes[4] = {-128,-128,-128,-128};
     float pitchIn[4] = {};
@@ -37,6 +40,8 @@ struct Snapshot {
         bool active=c.mode==v.last && c.resetOnly==v.resetting;
         division[i] = !active ? -1 : c.mode==Ping ? v.ping.slot : v.period ? v.division : -1;
         duration[i] = active && c.mode==Ping ? v.ping.duration() : 0;
+        pingInterval[i] = active && c.mode==Ping ? v.ping.interval : 0;
+        pingArmed[i] = active && c.mode==Ping && v.ping.armed;
         position[i]=-1;
         if (active && c.mode==Wave) {
             position[i]=v.phase/full;
@@ -56,6 +61,9 @@ struct Snapshot {
     }
     int focus = -1, knob = -1;
     bool pinned = false;
+    int holding = -1;
+    unsigned holdMs = 0;
+    int notice = NoNotice;
     Editor editor;
     void meta(int i, const Controls &c, const Voice &v) {
         controls[i] = c;
@@ -86,7 +94,11 @@ inline const uint8_t *glyph(char ch) {
     if (ch >= '0' && ch <= '9') return font[ch-'0'];
     if (ch >= 'A' && ch <= 'Z') return font[ch-'A'+10];
     static constexpr uint8_t sharp[]={20,127,20,127,20};
+    static constexpr uint8_t colon[]={0,54,54,0,0};
+    static constexpr uint8_t leftArrow[]={8,28,42,8,8};
     if(ch=='#') return sharp;
+    if(ch==':') return colon;
+    if(ch=='<') return leftArrow;
     const char marks[] = "/x-+.%>msz";
     int k = 0;
     while (marks[k] && ch != marks[k]) ++k;
@@ -95,10 +107,10 @@ inline const uint8_t *glyph(char ch) {
 
 // No heap, format library or floating point printf in the display task.
 struct Label {
-    char text[24] = {};
+    char text[32] = {};
     int n = 0;
     Label &put(char c) {
-        if (n < 23) { text[n++] = c; text[n] = 0; }
+        if (n < 31) { text[n++] = c; text[n] = 0; }
         return *this;
     }
     Label &add(const char *s) { while (*s) put(*s++); return *this; }
@@ -185,9 +197,10 @@ struct Screen {
             for (int col=x; col<x+w; ++col)
                 pixels[row*width+col] = color;
     }
-    void text(int x, int y, const char *s, int size, uint16_t color, int glyphHeight=0) {
+    void text(int x, int y, const char *s, int size, uint16_t color, int glyphHeight=0, int step=0) {
         if (!glyphHeight) glyphHeight=7*size;
-        for (; *s; ++s,x+=6*size) {
+        if (!step) step=6*size;
+        for (; *s; ++s,x+=step) {
             const uint8_t *mask = glyph(*s);
             for (int col=0; col<5; ++col)
                 for (int row=0; row<7; ++row) {
@@ -201,8 +214,8 @@ struct Screen {
     void right(int end, int y, const Label &line, int size, uint16_t color, int glyphHeight=0) {
         text(end-(line.n*6-1)*size,y,line.text,size,color,glyphHeight);
     }
-    void graph(int i, int x, int center, int scale, int range, uint16_t color) {
-        rect(x,center,columns*scale,1,rgb(0x314047));
+    void graph(int i, int x, int center, int scale, int range, uint16_t color, int baseline=-1) {
+        rect(x,baseline<0 ? center : baseline,columns*scale,1,rgb(0x314047));
         for (int grid=0; grid<columns; grid+=25)
             for (int y=center-range; y<=center+range; y+=5)
                 rect(x+grid*scale,y,1,1,rgb(0x2b4146));
@@ -360,15 +373,25 @@ struct Screen {
         osc.from=-.8f; osc.to=.9f;
         env.skew=.92f; env.weight=.64f;
         const int steps[]={4,14,7,18,11,3,13};
+        const int freeSteps[]={6,17,3,14,18,5,12,2,15,9};
         int previous=0;
         for (int k=0;k<w;k++) {
             float t=float(k)/w;
             int h;
             if (mode==Random) {
-                const int count=index ? index : 7;
-                h=steps[(k*count/w)%7];
+                if (!index) h=freeSteps[(k*10/w)%10];
+                else h=steps[(k*index/w)%7];
             }
-            else if (mode==Processor) h=index ? 2+5*(k*4/w) : int(2+16*t);
+            else if (mode==Processor) {
+                if (index) {
+                    // Crisp staircase sample-and-hold.
+                    const int sh[]={3,13,18,7,11};
+                    h=sh[(k*5/w)%5];
+                } else {
+                    // Smooth rising and falling slew contour.
+                    h=t<.5f ? int(2+16*(2*t)*(2-2*t)) : int(18-16*(2*t-1)*(2*t-1));
+                }
+            }
             else if (mode==Wave) {
                 float val=osc.tick(t,.33333f,0,bank,false);
                 h=int(10+9*val);
@@ -381,8 +404,8 @@ struct Screen {
             previous=h;
         }
     }
-    // Each row has one selection. The filled tab is the encoder's row,
-    // the outline is the choice that will stay when turning the encoder.
+    // Each row highlights the live selection. The filled tab is the encoder's
+    // active row; the outline shows the live setting in the other row.
     void tab(int x,int y,int w,const char *label,Mode mode,int index,bool chosen,bool focus) {
         const auto color=colors[mode];
         const bool solid=chosen && focus, thumb=index>=0;
@@ -390,48 +413,63 @@ struct Screen {
         rect(x,y,w,h,chosen ? color : rgb(0x132229));
         if (chosen && !focus) rect(x+2,y+2,w-4,h-4,ink);
         if (thumb) icon(x+6,y+3,w-12,mode,index,solid ? ink : color);
-        center(x+w/2,y+(thumb?19:6),label,2,solid ? ink : !thumb || chosen ? color : white);
+        int n=0;
+        while (label[n]) ++n;
+        int step=(w<=50 && n>=4) ? 11 : 12;
+        int textW=n ? (n-1)*step+10 : 0;
+        text(x+(w-textW)/2,y+(thumb?19:6),label,2,solid ? ink : !thumb || chosen ? color : white,0,step);
+    }
+    static const char *knobHint(const Controls &c) {
+        if (c.mode==Wave) return "R:SPD S:WAVE";
+        if (c.mode==Envelope) return c.model() ? "R:LEN S:PEAK" : "R:ATK S:DCY";
+        if (c.mode==Random) return "R:SPD S:GLID";
+        if (c.mode==Ping) return "R:DIV S:PEAK";
+        return c.pitch.scale ? "R:GLID S:SHFT" : "R:RISE S:FALL";
     }
     void drawPicker(const Snapshot &s, bool live=false) {
-        auto p=s.editor.picker;
         int i=s.editor.selected;
-        Controls c=s.controls[i];
-        if (live) {
-            p.chooseMode(c.mode,c);
-            p.row=Picker::Shapes;
-        } else {
-            // Use each mode's own settings. Nothing is written to the voices.
-            p.setVariation(c);
-            if (p.mode!=s.controls[i].mode && !(i && isEnvelope(p.mode) && isEnvelope(s.controls[i-1].mode)))
-                c.link=Jack;
-        }
+        const Controls &c=s.controls[i];
         auto color=colors[c.mode];
-        const bool top=p.row==Picker::Modes;
+        const bool top=!live && s.editor.picker.row==Picker::Modes;
+        const int shape=Picker::currentShape(c);
         for (int k=0;k<ModeCount;k++)
-            tab(11+k*60,13,58,modes[k],Mode(k),-1,k==p.mode,top);
-        Label key;
+            tab(11+k*60,13,58,modes[k],Mode(k),-1,k==c.mode,top);
+        Label key,status;
         if (live) key.add("RELEASE TO EXIT");
-        else key.add("TAP ").number(i+1).add(" FOR ").add(top ? p.rowName() : "MODE");
+        else if (top) key.add("PUSH:").add(Picker::rowName(c.mode)).add("  HOLD:HOME");
+        else key.add("PUSH:DONE  TAP ").number(i+1).add(":MODE");
         text(12,3,key.text,1,gray);
-        Label purpose;
-        right(308,3,purpose.add(c.mode==Processor ? "EXAMPLE   GREY INPUT" :
-             c.mode==Random ? "EXAMPLE" : live ? "SHAPE" : "PREVIEW"),1,gray);
-        Label choice;
+        if (s.notice==Snapshot::NoticeUnlinked) {
+            right(308,3,status.add("LINK CLEARED"),1,colors[Random]);
+        } else if (c.pitch.scale) {
+            right(308,3,status.add("Q ").add(noteNames[c.pitch.root]).put(' ').add(scaleNames[c.pitch.scale]),1,color);
+        } else {
+            right(308,3,status.add(live ? "LIVE SHAPE" : c.mode==Processor ? "LIVE  GREY INPUT" : "LIVE"),1,live ? gray : color);
+        }
+        Label choice,knobs;
         choice.number(i+1).put(' ').add(variation(c).text);
         text(12,44,choice.text,2,color);
-        Label apply;
-        right(308,44,apply.add(live?"LIVE":"PUSH APPLY"),2,white);
-        curve(s,i,c,62,46,!live);
+        right(308,44,knobs.add(knobHint(c)),2,white);
+        curve(s,i,c,62,46,false);
         center(160,113,action(c),2,white);
-        int count=c.mode==Random ? 5 : p.options(), step=300/count;
-        for (int k=0;k<count;k++) {
-            int pos=c.mode==Random ? wrap(p.shape+k-2,p.options()) : k;
-            Label label;
-            if (c.mode==Random) {
+        const int total=Picker::options(c.mode);
+        if (c.mode==Random) {
+            text(3,146,"<",1,gray);
+            text(311,146,">",1,gray);
+            for (int k=0;k<5;k++) {
+                int pos=wrap(shape+k-2,total);
+                Label label;
                 if (pos) label.number(pos); else label.add("FREE");
-            } else if (c.mode==Processor) label.add(pos ? "HOLD" : "LIVE");
-            else label.add(pos ? (c.mode==Wave ? oscShort : envShort)[pos] : "STD");
-            tab(11+k*step,132,step-2,label.text,c.mode,pos,pos==p.shape,!top);
+                tab(15+k*58,132,56,label.text,c.mode,pos,pos==shape,!top);
+            }
+        } else {
+            const int step=300/total, gap=total==shapeCount ? 1 : 2, left=total==shapeCount ? 10 : 11;
+            for (int k=0;k<total;k++) {
+                Label label;
+                if (c.mode==Processor) label.add(k ? "HOLD" : "LIVE");
+                else label.add(k ? (c.mode==Wave ? oscShort : envShort)[k] : "CLS");
+                tab(left+k*step,132,step-gap,label.text,c.mode,k,k==shape,!top);
+            }
         }
     }
     static constexpr const char *target[] = {"RATE","SHAPE","LEVEL"};
@@ -473,7 +511,7 @@ struct Screen {
             if(k==q.root) rect(x,125,21,3,color);
         }
         switch(field) {
-        case QEnable: detail.add(q.scale ? "LEFT OFF   PUSH SCALE" : "Q OFF   RIGHT ON");break;
+        case QEnable: detail.add(q.scale ? "LEFT OFF   PUSH SCALE" : "Q OFF   PUSH/RIGHT ON");break;
         case QScale: detail.add("SCALE  ").add(scaleNames[q.scale]);break;
         case QRoot: detail.add("ROOT  ").add(noteNames[q.root]);break;
         case QOctave: detail.add("OCTAVE  ").signedNumber(q.octave);break;
@@ -571,7 +609,7 @@ struct Screen {
         int source=sourceFor(i,c);
         if (field==-1) {
             int amount=c.bank().value();
-            if (!c.model()) value.add("STANDARD");
+            if (!c.model()) return fieldValue(s,i,Performance);
             else if (isEnvelope(c.mode) && c.model()==Ratchet) value.number(repeats(amount)).add(" HITS");
             else if (c.mode==Wave && c.model()==Steps) {
                 if (amount) value.number(levels(amount)).add(" LEVELS");
@@ -667,7 +705,7 @@ struct Screen {
     void setting(const Snapshot &s,int i,int field) {
         const auto &c=s.controls[i];
         auto color=colors[c.mode];
-        const char *title=field<0?c.modelName():fieldName(c,field);
+        const char *title=field<0 ? (c.model() ? c.modelName() : fieldName(c,Performance)) : fieldName(c,field);
         Label value=fieldValue(s,i,field);
         rect(11,127,298,32,color);
         text(17,132,title,3,ink);
@@ -687,20 +725,28 @@ struct Screen {
         if (e.field>=QEnable) { drawPitch(s,i,e.field); return; }
         auto color=colors[c.mode];
         Label key,hint,voltage;
-        if (e.tapping) key.add("TURN TO EXIT");
-        else if (e.menu!=NoMenu) key.add("PUSH FOR MENU");
-        else if (e.field>=0) {
-            int next=e.field+1;
-            if (next==Variation && !c.hasShapes()) ++next;
-            key.add("PUSH  ").add(fieldName(c,next<=lastField(s.controls,i)?next:-1));
-        } else if (s.pinned) key.add("PUSH EDIT FOR MENU");
-        else key.add("TAP ").number(i+1).add(" TO FOCUS");
-        text(12,3,key.text,1,gray);
-        if (c.mode==Processor) hint.add("EXAMPLE   GREY INPUT");
-        else if (c.mode==Random) hint.add("EXAMPLE");
-        else if (c.pitch.scale) hint.add("Q  ").add(noteNames[c.pitch.root]).put(' ').add(scaleNames[c.pitch.scale]);
-        else if (e.field>=0 || s.pinned) hint.add("HOLD EDIT FOR HOME");
-        right(308,3,hint,1,gray);
+        if (s.holding==i && s.holdMs>=500) {
+            rect(10,1,300,11,color);
+            center(160,3,"RELEASE FOR QUANTIZER",1,ink);
+        } else if (s.holding==i && s.holdMs>=80) {
+            rect(12,0,int(296*s.holdMs/500),2,color);
+            text(12,3,"HOLD: QUANTIZER   +EDIT: MUTE",1,gray);
+        } else {
+            if (e.tapping) key.add("TURN TO EXIT");
+            else if (e.menu!=NoMenu) key.add("PUSH FOR MENU");
+            else if (e.field>=0) {
+                int next=e.field+1;
+                if (next==Variation && !c.hasShapes()) ++next;
+                key.add("PUSH  ").add(fieldName(c,next<=lastField(s.controls,i)?next:-1));
+            } else if (s.pinned) key.add("PUSH:MENU  TAP ").number(i+1).add(":MODE");
+            else key.add("TAP ").number(i+1).add(" TO FOCUS");
+            text(12,3,key.text,1,gray);
+            if (c.pitch.scale) hint.add("Q ").add(noteNames[c.pitch.root]).put(' ').add(scaleNames[c.pitch.scale]);
+            else if (c.mode==Processor) hint.add("GREY INPUT");
+            else if (c.mode==Random) hint.add("EXAMPLE");
+            else if (e.field>=0 || s.pinned) hint.add("HOLD EDIT HOME");
+            right(308,3,hint,1,c.pitch.scale ? color : gray);
+        }
 
         rect(11,14,22,21,color);
         char id[]={char('1'+i),0};
@@ -709,6 +755,7 @@ struct Screen {
         Label shape=variation(c);
         text(41+12*(c.mode==Ping?5:c.mode==Envelope || c.mode==Processor?3:4),17,shape.text,2,white);
         if (c.muted) voltage.add("MUTE");
+        else if (c.pitch.scale) voltage.pitch(s.notes[i]).put(' ').volts(s.traces[i].last);
         else voltage.volts(s.traces[i].last);
         right(308,17,voltage,2,c.muted ? colors[Envelope] : white);
         bool pair=c.mode==Ping && i<3 && s.controls[i+1].link!=Jack &&
@@ -724,8 +771,27 @@ struct Screen {
         } else curve(s,i,c,40,58,false);
 
         Label detail;
-        if (e.tapping) detail.add("TAP EDIT   TURN TO EXIT");
-        else if (pair) detail.add("PEAK ").number(int(s.firstPeak[i]*100+.5f)).add("%   ")
+        uint16_t detailColor=white;
+        if (e.tapping) {
+            if (s.pingInterval[i]) {
+                unsigned bpm=(60*sampleRate+s.pingInterval[i]/2)/s.pingInterval[i];
+                detail.number(bpm).add(" BPM  ").number((s.pingInterval[i]+4)/8).add("ms");
+                detailColor=color;
+            } else if (s.pingArmed[i]) {
+                detail.add("TAP 1/2   TAP AGAIN");
+                detailColor=color;
+            } else detail.add("TAP EDIT   TURN TO EXIT");
+        } else if (s.notice==Snapshot::NoticeRouted) {
+            int source=sourceFor(i,c);
+            if (c.mode==Processor) detail.add("INPUT  CV ").number(source+1);
+            else detail.add("CV").number(source+1).add(" > ").add(target[c.target]).put(' ').signedNumber(c.amount).put('%');
+            detailColor=color;
+        } else if (s.notice==Snapshot::NoticeLinked) {
+            detail.add(c.mode==Ping ? "START  " : "LINK  ");
+            if (c.link==Jack) detail.add(c.mode==Ping ? "CYCLE" : "JACK");
+            else detail.number(i).add(c.link==EndRise ? " EOR" : " EOF");
+            detailColor=color;
+        } else if (pair) detail.add("PEAK ").number(int(s.firstPeak[i]*100+.5f)).add("%   ")
                              .number(int(s.firstPeak[i]*s.duration[i]/8+.5f)).add("ms");
         else if ((e.field>=Source && e.field<=Depth) || (s.knob>=0 && s.knob<=2)) {
             int source=sourceFor(i,c);
@@ -736,7 +802,7 @@ struct Screen {
             if (!s.duration[i]) detail.add("WAITING FOR TWO CLOCKS");
             else detail.add(c.link==Jack?"CYCLE ":"SHOT ").number((s.duration[i]+4)/8).add("ms");
         } else detail.add(action(c));
-        center(160,105,detail.text,2,white);
+        center(160,105,detail.text,2,detailColor);
         if (e.field>=0 || s.knob==-2) setting(s,i,e.field);
         else parameters(s,i);
     }
@@ -755,8 +821,10 @@ struct Screen {
                 if (i) rect(14,y,292,1,rgb(0x26373e));
                 rect(18,y+8,25,28,flash[i]?white:color);
                 text(23,y+11,id,3,ink);
-                if (i==s.editor.selected)
+                if (i==s.editor.selected) {
+                    rect(2,y+6,3,31,color);
                     for (int k=0;k<6;++k) rect(8+k,y+15+k,1,13-2*k,white);
+                }
                 if (c.muted) {
                     rect(18,y+8,25,28,rgb(0x334049));
                     text(23,y+11,id,3,gray);
@@ -780,7 +848,7 @@ struct Screen {
                 }
                 if (c.wideModulation()) text(49,y+33,"+/-10V",1,color);
                 if (c.pitch.scale) text(240,y+5,"Q",1,color);
-                graph(i,117,y+21,1,15,color);
+                graph(i,117,y+21,1,15,color,tenVolt(c.mode) ? y+36 : y+21);
                 auto time = c.pitch.scale ? Label{}.pitch(s.notes[i]) : pace(c,s.division[i]);
                 int size = time.n>3 ? 2 : 3;
                 text(301-(time.n*6-1)*size,y+11,time.text,size,white,21);

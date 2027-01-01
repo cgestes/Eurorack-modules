@@ -14,10 +14,10 @@ static void checkCurves() {
     auto &p=s.editor.picker;
     static uint16_t before[46][296];
     for (int m=0;m<ModeCount;m++) {
-        p.chooseMode(Mode(m),c);
+        Picker::setMode(s.controls,0,Mode(m));
         p.row=Picker::Shapes;
-        for (int option=0;option<p.options();option++) {
-            p.shape=option;
+        for (int option=0;option<Picker::options(Mode(m));option++) {
+            Picker::setShape(c,option);
             panel.draw(s);
             int change=0,columnsDrawn=0;
             for (int x=0;x<296;x++) {
@@ -31,9 +31,9 @@ static void checkCurves() {
                 columnsDrawn+=found;
             }
             assert(columnsDrawn==296 && change>50);
-            assert(c.mode==Wave && c.model()==Basic && !c.loop && !c.hold);
         }
     }
+    c={{.5f,.33f,.5f},0,Wave,Rate};
     // A silent, untriggered AD still has a visible attack and decay. The
     // projected peak follows SHAPE, independent of the history buffer.
     s.editor.home();
@@ -112,9 +112,12 @@ int main() {
     poll(20,0);
     assert(monitor.editor.picker.row==Picker::Modes);
     turnEncoder(press,c,monitor,1);
-    assert(c[0].mode==Envelope && c[1].link==EndFall);
-    monitor.click(c);
     assert(c[0].mode==Random && c[1].link==Jack);
+    monitor.click(c);
+    assert(monitor.editor.picker.row==Picker::Shapes);
+    monitor.click(c);
+    assert(!monitor.editor.picker.row && monitor.pinned);
+    monitor.home();
     c[2].cv=5;
     poll(1700,0);
     assert(monitor.channel==-1);

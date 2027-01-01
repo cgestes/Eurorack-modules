@@ -114,18 +114,28 @@ static void display() {
             lcd::screen.draw(s);
 #endif
         if (!(flags & 2) || flags & 4) {
-            lcd::screen.rect(0, 0, 320, 13, ink);
-            const char *muted="MUTED   HOLD EDIT TO ARM";
+            const char *msg = !(flags & 1) ? "WAIT SPI"
+                            : flags & 4    ? (flags & 2 ? "LIVE   LATE   CHECK TIMING"
+                                                        : "MUTED   LATE   CHECK TIMING")
+                                           : "MUTED   HOLD EDIT TO ARM";
 #ifndef METER
-            if (s.pinned || s.editor.inMenu())
-                muted="MUTED   HOLD EDIT FOR HOME";
+            const bool overview = !s.pinned && !s.editor.inMenu() && s.focus < 0;
+            if (!overview) {
+                if (!(flags & 4) && (flags & 1))
+                    msg = "MUTED   HOLD EDIT FOR HOME";
+                lcd::screen.rect(0, 0, 320, 12, ink);
+                lcd::screen.text(4, 3, msg, 1, flags & 4 ? colors[Envelope] : colors[Random]);
+            } else {
+                // On the 4-channel overview, draw a centred banner instead of
+                // cropping channel 1's badge and trace at the top edge.
+                lcd::screen.rect(18, 72, 284, 28, flags & 4 ? colors[Envelope] : colors[Random]);
+                lcd::screen.rect(20, 74, 280, 24, ink);
+                lcd::screen.center(160, 82, msg, 1, white);
+            }
+#else
+            lcd::screen.rect(0, 0, 320, 13, ink);
+            lcd::screen.text(4, 3, msg, 1, white);
 #endif
-            lcd::screen.text(4, 3,
-                             !(flags & 1) ? "WAIT SPI"
-                             : flags & 4  ? (flags & 2 ? "LIVE   LATE   CHECK TIMING"
-                                                       : "MUTED   LATE   CHECK TIMING")
-                                          : muted,
-                             1, white);
         }
         lcd::send();
         if (first) {

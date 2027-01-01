@@ -104,7 +104,9 @@ static void checkMenu(int i, Mode mode) {
     r.click();
     assert(e.browsing() && e.cursor==2);
     r.turn(-2); r.click();
-    assert(e.picker.row==Picker::Modes && e.picker.mode==mode);
+    assert(e.picker.row==Picker::Modes && c.mode==mode);
+    r.click();
+    assert(e.picker.row==Picker::Shapes);
     r.click(); r.click();
     assert(e.menu==ChannelMenu);
     r.scan(1000,0,true); r.scan(50);
@@ -125,39 +127,40 @@ static void checkMode(int i, Mode mode) {
     assert(e.field==QEnable && e.selected==i);
     r.turn(-1);
     assert(!c.pitch.scale);
-    r.turn(1);
-    assert(c.pitch.scale==Minor && c.pitch.root==7);
     r.click();
-    assert(e.field==QScale);
+    assert(c.pitch.scale==Minor && c.pitch.root==7 && e.field==QScale);
     r.scan(1000,0,true);
     r.scan(50);
     assert(e.field==-1 && s.arm.armed);
     c.pitch.scale=Bypass;
     r.tap(i);
-    assert(!p.row && e.selected==i);
+    assert(!p.row && e.selected==i && s.monitor.pinned);
     r.scan(1900); // No timed double-click window.
     r.tap(i);
-    assert(p.row==Picker::Modes && p.mode==mode);
+    assert(p.row==Picker::Modes && c.mode==mode);
     r.turn(1);
-    assert(p.mode==Mode((mode+1)%ModeCount) && c.mode==mode);
-    r.scan(6100);
-    assert(!p.row && c.mode==mode);
-    r.tap(i); r.tap(i);
-    r.tap(i);
+    assert(c.mode==Mode((mode+1)%ModeCount));
+    r.scan(10000); // No auto-cancel in the picker.
+    assert(p.row==Picker::Modes && c.mode==Mode((mode+1)%ModeCount));
+    r.turn(-1);
+    assert(c.mode==mode);
+    r.click();
     assert(p.row==Picker::Shapes);
-    const int initial=p.shape;
-    for (int n=0;n<p.options();n++) {
+    const int initial=Picker::currentShape(c);
+    for (int n=0;n<Picker::options(mode);n++) {
         r.turn(1);
         s.monitor.report(s.block);
         lcd.draw(s.block);
     }
-    assert(p.shape==initial);
+    assert(Picker::currentShape(c)==initial);
     r.turn(1);
-    const int choice=p.shape;
+    const int choice=Picker::currentShape(c);
     r.tap(i);
-    assert(p.row==Picker::Modes && p.shape==choice);
+    assert(p.row==Picker::Modes && Picker::currentShape(c)==choice);
     r.click();
-    assert(!p.row && c.mode==mode);
+    assert(p.row==Picker::Shapes);
+    r.click();
+    assert(!p.row && c.mode==mode && s.monitor.pinned);
     assert(choice==(mode==Random ? c.loop : mode==Processor ? int(c.hold) : c.model()));
     r.scan(100,1u<<i);
     r.turn(-1);
@@ -194,26 +197,42 @@ int main() {
     auto &c=s.block.controls[0];
     c.pot[Level]=1;
     s.arm.armed=true;
-    r.tap(0); r.tap(0); r.turn(Envelope); r.tap(0); r.turn(Bounce);
-    assert(c.mode==Wave && c.ad.index==Plain);
-    r.click();
+    r.tap(0); r.tap(0); r.turn(Envelope);
+    assert(c.mode==Envelope && c.ad.index==Plain);
+    r.click(); // Step Mode -> Shape with one hand.
+    assert(s.monitor.editor.picker.row==Picker::Shapes);
+    r.turn(Bounce);
     assert(c.mode==Envelope && c.model()==Bounce);
+    r.click(); // Push again -> Done (pinned channel view).
+    assert(!s.monitor.editor.picker.row && s.monitor.pinned);
     r.scan(10000);
     s.monitor.report(s.block);
     assert(s.block.pinned && s.block.focus==0);
-    r.tap(0); r.turn(-1); r.click();
+    r.tap(0); r.turn(-1);
     assert(c.mode==Wave && c.model()==Basic && c.ad.index==Bounce);
+    r.click(); r.click();
+    assert(!s.monitor.editor.picker.row && s.monitor.pinned);
     r.scan(1100,0,true); r.scan(50);
     assert(!s.monitor.pinned && s.arm.armed);
     r.tap(0); r.tap(0); r.turn(1);
+    assert(c.mode==Envelope);
     r.scan(1100,0,true); r.scan(50);
-    assert(!s.monitor.editor.picker.row && s.arm.armed && c.mode==Wave);
+    assert(!s.monitor.editor.picker.row && s.arm.armed && c.mode==Envelope);
+    // Hold-for-Q shows ready progress at 500 ms before release.
+    r.scan(560,1u);
+    s.monitor.report(s.block);
+    assert(s.block.holding==0 && s.block.holdMs==500);
+    lcd.draw(s.block);
+    r.scan(65);
+    assert(s.monitor.editor.field==QEnable);
+    r.scan(600,0,true); r.scan(50);
     // Mute does not pause or reset a lane.
+    c.mode=Wave;
     Voice reference(123);
     r.mute(0,false);
     for (int n=0;n<631;n++) { s.lane(0); reference.tick(c,false,false); }
     r.mute(0,true);
     s.lane(0);
     assert(s.previous[0]!=0 && s.previous[0]==reference.tick(c,false,false));
-    puts("PASS all keys and modes, menus, channel switching, picker, timeout, Q recall, both mute releases, DAC, EOR, phase, global hold guard");
+    puts("PASS all keys and modes, menus, channel switching, immediate picker, no timeout, Q recall, hold feedback, both mute releases, DAC, EOR, phase, global hold guard");
 }

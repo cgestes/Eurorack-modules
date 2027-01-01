@@ -102,6 +102,7 @@
 #tiles>div{display:flex;position:absolute;left:3.125%;width:93.75%}
 #modeTiles{top:4%;height:21%}
 #shapeTiles{top:75%;height:24%}
+#shapeTiles.carousel{left:4.6875%;width:90.625%}
 #tiles #menuTiles{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr);left:2.5%;width:95%;top:19%;height:79%}
 #stage #tiles button,.glass #tiles button{pointer-events:auto;flex:1;min-width:0;background:transparent;border:0;padding:0;cursor:pointer}
 #tiles button:hover{outline:2px solid white;outline-offset:-2px}

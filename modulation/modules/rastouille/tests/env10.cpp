@@ -149,12 +149,15 @@ static void wideRange() {
             editor.turn(b.controls,-1);
             assert(!c.wideModulation());
             editor.turn(b.controls,1);
-            s.monitor.edit(i,-1);
-            for (int n=0;n<80;++n) s.keys[i].poll(i,c,n%40<20,s.monitor);
+            s.monitor.focus(i);
+            for (int n=0;n<40;++n) s.keys[i].poll(i,c,n<20,s.monitor);
+            assert(s.monitor.editor.picker.row==Picker::Modes);
             turnEncoder(s.keys,b.controls,s.monitor,1);
-            assert(c.mode==mode && c.wide);
-            s.monitor.click(b.controls);
             assert(c.mode!=mode && !c.wide);
+            s.monitor.click(b.controls);
+            assert(s.monitor.editor.picker.row==Picker::Shapes);
+            s.monitor.click(b.controls);
+            assert(!s.monitor.editor.picker.row);
             b.traces[i]={};
         }
     }

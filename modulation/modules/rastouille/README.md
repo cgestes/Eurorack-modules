@@ -15,14 +15,14 @@
 Tap **Fullscreen** or turn a phone sideways. The knobs and jacks move beside the display in landscape. The patch keeps running. The mint corners ask the browser to hide its toolbars. Tap **More → Exit fullscreen** to return to the full editor. A link ending in `?fullscreen=1` starts in the panel view and `?fullscreen=0` keeps the editor on rotation.
 
 - Use the arrows beside the patch name to change patches. **Listen** plays the quantized channels at 1 V/oct. When no channel is quantized, the fullscreen player previews all four outputs at 5 V/oct to keep modulation audible. This changes only the preview oscillators. **Hold** freezes the engine and silences them.
-- Tap the LCD to enlarge it. The four channel keys and EDIT still work. Drag up or right to increase a value. **Mode / Shape** opens the same picker as the channel keys. Tap the drawings, then **Apply** or **Cancel**.
+- Tap the LCD to enlarge it. The four channel keys and EDIT still work. Drag up or right to increase a value. **Mode / Shape** opens the same immediate picker as the channel keys. Tap any mode or shape tile to switch live, then **Done** or **Overview**.
 - Tap **TR** to send a pulse or **CV** to reach that input. **Inputs** also sets clock divisions and routing. **Quantizer** opens the browser scale editor. **More** gives access to tempo, patch reset, shape variations and the X expander.
 
 ## Channel menu
 
 **Select a channel and press EDIT.** Turn to highlight a setting, press to open it, turn to adjust it and press to return to the same tile. Browsing leaves the sound alone. Hold EDIT for the overview. In the browser you can also tap the tiles.
 
-- **[Mode + Shape](../../prototypes/Rastouille.html?fullscreen=1&patch=0&channel=1&menu=channel)** opens the waveform picker. Preview your changes before applying them.
+- **[Mode + Shape](../../prototypes/Rastouille.html?fullscreen=1&patch=0&channel=1&menu=channel)** opens the immediate waveform picker. Modes and shapes switch live as you turn or tap, with no auto-cancel timeout.
 - **[Quantizer](../../prototypes/Rastouille.html?fullscreen=1&patch=7&channel=1&menu=quantizer)** is one click clockwise from Mode + Shape in all five modes. Its tile shows OFF or the root and scale. Press to open it, then press again to toggle it. Turn to Scale or Root to edit either while bypassed. Switching on recalls those settings.
 - **Compare channels** by tapping another number in either menu. Tap the current number to see its waveform. Back in the quantizer returns to the channel menu. Hold EDIT from either page to see all four outputs.
 
@@ -32,11 +32,11 @@ Tap **Fullscreen** or turn a phone sideways. The knobs and jacks move beside the
 
 **Tap a channel once to see its waveform.** The curve stays on screen as you work. Turn a pot to highlight its value or press EDIT for the channel menu. Hold EDIT to return to the four output traces. In the browser, Escape does the same.
 
-Tap the selected channel again to see all five modes. Turn EDIT to move across the top row. Tap the same channel to switch rows and turn EDIT to choose the variation. **Click EDIT once to apply both choices.** For example, choose AD, tap the channel again, turn to Bounce and click. The output keeps playing the old setting while you browse.
+Tap the selected channel again to see all five modes. Turn EDIT to switch modes immediately across the top row—the live curve, description and knob roles (`RATE` / `SHAPE`) update right away. **Push EDIT to step down to the Shape / Loop / Capture row**, turn EDIT to pick the variation live, and **push EDIT again when done** to return to the channel view. You can also tap the same channel key to toggle between the two rows, or hold EDIT to return to the overview.
 
-![Channel 1 with AD and Bounce selected before applying](images/Rastouille-picker.png)
+![Channel 1 switched immediately to AD Bounce with live knob roles](images/Rastouille-picker.png)
 
-The solid tile shows what the encoder changes. The outline shows the choice in the other row. LFO, AD and PING each offer six shapes. RND offers Free or a loop of 1–16 steps. CV offers Live or Hold. To cancel, hold EDIT, select another channel or leave the picker alone for six seconds.
+The solid tile shows the row EDIT currently changes; the outline shows the active choice in the other row. LFO, AD and PING each offer six shapes. RND offers Free or a loop of 1–16 steps. CV offers Live or Hold capture. The picker stays open until you press Done, hold EDIT or select another channel.
 
 ### Reading the waveform
 
@@ -56,7 +56,7 @@ The large graph shows the shape at full level, even when the channel is silent. 
 |---|---|
 | Hold a number and turn EDIT from the overview | Switch the variation live. Release the number and turn EDIT to adjust the amount on a non-Classic shape. |
 | Hold a number and click EDIT | Mute or unmute that channel. OUT and its internal CV feed go to zero, EOR stops and the LCD shows MUTE. The voice keeps running and envelope links keep their timing. |
-| Hold a number alone for half a second and release | Open the quantizer for that channel. Turn left for OFF and right for ON. ON restores the previous scale or starts chromatic. Push while on to edit the scale, then the root. |
+| Hold a number alone for half a second and release | Open the quantizer for that channel (the top bar highlights **RELEASE FOR QUANTIZER** once ready). Turn left for OFF; push or turn right for ON. ON restores the previous scale or starts chromatic. Push while on to edit the scale, then the root. |
 | Hold EDIT on a selected channel or in a menu | Return to the overview. Release before a separate global arm or mute. |
 | Hold EDIT alone from the overview for 0.8 seconds | Arm or mute all hardware outputs. Individual channel mutes survive this toggle. |
 

@@ -64,12 +64,15 @@ int main() {
     u.pot[Level]=1; u.hold=false; u.offset=0; u.pot[Shape]=u.pot[Rate]=0;
     routeInputs(c,jacks,out);
     assert(voice.tick(u,false)==-4);
-    m.edit(0,-1);
-    for (int n=0;n<200;n++) key.poll(0,u,n%100<50,m);
+    m.focus(0);
+    for (int n=0;n<100;n++) key.poll(0,u,n<50,m);
+    assert(m.editor.picker.row==Picker::Modes);
     m.rotate(c,1);
-    assert(m.editor.picker.mode==Wave && u.mode==Processor && sourceFor(0,u)==7);
-    m.click(c);
     assert(u.mode==Wave && u.target==Level && u.amount==-75 && sourceFor(0,u)==2);
+    m.click(c);
+    assert(m.editor.picker.row==Picker::Shapes);
+    m.click(c);
+    assert(!m.editor.picker.row && m.pinned);
     Snapshot s;
     for (int i=0;i<4;i++) {
         s.controls[i]=c[i]; s.controls[i].mode=Processor;

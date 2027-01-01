@@ -257,7 +257,7 @@ html.forgePanel,html.forgePanel body{margin:0;width:100%;height:100%;overflow:hi
 <div class="patch keys"><span></span><span>Trigger</span><span>Hit</span><span>Start</span><span>CV in</span><span style="text-align:right">CV route</span></div>
 <div id="matrix"></div>
 <div class="help" id="tip"></div>
-<div class="help"><b>EDIT</b> &nbsp; Press for the channel menu. Turn to highlight Mode + Shape, Quantizer or another setting. Press to open it. Hold EDIT to exit. Hold a number and click EDIT to mute or unmute.</div>
+<div class="help"><b>EDIT</b> &nbsp; Press for the channel menu, or tap a selected channel again for immediate Mode + Shape (push EDIT to step Mode → Shape → Done). Hold EDIT to exit. Hold a number and click EDIT to mute or unmute.</div>
 <div class="help"><b>Listen</b> &nbsp; Preview oscillators follow quantized outputs. 0 V is C3. Hold pauses playback and mutes the preview.</div>
 <div class="help"><b>Keys</b> &nbsp; Select with 1–4. Press Enter for the channel menu. Use arrows to choose, Enter to edit or return and Esc for the overview. Hold 1–4 and use arrows to change shape directly.</div>
 
@@ -330,8 +330,9 @@ function showSetting(){
  $('#encoder').setAttribute('aria-label',label+'. Arrow keys to turn, Enter to push, Escape to return.');
  const hint=menu===2&&cursor===0?'Press to switch '+(read(i,15)?'off':'on')+' · Turn to choose a setting':
    cursor>=0?'Turn to select · Push to open · Hold EDIT to exit':
-   read(0,35)?'Turn left for OFF or right for ON · Push for scale':
-   picking?'Turn to choose · Tap '+(i+1)+' to switch rows · Push to apply':
+   read(0,35)?'Turn left for OFF · Push or turn right for ON':
+   picking===1?'Turn to switch mode live · Push for '+(mode===2?'loop':mode===4?'capture':'shape')+' · Hold EDIT for overview':
+   picking===2?'Turn to switch live · Push when done · Tap '+(i+1)+' for mode':
    tapping?'Tap EDIT for tempo · Turn to exit':menu?'Turn to adjust · Press to return to menu':f>=0?'Turn to adjust · Push for next · Hold for home':
    read(0,36)?'Tap '+(i+1)+' for modes · Press EDIT for menu':'Press EDIT for the menu · Hold a channel and click EDIT to mute';
  if($('#status').textContent!==hint)$('#status').textContent=hint;
@@ -634,6 +635,38 @@ function attachEncoder(){
 }
 // Use the dominant axis, so an incidental diagonal movement does not double the turn.
 const travel=(dx,dy)=>Math.abs(dx)>Math.abs(dy)?dx:dy;
+function knobReading(i,j){
+ const v=channels[i].p[j],mode=read(i,3),q=!!read(i,15);
+ if(j===3)return ['MOD',signed(Math.round(200*v-100))+'%'];
+ if(j===2){
+   const lvl=read(i,12)/1000;
+   return mode===4?['Gain',signed(Math.round(100*lvl))+'%']:['Level',format(5*lvl,1)];
+ }
+ if(mode===4){
+   if(q)return j===0?['Glide',Math.round(500*v*v)+' ms/V']:['Shift',signed(Math.round(v*24)-12)+' st'];
+   const ms=v<.02?0:Math.round(2000*v*v);
+   return [j===0?'Rise':'Fall',ms+' ms'];
+ }
+ if(mode===1){
+   const len=8000*2**(-10*v),pk=read(i,11)/10000;
+   if(j===0){
+     const ms=Math.round(read(i,13)?len:len*pk);
+     return [read(i,13)?'Length':'Attack',ms<1000?ms+' ms':(ms/1000).toFixed(1)+' s'];
+   }
+   const total=8000*2**(-10*channels[i].p[0]);
+   const ms=Math.round(read(i,13)?total*pk:total*(1-pk));
+   return [read(i,13)?'Peak':'Decay',ms<1000?ms+' ms':(ms/1000).toFixed(1)+' s'];
+ }
+ if(mode===3){
+   const ping=['÷8','÷4','÷3','÷2','×1','×2','×3','×4','×8'];
+   return j===0?['Clock',ping[Math.min(8,Math.floor(v*9))]]:['Peak',Math.round(read(i,11)/100)+'%'];
+ }
+ if(j===0){
+   const hz=2**(10*v-6);
+   return ['Rate',hz<1?(1/hz).toFixed(1)+' s':hz<9.95?hz.toFixed(1)+' Hz':Math.round(hz)+' Hz'];
+ }
+ return [mode===2?'Glide':'Shape',Math.round(100*v)+'%'];
+}
 function attachKnob(el){
  const i=+el.dataset.i,j=+el.dataset.j;
  function change(f){
@@ -642,7 +675,8 @@ function attachKnob(el){
    if(j===3)sendX();else wasm.pot(i,j,c.p[j]);
    wasm.elapsed(1,keys);
    refresh();plot();
-   stage?.feedback(i,names[j],el.getAttribute('aria-valuetext'));
+   const [kName,kVal]=knobReading(i,j);
+   stage?.feedback(i,kName,kVal);
  }
  el.onpointerdown=e=>{
     e.preventDefault();el.setPointerCapture(e.pointerId);

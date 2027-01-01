@@ -22,9 +22,9 @@ The shared [driver](../../hardware/bench/protocol.h) identifies the converter be
 - Tap a number for the [waveform view](../../README.md#reading-the-waveform). It stays open while you adjust the pots and EDIT settings. The graph shows the shape at full level. Random and CV show examples. Read the actual output command in the corner or on the four overview traces.
 - Press EDIT for the [channel menu](../../README.md#channel-menu). Turn to highlight a tile. Press to edit, turn to adjust and press to return. Tap another channel to compare settings on the same page.
 - Quantizer is one detent clockwise from Mode + Shape. Press to open it, then press to toggle ON or OFF. Set the scale and root even while bypassed.
-- Tap the selected number again to open the [visual picker](../../README.md#choosing-a-mode-and-shape). Turn EDIT to browse. Tap the same number to alternate rows. Press EDIT to apply. Hold EDIT to cancel, or wait six seconds. The live shortcut is to hold the number and turn EDIT.
+- Tap the selected number again to open the [visual picker](../../README.md#choosing-a-mode-and-shape). Turn EDIT to switch modes live; push EDIT to step to the Shape / Loop / Capture row (or tap the same number to toggle rows), turn to choose live, and push EDIT again when done. There is no auto-cancel timeout; hold EDIT to return to the overview. The live shortcut is to hold the number and turn EDIT.
 - **Hold a number and click EDIT** to mute or restore just that lane. This requests 0 V at OUT and on its internal CV feed and silences EOR. Timing and links keep running.
-- Hold a number alone for half a second and release for the quantizer. Turn left to bypass or right to restore the scale. Push while enabled to edit the scale and root.
+- Hold a number alone for half a second and release for the quantizer (the display signals **RELEASE FOR QUANTIZER** once ready). Turn left to bypass, or push / turn right to restore the scale and edit scale and root.
 - In PING select TAP TEMPO in the channel menu. Tap EDIT twice and turn to return to the menu. Hold a number and move a pot for CV routing. Press adjacent envelope keys together to change the link.
 
 Presets belong to the browser. The module starts globally muted with no individual mutes or saved edits.

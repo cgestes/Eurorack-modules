@@ -148,17 +148,20 @@ void encode(int steps, int action) {
         if (e.menu==QuantizerMenu) e.open(ChannelMenu,1);
         else monitor.home();
     }
-    else if (action==3) monitor.browse(monitor.editor.selected,control[monitor.editor.selected]);
+    else if (action==3) monitor.browse(monitor.editor.selected);
     else if (action==4 || action==5) {
-        // A tap on an enlarged LCD picks an absolute position in the same draft.
+        // A tap on the LCD switches the live mode or variation immediately.
         auto &p=monitor.editor.picker;
         if (!p.row) return;
-        if (action==4) p.chooseMode(Mode(wrap(steps,ModeCount)),control[monitor.editor.selected]);
-        else {
+        int i=monitor.editor.selected;
+        if (action==4) {
+            if (Picker::setMode(control,i,Mode(wrap(steps,ModeCount))))
+                monitor.notify(Snapshot::NoticeUnlinked,2200);
+            p.row=Picker::Modes;
+        } else {
+            Picker::setShape(control[i],steps);
             p.row=Picker::Shapes;
-            p.shape=wrap(steps,p.options());
         }
-        monitor.editor.quickMs=6000;
     }
     else turnEncoder(buttons,control,monitor,steps);
     routeAll();
@@ -197,8 +200,8 @@ int state(int i, int key) {
         case 28: return x.selected(i);
         case 29: return int(x.contribution(i)*10000);
         case 30: return monitor.editor.picker.row;
-        case 31: return monitor.editor.picker.mode;
-        case 32: return monitor.editor.picker.shape;
+        case 31: return control[monitor.editor.selected].mode;
+        case 32: return Picker::currentShape(control[monitor.editor.selected]);
         case 33: return c.muted;
         case 34: return monitor.editor.tapping;
         case 35: return monitor.editor.field==QEnable;

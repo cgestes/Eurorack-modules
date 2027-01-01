@@ -8,12 +8,19 @@ struct Monitor {
     int channel = -1, knob = -1;
     unsigned remaining = 0;
     bool pinned = false;
+    int holding = -1;
+    unsigned holdMs = 0;
+    int notice = Snapshot::NoNotice;
+    unsigned noticeMs = 0;
     Editor editor;
+    void notify(int kind, unsigned ms=1800) { notice=kind; noticeMs=ms; }
     void home() {
         editor.home();
         pinned=false;
         channel = knob = -1;
         remaining = 0;
+        notice = Snapshot::NoNotice;
+        noticeMs = 0;
     }
     // Explicit selection stays on screen. Incidental pot motion still
     // returns to the four traces, and never opens a menu by itself.
@@ -34,7 +41,7 @@ struct Monitor {
         e.cursor=index;
         auto &q=channels[i].pitch;
         switch (list.item[index]) {
-        case PickMode: browse(i,channels[i]); break;
+        case PickMode: browse(i); break;
         case PickQuantizer: e.open(QuantizerMenu); break;
         case QEnable: q.setScale(q.scale ? Bypass : q.savedScale); break;
         case TapTempo: e.tapping=true; break;
@@ -45,12 +52,12 @@ struct Monitor {
         default: e.field=list.item[index]; break;
         }
     }
-    void browse(int i, const Controls &c) {
+    void browse(int i) {
         home();
         editor.select(i);
-        editor.picker.chooseMode(c.mode,c);
-        editor.quickMs=6000;
+        editor.picker.row=Picker::Modes;
     }
+    void browse(int i, const Controls &) { browse(i); }
     void pitch(int i, int field=QScale) {
         home();
         editor.select(i);
@@ -66,8 +73,8 @@ struct Monitor {
                 return;
             }
             if (editor.picker.row) {
-                editor.picker.turn(detents,c);
-                editor.quickMs=6000;
+                if (editor.picker.turn(channels,editor.selected,detents))
+                    notify(Snapshot::NoticeUnlinked,2200);
                 return;
             }
             if (c.model() && editor.field<0) {
@@ -89,8 +96,11 @@ struct Monitor {
         }
     }
     void click(Controls *channels) {
-        if (editor.picker.row) {
-            editor.picker.apply(channels,editor.selected);
+        if (editor.picker.row==Picker::Modes) {
+            editor.picker.row=Picker::Shapes;
+            return;
+        }
+        if (editor.picker.row==Picker::Shapes) {
             focus(editor.selected);
             return;
         }
@@ -102,6 +112,9 @@ struct Monitor {
         s.pinned=pinned;
         s.focus=displayed();
         s.knob=channel<0 ? -1 : knob;
+        s.holding=holding;
+        s.holdMs=holdMs;
+        s.notice=notice;
         s.editor=editor;
     }
     void edit(int i, int j) {
@@ -125,6 +138,8 @@ struct Monitor {
         editor.tick(ms);
         if (remaining && ms >= remaining) { remaining=0; channel=-1; }
         else if (remaining) remaining-=ms;
+        if (noticeMs && ms >= noticeMs) { noticeMs=0; notice=Snapshot::NoNotice; }
+        else if (noticeMs) noticeMs-=ms;
     }
 };
 struct Press {
@@ -152,34 +167,50 @@ struct Press {
                     if (e.cursor>=(e.menu==ChannelMenu ? 2 : QDelay-QEnable)) e.cursor=0;
                 } else if (!e.browsing() && (e.selected!=i || !e.picker.row)) m.edit(i,-1);
             } else if (choosing && m.editor.selected==i) {
+                if (m.holding==i) { m.holding=-1; m.holdMs=0; }
                 m.edit(i,c.hasShapes() ? -2 : -1);
-            } else if (!routed && !chord && !consumed && m.editor.selected==i) {
-                auto &p=m.editor.picker;
-                if (held>=500) m.pitch(i,QEnable);
-                else if (p.row) {
-                    p.row=p.row==Picker::Modes ? Picker::Shapes : Picker::Modes;
-                    m.editor.quickMs=6000;
-                } else if (repeat) m.browse(i,c);
-                else if (!switchedMenu) m.focus(i);
+            } else {
+                if (m.holding==i) { m.holding=-1; m.holdMs=0; }
+                if (!routed && !chord && !consumed && m.editor.selected==i) {
+                    auto &p=m.editor.picker;
+                    if (held>=500) m.pitch(i,QEnable);
+                    else if (p.row) {
+                        p.row=p.row==Picker::Modes ? Picker::Shapes : Picker::Modes;
+                    } else if (repeat) m.browse(i);
+                    else if (!switchedMenu) m.focus(i);
+                }
             }
         }
         if (down && !chord && !consumed) {
             if (held < 500) ++held;
             if (m.editor.picker.row) return;
-            if (choosing) { m.edit(i,Snapshot::LiveShape); return; }
+            if (choosing) {
+                if (m.holding==i) { m.holding=-1; m.holdMs=0; }
+                m.edit(i,Snapshot::LiveShape);
+                return;
+            }
             if (!routed) {
-                if (!m.editor.browsing()) m.edit(i,-1);
+                if (!m.editor.browsing()) {
+                    m.edit(i,-1);
+                    m.holding=i;
+                    m.holdMs=held;
+                }
                 for (int j=0; j<3; ++j) {
                     if (__builtin_fabsf(start[j]-c.pot[j]) > .05f) {
                         if (c.mode==Processor) c.input=i;
                         else { c.source=i; c.target=Target(j); }
                         moved=j;
                         routed = true;
+                        if (m.holding==i) { m.holding=-1; m.holdMs=0; }
+                        m.notify(Snapshot::NoticeRouted,1800);
                         break;
                     }
                 }
             }
             if (routed) m.edit(i,moved);
+        } else if (m.holding==i) {
+            m.holding=-1;
+            m.holdMs=0;
         }
     }
 };
@@ -191,11 +222,8 @@ inline void turnEncoder(Press *keys, Controls *c, Monitor &m, int steps) {
     auto &key=keys[i];
     if (key.down && !key.chord && !key.routed && !key.consumed && !m.editor.picker.row) {
         key.choosing=true;
-        Picker live;
-        live.chooseMode(c[i].mode,c[i]);
-        live.row=Picker::Shapes;
-        live.turn(steps,c[i]);
-        live.apply(c,i);
+        if (m.holding==i) { m.holding=-1; m.holdMs=0; }
+        Picker::setShape(c[i],Picker::currentShape(c[i])+steps);
         m.edit(i,Snapshot::LiveShape);
     } else {
         if (key.down && m.editor.picker.row) key.consumed=true;
@@ -236,8 +264,10 @@ inline void updateLinks(Press *keys, Controls *c, Monitor &m) {
         if (!canLink(c,i)) c[i].link = Jack;
         else if (a.down && b.down && !a.chord && !b.chord && !a.routed && !b.routed && !a.choosing && !b.choosing && !a.consumed && !b.consumed) {
             a.chord = b.chord = true;
+            if (m.holding==i-1 || m.holding==i) { m.holding=-1; m.holdMs=0; }
             c[i].link = Link((c[i].link+1)%3);
             m.edit(i,-1);
+            m.notify(Snapshot::NoticeLinked,1800);
         }
     }
 }

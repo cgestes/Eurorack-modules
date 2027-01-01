@@ -51,40 +51,38 @@ inline int lastField(const Controls *c, int i) {
     return hasInputSetting(c,i) ? Chain : Depth;
 }
 
-// A draft is separate from the playing controls. Crossing AD or PING while
-// browsing must not trigger an envelope, switch output range or break a link.
+// Mode and shape selection apply immediately while browsing, with no auto-cancel.
 struct Picker {
     enum Row { Closed, Modes, Shapes };
     Row row = Closed;
-    Mode mode = Wave;
-    int shape = 0;
-    int options() const { return mode==Random ? 17 : mode==Processor ? 2 : shapeCount; }
-    const char *rowName() const { return mode==Random ? "LOOP" : mode==Processor ? "INPUT" : "SHAPE"; }
-    void chooseMode(Mode next, const Controls &c) {
-        mode = next;
-        shape = mode==Wave ? c.osc.index : mode==Ping ? c.timed.index :
-                mode==Envelope ? c.ad.index : mode==Random ? c.loop : int(c.hold);
-        row = Modes;
+    static int options(Mode m) { return m==Random ? 17 : m==Processor ? 2 : shapeCount; }
+    static const char *rowName(Mode m) { return m==Random ? "LOOP" : m==Processor ? "CAPTURE" : "SHAPE"; }
+    static int currentShape(const Controls &c) {
+        return c.mode==Random ? c.loop : c.mode==Processor ? int(c.hold) : c.model();
     }
-    void turn(int steps, const Controls &c) {
-        if (row==Shapes) shape=wrap(shape+steps,options());
-        else chooseMode(Mode(wrap(mode+steps,ModeCount)),c);
-    }
-    void setVariation(Controls &c) const {
-        if (mode!=c.mode) {
-            c.mode=mode;
+    static bool setMode(Controls *channels, int i, Mode next) {
+        auto &c=channels[i];
+        if (next==c.mode) return false;
+        c.mode=next;
 #ifdef RASTOUILLE_ENV10
-            c.wide=false;
+        c.wide=false;
 #endif
+        bool unlinked=false;
+        for (int j=0;j<4;j++) if (channels[j].link!=Jack && !canLink(channels,j)) {
+            channels[j].link=Jack;
+            unlinked=true;
         }
-        if (mode==Random) c.loop=shape;
-        else if (mode==Processor) c.hold=shape;
-        else c.bank().index=shape;
+        return unlinked;
     }
-    void apply(Controls *channels, int i) const {
-        bool changed=mode!=channels[i].mode;
-        setVariation(channels[i]);
-        if (changed) for (int j=0;j<4;j++) if (!canLink(channels,j)) channels[j].link=Jack;
+    static void setShape(Controls &c, int next) {
+        next=wrap(next,options(c.mode));
+        if (c.mode==Random) c.loop=next;
+        else if (c.mode==Processor) c.hold=bool(next);
+        else c.bank().index=next;
+    }
+    bool turn(Controls *channels, int i, int steps) const {
+        if (row==Shapes) { setShape(channels[i],currentShape(channels[i])+steps); return false; }
+        return setMode(channels,i,Mode(wrap(channels[i].mode+steps,ModeCount)));
     }
 };
 
@@ -134,9 +132,14 @@ struct Editor {
         selected = i;
         home();
     }
-    void click(const Controls *c) {
+    void click(Controls *c) {
         quickMs = 0;
         if (field>=QEnable) {
+            if (field==QEnable && !c[selected].pitch.scale) {
+                c[selected].pitch.setScale(c[selected].pitch.savedScale);
+                field=QScale;
+                return;
+            }
             if (!c[selected].pitch.scale || ++field>(c[selected].mode==Processor && c[selected].hold ? QDelay : QHysteresis)) home();
             return;
         }
