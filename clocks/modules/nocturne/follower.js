@@ -6,7 +6,11 @@ function lockTempo(){
   if (!outMode) draft=null;
 }
 function showFollower(){
-  domes.forEach((lamp,i)=>lamp.classList.toggle('fired',t.running && extraLit[i]>now));
+  domes.forEach((lamp,i)=>{
+    const on=t.running && extraLit[i]>now;
+    lamp.classList.toggle('fired',on);
+    jacks[i+6].classList.toggle('on',on);
+  });
   for (const i of [0,2]) for(const b of [inputs[i],gateButtons[i]])pressed(b,i===0?ext:t.running);
   $('external').hidden=!ext;
   put('extVal',extBpm.value+' BPM');
@@ -34,8 +38,12 @@ function trigger(i) {
     act(()=>{
       draft=ratioDraft=null;
       t.rewind(); history=[]; lit.fill(-Infinity); extraLit.fill(-Infinity);
-      if(wasPlaying)t.start(edge);
-    },true);
+      if(wasPlaying){
+        monitorOutput?.stop();
+        t.start(edge);
+        monitorOutput?.start();
+      }
+    });
     notice('Reset · 01 / 01 / 1');
   } else if(i===2){
     extraLit.fill(-Infinity); run(); notice(t.running?'Run gate high':'Run gate low');

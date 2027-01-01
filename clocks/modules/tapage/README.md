@@ -4,7 +4,7 @@
 
 Upload the two ZIPs separately.
 
-[Play the offline prototype](../../prototypes/Tapage.html) · [Fitted 10 HP panel](Tapage-10HP.png) · [Rack view](Rack.png) · [Prototype controls](Preview.png) · [Compare widths](Comparison.png) · [Print the 10 HP fit study](output/pdf/Tapage-1-to-1.pdf)
+[Play fullscreen](../../prototypes/Tapage.html?fullscreen=1) · [Play the offline prototype](../../prototypes/Tapage.html) · [Fitted 10 HP panel](Tapage-10HP.png) · [Rack view](Rack.png) · [Prototype controls](Preview.png) · [Compare widths](Comparison.png) · [Print the 10 HP fit study](output/pdf/Tapage-1-to-1.pdf)
 
 **M2.0** fits six independent clocks, four transport outputs, eight keys and a push encoder into 10 HP. The three largest numbers always show the current pattern, bar and beat. When the bottom strip is free it shows the six clock settings. A dash means muted.
 
@@ -25,6 +25,14 @@ The [rack view](Rack.png) places Divide & Conquer, Spin, Tapage and CLONK side b
 On the 10 HP panel, three lines weave down each side of the centred display. The encoder sits inside a 60-division clock scale. The two traces above the signature show six pulses against four across one bar. These are permanent illustrations. The display, key lights and jack lamps show the live state.
 
 [panel_art.py](panel_art.py) generates the two SVG drawings, wordmark, key and jack legends in [Tapage.html](../../prototypes/Tapage.html). It outlines the lettering for offline use. The artwork represents black solder mask, exposed ENIG and white silk. Colour, finish, clearance and readability still need a physical sample.
+
+## Fullscreen player
+
+Tap **Fullscreen** or turn a phone sideways. The mint corners ask the browser to hide its toolbars. Tap **More → Exit fullscreen** to return to the panel. The running clock, monitor and pending edits stay together. Use `?fullscreen=1` to keep the player in both orientations or `?fullscreen=0` to disable automatic entry.
+
+- Tap a jack or a row in the pulse display to select a clock. The gold line tracks the current beat across one bar. The solid gold key shows the live ratio. Tap a ratio to schedule it, then tap the dashed key to cancel. [Nocturne](../../prototypes/Nocturne.html?fullscreen=1) adds G–L and a second bank of six rows.
+- Pick **Beat**, **Bar** or **PTN** before a change. Use **Pattern** to set the number of bars and **Ramp** to choose how long a tempo change takes. Drag the white dial to preview a tempo and press to arm it. **Tempo** shows the path and two four-bar shortcuts.
+- **Listen** turns on the click. Choose **Groove** in **More** to hear how the selected output and C work together. **Mute** leaves the clock running. Tap the LCD to enlarge it and tap again to return.
 
 ## Set a clock
 
@@ -157,8 +165,12 @@ From the repository root, run the transport tests with Node. The optional intera
 ```sh
 node --test clocks/modules/tapage/test.mjs
 node clocks/modules/tapage/browser.cjs
+node clocks/modules/tapage/check_fullscreen.cjs
+node clocks/modules/tapage/check_fullscreen.cjs --webkit
 node clocks/modules/tapage/browser.cjs --export
 ```
+
+The fullscreen checks use Playwright Core with installed Chrome or Playwright WebKit. After editing the standalone Tapage page, run `python3 clocks/modules/nocturne/preview.py` to regenerate the pair before running these checks.
 
 To change the panel artwork, edit the generator and run `uv run clocks/modules/tapage/panel_art.py` before the Chrome export. The generator uses DIN Condensed Bold and DIN Alternate Bold from the macOS Supplemental fonts folder. Set `DIN_DIR` to use another directory containing those files. The generated HTML opens without a font installation.
 

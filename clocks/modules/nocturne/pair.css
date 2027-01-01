@@ -10,7 +10,7 @@ main{padding:24px 2vw;gap:4.8vw}
 #night .dome{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:3.05em;height:3.05em;background:radial-gradient(circle at 36% 24%,#ffebaf,#895018 30%,#492604 66%,#b78026);box-shadow:0 0 0 .15em #080808}
 #night .fired{background:radial-gradient(#fff,#ffdc6b 55%,#ffa326);box-shadow:0 0 2em #ffb13f,0 0 4em #ffb13f66}
 #night [data-input]:hover,#night .triggered,#night [aria-pressed=true]{box-shadow:0 0 .35em .16em var(--hot);border-radius:50%}
-#sizes,#path,#monitor,aside .hints{display:none}
+#sizes,#path,#monitor .sectionhead+.sectionhead,aside .hints{display:none}
 aside{width:min(38vw,460px)}
 h1{font-size:clamp(28px,3vw,39px);margin-top:8px}h1 em{color:var(--hot);font-style:normal;font-weight:400}
 #event{color:var(--hot);letter-spacing:0}

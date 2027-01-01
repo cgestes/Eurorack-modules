@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#101112">
 <title>Tapage + Nocturne · MODUL.ARCORE</title>
 <style>
 *{box-sizing:border-box}
@@ -217,6 +220,205 @@ dialog .hints{font-size:13px;row-gap:6px;grid-template-columns:125px auto}
   .print.bottom{border-top:.25mm solid #7f8681;padding-top:5mm;margin-top:11mm}
   .print .note{border-bottom:.25mm solid #bbb;padding:4mm 0 2mm;margin:0;font:10pt Arial;color:#444}
 }
+/* STANDALONE */
+/* Fullscreen shares the controls, panel artwork and LCD of the fitted instrument. */
+#showStage:not([hidden]){display:flex;align-items:center;gap:6px;font:650 12px/1 Arial;letter-spacing:0;text-transform:none;color:#99e3d3;background:#1a302d;border-color:#48776f;padding:7px 10px}
+#showStage svg{width:15px;height:15px}
+@media(min-width:901px) and (max-width:1070px){
+  .brand svg{width:104px}
+  #sizes button{white-space:nowrap}
+}
+@media(max-width:440px){
+  .brand svg{width:23vw}#sizes button,#showStage:not([hidden]){font-size:11px;padding:6px}
+}
+@media screen and (max-width:900px){
+  body:not(.focus) main:has(#showStage:not([hidden])){padding-top:calc(59px + env(safe-area-inset-top))}
+  .meta:has(#showStage:not([hidden])){position:absolute;top:calc(12px + env(safe-area-inset-top));width:100%;left:0;padding-inline:5%}
+}
+@media screen{
+  html:not(.stage) body{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+  html.stage,.stage body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--mask)}
+  .stage main,.stage body:before,.stage body>.noise{display:none}
+}
+@media print{#stage{display:none!important}}
+#stage [hidden],#stage[hidden]{display:none!important}
+#stage{
+  --mono:Menlo,Consolas,"Liberation Mono",monospace;--rail:#80683e;--mint:#87e2cc;--din:"DIN Condensed","Arial Narrow",Impact,sans-serif;
+  height:100vh;height:100dvh;width:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  display:grid;place-items:center;grid-template:100% / 100%;container-type:size;
+  background:var(--mask);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%
+}
+#instrument{
+  width:min(100%,275cqh);height:100%;container:panel / size;
+  display:grid;grid-template-columns:100%;grid-template-rows:clamp(38px,min(8.6cqh,14cqw),84px) minmax(0,1fr) clamp(18px,5cqh,55px)
+}
+#instrument button{outline-offset:0;-webkit-tap-highlight-color:transparent}
+#instrument button:focus-visible{outline:2px solid var(--mint)}
+#topRail,#titleRail,#stageKeys,#topRail button,#bottomRail{display:flex;align-items:center}
+#topRail,#bottomRail{margin:0 1.65%;position:relative;justify-content:center}
+#topRail{border-bottom:1px solid var(--rail)}
+#titleRail{pointer-events:none;width:53%;justify-content:center;gap:2.5%}
+#titleRail svg{flex:1;min-width:0;height:min(3.2cqh,2.4cqw)}
+#titleRail svg:last-child{transform:scaleX(-1)}
+#titleRail #stageTitle{flex:none;height:min(5.1cqh,5.7cqw);width:min(20cqh,22cqw)}
+#bottomRail svg{height:min(2.6cqh,3.8cqw);width:min(18cqh,26cqw);margin:0 1.1%}
+#bottomRail:before,#bottomRail:after{content:"";width:calc(44% - min(9cqh,13cqw));height:1px;background:var(--rail)}
+#instrument .bolt{font-size:min(.48cqw,.62cqh);left:1.55%;top:50%}
+#instrument .bolt.r{left:98.45%}
+#stageKeys,#stageListen{position:absolute;gap:1cqw}
+#stageKeys{right:4%}#stageListen{left:4%}
+#stageKeys{height:100%}
+#topRail button{height:100%;gap:.6em;justify-content:center;font:750 clamp(12px,min(1.42cqw,2.35cqh),22px)/1 Arial;text-transform:uppercase}
+#stageKeys button{min-width:min(44px,10.5cqw)}
+#topRail button svg{width:clamp(26px,min(3.5cqw,5.1cqh),50px);aspect-ratio:1;border-radius:50%;box-shadow:0 2px 6px #000;fill:currentColor}
+#topRail button:hover svg{outline:1px solid white}
+#stageListen svg{background:var(--hot);color:#281c0b}
+#stageListen[aria-pressed=true] svg{background:var(--mint)}
+#stageMore svg{border:1px solid #aaa599;background:radial-gradient(#393936,#202123)}
+#expandStage svg{color:var(--mint);background:#19302d;border:1px solid var(--mint)}
+@container panel (max-width:820px){#stageMore span{display:none}#titleRail{width:51%}}
+@container panel (max-width:490px){
+  #titleRail{width:42%}#titleRail svg:not(#stageTitle){visibility:hidden}#stageListen span{display:none}#stageListen{min-width:40px}
+  #stageKeys{right:3%;gap:0}#titleRail #stageTitle{width:26cqw;height:6.5cqw}
+}
+#deck{display:grid;grid-template-columns:44% 56%;grid-template-rows:100%;margin-inline:1.65%;touch-action:none}
+#masterClock,#clocks{min-height:0;min-width:0;display:grid;grid-template-columns:100%}
+#masterClock{border-right:1px solid var(--rail);grid-template-rows:54% 46%;padding:1.6cqh 1.45cqw 0 0}
+#clocks{padding:1.6cqh 0 .45cqh 1.65cqw;container:outputs / size;
+  grid-template-rows:25fr 27fr 9fr 27fr 12fr}
+#stage.paired #clocks{grid-template-rows:36fr 19fr 8fr 26fr 11fr}
+@container panel (aspect-ratio < 11/10){
+  #deck{grid-template-columns:100%;grid-template-rows:50% 50%;margin-inline:3%}
+  #masterClock{border:0;border-bottom:1px solid var(--rail);padding:1.2cqh 0 .55cqh}
+  #clocks{padding:1cqh 0 0}
+}
+#screenRow{container-type:size;display:grid;place-items:center;grid-template:100% / 14% 72% 14%}
+#screenSlot{width:min(71cqw,114cqh);aspect-ratio:1.24;background:#030608;padding:1.5cqh;border:1.5px solid var(--hot);
+  border-radius:3cqh;display:grid;place-items:center;box-shadow:0 0 0 2px #050505,inset 0 1px 5px #000}
+#stage #lcd{width:100%;height:100%;position:static;min-width:0;min-height:0}
+#runPorts,#barPorts{display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;width:100%;height:100%;padding-bottom:10cqh}
+#stage .port{position:relative;top:auto;left:auto;transform:none;font-size:min(1.18cqw,3cqh);box-shadow:0 0 0 .28em var(--hot)}
+#stage .pinlabel{width:12em;height:3.1em;top:auto;bottom:-4.3em;left:-1.9em;gap:.7em}
+#stage .pinlabel svg{height:2.55em;width:8.1em}
+#clockKeys{container-type:size;display:grid;grid-template-rows:44% 56%;grid-template-columns:100%}
+#boundaryKeys,#transportKeys{display:grid;align-items:center;justify-items:center;grid-template-columns:repeat(4,1fr)}
+#transportKeys{grid-template-columns:1fr 1fr 1.9fr 1fr 1fr}
+#stage .pad,#stage #encoder{position:relative;left:auto;top:auto;transform:none;font-size:min(1.72cqw,4.12cqh);width:5.5em;height:5.5em}
+#stage .pad:before{inset:-3.8em -2.35em}
+#boundaryKeys .pad{margin-top:1.2em}
+#stage .pad .keycap{width:7.3em;height:2.8em;top:-2.33em}
+#stage .pad[data-fast] b{top:3em;font:700 2.5em/1 Arial;color:var(--hot)}
+#stage .pad.waiting{outline:.28em dashed var(--hot);outline-offset:.78em}
+#stage .pad#run svg{width:4.2em;height:2.8em;top:-2.8em}
+#stage .pad .pm{top:-.52em;font:600 4.7em/.8 Arial}
+#transportKeys>.pad{margin-top:3em;font-size:min(1.51cqw,4.5cqh)}
+#transportKeys .held .pm{color:var(--hot)}
+#dialSlot{position:relative;grid-column:3;grid-row:1;display:grid;place-items:center;margin-bottom:4.7cqh}
+#dialScale{position:absolute;width:183.333%;height:141.667%;pointer-events:none}
+#stage #encoder{font-size:min(1.44cqw,2.7cqh);width:12em;height:12em}
+#dialLabel{position:absolute;top:125%;font:700 clamp(10px,min(3.5cqw,6.6cqh),25px)/1 var(--din);letter-spacing:.065em;white-space:nowrap}
+#dialLabel.edit{color:var(--hot)}
+#jackBank,#ratioKeys,#quickKeys,#scope,#ratioTitle{min-height:0;min-width:0}
+#stage #channels{margin:0;gap:0;grid-auto-rows:1fr;height:100%}
+#stage #channels button{
+  --size:min(9.8cqw,12.5cqh);
+  border:0;background:none;padding:0;min-width:0;min-height:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.38cqh;
+  font:700 clamp(11px,min(3.1cqw,3.5cqh),30px)/1 var(--din);color:#171409
+}
+#stage.paired #channels button{--size:min(8.7cqw,8.3cqh);gap:1.02cqh;font-size:clamp(10px,min(2.95cqw,3cqh),25px)}
+#stage .tag{background:var(--hot);border-radius:.15em;display:flex;align-items:center;justify-content:center;gap:.32em;padding:.1em .33em 0;letter-spacing:.035em}
+#stage .tag i{background:#402715;width:.49em;height:.49em;border-radius:50%;box-shadow:0 0 0 1px #694719}
+#stage .on .tag i{background:white;box-shadow:0 0 0 1px #da8a15,0 0 .48em .12em #fff7b2}
+#stage .plug{position:relative;font-size:calc(var(--size)/8.2);width:8.2em;height:8.2em;flex:none;
+  border-radius:50%;box-shadow:0 0 0 .13em #0a0a0a,0 0 0 .32em var(--rail)}
+#stage #channels strong{margin:0;white-space:nowrap;font:700 clamp(11px,min(3.25cqw,3.4cqh),28px)/1 var(--mono);letter-spacing:-.04em}
+#stage.paired #channels strong{font-size:clamp(10px,min(3cqw,2.8cqh),24px)}
+#stage #channels .waiting strong{font-size:clamp(9px,min(2.72cqw,2.9cqh),22px)}
+#stage #channels button[aria-pressed=true] .plug{box-shadow:0 0 0 .24em #101112,0 0 0 .68em var(--mint),0 0 1.45em .2em #73ffe178}
+#stage #channels button[aria-pressed=true] .tag{background:var(--mint)}
+#stage #channels button[aria-pressed=true] strong{color:var(--mint)}
+#stage #channels button:hover .plug{outline:.17em solid white}
+#scope{position:relative;overflow:hidden;border:1px solid var(--rail);border-radius:1.7cqh;background:#030b0b;margin-top:1.45cqh;padding:1cqh 1.6cqw}
+#lanes{position:relative;height:100%;display:grid;grid-template-rows:repeat(6,1fr)}
+#lanes button{min-height:0;display:grid;grid-template-columns:5cqw 1fr;align-items:center;
+  text-align:left;color:#c0d0cc;font:700 clamp(9px,min(2.5cqw,2.85cqh),22px)/1 var(--mono)}
+#lanes svg{width:100%;height:100%;min-height:0;display:block;border-bottom:1px solid #192423;
+  background:linear-gradient(to right,#38443e 1px,transparent 1px) left/25% 100%}
+#lanes path{fill:#899d99}
+#lanes button[aria-pressed=true],#lanes button:hover{color:var(--mint)}
+#lanes button[aria-pressed=true] svg{background-color:#112b25}
+#lanes button[aria-pressed=true] path{fill:var(--mint)}
+#playhead{pointer-events:none;position:absolute;top:1cqh;bottom:1cqh;left:6.6cqw;right:1.6cqw;border-left:2px solid var(--hot)}
+#ratioTitle{display:flex;align-items:center;gap:1.65cqw;font:700 clamp(11px,min(2.78cqw,3.16cqh),24px)/1 var(--mono);white-space:nowrap}
+#selectedClock{color:var(--mint)}
+#stage #clockRead,#stageWhen{font:inherit;letter-spacing:-.035em;color:var(--paper)}
+#stageWhen{order:1;margin-left:auto;color:var(--hot)}
+#stage #ratios{margin:0;gap:1cqh;grid-template-rows:repeat(3,1fr);height:100%;grid-template-columns:repeat(6,minmax(0,1fr))}
+#stage #ratios button,#quickKeys button{padding:0;border:1px solid #4f5151;border-radius:1cqh;min-height:0;font:650 clamp(13px,min(3.75cqw,3.9cqh),32px)/1 var(--mono);letter-spacing:-.04em;background:#222626;color:var(--paper)}
+#stage #ratios button:nth-child(n+7){background:#181b1c;color:#e3e3d8}
+#stage #ratios button:hover,#quickKeys button:hover{border-color:var(--hot);color:white}
+#stage #ratios button[aria-pressed=true]{color:#241906;background:var(--hot);border-color:var(--hot)}
+#stage #ratios button.waiting{background:#332818;color:var(--hot);border:2px dashed var(--hot)}
+#quickKeys{display:flex;gap:1cqh;padding-top:2.2cqh}
+#quickKeys button{flex:1;font:650 clamp(11px,min(3cqw,3.2cqh),22px)/1 Arial;letter-spacing:0;white-space:nowrap}
+#quickKeys svg{vertical-align:middle;width:1.3em;color:var(--hot)}
+#quickKeys b{color:var(--hot)}
+#quickKeys #inputKey{color:var(--mint)}
+@container outputs (max-height:335px){
+  #stage .tag{padding:.1em .3em;gap:.23em;font:750 10px/1 Arial;letter-spacing:0}
+  #stage #channels button{gap:1.1cqh}
+  #stage.paired #channels button{gap:.7cqh;--size:7cqh}
+  #stage.paired #lanes button{font-size:8px}
+  #scope{padding-block:.6cqh;margin-top:.7cqh}
+}
+@container outputs (max-height:275px){
+  #stage #channels button{--size:min(9.8cqw,9.3cqh);gap:1cqh}
+  #stage.paired #channels button{display:grid;grid-template-rows:1fr 1fr;justify-items:center;gap:0}
+  #stage.paired #channels .plug{display:none}
+  #stage.paired #channels button[aria-pressed=true]{background:#19322c}
+  #lanes button{font-size:8px}
+  #stage.paired #lanes button{font-size:7px}
+}
+@container outputs (max-width:360px){#stage #ratioTitle{font-size:10px;gap:1.3cqw}}
+#stageMenu,#fullscreenHelp{max-height:92dvh;background:#171a1a;color:var(--paper);border-color:var(--rail);padding:0 18px 18px}
+#stageMenu nav{position:sticky;top:0;background:inherit;display:flex;padding:12px 0;gap:8px;z-index:2}
+#stageMenu button{border:1px solid #525654;border-radius:6px;background:#242829;color:var(--paper);font:600 14px/1.1 Arial;min-height:42px;padding:5px;flex:1}
+#stageMenu button:hover{border-color:var(--hot)}
+#stageMenu button[aria-pressed=true]{color:#141414;background:var(--hot)}
+#stageMenu #closeMenu{flex:none;font-size:24px;width:42px;border:0}
+#stageMenu .legend{margin:9px 0}
+#stageMenu #graph{height:65px}
+#stageMenu #path{display:block}
+#stageMenu .try button{flex:1}
+#stageMenu .try{gap:4px}
+#stageMenu button:disabled{opacity:.42}
+#stageMenu #patch{margin:0;padding:0;border:0}
+#stageMenu #trigs button{padding-inline:1px}
+#stageMenu #timing section{margin-top:12px;padding-top:6px}
+#stageMenu #player .group{margin-top:16px}
+#stageMenu #exitStage{color:var(--hot)}
+#stageMenu nav button:focus:not(:focus-visible){outline:0}
+#stageMenu nav button:focus-visible{outline:2px solid var(--mint);outline-offset:-3px}
+#stageMenu #patch input{height:36px}
+#fullscreenHelp{padding-top:18px}
+@media(max-height:500px){
+  #stageMenu{padding-bottom:10px}
+  #stageMenu nav{padding:5px 0}
+  #stageMenu button{min-height:34px}
+  #stageMenu .legend{margin:4px 0}
+  #stageMenu #graph{height:36px;margin-top:3px}
+  #stageMenu #timing section{margin-top:6px;padding-top:1px}
+  #stageMenu #status{font-size:13px;margin:2px 0}
+  #stageMenu .try{margin-top:4px}
+}
+@media(max-width:440px){#stageMenu{padding-inline:10px}#stageMenu button{font-size:12px}}
+.stage #pixelView{background:#030908;padding:0;border:1px solid var(--rail);max-width:97vw;max-height:97dvh;overflow:hidden;cursor:zoom-out}
+.stage #pixelView h2,.stage #pixelView .zoom{display:none}
+.stage #pixelView form{position:absolute;inset:0;float:none}
+.stage #pixelView form button{width:100%;height:100%;font-size:0;cursor:zoom-out;outline-offset:-3px}
+.stage #pixelView canvas{width:min(96vw,120dvh)!important;height:auto!important}
+/* END STANDALONE */
 body{--pair:min(52vw,calc((100svh - 66px)*.71),660px)}
 main{padding:24px 2vw;gap:4.8vw}
 #pair{display:flex;gap:calc(var(--pair)*.004);align-items:flex-start;width:var(--pair);flex:none}
@@ -229,7 +431,7 @@ main{padding:24px 2vw;gap:4.8vw}
 #night .dome{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:3.05em;height:3.05em;background:radial-gradient(circle at 36% 24%,#ffebaf,#895018 30%,#492604 66%,#b78026);box-shadow:0 0 0 .15em #080808}
 #night .fired{background:radial-gradient(#fff,#ffdc6b 55%,#ffa326);box-shadow:0 0 2em #ffb13f,0 0 4em #ffb13f66}
 #night [data-input]:hover,#night .triggered,#night [aria-pressed=true]{box-shadow:0 0 .35em .16em var(--hot);border-radius:50%}
-#sizes,#path,#monitor,aside .hints{display:none}
+#sizes,#path,#monitor .sectionhead+.sectionhead,aside .hints{display:none}
 aside{width:min(38vw,460px)}
 h1{font-size:clamp(28px,3vw,39px);margin-top:8px}h1 em{color:var(--hot);font-style:normal;font-weight:400}
 #event{color:var(--hot);letter-spacing:0}
@@ -731,6 +933,7 @@ button:disabled,input:disabled{opacity:.42;cursor:default}
 <div id="exp"><div id="night"><svg xmlns="http://www.w3.org/2000/svg" class="art" viewBox="0 0 40.3 128.5" aria-label="NOCTURNE · JUSQU’À L’AUBE"><g aria-label="NOCTURNE" fill="#f7f5eb"><path d="M44 0V712H142L296 283H298V712H400V0H304L148 428H146V0Z" transform="translate(11.23075 5.78500) scale(0.005551065 -0.006109551)"/><path d="M42 544Q42 587 57.0 620.0Q72 653 97 675Q121 696 151.5 707.0Q182 718 213 718Q244 718 274.5 707.0Q305 696 330 675Q354 653 369.0 620.0Q384 587 384 544V168Q384 123 369.0 91.0Q354 59 330 38Q305 16 274.5 5.0Q244 -6 213 -6Q182 -6 151.5 5.0Q121 16 97 38Q72 59 57.0 91.0Q42 123 42 168ZM144 168Q144 131 164.5 113.5Q185 96 213 96Q241 96 261.5 113.5Q282 131 282 168V544Q282 581 261.5 598.5Q241 616 213 616Q185 616 164.5 598.5Q144 581 144 544Z" transform="translate(13.53803 5.78500) scale(0.005551065 -0.006109551)"/><path d="M372 203V159Q372 126 359.5 96.5Q347 67 325 44Q303 21 273.5 7.5Q244 -6 210 -6Q181 -6 151.0 2.0Q121 10 97 30Q73 50 57.5 81.5Q42 113 42 162V554Q42 589 54.0 619.0Q66 649 88 671Q110 693 140.5 705.5Q171 718 208 718Q280 718 325 671Q347 648 359.5 616.5Q372 585 372 548V508H270V542Q270 572 253.0 594.0Q236 616 207 616Q169 616 156.5 592.5Q144 569 144 533V169Q144 138 157.5 117.0Q171 96 206 96Q216 96 227.5 99.5Q239 103 249 111Q258 119 264.0 133.0Q270 147 270 168V203Z" transform="translate(15.75650 5.78500) scale(0.005551065 -0.006109551)"/><path d="M115 0V616H-3V712H335V616H217V0Z" transform="translate(18.15815 5.78500) scale(0.005551065 -0.006109551)"/><path d="M378 712V160Q378 125 365.5 95.5Q353 66 330 43Q307 20 277.0 7.0Q247 -6 213 -6Q179 -6 149.5 7.0Q120 20 97 43Q74 66 61.0 95.5Q48 125 48 160V712H150V170Q150 132 168.0 114.0Q186 96 213 96Q240 96 258.0 114.0Q276 132 276 170V712Z" transform="translate(20.07130 5.78500) scale(0.005551065 -0.006109551)"/><path d="M150 616V394H208Q235 394 251.0 401.5Q267 409 276 423Q284 437 287.0 457.5Q290 478 290 505Q290 532 287.0 552.5Q284 573 275 588Q256 616 203 616ZM48 0V712H212Q392 712 392 503Q392 440 372.5 396.0Q353 352 304 325L414 0H306L211 304H150V0Z" transform="translate(22.22316 5.78500) scale(0.005551065 -0.006109551)"/><path d="M44 0V712H142L296 283H298V712H400V0H304L148 428H146V0Z" transform="translate(24.59705 5.78500) scale(0.005551065 -0.006109551)"/><path d="M48 0V712H352V616H150V407H326V311H150V102H352V0Z" transform="translate(26.87102 5.78500) scale(0.005551065 -0.006109551)"/></g><g aria-label="JUSQU’À L’AUBE" fill="#f2c168"><path d="M180 307 2 178Q127 -6 381 -12Q565 -10 704 113Q844 233 848 453V1458H627V475Q627 401 604 352Q582 301 543 270Q463 207 375 209Q309 209 260 240Q211 266 180 307Z" transform="translate(10.04719 8.80500) scale(0.001405103 -0.001027211)"/><path d="M127 494Q129 264 279 129Q426 -10 645 -12Q868 -10 1014 129Q1159 264 1163 494V1458H942V518Q940 369 858 291Q774 209 645 209Q516 209 434 291Q350 369 348 518V1458H127Z" transform="translate(11.28027 8.80500) scale(0.001405103 -0.001027211)"/><path d="M172 354 27 188Q260 -12 584 -12Q1085 -6 1096 412Q1096 567 999 684Q901 803 696 831Q592 844 532 854Q424 874 375 926Q326 977 326 1040Q328 1145 399 1198Q467 1249 569 1249Q766 1245 930 1137L1053 1319Q852 1464 580 1470Q354 1468 231 1352Q104 1235 104 1044Q104 885 205 774Q303 666 491 635Q596 620 684 608Q876 575 874 412Q870 213 586 209Q346 211 172 354Z" transform="translate(13.09647 8.80500) scale(0.001405103 -0.001027211)"/><path d="M788 260Q727 209 625 209Q547 209 491 242Q434 270 399 315Q356 362 342 438Q326 514 326 729Q326 944 342 1022Q356 1096 399 1143Q434 1188 491 1218Q547 1247 625 1249Q704 1247 762 1218Q817 1188 850 1143Q893 1096 909 1022Q924 944 924 729Q924 498 903 424L733 559L602 408ZM969 115 1153 -33 1284 119 1092 272Q1122 322 1135 412Q1145 502 1145 729Q1145 983 1132 1069Q1118 1155 1081 1208Q1030 1309 915 1388Q799 1468 625 1470Q453 1468 338 1388Q221 1309 168 1208Q135 1155 119 1069Q104 983 104 729Q104 479 119 391Q127 344 139 313Q152 283 168 250Q221 149 338 72Q453 -8 625 -12Q840 -8 969 115Z" transform="translate(14.71033 8.80500) scale(0.001405103 -0.001027211)"/><path d="M127 494Q129 264 279 129Q426 -10 645 -12Q868 -10 1014 129Q1159 264 1163 494V1458H942V518Q940 369 858 291Q774 209 645 209Q516 209 434 291Q350 369 348 518V1458H127Z" transform="translate(16.55603 8.80500) scale(0.001405103 -0.001027211)"/><path d="M141 1098 350 1249V1458H141Z" transform="translate(18.21205 8.80500) scale(0.001405103 -0.001027211)"/><path d="M412 522 623 1159H627L838 522ZM1014 0H1247L717 1458H532L2 0H236L348 326H901ZM618 1529H790L602 1828H328Z" transform="translate(18.92103 8.80500) scale(0.001405103 -0.001027211)"/><path d="M154 0H1085V209H375V1458H154Z" transform="translate(21.38680 8.80500) scale(0.001405103 -0.001027211)"/><path d="M141 1098 350 1249V1458H141Z" transform="translate(22.93322 8.80500) scale(0.001405103 -0.001027211)"/><path d="M412 522 623 1159H627L838 522ZM1014 0H1247L717 1458H532L2 0H236L348 326H901Z" transform="translate(23.64220 8.80500) scale(0.001405103 -0.001027211)"/><path d="M127 494Q129 264 279 129Q426 -10 645 -12Q868 -10 1014 129Q1159 264 1163 494V1458H942V518Q940 369 858 291Q774 209 645 209Q516 209 434 291Q350 369 348 518V1458H127Z" transform="translate(25.43591 8.80500) scale(0.001405103 -0.001027211)"/><path d="M154 0H768Q940 0 1055 115Q1171 225 1173 414Q1173 528 1116 625Q1055 719 936 750V754Q999 784 1042 821Q1085 856 1108 895Q1153 977 1151 1067Q1151 1243 1042 1350Q934 1456 719 1458H154ZM715 647Q838 645 895 582Q952 518 952 428Q952 340 895 276Q838 211 715 209H375V647ZM694 1261Q815 1259 872 1202Q930 1141 930 1053Q930 965 872 907Q815 844 694 844H375V1261Z" transform="translate(27.07366 8.80500) scale(0.001405103 -0.001027211)"/><path d="M154 0H1085V209H375V637H981V833H375V1249H1085V1458H154Z" transform="translate(28.72546 8.80500) scale(0.001405103 -0.001027211)"/></g><path d="M1.3 9.2V6.9H8.9 M39 9.2V6.9H31.4" stroke="#f2c168" stroke-width="0.27" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="2.9" cy="8.35" r="0.224" fill="#f2c168"/><circle cx="3.95" cy="8.35" r="0.224" fill="#f2c168"/><circle cx="5" cy="8.35" r="0.224" fill="#f2c168"/><circle cx="35.3" cy="8.35" r="0.224" fill="#f2c168"/><circle cx="36.35" cy="8.35" r="0.224" fill="#f2c168"/><circle cx="37.4" cy="8.35" r="0.224" fill="#f2c168"/><path d="M5.35 10.1 C1.1 9.8 .7 16 5 16 C6.66 16 7.61 15 7.84 13.95 C4.95 15.54 3.28 12.35 5.35 10.1Z" fill="#f2c168"/><path d="M5.96 11.86h1.28 M6.6 11.219999999999999v1.28" stroke="#f2c168" stroke-width="0.24" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.67" cy="10.82" r="0.22" fill="#f2c168"/><path d="M9 13.5h3.8 M27.5 13.5h2.5v-1.6h2.3v1.6h2.2v-1.6h2.3v1.6h2" stroke="#f2c168" stroke-width="0.25" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g aria-label="TRIG / GATE" fill="#f2c168"><path d="M115 0V616H-3V712H335V616H217V0Z" transform="translate(13.96062 14.10000) scale(0.003538406 -0.002387640)"/><path d="M150 616V394H208Q235 394 251.0 401.5Q267 409 276 423Q284 437 287.0 457.5Q290 478 290 505Q290 532 287.0 552.5Q284 573 275 588Q256 616 203 616ZM48 0V712H212Q392 712 392 503Q392 440 372.5 396.0Q353 352 304 325L414 0H306L211 304H150V0Z" transform="translate(15.15614 14.10000) scale(0.003538406 -0.002387640)"/><path d="M51 0V712H153V0Z" transform="translate(16.62058 14.10000) scale(0.003538406 -0.002387640)"/><path d="M42 544Q42 587 57.0 620.0Q72 653 97 675Q121 696 151.5 707.0Q182 718 213 718Q244 718 274.5 707.0Q305 696 330 675Q354 653 369.0 620.0Q384 587 384 544V508H282V544Q282 581 261.5 598.5Q241 616 213 616Q185 616 164.5 598.5Q144 581 144 544V168Q144 131 164.5 113.5Q185 96 213 96Q241 96 261.5 113.5Q282 131 282 168V302H201V392H384V168Q384 123 369.0 91.0Q354 59 330 38Q305 16 274.5 5.0Q244 -6 213 -6Q182 -6 151.5 5.0Q121 16 97 38Q72 59 57.0 91.0Q42 123 42 168Z" transform="translate(17.19334 14.10000) scale(0.003538406 -0.002387640)"/><path d="M5 -6 137 718H217L85 -6Z" transform="translate(19.33440 14.10000) scale(0.003538406 -0.002387640)"/><path d="M42 544Q42 587 57.0 620.0Q72 653 97 675Q121 696 151.5 707.0Q182 718 213 718Q244 718 274.5 707.0Q305 696 330 675Q354 653 369.0 620.0Q384 587 384 544V508H282V544Q282 581 261.5 598.5Q241 616 213 616Q185 616 164.5 598.5Q144 581 144 544V168Q144 131 164.5 113.5Q185 96 213 96Q241 96 261.5 113.5Q282 131 282 168V302H201V392H384V168Q384 123 369.0 91.0Q354 59 330 38Q305 16 274.5 5.0Q244 -6 213 -6Q182 -6 151.5 5.0Q121 16 97 38Q72 59 57.0 91.0Q42 123 42 168Z" transform="translate(20.75362 14.10000) scale(0.003538406 -0.002387640)"/><path d="M254 249 204 507H202L152 249ZM2 0 161 712H246L405 0H303L273 153H134L104 0Z" transform="translate(22.28529 14.10000) scale(0.003538406 -0.002387640)"/><path d="M115 0V616H-3V712H335V616H217V0Z" transform="translate(23.90896 14.10000) scale(0.003538406 -0.002387640)"/><path d="M48 0V712H352V616H150V407H326V311H150V102H352V0Z" transform="translate(25.10448 14.10000) scale(0.003538406 -0.002387640)"/></g><g aria-label="CLK" fill="#f7f5eb"><path d="M372 203V159Q372 126 359.5 96.5Q347 67 325 44Q303 21 273.5 7.5Q244 -6 210 -6Q181 -6 151.0 2.0Q121 10 97 30Q73 50 57.5 81.5Q42 113 42 162V554Q42 589 54.0 619.0Q66 649 88 671Q110 693 140.5 705.5Q171 718 208 718Q280 718 325 671Q347 648 359.5 616.5Q372 585 372 548V508H270V542Q270 572 253.0 594.0Q236 616 207 616Q169 616 156.5 592.5Q144 569 144 533V169Q144 138 157.5 117.0Q171 96 206 96Q216 96 227.5 99.5Q239 103 249 111Q258 119 264.0 133.0Q270 147 270 168V203Z" transform="translate(4.09614 20.20000) scale(0.003901478 -0.003146067)"/><path d="M48 0V712H150V102H352V0Z" transform="translate(5.57022 20.20000) scale(0.003901478 -0.003146067)"/><path d="M48 0V712H150V387H152L301 712H403L264 427L429 0H321L205 316L150 213V0Z" transform="translate(6.96627 20.20000) scale(0.003901478 -0.003146067)"/></g><g aria-label="RESET" fill="#f7f5eb"><path d="M150 616V394H208Q235 394 251.0 401.5Q267 409 276 423Q284 437 287.0 457.5Q290 478 290 505Q290 532 287.0 552.5Q284 573 275 588Q256 616 203 616ZM48 0V712H212Q392 712 392 503Q392 440 372.5 396.0Q353 352 304 325L414 0H306L211 304H150V0Z" transform="translate(17.25094 20.20000) scale(0.003730445 -0.003146067)"/><path d="M48 0V712H352V616H150V407H326V311H150V102H352V0Z" transform="translate(18.82628 20.20000) scale(0.003730445 -0.003146067)"/><path d="M378 507H276V530Q276 565 259.5 590.5Q243 616 204 616Q183 616 170.0 608.0Q157 600 149 588Q141 575 138.0 558.5Q135 542 135 524Q135 503 136.5 489.0Q138 475 144 464Q150 453 161.5 445.0Q173 437 193 429L271 398Q305 385 326.0 367.5Q347 350 359 327Q370 303 374.0 272.5Q378 242 378 203Q378 158 369.0 119.5Q360 81 340 54Q319 26 285.0 10.0Q251 -6 202 -6Q165 -6 133.0 7.0Q101 20 78 43Q55 66 41.5 96.5Q28 127 28 163V201H130V169Q130 141 146.5 118.5Q163 96 202 96Q228 96 242.5 103.5Q257 111 265 125Q273 139 274.5 158.5Q276 178 276 202Q276 230 274.0 248.0Q272 266 266 277Q259 288 247.5 295.0Q236 302 217 310L144 340Q78 367 55.5 411.5Q33 456 33 523Q33 563 44.0 599.0Q55 635 77 661Q98 687 130.5 702.5Q163 718 208 718Q246 718 277.5 704.0Q309 690 332 667Q378 619 378 557Z" transform="translate(20.24495 20.20000) scale(0.003730445 -0.003146067)"/><path d="M48 0V712H352V616H150V407H326V311H150V102H352V0Z" transform="translate(21.68599 20.20000) scale(0.003730445 -0.003146067)"/><path d="M115 0V616H-3V712H335V616H217V0Z" transform="translate(23.22030 20.20000) scale(0.003730445 -0.003146067)"/></g><g aria-label="RUN" fill="#f7f5eb"><path d="M150 616V394H208Q235 394 251.0 401.5Q267 409 276 423Q284 437 287.0 457.5Q290 478 290 505Q290 532 287.0 552.5Q284 573 275 588Q256 616 203 616ZM48 0V712H212Q392 712 392 503Q392 440 372.5 396.0Q353 352 304 325L414 0H306L211 304H150V0Z" transform="translate(31.29926 20.20000) scale(0.004077947 -0.003146067)"/><path d="M378 712V160Q378 125 365.5 95.5Q353 66 330 43Q307 20 277.0 7.0Q247 -6 213 -6Q179 -6 149.5 7.0Q120 20 97 43Q74 66 61.0 95.5Q48 125 48 160V712H150V170Q150 132 168.0 114.0Q186 96 213 96Q240 96 258.0 114.0Q276 132 276 170V712Z" transform="translate(33.00179 20.20000) scale(0.004077947 -0.003146067)"/><path d="M44 0V712H142L296 283H298V712H400V0H304L148 428H146V0Z" transform="translate(34.57382 20.20000) scale(0.004077947 -0.003146067)"/></g><g aria-label="TAP" fill="#f7f5eb"><path d="M115 0V616H-3V712H335V616H217V0Z" transform="translate(4.19153 38.20000) scale(0.003843284 -0.003146067)"/><path d="M254 249 204 507H202L152 249ZM2 0 161 712H246L405 0H303L273 153H134L104 0Z" transform="translate(5.68134 38.20000) scale(0.003843284 -0.003146067)"/><path d="M48 0V712H201Q243 712 275.0 701.0Q307 690 333 662Q359 634 369.0 596.5Q379 559 379 495Q379 447 373.5 414.0Q368 381 350 352Q329 317 294.0 297.5Q259 278 202 278H150V0ZM150 616V374H199Q230 374 247.0 383.0Q264 392 272 408Q280 423 281.5 445.0Q283 467 283 494Q283 519 282.0 541.5Q281 564 273 581Q265 598 249.0 607.0Q233 616 203 616Z" transform="translate(7.26340 38.20000) scale(0.003843284 -0.003146067)"/></g><g aria-label="-1" fill="#f7f5eb"><path d="M44 226V328H345V226Z" transform="translate(18.93096 38.20000) scale(0.006455446 -0.003146067)"/><path d="M155 0V604L53 529V637L155 712H257V0Z" transform="translate(21.02595 38.20000) scale(0.006455446 -0.003146067)"/></g><g aria-label="+1" fill="#f7f5eb"><path d="M260 293V506H340V293H553V213H340V0H260V213H47V293Z" transform="translate(31.81427 38.20000) scale(0.004802817 -0.003146067)"/><path d="M155 0V604L53 529V637L155 712H257V0Z" transform="translate(34.42568 38.20000) scale(0.004802817 -0.003146067)"/></g><g aria-label="TEMPO" fill="#f7f5eb"><path d="M115 0V616H-3V712H335V616H217V0Z" transform="translate(2.73617 59.20000) scale(0.003723944 -0.003146067)"/><path d="M48 0V712H352V616H150V407H326V311H150V102H352V0Z" transform="translate(4.01494 59.20000) scale(0.003723944 -0.003146067)"/><path d="M48 0V712H146L277 335H279L409 712H508V0H406V433H404L303 127H252L152 433H150V0Z" transform="translate(5.35702 59.20000) scale(0.003723944 -0.003146067)"/><path d="M48 0V712H201Q243 712 275.0 701.0Q307 690 333 662Q359 634 369.0 596.5Q379 559 379 495Q379 447 373.5 414.0Q368 381 350 352Q329 317 294.0 297.5Q259 278 202 278H150V0ZM150 616V374H199Q230 374 247.0 383.0Q264 392 272 408Q280 423 281.5 445.0Q283 467 283 494Q283 519 282.0 541.5Q281 564 273 581Q265 598 249.0 607.0Q233 616 203 616Z" transform="translate(7.28004 59.20000) scale(0.003723944 -0.003146067)"/><path d="M42 544Q42 587 57.0 620.0Q72 653 97 675Q121 696 151.5 707.0Q182 718 213 718Q244 718 274.5 707.0Q305 696 330 675Q354 653 369.0 620.0Q384 587 384 544V168Q384 123 369.0 91.0Q354 59 330 38Q305 16 274.5 5.0Q244 -6 213 -6Q182 -6 151.5 5.0Q121 16 97 38Q72 59 57.0 91.0Q42 123 42 168ZM144 168Q144 131 164.5 113.5Q185 96 213 96Q241 96 261.5 113.5Q282 131 282 168V544Q282 581 261.5 598.5Q241 616 213 616Q185 616 164.5 598.5Q144 581 144 544Z" transform="translate(8.74501 59.20000) scale(0.003723944 -0.003146067)"/></g><g aria-label="BARS" fill="#f7f5eb"><path d="M48 0V712H197Q246 712 280.5 697.0Q315 682 337 657Q359 632 368.5 599.5Q378 567 378 532V506Q378 477 373.5 457.0Q369 437 360 422Q343 394 308 374Q344 357 361.0 324.0Q378 291 378 234V194Q378 100 332.5 50.0Q287 0 187 0ZM150 330V102H194Q225 102 242.5 111.0Q260 120 269 136Q278 152 280.0 174.0Q282 196 282 222Q282 249 279.0 269.0Q276 289 267 303Q257 317 240.0 323.5Q223 330 195 330ZM150 616V420H196Q247 420 264.5 445.5Q282 471 282 520Q282 568 262.5 592.0Q243 616 192 616Z" transform="translate(17.95871 59.20000) scale(0.003464458 -0.003146067)"/><path d="M254 249 204 507H202L152 249ZM2 0 161 712H246L405 0H303L273 153H134L104 0Z" transform="translate(19.47134 59.20000) scale(0.003464458 -0.003146067)"/><path d="M150 616V394H208Q235 394 251.0 401.5Q267 409 276 423Q284 437 287.0 457.5Q290 478 290 505Q290 532 287.0 552.5Q284 573 275 588Q256 616 203 616ZM48 0V712H212Q392 712 392 503Q392 440 372.5 396.0Q353 352 304 325L414 0H306L211 304H150V0Z" transform="translate(20.91815 59.20000) scale(0.003464458 -0.003146067)"/><path d="M378 507H276V530Q276 565 259.5 590.5Q243 616 204 616Q183 616 170.0 608.0Q157 600 149 588Q141 575 138.0 558.5Q135 542 135 524Q135 503 136.5 489.0Q138 475 144 464Q150 453 161.5 445.0Q173 437 193 429L271 398Q305 385 326.0 367.5Q347 350 359 327Q370 303 374.0 272.5Q378 242 378 203Q378 158 369.0 119.5Q360 81 340 54Q319 26 285.0 10.0Q251 -6 202 -6Q165 -6 133.0 7.0Q101 20 78 43Q55 66 41.5 96.5Q28 127 28 163V201H130V169Q130 141 146.5 118.5Q163 96 202 96Q228 96 242.5 103.5Q257 111 265 125Q273 139 274.5 158.5Q276 178 276 202Q276 230 274.0 248.0Q272 266 266 277Q259 288 247.5 295.0Q236 302 217 310L144 340Q78 367 55.5 411.5Q33 456 33 523Q33 563 44.0 599.0Q55 635 77 661Q98 687 130.5 702.5Q163 718 208 718Q246 718 277.5 704.0Q309 690 332 667Q378 619 378 557Z" transform="translate(22.46543 59.20000) scale(0.003464458 -0.003146067)"/></g><g aria-label="RAMP" fill="#f7f5eb"><path d="M150 616V394H208Q235 394 251.0 401.5Q267 409 276 423Q284 437 287.0 457.5Q290 478 290 505Q290 532 287.0 552.5Q284 573 275 588Q256 616 203 616ZM48 0V712H212Q392 712 392 503Q392 440 372.5 396.0Q353 352 304 325L414 0H306L211 304H150V0Z" transform="translate(30.55208 59.20000) scale(0.003602564 -0.003146067)"/><path d="M254 249 204 507H202L152 249ZM2 0 161 712H246L405 0H303L273 153H134L104 0Z" transform="translate(32.24633 59.20000) scale(0.003602564 -0.003146067)"/><path d="M48 0V712H146L277 335H279L409 712H508V0H406V433H404L303 127H252L152 433H150V0Z" transform="translate(33.74245 59.20000) scale(0.003602564 -0.003146067)"/><path d="M48 0V712H201Q243 712 275.0 701.0Q307 690 333 662Q359 634 369.0 596.5Q379 559 379 495Q379 447 373.5 414.0Q368 381 350 352Q329 317 294.0 297.5Q259 278 202 278H150V0ZM150 616V374H199Q230 374 247.0 383.0Q264 392 272 408Q280 423 281.5 445.0Q283 467 283 494Q283 519 282.0 541.5Q281 564 273 581Q265 598 249.0 607.0Q233 616 203 616Z" transform="translate(35.60963 59.20000) scale(0.003602564 -0.003146067)"/></g><rect x="1.3900000000000006" y="81.94" width="10.12" height="10.12" fill="none" stroke="#f2c168" stroke-width=".28"/><g aria-label="G" fill="#f7f5eb"><path d="M42 544Q42 587 57.0 620.0Q72 653 97 675Q121 696 151.5 707.0Q182 718 213 718Q244 718 274.5 707.0Q305 696 330 675Q354 653 369.0 620.0Q384 587 384 544V508H282V544Q282 581 261.5 598.5Q241 616 213 616Q185 616 164.5 598.5Q144 581 144 544V168Q144 131 164.5 113.5Q185 96 213 96Q241 96 261.5 113.5Q282 131 282 168V302H201V392H384V168Q384 123 369.0 91.0Q354 59 330 38Q305 16 274.5 5.0Q244 -6 213 -6Q182 -6 151.5 5.0Q121 16 97 38Q72 59 57.0 91.0Q42 123 42 168Z" transform="translate(6.81746 77.63500) scale(0.004941520 -0.003890449)"/></g><rect x="15.89" y="81.94" width="10.12" height="10.12" fill="none" stroke="#f2c168" stroke-width=".28"/><g aria-label="H" fill="#f7f5eb"><path d="M48 0V712H150V407H276V712H378V0H276V317H150V0Z" transform="translate(18.43918 77.63500) scale(0.005121212 -0.003890449)"/></g><rect x="28.790000000000003" y="81.94" width="10.12" height="10.12" fill="none" stroke="#f2c168" stroke-width=".28"/><g aria-label="I" fill="#f7f5eb"><path d="M51 0V712H153V0Z" transform="translate(31.92000 77.63500) scale(0.005000000 -0.003890449)"/></g><rect x="1.3900000000000006" y="101.94" width="10.12" height="10.12" fill="none" stroke="#f2c168" stroke-width=".28"/><g aria-label="J" fill="#f7f5eb"><path d="M285 712V168Q285 95 239 46Q216 22 184.5 8.0Q153 -6 111 -6Q62 -6 29.5 15.5Q-3 37 -22 58L58 122Q69 111 83.5 103.5Q98 96 114 96Q123 96 135.0 99.5Q147 103 158 113Q169 122 176.0 138.5Q183 155 183 182V712Z" transform="translate(7.14611 97.63500) scale(0.005504886 -0.003890449)"/></g><rect x="15.89" y="101.94" width="10.12" height="10.12" fill="none" stroke="#f2c168" stroke-width=".28"/><g aria-label="K" fill="#f7f5eb"><path d="M48 0V712H150V387H152L301 712H403L264 427L429 0H321L205 316L150 213V0Z" transform="translate(18.47209 97.63500) scale(0.004435696 -0.003890449)"/></g><rect x="28.790000000000003" y="101.94" width="10.12" height="10.12" fill="none" stroke="#f2c168" stroke-width=".28"/><g aria-label="L" fill="#f7f5eb"><path d="M48 0V712H150V102H352V0Z" transform="translate(31.31816 97.63500) scale(0.005559211 -0.003890449)"/></g><path d="M1.45 52.13q1.35 -2.05 2.71 0t2.71 0t2.71 0t2.71 0" stroke="#f2c168" stroke-width="0.26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M27.75 52.13q1.35 -2.05 2.71 0t2.71 0t2.71 0t2.71 0" stroke="#f2c168" stroke-width="0.26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g aria-label="CV IN" fill="#f2c168"><path d="M372 203V159Q372 126 359.5 96.5Q347 67 325 44Q303 21 273.5 7.5Q244 -6 210 -6Q181 -6 151.0 2.0Q121 10 97 30Q73 50 57.5 81.5Q42 113 42 162V554Q42 589 54.0 619.0Q66 649 88 671Q110 693 140.5 705.5Q171 718 208 718Q280 718 325 671Q347 648 359.5 616.5Q372 585 372 548V508H270V542Q270 572 253.0 594.0Q236 616 207 616Q169 616 156.5 592.5Q144 569 144 533V169Q144 138 157.5 117.0Q171 96 206 96Q216 96 227.5 99.5Q239 103 249 111Q258 119 264.0 133.0Q270 147 270 168V203Z" transform="translate(16.65778 52.95500) scale(0.004576561 -0.002317416)"/><path d="M394 712 248 0H158L13 712H121L202 215H204L286 712Z" transform="translate(18.51077 52.95500) scale(0.004576561 -0.002317416)"/><path d="M51 0V712H153V0Z" transform="translate(20.91053 52.95500) scale(0.004576561 -0.002317416)"/><path d="M44 0V712H142L296 283H298V712H400V0H304L148 428H146V0Z" transform="translate(21.61938 52.95500) scale(0.004576561 -0.002317416)"/></g><path d="M1.45 72.62h11.65 M27.2 72.62h11.65" stroke="#f2c168" stroke-width="0.24" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g aria-label="CLOCK OUT" fill="#f2c168"><path d="M372 203V159Q372 126 359.5 96.5Q347 67 325 44Q303 21 273.5 7.5Q244 -6 210 -6Q181 -6 151.0 2.0Q121 10 97 30Q73 50 57.5 81.5Q42 113 42 162V554Q42 589 54.0 619.0Q66 649 88 671Q110 693 140.5 705.5Q171 718 208 718Q280 718 325 671Q347 648 359.5 616.5Q372 585 372 548V508H270V542Q270 572 253.0 594.0Q236 616 207 616Q169 616 156.5 592.5Q144 569 144 533V169Q144 138 157.5 117.0Q171 96 206 96Q216 96 227.5 99.5Q239 103 249 111Q258 119 264.0 133.0Q270 147 270 168V203Z" transform="translate(14.25128 73.43000) scale(0.003540971 -0.002275281)"/><path d="M48 0V712H150V102H352V0Z" transform="translate(15.58855 73.43000) scale(0.003540971 -0.002275281)"/><path d="M42 544Q42 587 57.0 620.0Q72 653 97 675Q121 696 151.5 707.0Q182 718 213 718Q244 718 274.5 707.0Q305 696 330 675Q354 653 369.0 620.0Q384 587 384 544V168Q384 123 369.0 91.0Q354 59 330 38Q305 16 274.5 5.0Q244 -6 213 -6Q182 -6 151.5 5.0Q121 16 97 38Q72 59 57.0 91.0Q42 123 42 168ZM144 168Q144 131 164.5 113.5Q185 96 213 96Q241 96 261.5 113.5Q282 131 282 168V544Q282 581 261.5 598.5Q241 616 213 616Q185 616 164.5 598.5Q144 581 144 544Z" transform="translate(16.87626 73.43000) scale(0.003540971 -0.002275281)"/><path d="M372 203V159Q372 126 359.5 96.5Q347 67 325 44Q303 21 273.5 7.5Q244 -6 210 -6Q181 -6 151.0 2.0Q121 10 97 30Q73 50 57.5 81.5Q42 113 42 162V554Q42 589 54.0 619.0Q66 649 88 671Q110 693 140.5 705.5Q171 718 208 718Q280 718 325 671Q347 648 359.5 616.5Q372 585 372 548V508H270V542Q270 572 253.0 594.0Q236 616 207 616Q169 616 156.5 592.5Q144 569 144 533V169Q144 138 157.5 117.0Q171 96 206 96Q216 96 227.5 99.5Q239 103 249 111Q258 119 264.0 133.0Q270 147 270 168V203Z" transform="translate(18.27727 73.43000) scale(0.003540971 -0.002275281)"/><path d="M48 0V712H150V387H152L301 712H403L264 427L429 0H321L205 316L150 213V0Z" transform="translate(19.61454 73.43000) scale(0.003540971 -0.002275281)"/><path d="M42 544Q42 587 57.0 620.0Q72 653 97 675Q121 696 151.5 707.0Q182 718 213 718Q244 718 274.5 707.0Q305 696 330 675Q354 653 369.0 620.0Q384 587 384 544V168Q384 123 369.0 91.0Q354 59 330 38Q305 16 274.5 5.0Q244 -6 213 -6Q182 -6 151.5 5.0Q121 16 97 38Q72 59 57.0 91.0Q42 123 42 168ZM144 168Q144 131 164.5 113.5Q185 96 213 96Q241 96 261.5 113.5Q282 131 282 168V544Q282 581 261.5 598.5Q241 616 213 616Q185 616 164.5 598.5Q144 581 144 544Z" transform="translate(21.79490 73.43000) scale(0.003540971 -0.002275281)"/><path d="M378 712V160Q378 125 365.5 95.5Q353 66 330 43Q307 20 277.0 7.0Q247 -6 213 -6Q179 -6 149.5 7.0Q120 20 97 43Q74 66 61.0 95.5Q48 125 48 160V712H150V170Q150 132 168.0 114.0Q186 96 213 96Q240 96 258.0 114.0Q276 132 276 170V712Z" transform="translate(23.17466 73.43000) scale(0.003540971 -0.002275281)"/><path d="M115 0V616H-3V712H335V616H217V0Z" transform="translate(24.71377 73.43000) scale(0.003540971 -0.002275281)"/></g><path d="M1.45 116.9h2v-1.1h1.7v-1.7h2.4v2h2.6v-1h1.9v-1.3h1.6v2h2.1v1.1h1.8v-2.2h1.5v1.2h2.1v-1.8h1.75v2.8h2.45v-1.1h2.05v-.9h1.7v2h2.6v-2.9h1.75v1.7h2.35v1.2h2.7" stroke="#f2c168" stroke-width="0.25" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.45 117.73H38.85" stroke="#f2c168" stroke-width="0.22" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.51 113.95h0.98 M3 113.46000000000001v0.98" stroke="#f2c168" stroke-width="0.24" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M30.07 114.33h1.0 M30.57 113.83v1.0" stroke="#f2c168" stroke-width="0.24" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24.1" cy="114.7" r="0.27" fill="#f2c168"/><circle cx="15.27" cy="113.56" r="0.23" fill="#f2c168"/><circle cx="37.56" cy="114.34" r="0.27" fill="#f2c168"/><g transform="translate(19.65 120.8)"><g id="signature"><g aria-label="MODUL.ARCORE" fill="#f7f5eb"><path d="M48 0V712H146L277 335H279L409 712H508V0H406V433H404L303 127H252L152 433H150V0Z" transform="translate(-10.34868 1.26380) scale(0.004139231 -0.003550000)"/><path d="M42 544Q42 587 57.0 620.0Q72 653 97 675Q121 696 151.5 707.0Q182 718 213 718Q244 718 274.5 707.0Q305 696 330 675Q354 653 369.0 620.0Q384 587 384 544V168Q384 123 369.0 91.0Q354 59 330 38Q305 16 274.5 5.0Q244 -6 213 -6Q182 -6 151.5 5.0Q121 16 97 38Q72 59 57.0 91.0Q42 123 42 168ZM144 168Q144 131 164.5 113.5Q185 96 213 96Q241 96 261.5 113.5Q282 131 282 168V544Q282 581 261.5 598.5Q241 616 213 616Q185 616 164.5 598.5Q144 581 144 544Z" transform="translate(-8.18980 1.26380) scale(0.004139231 -0.003550000)"/><path d="M48 0V712H199Q287 712 332.5 664.0Q378 616 378 528V195Q378 95 329.5 47.5Q281 0 190 0ZM150 616V96H197Q240 96 258.0 117.5Q276 139 276 185V528Q276 570 259.0 593.0Q242 616 197 616Z" transform="translate(-6.56902 1.26380) scale(0.004139231 -0.003550000)"/><path d="M378 712V160Q378 125 365.5 95.5Q353 66 330 43Q307 20 277.0 7.0Q247 -6 213 -6Q179 -6 149.5 7.0Q120 20 97 43Q74 66 61.0 95.5Q48 125 48 160V712H150V170Q150 132 168.0 114.0Q186 96 213 96Q240 96 258.0 114.0Q276 132 276 170V712Z" transform="translate(-4.97307 1.26380) scale(0.004139231 -0.003550000)"/><path d="M48 0V712H150V102H352V0Z" transform="translate(-3.37713 1.26380) scale(0.004139231 -0.003550000)"/><path d="M42 0V102H144V0Z" transform="translate(-1.86397 1.26380) scale(0.004139231 -0.003550000)"/><path d="M254 249 204 507H202L152 249ZM2 0 161 712H246L405 0H303L273 153H134L104 0Z" transform="translate(-1.04620 1.26380) scale(0.004139231 -0.003550000)"/><path d="M150 616V394H208Q235 394 251.0 401.5Q267 409 276 423Q284 437 287.0 457.5Q290 478 290 505Q290 532 287.0 552.5Q284 573 275 588Q256 616 203 616ZM48 0V712H212Q392 712 392 503Q392 440 372.5 396.0Q353 352 304 325L414 0H306L211 304H150V0Z" transform="translate(0.66151 1.26380) scale(0.004139231 -0.003550000)"/><path d="M372 203V159Q372 126 359.5 96.5Q347 67 325 44Q303 21 273.5 7.5Q244 -6 210 -6Q181 -6 151.0 2.0Q121 10 97 30Q73 50 57.5 81.5Q42 113 42 162V554Q42 589 54.0 619.0Q66 649 88 671Q110 693 140.5 705.5Q171 718 208 718Q280 718 325 671Q347 648 359.5 616.5Q372 585 372 548V508H270V542Q270 572 253.0 594.0Q236 616 207 616Q169 616 156.5 592.5Q144 569 144 533V169Q144 138 157.5 117.0Q171 96 206 96Q216 96 227.5 99.5Q239 103 249 111Q258 119 264.0 133.0Q270 147 270 168V203Z" transform="translate(2.43130 1.26380) scale(0.004139231 -0.003550000)"/><path d="M42 544Q42 587 57.0 620.0Q72 653 97 675Q121 696 151.5 707.0Q182 718 213 718Q244 718 274.5 707.0Q305 696 330 675Q354 653 369.0 620.0Q384 587 384 544V168Q384 123 369.0 91.0Q354 59 330 38Q305 16 274.5 5.0Q244 -6 213 -6Q182 -6 151.5 5.0Q121 16 97 38Q72 59 57.0 91.0Q42 123 42 168ZM144 168Q144 131 164.5 113.5Q185 96 213 96Q241 96 261.5 113.5Q282 131 282 168V544Q282 581 261.5 598.5Q241 616 213 616Q185 616 164.5 598.5Q144 581 144 544Z" transform="translate(4.02725 1.26380) scale(0.004139231 -0.003550000)"/><path d="M150 616V394H208Q235 394 251.0 401.5Q267 409 276 423Q284 437 287.0 457.5Q290 478 290 505Q290 532 287.0 552.5Q284 573 275 588Q256 616 203 616ZM48 0V712H212Q392 712 392 503Q392 440 372.5 396.0Q353 352 304 325L414 0H306L211 304H150V0Z" transform="translate(5.64803 1.26380) scale(0.004139231 -0.003550000)"/><path d="M48 0V712H352V616H150V407H326V311H150V102H352V0Z" transform="translate(7.39299 1.26380) scale(0.004139231 -0.003550000)"/></g><circle cx="-12.15" cy="-1.15" r="0.4" fill="#f2c168"/><circle cx="-12.15" cy="0.0" r="0.4" fill="#f2c168"/><circle cx="-12.15" cy="1.15" r="0.4" fill="#f2c168"/><path d="M9.65 .70h1.7L12.60 -.55" stroke="#f2c168" stroke-width="0.26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13.05" cy="-.55" r=".43" stroke="#f2c168" stroke-width=".26" fill="none"/></g></g></svg><div class="bolt "></div><div class="bolt r"></div><div class="bolt b"></div><div class="bolt b r"></div><button class="port" data-input="0" aria-label="Connect a 24 PPQN source" title="Connect a 24 PPQN source" style="--short-x:6.45em;--short-y:26.0em;--tilt:11deg"><span class="socket"><span class="nut"></span><span class="jack"></span></span></button><button class="port" data-input="1" aria-label="Reset pattern, bar and beat" title="Reset pattern, bar and beat" style="--short-x:20.95em;--short-y:26.0em;--tilt:54deg"><span class="socket"><span class="nut"></span><span class="jack"></span></span></button><button class="port" data-input="2" aria-label="Toggle the run gate" title="Toggle the run gate" style="--short-x:33.85em;--short-y:26.0em;--tilt:97deg"><span class="socket"><span class="nut"></span><span class="jack"></span></span></button><button class="port" data-input="3" aria-label="Tap quarter notes" title="Tap quarter notes" style="--short-x:6.45em;--short-y:44.0em;--tilt:40deg"><span class="socket"><span class="nut"></span><span class="jack"></span></span></button><button class="port" data-input="4" aria-label="Queue −1 BPM" title="Queue −1 BPM" style="--short-x:20.95em;--short-y:44.0em;--tilt:83deg"><span class="socket"><span class="nut"></span><span class="jack"></span></span></button><button class="port" data-input="5" aria-label="Queue +1 BPM" title="Queue +1 BPM" style="--short-x:33.85em;--short-y:44.0em;--tilt:26deg"><span class="socket"><span class="nut"></span><span class="jack"></span></span></button><button class="port" data-input="6" aria-label="Set tempo CV" title="Set tempo CV" style="--short-x:6.45em;--short-y:65.0em;--tilt:69deg"><span class="socket"><span class="nut"></span><span class="jack"></span></span></button><button class="port" data-input="7" aria-label="Set bars per pattern CV" title="Set bars per pattern CV" style="--short-x:20.95em;--short-y:65.0em;--tilt:12deg"><span class="socket"><span class="nut"></span><span class="jack"></span></span></button><button class="port" data-input="8" aria-label="Set ramp time CV" title="Set ramp time CV" style="--short-x:33.85em;--short-y:65.0em;--tilt:55deg"><span class="socket"><span class="nut"></span><span class="jack"></span></span></button><button class="port" data-jack="6" aria-label="Select clock G" title="Select clock G" style="--short-x:6.45em;--short-y:87.0em;--tilt:98deg"><span class="socket"><span class="nut"></span><span class="jack"></span></span></button><button class="port" data-jack="7" aria-label="Select clock H" title="Select clock H" style="--short-x:20.95em;--short-y:87.0em;--tilt:41deg"><span class="socket"><span class="nut"></span><span class="jack"></span></span></button><button class="port" data-jack="8" aria-label="Select clock I" title="Select clock I" style="--short-x:33.85em;--short-y:87.0em;--tilt:84deg"><span class="socket"><span class="nut"></span><span class="jack"></span></span></button><button class="port" data-jack="9" aria-label="Select clock J" title="Select clock J" style="--short-x:6.45em;--short-y:107.0em;--tilt:27deg"><span class="socket"><span class="nut"></span><span class="jack"></span></span></button><button class="port" data-jack="10" aria-label="Select clock K" title="Select clock K" style="--short-x:20.95em;--short-y:107.0em;--tilt:70deg"><span class="socket"><span class="nut"></span><span class="jack"></span></span></button><button class="port" data-jack="11" aria-label="Select clock L" title="Select clock L" style="--short-x:33.85em;--short-y:107.0em;--tilt:13deg"><span class="socket"><span class="nut"></span><span class="jack"></span></span></button><i class="dome" style="left:3.85em;top:76.25em"></i><i class="dome" style="left:23.55em;top:76.25em"></i><i class="dome" style="left:36.45em;top:76.25em"></i><i class="dome" style="left:3.85em;top:96.25em"></i><i class="dome" style="left:23.55em;top:96.25em"></i><i class="dome" style="left:36.45em;top:96.25em"></i></div></div></div><aside aria-label="Prototype controls">
   <header>
     <div class="meta"><span class="brand"><svg viewBox="-13 -2 27 4" aria-label="MODUL.ARCORE"><use href="#signature"/></svg></span>
+      <button id="showStage" class="action" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path id="corners" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Fullscreen</button>
       <div class="group" id="sizes" role="group" aria-label="Compare front panels">
         <button data-size="10" aria-pressed="true">10 HP</button><button data-size="16" aria-pressed="false">16 HP</button>
       </div>
@@ -810,7 +1013,7 @@ button:disabled,input:disabled{opacity:.42;cursor:default}
 <h2>Playing Tapage + Nocturne</h2>
 <p>Click the six upper jacks to send a signal. CLK connects an ideal 24 PPQN source. Disconnect CLK for manual tempo, tap or tempo CV. RUN is a gate. RESET returns to 01 / 01 / 1 and clears queued commands. Click a CV jack to focus its slider. Disconnecting CLK retains the last BPM.</p>
 <p>The three sliders send voltage changes. RAMP sets the duration of the next tempo move. BARS selects the next pattern length. TEMPO commits a BPM target at the selected beat, bar or pattern. The screen follows the selected bank of six outputs.</p>
-<p>This preview is silent. The six yellow lamps are stretched on screen to make short pulses visible.</p>
+<p>The demo starts silently. <b>Click</b> monitors the beat and the selected output. In <b>Groove</b>, the kick follows the beat, the hat follows your selection and the bass sequencer follows C.</p>
 <h3>Set an output</h3>
 <p>Choose <b>Beat</b>, <b>Bar</b> or <b>PTN</b>. Tap <b>OUT</b> and use <b>− / +</b> to select A–L. Tap a gold ratio on the top row or turn the encoder and press it. Press without turning for ×1. Tap <b>OUT</b> again to return to tempo.</p>
 <p>Each clock has its own pending change. Tap a waiting choice again to cancel it. A new setting starts on the chosen boundary. While stopped, edits apply immediately. This browser remembers applied ratios when local storage is available.</p>
@@ -822,7 +1025,7 @@ button:disabled,input:disabled{opacity:.42;cursor:default}
 <h3>Make a transition</h3>
 <p>Exit OUT to set the timing of the next change. You can queue several outputs and a tempo move for the same boundary.</p>
 <p>Each tap of <b>Ramp</b> steps through 1, 2, 4, 8, 16 bars and back to Step. Set it before arming. Tap <b>+</b> or <b>−</b> to queue a change. Further taps add up. Hold either for a temporary 3% bend.</p>
-<p>For a larger change drag the encoder up or down. Press to confirm. A new target replaces the queued one. Press with no edit to cancel a waiting change or freeze a running ramp. While stopped, setting tempo takes effect directly.</p>
+<p>For a larger change drag the encoder up or down. Press to confirm. A new target replaces the queued one. Press with no edit to cancel a waiting change or freeze a running ramp. The two example ramps use the selected boundary. While stopped, setting tempo takes effect directly.</p>
 <h3>Patch the rack</h3>
 <p>Each of the twelve clocks is relative to the master beat. On Tapage, RUN stays high during playback and RESET marks start, BAR and PTN mark their downbeats. The browser sends no voltage or MIDI.</p>
 <h3>Shortcuts</h3>
@@ -844,6 +1047,86 @@ button:disabled,input:disabled{opacity:.42;cursor:default}
   <canvas id="pixelCanvas" width="160" height="128"></canvas>
   <div class="zoom"><button data-zoom="1">1×</button><button data-zoom="2">2×</button><button data-zoom="3">3×</button><span>160 × 128</span></div>
 </dialog>
+<!-- STANDALONE -->
+<div id="stage" hidden aria-label="Tapage fullscreen player">
+  <div id="instrument">
+    <div id="topRail">
+      <button id="stageListen" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h3l4-3v10l-4-3H5z"/><path d="M15 9q3 3 0 6m2-8q5 5 0 10" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+        <span>Listen</span>
+      </button>
+      <div id="titleRail">
+        <svg viewBox="0 0 30.54 4.6" preserveAspectRatio="none" aria-hidden="true"><g id="weave" transform="translate(0 2.3) rotate(-90)"/></svg>
+        <svg id="stageTitle" viewBox="14.8 .95 20.9 5.3" aria-label="Tapage"></svg>
+        <svg viewBox="0 0 30.54 4.6" preserveAspectRatio="none" aria-hidden="true"><use href="#weave"/></svg>
+      </div>
+      <div id="stageKeys">
+        <button id="expandStage" aria-label="Browser fullscreen" title="Browser fullscreen"><svg viewBox="-4 -4 32 32" aria-hidden="true"><use href="#corners"/></svg></button>
+        <button id="stageMore" aria-label="More" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/></svg><span>More</span></button>
+      </div>
+    </div>
+    <div id="deck">
+      <div id="masterClock">
+        <div id="screenRow">
+          <div id="runPorts"></div><div id="screenSlot"></div><div id="barPorts"></div>
+        </div>
+        <div id="clockKeys">
+          <div id="boundaryKeys"></div>
+          <div id="transportKeys">
+            <div id="dialSlot">
+              <svg id="dialScale" viewBox="-11 -8.5 22 17" aria-hidden="true"></svg>
+              <strong id="dialLabel"></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="clocks">
+        <div id="jackBank"></div>
+        <div id="scope" role="group" aria-label="Clock pulses over one bar">
+          <div id="lanes"></div><i id="playhead"></i>
+        </div>
+        <div id="ratioTitle"><strong id="selectedClock"></strong><span id="stageWhen"></span></div>
+        <div id="ratioKeys"></div>
+        <div id="quickKeys">
+          <button id="patternKey" title="Bars per pattern">Pattern <b></b></button>
+          <button id="rampKey" title="Tempo ramp in bars">Ramp <b></b></button>
+          <button id="tempoKey"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 13h6L17 3h6" fill="none" stroke="currentColor" stroke-width="2"/></svg> Tempo</button>
+          <button id="inputKey" hidden>Inputs</button>
+        </div>
+      </div>
+    </div>
+    <div id="bottomRail"><svg viewBox="-13 -2 27 4" aria-label="MODUL.ARCORE"><use href="#signature"/></svg></div>
+  </div>
+  <dialog id="stageMenu" aria-label="Player settings">
+    <nav>
+      <button data-tab="timing">Timing</button>
+      <button data-tab="patchSlot" hidden>Nocturne</button>
+      <button data-tab="player">Player</button>
+      <button id="closeMenu" aria-label="Close settings">×</button>
+    </nav>
+    <div id="timing">
+      <div class="legend">Bars per pattern</div>
+      <div id="lengthSlot"></div>
+      <div class="legend">Tempo ramp in bars</div>
+      <div class="group" id="ramps"></div>
+    </div>
+    <div id="patchSlot" hidden></div>
+    <div id="player" hidden>
+      <div class="legend" id="monitorLabel">Monitor</div>
+      <div id="soundSlot"></div>
+      <div class="group"><button id="stageGuide">Player’s guide</button><button id="exitStage">Exit fullscreen</button></div>
+      <p>Click follows the beat and the selected clock. Groove adds drums and a bass line clocked by C.</p>
+      <p>Tap a jack or pulse row, then a ratio. Gold shows the live setting. Tap a dashed key to cancel its change. Tap the LCD for a larger view.</p>
+      <p>Drag the dial and press to confirm. Tap − or + to step, hold to bend. In OUT mode those keys select a jack and the dial sets its ratio.</p>
+    </div>
+  </dialog>
+  <dialog id="fullscreenHelp" aria-label="Fullscreen help">
+    <h2>Hide browser controls</h2>
+    <p>The clock fits the window. This browser can’t hide its controls here. In Safari on iPhone, use Hide Toolbar or open the player from the Home Screen.</p>
+    <form method="dialog"><button class="action">OK</button></form>
+  </dialog>
+</div>
+<!-- END STANDALONE -->
 <script id="transport">
 // One quarter is 1,680 integer units. All supported periods are exact.
 // The internal 24 PPQ grid keeps transport running even with all outputs off.
@@ -1003,6 +1286,7 @@ const duration = n=>n ? n+' BAR'+(n>1?'S':'') : 'STEP';
 const count = n=>n>4 ? duration(Math.ceil(n/4)) : Math.ceil(n)+' BEAT'+(Math.ceil(n)>1?'S':'');
 const move = n=>n ? n+' BAR RAMP' : 'STEP';
 const t = new Transport();
+let stage,monitorOutput;
 const sizes = all('[data-size]');
 sizes.forEach(button=>button.onclick=()=>{
   const hp=button.dataset.size;
@@ -1064,12 +1348,14 @@ $('ratios').innerHTML=gridLabels.map(label=>{
 const ratios=all('[data-ratio]');
 const legends=['Next beat · 1','Next bar · 2','Next pattern · 3. Hold and turn for length.','Cycle ramp duration · R'];
 const rect = (x,y,w,h,fill)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx=".3" fill="'+fill+'"/>';
-// Show one real bar of both pulse trains. A dotted quarter can span a bar line.
+// Offset of the first pulse in this bar, preserving phase across bar lines.
+function firstPulse({ratio:r,origin}) {
+  const barStart=Math.floor(t.phase/4)*4*GRID;
+  return origin>barStart ? origin-barStart : r.period ? (r.period-(barStart-origin)%r.period)%r.period : 0;
+}
 function showOutputs() {
   rememberOutputs();
-  const {ratio:r,pending,origin}=current(), name=CLOCK_NAMES[selected];
-  const barStart=Math.floor(t.phase/4)*4*GRID;
-  const first=origin>barStart ? origin-barStart : r.period ? (r.period-(barStart-origin)%r.period)%r.period : 0;
+  const {ratio:r,pending}=current(), name=CLOCK_NAMES[selected], first=firstPulse(current());
   const id=[r.label,first].join('/');
   if ($('pulses').dataset.map!==id) {
     let rows='';
@@ -1247,8 +1533,9 @@ function display() {
   showOutputs();
   lengths.forEach(b=>pressed(b,Number(b.dataset.bars)===(t.nextLength??t.length)));
   pressed($('run'),t.running);
-  $('dial').style.setProperty('--angle',angle+'deg');
+  $('encoder').style.setProperty('--angle',angle+'deg');
   sockets.forEach((s,i)=>s.classList.toggle('on',t.running && (JACKS[i]==='RUN'||lit[i]>now)));
+  stage?.refresh();
   if (now-graphAt>45) { plot(); graphAt=now }
 }
 function plot() {
@@ -1285,7 +1572,7 @@ function act(fn,retime=false) {
   showRampUntil=0;
   fn();
   if(ext) lockTempo();
-
+  if (retime) monitorOutput?.retime();
   graphAt=-Infinity;
   display();
 }
@@ -1293,11 +1580,12 @@ function run() {
   sync();
   showRampUntil=0;
   draft=ratioDraft=null;
-
+  monitorOutput?.stop();
   history=[]; lit.fill(-Infinity); extraLit.fill(-Infinity);
   if (t.running) t.rewind();
   else {
     t.start(edge);
+    monitorOutput?.start();
   }
   display();
 }
@@ -1445,8 +1733,9 @@ $('focus').onclick=$('exit').onclick=focusPanel;
 $('guide').onclick=()=>$('help').showModal();
 document.addEventListener('keydown',e=>{
   if (e.target.tagName==='INPUT')return;
-  if (e.metaKey||e.ctrlKey||e.altKey||$('help').open||$('pixelView').open) return;
+  if (e.metaKey||e.ctrlKey||e.altKey||document.querySelector('dialog[open]')) return;
   const key=e.key.toLowerCase();
+  if (stage?.active() && key==='escape' && stage.escape()) return;
   if (key==='enter' && e.target.tagName==='BUTTON' && draft===null && !ratioDraft && !outMode) return;
   if (Object.hasOwn(ratioKeys,key)) {
     e.preventDefault();
@@ -1472,6 +1761,341 @@ window.addEventListener('blur',()=>{ if (held) release(held.source,true);lengthH
 function frame() {
   sync(); display(); requestAnimationFrame(frame);
 }
+
+/* STANDALONE */
+// The monitor predicts the next 90 ms from a disposable copy. It never advances
+// the panel's position. Discard unsounded notes after a performance edit.
+let audio,noise,master,monitorTimer, monitor='off', scheduled=-1;
+const voices = new Map();
+function makeAudio() {
+  audio = new AudioContext();
+  master = audio.createGain();
+  master.gain.value=.45;
+  master.connect(audio.destination);
+  noise=audio.createBuffer(1,Math.floor(audio.sampleRate*.25),audio.sampleRate);
+  const a=noise.getChannelData(0);
+  for (let i=0;i<a.length;i++) a[i]=Math.random()*2-1;
+}
+function voice(at,hz,end,seconds,volume,type='sine') {
+  const osc = type==='noise'?audio.createBufferSource():audio.createOscillator();
+  const gain = audio.createGain();
+  if (type==='noise') {
+    osc.buffer=noise;
+    const eq=audio.createBiquadFilter();
+    eq.type='highpass';
+    eq.frequency.value=hz;
+    osc.connect(eq).connect(gain);
+  } else {
+    osc.type=type;
+    osc.frequency.setValueAtTime(hz,at);
+    osc.frequency.exponentialRampToValueAtTime(end,at+seconds*.4);
+    osc.connect(gain);
+  }
+  gain.gain.setValueAtTime(.0001,at);
+  gain.gain.linearRampToValueAtTime(volume,at+.002);
+  gain.gain.exponentialRampToValueAtTime(.0001,at+seconds);
+  gain.connect(master);
+  osc.start(at); osc.stop(at+seconds+.005);
+  voices.set(osc,at);
+  osc.onended=()=>voices.delete(osc);
+}
+function playStep(s,at) {
+  const step = (s.tick/(GRID/4))%16;
+  if (monitor==='click') {
+    if (step%4===0) {
+      const f=step?560:s.phase===s.origin?1040:780;
+      voice(at,f,f,.07,.37,'triangle');
+    }
+    if (s.pulse(selected)) voice(at,2400,1700,.048,.29,'triangle');
+  }
+  if (monitor==='groove') {
+    if (step%4===0) voice(at,160,48,.29,.94);
+    if (step===4||step===12) {
+      voice(at,1100,0,.138,.37,'noise'); voice(at,215,164,.105,.26);
+    }
+    if (s.pulse(selected)) {
+      voice(at,5800,0,.115,.32,'noise');
+      voice(at,1440,820,.058,.18,'triangle');
+    }
+    if (s.pulse(2) && [2,5,7,10,14].includes(s.bassStep)) {
+      const bass=s.pattern%2?55:65.406;
+      voice(at,bass*2,bass,Math.min(.165,96*s.clocks[2].ratio.period/(GRID*s.bpm)),.30,'triangle');
+    }
+    if (s.phase===s.origin) voice(at,940,470,.17,.21);
+  }
+}
+function silence(all=false) {
+  if (!audio) return;
+  for (const [v,time] of voices) if (all||time>audio.currentTime) {v.stop();voices.delete(v)}
+  scheduled=t.tick;
+}
+function schedule() {
+  if (!audio || monitor==='off' || !t.running || audio.state!=='running') return;
+  const future = t.preview();
+  const start = audio.currentTime;
+  future.advance(.09,(s,offset)=>{
+    if (s.tick<=scheduled) return;
+    scheduled=s.tick;
+    playStep(s,start+offset);
+  });
+}
+all('[data-sound]').forEach(b=>b.onclick=async()=>{
+  sync(); silence(true); clearInterval(monitorTimer);
+  monitor=b.dataset.sound;
+  all('[data-sound]').forEach(btn=>pressed(btn,b===btn));
+  if (monitor==='off') return;
+  try {
+    if (!audio) makeAudio();
+    await audio.resume();
+    clearInterval(monitorTimer);
+    if (monitor!=='off') monitorTimer=setInterval(()=>{sync();schedule()},20);
+    sync(); schedule();
+  } catch(e) {
+    monitor='off';
+    all('[data-sound]').forEach(btn=>pressed(btn,btn.dataset.sound==='off'));
+    put('listen','Audio unavailable');
+  }
+});
+monitorOutput={
+  start() {
+    if (monitor!=='off' && audio) playStep(t,audio.currentTime+.004);
+    scheduled=0;
+    schedule();
+  },
+  stop() {silence(true)},
+  retime() {silence();schedule()}
+};
+
+// The rack owns its embedded panels and audio clock. Only standalone pages change layout.
+if (window===window.top) stage=fullscreenPlayer();
+
+function fullscreenPlayer() {
+  const root=document.documentElement, app=$('stage'), entry=$('showStage');
+  const menu=$('stageMenu'), help=$('fullscreenHelp'), expand=$('expandStage'), listen=$('stageListen');
+  const paired=!!$('patch'), active=()=>!app.hidden;
+  const landscape=matchMedia('(orientation:landscape) and (pointer:coarse) and (max-height:540px) and (max-width:1024px)');
+  const installed=navigator.standalone===true || matchMedia('(display-mode: standalone)').matches;
+  const browserFull=matchMedia('(display-mode: fullscreen)');
+  let automatic=false,owned=false,priorY=0,lastSound='click';
+  entry.hidden=false;
+  app.classList.toggle('paired',paired);
+  if (paired) {
+    $('inputKey').hidden=false;
+    menu.querySelector('[data-tab="patchSlot"]').hidden=false;
+  }
+
+  // Reuse the plate's lettering, braid, 60 divisions and the actual socket finishes.
+  const plate=document.querySelector('.plate10');
+  for (const [id,selector] of [['stageTitle','[aria-label="TAPAGE"]'],['weave','.braid'],['dialScale','.balance']]) {
+    const ink=plate.querySelector(selector).cloneNode(true);
+    ink.removeAttribute('transform');
+    $(id).append(ink);
+  }
+  const plugs=jacks.map((jack,i)=>{
+    const tag=document.createElement('span'), plug=document.createElement('span');
+    tag.className='tag';
+    tag.innerHTML='<i></i>CLK '+CLOCK_NAMES[i];
+    plug.className='plug';
+    plug.style.setProperty('--tilt',jack.style.getPropertyValue('--tilt'));
+    plug.append(jack.querySelector('.socket').cloneNode(true));
+    return {tag,plug};
+  });
+  const ramps=DURATIONS.map(n=>{
+    const button=document.createElement('button');
+    button.textContent=n||'Step';
+    button.onclick=()=>act(()=>{bars=n});
+    $('ramps').append(button);
+    return button;
+  });
+
+  // One bar of the selected six-clock bank. Cache paths until a phase or ratio changes.
+  const lanes=Array.from({length:6},(_,i)=>{
+    const button=document.createElement('button');
+    button.innerHTML='<span></span><svg viewBox="0 0 960 10" preserveAspectRatio="none" aria-hidden="true"><path/></svg>';
+    button.onclick=()=>pickOutput(i+(selected<6?0:6));
+    $('lanes').append(button);
+    return {button,label:button.firstChild,path:button.querySelector('path')};
+  });
+  function drawBank() {
+    const bank=selected<6?0:6;
+    lanes.forEach((lane,i)=>{
+      const index=i+bank,clock=t.clocks[index],period=clock.ratio.period,first=firstPulse(clock);
+      pressed(lane.button,index===selected);
+      if (lane.period===period && lane.first===first && lane.index===index) return;
+      Object.assign(lane,{period,first,index});
+      lane.label.textContent=CLOCK_NAMES[index];
+      lane.button.setAttribute('aria-label','Clock '+CLOCK_NAMES[index]+' · '+hits(clock.ratio));
+      const scale=960/(4*GRID), width=Math.min(13,period*scale*.48);
+      let trace='';
+      for (let at=first;period && at<4*GRID;at+=period)
+        trace+='M'+(at*scale).toFixed(2)+' 2h'+width+'v6h-'+width+'Z';
+      lane.path.setAttribute('d',trace);
+    });
+    $('playhead').style.transform='translateX('+(t.phase%4*25)+'%)';
+    $('playhead').hidden=!t.running;
+  }
+
+  // Move live controls only while playing fullscreen. Leave markers for print and exit.
+  const restore=[];
+  function place(node,slot) {
+    const marker=document.createComment(node.id||slot);
+    node.before(marker);
+    $(slot).append(node);
+    restore.push(()=>marker.replaceWith(node));
+  }
+  function mount() {
+    for (const rail of [$('topRail'),$('bottomRail')]) {
+      for (const bolt of all('#face>.bolt').slice(0,2)) rail.append(bolt.cloneNode(true));
+    }
+    restore.push(()=>all('#instrument .bolt').forEach(b=>b.remove()));
+    place($('lcd'),'screenSlot');
+    for (const i of [3,4,8,9]) place(sockets[i],i<5?'runPorts':'barPorts');
+    for (const key of fast) place(key,'boundaryKeys');
+    for (const id of ['run','out','minus','plus']) place($(id),'transportKeys');
+    place(knob,'dialSlot');
+    place($('channels'),'jackBank');
+    channels.forEach((b,i)=>b.firstChild.replaceWith(plugs[i].tag,plugs[i].plug));
+    place($('clockRead'),'ratioTitle');
+    place($('ratios'),'ratioKeys');
+    place($('lengths'),'lengthSlot');
+    place($('sounds'),'soundSlot');
+    place($('graph').closest('section'),'timing');
+    if (paired) place($('patch'),'patchSlot');
+  }
+  function unmount() {
+    channels.forEach((b,i)=>{
+      plugs[i].tag.replaceWith(CLOCK_NAMES[i]);
+      plugs[i].plug.remove();
+      b.classList.remove('on');
+    });
+    for (const undo of restore.splice(0)) undo();
+  }
+  function releaseKeys() {
+    if (held) release(held.source,true);
+    drag=null;
+    lengthHeld=changedLength=false;
+  }
+  function show(auto) {
+    if (active()) return;
+    automatic=auto;
+    priorY=scrollY;
+    releaseKeys();
+    mount();
+    app.hidden=false;
+    root.classList.add('stage');
+    refresh();
+    syncExpand();
+  }
+  function close() {
+    if (!active()) return;
+    releaseKeys();
+    for (const dialog of all('dialog[open]')) dialog.close();
+    automatic=false;
+    if (restore.length) unmount();
+    app.hidden=true;
+    root.classList.remove('stage');
+    if (owned && document.fullscreenElement===root) document.exitFullscreen().catch(()=>{});
+    entry.focus({preventScroll:true});
+    scrollTo(0,priorY);
+  }
+  addEventListener('beforeprint',()=>{if (active() && restore.length) unmount()});
+  addEventListener('afterprint',()=>{if (active() && !restore.length) {mount();refresh()}});
+
+  function setValue(key,value) {
+    const b=$(key).lastElementChild;
+    if (b.textContent!==value) b.textContent=value;
+  }
+  function refresh() {
+    if (!active() || !restore.length) return;
+    drawBank();
+    channels.forEach((b,i)=>b.classList.toggle('on',jacks[i].classList.contains('on')));
+    const name=CLOCK_NAMES[selected], locked=paired && !$('external').hidden;
+    put('selectedClock','CLK '+name);
+    put('stageWhen',current().pending?'':t.running?'NEXT '+when.toUpperCase():'SET NOW');
+    $('dialLabel').classList.toggle('edit',!!ratioDraft||draft!==null);
+    put('dialLabel',outMode?(ratioDraft?'SET '+ratioDraft.label:'OUT '+name):
+      locked?'EXTERNAL':draft!==null?(t.running?'ARM ':'SET ')+bpmText(draft):t.queued?'CANCEL':t.glide?'HOLD':'TEMPO');
+    const length=t.nextLength??t.length;
+    setValue('patternKey',(t.nextLength?'→':'')+length+'b');
+    setValue('rampKey',bars?bars+'b':'Step');
+    if (paired && $('rise').disabled!==locked) {
+      for (const id of ['rise','fall','cancel']) $(id).disabled=locked;
+    }
+    ramps.forEach((b,i)=>pressed(b,DURATIONS[i]===bars));
+    if (monitor!=='off') lastSound=monitor;
+    pressed(listen,monitor!=='off');
+    const action=monitor==='off'?'Listen':'Mute';
+    setValue('stageListen',action);
+    if (listen.getAttribute('aria-label')!==action) listen.setAttribute('aria-label',action);
+    put('monitorLabel',$('listen').textContent);
+  }
+
+  function openMenu(tab) {
+    releaseKeys();
+    for (const button of all('#stageMenu [data-tab]')) {
+      const current=button.dataset.tab===tab;
+      pressed(button,current);
+      button.autofocus=current;
+      $(button.dataset.tab).hidden=!current;
+    }
+    if (!menu.open) menu.showModal();
+    menu.scrollTop=0;
+  }
+  for (const button of all('#stageMenu [data-tab]')) button.onclick=()=>openMenu(button.dataset.tab);
+  for (const id of ['patternKey','rampKey','tempoKey']) $(id).onclick=()=>openMenu('timing');
+  $('inputKey').onclick=()=>openMenu('patchSlot');
+  $('stageMore').onclick=()=>openMenu('player');
+  $('closeMenu').onclick=()=>menu.close();
+  $('exitStage').onclick=close;
+  $('stageGuide').onclick=()=>{menu.close();$('guide').click()};
+  menu.addEventListener('click',e=>{
+    if (e.target!==menu) return;
+    const r=menu.getBoundingClientRect();
+    if (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) menu.close();
+  });
+  listen.onclick=()=>{
+    if (monitor==='off' && !t.running) run();
+    const sound=monitor==='off'?lastSound:'off';
+    document.querySelector('[data-sound="'+sound+'"]').click();
+    refresh();
+  };
+
+  function syncExpand() {
+    expand.hidden=!!document.fullscreenElement || installed || browserFull.matches;
+  }
+  async function maximize() {
+    if (!active() || expand.hidden) return;
+    if (document.fullscreenEnabled && root.requestFullscreen) {
+      try {await root.requestFullscreen({navigationUI:'hide'});return} catch {}
+    }
+    if (active() && !help.open) help.showModal();
+  }
+  browserFull.addEventListener('change',syncExpand);
+  document.addEventListener('fullscreenchange',()=>{
+    if (document.fullscreenElement===root) {owned=true;automatic=false}
+    else if (owned) {owned=false;close()}
+    syncExpand();
+  });
+  entry.onclick=()=>{show(false);maximize()};
+  expand.onclick=maximize;
+  const param=new URLSearchParams(location.search).get('fullscreen');
+  if (param==='1'||(installed && param!=='0')) show(false);
+  else if (param!=='0') {
+    const rotate=()=>{
+      if (landscape.matches) show(true);
+      else if (automatic) close();
+    };
+    landscape.addEventListener('change',rotate);
+    rotate();
+  }
+  function escape() {
+    if (outMode ? ratioDraft||current().pending : draft!==null||t.queued||t.glide) return false;
+    close();
+    return true;
+  }
+  return {active,refresh,escape};
+}
+/* END STANDALONE */
 // The six X bits share the same scheduler, latch boundary and reset as A-F.
 const extraLit=Array(6).fill(-Infinity), domes=all('.dome'), gateButtons=all('[data-gate]'), inputs=all('[data-input]');
 const volts=all('.volts input'), extBpm=$('extBpm');
@@ -1480,7 +2104,11 @@ function lockTempo(){
   if (!outMode) draft=null;
 }
 function showFollower(){
-  domes.forEach((lamp,i)=>lamp.classList.toggle('fired',t.running && extraLit[i]>now));
+  domes.forEach((lamp,i)=>{
+    const on=t.running && extraLit[i]>now;
+    lamp.classList.toggle('fired',on);
+    jacks[i+6].classList.toggle('on',on);
+  });
   for (const i of [0,2]) for(const b of [inputs[i],gateButtons[i]])pressed(b,i===0?ext:t.running);
   $('external').hidden=!ext;
   put('extVal',extBpm.value+' BPM');
@@ -1508,8 +2136,12 @@ function trigger(i) {
     act(()=>{
       draft=ratioDraft=null;
       t.rewind(); history=[]; lit.fill(-Infinity); extraLit.fill(-Infinity);
-      if(wasPlaying)t.start(edge);
-    },true);
+      if(wasPlaying){
+        monitorOutput?.stop();
+        t.start(edge);
+        monitorOutput?.start();
+      }
+    });
     notice('Reset · 01 / 01 / 1');
   } else if(i===2){
     extraLit.fill(-Infinity); run(); notice(t.running?'Run gate high':'Run gate low');

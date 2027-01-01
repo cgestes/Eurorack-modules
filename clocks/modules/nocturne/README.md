@@ -4,13 +4,17 @@
 
 Upload the two ZIPs separately.
 
-[Play the 18 HP pair](../../prototypes/Nocturne.html) · [See the controls](Preview.png) · [Print a full-size fit check](output/pdf/Nocturne-1-to-1.pdf) · [Panel render](Panel-N1.png)
+[Play the pair fullscreen](../../prototypes/Nocturne.html?fullscreen=1) · [Play the 18 HP pair](../../prototypes/Nocturne.html) · [See the controls](Preview.png) · [Print a full-size fit check](output/pdf/Nocturne-1-to-1.pdf) · [Panel render](Panel-N1.png)
 
 [Four schematic sheets](output/pdf/Nocturne-N1.pdf) · [Assembly and copper](output/pdf/Nocturne-N1-Boards.pdf) · [KiCad project](hardware/Nocturne/Nocturne.kicad_pro) · [Faceplate](hardware/Panel/Panel.kicad_pcb) · [Board BOM](hardware/BOM.csv) · [Ribbon parts](hardware/Harness.csv) · [Build notes](hardware/README.md)
 
 ![Tapage and Nocturne. The display is following outputs G to L.](Duo.png)
 
 **TAPAGE** keeps the clock, screen and controls. **NOCTURNE** gives the rest of the rack a way to play it. One ribbon takes all 15 available signals on EXP-26. The pair has twelve independently configurable clocks and four dedicated transport outputs. One Pico 2 owns all the timing.
+
+## Fullscreen with Tapage
+
+Tap **Fullscreen** or turn a phone sideways. Select any of the twelve clocks to see its bank of six across the current bar. Tap **Inputs** to send triggers, move the CV sliders or connect the external clock. **Listen** monitors the beat and the selected output. Choose **Groove** or exit fullscreen under **More**. [Tapage player controls](../tapage/README.md#fullscreen-player)
 
 ## Try a transition
 
@@ -34,7 +38,7 @@ The browser sends CV changes as events. It remembers applied output ratios local
 
 ## What has been tested
 
-N1.0 is a **routed prototype**. The silent, self-contained preview uses Tapage's existing transport and WebAssembly screen renderer. It models ideal clock lock and stretches the lamp flashes for visibility. It does not measure edge jitter, startup, ADC noise or LED brightness. Tapage's [Pico 2 firmware](../tapage/firmware/README.md) still tests the screen only. The physical clock engine and expander handling remain to be implemented.
+N1.0 is a **routed prototype**. The self-contained preview uses Tapage's transport, optional browser audio monitor and WebAssembly screen renderer. It models ideal clock lock and stretches the lamp flashes for visibility. It does not measure edge jitter, startup, ADC noise or LED brightness. Tapage's [Pico 2 firmware](../tapage/firmware/README.md) still tests the screen only. The physical clock engine and expander handling remain to be implemented.
 
 [Check the hardware](hardware/CHECKLIST.md) before considering fabrication. The design has no second rack power connector. With power off, connect J1 only to Tapage J2. See the [interface and bench plan](hardware/README.md) for polarity, signal levels, operating estimates and remaining risks.
 

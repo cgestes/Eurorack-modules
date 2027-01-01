@@ -1,5 +1,7 @@
 # Clocks
 
+[Play Tapage fullscreen](prototypes/Tapage.html?fullscreen=1) · [Play fullscreen with Nocturne](prototypes/Nocturne.html?fullscreen=1)
+
 | Module | State | Start here |
 |---|---|---|
 | **Tapage** · 10 HP | Playable, with M2.0 boards routed. Master clock with six clock outputs, tempo ramps and four transport outputs. | [Play it](prototypes/Tapage.html) · [Guide](modules/tapage/README.md) · [Hardware](modules/tapage/hardware/README.md) |

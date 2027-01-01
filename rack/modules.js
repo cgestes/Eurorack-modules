@@ -437,16 +437,20 @@ window.RACK_CATALOGUE = {
       "next": "Nothing is open on this side. What is left is on the Nocturne inputs: the phase of CLK and their delay.",
       "hardware": "M2.0 routed boards",
       "goesWith": "Nocturne on its right",
-      "family": "tapage",
-      "engine": "tapage",
-      "source": "clocks/modules/tapage",
-      "subject": "clocks",
       "links": [
+        [
+          "Play fullscreen",
+          "prototypes/clocks/Tapage.html?fullscreen=1"
+        ],
         [
           "Folder",
           "https://github.com/cgestes/Eurorack-modules/tree/main/clocks/modules/tapage"
         ]
       ],
+      "family": "tapage",
+      "engine": "tapage",
+      "source": "clocks/modules/tapage",
+      "subject": "clocks",
       "prototypes": [
         "tapage",
         "nocturne",
@@ -469,16 +473,20 @@ window.RACK_CATALOGUE = {
       "next": "Lock CLK to the phase of the incoming pulses, not only to their tempo, and cut the 30 ms the inputs take to act.",
       "hardware": "N1.0 routed prototype",
       "goesWith": "Sits right of Tapage",
-      "family": "tapage",
-      "engine": "tapage",
-      "source": "clocks/modules/nocturne",
-      "subject": "clocks",
       "links": [
+        [
+          "Play fullscreen with Tapage",
+          "prototypes/clocks/Nocturne.html?fullscreen=1"
+        ],
         [
           "Folder",
           "https://github.com/cgestes/Eurorack-modules/tree/main/clocks/modules/nocturne"
         ]
       ],
+      "family": "tapage",
+      "engine": "tapage",
+      "source": "clocks/modules/nocturne",
+      "subject": "clocks",
       "prototypes": [
         "nocturne",
         "link-simulation"
